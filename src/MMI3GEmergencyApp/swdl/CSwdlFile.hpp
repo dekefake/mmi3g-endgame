@@ -26,7 +26,8 @@ class CSwdlFileIn
 {
 private:
     void* mpFile;
-    Int32 mData[40];
+    Int32 const mReserved;
+    Int32 mData[39];
 
 public:
     CSwdlFileIn();

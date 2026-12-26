@@ -6,16 +6,16 @@
 #include "swdl/CASWDLFileAccess.hpp"
 #include "swdl/CASWDLEmergencyProcessFileAccessEvent.hpp"
 #include "swdl/CASWDLFpgaPersistenceInfo.hpp"
-#include "swdl/CASWDLImageManager.hpp"
+#include "swdl/CEmergencyImageManager.hpp"
 #include "swdl/CASWDLMetaInfo.hpp"
 #include "swdl/CASWDLScriptManager.hpp"
 #include "swdl/CSPEmergencySwdlDevCtrlStub.hpp"
 #include "swdl/CSwdlFlash.hpp"
-#include "swdl/CSwdlMountEvent.hpp"
+#include "swdl/CASWDLEmergencySourceEvent.hpp"
 #include "swdl/CSwdlProgress.hpp"
 
 class CEmergencySwdlDevCtrl : public CHBComponentThread, public CSPEmergencySwdlDevCtrlStub, public ISwdlMountListener,
-    public ISwdlFileAccessListener, public CGProgressCtrl, public CSwdlMountEventClient, public CSwdlTimerListener
+    public ISwdlFileAccessListener, public CGProgressCtrl, public CASWDLEmergencySourceEventClient, public CSwdlTimerListener
 {
 public:
     enum EStep
@@ -44,7 +44,7 @@ private:
     UInt8* mpBuffer;
     UInt32 mBufferSize;
     CASWDLEmergencySource mSource;
-    CASWDLImageManager* mpImageManager;
+    CEmergencyImageManager* mpImageManager;
     EStep mStep;
     bool mIsFlashing;
     bool mIsErased;
@@ -81,7 +81,7 @@ public:
     virtual UInt32 getServiceID() const;
     virtual void startUpdate(UInt8 const& hwIndex, UInt8 const& hwVariant);
     virtual void onTimer(UInt32 timerID);
-    virtual void processEvent(CSwdlMountEvent const& event);
+    virtual void processEvent(CASWDLEmergencySourceEvent const& event);
     virtual void onFinished();
     virtual void onProgress(SSwdlProgress const& progress);
     virtual void onMounted(bool success);

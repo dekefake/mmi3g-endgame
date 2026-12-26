@@ -12,6 +12,8 @@ Int32 retrySeek(Int32 handle, off_t offset, Int32 origin);
 Int32 retryTell(Int32 handle);
 Int32 retryRead(Int32 handle, void* pBuffer, UInt32 size);
 Int32 retryWrite(Int32 handle, void const* pBuffer, UInt32 size);
+Int32 retryReadAll(Int32 handle, void* pBuffer, UInt32 size);
+Int32 retryWriteAll(Int32 handle, void const* pBuffer, UInt32 size);
 Int32 retryAccess(char const* pPath, Int32 mode, Int32 retry);
 Int32 retryChmod(char const* pPath, mode_t mode);
 Int32 runCommand(char const* pCommand);

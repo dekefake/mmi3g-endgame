@@ -25,13 +25,18 @@ public:
 class CASWDLMetaInfo
 {
 private:
-    Int32 mData[8];
+    Int32 mData[7];
+    Int32 mImageIndex;
 
 public:
     CASWDLMetaInfo(CHBMutex& mutex);
     virtual ~CASWDLMetaInfo();
     bool parse(UInt8 const* pData, UInt32 size, Int32& line);
     void clear();
+    void resetImageIndex() { mImageIndex = 0; }
+    Int32 findNextImage(CSwdlString const& device);
+    CSwdlString getImageName(Int32 section) const;
+    CSwdlString getValue(Int32 section, CSwdlString const& key) const;
     CSwdlString getSection(Int32 index) const;
     CSwdlString getValue(CSwdlString const& section, CSwdlString const& key) const;
     bool getValue(CSwdlString const& device, CSwdlString const& name, UInt32 hwIndex, CSwdlString const* pMode,

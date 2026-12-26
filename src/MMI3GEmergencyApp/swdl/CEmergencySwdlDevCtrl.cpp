@@ -84,9 +84,9 @@ bool CEmergencySwdlDevCtrl::writeFpga(UInt32 address, UInt32 value)
     return true;
 }
 
-void CEmergencySwdlDevCtrl::processEvent(CSwdlMountEvent const& event)
+void CEmergencySwdlDevCtrl::processEvent(CASWDLEmergencySourceEvent const& event)
 {
-    onMounted(event.mSuccess);
+    onMounted(event.isAvailable());
 }
 
 Int32 CEmergencySwdlDevCtrl::convertFlashError(Int32 error)
@@ -818,7 +818,7 @@ void CEmergencySwdlDevCtrl::initFpga()
             finish(29);
             return;
         }
-        if (!mpImageManager->eraseOrphanedHeaders())
+        if (!mpImageManager->eraseOrphanedImageHeaders())
         {
 #line 216
             doCheapAssert(__LINE__, HB_SOURCE_FILE);
@@ -957,7 +957,7 @@ void CEmergencySwdlDevCtrl::remountEfs()
 void CEmergencySwdlDevCtrl::updateFpga()
 {
     restartEfsDriver(false);
-    mpImageManager->eraseFpgaHeaders();
+    mpImageManager->eraseOrphanedEfsHeaders();
     mIsFpgaUpdate = true;
     mStep = STEP_ERASE;
     CSPEmergencySwdlDevCtrlStub::setImageName("FPGA");
@@ -1267,7 +1267,7 @@ bool CEmergencySwdlDevCtrl::updateNextImage()
     while (mImageIndex < mImages.getSize())
     {
         CSwdlString fileName(getFileName(mImages[mImageIndex].mName));
-        if (mpImageManager->isUpdateNeeded(mImages[mImageIndex].mName) && !fileName.isEmpty())
+        if (mpImageManager->isImageUpdated(mImages[mImageIndex]) && !fileName.isEmpty())
         {
             CSPEmergencySwdlDevCtrlStub::setImageName(mImages[mImageIndex].mName.getString());
             CSPEmergencySwdlDevCtrlStub::setImageIndex(mImageIndex);
@@ -1417,14 +1417,14 @@ void CEmergencySwdlDevCtrl::initImages()
 void CEmergencySwdlDevCtrl::useMetaInfo()
 {
     mIsMetaInfoRead = false;
-    mpImageManager = new CASWDLImageManager(CHBString("MU") + getVariant().getString());
+    mpImageManager = new CEmergencyImageManager(CHBString("MU") + getVariant().getString());
 #line 1267
     HB_CHEAP_ASSERT(mpImageManager != 0);
     if (!mpImageManager->checkConsistency())
     {
         finish(20);
     }
-    else if (mpImageManager->isEmergencyOverwritten())
+    else if (mpImageManager->isNewIfsRootOverwritingOldEmergencyIfs())
     {
         finish(31);
     }
@@ -2047,7 +2047,7 @@ CEmergencySwdlDevCtrl::CEmergencySwdlDevCtrl()
       mIsRegionValid(false),
       mSubDirIndex(0)
 {
-    CSwdlMountEventClient::registerClient(this);
+    CASWDLEmergencySourceEventClient::registerClient(this);
     mpFileAccessEvent = new CASWDLEmergencyProcessFileAccessEvent(this);
 #line 98
     HB_CHEAP_ASSERT(mpFileAccessEvent != 0);
@@ -2055,8 +2055,8 @@ CEmergencySwdlDevCtrl::CEmergencySwdlDevCtrl()
     spFileAccess = new CASWDLEmergencyFSFileAccess(this, mpFileAccessEvent);
     HB_CHEAP_ASSERT(spFileAccess != 0);
     mSource.setFileAccess(spFileAccess);
-    mMedia.append(MEDIUM_CD);
     mMedia.append(MEDIUM_USB);
-    mMedia.append(MEDIUM_SD);
-    mMedia.append(MEDIUM_NFS);
+    mMedia.append(MEDIUM_SD1);
+    mMedia.append(MEDIUM_SD2);
+    mMedia.append(MEDIUM_CD);
 }

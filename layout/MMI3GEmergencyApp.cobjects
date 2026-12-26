@@ -266,7 +266,6 @@ split src/MMI3GApplication/hb/staticInitEvTimeAll.cc
 split src/MMI3GApplication/hb/staticInitEventAll.cc
 split src/MMI3GApplication/hb/staticInitHelpers.cc
 split src/MMI3GApplication/hb/switchNameAll.cc
-split src/MMI3GApplication/hb/tmpCallAll.cc
 split src/MMI3GApplication/swdl/CASWDLImageManager.cc
 split src/MMI3GApplication/swdl/CASWDLProgressComponentEvent.cc
 split src/MMI3GApplication/swdl/CASWDLScriptManager_startNext.cc
@@ -323,8 +322,10 @@ split src/MMI3GEmergencyApp/onoff/COnOffIPC.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLEmergencyFSFileAccess.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLEmergencyFileAccesWorker.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLEmergencyProcessFileAccessEvent.cpp
+split src/MMI3GEmergencyApp/swdl/CASWDLEmergencySource.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLFpgaPersistenceInfo.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLScriptManager.cpp
+split src/MMI3GEmergencyApp/swdl/CEmergencyImageManager.cpp
 split src/MMI3GEmergencyApp/swdl/CEmergencySwdlDevCtrl.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlString.cpp
 split src/MMI3GEmergencyApp/systemconfig/HBEmergencySystemConfig.cpp

@@ -21,6 +21,8 @@ public:
     CSwdlFlash();
     ~CSwdlFlash();
     Int32 access(Int32 command, UInt32 address, UInt32 size, void* pBuffer);
+    UInt32 getFlashSize();
+    UInt32 getSectorSize();
 };
 
 class CSwdlFlashParam
