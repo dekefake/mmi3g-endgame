@@ -40,6 +40,7 @@ import de.audi.tghu.settings.app.LanguageProcessor;
 import de.audi.tghu.settings.app.ModelAccess;
 import de.audi.tghu.settings.app.SettingsModelBank;
 import de.audi.tghu.settings.app.ie.ExportPasswordHandler;
+import de.audi.tghu.tone.app.volume.popup.VolumePopup;
 import java.io.File;
 import java.util.Calendar;
 import org.dsi.ifc.carkombi.DSICarKombi;
@@ -107,6 +108,8 @@ RangeListener {
         this.modelPool.aacChoice.setChoiceListener(this);
         this.modelPool.aacChoice.setValue(this.bootA2dpSbc ? 0 : 1);
         this.modelPool.restartPendingChoice.setValue(0);
+        this.modelPool.volumePopupChoice.setChoiceListener(this);
+        this.modelPool.volumePopupChoice.setValue(VolumePopup.isEnabled() ? 1 : 0);
         this.modelPool.settingsTimeMetrics.setMetricsListener(this);
         this.modelPool.settingsDateMetrics.setMetricsListener(this);
         this.modelPool.settingsTimeTimeSourceChoice.setChoiceListener(this);
@@ -349,6 +352,11 @@ RangeListener {
                 AppSettings.setFlag(A2DP_SBC_FILE, n2 != 1);
                 this.modelPool.aacChoice.setValue(n2);
                 this.updateRestartPending();
+                break;
+            }
+            case 110206: {
+                VolumePopup.setEnabled(n2 == 1);
+                this.modelPool.volumePopupChoice.setValue(n2);
                 break;
             }
             case 110131: {

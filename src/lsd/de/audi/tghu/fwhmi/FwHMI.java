@@ -12,6 +12,7 @@ import java.io.PrintStream;
 import de.audi.atip.sysapp.SysConst;
 import de.audi.atip.hmi.view.PopinListener;
 import de.audi.atip.hmi.view.PopinScreen;
+import de.audi.tghu.hmi.view.ScreenWidgetPopin;
 import de.audi.atip.hmi.view.IDisplayManager;
 import java.io.InputStream;
 import de.audi.atip.hmi.event.ModelUpdateEvent;
@@ -2320,12 +2321,13 @@ public class FwHMI extends AbstractFrameworkActivator implements HMIService, I18
     static void removeAllPopins() {
         int n = 0;
         ArrayList arrayList = FwHMI.getHMIServiceImpl().popins;
-        int n2 = arrayList.size();
-        if (n2 > 0) {
-            for (int i = 0; i < n2; ++i) {
-                ((PopinScreen)arrayList.get(i)).hidePopin(popinListeners[n], true);
+        for (int i = arrayList.size() - 1; i >= 0; --i) {
+            PopinScreen popinScreen = (PopinScreen)arrayList.get(i);
+            if (popinScreen instanceof ScreenWidgetPopin && ((ScreenWidgetPopin)popinScreen).survivesScreenChange()) {
+                continue;
             }
-            arrayList.clear();
+            arrayList.remove(i);
+            popinScreen.hidePopin(popinListeners[n], true);
         }
     }
     

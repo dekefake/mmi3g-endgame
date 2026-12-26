@@ -218,6 +218,7 @@ extends AbstractModelBank {
     public ChoiceModelApp navMapsChoice = new ChoiceModel(110200);
     public ChoiceModelApp aacChoice = new ChoiceModel(110201);
     public ChoiceModelApp restartPendingChoice = new ChoiceModel(110202);
+    public ChoiceModelApp volumePopupChoice = new ChoiceModel(110206);
     public ChoiceModelApp bluetoothMainCursorposChoice = new ChoiceModel(110002);
     public ButtonModelApp btAudioSearchButton = new ButtonModel(110003, 110032);
     public ChoiceModelApp btBondingCodeChoice = new ChoiceModel(110004);
@@ -403,7 +404,8 @@ extends AbstractModelBank {
     public ChoiceModelApp timeSourceAvailabelChoice = new ChoiceModel(110142);
 
     public SettingsModelBank() {
-        super(11, 203, 189);
+        super(11, 207, 190);
+        this.models[206] = (HMIModel)((Object)this.volumePopupChoice);
         this.models[1] = (HMIModel)((Object)this.abortSetLanguageButton);
         this.models[190] = (HMIModel)((Object)this.adbSDSLoadingChoice);
         this.models[199] = (HMIModel)((Object)this.androidAutoChoice);
