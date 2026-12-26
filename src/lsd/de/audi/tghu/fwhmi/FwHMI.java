@@ -916,6 +916,13 @@ public class FwHMI extends AbstractFrameworkActivator implements HMIService, I18
             screen.connected(b);
             this.currentConnectedScreens[n].screen = screen;
             this.currentConnectedScreens[n].id = screen.getID();
+            if (!(screen instanceof PopinScreen)) {
+                for (int l = 0; l < this.popins.size(); ++l) {
+                    if (this.popins.get(l) instanceof ScreenWidgetPopin) {
+                        ((ScreenWidgetPopin)this.popins.get(l)).screenChanged();
+                    }
+                }
+            }
         }
         catch (final Exception ex) {
             FwHMI.logHMIServiceMain.log(10000000, 2032129, ex);
@@ -1913,6 +1920,10 @@ public class FwHMI extends AbstractFrameworkActivator implements HMIService, I18
     }
     
     private void dumpTables() {
+    }
+    
+    public Screen getConnectedScreen(final int n) {
+        return this.currentConnectedScreens[n].screen;
     }
     
     int getCurrentScreen() {

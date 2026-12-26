@@ -3,8 +3,10 @@ package de.audi.tghu.hmi.view;
 import de.audi.atip.hmi.HMIService;
 import de.audi.atip.hmi.HMIServicePopin;
 import de.audi.atip.hmi.view.PopinListener;
+import de.audi.atip.hmi.view.Screen;
 import de.audi.atip.timer.Timer;
 import de.audi.atip.timer.TimerListener;
+import de.audi.tghu.fwhmi.FwHMI;
 
 public class PartialPopupWidget extends ScreenWidgetPopin implements ICellManager, TimerListener {
     private static final int FADE = 62;
@@ -19,6 +21,7 @@ public class PartialPopupWidget extends ScreenWidgetPopin implements ICellManage
     private Animation fade;
     private PopinListener listener;
     private boolean visible;
+    private int tint = -1;
 
     public PartialPopupWidget(int id, int x, int y, int width, int height, int gapBorderContent, int autoHideTime) {
         super(id, x, y, width, height);
@@ -34,6 +37,10 @@ public class PartialPopupWidget extends ScreenWidgetPopin implements ICellManage
 
     public boolean survivesScreenChange() {
         return true;
+    }
+
+    public void screenChanged() {
+        this.doCheckedRepaint();
     }
 
     public void connected(boolean reinit) {
@@ -103,6 +110,10 @@ public class PartialPopupWidget extends ScreenWidgetPopin implements ICellManage
         int[] rowY = new int[]{0, top, this.height - bottom};
         int[] rowHeight = new int[]{top, this.height - top - bottom, bottom};
         HWGManager hwgManager = this.terminal.getHWGManager();
+        Screen screen = ((FwHMI)hmiService).getConnectedScreen(this.terminal.getTerminalID());
+        if (screen instanceof ScreenWidget) {
+            this.tint = ((ScreenWidget)screen).getContextColor();
+        }
         for (int i = 0; i < BITMAP_AT.length; ++i) {
             int index = COMPOSITE_BACKGROUND + i;
             int partWidth = columnWidth[i % 3];
@@ -117,6 +128,7 @@ public class PartialPopupWidget extends ScreenWidgetPopin implements ICellManage
                 this.composites[index].addDrawable(this.getBitmap(BITMAP_AT[i]), 0);
                 this.composites[0].addDrawable(this.composites[index], 500);
             }
+            this.getBitmap(BITMAP_AT[i]).setModulateColor(this.tint);
             this.composites[index].setPosition(columnX[i % 3], rowY[i / 3]);
         }
     }
