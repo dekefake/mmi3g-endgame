@@ -11,11 +11,13 @@ import java.io.File;
 import java.util.Arrays;
 
 public class VolumePopup {
-    public static final int SCREEN_ID = 51;
+    public static final int EVOLUTION_SCREEN_ID = 51;
+    public static final int BASIC_SCREEN_ID = 110109;
+    static final boolean BASIC = SysConst.getSysConst(28) == 2;
+    static final int SCREEN_ID = BASIC ? BASIC_SCREEN_ID : EVOLUTION_SCREEN_ID;
     private static final String OFF_FILE = "/HBpersistence/volume_popup_off";
     private static final int CONN_ON_OFF_MUTE = 3;
     private static final int CONN_PHONE_DUMMY = 100;
-    private static final boolean AVAILABLE = SysConst.getSysConst(28) != 2;
     private static volatile boolean enabled = !new File(OFF_FILE).exists();
 
     private final HMIService hmiService;
@@ -105,15 +107,13 @@ public class VolumePopup {
     }
 
     public void show() {
-        if (AVAILABLE && enabled) {
+        if (enabled) {
             ((HMIServicePopin)((Object)this.hmiService)).showPopin(0, SCREEN_ID);
         }
     }
 
     public void hide() {
-        if (AVAILABLE) {
-            ((HMIServicePopin)((Object)this.hmiService)).removePopin(0, SCREEN_ID);
-        }
+        ((HMIServicePopin)((Object)this.hmiService)).removePopin(0, SCREEN_ID);
     }
 
     private void setVolume() {

@@ -1,8 +1,8 @@
-package de.audi.tghu.system.hmi.evolution;
+package de.audi.tghu.tone.app.volume.popup;
 
 import de.audi.atip.i18n.I18NTarget;
 
-class VolumePopupTexts {
+public class VolumePopupTexts {
     static final int FIRST = 7377;
     static final int UNAVAILABLE = 7385;
     private static final String[] ENGLISH = new String[]{"Entertainment volume", "Ring tone volume", "Volume of telephone call", "TP memo volume", "Volume of spoken cues", "Volume of TMC traffic messages", "Speech dialogue system volume", "Traffic programme volume", "currently unavailable"};
@@ -15,11 +15,11 @@ class VolumePopupTexts {
         {"pt", "Volume Entertainment", "Volume do toque do telefone", "Volume da conversação telefónica", "Volume da memória TP", "Volume instruções de navegação", "Volume das informações de trânsito TMC", "Volume do sist. de comando por voz", "Volume das informações de trânsito", "de momento indisponível"},
         {"ru", "Развлекательная громкость", "Громкость сигнала вызова", "Громкость телефонного разговора", "Громкость TP-памяти", "Громкость навигационных сообщений", "Громкость дорожных сообщений TMC", "Громкость системы голосового управления", "Громкость дорожного вещания", "сейчас нет доступа"}};
 
-    static boolean contains(int textId) {
+    public static boolean contains(int textId) {
         return textId >= FIRST && textId <= UNAVAILABLE;
     }
 
-    static String get(int textId, int language) {
+    public static String get(int textId, int language) {
         String code = I18NTarget.LANGUAGES[language].getCode();
         for (int i = 0; i < TEXTS.length; ++i) {
             if (code.startsWith(TEXTS[i][0])) {

@@ -34,6 +34,8 @@ import de.audi.tghu.system.hmi.evolution.FontFactory;
 import de.audi.tghu.system.hmi.evolution.SystemScreenBag1;
 import de.audi.tghu.system.hmi.evolution.SystemScreenBag2;
 import de.audi.tghu.tone.app.volume.popup.VolumePopup;
+import de.audi.tghu.tone.app.volume.popup.VolumePopupScreen;
+import de.audi.tghu.tone.app.volume.popup.VolumePopupTexts;
 import fi.hybrid.a2dg.SolidPaint;
 import java.util.NoSuchElementException;
 
@@ -375,8 +377,8 @@ extends AbstractScreenFactory {
             case 50: {
                 return SystemScreenBag2.tempPttMainHigh(this);
             }
-            case VolumePopup.SCREEN_ID: {
-                return SystemScreenVolumePopup.create(this);
+            case VolumePopup.EVOLUTION_SCREEN_ID: {
+                return VolumePopupScreen.create(this);
             }
         }
         return this.createDefaultScreen(n);
@@ -1526,8 +1528,8 @@ extends AbstractScreenFactory {
 
     public void executeCondition(int n, int n2, HMIView[] hMIViewArray) {
         switch (n2) {
-            case VolumePopup.SCREEN_ID: {
-                SystemScreenVolumePopup.executeCondition(n, hMIViewArray);
+            case VolumePopup.EVOLUTION_SCREEN_ID: {
+                VolumePopupScreen.executeCondition(n, hMIViewArray);
                 break;
             }
             case 18: {

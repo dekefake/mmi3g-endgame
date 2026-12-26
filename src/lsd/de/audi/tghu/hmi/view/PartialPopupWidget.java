@@ -7,12 +7,13 @@ import de.audi.atip.hmi.view.Screen;
 import de.audi.atip.timer.Timer;
 import de.audi.atip.timer.TimerListener;
 import de.audi.tghu.fwhmi.FwHMI;
+import fi.hybrid.hwg.Bitmap;
 
 public class PartialPopupWidget extends ScreenWidgetPopin implements ICellManager, TimerListener {
-    private static final int FADE = 62;
-    private static final int COMPOSITE_BACKGROUND = 1;
-    private static final int COMPOSITE_CONTAINERS = 10;
+    private static final int COMPOSITE_CONTAINERS = 1;
     private static final int CONTAINERS = 2;
+    private static final int COMPOSITE_BACKGROUND = COMPOSITE_CONTAINERS + CONTAINERS;
+    private static final int MAX_LAYERS = 3;
     private static final int[] BITMAP_AT = new int[]{7, 6, 8, 4, 3, 5, 1, 0, 2};
     private static final int REARVIEW_HIDE_TIME = 500;
     private final int autoHideTime;
@@ -22,6 +23,9 @@ public class PartialPopupWidget extends ScreenWidgetPopin implements ICellManage
     private PopinListener listener;
     private boolean visible;
     private int tint = -1;
+    private int fadeType = 62;
+    private int bitmapFormat = Bitmap.RGBA;
+    private float[] shades = new float[]{1.0f};
 
     public PartialPopupWidget(int id, int x, int y, int width, int height, int gapBorderContent, int autoHideTime) {
         super(id, x, y, width, height);
@@ -32,7 +36,16 @@ public class PartialPopupWidget extends ScreenWidgetPopin implements ICellManage
     }
 
     public int getCompositeCount() {
-        return COMPOSITE_CONTAINERS + CONTAINERS;
+        return COMPOSITE_BACKGROUND + MAX_LAYERS * BITMAP_AT.length;
+    }
+
+    public void setFadeType(int fadeType) {
+        this.fadeType = fadeType;
+    }
+
+    public void setMasks(float[] shades) {
+        this.bitmapFormat = Bitmap.ALPHA;
+        this.shades = shades;
     }
 
     public boolean survivesScreenChange() {
@@ -100,10 +113,10 @@ public class PartialPopupWidget extends ScreenWidgetPopin implements ICellManage
     }
 
     private void renderBackground(int backgroundWidth) {
-        int left = this.getBitmap(BITMAP_AT[0]).getWidth();
-        int right = this.getBitmap(BITMAP_AT[2]).getWidth();
-        int top = this.getBitmap(BITMAP_AT[0]).getHeight();
-        int bottom = this.getBitmap(BITMAP_AT[6]).getHeight();
+        int left = this.getBitmap(BITMAP_AT[0], this.bitmapFormat).getWidth();
+        int right = this.getBitmap(BITMAP_AT[2], this.bitmapFormat).getWidth();
+        int top = this.getBitmap(BITMAP_AT[0], this.bitmapFormat).getHeight();
+        int bottom = this.getBitmap(BITMAP_AT[6], this.bitmapFormat).getHeight();
         int start = (this.width - backgroundWidth) / 2;
         int[] columnX = new int[]{start, start + left, start + backgroundWidth - right};
         int[] columnWidth = new int[]{left, backgroundWidth - left - right, right};
@@ -114,9 +127,12 @@ public class PartialPopupWidget extends ScreenWidgetPopin implements ICellManage
         if (screen instanceof ScreenWidget) {
             this.tint = ((ScreenWidget)screen).getContextColor();
         }
-        for (int i = 0; i < BITMAP_AT.length; ++i) {
+        for (int i = 0; i < this.shades.length * BITMAP_AT.length; ++i) {
             int index = COMPOSITE_BACKGROUND + i;
-            int partWidth = columnWidth[i % 3];
+            int layer = i / BITMAP_AT.length;
+            int cell = i % BITMAP_AT.length;
+            int partWidth = columnWidth[cell % 3];
+            Bitmap bitmap = this.getBitmap(layer * BITMAP_AT.length + BITMAP_AT[cell], this.bitmapFormat);
             if (this.composites[index] != null && this.composites[index].getWidth() != partWidth) {
                 this.composites[0].removeDrawable(this.composites[index]);
                 this.composites[index].clearDrawables();
@@ -124,13 +140,20 @@ public class PartialPopupWidget extends ScreenWidgetPopin implements ICellManage
                 this.composites[index] = null;
             }
             if (this.composites[index] == null) {
-                this.composites[index] = hwgManager.getComposite(partWidth, rowHeight[i / 3]);
-                this.composites[index].addDrawable(this.getBitmap(BITMAP_AT[i]), 0);
-                this.composites[0].addDrawable(this.composites[index], 500);
+                this.composites[index] = hwgManager.getComposite(partWidth, rowHeight[cell / 3]);
+                this.composites[index].addDrawable(bitmap, 0);
+                this.composites[0].addDrawable(this.composites[index], 500 + layer);
             }
-            this.getBitmap(BITMAP_AT[i]).setModulateColor(this.tint);
-            this.composites[index].setPosition(columnX[i % 3], rowY[i / 3]);
+            bitmap.setModulateColor(PartialPopupWidget.shade(this.tint, this.shades[layer]));
+            this.composites[index].setPosition(columnX[cell % 3], rowY[cell / 3]);
         }
+    }
+
+    private static int shade(int color, float shade) {
+        int red = (int)((float)(color >> 16 & 0xFF) * shade);
+        int green = (int)((float)(color >> 8 & 0xFF) * shade);
+        int blue = (int)((float)(color & 0xFF) * shade);
+        return color & 0xFF000000 | red << 16 | green << 8 | blue;
     }
 
     public void afterPaint(RedrawContext redrawContext) {
@@ -165,18 +188,18 @@ public class PartialPopupWidget extends ScreenWidgetPopin implements ICellManage
         if (this.fade.isAnimating()) {
             this.fade.setTarget(target);
         } else {
-            this.fade.startDynamicAnimation(1.0f - target, target, FADE, false, this);
+            this.fade.startDynamicAnimation(1.0f - target, target, this.fadeType, false, this);
         }
     }
 
     public void animate(int type, float value) {
-        if (type == FADE) {
+        if (type == this.fadeType) {
             this.setOpacity(value);
         }
     }
 
     public void animationFinished(int type) {
-        if (type != FADE || this.listener == null) {
+        if (type != this.fadeType || this.listener == null) {
             return;
         }
         PopinListener popinListener = this.listener;

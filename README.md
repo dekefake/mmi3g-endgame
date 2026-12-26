@@ -42,8 +42,8 @@ Android Auto, Bluetooth audio and more for the Audi MMI 3G.
 | **Navigation maps off** | ❌ | ✅ | Keeps the stock navigation's map database from starting, for those who only navigate with Android Auto. The cluster arrows and the car GPS for the phone keep working. |
 | **adblink** | ❌ | ✅ | Shell and file transfer on the MMI through the phone on the USB, even while Android Auto runs on it. See [`DEBUGGING.md`](DEBUGGING.md). |
 | **Display off shortcut** | ✅ | ✅ | Hold the top-left soft key for 0.8 s on any screen; hold it again or press any application key to wake the display. Also a "Display off" entry in the radio's band list in the cluster. |
-| **Volume pop-up** | ❌ | ✅ | The 3G+'s [volume pop-up](docs/images/volume-popup.png): turning the volume knob shows what is being adjusted and its level. A checkbox in SETUP MMI turns it off. |
-| **MMI 3G endgame page** | ✅ | ✅ | In SETUP MMI: version and project page. The High also has the switches for Android Auto, navigation maps, Bluetooth AAC and the volume pop-up. |
+| **Volume pop-up** | ✅ | ✅ | The 3G+'s [volume pop-up](docs/images/volume-popup.png): turning the volume knob shows what is being adjusted and its level. A checkbox in SETUP MMI turns it off. |
+| **MMI 3G endgame page** | ✅ | ✅ | In SETUP MMI: version, project page and the volume pop-up switch. The High also has the switches for Android Auto, navigation maps and Bluetooth AAC. |
 | **Unattended update** | ✅ | ✅ | No more waiting around to press OK; the update runs through and restarts by itself. |
 
 ✅ included, ❌ not included. The 3G Basic build has only run in the emulator.
