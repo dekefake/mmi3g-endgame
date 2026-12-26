@@ -531,9 +531,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CStorage::loadPersistentValues` (0x8056cf4, the directory scan): 80 of 174; the original reloads `readdir`'s
   address into r8 inside the loop where ours keeps it hoisted in r12, and is two halfwords longer. Branch arm
   order and a `for (;;)` with `break` tried.
-- `CInLVM::split` (0x8053e8c, `strtok_r` into an array): 54 of 74; the original reloads the separator (a stack
-  argument) for each call where ours keeps it in r13, and tests `(tok != 0) & (max > 0)` as `negc`/`movt`/`tst`.
-  An `ok` local, `(...) != 0` forms and a pointer walk tried.
 - `CIDNodeList` (`CHfsNodes.cc`, a singleton list of `CIDNode`s linked through +20): `add` (0x8085ab0) tests the
   `new` result (`_Znwj`) and lays the constructor call out of line, which a plain `new` does not give (a `throw()`
   class `operator new` 32 of 60, explicit placement under `__builtin_expect(p != 0, 0)` 10 of 66).
@@ -707,9 +704,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the torn-read loop compares `(ns2, ns)` where ours compares `(ns, ns2)`, and sched2 puts `mov r8,r6` after the
   `bt.s` and `mov #0,r7` in the `jsr` slot. `p = qtp` local, nested `if`s instead of `||` (which folds to
   `movt`/`or`), both assignment orders of the syspage pointer and both loop compare orders were tried.
-- `encodeId` (`0x8081600`, 6- or 13-bit id with a tag bit): 34 of 44. The original copies `v` into `r0` and `r2`
-  before the first branch and builds `(v & 63) << 7` before `(v >> 6) & 63`; `if`/`else if` chains, a single
-  return and the operand orders tried all came out longer.
 - Tokenizer (`src/ndr/park/tokStrings.c`): `tokQuoted` (0x8081258): 163 of 184; the original reloads
   `mPos` at the top of the quote scan where ours keeps it in a register. `for`/`do` loops, a static delimiter helper and the vdev-flexgps
   shape tried.
@@ -832,9 +826,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (6 insns late) scheduling in `sched2` remain. Ruled out: all 24 permutations of `x2e/gstValid/x2a/resValid`,
   `s48` store positions, moving `resValid` after `x34..satValid`, `-fschedule-insns`, `-fno-web`,
   `-frerun-cse-after-loop`, `-fregmove`.
-- `encodeId` (0x8081600): 34 of 44 default, 27 of 44 with `-fregmove` (exact size 44, `out/encodeId.cc`); remaining
-  diff is copying `r5 -> r2` in `bf.s` delay slot and two `and #63,r0` instead of `mov #63,r7; and r3,r7`. Ruled
-  out: `+` vs `|`, parenthesisation, `id >>= 6`, bitfields, `-O1`/`-Os`/`-O3`/`-fno-schedule-insns2`.
 - `CValue::CValue(unsigned, unsigned)` (0x80487c0, list ctor): down to 23 of 106 (exact size 106, `out/CValue_listCtor.cc`)
   with `CValueHeader *h = mHdr; unsigned n = h ? h->size + 8 : 0; memcpy((char *)h + n, ...)` (39/106 with `unsigned
   zero = 0;` at function top and a `for` loop). Loop body matches byte-for-byte; left are `mov.l r6,@(8,r14)` 2 insns
@@ -858,7 +849,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   leaving `&mQ[0..2]` CSE'd into `r6/r7/r3` instead of `@(r0,r4)`. Ruled out: ternary/`if`/`else`, `mQ[4]=mQ[5]=1.0f`,
   `*=`, CSE/web/unswitch/if-conversion/crossjumping flags.
 - `CConfig::convertConfig` (0x806949c),
-  `cfgTrim` (0x806d2c4), `CIOSRoot::start` (0x8048b50), `CInLVM::split` (0x8053e8c), `CDrLogCodec::Begin`
+  `cfgTrim` (0x806d2c4), `CIOSRoot::start` (0x8048b50), `CDrLogCodec::Begin`
   (0x8067250), `CDrFrame::convert` (0x8063f6c),
   `CSensorPhalanx::Mode` (0x8072884), `mcCmdSetLevel` (0x806e22c), `CResMgr::devctl`
   (0x8082d3c), `CValueQueue::write` (0x808782c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,

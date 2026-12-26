@@ -107,6 +107,21 @@ void CInLVM::threadExit(int timeout)
     mThread.stop(-1);
 }
 
+int CInLVM::split(char *s, char **tok, int max, const char *sep)
+{
+    int n = 0;
+    char *save = 0;
+
+    if ((tok != 0 && max > 0) != 0) {
+        tok[0] = strtok_r(s, sep, &save);
+        while ((tok[n] != 0 && n < max) != 0) {
+            n++;
+            tok[n] = strtok_r(0, sep, &save);
+        }
+    }
+    return n;
+}
+
 void CInLVM::clearQueues()
 {
     for (int i = 0; i < mQueue.count(); i++) {
