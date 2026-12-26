@@ -2082,6 +2082,7 @@
 08209dc0 src/io-media-nvidia/nv_vobu_pack_read.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=FUN_08209dc0=d_0837e484
 0820a1c0 src/io-media-nvidia/nv_vobu_pack_hdr.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=FUN_0820a1c0=d_0837e498,FUN_0820a3c0=d_0837e4ac,FUN_0820a580=d_0837e4c0
 0820a840 src/io-media-nvidia/nv_dlist.cc
+0820aca0 src/io-media-nvidia/nv_dlist_deliver.cc
 0820b280 src/io-media-nvidia/nv_vobu_scan.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=FUN_0820b280=d_0837e4d4
 0820b880 src/io-media-nvidia/nv_navhal_e0.cc
 0820b8a0 src/io-media-nvidia/nv_navhal_cb.cc
@@ -2108,6 +2109,7 @@
 0820ff60 src/io-media-nvidia/nv_nav_menu.cc
 08210b60 src/io-media-nvidia/nv_nav_jump_track.cc
 08210e00 src/io-media-nvidia/nv_nav_resume.cc
+08210f60 src/io-media-nvidia/nv_nav_load_pack.cc
 08211520 src/io-media-nvidia/nv_nav_err.cc
 082118e0 src/io-media-nvidia/nv_nav_ret.cc
 08211a80 src/io-media-nvidia/nv_nav_seek_a80.cc
@@ -2143,6 +2145,7 @@
 08217260 src/io-media-nvidia/nv_shuffle.cc
 08217460 src/io-media-nvidia/nv_fstrm_create.cc
 08217660 src/io-media-nvidia/nv_fstrm_release.cc
+08217700 src/io-media-nvidia/nv_fstrm_open.cc
 08217b00 src/io-media-nvidia/nv_fstrm_ops.cc
 08217c80 src/io-media-nvidia/mp4_visual_sample_entry.c
 08217fe0 src/io-media-nvidia/mp4_visual_sample_entry_size.cc

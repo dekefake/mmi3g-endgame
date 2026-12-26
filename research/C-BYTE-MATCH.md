@@ -13521,3 +13521,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A call address, or the argument moves around a call, pick other registers than the original**: flip the callee's return type between `void`
   and `int`; an unused result still sets r0 for regrename. It alone matched ndr's `processOperation` (`addOperand` returns `int`), so sweep
   every callee of a near miss.
+- **An `A || B` body laid out inline with `B`'s blocks out of line**: the source kept the result in a flag (`bool play = true; if (A) play = B;
+  if (play) ...`). Jump threading removes the flag, but the branch probabilities stay those of the assignments; `__builtin_expect` gives the
+  same layout with other frequencies, so other registers (io-media-nvidia's `LoadNav`).
+- **`r >> 31` tests next to one `cmp/pz` test, off by a scheduled constant**: a failure macro written as `static inline bool failed(int r) {
+  return r < 0; }`. The inlined comparison goes through `>> 31`, and combine turns it back into `cmp/pz` where the shift count is not shared.
+- **Right shape, but a variable loses its register to a neighbour**: look at its reference count in the `.lreg` dump. The priority has a
+  `floor(log2(refs))` factor, so `x = a; x += b;` instead of `x = a + b` can lift it over 16 or 32 (io-media-nvidia's `Deliver`).
