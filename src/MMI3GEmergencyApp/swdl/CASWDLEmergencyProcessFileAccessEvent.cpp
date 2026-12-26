@@ -112,14 +112,14 @@ void CASWDLEmergencyProcessFileAccessEvent::processEvent(CSwdlFileAccessEvent co
         localTraceServerScope.sendFormattedMessage("FileAccesThreadWasFaster!!!");
         mIsThreadFinished = true;
     }
-    if (mpListener->mRequestID != event.getData().mRequestID && event.getData().getType() != FILE_ACCESS_CANCEL
+    if (mpListener->mRequestID != event.getData().getRequestID() && event.getData().getType() != FILE_ACCESS_CANCEL
         && event.getData().getType() != FILE_ACCESS_ERROR)
     {
         localTraceServerScope.sendFormattedMessage("old event (not processed)\n");
         if (localTraceServerScope.isTraceFlagSet(0x40))
         {
             localTraceServerScope.sendMessageUnconditionally("mCurrentFileSystemCallID: %d (%d). Type %d\n",
-                mpListener->mRequestID, event.getData().mRequestID, event.getData().getType());
+                mpListener->mRequestID, event.getData().getRequestID(), event.getData().getType());
         }
         return;
     }

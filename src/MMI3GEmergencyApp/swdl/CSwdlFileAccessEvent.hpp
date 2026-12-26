@@ -38,6 +38,7 @@ public:
     virtual Int32 getHandle() const = 0;
     virtual Int32 getType() const = 0;
     virtual Int32 getResult() const = 0;
+    Int32 getRequestID() const { return mRequestID; }
 };
 
 class CSwdlFileAccessData : public ISwdlFileAccessData

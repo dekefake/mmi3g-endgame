@@ -30,6 +30,7 @@ public:
     void erase(int first, int last);
     void remove(T const& element);
     void clear();
+    void shrink();
     void resize(int newSize, T const& element);
     T& get(int position);
     T const& get(int position) const;
@@ -50,7 +51,7 @@ inline THBVector<T>::THBVector()
 }
 
 template <class T>
-inline THBVector<T>::THBVector(int capacity)
+THBVector<T>::THBVector(int capacity)
     : CHBVectorBase(capacity),
       mpContent(new T[getCapacity()]),
       mDummy()
@@ -58,7 +59,7 @@ inline THBVector<T>::THBVector(int capacity)
 }
 
 template <class T>
-inline THBVector<T>::THBVector(THBVector<T> const& rhs)
+THBVector<T>::THBVector(THBVector<T> const& rhs)
     : CHBVectorBase(rhs),
       mpContent(new T[getCapacity()]),
       mDummy(rhs.mDummy)
@@ -67,7 +68,7 @@ inline THBVector<T>::THBVector(THBVector<T> const& rhs)
 }
 
 template <class T>
-inline THBVector<T>::~THBVector()
+THBVector<T>::~THBVector()
 {
     delete[] mpContent;
     mpContent = 0;
@@ -235,9 +236,27 @@ void THBVector<T>::remove(T const& element)
 }
 
 template <class T>
-inline void THBVector<T>::clear()
+void THBVector<T>::clear()
 {
     resize(0, T());
+}
+
+template <class T>
+void THBVector<T>::shrink()
+{
+    if (getSize() < getCapacity())
+    {
+        T* pOldContent = mpContent;
+        T* pNewContent = 0;
+        if (getSize() > 0)
+        {
+            pNewContent = new T[getSize()];
+            HB::copy(pNewContent, mpContent, getSize());
+        }
+        mpContent = pNewContent;
+        setCapacity(getSize());
+        delete[] pOldContent;
+    }
 }
 
 template <class T>

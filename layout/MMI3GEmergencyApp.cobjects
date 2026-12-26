@@ -260,7 +260,6 @@ split src/MMI3GApplication/hb/hbListCopyInst.cc
 split src/MMI3GApplication/hb/hbListCopyInst2.cc
 split src/MMI3GApplication/hb/hbListCopyPlain.cc
 split src/MMI3GApplication/hb/hbListInsertInst2.cc
-split src/MMI3GApplication/hb/hbTwinsNosib.cc
 split src/MMI3GApplication/hb/retCtorAV9.cc
 split src/MMI3GApplication/hb/smallAV10b.cc
 split src/MMI3GApplication/hb/staticInitEvTimeAll.cc

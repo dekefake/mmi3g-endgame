@@ -1058,7 +1058,8 @@ bool CEmergencySwdlDevCtrl::checkMetaInfoFile()
         CSwdlString const& line = mUpdateLines[i];
         if (line.startsWith("MetafileCRC = "))
         {
-            CSwdlString value(line.substr(14).trimmed());
+            CSwdlString value(line.substr(14));
+            value.trimmed();
             return (value == "skip" && isSkipAllowed) || value == checksum.getBuffer();
         }
     }
@@ -1485,7 +1486,7 @@ CSwdlString CEmergencySwdlDevCtrl::getReleasePath()
     CASWDLMetaInfo* pMetaInfo = getMetaInfo();
     CSwdlString release(pMetaInfo->getValue("[common]", "release"));
     CSwdlString section;
-    Int32 index = 1;
+    UInt32 index = 1;
     CSwdlString name;
     do
     {
@@ -1594,7 +1595,15 @@ bool CEmergencySwdlDevCtrl::checkVariant()
             variants.append(entry);
         }
     } while (entry.length() != 0);
-    if (variants.getSize() < 1 || variants.find(getVariant()) == -1)
+    if (variants.getSize() > 0)
+    {
+        CSwdlString variant(getVariant());
+        if (variants.find(variant) == -1)
+        {
+            return false;
+        }
+    }
+    else
     {
         return false;
     }
@@ -1714,7 +1723,7 @@ void CEmergencySwdlDevCtrl::getChecksums(THBVector<UInt32>& checksums)
     {
         CSwdlString value;
         CSwdlString key;
-        Int32 index = 0;
+        UInt32 index = 0;
         while (true)
         {
             key = "CheckSum";
