@@ -13,6 +13,7 @@ import de.audi.tghu.hmi.view.LabelCellWidget;
 import de.audi.tghu.hmi.view.PartialPopupWidget;
 import de.audi.tghu.hmi.view.PlayBarCellWidget;
 import de.audi.tghu.tone.app.volume.popup.VolumePopup;
+import fi.hybrid.a2dg.SolidPaint;
 import fi.hybrid.hwg.Bitmap;
 
 class SystemScreenVolumePopup {
@@ -53,7 +54,7 @@ class SystemScreenVolumePopup {
         popup.setPriority(1200);
         popup.setBitmaps(new int[]{8604, 8605, 8606, 8607, 8608, 8609, 8610, 8611, 8612});
         popup.setFonts(FontFactory.getFonts(4));
-        popup.setPaints(SystemScreenFactory.getPaintArray(3));
+        popup.setPaints(new SolidPaint[]{new SolidPaint(0xFF000000), new SolidPaint(-1), new SolidPaint(0x4DFFFFFF), new SolidPaint(-1)});
         popup.setViews(new HMIView[]{bar, number, title});
         popup.setConditionWidgets(new int[]{SystemModelBank.VOLUME_POPUP_RANGE, SystemModelBank.VOLUME_POPUP_TITLE_CHOICE, SystemModelBank.VOLUME_POPUP_DISABLED_CHOICE}, new AbstractWidget[][]{{number, mute}, {number, mute}, {title, unavailable, speaker, bar, number, mute}});
         popup.add(titleRow);
