@@ -13528,3 +13528,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `p = c ? f() : 0;` (ndr's `CValue::doSet`).
 - **`ret = 1` stored to the frame and read back at a shared exit**: the failure call is written in the `else` of every nested `if`
   (cross-jumping merges the copies), not once behind an early `return ret` (ndr's `CValue::doSet`).
+- A `switch` whose cases line up but whose registers differ from block to block has its cases in another source order:
+  `regrename` runs before `bb-reorder` and picks the register unused for longest, so each case's registers depend on the cases
+  before it in the source, whatever the layout. Rebuild the order greedily: try each remaining case at the next position and
+  keep the one whose own block matches with no register difference (`CCommandProcessor::processCreate` of ndr, 25 cases).

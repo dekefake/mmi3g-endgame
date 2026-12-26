@@ -759,12 +759,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 205 of 217. The original lays the quoted and hex states
   out of line behind `tst`/`cmp/eq #1` with the start state inline, and keeps `high` in r9 next to the `sscanf`
   address in r10; `if` chains and a `switch` were tried.
-- `CCommandProcessor` (drafts in `src/ndr/park/CConfig.cc`): `processCreate` (0x8069d00, constructor stubs sized to
-  each class): 1117 of 1402 positionally. The compare tree and the case bodies line up,
-  but our frame is 16 bytes where the original's is 20: it spills the `CSeAct` pointer next to the `CValue(0)`
-  temporary. The error blocks are also placed differently. `postProcess` (0x8069544):
-  169 of 242, the calls and their order match; the original adds 0xd4 and 0x17c for `&mCmd.mProject` separately
-  and regrename picks other registers.
 - The trim helper 0x806d2c4 (`cfgTrim`, C, `src/ndr/park/cfgtoken.c`: strips the delimiter characters from both
   ends of a string): 85 of 100. The original keeps `end` in r7 and returns the early 0 straight in r0; `start = 0`
   set after `strlen` keeps it out of a callee-saved register, but `end`, `c` and the flag take other registers.
