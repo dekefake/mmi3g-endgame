@@ -16,7 +16,8 @@ implements Runnable {
     private static final String GPS = "/dev/ndr/name/sensor/GPS/AllGps";
     private static final String LOG = "/tmp/gpstime.log";
     private static final int ZONE_UNKNOWN = 999;
-    private static final long POLL_MS = 10000L;
+    private static final long POLL_MS = 60000L;
+    private static final long CONFIRM_MS = 10000L;
     private static final long STEADY_MS = 2000L;
     private static final int STEADY = 3;
     private static final long TOLERANCE_MS = 30000L;
@@ -28,6 +29,7 @@ implements Runnable {
     private int zone = ZONE_UNKNOWN;
     private boolean summer = true;
     private boolean valid;
+    private boolean settled;
     private long steadySince;
     private long nextSet;
     private long retry = RETRY_MS;
@@ -78,6 +80,7 @@ implements Runnable {
     }
 
     private void changed() {
+        this.settled = false;
         this.nextSet = 0L;
         this.retry = RETRY_MS;
         this.save();
@@ -118,7 +121,9 @@ implements Runnable {
                         this.post(l5);
                     }
                 }
-                Thread.sleep(POLL_MS);
+                synchronized (this) {
+                    this.wait(this.settled ? 0L : n > 0 && n < STEADY ? CONFIRM_MS : POLL_MS);
+                }
             }
             catch (InterruptedException interruptedException) {
                 return;
@@ -150,7 +155,8 @@ implements Runnable {
             this.valid = true;
             this.appSettings.combiProcessor.updateTimeSourceAvailability();
         }
-        if (!this.enabled || this.appSettings.dsiCarKombi == null || this.appSettings.combiProcessor.clockSourceIndex == 0) {
+        this.settled = this.enabled && this.appSettings.combiProcessor.clockSourceIndex == 0;
+        if (!this.enabled || this.appSettings.dsiCarKombi == null || this.settled) {
             return;
         }
         SysApp sysApp = Framework.getSysApp();
@@ -166,7 +172,8 @@ implements Runnable {
             this.changed();
         }
         long l5 = GpsTime.local(l3, this.zone, this.summer);
-        if (Math.abs(l5 - l4) <= TOLERANCE_MS || l2 < this.nextSet) {
+        this.settled = Math.abs(l5 - l4) <= TOLERANCE_MS;
+        if (this.settled || l2 < this.nextSet) {
             return;
         }
         this.nextSet = l2 + this.retry;

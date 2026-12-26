@@ -25,9 +25,10 @@ Texts are English only (`ClockTexts`).
 
 ## How it works
 
-- `GpsClock` reads `/dev/ndr/name/sensor/GPS/AllGps` every 10 s: 56 bytes, with the UTC date and time at 26-32
-  (year u16 LE, month, day, hour, minute, second) and the fix at 33 (0 none, 1 time only, 2 2D, 3 3D). It needs a
-  position fix and three readings in a row that advance with the JVM's clock.
+- `GpsClock` reads `/dev/ndr/name/sensor/GPS/AllGps` once a minute until the clock is right, then not again until the
+  next start or a change of the settings. With a fix, the two readings that confirm it follow 10 s apart. A reading is 56
+  bytes, with the UTC date and time at 26-32 (year u16 LE, month, day, hour, minute, second) and the fix at 33 (0 none,
+  1 time only, 2 2D, 3 3D). It needs a position fix and three readings in a row that advance with the JVM's clock.
 - `GpsTime` holds the date handling, tested by `tools/sm-host.sh`.
 - The cluster owns the car's clock and stays on its quartz clock. When it is more than 30 s off, the HMI sends it the
   date (if that differs) and time, the same way the Time menu does. GPS is never sent to the cluster as its source.
@@ -40,8 +41,8 @@ Texts are English only (`ClockTexts`).
   cluster has that function, and the cluster stores GPS as its source. It does so once per start and whenever GPS is
   picked. The High's MMI3GApplication knows of a cluster's GPS source but has no sync, zone or summer time call. Here the
   HMI does it and stores the settings on the unit.
-- The 3G+ leaves the clock to the cluster after the sync, with the next summer time change sent ahead. Here the HMI keeps
-  comparing, which also covers a summer time change.
+- The 3G+ sends the next summer time change ahead to the cluster. Here a change while the unit is on is made at the next
+  start.
 - One of the two summer time rules is coded in a 3G+; here the zone picks it.
 - The 3G+ picks the zone on a world map. The High has no such widget or images, so it is a drop-down.
 - The 3G+ drops dates before 2009, which locks GPS time out on receivers past their week rollover. Here they are
