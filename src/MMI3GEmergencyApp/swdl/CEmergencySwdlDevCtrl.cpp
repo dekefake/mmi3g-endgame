@@ -1015,10 +1015,10 @@ CEmergencySwdlDevCtrl::~CEmergencySwdlDevCtrl()
         spFileAccess->close(mFileHandle);
         mFileHandle = -1;
     }
-    if (mpFileAccessThread != 0)
+    if (mpFileAccessEvent != 0)
     {
-        delete mpFileAccessThread;
-        mpFileAccessThread = 0;
+        delete mpFileAccessEvent;
+        mpFileAccessEvent = 0;
     }
     if (spFileAccess != 0)
     {
@@ -2039,11 +2039,11 @@ CEmergencySwdlDevCtrl::CEmergencySwdlDevCtrl()
       mSubDirIndex(0)
 {
     CSwdlMountEventClient::registerClient(this);
-    mpFileAccessThread = new CASWDLFileAccessThread(this);
+    mpFileAccessEvent = new CASWDLEmergencyProcessFileAccessEvent(this);
 #line 98
-    HB_CHEAP_ASSERT(mpFileAccessThread != 0);
+    HB_CHEAP_ASSERT(mpFileAccessEvent != 0);
 #line 99
-    spFileAccess = new CASWDLEmergencyFSFileAccess(this, mpFileAccessThread);
+    spFileAccess = new CASWDLEmergencyFSFileAccess(this, mpFileAccessEvent);
     HB_CHEAP_ASSERT(spFileAccess != 0);
     mSource.setFileAccess(spFileAccess);
     mMedia.append(MEDIUM_CD);

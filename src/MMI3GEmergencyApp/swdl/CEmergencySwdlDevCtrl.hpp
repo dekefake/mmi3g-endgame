@@ -4,6 +4,7 @@
 #include "onoff/CEmergencyOnOffDevCtrl.hpp"
 #include "swdl/CASWDLEmergencySource.hpp"
 #include "swdl/CASWDLFileAccess.hpp"
+#include "swdl/CASWDLEmergencyProcessFileAccessEvent.hpp"
 #include "swdl/CASWDLFpgaPersistenceInfo.hpp"
 #include "swdl/CASWDLImageManager.hpp"
 #include "swdl/CASWDLMetaInfo.hpp"
@@ -37,7 +38,7 @@ private:
     CSwdlString mReserved0;
     Int32 mFileRequest;
     Int32 mFileHandle;
-    CASWDLFileAccessThread* mpFileAccessThread;
+    CASWDLEmergencyProcessFileAccessEvent* mpFileAccessEvent;
     UInt32 mFileSize;
     UInt32 mImageAddress;
     UInt8* mpBuffer;
