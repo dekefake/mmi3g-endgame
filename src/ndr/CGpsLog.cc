@@ -1,7 +1,9 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops */
-/* asmtree-syms: _ZN10CLogStreamC1EPvi=0x080624f4 */
+/* asmtree-syms: _ZN10CLogStreamC1EPvi=0x080624f4 _ZGVZN7CGpsLog8instanceEvE3log=0x0809b52c _ZZN7CGpsLog8instanceEvE3log=0x0809b534 */
 #include <string.h>
 #include "CGpsLog.h"
+
+void *operator new(unsigned) throw();
 
 extern "C" void bitsPut(CLogBits *b, unsigned v, int bits) __asm__("FUN_08080b4c");
 extern "C" void streamReset(CLogStream *s, int mode) __asm__("FUN_08081b04");
@@ -101,6 +103,13 @@ int CLogStream::put(unsigned v, int bits)
     if (mBits.mOk == 0)
         r = -0x1000;
     return r;
+}
+
+CGpsLog *CGpsLog::instance()
+{
+    static CGpsLog *log = new CGpsLog;
+
+    return log;
 }
 
 int CGpsLog::putNmea(CLogStream *s, const CLogMsg *m)

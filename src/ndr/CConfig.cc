@@ -158,6 +158,11 @@ int CConfig::init()
     return threadInit();
 }
 
+int CConfig::threadInit()
+{
+    return mThread.start((IRunnable *)(CThreadOwner *)this);
+}
+
 int CConfig::threadRun()
 {
     unsigned start = getTimeMs();

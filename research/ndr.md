@@ -317,8 +317,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   0x310-byte zeroed block and a `CSemaphore` at +0x37c; `process` 0x806ab2c dispatches the tokens), the parser factory (+0x45c, vtable 0x8092dd4: the parser it made and
   an fd), token counters (+0x468/+0x46c), the parser (+0x470), the configuration and binary file names (+0x474/+0x478,
   `malloc` copies) and the timer (+0x47c) whose expiry deletes the object. `CConfig::create` (0x80691b4) names the
-  `CConfigLogger` output first. `threadInit` starts at 0x8069968, four bytes before the `FUN_0806996c` of
-  `ndr.bodies`, and stays asm.
+  `CConfigLogger` output first.
 - `CConfigLogger` (`CConfigLogger.cc`, unit 0x806ad6c) writes the configuration log: a singleton (`instance`,
   function-local static 0x809be50) whose constructor copies the file name to 0x809bd48; the file (0x80997d4) is
   opened on first use after `mkdir -p` of its directory. The parser factory (`CParserFactory`, vtable 0x8092dd4,
@@ -382,9 +381,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   frame +12 where ours reuses +0 (the freed date and satellite slots combine). A function-scope date struct or a
   union with the satellite buffer gives +12, but then cse shares `&q` across the QoS block and two more pseudos spill
   (frame 0x16c). The counter as `&&` tests (folds to `movt`/`and`), other field types and cse flags were tried.
-- `CGpsLog::instance` (0x8062540): the original reloads the guard and pointer addresses after the `new` call where
-  ours keeps the guard address in `r8`; an explicit guard, a function-local static, an early return and
-  `__builtin_expect` give the same.
 - `CDummyCh5::process` (0x8060864): 40 of 152 (down from 121 of 154) with `o1`/`o2` separate locals and `int ret = 0; return ret;`; left is `mov #0, r8` hoisted above `if (ch5StdTrace == 0)` vs CSE reusing `ch5StdTrace` as 0 inside the `if` (`volatile`, `switch`, CSE flags, `int debugInfo` tried).
 - `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
   returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
@@ -523,7 +519,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   and all pairs of 60 flags give no copy; an address-taken counter gives it but then the loop is not reduced.
 - `CMutex::timedLock` (0x80820b4): 88 of 104; loop hoists `200000000ULL` into callee-saved regs where original
   reloads it per call and keeps `&pthread_mutex_lock` in r13 (frame 8 bytes). The empty
-  `init` (0x80822e8) stays asm: defined in C it is const and its calls vanish.
+  `init` (0x80822e8) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
 - `CSemaphore::wait` (0x8081c94, `sem_trywait` with an errno `switch`, then a 5 s `TimerTimeout` and `sem_wait`
   loop): 247 of 266; the original frame is 12 bytes (ours 20) and the `trywait` success test branches to the
   return (`bt.s`). Case orders and where the 64-bit timeout local lives tried; `semTimeout` is `.rodata`
