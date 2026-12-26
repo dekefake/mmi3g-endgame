@@ -39,6 +39,9 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   (`-fno-rerun-cse-after-loop`), `CIOSObject.cc` with `-funswitch-loops` too; try both on a parked loop. The
   build reads flags from the unit's `layout/ndr.cobjects` line, `ndrcheck.py` from its `cflags` comment: change both. List entries have constructors:
   `Entry e(key, obj)` and `Entry e(mData[n])` give the store order that separate member assignments do not.
+- `-fno-rerun-cse-after-loop` is the whole project's flag: every unit matches with it except one function each in `CDiagState.cc`,
+  `CHfsDevice.cc` and `CIOSRoot.cc` (0x80886ec, 0x808453c, 0x8048e1c). Use it for every parked function; most drafts here were tuned
+  without it, so a plain rewrite does better than the draft. An address loaded again in or behind a loop is its sign.
 - `tools/ndrcheck.py <source>` compiles a source as the build does and compares every `FUN_` with the firmware,
   pool words and string literals included (`--dis FUN_x`: ours left, firmware right).
 
@@ -741,7 +744,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `mcPutV`): 252 of 296 with `len = 0` declared before the `mcGetBuffer` call; the original copies `p` into the
   register of `flags` for the `memcpy` source and keeps `room - n` and `p + n` apart; a `msg` copy, `end` pointer
   and declaration orders tried.
-- `CTextParser` (draft `src/ndr/park/CTextParser.cc`): the list readers 0x806bb28/0x806bd70 (first drafts). The
+- `CTextParser` (draft `src/ndr/park/CTextParser.cc`): the
   tokenizer 0x806d010 (C): 105 of 134, control flow close; the original loads `t->cur` before the null tests and
   compares the found flag with `== 1`. `next` (0x806cd88, token-name table 0x8093444 of 18 entries): 152 of 170,
   the flow matches but ours spills the token pointer to the frame where the original keeps it in r12.
@@ -817,12 +820,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (6 insns late) scheduling in `sched2` remain. Ruled out: all 24 permutations of `x2e/gstValid/x2a/resValid`,
   `s48` store positions, moving `resValid` after `x34..satValid`, `-fschedule-insns`, `-fno-web`,
   `-frerun-cse-after-loop`, `-fregmove`.
-- `CTextParser::parseList` (0x806bb28) and `parseIdList` (0x806bd70): down from 79/98 and 89/96 to 28 of 102 (with
-  `-fno-rerun-cse-after-loop`, `out/CTextParser_parseList.cc`) and 30 of 98 (default flags, `out/CTextParser_parseIdList.cc`)
-  using early `return -1;` guards and `int n = 0;` after the 3rd `token` call. Left: ours copies `&strtol` to `r12`
-  and puts `t` in `r13`, whereas the original puts `t` in `r11`/`r10`, clobbers `r9` (`&strtol`) with `n = 0`, and
-  reloads `&strtol` into `r13` at loop entry. Ruled out: `while` vs `do-while`, `t[4 + n]` vs `*++q`, `TokList`
-  struct, `-fweb`, `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`.
 - `CInLVM::initializeLVM` (0x8055ac8): `snprintf` in the park draft was missing its first `%s` arg `tok[0]` (5 args:
   `tok[0], tok[1], mVariant, tok[0], user`); fixing that + `-fno-rerun-cse-after-loop -fno-if-conversion
   -fno-cse-skip-blocks` drops it from 212/304 to 41 of 304 (exact size 304, `out/CInLVM_initializeLVM.cc`). Left:
