@@ -14,6 +14,7 @@ void *operator new(unsigned n) throw();
 void closeLog() __asm__("FUN_0806adfc");
 CContainer *rootObject() __asm__("FUN_08048abc");
 void dumpIds(CContainer *root, const char *file) __asm__("FUN_08048f8c");
+extern const char *buildTime __asm__("d_08099790");
 extern char dumpFile[] __asm__("d_08099578");
 
 class CConfigLogger {
@@ -79,6 +80,7 @@ public:
     long mDebugLevel;
     char mAuthor[256];
     char mProject[256];
+    const char *project() const { return mProject; }
     char mBuildDate[256];
     CSemaphore mSem;
 };
@@ -175,6 +177,25 @@ int CConfig::convertConfig()
     debugErr("CConfig::convertConfig: required time %ld ms for %ld read tokens\n", getTimeMs() - start, mTokens);
     closeLog();
     return -1;
+}
+
+void CConfig::postProcess()
+{
+    CContainer *root = rootObject();
+    lock(id());
+    CIOSObject *major = root->member(0x200fa);
+    major->update(CValue(2u), -1);
+    CIOSObject *minor = root->member(0x200fb);
+    minor->update(CValue(4u), -1);
+    CIOSObject *build = root->member(0x200fc);
+    build->update(CValue(buildTime), -1);
+    root->member(0x200fd)->update(CValue(1), -1);
+    root->member(0x200fe)->update(CValue(4), -1);
+    CIOSObject *project = root->member(0x200ff);
+    project->update(CValue(mCmd.project()), -1);
+    unlock();
+    CTrace::instance()->point(0x578, 6);
+    CTrace::log(5, "v%d.%d, build at: %s (utc)\n", major->value(-1).ushortValue(), minor->value(-1).ushortValue(), (char *)build->value(-1).payload());
 }
 
 int CConfig::threadInit()

@@ -453,24 +453,4 @@ int CCommandProcessor::processCreate(int *tok)
 }
 
 /* asmtree-syms: _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1Ei=0x080484b4 _ZN6CValueC1Ej=0x08048434 */
-extern const char *buildTime __asm__("d_08099790");
-
-void CConfig::postProcess()
-{
-    CContainer *root = rootObject();
-    lock(id());
-    CIOSObject *major = root->member(0x200fa);
-    major->update(CValue(2u), -1);
-    CIOSObject *minor = root->member(0x200fb);
-    minor->update(CValue(4u), -1);
-    CIOSObject *build = root->member(0x200fc);
-    build->update(CValue(buildTime), -1);
-    root->member(0x200fd)->update(CValue(1), -1);
-    root->member(0x200fe)->update(CValue(4), -1);
-    root->member(0x200ff)->update(CValue(mCmd.mProject), -1);
-    unlock();
-    CTrace::instance()->point(0x578, 6);
-    CTrace::log(5, "v%d.%d, build at: %s (utc)\n", major->value(-1).ushortValue(), minor->value(-1).ushortValue(),
-                (char *)build->value(-1).payload());
-}
 
