@@ -38,7 +38,7 @@ public class VolumePopupScreen {
         LabelCellWidget unavailable = new LabelCellWidget();
         unavailable.setAlignment(2, 0, 0, -1);
         unavailable.setTextId(VolumePopupTexts.UNAVAILABLE);
-        ContainerCellWidget titleRow = VolumePopupScreen.row(basic ? 9 : 18, basic);
+        ContainerCellWidget titleRow = VolumePopupScreen.row(basic ? 11 : 18, basic);
         titleRow.add(title);
         titleRow.add(unavailable);
         ImageCellWidget speaker = VolumePopupScreen.icon(9127);
@@ -53,7 +53,7 @@ public class VolumePopupScreen {
         number.setModelID(SystemModelBank.VOLUME_POPUP_RANGE);
         ImageCellWidget mute = VolumePopupScreen.icon(9128);
         mute.setAlignment(2, 0, basic ? 7 : 8, -1);
-        ContainerCellWidget levelRow = VolumePopupScreen.row(basic ? 31 : 63, basic);
+        ContainerCellWidget levelRow = VolumePopupScreen.row(basic ? 32 : 63, basic);
         levelRow.add(speaker);
         levelRow.add(bar);
         levelRow.add(number);
