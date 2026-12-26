@@ -13521,3 +13521,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A call address, or the argument moves around a call, pick other registers than the original**: flip the callee's return type between `void`
   and `int`; an unused result still sets r0 for regrename. It alone matched ndr's `processOperation` (`addOperand` returns `int`), so sweep
   every callee of a near miss.
+- **A load of a parameter or local moved past a store through a pointer** (`-fno-strict-aliasing` code, where the store should block it): the
+  variable is `const`. An address-taken `const unsigned count` is `RTX_UNCHANGING`, so no store conflicts with it. Try `const` on every
+  parameter and local first (ndr's `CValue` list constructor, 23 of 106 to 0).
+- **A second copy of a value kept in its own register across an `if`**: cse looks past `p = 0; if (c) p = f();` and folds the copy, but not past
+  `p = c ? f() : 0;` (ndr's `CValue::doSet`).
+- **`ret = 1` stored to the frame and read back at a shared exit**: the failure call is written in the `else` of every nested `if`
+  (cross-jumping merges the copies), not once behind an early `return ret` (ndr's `CValue::doSet`).

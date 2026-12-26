@@ -124,6 +124,19 @@ void GyroKalman::ResetBias()
     mBiasReset = 1;
 }
 
+int GyroKalman::HeadingDeg()
+{
+    int d;
+
+    if (UseGps())
+        d = 90 - (int)(mHeading * 57.295776f);
+    else
+        d = 90 - mHeadingDeg;
+    if (d < 0)
+        d += 360;
+    return d;
+}
+
 void GyroKalman::InitAll()
 {
     InitInput(1);

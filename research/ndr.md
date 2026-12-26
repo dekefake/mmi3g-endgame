@@ -500,10 +500,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CDiagnosis::CDiagnosis` (0x8067c7c, 1964 bytes, builds and registers the dynamic `CDiagState`s) is not written.
 - `CValue` (`CValue.cc`, 0x80469d0-0x80489c4): `doSet(type, sub, size, data)` (0x80470fc) stores a value through a
   realloc of the header and calls the virtual `update`, `touch` stamps `sub` with the time; every setter is
-  `doSet` plus `touch`. Parked: `doSet` 126 of 136 (the original spills `type`, `sub` and `ret` to a 12-byte
-  frame and keeps a second copy of `size + 8` for the `m12` store; a separate `cap` local copy-propagates away)
-  and the list constructor (0x80487c0) on
-  first drafts (frame layout and case-body order). The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
+  `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
 - `CIOSRoot::start` (0x8048b50): the original addresses `mStarted` (+0x210) as `@(r0,this)` at every use and
   reloads it after the store; ours shares a `this + 0x1fc` base. `volatile` (field or casts) keeps the base.
@@ -591,9 +588,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `mDecValid = 0` from a fresh zero after the alignment join; `-fno-cse-skip-blocks` gives that, in the source an
   `else mCur = e;` arm comes closest.
 - `CGpsCheck::Reset` (0x80796d8, draft `src/ndr/park/GpsCheck.cc`): 9 of 52, see the neon3 notes.
-- `GyroKalman::HeadingDeg` (0x806f40c, draft `src/ndr/park/GyroKalman.cc`): 13 of 52 with the gps test through an
-  inline `UseGps()` and `d = 90 - d` after the branch; the original reloads `__fpscr_values` for the mode restore
-  where ours reuses the pointer (`add #-4`/`add #4`). A `Compass()` helper and negated forms tried.
+- `GyroKalman` (draft `src/ndr/park/GyroKalman.cc`):
   `CWScaleCalib::Init` (0x8074358) 55 of 88: the original stores the scale through the `mQuality` address minus 8
   and reloads it for `fabsf`, ours passes the stored value (a local and the direct form tried). `CWScaleCalib::Set`
   (0x8074e5c) 49 of 120 with `int ok = (v > 0.0f) & (q >= 1 && q <= 10)` and the stores in the order `mWScale`,
@@ -822,12 +817,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (6 insns late) scheduling in `sched2` remain. Ruled out: all 24 permutations of `x2e/gstValid/x2a/resValid`,
   `s48` store positions, moving `resValid` after `x34..satValid`, `-fschedule-insns`, `-fno-web`,
   `-frerun-cse-after-loop`, `-fregmove`.
-- `CValue::CValue(unsigned, unsigned)` (0x80487c0, list ctor): down to 23 of 106 (exact size 106, `out/CValue_listCtor.cc`)
-  with `CValueHeader *h = mHdr; unsigned n = h ? h->size + 8 : 0; memcpy((char *)h + n, ...)` (39/106 with `unsigned
-  zero = 0;` at function top and a `for` loop). Loop body matches byte-for-byte; left are `mov.l r6,@(8,r14)` 2 insns
-  early and `mHdr->size = 4;` before `cmp/hs` instead of in `bt.s`'s delay slot. Ruled out: `static inline` helpers,
-  `while`/`do-while`, local copies of `count`/`elemSize`, `-frerun-cse-after-loop`, `-fno-web`, `-fno-unswitch-loops`,
-  `-fschedule-insns`, `-fno-schedule-insns2`, `-fstrict-aliasing`.
 - `CTextParser::parseList` (0x806bb28) and `parseIdList` (0x806bd70): down from 79/98 and 89/96 to 28 of 102 (with
   `-fno-rerun-cse-after-loop`, `out/CTextParser_parseList.cc`) and 30 of 98 (default flags, `out/CTextParser_parseIdList.cc`)
   using early `return -1;` guards and `int n = 0;` after the 3rd `token` call. Left: ours copies `&strtol` to `r12`

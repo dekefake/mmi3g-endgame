@@ -875,6 +875,66 @@ int CValue::add(int delta, unsigned idx)
     return ret;
 }
 
+CValue::CValue(const unsigned count, const unsigned elemSize)
+    : mHdr(0), mValue(0), m12(0)
+{
+    init(count * (elemSize + 8) + 4);
+    if (mHdr != 0) {
+        mHdr->type = 9;
+        memcpy(mHdr ? (char *)mHdr + 8 : 0, &count, 4);
+        mHdr->size = 4;
+        const unsigned zero = 0;
+        for (unsigned i = 0; i < count; i++) {
+            CValueHeader *h = mHdr;
+            unsigned n = h ? h->size + 8 : 0;
+            memcpy((char *)h + n, &zero, 4);
+            mHdr->size += 4;
+            h = mHdr;
+            n = h ? h->size + 8 : 0;
+            memcpy((char *)h + n, &elemSize, 4);
+            mHdr->size += elemSize + 4;
+        }
+        touch();
+    }
+}
+
+int CValue::doSet(short type, unsigned sub, unsigned size, const void *data)
+{
+    int ret = 0;
+
+    if ((data != 0 && size != 0) != 0) {
+        int ok = 1;
+        unsigned need = size + 8;
+        if ((unsigned)m12 < need) {
+            unsigned cap = need;
+            CValueHeader *p = mHdr != 0 ? (CValueHeader *)realloc(mHdr, need) : 0;
+            if (p != 0) {
+                m12 = cap;
+                mHdr = p;
+            } else {
+                ok = 0;
+                CTrace::instance();
+                CTrace::point(0x578, 5);
+                CTrace::log(1, "CValue::doSet realloc failed! Need %d bytes.\n", need);
+            }
+        }
+        void *dst;
+        if (ok != 0 && (dst = payload()) != 0 && mHdr != 0) {
+            mHdr->type = type;
+            mHdr->sub = sub;
+            mHdr->size = size;
+            memcpy(dst, data, size);
+            update(size, data);
+            ret = 1;
+        } else {
+            setType(0);
+        }
+    } else {
+        setType(0);
+    }
+    return ret;
+}
+
 void CValue::resize(unsigned n)
 {
     unsigned need = n + 8;
