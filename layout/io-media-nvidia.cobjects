@@ -2092,7 +2092,7 @@
 0820c660 src/io-media-nvidia/nv_ats_obj_ctor.cc
 0820c8e0 src/io-media-nvidia/nv_gm_ctl_init.cc
 0820c9a0 src/io-media-nvidia/nv_navinit.cc
-0820cf00 src/io-media-nvidia/nv_nav_bookmark.cc
+0820caa0 src/io-media-nvidia/nv_nav_bookmark.cc
 0820d1e0 src/io-media-nvidia/nv_navctl.cc
 0820d320 src/io-media-nvidia/nv_navctl_go.cc
 0820d620 src/io-media-nvidia/nv_navctl_ops.cc
@@ -2104,6 +2104,7 @@
 0820f4e0 src/io-media-nvidia/nv_nav_ptt.cc
 0820f5c0 src/io-media-nvidia/nv_nav_next.cc
 0820f900 src/io-media-nvidia/nv_nav_link.cc
+0820fb60 src/io-media-nvidia/nv_nav_resume_saved.cc
 0820ff60 src/io-media-nvidia/nv_nav_menu.cc
 08210b60 src/io-media-nvidia/nv_nav_jump_track.cc
 08210e00 src/io-media-nvidia/nv_nav_resume.cc
