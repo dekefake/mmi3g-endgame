@@ -49,11 +49,10 @@ mkdir -p c objs
 : > cobjects.txt
 : > extern.txt
 : > placement.txt
-: > cplace.txt
 awk '$1=="export" {print $2}' "$link" | sort -u > exports.txt
-while read -r addr src rest; do
-    case $addr in ''|'#'*) continue ;; esac
-    name=c_$addr
+compile() {
+    local addr=$1 src=$2 rest=$3
+    local name=c_$addr sections flags path cc cflags asflags linkonce lsda f
     sections=
     flags=
     for f in $rest; do
@@ -107,8 +106,25 @@ while read -r addr src rest; do
         comm -23 - exports.txt | sed 's/^/\t.hidden /' >> "c/$name.s"
     rm "c/$name.tmp.o"
     "${as[@]}" --isa=sh4 "${asflags[@]}" -o "c/$name.o" "c/$name.s"
-    echo "$name c/$name.o $addr$sections" >> cplace.txt
+    echo "$name c/$name.o $addr$sections" > "c/$name.cplace"
+}
+jobs=0
+names=()
+while read -r addr src rest; do
+    case $addr in ''|'#'*) continue ;; esac
+    if [ "$jobs" -ge "${BUILD_JOBS:-4}" ]; then
+        wait -n
+        jobs=$((jobs - 1))
+    fi
+    names+=("c/c_$addr.cplace")
+    compile "$addr" "$src" "$rest" < /dev/null &
+    jobs=$((jobs + 1))
 done < "$cobjects"
+while [ "$jobs" -gt 0 ]; do
+    wait -n
+    jobs=$((jobs - 1))
+done
+printf '%s\0' "${names[@]}" | xargs -0 cat > cplace.txt
 if [ -f "$pinned" ]; then
     python3 -I "$root/tools/pinned.py" --link "$link" --pinned "$pinned" --objects cplace.txt --ld "$ld" \
         "$ifs/mnt/ifs-root/sbin/io-media-nvidia" io-media-nvidia
