@@ -36,10 +36,6 @@ public class SettingsScreenEndgame {
         menuWidget.add(textCheckBoxWidget3);
         menuWidget.add(textSubmenuWidget2);
         menuWidget.add(textSubmenuWidget);
-        String[] stringArray = EndgameInfo.lines();
-        for (int i = 0; i < stringArray.length; ++i) {
-            menuWidget.add(new TextSubmenuWidget(stringArray[i]));
-        }
         return SettingsScreenEndgame.screen(settingsScreenFactory, 110107, EndgameInfo.TITLE, new AbstractWidget[]{menuWidget}, new HMIView[]{textCheckBoxWidget, textCheckBoxWidget2, textCheckBoxWidget3}, textSubmenuWidget2);
     }
 
@@ -52,14 +48,15 @@ public class SettingsScreenEndgame {
     }
 
     public static Screen endgameProject(SettingsScreenFactory settingsScreenFactory) {
+        String[] stringArray = EndgameInfo.lines();
         FileImageWidget fileImageWidget = new FileImageWidget(100, 122, 600, 198, EndgameInfo.QR);
-        return SettingsScreenEndgame.screen(settingsScreenFactory, 110108, "Project page", new AbstractWidget[]{fileImageWidget, SettingsScreenEndgame.url(326, "github.com/rtammekivi/"), SettingsScreenEndgame.url(362, "mmi3g-endgame")}, new HMIView[0], null);
+        return SettingsScreenEndgame.screen(settingsScreenFactory, 110108, "Project page", new AbstractWidget[]{fileImageWidget, SettingsScreenEndgame.line(322, "github.com/rtammekivi/mmi3g-endgame"), SettingsScreenEndgame.line(352, stringArray[0] + ", " + stringArray[2]), SettingsScreenEndgame.line(382, stringArray[1])}, new HMIView[0], null);
     }
 
-    private static LabelWidget url(int n, String string) {
-        LabelWidget labelWidget = new LabelWidget(100, n, 600, 36);
+    private static LabelWidget line(int n, String string) {
+        LabelWidget labelWidget = new LabelWidget(100, n, 600, 30);
         labelWidget.setAlignment(2, 5);
-        labelWidget.setFonts(FontFactory.getFonts(2));
+        labelWidget.setFonts(FontFactory.getFonts(3));
         labelWidget.setText(string);
         return labelWidget;
     }
