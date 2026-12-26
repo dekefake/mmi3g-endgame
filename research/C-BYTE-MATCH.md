@@ -13521,3 +13521,13 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A call address, or the argument moves around a call, pick other registers than the original**: flip the callee's return type between `void`
   and `int`; an unused result still sets r0 for regrename. It alone matched ndr's `processOperation` (`addOperand` returns `int`), so sweep
   every callee of a near miss.
+
+## Per-file flags that show in small functions (GCC 3.4 `-Os`, SSSProcess)
+
+- **A narrow value copied before it is changed in place** (`mov r4,r1; add #-40,r1`, or the result constant already in `r0` with
+  the parameter in `r3` and a copy of it in `r0`) where ours modifies the original register: try `-fno-regmove` in the file's
+  flags before other source shapes (`starrec/StarRecPhone_IsClass.c`).
+- **`return 0` after an early `return err`, where ours hoists `ret = err` over the test**: `-fno-if-conversion`
+  (`starrec/PNet_AddNode.c`).
+- `mov.b @p,r1; tst r1,r1; bt.s ...; extu.b r1,r1` is a plain `char c = *p` tested against 0 and compared later as
+  `(unsigned char)c`.
