@@ -42,6 +42,7 @@ import de.audi.tghu.settings.app.SettingsModelBank;
 import de.audi.tghu.settings.app.ie.ExportPasswordHandler;
 import java.io.File;
 import java.util.Calendar;
+import java.util.Date;
 import org.dsi.ifc.carkombi.DSICarKombi;
 import de.audi.atip.metrics.Metrics;
 import de.audi.atip.hmi.model.ListCell;
@@ -74,6 +75,7 @@ RangeListener {
     private String newSkin;
     DSICarKombi dsiCarKombi;
     CombiProcessor combiProcessor;
+    GpsClock gpsClock;
     LanguageProcessor languageProcessor;
     int lastmodeBrightness = -1;
     private Calendar dateCalendar = Calendar.getInstance();
@@ -207,6 +209,11 @@ RangeListener {
         this.modelPool.settingsResetTelephoneChoice.setChoiceListener(this);
         this.modelPool.settingsResetTunerChoice.setChoiceListener(this);
         this.modelPool.settingsResetSelectionButton.setButtonListener(this);
+        this.gpsClock = new GpsClock(this);
+        this.modelPool.timeZoneChoice.setChoiceListener(this);
+        this.showTimeZone();
+        this.modelPool.summerTimeChoice.setChoiceListener(this);
+        this.modelPool.summerTimeChoice.setValue(this.gpsClock.getSummer() ? 0 : 1);
         this.combiProcessor = new CombiProcessor(this);
         this.modelPool.displayBrightnessRange.setLimits(0, 10, 1, 5);
         this.modelPool.displayBrightnessRange.setRangeListener(this);
@@ -351,6 +358,16 @@ RangeListener {
                 this.updateRestartPending();
                 break;
             }
+            case 110203: {
+                this.gpsClock.setZoneIndex(n2);
+                this.showTimeZone();
+                break;
+            }
+            case 110204: {
+                this.gpsClock.setSummer(n2 == 0);
+                this.modelPool.summerTimeChoice.setValue(n2);
+                break;
+            }
             case 110131: {
                 this.combiProcessor.setDistanceUnit(n2);
                 if (SIMULATION) {
@@ -403,7 +420,7 @@ RangeListener {
                     }
                     default:
                 }
-                this.combiProcessor.setClockSource(n2);
+                this.combiProcessor.selectClockSource(n2);
                 if (SIMULATION) {
                     this.modelPool.settingsTimeTimeSourceChoice.setValue(n2);
                 }
@@ -904,6 +921,22 @@ RangeListener {
     public void processMessage(int n) {
         if (n == 2 && this.languageProcessor != null) {
             this.languageProcessor.processMessagelanguageChanged();
+        }
+    }
+
+    void showTimeZone() {
+        this.modelPool.summerTimeChoice.setStatus(this.gpsClock.hasSummer() ? 1 : 0);
+        this.modelPool.timeZoneChoice.setValue(this.gpsClock.getZoneIndex());
+    }
+
+    void applyClock(Date date, boolean bl) {
+        Framework.getSysApp().adjustClock(date);
+        if (bl) {
+            this.combiProcessor.setDate(date);
+        }
+        this.combiProcessor.setTime(date);
+        if (this.msgDis != null) {
+            this.msgDis.sendMessage(37);
         }
     }
 

@@ -33,6 +33,7 @@ import de.audi.tghu.hmi.view.TemperatureCellWidget;
 import de.audi.tghu.hmi.view.basic.SoftKeyWidgetBasic;
 import de.audi.tghu.hmi.view.basic.StatusBarWidgetBasic;
 import de.audi.tghu.hmi.view.basic.TimerWidgetBasic;
+import de.audi.tghu.settings.app.ClockTexts;
 import de.audi.tghu.settings.hmi.basic.FontFactory;
 import de.audi.tghu.settings.hmi.basic.SettingsScreenBag1;
 import de.audi.tghu.settings.hmi.basic.SettingsScreenBag2;
@@ -160,6 +161,11 @@ extends AbstractScreenFactory {
 
     public String getName() {
         return "HMISettingsBasic";
+    }
+
+    public String getText(int n) {
+        String string = ClockTexts.get(n);
+        return string != null ? string : super.getText(n);
     }
 
     public static HMIModel getModel(int n) throws NoSuchElementException {
@@ -5331,6 +5337,24 @@ extends AbstractScreenFactory {
                 }
                 if (SettingsScreenFactory.evaluateSettingsMainScreenTemperatureCellTemperatureShowValueCondition()) {
                     ((TemperatureCellWidget)hMIViewArray[2]).setFormat(0);
+                }
+                break;
+            }
+            case 110128: {
+                boolean bl = ((ChoiceModel)SettingsScreenFactory.getModel(110128)).getValue() == 0;
+                ((ComboBoxWidget)hMIViewArray[0]).setVisible(bl);
+                ((ComboBoxWidget)hMIViewArray[1]).setVisible(bl);
+                break;
+            }
+            case 110203: {
+                ((ComboBoxWidget)hMIViewArray[0]).setEnabled(((ChoiceModel)SettingsScreenFactory.getModel(110204)).getStatus() == 1);
+                break;
+            }
+            case 110205: {
+                if (((ChoiceModel)SettingsScreenFactory.getModel(110205)).getValue() == 0) {
+                    ((ComboBoxWidget)hMIViewArray[0]).setContent(new int[]{0, 2}, new int[]{ClockTexts.GPS, 117054});
+                } else {
+                    ((ComboBoxWidget)hMIViewArray[0]).setContent(new int[]{0, 1, 2}, new int[]{ClockTexts.GPS, 117053, 117054});
                 }
                 break;
             }
