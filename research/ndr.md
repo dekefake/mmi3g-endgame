@@ -728,10 +728,9 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (0x8066588, draft `src/ndr/park/CDrAdapter_init.cc`): 22 root values (0x205c6-0x205db, type 6 int or 8 float, with
   defaults) handed to `setParamI`/`setParamF` (0x8071c04/0x8071a0c) as parameters 100-404; 1586 of 1642 with inline
   read helpers, frame 72 against 80.
-- `CConfig::convertConfig` (0x806949c) and `processConfig` (0x8069730, draft `src/ndr/park/CConfig.cc`): 69 of 84
-  and 131 of 132. The original reads the parser as `@(0x470, this)` and builds the `this + 0x43c` base only after
-  `getTimeMs`; with `-fno-rerun-cse-after-loop` the head matches (51 of 86), but then the base is recomputed after
-  the loop and the factory address is `+0x43c + 32` where the original loads `0x45c`.
+- `CConfig::processConfig` (0x8069730, draft `src/ndr/park/CConfig.cc`): with `-fno-rerun-cse-after-loop` and `return r`
+  in the early exit 4 lines left: the original loads the `process` address before the `mCmd` offset, and the parser
+  after storing `m46c`.
 - Multicore client (draft `src/ndr/park/mcdebug.c`): `mcOpenChannel` (0x806d970) 134 of 320: needs `memcpy(buf, root, len)` with
   `len` a variable (a constant 19 is inlined) and an `int c = ch` copy for the names path; left is register
   allocation around `len + strlen(n) + 1`. `mcFlushAll` (0x806de34) 185
@@ -830,8 +829,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `gGyroExternal == 0` arm (144 hw vs 112); `-fno-reorder-blocks` drops to 83 of 110 with `if/else` on `mQ[0]`,
   leaving `&mQ[0..2]` CSE'd into `r6/r7/r3` instead of `@(r0,r4)`. Ruled out: ternary/`if`/`else`, `mQ[4]=mQ[5]=1.0f`,
   `*=`, CSE/web/unswitch/if-conversion/crossjumping flags.
-- `CConfig::convertConfig` (0x806949c),
-  `cfgTrim` (0x806d2c4), `CIOSRoot::start` (0x8048b50), `CDrLogCodec::Begin`
+- `cfgTrim` (0x806d2c4), `CIOSRoot::start` (0x8048b50), `CDrLogCodec::Begin`
   (0x8067250), `CDrFrame::convert` (0x8063f6c),
   `CSensorPhalanx::Mode` (0x8072884), `mcCmdSetLevel` (0x806e22c), `CResMgr::devctl`
   (0x8082d3c), `CValueQueue::write` (0x808782c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
