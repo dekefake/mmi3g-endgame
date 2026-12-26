@@ -2827,8 +2827,8 @@ they wait for a separate agent with a fresh approach.
 
 - `CVts_Atrt`, `CVmgi_Mat`, `CSappti`, `CAtsi_Mat` and `CAmgi_Mat` (0x82901a0..0x8291420) are in C, one object each
   like the other IFO tables. `sr_stream` slot 9 reads bits (`read(n)`), slot 13 skips bits; a `throw` of a status
-  needs `int err;` declared first for the frame slot order. `FUN_08291420` (a `switch` over string tables) is
-  referenced nowhere. `nv_enum_drives.cc` is `CNvSpecialFolders::EnumDrives` (0x8292340, NvSpy has another version),
+  needs `int err;` declared first for the frame slot order. `nv_special_folder.cc` (0x8291420) is
+  referenced nowhere; it calls the out-of-line mutex helpers of `nv_enum_drives.cc`, which exports them. `nv_enum_drives.cc` is `CNvSpecialFolders::EnumDrives` (0x8292340, NvSpy has another version),
   which fills a `std::vector<NvDrive>` (`int` and two `CNvUnicode`); its `_M_insert_aux` (0x8293aa0) and
   `__uninitialized_copy_aux` (0x8294b00) are `isv_ent_*.cc`. The inliner's budget runs out inside it, so
   `__gthread_mutex_lock`/`unlock` and `~allocator` stay calls. Its `not; cmp/pz` test with the success path falling
