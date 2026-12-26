@@ -2105,12 +2105,14 @@
 0820f5c0 src/io-media-nvidia/nv_nav_next.cc
 0820f900 src/io-media-nvidia/nv_nav_link.cc
 0820ff60 src/io-media-nvidia/nv_nav_menu.cc
+08210b60 src/io-media-nvidia/nv_nav_jump_track.cc
 08210e00 src/io-media-nvidia/nv_nav_resume.cc
 08211520 src/io-media-nvidia/nv_nav_err.cc
 082118e0 src/io-media-nvidia/nv_nav_ret.cc
 08211a80 src/io-media-nvidia/nv_nav_seek_a80.cc
 08211ae0 src/io-media-nvidia/nv_nav_seek_ptt.cc
 08211ca0 src/io-media-nvidia/nv_nav_seek_pg.cc
+08211dc0 src/io-media-nvidia/nv_nav_play_program.cc
 08212180 src/io-media-nvidia/nv_ats_continue.cc
 08212760 src/io-media-nvidia/nv_ats_seek.cc
 08212920 src/io-media-nvidia/nv_ats_range.cc
