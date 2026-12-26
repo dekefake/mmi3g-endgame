@@ -690,6 +690,7 @@
 0809a390 src/SSSProcess/saip/SAIPDbgData_DeRegisterCallbacks.c
 0809a3fc src/SSSProcess/saip/SAIPDbgData_Reset.c
 0809a450 src/SSSProcess/saip/SAIPDbgData_DeInit.c
+0809a570 src/SSSProcess/saip/SAIPDbgData_SetSSECallback.c
 0809a680 src/SSSProcess/saip/SAIPDbgData_DumpSrcChannels.c
 0809a77c src/SSSProcess/saip/SAIPDbgData_SetMode.c
 0809a86c src/SSSProcess/saip/SAIPDbgData_Dump.c
@@ -715,6 +716,7 @@
 0809b368 src/SSSProcess/SAIPSrc_1277.c
 0809b3dc src/SSSProcess/saip/SaipEventLists_SendParams.c
 0809b424 src/SSSProcess/uniaudioreader/uar_svccomp.c
+0809b9c0 src/SSSProcess/uniaudioreader/uar_stop.c
 0809bb40 src/SSSProcess/uniaudioreader/uar_syscall_thread.c
 0809be3c src/SSSProcess/uniaudioreader/uar_deinit.c
 0809c4bc src/SSSProcess/uniaudioreader/uar_init.c
