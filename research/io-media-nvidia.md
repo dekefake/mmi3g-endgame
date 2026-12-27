@@ -633,7 +633,9 @@ they wait for a separate agent with a fresh approach.
   ours duplicates the epilogue for the first return. One combined `if` for the four checks is no closer. The
   mode struct is zeroed from +12 and then assigned (`= {1, w, h}`), the monitor maps 0-3 to 1, 2, 3, 0.
   hp27: strict aliasing is 588 (from 559); a virtual base on `NvRenderCb` under `-fno-strict-aliasing` is 556, on `CNvmRenderManagerBase` 559.
-  neon4: down to 8/800 (`first at +0x11e`) with default flags (`-O2 -fomit-frame-pointer -frename-registers`, no asm/volatile).
+  neon4: down to 8/800 (`first at +0x11e`) with default flags (`-O2 -fomit-frame-pointer -frename-registers`, no asm/volatile). Left: the original stores
+  `r.size` before `rect.pos`, with width and height in r11/r13. Ruled out: every order of the five rect statements, set/point/size helpers and
+  constructors, field types of `NvPoint` and `direct`, callee return types.
   Matched 792/800 halfwords (lines 1..144 and 159..800 byte-identical): four separate `if (__builtin_expect(..., 0)) return 0x8000000f;`,
   plain `if (nv_trace_guard == 0)`, `if / else if` chains for both `c->monitor` blocks, `CNvmRenderManager::SetOutput` with virtual
   `NvRenderIf::create(..., c->direct ? this : 0, c->direct == 0, rp->size.w, rp->size.h, &info)` (cast after ternary gives the null-safe
@@ -1237,7 +1239,11 @@ they wait for a separate agent with a fresh approach.
 ## NVIDIA DSP API and IPC (0x8146d40 on)
 
 - q3.3 C++. `__builtin_memset(e, 0, sizeof(ShmEntry))` gives the 28-byte entry init in shm_attach; the NV12 size
-  helper needs `-fno-strict-aliasing`. Left in asm: `FUN_08147dc0`.
+  helper needs `-fno-strict-aliasing`.
+- `FUN_08147dc0` (`park/nvma_yuv_surf_upload.cc`, YUV surface upload, 442 of 656, right size): calls, switch and arms agree. gcse shares
+  the addresses of `r.y0`, `r.x1` and `r.y1` between the clip code and the copy arms, which takes r8, r10 and r11; the original computes
+  them again in each arm and has `src` in r10, `fourcc` in r11. Ruled out: `-fno-gcse` (640), a clip or shift helper, a
+  pointer to `r` in the arms, the setup or both, the order of the locals and of the cases.
 - The DSP callees at 0x08159xxx return `int`; declaring them `void` swaps callee-saved registers in their callers.
 - `dsp_amixer_create.cc`: `FUN_081598a0` takes the slot id pointer as a third argument (`&(*out)->id`),
   `FUN_08159600` returns `void` there, and the size is read through the message pointer (`r->size`). The rename
@@ -1305,11 +1311,6 @@ they wait for a separate agent with a fresh approach.
 
 - q3.3 C++; RM control messages go through `FUN_0815a4a0`/`FUN_0815b060`/`FUN_0815b5a0`. `d_082c5438` is
   `d_082c53f8 + 64`; declaring it so gives the original's `mov.l @(0,rN)` loads.
-- `FUN_0814e040` (`park/nvma_dev_open.cc`, device open, 133 of 640, right size): every local is declared at the top in slot
-  order, the 36-byte clears are `memset`, the alloc message's name is a 64-bit pointer aligned to 8. Matches up to the
-  channel message; from its error arm on (`d_082c53f8` in r5, ours r0) registers and the order inside each message
-  block differ. Field order `type, x24, x28, x32, x52, x36, x44` is the only one found that matches that message. Ruled out: error arms as
-  `goto`, helper or full; other orders of the blocks before it; `{ 0 }`, a constructor or a pointer for the clears; the usual flags.
 - `nvma_heap_alloc.cc`: the `id == 1` arm out of line at 0x814f020 with its own caps compare is the plain test
   in `if (id == 1)`, the other arm `id = 1; unsigned int c = d->caps;` before the same test; `d->handle` is an `int`
   (as `long` its load no longer waits for the `int` store `m[0] = d->client`).
@@ -1350,7 +1351,7 @@ they wait for a separate agent with a fresh approach.
   memcpys `extra` bytes when non-zero, called with `out = 0, extra = 0`; the `mov #0; tst` lookup from a `static
   inline nvrm_find(id, dev)` returning the node or 0. The RM control senders (`nvrm_query.cc`, `nvrm_program.cc`) keep the
   pointers as `unsigned long long` and take the data address once in the alloc case and again after the `switch`.
-  `FUN_08159c00`, `FUN_0815a4a0`, `FUN_0815b060` (large) stay in asm.
+  `FUN_08159c00`, `FUN_0815a4a0` (large) stay in asm.
 - `nvrm_open.cc`: the version struct's `c` takes the first `devctl`'s zero argument through an r9-pinned `zero`
   (the second `devctl` gets a plain `0`), and the version test reads the high word as `((int *)&v.a)[1]`.
 
