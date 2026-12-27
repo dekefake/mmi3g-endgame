@@ -13550,3 +13550,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Two sibling loops with the same body, one of them with two registers swapped**: the source declared the shared variables once, at the top of
   the function (`unsigned p, v; T *w;`), and used them again after the loops too. One pseudo then covers every use (io-media-nvidia's
   `nvma_ring_pack`).
+- **A frame area no instruction touches, with spill slots above it**: a local array used only with constant indices. Cse forwards every read and
+  flow deletes the dead stores, so it looks like scalars. Write `double t[9]`, not nine variables (io-media-nvidia's `nv_mat3_invert`).
