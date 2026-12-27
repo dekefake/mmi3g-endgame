@@ -14354,3 +14354,14 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **The separate zero of an inner line loop behind `trace.isEnabled(8)`** (`mov #0,r8` for the index, `mov #0,r2; cmp/ge r1,r2` for the first test) and the
   short form in the other arm: not an `if`/`else`, but a flag that is cleared first, as in the other `set...` functions:
   `bool isShort = true; if (trace.isEnabled(8)) { isShort = false; CNavStringList lines; ... } if (isShort && trace.isEnabled(64)) ...`.
+- **Look for one variable with two jobs** before permuting registers. Two values in the same callee-saved register, in different parts of a function, are
+  often one source variable: the inner index and the later count (`tmcCombineEvents`), the text and what is left of it (`source = copyText(..., source)`,
+  `sendEvent`). Splitting them moves every other register.
+- **A zero register set at the top and then used for other things** (`mov #0,r8` before the first call, `mov.b r8,@r14`): a variable declared with `= 0`
+  and only set again deep in a loop (`unsigned programme = 0;` in `tmcParseParameters`). It must be set twice, or constant propagation removes it.
+- **`extu.b` before the `tst` of an `a || b`**: the condition is `bool`. The firmware without it is C, or an inline helper that returns `int`
+  (`hasBoth` in `tmcFormatEvent`).
+- **Loop body in front of the loop that finds it**, entered by `bra`: a `for` inside a `do ... while` whose body always leaves
+  (`for (i = n - 1; i >= 0; i--) { ...; return; }`, `scoutJoinTrees`). No `add #4,r15` after a last variadic call: `return` stands right behind the call.
+- **Trace arguments read before `add #-4,r15`**: name each argument first (`int count = events.size(); ... trace.debug(..., count, ...)`, `onMessages`).
+- **`*(keys + i)` walks a pointer** (`mov.l @r2+`) where `keys[i]` keeps an offset (`tmcAddLinkDelay`).
