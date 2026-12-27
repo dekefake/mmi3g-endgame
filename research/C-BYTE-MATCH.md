@@ -14341,3 +14341,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **The two halves of `(n >= 0) & (n <= size)` in swapped scratch registers** (`not` in r2, `movt` in r1): the result is a variable that is assigned
   again after the next call, `bool isComplete = ...; if (isComplete) { ...; isComplete = ...; }`. A value used in several blocks is allocated after the
   local ones, so the other half takes r1 first (`CGnLogTraceAdministration::trace`).
+- **A member passed to a call is loaded before the inner call of the same argument list** (`condition` in r8 across `formatTime(...)`): it comes from an
+  inline accessor, `getCondition(assertion)`. A plain member is loaded after it (`traceAssert`).
