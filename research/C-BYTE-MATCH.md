@@ -14012,3 +14012,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   two bytes, `enum sml_count { SML_COUNT_MAX = 0x7fff } __attribute__((packed))`: each such enum is an alias set of its own (`sml_SetCredData`).
 - **An insn issued a cycle early behind an empty `__asm__` barrier**: the barrier belongs between an address computation and its store. Bind the pointer
   (`register sml_u16a *pos __asm__ ("r1") = &out.pos; __asm__ (""); *pos = 0;`) (`sml_SetCredData`).
+- **Some elements of a local array re-read right after they were stored, others used from the register**: read the re-read ones through
+  `*(volatile float *)&d[1]`; cse still shares the address but not the value. Elements that come from a register and are first
+  stored late were locals (`float b = s[3];`) that never went into the array before (`vgDrawPath`).
+- **An integer argument loaded after the float ones**: the registers do not show the parameter order of a mixed prototype. Move the pointer behind the
+  floats in the prototype, and in the callee's definition too (`vgiStateSetPaint` in `vgDrawPath`).

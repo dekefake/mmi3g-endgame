@@ -293,6 +293,7 @@ object vgclearpath .text 0002878c 00028830
 object vgdestroypath .text 00028830 000288c4
 object vgremovecaps .text 000288c4 00028964
 object vgpathdata .text 00028964 00028cbc
+object vgdrawpath .text 00028cbc 000295a8
 object vgpathquery .text 000295a8 00029b24
 object vgpaintapi .text 00029b24 0002a150
 object vgformat .text 0002a150 0002a6ec
@@ -480,7 +481,6 @@ object hgscmd .text 00046e04 000474ec
 object hgsfd .text 000474ec 00047570
 object hgssend .text 00047570 00047644 .rodata 0004a820 0004a830
 object hgsdev .text 00047644 00047884
-name vgDrawPath 00028cbc
 name vgiRadialSpan 00034f14
 name vgiRasterCoverage 0003eb24
 name hgFontItalic 00047948

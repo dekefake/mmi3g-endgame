@@ -2,7 +2,7 @@
 
 Hybrid Graphics' Java binding library (`lsd/libhybrid.so`): the `fi.hybrid.a2dg` and `fi.hybrid.hwg` natives and
 the 2D/OpenGL ES engine behind them. `make libhybrid hnav` and `make libhybrid bnav` are byte
-identical. Everything is C except `vgDrawPath`, `vgiRadialSpan` and `vgiRasterCoverage` on both, and the engine's
+identical. Everything is C except `vgiRadialSpan` and `vgiRasterCoverage` on both, and the engine's
 constant tables, which come as asm from the firmware file.
 
 ## The Basic's build
@@ -17,7 +17,7 @@ same sources with another graphics backend. Files both compile are in `src/libhy
 | only on the Basic | 175 | 34344 |
 | only on the High | 20 | 0 (6112 on the High) |
 
-- The Basic has 1369 functions (1366 in C), the High 1214 (1211). 7 of the 51 changed functions differ only in `.bss`
+- The Basic has 1369 functions (1367 in C), the High 1214 (1212). 7 of the 51 changed functions differ only in `.bss`
   offsets and share their source.
 - `name <symbol> <address>` lines in a link description give the addresses of symbols still in asm, so a shared source
   needs no `__asm__("FUN_...")` label with one firmware's address. A name also exported by a linked library must not be
@@ -377,16 +377,6 @@ Thirteenth pass (last sweep; each entry one compiled draft plus at most two shap
 Fourteenth pass (the twelve entries without a draft; drafts in out/wip/hyb14/d):
 
 - 0x34f14 (radial gradient span, `vgiRadialSpan`): the first half (centre == focus) is nearly exact, the second has every code shape but 443 of 1388 insns off (registers and spills; 32 bytes longer). The original keeps `fx`, `ff` (then `g0`), `radius` (then `v0`) and `sx` in fr15, fr13, fr12, fr14 and spills `x1`, `y1` and both temporaries of `x1`; ours gives fr12-fr14 to `x1`/`y1`. Ruled out: ten forms of `-(2 * (radius * fx))`, new or shared variables for the scaled `fx`/`fy`/`ff`/`radius` (288 combinations), `g0` shared with `ff`, `v` with `v0`, `const` on the conversion helpers. Draft `out/drafts/vgradialspan-best.c` (worktree t3-28ac45fd)
-- 0x28cbc (`vgDrawPath`): `out/drafts/vgdrawpath-best.c` has the whole function, 947 vs 918 insns; the diff is the
-  first matrix. The original copies `matrices[0]` elements 0 to 5, sets 0, 0, 1 and cleans 0 to 8 in order, and there it
-  rereads 1, 2, 4, 5, 7, 8 from the stack while 0, 3 and 6 come from registers (3 and 6 are never stored first); in the
-  fill matrix 6 comes from the register too, in the stroke matrix 6, 7 and 8 are all reread. Copying six elements gives
-  a reread of all nine, copying all nine a reread of none. Ruled out: row, struct and pointer helpers, column order.
-  Seen since: elements 3 and 6 have no store before the clean at all and the address of their one store is computed at
-  that store, the six reread elements keep their address in a register or a slot from the copy on; whether the cleaned
-  value is stored as a float or as the integer follows from where that address ended up, not from the source. The
-  pointer set twice of `vgmatrixinvert.c` does not give the split here, neither in the copy, the affine row nor the clean
-  (all collapse to one form, 17 instructions worse); its named members are untried.
 
 Fifteenth pass (stroker, soft-float, VGU, keyed cache; drafts in out/drafts):
 - Stroker (`VGIStroker`, context block at `0xfc`..`0x224`), one file per function: `vgstrokestart.c` (`0x3a2a8`), `vgstrokeend.c`,
