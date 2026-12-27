@@ -14335,3 +14335,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   moves the jump one instruction up. Put them before that `mov.w`.
 - **The right variables spilled but in other slots**: list every slot with its accesses for both sides. Slots follow the pseudo numbers, so the first slot that is
   off names the variable whose declaration or extra copy is misplaced (`vgiRadialSpan`).
+- **A spilled value stored to its slot and never read, although nothing in the source uses it later**: a compare used it and lost its branch only after register
+  allocation. `if (test(x)) k = 188;` with `k` a spilled constant set once: reload drops the set (`k` is loaded as a constant at its use), the empty arm goes and
+  `flow2` deletes the compare with its loads, while the stores stay. An arm that is dead or folds earlier takes the compare along before allocation. This replaced
+  byte views and clobbering asm statements, which also shift the constant pool (`vgiRadialSpan`).
+- **`mov #92,r0` ahead of the constant in `mov.w K,r1; sub r2,r1; mov.l r1,@(r0,r14)`**: the subtrahend is the spilled result variable itself
+  (`s = bits >> 23; s = 188 - s;`); its address is an input reload. With a separate variable the address comes after the `sub` (`vgiRadialSpan`).

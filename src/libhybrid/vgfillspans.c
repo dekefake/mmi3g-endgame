@@ -126,7 +126,7 @@ extern void vgiSamplerSetup(VGISpanState *st, int *sampler, int *span, VGISpanIm
 extern void *hgProgramRun(void *cache, int id, const void *key, int n, void *out, void *buf, int size);
 extern void vgiRampTexelBase(VGISpanState *st, VGIColor16 *out, int x, int count, float dx, float dy, float offset, int y);
 extern int vgiRadialSpan(VGISpanState *st, VGIColor16 *out, int x, int count, int y, const float *center, const float *focus,
-    const VGIColor16 *ramp, const float *m, float radius);
+    const VGIColor16 *ramp, float radius, const float *m);
 extern void vgiTexelRepeatSetup(VGISpanState *st, void *program, int *sampler, int *span, VGIColor16 *out, int x, int count, int y,
     VGISpanImage *image, const float *m) __asm__("vgiRepeatSpanSetup");
 extern void vgiTexelSpanSetup(VGISpanState *st, void *program, int *sampler, int *span, VGIColor16 *out, int x, int count, int y,
@@ -336,7 +336,7 @@ void vgiFillSpans(int y, void *user, const unsigned *spans, int count)
                     break;
                 case 0x1b02:
                     vgiRadialSpan(st, colors + x, x, n, y, st->t.paint->center, st->t.paint->focus, st->t.paint->s.ramp,
-                        st->matrix, st->t.paint->s.radius);
+                        st->t.paint->s.radius, st->matrix);
                     break;
                 default: {
                     VGISpanImage *image = st->t.paint->s.texture->image;
