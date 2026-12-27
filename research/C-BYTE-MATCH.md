@@ -14510,3 +14510,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   loop note when `-fno-rerun-cse-after-loop` is given, so `while (0) ;` between the two uses reloads it (`CClientSocket::waitForData`). One
   saved register less can also make the epilogue small enough for bb-reorder to copy it to every exit.
 - `time.tv_sec = x / 1000; time.tv_usec = … - time.tv_sec * …` reloads the member; the firmware's form is a local `seconds` stored and reused.
+- **Every register of a `switch` is right but the blocks are placed in another order**: the block order comes from the edge weights, so two cases that
+  share a block in the firmware may be separate cases with the same text that were merged later (`case Int:`, `case Long:` and `case ULong:` each with
+  its own `memcpy`, `CValue::updateValue`; 720 case orders had failed). A jump table that starts at 0 or runs past the last useful value shows
+  explicit cases with a body equal to `default`'s: GCC drops a case that shares the `default` label.
