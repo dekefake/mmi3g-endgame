@@ -15045,3 +15045,5 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - **`x = 0` for a call-saved variable stands in a block of its own behind a call that two arms share**: one more arm ends in the same assignment. There
   sched2 moves it up over the calls, so the assembler shows it far earlier than the source has it. Move such an assignment through every
   position of each arm, behind the last call too (`ret = 0` behind `unlock()` in ndr's `CIOSSocket::iosWrite`, 99 to 0).
+- **The address of a local object kept in a call-saved register for its constructor and first use, but computed again for the destructor** (ours computes it each
+  time): the second loop pass moved it out of the loop. `-fno-rerun-cse-after-loop` stops that (ndr's `CIOSSocket::receive`).

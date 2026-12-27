@@ -111,11 +111,8 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   holds its client `CSocketBase` (+168), a receive buffer pointer (+0xd0) and a message queue (+0xd8, the
   0x8064xxx unit). `iosWrite` (0x8060074) sets or removes a notification (0x2000/0x2001) on a root member or on the
   startup object 0x201ed, whose slots 31/32 are its own (`setNotification(id, obj)`), not `CContainer::addMember`; else it is
-  `CIOS::iosWrite`. Parked: `receive`
-  (0x80602f0, the `CMsgQueue` loop over `CIOSMsg` telegrams, a copy of the socket task's dispatch): 309 of 350;
-  the message comes back by reference (`CIOSMsg &t = mQueue.next(&key)`, then `t = mQueue.next(&key)`), kind 1
-  calls `iosWrite`, 0 `CIOS::iosRead`, 3 the connect call; left are the registers holding the cached getter
-  addresses. Draft: `src/ndr/park/CIOSSocket_receive.cc` (builds on its own with `ndrcheck`).
+  `CIOS::iosWrite`. `receive` (0x80602f0) loops over the `CIOSMsg` telegrams of its `CMsgQueue`, a copy of the socket task's
+  dispatch: kind 0 is `CIOS::iosRead`, 1 `iosWrite`, 3 the connect call.
 - `CDiagnosis` (`CDiagnosis.cc`, a `CSeAct`): a `TList<CIOSObject *>` (+112), three `CDiagState` components (+0x8c
   Riz, +0x12c gyro, +0x1cc reverse gear; a `CComponent` with ok/fail values and a level, ctor 0x8088ce8), the Ch5
   and GPS timer handles and periods (+0x26c-0x278) and the received/seen counters of 0x10c0002/4/3 (+0x27c). `init`
