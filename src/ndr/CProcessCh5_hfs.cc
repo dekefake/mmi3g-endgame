@@ -1,4 +1,6 @@
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZTV15CProcessCh5_hfs=0x0808eb48 _ZN15CProcessCh5_hfsC1EiPKcS1_=0x0805ace4 _ZN15CProcessCh5_hfsD1Ev=0x0805aeac _ZN15CProcessCh5_hfsD0Ev=0x0805aee0 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EjPKvi=0x08048894 */
+#define CVALUE_IMPL
 #include <string.h>
 #include "CContainer.h"
 #include "CGpsLog.h"
@@ -42,6 +44,11 @@ struct Ch5ExtGyroMsg {
     unsigned time;
     unsigned short ticks;
     unsigned short value;
+};
+
+struct Ch5GyroMsg {
+    unsigned time;
+    unsigned short ticks;
 };
 
 struct Ch5Acc {
@@ -319,6 +326,46 @@ int CProcessCh5_hfs::processRev(unsigned char id, const unsigned char *msg, unsi
     return 0;
 }
 
+int CProcessCh5_hfs::processGyro(unsigned char id, const unsigned char *msg, unsigned short len, unsigned char flags)
+{
+    unsigned short ts = 0;
+    if (len != 6) {
+        debugErr("CProcessCh5_hfs::processGYRO length error data/length %i (setpoint: %i)\n", len, 6);
+        return -1;
+    }
+    const Ch5GyroMsg *m = (const Ch5GyroMsg *)msg;
+    memcpy(&ts, msg + 6, 2);
+    mf4.time = mTime;
+    mf4.valid = 0;
+    mf4.b5 = 0;
+    int v = 0;
+    if (mGyroInit) {
+        unsigned d;
+        if (m->ticks > mGyroTicks)
+            d = m->ticks - mGyroTicks;
+        else
+            d = m->ticks - mGyroTicks + 0x10000;
+        if (d != 0) {
+            unsigned t = m->time - mGyroTime + mGyroRest;
+            v = t / d;
+            bool up = me0 & 1;
+            if (!up)
+                v = 1024 - v;
+            mGyroRest = t - t / d * d;
+        }
+        mf4.value = v;
+    } else
+        mGyroInit = 1;
+    mGyroTicks = m->ticks;
+    mGyroTime = m->time;
+    mf4.ticks = m->ticks;
+    CGpsLog::instance()->write(3, 8, mTime, &mf4, sizeof mf4);
+    mGyroCount++;
+    changed();
+    notifyListeners(this, 0x21000);
+    return 0;
+}
+
 int CProcessCh5_hfs::processRevGear(unsigned char id, const unsigned char *msg, unsigned short len,
                                     unsigned char flags)
 {
@@ -564,4 +611,58 @@ void globalInit()
 void globalExit()
 {
     staticInit(0, 0xffff);
+}
+
+CValue &CProcessCh5_hfs::value(int id)
+{
+    if (id == this->id() || id == -1)
+        return CContainer::value(id);
+    CValue &v = CContainer::value(-1);
+    int t = getTimeMs();
+    switch (id) {
+    case 0x21000:
+        v.setBytes(&mf4, sizeof mf4);
+        CGpsLog::instance()->write(7, 8, t, 0, 0);
+        break;
+    case 0x21007:
+        v.setBytes(&m100, sizeof m100);
+        CGpsLog::instance()->write(7, 9, t, 0, 0);
+        break;
+    case 0x21009:
+        v.setBytes(&mAccRec, sizeof mAccRec);
+        CGpsLog::instance()->write(7, 11, t, 0, 0);
+        break;
+    case 0x21001:
+        v.setBytes(&m164, sizeof m164);
+        CGpsLog::instance()->write(7, 0, t, 0, 0);
+        break;
+    case 0x21002:
+        v.setBytes(&m16c, sizeof m16c);
+        CGpsLog::instance()->write(7, 1, t, 0, 0);
+        break;
+    case 0x21003:
+        v.setBytes(&m174, sizeof m174);
+        CGpsLog::instance()->write(7, 2, t, 0, 0);
+        break;
+    case 0x21004:
+        v.setBytes(&m17c, sizeof m17c);
+        CGpsLog::instance()->write(7, 3, t, 0, 0);
+        break;
+    case 0x21005:
+        v.setBytes(&mRiz, sizeof mRiz);
+        CGpsLog::instance()->write(7, 4, t, 0, 0);
+        break;
+    case 0x21006:
+        v.setBytes(&mRev, 7);
+        CGpsLog::instance()->write(7, 6, t, 0, 0);
+        break;
+    case 0x21008:
+        v.setBytes(&mTemp, 7);
+        CGpsLog::instance()->write(7, 10, t, 0, 0);
+        break;
+    default:
+        v.setType(0);
+        return v;
+    }
+    return v;
 }

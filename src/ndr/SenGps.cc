@@ -1,6 +1,7 @@
 /* asmtree-syms: _ZTV7CSenGps=0x08095744 _ZN7CSenGpsC1Ev=0x0807bae8 _ZN8CNmeaOutC1Ev=0x0807c62c _ZN13GpsNormalizerC1Ev=0x0807d570 */
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
 #include <stdarg.h>
+#include <stdio.h>
 #include <string.h>
 #include "GpsNormalizer.h"
 #include "WheelSensor.h"
@@ -36,8 +37,13 @@ struct NmeaMsg {
     }
 
     int type;
-    short len;
-    char text[0x1ae];
+    union {
+        struct {
+            short len;
+            char text[0x1ae];
+        };
+        GpsData d;
+    };
 };
 
 struct WheelPol {
@@ -46,12 +52,7 @@ struct WheelPol {
     long mChanges;
 };
 
-struct GpsMsg {
-    int type;
-    GpsData d;
-};
-
-int tokInit(Parser *p, const char *buf, int mode) __asm__("FUN_08081550");
+void tokInit(Parser *p, const char *buf, int mode) __asm__("FUN_08081550");
 int gpsNmea(GpsNormalizer *n, const char *buf, GpsData *out, unsigned short len) __asm__("FUN_08052180");
 int convertV1(const void *src, GpsData *dst) __asm__("FUN_080801a8");
 
@@ -144,4 +145,91 @@ void CSenGps::Log(const char *fmt, ...)
     va_start(ap, fmt);
     senVLog(senPhalanx, fmt, ap);
     va_end(ap);
+}
+
+void CSenGps::SendSats(GpsData *g)
+{
+    NmeaMsg m;
+    if (g->m_x4 == 4 || g->m_x0 > 9999)
+        return;
+    short f = senPhalanx->mNmeaFilter;
+    if (f <= 0)
+        return;
+    if (f > 2)
+        return;
+    if (g->m_satValid != 0) {
+        char *t = m.text;
+        m.type = 4;
+        m.len = g->m_timeQuality;
+        int n = snprintf(t, 0x104, "$PCN0,%02d", g->m_satCount);
+        for (int i = 0; i < g->m_satCount; i++)
+            n += snprintf(t + n, 0x104 - n, ",%02d,%02d,%.2f", g->m_prn[i], g->m_elevation[i], g->m_snr[i]);
+        unsigned char cs = mNorm.checksum(t);
+        n += snprintf(t + n, 0x104 - n, "*%02X", cs);
+        memmove(t, t + 1, n--);
+        Nmea(&m, n + 6);
+    }
+}
+
+NmeaMsg *CSenGps::Handle(NmeaMsg *m, int n, NmeaMsg *out)
+{
+    if (m->type != 5)
+        Nmea(m, n);
+    if (m->type == 5) {
+        GpsbData g;
+        NmeaMsg tmp;
+        Parser p;
+        int len;
+        tokInit(&p, m->data(), 0);
+        p.expect("~");
+        if (mOut.Parse(&p, &tmp, &len)) {
+            *m = tmp;
+            m20c = 1;
+            Nmea(m, len);
+            if (m->type == 26)
+                return 0;
+        } else {
+            if (mNorm.parseGpsb(&p, &g)) {
+                if (m20c == 0) {
+                    out->type = 24;
+                    *(GpsbData *)out->data() = g;
+                    return out;
+                }
+            } else if (SimCommand(&p)) {
+                return 0;
+            }
+        }
+    }
+    if (m->type == 4) {
+        GpsNormalizer *norm = &mNorm;
+        NmeaMsg r;
+        r.type = 23;
+        if (gpsNmea(norm, m->text, &r.d, m->len)) {
+            if (norm->m_x200 == 0)
+                SendSats(&r.d);
+            return (NmeaMsg *)Copy(&r, sizeof r.d, out);
+        }
+    } else if (m->type == 21) {
+        NmeaMsg r;
+        r.type = 23;
+        if (mNorm.parseUbx((const UbxFrame *)m->data(), &r.d, 0)) {
+            SendSats(&r.d);
+            return (NmeaMsg *)Copy(&r, sizeof r.d, out);
+        }
+    } else if (m->type == 28) {
+        GpsData d;
+        convertV1(m->data(), &d);
+        NmeaMsg r;
+        r.d = d;
+        r.type = 23;
+        return (NmeaMsg *)Copy(&r, sizeof r.d, out);
+    } else if (m->type == 5) {
+        Parser p;
+        tokInit(&p, m->data(), 0);
+        p.expect("~");
+        KalmanCommand(&p);
+    } else {
+        return m;
+    }
+    return 0;
 }

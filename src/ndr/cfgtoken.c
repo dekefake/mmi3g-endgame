@@ -1,3 +1,4 @@
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-rerun-cse-after-loop -fweb */
 #include <string.h>
 
 struct CfgTokenizer {
@@ -39,4 +40,58 @@ int cfgStrip(struct CfgTokenizer *t, char *dst, char *src)
     }
     *dst = 0;
     return n;
+}
+
+char *cfgToken(struct CfgTokenizer *t, char *s, const char *delim, int mode)
+{
+    char *start = 0;
+    char c;
+    char *p;
+    char *last = t->cur;
+
+    if (delim == 0)
+        return 0;
+    if (s == 0) {
+        if (last == 0 || t->end == 0)
+            return 0;
+        p = last + 1;
+        if (p >= t->end) {
+            if (t->save != 0) {
+                t->end = t->save;
+                t->save = 0;
+            }
+            return 0;
+        }
+    } else {
+        p = s;
+        if (mode == 1)
+            t->save = t->end;
+        else
+            t->save = 0;
+        t->end = s + strlen(s);
+    }
+    for (c = *p; p < t->end && c != 0; c = *++p) {
+        char found = 0;
+        char x;
+        const char *d = delim;
+        while ((x = *d++) != 0) {
+            if (c == x) {
+                found = 1;
+                break;
+            }
+        }
+        if (start == 0) {
+            if (found == 0)
+                start = p;
+        } else if (found == 1) {
+            *p = 0;
+            break;
+        }
+    }
+    t->cur = p;
+    if (start == 0) {
+        t->end = t->save;
+        t->save = 0;
+    }
+    return start;
 }

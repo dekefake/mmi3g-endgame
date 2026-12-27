@@ -37,10 +37,6 @@ public class SettingsScreenEndgame {
         menuWidget.add(textCheckBoxWidget3);
         menuWidget.add(textSubmenuWidget2);
         menuWidget.add(textSubmenuWidget);
-        String[] stringArray = EndgameInfo.lines();
-        for (int i = 0; i < stringArray.length; ++i) {
-            menuWidget.add(new TextSubmenuWidget(stringArray[i]));
-        }
         return SettingsScreenEndgame.screen(settingsScreenFactory, 110107, SettingsScreenEndgame.subtitle(EndgameInfo.TITLE), new AbstractWidget[]{menuWidget}, new HMIView[]{textCheckBoxWidget, textCheckBoxWidget2, textCheckBoxWidget3}, textSubmenuWidget2);
     }
 
@@ -55,7 +51,8 @@ public class SettingsScreenEndgame {
     public static Screen endgameProject(SettingsScreenFactory settingsScreenFactory) {
         FileImageWidget fileImageWidget = new FileImageWidget(100, 122, 600, 198, EndgameInfo.QR);
         LabelWidget labelWidget = SettingsScreenEndgame.subtitle("Project page");
-        AbstractWidget[] abstractWidgetArray = new AbstractWidget[]{fileImageWidget, SettingsScreenEndgame.url(326, "github.com/rtammekivi/"), SettingsScreenEndgame.url(362, "mmi3g-endgame")};
+        String[] stringArray = EndgameInfo.lines();
+        AbstractWidget[] abstractWidgetArray = new AbstractWidget[]{fileImageWidget, SettingsScreenEndgame.line(322, "github.com/rtammekivi/mmi3g-endgame"), SettingsScreenEndgame.line(352, stringArray[0] + ", " + stringArray[2]), SettingsScreenEndgame.line(382, stringArray[1])};
         AbstractWidget[] abstractWidgetArray2 = new AbstractWidget[abstractWidgetArray.length + 1];
         System.arraycopy(abstractWidgetArray, 0, abstractWidgetArray2, 0, abstractWidgetArray.length);
         abstractWidgetArray2[abstractWidgetArray.length] = new SnakeWidget(136, 138, 24, 36, abstractWidgetArray, labelWidget, SettingsScreenEndgame.score(148, 66, 120, 50, 1), SettingsScreenEndgame.score(492, 66, 160, 50, 3));
@@ -74,10 +71,10 @@ public class SettingsScreenEndgame {
         return labelWidget;
     }
 
-    private static LabelWidget url(int n, String string) {
-        LabelWidget labelWidget = new LabelWidget(100, n, 600, 36);
+    private static LabelWidget line(int n, String string) {
+        LabelWidget labelWidget = new LabelWidget(100, n, 600, 30);
         labelWidget.setAlignment(2, 5);
-        labelWidget.setFonts(FontFactory.getFonts(2));
+        labelWidget.setFonts(FontFactory.getFonts(3));
         labelWidget.setText(string);
         return labelWidget;
     }

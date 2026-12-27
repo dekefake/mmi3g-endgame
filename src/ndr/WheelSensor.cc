@@ -46,6 +46,27 @@ void CWheelSensor::Idle()
 {
 }
 
+void CWheelSensor::Jitter(unsigned short *t)
+{
+    if (m44 > 9) {
+        int j = gSenCfg.mJitter;
+        if (((j != 0) & (t != 0)) != 0) {
+            short dt = *t - mTime;
+            if (dt <= 0) {
+                if (dt >= -j << 1)
+                    *t = mTime;
+                else
+                    senTrace(senTracer(), 4, "Wheel jitter corr. negative dTime: %f", dt / 100.0f);
+            } else {
+                if (dt <= j)
+                    *t = mTime + gSenCfg.mJitter;
+                else
+                    *t = mTime + dt / j * j;
+            }
+        }
+    }
+}
+
 void CWheelSensor::Shift(int keep, WheelOut *o)
 {
     if (keep == 0) {
@@ -150,4 +171,69 @@ float CWheelSensor::Speed()
         return v * 0.25f;
     }
     return v * 0.5f;
+}
+
+int CWheelSensor::Check(const WheelIn *d)
+{
+    if (mBad == 5) {
+        senTrace(senTracer(), 3, "Wheel sensor data invalid count: %d", mBad);
+    } else if (mBad > 9) {
+        senTrace(senTracer(), 5, "Wheel sensor reset due to invalid count = %d", mBad);
+        reset();
+        wheelKalman()->ResetWScale();
+        return 1;
+    } else if (mValid != 0) {
+        if (d->ct[0] == 0 && d->ct[1] == 0 && d->ct[2] == 0 && d->ct[3] == 0) {
+            if (mCt2_0 != 0 || mCt2_1 != 0 || mCt2_2 != 0 || mCt2_3 != 0) {
+                senTrace(senTracer(), 3, "Wheel sensor reset due to all WCT = null, dWCT1=%d",
+                         (unsigned short)(d->ct[0] - mCt2_0));
+                mCt2_1 = 0;
+                mCt2_2 = 0;
+                mCt2_3 = 0;
+                mCt2_0 = 0;
+                mValid = 0;
+                mBad = 0;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+int CWheelSensor::CheckAxes()
+{
+    bool a = mCt0 != mCt2_0;
+    bool b = mCt1 != mCt2_1;
+    bool c = mCt2 != mCt2_2 && mCt3 != mCt2_3;
+    if (m08 == 0 && a)
+        m08 = 1;
+    if (mAxis2 < 100 && b) {
+        if ((gSenCfg.mWheelFlags >> 1) & 1) {
+            mAxis2 += 5;
+        } else if (mCt1 == 0) {
+            mCt1 = 0;
+            mCt2_1 = 0;
+        } else {
+            senTrace(senTracer(), 5, "Second wheel data: w1ct:%d; w2ct:%d; w3ct:%d; w4ct:%d\n", mCt0, mCt1, mCt2, mCt3);
+            return 0;
+        }
+    } else if (a && mAxis2 > 0 && ((gSenCfg.mWheelFlags >> 1) & 1)) {
+        if (--mAxis2 == 0)
+            senTrace(senTracer(), 3, "Missing second wheel data");
+    }
+    if (mAxis3 < 100 && c) {
+        if ((gSenCfg.mWheelFlags >> 2) & 1) {
+            mAxis3 += 5;
+        } else if (mCt2 == 0 && mCt3 == 0) {
+            mCt2_2 = mCt2 = 0;
+            mCt2_3 = mCt3 = 0;
+        } else {
+            senTrace(senTracer(), 5, "Second axis data: w1ct:%d; w2ct:%d; w3ct:%d; w4ct:%d\n", mCt0, mCt1, mCt2, mCt3);
+            return 0;
+        }
+    } else if (a && mAxis3 > 0 && ((gSenCfg.mWheelFlags >> 2) & 1)) {
+        if (--mAxis3 == 0)
+            senTrace(senTracer(), 3, "Missing second axis data");
+    }
+    return 1;
 }

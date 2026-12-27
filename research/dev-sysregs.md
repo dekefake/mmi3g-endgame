@@ -21,37 +21,6 @@ The C is committed but not in `layout/dev-sysregs.cobjects`.
 
 - `bcmu_attach` (`0x08041b60`, `bcmu.c`): 1/160, `movua.l @r3+` for `movua.l @r3`, the compiler's `movua.l` pattern
   (`dev-i2c-hbfpga.md`). Identical with the diagnostic build. Packed views, bit-fields and 64-bit locals are worse.
-- `fpga_attach` (`0x08046d00`, `fpga_attach.c`): 7/208, 5 with the result set behind the loop (`vaddr = MAP_FAILED`
-  first and `if (vaddr != MAP_FAILED) ret = 0;` after it, or a `goto` past `ret = 0`): the firmware's `mov #0,r12`
-  comes behind the loop end note, so the scheduler does not hold `mov r12,r0` back behind the `pci_handle` load.
-  Left: the loop keeps three hoisted values, the address of `mmap_device_memory` and of both BAR halves (the high one
-  unused). The firmware gives them `r9`, `r10`, `r14`, function first; ours the function last (`r14`). gcse's PRE puts
-  all three on the loop's entry edge, cprop puts the two constants back into the loop (local copy propagation skips
-  uses inside the `movua` `sign_extract`, but rewrites the call), and loop.c hoists them again behind the function
-  address, which then lives longest and is allocated last. The firmware's order needs loop.c to hoist all three (body
-  order: halves, then function), so the function address was not anticipated at the loop header during gcse.
-  `for (;;) { if (area == NULL) break; ... }` gives the firmware's registers: the loop keeps its continue note at
-  the top, so PRE's block lands behind the loop start note and loop.c puts the two halves in front of it. But there
-  the hoists stand before the entry test and the `ret` test stays (92). The firmware has the entry test first, then
-  low half, (high half,) function, then the loop with its test at the bottom and both exits threaded: the stream
-  of `if (area != NULL) { for (;;) { ...; if (area == NULL) { ret = 0; break; } } }`. With ours that loop is "phony"
-  in loop.c (PRE's function address insn sits between the loop notes and the header label), so nothing is hoisted
-  (143). Open: what keeps PRE's insn out of that place, or keeps cprop from putting the halves back.
-  Ruled out: a cast, operand order, two statements, no `phys`, `-g`, locals declared in the loop, for/do/while with
-  the test rolled to the end (all the same), the guarded `for (;;)` as `while (1)`, `do ... while (1)`, with
-  `continue`, in an else branch, the call in the loop condition.
-  PRE's own order on the entry edge (`PRE/HOIST: edge (4,5)`: low half, high half, function) is the firmware's too, so
-  the other way to it is that cprop puts all three back: it leaves the function address out because local copy
-  propagation rewrites the call to PRE's register and the constant is no valid call address, while the halves' uses
-  are skipped (`local_cprop_find_used_regs` returns at `SIGN_EXTRACT`). Also ruled out, on the form with the result
-  behind the loop (`out/drafts/dev-sysregs/fpga_attach_after_loop.c`): `area != NULL && ret != 0` or a flag as loop
-  condition (132-180), if/else instead of `break`, a guarded `do`/`while`, `goto` out of the loop (all 5), the top
-  test with the result behind the loop (146), `ret = 0` on `area->next == NULL` before the advance (99).
-  loop.c always hoists in front of the loop start note, and `split_edge` puts PRE's entry block there too, so the
-  firmware's order can only be loop.c moving all three: `-dL` of the top-test form shows three `moved to` lines, ours two.
-  A guard in front of the top-tested loop is threaded at jump already (143). Also 5: `goto` out of the loop on the
-  failure, the BAR in a 64-bit local, the access through a `struct pci_dev_info *` set at the loop (85 when it is set
-  at the top of the function).
 - `parse_line` (`0x08045340`): 42 halfwords off, one place. The BCMU case loads `error` for `if (!error)` behind the priority check as `mov #64,r2;
   add r15,r2; mov.l @(32,r2),r2`, ours as `mov #96,r0; mov.l @(r0,r15),r2`; the rest is the 4 bytes this moves.
   `reload_combine` makes ours because `r0` is free there; in the firmware `r0` (the `sched_get_priority_max` result)
@@ -69,3 +38,5 @@ The C is committed but not in `layout/dev-sysregs.cobjects`.
   message (630). Draft: `out/drafts/dev-sysregs/parse_line.c`.
   The order of the cases (device, cpurange, fpgaid, bcmu, rsrcdb, remark, default) and which of them test `key != NULL`
   first follow from the reload registers and are certain.
+  Also ruled out: `while`, `switch`, `goto` and `do {} while (0)` forms of `if (!error)`, an `else` arm with dead assignments, storing the maximum in
+  either arm.

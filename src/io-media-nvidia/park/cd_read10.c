@@ -116,15 +116,14 @@ int cd_read10(struct cd_drive *d, unsigned int lba, unsigned int *count, char *b
 int cd_readcd(struct cd_drive *d, unsigned int lba, unsigned int n, char *buf) __asm__("FUN_080aac40");
 int cd_send_passthru(struct cd_drive *d) __asm__("FUN_080aae40");
 
-int cd_read10(struct cd_drive *d, unsigned int lba, unsigned int *count, char *buf)
+int cd_read10(struct cd_drive *const d, unsigned int lba, unsigned int *count, char *buf)
 {
-    unsigned int be;
+    
     int r;
     int res;
 
     for (;;) {
         unsigned int c;
-        int ok;
         *count = d->single ? 1 : *count;
         __builtin_memset(&d->pt, 0, sizeof(d->pt));
         c = SWAP24(*count);
@@ -133,7 +132,8 @@ int cd_read10(struct cd_drive *d, unsigned int lba, unsigned int *count, char *b
         d->pt.flags = 0x200040;
         d->pt.cdb[0] = 0x28;
         d->pt.cdb[1] = 0;
-        be = SWAP32(lba);
+        unsigned int be = SWAP32(lba);
+        
         d->pt.cdb[9] = 0xf0;
         d->pt.cdb[2] = be;
         d->pt.cdb[3] = be >> 8;
@@ -143,7 +143,7 @@ int cd_read10(struct cd_drive *d, unsigned int lba, unsigned int *count, char *b
         d->pt.cdb[7] = c >> 8;
         d->pt.cdb[8] = c >> 16;
         r = cd_send_passthru(d);
-        ok = r >= 0;
+        { int ok = r >= 0;
         if (ok && !d->single) {
             memcpy(buf, d->pt_data, *count << 11);
             d->retries = 32;
@@ -154,7 +154,7 @@ int cd_read10(struct cd_drive *d, unsigned int lba, unsigned int *count, char *b
             if (--d->retries == 0)
                 d->single = 0;
             return 0;
-        }
+        } }
         if (d->single)
             break;
         d->single = 1;
@@ -170,8 +170,7 @@ int cd_read10(struct cd_drive *d, unsigned int lba, unsigned int *count, char *b
         return 0x8000000a;
     d->vt->reset_cache(d);
     if (__builtin_expect(d->err_cb->cb != 0, 0)) {
-        struct drive_err_cb *cb = d->err_cb->cb;
-        cb->vt->on_err(cb, 1, d->sense[2] & 15, d->sense[12], d->sense[13], &res);
+        d->err_cb->cb->vt->on_err(d->err_cb->cb, 1, d->sense[2] & 15, d->sense[12], d->sense[13], &res);
         switch (res) {
         case 0:
             return 0x8000000a;

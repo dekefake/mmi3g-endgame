@@ -1,6 +1,8 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
-/* asmtree-syms: _ZTV11CIDNodeList=0x08096fc8 _ZN11CIDNodeListD1Ev=0x080859e0 _ZN11CIDNodeListD0Ev=0x080859fc _ZN7CIDNodeC1EiPS_RK8NodeInfoi=0x080864ec _ZTV7CIDNode=0x08097190 _ZN7CIDNodeD1Ev=0x08086530 _ZN7CIDNodeD0Ev=0x08086550 _ZTV5CNode=0x0809743c _ZN5CNodeC2EiRK8NodeInfo=0x08086c90 _ZN5CNodeD2Ev=0x08086cb4 _ZN5CNodeD1Ev=0x08086ccc _ZN5CNodeD0Ev=0x08086ce4 _ZTV8CDirNode=0x08097104 _ZN8CDirNodeC1Ei=0x08085f90 _ZN8CDirNodeD1Ev=0x08085fc0 _ZN8CDirNodeD0Ev=0x0808600c _ZTV9CDirEntry=0x080975a8 _ZN9CDirEntryC1EPKcP5CNodePS_i=0x080870b0 _ZN9CDirEntryD1Ev=0x08087148 _ZN9CDirEntryD0Ev=0x080871ac _ZTV10CHfsObject=0x080974c0 _ZN10CHfsObjectC1Ev=0x08086edc _ZN10CHfsObjectD1Ev=0x08086f18 _ZN10CHfsObjectD0Ev=0x08086f38 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 _ZTV11CAttribPool=0x08097034 _ZN11CAttribPoolC1Ei=0x08085bf4 _ZN11CAttribPoolD1Ev=0x08085c54 _ZN11CAttribPoolD0Ev=0x08085c98 */
+/* asmtree-syms: _ZTV11CIDNodeList=0x08096fc8 _ZN11CIDNodeListD1Ev=0x080859e0 _ZN11CIDNodeListD0Ev=0x080859fc _ZN7CIDNodeC1EiPS_RK8NodeInfoi=0x080864ec _ZTV7CIDNode=0x08097190 _ZN7CIDNodeD1Ev=0x08086530 _ZN7CIDNodeD0Ev=0x08086550 _ZTV5CNode=0x0809743c _ZN5CNodeC2EiRK8NodeInfo=0x08086c90 _ZN5CNodeD2Ev=0x08086cb4 _ZN5CNodeD1Ev=0x08086ccc _ZN5CNodeD0Ev=0x08086ce4 _ZTV8CDirNode=0x08097104 _ZN8CDirNodeC1Ei=0x08085f90 _ZN8CDirNodeD1Ev=0x08085fc0 _ZN8CDirNodeD0Ev=0x0808600c _ZTV9CDirEntry=0x080975a8 _ZN9CDirEntryC1EPKcP5CNodePS_i=0x080870b0 _ZN9CDirEntryD1Ev=0x08087148 _ZN9CDirEntryD0Ev=0x080871ac _ZTV10CHfsObject=0x080974c0 _ZN10CHfsObjectC1Ev=0x08086edc _ZN10CHfsObjectD1Ev=0x08086f18 _ZN10CHfsObjectD0Ev=0x08086f38 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EijPKv=0x08048760 _ZTV11CAttribPool=0x08097034 _ZN11CAttribPoolC1Ei=0x08085bf4 _ZN11CAttribPoolD1Ev=0x08085c54 _ZN11CAttribPoolD0Ev=0x08085c98 */
+#define CVALUE_IMPL
 #include <errno.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/iofunc.h>
@@ -183,6 +185,16 @@ CIDNode *CIDNodeList::find(int id)
         i++;
     }
     return n;
+}
+
+CIDNode *CIDNodeList::add(int id, const NodeInfo &info, int b)
+{
+    CIDNode *n = find(id);
+    if (n != 0)
+        return n;
+    mHead = new CIDNode(id, mHead, info, b);
+    mCount++;
+    return mHead;
 }
 
 CIDNode *CIDNodeList::at(int i)
@@ -405,6 +417,61 @@ int CDirNode::v4()
 CNode *CDirNode::v5()
 {
     return 0;
+}
+
+static inline int isAlpha(const char *p)
+{
+    return (*p >= 'a' && *p <= 'z') || (*p >= 'A' && *p <= 'Z');
+}
+
+const char *CDirNode::segment(const char *src, char *dst, int max)
+{
+    if (src == 0)
+        return 0;
+    if (dst == 0)
+        return 0;
+    if (max <= 0)
+        return 0;
+    const char *p = src;
+    int i = 0;
+    while (isAlpha(p) || (*p >= '0' && *p <= '9') || *p == '_' || *p == '$') {
+        if (i < max - 1)
+            dst[i++] = *p;
+        p++;
+    }
+    dst[i] = 0;
+    return p;
+}
+
+int CDirNode::insert(int id, const char *path, const NodeInfo &info, int b)
+{
+    char name[256];
+    const char *p = segment(path, name, 256);
+    if (p == 0)
+        return 0;
+    CNode *c = child(name);
+    if (c == 0) {
+        int ino = mId;
+        CNode *node;
+        if (*p == '/') {
+            CDirNode *d = new CDirNode(ino);
+            d->insert(id, p + 1, info, b);
+            node = d;
+        } else {
+            CIDNode *n = CIDNodeList::instance()->add(id, info, b);
+            if (n == 0)
+                return 0;
+            ino = id;
+            node = n;
+        }
+        mEntries = new CDirEntry(name, node, mEntries, ino);
+        mCount++;
+        return 1;
+    }
+    CDirNode *d = (CDirNode *)c->v4();
+    if (d == 0)
+        return 0;
+    return d->insert(id, p + 1, info, b);
 }
 
 HfsAttr *CDirNode::add(const char *name, int noFlags)
@@ -771,6 +838,51 @@ int hfsOpenNameRaw(resmgr_context_t *ctp, io_open_t *msg, void *attr, void *extr
     return hfsOpenName(ctp, msg, attr, extra, 0);
 }
 
+int hfsOpenId(resmgr_context_t *ctp, io_open_t *msg, void *attr, void *extra, int text)
+{
+    traceOut(75, 2, "open_id \"%s\" as %s", msg->connect.path, text ? "Text" : "Normal");
+    HfsAttr *a;
+    const char *path = msg->connect.path;
+    if (*path == 0) {
+        a = CAttribPool::instance()->alloc();
+        if (a == 0) {
+            traceOut(75, 1, "open_id failed no attr available");
+            return ENOMEM;
+        }
+        iofunc_attr_init(&a->attr, 0x416d, 0, 0);
+        a->attr.inode = 1;
+        a->info.b = 0;
+        a->info.a = 0;
+        a->info.flags = 0;
+        a->mNode = 0;
+        int r = iofunc_open_default(ctp, msg, &a->attr, extra);
+        traceOut(75, 2, "open_id \"%s\" ok: attr 0x%p, stts %d", path, a, r);
+        return r;
+    }
+    char *end;
+    long id = strtol(path, &end, 16);
+    if ((*end == 0) & (id != 0)) {
+        CIDNode *n = CIDNodeList::instance()->find(id);
+        if (n != 0) {
+            a = n->open(text);
+            if (a == 0) {
+                traceOut(75, 2, "open_id failed id %d not found", id);
+                return ENOENT;
+            }
+            n->addNotify();
+            a->m144 = 1;
+            int r = iofunc_open_default(ctp, msg, &a->attr, extra);
+            traceOut(75, 2, "open_id \"%s\" ok: attr 0x%p, stts %d", path, a, r);
+            return r;
+        }
+        traceOut(75, 2, "open_id failed : \"%s\" %ld ID node not found", path, id);
+    } else {
+        traceOut(75, 2, "open_id failed : \"%s\" not valid", path);
+    }
+    traceOut(75, 2, "open_id failed : \"%s\" not found", msg->connect.path);
+    return ENOENT;
+}
+
 int hfsOpenIdText(resmgr_context_t *ctp, io_open_t *msg, void *attr, void *extra)
 {
     return hfsOpenId(ctp, msg, attr, extra, 1);
@@ -818,6 +930,235 @@ int hfsOpenName(resmgr_context_t *ctp, io_open_t *msg, void *attr, void *extra, 
     int r = iofunc_open_default(ctp, msg, &a->attr, extra);
     traceOut(75, 2, "open \"%s\" ok: attr 0x%p, stts %d", msg->connect.path, a, r);
     return r;
+}
+
+int hfsReadName(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_08085020");
+
+static inline int readNameDir(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb, HfsAttr *a)
+{
+    CNode *n = a->mNode;
+    traceOut(75, 3, "reading from dir @ 0x%p, attr 0x%p", n, a);
+    if (n == 0)
+        return 302;
+    CDirNode *d = (CDirNode *)n->v4();
+    if (d == 0) {
+        traceOut(75, 1, "No directory node found in NameTree");
+        return 302;
+    }
+    int count = d->mCount;
+    if (ocb->offset == count) {
+        traceOut(75, 3, "end of dir file");
+        MsgReply(ctp->rcvid, 0, 0, 0);
+        return _RESMGR_NOREPLY;
+    }
+    if (ocb->offset > count) {
+        traceOut(75, 2, "oops... someone seeked past end of dir");
+        return EINVAL;
+    }
+    HfsDirent *e = (HfsDirent *)d->at(ocb->offset);
+    MsgReply(ctp->rcvid, e->reclen, e, e->reclen);
+    ocb->offset++;
+    if (msg->i.nbytes > 0)
+        ocb->attr->flags |= IOFUNC_ATTR_ATIME;
+    traceOut(75, 3, "io_read_directory ok");
+    return _RESMGR_NOREPLY;
+}
+
+int hfsReadFile(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb, int block) __asm__("FUN_08084dcc");
+
+int hfsReadFile(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb, int block)
+{
+    CNode *node = ((HfsAttr *)ocb->attr)->mNode;
+    traceOut(75, 3, "read_ID request: %d, offset: %lld ", msg->i.nbytes, ocb->offset);
+    int n = msg->i.nbytes < (ocb->attr->nbytes - ocb->offset) ? msg->i.nbytes : (ocb->attr->nbytes - ocb->offset);
+    traceOut(75, 3, "sending back %d", n);
+    if (n <= 0) {
+        MsgReply(ctp->rcvid, 0, 0, 0);
+        return _RESMGR_NOREPLY;
+    }
+    if (block != 0 && ((HfsAttr *)ocb->attr)->m140 == 0) {
+        if (((HfsAttr *)ocb->attr)->m144 == 0) {
+            CIDNode *id = (CIDNode *)((HfsAttr *)ocb->attr)->mNode->v5();
+            if (id != 0) {
+                id->addNotify();
+                ((HfsAttr *)ocb->attr)->m144 = 1;
+            }
+        }
+        ((HfsAttr *)ocb->attr)->m136 = ctp->rcvid;
+        ((HfsAttr *)ocb->attr)->m132 = n;
+        ((HfsAttr *)ocb->attr)->m128 = ocb->offset;
+        traceOut(75, 3, "blocking on %d", ctp->rcvid);
+        return _RESMGR_NOREPLY;
+    }
+    char *buf = (char *)malloc(n);
+    if (buf == 0) {
+        traceOut(75, 1, "can not allocate buffer");
+        return ENOMEM;
+    }
+    if (node == 0) {
+        traceOut(75, 1, "No Name tree node");
+        return 302;
+    }
+    CIDNode *id = (CIDNode *)node->v5();
+    if (id == 0) {
+        traceOut(75, 1, "No Name tree ID node");
+        return 302;
+    }
+    int got = id->read(ocb->offset, buf, n, (HfsAttr *)ocb->attr, 1);
+    if (got < 0) {
+        traceOut(75, 1, "nameTree read error");
+        return 302;
+    }
+    if (((HfsAttr *)ocb->attr)->info.b == 0)
+        ocb->offset += got;
+    else
+        ocb->offset = 0;
+    traceOut(75, 3, "sending back %d to channel %d", n, ctp->rcvid);
+    MsgReply(ctp->rcvid, n, buf, n);
+    free(buf);
+    if (msg->i.nbytes > 0)
+        ocb->attr->flags |= IOFUNC_ATTR_ATIME;
+    traceOut(75, 3, "io_read_ID ok");
+    return _RESMGR_NOREPLY;
+}
+
+int hfsReadName(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb)
+{
+    int nonblock;
+    traceOut(75, 3, "read_name attr %p", ocb->attr);
+    int r = iofunc_read_verify(ctp, msg, ocb, &nonblock);
+    if (r != 0) {
+        traceOut(75, 1, "read_verify failed: %d %s", r, strerror(r));
+        return r;
+    }
+    if ((msg->i.xtype & _IO_XTYPE_MASK) != _IO_XTYPE_NONE) {
+        traceOut(75, 1, "read special type requested: 0x%x", msg->i.xtype);
+        return ENOSYS;
+    }
+    HfsAttr *a = (HfsAttr *)ocb->attr;
+    if (S_ISDIR(a->attr.mode))
+        return readNameDir(ctp, msg, ocb, a);
+    if (S_ISREG(a->attr.mode))
+        return hfsReadFile(ctp, msg, ocb, nonblock == 0);
+    traceOut(75, 1, "attrib corrupt");
+    return ENOSYS;
+}
+
+int hfsReadId(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_0808522c");
+
+static inline int readIdDir(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb, HfsAttr *a)
+{
+    traceOut(75, 3, "reading from ID dir attr 0x%p", a);
+    int count = CIDNodeList::instance()->mCount;
+    if (ocb->offset == count) {
+        traceOut(75, 3, "end of dir file");
+        MsgReply(ctp->rcvid, 0, 0, 0);
+        return _RESMGR_NOREPLY;
+    }
+    if (ocb->offset > count) {
+        traceOut(75, 2, "oops... someone seeked past end of dir");
+        return EINVAL;
+    }
+    CIDNode *n = CIDNodeList::instance()->at(ocb->offset);
+    if (n == 0) {
+        traceOut(75, 1, "No Name tree ID node index %d", ocb->offset);
+        return 302;
+    }
+    HfsDirent *e = (HfsDirent *)malloc(0x20);
+    if (e == 0) {
+        traceOut(75, 1, "can not allocate buffer");
+        return ENOMEM;
+    }
+    short len = snprintf(e->name, 11, "0x%lx", n->mId);
+    e->ino = 1;
+    e->inoHigh = 0;
+    e->offset = 0;
+    e->offsetHigh = 0;
+    e->reclen = 0x20;
+    e->namelen = len;
+    MsgReply(ctp->rcvid, 0x20, e, 0x20);
+    ocb->offset++;
+    free(e);
+    if (msg->i.nbytes > 0)
+        ocb->attr->flags |= IOFUNC_ATTR_ATIME;
+    traceOut(75, 3, "io_read_ID_directory ok");
+    return _RESMGR_NOREPLY;
+}
+
+int hfsReadId(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb)
+{
+    int nonblock;
+    traceOut(75, 3, "read_id attr %p", ocb->attr);
+    if (((HfsAttr *)ocb->attr)->info.b != 0)
+        ocb->offset = 0;
+    int r = iofunc_read_verify(ctp, msg, ocb, &nonblock);
+    if (r != 0) {
+        traceOut(75, 1, "read_verify failed: %d %s", r, strerror(r));
+        return r;
+    }
+    if ((msg->i.xtype & _IO_XTYPE_MASK) != _IO_XTYPE_NONE) {
+        traceOut(75, 1, "read special type requested: 0x%x", msg->i.xtype);
+        return ENOSYS;
+    }
+    HfsAttr *a = (HfsAttr *)ocb->attr;
+    if (S_ISDIR(a->attr.mode))
+        return readIdDir(ctp, msg, ocb, a);
+    if (S_ISREG(a->attr.mode))
+        return hfsReadFile(ctp, msg, ocb, nonblock == 0);
+    traceOut(75, 1, "attrib corrupt");
+    return ENOSYS;
+}
+
+int hfsWrite(resmgr_context_t *ctp, io_write_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_080854d0");
+
+int hfsWrite(resmgr_context_t *ctp, io_write_t *msg, iofunc_ocb_t *ocb)
+{
+    traceOut(75, 3, "writing ID ln %d, offset %lld", msg->i.nbytes, ocb->offset);
+    int r = iofunc_write_verify(ctp, msg, ocb, 0);
+    if (r != 0) {
+        traceOut(75, 1, "write_verify failed: %d %s", r, strerror(r));
+        return r;
+    }
+    if (msg->i.xtype & 1) {
+        traceOut(75, 1, "write special type requested: 0x%x", msg->i.xtype);
+        return ENOSYS;
+    }
+    if (S_ISREG(ocb->attr->mode)) {
+        char *buf = (char *)malloc(msg->i.nbytes);
+        if (buf == 0) {
+            traceOut(75, 1, "can not allocate buffer");
+            return ENOMEM;
+        }
+        CNode *node = ((HfsAttr *)ocb->attr)->mNode;
+        if (node == 0) {
+            traceOut(75, 1, "No Name tree node");
+            return 302;
+        }
+        CIDNode *n = (CIDNode *)node->v5();
+        if (n == 0) {
+            traceOut(75, 1, "No Name tree ID node");
+            return 302;
+        }
+        if (((HfsAttr *)ocb->attr)->info.flags == 0) {
+            traceOut(75, 2, "write ACCESS not enabled");
+            return EACCES;
+        }
+        resmgr_msgread(ctp, buf, msg->i.nbytes, sizeof(msg->i));
+        int w = n->write(ocb->offset, buf, msg->i.nbytes, ocb->attr);
+        if (w < 0)
+            return 302;
+        if (((HfsAttr *)ocb->attr)->info.b == 0)
+            ocb->offset += w;
+        else
+            ocb->offset = 0;
+        _IO_SET_WRITE_NBYTES(ctp, w);
+        free(buf);
+        ocb->attr->flags |= IOFUNC_ATTR_MTIME | IOFUNC_ATTR_CTIME;
+        traceOut(75, 3, "hfs_io_write ok");
+        return 0;
+    }
+    traceOut(75, 1, "attrib corrupt");
+    return ENOSYS;
 }
 
 int hfsWriteDebug(resmgr_context_t *ctp, io_write_t *msg, iofunc_ocb_t *ocb)
@@ -878,4 +1219,91 @@ int hfsNotify(resmgr_context_t *ctp, io_notify_t *msg, iofunc_ocb_t *ocb)
     int r = iofunc_notify(ctp, msg, (iofunc_notify_t *)((HfsAttr *)ocb->attr)->m88, trig, 0, 0);
     traceOut(75, 3, "hfs_io_notify exit %d %p", r, ocb->attr);
     return r;
+}
+
+static inline int valueType(int t)
+{
+    switch (t) {
+    case 0: return 1;
+    case 1: return 2;
+    case 2: return 3;
+    case 3: return 4;
+    case 4: return 5;
+    case 5: return 6;
+    case 6: return 7;
+    case 7: return 8;
+    case 8: return 10;
+    }
+    return 0;
+}
+
+static inline int valueSize(int t)
+{
+    switch (t) {
+    case 0: return 1;
+    case 1:
+    case 2: return 1;
+    case 3:
+    case 4: return 2;
+    case 5:
+    case 6: return 4;
+    case 7: return 4;
+    }
+    return 0;
+}
+
+int CIDNode::write(int off, const char *buf, int n, iofunc_attr_t *a)
+{
+    if (buf == 0 || (mObject == 0 || off != 0) != 0) {
+        traceOut(75, 1, "write failed: IDNode 0x%p, buffer 0x%p, object 0x%p, offset %d", this, buf, mObject, off);
+        return -1;
+    }
+    int type;
+    int size;
+    if (m36 == 9) {
+        CValue &v = mObject->value(-1);
+        size = v.size();
+        type = v.type();
+        switch (type) {
+        case 0:
+            size = n;
+            type = 10;
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            if (n != size) {
+                traceOut(75, 1, "write failed: IDNode 0x%p, can not write %d bytes to %d must be %d", this, n, type, size);
+                return -1;
+            }
+            break;
+        case 9:
+            traceOut(75, 1, "write failed: IDNode 0x%p, can not write to CValue array", this);
+            return -1;
+        case 10:
+            size = n;
+            break;
+        case 11:
+            traceOut(75, 1, "write failed: IDNode 0x%p, can not write to SUB container", this);
+            return -1;
+        default:
+            traceOut(75, 1, "write failed: IDNode 0x%p, unknown type %d", this, type);
+            return -1;
+        }
+    } else {
+        type = valueType(m36);
+        if ((unsigned)(type - 1) < 8)
+            size = valueSize(m36);
+        else
+            size = n;
+    }
+    CValue v(type, size, buf);
+    mObject->update(v, -1);
+    mObject->notifyListeners();
+    return size;
 }

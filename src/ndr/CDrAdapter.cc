@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb */
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb */
 /* asmtree-syms: _ZN14CSensorPhalanxC2Ev=0x08071dbc _ZN14CSensorPhalanxD2Ev=0x0806f518 _ZTV9CSenProxy=0x0809101c _ZN9CSenProxyC2Ev=0x08065380 _ZN9CSenProxyD2Ev=0x080653a4 _ZN9CSenProxyD1Ev=0x080653c4 _ZN9CSenProxyD0Ev=0x080653e4 _ZTV10CDrAdapter=0x08090f98 _ZN10CDrAdapterC1Ev=0x08065f3c _ZN10CDrAdapterD1Ev=0x08065410 _ZN10CDrAdapterD0Ev=0x08065430 _ZN11CDrLogCodecC1Ei=0x080650cc _ZN6CValueC1ERKS_=0x08047778 _ZN6CValueC1Ei=0x080484b4 _ZN6CValueC1EjPKvi=0x08048894 _ZN6CValueD1Ev=0x08046a20 */
 #include <stdarg.h>
 #include <string.h>
@@ -124,7 +124,16 @@ public:
     void LoadState() __asm__("FUN_0807062c");
     int ResetSensors(int a, int b) __asm__("FUN_08072850");
     const char *Execute(const char *cmd, const char *arg) __asm__("FUN_08073184");
+    void Trace(int level, const char *fmt, ...) __asm__("FUN_08064e44");
 };
+
+void CSensorPhalanx::Trace(int level, const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    Log(level, fmt, ap);
+    va_end(ap);
+}
 
 int CSensorPhalanx::Command(int c)
 {
@@ -236,6 +245,17 @@ void CSenProxy::SetX(int v)
     Send(&c);
 }
 
+void CSenProxy::SetDirection(int a, int b)
+{
+    SenCmd c;
+    SenPair p;
+    p.a = a;
+    p.b = b;
+    c.type = 4;
+    c.pair = p;
+    Send(&c);
+}
+
 void CSenProxy::SetVec(float x, float y, float z)
 {
     SenVec v;
@@ -292,7 +312,6 @@ template <class T> struct Zeroed {
 };
 
 struct BitWriter {
-    BitWriter() : buf(0), pos(0), size(0), ok(0), acc(0), nbits(0) {}
     char *buf;
     int pos;
     int size;
@@ -321,6 +340,11 @@ public:
     int mPeriod;
     int mStart;
 };
+
+CDrLogCodec::CDrLogCodec(int period)
+    : mOut(0), mSize(0), mBits(), mPrev(), mPrevLen(0), mCount(0), mPeriod(period & 0x7f), mStart(0)
+{
+}
 
 struct SenRec {
     unsigned short a0;
@@ -374,6 +398,53 @@ unsigned short CDrLog::crc16(const unsigned char *p, int n)
         }
     }
     return crc;
+}
+
+template <class T> static inline void putField(BitWriter *w, const T &v, int n)
+{
+    bitPut(w, v, n);
+}
+
+int CDrLog::Encode(const SenRec *r, char *buf, int size)
+{
+    if (size <= 7)
+        return 0;
+    CDrLogCodec *c = &mCodec;
+    char *out = buf + 5;
+    c->Begin(90, out, size - 6);
+    BitWriter *w = &c->mBits;
+    bitPut(w, 0, 7);
+    putField(w, r->a0, 14);
+    putField(w, r->a4, 14);
+    putField(w, r->a8, 14);
+    putField(w, r->aa, 7);
+    putField(w, r->ac, 28);
+    putField(w, r->b0, 14);
+    putField(w, r->b4, 32);
+    putField(w, r->d38, 32);
+    putField(w, r->d3c, 32);
+    putField(w, r->c[0], 32);
+    putField(w, r->c[1], 32);
+    putField(w, r->c[2], 32);
+    putField(w, r->c[3], 32);
+    putField(w, r->c[4], 32);
+    putField(w, r->c[5], 32);
+    putField(w, r->c[6], 32);
+    putField(w, r->c[7], 32);
+    putField(w, r->d40, 32);
+    putField(w, r->d44, 32);
+    if (c->Finish() == 0)
+        return 0;
+    int n = strlen(out);
+    unsigned short crc = crc16((const unsigned char *)out, n);
+    buf[0] = 0xa7;
+    buf[1] = 0x27;
+    buf[2] = 9;
+    buf[3] = (crc & 0x3f) + 0x30;
+    buf[4] = ((crc >> 6) & 0x3f) + 0x30;
+    buf[n + 5] = 10;
+    buf[n + 6] = 0;
+    return 1;
 }
 
 unsigned getTimeMs() __asm__("FUN_0804379c");
@@ -686,6 +757,35 @@ void CDrAdapter::SetGpsData(GpsData *g)
     rootObject()->member(0x205c5)->notifyListeners();
 }
 
+void CDrAdapter::Send(SenCmd *c)
+{
+    switch (c->type) {
+    case 1:
+        LogOdo((const SenRec *)&c->odo);
+        break;
+    case 2:
+        SetGpsData(&c->gps);
+        break;
+    case 3:
+        m10d0 = c->i;
+        break;
+    case 4:
+        return;
+    case 5:
+        return;
+    case 6:
+        return;
+    case 7:
+        return;
+    case 8:
+        return;
+    case 9:
+        return;
+    case 10:
+        return;
+    }
+}
+
 void CDrAdapter::Log(int kind, const char *fmt, va_list ap)
 {
     if (!multicoreActive())
@@ -793,4 +893,41 @@ void CDrAdapter::LogOdo(const SenRec *r)
     CValue v(sizeof(SenOdo), &mOdo.d, 0);
     rootObject()->member(0x205c4)->update(v, -1);
     rootObject()->member(0x205c4)->notifyListeners();
+}
+
+int CDrLogCodec::Finish()
+{
+    if (bitFinish(&mBits) == 0)
+        return 0;
+    int n = strlen(mOut);
+    if (n > 511) {
+        n = 511;
+        mOut[n] = 0;
+    }
+    if (mCount == 0) {
+        strcpy(mPrev.d, mOut);
+        mPrevLen = n;
+    } else {
+        if (mPrevLen < n) {
+            while (mPrevLen < n)
+                mPrev.d[mPrevLen++] = '%';
+            mPrev.d[mPrevLen] = 0;
+        } else if (n < mPrevLen) {
+            int len = n;
+            while (n < mPrevLen)
+                mOut[n++] = '%';
+            mOut[n] = 0;
+            mPrevLen = len;
+        }
+        for (int i = mStart; i <= 511 && mOut[i] != 0; i++) {
+            char c = mOut[i];
+            mOut[i] = (((mPrev.d[i] - 37) ^ (c - 37)) & 0x7f) + 37;
+            mPrev.d[i] = c;
+        }
+        mPrev.d[mPrevLen] = 0;
+    }
+    if (mCount++ >= mPeriod)
+        mCount = 0;
+    rleEncode(mOut);
+    return 1;
 }

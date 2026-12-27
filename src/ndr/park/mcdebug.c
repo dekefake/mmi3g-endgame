@@ -45,27 +45,6 @@ void mcAddCommand(const char *name, int (*fn)(), const char *help)
     mcUnlockOut(2);
 }
 
-extern char mcProcBuf[10] __asm__("d_0809d204");
-
-const char *mcName(void)
-{
-    int n;
-    if (mcProcName == 0) {
-        n = snprintf(mcProcBuf, 10, "%d", getpid());
-        if (n < 0) {
-            char tmp[7] = "??????";
-            mcConsoleLevel = 6;
-            mcProcName = tmp;
-        } else {
-            mcProcName = mcProcBuf;
-            if (n > 9)
-                n = 9;
-            mcConsoleLevel = n;
-        }
-    }
-    return mcProcName;
-}
-
 extern int mcInputWarned[] __asm__("d_0809c7b4");
 extern int mcReadOpenWarned __asm__("d_0809a42c");
 
@@ -172,114 +151,74 @@ extern int mcOutFd __asm__("d_0809a420");
 extern int mcWriteWarned __asm__("d_0809a438");
 extern int mcWriteOpenWarned __asm__("d_0809a434");
 
-void mcFlushAll(void)
+static __inline__ int checkVec(char *d, int n)
 {
-    char path[64];
-    int tries = 0;
-    int ok;
-    int r;
-    mcLastFlush = mcNow();
-    if (mcVecCount == 0)
-        return;
-    if (mcOutFd == -1) {
-        const char *name = "/hbsystem/multicore/navi/multi";
-        if (mcRootName != 0) {
-            if (mcRootLength == 0 || mcRootLength + 12 > 64) {
-                slogf(10000, 4, "%s writeQueuedOutput Opened filename root too big %s len =  %d", mcName(),
-                      mcRootName, mcRootLength);
-                ok = 0;
-                goto opened;
-            }
-            memcpy(path, mcRootName, mcRootLength);
-            memcpy(path + mcRootLength, "/navi/multi", 12);
-            name = path;
+    if (d == 0 || n < 3)
+        return 0;
+    if (n == d[1] + 2)
+        return 1;
+    return 0;
+}
+static __inline__ void addVec(char *d, int n)
+{
+    if (mcVecCount > 201) {
+        if (mcVecWarned == 0) {
+            slogf(10000, 4, "%s addWriteVector Vector overflow : RESIZE", mcName());
+            mcVecWarned = 1;
         }
-        mcOutFd = open(name, O_WRONLY | O_NONBLOCK, 0200);
-        mcOpenCount++;
-        if (mcOutFd == -1) {
-            int e = errno;
-            mcOpenErrors++;
-            if (mcWriteOpenWarned == 0) {
-                slogf(10000, 4, "%s MultiConsole write open %s error %d", mcName(), name, e);
-                mcWriteOpenWarned = 1;
-            }
-            ok = 0;
-        } else {
-            slogf(10000, 4, "%s writeQueuedOutput Opened %s fd %d", mcName(), name, mcOutFd);
-            mcWriteOpenWarned = 0;
-            ok = 1;
-        }
-    opened:
-        if (!ok) {
-            mcReleaseBuffers();
-            mcVecBytes = 0;
-            mcVecCount = 0;
-            mcWriteIgnored++;
-            return;
+    } else {
+        if (!checkVec(d, n))
+            mcBadVectors++;
+        else {
+            mcVec[mcVecCount].iov_base = d;
+            mcVec[mcVecCount].iov_len = n;
+            mcVecCount++;
+            mcVecBytes += n;
         }
     }
-    do {
-        r = writev(mcOutFd, mcVec, mcVecCount);
-        if (r != mcVecBytes) {
-            int e = errno;
-            if (mcWriteWarned == 0) {
-                slogf(10000, 4, "%s writeQueuedOutput : writev error %d : wrote %d of %d", mcName(), e, r, mcVecBytes);
-                mcWriteWarned = 1;
-            }
-            mcWriteErrors++;
-            tries++;
-        }
-    } while (tries < 10 && mcOutFd != -1 && r != mcVecBytes);
-    mcReleaseBuffers();
-    mcVecCount = 0;
-    mcVecBytes = 0;
-    mcWriteCount++;
 }
-
 void mcAddWriteVector(struct McBuffer *b, unsigned n)
 {
     char tmp[64];
     unsigned now;
-    unsigned len;
-    char *d;
     if (b != 0 && (int)n > 0) {
         now = mcNow();
-        len = n;
-        if (len > 63)
-            len = 63;
+        unsigned len = n > 63 ? 63 : n;
         memcpy(tmp, b->data + 2, len);
         tmp[len] = 0;
         TraceEvent(_NTO_TRACE_INSERTUSRSTREVENT, 2100, tmp);
         mcLockOut(0);
         mcLastWrite = now;
         b->state = 2;
-        d = b->data;
-        if (mcVecCount > 201) {
-            if (mcVecWarned == 0) {
-                slogf(10000, 4, "%s addWriteVector Vector overflow : RESIZE", mcName());
-                mcVecWarned = 1;
-            }
-        } else {
-            if (d == 0 || (int)n < 3 || n != d[1] + 2)
-                mcBadVectors++;
-            else {
-                mcVec[mcVecCount].iov_base = d;
-                mcVec[mcVecCount].iov_len = n;
-                mcVecCount++;
-                mcVecBytes += n;
-            }
+        {
+            addVec(b->data, n);
         }
-        if (mcLastFlush + mcFlushPeriod < now || mcVecCount > 200)
+        if (mcFlushPeriod + mcLastFlush < now || mcVecCount > 200)
             mcFlushAll();
         mcUnlockOut(0);
     }
+}
+
+static __inline__ int setLevel(char module, int level)
+{
+    if (level < -1 || level > 3)
+        return 0;
+    mcLevels[module] = level;
+    return 1;
+}
+
+static __inline__ int getLevel(char module)
+{
+    int l = mcLevels[module];
+    if (l == -1)
+        return mcDefaultLevel;
+    return l;
 }
 
 int mcCmdSetLevel(const char *cmd)
 {
     int ok = 0;
     char c;
-    int l;
     if (cmd == 0)
         return 0;
     cmd += 9;
@@ -297,32 +236,23 @@ int mcCmdSetLevel(const char *cmd)
         cmd++;
     switch (*cmd++) {
     case '-':
-        if (*cmd == '1') {
-            mcLevels[c] = -1;
-            ok = 1;
-        }
+        if (*cmd == '1')
+            ok = setLevel(c, -1);
         break;
     case '0':
-        mcLevels[c] = 0;
-        ok = 1;
+        ok = setLevel(c, 0);
         break;
     case '1':
-        mcLevels[c] = 1;
-        ok = 1;
+        ok = setLevel(c, 1);
         break;
     case '2':
-        mcLevels[c] = 2;
-        ok = 1;
+        ok = setLevel(c, 2);
         break;
     case '3':
-        mcLevels[c] = 3;
-        ok = 1;
+        ok = setLevel(c, 3);
         break;
     }
-    l = mcLevels[c];
-    if (l == -1)
-        l = mcDefaultLevel;
-    multicoreLog(48, 0, "setDbgLvl: %c %s actual dbglvl %d", c, ok ? "ok" : "failed", l);
+    multicoreLog(48, 0, "setDbgLvl: %c %s actual dbglvl %d", c, ok == 0 ? "failed" : "ok", getLevel(c));
     return 0;
 }
 
@@ -418,81 +348,4 @@ void multicoreLog(char module, int level, const char *fmt, ...)
     if (mcEnabled(module, level) == 0)
         return;
     mcPutV(module, fmt, ap);
-}
-
-#include <stdio.h>
-#include <sys/neutrino.h>
-#include <sys/trace.h>
-unsigned mcNow(void) __asm__("FUN_0806f120");
-void mcPutV(char module, const char *fmt, va_list ap) __asm__("FUN_0806eb98");
-
-void mcPutV(char module, const char *fmt, va_list ap)
-{
-    char tmp[64];
-    int len = 0;
-    char *buf = mcGetBuffer();
-    unsigned flags = mcModuleState[module];
-    int room = 224;
-    char *p = buf;
-    int n;
-    unsigned total;
-    unsigned copy;
-    if (buf == 0)
-        return;
-    if (flags & 1) {
-        unsigned t = mcNow();
-        n = snprintf(p, room, "%5.5lu.%03d ", t / 1000, t % 1000);
-        len = 0;
-        if (n != -1)
-            len = n < room ? n : 0;
-        p += len;
-        room -= len;
-    }
-    if (flags & 2) {
-        const char *name = mcName();
-        int nl = mcConsole();
-        if (name != 0 && nl > 0 && nl < room) {
-            memcpy(p, name, nl);
-            p[nl] = ' ';
-            len += nl + 1;
-            p += nl + 1;
-            room -= nl + 1;
-        }
-    }
-    if (flags & 4) {
-        unsigned t = mcThread(0);
-        if (t <= 9 && mcThreadNames[t] != 0)
-            n = snprintf(p, room, "[%6s] ", mcThreadNames[t]);
-        else
-            n = snprintf(p, room, "[%.3d] ", t);
-        if (n != -1)
-            n = n < room ? n : 0;
-        else
-            n = 0;
-        p += n;
-        room -= n;
-        len += n;
-    }
-    n = vsnprintf(p, room, fmt, ap);
-    if (n == -1)
-        n = 0;
-    else if (n >= room) {
-        n = snprintf(p, room, "DATA LOST %10s\n", fmt);
-        if (n == -1)
-            n = 0;
-        else if (n >= room)
-            n = room - 1;
-    }
-    total = len + n;
-    if (room - n > 0 && p[n - 1] != '\n') {
-        total++;
-        p[n] = '\n';
-    }
-    copy = total;
-    if (copy > 63)
-        copy = 63;
-    memcpy(tmp, p, copy);
-    tmp[copy] = 0;
-    TraceEvent(_NTO_TRACE_INSERTUSRSTREVENT, 2100, tmp);
-    mcLogBuffer(module, total, buf);
 }
