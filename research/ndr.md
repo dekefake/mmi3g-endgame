@@ -167,7 +167,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   queue (+128); the OCB adds a queue read handle (+24). The OCB adds a reply id (+28), a blocked counter (+32) and a
   `CMutex` (+40); a device keeps its pulse code (+112), its OCBs in a `CArray` (+120) and its `CValueQueue` (+128). The open,
   close, notify, stat, unblock, pulse and `ENOSYS` callbacks, OCB allocation, `detachAll`, `sendReadReply` and
-  `findDevice` are C; write, devctl, `init` and the device classes are not written.
+  `findDevice` are C; write, devctl and the device classes are not written.
 - `CInLVM` (`CInLVM.cc`, `CContainer` plus `CThreadOwner` at +140) talks to the LVM process: its `CThread`, a
   `FILE *` and fd (+0xd4), command and pending queues (`TList<CIOSObject *>` +0xf68, +0xf84), the version and
   variant strings it reads at start (+0x102c, +0x142c, 1 KB each) and a `sem_t` (+0x18b4). The command, file and
@@ -418,15 +418,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CIDNodeList` (`CHfsNodes.cc`, a singleton list of `CIDNode`s linked through +20): `add` (0x8085ab0) tests the
   `new` result (`_Znwj`) and lays the constructor call out of line, which a plain `new` does not give (a `throw()`
   class `operator new` 32 of 60, explicit placement under `__builtin_expect(p != 0, 0)` 10 of 66).
-- `CResMgr::init` (0x8083690, draft `CResMgr_init.cc`): 122 of 470. The devices are `CHfsDevice`s (0x230 bytes,
-  ctor 0x80848e8, declared in `CResMgr.cc` as `CDevice`), built from the tables at 0x809a8f0 (sizes), 0x809a8fc
-  (names IOS/MSQ/NOTIFY) and 0x809a908 (`/dev/ndr/cmd`, `msq`, `notify`), with the mount 0x809a8bc; the event at
-  +0xbc is a `struct sigevent` whose code is the timer pulse. The draft takes `notify` as
-  `iofunc_notify_t[3]` in `CDevice` and a 36-byte `CArray`; `CDevice *d = 0` outside the loop is what keeps `d` in
-  one register, `int ret = -1` ahead of the first test gives the first return its own epilogue, `d->mOcbs = new CArray` in one
-  expression puts the constructor call at the end. Every block and size is right; left is the first loop test, where the
-  original compares `mMaxDevices` with a second zero (`r2`) and ours reuses the register of `i = 0`, which turns
-  regrename one register further from there on. Handler store orders, a second counter, `i` by reference and all single flags tried.
 - `hfs configure` (0x8083dd8, `parseConfig(dpp, file)`, draft `CResMgr_parseConfig.cc`): reads the HFS id file
   (`<id> <path> [A|B|C[U]|F|L[U]|S[U]|x] [+][W]`), adds each id to the tree 0x80a3d10, then attaches
   `/dev/ndr/name`, `/id`, `/debug/name` and `/debug/id` and registers "hfs-dump". 6 of 930, all in the letter
