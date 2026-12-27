@@ -650,34 +650,6 @@ void GyroKalman::GpsUpdate(CGpsCheck *g)
     mReset = 0;
 }
 
-int GyroKalman::StillCheck(int moving)
-{
-    if (moving != 0) {
-        if (m36c != 0) {
-            m36c = 0;
-            senTrace(senTracer(), 6, "Move no GAL off\n");
-        }
-        return moving;
-    }
-    if (StillGal() == 0) {
-        if (m36c == 0) {
-            m384 = 1;
-            m380++;
-            senTrace(senTracer(), 6, "Move no GAL (%d/%d)\n", m37c, m380);
-        }
-        m36c = mTick;
-    }
-    unsigned short t = m36c;
-    if (t != 0) {
-        moving = 1;
-        if ((unsigned short)(mTick - t) > 2000) {
-            senTrace(senTracer(), 6, "Move no GAL timeout\n");
-            m36c = 0;
-        }
-    }
-    return moving;
-}
-
 void GyroKalman::Print()
 {
     if (!UseGps())

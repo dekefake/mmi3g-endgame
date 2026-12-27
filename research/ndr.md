@@ -226,12 +226,8 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   the gyro values (+0x8c-0x9c), the reverse flag (+0xa0, `unsigned short`) and a first-sample flag (+0xa4);
   `send` hands a message to `CResMgr::send(..., "MSQ")`. The messages are an `int` type and a 0x1b0-byte
   payload (`OutMsg`), filled from the value through a `CValueIter` (`CValue.cc`'s list iterator). `notify`
-  (0x805fc00) dispatches on the value id to the senders. Parked (`src/ndr/park/COutBase.cc`): `sendGyrSum` (0x805f644, the gyro sum factor kept in
-  `.data` 0x80997a8-0x80997ae) 150 of 312, same blocks and frame, registers differ from the first `next` call;
-  `sendTemp` (0x805f9cc) 228 of 238: the `at()` temporaries end before `toTemp` (a `short t` local), which gives
-  the original's 0x200 frame with `this` spilled, but loop.c hoists the `next` address where the original
-  hoists `~CValue` and the 0x1b4 offset. The "-40 C" format has a non-ASCII byte and is used as
-  `d_0808fb94`.
+  (0x805fc00) dispatches on the value id to the senders. The "-40 C" format has a
+  non-ASCII byte and is used as `d_0808fb94`.
 - The NavLibs dead-reckoning block (0x806f760-0x807c62c) is built like `GpsNormalizer.cc` but with inlining on:
   `-fno-rerun-cse-after-loop -funswitch-loops -fweb` on top of the ndr flags (the `cflags` comment and the
   `layout/ndr.cobjects` line of each of its sources), which with `-frename-registers` is GCC 3.4's `-O3` without
@@ -671,12 +667,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `GyroKalman::LonScaleInv()`. The original holds `this` in r9 and `this + 0x1bc` in r11 (ours r11/r12), keeps 0.5
   in fr15 across the `cosf` call (`a * sin` lands in `a`'s fr12) and spills `&m_minute`/`&m_hour` to an 8-byte
   frame for the reset block. A `register` copy of `this` in r9 is worse (395).
-- `GyroKalman::StillCheck` (0x8076d88, draft `src/ndr/park/GyroKalman.cc`, calls `StillGal` 0x8076b6c): 82 of 126.
-  The original keeps the moving path's `m36c` in r10 with `this` in r8 (ours r1 from r4), gives the off trace its own
-  epilogue and puts the 2000-tick timeout trace out of line behind `bt.s` with `r9 = 1` in the slot; a result
-  variable, `moving = 1`, early returns, an `unsigned short t` copy, `__builtin_expect` and a `<= 2000` early
-  return tried; a `register short` copy of `m36c` pinned to r10 is not honoured (90) and an `unsigned short *` to
-  `m36c` gives 92. `GyroKalman::Print` (0x8075004, same draft, the `SOP CPGYRO3` dump with 13 varargs): 187 of 228; the
+- `GyroKalman::Print` (0x8075004, draft `src/ndr/park/GyroKalman.cc`, the `SOP CPGYRO3` dump with 13 varargs): 187 of 228; the
   original computes the heading before lat/lon, switches `fpscr` around each conversion and jumps over the body
   with `bra` (its body is out of `bf` range) where ours returns inline; argument locals make it worse.
 - `main` (`0x80432c0`): structure matches (the loop exits `break` to one shared tail, `if (gCreateLink == 0) goto
