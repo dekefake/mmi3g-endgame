@@ -4132,7 +4132,7 @@ Lines that differ in the best draft are in brackets.
 - `0827735c` (189): decoder of coded names, an inline `short` function with the reader (20 bytes) and count of the caller; the original
   keeps the data pointer in `r4` and reads the number from `r5` throughout.
 - Drafted without finding the cause: `08281754` (7), `0828b128`, `0828f8d4`,
-  `0827e810` (9), `08274558` (14), `082724a0` (17),
+  `0827e810` (9), `082724a0` (17),
   `082721cc` (19), `08278cd0` (23), `08272548` (24), `0827fe84` (25), `08285f40` (26).
 - `08271034` (`xacInitBlockScan`, 23 of 94 with `-fno-gcse`, 27 without): the firmware builds the result in `r1` and copies it to `r0` at the end; ours goes
   to `r0` or stays in a register from the first test. Ruled out: one result variable, early returns, an inline helper with returns.
