@@ -10810,6 +10810,7 @@ split src/MMI3GApplication/navcore/acbs/nobssSections.c
 split src/MMI3GApplication/navcore/acbs/nobssSwap.c
 split src/MMI3GApplication/navcore/acbs/numberDigits.c
 split src/MMI3GApplication/navcore/acbs/scanNumbers.c
+split src/MMI3GApplication/navcore/acbs/scanArguments.c
 split src/MMI3GApplication/navcore/acbs/sharedMemoryAreas.c
 split src/MMI3GApplication/navcore/acbs/systemClock.c
 split src/MMI3GApplication/navcore/acbs/taskTimer.c
