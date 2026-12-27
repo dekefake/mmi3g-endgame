@@ -22,6 +22,7 @@ const CHBString *getFeature(const CConstituentNode *node) __asm__("FUN_08e65510"
 class CFeatureTable {
 public:
     const CHBString *getKey(int position) const __asm__("FUN_08e674f0");
+    int first() const __asm__("FUN_08c7bdbc");
     int next(int position) const __asm__("FUN_08c7bd84");
     int contains(const CHBString *key) const { return seek(key) != 0; }
 
@@ -97,6 +98,7 @@ public:
     void collect(SPattern *pattern, int amount) __asm__("FUN_08e67354");
     void count(const CConstituentNode *node, int index) __asm__("FUN_08e6728c");
     void add(CFeatureIndexTable &table, int first, int last) __asm__("FUN_08e67508");
+    int subtract(CFeatureIndexTable &table) __asm__("FUN_08e675f4");
     int *&operator[](const CHBString *const &key) __asm__("FUN_08e67274");
 
 private:
@@ -167,4 +169,37 @@ void CFeatureCountTable::add(CFeatureIndexTable &table, int first, int last)
                 counts[i]++;
         }
     }
+}
+
+static inline int isZero(int value)
+{
+    return value == 0;
+}
+
+static inline int isNonZero(int value)
+{
+    return value != 0;
+}
+
+int CFeatureCountTable::subtract(CFeatureIndexTable &table)
+{
+    for (int position = table.first(); position; position = table.next(position)) {
+        int *counts = (*this)[table.getKey(position)];
+        CIndexList *indices = table.at(position);
+        int selected = 0;
+        int total = 0;
+        for (int i = 0; i < m_size.m_amount; i++) {
+            if ((*indices)[i]) {
+                counts[i]--;
+                selected += counts[i];
+            }
+            total += counts[i];
+        }
+        if (isZero(selected) & isNonZero(total)) {
+            position = table.next(position);
+            add(table, table.first(), position);
+            return 0;
+        }
+    }
+    return 1;
 }
