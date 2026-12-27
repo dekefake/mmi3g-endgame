@@ -58,6 +58,7 @@ public:
     virtual ~CLwtBestMatchInstancePool();
 
     int createInstance() __asm__("FUN_08f14020");
+    int allocate() __asm__("FUN_08f140c8");
     int hasInstance(int handle) const __asm__("FUN_08f140dc");
     CLwtBestMatchInstance *getInstance(int handle) __asm__("FUN_08f14118");
 

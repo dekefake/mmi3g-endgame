@@ -14968,3 +14968,7 @@ source indexes with the variable although its value is known there (`if (i == 2)
 - **A spilled parameter loaded ahead of stores that ours puts first** (`mov.l @(24,r14),r5` before three `mov.l r10,@(n,r3)`): the scheduler saw no conflict, because
   the stack slot of a read-only parameter counts as unchanging. Declare it as a reference (`CGMapRenderer &renderer`) or `*const`. No other rewrite of the
   statements around it has that effect (`CGMapView::CGMapView`, 17 to 0).
+- **An address that gcse shares in one arm of `if (!state) ... else ...` and recomputes in the other**: they are two statements, `if (!state) {...} if (state) {...}`. The
+  jump between them is threaded away later, but at gcse two computations reach the second block, and classic gcse shares only one that is alone.
+- **`mov.l @(24,r10),r2; ...; mov r2,r4` where ours loads the object straight into `r4`**: the test on its character array ahead is `*object->m_text`, not
+  `object->m_text[0]`. (both `CLwtTryBestMatchPlus::handleRequest`)
