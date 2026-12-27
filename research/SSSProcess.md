@@ -49,13 +49,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   `malloc` address afresh for each call. Early returns per failure give a different allocation; nesting the success
   path inside the tests (one shared cleanup tail) gets the registers (104 of 156, exact size `0804deb4`) but `cse` keeps
   `malloc` in r13 and the tail moves. A `goto` cleanup ladder also fails to match (114 of 152).
-- `GDM_AppendFvList` (`08051640`, recursive over a node list: an inlined name resolver (UTF-8, "INVALID" test,
-  inlined atoi, `GdmDict_GetName`) fills the dynstring, then an ident list, a string list or a child list per node
-  type): all but the resolver's `ds` and `GdmDict_IsNumeric` result (r11 and r10 in the original, swapped in the
-  draft), 8 of 450 halfwords. The draft has `char *s`, `fv`, `ds` declared in that order, `vl = n->values` reloaded
-  at the bottom of the string-list loop, a `for (...; i < n && ret == 0;)` with the reset failure in an `if`/`else`
-  for the ident list, and `FreeFV(fv); ret = 4;` for the attribute and child failures. Not moved by: launders on
-  either, a local copy of `ds`, passing `&ds`, parameter or declaration orders, `num == 1` folded into the local.
 - `GDM_BuildEvent` (`08052048`, `GCFStruct_Init`, `GdmDb_GetCommandName`, an inlined header fill, then by command
   name an inlined prompt, recog or recog_ex builder or the field builder, `GCFCreator_Create`): 111 of 1098
   halfwords. The header's `from == 0` test reuses the flag the entry test stored at frame 48: the original tests it

@@ -114,6 +114,7 @@
 0805144a src/SSSProcess/GDM_GetErrorText.c
 08051464 src/SSSProcess/GDM_ToUtf8.c
 080514ec src/SSSProcess/GDM_AppendVersionList.c
+08051640 src/SSSProcess/GDM_AppendFvList.c
 080519c4 src/SSSProcess/GDM_AppendRanges.c
 08051b9c src/SSSProcess/GDM_AppendValues.c
 08051d98 src/SSSProcess/GDM_AppendField.c

@@ -13558,3 +13558,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **One of two pseudos of equal weight gets the other's register** (GCC 3.4 global alloc goes by refs / life): splitting a loop variable that
   counts two different things (`start`, `end` for one `i`), or setting `low = 0` in both arms instead of ahead of the test, moves
   its life enough to flip the order (`Chart_Parse`, `Agenda_Push`).
+- **Pool, scope and type locals in the frame, `out` in a register** (ours the other way round): write every error arm in full
+  instead of a shared `goto bad` tail, and call the function in both arms (`if (ret != 0) s = add(pool, A); else s = add(pool, B);`).
+  Cross-jumping merges them again, but the extra references change the global-alloc order (`GDM_SetScope`).
+- **Two registers of an inlined helper swapped, priorities within 1% of each other** (`.lreg` refs and life): put the parameter that
+  should lose first in the helper's list (its life starts one insn earlier), and return `neg > 0 ? -v : v` from a nested helper
+  instead of `if (neg > 0) v = -v; return v;`, which adds a copy that is gone after reload (`GDM_AppendFvList`).
