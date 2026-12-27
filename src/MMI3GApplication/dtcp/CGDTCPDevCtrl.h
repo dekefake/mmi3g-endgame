@@ -138,6 +138,9 @@ struct CCKEKey {
 };
 
 struct CCKEEntry {
+    unsigned short sourceFBlockKey() const { return m_source >> 16; }
+    unsigned short sinkFBlockKey() const { return m_sink >> 16; }
+
     unsigned m_source;
     unsigned m_sink;
     CDTCPJob *m_job;
@@ -160,6 +163,11 @@ private:
 };
 
 struct CDTCPConnection {
+    unsigned char sinkFBlock() const { return m_sink >> 8; }
+    unsigned char sinkInstance() const { return m_sink; }
+    unsigned char sourceFBlock() const { return m_source >> 8; }
+    unsigned char sourceInstance() const { return m_source; }
+
     unsigned short m_sink;
     unsigned short m_source;
 };

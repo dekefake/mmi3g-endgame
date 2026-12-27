@@ -3567,10 +3567,6 @@ calls of any other. Parked:
     `status` passed as the flags argument, a `const`, `static const` or plain `int` feature local (passed as an
     rvalue too), a signed status (`shad`), `?:` for the status, a copy of the status for the decode, a `const`
     connection pointer, the request initialised from the locals.
-- DTCP device controller, 0x843a:
-  - `0843a49c` (`CGDTCPDevCtrl::triggerAuthentication`): only r10 and r11 (`key`, `&m_contentKeys`) are swapped in the
-    first loop. Ruled out: `const` key, key from two locals, map pointer or reference in a local, `while`, helpers
-    taking the key by reference, one or two loop variables.
 
 - Skipped: `0874b364` and `087680fc` start inside the previous function; `0873c510 0874d004 0874d940 08751750 08755568
   08758ad8 0875d2f0 08761a80 08766c08` are static initialiser glue (`priority == 0xffff && init == 1`).
