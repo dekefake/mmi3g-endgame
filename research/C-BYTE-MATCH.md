@@ -14076,3 +14076,24 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A store that sits on the wrong side of another store, or of a load, in every source order**: the original was scheduled with strict aliasing on and
   the two members have types of different alias sets (`int` against an enum, a pointer or a `short`). Drop `-fno-strict-aliasing` and give one of the
   members or parameters an enum type; with plain `int` members the flag alone changes nothing (`display/CSGDisplayManagementProxy_requests.cc`).
+- `cmp/hs count,i` in the firmware and `cmp/hi i,count` in ours, both sides `unsigned short`: the two types have different names. Declare the
+  counter `unsigned short` when the member is a `UInt16` typedef (or the other way round). An inline getter for the element
+  then gives `mulu.w` for the subscript.
+- Only a delay slot differs (filled on one side, or filled from the other arm): the branch probability is near 50 %. `__builtin_expect(test, 0)`
+  or `(test, 1)` on that condition or on the loop test moves it without touching the rest.
+- `and; tst` in ours where the firmware has one `tst`, in the first of several equal tests that share a `mov #-1`: the constant is created in an
+  earlier block there. Name the result of the test before it (`int isSame = !(a != b); if (!isSame) continue;`).
+- Ours keeps `&member` in a register for the reads after a call that took it, the firmware reads through `this` again: the reads go through the
+  base class of the member. Read through a cast pointer (`reinterpret_cast<const Point *>(&m_position)->m_x`).
+- Ours computes the addresses of byte and short members (`this + 89`) before a branch and spills them, the firmware after it: that is gcse's code
+  hoisting. Put a block boundary in front of the stores: the value of the first one comes from an inline function with two returns
+  (`if (isReverse) return 0; return 1;`) instead of `!isReverse`.
+- `~x & 1` written as `~x & 1 ? 1 : 0` keeps a block boundary for cse, so that a stack address formed before it is formed again after it.
+- A load that the firmware keeps behind a store or addresses as `@(r0,r1)`, and ours moves up or addresses as `@(disp,rn)`: read the member as
+  `*&p->m_member`. The access loses its field, which changes the alias check of the scheduler and the form of the address. Cheap to sweep over
+  every member read of a draft.
+
+- A load that the firmware repeats in every arm of a `switch` while GCC hoists it above: take the reference or pointer to the struct inside each `case`
+  (or read it through an inline getter). Hoisting then merges only the addresses, the loads through them stay in the arms.
+- A `switch` default that the firmware sends to the test of a flag set just before (`result = 1; switch ... ; if (result)`) needs the flag in the loop
+  condition, `for (i = 0; !result && i < amount; i++)`.

@@ -94,9 +94,9 @@ public:
     void setRT_DestinationAttributeListL1(const CGNavDevSegments &segments) __asm__("FUN_08104c78");
     void setRT2_GuidedTours(const CGNavDevSegments &segments) __asm__("FUN_08104a5c");
     void setRT2_Previous(const CGNavDevSegments &segments) __asm__("FUN_081049fc");
-    void setRT2_Blocks(const CGNavDevSegments &segments) __asm__("FUN_0810499c");
+    void setRT2_Blocks(const CGNavDevSegments &segments) __asm__("FUN_08104abc");
     void setRT2_Ways(const CGNavDevSegments &segments) __asm__("FUN_0810493c");
-    void setRT2_Route(const CGNavDevSegments &segments) __asm__("FUN_08104abc");
+    void setRT2_Route(const CGNavDevSegments &segments) __asm__("FUN_0810499c");
     CGNavDevSegments &ways() { return m_ways; }
 
 private:

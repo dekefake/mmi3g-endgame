@@ -6128,6 +6128,7 @@ split src/MMI3GApplication/nav/CNavSpeakerList_stream.cc
 split src/MMI3GApplication/nav/CNavTrackpointList.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfoList.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfoList_elements.cc
+split src/MMI3GApplication/nav/CNavRISegmentInfoList_locations.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfo_cast.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfo_containers.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfo_stream.cc
@@ -6338,6 +6339,7 @@ split src/MMI3GApplication/lwt/CLwtPoiResultHandlers_init.cc
 split src/MMI3GApplication/lwt/CLwtSDSFileHeader_language.cc
 split src/MMI3GApplication/lwt/SLwtPoiRequest_ctor.cc
 split src/MMI3GApplication/lwt/CLwtTBMRankingList_ctor.cc
+split src/MMI3GApplication/lwt/CLwtTBMRankingList_containsLocation.cc
 split src/MMI3GApplication/lwt/LocationDescriptionTransformer.cc
 split src/MMI3GApplication/lwt/CLwtPhonemeItem.cc
 split src/MMI3GApplication/lwt/CLwtPoiSearcher_ctors.cc
@@ -10452,6 +10454,7 @@ split src/MMI3GApplication/mapviewer/CGPRFont_glyphs.cc
 split src/MMI3GApplication/mapviewer/CGPRFont_overlap.cc
 split src/MMI3GApplication/mapviewer/CGPRFont_rotate.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngine_layout.cc
+split src/MMI3GApplication/mapviewer/CGPRFEngine_outlines.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngine_arrange.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngine_drawText.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngine_extent.cc
