@@ -1360,6 +1360,11 @@ they wait for a separate agent with a fresh approach.
 - q3.3 C++; ring and pushbuffer files add `-fno-strict-aliasing`. Callee return types change register choice
   (`FUN_0815c860`, `FUN_0815d4e0` matched only with the right `int`/`void` callees). Overlay coefficients are written
   inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store.
+- `FUN_0815e100` (`park/nvma_obj8_pulldown.cc`, 3:2 pulldown detection): 18, normalized 2. Only the two "back to video"
+  loops differ: the original has the bound in r2, the index in r3 and the value in r7 in both, ours the index first. Ruled out: a shared
+  index, the index set before `film`, `while`/`do`, pointers, a variable bound. The run flag cleared next to `phase` gives the reload of `phase`.
+  A 64-bit zero for `n`, `phase` and `film` keeps the index's own `mov #0` in the first loop; it still takes r2 there, the bound r3.
+  Callee return types and other types for that zero are no closer.
 - `FUN_0815d020` (`park/nvma_obj8_create.cc`, object 8 create, 186 of 512, right size): the tail copies the parameters,
   not the fields, the caps test is a `switch` whose `default` returns. Left are the two layout arms (store order and
   registers of the rectangle and plane sizes). `mb_size` is `pitch * w` in the original too.
