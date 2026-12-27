@@ -13890,3 +13890,22 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - In a C library with a few C++ files, the C++ files may have been built without `-fno-rerun-cse-after-loop`: the last 12
   lines of `xacGetLayerNames.cc` (which pointer register holds which local) needed only that. Stack arguments of type
   `short` read with `mov.w` mark a C++ file; C reads them with `mov.l` and narrows.
+- `const` on a by-value parameter (`const int element`, `CListener *const listener`) keeps the incoming value in its own
+  pseudo and moves its first use: try it on every parameter before parking a function that is off by a store order.
+- Address registers formed before any store, for members written much later (`mov r8,r3; mov r8,r7; add #28,r3; add #48,r7`):
+  the member's constructor stores to them first. A default constructor that assigns every member (in its body, in the
+  order the surviving stores show) and a containing constructor that assigns them again leaves only the later stores;
+  flow deletes the first ones, but their addresses stay.
+- `mov #0,r1; cmp/ge r2,r1` ahead of a loop whose counter has its own zero: `int first = 0; if (first < list.count())`
+  around a loop with an inner `int i = 0`.
+- `const T &item = list[i].member;` locals for the arguments delay the object address of the call until after them.
+- A by-value `isUnset(it->m_x)` test followed by a local copy inside the branch keeps an 8-byte location in registers.
+- A range check in an inline helper gives `cmp/hs; bf` where the written-out test gives `cmp/hi; bt`.
+- `x ? 4 : 0` and `if (x) n++` give `tst; subc; add #1`; `n += x != 0` gives `mov #-1; negc`.
+- An early `return;` right after a trace call duplicates the trace destructor; an `else` arm shares it.
+- Member-pointer calls that test the virtual bit with `tst #1` come from `-gcc=3.3`.
+- An 8-byte struct result stored to the stack and read back (`mov.l r0,@(4,r14); mov.l @(4,r14),r2`): the local is a small class
+  around it with a destructor, even an empty one (`CDivision` in `waveplayer/CHBGWavePlayer_device.cc`); constructors,
+  references and `volatile` leave it in registers or load it too late.
+- Return types of a group of getters need not agree. Four values passed to an inline by-value setter took r8/r9 swapped
+  until exactly one of the getters returned `unsigned short` and the others `int`: sweep the types per getter, not all together.

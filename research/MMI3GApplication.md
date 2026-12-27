@@ -2821,11 +2821,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 
 ## Messages (`sms/`, 0x895c000-0x8970000)
 
-- Parked: `0896e960`, `0896e9a4` (job base constructor): with the body order `m_8, m_16, m_4, m_12, m_20` only
-  `mov r15,r14` and the `@8` store are swapped (a sched2 tie; with `m_16` first the `@8` store lands after the stack
-  load instead). Ruled out: every order of the five assignments and every split between initialisers and body, `m_8`
-  set by an inline base constructor, an inline setter for the others, a member pair with its own constructor,
-  `int`/pointer types for all five (with and without strict aliasing), 50 single flags.
 - Skipped: `0895e0a4`,
   `0895e3f0` (static-initialiser glue).
 - Skipped: `089695fc` (static-initialiser glue for the trace infos).
@@ -3024,9 +3019,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 ## MOST framework, 0x8c55830-0x8c6ffff
 
 - `most/CHBParameter.h` is the parameter base (`0809e198`); the field classes derive from it. `-fno-omit-frame-pointer`.
-- Parked: `08c57ec8 08c58670` (CHBParaBoolField and CHBParaBitField constructors): firmware takes `this + size field`
-  into a register before the zero stores and gives each 64-bit zero its own order; ruled out: member initialisers,
-  body assignments in every order, reference and pointer init helpers, default arguments.
 - `most/CHBLogFuncBase.h` has the shared vtable slots 0-18 (`CHBLogFuncBase`), the property slots 19-25 and the parameter
   lists; the error info stream of `sendError` is passed by value.
 - Parked: `08c6f830` (disconnect): firmware computes `&m_functions` at the loop head before the compare and saves an unused
@@ -3040,9 +3032,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 - Parked: `08c684bc` (CHBLogFuncMethod::processEvent): firmware gives each block-local `CHBParaTag`, event and stream its own stack slot
   (frame 156, loop flags spilled), ours shares them (frame 64, 84 with strict aliasing); ruled out: copy initialisation,
   `-fexceptions`, flag widths, a result flag for the early returns.
-- Parked: `08c6a570` (CHBLogFuncDynArrayIns::start, otherwise `CHBLogFuncDynArrayDel::start` plus a record stream): firmware copies the
-  stack argument `records` into its own slot at entry (frame 36), ours reads it from the argument area (frame 32); ruled out:
-  pointer, reference and by-value parameter, a local copy, reassigning the parameter.
 - Parked: `08c6cd50` (CHBLogFuncCreateDataChannel::start: create a session, enter the mother channel, set the function id, select the
   result parameters, send): only the reload register of the initial `senderHandle = 0` differs, firmware `r0`, ours `r1`; ruled
   out: conditional and late initialisation, zero locals, early returns, nested conditions.
@@ -3279,13 +3268,6 @@ Parked:
 ## HDD manager, wave player, time and map view (0x08530000-0x0855ffff, `hdd/CHddMgr*`, `waveplayer/`, `ndr/`, `tmc/`, `mapviewer/`, `iconrenderer/`)
 
 - Parked:
-  - `08547b44`, `085478a0` (`CGWavePlayerDevImpl::processWaveSetUpCurrent`, `processWaveSetUpNext`): four values read from the
-    property are stored to stack slots before they are copied to a `CWaveSetUp`. The addresses of the second and third
-    slot take `r8`/`r9` in the original, `r9`/`r8` in ours. Ruled out: a by-value and by-reference `set`, single setters, named
-    locals, reference locals in all mixes and declaration orders. Retry: the original's third slot address is live before the
-    first getter call (so it cannot share `r8` with the getter's address, and the second slot's takes it); ours computes
-    each address at its store. Ruled out: all 16 mixes of by-value and `const` reference parameters of an inline `set`
-    (all by value is the closest; any reference costs 70 lines or more). `-dl` confirms `local-alloc` assigns `r10`/`r9`/`r8` by live lengths 50/46/40 insns; `unsigned char`/`unsigned short` getter return types leave the same `r8`/`r9` swap.
   - `0854c6ec` (`CHBGWavePlayer::fillContinous`): only `r9` (`this`) and `r10` (sample byte count) are swapped. Ruled out:
     size types, scopes and arithmetic forms, stream and synthesizer references, setters.
   - `0854dda8` (`CHBGWavePlayer::validate` of a set-up): matches except that `this` (`r9` in the original) and the address of
@@ -3308,13 +3290,6 @@ Parked:
     original gives `this` the lower register. Ruled out: branch weights on all eight conditions, `const` parameter and
     size, declaration order of result and trace, a `written` local, a `self` local, the wave branch as an inline
     helper (115).
-  - `0854d110` (`CHBGWavePlayer::computeFragSize`, 20 lines): the original stores the `div` result to the stack and reloads the
-    quotient, and halves the size in `r0`. Ruled out: `div_t` as `volatile`, with constructors, arrays, a union or a
-    reference, and forms of the halving.
-    Retry: the firmware reloads the quotient between the two word stores, which `volatile` never gives (its load
-    comes after both), so the result is a plain 8 byte object in memory that is returned in `r0`/`r1`. Also ruled out:
-    a pointer to the local, assignment after declaration, `hbDiv(...).quot`, a `const int &` to the quotient, and inline
-    accessors taking the result by reference, by pointer or as a member function (all stay in registers).
   - `085490b4` (`CGWavePlayerDevImpl::buildMOSTStopMsg`, 30 lines): the original keeps the data length and the request's
     timeout 0 in `r2` and builds the fblock address in `r3`; ours has them the other way round and loads the 0 late. Ruled
     out: locals for length, timeout and address, their types, inline wrappers and derived request/header classes, and on
@@ -4155,9 +4130,7 @@ Parked functions, each complete in logic; the differences are what is left after
   ours in front of the event's constructor; loop, local, macro and nested forms ruled out), `08c85944` (`processAttributeEvent`:
   copy of the frame address and load of the proxy swapped around the inner jump table; proxy locals and the place of the switch ruled
   out).
-- Parked in the messages and proxies: `08c89ce0` (the message
-  register is copied and the first word stored before the type is loaded),
-  `08c88ea8` (r3 and r7 swapped, client in r10, ours r8).
+- Parked in the messages and proxies: `08c88ea8` (r3 and r7 swapped, client in r10, ours r8).
 - Parked in the log functions: `08c81080` (range decoder loop, 4 bytes longer), `08c82fe8` (the window id stays in a register and the
   sender's address is spilled, ours the other way round).
 - `08c8f704` (`CGAtlasGetSurfaceContainersInAreaTask::deliver`): 4 lines left.
