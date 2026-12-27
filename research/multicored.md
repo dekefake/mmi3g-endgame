@@ -38,14 +38,6 @@ Halfwords that differ in brackets.
   Closer: an inlined `log_get_buffer(log, conn, i)` that computes `&log->sync[i]` itself and returns the buffer gives both copies of
   the address and the firmware's blocks (852 of 860 bytes). Left: the register order, and the test of the returned buffer
   in `r8` instead of `r0`. Also ruled out: exits that are always true on `ret`, `n`, `buf` or `buf->used`.
-- `sloop_check` `080564a0` (147, exact size, all blocks in place): only registers. The firmware has `loop` `r9`, `j` `r10`, the
-  socket base pointer `r13`, `added` `r14`; ours `j` `r9`, `loop` `r10`, `added` `r13`, base `r14`. Priorities: `j` 635 against `loop` 588,
-  `added` 174 against the base 125. The `sock == NULL` arm would have to be taken at 45% or more (the pointer prediction gives 23%), or
-  `added` needs one reference less. Needed: the inner failure as `i++; failed++; goto next;` with `next: continue;` at the end of the
-  `sockets[j] == NULL` block; `if (activate == NULL) { flags |= 2; goto acted; } if (activate() < 0) { i++; failed++; goto skip; }
-  acted:`; the `closed` callback in a `do {} while (0)` with `continue`; `if (sock == NULL) { i++; continue; }`; the tail `if (!failed) {
-  if ((loop->flags & 0x40) && !failed) loop->flags ^= 0x40; } else { ...; goto done; }`. Ruled out: declaration and initialisation
-  orders, types, loop forms, casts of `sock`, returns in the tail.
 - `io_write` `08050720` (2816 bytes, 983 halfwords at 2656 bytes): entry, dispatch and the main loop have the firmware's
   code; the shared `nbytes` exit sits before the loop body in the firmware and at the end in ours, which shifts the rest,
   and the `i + 1` of the session parse loop is spilled in the firmware. Needed: `data`, `conn`, `nbytes` first and the

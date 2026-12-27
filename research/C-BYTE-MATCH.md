@@ -14736,3 +14736,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `trace(tracer(), 3, "..", p->token(buf))` an inlined `tracer()` is loaded before `token()` and needs a saved register across it. The
   original loading it after the call is `const char *tok = p->token(buf); trace(tracer(), ...);` (ndr's `CSenGps::KalmanCommand`,
   102 to 0). Look at the few structural lines before the many register ones.
+- **All blocks right, two pairs of callee-saved registers swapped, and the constant pool a few instructions early or late**: the branch frequencies are off.
+  `find_barrier` counts each conditional branch as 6 bytes and labels by their alignment, so the pool shows it although the code is the same. A `goto`
+  predicts its arm at 30%, `break` and `continue` don't: sweep `break`/`continue`/early exit against `goto` for every arm of the loops
+  (`if (sock != NULL) goto add; i++; continue; add:`, `goto out` for a `break`, multicored's `sloop_check`, 155 to 0 in 20 seconds).
