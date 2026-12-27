@@ -15033,3 +15033,5 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   call (`s = -1; s = next(...);`). With two sets cse keeps `s` for the later tests and `ret` loses two references (`PDI_NextParam`).
 - **A zero that sits in a callee-saved register from before the first call and is stored for another variable later** is the loop index with an initialiser,
   `unsigned int i = 0; unsigned int count = 0; ... for (i = 0; ...)`, not `count` (`PDI_Utf8Clean`).
+- **Callee return types and the order of `switch` cases hide each other**: with one of them wrong no value of the other scores better, so a climb over
+  either alone stops early. Put both into one sweep (`setPayload` as `int` and case 0x508 ahead of 0x507 in ndr's `ioDevctl`, 40 lines to 0 in 20 seconds).

@@ -170,7 +170,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   queue (+128); the OCB adds a queue read handle (+24). The OCB adds a reply id (+28), a blocked counter (+32) and a
   `CMutex` (+40); a device keeps its pulse code (+112), its OCBs in a `CArray` (+120) and its `CValueQueue` (+128). The open,
   close, notify, stat, unblock, pulse and `ENOSYS` callbacks, OCB allocation, `detachAll`, `sendReadReply` and
-  `findDevice` are C; write, devctl and the device classes are not written.
+  `findDevice` are C; `devctl` (dcmds 0xc0040502-0xc004050a on the IOS singleton 0x8049ea8) has its own file for its flags.
 - `CInLVM` (`CInLVM.cc`, `CContainer` plus `CThreadOwner` at +140) talks to the LVM process: its `CThread`, a
   `FILE *` and fd (+0xd4), command and pending queues (`TList<CIOSObject *>` +0xf68, +0xf84), the version and
   variant strings it reads at start (+0x102c, +0x142c, 1 KB each) and a `sem_t` (+0x18b4). The command, file and
@@ -394,12 +394,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
 - `CMutex::init` (0x80822e8, empty) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
-- `CResMgr`: `devctl` (0x8082d3c, dcmds 0xc0040502-0xc004050a on the IOS singleton 0x8049ea8 and a stack `CTransTel`,
-  vtable 0x8090ee8, ctor 0x8064a00, dtor 0x8064a24): 59 of 438; the shapes are the `(buf != 0 && n > 0) != 0`
-  test, each `CTransTel` call chain as one expression (`CIOS::instance()->iosRead(t.id(), t.type(), t.len(),
-  t.payload(), &buf)`) and `ret_val` stored before `nbytes`. Left: the result variable gets frame slot 16 and
-  case 0xc0040508's spilled `instance()` slot 20, swapped against the original; declaration order, a named
-  temporary and `volatile` tried. Draft: `CResMgr_devctl.cc`.
 - `GpsNormalizer::navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
   keeps the largest residual instead of vdev-flexgps' median and counts `m_satCount` per channel): block order
   and every instruction of the loop match when each quality byte goes through an `int` local (with `-funswitch-loops`). Left: the
@@ -417,7 +411,8 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   nibble arm first and `n++` ahead of the store. Left: the two flags of the first `' '`/`'\b'` test have r3 and r5 swapped, so the original
   used r3 for something before it. Declaration orders, `c`'s type and scope, forms of the `case 0` body, `break` for `continue` and
   inline helpers tried. Also ruled out: `goto` forms of the arms and copies of the parameters. In a rename replay r3 is either
-  taken by a chain of the entry block that later vanishes, or the second flag has it before renaming.
+  taken by a chain of the entry block that later vanishes, or the second flag has it before renaming. Dead statements at every position
+  (1278 variants) and 6000 mixes of `case 0`, flag test and `c` forms give nothing either.
 - `CDrCore` (0x8081658-0x8081b04, C++): a table of 256 channel pointers (`prev`
   buffer, length, counter, period); `run` delta-codes each log stream (`LogStream` from `logstream.c`) against the previous one.
 - `COperator` (`CDiagState.cc`, vtable 0x8097af8, a `CComponent`) evaluates an operator list: operands and
@@ -431,11 +426,3 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `asFloat`, `isNumeric`, `equals`, `greater`. `COperator::evaluate` (0x80883f8,
   listed as 0x80883fc in `ndr.bodies`) matched 0/84 in `CDiagState.cc` with devirtualised
   `CIOSErrorObject::value(-1)` on `default:`.
-
-### Parked retry notes (neon3)
-- `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
-  `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close its gap; `void setPayload`
-  brings it to 51 of 438, with the frame slots 16 and 20 swapped. Reload numbers never-allocated pseudos first, so the
-  original's result variable had a register in global alloc and was evicted in reload. `-fweb` with the result reused for
-  `iofunc_devctl_default`'s return, a local `ios` pointer and the forms of the `ret`/`len` stores give nothing.
-
