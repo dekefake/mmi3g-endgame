@@ -3808,7 +3808,6 @@ Differences are the number of instructions of the best draft that differ.
   order, extra locals and `*const` were tried.
 - `08cbf1c8` (`CGdbMrdObject::GetObjects`): written like `CGdbMrdRoot::GetObjects`, only `r10`-`r12` are permuted (trace context, `type`,
   `amount`; ours has the context in `r12`). Ruled out: index local, helper forms of both tests.
-- `08cceb48` iterator seek 40: only the place of the two failure blocks, which the firmware has between the two ways the cursor is null.
 - `08cd72e0` enter 80: `index` is spilled in the firmware and stays in a register in ours.
 - `08cd162c` search constructor 28: the members after the sub-objects are stored in another order; local search over it stopped there.
 - `08cb3e70` tile element iterator 14: the zero of the `short` at 12 is a separate constant.
