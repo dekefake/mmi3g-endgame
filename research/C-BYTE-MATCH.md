@@ -13547,3 +13547,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   place the body moves out of line, from the local it stays inline.
 - `new T` whose result starts as 0 in its own register and is copied after the constructor call (`mov #0,r9 ... jsr ctor; mov r8,r9`)
   has an inline constructor that calls an out-of-line `init()`; with the constructor itself out of line both share one register.
+- When the original keeps a parameter's raw value on the stack and its working copy in a register, the source copies the parameter
+  first (`raw = senTime`) and then overwrites the parameter itself; a new local for the result swaps the two.

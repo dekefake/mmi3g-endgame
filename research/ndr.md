@@ -729,9 +729,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - The trim helper 0x806d2c4 (`cfgTrim`, C, `src/ndr/park/cfgtoken.c`: strips the delimiter characters from both
   ends of a string): 85 of 100. The original keeps `end` in r7 and returns the early 0 straight in r0; `start = 0`
   set after `strlen` keeps it out of a callee-saved register, but `end`, `c` and the flag take other registers.
-- `CDrFrame::convert`
-  (0x8063f6c, the clock drift compensation) 183 of 194: same blocks, but the original spills `senTime` to a stack
-  slot and uses one register less for the result. `COutDeadReckoning::notify` (0x8063944, draft
+- `COutDeadReckoning::notify` (0x8063944, draft
   `src/ndr/park/COutDeadReckoning_notify.cc`): 404 of 606 (the original is 592). It needs
   `-fno-rerun-cse-after-loop` (the `get` buffers are read back through `@(r0,r14)`) and the operation-mode and
   command values as `unsigned` in `switch`es, with `0x20318` before `0x20319` (their 8-byte locals get the frame
@@ -782,7 +780,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   leaving `&mQ[0..2]` CSE'd into `r6/r7/r3` instead of `@(r0,r4)`. Ruled out: ternary/`if`/`else`, `mQ[4]=mQ[5]=1.0f`,
   `*=`, CSE/web/unswitch/if-conversion/crossjumping flags.
 - `cfgTrim` (0x806d2c4), `CDrLogCodec::Begin`
-  (0x8067250), `CDrFrame::convert` (0x8063f6c),
+  (0x8067250),
   `CSensorPhalanx::Mode` (0x8072884), `mcCmdSetLevel` (0x806e22c), `CResMgr::devctl`
   (0x8082d3c), `CValueQueue::write` (0x808782c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
   `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close their gaps.
