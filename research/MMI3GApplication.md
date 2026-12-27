@@ -4444,20 +4444,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   `info->x -= scale(other->x, part, length)` lines (kind10, oneWay, timeBlocked, kind16): the original loads the address of `scale` and `part` before `info->x`, ours
   after. Everything else matches with the sub-array skipping in an inline function taking `CKdvMetaArrayPos *position` and the length and duration read into
   locals at the start of both arms. Ruled out: eight forms per line hill-climbed over all 13 lines, `pure`/`const`/`nothrow`, 16 scheduling, cse and gcse flags.
-- `08f498fc` (`xacParseHouse`, uses `xaclib/xacHouse.h`, flags of `xacHouse.c`): right length (733 insns) and 16 lines left, one cause. The original keeps the
-  pointers to `m_offset`/`m_nextVectorOffset` in `r12`/`r13` and those to `m_block`/`m_nextBlock` in the frame; ours the other way round, or with the two copies back
-  swapped the registers fit but the copies are in the wrong order. Both pairs have 3 references; with `m_next` read between the first two copies the live lengths are
-  525 and 522 insns, and the priorities (30000 / length) only differ from 527 on, so 2 insns are missing in the live range that leave no code. The outer loop is a
-  label `again` with `goto`. Ruled out: 127 single changes measured (types of the kinds, split reads and shifts, chained assignments, order of the resets),
-  inline readers returning the pointer.
-  Now down to one number (draft `neon-nav2/08f498fc.c`): with `m_next` read between the first two copies and the last two as block, then offset, all order is
-  right as soon as the block pointers live 527 insns instead of 525 (30000 / length drops below that of the offset pointers). Two insns that leave no code are
-  missing, probably one each for left and right: `return -1` in the two last `else` arms adds exactly those and leaves 12 lines (ce hoists the -1 over the
-  branch); `m_leftLast` through a pointer for one of the varint steps leaves 6, the store and load it adds. Ruled out for the two insns: 250 spellings of the
-  single statements, types of all locals, inline readers for the numbers, `return` against `goto` at every exit, range tests, loop notes.
-  Also ruled out: 463 combinations of pointer locals for the four copied fields, at the top and in the later pair (each adds an insn, all with visible code).
-  38 more forms (result variable, start and end locals, block and offset locals, `for (;;) break;`, both store orders) are no
-  better.
 - `092931b4` (`CGMapNameStreetSign::refreshFaces`, flags of `CGMapNameStreetSign_refresh.cc`): about 300 lines left with register numbers ignored, 850 insns against
   856. The frame is 24 bytes short: the original gives the locals of the second arm (size at 32, rect at 40, limits at 56) slots of their own, ours reuse those of
   the first arm (limits at 4, size at 24), and most other lines are offsets that follow from it. The top also sets `r12` to 0 before the branch, which the

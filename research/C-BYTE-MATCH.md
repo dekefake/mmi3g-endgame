@@ -15211,3 +15211,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   in another branch (`start = readLong(entry);` in one arm, `start = byte << 8 | ...; start += base;` in the other). A pointer that takes the register the base
   had before it (`r3`) is the base variable reused: `data = house->m_base; ... data = house->m_next + 1;` (`xacGetFirstHouse`, 23 to 11 to 0).
   `alloc order` and preferences are in the `-dg` dump; `regs_someone_prefers` explains why a free `r4` is skipped.
+- When a priority tie is down to "N insns are missing in the live range", insert `__asm__("");` N times at each statement by script (9 seconds for 140 compiles). It shows
+  whether the count is right and is the fallback if no source form gives it (`xacParseHouse`, two of them behind the label, 12 to 0).
