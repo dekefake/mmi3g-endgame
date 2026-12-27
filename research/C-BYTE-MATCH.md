@@ -15252,3 +15252,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`if (current & marker)`) and only then copied (`mask = marker`) reloads once more than testing the copy.
 - A variable that serves several purposes in turn keeps its register: a pointer that walked the header and later points at the found
   entry stays in `r4`, an index reused for each offset stays in `r0`. If a new local gets a wrong register, try an existing one.
+- A lone `add #8,r15` after a call with stack arguments, directly before the clean-up and a `return` (ours leaves it out), is
+  `-fno-defer-pop`.

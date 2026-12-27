@@ -3157,18 +3157,6 @@ Parked:
     timeout 0 in `r2` and builds the fblock address in `r3`; ours has them the other way round and loads the 0 late. Ruled
     out: locals for length, timeout and address, their types, inline wrappers and derived request/header classes, and on
     retry seven more places and shapes for the length and the address (declared first or last, `int result` style).
-  - `0854d1f8` (`CHBGWavePlayer::initDevice`, 217 lines, needs `-Iqnx/include -D__QNX__ -D__QNXNTO__ -D__SH__
-    -D__LITTLEENDIAN__` for `sys/asound.h`): the logic is complete, but the original recomputes `&info` at each use and
-    keeps the samplerate argument in `r13`; ours keeps `&info` in `r9` and spills the argument. Ruled out: declaration
-    order, separate error locals, references, inline clear and range helpers, gcse, `bool` or `int` result.
-    Retry: Storing params.mode before params.channel is closer (197 lines). In the firmware the params
-    address of the first block (memset, mode, channel, base of the far fields) is its own short pseudo in r8, which
-    leaves r13 for the sample rate; the far-field base (r9) and the constant 1 do flow into both branches, yet the
-    rate and voices stores there and later use a second params address without a register (r0 indexed, or loaded with
-    the constant first). Ours shares one address everywhere (r13) and spills the sample rate. Ruled out: two-return
-    inline predicates for the fragment size test (also split the info address), a second folded condition on that
-    test, a reference to params or to params.format from the size test or from the memset on, with the format or all
-    later fields through it.
   - `08555a98` (`openSystemTime`, 64 lines): C, `-O3 -fno-gcse` like `timemanager/hbSystemTime.c`. It keeps its 0 and its
     result in own registers from the start. Ruled out: single and split returns, an inline body with a wrapper,
     `-fno-regmove`, `-fno-cse-skip-blocks` and the other `-O3` passes one by one. Retry, 7 lines left: with `-fno-rerun-cse-after-loop` added (the
@@ -3980,8 +3968,14 @@ Differences are the number of instructions of the best draft that differ.
   plain call for `insert`, only the two blocks change places.
 - `08dc1294` (23, `CGSNavFile::responseGetListInfo`): `this` and the `sscanf` pointer swapped, order of three address computations. Result
   inversion, local references, an inline parse helper and declaration places ruled out.
-- `08da6fa4` (228, default views of the map): the frame matches once the point, area and position types have copy constructors. The
-  schedule of the settings block that is written twice differs; setters, a shared inline function, assignment orders and `-fno-gcse` tried.
+- `08da6fa4` (default views of the map, virtual slot 0 of `0984d974`): 75 lines, 9 without register names. Written with the types of
+  `mapviewer/CGMapViewConfiguration.h`: a new list, `CGMap2DSettings` filled and passed twice (`map2D`, `map2D_Route`), then the RGS, IZ, JV and compass
+  settings, each `views->append(createView(name, index++, 1, 0, settings))`. Needs `-fcheck-new`, a member-wise copy constructor in `CGMapPoint` and
+  `CGMapPosition`. The counter `int index = 0` is certain: its register (`r12`) is the zero of the first block and is set before `new CGMap2DSettings`.
+  Left: that register has to stay taken until the second `createView` (it pushes the address of field 220 out of `r12`), but nothing in the original
+  reads the 1 it then holds; with `int width = 1` as the third argument ours does so and stores that 1 into `m_isEnabled` of the second block. Ruled out:
+  294 combinations of counter, width and height variables, their places, `++` before, after or separate, types of counter and parameter (600), `while (0)`,
+  inline helpers for the shared block (125), counter structs, `-fno-gcse`. Draft: `out/w/views_f.cc`, header changes `out/w/views_headers.patch`.
 - The bodies layout is wrong for `08da15dc` (event handler of the navigation device listener): the `case` blocks `08da168c..08da1748` are in
   no range.
 
