@@ -4064,9 +4064,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   A `while` loop with its own `i++` is nearer than the `for` loop.
   Now 11 points (draft `out/drafts/0928135c.cc`): outer `while` with `i++` inside, inline `lineOf` returning `unsigned short`, a reference to the found
   item in the inner `for (;;)`. Left: the count is read as `r14 + 24` in the firmware and `r11 + 20` in ours. About 250 more forms ruled out.
-- `092e0a94` (`CGGlobeRenderer::setVisible` for a tile range): the original keeps the tile, its visibility and its changed
-  flag in three walking pointers and forms the flag address from the tile; ours walks the flag address too, runs out of
-  registers and spills the counter (94 of 131 lines).
 - `09280c18` (`CGMapNameCollection::setTiles`): first draft only, about 310 of 695 lines (698 instructions against 695). The structure is right: two
   passes over the current tiles and the requests, compared by kind first, then by 64-bit id, with kind 4 as the default for
   an index out of range; `isKept` is `i >= 0` of the inner loop's counter. The frame is 4 bytes too small (`this` in r12, not

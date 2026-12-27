@@ -15715,3 +15715,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (the zeros of the default constructor vanish). `-dR` output lists the dependences. (`CGMapNameCollection::nextPresorted`)
 - **An argument of a later call is loaded in the delay slot of the test before it**: the source reads it into a local ahead of the `if` (`int shift = step.m_offset; if (isUnaligned(next)) f(next, shift);`).
   When that turns an earlier `a || b` test into a 0/1 flag, that test comes from an inline predicate; written out in the `if` it is threaded again. (`checkRelocatedData`)
+- **A walked array element spelled two ways** (`tile` and `m_tiles[i]`): the loop pass treats them as separate induction variables, so mixing them adds or removes pointers and moves address
+  calculations across tests. Cross the spelling of every use; often one of them alone is right. (`CGGlobeRenderer::setVisible`)
+- **`mov #2,r1` ahead of a call and `mov.b r1,@r9` in its delay slot**: the store comes before the call in the source.
