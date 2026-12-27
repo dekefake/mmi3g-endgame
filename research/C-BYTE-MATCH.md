@@ -14418,3 +14418,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   reorder pass has moved them: append the candidates one by one and keep the one whose arm comes out exact.
 - An index constant in the wrong register with `mov rN,r0` before the load: local-alloc gave r0 to a value tied to a later sum.
   Going through a shared variable once (`n = t[3]; rec.len = n;`, the sum still from `t[3]`) unties it.
+- **Spilled parameters loaded ahead of stores that could alias them, or read from their argument register after such a store: the
+  parameters are `const`** (their stack slots count as unchanging). Seen in ndr's `CWheelSensor::Accept`.
+- Several arms returning the same constant: `return 0;` in each arm, one after a nested `if`/`else`, and `goto` give different code.
+  `goto` predicts its arm at 30%, identical block tails merge when they go to the same place, and the arm that falls into the shared
+  return keeps the merged tail. Count the FPU mode switches (`lds.l @rN+,fpscr`) before the returns to see which arms had their own.
+- No `add #4,r15` after a call with stack arguments: a `return` follows it directly. With code after the `if`/`else` the pop stays.
+- Regrename picks the least recently used free register over the whole function, so the original's picks can be replayed by hand:
+  list them per block (the `.rnreg` dump gives the order within a block) and look for the block order in which each pick is the oldest.

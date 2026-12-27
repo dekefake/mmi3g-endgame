@@ -425,9 +425,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CDirNode::insert` (0x8086170, adds a path below a directory, creating subdirectories): 79 of 164; the original
   moves the new node into the register of the dead `id` argument (r10) where ours uses r11, and its pool is one
   halfword further on.
-- `CWheelSensor` (draft `src/ndr/park/WheelSensor.cc`): `Accept` (0x807b24c, the dt/kmh/acceleration
-  plausibility check) 535 of 558 on a first draft: same blocks, but ours shares one `return 0` epilogue where the
-  original has three, has three more `fpscr` switches and keeps `c0` in r9 instead of r10.
 - `CSenGps` drafts in `src/ndr/park/SenGps.cc` (it carries `SenGps.cc`'s declarations):
   `KalmanCommand` (0x807be68, the `KALMAN INIT` keywords into the sensor's
   `GyroKalman`, then the SR, sensoric-direction and temperature-calibration commands): with `-fno-rerun-loop-opt` (the
