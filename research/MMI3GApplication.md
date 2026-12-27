@@ -1008,7 +1008,6 @@ Parked:
 ## Media leftovers, round 15 (mmi-med14)
 
 - Matched under `media/CMed14A-I.cc` (9): `08774dac` (flag bits of a `ushort` struct, `g(x)`/`h(x)` take the sub-object pointer; `if (*a == 0) { if (b) ...}` not `&&`), `087954a8` (64-bit key compare in a list scan; the `use` callee through `r0` returns `int`), `087b1308` (`CMed14C.cc` nosib: `switch` on the event word, `int *x = &p->m_184; int *y = &p->m_188;` before the tests), `0879cec8` (`self->findLast(s) != self->end()` with the `end()` iterator a temporary of the condition; `z` iterator in its own block before the `left()` result), `0879abf0` (`O` local with `long long m_0` plus a third word, vtable read before the `int x = 2` local, a zero `long long` store gives two zero registers), `087b997c` (`str->findLast(CHBString(lit))` as a temporary in the iterator initialiser), `087bb0c0` (`int start = 0; if (*p) start = 2;` before the result string), `087ba9bc` (vcall and call through `r0` return `int`), `087970ec` (`*out = mid(self, add(self->begin(), start), n)` as one expression: the temporaries die after the assignment).
-- Parked: `087cbe28` (read, not tried further: big constructors, bit-field mask code, `CHBList` iterations with byte fields).
 - Static-init leftovers (`0878f524 08797410 0879d2ac`, asm starts 4 bytes late) are covered already.
 - Left untried in 0x8770000-0x87d4000: about 330 functions (about 90 of 60-110 instructions, 130 of 110-200, 100 over 200), mostly `CHBVariantListBuilder` builders and selects (no header exists for the builder in `hb/`), the 0x8770000-0x8790000 and 0x87b0000-0x87d0000 class bodies.
 ## Audio/tuner round 15 (mmi-av15, 0x9060000-0x9120000)
@@ -2726,15 +2725,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 - Skipped: `0847722a` (tail of the function before it). The 74-byte entries here are static-initialiser glue listed 4
   bytes late; `hb/staticInit*.cc` and `audio/staticInitMore.cc` define them.
 
-- `087cbe28` (list handling constructor, `mme/CPMMEDSyncListHandling.h` class; 59 of 146 lines from a new draft, 25 with
-  the loop below): the firmware keeps the addresses of the two transactions (`this + 80`, `this + 0x98`) in frame slots
-  from their constructors to `setObserver` and computes `this + 20` late, in `this`'s register; ours keeps the `this + 20`
-  of the vptr store alive from the top and spills it. The class is `CDSyncListRequests` (15 slots, vtable `d_09930110`),
-  a timer listener with 12 bytes (+4), `CDSyncTransactionObserver` (+20) and `CDSyncTransactionHandler` (+24), then the
-  members from +28; constructors `087cbd6c(handler)`, `087cbdac(data, handler)`, `087cbc14(handler)` twice, `087cbe00()`,
-  then `setCreate` (`087cbc60`) 0 and 1 and `setObserver` (`087cd058`) twice. An empty one-iteration loop before the first
-  `setObserver` gives the late `this + 20` but ours then recomputes `this + 0x98`. Ruled out: self pointers, an observer
-  local, a cached array element, the observer nested under the timer base, an inline `observer()` accessor of that base.
 - `087add94` (`CPMMEFactorySettingsHandler::processEvent` of `media/CPMMEFactorySettingsHandler.cc`: trace, slot 2 of
   the object at `this + 32` with the event's 64-bit id at +20, then the close and thread cancel of the destructor and
   `destroy()`; 3 instructions): the firmware loads the id into `r2`/`r3` and then moves it to `r5`/`r6`, ours loads

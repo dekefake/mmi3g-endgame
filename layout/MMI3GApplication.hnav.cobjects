@@ -11748,3 +11748,4 @@ split src/MMI3GApplication/nav/CPNavUpdateCtrl_ctor.cc
 split src/MMI3GApplication/nav/MapPresCtrl_ctor.cc
 split src/MMI3GApplication/car/CCarServicePresCtrl_ctor.cc
 split src/MMI3GApplication/mme/CPMMEPlayerPresCtrl_fileNotFound.cc
+split src/MMI3GApplication/mme/CDSyncListHandling_ctor.cc
