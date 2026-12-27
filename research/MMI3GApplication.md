@@ -3789,9 +3789,6 @@ Parked functions, with the best attempt and what was ruled out:
     `if`, `half` at function scope, a named result or element reference, a loop note in the arm or at the join; `continue`
     in the arm or an `else` for `count = half` (23 lines), a `bool` inline for the comparison (70).
 - Parked in `dvd/CDiagDVDTestExecuteJob` (class header complete): `085e2b80` startTest matches except for the open result, negated with `mov #1,r3; xor r3,r8` where ours gives `tst; movt` (`? 0 : 1`) or `cmp/eq #1` (`^ 1`); `085e2578` readBlocks: the original keeps `bytes` in a stack slot and `this` in r12, about 180 lines differ. The three `insert` calls are the arms of a `?:` chain (separate frame slots for the temporaries).
-- `080d0024` (`CGRGSParser::createCrossing`, class in `nav/CGRGSParser.h`): the code matches in shape with one `short` for the end of
-  the road loop and the loop back over the roads before; the original spills `symbol` and the end as `int` and keeps `elements` and
-  `count` in registers, ours spills `count`. Directions are looked up from the last range at `093e2128` when there are 8 segments.
 
 ## Navigation application state machines (0x814-0x817)
 

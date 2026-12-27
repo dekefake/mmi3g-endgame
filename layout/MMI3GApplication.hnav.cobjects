@@ -10722,6 +10722,7 @@ split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/CGRGSParser.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/CGRGSParser_roads.cc
+split src/MMI3GApplication/nav/CGRGSParser_crossing.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/CGRGSParser_symbol.cc
 split research/C-BYTE-MATCH.md
