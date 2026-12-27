@@ -15271,3 +15271,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   loop, by the initial value of a variable that every use overwrites (`const CGLineColor *color = &style->m_shadowColor;`).
 - Integer and float arguments of a call use separate registers, so the listing does not show their order in the prototype. It does decide the
   order of the reloads: a spilled integer argument reloaded one register further than ours comes after a float argument.
+- **A wrong allocation order can come from much further down**: `this + offset` kept in a register and only increased by 4 for the argument
+  is a reference bound earlier (`const CGMapJVArrowStyle &arrow = m_styles.arrow();` before the calls ahead of its use). The pseudo it adds
+  moved the registers of the whole function, although the visible difference was elsewhere. Fix the small shape differences first.
+- Two loops whose index sits in the same register although other registers are free share one variable declared before the first.
+- A parameter stored to its stack slot before `mov r14,r4` of the first call instead of in the delay slot is declared `const` (`T *const scene`).
