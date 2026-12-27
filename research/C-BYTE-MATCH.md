@@ -15252,3 +15252,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   gets one of its own. Try it whenever a "new value" sits in another register than the variable (`res_filedef_check_integrity`, 1194 to 456). The reverse for a
   clamp: `chunk = MAX; if (left < chunk) chunk = left;` with an `int` chunk is not the `min` macro, which becomes a `MIN_EXPR` (446 to 0).
 - A draft with a test the firmware does not have hides the other gains: score every variant with and without it.
+- An extra `mov rA,rB` of an address after gcse means cse made the PRE register canonical, because that register is
+  mentioned later in the function than the original. Give the later arm its own copy of the address (a local pointer
+  used once is enough): the PRE copies are then dead and go away before cse.
+- A bottom-tested loop whose invariants are all recomputed in the body has no loop notes: `goto test; body: ...; test:
+  if (cond) goto body;`. A `for` gives the same code only when PRE inserts something in its entry block ("phony" in the
+  loop dump). Whether the test is at the top or the bottom shows only in the order of the renamer's picks.

@@ -1655,16 +1655,7 @@ they wait for a separate agent with a fresh approach.
   `j` for the run-length and rectangle loops; with its own counter the run-length loop swaps `i` and the hoisted
   `0x7e0c` in r9/r10.
 - Parked in `park/`:
-  **Hard-parked.** Rounds b24, h2, h4, neon4. `nv_h264p_mb_pred_cabac.cc` (`FUN_081d20a0`, CABAC mb_pred, 105 of 496, zero asms; was 273/286):
-  using `#define c (&p->ctx)`, declaring `int i = 0;` before `if (fy_part_pred(t, 0) != 6)`, writing the `ref_l0` loop as `for (; i < ...; i++)`
-  and `ref_l1` as a `t1: if (i < ...) { ... i++; goto t1; }` loop matches the 20-byte frame (`p` r14, `t` @r15, `c` r12, `i` r11), `c`/`i`
-  hoisted ahead of `part_pred(t, 0)`, all four inter loops and both intra loops structurally. Flipping to `if (t != 0 && part_pred != 5)`
-  removes the extra `mov r0,r13` at 0x81d2320 (105/496, all remaining diffs are regrename ticks because inter comes before intra);
-  keeping intra first gives 116/496 (first diff +0x58, exact intra/inter rename order) except gcse+cse keeps `mov r0,r13` at 0x81d2320.
-  Ruled out: member functions, local `fy_ctx *c` (either spills `c` or hoists `c+64`), `while` for `ref_l1` (hoists `0x7cfc`),
-  own counters for mvd loops, `unsigned char n`, `int t`, `__builtin_expect`, early returns, single `-fno-*` flags.
-  neon5: ruled out splitting `if (t != 0 && part_pred != 5)` with nested `if`s, `switch` on `part_pred`, and
-  `for`/`do-while` loop restructurings (all >= 105/496). Large context derivations are left in asm. The CAVLC macroblock_layer `nv_h264p_mb_cavlc.cc` stores
+  Large context derivations are left in asm. The CAVLC macroblock_layer `nv_h264p_mb_cavlc.cc` stores
   `cbp % 16` before `cbp / 16`, its CABAC twin the other way round. **Hard-parked.** Rounds h2, h4, h12, hp12. `nv_h264p_residual.cc` (`FUN_081d2b00`,
   CAVLC residual; the draft uses getters for every nested member, hw 362, norm 126): the 4x4/8x8 arms, `cdc` ternary and OR loop are laid out like the original, but the
   outer `i8` loop hoists `c+64` and `c+0x4ebc` out of the inner loops' preheaders (the original recomputes them
