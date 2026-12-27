@@ -13848,3 +13848,14 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   temporary (`uv = w; ... uv = w | (h << 16);`): cse replaces a parameter by its copy only when the copy's last use in the
   function comes later, so the temporary's scope decides it (`nv_gr_copy_yuv.cc`). For an `or` that lands in the other
   operand's register, write `x = b; x |= a;`; swapping the operands of `|` changes nothing.
+- Registers wrong in many places after an otherwise exact match: fix the first one in RTL order, not in address order.
+  The `.rnreg` dump lists every renamed chain per block. Case order, `if (!a) x; else y;` against its inverse, and
+  a call whose unused result is `int` or `void` all shift it (`nv_dmx_idx_load.cc`).
+- A loop counter that loses its register to a value of lower priority: `update_equiv_regs` doubles the live length of a
+  pseudo whose first set in RTL order is a constant. Sharing the variable with an earlier, non-constant use
+  (`j = d->ncolors;` and later `for (j = 0; ...)`) avoids it.
+- `continue` for a guard lowers the predicted frequency of the code after it, where `if (ok) { ... }` does not. That
+  reorders global allocation for hoisted addresses used there.
+- `mov rA,rB` copies in front of a search loop mean the loop reads the members (`i < d->n`, `d->v[i]`), not cached locals.
+- `x->n = v; x->pad = 0;` always written together, `pad` right after `n`, is one 64-bit member taking a 32-bit value. As two
+  members it schedules the same, but lacks the register copy that shifts the regrename picks after it (`nv_dmx_parse_list.cc`).
