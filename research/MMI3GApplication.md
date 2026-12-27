@@ -5023,7 +5023,7 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 Differences are the number of instructions of the best draft that differ. The flags of the C files are in their `cflags` lines.
 
 - Order or scheduling: `08e80968` xacDistance 2, `08e8471c` setDefaultConfig 4, `08e8dfb0` getNextFile 5, `08e8fe44` CCdmMountJob
-  execute 6, `08e880d8` sleepTicks 7 (the last `TimerTimeout_r` argument is made with `clrt; movt`), `08e801f8` getWeights 8,
+  execute 6, `08e801f8` getWeights 8,
   `08e82044` clearSections 9.
 - Registers swapped: `08e802fc` compareCharacters (r3/r7) 17, `08e823ac` initializeNobss (r9/r10; the settings value is read from
   0x987496c with `mov #188,r0; mov.l @(r0,r1)` in both branches) 62.
