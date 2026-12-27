@@ -15294,3 +15294,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   marked unchanging, so no store depends on it. When every caller passes an explicit copy (`find(CASWDLString(name))`), the
   parameter is by value: the callee gets the address of the copy, the slot is ordinary and the priorities shift.
   `-fsched-verbose=6` with `-dR` prints the ready lists. (`CSwdlIniFile_findModule.cc`)
+- **Frame far larger than every slot used, all temporaries still at offset 0**: an unused local array. Declared after the
+  statements whose temporaries sit at offset 0 it takes the space behind them and leaves no other trace
+  (`CMediaKeyEventDispatcher::dispatch`: `char text[140]` in the middle of the function, 168 instead of 28 bytes).
