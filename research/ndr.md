@@ -501,9 +501,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   realloc of the header and calls the virtual `update`, `touch` stamps `sub` with the time; every setter is
   `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
-- `CIOSRoot::start` (0x8048b50): the original addresses `mStarted` (+0x210) as `@(r0,this)` at every use and
-  reloads it after the store; ours shares a `this + 0x1fc` base. `volatile` (field or casts) keeps the base.
-  The id dump (0x8048f8c): 115 of 378, the first loop matches with `objAt` in a local before `add` and the
+- The id dump (0x8048f8c): 115 of 378, the first loop matches with `objAt` in a local before `add` and the
   container sort behind `if (... == 0) goto skip;`; the container and listener loops keep `o`/`key` in r9/r11
   where the original shares r8 between `o` and the member list. `CThreadSupervision::threadInit` (0x8049870):
   130 of 170, a permutation of the callee-saved registers over the whole loop.
@@ -790,7 +788,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `gGyroExternal == 0` arm (144 hw vs 112); `-fno-reorder-blocks` drops to 83 of 110 with `if/else` on `mQ[0]`,
   leaving `&mQ[0..2]` CSE'd into `r6/r7/r3` instead of `@(r0,r4)`. Ruled out: ternary/`if`/`else`, `mQ[4]=mQ[5]=1.0f`,
   `*=`, CSE/web/unswitch/if-conversion/crossjumping flags.
-- `cfgTrim` (0x806d2c4), `CIOSRoot::start` (0x8048b50), `CDrLogCodec::Begin`
+- `cfgTrim` (0x806d2c4), `CDrLogCodec::Begin`
   (0x8067250), `CDrFrame::convert` (0x8063f6c),
   `CSensorPhalanx::Mode` (0x8072884), `mcCmdSetLevel` (0x806e22c), `CResMgr::devctl`
   (0x8082d3c), `CValueQueue::write` (0x808782c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
