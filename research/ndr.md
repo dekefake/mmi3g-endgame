@@ -397,11 +397,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   t.payload(), &buf)`) and `ret_val` stored before `nbytes`. Left: the result variable gets frame slot 16 and
   case 0xc0040508's spilled `instance()` slot 20, swapped against the original; declaration order, a named
   temporary and `volatile` tried. Draft: `CResMgr_devctl.cc`.
-- `CIDNode::read` (0x80865c0, draft `CHfsNodes_idNodeRead.cc`, raw copy or a hex dump when the attribute's text flag is
-  set): raw arm first, `v->size() - off / 3` (the call before the division) and a `CValue *`; the original also spills
-  the attribute parameter (12-byte frame, ours 8). `int cnt = n;` ahead of the first `size()` call gives the raw arm's order. The
-  parameter gets its own slot when it is copied to a local and a label joins behind the null tests (`int bad = 0; if (...) bad = 1; if
-  (bad) return -1;`), but then the raw arm moves inline and `off` is spilled too; references and accessors tried.
 - `GpsNormalizer::navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
   keeps the largest residual instead of vdev-flexgps' median and counts `m_satCount` per channel): block order
   and every instruction of the loop match when each quality byte goes through an `int` local (with `-funswitch-loops`). Left: the
@@ -410,11 +405,11 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the frame but not the compares; struct and pointer forms of the message, uchar/short temporaries and store orders tried. Moving it into
   `GpsNormalizer.cc` also moves `UbxNavSVINFO`'s D1 mapping there from `UbxMessage.cc`. `navTimeutc` is in its own file
   because `handleNav` picks r7 for one tail call with only `navTimeutc` added to the unit; it belongs there with `navSvinfo`.
-- Tried again without a gain: `CIDNode::read` (with `-funswitch-loops` and callee types toggled as well).
 - The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 4 of 222 with the `switch` in the order 0, `default`, 1, the high
   nibble arm first and `n++` ahead of the store. Left: the two flags of the first `' '`/`'\b'` test have r3 and r5 swapped, so the original
   used r3 for something before it. Declaration orders, `c`'s type and scope, forms of the `case 0` body, `break` for `continue` and
-  inline helpers tried.
+  inline helpers tried. Also ruled out: `goto` forms of the arms and copies of the parameters. In a rename replay r3 is either
+  taken by a chain of the entry block that later vanishes, or the second flag has it before renaming.
 - `CDrCore` (0x8081658-0x8081b04, C++): a table of 256 channel pointers (`prev`
   buffer, length, counter, period); `run` delta-codes each log stream (`LogStream` from `logstream.c`) against the previous one.
 - `COperator` (`CDiagState.cc`, vtable 0x8097af8, a `CComponent`) evaluates an operator list: operands and
@@ -432,5 +427,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 ### Parked retry notes (neon3)
 - `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
   `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close its gap; `void setPayload`
-  brings it to 51 of 438, with the frame slots 16 and 20 swapped.
+  brings it to 51 of 438, with the frame slots 16 and 20 swapped. Reload numbers never-allocated pseudos first, so the
+  original's result variable had a register in global alloc and was evicted in reload. `-fweb` with the result reused for
+  `iofunc_devctl_default`'s return, a local `ios` pointer and the forms of the `ret`/`len` stores give nothing.
 

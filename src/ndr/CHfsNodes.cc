@@ -93,7 +93,7 @@ public:
     virtual void dump(int level) __asm__("FUN_08086c38");
     virtual HfsAttr *open(int write) __asm__("FUN_080865ac");
     void notifyRead(HfsAttr *a) __asm__("FUN_08086aa8");
-    int read(int off, char *buf, int n, HfsAttr *a, int z) __asm__("FUN_080865c0");
+    int read(int off, char *buf, int n, HfsAttr *const a, int z) __asm__("FUN_080865c0");
     int write(int off, const char *buf, int n, iofunc_attr_t *a) __asm__("FUN_08086744");
     void addNotify() __asm__("FUN_0808691c");
     void removeNotify() __asm__("FUN_08086994");
@@ -1235,6 +1235,44 @@ static inline int valueType(int t)
     case 8: return 10;
     }
     return 0;
+}
+
+extern const char hexDigits[16] __asm__("d_080971b8");
+
+int CIDNode::read(int off, char *buf, int n, HfsAttr *const a, int z)
+{
+    if (buf == 0 || mObject == 0)
+        return -1;
+    a->m140 = 0;
+    CValue *v = &mObject->value(mId);
+    if (a->info.a == 0) {
+        int cnt = n < v->size() - off ? n : v->size() - off;
+        traceOut(75, 3, "CIDNode::read: %d of %d, offset: %d ", cnt, n, off);
+        if (cnt <= 0)
+            return 0;
+        memcpy(buf, (char *)v->payload() + off, cnt);
+        return cnt;
+    }
+    int cnt = v->size();
+    int start = off / 3;
+    cnt -= start;
+    int max = n / 3;
+    if (cnt > max)
+        cnt = max;
+    unsigned char *p = (unsigned char *)v->payload() + start;
+    int j = 0;
+    for (int i = 0; i < cnt; i++) {
+        if (j + 3 > n)
+            break;
+        int c = p[i];
+        *buf++ = hexDigits[(c >> 4) & 15];
+        *buf++ = hexDigits[c & 15];
+        *buf++ = ' ';
+        j += 3;
+    }
+    if (cnt > 0)
+        buf[-1] = '\n';
+    return j;
 }
 
 static inline int valueSize(int t)
