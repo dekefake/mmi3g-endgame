@@ -252,6 +252,7 @@ split src/MMI3GApplication/browser/CBrowserPresCtrlErrorName.cc
 split src/MMI3GApplication/browser/CBrowserPresCtrlCtor.cc
 split src/MMI3GApplication/browser/CBrowserPresCtrlDtor.cc
 split src/MMI3GApplication/browser/CBrowserPresCtrlConfig.cc
+split src/MMI3GApplication/browser/CBrowserPresCtrl_initializeDC.cc
 split src/MMI3GApplication/browser/CBrowserPresCtrlLoadNextUrl.cc
 split src/MMI3GApplication/browser/CBrowserActivation.cc
 split src/MMI3GApplication/browser/CBrowserPresCtrlFwd.cc
