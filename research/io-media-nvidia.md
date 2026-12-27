@@ -1754,11 +1754,7 @@ they wait for a separate agent with a fresh approach.
   inserts bind `_M_insert_aux` to `FUN_081a56e0` (`vector<unsigned>`) and `FUN_081c11c0` (`vector<unsigned char>`).
 - Recurring SjLj blocker: struct-item `push_back` loops and OnX handlers with a vector local get the function-context
   setup scheduled differently and the call-site `#1` store one or two slots early before `_M_insert_aux`; scalar
-  `push_back` parses match. `*const` on the pointer parameters fixed it; try every combination. Parked:
-  **Hard-parked.** Rounds m3, m5, m6, m8, m9. `nv_desc_language.cc` (0x81b20a0: frame 112 vs our 108, original slots p 84, len 88, k 92, n 96, item copy 100,
-  exc 104, q 108; `*const`, loop-invariant hoisting of the bounds and item constructor variants don't add the slot).
-  Moving the draft's dead `p += 2` before `CNvBitReader br(p, len)` with `p + k * 4` and `unsigned n = len / 4` (no
-  `-fno-loop-optimize`) reaches frame 112, but swaps `k`/`n` slots and adds a `p` reload after `r4` clobber (172 of 224).
+  `push_back` parses match. `*const` on the pointer parameters fixed it; try every combination.
 - Parses whose descriptor has an LSDA with a type table follow an unaligned LSDA: put each in its own object starting
   at that LSDA, or the in-object alignment shifts it. Items with a string field use `NvDescLStr` (a `gx_ustr` wrapper
   whose copy constructor `(const &, int = -1)` binds to `FUN_080b7040`); the 3-byte language code is a union with

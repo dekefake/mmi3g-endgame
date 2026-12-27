@@ -1716,6 +1716,7 @@
 081b1940 src/io-media-nvidia/nv_desc_alignment.cc
 081b1a00 src/io-media-nvidia/nv_desc_parse_b.cc .gcc_except_table=0837d644
 081b1d80 src/io-media-nvidia/nv_desc_ca.cc .gcc_except_table=0837d650
+081b20a0 src/io-media-nvidia/nv_desc_language.cc .gcc_except_table=0837d65c
 081b2260 src/io-media-nvidia/nv_desc_language_on.cc .gcc_except_table=0837d662
 081b23e0 src/io-media-nvidia/nv_desc_sys_clock.cc .gcc_except_table=0837d668
 081b25a0 src/io-media-nvidia/nv_desc_mux_buf.cc .gcc_except_table=0837d66e
