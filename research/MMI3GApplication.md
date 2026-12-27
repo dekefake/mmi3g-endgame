@@ -4589,17 +4589,6 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
   `&m_heights` early and spill the grid pointer; named offsets give the registers but put the rectangle at 60. The remainder
   of the column is taken from a copy, and the first tests have no `extu.b`. Ruled out: `const` references to the temporaries,
   the call inside an inline member, `const` fields in the offsets or the area, helpers for the remainder, the order of the tests.
-- `092ed1c4` (`CGSkyRenderer::draw`, the coloured bands of the sky and the horizon texture): 34 lines, 1700 against 1696 bytes.
-  All calls, constants, conditions and stack slots are there; the slot at 340 is an empty `CGGMemConsumer` around the texture
-  load, and the last edge is written through a `float *`. Open: the firmware computes `count * 24` a second time for the copy of
-  the last two edges and then takes off 24. `&edges[count - 1]` reuses the first product (63 lines); `&edges[--count]`
-  computes it again and gives the registers, but subtracts before the product. A few neighbouring instructions are in another
-  order. Ruled out: `edgeCount`, the loop index or a reloaded count as the index, a point array, a flat `float` index, an edge
-  pointer stepped back, an inline edge setter, without gcse, cse following jumps or strength reduction.
-  The texture points are a flat array, `float [6][2]` or a struct of six named points (all the same code, 6 lines better than
-  an array of point structs). `&edges[edgeCount - 1]` has every branch target right and 698 of 699 instructions, but `count`
-  and `edgeCount` swap registers and `memcpy`'s address stays in `r13`. Also ruled out: `const` parameters, y/z locals,
-  `sky->m_count - 1`, separate `--count`.
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 

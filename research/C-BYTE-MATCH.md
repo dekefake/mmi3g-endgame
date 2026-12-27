@@ -15232,3 +15232,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - `bool` against `int` as the return type of a one-line predicate decides whether cse carries the tested register on as a zero.
   An unexpected zero reload in one place can come from another place that shares the zero pseudo: list its uses in `lreg`.
 - Drafts that include headers from a drafts folder score against old declarations. Point them at `src/` first.
+- The scheduler moves a load across a store to a local array only while the alias check knows the array. A `struct` member in
+  the element type or a `float *` into it loses the name; a plain `float a[n][2][3]` keeps it.
+- A product computed twice in the firmware and once in ours: cse carries it along its path until a variable in it changes, also
+  in a skipped block. The source had two variables, a count it increments under a condition and a copy it indexes with.
