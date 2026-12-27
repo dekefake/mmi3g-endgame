@@ -1365,6 +1365,7 @@
 08159800 src/io-media-nvidia/nvdsp_slots.cc
 08159960 src/io-media-nvidia/dsp_md5.cc
 08159ba0 src/io-media-nvidia/dsp_md5_sum.cc
+0815b060 src/io-media-nvidia/nvrm_free.cc
 0815bc20 src/io-media-nvidia/nvrm_client.cc
 0815bda0 src/io-media-nvidia/nvrm_open.cc
 0815bf80 src/io-media-nvidia/nvrm_client_list.cc

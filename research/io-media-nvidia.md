@@ -1359,7 +1359,7 @@ they wait for a separate agent with a fresh approach.
   memcpys `extra` bytes when non-zero, called with `out = 0, extra = 0`; the `mov #0; tst` lookup from a `static
   inline nvrm_find(id, dev)` returning the node or 0. The RM control senders `FUN_0815b5a0`/`FUN_0815b940` use the
   same shape but dispatch through `braf` tables with case code in the .S data; they and `FUN_08159c00`,
-  `FUN_0815a4a0`, `FUN_0815b060` (large) stay in asm.
+  `FUN_0815a4a0` (large) stay in asm.
 - Parked: **Hard-parked.** Rounds h1, h2, h4, h6, h7, h8, h10. `FUN_0815b5a0` (query, 0x815b5a0-0x815b940) and `FUN_0815b940` (program, 0x815b940-0x815bc20, before
   `nvrm_client.cc`), the RM control senders `(client, object, cmd, params)`, first draft `park/nvrm_control.cc` (both
   in one file; score each alone, query 323 of ~460, program 204 of 384). `getExtraParamSize` gives the parameter size
