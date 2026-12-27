@@ -35,9 +35,14 @@ struct HBAllocHooks {
     pthread_mutex_t m_mutex;
     HBAllocNode *m_head;
     HBAllocNode *m_tail;
+    HBAllocNode *m_unused[2];
 };
 
-extern HBAllocHooks s_allocHooksData __asm__("d_08074e6c");
+void *hbAllocGuard(void *p, unsigned int n, HBAllocHooks *hooks) __asm__("FUN_08069f88");
+void *hbFreeGuard(void *p, HBAllocHooks *hooks) __asm__("FUN_08069fb4");
+HBAllocHooks s_allocHooksData __asm__("d_08074e6c") = {
+    1, 0, 4, 4, hbAllocGuard, hbFreeGuard, 0xabbaaffe, 0xdeadbeef, 0, 0xcd, { 0x80000000, 0xffffffff }, 0, 0
+};
 unsigned int hbAllocFlags() __asm__("FUN_0806b070");
 void *hbAllocGuard(void *p, unsigned int n, HBAllocHooks *hooks) __asm__("FUN_08069f88");
 void *hbFreeGuard(void *p, HBAllocHooks *hooks) __asm__("FUN_08069fb4");
@@ -46,15 +51,15 @@ void *hbFreeSized(void *p, HBAllocHooks *hooks) __asm__("FUN_0806a050");
 void *hbAllocTracked(void *p, unsigned int n, HBAllocHooks *hooks) __asm__("FUN_0806a0c8");
 void *hbFreeTracked(void *p, HBAllocHooks *hooks) __asm__("FUN_0806a138");
 
-extern HBAllocHooks *s_allocHooks __asm__("d_08074ecc");
+HBAllocHooks *s_allocHooks __asm__("d_08074ecc") = 0;
 HBAllocHooks *hbAllocHooks() __asm__("FUN_0806a1d0");
 void *hbAlloc(unsigned int n) __asm__("FUN_0806a2ac");
 void hbFree(void *p) __asm__("FUN_0806a314");
 void hbFreeArray(void *p) __asm__("FUN_0806a378");
 
 void hbAllocCorrupt(int code, const char *text) __asm__("FUN_0806b1b8") __attribute__((noreturn));
-extern const char msgAllocCorrupt[] __asm__("s_08072c7c");
-extern const char msgAllocUnlinked[] __asm__("s_08072c9c");
+extern const char msgAllocCorrupt[] __asm__("s_08072c7c") = "corrupted memory block detected";
+extern const char msgAllocUnlinked[] __asm__("s_08072c9c") = "duplicated free";
 
 void *hbFreeGuard(void *p, HBAllocHooks *hooks)
 {

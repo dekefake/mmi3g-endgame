@@ -13,7 +13,7 @@ struct HBSharedRep {
     char *data;
 };
 
-extern HBSharedRep hbSharedNull __asm__("d_0807530c");
+HBSharedRep hbSharedNull __asm__("d_0807530c") = { 1, 0, 0 };
 
 class HBSharedBuffer {
 public:

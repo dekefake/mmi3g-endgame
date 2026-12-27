@@ -10,7 +10,7 @@ extern const char ircSourceFile[] __asm__("s_080726cc");
 #include "GIrcTypes.h"
 #include "irc.h"
 
-extern CHBString emptySection __asm__("d_080761fc");
+CHBString emptySection __asm__("d_080761fc");
 int ircParseInt(const char *text) __asm__("FUN_08067a14");
 
 void CGIrcConfig::section(const char *name)

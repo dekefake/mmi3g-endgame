@@ -13,6 +13,8 @@ extern const char ircSourceFile[] __asm__("s_08070534");
 #include "GIrcLogEntryFields.h"
 #include "irc.h"
 
+unsigned short ircSource __asm__("d_08074d28") = 0;
+
 enum Command {
     START_LISTENING,
     STOP_LISTENING,
@@ -62,7 +64,7 @@ struct Request {
 
 extern template int CGIrcLog<E08046e78>::add(const E08046e78 &e);
 
-extern int backupDisabled __asm__("d_08074d40");
+int backupDisabled __asm__("d_08074d40") = 0;
 extern int triggerEnabled[64] __asm__("d_08074c24");
 int ircInitLogs(int type) __asm__("FUN_08049d4c");
 int ircCopyLogFiles(int type, int from, int to) __asm__("FUN_08048c70");

@@ -8,10 +8,10 @@ extern const char ircSourceFile[] __asm__("d_0806f548");
 #include "GIrcTypes.h"
 #include "irc.h"
 
-extern int slogPriority __asm__("d_08074bf4");
-extern int slogEventCount __asm__("d_08074bf8");
-extern int slogByteCount __asm__("d_08074bfc");
-extern CGIrcFileIOStream slogStream __asm__("d_080761c0");
+int slogPriority __asm__("d_08074bf4") = 0;
+int slogEventCount __asm__("d_08074bf8") = 0;
+int slogByteCount __asm__("d_08074bfc") = 0;
+CGIrcFileIOStream slogStream __asm__("d_080761c0");
 
 void ircExit(int code) __asm__("FUN_08067920");
 

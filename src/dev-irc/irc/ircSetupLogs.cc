@@ -53,7 +53,7 @@ extern template class CGIrcLog<E080445cc>;
 
 extern CGIrcLogBase **ircLogs __asm__("d_08074d34");
 extern int ircLogsCount __asm__("d_08074d3c");
-extern unsigned char ircBackupCount __asm__("d_08074d38");
+unsigned char ircBackupCount __asm__("d_08074d38") = 1;
 extern int ircTelDropCount __asm__("d_08074d24");
 extern unsigned long long ircTriggered __asm__("d_08074d2c");
 extern unsigned char ircTriggerState __asm__("d_08074d2a");

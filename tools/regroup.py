@@ -4,10 +4,13 @@
 
 Order file, one item per line:
   object                  the next original object starts
+  section                 the next functions are in another section of the object (GCC's .gnu.linkonce copies)
   <function>              its code; the string literals it uses first in this object go to .rodata here
   + <function>            the same in the section of the function before, for a thunk
-  <variable> [<name>=<n>] a variable or table, with further names for the addresses <n> bytes behind it
+  <variable> [<name>=<n>] a variable or table, with further names for the addresses <n> bytes behind it; `shared` after a
+                          string: the object's equal literals are this string
   ref <name>...           names only functions that the original link dropped refer to
+  early <function> <n>... literals of a function that come here already (they belong to functions inlined into it)
   .ctors <function>...    static constructors, the same for .dtors
   lits <function> <n>...  the order of a function's new literals, where it is not the compiler's
 Names are those of the assembly after the `asmtree-syms` line of the source. Items no line names are dropped.
@@ -125,9 +128,9 @@ class Object:
         self.sections = {k: [] for k in ("text", "rodata", "data", "bss", "ctors", "dtors")}
         self.strings, self.names, self.own = {}, {}, own
 
-    def literals(self, it, items, perm):
+    def literals(self, names, items, perm):
         new = []
-        for n in it.literals:
+        for n in names:
             body = tuple(items[n].lines)
             if body in self.strings:
                 self.names[n] = self.strings[body]
@@ -160,6 +163,10 @@ class Object:
         out += [it.name + ":"] + names + it.lines
         if not local:
             out.append("\t.size\t%s, .-%s" % (it.name, it.name))
+
+    def split(self):
+        text = self.sections["text"]
+        text.append('\t.section\t.text.%d,"ax",@progbits' % len(text))
 
     def text(self):
         flags = {"rodata": '"a",@progbits', "ctors": '"aw",@progbits', "dtors": '"aw",@progbits'}
@@ -210,13 +217,20 @@ def main():
             objects[-1].sections["text"] += ["\t.global\t" + n for n in p[1:]]
         elif p[0] in (".ctors", ".dtors"):
             objects[-1].sections[p[0][1:]] += ["\t.long\t" + n for n in p[1:]]
+        elif p[0] == "early":
+            objects[-1].literals([items[p[1]].literals[int(x)] for x in p[2:]], items, None)
+        elif p[0] == "section":
+            objects[-1].split()
         elif p[0] == "lits":
             continue
         elif p[0] not in items:
             missing.append(p[0])
         else:
             it = items[p[0]]
-            objects[-1].literals(it, items, perms.get(it.name))
+            if "shared" in p:
+                p.remove("shared")
+                objects[-1].strings[tuple(it.lines)] = it.name
+            objects[-1].literals(it.literals, items, perms.get(it.name))
             objects[-1].add(it, [(n, int(o)) for n, o in (x.split("=") for x in p[1:])], join)
     if missing:
         sys.exit("no source defines: " + " ".join(missing))

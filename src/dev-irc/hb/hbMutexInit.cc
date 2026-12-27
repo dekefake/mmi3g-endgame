@@ -14,7 +14,7 @@ int pthread_mutex_lock(pthread_mutex_t *mutex);
 }
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0806bc78");
-extern const char sourceFileMutex[] __asm__("s_08073850");
+extern const char sourceFileMutex[] __asm__("s_08073850") = "HBMutexAccessQNX.cpp";
 void hbMutexInit(pthread_mutex_t *mutex, int unlocked, int shared) __asm__("FUN_0806d150");
 
 void hbMutexInit(pthread_mutex_t *mutex, int unlocked, int shared)

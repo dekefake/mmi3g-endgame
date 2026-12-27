@@ -9,13 +9,13 @@ struct CHBListHeader {
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 void hbCheckFailed(int line, const char *file, const char *text) __asm__("FUN_08042ffc");
-extern const char sourceFileVector[] __asm__("s_0807326c");
-extern const char msgCheckResize[] __asm__("s_080732d8");
-extern const char msgCheckGet[] __asm__("s_080732f0");
+extern const char sourceFileVector[] __asm__("s_0807326c") = "THBVector.hpp";
+extern const char msgCheckResize[] __asm__("s_080732d8") = "checkResize newSize<0";
+extern const char msgCheckGet[] __asm__("s_080732f0") = "checkGet pos(%d) mSize(%d)";
 extern const char msgCheckInsertPos[] __asm__("s_08073249");
-extern const char msgCheckInsertNull[] __asm__("s_0807327c");
-extern const char msgCheckRemoveRange[] __asm__("s_08073290");
-extern const char msgCheckRemoveOrder[] __asm__("s_080732b8");
+extern const char msgCheckInsertNull[] __asm__("s_0807327c") = "checkInsert p==0";
+extern const char msgCheckRemoveRange[] __asm__("s_08073290") = "checkErase first(%d) last(%d) mSize(%d)";
+extern const char msgCheckRemoveOrder[] __asm__("s_080732b8") = "checkErase first(%d) > last(%d)";
 
 
 void hbListInit(void *list, int capacity)

@@ -1899,7 +1899,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   (`hb/staticInitGuards.cc`).
   Where the last init call has constant arguments (`f(obj, 1, 0)`) and the firmware fills its `bt.s` slot from the
   fallthrough (`mov #1,r5`) while ours steals the fini part's `tst` from the target, recompute `g` right before that
-  last init (`MMI3GApplication/car/CDomain_staticInit.cc`); dev-irc has the same open case (`dev-irc.md`).
+  last init (`MMI3GApplication/car/CDomain_staticInit.cc`); dev-irc has the same case (`staticInitObjects.cc`).
 - **A final call that is neither a sibcall nor a C++ cdtor shape**: a call through a local function pointer
   (`void (*g)(void *) = f; ...; g(p + 12);`) is never a sibcall on SH, and cse turns it back into the same
   `mov.l`/`jsr` (dev-irc `ctorsDtors.cc`).

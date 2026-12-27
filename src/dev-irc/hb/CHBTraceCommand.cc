@@ -62,7 +62,7 @@ private:
     int m_20;
 };
 
-extern CHBTraceCommandRegistry *s_registry __asm__("d_08074e68");
+CHBTraceCommandRegistry *s_registry __asm__("d_08074e68") = 0;
 extern CHBTraceCommand s_nullCommand __asm__("d_08076274");
 extern unsigned short s_resultSequence;
 

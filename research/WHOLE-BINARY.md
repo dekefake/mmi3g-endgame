@@ -2626,6 +2626,14 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
   string and table is defined in a source, `extern const char x[] __asm__("d_<address>") = "..."` where it was only declared.
   A new `object` starts where a string comes a second time or a byte-aligned variable is on a word boundary. `ref` lines are
   for imports only dropped functions referred to, `+` for a thunk behind a function in the same section.
+  In a binary built without `-ffunction-sections` (dev-irc) the gaps in `.text` tell the units apart: `0900` before a 4-aligned
+  function ends an object, `0000` ends a `.gnu.linkonce` section without a pool inside one; `section` lines mark those.
+  `shared` after a string keeps it in the mergeable section, `early` places the first strings a function uses.
+- **Strings a header declares** go in a source of their own (`strings.cc`): defined where they are used, GCC folds
+  `extern const char x[]` into a literal. Strings of dropped functions are in `droppedStrings.cc`.
+- **this-adjusting thunks** come from classes with a second base (`thunks.cc`); GCC 3.4.4 crashes on one unless an ordinary function
+  precedes it in the file. `.ctors`/`.dtors` lines replace `__attribute__((constructor))`, for which C++ builds a `_GLOBAL__I_` wrapper.
+- **`.dynstr` order of a few imports at the end** (`fwrite` behind `free`) is the place of libsupc++'s `pure.o` in the link line.
 - **Vtables no class in the sources emits in full** are typed constants in `vtables.cc`; a strong definition wins over the
   weak shorter one of a class.
 - **Zero in `.data`**: HB binaries were built with `-fno-zero-initialized-in-bss`; a variable there has `= 0`, one in `.bss` has no

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
 extern "C" {
-extern char R_FUN_08042d00[] __asm__("FUN_08042d00"); int FUN_08043018(int a, int b, int c, int d) { int t1 = ((int (*)(int, int, int, int))(int)R_FUN_08042d00)(a, b, c, d); return t1; }
+extern char R_FUN_08042d00[] __asm__("pthread_mutex_lock"); int FUN_08043018(int a, int b, int c, int d) { int t1 = ((int (*)(int, int, int, int))(int)R_FUN_08042d00)(a, b, c, d); return t1; }
 extern char R_d_0807199c[] __asm__("d_0807199c"); int F1_FUN_0806a364(int) __asm__("FUN_0806a364"); void V4_FUN_08061d04(int, int, int, int) __asm__("FUN_08061d04"); int FUN_08061d2c(int a, int b, int c, int d) { *(int *)a = (int)R_d_0807199c; V4_FUN_08061d04((a + 4), b, c, d); int t2 = F1_FUN_0806a364(a); return t2; }
 void V4_FUN_0806b6e8(int, int, int, int) __asm__("FUN_0806b6e8"); void FUN_080653cc(int a, int b, int c, int d) { V4_FUN_0806b6e8(a, b, c, d); int t2 = *(int *)(b + 8); int t3 = *(int *)(a + 8); *(int *)(a + 8) = t2; *(int *)(b + 8) = t3; }
 extern char R_d_08072694[] __asm__("d_08072694"); int F1_FUN_0806a364(int) __asm__("FUN_0806a364"); void V1_FUN_08067e04(int) __asm__("FUN_08067e04"); void V1_FUN_0806b99c(int) __asm__("FUN_0806b99c"); void V4_FUN_0806b928(int, int, int, int) __asm__("FUN_0806b928"); int FUN_08066f00(int a, int b, int c, int d) { *(int *)a = (int)R_d_08072694; V4_FUN_0806b928(a, b, c, d); V1_FUN_08067e04((a + 44)); V1_FUN_0806b99c(a); int t4 = F1_FUN_0806a364(a); return t4; }

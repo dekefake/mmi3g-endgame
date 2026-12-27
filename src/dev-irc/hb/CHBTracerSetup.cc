@@ -21,7 +21,7 @@ void hbAssertFailed(int line, const char *file) __asm__("FUN_0806bc78");
 void *hbTraceRegistry() __asm__("FUN_0806c8c0");
 void *hbTraceCommandRegistry() __asm__("FUN_08069560");
 int hbTraceRestore(int store, CHBTraceListener *listener, int name) __asm__("FUN_0806ca3c");
-extern CHBTraceListener nullListener __asm__("d_08076290");
+CHBTraceListener nullListener __asm__("d_08076290");
 
 class CHBTracer {
 public:
@@ -45,7 +45,7 @@ private:
     int m_64[4];
 };
 
-extern CHBTracer *s_tracer __asm__("d_08074e64");
+CHBTracer *s_tracer __asm__("d_08074e64") = 0;
 
 void CHBTracer::setSink(unsigned char sink, CHBTraceWriter write, int arg)
 {
