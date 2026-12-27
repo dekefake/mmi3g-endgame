@@ -3849,8 +3849,6 @@ Parked functions, each complete in logic; the differences are what is left after
 
 - `082b3f74`: register allocation only.
 - `082a1c28`: 46 lines, the address of the route list getter.
-- `08295fec`: member-pointer test. Written out on a `{function, delta}` pair 4 are left (`mov r2,r0; and #1,r0` against `mov #1,r1; and r2,r1`); a real
-  member pointer gives `xor #1`, GCC 3.3 swaps registers (12).
 - `082afc48` (12, 121 of 123 instructions): the `!result` return is not merged: its
   test jumps over a `bra` to the epilogue with `add #12,r14` in its slot, ours shares the label of the other returns; the length
   reader and the y coordinate then swap `r10` and `r11`. One result variable, combined conditions and nested forms change nothing.
