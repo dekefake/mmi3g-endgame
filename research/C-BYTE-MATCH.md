@@ -14750,3 +14750,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   up the cse path. The same guards make the error calls between them load a member again (`prompterRegisterCallbacks`, 28 lines to 0).
 - An `else if` chain whose errors differ in order (`ret = 9; Err();` in single tests, `Err(); ret = 9;` in chained ones) keeps them apart from cross-jumping:
   when one block is 4-8 bytes short, look for two blocks with the same end and swap the two statements in one of them.
+- **A constant stored in a variable's stack slot and never read**: the variable was live when liveness ran and combine removed its use later. combine knows from
+  `nonzero_bits` that a variable only ever set to 0 and 1 is not negative, so `if (flag >= 0) offset += 4; else flag = 0;` folds there, not in cse. The set
+  in the dead arm is what keeps gcse from putting the 1 in. The basic block border that was there also explains arithmetic nobody
+  combined (`x - base`, `+ 4`, `+ base`) (`requestSDS_TranslateList`, 53 lines to 4). To see whether it is such a case, compile once with `-fno-gcse`.
