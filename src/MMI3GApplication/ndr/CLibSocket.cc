@@ -96,6 +96,105 @@ int CLibSocket::wait(int, int timeout)
     return m_socket.waitForData(timeout);
 }
 
+int CLibSocket::readNotification(int, CInfoXMessage &message)
+{
+    int result = 0;
+    int status = 0;
+    message.setType(-1);
+    m_mutex.lock(-1);
+    CNdrTelegram *telegram = 0;
+    int index = m_buffer.findNotification(&telegram);
+    if (index < 0) {
+        if (receive(0, &status)) {
+            int state = -1;
+            CNdrTelegram &next = m_buffer.next(&state);
+            if (state >= 0) {
+                CValue value;
+                if (next.type() == 2) {
+                    if (next.length() > 0)
+                        value.import(next.length(), next.value());
+                    message.setType(0);
+                    message = value;
+                    message.setId(next.id());
+                    result = 1;
+                } else {
+                    CNdrTelegram *copy = new CNdrTelegram(next);
+                    m_buffer.add(copy);
+                    result = 2;
+                }
+            } else {
+                m_needsData = 1;
+            }
+        }
+    } else {
+        CValue &value = message.value();
+        if (telegram->length() >= 0) {
+            value.import(telegram->length(), telegram->value());
+            message.setType(0);
+        } else {
+            message.setType(-1);
+        }
+        message.setId(telegram->id());
+        m_buffer.remove(index);
+        result = 1;
+    }
+    if (status < 0) {
+        m_needsData = 1;
+        result = -1;
+    }
+    m_mutex.unlock();
+    return result;
+}
+
+int CLibSocket::readReply(int, CInfoXMessage &message)
+{
+    int result = 0;
+    int status = 0;
+    message.setType(-1);
+    m_mutex.lock(-1);
+    CNdrTelegram *telegram = 0;
+    int index = m_buffer.findReply(&telegram);
+    if (index < 0) {
+        if (receive(0, &status)) {
+            int state = -1;
+            CNdrTelegram &next = m_buffer.next(&state);
+            if (state >= 0) {
+                CValue value;
+                if (next.type() != 2) {
+                    if (next.length() >= 0) {
+                        value.import(next.length(), next.value());
+                        message.setType(0);
+                    } else {
+                        message.setType(-1);
+                    }
+                    message = value;
+                    message.setId(next.id());
+                    result = 2;
+                } else {
+                    CNdrTelegram *copy = new CNdrTelegram(next);
+                    m_buffer.add(copy);
+                    result = 1;
+                }
+            } else {
+                m_needsData = 1;
+            }
+        }
+    } else {
+        CValue &value = message.value();
+        if (telegram->length() >= 0) {
+            value.import(telegram->length(), telegram->value());
+            message.setType(0);
+        } else {
+            message.setType(-1);
+        }
+        message.setId(telegram->id());
+        m_buffer.remove(index);
+        result = 2;
+    }
+    m_mutex.unlock();
+    return result;
+}
+
 int CLibSocket::write(int, int id, int index, CValue &value)
 {
     int result = 0;

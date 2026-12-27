@@ -46,7 +46,7 @@ public:
     CNdrTelegram &next(int *state) __asm__("FUN_08f58094");
     void reset() __asm__("FUN_08f581a4");
     int append(int length, const char *data) __asm__("FUN_08f581ec");
-    void add(CNdrTelegram *telegram) __asm__("FUN_08f58524");
+    int add(CNdrTelegram *telegram) __asm__("FUN_08f58524");
     void remove(int index) __asm__("FUN_08f58708");
 
 private:

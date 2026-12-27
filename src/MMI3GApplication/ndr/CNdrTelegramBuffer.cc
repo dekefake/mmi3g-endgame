@@ -158,7 +158,7 @@ int CNdrTelegramList::add(CNdrTelegram *telegram)
     return index;
 }
 
-void CNdrTelegramBuffer::add(CNdrTelegram *telegram)
+int CNdrTelegramBuffer::add(CNdrTelegram *telegram)
 {
     m_mutex.lock(-1);
     m_list.add(telegram);

@@ -14492,3 +14492,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A comparison that follows the control flow skips code behind a jump table** unless it reads the table: take the byte compare of the
   linked binary as the only proof.
 - **`visibility("hidden")` on a callee changes scheduling around its calls**, not only the relocation: keep it where the match needs it.
+- **`-O3` code (regrename) shows each callee's return type in the register of its call address**: a value-returning call keeps the address in a
+  callee-saved register (or `r0`), a `void` one in a scratch register (`r1`-`r3`, `r6`, `r7`). Regrename starts from `r0` for the former, and that chain
+  never closes at the call because the call sets `r0`. Read the types off the firmware before trying statement orders
+  (`CLibSocket::readReply`: `add` returns `int`, `operator=` is `void`; 500 orders had failed with the wrong types).
+- With regrename the scratch registers also give the order of the arms in the source: the arm that continues the rotation of the block before it comes first.
+- **One load or store pair swapped inside a run of straight statements, any function**: put `while (0) ;` between the statements before trying anything
+  else. The loop note ends the scheduling region (`CGMapNameTopTargetTMC::collect`, `CGraIZArea::intersect`).
