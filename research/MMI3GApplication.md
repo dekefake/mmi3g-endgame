@@ -4301,12 +4301,6 @@ Differences are the number of instructions of the best draft that differ.
 ## Navigation device controller (0x8d70000-0x8d9ffff, `nav/CGNavDev*`)
 
 - Parked:
-  - `08d83728`, `08d83864`, `08d839a0`, `08d83adc`, `08d83c18` (`CGNavDevCtrl::setRT2_*`, one body): 129 instructions against 128. The
-    firmware loads `isEnabled` inside the loop (`r8`, shared by the two level tests), ours before it (`r13`). It also compares a
-    separate zero with the line count, as in `085aba00`; setting `line` to zero again after `dump` moves closer without
-    giving that zero. `CWndClient::receiveWindowPane` had both and was a flag: `bool isShort = true; if (trace.isEnabled(8)) { isShort = false;
-    ... } if (isShort && trace.isEnabled(64)) ...` (see `research/C-BYTE-MATCH.md`); not tried here yet. Ruled out: all loop forms, post-increment, the scope of the index, an iterator class, `const int &`
-    count, `continue`, a short or long index, inline helpers for the lines, one segment or the whole list.
   - `08d968a0` (`CGNavDevLIPrepareRouteSM::prepareNextPoint`): 626 against 624. In the waypoint branch the firmware keeps the address of
     `FUN_0855e064` in `r8` from the test on and uses it in both "Waypoint needs Details" requests, ours loads it again. Ruled
     out: a local for the result, a reference to the position, `&&`, inverted branches, inline helpers for the request.
