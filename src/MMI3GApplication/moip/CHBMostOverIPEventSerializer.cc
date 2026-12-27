@@ -19,6 +19,7 @@ extern const char s_file[] __asm__("s_0985ac4c");
 extern const char s_netOn[] __asm__("s_0985ad24");
 extern const char s_netOff[] __asm__("s_0985ad44");
 extern const char s_virtualZero[] __asm__("s_0985ad64");
+extern const char s_deviceId[] __asm__("s_0985add8");
 extern const char s_shutdown[] __asm__("s_0985adec");
 extern const char s_allocateNoChannels[] __asm__("s_0985ae2c");
 extern const char s_allocateSuccess[] __asm__("s_0985ae58");
@@ -73,6 +74,19 @@ void CHBMostOverIPEventSerializer::sendNetworkStatus(int status)
     send(&packet, sizeof(packet));
     m_statistics.networkStatus++;
     m_statistics.totalNetworkStatus++;
+}
+
+void CHBMostOverIPEventSerializer::sendDeviceId(unsigned short deviceId)
+{
+    CHBTrace trace(&traceSerializer);
+    CMoipDeviceIdPacket packet;
+    packet.setLength(sizeof(packet));
+    packet.type = MOIP_DEVICE_ID;
+    packet.subtype = MOIP_NO_SUBTYPE;
+    packet.setDeviceId(deviceId);
+    send(&packet, sizeof(packet));
+    m_statistics.totalDeviceIds++;
+    trace.info(s_deviceId, ++m_statistics.deviceIds, deviceId);
 }
 
 void CHBMostOverIPEventSerializer::sendShutdown(int state)

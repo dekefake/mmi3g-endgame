@@ -93,13 +93,22 @@ struct CMoipHeader {
     unsigned char subtype;
 };
 
-struct CMoipDeviceIdPacket : public CMoipHeader {
+struct CMoipDeviceIdPacket {
+    void setLength(int length)
+    {
+        lengthLow = length;
+        lengthHigh = length >> 8;
+    }
     void setDeviceId(unsigned short id)
     {
         deviceLow = id;
         deviceHigh = id >> 8;
     }
 
+    unsigned char lengthHigh;
+    unsigned char lengthLow;
+    unsigned char type;
+    unsigned char subtype;
     unsigned char deviceHigh;
     unsigned char deviceLow;
 };
