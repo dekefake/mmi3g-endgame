@@ -15718,3 +15718,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A walked array element spelled two ways** (`tile` and `m_tiles[i]`): the loop pass treats them as separate induction variables, so mixing them adds or removes pointers and moves address
   calculations across tests. Cross the spelling of every use; often one of them alone is right. (`CGGlobeRenderer::setVisible`)
 - **`mov #2,r1` ahead of a call and `mov.b r1,@r9` in its delay slot**: the store comes before the call in the source.
+- The integer and float argument registers are filled in parameter order, but which register an argument gets doesn't show the order across the two classes. When an
+  `fmov fr12,fr5` stands ahead of `mov #2,r5` and ours has it in the delay slot, the float is an earlier parameter: `set(float value, int row, int column)`
+  against `set(int row, int column, float value)`. Compare how other files declare the callee.

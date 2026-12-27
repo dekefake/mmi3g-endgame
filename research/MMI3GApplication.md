@@ -4231,8 +4231,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   Writing out `radius * 2`, `strip.setHeight/setWidth`, one `int zero` for both corners and the loop start, and `const
   CScreenRect &edge = strip;` inside each loop body gives the firmware's addresses; only the allocation is left (corner
   rectangle `r10` ahead of the radius `r11`).
-- `092f9d74` (`CG3DRenderer::beginProjection`): everything matches except the last two `CGDrawMatrix::set` calls of the near plane change, where the firmware loads the value (fr12, fr15) into fr5 ahead of the row and ours puts it into the delay slot. Ruled out: every order of the computed values, values changed in place, const parameters, the usual flags.
-  `do {} while (0)` around the calls changes nothing.
 
 ## MOST modules (0x9392000-0x93a4800, `nav/mmi_most_*`)
 
