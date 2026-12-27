@@ -7,4 +7,6 @@ unsigned short get16(const void *p) __asm__("FUN_080808c4");
 long getLong(const void *p) __asm__("FUN_080808e8");
 unsigned short getU16(const void *p) __asm__("FUN_08080908");
 
+inline unsigned char getU8(const unsigned char *p) { return *p; }
+
 #endif

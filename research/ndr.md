@@ -378,19 +378,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
 - `CMutex::init` (0x80822e8, empty) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
-- `GpsNormalizer::navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
-  keeps the largest residual instead of vdev-flexgps' median and counts `m_satCount` per channel): block order
-  and every instruction of the loop match when each quality byte goes through an `int` local (with `-funswitch-loops`). Left: the
-  original's loop pass counts 10-23 more insns, so it leaves the address of `m_satQ5` in the loop (frame 44, ours 48), and it
-  keeps the constant 1 in r13 and one zero register for the short and int stores. A `bool` accessor `quality(i) >= n` gives
-  the frame but not the compares; struct and pointer forms of the message, uchar/short temporaries and store orders tried. Moving it into
-  `GpsNormalizer.cc` also moves `UbxNavSVINFO`'s D1 mapping there from `UbxMessage.cc`. `navTimeutc` is in its own file
-  because `handleNav` picks r7 for one tail call with only `navTimeutc` added to the unit; it belongs there with `navSvinfo`.
-  The draft is at 186 lines off (from 204): `navTimeutc`'s flags with `-fno-inline`, which gives the destructor call instead of an
-  inlined one, and an own `int` for each of the five quality reads. No change from `int` or `short` locals for the elevation, flag
-  and satellite bytes, the forms of the loop head, `x = x + 1` and the flag tests. Worse: chained zero stores or a zero variable
-  (one zero register as in the original, but 209 or more), locals for the other three fields, `if`/`else` arms that repeat the
-  counters or the sum, the four range tests split up.
+- `GpsNormalizer::navTimeutc` is in its own file because `handleNav` picks r7 for one tail call with it in the unit.
 - The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 4 of 222 with the `switch` in the order 0, `default`, 1, the high
   nibble arm first and `n++` ahead of the store. Left: the two flags of the first `' '`/`'\b'` test have r3 and r5 swapped, so the original
   used r3 for something before it. Declaration orders, `c`'s type and scope, forms of the `case 0` body, `break` for `continue` and

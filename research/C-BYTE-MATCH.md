@@ -15047,3 +15047,8 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   position of each arm, behind the last call too (`ret = 0` behind `unlock()` in ndr's `CIOSSocket::iosWrite`, 99 to 0).
 - **The address of a local object kept in a call-saved register for its constructor and first use, but computed again for the destructor** (ours computes it each
   time): the second loop pass moved it out of the loop. `-fno-rerun-cse-after-loop` stops that (ndr's `CIOSSocket::receive`).
+- **One address too many (or too few) moved out of a loop, the rest right: compute the insn count loop.c needs.** The `-dL` dump gives "real insns" per
+  pass and the savings and life of each candidate; it moves one when `threshold * savings * life >= insns`, and the threshold falls by 3 per move. That
+  gives a window for the count of each pass. Then print the counts per source variant instead of the mismatch: instructions that combine removes
+  later (`unsigned char` accessors that go through a nested inline byte reader, a `short` return) count here and leave no trace in the code
+  (ndr's `navSvinfo`, 218/205 to 236/223). A repeated store in several arms also fits the window, but raises the references of its address and swaps registers.
