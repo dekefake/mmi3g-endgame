@@ -3459,9 +3459,6 @@ Parked:
   - `0903b628` (`CGAllocLogDevCtrl::processExtAllocateResult`): `r8` and `r11` swap, the original takes the address of the
     channel list before `allocateDone`; aliases of list and payload, inline values and 24 local types tried. Its siblings are
     in `most/CGAllocLogDevCtrlResult.cc`.
-  - `0904454c` (`CJobTable::checkForRevoc`): the instructions agree but `r8` (`this`) and `r9` (the quantity total, later the job
-    index) swap. Shared and separate indices, the order of the locals, 9 forms of the increment by `isWaitable` and the loop
-    conditions of the first loop tried. Its siblings are in `most/CJobTableCheck.cc`.
 
 ## Bluetooth handset, diagnosis and MOST device APIs (0x08fc0000-0x08feffff)
 
