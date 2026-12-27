@@ -10734,6 +10734,10 @@ split src/MMI3GApplication/xaclib/xacGetVectorKind.c
 split src/MMI3GApplication/xaclib/xacGetVectorSize.c
 split src/MMI3GApplication/xaclib/xacIndexedEnd.c
 split src/MMI3GApplication/xaclib/xacIndexedOffset.c
+split src/MMI3GApplication/xaclib/xacFillAreaTables.c
+split src/MMI3GApplication/xaclib/xacTypeOf.c
+split src/MMI3GApplication/xaclib/xacSkipPoiDetails.c
+split src/MMI3GApplication/xaclib/xacGetLayerTable.c
 split src/MMI3GApplication/mapviewer/CGMapStyleTrail.cc
 split src/MMI3GApplication/mapviewer/CGNamingTexturedInitializer.cc
 split src/MMI3GApplication/mapviewer/CGNamingText.cc

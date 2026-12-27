@@ -4134,7 +4134,7 @@ Parked:
 
 Lines that differ in the best draft are in brackets.
 
-- Schedule or operand order only: `0828b9c8` and `0828bb38` (2 each, constructor twins),  `08280c98` (2, `exts.w` one place early), `0828bca8` (3), 
+- Schedule or operand order only: `0828b9c8` and `0828bb38` (2 each, constructor twins), , `0828bca8` (3), 
   `08289e3c` (4), `08271eb4` (4 as C++, 11 as C).
 - `0828fa38` (8): the original loads the limit before it saves `pr`. A `const` extern gives that order, but then swaps `r9` and `r10` (24).
   Pointer, reference and accessor forms and no local at all give one or the other.
@@ -4150,8 +4150,8 @@ Lines that differ in the best draft are in brackets.
   float registers unmerged. `va_start` first, an inner scope and `-fno-optimize-sibling-calls` tried.
 - `0827735c` (189): decoder of coded names, an inline `short` function with the reader (20 bytes) and count of the caller; the original
   keeps the data pointer in `r4` and reads the number from `r5` throughout.
-- Drafted without finding the cause: `08281754` (7), `082798e8`, `0828b128`, `0828f8d4`, `082855e8` (8), `0828e04c` (8),
-  `0827e678`, `0827e810` (9), `08286622` (10), `082754d0`, `08289db8` (11), `08274558` (14), `08279ec8`, `0828f034` (15), `082724a0` (17),
+- Drafted without finding the cause: `08281754` (7), `082798e8`, `0828b128`, `0828f8d4`, `0828e04c` (8),
+  `0827e810` (9), `08286622` (10), `082754d0`, `08289db8` (11), `08274558` (14), `0828f034` (15), `082724a0` (17),
   `082721cc` (19), `08278cd0` (23), `08272548` (24), `0827fe84` (25), `08280a5c`, `08285f40` (26).
 - Further off: `082760bc` (32), `08278004` (36), `0828837c`, `082743e8` (37), `0827e98c` (41), `082864f2` (43), `08271034` (55), `082725ec` (56),
   `08278478` (59), `0827a864` (104), `082757ec` (137), `0828c2cc` (150), `0827be2c` (207), `082740bc` (226, better as C++).
