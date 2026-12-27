@@ -4577,9 +4577,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   second arm stores into its size. Settled: the counters set after `displaySize`, the display area as a pointer passed to inline tests returning `int`,
   `first` as two ints, one `m_signs` reload before the three loops. Ruled out: strict aliasing and seven other flags.
 - Map viewer 0932....-0934.... (`mapviewer/`, `-Os` flags of the neighbouring files):
-  - `0932d06c` (float triangle fill, twin of `CGGRFixedTriangleRasterizer`): 142 lines; the original reads the points' `y`
-    again after the clip codes, ours shares the loads. The codes are `(x < left ? 1 : 0) | ...` in an inline function.
-    Also ruled out (`out/tri_float.cc`): split x/y in `codeOf`, no-locals `codeOf`, separate `c1`/`c2`/`c3`, fixed-rasterizer sort order, pointer/`const` pointer `clip`, by-value point, `int code = code1 & code2`.
   - `09337758` (`CGDrawJob::findSplitPoint`): 32 lines (exact 676 bytes, `out/CGDrawJob_findSplitPoint.cc`), `r10`/`r11` swapped between the tile and the split position, the
     rest follows. The helpers are in `CGDrawJob.h` (`locate`, `readPoint`), the outputs are references.
   - `0933f420` (`CGProvider::overviewBoxAndScale`): reduced from 305 to 94 lines (`out/obs4_scaleY_first.cc` + `out/obs_hdr2/CGProvider.h`): `const CGProviderSize &size = m_map->view().viewport().size()`, `isInvalid(m_routes.history(), CGProviderArea() == area)`, and `double scaleX = ...; double scaleY = ...; double scale = scaleX; if (scaleY > scale) scale = scaleY;` match the 76-byte frame, `bottomRight` in `r10`, and `dr12`/`dr14`. Remaining: keeping `m_routes.history()` spilled at `@(56,r14)` across top and bottom without evicting `bottomRight` from `r10` (a `const &` local has 13 refs and takes `r10`), plus `dr2`/`dr4` swap on `m_maxScale`.
