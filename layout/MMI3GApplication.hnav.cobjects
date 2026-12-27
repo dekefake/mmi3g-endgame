@@ -5704,6 +5704,7 @@ split src/MMI3GApplication/nav/CGNavAppRecentRoutesSM.cc
 split src/MMI3GApplication/nav/CGNavAppRGSM_events.cc
 split src/MMI3GApplication/nav/CGNavAppRGSM_lifetime.cc
 split src/MMI3GApplication/nav/CGNavAppRISM.cc
+split src/MMI3GApplication/nav/CGNavAppRISM_navEvent.cc
 split src/MMI3GApplication/nav/CGNavAppRISM_ctor.cc
 split src/MMI3GApplication/nav/CGNavAppRISM_dtor.cc
 split src/MMI3GApplication/nav/CGNavAppRISM_ric.cc
