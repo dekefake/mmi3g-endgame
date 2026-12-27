@@ -6,7 +6,7 @@ static UInt32 const sRequestIndices[] = { 0 };
 static UInt32 const sRequests[] = { REQUEST_START_UPDATE };
 static SHBProxyInfo sInfo;
 
-Int32 CSPEmergencySwdlDevCtrlProxy::startUpdate(CHBClientBase* pClient, UInt8 hwSample, UInt8 hwVariant)
+Int32 CSPEmergencySwdlDevCtrlProxy::startUpdate(CHBClientBase* pClient, UInt8 const hwSample, UInt8 const hwVariant)
 {
     registerRequest(REQUEST_START_UPDATE, ++mRequestID, pClient);
     CSPEmergencySwdlDevCtrlRequestEvent* pEvent = createRequest(0);
