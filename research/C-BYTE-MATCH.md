@@ -13579,3 +13579,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `static_cast<UInt16>(static_cast<const int &>(isWide ? text.charAt(i) : data[i]))`.
 - A `0` that takes an odd register right before a call and shifts the registers of later reloads is a variable set to 0 at the top of the
   function (`int padding = 0;`) and used once: its pseudo gets no register and is loaded again as a constant, in turn with the reloads.
+- A long-lived variable that starts at 0 takes the register of the zero shared by the constructors before it when `x = 0` follows them.
+  Set before them it is allocated later and all saved registers rotate.
