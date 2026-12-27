@@ -13594,3 +13594,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - A constant shared by two far stores that ours reloads: its register loses to another one by live length, which counts double for
   constants. Moving the later store to the front of the body is enough (sched2 puts it back).
 - `mov.l r1,@(8,r12)` with `r12 = this + 124` means a member at 132 stored through `this`, not through an inlined sub-object method.
+- Member function pointers passed as arguments: when the constants sit in `.rodata` in the order of the calls they are GCC's own
+  `.LC` literals. Real `&Class::method` arguments schedule differently from `extern const` handlers (`CPIPodAutoplayStrategy`
+  constructor, also `const` on the spilled parameter). In a `split` source bind them in `asmtree-syms` (`.LC0=0x095f5174 ...`):
+  `splitfuncs.py` and `clscheck.py` then drop the emitted copy. All literals of the file must be bound. Works for constructors.

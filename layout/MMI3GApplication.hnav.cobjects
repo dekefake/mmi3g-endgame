@@ -612,6 +612,7 @@ split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrlAdd.cc
 split src/MMI3GApplication/mme/CPIPodCtrl.cc
 split src/MMI3GApplication/mme/CPIPodData.cc
 split src/MMI3GApplication/mme/CPIPodAutoplay.cc
+split src/MMI3GApplication/mme/CPIPodAutoplay_construct.cc
 split src/MMI3GApplication/mme/CPIPodListHandling.cc
 split src/MMI3GApplication/mme/CPIPodSkipFolder.cc
 split src/MMI3GApplication/leaf/goto_ipod.cc
