@@ -7,6 +7,7 @@ void *memcpy(void *d, const void *s, unsigned n);
 
 extern const char s_m_pt[] __asm__("s_082ae808");
 extern const char s_assert[] __asm__("s_082ae7c8");
+extern const char s_not_m_pt[];
 extern const char s_nvptr_h[] __asm__("s_082ae810");
 
 #define NV_STDERR ((void *)0x08380678)
@@ -20,6 +21,12 @@ template <class T> struct NvPtr {
         (m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
         return m_pT;
     }
+    T **operator&()
+    {
+        !m_pT || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x6a, s_not_m_pt) && --*(volatile int *)0);
+        return &m_pT;
+    }
+    operator T *()  { return m_pT; }
     T *get() { return m_pT; }
     void Release()
     {
@@ -114,7 +121,7 @@ struct NvTsSrc {
 };
 
 int nv_file_read_at(void *f, unsigned long long pos, unsigned char *buf, unsigned long long size, unsigned long long *len) __asm__("FUN_0819cd00");
-int nv_bq_get(void *q, NvPtr<NvTsObj> *out) __asm__("FUN_08106bc0");
+int nv_bq_get(void *q, NvTsObj **out) __asm__("FUN_08106bc0");
 int nv_ts_ready(NvTsSrc *s) __asm__("FUN_080f7780");
 int nv_ts_done(NvTsSrc *s, int r) __asm__("FUN_080ea5c0");
 int nv_ts_check_hdr(NvTsSrc *s, const unsigned char *p) __asm__("FUN_080e9b40");

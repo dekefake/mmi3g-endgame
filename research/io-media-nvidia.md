@@ -521,8 +521,7 @@ they wait for a separate agent with a fresh approach.
 - NV TS source layout: 0x1d4 PCR-valid flag, 0x1d8 PCR (`long long`), 0x1c4/0x1c8 NvPtr output buffers (data +12, len
   +16, pts +20), err at 0x1e8. `nv_ts_src_probe.cc` needs `-fno-strict-aliasing` and an `unsigned long long` size
   for FUN_0819cd00.
-- **Hard-parked.** Rounds m3, m5, m6, m8, m9. `FUN_080e9d40` (TS put video, `src/io-media-nvidia/park/nv_ts_put_video.cc`): spills `&oa` into a second slot
-  across the assert fprintf (12-byte frame vs 8). Its audio sibling `nv_ts_put_audio.cc` is in C: `NvTsObj *o =
+- `nv_ts_put_audio.cc` (the sibling of `nv_ts_put_video.cc`, whose `nv_bq_get(q, &s->i.oa)` goes through `NvPtr::operator&`): `NvTsObj *o =
   i.ob.m_pT` with an r0 dummy (a volatile asm after `i.type = id`, used after the second test) for the r0-indexed
   first `ob` test, `pcr_valid` `__attribute__((may_alias))` for the spill-store order, and the assert after
   `nv_bq_get` with r11 held by an asm-set pinned local over the `fprintf` call, so regrename finds no candidate and
