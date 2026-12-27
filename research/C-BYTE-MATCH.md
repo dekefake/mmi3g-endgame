@@ -15227,3 +15227,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   `reload_reg_rtx` of the instructions ahead of it and look for the one whose choice was blocked in the firmware. Usually another
   value was live there, as when two assignments in the preceding loop are swapped.
 - A spilled index with `mulu.w` and no `extu.w` is an `unsigned short` variable: it is kept widened, so nothing is extended.
+- Mixed `m_width` and `width()` in a draft hides matches: the field and the accessor give different address reuse. Try the
+  accessor, a named predicate of the class (`size.isUnset()`) and the open condition for each spot on its own.
+- `bool` against `int` as the return type of a one-line predicate decides whether cse carries the tested register on as a zero.
+  An unexpected zero reload in one place can come from another place that shares the zero pseudo: list its uses in `lreg`.
+- Drafts that include headers from a drafts folder score against old declarations. Point them at `src/` first.
