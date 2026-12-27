@@ -3119,24 +3119,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     `mov.l @(36,r2),r1; tst r1,r1` against `r3` on `m_760`. Also ruled out for `r1` vs `r3`: `-fno-defer-pop`,
     `-fcheck-new`, `-fno-gcse`, `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, `-fno-regmove`, `-fno-if-conversion(2)`,
     duplicated `!m_760` branches, `switch (m_760)`, `m_760` local/pointer/const-ref getter, inverted `!m_75c || m_phase != 1`.
-  - `0861a634` (`CSWDLDevCtrlSelection::checkConsistency`, 22 lines, one block): the original loads a new 0 for `number`, ours
-    stores the zero of the section flag. Rewritten (the old draft is gone): both line tests are `if ((a && b) != 0)` with the
-    string literals as temporaries (a plain `if (a && b)` tests the flag through `extu.b`; an `int` local for it moves the
-    temporaries' slots). cse1 does the store: `insert_regs` puts the temporary zero in the quantity of the flag's pseudo,
-    which is the older `SImode` register of the constant's class, and `canon_reg` then uses the flag. So the firmware has
-    no `SImode` pseudo equal to 0 in the table when `number = 0` is expanded. Ruled out: flag types (promoted to `SImode`),
-    declaration order and scope, inline zeros, the two as a `for` initialiser, the flag set or read through an inline helper
-    by reference or pointer and `*&flag` (the address is folded away before cse).
-    Retry: the pair as a two-`int` struct lives in one `DImode` pseudo, and then the zero for `number` is the
-    firmware's fresh one, but the pair is stored as two word sets with the constants in `r0`/`r3` (60 lines; the
-    firmware's `r1`/`r2` with base `r0` is what two spilled `int` pseudos give). The members assigned one by one are
-    zeroed at function entry (78), a brace initialiser of constants is copied from `.rodata`, a struct with a constructor
-    or three members lives in the frame (206, 242), a `volatile` flag is 93. So the flag is a plain `int`.
-    The store is redirected twice: by cse1, and again by the block-local cse run that follows gcse (a `start` variable
-    older than the flag, shared with `mid(start, position)`, survives cse1 and is replaced there, since the flag
-    outlives it once cprop has put the constant into the call). So in the firmware the flag's `= 0` and the
-    `number = 0` were not in one basic block at that point, though nothing is left between them in the code. An older
-    zero at function level (`int count = 0; errors = count;`) takes `r11` for all three stores.
   - `0861f2cc` (`CSWDLDevCtrlProgress::onFlashEvent`): rewritten from the listing, 188 lines, 14 with one empty asm. The
     second branch is a rank tie: the job reference (4 refs over 98 insns) takes `r13` from the address of `m_button` (6 over
     148), which the firmware keeps there with the job in a frame slot. One more insn in the job's range, or three in the

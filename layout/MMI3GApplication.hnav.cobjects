@@ -7288,6 +7288,7 @@ split src/MMI3GApplication/swdl/CSWDLDevCtrlProgress.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_download.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_config.cc
+split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_consistency.cc
 split src/MMI3GApplication/swdl/CSwdlDomainList.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_update.cc
 split src/MMI3GApplication/swdl/CSwdlEventMessage.cc

@@ -13612,3 +13612,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - An object's address formed again in the last arm of a chain and after it, with the tested register stored as the zero: the
   arms are separate `if`s on the same value (threaded into a chain after gcse) and the last one stores the value itself
   (`if (!status.m_units) progress.m_percent = status.m_units;`, `CGMmeRipImpl::onCopyStatus`).
+- **A cse barrier that emits nothing**: `if (hasErrors(x)) { }` with `static inline int hasErrors(int e) { if (e) return 1; return 0; }`
+  and an `x` cse knows nothing about. Its join label ends cse1's block, flow deletes the rest. Everything after it loads its own
+  constants and forms its own addresses. Put it at the place where the firmware stops reusing a zero, a `this + K` or a frame
+  address (`CSWDLDevCtrlSelection::checkConsistency`, 12 to 0). Known values (`0`, a local just set) fold and do not break anything.
