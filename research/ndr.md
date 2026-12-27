@@ -506,10 +506,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   address and loads it twice (inline helpers, forms of the division and the choice, single flags tried).
 - Multicore client (draft `src/ndr/park/mcdebug.c`): `mcOpenChannel` (0x806d970) 134 of 320: needs `memcpy(buf, root, len)` with
   `len` a variable (a constant 19 is inlined) and an `int c = ch` copy for the names path; left is register
-  allocation around `len + strlen(n) + 1`. `mcAddWriteVector` (0x806e05c, needs `<sys/uio.h>`, `<sys/neutrino.h>`,
-  `<sys/trace.h>`): 111 of 214 with the check inlined. The original threads the check's result into the branch and
-  reads `mcVecCount` again after it; ours keeps a `tst` of the flag, or, with the counts written inline, reuses the
-  first read. Return values, `do`/`while (0)` and `switch` forms and CSE flags tried. `setdbglvl` (0x806e22c): with
+  allocation around `len + strlen(n) + 1`. `setdbglvl` (0x806e22c): with
   inline `setLevel`/`getLevel` every instruction matches; only the block order differs. The original predicts the
   switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
   orders, `default`, returns, gotos and loops around the switch tried).
