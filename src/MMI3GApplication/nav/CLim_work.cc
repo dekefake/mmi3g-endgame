@@ -9,6 +9,12 @@ public:
     CLimStatus();
 };
 
+struct SLimReadyMessage {
+    SNavDataQueue *m_queue;
+    int m_4;
+    short m_blockSize;
+};
+
 struct SLimHeader {
     unsigned m_number;
     int m_type;
@@ -27,6 +33,7 @@ extern const char s_mediumCanceled[] __asm__("s_0991b258");
 extern const char s_mediumInserted[] __asm__("s_0991b294");
 extern const char s_unknownStatus[] __asm__("s_0991b2c4");
 extern const char s_cancelText[] __asm__("s_0991b320");
+extern const char s_queueReady[] __asm__("s_0991b300");
 extern const char s_canceled[] __asm__("s_0991b34c");
 extern const char s_notCanceled[] __asm__("s_0991b380");
 extern const char s_noJob[] __asm__("s_0991b3c0");
@@ -361,4 +368,28 @@ int CLim::handleRequest()
     m_request.m_number |= 0x2000000;
     sendLimRequest(&m_request);
     return 5;
+}
+
+int CLim::work()
+{
+    enum { ResultDone = 2, ResultMediumNeeded = 130 };
+
+    if (m_isStarting) {
+        if (m_reader && m_reader->m_isInitialized && m_writer && m_writer->m_isInitialized) {
+            SLimReadyMessage *message = (SLimReadyMessage *)navQueue_reserve(m_writer, sizeof(SLimReadyMessage));
+            navTrace(&limTrace, 1, s_queueReady);
+            if (message) {
+                message->m_4 = 0;
+                message->m_queue = &m_statusRing;
+                message->m_blockSize = laneConfig.m_blockSize;
+                navQueue_commit(m_writer, sizeof(SLimReadyMessage));
+                m_isStarting = 0;
+            }
+        }
+    } else if (!m_isReady) {
+        handleLwtMessage();
+    }
+    if (isWaiting())
+        navLocaleId();
+    return isMediumNeeded() ? ResultMediumNeeded : ResultDone;
 }

@@ -196,7 +196,7 @@ struct CGManeuverTile {
     {
         int isRamp = 0;
         if (m_streets && (unsigned)index < (unsigned)m_streetAmount) {
-            if (m_streets[index].isLink() || m_streets[index].isRamp())
+            if (!(m_streets[index].kind() != CGManeuverStreet::Link && m_streets[index].kind() != CGManeuverStreet::Ramp))
                 isRamp = 1;
         }
         return isRamp;

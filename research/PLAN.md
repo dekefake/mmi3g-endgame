@@ -54,8 +54,7 @@ its `main.c` skeleton (`research/SSSProcess.md`).
 ## libhybrid
 
 Hybrid Graphics' JNI library (`lsd/libhybrid.so`), 1214 functions on the High and 1369 on the Basic. Left are
-`vgDrawPath`, `vgiRadialSpan` and `vgiRasterCoverage` on both, `hgBitmapScan` on the Basic, and the engine's constant
-tables. GCC 3.3.5 `-O -fno-delayed-branch -fPIC` (`research/libhybrid.md`).
+`vgiRadialSpan` on both and the engine's constant tables. GCC 3.3.5 `-O -fno-delayed-branch -fPIC` (`research/libhybrid.md`).
 
 ## libsse
 

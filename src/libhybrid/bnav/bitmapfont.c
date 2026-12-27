@@ -421,6 +421,7 @@ static void hgBitmapScan(HGBitmapFont *f, HGBitmapFont *file)
     int off = 0;
     char tag[5];
     int size;
+    register char end __asm__ ("r2");
 
     f->scanned = 1;
     for (;;) {
@@ -431,7 +432,8 @@ static void hgBitmapScan(HGBitmapFont *f, HGBitmapFont *file)
                 perror("font file error");
             break;
         }
-        tag[4] = 0;
+        end = 0;
+        tag[4] = end;
         if (hgBitmapRead(&size, 1, 4, file) != 4) {
             if (file == 0)
                 hgError(f->manager->ctx, 4, "font file read error");
