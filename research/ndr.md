@@ -401,13 +401,11 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   "OutNavCore" (0x7c000003) is a plain `COutBase` (168 bytes, C1 0x805f348); `CDiagnosis` is built through
   its 2-argument constructor 0x8067c7c; `COutDeadReckoning`'s constructor takes `(id, name, b, 0, 2)`.
 - `CCmdLine::parse` (0x804b078, draft `src/ndr/park/CStartup_parse.cc`, needs `void parse(int argc, char **argv)
-  __asm__("FUN_0804b078");` in `CCmdLine`): 505 of 586. The option names are frame copies of literals (`char
-  s[] = "..."`, word copies), `char *end = 0` is declared first (ADDRESSOF: stored first, slot 0x84 after the
-  arrays) and each argument is `*p` with `char **p = argv + i`. The options set the `.data` globals 0x80994cc-
-  0x809977c (`-e=` through `strnicmp`, `-d=` also calls 0x806d82c with 0x72). Left: the original spills two
-  more copies of the argument pointer (0x88 in the `-e=` chain, 0x8c in the chain from `-SensorReplay` on),
-  frame 144 where ours is 136, and the string copies schedule differently. `argv++`, `argv[i]` and the two
-  chains as inline helpers (frame 144, but `this` spilled instead) tried.
+  __asm__("FUN_0804b078");` and `usage` as `static` in `CCmdLine`): 382 of 586, but only 41 when aligned; the frame,
+  spills and prologue match. The option names are `const char x[] = "..."` locals, `char *end = 0` comes first, every use is
+  `argv[i]`, and `setTraceLevel` returns `int`. Left is which `strncpy` tails are cross-jumped together: the original
+  pairs `-c=` with `-ch5=` and `-b=`/`-l=` with `-p=`, ours the other way round, so the merged block and its register
+  swap. `continue` in any subset of the arms, nested `if`s, locals for the argument and single flags tried.
 - `CSensorReplay` kind 28 decoder (0x8052e1c, draft `src/ndr/park/CSensorReplay_replayNmea.cc`: the
   `CReplayNmea` record goes into the unit's union, the function needs a `CValue(signed char v)
   __asm__("FUN_080486b4");` under `CVALUE_IMPL` (the `CValue(bool)` constructor called with an `exts.b` byte) and
