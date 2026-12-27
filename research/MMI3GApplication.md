@@ -4002,8 +4002,7 @@ Parked functions, each complete in logic; the number is the differing lines.
   `getViewport` is in r0, ours r2). Found: `m_size` and the word at 0x9e8 are surfaces with the constructor `08d0678c`, the flags at
   0xa10 are set by an inline method of the second one, a `CGMemoryScope` spans the end, `080d1a40` returns `int`. Ruled out: flags,
   timer and mode wrapper classes, ways to write the viewport lookup.
-- Parked in the route classes: `08c933c8` (`onRouteChanged`: one stack slot, the tile cache reference in the removal case is at 72, ours
-  at 116; numbers of empty trace objects ruled out), `08c9633c` (`handleNewRawPos`: the first two conversions keep the `long long` x and
+- Parked in the route classes: `08c9633c` (`handleNewRawPos`: the first two conversions keep the `long long` x and
   the int y in spill slots, frame 248, ours 224), `08c917d4` (`getMatchedPositionOnRoute`: `this` and the index swap r13 and r14, the
   routes and the trace r10 and r11).
 - 64-bit literals (`08c8fbe0`, `08c8fdfc`) can be bound with a file per function and a layout line
