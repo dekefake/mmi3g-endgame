@@ -4500,9 +4500,9 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0929aedc` (`CGMapNameIconWithText::textRect`): the loop index is set up before the prologue ends and lives in `r6`,
   the union rectangle's origin is built below its size on the stack. Ruled out: `left`/`top`/`width`/`height` locals
   with named or temporary rectangles in both arms, a `while` loop.
-- `0929496c` (`CGMapNameLine::releaseImages`): the letter index and the address of the centre point swap `r11` and
-  `r12`, and the test of the target fills its delay slot in the original. Ruled out: index types and scopes, a named
-  target or rectangle, the centre built by `set()`, assignment or locals, `goto` and `continue` exits.
+- `0929496c` (`CGMapNameLine::releaseImages`): one instruction. With `element->m_letters[i].m_…` written out at each use (no `letter`
+  reference) every register is right; the original fills the delay slot of the `m_target.image()` test (`mov r9,r1`) and ours does not.
+  Ruled out: nested or swapped tests, loop forms, a named target, helpers for the length test, index types.
 - `092a2290` (`CGMapNamePainter::boundingRect`): only the order after the loop differs, the original subtracts the
   height and stores the top first. Ruled out: `set()`, rectangle helpers by corners or sizes, `width`/`height` locals.
 - `092ae0c8` (`CGFaceRenderer::drawShadow`): the original keeps the address of the rotation matrix in a register and reloads the address of
@@ -4522,8 +4522,10 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 - `08f28b38` (`LocationDescriptionTransformer::calcRefineByInclusion`): the firmware keeps the byte offset of the entry on the
   stack and adds the list base at each use, ours reduces to pointers. Ruled out: accessor, index, entry reference, 14 flag sets.
-- `08f2e620` (`CGraIZManDescGenerator::buildLaneChunk`): only `isBuilt` (`r11`) and the chunk size (`r10`) swap. The loop index and
-  the chunk start are declared first. Ruled out: declaration orders, `if` and `?:` forms of the `isBuilt` updates.
+- `08f2e620` (`CGraIZManDescGenerator::buildLaneChunk`): right code, only `isBuilt` (`r11`) and the chunk size (`r10`) swap: global-alloc
+  ranks `isBuilt` (11 references over 250 insns) above `size` (10 over 278). The loop is `for (i = 0; isBuilt && i < sentCount; i++)` with
+  `if (!isSimulated && readLanes(…)) continue; if (isSimulated) simulateLanes(…);`. Ruled out: declaration orders, forms of the
+  `isBuilt` and `size` updates, returns.
 - `08f2f5e4` (`CGraIZServer::measureArms`): same instructions and size, but `xx`, `yy` and the first eigenvalue sum use `r10`, `r11`,
   `r9` in the firmware and `r9`, `r10`, `r12` in ours. The variables are reused through the function (the coordinate offsets are
   `xx`/`yy`, the axis is the last loop's difference). Ruled out: separate variables, declaration orders.
