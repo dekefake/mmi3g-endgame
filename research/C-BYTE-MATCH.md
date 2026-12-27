@@ -14235,3 +14235,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   several converted results in `r0` instead of the argument register (`CHBMOSTDiagnostics` and `CGCarPositionData` constructors).
 - **`mov base,r0; mov.l @(r0,r1),r1; mov r1,r0` for a member far into an object** (ours: offset in `r0`, straight into `r0`): the base isn't
   a pointer for GCC. Keep the address in an `int` and cast at the read (`navInfoChanged`).
+- **A byte store one or two instructions too early next to a cleared pair of shorts**: the pair is a plain struct cleared by its value initialisation
+  (`m_arrow()` on a struct without a constructor), not by an inline constructor. GCC then knows the pair as a member of the same class and lets the
+  other store wait. The same goes for a whole run of zero stores in an odd order: put the leading fields in a base struct
+  (`CRGManeuver` constructors, `clearTurn`).
+- **Two scratch registers swapped after `mov #50,r1; mul.l`**: the factor comes from a local set at the top of the function (`int middle = 50;`), while
+  the same constant elsewhere is written out (`CRGManeuverCalc::setEntryLanes`).

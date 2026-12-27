@@ -3885,10 +3885,6 @@ Parked:
 Lines that differ in the best draft are in brackets.
 
 - Schedule or operand order only: `0828bca8` (3).
-- `0828b9c8` and `0828bb38` (complete and base object constructor of the maneuver, 2 each): only the zero of the byte at 0x292 is stored two
-  instructions earlier. An inlined base class holds everything up to 0x29a and sets the short at 0x294 in its body, behind an inlined pair of
-  shorts at 0x296; the pair at 0x710 is one `long long` or a value-initialised struct; the arrays are value-initialised. Ruled out: ten forms
-  of the pair, the byte as a class or in the body.
 - `0828fa38` (8): the original loads the limit before it saves `pr`. A `const` extern gives that order, but then swaps `r9` and `r10` (24).
   Pointer, reference and accessor forms and no local at all give one or the other.
 - `0828266c`, `082826f0` (10): `r9` and `r10` swapped.
@@ -3896,7 +3892,7 @@ Lines that differ in the best draft are in brackets.
   Integer types, byte offsets, a `switch` on the kind and a pointer to the entries ruled out.
 - `082785b0` (90): the variadic trace; the original builds the argument list after the first trace call and keeps the pointers to the saved
   float registers unmerged. `va_start` first, an inner scope and `-fno-optimize-sibling-calls` tried.
-- Drafted without finding the cause: `08281754` (7), `0828b128`, `0828f8d4`,
+- Drafted without finding the cause: `08281754` (7),
   `0827e810` (9), `082724a0` (17),
   `082721cc` (19), `08272548` (15, `xacPreviousOffset`: only registers; `next` gets a caller-saved register ahead of the two pointers of the inlined block index reader, more references to those pointers give `r8` as in the firmware), `08285f40` (26).
 - `08271034` (`xacInitBlockScan`, 23 of 94 with `-fno-gcse`, 27 without): the firmware builds the result in `r1` and copies it to `r0` at the end; ours goes
