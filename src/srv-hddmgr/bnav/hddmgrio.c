@@ -140,10 +140,10 @@ int hddMgrAttach(void)
     }
     iofunc_attr_init(&mgr->attr.attr, S_IFNAM | 0666, NULL, NULL);
     mgr->attr.attr.mount = &mgr->mount;
-    mgr->attr.ocbList = NULL;
-    *mgr->attr.path = '\0';
+    *(void **)&mgr->attr.ocbList = NULL;
+    mgr->attr.path[0] = '\0';
     mgr->attr.attached = 1;
-    *mgr->attr.f164 = '\0';
+    mgr->attr.f164[0] = '\0';
     mgr->attr.id = resmgr_attach(mgr->dpp, &mgr->resmgrAttr, hddMgrCfg.path, _FTYPE_ANY,
                                                  _RESMGR_FLAG_BEFORE, &hddMgr.connectFuncs, &mgr->ioFuncs, mgr);
     mgr->resmgrId = mgr->attr.id;

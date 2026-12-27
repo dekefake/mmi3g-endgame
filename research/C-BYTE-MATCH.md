@@ -13686,3 +13686,24 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `== 1` and `== 2` tested one by one instead of as a range: two `case` bodies with the same code.
 - A loop that jumps back to its top test after a second condition: `stop != 1 && p < end` with the condition whose first
   value is known placed first.
+- A loop whose hoisted addresses are allocated in the wrong order (gcse's PRE lifts one of them, loop.c the others) can have a
+  condition in its body that is always true but only a later pass knows it: `if (ret == 0) break;` on a `ret` that only the
+  code behind the loop changes. The branch costs nothing in the output, but keeps PRE from anticipating the call address,
+  so loop.c hoists all of them (dev-sysregs `fpga_attach`).
+- **Cold blocks behind a function in another order, and no arm swap moves them**: how a search loop is left decides which blocks end a
+  trace in bb-reorder. In `while (1) { if (cur != end) { if (cur->used == 0) { ...; continue; } goto done; } at_end = 1; break; } done:`
+  the `goto` out of the found arm gives another order than `break` there (multicored `log_next_buffer`).
+- **Independent stores to fields of one struct come out in another order than any source order gives**: read `-dR -fsched-verbose=5`. Equal
+  priorities are broken by the number of dependents, and two stores through `p->a` and `p->b` depend on each other only when one of them has
+  lost its field information (`*p->path = 0` on an array loses it, `p->path[0] = 0` keeps it). Writing one through a cast
+  (`*(void **)&p->a = NULL;`) keeps the address and adds the dependence; a pointer
+  variable also changes the address (srv-hddmgr `hddMgrAttach`, Basic).
+- **Only the registers of a few locals differ and no load or declaration order helps**: the allocation priority depends on where each local dies,
+  so vary the statement order inside the later blocks too, separately per `case`; the scheduler hides it from the output. Symmetric
+  code is usually symmetric in the fields, not in the roles: every `case` of devg-fpga's `clip_edge` writes `x` before `y`.
+- **A value sits in r5-r7 for no visible reason**: it may be an argument the format string asks for and the draft left out ("l = %d" with one
+  value too few); reload finds it already in place, so no instruction shows it (multicored `io_devctl`, `nbytes` in r7).
+- **A loop index gets another register than the firmware although it dies where it should**: the variable is shared with another loop and
+  inherits its conflicts. Give each loop its own index.
+- **A load through a pointer in the delay slot of a conditional exit** was in front of the branch in the source: reorg does not move a load that
+  may trap from behind it. `buf = buf->next; if (++n >= max) break;` instead of advancing in the `for` header.

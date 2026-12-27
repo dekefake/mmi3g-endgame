@@ -25,16 +25,6 @@ asm with the C objects of `layout/multicored.cobjects`.
 
 Halfwords that differ in brackets.
 
-- `log_next_buffer` `08042ee0` (87, exact size): only the order of the cold blocks behind the function differs: the firmware has the third
-  debug print, the `sock == file` jump, the second print, the first print, the `sock = next` arm; ours has the prints in source order,
-  then the arm and the jump. Needed: the file loop as `while (1) { if (file != first) { if (file->used == 0) { ...; steps++; continue; } }
-  else sync = 1; break; }`. Ruled out: 13 forms of that loop, nine of the `sock` loop, five of the last arm, seven of the debug prints,
-  the `buffers` initialisers, split `flags` tests, every arm swap.
-  In `.bbro` ours takes the cold blocks in round 3 as first, second, third print (key `-1070902`: 702 from the end of
-  a trace), `sock = next` arm, `sock == file` jump (both `-1068579`). The firmware's order needs the third print and
-  the jump with such a trace-end key and the first two prints and the arm without one (`-702`, `-679`), so the
-  scope test blocks of the first two prints and the `sock == first->next` test did not end a trace there: their
-  fall-through edge (1638 of 4680) passed the 50 % threshold of round 1, or the tail was laid out in round 2.
 - `listener_receive` `08057600` (33 with the diagnostic build): `client` and `new` swap `r11`/`r12`. Needed: both `accepted` arms
   falling into one `free(client); return 0;`. Ruled out: declaration orders and initialisers.
 - `addr_trace_add` `08055700` (298 with the diagnostic build): only a first draft.
@@ -69,6 +59,3 @@ Halfwords that differ in brackets.
   firmware) and has lock failure, `n < 0`, the `0x1000` arm, `switched`, lock failure. Also ruled out: `NOT TIMED OUT` as the first arm
   (297), the `0x1000` test inverted with its arm last in the loop (299), the arm as `if`/`else` ahead of one `break` (no change), a
   `do`/`while (count < 3)` loop (622). Draft `out/drafts/multicored/send_loop.c` (208).
-- `io_devctl` `08051280` (34 instructions at the exact size): the stop loop of command `0x520` is not rotated and loads `&mc_config` again
-  in each turn, the "no length" error loads `nbytes` into `r7` (ours `r1`), one `bt.s` in the `statvfs` loop, and the base address of
-  the start loop. Needed: `mc_config.flags` as `unsigned short`. Ruled out: about 150 forms of the two loops.

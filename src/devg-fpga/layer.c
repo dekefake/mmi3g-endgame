@@ -189,6 +189,7 @@ int fpga_layer_set_blending(disp_adapter_t *adapter, int display, int layer, uns
 int fpga_layer_set_chromakey(disp_adapter_t *adapter, int display, int layer, unsigned mode, unsigned color)
 {
     fpga_t *fpga = adapter->fpga;
+    unsigned value;
 
     if (display != 0 || layer >= LAYER_COUNT)
         return -1;
@@ -204,10 +205,10 @@ int fpga_layer_set_chromakey(disp_adapter_t *adapter, int display, int layer, un
         return -1;
     fpga->layers[LAYER_OVERLAY].chroma = 1;
     if (fpga->blitter888)
-        fpga->layers[layer].chromaColor = (color >> 16 & 0xff) << 16 | (color & 0xff00) | (color & 0xff);
+        value = (color >> 16 & 0xff) << 16 | (color & 0xff00) | (color & 0xff);
     else
-        fpga->layers[layer].chromaColor =
-            (color >> 16 & 0xf8) << 7 | (color >> 8 & 0xf8) << 2 | (color & 0xf8) >> 3;
+        value = (color >> 16 & 0xf8) << 7 | (color >> 8 & 0xf8) << 2 | (color & 0xf8) >> 3;
+    fpga->layers[layer].chromaColor = value;
     return 0;
 }
 

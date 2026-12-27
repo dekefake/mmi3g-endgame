@@ -63,13 +63,13 @@ static void clip_edge(unsigned edge, vertex_t *a, vertex_t *b)
         break;
     case EDGE_TOP:
         t = (CLIP_MIN - ay) / (by - ay);
-        a->y = CLIP_MIN;
         a->x += t * (bx - ax);
+        a->y = CLIP_MIN;
         break;
     case EDGE_BOTTOM:
         t = (CLIP_MAX - ay) / (by - ay);
-        a->y = CLIP_MAX;
         a->x += t * (bx - ax);
+        a->y = CLIP_MAX;
         break;
     }
 }

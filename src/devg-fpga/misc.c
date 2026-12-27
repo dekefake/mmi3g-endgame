@@ -70,7 +70,9 @@ void fpga_draw_fini(disp_adapter_t *adapter)
 
 int fpga_misc_wait_idle(disp_adapter_t *adapter)
 {
-    if (adapter->fpga->busy)
+    fpga_t *fpga = adapter->fpga;
+
+    if (fpga->busy)
         fpga_wait_idle_internal(adapter->ctx);
     return 0;
 }
