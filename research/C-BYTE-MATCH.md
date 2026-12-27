@@ -13622,3 +13622,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A member loaded into a call-saved register right after a call that doesn't need it saved**: the load stood before the call and was
   scheduled across it, which only happens when the callee is declared `__attribute__((pure))` (`startPendingJob`). `pure` also puts the first of
   several converted results in `r0` instead of the argument register (`CHBMOSTDiagnostics` constructor).
+- **`mov base,r0; mov.l @(r0,r1),r1; mov r1,r0` for a member far into an object** (ours: offset in `r0`, straight into `r0`): the base isn't
+  a pointer for GCC. Keep the address in an `int` and cast at the read (`navInfoChanged`).

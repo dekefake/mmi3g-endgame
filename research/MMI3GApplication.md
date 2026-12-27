@@ -4417,10 +4417,6 @@ Differences are the number of instructions of the best draft that differ.
 - `08d33728` (`CSortedMap<int, int>::lowerBound`): the `rest` shape of `most/CHBLogDevSearch.cc` with the inlined three-way compare gives
   all but one branch: the firmware leaves the second `bf` without a delay slot, ours fills it with the `cmp/pl` of the loop test. Ruled
   out: other compare bodies, loop forms and flag sets.
-- `08d3fac8` (`CGMapViewImpl::navInfoChanged`): only the read of the source state differs, `mov r3,r0; mov.l @(r0,r1),r1; mov r1,r0` in the firmware,
-  straight into `r0` here. Shape: early returns, `int state`, a reference to the byte array, then `if (state == 2)`; getters that take `unsigned char` for
-  the id, radius and flag; the icon id is `m_nameMode >= 0 ? m_nameMode : radius`. Ruled out for the state: `*&`, pointer, reference and class getters,
-  a base class, `switch`, `volatile`, initialised or reused locals.
 - `08d20960` (`CGCarPositionData` constructor): the upcast of the timer's listener stays in `r0` in the firmware and moves to `r5`
   first in ours. Ruled out: a derived timer class, casts, a separate getter.
 - `08d37b18` (`CGMapView::findObject`): only the copy of the tile key is scheduled differently (three instructions): the firmware loads the
