@@ -9357,6 +9357,7 @@ split src/MMI3GApplication/most/CHBLogFuncMotherDataChannel.cc
 split src/MMI3GApplication/most/CHBLogFuncPropArrayOfRecord.cc
 split src/MMI3GApplication/most/CHBLogFuncPropArray.cc
 split src/MMI3GApplication/most/CHBLogFuncPropDynamicArrayOfRecord.cc
+split src/MMI3GApplication/most/CHBLogFuncPropDynamicArrayOfRecord_write.cc
 split src/MMI3GApplication/most/CHBLogDevHandlers.cc
 split src/MMI3GApplication/most/CHBLogDevAdmin.cc
 split src/MMI3GApplication/hb/HBTimerServerCreate.cc
