@@ -4234,6 +4234,7 @@ split src/MMI3GApplication/audio/CAudioChannels.cc
 split src/MMI3GApplication/hb/stubNotifyRequestInst.cc
 split src/MMI3GApplication/hb/stubNotifyRequestNoFp.cc
 split src/MMI3GApplication/hb/stubNotifyRequestStructs.cc
+split src/MMI3GApplication/xaclib/xacGetPoiLinks.c
 split src/MMI3GApplication/xaclib/xacRoute.c
 split src/MMI3GApplication/xaclib/xac_dbm.c
 split src/MMI3GApplication/xaclib/xac_glob.c

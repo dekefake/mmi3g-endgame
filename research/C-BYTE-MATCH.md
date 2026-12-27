@@ -14621,3 +14621,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   one more hidden reload than the plain `& 15`.
 - **Two objects in each other's stack slot, the second constructed one allocated first** (`printMemoryStatus`): an inline helper that builds both and
   returns the second one by value, even when the result is unused, gives the returned object its slot before the body's locals.
+- **A pointer to a local that is loaded from its spill slot although its value is known** (`xacGetPoiLinks`): cse has to lose it at once. A dead value that
+  depends on the pointer (`count = tables ? 0 : -1;`) ahead of the first check puts a label there; launders and extra assertions are not needed.
+- **`bra` to a far `return -1` in the middle of the function that several early checks branch to, with no constant pool behind it**: the checks all
+  `goto failed` to one exit behind the last `return`; machine reorg makes the shared far branch itself. An exit written there has a barrier and attracts the pool.
+- **A pointer lands in r4 with nothing asking for it**: `REG_DEAD` at a load merges the preference of the loaded value, here an argument of a later call.
+  Reading on through a second pointer (`in = data`) drops the preference.
