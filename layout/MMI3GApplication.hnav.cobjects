@@ -10571,6 +10571,7 @@ split src/MMI3GApplication/mapviewer/CGManeuverTile_symbol.cc
 split src/MMI3GApplication/mapviewer/CGMapLayerManagerImpl.cc
 split src/MMI3GApplication/mapviewer/CGMapLayerManagerImpl_clear.cc
 split src/MMI3GApplication/mapviewer/CGMapLayerManagerImpl_displayables.cc
+split src/MMI3GApplication/mapviewer/CGMapLayerManagerImpl_screenshot.cc
 split src/MMI3GApplication/mapviewer/CGMapLayerWindow.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_load.cc
 split src/MMI3GApplication/mapviewer/CGManeuverTile_angles.cc
