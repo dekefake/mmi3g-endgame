@@ -1205,6 +1205,7 @@
 080d4924 src/SSSProcess/spellm/Spellm_Deinit.c
 080d4994 src/SSSProcess/spellm/Spellm_Init.c
 080d4b3c src/SSSProcess/TtsUtil_1851.c
+080d4cfc src/SSSProcess/spellm/Spellm_GetParam.c
 080d4f70 src/SSSProcess/spellm/Spellm_AddMatch.c
 080d5214 src/SSSProcess/spellm/Spellm_MatchWord.c
 080d90fc src/SSSProcess/spellm/Spellm_LoadData.c
@@ -1665,6 +1666,7 @@
 080ff0cc src/SSSProcess/starrec/HwDsr_ReadArdFile.c .rodata=081796e0
 080ffd28 src/SSSProcess/SAIPDevCBData_2356.c
 080ffd68 src/SSSProcess/SAIPDevCBData_2357.c
+080ffda0 src/SSSProcess/starrec/StarRecFile_Open.c
 080fff44 src/SSSProcess/starrec/StarRecFile_GetTypeSize.c
 080fff84 src/SSSProcess/starrec/StarRecFile_Verify.c
 08100150 src/SSSProcess/starrec/StarRecFile_Read.c
@@ -1675,6 +1677,7 @@
 081003c4 src/SSSProcess/starrec/StarRecFile_LoadBytes.c
 0810041c src/SSSProcess/starrec/StarRecFile_ReadText.c
 08100440 src/SSSProcess/starrec/StarRecFile_IsPacked.c
+08100468 src/SSSProcess/starrec/StarRecFile_Skip.c
 0810063c src/SSSProcess/starrec/StarRecPhone_Convert.c
 08100a00 src/SSSProcess/starrec/StarRecPhone_Parse.c
 08100b60 src/SSSProcess/starrec/StarRecPhone_Print.c
@@ -1693,6 +1696,7 @@
 081017c4 src/SSSProcess/starrec/StarRecCodes_Length.c
 081017dc src/SSSProcess/starrec/StarRecCodes_Swap.c
 0810180c src/SSSProcess/starrec/StarRecCodes_Rotate.c
+08101940 src/SSSProcess/starrec/StarRecTree_MergeNodes.c
 0810218c src/SSSProcess/starrec/StarRecTree_CountLinks.c
 081021c4 src/SSSProcess/starrec/StarRecNet_CountCands.c
 08102262 src/SSSProcess/starrec/StarRecNet_SetActive.c
@@ -1752,6 +1756,7 @@
 08105e44 src/SSSProcess/starrec/LexTab_ReadOffset.c
 08105e68 src/SSSProcess/starrec/LexTab_Free.c
 08105eac src/SSSProcess/starrec/Lex_SameLanguage.c
+08105f20 src/SSSProcess/starrec/LexFile_BuildMasks.c
 08106108 src/SSSProcess/starrec/Lex_ReadBits.c
 08106140 src/SSSProcess/starrec/LexFind_ReadBits.c
 081061f8 src/SSSProcess/starrec/LexFile_Release.c
@@ -1781,6 +1786,7 @@
 08107c08 src/SSSProcess/starrec/DynBuf_AddStringInclNull.c
 08107c88 src/SSSProcess/starrec/LexNet_Free.c
 08107d98 src/SSSProcess/starrec/Lexicon_Free.c
+08107ec0 src/SSSProcess/starrec/Lexicon_Create.c .rodata=0817a294
 081080e4 src/SSSProcess/starrec/PNet_AddNode.c .rodata=0817a2e4
 08108144 src/SSSProcess/starrec/PNet_GetLastChild.c
 0810816e src/SSSProcess/DsrParam_2487.c
