@@ -84,15 +84,24 @@ struct SHBServiceInfo
     ~SHBServiceInfo() {}
 };
 
-struct SHBProxyInfo;
 struct SHBStubInfo;
-extern SHBProxyInfo const gsProxyTable[];
-extern SHBStubInfo const gsStubTable[];
 Int32 HBMain(SHBProcessConfig const& config, Int32 argc, char* argv[]);
 
 static SHBServiceInfo gsServices[] = {
     SHBServiceInfo("EmergencyOnOffDevCtrl.HBRootService", HBComponentReference(4, 1), 1, 0, 0, 1, 0),
     SHBServiceInfo("EmergencySwdlDevCtrl.SPEmergencySwdlDevCtrl", HBComponentReference(5, 1), 1, 0, 0, 0, 2)};
+
+static SHBStubInfo const* gsStubTable[9] = {0};
+static char const* gsThreadNames[] = {
+    "OnOffIPCThread_EmergencyOnOffDevCtrl",
+    "SwdlDevCtrlFlashWorkerThread_EmergencySwdlDevCtrl",
+    "SwdlDevCtrlFileAccessThread_EmergencySwdlDevCtrl",
+    "SwdlDevCtrlMountWorkerThread_EmergencySwdlDevCtrl",
+    "RootThread",
+    "SWDLThread",
+    "Trace",
+    "MainThread",
+    "Watchdog"};
 
 TRACE_SCOPE_DEF(framework_core_oswrapper_HBSystemConfig_getThreadParam);
 
@@ -101,13 +110,13 @@ Int32 getServiceCount()
     return 2;
 }
 
-SHBProxyInfo const* getProxyTable(Int32& count)
+char const* const* getThreadNames(Int32& count)
 {
     count = 9;
-    return gsProxyTable;
+    return gsThreadNames;
 }
 
-SHBStubInfo const* getStubTable(Int32& count)
+SHBStubInfo const* const* getStubTable(Int32& count)
 {
     count = 9;
     return gsStubTable;

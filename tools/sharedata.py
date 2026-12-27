@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Keep the data that shared sources define: one assembly file (data_xxxxxxxx.s) per object whose name has an address in
 the map of sharesyms.py. References into an object by address (d_xxxxxxxx) become labels of it. Objects with a
-string literal, or with a name the map has no address for, are left out. The literals that litplace.py placed (its .lits
-files) are kept too, labelled s_xxxxxxxx. A data object links after the last function
+name the map has no address for are left out. The literals that litplace.py placed (its .lits files) are kept too, and
+those of a data object with a line in the list of literals, labelled s_xxxxxxxx. A data object links after the last function
 below the pivot address if it lies below the pivot's data, else after the last function. Prints cplace.py lines and
 writes 'name text-address' lines to the order file.
 
-usage: sharedata.py <map> <link> <cplace lines> <pivot object> <outdir> <order file> <source>=<in.s>|<x.lits>..."""
+usage: sharedata.py <map> <literal list> <link> <cplace lines> <pivot object> <outdir> <order file> <source>=<in.s>|<x.lits>..."""
 import os
 import re
 import sys
@@ -15,8 +15,17 @@ sys.path.insert(0, os.path.dirname(__file__))
 from sharesyms import ADDR, load
 
 WORD = r"\t\.(?:long|word|short|byte|string|ascii|zero|space|align|uaword|ualong)\b.*\n"
-DATA = re.compile(r"^([A-Za-z_$][\w$.]*):\n((?:%s|\.LC\d+:\n)+)" % WORD, re.M)
+DATA = re.compile(r"^([A-Za-z_$][\w$.]*):\n((?:%s)+)" % WORD, re.M)
 SIZE = {"long": 4, "word": 2, "short": 2, "byte": 1, "uaword": 2, "ualong": 4}
+
+
+STRING = re.compile(r'^(\.LC\d+):\n\t\.string\t"(.*)"$', re.M)
+ESCAPE = {"n": "\n", "t": "\t", "r": "\r", "b": "\b", "f": "\f"}
+
+
+def string(text):
+    text = re.sub(r"\\([0-7]{3}|.)", lambda m: chr(int(m[1], 8)) if m[1][0].isdigit() else ESCAPE.get(m[1], m[1]), text)
+    return text.encode("latin-1") + b"\0"
 
 
 def size_of(body):
@@ -34,9 +43,9 @@ def size_of(body):
 
 
 def main():
-    if len(sys.argv) < 8:
+    if len(sys.argv) < 9:
         sys.exit(__doc__.strip().splitlines()[-1])
-    path, link, cplace, pivot, outdir, orderfile = sys.argv[1:7]
+    path, litlist, link, cplace, pivot, outdir, orderfile = sys.argv[1:8]
     secs, pivots, named = {}, {}, {}
     for line in open(link):
         p = line.split("#", 1)[0].split()
@@ -52,8 +61,9 @@ def main():
     before = max(a for a in funcs if a < pivots[".text"])
     low = secs[".rodata"][0]
 
+    places = {int(p[0], 16): p[1:] for p in (line.split() for line in open(litlist)) if p}
     found, literals = {}, {}
-    for arg in sys.argv[7:]:
+    for arg in sys.argv[8:]:
         if arg.endswith(".lits"):
             for line in open(arg):
                 a, data = line.split()
@@ -67,11 +77,22 @@ def main():
             m = ADDR.match(name)
             return names.get(name) or (names.get(m.group(1)) if m else None)
 
-        for name, body in DATA.findall(open(src).read()):
+        text = open(src).read()
+        strings = {n: string(s) for n, s in STRING.findall(text)}
+        for name, body in DATA.findall(text):
             a = address(name)
-            if a is None or int(a, 16) < low or ".LC" in body or int(a, 16) in found:
+            if a is None or int(a, 16) < low or int(a, 16) in found:
                 continue
-            refs = {r: address(r) for r in re.findall(r"^\t\.long\t([A-Za-z_$][\w$]*)", body, re.M)}
+            lcs = list(dict.fromkeys(re.findall(r"\.LC\d+\b", body)))
+            at = places.get(int(a, 16), [])
+            if len(lcs) != len(at) or not strings.keys() >= set(lcs):
+                continue
+            for n, s in zip(lcs, at):
+                if literals.setdefault(int(s, 16), strings[n].hex()) != strings[n].hex():
+                    sys.exit("%s: another literal is at %s" % (src, s))
+                body = re.sub(re.escape(n) + r"\b", "s_" + s, body)
+            refs = {r: address(r) for r in re.findall(r"^\t\.long\t([A-Za-z_$][\w$]*)", body, re.M)
+                    if not re.match(r"s_[0-9a-f]{8}$", r)}
             if any(v is None and k not in named.values() for k, v in refs.items()):
                 continue
             body = re.sub(r"(?:\t\.align\b.*\n)+\Z", "", body)
@@ -80,7 +101,7 @@ def main():
                 continue
 
             def target(m):
-                t = refs[m.group(2)]
+                t = refs.get(m.group(2))
                 if t is None:
                     return m.group(0)
                 return m.group(1) + named.get(t, ("FUN_" if int(t, 16) < low else "d_") + t)

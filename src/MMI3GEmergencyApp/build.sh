@@ -158,8 +158,8 @@ for src in "${splits[@]}"; do
     base=$(echo "${src%.*}" | tr / _)
     shared+=("$src=cs/$base.shared.s")
 done
-python3 -I "$root/tools/sharedata.py" "$layout.shared" "$link" cplace.txt zlib cs data_order.txt "${shared[@]}" \
-    cs/*.lits > data.txt
+python3 -I "$root/tools/sharedata.py" "$layout.shared" "$layout.literals" "$link" cplace.txt zlib cs data_order.txt \
+    "${shared[@]}" cs/*.lits > data.txt
 while read -r name o rest; do
     "${as[@]}" --isa=sh4 --no-pad-sections -o "$o" "${o%.o}.s"
 done < data.txt
