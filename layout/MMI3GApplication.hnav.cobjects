@@ -10610,6 +10610,7 @@ split src/MMI3GApplication/tmc/CGTmcTimedBuffer_ctor.cc
 split src/MMI3GApplication/hb/CSGTmcWndCmdProxyMessage.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_select.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_findNext.cc
+split src/MMI3GApplication/mapviewer/CGIZTextBuffer_ctor.cc
 split src/MMI3GApplication/mapviewer/CGIZTextBuffer_read.cc
 split src/MMI3GApplication/mapviewer/CGMapViewImpl_regionAround.cc
 split src/MMI3GApplication/mapviewer/breakLines.cc
