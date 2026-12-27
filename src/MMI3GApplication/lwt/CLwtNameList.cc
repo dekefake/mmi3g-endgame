@@ -5,6 +5,7 @@
 #include "CLwtNameList.h"
 
 extern "C" {
+unsigned strlen(const char *text);
 void *memcpy(void *target, const void *source, unsigned size);
 }
 
@@ -150,3 +151,37 @@ int CLwtNameList::openName(const CISLitColumns *columns)
     return m_total >= 0;
 }
 
+static inline unsigned smaller(unsigned a, unsigned b) { return a < b ? a : b; }
+
+void CLwtNameList::search(CISLitColumns *columns, unsigned amount, int isBackward, void *query, const char *name)
+{
+    reset();
+    m_isBackward = isBackward;
+    m_query = query;
+    if (!name || !*name) {
+        searchAll(columns, amount);
+        return;
+    }
+    m_name = name;
+    if (!amount)
+        return;
+    if (!openName(columns))
+        return;
+    if (amount > PageSize)
+        amount = PageSize;
+    m_length = strlen(name);
+    if (m_isBackward) {
+        unsigned count = m_isExact ? 0 : searchBackward(amount + 1, 1, 1);
+        m_hasPrevious = count == amount + 1;
+        m_amount = smaller(count, amount);
+        if (getLwtLitAccess()->search(columns, 1))
+            m_hasNext = searchForward(1, 0, 0, 0) == 1;
+    } else {
+        int isFinished = 0;
+        unsigned count = searchForward(amount + 1, 1, &isFinished, 1);
+        m_hasNext = count == amount + 1;
+        m_amount = smaller(count, amount);
+        if (!isFinished && !m_isExact)
+            m_hasPrevious = searchBackward(1, 0, 0) == 1;
+    }
+}
