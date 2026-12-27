@@ -14,6 +14,13 @@ CConfigLogger::CConfigLogger(const char *name)
     }
 }
 
+CConfigLogger *CConfigLogger::instance(const char *name)
+{
+    static CConfigLogger logger(name);
+    open(name);
+    return &logger;
+}
+
 CConfigLogger::~CConfigLogger()
 {
 }
@@ -22,6 +29,44 @@ void CConfigLogger::close()
 {
     if (__builtin_expect(logFile != 0, 1))
         fclose(logFile);
+}
+
+int CConfigLogger::open(const char *name)
+{
+    char dir[256];
+    if (logOpened != 0)
+        return 1;
+    if (name != 0 && *name != 0) {
+        char *d = getDir(name, dir, sizeof(dir));
+        if (d != 0 && spawnlp(P_WAIT, "mkdir", "mkdir", "-p", d, (char *)0) == 1)
+            return 0;
+        logFile = fopen(name, "w");
+        if (logFile != 0) {
+            logOpened = 1;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int CConfigLogger::print(const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    return vprint(fmt, ap);
+}
+
+int CConfigLogger::vprint(const char *fmt, va_list ap)
+{
+    char buf[512];
+    unsigned n = vsnprintf(buf, 512, fmt, ap);
+    if (n > 512)
+        n = 512;
+    else if (n == 0)
+        return -1;
+    if (logOpened == 1 || open(logName) == 1)
+        fwrite(buf, 1, n, logFile);
+    return 0;
 }
 
 char *CConfigLogger::getDir(const char *path, char *buf, int size)
@@ -55,51 +100,6 @@ char *CConfigLogger::getDir(const char *path, char *buf, int size)
     strncpy(buf, path, n);
     buf[n] = 0;
     return buf;
-}
-
-int CConfigLogger::open(const char *name)
-{
-    char dir[256];
-    if (logOpened != 0)
-        return 1;
-    if (name != 0 && *name != 0) {
-        char *d = getDir(name, dir, sizeof(dir));
-        if (d != 0 && spawnlp(P_WAIT, "mkdir", "mkdir", "-p", d, (char *)0) == 1)
-            return 0;
-        logFile = fopen(name, "w");
-        if (logFile != 0) {
-            logOpened = 1;
-            return 1;
-        }
-    }
-    return 0;
-}
-
-int CConfigLogger::vprint(const char *fmt, va_list ap)
-{
-    char buf[512];
-    unsigned n = vsnprintf(buf, 512, fmt, ap);
-    if (n > 512)
-        n = 512;
-    else if (n == 0)
-        return -1;
-    if (logOpened == 1 || open(logName) == 1)
-        fwrite(buf, 1, n, logFile);
-    return 0;
-}
-
-int CConfigLogger::print(const char *fmt, ...)
-{
-    va_list ap;
-    va_start(ap, fmt);
-    return vprint(fmt, ap);
-}
-
-CConfigLogger *CConfigLogger::instance(const char *name)
-{
-    static CConfigLogger logger(name);
-    open(name);
-    return &logger;
 }
 
 void CConfigLogger::init(const char *name)

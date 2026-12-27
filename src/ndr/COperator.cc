@@ -1,6 +1,10 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -funswitch-loops */
-/* asmtree-syms: _ZTV9COperator=0x08097af8 _ZN9COperatorC1EiPKcS1_S1_=0x08088c74 _ZN9COperatorD1Ev=0x08088abc _ZN9COperatorD0Ev=0x08088a74 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x0804643c _ZN5TListIP10CIOSObjectED1Ev=0x08046194 _ZN5TListIP10CIOSObjectE3addEiS1_=0x08046334 _ZN10CComponentC2EiPKcS1_S1_=0x080896d4 _ZN10CComponentD2Ev=0x08089700 _ZN5TListIP10CIOSObjectE5countEv=0x08045b0c _ZN5TListIP10CIOSObjectE5objAtEi=0x08045b1c _ZN5TListIP10CIOSObjectE5keyAtEi=0x08046754 _ZN5TListIP10CIOSObjectE5clearEv=0x08046154 */
+/* asmtree-syms: _ZTV9COperator=0x08097af8 _ZN9COperatorC1EiPKcS1_S1_=0x08088c74 _ZN9COperatorD1Ev=0x08088abc _ZN9COperatorD0Ev=0x08088a74 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x0804643c _ZN5TListIP10CIOSObjectED1Ev=0x08046194 _ZN5TListIP10CIOSObjectE3addEiS1_=0x08046334 _ZN10CComponentC2EiPKcS1_S1_=0x080896d4 _ZN10CComponentD2Ev=0x08089700 _ZN5TListIP10CIOSObjectE5countEv=0x08045b0c _ZN5TListIP10CIOSObjectE5objAtEi=0x08045b1c _ZN5TListIP10CIOSObjectE5keyAtEi=0x08046754 _ZN5TListIP10CIOSObjectE5clearEv=0x08046154 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1El=0x080483b4 */
 #include "CDiagState.h"
+
+COperator::~COperator()
+{
+}
 
 const char *CComponent::className()
 {
@@ -76,20 +80,20 @@ CValue &COperator::vSub(CArgList *args)
 {
     CValue &r = value(-1);
     r = args->objAt(0)->value(-1);
-    if (!r.isNumeric()) {
-        r = invalidValue;
-        return r;
-    }
-    for (int i = 1; i < args->count(); i++) {
-        CValue &v = args->objAt(i)->value(-1);
-        if (v.isNumeric()) {
-            if (v.type() == 8 || r.type() == 8)
-                r.assignFloat(r.asFloat() - v.asFloat());
-            else
-                r.assignInt(r.asInt() - v.asInt());
-        } else {
-            r = invalidValue;
+    if (r.isNumeric()) {
+        for (int i = 1; i < args->count(); i++) {
+            CValue &v = args->objAt(i)->value(-1);
+            if (v.isNumeric()) {
+                if (v.type() == 8 || r.type() == 8)
+                    r.assignFloat(r.asFloat() - v.asFloat());
+                else
+                    r.assignInt(r.asInt() - v.asInt());
+            } else {
+                r = invalidValue;
+            }
         }
+    } else {
+        r = invalidValue;
     }
     return r;
 }
@@ -141,15 +145,6 @@ CValue &COperator::vAbs(CArgList *args)
     return r;
 }
 
-COperator::~COperator()
-{
-}
-
-void COperator::addOperator(int op)
-{
-    mArgs.add(op, this);
-}
-
 int COperator::addOperand(CIOSObject *o)
 {
     o->addListener(this, -1);
@@ -159,4 +154,33 @@ int COperator::addOperand(CIOSObject *o)
 COperator::COperator(int id, const char *name, const char *b, const char *c)
     : CComponent(id, name, b, c), mArgs(&errorObject, 5, 5), mStack(&errorObject, 5, 5)
 {
+}
+
+void COperator::addOperator(int op)
+{
+    mArgs.add(op, this);
+}
+
+void COperator::notify(CIOSObject *src, int arg)
+{
+    mStack.clear();
+    update(CValue(1L), -1);
+    for (int i = 0; i < mArgs.count(); i++) {
+        CIOSObject *o = mArgs.objAt(i);
+        if (o == this) {
+            int op = mArgs.keyAt(i);
+            switch (mode()) {
+            case 1:
+                update(evaluate(op, &mStack), -1);
+                break;
+            case 2:
+                update2(evaluate(op, &mStack), -1);
+                break;
+            }
+            mStack.clear();
+        } else {
+            mStack.add(o->id(), o);
+        }
+    }
+    notifyListeners();
 }
