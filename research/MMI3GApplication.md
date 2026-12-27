@@ -3511,10 +3511,6 @@ Parked functions, with the best attempt and what was ruled out:
   parameter; one value local for the flag, `handled` and `found`; `found = handled = 1`; a double assignment;
   `handled`/`found` set before the call and passed to the setter (34 to 35 lines). Open: what gives the constant's
   instruction the priority of the copy in sched2 (a longer chain behind it, or a load instead of a constant).
-- `0807ea8c` (the backtrace writer): the logic is known (lock guard, three strings, block-scoped text buffers, a scan of
-  the stack from the caller's address), the first third matches. After that the firmware keeps the return address and
-  the stack end in stack slots and reloads the callee addresses; ours keeps them in registers. `volatile` on either local
-  and `asm` copies ruled out.
 
 ## HB framework 08080000..080affff
 
@@ -3741,7 +3737,11 @@ Parked functions, each complete in logic; the differences are what is left after
 - `08296fc0` (find junction): frame 4 bytes too large.
 - `082a570c` (announce next): the tail only; the original keeps `add #-4,r15` in the slot, ours `mov #0,r0`. Ternary, `else`, result variable and
   `-fno-if-conversion` do not change it.
-- `082a5db0` (announce next street): the original adds 64 to the position pointer and takes the part address from the frame; 78 lines.
+- `082a5db0` (41 of 267, `announceNextStreet`, twin of the first half of `announceEarly.cc`): complete and typed with `ISpeechOutput`, `SAnnouncement`
+  and `SSegmentPosition`. The addresses of both headings are formed right after their `readPosition` call (named pointers do that), and a
+  `while (0) ;` between the reads and the heading loads puts `maneuver` and `other` into r12/r13 as in the firmware. Left: the firmware keeps the
+  address of `0821e91c` in r8 over the first three calls and forms `&first.m_part` from the frame; ours reloads the one and adds to `&first`.
+  Ruled out: part and heading pointers at every position, references, both positions at function scope, single flags.
 - `082a3464` (`zfsc_look4scout`): `r11`/`r12` swapped around `scoutBreak` and the caller string, 29 lines; the `else` branch loads `&scoutBreak` again. 256 forms of the
   condition helper and the cse flags ruled out.
 - `0829e6d4` (`trystart_newweg`): the detour test is `length > 1999 && !isTurnPossible(...)` (the draft had it without the
