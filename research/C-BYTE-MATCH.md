@@ -15284,3 +15284,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`readDeviceType(data, type)` with `int &type`). The local is memory until `addressof`, so cse does not follow its value
   across the helper, although no stack slot is left. Try it on the one assignment before touching the rest
   (`CBthsHmiCtrl::onReadIMEI`, 7 to 0).
+- A value that is stored to a stack slot right after it is loaded and still used from the register, with the slot read
+  back much later, is a local whose address is taken: bind it to a `const T &` (`const int &valid = status;`) and test the
+  reference. The slot order shows which locals were declared first. (`CAMFMTunerPresCtrl_fieldStrength.cc`)
+- A `static inline bool isValid(int status)` around a compare keeps cse from learning the constant; use it on the one
+  test after which the firmware loads the constant again, and the plain compare where it reuses the register.
+- `int value = byteReference; array[i] = value;` instead of the direct assignment swaps the load and address registers.
