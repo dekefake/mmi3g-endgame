@@ -2449,13 +2449,8 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     pointers and masks the outer id once. Ruled out: `while`/`for`/`do` forms, an inline compare, loop flags.
   - `082c2ca4` (twin of `082c2bd0` in `nav/navVectorLists.cc`, no directions): 14 off; the original keeps the `0` for
     the last stack argument in r8 and compares the count with it. Ruled out: pointer walk, a null local.
-  - `082cc214` (get way info, twin of `082cc2c0` in `nav/navWayInfos.cc`): 6 off, `number` and `info` swap r8 and r9.
-    Ruled out: `const` parameters, struct assignment, an early return, locals.
   - `082d1e20` (fill the maneuver copy, structs in `nav/navManeuverCopy.cc`): 9 off, the data pointer and the kept
     `memcpy` address swap r9 and r10. Ruled out: each store through `self` or through the data reference.
-  - `082d2214` (maneuver distance, twin of the functions in `nav/navTargetDistance.cc`): 1 off, `tst r0,r0` of the
-    zero way test sits in the delay slot of the branch before it in the original. Ruled out: the test orders, `goto`
-    and nested forms, `-fno-gcse`, `-fno-thread-jumps`, `-fno-if-conversion`, `-fno-guess-branch-probability`.
   - `082ea8b4` (junction symbols, `nav/CRGJunctionSymbols.cc`): 8 off, all in the loop that counts the lane nibbles;
     the original counts in `r10` itself and shifts in `r0`. An inline count of a copy is closest. Ruled out: `for`,
     `while` and `do` forms, signed types, reference parameters.
@@ -3124,9 +3119,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     needs the value's note first, as when the address is already `(plus this index)` at the first life pass. Ruled out:
     `-fforce-addr`, `-fforce-mem`, `-fno-gcse`, `-fno-regmove`, `-fno-expensive-optimizations`, cse rerun after loop,
     `-O1`/`-O2`, explicit stores through an `r0` offset (same order, and more differences).
-  - `08749d50` (`CPAudi3GDiagnostics` constructor): the null-checked upcast of `this` is computed in `r0` and moved to `r5`,
-    ours computes it in `r5`. Ruled out: upcast helpers, casts, a listener local. Retry: the implicit conversion and
-    `-fno-cse-follow-jumps`, `-fno-if-conversion(2)`, `-fno-thread-jumps`, `-fno-delete-null-pointer-checks` give the same code.
 - Skipped: `0874b364` and `087680fc` start inside the previous function.
 
 ### Software download, 0x8630000-0x864ffff
@@ -3397,7 +3389,6 @@ calls of any other. Parked:
     `r0`). Also ruled out: all 32 combinations of `m_waveband` vs `waveband()`, `CGExclusiveFSM::waveband()` by value,
     pointer/substruct wrappers, `valid` assign-or / `else if`, `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, `-O2`.
   - `083644c0` (`CTunerProperties::statusLastSituation`, stores the ten last-situation values into the devctrl and reports the profile state to the master FSM): 141 instructions on both sides; only r10 and r11 (`trafficSwitch`, `regionMode`, the parameters from r7 and r5) are swapped. Without `-fno-optimize-sibling-calls`. Ruled out: the three first stores through inline setters by value or by reference, in locals or reference locals, 20 flags.
-  - `08368de4` (`CAudioMngPersistence::storeSoundSettings(int feature, stream &)`, writes the version at 1132 and each value of `m_ampFeatures[feature]` through `0810f3ba`): 88 instructions on both sides, the same difference as `08368ce0` (`08368cbc` is `__attribute__((pure))` when defined earlier in the file): for the second `08368cbc` call of the loop body the firmware loads the feature pointer and has `mov r10,r5` in the delay slot, ours has the load there. Ruled out: `int`, `const` and `unsigned short` element parameters, `const` getters, pointer, value and position in locals, inline wrappers on the value class and on the persistence class, pre-increment.
   - `08352328` (`CGExclusiveFSM::abortSelectStation`, trigger of the `083524a8` kind whose arm calls handler slot 21 with `(const int &0, SStationHD())`): 140 instructions on both sides in the form of the matched triggers; only the frame differs. The firmware does not reuse the 256-byte `CHBFormatString` slot of the illegal-call arm: its `SStationHD` temporary is at 260, the `int` at 272 and `processed` at 276 (frame 280); ours puts the station at 4 (frame 268). Without `-fno-strict-aliasing` the slots are right, but the vptr load moves behind the `SStationHD` constructor call and `mov r13,r4` before the busy store. Ruled out: the format string as a temporary or bound to a reference, station or flag in named locals (11 instructions fewer), station by value, a `char` third field.
   - `083604dc` (`CGInformationActionHandler::updateStationInfoHD`: fills the HD stub station info at 112 through `08f6c7f4` from fblock functions 47/48 and the HD program (dual tuner) or from the active HD station, then notifies `0xc0000001`; needs `-fno-optimize-sibling-calls`): 192 instructions against 206. The firmware keeps `this` and the info reference in stack slots, the address of the second byte temporary in r10 before the first getter call and loads `08c57118` again for each text; ours keeps `this` in r11 and computes the temporaries late. Ruled out: casts on the byte arguments, byte and flag parameters as small classes with inline constructors, 14 flags.
   - `08378630` is the static initialisation of the `CSoundSettingTable` ranges and trace infos (priority 0xffff); `083760c4`
@@ -3504,16 +3495,6 @@ Parked functions, with the best attempt and what was ruled out:
 - `CMediaLauncherWorker` constructor (089c50dc, `/dev/medialauncher`), 4 words: the base register for the two stores after
   the first `FD_ZERO` (`m_running = 1`, the word after it = 0) is r3 where GCC reloads r2. An inline `FD_SET` helper is right.
   Tried: `timeval`-like structs, initialiser lists, store order, inline `FD_ZERO`, the file handle set in the body.
-- `CSGUSBSDC` constructor (089c07f8), 3 words: the first upcast of `self()` (this + 244) is computed in r0 and moved to r4
-  in the delay slot, GCC computes it in r4. Job threads and their `CHBJobId(noJob)` are separate members. Tried: locals of
-  either type, inline wrappers, a member or a free function, an explicit `?:`.
-  Retry 881: the upcast result is a pseudo of its own that global alloc places; its only copy preference is `r4`
-  (the argument), `r0` is a plain preference through the `plus` with the call result. Copy preferences are taken in
-  register number order, so the firmware's pseudo also has `r0` as a copy preference (the result itself copied to
-  it) or `r4` conflicts with it. The second upcast (offset not yet in a register) is the same in both.
-  Retry: also ruled out an inline function or inline member doing the upcast, a listener local (declared with or
-  before the call), a `CSGUSBSDC *` local for one or both calls, a reference wrapper and a `reinterpret_cast` done in
-  place (`r0`, but the null arm goes and `r11`/`r12` swap). Without if-conversion the value is still in `r4`.
 
 ## Browser integration (0x839-0x83c, `browser/CHBEZWorkerThread_*.cc`)
 
@@ -3943,11 +3924,8 @@ Parked functions, each complete in logic; the differences are what is left after
 
 - Trail and terrain (`CGTrailController.cc`, `CGTerrainController.cc`):
   - `08ca1bf8` `pushTrackpointUpdate` (7 lines): `const int isSync` fixes the load-before-store diff, leaving only `r10`/`r11` swapped between `&pushInfo` (4 refs / 130 insns) and `&cgTraceLog` (3 refs / 48 insns). Ruled out: store orders, slot reference, `const CGTraceInfo *info` subsets, `const` on all params, `if`/`else` layouts, `-fno-gcse`.
-  - `08ca17d8` `requestFreeContainer` (2 lines): load order of `base` and `end`. Ruled out: operand order, pointer types, helpers.
   - `08ca16d4` `requestGetSingleContainer` (-16 +15): the firmware keeps `&accessor` in `r9` from the block's start. Ruled out:
     references, pointers, inline setters, destructor forms.
-- Geometry (`coordinateDistance.cc`):
-  - `08ca8144` `distanceBetween` (1 line): load order of the two `m_x`. Ruled out: locals, inline helper, nested ifs.
 - Gdb (`CGdb*.cc`):
   - `08cad594` `CGdbRefTableCache::addReference` (7 lines): `r8`/`r9` of `this` and the count swapped; `-dg` shows an exact `6/36 == 5/30` global priority tie broken by lower regno (`this`). Inline `++m_referenceCount` breaks the tie (`5/27 > 6/33`) and fixes `r8`/`r9` but clobbers `r1` so `add #122, r1` becomes a pool load of `0x80`. Ruled out: count types, decrement, reference, next-index local, inline increment.
   - `08cadbb8` `CGdbRefCache::addItem` (7 lines): `r9`/`r10` of the trace info and the id swapped. Ruled out: index declared
@@ -3959,8 +3937,7 @@ Parked functions, each complete in logic; the differences are what is left after
 
 ## Hydra client and controllers (0x8c8-0x8c9, `hydra/`)
 
-- Parked in the client: `08c84170` (`CGClient::processRequestEvent`: the block for a found request sits behind the trace's null test,
-  ours in front of the event's constructor; loop, local, macro and nested forms ruled out), `08c85944` (`processAttributeEvent`:
+- Parked in the client: `08c85944` (`processAttributeEvent`:
   copy of the frame address and load of the proxy swapped around the inner jump table; proxy locals and the place of the switch ruled
   out).
 - Parked in the messages and proxies: `08c88ea8` (r3 and r7 swapped, client in r10, ours r8).
@@ -4277,7 +4254,6 @@ Parked functions, each complete in logic; the number is the differing lines.
   routes and the trace r10 and r11).
 - 64-bit literals (`08c8fbe0`, `08c8fdfc`) can be bound with a file per function and a layout line
   `<address> <path> .rodata=<literal>`, as `CGAtlasSurfaceContainerId.cc` does; not tried on these two.
-- `08c84170` is worth a retry with the changed `CGnTrace::isTraceEnabled` (early return), which solved `08c84398` and `08c922e8`.
 
 ## Speech grammar and GPS (0x8e6-0x8e7, `fuf/`, `gps/`)
 
@@ -4573,8 +4549,7 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   trace, accessors against direct calls, signed counts, 30 flag sets. `0927ed2c` in `leaf/goto.cc` calls it.
 
 - `08cdcc68` tree match 4: only the spill of the `characters` parameter, which the firmware puts in the first branch's delay slot.
-  Parameter copies, typed copies and the order of the checks were tried. `08cc6af8` directory load 6: loader and its vtable are loaded
-  after `getOffset`. `08cc5c70` main directory load 11: delay slot of the last assert.
+  Parameter copies, typed copies and the order of the checks were tried. `08cc5c70` main directory load 11: delay slot of the last assert.
 - `08cbcd20` route tree way 10, register names only: the address of the bit reader's bit amount is in r7 in the firmware and in r1 in
   ours. Constructor, reset, setter, base class, reference and separate variables were tried.
 - `08cc2aa8` checkRoutePart 40: from the test of the best candidate on, the spilled variables are loaded in other registers. All orders
