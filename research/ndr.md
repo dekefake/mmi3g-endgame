@@ -620,7 +620,9 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   slot. A local `t` for the type removes the copy but merges the duplicated store tail (148 of 216); `switch`,
   `?:`, `else if` chains, nested `if`s, `bool` `expect` and the cse flags tried.
 - `CDrAdapter.cc` (drafts in `src/ndr/park/CDrAdapter_setters.cc`): `CDrLogCodec::Begin`
-  (0x8067250) is drafted there too: it keeps `&mBits` apart for the first call. `CDrLog::Encode` (0x8065180, the
+  (0x8067250) is drafted there too: `-fno-cse-skip-blocks` keeps
+  `&mBits` apart for the first call; left are the shared `bitPut` address (r9 in the original, loaded twice in ours) and the
+  registers after it (inline helpers, a `BitWriter *` local and the forms of the 7/14 choice tried). `CDrLog::Encode` (0x8065180, the
   framed bit-stream record; the CRC-16 is a `CDrLog` member) 126 of 200, `this`/record registers swapped. `Init`
   (0x8066588, draft `src/ndr/park/CDrAdapter_init.cc`): 22 root values (0x205c6-0x205db, type 6 int or 8 float, with
   defaults) handed to `setParamI`/`setParamF` (0x8071c04/0x8071a0c) as parameters 100-404; 1586 of 1642 with inline
