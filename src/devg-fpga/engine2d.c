@@ -173,7 +173,7 @@ void fpga_2dengine_draw_aa_line(fpga_ctx_t *ctx, float x1, float y1, float x2, f
     int dirX, dirY;
     int dx, dy;
     int slope;
-    int start, offset, value;
+    int start, offset, value, half;
     int count, fraction, steep;
 
     fx1 = FIXED(x1);
@@ -206,11 +206,14 @@ void fpga_2dengine_draw_aa_line(fpga_ctx_t *ctx, float x1, float y1, float x2, f
             fy2 -= 0x10000;
         }
         value = fy1 - start;
-        start = value;
-        start += 0x8000;
-        if (dirY == dirX)
-            offset = start;
-        else
+        while (0)
+            ;
+        half = 0x8000;
+        __asm__ ("" : "+r" (half));
+        start = value + half;
+        __asm__ ("" : "+r" (start) : "r" (half));
+        offset = start;
+        if (dirY != dirX)
             offset = -start;
         fx1 += FIXED_MUL(offset, slope);
         slope = (unsigned short)slope;

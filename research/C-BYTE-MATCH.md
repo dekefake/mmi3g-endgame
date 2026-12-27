@@ -14716,3 +14716,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Two loads swapped right behind an empty `asm`**: a volatile `asm` is a barrier, so a load through a register depends on it more strongly than a
   constant load and is issued after it. `while (0) ;` behind the `asm` ends the scheduling region and restores the source order; the `asm` still
   keeps the block's first load out of the branch's delay slot (vdev-logvolmgr `res_comm_check_input`, 2 to 0).
+- **A spilled variable is reloaded into `r1` where the firmware takes `r2`, everything around it equal**: reload rotates through the free registers, so the
+  register shows what was live or reloaded just before. An assignment ahead of the test (`offset = start; if (a != b) offset = -start;`) holds `r1`
+  over the compare; an empty `asm ("" : "+r" (half))` keeps a constant a value of its own and, unlike an `asm` with inputs only, is no scheduling
+  barrier (devg-fpga `fpga_2dengine_draw_aa_line`, 8 to 0).
