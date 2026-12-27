@@ -14266,3 +14266,72 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `mov rA,rB` copies in front of a search loop mean the loop reads the members (`i < d->n`, `d->v[i]`), not cached locals.
 - `x->n = v; x->pad = 0;` always written together, `pad` right after `n`, is one 64-bit member taking a 32-bit value. As two
   members it schedules the same, but lacks the register copy that shifts the regrename picks after it (`nv_dmx_parse_list.cc`).
+- **A preset `ret = 5` hoisted once where the original has one arm fall to 1**: `int ret = 1;` at the declaration and `ret = 5;` in each
+  arm; if-conversion hoists the first one (`DD_GcfMsgMgr_Call_DownloadCB`).
+- **`r == 0 || r == 3` tested by two branches instead of the `negc`/`negc`/`tst` fold**: `switch (call()) { case 0: case 3: break; default:
+  err = 1; }`; the fold is `r = call(); if (r != 0 && r != 3)` (`sPhone_ResponseCallback`).
+- **`cmp/hs` against 0x200 where ours has `cmp/hi` 0x1ff**: the bound is an inline's non-`const` `unsigned int` parameter
+  (`sPhone_ResponseCallback`).
+- **A field loaded again for a test that already has its value minus one**: `unsigned int last = p->length; last -= 1;` before
+  `if (p->pos >= last)`; the decrement overwrites the register (`sPhone_ResponseCallback`).
+- **Reading the inlined helpers' locals off the frame**: spilled scalars get their slots in declaration order, helper by helper, so the slots
+  give each helper's declarations. Arrays of an inlined helper are reused by a later one only when the array types are identical
+  (`char[116]` and `char[115]` are not) and the first call is the initialiser of a local in its own block (`int found = helper(n); switch (found)`);
+  called in a plain `if` or assignment they keep their slots. `switch (helper(n))` also frees them, but moves the helper's loops out of
+  their loop notes ("Loop is phony" in `-dL`), so nothing in them is optimised (`sNetAccess_NADPowerThread`).
+- **Zero initialisers of address-taken locals (`&written`)**: each store takes its zero from the known-zero variable that lives longest, so
+  the register shows which `x = 0` came before it. Sweep the positions of these declarations against the function's entry and first
+  reload registers before trying other shapes. A zero in `r0` that no declaration order gives was a result variable of the caller
+  set to 0 before the inlined call (`r = 0;`) (`sNetAccess_NADPowerThread`).
+- **Stores to address-taken locals scheduled ahead of a field load they do not touch**: the types share an alias set. `long` is not `int` to
+  the alias pass although both are 4 bytes; making the locals `long` removed the dependency (`sNetAccess_NADPowerThread`).
+- **`mov #0,r3` for `buf[end] = 0` and the following `strstr` result in the same register, not the argument's**: `q = 0; p = buf; buf[end] = 0;`
+  before `while (p != 0 && ...) { q = strstr(p, ...);` (`sNetAccess_NADPowerThread`).
+- **The other operand of `@(r0,rN)` in `r0` for an array at the start of the frame**: `*(char *)(i + (unsigned int)buf) = c;` puts the index
+  there; `buf[i]`, `i[buf]` and `*(buf + i)` all put the frame pointer there (`sNetAccess_NADPowerThread`).
+- **Aligned diff 0 but the size or raw bytes differ**: the lister does not follow far `braf` arms. Disassemble both sides linearly over the first
+  raw difference (`sNetAccess_NADPowerThread`: a swapped `if`/`else` and a whole loop were hidden there).
+- **A callee-saved register saved but never set or read**: literal returns, plus an empty `__asm__` clobbering that register in an arm
+  where the other saved variable is live (`bt_lnkReqDrop`).
+- **Fields re-read and callee addresses reloaded in the middle of straight code**: cse forgot everything there. A volatile asm with an operand,
+  `__asm__ ("" : : "X" (0));`, empties its table; without operands it does not, and `"memory"` also costs registers. It is a scheduling
+  barrier too, so place it by which insns cross it in the original: split an address sum (`v = q; asm; v += 6;`) when its copy and its
+  add lie on different sides (`bt_hciEventIn`).
+- **A char store that a later field load should pass**: both must be fields of one struct type, one through a pointer to it, for the alias pass
+  to tell them apart; a cast `unsigned char *` blocks the load (`bt_hciEventIn`).
+- **`mov rA,r1; sub rB,r1; mov r1,r2` where ours subtracts in the destination**: the copy must survive combine and regmove. Bind the temporary and the
+  result (`register int t __asm__ ("r1")`, `register int o __asm__ ("r2")`) and copy with `__asm__ ("" : "=r" (o) : "0" (t));`, which has an output
+  and so is no scheduling barrier (`DialUp_GetGPRSContext`).
+- **Loop registers that all avoid a free scratch register, and a pointer used in the loop that lost its priority order**: the original had insns there that
+  vanished later. Empty `__asm__` statements clobbering that register at the top of the loop body do both; add them one at a time, each also lengthens
+  the lives around it by one insn (`DialUp_GetGPRSContext`, four).
+- **A constant hoisted into a scratch register that ours reloads, while a call address does the opposite**: bind the constant (`register int mask __asm__ ("r3")`)
+  and set it through `__asm__ ("" : "=r" (mask) : "0" (~0x40), "r" (max));` after the first call, then empty cse's table (`"X" (0)`), so that the first
+  call's address dies at that call and the loop's own is reloaded. `__asm__ ("" : "+r" (c)); return c & mask;` keeps `c` as the `and`'s
+  first operand (`AT_strtoul`).
+- **Two or three stores in the wrong sched2 order, everything else right**: dump with `-fsched-verbose=5` and compare priorities and dependents (the last
+  column). Equal priorities go to the insn with more dependents, then to source order, so one alias dependency more or less moves a store.
+  Add one by storing through a cast pointer (`*(unsigned short *)&in.len`; field accesses of one variable never conflict with each other) or by a
+  `typedef ... __attribute__((may_alias))` field; written inline in a cast the attribute is dropped. Remove one with a packed enum that needs
+  two bytes, `enum sml_count { SML_COUNT_MAX = 0x7fff } __attribute__((packed))`: each such enum is an alias set of its own (`sml_SetCredData`).
+- **An insn issued a cycle early behind an empty `__asm__` barrier**: the barrier belongs between an address computation and its store. Bind the pointer
+  (`register sml_u16a *pos __asm__ ("r1") = &out.pos; __asm__ (""); *pos = 0;`) (`sml_SetCredData`).
+- **Some elements of a local array re-read right after they were stored, others used from the register**: read the re-read ones through
+  `*(volatile float *)&d[1]`; cse still shares the address but not the value. Elements that come from a register and are first
+  stored late were locals (`float b = s[3];`) that never went into the array before (`vgDrawPath`).
+- **An integer argument loaded after the float ones**: the registers do not show the parameter order of a mixed prototype. Move the pointer behind the
+  floats in the prototype, and in the callee's definition too (`vgiStateSetPaint` in `vgDrawPath`).
+- **Only the reload registers differ (GCC 3.3)**: a spilled variable or constant that reload loads into another scratch register than the original's
+  is copied into a bound local at that use, `register int t __asm__ ("r0") = top; if (y1 > t)`. A bound constant is propagated back into the insn
+  by cse; `mask4 = 15; __asm__ ("" : "+r" (mask4)); a &= mask4;` keeps it (`vgiRasterCoverage`).
+- **Two loop variables with each other's registers**: bind one only, the one whose register no reload wants. Binding both or the other one moved the
+  reload registers elsewhere in the function (`edges` in `r7`, `vgiRasterCoverage`).
+- **A slot worked on in place (load, add, store per step) where the original computes in a register and stores once (GCC 3.3)**: `x = a * b + c * d;` uses a
+  spilled `x` as the target of the subexpressions. Compute into a block local and assign it: `{ float p = a * b + c * d; x = p; }` (`vgiRadialSpan`).
+- **A float temporary stored to its slot and never read, or held in a general register**: a byte-sized view of the variable bars it from the FP
+  registers (`subregs_of_mode`): `unsigned z = vgiBits(x0); z &= 0xff; z >>= 8; w += z;` in the same block, which combine folds to nothing. It then sits in a
+  general register and its dead copies go, or in its slot when no general register is free (`vgiRadialSpan`).
+- **Empty asm statements have length 2 for the constant pool placement (GCC 3.3 `asm_insn_count`)**: each one between the first `mov.w` of a pool and its jump
+  moves the jump one instruction up. Put them before that `mov.w`.
+- **The right variables spilled but in other slots**: list every slot with its accesses for both sides. Slots follow the pseudo numbers, so the first slot that is
+  off names the variable whose declaration or extra copy is misplaced (`vgiRadialSpan`).

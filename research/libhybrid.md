@@ -2,8 +2,8 @@
 
 Hybrid Graphics' Java binding library (`lsd/libhybrid.so`): the `fi.hybrid.a2dg` and `fi.hybrid.hwg` natives and
 the 2D/OpenGL ES engine behind them. `make libhybrid hnav` and `make libhybrid bnav` are byte
-identical. Everything is C except `vgDrawPath`, `vgiRadialSpan` and `vgiRasterCoverage` on both, `hgBitmapScan` on the
-Basic, and the engine's constant tables, which come as asm from the firmware file.
+identical. Everything is C except `vgiRadialSpan` on both, and the engine's
+constant tables, which come as asm from the firmware file.
 
 ## The Basic's build
 
@@ -17,7 +17,7 @@ same sources with another graphics backend. Files both compile are in `src/libhy
 | only on the Basic | 175 | 34344 |
 | only on the High | 20 | 0 (6112 on the High) |
 
-- The Basic has 1369 functions (1365 in C), the High 1214 (1211). 7 of the 51 changed functions differ only in `.bss`
+- The Basic has 1369 functions (1368 in C), the High 1214 (1213). 7 of the 51 changed functions differ only in `.bss`
   offsets and share their source.
 - `name <symbol> <address>` lines in a link description give the addresses of symbols still in asm, so a shared source
   needs no `__asm__("FUN_...")` label with one firmware's address. A name also exported by a linked library must not be
@@ -36,12 +36,6 @@ same sources with another graphics backend. Files both compile are in `src/libhy
   `compress`, `adler32` at `0x4a2d8`-`0x4dcc8`) is the unchanged upstream source, `$GCC_3_3_QNX` `-Os
   -fno-delayed-branch` without `-fPIC` and `-ffunction-sections`, fetched into `.cache` by the build.
 - `.comment` opens with a `GCC: (GNU) 3.3.5 (qnx-nto)` entry ahead of the three 3.4.4 ones.
-
-Parked: `hgBitmapScan` (`0x819c`, 616 bytes) is spliced into `bitmapfont.c`'s object from the firmware file (the `park`
-line of the link description); its C is there and has the right length. Only `tag[4] = 0;` differs: the original has the
-zero in `r2` and the address in `r1`, ours the other way round. Ruled out: declaration order, a struct or a longer buffer
-for the tag, other `char` types, a zero from a variable, a pointer to the tag, inline read helpers, `while`, `goto` and
-`else` loop shapes, `return` for `break`, and the functions compiled before it.
 
 ## The High's build
 
@@ -375,23 +369,21 @@ Eleventh pass (sweep; each entry one draft plus at most two shape changes, no ma
 Twelfth pass: matched vguAppend (`0x3df40`). Retried and parked (draft compiled; the original keeps pair locals and out structs in the frame, ours promotes them) or untried before, now drafted (compiled, not matching):
 
 - Lessons: a `switch` on an `unsigned` index with cases 0, 1, 2 gives `cmp/eq #1; bt; cmp/hs #1; bf; cmp/eq #2` (a signed index gives `cmp/gt #1; tst`), with the case-0 body first when it is written first; one `int i` per case block gives the per-case loop registers. Variable shifts in soft-float code are plain `x >> n` and `x << n` (`neg; shld` / `shld`), not a signed-count helper (that gives a compare ladder). A pointer used by a loop only through a copy (`const float *c = coords;`) keeps the parameter itself in `fr12`. Struct results (`V3 f(x, y)`) arrive through `r2`. Ghidra addresses are file address plus `0x10000`, also in its callee names; its output for float code is unreadable (read the asm), integer code translates one to one.
-- 0x3eb24 (coverage of one raster row: collect the pending edges into the list, per edge the span in 1/16 units with the 0x49b40 byte-wise adds or the winding sum, shrink the active x range, store minx/maxx): `out/drafts/vgrastercoverage-best.c`, 200 of 426 halfwords, registers only (`-alt.c`: 28, with the other bottom helper). What gave the original's shapes: the block start right after the parameter moves is a constant set under a test (`unsigned m; if (count != 0) m = 0x7f7f7f7f;` before the locals are loaded; the pseudo gets no register, reload deletes its set and the branch goes in flow2, but the label was there for reload inheritance); the edge sign is an inline helper with two returns (`if ((int)e->span < 0) return -1; return 1;`), which gives the store flag in `r0` and `mov #1; or`; the bottom sub-row is a two-return helper too, and which return stands first picks the arm ce2 hoists (`if (y <= top + 15) return y & 15; return 16;` gives the original's reload registers for `top`); the top sub-row is computed in place (`a = y0; a &= -(y0 >= top); a &= 15;`). Left: in the collect loop `edges` and the row index have r4 and r7 swapped (`edges` is tied to `r` and allocated after the index; the original has it ahead and untied), and in the span part the direction flag takes r7 and the bottom sub-row goes to the frame where the original has them the other way round: their priorities are 82.5 and 79.8, so the flag needs a live length of 44 insns for 42 or the sub-row less than 26. Ruled out: the test on `r`, `cover`, `r->edges` (same code), on `j` or `y` (worse), declaration orders, while/for/index forms of the collect loop, six forms of the top sub-row. The flag's priority is 2 x 1732 / 42 (set 968, `^=` 2 x 140, table index 484), the sub-row's 1 x 2076 / 26: one insn less in the sub-row's life or a table block below 50% turns it. Ruled out since: `dir = e->span; dir >>= 31;` (a fifth reference at full frequency), the bottom helper as a variable with one `if` or as a `?:` (37 to 41 lines against 34). The top sub-row can be `a = y0; if (y0 < top) a = 0; a &= 15;` (if-converted to the same insns and the same lengths). Drafts also in `out/drafts/libhybrid/` of worktree t3-81d3d066.
 
 Thirteenth pass (last sweep; each entry one compiled draft plus at most two shape changes, no match):
 
 
 Fourteenth pass (the twelve entries without a draft; drafts in out/wip/hyb14/d):
 
-- 0x34f14 (radial gradient span, `vgiRadialSpan`): the first half (centre == focus) is nearly exact, the second has every code shape but 443 of 1388 insns off (registers and spills; 32 bytes longer). The original keeps `fx`, `ff` (then `g0`), `radius` (then `v0`) and `sx` in fr15, fr13, fr12, fr14 and spills `x1`, `y1` and both temporaries of `x1`; ours gives fr12-fr14 to `x1`/`y1`. Ruled out: ten forms of `-(2 * (radius * fx))`, new or shared variables for the scaled `fx`/`fy`/`ff`/`radius` (288 combinations), `g0` shared with `ff`, `v` with `v0`, `const` on the conversion helpers. Draft `out/drafts/vgradialspan-best.c` (worktree t3-28ac45fd)
-- 0x28cbc (`vgDrawPath`): `out/drafts/vgdrawpath-best.c` has the whole function, 947 vs 918 insns; the diff is the
-  first matrix. The original copies `matrices[0]` elements 0 to 5, sets 0, 0, 1 and cleans 0 to 8 in order, and there it
-  rereads 1, 2, 4, 5, 7, 8 from the stack while 0, 3 and 6 come from registers (3 and 6 are never stored first); in the
-  fill matrix 6 comes from the register too, in the stroke matrix 6, 7 and 8 are all reread. Copying six elements gives
-  a reread of all nine, copying all nine a reread of none. Ruled out: row, struct and pointer helpers, column order.
-  Seen since: elements 3 and 6 have no store before the clean at all and the address of their one store is computed at
-  that store, the six reread elements keep their address in a register or a slot from the copy on; whether the cleaned
-  value is stored as a float or as the integer follows from where that address ended up, not from the source. The
-  alias rules that gave the same split in `vgmatrixinvert.c` (pointer set twice, named members) are untried here.
+- 0x34f14 (`vgiRadialSpan`): 8 of 1378 instructions, same length and same stack slots; draft `out/drafts/vgradialspan-best.c` (worktree t3-9ab1453c). Left:
+  - `s = 188 - (bits >> 23)` in both halves: the original loads the slot address into r0 before the constant, ours after the `sub`. The output address is
+    a RELOAD_FOR_OUTPUT_ADDRESS here and must be a RELOAD_FOR_OTHER_ADDRESS. Ruled out: the constant as a literal, as one variable for both halves,
+    `s = 188; s -= p;`, `s = -p; s += 188;`, `p` unbound.
+  - the constant pool jump at 0x7c4 of the function comes two instructions early: the two empty asm statements between 0x5c6 and there count two bytes each.
+    They keep `x0 = radius * nx` and `x2 = x0 + x0` out of the general registers, so that both are stored to slots 144 and 148 and never read. Ruled out: one
+    asm for both (loses one store), `& 15` for `& 0xff` (back in fr1), an `"X"` operand after the calls (loads the slot address), a `long long` union
+    (zeroed at entry), a struct initializer (goes through a temporary).
+  - The parameter order is `ramp, radius, m`; `src/libhybrid/vgfillspans.c` declares `ramp, m, radius` (same registers, same code).
 
 Fifteenth pass (stroker, soft-float, VGU, keyed cache; drafts in out/drafts):
 - Stroker (`VGIStroker`, context block at `0xfc`..`0x224`), one file per function: `vgstrokestart.c` (`0x3a2a8`), `vgstrokeend.c`,
