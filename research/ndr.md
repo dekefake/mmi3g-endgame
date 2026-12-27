@@ -522,9 +522,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   file matches with and without it) every instruction is there, 102 halfwords differ by the choice between r12, r13
   and r2 from the loop test on: the DImode product of the `/ 10` counts as live from the entry in ours and holds
   r12/r13, as in `CDrLogCodec::Begin`. Division forms, loop forms and all flag pairs tried.
-- `GyroKalman::GpsPosition` (0x8076144, the GPS
-  distance and trust check before each GPS update): 174 of 884, register allocation only (`t`, the `lim` constant
-  pairs, the `dmuls` spills). `GyroKalman::GpsUpdate` (0x80787e8): 1232 of 1268 on a first draft with all paths
+- `GyroKalman::GpsUpdate` (0x80787e8): 1232 of 1268 on a first draft with all paths
   written out; the blocks are laid out differently from the `Has2D()` test on (the original returns through
   `bt`, ours falls through to a shared exit) and the frame is 72 bytes to the original's 60.
 - `CGpsCheck::Set2` (0x8079a30, draft `src/ndr/park/GpsCheck.cc`, the GPS record with the same-time watchdog and
@@ -616,11 +614,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   and single `mCur = e;` after `if (a != 0)`). Ruled out: inline `isValid`/`hasNext`, `bool ok`, `-fno-web`,
   `-fno-cse-skip-blocks`, `-fno-cse-follow-jumps`; remaining gap is why the original does not keep a callee-saved
   zero (`r11`) and reloads `mDecBuf` after `mIndex >= mDecHdr->count`.
-- `GyroKalman::GpsPosition` (0x8076144): down from 174 to 133 of 884 (exact size 884, `out/GyroKalman_GpsPosition.cc`)
-  by replacing `goto second/check` with `if (m298 != 0 || m44c != 0) { if (m44c != 0) ... else ... }`; first 247
-  insns match byte-for-byte. Left: `regrename` shift starting at +248 (`r5` vs `r1` for `m298`) and `mov.w #0x444,r9`
-  before `sqrtf` at +828. Ruled out: flipping `m480`, `mScaleSum2`, `d2 > lim0`, `mPolarityOk`, `lim2`, `mGain`
-  direct/ternary/if-else, `int`/`short lim`, else-branch locals and store orders.
 - `CInLVM::initializeLVM` (0x8055ac8, draft `CInLVM_initializeLVM.cc`): exact size with `do`/`while` under an `if` for the
   wait. 41 of 304 with `-fno-if-conversion -fno-cse-skip-blocks`, registers only; without those flags GCC turns
   `if (sendCommand(mdc) == 0) ret = 0;` into `subc`/`and` unless it is a `while` with a `break` (60 of 304). Ruled out:

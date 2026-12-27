@@ -1235,3 +1235,121 @@ void GyroKalman::Step()
     if (mWheelMoves > -3)
         mWheelMoves--;
 }
+
+static inline int GpsHeld(CGpsCheck *g)
+{
+    return g->m23c != 0;
+}
+
+static inline short HeadDiff(short a, short b)
+{
+    short d = abs(a - b);
+    if (d > 180)
+        d = 360 - d;
+    return d;
+}
+
+void GyroKalman::GpsPosition(CGpsCheck *g, float *x, float *y)
+{
+    if (mGpsMode != 2)
+        return;
+    int pv = PosVariance();
+    int a = (short)g->Accuracy() * 35 / 10;
+    int t = a * a;
+    if (m298 == 0) {
+        if (!(m29c < 2500.0f)) {
+            m298 = 1;
+            m29c = 0.0f;
+        }
+    }
+    if (m480 != 0.0f)
+        Project((float)(g->mGps.m_x34 / 10) * 0.0174532924f * 9.99999975e-06f + m480 * m3c8 * 7.85244438e-08f,
+                (float)(g->mGps.m_x30 / 10) * 0.0174532924f * 9.99999975e-06f +
+                    m480 * m3c4 * 7.85244438e-08f * mLonScaleInv,
+                x, y);
+    else
+        ToLocal(g->mGps.m_x34 / 10, g->mGps.m_x30 / 10, x, y);
+    float d2 = (*x * *x + *y * *y) * 0.25f;
+    m48c = d2;
+    short h = (short)(int)(mHeading * 57.2957764f);
+    short c = (short)(int)(g->mGps.m_x48 * 0.100000001f + 0.5f);
+    short dh = HeadDiff(c, h);
+    int extra = 0;
+    mStanding = 0;
+    float lim0 = pv + t;
+    if (d2 > lim0) {
+        if (mScaleCount != 0 && mScaleSum2 == 0.0f && m2c0 > 1000.0f)
+            senTrace(senTracer(), 3, "GPS-Deviation too big: %.1f > %d", sqrtf(d2), (int)sqrtf(lim0));
+        if (mScaleSum2 > 0.0f) {
+            m298 = 1;
+            extra = 0;
+            mGain = 0.00999999978f;
+        } else {
+            mStanding = 1;
+            m298 = 0;
+            extra = 500;
+            if (d2 > 5625.0f) {
+                if (mPolarityOk <= 59 && 350.0f > m2c0) {
+                    m298 = 1;
+                    extra = 0;
+                    mGain = 0.00999999978f;
+                    if (senPhalanx->mPolarityChanges <= 9)
+                        mGain = 0.00499999989f;
+                } else if (!GpsHeld(g)) {
+                    float v = sqrtf(d2 - 5625.0f);
+                    mGain = v * 0.0461538807f + 10.0f;
+                    if (mGain > 25.0f)
+                        mGain = 25.0f;
+                }
+            }
+        }
+    } else {
+        if (dh > 169 && (short)(g->FixTime() / 100) > 2 && senPhalanx->GetSpeed() > 2.0f &&
+            (short)(g->FixTime() / 100) <= 29) {
+            float r = senPhalanx->GetSpeed() / (short)(g->FixTime() / 100);
+            if (!(r < 0.699999988f) && r < 1.39999998f && m394 <= 2)
+                m394++;
+        } else if (m394 > 0) {
+            m394--;
+        }
+    }
+    if (m298 != 0 || m44c != 0) {
+        unsigned int lim;
+        if (m44c != 0) {
+            lim = (short)(g->Accuracy() / 10);
+            if (lim < 50)
+                lim = 50;
+        } else {
+            lim = (short)g->Accuracy() * 5 + 100;
+            if (m2c0 > 1000.0f)
+                lim += 200;
+            if (g->mGps.m_x8 == 2 && g->HeightOk() == 0)
+                lim += 500;
+        }
+        if (lim < 46340 && d2 > lim * lim && mReset == 0) {
+            senTrace(senTracer(), 3, "GyroKalman: Reset wegen illegaler Entfernung zu GPS-Position:%dm", (int)sqrtf(d2));
+            mReset |= 16;
+            return;
+        }
+    }
+    unsigned int lim2 = (short)g->Accuracy() * 5 + extra + 350;
+    if (lim2 < 46340 && d2 > lim2 * lim2) {
+        if (++m2a0 > 9 && mReset == 0) {
+            m2a0 = 0;
+            senTrace(senTracer(), 3, "GyroKalman: Reset wegen illegaler Entfernung zu GPS-Position:%dm", (int)sqrtf(d2));
+            mReset |= 16;
+            return;
+        }
+    } else {
+        m2a0 = 0;
+    }
+    if (!(mWScale > 0.0f)) {
+        senTrace(senTracer(), 3, "GyroKalman: Reset wegen negativem WheelScaleFactor: %f", mWScale);
+        Reinit(0);
+        return;
+    }
+    if (mScaleSum2 != 0.0f)
+        mScaleSum2 = 0.0f;
+    if (mScaleCount != 0)
+        mScaleCount = 0;
+}
