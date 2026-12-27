@@ -152,7 +152,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   singleton; `main` calls its `instance` and `stop`), the command-line parser singleton `CCmdLine` (`parse`
   0x804b078 is parked) and `CStartup`, a `CIOSObject` with a member list (+108),
   a timer handle (+0x88) and period (+0x8c), whose `run` steps its value through stage 1 to 3 and returns 1
-  when a stage fails. `iosWrite` (0x8049f3c) is parked.
+  when a stage fails.
 - `CStorageQueue` (`CStorage.cc`, `CContainer` plus `CThreadOwner` at +140): the `CThread`, a queue
   `TList<CIOSObject *>` (+212), a `CSemaphore` (+240), a stop flag and a `CMutex` (+256); its thread hands each
   queued object to the listeners. `CStorage` (same unit, a `CContainer`) keeps values in files: ten path parts
@@ -408,21 +408,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   more copies of the argument pointer (0x88 in the `-e=` chain, 0x8c in the chain from `-SensorReplay` on),
   frame 144 where ours is 136, and the string copies schedule differently. `argv++`, `argv[i]` and the two
   chains as inline helpers (frame 144, but `this` spilled instead) tried.
-- `CNdrSystem::iosWrite` (0x8049f3c, draft `src/ndr/park/CStartup_iosWrite.cc`; needs `#define CVALUE_IMPL`, the
-  `iosWrite` declaration, `CValueIter`, the scalar `CValue` constructors and `CValue(int, const void *, int)` in
-  the asmtree-syms, `errorObjectClass`, `startupReady` (0x808cd74) and `checkTimeDbg`, and goes after `CStartup`'s
-  class): `debugErr` of id, type, len and data, `getTimeMs`, `return 0` on null `data`, the input hex dump,
-  `lock(id())`, `obj = rootObject()->member(id)`. An error object prints the warning, hands 0x2000/0x2001 to the
-  `CStartup` object 0x201ed (slots 31/32 with `member(0x7c000005)`, while its value is below `startupReady`) and
-  sets `type = -1`; then `ret = len` and a `switch`: 0 `setRaw` on `value(-1)`, 1-8 `memcpy` into
-  function-scope `bool`, `unsigned char`, `short`, `unsigned short`, `long`, `int`, `unsigned`, `float` (frame
-  0x104-0x118 in that order, declared after the dump block) and `setValue(obj, id, CValue(x))`, 0xb the raw
-  value, 0x30 clearValue, 0x40 setMode, 0x70 `CStartup::run`, 0x2000/0x2001 notifications, 0x4000 `add(1, idx)`
-  and 0x4001 `setElement(&val, idx)` with the index from a `CValueIter`. The original's decision tree (pivot 0xb)
-  needs `case 0x71: case 0x72: break;` plus a `default` with its own statement (`ret = len`): GCC drops cases
-  that share the default label. 1086 of 1128: the original copies the `rootObject()` result through r5 before
-  `member(id)` (two halfwords) and keeps the 0x4001 index in r12; ours keeps `this + 0x120` (`&key`) from the
-  `key = -1` store in a register and spills the index. Block-scope keys and store orders tried.
 - `CSensorReplay` kind 28 decoder (0x8052e1c, draft `src/ndr/park/CSensorReplay_replayNmea.cc`: the
   `CReplayNmea` record goes into the unit's union, the function needs a `CValue(signed char v)
   __asm__("FUN_080486b4");` under `CVALUE_IMPL` (the `CValue(bool)` constructor called with an `exts.b` byte) and
