@@ -14425,3 +14425,14 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `add #8,r14` in the slot of the branch to the epilogue, with no `add #4,r15`, asks for `return a < b ? call(...) : 0;`.
 - xaclib files with that code match with `-fno-rerun-cse-after-loop -fno-cse-follow-jumps -fno-cse-skip-blocks` and strict aliasing left on.
   Try that set first there (`xacFirstText`, `xacNextOffset`).
+- **A regrename pick that only fits if the SjLj landing pads come before a later block** (the landing pad's `-1` takes the older register):
+  the pads are emitted where their region ends, so the `throw()` specification or `try` sits on an inlined callee, not on the function.
+  `for (...) cmd[i].load(s);` with `void load(T *s) throw(int) { s->read(b, sizeof(b)); }` also kept `i * 8` from being strength-reduced
+  (`nv_pgc_cmds_load.cc`, parked for eight rounds with a hand-made `goto` loop).
+- **A chain regrename leaves alone in the original but renames in ours** is live out of its block there. If it sits in an argument
+  register (r5-r7) of the next call, that call takes it: `SetStride(d->stride, d->cstride)`, not `Reset()` (`nv_h264_decode_c_alloc.cc`).
+  Registers the later picks avoid, although free in ours, are the hint. Check virtual calls first, their arguments are guesses.
+- **A 64-bit copy whose schedule and later picks fit no statement order may be two word members**, `cur.lo = start.lo; cur.hi = start.hi;`.
+  A DImode reload needs a register pair, which changes the spill register rotation for the whole function, so even earlier insns
+  move. The word types then steer the schedule: the word stored late must not share an alias set with the loads after it
+  (`unsigned long lo; int hi;`, `nv_dev_fwd28.cc`; 95 to 0, and its twins with it).
