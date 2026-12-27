@@ -4306,9 +4306,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   pointer (7 references, 7 insns) and the loaded `m_x` and takes the pointer first; a life one insn longer would turn it. The pointer
   formed ahead of the label gives the right registers there but swaps the loop's constants 136 and 192. Ruled out: all orders
   of the four loads and two sums with the label formed first, pointer and reference locals, `operator+`, member stores.
-- `0929aedc` (`CGMapNameIconWithText::textRect`): the loop index is set up before the prologue ends and lives in `r6`,
-  the union rectangle's origin is built below its size on the stack. Ruled out: `left`/`top`/`width`/`height` locals
-  with named or temporary rectangles in both arms, a `while` loop.
 - `0929496c` (`CGMapNameLine::releaseImages`): one instruction. With `element->m_letters[i].m_…` written out at each use (no `letter`
   reference) every register is right; the original fills the delay slot of the `m_target.image()` test (`mov r9,r1`) and ours does not.
   Ruled out: nested or swapped tests, loop forms, a named target, helpers for the length test, index types.

@@ -15245,3 +15245,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - `table[i]` on a global pointer: with the table in a local inside the loop (`const T *table = records; ... table[i].m_x`) the
   index is loaded first and the product is added to it. `T *record = &records[i]` or `table + i` adds the other way round and
   needs one scratch register less, which shifts all the others.
+- Both arms of an `if` build the same rectangle, and the firmware has its terms ahead of the branch but the `+ 1` of width and
+  height in each arm: the source takes the size from corners, `right - left + 1`. Code hoisting moves one level at a time, so
+  the difference goes ahead of the branch and combine turns it back into the width. With `width + 1` the sum is hoisted.
