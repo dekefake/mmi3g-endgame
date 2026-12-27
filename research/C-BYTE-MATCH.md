@@ -14030,3 +14030,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A call's arguments load in the other order (`mov.l @r11,r5` ahead of `mov r8,r4`) although everything else matches**: the callee is
   `const`. GCC finds that by itself for a helper (code to name, state to string) that the original file defined further up; from another
   source declare it `__attribute__((const))` (`pure` if it reads memory). MMI3GApplication `CSGExternalMediaPlayerDevCtrl::devctl`.
+- **A loop's entry test loads its limit early (ahead of the first condition, into the next register, often in the delay slot), but not in the
+  first of several like loops**: something behind the previous loop read the same variable and was then dropped as dead, and cse kept the
+  load. A comparison with an unused result (`complete = i == count;`, or an empty `if (i != count)`) gives it; a plain copy does not.
+  MMI3GApplication `Ctemicphoneapi::getCallList`.
