@@ -505,9 +505,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (0x8067250) is drafted there too: `id > 127 ? 14 : 7` gives the hoisted 14 and the second `&mBits`. Left is the shared
   `bitPut` address: the DImode product of the `/ 7` counts as live from the entry and takes r11/r12, so ours evicts the
   address and loads it twice (inline helpers, forms of the division and the choice, single flags tried).
-- `CConfig::processConfig` (0x8069730, draft `src/ndr/park/CConfig.cc`): with `-fno-rerun-cse-after-loop` and `return r`
-  in the early exit 4 lines left: the original loads the `process` address before the `mCmd` offset, and the parser
-  after storing `m46c`.
 - Multicore client (draft `src/ndr/park/mcdebug.c`): `mcOpenChannel` (0x806d970) 134 of 320: needs `memcpy(buf, root, len)` with
   `len` a variable (a constant 19 is inlined) and an `int c = ch` copy for the names path; left is register
   allocation around `len + strlen(n) + 1`. `mcAddWriteVector` (0x806e05c, needs `<sys/uio.h>`, `<sys/neutrino.h>`,
@@ -518,7 +515,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
   orders, `default`, returns, gotos and loops around the switch tried).
 - `CSensorPhalanx::SetGpsMsg3` (0x806fe28, draft `src/ndr/park/SensorPhalanx_SetGpsMsg3.cc`): 308 of 667, a first structure only.
-- Tried again without a gain: `processConfig` 12 (loop forms, accessors), `navTimeutc` 9, `CIDNode::read`, `release` and the six
+- Tried again without a gain: `navTimeutc` 9, `CIDNode::read`, `release` and the six
   `TList::removeObj` copies, `setdbglvl` (all with `-funswitch-loops` and callee types toggled as well).
 - `CTextParser` (draft `src/ndr/park/CTextParser.cc`): The binary writer 0x806c81c: 644 of 683.
   The original places the 0x34 case before the shared `return 1` block, which pushes the size-error and range-check
