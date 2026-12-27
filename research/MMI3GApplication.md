@@ -4284,8 +4284,7 @@ Differences are the number of instructions of the best draft that differ.
   read again after `strlen`.
 - `08cd1d74` loadTree 51 and `08cd3750` collectTexts 11: the flags word is loaded again for each bit. `08cd2ce8` findCrossing 14:
   result variable folded in ours. `08cd2e80` readNames 94: `last` kept in r14.
-- Further away, structure right: `08ccc38c` 21,
-  `08cc7440` 26, `08cb27dc` 8, `08cb16a8` read_prelude 20, `08cb56dc` 41,
+- Further away, structure right: `08cc7440` 26, `08cb27dc` 8, `08cb16a8` read_prelude 20, `08cb56dc` 41,
   `08cb4fd4` 102, `08cbc0a0` copyFrom 39, `08cbb404` addCallback 56,
   `08cbc5c8` 110.
 - `08cdc57c` addCode 22: the first four value bytes stay in r8 next to the 64-bit code in r9/r10; ours reuses r8. `08cdc840` findJoined

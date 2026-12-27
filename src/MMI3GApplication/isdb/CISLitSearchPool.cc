@@ -695,3 +695,25 @@ int CISLitSearchPool::countTexts(int total, int amount, int &position, int &matc
     }
     return result;
 }
+
+int CISLitSearchPool::getResults(int first, int last, CISLitSearchResult *results, int *isMore)
+{
+    if (!results || !m_database)
+        return 0;
+    if (isMore)
+        *isMore = first == 0;
+    CISLitSearchSlot *active = getActive();
+    if (!active)
+        return 0;
+    for (int index = first; index <= last; index++) {
+        CISLitSearchResult *result = &results[index - first];
+        CISLitSearch *search = &active->m_search;
+        CISLitLocation *location = (CISLitLocation *)result->m_text;
+        if (!search->readNumber(index, &result->m_number, location) || m_database->isCancelled())
+            return index - first;
+        result->m_state = search->getState(location);
+        result->m_index = index;
+        result->m_slot = active;
+    }
+    return last - first + 1;
+}
