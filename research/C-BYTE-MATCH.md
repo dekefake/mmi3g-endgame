@@ -14306,3 +14306,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   -fno-cse-follow-jumps -fno-cse-skip-blocks`, `xacGetTextById`).
 - **Two neighbours scheduled the other way round at the start of a block, with an `add #N` in the delay slot in front**: the slot instruction may come from
   before the branch, not from the block. Move the statement up (`position += 2` in front of the error test, `xacOppositeNode`); one instruction more in the block shifts all pairs.
+- **`bf.s L; ...; bra epilogue; L:` in a row of early returns that otherwise share one label**: the test is the second half of an `||` whose first half is an
+  inline helper (`if (isEither(!list, !position) || !news) return 0;`). As a statement of its own it is merged with the others (`findNews`).
