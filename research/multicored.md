@@ -42,3 +42,8 @@ Halfwords that differ in brackets.
   and `buf->used = ret`. The registers say that the success path went back to the loop test until after the allocation: with an opaque `if (x) goto
   again;` behind the last print the unlock address loses its register as in the firmware. `n` also needs one use more (it ranks ahead of `ret`),
   so that test is probably on `n`. No test that folds that late was found (`n >= 0`, `n > 0`, `!ret`, `tries = 0`, a flag).
+  Per aligned line the written-out form with `for (; tries > 0; tries--)` is still the closest (71 of 354). Also ruled out (6600 forms, none better): the
+  retry as a label with `goto`, `do`/`while`, `for (;;)` and `while (tries > 0)` with `continue` (the forms that settled `send_loop`), an explicit
+  `sync` pointer, the buffer and `used` tests inverted or nested, `tries = 0; continue;` as the success or error exit. `i` reaches `r14` only
+  with the `!active[i]` test ahead of the retry loop, but the firmware repeats that test on every try.
+  Inline helpers that return a status for the locked part or the whole retry (960 forms) are much further off.
