@@ -13815,3 +13815,14 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - An operand read through an inline accessor is loaded before one read as a member: `a.m_x - b.x()` loads `b` first, `a.m_x - b.m_x` and `a.x() - b.x()` load `a` first.
 - Two tests that GCC folds into one `or` (`c && !d`) stay separate branches when each goes through an inline that branches and returns `char`
   (`static inline char isUnset(int v) { if (v) return 0; return 1; }`).
+- A separate `mov #0` stored next to a pointer, with an unwritten word before the pair, is a 64-bit pointer field aligned to 8
+  (`unsigned long long name __attribute__((aligned(8)))`).
+- In a long run of calls each block between two calls can be scored on its own: permute the statements of all blocks in one
+  compile and keep the best order per block, front to back (register renaming carries state forward, so an early block comes first).
+- `mov rA,rB` after a lookup's null test, with `rB` used across the next call, is a variable shared with a later loop or block;
+  with its own variable per block the copy is propagated away.
+- Registers off by a few picks in every block of a `switch`, code otherwise equal: the cases are in another order in the source. Renaming runs
+  in source order, so permute the cases (and split `case a: case b:` when the original repeats the body) before trying anything else.
+- `mov #16,rX; add r15,rX` and an unfolded `(r15+16) - r15` in a length: the buffer address is a variable (`char *d = q.data`) set after the `switch`,
+  and the length is summed as `extra + size + (d - (char *)&q)`; folded or reordered sums give other registers.
+- Two compares of `errno` after one `__get_errno_ptr` call: declare it `__attribute__((const))`.
