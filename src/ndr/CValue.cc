@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
-/* asmtree-syms: _ZTV6CValue=0x0808b550 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueD0Ev=0x08046a68 _ZN6CValueC1EijjPKv=0x08047728 _ZN6CValueC1ERKS_=0x08047778 _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1Ef=0x08048334 _ZN6CValueC1El=0x080483b4 _ZN6CValueC1Ej=0x08048434 _ZN6CValueC1Ei=0x080484b4 _ZN6CValueC1Et=0x08048534 _ZN6CValueC1Es=0x080485b4 _ZN6CValueC1Eh=0x08048634 _ZN6CValueC1Eb=0x080486b4 _ZN6CValueC1EijPKv=0x08048760 _ZN6CValueC1Ejj=0x080487c0 _ZN6CValueC1EjPKvi=0x08048894 _ZN6CValueC1Ev=0x08048910 _ZN10CValueIterC1ERK6CValue=0x08046884 */
+/* asmtree-syms: _ZTV6CValue=0x0808b550 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueD0Ev=0x08046a68 _ZN6CValueC1EijjPKv=0x08047728 _ZN6CValueC1ERKS_=0x08047778 _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1Ef=0x08048334 _ZN6CValueC1El=0x080483b4 _ZN6CValueC1Ej=0x08048434 _ZN6CValueC1Ei=0x080484b4 _ZN6CValueC1Et=0x08048534 _ZN6CValueC1Es=0x080485b4 _ZN6CValueC1Eh=0x08048634 _ZN6CValueC1Eb=0x080486b4 _ZN6CValueC1EijPKv=0x08048760 _ZN6CValueC1Ejj=0x080487c0 _ZN6CValueC1EjPKvi=0x08048894 _ZN6CValueC1Ev=0x08048910 _ZN10CValueIterC1ERK6CValue=0x08046884 _Z41__static_initialization_and_destruction_0ii=0x08048948 _GLOBAL__D_FUN_080469d0=0x080489c4 _GLOBAL__I_FUN_080469d0=0x080489a8 */
 #define CVALUE_IMPL
 #include <stdlib.h>
 #include <string.h>
@@ -402,7 +402,7 @@ public:
     int mRecurse;
 };
 
-extern CValue invalidValue __asm__("d_0809ac94");
+CValue invalidValue __asm__("d_0809ac94");
 
 int CValueIter::done()
 {
@@ -1113,29 +1113,4 @@ unsigned CValue::fill(unsigned n, char c)
         }
     }
     return ret;
-}
-
-void valueInit(CValue *v) __asm__("FUN_08048910");
-void valueExit(CValue *v) __asm__("FUN_08046a20");
-
-void staticInit(int init, int prio) __asm__("FUN_08048948");
-void globalInit() __asm__("FUN_080489a8");
-void globalExit() __asm__("FUN_080489c4");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        valueInit(&invalidValue);
-    if (int c = (prio == 0xffff) & (init == 0))
-        valueExit(&invalidValue);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV7CSenGps=0x08095744 _ZN7CSenGpsC1Ev=0x0807bae8 _ZN8CNmeaOutC1Ev=0x0807c62c _ZN13GpsNormalizerC1Ev=0x0807d570 */
+/* asmtree-syms: _ZTV7CSenGps=0x08095744 _ZN7CSenGpsC1Ev=0x0807bae8 _ZN8CNmeaOutC1Ev=0x0807c62c _ZN13GpsNormalizerC1Ev=0x0807d570 _GLOBAL__I_d_0809a8b0=0x0807c610 */
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fno-rerun-loop-opt -funswitch-loops -fweb */
 #include <stdarg.h>
 #include <stdio.h>
@@ -84,7 +84,6 @@ public:
 
 int gNmeaState __asm__("d_0809a8b0") = 0;
 int *gNmeaStatePtr __asm__("d_0809a8ac") = 0;
-void SetNmeaState() __asm__("FUN_0807c610");
 
 static inline void senVLog(CSenPhalanx *s, const char *fmt, va_list ap)
 {
@@ -340,7 +339,8 @@ NmeaMsg *CSenGps::Handle(NmeaMsg *m, int n, NmeaMsg *out)
     return 0;
 }
 
-void SetNmeaState()
+static inline void setNmeaState() __attribute__((constructor));
+static inline void setNmeaState()
 {
     gNmeaStatePtr = &gNmeaState;
 }

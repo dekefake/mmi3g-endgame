@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN5TListIP10CIOSObjectED1Ev=0x0805765c _ZN5TListIP10CIOSObjectED0Ev=0x0805778c _ZN5TListIP10CIOSObjectE3addEiS1_=0x08057874 _ZN5TListIP10CIOSObjectE9removeObjES1_=0x08057142 _ZN5TListIP10CIOSObjectE6removeEiS1_=0x08057eb4 _ZN5TListIP10CIOSObjectE7replaceES1_S1_=0x08057ee6 _ZN5TListIP10CIOSObjectE7replaceEiS1_S1_=0x08057f34 _ZN5TListIP10CIOSObjectE7findKeyEi=0x08057f70 _ZN5TListIP10CIOSObjectE7findObjES1_=0x08057fa6 _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x08057fe0 _ZN5TListIP10CIOSObjectE5objAtEi=0x08057104 _ZN5TListIP10CIOSObjectE5keyAtEi=0x08058020 _ZN5TListIP10CIOSObjectE5countEv=0x08057132 _ZN5TListIP10CIOSObjectE5clearEv=0x0805761c _ZN5TListIP10CIOSObjectE4findEiS1_=0x080577b8 _ZN5TListIP10CIOSObjectE8removeAtEi=0x08057da4 _ZN5TListIP10CIOSObjectE6setObjEiS1_=0x0805804c _ZN5TListIP10CIOSObjectE4initERKiS4_=0x08057c90 _ZN5TListIP10CIOSObjectE4growERKi=0x080577fc _ZN5TListIP10CIOSObjectE9freeIndexEv=0x08057604 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x08057cb0 _ZTV5TListIP10CIOSObjectE=0x0808e684 */
+/* asmtree-syms: _ZN5TListIP10CIOSObjectED1Ev=0x0805765c _ZN5TListIP10CIOSObjectED0Ev=0x0805778c _ZN5TListIP10CIOSObjectE3addEiS1_=0x08057874 _ZN5TListIP10CIOSObjectE9removeObjES1_=0x08057142 _ZN5TListIP10CIOSObjectE6removeEiS1_=0x08057eb4 _ZN5TListIP10CIOSObjectE7replaceES1_S1_=0x08057ee6 _ZN5TListIP10CIOSObjectE7replaceEiS1_S1_=0x08057f34 _ZN5TListIP10CIOSObjectE7findKeyEi=0x08057f70 _ZN5TListIP10CIOSObjectE7findObjES1_=0x08057fa6 _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x08057fe0 _ZN5TListIP10CIOSObjectE5objAtEi=0x08057104 _ZN5TListIP10CIOSObjectE5keyAtEi=0x08058020 _ZN5TListIP10CIOSObjectE5countEv=0x08057132 _ZN5TListIP10CIOSObjectE5clearEv=0x0805761c _ZN5TListIP10CIOSObjectE4findEiS1_=0x080577b8 _ZN5TListIP10CIOSObjectE8removeAtEi=0x08057da4 _ZN5TListIP10CIOSObjectE6setObjEiS1_=0x0805804c _ZN5TListIP10CIOSObjectE4initERKiS4_=0x08057c90 _ZN5TListIP10CIOSObjectE4growERKi=0x080577fc _ZN5TListIP10CIOSObjectE9freeIndexEv=0x08057604 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x08057cb0 _ZTV5TListIP10CIOSObjectE=0x0808e684 _Z41__static_initialization_and_destruction_0ii=0x08057e20 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b4dc=0x08058098 _GLOBAL__I_d_0809b4dc=0x0805807c _ZN10CIOSSocketC1Ei=0x0805fdec _ZN10CIOSSocketD1Ev=0x0805feb4 */
 /* asmtree-syms: _ZTV17CServerSocketTask=0x0808e310 _ZN17CServerSocketTaskC1EiPKcS1_iii=0x08057cd4 _ZN17CServerSocketTaskD0Ev=0x0805768c _ZN17CServerSocketTaskD1Ev=0x08057718 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN11CSocketBaseC1Eiii=0x08087c64 _ZN11CSocketBaseD1Ev=0x08087f20 _ZN10CIOSSocketC1Eii=0x0805fe4c */
 #include <errno.h>
 #include <string.h>
@@ -11,9 +11,9 @@
 #include "CTrace.h"
 #include "CComponent.h"
 
-extern CClassInfo serverSocketTaskClass __asm__("d_0809b4dc");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
-extern CIOSSocket invalidSocket __asm__("d_0809b3a8");
+CClassInfo serverSocketTaskClass __asm__("d_0809b4dc")("CServerSocketTask");
+CIOSSocket invalidSocket __asm__("d_0809b3a8")(-1);
 const char *socketPath __asm__("d_08099794") = "/dev/io-net/ip0";
 extern CClassInfo iosObjectClass __asm__("d_0809abf8");
 extern CClassInfo componentClass __asm__("d_080a4118");
@@ -25,12 +25,7 @@ CContainer *rootObject() __asm__("FUN_08048abc");
 
 template class TList<CIOSObject *>;
 
-void iosSocketInit(CIOSSocket *s, int id) __asm__("FUN_0805fdec");
-void iosSocketExit(CIOSSocket *s) __asm__("FUN_0805feb4");
 
-void staticInit(int init, int prio) __asm__("FUN_08057e20");
-void globalInit() __asm__("FUN_0805807c");
-void globalExit() __asm__("FUN_08058098");
 
 const char *CServerSocketTask::className()
 {
@@ -260,28 +255,6 @@ CServerSocketTask::CServerSocketTask(int id, const char *name, const char *b, in
     mMaxClients = 4;
     memset(&mAddr, 0, sizeof(mAddr));
     memset(mBuf, 0, sizeof(mBuf));
-}
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&serverSocketTaskClass, "CServerSocketTask");
-    if (int c = (prio == 0xffff) & (init == 1))
-        iosSocketInit(&invalidSocket, -1);
-    if (int c = (prio == 0xffff) & (init == 0))
-        iosSocketExit(&invalidSocket);
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&serverSocketTaskClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }
 
 CIOSObject *CComponent::cast(const CClassInfo *info)

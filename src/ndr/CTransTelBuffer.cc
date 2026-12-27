@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV15CTransTelBuffer=0x08090e1c _ZN15CTransTelBufferC1Ei=0x08064564 _ZN15CTransTelBufferD1Ev=0x08064448 _ZN15CTransTelBufferD0Ev=0x080643c8 _ZN9CTransTelC1Eiii=0x08064754 _ZN9CTransTelD1Ev=0x08064a24 _ZN6CMutexC1EPKc=0x08081f10 _ZN6CMutexD1Ev=0x08081ffc _ZN3Ndr11TCollectionD1Ev=0x080643b4 */
+/* asmtree-syms: _ZTV15CTransTelBuffer=0x08090e1c _ZN15CTransTelBufferC1Ei=0x08064564 _ZN15CTransTelBufferD1Ev=0x08064448 _ZN15CTransTelBufferD0Ev=0x080643c8 _ZN9CTransTelC1Eiii=0x08064754 _ZN9CTransTelD1Ev=0x08064a24 _ZN6CMutexC1EPKc=0x08081f10 _ZN6CMutexD1Ev=0x08081ffc _ZN3Ndr11TCollectionD1Ev=0x080643b4 _Z41__static_initialization_and_destruction_0ii=0x08064630 _GLOBAL__D_FUN_08064538=0x080646b0 _GLOBAL__I_FUN_08064538=0x08064694 */
 #include <stdlib.h>
 #include <string.h>
 #include "CIOSObject.h"
@@ -77,8 +77,6 @@ TCollection::~TCollection()
 
 }
 
-extern char transTelInvalid __asm__("d_0809b544");
-
 class CTransTel {
 public:
     CTransTel(int a, int b, int c);
@@ -89,6 +87,8 @@ public:
     int m4;
     int m8;
 };
+
+CTransTel transTelInvalid __asm__("d_0809b544")(0, 0, 0);
 
 class CTransTelBuffer {
 public:
@@ -230,29 +230,4 @@ int CTransTelBuffer::append(int len, const void *data)
         }
     }
     return ret;
-}
-
-void transTelInit(void *t, int a, int b, int c) __asm__("FUN_08064754");
-void transTelExit(void *t) __asm__("FUN_08064a24");
-
-void staticInit(int init, int prio) __asm__("FUN_08064630");
-void globalInit() __asm__("FUN_08064694");
-void globalExit() __asm__("FUN_080646b0");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        transTelInit(&transTelInvalid, 0, 0, 0);
-    if (int c = (prio == 0xffff) & (init == 0))
-        transTelExit(&transTelInvalid);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

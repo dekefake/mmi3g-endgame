@@ -1,24 +1,19 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops */
-/* asmtree-syms: _ZTV10CIOSObject=0x0808b094 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD0Ev=0x08045038 _ZN10CIOSObjectD1Ev=0x08045088 _ZN10CIOSObjectD2Ev=0x080450d0 _ZTV6TList2=0x0808b118 _ZN6TList2D1Ev=0x08045018 _ZN6TList2D0Ev=0x08045118 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1Ev=0x08048910 _ZN6TList2C1EP10CIOSObjectRKiS3_=0x08045358 */
+/* asmtree-syms: _ZTV10CIOSObject=0x0808b094 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD0Ev=0x08045038 _ZN10CIOSObjectD1Ev=0x08045088 _ZN10CIOSObjectD2Ev=0x080450d0 _ZTV6TList2=0x0808b118 _ZN6TList2D1Ev=0x08045018 _ZN6TList2D0Ev=0x08045118 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1Ev=0x08048910 _ZN6TList2C1EP10CIOSObjectRKiS3_=0x08045358 _Z41__static_initialization_and_destruction_0ii=0x0804548c _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809abfc=0x080456e0 _GLOBAL__I_d_0809abfc=0x080456c4 _ZN6CMutexC1EPKc=0x08081f10 _ZN6CMutexD1Ev=0x08081ffc */
 #include <stdlib.h>
 #include <string.h>
 #include "CIOSObject.h"
 #include "CTrace.h"
 
-extern CClassInfo iosObjectClass __asm__("d_0809abf8");
-extern CMutex globalMutex __asm__("d_0809abfc");
+CMutex globalMutex __asm__("d_0809abfc")("global");
+CClassInfo iosObjectClass __asm__("d_0809abf8")("CIOSObject");
 int lockCount __asm__("d_080994c4") = 1;
 extern CIOSObject errorObject __asm__("d_0809ac10");
 extern CValue emptyValue __asm__("d_0809ac94");
 extern const char iosObjectType[] __asm__("d_0808b114");
 
 
-void mutexInit(CMutex *m, const char *name) __asm__("FUN_08081f10");
-void mutexExit(CMutex *m) __asm__("FUN_08081ffc");
 
-void staticInit(int init, int prio) __asm__("FUN_0804548c");
-void globalInit() __asm__("FUN_080456c4");
-void globalExit() __asm__("FUN_080456e0");
 
 CValue &CIOSObject::value(int id)
 {
@@ -361,18 +356,6 @@ void TList2::removeAt(int i)
     }
 }
 
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        mutexInit(&globalMutex, "global");
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&iosObjectClass, "CIOSObject");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&iosObjectClass);
-    if (int c = (prio == 0xffff) & (init == 0))
-        mutexExit(&globalMutex);
-}
-
 int TList2::remove(int key, CIOSObject *obj, int arg)
 {
     int i = find(key, obj, arg);
@@ -440,14 +423,4 @@ void TList2::setArg(int i, int arg)
 {
     TListEntry e(mData[i].key, mData[i].arg, (CIOSObject *)arg);
     memcpy(&mData[i], &e, sizeof(e));
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

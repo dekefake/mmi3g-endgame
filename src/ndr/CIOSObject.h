@@ -56,8 +56,6 @@ public:
     const char *mName;
 };
 
-void classInfoInit(CClassInfo *info, const char *name) __asm__("FUN_080467e8");
-void classInfoExit(CClassInfo *info) __asm__("FUN_080467f8");
 extern int typeCount __asm__("d_080994c8");
 
 inline int newType()

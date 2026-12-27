@@ -1,5 +1,5 @@
-/* asmtree-syms: _ZN13GpsNormalizerC1Ev=0x0807d570 _ZN6UbxMsgD2Ev=0x0807d040 _ZN12UbxNavPOSLLHC1EPKhi=0x0807d098 _ZN9UbxNavDOPC1EPKhi=0x0807d1fc _ZN9UbxNavSOLC1EPKhi=0x0807d2b4 _ZN8UbxMonHWC1EPKhi=0x0807d4fc _ZN12UbxNavPOSLLHD1Ev=0x0807f7f4 _ZN9UbxNavDOPD1Ev=0x0807f8d0 _ZN9UbxNavSOLD1Ev=0x0807f97c _ZN8UbxMonHWD1Ev=0x0807f6e0 _ZN12UbxNavVELNEDC1EPKhi=0x0807d368 _ZN12UbxNavVELNEDD1Ev=0x0807fc50 _ZTV12UbxNavPOSLLH=0x08095b78 _ZTV9UbxNavDOP=0x08095b98 _ZTV9UbxNavSOL=0x08095bb8 _ZTV12UbxNavVELNED=0x08095bf8 _ZTV8UbxMonHW=0x08095c38 */
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fno-inline -funswitch-loops */
+/* asmtree-syms: _ZN13GpsNormalizerC1Ev=0x0807d570 _ZN6UbxMsgD2Ev=0x0807d040 _ZN12UbxNavPOSLLHC1EPKhi=0x0807d098 _ZN9UbxNavDOPC1EPKhi=0x0807d1fc _ZN9UbxNavSOLC1EPKhi=0x0807d2b4 _ZN8UbxMonHWC1EPKhi=0x0807d4fc _ZN12UbxNavPOSLLHD1Ev=0x0807f7f4 _ZN9UbxNavDOPD1Ev=0x0807f8d0 _ZN9UbxNavSOLD1Ev=0x0807f97c _ZN8UbxMonHWD1Ev=0x0807f6e0 _ZN12UbxNavVELNEDC1EPKhi=0x0807d368 _ZN12UbxNavVELNEDD1Ev=0x0807fc50 _ZTV12UbxNavPOSLLH=0x08095b78 _ZTV9UbxNavDOP=0x08095b98 _ZTV9UbxNavSOL=0x08095bb8 _ZTV12UbxNavVELNED=0x08095bf8 _ZTV8UbxMonHW=0x08095c38 _GLOBAL__I_d_080a3a00=0x08080300 */
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -finline-limit=50 -funswitch-loops */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -76,8 +76,7 @@ struct GpsDataV1 {
 };
 
 extern "C" const char *sensorsVersion(void) __asm__("FUN_0808056c");
-extern const char *sensorsIdent __asm__("d_080a3a00");
-void globalInit() __asm__("FUN_08080300");
+const char *sensorsIdent __asm__("d_080a3a00") = sensorsVersion();
 
 GpsNormalizer::GpsNormalizer() : m_dbg(0), m_data(), m_sats(), m_satIndex(0), m_x1d6(0), m_quality(0), m_prevQuality(0),
     m_flags(0), m_type(0), m_version(0), m_x1ec(0), m_x1f0(2), m_badCount(0), m_x1f8(0), m_x1fc(0), m_x200(0)
@@ -1002,9 +1001,4 @@ int convertV1(const GpsDataV1 *src, GpsData *dst)
         return 1;
     }
     return 0;
-}
-
-void globalInit()
-{
-    sensorsIdent = sensorsVersion();
 }
