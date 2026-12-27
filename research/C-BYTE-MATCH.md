@@ -15280,3 +15280,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Two parameters swapped while each looks symmetric**: change the statements of the *other* parameters one at a time. A value taken
   through a local first (`const int shortWave = frequencySW; m->f = shortWave;`) moves that load ahead of the object's pointer
   load and shifts the ranks of parameters it has nothing to do with. (`CTunerProperties::statusLastSituation`)
+- **A small local that seems to be recomputed, or a copy that will not merge**: somewhere its address is taken by an inline helper
+  (`readDeviceType(data, type)` with `int &type`). The local is memory until `addressof`, so cse does not follow its value
+  across the helper, although no stack slot is left. Try it on the one assignment before touching the rest
+  (`CBthsHmiCtrl::onReadIMEI`, 7 to 0).

@@ -11731,3 +11731,4 @@ split src/MMI3GApplication/keypanel/CKeyPanelDevCtrl_keyInput.cc
 split src/MMI3GApplication/audio/CGAudioManagementDevCtrl_ctor.cc
 split src/MMI3GApplication/nav/CPNavDBChecker_errorBits.cc
 split src/MMI3GApplication/tuner/CTunerProperties_lastSituation.cc
+split src/MMI3GApplication/bt/CBthsHmiCtrl_imei.cc

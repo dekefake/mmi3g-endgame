@@ -2628,16 +2628,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   reached as `m_ctrl->m_access.api()`; data stubs hand out a value by reference and its state (2 is valid) through an
   `int &`.
 - Parked:
-  - `08825b40` (`CBthsHmiCtrl::onReadIMEI`): one spot left. With `const unsigned char &id = m_access.m_bthsId` for the
-    first three traces, `int type = 0; if (m_btStub.data().deviceTypeState() == 2) type = m_btStub.data().deviceType();`
-    (not a ternary: the skipped block lets cse reach the later traces, which gives `trace.info` in r10 at the last one
-    and the single load of the data pointer), a `known` flag with `if (!known) imei = invalidImei`, and `imei` assigned
-    directly (a `CHBString &out` local hands r11 to the destructor), only the second `data + 124` differs: the firmware
-    computes it again in r1 for the address state, ours keeps the first in r3. Ruled out for that: a `const int &`
-    getter for either state (the load becomes r0-indexed), one `const CBtData &data` or a pointer assigned twice, a
-    state local reused or read early, inline helpers for the type and the address test, nested `if`s, `goto`,
-    `2 == x`, the string declared after the data or the type, `do while (0)`/`for (;;)`/`switch` wrappers,
-    `-fno-gcse` and the cse block flags.
   - `08831a60` (`CSWDLBthsClient` constructor): calls and stores right, 83 lines of register allocation; the firmware
     spills `device` and `version` and keeps `this + 280` in r9, ours spills `this + 280`. Best form: `new
     CASWDLBthsUpdate` into a local before the member. Ruled out: member initialiser order, sub-structs, trace pointer,
