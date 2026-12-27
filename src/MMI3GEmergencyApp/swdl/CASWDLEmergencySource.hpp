@@ -27,7 +27,7 @@ public:
     ISwdlMountListener();
     virtual ~ISwdlMountListener();
     virtual void onMounted(bool success) = 0;
-    virtual void onUnmounted(bool success);
+    virtual void onUnmounted(bool success) = 0;
 };
 
 class CASWDLEmergencySource : public CSWDLMountEventClient, public CSwdlTimerListener

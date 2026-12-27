@@ -7,6 +7,19 @@
 class CSwdlMount
 {
 public:
+    enum EType
+    {
+        QNX4 = 0,
+        CD = 1,
+        FAT16 = 2,
+        FAT32 = 3,
+        EXT2 = 4,
+        DOS = 5,
+        IFS = 6,
+        CIFS = 7,
+        NFS = 8
+    };
+
     CHBString mSource;
     CHBString mMountPoint;
     Int32 mFlags;
@@ -16,6 +29,8 @@ public:
     CSwdlMount(CHBString const& source, CHBString const& mountPoint, Int32 flags, Int32 type, CHBString const& options);
     CSwdlMount(CSwdlMount const& mount);
     ~CSwdlMount();
+    void setOptions(CHBString const& options) { mOptions = options; }
+    Int32 getType() const { return mType; }
     char const* getTypeName() const;
 };
 
@@ -25,8 +40,8 @@ public:
     enum EAction
     {
         MOUNT = 0,
-        UNMOUNT = 1,
-        FORCED_UNMOUNT = 2
+        REMOUNT = 1,
+        UNMOUNT = 2
     };
 
 private:

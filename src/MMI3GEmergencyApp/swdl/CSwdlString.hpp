@@ -14,6 +14,7 @@ public:
     static CSwdlString const sSeparator;
 
     CSwdlString();
+    explicit CSwdlString(char character);
     CSwdlString(char const* pString);
     CSwdlString(CHBString const& string);
     CSwdlString(CSwdlString const& string);

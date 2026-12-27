@@ -1,6 +1,7 @@
 #ifndef CSPEMERGENCYSWDLDEVCTRLSTUB_HPP
 #define CSPEMERGENCYSWDLDEVCTRLSTUB_HPP
 
+#include "framework/core/base/CHBVersion.hpp"
 #include "framework/core/tscontainers/CHBString.hpp"
 
 class CSPEmergencySwdlDevCtrlStub
@@ -16,7 +17,7 @@ public:
     CSPEmergencySwdlDevCtrlStub();
     virtual ~CSPEmergencySwdlDevCtrlStub();
     virtual void connect(void* pMessage);
-    virtual UInt32 getServiceID() const;
+    virtual CHBVersion getVersion() const;
     virtual void setPhase(Int32 const& phase);
     virtual void setError(Int32 const& error);
     virtual void setProgress(UInt8 progress);

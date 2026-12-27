@@ -78,7 +78,7 @@ private:
 public:
     CEmergencySwdlDevCtrl();
     virtual ~CEmergencySwdlDevCtrl();
-    virtual UInt32 getServiceID() const;
+    virtual CHBVersion getVersion() const;
     virtual void startUpdate(UInt8 const& hwIndex, UInt8 const& hwVariant);
     virtual void onTimer(CHBTimerEvent const& event);
     virtual void processEvent(CASWDLEmergencySourceEvent const& event);
@@ -93,6 +93,7 @@ public:
     static CSwdlString getSourcePath();
     static CSwdlString getDeviceName();
     static UInt8 getHwIndex();
+    static CSwdlVector<UInt32> getBlockedIDs();
     static CSwdlString getUpdateType(CSwdlString const& image);
 
 private:

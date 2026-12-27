@@ -37,10 +37,13 @@ public:
     T& operator[](int position);
     T const& operator[](int position) const;
     THBVector<T>& operator=(THBVector<T> const& rhs);
+    void swap(THBVector<T>& rhs);
 
 private:
     T* mpContent;
     T mDummy;
+
+    static T* allocate(int capacity) { return capacity != 0 ? new T[capacity] : 0; }
 };
 
 template <class T>
@@ -61,10 +64,13 @@ THBVector<T>::THBVector(int capacity)
 template <class T>
 THBVector<T>::THBVector(THBVector<T> const& rhs)
     : CHBVectorBase(rhs),
-      mpContent(new T[getCapacity()]),
+      mpContent(allocate(rhs.getCapacity())),
       mDummy(rhs.mDummy)
 {
-    HB::copy(mpContent, rhs.mpContent, rhs.getSize());
+    if (getSize() != 0)
+    {
+        HB::copy(mpContent, rhs.mpContent, getSize());
+    }
 }
 
 template <class T>
@@ -236,7 +242,7 @@ void THBVector<T>::remove(T const& element)
 }
 
 template <class T>
-void THBVector<T>::clear()
+inline void THBVector<T>::clear()
 {
     resize(0, T());
 }
@@ -320,13 +326,19 @@ THBVector<T>& THBVector<T>::operator=(THBVector<T> const& rhs)
 {
     if (this != &rhs)
     {
-        T* pNewContent = new T[rhs.getCapacity()];
-        HB::copy(pNewContent, rhs.mpContent, rhs.getSize());
-        delete[] mpContent;
-        mpContent = pNewContent;
-        CHBVectorBase::operator=(rhs);
+        THBVector<T> copy(rhs);
+        swap(copy);
     }
     return *this;
+}
+
+template <class T>
+void THBVector<T>::swap(THBVector<T>& rhs)
+{
+    CHBVectorBase::swap(rhs);
+    T* pContent = mpContent;
+    mpContent = rhs.mpContent;
+    rhs.mpContent = pContent;
 }
 
 typedef THBVector<UInt16> CHBUInt16Vector;

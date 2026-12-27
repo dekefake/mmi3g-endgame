@@ -186,3 +186,13 @@ void addMetaInfoSection(CASWDLMetaInfoParser* pParser, char const* pText)
         pParser->addSection(pText);
     }
 }
+
+template Int32 CSwdlVector<CSwdlReference<SMetaInfoLine> >::getSize() const;
+template CSwdlReference<SMetaInfoLine> const& CSwdlVector<CSwdlReference<SMetaInfoLine> >::operator[](Int32) const;
+template CSwdlReference<SMetaInfoSection> const& CSwdlVector<CSwdlReference<SMetaInfoSection> >::operator[](Int32)
+    const;
+template Int32 CSwdlVector<UInt32>::getSize() const;
+template UInt32& CSwdlVector<UInt32>::operator[](Int32);
+template Int32 CSwdlVector<UInt8>::getSize() const;
+template UInt8 const& CSwdlVector<UInt8>::operator[](Int32) const;
+template void CSwdlVector<UInt8>::clear();

@@ -3,6 +3,7 @@
 
 #include "framework/core/containers/THBVector.hpp"
 #include "framework/core/oswrapper/HBOSTypes.hpp"
+#include "framework/core/trace/IHBTraceConfig.hpp"
 #include "framework/core/trace/IHBTracePersistence.hpp"
 
 class IHBWatchdogConfig
@@ -29,16 +30,6 @@ public:
     virtual void onWarning(THBVector<UInt16> const& threads);
     virtual void onError(THBVector<UInt16> const& threads);
     virtual void trigger();
-};
-
-class IHBTraceConfig
-{
-public:
-    IHBTraceConfig();
-    virtual ~IHBTraceConfig();
-    virtual Int32 getClientPort() const;
-    virtual Int32 getServerPort() const;
-    virtual Int32 getBufferCount() const;
 };
 
 class CPTraceConfig : public IHBTraceConfig

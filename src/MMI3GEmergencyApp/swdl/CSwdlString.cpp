@@ -100,3 +100,10 @@ bool CSwdlString::isWide() const
 {
     return !mString.isASCII();
 }
+
+CSwdlString::CSwdlString(char character)
+    : mString(&character, 1),
+      mDecimal(true),
+      mWidth(0)
+{
+}

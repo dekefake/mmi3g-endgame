@@ -576,6 +576,18 @@ CSwdlString CEmergencySwdlDevCtrl::getVariant()
     return "";
 }
 
+CSwdlVector<UInt32> CEmergencySwdlDevCtrl::getBlockedIDs()
+{
+#line 1710
+    doCheapAssert(__LINE__, HB_SOURCE_FILE);
+    return CSwdlVector<UInt32>(1, 1);
+}
+
+CSwdlVector<UInt32> getBlockedIDs()
+{
+    return CEmergencySwdlDevCtrl::getBlockedIDs();
+}
+
 CSwdlString CEmergencySwdlDevCtrl::getDeviceName()
 {
 #line 1753
@@ -2059,4 +2071,9 @@ CEmergencySwdlDevCtrl::CEmergencySwdlDevCtrl()
     mMedia.append(MEDIUM_SD1);
     mMedia.append(MEDIUM_SD2);
     mMedia.append(MEDIUM_CD);
+}
+
+CHBVersion CEmergencySwdlDevCtrl::getVersion() const
+{
+    return CHBVersion(0, 5);
 }

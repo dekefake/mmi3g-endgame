@@ -635,7 +635,7 @@ void CASWDLEmergencySource::processEvent(CSWDLMountEvent const& event)
                 localTraceServerScope.sendMessageUnconditionally("Trying to connect to NFS (%s)",
                     nfsSource.getBuffer());
             }
-            CSwdlMount mount(nfsSource, mountPoint, 1, 8, CHBString(""));
+            CSwdlMount mount(nfsSource, mountPoint, 1, CSwdlMount::NFS, CHBString(""));
             if ((mThreadID = MountWorkerStarter::start(CASWDLMountWorker::MOUNT, mount, sMountThreadName.getBuffer()))
                 == HBOSTypes::noThreadContextID)
             {
@@ -688,7 +688,7 @@ void CASWDLEmergencySource::mount(ESwdlMedium const& medium)
         {
             localTraceServerScope.sendMessageUnconditionally("Trying to connect to NFS (%s)", nfsSource.getBuffer());
         }
-        CSwdlMount mount(nfsSource, mountPoint, 1, 8, CHBString(""));
+        CSwdlMount mount(nfsSource, mountPoint, 1, CSwdlMount::NFS, CHBString(""));
         if ((mThreadID = MountWorkerStarter::start(CASWDLMountWorker::MOUNT, mount, sMountThreadName.getBuffer()))
             == HBOSTypes::noThreadContextID)
         {

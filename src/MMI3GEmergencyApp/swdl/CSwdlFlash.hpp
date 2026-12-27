@@ -51,7 +51,9 @@ public:
 
     CSwdlFlashParam(Int32 mode, UInt32 address, UInt32 size, UInt8* pBuffer, THBVector<UInt32> const* pChecksums,
         Int32 checkImages);
+    CSwdlFlashParam(CSwdlFlashParam const& param);
     virtual ~CSwdlFlashParam();
+    THBVector<UInt32> const& getChecksums() const { return mChecksums; }
     HBOSTypes::ThreadContextID start(char const* pThreadName);
 };
 

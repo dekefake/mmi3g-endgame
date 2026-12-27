@@ -32,7 +32,7 @@ public:
     virtual void processMessage(void* pMessage);
     virtual void sendAttribute(UInt32 attribute);
     virtual void updateAttribute(UInt32 attribute);
-    virtual void processRequest(void* pMessage);
+    virtual void start();
     virtual void addNotification(void* pMessage);
     virtual void removeNotification(void* pMessage);
     virtual void clearNotifications(void* pMessage);
