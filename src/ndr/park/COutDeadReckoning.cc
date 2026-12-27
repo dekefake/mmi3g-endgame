@@ -1,19 +1,3 @@
-CDrEngine *CDrEngine::instance()
-{
-    if (drEngineInit)
-        return drEngine;
-    CDrCore *core = new CDrCore;
-    CDrEngine *e = (CDrEngine *)operator new(sizeof(CDrEngine));
-    CDrEngine *r = 0;
-    if (e != 0) {
-        e->mCore = core;
-        r = e;
-    }
-    drEngine = r;
-    drEngineInit = 1;
-    return drEngine;
-}
-
 void COutDeadReckoning::send(const void *data, unsigned short len)
 {
     if (len == 0)

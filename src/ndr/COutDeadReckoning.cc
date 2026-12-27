@@ -1,4 +1,5 @@
-/* asmtree-syms: _ZTV17COutDeadReckoning=0x080909d8 _ZN17COutDeadReckoningC1EiPKcS1_=0x080637a4 _ZN17COutDeadReckoningD1Ev=0x08063838 _ZN17COutDeadReckoningD0Ev=0x08063880 _ZN8COutBaseC2EiPKcS1_=0x0805f31c _ZN8COutBaseD2Ev=0x0805f374 _ZN10CDrAdapterC1Ev=0x08065f3c _ZN10CDrAdapterD1Ev=0x08065410 _ZTV8CDrFrame=0x08090d14 _ZN8CDrFrameC1Ev=0x08063efc _ZN8CDrFrameD1Ev=0x08063f38 _ZN8CDrFrameD0Ev=0x08063f50 _ZN7CDrCoreC1Ev=0x08081858 */
+/* asmtree-syms: _ZGVZN9CDrEngine8instanceEvE1e=0x0809b538 _ZZN9CDrEngine8instanceEvE1e=0x0809b540 */
+/* asmtree-syms: _ZTV17COutDeadReckoning=0x080909d8 _ZN17COutDeadReckoningC1EiPKcS1_=0x080637a4 _ZN17COutDeadReckoningD1Ev=0x08063838 _ZN17COutDeadReckoningD0Ev=0x08063880 _ZN8COutBaseC2EiPKcS1_=0x0805f31c _ZN8COutBaseD2Ev=0x0805f374 _ZN10CDrAdapterC1Ev=0x08065f3c _ZN10CDrAdapterD1Ev=0x08065410 _ZTV8CDrFrame=0x08090d14 _ZN8CDrFrameC1Ev=0x08063efc _ZN8CDrFrameD1Ev=0x08063f38 _ZN8CDrFrameD0Ev=0x08063f50 */
 #include <semaphore.h>
 #include <string.h>
 #include <stdio.h>
@@ -115,7 +116,8 @@ void CDrAdapter::dispatch(CDrCmd *c)
 
 class CDrCore {
 public:
-    CDrCore();
+    CDrCore() { init(); }
+    void init() __asm__("FUN_08081858");
     char m[0x400];
 };
 
@@ -124,13 +126,19 @@ int drCoreRun(void *core, const char *cmd, char *buf, int size, int *len) __asm_
 
 class CDrEngine {
 public:
+    CDrEngine(CDrCore *core) : mCore(core) {}
     static CDrEngine *instance() __asm__("FUN_08063518");
     int run(const char *cmd) __asm__("FUN_08063590");
     CDrCore *mCore;
 };
 
-extern bool drEngineInit __asm__("d_0809b538");
-extern CDrEngine *drEngine __asm__("d_0809b540");
+
+CDrEngine *CDrEngine::instance()
+{
+    static CDrEngine *e = new CDrEngine(new CDrCore);
+
+    return e;
+}
 
 int CDrEngine::run(const char *cmd)
 {

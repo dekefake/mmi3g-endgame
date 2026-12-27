@@ -13545,3 +13545,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `unsigned short`, were such shifts (`GyroKalman::StillGal` of ndr).
 - A `cast()` tested in place and one kept in a local (`CIOSObject *c = o->cast(...); if (c != 0)`) are predicted differently: in
   place the body moves out of line, from the local it stays inline.
+- `new T` whose result starts as 0 in its own register and is copied after the constructor call (`mov #0,r9 ... jsr ctor; mov r8,r9`)
+  has an inline constructor that calls an out-of-line `init()`; with the constructor itself out of line both share one register.

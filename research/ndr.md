@@ -729,10 +729,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - The trim helper 0x806d2c4 (`cfgTrim`, C, `src/ndr/park/cfgtoken.c`: strips the delimiter characters from both
   ends of a string): 85 of 100. The original keeps `end` in r7 and returns the early 0 straight in r0; `start = 0`
   set after `strlen` keeps it out of a callee-saved register, but `end`, `c` and the flag take other registers.
-- `CDrEngine::instance` (0x8063518, draft in `src/ndr/park/COutDeadReckoning.cc`): 39 of 56 / 40 of 58 (down from 56 of
-  58) as a function-local `static CDrEngine *p = new CDrEngine(new CDrCore);`; original keeps `new CDrCore` result in r9
-  initialized to 0 before `tst r0, r0` and reloads `operator new` (`-fcheck-new`, helper inline, base class, flag sweeps
-  tried). `CDrFrame::convert`
+- `CDrFrame::convert`
   (0x8063f6c, the clock drift compensation) 183 of 194: same blocks, but the original spills `senTime` to a stack
   slot and uses one register less for the result. `COutDeadReckoning::notify` (0x8063944, draft
   `src/ndr/park/COutDeadReckoning_notify.cc`): 404 of 606 (the original is 592). It needs
