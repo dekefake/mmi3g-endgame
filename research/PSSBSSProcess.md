@@ -449,52 +449,6 @@ rounds, counted from the entries and from the job lists, score files and drafts 
 (`rcount.py`, `tag.py`), reach 3. DeviceData_Init stays untagged: its draft never compiled, so the sweeps that list
 it scored nothing; it was not started this round.
 
-- **Hard-parked.** Rounds a23, a24, a40, a41, a42, a43. sDataAccess_Common_RespCB (08064738, 1882 of 1906 halfwords, ~500 op lines): a strcmp
-  chain over 13 system call names. Frame (`char buf[200]` at 0, the handlers' address-taken locals in chain order,
-  `ret` spilled to 0x13c last) matches with the result handlers (IrmcPull, PbftpPull, the aborts, ServiceWrite,
-  OppPush, PbapPull) written as blocks in the function that store `ret = 1`, and the four read handlers
-  (ServiceRead, IrmcRead, OppRead, PbapRead) as inline helpers with their own `int ret = 0;` after `error`, the
-  result ignored: cse stores that zero into `id`/`data`, and it keeps main's `ret` out of a register. Open: the
-  three entry checks share one `ret = 1` store where the original has three (r2/r1/r0); `service == 1 ||
-  service == 2` folds to a range test the original does not have; scheduling in most handlers. Helpers with
-  `int *ret`, or `ret = H()` for every handler, put `ret` in a register or a slot at 0xc8.
-  Round a23 redrafted it from Ghidra (out/wip/unpark-pss-a23/sDataAccess_Common_RespCB.c, 1880 of 1906
-  halfwords): the chain tests 0x108 (pull, type 0 IrMC / 6 PBFTP), 0x110 (abort), 0x114 || 0x120 (service write),
-  0x130 (SysCallMgr_RecvResp when opened and `opp->state == 1`), 0x12c (OPP push), 0x118 || 0x124 (service read),
-  0x10c, 0x128, 0x13c (IrMC/OPP/PBAP read), 0x134 (PBAP pull), 0x140 (PBAP abort), 0x11c (`fbus->f4 = 0`), else the
-  sprintf/Info; the callbacks are the matched DataAccess_SCResponse_* functions. IrMC abort, PBAP abort and PBAP pull
-  share the "InsertSysCall(BssIrmcPullCB) failed" string, which crossjumping merges. With plain helper parameters
-  `ret` spills to 0x13c like the original but the helpers' `m`/`call` copies spill to 0x140/0x148 (frame 0x150);
-  with `*const` parameters on the helpers and the function (`-const.c`) the frame is 0x13c but `ret` takes r13 and
-  `call` r12 (the original: `call` r13, `ret` spilled). The original loads the call name into r5 and copies it to
-  r8 in the first strcmp's `bt.s` slot; ours loads it into r8.
-  Round a24 (`-dg` on the `-const.c` draft, 1411 of 1784 halfwords): `call` (160) and `ret` (161) are the last of
-  86 pseudos in global's priority order, so they take what the handler pseudos leave: `call` r12, `ret` r13. The
-  original's `call` in r13 with `ret` spilled means one more call-crossing pseudo held r12 before them: its
-  handlers keep frame addresses (`r14 + 0x100`, `+ 0x11c`) in r12 across their calls. The draft is also 122
-  halfwords short, so the handler bodies come first.
-  Round a40 (out/wip/unpark-pss-a40/sDataAccess_Common_RespCB.c, 1022 of 1934 raw halfwords, from the a39 g1 draft's
-  1548): the block order was already right (`border.py`: all 85 string and callback loads in the firmware's
-  order). Three changes give the original's prologue, frame (0x140) and first 0x24e bytes: the call name read
-  into `n` for the null test and the first strcmp, copied to `name` for the rest of the chain (`else if (name = n,
-  m->scPull != 0 && ...)`: the original's `mov.l @r1,r5; tst r5,r5; ... bt.s; mov r5,r8`); `struct DA_call *const
-  call` on the function and on the four read helpers, so the inliner substitutes `call` instead of spilling a
-  copy (the same on `m` puts `ret` in r13); and a39's both-arms `malloc` in the PBFTP abort undone (1321 to 1059).
-  Left from 0x24e: the IrMC abort's `ident = 0` stores the strcmp result (ours copies r0 to r1 in the `bt.s`
-  slot) where the original stores the `m->type` register its `tst` proved zero, a `switch (m->type)` does not change
-  it; the helpers still copy `m` (r11). Greedy both-arms and workaround drops after this find only `m->fbus->f4 =
-  0` in both arms of the fbus abort.
-  Round a41 (dumps of the a40 draft): cse1 still stores the IrMC abort's `ident` from `m->type` (the original's
-  choice); cse2 (`.18.cse2`) swaps it to the strcmp result. The PBFTP abort shows why: the original stores its
-  `ident` from a fresh `mov #0,r10`, so no cse path that knew the abort strcmp's zero reached the `m->type == 6` arm,
-  while ours follows the type-0 test's jump into it (cse1 already uses the strcmp result there). With that arm off
-  the path, `m->type` lives past the path's end and becomes the class head in the IrMC arm too. Neither
-  `--param max-cse-path-length` 3-12 nor `-fno-rerun-cse-after-loop` moves it (the chain's `&&` labels have two
-  uses, so the abort's path already starts at the abort test). Untried: shapes that put a second jump on the
-  `m->type == 6` label or a barrier-less fall into it without reloading `m->type`.
-  Round a42 (out/wip/unpark-pss-a42/rc/f1.c): a second use of the type-6 test's label (a forced label, `static void
-  *const keep = &&t6;`, which counts in `LABEL_NUSES`, so cse does not follow the jump into it) makes the arm
-  reload `m->type` (1326 raw). The original's arm still knows `m->type`, so its barrier is not a second label use.
 - **Hard-parked.** Rounds pss-low23, a16, a17, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. sPhonebook_BckGrndDwnldStorage (08056cb4-080580a0, C in out/wip/pss-low23, 249 op lines, 2554 against 2550
   halfwords): a 5-state loop around sPhonebook_ProcessDownload, which inlines sPhonebook_InitPhonebook, the
   per-service loop over `svcOrder` (EvtModeMultiple/EvtMode, IRMCMultiple/IrMC, PBAP, RemovePhonebook; AT, Fbus and
@@ -537,34 +491,6 @@ it scored nothing; it was not started this round.
   the main switch in block order and the NOK inversions is out/wip/unpark-pss-a8/sPhone_ProcessResponse.c (5280
   of 6626); it still needs the outer/inner split written as two functions. Annotated asm (`*.an`) is in
   out/wip/unpark-pss-a6.
-- **Hard-parked.** Rounds a21, a22, a23, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_GcfMsgMgr_Call_DiagExecuteCB (08135668, 1294 halfwords; listed before as sPhone_GetWriteError, which has
-  no symbol or string): sPhone_GcfMsgMgr_Call_DiagOpenCB's shape (C in
-  out/wip/unpark-pss-a21/sPhone_GcfMsgMgr_Call_DiagExecuteCB.c) with a `switch (diagOpened)` (case 1 first; the
-  original's `cmp/hs r12,r0` is cse's `status` for the 1 of the decision tree), a strcmp chain into a spilled `which`
-  and a `switch (which)` whose cases add result pairs `if (Add(values, buf) != 0 || Add(names, key) != 0) { result =
-  SYSERR; err = 1; }` behind `if (err == 0)`. The case bodies match; left is allocation: the original has err r9
-  (its zero also stores the four locals), d r10, result r11, status r12, `&names` r13 and `which` spilled (frame
-  124). Ours at the default path length cse's `&str` into a register from its `str = 0` store and spills `result`
-  (682 aligned); `--param max-cse-path-length=5` gives the original size and 196 aligned, but `which` gets r13 and
-  the `cmp/hs` takes `mov #1`.
-  Round a22 (out/wip/unpark-pss-a22/sPhone_GcfMsgMgr_Call_DiagExecuteCB.c, `-DV=9`, plain flags): `__asm__ ("" : :
-  "m" (which))` before the strcmp chain spills `which` (frame 124, the `cmp/hs` on `status`); `case 2` before `case
-  0` in the diagOpened switch gives the original's body order; the locals declared bare and zeroed `err = 0; names =
-  0; values = 0; str = 0; which = 0;` share err's zero for the four stores. Left: status r9, err r11, `&names` r12,
-  result r13 (the original err r9, result r11, status r12, `&names` r13), 1030 raw (2 halfwords short), aligned 183.
-  A greedy asm-use sweep over 144 statements x 6 variables (out/wip/unpark-pss-a22/greedy.py) reaches 174 (uses of
-  `err` in the notOpen arm and `status` in the diagF38 arm), raw 250; a parameter renamed and copied after the
-  locals, `d` assigned late, declaration orders, end-of-function uses and the cse/ifcvt flags don't reorder the
-  four.
-  Round a23: the original reads `str` as `mov #116,r0; @(r0,r14)` and stores `which` through reload's `r14 + 64`
-  base, so both are pseudos without a hard register (reload substitutes the address's REG_EQUIV). Ours keeps the
-  chain's `&str` pseudo (5 refs over 44 insns, priority above `d`) in r9: the `"m" (which)` asm is a volatile asm,
-  which flushes cse's table, so the entry `str = 0` store's `fp + 116` is not reused there. Without the asm (or with
-  it at the top or end) `&str` joins the entry store and `which` spills like the original, but `result` spills too
-  (`d` r9, `status` r10, `err` r11). With `status` and `&names` uses at the end, a `switch (status)`, `str`/`which` as
-  one-element arrays or structs and max-cse-path-length 1-30 the allocation stays off. The original's order (err r9
-  before status, the case 2 call-address pseudo in r9 pushing `d` to r10) needs `err` and `result` allocated before
-  `status`.
 - **Hard-parked.** Rounds a6, a7, a12, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_ResponseCallback (0813ce14, 2678 halfwords to the next entry; Ghidra-derived draft out/wip/unpark-pss-a7,
   2408): annotated asm in out/wip/unpark-pss-a6. Round a12: aligned, the draft is 1740 of 2040 lines off; the frame is
   0x2a4 (the draft's 128), with eight int locals at 0x210-0x234 and a flag at 0x238 zeroed in the prologue before the
@@ -582,20 +508,6 @@ it scored nothing; it was not started this round.
   locals zeroed and one set to 1 in the prologue, 347 calls; its error strings repeat (16 MutexWait, 13 MutexSignal,
   9 EventMgr_Send sites), so the inlined helpers are called from several places. `struct NetAccess` is in
   NetAccess_Init.c.
-- **Hard-parked.** Rounds a3, a5, a16, a17, a19, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. SimService_Init (08154834, 1KB, C in out/wip/unpark-a3, 568 vs 572 halfwords, ~40 op lines off, all strings
-  and callees named): control flow and the field-init stores follow; the helpers' errors are `Err(...); fail = 1;`.
-  Left: registers. The original keeps `owner` r13, `info` r12, CheckDef's `fail` r10, `s + 124` r9 and the
-  CheckDef copy of `s` in r8, and spills the calloc result to frame 28 (reloaded only for the strcpy error) besides
-  the address-taken `s` at 12; ours has one pseudo for the calloc result and the helper's `s` (cse knows `s` in
-  memory equals it), keeps it in r12 and spills `owner` (frame 36 instead of 40). `const`/`void *` helper
-  parameters and a separate `m` register local (worse, 317) don't split them. MediaRm_Init's shape (`ret` r11, `calloc(1, 0x704)`, field
-  inits, `SimService_DeInit(&s)` on a local `s` at frame+12, `*pp = s` at the end) with sSimService_CheckDefValues
-  (fail r10; `cfg == 0` kept as a spilled `movt` flag reused by the helper, else-if chain StringListSize/Name/calloc
-  `buf88`/strcpy) and sSimService_RegCallbacks (fail at frame+32, Phonebook_RegisterCallbacks' loop over the
-  16-byte table at 083b1934 with `name + "_" + msg` built by calloc/strcpy/strcat, then RespMsgListenerSrc
-  08156f60 and EvntMsgListener 08156d80) inlined; then ThreadCreate of the timer and process threads.
-  Asm-run sweep: 428 to 357.
-  Flag/expect sweep: no change.
 - **Hard-parked.** Rounds pss-r5c, a5, a16, a17, a19, a27, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. DialUp_GetGPRSContext (08161f20, C in out/wip/pss-r5c, 323 of 440 halfwords, 12 bytes short): `AT+CGDCONT?`
   over `/dev/<device>`, then two passes per `+CGDCONT: ` line (pass 1 sizes and reallocs the 24-byte entry array
   with its strings behind it, pass 2 fills it). Control flow and the two `switch (field)` (jump table for the field
