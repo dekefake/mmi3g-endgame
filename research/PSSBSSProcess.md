@@ -478,6 +478,7 @@ it scored nothing; it was not started this round.
   push. flow2 crossjumps, then combine_stack_adjustments, then ce3 crossjumps again (toplev.c), so a partner whose
   push was cancelled against a preceding pop between the two would be merged in ce3 with the push left at the
   branch site; the partner's own entry must then disappear, and no source shape found does that.
+  Ruled out since (all three): the push as `register ... __asm__ ("r15")` with `goto` or `&&label` forms folds back into one block (19 to 29 lines).
 - **Hard-parked.** Rounds b3, b4, b5, b7, b17, b19, b21, b23, b24, hp4. SieHfp_InitSeqDone (081883c8, C in out/wip): the `type == 1` call's `add #-8,r15` placement, same as
   SieHfp_UrcCpin. Needed so far: `while (cmds[i] && strncmp(cmds[i], s_cnmi, 7) != 0) i++;`, an int-declared
   GPhoneInd_QueryCIND and an unsigned `type`. Best draft (out/wip/unpark-pss-b3, 98 halfwords, mostly a 2-byte

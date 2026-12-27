@@ -375,7 +375,15 @@ Thirteenth pass (last sweep; each entry one compiled draft plus at most two shap
 
 Fourteenth pass (the twelve entries without a draft; drafts in out/wip/hyb14/d):
 
-- 0x34f14 (radial gradient span, `vgiRadialSpan`): the first half (centre == focus) is nearly exact, the second has every code shape but 443 of 1388 insns off (registers and spills; 32 bytes longer). The original keeps `fx`, `ff` (then `g0`), `radius` (then `v0`) and `sx` in fr15, fr13, fr12, fr14 and spills `x1`, `y1` and both temporaries of `x1`; ours gives fr12-fr14 to `x1`/`y1`. Ruled out: ten forms of `-(2 * (radius * fx))`, new or shared variables for the scaled `fx`/`fy`/`ff`/`radius` (288 combinations), `g0` shared with `ff`, `v` with `v0`, `const` on the conversion helpers. Draft `out/drafts/vgradialspan-best.c` (worktree t3-28ac45fd)
+- 0x34f14 (`vgiRadialSpan`): 8 of 1378 instructions, same length and same stack slots; draft `out/drafts/vgradialspan-best.c` (worktree t3-9ab1453c). Left:
+  - `s = 188 - (bits >> 23)` in both halves: the original loads the slot address into r0 before the constant, ours after the `sub`. The output address is
+    a RELOAD_FOR_OUTPUT_ADDRESS here and must be a RELOAD_FOR_OTHER_ADDRESS. Ruled out: the constant as a literal, as one variable for both halves,
+    `s = 188; s -= p;`, `s = -p; s += 188;`, `p` unbound.
+  - the constant pool jump at 0x7c4 of the function comes two instructions early: the two empty asm statements between 0x5c6 and there count two bytes each.
+    They keep `x0 = radius * nx` and `x2 = x0 + x0` out of the general registers, so that both are stored to slots 144 and 148 and never read. Ruled out: one
+    asm for both (loses one store), `& 15` for `& 0xff` (back in fr1), an `"X"` operand after the calls (loads the slot address), a `long long` union
+    (zeroed at entry), a struct initializer (goes through a temporary).
+  - The parameter order is `ramp, radius, m`; `src/libhybrid/vgfillspans.c` declares `ramp, m, radius` (same registers, same code).
 
 Fifteenth pass (stroker, soft-float, VGU, keyed cache; drafts in out/drafts):
 - Stroker (`VGIStroker`, context block at `0xfc`..`0x224`), one file per function: `vgstrokestart.c` (`0x3a2a8`), `vgstrokeend.c`,

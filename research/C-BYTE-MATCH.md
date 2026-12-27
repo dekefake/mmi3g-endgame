@@ -14022,3 +14022,12 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   by cse; `mask4 = 15; __asm__ ("" : "+r" (mask4)); a &= mask4;` keeps it (`vgiRasterCoverage`).
 - **Two loop variables with each other's registers**: bind one only, the one whose register no reload wants. Binding both or the other one moved the
   reload registers elsewhere in the function (`edges` in `r7`, `vgiRasterCoverage`).
+- **A slot worked on in place (load, add, store per step) where the original computes in a register and stores once (GCC 3.3)**: `x = a * b + c * d;` uses a
+  spilled `x` as the target of the subexpressions. Compute into a block local and assign it: `{ float p = a * b + c * d; x = p; }` (`vgiRadialSpan`).
+- **A float temporary stored to its slot and never read, or held in a general register**: a byte-sized view of the variable bars it from the FP
+  registers (`subregs_of_mode`): `unsigned z = vgiBits(x0); z &= 0xff; z >>= 8; w += z;` in the same block, which combine folds to nothing. It then sits in a
+  general register and its dead copies go, or in its slot when no general register is free (`vgiRadialSpan`).
+- **Empty asm statements have length 2 for the constant pool placement (GCC 3.3 `asm_insn_count`)**: each one between the first `mov.w` of a pool and its jump
+  moves the jump one instruction up. Put them before that `mov.w`.
+- **The right variables spilled but in other slots**: list every slot with its accesses for both sides. Slots follow the pseudo numbers, so the first slot that is
+  off names the variable whose declaration or extra copy is misplaced (`vgiRadialSpan`).
