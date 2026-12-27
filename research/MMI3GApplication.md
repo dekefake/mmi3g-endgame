@@ -4264,22 +4264,19 @@ Differences are the number of instructions of the best draft that differ.
 - One instruction more or fewer: `08cdf848`, `08cdf968` loadObject 2 each; `08cd15bc`, `08cdc7a0`: an
   `extu.b` that only one side has, with `int`, `bool` and `|` forms of the test tried.
 - Same code, registers swapped: `08cb993c` getEndRoutePart (r8/r10, saved position and clip result) 6, `08cba110`
-  skipRawRouteElementsByCoordBoundings (r11/r12, `this` and the raw route) 23, `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48, `08cce738` findText (r10-r12) 14. Declaration
+  skipRawRouteElementsByCoordBoundings (r11/r12, `this` and the raw route) 23, `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48. Declaration
   order, extra locals and `*const` were tried.
 - `08cbf1c8` (`CGdbMrdObject::GetObjects`): written like `CGdbMrdRoot::GetObjects`, only `r10`-`r12` are permuted (trace context, `type`,
   `amount`; ours has the context in `r12`). Ruled out: index local, helper forms of both tests.
-- : the flag that ends the loop is tested again after `next()`; a `bool` helper gives the second test but not
-  the filled delay slots.
 - `08cceb48` iterator seek 40: only the place of the two failure blocks, which the firmware has between the two ways the cursor is null.
 - `08cd72e0` enter 80: `index` is spilled in the firmware and stays in a register in ours.
 - `08cdc7d8` findCode 10: the 64-bit node is loaded in r3/r4 and copied to the result; ours loads r0/r1.
-- : every member address is rebuilt from a second copy of the pointer.
 - `08cd162c` search constructor 28: the members after the sub-objects are stored in another order; local search over it stopped there.
 - `08cb3e70` tile element iterator 14: the zero of the `short` at 12 is a separate constant.
 - `08cdb82c` 12: loop over array constructors tested at the bottom. `08cdbf04` 6: zero kept in r8. `08cdc3d8` 37: the text pointer is
   read again after `strlen`.
-- `08cd1d74` loadTree 51 and `08cd3750` collectTexts 11: the flags word is loaded again for each bit. `08cd2ce8` findCrossing 14:
-  result variable folded in ours. `08cd2e80` readNames 94: `last` kept in r14.
+- `08cd1d74` loadTree 51 and `08cd3750` collectTexts 11: the flags word is loaded again for each bit.
+  `08cd2e80` readNames 94: `last` kept in r14.
 - Further away, structure right: `08cc7440` 26, `08cb27dc` 8, `08cb16a8` read_prelude 20, `08cb56dc` 41,
   `08cb4fd4` 102, `08cbc0a0` copyFrom 39, `08cbb404` addCallback 56,
   `08cbc5c8` 110.
@@ -5019,7 +5016,7 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 - `08cdcc68` tree match 4: only the spill of the `characters` parameter, which the firmware puts in the first branch's delay slot.
   Parameter copies, typed copies and the order of the checks were tried. `08cc6af8` directory load 6: loader and its vtable are loaded
-  after `getOffset`. `08cc5c70` main directory load 11: delay slot of the last assert. : the address of `abs` is shared in r9 and x/y are spilled.
+  after `getOffset`. `08cc5c70` main directory load 11: delay slot of the last assert.
 - `08cbcd20` route tree way 10, register names only: the address of the bit reader's bit amount is in r7 in the firmware and in r1 in
   ours. Constructor, reset, setter, base class, reference and separate variables were tried.
 - `08ccd420` search pool range collection 7: the copy of `this` that fills the delay slot of the cancel test, and one `cmp/eq` operand

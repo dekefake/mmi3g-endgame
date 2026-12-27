@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: memcpy=0x08049910 _ZN16CISLitSearchListC1Ev=0x08cd1484 _ZN22CISLitDatabaseIteratorD1Ev=0x0822c41c _ZN12CISLitBufferD1Ev=0x08cdb820 _ZN17CISLitIndexBufferD1Ev=0x08cdbef8 _ZN12CISLitSearchD1Ev=0x08cd1734 _ZdlPv=0x0807e414 atoi=0x0804c9d8 strlen=0x0804cc08 */
+/* asmtree-syms: memcpy=0x08049910 _ZN16CISLitSearchListC1Ev=0x08cd1484 _ZN22CISLitDatabaseIteratorD1Ev=0x0822c41c _ZN12CISLitBufferD1Ev=0x08cdb820 _ZN17CISLitIndexBufferD1Ev=0x08cdbef8 _ZN12CISLitSearchD1Ev=0x08cd1734 _ZdlPv=0x0807e414 atoi=0x0804c9d8 strlen=0x0804cc08 _ZN14CISLitLocationC1Eit=0x08c9e3b0 strcpy=0x08048cd0 */
 #include "CISLitSearch.h"
 
 extern "C" int atoi(const char *text);
@@ -432,4 +432,43 @@ void CISLitSearchEntry::reset()
     m_last.reset();
     m_target.reset();
     m_previous.reset();
+}
+
+static inline int isSameLocation(const CISLitLocation &first, const CISLitLocation &second)
+{
+    return first.m_block == second.m_block && (unsigned short)first.m_index == (unsigned short)second.m_index;
+}
+
+int CISLitSearch::findCrossing(const CISLitLocation *location, int isDistrict, int index, char *text)
+{
+    CISLitLocation target(0, 0);
+    if (positionTarget(&target) != 1)
+        return 0;
+    m_targetIterator.rewind();
+    for (int i = 0; i <= index; i++)
+        if (!m_targetIterator.parseNext(0, 0))
+            return 0;
+    CISLitLocation start = m_targetIterator.getElementStart();
+    if (isDistrict)
+        start = m_targetIterator.getDistrict();
+    if (!m_targetIterator.position(&start, 0, 0))
+        return 0;
+    int result = 0;
+    do {
+        if (!m_targetIterator.isCrossing())
+            break;
+        if (m_targetIterator.m_recordType == CISLitIterator::RecordCrossing) {
+            m_targetIterator.rewind();
+            while (m_targetIterator.parseNext(0, 0)) {
+                CISLitLocation element = m_targetIterator.getElementStart();
+                if (isSameLocation(element, *location)) {
+                    if (text)
+                        strcpy(text, m_targetIterator.getDisplayText());
+                    result = 1;
+                    break;
+                }
+            }
+        }
+    } while (!result && m_targetIterator.next() && m_targetIterator.isCrossing() && m_targetIterator.m_textAmount == 0);
+    return result;
 }

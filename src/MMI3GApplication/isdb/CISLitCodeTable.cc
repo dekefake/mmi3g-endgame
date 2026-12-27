@@ -252,3 +252,28 @@ int CISLitCodeTable::getCodes(int country, int table, int code, int maximum, int
     }
     return found;
 }
+
+int CISLitCodeTable::findText(CISLitLocation location, char *const text)
+{
+    CISLitDatabaseIterator *const iterator = &m_iterator;
+    if (!iterator->seek(0, 0, 0, 0) || iterator->m_recordType != 1)
+        return 0;
+    int recordAmount = iterator->getNameLength();
+    if (!openFirstTable(iterator, recordAmount))
+        return 0;
+    int first = (unsigned short)location.m_block;
+    int second = (unsigned short)location.m_index ^ (location.m_block >> 3 & 0xe000);
+    while (recordAmount > 0) {
+        if (m_iterator.m_firstTile == m_kind && (int)m_iterator.m_poiAmount > 4) {
+            const char *data = getRecord();
+            if (data && readShort(data) == first && readShort(data + 2) == second) {
+                formatEntry(data, text);
+                return 1;
+            }
+        }
+        recordAmount--;
+        if (!m_iterator.next())
+            break;
+    }
+    return 0;
+}
