@@ -38,6 +38,10 @@ Halfwords that differ in brackets.
   Closer: an inlined `log_get_buffer(log, conn, i)` that computes `&log->sync[i]` itself and returns the buffer gives both copies of
   the address and the firmware's blocks (852 of 860 bytes). Left: the register order, and the test of the returned buffer
   in `r8` instead of `r0`. Also ruled out: exits that are always true on `ret`, `n`, `buf` or `buf->used`.
+  Closest (164): the buffer fetch written out in the loop, no helper (`if (!log.sync[i]) { buf = first; log.sync[i] = 1; } else buf = next;`, result straight into `r8`),
+  and `buf->used = ret`. The registers say that the success path went back to the loop test until after the allocation: with an opaque `if (x) goto
+  again;` behind the last print the unlock address loses its register as in the firmware. `n` also needs one use more (it ranks ahead of `ret`),
+  so that test is probably on `n`. No test that folds that late was found (`n >= 0`, `n > 0`, `!ret`, `tries = 0`, a flag).
 - `io_write` `08050720` (2816 bytes, 983 halfwords at 2656 bytes): entry, dispatch and the main loop have the firmware's
   code; the shared `nbytes` exit sits before the loop body in the firmware and at the end in ours, which shifts the rest,
   and the `i + 1` of the session parse loop is spilled in the firmware. Needed: `data`, `conn`, `nbytes` first and the
@@ -57,3 +61,7 @@ Halfwords that differ in brackets.
   In the frequencies of `.31.bbro` the `0x1000` arm needs about 50%, ours is a loop exit with 2%. Also ruled out: every mix of `break` and
   `goto` (behind the loop or to the next connection) for the exits, `count = 3` or a flag instead of the `break`, the arm
   joined with the `count >= 3` test, `switch`, a `do {} while (0)` around it.
+  Closer (51 aligned lines off, was 144): `n == 0` as its own exit, `if (switched) { switched = 0; goto next; }`, then `if (!(events & 0x1000)) { count++;
+  pending[i] = 1; } else pending[i] = 0; if (pending[i]) { if (count < 3) continue; } break;`: the test behind the arms puts the `0x1000` arm where the firmware
+  has it, but stays in the code. Needed: a test there that goes away after the branch probabilities are set. Ruled out: a flag variable, `count`, dead
+  stores, `goto` into the `NOT TIMED OUT` arm, `do`/`while` conditions, `__builtin_expect` on every condition.
