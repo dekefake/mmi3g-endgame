@@ -10835,6 +10835,7 @@ split src/MMI3GApplication/nav/CGraIZServer.cc
 split src/MMI3GApplication/nav/CGraIZServer_ways.cc
 split src/MMI3GApplication/nav/intersectionZoom.cc
 split src/MMI3GApplication/navcore/acbs/CNavCoreWorkerThread.cc
+split src/MMI3GApplication/navcore/acbs/acbsBitReader.c
 split src/MMI3GApplication/navcore/acbs/acbsChecksum.cc
 split src/MMI3GApplication/navcore/acbs/acbsTime.c
 split src/MMI3GApplication/navcore/acbs/acline.c

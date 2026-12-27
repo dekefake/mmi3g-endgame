@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
-/* asmtree-syms: __divdi3_i4=0x0804ab70 _ZN4CDayC1Etah=0x08e7c4e2 _ZN4CDayC2Etah=0x08e7c4e2 _ZN8CDayTimeC1Etahhhht=0x08e7c3fc memcpy=0x08049910 */
+/* asmtree-syms: __divdi3_i4=0x0804ab70 _ZN4CDayC1Etah=0x08e7c4e2 _ZN4CDayC2Etah=0x08e7c4e2 _ZN4CDayC1Ethh=0x08e7c4fc _ZN8CDayTimeC1Etahhhht=0x08e7c3fc memcpy=0x08049910 */
 class CDay {
 public:
     CDay(unsigned short year, signed char month, unsigned char day);
+    CDay(unsigned short year, unsigned char month, unsigned char day);
     unsigned short getDayNumber() const __asm__("FUN_08e7c630");
     void addDays(short days) __asm__("FUN_08e7c728");
 
@@ -23,9 +24,39 @@ private:
     int m_milliseconds;
 };
 
-unsigned short getDaysInYear(unsigned short year) __asm__("FUN_08e7c580");
+extern const signed char g_december __asm__("d_09d117d8");
+
+unsigned short getDaysInYear(unsigned short year) __asm__("FUN_08e7c580") __attribute__((pure));
+unsigned short getDaysInMonth(unsigned short year, unsigned char month) __asm__("FUN_08e7c524") __attribute__((pure));
 CDay getDay(unsigned short year, unsigned short days) __asm__("FUN_08e7c660");
 unsigned getMilliseconds(unsigned char hour, unsigned char minute, unsigned char second, unsigned short milliseconds) __asm__("FUN_08e7c30c");
+
+CDay getDay(unsigned short year, unsigned short days)
+{
+    if (!days)
+        return CDay(year - 1, g_december, 31);
+    int limit = 30000;
+    unsigned short daysInYear;
+    while (days > (daysInYear = getDaysInYear(year))) {
+        days -= daysInYear;
+        year++;
+        limit--;
+        if (limit <= 0)
+            break;
+    }
+    unsigned char month = 0;
+    limit = 30000;
+    unsigned short daysInMonth = getDaysInMonth(year, month);
+    while (days > daysInMonth) {
+        days -= daysInMonth;
+        month++;
+        daysInMonth = getDaysInMonth(year, month);
+        limit--;
+        if (limit <= 0)
+            break;
+    }
+    return CDay(year, month, (unsigned char)days);
+}
 
 void CDay::addDays(short days)
 {

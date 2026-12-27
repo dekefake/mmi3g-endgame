@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
-/* asmtree-syms: _ZN12CSortedStepsC1EPFiRK14STraversalStepS2_Ei=0x08e5f6cc _ZN12CSortedStepsD1Ev=0x08e5f5dc _ZN21CConstituentTraversorC1EP16CConstituentNodePK16STraversalSource=0x08e60620 _Znwj=0x0807e738 __movstrSI12_i4=0x0804d180 _ZN14STraversalStepC1Ev=0x08e5ebd0 _ZN14STraversalStepC1EP16CConstituentNodeS1_S1_=0x08e5ebe6 _ZN15STraversalStateC1EiP8CUnifierP16CConstituentNodeS3_=0x08e5ec12 _ZN14CTraversalListC1Ev=0x08e5f39c _ZN10CStepQueueC1Ev=0x08e5f3d8 _ZN13CStateHistoryC1ERP16CConstituentNodeR10STraversalR10CStepQueue=0x08e5ec2a _ZN16CConstituentNodeC1Ev=0x08e727a8 _ZN8CUnifierC1EP16CConstituentNodeS1_=0x08e61218 */
+/* asmtree-syms: _ZN12CSortedStepsC1EPFiRK14STraversalStepS2_Ei=0x08e5f6cc _ZN12CSortedStepsD1Ev=0x08e5f5dc _ZN21CConstituentTraversorC1EP16CConstituentNodePK16STraversalSource=0x08e60620 _Znwj=0x0807e738 __movstrSI12_i4=0x0804d180 memcpy=0x08049910 _ZN14STraversalStepC1Ev=0x08e5ebd0 _ZN14STraversalStepC1EP16CConstituentNodeS1_S1_=0x08e5ebe6 _ZN15STraversalStateC1EiP8CUnifierP16CConstituentNodeS3_=0x08e5ec12 _ZN14CTraversalListC1Ev=0x08e5f39c _ZN10CStepQueueC1Ev=0x08e5f3d8 _ZN13CStateHistoryC1ERP16CConstituentNodeR10STraversalR10CStepQueue=0x08e5ec2a _ZN16CConstituentNodeC1Ev=0x08e727a8 _ZN8CUnifierC1EP16CConstituentNodeS1_=0x08e61218 */
+extern "C" void *memcpy(void *target, const void *source, unsigned size);
 void *operator new(unsigned size) throw();
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
@@ -37,6 +38,7 @@ void visitRoot(CConstituentNode *root, CConstituentNode *node) __asm__("FUN_08e5
 CConstituentNode *getCastable(CConstituentNode *node) __asm__("FUN_08e5ec64");
 int isFinished(CUnifier *unifier) __asm__("FUN_08e5ebc0");
 void releaseFrozenNodes() __asm__("FUN_08e76b70");
+void undoFrozenNodes() __asm__("FUN_08e76c2c");
 void undoVisit(CConstituentNode *path, CConstituentNode *node) __asm__("FUN_08e76fcc");
 
 struct STraversal {
@@ -47,6 +49,7 @@ struct STraversal {
 struct STraversalStep {
     STraversalStep();
     STraversalStep(CConstituentNode *path, CConstituentNode *node, CConstituentNode *first);
+    void release() __asm__("FUN_08e5ee1c");
 
     CConstituentNode *m_path;
     CConstituentNode *m_node;
@@ -70,10 +73,14 @@ struct STraversalState {
 class CTraversalList {
 public:
     CTraversalList();
+    int count() const { return m_count; }
     void append(const STraversalState &state) __asm__("FUN_08e60490");
+    const STraversalState &last() __asm__("FUN_08e5f4e4");
+    void pop() __asm__("FUN_08e5eeae");
 
 private:
-    int m_0[7];
+    int m_count;
+    int m_4[6];
 };
 
 class CStepQueue {
@@ -84,6 +91,8 @@ public:
     void remove(int first, int last) __asm__("FUN_08e60268");
     void insert(int index, int amount, const STraversalStep *steps) __asm__("FUN_08e5f944");
     void prepend(const STraversalStep &step) { insert(0, 1, &step); }
+    const STraversalStep &last() __asm__("FUN_08e5f44c");
+    void pop() __asm__("FUN_08e5ee94");
 
 private:
     int m_count;
@@ -145,6 +154,8 @@ public:
     void saved() __asm__("FUN_08e5f098");
     int accept() __asm__("FUN_08e5fa80");
     int fail() __asm__("FUN_08e5fbe8");
+    void restore(const STraversalState &state) __asm__("FUN_08e5f228");
+    int proceed() __asm__("FUN_08e5fba8");
 
 private:
     CConstituentNode *m_root;
@@ -200,6 +211,33 @@ int CConstituentTraversor::resume()
     m_states.append(STraversalState(amount, m_current.m_unifier, m_path, m_current.m_node));
     saved();
     return start(step.m_path, step.m_node, step.m_first);
+}
+
+int CConstituentTraversor::accept()
+{
+    int isFrozen = 0;
+    if (m_current.m_unifier && isFinished(m_current.m_unifier)) {
+        undoFrozenNodes();
+        isFrozen = 1;
+    }
+    saved();
+    if (!m_states.count())
+        return 2;
+    STraversalState state = m_states.last();
+    m_states.pop();
+    if (!getFeatureEntry(m_path)->m_values.isReferenced())
+        hbAssertFailed(546, sourceFileConstituentTraversor);
+    if (!isFrozen)
+        m_steps.prepend(STraversalStep(m_path, m_current.m_node, 0));
+    int count = state.m_0[2];
+    while (count) {
+        STraversalStep step = m_steps.last();
+        count--;
+        step.release();
+        m_steps.pop();
+    }
+    restore(state);
+    return proceed();
 }
 
 int CConstituentTraversor::run()
