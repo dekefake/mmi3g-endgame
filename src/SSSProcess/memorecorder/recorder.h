@@ -70,6 +70,17 @@ struct sRecorderParams {
     struct sRecorderEncoder *encoders;
 };
 
+enum sRecorderState {
+    REC_IDLE,
+    REC_WAIT_START,
+    REC_RECORDING,
+    REC_PAUSED,
+    REC_STOP,
+    REC_FINISH,
+    REC_ABORT,
+    REC_EXIT
+};
+
 struct sRecorder {
     void *cdispatcher;
     void *configMgr;
@@ -78,8 +89,8 @@ struct sRecorder {
     void *matrix;
     struct sRecorderAmx *amx;
     void *encoderMgr;
-    unsigned int state;
-    unsigned int stateSaved;
+    enum sRecorderState state;
+    enum sRecorderState stateSaved;
     void *mutex;
     void *semaIdle;
     void *semaEncoder;
