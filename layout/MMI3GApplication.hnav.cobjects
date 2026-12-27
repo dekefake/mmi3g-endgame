@@ -11563,6 +11563,7 @@ split src/MMI3GApplication/mapviewer/CGTexTileRenderer_update.cc
 split src/MMI3GApplication/mapviewer/CGCityModelRendererBase_visibility.cc
 split src/MMI3GApplication/nav/CGyroKalman_plausibility.cc
 split src/MMI3GApplication/nav/CGyroKalman_gps.cc
+split src/MMI3GApplication/nav/CGyroKalman_process.cc
 split src/MMI3GApplication/mapviewer/CGMapProjection_update.cc
 split src/MMI3GApplication/mapviewer/CGCityModelRendererBase_update.cc
 split src/MMI3GApplication/nav/gra_iz_intersection.cc

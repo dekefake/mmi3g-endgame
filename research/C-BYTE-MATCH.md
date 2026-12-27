@@ -14973,3 +14973,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   shared variable, or two without the copy, gives other registers all over the function. (`CGraIZCollector::insertVector`)
 - **The same callee-saved register holds the 0 of one member store and the 1 of a later one**: a flag local, `int isIgnoring = 0; ... isIgnoring = 1;
   m_isIgnoring = isIgnoring;`; cse takes the first zero from it. (`CGraIZCollector::insertVector`)
+- A local first set to a constant (`int isValid = 1;`) has its live length doubled by `update_equiv_regs`, so it loses the
+  first callee-saved register to a rival with fewer uses. If the original gives it that register, the check sits in two
+  variables: `isPlausible = 1; if (bad) isPlausible = 0; x = call(); int isValid = isPlausible;`. Both end in one register.
+- `t = a; t -= b;` and `t = a - b` give the same instructions but swap the two load registers.
