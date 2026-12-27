@@ -3829,13 +3829,11 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Hydra server (0x80b)
 
-- Parked in `CGFileResource`: `080b2348` (`create`: the trace context and the `resource` reference swap r11 and r12),
-  `080b27b8` (`pending`: the busy count in the trace is loaded with `@(r0,r8)`, ours reuses the base register of the test
-  above it), `080b28ec` (`read` without check: the `length` argument stays on the stack and the `TimerTimeout_r` address in
-  r9, ours the other way round). Ruled out: early returns, `do`/`while (0)`, local copies, getters, `volatile`.
-- Parked in `CGMostFileResourceLocator`: `080b4124` (`found`): the address of the sized `CHBString` constructor and
-  `&length` swap r8 and r12, and the second `readString` recomputes `&length`. Ruled out: wrapper inlines, pointer
-  parameters, `int` length, declaration order.
+- Parked in `CGFileResource`: `080b2348` (`create`: the trace context and the `resource` reference swap r11 and r12; ruled
+  out: early returns, `do`/`while (0)`, local copies, getters, `volatile`). `080b28ec` (`read` without check, own `.rodata`
+  for `10000000000ULL`): 26 lines, order only: the two halves of the 64-bit position are stored on the stack in front of the
+  loads of the other arguments, the original stores them behind (`pread64` and the trace). It needs strict aliasing, a second
+  variable for the position, `bool status = TimerTimeout_r(...) >= 0` and a second timeout variable set to 0.
 - Parked in `CGnLogTraceAdministration`: `080b5d7c`
   (`traceAssert`) and `080b5f08` (`trace`: the two halves of the `length >= 0 & length <= available` test swap r1 and r2).
   Ruled out: operand order, `bool`/`int` helpers, locals, macros, minimum helpers, loop forms.

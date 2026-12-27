@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN10CGResourceC2ERK9CHBStringy=0x080b3fc4 _ZN10CGResourceD2Ev=0x080b4008 _ZN14CGFileResourceC1EP27CGFileResourceAdministratorRK9CHBStringyS4_x=0x080b2210 _ZN14CGFileResourceD1Ev=0x080b228c _ZN14CGFileResourceD0Ev=0x080b22e4 _ZTV14CGFileResource=0x093dcd9c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN12CHBMutexPairD1Ev=0x080847ec strcmp=0x0804bcd4 _Znwj=0x0807e738 _ZdlPv=0x0807e414 */
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #include "CGFileResource.h"
@@ -17,6 +17,7 @@ int close(int handle) __asm__("FUN_0804d12c");
 extern const CGnTraceContext traceDestroy __asm__("d_093dd4dc");
 extern const CGnTraceContext traceOpen __asm__("d_093dd4e8");
 extern const CGnTraceContext traceCheck __asm__("d_093dd4f4");
+extern const CGnTraceContext tracePending __asm__("d_093dd500");
 extern const CGnTraceContext traceReadJob __asm__("d_093dd518");
 extern const CGnTraceContext traceRead __asm__("d_093dd524");
 extern const CGnTraceContext traceExecuteOpen __asm__("d_093dd530");
@@ -33,6 +34,8 @@ extern const char textCanNotAddTask[] __asm__("s_093dd05c");
 extern const char textIsReady[] __asm__("s_093dd088");
 extern const char textNotInStateToCheck[] __asm__("s_093dd0b0");
 extern const char textCanNotCreateCheckTask[] __asm__("s_093dd0c8");
+extern const char textPending[] __asm__("s_093dd10c");
+extern const char textCanNotCreateCloseTask[] __asm__("s_093dd130");
 extern const char textOpen[] __asm__("s_093dd2d0");
 extern const char textCanNotOpenFile[] __asm__("s_093dd2e8");
 extern const char textHandleMemberValid[] __asm__("s_093dd2fc");
@@ -131,6 +134,30 @@ void CGFileResource::check()
         }
     }
     unlockMutex(&m_mutex);
+}
+
+void CGFileResource::pending()
+{
+    CGnTraceScope trace(&tracePending);
+    if (m_state == CGFileResourceState::ClosePending) {
+        if (m_busy > 0) {
+            GN_TRACE(&tracePending, GnInfo, (textPending, m_name.c_str(), m_busy));
+        } else {
+            CGFileResourceTask *task;
+            if (!CGFileResourceTask::create(this, CGFileResourceAction::Close, task)) {
+                GN_ASSERT(&tracePending, GnError, 778, textStatus, (textCanNotCreateCloseTask));
+            } else {
+                if (!m_administrator->m_taskQueue->addTask(task)) {
+                    GN_ASSERT(&tracePending, GnError, 787, textStatus, (textCanNotAddTask));
+                } else {
+                    m_busy++;
+                    m_state = CGFileResourceState::Closing;
+                    return;
+                }
+                task->destroy();
+            }
+        }
+    }
 }
 
 bool CGFileResource::read(int jobIdentifier, long long offset, unsigned length, void *buffer)

@@ -13613,3 +13613,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   not teach it that.
 - `mov #1,rN` a second time on one path: the flag was cleared in between (`isNew = false` before the inner tests); the dead store
   goes away, the second load stays.
+- An address or value shared through one register in ours and computed again in the original (`mov r8,r7` against `mov r15,r7;
+  add #64,r7`), or a second load through `r0`: try `-fno-rerun-cse-after-loop` (or drop it) before touching the source, and
+  recheck the rest of the class with it; a class that matched without the flag may match with it as well.
+- `(unsigned)(x >> 32)` leaves a `nop` behind the load for `unsigned long long`, none for `long long`.
