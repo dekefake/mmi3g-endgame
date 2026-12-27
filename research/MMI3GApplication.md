@@ -3053,9 +3053,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 - Parked: `08c57460` (CHBParaString::readFromStream, otherwise as `validateStream` plus a copy into a `CHBMessageStream`): one
   instruction differs in the decoder call, firmware forms the temporary string's address (`add #32,r8`) before loading the
   `CHBString::operator=` literal; needs `int length = read - 2` and a local `CHBString`; ruled out: temporaries, references, the test order.
-- Parked: `08c56588` (CHBMOSTControlClientBase::onMessage: kinds 0x202/0x203 attributes, 0x204/0x205 request results, 0x200/0x201
-  results, then `vf11(id)`): firmware keeps the broker in `r5` and the message in `r1`, ours the broker in `r2`; the result is read
-  through `broker + 64 + 56`; ruled out: a broker local, declaration order, inverted guard, accessors by value and by reference.
 - Skipped: `08c53250`-`08c53e2c` (11 functions before the MOST framework) are browser text-style code.
 
 - `08784ef0` (`CPIPodPlayerPresCtrl` constructor: base `087ad560(this, config)`, `08463170(this + 32)`, four vptrs,
@@ -4080,7 +4077,6 @@ Parked functions, each complete in logic; the differences are what is left after
   - `08ca17d8` `requestFreeContainer` (2 lines): load order of `base` and `end`. Ruled out: operand order, pointer types, helpers.
   - `08ca16d4` `requestGetSingleContainer` (-16 +15): the firmware keeps `&accessor` in `r9` from the block's start. Ruled out:
     references, pointers, inline setters, destructor forms.
-- Atlas (`CAtlasSurfaceModule.cc`, `CAtlasContainerJob.cc`):
 - Geometry (`coordinateDistance.cc`):
   - `08ca8144` `distanceBetween` (1 line): load order of the two `m_x`. Ruled out: locals, inline helper, nested ifs.
 - Gdb (`CGdb*.cc`):
