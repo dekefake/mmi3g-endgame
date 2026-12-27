@@ -5225,6 +5225,7 @@ split src/MMI3GApplication/tuner/CGAMFMTunerDevCtrl.cc
 split src/MMI3GApplication/tuner/CGAMFMTunerDevCtrlCtor.cc
 split src/MMI3GApplication/tuner/CGRequestFSM.cc
 split src/MMI3GApplication/tuner/CGEngineeringFSM.cc
+split src/MMI3GApplication/tuner/CTunerExclusiveFSM.cc
 split src/MMI3GApplication/tuner/CTunerRegionList.cc
 split src/MMI3GApplication/nav/locationElementTypeName.cc
 split src/MMI3GApplication/nav/CCdmLoaderStaticInit.cc

@@ -13589,3 +13589,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   gave `result` its eighth reference (`floor_log2` 3), so it was allocated before `this` (`CHBGWavePlayer::validate`).
 - `x() + x()` for an inline getter keeps a separate load that `x() * 2` merges before allocation; it changes the registers of the
   whole function even though the code is the same `add rN,rN` (`CHBGWavePlayer::fillContinous`).
+- Constant stores to one array schedule early, stores to separate scalar members late: when one store of a run of equal ones lands
+  in a later delay slot, make all of them elements of a single array.
+- A constant shared by two far stores that ours reloads: its register loses to another one by live length, which counts double for
+  constants. Moving the later store to the front of the body is enough (sched2 puts it back).
+- `mov.l r1,@(8,r12)` with `r12 = this + 124` means a member at 132 stored through `this`, not through an inlined sub-object method.
