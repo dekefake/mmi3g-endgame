@@ -6,13 +6,13 @@
 
 void fpga_2dengine_init(fpga_t *fpga)
 {
-    float *color = fpga->engineColor;
+    real_color_t *color = &fpga->engineColor;
     volatile engine_regs_t *engine = fpga->regs.engine;
 
-    color[0] = -1.0f;
-    color[1] = -1.0f;
-    color[2] = -1.0f;
-    color[3] = -1.0f;
+    color->red = -1.0f;
+    color->green = -1.0f;
+    color->blue = -1.0f;
+    color->alpha = -1.0f;
     fpga->queueSize = engine->queueFree;
 }
 
@@ -267,15 +267,15 @@ void fpga_2dengine_update_color(rend_ctx_t *rend)
 {
     fpga_t *fpga = rend->fpga;
     draw3d_ctx_t *draw = rend->draw;
-    float *color = fpga->engineColor;
+    real_color_t *color = &fpga->engineColor;
 
-    if (draw->color[0] == color[0] && draw->color[1] == color[1] && draw->color[2] == color[2]
-        && draw->color[3] == color[3])
+    if (draw->color[0] == color->red && draw->color[1] == color->green && draw->color[2] == color->blue
+        && draw->color[3] == color->alpha)
         return;
     fpga_2dengine_set_color(rend->ctx, color_real_to_packed(rend->surface->format, draw->color[0], draw->color[1],
                                                             draw->color[2], draw->color[3]));
-    color[0] = draw->color[0];
-    color[1] = draw->color[1];
-    color[2] = draw->color[2];
-    color[3] = draw->color[3];
+    color->red = draw->color[0];
+    color->green = draw->color[1];
+    color->blue = draw->color[2];
+    color->alpha = draw->color[3];
 }

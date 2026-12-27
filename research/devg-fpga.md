@@ -26,8 +26,6 @@ with firmware asm for what is not in C yet.
 - `fpga_ctx_blit` (context.c): 1044 for 1040 bytes. Same blocks; the original loads `map->stride` only after the division and
   spills it, and other registers rotate from there. Nested, combined and separate conditions, `goto` placements and the
   position of the `stride` copy were tried.
-- `fpga_2dengine_init` (engine2d.c): 48/48 bytes, 4 halfwords: the store to `engineColor[0]` comes after the address of
-  `engineColor[1]` is computed. Pointer, index and increment forms and the place of the `engine` load were tried.
 - `fpga_2dengine_draw_aa_line` (engine2d.c): 752/752 bytes, 8 halfwords in the steep branch: place of the 0x8000 load before
   the direction test. Statement orders and separate variables for the offset were tried.
 - `clip_edge` (prim.c, static): 248/248 bytes, 14 halfwords: only the registers of the four coordinates. All load orders,

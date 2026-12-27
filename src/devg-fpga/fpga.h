@@ -477,6 +477,13 @@ typedef struct buffer_config {
     int slow;
 } buffer_config_t;
 
+typedef struct real_color {
+    float red;
+    float green;
+    float blue;
+    float alpha;
+} real_color_t;
+
 struct fpga {
     struct disp_adapter *adapter;
     int allocated;
@@ -526,7 +533,7 @@ struct fpga {
     int vcapStartX;
     int vcapStartY;
     unsigned captureSize;
-    float engineColor[4];
+    real_color_t engineColor;
     unsigned queueSize;
     int busy;
     unsigned queueFree;
