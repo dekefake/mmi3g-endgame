@@ -15251,3 +15251,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **An address loaded again in a loop where ours shares it across iterations**: the loop has a second path to its head. `int isDone = 0;
   if (match) { ...; isDone = 1; } if (isDone) break;` gives it, where a direct `break` lets `gcse` share the address (`findTouchPoint`, 40 to 3).
 - `cmp/ge` in a loop test where ours has `cmp/gt`: the bound comes from an inline accessor (`i < databaseCount(manager)`).
+- **`mov #0,r0` ahead of the frame `add` in a function that ends in a call** (sched2 would sort them the other way round): the body stands in an endless loop
+  that returns, `for (;;) { CHBTrace trace(&info); return 0; }`. The loop leaves no code, but its notes stay in front of the epilogue and the
+  scheduler moves nothing across them. `do { } while (0)` leaves none. (`CPDTCPNvidiaDSPCommunicationChannel::write`)
+- **`this` avoids r5 and r6 in a function that seems to take no arguments, though both look free**: it has parameters and passes them on in one arm, where they need
+  no instruction (`if (m_view) m_view->read(request, view); else result(3, m_none);`). Look at how its callers load r5 to r7. (`CADBStub::readView`)

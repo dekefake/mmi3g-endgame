@@ -2463,20 +2463,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   read through inline `const int &` accessors (`mov.w #K,r0; mov.l @(r0,rN)` per field, where plain members share an
   `add` base); a `CVMValue` returned by value bound to a `const CVMValue &` keeps the virtual call; byte compares of
   several fields merge into one masked word compare when written as `a.x != b.x || ...` in the `if` itself.
-- Parked: `0887e638`, `0887e744` (`c = this->f548 (f544); if (c) c->vt[15](c); else 0887e5bc (0887e67c)(this, 3 by
-  reference, this + 0x4fc);`): the firmware keeps `this` in r2 and copies it to r6 for the third argument, ours puts it
-  in r6 from the start. A local `this` copy, an inline helper, `(char *)this + 0x4fc` and no `c` local give the same.
-  Also ruled out: the third argument as a real member by reference, through a reference or pointer local, an inline
-  getter, a base class at `+0x4fc` passed as `*this`, a static callee taking `this`, a `const int` local for the 3, an
-  early `return`. The callees are `ViewResult2nd`/`ViewResult(const int &, const T &)`. In ours expand loads `r4 = this`
-  first and combine folds the data address into the `r6` load after it, so `this` dies there and is tied to r6; the
-  firmware needs the `r6` value set while `this` is still live. A reference or pointer local declared inside the `else`
-  arm, an inline `data()` getter, an `int` local for the 3 and a `self` copy are all folded back the same way.
-  Retry 881ex: the initial RTL is `P = this + 0x4fc; r4 = this; r5 = &temp; r6 = P`. Ours folds `P` into the `r6`
-  load, so `this` dies there and global-alloc gives it r6; in the firmware `P` itself was tied to r6, which is then live
-  while `this` is, so `this` took r2. So combine was refused for `P`: a second use of it, or a set it cannot move.
-  Ruled out: the address taken before the test (it is then computed there), a pointer assigned in both arms, the
-  `second()` getter, an early `return` with `const` locals, the arms the other way round, a conditional expression.
 - Parked: `08874414` (`CCarServicePresCtrl` constructor; bases at 0, 20, 0x1a0 (named "OnOffPresCtrl", second vptr
   at 0x1b0), 0x1bc, 0x1cc, 0x1dc, 0x1ec, 0x1fc as in `car/CCarServicePresCtrl_dtor.cc`; models at 0x20c/0x210/0x214
   from 087ea540/08874308/0884d544 with the `+0x1cc` listener, nine zero words, zero 0x23c/0x240, persistence and key
@@ -2914,7 +2900,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     A never-running loop (`while (false) { }`) before, between or after the id and length reads gives 8 lines, a block
     around the three statements and a two-step `received` 4.
     Retry 881ex, read only: the firmware's order is what an unfolded argument gives (`id = sext(data[0])` in its own
-    pseudo tied to `r5`, so its instruction keeps the lower number). `0887e638`/`0887e744` show the same: the data
     address there is not folded into the `r6` load either. Combine links a use only to a set in the same basic block
     and refuses a set with a second use, so look for one of the two between the argument's evaluation and the call.
 - Not functions: `088f16f0` (static initialiser), `08926694` (tail of `08926644`).
@@ -3056,16 +3041,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 ## MOST devices, media clients and HMI clients (0x8706000-0x876ffff)
 
 - Parked:
-  - `08739e6c`, `08739ecc` (a trace, then `return 0`): `mov #0,r0` comes before the frame `add`, ours after it. Ruled out:
-    return types, inline bodies, result variables, dead loops and branches, buffer kinds and the scheduling flags.
-    Retry: `char buf[8]` (`buffer[532]`) gives the frames, and the order is then the only difference. sched2 ranks
-    `mov #0,r0` (type `move`, latency 0) below the epilogue `add` (latency 1) whenever both are in one block, as in
-    the matched `open()` at `08739e9c`, so the firmware had the return value at the end of one basic block and the
-    epilogue in the next: the return label had a second predecessor that is gone from the final code. `-m3` (no SH4
-    pipeline model) matches `08739e6c` by accident and not `08739ecc`. Ruled out: a destructor that stores into a local
-    declared before the trace, dead stores of the arguments into a local struct, an empty `for`, `switch`, `goto`
-    to a label before the `return`, a nested scope with the result outside, `volatile` locals, a result read back
-    from a local array or struct.
   - `08767fb8` (`CMediaClient` constructor): `CMediaClient::CMediaClient() {}` added to `mme/CMediaClient.cc` (C1 at the
     address) matches except one pair: the offset 620 is loaded into `r0` after the vtable pointer, ours before it. Both
     loads are moved next to the store by local-alloc (`update_equiv_regs`) in the order of the store's `REG_DEAD` notes,
