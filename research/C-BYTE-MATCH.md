@@ -14630,3 +14630,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A read through the object in a loop where ours goes through the strength-reduced pointer of an earlier read** (`CGMapJVView::onMessage`): a label that
   still exists at the loop pass must lie behind the definition of the object. A dead `if` gives it only if its variable is used elsewhere in the function (else
   it is gone before). What the dead `if` reads counts too: it takes part in the reduction and sets the order of the pointers' inits.
+- **A shared call or string address spilled and reloaded where the firmware keeps it in a register, or the other way round** (`requestSetActiveMedia`): the
+  sharing chain of classic gcse has to break at one statement. Put a dead `if (x) i = 0;` (`i` used elsewhere) ahead of each statement in turn, one
+  variant each: a scripted sweep finds the spot in under a minute, and any place in the same stretch gives the same code. Repeat the store order sweep afterwards.

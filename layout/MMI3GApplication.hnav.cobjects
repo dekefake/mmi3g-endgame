@@ -258,6 +258,7 @@ split src/MMI3GApplication/browser/CBrowserPresCtrlFwd.cc
 split src/MMI3GApplication/browser/CBrowserPresCtrlTrace.cc
 split src/MMI3GApplication/browser/CSGBrowserImplCall.cc
 split src/MMI3GApplication/browser/CSGBrowserImplFwd.cc
+split src/MMI3GApplication/mme/CPMMEMediaRecorderPresCtrl_activeMedia.cc
 split src/MMI3GApplication/mme/SGMmeExploreEntryList.cc
 split src/MMI3GApplication/browser/CSGBrowser.cc
 split src/MMI3GApplication/browser/CSGBrowserPayload.cc
