@@ -51,7 +51,7 @@ int CGraIZRouteExpander::expand(CGraIZRoute *const route, unsigned int from, uns
             m_points[m_count].m_layer = m_info.m_layer;
             m_count++;
             m_length += lengthOf(&m_info, &m_info.m_end);
-            m_hasTunnel = m_hasTunnel | m_info.m_isTunnel ? 1 : 0;
+            m_hasTunnel = m_hasTunnel | m_info.m_flags2.m_isTunnel ? 1 : 0;
             if (from == to) {
                 m_points[m_count].m_x = m_info.m_end.m_x;
                 m_points[m_count].m_y = m_info.m_end.m_y;
