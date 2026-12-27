@@ -659,9 +659,7 @@ they wait for a separate agent with a fresh approach.
   of line, reproduced with a tag ctor `NvHmsf(Zero) { Set(0,0,0,0); }`; `==`/`!=` share a `bool r = false; if (...)
   r = true;` helper. Files whose functions are all mangled members define the layout names with global `.set`, and are
   checked with `AH_FN=<mangled> out/ah_ms.sh` (first.sh finds no layout function).
-- NV demux core (`nv_dmx_core.cc`, `nv_dmx_close.cc`): **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `FUN_08113d40` (open, `src/io-media-nvidia/park/nv_dmx_open.cc`):
-  flat init of ~50 fields; the original saves r8-r12 and uses three zero registers. Source in its emitted store order is
-  closest (221 normalized lines).
+- NV demux core (`nv_dmx_core.cc`, `nv_dmx_open.cc`, `nv_dmx_close.cc`): matched.
   AVI parse/index (`nv_dmx_parse.cc`, `nv_dmx_idx_*.cc`): ctl 0x46c, need 0x470, state 0x474, rate 0x48c, dur 0x49c,
   idx 0x93c (20-byte entries), per-stream lists 0x958-0x978; the ctl-seek helper is a `static inline` per file. The
   need inline (`nv_dmx_parse_hdr.cc`) tests `r == 1` after the `if (c)` call, outside it.

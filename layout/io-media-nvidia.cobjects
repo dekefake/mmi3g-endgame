@@ -966,6 +966,7 @@
 081138a0 src/io-media-nvidia/nv_descriptor.cc
 08113bc0 src/io-media-nvidia/nv_desc_parser_new.cc .gcc_except_table=0837c340
 08113cc0 src/io-media-nvidia/nv_dmx_core.cc
+08113d40 src/io-media-nvidia/nv_dmx_open.cc
 08113e60 src/io-media-nvidia/nv_dmx_close.cc
 08113fc0 src/io-media-nvidia/nv_dmx_parse.cc
 08114120 src/io-media-nvidia/nv_dmx_parse_hdr.cc

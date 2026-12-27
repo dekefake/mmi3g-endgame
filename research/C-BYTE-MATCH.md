@@ -15261,3 +15261,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - Two variables a few percent apart in global allocation (`23.lreg` has refs and insns, priority = log2(refs) * freq / insns): list
   which arms mention only the one that must lose, and mark those unlikely. An if-chain with `__builtin_expect` on both
   tests did what no expect on a `switch` could (`FUN_081711a0`).
+- A block of plain stores where one store comes earlier than its register order allows: read the priorities in the `-dR -fsched-verbose=6` dump. A store
+  that is exactly one step more urgent has another store depending on it, so both fields are `volatile` (`nv_dmx_open`, 24 to 5).
+- `a = b = 1.0` keeps both addresses alive at once and so allocates other registers than two statements. For a long initialiser, search the statement order
+  by single moves and score registers and masked instructions separately; the last swap went away with one more move.
