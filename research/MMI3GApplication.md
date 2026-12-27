@@ -3498,16 +3498,6 @@ Parked functions, with the best attempt and what was ruled out:
 - `CMediaLauncherWorker` constructor (089c50dc, `/dev/medialauncher`), 4 words: the base register for the two stores after
   the first `FD_ZERO` (`m_running = 1`, the word after it = 0) is r3 where GCC reloads r2. An inline `FD_SET` helper is right.
   Tried: `timeval`-like structs, initialiser lists, store order, inline `FD_ZERO`, the file handle set in the body.
-- `CSGUSBSDC` constructor (089c07f8), 3 words: the first upcast of `self()` (this + 244) is computed in r0 and moved to r4
-  in the delay slot, GCC computes it in r4. Job threads and their `CHBJobId(noJob)` are separate members. Tried: locals of
-  either type, inline wrappers, a member or a free function, an explicit `?:`.
-  Retry 881: the upcast result is a pseudo of its own that global alloc places; its only copy preference is `r4`
-  (the argument), `r0` is a plain preference through the `plus` with the call result. Copy preferences are taken in
-  register number order, so the firmware's pseudo also has `r0` as a copy preference (the result itself copied to
-  it) or `r4` conflicts with it. The second upcast (offset not yet in a register) is the same in both.
-  Retry: also ruled out an inline function or inline member doing the upcast, a listener local (declared with or
-  before the call), a `CSGUSBSDC *` local for one or both calls, a reference wrapper and a `reinterpret_cast` done in
-  place (`r0`, but the null arm goes and `r11`/`r12` swap). Without if-conversion the value is still in `r4`.
 
 ## Browser integration (0x839-0x83c, `browser/CHBEZWorkerThread_*.cc`)
 
