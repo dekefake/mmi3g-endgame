@@ -3545,8 +3545,6 @@ Parked functions, with the best attempt and what was ruled out:
   moves `r0` or the next branch into `r8` afterwards; ours has the first child in `r4` or `r12`. Settled: `nested` preset to 0 per iteration, set to the
   branch in the last `else` of the open case and entered after the `switch`; `s_regionMode != MODE_JOINED && cost < traffic->m_cost`; the search as an
   inline `short` function. Ruled out: 14 forms of that function with 20 of the choice, inline helpers for the choice, single flags.
-- `08266d38` (TMC road expansion, close one road as a route segment): 2, the zero high word of the divisor is loaded before `dmulu.l` instead of after it. In-place 64-bit statements (`scaled *= 2899; scaled /= d; ...`) and direct field reads settle the rest. Ruled out: inline helpers, declaration order, signedness, divisor locals, single flags.
-  the firmware the other way round. The speed needs `unsigned long long scaled` set before the size test.
 - `08264e30` (`CTmcTrackLocationTables`, select tables by country): only four branches differ: the firmware leaves the slots of the two
   regional tests of each loop empty, ours fills them with the first instruction of the target. The loop body starts with a reference to the
   iterator's record. Ruled out: `continue`, accept flags, `?:`, inline helpers, negated `isEmpty`, single compiler passes switched off.

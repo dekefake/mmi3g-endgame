@@ -15750,3 +15750,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Two copies at a loop head in the wrong order (`mov r12,r1` ahead of `mov r11,r3`), `add #1,r11` right before the loop and again in the slot of the jump
   back**: the increment is the first statement of the loop. The delay slot pass took it from the jump's target and moved the label behind it. The
   scheduler still saw it in the block, where the second copy waits for it (`for (;;) { index++; ... }`, `xacFindNeighbours`).
+- The same trick in an `if`/`else`: an instruction in the slot of the branch to the `else` block may have been taken from the head of that block. In the
+  source it belongs there (`scaled = time;` inside the block, not ahead of the test), and the scheduler counted it when it ordered the rest of the
+  block (`CTmcRoadExpansion::finish`: `mov #0,r7` two places later).
