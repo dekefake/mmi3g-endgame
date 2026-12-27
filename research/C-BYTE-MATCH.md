@@ -14318,3 +14318,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Temporaries of the two arms of an `if` have separate stack slots** (ours share one, the frame is smaller): both arms are one statement,
   `!isKnown ? checkFailed(..., CHBFormatString(...).c_str()) : find(address, result);`. An inline method for the arm also moves the `&m_list`
   computation behind the copy of its argument (`CHBProxyMux::proxy`).
+- **A stack slot comes later in the frame than one of a later statement**: a variable whose address is taken first lives in a register and gets its slot
+  after the whole function is expanded, except `char`/`short` variables (promoted) and classes, which get it at once. A byte passed by reference that sits
+  *before* the earlier `unsigned long long id` is a named `unsigned char opType = 7; info.writeByte(opType);`, not `writeByte(7)` (`readABORTACKMessage`).

@@ -3817,9 +3817,6 @@ Parked:
 
 - `_init` (`08048b50`) and `_start` (`0804d300`) are the C runtime's (`crti`/`crtn`, `crt1`), not functions to convert.
 
-- `080ac830` (`CHBFunctionMethod::readABORTACKMessage`): written like `readSTARTRESULTACKMessage` everything matches except the frame: the
-  session id is at 104 behind the byte temporary at 100, ours has the id first. Inline helpers around `indexOf`, `register`, `const_cast` and
-  references ruled out.
 - `080976a0` (137): drafted, cause not found. `08090970` (`CHBDeviceBase` read notification) is the base twin of `CHBDeviceSWDownloadExReadNotification.cc` with a second
   reply path for wrong functions.
 - `080ab7ac` has no `F` entry in `layout/MMI3GApplication.hnav.bodies`.
