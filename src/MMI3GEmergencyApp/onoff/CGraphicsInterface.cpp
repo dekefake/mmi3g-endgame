@@ -302,8 +302,8 @@ Int32 CGraphicsInterface::drawString(char const* pText, Int32 x, Int32 y, T2K* p
     }
     for (i = 0; i < strlen(pText); ++i)
     {
-        UInt32 character = pText[i];
         UInt32 glyph = 0;
+        UInt32 character = pText[i];
         if (character != 0)
         {
             glyph = T2K_GetGlyphIndex(pScaler, character, &error);
