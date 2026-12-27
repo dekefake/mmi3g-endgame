@@ -6570,6 +6570,7 @@ split src/MMI3GApplication/nav/navHeadings.cc
 split src/MMI3GApplication/nav/navLoggerHooks.cc
 split src/MMI3GApplication/nav/RussianPhraseMapInit.cc
 split src/MMI3GApplication/nav/RussianPhrases.cc
+split src/MMI3GApplication/nav/navRussianPhraseDispatch.cc
 split src/MMI3GApplication/nav/RussianStreetWordParts.cc
 split src/MMI3GApplication/nav/RussianNumberParts.cc
 split src/MMI3GApplication/nav/RussianNumber.cc

@@ -13548,3 +13548,14 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   disabled trace, `while (0) CGnTraceNull();` (or `while (0) ;` where the frame has no extra 4 bytes). The empty loop is gone, its loop notes
   stay, and sched2 treats them as a barrier. Try it at the start of a function, then between statements, before searching statement orders
   (`CISLitSearchSlot::openText`, `CGdbRouteKnotKiller` constructor).
+- **`mov rX,rN; add #44,rN; mov.w @rN` for each field where ours steps one register over the fields** (the pointer is dead after): declare the
+  pointer parameter `T *const p` in the definition; the mangled name stays (`CGdbLevel`, `CHBLogDevBase::processMessage`).
+- **Two int parameters in consecutive callee-saved registers, ranked together**: one struct passed by value (`CISLitLocation`).
+- **`mov #1,r1; and rX,r1; tst r1,r1` where ours has `and #1,r0`**: the mask is a local set in an earlier block than the test
+  (`int mask = 1; if ((slot & mask) != 0)`). Calls through a member pointer that GCC 3.4.4 inverts (`xor #1,r0`) match written out this
+  way, over a union of a `long long` and the pair (`navRussianPhraseDispatch.cc`).
+- **`&& result` as the last loop condition folds into `negc`/`and`**: test it through an inline function (`isFound(result)`).
+- **`cmp/hs first,code; bf` or `cmp/hi first,code; bt`**: a direct compare gives the first, `!(first > code) && !(code > last)` the second.
+  In the same way `distance < offset` is `cmp/ge; bt` and `offset > distance` is `cmp/gt; bf`.
+- **Register priorities swapped between a flag and another variable**: merge the flag through itself
+  (`int isClipped = f(); if (isClipped) isClipped = g(); if (isClipped) return 1;`).
