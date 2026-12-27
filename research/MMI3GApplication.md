@@ -3792,8 +3792,8 @@ Parked functions, with the best attempt and what was ruled out:
 - `08087940` (`addServices`): the original loads the constant 1 into `r11` at the top of the loop and again in the
   `state() != Reassigning` branch, and stores it as the argument of `setPower(1)`. A flag set to 1 there, as `int` or
   `bool`, with three forms of the branch, gives no second load.
-- `080ab8e4` (`canCreateSessionRESULTMessage`) has `this` and the parameter set in swapped registers, `080ae940` its result in `r11` instead
-  of `r9`, `080aba70` (`writeSessionResult`) one `extu.w r9,r8` where ours has `extu.w r5,r8`. `const` parameters do not help.
+- `080ab8e4` (`canCreateSessionRESULTMessage`) has `this` and the parameter set in swapped registers,
+  `080aba70` (`writeSessionResult`) one `extu.w r9,r8` where ours has `extu.w r5,r8`. `const` parameters do not help.
 - `080a82e4` (array of records): the branch for size 0 reuses the loaded size as the constant 0.
 - `080abecc`, `080ac30c` (START ACK and STARTRESULT ACK readers): the second `CHBParaTag` local, in another branch, takes the first
   one's stack slot in the original; ours gives it a new one (frame 84 against 60 and 64).
@@ -3856,12 +3856,12 @@ Parked functions, with the best attempt and what was ruled out:
 - Parked in `CGMostFileResourceLocator`: `080b4124` (`found`): the address of the sized `CHBString` constructor and
   `&length` swap r8 and r12, and the second `readString` recomputes `&length`. Ruled out: wrapper inlines, pointer
   parameters, `int` length, declaration order.
-- Parked in `CGnLogTraceAdministration`: `080b5c44` (`write`: remaining length and log buffer swap r9 and r10), `080b5d7c`
+- Parked in `CGnLogTraceAdministration`: `080b5d7c`
   (`traceAssert`) and `080b5f08` (`trace`: the two halves of the `length >= 0 & length <= available` test swap r1 and r2).
   Ruled out: operand order, `bool`/`int` helpers, locals, macros, minimum helpers, loop forms.
 - Parked in the heap classes (`CHeapManagement`, `CHeapJobQueue`, `CHeapObjectBasePointer`, `CHeapMemoryHeap`), all with the right
   structure: `080b7830` (`allocate`: the block that takes the found object sits inside the trace test of the failure assertion),
-  `080b7a00` (`stop`: address of the stopped flag in r9, ours r1), `080b8240` (`insertJob`: with a `const` parameter only
+  `080b8240` (`insertJob`: with a `const` parameter only
   the early return differs, its zero comes from the null job array); `080b9a40` (`find`: `const` pointer parameters bring it
   near), `080b9da8` (`allocate`: the store of
   the type comes before the load of the next object). No optimisation flag changes these.
@@ -4084,9 +4084,9 @@ Parked functions, with the best attempt and what was ruled out:
   tests the size bit in r5, ours uses r0 and r6, and it walks to the market with a pointer. The coded size needs its own variable.
 - `0826b148` (`CTmcRdsDriver`, request switch): equal count; the firmware loads the 1 of the
   header before the flag test. The flag is an `int` tested with `<= 0`. Ruled out: order of the header stores, a local for the 1, `switch`.
-- `0826e56c` (`CTmcServiceTable`, verify the chains): 96 of 93; with `bool isBad` and three `for (...; !isBad && i <= n; i++)` loops only an
-  `extu.b` follows each negated call result, an `int` flag merges the loop conditions. Ruled out: inline negation helpers, `^ 1`, `& 1`, do-while,
-  helpers that return `bool`.
+- `0826e56c` (`CTmcServiceTable`, verify the chains): 3 off; with `bool isBad`, one shared `unsigned i` and three
+  `for (...; !isBad && i <= n; i++)` loops only an `extu.b` follows each negated call result, an `int` flag merges the loop
+  conditions. Ruled out: inline negation helpers, `^ 1`, `& 1`, do-while, helpers that return `bool`.
 - `0826f300` (`xacBuildVectorTree`, collect the vectors at a node, then the null vectors, with two inline helpers): 1502 of 1506, frame equal,
   everything before the null-vector helper equal except delay slots. Shapes that hold: `short level` as the sixth parameter, option bits 0-4
   through an inline `int` helper, `swap16` reading a `short` into an `unsigned` that is swapped in place and cast to `unsigned short`,
@@ -4129,8 +4129,7 @@ Lines that differ in the best draft are in brackets.
   Pointer, reference and accessor forms and no local at all give one or the other.
 - `0828266c`, `082826f0` (10): `r9` and `r10` swapped.
 - `08283580` (15): the chunk version is read again before its `> 8` compare. A `volatile` field and a pointer to the version ruled out.
-- `08282170` (37): 9 with `-fno-gcse`, so an accessor or another variable split is missing. `0828bd5c` (30): the last compare has two
-  `mov #0` results; inline helpers are worse.
+- `08282170` (37): 9 with `-fno-gcse`, so an accessor or another variable split is missing.
 - `082731ec` (50): the original keeps the element pointer in `r8` for the traces and the walk, and adds 28 to the table before it indexes.
   Integer types, byte offsets, a `switch` on the kind and a pointer to the entries ruled out.
 - `082785b0` (90): the variadic trace; the original builds the argument list after the first trace call and keeps the pointers to the saved

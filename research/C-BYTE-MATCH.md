@@ -13542,3 +13542,12 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   predecessor, or if-conversion moves it. Give the function one shared `return -1` at its end that several tests fall through to
   (`if (!a) trace(); else if (!b) trace(); else { ... return 0; } return -1;`, or `if (!f() && g()) return h(); return -1;`). An earlier
   `bra end; mov #-1,r0` is no proof of an own `return`: reorg takes it from the shared block (`xaclib/xacReadNameInfo.c`, `xacSearchAreaName.c`).
+- Two arms that load the same constant (`bt end; mov #0,r1` with another `mov #0,r1` behind it) are separate results that
+  if-conversion merges: `if (a == b) r = 0; else r = 0;` with `-fno-if-conversion` keeps both.
+- `x < 0 ? 0 : x` in one variable becomes a mask (`movt; neg; and`). The branch with `mov r0,r8` stays when the source and
+  the result are two variables: `const short &g = global; short m; if (g >= 0) m = g; else m = 0;`.
+- A callee address that stays in one register across a join, where ours loads it again after the join: try
+  `-fno-cse-skip-blocks`.
+- A first call that sets no argument registers may pass the function's own first parameters. Written as a call without
+  arguments, the parameter has one use less and gets a different register.
+- `T x; const C &c = C(value);` gives the later object the second stack slot when `x` has its address taken first.

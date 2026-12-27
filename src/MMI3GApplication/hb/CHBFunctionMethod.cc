@@ -507,3 +507,19 @@ void CHBFunctionMethod::sendSessionMessage(unsigned long long id, CHBMessageStre
         notifySession(EVENT_SESSION_FAILED, id >> 32, id);
     }
 }
+
+int sendResult(CHBFunctionMethod *method, unsigned long long id) __asm__("FUN_080acf00");
+
+int CHBFunctionMethod::finishSession(unsigned long long id)
+{
+    int finished;
+    if (CHBFunctionBase::m_4[0])
+        finished = sendSessionResult(id);
+    else
+        finished = ::sendResult(this, id);
+    if (CHBFunctionBase::m_4[0])
+        vf40(id);
+    if (!m_keepsSessions)
+        finished = finished && removeSession(id);
+    return finished;
+}

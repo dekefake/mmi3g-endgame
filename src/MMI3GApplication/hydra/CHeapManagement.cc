@@ -82,6 +82,30 @@ void CHeapManagement::start()
     heapUsers++;
 }
 
+bool CHeapManagement::stop(int *status)
+{
+    {
+        CHeapLock lock(heapStartMutex);
+        if (heapUsers)
+            heapUsers--;
+    }
+    if (!status)
+        return false;
+    for (;;) {
+        {
+            CHeapLock lock(heapStartMutex);
+            if (heapStopped)
+                return false;
+            if (!heapUsers) {
+                heapMutex.lock();
+                heapStopped = 1;
+                return true;
+            }
+        }
+        delayThread(100);
+    }
+}
+
 void CHeapManagement::dump()
 {
     for (CHeapMemoryHeap *heap = m_heaps; heap; heap = heap->m_next)
