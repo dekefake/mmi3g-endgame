@@ -380,7 +380,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   frame +12 where ours reuses +0 (the freed date and satellite slots combine). A function-scope date struct or a
   union with the satellite buffer gives +12, but then cse shares `&q` across the QoS block and two more pseudos spill
   (frame 0x16c). The counter as `&&` tests (folds to `movt`/`and`), other field types and cse flags were tried.
-- `CDummyCh5::process` (0x8060864): 40 of 152 (down from 121 of 154) with `o1`/`o2` separate locals and `int ret = 0; return ret;`; left is `mov #0, r8` hoisted above `if (ch5StdTrace == 0)` vs CSE reusing `ch5StdTrace` as 0 inside the `if` (`volatile`, `switch`, CSE flags, `int debugInfo` tried).
 - `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
   returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
 - `CProcessCh5_hfs`:
