@@ -173,7 +173,9 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `src/ndr/park/CInLVM_*.cc` (paste into `CInLVM.cc`):
   `checkVersion` (0x80545d0): 259 of 272; the original keeps `name` in r13 and spills `version`, the result and
   the force flag to a 72-byte frame where ours needs 76. `initializeLVM` (0x8055ac8, mounts each entry of value 0x203bb, waits for `mf64` (+0xf64)
-  between them): 212 of 304; same frame and flow, the hoisted `this + offset` pointers sit in other spill slots.
+  between them): 61 of 304. With the wrong-format error before the "not a buffer" error (nested `else` arms) everything
+  up to `snprintf` matches; left is `if (sendCommand(mdc) == 0) ret = 0;`, which ours if-converts (`subc`/`not`/`and`)
+  and the original branches around (loop and `switch` forms, a second assignment, `-fno-if-conversion` tried).
   `addFiledefs`
   (0x80547e8, `CInLVM_addFiledefs.cc`): 463 of 538, same
   flow; the original keeps the 0x400 constant out of the pending-list loop and spills four address pointers
@@ -513,9 +515,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CDirNode::insert` (0x8086170, adds a path below a directory, creating subdirectories): 79 of 164; the original
   moves the new node into the register of the dead `id` argument (r10) where ours uses r11, and its pool is one
   halfword further on.
-- HFS `open_id` (0x8084bc4, draft `CHfsNodes_openId.cc`, opens a node by hex id or the id directory root): the original
-  lays the no-attribute error out first and repeats the "not found" trace in both failure paths; ours has neither.
-
 - `CIFFDataBlock` (draft `src/ndr/park/CIFFDataBlock.cc`): `Next` (0x807a2b0) 82 of 120: the original loads `mCur`'s zero into r0, the return value, and stores
   `mDecValid = 0` from a fresh zero after the alignment join; `-fno-cse-skip-blocks` gives that, in the source an
   `else mCur = e;` arm comes closest.
