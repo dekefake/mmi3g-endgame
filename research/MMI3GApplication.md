@@ -4438,9 +4438,10 @@ Differences are the number of instructions of the best draft that differ.
 - `08d33728` (`CSortedMap<int, int>::lowerBound`): the `rest` shape of `most/CHBLogDevSearch.cc` with the inlined three-way compare gives
   all but one branch: the firmware leaves the second `bf` without a delay slot, ours fills it with the `cmp/pl` of the loop test. Ruled
   out: other compare bodies, loop forms and flag sets.
-- `08d3fac8` (`CGMapViewImpl::navInfoChanged`): the firmware loads the source state into `r1` and copies it to `r0` for the compare, and
-  keeps the item id in `r1` over the test of the name mode; ours loads into `r0` and reads the id twice. Ruled out: a `switch`, a
-  state reference, an id local, an item reference, ternaries both ways.
+- `08d3fac8` (`CGMapViewImpl::navInfoChanged`): only the read of the source state differs, `mov r3,r0; mov.l @(r0,r1),r1; mov r1,r0` in the firmware,
+  straight into `r0` here. Shape: early returns, `int state`, a reference to the byte array, then `if (state == 2)`; getters that take `unsigned char` for
+  the id, radius and flag; the icon id is `m_nameMode >= 0 ? m_nameMode : radius`. Ruled out for the state: `*&`, pointer, reference and class getters,
+  a base class, `switch`, `volatile`, initialised or reused locals.
 - `08d203e4` (`CGCarPosition` constructor): the firmware writes the tile's x before the two ints ahead of it and reaches 44/48 through
   the register of 72/76. Ruled out: 200 orders of the initialisers and body assignments, `clear()` members, nested structs.
 - `08d20960` (`CGCarPositionData` constructor): the upcast of the timer's listener stays in `r0` in the firmware and moves to `r5`
@@ -4546,7 +4547,8 @@ Differences are the number of instructions of the best draft that differ.
   runs which handler of which part and with which timeout.
 - `08dc4ca0`, `08dc4d38` (7 with `found = -1`, `found = index; break`, `if (found >= 0) insert`, `if (found < 0) set`; only the
   test of `found` is too much, a flag instead puts `set` first; position inserters): the insert block stands right after the loop and is not a tail call, the last `set`
-  is one. `for`, `while`, `continue`, a found flag and an index test after `break` ruled out.
+  is one. `for`, `while`, `continue`, a found flag and an index test after `break`ruled out. A found flag set to 1 with `if (found) insert; if (!found) set` gives the right size and a
+  plain call for `insert`, only the two blocks change places.
 - `08dc1294` (23, `CGSNavFile::responseGetListInfo`): `this` and the `sscanf` pointer swapped, order of three address computations. Result
   inversion, local references, an inline parse helper and declaration places ruled out.
 - `08da6fa4` (228, default views of the map): the frame matches once the point, area and position types have copy constructors. The
@@ -4781,7 +4783,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   a 64-bit local, inline helpers taking the low word or returning the widened mask, a shift pair for the low word, six associations of the three-way
   `and`.
 - `08f11150` (`CLwtTryBestMatchPlus::splitHouseNumber`), 220 instructions against 221: the firmware sign-extends the saved separator (`exts.b r8,r8`) before the second copy and gives it r8. Ruled out: `unsigned char`, `int` and `short` separator, loop over a character local.
-- `08f141e8` (`CLwtTBMRankingList::containsLocation`), 118 instructions against 117: the default case of the switch jumps to the test of the result in the firmware, straight to the return in ours. Ruled out: `do`/`while` loops, result in the loop condition, explicit default.
 
   - `08ef7970` (`mostSendSpeakers` of mmi_most_lang): the pointer into the 16 spoken languages lives in r8 and the language code in r9 in the firmware, the
     other way round here. Ruled out: `if (amount > 0)` guard, pointer loop, forms of the language code.
