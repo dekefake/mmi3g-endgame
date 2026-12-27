@@ -3773,8 +3773,7 @@ Parked functions, each complete in logic; the differences are what is left after
   sender's address is spilled, ours the other way round).
 - `08c8f704` (`CGAtlasGetSurfaceContainersInAreaTask::deliver`): 4 lines left.
 - Parked: `08c9a640` (`CGGdbMostRouteProvider`: r11 and r12 swapped with separate key words; retry with the `m_words` array of `SGRouteKey`).
-- Parked in the GDB route classes: `08c90694` (`requestFreeContainer`: first and third offset swap r5 and r6; pointer orders, casts and
-  inline checks ruled out), `08c93780` (`getLayers`: the route key is stored through `@(r0,r9)`, ours through a pointer),
+- Parked in the GDB route classes: `08c93780` (`getLayers`: the route key is stored through `@(r0,r9)`, ours through a pointer),
   `08c9c26c` (`CGGdbRouteConversionTask::execute`: the sleep-and-leave blocks stay inside the loop, ours move in front of it; all loop
   and exit forms ruled out).
 - Parked: `08c949d4` (`CGGdbController::close`: same instructions, the index and the database's address swap r9 and r10; index types,
