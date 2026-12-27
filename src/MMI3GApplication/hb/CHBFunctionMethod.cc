@@ -18,18 +18,29 @@ int functionIdOf(const CHBFunctionBase *function) __asm__("FUN_0808e864");
 void *operator new(unsigned size);
 
 enum {
+    OPTYPE_STARTRESULTACK = 6,
+    OPTYPE_STARTACK = 8,
     OPTYPE_RESULTACK = 13
+};
+
+enum {
+    SUPPORTS_STARTRESULTACK = 64,
+    SUPPORTS_STARTACK = 256
 };
 
 enum { ERROR_NOT_PROCESSED = 65 };
 
 enum {
+    EVENT_STARTRESULTACK = 9,
+    EVENT_STARTACK = 11,
     EVENT_SESSION_FAILED = 21,
     EVENT_SESSION_EXISTS = 22
 };
 
 extern const CHBTraceInfo traceCanCreateResult __asm__("d_09a6bc50");
 extern const CHBTraceInfo traceCanCreateSessionResult __asm__("d_09a6bc44");
+extern const CHBTraceInfo traceReadStartAck __asm__("d_09a6bc38");
+extern const CHBTraceInfo traceReadStartResultAck __asm__("d_09a6bc2c");
 extern const CHBTraceInfo traceWriteResult __asm__("d_09a6bbfc");
 extern const CHBTraceInfo traceWriteSessionResult __asm__("d_09a6bc08");
 extern const CHBTraceInfo traceReadParams __asm__("d_09a6bc14");
@@ -45,6 +56,11 @@ extern const char msgWriteParameterError[] __asm__("s_093daccc");
 extern const char msgWriteHandleError[] __asm__("s_093dacf0");
 extern const char msgWriteResultError[] __asm__("s_093dad0c");
 extern const char msgWriteNoSession[] __asm__("s_093dad28");
+extern const char msgReadHandleError[] __asm__("s_093dad94");
+extern const char msgStartAckRead[] __asm__("s_093dadb0");
+extern const char msgSessionNotCreated[] __asm__("s_093daddc");
+extern const char msgReadStartResultAckHandleError[] __asm__("s_093dadfc");
+extern const char msgStartResultAckRead[] __asm__("s_093dae18");
 extern const char msgReadParameterError[] __asm__("s_093dad78");
 extern const char msgNoSession[] __asm__("s_093db2a0");
 extern const char msgSessionNotAvailable[] __asm__("s_093db2b8");
@@ -577,5 +593,105 @@ void CHBFunctionMethod::writeSessionResult(unsigned long long id, CHBMessageStre
         }
     } else {
         trace.error(msgWriteNoSession);
+    }
+}
+
+static inline unsigned long long sessionId(unsigned short handle, int receiver)
+{
+    return static_cast<unsigned long long>(receiver) << 32 | handle;
+}
+
+void CHBFunctionMethod::readSTARTACKMessage(CHBMessageStream *stream, int receiver)
+{
+    CHBTrace trace(&traceReadStartAck);
+    if (supports(SUPPORTS_STARTACK)) {
+        CHBParaTag tag(0);
+        if (!tag.read(stream, 0)) {
+            trace.error(msgReadHandleError);
+            return;
+        }
+        unsigned long long id = sessionId(tag.currentValue(), receiver);
+        if (createSession(id)) {
+            CHBMethodSession *methodSession = session(id);
+            if (methodSession) {
+                CHBParameterList *parameters = &methodSession->m_startAckParams;
+                if (validateParams(stream, parameters, receiver)) {
+                    if (tag.read(stream, 0)) {
+                        readParams(stream, parameters);
+                        trace.info(msgStartAckRead);
+                        notifySession(EVENT_STARTACK, receiver, id);
+                    }
+                } else if (!m_keepsSessions) {
+                    removeSession(id);
+                }
+            }
+        } else {
+            trace.warning(msgSessionNotCreated);
+        }
+    } else {
+        CHBParaTag tag(0);
+        if (!tag.read(stream, 0)) {
+            trace.error(msgReadHandleError);
+            return;
+        }
+        unsigned long long id = sessionId(tag.currentValue(), receiver);
+        if (createSession(id)) {
+            setSessionErrorCode(id, ERROR_OPTYPE_NOT_AVAILABLE);
+            CHBMessageStream info;
+            info.writeByte(OPTYPE_STARTACK);
+            setSessionErrorInfo(id, info);
+            sendSessionError(id);
+            removeSession(id);
+        }
+    }
+}
+
+void CHBFunctionMethod::readSTARTRESULTACKMessage(CHBMessageStream *stream, int receiver)
+{
+    CHBTrace trace(&traceReadStartResultAck);
+    if (supports(SUPPORTS_STARTRESULTACK)) {
+        CHBParaTag tag(0);
+        if (!tag.read(stream, 0)) {
+            trace.error(msgReadStartResultAckHandleError);
+            return;
+        }
+        unsigned long long id = sessionId(tag.currentValue(), receiver);
+        if (createSession(id)) {
+            if (clientCount(m_clients) == 0) {
+                setSessionErrorCode(id, ERROR_NOT_PROCESSED);
+                finishSession(id);
+            } else {
+                CHBMethodSession *methodSession = session(id);
+                if (methodSession) {
+                    CHBParameterList *parameters = &methodSession->m_startResultAckParams;
+                    if (validateParams(stream, parameters, receiver)) {
+                        if (tag.read(stream, 0)) {
+                            readParams(stream, parameters);
+                            trace.info(msgStartResultAckRead);
+                            notifySession(EVENT_STARTRESULTACK, receiver, id);
+                        }
+                    } else if (!m_keepsSessions) {
+                        removeSession(id);
+                    }
+                }
+            }
+        } else {
+            trace.warning(msgSessionNotCreated);
+        }
+    } else {
+        CHBParaTag tag(0);
+        if (!tag.read(stream, 0)) {
+            trace.error(msgReadHandleError);
+            return;
+        }
+        unsigned long long id = sessionId(tag.currentValue(), receiver);
+        if (createSession(id)) {
+            setSessionErrorCode(id, ERROR_OPTYPE_NOT_AVAILABLE);
+            CHBMessageStream info;
+            info.writeByte(OPTYPE_STARTRESULTACK);
+            setSessionErrorInfo(id, info);
+            sendSessionError(id);
+            removeSession(id);
+        }
     }
 }

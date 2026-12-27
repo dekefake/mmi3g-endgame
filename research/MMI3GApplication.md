@@ -3793,12 +3793,12 @@ Parked functions, with the best attempt and what was ruled out:
   `state() != Reassigning` branch, and stores it as the argument of `setPower(1)`. A flag set to 1 there, as `int` or
   `bool`, with three forms of the branch, gives no second load.
 - `080a82e4` (array of records): the branch for size 0 reuses the loaded size as the constant 0.
-- `080abecc`, `080ac30c` (START ACK and STARTRESULT ACK readers): the second `CHBParaTag` local, in another branch, takes the first
-  one's stack slot in the original; ours gives it a new one (frame 84 against 60 and 64).
 - `080ad7cc` (method message dispatcher): the same slot problem, and the result in `r13`; 48 lines. The conditions need the `isEither` and
   `isNeither` helpers of `CHBFunctionProperty.cc`. A `reportStatus(status, const int &)` member changes nothing here.
-- `080adb30` (session processing reply): the original keeps `mov #1,r9; tst r9,r9` for the `written` flag, ours threads the test away.
-  `080aded8` (session error): the flags sit in `r9` and `r8` the other way round.
+- `080adb30` (session processing reply, 13 as a member): the flag test survives when an inline `int` helper returns it
+  (`int set = 0; if (tag.setCurrentValue(handle)) set = 1; return set;`); left are the thread and queue address locals in swapped
+  `r9`/`r8` and the stream address of its destructor in a register. `080aded8` (session error, 65): chain `ok = ok && ...` for the flags, whose
+  registers are swapped, and the pending flag is cleared at `188 + 4`.
 - `080a1a9c` (`CHBFunctionPropDynamicArrayOfRecord::writeRecords`): the original starts the record loop and the parameter loop from the
   `position` register, known to be 0 there. A loop starting at `position` gives that in the first loop, with `cmp/pl` instead of `cmp/ge`.
 - `080a6864` (its `vf30`, sending after insertions and deletions): code and branches agree, the registers do not: the original spills
@@ -4111,8 +4111,9 @@ Parked:
   through a `short *` set behind `result->m_count = 2`, everything after the branches names the variables. Ruled out for the last read:
   by reference, by pointer, through an inline helper, counters in an array or a struct, a pointer set again. Draft `0823a090.cc`.
 
-- `080ac830` (`CHBFunctionMethod::readABORTACKMessage`): the second `CHBParaTag` local has its own slot in the original (frame 116), ours
-  shares the first one's (68), the reverse of `080abecc`. `switch`, `do ... while (0)`, early returns and a cleanup `goto` ruled out.
+- `080ac830` (`CHBFunctionMethod::readABORTACKMessage`): written like `readSTARTRESULTACKMessage` everything matches except the frame: the
+  session id is at 104 behind the byte temporary at 100, ours has the id first. Inline helpers around `indexOf`, `register`, `const_cast` and
+  references ruled out.
 - `080af6bc` (6), `080aef60` (46), `080976a0` (137): drafted, cause not found. `08090970` (`CHBDeviceBase` read notification) is the base twin of `CHBDeviceSWDownloadExReadNotification.cc` with a second
   reply path for wrong functions.
 - `080ab7ac` has no `F` entry in `layout/MMI3GApplication.hnav.bodies`.
