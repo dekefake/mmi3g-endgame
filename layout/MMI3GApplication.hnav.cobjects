@@ -6127,6 +6127,7 @@ split src/MMI3GApplication/nav/CNavRGManeuverElementList_stream.cc
 split src/MMI3GApplication/nav/CNavRISegmentDescriptionList_stream.cc
 split src/MMI3GApplication/nav/CNavSignPostList_stream.cc
 split src/MMI3GApplication/nav/CNavSpeakerList_stream.cc
+split src/MMI3GApplication/nav/CNavSpeakerListRingSp.cc
 split src/MMI3GApplication/nav/CNavTrackpointList.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfoList.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfoList_elements.cc
