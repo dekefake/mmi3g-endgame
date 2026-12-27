@@ -3501,8 +3501,6 @@ Parked functions, with the best attempt and what was ruled out:
 - `080adb30` (session processing reply, 3): written like `sendSessionError`, `if (isSet && tag.write(&stream))`; left is the stream address of its
   destructor (`mov r14,r4; add #4,r4`), which needs a second computation of that address in another block. A helper that also does the write gives it but
   tests its result once more. Ruled out: cse flags, wrappers for the stream, `do`/`while` around the reply.
-- `080a6864` (its `vf30`, sending after insertions and deletions): code and branches agree, the registers do not: the original spills
-  `this + 64` and keeps the session object in `r9`, ours the reverse.
 
     Also ruled out: the loop variable declared or zeroed before the trace object or before the first trace call,
     the `find` result in a local, `< 0`, a `const` key, copy-initialised key, a reference to the key, the key's halves

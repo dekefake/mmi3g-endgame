@@ -72,6 +72,8 @@ public:
     CHBTagList();
     ~CHBTagList();
     void append(const unsigned short &tag) __asm__("FUN_08064768");
+    void resize(int count, const unsigned short &fill) __asm__("FUN_0806b6c8");
+    void clear() { resize(0, 0); }
     int count() const { return m_count; }
     int indexOf(const unsigned short &tag) const __asm__("FUN_080642d0");
 
@@ -105,6 +107,7 @@ class CHBFunctionPropDynamicArrayOfRecord : public CHBFunctionPropDynamicArray {
 public:
     CHBFunctionPropDynamicArrayOfRecord();
     virtual ~CHBFunctionPropDynamicArrayOfRecord();
+    virtual int vf30() __asm__("FUN_080a6864");
     virtual void statusSent() __asm__("FUN_080a25b4");
     virtual void beforeStatus() __asm__("FUN_080a2544");
     virtual int canCreateSTATUSMessage() __asm__("FUN_080a5648");

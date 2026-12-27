@@ -15226,3 +15226,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (same function, 24 to 0).
 - **A spilled variable is loaded behind the stores to a local object, ours moves the load up between them**: the object is written through a reference local
   (`CEvent &failure = event;`). Two named objects never conflict for the scheduler, a reference does (`CHBLogFuncMethod::processEvent`).
+- **An assert inside a condition**: a second load of the tested member after `if (m_flag && isSet(m_block, line))` comes from the inline
+  helper's body, which ends the cse path. `m_flag && (m_block || reportMissingBlock(line))` with a helper returning 0 keeps the first load.
+- **A flag set between two initialised locals whose address is taken**: `int *target = &radius; hasSize = 1; *target = 0;` loads the
+  address first and gives the constant its own register instead of sharing an earlier 1.
