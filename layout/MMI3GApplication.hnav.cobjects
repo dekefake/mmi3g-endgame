@@ -6604,6 +6604,7 @@ split src/MMI3GApplication/nav/navRussianPhraseDispatch.cc
 split src/MMI3GApplication/nav/RussianStreetWordParts.cc
 split src/MMI3GApplication/nav/RussianNumberParts.cc
 split src/MMI3GApplication/nav/RussianNumber.cc
+split src/MMI3GApplication/nav/RussianNumberText.cc
 split src/MMI3GApplication/nav/RussianSpeech_init.cc
 split src/MMI3GApplication/nav/RussianLetterTest.cc
 split src/MMI3GApplication/nav/RussianStreetText.cc
