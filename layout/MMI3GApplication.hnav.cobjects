@@ -4135,6 +4135,7 @@ split src/MMI3GApplication/telephony/CSGTelephonyDevicePhoneClientMessages.cc
 split src/MMI3GApplication/gcf/Ctemicmicrophoneapi.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_ref.cc
 split src/MMI3GApplication/gcf/CtemicBthsCtrlApi.cc
+split src/MMI3GApplication/gcf/CtemicBthsCtrlApi_sendStringArray.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_entries.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_lists.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_addressbook.cc

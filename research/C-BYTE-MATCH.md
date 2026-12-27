@@ -15260,3 +15260,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   gets a register across the calls. A small inline accessor that returns the element by reference (`f(edgeAt(list, i))`) gives a hidden copy whose
   address is rebuilt at each use. If a random mutation run finds that splitting out an index helps, an inline function with that index as its
   parameter is the likely source (`CG3DBrunnel::collectKnots`).
+- **Search the tree for the same method name in sibling classes before drafting.** Classes generated from one template (`sendStringArray` of the five
+  `gcf` control APIs) share the body: a matched sibling gave the flag variable, the loop condition and the statement order that register-only tries
+  had missed. Assign every call's result to the shared `rc` too (`rc = f(list); if (rc)`), it settles which variable gets the lower register.
