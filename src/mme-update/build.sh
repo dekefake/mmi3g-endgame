@@ -2,15 +2,10 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 . "$root/tools/fw.sh" "${2:?usage: build.sh <outdir> <firmware>}"
+. "$root/tools/qnxlink.sh"
 fw_place mnt/ifs-root/usr/bin/mme-update
-ifs=$root/firmware/${FW_TREE}ifs-root_41
-original=$ifs/mnt/ifs-root/usr/bin/mme-update
 src=$root/src/mme-update
-sdk=$("$root/tools/qnxsdk.sh")
 out=${1:?usage: build.sh <outdir> <firmware>}
-bu=$BINUTILS_2_16_1
-as=("$bu/gas/as-new" -little)
-ld=$bu/ld/ld-new
 g34=$GCC_3_4_4/gcc
 g295=$GCC_2_95_3/gcc
 inc=$QNX_INCLUDE
@@ -79,7 +74,7 @@ objs+=(_udivsi3_i4.o)
 "$g295/xgcc" -B"$g295/" "${cflags[@]}" -O2 -fno-delayed-branch -msmallpools -S -o slog.s "$QNX_SLOG/slog.c"
 "${as[@]}" --isa=sh4 --no-pad-sections -o slog.o slog.s
 
-python3 "$root/tools/soshdr.py" --sizes-from "$original" "$ifs/proc/boot/libc.so.2" libc.so.2
+qnx_stub sdk13.sizes libc.so.2
 
 "$ld" -EL -m shlelf_nto -dynamic-linker /usr/lib/ldqnx.so.2 -z now -z nocombreloc -o mme-update.elf \
     crt1.o crti.o crtbegin.o "${objs[@]}" libc.so.2 slog.o crtend.o crtn.o
