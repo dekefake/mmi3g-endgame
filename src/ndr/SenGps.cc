@@ -1,5 +1,5 @@
 /* asmtree-syms: _ZTV7CSenGps=0x08095744 _ZN7CSenGpsC1Ev=0x0807bae8 _ZN8CNmeaOutC1Ev=0x0807c62c _ZN13GpsNormalizerC1Ev=0x0807d570 */
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fno-rerun-loop-opt -funswitch-loops -fweb */
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -230,6 +230,117 @@ NmeaMsg *CSenGps::Handle(NmeaMsg *m, int n, NmeaMsg *out)
         KalmanCommand(&p);
     } else {
         return m;
+    }
+    return 0;
+}
+
+int CSenGps::KalmanCommand(Parser *p)
+{
+    char buf[0x100];
+    if (p->expect("KALMAN INIT")) {
+        long lat, lon, heading;
+        int backpol;
+        float factor, bias, wscale;
+        float c3, c2, c1, c0;
+        int tmin, temp, tmax;
+        long tcount;
+        int nbias, npos, ncalib;
+        factor = 0.0f;
+        bias = 0.0f;
+        wscale = 0.0f;
+        lat = 0;
+        lon = 0;
+        heading = 0;
+        backpol = 0;
+        c3 = 0.0f;
+        c2 = 0.0f;
+        c1 = 0.0f;
+        c0 = 0.0f;
+        tmin = 0;
+        temp = 0;
+        tmax = 0;
+        tcount = 0;
+        nbias = 0;
+        npos = 0;
+        ncalib = 0;
+        while (p->m_ok != 0 && !p->atEnd()) {
+            if (p->expect("FACTOR")) {
+                factor = p->floatValue();
+                nbias++;
+            } else if (p->expect("BIAS")) {
+                bias = p->floatValue();
+                nbias++;
+            } else if (p->expect("WSCALE")) {
+                wscale = p->floatValue();
+            } else if (p->expect("POS")) {
+                p->setDelims(" \t\r\n.");
+                lat = p->longValue();
+                lon = p->longValue();
+                npos++;
+                p->setDelims(" \t\r\n");
+            } else if (p->expect("HEADING")) {
+                heading = p->longValue() / 10;
+                npos++;
+            } else if (p->expect("BACKPOL")) {
+                backpol = (short)p->longValue();
+            } else if (p->expect("TCOUNT")) {
+                tcount = p->longValue();
+                ncalib++;
+            } else if (p->expect("TVALUES")) {
+                tmin = (short)p->longValue();
+                tmax = (short)p->longValue();
+                temp = (short)p->longValue();
+                ncalib++;
+            } else if (p->expect("TCOEFF")) {
+                c0 = p->floatValue();
+                c1 = p->floatValue();
+                c2 = p->floatValue();
+                c3 = p->floatValue();
+                ncalib++;
+            } else {
+                const char *tok = p->token(buf, 0x100);
+                senTrace(senTracer(), 3, "unknown: '%s'", tok);
+                p->skipToken();
+            }
+        }
+        senPhalanx->Reset();
+        WheelPol *w = (WheelPol *)((char *)senPhalanx + 0x4cc);
+        int k = backpol;
+        w->mPolarity = k;
+        if (backpol != 0)
+            w->mChanges = 10;
+        if (wscale != 0.0f) {
+            wheelKalman()->ResetState((int)(wscale * 16384.0f));
+            wheelKalman()->InitInput(0);
+        }
+        if (npos == 2)
+            wheelKalman()->SetPosition(lat, lon, heading);
+        if (nbias == 2)
+            wheelKalman()->SetBias(factor, bias, 0);
+        if (ncalib == 3)
+            wheelKalman()->mBiasKalman.SetCalib(tcount, temp, tmin, tmax, c0, c1, c2, c3);
+    } else if (p->expect("SR")) {
+        if (p->m_ok != 0 && p->getChar() == 'S')
+            senPhalanx->Reset();
+        return 1;
+    } else if (p->expect("REVERSE SENSORIC")) {
+        CSenPhalanx *s = senPhalanx;
+        s->mReverse = 1;
+        s->SetReverse(1);
+        senTrace(senTracer(), 3, "Set Reverse Mode ON");
+    } else if (p->expect("NORMAL SENSORIC")) {
+        CSenPhalanx *s = senPhalanx;
+        s->mReverse = 0;
+        s->SetReverse(0);
+        senTrace(senTracer(), 2, "Set Reverse Mode OFF");
+    } else if (p->expect("USE TEMPCALIB")) {
+        senTrace(senTracer(), 2, "use temperatur calibration");
+    } else if (p->expect("ESTIMATE TEMPCALIB")) {
+        senTrace(senTracer(), 2, "estimate temperatur calibration");
+    } else if (p->expect("DISABLE TEMPCALIB")) {
+        senTrace(senTracer(), 2, "disable temperatur calibration");
+    } else if (p->expect("REJECT REAL WORLD DATA")) {
+        senTrace(senTracer(), 2, "real world data rejected / simulation active: %s", p->current());
     }
     return 0;
 }

@@ -14439,3 +14439,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   statements after it follow the whole `if`/`else` chain, not the success arm. The loop pass then moves an error arm in between, which
   if-conversion cannot cross. Replaying the regrename picks showed the arm's place (ndr's `CInLVM::initializeLVM`; `-fno-if-conversion`
   only hid it).
+- **Callee-saved registers rotated over a whole function, and one call elsewhere whose argument is itself a call**: with
+  `trace(tracer(), 3, "..", p->token(buf))` an inlined `tracer()` is loaded before `token()` and needs a saved register across it. The
+  original loading it after the call is `const char *tok = p->token(buf); trace(tracer(), ...);` (ndr's `CSenGps::KalmanCommand`,
+  102 to 0). Look at the few structural lines before the many register ones.

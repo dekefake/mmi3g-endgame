@@ -410,12 +410,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the attribute parameter (12-byte frame, ours 8). `int cnt = n;` ahead of the first `size()` call gives the raw arm's order. The
   parameter gets its own slot when it is copied to a local and a label joins behind the null tests (`int bad = 0; if (...) bad = 1; if
   (bad) return -1;`), but then the raw arm moves inline and `off` is spilled too; references and accessors tried.
-- `CSenGps` drafts in `src/ndr/park/SenGps.cc` (it carries `SenGps.cc`'s declarations):
-  `KalmanCommand` (0x807be68, the `KALMAN INIT` keywords into the sensor's
-  `GyroKalman`, then the SR, sensoric-direction and temperature-calibration commands): with `-fno-rerun-loop-opt` (the
-  file matches with and without it) every instruction is there, 102 halfwords differ by the choice between r12, r13
-  and r2 from the loop test on: the DImode product of the `/ 10` counts as live from the entry in ours and holds
-  r12/r13, as in `CDrLogCodec::Begin`. Division forms, loop forms and all flag pairs tried.
 - `CGpsCheck::Set2` (0x8079a30, draft `src/ndr/park/GpsCheck.cc`, the GPS record with the same-time watchdog and
   the position extrapolation): two parenthesised `&&` pairs keep `fold` from joining the time compares, and a `short` zero for the
   last three time stores gives everything with the file's own flags but the same-time block (8 registers, one load): reload
