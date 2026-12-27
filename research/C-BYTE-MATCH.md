@@ -13521,3 +13521,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A call address, or the argument moves around a call, pick other registers than the original**: flip the callee's return type between `void`
   and `int`; an unused result still sets r0 for regrename. It alone matched ndr's `processOperation` (`addOperand` returns `int`), so sweep
   every callee of a near miss.
+- A loop whose hoisted addresses are allocated in the wrong order (gcse's PRE lifts one of them, loop.c the others) can have a
+  condition in its body that is always true but only a later pass knows it: `if (ret == 0) break;` on a `ret` that only the
+  code behind the loop changes. The branch costs nothing in the output, but keeps PRE from anticipating the call address,
+  so loop.c hoists all of them (dev-sysregs `fpga_attach`).
