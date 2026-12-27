@@ -21,19 +21,10 @@ with firmware asm for what is not in C yet.
 - `fpga_read_pnp_config` (config.c): 868/868 bytes, 123 halfwords: same instructions, but `pnp`, the constant -1, `major` and
   `minor` get other registers and the blocks that fill missing options come in another order. Condition forms, block
   order and initial values were tried.
-- `fpga_ctx_blit` (context.c): 1044 for 1040 bytes. Same blocks; the original loads `map->stride` only after the division and
-  spills it, and other registers rotate from there. Nested, combined and separate conditions, `goto` placements and the
-  position of the `stride` copy were tried.
 - `fpga_2dengine_draw_aa_line` (engine2d.c): 752/752 bytes, 8 halfwords in the steep branch: place of the 0x8000 load before
   the direction test. Statement orders and separate variables for the offset were tried.
   Closest: `value = fy1 - start; start = value + 0x8000;` and then the direction test that sets `offset` to `start` or `-start`; the
   reload of `dirX` takes `r1` instead of `r2`. A constant variable and `offset = 0x8000` first were tried too.
-- `fpga_3d_draw_triangle` (prim.c): 1088 for 1160 bytes. Same steps; the original keeps `head`, `count`, `used`, `first` and
-  `plane` on the stack, the C version keeps `head` and `plane` in registers. Loop forms, test forms and types were tried.
-- `fpga_3d_draw_points` (prim.c): 320 for 312 bytes. The original leaves the converted `y` in `fpul` and converts it into a
-  register at each use. Loop forms, `float` locals and repeated conversions were tried.
-- `fpga_snapshot` (snapshot.c): 1272/1272 bytes: same instructions, but the initialisation of `draw` is scheduled in another
-  order and the reload registers rotate from there to the end. About 130 orders of these assignments were tried.
 - `fpga_dmac_transfer` (dmac.c): 1268 for 1344 bytes. The original places the copy after the final return and keeps the
   misalignment in a saved register. The copy as inline function with early returns or nested tests, the order of the offset
   terms, of the tests for the one-block transfer and the forms of the idle test were tried.

@@ -37,18 +37,22 @@ int fpga_snapshot(disp_adapter_t *adapter, int display, int layer, int x1, int y
         return -1;
     memset(&draw, 0, sizeof(draw));
     draw.rop = ROP_COPY;
-    draw.funcs = funcs;
-    draw.pattern = funcs;
-    draw.adapter = adapter;
     draw.ctx = adapter->ctx;
+    draw.funcs = funcs;
+    draw.adapter = adapter;
+    draw.pattern = funcs;
     draw.clipX1 = 0;
     draw.clipY1 = 0;
     draw.clipX2 = dst->width - 1;
-    draw.clipY2 = dst->height - 1;
     draw.surface = dst;
+    draw.clipY2 = dst->height - 1;
     draw.fgColor = 0;
     ffb_ctx_draw_rect(&draw, x1, y1, x2, y2);
     for (i = 0; i < LAYER_COUNT; i++) {
+        unsigned blendMode = ALPHA_M1_GLOBAL | ALPHA_OP_BLEND;
+        unsigned layerFormat = FORMAT_ARGB1555;
+        unsigned alphaFormat = FORMAT_PAL8;
+
         if (!fpga->layers[i].enabled)
             continue;
         if (i == LAYER_VIDEO)
@@ -58,7 +62,7 @@ int fpga_snapshot(disp_adapter_t *adapter, int display, int layer, int x1, int y
         if (fpga->blitter888)
             surface.format = FORMAT_ARGB8888;
         else
-            surface.format = FORMAT_ARGB1555;
+            surface.format = layerFormat;
         surface.offset = fpga->layers[i].offset;
         surface.vidptr = fpga->regs.vram + fpga->layers[i].offset;
         surface.paddr = fpga->vramAddr + fpga->layers[i].offset;
@@ -69,29 +73,27 @@ int fpga_snapshot(disp_adapter_t *adapter, int display, int layer, int x1, int y
         surface.adapter = adapter;
         if (fpga->layers[i].blending) {
             draw.flags = DRAW_ALPHA;
-            draw.alphaMode = ALPHA_M1_GLOBAL | ALPHA_OP_BLEND;
+            draw.alphaMode = blendMode;
             draw.alphaM1 = fpga->layers[i].alpha;
             if (i == LAYER_OVERLAY) {
-                if (!fpga->blitter888) {
-                    if (fpga->alphaMap) {
-                        memset(&alpha, 0, sizeof(alpha));
-                        alpha.size = sizeof(alpha);
-                        alpha.format = FORMAT_PAL8;
-                        alpha.offset = fpga->alphaMapOffset;
-                        alpha.vidptr = fpga->regs.vram + fpga->alphaMapOffset;
-                        alpha.paddr = fpga->vramAddr + fpga->alphaMapOffset;
-                        alpha.stride = fpga->mode.xres;
-                        alpha.flags = SURFACE_ALPHA_FLAGS;
-                        alpha.width = fpga->mode.xres;
-                        alpha.height = fpga->mode.yres;
-                        alpha.adapter = adapter;
-                        draw.alphaMap = &alpha;
-                        draw.alphaMapX = x1;
-                        draw.alphaMapY = y1;
-                        draw.alphaMode |= ALPHA_M1_MAP;
-                    }
-                } else {
+                if (fpga->blitter888) {
                     draw.alphaMode |= ALPHA_M1_PIXEL;
+                } else if (fpga->alphaMap) {
+                    memset(&alpha, 0, sizeof(alpha));
+                    alpha.size = sizeof(alpha);
+                    alpha.format = alphaFormat;
+                    alpha.offset = fpga->alphaMapOffset;
+                    alpha.vidptr = fpga->regs.vram + fpga->alphaMapOffset;
+                    alpha.paddr = fpga->vramAddr + fpga->alphaMapOffset;
+                    alpha.stride = fpga->mode.xres;
+                    alpha.flags = SURFACE_ALPHA_FLAGS;
+                    alpha.width = fpga->mode.xres;
+                    alpha.height = fpga->mode.yres;
+                    alpha.adapter = adapter;
+                    draw.alphaMap = &alpha;
+                    draw.alphaMapX = x1;
+                    draw.alphaMode |= ALPHA_M1_MAP;
+                    draw.alphaMapY = y1;
                 }
             }
         } else {

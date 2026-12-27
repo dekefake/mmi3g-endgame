@@ -111,85 +111,87 @@ void fpga_ctx_blit(draw_ctx_t *draw, disp_surface_t *src, disp_surface_t *dst, i
 {
     fpga_ctx_t *ctx = draw->ctx;
     unsigned mode;
-    unsigned flags;
     int changed;
 
     if (ctx->fallback)
         goto software;
     if (!(src->flags & dst->flags & SURFACE_2D))
         goto software;
-    if (src->format != dst->format) {
-    software:
-        ffb_ctx_blit(draw, src, dst, sx, sy, dx, dy, width, height);
-        return;
-    }
+    if (src->format != dst->format)
+        goto software;
     if (src->offset == dst->offset)
         goto software;
     if (!(draw->flags & DRAW_COMPLEX)) {
         fpga_core_blit2(draw, src, dst, sx, sy, dx, dy, width, height);
         return;
     }
-    if (!(draw->flags & DRAW_ALPHA))
-        goto software;
-    mode = draw->alphaMode & ALPHA_M1_MASK;
-    changed = 0;
-    if (dst->offset != draw->surface->offset)
-        changed = 1;
-    if (mode & ALPHA_M1_MAP) {
-        disp_surface_t *map = draw->alphaMap;
-        int stride;
+    if (draw->flags & DRAW_ALPHA) {
+        mode = draw->alphaMode & ALPHA_M1_MASK;
+        changed = 0;
+        if (dst->offset != draw->surface->offset)
+            changed = 1;
+        if (mode & ALPHA_M1_MAP) {
+            disp_surface_t *map = draw->alphaMap;
+            int stride;
+            unsigned flags;
 
-        if (draw->alphaMapX != sx)
-            goto software;
-        if (draw->alphaMapY != sy)
-            goto software;
-        if (map->width < sx + width)
-            goto software;
-        if (map->height < sy + height)
-            goto software;
-        if (map->stride != (int)(src->stride / FORMAT_BPP(src->format)))
-            goto software;
-        stride = map->stride;
-        fpga_blitter_set_src_alpha_surface(ctx, map->offset, stride);
-        fpga_blitter_set_src_surface(ctx, src->offset, src->stride / FORMAT_BPP(src->format));
-        if (changed)
-            fpga_blitter_set_dst_surface(ctx, dst->offset, stride);
-        if (!(int)draw->dstAlpha) {
-            fpga_blitter_set_color(ctx, 0, 0xff000000);
-            flags = ctx->planeFlags | ctx->alphaFlags | 0x208;
-        } else {
-            disp_surface_t *alpha = draw->dstAlpha;
+            if (draw->alphaMapX != sx || draw->alphaMapY != sy)
+                goto software;
+            if (map->width < sx + width || map->height < sy + height)
+                goto software;
+            if (map->stride != (int)(src->stride / FORMAT_BPP(src->format)))
+                goto software;
+            stride = map->stride;
+            fpga_blitter_set_src_alpha_surface(ctx, map->offset, stride);
+            fpga_blitter_set_src_surface(ctx, src->offset, src->stride / FORMAT_BPP(src->format));
+            if (changed)
+                fpga_blitter_set_dst_surface(ctx, dst->offset, stride);
+            if (!(int)draw->dstAlpha) {
+                fpga_blitter_set_color(ctx, 0, 0xff000000);
+                flags = ctx->planeFlags | ctx->alphaFlags | 0x208;
+            } else {
+                disp_surface_t *alpha = draw->dstAlpha;
 
-            fpga_blitter_set_dst_alpha_surface(ctx, alpha->offset + draw->dstAlphaY * alpha->stride + draw->dstAlphaX,
-                                               alpha->stride);
-            flags = ctx->planeFlags | ctx->alphaFlags;
+                fpga_blitter_set_dst_alpha_surface(ctx, alpha->offset + draw->dstAlphaY * alpha->stride + draw->dstAlphaX,
+                                                   alpha->stride);
+                flags = ctx->planeFlags | ctx->alphaFlags;
+            }
+            fpga_blitter_blend(ctx, sx, sy, width, height, dx, dy, flags);
+            if (changed)
+                fpga_update_draw_surface(draw);
+            return;
         }
-        fpga_blitter_blend(ctx, sx, sy, width, height, dx, dy, flags);
-        if (changed)
-            fpga_update_draw_surface(draw);
-    } else if (mode & ALPHA_M1_PIXEL) {
-        fpga_blitter_set_src_surface(ctx, src->offset, src->stride / FORMAT_BPP(src->format));
-        if (changed)
-            fpga_blitter_set_dst_surface(ctx, dst->offset, dst->stride / FORMAT_BPP(dst->format));
-        flags = ctx->planeFlags | ctx->alphaFlags;
-        fpga_blitter_blend(ctx, sx, sy, width, height, dx, dy, flags);
-        if (changed)
-            fpga_update_draw_surface(draw);
-    } else if (mode & ALPHA_M1_GLOBAL) {
-        fpga_blitter_set_src_surface(ctx, src->offset, src->stride / FORMAT_BPP(src->format));
-        if (changed)
-            fpga_blitter_set_dst_surface(ctx, dst->offset, dst->stride / FORMAT_BPP(dst->format));
-        fpga_blitter_set_color(ctx, 0xff000000, 0xff000000);
-        if (dst->format == FORMAT_ARGB1555)
-            flags = ctx->planeFlags | ctx->alphaFlags | 0x20a;
-        else
-            flags = ctx->planeFlags | ctx->alphaFlags | 0x2;
-        fpga_blitter_blend(ctx, sx, sy, width, height, dx, dy, flags);
-        if (changed)
-            fpga_update_draw_surface(draw);
-    } else {
-        goto software;
+        if (mode & ALPHA_M1_PIXEL) {
+            unsigned flags;
+
+            fpga_blitter_set_src_surface(ctx, src->offset, src->stride / FORMAT_BPP(src->format));
+            if (changed)
+                fpga_blitter_set_dst_surface(ctx, dst->offset, dst->stride / FORMAT_BPP(dst->format));
+            flags = ctx->planeFlags | ctx->alphaFlags;
+            fpga_blitter_blend(ctx, sx, sy, width, height, dx, dy, flags);
+            if (changed)
+                fpga_update_draw_surface(draw);
+            return;
+        }
+        if (mode & ALPHA_M1_GLOBAL) {
+            unsigned flags;
+
+            fpga_blitter_set_src_surface(ctx, src->offset, src->stride / FORMAT_BPP(src->format));
+            if (changed)
+                fpga_blitter_set_dst_surface(ctx, dst->offset, dst->stride / FORMAT_BPP(dst->format));
+            fpga_blitter_set_color(ctx, 0xff000000, 0xff000000);
+            if (dst->format == FORMAT_ARGB1555)
+                flags = ctx->planeFlags | ctx->alphaFlags | 0x20a;
+            else
+                flags = ctx->planeFlags | ctx->alphaFlags | 0x2;
+            fpga_blitter_blend(ctx, sx, sy, width, height, dx, dy, flags);
+            if (changed)
+                fpga_update_draw_surface(draw);
+            return;
+        }
     }
+software:
+    ffb_ctx_blit(draw, src, dst, sx, sy, dx, dy, width, height);
 }
 
 void fpga_update_rop3(draw_ctx_t *draw)
