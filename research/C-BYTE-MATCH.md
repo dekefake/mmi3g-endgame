@@ -14600,3 +14600,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `if (a ? x < cost : cost > y) result = call(); else result = 1;`. The positive form, `&&`/`||` chains and early returns put both constants on one side.
 - **`add #-4,r15` for a stack argument in the delay slot of the branch of a clamp**: the clamp is a conditional expression inside the argument,
   not a variable or an inline function in front of the call.
+- **The default arm of a `switch` reads a variable again that is known there, and its end jumps past tests that the other arms run into**
+  (`announceMain`): the arms set `isFound = 1` and the "default" stands behind the switch, `if (!isFound) { ... } else { tests }`. Jump bypassing sends
+  each arm to its side afterwards and the flag vanishes.
+- **`mov.w #1788,r8; add r8,r1; mov.l @(20,r1)` for a member at 1808, with r8 used again for a second object**: the plain member twice on one cse path.
+  A helper with an `&&` between the two accesses puts a label there and both become `mov.w #1808,r0; mov.l @(r0,rn)`; write the condition out.
+- **Two call-crossing registers swapped although all expressions agree**: compare `floor(log2(refs)) * refs / length` of both in the `lreg` dump and look
+  for a statement whose position moves one length, such as `status = 0;` ahead of the trace call instead of behind it.

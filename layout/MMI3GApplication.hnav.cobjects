@@ -4337,6 +4337,7 @@ split src/MMI3GApplication/hb/CHBWDogCheck.cc
 split src/MMI3GApplication/nav/CRGManeuver.cc
 split src/MMI3GApplication/nav/CRGRouteList.cc
 split src/MMI3GApplication/nav/CRGSegInfo.cc
+split src/MMI3GApplication/nav/announceMain.cc
 split src/MMI3GApplication/nav/zfscScoutFlags.cc
 split src/MMI3GApplication/nav/zfscControl.cc
 split src/MMI3GApplication/nav/CRGIPD.cc
