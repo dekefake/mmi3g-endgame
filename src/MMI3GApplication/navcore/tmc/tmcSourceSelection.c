@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
-/* asmtree-syms: memset=0x0804b7cc strlen=0x0804cc08 strcpy=0x08048cd0 strtoul=0x0804a400 */
+/* asmtree-syms: memset=0x0804b7cc strlen=0x0804cc08 strcpy=0x08048cd0 strtol=0x0804a400 */
 #include "tmcSourceSelection.h"
 
 extern const char s_transmitServices[] __asm__("s_0942dd58");
@@ -22,7 +22,7 @@ extern const char s_updateFailed[] __asm__("s_0942df50");
 enum { TMC_PARAMETER_NONE, TMC_PARAMETER_SERVICE_KEY, TMC_PARAMETER_PROGRAMME, TMC_PARAMETER_GROUPS };
 
 int compareText(const char *text, const char *other) __asm__("FUN_08e85694");
-unsigned long strtoul(const char *text, char **end, int base);
+long strtol(const char *text, char **end, int base);
 int parseGroups(TmcSourceEntry *entry, const char *text) __asm__("FUN_08257c00");
 int serviceAuthorised() __asm__("FUN_08256dd8");
 int availableServices() __asm__("FUN_08260304");
@@ -178,7 +178,7 @@ void tmcParseParameters(TmcSourceSelection *const selection, const char *const p
             text[length] = 0;
             switch (parameter) {
             case TMC_PARAMETER_SERVICE_KEY: {
-                const unsigned key = strtoul(text, 0, 10);
+                const unsigned key = strtol(text, 0, 10);
                 if (key <= 7)
                     entry->m_serviceKey = key;
                 else
@@ -186,7 +186,7 @@ void tmcParseParameters(TmcSourceSelection *const selection, const char *const p
                 break;
             }
             case TMC_PARAMETER_PROGRAMME:
-                programme = strtoul(text, 0, 16);
+                programme = strtol(text, 0, 16);
                 entry->m_programme = programme;
                 break;
             case TMC_PARAMETER_GROUPS:
