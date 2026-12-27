@@ -9,6 +9,8 @@
 #include "device.h"
 #include "handler.h"
 
+TRACE *TRACE_DEFAULT;
+
 static struct {
 	int						signo;
 	const char				*name;
