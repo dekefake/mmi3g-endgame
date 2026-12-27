@@ -19,8 +19,3 @@ link (ld 2.16.1, `hashorder split`, `--gc-sections`).
 - HB's `CHBList` (`hb/CHBList.h`) is a release build: the check helpers return without asserting, with other line
   numbers than srv_drivehandler's. Its units build without `-fno-crossjumping`, as do `hb/CHBSortedList.cc` (for
   `hbLowerBound`) and `channelDtors.cc` (the channel reads share one `jsr @r0` between `memcpy` and `memset`).
-
-## Parked
-
-- `FUN_08045b28` (the backtrace writer, 836 bytes): twin of dev-irc's `CHBBacktrace::report` and srv_drivehandler's
-  `0x080553f4`, parked there with what was tried.

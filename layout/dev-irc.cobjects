@@ -31,6 +31,7 @@ split src/dev-irc/hb/CHBTraceStream.cc
 split src/dev-irc/hb/CHBTracer.cc
 split src/dev-irc/hb/CHBTraceCommand.cc
 split src/dev-irc/hb/hbLog.cc
+split src/dev-irc/hb/hbTraceFile.cc
 split src/dev-irc/hb/hbFatal.cc
 split src/dev-irc/hb/hbClock.cc
 split src/dev-irc/hb/hbTraceEvent.cc
