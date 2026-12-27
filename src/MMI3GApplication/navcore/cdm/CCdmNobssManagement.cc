@@ -137,6 +137,19 @@ extern const char g_checksumUninitialized[] __asm__("s_09877c20");
 extern const char g_checksumDiffers[] __asm__("s_09877c4c");
 extern const char g_initHeader[] __asm__("s_09877c6c");
 extern const char g_nothingToAdjust[] __asm__("s_09877c88");
+extern const char g_checkHeader[] __asm__("s_09877cdc");
+extern const char g_cdmNotInitialized[] __asm__("s_09877cf8");
+extern const char g_invalidCrc[] __asm__("s_09877d78");
+extern const char g_magicDiffers[] __asm__("s_09877d8c");
+extern const char g_adjustPointers[] __asm__("s_09877db4");
+extern const char g_removingEntry[] __asm__("s_09877df8");
+extern const char g_entryOutOfRange[] __asm__("s_09877e18");
+extern const char g_entryCrcDiffers[] __asm__("s_09877eb0");
+extern const char g_foundCorrectEntry[] __asm__("s_09877f3c");
+extern const char g_foundDiscEntry[] __asm__("s_09877f60");
+extern const char g_checkHeaderOk[] __asm__("s_09877f80");
+extern const char g_directoryCountDiffers[] __asm__("s_09877fa0");
+extern const char g_checkHeaderFailed[] __asm__("s_09878020");
 extern const char g_allInUse[] __asm__("s_09878044");
 extern const char g_entriesInconsistent[] __asm__("s_098780c4");
 extern const char g_memoryInconsistent[] __asm__("s_0987814c");
@@ -241,6 +254,71 @@ bool CCdmNobssManagement::adjustPointers()
     }
     print(g_infoLog, g_nothingToAdjust, oldMemory, getMemoryStart());
     return true;
+}
+
+int CCdmNobssManagement::checkHeader()
+{
+    print(g_infoLog, g_checkHeader);
+    if (!m_nobss || !m_header || !m_data || !m_end) {
+        print(g_fatalLog, g_cdmNotInitialized, -1, 304);
+        return -1;
+    }
+    if (!checkChecksumOfHeader()) {
+        print(g_infoLog, g_invalidCrc);
+        goto failed;
+    }
+    if (m_header->m_magic != HeaderMagic) {
+        print(g_infoLog, g_magicDiffers, m_header->m_magic, HeaderMagic);
+        goto failed;
+    }
+    if (m_header->m_memory != getMemoryStart()) {
+        print(g_infoLog, g_adjustPointers, m_header->m_memory, getMemoryStart());
+        if (!adjustPointers())
+            goto failed;
+    }
+    int i;
+    for (i = 0; i < DriverCount; i++) {
+        if (!m_header->m_drivers[i].m_discs) {
+            if (m_header->m_drivers[i].m_data || m_header->m_drivers[i].m_size || m_header->m_drivers[i].m_priority || m_header->m_drivers[i].m_checksum) {
+                print(g_infoLog, g_removingEntry, i, describeDriver(&m_header->m_drivers[i]));
+                initDriverInfo(&m_header->m_drivers[i]);
+            }
+        } else {
+            if (!m_header->m_drivers[i].m_data || m_header->m_drivers[i].m_data < m_data
+                || m_header->m_drivers[i].m_data + m_header->m_drivers[i].m_size > m_end) {
+                REPORT(g_entryOutOfRange, -1, 369, i, describeDriver(&m_header->m_drivers[i]));
+                goto failed;
+            }
+            int checksum = calcChecksum(0, m_header->m_drivers[i].m_data, m_header->m_drivers[i].m_size);
+            if (checksum != m_header->m_drivers[i].m_checksum) {
+                REPORT(g_entryCrcDiffers, -1, 376, checksum, i, describeDriver(&m_header->m_drivers[i]));
+                initDriverInfo(&m_header->m_drivers[i]);
+            }
+            print(g_infoLog, g_foundCorrectEntry, i, describeDriver(&m_header->m_drivers[i]));
+        }
+    }
+    for (i = 0; i < DiscCount; i++) {
+        if (m_header->m_directoryCount[i])
+            print(g_infoLog, g_foundDiscEntry, i, describeDisc(&m_header->m_directoryCount[i]));
+    }
+    for (i = 0; i < DiscCount; i++) {
+        int mask = 1 << i;
+        int count = 0;
+        for (int j = 0; j < DriverCount; j++) {
+            if (mask & m_header->m_drivers[j].m_discs)
+                count++;
+        }
+        if (count != m_header->m_directoryCount[i]) {
+            REPORT(g_directoryCountDiffers, -1, 415, count, m_header->m_directoryCount[i], i);
+            goto failed;
+        }
+    }
+    print(g_infoLog, g_checkHeaderOk);
+    return 0;
+failed:
+    print(g_infoLog, g_checkHeaderFailed);
+    initHeader();
+    return -1;
 }
 
 void CCdmNobssManagement::findFreeMemory(char **memory, int *size, int *index)

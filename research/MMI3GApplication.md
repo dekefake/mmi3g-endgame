@@ -4556,9 +4556,7 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 - Registers swapped: `08e823ac` initializeNobss (r9/r10; the settings value is read from
   0x987496c with `mov #188,r0; mov.l @(r0,r1)` in both branches) 62.
-- `08e8d96c`
-  checkHeader 13 (one `int i` for the driver, disc and count loops, a `goto failed` tail; only the count loop's registers r5-r7 are left,
-  right with `-fno-if-conversion` but then `count++` keeps its branch; 40 forms of the count ruled out), `08e8401c` splitSeconds 32
+- `08e8401c` splitSeconds 32
   (the year lives in the frame after the leap year test, one store and two loads).
 - `08e8a2e0` watchDebugLevel 35 with `-fno-gcse` and the wait in an inline function that returns the "still open" flag in a `for` over all
   opened files: all that is left is that the firmware keeps the addresses of three functions and of `g_isEnabled` in registers, which gcse does.
