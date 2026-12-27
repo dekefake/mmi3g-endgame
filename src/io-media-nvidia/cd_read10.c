@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-thread-jumps */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c close=0x08045e10 devctl=0x08045690 memcpy=0x0804524c */
-#define SWAP32(x) ((((x) >> 24) & 0xff) | (((x) >> 8) & 0xff00) | (((x) & 0xff00) << 8) | ((x) << 24))
+#define SWAP32(x) ((((x) >> 24) & 0xff) | (((x) >> 8) & 0xff00) | (((x) & 0xff00) << 8) | (((x) & 0xff) << 24))
 #define SWAP24(x) ((((x) >> 16) & 0xff) | ((x) & 0xff00) | (((x) & 0xff) << 16))
 struct nv_trace {
     int x0;
@@ -68,11 +68,15 @@ struct cd_cdb {
 } __attribute__((packed));
 
 struct cd_pt {
-    unsigned int flags;
+    union {
+        unsigned int flags;
+    };
     char x4[17];
     unsigned char cdb_len;
     char x16[10];
-    unsigned int dlen;
+    union {
+        unsigned int dlen;
+    };
     unsigned char cdb[12];
     int x48;
 };

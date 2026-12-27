@@ -907,14 +907,6 @@ they wait for a separate agent with a fresh approach.
   element a user-declared empty destructor to keep the `_Destroy` loop; the iterator `operator+` takes `const int &`
   (the extra `secondChild` copy); a virtual whose result is ignored returns `void`. Export through a free function
   with an `__asm__` label that calls the inline member.
-- `FUN_080aa8c0` (CD CAM READ(10), `src/io-media-nvidia/park/cd_read10.c`, 137 of 448 halfwords, 77 normalized lines;
-  `-fno-thread-jumps`, 334 without): written like the matched READ CD (`cd_readcd.c`: packed command struct, `~r >> 31`
-  success test, `int` on_err) it has the original's block layout, twelve spill slots (63 GCSE buckets) and tail. Left:
-  the preheader schedule (the original computes `p + 124` into r13 and `p + 60` into r10 last and shifts `lba << 24` by
-  r0), the rename picks that follow from it, and `mov r14,r4` before `reset_cache`: the original loads the vtable through
-  r4 and sets `this` after it. Ruled out: C++ virtual calls (same code), function pointer temporaries, 112
-  control-flow spellings of the loop and its exits, statement order climbs over the loop body, argument types, and
-  every single flag.
 - Format table (`nv_tab.h`, the object at 0x08380fc0: 32 28-byte slots from +8, lock at 0x39c, `T12` list at 0x388
   with its lock at 0x394).
 - 0x80b63a0-0x80ba1c0 are Harman's `nv_uni` constructors (C2/C1 pairs over `basic_string<unsigned short>`, SjLj,

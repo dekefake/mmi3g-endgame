@@ -14293,3 +14293,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   replaced by cse; `if (ok <= 0)` gives the two insns the other way round.
 - When one pseudo has a wrong register over the whole function, compute its rank (floor_log2(refs) * freq / life, block
   frequencies from `-dl`) and that of the pseudo holding its register: the gap tells which branch probability to change.
+- **Replay regrename to find the original's insn order.** The rule (`regrename.c`): per block, chains by last use from the end backwards; each
+  takes the lowest register among those with the oldest tick, never its own old one (it counts as live) nor any register live over the
+  chain, with chains still waiting counted at their reload register. Reload registers rotate through a small spill set, one per
+  reload. A page of Python with the block's chains, checked first against our own `-dn` dump, then run over chain positions, spill sets
+  and rotations, gave the one arrangement with all 18 picks of `cd_read10.c`: `lba << 24` computed after the addresses, which is
+  `((x) & 0xff) << 24` in the swap macro (134 to 0). 260 blind spellings had not found it.

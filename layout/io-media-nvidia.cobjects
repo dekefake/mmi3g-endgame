@@ -418,6 +418,7 @@
 080a9580 src/io-media-nvidia/cd_drive_ctor.cc
 080a9ea0 src/io-media-nvidia/cd_drive_dtor.cc
 080aa440 src/io-media-nvidia/cd_passthru.c
+080aa8c0 src/io-media-nvidia/cd_read10.c
 080aac40 src/io-media-nvidia/cd_readcd.c
 080aae40 src/io-media-nvidia/cd_send_passthru.c
 080ab280 src/io-media-nvidia/cd_sense.c
