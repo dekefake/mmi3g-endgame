@@ -14983,3 +14983,8 @@ source indexes with the variable although its value is known there (`if (i == 2)
   two plain variables one boolean. `if (p->n && p->low == 0.0) i = 0;` (right operand a load or a float compare, `i` used elsewhere) leaves two
   branches to one label, which life analysis removes. Sweep pairs of the function's own conditions over every statement (io-media-nvidia
   `FUN_0815e100`, where one copy of a float went wrong in one arm).
+- **Two hoisted addresses in each other's register, all else equal**: the arm's predicted probability is wrong. A dead `if (hr) hr = 0;` at the
+  head of the arm splits its first block, so the call heuristic of branch prediction no longer applies to it. Afterwards retry the return types
+  (`int` or `void`) of callees and virtuals and the place of flag stores: what was ruled out before the split decides the rest now
+  (io-media-nvidia `nv_spy_run.cc`).
+- **Script only changes that keep the meaning** (swaps of independent stores, dead writes, types): free mutation finds lower scores that are wrong code.

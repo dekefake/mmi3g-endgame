@@ -713,6 +713,8 @@ they wait for a separate agent with a fresh approach.
   over 285 insns, `i` 10 over 454): an `__asm__ volatile ("" : : "r" (&o->ext_count))` at the top of the second
   loop raises it to 9 refs and gives it r10, but `i` then takes r11 ahead of the offset givs (55); asm uses of `i`
   at every position, alone or paired with the pointer use (1681 pairs), and `int`/`long` counters stay at 52 or worse.
+  `i` has to come behind the pointer (2*7/285) and both offset givs (2*7/224, 2*6/206) and has 3*10/454; its live length is
+  113 insns doubled for each of its two `= 0`. One more doubling or fewer than 8 refs would do. `i` also used for `sz` 91, for `rem` 57.
   Per-loop `unsigned long i` (60) does give `i` r12; there the pointer (priority 491) has to rank above the givs (625,
   582). No closer from either base: separate, reversed or helper exit tests, a guard before the second loop, `alloc`
   split or reordered, the counter shared with `fl` or `sz`, `names`/`exts` store order, the counts as an array, and
@@ -1242,14 +1244,7 @@ they wait for a separate agent with a fresh approach.
 - 0x816a020-0x816d9e0: CNvSpy debug server (proxy, server-thread command handlers, socket I/O, message queue) and
   `std::vector<void*>` members matched by explicit instantiation from the SDK headers. `bool ok = hr >= 0; if (!ok)`
   gives `not; cmp/pz`; `this+124` bases are just displacement limits. The send (`nv_spy_send.cc`) passes `Data()`
-  inline as the last argument, so `&order` and `n - 4` are computed before that call. Parked:
-  `FUN_0816c220` (`park/nv_spy_run.cc`, `-fno-strict-aliasing`, 35 of 288, normalized 0): only registers differ. The
-  original gives the `recv` address r14 and `memcpy` r13, ours the reverse, and the later picks follow. The two message copies are inline
-  helpers over the buffer. Ruled out (about 11000 variants): forms of the command call, the helpers, the sign test, the loop and the arms, return types.
-  The `memcpy` address (rank 31) would pass `recv` (50) if the success arm had probability 0.16 or more, ours has 0.10; no expect,
-  `static` getter, loop or exit form gives it.
-  Also ruled out: dead branches (one and two conditions) at every statement, alone and with 20 forms of the sign test (21000 variants), and the
-  failure arm first with `bool ok = hr >= 0; if (!ok)` (128 at best: the `memcpy` address is not hoisted there).
+  inline as the last argument, so `&order` and `n - 4` are computed before that call.
   `CNvSpyServerThread` (`nv_spy_server_thread.cc`): the serializer member derives virtually from its
   interface, which takes the alias set from every `this->` access, and the interface's inline destructor is virtual.
   The SjLj thread and diag-info handlers (`nv_spy_thread_info.cc`, `nv_spy_diag_info.cc`) need the reply behind a
