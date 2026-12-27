@@ -10757,6 +10757,7 @@ split src/MMI3GApplication/xaclib/xacFindVectorBody.c
 split src/MMI3GApplication/xaclib/xacGetLayerNames.cc
 split src/MMI3GApplication/xaclib/xacAreaOf.c
 split src/MMI3GApplication/xaclib/xacEncodeUtf8.c
+split src/MMI3GApplication/xaclib/xacIsLand.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleTrail.cc
 split src/MMI3GApplication/mapviewer/CGNamingTexturedInitializer.cc
 split src/MMI3GApplication/mapviewer/CGNamingText.cc

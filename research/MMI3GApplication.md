@@ -4133,7 +4133,7 @@ Lines that differ in the best draft are in brackets.
   keeps the data pointer in `r4` and reads the number from `r5` throughout.
 - Drafted without finding the cause: `08281754` (7), `0828b128`, `0828f8d4`,
   `0827e810` (9), `082724a0` (17),
-  `082721cc` (19), `08272548` (24), `0827fe84` (25), `08285f40` (26).
+  `082721cc` (19), `08272548` (24), `08285f40` (26).
 - `08271034` (`xacInitBlockScan`, 23 of 94 with `-fno-gcse`, 27 without): the firmware builds the result in `r1` and copies it to `r0` at the end; ours goes
   to `r0` or stays in a register from the first test. Ruled out: one result variable, early returns, an inline helper with returns.
 - Further off: `082760bc` (32), `08278004` (36), `0827e98c` (10, `xacFillCenterTables`: complete with `parts & 1` taken in front of the version; the address of `m_version` is computed too early, all store orders tried), `082725ec` (56), `0828c2cc` (150), `0827be2c` (71, `xacNextLayerVector`: complete in C, position and index swap r10 and r11 and the inner loop takes other registers; a separate loop counter gives r10 but loses r11; declaration order and flags change nothing).
