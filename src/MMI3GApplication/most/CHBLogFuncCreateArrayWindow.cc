@@ -1,14 +1,16 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most -fno-omit-frame-pointer */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN15CHBLogFuncEventC1Ei=0x0808e734 _ZN15CHBLogFuncEventD1Ev=0x0808e7ba _Znaj=0x0807e760 _ZdaPv=0x0807e79c _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN10CHBParaTagC1Ei=0x0809cbd0 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN10CHBParaTagC1EiPKv=0x0809cc98 _ZN28CHBLogFuncMethodUnclassifiedC2EP16CHBLogFuncConfig=0x08c64c20 _ZN28CHBLogFuncMethodUnclassifiedD2Ev=0x08c64c44 _ZN10CHBParaTagC1EiPK12CHBByteRange=0x0809ca50 _ZN28CHBCreateArrayWindowRequestsC1Ev=0x08c828b0 _ZN28CHBCreateArrayWindowRequestsD1Ev=0x08c82858 _ZTV27CHBLogFuncCreateArrayWindow=0x09808c04 _ZN27CHBLogFuncCreateArrayWindowC1Ev=0x08c828c8 _ZN27CHBLogFuncCreateArrayWindow19readERRORACKMessageEP16CHBMessageStream=0x08c82d28 _ZN27CHBLogFuncCreateArrayWindow12createParamsEP16CHBMethodSession=0x08c822d0 _ZN27CHBLogFuncCreateArrayWindow10initParamsEP16CHBMethodSession=0x08c823e0 _ZN27CHBLogFuncCreateArrayWindowD0Ev=0x08c8320c _ZN27CHBLogFuncCreateArrayWindowD1Ev=0x08c832e4 _ZN27CHBLogFuncCreateArrayWindow5startEP25CHBLogFuncPropMotherArrayth=0x08c8364c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN15CHBLogFuncEventC1Ei=0x0808e734 _ZN15CHBLogFuncEventD1Ev=0x0808e7ba _Znaj=0x0807e760 _ZdaPv=0x0807e79c _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN10CHBParaTagC1Ei=0x0809cbd0 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN10CHBParaTagC1EiPKv=0x0809cc98 _ZN28CHBLogFuncMethodUnclassifiedC2EP16CHBLogFuncConfig=0x08c64c20 _ZN28CHBLogFuncMethodUnclassifiedD2Ev=0x08c64c44 _ZN10CHBParaTagC1EiPK12CHBByteRange=0x0809ca50 _ZN28CHBCreateArrayWindowRequestsC1Ev=0x08c828b0 _ZN28CHBCreateArrayWindowRequestsD1Ev=0x08c82858 _ZTV27CHBLogFuncCreateArrayWindow=0x09808c04 _ZN27CHBLogFuncCreateArrayWindowC1Ev=0x08c828c8 _ZN27CHBLogFuncCreateArrayWindow19readERRORACKMessageEP16CHBMessageStream=0x08c82d28 _ZN27CHBLogFuncCreateArrayWindow20readRESULTACKMessageEP16CHBMessageStream=0x08c82fe8 _ZN27CHBLogFuncCreateArrayWindow12createParamsEP16CHBMethodSession=0x08c822d0 _ZN27CHBLogFuncCreateArrayWindow10initParamsEP16CHBMethodSession=0x08c823e0 _ZN27CHBLogFuncCreateArrayWindowD0Ev=0x08c8320c _ZN27CHBLogFuncCreateArrayWindowD1Ev=0x08c832e4 _ZN27CHBLogFuncCreateArrayWindow5startEP25CHBLogFuncPropMotherArrayth=0x08c8364c */
 #include "CHBLogFuncArrayWindow.h"
 #include "CHBMOSTConfigManager.h"
 
 extern const CHBTraceInfo traceReadErrorAck __asm__("d_09d0aed0");
+extern const CHBTraceInfo traceReadResultAck __asm__("d_09d0aedc");
 extern const int tagRange __asm__("d_09a6b9f8");
 extern const CHBByteRange positionRange __asm__("d_09a6b9b8");
 extern const char fileName[] __asm__("s_09808c9c");
 extern const char msgReadHandleError[] __asm__("s_09808cbc");
 extern const char msgInvalidSession[] __asm__("s_09808cd8");
+extern const char msgReadParamError[] __asm__("s_09808ce8");
 
 void CHBLogFuncCreateArrayWindow::createParams(CHBMethodSession *session)
 {
@@ -152,6 +154,49 @@ void CHBLogFuncCreateArrayWindow::readERRORACKMessage(CHBMessageStream *stream)
         }
     } else {
         trace.error(msgInvalidSession);
+    }
+}
+
+void CHBLogFuncCreateArrayWindow::readRESULTACKMessage(CHBMessageStream *stream)
+{
+    CHBTrace trace(&traceReadResultAck);
+    bool valid = true;
+    if (supports(SUPPORTS_RESULTACK)) {
+        unsigned short senderHandle = 0xffff;
+        CHBParaTag handle(0);
+        if (!handle.read(stream, 0)) {
+            trace.error(msgReadHandleError);
+            return;
+        }
+        senderHandle = handle.currentValue();
+        CHBMethodSession *session = this->session(senderHandle);
+        if (session) {
+            int count = session->m_resultParams.count();
+            int i;
+            for (i = 0; i < count && valid; i++)
+                if (!session->m_resultParams.at(i)->validateStream(stream)) {
+                    valid = false;
+                    sendErrorByte(OPTYPE_ERRORACK, ERROR_WRONG_PARAMETER, i + 1);
+                }
+            stream->m_position = 0;
+            if (valid) {
+                handle.read(stream, 0);
+                for (i = 0; i < count; i++)
+                    if (!session->m_resultParams.at(i)->readFromStream(stream, 0))
+                        trace.error(msgReadParamError, i);
+            }
+            unsigned short windowId = this->windowId(senderHandle);
+            int index = m_requests.find(senderHandle);
+            if (index >= 0) {
+                CHBCreateArrayWindowRequest *request = m_requests.at(index).m_request;
+                if (request) {
+                    request->m_array->addWindow(senderHandle, windowId, request->m_size, request->m_position);
+                    m_requests.remove(senderHandle);
+                    delete request;
+                }
+            }
+            removeSession(senderHandle);
+        }
     }
 }
 
