@@ -14767,3 +14767,8 @@ of `for (;;)` keeps the test at the top, `for (; !done;)` moves it to the end. A
 `cmp/pl` is written `flag > 0`. (`tmcMain`)
 
 Two loops that use the same stack slot or register pair for `i` and `bit` share one function-scope variable. (`CTmcRouteList::copyMessages`)
+
+Several values in a row that all use the same scratch register (`r3`) although a lower one is free: one variable is reused for them
+(`byte = stream[1]; ... byte = stream[2]; ... byte = stream[5];`). Two flags in swapped registers: one of them shares its variable with
+a later flag, which lengthens its life and lowers its priority. `if (a || b)` on two `int` flags is folded to `(a | b) != 0`; `bool`
+flags keep both tests. (`CTmcSiriusDriver::decode`)

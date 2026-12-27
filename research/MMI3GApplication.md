@@ -3657,6 +3657,9 @@ Parked functions, with the best attempt and what was ruled out:
   keeps `^ 1` in r0 behind the flag test where GCC makes `movt`. `-fno-cse-follow-jumps -fno-cse-skip-blocks -fcrossjumping` gives
   the accessor address its r8 before and inside the loop. Inline helpers for the stop test and for the scout job keep both flag
   tests as in the original. Tried: int and bool helpers, ternary and `||`, loops with break, a settings struct.
+  Retested, now with the same slots and all code equal but two allocations: the settings are not `const` (reloaded per use), the done
+  flag is set in the success and in the failure arm, the start flag is tested through `isSet(const int &)`, and `-fno-gcse` keeps the
+  accessor address in r8. Then `isIdle` is loaded twice (r9 in the original) and `&to` takes r9 from the done flag.
 - `CSNCNavRoute_NewTrip::writeRoute_NewTrip` (081ea9d0), registers and about 10 words: the address of the order (r14 + 4) is
   built again for each use, GCC keeps it in r9 and moves `this` to r10; the first type loop is tested against the status
   register. A 1280-byte local follows the order. Tried: the order as reference and at function scope, a loop around it,
@@ -3734,8 +3737,6 @@ Parked functions, with the best attempt and what was ruled out:
   iterator's record. Ruled out: `continue`, accept flags, `?:`, inline helpers, negated `isEmpty`, single compiler passes switched off.
 - `08268764` (`CTmcTextDecoder`, write a location name): 149 of 151, 45 lines (test `left <= 1 || tmcLocationName(...)` with the failure first, one `status` returned at the end and stored as the first text byte); the firmware copies the request argument to a local stack slot, a changed parameter does not do it.
   Ruled out: a second pointer local, single and early returns.
-- `08269450` (`CTmcSiriusDriver`, decode an SDTP stream): 259 of 257, the logic is known; the firmware keeps the header bytes in r3 and
-  tests the size bit in r5, ours uses r0 and r6, and it walks to the market with a pointer. The coded size needs its own variable.
 - `0826f300` (`xacBuildVectorTree`, collect the vectors at a node, then the null vectors, with two inline helpers): 1502 of 1506, frame equal,
   everything before the null-vector helper equal except delay slots. Shapes that hold: `short level` as the sixth parameter, option bits 0-4
   through an inline `int` helper, `swap16` reading a `short` into an `unsigned` that is swapped in place and cast to `unsigned short`,
