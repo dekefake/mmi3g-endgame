@@ -43,6 +43,7 @@
 0804db28 src/SSSProcess/GcfGdm_ReadFile.c
 0804dc84 src/SSSProcess/GcfGdm_Hash.c
 0804dcb4 src/SSSProcess/GcfGdm_Dispatch.c
+0804dd7c src/SSSProcess/GcfGdmData_Create.c
 0804deb4 src/SSSProcess/GcfGdmData_Free.c
 0804e030 src/SSSProcess/GcfGdmData_SetEntries.c
 0804e07c src/SSSProcess/GcfGdmData_GetEntries.c

@@ -44,21 +44,6 @@ About 250 functions outside this list are still in asm and untried (`out/build-h
 recognition service handlers (`080e963c`-`080f1aa4`), speech output (`080dab34`-`080e442c`), the StarRec session and
 lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`080d19f8`-`080d9d70`).
 
-- `GcfGdmData_Create` (`0804dd7c`, malloc 80, mutex, params, timer, pending list): ahead of its own failure
-  blocks the original keeps `*out` (known zero), `d` and the `MutexInit` result in r10, r9 and r8 and loads the
-  `malloc` address afresh for each call. Early returns per failure give a different allocation; nesting the success
-  path inside the tests (one shared cleanup tail) gets the registers (104 of 156, exact size `0804deb4`) but `cse` keeps
-  `malloc` in r13 and the tail moves. A `goto` cleanup ladder also fails to match (114 of 152).
-  Nesting from the timer on gets r8/r9/r10 right too, with the blocks moved. The original stores its zeros after `TimerInit` from
-  the `MutexInit` result, ours from the `TimerInit` one; not the cse path length, a named result or an inlined timer helper.
-  Early returns with one `err` assigned by all three init calls are closest (23 aligned lines, exact size): only the zeros after
-  `TimerInit` (ours `r0`, copied to r8) and the placement of the last cleanup differ. No help there: `err` for some of the calls only,
-  an inlined list or timer helper, the success path nested, a shared `fail` label, `err |=`.
-  Best now 7 lines. Ruled out on top of it: folded `d == 0`/`out == 0` guards in every place with and without
-  `-fno-rerun-cse-after-loop` (792 forms), early return, flag and `else` styles with one `err` (2592), a result variable per call (375).
-  Around `TimerInit` the original reuses the `MutexInit` zero in r8 and loads a fresh 0 in the failure block; ours takes the `TimerInit` result.
-  3,900 forms (helpers returning 0 or 1, late `err`, a separate `rc`, folded guards) do not change that.
-
 
 ### Near misses
 
