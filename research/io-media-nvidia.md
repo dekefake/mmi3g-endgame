@@ -1382,12 +1382,8 @@ they wait for a separate agent with a fresh approach.
   `off` instead of `base` gives 24 but the wrong value; 3000 spellings and orders of the mask, difference and rounding none), `FUN_0815cac0`
   (`nv_rm_mmap.cc`, 47, normalized 7: one more callee-saved register, so `sprintf` and `shm_open` get separate ones; own result or name
   variables, `prot` and `sfd` placement, `switch` or `if` on the flags and helpers none; `nv_rm_map_add.cc` took `long`
-  `start`/`end` fields for its store interleave), **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9, m10. `FUN_0815cdc0`
-  (`nvma_tv_mode_fit.cc`: `m` in r6; m4: the original
-  calls `nv_mode_update` with `jsr` (no sibcall), stores `rate` before it and again in the slot, saves only r8/fr12
-  and places the `0xc001` arm last; the test without expect 135, `-fno-optimize-sibling-calls` 145; m5:
-  `m->rate = rate; nv_mode_update(m); m->rate = rate;` gives the `jsr` shape at 256 bytes against 224, with `m`
-  copied to r9 where the original keeps it in r6, `t` in r5 and `n` in r8). `nvma_ring_wait_fence.cc` returns
+  `start`/`end` fields for its store interleave).
+  `nvma_ring_wait_fence.cc` returns
   early under `__builtin_expect(..., 1)` and loops `while ((r->fence = r->dev->hw.fence + r->fence_base) < target)`:
   the assignment in the loop test hoists 0x33c and the ops address above the first test.
 
