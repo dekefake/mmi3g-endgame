@@ -89,7 +89,7 @@ tools/mmi.sh log
   goes back to what it was, and `aad` starts again within 5 s.
 - Other pictures: `NAVTURN 13,64 TEXT` (left turn), `13,224` (slight right), `25,64` (U-turn), `19,64,255` (fork),
   `3` (destination flag). First number the symbol, second the direction (degrees
-  counterclockwise × 256 / 360, steps of 16), the rest arms.
+  counterclockwise × 256 / 360, steps of 16), the rest arms. All of them with pictures: [`CLUSTER-ARROWS.md`](CLUSTER-ARROWS.md).
 - `/tmp/aa-hmi.log`: `aad connected`, the `NAV...` lines, `cluster screen 190019` (190020 with media as the audio
   source), `aad disconnected`. `nav failed: ...` means a line was rejected by the HMI.
 - If the unit's `aaudio` has no `hmi` mode (it prints its usage): `tools/mmi.sh push out/build-hnav/aad/aaudio
