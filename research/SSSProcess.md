@@ -149,13 +149,6 @@ live length` from a `-dl -dg` dump.
 - `PNet_AddPhases` (`08109a2c`): 1336 for 1328 bytes, frame and flow match. The original spills through r0-r3 and r7, ours
   through r0-r2, which turns the reload rotation everywhere; the pronunciation loop ends `mov.l; bra test; tst` where ours
   has the load in the slot. Ruled out: for/while/do forms, volatile, a separate loop variable (closest), types of the mask.
-- `StarRecTree_Remove` (`08101af4`): 14 halfwords, size right, only the loop that renumbers the free links (`0810205c`):
-  the original holds `i + 1` in r1 and the link pointer in r2, ours r11/r0 and r1. Ruled out: own variable, sharing it
-  with every other index, `links[i].next` as successor, do-while, pointer local, block-local successor, explicit loop
-  exits (about 35 forms, none under 14). In ours the successor is copied to `i` and so prefers r0 in regclass pass 2;
-  the original has it in r1, loads the rule into r0 first and compares on the temp, and shifts with `mov #3,r0; shld`.
-  `j` is one pseudo for all its loops (9 references across 36 insns, 0.75) and loses r1 to the link pointer; fresh
-  variables for the loop change the code after it (167).
 - `DsrParam_ScanValuesV` (`080aa4e4`): 1984 for 1996 bytes. The original holds the result in r12 and the list pointer of
   the pattern query in r13, ours swapped (the list pointer's allocation priority 0.157 must fall below the message
   pointer's 0.143), and case 7 of the static switch keeps its own va_arg head at `080aabf4`. Ruled out: error variables
