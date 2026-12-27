@@ -82,7 +82,7 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
 Drafts with the right calls and blocks, by differing lines of the disassembly. For most of them only declaration
 orders and split conditions were tried; "swap" is two callee-saved registers exchanged throughout.
 
-- `Wbd11Stream_Create` `080dab34` (13 aligned, size right, only sched2 order). Two `calloc`s, then a run of constant stores into a
+- `Wbd11Stream_Create` `080dab34` (17 lines by plain diff, size right, only sched2 order). Two `calloc`s, then a run of constant stores into a
   3540 byte state: `int` at 3404, four 28 byte band records from 3408 (`short mode[5], low, high, shift; int step; short f16, f18,
   f20, f22`), three table pointers at 3520, two `int`s, the stream's `in`, `out` and `state`. The order of the `short` stores is
   settled (per band f16, f20, f18, f22, low, high, shift; then all modes, each band's after its table pointer). Left: the places
@@ -90,6 +90,7 @@ orders and split conditions were tried; "swap" is two callee-saved registers exc
   last band's modes. Climbing over the word store positions gives 13: `stream->f0` among the modes of band 2, `tables[2]`, `f3532`, `f4`, `state`,
   `f3536` at the end. Left: the two `0x590b2` stores come out apart (the original has them around the `=252` load), the load of
   `tables[0]` and `tables[2]`. `long` or pointer types for the word members make no difference.
+  The original stores `bands[3].f20` early through r2, `tables[0]` after band 1's first modes, `tables[1]` near band 2, `tables[2]` last.
 - Speech output (`stts/`): `STTS_PlayFile` `080e322c`
   (size right: `stts` r9, the inlined helpers' error code r10, `ret` r11, ours r11, r9, r10. One `else if (...) ret =
   STTS_ERROR;` arm per call gives the second helper its own `mov #0`, as the firmware has; left are the order of
@@ -142,8 +143,12 @@ live length` from a `-dl -dg` dump.
   `080dad38` (unpacks one coded frame into 29 `unsigned short` parameters with `080dad0c`) and its caller `080daef0`
   (decodes the frame through `081119e4`, `08112208`, `08111d1c` into 240 samples) sit outside those ranges but are
   the same decoder's entry: skip.
-- Drafts with the calls in place but registers or loop shapes far off, by aligned lines: `DecoderAns_Decode` `080a1954`
-  (134), `StarRecNet_Activate` `081023b4` (183).
+- `DecoderAns_Decode` (`080a1954`): 75 lines, 33 with registers masked, 4 bytes over. The inlined header helper checks its own `codec == 0`
+  ahead of `codec->f28 == 0`; that guard uses up the branch limit of a cse path and keeps the second `codec == 0` test after the
+  `calloc`. `rates = codec->rates` is read once and kept for the store. Left: the original holds a copy of `data` for the helper's
+  `io` in r10, then `old` in r10, and spills `header`; ours folds the copy into `data`, has `header` in r11 and spills `old`.
+  Ruled out: `void *` handles, a second nested helper, `if (ret == 0)` chains, 1 to 6 folded guards, outer condition shapes.
+- `StarRecNet_Activate` (`081023b4`): the draft has the calls in place, registers and loop shapes far off (183 aligned).
 - `08114e14`, `08114f90`, `0811511c`, `08115390` and `081144a0` call each other and the codec (`08114cbc`, `081164e8`)
   and do its LPC arithmetic: part of it, skip.
 - `PNet_AddPhases` (`08109a2c`): 1336 for 1328 bytes, frame and flow match. The original spills through r0-r3 and r7, ours
