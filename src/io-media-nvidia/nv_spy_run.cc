@@ -15,7 +15,7 @@ struct nv_trace {
 extern nv_trace nv_trace_obj __asm__("d_083807ac");
 extern char nv_trace_guard __asm__("d_0838079c");
 
-int nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
+void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void nv_spy_trace_tcf(void) __asm__("FUN_0816cb40");
 
@@ -61,7 +61,7 @@ struct INvMsgBuf {
     virtual char *Data();
     virtual int v9();
     virtual int v10();
-    virtual void SetSize(unsigned n);
+    virtual int SetSize(unsigned n);
 };
 
 struct NvSpyMsg {
@@ -104,7 +104,7 @@ struct NvSpyThread {
 };
 
 int nv_spy_recv(NvSpyThread *s) __asm__("FUN_0816c4e0");
-void nv_spy_send(NvSpyThread *s) __asm__("FUN_0816c460");
+int nv_spy_send(NvSpyThread *s) __asm__("FUN_0816c460");
 
 static inline void nv_get(void *d, INvMsgBuf *m, unsigned n)
 {
@@ -118,15 +118,17 @@ static inline void nv_put(INvMsgBuf *m, const void *s, unsigned n)
 }
 
 int nv_spy_run(NvSpyThread *s) __asm__("FUN_0816c220");
-int nv_spy_run(NvSpyThread *const s)
+int nv_spy_run(NvSpyThread *s)
 {
     bool cont;
     NvSpyHdr h;
     do {
         int hr = nv_spy_recv(s);
         if (~hr < 0) {
+            if (hr)
+                hr = 0;
             nv_get(&h, s->msg, 8);
-            if (h.cmd <= 7) {
+            if (__builtin_expect(h.cmd <= 7, 1)) {
                 cont = (s->*s->cmds[h.cmd])(&h);
                 INvMsgBuf *m = s->msg;
                 nv_put(m, s->reply, 0x1084);
@@ -138,15 +140,15 @@ int nv_spy_run(NvSpyThread *const s)
             }
         } else {
             nv_trace_nop(nv_trace_get(), 3, s_bad_request);
-            cont = false;
             s->sock->Close();
             s->sock->Release();
+            cont = false;
         }
     } while (cont);
     NvSpyMsg e;
-    e.d[2] = s;
     e.d[1] = 0;
     e.d[0] = 0;
+    e.d[2] = s;
     INvSpyTarget *t = s->target;
     if (nv_spy_queue_put(&t->queue, &e, -1))
         t->Wake();

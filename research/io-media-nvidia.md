@@ -713,6 +713,8 @@ they wait for a separate agent with a fresh approach.
   over 285 insns, `i` 10 over 454): an `__asm__ volatile ("" : : "r" (&o->ext_count))` at the top of the second
   loop raises it to 9 refs and gives it r10, but `i` then takes r11 ahead of the offset givs (55); asm uses of `i`
   at every position, alone or paired with the pointer use (1681 pairs), and `int`/`long` counters stay at 52 or worse.
+  `i` has to come behind the pointer (2*7/285) and both offset givs (2*7/224, 2*6/206) and has 3*10/454; its live length is
+  113 insns doubled for each of its two `= 0`. One more doubling or fewer than 8 refs would do. `i` also used for `sz` 91, for `rem` 57.
   Per-loop `unsigned long i` (60) does give `i` r12; there the pointer (priority 491) has to rank above the givs (625,
   582). No closer from either base: separate, reversed or helper exit tests, a guard before the second loop, `alloc`
   split or reordered, the counter shared with `fl` or `sz`, `names`/`exts` store order, the counts as an array, and
@@ -1145,22 +1147,20 @@ they wait for a separate agent with a fresh approach.
   (tick 0 from the first block) and `close` r3 where the original has r3/r11, which needs r0-r7 picked once before
   it, as if the arm came after the copy block in insn order; that arm behind a `goto` after the function body
   changes global allocation (117), the label-arm sweep gives 17-119; hp6: the heads failure arm after the copy block (a `goto nomem` inside the init arm, both failure arms after the success return, or the count test and the allocation in one `||`) keeps one more callee-saved register (117-119), and without `-fno-strict-aliasing` the int/long field sweep stays at 97; hp20: one- and two-statement moves of the copy block stay 17-23; hp29: `close` returning `int` as in `nvma_destroy.cc` 58, the heads allocation and copy block as a `static inline` helper (not inlined at -O2; `always_inline` 104-107), and strict aliasing with a virtual base on `nvma_dev` or `nvma_rec` 17 (strict alone 97); hp33: `rno.py` reproduces every pick; seven chains differ by tick only, starting with the heads failure arm (the original's `close` address in r11 and `free` in r3, ours r3/r0), and no block order of `rno.py --orders 2` fixes any of them), **Hard-parked.** Rounds m3, m5, m8, m9, m10, m11, m12, hp6, hp15, hp20, hp23, hp29. `FUN_081504e0` (`nvma_rm_sync.c`, 39: `send` through a local function pointer, `-fno-cprop-registers`, plain
-  strict aliasing and the `n[]` stores reordered by a sweep; the 54 notes below are from before) and **Hard-parked.** Rounds m4, m7, m8. `FUN_081505c0`
-  (`nvma_rm_ops.c`: constants kept in r14/r8; the sync draft's flags give it 81; m4: the original has `m` at
-  the frame base and `n` above it, every declaration order is 75-83; m7: `m` then `n` declared, `f` in the
-  failure block, gives the original's frame, m@0, n@32, f@68, at 76; left, the original saves r8-r14 where ours
-  saves r8-r12: two more pseudos live across the first send, and regrename then uses r8/r9 for the second
-  block's `client`/`handle` loads; m8: `n` or `f` as an initializer list, 108 and 91). `park/nvma_rm_sys_alloc.cc` is a
-  clean rewrite at 57 (a `volatile` limit, no expect on the second failure): `size` is unsigned, both failures share `ret = 0` and the offset and size are 32-bit pairs; that gives the
-  original's blocks and sizes. A 64-bit local that lives across the first send (there a zero) gives the r8-r14 save set; what
-  it holds in the original is open. In `FUN_081504e0`
+  strict aliasing and the `n[]` stores reordered by a sweep; the 54 notes below are from before) and `FUN_081505c0`
+  (`nvma_rm_sys_alloc.cc`, 12 of 112 halfwords, plain C, everything after the first send identical but one register): the r8/r9 pair the original
+  saves without a visible use is the 64-bit limit; `n.hi = limit64 >> 32` is folded to 0 only after register allocation. Left: the original has two
+  zeros in the first block, `offset` low in r3 and both high words in r1, and `n.hi` stored from the send's result (r0). With `m.offlo`, `m.offhi` as a
+  literal 0 or from a 64-bit offset 18 at best, store orders by climbing (about 90000 forms) none below 12. In `FUN_081504e0`
   `m.size` stored through `p = &m` gives the `@(24,r11)` stores and `if (!(d->flags & 2)) { second send }` the
   tail; left, ours keeps the `1` of `d->flags = 1` in r13 for `n[2] = 1` where the original rematerialises it and
   holds `0x85` and the send address instead (r14, r13). `-fno-gcse`, `-fno-thread-jumps`, `-fno-cse-skip-blocks`,
   `-fno-rerun-cse-after-loop` don't help; `-fno-regmove`/`-fno-cse-follow-jumps` give 67-70 with other registers.
   m9 (the sync draft is 37 over the whole span): hard-register locals for each `1`, `2` and `0x85` and the plateau
   sweep with every m9 mutation stay 37. hp15: the `m` zeros' high half takes r0 because the `client` load's r1 sits
-  inside its range before regrename (the original's is r1); every one- and two-statement move of the `m` stores stays 37. hp20: the original rematerialises the `1` for `n[2]` where ours keeps `d->flags = 1`'s register live across the first send; `p->size = m.offset`, a `long long` zero local for both, `m.handle = 0` next to the flags store, `n[2] = n[3] - 1` and a `volatile` `flags` stay 37, `n[2] = d->flags` 78, a byte `flags` 100. hp23: appended to `nvma_recs_init.c` (its neighbour) 50, 43 with `-fno-cprop-registers`. hp29: `unsigned int` flags as `nvma_mem_alloc.cc`'s `caps` 39, the draft as C++ 37-39, without `-fno-cprop-registers` 50.
+  inside its range before regrename (the original's is r1); every one- and two-statement move of the `m` stores stays 37. A 64-bit variable for the zeros, `0x85`,
+  the flag or the limit, as in `FUN_081505c0` (19000 forms), stays 37. hp20: the original rematerialises the `1` for `n[2]` where ours keeps `d->flags = 1`'s register live across the first send; `p->size = m.offset`, a `long long` zero local for both, `m.handle = 0` next to the flags store, `n[2] = n[3] - 1` and a `volatile` `flags` stay 37, `n[2] = d->flags` 78, a byte `flags` 100. hp23: appended to `nvma_recs_init.c` (its neighbour) 50, 43 with `-fno-cprop-registers`. hp29: `unsigned int` flags as `nvma_mem_alloc.cc`'s `caps` 39, the draft as C++ 37-39, without `-fno-cprop-registers` 50. Typed messages with a 64-bit `limit` at +28 as in `nvma_rm_sys_alloc.cc` 61, a `0x85` local, loop wraps of the
+  sends and two-branch dead conditionals behind the first send 37-40: none keeps the second `1` from the first one's register.
 
 ## NVMA fifo, RGB surfaces and display layers (0x814b960 on)
 
@@ -1241,12 +1241,7 @@ they wait for a separate agent with a fresh approach.
 - 0x816a020-0x816d9e0: CNvSpy debug server (proxy, server-thread command handlers, socket I/O, message queue) and
   `std::vector<void*>` members matched by explicit instantiation from the SDK headers. `bool ok = hr >= 0; if (!ok)`
   gives `not; cmp/pz`; `this+124` bases are just displacement limits. The send (`nv_spy_send.cc`) passes `Data()`
-  inline as the last argument, so `&order` and `n - 4` are computed before that call. Parked:
-  `FUN_0816c220` (`park/nv_spy_run.cc`, `-fno-strict-aliasing`, 35 of 288, normalized 0): only registers differ. The
-  original gives the `recv` address r14 and `memcpy` r13, ours the reverse, and the later picks follow. The two message copies are inline
-  helpers over the buffer. Ruled out (about 11000 variants): forms of the command call, the helpers, the sign test, the loop and the arms, return types.
-  The `memcpy` address (rank 31) would pass `recv` (50) if the success arm had probability 0.16 or more, ours has 0.10; no expect,
-  `static` getter, loop or exit form gives it.
+  inline as the last argument, so `&order` and `n - 4` are computed before that call.
   `CNvSpyServerThread` (`nv_spy_server_thread.cc`): the serializer member derives virtually from its
   interface, which takes the alias set from every `this->` access, and the interface's inline destructor is virtual.
   The SjLj thread and diag-info handlers (`nv_spy_thread_info.cc`, `nv_spy_diag_info.cc`) need the reply behind a
@@ -2075,6 +2070,8 @@ they wait for a separate agent with a fresh approach.
   shift; in the chroma loop `i` and the `dc` giv swap r11 and r12 (priorities 657 against 699). Ruled out: every order and
   split of `x`, `y` and the header bytes, `x`/`y`/`k` shared by both loops, forms of the chroma index expressions,
   orders of `q` and `bx`, a function-scope or unsigned `i` (23), `j = c * 4`, a `dc` pointer, `!= 4`, pairs of expects.
+  `i` has the low priority because `update_equiv_regs` doubles the live length of a variable whose first set is a constant (93 to 186 insns). `i`
+  shared with `x`, `bx` or `z` of the first loop leaves only constant sets after combine (22), with `(k & 1) * 8` kept in it 101.
 - Parked `park/nv_vp1_dec_x.cc` (`dec_x`, 0x82517a0, packs the 28/36-byte luma and chroma descriptors and the residual
   blocks; 81 of 1360 halfwords, no asm). Levers: `int w`, `h` and `f92` (their loads must not conflict with the `short`
   stores), `dec_b`'s flat `dc[8]`, `qp[3]` and its `if (mb->dc[i])` arm order, `put4` offsets as their own local, `q->fl = 3`

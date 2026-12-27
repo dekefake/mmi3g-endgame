@@ -15216,3 +15216,11 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Sweep hygiene**: a text replacement must not reach the helper it introduces. One made its helper call itself; the call it left lowered the difference from
   178 to 126 lines and looked like progress. Read the masked diff of a new best before building on it. A masked diff also hides branch targets and
   swapped compare operands: compare the bytes at the end.
+- **Two hoisted addresses in each other's register, all else equal**: the arm's predicted probability is wrong. A dead `if (hr) hr = 0;` at the
+  head of the arm splits its first block, so the call heuristic of branch prediction no longer applies to it. Afterwards retry the return types
+  (`int` or `void`) of callees and virtuals and the place of flag stores: what was ruled out before the split decides the rest now
+  (io-media-nvidia `nv_spy_run.cc`).
+- **Script only changes that keep the meaning** (swaps of independent stores, dead writes, types): free mutation finds lower scores that are wrong code.
+- **Two callee-saved registers saved, never holding anything visible**: a 64-bit variable lived there. `hi = x64 >> 32` on a zero-extended
+  value becomes 0 only after global allocation, and the later passes drop the pair. Find the kind of value first with a placeholder
+  (`__asm__ volatile ("" : : "r" (q))`), then look for the C that needs it (io-media-nvidia `FUN_081505c0`, 57 to 12).
