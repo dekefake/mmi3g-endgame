@@ -15264,3 +15264,10 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   rotates the others): in the source some path came around that earlier load. A flag does it: `int hasDetour = 0; if (...) { ...; hasDetour = 1; }
   if (hasDetour) { loop }`, where the jump over the test is threaded only after gcse and leaves no trace. Inside a loop the same goes
   for `isStopped` set in the arms of an `if` and one `if (isStopped) break;` behind them.
+- **Float stores that ours issues earlier everywhere in a block, in strict source order, while the firmware's pass each other**: the stores
+  depend on each other. `arrow[0].m_coordinates[1]` (an array inside a struct inside an array) loses its base in the memory attributes, a
+  plain `float arrow[4][3]` keeps the array and the offset, so sched2 sees them as independent. `-fsched-verbose=6 -dR` lists the dependences.
+- A spill slot behind those of all variables belongs to a register that gcse made: the same expression is computed once before the
+  loop, by the initial value of a variable that every use overwrites (`const CGLineColor *color = &style->m_shadowColor;`).
+- Integer and float arguments of a call use separate registers, so the listing does not show their order in the prototype. It does decide the
+  order of the reloads: a spilled integer argument reloaded one register further than ours comes after a float argument.

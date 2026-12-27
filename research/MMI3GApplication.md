@@ -4624,12 +4624,6 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 
-- `080c3f04` (`CG3dJVDrawList::draw`), 884 of 885 instructions, about 100 lines differ: the pointer to the shadow colour is
-  hoisted out of the entry loop and gets the last spill slot (564) in the firmware, ours the one after the drawn colour,
-  which shifts the slots after it; `r9`/`r10` (the constant 12 and the pointer to the entry's amount) are swapped, and a few
-  float loads and stores are scheduled differently. Settled: vertices written per coordinate, separate variables for the inner
-  corners, one shared centre. Ruled out: aliasing, GCSE, regmove and unit-at-a-time flags, orders of the arrow corners.
-  Draft: `out/drafts/CG3dJVDrawList_draw.cc` (needs `const CG3dVertex *vertices() const` in `CG3dPolyline`).
 - `0824f2d4` (`formatMessage`, the text of a traffic message), 950 of 957 instructions, about 120 lines differ without the
   registers: the bodies, frame and rodata agree, but the firmware spills the inner separator and `isMissing` of the area
   helper and reloads through frame offsets, ours keeps other values in registers. Settled: inline helpers per location
