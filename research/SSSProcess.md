@@ -183,10 +183,6 @@ live length` from a `-dl -dg` dump.
   `080dad38` (unpacks one coded frame into 29 `unsigned short` parameters with `080dad0c`) and its caller `080daef0`
   (decodes the frame through `081119e4`, `08112208`, `08111d1c` into 240 samples) sit outside those ranges but are
   the same decoder's entry: skip.
-- `SSDsr_RecogFromFile` (`080ea6c0`): 3 of 1008 halfwords, size right: `isVqvFile = 0` is stored after the other zeros in
-  the original, before `msg = 0` in ours. Put last, `isVqvFile` gets r10 instead of slot 28: `err` (r10) must be live at least up to
-  it. What got it there: `int vqv` declared first but zeroed last, and in the byte swap of `dataSize` the two middle masks read into locals.
-  Ruled out: all 720 orders of the zeros, single compiler flags, an `err` test around `DsrF_StartRecog`.
 - Drafts with the calls in place but registers or loop shapes far off, by aligned lines: `DecoderAns_Decode` `080a1954`
   (134), `StarRecNet_Activate` `081023b4` (183).
 - `08114e14`, `08114f90`, `0811511c`, `08115390` and `081144a0` call each other and the codec (`08114cbc`, `081164e8`)
@@ -206,15 +202,6 @@ live length` from a `-dl -dg` dump.
   pointer's 0.143), and case 7 of the static switch keeps its own va_arg head at `080aabf4`. Ruled out: error variables
   per arm, `ret = 0` per case, order of the two stores, ident lookup as inline helper (any
   parameter order), `switch` or one result variable in the inlined helpers, a second `Text_Join` arm that cross-jumps.
-- `SPMConvertThread` (`08078398`): 98 halfwords, size and flow right. The languages case zeroes `resp` and the helper's
-  first four locals through two registers, cse shares one across the `== 1` branch in ours; `ret`/`state` of the two abort
-  cases are in r8/r9 and the reset helper's `msg`/`conv` copies in r9/r11, ours swapped (equal priority). Ruled out:
-  switch, inverted test, own flag, one variable per case, declaration order. The 98 is with a dead
-  `state = 1; while (state == 0) result = 0;` in front of the helper call, which must not stay: without it (268, 4
-  bytes long) cse1 gives the helper's first four zero stores the pseudo of the case's `resp = 0`, that zero then
-  lives over the call in r8 and the helper's `resp` copy is spilled. The original has a fresh zero in r0 there, so
-  the path from `resp = 0` into the helper was cut for cse1 and cse2 (a label with two uses in front of the helper,
-  gone later). The call result through a variable, two separate `if`s and a flag all keep the path.
 - `Svox_LoadLingware` (`080e1b48`): 31 aligned, 8 bytes short. `value = 0` of the numeric id is built in r0, ours r1 (load
   and reload case); in the reload arm the original reads `player->pool` through the outer `player` and keeps the
   `item == 0` test cse drops in ours. Ruled out: types of `value`, shared parse helpers, a zero passed as parameter,

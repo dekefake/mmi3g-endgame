@@ -384,6 +384,7 @@
 08078158 src/SSSProcess/spm/SPMConvert_AppendLanguages.c
 080782e8 src/SSSProcess/SPMConvert_854.c
 08078314 src/SSSProcess/spm/SPMConvert_SendResponse.c
+08078398 src/SSSProcess/spm/SPMConvertThread.c .rodata=08148998
 08078a0c src/SSSProcess/spm/SPMGetPath.c
 08078a8c src/SSSProcess/spm/SPMCheckConfMatrix.c
 08078b20 src/SSSProcess/spm/SPMCheckSML.c
@@ -1444,6 +1445,7 @@
 080ea25c src/SSSProcess/dsrservice/DSR_GetRecogResult.c
 080ea360 src/SSSProcess/dsrservice/DSR_GetRecogResultCb.c
 080ea668 src/SSSProcess/dsrservice/SSDsr_ResultTimeout.c
+080ea6c0 src/SSSProcess/dsrservice/SSDsr_RecogFromFile.c
 080eaea0 src/SSSProcess/dsrservice/DSR_RecogFromFile.c
 080eb27c src/SSSProcess/dsrservice/DSR_SetStarRecParams.c
 080eb3fc src/SSSProcess/dsrservice/SSDsr_GetStarRecParam.c
