@@ -164,3 +164,18 @@ void CGdbCluster::getTileIndices(const CGdbLevel &level, int index, int &indexX,
                     GnError, 903, s_indexInClusterSuchTabellenEintrag, (s_calculatedDataIsObsolete));
     GN_LIGHT_ASSERT(levelNumber == level.m_number, &traceTileIndicesLevel, GnError, 904, s_ebeneNrTestEbeneMNummer, (s_invalidError));
 }
+
+int CGdbCluster::isFree()
+{
+    int isUnreferenced = 0;
+    if (m_references == 0 && m_time != -1)
+        isUnreferenced = 1;
+    int isFree = isUnreferenced;
+    if (isFree) {
+        while (m_firstLoaded < m_tileAmount && !m_tiles[m_firstLoaded].m_tile.getObject() && !m_tiles[m_firstLoaded].m_tile.isLoading())
+            m_firstLoaded++;
+        if (m_firstLoaded < m_tileAmount)
+            isFree = 0;
+    }
+    return isFree;
+}

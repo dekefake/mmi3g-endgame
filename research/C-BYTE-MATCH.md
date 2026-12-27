@@ -13530,3 +13530,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **First of a row of zero stores issued early, ahead of a neighbouring member's store**: the row is an array (`int m_ids[4]`), not separate members.
   Element stores through different base registers (`@(32,r8)`, `@(4,r1)`) count as dependent in sched2, member stores do not; one wrong layout
   kept six functions of the class family a few instructions off (`CRouteIdentifier`).
+
+- **Two class temporaries of neighbouring assignments in separate stack slots where ours shares one**: both are created in one full expression
+  (`a = A(x), b = B();`, or a call that takes the first by reference); a temporary's slot is free again only at the end of the statement
+  (`CGdbRouteAdministration::Reset`).
