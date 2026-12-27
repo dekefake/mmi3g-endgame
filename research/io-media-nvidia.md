@@ -729,6 +729,10 @@ they wait for a separate agent with a fresh approach.
   over 285 insns, `i` 10 over 454): an `__asm__ volatile ("" : : "r" (&o->ext_count))` at the top of the second
   loop raises it to 9 refs and gives it r10, but `i` then takes r11 ahead of the offset givs (55); asm uses of `i`
   at every position, alone or paired with the pointer use (1681 pairs), and `int`/`long` counters stay at 52 or worse.
+  Per-loop `unsigned long i` (60) does give `i` r12; there the pointer (priority 491) has to rank above the givs (625,
+  582). No closer from either base: separate, reversed or helper exit tests, a guard before the second loop, `alloc`
+  split or reordered, the counter shared with `fl` or `sz`, `names`/`exts` store order, the counts as an array, and
+  other forms of the big-endian reader's loop.
   The u16 readers (`nv_asf_parser_wchars.cc`, `nv_asf_parser_wstr.cc`) take the size-first `NvRead`, a written-out
   `unsigned short` specialization of `NvPutSwapped` (`q[0] = b[1]; q[1] = b[0];`, unrolled in the original), and
   ReadWChars counts down a copy of `n` taken before `Need`. ReadQWords (`nv_asf_parser_qwords.cc`) is the
@@ -1397,7 +1401,9 @@ they wait for a separate agent with a fresh approach.
   index, the index set before `film`, `while`/`do`, pointers, a variable bound. The run flag cleared next to `phase` gives the reload of `phase`.
   A 64-bit zero for `n`, `phase` and `film` keeps the index's own `mov #0` in the first loop; it still takes r2 there, the bound r3.
   Callee return types and other types for that zero are no closer, nor are a pointer local, `continue`, `<= 1`, a `short`/`long`
-  index, a `bool`/`int` or `n = 2` parameter, a queue reference, or a helper taking `o`.
+  index, a `bool`/`int` or `n = 2` parameter, a queue reference, or a helper taking `o`. One `int i` for all loops with
+  `i = 0; o->film = 0; for (; i < 2; i++)` and an `int` zero is normalized 1 but 25 off: only the second loop's own
+  `mov #0,r3` is missing. `unsigned long` fields, a `bool` state and strict aliasing are no closer.
 - Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`: offset high word in r11; the size as
   one 64-bit expression gives 76, operand orders, a split size and a 32-bit difference none), **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9. `FUN_0815cac0`
   (`nv_rm_mmap.cc`: one more callee-saved register and preloaded call addresses; `nv_rm_map_add.cc` took `long`
@@ -2338,7 +2344,8 @@ they wait for a separate agent with a fresh approach.
   (their stores then don't order each other). Left: in the 8x8 loop the `k >> 1` temporary and the
   `<< 3` count swap r1 and r2 (the count's reload register would have to be the temporary's), which also moves its last
   shift; in the chroma loop `i` and the `dc` giv swap r11 and r12 (priorities 657 against 699). Ruled out: every order and
-  split of `x`, `y` and the header bytes, `x`/`y`/`k` shared by both loops, forms of the chroma index expressions.
+  split of `x`, `y` and the header bytes, `x`/`y`/`k` shared by both loops, forms of the chroma index expressions,
+  orders of `q` and `bx`, a function-scope or unsigned `i` (23), `j = c * 4`, a `dc` pointer, `!= 4`.
 - Parked `park/nv_vp1_dec_x.cc` (`dec_x`, 0x82517a0, packs the 28/36-byte luma and chroma descriptors and the residual
   blocks; 81 of 1360 halfwords, no asm). Levers: `int w`, `h` and `f92` (their loads must not conflict with the `short`
   stores), `dec_b`'s flat `dc[8]`, `qp[3]` and its `if (mb->dc[i])` arm order, `put4` offsets as their own local, `q->fl = 3`
