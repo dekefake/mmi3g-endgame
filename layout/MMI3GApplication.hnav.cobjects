@@ -11728,3 +11728,4 @@ split src/MMI3GApplication/persistence/CPersistencyFileIO_deleteFiles.cc
 split src/MMI3GApplication/dsi/CDSIShellSA_notifications.cc
 split src/MMI3GApplication/media/CPIPodRefList_remove.cc
 split src/MMI3GApplication/keypanel/CKeyPanelDevCtrl_keyInput.cc
+split src/MMI3GApplication/audio/CGAudioManagementDevCtrl_ctor.cc

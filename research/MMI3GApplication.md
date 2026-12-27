@@ -3350,9 +3350,6 @@ Parked functions, with the best attempt and what was ruled out:
     the folder or the stored attribute, an inline constructor for the `memset`, declaration order,
     `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`.
     Earlier rounds: the real `memset`, `-fno-builtin`, by-reference mask helpers.
-  - `085d7388` (audio management constructor): the firmware has a dead `mov r9,r4` in front of the stores of `m_284` and `m_288`,
-    everything else matches with the `memset` of the features declared under another name. Ruled out: nested structs. Retry: a `pure` member
-    called for an unused value in the initialiser of `m_284` leaves nothing behind either.
   - `085eb11c` (`requestFadeToOpacity`, 49, same size): the reload registers rotate from the "already has opacity" block on.
     The comparison is `static inline bool sameOpacity(const int &a, const int &b) { if (a == b) return true; return false; }`
     tested as `if (sameOpacity(displayable.getRestoredOpacity(screen.getID()), opacity) != 0)`: that gives the firmware's
