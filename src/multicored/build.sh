@@ -14,6 +14,7 @@ cobjects=$root/layout/multicored.cobjects
 bu=$BINUTILS_2_16_1
 as=("$bu/gas/as-new" -little)
 ld=$bu/ld/ld-new
+. "$root/tools/libgcc34.sh"
 
 rm -rf "$out"
 mkdir -p "$out/units" "$out/c" "$out/cs" "$out/objs"
@@ -51,15 +52,10 @@ awk '$1=="export" {print $2}' "$link" | sort -u > exports.txt
 splitcc=("$GCC_3_4_4/gcc/xgcc" -B"$GCC_3_4_4/gcc/" -m4a -ml -fno-leading-underscore "${qnxdefs[@]}" -nostdinc
     -I"$root/src/multicored" -I"$inc" -D__LANGUAGE_C -D_LANGUAGE_C)
 split() {
-    local file=$1 base f flags=() redef=()
+    local file=$1 base flags
     shift
     base=$(basename "${file%.*}")
-    for f in "$@"; do
-        case $f in
-            -redefine-sym=*) redef+=("--redefine-sym=${f#-redefine-sym=}") ;;
-            *) flags+=("$f") ;;
-        esac
-    done
+    flags=("$@")
     [ ${#flags[@]} -gt 0 ] || flags=(-O2 -fno-regmove -fomit-frame-pointer)
     "${splitcc[@]}" "${flags[@]}" -ffunction-sections -S -o "cs/$base.s" "$root/$file"
     : > "cs/$base.syms"
@@ -68,7 +64,6 @@ split() {
     "${as[@]}" --isa=sh4a -o "cs/$base.lits.o" "cs/$base.lits.s"
     while read -r n o a; do
         "${as[@]}" --isa=sh4a -o "$o" "${o%.o}.s"
-        [ ${#redef[@]} -eq 0 ] || sh4-unknown-linux-gnu-objcopy "${redef[@]}" "$o"
         echo "$n $o $a" >> cplace.txt
     done < "cs/$base.split"
     python3 -I "$root/tools/litresolve.py" "$original" "cs/$base.lits.o" $(awk '{print $2}' "cs/$base.split") |
@@ -90,6 +85,15 @@ while read -r addr src rest; do
             *) flags+=" $f" ;;
         esac
     done
+    case $src in
+        libgcc:*)
+            name=libgcc_${src#libgcc:}
+            libgcc34 "${src#libgcc:}" "c/$name" sh4a
+            "${as[@]}" --isa=sh4a -o "c/$name.o" "c/$name.s"
+            sh4-unknown-linux-gnu-objcopy -R .comment -R .ident "c/$name.o"
+            echo "$name c/$name.o $addr$sections" >> cplace.txt
+            continue ;;
+    esac
     src=${src//\$OPENQNX/$OPENQNX}
     src=${src//\$QNX_SLOG/$QNX_SLOG}
     case $src in /*) path=$src ;; *) path=$root/$src ;; esac

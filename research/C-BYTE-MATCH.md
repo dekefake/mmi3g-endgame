@@ -15690,3 +15690,51 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   thing they shared (`case 1` ahead of `default`) within a minute; a second change (a `char c` per case instead of one for the
   function) was needed at the same time, so no single change to the draft showed anything. Try the plain source order (cases in
   numeric order, `default` last, locals in their block) before the order of the firmware's blocks: bb-reorder moved them.
+
+## What joining single-function files into the original unit settles (GCC 3.4, vdev-flexgps)
+
+- Strings shared between functions, inlined helpers and `__func__` names come out right without externs. A function that matched
+  alone and differs in the unit usually depended on a declaration that was too loose there.
+- **Symbol names change register choice**: cse hashes the characters of a `SYMBOL_REF`, so the order in which it tries equal values
+  depends on the name. When a last register swap resists every source shape, try the variable's likely real name.
+- **An `enum` variable has its own alias set**: stores to it may move across `int` stores, and the reverse. A state variable whose store
+  sits at another place than ours is probably an enum.
+- **A structure of `char` members has alignment 1**: assigning a `static const` one to a local gives a `memcpy` from an unaligned address.
+- **Constants handed to an inlined constructor become pseudos** that later zeros are taken from. If the original loads its zeros
+  afresh, the constants stand in the constructor's own base call: `Tokenizer(const char *s) : Parser(s, 0, 0) {}`.
+- **Stack slots follow the declaration order**, also between a class object with a constructor and plain arrays: a buffer above the
+  object is declared after it.
+- **Mid-loop `goto` stops loop hoisting**: a loop entered past its top (e.g. a byte alignment prefix jumping to a label inside a `do { ... } while` loop, or an outer loop jumping to an inner loop's test label with the inner loop body before the outer test) forms an irreducible CFG; GCC's `loop.c` skips it and does not hoist loop-invariant table addresses or rotate the loop (`MMI3GApplication` `readBits`, `getNodeListText`, `getChunkListText`).
+- **`swap.b` 16-bit byte swap on SH-4 (GCC 3.4)**: `(unsigned short)(v << 8) | (v >> 8)` compiles to `swap.b r1,r1; extu.w r1,r2`; casting the whole expression `(unsigned short)((v >> 8) | (v << 8))` or masking with `0xff`/`0xff00` expands to shifts and `or` (`MMI3GApplication` `readBits`).
+- **Callee return type `int` against `void` selects `r0` vs `r1` for `jsr` (GCC 3.4)**: declaring an external function `int` instead of `void` (even when the return value is ignored) changes the call-address register from `r1` to `r0` and can shift argument-copy scheduling around `jsr` delay slots (`MMI3GApplication` `createChannelLock`, `CG3DRectangleSet::edgeCollapse`, `getNodeListText`).
+- **`exts.b` before a call from testing `*p` before saving `char sep = *p`**: `if (!*p) return; ... char sep = *p; *p = 0;` lets cse reuse the earlier byte load via `exts.b` ahead of the next call and raises `sep`'s reference count so it wins a lower callee-saved register (`MMI3GApplication` `CLwtTryBestMatchPlus::splitHouseNumber`).
+- **Decrementing a `while (count)` counter before a call avoids SH-4 `dt`**: placing `count--;` ahead of a call inside `while (count)` emits `add #-1` in the call's delay slot and `tst; bf` instead of the `dt; bf` peephole (`MMI3GApplication` `CConstituentTraversor::accept`).
+- **Separate null-check `if`s stop `ifcvt` merging**: `if (!a) return 0; if (!b) return 0;` branches directly on each pointer, whereas `if (!a || !b) return 0;` merges them into `movt; movt; or; tst` (`MMI3GApplication` `latinCompareExpanded`).
+- **Hoisting a loop-invariant local (`int mask = 1 << i;`, `int columns = m_header.m_columnAmount;`)**: binding a loop-invariant shift or struct field to a local before the loop or bounds check cleanly shifts register allocation (`MMI3GApplication` `CCdmNobssManagement::checkHeader`, `CLwtSDSDataCollectorStrTiles::readTileSize`).
+- **Ternary three-way compare avoids a delay-slot fill on `bf`**: `a > b ? -1 : (b > a ? 1 : 0)` emits `cmp/gt; bt.s; cmp/gt; bf` without filling the second branch's delay slot, where `if`/`if`/`return` emits `cmp/ge; bt.s` with `cmp/pl` pulled into the slot (`MMI3GApplication` `hbListLowerBound<int, int>`).
+- **64-bit `(int)((code ^ 1) & 1)` drops `extu.b` after `REG_RETVAL`**: testing `(int)((node->code ^ 1) & 1)` on a 64-bit field matches `xor #1; and #1; tst` without `extu.b` (`MMI3GApplication` `CISLitDecodeTree::findNode`, `findCode`, `addCode`).
+- **Dual `if (found) break;` in nested loops under `-fno-rerun-cse-after-loop`**: `do { isDone = true; for (...) { int found = 0; for (...; !found && ...; ...) { ... isDone = false; found = 1; break; } if (found) break; } } while (!isDone);` keeps `found` in a callee-saved register and leaves `mov #1,r1; tst r1,r1; bt` unfolded (`MMI3GApplication` `CG3DRectangleSet::edgeCollapse`).
+- **A call address loaded again behind a join although an earlier load dominates it** (ours shares it in a call-saved register, which also
+  rotates the others): in the source some path came around that earlier load. A flag does it: `int hasDetour = 0; if (...) { ...; hasDetour = 1; }
+  if (hasDetour) { loop }`, where the jump over the test is threaded only after gcse and leaves no trace. Inside a loop the same goes
+  for `isStopped` set in the arms of an `if` and one `if (isStopped) break;` behind them.
+- **Float stores that ours issues earlier everywhere in a block, in strict source order, while the firmware's pass each other**: the stores
+  depend on each other. `arrow[0].m_coordinates[1]` (an array inside a struct inside an array) loses its base in the memory attributes, a
+  plain `float arrow[4][3]` keeps the array and the offset, so sched2 sees them as independent. `-fsched-verbose=6 -dR` lists the dependences.
+- A spill slot behind those of all variables belongs to a register that gcse made: the same expression is computed once before the
+  loop, by the initial value of a variable that every use overwrites (`const CGLineColor *color = &style->m_shadowColor;`).
+- Integer and float arguments of a call use separate registers, so the listing does not show their order in the prototype. It does decide the
+  order of the reloads: a spilled integer argument reloaded one register further than ours comes after a float argument.
+- **A wrong allocation order can come from much further down**: `this + offset` kept in a register and only increased by 4 for the argument
+  is a reference bound earlier (`const CGMapJVArrowStyle &arrow = m_styles.arrow();` before the calls ahead of its use). The pseudo it adds
+  moved the registers of the whole function, although the visible difference was elsewhere. Fix the small shape differences first.
+- Two loops whose index sits in the same register although other registers are free share one variable declared before the first.
+- A parameter stored to its stack slot before `mov r14,r4` of the first call instead of in the delay slot is declared `const` (`T *const scene`).
+- **An inline accessor in one of several equal traces matters**: `tile->maneuver(0)` instead of `tile->m_maneuvers[0]` as an argument moved a
+  tile address out of a saved register, which then went to the trace function. Try it per call site, not for all of them at once.
+- Member loads as `@(r0,Rn)` with the offset in `Rn` and the object loaded again each time: every address has a single use when combine runs.
+  Uses in different blocks do that, and so does the loop optimizer when it reduces an indexed object. The `-dL` dump lists `giv at N reduced to`.
+- cse keeps `pointer + offset` in one register for a whole block. If the firmware forms it again at each use although nothing separates the uses, the
+  pointer was made by the loop optimizer from an index. For diagnosis `pointer++; pointer--;` between the uses gives the same code.
+- Two spill slots whose store and load the firmware leaves in order while ours swaps them: only the slots of declared variables are known not to
+  overlap. One of the two is a register the compiler made (loop optimizer, gcse), not a variable of the source.

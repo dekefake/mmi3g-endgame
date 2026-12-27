@@ -1,0 +1,15 @@
+--- a/ansi/ldiv.c
++++ b/ansi/ldiv.c
+@@ -5,11 +5,10 @@
+ ldiv_t (ldiv)(long numer, long denom)
+ 	{	/* compute long quotient and remainder */
+ 	ldiv_t val;
+-	static const int fixneg = -1 / 2;
+ 
+ 	val.quot = numer / denom;
+ 	val.rem = numer - denom * val.quot;
+-	if (fixneg < 0 && val.quot < 0 && val.rem != 0)
++	if (-1 / 2 < 0 && val.quot < 0 && val.rem != 0)
+ 		{	/* fix incorrect truncation */
+ 		val.quot += 1;
+ 		val.rem -= denom;

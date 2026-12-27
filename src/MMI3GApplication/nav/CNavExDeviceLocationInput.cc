@@ -35,6 +35,9 @@ extern const CHBTraceInfo responseValueCountGetTrace __asm__("d_09d109f4");
 extern const char responseValueCountGetErrorMessage[] __asm__("s_09864708");
 extern const CHBTraceInfo responseValueSpellGetTrace __asm__("d_09d109dc");
 extern const char responseValueSpellGetErrorMessage[] __asm__("s_09864744");
+extern const CHBTraceInfo responseValueListGetTrace __asm__("d_09d109e8");
+extern const char responseValueListGetMismatchMessage[] __asm__("d_09864890");
+extern const char responseValueListGetFailedMessage[] __asm__("d_098648e4");
 extern const CHBTraceInfo responseTryBestMatchPlusTrace __asm__("d_09d109b8");
 extern const char responseTryBestMatchPlusErrorMessage[] __asm__("s_098647bc");
 extern const CHBTraceInfo responseTryBestMatchTrace __asm__("d_09d109c4");
@@ -449,6 +452,54 @@ void CNavExDeviceLocationInput::responseLI_ValueSpellGet(const CMostHandle &hand
     }
     if (!ok)
         trace.info(responseValueSpellGetErrorMessage);
+}
+
+void CNavExDeviceLocationInput::responseLI_ValueListGet(const CMostHandle &handle, const unsigned char &state, const int &start, const CNavTextList &values, const CNavByteList &options)
+{
+    CHBTrace trace(&responseValueListGetTrace);
+    m_buffer.reset(0);
+    CNavExValueListFunction &function = m_device->valueList();
+    int ok;
+    if (handle.isAcknowledged()) {
+        long long key = handle.key();
+        ok = function.setState(key, state);
+        if (ok)
+            ok = function.setStart(key, start);
+    } else {
+        ok = function.setState(state);
+        if (ok)
+            ok = function.setStart(start);
+    }
+    if (ok) {
+        CHBString text;
+        int listSize = values.size();
+        int valueOptionListSize = options.size();
+        if (listSize != valueOptionListSize)
+            trace.info(responseValueListGetMismatchMessage);
+        m_buffer.writeCount(listSize);
+        for (int i = 0; i < listSize; i++) {
+            text = values.at(i);
+            unsigned char option = 0;
+            if (i < valueOptionListSize)
+                option = options.at(i);
+            m_buffer.writeText(text);
+            m_buffer.writeByte(option);
+        }
+        if (handle.session() != 0xffff) {
+            long long key = handle.key();
+            ok = function.setValues(key, m_buffer);
+            if (ok)
+                function.endSession(key);
+        } else {
+            ok = function.setValues(m_buffer);
+            if (ok) {
+                function.setTarget(handle.target());
+                function.send();
+            }
+        }
+    }
+    if (!ok)
+        trace.info(responseValueListGetFailedMessage);
 }
 
 void CNavExDeviceLocationInput::responseLI_TryBestMatchPlus(const CMostHandle &handle, const int &start, const int &count, const int &total, const int &type, const unsigned char &state, const CNavDataBuffer &matches)

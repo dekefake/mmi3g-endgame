@@ -425,7 +425,7 @@ public:
     const CGLineColor *backgroundColor() const { return reinterpret_cast<const CGLineColor *>(m_backgroundColor); }
     int hasTitle() const { return m_titleOverlay || m_viewports; }
     unsigned imageAmount() const { return m_imageAmount; }
-    const void *material() const { return &m_arrow.m_colors; }
+    const CGMapJVArrowStyle &arrow() const { return m_arrow; }
     void setBorderWide(int isWide) { m_isBorderWide = isWide; }
     unsigned short configurationIndex(unsigned from, unsigned maneuver, unsigned state, unsigned short distance) const
         __asm__("FUN_080bf088");

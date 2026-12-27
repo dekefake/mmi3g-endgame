@@ -1,8 +1,16 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 _ZN13CG3DRectangle5uniteERKS_=0x08d0cfbc _ZN13CG3DRectangleC1Eiiii=0x08d0b664 _ZN13CG3DRectangleC1Ev=0x08d0b728 _ZN16CG3DRectangleSet10wastedAreaEiRK7CGPixel=0x08d0bcac _ZN16CG3DRectangleSet11smallerAreaERK13CG3DRectangleS2_=0x08d0bc60 _ZN16CG3DRectangleSet12adjacentEdgeERK13CG3DRectangleS2_=0x08d0b7dc _ZN16CG3DRectangleSet12edgeCollapseEv=0x08d0c410 _ZN16CG3DRectangleSet12splitColumnsERK13CG3DRectangleRK7CGPixelRS0_S6_=0x08d0bbd8 _ZN16CG3DRectangleSet12subtractFromER7CHBListI13CG3DRectangleE=0x08d0c824 _ZN16CG3DRectangleSet13isOverlappingERK13CG3DRectangleS2_=0x08d0b7a2 _ZN16CG3DRectangleSet3addERK13CG3DRectangle=0x08d0cb90 _ZN16CG3DRectangleSet5mergeERK13CG3DRectangle=0x08d0cffc _ZN16CG3DRectangleSet5splitEiRK7CGPixel=0x08d0d108 _ZN16CG3DRectangleSet8findBestERK7CGPixel=0x08d0bd44 _ZN16CG3DRectangleSet9isCoveredERK13CG3DRectangleS2_=0x08d0c734 _ZN16CG3DRectangleSet9splitRowsERK13CG3DRectangleRK7CGPixelRS0_S6_=0x08d0bb50 _ZN7CHBListI13CG3DRectangleE6insertEiiPKS0_=0x08d0c2d0 _ZN13CG3DRectangleC1ERK7CGPixelS2_=0x08d0b784 _ZN13CG3DRectangle7includeERK7CGPixel=0x08d0ba20 _ZN7CHBListI13CG3DRectangleE6removeEii=0x08d0badc _ZN7CHBListI13CG3DRectangleEC1Ev=0x08d0b750 _ZN7CHBListI13CG3DRectangleED1Ev=0x08d0b624 _ZN7CHBListI13CG3DRectangleEixEi=0x08d0b970 _ZNK13CG3DRectangle4sizeEv=0x08d0bab8 _ZNK13CG3DRectangle8containsERK9CG3DPoint=0x08d0c6e8 */
+/* asmtree-syms: __fpscr_values=0x09a61230 _ZN13CG3DRectangle5uniteERKS_=0x08d0cfbc _ZN13CG3DRectangleC1Eiiii=0x08d0b664 _ZN13CG3DRectangleC1Ev=0x08d0b728 _ZN16CG3DRectangleSet10wastedAreaEiRK7CGPixel=0x08d0bcac _ZN16CG3DRectangleSet11smallerAreaERK13CG3DRectangleS2_=0x08d0bc60 _ZN16CG3DRectangleSet12adjacentEdgeERK13CG3DRectangleS2_=0x08d0b7dc _ZN16CG3DRectangleSet12edgeCollapseEv=0x08d0c410 _ZN16CG3DRectangleSet12splitColumnsERK13CG3DRectangleRK7CGPixelRS0_S6_=0x08d0bbd8 _ZN16CG3DRectangleSet12subtractFromER7CHBListI13CG3DRectangleE=0x08d0c824 _ZN16CG3DRectangleSet13isOverlappingERK13CG3DRectangleS2_=0x08d0b7a2 _ZN16CG3DRectangleSet3addERK13CG3DRectangle=0x08d0cb90 _ZN16CG3DRectangleSet5mergeERK13CG3DRectangle=0x08d0cffc _ZN16CG3DRectangleSet5splitEiRK7CGPixel=0x08d0d108 _ZN16CG3DRectangleSet8findBestERK7CGPixel=0x08d0bd44 _ZN16CG3DRectangleSet9isCoveredERK13CG3DRectangleS2_=0x08d0c734 _ZN16CG3DRectangleSet9splitRowsERK13CG3DRectangleRK7CGPixelRS0_S6_=0x08d0bb50 _ZN7CHBListI13CG3DRectangleE6insertEiiPKS0_=0x08d0c2d0 _ZN13CG3DRectangleC1ERK7CGPixelS2_=0x08d0b784 _ZN13CG3DRectangle7includeERK7CGPixel=0x08d0ba20 _ZN7CHBListI13CG3DRectangleE6removeEii=0x08d0badc _ZN7CHBListI13CG3DRectangleEC1Ev=0x08d0b750 _ZN7CHBListI13CG3DRectangleED1Ev=0x08d0b624 _ZN7CHBListI13CG3DRectangleEixEi=0x08d0b970 _ZNK13CG3DRectangle4sizeEv=0x08d0bab8 _ZNK13CG3DRectangle8containsERK9CG3DPoint=0x08d0c6e8 _ZN9CHBStringD1Ev=0x08077774 printf=0x08048fc4 */
 #include "CG3DRectangleSet.h"
+#include "CHBString.h"
+
+extern "C" int printf(const char *format, ...);
+void hbLogError(int level, int flag, const char *text) __asm__("FUN_08082e60");
 
 extern const int maximumInt __asm__("d_098336f0");
+extern const char s_edgeCollapseFile[] __asm__("s_0982fca0");
+extern const char s_edgeCollapseName[] __asm__("s_0982fcbc");
+extern const char s_edgeCollapseFormat[] __asm__("s_0982fce4");
+extern const char s_edgeCollapseLine[] __asm__("s_0982fd08");
 
 template <> void CG3DRectangleList::insert(int index, int n, const CG3DRectangle *values);
 template <> void CG3DRectangleList::remove(int first, int last);
@@ -238,4 +246,93 @@ int CG3DRectangleSet::subtractFrom(CG3DRectangleList &parts)
         }
     }
     return isDone;
+}
+
+int CG3DRectangleSet::edgeCollapse()
+{
+    bool isDone;
+    do {
+        isDone = true;
+        for (int i = 0; i < m_count; i++) {
+            int found = 0;
+            for (int j = 0; !found && j < m_count; j++) {
+                if (i != j) {
+                    const CG3DRectangle &other = (*this)[j];
+                    int edge = adjacentEdge((*this)[i], other);
+                    if (edge != CG3DRectangle::NotAdjacent) {
+                        switch (edge) {
+                        case CG3DRectangle::Top: {
+                            CGPixel from((*this)[j].left(), (*this)[j].top());
+                            CGPixel to((*this)[i].right(), (*this)[i].bottom());
+                            CG3DRectangle merged(from, to);
+                            remove(i, i);
+                            if (i < j)
+                                remove(j - 1, j - 1);
+                            if (i > j)
+                                remove(j, j);
+                            insert(m_count, 1, &merged);
+                            isDone = false;
+                            found = 1;
+                            break;
+                        }
+                        case CG3DRectangle::Bottom: {
+                            CGPixel from((*this)[i].left(), (*this)[i].top());
+                            CGPixel to((*this)[j].right(), (*this)[j].bottom());
+                            CG3DRectangle merged(from, to);
+                            remove(i, i);
+                            if (i < j)
+                                remove(j - 1, j - 1);
+                            if (i > j)
+                                remove(j, j);
+                            insert(m_count, 1, &merged);
+                            isDone = false;
+                            found = 1;
+                            break;
+                        }
+                        case CG3DRectangle::Left: {
+                            CGPixel from((*this)[i].left(), (*this)[i].top());
+                            CGPixel to((*this)[j].right(), (*this)[j].bottom());
+                            CG3DRectangle merged(from, to);
+                            remove(i, i);
+                            if (i < j)
+                                remove(j - 1, j - 1);
+                            if (i > j)
+                                remove(j, j);
+                            insert(m_count, 1, &merged);
+                            isDone = false;
+                            found = 1;
+                            break;
+                        }
+                        case CG3DRectangle::Right: {
+                            CGPixel from((*this)[j].left(), (*this)[j].top());
+                            CGPixel to((*this)[i].right(), (*this)[i].bottom());
+                            CG3DRectangle merged(from, to);
+                            remove(i, i);
+                            if (i < j)
+                                remove(j - 1, j - 1);
+                            if (i > j)
+                                remove(j, j);
+                            insert(m_count, 1, &merged);
+                            isDone = false;
+                            found = 1;
+                            break;
+                        }
+                        default: {
+                            CHBString message;
+                            message.format(s_edgeCollapseFormat, s_edgeCollapseFile, 729, s_edgeCollapseName);
+                            hbLogError(0, 1, message.c_str());
+                            printf(s_edgeCollapseLine, message.c_str());
+                            break;
+                        }
+                        }
+                        if (found)
+                            break;
+                    }
+                }
+            }
+            if (found)
+                break;
+        }
+    } while (!isDone);
+    return 0;
 }

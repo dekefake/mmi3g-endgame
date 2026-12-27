@@ -311,6 +311,12 @@ class CNavExValueListFunction : public CNavExFunction {
 public:
     const CMostPayload &criteria(long long key) __asm__("FUN_08dfe058");
     const CMostPayload &criteria() __asm__("FUN_08dfdf30");
+    int setState(long long key, unsigned char state) __asm__("FUN_08dfe09c");
+    int setStart(long long key, int start) __asm__("FUN_08dfe14c");
+    int setState(unsigned char state) __asm__("FUN_08dfdf4c");
+    int setStart(int start) __asm__("FUN_08dfdfa4");
+    int setValues(long long key, const CNavDataBuffer &values) __asm__("FUN_08dfe1fc");
+    int setValues(const CNavDataBuffer &values) __asm__("FUN_08dfe000");
 };
 
 class CNavExBestMatchFunction : public CNavExFunction {

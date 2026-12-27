@@ -1,6 +1,8 @@
 #ifndef HBLOG_H
 #define HBLOG_H
 
+#include <stdarg.h>
+
 #define HB_SLOG_MAJOR 20001
 #define HB_SLOG_CODE(minor) ((minor) << 20 | HB_SLOG_MAJOR)
 
@@ -15,6 +17,8 @@ void hb_warning(const char *fmt, ...);
 void hb_info(const char *fmt, ...);
 void hb_process_started(void);
 void hb_process_terminated(void);
-const char *hb_get_info(const char *key);
+const char *hb_version(void);
+void hb_exit(int status);
+void hb_signal_handler(int sig);
 
 #endif

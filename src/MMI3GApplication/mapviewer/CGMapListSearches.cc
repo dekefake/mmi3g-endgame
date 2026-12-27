@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: strcmp=0x0804bcd4 _Z16hbListLowerBoundI11CHBMapEntryI9CHBStringiE17CHBCompareEntriesIS2_14CGCompareNamesEEiPKT_iRS7_T0_=0x08d0d6f0 _Z16hbListLowerBoundI11CHBMapEntryItiE17CHBCompareEntriesIS1_14CHBCompareKeysItEEEiPKT_iRS7_T0_=0x08d0e518 _Z16hbListLowerBoundI11CHBMapEntryIj12CGViewLayersE17CHBCompareEntriesIS2_16CGCompareMapKeysIjEEEiPKT_iRS8_T0_=0x08d16838 _Z16hbListLowerBoundI11CHBMapEntryItiE17CHBCompareEntriesIS1_16CGCompareMapKeysItEEEiPKT_iRS7_T0_=0x08d0e518 */
+/* asmtree-syms: strcmp=0x0804bcd4 _Z16hbListLowerBoundI11CHBMapEntryI9CHBStringiE17CHBCompareEntriesIS2_14CGCompareNamesEEiPKT_iRS7_T0_=0x08d0d6f0 _Z16hbListLowerBoundI11CHBMapEntryItiE17CHBCompareEntriesIS1_14CHBCompareKeysItEEEiPKT_iRS7_T0_=0x08d0e518 _Z16hbListLowerBoundI11CHBMapEntryIj12CGViewLayersE17CHBCompareEntriesIS2_16CGCompareMapKeysIjEEEiPKT_iRS8_T0_=0x08d16838 _Z16hbListLowerBoundI11CHBMapEntryItiE17CHBCompareEntriesIS1_16CGCompareMapKeysItEEEiPKT_iRS7_T0_=0x08d0e518 _Z16hbListLowerBoundI11CHBMapEntryIiiE17CHBCompareEntriesIS1_16CGCompareMapKeysIiEEEiPKT_iRS7_T0_=0x08d33728 */
 #include "CHBSortedList.h"
 #include "CHBString.h"
 
@@ -20,6 +20,7 @@ struct CGViewLayers {
 typedef CHBMapEntry<CHBString, int> CGNamedValue;
 typedef CHBMapEntry<unsigned short, int> CGShadowCornerEntry;
 typedef CHBMapEntry<unsigned, CGViewLayers> CGViewLayersEntry;
+typedef CHBMapEntry<int, int> CGIntValueEntry;
 
 template int hbListLowerBound(const CGNamedValue *values, int count, const CGNamedValue &value,
                               CHBCompareEntries<CGNamedValue, CGCompareNames> compare);
@@ -27,3 +28,5 @@ template int hbListLowerBound(const CGShadowCornerEntry *values, int count, cons
                               CHBCompareEntries<CGShadowCornerEntry, CGCompareMapKeys<unsigned short> > compare);
 template int hbListLowerBound(const CGViewLayersEntry *values, int count, const CGViewLayersEntry &value,
                               CHBCompareEntries<CGViewLayersEntry, CGCompareMapKeys<unsigned> > compare);
+template int hbListLowerBound(const CGIntValueEntry *values, int count, const CGIntValueEntry &value,
+                              CHBCompareEntries<CGIntValueEntry, CGCompareMapKeys<int> > compare);

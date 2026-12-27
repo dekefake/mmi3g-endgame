@@ -1,0 +1,16 @@
+--- a/stdio/xfiles.c
++++ b/stdio/xfiles.c
+@@ -119,13 +119,6 @@
+ FILE *_Files[FOPEN_MAX] = {&_Stdin, &_Stdout, &_Stderr};
+  #endif /* _WIN32_WCE */
+ 
+-#ifdef __QNX__
+-const
+-#endif
+-char _PJP_C_Copyright[] =
+-	"Copyright (c) 1992-2006 by P.J. Plauger,"
+-	" licensed by Dinkumware, Ltd."
+-	" ALL RIGHTS RESERVED.";
+ _STD_END
+ 
+ /*

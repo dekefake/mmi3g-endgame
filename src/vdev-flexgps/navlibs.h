@@ -2,8 +2,9 @@
 #define NAVLIBS_H
 
 #include <string.h>
+#include "navlibs-util/parser.h"
 
-class Parser;
+int navAssert(const char *expr, const char *file, const char *func, unsigned line);
 
 namespace Util {
 
@@ -13,38 +14,23 @@ public:
     virtual void print(int lvl, const char *fmt, ...) = 0;
 };
 
-class Tokenizer {
+class Tokenizer : public Parser {
 public:
-    void init(const char *s, int a, int b) __asm__("FUN_080596a0");
-    void setDelimiters(const char *d) __asm__("FUN_08059560");
-    int isEnd() __asm__("FUN_080597a0");
-    char *getToken(char *buf, int size) __asm__("FUN_0805a1a0");
-    int find(const char *key) __asm__("FUN_0805a420");
-    int getInt() __asm__("FUN_08059c60");
-    int skip() __asm__("FUN_08059860");
-    int getHex() __asm__("FUN_08059980");
-    int peek() __asm__("FUN_08059e80");
-    int skipChar() __asm__("FUN_08059de0");
-
-    char m_pad0[20];
-    const char *m_cur;
-    char m_pad18[32 - 24];
+    Tokenizer(const char *s) : Parser(s, 0, 0) {}
 };
-
-int assertFailed(const char *expr, const char *file, int x, int line) __asm__("FUN_0805ad20");
 
 }
 
-#define NAVLIBS_ASSERT(c) if (!(c)) Util::assertFailed(#c, __FILE__, 0, __LINE__)
+#define NAVLIBS_ASSERT(c) if (!(c)) navAssert(#c, __FILE__, 0, __LINE__)
 
 namespace Sensors {
 
 class GpsUpdateAdapter {
 };
 
-class GpsUpdater {
+class AtmelGpsUpdate {
 public:
-    GpsUpdater();
+    AtmelGpsUpdate();
     virtual void start(const void *loader, int loaderLen, const void *fw, int fwLen, int arg);
     virtual int stop();
     virtual int getResult();
@@ -167,8 +153,9 @@ struct UbxMsgEntry {
     unsigned char data[2];
 };
 
-const char *getUbxConfig(int version);
-short getUbxConfigInfo(const char *config, UbxConfigInfo *info);
+extern "C" const char *GpsGetUbxConfigVersion(int version);
+extern "C" short GpsGetUbxCyclicCount(const char *config);
+extern "C" short GpsGetUbxConfig(const char *config, UbxConfigInfo *info);
 short ubxPack(char *buf, int size, unsigned char cls, unsigned char id, const unsigned char *data, short len);
 
 class GpsConfigurator {

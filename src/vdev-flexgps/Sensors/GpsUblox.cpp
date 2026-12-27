@@ -151,19 +151,16 @@ const char *UbxMonHW::getName()
 
 int UbxCreator::lookup(const char *config, const char *name, const char *type, unsigned char *out, unsigned int size)
 {
-    Util::Tokenizer lines;
-    char buf[100];
-    Util::Tokenizer line;
-
 #line 231 "H:/perforce/flexgps/qnx/hb/Vdev/vdev-flexgps/release/vdev-flexgps-mmi3g/libsensors/../import/Lib/NavLibs/Sensors/private/GpsUblox.cpp"
     NAVLIBS_ASSERT(size >= 4);
     if (config != 0 && name != 0 && type != 0 && out != 0) {
-        lines.init(config, 0, 0);
-        lines.setDelimiters("\r\n");
-        while (lines.m_cur != 0 && !lines.isEnd()) {
-            line.init(lines.getToken(buf, 100), 0, 0);
-            if (line.find(name)) {
-                unsigned int v = line.getInt();
+        Util::Tokenizer lines(config);
+        char buf[100];
+        lines.setDelims("\r\n");
+        while (lines.ok() && !lines.atEnd()) {
+            Util::Tokenizer line(lines.token(buf, 100));
+            if (line.expect(name)) {
+                unsigned int v = line.longValue();
                 if (strcmp("%U1", type) == 0) {
                     out[0] = v;
                     return 1;
@@ -187,34 +184,32 @@ static unsigned char s_ubxBuf[200];
 
 UbxGps *UbxCreator::createFromString(const char *line, const char *config)
 {
-    Util::Tokenizer t;
-    char name[100];
-    char type[50];
-
     if (line == 0)
         return 0;
     if (*line == '#')
         return 0;
-    t.init(line, 0, 0);
-    t.skip();
-    t.skip();
+    Util::Tokenizer t(line);
+    char name[100];
+    char type[50];
+    t.skipToken();
+    t.skipToken();
     int n = 0;
-    int cls = t.getHex();
-    int id = t.getHex();
-    int lo = t.getHex();
-    int len = t.getHex() * 256 + lo;
-    t.setDelimiters(" :\t\r\n");
-    while (t.m_cur != 0 && !t.isEnd() && n < 200) {
-        if (t.peek() == '$') {
-            t.skipChar();
-            char *nm = t.getToken(name, 100);
-            char *ty = t.getToken(type, 50);
+    int cls = t.hexValue();
+    int id = t.hexValue();
+    int lo = t.hexValue();
+    int len = t.hexValue() * 256 + lo;
+    t.setDelims(" :\t\r\n");
+    while (t.ok() && !t.atEnd() && n < 200) {
+        if (t.peekChar() == '$') {
+            t.getChar();
+            char *nm = t.token(name, 100);
+            char *ty = t.token(type, 50);
             int k = lookup(config, nm, ty, s_ubxBuf + n, 200 - n);
             if (k == 0)
                 k = lookup(getDefaultConfig(), nm, ty, s_ubxBuf + n, 200 - n);
             n += k;
         } else {
-            *(s_ubxBuf + n) = t.getHex();
+            *(s_ubxBuf + n) = t.hexValue();
             n++;
         }
     }
