@@ -463,18 +463,6 @@ it scored nothing; it was not started this round.
   the main switch in block order and the NOK inversions is out/wip/unpark-pss-a8/sPhone_ProcessResponse.c (5280
   of 6626); it still needs the outer/inner split written as two functions. Annotated asm (`*.an`) is in
   out/wip/unpark-pss-a6.
-- **Hard-parked.** Rounds a6, a7, a12, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_ResponseCallback (0813ce14, 2678 halfwords to the next entry; Ghidra-derived draft out/wip/unpark-pss-a7,
-  2408): annotated asm in out/wip/unpark-pss-a6. Round a12: aligned, the draft is 1740 of 2040 lines off; the frame is
-  0x2a4 (the draft's 128), with eight int locals at 0x210-0x234 and a flag at 0x238 zeroed in the prologue before the
-  `param == 0` tests. The strings name the inlined helpers: sPhone_ParsePeikerFrame (calling
-  sPhone_ProcessPSCFrame), sPhone_ParseBTPCFrame (sPhone_ProcessBTPCFrame), sPhone_SendGetHWVersionResp, and a
-  `strcmp` chain over the response names (PhoneCtrl_SetHandsfree, _SetPhonePower, NetAccess_RegisterEvents,
-  _GetPhonePower, _GetIODump, _StartUpdate/_TransferData/_FinishUpdate/_GetVersion) answering through
-  SysCallMgr_RecvResp and sPhone_SendGCFResp. It needs a rewrite in that shape, not edits to the Ghidra draft.
-  Round a16 started it (out/wip/unpark-pss-a16/sPhone_ResponseCallback.c, 354 halfwords compiled): `struct Phone`
-  offsets, the entry checks, the SysCallMgr branch, the data branch's GetString/GetIdentifier/error tests and an
-  inline sPhone_ParsePeikerFrame up to the header bytes; the frame body, ParseBTPCFrame, the HW-version reply and
-  the response-name chain are still to be written from the Ghidra draft.
 - sNetAccess_NADPowerThread (08151cb4, 5200 halfwords): RunIOPort, writeCustomerID, CheckNADRecovery and
   StartSermux inlined. Only surveyed, no draft from the disassembly yet: frame 0x434, `arg` spilled at 0x3b8, three
   locals zeroed and one set to 1 in the prologue, 347 calls; its error strings repeat (16 MutexWait, 13 MutexSignal,
@@ -599,5 +587,3 @@ it scored nothing; it was not started this round.
   between out.size and out.pos, and `volatile struct sml_buf out` (19-204) stay at 15 or more.
 
 - 08048b0c is a PLT-style jump stub, not C.
-- 08082858 (Ghidra flow with offset accessor macros, C in out/wip/ns6/e8082858.c): 1802 aligned lines differ, same frame 0x9bc; a
-  `result` variable did not move it, the case bodies are still in Ghidra order.

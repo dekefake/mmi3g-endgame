@@ -62,6 +62,7 @@
 08056cb4 src/PSSBSSProcess/sPhonebook_BckGrndDwnldStorage.c .rodata=08250070
 08064738 src/PSSBSSProcess/sDataAccess_Common_RespCB.c
 08081380 src/PSSBSSProcess/sDeviceData_ProcessDownload.c
+08082858 src/PSSBSSProcess/DD_GcfMsgMgr_Call_DownloadCB.c
 08094920 src/PSSBSSProcess/SMS_GcfMsgMgr_Call_DeleteEntryCB.c
 0809c2c4 src/PSSBSSProcess/sVCardDyn_Send.c
 080a7354 src/PSSBSSProcess/MtagPlugin_Exec.c
@@ -71,6 +72,7 @@
 080b01cc src/PSSBSSProcess/dproto_DecodeStream.c
 080b0fac src/PSSBSSProcess/dproto_Decode.c
 08135668 src/PSSBSSProcess/sPhone_GcfMsgMgr_Call_DiagExecuteCB.c
+0813ce14 src/PSSBSSProcess/sPhone_ResponseCallback.c
 08141828 src/PSSBSSProcess/sPCtrl_Connect.c .rodata=08337438
 08154834 src/PSSBSSProcess/SimService_Init.c
 08179590 src/PSSBSSProcess/Mds_PbDecodeUcs2.c

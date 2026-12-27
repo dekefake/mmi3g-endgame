@@ -13962,3 +13962,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Spilled flags initialised to 0 store from the register of the nearest earlier `x = 0`**: `pbData = 0; msg = 0;
   timeout = 0; opened = 0;` stores the flags from `timeout`'s register, `timeout = 0; pbData = 0;` from `pbData`'s; a
   spilled `timeout` gives a scratch register (`sPhonebook_BckGrndDwnldStorage`).
+- **A preset `ret = 5` hoisted once where the original has one arm fall to 1**: `int ret = 1;` at the declaration and `ret = 5;` in each
+  arm; if-conversion hoists the first one (`DD_GcfMsgMgr_Call_DownloadCB`).
+- **`r == 0 || r == 3` tested by two branches instead of the `negc`/`negc`/`tst` fold**: `switch (call()) { case 0: case 3: break; default:
+  err = 1; }`; the fold is `r = call(); if (r != 0 && r != 3)` (`sPhone_ResponseCallback`).
+- **`cmp/hs` against 0x200 where ours has `cmp/hi` 0x1ff**: the bound is an inline's non-`const` `unsigned int` parameter
+  (`sPhone_ResponseCallback`).
+- **A field loaded again for a test that already has its value minus one**: `unsigned int last = p->length; last -= 1;` before
+  `if (p->pos >= last)`; the decrement overwrites the register (`sPhone_ResponseCallback`).
