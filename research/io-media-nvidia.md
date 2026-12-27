@@ -1396,14 +1396,14 @@ they wait for a separate agent with a fresh approach.
   (`FUN_0815c860`, `FUN_0815d4e0` matched only with the right `int`/`void` callees). Overlay coefficients are written
   inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store. Left in asm:
   `FUN_0815d020` (large).
-- `FUN_0815e100` (`park/nvma_obj8_pulldown.cc`, 3:2 pulldown detection): 18, normalized 2. Only the two "back to video"
-  loops differ: the original has the bound in r2, the index in r3 and the value in r7 in both, ours the index first. Ruled out: a shared
-  index, the index set before `film`, `while`/`do`, pointers, a variable bound. The run flag cleared next to `phase` gives the reload of `phase`.
-  A 64-bit zero for `n`, `phase` and `film` keeps the index's own `mov #0` in the first loop; it still takes r2 there, the bound r3.
-  Callee return types and other types for that zero are no closer, nor are a pointer local, `continue`, `<= 1`, a `short`/`long`
-  index, a `bool`/`int` or `n = 2` parameter, a queue reference, or a helper taking `o`. One `int i` for all loops with
-  `i = 0; o->film = 0; for (; i < 2; i++)` and an `int` zero is normalized 1 but 25 off: only the second loop's own
-  `mov #0,r3` is missing. `unsigned long` fields, a `bool` state and strict aliasing are no closer.
+- `FUN_0815e100` (`park/nvma_obj8_pulldown.cc`, 3:2 pulldown detection): 13, normalized 0. Only registers of the first
+  "back to video" loop and of the zero before it differ: the original has zero r7, pointer r4, index r3, value r7,
+  bound r2 (the second loop's registers), ours r5, r7, r6, r2, r4. Lever: function-scope `z` (zero before the first loop,
+  the stored 1 in the second), separate function-scope indexes, the run flag cleared next to `phase` (gives its reload).
+  Ruled out: one index for both loops (drops the second
+  loop's `mov #0,r3`), the 1 through `z` in the first loop too (17), a shared element pointer or bound, a 64-bit,
+  `unsigned` or `bool` zero, `while`/`do`, `<= 1`, `short`/`long` indexes, inline helpers and their parameter types,
+  callee return types, `unsigned long` fields, a `bool` state, strict aliasing.
 - Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`: offset high word in r11; the size as
   one 64-bit expression gives 76, operand orders, a split size and a 32-bit difference none), **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9. `FUN_0815cac0`
   (`nv_rm_mmap.cc`: one more callee-saved register and preloaded call addresses; `nv_rm_map_add.cc` took `long`

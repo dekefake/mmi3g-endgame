@@ -68,18 +68,14 @@ static inline float nvma_field_diff(nvma_obj8 *o, int slot)
     return (float)sum / (float)(o->width * o->height * 8);
 }
 
-static inline void nvma_queue_video(nvma_queue *q)
-{
-    for (int i = 0; i < 2; i++)
-        if (q->e[i].state)
-            q->e[i].state = 1;
-}
-
 void nvma_obj8_step_b(nvma_obj8 *o, nvma_surf *s) __asm__("FUN_0815e100");
 void nvma_obj8_step_b(nvma_obj8 *o, nvma_surf *s)
 {
     nvma_dev *dev = o->dev;
     nvma_queue *q = &o->q;
+    int i;
+    int k;
+    int z;
     memcpy(&q->e[0], &q->e[1], 6 * sizeof(nvma_field));
     nvma_field *a = &q->e[6];
     nvma_field *b = &q->e[4];
@@ -103,12 +99,15 @@ void nvma_obj8_step_b(nvma_obj8 *o, nvma_surf *s)
         a->state = 0;
     }
     if (!(c->kind && c->slot >= 0)) {
-unsigned long long z = 0;
+z = 0;
 q->n = z;
 q->phase = z;
         if (o->film == 1) {
+            k = 0;
             o->film = z;
-            nvma_queue_video(q);
+            for (; k < 2; k++)
+                if (q->e[k].state)
+                    q->e[k].state = 1;
         }
     } else {
         float d = nvma_field_diff(o, c->slot);
@@ -129,8 +128,12 @@ q->phase = x;
             } else {
                 q->n = 0;
                 if (o->film == 1) {
+                    i = 0;
                     o->film = 0;
-                    nvma_queue_video(q);
+                    z = 1;
+                    for (; i < 2; i++)
+                        if (q->e[i].state)
+                            q->e[i].state = z;
                 }
             }
         }
