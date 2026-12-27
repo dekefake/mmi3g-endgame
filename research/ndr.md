@@ -602,14 +602,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `if`/`return 1` per id; the original's last test (`mBiasKalman.Load`) branches to the shared `return 1` where
   ours if-converts to `subc`, and the 0x3f5 case keeps its `-1` from before the call; an `else if` chain, a
   result variable and `?:` tried.
-- `CWheelSensor` (draft `src/ndr/park/WheelSensor.cc`):
-  `CheckAxes` (0x807b010) 143 of 226 (186 aligned): the `&&` tests with a local on the right fold into
-  `movt`/`negc`/`and` store-flag code in ours, so the draft nests them and leaves the wheel block with a `goto`;
-  left are the zero stores of the axis block (the original chains one pointer through +34, +4, +36, +6) and the
-  order of the two `+= 5` blocks. `Jitter` (0x807b6ac) 28 of 96 (early returns + `-j - j`, down from 34 of 96): the
-  `(j != 0) & (t != 0)` test needs the `!= 0` around it; the original adds the raw `mov.w` value of the jitter for
-  `mTime + j` where ours crossjumps the `+ mTime` of both arms (operand orders, `short` copies, `-fno-crossjumping`
-  and flag combos tried). `Accept` (0x807b24c, the dt/kmh/acceleration
+- `CWheelSensor` (draft `src/ndr/park/WheelSensor.cc`): `Accept` (0x807b24c, the dt/kmh/acceleration
   plausibility check) 535 of 558 on a first draft: same blocks, but ours shares one `return 0` epilogue where the
   original has three, has three more `fpscr` switches and keeps `c0` in r9 instead of r10.
 - `CSenGps` drafts in `src/ndr/park/SenGps.cc` (it carries `SenGps.cc`'s declarations):
