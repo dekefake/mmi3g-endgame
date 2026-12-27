@@ -24,12 +24,17 @@ int CInLVM::initializeLVM()
                 ret = 0;
                 break;
             }
-            snprintf(mdc, 0x7f, "MOUNT STORAGE DEVICE AS %s FROM %s TO %s/%s %s\n", tok[1], mVariant, tok[0], user);
-            if (sendCommand(mdc) == 0)
+            snprintf(mdc, 0x7f, "MOUNT STORAGE DEVICE AS %s FROM %s TO %s/%s %s\n", tok[0], tok[1], mVariant, tok[0],
+                     user);
+            while (sendCommand(mdc) == 0) {
                 ret = 0;
+                break;
+            }
             debugStd("initializeLVM %s@%s\n", tok[0], tok[1]);
-            while (mf64 != 1)
-                processInput();
+            if (mf64 != 1)
+                do
+                    processInput();
+                while (mf64 != 1);
         }
     } else {
         debugErr("initializeLVM is not an array\n");

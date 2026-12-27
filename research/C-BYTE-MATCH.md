@@ -13815,3 +13815,109 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - An operand read through an inline accessor is loaded before one read as a member: `a.m_x - b.x()` loads `b` first, `a.m_x - b.m_x` and `a.x() - b.x()` load `a` first.
 - Two tests that GCC folds into one `or` (`c && !d`) stay separate branches when each goes through an inline that branches and returns `char`
   (`static inline char isUnset(int v) { if (v) return 0; return 1; }`).
+- A separate `mov #0` stored next to a pointer, with an unwritten word before the pair, is a 64-bit pointer field aligned to 8
+  (`unsigned long long name __attribute__((aligned(8)))`).
+- In a long run of calls each block between two calls can be scored on its own: permute the statements of all blocks in one
+  compile and keep the best order per block, front to back (register renaming carries state forward, so an early block comes first).
+- `mov rA,rB` after a lookup's null test, with `rB` used across the next call, is a variable shared with a later loop or block;
+  with its own variable per block the copy is propagated away.
+- Registers off by a few picks in every block of a `switch`, code otherwise equal: the cases are in another order in the source. Renaming runs
+  in source order, so permute the cases (and split `case a: case b:` when the original repeats the body) before trying anything else.
+- `mov #16,rX; add r15,rX` and an unfolded `(r15+16) - r15` in a length: the buffer address is a variable (`char *d = q.data`) set after the `switch`,
+  and the length is summed as `extra + size + (d - (char *)&q)`; folded or reordered sums give other registers.
+- Two compares of `errno` after one `__get_errno_ptr` call: declare it `__attribute__((const))`.
+- **Loads that wait behind parameter spills in the prologue** (GCC 3.4: the original loads `@(4,r4)` before `mov.l r7,@(36,r14)`, ours
+  after): a spill slot has its own alias set, so only a load with alias set 0 waits for it. A field read through a `union` has
+  set 0; give the function a plain struct with just the fields it uses (`Agenda_Push`).
+- **A store that stays in a one-statement `do { x->f = 1; } while (retry)` loop**: `load_mems` moves such a store behind the loop unless
+  the loop has a second exit, so the statement went through the same `call; if (error) return 0;` macro as its neighbours. The
+  test leaves no code after the loop pass (`Chart_Parse`).
+- **One of two pseudos of equal weight gets the other's register** (GCC 3.4 global alloc goes by refs / life): splitting a loop variable that
+  counts two different things (`start`, `end` for one `i`), or setting `low = 0` in both arms instead of ahead of the test, moves
+  its life enough to flip the order (`Chart_Parse`, `Agenda_Push`).
+- **Pool, scope and type locals in the frame, `out` in a register** (ours the other way round): write every error arm in full
+  instead of a shared `goto bad` tail, and call the function in both arms (`if (ret != 0) s = add(pool, A); else s = add(pool, B);`).
+  Cross-jumping merges them again, but the extra references change the global-alloc order (`GDM_SetScope`).
+- **Two registers of an inlined helper swapped, priorities within 1% of each other** (`.lreg` refs and life): put the parameter that
+  should lose first in the helper's list (its life starts one insn earlier), and return `neg > 0 ? -v : v` from a nested helper
+  instead of `if (neg > 0) v = -v; return v;`, which adds a copy that is gone after reload (`GDM_AppendFvList`).
+- **Zeros stored from an older status than the original's** (`mov.l r11` against `r8`): cse stores the pseudo of the zero class with the
+  latest last use, so reuse one `res` for the loop's status, the calls in its body and the close call after it, and keep the status
+  from before the loop in a variable of its own (`spm/MatcherReadSCT.c`).
+- Retry a parked near miss under its file's real flags before anything else: shapes ruled out under other flags are not ruled out.
+  `CSenName::Put` of ndr was parked after 24 store orders and matched with one of them once the flags were right.
+- **`this + big` formed separately, then small offsets from it**, next to fields read straight off `this`: the field belongs to a member
+  object and is read through that object's inline accessor. Direct member access folds into one offset. An accessor also changes
+  how many call-saved registers a function uses (`mKalman.ScaleSum()`, `HeadingSigma()` in ndr's `CSensorPhalanx`: four functions).
+- An expression used once can still sit in an inline function: `p > a ? b : sqrtf(p) * c` written in place kept `p` in a local, from an
+  accessor it matched.
+- Two results computed before either is stored are two locals (`float y = ..., x = ...; r.y = y; r.x = x;`).
+- Error blocks in the middle of a function that no branch order moves come from an inlined helper with early `return`s.
+- Zero locals sharing one register with a loop counter: declare the counter first and start the others from it (`v = i`).
+- `if (a) { if (b) ... }` keeps two range tests as branches where `a && b` becomes `movt`/`and`.
+- `T *d = 0;` outside a loop and assigned inside keeps `new`'s temporary and the variable in one register.
+- Inlined parameters keep their copies (`mov r8,r12`) only if cse cannot see past the next join. It follows a path
+  around a plain `if (len < 0) len = strlen(in);`, so a copy that survives in the original points at a small inline
+  helper there (`n = Len(in, len)`), whose `return`s put a label in the block. Try that before pinning registers.
+- When only delay slots and branch-to-branch stubs around a two-way test differ, try `switch` for the `if`/`else if`,
+  with `case 0:` placed last: dbr predicts the compare tree differently.
+- `mov #3,ret` in a call's delay slot after the argument moves means `ret = 3;` stands after the call; before the call it
+  is scheduled ahead of the arguments.
+- loop.c hoists a constant only while threshold * savings * life reaches the loop's insn count, so constants can move in
+  the second pass and land after later ones. `-dL` prints "not desirable" and the insn counts.
+- cse keeps reusing a tested value (`ret == 0` as zero, `f8 == 1` as one) across calls until its variable is set again.
+  When the original loads fresh constants instead, one variable was reused: `ret = x->f8; if (ret == 1) { ret = f(...);`.
+- `mov.l =sym; mov.w =off; add` where ours has one `=sym+off` literal means the base was already in a pseudo from an
+  earlier block: an access before it, given as a symbol of its own, is really a field of the same struct.
+- **A state test behind a `switch` stays in the firmware although every case has just stored another state, and ours jumps past it**: jump
+  bypassing (`-da`, `.10.bypass`: "Bypass edge") only takes a block that holds nothing but the compare and the branch. A local that is
+  loaded from the field at the loop top (`state = mc->state;`, tested there) leaves a register copy in front of the later test on the field
+  and blocks it (multicored `conn_demux`).
+- **Blocks of a state machine in another order**: `continue` makes an arm slightly more likely (56%), and bb-reorder places blocks by frequency,
+  so choose `continue` or `break`/fall-through separately per arm. Case order matters too when the tails of cases are merged.
+- **Both operands of a range test are extended once more in front of the subtractions**: the test is an inlined helper with an `unsigned char`
+  parameter, not a macro.
+- `movt r2; movt r1; tst r1,r2` where ours has `and; tst`: one of the two flags was set by a branch (`if (a) x = 0; else x = 1;`, then
+  `x && !b`). `extu.b` behind such an `and` is C++ `bool`: the function was C. Two zero tests folded into one `or` need arguments of different types.
+- An inline function's result that is tested again behind the inlined body (`mov #0,r1; mov #-1,r1; tst r1,r1`) instead of
+  jumping straight on: the inline function returns `short`, not `int`.
+- One failing path that fills its delay slot with its own store and branches to a separate `mov #-1`, while the others carry
+  `mov #-1` in the slot: every path is `goto failed` to one `return -1` at the end. Delayed branches copy the first
+  instruction of the target into empty slots.
+- A flag tested again although it is known (`mov #0,r12; ... tst r12,r12`) and a zero register shared by two loop
+  headers: a second variable set to 0 in front of the test (`int isFound = 0; if (isNew)`) keeps the jump from being
+  threaded and supplies the zero.
+- In a C library with a few C++ files, the C++ files may have been built without `-fno-rerun-cse-after-loop`: the last 12
+  lines of `xacGetLayerNames.cc` (which pointer register holds which local) needed only that. Stack arguments of type
+  `short` read with `mov.w` mark a C++ file; C reads them with `mov.l` and narrows.
+- `const` on a by-value parameter (`const int element`, `CListener *const listener`) keeps the incoming value in its own
+  pseudo and moves its first use: try it on every parameter before parking a function that is off by a store order.
+- Address registers formed before any store, for members written much later (`mov r8,r3; mov r8,r7; add #28,r3; add #48,r7`):
+  the member's constructor stores to them first. A default constructor that assigns every member (in its body, in the
+  order the surviving stores show) and a containing constructor that assigns them again leaves only the later stores;
+  flow deletes the first ones, but their addresses stay.
+- `mov #0,r1; cmp/ge r2,r1` ahead of a loop whose counter has its own zero: `int first = 0; if (first < list.count())`
+  around a loop with an inner `int i = 0`.
+- `const T &item = list[i].member;` locals for the arguments delay the object address of the call until after them.
+- A by-value `isUnset(it->m_x)` test followed by a local copy inside the branch keeps an 8-byte location in registers.
+- A range check in an inline helper gives `cmp/hs; bf` where the written-out test gives `cmp/hi; bt`.
+- `x ? 4 : 0` and `if (x) n++` give `tst; subc; add #1`; `n += x != 0` gives `mov #-1; negc`.
+- An early `return;` right after a trace call duplicates the trace destructor; an `else` arm shares it.
+- Member-pointer calls that test the virtual bit with `tst #1` come from `-gcc=3.3`.
+- An 8-byte struct result stored to the stack and read back (`mov.l r0,@(4,r14); mov.l @(4,r14),r2`): the local is a small class
+  around it with a destructor, even an empty one (`CDivision` in `waveplayer/CHBGWavePlayer_device.cc`); constructors,
+  references and `volatile` leave it in registers or load it too late.
+- Return types of a group of getters need not agree. Four values passed to an inline by-value setter took r8/r9 swapped
+  until exactly one of the getters returned `unsigned short` and the others `int`: sweep the types per getter, not all together.
+- `flag ? x : x + -1` as an argument stays a branch, `x - 1` becomes `movt`/`sub`.
+- `cmp/eq` with the first loaded value as source (`cmp/eq r3,r1`) for two shorts: `int x = *a; return *b == x;` in an inline that takes pointers.
+- **An 8-byte struct loaded high word first into a register pair, tested, and only then stored to the stack**: two variables. The first
+  (`T next = source;`) never has its address taken and stays in registers; the second (`T copy = next;` inside the tested block) is the one
+  passed by address (MMI3GApplication `CLwtPhonemeReader::read`).
+- **Every instruction equal but one `bf` skips the reload at its target that ours still jumps to**: write the test as `x > -1` instead of
+  `x >= 0`; both give `cmp/pz`, but the delay slot pass redirects only the former.
+- **Which copies of a struct are 64-bit (GCC 3.3 sched2, strict aliasing)**: in `a->p = b.p; a->n = b.n; a->q = b.q;` a load that moves
+  above an earlier store has another type than that store. A 64-bit source field read into a 32-bit one moves; a 32-bit one waits.
+- **Two zero stores side by side, one from a register known to be zero and one from a fresh `mov #0`**: the second goes through a
+  variable that is assigned again later (`err = 0; m.b = err; ...; err = call(...)`), so cse takes that variable as the
+  canonical zero. Its later assignment ends the life of that zero: later stores then use the new call result.

@@ -1306,6 +1306,7 @@
 0814dfa0 src/io-media-nvidia/nvma_chan_request.cc
 0814e020 src/io-media-nvidia/nvma_return_true.cc
 0814e540 src/io-media-nvidia/nvma_dev_close.cc
+0814e580 src/io-media-nvidia/nvma_layer_open.cc
 0814ea00 src/io-media-nvidia/nvma_dec_rpc.cc
 0814ec40 src/io-media-nvidia/nvma_mem_alloc.cc
 0814ef40 src/io-media-nvidia/nvma_heap_alloc.cc
@@ -1344,6 +1345,7 @@
 08156c60 src/io-media-nvidia/nvma_obj6_create.cc
 08156da0 src/io-media-nvidia/nvma_bsurf_upload.cc
 08157060 src/io-media-nvidia/nvma_obj6_destroy.cc
+081570c0 src/io-media-nvidia/nvdsp_call.cc
 08157ae0 src/io-media-nvidia/nvdsp_rm_query.cc
 08157de0 src/io-media-nvidia/nvdsp_msg_write.cc
 08157f20 src/io-media-nvidia/nvdsp_fw_load.cc
@@ -1362,6 +1364,8 @@
 08159800 src/io-media-nvidia/nvdsp_slots.cc
 08159960 src/io-media-nvidia/dsp_md5.cc
 08159ba0 src/io-media-nvidia/dsp_md5_sum.cc
+0815b5a0 src/io-media-nvidia/nvrm_query.cc
+0815b940 src/io-media-nvidia/nvrm_program.cc
 0815bc20 src/io-media-nvidia/nvrm_client.cc
 0815bda0 src/io-media-nvidia/nvrm_open.cc
 0815bf80 src/io-media-nvidia/nvrm_client_list.cc

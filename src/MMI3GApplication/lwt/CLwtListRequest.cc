@@ -14,6 +14,8 @@ int sprintf(char *text, const char *format, ...);
 int sscanf(const char *text, const char *format, ...);
 }
 
+enum { MaximumAmount = 29, EmptyNumber = 4098 };
+
 struct SLwtSearchResult : public CISLitSearchResult {
     SLwtSearchResult();
 };
@@ -46,6 +48,7 @@ private:
     int m_values[4];
 };
 
+int getResultAmount(const CISLitSearchPool *pool) __asm__("FUN_08f0dd74");
 int getItemKind() __asm__("FUN_08f1e68c");
 void writeItemValue(const CLwtListItemValue *value, void *entry) __asm__("FUN_0938a14c");
 CLwtListReply *getListReply(CLwtJobBase *job, void *request, int size) __asm__("FUN_08f0da54");
@@ -168,6 +171,36 @@ int CLwtListRequest::addItem(const CLwtListItem *item, CLwtListReply *reply)
         }
     }
     return entry != 0;
+}
+
+int CLwtListRequest::request(CISLitColumns *const columns, int isReset, int isBackward)
+{
+    int result = -1;
+    if (m_pool) {
+        int type = prepare(columns);
+        if (type > 0) {
+            if (m_pool->prepare(columns, 1)) {
+                unsigned last = getResultAmount(m_pool) - 1;
+                if (last < MaximumAmount) {
+                    SLwtSearchResult results[MaximumAmount + 2];
+                    int isMore;
+                    int found = m_pool->getResults(0, last, results, &isMore);
+                    unsigned short amount = found;
+                    readItems(results, amount, columns->m_number);
+                    if (select(columns, results, amount, isReset, isBackward))
+                        result = (short)found;
+                }
+            }
+        } else if (type < 0) {
+            SLwtSearchResult entry;
+            result = 1;
+            entry.m_number = EmptyNumber;
+            readItems(&entry, 1, columns->m_number);
+            m_first = 0;
+            m_amount = result;
+        }
+    }
+    return result;
 }
 
 int CLwtListRequest::handleRequest(CNavDataQueue *queue)

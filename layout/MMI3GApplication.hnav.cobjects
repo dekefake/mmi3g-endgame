@@ -2233,6 +2233,7 @@ split src/MMI3GApplication/hdd/CHddSmall3Nosib.cc
 split src/MMI3GApplication/hdd/CHddSmall3Trace.cc
 split src/MMI3GApplication/hdd/CHddSmall3Nosib2.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_process.cc
+split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_setUpProperty.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_play.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_sendSetUp.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_sendSynthesizer.cc
@@ -6257,6 +6258,7 @@ split src/MMI3GApplication/lwt/CLwtPoiRequest.cc
 split src/MMI3GApplication/lwt/CLwtPoiSearchManager.cc
 split src/MMI3GApplication/lwt/CLwtPoiSearchManager_handleRequest.cc
 split src/MMI3GApplication/lwt/CLwtNameList.cc
+split src/MMI3GApplication/lwt/CLwtNameList_searchAll.cc
 split src/MMI3GApplication/lwt/CLwtListRequest.cc
 split src/MMI3GApplication/lwt/CLwtPoiResultEntry.cc
 split src/MMI3GApplication/lwt/CLwtHNRRange.cc
@@ -8457,6 +8459,7 @@ split src/MMI3GApplication/fuf/CFeatureCountTable.cc
 split src/MMI3GApplication/fuf/CExtGrammar.cc
 split src/MMI3GApplication/gps/savedSolution.cc
 split src/MMI3GApplication/gps/gpsUbxFrames.cc
+split src/MMI3GApplication/gps/ubxChecksum.cc
 split src/MMI3GApplication/gps/gpsUbxMessages.cc
 split src/MMI3GApplication/gps/gpsSentences.cc
 split src/MMI3GApplication/fuf/arcDescriptions.cc
@@ -10230,6 +10233,7 @@ split src/MMI3GApplication/mapviewer/CGMapViewerApp_pois.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_maneuverViews.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_mapEvents.cc
 split src/MMI3GApplication/mapviewer/CGMapPoiInfo.cc
+split src/MMI3GApplication/mapviewer/CGMapPoiInfo_compare.cc
 split src/MMI3GApplication/mapviewer/CGMap2DCtrl_layers.cc
 split src/MMI3GApplication/mapviewer/CGMapRouteRangeList.cc
 split src/MMI3GApplication/mapviewer/CGMapTransformedObjectList.cc
@@ -10611,6 +10615,7 @@ split src/MMI3GApplication/tmc/tmcNearestArea.cc
 split src/MMI3GApplication/hb/CSGTmcWndCmdProxyMessage.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_select.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_findNext.cc
+split src/MMI3GApplication/mapviewer/CGIZTextBuffer_ctor.cc
 split src/MMI3GApplication/mapviewer/CGIZTextBuffer_read.cc
 split src/MMI3GApplication/mapviewer/CGMapViewImpl_regionAround.cc
 split src/MMI3GApplication/mapviewer/breakLines.cc
@@ -10757,6 +10762,16 @@ split src/MMI3GApplication/xaclib/xacReadNameInfo.c
 split src/MMI3GApplication/xaclib/xacLimitParts.c
 split src/MMI3GApplication/xaclib/xacFirstVectorInArea.cc
 split src/MMI3GApplication/xaclib/xacFirstIniEntry.c
+split src/MMI3GApplication/xaclib/xacReadPoiRecord.c
+split src/MMI3GApplication/xaclib/xacGetTimeZone.c
+split src/MMI3GApplication/xaclib/xacGetVectorNames.c
+split src/MMI3GApplication/xaclib/xacGetParentName.c
+split src/MMI3GApplication/xaclib/xacGetTmcCodes.c
+split src/MMI3GApplication/xaclib/xacFindVectorBody.c
+split src/MMI3GApplication/xaclib/xacGetLayerNames.cc
+split src/MMI3GApplication/xaclib/xacAreaOf.c
+split src/MMI3GApplication/xaclib/xacEncodeUtf8.c
+split src/MMI3GApplication/xaclib/xacIsLand.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleTrail.cc
 split src/MMI3GApplication/mapviewer/CGNamingTexturedInitializer.cc
 split src/MMI3GApplication/mapviewer/CGNamingText.cc
@@ -11515,6 +11530,10 @@ split src/MMI3GApplication/mapviewer/SGBrunnelBounds.cc
 split src/MMI3GApplication/mapviewer/CG3DGLModel_groundPosition.cc
 split src/MMI3GApplication/famtop/respHistory.cc
 split src/MMI3GApplication/sms/smsSemiOctet.cc
+split src/MMI3GApplication/nav/ttiAppendDistance.c
+split src/MMI3GApplication/gcf/CscpObjectPushCtrlApi_vcards.cc
+split src/MMI3GApplication/gcf/Ctemicphonectrlapi_phones.cc
+split src/MMI3GApplication/mapviewer/CGMapNameIconContainer_release.cc
 093caae0 $GCC_3_4_4_SRC/gcc/libgcc2.c -libgcc -redefine-sym=__lshrdi3=FUN_093caae0 -DL_lshrdi3 -O2 -fno-delayed-branch
 093cab40 $GCC_3_4_4_SRC/gcc/libgcc2.c .rodata=09a29cb0 -libgcc -redefine-sym=__lshrdi3=FUN_093caae0 -redefine-sym=__floatdisf=FUN_093cab40 -DL_floatdisf -O2 -fno-delayed-branch
 093cac20 $OPENQNX/trunk/lib/c/1a/popen.c .rodata=09a29cc0 .data=09a6064c .bss=09da9e74 -gcc=2.95 -qnx -redefine-sym=popen=FUN_093cac20 -redefine-sym=pclose=FUN_093caea0 -O2 -fno-delayed-branch -msmallpools

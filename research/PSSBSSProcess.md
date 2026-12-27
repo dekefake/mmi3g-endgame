@@ -460,30 +460,13 @@ it scored nothing; it was not started this round.
   stores the spilled flags from a reload register, `msg` from pbData's register); EvtMode's type-1 free/`msg = 0`
   is crossjumped into case 8's failure copy in the original, ours reuses `&msg` and the receive result's zero so
   it stays separate. Inlining ProcessDownload into the case by hand is worse.
-- **Hard-parked.** Rounds pss-low9, a5, a10, a16, a17, a19, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. VCard_ProcessThread (0804d7cc, C in out/wip/pss-low9, sVCard_OppObject_ReadData and _DeleteLast inlined with
-  `const` parameters): about 120 of 483 lines, all register allocation. The original holds the `0xfc` of `vc + 0xfc`
-  in r11 from the loop top to ReadData's MutexWait (`add r9,r11`) and spills `del` to the frame (44 bytes, ours
-  40). `msg->cmd` must live in a callee-saved register that cse substitutes for the constant 1 of
-  `disconnected = 1` and `empty = 1`; only a later use of `cmd` gets that (`disconnected = cmd` in the draft;
-  cse makes a register canonical for a constant when its last use lies beyond the path). Switch, `cmd` variable
-  forms and `max-cse-path-length` tried.
-  Asm-run sweep: 466 to 438.
-  Flag/expect sweep: `max-cse-path-length=5` with an expect on the MutexWait test gives 151 aligned lines but 466
-  raw.
-- **Hard-parked.** Rounds a2, a6, a16, a17, a19, a28, a29, a30, a31, a33, a34, a35, a36, a37, a38, a39, a40, a43. AT_strtoul (08117080, C in out/wip/unpark-a2/AT_strtoul.c, 131 of 222 halfwords, all from one register choice): a
-  24-bit BSD strtoul with `flags` (1 unsigned, 2 neg, 4 overflow, 8 any), `unsigned base`, a `switch` AT_isblank,
-  `(base == 1) | (base > 36)`, nested `if`s for the `0x` skip and `(char)x - 55` for letters; everything up to the
-  loop matches. The original keeps 25 in r12 and the `& ~0x40` mask in r3 (both hoisted by loop.c), reloading the
-  in-loop `__udivsi3_i4` address into r7; ours hoists the udiv address too and gives it r3 (2 refs over 90 insns
-  against the mask's 2 over 94), so the mask is rematerialised and every register after it shifts. 25 needs a local
-  `lim = 25` set after `cutoff` (a plain constant is not hoisted); a `mask` local, an asm use of it (too strong:
-  it outranks `acc`/`flags`), `%` for the limit, inline is*/toupper helpers and the loop/cse flags don't fix the mask.
-  Round a33 (out/wip/unpark-pss-a33/AT_strtoul-goto.c): a goto loop (no loop notes) keeps the in-loop udiv
-  address reload like the original but loses the mask/25 hoists, 153 raw.
-  Round a34: loop.c hoists all three of 9, 0xffffff and the udiv address (`-dL`); global then gives the udiv
-  pseudo (2 refs over 90 insns) r3 ahead of `mask` (2 over 96), and the others are rematerialised. Another `mask`
-  reference (an asm use at five places) or `mask`/`lim` in hard registers (r3/r12) reallocate the whole
-  function (33-38 aligned).
+- AT_strtoul (08117080, C in out/drafts/AT_strtoul.c, 6 of 216 aligned lines): a 24-bit BSD strtoul with `flags` (1 unsigned,
+  2 neg, 4 overflow, 8 any), `lim = 25` set after `cutoff` and a toupper helper returning `int`. Left: `~0x40` gets r3
+  in the original and the in-loop `__udivsi3_i4` address is reloaded, ours the other way round. Both are 2 refs, so
+  the shorter life wins, and loop.c hoists in insn order: the original's `~0x40` must miss the first loop pass
+  (threshold * savings * life < insn count) and move in the second, after the udiv address. That needs 64 to 70 real
+  insns in the loop at the first pass (`-dL`), ours has 52; duplicated arms that crossjump again give 55 to 62, but the
+  62 one changes the registers. A literal 25 is not hoisted (its register is shared across blocks).
 - **Hard-parked.** Rounds a6, a7, a8, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_ProcessResponseOK (0812c620, 6562 halfwords): this entry is really sPhone_ProcessResponse (its own
   `sPhone_ProcessResponse(): ...` strings: NULL checks, ResponseMgr_GetRespStruct/Remove, NOK call when
   `resp->reason != 0`) with sPhone_ProcessResponseOK inlined (`sPhone_ProcessResponseOK(): ...` strings and its
@@ -508,85 +491,25 @@ it scored nothing; it was not started this round.
   locals zeroed and one set to 1 in the prologue, 347 calls; its error strings repeat (16 MutexWait, 13 MutexSignal,
   9 EventMgr_Send sites), so the inlined helpers are called from several places. `struct NetAccess` is in
   NetAccess_Init.c.
-- **Hard-parked.** Rounds pss-r5c, a5, a16, a17, a19, a27, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. DialUp_GetGPRSContext (08161f20, C in out/wip/pss-r5c, 323 of 440 halfwords, 12 bytes short): `AT+CGDCONT?`
-  over `/dev/<device>`, then two passes per `+CGDCONT: ` line (pass 1 sizes and reallocs the 24-byte entry array
-  with its strings behind it, pass 2 fills it). Control flow and the two `switch (field)` (jump table for the field
-  pointer, then the 3.4 case bit test `0x31`/`0x0e`) are right; register allocation is not: the original keeps `p`
-  in r9 with `device`/`fd`, `sp` r10, the bit-test value r11 (also its known zero for `strs[n] = 0`), `strs` r12,
-  `ip` r13, and `field` in r3 through caller-saves (`@(36)` around the calls), with `total`, `pass`, `start`,
-  `strl`, `stop` on the stack. Ours gives `field` and `p` callee-saved registers and spills `strs`. Flag sweep moved
-  nothing.
-  Asm-run sweep: 323 to 260.
-  Flag/expect sweep: `-fno-crossjumping` gives 211 aligned lines, raw no better.
-  Round a27 (out/wip/unpark-pss-a27): an inline query helper gives 250 of 251 halfwords off; the `free` address is
-  cse'd into r12 where the original rematerialises it.
-- **Hard-parked.** Rounds a16, a17, a19, a28, a29, a30, a31, a38, a39, a40, a43. sppch_sdpParse (081e88c8): the 0x111e/0x111f retry reproduces the stack copy of the first result, but the original
-  keeps `ret = 1` live in r13 and loads the stack copy into r2, so both paths cross-jump at the length compare; ours
-  loads it into r0 and merges only after the first store.
-- **Hard-parked.** Rounds a5, a33, a37. bt_hciEventIn (081ea838, C in out/wip/rp2-btcore with its btstack.h diff naming `aclMtu`/`scoMtu`/`bufCmd`/`f241e`,
-  86 of 386 aligned lines): HCI event dispatch. Case order 19, 3/44, 5, 15 (`q++`, falling into) 14, 16/26, 0xff; the
-  completed-packets loop as `for (j = 0; j < n; j++)` over `q + j * 4` (loop.c makes the `dt` counter and pointer);
-  the Read Buffer Size reply as a helper with an `if (*r == 0) { ... } else kick` body; the tail's event struct in a
-  one-member union (keeps the `len` spill reload behind its stores) and `params = q - (ev == 15)`. Left: `q`/`ev`
-  in r10/r11 (original r11/r12); cse keeps the 0xc33 opcode in r13 for the later `bt_coreQueue(0xc33, ...)`
-  (`--param max-cse-path-length=3` stops it, 93) and folds the helper's `r + 4` into `q + 7` where the original keeps
-  `r = q + 3` in r13 and computes `&bt_glob.aclMtu` before the call (a `g = &bt_glob` pointer, `T *const` and a
-  `(q, r)` helper don't change it). The flag sweep is no closer.
-  Round a5: flag and `__builtin_expect` sweeps with the header diff applied stay above the stored draft.
-  Round a33: pk.py shows the original reloading the le16_get address where ours keeps it in a register; not fixed.
-  Round a37: out/wip/unpark-pss-a37/hev holds the draft with a `btstack.h` that has the diff applied to the current
-  header (copy it to a `d/` beside lt.py to score): 369 raw, 86 aligned, off from the entry (ours keeps `q` in r2
-  and builds `q + 2` in r10 where the original has r3 and r11). Not worked further.
-- **Hard-parked.** Rounds a10, a16, a17, a19, a27, a28, a29, a30, a31, a38, a39, a40, a43. bt_lnkReqDrop (081eed44): 38-case switch. The original saves r9 but never uses it and shares one `return 0` block;
-  compare cases return through `bt.s`/`bra` pairs. An `int ret = 1` returned everywhere saves r9 but keeps it live;
-  plain `return 1` drops the r9 save; a `ret` set per case uses it.
-  Retry: `nothrow` on the earlier callees and the flag sweep (`-fno-if-conversion2` 146 of 198) don't change it.
-  Asm-block search: no block improves it (51 lines).
-  Round a27: appended to bt_lnkConnDone.c (same-file callees, implicit nothrow) it is 97 aligned lines.
-- **Hard-parked.** Rounds b17, b18, b19, b20, b22, b23, b24, b27, b37, hp16, hp26. Mds_PbDecodeUcs2 (08179590, C in out/wip/unpark-pss-b22/Mds_PbDecodeUcs2.c, 33 aligned lines): `"80"` (strstr `"FFFF"` then
-  FUN_08046bc4, else gsm0_To_utf8), `"81"`/`"82"` (malloc `len / 2`, hex decode, Mds_PbDecodeUcs2Ext with base
-  `buf[2] << 7` or the u16 at `buf + 2`) and a gsm0_To_utf8 fallback, each a `static __inline__` helper; strncmp's
-  address is cse'd into r12. The original keeps in r8, out r9, len r10, max r11, copies `in` to r12 (and `out` to
-  r13 in 81/82), shares one gsm0_To_utf8 call between the `"80"` path and the fallback and computes `end - p`
-  from a `p = in + 2`. Pinning in/out/len/max (all 16 subsets) gets the prologue but not the helper copies.
-  Retry (unpark-pss-b17): the file-flag sweep with `-fno-thread-jumps` (alone and with the cse flags) changes nothing
-  (84 aligned lines).
-  Retry (unpark-pss-b18): dropping the `len` pin (`register int len __asm__("r10")`) alone takes the draft from 84
-  to 64 aligned lines (out/wip/unpark-pss-b18/Mds_PbDecodeUcs2.c); dropping any other pin with it is worse. The
-  original has no sibcalls: the "80" path's fallback and the final gsm0_To_utf8 share one `jsr` and the
-  FUN_08046bc4 call `bra`s into it, which `int ret; if ... ret = Dec80(...); else if ... else ret = gsm0(...);
-  return ret;` gives (Mds_PbDecodeUcs2_ret.c, shared tail right, registers further off: 92 lines of a full compare
-  against 90).
-  Retry (unpark-pss-b19, out/wip/unpark-pss-b19/pb_c2.c, 61): the original copies Dec80's `in` (r12) but uses
-  `out`/`max` directly, and copies both `in` and `out` in Dec81/82. The tree inliner substitutes a parameter only
-  when it and the argument are both `const`, so `char *const out, const int max` in Dec80 with the pinned outer
-  locals `const` gives the `mov r8,r12` copy; left in Dec80 are the `len` copy (ours r13, the original reuses r10)
-  and `p` in r12 instead of r8. A sweep of `const` on in/out/max of each inline, pinned or not, chain or `ret`
-  form (256 variants) is 61 at best; Dec81/82 in single-exit form (`ret = 2` first) is 64-83.
-  Retry (unpark-pss-b20, out/wip/unpark-pss-b20/Mds_PbDecodeUcs2_ret.c): the `ret` form of pb_c2 with in/out/max
-  pinned is 72 against pb_c2's 61; Dec80 still copies `len` (r13) where the original reuses r10.
-  Retry (unpark-pss-b22, 33): with `-fno-if-conversion` in the file flags that `ret` form is 35 (pb_c2 48), and
-  Dec82 as `if (in == 0 || out == 0) ret = 2; else { ...; if (buf == 0) ret = 1; else { ... } } return ret;` 33.
-  Left: Dec80's `len` copy and its `p = in + 2` computed before the null test (the original builds it after the
-  strlen, `mov r12,r8; add #2,r8`), and Dec81, where the original keeps `ret` in r9 (`mov #2,r9` in the null
-  test's slot, `mov #1,r9` before the malloc) with `out` copied to r13. All 16 pin subsets times the
-  original/`ret = 2`-first/nested single-exit forms of Dec81 and Dec82 are 33 or more, the Dec80 parameter order
-  (24 orders) changes nothing, and `p` set after the strlen is 45.
-  Retry (unpark-pss-b23): `p` declared and set after the strlen with or without a `register ... __asm__("r8")`
-  pin (pins in inlines change nothing), each of the 8 outer pin subsets, an outer `in` copy pinned to r12/r8 for the
-  Dec80 call (114-136), and `-fno-rerun-cse-after-loop` with the cse path flags (33-86) do not beat 33.
-  Retry (unpark-pss-b24): the three strncmp results and Dec80's strstr result in block-locals, and Dec81's `out`
-  copied between the `in`/`out` null tests (all 32 combinations) stay at 33.
-  Retry (unpark-pss-b27): one-use sweeps over every variable of the draft and its three helpers: only `ret` after
-  Mds_Dec81's last store moves it (33 to 30).
-  Retry (unpark-pss-b37): greedy asm uses, adjacent non-call swaps and asm-use drops over all four functions find
-  the same 30 and nothing below it.
-  Round hp16: Dec80 written out in the `"80"` arm of the b37 draft (`s = in` copy, `len` the outer variable, no
-  inline) is 106: the cse'd strncmp address moves and `len` is still copied.
-  Round hp26: the b37 draft with every pin, the `ret` asm, the `const` qualifiers and `-fno-if-conversion` dropped
-  is 198 raw halfwords (b37's 172); plain `static` helpers inline the same. `const` on the outer parameters and on
-  each helper's in/out/max (1024 combinations, devbox) leaves every variant at 198: without the pins the inliner's
-  parameter substitution does not change the RTL. No twin in the binary (twins.py, best 0.25).
+- DialUp_GetGPRSContext (08161f20, C in out/drafts/DialUp_GetGPRSContext.c, 43 of 403 aligned lines, one insn short):
+  `field++` sits in each case before `if (pass == 2)`, `strs` is reused as the memmove source, `to` is set before `strs`
+  and the relocation is an inline helper `(contexts, *pCount, strs - to)`. Left: `p` and `contexts` swap r9/r11
+  (priorities .213 and .227: `contexts` needs a longer life), and the relocation loop's registers (offset r2 copied
+  from r1, i r6, count r5, ptr r7). Ruled out: seven other forms of `to`, offset types and an offset local, `const`
+  parameters, passing `pCount` or both pointers, the loop written out, `p +=` forms.
+- bt_hciEventIn (081ea838, C and its `btstack.h` in out/drafts/bt_hciEventIn, 13 of 374 aligned lines): the HCI event
+  dispatch. The core's state, timer and MTU words are fields of `struct bt_glob` (state 0x241c, credits 0x241e, `aclMtu`
+  0x21ee): reading the state through `bt_glob` gives the original's base + offset addresses. Left is the 0x1005 (Read
+  Buffer Size) arm: the original forgets everything known before the `aclMtu > 0x104` clamp (re-reads `aclMtu`, reloads
+  `le16_get` and 0xc33), so cse starts a new block there. A helper that stores both MTUs and returns a status gives
+  that and every register, but leaves its `mov #0/#1; tst r1,r1; bt`. Ruled out: `do {} while (0)`, `for (;;)` with
+  `break`, a second test of `*r` or of a status local (any type), an unused branch before the clamp, early returns.
+- bt_lnkReqDrop (081eed44, C in out/drafts/bt_lnkReqDrop.c, 5 of 136 aligned lines): a 38-case switch. `int ret = 1` with
+  `return ret` on every hit and `return 0` at the end gives the whole body and the `r9` save, but keeps `mov #1,r9` and
+  three `mov r9,r0` where the original has `mov #1,r0` and no set of r9. That is what reload leaves when global puts a
+  constant pseudo in r9 and reload spills it again; what makes it spill is open. Literal returns give the body without
+  the r9 save (7 lines). Ruled out: `ret` in single cases or in all but one, `ret` set per case, copies of `l` and `c`,
+  `nothrow` callees, the flag sweep, same-file callees.
 - **Hard-parked.** Rounds b20, b23, b24, hp4. SieHfp_UrcCpin (08189f54, C in out/wip/unpark-pss-b20/SieHfp_UrcCpin.c): the `add #-8,r15` of the SMS-type-1 call sits at the branch site in the
   original (`bf L; add #-8,r15; bra X`), ours schedules it into the call block. `==`/`!=` swaps, a goto to a shared
   call and a `cmds` variable don't move it.
@@ -701,28 +624,6 @@ it scored nothing; it was not started this round.
   r12 zero, 58-214). Permutations of the six post-barrier statements, chained `in.len = in.size = n` /
   `in.pos = out.len = 0` forms, a second non-volatile `"+r" (p)` asm anywhere in the block (5040), the barrier
   between out.size and out.pos, and `volatile struct sml_buf out` (19-204) stay at 15 or more.
-- **Hard-parked.** Rounds r6b, b17, b23, b25, b26, b27, b37, hp26. sppch_chEvent (081e8d88, C in out/wip/r6b): about 241
-  lines. Cases 7, 45 and 51/52 are close. In case 50, on the `sdpParse == 0` path, cse reuses the result as the
-  zero for `evt.f14 = 0` and the f8 value for `type = 1`, which spills it and `st` (frame 8). The original uses
-  fresh constants. A switch on the result, narrower return types, and each of `-fno-cse-follow-jumps`,
-  `-fno-cse-skip-blocks` and `-fno-rerun-cse-after-loop` tried. The two cse-path flags together, or
-  `max-cse-path-length=2`, drop the frame but break other blocks. Case 6's status switch default recomputes the base
-  and uses a fresh zero.
-  Retry (unpark-pss-b17): the file-flag sweep with `-fno-thread-jumps` (alone and with the cse flags) is 86 aligned
-  lines at best (`max-cse-path-length=3`, 93 plain).
-  Retry (unpark-pss-b23): 85 aligned lines with `-fno-strict-aliasing --param max-cse-path-length=3`; no new
-  shapes tried.
-  Retry (unpark-pss-b25): rescored at 85 aligned lines; the case 50 frame (8) is still the first difference.
-  Retry (unpark-pss-b26): with plain flags the `e->local != 0` arms flipped are 91 against 93
-  (out/wip/unpark-pss-b26/sppch_chEvent.c).
-  Retry (unpark-pss-b27): asm-use sweep, a use of `e` after line 158 gets 91 to 78 aligned lines.
-  Retry (unpark-pss-b37, out/wip/unpark-pss-b37/g_u8/sppch2.best.c): greedy on the drop/ draft (93): uses of `e`
-  and `idx` at the top of the event arm, `st = sppch.ch[idx].state` and `evt.fc = 1` each one line later, 55. Left:
-  the `idx` scaling and channel base kept across the arm where ours recomputes them, the `mov.l @(8,r4),r4` at
-  entry, and the register of the state byte.
-  Round hp26: the b37 draft without its two asm uses is 439 raw halfwords against 294 (the case 50 frame appears
-  first). A `struct sppch_chan *c = &sppch.ch[idx];` per arm (the sppch_linkEvent idiom) is 416 and 444 halfwords
-  long against the original's 482, so the original indexes `sppch.ch[idx]` throughout.
 - **Hard-parked.** Rounds b17, b23, b24, b25, b27, b37, hp26. bt_onStackEvent (081d7044, C in out/wip/unpark-pss-b23/bt_onStackEvent.c): the stack event dispatcher that fills the step
   table and notifies the handlers. Case order is 1, 2-4, 5-6, 7, 15, 16, 17, 8, 11-12, 9-10, 13-14, 18-20; case
   17's reason switch stores its own constant per case (one `cmp/eq` each, root 20), the 1/2/0 mode is a `switch` into
@@ -753,27 +654,13 @@ it scored nothing; it was not started this round.
   Round hp26: without the pins, the `pin` asm and the file flags the b37 draft is 318-375 raw halfwords (264 with
   them). The dead `cmp/eq #2; subc; not; mov r1,r0; tst #0,r0; bt` is not `> 0`, `>= 1`, `== 1`, `== 2`, `& 1` or
   `& 0x100` on the inline's `0`/`-1` result (`cmp/pl` or a branch on the call).
-- **Hard-parked.** Rounds pss-r2d, b17, b26, b27. MtagPlugin_Exec (080a7354, C in out/wip/pss-r2d-MtagPlugin_Exec.c, 573 of 1184 halfwords, frame 0xc7c matches):
-  the Mtag plugin's `exec(handle, cmd, params, values)`, a `switch` with the cases in the order 8 (remove all), 7
-  (phonebook ids), 0 (create), 5 (remove), 3 (entries), 4 (count), 1/2 (`ret = 4`), 6/default (`ret = 1`); 0 and
-  3 have inline helpers (creation type, insert phonebook, create with the temp table and trigger, select). Control
-  flow is close: separate `if`s per parameter check, `values` `const` (else the select helper spills a copy), the
-  BEGIN failure in a trailing `else`, `!= 1` then `else if (ObjectExists() == 103)`, `cnt != nrow`, `i < nrow + 1`,
-  the range test as `total <= from`. Left: register allocation (create's `ret` r11 instead of r10, ranked below
-  `&err` of the insert helper; the select's `&total`/`&to`, and `&err`/`&nrow` which tie at 6 refs over 124/126
-  insns). The original reloads `to` through a fresh frame address and stores the select's zeros from the last
-  GetAsInteger result (r6), where ours uses the `&to` register and `ret`. In case 8 the loop index starts as a copy
-  of the `values` register (`mov r7,r8`) and the loop's count load sits in the preheader and the latch with the
-  compare at the head; ours loads 0 and the count at the head. `for (;;) { if (i >= count) break; ... }` is the
-  closest; `for`, `while`, a `goto` loop, `i = pbId` and file-flag sweeps (cse path length, cse/crossjump/ifcvt/
-  loop flags) are not better.
-  Retry (unpark-pss-b17): the file-flag sweep with `-fno-thread-jumps` (alone and with the cse flags) changes nothing.
-  Retry (unpark-pss-b26): a one-asm-use sweep of the create helper's `ret`: a use at the top of the BEGIN-success
-  block takes 205 to 180 aligned lines (out/wip/unpark-pss-b26/MtagPlugin_Exec_use.c), so that `ret` is a reference
-  short there. `ret == 0 &&` before the InsertPhonebook or the ObjectExists test (205, 269) does not add it; the
-  MtagPlugin_Start shape (`began` flag, commit/rollback after an `end:` label) is untried.
-  Retry (unpark-pss-b27): `ret = 0;` at the top of the BEGIN-success block is 205, and `ret` left uninitialised with
-  that assignment 218.
+- MtagPlugin_Exec (080a7354, C in out/drafts/MtagPlugin_Exec.c, 5 of 939 aligned lines, all in one place): case 8 starts
+  its loop with `mov r7,r8` (`i` copied from the register just stored to `pbId`) and compares `i`, so the entry and
+  latch compares merge; ours loads 0 and compares the `values` register. With `i = pbId` cse1 leaves the load alone as
+  in the original, but cse2 still knows `values == 0` from the case's argument check and folds it. The original's
+  cse2 path must start after that check. Ruled out: check order and nesting, checks inside the helper, `ret == 0`
+  steps instead of the `else if` chain, `for`/`while`/`do` forms, chained and cast zero assignments, pointer and struct
+  forms of `pbId`, the cse/loop/ifcvt flags and path lengths 4, 5 and 20.
 
 - 08048b0c is a PLT-style jump stub, not C.
 - dproto_Decode (080b0fac, the vCard decode loop after dproto_Parse/dproto_ParseNode, C in out/wip/ns5/dproto_Decode_080b0fac.c;

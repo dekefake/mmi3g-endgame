@@ -1315,8 +1315,12 @@ they wait for a separate agent with a fresh approach.
 ## NVMA vmix, decoder RPC and RM memory (0x814db60 on)
 
 - q3.3 C++; RM control messages go through `FUN_0815a4a0`/`FUN_0815b060`/`FUN_0815b5a0`. `d_082c5438` is
-  `d_082c53f8 + 64`; declaring it so gives the original's `mov.l @(0,rN)` loads. Left in asm: `FUN_0814e040`,
-  `FUN_0814e580` (large).
+  `d_082c53f8 + 64`; declaring it so gives the original's `mov.l @(0,rN)` loads.
+- `FUN_0814e040` (`park/nvma_dev_open.cc`, device open, 133 of 640, right size): every local is declared at the top in slot
+  order, the 36-byte clears are `memset`, the alloc message's name is a 64-bit pointer aligned to 8. Matches up to the
+  channel message; from its error arm on (`d_082c53f8` in r5, ours r0) registers and the order inside each message
+  block differ. Field order `type, x24, x28, x32, x52, x36, x44` is the only one found that matches that message. Ruled out: error arms as
+  `goto`, helper or full; other orders of the blocks before it; `{ 0 }`, a constructor or a pointer for the clears; the usual flags.
 - `nvma_heap_alloc.cc`: the `id == 1` arm out of line at 0x814f020 with its own caps compare is the plain test
   in `if (id == 1)`, the other arm `id = 1; unsigned int c = d->caps;` before the same test; `d->handle` is an `int`
   (as `long` its load no longer waits for the `int` store `m[0] = d->client`).
@@ -1341,7 +1345,12 @@ they wait for a separate agent with a fresh approach.
 - q3.3 C++. Client list `d_08382160` (id +0, sub-id +4, fd +8, next +108). Unlabeled data via `.set` off
   `d_082c53a3` (+0x18b/+0x1b5 query/program param tables, +0x1c9 lock, +0x1d9 closed flag). 64-bit zero pairs come
   from a `long long` field or union; `{0}` plus an explicit field store; struct copies to load both words before
-  storing. Left in asm: `FUN_081570c0`, `FUN_08157640` (large). `FUN_081596e0`'s reply check keeps `ev | low` in a
+  storing.
+- `FUN_08157640` (`park/nvdsp_call_free.cc`, 87 of 592, normalized 18): left is one swap, `cmd` in r8 and the client in r9
+  (ours the other way), and what follows from it. The client variable is shared by all four lookups and the last loop, or the
+  copies of the lookup result go away; that gives it priority 716 against `cmd`'s 399 (7 references). Ruled out: every other sharing
+  of the client and handle variables, the lookup in the condition or tested before the copy, helpers per case, `int cmd`, extra or split cases.
+- `FUN_081596e0`'s reply check keeps `ev | low` in a
   variable and ORs `0x80`/`0x40` at each use; `0x80 | ev | low` in a variable sets r12 before the `m->id` load. The map
   entry's start/end are `char *` (as `unsigned` the stores schedule differently); a `const` length parameter keeps regmove from adding into it.
 - `nvma_bsurf_upload.cc` (`FUN_08156da0`): the empty-rect return inside the `if (r)` arm, `r = &rc` before the
@@ -1352,28 +1361,9 @@ they wait for a separate agent with a fresh approach.
 - /dev/nvminirm0 control device, client list, devctl wrappers. The devctl status shape `cmp/pz; movt; tst; movt;
   movt` comes only from a `static inline nvrm_ioctl(fd, cmd, p, n, out, extra)` that returns 1 on devctl < 0 and
   memcpys `extra` bytes when non-zero, called with `out = 0, extra = 0`; the `mov #0; tst` lookup from a `static
-  inline nvrm_find(id, dev)` returning the node or 0. The RM control senders `FUN_0815b5a0`/`FUN_0815b940` use the
-  same shape but dispatch through `braf` tables with case code in the .S data; they and `FUN_08159c00`,
-  `FUN_0815a4a0`, `FUN_0815b060` (large) stay in asm.
-- Parked: **Hard-parked.** Rounds h1, h2, h4, h6, h7, h8, h10. `FUN_0815b5a0` (query, 0x815b5a0-0x815b940) and `FUN_0815b940` (program, 0x815b940-0x815bc20, before
-  `nvrm_client.cc`), the RM control senders `(client, object, cmd, params)`, first draft `park/nvrm_control.cc` (both
-  in one file; score each alone, query 323 of ~460, program 204 of 384). `getExtraParamSize` gives the parameter size
-  (5 above 0x3b8), `nvrm_find` the client (2), a 16-byte header with the data after it is `devctl`'d
-  (0xc3c80524/0xc3c80525) through an inline that copies the parameters in and out, and `switch (cmd)` covers the
-  pointer fix-ups (query 3/4/6, program 8 and 1/16; GCC's decision tree, the object-type `switch` a byte `braf`
-  table). The status tail is nested `if (err == 0) { err = m.status; if (err == 0) { ... } }` (`&&` gives
-  `movt; and`). Left: the original keeps `a`/`b` in r13/r14 and spills `s4`/`s5` (frame 0x3d4), and computes the
-  size as `extra + size + ((r15 + 16) - r15)` without folding, rematerializing the data address at each use; ours
-  keeps the data pointer in r13, folds the 16 and spills `b` too (0x3d8). A data pointer local, the data as a
-  separate array, a hand-written `devctl` sequence instead of the inline, other declaration orders and a `char`
-  object-type count (Ghidra's type for the byte table) don't change it.
-  In the query the data pointer lives in a stack slot stored in every `cmd` arm (bbro copies of one store).
-  The query without the `d` local (`data` written at each use) and with cases 4 and 6 merged is 310 (323 before).
-  For the program, the unfolded `(r15 + 16) - r15`: `(int)` or `unsigned` casts of the difference, `n += ...` in
-  two steps, copies of `m`/`d` inside the inline, `void *&d`, `&data[0]`, the data as a member of the message
-  (`char *const data = m.data`), `s4`/`s5` as an array or declared apart, `-O1`, gcc 3.4 and the single `-f`
-  flags (gcse, regmove, cse-follow-jumps, if-conversion, crossjumping, reorder-blocks) don't give it (204 or
-  worse).
+  inline nvrm_find(id, dev)` returning the node or 0. The RM control senders (`nvrm_query.cc`, `nvrm_program.cc`) keep the
+  pointers as `unsigned long long` and take the data address once in the alloc case and again after the `switch`.
+  `FUN_08159c00`, `FUN_0815a4a0`, `FUN_0815b060` (large) stay in asm.
 - `nvrm_open.cc`: the version struct's `c` takes the first `devctl`'s zero argument through an r9-pinned `zero`
   (the second `devctl` gets a plain `0`), and the version test reads the high word as `((int *)&v.a)[1]`.
 
@@ -1381,14 +1371,18 @@ they wait for a separate agent with a fresh approach.
 
 - q3.3 C++; ring and pushbuffer files add `-fno-strict-aliasing`. Callee return types change register choice
   (`FUN_0815c860`, `FUN_0815d4e0` matched only with the right `int`/`void` callees). Overlay coefficients are written
-  inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store. Left in asm:
-  `FUN_0815d020` (large).
+  inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store.
+- `FUN_0815d020` (`park/nvma_obj8_create.cc`, object 8 create, 186 of 512, right size): the tail copies the parameters,
+  not the fields, the caps test is a `switch` whose `default` returns. Left are the two layout arms (store order and
+  registers of the rectangle and plane sizes). `mb_size` is `pitch * w` in the original too.
 - `FUN_0815e100` (`park/nvma_obj8_pulldown.cc`, 3:2 pulldown detection): 32, normalized 1. Only the two "back to video"
   loops differ: the original has the bound in r2, the index in r3 and the value in r7 in both, ours the index first. Ruled out: a shared
   index, the index set before `film`, `while`/`do`, pointers, a variable bound. The run flag cleared next to `phase` gives the reload of `phase`.
-- Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`: offset high word in r11; the size as
-  one 64-bit expression gives 76, operand orders, a split size and a 32-bit difference none), **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9. `FUN_0815cac0`
-  (`nv_rm_mmap.cc`: one more callee-saved register and preloaded call addresses; `nv_rm_map_add.cc` took `long`
+- Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`, 38, normalized 21: only the first block differs. The
+  original loads the offset's high word (r11) after the length sum and copies it to r7 and r9; ours loads both words together. Passing
+  `off` instead of `base` gives 24 but the wrong value; 3000 spellings and orders of the mask, difference and rounding none), `FUN_0815cac0`
+  (`nv_rm_mmap.cc`, 47, normalized 7: one more callee-saved register, so `sprintf` and `shm_open` get separate ones; own result or name
+  variables, `prot` and `sfd` placement, `switch` or `if` on the flags and helpers none; `nv_rm_map_add.cc` took `long`
   `start`/`end` fields for its store interleave), **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9, m10. `FUN_0815cdc0`
   (`nvma_tv_mode_fit.cc`: `m` in r6; m4: the original
   calls `nv_mode_update` with `jsr` (no sibcall), stores `rate` before it and again in the slot, saves only r8/fr12
@@ -1403,9 +1397,9 @@ they wait for a separate agent with a fresh approach.
   `std::vector<void*>` members matched by explicit instantiation from the SDK headers. `bool ok = hr >= 0; if (!ok)`
   gives `not; cmp/pz`; `this+124` bases are just displacement limits. The send (`nv_spy_send.cc`) passes `Data()`
   inline as the last argument, so `&order` and `n - 4` are computed before that call. Parked:
-  `FUN_0816c220` (`park/nv_spy_run.cc`, `-fno-strict-aliasing`, 57 of 288, normalized 3: `~hr < 0` with the error arm last gives the sign test, the
-  socket derives virtually from its three-method base, `&h` and `memcpy` go through locals set before `Data()`. Left: the
-  original gives `recv` r14 and `memcpy` r13, ours the reverse; `__builtin_expect`, spellings of the sign test, loop and arm forms and the return types don't move it).
+  `FUN_0816c220` (`park/nv_spy_run.cc`, `-fno-strict-aliasing`, 35 of 288, normalized 0): only registers differ. The
+  original gives the `recv` address r14 and `memcpy` r13, ours the reverse, and the later picks follow. The two message copies are inline
+  helpers over the buffer. Ruled out (about 10000 variants): forms of the command call, the helpers, the sign test, the loop and the arms, return types.
   `CNvSpyServerThread` (`nv_spy_server_thread.cc`): the serializer member derives virtually from its
   interface, which takes the alias set from every `this->` access, and the interface's inline destructor is virtual.
   The SjLj thread and diag-info handlers (`nv_spy_thread_info.cc`, `nv_spy_diag_info.cc`) need the reply behind a
@@ -1660,6 +1654,8 @@ they wait for a separate agent with a fresh approach.
   match once `hr` is declared before `r`. The original writes `pos + len` back to `pos`'s stack slot; only a
   `volatile` `pos` does that here (a struct by value writes through a base register), and it adds a re-read of
   `pos`. The request stores and the scope dtor in the landing pad are scheduled differently.
+  `r->cur = r->start` before `r->end = e` gives the original's order of the request stores, but then the write-back
+  of `pos` and the 80-byte frame are lost with every return form tried; `end` first keeps the frame and is 32.
   `FUN_0818a7c0` (id 28) and `FUN_0818abc0` (id 30, `FUN_080e1280(d->c, r)`) are the same shape and wait for it.
   m9's 40 had `FUN_08106c60` declared `nothrow`, but the original stores a call-site index before it; without it 70. hp20, 32 with no pins (`park/`): `if (len) { pos += len; e = pos; } else e = nv_time_invalid;` as a statement writes the sum back to `pos`'s incoming slot and uses it without a reload, as the original (the ternary drops the store); the tail as `if (!NV_FAILED(hr)) goto ok; return hr; ok: r->done(); return hr;` gives the call-site store before `done()` and its `mov #72,r0; @(r0,r15)` reload of `r`, and the `nv_time_invalid` arm matches. Left: the main block's schedule (the original loads `start` before the `end` high store and `d` into r2, ours r1) and one regrename tick that shifts every later pick by one register; moving `d->b` into a local before or between the stores, the `end`/`cur` order, a `start` local and twelve `e` spellings are 32-132. hp29: a virtual base or `may_alias` on `fo_req` (its fields in alias set 0) leaves the main block's schedule as it is (32); twins.py ranks `FUN_0818abc0` 0.93 (asm) and no matched function above 0.72. hp33: `FUN_0818abc0` (id 30) has the same main block, so it shares the problem. `rno.py` reproduces every pick and the first difference is the main block's `d` reload chain (the `mov.l @(60,r15)` for `d->b`): ours renames it into r1 (never ticked), the original into r2, after which `start` takes r3/r4 as the original and every later pick is one tick behind. One r1 tick before that block gives all of them, as a chain renamed into r1 whose self-copy cprop then deletes would: in the `len` arm, the sum built in a reload register other than `e`'s r1 and copied. `e = pos + len; pos = e`, a `pos + len` local, `pos = len + pos`, `e = pos += len`, the `e` store before `pos += len` and a launder on `e` are 32-85; a `d->b` local before or between the stores 32-44. Inline setters (`Set(start, end)` in both orders), `put` as a member or through an inline, and the `end` value from an inline helper all give the same 32.
 - `nv_dev_fwd3.cc` (`FUN_081878e0`, id 3, LSDA 0x837cd7c): matched with `fo_ptr<void>` (`operator T *() const`)

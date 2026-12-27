@@ -102,6 +102,7 @@
 08050104 src/SSSProcess/GDM_Create.c
 08050270 src/SSSProcess/GDM_SetPositions.c
 0805042c src/SSSProcess/GDM_SetPositions2.c
+080505e8 src/SSSProcess/GDM_SetScope.c
 08050848 src/SSSProcess/GDM_GetVersion.c
 08050a2c src/SSSProcess/GDM_GetDbVersion.c
 08050e04 src/SSSProcess/GDM_BuildCommand.c
@@ -113,6 +114,7 @@
 0805144a src/SSSProcess/GDM_GetErrorText.c
 08051464 src/SSSProcess/GDM_ToUtf8.c
 080514ec src/SSSProcess/GDM_AppendVersionList.c
+08051640 src/SSSProcess/GDM_AppendFvList.c
 080519c4 src/SSSProcess/GDM_AppendRanges.c
 08051b9c src/SSSProcess/GDM_AppendValues.c
 08051d98 src/SSSProcess/GDM_AppendField.c
@@ -392,6 +394,7 @@
 080792e0 src/SSSProcess/spm/SPMMatch_FindConfig.c
 0807933c src/SSSProcess/SPMCheck_872.c
 08079358 src/SSSProcess/spm/SPMMatch_FreeConfig.c
+080793c4 src/SSSProcess/spm/MatcherReadSCT.c .rodata=081491ec
 080795f8 src/SSSProcess/spm/SPMMatch_ConvertString.c
 080796b4 src/SSSProcess/spm/SPMMatch_JoinStrings.c
 080797fc src/SSSProcess/spm/SPMMatch_AppendInfo.c
@@ -1911,6 +1914,7 @@
 0810f7a8 src/SSSProcess/starrec/Search_Clear.c
 0810f81c src/SSSProcess/starrec/Search_Free.c
 0810f8b8 src/SSSProcess/starrec/Chart_Create.c
+0810f96c src/SSSProcess/starrec/Chart_Parse.c
 081100b4 src/SSSProcess/DsrPhase_2611.c
 081100f8 src/SSSProcess/starrec/Grammar_Add.c
 08110188 src/SSSProcess/starrec/TextNode_FreeList.c
@@ -1946,6 +1950,7 @@
 08113174 src/SSSProcess/starrec/Agenda_Init.c
 081131b8 src/SSSProcess/DsrPhase_2672.c
 081131e0 src/SSSProcess/starrec/Agenda_Reset.c
+081131f8 src/SSSProcess/starrec/Agenda_Push.c
 08113438 src/SSSProcess/starrec/Agenda_Pop.c
 08113498 src/SSSProcess/DsrPhase_2676.c
 081134c0 src/SSSProcess/starrec/Chart_InitScores.c
@@ -1960,6 +1965,7 @@
 08113990 src/SSSProcess/starrec/Chart_Find.c
 08113a18 src/SSSProcess/DsrPhase_2687.c
 08113a58 src/SSSProcess/starrec/Chart_ClearScores.c
+08113b40 src/SSSProcess/starrec/Chart_FindPath.c
 08113d54 src/SSSProcess/starrec/Tag_CountSymbols.c
 08113d7c src/SSSProcess/starrec/Tag_GetSymbols.c
 08113de8 src/SSSProcess/starrec/Chart_NewScore.c

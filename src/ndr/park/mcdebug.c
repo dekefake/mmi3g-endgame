@@ -215,40 +215,49 @@ void mcFlushAll(void)
     mcWriteCount++;
 }
 
+static __inline__ int checkVec(char *d, int n)
+{
+    if (d == 0 || n < 3)
+        return 0;
+    if (n == d[1] + 2)
+        return 1;
+    return 0;
+}
+static __inline__ void addVec(char *d, int n)
+{
+    if (mcVecCount > 201) {
+        if (mcVecWarned == 0) {
+            slogf(10000, 4, "%s addWriteVector Vector overflow : RESIZE", mcName());
+            mcVecWarned = 1;
+        }
+    } else {
+        if (!checkVec(d, n))
+            mcBadVectors++;
+        else {
+            mcVec[mcVecCount].iov_base = d;
+            mcVec[mcVecCount].iov_len = n;
+            mcVecCount++;
+            mcVecBytes += n;
+        }
+    }
+}
 void mcAddWriteVector(struct McBuffer *b, unsigned n)
 {
     char tmp[64];
     unsigned now;
-    unsigned len;
-    char *d;
     if (b != 0 && (int)n > 0) {
         now = mcNow();
-        len = n;
-        if (len > 63)
-            len = 63;
+        unsigned len = n > 63 ? 63 : n;
         memcpy(tmp, b->data + 2, len);
         tmp[len] = 0;
         TraceEvent(_NTO_TRACE_INSERTUSRSTREVENT, 2100, tmp);
         mcLockOut(0);
         mcLastWrite = now;
         b->state = 2;
-        d = b->data;
-        if (mcVecCount > 201) {
-            if (mcVecWarned == 0) {
-                slogf(10000, 4, "%s addWriteVector Vector overflow : RESIZE", mcName());
-                mcVecWarned = 1;
-            }
-        } else {
-            if (d == 0 || (int)n < 3 || n != d[1] + 2)
-                mcBadVectors++;
-            else {
-                mcVec[mcVecCount].iov_base = d;
-                mcVec[mcVecCount].iov_len = n;
-                mcVecCount++;
-                mcVecBytes += n;
-            }
+        {
+            addVec(b->data, n);
         }
-        if (mcLastFlush + mcFlushPeriod < now || mcVecCount > 200)
+        if (mcFlushPeriod + mcLastFlush < now || mcVecCount > 200)
             mcFlushAll();
         mcUnlockOut(0);
     }
