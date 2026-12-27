@@ -13557,3 +13557,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `cmp/hs count,i` in the firmware and `cmp/hi i,count` in ours, both sides `unsigned short`: the two types have different names. Declare the
   counter `unsigned short` when the member is a `UInt16` typedef (or the other way round). An inline getter for the element
   then gives `mulu.w` for the subscript.
+- Only a delay slot differs (filled on one side, or filled from the other arm): the branch probability is near 50 %. `__builtin_expect(test, 0)`
+  or `(test, 1)` on that condition or on the loop test moves it without touching the rest.
