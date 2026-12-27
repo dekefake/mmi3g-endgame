@@ -2455,7 +2455,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     pointers and masks the outer id once. Ruled out: `while`/`for`/`do` forms, an inline compare, loop flags.
   - `082c2ca4` (twin of `082c2bd0` in `nav/navVectorLists.cc`, no directions): 14 off; the original keeps the `0` for
     the last stack argument in r8 and compares the count with it. Ruled out: pointer walk, a null local.
-  - `082c34a0` (sign post field text): 1 off, one swapped `mov`.
   - `082cc214` (get way info, twin of `082cc2c0` in `nav/navWayInfos.cc`): 6 off, `number` and `info` swap r8 and r9.
     Ruled out: `const` parameters, struct assignment, an early return, locals.
   - `082d1e20` (fill the maneuver copy, structs in `nav/navManeuverCopy.cc`): 9 off, the data pointer and the kept
@@ -4075,15 +4074,11 @@ Parked functions, with the best attempt and what was ruled out:
   the firmware the other way round. The speed needs `unsigned long long scaled` set before the size test.
 - `08266e70` (TMC road expansion, move to a position): 335 of 339; the firmware walks the road keys with a spilled pointer in
   either loop. Ruled out: one or two key pointers, indexing.
-- `08264bb4` (TMC: country at a position): equal instructions; the firmware puts the default region object at the frame start and
-  the position copy behind it, ours the copy first. Ruled out: inline by-value helper, error first.
 - `08264e30` (`CTmcTrackLocationTables`, select tables by country): the firmware leaves the slots of the two regional tests empty,
   ours fills them with the first instruction of the target; 0-4 more instructions follow. Ruled out: `continue`, inline helper, `?:`,
   the iterator record used directly, negated `isEmpty`, single compiler passes switched off.
 - `08267d30` (TMC car position, read link, heading and position): 160 of 166; the firmware keeps the "is matched" flag on the stack and
   tests the shared-state bit as a `short` (`negc; exts.w; tst`). Ruled out: inline helpers by pointer, `bool`/`?:` for the bit.
-- `0826866c` (`CTmcTextDecoder`, take over a changed language): the address of the local text is loaded one instruction earlier
-  in the firmware. Ruled out: a pointer local.
 - `08268764` (`CTmcTextDecoder`, write a location name): 149 of 151; the firmware copies the request argument to a local stack slot.
   Ruled out: a second pointer local, single and early returns.
 - `08269450` (`CTmcSiriusDriver`, decode an SDTP stream): 259 of 257, the logic is known; the firmware keeps the header bytes in r3 and
@@ -4148,23 +4143,20 @@ Lines that differ in the best draft are in brackets.
 - Drafted without finding the cause: `08281754` (7), `0828b128`, `0828f8d4`,
   `0827e810` (9), `082754d0`, `08274558` (14), `082724a0` (17),
   `082721cc` (19), `08278cd0` (23), `08272548` (24), `0827fe84` (25), `08285f40` (26).
-- Further off: `082760bc` (32), `08278004` (36), `0828837c`, `082743e8` (37), `0827e98c` (41), `082864f2` (43), `08271034` (55), `082725ec` (56),
-  `08278478` (59), `0827a864` (104), `082757ec` (137), `0828c2cc` (150), `0827be2c` (207), `082740bc` (226, better as C++).
+- Further off: `082760bc` (32), `08278004` (36), `0828837c`, `082743e8` (37), `0827e98c` (41), `082864f2` (43), `08271034` (55), `082725ec` (56), `0827a864` (104), `082757ec` (137), `0828c2cc` (150), `0827be2c` (207), `082740bc` (226, better as C++).
 
 ## Navigation functions 0x829-0x82b (`nav/`)
 
 Parked functions, each complete in logic; the differences are what is left after the tries named.
 
 - `0829df80`: which of two globals sits in `r13`. 32 flag combinations.
-- `082b5e74` (`r3` and a reload against `r10`), `082b044c` and `082b063c` (`r8`/`r9`), `082b3f74`: register allocation only.
+- `082b044c` and `082b063c` (`r8`/`r9`), `082b3f74`: register allocation only.
 - `0829dd64`: the third `isScoutRunning` call does not
   share `r9`. `082a1c28`: 46 lines, the address of the route list getter.
-- `08294454`: temporary copy in the flags constructor. `08295dac`: the parameter's stack
-  home. `08295fec`: `xor #1` on a member-pointer test.
-- `082bba4c`: `subc; add` against `mov #-1; negc`. `082b5d20`: a mask in place of a
-  branch. `082afc48`: the `return 0` block is not merged: the `!news` test jumps over a
-  `bra` to the epilogue with `add #12,r14` in its slot, ours shares the label of the other returns. One result variable for the first
-  three returns and one combined condition in three groupings change nothing.
+- `08295fec`: `xor #1` on a member-pointer test.
+- `082bba4c`: `subc; add` against `mov #-1; negc`. `082afc48` (12, 121 of 123 instructions): the `!result` return is not merged: its
+  test jumps over a `bra` to the epilogue with `add #12,r14` in its slot, ours shares the label of the other returns; the length
+  reader and the y coordinate then swap `r10` and `r11`. One result variable, combined conditions and nested forms change nothing.
 - `08296fc0` (find junction): frame 4 bytes too large.
 - `082a570c` (announce next): the tail only; the original keeps `add #-4,r15` in the slot, ours `mov #0,r0`. Ternary, `else`, result variable and
   `-fno-if-conversion` do not change it.
