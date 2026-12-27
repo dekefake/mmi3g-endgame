@@ -2108,6 +2108,7 @@
 081290d0 src/PSSBSSProcess/sPhone_SetHandsfreeMode.c
 081291c4 src/PSSBSSProcess/sPhone_SetAudioMode.c
 08129280 src/PSSBSSProcess/sPhone_CloseCallback.c
+081294f4 src/PSSBSSProcess/sPhone_OpenCallback.c
 08129f6c src/PSSBSSProcess/sPhone_SendGetTemperatureResp.c
 0812a01c src/PSSBSSProcess/sPhone_SendGetPhonebooksResp.c
 0812a0c8 src/PSSBSSProcess/sPhone_SendReadPhonebookEntryResp.c

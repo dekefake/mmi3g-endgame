@@ -13527,3 +13527,17 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   had `int`. The extra zero-extension costs a register (PSSBSSProcess `FbusPhonet_Input`, 167 aligned lines to 52).
 - **Far error branches share one `bra` island and the shared error block sits last**: the source has a single error call after the `switch`,
   reached by `break`, and the good cases `return`. Several equal error calls cross-jump into the first one instead.
+- **A large function with spilled locals and registers off everywhere** (PSSBSSProcess `sPhone_OpenCallback`, 375 aligned lines to 0). In order:
+  - In `-dg`, `grep 'Using reg 0'`: an insn that spills r0 adds it to the reload rotation of the whole function. Here it was `r == 3` on a variable
+    shared by two calls. One variable per call keeps it in r0 (290 to 72).
+  - Locals whose address is taken lie in the frame in order of first use, so the frame does not give the order of their `= 0`. Hill-climb that
+    order on the first 60 instructions only.
+  - A store the original keeps ahead of a load, or two stores it swaps, shows the alias sets: equal types conflict, `void *` against
+    `struct T *` or `int` against an `enum` do not. Retype the member.
+  - An inlined helper that copies its pointer after the null test takes `void *handle` and sets `p = handle` in the `else`.
+- **`mov.l` of a zero from a callee-saved register just before a call**: the source set another variable to 0 first (`item = 0; fv = 0;`).
+- **A call through r3 with only r4 and r5 set** is `__movstrSI12_i4`, a 12-byte struct assignment. Bigger sizes have their own helper.
+- **A spilled or shared error string misses its register by priority**: write the error block once per failing call (`else if`) instead of `||`. The copies
+  cross-jump away but add references (PSSBSSProcess `sChat_Run`).
+- **A block that loop.c moves out of a loop lands elsewhere**: it goes to the last barrier before the exit label at the target depth. An early
+  `if (size <= 0) return 0;` before the loop provides one.

@@ -563,9 +563,6 @@ it scored nothing; it was not started this round.
   r2 instead of `failed`'s r12, and the state bodies' delay slots and shared tails differ.
   Asm-run sweep: 692 to 581.
   Flag/expect sweep: `max-cse-path-length=2` gives 216 aligned lines but 686 raw.
-- **Hard-parked.** Rounds a6, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_OpenCallback (081294f4, 2680 bytes, first draft out/wip/unpark-pss-a6/sPhone_OpenCallback.c, 1324 vs 1340 halfwords,
-  683 aligned lines): sPhone_RegisterNADEvents and sPhone_GetNADPower inlined; the event registrations fall through
-  to the GPhone_Open part on error, the early GetString/GetInteger failures return 0 without freeing `resp`.
 - **Hard-parked.** Rounds a6, a7, a8, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_ProcessResponseOK (0812c620, 6562 halfwords): this entry is really sPhone_ProcessResponse (its own
   `sPhone_ProcessResponse(): ...` strings: NULL checks, ResponseMgr_GetRespStruct/Remove, NOK call when
   `resp->reason != 0`) with sPhone_ProcessResponseOK inlined (`sPhone_ProcessResponseOK(): ...` strings and its
