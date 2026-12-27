@@ -13521,3 +13521,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A call address, or the argument moves around a call, pick other registers than the original**: flip the callee's return type between `void`
   and `int`; an unused result still sets r0 for regrename. It alone matched ndr's `processOperation` (`addOperand` returns `int`), so sweep
   every callee of a near miss.
+
+- **An `extu.b` too many after two `movt` and an `or`, or `and` + `extu.b` + `tst` where the original has one `tst r1,r2`**: each comparison is an
+  inline function returning `int`, and `a == x || a == -1` as one such function (fold makes it a non-short-circuit OR of plain locals). A constant passed
+  to the function as a parameter is shared with other uses of the same value (`mov #-1` in the branch's delay slot); written inside the function it is
+  not (`CGdbMrdRoot::GetObjects`).
