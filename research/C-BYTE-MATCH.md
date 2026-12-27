@@ -15280,3 +15280,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   tile address out of a saved register, which then went to the trace function. Try it per call site, not for all of them at once.
 - Member loads as `@(r0,Rn)` with the offset in `Rn` and the object loaded again each time: every address has a single use when combine runs.
   Uses in different blocks do that, and so does the loop optimizer when it reduces an indexed object. The `-dL` dump lists `giv at N reduced to`.
+- cse keeps `pointer + offset` in one register for a whole block. If the firmware forms it again at each use although nothing separates the uses, the
+  pointer was made by the loop optimizer from an index. For diagnosis `pointer++; pointer--;` between the uses gives the same code.
+- Two spill slots whose store and load the firmware leaves in order while ours swaps them: only the slots of declared variables are known not to
+  overlap. One of the two is a register the compiler made (loop optimizer, gcse), not a variable of the source.

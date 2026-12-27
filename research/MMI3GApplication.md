@@ -3541,16 +3541,17 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Junction view (0x80ba-0x80cf, `mapviewer/CGMapJV*`)
 
-- Parked in `CGMapJVView`: `080c1884` (`createJunctions`: 742 of 747 instructions, 50 lines, 19 without registers; draft `out/w/createJunctions_l.cc`
-  of the t3/mmi-opus13 worktree, with all 747 in `createJunctions_i.cc`, 79 lines). The first loop and the second up to `isNextHighway` match but for two
-  registers in the search for the tile. What settled them: `maneuver(0)`/`maneuver(1)` (the accessor) in the `calculate` trace but the plain members in the
-  first trace, `unsigned i = 0;` ahead of the first trace, an `isHighway` that sets `int isHighway = 0;` behind the index and tests `index <= 1`, a
-  pointer that walks beside the index, declared after the flags. Left: the `insert` trace and the constructor of `CGManeuverPart`. The firmware
-  loads `m_nextManeuver` three times as `@(r0,Rn)`, each with the scene pointer and 854 loaded again, ours shares the address `junction + 854`,
-  because cse sees one block. With a single use the address folds into the load as in the firmware (draft l). The same form appears where the loop
-  optimizer reduces an indexed object and the offsets are in registers (first loop, second loop pass); in the second loop an index makes it take
-  the address of `m_maneuver` as base, not the scene. Ruled out: 430 mixes of index, pointer and member access, 720 combinations of loop
-  order, locals for the two ids and accessor forms, empty loops, `switch` and dead tests between trace and constructor, 32 single flags.
+- Parked in `CGMapJVView`: `080c1884` (`createJunctions`: 747 of 747 instructions, 2 lines, 0 without registers: the load of the scene pointer at
+  the loop end comes one instruction early, ahead of the store of `scene`). Draft `out/w/createJunctions_n.cc` of the t3/mmi-opus13 worktree. What settled
+  it: `maneuver(0)`/`maneuver(1)` (the accessor) in the `calculate` trace but the plain members in the first trace, `unsigned i = 0;` ahead of the
+  first trace, an `isHighway` that sets `int isHighway = 0;` behind the index and tests `index <= 1`. The second loop still needs two crutches: a
+  pointer that walks beside the index with `junction++; junction--;` between the `insert` trace and the constructor and again before the last
+  `nextManeuver()` (cse then forgets `junction + 854`), and `while (0) ;` behind the two decrements.
+  The original has no such pointer: it indexes `m_scenes[scene]` and the loop optimizer makes the pointer. A made pointer has no declaration, so the
+  scheduler takes its stack slot and that of `scene` for overlapping and keeps the order; two declared variables never overlap. To find: an index form where
+  the loop optimizer takes the scene as base, not `m_maneuver` (`-dL`: the giv of the scene has benefit 0, those of the members win).
+  Ruled out: 430 mixes of index, pointer and member access, 1100 combinations of loop form, locals for the ids and accessors, 700 with a byte offset
+  beside the index, 430 with an index and a copied pointer, 640 orders and separators of the decrements, 32 single flags.
 - Parked in the 3D segments: `080c5704` (`CG3dPolyline::draw`, 3 of 21: inline accessors for the
   vertices, amount, colour and length give the walk over `this`; left: the stack store of `this` and `fmov fr5,fr4` ahead of the load
   of the length), `080c6aa0` (`CG3dJVSymbolicDoubleExit` constructor, 4 of 262: `m_tunnel(0)` in the
