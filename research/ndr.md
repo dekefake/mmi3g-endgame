@@ -504,9 +504,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   loop): 247 of 266; the original frame is 12 bytes (ours 20) and the `trywait` success test branches to the
   return (`bt.s`). Case orders and where the 64-bit timeout local lives tried; `semTimeout` is `.rodata`
   0x809606c.
-- `CStorage::loadPersistentValues` (0x8056cf4, the directory scan): 80 of 174; the original reloads `readdir`'s
-  address into r8 inside the loop where ours keeps it hoisted in r12, and is two halfwords longer. Branch arm
-  order and a `for (;;)` with `break` tried.
 - `CIDNodeList` (`CHfsNodes.cc`, a singleton list of `CIDNode`s linked through +20): `add` (0x8085ab0) tests the
   `new` result (`_Znwj`) and lays the constructor call out of line, which a plain `new` does not give (a `throw()`
   class `operator new` 32 of 60, explicit placement under `__builtin_expect(p != 0, 0)` 10 of 66).
