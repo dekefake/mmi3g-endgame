@@ -1409,7 +1409,6 @@ Parked:
 ## Round mmi-bt43 (eng 0x88fe000-0x8930000, usb 0x89c0000-0x89c8000 untried)
 
 - Matched: `eng/CEngBt43C.cc` (`088fe174` key dispatcher: `else if (int c = k == 1 || k == 16)` gives `movt/or/tst` without `extu.b`; `|` of bools and an inline helper do not), `usb/CUsb43A.cc` (`089c0054` descriptor trace: an empty `asm volatile` use of `p` at the end keeps it live and stops `mov.b @r8+` auto-increment on the 60/61/62 reads).
-- Parked (near): `0890f9c8` (CEngBt26D class constructor, only the tail differs: firmware stores byte 124 first with the loop's zero register `r2`, ours gets a fresh `mov #0,r1` there, and places the `mov.w` offset load differently; stores after the `i < 5` zero loop).
 - Not tried beyond reading (all large): the rest of the 600+ instruction list.
 ## Round mmi-av44 (0x8600000-0x8610000, 0x89b0000-0x89c0000 untried)
 
@@ -3030,7 +3029,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     its own scratch register and a `tst` per arm. Ruled out: initialising all flags at their declaration, the
     lookup flags set before the `if`, `||` for the two `find` calls (makes a flag register), `update` declared
     before `sim` (four bytes short).
-- Untried: `0890f9c8`.
 - The DAB engineering controller has one static `CHBString` (guard `09d04584`, object `09d045a8`, cleanup `0892c020`) that several of its members use; `requestReadBuffer` declares it as a function-local static, so another member that is matched needs it at class or file level and the cleanup moves with it.
 
 ## MOST framework, 0x8c55830-0x8c6ffff
