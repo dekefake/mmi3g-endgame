@@ -575,10 +575,11 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   skip;` keeps the symlink block inline), 144 of 338 halfwords differ, all regrename register choices from the two
   `debugPrint` calls on (`r6`/`r0` in the original, `r10`/`r6` ours). Local copies of the arguments and `if`/`else`
   calls instead of the `?:` did not change them.
-- `getTime` (`0x804370c`, qtime `nsec` divided, `ClockTime_r` fallback): 41 of 72 with `-fno-regmove` (27 without):
-  the torn-read loop compares `(ns2, ns)` where ours compares `(ns, ns2)`, and sched2 puts `mov r8,r6` after the
-  `bt.s` and `mov #0,r7` in the `jsr` slot. `p = qtp` local, nested `if`s instead of `||` (which folds to
-  `movt`/`or`), both assignment orders of the syspage pointer and both loop compare orders were tried.
+- `getTime` (`0x804370c`, qtime `nsec` divided, `ClockTime_r` fallback; draft `src/ndr/park/getTime.cc`): 39 of 72,
+  5 lines, all order. The original has no `mov #0,r7` moved up into the first `bt.s` slot and loads `ns` before the
+  zero in the second call. `-fno-if-conversion2` leaves 2 of 72 (the load order), `-fno-crossjumping` only the merged
+  epilogue: the epilogue has to be in both division blocks when sched2 runs. Division, result and inline-helper
+  forms tried.
 - Tokenizer (`src/ndr/park/tokStrings.c`): `tokQuoted` (0x8081258): 163 of 184; the original reloads
   `mPos` at the top of the quote scan where ours keeps it in a register. `for`/`do` loops, a static delimiter helper and the vdev-flexgps
   shape tried.
@@ -610,19 +611,13 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   after storing `m46c`.
 - Multicore client (draft `src/ndr/park/mcdebug.c`): `mcOpenChannel` (0x806d970) 134 of 320: needs `memcpy(buf, root, len)` with
   `len` a variable (a constant 19 is inlined) and an `int c = ch` copy for the names path; left is register
-  allocation around `len + strlen(n) + 1`. `mcFlushAll` (0x806de34) 185
-  of 282: the write loop matches, the original lays the root-too-long path out as the fall-through of the length
-  test. `mcAddWriteVector` (0x806e05c, needs `<sys/uio.h>`, `<sys/neutrino.h>`, `<sys/trace.h>`): 24
-  registers and 10 lines off with the vector add as an inline helper that calls an inline check; the original still
-  materialises and tests the check's result flag. `setdbglvl` (0x806e22c): with
+  allocation around `len + strlen(n) + 1`. `mcAddWriteVector` (0x806e05c, needs `<sys/uio.h>`, `<sys/neutrino.h>`,
+  `<sys/trace.h>`): 111 of 214 with the check inlined. The original threads the check's result into the branch and
+  reads `mcVecCount` again after it; ours keeps a `tst` of the flag, or, with the counts written inline, reuses the
+  first read. Return values, `do`/`while (0)` and `switch` forms and CSE flags tried. `setdbglvl` (0x806e22c): with
   inline `setLevel`/`getLevel` every instruction matches; only the block order differs. The original predicts the
   switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
   orders, `default`, returns, gotos and loops around the switch tried).
-  The `vsnprintf` writer `mcPut` (0x806eb98, `(char module, const char *fmt, va_list ap)`, the
-  `va_list` passed by value on the stack; `mcWrite` calls it with two arguments, so the draft declares it as
-  `mcPutV`): 252 of 296 with `len = 0` declared before the `mcGetBuffer` call; the original copies `p` into the
-  register of `flags` for the `memcpy` source and keeps `room - n` and `p + n` apart; a `msg` copy, `end` pointer
-  and declaration orders tried.
 - `CTextParser` (draft `src/ndr/park/CTextParser.cc`): `next`
   (0x806cd88, token-name table 0x8093444 of 18 entries): 152 of 170,
   the flow matches but ours spills the token pointer to the frame where the original keeps it in r12.
