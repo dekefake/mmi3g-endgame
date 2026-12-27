@@ -37,6 +37,7 @@ void hbFree(void *memory) __asm__("FUN_0805e7a0");
 
 extern const char sOpenFailed[] __asm__("s_0992ecdc");
 extern const char sCloseFailed[] __asm__("s_0992ecfc");
+extern const char sNotSupported[] __asm__("s_0992ed1c");
 extern const char sReadFailed[] __asm__("s_0992ed50");
 extern const char sReadAgain[] __asm__("s_0992ed78");
 extern const char sReadInterrupted[] __asm__("s_0992ed94");
@@ -94,6 +95,186 @@ int CLibResMgr::close(int descriptor)
         ndrTraceError(sCloseFailed, strerror(*__get_errno_ptr()));
     m_isOpen = 0;
     return -1;
+}
+
+CInfoXMessage CLibResMgr::command(int descriptor, const CInfoXMessage &message)
+{
+    CInfoXMessage reply;
+    CValue value(message.value());
+    int type = message.type();
+    int id = message.id();
+    unsigned index = message.index();
+    reply.setIndex(index);
+    switch (type) {
+    case 5:
+        if (read(descriptor, id, value, 0) > 0) {
+            reply.setType(6);
+            reply.setValue(value);
+        }
+        reply.setId(id);
+        break;
+    case 1:
+        if (write(descriptor, id, 0, value) >= 0)
+            reply.setType(2);
+        reply.setId(id);
+        break;
+    case 19:
+        if (write(descriptor, id, 64, value) >= 0)
+            reply.setType(20);
+        reply.setId(id);
+        break;
+    case 33:
+        if (write(descriptor, id, 96, value) >= 0)
+            reply.setType(34);
+        reply.setId(id);
+        break;
+    case 35:
+        if (write(descriptor, id, 97, value) >= 0)
+            reply.setType(36);
+        reply.setId(id);
+        break;
+    case 9:
+        if (write(descriptor, id, 48, value) >= 0)
+            reply.setType(10);
+        reply.setId(id);
+        break;
+    case 13:
+        if (write(descriptor, id, 0x2000, value) >= 0)
+            reply.setType(14);
+        reply.setId(id);
+        break;
+    case 15:
+        if (write(descriptor, id, 0x2001, value) >= 0)
+            reply.setType(16);
+        reply.setId(id);
+        break;
+    case 17: {
+        CValue key(static_cast<unsigned long>(index));
+        CValue record;
+        record.reset(CValue::Record);
+        record.append(1, key);
+        record.append(2, value);
+        if (write(descriptor, id, 0x4000, record) >= 0)
+            reply.setType(18);
+        reply.setId(id);
+        break;
+    }
+    case 37:
+        if (write(descriptor, id, 112, value) >= 0)
+            reply.setType(38);
+        reply.setId(id);
+        break;
+    case 39:
+        if (write(descriptor, id, 113, value) >= 0)
+            reply.setType(40);
+        reply.setId(id);
+        break;
+    case 41:
+        if (write(descriptor, id, 114, value) >= 0)
+            reply.setType(42);
+        reply.setId(id);
+        break;
+    case 7: {
+        CValue key(static_cast<unsigned long>(index));
+        CValue record;
+        record.reset(CValue::Record);
+        record.append(1, key);
+        record.append(2, value);
+        if (read(descriptor, id, record, 0x4002) >= 0) {
+            reply.setType(8);
+            reply.setValue(record);
+        }
+        reply.setId(id);
+        break;
+    }
+    case 3: {
+        CValue key(static_cast<unsigned long>(index));
+        CValue record;
+        record.reset(CValue::Record);
+        record.append(1, key);
+        record.append(2, value);
+        if (write(descriptor, id, 0x4001, record) >= 0)
+            reply.setType(4);
+        reply.setId(id);
+        break;
+    }
+    case 23: {
+        CValue key(static_cast<unsigned long>(index));
+        CValue record;
+        record.reset(CValue::Record);
+        record.append(1, key);
+        record.append(2, value);
+        if (write(descriptor, id, 0x3001, record) >= 0)
+            reply.setType(24);
+        reply.setId(id);
+        break;
+    }
+    case 29: {
+        CValue key(static_cast<unsigned long>(index));
+        CValue record;
+        record.reset(CValue::Record);
+        record.append(1, key);
+        record.append(2, value);
+        if (write(descriptor, id, 0x3004, record) >= 0)
+            reply.setType(30);
+        reply.setId(id);
+        break;
+    }
+    case 27: {
+        CValue key(static_cast<unsigned long>(index));
+        CValue record;
+        record.reset(CValue::Record);
+        record.append(1, key);
+        record.append(2, value);
+        if (read(descriptor, id, record, 0x3003) >= 0) {
+            reply.setType(28);
+            reply.setValue(record);
+        }
+        reply.setId(id);
+        break;
+    }
+    case 25: {
+        CValue key(static_cast<unsigned long>(index));
+        CValue record;
+        record.reset(CValue::Record);
+        record.append(1, key);
+        record.append(2, value);
+        if (write(descriptor, id, 0x3002, record) >= 0)
+            reply.setType(26);
+        reply.setId(id);
+        break;
+    }
+    case 21: {
+        CValue key(static_cast<unsigned long>(index));
+        CValue record;
+        record.reset(CValue::Record);
+        record.append(1, key);
+        record.append(2, value);
+        if (read(descriptor, id, record, 0x3000) >= 0) {
+            reply.setType(22);
+            reply.setValue(record);
+        }
+        reply.setId(id);
+        break;
+    }
+    case 31: {
+        CValue key(static_cast<unsigned long>(index));
+        CValue record;
+        record.reset(CValue::Record);
+        record.append(1, key);
+        record.append(2, value);
+        if (write(descriptor, id, 0x3005, record) >= 0) {
+            reply.setType(32);
+            reply.setValue(record);
+        }
+        reply.setId(id);
+        break;
+    }
+    default:
+        ndrTraceError(sNotSupported, type, id);
+        break;
+    }
+    return reply;
 }
 
 int CLibResMgr::read(int descriptor, int id, CValue &value, int index)
@@ -239,7 +420,7 @@ int CLibResMgr::readNotification(int descriptor, CInfoXMessage &message)
         memcpy(&id, data + 8, sizeof id);
         if (m_received - TelegramStart >= length) {
             CValue value(length, data + 12, 1);
-            message = value;
+            message.setValue(value);
             message.setType(0);
             result = 1;
         }

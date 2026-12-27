@@ -42,7 +42,7 @@ public:
     virtual void vf29();
     virtual const CValue &value() const __asm__("FUN_08f517f8");
     virtual CValue &value() __asm__("FUN_08f5180a");
-    virtual void operator=(const CValue &value) __asm__("FUN_08f51894");
+    virtual void setValue(const CValue &value) __asm__("FUN_08f51894");
     virtual CInfoXMessage &operator=(const CInfoXMessage &message) __asm__("FUN_08f5181c");
     virtual int isTyped() const __asm__("FUN_08f518ac");
     virtual int isValid() const __asm__("FUN_08f518c4");

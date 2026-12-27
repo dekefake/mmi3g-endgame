@@ -14502,3 +14502,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Ours keeps a constant or stack address in a register across the whole function and spills something else**: suspect the nesting, not the flags.
   One guard as an early return and the other as a nested `if … else` moves the labels at which cse's path ends (`CLibResMgr::wait`: 328 to 0 by
   generating all mixes of early return and nesting).
+- **A large `switch` in `-O3` code with the right layout but rotated scratch registers**: the source order of the cases is wrong. bb-reorder hides
+  the order, but regrename walks the blocks in source order, so the order can be found one position at a time: put each remaining case next and keep
+  the one whose own block then has the firmware's registers. A block depends only on the blocks before it, so this takes about 200 compiles, not
+  a permutation search (`CLibResMgr::command`, `CLibSocket::command`: 5, 1, 19, 33, 35, 9, … 31, default last, the same in both).
