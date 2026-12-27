@@ -703,9 +703,8 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `mcPutV`): 252 of 296 with `len = 0` declared before the `mcGetBuffer` call; the original copies `p` into the
   register of `flags` for the `memcpy` source and keeps `room - n` and `p + n` apart; a `msg` copy, `end` pointer
   and declaration orders tried.
-- `CTextParser` (draft `src/ndr/park/CTextParser.cc`): the
-  tokenizer 0x806d010 (C): 105 of 134, control flow close; the original loads `t->cur` before the null tests and
-  compares the found flag with `== 1`. `next` (0x806cd88, token-name table 0x8093444 of 18 entries): 152 of 170,
+- `CTextParser` (draft `src/ndr/park/CTextParser.cc`): `next`
+  (0x806cd88, token-name table 0x8093444 of 18 entries): 152 of 170,
   the flow matches but ours spills the token pointer to the frame where the original keeps it in r12.
   The parameter switch 0x806c48c: 432 of 456. The original lays the 0x16 case out right after the jump table, puts
   the size-error block after the epilogue, and reaches it with `bf; bra`. Ours puts 0x60 first; the source order of
