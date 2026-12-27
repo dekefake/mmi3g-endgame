@@ -6,7 +6,7 @@ public class ClockTexts {
     public static final int SUMMER_TIME = 117902;
     private static final int SUMMER = 117903;
     private static final int ZONES = 117910;
-    private static final String[] TEXTS = new String[]{"GPS", "Time zone", "Summer time", "on", "off"};
+    private static final String[] TEXTS = new String[]{"GPS", "Time zone", "Summer time", "auto", "off"};
 
     public static String get(int n) {
         if (n >= GPS && n < GPS + TEXTS.length) {

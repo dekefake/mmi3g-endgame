@@ -10,7 +10,7 @@ SETUP, top-left soft key "Time", where the car's coding has the clock menu. The 
 | Row | Values |
 |---|---|
 | Time source (model 110128) | GPS, radio clock (only if the cluster has one), quartz clock |
-| Summer time (110204) | on, off; greyed out in a zone without a rule |
+| Summer time (110204) | auto, off; greyed out in a zone without a rule |
 | Time zone (110203) | the 3G+'s 33 offsets, +12:00 to -11:00; the first time it is worked out from the clock the car has |
 
 Summer time by zone, as on the 3G+: +00:00 to +02:00 the European rule (last Sunday of March to last Sunday of October,

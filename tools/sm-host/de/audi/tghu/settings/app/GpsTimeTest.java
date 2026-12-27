@@ -75,7 +75,7 @@ public class GpsTimeTest {
         check("-03:30".equals(GpsTime.zoneName(GpsTime.zoneIndex(-14))), "-03:30");
         check("+00:00".equals(GpsTime.zoneName(GpsTime.zoneIndex(0))), "+00:00");
         check("+02:00".equals(ClockTexts.get(ClockTexts.zones()[GpsTime.zoneIndex(8)])), "zone text");
-        check("on".equals(ClockTexts.get(ClockTexts.summer()[0])), "summer text");
+        check("auto".equals(ClockTexts.get(ClockTexts.summer()[0])), "summer text");
         System.out.println("GpsTimeTest: " + checks + " checks passed");
     }
 }
