@@ -3723,16 +3723,6 @@ Parked functions, with the best attempt and what was ruled out:
 - Parked `0821f6ac` (`CManeuverListCalculator::updateSegment`): same length, only the scratch registers (r0/r1/r2) of reloads differ from the
   first `addLink` on; flag sets, order of link, index and distance, and forms of the reverse bit (flag evaluated before the link) tried. The
   functions in front of it, separate or `const` locals and `const` parameters change nothing.
-- Parked `08204798` (`CGrmMostMsgReorder::begin`): only `this` and the zero swap r11/r13. `bool size = m_stream.size()` gives the right
-  registers but normalises the value (2 instructions more); condition, helper and zero forms, branch weights and flags tried.
-  The cause is a tie in global-alloc: `this` and the size (which cse also uses as the zero of both `CNetworkLong(0)`) are
-  each used 4 times across 33 insns, so the lower pseudo (`this`) is allocated first and takes r13; the original gave the
-  size the higher priority. One insn more in the life of `this` or one less in that of the size would do it. Ruled out for
-  that: the positions through `int` locals (the address constants leave r8), named `CNetworkLong` objects, the size
-  variable passed as the value.
-  Global allocates the stream first (r12), then the tied pair: the first takes r13, the second steals r11 from the local that
-  held the constructor's address. Also ruled out: a stream reference or pointer local, early returns, nested `if`s, inline
-  helpers taking the object or the stream (their copies of `this` are merged back into the parameter's pseudo). One `__asm__ volatile ("");` at the top gives the registers (size 2424, `this` 2352) but keeps the prologue out of the body (14 lines); an asm use of the size and `CNetworkLong(size)` change the code. Draft `out/drafts/08204798.cc`.
 - Parked `082028e8` (`CGrmRouteGuidance::check`): with `-fno-gcse` and "start requested and already running" as an `if` before the
   `switch`, only a second `request == 1` test is left over; the firmware jumps past it. With gcse `this + 24` is shared and the
   registers change. The plain `switch` has the right length and the arms in the wrong order.

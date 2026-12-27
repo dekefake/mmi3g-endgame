@@ -14270,3 +14270,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   scheduling. An inline helper whose boolean result the caller ignores does that (`advance()` returning "at the end" through a
   `&&`): its dead branches split the block and are deleted later. Loop notes split it too, but they also pin the store
   (`xacFirstText`).
+- **Two callee-saved registers swapped between `this` and a call result that is tested against 0** (a tie in global-alloc, 4 uses each): the getter returns
+  `unsigned short` and an inline helper compares it through a `const unsigned short &`. That adds an insn that is gone after the allocation
+  (`CGrmMostMsgReorder::begin`: `isEmpty()` through `isZero(size())`).
