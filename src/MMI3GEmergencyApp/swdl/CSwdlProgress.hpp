@@ -48,7 +48,7 @@ public:
     CGProgressCtrl(Int32 numProcesses);
     virtual ~CGProgressCtrl();
     virtual void processEvent(CSwdlProcessEvent const& event);
-    virtual void onFinished() = 0;
+    virtual void onFinished();
     virtual void onProgress(SSwdlProgress const& progress) = 0;
     UInt16 getProcess() const;
     UInt16 getNumProcesses() const;

@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Keep the data that shared sources define: one assembly file (data_xxxxxxxx.s) per object whose name has an address in
+the map of sharesyms.py. References into an object by address (d_xxxxxxxx) become labels of it. Objects with a
+string literal, or with a name the map has no address for, are left out. A data object links after the last function
+below the pivot address if it lies below the pivot's data, else after the last function. Prints cplace.py lines and
+writes 'name text-address' lines to the order file.
+
+usage: sharedata.py <map> <link> <cplace lines> <pivot object> <outdir> <order file> <source>=<in.s>..."""
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from sharesyms import ADDR, load
+
+WORD = r"\t\.(?:long|word|short|byte|string|ascii|zero|space|align|uaword|ualong)\b.*\n"
+DATA = re.compile(r"^([A-Za-z_$][\w$.]*):\n((?:%s|\.LC\d+:\n)+)" % WORD, re.M)
+SIZE = {"long": 4, "word": 2, "short": 2, "byte": 1, "uaword": 2, "ualong": 4}
+
+
+def size_of(body):
+    n = 0
+    for op, arg in re.findall(r"^\t\.(\w+)\t?(.*)$", body, re.M):
+        if op == "align":
+            n += -n % (1 << int(arg))
+        elif op in ("zero", "space"):
+            n += int(arg)
+        elif op in SIZE:
+            n += SIZE[op] * (arg.count(",") + 1)
+        else:
+            return None
+    return n
+
+
+def main():
+    if len(sys.argv) < 8:
+        sys.exit(__doc__.strip().splitlines()[-1])
+    path, link, cplace, pivot, outdir, orderfile = sys.argv[1:7]
+    secs, pivots, named = {}, {}, {}
+    for line in open(link):
+        p = line.split("#", 1)[0].split()
+        if not p:
+            continue
+        if p[0] == "section":
+            secs[p[1]] = (int(p[2], 16), int(p[3], 16))
+        elif p[0] == "object" and p[1] == pivot:
+            pivots = {s: int(a, 16) for s, a in zip(p[2::3], p[3::3])}
+        elif p[0] in ("import", "export"):
+            named[p[2]] = p[1]
+    funcs = sorted(int(line.split()[2], 16) for line in open(cplace))
+    before = max(a for a in funcs if a < pivots[".text"])
+    low = secs[".rodata"][0]
+
+    found = {}
+    for arg in sys.argv[7:]:
+        source, src = arg.split("=", 1)
+        names, _ = load(path, source)
+
+        def address(name):
+            m = ADDR.match(name)
+            return names.get(name) or (names.get(m.group(1)) if m else None)
+
+        for name, body in DATA.findall(open(src).read()):
+            a = address(name)
+            if a is None or int(a, 16) < low or ".LC" in body or int(a, 16) in found:
+                continue
+            refs = {r: address(r) for r in re.findall(r"^\t\.long\t([A-Za-z_$][\w$]*)", body, re.M)}
+            if any(v is None and k not in named.values() for k, v in refs.items()):
+                continue
+            body = re.sub(r"(?:\t\.align\b.*\n)+\Z", "", body)
+            size = size_of(body)
+            if not size:
+                continue
+
+            def target(m):
+                t = refs[m.group(2)]
+                if t is None:
+                    return m.group(0)
+                return m.group(1) + named.get(t, ("FUN_" if int(t, 16) < low else "d_") + t)
+
+            found[int(a, 16)] = (size, re.sub(r"(^\t\.long\t)([A-Za-z_$][\w$]*)", target, body, flags=re.M))
+
+    used = set()
+    for f in os.listdir(outdir):
+        if f.startswith("c_") and f.endswith(".s"):
+            used.update(int(x, 16) for x in re.findall(r"\bd_([0-9a-f]{8})\b", open(os.path.join(outdir, f)).read()))
+    for _, body in found.values():
+        used.update(int(x, 16) for x in re.findall(r"\bd_([0-9a-f]{8})\b", body))
+
+    end = 0
+    with open(orderfile, "w") as order:
+        for a, (size, body) in sorted(found.items()):
+            sec = next((s for s in (".rodata", ".data") if secs[s][0] <= a < secs[s][1]), None)
+            if sec is None or a < end:
+                continue
+            end = a + size
+            file = os.path.join(outdir, "data_%08x" % a)
+            with open(file + ".s", "w") as f:
+                f.write('\t.section\t%s.d_%08x,"%s",@progbits\n' % (sec, a, "a" if sec == ".rodata" else "aw"))
+                f.write("\t.align %d\n" % (0 if a & 1 else 1 if a & 2 else 2))
+                for u in sorted({a} | {u for u in used if a < u < end}):
+                    f.write("\t.global\td_%08x\n\t.hidden\td_%08x\n" % (u, u))
+                    f.write("d_%08x:\n" % u if u == a else "\t.set\td_%08x, d_%08x+%d\n" % (u, a, u - a))
+                f.write(body)
+            print("data_%08x %s.o %08x %s.d_%08x=%08x" % (a, file, before, sec, a, a))
+            order.write("data_%08x %08x\n" % (a, before if a < pivots[sec] else funcs[-1]))
+
+
+if __name__ == "__main__":
+    main()

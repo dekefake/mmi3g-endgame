@@ -141,11 +141,24 @@ while read -r addr src sections flags; do
     sh4-unknown-linux-gnu-objcopy -R .comment -R .ident -W __cxa_pure_virtual "c/c_$addr.o"
     echo "c_$addr c/c_$addr.o $addr $sections" >> cplace.txt
 done < "$cobjects"
+shared=()
+for src in "${splits[@]}"; do
+    base=$(echo "${src%.*}" | tr / _)
+    shared+=("$src=cs/$base.shared.s")
+done
+python3 -I "$root/tools/sharedata.py" "$layout.shared" "$link" cplace.txt zlib cs data_order.txt "${shared[@]}" > data.txt
+while read -r name o rest; do
+    "${as[@]}" --isa=sh4 --no-pad-sections -o "$o" "${o%.o}.s"
+done < data.txt
+cat data.txt >> cplace.txt
 sh4-unknown-linux-gnu-nm -g --defined-only _floatdisf.o zlib/*.o | awk 'NF==3 {print $3}' > real.txt
 python3 -I "$root/tools/cplace.py" --real real.txt "$link" cplace.txt c
 awk -v OFS=' ' '{print $1, $2}' cplace.txt > members.txt
 { printf zlib; printf ' zlib/%s.o' "${zlib[@]}"; echo; } >> members.txt
 awk '$1=="object" {print > "cobjects.txt"} $1=="place" {print $2, $3, $4 > "placement.txt"} $1=="extern" {print $2, $3 > "extern.txt"}' c/*.place
+awk 'NR==FNR {at[$1]=$2; next} $2 in at {$2 = $2 " .text " at[$2] " " at[$2]} {print}' data_order.txt cobjects.txt \
+    > cobjects.placed
+mv cobjects.placed cobjects.txt
 cat "$layout.placement" >> placement.txt
 ln -sf -t objs "$out"/c/*.o "$out"/cs/*.o "$out"/zlib/*.o
 order=$(python3 -I "$root/tools/link_order.py" "$link" cobjects.txt members.txt link.txt)
