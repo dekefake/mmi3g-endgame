@@ -325,6 +325,12 @@ void bitPut(BitWriter *w, int v, int n) __asm__("FUN_08080b4c");
 char *bitFinish(BitWriter *w) __asm__("FUN_08080bf8");
 char *rleEncode(char *s) __asm__("FUN_08080d54");
 
+static inline int encodeId(unsigned *out, unsigned id)
+{
+    *out = id;
+    return id > 127 ? 14 : 7;
+}
+
 class CDrLogCodec {
 public:
     CDrLogCodec(int period);
@@ -893,6 +899,18 @@ void CDrAdapter::LogOdo(const SenRec *r)
     CValue v(sizeof(SenOdo), &mOdo.d, 0);
     rootObject()->member(0x205c4)->update(v, -1);
     rootObject()->member(0x205c4)->notifyListeners();
+}
+
+void CDrLogCodec::Begin(unsigned id, char *buf, int size)
+{
+    unsigned v;
+    mOut = buf;
+    mSize = size;
+    bitWriterInit(&mBits, buf, size);
+    int bits = encodeId(&v, id);
+    bitPut(&mBits, v, bits);
+    bitPut(&mBits, mCount, 7);
+    mStart = (bits + 13) / 7;
 }
 
 int CDrLogCodec::Finish()

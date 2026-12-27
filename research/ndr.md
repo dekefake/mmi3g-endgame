@@ -359,15 +359,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 `asmtree-syms` line goes into the unit's own); entries without one keep only the note.
 
 
-- `CProcessGPS::reconstruct` (0x805a16c, draft `src/ndr/park/CProcessGPS_reconstruct.cc`, not built): all but the four
-  halfwords of the fix counter's reset arm at the end match with `-fweb`, `f48` signed and the date struct at function
-  scope (the QoS struct then sits at +12). The original has `k = 0` on its own in the arm (`bt; bra done; bra store; mov
-  #0,r1`); with one shared store ours hoists it over the branch (ce2), with a store per arm cse stores `fix`, known to
-  be 0, instead. Tried: conditions as `<=`, `!`, `switch`, `while`, `bool`; a separate raw value; inline helpers by
-  value and by reference; `fix = 0` in either arm; every order of the arms written with `goto`. `find_if_case_1` hoists
-  `k = 0` whenever the arm is the fall-through of its test; it stays put only as the taken side of an unlikely branch or
-  with two predecessors. `__builtin_expect` against both tests gives the original's blocks, still with `k = 0` hoisted;
-  `-fno-if-conversion2` leaves the arm as it is and breaks the entry.
 - `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
   returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
 - The startup function (0x804ba28, 26 KB, called from `CNdrSystem::start`): `tools/ndrstartup.py` traces its
@@ -411,22 +402,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the attribute parameter (12-byte frame, ours 8). `int cnt = n;` ahead of the first `size()` call gives the raw arm's order. The
   parameter gets its own slot when it is copied to a local and a label joins behind the null tests (`int bad = 0; if (...) bad = 1; if
   (bad) return -1;`), but then the raw arm moves inline and `off` is spilled too; references and accessors tried.
-- `CGpsCheck::Set2` (0x8079a30, draft `src/ndr/park/GpsCheck.cc`, the GPS record with the same-time watchdog and
-  the position extrapolation): two parenthesised `&&` pairs keep `fold` from joining the time compares, and a `short` zero for the
-  last three time stores gives everything with the file's own flags but the same-time block (8 registers, one load): reload
-  puts `&mGps.m_hour` in r1, where the `&g->m_hour` that follows overwrites it, so ours loads it back from its slot, and those three
-  stores use a second zero (r7) in the original. Compare orders, zero-store orders and setters, argument forms and all flag
-  pairs tried.
-- `getTime` (`0x804370c`, qtime `nsec` divided, `ClockTime_r` fallback; draft `src/ndr/park/getTime.cc`): 39 of 72,
-  5 lines, all order. The original has no `mov #0,r7` moved up into the first `bt.s` slot and loads `ns` before the
-  zero in the second call. `-fno-if-conversion2` leaves 2 of 72 (the load order), `-fno-crossjumping` only the merged
-  epilogue: the epilogue has to be in both division blocks when sched2 runs. Division, result and inline-helper
-  forms tried.
-- Tokenizer (`src/ndr/park/tokStrings.c`): `tokQuoted` (0x8081258): 44 lines off, 152 of 184 halfwords. An early return for the
-  empty buffer gives the first quote scan as in the original, and `mPos++` in every `case` the per-case tails. Left is the main
-  loop: the original loads `mBuf` and `mPos` again for the quote test and stores the tested zero to `mValid` at the exit, ours
-  keeps the loop test's loads. `do`/`while` under an `if` reloads but loses the tails; `for (;;)`, `continue`, an inline end
-  test that clears `mValid` and single flags tried.
 - `GpsNormalizer::navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
   keeps the largest residual instead of vdev-flexgps' median and counts `m_satCount` per channel): block order
   and every instruction of the loop match when each quality byte goes through an `int` local (with `-funswitch-loops`). Left: the
@@ -435,10 +410,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the frame but not the compares; struct and pointer forms of the message, uchar/short temporaries and store orders tried. Moving it into
   `GpsNormalizer.cc` also moves `UbxNavSVINFO`'s D1 mapping there from `UbxMessage.cc`. `navTimeutc` is in its own file
   because `handleNav` picks r7 for one tail call with only `navTimeutc` added to the unit; it belongs there with `navSvinfo`.
-- `CDrAdapter.cc` (drafts in `src/ndr/park/CDrAdapter_setters.cc`): `CDrLogCodec::Begin`
-  (0x8067250) is drafted there too: `id > 127 ? 14 : 7` gives the hoisted 14 and the second `&mBits`. Left is the shared
-  `bitPut` address: the DImode product of the `/ 7` counts as live from the entry and takes r11/r12, so ours evicts the
-  address and loads it twice (inline helpers, forms of the division and the choice, single flags tried).
 - Tried again without a gain: `CIDNode::read` (with `-funswitch-loops` and callee types toggled as well).
 - The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 4 of 222 with the `switch` in the order 0, `default`, 1, the high
   nibble arm first and `n++` ahead of the store. Left: the two flags of the first `' '`/`'\b'` test have r3 and r5 swapped, so the original

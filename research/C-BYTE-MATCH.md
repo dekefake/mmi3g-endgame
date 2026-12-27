@@ -341,8 +341,11 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   left in the output (ndr `CProcessCh5::process3DAcceleration`, 155 to 0).
 - **One store block reached from two arms, with `mov #0,rN` where ours stores the tested register**: cse replaces
   the constant with the register it knows is zero, so the two stores no longer crossjump. A shared assignment
-  through a pointer local keeps the address and the value apart: `int *cnt = &g; if (*cnt > 2) { if (fix) goto
-  done; k = 0; } else { if (!fix) goto done; k = *cnt + 1; fix = 0; } *cnt = k; done:` (ndr `CProcessGPS::reconstruct`).
+  through a pointer local keeps the address and the value apart: `int *cnt = &g; ... k = 0; store: *cnt = k;`. If-conversion then
+  hoists a lone `k = 0` over the test of its arm; it stays put in an arm that falls into the store and is reached by a `goto`
+  (30%, so also laid out at the end): `if (*cnt > 2) goto full; if (fix == 0) goto done; k = *cnt + 1; fix = 0; goto store; full: if
+  (fix == 0) goto reset; goto done; reset: k = 0; store: *cnt = k; done:`. Compile every order of the blocks and both senses of the
+  tests by script (960 forms, half a minute) (ndr `CProcessGPS::reconstruct`).
 - **A block-scoped struct at a frame offset above a freed one**: block-scoped addressable locals get temp slots
   that are freed at the block end, and under `-fno-strict-aliasing` adjacent freed slots are combined, so a later
   block's struct lands at the lowest free offset. One at a higher offset sat beside a slot that was still live (a
@@ -14917,3 +14920,23 @@ flags keep both tests. (`CTmcSiriusDriver::decode`)
 An array element reached through its own address literal (`mov.l =s_maneuvers+8`) while a neighbour goes through the array base: the
 source indexes with the variable although its value is known there (`if (i == 2) ... s_maneuvers[i]`), the neighbour with a constant.
 (`firstManeuver`)
+- **All blocks right, two pairs of callee-saved registers swapped, and the constant pool a few instructions early or late**: the branch frequencies are off.
+  `find_barrier` counts each conditional branch as 6 bytes and labels by their alignment, so the pool shows it although the code is the same. A `goto`
+  predicts its arm at 30%, `break` and `continue` don't: sweep `break`/`continue`/early exit against `goto` for every arm of the loops
+  (`if (sock != NULL) goto add; i++; continue; add:`, `goto out` for a `break`, multicored's `sloop_check`, 155 to 0 in 20 seconds).
+- **A call's address loaded twice, or a value and that address sharing no register, because a parameter lives up to its argument move**: the
+  parameter was copied early by an inlined helper with an out parameter, `int bits = encodeId(&v, id); bitPut(&w, v, bits);` with `*out = id;` ahead of
+  the test (ndr's `CDrLogCodec::Begin`, 48 to 0). Try pointer, reference and return-value helpers for any local a block computes.
+- **Reading a copied loop header** (ndr's `tokQuoted`, 152 to 0). Work from the block copies and the register picks, not from the diff:
+  - `bra L; tst rN,rN` with `L` at a lone `bt` means the test and the branch are in different blocks. Crossjumping (before renaming, no minimum length)
+    merged only the `bt`, so an insn stood between the two on one path: an assignment behind the test, hoisted over the branch
+    by if-conversion (`n = 0; if (!c) goto fail; esc = 0;`, not `n = 0; esc = 0;` ahead of it).
+  - The fields read again after a store in a copied block mean that bb-reorder made the copy; written twice in the source, cse would reuse them.
+  - bb-reorder's trace ends ahead of any block of several predecessors that is no longer than a far jump (22 bytes with PIC), and it copies that block later.
+  - The rename picks go up through the unused registers in RTL order, so they date a block: `return dst` picked the register between the loop's
+    header and its body, so its label stood there (`goto loop; end: ...; return dst; loop: do {`).
+- **A spilled address read back from its slot where the original still has it in the register**, in a chain of compares: read that field through an inline
+  getter on both sides (`hourOf(&mGps) == hourOf(g)`), which loads the first value before it forms the second address. One
+  zero register for the `short` stores and another for the `int` ones: `a = b = c = 0;` (ndr's `CGpsCheck::Set2`, 121 to 0).
+- **Two tails that differ only in where one argument is loaded, or an argument move hoisted into the first path's branch**: the source has one tail. Crossjumping
+  would have merged two, bb-reorder copies one (`a = ns;` on the fallback path and a single `return a / div;`, ndr's `getTime`, 39 to 0).
