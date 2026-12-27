@@ -13869,3 +13869,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - An inlined helper keeps copies of both its parameters when its checks go through the result, `int ret = 1; if (a == 0 || b == 0) ret = 5;
   if (ret == 1) {...}`, with the locals assigned after the guard. The order of those assignments, a dead `err = 0` among them,
   decides which zero register each store uses (`saip/SAIPConfData_GetModeType.c`).
+- Parameters stored to the frame late, after the first loads through them (`mov.l @(16,r5),r12; ...; mov.l r5,@(4,r14)`), and
+  frame slots in parameter order: the rest of the body is an inlined function with its own copies of the parameters. The loop label
+  starts a new cse path, so the copies survive there and carry few references (`starrec/Scores_Accumulate.c`).
