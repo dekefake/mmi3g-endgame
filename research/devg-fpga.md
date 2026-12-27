@@ -28,8 +28,6 @@ with firmware asm for what is not in C yet.
   position of the `stride` copy were tried.
 - `fpga_2dengine_draw_aa_line` (engine2d.c): 752/752 bytes, 8 halfwords in the steep branch: place of the 0x8000 load before
   the direction test. Statement orders and separate variables for the offset were tried.
-- `clip_edge` (prim.c, static): 248/248 bytes, 14 halfwords: only the registers of the four coordinates. All load orders,
-  declaration orders and formula forms were tried.
 - `fpga_3d_draw_triangle` (prim.c): 1088 for 1160 bytes. Same steps; the original keeps `head`, `count`, `used`, `first` and
   `plane` on the stack, the C version keeps `head` and `plane` in registers. Loop forms, test forms and types were tried.
 - `fpga_3d_draw_points` (prim.c): 320 for 312 bytes. The original leaves the converted `y` in `fpul` and converts it into a

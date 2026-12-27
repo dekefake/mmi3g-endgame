@@ -13533,3 +13533,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   lost its field information (`*p->path = 0` on an array loses it, `p->path[0] = 0` keeps it). Writing one through a cast
   (`*(void **)&p->a = NULL;`) keeps the address and adds the dependence; a pointer
   variable also changes the address (srv-hddmgr `hddMgrAttach`, Basic).
+- **Only the registers of a few locals differ and no load or declaration order helps**: the allocation priority depends on where each local dies,
+  so vary the statement order inside the later blocks too, separately per `case`; the scheduler hides it from the output. Symmetric
+  code is usually symmetric in the fields, not in the roles: every `case` of devg-fpga's `clip_edge` writes `x` before `y`.
