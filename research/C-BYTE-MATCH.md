@@ -14706,3 +14706,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **`movua.l @rN+` where the original has `movua.l @rN`, on the low word of a packed 64-bit field**: flow turns the unused read of the high word into a
   post-increment. A `uint64_t` variable that takes the field and is changed (`phys = info.base[0]; phys += offset;`), next to the truncated read in
   the call, gives the plain form, even when nothing reads the variable (dev-sysregs `bcmu_attach`).
+- **`mov #64,r2; add r15,r2; mov.l @(32,r2),r2` for a stack slot where ours has `mov #96,r0; mov.l @(r0,r15),r2`**: `reload_combine` found `r0` free.
+  In the firmware an earlier result in `r0` is still read below the load, by a compare that flow2 deletes: `if (max > 0) failure = "...";` with
+  `failure` a local that gets no register and is set once to a constant (reload loads the constant at its use, the arm is empty). An empty `asm`
+  that reads the value gives the same code but moves the constant pools, a deleted compare has no length (dev-sysregs `parse_line`, 42 to 0).
