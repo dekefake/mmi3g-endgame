@@ -3731,8 +3731,6 @@ Parked functions, each complete in logic; the differences are what is left after
     references, pointers, inline setters, destructor forms, `const` on parameters and locals.
 - Gdb (`CGdb*.cc`):
   - `08cad594` `CGdbRefTableCache::addReference` (7 lines): `r8`/`r9` of `this` and the count swapped; `-dg` shows an exact `6/36 == 5/30` global priority tie broken by lower regno (`this`). Inline `++m_referenceCount` breaks the tie (`5/27 > 6/33`) and fixes `r8`/`r9` but clobbers `r1` so `add #122, r1` becomes a pool load of `0x80`. Ruled out: count types, decrement, reference, next-index local, inline increment, `const` on parameters and locals. `unsigned short count` with `(*rc)++; count--;` gives the right registers and one difference, an `extu.w` after the decrement; every form that decrements an `int` copy ties again.
-  - `08cadbb8` `CGdbRefCache::addItem` (7 lines): `r9`/`r10` of the trace info and the id swapped. Ruled out: index declared
-    early, item pointer, direct array access. With an inline item setter 3 lines are left: `m_twid` is stored ahead of `m_wasUsed`.
   - `08cafa8c` `CGdbCluster::tileAt` (6 lines): `sts fpul` of the first quotient belongs in the second call's delay slot.
 
 ## Hydra client and controllers (0x8c8-0x8c9, `hydra/`)
