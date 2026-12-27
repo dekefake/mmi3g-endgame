@@ -3049,9 +3049,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 ## MOST framework, 0x8c55830-0x8c6ffff
 
 - `most/CHBParameter.h` is the parameter base (`0809e198`); the field classes derive from it. `-fno-omit-frame-pointer`.
-- Parked: `08c57ec8 08c58670` (CHBParaBoolField and CHBParaBitField constructors): firmware takes `this + size field`
-  into a register before the zero stores and gives each 64-bit zero its own order; ruled out: member initialisers,
-  body assignments in every order, reference and pointer init helpers, default arguments.
 - `most/CHBLogFuncBase.h` has the shared vtable slots 0-18 (`CHBLogFuncBase`), the property slots 19-25 and the parameter
   lists; the error info stream of `sendError` is passed by value.
 - Parked: `08c6f830` (disconnect): firmware computes `&m_functions` at the loop head before the compare and saves an unused
