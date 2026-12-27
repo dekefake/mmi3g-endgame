@@ -3691,8 +3691,6 @@ Parked functions, with the best attempt and what was ruled out:
   loop, as if they were an inner loop's exit block. `int n = first(); while ((result < 0) & (n > 0)) { while (a && b) { if (...) result = 1;
   break; } n = next(); }` gives the rest. An early return next to it gives 18, `do ... while` 22. Only the entry branch is left: the firmware
   reaches the comparisons with a long jump.
-- Parked: `08252178` (selects the data messages, 145 of 286): the firmware puts two error exits in front of the inner loop and keeps `found` in
-  `r10`. Manual inlining, `return` against `break` and ternaries ruled out.
 - Parked: `0824b354` (adds a scout job, 1 of 88): `mov #1,r1; cmp/ge r1,r4` where ours has `cmp/pl r4`. Everything else matches with:
   `int result; if (s_freeJobs) { switch (type) { case 1: case 2: case 3: if (!message) { result = -1; goto done; } fill; break; case 4: ...;
   default: result = -1; goto done; } next; s_freeJobs--; if (s_fewestFree > s_freeJobs) {...} result = -(s_freeJobs > 1); result += 1; }

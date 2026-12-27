@@ -14781,3 +14781,9 @@ Bit-field comparisons of two records field by field: a direct `a.m_x == b.m_x` o
 compare, inline accessors on both sides keep them apart, and `a.x() == b.m_x` loads the second word after the first field is
 extracted. Accessors hand out `this`, which stops strength reduction of the array index, so the first field may need the direct
 form. A pointer parameter that is reloaded once for two struct assignments is `T *const p`. (`CTmcRoadExpansion::move`)
+- The stack pop after a call (`add #4,r15`) in front of the copy of the result, instead of behind it, marks an inlined helper: inside one the
+  pop is not deferred to the next jump. A loop written straight into its caller pops later.
+- Spilled variables get their stack slots in declaration order, inlined parameters in parameter order. A slot order that contradicts the
+  order in which the variables are set means locals of the helper, not parameters: let the helper take the raw arguments and compute them.
+- One register holding `-1` for `negc` over several blocks needs nested `if (visible) { if (option) visible = ...; }`; with
+  `if (visible && option)` the constant is loaded per block.
