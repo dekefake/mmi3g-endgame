@@ -14546,3 +14546,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   in each arm, `if (isReduced) notify(1);`). Cse and gcse still see the path around, the jump bypass removes the test afterwards and
   leaves no trace of the flag (`SotWayPointTracer::flushPending`). The same for an error arm that sets `ok = 0` and reaches the final
   `if (ok)` (`CtemicBthsApi::onCallForward`).
+- **A float constant is loaded from the pool again although a register still holds it**, while addresses around it stay shared: the
+  source converts a 64-bit integer (`long long unit = 1; … (float)unit - ratio * ratio`). Cse folds the conversion to the constant but
+  does not look for a register with that value; `int`, `double` and `float` constants are folded earlier and shared (`CG25DRenderer::setCamera`).

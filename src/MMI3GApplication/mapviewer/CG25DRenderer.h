@@ -65,22 +65,6 @@ struct SG25DInstanceGroup {
 
 class CGFaceRenderer;
 
-class CG25DProjection : public CGGlobeProjection {
-public:
-    CG25DProjection(const SGGlobePoint &size, float scale);
-    ~CG25DProjection();
-    const double *matrix() const __asm__("FUN_09334d26");
-    float distance() const __asm__("FUN_09334eda");
-    SGFacePosition eye() const __asm__("FUN_09335e7c");
-    SGFacePosition direction() const __asm__("FUN_093358c0");
-    const SGGlobePose &pose() const { return m_pose; }
-
-private:
-    int m_0[28];
-    SGGlobePose m_pose;
-    int m_144[33];
-};
-
 class CG25DBuffers {
 public:
     CG25DBuffers(CGSurfaceQnx *surface, CGGlobeSurfaces *surfaces, CGAGLQnx *graphics);
@@ -186,7 +170,7 @@ public:
 
 private:
     static int isEmpty(const CScreenSize &size) { return !size.width() || !size.height(); }
-    CScreenPoint viewOffset() const { return CScreenPoint((int)m_projection.matrix()[2], (int)m_projection.matrix()[5]); }
+    CScreenPoint viewOffset() const { return CScreenPoint((int)m_projection.viewMatrix()[2], (int)m_projection.viewMatrix()[5]); }
 
     int m_824;
     CGGlobeSurfaces m_surfaces;
@@ -201,12 +185,12 @@ private:
     int m_fogLevel;
     int m_3680;
     int m_3684;
-    float m_3688;
-    float m_3692;
+    float m_aspect;
+    float m_slope;
     SG25DMatrix m_projectionMatrix;
     SG25DMatrix m_viewMatrix;
     SG25DMatrix m_3824;
-    float m_3888;
+    float m_eyeHeight;
     SGLightVector m_lightPosition;
     SG25DCorner m_corners[4];
     SG25DCorner m_textureCorners[4];
@@ -215,7 +199,7 @@ private:
     CScreenPoint m_3988;
     float m_textureScale;
     float m_skyScale;
-    CG25DProjection m_projection;
+    CGGlobeCamera m_projection;
     SGGlobeLayers m_layers;
     int m_4496[16];
     CScreenPoint m_4560;
