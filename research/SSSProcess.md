@@ -58,13 +58,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   `-fno-rerun-cse-after-loop` (792 forms), early return, flag and `else` styles with one `err` (2592), a result variable per call (375).
   Around `TimerInit` the original reuses the `MutexInit` zero in r8 and loads a fresh 0 in the failure block; ours takes the `TimerInit` result.
   3,900 forms (helpers returning 0 or 1, late `err`, a separate `rc`, folded guards) do not change that.
-- `sRecorder_Thread` (08087ccc): the code shape matches, register allocation does not. The original keeps the main
-  `rec` in a stack slot (`@(28,r14)`) and gives r12/r13 to `pause`/`blocks` of the inlined `sRecorder_SegInit`; ours
-  gives r12 to `rec` (65 refs, live over the whole function) and spills `blocks`. Settled: `if (param == 0)` passes
-  `param` to the error call, `rec = param` after it, `type`/`msg`/`size`/`start`/`stop` with `ret` before `msg`,
-  the maximum of `count` and `pause` as an `if`/`else`, `rec->segBlockSize * 500` for `blockMs`, states 0, 3, 5 and 7
-  as an explicit empty case. Ruled out: `rec` as the parameter, `const`/`register`, `for (;;)`, other types or
-  splits of `blocks` and `pause`.
 - `SSDsrEnroll_StorePattern` (`080655f4`): 5 lines at exact size. `path == 0 || strcpy || strcat || strcat` in one test, `path` tested before its
   free, the prompt removal written three times (after `lastPattern == 0`, a failed compare, `rulename == 0`) and two folded guards
   after `GetFileName4Rule` (they end the cse path, so `enroll + 64` is computed again). `path` must have a doubled life to be spilled:
@@ -74,7 +67,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   The empty-name arm jumps past the free, so the free belongs to the arm that allocates and there is no `path = 0`; written that way `path`
   keeps a register (priority .159, it has to fall below .117) and 30 lines differ. 725 forms of helper, free and guard and 12 flags do not lower it.
 
-- `Spellm_TwoListMatch_Step2` (`080d9d70`, spellm): exact size (1960, down to 154 of 980 halfwords). Chaining `tlm->positions = tlm->rows = tlm->bitPositions = 0;`, `row = -1; bitpos = 0; value = -1; first = 1; scores = tlm->scores;`, `if (tlm->nrows == tlm->maxRows)`, and splitting `bitpos += bits[code];` before `skipLow2` fixes `row` (r13) and `bitpos` (r12) at exact size; remaining are `code`/grown-list bases r8/r9 swap (`code` has 26 refs vs 32 needed), `Step1` `spellm` r8->r11 copy, store order at `0x48a`, and row compare at `0x59c`. Ruled out: duplicating `add` tail or whole `add` block, `for (;;)` skip/outer loops, `Step1` local `sp` copy/`void *` arg, `u32`/`u8` `code`, duplicating `readHigh`/`readLow`. Draft in the handoff as `Spellm_TwoListMatch_Step2.c`
 
 ### Near misses
 
@@ -98,19 +90,6 @@ orders and split conditions were tried; "swap" is two callee-saved registers exc
 Every call and block is in place; what is left is register allocation. Priorities are greg's `floor_log2(refs) * refs /
 live length` from a `-dl -dg` dump.
 
-- `prompterThread` (`0805ecb8`): 145 of 1387. `void *prompterThread(void *arg)` with `inst = 0`, `msg = 0`, `queue`,
-  `done = 0` and a queue status, nested `if (arg != 0) { inst = arg; if (inst->cdispatcher != 0) {` with one exit; message
-  ids 2, 3, 4, 6 play, 5 prepare, 7 abort, 8 stop, 9 exit. It inlines the prompt loop (`switch` on the action: 0 file,
-  8 value, 1 id, 12/13 TTS begin/end, 3 TTS id, 2 TTS, 4 TTS value, 5 voice enrol, 6 wait, 7 phone, 9 marker, 10 end),
-  a wait loop `while (done != 1 && err == 0 && end != 0)` and a result `switch` (1, 8, 14, 15, 16). The TTS buffer grows
-  through `grown = realloc(...)`; the drain loop reads `ret = GetStatus`, `err = ReceiveMsg`. Left: `result = 6` is not
-  loaded early (`mov #6,r0` in the init block), which arm holds the master copy of `Send(...); ret = 9;` in the action
-  switch, the store order in case 13 and a register rotation in the stopped-state stores.
-- `prompterCheckOTD` (`0805a1a0`): 139 of 1531. Six helpers inlined (project, CPD, language and country version data, the
-  prompt file check and the file prompt check); frame 144 against the original's 152. In the CPD helper the original spills
-  its `cpd` copy to `@(116,r14)` and keeps the addresses of `StarRec_BStrReadChar`, `itostr`, `strlen` and `strcat` in
-  r13/r8/r9/r8; ours keeps `cpd` in r12 and reloads the first address, which moves every later frame offset by 4. The
-  `\\` and `/` scan needs an `(unsigned char)` cast; the section length test is `if (n == 11) ... else if (n == 12)`.
 - `DSR_TextEnroll` (`08067f50`, 4 KB): a first draft has the calls in order and nothing aligned (2030 instructions against
   1995, a larger frame). GCC does not inline the tail helpers of that draft at `-Os` (they compile only with `always_inline`), so
   the original has the tail written out at each site, and its failure paths share exits (`SS_FreePath` and `DSR_ERROR`)
@@ -128,21 +107,8 @@ live length` from a `-dl -dg` dump.
   `080dad38` (unpacks one coded frame into 29 `unsigned short` parameters with `080dad0c`) and its caller `080daef0`
   (decodes the frame through `081119e4`, `08112208`, `08111d1c` into 240 samples) sit outside those ranges but are
   the same decoder's entry: skip.
-- `StarRecNet_Activate` (`081023b4`): the draft has the calls in place, registers and loop shapes far off (183 aligned).
 - `08114e14`, `08114f90`, `0811511c`, `08115390` and `081144a0` call each other and the codec (`08114cbc`, `081164e8`)
   and do its LPC arithmetic: part of it, skip.
-- `PNet_AddPhases` (`08109a2c`): 1336 for 1328 bytes, frame and flow match. The original spills through r0-r3 and r7, ours
-  through r0-r2, which turns the reload rotation everywhere; the pronunciation loop ends `mov.l; bra test; tst` where ours
-  has the load in the slot. Ruled out: for/while/do forms, volatile, a separate loop variable (closest), types of the mask.
-  A hill climb over declarations took it from 164 to 147 lines, size unchanged.
-- `MatcherGetResult` (`0807d9cc`, inlines the text and TEF store helpers): 115 lines at exact size; main body and text helpers
-  match but for four scratch registers. Left are the entry zeros of the two TEF helpers. Their order in the firmware is `i`, `count`, the two
-  strings, `ortho`, `pho`, `list`, `language`, `charset`, `io`, `region`, `separator`, `ret`, `stop`, `noPho`, `tef`, `marked` (multi: `i`, `count`,
-  `nparts`, `pseudo`, `pho`, `parts`, `id`, `list`, `language`, `dbid`, `charset`, `io`, `region`, `separator`, `ret`, `stop`, `noPho`, `noPseudo`,
-  `marked`, `empty`, `line`, `tef`); stack slots follow the first use, not the declaration. With that order the `matcher + 64` pointer
-  gets r12 (8 refs, 192 insns, 0.125) where the original spills it (slot 320) and gives r13 to `&ortho` (0.075), so it has a reference less or
-  `r8` in the header block is a copy of it. Ruled out: a sub-struct pointer as parameter or local, `||` chain, nested and two-step open tests,
-  switch, ternary, helper and local forms of the `f112` test, folded `matcher == 0` guards, a shared open helper, parameter orders.
 - `Phonetizer_Start` (`0810a508`): 1 halfword, size right: `0810a9c6` is `mov r5,r9` where ours has `mov #0,r9`: the
   index of the lookup helper starts as a copy of its `err` (r5), set to 0 just before. cse folds any copy written in
   the same block (`index = err`, chained assignments, a zero pinned to r5); `err` itself pinned to r5 keeps the copy

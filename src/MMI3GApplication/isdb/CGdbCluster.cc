@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: __sdivsi3_i4=0x08048e3c _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cc48cc _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN14CBlockIteratorC1EPKvj=0x080b625e sprintf=0x0804bf58 */
+/* asmtree-syms: _ZN11CGdbCluster4loadEP22CHeapObjectBasePointerPv=0x08cafe50 _ZThn28_N11CGdbCluster4loadEP22CHeapObjectBasePointerPv=0x08cafe44 _ZN8CGdbTileC1EPK13CGdbTileEntryP4CGdbP22CHeapObjectBasePointeriiiiii=0x08cabdb8 __sdivsi3_i4=0x08048e3c _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cc48cc _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN14CBlockIteratorC1EPKvj=0x080b625e sprintf=0x0804bf58 */
 #include "CBlockIterator.h"
 #include "CGdbCluster.h"
 #include "CGdb.h"
@@ -11,6 +11,11 @@ extern const CGnTraceContext traceKachel_zu_index __asm__("d_0981ee3c");
 extern const CGnTraceContext traceTileIndicesRange __asm__("d_0981ee18");
 extern const CGnTraceContext traceTileIndicesTile __asm__("d_0981ee24");
 extern const CGnTraceContext traceTileIndicesLevel __asm__("d_0981ee30");
+extern const CGnTraceContext traceLoad __asm__("d_0981ee0c");
+extern const char s_basePtrHeadMKachel[] __asm__("s_0981ebdc");
+extern const char s_invalidParameters[] __asm__("s_0981ebf8");
+extern const char s_canNotAllocateEnoughMemory[] __asm__("s_0981ec0c");
+extern const char s_neu[] __asm__("s_0981ec2c");
 extern const char s_false[] __asm__("s_0981e724");
 extern const char s_tileIndexIsInvalid[] __asm__("s_0981eadc");
 extern const char s_indexInClusterSuchTabellenEintrag[] __asm__("s_0981eaf4");
@@ -190,4 +195,44 @@ int CGdbCluster::findTileAtPosition(int x, int y, const CGdbLevel *level, int is
         id = entry.m_id;
     }
     return id;
+}
+
+int CGdbCluster::load(CHeapObjectBasePointer *pointer, void *context)
+{
+    CGnTraceScope trace(&traceLoad);
+    int ok = 0;
+    CGdbTileRequest *request = (CGdbTileRequest *)context;
+    CGdbTileEntry &entry = m_tiles[request->m_index];
+    if (pointer != &entry.m_tile)
+        GN_ASSERT(&traceLoad, GnError, 743, s_basePtrHeadMKachel, (s_invalidParameters));
+    if (!isXac() && !m_gdb->getLoader()->isAvailable(entry.m_offset, entry.m_size))
+        return 0;
+    int size = isXac() ? 50000 : entry.m_size;
+    int isReplaced = 0;
+    if (request->m_index >= m_localTileAmount && !isXac())
+        isReplaced = 1;
+    int left;
+    int bottom;
+    int right;
+    int top;
+    getTileBounds(request->m_level, request->m_index, &left, &bottom, &right, &top);
+    int isXacTile = isXac();
+    CGdbTile *tile = new (m_gdb->getManagement(), size)
+        CGdbTile(&entry, m_gdb, pointer, left, bottom, right, top, isXacTile, isReplaced);
+    if (!tile) {
+        GN_ASSERT(&traceLoad, GnError, 762, s_neu, (s_canNotAllocateEnoughMemory));
+        return 0;
+    }
+    tile->addReference();
+    CHeapJobBase *job = createLoadJob(m_gdb->getLoader(), entry.m_offset, entry.m_size, tile->m_data.getData());
+    if (job && (ok = pointer->startLoading(job, m_gdb->getManagement(), tile))) {
+        if (m_firstLoaded > request->m_index)
+            m_firstLoaded = request->m_index;
+        ok = pointer->waitForLoading(m_gdb->getManagement());
+        pointer->lock();
+    } else {
+        tile->release();
+    }
+    GN_DEBUG();
+    return ok;
 }

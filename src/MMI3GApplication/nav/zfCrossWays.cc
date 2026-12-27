@@ -376,7 +376,7 @@ int readCrossWays(SCounterWayList *self, void *route, SCross *cross, SCounterEnt
                 entry->m_start = next->m_heading;
                 entry->m_turn = turn;
                 entry->m_angleSum = total;
-                entry->m_point = *(const SWayPoint *)tree.m_10;
+                entry->m_point = tree.m_point;
                 entry->m_way = *next;
                 entry->m_isLeft = newSide < 0;
                 entry->m_isLeaving = isLeaving;

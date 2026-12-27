@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-cse-skip-blocks */
 #include "dbmMemory.h"
 
 struct SXacReader {
@@ -31,8 +31,56 @@ int findLibrary(int type, const char *name) __asm__("FUN_08eaf9c8");
 extern const char freePagesLock[] __asm__("d_0988a1a8");
 
 extern const char dbmSetExistenceOfLayerText[] __asm__("s_098898c8");
+extern const char nullText[] __asm__("s_09889970");
+extern const char loadLayerLibraryText[] __asm__("s_09889978");
+extern const char loadXacFileText[] __asm__("s_098899ac");
+extern const char memblkNotFreeText[] __asm__("s_098899bc");
+extern const char tempMemblkText[] __asm__("s_09889a34");
+extern const char noFilenameGivenText[] __asm__("s_09889a40");
+extern const char scaningXacFileCanceledText[] __asm__("s_09889abc");
+extern const char scanningXacFileFailedText[] __asm__("s_09889adc");
+extern const char loadLayerlibCanceledText[] __asm__("s_09889b64");
+extern const char loadLayerlibFailedText[] __asm__("s_09889b80");
 extern const char dbmIsLoadedFeNumText[] __asm__("s_09889c04");
 extern const char searchForFileFailureIsText[] __asm__("s_09889c4c");
+
+static inline int isTaskCanceled()
+{
+    return getLoadError(0) || navDatabase->m_96 != XAC_TASK_RUNNING;
+}
+
+static inline int scanXacFile(const char *file, int layer)
+{
+    int error = waitForDisc(loadXacFileText);
+    if (error)
+        return error;
+    SMemoryBlock *block = &navDatabase->m_transfer;
+    if (block->m_memory) {
+        navTrace(xacTraceChannel, memblkNotFreeText, -1, 745);
+        dumpMemoryBlock(tempMemblkText, block);
+        releaseBlock(block);
+    }
+    if (!file) {
+        navTrace(xacTraceChannel, noFilenameGivenText, -1, 752);
+        return -1;
+    }
+    SXacReader reader;
+    error = openXacReader(&reader, 5118, -1, -1, layer);
+    if (error < 0)
+        return error;
+    error = readXacFile(block, file, readXacLayer, &reader);
+    closeXacReader(&reader, block);
+    if (block->m_memory)
+        unlinkBlock(block);
+    if (!error)
+        return 0;
+    if (isTaskCanceled()) {
+        navTrace(navInfo, scaningXacFileCanceledText, file);
+        return -15;
+    }
+    navTrace(xacTraceChannel, scanningXacFileFailedText, -15, 779, file);
+    return -15;
+}
 
 void setLibraryState(int type, int state)
 {
@@ -58,6 +106,24 @@ void setLibraryState(int type, int state)
         xacHeader->m_secondLibrary = state;
         break;
     }
+}
+
+int loadLayerLibrary(const char *file, int layer)
+{
+    navTrace(navInfo, loadLayerLibraryText, file ? file : nullText, layer);
+    int error = getLoadError(0);
+    if (!error) {
+        error = (short)scanXacFile(file, layer);
+        if (!error)
+            return 0;
+    }
+    if (isTaskCanceled()) {
+        navTrace(navInfo, loadLayerlibCanceledText, file);
+        return error;
+    }
+    if (error)
+        navTrace(xacTraceChannel, loadLayerlibFailedText, error, 450, file);
+    return error;
 }
 
 int getMissingLayers(short chunk, short layer, int parts, const CNavTraceChannel *channel)

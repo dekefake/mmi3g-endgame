@@ -79,8 +79,8 @@ the asm-first link (ld 2.16.1, `hashorder split`); QNX's static slog object (`sl
 
 ## vdev-logvolmgr
 
-Harman's logical volume manager (`usr/bin/vdev-logvolmgr`), GCC 3.4.4 `-m4` C behind the asm-first link; its
-functions go to C one original source file each, as `split` lines (`research/vdev-logvolmgr.md`).
+Harman's logical volume manager (`usr/bin/vdev-logvolmgr`), GCC 3.4.4 `-m4` C behind the asm-first link. All
+functions are in C, one original source file each; its literals and data are left (`research/vdev-logvolmgr.md`).
 
 ## multicored
 
@@ -96,36 +96,10 @@ Harman's SD card block driver on io-blk/CAM (`usr/bin/devb-sdc-hbfpga`), GCC 3.4
 asm-first link (ld 2.16.1, `hashorder split`, `linkasm.py --pic`). `_pcidma_setup_fpga` is left
 (`movua.l`, `research/devb-sdc-hbfpga.md`).
 
-## srv_drivehandler
-
-The CAM disc drive handler, HB framework C++ (`HBOperatingSystemQNX`, `CSGDriveHandlerStub`, `CSPLoaderControl*`),
-about 2300 functions behind the asm-first link (ndr's layout); C++ goes to source unit by unit as `split` lines
-(`research/srv_drivehandler.md`). MMI3GApplication's HB classes (`CHBTrace`) are the reference for shared code.
-
-## dev-irc
-
-The InfotainmentRecorder (slog filter into buffer, log files and clients), HB framework C++, about 1800 functions
-behind the asm-first link (ndr's layout); C++ goes to source unit by unit (`research/dev-irc.md`).
-
-## srv-starter-QNX
-
-Harman's process launch manager, C (GCC 3.4.4 `-O2`, srv-starter-ClientQNX's flags), 93 functions behind the
-asm-first link; `io_devctl_starter` and its literals are left in asm (`research/srv-starter-QNX.md`).
-
-## dev-mv2trace
-
-Harman's MV2 trace resource manager, C++ (libecpp-ne), 601 functions behind the asm-first link; functions go to C++
-one file each (`research/dev-mv2trace.md`).
-
 ## dev-i2c-hbfpga
 
 Harman's FPGA I2C resource manager, GCC 3.4.4 `-m4a` C. Four functions with unaligned loads wait for a `movua.l`
 pattern in the compiler patch that cse and combine leave alone (`research/dev-i2c-hbfpga.md`).
-
-## dev-adjmanager
-
-Harman's adjust data resource manager, GCC 3.4.4 `-m4` C, 24 functions behind the asm-first link (dev-ipc's
-layout). Open: `flashRawIo` (`research/dev-adjmanager.md`).
 
 ## MMI3GEmergencyApp
 

@@ -68,6 +68,11 @@ struct intr_list {
 	int iid;
 };
 
+struct pci_adapter {
+	struct pci_dev_info dev;
+	uint32_t rsvd[8];
+};
+
 struct fpga_id {
 	uint8_t mod;
 	uint8_t ver[3];
@@ -86,13 +91,15 @@ struct fpga_type {
 #define PORT(reg) ((uintptr_t)port[reg])
 #define LOG(sev, ...) slogf(_SLOG_SETCODE(20002, 0x712 + (sev)), sev, ## __VA_ARGS__)
 
-extern char *progname __asm__("d_08053b30");
-extern uint64_t start_cycles __asm__("d_08053b88");
-extern uint64_t cycles_per_sec __asm__("d_08053b98");
-extern uint16_t pci_vendor __asm__("d_08053b90");
-extern uint16_t pci_device __asm__("d_08053c9a");
-extern uint16_t pci_index __asm__("d_08053c98");
-extern struct intr_list *intr_lists __asm__("d_08053c94");
+extern char *progname;
+extern uint64_t clock_start;
+extern uint64_t cycles_sec;
+extern uint16_t pci_vendor_id;
+extern uint16_t pci_deviceid;
+extern uint16_t pci_base_index;
+extern void *pci_dev_handle;
+extern struct pci_adapter pci_info;
+extern struct intr_list *irq_lists;
 
 extern uint8_t fpga_reg(volatile uint8_t *port, uint8_t reg);
 extern char *fpga_info(volatile uint8_t *port);
@@ -102,7 +109,6 @@ extern void set_port(volatile uint8_t *port, unsigned mask, unsigned data);
 extern int dbg_get(DEV8250 *dev, uint32_t *val);
 extern void *dbg_thread(void *arg);
 extern const char *qnx_info_get(const char *name);
-extern void *_smalloc(size_t size) __asm__("FUN_08050540");
 extern int create_device(TTYINIT *dip, unsigned unit, int rx_timeout, int dbg);
 extern int options(int argc, char *argv[]);
 extern void *query_default_device(TTYINIT *dip, void *link);

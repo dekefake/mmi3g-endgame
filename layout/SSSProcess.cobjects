@@ -199,6 +199,7 @@
 080587d8 src/SSSProcess/prompter/prompterSetPromptInstancesInComp.c
 0805963c src/SSSProcess/prompter/prompterInit.c
 0805a150 src/SSSProcess/prompter/OTD_ReadTypeValue.c
+0805a1a0 src/SSSProcess/prompter/prompterCheckOTD.c
 0805b004 src/SSSProcess/prompter/prompterSetErrorAndSendResp.c
 0805b098 src/SSSProcess/prompterSendPlayTTSWaitDomainResp.c
 0805b104 src/SSSProcess/prompter/prompterPlayTTSWaitDomain.c
@@ -227,6 +228,7 @@
 0805e61c src/SSSProcess/prompter/prompt_SetUserLevel.c
 0805e858 src/SSSProcess/prompter/prompterSendPromptResp.c
 0805e91c src/SSSProcess/prompter/prompterSendRespMessage4PrompterThread.c
+0805ecb8 src/SSSProcess/prompter/prompterThread.c
 0805f968 src/SSSProcess/prompter/prompterPlayDomain.c
 0805fdbc src/SSSProcess/prompter/prompterPlay.c
 080601b0 src/SSSProcess/prompter/prompterPlayTTSDomainPrepare.c
@@ -425,6 +427,7 @@
 0807d2a4 src/SSSProcess/spm/SPMAddError.c
 0807d378 src/SSSProcess/spm/SPMMatch_AddResults.c
 0807d830 src/SSSProcess/spm/SPMAddEmptyResult.c
+0807d9cc src/SSSProcess/spm/MatcherGetResult.c
 0807f1f4 src/SSSProcess/spm/SPMMatch_SetMatrixVersionResp.c
 0807f49c src/SSSProcess/spm/SPMMatchSetVersInfoRespGCFStruct.c
 0807f718 src/SSSProcess/spm/MatcherVersionInfo.c
@@ -541,6 +544,7 @@
 08085ccc src/SSSProcess/memorecorder/recorder_store.c
 0808684c src/SSSProcess/memorecorder/recorder_encode.c
 08086f88 src/SSSProcess/memorecorder/recorder_recording.c
+08087ccc src/SSSProcess/memorecorder/sRecorder_Thread.c
 08088940 src/SSSProcess/memorecorder/recorder_callbacks.c
 080898a4 src/SSSProcess/memorecorder/recorder_start.c
 0808a534 src/SSSProcess/memorecorder/recorder_requests.c
@@ -1246,6 +1250,7 @@
 080d999c src/SSSProcess/starrec/Tts_MergeResults.c
 080d9b3c src/SSSProcess/starrec/Tts_JoinResults.c
 080d9d3c src/SSSProcess/TtsUtil_1866.c
+080d9d70 src/SSSProcess/spellm/Spellm_TwoListMatch_Step2.c
 080da518 src/SSSProcess/spellm/Spellm_TwoListMatch_Step4.c
 080dacb4 src/SSSProcess/TtsUtil_1870.c
 080dad0c src/SSSProcess/starrec/Tts_ReadBigEndian.c
@@ -1743,6 +1748,7 @@
 08102262 src/SSSProcess/starrec/StarRecNet_SetActive.c
 081022c8 src/SSSProcess/starrec/StarRecTree_Reset.c
 0810230c src/SSSProcess/starrec/StarRecNet_SetMaxCands.c
+081023b4 src/SSSProcess/starrec/StarRecNet_Activate.c
 081026a8 src/SSSProcess/SAIPDevCBData_2396.c
 081026ec src/SSSProcess/starrec/Phones_AddLength.c
 081027fc src/SSSProcess/starrec/StarRecNodes_GetLength.c
@@ -1845,6 +1851,7 @@
 08108b70 src/SSSProcess/starrec/LangSet_Read.c .rodata=0817a420
 0810947c src/SSSProcess/starrec/PNet_ToUtf8.c
 081094d0 src/SSSProcess/starrec/PNet_ScoreLanguages.c
+08109a2c src/SSSProcess/starrec/PNet_AddPhases.c
 08109f5c src/SSSProcess/starrec/Scores_Mask.c
 08109fb4 src/SSSProcess/starrec/PNet_LookUp.c
 0810a148 src/SSSProcess/starrec/UdpList_GetNames.c

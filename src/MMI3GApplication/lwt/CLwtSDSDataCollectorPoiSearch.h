@@ -18,7 +18,7 @@ public:
     virtual int moveToNext() __asm__("FUN_08f220c0");
 
 private:
-    CLwtPoiSearchResult *m_result;
+    CLwtPoiSearchResult *const m_result;
     int m_kind;
     short m_index;
     short m_amount;

@@ -16,6 +16,26 @@ CNavTripSegment::CNavTripSegment() : m_kind(0), m_count(0)
     m_values[0] = 1;
 }
 
+bool CNavTripSegment::setValues(int count, const int *values)
+{
+    if (!values)
+        count = 0;
+    m_count = 0;
+    if (count > VALUES)
+        count = VALUES;
+    int i = 0;
+    if (!values) {
+        count = 0;
+    } else {
+        for (; i < count; i++)
+            m_values[i] = values[i];
+    }
+    m_count = count;
+    for (i = count; i < VALUES; i++)
+        m_values[i] = 0;
+    return true;
+}
+
 CNavTripSegment &CNavTripSegment::operator=(const CNavTripSegment &other)
 {
     if (this != &other) {

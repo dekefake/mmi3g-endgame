@@ -47,6 +47,24 @@ extern const char sizeOption[] __asm__("s_0992053c");
 extern const char requestTypeUnknown[] __asm__("s_09920544");
 extern const char requestMissing[] __asm__("s_09920590");
 extern const char resultMissing[] __asm__("s_099205d0");
+extern const char resultStarted[] __asm__("s_0992061c");
+extern const char resultFormatNotSupported[] __asm__("s_09920668");
+extern const char cityListNotWritten[] __asm__("s_099206b4");
+extern const char positionListNotWritten[] __asm__("s_09920700");
+extern const char categoryListNotWritten[] __asm__("s_0992074c");
+extern const char indexListNotWritten[] __asm__("s_09920790");
+extern const char resultSent[] __asm__("s_099207d4");
+extern const char resultMessageMissing[] __asm__("s_09920838");
+
+struct SLwtPoiNameResult {
+    enum { NameSize = 256 };
+
+    CNavDataQueue *m_queue;
+    unsigned short m_handle;
+    unsigned short m_job;
+    int m_error;
+    char m_name[NameSize];
+};
 
 int SLwtPoiRequest::hasNames() const
 {
@@ -397,3 +415,144 @@ int CLwtSDSPrepareList::handleRequest(CNavDataQueue *queue)
     return isHandled;
 }
 
+int CLwtSDSPrepareList::handleResult(const CLwtPoiResultHandle &handle)
+{
+    int isWritten = 0;
+    if (handle.getState() != CLwtPoiResultHandle::StateSearching) {
+        SLwtPoiNameResult *result = (SLwtPoiNameResult *)getResultMsg(m_request, sizeof *result, -1);
+        if (result) {
+            lwtTrace(lwtTraceInfo, resultStarted);
+            char *name = result->m_name;
+            *name = 0;
+            switch (handle.getState()) {
+            case CLwtPoiResultHandle::StateFailed:
+                result->m_error = 1;
+                break;
+            case CLwtPoiResultHandle::StateCancelled:
+                result->m_error = 2;
+                break;
+            case CLwtPoiResultHandle::StateFinished: {
+                CLwtSDSFileIO file;
+                CLwtSDSFileHeader header;
+                char option[TextSize];
+                file.setFileName(noText);
+                header.setVersion(listVersion);
+                header.setEncoding(listEncoding);
+                header.setUtf8(m_isLatin1 ^ 1);
+                header.setLanguage(m_request.getCountry());
+                header.setSeparator(OptionSeparator);
+                header.setFormat(CLwtSDSFileIO::getFormatName(0));
+                getOption(m_request.getOptions(), CLwtSDSFileIO::getOptionName(1), OptionSeparator, option, sizeof option);
+                if (getOption(m_request.getOptions(), CLwtSDSFileIO::getOptionName(2), OptionSeparator, option, sizeof option))
+                    header.setFormat(option);
+                if (getOption(m_request.getOptions(), CLwtSDSFileIO::getOptionName(3), OptionSeparator, option, sizeof option)
+                    || getOption(m_request.getOptions(), CLwtSDSFileIO::getOptionName(4), OptionSeparator, option, sizeof option))
+                    file.setFileName(option);
+                if (getOption(m_request.getOptions(), CLwtSDSFileIO::getOptionName(5), OptionSeparator, option, sizeof option))
+                    header.setOrder(option);
+                header.setSelection(m_request.getSelection() ? m_request.getSelection() : noText);
+                isWritten = 1;
+                switch (header.getFormat()) {
+                case 0:
+                    header.addColumn(CLwtSDSDataCollectorBase::ColumnText, 0);
+                    header.addColumn(CLwtSDSDataCollectorBase::ColumnPhoneme, 1);
+                    header.addColumn(CLwtSDSDataCollectorBase::ColumnPoiIdentifier, 0);
+                    header.addColumn(CLwtSDSDataCollectorBase::ColumnDirection, 1);
+                    header.addColumn(CLwtSDSDataCollectorBase::ColumnDistance, 1);
+                    header.addColumn(CLwtSDSDataCollectorBase::ColumnPosition, 1);
+                    if (lwtConfiguration.m_iconSource == 1)
+                        header.addColumn(CLwtSDSDataCollectorBase::ColumnCategory, 1);
+                    header.addColumn(CLwtSDSDataCollectorBase::ColumnIcon, 1);
+                    break;
+                case 4:
+                    header.addColumn(CLwtSDSDataCollectorBase::ColumnIdentifier, 0);
+                    header.addColumn(CLwtSDSDataCollectorBase::ColumnPhoneme, 0);
+                    break;
+                default:
+                    isWritten = 0;
+                    lwtTrace(lwtTraceInfo, resultFormatNotSupported, header.getFormat());
+                    break;
+                }
+                if (isWritten) {
+                    if (m_request.hasPosition() && m_request.hasNames()) {
+                        CLwtPoiSearchResult searchResult(handle.getList());
+                        CLwtSDSDataCollectorPoiSearch collector(&searchResult, CLwtSDSDataCollectorPoiSearch::KindSearch, handle.getList()->getAmount(), header.getOrder(), m_isLatin1);
+                        CLwtSDSFileHeader cityHeader;
+                        if (getOption(m_request.getOptions(), CLwtSDSFileIO::getOptionName(1), OptionSeparator, option, sizeof option))
+                            cityHeader.setLanguage(option);
+                        else
+                            cityHeader.setLanguage(header.getLanguage());
+                        cityHeader.addColumn(CLwtSDSDataCollectorBase::ColumnText, 0);
+                        cityHeader.addColumn(CLwtSDSDataCollectorBase::ColumnPhoneme, 1);
+                        cityHeader.addColumn(CLwtSDSDataCollectorBase::ColumnNumber, 0);
+                        cityHeader.addColumn(CLwtSDSDataCollectorBase::ColumnDirection, 1);
+                        cityHeader.addColumn(CLwtSDSDataCollectorBase::ColumnDistance, 1);
+                        cityHeader.addColumn(CLwtSDSDataCollectorBase::ColumnPosition, 1);
+                        cityHeader.setVersion(listVersion);
+                        cityHeader.setEncoding(listEncoding);
+                        cityHeader.setUtf8(m_isLatin1 ^ 1);
+                        cityHeader.setFormat(CLwtSDSFileIO::getFormatName(0));
+                        cityHeader.setSeparator(OptionSeparator);
+                        cityHeader.setSortColumn(5);
+                        cityHeader.setOrder(1);
+                        isWritten = writeFile(file, cityHeader, collector);
+                        if (isWritten == 1)
+                            copyLitText(name, file.getFileName(), SLwtPoiNameResult::NameSize);
+                        else
+                            lwtTrace(lwtTraceInfo, cityListNotWritten);
+                    } else if (m_request.hasPosition() || m_request.getCategoryKind() == 4) {
+                        if (header.getOrder() != 1 && header.getOrder())
+                            header.setOrder(1);
+                        header.setContent(0);
+                        CLwtPoiSearchResult searchResult(handle.getList());
+                        CLwtSDSDataCollectorPoiSearch collector(&searchResult, CLwtSDSDataCollectorPoiSearch::KindSearch, handle.getList()->getAmount(), header.getOrder(), m_isLatin1);
+                        isWritten = writeFile(file, header, collector);
+                        if (isWritten == 1)
+                            copyLitText(name, file.getFileName(), SLwtPoiNameResult::NameSize);
+                        else
+                            lwtTrace(lwtTraceInfo, positionListNotWritten);
+                    } else if (m_request.getCategoryKind() == 1 || m_request.getCategoryKind() == 2 || m_request.getCategoryKind() == 3) {
+                        if (header.getOrder() && header.getOrder() != 2)
+                            header.setOrder(0);
+                        switch (m_request.getCategoryKind()) {
+                        case 1:
+                            header.setContent(1);
+                            break;
+                        case 2:
+                            header.setContent(2);
+                            break;
+                        case 3:
+                            header.setContent(3);
+                            break;
+                        }
+                        CLwtPoiSearchResult searchResult(handle.getList());
+                        CLwtSDSDataCollectorPoiSearch collector(&searchResult, CLwtSDSDataCollectorPoiSearch::KindCategories, handle.getList()->getAmount(), header.getOrder(), m_isLatin1);
+                        isWritten = writeFile(file, header, collector);
+                        if (isWritten == 1)
+                            copyLitText(name, file.getFileName(), SLwtPoiNameResult::NameSize);
+                        else
+                            lwtTrace(lwtTraceInfo, categoryListNotWritten);
+                    } else {
+                        header.setSortColumn(0);
+                        header.setOrder(0);
+                        header.setContent(4);
+                        CLwtPoiSearchResult searchResult(handle.getList());
+                        CLwtSDSDataCollectorPoiSearch collector(&searchResult, CLwtSDSDataCollectorPoiSearch::KindList, handle.getList()->getAmount(), header.getOrder(), m_isLatin1);
+                        isWritten = writeFile(file, header, collector);
+                        if (isWritten == 1)
+                            copyLitText(name, file.getFileName(), SLwtPoiNameResult::NameSize);
+                        else
+                            lwtTrace(lwtTraceInfo, indexListNotWritten);
+                    }
+                }
+                break;
+            }
+            }
+            sendMessage(m_request, sizeof *result);
+            lwtTrace(lwtTraceInfo, resultSent, result->m_handle, result->m_job, result->m_queue, m_request.getQueue());
+        } else {
+            lwtTrace(lwtTraceInfo, resultMessageMissing);
+        }
+    }
+    return isWritten;
+}

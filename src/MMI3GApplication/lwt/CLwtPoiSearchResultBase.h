@@ -75,6 +75,10 @@ struct SLwtPoiRequest {
     int getFlags() const __asm__("FUN_08f1c678");
     void finish() __asm__("FUN_08f1e150");
     void copyColumns(CISLitColumns *columns) const __asm__("FUN_08f1e480");
+    int getCountry() const { return m_country; }
+    const char *getSelection() const { return m_selection; }
+    const char *getOptions() const { return m_options; }
+    int hasPosition() const { return m_hasPosition; }
     const char *getText() const { return !m_1728 ? m_name : m_detail; }
     int getCategoryType() const { return m_search == SearchCategory ? m_categoryType : 0; }
     int getTypeX() const { return m_search == SearchCategory ? m_typeX : 0; }

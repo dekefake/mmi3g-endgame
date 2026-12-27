@@ -20,10 +20,12 @@ public:
 class CGMapStyleSky;
 class CGMapProjection;
 class CGMapPosition;
+struct SGSkyStyle;
 
 class CGSkyRenderer {
 public:
     void loadTexture(const CGSkyImage *image) __asm__("FUN_092ecfe0");
+    void draw(const SGSkyStyle *style, float left, float right, float top, float tilt, float heading, float circle) __asm__("FUN_092ed1c4");
     void draw(CGMapStyleSky *sky, const CGMapProjection *projection, int mode, float heightScale, float bottom, const CGMapPosition &position,
         double depthScale, float radius, float angle) __asm__("FUN_092ed864");
 

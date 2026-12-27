@@ -7,8 +7,35 @@ void initSentenceReader(struct SSentenceReader *reader, const char *text, int is
 int readHexadecimal(struct SSentenceReader *reader) __asm__("FUN_08e7be08");
 void writeGroup(void *write, void *target, unsigned value) __asm__("FUN_08e7c858");
 
+int computeSentenceChecksum(const char *text, int mode, int type) __asm__("FUN_08e7bff0");
 int isSentenceValid(const char *sentence) __asm__("FUN_08e7c078");
 void writeGroups(void *write, void *target, const void *source, unsigned length) __asm__("FUN_08e7c8cc");
+
+int computeSentenceChecksum(const char *text, int mode, int type)
+{
+    int sum = 0;
+    if (type == 0 || type > 399 || mode == 4) {
+        short i = 0;
+        int includeFirst = ((type > 9999) | (mode == 4)) == 0;
+        while (*text) {
+            unsigned char c = *text++;
+            if (i > 0)
+                goto add;
+            if (!includeFirst)
+                goto next;
+        add:
+            sum ^= c;
+        next:
+            i++;
+        }
+    } else if (type >= 200 && type <= 399) {
+        while (*text) {
+            sum = (sum + *text) & 0xff;
+            text++;
+        }
+    }
+    return sum;
+}
 
 int isSentenceValid(const char *sentence)
 {

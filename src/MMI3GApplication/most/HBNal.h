@@ -60,6 +60,12 @@ struct CGNalMessage {
     int deviceId() const { return m_deviceId[1] | m_deviceId[0] << 8; }
     int functionId() const { return m_functionId[1] | m_functionId[0] << 8; }
     int length() const { return m_length[1] | m_length[0] << 8; }
+    int fblock() const { return m_fblock; }
+    int instance() const { return m_instance; }
+    int operation() const { return m_operation; }
+    unsigned short fblockKey() const { return m_instance | m_fblock << 8; }
+    int type() const { return m_type; }
+    int retries() const { return m_retries; }
 
     unsigned char m_deviceId[2];
     unsigned char m_fblock;

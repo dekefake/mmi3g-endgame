@@ -18,14 +18,14 @@ int bcSetStart(void)
     if (verbose > 0)
         printf("** bcSetStart: address of last sector = 0x%08X\n", flashSize - sectorSize);
     for (pos = flashSize - sectorSize; pos != 0; pos -= sectorSize) {
-        if (flashRawIo(0, FLASH_READ, pos, sizeof(magic), magic) != 0) {
+        if (flashRawIo(0, FLASH_READ, pos, sizeof(magic), (unsigned)magic) != 0) {
             if (verbose > 0)
                 printf("bcSetStart: Error with call of tffsdRawio\n");
             return 1;
         }
         if (memcmp(BIOS_MAGIC, magic, sizeof(magic)) == 0)
             break;
-        if (flashRawIo(0, FLASH_READ, pos + 16, sizeof(magic), magic) != 0) {
+        if (flashRawIo(0, FLASH_READ, pos + 16, sizeof(magic), (unsigned)magic) != 0) {
             if (verbose > 0)
                 printf("bcSetStart: Error with call of tffsdRawio\n");
             return 1;
@@ -42,7 +42,7 @@ int bcSetStart(void)
     }
     if (verbose > 0)
         printf("bcSetStart: Magic Pattern found @ 0x%08X\n", pos);
-    if (flashRawIo(0, FLASH_READ, pos, sizeof(header), &header) != 0) {
+    if (flashRawIo(0, FLASH_READ, pos, sizeof(header), (unsigned)&header) != 0) {
         if (verbose > 0)
             printf("bcSetStart: Error reading pattern via FLASHIO\n");
         return 1;
@@ -91,7 +91,7 @@ int bcSetStart(void)
         header.startBios[i] = readLong(&header.startBios[i]);
         header.startAppl[i] = readLong(&header.startAppl[i]);
     }
-    if (flashRawIo(0, FLASH_WRITE, pos, sizeof(header), &header) != 0) {
+    if (flashRawIo(0, FLASH_WRITE, pos, sizeof(header), (unsigned)&header) != 0) {
         if (verbose > 0)
             printf("bcSetStart: Error writing pattern via FLASHIO\n");
         return 1;

@@ -88,6 +88,7 @@ public:
     ~CTmcDirectory();
     int count() const { return m_count; }
     const CTmcDirectoryEntry &operator[](int index) const __asm__("FUN_080d5a64");
+    const CTmcDirectoryEntry &at(int index) const { return (*this)[index]; }
     void append(const CTmcDirectoryEntry &entry) __asm__("FUN_080d86d8");
 
 private:

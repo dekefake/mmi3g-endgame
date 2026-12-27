@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cc48cc _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZN25CISGdbLitDirectoryPointerC1Ev=0x08cc4e6c _ZN25CISGdbLitDirectoryPointerC1ER22CHeapObjectBasePointer=0x08cc7184 _ZN25CISGdbLitDirectoryPointerC1ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cc7190 _ZN29CISGdbLitMainDirectoryPointerC1ERKS_=0x08cc4e1c _ZN22CISGdbLitMainDirectoryD1Ev=0x08cc5684 _ZN22CISGdbLitMainDirectoryD0Ev=0x08cc5708 _ZTV22CISGdbLitMainDirectory=0x09827238 _ZThn28_N22CISGdbLitMainDirectory9lockBlockEiPPKcPiPP17CISLitCursorTable=0x08cc5f88 _ZThn28_N22CISGdbLitMainDirectory11unlockBlockEi=0x08cc6098 _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN15CISGdbLitTablesC1Ev=0x08cc4e28 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN22CISGdbLitMainDirectoryC1EisiijP10CGdbLoaderP13CHeapJobQueue=0x08cc4e78 */
+/* asmtree-syms: _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cc48cc _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZN25CISGdbLitDirectoryPointerC1Ev=0x08cc4e6c _ZN25CISGdbLitDirectoryPointerC1ER22CHeapObjectBasePointer=0x08cc7184 _ZN25CISGdbLitDirectoryPointerC1ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cc7190 _ZN29CISGdbLitMainDirectoryPointerC1ERKS_=0x08cc4e1c _ZN22CISGdbLitMainDirectoryD1Ev=0x08cc5684 _ZN22CISGdbLitMainDirectoryD0Ev=0x08cc5708 _ZTV22CISGdbLitMainDirectory=0x09827238 _ZThn28_N22CISGdbLitMainDirectory9lockBlockEiPPKcPiPP17CISLitCursorTable=0x08cc5f88 _ZThn28_N22CISGdbLitMainDirectory11unlockBlockEi=0x08cc6098 _ZThn32_N22CISGdbLitMainDirectory4loadEP22CHeapObjectBasePointerPv=0x08cc5c64 _ZN11CDataBufferC1Ei=0x0924b5dc _ZN11CDataBufferD1Ev=0x0924b5ec _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN15CISGdbLitTablesC1Ev=0x08cc4e28 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN22CISGdbLitMainDirectoryC1EisiijP10CGdbLoaderP13CHeapJobQueue=0x08cc4e78 */
 #include "CISGdbLitMainDirectory.h"
 #include "CGnTrace.h"
 
@@ -8,6 +8,7 @@ extern const void *const litAttributeTables[] __asm__("d_09a5a704");
 extern const CGnTraceContext traceRecovery __asm__("d_098275b0");
 extern const CGnTraceContext traceGetLitBlock __asm__("d_098275bc");
 extern const CGnTraceContext traceGetBlockInfo __asm__("d_098275c8");
+extern const CGnTraceContext traceLoad __asm__("d_098275d4");
 extern const CGnTraceContext traceUnLock __asm__("d_098275e0");
 extern const char s_startRecoveryOfLITMainDirectory[] __asm__("s_098273c4");
 extern const char s_insufficientSizeForBlocks[] __asm__("s_098273fc");
@@ -15,6 +16,9 @@ extern const char s_recoveredLITSubDirectories[] __asm__("s_0982741c");
 extern const char s_blocknr0BlocknrMNumberOfLitBlocks[] __asm__("s_09827464");
 extern const char s_invalidLitBlock[] __asm__("s_09827384");
 extern const char s_dirIndexGetNumberOfDirectories[] __asm__("s_09827494");
+extern const char s_neu[] __asm__("s_09827504");
+extern const char s_okBasePtrNeu[] __asm__("s_09827508");
+extern const char s_job[] __asm__("s_0982752c");
 extern const char s_blkPtr[] __asm__("s_09827550");
 
 inline void *operator new(unsigned, void *memory)
@@ -141,6 +145,49 @@ void CISGdbLitMainDirectory::getDirectoryRange(int directoryIndex, int *offset, 
         *blockAmount = m_numberOfLitBlocks - directoryIndex;
     *offset = m_offset + m_entrySize * directoryIndex;
     *size = m_entrySize * *blockAmount;
+}
+
+int CISGdbLitMainDirectory::load(CHeapObjectBasePointer *pointer, void *directoryIndex)
+{
+    CGnTraceScope trace(&traceLoad);
+    int index = (int)directoryIndex;
+    int offset;
+    int size;
+    int blockAmount;
+    getDirectoryRange(index, &offset, &size, &blockAmount);
+    if (!m_loader->isAvailable((unsigned)offset, size))
+        return 0;
+    CDataBuffer buffer(0);
+    if (!buffer.allocate(size))
+        return 0;
+    int ok = 0;
+    CISGdbLitDirectory *directory =
+        CISGdbLitDirectory::create(pointer, blockAmount, index << 8, m_entrySize, m_skippedSize, m_offsetFormat,
+                                   m_compressedSizeFormat, m_sizeFormat, m_flagsFormat, (int)buffer.getData(), this);
+    if (!directory)
+        GN_ASSERT(&traceLoad, GnError, 568, s_neu, (s_invalidLitBlock));
+    if (directory) {
+        directory->addReference();
+        CHeapJobBase *job = createLoadJob(m_loader, (unsigned)offset, size, buffer.getData());
+        if (job) {
+            ok = pointer->startLoading(job, m_jobQueue, directory);
+            if (ok) {
+                unsigned jobId = pointer->m_loadJobId;
+                ok = pointer->waitForLoading(m_jobQueue);
+                pointer->lock();
+                if (ok && pointer->m_object != directory)
+                    GN_ASSERT(&traceLoad, GnError, 583, s_okBasePtrNeu, (s_invalidLitBlock));
+                m_jobQueue->invalidateJobDataBuffer(jobId);
+            } else {
+                directory->release();
+            }
+        } else {
+            GN_ASSERT(&traceLoad, GnError, 599, s_job, (s_invalidLitBlock));
+            directory->release();
+        }
+    }
+    GN_DEBUG();
+    return ok;
 }
 
 void CISGdbLitMainDirectory::freeAll()

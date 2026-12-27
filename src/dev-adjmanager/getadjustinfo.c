@@ -33,7 +33,7 @@ static int checkFoundBlockCrc(adj_vars_t *vars)
         printf("** check_FoundBlockCRC: AdjVars->WorkSize:      0x%08X \n", value);
     if (verbose > 1)
         printf("** check_FoundBlockCRC: AdjVars->addr:          0x%08X \n", (unsigned)buf);
-    if (flashRawIo(0, FLASH_READ, vars->addrAct, value, buf) != 0) {
+    if (flashRawIo(0, FLASH_READ, vars->addrAct, value, (unsigned)buf) != 0) {
         free(buf);
         return ADJ_FLASH_ERROR;
     }

@@ -178,7 +178,7 @@ public:
     void moveToLast() __asm__("FUN_08f18c24");
 
     int m_reserved;
-    CLwtPoiResultList *m_list;
+    CLwtPoiResultList *const m_list;
     short m_first;
     short m_selected;
     short m_result;

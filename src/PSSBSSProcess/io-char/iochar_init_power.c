@@ -10,7 +10,9 @@ extern int pmd_attach_x(const char *name, pmd_attr_t *pmd, const struct sigevent
 extern int pm_valid_hdl_x(pm_hdl_t hdl) __asm__("FUN_0823abe0");
 extern int pmd_lock_exclusive_x(pmd_attr_t *pmd) __asm__("FUN_0823b140");
 extern int pmd_unlock_exclusive_x(pmd_attr_t *pmd) __asm__("FUN_0823b1e0");
-extern pmd_mode_attr_t iochar_default_modes[] __asm__("d_083b749c");
+pmd_mode_attr_t iochar_default_modes[] = {
+	{ PM_MODE_ACTIVE | _PM_MODE_DEVICE, 0, { 0x0fffffff } }
+};
 int iochar_pm_confirm(void *pmd);
 int pstore_create(TTYDEV *dev) __asm__("FUN_08239940");
 int pstore_restore_state(TTYDEV *dev) __asm__("FUN_08239bc0");

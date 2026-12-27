@@ -35,7 +35,9 @@ struct SCounterWay {
 struct SCrossTree {
     char m_0[12];
     int m_position;
-    char m_10[48];
+    SWayPoint m_point;
+    unsigned int m_flags;
+    char m_20[32];
     short m_heading;
     char m_42[2];
     short m_count;

@@ -9,6 +9,9 @@ extern const CMostRange telephoneRecord424Item2Range __asm__("d_09d7d3f8");
 extern const CMostRange telephoneRecord490Item1Range __asm__("d_09d7d398");
 extern const CMostRange telephoneRecord490Item2Range __asm__("d_09d7d388");
 extern const CMostRange telephoneRecord490Item3Range __asm__("d_09d7d378");
+extern const CMostRange telephoneRecord491Item1Range __asm__("d_09d7d358");
+extern const CMostRange telephoneRecord491Item2Range __asm__("d_09d7d348");
+extern const CMostRange telephoneRecord491Item4Range __asm__("d_09d7d338");
 extern const CMostRange telephoneRecord514Item1Range __asm__("d_09d7d298");
 extern const CMostRange telephoneRecord514Item2Range __asm__("d_09d7d288");
 extern const CMostRange telephoneRecordc4fItem1Range __asm__("d_09d7d1a8");
@@ -77,6 +80,18 @@ private:
     CMostSource m_item1;
     CMostSource m_item2;
     CHBParaTag m_item3;
+};
+
+class CTelephoneRecord491 : public CMostRecordFunction {
+public:
+    CTelephoneRecord491();
+    virtual void p0();
+
+private:
+    CMostSource m_item1;
+    CMostSource m_item2;
+    CMostSource m_item3;
+    CMostSource m_item4;
 };
 
 class CTelephoneRecord510 : public CMostRecordFunction {

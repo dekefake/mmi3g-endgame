@@ -7,6 +7,8 @@
 #include "../hb/CGHydraContainerServer.h"
 #include "CGTrailController.h"
 
+extern "C" char *strncpy(char *to, const char *from, unsigned size);
+
 class CHydraAccessorList {
 public:
     CHydraAccessorList();
@@ -79,8 +81,11 @@ private:
     CGContainerObject *m_object;
 };
 
-struct CSoarResource {
-    int m_0;
+class CSoarResource {
+public:
+    virtual ~CSoarResource();
+    virtual int read(unsigned long long offset, unsigned size, void *data) const = 0;
+
     CHBString m_name;
 };
 
@@ -130,12 +135,18 @@ struct SSoarBounds {
 };
 
 struct SSoarFormat {
+    SSoarFormat() {}
     SSoarFormat(unsigned char major, unsigned char minor) : m_major(major), m_minor(minor), m_4(0), m_8(0) {}
 
     unsigned char m_major;
     unsigned char m_minor;
     int m_4;
     int m_8;
+};
+
+struct SSoarStamp {
+    unsigned m_low;
+    unsigned m_high;
 };
 
 class CSoarTerrainHeader {
@@ -148,9 +159,29 @@ public:
     double scale() const { return m_scale; }
     int depth() const { return m_depth; }
     int version() const { return m_version; }
+    void setSize(int size) { m_size = size; }
+    void setMagic(const char *magic) { strncpy(m_magic, magic, MagicSize); }
+    void setFormat(const SSoarFormat &format) { m_format = format; }
+    void setStamps(const SSoarStamp &first, const SSoarStamp &second)
+    {
+        m_28 = first;
+        m_36 = second;
+    }
+    void setScale(double scale) { m_scale = scale; }
+    void setWidth(int width) { m_52[0] = width; }
+    void setHeight(int height) { m_52[1] = height; }
+    void setDepth(unsigned short depth) { m_depth = depth; }
+    void setVersion(int version) { m_version = version; }
+    void setBounds(const SSoarBounds &bounds) { m_bounds = bounds; }
+
+    enum { MagicSize = 11 };
 
 private:
-    int m_0[11];
+    int m_size;
+    char m_magic[MagicSize + 1];
+    SSoarFormat m_format;
+    SSoarStamp m_28;
+    SSoarStamp m_36;
     double m_scale;
     int m_52[2];
     int m_depth;

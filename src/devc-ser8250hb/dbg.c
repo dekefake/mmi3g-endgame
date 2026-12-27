@@ -4,6 +4,26 @@
 #include <sys/neutrino.h>
 #include "ser8250hb.h"
 
+int dbg_put(DEV8250 *dev, uint32_t val)
+{
+	struct dbg_ring *r;
+
+	if (dev == NULL)
+		return -1;
+	if (dev->dbg_enable == 0)
+		return 0;
+	r = *dev->dbg_ring;
+	if (++r->head == r->size)
+		r->head = 0;
+	if (r->head == r->tail) {
+		if (--r->head == -1)
+			r->head = r->size - 1;
+		return -1;
+	}
+	r->buf[r->head] = val;
+	return 0;
+}
+
 int dbg_get(DEV8250 *dev, uint32_t *val)
 {
 	struct dbg_ring *r;

@@ -17,6 +17,7 @@ extern const CGnTraceContext traceProcess __asm__("d_09822fb8");
 extern const CGnTraceContext traceAbortProcess __asm__("d_0982300c");
 extern const CGnTraceContext traceEndProcess __asm__("d_09823000");
 extern const CGnTraceContext traceGetRawRoute __asm__("d_09822fc4");
+extern const CGnTraceContext traceAddCallback __asm__("d_09822fd0");
 extern const CGnTraceContext traceRemoveCallback __asm__("d_09822fdc");
 extern const CGnTraceContext traceProcessRoute __asm__("d_09822fe8");
 extern const char s_cGdbRouteAdministrationMLock[] __asm__("s_09822d0c");
@@ -28,6 +29,12 @@ extern const char s_false[] __asm__("s_098229d0");
 extern const char s_processPreconditionsFailed[] __asm__("s_098229d8");
 extern const char s_noActiveProcessToAbort[] __asm__("s_09822ef4");
 extern const char s_noActiveProcessToFinalize[] __asm__("s_09822e80");
+extern const char s_callbackNotNull[] __asm__("s_09822acc");
+extern const char s_noCallback[] __asm__("s_09822ae0");
+extern const char s_callbackAmount[] __asm__("s_09822aec");
+extern const char s_callbackOverflow[] __asm__("s_09822b14");
+extern const char s_raAddCallback[] __asm__("s_09822b28");
+extern const char s_wayPointers[] __asm__("s_09822b48");
 extern const char s_raRemoveCallbackCallback[] __asm__("s_09822c0c");
 
 CGdbRouteAdministration::CGdbRouteAdministration(CGdbPointer &gdb)
@@ -196,6 +203,41 @@ void CGdbRouteAdministration::Dump()
     m_lock.unlock();
 }
 
+
+bool CGdbRouteAdministration::addCallback(IGdbRouteAdministrationCallback *callback)
+{
+    CGnTraceScope trace(&traceAddCallback);
+    if (!callback) {
+        GN_ASSERT(&traceAddCallback, GnError, 394, s_callbackNotNull, (s_noCallback));
+        return false;
+    }
+    if ((unsigned char)m_callbackAmount >= MaximumCallbackAmount) {
+        GN_ASSERT(&traceAddCallback, GnError, 401, s_callbackAmount, (s_callbackOverflow));
+        return false;
+    }
+    GN_TRACE(&traceAddCallback, GnInfo, (s_raAddCallback, callback));
+    for (unsigned index = 0; index < (unsigned char)m_callbackAmount; index++) {
+        if (m_callbacks[index] == callback)
+            return true;
+    }
+    m_callbacks[(unsigned char)m_callbackAmount] = callback;
+    m_callbackAmount++;
+    CGdbMrdObjectPointer wayPointers[64];
+    unsigned amount;
+    GetObjects(CGdbMrdObject::ObjectTypeWay, wayPointers, 64, amount);
+    if (amount > 64)
+        amount = 64;
+    for (unsigned wayIndex = 0; wayIndex < amount; wayIndex++) {
+        CGdbRawRoutePointer rawRoute;
+        if (wayPointers[wayIndex].isValid() && wayPointers[wayIndex]->GetType() == CGdbMrdObject::ObjectTypeWay)
+            static_cast<CGdbMrdWay *>(wayPointers[wayIndex].m_object)->GetRawRoute(rawRoute);
+        else if (!wayPointers[wayIndex].isValid() || wayPointers[wayIndex]->GetType() != CGdbMrdObject::ObjectTypeWay)
+            GN_ASSERT(&traceAddCallback, GnError, 450, s_wayPointers, (s_wayPointers));
+        if (rawRoute.isValid())
+            callback->processRoute(wayPointers[wayIndex]->m_identifier, 0);
+    }
+    return true;
+}
 
 bool CGdbRouteAdministration::removeCallback(IGdbRouteAdministrationCallback *callback)
 {

@@ -25,10 +25,24 @@ public:
     unsigned short type() const { return m_type; }
     unsigned short subType() const { return m_subType; }
 
+    void drawIcon(CGMapDrawContext *context, CGMapDrawTargetPtr &result, const CGNamePoint &position, int isSelected,
+                  int isContained, const CGNamePoint *containedPosition) __asm__("FUN_0927a830");
+
 private:
-    enum { FlagWithIcon = 1, ContainerBit = 5 };
+    enum { FlagWithIcon = 1, ShadowBit = 2, ContainerBit = 5, ContainedPositionBit = 6 };
 
     void selectEntry() __asm__("FUN_0927a4c4");
+
+    int usesContainedPosition()
+    {
+        selectEntry();
+        int result = 0;
+        if (m_entry && (m_entry->m_flags >> ContainedPositionBit & 1))
+            result = 1;
+        return result;
+    }
+    int drawContained(CGMapDrawContext *context, const CGNamePoint &position, unsigned key,
+                      const SGMapStylePosition &anchor, const CGNamePoint &offset, const CGNameColor &color);
 
     unsigned m_entryCount;
     const SGMapStylePointEntry *m_entries;

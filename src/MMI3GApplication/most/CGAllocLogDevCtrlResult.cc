@@ -5,6 +5,9 @@
 extern const char processExtDeallocateResultText[] __asm__("d_0997ff44");
 extern const char processExtDeallocateResultMismatchText[] __asm__("d_0997ff78");
 extern const char processExtDeallocateResultUnexpectedText[] __asm__("d_0997ffac");
+extern const char processExtAllocateResultText[] __asm__("d_0998066c");
+extern const char processExtAllocateResultMismatchText[] __asm__("d_099806a0");
+extern const char processExtAllocateResultUnexpectedText[] __asm__("d_099806d4");
 extern const char processDeallocateResultText[] __asm__("d_099802e8");
 extern const char processDeallocateResultMismatchText[] __asm__("d_0998031c");
 extern const char processDeallocateResultUnexpectedText[] __asm__("d_0998034c");
@@ -70,6 +73,42 @@ void CGAllocLogDevCtrl::processDeallocateResult(const CLogDevEvent &)
         }
     } else {
         trace.error(processDeallocateResultUnexpectedText);
+    }
+}
+
+void CGAllocLogDevCtrl::processExtAllocateResult(const CLogDevEvent &)
+{
+    CHBTrace trace(&allocateCtrlInfo);
+    trace.info(processExtAllocateResultText, m_address, m_source);
+    if (m_client) {
+        if (m_extAllocate->m_source.value() != m_source)
+            hbAssertFailed(412, allocateCtrlFile);
+        CSourceAllocateClient *client = m_client;
+        unsigned char source = m_source;
+        m_client = 0;
+        m_source = 0;
+        m_instance = 0;
+        m_net = 0;
+        m_pending = PENDING_NONE;
+        if (m_extAllocate->m_source.value() == source) {
+            CChannelList channels;
+            CMostPayload data = m_extAllocate->m_channels.value();
+            for (unsigned i = 0; i < data.size(); i++)
+                channels.append(data.data()[i]);
+            unsigned short device = m_device->m_66;
+            m_diagnostics->allocateDone(device, m_address >> 8, (unsigned char)m_address, source, data);
+            int net = m_extAllocate->m_net.value();
+            unsigned char instance = m_extAllocate->m_instance.value();
+            unsigned char delay = m_extAllocate->m_delay.value();
+            client->allocateResult(m_address, net, instance, source, channels, delay, 1);
+        } else {
+            trace.error(processExtAllocateResultMismatchText, source, m_extAllocate->m_source.value());
+            int net = m_extAllocate->m_net.value();
+            unsigned char instance = m_extAllocate->m_instance.value();
+            client->allocateResult(m_address, net, instance, source, CChannelList(), 0, 0);
+        }
+    } else {
+        trace.error(processExtAllocateResultUnexpectedText);
     }
 }
 

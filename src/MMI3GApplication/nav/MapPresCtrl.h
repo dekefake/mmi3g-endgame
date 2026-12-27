@@ -1241,7 +1241,7 @@ class MapPresCtrl : public CMapPresBase,
                     public CMapListener<2> {
 public:
     void sendMapRotation() __asm__("FUN_08560bc8");
-    void responseShowLandmark(int objectId, float aspectRatio) __asm__("FUN_08560ca8");
+    void responseShowLandmark(long long objectId, float aspectRatio) __asm__("FUN_08560ca8");
     CHBString toString(const InfoList &list) __asm__("FUN_085645dc");
     CHBString toString(const LocationList &list) __asm__("FUN_08564728");
     CHBString toString(const BoolList &list) __asm__("FUN_085638e0");

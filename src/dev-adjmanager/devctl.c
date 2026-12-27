@@ -266,7 +266,7 @@ static int devAdjGetFile(adj_file_t *info)
                 printf("** DevAdj_GetFile: AdjDataFlags after change  0x%08X\n", newFlags);
             flags = readLong(&flags);
             slogf(SLOG_TRACE, TRACE_DEBUG, "%s write back adj_flags [%s:%d] ", progname, FILE_NAME, 1005);
-            if (flashRawIo(0, FLASH_WRITE, hdrAddr, 4, &flags) != 0) {
+            if (flashRawIo(0, FLASH_WRITE, hdrAddr, 4, (unsigned)&flags) != 0) {
                 info->error = 3;
                 slogf(SLOG_ERROR, TRACE_ERROR, "%s err wr adj hdr flags to flash [%s:%d] ", progname, FILE_NAME, 1013);
                 return -1;
@@ -290,7 +290,7 @@ static int devAdjGetFile(adj_file_t *info)
             }
         }
         hdrAddr = start - 12;
-        if (flashRawIo(0, FLASH_READ, hdrAddr, 4, &flags) != 0) {
+        if (flashRawIo(0, FLASH_READ, hdrAddr, 4, (unsigned)&flags) != 0) {
             info->error = 3;
             slogf(SLOG_ERROR, TRACE_ERROR, "%s flashrd_err in DevAdj_GetFile [%s:%d] ", progname, FILE_NAME, 1058);
             return -1;
@@ -310,7 +310,7 @@ static int devAdjGetFile(adj_file_t *info)
             slogf(SLOG_ERROR, TRACE_ERROR, "%s DevAdj_GetFile malloc err [%s:%d] ", progname, FILE_NAME, 1085);
             return -1;
         }
-        if (flashRawIo(0, FLASH_READ, start, length, buf) != 0) {
+        if (flashRawIo(0, FLASH_READ, start, length, (unsigned)buf) != 0) {
             info->error = 3;
             slogf(SLOG_ERROR, TRACE_ERROR, "%s DevAdj_GetFile flashrd_err [%s:%d] ", progname, FILE_NAME, 1093);
             return -1;
@@ -359,7 +359,7 @@ static int devAdjGetFile(adj_file_t *info)
                 if (verbose > 0)
                     printf("** DevAdj_GetFile: AdjDataFlags after change  0x%08X\n", flags);
                 flags = readLong(&flags);
-                if (flashRawIo(0, FLASH_WRITE, hdrAddr, 4, &flags) != 0) {
+                if (flashRawIo(0, FLASH_WRITE, hdrAddr, 4, (unsigned)&flags) != 0) {
                     info->error = 3;
                     slogf(SLOG_ERROR, TRACE_ERROR, "%s err wr adj hdr flags to flash [%s:%d] ", progname, FILE_NAME,
                           1175);

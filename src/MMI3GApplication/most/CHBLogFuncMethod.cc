@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most -fno-omit-frame-pointer */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN15CHBLogFuncEventC1Ei=0x0808e734 _ZN15CHBLogFuncEventD1Ev=0x0808e7ba _Znaj=0x0807e760 _ZdaPv=0x0807e79c _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN10CHBParaTagC1Ei=0x0809cbd0 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN14CHBLogFuncBaseC2EP16CHBLogFuncConfig=0x08c6db48 _ZN14CHBLogFuncBaseD2Ev=0x08c6daac _ZN14CHBLogFuncBase7onTimerEP13CHBTimerEvent=0x08c6d54c _ZN16CHBParameterListC1Ev=0x0809e100 _ZN16CHBParameterListD1Ev=0x0809e0c0 _ZN16CHBParameterMaskC1Ev=0x0809b4a8 _ZN16CHBParameterMaskD1Ev=0x0809b4c4 _ZN12CHBFuncTimerC1EP14CHBLogFuncBase=0x08094968 _ZN12CHBFuncTimerD1Ev=0x08094ab4 _ZN17CHBMethodSessionsC1Ev=0x08c67434 _ZN17CHBMethodSessionsD1Ev=0x08c673dc _ZN16CHBMethodSessionC1EtP14CHBLogFuncBase=0x08c66898 _ZTV16CHBLogFuncMethod=0x09803ea0 _ZN16CHBLogFuncMethodC2EP16CHBLogFuncConfig=0x08c6744c _ZN16CHBLogFuncMethodD1Ev=0x08c68dc4 _ZN16CHBLogFuncMethodD0Ev=0x08c68ce4 _ZN16CHBLogFuncMethodD2Ev=0x08c68e9c _ZN16CHBLogFuncMethod7onTimerEP13CHBTimerEvent=0x08c67070 _ZN16CHBLogFuncMethod20sendAvailableMessageEv=0x08c66b28 _ZN16CHBLogFuncMethod13onHandleEventEt=0x08c67b88 _ZN16CHBLogFuncMethod15onHandleRemovedEt=0x08c67b00 _ZN16CHBLogFuncMethod19readERRORACKMessageEP16CHBMessageStream=0x08c67824 _ZN16CHBLogFuncMethod21readPROCESSINGMessageEP16CHBMessageStream=0x08c66ec4 _ZN16CHBLogFuncMethod24readPROCESSINGACKMessageEP16CHBMessageStream=0x08c67630 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN15CHBLogFuncEventC1Ei=0x0808e734 _ZN15CHBLogFuncEventD1Ev=0x0808e7ba _Znaj=0x0807e760 _ZdaPv=0x0807e79c _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN10CHBParaTagC1Ei=0x0809cbd0 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN14CHBLogFuncBaseC2EP16CHBLogFuncConfig=0x08c6db48 _ZN14CHBLogFuncBaseD2Ev=0x08c6daac _ZN14CHBLogFuncBase7onTimerEP13CHBTimerEvent=0x08c6d54c _ZN16CHBParameterListC1Ev=0x0809e100 _ZN16CHBParameterListD1Ev=0x0809e0c0 _ZN16CHBParameterMaskC1Ev=0x0809b4a8 _ZN16CHBParameterMaskD1Ev=0x0809b4c4 _ZN12CHBFuncTimerC1EP14CHBLogFuncBase=0x08094968 _ZN12CHBFuncTimerD1Ev=0x08094ab4 _ZN17CHBMethodSessionsC1Ev=0x08c67434 _ZN17CHBMethodSessionsD1Ev=0x08c673dc _ZN16CHBMethodSessionC1EtP14CHBLogFuncBase=0x08c66898 _ZTV16CHBLogFuncMethod=0x09803ea0 _ZN16CHBLogFuncMethodC2EP16CHBLogFuncConfig=0x08c6744c _ZN16CHBLogFuncMethodD1Ev=0x08c68dc4 _ZN16CHBLogFuncMethodD0Ev=0x08c68ce4 _ZN16CHBLogFuncMethodD2Ev=0x08c68e9c _ZN16CHBLogFuncMethod7onTimerEP13CHBTimerEvent=0x08c67070 _ZN16CHBLogFuncMethod20sendAvailableMessageEv=0x08c66b28 _ZN16CHBLogFuncMethod13onHandleEventEt=0x08c67b88 _ZN16CHBLogFuncMethod15onHandleRemovedEt=0x08c67b00 _ZN16CHBLogFuncMethod19readERRORACKMessageEP16CHBMessageStream=0x08c67824 _ZN16CHBLogFuncMethod21readPROCESSINGMessageEP16CHBMessageStream=0x08c66ec4 _ZN16CHBLogFuncMethod24readPROCESSINGACKMessageEP16CHBMessageStream=0x08c67630 _ZN16CHBLogFuncMethod12processEventEP17CHBLogFuncMessage=0x08c684bc */
 #include "CHBLogFuncMethod.h"
 #include "CHBParaTag.h"
 
@@ -9,6 +9,7 @@ extern const CHBTraceInfo traceStopProcessing __asm__("d_09d0ab10");
 extern const CHBTraceInfo traceReadProcessingAck __asm__("d_09d0ab04");
 extern const CHBTraceInfo traceReadErrorAck __asm__("d_09d0aaf8");
 extern const CHBTraceInfo traceStopTimer __asm__("d_09d0aaa4");
+extern const CHBTraceInfo traceProcess __asm__("d_09d0aaec");
 extern const CHBTraceInfo traceTimer __asm__("d_09d0aa50");
 extern const char msgStartResult[] __asm__("s_09803f48");
 extern const char msgStart[] __asm__("s_09803f6c");
@@ -492,5 +493,161 @@ int CHBLogFuncMethod::sendAvailableAckMessage(unsigned short senderHandle)
     }
     if (!result)
         trace.warning(msgNothingToSendAck, functionId(), senderHandle);
+    return result;
+}
+
+int CHBLogFuncMethod::processEvent(CHBLogFuncMessage *message)
+{
+    CHBTrace trace(&traceProcess);
+    int result = 0;
+    unsigned char opType = message->m_opType;
+    MessageStatus status = message->m_status;
+    int context = message->m_36;
+    if (isEither(status, 1, 18) || isEither(status, 19, 2) || isEither(status, 4, 3) || isEither(status, 17, 16)
+        || isEither(status, 33, 34) || isEither(status, 35, 36) || isEither(status, 39, 40) || status == 41) {
+        int isRetrying = 0;
+        int isBusy = isEither(status, 2, 4);
+        unsigned short senderHandle = 0;
+        if (isOpType(opType, OPTYPE_STARTRESULT, OPTYPE_START)) {
+            m_lastStatus = status;
+            m_180 = context;
+            if (isBusy && m_config->m_busyTimeout && m_config->m_maxBusyRetries
+                && m_busyRetries < m_config->m_maxBusyRetries) {
+                m_busyRetryLimit = m_config->m_maxBusyRetries;
+                m_busyTimer.start(m_config->m_busyTimeout, 1);
+                isRetrying = 1;
+            }
+        } else if (isOpType(opType, OPTYPE_STARTRESULTACK, OPTYPE_STARTACK)) {
+            CHBParaTag handle(0);
+            if (!handle.read(&message->m_stream, 0)) {
+                trace.error(msgReadHandleError);
+                return 0;
+            }
+            senderHandle = handle.currentValue();
+            CHBMethodSession *session = this->session(senderHandle);
+            if (session || (m_acceptSessions && acceptSession(senderHandle) && (session = this->session(senderHandle)))) {
+                session->m_284 = context;
+                session->m_status = status;
+                if (isBusy && m_config->m_busyTimeout && m_config->m_maxBusyRetries
+                    && session->m_retries < m_config->m_maxBusyRetries) {
+                    session->m_retryLimit = m_config->m_maxBusyRetries;
+                    session->m_retryTimer.start(m_config->m_busyTimeout, 1);
+                    isRetrying = 1;
+                }
+            } else {
+                trace.error(msgInvalidSession);
+            }
+        }
+        if (!isRetrying) {
+            CHBLogFuncEvent event(EVENT_SEND_FAILED);
+            unsigned short device = this->device()->address();
+            CHBLogFuncEvent &failure = event;
+            failure.m_device = device;
+            failure.m_functionId = m_functionId;
+            failure.m_8 = -1;
+            failure.m_12 = -1;
+            failure.m_16 = senderHandle;
+            notify(&event);
+            if (isNeither(status, 18, 1) && isNeither(status, 16, 33) && isNeither(status, 36, 35) && isNeither(status, 40, 41))
+                sendError(OPTYPE_ERRORACK, 240, CHBMessageStream());
+        }
+        return 1;
+    }
+    switch (opType) {
+    case OPTYPE_RESULT:
+        m_lastStatus = status;
+        m_180 = context;
+        stopBusyTimer();
+        readRESULTMessage(&message->m_stream);
+        if (m_processingMessageTimer.isActive())
+            m_processingMessageTimer.stop();
+        result = 1;
+        break;
+    case OPTYPE_RESULTACK: {
+        CHBParaTag handle(0);
+        if (!handle.read(&message->m_stream, 0)) {
+            trace.error(msgReadHandleError);
+            return 0;
+        }
+        unsigned short senderHandle = handle.currentValue();
+        CHBMethodSession *session = this->session(senderHandle);
+        if (session || (m_acceptSessions && acceptSession(senderHandle) && (session = this->session(senderHandle)))) {
+            session->m_284 = context;
+            session->m_status = status;
+            message->m_stream.m_position = 0;
+            stopBusyTimer();
+            readRESULTACKMessage(&message->m_stream);
+            stopProcessingSessionTimer(&message->m_stream);
+            result = 1;
+        } else {
+            trace.error(msgInvalidSession);
+        }
+        break;
+    }
+    case OPTYPE_ERROR:
+        m_lastStatus = status;
+        m_180 = context;
+        stopBusyTimer();
+        onError();
+        readERRORMessage(&message->m_stream);
+        if (m_processingMessageTimer.isActive())
+            m_processingMessageTimer.stop();
+        result = 1;
+        break;
+    case OPTYPE_ERRORINFOACK: {
+        CHBParaTag handle(0);
+        if (!handle.read(&message->m_stream, 0)) {
+            trace.error(msgReadHandleError);
+            return 0;
+        }
+        unsigned short senderHandle = handle.currentValue();
+        CHBMethodSession *session = this->session(senderHandle);
+        if (session) {
+            session->m_284 = context;
+            session->m_status = status;
+            message->m_stream.m_position = 0;
+            stopBusyTimer();
+            readERRORACKMessage(&message->m_stream);
+            stopProcessingSessionTimer(&message->m_stream);
+            onHandleEvent(senderHandle);
+            result = 1;
+        } else {
+            trace.error(msgInvalidSession);
+        }
+        break;
+    }
+    case OPTYPE_PROCESSING:
+        m_lastStatus = status;
+        m_180 = context;
+        stopBusyTimer();
+        readPROCESSINGMessage(&message->m_stream);
+        result = 1;
+        break;
+    case OPTYPE_PROCESSINGACK: {
+        CHBParaTag handle(0);
+        if (!handle.read(&message->m_stream, 0)) {
+            trace.error(msgReadHandleError);
+            return 0;
+        }
+        unsigned short senderHandle = handle.currentValue();
+        CHBMethodSession *session = this->session(senderHandle);
+        if (session || (m_acceptSessions && acceptSession(senderHandle) && (session = this->session(senderHandle)))) {
+            session->m_284 = context;
+            session->m_status = status;
+            message->m_stream.m_position = 0;
+            stopBusyTimer();
+            readPROCESSINGACKMessage(&message->m_stream);
+            result = 1;
+        } else {
+            trace.error(msgInvalidSession);
+        }
+        break;
+    }
+    default:
+        m_lastStatus = status;
+        m_180 = context;
+        sendErrorByte(OPTYPE_ERRORACK, ERROR_OPTYPE_NOT_AVAILABLE, opType);
+        break;
+    }
     return result;
 }

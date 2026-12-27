@@ -25,6 +25,16 @@ extern const char tileSize[] __asm__("s_09921bc8");
 extern const char tileMatrix[] __asm__("s_09921be4");
 extern const char tileOffset[] __asm__("s_09921c1c");
 
+static inline int isNonNegative(int value)
+{
+    return value >= 0;
+}
+
+static inline int isLess(int first, int second)
+{
+    return first < second;
+}
+
 CLwtSDSDataCollectorStrTiles::CLwtSDSDataCollectorStrTiles(const SLwtPosition &position, const char *language, int radius, int maximumSize)
     : m_index(0), m_language(language), m_name(), m_position(position), m_radius(radius ? radius : DefaultRadius), m_tileExtent(0),
       m_maximumSize(maximumSize ? maximumSize : DefaultSize), m_distance(0), m_size(0), m_header(), m_column(0), m_row(0), m_firstRing(0),
@@ -112,6 +122,18 @@ int CLwtSDSDataCollectorStrTiles::getData(int type, char *buffer, int size)
         }
     }
     return length;
+}
+
+int CLwtSDSDataCollectorStrTiles::readTileSize(int column, int row)
+{
+    int size = 0;
+    int columns = m_header.m_columnAmount;
+    int rows = m_header.m_rowAmount;
+    if ((isNonNegative(column) & isLess(column, columns)) && (isNonNegative(row) & isLess(row, rows))) {
+        if (!m_file.readAt((column * rows + row) * 4 + m_header.m_offset, (char *)&size, sizeof size))
+            size = 0;
+    }
+    return size;
 }
 
 int CLwtSDSDataCollectorStrTiles::readTileHeaderFromBinary()

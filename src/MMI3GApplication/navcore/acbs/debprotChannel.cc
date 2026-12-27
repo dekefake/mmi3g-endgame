@@ -28,7 +28,9 @@ typedef void (*FormatWriter)(void *context, unsigned size, const char *text);
 extern SChannelLock g_channelLocks[] __asm__("d_09d12b88");
 extern unsigned char g_channelLockIndices[] __asm__("d_09d12bd8");
 
+int initChannelLock(SChannelLock *lock) __asm__("FUN_08e88ff4");
 int takeChannelLock(SChannelLock *lock, int timeout) __asm__("FUN_08e890c4");
+int releaseChannelLock(SChannelLock *lock) __asm__("FUN_08e8916c");
 int getDefaultChannel() __asm__("FUN_08f4ba18");
 int writeChannel(const char *text, unsigned size, short channel) __asm__("FUN_08e8a7a8");
 int formatText(const char *format, void (*writer)(const char *, unsigned, void *), void *context,
@@ -36,12 +38,38 @@ int formatText(const char *format, void (*writer)(const char *, unsigned, void *
 void writeFormattedText(const char *text, unsigned size, void *stream) __asm__("FUN_08e83ce0");
 
 void vprintToChannel(CDebprotChannelStream *stream, const char *format, DebprotArguments arguments) __asm__("FUN_08e83a94");
+int createChannelLock(int channel) __asm__("FUN_08e83ad4");
 void appendToChannel(CDebprotChannelStream *stream, const char *text, unsigned size) __asm__("FUN_08e83c64");
 void writeToChannel(CDebprotChannelStream *stream, const char *text, int size) __asm__("FUN_08e83d0c");
 
 void vprintToChannel(CDebprotChannelStream *stream, const char *format, DebprotArguments arguments)
 {
     formatText(format, writeFormattedText, stream, arguments);
+}
+
+int createChannelLock(int channel)
+{
+    if (!channel)
+        channel = getDefaultChannel();
+    if ((unsigned short)(channel - 1) > MaximumChannelIndex)
+        return -1;
+    int result;
+    initChannelLock(&g_channelLocks[0]);
+    takeChannelLock(&g_channelLocks[0], NoTimeout);
+    if (!g_channelLockIndices[channel]) {
+        int next = g_channelLockIndices[0] + 1;
+        result = -1;
+        if (next <= 4) {
+            initChannelLock(&g_channelLocks[next]);
+            g_channelLockIndices[0] = next;
+            g_channelLockIndices[channel] = next;
+            result = 0;
+        }
+    } else {
+        result = 0;
+    }
+    releaseChannelLock(&g_channelLocks[0]);
+    return result;
 }
 
 CDebprotChannelStream::CDebprotChannelStream(const SDebprot *config)
