@@ -14981,3 +14981,23 @@ source indexes with the variable although its value is known there (`if (i == 2)
 - **A constant and a member's address in other registers than ours in a straight stretch, one of them stored in the delay slot of the next branch**
   (`CGdbMrdWay::Process`, 13 to 0): the store is there twice. The constructor sets the member, a reset right behind the following `if (...) return` sets it
   again; cse drops the second store but by then the pseudos live across blocks and go through global instead of local allocation.
+- **A function address loaded again into a second call-saved register, or shared in ours and not in the firmware**: sweep the flags on a draft before the source,
+  above all `-fno-cse-skip-blocks` and `-fno-cse-follow-jumps`, each a few seconds (`CGNavAppRISM::processNavEvent`, 92 to 15 lines by the flag alone).
+- **A call result passed on as a reference**: `const X &r = f(); object.g(r);` and `object.g(f())` differ in when the object and its vtable are loaded. Bound first,
+  the call comes before the load (`prepareNextPoint`, 20 to 0). An argument built after the constructor of its neighbour is a call in an inline member.
+- **A value loaded before the stack arguments of a call are popped**: its test is a statement of its own, `int isFirst = bestIndex < 0; if (isEither(isFirst, a < b))`.
+  Two comparisons joined with `|` through an `int` inline have no `extu.b` (`checkRoutePart`, 40 to 23; the order of the assignments gave the rest).
+- **Many independent stores in an unknown order**: hill climb by script, moving one statement at a time and keeping what lowers the difference.
+- **An outer flag that shares its register with another variable in the firmware** is one variable reused (`scanArguments`, 589 to 296). The other way round, an inner
+  loop's counter with a register of its own is its own variable, `for (int j = i + 1; ...)`.
+- **Extra extensions around a digit loop**: `while ((digit = *format - '0') <= 9)` with an unsigned `digit`. Tests that must stay two branches:
+  `if ((amount = precision) || flag)` and `while (--index > exponent && precision)`.
+- **Bit test shapes from an inline**: `(t[c] & 4) != 0` gives `(x >> 2) & 1`, `!(t[c] & 4)` gives `extu; shlr2; xor #1; and #1`, and `(a == b) ^ 1` in an `operator!=` returning
+  `int` gives `mov #1,r1; xor r1,rN`. `int` or `void` for a call whose result is ignored changes the scheduling at the call.
+- **Reload registers one step off for a long stretch**: they rotate, so the cause is one more or one less reload before the first difference.
+- **A variable in a stack slot in the firmware and in a register in ours, though it conflicts with r8-r13**: global alloc evicts a register that only local alloc
+  uses when `refs / live length`, summed over those pseudos, is below the variable's own. Look at which short lived values hold that register in the firmware
+  (`CDiagDVDTestExecuteJob::readBlocks`, not finished).
+- **Sweep hygiene**: a text replacement must not reach the helper it introduces. One made its helper call itself; the call it left lowered the difference from
+  178 to 126 lines and looked like progress. Read the masked diff of a new best before building on it. A masked diff also hides branch targets and
+  swapped compare operands: compare the bytes at the end.

@@ -3105,6 +3105,11 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   The `fp + 24` computed for that `device.name()` gets a pseudo of its own (cse's path from the first `find` ends at the target's `if`/`else` and at the
   `sApp : sBolo` label). Without it the one address would span the whole loop and lose its register, as in the original. Also ruled out: wrappers,
   copies, references, blocks and loops around that `notify`.
+  Draft `out/s/us.cc` of the t3/mmi-opus10 worktree: 43 lines, 40 with a dead conditional before the target test. Leads: `bootloader` for
+  `module.m_bootloader` gives 8 lines but 583 of 584; a dead second use `result->m_available = bootloader` 5 lines. Ruled out: `application` and
+  `bootloader` in all uses, one version variable for both halves, `result` as the zero, dead conditionals and repeated assignments at every statement,
+  78 flag variants,
+  the names and the index of both `find` and `notify` calls bound to references or copies first (1128).
 
 ## Software download logs and containers (`swdl/`), 0x8680000-0x86cffff
 
@@ -3436,6 +3441,8 @@ Parked functions, with the best attempt and what was ruled out:
     right size and leaves 6 register pairs (12 halfwords): `getID` then has its own register in that block instead of the "already has opacity" one.
     Dead `if`s at every other statement and in pairs around both blocks do not move it. Draft: `out/drafts/085eb11c_requestFadeToOpacity.cc` of the
     t3/mmi-opus8 worktree.
+    Fourth round (draft `out/s/fade.cc` of the t3/mmi-opus10 worktree, 12 halfwords), also ruled out: a dead `x = y ? 0 : -1;` at every place with and
+    without the dead `if`, `while (0)` pairs at the `getContext()` tests (193), repeated assignments (460), 78 flag variants.
   - `085facac` (`requestKeyInputAvailable`): only the call-saved registers of the code, `this` and the key differ. Ruled out: key
     types and order, a reference helper, a 16-bit mask.
   - `085d8ef8` (file attributes request): the reload of the entry is in `r7`, ours in `r6`, and the last argument of the
@@ -3578,7 +3585,15 @@ Parked functions, with the best attempt and what was ruled out:
   - `080d7df8` (its `requestGetMessages`): only the `CTmcMessageData` construction differs: the firmware loads the addresses of the
     event part and reception temporaries after the third and fourth `directory[i]` call, ours before. Ruled out: references to
     the entries, local or inline-made temporaries, casts, copy initialisation, appending the temporary directly, single flags.
-- Parked in `dvd/CDiagDVDTestExecuteJob` (class header complete): `085e2b80` startTest matches except for the open result, negated with `mov #1,r3; xor r3,r8` where ours gives `tst; movt` (`? 0 : 1`) or `cmp/eq #1` (`^ 1`); `085e2578` readBlocks: the original keeps `bytes` in a stack slot and `this` in r12, about 180 lines differ. The three `insert` calls are the arms of a `?:` chain (separate frame slots for the temporaries).
+- Parked in `dvd/CDiagDVDTestExecuteJob` (class header complete): `085e2b80` startTest matches except for the open result, negated with `mov #1,r3;
+  xor r3,r8` where ours gives `tst; movt` (`? 0 : 1`) or `cmp/eq #1` (`^ 1`). `085e2578` readBlocks: 124 lines, 576 of 587 (draft `out/s/rd3.cc` of
+  the t3/mmi-opus10 worktree). Settled: `isCancelled()` returns `int`; the three `insert` calls are the arms of a `?:` chain; `i++` comes before
+  `m_block++`; `data()` is called inside the inline that calls `readblock`, with the file handle read as a plain `int`; the progress is an `int`.
+  Left: in the firmware the clock addresses have `r9`/`r8` and the block size and count `r11`/`r10` over the `data()` call, ours the reverse. `r11`
+  then holds only the long lived clock address, global alloc finds it cheaper than `bytes` and evicts it, so `bytes` gets a register instead of its
+  stack slot. With the buffer read first `bytes` is spilled and all code behind the clock block matches, but the block itself is wrong. Ruled out:
+  declaration orders, 10 forms of the clock read, helpers for the rate and the division, dead conditionals and `while (0)` at every statement and in
+  pairs, 78 flag variants.
 
 ## Navigation application state machines (0x814-0x817)
 
@@ -3753,6 +3768,9 @@ Parked functions, each complete in logic; the differences are what is left after
   `08298d18`. In the original `08298b58` is loaded to `r0` for the first call and, with `082a1f38`, to `r8`/`r9` at the start
   of the detour body before the first inner call, so its three calls do not share one pseudo there. `-fno-gcse` gives the
   matching prologue and 150 lines. Ruled out: the two `break` tests joined with `&&`/`||`.
+  Now 84, 554 of 555 (draft `out/s/rb.cc` of the t3/mmi-opus10 worktree): `copyCosts` and `resetCosts` take one argument, flags `-fno-cse-skip-blocks
+  -fno-cse-follow-jumps` (97 without). Left: the kind belongs in `r13` and the scout in `r12`; the shared address of `08298d18` gets no register in
+  the firmware, and the `08298b58` of the detour body is a pseudo of its own in `r8`.
 - `08290fac` (`get_triangle_val`): only the inner search's registers (`r10`, `r11`, `r12` rotated between index, inner index and object
   pointer), 30 lines. Loop forms, `goto`, reference parameters and nine flags do not change it.
 
@@ -3852,6 +3870,9 @@ Differences are the number of instructions of the best draft that differ.
   119: `text` is spilled in the firmware and stays in r14 in ours.
 - `08cd6ac8` nextText 59 (register names ignored): result in r2 where ours uses r0/r3, with the return branches that follow; gcse shares the addresses of
   getLocation and position, which the firmware loads again. Tried: `while`, `break` and `return` loops, a start variable, isLast inlines.
+  Draft `out/s/ls.cc` of the t3/mmi-opus10 worktree (69 with register names). The firmware has `mov r2,r0` at each return. Ruled out: return types, an
+  always-inline wrapper, a result variable, `goto done` and `do while` forms (105), a destructor that clobbers `r0`, asm, `while (0)` and dead `if`s
+  at every place (925), 78 flag variants.
 
 ## Navigation device controller (0x8d70000-0x8d9ffff, `nav/CGNavDev*`)
 
@@ -4060,6 +4081,9 @@ Parked functions, each complete in logic; the number is the differing lines.
   Closest shape since: a dead `if`/`else` on a variable used further down (`size`) between the two stores, and one `int zero` for all 32-bit stores. The
   16-bit zero then has its own register, but `add r10,r6` is a slot late and the second `m_viewport = 0` loads a zero of its own (7 lines). With `zero`
   there too, its range is 120 insns, 112 or less would keep r8. Not enough: 12 cheaper conditions, ternaries.
+  Fourth round (draft `out/s/uc.cc` of the t3/mmi-opus10 worktree, 4 lines): in sched2 `add r10,r6` and the `m_178` store tie at priority 22; ours
+  orders them through an output dependence on the `m_ec` store that the firmware does not have. Ruled out: an empty asm or `while (0)` at every place,
+  the place of the reference with subsets of the literals and orders (513), repeating any assignment within 12 lines (586), 78 flag variants.
 - Parked: `080be87c` (`CGMapJVRenderer` constructor `(provider, client, name, kind, display, configurations)`: three spots left. The timer's
   listener argument stays in r0, ours goes straight to r5; the 3 for `m_mode` is loaded after the first zero store; the shift count in
   `getViewport` is in r0, ours r2). Found: `m_size` and the word at 0x9e8 are surfaces with the constructor `08d0678c`, the flags at
@@ -4110,6 +4134,10 @@ Parked:
 - `08eb280c` updateSystem 44 of about 900 (belongs in `dbmInstall.cc`): in the retry part the firmware keeps the address of the trace object in a second
   register, which pushes `start` to the stack (frame 68, ours 64). Ruled out: nested or inlined conditions, all loop forms, declaration orders.
   The copy (`mov r8,r9`) is one that gcse makes only if the register of the first `navTrace` address is set twice in the function.
+  Now 96 for the whole function, no register names ignored (draft `out/s/upd3.cc` of the t3/mmi-opus10 worktree, 797 of 803): it needs
+  `-fno-cse-skip-blocks`, one `int status = 0;` ahead of `isAgain` for all cases, and `error = 0; flags = 0; installProgress.m_2 = 0;` in that order.
+  Left: the copied `navTrace` address (made after the "update failed" trace, used by the invalidate, timeout and cancel traces) and one zero shared by
+  `m_done`, `m_count` and `m_2`. Ruled out: 105 combinations of the status, count and zero orders, 78 flag variants.
 
 CSISAdaptor (`08ea1f38`-`08ea2ac8`) is untried but read: `d_09a5bd8c` isCreated, `d_09a5bd88` isConnected, `d_09a5bd84` last error,
 `d_09a5bd90` channel, `d_09874976` isDisabled, mutex `d_09d22248`. The writers `08ea25e0` (float), `08ea26c4` (int), `08ea27a4`
@@ -4496,6 +4524,9 @@ Differences are the number of instructions of the best draft that differ. The fl
   the offset 696 in `r3` from the loop test into the body. Ruled out: inline helpers with the list by value or by pointer, conditional and comma forms, all flag sets.
   The draft with its includes fixed has 42 lines left (563 of 567). Also ruled out: 170 combinations of count and element accessors for the copied list, a
   list pointer set in the test.
+  Fourth round (draft `out/s/vs.cc` of the t3/mmi-opus10 worktree, 30 lines, same size): a `while (0) ;` between the copy `SLargeFeList others = fes;`
+  and the search loop settles the walk; the spill registers are left. Ruled out: 745 forms of the first loop, 544 places of a `list = &fes`, dead
+  conditionals and repeated assignments at every statement, by-value helpers, 78 flag variants.
 - `08eaaa74` (`loadLocationTables`: loads the `.tlt` files of the database, uses the declarations of `nav/dbmTableLoading.cc`): 15 lines left, registers
   only. The file loop is a `for` with `getNextFile` twice, the name parser zeroes its results behind null checks (`clrt; movt`). The reload
   registers for the spilled callee address, that zero and the pass counter are `r0` in the original and `r1`, `r2`, `r2` in ours. Ruled out: loop
