@@ -3753,8 +3753,7 @@ Parked functions, each complete in logic; the differences are what is left after
 - Parked: `08c949d4` (`CGGdbController::close`: same instructions, the index and the database's address swap r9 and r10; index types,
   references, pointers, loop forms and an expanded reset ruled out).
 - Parked in the Lit classes: `08c9e8ec` (extended element information task: the container reference's address is shared between the test
-  and the destructor, ours shares the address behind it; aliases, inline checks and cse/gcse flags ruled out), `08c9fef4` (terrain
-  header: the 64-bit size 4 is loaded at each use, ours once at the start; `if` nesting, `&&` chains, inline readers ruled out).
+  and the destructor, ours shares the address behind it; aliases, inline checks and cse/gcse flags ruled out).
 - Parked in the junction view: `080bf12c` (`CGMapSymbolicJVStyleDB::getTransformation`: everything but the lookup in the old value
   table matches; there the two trace calls keep separate stack adjustments and `row * size` multiplies the other way round. Found:
   `transformation` is a `*const` parameter, `findRow` a template over the array size, the old table's values are stored through an
