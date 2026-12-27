@@ -4,7 +4,7 @@
 #include <stdio.h>
 
 #include "framework/core/containers/THBMap.hpp"
-#include "swdl/CSwdlMutex.hpp"
+#include "swdl/CSwdlLock.hpp"
 #include "swdl/CSwdlString.hpp"
 
 class CASWDLFileSystemAdapter
@@ -38,7 +38,7 @@ class CASWDLFlashFileSystemAdapterTarget : public CASWDLFileSystemAdapter
 private:
     THBMap<CSwdlString, FILE*, CSwdlStringBefore> mFiles;
 
-    static CSwdlMutex sMutex;
+    static CHBMutex sMutex;
 
     FILE* getFile(char const* pPath);
     void addFile(CSwdlString const& path, FILE* pFile);

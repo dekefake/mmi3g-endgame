@@ -30,7 +30,12 @@ struct yy_buffer_state
     Int32 yy_buffer_status;
 };
 
-extern CSwdlString metaInfoToken;
+struct SMetaInfoToken
+{
+    CSwdlString mText;
+};
+
+extern SMetaInfoToken metaInfoToken;
 extern Int32 metaInfoLine;
 extern char const* metaInfoText;
 extern Int32 metaInfoPosition;

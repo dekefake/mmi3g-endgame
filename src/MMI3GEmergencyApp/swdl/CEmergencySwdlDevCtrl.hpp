@@ -70,7 +70,7 @@ private:
     static CSwdlString sUpdateFileName;
     static CSwdlString sDeviceName;
     static CHBString sFlashThreadName;
-    static CSwdlMutex sMetaInfoMutex;
+    static CHBMutex sMetaInfoMutex;
     static CASWDLFileAccess* spFileAccess;
     static CASWDLMetaInfo* spMetaInfo;
     static UInt8 sHwIndex;

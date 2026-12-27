@@ -2,7 +2,7 @@
 #include <string.h>
 
 #include "swdl/CASWDLMetaInfo.hpp"
-#include "swdl/CSwdlMutex.hpp"
+#include "swdl/CSwdlLock.hpp"
 #include "swdl/SwdlAssert.hpp"
 
 extern Int32 metaInfoLine;
@@ -68,7 +68,7 @@ CASWDLMetaInfo::~CASWDLMetaInfo()
 {
 }
 
-CASWDLMetaInfo::CASWDLMetaInfo(CSwdlMutex& mutex)
+CASWDLMetaInfo::CASWDLMetaInfo(CHBMutex& mutex)
     : mSections(4, 25),
       mMutex(mutex),
       mReserved(0),

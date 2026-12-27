@@ -3,7 +3,7 @@
 #include "swdl/CASWDLFlashFileSystemAdapterTarget.hpp"
 #include "swdl/SwdlRetry.hpp"
 
-CSwdlMutex CASWDLFlashFileSystemAdapterTarget::sMutex(true, false);
+CHBMutex CASWDLFlashFileSystemAdapterTarget::sMutex(true, false);
 
 Int32 CSwdlStringBefore::operator()(CSwdlString const& x, CSwdlString const& y) const
 {

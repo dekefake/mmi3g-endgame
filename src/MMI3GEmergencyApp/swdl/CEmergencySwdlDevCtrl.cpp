@@ -10,7 +10,7 @@
 #include "swdl/CEmergencySwdlDevCtrl.hpp"
 #include "swdl/CSwdlFile.hpp"
 
-CSwdlMutex CEmergencySwdlDevCtrl::sMetaInfoMutex(true, false);
+CHBMutex CEmergencySwdlDevCtrl::sMetaInfoMutex(true, false);
 CHBString CEmergencySwdlDevCtrl::sFlashThreadName("SwdlDevCtrlFlashWorkerThread");
 CSwdlString CEmergencySwdlDevCtrl::sDeviceName("");
 CSwdlString CEmergencySwdlDevCtrl::sUpdateFileName("/HBpersistence/SWDL/update.txt");

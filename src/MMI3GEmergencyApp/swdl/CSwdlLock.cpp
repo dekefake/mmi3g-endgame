@@ -1,6 +1,6 @@
-#include "swdl/CSwdlMutex.hpp"
+#include "swdl/CSwdlLock.hpp"
 
-CSwdlLock::CSwdlLock(CSwdlMutex& mutex)
+CSwdlLock::CSwdlLock(CHBMutex& mutex)
     : mMutex(mutex)
 {
     mMutex.lock(true);

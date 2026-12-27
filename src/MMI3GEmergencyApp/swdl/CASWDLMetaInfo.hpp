@@ -1,7 +1,7 @@
 #ifndef CASWDLMETAINFO_HPP
 #define CASWDLMETAINFO_HPP
 
-#include "swdl/CSwdlMutex.hpp"
+#include "swdl/CSwdlLock.hpp"
 #include "swdl/CSwdlString.hpp"
 #include "swdl/CSwdlVector.hpp"
 
@@ -76,7 +76,7 @@ class CASWDLMetaInfo
 {
 private:
     CMetaInfoSections mSections;
-    CSwdlMutex& mMutex;
+    CHBMutex& mMutex;
     Int32 mReserved;
     Int32 mImageIndex;
 
@@ -85,7 +85,7 @@ private:
     Int32 findSection(CSwdlString const& section) const;
 
 public:
-    CASWDLMetaInfo(CSwdlMutex& mutex);
+    CASWDLMetaInfo(CHBMutex& mutex);
     virtual ~CASWDLMetaInfo();
     Int32 parse(UInt8 const* pData, UInt32 size, Int32& line);
     void clear();

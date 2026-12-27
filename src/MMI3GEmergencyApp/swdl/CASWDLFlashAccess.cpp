@@ -1,9 +1,9 @@
 #include "swdl/CASWDLFlashAccess.hpp"
 #include "swdl/SwdlAssert.hpp"
 
-CSwdlMutex CASWDLFlashAccess::sCounterMutex(true, false);
-CSwdlMutex CASWDLFlashAccess::sSharedMemoryMutex(true, false);
-CSwdlMutex CASWDLFlashAccess::sFlashMutex(true, false);
+CHBMutex CASWDLFlashAccess::sCounterMutex(true, false);
+CHBMutex CASWDLFlashAccess::sSharedMemoryMutex(true, false);
+CHBMutex CASWDLFlashAccess::sFlashMutex(true, false);
 Int32 CASWDLFlashAccess::sNumFlashUsers = 0;
 Int32 CASWDLFlashAccess::sNumSharedMemoryUsers = 0;
 

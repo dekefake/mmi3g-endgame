@@ -13,7 +13,7 @@ extern char* yy_c_buf_p;
 extern char yy_hold_char;
 extern yy_buffer_state* yy_current_buffer;
 
-CSwdlString metaInfoToken;
+SMetaInfoToken metaInfoToken;
 
 void yy_load_buffer_state();
 void yy_delete_buffer(yy_buffer_state* pBuffer);
@@ -97,5 +97,5 @@ void resetMetaInfoScanner()
 {
     yy_init = 1;
     yy_delete_buffer(yy_current_buffer);
-    metaInfoToken = CSwdlString();
+    metaInfoToken.mText = CSwdlString();
 }

@@ -1,7 +1,7 @@
 #ifndef CASWDLFLASHACCESS_HPP
 #define CASWDLFLASHACCESS_HPP
 
-#include "swdl/CSwdlMutex.hpp"
+#include "swdl/CSwdlLock.hpp"
 
 class CASWDLFlashAccess
 {
@@ -11,9 +11,9 @@ private:
     Int32 mHasExclusiveSharedMemory;
     Int32 mHasExclusiveFlash;
 
-    static CSwdlMutex sCounterMutex;
-    static CSwdlMutex sSharedMemoryMutex;
-    static CSwdlMutex sFlashMutex;
+    static CHBMutex sCounterMutex;
+    static CHBMutex sSharedMemoryMutex;
+    static CHBMutex sFlashMutex;
     static Int32 sNumSharedMemoryUsers;
     static Int32 sNumFlashUsers;
 

@@ -258,7 +258,6 @@ split src/MMI3GApplication/hb/hbListCopyPlain.cc
 split src/MMI3GApplication/hb/hbListInsertInst2.cc
 split src/MMI3GApplication/hb/retCtorAV9.cc
 split src/MMI3GApplication/hb/smallAV10b.cc
-split src/MMI3GApplication/hb/staticInitEvTimeAll.cc
 split src/MMI3GApplication/hb/staticInitEventAll.cc
 split src/MMI3GApplication/hb/staticInitHelpers.cc
 split src/MMI3GApplication/hb/switchNameAll.cc
@@ -358,8 +357,8 @@ split src/MMI3GEmergencyApp/swdl/CSwdlFileAccessEvent.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlFlashHandle.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlFlashParam.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlFlashWorker.cpp
+split src/MMI3GEmergencyApp/swdl/CSwdlLock.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlMount.cpp
-split src/MMI3GEmergencyApp/swdl/CSwdlMutex.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlProcessEvent.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlString.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlTimer.cpp

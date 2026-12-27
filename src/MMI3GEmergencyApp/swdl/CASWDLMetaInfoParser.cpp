@@ -6,7 +6,7 @@ Int32 scanMetaInfo(CSwdlString* pToken, CASWDLMetaInfoParser*)
     Int32 token = scanMetaInfoToken();
     if (pToken != 0)
     {
-        *pToken = metaInfoToken;
+        *pToken = metaInfoToken.mText;
     }
     return token;
 }
