@@ -331,7 +331,7 @@ void CSPHNavAudiNG3Impl::processEventNavDevCtrl(const CNavAppEvent &event)
             if (trace.isEnabled(64))
                 trace.debug(sRGNextManeuverDescriptorKombiDisplayRouteOptionsChangedHan);
             m_routeOptionsState &= ~2;
-            if (bytes.count() == 0 && m_4912) {
+            if (bytes.count() == 0 && m_isRgActive) {
                 if (trace.isEnabled(64))
                     trace.debug(sRGNextManeuverDescriptorKombiDisplayReplaceNoSymbolWithNoI);
                 bytes.append(1);
