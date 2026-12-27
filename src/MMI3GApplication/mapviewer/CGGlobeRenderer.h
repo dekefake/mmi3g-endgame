@@ -1107,7 +1107,7 @@ public:
     void clear() __asm__("FUN_092e1ed8");
     void finishRender() __asm__("FUN_092e79d8");
     int renderTiles(CGGRTile *const *tiles, unsigned count, const CGGlobeCamera *const camera, int unknown, int isRedrawForced, SGGlobeStyles *styles) __asm__("FUN_092eadf8");
-    int renderStripes(const CHBList<CGGRTile *> &tiles, const CHBList<CScreenPoint> &cells, float scale, int &changes, int kind, int pass, signed char &remaining) __asm__("FUN_092e9588");
+    int renderStripes(const CHBList<CGGRTile *> &tiles, const CHBList<CScreenPoint> &cells, float scale, int &changes, signed char kind, int pass, signed char &remaining) __asm__("FUN_092e9588");
     void drawTexturedFaces(const SGFaceCenter &center, float radius) __asm__("FUN_092e425c");
     void doNaming(CGGRTile *const *tiles, int count, const SGGlobePoint &offset) __asm__("FUN_092e49f0");
     void setView(const SGGlobeHeightArea &area, unsigned count, CGGRTile *const *tiles, const CGGlobeCamera &camera, int changes) __asm__("FUN_092e5074");
