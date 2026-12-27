@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-gcse */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 struct ga_mb {
     int x0;
     int type;
@@ -63,40 +63,40 @@ struct ga_parser {
     ga_ctx c;
     char padc[0x7e0c - 68 - sizeof(ga_ctx)];
     ga_bits bs;
+
+    int DecodeDecision(int ctx) __asm__("FUN_081d99c0");
 };
 
 extern const unsigned char ga_lps[64][8] __asm__("ga_lps");
 __asm__(".set ga_lps, 0x082bad2c");
 
-int ga_decision(ga_parser *p, int ctx) __asm__("FUN_081d99c0");
-
-int ga_decision(ga_parser *p, int ctx)
+int ga_parser::DecodeDecision(int ctx)
 {
-    ga_ctx *c = &p->c;
+    ga_ctx *c = &this->c;
     unsigned char *s = c->st[ctx];
     int range = c->range;
+    int value = c->value;
     int state = s[0];
     int bit = s[1];
-    int value = c->value;
-    const unsigned char *row = ga_lps[state];
-    int lps = row[(range >> 15) - 4] << 9;
+    const unsigned char *const row = ga_lps[state];
+    int lps = ga_lps[state][(range >> 15) - 4] << 9;
     range -= lps;
     if (value < range) {
         s[0] = row[5];
-        if (range <= 0x1ffff) {
-            if (!((value & 0x1ff) == 0x100)) {
-                c->value = value * 2;
-                c->range = range * 2;
-            } else {
-                range *= 2;
-                p->bs.pos += 8;
-                value += p->bs.data[p->bs.pos >> 3] * 2 - 255;
-                c->range = range;
-                c->value = value * 2;
-                __asm__ volatile ("" : : "r" (value));
-            }
-        } else {
+        if (range > 0x1ffff) {
             c->range = range;
+            return bit;
+        }
+        if ((value & 0x1ff) == 0x100) {
+            ga_bits *b = &bs;
+            value += b->data[b->pos >> 3] * 2;
+            value -= 255;
+            c->range = range * 2;
+            c->value = value * 2;
+            b->pos += 8;
+        } else {
+            c->value = value * 2;
+            c->range = range * 2;
         }
     } else {
         s[0] = row[4];
@@ -106,17 +106,15 @@ int ga_decision(ga_parser *p, int ctx)
         value -= range;
         range = lps;
         do {
-            if (__builtin_expect(!!((value & 0x1ff) == 0x100), 0)) {
-                value += p->bs.data[p->bs.pos >> 3] * 2 - 255;
-                p->bs.pos += 8;
+            if ((value & 0x1ff) == 0x100) {
+                ga_bits *b = &bs;
+                value += b->data[b->pos >> 3] * 2 - 255;
+                b->pos += 8;
             }
-            value *= 2;
-            range *= 2;
-            __asm__ volatile ("" : : "r" (value));
+            value <<= 1;
+            range <<= 1;
         } while (range <= 0x1ffff);
-        { register __typeof__(c) c_h __asm__("r4") = c;
-        c_h->value = value;
-        }
+        c->value = value;
         c->range = range;
     }
     return bit;

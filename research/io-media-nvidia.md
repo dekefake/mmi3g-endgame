@@ -1854,8 +1854,6 @@ they wait for a separate agent with a fresh approach.
   `j` for the run-length and rectangle loops; with its own counter the run-length loop swaps `i` and the hoisted
   `0x7e0c` in r9/r10.
 - Parked in `park/`:
-  **Hard-parked.** Rounds h3, h10, m3, m5, m6, m8, m9, m10, m11. `nv_h264_cabac_decision.cc` (`FUN_081d99c0`: one more
-  saved register),
   **Hard-parked.** Rounds b24, h2, h4, neon4. `nv_h264p_mb_pred_cabac.cc` (`FUN_081d20a0`, CABAC mb_pred, 105 of 496, zero asms; was 273/286):
   using `#define c (&p->ctx)`, declaring `int i = 0;` before `if (fy_part_pred(t, 0) != 6)`, writing the `ref_l0` loop as `for (; i < ...; i++)`
   and `ref_l1` as a `t1: if (i < ...) { ... i++; goto t1; }` loop matches the 20-byte frame (`p` r14, `t` @r15, `c` r12, `i` r11), `c`/`i`
