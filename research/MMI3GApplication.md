@@ -2532,12 +2532,14 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   `+2028`/`+2032` are the header's `date`/`time`, and its `clockActive`/`timeValid`/`dateValid` at `+2040..2048`
   the header's `networkPending`/`networkUp`/`networkReady`.
 - Parked: `088dbebc` (`COnOffPresCtrl` persistence response switch on `0x80000000..5` by key): only the `KeyHwInfo` case
-  differs: `&hwIndex`/`&variant` are in r11/r9 in the firmware, r9/r11 in ours, and the `hwIndex` load is one line early.
+  differs, by one line: the `hwIndex` load comes before the `extu.b` of the low byte. The registers match with `COnOffPresCtrl *const self` and
+  the reference to the variant bound after the high byte is read (`high = dataAt(1); VT &variant = self->m_1994; low = dataAt(2); low += high << 8;
+  t.info(text, self->m_1992, (unsigned short)(variant = low))`). Needs a `CHBString` behind `data` in `CPersistenceBroker`.
   Known shapes: a free function on `self`; `value` set in both the error and the read branch and tested after the join
   (else `&self->broker` is shared); `if (mode == 0 && ..) {} if (mode != 0 && ..) {}` in sequence; a `CPersistencySysListener *`
   local before `0903053c`, which returns int; `struct stat` declared for the whole case and again inside the mount branch;
-  `variant` a reference bound first, `dataAt(0)` through a byte local, the high byte as `unsigned short` of a signed char.
-  Ruled out: 2,400 orders and types of those references and locals.
+  the high byte as `unsigned short` of a signed char. Ruled out for the last line: types of the bytes and the sum, inline trace and
+  store helpers, `const` parameters (1,900 forms).
 
 ## Round mmi-r3 (0x846fdd4-0x86dab70, `famr3/`, `tools/famtpl/famr3_*.in`, `tools/genviewlistctor.py`)
 
@@ -2743,8 +2745,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 - Not functions of their own, skipped: `088a1638` starts inside the thunk before it;
   `088a8df8` is the static initialiser already in `hb/staticInitEventAll.cc`.
 
-## Engineering access (`eng/CEngineeringAccessPresCtrl*`, 0x8930000-0x8954000)
-
 ## Satellite tuner (`tuner/CSDARSTunerPresCtrl*`, 0x8956000-0x895c000)
 
 
@@ -2841,7 +2841,8 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
       instance `r2`), ours in getter order (result `r5`, device id `r6`, instance `r7`, description `r1`, data `r2`).
       The copy of the last validity that stands for the 2 is there. Ruled out: getter calls with description, data or
       result first, getters mixed with plain accessors, values and validities through separate accessors in eighteen
-      orders (38 lines off at best), twelve orders of the local declarations.
+      orders (38 lines off at best), twelve orders of the local declarations, helpers that take the five validities, and all 252 ways to
+      interleave the values in getter order with the validities in test order (19 at best; the registers of the first four validities match there).
       What the firmware's registers say: the values are loaded in the order result, device id, instance, description
       (the `add #N,r0` chain), the description validity is block-local and loaded while the `r1` value temporaries
       live (so it gets `r7`), data and result validities are loaded before the description value, device id and
@@ -2928,7 +2929,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 - `most/CHBLogFuncBase.h` has the shared vtable slots 0-18 (`CHBLogFuncBase`), the property slots 19-25 and the parameter
   lists; the error info stream of `sendError` is passed by value.
 - Parked: `08c6f830` (disconnect): firmware computes `&m_functions` at the loop head before the compare and saves an unused
-  `r12`; ruled out: `for`/`while` shapes, a reference to the list inside and outside the loop.
+  `r12`; ruled out: `for`/`while` shapes, a reference to the list inside and outside the loop, inline accessors for the count, the id and the step.
 - Parked: `08c60bd8` (CHBLogFuncPropArrayOfRecord GET check, otherwise the SET check on the get mask): only the `m_posY = 0` after
   `m_posX = posXOf(start)` differs, firmware loads the zero after the `m_posX` store (`r2`, offset in `r1`), ours before it;
   ruled out: statement orders, a zero local, conditions and one-pass loops around the pair, scopes of the loop variables.
@@ -3265,7 +3266,8 @@ Parked:
 - `08c7c6b8` (time of day with a zone from microseconds): 28 instructions. Needs the literal `zone * 3600000000ULL`
   (a constant at `09808108`, so its own file with `.rodata=09808108`), a separate u64 `local`, and
   `remainder(local, 1000000)` before `seconds = local / 1000000`. The firmware keeps a second copy of `zone` in `r6`.
-  Ruled out: about 80 forms of the divisions, helpers and locals.
+  An inline helper that takes `(total, hours &, minutes &, seconds &)` gives the spilled addresses of the bytes. Ruled out: about 80 forms of the
+  divisions, helpers and locals, and 900 forms of the zone product.
 - `08c7c970` (`CHBDateAndTime::set(date, time, zone)`): 11 instructions, register names only (8 with a u64 day count).
   The body is `daysOfDate(date) * microsecondsPerDay + time.toMicroseconds(zone)`. Ruled out: inline and reference
   multiply helpers, locals, operand order. Read from the dumps (draft `out/drafts/08c7c970.cc`, 22 lines): the firmware has the zero-extended day count as a 64-bit value in r1:r2 and the constant in r3:r4 (so `mov r8,r4` waits); ours leaves the day count to global (r6:r7) after local gave the constant r1:r2. Ruled out besides: signed 64-bit, the product in a local, the sum in two statements.
@@ -3425,9 +3427,6 @@ Parked functions, with the best attempt and what was ruled out:
     (ours shifts it in place for the key source, which gives it a second set and five references), then the key, then
     `this`; the original shifts a copy in `r1` and ranks key, `this`, `code`. Ruled out for the copy: eight forms of
     the inline source helper (`int`, reference, `unsigned short`, own local, `>>=`), open code with one reused variable.
-
-## Bluetooth controller and media services (0x89b0000-0x89cffff)
-
 
 ## Browser integration (0x839-0x83c, `browser/CHBEZWorkerThread_*.cc`)
 
@@ -3727,11 +3726,11 @@ Parked functions, each complete in logic; the differences are what is left after
 
 - Trail and terrain (`CGTrailController.cc`, `CGTerrainController.cc`):
   - `08ca16d4` `requestGetSingleContainer` (-16 +15): the firmware keeps `&accessor` in `r9` from the block's start. Ruled out:
-    references, pointers, inline setters, destructor forms.
+    references, pointers, inline setters, destructor forms, `const` on parameters and locals.
 - Gdb (`CGdb*.cc`):
-  - `08cad594` `CGdbRefTableCache::addReference` (7 lines): `r8`/`r9` of `this` and the count swapped; `-dg` shows an exact `6/36 == 5/30` global priority tie broken by lower regno (`this`). Inline `++m_referenceCount` breaks the tie (`5/27 > 6/33`) and fixes `r8`/`r9` but clobbers `r1` so `add #122, r1` becomes a pool load of `0x80`. Ruled out: count types, decrement, reference, next-index local, inline increment.
+  - `08cad594` `CGdbRefTableCache::addReference` (7 lines): `r8`/`r9` of `this` and the count swapped; `-dg` shows an exact `6/36 == 5/30` global priority tie broken by lower regno (`this`). Inline `++m_referenceCount` breaks the tie (`5/27 > 6/33`) and fixes `r8`/`r9` but clobbers `r1` so `add #122, r1` becomes a pool load of `0x80`. Ruled out: count types, decrement, reference, next-index local, inline increment, `const` on parameters and locals.
   - `08cadbb8` `CGdbRefCache::addItem` (7 lines): `r9`/`r10` of the trace info and the id swapped. Ruled out: index declared
-    early, item pointer, direct array access.
+    early, item pointer, direct array access. With an inline item setter 3 lines are left: `m_twid` is stored ahead of `m_wasUsed`.
   - `08cafa8c` `CGdbCluster::tileAt` (6 lines): `sts fpul` of the first quotient belongs in the second call's delay slot.
 
 ## Hydra client and controllers (0x8c8-0x8c9, `hydra/`)
@@ -3741,7 +3740,7 @@ Parked functions, each complete in logic; the differences are what is left after
   out).
 - `08c8f704` (`CGAtlasGetSurfaceContainersInAreaTask::deliver`): 4 lines left.
 - Parked: `08c949d4` (`CGGdbController::close`: same instructions, the index and the database's address swap r9 and r10; index types,
-  references, pointers, loop forms and an expanded reset ruled out).
+  references, pointers, loop forms, an expanded reset and `const` on parameters and locals ruled out).
 - Parked in the Lit classes: `08c9e8ec` (extended element information task: the container reference's address is shared between the test
   and the destructor, ours shares the address behind it; aliases, inline checks and cse/gcse flags ruled out).
 - Parked in the junction view: `080bf12c` (`CGMapSymbolicJVStyleDB::getTransformation`: everything but the lookup in the old value
@@ -3754,7 +3753,7 @@ Parked functions, each complete in logic; the differences are what is left after
 Differences are the number of instructions of the best draft that differ.
 
 - Order or scheduling only: `08cb03a4` 2, `08cb8a7c` route matcher constructor (one store) 1, `08cb1600` read 3, `08cbead4` 3, `08cb54d8` init_nach_laden 4, `08cd1eac` setValue (copy of
-  `this` later) 4, `08cc7830` restart 4, `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
+  `this` later) 4 (`const` on parameters tried), `08cc7830` restart 4, `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
   getDistance 5, `08cc4b38` reAlloc 9, `08cc11d4` converted route constructor 12, `08cba878`
   knot killer constructor (argument loads earlier) 14. Statement orders were searched.
 - `08cdf848`, `08cdf968` (`load` of `COrionIndexLoader` and `COrionContainerLoader`): one pair swapped, the firmware stores the context of the
@@ -3766,17 +3765,21 @@ Differences are the number of instructions of the best draft that differ.
   wrapper classes and copies of the pointer didn't give that.
 - One instruction more or fewer: `08cbe318`, `08cc3250`: an
   `extu.b` that only one side has, with `int`, `bool` and `|` forms of the test tried.
-- Same code, registers swapped: `08cb993c` getEndRoutePart (r8/r10, saved position and clip result) 6, `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48. Declaration
+- `08cb993c` getEndRoutePart 4: only the delay slot of the `bf` before the last visibility test, firmware `mov r13,r4`. 396 forms of the tail and
+  the loop were tried.
+- Same code, registers swapped: `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48. Declaration
   order, extra locals and `*const` were tried.
 - `08cd72e0` enter 80: `index` is spilled in the firmware and stays in a register in ours.
-- `08cd162c` search constructor 28: the members after the sub-objects are stored in another order; local search over it stopped there.
-- `08cb3e70` tile element iterator 14: the zero of the `short` at 12 is a separate constant.
+- `08cd162c` search constructor 3: order of the last member stores.
+- `08cb3e70` tile element iterator 5: the zero of the `short` at 12 is a separate constant.
 - `08cdb82c` 12: loop over array constructors tested at the bottom. `08cdbf04` 6: zero kept in r8.
-- `08cd1d74` loadTree 51 and `08cd3750` collectTexts 11: the flags word is loaded again for each bit.
-- Further away, structure right: `08cc7440` 26, `08cbc0a0` copyFrom 39,
+- `08cd1d74` loadTree 16: the first type and tile test stands before the `do` loop. The flags word loaded again for each bit is a getter that
+  shifts a copy in place (`unsigned f = flags; f >>= bit; f &= 1; return f;`).
+- `08cd3750` collectTexts 5: stack slots of three temporaries only, firmware location 0, end 8, start 16; ours has start 8 and end 16. Copies,
+  wrappers and nested temporaries didn't change it.
 
 - `08ccb53c` 6: `not; and #1` where ours gives `xor`. `08ccded8` 37: column address before the increment.
-- `08cd1d74` loadTree 51 and `08cd3750` collectTexts 11: the flags word is loaded again for each bit. `08cd2ce8` findCrossing 14:
+- `08cd2ce8` findCrossing 14:
   result variable folded in ours.
 - Further away, structure right: `08ccf6a4` 8, `08ccda44` 12, `08cd524c` 7, `08cd324c` 7, `08cc4e78` 16, `08ccc38c` 21, `08ccd97c` 23,
   `08cc7440` 26, `08cd14a0` 28, `08cb0964` loadDirectory 19,
@@ -3995,8 +3998,8 @@ Parked functions, each complete in logic; the number is the differing lines.
   0xa10 are set by an inline method of the second one, a `CGMemoryScope` spans the end, `080d1a40` returns `int`. Ruled out: flags,
   timer and mode wrapper classes, ways to write the viewport lookup.
 - Parked in the route classes: `08c9633c` (`handleNewRawPos`: the first two conversions keep the `long long` x and
-  the int y in spill slots, frame 248, ours 224), `08c917d4` (`getMatchedPositionOnRoute`: `this` and the index swap r13 and r14, the
-  routes and the trace r10 and r11).
+  the int y in spill slots, frame 248, ours 224), `08c917d4` (`getMatchedPositionOnRoute`, 22 lines: `this` and the
+  index swap r13 and r14; the vector accessor on the raw route instead of its data member fixed r10 and r11; 430 forms and `const` tried).
 - 64-bit literals (`08c8fbe0`, `08c8fdfc`) can be bound with a file per function and a layout line
   `<address> <path> .rodata=<literal>`, as `CGAtlasSurfaceContainerId.cc` does; not tried on these two.
 

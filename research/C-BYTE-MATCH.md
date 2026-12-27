@@ -15251,3 +15251,19 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **An address loaded again in a loop where ours shares it across iterations**: the loop has a second path to its head. `int isDone = 0;
   if (match) { ...; isDone = 1; } if (isDone) break;` gives it, where a direct `break` lets `gcse` share the address (`findTouchPoint`, 40 to 3).
 - `cmp/ge` in a loop test where ours has `cmp/gt`: the bound comes from an inline accessor (`i < databaseCount(manager)`).
+- **A register swapped with the trace context, or any two equal-priority registers swapped**: `const` on the parameters of an inline function or constructor
+  (`const CGnTraceContext *const context, const int level`) changes the reference counts and live lengths global-alloc sorts by. The parameters of
+  `CGnTraceAssert` and `CGTraceCheck` are all `const`; retry notes that say "trace context swapped". `T *const self` does the same for a real function.
+- **Local object and a value swapped in a call such as `text.format(fmt, list[i])`**: wrap it in an inline helper with the source first and the
+  destination second (`byteToString(list[i], text)`, `requestReadString` 31 to 0).
+- **Computations of both arms standing before the branch in the wrong order**: gcse hoists them in the order of their first occurrence in the function. Make
+  the arms compute them in that order; an inline helper that returns an object computes the address of the result before its own locals (`readFromStream`).
+- **A 1 (or 0) in a callee-saved register from the function's start, stored in places far apart**: a local such as `int received = 1;` at the top, used in one of them;
+  cse finds it for the other constants. A status copied to a second register after its test: it was read by a getter with an `int &validity` result parameter.
+- A test of `x | y` for one point and `x || y` for the next one, fields read from registers although the struct is in memory: two `int` locals whose addresses are taken
+  later, and an inline check that takes them by `const int &`.
+- An address computed long before its store but allocated ahead of others: bind the reference between the two calls that produce the value; sched2 moves it up.
+- 48 unexplained bytes of frame: a `char text[48]` for a switched-off trace, one per `case`.
+- One differing line that shows no difference: a branch target. Compare the raw bytes; a statement is on the wrong side of an `if`.
+- Skip loops in decoders: `int next = i + count; if (next > index) break; i = next; reader.skip(count);`.
+- `extu.b` missing in `(code ^ 1) & 1`: an inline helper that returns `int` and keeps the value in a `const unsigned long long`.
