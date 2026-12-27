@@ -13587,3 +13587,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   is scheduled ahead of the arguments.
 - loop.c hoists a constant only while threshold * savings * life reaches the loop's insn count, so constants can move in
   the second pass and land after later ones. `-dL` prints "not desirable" and the insn counts.
+- cse keeps reusing a tested value (`ret == 0` as zero, `f8 == 1` as one) across calls until its variable is set again.
+  When the original loads fresh constants instead, one variable was reused: `ret = x->f8; if (ret == 1) { ret = f(...);`.
+- `mov.l =sym; mov.w =off; add` where ours has one `=sym+off` literal means the base was already in a pseudo from an
+  earlier block: an access before it, given as a symbol of its own, is really a field of the same struct.
