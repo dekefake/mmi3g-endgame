@@ -536,6 +536,7 @@
 080898a4 src/SSSProcess/memorecorder/recorder_start.c
 0808a534 src/SSSProcess/memorecorder/recorder_requests.c
 0808af30 src/SSSProcess/memorecorder/recorder_memos.c
+0808c0b4 src/SSSProcess/memorecorder/recorder_access.c
 0808c7f0 src/SSSProcess/memorecorder/recorder_deinit.c
 0808cdb0 src/SSSProcess/memorecorder/recorder_init.c
 0808e138 src/SSSProcess/saop/Saop_PreModeSwitchCallBack.c
