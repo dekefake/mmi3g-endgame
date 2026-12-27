@@ -87,3 +87,11 @@ void CG25DRenderer::drawTexturedFaces()
         glDepthMask(1);
     }
 }
+
+CGFaceOrder::CGFaceOrder(const SGGlobeVector &direction) : m_x(direction.m_x), m_y(direction.m_y)
+{
+}
+
+CGFaceOrder::CGFaceOrder(const CGFaceOrder &other) : m_x(other.m_x), m_y(other.m_y)
+{
+}
