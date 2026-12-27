@@ -4445,8 +4445,6 @@ Differences are the number of instructions of the best draft that differ.
 - `08d30f1c` (path block `>>`): the firmware loads the bit-field word at +20 before the value read into the frame, ours
   after it. Ruled out: signed and unsigned fields, the value `int`, `unsigned`, an array or a bit-field struct, a pointer or
   reference to the block, the mask written out on an `int` (gives the load order, but the `or` lands in the other register).
-- `08d344e4` (`CGMapView::setTarget`): only `r9`/`r10` (tile and `this`) are swapped, which makes the byte copy of the tile's layer one
-  `mov` longer. Ruled out: inline setters, a tile reference, `const` locals.
 - `08d345b4` (`CGMapView::dragCenter`): storing the scaled x and y in the member through a reference before the stack copy gives the head. Left:
   the address of the camera control is loaded after the step in the firmware, before it in ours, and the target is cleared later. Ruled
   out: 90 forms of the scaling, the step and the tail.
@@ -4998,7 +4996,8 @@ Differences are the number of instructions of the best draft that differ. The fl
 - Registers swapped: `08e823ac` initializeNobss (r9/r10; the settings value is read from
   0x987496c with `mov #188,r0; mov.l @(r0,r1)` in both branches) 62.
 - `08e83ad4` createChannelLock 14 (right size, `r9`-`r11` rotated: result, task, table), `08e8d96c`
-  checkHeader 13, `08e8401c` splitSeconds 32
+  checkHeader 13 (one `int i` for the driver, disc and count loops, a `goto failed` tail; only the count loop's registers r5-r7 are left,
+  right with `-fno-if-conversion` but then `count++` keeps its branch; 40 forms of the count ruled out), `08e8401c` splitSeconds 32
   (the year lives in the frame after the leap year test, one store and two loads).
 - `08e8a2e0` watchDebugLevel 35 with `-fno-gcse` and the wait in an inline function that returns the "still open" flag in a `for` over all
   opened files: all that is left is that the firmware keeps the addresses of three functions and of `g_isEnabled` in registers, which gcse does.
