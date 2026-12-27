@@ -527,19 +527,16 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CResMgr::init` (0x8083690, draft `CResMgr_init.cc`): 458 of 470. The devices are `CHfsDevice`s (0x230 bytes,
   ctor 0x80848e8, declared in `CResMgr.cc` as `CDevice`), built from the tables at 0x809a8f0 (sizes), 0x809a8fc
   (names IOS/MSQ/NOTIFY) and 0x809a908 (`/dev/ndr/cmd`, `msq`, `notify`), with the mount 0x809a8bc; the event at
-  +0xbc is a `struct sigevent` whose code is the timer pulse. Left: the original keeps `this` in r11 (ours r9)
-  and gives the `dispatch_create` failure its own epilogue.
+  +0xbc is a `struct sigevent` whose code is the timer pulse. The draft takes `notify` as
+  `iofunc_notify_t[3]` in `CDevice` and a 36-byte `CArray`; `CDevice *d = 0` outside the loop is what keeps `d` in
+  one register. Left (358 of 374 aligned, right size): the original compares `mMaxDevices` against a second zero before
+  the loop, gives the `dispatch_create` failure its own epilogue and moves the `CArray` constructor call to the end.
 - `hfs configure` (0x8083dd8, `parseConfig(dpp, file)`, draft `CResMgr_parseConfig.cc`): reads the HFS id file
   (`<id> <path> [A|B|C[U]|F|L[U]|S[U]|x] [+][W]`), adds each id to the tree 0x80a3d10, then attaches
   `/dev/ndr/name`, `/id`, `/debug/name` and `/debug/id` and registers "hfs-dump". The `W`/`+` flags are a
   `NodeInfo` in memory (GCC 3.4 does not split structs), which gives the original's 0x408 frame. 889 of 915: the
   original keeps `dpp` in the slot between `p` and that struct, ours after it, which shifts every frame access.
-- `CResMgr` `timerTick` (0x808327c, the pulse handler that unblocks clients after 5 s): 140 of 164;
-  the original fetches the virtual `count()` into r0 at each test where ours keeps it in a callee-saved register,
-  and keeps the device index in a stack slot. Reloading `mOcbs` at each use helped a little.
-  `io_read` (0x8082a98): 118 of 152 with the blocking code written twice as in the
-  original (`EAGAIN` or a `_RESMGR_NOREPLY` block); ours needs an 8-byte frame where the original uses 4.
-  `devctl` (0x8082d3c, dcmds 0xc0040502-0xc004050a on the IOS singleton 0x8049ea8 and a stack `CTransTel`,
+- `CResMgr`: `devctl` (0x8082d3c, dcmds 0xc0040502-0xc004050a on the IOS singleton 0x8049ea8 and a stack `CTransTel`,
   vtable 0x8090ee8, ctor 0x8064a00, dtor 0x8064a24): 59 of 438; the shapes are the `(buf != 0 && n > 0) != 0`
   test, each `CTransTel` call chain as one expression (`CIOS::instance()->iosRead(t.id(), t.type(), t.len(),
   t.payload(), &buf)`) and `ret_val` stored before `nbytes`. Left: the result variable gets frame slot 16 and

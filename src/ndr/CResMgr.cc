@@ -163,6 +163,43 @@ CResMgr::~CResMgr()
     }
 }
 
+int timerTick(message_context_t *ctp, int code, unsigned flags, void *handle)
+{
+    TList<CIOSObject *> *l = (TList<CIOSObject *> *)handle;
+    if (l == 0) {
+        debugErr("CResMgr::timerTick, no access to device list\n");
+        return 0;
+    }
+    for (int i = 0; i < l->count(); i++) {
+        CDevice *d = (CDevice *)l->objAt(i);
+        if (d != 0) {
+            d->mOcbs->lock();
+            for (int j = 0; j < d->mOcbs->count(); j++) {
+                DevOcb **p = (DevOcb **)d->mOcbs->at(j);
+                if (p == 0) {
+                    debugErr("CResMgr::timerTick (pOcb = 0)\n");
+                } else {
+                    (*p)->mutex.lock(-1);
+                    if ((*p)->rcvid != -1) {
+                        if ((*p)->blocked > 5) {
+                            debugErr("CResMgr::timerTick, client blocked for at least %d s, we're unblocking this client\n",
+                                     (*p)->blocked);
+                            MsgReply((*p)->rcvid, 0, 0, 0);
+                        } else {
+                            (*p)->blocked++;
+                        }
+                    }
+                    (*p)->mutex.unlock();
+                }
+            }
+            d->mOcbs->unlock();
+        } else {
+            debugErr("CResMgr::timerTick (pDeviceAttr = 0)\n");
+        }
+    }
+    return 0;
+}
+
 static void resmgrDestroy()
 {
     resmgr.~CResMgr();
@@ -199,6 +236,57 @@ int ioOpen(resmgr_context_t *ctp, io_open_t *msg, DevAttr *attr, void *extra)
     if (attr->nClients > 9)
         return EMFILE;
     return iofunc_open_default(ctp, msg, &attr->attr, extra);
+}
+
+int ioRead(resmgr_context_t *ctp, io_read_t *msg, DevOcb *ocb)
+{
+    CDevice *d = (CDevice *)ocb->ocb.attr;
+    int nonblock;
+    int ret = 0;
+    int status = iofunc_read_verify(ctp, msg, &ocb->ocb, &nonblock);
+    if (status != EOK) {
+        debugErr("CResMgr::io_read error in iofunc_read_verify (status = %d)", status);
+        return status;
+    }
+    if ((msg->i.xtype & _IO_XTYPE_MASK) != _IO_XTYPE_NONE)
+        return ENOSYS;
+    if (msg->i.nbytes < 0) {
+        ret = ENOMEM;
+    } else {
+        d->mQueue.lock();
+        if (d->mQueue.empty(ocb->handle) != 0) {
+            if (nonblock != 0) {
+                ret = EAGAIN;
+            } else {
+                ocb->mutex.lock(-1);
+                ocb->blocked = 0;
+                ocb->rcvid = ctp->rcvid;
+                ocb->m36 = msg->i.nbytes;
+                ret = _RESMGR_NOREPLY;
+                ocb->mutex.unlock();
+            }
+        } else {
+            ocb->m36 = msg->i.nbytes;
+            int n = sendReadReply(ctp->rcvid, d, ocb);
+            if (n == 0) {
+                debugCrit("io_read() error: we got no data, but mQueue.isEmpty signalled non-zero length\n", n,
+                          msg->i.nbytes);
+                if (nonblock != 0) {
+                    ret = EAGAIN;
+                } else {
+                    ocb->mutex.lock(-1);
+                    ocb->blocked = 0;
+                    ocb->rcvid = ctp->rcvid;
+                    ret = _RESMGR_NOREPLY;
+                    ocb->mutex.unlock();
+                }
+            }
+        }
+        d->mQueue.unlock();
+    }
+    if (msg->i.nbytes > 0)
+        d->attr.flags |= IOFUNC_ATTR_ATIME;
+    return ret;
 }
 
 int ioUnsupported()
