@@ -2944,9 +2944,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 - Parked: `08c6cd50` (CHBLogFuncCreateDataChannel::start: create a session, enter the mother channel, set the function id, select the
   result parameters, send): only the reload register of the initial `senderHandle = 0` differs, firmware `r0`, ours `r1`; ruled
   out: conditional and late initialisation, zero locals, early returns, nested conditions.
-- Parked: `08c57460` (CHBParaString::readFromStream, otherwise as `validateStream` plus a copy into a `CHBMessageStream`): one
-  instruction differs in the decoder call, firmware forms the temporary string's address (`add #32,r8`) before loading the
-  `CHBString::operator=` literal; needs `int length = read - 2` and a local `CHBString`; ruled out: temporaries, references, the test order.
 - Skipped: `08c53250`-`08c53e2c` (11 functions before the MOST framework) are browser text-style code.
 
 - `08784ef0` (`CPIPodPlayerPresCtrl` constructor: base `087ad560(this, config)`, `08463170(this + 32)`, four vptrs,
