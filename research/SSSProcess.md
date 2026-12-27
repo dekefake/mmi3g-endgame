@@ -131,13 +131,6 @@ live length` from a `-dl -dg` dump.
   its `cpd` copy to `@(116,r14)` and keeps the addresses of `StarRec_BStrReadChar`, `itostr`, `strlen` and `strcat` in
   r13/r8/r9/r8; ours keeps `cpd` in r12 and reloads the first address, which moves every later frame offset by 4. The
   `\\` and `/` scan needs an `(unsigned char)` cast; the section length test is `if (n == 11) ... else if (n == 12)`.
-- `SaopChain_Create` (`0808fa64`): 363 of 1579. `if (bad argument) ret = 1; else { ... final block }`, the chain allocated
-  inside the `else`; seven helpers inlined in this order: format (`SaopChain_ParseFormat`, `SaopFormat_Set`), PaCo, devices
-  (name copy, `SaopDevice_Create`, end callback), channel binding (`found != 1` loop), converter (two `calloc`, a three
-  field parser with limits 50000, 2000 and 1, `StarRec_CC_Init`, a per channel input search and `StarRec_CC_ChannelAdd`),
-  latency (`double` maths, `chain->f16 = (unsigned int)(...) + 1`). The helper at `08091e38` creates the format, the one at
-  `08092624` returns a device's channel ids. Left: every helper's `err` is on the stack in ours and in a register in the
-  original, the zero inits read `ret` back from its slot in another order, and the first `ret = 7` arms are not shared.
 - `SAIP_SyncThread` (`08095158`): 746 of 1702, structure only. Helpers inlined: start message (data and reference
   channel, four header setters each), recognition data, hands-free data (takes the 16 byte header the thread got from
   `StarRec_CC_InputProcessing`), the `switch (saip->state)` over them, AMX packet reset and release, packet handling. The

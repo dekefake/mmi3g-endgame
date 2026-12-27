@@ -562,6 +562,7 @@
 0808f7b0 src/SSSProcess/saop/SaopChain_CallEndCbs.c
 0808f858 src/SSSProcess/saop/SaopChain_Abort.c
 0808f924 src/SSSProcess/saop/SaopChain_Free.c
+0808fa64 src/SSSProcess/saop/SaopChain_Create.c
 080907e8 src/SSSProcess/saop/SaopChain_Stop.c
 08090854 src/SSSProcess/SCLList_1100.c
 080908bc src/SSSProcess/saop/SaopChain_Switch.c
