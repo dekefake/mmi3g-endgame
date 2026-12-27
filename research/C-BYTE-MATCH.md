@@ -14308,3 +14308,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   the source (`goto check; pad: ...; check: if (...) goto pad;`), with `__builtin_expect` putting the blocks back in the original's order. A
   load that PRE moves into a jump arm goes away when the field is a union member, since the loop's store then kills it (`nvma_ring_term.cc`,
   17 to 0 after twelve parked rounds).
+- **Sweep the branch expectations of a draft whose flow already matches**: `__builtin_expect` 0 and 1 on every `if`, then again on the best.
+  Two block frequencies can reverse a global-allocation swap that no extra reference explains (`nvdsp_call_free.cc`: `err` unlikely after the
+  first switch, `err == 0` likely after the ioctl, 99 to 58 to 0).

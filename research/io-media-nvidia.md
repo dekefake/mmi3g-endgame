@@ -1192,12 +1192,6 @@ they wait for a separate agent with a fresh approach.
   `d_082c53a3` (+0x18b/+0x1b5 query/program param tables, +0x1c9 lock, +0x1d9 closed flag). 64-bit zero pairs come
   from a `long long` field or union; `{0}` plus an explicit field store; struct copies to load both words before
   storing.
-- `FUN_08157640` (`park/nvdsp_call_free.cc`, 99 of 592, normalized 15, block structure exact): the 87 before had the unlock
-  of the first `case 13` in the wrong arm. One more reference to `cmd` (8, an asm placeholder) gives 48 and the right registers for
-  `cmd` and the client; op copies, casts and an inline store of `q.cmd` add none. Left is one swap, `cmd` in r8 and the client in r9
-  (ours the other way), and what follows from it. The client variable is shared by all four lookups and the last loop, or the
-  copies of the lookup result go away; that gives it priority 716 against `cmd`'s 399 (7 references). Ruled out: every other sharing
-  of the client and handle variables, the lookup in the condition or tested before the copy, helpers per case, `int cmd`, extra or split cases.
 - `FUN_081596e0`'s reply check keeps `ev | low` in a
   variable and ORs `0x80`/`0x40` at each use; `0x80 | ev | low` in a variable sets r12 before the `m->id` load. The map
   entry's start/end are `char *` (as `unsigned` the stores schedule differently); a `const` length parameter keeps regmove from adding into it.

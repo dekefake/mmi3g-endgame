@@ -135,7 +135,7 @@ int nvdsp_call_free(unsigned int cmd, void *p)
         break;
     }
     }
-    if (err)
+    if (__builtin_expect(err != 0, 0))
         return err;
     char *d = q.data;
     q.cmd = cmd;
@@ -143,7 +143,7 @@ int nvdsp_call_free(unsigned int cmd, void *p)
     if (n)
         memcpy(d, p, n);
     err = nvdsp_req_ioctl(fd, 0xc3bc0523, &q, len, p, n);
-    if (err == 0)
+    if (__builtin_expect(err == 0, 1))
         err = q.result;
     if (err)
         return err;

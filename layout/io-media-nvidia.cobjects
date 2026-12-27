@@ -1365,6 +1365,7 @@
 08156da0 src/io-media-nvidia/nvma_bsurf_upload.cc
 08157060 src/io-media-nvidia/nvma_obj6_destroy.cc
 081570c0 src/io-media-nvidia/nvdsp_call.cc
+08157640 src/io-media-nvidia/nvdsp_call_free.cc
 08157ae0 src/io-media-nvidia/nvdsp_rm_query.cc
 08157de0 src/io-media-nvidia/nvdsp_msg_write.cc
 08157f20 src/io-media-nvidia/nvdsp_fw_load.cc
