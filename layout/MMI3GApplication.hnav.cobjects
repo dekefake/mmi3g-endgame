@@ -11085,6 +11085,7 @@ split src/MMI3GApplication/diag/CRBDiagQueue.cc
 split src/MMI3GApplication/diag/CRBDiagServiceEntry.cc
 split src/MMI3GApplication/diag/CRBDiagBlockFactory_receive.cc
 split src/MMI3GApplication/tvhi01/ITVHI01Manager.cc
+split src/MMI3GApplication/tvhi01/CTVHI01AudioRegistration.cc
 split src/MMI3GApplication/diag/CRBDiagBlockFactory_route.cc
 split src/MMI3GApplication/diag/CRBDiagTable_checkText.cc
 split src/MMI3GApplication/diag/CRBDiagPass_convert.cc
