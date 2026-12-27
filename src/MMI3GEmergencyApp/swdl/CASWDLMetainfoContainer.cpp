@@ -100,7 +100,7 @@ bool CASWDLMetaInfo::getLinkedSection(CSwdlString const& section, CSwdlString& l
     return findLink(section, link, links);
 }
 
-Int32 CASWDLMetaInfo::findNextImage(CSwdlString const& device)
+Int32 CASWDLMetaInfo::findNextImage(CSwdlString device)
 {
     CSwdlLock lock(mMutex);
     CSwdlString type("ImageLayout");

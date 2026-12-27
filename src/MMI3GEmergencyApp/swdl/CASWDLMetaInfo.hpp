@@ -90,7 +90,7 @@ public:
     Int32 parse(UInt8 const* pData, UInt32 size, Int32& line);
     void clear();
     void resetImageIndex() { mImageIndex = 0; }
-    Int32 findNextImage(CSwdlString const& device);
+    Int32 findNextImage(CSwdlString device);
     CSwdlString getImageName(Int32 section) const;
     CSwdlString getValue(Int32 section, CSwdlString const& key) const;
     CSwdlString getSection(Int32 index) const;
