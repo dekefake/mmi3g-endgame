@@ -4751,19 +4751,9 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 - Parked `08f52558` (`CValue::updateValue`): only the order of the switch blocks differs; the firmware has zero, Int/Long/ULong, UShort, Float,
   SByte, UByte, Short. 720 case orders and forms of guard and break ruled out.
-- Parked `08f56a20` (`CNdrMutex::waitFor`): the firmware keeps only the address of `pthread_mutex_lock` in a register over the loop, ours the
-  constants too. 46 forms of the loop ruled out.
 - Parked `08f56af4` (`CNdrMutex::lock`): `r10` and `r11` swapped between the id and the thread. 144 variants ruled out.
-- Parked `08f57d58` (`CNdrTelegram::resize`): scratch registers rotated from the `hbFree` call on. Early or single return, the length computed
-  once or twice and both directions of the size test ruled out.
-- Parked `08f57e80` (`CNdrTelegram::append`): the firmware loads the -1 before the first test and shares it for both null tests, and `r10`,
-  `r11`, `r12` are rotated. 90 variants ruled out.
-- Parked `08f581ec` (`CNdrTelegramBuffer::append`): layout equal with an early `return -1`, but the length and the data swap `r11` and `r12`; with a
-  single exit the registers are right and the error exits differ.
 - Parked `08f58660` (`CNdrTelegramList::removeAt`): the second word of the next entry is read through its own pointer (`mov r6,r0; add #8,r0`).
   Struct copies, `memcpy` and inline copy helpers ruled out.
-- Parked `08f57480` (`CSocketBase::receive`): scratch registers rotated from the read of `*length` on, and the load of `recv` one place early.
-- Parked `08f555e4` (`CClientSocket::init`, one insn): the second message address belongs before the branch, ours sits at its target.
 - Parked `08f55648` (`CClientSocket::open`): the result is `subc; not; and` (as in `CClientSocket::write`), ours a branch. 56 variants ruled out.
 - Parked `08f5574c` (`CClientSocket::waitForData`): the firmware loads the shift count -5 twice, ours keeps it in `r13`.
 - Parked `08f53b68` (`CLibNdr::open`): the result variable is in `r12` and set to -1 after the shared error trace, the block order differs. 30

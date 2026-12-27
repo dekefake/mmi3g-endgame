@@ -23,6 +23,8 @@ HostEntry *gethostbyname(const char *name);
 extern const char sConnect[] __asm__("s_0992eb1c");
 extern const char sConnected[] __asm__("s_0992eb40");
 extern const char sConnectFailed[] __asm__("s_0992eb5c");
+extern const char sNoSocket[] __asm__("s_0992eb88");
+extern const char sNoConnection[] __asm__("s_0992ebc0");
 
 enum { StreamSocket = 1, InternetFamily = 2, TcpProtocol = 6, ConnectTimeout = 5000 };
 
@@ -93,4 +95,18 @@ int CClientSocket::connect(const char *host, int port, int timeout)
         memcpy(&address, *entry->m_addresses, sizeof address);
     }
     return connect(&address, port, timeout);
+}
+
+int CClientSocket::init()
+{
+    int result = 0;
+    if (create()) {
+        if (!connect(m_host, m_port, ConnectTimeout))
+            ndrTraceError(sNoConnection);
+        else
+            result = 1;
+    } else {
+        ndrTraceError(sNoSocket);
+    }
+    return result;
 }
