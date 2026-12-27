@@ -4194,7 +4194,6 @@ Where only the count of differing lines is given, the function has the right str
   child index lives in a frame slot, and `child <= n && offset` are two branches.
 - `CNavTreeReader::selectPoint` (08f3eaf8), one draft with an asm helper for the bit reader (`add; extu.b; tst; bf.s; swap.b; mov.b @+;
   bra; rotcl; shlr; movt`); the bit buffer and the data pointer must stay in registers, references put them in the frame.
-- 08f3e800 is a function of its own (`SNavTreeArea::contains`) in the extent of 08f3e830, which only tail-calls it.
 
 ## NDR client library (0x8f514c0-0x8f58a00, `ndr/`)
 

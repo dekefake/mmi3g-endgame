@@ -43,6 +43,24 @@ int SNavTreeArea::overlaps(const SNavTreeArea &other) const
     return m_y + m_height > y;
 }
 
+int SNavTreeArea::contains(int x, int y) const
+{
+    if (x < m_x)
+        return false;
+    if (y < m_y)
+        return false;
+    if (x >= m_x + m_width)
+        return false;
+    if (y >= m_y + m_height)
+        return false;
+    return true;
+}
+
+int CNavTreeReader::contains(int x, int y) const
+{
+    return m_area.contains(x, y);
+}
+
 int CNavTreeStack::current(SNavTreePosition &position)
 {
     if (m_size > 0 && m_depth < m_size) {
