@@ -14027,3 +14027,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   position. The virtual function takes the object the receiver was read from.
 - **An address step ahead of the first of several clears that no store order gives**: the clear is an inline member of a struct without a
   base class. The same statements in a derived struct, or written out, schedule differently (MMI3GApplication `CGDrawJob::generateRoute`).
+- **A call's arguments load in the other order (`mov.l @r11,r5` ahead of `mov r8,r4`) although everything else matches**: the callee is
+  `const`. GCC finds that by itself for a helper (code to name, state to string) that the original file defined further up; from another
+  source declare it `__attribute__((const))` (`pure` if it reads memory). MMI3GApplication `CSGExternalMediaPlayerDevCtrl::devctl`.

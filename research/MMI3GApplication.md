@@ -3210,9 +3210,6 @@ Parked:
   - `08fa60cc` (`CGSwdlIpcWorker::init`): ours hoists the `CHBTrace` destructor address of the last two exits into `r12`, the
     firmware loads it at each exit. Ruled out: `else if`, no early returns, inverted tests, a scoped block, event and result
     locals, `-fno-gcse`, `-fno-gcse-lm`, `-fno-cse-follow-jumps`, with and without the aliasing and rerun-cse flags.
-  - `08f91080` (`CSGExternalMediaPlayerDevCtrl::devctl`, a switch over the client request codes): all but one pair matches: the
-    code argument of `eventName(command->m_code)` loads before `mov r8,r4`, ours after. Ruled out: locals, `const` and
-    reference parameters, `volatile`, enum/struct arguments, free function, inline getters.
   - `08f90cb4` (`CSGExternalMediaPlayerDevCtrl` constructor): `r8`/`r9` swapped between the configuration and the notification
     pointer of the `createConsumer` call. Ruled out: locals for either argument, inline casts, a consumer local or reference.
   - `08fbeb2c` (`CtemicBthsApi::getCallid`): the zero for the `value` slot sits in `r0` and is stored right before the
