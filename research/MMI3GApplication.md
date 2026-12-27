@@ -3652,15 +3652,12 @@ Parked functions, with the best attempt and what was ruled out:
   Retested, now with the same slots and all code equal but two allocations: the settings are not `const` (reloaded per use), the done
   flag is set in the success and in the failure arm, the start flag is tested through `isSet(const int &)`, and `-fno-gcse` keeps the
   accessor address in r8. Then `isIdle` is loaded twice (r9 in the original) and `&to` takes r9 from the done flag.
-- `CSNCNavRoute_NewTrip::writeRoute_NewTrip` (081ea9d0), registers and about 10 words: the address of the order (r14 + 4) is
-  built again for each use, GCC keeps it in r9 and moves `this` to r10; the first type loop is tested against the status
-  register. A 1280-byte local follows the order. Tried: the order as reference and at function scope, a loop around it,
-  the failure path as `else`, the message size in one and two steps (`size = length; size += 156` is right).
-  The form `mov #4,r4; add r14,r4` at each of the three uses is what reload emits for a pseudo that got no register, so
-  the address is one pseudo there too and all of r8-r13 were taken at that point; in ours the register of the data
-  buffer address (`this + 0x918`) is free by then and takes it. `this` and that buffer address also swap r9/r10, which
-  fits a buffer address that lives longer than ours. Ruled out: empty `while (0)` loops between the constructor, the
-  append and the trace (cse ends its path at a loop end, gcse shares the address again).
+- `CSNCNavRoute_NewTrip::writeRoute_NewTrip` (081ea9d0), one spot: the address of the order (r14 + 4) is built again for each of its three
+  uses (reload's form for a pseudo without a register), ours keeps it in r9, which swaps `this` and the data buffer. All blocks agree with
+  one `int result` that is 0, the location's `statFlag()`, 0 again and 1 once the data is stored, and a last `if (result > 0) { order }
+  else { sendError }`; `{ SRouteOptionsRequest unused; }` ahead of `count`, `detail`, `request`, `int code = 32`; the length written through
+  `int *data = &payload->m_length`, read behind it with `data + 1`. Also open: `size = 156 + length` gives `add r2,r0` for `add r0,r2`.
+  Ruled out: order as reference, copy, array, placement new or member; flags; loops around it.
 
 ## Navigation core, 0x8200000-0x8220000
 
@@ -3669,9 +3666,6 @@ Parked functions, with the best attempt and what was ruled out:
 - Parked `0821f6ac` (`CManeuverListCalculator::updateSegment`): same length, only the scratch registers (r0/r1/r2) of reloads differ from the
   first `addLink` on; flag sets, order of link, index and distance, and forms of the reverse bit (flag evaluated before the link) tried. The
   functions in front of it, separate or `const` locals and `const` parameters change nothing.
-- Parked `082028e8` (`CGrmRouteGuidance::check`): with `-fno-gcse` and "start requested and already running" as an `if` before the
-  `switch`, only a second `request == 1` test is left over; the firmware jumps past it. With gcse `this + 24` is shared and the
-  registers change. The plain `switch` has the right length and the arms in the wrong order.
 - `CRouteManager::getHRSectionsLevel1FromLevel0` (08200dac), only the order of argument moves at five calls: the firmware sets
   `r4` first and the constant in the delay slot, ours the other way round (`setOption(0)`, the two list getters, `execute`). The
   message, options and map display parameters are `const`. Tried: every mix of `const`, 26 single flags, the visitor through a

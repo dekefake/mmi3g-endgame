@@ -4698,6 +4698,7 @@ split src/MMI3GApplication/nav/CGrmJobPool.cc
 split src/MMI3GApplication/nav/CGrmDbmJobCorridor.cc
 split src/MMI3GApplication/nav/CGrmUtilities.cc
 split src/MMI3GApplication/nav/CGrmRouteGuidance.cc
+split src/MMI3GApplication/nav/CGrmRouteGuidance_check.cc
 split src/MMI3GApplication/nav/CNavCoordinate.cc
 split src/MMI3GApplication/nav/CNavCommandQueue.cc
 split src/MMI3GApplication/nav/grmOrderTypeName.cc

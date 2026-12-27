@@ -14791,3 +14791,5 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   Code that is equal except that the reload of a pointer comes earlier than a store wants `const` on the variable itself (`T *const p`),
   on the parameter and on a cast copy of it.
 - `value & 0xffff` as `and` with a register instead of `extu.w` had the mask in `const int &mask = 0xffff;`.
+- A `switch` that starts at its second comparison, behind an `if (request == A && ...) { ... }` block: the block sets `isDone = 1` and the
+  `switch` stands in `if (!isDone)`. gcse then threads every way into the `switch`; an `else` keeps the first comparison a second time.
