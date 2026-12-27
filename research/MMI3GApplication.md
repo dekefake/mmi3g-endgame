@@ -4605,8 +4605,7 @@ Differences are the number of instructions of the best draft that differ.
 - `08da6fa4` (228, default views of the map): the frame matches once the point, area and position types have copy constructors. The
   schedule of the settings block that is written twice differs; setters, a shared inline function, assignment orders and `-fno-gcse` tried.
 - The bodies layout is wrong for `08da15dc` (event handler of the navigation device listener): the `case` blocks `08da168c..08da1748` are in
-  no range. Under `08da90c8` it lists ten more functions that
-  start at `08da8824 08da8864 08da887c 08da8894 08da88ec 08da8924 08da89e0 08da8a44 08da8b58 08da9028`.
+  no range.
 
 - `082a2414` (`restartRoute`, 24 lines): the original keeps the address of the local position in `r8` across `readTwidPosition`. Scope, reference,
   pointer and inline forms, loop forms and `-fno-cse-follow-jumps` were tried.
