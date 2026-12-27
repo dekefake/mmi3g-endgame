@@ -2435,10 +2435,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - `0839556c` family (4): the original assigns the first argument `r9` among the callee-saved registers (store
     orders, references, a local base and two arguments as one `long long` tried).
 
-  - `082e5798` (`appendMexicanNumberForms`, the Mexican twin of `082e2714` in `nav/SpanishNumberSpeech.cc` with the
-    ordinal limit 12): 5 halfwords off; the original loads `mov #0,r13` just before the second number call, ours ahead
-    of the first branch. Ruled out: named locals, `bool`/`short`/`unsigned` parameters, `-fno-gcse`, without
-    `-fno-rerun-cse-after-loop`.
   - `082da4e8` (`appendPortugueseNumber`, called by `nav/PortugueseNumberSpeech.cc`): with `-fno-gcse` and one shared
     `ending` only registers differ; the original has ones in r10, tens in r8, ending in r9, ours r8, r9, r10. Ruled
     out: every declaration order of hundreds, tens, ones and ending.
@@ -2449,6 +2445,10 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     `for (short i = 0; i < n; i++) { short j; for (j = 0; j < i; j++) if ((p[i] & M) == (p[j] & M)) break; if (j == i) { count++;
     if (count > 8) break; } }` with a `const` copy of the pointer. Ruled out: 1,760 orders, types and flags.
   - `082c2ca4` (twin of `082c2bd0` in `nav/navVectorLists.cc`, no directions): 13 off with `-fno-loop-optimize`; the original keeps the `0` for
+
+  - `082c1fb0` (counts distinct ids, `& 0xffff7ffe`, stops above 8): 23 off; the original walks `targets` with two
+    pointers and masks the outer id once. Ruled out: `while`/`for`/`do` forms, an inline compare, loop flags.
+  - `082c2ca4` (twin of `082c2bd0` in `nav/navVectorLists.cc`, no directions): 14 off; the original keeps the `0` for
     the last stack argument in r8 and compares the count with it. Ruled out: pointer walk, a null local.
   - `082d1e20` (fill the maneuver copy, structs in `nav/navManeuverCopy.cc`): 9 off, the data pointer and the kept
     `memcpy` address swap r9 and r10. Ruled out: each store through `self` or through the data reference.
@@ -2689,9 +2689,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     that order but keeps the copy in `fr12`. Ruled out: the closing-use and `"=r"` forms of the dummy (they also swap the
     `fmov @r8,fr1` and `mov r9,r6` pair), a volatile barrier, the dummy after the constructor or tied to `this`,
     `-fno-omit-frame-pointer`, `-fcheck-new`, a reference or pointer to the ratio declared first, a trace reference.
-  - `0856f3e8` (`CPNavAudiNG3AppADRSM::processEvent`, class in `nav/CPNavAudiNG3App.h`): only the string load and
-    `mov r14,r4` after the second `status == 2` test are swapped, which also turns its `bf.s` into a `bf`. Ruled out on retry: the test as nested `if`, as early `return` and through a
-    local, and `-fno-regmove`, `-fno-cse-follow-jumps`, `-fno-if-conversion`, `-fno-thread-jumps`.
   - `09255f98`: float member copies; GCC moves the first load above the `r14`/`pr` pushes.
   - Skipped: mid-function entries (`0925641a` family of 12, `09256232` family of 6, `09375fc8`,
     `093c6994`, `093c76b0`), unmatched `add #-4,r15` (`0922cae4`),

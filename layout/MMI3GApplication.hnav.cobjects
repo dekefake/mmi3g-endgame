@@ -1444,6 +1444,7 @@ split src/MMI3GApplication/tuner/CGRequestActionHandler.cc
 split src/MMI3GApplication/tuner/CGEngineeringActionHandler.cc
 split src/MMI3GApplication/tuner/CGMasterActionHandler.cc
 split src/MMI3GApplication/tuner/CGExclusiveActionHandler.cc
+split src/MMI3GApplication/tuner/CGExclusiveFSM_abortSelectStation.cc
 split src/MMI3GApplication/tuner/CSeekThresholdFunction.cc
 split src/MMI3GApplication/tuner/CTVTunerPresCtrlConv.cc
 split src/MMI3GApplication/tuner/CTVTunerPresCtrlTriple.cc
@@ -4024,6 +4025,7 @@ split src/MMI3GApplication/most/CPDTCPNvidiaDSPResponse.cc
 split src/MMI3GApplication/most/CPDTCPNvidiaDSPDeviceInfoEvent.cc
 split src/MMI3GApplication/most/CPResourcePrioManagerDevImplCtor.cc
 split src/MMI3GApplication/most/CPAudi3GDiagnosticsProcessEvent.cc
+split src/MMI3GApplication/most/CPAudi3GDiagnosticsCtor.cc
 split src/MMI3GApplication/most/CHBDeviceSWDownloadExReadNotification.cc
 split src/MMI3GApplication/most/CHBDeviceSWDownloadExReplyFunctions.cc
 split src/MMI3GApplication/most/CPDTCPNvidiaDSPDeviceInfo.cc
@@ -6613,6 +6615,7 @@ split src/MMI3GApplication/nav/navRussianPhraseDispatch.cc
 split src/MMI3GApplication/nav/RussianStreetWordParts.cc
 split src/MMI3GApplication/nav/RussianNumberParts.cc
 split src/MMI3GApplication/nav/RussianNumber.cc
+split src/MMI3GApplication/nav/RussianNumberText.cc
 split src/MMI3GApplication/nav/RussianSpeech_init.cc
 split src/MMI3GApplication/nav/RussianLetterTest.cc
 split src/MMI3GApplication/nav/RussianStreetText.cc
@@ -10565,6 +10568,7 @@ split src/MMI3GApplication/tuner/CSPHAMFMTunerEngineeringStub_version.cc
 split src/MMI3GApplication/tuner/CSPHSDARSTunerStub_version.cc
 split src/MMI3GApplication/tuner/CTunerStationCopy.cc
 split src/MMI3GApplication/usb/CSGUSBSDC_processMediaLauncher.cc
+split src/MMI3GApplication/usb/CSGUSBSDC_ctor.cc
 split src/MMI3GApplication/timemanager/CSGTimeClockHBTime_adjust.cc
 split src/MMI3GApplication/timemanager/CSGTimeClockStaticInit.cc
 split src/MMI3GApplication/timemanager/CSGTimeClock_dtor.cc
