@@ -218,10 +218,10 @@ bool CASWDLScriptManager::isRunning()
     return true;
 }
 
-void CASWDLScriptManager::onTimer(UInt32 timerID)
+void CASWDLScriptManager::onTimer(CHBTimerEvent const& event)
 {
     TRACE_SCOPE(project_devctrl_swdl_CASWDLScriptManager_trace);
-    if (mTimer.isExpired(timerID))
+    if (mTimer.isExpired(event))
     {
         if (localTraceServerScope.isTraceFlagSet(0x40))
         {

@@ -80,7 +80,7 @@ public:
     virtual ~CEmergencySwdlDevCtrl();
     virtual UInt32 getServiceID() const;
     virtual void startUpdate(UInt8 const& hwIndex, UInt8 const& hwVariant);
-    virtual void onTimer(UInt32 timerID);
+    virtual void onTimer(CHBTimerEvent const& event);
     virtual void processEvent(CASWDLEmergencySourceEvent const& event);
     virtual void onFinished();
     virtual void onProgress(SSwdlProgress const& progress);

@@ -503,10 +503,10 @@ void CASWDLEmergencySource::onMediumMounted(CHBString mountPoint)
     notify(true);
 }
 
-void CASWDLEmergencySource::onTimer(UInt32 timerID)
+void CASWDLEmergencySource::onTimer(CHBTimerEvent const& event)
 {
     TRACE_SCOPE(project_devctrl_swdl_CASWDLEmergencySource_processEventTimer);
-    if (mTimer.isExpired(timerID))
+    if (mTimer.isExpired(event))
     {
         CHBString mountPoint;
         bool isMounted;
@@ -564,7 +564,7 @@ void CASWDLEmergencySource::onTimer(UInt32 timerID)
             printf("Medialauncher running %d, Timer amount %u", mIsMedialauncherRunning, mTimer.getRemaining());
         }
     }
-    else if (mCifsTimer.isExpired(timerID))
+    else if (mCifsTimer.isExpired(event))
     {
         CSwdlFileIn file;
         if (mCifsTimer.getRemaining() == 0)

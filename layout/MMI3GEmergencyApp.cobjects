@@ -242,7 +242,6 @@ split src/dev-irc/irc/GIrcLogEntryStreams.cc
 split src/dev-irc/smallFunctions.cc
 split src/dev-irc/staticInitObjects.cc
 split src/MMI3GApplication/hb/CDiagnoseSpeechClientBase.cc
-split src/MMI3GApplication/hb/CDiagnoseSpeechServiceClientBase.cc
 split src/MMI3GApplication/hb/CDmsStatement.cc
 split src/MMI3GApplication/hb/CHBString.cc
 split src/MMI3GApplication/hb/CHBStubBase.cc
@@ -313,6 +312,7 @@ split src/MMI3GApplication/swdl/swdlVersionFiles.cc
 split src/MMI3GApplication/swdl/swdlVersions.cc
 split src/MMI3GEmergencyApp/MMI3GEmergencyAppMain.cpp
 split src/MMI3GEmergencyApp/framework/core/containers/private/vectorInstances.cpp
+split src/MMI3GEmergencyApp/framework/core/itc/CHBTimer.cpp
 split src/MMI3GEmergencyApp/onoff/CEmergencyOnOffDevCtrl.cpp
 split src/MMI3GEmergencyApp/onoff/CGraphicsInterface.cpp
 split src/MMI3GEmergencyApp/onoff/COnOffIPC.cpp
@@ -324,6 +324,7 @@ split src/MMI3GEmergencyApp/swdl/CASWDLEmergencySource.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLFileAccess.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLFileSystemAdapter.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLFlashAccess.cpp
+split src/MMI3GEmergencyApp/swdl/CASWDLFlashFileSystemAdapterTarget.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLFpgaPersistenceInfo.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLMetainfoContainer.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLScriptManager.cpp
@@ -334,7 +335,9 @@ split src/MMI3GEmergencyApp/swdl/CGProgressCtrl.cpp
 split src/MMI3GEmergencyApp/swdl/CGSwdlFlashBase.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlDataSource.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlDataTarget.cpp
+split src/MMI3GEmergencyApp/swdl/CSwdlEventTimer.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlMutex.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlString.cpp
+split src/MMI3GEmergencyApp/swdl/CSwdlTimer.cpp
 split src/MMI3GEmergencyApp/swdl/SwdlRetry.cpp
 split src/MMI3GEmergencyApp/systemconfig/HBEmergencySystemConfig.cpp

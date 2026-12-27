@@ -1238,19 +1238,19 @@ void CEmergencySwdlDevCtrl::finishScripts()
     updateFpga();
 }
 
-void CEmergencySwdlDevCtrl::onTimer(UInt32 timerID)
+void CEmergencySwdlDevCtrl::onTimer(CHBTimerEvent const& event)
 {
-    if (mFileTimer.isExpired(timerID))
+    if (mFileTimer.isExpired(event))
     {
         CSPEmergencySwdlDevCtrlStub::setFileAccessDuration(30);
         CSPEmergencySwdlDevCtrlStub::setFileAccessStatus(true);
         mFileAccessTimer.start(5000, -1);
     }
-    else if (mFileAccessTimer.isExpired(timerID))
+    else if (mFileAccessTimer.isExpired(event))
     {
         CSPEmergencySwdlDevCtrlStub::setFileAccessDuration(getFileAccessDuration() + 1);
     }
-    else if (mScriptTimer.isExpired(timerID))
+    else if (mScriptTimer.isExpired(event))
     {
 #line 335
         HB_CHEAP_ASSERT(mpScriptManager != 0);

@@ -97,7 +97,7 @@ public:
     CASWDLEmergencySource(ISwdlMountListener* pListener);
     virtual ~CASWDLEmergencySource();
     virtual void processEvent(CSWDLMountEvent const& event);
-    virtual void onTimer(UInt32 timerID);
+    virtual void onTimer(CHBTimerEvent const& event);
     void setFileAccess(CASWDLFileAccess* pFileAccess);
     void setPath(CSwdlString const& path);
     void setUseSubDirs(UInt32 subDir);

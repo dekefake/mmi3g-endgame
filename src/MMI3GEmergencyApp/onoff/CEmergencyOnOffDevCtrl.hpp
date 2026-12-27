@@ -90,7 +90,7 @@ public:
     virtual void onFileAccessType(bool const& isOpen, EHBAttributeState const& state);
     virtual void onFileAccessName(CHBString const& name, EHBAttributeState const& state);
     virtual void onFileAccessDuration(Int32 const& seconds, EHBAttributeState const& state);
-    virtual void onTimer(UInt32 timerID);
+    virtual void onTimer(CHBTimerEvent const& event);
     virtual void processEvent(COnOffIPCEvent const& event);
 
 private:

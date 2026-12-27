@@ -518,19 +518,19 @@ void CEmergencyOnOffDevCtrl::writeResult()
     }
 }
 
-void CEmergencyOnOffDevCtrl::onTimer(UInt32 timerID)
+void CEmergencyOnOffDevCtrl::onTimer(CHBTimerEvent const& event)
 {
     TRACE_SCOPE(project_devctrl_onoff_COnOffDevCtrl_timerExpired);
-    if (mIpcTimer.isExpired(timerID))
+    if (mIpcTimer.isExpired(event))
     {
         sendCommand();
     }
-    else if (mResetTimer.isExpired(timerID))
+    else if (mResetTimer.isExpired(event))
     {
         mCommand.mRequest = 3;
         enableWatchdog();
     }
-    else if (mShutdownTimer.isExpired(timerID))
+    else if (mShutdownTimer.isExpired(event))
     {
         if (mShutdownTimer.getRemaining() < 30)
         {
