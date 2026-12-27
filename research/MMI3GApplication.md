@@ -3700,12 +3700,6 @@ Parked functions, each complete in logic; the differences are what is left after
   Ruled out: part and heading pointers at every position, references, both positions at function scope, single flags.
 - `082a3464` (`zfsc_look4scout`): `r11`/`r12` swapped around `scoutBreak` and the caller string, 29 lines; the `else` branch loads `&scoutBreak` again. 256 forms of the
   condition helper and the cse flags ruled out.
-- `0829e6d4` (`trystart_newweg`): 553 of 555, 52 lines, two without register names. Settled: `copyCosts` and `resetCosts` take one argument,
-  `setTmcStart(currentElement, 2)` two, the detour test is `length > 1999 && !isTurnPossible(...)`, `int length = 0;` stands behind
-  `clearDetour(...)`, `startStreet != routeList()->streetId(...)`, standard flags. Left: gcse shares the address of `08298b58`
-  between `clearDetour` and the detour body, and the address of `0829908c` between the top of the length loop and its end; the firmware loads
-  both again there, which shifts r9 to r12. Ruled out: loop forms (`do`, endless with `break`, `while`), five forms of the change test,
-  the body behind the loop with a flag, inline functions around every part of the detour block, `-fno-gcse` (23), the cse flags.
 - `08290fac` (`get_triangle_val`): only the inner search's registers (`r10`, `r11`, `r12` rotated between index, inner index and object
   pointer), 30 lines. Loop forms, `goto`, reference parameters and nine flags do not change it.
 

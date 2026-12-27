@@ -4353,6 +4353,7 @@ split src/MMI3GApplication/nav/dbmLoadingReduction.cc
 split src/MMI3GApplication/nav/dbmMemoryStatus.cc
 split src/MMI3GApplication/nav/zfscScoutFlags.cc
 split src/MMI3GApplication/nav/zfscControl.cc
+split src/MMI3GApplication/nav/trystartNewWay.cc
 split src/MMI3GApplication/nav/CRGIPD.cc
 split src/MMI3GApplication/nav/CManeuverRules.cc
 split src/MMI3GApplication/nav/CManeuverScreenList.cc

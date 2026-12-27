@@ -15260,3 +15260,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - A constant that is reloaded in the loop body although it is used only once (reload registers one step ahead from there on) is a
   spilled loop invariant: a local that is not `const` (`int time = RETRY_TIME;` before the loop).
 - The first load of a function scheduled between the register saves reads an object declared `const` (`extern CLog *const log`).
+- **A call address loaded again behind a join although an earlier load dominates it** (ours shares it in a call-saved register, which also
+  rotates the others): in the source some path came around that earlier load. A flag does it: `int hasDetour = 0; if (...) { ...; hasDetour = 1; }
+  if (hasDetour) { loop }`, where the jump over the test is threaded only after gcse and leaves no trace. Inside a loop the same goes
+  for `isStopped` set in the arms of an `if` and one `if (isStopped) break;` behind them.
