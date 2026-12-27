@@ -5022,10 +5022,10 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `092ae0c8` (`CGFaceRenderer::drawShadow`): the original keeps the address of the rotation matrix in a register and reloads the address of
   the matrix product function at each call, ours does it the other way round, which costs four bytes of frame. Ruled out: rotation as member or
   reference, named or temporary corners, assigned or constructed window positions, all single flags.
-- `0929194c`, `09291c98`, `09292ee0` (`CGMapNameStreetSign`: `placeSign`, `placeOnElement`, `placeFirst`): the code is complete, the reload registers
-  rotate differently (r3/r2 for our r2/r1) and the incoming arguments are stored in another order. With `-freorder-blocks
-  -fno-guess-branch-probability` the bodies match, but the early exits and one delay slot move, so the original has another block order before
-  register allocation. Ruled out: early return or nested tests, const parameters, index and element types, `goto` out of the loop, every single flag.
+- `0929194c`, `09291c98` (`CGMapNameStreetSign`: `placeSign`, `placeOnElement`): the instructions agree (362 and 450), the reload registers
+  rotate from the parameter stores on: the firmware never reloads through `r5`/`r6` in `placeOnElement`. Its sibling `placeFirst` matches in
+  `CGMapNameStreetSign_place.cc`. Shapes that are right: inline `isOnScreen` with `-right < 0 && -bottom < 0`, an inline collision check with the
+  anchor and size as references, `isPlaced` declared before the tile. Ruled out: `const` on every parameter.
 - `092aa284` (`CG3DGLModel::updateOutlines`): everything matches except the two copies of an edge's end points: ours keep their frame
   addresses in `r8`/`r9` across both branches, the firmware keeps `removeOutline` there and forms the addresses at each use. Ruled out:
   a struct, an array, references, by-value helpers, temporaries, scopes, all cse flags.
@@ -5038,8 +5038,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## POI texts and intersection zoom (0x8f28000-0x8f2ffff, `lwt/`, `nav/CGraIZ*`)
 
-- `08f28c30` (`CLocationItemReader::read`): the registers of the kind and the description swap (`r7`/`r3`) and `m_kind` is
-  stored with the offset in `r1`. Ruled out: int, short, const and reference kinds, setter helpers, a pointer local.
 - `08f28b38` (`LocationDescriptionTransformer::calcRefineByInclusion`): the firmware keeps the byte offset of the entry on the
   stack and adds the list base at each use, ours reduces to pointers. Ruled out: accessor, index, entry reference, 14 flag sets.
 - `08f2dfb4` (`CGraIZManDescGenerator::buildPointChunk`): only the loop index (`r12`) and the address of `putShort` (`r13`) swap.
