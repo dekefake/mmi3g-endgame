@@ -15217,3 +15217,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   every statement; a script that tries the declaration ahead of each top-level statement finds the place in 5 seconds (`CGProvider::overviewBoxAndScale`, 111 to 11).
   A maximum of two doubles with the compare the other way round is `!(b > a) ? a : b`. A scorer must also resolve `mova` constants: this one hid `-1.0`
   behind a `0.0` until `clscheck.py` looked at the bytes.
+- Float blocks: replay the firmware's arithmetic register by register before ordering statements. It shows the real expressions
+  (`-a * b / c` negates first, `-(a * b) / c` last) and which sums exist as locals of their own. Then load every matrix element
+  into a local, in the firmware's load order, and let a hill climb move whole statements.
+- Two swapped argument moves at a single call can mean another parameter order in the declaration: a `float` takes the same
+  register at any position, so `set(value, row, column)` and `set(row, column, value)` differ only in the order of the moves.

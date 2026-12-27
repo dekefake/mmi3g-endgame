@@ -4235,9 +4235,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   a local column count give the frame. The firmware tests the spilled integer flag itself; ours needs `(...) & 1` to keep it an
   integer, a plain `if` keeps a byte (36 lines), a separate `int` is threaded away (232). Ruled out: inline helpers, `bool`, comma,
   conditional and `switch` forms, dead values beside the test, `-fno-gcse`.
-- `0930fbe0` (`CG25DRenderer::renderCityModel`): everything but the projection matrix matches, 82 of 560 lines are order and registers
-  of its float arithmetic. The firmware computes the third row before the second and spills one value, ours two. Ruled out: about
-  3500 orders of the statements, locals or direct matrix reads, named quotients and sums, compound assignments.
 - `092dd3f8` (`CG3DBrunnel::collectKnots`: walks the edges from a knot, collects the knots in a list, recursive; edge by value):
   same length and instructions, only callee-saved registers differ: the firmware keeps the address of the edge list's `operator[]`
   in r13 through the loop and rebuilds `&next` each time, ours keeps `&next`. Ruled out: passing the edge without a local, loop as
