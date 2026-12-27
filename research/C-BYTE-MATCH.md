@@ -14541,3 +14541,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   there, blocks the bypass and is folded to one `tst` by combine later. `-fno-gcse` on the draft shows whether this is the cause.
 - Which side fills the delay slot of an early test follows the branch prediction: `if (a && !b) { … } else { … }` and the same code with
   a `goto` out of the first arm differ only there (both `CGraIZRouteExpander::expand`).
+- **The address of a function or the value of an expression is loaded again after an `if`, ours keeps it in a call-saved register**
+  although no path without the first load exists in the code: a status flag that is constant on every path (`int isReduced = 0;`, set to 1
+  in each arm, `if (isReduced) notify(1);`). Cse and gcse still see the path around, the jump bypass removes the test afterwards and
+  leaves no trace of the flag (`SotWayPointTracer::flushPending`).
