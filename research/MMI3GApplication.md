@@ -4368,9 +4368,9 @@ Differences are the number of instructions of the best draft that differ.
   - `08cfef10` (`CGPRFont::areCrossing`): only float registers differ in the two rotations. Plain `float`s, not `CGPRFFloat`; the four
     test vectors keep their own stack slots. Ruled out: coordinates as `int`, reused variables, factor and term orders, products as locals,
     `-=`/`+=` on the first product.
-  - `08eebd00` (`CISPosParkingPossibility::update`): the address of `getPath` is loaded again in the first case instead of staying in `r12`.
-  - `08ee7364` (`CISPosDemoRoute::read`): the firmware forms the address of the stack twid again in every round of the link loop. With
-    `m_links[i] & 1 ? 0 : 1` 18 lines differ, with `~m_links[i] & 1` only registers. Ruled out: helper functions, declaration orders.
+  - `08eebd00` (`CISPosParkingPossibility::update`), 5 lines: `getPath` is loaded again for the length case, and the store of the zero state is
+    not in the delay slot of its `bra`. The rest matches with the tests of attributes 40 and 44 written out, `!(length < 5.0f)` first and a switch on
+    0, 1 and 3. Ruled out: inline helpers for the tests and the length, `return` or `goto` after the zero, `__builtin_expect`, all flag sets.
   - `08ee78e0` (`CISPosDemo::match`): the firmware forms `this + 89` and `this + 90` after the branch and uses 8 bytes less stack; the weight
     test is `(weight < 0) & (path != 0)`. Ruled out: orders of the stores, a candidate pointer or reference.
   - `08cff580` (`CGPathStepperSpline` constructor, declared in `CGPathStepperSpline.h`): the four B-spline weight tables match when written as

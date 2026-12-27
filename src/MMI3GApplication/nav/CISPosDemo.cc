@@ -110,6 +110,61 @@ int CISPosDemoRoute::getNextLink()
     return link;
 }
 
+int CISPosDemoRoute::read(int isConnected)
+{
+    CRouteHandle route;
+    route.openCurrent();
+    if (route.check() || m_isLeaving)
+        return 0;
+    int link = route.getLink();
+    if (!link)
+        return 0;
+    m_offset = route.getOffset();
+    for (UInt32 i = 0; i < MaximumAmount; i++) {
+        m_links[i] = link;
+        link = route.getNextLink();
+        if (isConnected) {
+            if (m_isLeaving)
+                link = 0;
+            CISPosTwid twid(m_links[i] & 0xffff7ffe, ~m_links[i] & 1 ? 1 : 0);
+            CISPosJunctionPointer junction(twid);
+            if (junction.isValid()) {
+                IPathJunction *paths = junction.get();
+                for (short j = 0; j < paths->getAmount(); j++) {
+                    IPath *path = paths->getPath(j);
+                    if (path->getTwid().getVid() == twid.getVid())
+                        continue;
+                    if (path->getTwid().getVid() == (link & 0xffff7ffe))
+                        continue;
+                    if (path->getAttributes()->getClass() > 4)
+                        continue;
+                    if (!path->getAttributes()->get12())
+                        continue;
+                    if (path->getAttributes()->isClosed(1))
+                        continue;
+                    if (path->getAttributes()->get20())
+                        continue;
+                    if (path->getAttributes()->get52())
+                        continue;
+                    if (!m_isLeaving) {
+                        if (i > 7)
+                            continue;
+                    }
+                    if (!path->getTwid().isReverse())
+                        link = path->getTwid().getVid() | 1;
+                    else
+                        link = path->getTwid().getVid();
+                    m_isLeaving = 1;
+                    break;
+                }
+            }
+        }
+    }
+    m_index = 0;
+    m_last = route.getLastLink();
+    return 0;
+}
+
 inline short isSystemState(int flag)
 {
     return (onceControl(&systemState, 0) & flag) != 0;
