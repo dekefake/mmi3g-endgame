@@ -35,14 +35,21 @@ qnx_libgcc() {
 }
 
 qnx_stub() {
-    local sizes=/dev/null so
+    local sizes=/dev/null so versions
     [ "$1" = - ] || sizes=$root/layout/so/$1
     shift
     for so; do
         tac "$root/layout/so/$so" > "$so.spec"
-        "$root/tools/sostub.py" --sizes-from "$sizes" "$so.spec" "$so.s" > /dev/null
+        versions=()
+        if awk 'NF > 5 { found = 1 } END { exit !found }' "$so.spec"; then
+            versions=(--version-script "$so.map")
+        fi
+        "$root/tools/sostub.py" --sizes-from "$sizes" "${versions[@]}" "$so.spec" "$so.s" > /dev/null
+        if [ ${#versions[@]} -gt 0 ]; then
+            printf '\t.hidden %s\n\t.long %s\n' _DYNAMIC{,} _GLOBAL_OFFSET_TABLE_{,} >> "$so.s"
+        fi
         "${as[@]}" -o "$so.o" "$so.s" 2> /dev/null
-        "$ld" -EL -m shlelf_nto -shared -soname "$so" -o "$so" "$so.o"
+        "$ld" -EL -m shlelf_nto -shared -soname "$so" "${versions[@]}" -o "$so" "$so.o"
     done
 }
 

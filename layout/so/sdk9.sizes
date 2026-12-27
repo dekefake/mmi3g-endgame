@@ -1,3 +1,5 @@
 fclose 380
 gf_dev_attach 844
 resmgr_detach 360
+usbd_io 488
+usbd_setup_vendor 136
