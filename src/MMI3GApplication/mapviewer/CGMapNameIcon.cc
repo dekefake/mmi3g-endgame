@@ -194,3 +194,8 @@ void CGMapNameIcon::set(CGMapNameContext *view, const SGMapNameSource &source)
     m_layer = source.m_layer;
     m_state = source.m_state;
 }
+
+int CGMapNameIcon::isElement(unsigned long long tile, const unsigned short element)
+{
+    return tile == m_tile && element == m_element;
+}

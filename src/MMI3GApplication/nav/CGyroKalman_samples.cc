@@ -7,6 +7,26 @@ extern "C" float absolute(float value);
 extern unsigned short sampleCapacity __asm__("d_09a5fa00");
 extern unsigned short standstillLimit __asm__("d_09a5fa04");
 extern unsigned short isOffsetMeasured __asm__("d_09a5f9fc");
+extern const char g_moveNoGal[] __asm__("s_09a1bd34");
+extern const char g_moveTimeout[] __asm__("s_09a1bd4c");
+extern const char g_moveOff[] __asm__("s_09a1bd64");
+extern int isWheelChecked __asm__("d_09a5f9e0");
+
+enum { MovementTimeout = 2000 };
+
+void CGyroKalman::addSensors(const CSensorSampleTelegram &telegram)
+{
+    sensorPhalanx()->onGyroSample(telegram.m_value, telegram.m_angle);
+    if ((m_flags >> 3 & 1) && isWheelChecked && m_isMovementLeft) {
+        m_912 = 0;
+        m_908 = 0;
+        m_count690 = 0;
+        m_isStanding = 1;
+    } else if (sensorPhalanx()->isWheelMissing() && sensorPhalanx()->m_wheel.updateCount() > 1)
+        addMovingSample(CSample(telegram.m_angle, telegram.m_time, telegram.m_value));
+    else
+        addSample(CSample(telegram.m_angle, telegram.m_time, telegram.m_value));
+}
 
 void CGyroKalman::addSample(const CSample &sample)
 {
@@ -21,6 +41,32 @@ void CGyroKalman::addSample(const CSample &sample)
         m_lastValue = m_samples[m_firstSample].m_value;
         m_firstSample = (m_firstSample + 1) % sampleCapacity;
     }
+}
+
+int CGyroKalman::checkMovement(int isStanding)
+{
+    if (!isStanding) {
+        if (!checkSamples()) {
+            if (!m_movementStart) {
+                m_unmarkedCount++;
+                m_isMovementLeft = 1;
+                sensorPhalanx()->trace(6, g_moveNoGal, m_movementCount, m_unmarkedCount);
+            }
+            m_movementStart = m_angle;
+        }
+        if (m_movementStart) {
+            int elapsed = m_angle - m_movementStart;
+            if ((unsigned short)elapsed > MovementTimeout) {
+                sensorPhalanx()->trace(6, g_moveTimeout);
+                m_movementStart = 0;
+            }
+            isStanding = 1;
+        }
+    } else if (m_movementStart) {
+        m_movementStart = 0;
+        sensorPhalanx()->trace(6, g_moveOff);
+    }
+    return isStanding;
 }
 
 void CGyroKalman::processSamples()
