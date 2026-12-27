@@ -14,6 +14,8 @@
 #include "hblog.h"
 #include "sysregs.h"
 
+dma_state_t dma;
+
 static const cpu_info_t cpus[] = {
     { 0x10300700, 0xffffff00, 0x200, 0xffffff00, CPU_7785, 3, 12, "SH4A - 7785", "3rd cut or higher" },
     { 0x10300400, 0xffffff00, 0x200, 0xffffff00, CPU_7785, 2, 12, "SH4A - 7785", "2nd cut" },

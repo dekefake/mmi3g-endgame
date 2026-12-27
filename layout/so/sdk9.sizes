@@ -1,4 +1,3 @@
 fclose 380
 gf_dev_attach 844
-nanospin_calibrate 644
 resmgr_detach 360

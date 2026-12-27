@@ -4,6 +4,11 @@
 #include <hw/pci.h>
 #include <sys/iofunc.h>
 
+typedef struct {
+    struct pci_dev_info dev;
+    uint32_t reserved[8];
+} __attribute__((packed)) pci_info_t;
+
 extern int verbose;
 extern int poweron;
 extern int foreground;
@@ -14,12 +19,9 @@ extern int pci_server;
 extern void *fpga_handle;
 extern void *pci_handle;
 extern int resmgr_id;
-extern const int signals[];
+extern int signals[];
 extern void *status_buffer;
-extern struct {
-    struct pci_dev_info dev;
-    uint32_t reserved[8];
-} __attribute__((packed)) pci_info;
+extern pci_info_t pci_info;
 
 int io_open(resmgr_context_t *ctp, io_open_t *msg, RESMGR_HANDLE_T *handle, void *extra);
 int io_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb);

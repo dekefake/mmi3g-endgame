@@ -22,6 +22,9 @@
 #define MAX_MESSAGE 0x1000
 #define STATUS_LINE 30
 
+int signals[] = {SIGTERM, SIGINT, SIGHUP, SIGALRM, SIGQUIT, SIGABRT, 0};
+int resmgr_id = -1;
+
 int main(int argc, char *argv[])
 {
     resmgr_attr_t rattr;

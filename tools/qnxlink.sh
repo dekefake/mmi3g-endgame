@@ -25,6 +25,10 @@ qnx_libgcc() {
     shift
     for member; do
         libgcc34 "$member" "_$member" "$isa"
+        case $member in
+            movstr_i4|sdivsi3_i4|udivsi3_i4|set_fpscr) ;;
+            *) "${as[@]}" --isa="$isa" -o "_$member.o" "_$member.s" ;;
+        esac
         members+=("_$member.o")
     done
     rm -f libgcc.a
@@ -57,4 +61,8 @@ qnx_link() {
     shift
     "$ld" -EL -m shlelf_nto -dynamic-linker /usr/lib/ldqnx.so.2 -z now -z nocombreloc -o "$out" \
         crt1.o crti.o crtbegin.o "$@" crtend.o crtn.o
+}
+
+qnx_slog() {
+    "${as[@]}" --isa="$1" -o slog.o "$sdk/slog-1.17-nopic.s"
 }
