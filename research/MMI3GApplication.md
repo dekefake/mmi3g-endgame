@@ -4775,8 +4775,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   after `getOffset`. `08cc5c70` main directory load 11: delay slot of the last assert.
 - `08cbcd20` route tree way 10, register names only: the address of the bit reader's bit amount is in r7 in the firmware and in r1 in
   ours. Constructor, reset, setter, base class, reference and separate variables were tried.
-- `08ccd420` search pool range collection 7: the copy of `this` that fills the delay slot of the cancel test, and one `cmp/eq` operand
-  order in the loop test. Helper and pointer forms, both spellings of the test and the declaration orders were tried.
 - `08cc2aa8` checkRoutePart 40: from the test of the best candidate on, the spilled variables are loaded in other registers. All orders
   of the three best values and five forms of the test were tried.
 - `08ccb6cc` prepare 108: registers rotated (-1 and the column in r12, the columns in r13, the search in r8).

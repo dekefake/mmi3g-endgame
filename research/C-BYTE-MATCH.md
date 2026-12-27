@@ -14041,3 +14041,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **`a || b` stays two branches instead of `or`**: the right-hand variable's address was taken earlier in the source (reference argument).
 - **`shlr2 r0; and #1,r0` for a flag test (`xor #1` in between when negated) instead of `tst #4,r0`**: one inline function per flag that
   returns `(flags & 4) != 0`; a common `hasFlag(flags, flag)` gives `negc`, a bit field `and #4`.
+- A flag that is polled through a pointer may be `volatile int *`: the load is then no candidate for the delay slot of the null
+  test before it, which takes the first instruction of the target instead. All other code stays the same.
+- Struct copies by value of a two-word location (`DImode`) shift the scratch registers after them; mix a by-value and an `int`
+  version of the same small inline when only some places match.

@@ -11862,6 +11862,7 @@ split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/isdb/CISLitHouseNumber.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/isdb/CISLitRangeList.cc
+split src/MMI3GApplication/isdb/CISLitReadBlockRanges.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/isdb/CISLitCharacter.cc
 split research/C-BYTE-MATCH.md
