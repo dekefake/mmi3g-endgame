@@ -4015,6 +4015,7 @@ Parked functions, with the best attempt and what was ruled out:
 - Parked: `0825deb0` (`CTmcLocationDecoder::getLocation`, 33 of 112) and `0825e360` (`getAffectedLocations`, 2 of 135): both read the
   message id, a stack argument, from its slot at every use, before the job type constant. `long long`, struct, reference and pointer forms
   and all store orders ruled out. In `0825e360` the job is filled and sent by inline functions taking a pointer.
+  A `volatile` message id with the `memset` ahead of the fill gives its order in `0825e360`; only the loaded id is in `r2`, not `r0`.
 - Parked: `0824fd84` (checks the message tables, 39 of 312): the firmware keeps the table size and the message limit in one register (`r8`).
   Separate and stepwise size expressions ruled out.
 - Parked: `082505c8` (channel selection, 15 of 123): the comparisons stand behind the barrier of the early `return result`, ahead of the
