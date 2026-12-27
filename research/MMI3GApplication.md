@@ -3017,17 +3017,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 
 - Class and method names come from the trace infos (`project_dsi_CDSI..._method`). `CDSIStream(short, ...)` needs strict aliasing
   (`dsi/CDSIStream_request_ctor.cc`), the rest of the class does not match with it.
-- `08704e5c` (`CDSIShellSA::sendSetNotificationsEvent`): the store of the pointer member is `mov.l r9,@(8,r14)` before the type store, ours
-  `@(4,r8)` in the `clientId()` delay slot. Ruled out: every store order, a union, an inline setter, a nested struct.
-  Retry: with `int first = notifications[0];` before the trace everything else matches (`name()` is `FUN_086fcfd8`). Each
-  member access computes `&event` anew; in ours classic gcse replaces the copy in the pointer store by the constructor's
-  pseudo (`r8`), in the firmware it stays a pseudo of its own that reload replaces by its `r14 + 4` equivalent, as it does
-  for the type store. Ruled out: `0x9000 + !set`, `!set + 0x9000`, `0x9001 - set`, `if`/`else` for the type in all six
-  orders of the three stores, 38 flags (`-fno-gcse` keeps `@(4,r8)` and adds a second `r14 + 4`).
-  Classic gcse leaves a computation alone when two earlier ones reach it (see `CDSISocketChannelThread::execute` in the
-  playbook), so the original probably has a second `&event` in one arm of a branch between the constructor and the
-  pointer store; a `short` or `int` type local, `m_type = 0x9001; if (set) m_type = 0x9000;` and the client id read first
-  do not give one.
 
 ## MOST devices, media clients and HMI clients (0x8706000-0x876ffff)
 
@@ -3088,10 +3077,6 @@ Parked:
     about 60 pairs of a test helper and a call helper. Global-alloc takes the configuration first (4 references over 22 insns, the
     notification 3 over 14); one reference less on the configuration or one more on the notification would turn them around.
     The configuration (4 references over 22) outranks the notification (3 over 14).
-
-## MOST properties and connectivity (0x8500000-0x852ffff, `most/`)
-
-- Parked:
 
 ## HDD manager, wave player, time and map view (0x08530000-0x0855ffff, `hdd/CHddMgr*`, `waveplayer/`, `ndr/`, `tmc/`, `mapviewer/`, `iconrenderer/`)
 

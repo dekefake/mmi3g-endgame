@@ -15256,3 +15256,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   scheduler moves nothing across them. `do { } while (0)` leaves none. (`CPDTCPNvidiaDSPCommunicationChannel::write`)
 - **`this` avoids r5 and r6 in a function that seems to take no arguments, though both look free**: it has parameters and passes them on in one arm, where they need
   no instruction (`if (m_view) m_view->read(request, view); else result(3, m_none);`). Look at how its callers load r5 to r7. (`CADBStub::readView`)
+- **A member store addressed from the frame pointer (`mov.l r9,@(8,r14)`) where ours uses the object's pointer register**: strict aliasing is on (no
+  `-fno-strict-aliasing`) and the store goes through the member's address in the statement itself, `*&event.m_notifications = p;` or a cast of it.
+  A reference, a pointer local or an inline setter does not do it.
+  (`CDSIShellSA::sendSetNotificationsEvent`)
+- **A loop's entry test uses a zero of its own (`mov #0,r1; cmp/ge r2,r1; bt.s; mov #0,r12`)**: cse replaces the new index by an older register that is known to be 0 and
+  is used later than the index, for example `const char *entry = 0;` or `bool found = false;` ahead of the loop. If the index is a copy of a spilled variable
+  (`mov.l @(16,r14),r13`), it is `for (i = result; ...)` and the arm is entered through a test that does not reveal the value,
+  `if (bad) result = -2; if (result >= 0) {...}`. (`CPersistencyFileIO::processDeleteFiles`)
+- **A callee-saved register that is saved but never used**: a parameter is 64 bits wide and only its low word is used. (`MapPresCtrl::responseShowLandmark`)

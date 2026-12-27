@@ -11725,3 +11725,4 @@ split src/MMI3GApplication/most/CPDTCPNvidiaDSPCommunicationChannel.cc
 split src/MMI3GApplication/addressbook/CADBStub_viewResult.cc
 split src/MMI3GApplication/nav/MapPresCtrl_landmark.cc
 split src/MMI3GApplication/persistence/CPersistencyFileIO_deleteFiles.cc
+split src/MMI3GApplication/dsi/CDSIShellSA_notifications.cc
