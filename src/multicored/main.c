@@ -39,7 +39,7 @@ int signals_unblock(void) __asm__("FUN_0804bb00");
 int conn_open_sockets(mc_config_t *config) __asm__("FUN_0804b360");
 int resmgr_start(pthread_t *thread, pthread_attr_t *attr) __asm__("FUN_08053e60");
 void resmgr_shutdown(void) __asm__("FUN_08053ee0");
-void *sender_loop(void *arg) __asm__("FUN_08043a40");
+void *send_loop(void *arg) __asm__("FUN_08043a40");
 void *slog_thread(void *arg) __asm__("FUN_08055320");
 int console_run_file(const char *path) __asm__("FUN_08058720");
 int log_thread_start(void) __asm__("FUN_08042c80");
@@ -105,7 +105,7 @@ int main(int argc, char **argv)
         delay(3000);
         return -1;
     }
-    if (pthread_create(&mc_config.send_thread, &sender_attr, sender_loop, &mc_config) != 0) {
+    if (pthread_create(&mc_config.send_thread, &sender_attr, send_loop, &mc_config) != 0) {
         mc_print(0, "can't start senderThread, %s\n", strerror(errno));
         resmgr_shutdown();
         return -1;

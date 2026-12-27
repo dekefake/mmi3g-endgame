@@ -53,3 +53,4 @@ split src/multicored/io_read_reply.c
 split src/multicored/io_devctl.c
 split src/multicored/conn_demux.c
 split src/multicored/io_write.c
+split src/multicored/send_loop.c

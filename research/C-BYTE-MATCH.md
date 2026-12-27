@@ -15060,3 +15060,11 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   `else { waited = 0; break; }`, and `if (n != 0) do { } while (n != 0);` for `while` (multicored's `io_write`, 34 to 0).
 - **The wrong variable is spilled to the stack**: global-alloc ranks by `log2(refs) * frequency / live length` (`.lreg` lists them). `return ret;` instead of
   `return -1;` in an error arm emits the same `mov #-1` but drops the negative-return prediction, which shifts all frequencies in front of it.
+- **An arm that leaves a loop sits at about 50% in the firmware (inline, or first in the out-of-line blocks) and ours at 1-2%**: predict.c skips the
+  loop-exit heuristic for a branch whose arm holds a C `continue`. Write the other arm as `if (!x) { ...; continue; } y; break;` in a `while (count < 3)`
+  loop, though the `continue` at the end of the body looks redundant (multicored's `send_loop`, 187 to 0 with the wrap step below).
+- **One scratch register rotates (`r1` for `r2`) at call addresses in the arms**: reload hands out spill registers in the fixed cycle r0, r1, r2, r3 along
+  the insn chain, so the register tells the order of the arms when reload runs. loop.c moves the arms that leave a loop out in source order; reorder
+  the exits (`if (n < 0) {...} if (n != 0) {...} else {...}`) instead of working on the registers.
+- **A long loop step in a `for` increment**: an inline helper that returns the new index gives other registers than the statements written out. Put them
+  behind a `next:` label at the end of the body when an inner loop already jumps there.
