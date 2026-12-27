@@ -1961,6 +1961,7 @@
 08113990 src/SSSProcess/starrec/Chart_Find.c
 08113a18 src/SSSProcess/DsrPhase_2687.c
 08113a58 src/SSSProcess/starrec/Chart_ClearScores.c
+08113b40 src/SSSProcess/starrec/Chart_FindPath.c
 08113d54 src/SSSProcess/starrec/Tag_CountSymbols.c
 08113d7c src/SSSProcess/starrec/Tag_GetSymbols.c
 08113de8 src/SSSProcess/starrec/Chart_NewScore.c
