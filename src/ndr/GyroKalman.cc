@@ -1,7 +1,9 @@
 /* asmtree-syms: _ZTV10GyroKalman=0x08094a98 _ZN10GyroKalmanC1Ev=0x080744e0 _ZN7CKalmanILi6EEC2Ev=0x08074408 _ZTV7CKalmanILi6EE=0x08094ad4 _ZN17CISGyroBiasKalmanC1Ev=0x08073458 _ZN7CKalmanILi6EE12PredictStateEv=0x080770e8 _ZN7CKalmanILi6EE6AddRowEii=0x0807710c _ZN7CKalmanILi6EE10PredictCovEv=0x080771c0 _ZN7CKalmanILi6EE6AddColEii=0x080771fc _ZN7CKalmanILi6EE8AddNoiseEi=0x08077684 _ZN7CKalmanILi6EE7PredictEi=0x080776c4 _ZN7CKalmanILi6EE7MeasureEiff=0x08075f60 */
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
 #include <math.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "CIFFDataBlock.h"
 #include "GyroKalman.h"
 #include "SenTrace.h"
@@ -1110,4 +1112,126 @@ void GyroKalman::SaveData(CIFFDataBlock *b, int force)
     mBiasKalman.Save(b);
     end = 0;
     b->Add(0x7fff, 2, &end);
+}
+
+void GyroKalman::Print()
+{
+    if (UseGps()) {
+        char buf[250];
+        int heading = (int)(mHeading * 57.295776f * 10.0f);
+        int lat = (int)(mLat.Get() * 57.295776f * 100000.0f);
+        int lon = (int)(mLon.Get() * 57.295776f * 100000.0f);
+        m440 = 0;
+        senTrace(senTracer(), 1,
+                 "SOP CPGYRO3 FACTOR %e BIAS %e WSCALE %e POS %d.%d HEADING %d On %d OFF %d FERRY %d INIT %d %e %e INIT2 %e",
+                 m39c, mBias, mWScale, lat, lon, heading, m43c, m440, m44c ? 1 : m440, mWCalib.Quality(),
+                 mWCalib.Var(), mWCalib.WScale(), mWCalib.Var2());
+        buf[0] = 0;
+        for (int i = 0; i < 6; i++) {
+            int n = strlen(buf);
+            snprintf(buf + n, 250 - n, " %e", mP[i][i]);
+        }
+        senTrace(senTracer(), 1, "SOP CVGYRO3 %d %s", 6, buf);
+        mBiasKalman.Print();
+        senTrace(senTracer(), 2, "Standstills %d/%d", m37c, m380);
+        return;
+    }
+}
+
+void GyroKalman::Step()
+{
+    TickRec *e = &mHist[mHist36a];
+    mHist36a = (mHist36a + 1) % gHistSize;
+    mHistCount--;
+    float d = e->b - mLastB;
+    if (d < -32000.0f)
+        d += 65536.0f;
+    else if (d > 32000.0f)
+        d -= 65536.0f;
+    unsigned short dt = e->a - mLastA;
+    mLastTick = mTick;
+    mTick = e->tick;
+    mLastA = e->a;
+    mLastB = e->b;
+    int ok = 1;
+    if (((unsigned short)e->a < 2 || dt == 0) != 0)
+        ok = 0;
+    if (fabsf(d) > 512.0f * dt) {
+        senTrace(senTracer(), 3, "Gyro sum illegal: %.1f", d);
+        ok = 0;
+    }
+    if (dt > 10) {
+        senTrace(senTracer(), 3, "Gyro ct illegal: %d", dt);
+        ok = 0;
+    }
+    if (ok) {
+        m398 = d * 0.2f;
+        if (GpsOnly())
+            mScale = m398 * m39c - mBias * dt * mTurnAcc;
+        else
+            mScale = m398 * m39c - mBias * dt;
+    }
+    mHeading += mScale;
+    CheckHeading("Update");
+    float c = mCos;
+    float s = mSin;
+    mCos = sinf(mHeading);
+    mSin = cosf(mHeading);
+    m3c4 = mCos + c;
+    m3c8 = mSin + s;
+    float y = mDistAcc * m3c8;
+    float x = mDistAcc * m3c4;
+    if (mGpsMode == 2) {
+        float v = y * 7.85244438e-08f;
+        mLat.Add(&v);
+        float w = x * 7.85244438e-08f * mLonScaleInv;
+        mLon.Add(&w);
+    }
+    mU[0] += m398;
+    if (GpsOnly())
+        mU[1] -= mTurnAcc;
+    else
+        mU[1] += -1.0f;
+    mU[2] += mTurnAcc;
+    mU[3] += mScale;
+    mU[4] += mDistAcc;
+    mPredict = 1;
+    mU[5] -= mScale;
+    if (gSenCfg.m1c == 0 && mWheelOk == 0) {
+        PredictStep();
+        Measure(1, mScale, mVar0);
+        mBiasUsed = 1;
+    }
+    float a = fabsf(mDistAcc);
+    m2b2++;
+    m2b4 += a;
+    m2b8 += a;
+    m29c += a;
+    ScaleUpdate();
+    mLastTick = mTick;
+    if (!(fabsf(mScaleSum) > 1.0f))
+        m2c4 += a;
+    else
+        m2c4 = 0.0f;
+    if (m490 != 0.0f) {
+        m490 -= a;
+        if (m490 < 0.0f) {
+            m490 = 0.0f;
+            m494 = 0;
+            senTrace(senTracer(), 2, "Back to normal GPS-Trust");
+        }
+    }
+    if (senPhalanx->mIgnition == 1) {
+        m2bc += mDistAcc;
+        m2c0 = 0.0f;
+    } else {
+        m2c0 += mDistAcc;
+        m2bc = 0.0f;
+    }
+    if (m384 != 0 && a > 0.25f)
+        m384 = 0;
+    mDistAcc = 0.0f;
+    mTurnAcc = 0.0f;
+    if (mWheelMoves > -3)
+        mWheelMoves--;
 }

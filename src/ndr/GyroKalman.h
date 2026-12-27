@@ -17,6 +17,22 @@ public:
         unsigned short q = mQuality;
         return q * 1000 + 1000;
     }
+    int Quality()
+    {
+        return mQuality;
+    }
+    float Var()
+    {
+        return mVar;
+    }
+    float WScale()
+    {
+        return mWScale;
+    }
+    float Var2()
+    {
+        return mVar2;
+    }
 
     float mWScale;
     float mVar;

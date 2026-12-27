@@ -522,10 +522,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   file matches with and without it) every instruction is there, 102 halfwords differ by the choice between r12, r13
   and r2 from the loop test on: the DImode product of the `/ 10` counts as live from the entry in ours and holds
   r12/r13, as in `CDrLogCodec::Begin`. Division forms, loop forms and all flag pairs tried.
-- `GyroKalman::Step` (0x80778dc, draft `src/ndr/park/GyroKalman.cc`): 262 of 926, same size and blocks; the
-  `e->a < 2 || dt == 0` flag gets an `extu.b` (C++ `bool`) where the original tests the `or` in `int`, and the
-  register rotation after it follows. Every `int` spelling (`|`, `(int)` casts, a flag local, an inline
-  returning `int`) moves `dt` behind the stores and costs 700. `GyroKalman::GpsPosition` (0x8076144, the GPS
+- `GyroKalman::GpsPosition` (0x8076144, the GPS
   distance and trust check before each GPS update): 174 of 884, register allocation only (`t`, the `lim` constant
   pairs, the `dmuls` spills). `GyroKalman::GpsUpdate` (0x80787e8): 1232 of 1268 on a first draft with all paths
   written out; the blocks are laid out differently from the `Has2D()` test on (the original returns through
@@ -536,9 +533,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   reload puts `&mGps.m_hour` in r1, where the `&g->m_hour` that follows overwrites it, so ours loads it back from its
   slot, and the last three time stores use a second zero (r7) in the original. Compare orders, zero-store orders,
   argument forms and all flag pairs tried.
-- `GyroKalman::Print` (0x8075004, draft `src/ndr/park/GyroKalman.cc`, the `SOP CPGYRO3` dump with 13 varargs): 187 of 228; the
-  original computes the heading before lat/lon, switches `fpscr` around each conversion and jumps over the body
-  with `bra` (its body is out of `bf` range) where ours returns inline; argument locals make it worse.
 - `getTime` (`0x804370c`, qtime `nsec` divided, `ClockTime_r` fallback; draft `src/ndr/park/getTime.cc`): 39 of 72,
   5 lines, all order. The original has no `mov #0,r7` moved up into the first `bt.s` slot and loads `ns` before the
   zero in the second call. `-fno-if-conversion2` leaves 2 of 72 (the load order), `-fno-crossjumping` only the merged
