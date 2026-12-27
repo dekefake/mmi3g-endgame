@@ -230,6 +230,28 @@ int ioStat(resmgr_context_t *ctp, io_stat_t *msg, DevOcb *ocb)
     return iofunc_stat_default(ctp, msg, &ocb->ocb);
 }
 
+void freeOcb(DevOcb *ocb)
+{
+    CDevice *d = (CDevice *)ocb->ocb.attr;
+    ocb->mutex.lock(-1);
+    d->mOcbs->lock();
+    for (int i = 0; i < d->mOcbs->count(); i++) {
+        DevOcb **p = (DevOcb **)d->mOcbs->at(i);
+        if (p != 0 && *p == ocb) {
+            d->mOcbs->remove(i);
+            break;
+        }
+    }
+    d->mOcbs->unlock();
+    if (ocb->handle >= 0) {
+        d->mQueue.lock();
+        d->mQueue.deleteReadHandle(ocb->handle);
+        d->mQueue.unlock();
+    }
+    ocb->mutex.unlock();
+    delete ocb;
+}
+
 int ioCloseOcb(resmgr_context_t *ctp, void *reserved, DevOcb *ocb)
 {
     ((DevAttr *)ocb->ocb.attr)->nClients--;

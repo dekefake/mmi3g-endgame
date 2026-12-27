@@ -536,9 +536,8 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   original keeps `dpp` in the slot between `p` and that struct, ours after it, which shifts every frame access.
 - `CResMgr` `timerTick` (0x808327c, the pulse handler that unblocks clients after 5 s): 140 of 164;
   the original fetches the virtual `count()` into r0 at each test where ours keeps it in a callee-saved register,
-  and keeps the device index in a stack slot. Reloading `mOcbs` at each use helped a little. `freeOcb`
-  (0x8082940): 90 of 106, the original computes the OCB array address twice and is two halfwords longer; `int`
-  index and count tried. `io_read` (0x8082a98): 118 of 152 with the blocking code written twice as in the
+  and keeps the device index in a stack slot. Reloading `mOcbs` at each use helped a little.
+  `io_read` (0x8082a98): 118 of 152 with the blocking code written twice as in the
   original (`EAGAIN` or a `_RESMGR_NOREPLY` block); ours needs an 8-byte frame where the original uses 4.
   `devctl` (0x8082d3c, dcmds 0xc0040502-0xc004050a on the IOS singleton 0x8049ea8 and a stack `CTransTel`,
   vtable 0x8090ee8, ctor 0x8064a00, dtor 0x8064a24): 59 of 438; the shapes are the `(buf != 0 && n > 0) != 0`
