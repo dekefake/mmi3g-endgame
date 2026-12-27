@@ -1151,7 +1151,7 @@ they wait for a separate agent with a fresh approach.
   (`nvma_rm_sys_alloc.cc`, 12 of 112 halfwords, plain C, everything after the first send identical but one register): the r8/r9 pair the original
   saves without a visible use is the 64-bit limit; `n.hi = limit64 >> 32` is folded to 0 only after register allocation. Left: the original has two
   zeros in the first block, `offset` low in r3 and both high words in r1, and `n.hi` stored from the send's result (r0). With `m.offlo`, `m.offhi` as a
-  literal 0 or from a 64-bit offset 18 at best, store orders by climbing (about 90000 forms) none below 12; `u64` fields for the offset and limit are 63 and up. In `FUN_081504e0`
+  literal 0 or from a 64-bit offset 18 at best, store orders by climbing (about 90000 forms) none below 12; `u64` fields for the offset and limit are 63 and up; chained stores with `volatile` fields and 64-bit zero locals 11 (22000 forms). In `FUN_081504e0`
   `m.size` stored through `p = &m` gives the `@(24,r11)` stores and `if (!(d->flags & 2)) { second send }` the
   tail; left, ours keeps the `1` of `d->flags = 1` in r13 for `n[2] = 1` where the original rematerialises it and
   holds `0x85` and the send address instead (r14, r13). `-fno-gcse`, `-fno-thread-jumps`, `-fno-cse-skip-blocks`,
@@ -1795,7 +1795,8 @@ they wait for a separate agent with a fresh approach.
   `__builtin_expect` on the scaled arm puts `ref` last but swaps `cur` and `par`, so the original predicts that arm below 0.9 and above
   ours. Predicates, early-return helpers, `bool IsLong` and an expect on each of the three tests don't reach it; a `short tx` is 65
   but adds an `exts.w`, `-fno-rerun-cse-after-loop` 58. `ref` would go last with a life of 72 insns, or with the scaled arm
-  taken 46-62% of the time (250 more shapes tried).
+  taken 46-62% of the time (250 more shapes tried). Expects on every combination of the tests (5400) and statement orders of the
+  field arm (7700) stay at 107.
 - `nv_h264_pred_mv.cc` (motion-vector prediction with the 16x8/8x16 rules): separate neighbour locals (a `{n, x,
   y, mv, ref}` struct per neighbour lets cse address `C.ref` and `C.mv` from `&B.ref`), element-wise `out` copies,
   and the `w == h` call first as its own then-arm, the four rules and the shared call in the `else`.
