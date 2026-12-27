@@ -466,9 +466,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (0x8067250) is drafted there too: `id > 127 ? 14 : 7` gives the hoisted 14 and the second `&mBits`. Left is the shared
   `bitPut` address: the DImode product of the `/ 7` counts as live from the entry and takes r11/r12, so ours evicts the
   address and loads it twice (inline helpers, forms of the division and the choice, single flags tried).
-- Multicore client (draft `src/ndr/park/mcdebug.c`): `mcOpenChannel` (0x806d970) 134 of 320: needs `memcpy(buf, root, len)` with
-  `len` a variable (a constant 19 is inlined) and an `int c = ch` copy for the names path; left is register
-  allocation around `len + strlen(n) + 1`. `setdbglvl` (0x806e22c): with
+- Multicore client (draft `src/ndr/park/mcdebug.c`): `setdbglvl` (0x806e22c): with
   inline `setLevel`/`getLevel` every instruction matches; only the block order differs. The original predicts the
   switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
   orders, `default`, returns, gotos and loops around the switch tried).

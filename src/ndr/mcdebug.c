@@ -917,3 +917,71 @@ void mcAddWriteVector(struct McBuffer *b, unsigned n)
         mcUnlockOut(0);
     }
 }
+
+extern int mcInputWarned[] __asm__("d_0809c7b4");
+extern int mcReadOpenWarned __asm__("d_0809a42c");
+
+int mcOpenChannel(char ch)
+{
+    char buf[120];
+    int len = 19;
+    int fd;
+    int c = ch;
+    const char *names[9] = { "/temic/1", "/navi/S", "/trace/0", "/st10/0", "/frame/0", "/temic/0", "/dsp/0",
+                             "/custom/0", "/custom/1" };
+    if (mcRootName != 0) {
+        if (mcRootLength == 0 || mcRootLength > 120) {
+            if (mcInputWarned[ch] == 0) {
+                slogf(10000, 4, "%s openInputFile Opened filename root too big %s len =  %d", mcName(), mcRootName,
+                      mcRootLength);
+                mcInputWarned[ch] = 1;
+            }
+            return -1;
+        }
+        memcpy(buf, mcRootName, mcRootLength);
+        len = mcRootLength;
+    } else
+        memcpy(buf, "/hbsystem/multicore", len);
+    if (ch < 'R') {
+        if (len + 8 > 120) {
+            if (mcInputWarned[c] == 0) {
+                slogf(10000, 4, "%s openInputFile Opened filename too long, len = %d", mcName(), len + 8);
+                mcInputWarned[c] = 1;
+            }
+            return -1;
+        }
+        memcpy(buf + len, "/navi/", 7);
+        len += 6;
+        if (!isprint(ch))
+            return -1;
+        buf[len] = ch;
+        buf[len + 1] = 0;
+    } else {
+        const char *n;
+        int size;
+        int l;
+        if (ch > 'Z')
+            return -1;
+        n = names[c - 'R'];
+        size = strlen(n) + 1;
+        l = len + size;
+        if (l > 120) {
+            if (mcInputWarned[c] == 0) {
+                slogf(10000, 4, "%s openInputFile Opened filename root too long len = %d", mcName(), l);
+                mcInputWarned[c] = 1;
+            }
+            return -1;
+        }
+        memcpy(buf + len, n, size);
+    }
+    fd = open(buf, O_RDWR | O_NONBLOCK | O_EXCL, 0);
+    if (fd == -1) {
+        int e = errno;
+        if (mcReadOpenWarned == 0) {
+            slogf(10000, 4, "%s MultiConsole read open %s error %d", mcName(), buf, e);
+            mcReadOpenWarned = 1;
+        }
+    } else
+        slogf(10000, 4, "%s Opened %s for input fd %d", mcName(), buf, fd);
+    return fd;
+}

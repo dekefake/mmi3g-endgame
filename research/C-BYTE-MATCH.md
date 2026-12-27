@@ -14397,3 +14397,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`CValue(signed char)` is only declared with `CVALUE_IMPL`, else `(signed char)1` calls the `int` one).
 - Registers rotated by one after a local array is read: try `const` on the array. The read counts as unchanging and its
   address is renamed at another moment (ndr's `navTimeutc`, `const char days[12]`).
+- Two copies of the same call and test after an `if`/`else` can be one in the source: the block reorder pass duplicates short
+  blocks. With one call the test uses r0 itself, with two it goes through the variable, which shifts regrename
+  (ndr's `mcOpenChannel`).
+- `buf[len + 6] = c; buf[len + 7] = 0;` indexes with a constant offset; `len += 6;` ahead of the test keeps the index in a register.
