@@ -406,17 +406,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `argv[i]`, and `setTraceLevel` returns `int`. Left is which `strncpy` tails are cross-jumped together: the original
   pairs `-c=` with `-ch5=` and `-b=`/`-l=` with `-p=`, ours the other way round, so the merged block and its register
   swap. `continue` in any subset of the arms, nested `if`s, locals for the argument and single flags tried.
-- `CSensorReplay` kind 28 decoder (0x8052e1c, draft `src/ndr/park/CSensorReplay_replayNmea.cc`: the
-  `CReplayNmea` record goes into the unit's union, the function needs a `CValue(signed char v)
-  __asm__("FUN_080486b4");` under `CVALUE_IMPL` (the `CValue(bool)` constructor called with an `exts.b` byte) and
-  `_ZN6CValueC1Ea=0x080486b4` in the asmtree-syms): 46 typed reads into a 0x9c-byte record at +0x24c as one `&&`
-  chain (matches), `wheel` on the time, `*(short *)&r` into the header, then about 25 member values: date and
-  time packed into locals before their `member()` calls, latitude and longitude (+0x278/+0x27c, micro-degrees)
-  split into `signed char` degrees, minutes and seconds with `f /= 1000000.0f; d = (signed char)(int)f; f -=
-  (int)f; f *= 60.0f; ...` (the float code matches). 790 of 1292 (724 with the packed values written in the
-  calls): local-alloc gives the `CValue(signed char)` address a register across both blocks in the original
-  (r12) and spills only the seconds, ours spills the address and the minutes. Shared `f`/`d`/`m`/`sec` for both
-  blocks and `int` locals cast at the call tried.
 - There is no `COutNavCore` class: `OutNavCore` is the name the startup function (0x804ba28) gives a `COutBase`
   object, whose handler prints the `COutNavCore` messages. ndr has no fusion, odometry or map-matching classes
   (navcore does that); its computation side is the `CProcessCh5*`/`CProcessGPS*` processors.
