@@ -2407,10 +2407,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - `082d0370` (number to text: `joinedText(hundredsText(), tensText(), onesText())`, texts returned by value): only
     the frame differs, the original leaves an unused 152-byte slot between the tens and ones temporaries. Ruled out:
     by-value parameters, copy constructors and destructors on the text, casts and conditionals around each argument.
-  - `082c2ca4` (twin of `082c2bd0` in `nav/navVectorLists.cc`, no directions): 13 off with `-fno-loop-optimize`; the original keeps the `0` for
-
-  - `082c2ca4` (twin of `082c2bd0` in `nav/navVectorLists.cc`, no directions): 14 off; the original keeps the `0` for
-    the last stack argument in r8 and compares the count with it. Ruled out: pointer walk, a null local.
   - `082d1e20` (fill the maneuver copy, structs in `nav/navManeuverCopy.cc`): 9 off, the data pointer and the kept
     `memcpy` address swap r9 and r10. Ruled out: each store through `self` or through the data reference.
   - `082ea8b4` (junction symbols, `nav/CRGJunctionSymbols.cc`): 8 off, all in the loop that counts the lane nibbles;

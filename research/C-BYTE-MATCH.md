@@ -15753,3 +15753,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - The same trick in an `if`/`else`: an instruction in the slot of the branch to the `else` block may have been taken from the head of that block. In the
   source it belongs there (`scaled = time;` inside the block, not ahead of the test), and the scheduler counted it when it ordered the rest of the
   block (`CTmcRoadExpansion::finish`: `mov #0,r7` two places later).
+- A null pointer argument kept in a call-saved register, used for the first loop test and then holding the loop's element address is one
+  variable: `int *vector = 0; read(..., vector); for (...) { vector = &vectors[i]; ... }` (`readVectorIds`, 14 to 0).
