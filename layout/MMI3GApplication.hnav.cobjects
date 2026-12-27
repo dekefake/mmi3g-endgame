@@ -4461,6 +4461,7 @@ split src/MMI3GApplication/nav/graIZSlots.cc
 split src/MMI3GApplication/nav/graIZOrder.cc
 split src/MMI3GApplication/nav/graIZPosition.cc
 split src/MMI3GApplication/nav/CGraIZCollector_link.cc
+split src/MMI3GApplication/nav/CGraIZCollector_insertVector.cc
 split src/MMI3GApplication/nav/CGraIZCollector.cc
 split src/MMI3GApplication/nav/SotTimeReducer_replace.cc
 split src/MMI3GApplication/nav/SotPositionQueue_input.cc

@@ -12,6 +12,13 @@ struct CGraIZVector {
     void setFlag(int flag) { m_flags |= flag; }
     void clearFlag(int flag) { m_flags &= ~flag; }
     void setDirection(int isReverse) { m_flags = isReverse ? m_flags | 1 : m_flags & ~1; }
+    void setPoint(int isEnd, int index)
+    {
+        if (isEnd)
+            m_to = index;
+        else
+            m_from = index;
+    }
 
     int m_way;
     int m_length;

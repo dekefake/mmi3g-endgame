@@ -14967,3 +14967,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **An outer loop index that is reloaded after the inner loop**: the match in the inner loop ends both with `j = high; break;`. (`CG3DGLModel::updateOutlines`)
 - **A loop's first element is loaded and copied (`mov.b @..,r1; mov r1,r3`), the next ones go straight to `r3`**: the test and the body both read the element
   (`i < size && m_buffer[i]`, then `m_buffer[i]` twice in the body) and gcse shares the load. (`CNavTelegramWriter::finish`)
+- **A `memcpy` of 4 bytes stays a call, with the target's address formed afresh from the frame pointer** (`mov r14,rN; add`) next to other uses of the object:
+  the source field is packed or unaligned, so GCC expands the `memcpy` itself; an explicit call shares the object's base. (`CGraIZCollector::insertVector`)
+- **A result tested in a scratch register, then a variable of the same type in a callee-saved one**: the first is copied (`T *point = found; if (!point) {`). One
+  shared variable, or two without the copy, gives other registers all over the function. (`CGraIZCollector::insertVector`)
+- **The same callee-saved register holds the 0 of one member store and the 1 of a later one**: a flag local, `int isIgnoring = 0; ... isIgnoring = 1;
+  m_isIgnoring = isIgnoring;`; cse takes the first zero from it. (`CGraIZCollector::insertVector`)
