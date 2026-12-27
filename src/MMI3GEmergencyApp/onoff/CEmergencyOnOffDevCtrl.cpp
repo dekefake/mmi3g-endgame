@@ -561,7 +561,10 @@ CEmergencyOnOffDevCtrl::CEmergencyOnOffDevCtrl(CHBString const& threadName)
       mFileAccessOpen(false), mFileAccessDuration(0), mReserved0(0), mReserved1(0), mAppFpgaValid(false),
       mEmergencyFpgaValid(false), mShutdownInitiated(false), mUpdateFailed(false)
 {
-    checkFpgas();
+    for (Int32 i = 0; i < 1; ++i)
+    {
+        checkFpgas();
+    }
     setNotification(ATTRIBUTE_DEVICE_NAME, true);
     setNotification(ATTRIBUTE_MAX_IMAGES, true);
     setNotification(ATTRIBUTE_IMAGE_INDEX, true);
@@ -580,10 +583,10 @@ CEmergencyOnOffDevCtrl::CEmergencyOnOffDevCtrl(CHBString const& threadName)
     mIpcThread = startOnOffIpcThread(threadName.getBuffer());
     mCommand.mVersion = 0x22;
     mCommand.mResetReason = 3;
-    mCommand.mRequest = 2;
+    mCommand.mDisplayStatus = 2;
+    mCommand.mRequest = 0;
     mCommand.mReserved0 = 0;
     mCommand.mReserved1 = 0;
-    mCommand.mReserved2 = 0;
     disableWatchdog();
     mIpcTimer.start(500, CSwdlTimer::UNLIMITED);
 }
