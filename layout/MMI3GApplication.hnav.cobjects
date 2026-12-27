@@ -3915,6 +3915,7 @@ split src/MMI3GApplication/most/CPDTCPNvidiaDSPChannelAllocation.cc
 split src/MMI3GApplication/most/CPDTCPNvidiaDSPLogDevInfo.cc
 split src/MMI3GApplication/most/CPDTCPNvidiaDSPParamsLoaded.cc
 split src/MMI3GApplication/most/CRemoteAccessDevImplError.cc
+split src/MMI3GApplication/most/CRemoteAccessDevImpl_logDevInfoEvent.cc
 split src/MMI3GApplication/most/CRemoteAccessDevImplEvent.cc
 split src/MMI3GApplication/most/dtcpFunctionName.cc
 split src/MMI3GApplication/most/CHBDCStaticFBlockCounts.cc

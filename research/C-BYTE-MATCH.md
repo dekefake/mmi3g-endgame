@@ -13616,3 +13616,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   and an `x` cse knows nothing about. Its join label ends cse1's block, flow deletes the rest. Everything after it loads its own
   constants and forms its own addresses. Put it at the place where the firmware stops reusing a zero, a `this + K` or a frame
   address (`CSWDLDevCtrlSelection::checkConsistency`, 12 to 0). Known values (`0`, a local just set) fold and do not break anything.
+- **`&x` recomputed after a join while another address keeps its register** (3.4 `-Os`): classic gcse reuses an address pseudo only when it is
+  available on every edge into the join and exactly one computation reaches it. A read kept in a register up to the test and `&flags` formed
+  again behind it is `bool ok = read(info) && read(flags); if (ok && ...)`: at gcse time the failed first read still reaches the test (jump
+  threading removes that edge later), so `&flags` is not available there. Nested `if`s keep it. A no-op barrier adds a second computation and
+  spoils the reuse in a destructor's `this`. `grep GCSE: x.ii.08.gcse` shows which insns were shared (`CRemoteAccessDevImpl_logDevInfoEvent.cc`).
+- **`mov #0,r1` after the address add of a far store** (`mov r8,r2; add #64,r2; mov #0,r1; mov.l r1,@(20,r2)`): the store goes through a
+  cast lvalue (`reinterpret_cast<int &>(m_pending) = 0`); a plain member store loads the zero first.

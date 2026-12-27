@@ -3150,20 +3150,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 ## MOST devices, media clients and HMI clients (0x8706000-0x876ffff)
 
 - Parked:
-  - `08742b28` (`CRemoteAccessDevImpl::processLogDevInfoEvent`): the original keeps `&info` (frame + 33) in `r13` from the
-    read on and recomputes `&flags` (frame + 34) after the branches join; ours does it the other way round, which also
-    swaps `this` between `r12` and `r13` (64 lines). Ruled out: conversion by value or by reference, a compare helper,
-    every nesting of the accept test, an accept flag, operand orders, `-fno-gcse` and the cse flags.
-    Retry: Read again with the gcse picture. The firmware shares the address of `info` (frame + 33, r13) only between
-    `readByte(info)` and the compare in the same fallthrough chain (cse1), and forms it again for `setInfo`; the
-    address of `flags` is formed three times (straight into r5 for `readByte(flags)`, r10 in the conversion block,
-    which starts at a join). Ours lets gcse replace the conversion block's address with the one of `readByte(flags)`
-    (r12, live across the chain) and then has no register left for `&info`. So gcse must not find the
-    `readByte(flags)` address at the join; no source form for that found (not tried beyond reading: 15 minutes).
-    Neon retry: confirmed from `.06.cse` and `.08.gcse` dumps that `06.cse` follows `mode == 2` into `08742cae` (`[1 uses]`)
-    and even with `-fno-cse-follow-jumps -fno-cse-skip-blocks` or `bool update` / `switch (mode)` blocking `06.cse`,
-    `08.gcse` still replaces `r14+34` at `08742cae` with `readByte(flags)`'s `reg/v/f [b]` and `r14+33` at `setInfo`
-    with `readByte(info)`'s `reg/v/f [b]`. Also ruled out: `readByte(unsigned char *)`, `CStream &` local, `-fno-gcse-lm`.
   - `08739e6c`, `08739ecc` (a trace, then `return 0`): `mov #0,r0` comes before the frame `add`, ours after it. Ruled out:
     return types, inline bodies, result variables, dead loops and branches, buffer kinds and the scheduling flags.
     Retry: `char buf[8]` (`buffer[532]`) gives the frames, and the order is then the only difference. sched2 ranks
