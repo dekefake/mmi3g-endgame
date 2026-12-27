@@ -2361,6 +2361,15 @@ blocks go to FILE as global `__lit_` labels, `.gnu.linkonce.r`/`.d` blocks (temp
 firmware pool word at the same offset holds, after checking the literal's bytes there. Names a static libc object or
 libgcc defines (`slogf`) go to `cplace.py --real` so the final link resolves them.
 
+To stop reading the firmware for the data of such a build (MMI3GEmergencyApp), list the literals' addresses per function in
+`layout/<name>.literals`: `tools/litplace.py` then binds them without the file, and `tools/sharedata.py` links the
+literals and every table, variable and vtable a source defines at an address of the map as objects of their own. Assemble them with
+`--no-pad-sections`. `ctors`/`dtors` lines in the cobjects list replace the pointer tables.
+
+A flex scanner's tables decode back to its rules: walk `yy_ec`, `yy_base`, `yy_def`, `yy_nxt`, `yy_chk` and `yy_accept` to list each
+state's transitions and rules, write the `.l` from that, and compare flex's output. flex 2.6.4 gives the tables of the
+2009 build (`yy_acclist` means `%option reject`). A CRC table is its polynomial: entry 1 (shift left) or 128 (shift right).
+
 C objects in such a link go in `layout/<name>.cobjects`, one `address source flags` line each (flags from the
 `cflags:` comment when the line has none): `-gcc=2.95|nto2.95`, `-qnx` (QNX 6.3.2 headers and defines),
 `-I<dir>` and `-include=<file>` relative to the repo, `-redefine-sym=old=new` (objcopy after assembling),

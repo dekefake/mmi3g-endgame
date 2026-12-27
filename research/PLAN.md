@@ -127,6 +127,12 @@ pattern in the compiler patch that cse and combine leave alone (`research/dev-i2
 Harman's adjust data resource manager, GCC 3.4.4 `-m4` C, 24 functions behind the asm-first link (dev-ipc's
 layout). Open: `flashRawIo` (`research/dev-adjmanager.md`).
 
+## MMI3GEmergencyApp
+
+The emergency update application. All functions are built from source; strings, vtables and variables that only functions in
+shared per-function files use are still read from the firmware file. Move those functions into the framework's original
+files and classes, then link in object order without `linkasm.py` (`research/MMI3GEmergencyApp.md`).
+
 ## Out of scope
 
 NVIDIA's driver and GL builds (`devg-NVMiniRM`, `devg-NVMEM`, `devg-NVTS`, `NvElfLoader`, `GPIOSet`,
