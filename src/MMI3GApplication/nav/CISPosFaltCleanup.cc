@@ -73,6 +73,41 @@ int CISPosFaltKlmnRangeCleanup::cleanup()
     return amount;
 }
 
+static inline int isActive(const CISPosFalt *falt)
+{
+    return __builtin_expect(falt->m_state == CISPosFalt::State_52, 1) || falt->m_state == CISPosFalt::State_53;
+}
+
+int CISPosFaltLimitCleanup::cleanup()
+{
+    int sum = 0;
+    int amount = 0;
+    if (!m_man)
+        assertFailed(0, s_file, 288);
+    m_man->count();
+    if (m_man->m_active > 3) {
+        CISPosFalt *falt;
+        for (falt = m_man->m_used; falt; falt = falt->m_next) {
+            if (isActive(falt)) {
+                sum += falt->m_match.getMean();
+                amount++;
+            }
+        }
+        if (amount > 3) {
+            int limit = sum / amount * 2;
+            amount = 0;
+            for (falt = m_man->m_used; falt; falt = falt->m_next) {
+                if (isActive(falt) && falt->getPath()->getAttributes()->getState() && falt->getPath()->getAttributes()->getState() != 3 && falt->getPath()->getAttributes()->getState() != 1 && falt->m_match.getMean() > limit) {
+                    falt->kill(s_limit, 0);
+                    amount++;
+                }
+            }
+            return amount;
+        }
+    }
+    return 0;
+}
+
 int CISPosFaltWaitCleanup::cleanup()
 {
     int amount = 0;
