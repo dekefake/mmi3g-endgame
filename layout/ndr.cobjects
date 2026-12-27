@@ -1,10 +1,7 @@
 0808a020 $GCC_3_3_QNX_SRC/libstdc++-v3/libsupc++/pure.cc .rodata.str1.4=08098164 -gcc=q3.3 -Isrc/ndr/supc++ -I$GCC_3_3_QNX_SRC/libstdc++-v3/libsupc++ -I$CC/include -O2 -fno-delayed-branch -fPIC -weak=__cxa_pure_virtual
 080430dc src/ndr/main.cc .rodata=0808ad0c .data=0809948c
 08043568 src/ndr/CIOSObject_inline.cc
-split src/ndr/navutil.cc
-split src/ndr/navutil_rle.cc -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb
-unit src/ndr/navutil_stricmp.c .text=080807a4 -O2 -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-rerun-cse-after-loop -fweb
-unit src/ndr/navutil_bitread.c .text=0808094a -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-rerun-cse-after-loop -fweb
+unit src/ndr/navutil.cc .text=080807a4 .rodata=08095de4 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb
 split src/ndr/UbxMessage.cc
 unit src/ndr/navsensors.c .text=0808056c .rodata=08095d68 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-rerun-cse-after-loop -funswitch-loops -fweb
 unit src/ndr/navsensors_ubx.cc .text=080806c0 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb
