@@ -271,6 +271,7 @@
 08065170 src/SSSProcess/prompter/playerAmxBufferCb.c
 080652c0 src/SSSProcess/prompter/playerSetMarkerEvent.c
 080654d0 src/SSSProcess/Prompt_723.c
+080655f4 src/SSSProcess/dsrenroll/SSDsrEnroll_StorePattern.c
 0806582c src/SSSProcess/dsrenroll/SSDsrEnroll_Destroy.c
 080659d4 src/SSSProcess/dsrenroll/SSDsrEnroll_EvaluateTEError.c
 08065be0 src/SSSProcess/dsrenroll/DSR_GetFreePatternNr.c

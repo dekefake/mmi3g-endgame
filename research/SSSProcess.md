@@ -58,14 +58,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   `-fno-rerun-cse-after-loop` (792 forms), early return, flag and `else` styles with one `err` (2592), a result variable per call (375).
   Around `TimerInit` the original reuses the `MutexInit` zero in r8 and loads a fresh 0 in the failure block; ours takes the `TimerInit` result.
   3,900 forms (helpers returning 0 or 1, late `err`, a separate `rc`, folded guards) do not change that.
-- `SSDsrEnroll_StorePattern` (`080655f4`): 5 lines at exact size. `path == 0 || strcpy || strcat || strcat` in one test, `path` tested before its
-  free, the prompt removal written three times (after `lastPattern == 0`, a failed compare, `rulename == 0`) and two folded guards
-  after `GetFileName4Rule` (they end the cse path, so `enroll + 64` is computed again). `path` must have a doubled life to be spilled:
-  with `path = 0` in the `len == 0` arm and the free after both arms everything fits except that store itself (and the arm's jump),
-  and `strcpy` takes `path` from `r0` where the original reads the slot, as if a label stood before the call. No help: `&path` helpers for
-  the allocation or the free, a copy for the free, `path = 0` at the top, the removals merged with `goto`.
-  The empty-name arm jumps past the free, so the free belongs to the arm that allocates and there is no `path = 0`; written that way `path`
-  keeps a register (priority .159, it has to fall below .117) and 30 lines differ. 725 forms of helper, free and guard and 12 flags do not lower it.
 
 
 ### Near misses
