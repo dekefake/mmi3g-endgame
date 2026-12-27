@@ -5311,6 +5311,7 @@ split src/MMI3GApplication/dms/listStaticInit.cc
 split src/MMI3GApplication/display/CSGDisplayManagementStub.cc
 split src/MMI3GApplication/display/displayConsoleCommands_context.cc
 split src/MMI3GApplication/display/CSGDisplayManagementProxy_response.cc
+split src/MMI3GApplication/display/CSGDisplayManagementProxy_requests.cc
 split src/MMI3GApplication/mme/CSPHMlDeviceInfoStub.cc
 split src/MMI3GApplication/dvd/CSPDiagDVDTestStub_attributes.cc
 split src/MMI3GApplication/display/CDisplayable_settings.cc

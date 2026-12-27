@@ -2608,7 +2608,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     a `bool` check tried).
   - `086d556c`: the original keeps `this` in `r10` and the string in `r9`, ours `r9`/`r8` (3 shapes).
   - `086cf8b0`: the `z8` variant did not match, not diffed.
-  - Skipped: `085f5834` family (4), the shape of the parked `08106068`.
 ## Round mmi-r4 (0x86dab70-0x89b3218, `famr4/`, `tools/famtpl/famr4_*.in`)
 
 - Candidates: the 3219 functions of the range still in asm and not named in this file. `twinblock.py --imm`,
@@ -3572,15 +3571,6 @@ Parked functions, with the best attempt and what was ruled out:
     the lock block, the display name helper by value and by reference.
     Retry: the firmware uses `r0` as a reload register at the `getID` call of the debug block, ours never does; 44
     spellings of the `isEnabled`, `contains` and `sameOpacity` tests change nothing.
-  - `085f5834 085f58e0 085f598c 085f5a38` (`CSGDisplayManagementProxy` requests 10 to 13): the store of the value goes into the
-    delay slot of the call, ours puts `mov r0,r5` there. Ruled out: store orders, inline setters by value and by reference,
-    local copies, a separate event pointer, an `int` result.
-    Retry: two nested structs at `+56` and `+120` with inline setters, `-fno-optimize-sibling-calls` and the store order
-    a, c, b give the firmware's instruction order with `r10` and `r11` swapped (b in `r11`); the order a, b, c gives the
-    registers and fails only on the delay slot, because reorg cannot move the b store past the c store. So the source order
-    is a, c, b and local-alloc has to rank b before c although b lives one insn longer: with two references each c always
-    wins. Ruled out: `const`, `unsigned`, `long`, `short` and enum parameters, c by reference, reference and accessor forms
-    of the two structs.
   - `085facac` (`requestKeyInputAvailable`): only the call-saved registers of the code, `this` and the key differ. Ruled out: key
     types and order, a reference helper, a 16-bit mask.
   - `085d8ef8` (file attributes request): the reload of the entry is in `r7`, ours in `r6`, and the last argument of the

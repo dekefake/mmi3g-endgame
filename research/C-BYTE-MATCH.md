@@ -13632,3 +13632,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Several `return value;` that jump instead of sharing the epilogue branch** (`bf.s next; mov r8,r0; bra end; nop` and `bt out; ... out: bra end; mov r7,r0`): the
   function has a `result` variable next to plain returns: `int result = -1; ... { result = start; return result; } ... return next; ... return result;`. Which returns
   use the variable is worth a sweep (`nav/CGdbRawRouteContent_findVector.cc`). An unused 4-byte slot at the bottom of the frame is an empty scope object.
+- **A store that sits on the wrong side of another store, or of a load, in every source order**: the original was scheduled with strict aliasing on and
+  the two members have types of different alias sets (`int` against an enum, a pointer or a `short`). Drop `-fno-strict-aliasing` and give one of the
+  members or parameters an enum type; with plain `int` members the flag alone changes nothing (`display/CSGDisplayManagementProxy_requests.cc`).
