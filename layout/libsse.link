@@ -35,6 +35,7 @@ object sse_get_param .text 000038e8 00003dfc
 object field_ptr .text 00003dfc 00004168
 object cb_register .text 00004168 00004258
 object release_callback .text 00004258 00004334
+object clear_info .text 00004334 00004388
 object get_version .text 00004388 000043d8 .rodata 000340b0 000340d8
 object callback_stub .text 000043d8 000046ac
 object register_callback .text 000046ac 0000483c
@@ -229,6 +230,7 @@ object numeric .text 00020bb4 00020c5c
 object hex_parse .text 00020c5c 00020d0c
 object read_value .text 00020d0c 0002153c
 object index_get .text 0002153c 00021580
+object index_find .text 00021580 000215d8
 object byte_order .text 000215d8 00021638
 object format_list .text 00021638 000217d8 .rodata 0003ce78 0003ce7c
 object export_rate_pair .text 000217d8 00021958
@@ -388,6 +390,7 @@ object slot_verify .text 000316e8 000318f4
 object slot_load .text 000318f4 00031ae0
 object read_vectors .text 00031ae0 00031ddc
 object mask_range .text 00031ddc 00031e04
+object slot_discard .text 00031e04 00032000
 object types_size .text 00032000 000320b8
 object slot_types .text 000320b8 00032258
 object read_row .text 00032258 000323e8
