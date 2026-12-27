@@ -4624,9 +4624,10 @@ Parked functions, each complete in logic; the number is the differing lines.
   count table, register priority), `08e6ae7c` (constituent set members, r9, r10 and r11 rotated), `08e6cd8c` (node unification: the
   result reference's address is cached, `isUnified` in r12, ours r10). `const` and `*const` parameters ruled out for
   `08e675f4` and `08e6ae7c`.
-- Parked in the text functions: `08e7e500` (UTF-8 check, register of the character read), `08e7f224` (`latinCompareExpanded`: place of the early exit block), `08e7bff0` (GPS checksum loop shape).
+- Parked in the text functions: `08e7e500` (`readCharacter`, right size, 34 lines, registers only: an `unsigned` bit test helper for bit 7, one
+  `char` for the function that holds the last byte, two more in the four byte arm; the firmware has them in r1, r2, r3, ours in r3, r1, r2), `08e7f224` (`latinCompareExpanded`: place of the early exit block), `08e7bff0` (GPS checksum loop shape).
 - Parked: `08e787bc` (`reportError`: `code` and the old flag swap r9 and r10; `const` parameters ruled out), `08e7c660` (`getDay`: one
-  extra `mov r0,r1` before the compare of the month's length).
+  extra `mov r0,r1` before the compare of the month's length, and `bf.s`/`bra` at the early return; loop forms, helpers and `year--` ruled out).
 
 ## Navigation database manager and CDM (0x8e90000-0x8ebffff, `nav/cdm*`, `nav/CCdm*`, `nav/dbm*`, `nav/xac*`, `nav/nav*`)
 
@@ -4772,7 +4773,7 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 ## Literature application, SDS lists (0x8f16000-0x8f24000, `lwt/`)
 
 - `08f20fe0` (`CLwtSDSDataCollectorStrTiles::readTileSize`): right size, only the header pointer and the row amount swap `r3` and `r7`.
-  Ruled out: a header reference, a separate index or offset, the other term orders.
+  Ruled out: a header reference, a separate index or offset, the other term orders, `const` parameters, range helpers by value and reference.
 - `08f21044` (`readTileHeaderFromBinary` of the same class): 115 instructions against 121. The firmware keeps the header pointer in `r10` and
   builds the address of the second corner again for each call, ours keeps that address and spills the header. Ruled out: ternary, `if` and
   inline helper for the larger extent.
@@ -4817,7 +4818,8 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   - `08ef3520` (loads the ways and vias of an order, internal vias as fallback): placement of the two early `return 0` branches and
     the last trace call, which the firmware loads into r1. Ruled out: nested `if`s, `goto end`, the fallback as an inlined `static` function.
   - `08efa114` (`CLim` constructor): the address of the sender is formed before the size argument is loaded in the firmware. Ruled out: casts,
-    inline function for the size, assignments in the body.
+    inline function for the size, assignments in the body. With the size read through an inline that returns the configuration's address and
+    an `int` parameter the order is right, but the `extu.w` is gone.
   - `08efa508` (`CLim::handleLwtStatus`): `extu.w` of the job number placement. Ruled out: signed and unsigned members, inline getter.
   - `08efa6c4` (`CLim::work`): the flags at 0x13888 and 0x13890 are addressed one by one in the firmware, through one base here; `m_4 = 0` is stored after
     the address of the commit function is loaded. Ruled out: orders of the stores, `&&`, `? :`, early returns.
@@ -4993,7 +4995,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 Differences are the number of instructions of the best draft that differ. The flags of the C files are in their `cflags` lines.
 
-- Order or scheduling: `08e8dfb0` getNextFile 5.
 - Registers swapped: `08e823ac` initializeNobss (r9/r10; the settings value is read from
   0x987496c with `mov #188,r0; mov.l @(r0,r1)` in both branches) 62.
 - `08e83ad4` createChannelLock 14 (right size, `r9`-`r11` rotated: result, task, table), `08e8d96c`
