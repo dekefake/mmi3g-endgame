@@ -3873,7 +3873,7 @@ Parked functions, with the best attempt and what was ruled out:
 - Parked in the 3D segments: `080c5704` (`CG3dPolyline::draw`: the original walks `this` with `@r1+` over the vertices and the
   amount and passes a second copy of it), `080c6aa0` (`CG3dJVSymbolicDoubleExit` constructor, 4 of 262: `m_tunnel(0)` in the
   initialiser list and `m_tunnel`, `m_ba0`, `m_isCalculated` cleared again behind the corners, which come in the order 0, 2, 3, 4, 5, 1,
-  before the curves; left: the store to corner 1 one instruction later and the offset 3032 loaded ahead of the three) and `080cbd7c` (`CG3dJVSymbolicFork::drawBorder`: colour and amount addresses swap r9 and r10). Ruled out:
+  before the curves; left: the store to corner 1 one instruction later and the offset 3032 loaded ahead of the three). Ruled out:
   argument and member orders, local copies, helpers. `CG3dJVSymbolicTurn::calculate` needed strict aliasing.
 - Parked: `0905afd8` (TMC stream writer `CSPHTmcSAStream`: the destructor and string-writer addresses stay in different callee-saved
   registers; nested tests, scopes, list references, loop forms and flags tried, best 581 differing diff lines).
