@@ -56,6 +56,53 @@ unsigned CLwtNameList::searchForward(unsigned amount, int isStored, int *isFinis
     return count;
 }
 
+static inline int isSameIndex(const short *first, const short *second)
+{
+    int index = *first;
+    return *second == index;
+}
+
+static inline int isSameLocation(const SLwtNameLocation &first, const SLwtNameLocation &second)
+{
+    if (first.m_block == second.m_block)
+        return isSameIndex(&first.m_index, &second.m_index);
+    return 0;
+}
+
+static inline int either(int a, int b) { return a | b; }
+
+unsigned CLwtNameList::searchBackward(unsigned amount, int isStored, int isIncluded)
+{
+    unsigned count = 0;
+    int checked = 0;
+    int isMore;
+    while (count < amount && checked < m_total) {
+        int found = getLwtLitAccess()->getPool()->openTexts(&m_columns, isIncluded ? NextAmount - 1 : NextAmount);
+        if (found < 0)
+            break;
+        found = getLwtLitAccess()->find(0, isIncluded ? found : found + -1, 0, 0, m_nextResults, &isMore, isStored ? m_query : 0, 0);
+        if (found <= 0)
+            break;
+        int keepGoing = 1;
+        for (short next = found - 1; (next >= 0) & (count < amount); next--) {
+            if (isMatching(m_nextResults[next].m_name, m_name, m_length)) {
+                if (isStored)
+                    memcpy(&m_results[count], &m_nextResults[next], sizeof m_results[count]);
+                count++;
+            }
+            checked++;
+            if (isSameLocation(m_location, m_nextResults[next].m_location) || checked >= m_total) {
+                keepGoing = 0;
+                break;
+            }
+        }
+        if (either(isMore == 1, !keepGoing))
+            break;
+        isIncluded = 0;
+    }
+    return count;
+}
+
 int CLwtNameList::getNext(SLwtNameResult *result)
 {
     int isFound = 0;

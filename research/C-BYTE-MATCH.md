@@ -13537,3 +13537,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - An operand read through an inline accessor is loaded before one read as a member: `a.m_x - b.x()` loads `b` first, `a.m_x - b.m_x` and `a.x() - b.x()` load `a` first.
 - Two tests that GCC folds into one `or` (`c && !d`) stay separate branches when each goes through an inline that branches and returns `char`
   (`static inline char isUnset(int v) { if (v) return 0; return 1; }`).
+- `flag ? x : x + -1` as an argument stays a branch, `x - 1` becomes `movt`/`sub`.
+- `cmp/eq` with the first loaded value as source (`cmp/eq r3,r1`) for two shorts: `int x = *a; return *b == x;` in an inline that takes pointers.
