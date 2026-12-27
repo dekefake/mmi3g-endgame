@@ -14637,3 +14637,40 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
     a few written alternatives per statement, scored by differing lines plus differing lines with registers masked. A minute (4000 compiles)
     per round, reading the aligned difference between rounds for the next structural fix. Two uses that hold the same register in the
     original start as one variable. Do not forbid sharing across `sum = scores[i] += sum << n`.
+- Reload hands out registers round-robin, so the same call in several places getting r1 here and r2 there (and pairs of
+  equal tails being cross-jumped or not) counts the reloads in between. One too many is often an address the loop pass
+  hoisted (`-da`, `.loop`: "moved to"); its life counts from where the address is expanded. `global = f(...)` expands the
+  address first when the assignment converts the type and last when it does not, so try the global's other integer types.
+- `if (c) x = 0;` hoisted over its branch: ifcvt does it when the arm is the fall-through of its test.
+- A store that comes too early in a run of field stores: write the first field through the enclosing object
+  (`c.i = 26`) and the rest through the pointer, then permute the order.
+- A `for (;;) { switch (...) { case 'x': ...; goto typed; } break; } typed:` run once moves a case next to the join; a
+  wrong `__builtin_expect` in a draft spoils the layout the same way.
+- **`mov delim,d` below another store in the first of two equal loops, above it in the second**: cse reads through
+  `delim` instead of its copy `d` wherever `delim` is used later than `d`. One `d` declared for both loops is used last
+  and wins in both (ndr's `cfgTrim`).
+- A scorer that masks addresses hides a wrong overload: check that the called constructors are the intended ones
+  (`CValue(signed char)` is only declared with `CVALUE_IMPL`, else `(signed char)1` calls the `int` one).
+- Registers rotated by one after a local array is read: try `const` on the array. The read counts as unchanging and its
+  address is renamed at another moment (ndr's `navTimeutc`, `const char days[12]`).
+- Two copies of the same call and test after an `if`/`else` can be one in the source: the block reorder pass duplicates short
+  blocks. With one call the test uses r0 itself, with two it goes through the variable, which shifts regrename
+  (ndr's `mcOpenChannel`).
+- `buf[len + 6] = c; buf[len + 7] = 0;` indexes with a constant offset; `len += 6;` ahead of the test keeps the index in a register.
+- **Block order wrong with every instruction right: check the return type.** `return 0;` is predicted not taken only in a function
+  that returns a pointer (0 and 1 are exempt in an `int` one; -1 and other constants count). Block frequencies decide the
+  traces (`.bbro`: "Trace", thresholds 1/2, 1/5 and 1/20 of the entry's frequency), so this moves blocks far from the return
+  (ndr's `setdbglvl` handler returns `char *`).
+- `mov #0,r8; add #1,r8` in one arm and `mov #0,r8; add #2,r8` in the other is `n = 0; if (...) n++; else n += 2;` (ndr's
+  `CDrCore::run`), not `n = c ? 1 : 2`.
+- **Registers rotated from a call on: toggle that callee's return type between `void` and `int`.** An unused `int` result still sets
+  r0, and the call address before it is then renamed differently (ndr's `CGpsLog::write`: `streamReset` and `append` both `int`).
+- **Stores of equal `switch` arms in another order than the arms that differ only in one constant**: arms that write through
+  different struct types lose their alias info when crossjump merges their tails, and the scheduler keeps the merged stores in
+  order. Give each record type its own struct (ndr's `CTextParser::processToken`).
+- A variable shared by several `switch` arms is a global pseudo without `-fweb` (`mov #3,rN; and rM,rN` into a saved register); with
+  `-fweb` it is split and looks like a local. One such function in a `-fweb` unit goes into a file of its own.
+- Regrename walks the insns in source order, so the registers of each arm give away the source order of the arms even when the block
+  reorder pass has moved them: append the candidates one by one and keep the one whose arm comes out exact.
+- An index constant in the wrong register with `mov rN,r0` before the load: local-alloc gave r0 to a value tied to a later sum.
+  Going through a shared variable once (`n = t[3]; rec.len = n;`, the sum still from `t[3]`) unties it.

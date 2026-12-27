@@ -367,7 +367,9 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   scope (the QoS struct then sits at +12). The original has `k = 0` on its own in the arm (`bt; bra done; bra store; mov
   #0,r1`); with one shared store ours hoists it over the branch (ce2), with a store per arm cse stores `fix`, known to
   be 0, instead. Tried: conditions as `<=`, `!`, `switch`, `while`, `bool`; a separate raw value; inline helpers by
-  value and by reference; `fix = 0` in either arm.
+  value and by reference; `fix = 0` in either arm; every order of the arms written with `goto`. `find_if_case_1` hoists
+  `k = 0` whenever the arm is the fall-through of its test; it stays put only as the taken side of an unlikely branch or
+  with two predecessors.
 - `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
   returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
 - The startup function (0x804ba28, 26 KB, called from `CNdrSystem::start`): `tools/ndrstartup.py` traces its
@@ -389,24 +391,12 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (+0x14 bytes). Single-`p` declarations, buffers without inner braces and the 1-byte locals at the top tried.
   "OutNavCore" (0x7c000003) is a plain `COutBase` (168 bytes, C1 0x805f348); `CDiagnosis` is built through
   its 2-argument constructor 0x8067c7c; `COutDeadReckoning`'s constructor takes `(id, name, b, 0, 2)`.
-- `CCmdLine::parse` (0x804b078, draft `src/ndr/park/CStartup_parse.cc`, needs `void parse(int argc, char **argv)
-  __asm__("FUN_0804b078");` and `usage` as `static` in `CCmdLine`): 382 of 586, but only 41 when aligned; the frame,
-  spills and prologue match. The option names are `const char x[] = "..."` locals, `char *end = 0` comes first, every use is
-  `argv[i]`, and `setTraceLevel` returns `int`. Left is which `strncpy` tails are cross-jumped together: the original
-  pairs `-c=` with `-ch5=` and `-b=`/`-l=` with `-p=`, ours the other way round, so the merged block and its register
-  swap. `continue` in any subset of the arms, nested `if`s, locals for the argument and single flags tried.
 - There is no `COutNavCore` class: `OutNavCore` is the name the startup function (0x804ba28) gives a `COutBase`
   object, whose handler prints the `COutNavCore` messages. ndr has no fusion, odometry or map-matching classes
   (navcore does that); its computation side is the `CProcessCh5*`/`CProcessGPS*` processors.
 - `CProcessCh5::processSpeedoPulse` and the setters around it use `CValue::assign` (returns `CValue &`; as `void
   setUShort` the address lands in another register). Single-bit flags come from an inline helper (`bitSet`), whose
   `(v & mask) != 0` is not folded to a shift.
-- `CGpsLog::write` (0x80632d8): 197 of 288, the structure, pool and jump table match with the stream as a
-  `CLogBuffer : CLogStream` local (`char mData[0x200]` after the base, `CLogStream`'s ctor then as `C2`) and the
-  kinds 4, 6 and 7 as an inline `return 0` encoder; regrename puts the `streamReset` address in `r1` (original
-  `r8`) and the `instance` address of the empty encoders in `r9`, so `mov #0,r8` fills the delay slot one
-  halfword early. Store orders, `int r` placement and the kind-7 branch shape tried.
-- `CDiagnosis::CDiagnosis` (0x8067c7c, 1964 bytes, builds and registers the dynamic `CDiagState`s) is not written.
 - `CValue` (`CValue.cc`, 0x80469d0-0x80489c4): `doSet(type, sub, size, data)` (0x80470fc) stores a value through a
   realloc of the header and calls the virtual `update`, `touch` stamps `sub` with the time; every setter is
   `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
@@ -455,52 +445,30 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   zero in the second call. `-fno-if-conversion2` leaves 2 of 72 (the load order), `-fno-crossjumping` only the merged
   epilogue: the epilogue has to be in both division blocks when sched2 runs. Division, result and inline-helper
   forms tried.
-- Tokenizer (`src/ndr/park/tokStrings.c`): `tokQuoted` (0x8081258): 86 lines off, 162 halfwords for 184. An early return for the
-  empty buffer gives the first quote scan as in the original (`mPos` reloaded at the top, the tested zero stored to
-  `mValid`). Left is the main loop: the original loads `mBuf` again for the quote test, ours reuses the loop test's load
-  and moves `esc` to r7. Nested tests, an accessor, `break` on overflow and per-case step forms tried.
-- `GpsNormalizer::navTimeutc` (0x807fa38, draft `src/ndr/park/GpsNormalizer_navTimeutc.cc`): 9 of 268, registers only, in
-  the leap-year test (the year's address is in r8, ours r4); inline `isLeap` helpers, bitfields and `goto` tried. `navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
+- Tokenizer (`src/ndr/park/tokStrings.c`): `tokQuoted` (0x8081258): 44 lines off, 152 of 184 halfwords. An early return for the
+  empty buffer gives the first quote scan as in the original, and `mPos++` in every `case` the per-case tails. Left is the main
+  loop: the original loads `mBuf` and `mPos` again for the quote test and stores the tested zero to `mValid` at the exit, ours
+  keeps the loop test's loads. `do`/`while` under an `if` reloads but loses the tails; `for (;;)`, `continue`, an inline end
+  test that clears `mValid` and single flags tried.
+- `GpsNormalizer::navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
   keeps the largest residual instead of vdev-flexgps' median and counts `m_satCount` per channel): block order
   and every instruction of the loop match when each quality byte goes through an `int` local (with `-funswitch-loops`). Left: the
   original's loop pass counts 10-23 more insns, so it leaves the address of `m_satQ5` in the loop (frame 44, ours 48), and it
   keeps the constant 1 in r13 and one zero register for the short and int stores. A `bool` accessor `quality(i) >= n` gives
   the frame but not the compares; struct and pointer forms of the message, uchar/short temporaries and store orders tried. Moving it into
-  `GpsNormalizer.cc` also moves `UbxNavSVINFO`'s D1 mapping there from `UbxMessage.cc`.
+  `GpsNormalizer.cc` also moves `UbxNavSVINFO`'s D1 mapping there from `UbxMessage.cc`. `navTimeutc` is in its own file
+  because `handleNav` picks r7 for one tail call with only `navTimeutc` added to the unit; it belongs there with `navSvinfo`.
 - `CDrAdapter.cc` (drafts in `src/ndr/park/CDrAdapter_setters.cc`): `CDrLogCodec::Begin`
   (0x8067250) is drafted there too: `id > 127 ? 14 : 7` gives the hoisted 14 and the second `&mBits`. Left is the shared
   `bitPut` address: the DImode product of the `/ 7` counts as live from the entry and takes r11/r12, so ours evicts the
   address and loads it twice (inline helpers, forms of the division and the choice, single flags tried).
-- Multicore client (draft `src/ndr/park/mcdebug.c`): `mcOpenChannel` (0x806d970) 134 of 320: needs `memcpy(buf, root, len)` with
-  `len` a variable (a constant 19 is inlined) and an `int c = ch` copy for the names path; left is register
-  allocation around `len + strlen(n) + 1`. `setdbglvl` (0x806e22c): with
-  inline `setLevel`/`getLevel` every instruction matches; only the block order differs. The original predicts the
-  switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
-  orders, `default`, returns, gotos and loops around the switch tried).
 - `CSensorPhalanx::SetGpsMsg3` (0x806fe28, draft `src/ndr/park/SensorPhalanx_SetGpsMsg3.cc`): 308 of 667, a first structure only.
-- Tried again without a gain: `navTimeutc` 9, `CIDNode::read`, `setdbglvl` (all with `-funswitch-loops` and callee types toggled as well).
-- `CTextParser` (draft `src/ndr/park/CTextParser.cc`): The binary writer 0x806c81c: 644 of 683.
-  The original places the 0x34 case before the shared `return 1` block, which pushes the size-error and range-check
-  branches out of `bt` range (`bf; bra`): `if (strlen(s) <= 0x3fff) { switch ... } else debugErr(...); return 1;` with 0x34 as the
-  first case and `-fweb -funswitch-loops` gives that. Left are `this`/`t` in r12/r11 and the `strncpy` target, which the original
-  forms again after `strlen`.
-  The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 205 of 217. The original lays the quoted and hex states
-  out of line behind `tst`/`cmp/eq #1` with the start state inline, and keeps `high` in r9 next to the `sscanf`
-  address in r10; `if` chains and a `switch` were tried.
-- The trim helper 0x806d2c4 (`cfgTrim`, C, `src/ndr/park/cfgtoken.c`: strips the delimiter characters from both
-  ends of a string): 6 of 102 with `-fno-builtin` (rest of the file's flags as in `cfgtoken.c`). Left is the first
-  search loop: life analysis moves our `d = delim` below `found = 0`, which swaps r1 and r2 of the pointer and the
-  character; the second, identical loop matches. Loop forms, compare order and single flags tried.
-- `COutDeadReckoning::notify` (0x8063944, draft `src/ndr/park/COutDeadReckoning_notify.cc`; `SetMapFeedback` is 0x8065cec,
-  `Close` 0x8065b68): 12 lines off with `-fno-rerun-cse-after-loop -fweb -funswitch-loops`, all in the map-match case
-  0x20289; every other case matches. `default` must come last in the inner `switch`es. Left: the stores of `d->a` (+40)
-  and `d->b` (+44) come later in the original. The field order `len, a, c, d, e, f, b` gives that schedule, but then
-  `&c.len` is formed from `&c.id` with `add #2` where the original keeps it in r8. All field orders, references and
-  pointers to `len`, helpers and three-argument constructors tried.
-- `CDrCore` (0x8081658-0x8081b04, C++; draft `src/ndr/park/drcore.cc`): a table of 256 channel pointers (`prev`
-  buffer, length, counter, period) that delta-codes each log stream against the previous one. `drCoreRun`
-  (0x8081658, `LogStream` from `logstream.c`) 168 of 256: the header length is set as `n = 2; if (nbits == 7) n =
-  1;` and `bitPut`'s address stays in r13, ours r11; `?:`, `2 - (nbits == 7)` and `if`/`else` forms tried.
+- Tried again without a gain: `CIDNode::read` (with `-funswitch-loops` and callee types toggled as well).
+- The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 64 of 217 with the `switch` in the order 0, `default`, 1;
+  what differs is the high nibble arm (`mov #9,r1` in the slot of its branch, the shifted value stored through r5) and
+  registers. Regrename's picks want 1 before `default`, but then the argument test and the arm come out worse.
+- `CDrCore` (0x8081658-0x8081b04, C++): a table of 256 channel pointers (`prev`
+  buffer, length, counter, period); `run` delta-codes each log stream (`LogStream` from `logstream.c`) against the previous one.
 - `COperator` (`CDiagState.cc`, vtable 0x8097af8, a `CComponent`) evaluates an operator list: operands and
   operator codes in `mArgs` (+108, an operator is the object itself with the code as key), the operand stack
   `mStack` (+0x88); slot 32 (0x80883f8) dispatches a code to the operator slots 33-37 (`opAnd`...). `notify`
