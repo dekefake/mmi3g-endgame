@@ -241,7 +241,7 @@ live length` from a `-dl -dg` dump.
   on `found ^ 1`, a shape ours does not give.
   `DSR_GetRecogInfo` (`080f002c`, no draft) has the same loop.
 - Drafts with the calls in place but registers or loop shapes far off, by aligned lines: `DecoderAns_Decode` `080a1954`
-  (134), `Spellm_SortMatches` `080d4b8c` (27), `StarRecNet_Activate` `081023b4` (183), `Srec_ComputeFeatures`
+  (134), `StarRecNet_Activate` `081023b4` (183), `Srec_ComputeFeatures`
   `0810d29c` (220, size right), `Agenda_Push` `081131f8` (49, size right), `Chart_FindPath` `08113b40` (35, size right).
 - `08114e14`, `08114f90`, `0811511c`, `08115390` and `081144a0` call each other and the codec (`08114cbc`, `081164e8`)
   and do its LPC arithmetic: part of it, skip.

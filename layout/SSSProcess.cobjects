@@ -1205,6 +1205,7 @@
 080d4924 src/SSSProcess/spellm/Spellm_Deinit.c
 080d4994 src/SSSProcess/spellm/Spellm_Init.c
 080d4b3c src/SSSProcess/TtsUtil_1851.c
+080d4b8c src/SSSProcess/spellm/Spellm_SortMatches.c
 080d4cfc src/SSSProcess/spellm/Spellm_GetParam.c
 080d4f70 src/SSSProcess/spellm/Spellm_AddMatch.c
 080d5214 src/SSSProcess/spellm/Spellm_MatchWord.c
