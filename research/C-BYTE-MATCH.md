@@ -15315,3 +15315,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Several `list.at(i)` arguments are all called first and their members loaded afterwards at the full offset, before the
   stack arguments are stored**: the element goes through an inline wrapper that returns the reference (`packetAt(list, i).m_index`).
   A `const int &` getter also calls first but loads after the stack stores; a direct member read loads after each call.
+- **A constructor computes `this + 128` again for a later call where ours keeps the pointer from the base constructor**: only cse
+  shares such sums (the constant needs a register, gcse does not see them equal), so its path ended in between. An inline
+  accessor taking the class pointer (`listenerOf(CPNavUpdateCtrl *ctrl) { return ctrl; }`) converts to the second base with a
+  null test that folds away later and ends the path. To find the place, put `cut(p, v) { if (p) return v; return v; }`
+  around one initialiser after the other and score each (`CPNavUpdateCtrl::CPNavUpdateCtrl`, 55 lines to 0).

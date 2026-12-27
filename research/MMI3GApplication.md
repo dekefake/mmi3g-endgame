@@ -3244,9 +3244,6 @@ calls of any other. Parked:
 
 Parked functions, with the best attempt and what was ruled out:
 
-- `0858ef1c` CPNavUpdateCtrl constructor, 171 lines: the firmware recomputes `this+128`/`this+160` for the later requests, ours
-  keeps them from the base constructors. Not: `do {} while (0)` or `while` around the trace, casts, a base pointer or
-  reference, constant conditionals in member initialisers.
 - `08562fdc` MapPresCtrl constructor, 32 lines: `this+1296` is computed after the temporary thread name, ours before. Not: implicit
   conversion, a thread object, a default argument, a wrapper class, `static_cast`.
 - `0813dacc` CGNavAppRISM::processNavEvent, 66 lines, the RT2 ways loop. Not: `const &way`, shared index, `while`, pointer or state
