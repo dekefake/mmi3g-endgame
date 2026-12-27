@@ -453,6 +453,70 @@ void CHBMOSTServiceRegistry::resumeNode(const unsigned char &nodeId)
     update(1);
 }
 
+static inline int keyOfInstance(const CHBMOSTServiceAddress &address, unsigned char instance)
+{
+    return instance | (address.m_fblockKey & 0xff00);
+}
+
+void CHBMOSTServiceRegistry::onInstanceChanged(const CHBMOSTServiceAddress &address, const unsigned char instance)
+{
+    CHBMOSTServiceEntry *entry = 0;
+    int index = m_pending->find(address);
+    if (index == -1)
+        return;
+    int i = 0;
+    int changed = 0;
+    int count = m_entries.count();
+    for (; i < count; i++) {
+        CHBMOSTServiceEntry &other = m_entries.at(i);
+        if (other.requestedKey() == address.m_fblockKey &&
+            *reinterpret_cast<const unsigned char *>(&other.m_address.m_fblockKey) == instance &&
+            other.state() == CHBMOSTServiceEntry::Reassigning) {
+            stopTimer(other);
+            other.setState(CHBMOSTServiceEntry::Verified);
+            changed = 1;
+            break;
+        }
+    }
+    if (i == count) {
+        CHBMOSTServiceEntry service;
+        service.assign(m_pending->at(index));
+        int found = m_entries.find(service);
+        if (found != -1) {
+            entry = &m_entries.at(found);
+            switch (entry->state()) {
+            case CHBMOSTServiceEntry::Registered:
+            case CHBMOSTServiceEntry::Verified:
+            case CHBMOSTServiceEntry::Unverified: {
+                CHBMOSTServiceAddress &place = entry->m_address;
+                entry->setRequestedKey(entry->m_address.m_fblockKey);
+                entry->m_address.setInstance(instance);
+                entry->setState(CHBMOSTServiceEntry::Reassigning);
+                CHBMOSTInstanceChange change;
+                change.m_address = place;
+                change.m_address.m_fblockKey = entry->requestedKey();
+                change.m_instance = instance;
+                m_data->changeInstance(change);
+                break;
+            }
+            }
+        }
+    }
+    if (changed == 1) {
+        if (address.m_deviceId == 0) {
+            for (i = 0; i < count; i++)
+                if (m_entries.at(i).requestedKey() == address.m_fblockKey && m_entries.at(i).m_address.m_deviceId == 0)
+                    break;
+            if (i != count)
+                m_pending->remove(address);
+            m_pending->insert(CHBMOSTServiceAddress(address.contextId(), keyOfInstance(address, instance), address.m_deviceId,
+                                                    1));
+            m_changed = 1;
+        }
+        update(0);
+    }
+}
+
 void CHBMOSTServiceRegistry::removeServices(const CHBMOSTServiceAddressList &addresses, const int &incomplete)
 {
     int i = 0;

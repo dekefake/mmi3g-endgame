@@ -3784,9 +3784,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## HB framework 08080000..080affff
 
-- `080875b8` (`CHBMOSTServiceRegistry::onInstanceChanged`): everything matches except two stores at the top; the
-  original stores `this + 64` before the `instance` parameter. A local copy of the parameter as `unsigned char`, `int`
-  or `unsigned`, before or after the other locals, does not change it.
 - `08087940` (`addServices`): the original loads the constant 1 into `r11` at the top of the loop and again in the
   `state() != Reassigning` branch, and stores it as the argument of `setPower(1)`. A flag set to 1 there, as `int` or
   `bool`, with three forms of the branch, gives no second load.
