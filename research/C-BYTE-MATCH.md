@@ -15233,3 +15233,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A default value chosen by a flag**: `flag ? values[4] / n : 0.0f` as an argument recomputes the address of `values` in each arm and after it;
   a local set to the default and overwritten under `if` lets gcse share the base over the join.
 - **`&&` of two comparisons in a loop condition** converts to `bool` and leaves an `extu.b`; `(a < n) & (b <= m)` has the same branch without it.
+- **`movt`, `movt`, `or`/`and` and a bare `tst` without `extu.b`** in a condition: the test sits in an inline helper that returns `int`
+  (`static inline int isOutside(int sum) { return sum >= -150 || sum <= -230; }`). Written in the `if` itself, the result is a `bool` and
+  gets the `extu.b`.

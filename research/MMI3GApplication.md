@@ -2448,9 +2448,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   the firmware computes it again: that needs a second computation of the address ahead of it.
 - `082d3398` (rest areas along the route): the original keeps id and direction in `r12`/`r13` and spills the entry and exit
   fields; ours the reverse, with one more spill slot.
-- `082ca098` (entrance way of a cross): blocks and calls agree; reloads take `r0`/`r7` where the original takes `r1`-`r3`, and the
-  members at 52 and 54 of the best way are addressed in other steps. The walk object needs 48 unused bytes for the frame size.
-  Ruled out: `short` against `int` locals, a by-value struct argument, a pointer to the best way.
 - `082ef9e8` (joins the marks of two lane sets): the set is spilled where the original keeps it in `r12`, the index lands in `r12` instead
   of `r13` and the frame is 48 instead of 44. Ruled out: `const` parameters, every order of the declarations, split tests, `i + 1`
   instead of a named next index.
@@ -3544,8 +3541,13 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Junction view (0x80ba-0x80cf, `mapviewer/CGMapJV*`)
 
-- Parked in `CGMapJVView`: `080c1884` (`createJunctions`: same structure; the tile and scene addresses are spilled differently,
-  `(m_tiles + i)->` comes nearest).
+- Parked in `CGMapJVView`: `080c1884` (`createJunctions`: 747 of 747 instructions, 191 lines, 52 without registers). Shape: `(m_tiles + i)->`
+  for every tile access, the scene's maneuver in a local before the search for its tile, the search loops with `break` and an index test
+  behind them, `(m_tiles + tile)->isTunnel()`/`isHighway()` for both maneuvers, and `CGManeuverPart` built by its constructor. In the second
+  loop the firmware keeps a pointer to the scene (slot behind the six flags, so probably made by the loop optimizer) and adds 852 or 854 at each
+  use. A pointer that walks beside the index, declared after the flags, matches up to `isHighway`; cse then shares the address of
+  `m_nextManeuver`. In the first loop the tile's address is computed ahead of the `calculate` trace and the trace address is not kept in `r13`.
+  Ruled out: a scene reference, pointer or accessor inside the loop, 2^7 mixes of tile reference and index, single flags.
 - Parked in the 3D segments: `080c5704` (`CG3dPolyline::draw`, 3 of 21: inline accessors for the
   vertices, amount, colour and length give the walk over `this`; left: the stack store of `this` and `fmov fr5,fr4` ahead of the load
   of the length), `080c6aa0` (`CG3dJVSymbolicDoubleExit` constructor, 4 of 262: `m_tunnel(0)` in the
