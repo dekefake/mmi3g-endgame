@@ -4467,6 +4467,7 @@ split src/MMI3GApplication/nav/graIZSlots.cc
 split src/MMI3GApplication/nav/graIZOrder.cc
 split src/MMI3GApplication/nav/graIZPosition.cc
 split src/MMI3GApplication/nav/CGraIZCollector_link.cc
+split src/MMI3GApplication/nav/CGraIZCollector_insertVector.cc
 split src/MMI3GApplication/nav/CGraIZCollector.cc
 split src/MMI3GApplication/nav/SotTimeReducer_replace.cc
 split src/MMI3GApplication/nav/SotPositionQueue_input.cc
@@ -6384,6 +6385,7 @@ split src/MMI3GApplication/lwt/CLwtPoiRouteSearcher_search.cc
 split src/MMI3GApplication/lwt/CLwtPoiDatabase_openTile.cc
 split src/MMI3GApplication/lwt/CLwtPoiCategorieSpeller_build.cc
 split src/MMI3GApplication/lwt/LocationDescriptionTransformer_getNids.cc
+split src/MMI3GApplication/lwt/LocationDescriptionTransformer_transform.cc
 split src/MMI3GApplication/nav/CLwtGeoIndexSearch_dtor.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfo_getters.cc
 split src/MMI3GApplication/nav/CRGOptionAccess_dtor.cc
@@ -10023,6 +10025,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameLine_addCollisions.cc
 split src/MMI3GApplication/mapviewer/CG3DGLModel_draw.cc
 split src/MMI3GApplication/mapviewer/CG3DGLModel_shadow.cc
 split src/MMI3GApplication/mapviewer/CG3DGLModel_fillPart.cc
+split src/MMI3GApplication/mapviewer/CG3DGLModel_updateOutlines.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_describe.cc
 split src/MMI3GApplication/mapviewer/CGMapNameLine_bounds.cc
 split src/MMI3GApplication/mapviewer/CGMapNameLine_checkCollisions.cc
@@ -10037,6 +10040,7 @@ split src/MMI3GApplication/mapviewer/CGMapNamingTileCollection_ctor.cc
 split src/MMI3GApplication/mapviewer/CGTexturedFace_vertices.cc
 split src/MMI3GApplication/mapviewer/CGTexturedFace_shadowFace.cc
 split src/MMI3GApplication/mapviewer/CGTexturedFace_shadowTexture.cc
+split src/MMI3GApplication/mapviewer/CGTexturedFace_updateHeight.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelMgr_checkSegment.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelMgr_drawAll.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelMgr_passed.cc
@@ -10125,6 +10129,8 @@ split src/MMI3GApplication/mapviewer/CGGROpenGL_dtor.cc
 split src/MMI3GApplication/mapviewer/CGGlobeRenderer_dtor.cc
 split src/MMI3GApplication/mapviewer/CGGlobeRenderer_surface.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelSegment_textureCoords.cc
+split src/MMI3GApplication/mapviewer/CG3DBrunnelSegment_heights.cc
+split src/MMI3GApplication/mapviewer/CG3DBrunnelSegment_createCorners.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelSegment_corners.cc
 split src/MMI3GApplication/mapviewer/CGGlobeRenderer_heights.cc
 split src/MMI3GApplication/mapviewer/CGGlobeLabelItems.cc
@@ -10936,6 +10942,7 @@ split src/MMI3GApplication/mapviewer/CGMapProjection.cc
 split src/MMI3GApplication/mapviewer/CGMapProjection_position.cc
 split src/MMI3GApplication/mapviewer/CGGR25DFramebufferBackendFixed.cc
 split src/MMI3GApplication/mapviewer/CGGR25DFramebufferBackendFixed_ctor.cc
+split src/MMI3GApplication/mapviewer/CGGR25DFramebufferBackendFixed_updateTable.cc
 split src/MMI3GApplication/mapviewer/CGGR25DFramebufferBackendFixed_drawArrays.cc
 split src/MMI3GApplication/mapviewer/CGTexTileLists.cc
 split src/MMI3GApplication/mapviewer/CGRouteDataLists.cc
@@ -10998,6 +11005,7 @@ split src/MMI3GApplication/mapviewer/CGTmcData_generatePolylines.cc
 split src/MMI3GApplication/mapviewer/CGTmcData_deleteMessage.cc
 split src/MMI3GApplication/mapviewer/CGDrawJob_calcBaseShift.cc
 split src/MMI3GApplication/mapviewer/CGDrawJob_splitRoute.cc
+split src/MMI3GApplication/mapviewer/CGDrawJob_findSplitPoint.cc
 split src/MMI3GApplication/mapviewer/CGDrawJob_checkTiles.cc
 split src/MMI3GApplication/mapviewer/CGGRLineRasterizer.cc
 split src/MMI3GApplication/mapviewer/CGDrawJob_streets.cc
@@ -11049,6 +11057,9 @@ split src/MMI3GApplication/mapviewer/CGGRStripList.cc
 split src/MMI3GApplication/mapviewer/CGGRTemporaryLine.cc
 split src/MMI3GApplication/mapviewer/CGGRLine.cc
 split src/MMI3GApplication/mapviewer/CGGRLineWalker.cc
+split src/MMI3GApplication/mapviewer/CG3DRenderer_dummyDrawArrays.cc
+split src/MMI3GApplication/mapviewer/CG3DRenderer_heightScale.cc
+split src/MMI3GApplication/mapviewer/CG3DRenderer_textureArea.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_grid.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_projection.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_visible.cc
@@ -11105,6 +11116,7 @@ split src/MMI3GApplication/mapviewer/CGGRPolygonContainer_draw.cc
 split src/MMI3GApplication/mapviewer/CGGRPolygonContainer_drawFill.cc
 split src/MMI3GApplication/mapviewer/CGGRPolygonContainer_shadow.cc
 split src/MMI3GApplication/mapviewer/CGGRPolygon_outline.cc
+split src/MMI3GApplication/mapviewer/CGGRPolygon_addOutlinePoint.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_drawOverlays.cc
 split src/MMI3GApplication/mapviewer/CG2DRenderer_destroyNamingTiles.cc
 split src/MMI3GApplication/mapviewer/CG3DFrustum_isVisible.cc
@@ -11438,6 +11450,7 @@ split src/MMI3GApplication/most/CtemicphonemostdeviceCtrl_changeCode.cc
 split src/MMI3GApplication/nav/predictDistance.cc
 split src/MMI3GApplication/nav/readRouteCrossing.cc
 split src/MMI3GApplication/nav/hasNewsCategory.cc
+split src/MMI3GApplication/mapviewer/CGGRTriangleRasterizer.cc
 split src/MMI3GApplication/mapviewer/CGGRFixedTriangleRasterizer_clipped.cc
 split src/MMI3GApplication/diag/CRBDiagMessageInfo.cc
 split src/MMI3GApplication/diag/CRBDiagLength.cc
@@ -11477,6 +11490,8 @@ split src/MMI3GApplication/mapviewer/CGGRTileRenderer_setScale.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGL_buildTiles.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGL_render.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGL_ctor.cc
+split src/MMI3GApplication/mapviewer/CGGROpenGL_deleteTile.cc
+split src/MMI3GApplication/mapviewer/CGGRTile_prepare.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_render.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_setCamera.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_drawTerrain.cc
@@ -11572,6 +11587,7 @@ split src/MMI3GApplication/mapviewer/CGTexTileRenderer_update.cc
 split src/MMI3GApplication/mapviewer/CGCityModelRendererBase_visibility.cc
 split src/MMI3GApplication/nav/CGyroKalman_plausibility.cc
 split src/MMI3GApplication/nav/CGyroKalman_gps.cc
+split src/MMI3GApplication/nav/CGyroKalman_process.cc
 split src/MMI3GApplication/mapviewer/CGMapProjection_update.cc
 split src/MMI3GApplication/mapviewer/CGCityModelRendererBase_update.cc
 split src/MMI3GApplication/nav/gra_iz_intersection.cc

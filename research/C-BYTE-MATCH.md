@@ -15020,3 +15020,62 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   `return x;` adds none. Mix the two per exit until the priority falls between its neighbours' (`PDI_NextParam`).
 - **Count the references a register needs**: a shortfall can mean the source repeats statements in each arm, which crossjumping merges
   later. Fix those first, then sweep the parameter orders of the inline helpers again; the natural order usually wins once the body is right.
+
+Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
+
+- **Every stack slot after one object is off**: a class with a `const` member never shares its slot, so an object that takes a new slot although a freed one fits
+  has one (`LocationDescriptionTransformer::transform`). A class with a user copy constructor or destructor gets its slot at the declaration, an 8-byte
+  local without one only later, when its address is taken (`CGTerrainFace::updateHeight`).
+- **A store and a later reload of a spilled pointer parameter come in the other order**: the parameter is `T *const result`. Its slot counts as unchanging, so the
+  scheduler sees no dependence on stores through other pointers. (`LocationDescriptionTransformer::transform`)
+- **The same unexpected register in two separate blocks, neither the return register nor the argument register the value is copied to**: both blocks use one
+  variable of the enclosing scope (`char *end;`). (`LocationDescriptionTransformer::transform`)
+- **Two conditional branches in a row to one label, the test before them on `extu.w`**: the field is `unsigned short` and an inline accessor's test is followed by
+  a getter that tests it again (`getType() == Road && getNumber() > 0`). (`LocationDescriptionTransformer::transform`)
+- **A by-value class argument built in a temporary and copied from there to the stack, the address formed again at each use**: the argument goes through an inlined
+  accessor that returns `const T &` (`f(positionOf(a), positionOf(b))`). A named local keeps its address in a register. (`CG3DGLModel::updateOutlines`)
+- **One member at `(frame+64)+16`, its neighbours through a pointer**: SH splits addresses only for 4 and 8-byte modes, so that object is reached through its 8-byte
+  base class. (`CGGR25DFramebufferBackendFixed::updateTable`)
+- **A pseudo avoids a free register**: the global allocator leaves out registers that another pseudo prefers through a copy. Make the source of that copy a
+  variable shared between blocks, for example a reused loop index. (`CGGR25DFramebufferBackendFixed::updateTable`)
+- **An address computed twice although gcse would share it, or `clrt; movt rN` as a zero**: a branch on a flag that is known to be false, from an inline check of a
+  local's address (`int missing = isMissing(&box); if (missing) ...`). (`CG25DRenderer::drawInstances`, `CGCityModelRendererVbo::newTile`)
+- **Two zeros in successive registers to adjacent slots** are one 8-byte aggregate (`unsigned range[2] = { 0, 0 };`). (`CRBDiagTable::mapNext`)
+- **Fields read again while their address is kept**: an inline test with its own `return 1; return 0;` makes a join that ends cse's path.
+  (`CGGRTriangleRasterizer::fill`)
+- **Constructor arguments in another order**: `T x = T(args)` against `T x(args)`. (`CG3DRenderer::renderStripes`)
+- **An outer loop index that is reloaded after the inner loop**: the match in the inner loop ends both with `j = high; break;`. (`CG3DGLModel::updateOutlines`)
+- **A loop's first element is loaded and copied (`mov.b @..,r1; mov r1,r3`), the next ones go straight to `r3`**: the test and the body both read the element
+  (`i < size && m_buffer[i]`, then `m_buffer[i]` twice in the body) and gcse shares the load. (`CNavTelegramWriter::finish`)
+- **A `memcpy` of 4 bytes stays a call, with the target's address formed afresh from the frame pointer** (`mov r14,rN; add`) next to other uses of the object:
+  the source field is packed or unaligned, so GCC expands the `memcpy` itself; an explicit call shares the object's base. (`CGraIZCollector::insertVector`)
+- **A result tested in a scratch register, then a variable of the same type in a callee-saved one**: the first is copied (`T *point = found; if (!point) {`). One
+  shared variable, or two without the copy, gives other registers all over the function. (`CGraIZCollector::insertVector`)
+- **The same callee-saved register holds the 0 of one member store and the 1 of a later one**: a flag local, `int isIgnoring = 0; ... isIgnoring = 1;
+  m_isIgnoring = isIgnoring;`; cse takes the first zero from it. (`CGraIZCollector::insertVector`)
+- A local first set to a constant (`int isValid = 1;`) has its live length doubled by `update_equiv_regs`, so it loses the
+  first callee-saved register to a rival with fewer uses. If the original gives it that register, the check sits in two
+  variables: `isPlausible = 1; if (bad) isPlausible = 0; x = call(); int isValid = isPlausible;`. Both end in one register.
+- `t = a; t -= b;` and `t = a - b` give the same instructions but swap the two load registers.
+- **The address of a member used by two calls sits in a higher callee-saved register than `this`**: the source names it
+  (`const CGGRTransform &transform = tile->m_transform;`). Writing `tile->m_transform` twice gives the same instructions, but the
+  shared address is then allocated ahead of `this` and every later register shifts. (`CGGROpenGL::deleteTile`)
+- **The address of a local object is set up only after a call whose result is its constructor's argument** (and may take that call's
+  freed register): the argument is a named local (`CGGRTransform inverse = m.inverse(); CGGRQuad quad(corners, inverse);`).
+  With the call written inside the constructor's arguments the address comes first. (`CGGRTile::prepare`)
+- **A member is loaded for an argument ahead of the inlined helper's own test**: the helper takes it by value, not as `const T &`.
+- **Two loops count in the same stack slot, or a loop's zero is loaded in the prologue**: one counter shared by the loops, declared and
+  initialised at the top of the function. (`CGBrunnelRouteSegment::updateHeights`)
+- **A parameter is copied before it is changed, or a spilled one is only ever reloaded**: it is `const` itself (`T *const tile`,
+  `const float near`), so regmove does not modify it in place. (`CG3DRenderer::updateTextureArea`)
+- **Float stores and loads next to each other in another order**: sched2's priorities depend on which stores may overlap. The same field of
+  two array elements conflicts, members of a struct with named points do not; `-fsched-verbose=6` shows the priorities.
+  (`CG3DRenderer::makeDummyDrawArrays`)
+- **Pointer copies made after a loop's entry test**: strength reduction of `buffer[i * n + k]`; pointers stepped in the source are copied
+  ahead of it. (`CGGRPolygon::addOutlinePoint`)
+- **A function's address is loaded again in the next block although gcse could share it**: an inline helper with two `return`s in the
+  condition ends cse's path there. (`CG3DRenderer::updateHeightScale`)
+- **0.0 loaded after the `fpscr` switch**: a non-const `float zero = 0;` used in several blocks, set again by reload. Arguments widened
+  before a reference is formed are `double` locals in front of it. (`CG3DRenderer::updateHeightScale`)
+- **An address formed again after a loop that also forms it**: the reference is declared inside the loop body.
+  (`CGGRRectangleInstance::drawShadow`, not matched yet)
