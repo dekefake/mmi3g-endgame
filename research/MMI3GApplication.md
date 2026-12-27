@@ -4192,8 +4192,6 @@ Differences are the number of instructions of the best draft that differ.
     index and reference forms, zero variables, `memset`, inline helpers and values, branch order, ternary.
   - `08e5a528` `CNavGrammarBuilder::addNumber` (-8 +8): only the registers of `number` (`r8`) and the quotient (`r10`) differ;
     tried digit locals, a stepping slot pointer, quotient by hand and signed/long types.
-  - `08e5fa80` `CConstituentTraversor::resume` (-15 +15): the pending flag is in `r9` and `this + 64` in `r10`, ours swapped; tried a list
-    reference and pointer, the flag as counter, late assignment, the depth declared first or counted in the state.
 
 - `0828c878` (38, `CRGManeuverCalc::setDestination`): the two checker objects need their own frame slots and the branch for the 200 limit
   stands before `/ 10`. Wrapper struct, inline helpers, temporaries and limit forms ruled out.
