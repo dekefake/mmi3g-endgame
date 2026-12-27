@@ -2468,8 +2468,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     `r0` and the mode in `r2`. Ruled out: a result variable, direct returns, `const` and `char` locals.
   - `082eee94` (looks for another way at the node, `nav/navLaneSearch.cc`): 6 off, the count and the kept address of
     `082947d2` swap r9 and r10. Ruled out: declaration orders, `count++` under an `&&`, one return, `-fno-regmove`.
-  - `082c3368` (`maskPosition`, sign post calculator): 3 halfwords off; the original loads `mov #3,r1` later. Statement
-    order and a mask helper do not move it.
   - `082c360c` (`describeSignPost`): about 35 off, only registers: r12 and r13 swapped, and the item address is
     `r12+r14` in the original.
   - `082c56fc` (`copyConstructManeuver`): 1 off, `mov r9,r3` is one instruction later than ours.
