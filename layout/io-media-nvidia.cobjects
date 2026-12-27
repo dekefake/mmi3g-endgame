@@ -1400,6 +1400,7 @@
 0815d420 src/io-media-nvidia/nvma_obj8.cc
 0815d560 src/io-media-nvidia/nvma_obj8_fields.cc
 0815db60 src/io-media-nvidia/nvma_obj8_cadence.cc
+0815e100 src/io-media-nvidia/nvma_obj8_pulldown.cc
 0815e600 src/io-media-nvidia/nvma_vmix_hw_init.cc
 0815e880 src/io-media-nvidia/nvma_ring_reserve.cc
 0815e980 src/io-media-nvidia/nvma_ring_kick.cc

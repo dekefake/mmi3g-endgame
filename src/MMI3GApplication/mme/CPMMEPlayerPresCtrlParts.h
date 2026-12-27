@@ -6,14 +6,26 @@
 #include "CPMMEPresCtrlParts.h"
 
 class CHBTimer;
+class CPMMEPlayerPresCtrl;
+class CPMMETemperature;
 
 struct STimerEvent {
     int m_0[5];
     CHBTimer *timer;
 };
 
+class CSGOnOffListener;
+class CSwdlClientBase;
+class CAudioManagementListener;
+
+class CAudioManagementProxy {
+public:
+    void addListener(unsigned id, CAudioManagementListener *listener) __asm__("FUN_0839085c");
+};
+
 class COnOffProxy {
 public:
+    void setNotification(unsigned id, CSGOnOffListener *listener) __asm__("FUN_0876b728");
     void release() __asm__("FUN_0876b6c8");
 };
 
@@ -36,8 +48,11 @@ private:
     int m_248;
 };
 
+class CSGMmeDBProxy;
+
 class CSwdlProxy {
 public:
+    void requestNotification(unsigned id, CSwdlClientBase *listener) __asm__("FUN_087688c0");
     void release() __asm__("FUN_08768860");
 };
 
@@ -64,6 +79,7 @@ struct SPlayedEntry {
 
 class CPMediaPlayerModelBase {
 public:
+    CPMediaPlayerModelBase();
     virtual ~CPMediaPlayerModelBase();
     virtual void modelSlot0();
     virtual void modelSlot1();
@@ -216,6 +232,7 @@ protected:
 
 class CHBComponentBase {
 public:
+    CHBComponentBase();
     virtual ~CHBComponentBase();
 
 private:
@@ -224,6 +241,7 @@ private:
 
 class CAudioManagementListener {
 public:
+    CAudioManagementListener();
     virtual ~CAudioManagementListener();
     virtual void audioSlot0();
 
@@ -233,6 +251,7 @@ private:
 
 class CTIMDeviceListener {
 public:
+    CTIMDeviceListener();
     virtual ~CTIMDeviceListener();
     virtual void timSlot0();
 
@@ -242,6 +261,7 @@ private:
 
 class CTemperatureListener {
 public:
+    CTemperatureListener();
     virtual ~CTemperatureListener();
     virtual void temperatureSlot0();
     virtual void temperatureSlot1();
@@ -255,6 +275,7 @@ public:
 
 class CPMMEVideoListener {
 public:
+    CPMMEVideoListener();
     virtual ~CPMMEVideoListener();
     virtual void videoSlot0();
     virtual void videoSlot1();
@@ -273,6 +294,7 @@ private:
 
 class CSGOnOffListener {
 public:
+    CSGOnOffListener();
     virtual ~CSGOnOffListener();
     virtual void onOffSlot0();
 
@@ -286,6 +308,8 @@ public:
     virtual void displaySlot0();
 };
 
+class CDisplayDriver;
+
 class CTimerListener {
 public:
     virtual void timerSlot0();
@@ -293,6 +317,7 @@ public:
 
 class CMmePlaybackListener {
 public:
+    CMmePlaybackListener();
     virtual ~CMmePlaybackListener();
     virtual void playbackSlot0();
 
@@ -302,6 +327,7 @@ private:
 
 class CMmeDvdListener {
 public:
+    CMmeDvdListener();
     virtual ~CMmeDvdListener();
     virtual void dvdSlot0();
 
@@ -311,6 +337,7 @@ private:
 
 class CPlayerErrorObserver {
 public:
+    CPlayerErrorObserver();
     virtual ~CPlayerErrorObserver();
     virtual void errorSlot0();
     virtual void errorSlot1();
@@ -327,15 +354,17 @@ private:
 
 class CSwdlClientBase {
 public:
+    CSwdlClientBase();
     virtual ~CSwdlClientBase();
     virtual void swdlSlot0();
 
 private:
-    char m_4[20];
+    char m_4[12];
 };
 
 class CPMMETemperature {
 public:
+    CPMMETemperature(CTemperatureListener *listener);
     ~CPMMETemperature();
 
 private:
@@ -344,10 +373,11 @@ private:
 
 class CDisplayable {
 public:
+    CDisplayable(CPMMETemperature *temperature);
     ~CDisplayable();
 
 private:
-    char m_0[124];
+    char m_0[116];
 };
 
 struct SLastMode {
@@ -370,6 +400,7 @@ struct SLastMode {
 
 class CPMMEPlayerLastModesManager {
 public:
+    CPMMEPlayerLastModesManager(CPMMETemperature *temperature, CPMMEPlayerPresCtrl *player, CPMMEMediaBaseModel *model, CMediaStore *mediaStore);
     ~CPMMEPlayerLastModesManager();
     void dump() const __asm__("FUN_087b2e2c");
     void clear() __asm__("FUN_087b48a8");
@@ -386,6 +417,7 @@ private:
 
 class CPMMEEjectHandler {
 public:
+    CPMMEEjectHandler();
     ~CPMMEEjectHandler();
 
 private:
@@ -394,7 +426,9 @@ private:
 
 class CPMMEMediaModel {
 public:
+    CPMMEMediaModel(SDriveModel *drive, int isExternal);
     ~CPMMEMediaModel();
+    void setListener(CTimerListener *listener) __asm__("FUN_0879d1b4");
 
 private:
     char m_0[28];
@@ -402,6 +436,7 @@ private:
 
 class CPMMEPauseState {
 public:
+    CPMMEPauseState(CPMMEPlayerPresCtrl *player, const CHBString &name, CMediaStore *mediaStore);
     ~CPMMEPauseState();
     void set(int value) __asm__("FUN_087ae884");
     void reset() __asm__("FUN_087b086c");
@@ -415,6 +450,7 @@ private:
 
 class CPMMERetryState {
 public:
+    CPMMERetryState(CPMMEPlayerPresCtrl *player, const CHBString &name, CPMMEPauseState *pauseState, CMmeDvdZone *dvdZone, CMmeZone *zone);
     ~CPMMERetryState();
 
 private:
@@ -469,6 +505,7 @@ public:
 
 class CCDCPlayerPresCtrl {
 public:
+    CCDCPlayerPresCtrl(CPMMERetryState *retry, CPMMEMediaBase *mediaBase);
     ~CCDCPlayerPresCtrl();
 
 private:
@@ -477,6 +514,7 @@ private:
 
 class CPIPodCtrl {
 public:
+    CPIPodCtrl(CPMMERetryState *retry, CPMMEMediaBase *mediaBase);
     ~CPIPodCtrl();
 
 private:
@@ -485,6 +523,7 @@ private:
 
 class CPMMEPlayerDBLCtrl {
 public:
+    CPMMEPlayerDBLCtrl(CPMMERetryState *retry, CPMMEMediaBase *mediaBase);
     ~CPMMEPlayerDBLCtrl();
 
 private:
@@ -493,6 +532,7 @@ private:
 
 class CPDVDPlayerPresCtrl {
 public:
+    CPDVDPlayerPresCtrl(CPMMERetryState *retry, CPMMEMediaBase *mediaBase);
     ~CPDVDPlayerPresCtrl();
 
 private:
@@ -501,6 +541,7 @@ private:
 
 class CIODevice {
 public:
+    CIODevice();
     ~CIODevice();
     int isOpen() __asm__("FUN_08082e38");
     int open(const char *name, int flags) __asm__("FUN_0807ff70");
@@ -514,6 +555,7 @@ private:
 
 class CHBTimer {
 public:
+    CHBTimer(CPMMEMediaBase *listener);
     ~CHBTimer();
     int operator==(const CHBTimer &timer) const __asm__("FUN_080949b0");
     void start(int interval, int count) __asm__("FUN_08094afc");
@@ -559,9 +601,16 @@ private:
     void savePauseState() __asm__("FUN_08780c74");
     const char *errorText(short error) __asm__("FUN_0877ca90");
 
+    CPMMEPlayerPresCtrl *self() __asm__("FUN_0877bb30") __attribute__((const));
+    void requestSetEnable(const int &enable) __asm__("FUN_0877c618");
+
+    CAudioManagementProxy *m_audioManagement;
+    CDisplayDriver *m_displayDriver;
     CHBString m_name;
     CPMMETemperature m_temperature;
     CDisplayable m_displayable;
+    unsigned m_displayMask;
+    int m_displayState;
     CPMMEPlayerLastModesManager m_lastModes;
     CPMMEEjectHandler m_ejectHandler;
     CPMMEMediaModel m_internalMedia;
@@ -575,7 +624,7 @@ private:
     int m_autoPlay;
     CMmeDvdZone *m_dvdZone;
     CMmeZone *m_zone;
-    int m_2288;
+    CSGMmeDBProxy *m_databaseProxy;
     int m_isMediaSet;
     int m_controller;
     CPMMERetryState m_retry;
@@ -596,8 +645,13 @@ private:
     CHBTimer m_busyTimer;
     CHBTimer m_launcherTimer;
     unsigned short m_launcherRetries;
-    int m_11896[2];
+    long long m_errorFid;
     int m_standbyState;
+    int m_shutdownPending;
+    int m_shutdownReady;
+    int m_undervoltage;
+    int m_11920;
+    int m_regionCode;
 };
 
 #endif

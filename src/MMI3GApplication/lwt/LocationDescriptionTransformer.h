@@ -29,12 +29,13 @@ struct SLocationCode {
 
     SLocationCode() { initCode(this); }
 
-    short m_type;
+    unsigned short m_type;
     unsigned short m_kind;
     int m_4[2];
     char m_name[32];
     int m_values[5];
 
+    unsigned short getType() const { return m_type; }
     int getNumber() const { return m_type == TypeRoad ? m_values[0] : -1; }
     int hasNumber() const { return m_type == TypeRoad && m_values[0] > 0; }
 };

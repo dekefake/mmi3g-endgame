@@ -57,7 +57,11 @@ typedef struct ScoutLabel {
             unsigned m_restrictionState : 2;
             unsigned m_reservedFlag5 : 3;
             unsigned m_isMinor : 1;
-            unsigned m_reservedFlag9 : 9;
+            unsigned m_reservedFlag9 : 1;
+            unsigned m_isChanging : 1;
+            unsigned m_reservedFlag11 : 1;
+            unsigned m_isQueued : 1;
+            unsigned m_reservedFlag13 : 5;
             unsigned short m_isAvoided : 1;
             unsigned short m_isMarkBlocked : 1;
             unsigned m_reservedFlag20 : 2;

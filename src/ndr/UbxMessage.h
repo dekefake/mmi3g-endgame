@@ -1,6 +1,8 @@
 #ifndef NDR_UBXMESSAGE_H
 #define NDR_UBXMESSAGE_H
 
+#include "navutil.h"
+
 class UbxMsg {
 public:
     UbxMsg(const unsigned char *data, int len) : m_data(data), m_len(len) {}
@@ -73,10 +75,18 @@ public:
 class UbxNavSVINFO : public UbxMsg {
 public:
     UbxNavSVINFO(const unsigned char *data, int len);
+    virtual ~UbxNavSVINFO();
     virtual const char *getName() { return "NAV-SVINFO"; }
     virtual int getClass() { return 1; }
     virtual int getId() { return 48; }
     int prRes(int i) __asm__("FUN_0807d4b8");
+    short numCh() { return getU8(m_data + 4); }
+    unsigned char svid(int i) { return getU8(m_data + 12 * i + 9); }
+    unsigned char flags(int i) { return getU8(m_data + 12 * i + 10); }
+    short quality(int i) { return getU8(m_data + 12 * i + 11); }
+    unsigned char cno(int i) { return getU8(m_data + 12 * i + 12); }
+    unsigned char elev(int i) { return getU8(m_data + 12 * i + 13); }
+    short azim(int i) { return getU16(m_data + 12 * i + 14); }
 };
 
 class UbxMonHW : public UbxMsg {

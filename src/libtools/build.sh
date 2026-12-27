@@ -36,7 +36,6 @@ cd "$out"
 zsrc=$out/zlib-1.2.2
 cp -r "$root/.cache/zlib-1.2.2" "$zsrc"
 patch -s -d "$zsrc" -p1 < "$src/zlib-1.2.2.patch"
-[ ! -f "$root/layout/libtools.park" ] || python3 -I "$root/tools/parkgen.py" "$original" "$root/layout/libtools.park" fw
 "$root/tools/fwasm.sh" "$original" libtools - "$out"
 
 for name in crti crtn crtbegin crtend; do
@@ -91,10 +90,6 @@ for name in "${objects[@]}"; do
         libgcc) inputs+=(libpal_core.so libm.so.2 libasound.so.2 libsocket.so.2 libgcc.a libc.so.2) ;;
         @*) ;;
         *)
-            if [ -d "$out/fw/park" ]; then
-                python3 -I "$root/tools/splicefn.py" objs/$name.s "$out/fw/park"
-                "${as[@]}" --isa=sh4 -o objs/$name.o objs/$name.s
-            fi
             [ ! -s units/redefine.txt ] || sh4-unknown-linux-gnu-objcopy $(cat units/redefine.txt) objs/$name.o
             [ ! -s units/addsym-$name.txt ] || sh4-unknown-linux-gnu-objcopy $(cat units/addsym-$name.txt) objs/$name.o
             inputs+=(objs/$name.o)

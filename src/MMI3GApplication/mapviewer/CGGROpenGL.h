@@ -107,7 +107,7 @@ public:
     virtual void setAreaStyle(CGGRFillStyle *style, const SGGRFillStyle *fill);
     virtual void removeAreaStyle(CGGRFillStyle *style);
     virtual void add(CGGRTile *tile);
-    virtual void unused53();
+    virtual void remove(CGGRTile *tile);
     virtual void removeImage(CGGRImage *image);
     virtual void unused55();
     virtual void unused56();
@@ -149,6 +149,8 @@ public:
     int count() const { return m_count; }
     CGGRTile *&operator[](int index) __asm__("FUN_092d4d88");
     void insert(int index, int count, CGGRTile *const *tiles) __asm__("FUN_092d51e0");
+    void remove(int first, int last) __asm__("FUN_092d5d98");
+    int find(CGGRTile *const &tile) const __asm__("FUN_092d3560");
     void append(CGGRTile *const &tile) { insert(m_count, 1, &tile); }
 
 private:
@@ -449,6 +451,7 @@ public:
     CGGRTile *createTile(const SGGRPoint &center, const SGGRLimits &limits, float scale, float angle, int isNew, const SGGRTileInfo *info, int coordinateSystem)
         __asm__("FUN_092d5c4c");
     void buildTiles(CGGRTileList &tiles, const CGGRMapView *view, int isSynchronous) __asm__("FUN_092d4dbc");
+    void deleteTile(CGGRTile *tile) __asm__("FUN_092d5df8");
     void setMapType(const unsigned &type) __asm__("FUN_092d2dc0");
     CGGRTextureImage *createTexture(int width, int height, int hasAlpha, const void *pixels) __asm__("FUN_092d8740");
     CGGRTile **knownTiles(CGGRTile **tiles, unsigned &count) __asm__("FUN_092d5a30");

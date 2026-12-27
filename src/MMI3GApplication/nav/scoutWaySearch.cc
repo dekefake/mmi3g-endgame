@@ -1,5 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: memcpy=0x08049910 */
+/* asmtree-syms: memcpy=0x08049910 longjmp=0x08049cac */
+#include "scoutError.h"
+
+extern "C" void longjmp(int *jump, int value) __attribute__((noreturn));
+
+enum { MAX_SEARCHES = 12000, MAX_SEARCH_DEPTH = 95 };
 
 struct CWayEnd {
     char m_value[4];
@@ -53,6 +58,13 @@ struct CSearchStep {
     unsigned char m_isBackward : 1;
     unsigned char m_isAllowed : 1;
     char m_isReverse;
+
+    int isForward() const { return m_isForward == 1 ? 1 : 0; }
+};
+
+struct CSearchSteps {
+    short m_count;
+    CSearchStep m_steps[12];
 };
 
 struct CConnectedWays {
@@ -67,6 +79,9 @@ extern int searchBestDepth __asm__("d_09c41eac");
 extern int searchedWays[] __asm__("d_09c42130");
 extern unsigned char searchedDirections[] __asm__("d_09c42034");
 extern int searchedCount __asm__("d_09c42518");
+extern int searchedPath[] __asm__("d_09c41eb0");
+extern int scoutJump[] __asm__("d_09c42608");
+extern const char s_searchError[] __asm__("s_0942713c");
 extern int searchState __asm__("d_09a32ac0");
 extern int searchErrorCount __asm__("d_09c42030");
 
@@ -79,6 +94,9 @@ int readWayAt(int way, int isReverse, CSearchLinks *info) __asm__("FUN_082731a4"
 int readWayLinks(int way, int isReverse, CSearchWay *info) __asm__("FUN_082700f0");
 int hasConnection(int kind, CWayEnd from, CWayEnd to) __asm__("FUN_08273c08");
 int readJunction(int way, char isReverse, CSearchWay *info) __asm__("FUN_08270110");
+int getWayLength(const int *way) __asm__("FUN_08240254");
+int getHeadingDifference(short left, short right) __asm__("FUN_08e80d30");
+int getTurnCost(int angle, int wayClass) __asm__("FUN_0827e49c");
 int turnAngle(short from, short to) __asm__("FUN_08e80cf8");
 int collectConnectedWays(int way, int isReverse, CConnectedWays *ways, int roadClass) __asm__("FUN_0823c1bc");
 int findWayPath(int from, int to, int *ways, int maxDepth) __asm__("FUN_0823c480");
@@ -100,6 +118,75 @@ inline int hasWay(const CConnectedWays *ways, const CSearchLink &link)
         }
     }
     return result;
+}
+
+inline short readSearchSteps(const CSearchStep *step, CSearchSteps *steps, int *length)
+{
+    CSearchWay info;
+    int error = readSearchWay(step->m_way, step->m_isReverse, &info);
+    if (!error) {
+        steps->m_count = info.m_linkCount;
+        for (int i = 0; i < steps->m_count; i++)
+            setSearchStep(&steps->m_steps[i], &info.m_links[i]);
+        *length = getWayLength(&info.m_way);
+    }
+    return error;
+}
+
+int searchWay(const CSearchStep *step, int depth, int target, int *ways, int maxDepth, int length)
+{
+    if (((step == 0) | (ways == 0)) != 0)
+        return -3;
+    if (++searchCount > MAX_SEARCHES)
+        longjmp(scoutJump, 56);
+    if (length >= searchBest)
+        return 0;
+    if (((depth >= maxDepth) | (MAX_SEARCH_DEPTH < depth)) != 0) {
+        if (searchErrorCount < 1)
+            SCOUT_ERROR(s_searchError, 46, 125);
+        searchErrorCount++;
+        return 0;
+    }
+    int i;
+    int way = step->m_way | (step->m_isReverse == 1);
+    if (!(step->m_isForward && !step->m_isBackward))
+        return 0;
+    if (!step->m_isAllowed)
+        return 0;
+    for (i = 0; i < depth; i++) {
+        if (searchedPath[i] == way)
+            return 0;
+    }
+    searchedPath[depth] = way;
+    CSearchSteps steps;
+    int stepLength;
+    scoutReadCount++;
+    if (!readSearchSteps(step, &steps, &stepLength)) {
+        for (i = 0; i < steps.m_count; i++) {
+            if ((steps.m_steps[i].m_isReverse == 1 ? (steps.m_steps[i].m_way | 1) == target
+                                                   : steps.m_steps[i].m_way == target) &&
+                steps.m_steps[i].isForward() == 1) {
+                int total = stepLength + length;
+                if (total < searchBest) {
+                    searchBest = total;
+                    searchBestDepth = depth;
+                    for (int j = 0; j < depth + 1; j++)
+                        ways[j] = searchedPath[j];
+                }
+            }
+        }
+        for (i = 0; i < steps.m_count; i++) {
+            if (steps.m_steps[i].m_way != step->m_way) {
+                int cost = getTurnCost(getHeadingDifference(steps.m_steps[i].m_startHeading, step->m_endHeading),
+                                       step->m_class);
+                int error = searchWay(&steps.m_steps[i], depth + 1, target, ways, maxDepth, stepLength + length + cost);
+                if (error < 0)
+                    return error;
+            }
+        }
+        return 0;
+    }
+    return 0;
 }
 
 int collectConnectedWays(int way, int isReverse, CConnectedWays *ways, int roadClass)

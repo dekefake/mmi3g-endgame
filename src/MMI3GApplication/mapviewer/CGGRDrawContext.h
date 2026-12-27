@@ -122,7 +122,7 @@ public:
     virtual int endList();
     virtual void unused37();
     virtual void unused38();
-    virtual void unused39();
+    virtual int hasStrips();
     virtual void unused40();
     virtual void setAlpha(float alpha);
     virtual void beginList(CGGRDisplayList *list);
@@ -168,7 +168,7 @@ struct SGGRDrawContext {
     const int *m_isStopped;
     const CGGRTransform *m_view;
     const CGGRTransform *m_screen;
-    int m_16;
+    const CGGRTransform *m_target;
     CGGRTransform m_transform;
     CGGRTransform m_screenTransform;
     CGGRLineRenderer *m_lineRenderer;

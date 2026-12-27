@@ -1223,13 +1223,6 @@ they wait for a separate agent with a fresh approach.
 - q3.3 C++; ring and pushbuffer files add `-fno-strict-aliasing`. Callee return types change register choice
   (`FUN_0815c860`, `FUN_0815d4e0` matched only with the right `int`/`void` callees). Overlay coefficients are written
   inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store.
-- `FUN_0815e100` (`park/nvma_obj8_pulldown.cc`, 3:2 pulldown detection): 23, normalized 0. `phase` is `volatile`; all
-  general registers match. Only `d` differs: the quotient (fr6) and its copy (fr0) both live, and gcse replaces every use
-  with the quotient. cse2 then puts the copy back along its paths from the division: in the original only in the first arm,
-  ours also in the film-off arm. So the original's path stops before `d < 0.01` there (a second use of the label after the
-  `low == 0.0` fix or of the `else` label, gone by the end). With the switch before the film-off arm (expect 0) `d` is
-  right but the regrename order of the rest is not. Ruled out: loop forms and `do/while (0)` wraps of both arms,
-  helpers for the zero fix and the reset, a second copy of `d` at each place, every single `-fno-` flag.
 - `FUN_0815d020` (`park/nvma_obj8_create.cc`, object 8 create, 186 of 512, right size): the tail copies the parameters,
   not the fields, the caps test is a `switch` whose `default` returns. Left are the two layout arms (store order and
   registers of the rectangle and plane sizes). `mb_size` is `pitch * w` in the original too.

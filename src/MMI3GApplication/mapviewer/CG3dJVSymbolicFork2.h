@@ -22,10 +22,17 @@ private:
     unsigned short m_amount;
     unsigned short m_leftAmount;
     unsigned short m_rightAmount;
+#ifdef CG3DJVSYMBOLICFORK2_FLAT_VERTICES
+    float m_points[LineAmount][3];
+    CG3dPolyline m_line;
+    float m_left[TriangleAmount][3];
+    float m_right[TriangleAmount][3];
+#else
     CG3dVertex m_points[LineAmount];
     CG3dPolyline m_line;
     CG3dVertex m_left[TriangleAmount];
     CG3dVertex m_right[TriangleAmount];
+#endif
     int m_isMirrored;
     CGLineStipple m_lanes[LaneAmount];
     CG3dJVLaneState m_state;

@@ -14,7 +14,7 @@ public:
     virtual void send(const void *buf, unsigned n) __asm__("FUN_0805ee04");
 
     int removeClient(CIOSObject *o) __asm__("FUN_0805edd0");
-    int addClient(CIOSObject *o) __asm__("FUN_0805f250");
+    void addClient(CIOSObject *o) __asm__("FUN_0805f250");
     int sendData() __asm__("FUN_0805ef14");
 
     TList<CIOSObject *> mClients;

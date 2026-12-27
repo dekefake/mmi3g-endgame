@@ -18,7 +18,6 @@ pic=(--defsym __PIC__=1)
 rm -rf "$out"
 mkdir -p "$out"
 cd "$out"
-python3 -I "$root/tools/parkgen.py" "$original" "$root/layout/libpdiparser.park" fw
 "$root/tools/fwasm.sh" "$original" libpdiparser - "$out"
 
 for name in crti crtn crtbegin crtend; do
@@ -65,10 +64,6 @@ for name in "${objects[@]}"; do
     case $name in
         libgcc) inputs+=(libpal_core.so libm.so.2 libasound.so.2 libsocket.so.2 libgcc.a libc.so.2) ;;
         *)
-            if [ -d "$out/fw/park" ]; then
-                python3 -I "$root/tools/splicefn.py" objs/$name.s "$out/fw/park"
-                "${as[@]}" --isa=sh3e -o objs/$name.o objs/$name.s
-            fi
             [ ! -s units/redefine.txt ] || sh4-unknown-linux-gnu-objcopy $(cat units/redefine.txt) objs/$name.o
             [ ! -s units/addsym-$name.txt ] || sh4-unknown-linux-gnu-objcopy $(cat units/addsym-$name.txt) objs/$name.o
             inputs+=(objs/$name.o)

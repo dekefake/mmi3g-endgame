@@ -46,31 +46,23 @@ links firmware asm with the C objects of `layout/dev-irc.cobjects`.
 ## Parked
 
 - `CHBBacktrace::report(directory, extension)` (`FUN_0806a724`): opens `directory/name.extension`, holds the threads and
-  writes the stack as checksummed `*!B` / `*!C` hex blocks. The best source has 4 differing instructions besides register
-  names, and everything up to the scan matches except where `start`'s address is loaded:
-  - `p = start;` again after the scan for the `*!B` block, `char *text = line;` ahead of the `hbCrc32` call, `unsigned width =
-    70; if (width >= strlen(line) + strlen(word))`;
-  - a cse barrier (`while (0) { }`) after the `description` text and one before `strcpy(text, "*!C")`;
-  - lengths and crc held in shared variables (as `result` in `CGIrcTextFile`'s constructor) move the registers further
-    towards the firmware's.
+  writes the stack as checksummed `*!B` / `*!C` hex blocks. srv_drivehandler's and dev-mv2trace's backtrace writers are the
+  same source. Best draft: exact size, the same instructions but for 9, 60 of 452 halfwords differ (`out/keep/bt_best60.cc`
+  of small-opus5). Its shape:
+  - `int echo = 0;` at the top and dead arms that test it. `echo == 0`, `echo == 1` and `is(echo)` (`bool is(int x) { return x; }`)
+    fold only behind classic gcse, so an arm takes part in gcse and hoisting and leaves no code.
+  - `put(text)` is `write(s_file, text, strlen(text))`. The "not found" output is ahead of it `if (is(echo)) write(1, text, strlen(text));`,
+    which makes the firmware's reloads there.
+  - Header: `if (echo == 0) { sprintf; put(header); strcpy(text, "*!C"); put(text); } else put(line);`, then `text[0] = 0;`.
+  - Dump loop: `width = 70; n = strlen(text) + strlen(word); if (width >= n) { strcat; start++; if (start < end) continue; }`, then
+    `if (echo != 1) { text[strlen(text) - 1] = 0; ... put("\n"); put(text); } else write(1, line, strlen(line));`.
+  - Tail: `if (echo == 1) strlen(line);`, then `if (echo != 1) { put("\n*_C\n"); ThreadCtl; close(s_file); } else write(1, line, strlen(line));`
+    gives the tail except that `strlen` shares a register with the header.
 
-  What differs is `p`: r13 in the firmware, r11 in ours. `caller` (`__builtin_return_address(0)`) is only a neighbour of
-  that, no pass merges it with the saved `pr`. In the firmware `p` and the spilled `caller` conflict with the registers of
-  the `strlen` and `s_file` addresses (r10, r11) of the header block, and the line pointer (r12) kicked out the
-  `write` address, which is reloaded per use. `p` does get r13 when its variable also takes the header's `strlen`, but
-  then `caller` lands in r11. Ruled out: volatile, struct or by-reference `caller`/`start`/`end`, a flag around the
-  scan, `put` as macro, by reference or with a barrier of its own, `s_file` bound early, the header built in an inline
-  helper or with a nested `hbCrc32`, separate `-1` variables, run-once loops, `caller`'s variable reused for a length.
-
-  The firmware's code is srv_drivehandler's backtrace writer in the same shape (`research/srv_drivehandler.md` has the
-  frame facts and what gcse does to the header loads): a source for one ports to the other. The `start = sp + 1` form
-  drops the `mov.l r8,@r8` store of `start = &start`; the `asm volatile` form of srv_drivehandler keeps it.
-
-  Further: everything outside the header block matches, registers of the dump loop included, with the `asm volatile` form and `while (0) { }`
-  behind `ThreadCtl(_NTO_TCTL_THREADS_HOLD, 0)` instead of behind the `description` text. In the header block (`p = start` to `text[0] = 0`)
-  the firmware shares `strlen` (r10) and `&s_file` (r11) over both outputs but loads `write` for each, and `p` conflicts with r11. With empty
-  `asm` references (`"+m" (s_file)`, dead compares on `p`) 40 of about 420 instructions still differ, all in that block or `p` itself. An output helper
-  `put(text, bool echo) { if (echo) write(1, text, strlen(text)); write(s_file, text, strlen(text)); }` called with a constant `int echo = 0` gives
-  the exact size and the reloads in the "not found" output without any trick, because the `int` to `bool` test only folds behind gcse; its
-  `-1` is then shared with the header's and takes r8, which shifts the rest by one. Ruled out for the folded test: 170 conditions, 16 other
-  bodies of its arm, both orders, the length in a local.
+  What is left are registers. In the firmware the header's `strlen`, `&s_file` and `write` are local to its block (r10, r11, r12, the
+  last kicked out by the line pointer, so `p` gets r13), and the loop's `&s_file` and `write` live as long as its block and get no register.
+  The else arm of the loop `write(s_file, line, 1)` gives the whole loop, the one of the header above gives the header's locals, but not both:
+  gcse has one hoist register per address for the whole function, so each hoist in the loop or the tail takes the header's out of its block.
+  Needed is a form of one of them that does not hoist. Tried for the header: no dead arm, arms without `write`, `strlen` or `s_file`, arms
+  between or ahead of the two outputs, `int fd = s_file` ahead of the crc (exact but for `p` and the line pointer swapped, and the tail:
+  70 halfwords, 900 bytes).

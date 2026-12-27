@@ -46,8 +46,18 @@ typedef struct PDIStatus {
     int pos;
 } PDIStatus;
 
+typedef enum PDIPropertyId {
+    PDI_PROP_NONE = -1,
+    PDI_PROP_FIRST = 0
+} PDIPropertyId;
+
+typedef enum PDIParamId {
+    PDI_PARAM_NONE = -1,
+    PDI_PARAM_FIRST = 0
+} PDIParamId;
+
 typedef struct PDIValue {
-    int type;
+    PDIParamId type;
     char *name;
     int namelen;
     char *text;
@@ -75,7 +85,7 @@ typedef struct PDIList {
 typedef struct PDIProp {
     int id;
     char *group;
-    int prop;
+    PDIPropertyId prop;
     int *list;
     int charset;
     int encoding;
@@ -85,7 +95,7 @@ typedef struct PDIProp {
 typedef struct PDINode {
     char *group;
     int grouplen;
-    int prop;
+    PDIPropertyId prop;
     char *name;
     int namelen;
     PDIValue *values;
@@ -112,7 +122,7 @@ typedef struct PDIContext {
     int state12e0;
     int state12e4;
     char group[0x40];
-    int state1328;
+    PDIPropertyId state1328;
     int state132c;
     PDINode *nodes;
     PDINode *lastnode;
@@ -131,7 +141,7 @@ typedef struct PDIContext {
 } PDIContext;
 
 typedef struct PDIProperty {
-    int id;
+    PDIPropertyId id;
     const char *name;
     int len;
     void (*hook)(void);
@@ -181,7 +191,7 @@ static int PDI_Destroy(PDIContext **pp);
 static int PDI_Reset(PDIContext *ctx);
 static int PDI_Parse(PDIContext *ctx, const char *data, int size);
 static int PDI_GetInfo(PDIContext *ctx, PDIInfo *info);
-static int PDI_PropertyId(const char *name, int *id);
+static int PDI_PropertyId(const char *name, PDIPropertyId *id);
 static int PDI_PropertyName(int id, const char **name);
 static int PDI_ParamId(const char *name, int *id);
 static int PDI_ParamName(int id, const char **name);
@@ -611,7 +621,7 @@ static int PDI_GetInfo(PDIContext *ctx, PDIInfo *info)
     return ret;
 }
 
-static int PDI_PropertyId(const char *name, int *id)
+static int PDI_PropertyId(const char *name, PDIPropertyId *id)
 {
     int ret = 0;
     int i = 0;
@@ -835,7 +845,7 @@ int PDI_TrimRight(const char *text, int len)
     return ret;
 }
 
-int PDI_TrimLeft(const char *text, int len, const char **out, int *outlen)
+static int PDI_TrimLeft(const char *text, int len, const char **out, int *outlen)
 {
     int i;
 
@@ -1035,7 +1045,7 @@ int PDI_DataLen(const char *buf, int len)
     return ret;
 }
 
-int PDI_Unescape(char *text, int len, int *outlen, int size)
+int PDI_Unescape(char *text, int len, int *outlen, int size, unsigned int enc, unsigned int cs)
 {
     int count = 0;
     int ret = 0;
@@ -1378,37 +1388,38 @@ int PDI_Status(PDIContext *ctx, PDIProp *node, PDIStatus *st, int tok, int len, 
 
 static __inline__ void PDI_SkipBlankLines(char *buf, int fill, char **pos, int *len)
 {
+    int cr = 0;
     int i = 0;
     int nl = 0;
-    int wait = 0;
-    int cr = 0;
     int ws = 0;
     int other = 0;
     char c;
+    int wait = 0;
 
-    if (pos != NULL && len != NULL) {
+    if (pos == NULL || len == NULL) {
+    } else {
         if (buf == NULL) {
             *pos = NULL;
             *len = 0;
         } else {
             *pos = buf;
             *len = fill;
-            for (i = 0; i < fill; i++) {
+            for (i = 0; fill > i; i++) {
                 if (ws == 1) {
                     *pos = buf + i;
                     ws = 0;
                     *len = fill - i;
                 }
                 switch (buf[i]) {
+                case '\r':
+                    cr++;
+                    break;
                 case '\n':
                     if (cr == 1) {
                         nl++;
-                        wait = 1;
                         cr = 0;
+                        wait = 1;
                     }
-                    break;
-                case '\r':
-                    cr++;
                     break;
                 case '\t':
                 case ' ':
@@ -1420,8 +1431,13 @@ static __inline__ void PDI_SkipBlankLines(char *buf, int fill, char **pos, int *
                     break;
                 }
                 if (other > 0) {
-                    *pos = buf + i;
-                    *len = fill - i;
+                    if (nl == 0) {
+                        *pos = buf + i;
+                        *len = fill - i;
+                    } else {
+                        *pos = buf + i;
+                        *len = fill - i;
+                    }
                     break;
                 }
                 if (nl > 0) {
@@ -1448,9 +1464,10 @@ static __inline__ int PDI_ScanGroup(char *p, int n, char **group, int *grouplen,
 {
     int i;
     int cr = 0;
-    int nl = 0;
+    int lines = 0;
     int ws = 0;
     int wait = 0;
+    int nl = 0;
 
     if (group == NULL || grouplen == NULL || pos == NULL || len == NULL)
         return -2;
@@ -1463,10 +1480,31 @@ static __inline__ int PDI_ScanGroup(char *p, int n, char **group, int *grouplen,
     *grouplen = 0;
     *pos = p;
     *len = n;
-    for (i = 0; i < n; i++) {
+    for (i = 0; n > i; i++) {
         switch (p[i]) {
         case '\r':
             cr = 1;
+            (*grouplen)++;
+            break;
+        case '\n':
+            (*grouplen)++;
+            nl = 1;
+            if (cr == 1 & nl == 1) {
+                lines++;
+                cr = 0;
+                *grouplen -= 2;
+                *pos = p + i + 1;
+                *len = n - i - 1;
+                if (lines == 1)
+                    wait = 2;
+            }
+            break;
+        case ' ':
+        case '\t':
+            if (lines == 1) {
+                ws++;
+                lines = 0;
+            }
             (*grouplen)++;
             break;
         case '.':
@@ -1474,29 +1512,9 @@ static __inline__ int PDI_ScanGroup(char *p, int n, char **group, int *grouplen,
             *len = n - i;
             return 0;
         case ':':
-            *grouplen = 0;
             *group = NULL;
+            *grouplen = 0;
             return 0;
-        case ' ':
-        case '\t':
-            if (nl == 1) {
-                nl = 0;
-                ws++;
-            }
-            (*grouplen)++;
-            break;
-        case '\n':
-            (*grouplen)++;
-            if (cr != 0) {
-                nl++;
-                cr = 0;
-                *grouplen -= 2;
-                *pos = p + i + 1;
-                *len = n - i - 1;
-                if (nl == 1)
-                    wait = 2;
-            }
-            break;
         default:
             cr = 0;
             ws = 0;
@@ -1506,27 +1524,32 @@ static __inline__ int PDI_ScanGroup(char *p, int n, char **group, int *grouplen,
         if (wait > 0) {
             if (wait == 1) {
                 (*grouplen)--;
-                if (ws > 0) {
-                    *pos = p + i + 1;
-                    *len = n - i - 1;
-                    return 1;
-                }
-                break;
+                if (ws > 0)
+                    goto found;
+                if (lines == 1)
+                    return 2;
+                goto fail;
             }
             wait--;
         }
     }
-    if (nl == 1)
+    if (lines == 1)
         return 2;
+    goto fail;
+found:
+    *pos = p + i + 1;
+    *len = n - i - 1;
+    return 1;
+fail:
     return -1;
 }
 
 static __inline__ int PDI_ScanName(char *p, int n, char **name, int *namelen, char **pos, int *len)
 {
     int i;
-    int lines = 0;
     int cr = 0;
     int nl = 0;
+    int lines = 0;
     int ws = 0;
     int esc = 0;
     int wait = 0;
@@ -1542,29 +1565,12 @@ static __inline__ int PDI_ScanName(char *p, int n, char **name, int *namelen, ch
     *namelen = 0;
     *pos = p;
     *len = n;
-    for (i = 0; i < n; i++) {
+    for (i = 0; n > i; i++) {
         switch (p[i]) {
-        case ' ':
-        case '\t':
-            if (lines == 1) {
-                lines = 0;
-                ws++;
-            }
-            (*namelen)++;
-            break;
         case '\\':
             esc = 1;
             (*namelen)++;
             break;
-        case ':':
-        case ';':
-            if (esc != 0) {
-                (*namelen)++;
-                break;
-            }
-            *pos = p + i;
-            *len = n - i;
-            return 0;
         case '\r':
             cr = 1;
             (*namelen)++;
@@ -1573,7 +1579,7 @@ static __inline__ int PDI_ScanName(char *p, int n, char **name, int *namelen, ch
             (*namelen)++;
             if (esc == 0)
                 nl = 1;
-            if (cr & nl) {
+            if (cr == 1 & nl == 1) {
                 cr = 0;
                 nl = 0;
                 *namelen -= 2;
@@ -1582,7 +1588,7 @@ static __inline__ int PDI_ScanName(char *p, int n, char **name, int *namelen, ch
                 *len = n - i - 1;
                 if (lines == 1)
                     wait = 2;
-            } else if ((cr ^ 1) & nl) {
+            } else if (cr == 0 & nl == 1) {
                 lines++;
                 cr = 0;
                 nl = 0;
@@ -1590,6 +1596,23 @@ static __inline__ int PDI_ScanName(char *p, int n, char **name, int *namelen, ch
                 *len = n - i - 1;
                 wait = 1;
             }
+            break;
+        case ' ':
+        case '\t':
+            if (lines == 1) {
+                ws++;
+                lines = 0;
+            }
+            (*namelen)++;
+            break;
+        case ':':
+        case ';':
+            if (esc == 0) {
+                *pos = p + i;
+                *len = n - i;
+                return 0;
+            }
+            (*namelen)++;
             break;
         default:
             cr = 0;
@@ -1607,21 +1630,24 @@ static __inline__ int PDI_ScanName(char *p, int n, char **name, int *namelen, ch
                     *len = n - i - 1;
                     return 1;
                 }
-                break;
+                if (lines == 1)
+                    return 2;
+                goto fail;
             }
             wait--;
         }
     }
     if (lines == 1)
         return 2;
+fail:
     return -1;
 }
 
-static __inline__ int PDI_ScanParam(char *p, int n, PDIValue *v, char **pos, int *len)
+static __inline__ int PDI_ScanParam(char *p, int n, PDIValue *v, char **name, int *namelen, char **text, int *textlen, char **pos, int *len)
 {
-    int i = 0;
+    int i;
 
-    if (v == NULL || &v->name == NULL || &v->namelen == NULL || pos == NULL)
+    if (v == NULL || name == NULL || namelen == NULL || pos == NULL)
         return -2;
     if (p == NULL) {
         *pos = NULL;
@@ -1634,79 +1660,82 @@ static __inline__ int PDI_ScanParam(char *p, int n, PDIValue *v, char **pos, int
     v->len = 0;
     *pos = p;
     *len = n;
-    for (i = 0; i < n; i++) {
+    for (i = 0; n > i; i++) {
         switch (p[i]) {
-        case '/':
-        case '=':
-            if (i + 1 < n)
-                v->text = p + i + 1;
-            v->namelen = PDI_TrimRight(v->name, v->namelen);
-            v->type = PDI_ParamLookup(v->name, v->namelen);
-            break;
         case ' ':
         case '\t':
-            if (v->namelen < 1)
-                v->name++;
+            if ((*namelen) < 1)
+                (*name)++;
             else
-                v->namelen++;
+                (*namelen)++;
             break;
         case ',':
         case ':':
         case ';':
             *pos = p + i;
             *len = n - i;
-            v->namelen = PDI_TrimRight(v->name, v->namelen);
-            v->type = PDI_ParamLookup(v->name, v->namelen);
+            (*namelen) = PDI_TrimRight((*name), (*namelen));
+            v->type = PDI_ParamLookup((*name), (*namelen));
             return 0;
+        case '/':
+        case '=':
+            if (n > i + 1)
+                (*text) = p + i + 1;
+            (*namelen) = PDI_TrimRight((*name), (*namelen));
+            v->type = PDI_ParamLookup((*name), (*namelen));
+            break;
         default:
-            v->namelen++;
+            (*namelen)++;
             break;
         }
         if (p[i] == '=') {
             if (v->type != 5)
                 break;
             v->type = -1;
-            v->name = p + i + 1;
-            v->namelen = 0;
+            (*name) = p + i + 1;
+            (*namelen) = 0;
         }
         if (p[i] == '/')
             break;
     }
     if (p[i] != '=' && p[i] != '/')
         return -1;
-    for (i++; i < n; i++) {
+    for (i++; n > i; i++) {
         switch (p[i]) {
+        case '\t':
+        case ' ':
+            if ((*textlen) > 0) {
+                (*textlen)++;
+                break;
+            }
+            (*text)++;
+            break;
         case ':':
         case ';':
             *pos = p + i;
             *len = n - i;
-            v->len = PDI_TrimRight(v->text, v->len);
+            (*textlen) = PDI_TrimRight((*text), (*textlen));
             return 0;
-        case '\t':
-        case ' ':
-            if (v->len < 1) {
-                v->text++;
-                break;
-            }
         default:
-            v->len++;
+            (*textlen)++;
             break;
         }
     }
     return -1;
 }
 
-static __inline__ int PDI_ScanMimeParam(char *p, int n, PDIValue *v, char **pos, int *len)
+static __inline__ int PDI_ScanMimeParam(char *p, int n, PDIValue *v, char **name, int *namelen, char **text, int *textlen, char **pos, int *len)
 {
+    int cr = 0;
     int i;
     int named = 0;
     int lines = 0;
-    int cr = 0;
     int wait = 0;
     int nl;
+    int r = 0;
     char c;
 
-    if (v == NULL || &v->name == NULL || &v->namelen == NULL || pos == NULL)
+    if (v == NULL || name == NULL || namelen == NULL || pos == NULL)
         return -2;
     if (p == NULL) {
         *pos = NULL;
@@ -1719,102 +1748,104 @@ static __inline__ int PDI_ScanMimeParam(char *p, int n, PDIValue *v, char **pos,
     v->text = NULL;
     *pos = p;
     *len = n;
-    for (i = 0; i < n; i++) {
+    for (i = 0; n > i; i++) {
         switch (p[i]) {
-        case ' ':
-        case '\t':
-            if (v->namelen < 1)
-                v->name++;
-            else
-                v->namelen++;
+        case '\r':
+            cr = 1;
+            (*namelen)++;
             break;
         case '\n':
-            v->namelen++;
+            (*namelen)++;
             if (cr == 1) {
                 cr = 0;
                 wait = 1;
                 lines++;
             } else {
                 cr = 0;
-                wait = 1;
                 lines++;
+                wait = 1;
             }
             break;
-        case '\r':
-            cr = 1;
-            v->namelen++;
+        case ' ':
+        case '\t':
+            if ((*namelen) < 1)
+                (*name)++;
+            else
+                (*namelen)++;
             break;
         case ';':
             *pos = p + i;
             *len = n - i;
-            v->namelen = PDI_TrimRight(v->name, v->namelen);
-            v->type = PDI_ParamLookup(v->name, v->namelen);
+            (*namelen) = PDI_TrimRight((*name), (*namelen));
+            v->type = PDI_ParamLookup((*name), (*namelen));
             return 0;
         case '/':
         case '=':
-            if (i + 1 < n)
-                v->text = p + i + 1;
-            v->namelen = PDI_TrimRight(v->name, v->namelen);
-            v->type = PDI_ParamLookup(v->name, v->namelen);
+            if (n > i + 1)
+                (*text) = p + i + 1;
+            (*namelen) = PDI_TrimRight((*name), (*namelen));
+            v->type = PDI_ParamLookup((*name), (*namelen));
             named = 1;
             break;
         default:
             cr = 0;
-            v->namelen++;
+            (*namelen)++;
             break;
         }
         if (p[i] == '=') {
             if (v->type != 5)
                 break;
             v->type = -1;
-            v->name = p + i + 1;
-            v->namelen = 0;
+            (*name) = p + i + 1;
+            (*namelen) = 0;
         }
         c = p[i];
         if (c == '/')
             break;
         if (lines == 1) {
             if (wait == 0) {
-                if (c != ' ' && c != '\t')
+                if (c == ' ' || c == '\t') {
+                } else
                     break;
-                if (v->namelen == 3) {
-                    v->namelen = 0;
-                    v->name += 3;
+                if ((*namelen) == 3) {
+                    (*name) += 3;
+                    (*namelen) = 0;
                 }
                 lines = 0;
-                if (v->namelen > 3)
-                    break;
+                if ((*namelen) <= 3)
+                    continue;
+                break;
             } else {
                 wait--;
             }
         }
     }
-    i++;
     if (!named) {
-        v->namelen = 0;
-        i = 0;
-        v->name = NULL;
+        (*namelen) = 0;
         v->type = -1;
-        v->text = p;
-        v->len = 0;
-    }
-    lines = 0;
-    nl = 0;
+        (*name) = NULL;
+        (*text) = p;
+        (*textlen) = 0;
+        i = 0;
+    } else
+        i++;
     cr = 0;
+    lines = 0;
     wait = 0;
-    for (; i < n; i++) {
+    nl = 0;
+    for (; n > i; i++) {
         switch (p[i]) {
         case '\r':
             cr = 1;
-            v->len++;
+            (*textlen)++;
             break;
         case '\n':
             nl = 1;
-            v->len++;
+            (*textlen)++;
             if (cr == 1) {
                 lines++;
-                nl = 0;
                 cr = 0;
+                nl = 0;
                 wait = 1;
             } else {
                 lines++;
@@ -1824,113 +1855,132 @@ static __inline__ int PDI_ScanMimeParam(char *p, int n, PDIValue *v, char **pos,
             break;
         case ' ':
         case '\t':
-            if (v->len == 0)
-                v->text++;
+            if ((*textlen) == 0)
+                (*text)++;
             else
-                v->len++;
+                (*textlen)++;
             break;
         case ':':
         case ';':
             *pos = p + i;
             *len = n - i;
-            v->len = PDI_TrimRight(v->text, v->len);
+            (*textlen) = PDI_TrimRight((*text), (*textlen));
             return 0;
         default:
-            nl = 0;
-            v->len++;
+            (*textlen)++;
             cr = 0;
+            nl = 0;
             break;
         }
         if (lines > 0) {
-            int r;
-
             if (wait == 0) {
                 if (p[i] == ' ' || p[i] == '\t') {
-                    if (v->len == 3) {
-                        v->len = 0;
-                        v->text += 3;
+                    if ((*textlen) == 3) {
+                        (*text) += 3;
+                        (*textlen) = 0;
+                    }
+                    if ((*textlen) > 3) {
+                        (*textlen) -= 3;
+                        *pos = p + i;
+                        *len = n - i;
+                        r = 0;
+                        break;
                     }
                     lines = 0;
-                    if (v->len < 4)
-                        continue;
-                    v->len -= 3;
-                    *pos = p + i;
-                    *len = n - i;
-                    r = 0;
+                    continue;
                 } else {
-                    if (nl)
-                        v->len -= 1;
+                    if (nl == 0)
+                        (*textlen) -= 3;
                     else
-                        v->len -= 3;
+                        (*textlen) -= 1;
                     r = 2;
                     *pos = p + i;
                     *len = n - i;
                 }
-                if (i >= n)
-                    r = -1;
-                return r;
+                break;
             }
             wait--;
         }
     }
-    return -1;
+    if (n <= i)
+        r = -1;
+    return r;
 }
 
 static __inline__ int PDI_NextParam(char *p, int n, char *last)
 {
+    int ret = -1;
     int i = 0;
+    int cr = 0;
     int lines = 0;
     int semis = 0;
     int colons = 0;
     unsigned int esc = 0;
-    char c;
 
-    if (p == NULL || n < 0)
-        return -2;
-    while (i < n) {
-        c = p[i];
-        switch (c) {
-        case ':':
-            if (esc == 0) {
-                colons++;
-                *last = c;
+    if (p == NULL || last == NULL || n < 0) {
+        ret = -2;
+    } else {
+        while (n > i) {
+            switch (p[i]) {
+            case '\\':
+                esc++;
+                break;
+            case '\r':
+                if (esc == 0)
+                    cr = 1;
+                break;
+            case '\n':
+                if (i != 0) {
+                    if (cr == 1) {
+                        lines++;
+                        cr = 0;
+                    } else {
+                        lines++;
+                        cr = 0;
+                    }
+                }
+                break;
+            case ';':
+                if (esc == 0) {
+                    semis++;
+                    *last = p[i];
+                }
+                break;
+            case ':':
+                if (esc == 0) {
+                    colons++;
+                    *last = p[i];
+                }
+                break;
             }
-            break;
-        case ';':
-            if (esc == 0) {
-                semis++;
-                *last = c;
+            if (p[i] != '\\')
+                esc = 0;
+            if (semis == 1) {
+                ret = 0;
+                break;
             }
-            break;
-        case '\\':
-            esc++;
-            break;
-        case '\n':
-            if (i != 0)
-                lines++;
-            break;
-        }
-        if (p[i] != '\\')
-            esc = 0;
-        if (semis == 1)
-            return 0;
-        i++;
-        if (colons == 1) {
-            if (lines > 0)
-                return 0;
-            return 2;
+            if (colons == 1) {
+                if (lines > 0) {
+                    ret = 0;
+                    break;
+                }
+                ret = 2;
+                break;
+            }
+            i++;
         }
     }
-    return -1;
+    return ret;
 }
 
 static __inline__ int PDI_ScanValue(char *p, int n, char **text, int *textlen, char **pos, int *len)
 {
     int i = 0;
-    int lines = 0;
-    int soft = 0;
-    int esc = 0;
+    int r;
     int cr = 0;
+    int soft = 0;
+    int lines = 0;
+    int esc = 0;
     int wait = 0;
 
     if (text == NULL || textlen == NULL || pos == NULL || len == NULL)
@@ -1944,12 +1994,8 @@ static __inline__ int PDI_ScanValue(char *p, int n, char **text, int *textlen, c
     *textlen = 0;
     *pos = p;
     *len = n;
-    while (i < n) {
+    while (n > i) {
         switch (p[i]) {
-        case '\r':
-            cr = 1;
-            (*textlen)++;
-            break;
         case ' ':
         case '\t':
             (*textlen)++;
@@ -1958,15 +2004,24 @@ static __inline__ int PDI_ScanValue(char *p, int n, char **text, int *textlen, c
             esc = 1;
             (*textlen)++;
             break;
+        case '\r':
+            cr = 1;
+            (*textlen)++;
+            break;
         case '\n':
             (*textlen)++;
             if (esc == 0)
                 soft = 1;
-            if (cr == 1)
+            if (cr == 1) {
+                lines++;
+                cr = 0;
                 soft = 0;
-            cr = 0;
-            lines++;
-            wait = 1;
+                wait = 1;
+            } else {
+                lines++;
+                cr = 0;
+                wait = 1;
+            }
             break;
         default:
             cr = 0;
@@ -1974,23 +2029,26 @@ static __inline__ int PDI_ScanValue(char *p, int n, char **text, int *textlen, c
             (*textlen)++;
             break;
         }
-        if (lines > 0 && wait-- == 0) {
-            if (p[i] == ' ' || p[i] == '\t') {
+        if (lines > 0) {
+            if (wait == 0) {
+                if (p[i] == ' ' || p[i] == '\t') {
+                    if (soft == 0)
+                        *textlen -= 3;
+                    else
+                        *textlen -= 2;
+                    *pos = p + i + 1;
+                    *len = n - i - 1;
+                    return 1;
+                }
                 if (soft == 0)
                     *textlen -= 3;
                 else
                     *textlen -= 2;
-                *pos = p + i + 1;
-                *len = n - i - 1;
-                return 1;
+                *pos = p + i;
+                *len = n - i;
+                return 0;
             }
-            if (soft == 0)
-                *textlen -= 3;
-            else
-                *textlen -= 2;
-            *pos = p + i;
-            *len = n - i;
-            return 0;
+            wait--;
         }
         i++;
         if (i > 0x1ff) {
@@ -2006,19 +2064,23 @@ static __inline__ int PDI_ScanValue(char *p, int n, char **text, int *textlen, c
             *textlen -= 1;
         *pos = p + i;
         *len = n - i;
-        return -1;
+        r = -1;
+    } else {
+        r = -1;
     }
-    return -1;
+    return r;
 }
 
 static __inline__ int PDI_ScanQpValue(char *p, int n, char **text, int *textlen, char **pos, int *len)
 {
     int i = 0;
+    int r;
     int cr = 0;
     int soft = 0;
     int lines = 0;
     int eq = 0;
     int wait = 0;
+    int esc = 0;
 
     if (text == NULL || textlen == NULL || pos == NULL || len == NULL)
         return -2;
@@ -2031,32 +2093,38 @@ static __inline__ int PDI_ScanQpValue(char *p, int n, char **text, int *textlen,
     *textlen = 0;
     *pos = p;
     *len = n;
-    for (i = 0; i < n; i++) {
+    for (i = 0; n > i; i++) {
         switch (p[i]) {
+        case ' ':
+        case '\t':
+            (*textlen)++;
+            break;
         case '\r':
             cr = 1;
             (*textlen)++;
+            break;
+        case '\n':
+            (*textlen)++;
+            if (esc == 0)
+                soft = 1;
+            if (cr == 1) {
+                lines++;
+                cr = 0;
+                soft = 0;
+            } else {
+                lines++;
+                cr = 0;
+            }
+            wait = 1;
+            wait -= eq;
             break;
         case '=':
             eq = 1;
             (*textlen)++;
             break;
-        case ' ':
-        case '\t':
-            (*textlen)++;
-            break;
-        case '\n':
-            (*textlen)++;
-            lines++;
-            if (cr == 1)
-                soft = 0;
-            else
-                soft = 1;
-            cr = 0;
-            wait = 1 - eq;
-            break;
         default:
             cr = 0;
+            esc = 0;
             eq = 0;
             (*textlen)++;
             break;
@@ -2067,16 +2135,8 @@ static __inline__ int PDI_ScanQpValue(char *p, int n, char **text, int *textlen,
                     *pos = p + i + 1;
                     *textlen -= 3;
                     *len = n - i - 1;
-                } else {
-                    if (p[i] != ' ' && p[i] != '\t') {
-                        if (soft == 0)
-                            *textlen -= 3;
-                        else
-                            *textlen -= 2;
-                        *pos = p + i;
-                        *len = n - i;
-                        return 0;
-                    }
+                    r = 1;
+                } else if (p[i] == ' ' || p[i] == '\t') {
                     if (soft == 0) {
                         *textlen -= 3;
                         *pos = p + i + 1;
@@ -2086,32 +2146,49 @@ static __inline__ int PDI_ScanQpValue(char *p, int n, char **text, int *textlen,
                         *textlen -= 2;
                         *len = n - i - 1;
                     }
+                    r = 1;
+                } else {
+                    if (soft == 0) {
+                        *textlen -= 3;
+                        *pos = p + i;
+                        *len = n - i;
+                    } else {
+                        *textlen -= 2;
+                        *pos = p + i;
+                        *len = n - i;
+                    }
+                    r = 0;
                 }
-                return 1;
+                return r;
             }
             wait--;
         }
     }
     if (lines == 1) {
-        if (soft == 0)
+        if (soft == 0) {
             *textlen -= 2;
-        else
+            *pos = p + i;
+            *len = n - i;
+        } else {
             *textlen -= 1;
-        *pos = p + i;
-        *len = n - i;
-        return -1;
+            *pos = p + i;
+            *len = n - i;
+        }
+        r = -1;
+    } else {
+        r = -1;
     }
-    return -1;
+    return r;
 }
 
-static __inline__ int PDI_ScanFold(char *buf, int fill, int room, char **text, int *textlen, char **pos, int *len)
+static __inline__ int PDI_ScanFold(char *buf, int fill, char **text, int *textlen, char **pos, int *len, int room)
 {
     int i = 0;
-    int lines = 0;
+    int cr = 0;
     int soft = 0;
+    int lines = 0;
     int esc = 0;
     int wait = 0;
-    int cr = 0;
 
     if (text == NULL || textlen == NULL || pos == NULL || len == NULL)
         return -2;
@@ -2124,12 +2201,8 @@ static __inline__ int PDI_ScanFold(char *buf, int fill, int room, char **text, i
     *text = buf;
     *pos = buf;
     *len = fill;
-    for (i = 0; i < fill; i++) {
+    for (i = 0; fill > i; i++) {
         switch (buf[i]) {
-        case '\r':
-            cr = 1;
-            (*textlen)++;
-            break;
         case ' ':
         case '\t':
             (*textlen)++;
@@ -2138,15 +2211,24 @@ static __inline__ int PDI_ScanFold(char *buf, int fill, int room, char **text, i
             esc = 1;
             (*textlen)++;
             break;
+        case '\r':
+            cr = 1;
+            (*textlen)++;
+            break;
         case '\n':
             (*textlen)++;
             if (esc == 0)
                 soft = 1;
-            lines++;
-            if (cr)
+            if (cr == 1) {
+                lines++;
+                cr = 0;
                 soft = 0;
-            cr = 0;
-            wait = 1;
+                wait = 1;
+            } else {
+                lines++;
+                cr = 0;
+                wait = 1;
+            }
             break;
         default:
             cr = 0;
@@ -2154,28 +2236,31 @@ static __inline__ int PDI_ScanFold(char *buf, int fill, int room, char **text, i
             (*textlen)++;
             break;
         }
-        if (lines > 0 && wait-- == 0) {
-            if (buf[i] == ' ' || buf[i] == '\t') {
+        if (lines > 0) {
+            if (wait == 0) {
+                if (buf[i] == ' ' || buf[i] == '\t') {
+                    if (soft == 0)
+                        *textlen -= 3;
+                    else
+                        *textlen -= 2;
+                    *pos = buf + i + 1;
+                    *len = fill - i - 1;
+                    return 1;
+                }
                 if (soft == 0)
                     *textlen -= 3;
                 else
                     *textlen -= 2;
-                *pos = buf + i + 1;
-                *len = fill - i - 1;
-                return 1;
+                *pos = buf + i;
+                *len = fill - i;
+                return 0;
             }
-            if (soft == 0)
-                *textlen -= 3;
-            else
-                *textlen -= 2;
-            *pos = buf + i;
-            *len = fill - i;
-            return 0;
+            wait--;
         }
         if (i >= room) {
             (*textlen)--;
-            *len = fill - i;
             *pos = buf + i;
+            *len = fill - i;
             return 1;
         }
     }
@@ -2184,7 +2269,7 @@ static __inline__ int PDI_ScanFold(char *buf, int fill, int room, char **text, i
     return -1;
 }
 
-static __inline__ int PDI_ScanQpFold(char *buf, int fill, int room, char **text, int *textlen, char **pos, int *len)
+static __inline__ int PDI_ScanQpFold(char *buf, int fill, char **text, int *textlen, char **pos, int *len, int room)
 {
     int i = 0;
     int cr = 0;
@@ -2205,11 +2290,33 @@ static __inline__ int PDI_ScanQpFold(char *buf, int fill, int room, char **text,
     *text = buf;
     *pos = buf;
     *len = fill;
-    for (i = 0; i < fill; i++) {
+    for (i = 0; fill > i; i++) {
         switch (buf[i]) {
+        case '\\':
+            (*textlen)++;
+            esc = 1;
+            cr = 0;
+            soft = 0;
+            eq = 0;
+            break;
         case '\r':
             (*textlen)++;
             cr = 1;
+            break;
+        case '\n':
+            (*textlen)++;
+            if (esc == 0)
+                soft = 1;
+            if (cr == 1) {
+                lines++;
+                cr = 0;
+                soft = 0;
+            } else {
+                lines++;
+                cr = 0;
+            }
+            wait = 1;
+            wait -= eq;
             break;
         case '\t':
         case ' ':
@@ -2217,28 +2324,11 @@ static __inline__ int PDI_ScanQpFold(char *buf, int fill, int room, char **text,
             if (i == 0)
                 *buf = '=';
             break;
-        case '\n':
-            (*textlen)++;
-            if (esc == 0)
-                soft = 1;
-            if (cr == 1)
-                soft = 0;
-            lines++;
-            cr = 0;
-            wait = 1 - eq;
-            break;
         case '=':
             (*textlen)++;
             eq = 1;
             cr = 0;
             esc = 0;
-            break;
-        case '\\':
-            (*textlen)++;
-            esc = 1;
-            cr = 0;
-            soft = 0;
-            eq = 0;
             break;
         default:
             cr = 0;
@@ -2253,9 +2343,7 @@ static __inline__ int PDI_ScanQpFold(char *buf, int fill, int room, char **text,
                     *pos = buf + i + 1;
                     *textlen -= 3;
                     *len = fill - i - 1;
-                    return 1;
-                }
-                if (buf[i] == ' ' || buf[i] == '\t') {
+                } else if (buf[i] == ' ' || buf[i] == '\t') {
                     if (soft == 0) {
                         *textlen -= 3;
                         *pos = buf + i + 1;
@@ -2265,44 +2353,49 @@ static __inline__ int PDI_ScanQpFold(char *buf, int fill, int room, char **text,
                         *textlen -= 2;
                         *len = fill - i - 1;
                     }
-                    return 1;
+                } else {
+                    if (soft == 0) {
+                        *textlen -= 3;
+                        *pos = buf + i;
+                        *len = fill - i;
+                    } else {
+                        *textlen -= 2;
+                        *pos = buf + i;
+                        *len = fill - i;
+                    }
+                    return 0;
                 }
-                if (soft == 0)
-                    *textlen -= 3;
-                else
-                    *textlen -= 2;
-                *pos = buf + i;
-                *len = fill - i;
-                return 0;
+                return 1;
             }
             wait--;
         }
-        if (i >= room) {
-            *pos = buf + i;
-            (*textlen)--;
-            *len = fill - i;
-            return 1;
-        }
+        if (i >= room)
+            goto full;
     }
     if (lines == 1) {
-        if (soft == 0)
+        if (soft == 0) {
             *textlen -= 2;
-        else
+            *pos = buf + i;
+            *len = fill - i;
+        } else {
             *textlen -= 1;
-        *pos = buf + i;
-        *len = fill - i;
+            *pos = buf + i;
+            *len = fill - i;
+        }
     }
     return -1;
+full:
+    *pos = buf + i;
+    (*textlen)--;
+    *len = fill - i;
+    return 1;
 }
 
 static __inline__ __attribute__((always_inline)) int PDI_ScanLine(char *buf, int fill, PDINode **tok, char **pos, int *len)
 {
-    PDIValue **link = NULL;
-    int begin = 0;
-    int qp = 0;
+    int n;
     PDINode *node;
     char *p;
-    int n;
     int m;
     int r;
     int s;
@@ -2310,6 +2403,9 @@ static __inline__ __attribute__((always_inline)) int PDI_ScanLine(char *buf, int
     char *q;
     char c;
     char sep;
+    PDIValue **link = NULL;
+    int begin = 0;
+    int qp = 0;
 
     *pos = buf;
     *len = fill;
@@ -2322,15 +2418,27 @@ static __inline__ __attribute__((always_inline)) int PDI_ScanLine(char *buf, int
     if (n == 0)
         return -1;
     r = PDI_ScanGroup(p, n, &node->group, &node->grouplen, pos, len);
-    if (r != 0)
+    switch (r) {
+    case -2:
         return r;
+    case -1:
+        return r;
+    case 0:
+        break;
+    case 1:
+        return r;
+    case 2:
+        return r;
+    default:
+        return r;
+    }
     p = *pos;
     n = *len;
     if (n == 0)
         return -1;
     if (*p == '.') {
-        n--;
         p++;
+        n--;
     }
     r = PDI_ScanName(p, n, &node->name, &node->namelen, pos, len);
     if (r != 0)
@@ -2350,16 +2458,12 @@ static __inline__ __attribute__((always_inline)) int PDI_ScanLine(char *buf, int
     if (n == 0)
         return -1;
     if (*p == ';') {
-        for (;;) {
-            n--;
-            p++;
-            if (n < 1)
-                break;
+        for (p++, n--; n > 0; p++, n--) {
             if (node->values == NULL)
                 link = &node->values;
             if (PDI_NewValue(link) < 0)
                 return -2;
-            r = PDI_ScanParam(p, n, *link, pos, len);
+            r = PDI_ScanParam(p, n, *link, &(*link)->name, &(*link)->namelen, &(*link)->text, &(*link)->len, pos, len);
             if (r < 0)
                 return r;
             if ((*link)->type == 1 && PDI_Equal((*link)->text, (*link)->len, "QUOTED-PRINTABLE", 16) == 0)
@@ -2397,16 +2501,21 @@ static __inline__ __attribute__((always_inline)) int PDI_ScanLine(char *buf, int
                 r = -2;
                 break;
             }
-            m = n;
             q = p;
+            m = n;
             for (i = 0; i < m; i++) {
-                c = p[i];
-                if (c != ':' && c != ';' && c != ' ' && c != '\n' && c != '\r' && c != '\t')
+                c = q[i];
+                if (c == ':' || c == ';' || c == ' ') {
+                } else if (c == '\n') {
+                } else if (c == '\r') {
+                } else if (c == '\t') {
+                } else
                     break;
+                p++;
                 n--;
-                q++;
             }
-            r = PDI_ScanMimeParam(q, n, *link, pos, len);
+            r = PDI_ScanMimeParam(p, n, *link, &(*link)->name, &(*link)->namelen, &(*link)->text, &(*link)->len, pos, len);
+            s = -1;
             s = PDI_NextParam(*pos, *len, &sep);
             if (s != 0) {
                 if (s == 2)
@@ -2433,28 +2542,39 @@ static __inline__ __attribute__((always_inline)) int PDI_ScanLine(char *buf, int
     }
     if (begin != 0 && PDI_TrimLeft(node->text, node->len, (const char **)&node->text, &node->len) < 0)
         return -2;
-    if (r == -1 && begin == 2 && PDI_Equal("VCARD", 5, node->text, node->len) == 0) {
-        *pos = NULL;
-        *len = 0;
-        r = 0;
+    if (r == -1) {
+        if (begin == 2 && PDI_Equal("VCARD", 5, node->text, node->len) == 0) {
+            *pos = NULL;
+            *len = 0;
+            return 0;
+        }
+        return r;
     }
     return r;
 }
 
-static __inline__ void PDI_Decode(PDIContext *ctx, char *dst, char *src, int srclen, unsigned int enc,
-                                  unsigned int cs, unsigned int *encoding, unsigned int *charset)
+static __inline__ void PDI_Decode(PDIContext *ctx, char *src, int srclen, char *dst, int size, unsigned int enc, unsigned int cs, unsigned int *encoding, unsigned int *charset)
 {
-    int copy = 0;
+    unsigned int denc = ctx->encoding;
+    unsigned int dcs = ctx->charset;
+    unsigned int e = enc;
+    unsigned int c = cs;
+    int copy;
 
-    if (dst != NULL && src != NULL) {
+    if (dst != NULL) if (src != NULL) {
+        copy = 0;
         if (enc > 4)
-            enc = ctx->encoding;
+            e = denc;
+        else
+            e = enc;
         if (cs > 8)
-            cs = ctx->charset;
-        switch (enc) {
+            c = dcs;
+        else
+            c = cs;
+        switch (e) {
         case 0:
         case 1:
-            switch (cs) {
+            switch (c) {
             case 0:
             case 4:
             case 6:
@@ -2469,27 +2589,33 @@ static __inline__ void PDI_Decode(PDIContext *ctx, char *dst, char *src, int src
                 }
                 break;
             case 2:
-                copy = UTF16_To_UTF8(src, srclen, dst, 0x800) != 0;
+                if (UTF16_To_UTF8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 3:
-                copy = iso8859_1_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (iso8859_1_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 5:
-                copy = iso8859_7_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (iso8859_7_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 7:
-                copy = iso8859_15_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (iso8859_15_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 8:
-                copy = shiftJIS_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (shiftJIS_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             default:
-                copy = iso8859_1_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (iso8859_1_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             }
             break;
         case 2:
-            switch (cs) {
+            switch (c) {
             case 0:
             case 4:
             case 6:
@@ -2504,57 +2630,72 @@ static __inline__ void PDI_Decode(PDIContext *ctx, char *dst, char *src, int src
                 }
                 break;
             case 2:
-                if ((srclen > 1 && (unsigned char)src[0] == 0xfe && (unsigned char)src[1] == 0xff)
-                    || (srclen > 1 && (unsigned char)src[0] == 0xff && (unsigned char)src[1] == 0xfe)) {
+                if (srclen > 1 && (unsigned char)src[0] == 0xfe && (unsigned char)src[1] == 0xff) {
+                    src += 2;
+                    srclen -= 2;
+                } else if (srclen > 1 && (unsigned char)src[0] == 0xff && (unsigned char)src[1] == 0xfe) {
                     src += 2;
                     srclen -= 2;
                 }
-                copy = UTF16_To_UTF8(src, srclen, dst, 0x800) != 0;
+                if (UTF16_To_UTF8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 3:
-                copy = iso8859_1_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (iso8859_1_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 5:
-                copy = iso8859_7_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (iso8859_7_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 7:
-                copy = iso8859_15_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (iso8859_15_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 8:
-                copy = shiftJIS_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (shiftJIS_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             default:
-                copy = iso8859_1_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (iso8859_1_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             }
             break;
         case 3:
-            switch (cs) {
+            switch (c) {
             case 0:
             case 4:
             case 6:
                 copy = 1;
                 break;
             case 1:
-                copy = utf8_quotedPrintable_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (utf8_quotedPrintable_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 2:
-                copy = UTF16_To_UTF8(src, srclen, dst, 0x800) != 0;
+                if (UTF16_To_UTF8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 3:
-                copy = iso8859_1_quotedPrintable_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (iso8859_1_quotedPrintable_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 5:
-                copy = iso8859_7_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (iso8859_7_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 7:
-                copy = iso8859_15_quotedPrintable_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (iso8859_15_quotedPrintable_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             case 8:
-                copy = shift_jis_quotedPrintable_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (shift_jis_quotedPrintable_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             default:
-                copy = iso8859_1_quotedPrintable_To_utf8(src, srclen, dst, 0x800) != 0;
+                if (iso8859_1_quotedPrintable_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
                 break;
             }
             break;
@@ -2564,44 +2705,58 @@ static __inline__ void PDI_Decode(PDIContext *ctx, char *dst, char *src, int src
             copy = 1;
             break;
         default:
-            if (cs == 8)
-                copy = shiftJIS_To_utf8(src, srclen, dst, 0x800) != 0;
-            else
+            if (c == 8) {
+                if (shiftJIS_To_utf8(src, srclen, dst, size) != 0)
+                    copy = 1;
+            } else
                 copy = 1;
             break;
         }
-        if (copy && srclen <= 0x800) {
+        if (copy == 1 && size >= srclen) {
             if (StarRec_UTF8_check(src) == 1)
-                StarRec_PAL_strncpy(dst, src, 0x800);
+                StarRec_PAL_strncpy(dst, src, size);
             else
-                StarRec_UTF8_strncpy(dst, "\0", 0x800);
+                StarRec_UTF8_strncpy(dst, "\0", size);
         }
     }
-    *encoding = enc;
-    *charset = cs;
+    *encoding = e;
+    *charset = c;
 }
 
 static __inline__ void PDI_Utf8Clean(char *text, int *len)
 {
     unsigned int n = StarRec_PAL_strlen(text);
-    unsigned int count = 0;
-    unsigned int i;
     int bad = 0;
+    unsigned int i = 0;
+    unsigned int count = 0;
 
-    if (text != NULL && len != NULL) {
+    if (text != NULL) if (len != NULL) {
         *len = n;
         if (StarRec_UTF8_check(text) == 0) {
-            for (i = 0; i < n; i++) {
-                unsigned int c = (unsigned char)text[i];
-
-                if (c < 0xc0 || (c > 0xc1 && c < 0xf5)) {
+            for (i = 0; n > i; i++) {
+                switch ((unsigned char)text[i]) {
+                case 0xc0:
+                case 0xc1:
+                case 0xf5:
+                case 0xf6:
+                case 0xf7:
+                case 0xf8:
+                case 0xf9:
+                case 0xfa:
+                case 0xfb:
+                case 0xfc:
+                case 0xfd:
+                case 0xfe:
+                case 0xff:
+                    bad = 1;
+                    text[i] = 0;
+                    break;
+                default:
                     if (bad == 1)
                         text[i] = 0;
                     else
                         count++;
-                } else {
-                    bad = 1;
-                    text[i] = 0;
+                    break;
                 }
             }
             *len = count;
@@ -2609,14 +2764,17 @@ static __inline__ void PDI_Utf8Clean(char *text, int *len)
     }
 }
 
-static int PDI_ParseLines(PDIContext *ctx, int state, char *buf, int fill, PDINode **tok, char **pos, int *len)
+static int PDI_ParseLines(PDIContext *ctx, int state, char *bf, int fl, PDINode **t, char **pos, int *len)
 {
-    unsigned int encoding = 5;
-    unsigned int charset = 9;
-    int ret = -1;
+    char *buf;
+    int fill;
+    PDINode **tok;
+    int ret;
     int stop = 0;
     int add = 0;
     int first = 0;
+    unsigned int charset = 9;
+    unsigned int encoding = 5;
     PDINode **last;
     PDINode *node;
     PDIValue *v;
@@ -2626,665 +2784,814 @@ static int PDI_ParseLines(PDIContext *ctx, int state, char *buf, int fill, PDINo
     int id;
     int id2;
     int r;
+    int cb;
     int i;
 
-    if (ctx != NULL && buf != NULL && fill > 0) {
-        ret = -2;
-        if (tok != NULL && pos != NULL && len != NULL) {
-            if (ctx->state1328 == 0)
-                ctx->state1328 = -1;
-            if (ctx->state1328 != -1)
-                first = ctx->cur.id;
-            do {
-                if (ctx->state1328 == -1) {
-                    r = PDI_ScanLine(buf, fill, tok, pos, len);
-                } else {
-                    rawlen = PDI_DataLen(ctx->name, 0x200);
-                    last = ctx->lastlink;
-                    room = 0x200 - rawlen;
-                    ctx->state12dc = rawlen;
-                    if (last == NULL || (node = *last) == NULL || ctx->lastnode == NULL) {
-                        *pos = buf;
-                        *len = fill;
-                        if (PDI_NewNode(tok) < 0)
-                            return -2;
-                        ctx->lastlink = tok;
-                        ctx->lastnode = *tok;
-                        ctx->nextlink = &(*tok)->next;
-                    } else {
-                        node->group = NULL;
-                        node->grouplen = 0;
-                        node->name = NULL;
-                        node->namelen = 0;
-                        tok = last;
-                    }
-                    node = *tok;
-                    if (ctx->state1384 == 3)
-                        r = PDI_ScanQpFold(buf, fill, room, &node->text, &node->len, pos, len);
-                    else
-                        r = PDI_ScanFold(buf, fill, room, &node->text, &node->len, pos, len);
-                }
-                if (r < 0) {
+    ret = -1;
+    if (ctx != NULL) {
+    if (bf != NULL) {
+    if (fl > 0) {
+    ret = -2;
+    if (t != NULL) {
+    if (pos != NULL) {
+    if (len != NULL) {
+    buf = bf;
+    if (stop != 0) {
+fail:
+        return -2;
+    }
+    fill = fl;
+    tok = t;
+        if (ctx->state1328 == 0)
+            ctx->state1328 = -1;
+        if (ctx->state1328 != -1)
+            first = ctx->cur.id;
+        do {
+            if (ctx->state1328 != -1) {
+                room = 0x200;
+                rawlen = PDI_DataLen(ctx->name, room);
+                last = ctx->lastlink;
+                room -= rawlen;
+                ctx->state12dc = rawlen;
+                if (last == NULL || (node = *last) == NULL || ctx->lastnode == NULL) {
                     *pos = buf;
                     *len = fill;
-                    if (ctx->nodes == *tok)
-                        ctx->nodes = NULL;
-                    ctx->lastnode = NULL;
-                    ctx->lastlink = NULL;
-                    ctx->nextlink = NULL;
-                    ret = -2;
-                    if (PDI_FreeNodes(tok) == 0)
-                        ret = r;
-                    if (ctx->nodes != NULL) {
-                        ret = -2;
-                        if (PDI_FreeNodes(&ctx->nodes) == 0)
-                            ret = r;
-                    }
-                    stop = 1;
-                    ctx->cur.id = first;
-                } else {
-                    (*tok)->prop = -1;
-                    ret = r;
-                    for (i = 0; pdi_properties[i].id < 0x2d; i++) {
-                        if (PDI_Equal(pdi_properties[i].name, pdi_properties[i].len, (*tok)->name,
-                                      (*tok)->namelen) == 0) {
-                            (*tok)->prop = pdi_properties[i].id;
-                            break;
-                        }
-                        if (i == 37 && (*tok)->name != NULL && (*tok)->namelen != 0
-                            && StarRec_PAL_strncmp((*tok)->name, pdi_properties[37].name,
-                                                   pdi_properties[37].len) == 0) {
-                            (*tok)->prop = pdi_properties[37].id;
-                            break;
-                        }
-                    }
-                    if ((unsigned int)((*tok)->prop - 0x26) > 6) {
-                        if ((*tok)->prop == -1) {
-                            rawlen = PDI_DataLen(ctx->name, 0x200);
-                            room = 0x200 - rawlen;
-                            ctx->state12dc = rawlen;
-                            if (ret == 1) {
-                                ctx->state12e4 = 0;
-                                node = *tok;
-                                add = 1;
-                                if (node->len > room) {
-                                    node->len = 0x1ff - rawlen;
-                                    node->prop = ctx->state1328;
-                                } else if (room - node->len < 0x50) {
-                                    node->prop = ctx->state1328;
-                                }
-                            } else if (ret == 0) {
-                                (*tok)->prop = ctx->state1328;
-                                ctx->state1328 = -1;
-                                ctx->state12e4 = 1;
-                                add = 1;
-                            } else if (ret == 2) {
-                                (*tok)->prop = ctx->state1328;
-                                ctx->state12e4 = 1;
-                                add = 1;
-                            }
-                            if (add == 1 && (*tok)->len > 0) {
-                                if (PDI_InList(0x12, ctx->cur.list) == 1) {
-                                    node = *tok;
-                                    PDI_TrimLeft(node->text, node->len, (const char **)&node->text, &node->len);
-                                }
-                                StarRec_PAL_memcpy(ctx->name + rawlen, (*tok)->text, (*tok)->len);
-                                ctx->state12dc = PDI_DataLen(ctx->name, 0x200);
-                            }
-                        } else {
-                            StarRec_PAL_memset(ctx->name, 0, 0x201);
-                            rawlen = PDI_DataLen(ctx->name, 0x200);
-                            ctx->state12dc = rawlen;
-                            if (ret == 1) {
-                                node = *tok;
-                                add = 1;
-                                first = 1;
-                                ctx->state1328 = node->prop;
-                                if (node->grouplen < 2) {
-                                    if (ctx->param[0] != 0)
-                                        StarRec_PAL_memset(ctx->param, 0, 0x40);
-                                } else if (node->grouplen < 0x40) {
-                                    StarRec_PAL_strncpy(ctx->param, node->group, node->grouplen);
-                                }
-                                if (PDI_ParamValues(*tok, ctx->list, &ctx->state1380, &ctx->state1384) < 0) {
-                                    stop = 1;
-                                    ret = -2;
-                                }
-                                if (ctx->state1384 != 4)
-                                    (*tok)->prop = -1;
-                                StarRec_PAL_memset(ctx->group, 0, 0x40);
-                                if ((*tok)->namelen > 1 && (*tok)->namelen < 0x40)
-                                    StarRec_PAL_strncpy(ctx->group, (*tok)->name, (*tok)->namelen);
-                                ctx->state12e4 = 0;
-                            } else if (ret == 0) {
-                                add = 1;
-                                first = 1;
-                                if ((*tok)->grouplen < 2) {
-                                    if (ctx->param[0] != 0)
-                                        StarRec_PAL_memset(ctx->param, 0, 0x40);
-                                } else if ((*tok)->grouplen < 0x40) {
-                                    StarRec_PAL_strncpy(ctx->param, (*tok)->group, (*tok)->grouplen);
-                                }
-                                if (PDI_ParamValues(*tok, ctx->list, &ctx->state1380, &ctx->state1384) < 0) {
-                                    stop = 1;
-                                    ret = -2;
-                                }
-                                StarRec_PAL_memset(ctx->group, 0, 0x40);
-                                if ((*tok)->namelen > 0 && (*tok)->namelen < 0x40)
-                                    StarRec_PAL_strncpy(ctx->group, (*tok)->name, (*tok)->namelen);
-                                ctx->state12e4 = 1;
-                            } else if (ret == 2) {
-                                add = 1;
-                                (*tok)->prop = ctx->state1328;
-                                ctx->state12e4 = 1;
-                            }
-                            if (add == 1 && (*tok)->len <= 0x200 - rawlen && (*tok)->len > 0) {
-                                StarRec_PAL_memcpy(ctx->name + rawlen, (*tok)->text, (*tok)->len);
-                                ctx->state12dc = PDI_DataLen(ctx->name, 0x200);
-                            }
-                        }
-                    }
-                    prop = (*tok)->prop;
-                    if ((unsigned int)(prop - 0x26) > 6 && prop != -1) {
-                        if (ctx->state12dc <= 0x200) {
-                            StarRec_PAL_memset(ctx->value, 0, 0x801);
-                            PDI_Decode(ctx, ctx->value, ctx->name, ctx->state12dc, ctx->state1384, ctx->state1380,
-                                       &encoding, &charset);
-                            PDI_Utf8Clean(ctx->value, &ctx->state12e0);
-                            ctx->state12e0 = StarRec_PAL_strlen(ctx->value);
-                            if (encoding != 4) {
-                                prop = (*tok)->prop;
-                                if (prop != 6 && prop != 30 && prop != 16 && prop != 15)
-                                    PDI_Unescape(ctx->value, ctx->state12e0, &ctx->state12e0, 0x800);
-                            }
-                            StarRec_PAL_memset(ctx->name, 0, 0x201);
-                            ctx->state12dc = PDI_DataLen(ctx->name, 0x200);
-                            if (first == 1) {
-                                ctx->state132c = -1;
-                                StarRec_PAL_memset(&ctx->values, 0, sizeof(PDIList));
-                                ctx->values.count = 0;
-                                for (i = 0; i < 10; i++)
-                                    ctx->values.e[i].type = -1;
-                            }
-                            ctx->values.count = 1;
-                            ctx->values.e[0].type = -1;
-                            ctx->values.e[0].ptr = ctx->value;
-                            ctx->values.e[0].len = ctx->state12e0;
-                            ctx->values.e[0].flag = ctx->state12e4;
-                            ctx->cur.group = ctx->group;
-                            ctx->cur.id = first;
-                            ctx->cur.prop = (*tok)->prop;
-                            ctx->cur.list = ctx->list;
-                            ctx->cur.charset = charset;
-                            ctx->cur.encoding = encoding;
-                            ctx->cur.value = &ctx->values;
-                        }
-                        PDI_Status(ctx, &ctx->cur, &ctx->status, ret, *len, 2);
-                    }
-                    switch ((*tok)->prop) {
-                    case 0:
-                        if (pdi_properties[0].hook != NULL)
-                            pdi_properties[0].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 1:
-                        if (pdi_properties[1].hook != NULL)
-                            pdi_properties[1].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 2:
-                        if (pdi_properties[2].hook != NULL)
-                            pdi_properties[2].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 3:
-                        if (pdi_properties[3].hook != NULL)
-                            pdi_properties[3].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 4:
-                        if (pdi_properties[4].hook != NULL)
-                            pdi_properties[4].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 5:
-                        if (pdi_properties[5].hook != NULL)
-                            pdi_properties[5].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 6:
-                        if (pdi_properties[6].hook != NULL)
-                            pdi_properties[6].hook();
-                        PDI_SplitValue((*tok)->prop, ctx->state12e4, &ctx->values, &ctx->state132c);
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 7:
-                        if (pdi_properties[7].hook != NULL)
-                            pdi_properties[7].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 8:
-                        if (pdi_properties[8].hook != NULL)
-                            pdi_properties[8].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 9:
-                        if (pdi_properties[9].hook != NULL)
-                            pdi_properties[9].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 10:
-                        if (pdi_properties[10].hook != NULL)
-                            pdi_properties[10].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 11:
-                        if (pdi_properties[11].hook != NULL)
-                            pdi_properties[11].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 12:
-                        if (pdi_properties[12].hook != NULL)
-                            pdi_properties[12].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 13:
-                        if (pdi_properties[13].hook != NULL)
-                            pdi_properties[13].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 14:
-                        if (pdi_properties[14].hook != NULL)
-                            pdi_properties[14].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 15:
-                        if (pdi_properties[15].hook != NULL)
-                            pdi_properties[15].hook();
-                        PDI_SplitValue((*tok)->prop, ctx->state12e4, &ctx->values, &ctx->state132c);
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 16:
-                        if (pdi_properties[16].hook != NULL)
-                            pdi_properties[16].hook();
-                        PDI_SplitValue((*tok)->prop, ctx->state12e4, &ctx->values, &ctx->state132c);
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 17:
-                        if (pdi_properties[17].hook != NULL)
-                            pdi_properties[17].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 18:
-                        if (pdi_properties[18].hook != NULL)
-                            pdi_properties[18].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 19:
-                        if (pdi_properties[19].hook != NULL)
-                            pdi_properties[19].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 20:
-                        if (pdi_properties[20].hook != NULL)
-                            pdi_properties[20].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 21:
-                        if (pdi_properties[21].hook != NULL)
-                            pdi_properties[21].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 22:
-                        if (pdi_properties[22].hook != NULL)
-                            pdi_properties[22].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 23:
-                        if (pdi_properties[23].hook != NULL)
-                            pdi_properties[23].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 24:
-                        if (pdi_properties[24].hook != NULL)
-                            pdi_properties[24].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 25:
-                        if (pdi_properties[25].hook != NULL)
-                            pdi_properties[25].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 26:
-                        if (pdi_properties[26].hook != NULL)
-                            pdi_properties[26].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 27:
-                        if (pdi_properties[27].hook != NULL)
-                            pdi_properties[27].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 28:
-                        if (pdi_properties[28].hook != NULL)
-                            pdi_properties[28].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 29:
-                        if (pdi_properties[29].hook != NULL)
-                            pdi_properties[29].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 30:
-                        if (pdi_properties[30].hook != NULL)
-                            pdi_properties[30].hook();
-                        if (PDI_InList(0x44, ctx->cur.list) != 1 && PDI_InList(0x46, ctx->cur.list) != 1
-                            && PDI_InList(0x45, ctx->cur.list) != 1)
-                            PDI_SplitValue((*tok)->prop, ctx->state12e4, &ctx->values, &ctx->state132c);
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 31:
-                        if (pdi_properties[31].hook != NULL)
-                            pdi_properties[31].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 32:
-                        if (pdi_properties[32].hook != NULL)
-                            pdi_properties[32].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 33:
-                        if (pdi_properties[33].hook != NULL)
-                            pdi_properties[33].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 34:
-                        if (pdi_properties[34].hook != NULL)
-                            pdi_properties[34].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 35:
-                        if (pdi_properties[35].hook != NULL)
-                            pdi_properties[35].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 36:
-                        if (pdi_properties[36].hook != NULL)
-                            pdi_properties[36].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 37:
-                        if (pdi_properties[37].hook != NULL)
-                            pdi_properties[37].hook();
-                        r = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
-                        ret = 0;
-                        if (r != 0)
-                            ret = 3;
-                        stop = r != 0;
-                        first = 0;
-                        break;
-                    case 38:
-                    case 39:
-                    case 42:
-                    case 43:
-                    case 44:
-                        if (pdi_properties[40].hook != NULL)
-                            pdi_properties[40].hook();
-                        first = 0;
-                        stop = 0;
-                        ret = 0;
-                        break;
-                    case 40:
-                        if (pdi_properties[40].hook != NULL)
-                            pdi_properties[40].hook();
-                        id = -1;
-                        for (v = (*tok)->values; v != NULL; v = v->next) {
-                            if (v->type == 2) {
-                                PDI_ToUpper(v->text, v->len);
-                                PDI_ParamId(v->text, &id);
-                            }
-                            if (v->type == 1) {
-                                PDI_ToUpper(v->text, v->len);
-                                PDI_ParamId(v->text, &id);
-                            }
-                        }
-                        first = 0;
-                        stop = 0;
-                        ret = 0;
-                        break;
-                    case 41:
-                        if (pdi_properties[40].hook != NULL)
-                            pdi_properties[40].hook();
-                        v = (*tok)->values;
-                        id2 = -1;
-                        PDI_ToUpper(v->text, v->len);
-                        PDI_ParamId(v->text, &id2);
-                        first = 0;
-                        stop = 0;
-                        ret = 0;
-                        break;
-                    default:
-                        PDI_Status(ctx, &ctx->cur, &ctx->status, ret, *len, 3);
-                        break;
-                    }
-                    if (ctx->nodes == NULL)
-                        ctx->nodes = *tok;
+                    if (PDI_NewNode(tok) < 0)
+                        goto fail;
                     ctx->lastlink = tok;
                     ctx->lastnode = *tok;
-                    tok = &(*tok)->next;
-                    ctx->nextlink = tok;
-                    buf = *pos;
-                    fill = *len;
-                    if (ctx->state12e4 == 1) {
-                        StarRec_PAL_memset(ctx->group, 0, 0x40);
-                        StarRec_PAL_memset(ctx->list, -1, 0x28);
-                        StarRec_PAL_memset(&ctx->values, 0, sizeof(PDIList));
-                        ctx->values.count = 0;
-                        for (i = 0; i < 10; i++)
-                            ctx->values.e[i].type = -1;
-                        ctx->cur.prop = -1;
-                        ctx->cur.group = ctx->group;
-                        ctx->state1328 = -1;
-                        ctx->cur.id = 0;
-                        ctx->cur.list = ctx->list;
-                        ctx->cur.charset = 9;
-                        ctx->cur.encoding = 5;
-                        ctx->state12e4 = 0;
-                        ctx->cur.value = &ctx->values;
+                    ctx->nextlink = &(*tok)->next;
+                } else {
+                    node->group = NULL;
+                    node->grouplen = 0;
+                    node->name = NULL;
+                    node->namelen = 0;
+                    tok = last;
+                }
+                if (ctx->state1384 != 3)
+                    r = PDI_ScanFold(buf, fill, &(*tok)->text, &(*tok)->len, pos, len, room);
+                else
+                    r = PDI_ScanQpFold(buf, fill, &(*tok)->text, &(*tok)->len, pos, len, room);
+            } else {
+                r = PDI_ScanLine(buf, fill, tok, pos, len);
+            }
+            if (r < 0) {
+                *pos = buf;
+                *len = fill;
+                if (ctx->nodes == *tok)
+                    ctx->nodes = NULL;
+                ctx->lastnode = NULL;
+                ctx->lastlink = NULL;
+                ctx->nextlink = NULL;
+                if (PDI_FreeNodes(tok) != 0)
+                    ret = -2;
+                else
+                    ret = r;
+                if (ctx->nodes != NULL) {
+                    if (PDI_FreeNodes(&ctx->nodes) != 0)
+                        ret = -2;
+                    else
+                        ret = r;
+                }
+                ctx->cur.id = first;
+                stop = 1;
+            } else if (stop >= 0) {
+                (*tok)->prop = -1;
+                ret = r;
+                for (i = 0; pdi_properties[i].id < 0x2d; i++) {
+                    if (PDI_Equal(pdi_properties[i].name, pdi_properties[i].len, (*tok)->name,
+                                  (*tok)->namelen) == 0) {
+                        (*tok)->prop = pdi_properties[i].id;
+                        break;
+                    }
+                    if (i == 37 && (*tok)->name != NULL && (*tok)->namelen != 0
+                        && StarRec_PAL_strncmp((*tok)->name, pdi_properties[i].name,
+                                               pdi_properties[i].len) == 0) {
+                        (*tok)->prop = pdi_properties[i].id;
+                        break;
                     }
                 }
-                if (stop == 1) {
-                    if (ctx->nodes != NULL)
-                        PDI_FreeNodes(&ctx->nodes);
+                if ((unsigned int)((*tok)->prop - 0x26) > 6) {
+                    if ((*tok)->prop != -1) {
+                        char *dst;
+                        StarRec_PAL_memset(ctx->name, 0, 0x201);
+                        room = 0x200;
+                        rawlen = PDI_DataLen(ctx->name, room);
+                        dst = ctx->name + rawlen;
+                        room -= rawlen;
+                        ctx->state12dc = rawlen;
+                        switch (ret) {
+                        case 0:
+                            add = 1;
+                            first = 1;
+                            if ((*tok)->grouplen > 1) {
+                                if ((*tok)->grouplen < 0x40)
+                                    StarRec_PAL_strncpy(ctx->param, (*tok)->group, (*tok)->grouplen);
+                            } else if (ctx->param[0] != 0)
+                                StarRec_PAL_memset(ctx->param, 0, 0x40);
+                            if (PDI_ParamValues(*tok, ctx->list, &ctx->state1380, &ctx->state1384) < 0) {
+                                stop = 1;
+                                ret = -2;
+                            }
+                            StarRec_PAL_memset(ctx->group, 0, 0x40);
+                            if ((*tok)->namelen > 0 && (*tok)->namelen < 0x40)
+                                StarRec_PAL_strncpy(ctx->group, (*tok)->name, (*tok)->namelen);
+                            ctx->state12e4 = 1;
+                            break;
+                        case 1:
+                            add = 1;
+                            first = 1;
+                            ctx->state1328 = (*tok)->prop;
+                            if ((*tok)->grouplen > 1) {
+                                if ((*tok)->grouplen < 0x40)
+                                    StarRec_PAL_strncpy(ctx->param, (*tok)->group, (*tok)->grouplen);
+                            } else if (ctx->param[0] != 0)
+                                StarRec_PAL_memset(ctx->param, 0, 0x40);
+                            if (PDI_ParamValues(*tok, ctx->list, &ctx->state1380, &ctx->state1384) < 0) {
+                                stop = 1;
+                                ret = -2;
+                            }
+                            if (ctx->state1384 != 4)
+                                (*tok)->prop = -1;
+                            StarRec_PAL_memset(ctx->group, 0, 0x40);
+                            if ((*tok)->namelen > 1 && (*tok)->namelen < 0x40)
+                                StarRec_PAL_strncpy(ctx->group, (*tok)->name, (*tok)->namelen);
+                            ctx->state12e4 = 0;
+                            break;
+                        case 2:
+                            add = 1;
+                            (*tok)->prop = ctx->state1328;
+                            ctx->state12e4 = 1;
+                            break;
+                        }
+                        if (add == 1 && room >= (*tok)->len && (*tok)->len > 0) {
+                            StarRec_PAL_memcpy(dst, (*tok)->text, (*tok)->len);
+                            rawlen = PDI_DataLen(ctx->name, 0x200);
+                            ctx->state12dc = rawlen;
+                        }
+                    } else {
+                        char *dst;
+                        room = 0x200;
+                        rawlen = PDI_DataLen(ctx->name, room);
+                        dst = ctx->name + rawlen;
+                        room -= rawlen;
+                        ctx->state12dc = rawlen;
+                        switch (ret) {
+                        case 0:
+                            add = 1;
+                            (*tok)->prop = ctx->state1328;
+                            ctx->state1328 = -1;
+                            ctx->state12e4 = 1;
+                            break;
+                        case 1:
+                            add = 1;
+                            ctx->state12e4 = 0;
+                            if (room >= (*tok)->len) {
+                                room -= (*tok)->len;
+                                if (room < 0x50)
+                                    (*tok)->prop = ctx->state1328;
+                            } else {
+                                (*tok)->len = room - 1;
+                                (*tok)->prop = ctx->state1328;
+                            }
+                            break;
+                        case 2:
+                            add = 1;
+                            (*tok)->prop = ctx->state1328;
+                            ctx->state12e4 = 1;
+                            break;
+                        }
+                        if (add == 1 && (*tok)->len > 0) {
+                            if (PDI_InList(0x12, ctx->cur.list) == 1) {
+                                PDI_TrimLeft((*tok)->text, (*tok)->len, (const char **)&(*tok)->text, &(*tok)->len);
+                            }
+                            StarRec_PAL_memcpy(dst, (*tok)->text, (*tok)->len);
+                            rawlen = PDI_DataLen(ctx->name, 0x200);
+                            ctx->state12dc = rawlen;
+                        }
+                    }
+                }
+                prop = (*tok)->prop;
+                if ((unsigned int)(prop - 0x26) > 6) if (prop != -1) {
+                    if (ctx->state12dc <= 0x200) {
+                        StarRec_PAL_memset(ctx->value, 0, 0x801);
+                        PDI_Decode(ctx, ctx->name, ctx->state12dc, ctx->value, 0x800, ctx->state1384, ctx->state1380, &encoding, &charset);
+                        PDI_Utf8Clean(ctx->value, &ctx->state12e0);
+                        ctx->state12e0 = StarRec_PAL_strlen(ctx->value);
+                        if (encoding != 4) {
+                            prop = (*tok)->prop;
+                            if (prop != 6 && prop != 30 && prop != 16) if (prop != 15)
+                                PDI_Unescape(ctx->value, ctx->state12e0, &ctx->state12e0, 0x800, encoding, charset);
+                        }
+                        StarRec_PAL_memset(ctx->name, 0, 0x201);
+                        rawlen = PDI_DataLen(ctx->name, 0x200);
+                        ctx->state12dc = rawlen;
+                        if (first == 1) {
+                            ctx->state132c = -1;
+                            StarRec_PAL_memset(&ctx->values, 0, sizeof(PDIList));
+                            ctx->values.count = 0;
+                            {
+                                unsigned int k;
+                                for (k = 0; k < 10; k++)
+                                    ctx->values.e[k].type = -1;
+                            }
+                        }
+                        ctx->values.count = 1;
+                        ctx->values.e[0].type = -1;
+                        ctx->values.e[0].ptr = ctx->value;
+                        ctx->values.e[0].len = ctx->state12e0;
+                        ctx->values.e[0].flag = ctx->state12e4;
+                        ctx->cur.group = ctx->group;
+                        ctx->cur.id = first;
+                        ctx->cur.prop = (*tok)->prop;
+                        ctx->cur.list = ctx->list;
+                        ctx->cur.charset = charset;
+                        ctx->cur.encoding = encoding;
+                        ctx->cur.value = &ctx->values;
+                    }
+                    PDI_Status(ctx, &ctx->cur, &ctx->status, ret, *len, 2);
+                }
+                switch ((*tok)->prop) {
+                case 0:
+                    if (pdi_properties[0].hook != NULL)
+                        pdi_properties[0].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 1:
+                    if (pdi_properties[1].hook != NULL)
+                        pdi_properties[1].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 2:
+                    if (pdi_properties[2].hook != NULL)
+                        pdi_properties[2].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 3:
+                    if (pdi_properties[3].hook != NULL)
+                        pdi_properties[3].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 4:
+                    if (pdi_properties[4].hook != NULL)
+                        pdi_properties[4].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 5:
+                    if (pdi_properties[5].hook != NULL)
+                        pdi_properties[5].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 6:
+                    if (pdi_properties[6].hook != NULL)
+                        pdi_properties[6].hook();
+                    PDI_SplitValue((*tok)->prop, ctx->state12e4, &ctx->values, &ctx->state132c);
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 7:
+                    if (pdi_properties[7].hook != NULL)
+                        pdi_properties[7].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 8:
+                    if (pdi_properties[8].hook != NULL)
+                        pdi_properties[8].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 9:
+                    if (pdi_properties[9].hook != NULL)
+                        pdi_properties[9].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 10:
+                    if (pdi_properties[10].hook != NULL)
+                        pdi_properties[10].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 11:
+                    if (pdi_properties[11].hook != NULL)
+                        pdi_properties[11].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 12:
+                    if (pdi_properties[12].hook != NULL)
+                        pdi_properties[12].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 13:
+                    if (pdi_properties[13].hook != NULL)
+                        pdi_properties[13].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 14:
+                    if (pdi_properties[14].hook != NULL)
+                        pdi_properties[14].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 15:
+                    if (pdi_properties[15].hook != NULL)
+                        pdi_properties[15].hook();
+                    PDI_SplitValue((*tok)->prop, ctx->state12e4, &ctx->values, &ctx->state132c);
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 16:
+                    if (pdi_properties[16].hook != NULL)
+                        pdi_properties[16].hook();
+                    PDI_SplitValue((*tok)->prop, ctx->state12e4, &ctx->values, &ctx->state132c);
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 17:
+                    if (pdi_properties[17].hook != NULL)
+                        pdi_properties[17].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 18:
+                    if (pdi_properties[18].hook != NULL)
+                        pdi_properties[18].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 19:
+                    if (pdi_properties[19].hook != NULL)
+                        pdi_properties[19].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 20:
+                    if (pdi_properties[20].hook != NULL)
+                        pdi_properties[20].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 21:
+                    if (pdi_properties[21].hook != NULL)
+                        pdi_properties[21].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 22:
+                    if (pdi_properties[22].hook != NULL)
+                        pdi_properties[22].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 23:
+                    if (pdi_properties[23].hook != NULL)
+                        pdi_properties[23].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 24:
+                    if (pdi_properties[24].hook != NULL)
+                        pdi_properties[24].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 25:
+                    if (pdi_properties[25].hook != NULL)
+                        pdi_properties[25].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 26:
+                    if (pdi_properties[26].hook != NULL)
+                        pdi_properties[26].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 27:
+                    if (pdi_properties[27].hook != NULL)
+                        pdi_properties[27].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 28:
+                    if (pdi_properties[28].hook != NULL)
+                        pdi_properties[28].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 29:
+                    if (pdi_properties[29].hook != NULL)
+                        pdi_properties[29].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 30:
+                    if (pdi_properties[30].hook != NULL)
+                        pdi_properties[30].hook();
+                    if (PDI_InList(0x44, ctx->cur.list) != 1 && PDI_InList(0x46, ctx->cur.list) != 1
+                        && PDI_InList(0x45, ctx->cur.list) != 1)
+                        PDI_SplitValue((*tok)->prop, ctx->state12e4, &ctx->values, &ctx->state132c);
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 31:
+                    if (pdi_properties[31].hook != NULL)
+                        pdi_properties[31].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 32:
+                    if (pdi_properties[32].hook != NULL)
+                        pdi_properties[32].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 33:
+                    if (pdi_properties[33].hook != NULL)
+                        pdi_properties[33].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 34:
+                    if (pdi_properties[34].hook != NULL)
+                        pdi_properties[34].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 35:
+                    if (pdi_properties[35].hook != NULL)
+                        pdi_properties[35].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 36:
+                    if (pdi_properties[36].hook != NULL)
+                        pdi_properties[36].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 37:
+                    if (pdi_properties[37].hook != NULL)
+                        pdi_properties[37].hook();
+                    cb = ((PDICallback)ctx->callback)(ctx->user, &ctx->cur);
+                    if (cb == 0) {
+                        ret = 0;
+                        stop = 0;
+                    } else {
+                        ret = 3;
+                        stop = 1;
+                    }
+                    first = 0;
+                    break;
+                case 40:
+                    if (pdi_properties[40].hook != NULL)
+                        pdi_properties[40].hook();
+                    v = (*tok)->values;
+                    id = -1;
+                    for (; v != NULL; v = v->next) {
+                        if (v->type == 2) {
+                            PDI_ToUpper(v->text, v->len);
+                            PDI_ParamId(v->text, &id);
+                        }
+                        if (v->type == 1) {
+                            PDI_ToUpper(v->text, v->len);
+                            PDI_ParamId(v->text, &id);
+                        }
+                    }
+                    first = 0;
+                    stop = 0;
+                    ret = 0;
+                    break;
+                case 41:
+                    if (pdi_properties[40].hook != NULL)
+                        pdi_properties[40].hook();
+                    v = (*tok)->values;
+                    id2 = -1;
+                    PDI_ToUpper(v->text, v->len);
+                    PDI_ParamId(v->text, &id2);
+                    first = 0;
+                    stop = 0;
+                    ret = 0;
+                    break;
+                case 38:
+                case 39:
+                case 42:
+                case 43:
+                case 44:
+                    if (pdi_properties[40].hook != NULL)
+                        pdi_properties[40].hook();
+                    first = 0;
+                    stop = 0;
+                    ret = 0;
+                    break;
+                default:
+                    PDI_Status(ctx, &ctx->cur, &ctx->status, ret, *len, 3);
                     break;
                 }
-            } while (stop == 0);
-        }
-    }
+                if (ctx->nodes == NULL)
+                    ctx->nodes = *tok;
+                ctx->lastlink = tok;
+                ctx->lastnode = *tok;
+                ctx->nextlink = &(*tok)->next;
+                tok = ctx->nextlink;
+                buf = *pos;
+                fill = *len;
+                if (ctx->state12e4 == 1) {
+                    StarRec_PAL_memset(ctx->group, 0, 0x40);
+                    StarRec_PAL_memset(ctx->list, -1, 0x28);
+                    StarRec_PAL_memset(&ctx->values, 0, sizeof(PDIList));
+                    ctx->values.count = 0;
+                    {
+                        unsigned int k;
+                        for (k = 0; k < 10; k++)
+                            ctx->values.e[k].type = -1;
+                    }
+                    ctx->cur.group = ctx->group;
+                    ctx->cur.id = 0;
+                    ctx->cur.list = ctx->list;
+                    ctx->cur.prop = -1;
+                    ctx->cur.charset = 9;
+                    ctx->state1328 = -1;
+                    ctx->cur.encoding = 5;
+                    ctx->state12e4 = 0;
+                    ctx->cur.value = &ctx->values;
+                }
+            }
+            if (stop == 1) {
+                if (ctx->nodes != NULL)
+                    PDI_FreeNodes(&ctx->nodes);
+                break;
+            }
+        } while (stop == 0);
+    }}}}}}
     return ret;
 }
