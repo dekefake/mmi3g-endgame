@@ -24,6 +24,8 @@ void logTelCallEnd(int seconds, int time, int flags) __asm__("FUN_09027f94");
 void logTelDrop(const char *reason, const char *provider, const char *text, int time, int flags)
     __asm__("FUN_09027ff0");
 void reportError(unsigned char code, const char *text, int time, int flags) __asm__("FUN_090281c8");
+void logSmsError(const char *provider, const char *cause, const char *text, int time, int flags)
+    __asm__("FUN_090284e4");
 void logValue(int value, int time, int flags) __asm__("FUN_090284ac");
 void logNamedState(char state, const char *name, int time, int flags) __asm__("FUN_090285b4");
 void logIdList(int kind, const short *ids, int count, int time, int flags) __asm__("FUN_09028664");
@@ -51,6 +53,7 @@ enum {
     IRC_SPEECH = 0x41c,
     IRC_POWER_DOWN_DELAY = 0x420,
     IRC_VALUE = 0x421,
+    IRC_SMS_ERROR = 0x422,
     IRC_NAMED_STATE = 0x423,
     IRC_ID_LIST = 0x425,
     IRC_POSITION = 0x426,
@@ -240,6 +243,31 @@ void logValue(int value, int time, int flags)
     entry.id = IRC_VALUE;
     entry.values[0] = value;
     ircWriteEntry(&entry, 4, time, flags);
+}
+
+void logSmsError(const char *provider, const char *cause, const char *text, int time, int flags)
+{
+    IrcLogEntry entry;
+    entry.id = IRC_SMS_ERROR;
+    int length = 0;
+    char *p = entry.data;
+    strncpy(p, provider ? provider : ircDeviceData + 3, 256);
+    p[256] = 0;
+    length = strlen(p);
+    length++;
+    p += length;
+    strncpy(p, cause ? cause : ircDeviceData + 3, 90);
+    char *end = p + 90;
+    *end = 0;
+    length += strlen(p);
+    length++;
+    p = entry.data;
+    p += length;
+    strncpy(p, text ? text : ircDeviceData + 3, 29);
+    char *last = p + 29;
+    *last = 0;
+    length += strlen(p);
+    ircWriteEntry(&entry, length + 1, time, flags);
 }
 
 void logNamedState(char state, const char *name, int time, int flags)
