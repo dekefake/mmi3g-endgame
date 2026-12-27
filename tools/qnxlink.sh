@@ -10,11 +10,10 @@ qnx_crt() {
     for obj in crt1 crti crtn crtbegin crtend; do
         args=(--defsym VARIANT_a=1 --defsym VARIANT_le=1 --defsym VARIANT_startup=1)
         cp "$sdk/$obj.s" "$obj.s"
-        if [ $obj = crt1 ]; then
-            sed -i '/^\t\.section \.note,/{N;d}' crt1.s
-        else
-            args+=(--defsym __PIC__=1 --defsym SHARED=1)
+        if [ $obj = crt1 ] || [ "${1:-}" = nonote ]; then
+            sed -i '/^\t\.section \.note,/{N;d}' $obj.s
         fi
+        [ $obj = crt1 ] || args+=(--defsym __PIC__=1 --defsym SHARED=1)
         "${as[@]}" "${args[@]}" -o $obj.o $obj.s
         case $obj in crt1|crtbegin|crtend) sh4-unknown-linux-gnu-objcopy --add-symbol '*ABS*=0,local' $obj.o ;; esac
     done
@@ -36,21 +35,23 @@ qnx_libgcc() {
 }
 
 qnx_stub() {
-    local sizes=$1 so
+    local sizes=/dev/null so
+    [ "$1" = - ] || sizes=$root/layout/so/$1
     shift
     for so; do
         tac "$root/layout/so/$so" > "$so.spec"
-        "$root/tools/sostub.py" --sizes-from "$root/layout/so/$sizes" "$so.spec" "$so.s" > /dev/null
+        "$root/tools/sostub.py" --sizes-from "$sizes" "$so.spec" "$so.s" > /dev/null
         "${as[@]}" -o "$so.o" "$so.s" 2> /dev/null
         "$ld" -EL -m shlelf_nto -shared -soname "$so" -o "$so" "$so.o"
     done
 }
 
 qnx_cc() {
-    local cpu=$1 isa=$2 src=$3 name
+    local cpu=$1 isa=$2 src=$3 name lang=(-D__LANGUAGE_C -D_LANGUAGE_C)
     shift 3
-    name=$(basename "${src%.c}")
-    "$gcc/xgcc" -B"$gcc/" "$cpu" -ml -fno-leading-underscore -nostdinc -I"$QNX_INCLUDE" -D__LANGUAGE_C -D_LANGUAGE_C \
+    name=$(basename "${src%.*}")
+    [ "$src" = "${src%.cc}" ] || lang=(-nostdinc++ -I"$QNX_INCLUDE/cpp/c" -I"$QNX_INCLUDE/cpp")
+    "$gcc/xgcc" -B"$gcc/" "$cpu" -ml -fno-leading-underscore -nostdinc "${lang[@]}" -I"$QNX_INCLUDE" \
         -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ \
         "$@" -S -o "$name.s" "$src"
     "${as[@]}" --isa="$isa" -o "$name.o" "$name.s"
