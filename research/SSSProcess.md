@@ -58,14 +58,10 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   the maximum of `count` and `pause` as an `if`/`else`, `rec->segBlockSize * 500` for `blockMs`, states 0, 3, 5 and 7
   as an explicit empty case. Ruled out: `rec` as the parameter, `const`/`register`, `for (;;)`, other types or
   splits of `blocks` and `pause`.
-- `SSVERulePatternList_GetFileName4Rule` (`080703f0`): written like its sibling below, with `list` not initialised: all registers and the
+- `SSVERulePatternList_GetFileName4Rule` (`080703f0`): written like `080706d4`, with `list` not initialised: all registers and the
   code after the prefix match, 16 bytes short. The original spills `dot` (slot 24) where ours gives it r8, and keeps
   a second copy of the rule name in r10 while it builds the "@voice:" name. A later use of `dot` spills it; the copy is folded
-  by cse in every form tried (local, inline helper by value or address). `080706d4`
-  (`LookUp4IncompleteEncodedVEPrompt`): 3 of 352 halfwords, the "@voice:" text is in r8 instead of r11 (greg allocates it
-  after the 3 higher-priority pseudos with no conflict on r8/r9). Ruled out: non-mutated `baseLen`, top-level
-  decls/inits, `addPrefix` inline helper, `strlen` arg order, signed `int` lens, string literal `"@voice:"`, `pfx`
-  local, split `strcat`, separate `buf = malloc`.
+  by cse in every form tried (local, inline helper by value or address).
 - `SSDsrEnroll_StorePattern` (`080655f4`): 3 of 284 halfwords, exact size, with a chain of single `else if` guards, `len += 2; len += strlen(extension);`
   and `char *path = 0;` between `strlen(fileName)` and the `len == 0` test. Left: that `path = 0` store, and the `len == 0` arm
   runs through the `path != 0` test. Freeing `path` inside the `else` gives the original's branches, but `path` then takes r11 and
