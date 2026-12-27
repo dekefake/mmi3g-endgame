@@ -32,6 +32,10 @@ public:
     bool loadBinaryPersistence(IHBTracePersistence& persistence, char const* const pKey);
     bool storeBinaryPeristence(IHBTracePersistence& persistence, char const* const pKey);
     bool const isProcessSilent() const;
+    void setProcessSilent(bool isSilent);
+    void setFilter(UInt32 scopeID, UInt8 filter);
+    void setFilterRange(UInt32 firstID, UInt32 lastID, UInt8 filter);
+    void setMediaRange(UInt32 firstID, UInt32 lastID, UInt8 media);
 
 private:
     static CHBTraceScopeManager& getInstance();
@@ -43,6 +47,11 @@ private:
 inline bool const CHBTraceScopeManager::isProcessSilent() const
 {
     return mIsProcessSilent;
+}
+
+inline void CHBTraceScopeManager::setProcessSilent(bool isSilent)
+{
+    mIsProcessSilent = isSilent;
 }
 
 #endif

@@ -274,11 +274,16 @@ Int32 CGraphicsInterface::drawString(char const* pText, Int32 x, Int32 y, T2K* p
     bool antiAlias, Int32 size, gf_color_t color)
 {
     TRACE_SCOPE(project_devctrl_swdl_CGraphicsInterface_info);
+    Int32 ascender;
+    UInt32 i;
     Int32 position = 0;
     bool isFirst = true;
     T2K_TRANS_MATRIX matrix;
-    gf_point_t point;
-    gf_alpha_t alpha;
+    struct
+    {
+        gf_point_t point;
+        gf_alpha_t alpha;
+    } area;
     int error = 0;
     matrix.t00 = size << 16;
     matrix.t01 = 0;
@@ -289,13 +294,13 @@ Int32 CGraphicsInterface::drawString(char const* pText, Int32 x, Int32 y, T2K* p
     {
         return -1;
     }
-    Int32 ascender = pScaler->yAscender;
+    ascender = pScaler->yAscender;
     gf_surface_t surface;
     if (gf_surface_attach(&surface, mGfDevice, 0, 0, 0, 8, 0, 0, 0) != 0)
     {
         return -1;
     }
-    for (UInt32 i = 0; i < strlen(pText); ++i)
+    for (i = 0; i < strlen(pText); ++i)
     {
         UInt32 character = pText[i];
         UInt32 glyph = 0;
@@ -312,13 +317,13 @@ Int32 CGraphicsInterface::drawString(char const* pText, Int32 x, Int32 y, T2K* p
             return -1;
         }
         pScaler->enableSbits = 1;
-        if (antiAlias)
+        if (!antiAlias)
         {
-            T2K_RenderGlyph(pScaler, character, 0, 0, 3, 2, &error);
+            T2K_RenderGlyph(pScaler, character, 0, 0, 0, 0x82, &error);
         }
         else
         {
-            T2K_RenderGlyph(pScaler, character, 0, 0, 0, 0x82, &error);
+            T2K_RenderGlyph(pScaler, character, 0, 0, 3, 2, &error);
         }
         if (error != 0)
         {
@@ -327,7 +332,7 @@ Int32 CGraphicsInterface::drawString(char const* pText, Int32 x, Int32 y, T2K* p
         localTraceServerScope.sendFormattedMessage("Metric Information: character = %c\n", character);
         localTraceServerScope.sendFormattedMessage("\tLeft Bearing: %ld\n", pScaler->fLeft26Dot6 >> 6);
         localTraceServerScope.sendFormattedMessage("\tAdvance: %ld\n", pScaler->xAdvanceWidth16Dot16 >> 16);
-        Int32 bearing = 0;
+        Int32 bearing;
         if (isFirst)
         {
             isFirst = false;
@@ -335,40 +340,37 @@ Int32 CGraphicsInterface::drawString(char const* pText, Int32 x, Int32 y, T2K* p
             {
                 position += pScaler->fLeft26Dot6 << 10;
             }
+            bearing = 0;
         }
-        else if (pScaler->fLeft26Dot6 < 0)
+        else
         {
-            bearing = pScaler->fLeft26Dot6 << 10;
+            bearing = pScaler->fLeft26Dot6 < 0 ? pScaler->fLeft26Dot6 << 10 : 0;
         }
-        unsigned char* pBitmap = pScaler->baseARGB;
-        if (pBitmap == 0)
-        {
-            pBitmap = pScaler->baseAddr;
-        }
+        unsigned char* pBitmap = pScaler->baseARGB != 0 ? pScaler->baseARGB : pScaler->baseAddr;
         if (pBitmap != 0)
         {
-            point.y = (ascender + 0x8000 >> 16) - (pScaler->fTop26Dot6 >> 6) + y;
-            point.x = (position + bearing + 0x8000 >> 16) + x;
+            area.point.y = (static_cast<UInt32>(ascender + 0x8000) >> 16) - (pScaler->fTop26Dot6 >> 6) + y;
+            area.point.x = (static_cast<UInt32>(position + bearing + 0x8000) >> 16) + x;
             Int32 stride = pScaler->rowBytes;
             if (gf_draw_begin(context) != -1)
             {
                 gf_context_set_fgcolor(context, color);
-                if (antiAlias)
+                if (!antiAlias)
                 {
-                    if (gf_surface_reattach(surface, pScaler->width, pScaler->height, stride, 0, pBitmap) == 0)
-                    {
-                        alpha.mode = 0x80102;
-                        alpha.reserved[0] = 0;
-                        alpha.reserved[1] = 0;
-                        alpha.map = surface;
-                        gf_context_set_alpha(context, &alpha);
-                        gf_draw_rect(context, point.x, point.y, point.x + pScaler->width - 1,
-                            point.y + pScaler->height - 1);
-                    }
+                    gf_draw_bitmap(context, pBitmap, stride, 0, area.point.x, area.point.y, pScaler->width, pScaler->height, 0);
                 }
                 else
                 {
-                    gf_draw_bitmap(context, pBitmap, stride, 0, point.x, point.y, pScaler->width, pScaler->height, 0);
+                    if (gf_surface_reattach(surface, pScaler->width, pScaler->height, pScaler->width, 0, pBitmap, 0) == 0)
+                    {
+                        area.alpha.mode = 0x80102;
+                        area.alpha.reserved[0] = 0;
+                        area.alpha.reserved[1] = 0;
+                        area.alpha.map = surface;
+                        gf_context_set_alpha(context, &area.alpha);
+                        gf_draw_rect(context, area.point.x, area.point.y, area.point.x + pScaler->width - 1,
+                            area.point.y + pScaler->height - 1);
+                    }
                 }
                 gf_draw_flush(context);
                 gf_draw_end(context);

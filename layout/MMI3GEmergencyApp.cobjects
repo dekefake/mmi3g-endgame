@@ -313,6 +313,7 @@ split src/MMI3GEmergencyApp/framework/core/itc/private/CHBEventQueuePair.cpp
 split src/MMI3GEmergencyApp/framework/core/itc/private/CHBTimerEvent.cpp
 split src/MMI3GEmergencyApp/framework/core/oswrapper/private/IHBThreadConfigurator.cpp
 split src/MMI3GEmergencyApp/framework/core/stream/private/CHBIODeviceStream.cpp
+split src/MMI3GEmergencyApp/framework/core/trace/private/CHBTraceHelperCommands.cpp
 split src/MMI3GEmergencyApp/framework/core/trace/private/IHBTraceConfig.cpp
 split src/MMI3GEmergencyApp/framework/core/tscontainers/private/CHBStringIterator.cpp
 split src/MMI3GEmergencyApp/framework/core/tscontainers/private/CHBStringRange.cpp

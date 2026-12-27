@@ -13,7 +13,14 @@ private:
 
 public:
     void readData(UInt8& data) const;
+    void readData(UInt16& data) const;
+    CHBByteStream const& getData() const;
     void writeData(UInt8 const& data);
 };
+
+inline CHBByteStream const& CHBTraceCommand::getData() const
+{
+    return mData;
+}
 
 #endif

@@ -69,13 +69,14 @@ int gf_surface_create_layer(gf_surface_t* psurface, gf_layer_t* layers, int nlay
     gf_format_t format, void const* palette, unsigned flags);
 int gf_surface_attach(gf_surface_t* psurface, gf_dev_t gdev, int w, int h, int stride, gf_format_t format,
     void const* palette, void* vaddr, unsigned flags);
-int gf_surface_reattach(gf_surface_t surface, int w, int h, int stride, void const* palette, void* vaddr);
+int gf_surface_reattach(gf_surface_t surface, int w, int h, int stride, void const* palette, void* vaddr,
+    unsigned flags);
 int gf_surface_get_info(gf_surface_t surface, gf_surface_info_t* info);
 int gf_context_create(gf_context_t* context);
 int gf_context_set_surface(gf_context_t context, gf_surface_t surface);
 int gf_context_set_fgcolor(gf_context_t context, gf_color_t color);
 int gf_context_set_bgcolor(gf_context_t context, gf_color_t color);
-int gf_context_set_alpha(gf_context_t context, gf_alpha_t const* alpha);
+void gf_context_set_alpha(gf_context_t context, gf_alpha_t const* alpha);
 void gf_context_disable_alpha(gf_context_t context);
 int gf_draw_begin(gf_context_t context);
 int gf_draw_rect(gf_context_t context, int x1, int y1, int x2, int y2);
