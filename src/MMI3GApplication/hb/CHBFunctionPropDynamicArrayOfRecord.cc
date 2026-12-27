@@ -33,6 +33,13 @@ extern const char msgInsertionRead[] __asm__("s_093d9b74");
 extern const char msgDeletionFinished[] __asm__("s_093d9be4");
 extern const char msgDeletionCanceled[] __asm__("s_093d9c10");
 extern const char msgDeletionRead[] __asm__("s_093d9d18");
+extern const CHBTraceInfo traceSendChanges __asm__("d_09a6bb0c");
+extern const char msgInsertionAccepted[] __asm__("s_093d9c30");
+extern const char msgInsertionStatusSent[] __asm__("s_093d9c5c");
+extern const char msgDeletionAccepted[] __asm__("s_093d9c88");
+extern const char msgDeletionStatusSent[] __asm__("s_093d9cb4");
+extern const char msgDeletionAborted[] __asm__("s_093d9ce0");
+extern const char msgStatusSending[] __asm__("s_093d9cfc");
 
 static inline unsigned short tagOf(const CHBSelectedParameter &selected)
 {
@@ -775,4 +782,176 @@ int CHBFunctionPropDynamicArrayOfRecord::finishInsertion(unsigned long long requ
         }
     }
     return finished;
+}
+
+class CHBDynArrayMethod {
+public:
+    virtual void vf00();
+    virtual void vf04();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1c();
+    virtual void vf20();
+    virtual void vf24();
+    virtual void vf28();
+    virtual void vf2c();
+    virtual void vf30();
+    virtual void vf34();
+    virtual void vf38();
+    virtual void vf3c();
+    virtual void vf40();
+    virtual void vf44();
+    virtual void vf48();
+    virtual void vf4c();
+    virtual void vf50();
+    virtual void vf54();
+    virtual void vf58();
+    virtual void vf5c();
+    virtual void vf60();
+    virtual void vf64();
+    virtual void vf68();
+    virtual void vf6c();
+    virtual void vf70();
+    virtual void vf74();
+    virtual void sendResult(unsigned long long requestId);
+    virtual void sendError(unsigned long long requestId, unsigned char code, const CHBMessageStream &info);
+};
+
+class CHBDynArrayBlock {
+public:
+    virtual void vf00();
+    virtual void vf04();
+    virtual CHBDynArrayMethod *insertMethod();
+    virtual CHBDynArrayMethod *deleteMethod();
+};
+
+static inline CHBDynArrayBlock *dynArrayBlock(CHBFunctionBlock *block)
+{
+    return reinterpret_cast<CHBDynArrayBlock *>(block);
+}
+
+static inline int reportMissingBlock(int line)
+{
+    hbAssertFailed(line, sourceFile);
+    return 0;
+}
+
+int CHBFunctionPropDynamicArrayOfRecord::vf30()
+{
+    CHBTrace trace(&traceSendChanges);
+    int result = 0;
+    if (m_300 && (m_block || reportMissingBlock(2456))) {
+        CHBDynArrayMethod *method = dynArrayBlock(m_block)->insertMethod();
+        if (!method) {
+            hbAssertFailed(2460, sourceFile);
+        } else {
+            CHBRecordInsertion *insertion = this->insertion(m_308);
+            if (insertion || m_308 == 0) {
+                if (insertion && !insertion->m_state) {
+                    method->sendResult(m_308);
+                    trace.info(msgInsertionAccepted);
+                    result = 1;
+                } else {
+                    m_480 = 0;
+                    m_482 = 0;
+                    CHBMessageStream stream;
+                    if (m_304 && (m_block || reportMissingBlock(2481)) && m_308 == 0) {
+                        collectTags();
+                        m_304 = 0;
+                    } else {
+                        collectSelectedTags();
+                    }
+                    writeStatus(&stream);
+                    if (isReplyPending()) {
+                        sendMessage(&stream, OPTYPE_STATUS);
+                        m_replyPending = 0;
+                    }
+                    if (m_notifiable) {
+                        trace.info(msgInsertionStatusSent);
+                        notifyReceivers(&stream, OPTYPE_STATUS);
+                    }
+                    m_tags.clear();
+                    m_selected.clear();
+                    result = 1;
+                }
+                if (insertion) {
+                    m_insertions.remove(m_308);
+                    delete insertion;
+                }
+            } else {
+                if (isErrorPending()) {
+                    method->sendError(m_308, m_pendingErrorCode, m_pendingErrorInfo);
+                    m_errorPending = 0;
+                } else {
+                    method->sendError(m_308, ERROR_FUNCTION_SPECIFIC, CHBMessageStream());
+                }
+                result = 1;
+            }
+        }
+        m_300 = 0;
+    } else if (m_304 && (m_block || reportMissingBlock(2536))) {
+        CHBDynArrayMethod *method = dynArrayBlock(m_block)->deleteMethod();
+        if (!method) {
+            hbAssertFailed(2540, sourceFile);
+        } else {
+            CHBRecordDeletion *deletion = this->deletion(m_308);
+            if (deletion || m_308 == 0) {
+                if (deletion && !deletion->m_state) {
+                    trace.info(msgDeletionAccepted);
+                    if (deletion->m_complete)
+                        method->sendResult(m_308);
+                    result = 1;
+                } else {
+                    m_480 = 0;
+                    m_482 = 0;
+                    CHBMessageStream stream;
+                    collectTags();
+                    writeStatus(&stream);
+                    if (m_notifiable) {
+                        trace.info(msgDeletionStatusSent);
+                        notifyReceivers(&stream, OPTYPE_STATUS);
+                    }
+                    m_tags.clear();
+                    result = 1;
+                }
+                if (deletion) {
+                    m_deletions.remove(m_308);
+                    delete deletion;
+                }
+            } else {
+                if (isErrorPending()) {
+                    method->sendError(m_308, m_pendingErrorCode, m_pendingErrorInfo);
+                    m_errorPending = 0;
+                } else {
+                    method->sendError(m_308, ERROR_FUNCTION_SPECIFIC, CHBMessageStream());
+                }
+                trace.info(msgDeletionAborted);
+                result = 1;
+            }
+        }
+        m_304 = 0;
+    } else if (canCreateSTATUSMessage()) {
+        trace.info(msgStatusSending);
+        beforeStatus();
+        CHBMessageStream stream;
+        writeStatus(&stream);
+        if (isReplyPending()) {
+            sendMessage(&stream, OPTYPE_STATUS);
+            m_replyPending = 0;
+        }
+        if (m_notifiable && (m_228 || !m_224))
+            notifyReceivers(&stream, OPTYPE_STATUS);
+        result = 1;
+        statusSent();
+        m_tags.clear();
+        m_selected.clear();
+    } else if (isErrorPending() && isReplyPending()) {
+        sendError(m_pendingErrorCode, m_pendingErrorInfo, m_receiver);
+        m_replyPending = 0;
+        result = 1;
+    }
+    return result;
 }

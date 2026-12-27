@@ -446,8 +446,8 @@ public:
     CGMapJVArrowStyle m_arrow;
     int m_178;
     int m_17c;
-    int m_180;
-    int m_184;
+    const int *m_transformations;
+    const int *m_typedTransformations;
     unsigned short m_188;
     unsigned short m_18a;
     const CGMapJVConfigurationRange *m_ranges;

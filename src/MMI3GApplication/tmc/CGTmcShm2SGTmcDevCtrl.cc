@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/tmc -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN25CGTmcCentralBuilder4SGTmcnwEj=0x0807e738 _ZN25CGTmcCentralBuilder4SGTmcC1EP21CGTmcShm2SGTmcDevCtrl=0x080debf0 _ZN21CGTmcShm2SGTmcDevCtrlC1EP17CTmcDevCtrlConfig=0x080d58bc _ZN21CGTmcShm2SGTmcDevCtrlD1Ev=0x080d5744 _ZN21CGTmcShm2SGTmcDevCtrlD0Ev=0x080d5544 _ZTV21CGTmcShm2SGTmcDevCtrl=0x093e27ec _ZTV16CTmcDataListener=0x093e2408 _ZdlPv=0x0807e414 _ZN17CSGTmcDevCtrlStubC2Ev=0x0810d814 _ZN17CSGTmcDevCtrlStubD2Ev=0x0810d7c0 _ZN14CGTmcComponentC2Ev=0x08075388 _ZN14CGTmcComponentD2Ev=0x080753b4 _ZN23CSGTmcCmdCtrlClientBaseC2EPv=0x080f1750 _ZN23CSGTmcCmdCtrlClientBaseD2Ev=0x080f17bc _ZN16CTmcDataListenerD2Ev=0x080d2f20 _ZN15CGTmcNavDevCtrlC2Ei=0x080f90e4 _ZN15CGTmcNavDevCtrlD2Ev=0x080d4320 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN19CTmcBuilderListenerC2Ev=0x080d4348 _ZN19CTmcBuilderListenerD2Ev=0x080d4360 _ZN21CTmcReferenceProviderC2Ev=0x080f8f2c _ZN16CTmcSourceHandleC1Ev=0x080d4244 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN18CTmcRequestHandlesC1Ev=0x08099b5c _ZN18CTmcRequestHandlesD1Ev=0x080728e0 _ZN13CTmcDirectoryC1Ev=0x080d5024 _ZN13CTmcDirectoryD1Ev=0x080d509c _ZN19CTmcSourceSelectionC1Ev=0x080d4ce8 _ZN20CTmcSourceSelectionsC1Ev=0x080d4dbc _ZN20CTmcSourceSelectionsD1Ev=0x080d50c4 _ZN14CTmcStringListC1Ev=0x080642b0 _ZN14CTmcStringListD1Ev=0x0804d4b0 _ZN15CTmcSourceEntryC1Ev=0x080d4d00 _ZN17CTmcSourceEntriesC1Ev=0x080d4d3c _ZN17CTmcSourceEntriesD1Ev=0x080d5120 _ZN19CTmcMessageDataListC1Ev=0x080d5a44 _ZN19CTmcMessageDataListD1Ev=0x080d53f4 _ZN9CTmcEventC1Ev=0x080f454c _ZN9CTmcEventD1Ev=0x080d5454 _ZN15CTmcMessageDataC1EiiiitRK9CHBStringS2_S2_RK17CTmcEventPartListRK19CTmcEventPhraseListRK18CTmcQuantifierListRK15CTmcStretchListRK17CTmcReceptionInfoS2_ittiii=0x080f6c5c _ZN15CTmcMessageDataD1Ev=0x080d538c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN25CGTmcCentralBuilder4SGTmcnwEj=0x0807e738 _ZN25CGTmcCentralBuilder4SGTmcC1EP21CGTmcShm2SGTmcDevCtrl=0x080debf0 _ZN21CGTmcShm2SGTmcDevCtrlC1EP17CTmcDevCtrlConfig=0x080d58bc _ZN21CGTmcShm2SGTmcDevCtrlD1Ev=0x080d5744 _ZN21CGTmcShm2SGTmcDevCtrlD0Ev=0x080d5544 _ZTV21CGTmcShm2SGTmcDevCtrl=0x093e27ec _ZTV16CTmcDataListener=0x093e2408 _ZdlPv=0x0807e414 _ZN17CSGTmcDevCtrlStubC2Ev=0x0810d814 _ZN17CSGTmcDevCtrlStubD2Ev=0x0810d7c0 _ZN14CGTmcComponentC2Ev=0x08075388 _ZN14CGTmcComponentD2Ev=0x080753b4 _ZN23CSGTmcCmdCtrlClientBaseC2EPv=0x080f1750 _ZN23CSGTmcCmdCtrlClientBaseD2Ev=0x080f17bc _ZN16CTmcDataListenerD2Ev=0x080d2f20 _ZN15CGTmcNavDevCtrlC2Ei=0x080f90e4 _ZN15CGTmcNavDevCtrlD2Ev=0x080d4320 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN19CTmcBuilderListenerC2Ev=0x080d4348 _ZN19CTmcBuilderListenerD2Ev=0x080d4360 _ZN21CTmcReferenceProviderC2Ev=0x080f8f2c _ZN16CTmcSourceHandleC1Ev=0x080d4244 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN18CTmcRequestHandlesC1Ev=0x08099b5c _ZN18CTmcRequestHandlesD1Ev=0x080728e0 _ZN13CTmcDirectoryC1Ev=0x080d5024 _ZN13CTmcDirectoryD1Ev=0x080d509c _ZN19CTmcSourceSelectionC1Ev=0x080d4ce8 _ZN20CTmcSourceSelectionsC1Ev=0x080d4dbc _ZN20CTmcSourceSelectionsD1Ev=0x080d50c4 _ZN14CTmcStringListC1Ev=0x080642b0 _ZN14CTmcStringListD1Ev=0x0804d4b0 _ZN15CTmcSourceEntryC1Ev=0x080d4d00 _ZN17CTmcSourceEntriesC1Ev=0x080d4d3c _ZN17CTmcSourceEntriesD1Ev=0x080d5120 _ZN19CTmcMessageDataListC1Ev=0x080d5a44 _ZN19CTmcMessageDataListD1Ev=0x080d53f4 _ZN9CTmcEventC1Ev=0x080f454c _ZN9CTmcEventD1Ev=0x080d5454 _ZN15CTmcMessageDataC1EiiiitRK9CHBStringS2_S2_RK17CTmcEventPartListRK19CTmcEventPhraseListRK18CTmcQuantifierListRK15CTmcStretchListRK17CTmcReceptionInfoS2_ittiii=0x080f6c5c _ZN15CTmcMessageDataD1Ev=0x080d538c _ZN19CTmcMessageRequestsC1Ev=0x080d3984 _ZN19CTmcMessageRequestsD1Ev=0x080d3768 _ZN18CTmcMessageRequestC1EiiP16CTmcSharedMemoryi=0x080f8000 _ZN18CTmcQuantifierListC1Ev=0x080d47b4 _ZN18CTmcQuantifierListD1Ev=0x080d522c _ZN14CTmcQuantifierC1Ev=0x080f7dac _ZN12CTmcPositionC1Ev=0x080d4288 _ZN15CTmcStretchListC1Ev=0x080d47d4 _ZN15CTmcStretchListD1Ev=0x080d5254 _ZN11CTmcStretchC1Ev=0x080f7e24 _ZN19CTmcEventPhraseListC1Ev=0x080d47f4 _ZN19CTmcEventPhraseListD1Ev=0x080d51d4 _ZN15CTmcEventPhraseC1Ev=0x080f7d0c _ZN17CTmcEventPartListC1Ev=0x080d5ba4 _ZN17CTmcEventPartListD1Ev=0x080d517c _ZN17CTmcReceptionInfoC1Ev=0x080f7ec0 */
 #include "CGTmcShm2SGTmcDevCtrl.h"
 
 enum { TRACE_LINES = 8, TRACE_DEBUG = 64, ATTRIBUTE_VALID = 2, UPDATE_INTERVAL = 1000, MINIMUM_DISTANCE = 1000 };
@@ -41,6 +41,12 @@ extern const char s_sourceTableSet[] __asm__("s_093e31c0");
 extern const char s_setDetails[] __asm__("s_093e31f0");
 extern const char s_messageStorageId[] __asm__("s_093e322c");
 extern const char s_noDirectoryElement[] __asm__("s_093e323c");
+extern const char s_noDataHandler[] __asm__("s_093e3268");
+extern const char s_emptyList[] __asm__("s_093e3284");
+extern const char s_requestMessagesHandle[] __asm__("s_093e32b0");
+extern const char s_storageIdNotFound[] __asm__("s_093e32dc");
+extern const char s_noShmReader[] __asm__("s_093e32f4");
+extern const char s_requestMessages[] __asm__("s_093e3304");
 extern const char s_invalidTimer[] __asm__("s_093e3328");
 extern const char s_updateSize[] __asm__("s_093e3344");
 extern const char s_insert[] __asm__("s_093e3358");
@@ -51,6 +57,7 @@ extern const char s_remove[] __asm__("s_093e33a0");
 extern const char s_noOperation[] __asm__("s_093e33a8");
 extern const char s_wrongType[] __asm__("s_093e33c4");
 
+int convertPosition(int from, int x, int y, int to, int *longitude, int *latitude) __asm__("FUN_08ca85c4");
 const char *const &telephonyDeviceNameRef() __asm__("FUN_0804d424");
 void connectTmcClient(CSGTmcCmdCtrlClientBase &client, const CHBString &name, int hierarchy) __asm__("FUN_080d42ec");
 void selectTmcSources(CSGTmcCmdCtrlClientBase &client, const CTmcSourceHandle &sources) __asm__("FUN_080d2f8c");
@@ -540,4 +547,104 @@ void CGTmcShm2SGTmcDevCtrl::onMessages(const CTmcEventList &events, const CTmcId
     releaseRequestHandle(m_requests[0]);
     responseGetMessages(messages);
     m_requests.erase(0, 0);
+}
+
+void CGTmcShm2SGTmcDevCtrl::requestGetMessages(const CTmcDirectory &directory)
+{
+    CHBTrace trace(&traceRequest);
+    if (!m_tmcList) {
+        trace.error(s_noTmcList);
+        return;
+    }
+    if (!m_dataHandler) {
+        trace.error(s_noDataHandler);
+        return;
+    }
+    if (!directory.count()) {
+        trace.warning(s_emptyList);
+        CTmcMessageDataList messages;
+        responseGetMessages(messages);
+        return;
+    }
+    if (m_useDataHandler) {
+        int handle = newRequestHandle();
+        m_requests.append(handle);
+        if (trace.isEnabled(TRACE_DEBUG))
+            trace.debug(s_requestMessagesHandle, directory.count(), handle);
+        CTmcMessageRequests requests;
+        for (int i = 0; i < directory.count(); i++) {
+            if (trace.isEnabled(TRACE_DEBUG))
+                trace.debug(s_directoryEntry, i, directory[i].messageId(), directory[i].generalArea(), directory[i].changeCount(), directory[i].flags());
+            int storageId = 0;
+            int position = 0;
+            if (m_tmcList->positionOf(directory[i].messageId(), position))
+                storageId = m_tmcList->storageIdAt(position);
+            else
+                trace.warning(s_storageIdNotFound);
+            CTmcMessageRequest request(directory[i].messageId(), storageId, m_shmReader, m_details);
+            requests.append(request);
+        }
+        m_dataHandler->requestMessages(requests, this, 0, 0);
+    } else {
+        if (!m_shmReader) {
+            trace.error(s_noShmReader);
+            return;
+        }
+        if (trace.isEnabled(TRACE_DEBUG))
+            trace.debug(s_requestMessages, directory.count());
+        CTmcMessageRequests requests;
+        CTmcMessageDataList messages;
+        for (int i = 0; i < directory.count(); i++) {
+            if (trace.isEnabled(TRACE_DEBUG))
+                trace.debug(s_directoryEntry, i, directory[i].messageId(), directory[i].generalArea(), directory[i].changeCount(), directory[i].flags());
+            int storageId = 0;
+            int position = 0;
+            if (m_tmcList->positionOf(directory[i].messageId(), position))
+                storageId = m_tmcList->storageIdAt(position);
+            else
+                trace.warning(s_storageIdNotFound);
+            unsigned short country;
+            m_shmReader->readLocationTable(storageId, country);
+            CHBString countryName = tmcCountryName(country);
+            unsigned short codes[32];
+            unsigned char details[32];
+            unsigned char count = m_shmReader->readQuantifiers(storageId, 32, codes, details);
+            CTmcQuantifierList quantifiers;
+            CTmcQuantifier quantifier;
+            for (int j = 0; j < count; j++) {
+                quantifier.m_code = codes[j];
+                quantifier.m_value = ((details[j] >> 1 & 0x5f) | (details[j] & 0x40) << 1) | (details[j] & 1 ? 0x20 : 0);
+                quantifiers.append(quantifier);
+            }
+            CTmcPosition point;
+            CTmcStretchList stretches;
+            CTmcStretch stretch;
+            for (int j = 0; j < 2; j++) {
+                m_shmReader->readPosition(storageId, j, point);
+                if (point.m_x || point.m_y) {
+                    int longitude;
+                    int latitude;
+                    convertPosition(3, point.m_x, point.m_y, 5, &longitude, &latitude);
+                    stretch.m_begin = longitude;
+                    stretch.m_end = latitude;
+                    stretches.append(stretch);
+                }
+            }
+            CTmcEventPhraseList phrases;
+            unsigned short unmappedCodes[4] = {0};
+            m_shmReader->readUnmappedCodes(storageId, unmappedCodes, 4);
+            for (unsigned j = 0; j < 4; j++) {
+                if (unmappedCodes[j]) {
+                    CTmcEventPhrase phrase;
+                    phrase.m_code = unmappedCodes[j];
+                    phrases.append(phrase);
+                }
+            }
+            CTmcMessageData data(directory.at(i).m_messageId, directory.at(i).m_generalArea, directory.at(i).m_changeCount, directory.at(i).m_flags,
+                                 country, countryName, CHBString(), CHBString(), CTmcEventPartList(), phrases, quantifiers, stretches,
+                                 CTmcReceptionInfo(), CHBString(), 0, 0, 0, 0, 0, 0);
+            messages.append(data);
+        }
+        responseGetMessages(messages);
+    }
 }

@@ -13,10 +13,12 @@ class CTmcEventDataList;
 class CTmcEventMessageList;
 class CTmcIdList;
 class CTmcMessage;
+class CTmcSharedMemory;
 
 class CTmcMessageRequest {
 public:
     CTmcMessageRequest(int messageId, int storageId, int details);
+    CTmcMessageRequest(int messageId, int storageId, CTmcSharedMemory *memory, int details);
     unsigned count() const __asm__("FUN_080f810a");
     int messageId() const __asm__("FUN_080f811a");
     int storageId() const __asm__("FUN_080f812a");

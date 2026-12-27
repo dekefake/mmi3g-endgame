@@ -15576,3 +15576,47 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   Look which earlier value sits in the same register pair and give both one name (08f47438).
 - A store that must come after a later load of another object at the same offset (sched2 keeps `store @(8,r9)`, `load @(8,r8)` in source order) was
   an assignment inside the expression: `squareRoot(own.m_length * (other.m_length = squares))` (093a2b8c).
+- **Calls of an index operator all come first, but the members are loaded only behind the temporaries of the argument list**: an inline wrapper that returns the reference
+  with a direct member read, `list.at(i).m_x`. `list[i].m_x` interleaves the calls with the temporaries, and an accessor returning `const int &` loads
+  the members last (`requestGetMessages`, 124 to 15).
+- **A flag bit or'ed in behind a branch, with one store at the end and no variable in the way**: one expression, `x = (...) | (d & 1 ? 0x20 : 0)`.
+- **Return value and a count swap r0 and r1 over every early return**: the call result goes into the function-wide `result`, and the count is a copy behind the
+  test, `result = read(); if (result <= 0) return result - 100; count = result;` (`CTmcTextDecoder::writeMessage`, 96 to 35).
+- **Reload registers rotate from a few initial assignments on**: permute them together with the loop's own start value, `a = 0; b = 1; i = n - 1; c = -1; for (; ...)`
+  (same function, 24 to 0).
+- **A spilled variable is loaded behind the stores to a local object, ours moves the load up between them**: the object is written through a reference local
+  (`CEvent &failure = event;`). Two named objects never conflict for the scheduler, a reference does (`CHBLogFuncMethod::processEvent`).
+- **An assert inside a condition**: a second load of the tested member after `if (m_flag && isSet(m_block, line))` comes from the inline
+  helper's body, which ends the cse path. `m_flag && (m_block || reportMissingBlock(line))` with a helper returning 0 keeps the first load.
+- **A flag set between two initialised locals whose address is taken**: `int *target = &radius; hasSize = 1; *target = 0;` loads the
+  address first and gives the constant its own register instead of sharing an earlier 1.
+- **A default value chosen by a flag**: `flag ? values[4] / n : 0.0f` as an argument recomputes the address of `values` in each arm and after it;
+  a local set to the default and overwritten under `if` lets gcse share the base over the join.
+- **`&&` of two comparisons in a loop condition** converts to `bool` and leaves an `extu.b`; `(a < n) & (b <= m)` has the same branch without it.
+  With temporaries that have destructors, `while ((a != s.end() && *a == *b) != 0)` gives the bare `tst`.
+- **`movt`, `movt`, `or`/`and` and a bare `tst` without `extu.b`** in a condition: the test sits in an inline helper that returns `int`
+  (`static inline int isOutside(int sum) { return sum >= -150 || sum <= -230; }`). Written in the `if` itself, the result is a `bool` and
+  gets the `extu.b`.
+- **A member load made ahead of a jump table although one arm does not use it**: code hoisting needs the load in every arm, so the odd arm has
+  an unused one. A plain unused local is deleted too early; `const int &state = object->getState();` (a reference to the returned value)
+  survives until after hoisting and leaves nothing else behind.
+- **Results stored to a struct and also kept in spill slots for a later call** (a division's `long long` in 8 bytes): the helper writes through
+  an out parameter (`toPrecise(from, precise)`) member by member. A helper that returns the struct copies it whole, and cse no longer knows
+  the members.
+- **`first || second` on two `int` locals tested with two branches instead of `or`**: `fold` merges the two tests when both are plain operands;
+  an inline helper (`static inline int isEither(const int &first, const int &second)`) keeps them apart.
+- **A big `switch` with many empty cases that each have their own compare**: `return 0;` in every empty case, the assertion in `default`
+  without a `return`, and one `return 0;` behind the switch. To get the case list, simulate the compare tree of the listing for every value.
+- Reload registers rotate (`#1` in `r1`, `#15` in `r2`, `#0` in `r0`...). When all of them are off by one step while everything else
+  matches, look before the first wrong one for one reload more or less: a spilled variable tested directly
+  (`if (current & marker)`) and only then copied (`mask = marker`) reloads once more than testing the copy.
+- A variable that serves several purposes in turn keeps its register: a pointer that walked the header and later points at the found
+  entry stays in `r4`, an index reused for each offset stays in `r0`. If a new local gets a wrong register, try an existing one.
+- A lone `add #8,r15` after a call with stack arguments, directly before the clean-up and a `return` (ours leaves it out), is
+  `-fno-defer-pop`.
+- **The same call address in two call-saved registers, copied before the first call** (`mov.l =f,r8`, `mov r8,r9`, `jsr @r8`): cse ended between
+  the two calls, but gcse saw one block. Loop notes (`while (0) ;`) end cse too, but hold the scheduler back, so the copy lands behind the call.
+  A condition that cse folds and that has code in both arms leaves nothing behind: `m_error = error ? error : -1;` after `if (!error) break;`.
+- A constant that is reloaded in the loop body although it is used only once (reload registers one step ahead from there on) is a
+  spilled loop invariant: a local that is not `const` (`int time = RETRY_TIME;` before the loop).
+- The first load of a function scheduled between the register saves reads an object declared `const` (`extern CLog *const log`).

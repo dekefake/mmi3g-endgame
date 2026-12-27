@@ -4333,6 +4333,7 @@ split src/MMI3GApplication/hb/CHBMOSTVersionBlock.cc
 split src/MMI3GApplication/hb/hbOpenTracePersistence.cc
 split src/MMI3GApplication/hb/CHBMOSTFunctionListBlock.cc
 split src/MMI3GApplication/hb/CHBDeviceBaseMessage.cc
+split src/MMI3GApplication/hb/CHBDeviceBaseReadNotification.cc
 split src/MMI3GApplication/hb/CHBTraceScopeListLoad.cc
 split src/MMI3GApplication/hb/CHBTraceScopeListSave.cc
 split src/MMI3GApplication/xaclib/xacCheckBits.c
@@ -5118,6 +5119,7 @@ split src/MMI3GApplication/hydra/CGClientLayers.cc
 split src/MMI3GApplication/hydra/CGClientNotifications.cc
 split src/MMI3GApplication/hydra/CGClientRequests.cc
 split src/MMI3GApplication/hydra/CGClientResponses.cc
+split src/MMI3GApplication/hydra/CGClientAttributes.cc
 split src/MMI3GApplication/hydra/CGHydraInterfaceStream.cc
 split src/MMI3GApplication/hydra/CGLayerInfoStream.cc
 split src/MMI3GApplication/hydra/CGHydraInterfaceStub.cc
@@ -5160,6 +5162,7 @@ split src/MMI3GApplication/hydra/CGGdbRouteControllerRequests.cc
 split src/MMI3GApplication/hydra/CGGdbRouteLists.cc
 split src/MMI3GApplication/hydra/GGdbServer.cc
 split src/MMI3GApplication/hydra/CGGdbCarPosController.cc
+split src/MMI3GApplication/hydra/CGGdbCarPosController_rawPosition.cc
 split src/MMI3GApplication/hydra/CGGdbPositionMatchingTask.cc
 split src/MMI3GApplication/hydra/CGGdbGetContainersInAreaTask.cc
 split src/MMI3GApplication/hydra/CGGdbGetSingleContainerTask.cc
@@ -6489,6 +6492,7 @@ split src/MMI3GApplication/nav/zfWannTurn.cc
 split src/MMI3GApplication/nav/zfManeuverLink.cc
 split src/MMI3GApplication/nav/zfLaneCalc.cc
 split src/MMI3GApplication/nav/zfCounterWays.cc
+split src/MMI3GApplication/nav/zfCounterWaySearch.cc
 split src/MMI3GApplication/nav/zfCounterWayRead.cc
 split src/MMI3GApplication/nav/navSimulationStart.cc
 split src/MMI3GApplication/nav/CRGLaneSignSend.cc
@@ -10222,6 +10226,7 @@ split src/MMI3GApplication/mapviewer/CGPathStepper_isReversed.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperLinear.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperLinear_moveBy.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperSpline.cc
+split src/MMI3GApplication/mapviewer/CGPathStepperSpline_ctor.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperSpline_move.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperSpline_moveSideways.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperSpline_start.cc
@@ -10603,6 +10608,7 @@ split src/MMI3GApplication/waveplayer/CWavePlayerPresCtrl.cc
 split src/MMI3GApplication/tuner/CTVTunerPresCtrl_requests.cc
 split src/MMI3GApplication/timemanager/SGTimeClockShm_setTime.cc
 split src/MMI3GApplication/waveplayer/CWavePlayerPresCtrl_audioManagement.cc
+split src/MMI3GApplication/waveplayer/CHBGWavePlayer_initDevice.cc
 split src/MMI3GApplication/usb/CMediaLauncher.cc
 split src/MMI3GApplication/usb/CUsbSdcDeviceState_equal.cc
 split src/MMI3GApplication/tuner/CTVTunerPresCtrl_programs.cc
@@ -10709,6 +10715,7 @@ split src/MMI3GApplication/nav/CGNavDevRTv2SM_ctor.cc
 split src/MMI3GApplication/mapviewer/CGManeuverPath_ctor.cc
 split src/MMI3GApplication/mapviewer/CGMapSignLabel_setAppearance.cc
 split src/MMI3GApplication/nav/CGNavDevDetailGetCommandList_insert.cc
+split src/MMI3GApplication/nav/CGNavDevFunctions_find.cc
 split src/MMI3GApplication/hb/CSGTmcWndCmdClientBaseMessage.cc
 split src/MMI3GApplication/tmc/CSGTmcWndCmdProxy_requests.cc
 split src/MMI3GApplication/tmc/CSGTmcWndCmdProxy_showMessages.cc
@@ -11744,6 +11751,7 @@ split src/MMI3GApplication/nav/navWayCount.cc
 split src/MMI3GApplication/xaclib/xacFillPoiTables.c
 split src/MMI3GApplication/nav/zfscLook4Scout.cc
 split src/MMI3GApplication/nav/tmcStart.cc
+split src/MMI3GApplication/xaclib/xacReadTmcInfo.c
 093caae0 $GCC_3_4_4_SRC/gcc/libgcc2.c -libgcc -redefine-sym=__lshrdi3=FUN_093caae0 -DL_lshrdi3 -O2 -fno-delayed-branch
 093cab40 $GCC_3_4_4_SRC/gcc/libgcc2.c .rodata=09a29cb0 -libgcc -redefine-sym=__lshrdi3=FUN_093caae0 -redefine-sym=__floatdisf=FUN_093cab40 -DL_floatdisf -O2 -fno-delayed-branch
 093cac20 $OPENQNX/trunk/lib/c/1a/popen.c .rodata=09a29cc0 .data=09a6064c .bss=09da9e74 -gcc=2.95 -qnx -redefine-sym=popen=FUN_093cac20 -redefine-sym=pclose=FUN_093caea0 -O2 -fno-delayed-branch -msmallpools

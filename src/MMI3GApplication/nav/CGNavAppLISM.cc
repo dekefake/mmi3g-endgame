@@ -17,6 +17,11 @@ extern const char s_Could_not_process_LI_SP_SelectInput_Busy_at_the[] __asm__("s
 extern const char s_Could_not_process_LI_SP_RequestValueList_Busy_at[] __asm__("s_093fa520");
 extern const char s_Entering_spell_requestList[] __asm__("s_093fa560");
 extern const char s_concatCharacters_s1_s2_returning[] __asm__("s_093fa580");
+extern const char s_Could_not_read_LI_ValidCharacters[] __asm__("s_093fa5b0");
+extern const char s_Could_not_read_LI_IsFullMatch[] __asm__("s_093fa5e0");
+extern const char s_Could_not_read_LI_UniqueCharacters[] __asm__("s_093fa60c");
+extern const char s_validCharacters1_isFullMatch1[] __asm__("s_093fa63c");
+extern const char s_validCharacters2_isFullMatch2[] __asm__("s_093fa678");
 extern const char s_zipCode[] __asm__("s_093fa6b4");
 extern const char s_town[] __asm__("s_093fa6c0");
 extern const char s_street[] __asm__("s_093fa6c8");
@@ -874,4 +879,95 @@ void CGNavAppLISM::requestValues(const CHBString &text, int direction, int count
     int size = count;
     m_app->navDevCtrl()->requestLI_GetValueList(this, location, direction, 0, m_state.m_criterion == LD_COUNTRY_SET || m_state.m_criterion == LD_COUNTRY, 0, s_format__, count ? size : 20);
     m_valueListRequestCount++;
+}
+
+static inline int isEither(const int &first, const int &second) { return first || second; }
+
+void CGNavAppLISM::onMultiCriteriaData()
+{
+    CHBTrace trace(&s_trace);
+    if (m_isFirstRequest) {
+        int state;
+        m_firstCharacters = m_app->navDevCtrl()->getLI_ValidCharacters(state);
+        NAV_CHECK_STATE(state, s_Could_not_read_LI_ValidCharacters);
+        m_isFirstFullMatch = m_app->navDevCtrl()->getLI_IsFullMatch(state);
+        NAV_CHECK_STATE(state, s_Could_not_read_LI_IsFullMatch);
+        m_firstInput = m_app->navDevCtrl()->getLI_UniqueCharacters(state);
+        NAV_CHECK_STATE(state, s_Could_not_read_LI_UniqueCharacters);
+        requestSpellerData(0);
+    } else {
+        m_isSpellerDataPending = 0;
+        int state;
+        CHBString validCharacters2 = m_app->navDevCtrl()->getLI_ValidCharacters(state);
+        NAV_CHECK_STATE(state, s_Could_not_read_LI_ValidCharacters);
+        if (state == NAV_STATE_VALID) {
+            int isFullMatch2 = m_app->navDevCtrl()->getLI_IsFullMatch(state);
+            NAV_CHECK_STATE(state, s_Could_not_read_LI_IsFullMatch);
+            if (state == NAV_STATE_VALID) {
+                CHBString unique2 = m_app->navDevCtrl()->getLI_UniqueCharacters(state);
+                NAV_CHECK_STATE(state, s_Could_not_read_LI_UniqueCharacters);
+                if (state == NAV_STATE_VALID) {
+                    CHBString validCharacters1 = m_firstCharacters;
+                    int isFullMatch1 = m_isFirstFullMatch;
+                    CHBString unique1 = m_firstInput;
+                    TRACE_DEBUG((s_validCharacters1_isFullMatch1, validCharacters1.c_str(), isFullMatch1, unique1.c_str()));
+                    TRACE_DEBUG((s_validCharacters2_isFullMatch2, validCharacters2.c_str(), isFullMatch2, unique2.c_str()));
+                    CHBString unique;
+                    CHBString validCharacters;
+                    int isFullMatch = 0;
+                    if (validCharacters1.length() == 0 && !isFullMatch1) {
+                        m_state.m_spellerLD = m_state.m_multiCriteriaLD2;
+                        NAV_UPDATE(m_state.m_isAmbiguous, 0, onAmbiguousChanged)
+                        NAV_UPDATE(m_state.m_criterion, m_state.m_criterion2, onSpellerCriterionChanged)
+                        updateValidCharacters(validCharacters2, isFullMatch2, unique2);
+                        requestValueCount();
+                        requestValueList(CHBString(), 1, m_pageSize);
+                        return;
+                    }
+                    if (validCharacters2.length() == 0 && !isFullMatch2) {
+                        m_state.m_spellerLD = m_state.m_multiCriteriaLD1;
+                        NAV_UPDATE(m_state.m_isAmbiguous, 0, onAmbiguousChanged)
+                        NAV_UPDATE(m_state.m_criterion, m_state.m_criterion1, onSpellerCriterionChanged)
+                        updateValidCharacters(validCharacters1, isFullMatch1, unique1);
+                        requestValueCount();
+                        requestValueList(CHBString(), 1, m_pageSize);
+                        return;
+                    }
+                    if (unique1 == unique2) {
+                        isFullMatch = 0;
+                        unique = unique1;
+                        validCharacters = concatCharacters(validCharacters1, validCharacters2);
+                        if (isEither(isFullMatch1, isFullMatch2))
+                            isFullMatch = 1;
+                    } else {
+                        CHBStringIterator it1 = unique1.begin();
+                        CHBStringIterator it2 = unique2.begin();
+                        while ((it1 != unique1.end() && it2 != unique2.end() && *it1 == *it2) != 0) {
+                            it1++;
+                            it2++;
+                        }
+                        unique = unique1.left(it1);
+                        if (it1 == unique1.end()) {
+                            validCharacters = concatCharacters(validCharacters1, unique2.mid(it2, 1));
+                            isFullMatch = isFullMatch1;
+                        } else if (it2 == unique2.end()) {
+                            validCharacters = concatCharacters(validCharacters2, unique1.mid(it1, 1));
+                            isFullMatch = isFullMatch2;
+                        } else {
+                            validCharacters = concatCharacters(unique1.mid(it1, 1), unique2.mid(it2, 1));
+                            isFullMatch = 0;
+                        }
+                    }
+                    if (m_state.m_hasValueList) {
+                        requestValueCount();
+                        requestValueList(CHBString(), 1, m_pageSize);
+                    }
+                    m_state.m_isAmbiguous = 1;
+                    m_app->onAmbiguousChanged(1);
+                    NAV_UPDATE(m_state.m_criterion, 0, onSpellerCriterionChanged)
+                    updateValidCharacters(validCharacters, isFullMatch, unique);
+                }
+            }
+        }
+    }
 }
