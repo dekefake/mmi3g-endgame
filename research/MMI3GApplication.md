@@ -4503,8 +4503,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0929496c` (`CGMapNameLine::releaseImages`): one instruction. With `element->m_letters[i].m_…` written out at each use (no `letter`
   reference) every register is right; the original fills the delay slot of the `m_target.image()` test (`mov r9,r1`) and ours does not.
   Ruled out: nested or swapped tests, loop forms, a named target, helpers for the length test, index types.
-- `092a2290` (`CGMapNamePainter::boundingRect`): only the order after the loop differs, the original subtracts the
-  height and stores the top first. Ruled out: `set()`, rectangle helpers by corners or sizes, `width`/`height` locals.
 - `092ae0c8` (`CGFaceRenderer::drawShadow`): the original keeps the address of the rotation matrix in a register and reloads the address of
   the matrix product function at each call, ours does it the other way round, which costs four bytes of frame. Ruled out: rotation as member or
   reference, named or temporary corners, assigned or constructed window positions, all single flags.
