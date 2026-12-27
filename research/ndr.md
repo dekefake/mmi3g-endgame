@@ -174,14 +174,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
 - `CInLVM` (`CInLVM.cc`, `CContainer` plus `CThreadOwner` at +140) talks to the LVM process: its `CThread`, a
   `FILE *` and fd (+0xd4), command and pending queues (`TList<CIOSObject *>` +0xf68, +0xf84), the version and
   variant strings it reads at start (+0x102c, +0x142c, 1 KB each) and a `sem_t` (+0x18b4). The command, file and
-  version handlers (0x8053f20-0x8055fbc) are partly written: `requestLVMPackage` (0x8054e18) is C. Drafts in
-  `src/ndr/park/CInLVM_*.cc` (paste into `CInLVM.cc`):
-  `processInput` (0x80555c8, `CInLVM_processInput.cc`, needs `<sys/select.h>`): 492 of
-  638, every block and instruction there, mostly registers left. The `*` before the line end is stripped through a pointer
-  (`char *e = &m15c[len - 4]`), the `fgets` result is stored as the null `mFile`, case 205 needs a dead assignment to get its own
-  test, and the frame puts a case with a `CValue` temporary before 206 and 206 before 202. The case order that gives the original's
-  registers is open (a hill climb over the ten cases stops here; no arm comes out exact as the first one either, so something ahead
-  of the `switch` differs too; the outer `if`s inverted are worse).
+  version handlers are in `CInLVM.cc`; `processInput` (0x80555c8) reads the LVM process's numbered replies.
 - The HFS side starts with `CHfsDevice.cc` (unit 0x808451c): `CArray` (count, element size, capacity, data,
   `CMutex` +16), the resmgr OCB (`CHfsOcb`, `iofunc_ocb_t` plus read handle, reply id, blocked flag and a
   `CMutex` at +40), `CHfsDevice` (a `CValueQueue` at +0x80, index +0x220, name +0x224 and its length) and the

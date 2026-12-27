@@ -15035,3 +15035,10 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   `unsigned int i = 0; unsigned int count = 0; ... for (i = 0; ...)`, not `count` (`PDI_Utf8Clean`).
 - **Callee return types and the order of `switch` cases hide each other**: with one of them wrong no value of the other scores better, so a climb over
   either alone stops early. Put both into one sweep (`setPayload` as `int` and case 0x508 ahead of 0x507 in ndr's `ioDevctl`, 40 lines to 0 in 20 seconds).
+- **Only rename registers left (`-frename-registers`): compute the block order instead of sweeping it.** regrename walks the blocks in source order and
+  gives each chain the free register whose last pick is oldest, so the firmware's registers fix the order. The dumps before and in the pass (`-dE`, `-dn`)
+  list each chain, its insns and the live registers; a small model of the pass must first reproduce every pick of our own build. Two details matter: a
+  call address in r0 without a `REG_DEAD` note (the call returns a value) needs a call-saved register, and death notes keep the old
+  register number. Then search the order of the `switch` arms for the firmware's picks, with the call types and the crossjumped tails free. A tail or an
+  `else` arm that only fits behind another block gives the direction of an `if` as well (ndr's `processInput`, 146 to 0; ten arms, two inverted `if`s).
+- **Two arms with the same code apart from a constant** (`x++` and `x--`) are easily assigned to the wrong `case` when registers are compared: check the compare tree.
