@@ -103,6 +103,8 @@ struct SenConfig {
     unsigned short mHistMin;
     char m24[0x2c - 0x24];
     short mGpsOnly;
+    char m2e[0x36 - 0x2e];
+    unsigned short mResetOnStart;
 };
 
 extern SenConfig gSenCfg __asm__("d_0809a870");

@@ -522,9 +522,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   file matches with and without it) every instruction is there, 102 halfwords differ by the choice between r12, r13
   and r2 from the loop test on: the DImode product of the `/ 10` counts as live from the entry in ours and holds
   r12/r13, as in `CDrLogCodec::Begin`. Division forms, loop forms and all flag pairs tried.
-- `GyroKalman::GpsUpdate` (0x80787e8): 1232 of 1268 on a first draft with all paths
-  written out; the blocks are laid out differently from the `Has2D()` test on (the original returns through
-  `bt`, ours falls through to a shared exit) and the frame is 72 bytes to the original's 60.
 - `CGpsCheck::Set2` (0x8079a30, draft `src/ndr/park/GpsCheck.cc`, the GPS record with the same-time watchdog and
   the position extrapolation): two parenthesised `&&` pairs keep `fold` from joining the time compares. With
   `-frerun-cse-after-loop` (the file matches with and without it) 14 instructions are left, all in the same-time block:
