@@ -15002,3 +15002,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - Pointers computed again (`mov r14,r7; add r8,r7`) where ours keeps the one from the condition before: `-fno-cse-skip-blocks`. An address that is still shared
   is then a pointer variable (`signed char *last = &road.m_end`). (`addRoadIcon`)
 - One `int result` carried through all stages instead of early `return`s when the function has an object with a destructor: each `return` gets its own copy of the destructor.
+- **A stack argument loaded at entry and stored straight into a frame slot of its own** (`mov.l @(44,r14),r0; mov.l r0,@(4,r14)`, ours reads the
+  argument slot at each use and has a frame one word smaller): the parameter is `const` (`HfsAttr *const a`). Its slot is `RTX_UNCHANGING_P`, so reload
+  ignores the equivalence, while local-alloc has already halved its priority (ndr's `CIDNode::read`, 54 to 0).
