@@ -15230,3 +15230,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   helper's body, which ends the cse path. `m_flag && (m_block || reportMissingBlock(line))` with a helper returning 0 keeps the first load.
 - **A flag set between two initialised locals whose address is taken**: `int *target = &radius; hasSize = 1; *target = 0;` loads the
   address first and gives the constant its own register instead of sharing an earlier 1.
+- **A default value chosen by a flag**: `flag ? values[4] / n : 0.0f` as an argument recomputes the address of `values` in each arm and after it;
+  a local set to the default and overwritten under `if` lets gcse share the base over the join.
+- **`&&` of two comparisons in a loop condition** converts to `bool` and leaves an `extu.b`; `(a < n) & (b <= m)` has the same branch without it.
