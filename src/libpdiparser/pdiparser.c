@@ -46,8 +46,18 @@ typedef struct PDIStatus {
     int pos;
 } PDIStatus;
 
+typedef enum PDIPropertyId {
+    PDI_PROP_NONE = -1,
+    PDI_PROP_FIRST = 0
+} PDIPropertyId;
+
+typedef enum PDIParamId {
+    PDI_PARAM_NONE = -1,
+    PDI_PARAM_FIRST = 0
+} PDIParamId;
+
 typedef struct PDIValue {
-    int type;
+    PDIParamId type;
     char *name;
     int namelen;
     char *text;
@@ -75,7 +85,7 @@ typedef struct PDIList {
 typedef struct PDIProp {
     int id;
     char *group;
-    int prop;
+    PDIPropertyId prop;
     int *list;
     int charset;
     int encoding;
@@ -85,7 +95,7 @@ typedef struct PDIProp {
 typedef struct PDINode {
     char *group;
     int grouplen;
-    int prop;
+    PDIPropertyId prop;
     char *name;
     int namelen;
     PDIValue *values;
@@ -112,7 +122,7 @@ typedef struct PDIContext {
     int state12e0;
     int state12e4;
     char group[0x40];
-    int state1328;
+    PDIPropertyId state1328;
     int state132c;
     PDINode *nodes;
     PDINode *lastnode;
@@ -131,7 +141,7 @@ typedef struct PDIContext {
 } PDIContext;
 
 typedef struct PDIProperty {
-    int id;
+    PDIPropertyId id;
     const char *name;
     int len;
     void (*hook)(void);
@@ -154,18 +164,18 @@ static int PDI_ParseLines(PDIContext *ctx, int state, char *buf, int fill, PDINo
 
 typedef int (*PDICallback)(void *user, PDIProp *prop);
 
-int PDI_Utf8Length(const char *text) __attribute__((visibility("hidden")));
-char *PDI_Utf8CopyChars(char *dst, const char *src, unsigned int chars) __attribute__((visibility("hidden")));
-int PDI_Utf8IsValid(const char *text) __attribute__((visibility("hidden")));
-int PDI_Latin1ToUtf8To(const char *src, int len, char *dst, unsigned int size) __attribute__((visibility("hidden")));
-int PDI_GreekToUtf8To(const char *src, int len, char *dst, unsigned int size) __attribute__((visibility("hidden")));
-int PDI_Latin9ToUtf8To(const char *src, int len, char *dst, unsigned int size) __attribute__((visibility("hidden")));
-int PDI_QpLatin1DecodeTo(const char *src, int len, char *dst, unsigned int size) __attribute__((visibility("hidden")));
-int PDI_QpLatin9DecodeTo(const char *src, int len, char *dst, unsigned int size) __attribute__((visibility("hidden")));
-int PDI_QpDecodeTo(const char *src, int len, char *dst, unsigned int size) __attribute__((visibility("hidden")));
-int PDI_QpSjisDecodeTo(const char *src, int len, char *dst, unsigned int size) __attribute__((visibility("hidden")));
-int PDI_SjisToUtf8To(const char *src, int len, char *dst, unsigned int size) __attribute__((visibility("hidden")));
-int PDI_Utf16ToUtf8To(const char *src, int len, char *dst, unsigned int size) __attribute__((visibility("hidden")));
+int PDI_Utf8Length(const char *text);
+char *PDI_Utf8CopyChars(char *dst, const char *src, unsigned int chars);
+int PDI_Utf8IsValid(const char *text);
+int PDI_Latin1ToUtf8To(const char *src, int len, char *dst, unsigned int size);
+int PDI_GreekToUtf8To(const char *src, int len, char *dst, unsigned int size);
+int PDI_Latin9ToUtf8To(const char *src, int len, char *dst, unsigned int size);
+int PDI_QpLatin1DecodeTo(const char *src, int len, char *dst, unsigned int size);
+int PDI_QpLatin9DecodeTo(const char *src, int len, char *dst, unsigned int size);
+int PDI_QpDecodeTo(const char *src, int len, char *dst, unsigned int size);
+int PDI_QpSjisDecodeTo(const char *src, int len, char *dst, unsigned int size);
+int PDI_SjisToUtf8To(const char *src, int len, char *dst, unsigned int size);
+int PDI_Utf16ToUtf8To(const char *src, int len, char *dst, unsigned int size);
 
 static const PDIInterface pdi_none = { { 0 } };
 
@@ -181,7 +191,7 @@ static int PDI_Destroy(PDIContext **pp);
 static int PDI_Reset(PDIContext *ctx);
 static int PDI_Parse(PDIContext *ctx, const char *data, int size);
 static int PDI_GetInfo(PDIContext *ctx, PDIInfo *info);
-static int PDI_PropertyId(const char *name, int *id);
+static int PDI_PropertyId(const char *name, PDIPropertyId *id);
 static int PDI_PropertyName(int id, const char **name);
 static int PDI_ParamId(const char *name, int *id);
 static int PDI_ParamName(int id, const char **name);
@@ -611,7 +621,7 @@ static int PDI_GetInfo(PDIContext *ctx, PDIInfo *info)
     return ret;
 }
 
-static int PDI_PropertyId(const char *name, int *id)
+static int PDI_PropertyId(const char *name, PDIPropertyId *id)
 {
     int ret = 0;
     int i = 0;
@@ -835,7 +845,7 @@ int PDI_TrimRight(const char *text, int len)
     return ret;
 }
 
-int PDI_TrimLeft(const char *text, int len, const char **out, int *outlen)
+static int PDI_TrimLeft(const char *text, int len, const char **out, int *outlen)
 {
     int i;
 
@@ -1907,9 +1917,7 @@ static __inline__ int PDI_NextParam(char *p, int n, char *last)
     int colons = 0;
     unsigned int esc = 0;
 
-    if (p == NULL) {
-        ret = -2;
-    } else if (n < 0) {
+    if (p == NULL || last == NULL || n < 0) {
         ret = -2;
     } else {
         while (n > i) {
@@ -1948,7 +1956,8 @@ static __inline__ int PDI_NextParam(char *p, int n, char *last)
             if (p[i] != '\\')
                 esc = 0;
             if (semis == 1) {
-                return 0;
+                ret = 0;
+                break;
             }
             if (colons == 1) {
                 if (lines > 0) {
@@ -2126,6 +2135,7 @@ static __inline__ int PDI_ScanQpValue(char *p, int n, char **text, int *textlen,
                     *pos = p + i + 1;
                     *textlen -= 3;
                     *len = n - i - 1;
+                    r = 1;
                 } else if (p[i] == ' ' || p[i] == '\t') {
                     if (soft == 0) {
                         *textlen -= 3;
@@ -2136,6 +2146,7 @@ static __inline__ int PDI_ScanQpValue(char *p, int n, char **text, int *textlen,
                         *textlen -= 2;
                         *len = n - i - 1;
                     }
+                    r = 1;
                 } else {
                     if (soft == 0) {
                         *textlen -= 3;
@@ -2146,9 +2157,9 @@ static __inline__ int PDI_ScanQpValue(char *p, int n, char **text, int *textlen,
                         *pos = p + i;
                         *len = n - i;
                     }
-                    return 0;
+                    r = 0;
                 }
-                return 1;
+                return r;
             }
             wait--;
         }
@@ -2504,6 +2515,7 @@ static __inline__ __attribute__((always_inline)) int PDI_ScanLine(char *buf, int
                 n--;
             }
             r = PDI_ScanMimeParam(p, n, *link, &(*link)->name, &(*link)->namelen, &(*link)->text, &(*link)->len, pos, len);
+            s = -1;
             s = PDI_NextParam(*pos, *len, &sep);
             if (s != 0) {
                 if (s == 2)
@@ -2536,6 +2548,7 @@ static __inline__ __attribute__((always_inline)) int PDI_ScanLine(char *buf, int
             *len = 0;
             return 0;
         }
+        return r;
     }
     return r;
 }
@@ -2714,11 +2727,10 @@ static __inline__ void PDI_Utf8Clean(char *text, int *len)
 {
     unsigned int n = StarRec_PAL_strlen(text);
     int bad = 0;
-    unsigned int i;
-    unsigned int count;
+    unsigned int i = 0;
+    unsigned int count = 0;
 
     if (text != NULL) if (len != NULL) {
-        count = 0;
         *len = n;
         if (PDI_Utf8IsValid(text) == 0) {
             for (i = 0; n > i; i++) {
@@ -2843,7 +2855,7 @@ fail:
                 }
                 ctx->cur.id = first;
                 stop = 1;
-            } else if (stop == 0) {
+            } else if (stop >= 0) {
                 (*tok)->prop = -1;
                 ret = r;
                 for (i = 0; pdi_properties[i].id < 0x2d; i++) {
@@ -3564,11 +3576,11 @@ fail:
                             ctx->values.e[k].type = -1;
                     }
                     ctx->cur.group = ctx->group;
-                    ctx->state1328 = -1;
                     ctx->cur.id = 0;
                     ctx->cur.list = ctx->list;
                     ctx->cur.prop = -1;
                     ctx->cur.charset = 9;
+                    ctx->state1328 = -1;
                     ctx->cur.encoding = 5;
                     ctx->state12e4 = 0;
                     ctx->cur.value = &ctx->values;

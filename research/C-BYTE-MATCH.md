@@ -15015,8 +15015,21 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   branch: the source then nests the body or jumps to the end, and has no `return` there (`PDI_ParseLines`).
 - **A variable that must lose its register although all its references are right**: look for a path on which it is still live, not for
   fewer references. An `else if` where the draft has `else` leaves a path that skips the assignment, so the variable is live over the
-  whole loop top and its global priority drops (`ret` in `PDI_ParseLines`, 2367 to 896).
+  whole loop top and its global priority drops (`ret` in `PDI_ParseLines`, 2367 to 896). The test leaves no code when only
+  combine can fold it: `else if (stop >= 0)` on a flag that is only ever set to 0 and 1. combine deletes the branch, but the
+  liveness from before it stays.
 - **An inline helper's result variable in the wrong call-saved register**: each exit written `ret = x; break;` adds a reference, each
   `return x;` adds none. Mix the two per exit until the priority falls between its neighbours' (`PDI_NextParam`).
 - **Count the references a register needs**: a shortfall can mean the source repeats statements in each arm, which crossjumping merges
   later. Fix those first, then sweep the parameter orders of the inline helpers again; the natural order usually wins once the body is right.
+- **A load or address move scheduled one place off right at a call: try the callee's linkage.** A PLT call, a `hidden` one and a `static` one schedule
+  differently, and the linked binary doesn't show which it was: a version script with `local: *` turns `@PLT` into a direct branch.
+  Sweep `hidden` / plain / `static` per callee (`PDI_TrimLeft` static, `PDI_Utf8CopyChars` plain).
+- **A field load ahead of a store to another `int` field**: one of the two fields is an `enum`. Sweep the id, type and state fields one by one
+  and in pairs with an `enum` of their own (`grouplen` ahead of `state1328` in `PDI_ParseLines`, 6 lines at once).
+- **`p == NULL || n < 0` merged into `shld; or; tst` where the firmware has two branches and one `ret = -2`**: a third check between them that folds
+  away after inlining, `p == NULL || last == NULL || n < 0` with `&local` passed for `last`. Two separate `ret = -2` cost a reference.
+- **An inlined helper's `ret` has too many references because the caller's tests of the result use it directly**: set the result variable ahead of the
+  call (`s = -1; s = next(...);`). With two sets cse keeps `s` for the later tests and `ret` loses two references (`PDI_NextParam`).
+- **A zero that sits in a callee-saved register from before the first call and is stored for another variable later** is the loop index with an initialiser,
+  `unsigned int i = 0; unsigned int count = 0; ... for (i = 0; ...)`, not `count` (`PDI_Utf8Clean`).

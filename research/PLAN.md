@@ -65,7 +65,7 @@ code behind the `sse*` API. Built with `tools/linkso.py` from the firmware asm, 
 ## libtools
 
 StarRec support library (`usr/lib/libtools.so`), about 800 functions, linked by `tools/linkso.py` (ld 2.16.1).
-zlib 1.2.2 is built from its source. Only `PDI_ParseLines` (`layout/libtools.park`, the same function as in libpdiparser) and data tables are left. Harman's code is GCC 3.4.4 `-Os -fPIC -ffunction-sections -fno-gcse`
+zlib 1.2.2 is built from its source. Only data tables are left. Harman's code is GCC 3.4.4 `-Os -fPIC -ffunction-sections -fno-gcse`
 with the frame pointer, as libpal_core (`research/libtools.md`).
 
 ## ndr
@@ -77,7 +77,6 @@ libsupc++'s `pure.cc` (QNX GCC 3.3.5 `-O2 -fPIC`) and libgcc between `libecpp-ne
 
 ## Parked functions in otherwise finished binaries
 
-- `libpdiparser`: the bodies in `layout/libpdiparser.park`.
 - `devg-fpga.so`: the `park` lines in `layout/devg-fpga.link`, notes in `research/devg-fpga.md`.
 
 ## vdev-flexgps
