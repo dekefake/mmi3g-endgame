@@ -13990,3 +13990,24 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `tst; mov r1,r0; subc r1,r0` in the cases. The `switch` default then leaves through `goto end; ... end: return status;`
   with `status = -1` set ahead of the `switch`: a plain `return -1` there skips the sign extension of the shared exit.
 - An index loop that jumps to its bottom test is `goto test; do { ...; skip--; test:; } while (skip);`.
+- `this` and another long-lived value swapped although every branch weight leaves them so: check the priorities in the
+  `.lreg`/`.greg` dumps for a third pseudo that shares the other's register. An extra `result = 0;` in both arms of a later test
+  gave `result` its eighth reference (`floor_log2` 3), so it was allocated before `this` (`CHBGWavePlayer::validate`).
+- `x() + x()` for an inline getter keeps a separate load that `x() * 2` merges before allocation; it changes the registers of the
+  whole function even though the code is the same `add rN,rN` (`CHBGWavePlayer::fillContinous`).
+- Constant stores to one array schedule early, stores to separate scalar members late: when one store of a run of equal ones lands
+  in a later delay slot, make all of them elements of a single array.
+- A constant shared by two far stores that ours reloads: its register loses to another one by live length, which counts double for
+  constants. Moving the later store to the front of the body is enough (sched2 puts it back).
+- `mov.l r1,@(8,r12)` with `r12 = this + 124` means a member at 132 stored through `this`, not through an inlined sub-object method.
+- Member function pointers passed as arguments: when the constants sit in `.rodata` in the order of the calls they are GCC's own
+  `.LC` literals. Real `&Class::method` arguments schedule differently from `extern const` handlers (`CPIPodAutoplayStrategy`
+  constructor, also `const` on the spilled parameter). In a `split` source bind them in `asmtree-syms` (`.LC0=0x095f5174 ...`):
+  `splitfuncs.py` and `clscheck.py` then drop the emitted copy. All literals of the file must be bound. Works for constructors.
+- `or r1,r2` into the shifted half where `a << 8 | b` gives `or r2,r1`: an inline getter `unsigned key = a << 8; return key |= b;`
+  (`unsigned`, not the `unsigned short` of the result; `CDTCPJob::sourceKey`).
+- A member's base address (`this + 444`) kept across a one-armed `if` whose other `this + K` and zeros are formed again after it:
+  `-fno-cse-skip-blocks` plus `State &state = m_state;` ahead of the `if`, the member with its own inline constructor and `reset()`.
+- Two long-lived pseudos swapped where one is the register of a known zero: `m_errors = CDBErrorBits(); m_errors.m_bits = 0;`
+  (an extra dead struct copy ahead of the store) plus `const T &x = list.at(0);` before the assignment
+  (`CPNavUpdateCtrl::adjustPathToCheck`, 8 to 0; both were needed).

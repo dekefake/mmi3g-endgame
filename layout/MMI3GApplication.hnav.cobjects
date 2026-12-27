@@ -1226,6 +1226,7 @@ split src/MMI3GApplication/mme/CPIPodData.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/mme/CPIPodAutoplay.cc
 split research/C-BYTE-MATCH.md
+split src/MMI3GApplication/mme/CPIPodAutoplay_construct.cc
 split src/MMI3GApplication/mme/CPIPodListHandling.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/mme/CPIPodSkipFolder.cc
@@ -1478,6 +1479,8 @@ split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_ctor.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_mapping.cc
 split research/C-BYTE-MATCH.md
+split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_startMapping.cc
+split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_triggerAuthentication.cc
 split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_registry.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_results.cc
@@ -2078,6 +2081,7 @@ split src/MMI3GApplication/bt/CGBtDev19.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/bt/CSWDLBthsClient.cc
 split research/C-BYTE-MATCH.md
+split src/MMI3GApplication/bt/CSWDLBthsClient_construct.cc
 split src/MMI3GApplication/bt/CSGBluetoothDevice.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/bt/CSGBluetoothDeviceConnectionHistory.cc
@@ -4499,10 +4503,12 @@ split src/MMI3GApplication/waveplayer/CHBGWavePlayer_file.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_fill.cc
 split research/C-BYTE-MATCH.md
+split src/MMI3GApplication/waveplayer/CHBGWavePlayer_fillContinuous.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_job.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_setUp.cc
 split research/C-BYTE-MATCH.md
+split src/MMI3GApplication/waveplayer/CHBGWavePlayer_validate.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_synthesize.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/waveplayer/CHBWPLJobData.cc
@@ -10447,6 +10453,7 @@ split src/MMI3GApplication/tuner/CGRequestFSM.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/tuner/CGEngineeringFSM.cc
 split research/C-BYTE-MATCH.md
+split src/MMI3GApplication/tuner/CTunerExclusiveFSM.cc
 split src/MMI3GApplication/tuner/CTunerRegionList.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/locationElementTypeName.cc
@@ -11113,6 +11120,7 @@ split src/MMI3GApplication/nav/CPNavUpdateCtrl_stateOfOperation.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/CPNavUpdateCtrl_acios.cc
 split research/C-BYTE-MATCH.md
+split src/MMI3GApplication/nav/CPNavUpdateCtrl_adjustPath.cc
 split src/MMI3GApplication/nav/CGNavAppCtrl_device.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/CGNavAppCtrl_location.cc
@@ -20869,6 +20877,7 @@ split src/MMI3GApplication/mapviewer/CGPRFEngine_registry.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/iconrenderer/CIconrendererDevice.cc
 split research/C-BYTE-MATCH.md
+split src/MMI3GApplication/iconrenderer/CStyleArchive_instance.cc
 split src/MMI3GApplication/iconrenderer/CIconrendererImpl.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/multicore/console.c

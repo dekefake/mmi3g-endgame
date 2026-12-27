@@ -18,6 +18,11 @@ public:
     void setIndex(const unsigned char &index) { m_index = index; }
     void setRepeatCount(const unsigned short &repeatCount) { m_repeatCount = repeatCount; }
     void setPulsTime(const unsigned short &pulsTime) { m_pulsTime = pulsTime; }
+    void clearPulsTime()
+    {
+        const unsigned short pulsTime = 0;
+        setPulsTime(pulsTime);
+    }
     void setPauseTime(const unsigned short &pauseTime) { m_pauseTime = pauseTime; }
     void set(unsigned char index, unsigned short repeatCount, unsigned short pulsTime,
              unsigned short pauseTime)
