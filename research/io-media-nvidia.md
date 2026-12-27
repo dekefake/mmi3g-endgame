@@ -518,13 +518,6 @@ they wait for a separate agent with a fresh approach.
   original's 4-byte frame holds `s + 0xd3c` (the base SH address legitimisation makes for the 64-bit `off` at
   0xd74, cse-shared with `tracking`/`last`), spilled where ours keeps it in r14 and `p` in r10; the entry launder of
   `p` and the `"+m"` on `r` still help.
-- **Hard-parked.** Rounds m3, m5, m6, m8, m9. `FUN_080ea5e0` (TS reopen, `park/nv_ts_restart.cc`: `NvPtr` handle, `nv_fs_get()->Open(arg, 0, 0, &h, x != 0)`,
-  then `FUN_0819bbe0(s + 0x94, h)`): the original frame is 80 bytes (result 48, `r` 64, `r < 0` flag 68, ? 72,
-  `x != 0` 76, computed before the `nv_fs_get` call) and 416 bytes long with two release-and-return exits, the
-  attach-fail one reusing the flag slot's zero for `h = 0`. Explicit returns with an inline `NV_FAILED` give 448
-  bytes (three exits) or 384 (two); a `bool b` local in any position, `if (r >= 0)` forms and a `bool` parameter
-  don't make the 72/76 slots. The original computes `x != 0` as `tst; movt; xor #1`; a local `int z = x == 0`
-  before the `NvPtr` with `Open(..., !z)` gives 96 of 112, but it stores `z`, not the final value (m5).
 - NV TS source layout: 0x1d4 PCR-valid flag, 0x1d8 PCR (`long long`), 0x1c4/0x1c8 NvPtr output buffers (data +12, len
   +16, pts +20), err at 0x1e8. `nv_ts_src_probe.cc` needs `-fno-strict-aliasing` and an `unsigned long long` size
   for FUN_0819cd00.

@@ -775,6 +775,7 @@
 080ea0a0 src/io-media-nvidia/nv_ts_put_audio.cc
 080ea420 src/io-media-nvidia/nv_ts_set_pcr.cc
 080ea4a0 src/io-media-nvidia/nv_ts_src_done.cc
+080ea5e0 src/io-media-nvidia/nv_ts_restart.cc .gcc_except_table=0837bbf4
 080ea780 src/io-media-nvidia/demux_mpgts_create.cc .gcc_except_table=0837bbfa
 080ea880 src/io-media-nvidia/demux_mpgts_dtor.cc
 080eae00 src/io-media-nvidia/nv_src_e_thunks.cc
