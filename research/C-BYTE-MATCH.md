@@ -15015,3 +15015,11 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - **Destructor calls compute the address of their object again although the uses before them share one register**: classic GCSE replaces an address only if
   exactly one earlier computation reaches it. A loop note behind the declarations (`while (0) ;`) ends cse's path, the arms compute the address too, and
   the destructor sees several. Try the note at every statement by script (`CGMapViewerApp::handleEventViewInterface`, 38 to 0).
+- **An early `return 0` whose value sits in the delay slot of the test in ours, but in a block of its own shared by several tests in the
+  original**: write the tests as nested `if (count > 0) { ... if (length > 0) { ... } } return 0;` instead of early returns (`082748e0`).
+- **A constant result that is still tested after an inline helper** (`mov #-1,r1; bra ...; tst r1,r1`): the helper returns `short`. With `int` the
+  jumps are threaded past the test (`082748e0`).
+- **A block between two arms that nothing falls into, followed by the join**: a `do { ... } while (0);` whose `else` arm leaves with `break`
+  (`082785b0`).
+- **A value stored through a reload register that the next statement needs**: the store comes first in the source (`after = ...;` in front of
+  `rest = count - 10;`), so the same register is free for it (`082785b0`).
