@@ -465,12 +465,6 @@ it scored nothing; it was not started this round.
   the main switch in block order and the NOK inversions is out/wip/unpark-pss-a8/sPhone_ProcessResponse.c (5280
   of 6626); it still needs the outer/inner split written as two functions. Annotated asm (`*.an`) is in
   out/wip/unpark-pss-a6.
-- DialUp_GetGPRSContext (08161f20, C in out/drafts/DialUp_GetGPRSContext.c, 43 of 403 aligned lines, one insn short):
-  `field++` sits in each case before `if (pass == 2)`, `strs` is reused as the memmove source, `to` is set before `strs`
-  and the relocation is an inline helper `(contexts, *pCount, strs - to)`. Left: `p` and `contexts` swap r9/r11
-  (priorities .213 and .227: `contexts` needs a longer life), and the relocation loop's registers (offset r2 copied
-  from r1, i r6, count r5, ptr r7). Ruled out: seven other forms of `to`, offset types and an offset local, `const`
-  parameters, passing `pCount` or both pointers, the loop written out, `p +=` forms.
 - **Hard-parked.** Rounds b20, b23, b24, hp4. SieHfp_UrcCpin (08189f54, C in out/wip/unpark-pss-b20/SieHfp_UrcCpin.c): the `add #-8,r15` of the SMS-type-1 call sits at the branch site in the
   original (`bf L; add #-8,r15; bra X`), ours schedules it into the call block. `==`/`!=` swaps, a goto to a shared
   call and a `cmds` variable don't move it.

@@ -13995,3 +13995,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   add lie on different sides (`bt_hciEventIn`).
 - **A char store that a later field load should pass**: both must be fields of one struct type, one through a pointer to it, for the alias pass
   to tell them apart; a cast `unsigned char *` blocks the load (`bt_hciEventIn`).
+- **`mov rA,r1; sub rB,r1; mov r1,r2` where ours subtracts in the destination**: the copy must survive combine and regmove. Bind the temporary and the
+  result (`register int t __asm__ ("r1")`, `register int o __asm__ ("r2")`) and copy with `__asm__ ("" : "=r" (o) : "0" (t));`, which has an output
+  and so is no scheduling barrier (`DialUp_GetGPRSContext`).
+- **Loop registers that all avoid a free scratch register, and a pointer used in the loop that lost its priority order**: the original had insns there that
+  vanished later. Empty `__asm__` statements clobbering that register at the top of the loop body do both; add them one at a time, each also lengthens
+  the lives around it by one insn (`DialUp_GetGPRSContext`, four).

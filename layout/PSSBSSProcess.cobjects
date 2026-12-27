@@ -76,6 +76,7 @@
 08141828 src/PSSBSSProcess/sPCtrl_Connect.c .rodata=08337438
 08151cb4 src/PSSBSSProcess/sNetAccess_NADPowerThread.c .rodata=0834c13c
 08154834 src/PSSBSSProcess/SimService_Init.c
+08161f20 src/PSSBSSProcess/DialUp_GetGPRSContext.c
 08179590 src/PSSBSSProcess/Mds_PbDecodeUcs2.c
 08061e24 src/PSSBSSProcess/DataAccess_Init.c
 0811c974 src/PSSBSSProcess/RcCtrl_GcfMsgMgr_Event_ServiceConnectCB.c
