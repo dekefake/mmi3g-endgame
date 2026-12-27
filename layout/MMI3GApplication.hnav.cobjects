@@ -21280,6 +21280,7 @@ split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/mapviewer/CGMapStyleStreetRules.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/mapviewer/CGMapStyleStreet.cc
+split src/MMI3GApplication/mapviewer/CGMapStyleStreet_update.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/mapviewer/CGMapStyleStreet_names.cc
 split research/C-BYTE-MATCH.md

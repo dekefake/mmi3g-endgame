@@ -4894,11 +4894,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `08f1375c` (`CLwtTryBestMatchPlus::request`): all 885 instructions agree, but the branch on an empty house number skips the
   `nearest < 0` test in the firmware and goes to it in ours. A plain `nearest < 0` has the right target and loses the `not; cmp/pz`.
   It needs `allocate()` (`FUN_08f140c8`) in `CLwtBestMatchInstancePool`. About 60 forms tried.
-- `0926af54` (`CGMapStyleStreet::update`): only two adjacent stores are swapped. It is `CGMapStyleRouteTraces::update` plus the line ends:
-  without a line the firmware clears `m_lines[1].m_isEnabled` between the address of `m_lines[2]` and its store, ours stores
-  `m_lines[2]` first. The styles are filled in the order 1, 0, 2 with direction (`0`, `1`, `-1` for flags 1, 2, 4) and
-  `(flags & 22) >> 4`; the end `m_ends[m_primitive->m_isSecond != 0]` gets the `points%d` list. Ruled out: all store orders,
-  chained and repeated stores, pointers, references, inline setters, 6 flag sets.
 - `08f29688` (`LocationDescriptionTransformer::transform`): 35 of 1050 lines. The open question is the frame: country text at 376 and its
   value object at 600, the path at 864, the crossing search (404 bytes, a nested filter with its lookup at 236) at 3848, and every later
   value object at 376 again, so slot 376-864 is not free as a whole when the search is declared. With the country text in its own block the
