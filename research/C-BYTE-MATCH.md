@@ -14979,3 +14979,7 @@ source indexes with the variable although its value is known there (`if (i == 2)
 - **The table of a `switch` points two cases into one arm, `GL_NEVER` into the `= 0` of `GL_LESS`**: a fall-through,
   `case LESS: if (c) { x = 1; break; } case NEVER: x = 0; break;`. Compare the jump table targets before the code.
 - **With the size right, compare the registers of named variables** in the `-dg` dump with the firmware's; one changed spill makes the line count useless.
+- **A dead conditional has to survive until cse2** to stop its path at a label: `if (x) i = 0;` becomes a conditional move first and `if (x && y)` on
+  two plain variables one boolean. `if (p->n && p->low == 0.0) i = 0;` (right operand a load or a float compare, `i` used elsewhere) leaves two
+  branches to one label, which life analysis removes. Sweep pairs of the function's own conditions over every statement (io-media-nvidia
+  `FUN_0815e100`, where one copy of a float went wrong in one arm).
