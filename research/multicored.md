@@ -42,11 +42,6 @@ Halfwords that differ in brackets.
   and `buf->used = ret`. The registers say that the success path went back to the loop test until after the allocation: with an opaque `if (x) goto
   again;` behind the last print the unlock address loses its register as in the firmware. `n` also needs one use more (it ranks ahead of `ret`),
   so that test is probably on `n`. No test that folds that late was found (`n >= 0`, `n > 0`, `!ret`, `tries = 0`, a flag).
-- `io_write` `08050720` (2816 bytes, 983 halfwords at 2656 bytes): entry, dispatch and the main loop have the firmware's
-  code; the shared `nbytes` exit sits before the loop body in the firmware and at the end in ours, which shifts the rest,
-  and the `i + 1` of the session parse loop is spilled in the firmware. Needed: `data`, `conn`, `nbytes` first and the
-  parse pointer last in the declarations, a `goto` from the closed level to the last exit, `waited = 0` in both lock
-  arms, `total == 0` tested first. Ruled out: about 200 forms of the parse loop.
 - `send_loop` `08043a40` (170, exact size): the `events & 0x1000` arm with `pending[i] = 0` sits out of line behind the `NOT TIMED OUT`
   arm in the firmware, the `n < 0`, `n == 0` and `switched` blocks stand in another order, and one scratch register rotates. Needed: the
   success arm of the lock ahead of the error, the `ETIMEDOUT` test inverted, `n = 0` in the declarations (it gives the entry stores), the

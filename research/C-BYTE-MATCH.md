@@ -15052,3 +15052,11 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   gives a window for the count of each pass. Then print the counts per source variant instead of the mismatch: instructions that combine removes
   later (`unsigned char` accessors that go through a nested inline byte reader, a `short` return) count here and leave no trace in the code
   (ndr's `navSvinfo`, 218/205 to 236/223). A repeated store in several arms also fits the window, but raises the references of its address and swaps registers.
+- **`x & mask` with the mask in `.rodata` between the strings of the neighbouring functions**: look at 8 bytes there. A zero word behind it makes it a
+  spilled `long long` literal (`inode & 0xff000000`), not a `const` variable; written as a variable no form gives the firmware's registers.
+- **Block order nearly right, frequencies a few units off in `.bbro`**: bbro rotates a loop only when its back edge has more than 4/5 of the header's
+  frequency and sorts traces by frequency, all in integers scaled to the hottest loop. A different form of an unrelated loop then moves blocks elsewhere.
+  Compare the `Trace` lists of the two closest variants and sweep equal forms of the hottest loop: `if (busy) { ...; continue; } waited = 0; break;` instead of
+  `else { waited = 0; break; }`, and `if (n != 0) do { } while (n != 0);` for `while` (multicored's `io_write`, 34 to 0).
+- **The wrong variable is spilled to the stack**: global-alloc ranks by `log2(refs) * frequency / live length` (`.lreg` lists them). `return ret;` instead of
+  `return -1;` in an error arm emits the same `mov #-1` but drops the negative-return prediction, which shifts all frequencies in front of it.
