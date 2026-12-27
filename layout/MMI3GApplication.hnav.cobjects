@@ -9739,6 +9739,7 @@ split src/MMI3GApplication/navcore/kdv/kdvWayAttributes.cc
 split src/MMI3GApplication/navcore/kdv/kdvWayBuild.cc
 split src/MMI3GApplication/navcore/kdv/kdvWayMove.cc
 split src/MMI3GApplication/navcore/kdv/kdvMemoryTrace.cc
+split src/MMI3GApplication/navcore/kdv/kdvScale.cc
 split src/MMI3GApplication/navcore/kdv/kdvSort.cc
 split src/MMI3GApplication/navcore/kdv/kdvSortOrder.cc
 split src/MMI3GApplication/navcore/kdv/kdvNameSearch.cc
