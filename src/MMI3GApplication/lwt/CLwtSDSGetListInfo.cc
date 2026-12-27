@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
-/* asmtree-syms: _ZN23CLwtPoiSearchResultBaseC2Ev=0x08f16f68 _ZN23CLwtPoiSearchResultBaseD2Ev=0x08f264c0 _ZN11CLwtJobBaseC2Ev=0x08f0d8fc _ZN11CLwtJobBaseD2Ev=0x08f0d940 _ZTV18CLwtSDSGetListInfo=0x09920884 _ZN18CLwtSDSGetListInfoC1EP23CLwtPoiCategorieSpeller=0x08f18c8c _ZN18CLwtSDSGetListInfoD1Ev=0x08f18cf4 _ZN18CLwtSDSGetListInfoD0Ev=0x08f18d58 _ZThn6060_N18CLwtSDSGetListInfoD1Ev=0x08f18ce4 _ZThn6060_N18CLwtSDSGetListInfoD0Ev=0x08f18d48 _ZThn6060_N18CLwtSDSGetListInfo13handleRequestEP13CNavDataQueue=0x08f19ca8 _ZdlPv=0x0807e414 _ZN23CLwtSDSDataCollectorPoiC1EP13CISLitColumnsP16CISLitSearchPoolP22CISLitDatabaseIteratorP23CLwtPoiCategorieSpelleriiii=0x08f22224 _ZN23CLwtSDSDataCollectorPoiD1Ev=0x08f22318 _ZN13CLwtSDSFileIOC1Ev=0x08f238a4 _ZN13CLwtSDSFileIOD1Ev=0x08f23978 _ZN19CLwtSDSOptionStringC1EPKccci=0x08f204fc _ZN19CLwtSDSOptionStringD1Ev=0x08f2056c _ZN28CLwtSDSDataCollectorStrTilesC1ERK12SLwtPositionPKcii=0x08f20be0 _ZN28CLwtSDSDataCollectorStrTilesD1Ev=0x08f20cf0 _ZN13CLwtDirAccessC1Ev=0x08f1ffc0 _ZN13CLwtDirAccessD1Ev=0x08f20080 _ZN17CLwtSDSFileHeaderC1Ev=0x08f22e18 _ZN17CLwtSDSFileHeaderD1Ev=0x08f22e8c strncpy=0x0804b1ac _ZN11CLwtColumnsC1Ev=0x08ccdc4c _ZN14CLwtTextResultC1Ev=0x08301d88 _ZN13CLwtTextQueryC1EPKcS1_P11ITextSource=0x08cce034 _ZN19CLwtTextQueryBufferD1Ev=0x0822c41c strlen=0x0804cc08 strstr=0x0804ae2c memset=0x0804b7cc memcpy=0x08049910 */
+/* asmtree-syms: _ZN23CLwtPoiSearchResultBaseC2Ev=0x08f16f68 _ZN23CLwtPoiSearchResultBaseD2Ev=0x08f264c0 _ZN11CLwtJobBaseC2Ev=0x08f0d8fc _ZN11CLwtJobBaseD2Ev=0x08f0d940 _ZTV18CLwtSDSGetListInfo=0x09920884 _ZN18CLwtSDSGetListInfoC1EP23CLwtPoiCategorieSpeller=0x08f18c8c _ZN18CLwtSDSGetListInfoD1Ev=0x08f18cf4 _ZN18CLwtSDSGetListInfoD0Ev=0x08f18d58 _ZThn6060_N18CLwtSDSGetListInfoD1Ev=0x08f18ce4 _ZThn6060_N18CLwtSDSGetListInfoD0Ev=0x08f18d48 _ZThn6060_N18CLwtSDSGetListInfo13handleRequestEP13CNavDataQueue=0x08f19ca8 _ZdlPv=0x0807e414 _ZN23CLwtSDSDataCollectorPoiC1EP13CISLitColumnsP16CISLitSearchPoolP22CISLitDatabaseIteratorP23CLwtPoiCategorieSpelleriiii=0x08f22224 _ZN23CLwtSDSDataCollectorPoiD1Ev=0x08f22318 _ZN13CLwtSDSFileIOC1Ev=0x08f238a4 _ZN13CLwtSDSFileIOD1Ev=0x08f23978 _ZN19CLwtSDSOptionStringC1EPKccci=0x08f204fc _ZN19CLwtSDSOptionStringD1Ev=0x08f2056c _ZN28CLwtSDSDataCollectorStrTilesC1ERK12SLwtPositionPKcii=0x08f20be0 _ZN28CLwtSDSDataCollectorStrTilesD1Ev=0x08f20cf0 _ZN13CLwtDirAccessC1Ev=0x08f1ffc0 _ZN13CLwtDirAccessD1Ev=0x08f20080 _ZN17CLwtSDSFileHeaderC1Ev=0x08f22e18 _ZN17CLwtSDSFileHeaderD1Ev=0x08f22e8c strncpy=0x0804b1ac _ZN11CLwtColumnsC1Ev=0x08ccdc4c _ZN14CLwtTextResultC1Ev=0x08301d88 _ZN13CLwtTextQueryC1EPKcS1_P11ITextSource=0x08cce034 _ZN19CLwtTextQueryBufferD1Ev=0x0822c41c strlen=0x0804cc08 strstr=0x0804ae2c memset=0x0804b7cc memcpy=0x08049910 sscanf=0x0804b4d8 */
 #include "CLwtPoiSearchResult.h"
 #include "CLwtDirAccess.h"
 #include "CLwtSDSDataCollectorPoi.h"
@@ -10,6 +10,7 @@
 #include "lwtTracing.h"
 
 extern "C" {
+int sscanf(const char *text, const char *format, ...);
 unsigned strlen(const char *text);
 char *strncpy(char *target, const char *source, unsigned size);
 char *strstr(const char *text, const char *part);
@@ -19,6 +20,10 @@ void *memcpy(void *target, const void *source, unsigned size);
 
 extern const char searchFinished[] __asm__("s_099208d0");
 extern const char noPhonemes[] __asm__("s_0992091c");
+extern const char sizeOption[] __asm__("s_09920a48");
+extern const char valueFormat[] __asm__("d_09920a50");
+extern const char requestMissing[] __asm__("s_09920a54");
+extern const char resultMissing[] __asm__("s_09920a90");
 extern const char noText[] __asm__("d_09920920");
 extern const char resultSent[] __asm__("s_09920924");
 extern const char resultNotAllocated[] __asm__("s_09920978");
@@ -344,3 +349,83 @@ void CLwtSDSGetListInfo::getListInfo(CISLitColumns *columns, CLwtSDSOptionString
     }
 }
 
+int CLwtSDSGetListInfo::handleRequest(CNavDataQueue *queue)
+{
+    int isHandled = 0;
+    SLwtSDSListRequest *request = (SLwtSDSListRequest *)getRequest(queue);
+    SLwtSDSTranslateResult *result = (SLwtSDSTranslateResult *)getResultMessage(request, 4112, ResultType);
+    if (isSet(request) & isSet(result)) {
+        const char *amountName = CLwtSDSFileIO::getOptionName(0);
+        const char *languageName = CLwtSDSFileIO::getOptionName(1);
+        const char *formatName = CLwtSDSFileIO::getOptionName(2);
+        const char *phonemesName = CLwtSDSFileIO::getOptionName(6);
+        int hasAmount = getOption(request->m_selection, amountName, OptionSeparator, 0, 0);
+        int hasFormat = getOption(request->m_selection, formatName, OptionSeparator, 0, 0);
+        int hasLanguage = getOption(request->m_selection, languageName, OptionSeparator, 0, 0);
+        int hasPhonemes = getOption(request->m_selection, phonemesName, OptionSeparator, 0, 0);
+        int hasSize = 0;
+        CLwtSDSOptionString amount(amountName, OptionAssignment, OptionSeparator, 1);
+        CLwtSDSOptionString format(formatName, OptionAssignment, OptionSeparator, 1);
+        CLwtSDSOptionString language(languageName, OptionAssignment, OptionSeparator, 1);
+        CLwtSDSOptionString size(sizeOption, OptionAssignment, OptionSeparator, 1);
+        CLwtSDSOptionString phonemes(phonemesName, OptionAssignment, OptionSeparator, 1);
+        CISLitColumns columns = request->m_columns;
+        unsigned type = columns.m_type;
+        columns.m_columns[type].m_text[0] = 0;
+        if (type == SLwtSDSListRequest::TypeCrossing && !columns.m_columns[24].m_text[0]) {
+            char option[32];
+            int radius;
+            int *radiusTarget = &radius;
+            hasSize = 1;
+            *radiusTarget = 0;
+            int maximumSize = 0;
+            if (getOption(request->m_options, CLwtSDSFileIO::getOptionName(10), OptionSeparator, option, sizeof option))
+                sscanf(option, valueFormat, radiusTarget);
+            if (getOption(request->m_options, CLwtSDSFileIO::getOptionName(9), OptionSeparator, option, sizeof option))
+                sscanf(option, valueFormat, &maximumSize);
+            getStreetInfo(&columns, &request->m_position, amount, format, language, size, hasPhonemes, phonemes, radius, maximumSize);
+        } else if (request->m_kind == SLwtSDSListRequest::KindPoi) {
+            getPoiInfo(request, amount, format, language, hasPhonemes, phonemes);
+        } else {
+            getListInfo(&columns, amount, format, language, hasPhonemes, phonemes);
+        }
+        unsigned length = 0;
+        result->m_amount = 0;
+        CLwtSDSOptionString info(noText, 1, 0, 0);
+        if (hasAmount) {
+            info.append(amount.getText());
+            length += strlen(amount.getText()) + 1;
+            result->m_amount++;
+        }
+        if (hasFormat) {
+            info.append(format.getText());
+            length += strlen(format.getText()) + 1;
+            result->m_amount++;
+        }
+        if (hasLanguage) {
+            info.append(language.getText());
+            length += strlen(language.getText()) + 1;
+            result->m_amount++;
+        }
+        if (hasSize) {
+            info.append(size.getText());
+            length += strlen(size.getText()) + 1;
+            result->m_amount++;
+        }
+        if (hasPhonemes) {
+            info.append(phonemes.getText());
+            length += strlen(phonemes.getText()) + 1;
+            result->m_amount++;
+        }
+        memset(result->m_name, 0, sizeof result->m_name);
+        memcpy(result->m_name, info.getText(), length > sizeof result->m_name ? sizeof result->m_name : length);
+        releaseResultMessage(request, 4112);
+        isHandled = 1;
+    } else {
+        if (!request)
+            lwtTrace(lwtTraceInfo, requestMissing);
+        if (!result)
+            lwtTrace(lwtTraceInfo, resultMissing);
+    }
+    return isHandled;
+}
