@@ -14235,3 +14235,34 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   several converted results in `r0` instead of the argument register (`CHBMOSTDiagnostics` and `CGCarPositionData` constructors).
 - **`mov base,r0; mov.l @(r0,r1),r1; mov r1,r0` for a member far into an object** (ours: offset in `r0`, straight into `r0`): the base isn't
   a pointer for GCC. Keep the address in an `int` and cast at the read (`navInfoChanged`).
+- One statement order far earlier than the first differing register can be the cause: regrename hands out registers in
+  RTL order, so check the blocks before it, out-of-line `case` blocks too (`nv_gr_draw_video.cc`: the float updates
+  come before the integer ones).
+- `x = A; if (c) x = B;` and `if (c) x = B; else x = A;` give cse different paths; a constant shared across the `if`
+  points to the second (`nv_gr_blend_image.cc`).
+- Loop counters and coordinates reused by several loops belong at function scope: block-scoped `int x, y` in each loop
+  moved every register of both loops (`nv_gdc_frame_resid.cc`).
+- A loop whose bottom jumps back to the exit test, with addresses recomputed in the body, is `for (;;) { if (...) break;`:
+  everything after the `break` may not run, so loop.c hoists nothing. A top test copied to the bottom is a plain `while`.
+- Long floating-point code (matrix setup, solve, normalise) often comes from small inline helpers taking pointers: a
+  `const T *p` parameter makes cse forget `p->x` after a store through another pointer, so the original's reloads and
+  "dead" initial stores appear. A work array with its own stack slot per call is declared in the caller and passed in.
+  GCC 3.3 does not inline a helper of about 45 statements; split it.
+- `memcpy(&dst, &src, sizeof dst)` and `dst = src` give the same loads and stores, but only `=` keeps the declarations in
+  the memory references, so the two schedule differently. The same goes for a max computed inside a helper.
+- `if (x > n) return 0; flags |= 2;` can still set the flag before the branch: if-conversion moves the fall-through block up.
+- A parameter loaded once from its spill slot, pushed twice and then modified in place (`or`) is a function-scope
+  temporary (`uv = w; ... uv = w | (h << 16);`): cse replaces a parameter by its copy only when the copy's last use in the
+  function comes later, so the temporary's scope decides it (`nv_gr_copy_yuv.cc`). For an `or` that lands in the other
+  operand's register, write `x = b; x |= a;`; swapping the operands of `|` changes nothing.
+- Registers wrong in many places after an otherwise exact match: fix the first one in RTL order, not in address order.
+  The `.rnreg` dump lists every renamed chain per block. Case order, `if (!a) x; else y;` against its inverse, and
+  a call whose unused result is `int` or `void` all shift it (`nv_dmx_idx_load.cc`).
+- A loop counter that loses its register to a value of lower priority: `update_equiv_regs` doubles the live length of a
+  pseudo whose first set in RTL order is a constant. Sharing the variable with an earlier, non-constant use
+  (`j = d->ncolors;` and later `for (j = 0; ...)`) avoids it.
+- `continue` for a guard lowers the predicted frequency of the code after it, where `if (ok) { ... }` does not. That
+  reorders global allocation for hoisted addresses used there.
+- `mov rA,rB` copies in front of a search loop mean the loop reads the members (`i < d->n`, `d->v[i]`), not cached locals.
+- `x->n = v; x->pad = 0;` always written together, `pad` right after `n`, is one 64-bit member taking a 32-bit value. As two
+  members it schedules the same, but lacks the register copy that shifts the regrename picks after it (`nv_dmx_parse_list.cc`).

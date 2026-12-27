@@ -969,6 +969,8 @@
 08114360 src/io-media-nvidia/nv_dmx_idx_done.cc
 081144a0 src/io-media-nvidia/nv_dmx_idx_merge.cc
 08114800 src/io-media-nvidia/nv_dmx_idx_next.cc
+081148e0 src/io-media-nvidia/nv_dmx_idx_load.cc
+08115be0 src/io-media-nvidia/nv_dmx_parse_list.cc
 081163a0 src/io-media-nvidia/nv_dmx_parse_chunk.cc
 081168a0 src/io-media-nvidia/nv_dmx_ctl_query.cc
 081168e0 src/io-media-nvidia/nv_dmx_seek.cc
@@ -1274,6 +1276,7 @@
 08148640 src/io-media-nvidia/nvma_mixer_create.cc
 08148a40 src/io-media-nvidia/nvma_mixer_render.cc
 08148e80 src/io-media-nvidia/nvma_mixer_lut.cc
+081490a0 src/io-media-nvidia/nvma_mixer_attrs.cc
 08149a20 src/io-media-nvidia/nvma_mixer_submit.cc
 08149ae0 src/io-media-nvidia/nvma_mixer_push.cc
 08149c60 src/io-media-nvidia/nvma_subpic_create.cc
@@ -1328,10 +1331,12 @@
 08150340 src/io-media-nvidia/nvma_recs_init.c
 081506a0 src/io-media-nvidia/nvma_error.cc
 08150b80 src/io-media-nvidia/nvma_edid_parse.cc
+081514a0 src/io-media-nvidia/nvma_mode_fit.cc
 081518e0 src/io-media-nvidia/nvma_fifo_wait.cc
 08151b40 src/io-media-nvidia/nvma_object.cc
 08151ee0 src/io-media-nvidia/nvma_destroy.cc
 08151f80 src/io-media-nvidia/nvma_object_list.cc
+081520c0 src/io-media-nvidia/nvma_mixer_csc.cc
 08152cc0 src/io-media-nvidia/nvma_cct_xy.cc
 08152ea0 src/io-media-nvidia/nv_mat3_invert.cc
 08153180 src/io-media-nvidia/nv_gr_blend.cc
@@ -1343,6 +1348,7 @@
 08154a80 src/io-media-nvidia/nv_gr_upload.cc
 08154c80 src/io-media-nvidia/nv_gr_copy_field.cc
 08154e00 src/io-media-nvidia/nv_gr_bind.cc
+08155400 src/io-media-nvidia/nv_gr_copy_yuv.cc
 081561a0 src/io-media-nvidia/nvma_vip_create.cc
 08156340 src/io-media-nvidia/nvma_vip_ops.cc
 08156500 src/io-media-nvidia/nvma_vip_free.cc
@@ -1541,6 +1547,7 @@
 0817cf20 src/io-media-nvidia/nvti_atapi_disable.cc
 0817d140 src/io-media-nvidia/nvti_atapi_clear_status.cc
 0817d160 src/io-media-nvidia/nvti_atapi_reset.cc
+0817d440 src/io-media-nvidia/nvti_atapi_sense.cc
 0817e080 src/io-media-nvidia/nvti_atapi_thunks.cc
 0817e3e0 src/io-media-nvidia/nvti_put_ustr.cc
 0817e460 src/io-media-nvidia/nvti_byteio.cc
@@ -2428,6 +2435,7 @@
 082552c0 src/io-media-nvidia/nv_gdc_mem_flush.cc
 08255400 src/io-media-nvidia/nv_gdc_mem.cc
 082555a0 src/io-media-nvidia/nv_ddsp_resid.cc
+08255960 src/io-media-nvidia/nv_gdc_frame_resid.cc
 08256840 src/io-media-nvidia/nv_ddsp_flush.cc
 08256a00 src/io-media-nvidia/nv_sei_vui_dtor.cc
 08256b80 src/io-media-nvidia/nv_sei_message.cc
