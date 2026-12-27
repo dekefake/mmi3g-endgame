@@ -153,6 +153,8 @@ public:
     void start() __asm__("FUN_093464fc");
     ~CGProviderRoutes();
     void cancel() __asm__("FUN_093464e4");
+    struct CGProviderArea overviewBox(int fromCar) __asm__("FUN_09343a8c");
+    const CGAreaHistory &history() const { return m_history; }
     int firstVisible(CGProviderPlace &place) const
     {
         if (m_first && m_first->isReady() && m_first->hasPoints()) {
@@ -297,12 +299,12 @@ public:
     const CGProviderPoint &screen() const __asm__("FUN_09335774");
     const CGProviderPoint &topLeft() const __asm__("FUN_09335896");
     const CGProviderPoint &bottomRight() const __asm__("FUN_093358aa");
+    const CGProviderArea &viewport() const { return m_viewport; }
     float scale() const { return m_scale; }
 
     int m_0[40];
-    int m_160;
-    int m_164;
-    int m_168[26];
+    CGProviderArea m_viewport;
+    int m_176[24];
     float m_scale;
 };
 

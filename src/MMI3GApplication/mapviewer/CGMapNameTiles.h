@@ -25,7 +25,9 @@ struct SGMapNameShapeInfo {
     unsigned short m_class;
     int m_4[2];
     unsigned m_rank;
-    int m_16[2];
+    unsigned char m_16[3];
+    unsigned char m_priority;
+    int m_20;
     unsigned char m_24;
     unsigned char m_25;
     unsigned char m_kind;

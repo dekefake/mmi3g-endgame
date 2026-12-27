@@ -15467,3 +15467,112 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   so the inlined helper still knows `call->type` is 1), and the logging mode is an `enum` (an `int` store would hold back
   the `*size` load).
 - `GCFString_Escape` (`0x22824`): the hex digits are written in the function itself, not in a helper that takes `&p` (an address-taken `p` chains the two pointer copies through cse, so they overlap). Each digit goes through one temporary (`t = p++; *t = hexDigits[hi];`), and the byte is a block-local `register unsigned b __asm__ ("r7") = uc;` reduced in place (`b -= hi * 16;`): a plain local is tied to `uc` and both become one global pseudo, which takes the first free register instead of the one local-alloc picks after the pointer copy. The digit lookup is written out; through an inline `char f(unsigned n)` the pinned value is copied first (`mov r7,r1; sub r2,r1`). `"%s"` (`0x486d8`) is its hidden global, shared with `GCFString_Unescape`.
+- **Every call-saved register from one point on is one higher than ours, and the last value is spilled although a register looks free**: a pseudo conflicts with a
+  later one that the code never shows next to it. Look in the `;; N conflicts` lists for the pair that has to clash, then for one variable that takes both
+  results (`result = finder.init(1); if (!result) { ... result = finder.findFirst(...);`). A `count` in the same register in three blocks was one function-level
+  variable too, which also makes the subtraction work in place (`CNavVersionTelegram::encode`, 99 to 0).
+- **A flag that sits in `r0` where ours takes another scratch register**: it is also the function's return variable (`status = object->read(...); else status = false;
+  return status;`). The missing `m_check = 0` of a trace object's destructor says the same thing: flow deletes that store only when the function has a single
+  return point (`CGLoader::startLoadJob`, 43 to 7; the order of the initialisers gave the rest).
+- **A reader whose data pointer and bit buffer stay in registers although several inline `asm` steps change them**: the steps are macros on the locals, not inline
+  functions with reference parameters, which put both into the frame. `rotcl` right behind a `tst` is always such an `asm` (`CNavTreeReader::selectPoint`, 909 to 0).
+- `movt; negc; and; extu.b; tst` where the firmware has two branches to one label: nest the two tests (`if (a <= n) { if (b) { ... } }`) instead of `a <= n && b`
+  (`CNavTreeReader::selectQuadrant`).
+- **Scratch registers rotated by one, one value in `r0` that ours puts in `r7`**: the value has a copy preference for `r0`, because the same variable takes a call result
+  in another branch (`start = readLong(entry);` in one arm, `start = byte << 8 | ...; start += base;` in the other). A pointer that takes the register the base
+  had before it (`r3`) is the base variable reused: `data = house->m_base; ... data = house->m_next + 1;` (`xacGetFirstHouse`, 23 to 11 to 0).
+  `alloc order` and preferences are in the `-dg` dump; `regs_someone_prefers` explains why a free `r4` is skipped.
+- When a priority tie is down to "N insns are missing in the live range", insert `__asm__("");` N times at each statement by script (9 seconds for 140 compiles). It shows
+  whether the count is right and is the fallback if no source form gives it (`xacParseHouse`, two of them behind the label, 12 to 0).
+- **A member's address kept in one spill slot over the whole function, ours forms it again in a later loop**: declare the reference once and use it from there on, in
+  every statement; a script that tries the declaration ahead of each top-level statement finds the place in 5 seconds (`CGProvider::overviewBoxAndScale`, 111 to 11).
+  A maximum of two doubles with the compare the other way round is `!(b > a) ? a : b`. A scorer must also resolve `mova` constants: this one hid `-1.0`
+  behind a `0.0` until `clscheck.py` looked at the bytes.
+- Float blocks: replay the firmware's arithmetic register by register before ordering statements. It shows the real expressions
+  (`-a * b / c` negates first, `-(a * b) / c` last) and which sums exist as locals of their own. Then load every matrix element
+  into a local, in the firmware's load order, and let a hill climb move whole statements.
+- Two swapped argument moves at a single call can mean another parameter order in the declaration: a `float` takes the same
+  register at any position, so `set(value, row, column)` and `set(row, column, value)` differ only in the order of the moves.
+- Scratch registers that are the right ones but shifted from some point on ("rotated") come from reload: it hands out its spill
+  registers in turn, so the first shifted load tells how many reloads the code before it made. In the `greg` dump list the
+  `reload_reg_rtx` of the instructions ahead of it and look for the one whose choice was blocked in the firmware. Usually another
+  value was live there, as when two assignments in the preceding loop are swapped.
+- A spilled index with `mulu.w` and no `extu.w` is an `unsigned short` variable: it is kept widened, so nothing is extended.
+- Mixed `m_width` and `width()` in a draft hides matches: the field and the accessor give different address reuse. Try the
+  accessor, a named predicate of the class (`size.isUnset()`) and the open condition for each spot on its own.
+- `bool` against `int` as the return type of a one-line predicate decides whether cse carries the tested register on as a zero.
+  An unexpected zero reload in one place can come from another place that shares the zero pseudo: list its uses in `lreg`.
+- Drafts that include headers from a drafts folder score against old declarations. Point them at `src/` first.
+- The scheduler moves a load across a store to a local array only while the alias check knows the array. A `struct` member in
+  the element type or a `float *` into it loses the name; a plain `float a[n][2][3]` keeps it.
+- A product computed twice in the firmware and once in ours: cse carries it along its path until a variable in it changes, also
+  in a skipped block. The source had two variables, a count it increments under a condition and a copy it indexes with.
+- A spilled parameter or local that the firmware loads ahead of stores through pointers, where ours loads it after them, was
+  declared `const`: its spill slot is marked unchanging and conflicts with no store. `const` on the parameters of the
+  definition alone took a function from 48 differing lines to 11.
+- Stack arguments that the firmware computes and stores one by one, where ours computes them all first and then stores, are
+  plain expressions in the call. Inline accessors as arguments are evaluated ahead of the first store, which takes more
+  registers; one such call can add a reload register and shift the scratch registers of the whole function.
+- `table[i]` on a global pointer: with the table in a local inside the loop (`const T *table = records; ... table[i].m_x`) the
+  index is loaded first and the product is added to it. `T *record = &records[i]` or `table + i` adds the other way round and
+  needs one scratch register less, which shifts all the others.
+- Both arms of an `if` build the same rectangle, and the firmware has its terms ahead of the branch but the `+ 1` of width and
+  height in each arm: the source takes the size from corners, `right - left + 1`. Code hoisting moves one level at a time, so
+  the difference goes ahead of the branch and combine turns it back into the width. With `width + 1` the sum is hoisted.
+- Two stack arguments whose loads both come before the first store were passed by value: named locals or helpers that return a
+  value for both of them. With one local only, its load and store stay together.
+- A register that holds zero from the prologue on and is used only in the first test of a loop is another variable set to 0
+  ahead of the index, such as a result the loop body assigns: cse takes the older zero for the test.
+- A loop exit with the increment in its delay slot (`tst; bt.s end; add #1`) had the increment ahead of the test in the source:
+  `while (i < n) { ... i++; if (!ok) break; }`. With `for` and `break` the slot stays empty.
+- A loop that keeps the byte offset `i * size` in a stack slot and adds the base at each use has `list->m_entries[i].m_name`
+  written out every time. An accessor, an entry reference or a named pointer makes the loop pass step pointers instead.
+- **A by-value struct argument read through `list[...]`**: written directly as `f(list[i])` the stack copy comes first, with a named local its address
+  gets a register across the calls. A small inline accessor that returns the element by reference (`f(edgeAt(list, i))`) gives a hidden copy whose
+  address is rebuilt at each use. If a random mutation run finds that splitting out an index helps, an inline function with that index as its
+  parameter is the likely source (`CG3DBrunnel::collectKnots`).
+- **Search the tree for the same method name in sibling classes before drafting.** Classes generated from one template (`sendStringArray` of the five
+  `gcf` control APIs) share the body: a matched sibling gave the flag variable, the loop condition and the statement order that register-only tries
+  had missed. Assign every call's result to the shared `rc` too (`rc = f(list); if (rc)`), it settles which variable gets the lower register.
+- **`mulu.w` in the original, `mul.l` in ours for `array[index]` with an `unsigned short` index**: an index inside an address expression
+  (`p->m_items[i].m_x`) is expanded as part of the address, with a 32 bit multiply. Through an inline accessor that returns the element or the field by
+  reference and takes the index as `unsigned short` (`p->item(i).m_x`) the multiply is expanded on its own and stays 16 bit.
+- **Address of an object formed before an argument is loaded, but dereferenced after it**: the call sits in an inline function that takes the object
+  by reference and the value as a parameter (`readName(data[i], index)`), not in `data[i].geometry()->name(index)` (`CGMapNameCollection::nextName`).
+- **Block order wrong with every instruction right: check the attributes of the called functions.** At `-O2`/`-O3` the static branch prediction marks a
+  block with a call as unlikely, but not a call to a `const` or `pure` function. Declaring `__get_errno_ptr` `const` moved the `errno` arm of a retry loop in
+  front of the loop head (`CLibResMgr::receive`). Force each prediction with `__builtin_expect` first to see which branch has to change, then look for its cause.
+- **Which `case` comes first in the source** shows in the scratch registers of the call addresses: reload hands them out in source order, before the
+  blocks are moved.
+- Arguments of a long call computed in the wrong order, with different reload registers all over the function: read byte
+  members through inline accessors that return `int`. The value is then a pseudo of its own, set before the pushes. A key
+  packed from two bytes returned as `unsigned short` also turns the order of the two loads (`netServiceSendMessage`).
+- One store scheduled too early into the wait for a spilled address: sched2 may pass a store over another when both are
+  named members of the same object. Written through a reference or pointer (`unsigned char &count = m_count; count = 4;`)
+  the stores may overlap for the compiler and keep their order. `-fsched-verbose=6 -dR` lists the dependences.
+- Two instructions ahead of a call swapped, one of them a load: sched2 breaks a tie by the number of dependent instructions,
+  and a load depends on every later call but a `const` or `pure` one. Declare the called name function
+  `__attribute__((const))` (`dumpAttributes`).
+- An offset added in a register of its own (`mov.w =516,r9; add r9,r1`) where a member address would be folded into one
+  constant: the pointer is converted to a second base class at that offset. Declare it with multiple inheritance
+  (`CPhonebookDeviceBlock::registerProperties`).
+- A branch with its delay slot filled from the target in the firmware and from the fall-through (`bt` without `.s`) in ours:
+  the branch was predicted the other way. A test of a pointer variable counts as "not null" (81%), a test of the member it is
+  loaded from does not. Test the member and take the local or reference inside the block (`CGMapStylePOI::drawIcon`); `-dB`
+  prints the heuristics.
+  The same reading backwards tells which tested value was a local pointer: compare the two `bt`/`bt.s` forms of a chain of
+  null tests one by one (`respIntegrityVersionRead`: the value, not the list entry).
+  A pointer read through an accessor that returns it has the hint too; `int isEmpty() { return image() == 0; }` does not
+  (`CGMapNameLine::releaseImages`).
+
+## One variable for several values (08f45d38)
+
+- A register that nothing uses, with every later register shifted by one, can be the trace of a reused variable: `SotWayPoint *wayPoint` declared
+  once for three loops crossed a call in the first, so it owned `r8` in the last too, where reload replaced its only use by `r0`.
+- Two values that sit in the same register pair at different times (`limit` and the right product in `r8`/`r9`) were one `long long` variable set
+  twice; separate variables get separate pairs.
+- A `long long` local set twice in one block goes to the global allocator (local-alloc takes only registers that die once), after which reload may
+  leave only one half behind: a lone `mov #0,r8` before the call and `mov r8,r4` after it was `length = a + b; length = squareRoot(length * c);`.
+  Look which earlier value sits in the same register pair and give both one name (08f47438).
+- A store that must come after a later load of another object at the same offset (sched2 keeps `store @(8,r9)`, `load @(8,r8)` in source order) was
+  an assignment inside the expression: `squareRoot(own.m_length * (other.m_length = squares))` (093a2b8c).

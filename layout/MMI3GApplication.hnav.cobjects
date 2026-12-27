@@ -1196,6 +1196,7 @@ split src/MMI3GApplication/bt/CBTSmallTraceNosibLeft.cc
 split src/MMI3GApplication/bt/CGBluetoothDevCtrlLookup.cc
 split src/MMI3GApplication/bt/CGBluetoothDevCtrlTestCommands.cc
 split src/MMI3GApplication/bt/CGBluetoothDevCtrlTestListener_processEvent.cc
+split src/MMI3GApplication/bt/CGBluetoothDevCtrlTest_dumpAttributes.cc
 split src/MMI3GApplication/bt/CBthsSMSProxyLeft.cc
 split src/MMI3GApplication/bt/CBTSmallLeft.cc
 split src/MMI3GApplication/bt/CBTSmallFwd.cc
@@ -4136,6 +4137,7 @@ split src/MMI3GApplication/telephony/CSGTelephonyDevicePhoneClientMessages.cc
 split src/MMI3GApplication/gcf/Ctemicmicrophoneapi.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_ref.cc
 split src/MMI3GApplication/gcf/CtemicBthsCtrlApi.cc
+split src/MMI3GApplication/gcf/CtemicBthsCtrlApi_sendStringArray.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_entries.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_lists.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_addressbook.cc
@@ -4474,6 +4476,8 @@ split src/MMI3GApplication/nav/CGraIZCollector_link.cc
 split src/MMI3GApplication/nav/CGraIZCollector_insertVector.cc
 split src/MMI3GApplication/nav/CGraIZCollector.cc
 split src/MMI3GApplication/nav/SotTimeReducer_replace.cc
+split src/MMI3GApplication/nav/SotTimeReducer_isUniform.cc
+split src/MMI3GApplication/nav/SotTimeReducer_isInRange.cc
 split src/MMI3GApplication/nav/SotPositionQueue_input.cc
 split src/MMI3GApplication/nav/SotPlotOutput.cc
 split src/MMI3GApplication/nav/SotHistory_command.cc
@@ -4509,6 +4513,8 @@ split src/MMI3GApplication/xaclib/xacBorders.c
 split src/MMI3GApplication/xaclib/xacHouseNumber.c
 split src/MMI3GApplication/xaclib/xacHouseVectors.c
 split src/MMI3GApplication/xaclib/xacHouse.c
+split src/MMI3GApplication/xaclib/xacGetFirstHouse.c
+split src/MMI3GApplication/xaclib/xacParseHouse.c
 split src/MMI3GApplication/xaclib/xacMixSearch.c
 split src/MMI3GApplication/xaclib/xacViaLimit.c
 split src/MMI3GApplication/xaclib/xacVia.c
@@ -6394,6 +6400,7 @@ split src/MMI3GApplication/lwt/CLwtPoiRouteSearcher_search.cc
 split src/MMI3GApplication/lwt/CLwtPoiDatabase_openTile.cc
 split src/MMI3GApplication/lwt/CLwtPoiCategorieSpeller_build.cc
 split src/MMI3GApplication/lwt/LocationDescriptionTransformer_getNids.cc
+split src/MMI3GApplication/lwt/LocationDescriptionTransformer_refine.cc
 split src/MMI3GApplication/lwt/LocationDescriptionTransformer_transform.cc
 split src/MMI3GApplication/nav/CLwtGeoIndexSearch_dtor.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfo_getters.cc
@@ -7790,6 +7797,7 @@ split src/MMI3GApplication/gcf/Ctemicphoneapi.cc
 split src/MMI3GApplication/gcf/CbssGapApi_services.cc
 split src/MMI3GApplication/gcf/CbssGapApi_linkPolicy.cc
 split src/MMI3GApplication/gcf/Ctemicbluetoothdiagnoseapi.cc
+split src/MMI3GApplication/gcf/Ctemicbluetoothdiagnoseapi_integrityVersion.cc
 split src/MMI3GApplication/gcf/Ctemicbluetoothdiagnoseapi_dtor.cc
 split src/MMI3GApplication/gcf/Ctemicphoneapi_responses.cc
 split src/MMI3GApplication/gcf/Ctemicphoneapi_callList.cc
@@ -9628,6 +9636,7 @@ split src/MMI3GApplication/ndr/CNdrPresCtrl.cc
 split src/MMI3GApplication/ndr/CNdrServiceClientBase_onMessage.cc
 split src/MMI3GApplication/ndr/CNdrServiceProxy.cc
 split src/MMI3GApplication/ndr/CLibResMgr.cc
+split src/MMI3GApplication/ndr/CLibResMgr_receive.cc
 split src/MMI3GApplication/ndr/CLibSocket.cc
 split src/MMI3GApplication/ndr/CLibNdr.cc
 split src/MMI3GApplication/ndr/CInfoXMessage.cc
@@ -10077,7 +10086,9 @@ split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_update.cc
 split src/MMI3GApplication/mapviewer/CGMapNamePainter_buffers.cc
 split src/MMI3GApplication/mapviewer/CGMapCollisionGrid.cc
 split src/MMI3GApplication/mapviewer/CGMapNameIconWithText_hit.cc
+split src/MMI3GApplication/mapviewer/CGMapNameIconWithText_textRect.cc
 split src/MMI3GApplication/mapviewer/CGMapNameLine_hits.cc
+split src/MMI3GApplication/mapviewer/CGMapNameLine_releaseImages.cc
 split src/MMI3GApplication/mapviewer/CGMapNamePainter_corners.cc
 split src/MMI3GApplication/mapviewer/CGMapNameLine.cc
 split src/MMI3GApplication/mapviewer/CGMapNameArray.cc
@@ -10136,6 +10147,7 @@ split src/MMI3GApplication/mapviewer/CGGRTileRenderer_draw.cc
 split src/MMI3GApplication/mapviewer/CGGRTile_buffers.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGL_tiles.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGL_dtor.cc
+split src/MMI3GApplication/mapviewer/CGGROpenGL_knownTiles.cc
 split src/MMI3GApplication/mapviewer/CGGlobeRenderer_dtor.cc
 split src/MMI3GApplication/mapviewer/CGGlobeRenderer_surface.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelSegment_textureCoords.cc
@@ -10154,6 +10166,7 @@ split src/MMI3GApplication/mapviewer/CGGROpenGL_references.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGL_options.cc
 split src/MMI3GApplication/mapviewer/CGGlobeTextureEntryList.cc
 split src/MMI3GApplication/mapviewer/CGSkyRenderer_draw.cc
+split src/MMI3GApplication/mapviewer/CGSkyRenderer_drawBands.cc
 split src/MMI3GApplication/mapviewer/CGSkyRenderer_texture.cc
 split src/MMI3GApplication/mapviewer/CGGlobeArea_intersect.cc
 split src/MMI3GApplication/mapviewer/CGGlobeRenderer_level.cc
@@ -10286,6 +10299,7 @@ split src/MMI3GApplication/mapviewer/CGMapStyleCity.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleTopTarget.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleTMC_icons.cc
 split src/MMI3GApplication/mapviewer/CGMapStylePOI_icons.cc
+split src/MMI3GApplication/mapviewer/CGMapStylePOI_drawIcon.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleManeuver_texture.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleStreetSign_icons.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleTopTarget_draw.cc
@@ -10739,6 +10753,7 @@ split src/MMI3GApplication/mapviewer/CGHydraWrapper.cc
 split src/MMI3GApplication/mapviewer/CGLayerErrorTimer.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleStreetHandler.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleStreetRules.cc
+split src/MMI3GApplication/mapviewer/CGMapStyleStreetRules_add.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleStreet.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleStreet_update.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleStreet_names.cc
@@ -10899,6 +10914,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameManager_requests.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection_lists.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection_names.cc
+split src/MMI3GApplication/mapviewer/CGMapNameCollection_nextName.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleRoute.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_update.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleArea.cc
@@ -10940,6 +10956,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameManager_items.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_nearest.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_pois.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_reposition.cc
+split src/MMI3GApplication/mapviewer/CGMapNameManager_beginPositions.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_find.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_finish.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection_signs.cc
@@ -11003,6 +11020,7 @@ split src/MMI3GApplication/mapviewer/CGRouteData_update.cc
 split src/MMI3GApplication/mapviewer/CGRouteViewControl_cards.cc
 split src/MMI3GApplication/mapviewer/CGRouteData_flags.cc
 split src/MMI3GApplication/mapviewer/CGProvider_viewport.cc
+split src/MMI3GApplication/mapviewer/CGProvider_overviewBoxAndScale.cc
 split src/MMI3GApplication/mapviewer/CGRouteSetting_setSegment.cc
 split src/MMI3GApplication/mapviewer/CGMapHydraClient_processEvent.cc
 split src/MMI3GApplication/mapviewer/CGTmcRowRanges.cc
@@ -11090,6 +11108,7 @@ split src/MMI3GApplication/mapviewer/CGGR2DRenderJob.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_surface.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_projection.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_projection.cc
+split src/MMI3GApplication/mapviewer/CG25DRenderer_renderCityModel.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_groups.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_groupList.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_tileList.cc
@@ -11285,6 +11304,7 @@ split src/MMI3GApplication/mapviewer/CGSceneryTile_meshes.cc
 split src/MMI3GApplication/mapviewer/CGCityTransparentBuildings.cc
 split src/MMI3GApplication/most/HBNalSys.cc
 split src/MMI3GApplication/most/HBNal.cc
+split src/MMI3GApplication/most/HBNalSendMessage.cc
 split src/MMI3GApplication/most/HBNalRun.cc
 split src/MMI3GApplication/most/HBNalCallbacks.cc
 split src/MMI3GApplication/nav/CSensorWheel.cc
@@ -11307,6 +11327,7 @@ split src/MMI3GApplication/nav/CSensorGps_position.cc
 split src/MMI3GApplication/nav/CSensorPhalanx_store.cc
 split src/MMI3GApplication/nav/CSensorPhalanx_motion.cc
 split src/MMI3GApplication/nav/CGyroKalman_trace.cc
+split src/MMI3GApplication/nav/CSensorWheel_addCounts.cc
 split src/MMI3GApplication/nav/CSensorWheel_update.cc
 split src/MMI3GApplication/nav/CSensorWheelMotion_add.cc
 split src/MMI3GApplication/nav/CSensorPhalanx_gyro.cc
@@ -11328,6 +11349,9 @@ split src/MMI3GApplication/nav/CPagerRequest.cc
 split src/MMI3GApplication/nav/CHouseSearch_area.cc
 split src/MMI3GApplication/nav/CLimDescriptions.cc
 split src/MMI3GApplication/nav/characterText.c
+split src/MMI3GApplication/nav/CNavVersionTelegram.cc
+split src/MMI3GApplication/nav/CNavTreeReader_selectQuadrant.cc
+split src/MMI3GApplication/nav/CNavTreeReader_selectPoint.cc
 split src/MMI3GApplication/navcore/acbs/sortSwap.c
 split src/MMI3GApplication/navcore/acbs/startConfiguration.c
 split src/MMI3GApplication/navcore/acbs/consoleKey.c
@@ -11558,6 +11582,7 @@ split src/MMI3GApplication/mapviewer/CG2DRenderer_render.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnel_addSegment.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnel_addStrips.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnel_addRoute.cc
+split src/MMI3GApplication/mapviewer/CG3DBrunnel_collectKnots.cc
 split src/MMI3GApplication/mapviewer/CG2DRenderer_highlight.cc
 split src/MMI3GApplication/mapviewer/CG2DRenderer_finishRender.cc
 split src/MMI3GApplication/mapviewer/CG2DRenderer_draw.cc
@@ -11606,6 +11631,7 @@ split src/MMI3GApplication/mapviewer/CGMapProjection_update.cc
 split src/MMI3GApplication/mapviewer/CGCityModelRendererBase_update.cc
 split src/MMI3GApplication/nav/gra_iz_intersection.cc
 split src/MMI3GApplication/nav/gra_plot_sides.c
+split src/MMI3GApplication/nav/gra_plot_extendWay.c
 split src/MMI3GApplication/nav/gra_plot_iz.c
 split src/MMI3GApplication/mapviewer/CG3DRenderer_texturedFaces.cc
 split src/MMI3GApplication/nav/scoutTreeImprove.cc
