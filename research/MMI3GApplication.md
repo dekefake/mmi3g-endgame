@@ -4388,11 +4388,6 @@ Differences are the number of instructions of the best draft that differ.
 - `08e2676c` (`responseLI_ValueListGet`): right size (211), 41 lines. The handle, `this` and the start index sit in other registers. Best with
   the size read before the option count and the option set outside the loop.
 
-- `CGSceneryData::traceCoverage` (08d195a0), 13 lines: `distance << 5` is computed before the visibility test of the previous
-  argument, GCC computes it after. Everything else is the same with the visibility flag kept in memory (a one-element array;
-  a plain int merges `priority || isVisible` into an `or`), the entry built by `hbMapEntry` and passed through an inline
-  `find(const Entry &)`, `(areas - i) << 1` as the distance and the image bounds taken from the map entry. Tried: the shift in
-  its own variable (moves registers), const variables, an inline colour helper, `margin - 1`.
 
 - `CGPathStepperBase::setPath` (08d03dac), registers only. With standard flags the address of the second normal coordinate (8(r14)) stays
   in r4 for the whole function where the original forms it at each use; `-fno-caller-saves` fixes that and leaves r2/r3 and r4/r7 swapped
