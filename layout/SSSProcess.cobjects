@@ -644,6 +644,7 @@
 080960cc src/SSSProcess/saip/SAIP_ActivateSendRecogDataCB.c
 080967b4 src/SSSProcess/saip/SAIP_InitDevices.c
 08096900 src/SSSProcess/saip/SAIP_InitPdb.c
+08096a64 src/SSSProcess/saip/SAIP_InitMode.c
 08097d58 src/SSSProcess/saip/SAIP_TraceError.c
 08097e44 src/SSSProcess/saip/SAIP_TraceInfo.c
 08097f30 src/SSSProcess/SAIP_1189.c

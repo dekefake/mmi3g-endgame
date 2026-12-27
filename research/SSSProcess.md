@@ -145,14 +145,6 @@ live length` from a `-dl -dg` dump.
   overrun counter of the thread in stack slots 112 to 120 and gives every helper's `saip` copy a register; ours keeps the
   thread's `saip` in r11 and spills the helpers' copies and results, eight bytes more frame. A parameter typed
   `struct Saip *`, a `const` local, `while` and `for (;;)` loops change nothing.
-- `SAIP_InitMode` (`08096a64`): 199 of 1983, long runs identical. Inlined: SSE setup (BSD file loader into a 28 byte
-  table of up to three files, recognition and hands-free mode setters, the post configuration file loader with the SSE
-  message helper), converter setup (three channel control parameters with limits 50000 and 2000) and the result buffer.
-  It needs early `return ret;` with `ret = 6;` set once before the eight configuration reads (an `else if` chain with
-  `ret = 6` in each arm is 550), `(rec | ref)` for the echo switches, `size != fread(...)`, and
-  `saip->f148 = saip->f140 == 22050 ? (unsigned int)saip->f144 >> 1 : saip->f144;` (a temporary is 398). Left: the original
-  loads `ret = 5` and `ret = 4` into r9 and jumps to one exit, the zero inits of the SSE setup and the converter setup use
-  other registers and orders, `ret` and the file handle of the post file loader are r10/r11 against r11/r10.
 - `DSR_TextEnroll` (`08067f50`, 4 KB): a first draft has the calls in order and nothing aligned (2030 instructions against
   1995, a larger frame). GCC does not inline the tail helpers of that draft at `-Os` (they compile only with `always_inline`), so
   the original has the tail written out at each site, and its failure paths share exits (`SS_FreePath` and `DSR_ERROR`)
