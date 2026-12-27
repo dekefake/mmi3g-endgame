@@ -1411,7 +1411,7 @@ they wait for a separate agent with a fresh approach.
   declared `__attribute__((weak))`, or the dynsym binding changes. `FUN_081638e4` really starts at 0x81638e0. Event
   create needs its error block as `if (0) { fail: ...; }` before the success path; event wait writes each timeout exit
   inline so they cross-jump. Left in asm:
-  `FUN_08160c80` (double-precision display timing), `FUN_081600c0`, `FUN_08160e80`, `FUN_08161a20` (large).
+  `FUN_081600c0`, `FUN_08160e80`, `FUN_08161a20` (large).
 - 0x81641c0-0x8165fe0: thread/timer members of CNvThreadingQnx (labelled member declarations), the
   `std::map<int, NvThreadInfo*>` instance built the `nv_dev_factory.cc` way, and the NvThreadingClasses.cpp wrappers
   (CNvMutex, CNvAutoLock, CNvEvent, CNvSemaphore) as plain labelled functions. `!(it == end())` instead of `!=`;
