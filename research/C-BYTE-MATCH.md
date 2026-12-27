@@ -14754,3 +14754,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   - bb-reorder's trace ends ahead of any block of several predecessors that is no longer than a far jump (22 bytes with PIC), and it copies that block later.
   - The rename picks go up through the unused registers in RTL order, so they date a block: `return dst` picked the register between the loop's
     header and its body, so its label stood there (`goto loop; end: ...; return dst; loop: do {`).
+- **A spilled address read back from its slot where the original still has it in the register**, in a chain of compares: read that field through an inline
+  getter on both sides (`hourOf(&mGps) == hourOf(g)`), which loads the first value before it forms the second address. One
+  zero register for the `short` stores and another for the `int` ones: `a = b = c = 0;` (ndr's `CGpsCheck::Set2`, 121 to 0).

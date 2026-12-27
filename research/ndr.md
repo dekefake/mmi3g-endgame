@@ -402,12 +402,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the attribute parameter (12-byte frame, ours 8). `int cnt = n;` ahead of the first `size()` call gives the raw arm's order. The
   parameter gets its own slot when it is copied to a local and a label joins behind the null tests (`int bad = 0; if (...) bad = 1; if
   (bad) return -1;`), but then the raw arm moves inline and `off` is spilled too; references and accessors tried.
-- `CGpsCheck::Set2` (0x8079a30, draft `src/ndr/park/GpsCheck.cc`, the GPS record with the same-time watchdog and
-  the position extrapolation): two parenthesised `&&` pairs keep `fold` from joining the time compares, and a `short` zero for the
-  last three time stores gives everything with the file's own flags but the same-time block (8 registers, one load): reload
-  puts `&mGps.m_hour` in r1, where the `&g->m_hour` that follows overwrites it, so ours loads it back from its slot, and those three
-  stores use a second zero (r7) in the original. Compare orders, zero-store orders and setters, argument forms and all flag
-  pairs tried.
 - `getTime` (`0x804370c`, qtime `nsec` divided, `ClockTime_r` fallback; draft `src/ndr/park/getTime.cc`): 39 of 72,
   5 lines, all order. The original has no `mov #0,r7` moved up into the first `bt.s` slot and loads `ns` before the
   zero in the second call. `-fno-if-conversion2` leaves 2 of 72 (the load order), `-fno-crossjumping` only the merged
