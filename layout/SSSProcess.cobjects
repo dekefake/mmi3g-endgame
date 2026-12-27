@@ -954,6 +954,7 @@
 080aa388 src/SSSProcess/starrec/DsrParam_ParseContinuous.c
 080aa3c4 src/SSSProcess/starrec/DsrParam_ParseSwitch.c
 080aa430 src/SSSProcess/starrec/Text_Join.c
+080aa4e4 src/SSSProcess/starrec/DsrParam_ScanValuesV.c
 080aacb0 src/SSSProcess/starrec/DsrF_GetParam.c
 080aadb8 src/SSSProcess/starrec/DsrParam_ScanValues.c
 080aae2c src/SSSProcess/EncoderWbe11_1528.c

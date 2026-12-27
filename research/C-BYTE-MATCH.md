@@ -14737,3 +14737,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   copy (`owner = list`) must survive cse and be allocated before the next one. Lengths decide it: guards between two copies
   lengthen only the first, an equal priority goes to the variable declared first.
 - When an old draft's masked score hides a wrong jump target, check every guard's target: labels are masked in the compare.
+- Reload's scratch registers take turns (`r2, r6, r0, r2, ...`), so equal `switch` arms differ in their registers and only arms
+  that are a whole turn apart merge completely. An arm that differs by one turn from ours says that another, separately
+  written case stood in between and was merged without a trace (`case 8: *va_arg(args, int *) = *(int *)value;` beside `case 2:`).
+- `bra; mov #0,rX` at the end of some arms, `mov.l; bra; nop` in ours: `sh_reorg` puts a label in front of a near `bra` and sends
+  a far conditional branch over it. Look where that far branch goes: to a shared `ret = 0` at the very end means that all
+  successful cases `break` and only the failures `goto done`.

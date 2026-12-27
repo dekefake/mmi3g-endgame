@@ -61,11 +61,12 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   the maximum of `count` and `pause` as an `if`/`else`, `rec->segBlockSize * 500` for `blockMs`, states 0, 3, 5 and 7
   as an explicit empty case. Ruled out: `rec` as the parameter, `const`/`register`, `for (;;)`, other types or
   splits of `blocks` and `pause`.
-- `SSDsrEnroll_StorePattern` (`080655f4`): exact flow with single `else if` guards, `len += 2; len += strlen(extension);`, `path` freed inside
-  the `else`, and both prompt lookups written `if (LookUp(...) != 0) ret = 0; else ...`, which keeps `enroll + 64` in one register. Left:
-  the original spills `path` and `rulename` and has `number` in r13, ours `path` in r11 and `number` in the frame. `path` (10 references
-  over 195 insns, 0.154) must fall below `number` (0.118); a doubled life, as from a first set to a constant, would do it, but a
-  `path = 0` anywhere stays as a store or is dropped before allocation. No help: `const` parameters, `len` forms, doubled calls.
+- `SSDsrEnroll_StorePattern` (`080655f4`): 5 lines at exact size. `path == 0 || strcpy || strcat || strcat` in one test, `path` tested before its
+  free, the prompt removal written three times (after `lastPattern == 0`, a failed compare, `rulename == 0`) and two folded guards
+  after `GetFileName4Rule` (they end the cse path, so `enroll + 64` is computed again). `path` must have a doubled life to be spilled:
+  with `path = 0` in the `len == 0` arm and the free after both arms everything fits except that store itself (and the arm's jump),
+  and `strcpy` takes `path` from `r0` where the original reads the slot, as if a label stood before the call. No help: `&path` helpers for
+  the allocation or the free, a copy for the free, `path = 0` at the top, the removals merged with `goto`.
 
 - `Spellm_TwoListMatch_Step2` (`080d9d70`, spellm): exact size (1960, down to 154 of 980 halfwords). Chaining `tlm->positions = tlm->rows = tlm->bitPositions = 0;`, `row = -1; bitpos = 0; value = -1; first = 1; scores = tlm->scores;`, `if (tlm->nrows == tlm->maxRows)`, and splitting `bitpos += bits[code];` before `skipLow2` fixes `row` (r13) and `bitpos` (r12) at exact size; remaining are `code`/grown-list bases r8/r9 swap (`code` has 26 refs vs 32 needed), `Step1` `spellm` r8->r11 copy, store order at `0x48a`, and row compare at `0x59c`. Ruled out: duplicating `add` tail or whole `add` block, `for (;;)` skip/outer loops, `Step1` local `sp` copy/`void *` arg, `u32`/`u8` `code`, duplicating `readHigh`/`readLow`. Draft in the handoff as `Spellm_TwoListMatch_Step2.c`
 
@@ -128,11 +129,6 @@ live length` from a `-dl -dg` dump.
 - `PNet_AddPhases` (`08109a2c`): 1336 for 1328 bytes, frame and flow match. The original spills through r0-r3 and r7, ours
   through r0-r2, which turns the reload rotation everywhere; the pronunciation loop ends `mov.l; bra test; tst` where ours
   has the load in the slot. Ruled out: for/while/do forms, volatile, a separate loop variable (closest), types of the mask.
-- `DsrParam_ScanValuesV` (`080aa4e4`): 1984 for 1996 bytes. The original holds the result in r12 and the list pointer of
-  the pattern query in r13, ours swapped (the list pointer's allocation priority 0.157 must fall below the message
-  pointer's 0.143), and case 7 of the static switch keeps its own va_arg head at `080aabf4`. Ruled out: error variables
-  per arm, `ret = 0` per case, order of the two stores, ident lookup as inline helper (any
-  parameter order), `switch` or one result variable in the inlined helpers, a second `Text_Join` arm that cross-jumps.
 - `MatcherGetResult` (`0807d9cc`, inlines the text and TEF store helpers): size right (6184), main body and text helpers
   match. In the two TEF helpers the original spills the `matcher + 64` pointer (slot 320) and keeps `&ortho` in r13,
   `&language` in r12 and `&region` in r9; ours keeps `matcher + 64` in r12 (priority 0.125, must fall below about 0.08).
