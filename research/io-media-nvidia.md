@@ -1147,15 +1147,11 @@ they wait for a separate agent with a fresh approach.
   (tick 0 from the first block) and `close` r3 where the original has r3/r11, which needs r0-r7 picked once before
   it, as if the arm came after the copy block in insn order; that arm behind a `goto` after the function body
   changes global allocation (117), the label-arm sweep gives 17-119; hp6: the heads failure arm after the copy block (a `goto nomem` inside the init arm, both failure arms after the success return, or the count test and the allocation in one `||`) keeps one more callee-saved register (117-119), and without `-fno-strict-aliasing` the int/long field sweep stays at 97; hp20: one- and two-statement moves of the copy block stay 17-23; hp29: `close` returning `int` as in `nvma_destroy.cc` 58, the heads allocation and copy block as a `static inline` helper (not inlined at -O2; `always_inline` 104-107), and strict aliasing with a virtual base on `nvma_dev` or `nvma_rec` 17 (strict alone 97); hp33: `rno.py` reproduces every pick; seven chains differ by tick only, starting with the heads failure arm (the original's `close` address in r11 and `free` in r3, ours r3/r0), and no block order of `rno.py --orders 2` fixes any of them), **Hard-parked.** Rounds m3, m5, m8, m9, m10, m11, m12, hp6, hp15, hp20, hp23, hp29. `FUN_081504e0` (`nvma_rm_sync.c`, 39: `send` through a local function pointer, `-fno-cprop-registers`, plain
-  strict aliasing and the `n[]` stores reordered by a sweep; the 54 notes below are from before) and **Hard-parked.** Rounds m4, m7, m8. `FUN_081505c0`
-  (`nvma_rm_ops.c`: constants kept in r14/r8; the sync draft's flags give it 81; m4: the original has `m` at
-  the frame base and `n` above it, every declaration order is 75-83; m7: `m` then `n` declared, `f` in the
-  failure block, gives the original's frame, m@0, n@32, f@68, at 76; left, the original saves r8-r14 where ours
-  saves r8-r12: two more pseudos live across the first send, and regrename then uses r8/r9 for the second
-  block's `client`/`handle` loads; m8: `n` or `f` as an initializer list, 108 and 91). `park/nvma_rm_sys_alloc.cc` is a
-  clean rewrite at 57 (a `volatile` limit, no expect on the second failure): `size` is unsigned, both failures share `ret = 0` and the offset and size are 32-bit pairs; that gives the
-  original's blocks and sizes. A 64-bit local that lives across the first send (there a zero) gives the r8-r14 save set; what
-  it holds in the original is open. In `FUN_081504e0`
+  strict aliasing and the `n[]` stores reordered by a sweep; the 54 notes below are from before) and `FUN_081505c0`
+  (`nvma_rm_sys_alloc.cc`, 12 of 112 halfwords, plain C, everything after the first send identical but one register): the r8/r9 pair the original
+  saves without a visible use is the 64-bit limit; `n.hi = limit64 >> 32` is folded to 0 only after register allocation. Left: the original has two
+  zeros in the first block, `offset` low in r3 and both high words in r1, and `n.hi` stored from the send's result (r0). With `m.offlo`, `m.offhi` as a
+  literal 0 or from a 64-bit offset 18 at best, store orders by climbing (about 90000 forms) none below 12. In `FUN_081504e0`
   `m.size` stored through `p = &m` gives the `@(24,r11)` stores and `if (!(d->flags & 2)) { second send }` the
   tail; left, ours keeps the `1` of `d->flags = 1` in r13 for `n[2] = 1` where the original rematerialises it and
   holds `0x85` and the send address instead (r14, r13). `-fno-gcse`, `-fno-thread-jumps`, `-fno-cse-skip-blocks`,

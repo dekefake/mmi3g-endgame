@@ -14988,3 +14988,6 @@ source indexes with the variable although its value is known there (`if (i == 2)
   (`int` or `void`) of callees and virtuals and the place of flag stores: what was ruled out before the split decides the rest now
   (io-media-nvidia `nv_spy_run.cc`).
 - **Script only changes that keep the meaning** (swaps of independent stores, dead writes, types): free mutation finds lower scores that are wrong code.
+- **Two callee-saved registers saved, never holding anything visible**: a 64-bit variable lived there. `hi = x64 >> 32` on a zero-extended
+  value becomes 0 only after global allocation, and the later passes drop the pair. Find the kind of value first with a placeholder
+  (`__asm__ volatile ("" : : "r" (q))`), then look for the C that needs it (io-media-nvidia `FUN_081505c0`, 57 to 12).

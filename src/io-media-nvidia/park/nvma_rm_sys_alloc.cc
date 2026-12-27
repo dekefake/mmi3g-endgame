@@ -12,8 +12,8 @@ struct nvma_alloc_msg {
     int parent;
     int handle;
     int flags;
-    unsigned offset[2];
-    unsigned size[2];
+    unsigned offlo, offhi;
+    unsigned szlo, szhi;
 };
 
 struct nvma_ctx_msg {
@@ -24,7 +24,8 @@ struct nvma_ctx_msg {
     int flags;
     int mem;
     int offset;
-    volatile u64 limit;
+    int limit;
+    int hi;
 };
 
 struct nvma_rm_dev {
@@ -35,25 +36,28 @@ struct nvma_rm_dev {
 
 int nvma_send(int op, void *msg, int len) __asm__("FUN_0815a4a0");
 int nvma_rm_free(int op, void *msg) __asm__("FUN_0815b060");
-
-int nvma_sys_alloc(nvma_rm_dev *d, unsigned size, int h, int obj, int flag) __asm__("FUN_081505c0");
-int nvma_sys_alloc(nvma_rm_dev *d, unsigned size, int h, int obj, int flag)
+int nvma_sys_alloc(nvma_rm_dev *d, unsigned long size, int h, int obj, int flag) __asm__("FUN_081505c0");
+int nvma_sys_alloc(nvma_rm_dev *d, unsigned long size, int h, int obj, int flag)
 {
     nvma_alloc_msg m;
     nvma_ctx_msg n;
     int ret;
-    u64 zero = 0;
-    size = ((size + 0xfff) & ~0xfff) - 1;
+    unsigned limit = ((size + 0xfff) & ~0xfff) - 1;
+    long long limit64;
+    limit64 = limit;
+    m.szhi = limit64 >> 32;
     m.client = d->client;
+    m.offhi = limit64 >> 32;
+    m.offlo = limit64 >> 32;
     m.parent = d->handle;
     m.handle = h;
     m.flags = ((flag & 1) << 12) | 16;
-    m.offset[0] = zero;
-    m.offset[1] = 0;
-    m.size[0] = size;
-    m.size[1] = 0;
-    if (nvma_send(10, &m, sizeof m))
-        goto fail;
+    m.szlo = limit64;
+    if (nvma_send(10, &m, 32)) {
+        ret = 0;
+        goto out;
+    }
+    n.hi = limit64 >> 32;
     n.client = d->client;
     n.parent = d->handle;
     n.obj = obj;
@@ -61,19 +65,17 @@ int nvma_sys_alloc(nvma_rm_dev *d, unsigned size, int h, int obj, int flag)
     n.flags = 0;
     n.mem = h;
     n.offset = 0;
-    n.limit = size;
+    n.limit = limit;
     if (__builtin_expect(nvma_send(15, &n, 36), 0)) {
         nvma_free_msg f;
         f.client = d->client;
         f.parent = d->handle;
         f.handle = h;
         nvma_rm_free(10, &f);
-        goto fail;
+        ret = 0;
+        goto out;
     }
-    ret = m.offset[0];
-    goto out;
-fail:
-    ret = 0;
+    ret = m.offlo;
 out:
     return ret;
 }
