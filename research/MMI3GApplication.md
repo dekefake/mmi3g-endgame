@@ -4382,9 +4382,6 @@ Differences are the number of instructions of the best draft that differ.
     `-=`/`+=` on the first product.
   - `08ee4ae0` (`CISPosFalt::load`): the firmware forms `this + 24` and `this + 40` once and reuses them. Ruled out: reference locals, order of the
     reads.
-  - `08ee62f4` (`CISPosConnector::isPossible`: closed for the driving side, state 1, 3, 0 or 5, attributes 20, 48, 40, 44): the last test
-    branches over `return 0` to `return 1` in the firmware, here the `1` moves into the delay slot. Ruled out: `if` chains, one `||`, `&&` with
-    both returns, `? :`, a result variable, a `bool` return.
   - `08eebd00` (`CISPosParkingPossibility::update`): the address of `getPath` is loaded again in the first case instead of staying in `r12`.
   - `08eeec74` (`CISPosFaltDoubleCleanup::cleanup`): the first pair of comparisons gives `and; tst r1,r1` instead of `tst r1,r7`. Ruled out: `&` and
     `&&` in `int`, `bool`, `short` and unsigned locals, one variable for both pairs.
@@ -5022,7 +5019,7 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 Differences are the number of instructions of the best draft that differ. The flags of the C files are in their `cflags` lines.
 
-- Order or scheduling: `08e80968` xacDistance 2, `08e8471c` setDefaultConfig 4, `08e8dfb0` getNextFile 5, `08e8fe44` CCdmMountJob
+- Order or scheduling: `08e80968` xacDistance 2, `08e8dfb0` getNextFile 5, `08e8fe44` CCdmMountJob
   execute 6, `08e801f8` getWeights 8,
   `08e82044` clearSections 9.
 - Registers swapped: `08e802fc` compareCharacters (r3/r7) 17, `08e823ac` initializeNobss (r9/r10; the settings value is read from
