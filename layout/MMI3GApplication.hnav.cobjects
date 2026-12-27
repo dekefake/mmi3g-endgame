@@ -10799,6 +10799,7 @@ split src/MMI3GApplication/navcore/acbs/environmentEntries.c
 split src/MMI3GApplication/navcore/acbs/fatalErrors.c
 split src/MMI3GApplication/navcore/acbs/fileSegments.c
 split src/MMI3GApplication/navcore/acbs/formatText.c
+split src/MMI3GApplication/navcore/acbs/formatArguments.c
 split src/MMI3GApplication/navcore/acbs/kernelTrace.c
 split src/MMI3GApplication/navcore/acbs/messageBaskets.c
 split src/MMI3GApplication/navcore/acbs/messageText.cc

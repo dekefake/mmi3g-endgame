@@ -4365,7 +4365,7 @@ Differences are the number of instructions of the best draft that differ. The fl
   opened files: all that is left is that the firmware keeps the addresses of three functions and of `g_isEnabled` in registers, which gcse does.
   With gcse 49: the flag has to be a `char` to be tested again, and the address of the file set is shared with the text buffer's.
 - `08e85b40` readBits 53: the firmware jumps into the middle of its loop and does not hoist the mask table.
-- Untried: `08e862b4` (formatter, 3292 bytes), `08e8ace0` readBlocks.
+- Untried: `08e8ace0` readBlocks.
 - `08e80f1c` has no `F` line in the layout; `08e88d8c` is the tail of the static initialiser adapter `08e88d7c`, not a function.
 
 ## Hydra accessors, xim bitmaps and the gdb tiles (0x9240000-0x924ffff)
