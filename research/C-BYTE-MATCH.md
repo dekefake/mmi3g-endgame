@@ -14506,3 +14506,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   the order, but regrename walks the blocks in source order, so the order can be found one position at a time: put each remaining case next and keep
   the one whose own block then has the firmware's registers. A block depends only on the blocks before it, so this takes about 200 compiles, not
   a permutation search (`CLibResMgr::command`, `CLibSocket::command`: 5, 1, 19, 33, 35, 9, … 31, default last, the same in both).
+- **A constant is loaded twice in the firmware and kept in a callee-saved register by ours, with no merge label between**: cse's path also ends at a
+  loop note when `-fno-rerun-cse-after-loop` is given, so `while (0) ;` between the two uses reloads it (`CClientSocket::waitForData`). One
+  saved register less can also make the epilogue small enough for bb-reorder to copy it to every exit.
+- `time.tv_sec = x / 1000; time.tv_usec = … - time.tv_sec * …` reloads the member; the firmware's form is a local `seconds` stored and reused.
