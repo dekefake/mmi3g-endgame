@@ -1324,6 +1324,7 @@
 08150160 src/io-media-nvidia/nvma_hw.c
 08150340 src/io-media-nvidia/nvma_recs_init.c
 081506a0 src/io-media-nvidia/nvma_error.cc
+08150b80 src/io-media-nvidia/nvma_edid_parse.cc
 081518e0 src/io-media-nvidia/nvma_fifo_wait.cc
 08151b40 src/io-media-nvidia/nvma_object.cc
 08151ee0 src/io-media-nvidia/nvma_destroy.cc

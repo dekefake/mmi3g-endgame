@@ -13820,3 +13820,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Two zero stores side by side, one from a register known to be zero and one from a fresh `mov #0`**: the second goes through a
   variable that is assigned again later (`err = 0; m.b = err; ...; err = call(...)`), so cse takes that variable as the
   canonical zero. Its later assignment ends the life of that zero: later stores then use the new call result.
+- **A frame full of dead spills and `mov #N,rX; and rX,rY` instead of `and #N,r0`**: a multi-block value took r0 from every local during
+  global allocation. The value is usually a byte loaded once for a test and again below it; `(x >> 2) & 7` or a bitfield for the test
+  changes its preference. `;; N regs to allocate` in the `.greg` dump and the "used" lines in `.lreg` show which one.
+- A pointer in a callee-saved register without a call, and copied before each `add`, is one variable shared by two branches.
+- An `ior` whose result sits in the second operand comes from a 16-bit local (`unsigned short v = a | b; f = (float)v / 1024.0;`).
+- `mov #N,rX` before a `bt` to the exit is `if (x) { err = N; goto out; }`, not `err = N; if (x) goto out;`.
+- Known algorithms (MD5, AES, CRC) match from the published source with its own macros: `b[i + 1]` in `GET_UINT32`, not `*b++`,
+  and the xor chain without extra parentheses. Look for their constants before drafting a large function without calls.

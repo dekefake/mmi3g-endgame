@@ -1282,7 +1282,7 @@ they wait for a separate agent with a fresh approach.
 ## NVMA device, errors and objects (0x8150160 on)
 
 - `nvma_hw.c` is plain C on q3.3 (C++ rejects its goto into the block holding the message initializer); the fifo wait
-  needs a `volatile` get pointer. Calls kept out of tail position as `r = f(o); break;`. Left in asm: `FUN_08150b80`,
+  needs a `volatile` get pointer. Calls kept out of tail position as `r = f(o); break;`. Left in asm:
   `FUN_081514a0` (large). `nvma_recs_init.c` copies the template through an inline `unsigned char rec_load(void *dst,
   const void *src)` with `__builtin_expect(src != 0, 0)`, bounds its loop with a local `unsigned int n = 2;` and
   skips with a plain `if ((id >> 4) > 3) continue;`.
