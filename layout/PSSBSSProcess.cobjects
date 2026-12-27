@@ -62,6 +62,7 @@
 08064738 src/PSSBSSProcess/sDataAccess_Common_RespCB.c
 08094920 src/PSSBSSProcess/SMS_GcfMsgMgr_Call_DeleteEntryCB.c
 080ac2c0 src/PSSBSSProcess/DataBase_AddPhonebookEntries.c
+080b0fac src/PSSBSSProcess/dproto_Decode.c
 08135668 src/PSSBSSProcess/sPhone_GcfMsgMgr_Call_DiagExecuteCB.c
 08141828 src/PSSBSSProcess/sPCtrl_Connect.c .rodata=08337438
 08154834 src/PSSBSSProcess/SimService_Init.c
@@ -5197,6 +5198,7 @@
 081eab98 src/PSSBSSProcess/bt_coreKickLater.c
 081eabb8 src/PSSBSSProcess/bt_coreTxDone.c
 081eac08 src/PSSBSSProcess/bt_coreRxQueue.c
+081eac48 src/PSSBSSProcess/bt_coreTxFill.c
 081eb12c src/PSSBSSProcess/bt_coreRxTask.c
 081eb2cc src/PSSBSSProcess/bt_coreRun.c
 081eb864 src/PSSBSSProcess/bt_connFind.c

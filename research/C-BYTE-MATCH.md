@@ -13924,3 +13924,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **`mov r9,r12` in the slot of a null test, then the copy used as zero (`mov.w r12,@r1`, `mov r12,r4` for a loop index)**: the tested
   value is the result of an inline lookup (`char *n = 0; ...; return n;`), and the zero an `int` parameter of the inline helper called
   in the null arm. The index takes that parameter (`int first`), which keeps the register busy and spills the next pointer (`bt_onStackEvent`).
+- **A spilled loop counter in one register at the init, the compare and the latch add, stored in the delay slot of the exit branch**: a
+  plain `for (i = 0; i < n; i++)` with a second exit as `if (empty) break;` in the body. Joining both exits with `&&` moves the test to the
+  latch, and a separate `next` variable costs a register (`bt_coreTxFill`).
+- **One constant of a switch tree is hoisted out of the loop and the next one is not, or the other way round**: loop.c compares the loop's
+  insn count with a falling threshold (`Loop from ... real insns` and `moved to` in the `.loop` dump). One to four empty `__asm__ ("")`
+  in an arm that ends in a cross-jumped tail set the count without a code change (`dproto_Decode`).
+- **A spilled flag loaded through a base register kept for the next block, not through `@(r0,r14)`**: test a register copy of it
+  (`seen = cr;` kept apart by an empty `"+r"` asm), so address and value need two registers (`dproto_Decode`).

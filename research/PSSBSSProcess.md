@@ -265,7 +265,7 @@ for matched functions with a similar call sequence, `protos.py` for callee proto
 units' declarations, and each function's own Ghidra signature. Two DataAccess functions matched with types from a
 matched sibling; the other gains are noted per entry. Ghidra's return types agree with every draft; the prototype
 mismatches besides obsrv_close are the known sSMS_DevPropSet and avrcp_connSendKey ones. `int` instead of `void`
-callbacks change nothing for bt_coreTxFill, smltObex_Event, Psc_Process, avrcpdev_write and bt_onStackEvent.
+callbacks change nothing for smltObex_Event, Psc_Process, avrcpdev_write and bt_onStackEvent.
 Round b30 (scripts and drafts in out/wip/unpark-pss-b30: `asmpos.py` puts an asm use before every statement,
 `minperm.py` permutes case bodies, `ops.py` aligns opcodes only) matched SMS_GcfMsgMgr_Call_DownloadCB and
 SMS_GcfMsgMgr_Call_GetPropertiesCB (a `long *` storage list in both) and wrote the first
@@ -569,22 +569,6 @@ it scored nothing; it was not started this round.
   only); the `sms == 1` call first is 15.
   Retry (unpark-pss-b23, b24): see SieHfp_UrcCpin's notes (a crossjump stub like BssGap_CallServiceListGetCB's).
   Round hp4: see SieHfp_UrcCpin's.
-- **Hard-parked.** Rounds r6d, b17, b39. bt_coreTxFill (081eac48, ACL/SCO segmenter called from 081eb2cc, C in out/wip/r6d/bt_coreTxFill.c, first
-  draft, 576 of 628 halfwords against 564; opcode-level match ratio 0.875): counts the packets (`left / mtu`
-  through `__udivsi3_i4`), clamps by `acl` and `d_083d8f58`, then fills pool buffers from `d_083d8ecc` segment by
-  segment. Established: `n` is an `unsigned short` whose address goes to an inline count helper (`&n`; a promoted
-  mode gets no ADDRESSOF, so its slot is at frame 0 before the helper's event struct at 4); `idx` is `int`
-  (`mul.l`); the SCO quotient is an `int q` (`mul.l` in the `q * room != left` test); `i` is unsigned; the fill
-  loop addresses `bt_glob.conn[idx].field` (row base plus 0x23xx, loop.c hoists the field addresses into spill
-  slots 44..68), not a `c` pointer, while the count helper reads flags and handle through `c = &g->conn[idx]`.
-  Left: ours is 64 bytes longer and keeps fewer values spilled (frame and register allocation not yet aligned,
-  `handle` r11 against r13).
-  Retry (unpark-pss-b17): the file-flag sweep with `-fno-thread-jumps` (alone and with the cse flags) changes nothing.
-  Retry (unpark-pss-b39, out/wip/unpark-pss-b39/bt_coreTxFill.c): 194 aligned lines at the start; greedy asm uses,
-  swaps and label arms reach 166 with uses of `i` (twice) and `done`. `g->` for every `bt_txGlob.` access (and `g`
-  passed to the count helper) gives the original's frame 72 and keeps `&bt_txGlob` in r11 like the original, but is
-  224 overall (`g->` only in the main body 205, only in the helper 211); the 48 orders of `n`, `sent`, `len`, `res`
-  as initialisers or statements before `bt_connFind` are 203 or more.
 - **Hard-parked.** Rounds pss-mid16, b8, b9, b10, hp16, hp21. sml_SetCredData (080d84d8, C in out/wip/unpark-hp16/sml_SetCredData.c, the whole
   `sml_auth.c` with it appended, 7 of 268 aligned lines; compare with `cc.sh <file> 080d785c/080d84d8`): hp16
   has the allocation and control flow. The third in-group stores in the order len, pos, size, data (local-alloc's
@@ -633,10 +617,6 @@ it scored nothing; it was not started this round.
   forms of `pbId`, the cse/loop/ifcvt flags and path lengths 4, 5 and 20.
 
 - 08048b0c is a PLT-style jump stub, not C.
-- dproto_Decode (080b0fac, the vCard decode loop after dproto_Parse/dproto_ParseNode, C in out/wip/ns5/dproto_Decode_080b0fac.c;
-  its four scanners are not ParseNode's: the group scan has no CR/LF folding and the value scans track only `cr`/`eq`): 1378
-  insns both, 707 aligned lines differ; frame 0x2ac against 0x2b8, the original returns `result` through one frame-slot epilogue
-  from every early exit and stores `mode` before the argument checks, ours returns constants.
 - dproto_DecodeStream (080b01cc, streaming dproto_Decode with inlined ParseNode scanners, C in out/wip/ns6/d01cc.c, 1556 insns both): 914 aligned lines differ; the original keeps the frame at 68 with `ret` in r8 and one shared zero in r10, ours (pinning ret to r8 is 918) lays the argument checks and the `data` null test out differently.
 - 080a9a54 (MergePlugin command switch, Ghidra flow with offset accessor macros and a `result` variable pinned to r8 for the
   returns, C in out/wip/ns6/e9a54.c): 1747 aligned lines differ (1826 before the result variable); frame 0x1318 against the
