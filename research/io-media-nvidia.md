@@ -1321,9 +1321,6 @@ they wait for a separate agent with a fresh approach.
   channel message; from its error arm on (`d_082c53f8` in r5, ours r0) registers and the order inside each message
   block differ. Field order `type, x24, x28, x32, x52, x36, x44` is the only one found that matches that message. Ruled out: error arms as
   `goto`, helper or full; other orders of the blocks before it; `{ 0 }`, a constructor or a pointer for the clears; the usual flags.
-- `FUN_0814e580` (`park/nvma_dec_init.cc`, decoder init, 306 of 576, right size): frame and calls agree, left are
-  allocation (`dev` r9, ours r10) and the order in the three bind messages. `b = &dev->bufs[ch * 2]` in a local gives the
-  size, `*lut++` the last loop.
 - `nvma_heap_alloc.cc`: the `id == 1` arm out of line at 0x814f020 with its own caps compare is the plain test
   in `if (id == 1)`, the other arm `id = 1; unsigned int c = d->caps;` before the same test; `d->handle` is an `int`
   (as `long` its load no longer waits for the `int` store `m[0] = d->client`).
@@ -1348,7 +1345,7 @@ they wait for a separate agent with a fresh approach.
 - q3.3 C++. Client list `d_08382160` (id +0, sub-id +4, fd +8, next +108). Unlabeled data via `.set` off
   `d_082c53a3` (+0x18b/+0x1b5 query/program param tables, +0x1c9 lock, +0x1d9 closed flag). 64-bit zero pairs come
   from a `long long` field or union; `{0}` plus an explicit field store; struct copies to load both words before
-  storing. Left in asm: `FUN_081570c0` (large).
+  storing.
 - `FUN_08157640` (`park/nvdsp_call_free.cc`, 87 of 592, normalized 18): left is one swap, `cmd` in r8 and the client in r9
   (ours the other way), and what follows from it. The client variable is shared by all four lookups and the last loop, or the
   copies of the lookup result go away; that gives it priority 716 against `cmd`'s 399 (7 references). Ruled out: every other sharing

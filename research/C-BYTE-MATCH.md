@@ -13916,3 +13916,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   passed by address (MMI3GApplication `CLwtPhonemeReader::read`).
 - **Every instruction equal but one `bf` skips the reload at its target that ours still jumps to**: write the test as `x > -1` instead of
   `x >= 0`; both give `cmp/pz`, but the delay slot pass redirects only the former.
+- **Which copies of a struct are 64-bit (GCC 3.3 sched2, strict aliasing)**: in `a->p = b.p; a->n = b.n; a->q = b.q;` a load that moves
+  above an earlier store has another type than that store. A 64-bit source field read into a 32-bit one moves; a 32-bit one waits.
+- **Two zero stores side by side, one from a register known to be zero and one from a fresh `mov #0`**: the second goes through a
+  variable that is assigned again later (`err = 0; m.b = err; ...; err = call(...)`), so cse takes that variable as the
+  canonical zero. Its later assignment ends the life of that zero: later stores then use the new call result.
