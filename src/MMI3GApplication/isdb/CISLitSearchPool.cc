@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fno-builtin -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: memset=0x0804b7cc memcpy=0x08049910 strlen=0x0804cc08 __ashldi3=0x08048cec strcpy=0x08048cd0 strncpy=0x0804b1ac sprintf=0x0804bf58 _ZN17CISLitSearchMatchC1Ev=0x08301d88 _ZN16CISLitSearchPoolC1EP14CISLitDatabase=0x08ccb574 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN14CISLitLocationC1Ev=0x0822c3c6 _ZN14CISLitLocationC1Eit=0x08c9e3b0 _ZN12CISLitSearchD1Ev=0x08cd1734 _ZN16CISLitSearchSlotC1EP14CISLitDatabase=0x08ccd97c */
+/* asmtree-syms: memset=0x0804b7cc memcpy=0x08049910 strlen=0x0804cc08 __ashldi3=0x08048cec strcpy=0x08048cd0 strncpy=0x0804b1ac sprintf=0x0804bf58 _ZN17CISLitSearchMatchC1Ev=0x08301d88 _ZN16CISLitSearchPoolC1EP14CISLitDatabase=0x08ccb574 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN14CISLitLocationC1Ev=0x0822c3c6 _ZN14CISLitLocationC1Eit=0x08c9e3b0 _ZN12CISLitSearchD1Ev=0x08cd1734 _ZN16CISLitSearchSlotC1EP14CISLitDatabase=0x08ccd97c _ZN12CISLitSearchC1EP14CISLitDatabase=0x08cd162c */
 #include "CISLitSearchPool.h"
 
 extern "C" void *memset(void *target, int value, unsigned size);
@@ -635,4 +635,21 @@ int CISLitSearchPool::find(int first, int last, int isExact, const char *text, C
     if (position < first)
         return 0;
     return position - first + 1;
+}
+
+CISLitSearchSlot::CISLitSearchSlot(CISLitDatabase *database) : m_search(database)
+{
+    m_isUsed = 0;
+    m_reserved[0] = 0;
+    m_reserved[1] = 0;
+    m_prefix[0] = 0;
+    m_name[0] = 0;
+    m_index = 0;
+    m_text[0] = 0;
+    m_state = 0;
+    m_isDuplicate = 0;
+    m_isLoaded = 0;
+    m_isActive = 0;
+    m_isKept = 0;
+    m_extra[0] = 0;
 }
