@@ -14121,3 +14121,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   test before it, which takes the first instruction of the target instead. All other code stays the same.
 - Struct copies by value of a two-word location (`DImode`) shift the scratch registers after them; mix a by-value and an `int`
   version of the same small inline when only some places match.
+- **A frame full of dead spills and `mov #N,rX; and rX,rY` instead of `and #N,r0`**: a multi-block value took r0 from every local during
+  global allocation. The value is usually a byte loaded once for a test and again below it; `(x >> 2) & 7` or a bitfield for the test
+  changes its preference. `;; N regs to allocate` in the `.greg` dump and the "used" lines in `.lreg` show which one.
+- A pointer in a callee-saved register without a call, and copied before each `add`, is one variable shared by two branches.
+- An `ior` whose result sits in the second operand comes from a 16-bit local (`unsigned short v = a | b; f = (float)v / 1024.0;`).
+- `mov #N,rX` before a `bt` to the exit is `if (x) { err = N; goto out; }`, not `err = N; if (x) goto out;`.
+- Known algorithms (MD5, AES, CRC) match from the published source with its own macros: `b[i + 1]` in `GET_UINT32`, not `*b++`,
+  and the xor chain without extra parentheses. Look for their constants before drafting a large function without calls.

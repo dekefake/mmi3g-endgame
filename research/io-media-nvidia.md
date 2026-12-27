@@ -1268,7 +1268,7 @@ they wait for a separate agent with a fresh approach.
 ## NVMA device, errors and objects (0x8150160 on)
 
 - `nvma_hw.c` is plain C on q3.3 (C++ rejects its goto into the block holding the message initializer); the fifo wait
-  needs a `volatile` get pointer. Calls kept out of tail position as `r = f(o); break;`. Left in asm: `FUN_08150b80`,
+  needs a `volatile` get pointer. Calls kept out of tail position as `r = f(o); break;`. Left in asm:
   `FUN_081514a0` (large). `nvma_recs_init.c` copies the template through an inline `unsigned char rec_load(void *dst,
   const void *src)` with `__builtin_expect(src != 0, 0)`, bounds its loop with a local `unsigned int n = 2;` and
   skips with a plain `if ((id >> 4) > 3) continue;`.
@@ -1317,7 +1317,7 @@ they wait for a separate agent with a fresh approach.
 
 ## NV graphics pushbuffer emits (0x81520c0 on)
 
-- q3.3 C++ with `-fno-strict-aliasing`. Left in asm: `FUN_081520c0`, `FUN_08153920`, `FUN_08154060` (large).
+- q3.3 C++ with `-fno-strict-aliasing`. Left in asm: `FUN_081520c0` (large).
 - `nvma_cct_xy` (colour temperature to CIE xy in double) needs each branch's four constants assigned in polynomial
   order; another order adds FP register copies before the multiplies.
 - `FUN_08153560` (`nv_gr_init.cc`): matched cleanly with no asms or pins by keeping `surf` as a real member of `nv_gr`, writing `g->ops.*`, `g->surf.*`, `g->sync.*`, `g->ready`, `g->ops.flags |= 1` directly through `g` (so `nonoverlapping_memrefs_p` knows they don't alias under `-fno-strict-aliasing`), with `g->sync.set_dst` and `g->sync.release` together after `g->surf`.
@@ -1351,7 +1351,12 @@ they wait for a separate agent with a fresh approach.
   memcpys `extra` bytes when non-zero, called with `out = 0, extra = 0`; the `mov #0; tst` lookup from a `static
   inline nvrm_find(id, dev)` returning the node or 0. The RM control senders (`nvrm_query.cc`, `nvrm_program.cc`) keep the
   pointers as `unsigned long long` and take the data address once in the alloc case and again after the `switch`.
-  `FUN_08159c00`, `FUN_0815a4a0` (large) stay in asm.
+- Parked: `FUN_0815a4a0` (`park/nvrm_alloc.cc`, the resource-manager alloc): right size, calls, branches and stack
+  slots; registers and the order of a few loads in cases 9 to 11 differ. Reload picks its registers in rotation from the
+  set the whole function needs; the firmware's `clrt; movt r0; mov.l r0,@r8` in case 2 fits the set r0-r2, the draft
+  also needs r3 for `cached |= ((*attr >> 25) & 3) == 1` and for `pg = addr - base` in case 6/13. A separate local for
+  the first clears that one; about 140 type, order and one/two-step forms of `off`, `base` and `pg` do not clear the
+  second without changing the size, and neither do the case 9 to 11 orders.
 - `nvrm_open.cc`: the version struct's `c` takes the first `devctl`'s zero argument through an r9-pinned `zero`
   (the second `devctl` gets a plain `0`), and the version test reads the high word as `((int *)&v.a)[1]`.
 
@@ -1402,7 +1407,13 @@ they wait for a separate agent with a fresh approach.
   declared `__attribute__((weak))`, or the dynsym binding changes. `FUN_081638e4` really starts at 0x81638e0. Event
   create needs its error block as `if (0) { fail: ...; }` before the success path; event wait writes each timeout exit
   inline so they cross-jump. Left in asm:
-  `FUN_081600c0`, `FUN_08160e80`, `FUN_08161a20` (large).
+  `FUN_081600c0`.
+- Parked `park/nvma_render_surface.cc` (0x081600c0, the motion-compensation surface render): instruction shape close, 295 of
+  1024 halfwords after normalising registers. The original keeps `dst` in r14 across the loops and spills the
+  addresses of `s.motion` and `pb`; here `dst` is spilled. One more `dst` reference inside the skip loop (tried with an
+  empty `asm`) gives the original frame, prologue and registers, but no visible instruction needs it. Settled: one
+  `unsigned short` shared by the coefficient bit and the skip count, `for (;;)` with a `break` on `num`, the position
+  helper taking x and y. Ruled out: loop forms, inline helpers taking the surface, flags, type of `mask`.
 - 0x81641c0-0x8165fe0: thread/timer members of CNvThreadingQnx (labelled member declarations), the
   `std::map<int, NvThreadInfo*>` instance built the `nv_dev_factory.cc` way, and the NvThreadingClasses.cpp wrappers
   (CNvMutex, CNvAutoLock, CNvEvent, CNvSemaphore) as plain labelled functions. `!(it == end())` instead of `!=`;
@@ -1524,10 +1535,6 @@ they wait for a separate agent with a fresh approach.
   vbase shares the vptr at 0) with a `CNvBaseObject` member at +44 gives its C2/C1, D2/D1/D0 and accessors as the
   real hierarchy; asm vtables reach every function through `.global FUN_<address>`. A ushort thunk needs `volatile unsigned short
   t = v;` for its spill; the GUID ctor needs `d4[8] __attribute__((aligned(4)))` cleared by `__builtin_memset`.
-- In asm: the NVIDIA Rijndael (key setup `FUN_08183e60`, encrypt `FUN_08184300`, decrypt `FUN_08184f80`), a modified
-  rijndael-alg-fst v3.0 with FULL_UNROLL: u32 S-box at 0x83751c4, Te at 0x83755c4, Td from 0x83769c4, decryption
-  tables built lazily into bss 0x83823f8 behind the flag at 0x83779ec, rounds at this+0x204, keys at this+4/+0x104,
-  byte-wise output. Neither FreeBSD's nor OpenBSD's copy matches as is.
 
 ## Bit streams over memory and files (0x8181100 on)
 
@@ -1837,8 +1844,7 @@ they wait for a separate agent with a fresh approach.
   Ruled out: member functions, local `fy_ctx *c` (either spills `c` or hoists `c+64`), `while` for `ref_l1` (hoists `0x7cfc`),
   own counters for mvd loops, `unsigned char n`, `int t`, `__builtin_expect`, early returns, single `-fno-*` flags.
   neon5: ruled out splitting `if (t != 0 && part_pred != 5)` with nested `if`s, `switch` on `part_pred`, and
-  `for`/`do-while` loop restructurings (all >= 105/496). Large context derivations,
-  the slice header `FUN_081cfbe0` are left in asm. The CAVLC macroblock_layer `nv_h264p_mb_cavlc.cc` stores
+  `for`/`do-while` loop restructurings (all >= 105/496). Large context derivations are left in asm. The CAVLC macroblock_layer `nv_h264p_mb_cavlc.cc` stores
   `cbp % 16` before `cbp / 16`, its CABAC twin the other way round. **Hard-parked.** Rounds h2, h4, h12, hp12. `nv_h264p_residual.cc` (`FUN_081d2b00`,
   CAVLC residual; the draft uses getters for every nested member, hw 362, norm 126): the 4x4/8x8 arms, `cdc` ternary and OR loop are laid out like the original, but the
   outer `i8` loop hoists `c+64` and `c+0x4ebc` out of the inner loops' preheaders (the original recomputes them
