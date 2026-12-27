@@ -265,8 +265,9 @@ void fpga_2dengine_draw_aa_line(fpga_ctx_t *ctx, float x1, float y1, float x2, f
 
 void fpga_2dengine_update_color(rend_ctx_t *rend)
 {
-    float *color = rend->fpga->engineColor;
+    fpga_t *fpga = rend->fpga;
     draw3d_ctx_t *draw = rend->draw;
+    float *color = fpga->engineColor;
 
     if (draw->color[0] == color[0] && draw->color[1] == color[1] && draw->color[2] == color[2]
         && draw->color[3] == color[3])
