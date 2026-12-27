@@ -15079,3 +15079,22 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   before a reference is formed are `double` locals in front of it. (`CG3DRenderer::updateHeightScale`)
 - **An address formed again after a loop that also forms it**: the reference is declared inside the loop body.
   (`CGGRRectangleInstance::drawShadow`, not matched yet)
+- **`mov #1,rA; mov r0,rB; xor rA,rB; ...; tst rB,rB`, no `extu.b`, on a `bool` call whose temporaries die before the test**: `const int isOther = (a == b) ^ 1; if (isOther)`.
+  With the `^ 1` inside the `if` the byte is widened again. The two registers that looked swapped over 300 instructions around it came right with it: finish
+  the one small structural spot before anything else, however far away it looks (`CASWDLFileCopyThread::nextModule`, 61 to 0).
+- **A spilled parameter loaded ahead of stores that ours puts first** (`mov.l @(24,r14),r5` before three `mov.l r10,@(n,r3)`): the scheduler saw no conflict, because
+  the stack slot of a read-only parameter counts as unchanging. Declare it as a reference (`CGMapRenderer &renderer`) or `*const`. No other rewrite of the
+  statements around it has that effect (`CGMapView::CGMapView`, 17 to 0).
+- **An address that gcse shares in one arm of `if (!state) ... else ...` and recomputes in the other**: they are two statements, `if (!state) {...} if (state) {...}`. The
+  jump between them is threaded away later, but at gcse two computations reach the second block, and classic gcse shares only one that is alone.
+- **`mov.l @(24,r10),r2; ...; mov r2,r4` where ours loads the object straight into `r4`**: the test on its character array ahead is `*object->m_text`, not
+  `object->m_text[0]`. (both `CLwtTryBestMatchPlus::handleRequest`)
+- **The spill slots of the scalars are in another order, a value set in the first line behind ones set later**: slots go by pseudo number, that is by declaration. The
+  variables are declared together at the top (`int length; int distance; int isFound = 0;`), C style.
+- **A loop whose test stays at the top and whose invariants stay inside**: it is a `goto` back to a label ahead of the `if`; any loop statement is rotated or gets its
+  addresses hoisted. **A load from a table ahead of a store to a spill slot**: read the `const` table by its name (`limits[level].m_maximum`), through a pointer it conflicts.
+- **`&object.m_member` formed anew (`mov.w =900`) behind a call that took `&object`, ours adds 12 to the kept address**: end the cse path between them, here with a dead
+  `x = y ? 0 : -1;` of a variable set again later. A dead `if (y) x = 0;` does not do it. (all `startNetMatch`, 328 to 0)
+- **A constant and a member's address in other registers than ours in a straight stretch, one of them stored in the delay slot of the next branch**
+  (`CGdbMrdWay::Process`, 13 to 0): the store is there twice. The constructor sets the member, a reset right behind the following `if (...) return` sets it
+  again; cse drops the second store but by then the pseudos live across blocks and go through global instead of local allocation.

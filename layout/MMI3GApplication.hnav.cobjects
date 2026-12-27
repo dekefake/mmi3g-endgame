@@ -252,6 +252,7 @@ split src/MMI3GApplication/browser/CBrowserPresCtrlErrorName.cc
 split src/MMI3GApplication/browser/CBrowserPresCtrlCtor.cc
 split src/MMI3GApplication/browser/CBrowserPresCtrlDtor.cc
 split src/MMI3GApplication/browser/CBrowserPresCtrlConfig.cc
+split src/MMI3GApplication/browser/CBrowserPresCtrl_initializeDC.cc
 split src/MMI3GApplication/browser/CBrowserPresCtrlLoadNextUrl.cc
 split src/MMI3GApplication/browser/CBrowserActivation.cc
 split src/MMI3GApplication/browser/CBrowserPresCtrlFwd.cc
@@ -1612,12 +1613,14 @@ split src/MMI3GApplication/mme/CPMMEMediaRecorderDMS_selectEntry.cc
 split src/MMI3GApplication/mme/CPMMEMediaRecorderDMS_rootFolder.cc
 split src/MMI3GApplication/mme/CPMMEMediaRecorderDMS_selectionState.cc
 split src/MMI3GApplication/mme/CPMMERecDBLCtrl_counts.cc
+split src/MMI3GApplication/mme/CPMMERecDBLCtrl_initHandler.cc
 split src/MMI3GApplication/mme/CPMMEMediaRecorderDMS_enable.cc
 split src/MMI3GApplication/mme/CPMMEMediaRecorderDMS_estimateSpace.cc
 split src/MMI3GApplication/mme/CPMMEMediaRecorderDMS_deleteQueue.cc
 split src/MMI3GApplication/mme/CPMMEMediaRecorderDMS_copyQueue.cc
 split src/MMI3GApplication/mme/CPMMEMediaRecorderDMS_mediumEntries.cc
 split src/MMI3GApplication/mme/CPMMEPlayerDBLCtrl_constructor.cc
+split src/MMI3GApplication/mme/CPMMEPlayerDBLCtrl_initHandler.cc
 split src/MMI3GApplication/mme/CPMMEPlayerDBLCtrl_check4Updates.cc
 split src/MMI3GApplication/mme/CPMMEPlayerDBLCtrl_updateTables.cc
 split src/MMI3GApplication/mme/CPMMEPlayerDBLCtrl_processEvent.cc
@@ -5912,6 +5915,7 @@ split src/MMI3GApplication/isdb/CGdbMrdObject.cc
 split src/MMI3GApplication/isdb/CGdbMrdRoot.cc
 split src/MMI3GApplication/isdb/CGdbMrdTrip.cc
 split src/MMI3GApplication/isdb/CGdbMrdWay.cc
+split src/MMI3GApplication/isdb/CGdbMrdWay_process.cc
 split src/MMI3GApplication/isdb/CGdbRouteAdministration.cc
 split src/MMI3GApplication/isdb/CGdbRawRoute.cc
 split src/MMI3GApplication/isdb/CGdbRawRoute_getConvRoute.cc
@@ -6380,6 +6384,7 @@ split src/MMI3GApplication/lwt/CLwtTryBestMatchPlus_street.cc
 split src/MMI3GApplication/lwt/CLwtTryBestMatchPlus_createRanking.cc
 split src/MMI3GApplication/lwt/CVidSearch_find.cc
 split src/MMI3GApplication/lwt/CLwtTryBestMatchPlus_describe.cc
+split src/MMI3GApplication/lwt/CLwtTryBestMatchPlus_handleRequest.cc
 split src/MMI3GApplication/lwt/CLwtTryBestMatchPlus_houseNumber.cc
 split src/MMI3GApplication/lwt/CLwtPoiRouteSearcher_search.cc
 split src/MMI3GApplication/lwt/CLwtPoiDatabase_openTile.cc
@@ -9582,6 +9587,7 @@ split src/MMI3GApplication/swdl/CSwdlGpsClientStaticInit.cc
 split src/MMI3GApplication/swdl/CSoftwareDownloadCtrlLogDevRangesStaticInit.cc
 split src/MMI3GApplication/swdl/CSoftwareDownloadLogDevRangesStaticInit.cc
 split src/MMI3GApplication/swdl/CASWDLDigitalRightsManager_checkSingle.cc
+split src/MMI3GApplication/swdl/CASWDLFileCopyThread_nextModule.cc
 split src/MMI3GApplication/swdl/CASWDLUpdateImages_pause.cc
 split src/MMI3GApplication/swdl/CASWDLWakeUp.cc
 split src/MMI3GApplication/swdl/illegalFscsAttribute.cc
@@ -10546,6 +10552,7 @@ split src/MMI3GApplication/most/CPhonebookDeviceBlock.cc
 split src/MMI3GApplication/most/CRACFunctionBlock.cc
 split src/MMI3GApplication/most/CNavRecordLists.cc
 split src/MMI3GApplication/mme/CMixerGraph.cc
+split src/MMI3GApplication/mme/CPMMEPlayerPresCtrl_constructor.cc
 split src/MMI3GApplication/most/CMostMethoddf3.cc
 split src/MMI3GApplication/most/CRPMLogDevRangesStaticInit.cc
 split src/MMI3GApplication/tuner/CTVTunerPresCtrl_ctor.cc
@@ -10805,6 +10812,7 @@ split src/MMI3GApplication/navcore/acbs/environmentEntries.c
 split src/MMI3GApplication/navcore/acbs/fatalErrors.c
 split src/MMI3GApplication/navcore/acbs/fileSegments.c
 split src/MMI3GApplication/navcore/acbs/formatText.c
+split src/MMI3GApplication/navcore/acbs/formatArguments.c
 split src/MMI3GApplication/navcore/acbs/kernelTrace.c
 split src/MMI3GApplication/navcore/acbs/messageBaskets.c
 split src/MMI3GApplication/navcore/acbs/messageText.cc
@@ -10816,6 +10824,7 @@ split src/MMI3GApplication/navcore/acbs/nobssSections.c
 split src/MMI3GApplication/navcore/acbs/nobssSwap.c
 split src/MMI3GApplication/navcore/acbs/numberDigits.c
 split src/MMI3GApplication/navcore/acbs/scanNumbers.c
+split src/MMI3GApplication/navcore/acbs/scanArguments.c
 split src/MMI3GApplication/navcore/acbs/sharedMemoryAreas.c
 split src/MMI3GApplication/navcore/acbs/systemClock.c
 split src/MMI3GApplication/navcore/acbs/taskTimer.c
@@ -11675,6 +11684,7 @@ split src/MMI3GApplication/nav/scoutMatchLinks.cc
 split src/MMI3GApplication/nav/CGtmHardDestination.cc
 split src/MMI3GApplication/nav/CRGManeuverCalc_exits.cc
 split src/MMI3GApplication/nav/CRGManeuverCalc_destination.cc
+split src/MMI3GApplication/nav/startNetMatch.cc
 split src/MMI3GApplication/nav/updateWayPoints.cc
 split src/MMI3GApplication/dtcp/CGDSPSinkDTCPExchange_constructor.cc
 split src/MMI3GApplication/most/CHBFunctionMethodUnclassified_startAck.cc
@@ -11683,6 +11693,7 @@ split src/MMI3GApplication/mapviewer/CGMapStyleConfigurationHolderStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_routeRange.cc
 split src/MMI3GApplication/mapviewer/CGMapCommandQueue_run.cc
+split src/MMI3GApplication/mapviewer/CGMapView_ctor.cc
 093caae0 $GCC_3_4_4_SRC/gcc/libgcc2.c -libgcc -redefine-sym=__lshrdi3=FUN_093caae0 -DL_lshrdi3 -O2 -fno-delayed-branch
 093cab40 $GCC_3_4_4_SRC/gcc/libgcc2.c .rodata=09a29cb0 -libgcc -redefine-sym=__lshrdi3=FUN_093caae0 -redefine-sym=__floatdisf=FUN_093cab40 -DL_floatdisf -O2 -fno-delayed-branch
 093cac20 $OPENQNX/trunk/lib/c/1a/popen.c .rodata=09a29cc0 .data=09a6064c .bss=09da9e74 -gcc=2.95 -qnx -redefine-sym=popen=FUN_093cac20 -redefine-sym=pclose=FUN_093caea0 -O2 -fno-delayed-branch -msmallpools

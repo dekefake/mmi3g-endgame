@@ -33,6 +33,7 @@ private:
 
 struct SDmsClientView {
     SDmsClientView();
+    ~SDmsClientView();
     SDmsClientView(uint64 id, int a, int root, int b, int parameters, CHBString c, CHBString d,
                    CHBString e, CHBString count, CHBString select, CHBString skipFolder,
                    CHBString f, CHBString folderPathSelect, CHBString tableName, CHBString g,
@@ -80,6 +81,8 @@ private:
 class CDmsClientViews {
 public:
     SDmsClientView &at(int viewMode) __asm__("FUN_087d1b98");
+    void append(const SDmsClientView &view) __asm__("FUN_087d2040");
+    void clear() __asm__("FUN_087d1a68");
     int count() const __asm__("FUN_087d193e");
     SDmsClientView &find(CMediaResultSet *result) __asm__("FUN_087d1abc");
 
