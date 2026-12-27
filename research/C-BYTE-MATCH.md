@@ -13945,3 +13945,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   field of an (anonymous) union has alias set 0, so any store kills it; a field outside the union survives float stores (devg-fpga `vertex_t`).
 - **An address of a stack array (`sp+120`) sits in a register shared with a later loop (`head + 120`)**: gcse replaced the frame pointer with the oldest pseudo that
   holds `&array[0]`. A second variable that gets the address first (`head = added = &nodes[0];`) breaks the link (devg-fpga `fpga_3d_draw_triangle`).
+- **In a loop preheader some addresses are set after the induction variables, in ours all before**: the loop pass runs twice and hoists the rest only the
+  second time. Each hoisted value lowers the threshold (32 with a call in the loop) by 3, so the firmware hoisted more before them. Constants are among them that
+  leave no trace: locals set to a constant at the top of the loop body are hoisted, get no register and are loaded again at each use. Such a constant is loaded
+  twice where ours shares a register (devg-fpga `fpga_snapshot`). `.09.loop` lists what each pass moved (threshold * savings * life against the insn count).
+- **The same instructions, but the scratch registers rotate from one block on**: reload walks the blocks in source order, so the order of the arms can be read off the
+  rotation (`r2`, then `r3 r0` in the far arm, then `r2` again: the far arm comes first in the source).
