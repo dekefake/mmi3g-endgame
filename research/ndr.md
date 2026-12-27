@@ -425,7 +425,8 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   *mData[i].handle); if (unique) { *handle = -1; ret = 1; } return ret;`. Left is the counter start, `mov r0,r2` from
   the zero in `ret` where ours has `mov #0,r2`, the same as in `TList::removeObj`: cse1 always prefers the constant to a
   pseudo, and later passes do not go back. 695 forms (types, initialisers from `ret`, inline helpers, walking pointer)
-  and all pairs of 60 flags give no copy; an address-taken counter gives it but then the loop is not reduced.
+  and all pairs of 60 flags give no copy; an address-taken counter gives it but then the loop is not reduced, and a label
+  between the two zeros (`while (n != 0) n--;`) gives it but loses the folded `mCapacity > 0` entry test.
 - `CMutex::init` (0x80822e8, empty) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
 - `CSemaphore::wait` (0x8081c94, draft `src/ndr/park/CSemaphore_wait.cc`, `sem_trywait` with an errno `switch`, then a 5 s
   `TimerTimeout` and `sem_wait` loop): `unsigned long long ns = 5000000000ULL` in the loop gives the 12-byte frame. The
@@ -489,9 +490,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `mPos` at the top of the quote scan where ours keeps it in a register. `for`/`do` loops, a static delimiter helper and the vdev-flexgps
   shape tried.
 
-- NavLibs Sensors C helpers (`navsensors.c`; the checksums are C, the same `||` in C++ adds a `bool` `extu.b`):
-  `ubxFrameOk` (0x80806c0, draft `src/ndr/park/navsensors_checksumOk.c`) 104 of 113 at best: the original keeps the inlined checksum's `a`/`b` in the frame (+2/+3) and
-  rereads them after each store; `char`/`unsigned char`, array and pointer helper forms and C++ tried.
 - `GpsNormalizer::navTimeutc` (0x807fa38, draft `src/ndr/park/GpsNormalizer_navTimeutc.cc`): 9 of 268, registers only, in
   the leap-year test (the year's address is in r8, ours r4); inline `isLeap` helpers, bitfields and `goto` tried. `navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
   keeps the largest residual instead of vdev-flexgps' median and counts `m_satCount` per channel): block order
@@ -551,7 +549,8 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CInLVM::initializeLVM` (0x8055ac8, draft `CInLVM_initializeLVM.cc`): exact size with `do`/`while` under an `if` for the
   wait. 41 of 304 with `-fno-if-conversion -fno-cse-skip-blocks`, registers only; without those flags GCC turns
   `if (sendCommand(mdc) == 0) ret = 0;` into `subc`/`and` unless it is a `while` with a `break` (60 of 304). Ruled out:
-  `if (e.type() == 10)` nesting, the array test inverted, a `sendCommand` result local.
+  `if (e.type() == 10)` nesting, the array test inverted, a `sendCommand` result local. `ret` set through an `int &` helper keeps the branch,
+  but stores the known-zero result register and reads `ret` ahead of the list destructor (182 of 306).
 - `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
   `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close its gap; `void setPayload`
   brings it to 51 of 438, with the frame slots 16 and 20 swapped.
