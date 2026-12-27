@@ -44,13 +44,6 @@ About 250 functions outside this list are still in asm and untried (`out/build-h
 recognition service handlers (`080e963c`-`080f1aa4`), speech output (`080dab34`-`080e442c`), the StarRec session and
 lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`080cbd60`-`080d9d70`).
 
-- `uarLocal` (`080f9b18`, with inlined `uarLocalExistFiles`, `uarLocalInit`, `uarLocalPlay`, `uarLocalDeInit`; `play`
-  is `struct uarPlay *const` in all of them): about 40 instructions of 840 once aligned, all from the counter of
-  `uarLocalExistFiles`. The original compares it in r0 and stores it to its slot in the delay slot of the exit branch,
-  which looks like a rotated `for` whose two tests were cross-jumped; `cse` replaces the counter of our entry test by
-  the zero in r11. A second variable for the body (`idx = i; ... i = idx + 1`) gets the layout with the counter in r2.
-  Also open there: `size = 0` in `uarLocalPlay` takes r10 instead of r11.
-
 - `GcfGdmData_Create` (`0804dd7c`, malloc 80, mutex, params, timer, pending list): ahead of its own failure
   blocks the original keeps `*out` (known zero), `d` and the `MutexInit` result in r10, r9 and r8 and loads the
   `malloc` address afresh for each call. Early returns per failure give a different allocation; nesting the success
