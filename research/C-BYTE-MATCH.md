@@ -14311,3 +14311,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A stored or compared constant sits in r0 although r1 is free**: it shares its register with a variable that later takes a call result.
   `CLitDatabase *lit = 0; int error = 0; ... lit = openLit(..., &error); m_lit = lit;` stores `lit`'s zero into `error`; `int isBuffered = 1;
   if (m_type <= 1 && ...) isBuffered = bufferChunk();` compares with `isBuffered`. Declare the call's variable first and set it (`openDatabases`, `readNext`).
+- **The load of a stack argument moves ahead of stores to a local object** (`sched2`): the slot of a reference parameter counts as unchanging, that of a
+  pointer does not. Written as `const unsigned *id` the load stays behind the stores (`requestGetContainer`).

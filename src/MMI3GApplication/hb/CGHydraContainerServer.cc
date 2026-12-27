@@ -250,6 +250,24 @@ void CGHydraServer::requestGetStatus(const int &client, const unsigned &id)
     }
 }
 
+void CGHydraServer::requestGetContainer(const int &client, const int &type, const CHydraPosition &position, const unsigned *id)
+{
+    CGTraceMark mark;
+    CHydraContainer container;
+    container.m_state = 0;
+    container.m_id = *id;
+    container.m_position = position;
+    container.m_parentId = container.m_id;
+    container.m_parentPosition = container.m_position;
+    container.m_type = type;
+    container.m_level = 0;
+    container.m_requested = position;
+    unsigned controller = *id >> 24;
+    if (controller < 14 && m_controllers[controller] && m_controllers[controller]->getContainer(client, *id, &container))
+        return;
+    responseGetContainer(client, container);
+}
+
 void CGHydraServer::requestGetNames(const int &client, const int &type)
 {
     CGTraceMark mark;
