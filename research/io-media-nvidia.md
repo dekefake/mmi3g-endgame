@@ -1339,9 +1339,6 @@ they wait for a separate agent with a fresh approach.
   failed-allocation arm (no `goto`). Left in asm: `FUN_08155400`
   (copy_rect, large). Parked: **Hard-parked.** Rounds m3, m5, m6, m8, m9. `FUN_08154c80` (`park/nv_gr_copy_field.cc`: `src`/`w`/`x` kept in stack slots, frame 12
   vs 8); VIP capture object (type 9, struct size 144): `FUN_081567c0` (`nvma_vip_next.cc`) matched cleanly with `volatile nvma_vip_ent *ents;` and `*ts = v->ents[i].x4; *ts <<= 32; *ts |= v->ents[i].x0;` (no asms).
-  **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9, m10, m11. `FUN_08156860`
-  (`park/nvma_vip_capture.cc`: registers, 0x8000 loaded twice; m4: the original stores `misses = 0` before the
-  blit call, but that order is 110 and a swap sweep on it 107).
 
 ## nvDsp resource-manager client (0x8156da0 on)
 
