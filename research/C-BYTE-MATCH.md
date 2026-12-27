@@ -15305,3 +15305,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   by the number of dependents (`-fsched-verbose=6`, forward dependences), and the copy out of `r1` has one more when the
   next statement loads `r1` again. A callee that returns 64 bits sets `r1` itself and takes that dependent away: declare
   it `long long` (`CSecText::append`, seen in `CSecDriver::streetName`; every other user still matched).
+- **One constant zero in two registers, the first store using a tested flag and the later ones a register that afterwards
+  holds something else** (`errno`): a variable that starts as `int error = 0;` before those stores and gets its real value
+  later. The zero register and the later value share one hard register because they are one variable. Its position
+  matters: before the first store it matched, after it the zeros merged (`CPNavDBChecker::initLvm`, 55 lines to 18).
