@@ -14736,3 +14736,45 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `trace(tracer(), 3, "..", p->token(buf))` an inlined `tracer()` is loaded before `token()` and needs a saved register across it. The
   original loading it after the call is `const char *tok = p->token(buf); trace(tracer(), ...);` (ndr's `CSenGps::KalmanCommand`,
   102 to 0). Look at the few structural lines before the many register ones.
+- **Loop index and `this` (or another long-lived value) swapped**: read the numbers instead of guessing. The `.lreg` dump gives
+  `used N times across M insns`; global-alloc ranks by `floor(log2(N)) * N / M`, and the first in rank takes the lower register. An index
+  set before the locals the loop does not need (`int i = 0; Position position(x, y); while (!result && i < n)`) lives
+  longer and drops behind `this`; `for (int i = 0; …)` after them does not (`CG3DBrunnelMgr::checkSegment`).
+- `tst rN,rN` in the delay slot of the branch that skips a loop body's `result = …`: the loop condition starts with the
+  result (`!result && i < count()`), not an `if (result) break;`. Float parameters among integer ones show their place only by the
+  order of the entry moves, since they use their own registers.
+- **A call-saved register is pushed but never used**: a pseudo that equals the frame pointer (`int *length = size;` with `size` the
+  address of the first local) got the register, then reload replaced its uses by `r14` and the copy was deleted. Give the inlined helper a
+  second pointer to the local.
+- **A spilled parameter is reloaded above a store through another pointer, or not reloaded while its entry register still holds it**
+  (`jsr` with a `nop` slot): the parameter is const (`CGraIZRoute *const route`), so its stack slot conflicts with no store. It looks
+  like strict aliasing, but members are still read again after each store (`CGraIZRouteExpander::expand`).
+- The zero shared by the first member stores sits in `r0` and `mov #1,r0` fills the branch slot: it is `int result = 0;` of a function
+  whose early exits assign `result` and share one `return result;`.
+- **`x = c ? y : 1; if (x)` keeps the `tst x` on the constant arm, ours jumps past it**: gcse's jump bypass threads the constant arm only
+  when the block after the merge starts with the test itself. A test through an inline predicate (`if (!isNot(x))`) is two instructions
+  there, blocks the bypass and is folded to one `tst` by combine later. `-fno-gcse` on the draft shows whether this is the cause.
+- Which side fills the delay slot of an early test follows the branch prediction: `if (a && !b) { … } else { … }` and the same code with
+  a `goto` out of the first arm differ only there (both `CGraIZRouteExpander::expand`).
+- **The address of a function or the value of an expression is loaded again after an `if`, ours keeps it in a call-saved register**
+  although no path without the first load exists in the code: a status flag that is constant on every path (`int isReduced = 0;`, set to 1
+  in each arm, `if (isReduced) notify(1);`). Cse and gcse still see the path around, the jump bypass removes the test afterwards and
+  leaves no trace of the flag (`SotWayPointTracer::flushPending`). The same for an error arm that sets `ok = 0` and reaches the final
+  `if (ok)` (`CtemicBthsApi::onCallForward`).
+- **A float constant is loaded from the pool again although a register still holds it**, while addresses around it stay shared: the
+  source converts a 64-bit integer (`long long unit = 1; … (float)unit - ratio * ratio`). Cse folds the conversion to the constant but
+  does not look for a register with that value; `int`, `double` and `float` constants are folded earlier and shared (`CG25DRenderer::setCamera`).
+- An address (`this + K`, `sp + K`) computed again after a short `if (x) call();` where ours keeps it: cse followed the path
+  around the block. `-fno-cse-skip-blocks` as a trial shows it. A second jump to the label after the block ends the path:
+  a second test of the same value (`if (x) a(); else if (!x) ...;`) that is folded away later. What is still shared
+  after the block was in a variable (a reference) before it.
+- Two locals with swapped stack slots of which the first is the argument of the second's constructor: declare the second first and
+  fill it by a call.
+- The same in many places at once, and a draft that only fits with `-fno-cse-follow-jumps`: the first test of each `if (!x && …)` went
+  through a predicate helper with two returns, so cse starts anew at every arm. Addresses the firmware shares across such a test
+  were in references (`const T &view = m_view;`), everything else is computed again (`CG2DRenderer::computeExtension`).
+- Destination address and value of a struct assignment in swapped registers: `dest = value` computes the address first, a helper
+  `copy(value, dest)` last (shorter life, first choice of a register); a reference declared earlier does the opposite.
+- A register that dies twice in one block is left to global-alloc, which runs after local-alloc: `data = data + offset + step` (one
+  statement, the sum goes through a temporary) gives the offset the lower register, `data += offset; data += step` gives it to
+  `data`. Loading `data` ahead of the other operands lengthens its life and lowers its priority the same way.

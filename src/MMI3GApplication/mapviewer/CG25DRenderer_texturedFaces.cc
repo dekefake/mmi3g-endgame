@@ -45,7 +45,7 @@ void CG25DRenderer::drawTexturedFaces()
         light = m_lightPosition;
         placeShadows(light, -m_projection.pose().heading(), -m_skyScale);
         m_textures->removeListeners();
-        const double *matrix = m_projection.matrix();
+        const double *matrix = m_projection.viewMatrix();
         double scale = sqrt(matrix[0] * matrix[0] + matrix[3] * matrix[3]);
         float nearest = scale > 0 ? m_projection.height() / scale : 0;
         SGGlobeVector direction(_Sin(radians(m_projection.pose().heading()), 0), _Sin(radians(m_projection.pose().heading()), 1));

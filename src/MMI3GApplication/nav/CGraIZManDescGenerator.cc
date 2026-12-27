@@ -239,6 +239,33 @@ unsigned int CGraIZManDescGenerator::laneAttributes(unsigned int lane)
 
 static inline int isDifferent(int a, int b) { return a != b; }
 
+int CGraIZManDescGenerator::buildPointChunk()
+{
+    SNavPoint position;
+    int count = m_points.count();
+    const CGraIZPoint *points = m_points.items();
+    int size = count * 5 + 2;
+    m_server->position(m_id, &position);
+    putShort(PointChunk);
+    putLong(size);
+    unsigned int i = 0;
+    int isBuilt = putShort((short)count);
+    if (isBuilt) {
+        while (i < count) {
+            short x = points->m_x - position.m_x;
+            short y = points->m_y - position.m_y;
+            putShort(x);
+            putShort(y);
+            isBuilt = putByte(points->m_layer);
+            points++;
+            i++;
+            if (!isBuilt)
+                break;
+        }
+    }
+    return isBuilt;
+}
+
 int CGraIZManDescGenerator::buildVectorChunk()
 {
     SGraIZManeuverPoint points[MaxManeuvers];

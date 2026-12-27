@@ -9988,6 +9988,7 @@ split src/MMI3GApplication/mapviewer/CGFaceRenderer_project.cc
 split src/MMI3GApplication/mapviewer/CGFaceRenderer_begin.cc
 split src/MMI3GApplication/mapviewer/CGTexturedFace_draw.cc
 split src/MMI3GApplication/mapviewer/CGTexturedFace_drawCorners.cc
+split src/MMI3GApplication/mapviewer/placeShadows.cc
 split src/MMI3GApplication/mapviewer/CGMapNameLandmarkPOI_draw.cc
 split src/MMI3GApplication/mapviewer/CGMapNameTopTargetTMC_place.cc
 split src/MMI3GApplication/mapviewer/CGMapNameTopTargetTMC_show.cc
@@ -10009,6 +10010,7 @@ split src/MMI3GApplication/mapviewer/CGMapNamingTileCollection_ctor.cc
 split src/MMI3GApplication/mapviewer/CGTexturedFace_vertices.cc
 split src/MMI3GApplication/mapviewer/CGTexturedFace_shadowFace.cc
 split src/MMI3GApplication/mapviewer/CGTexturedFace_shadowTexture.cc
+split src/MMI3GApplication/mapviewer/CG3DBrunnelMgr_checkSegment.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelMgr_drawAll.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelMgr_passed.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelMgr_removeBrunnels.cc
@@ -11448,6 +11450,7 @@ split src/MMI3GApplication/mapviewer/CGGROpenGL_buildTiles.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGL_render.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGL_ctor.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_render.cc
+split src/MMI3GApplication/mapviewer/CG25DRenderer_setCamera.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_drawTerrain.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_triangulation.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_drawTextures.cc
@@ -11466,6 +11469,8 @@ split src/MMI3GApplication/mapviewer/CGRenderer_scenery.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_visibleArea.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelSegment_layers.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_doNaming.cc
+split src/MMI3GApplication/mapviewer/CG2DRenderer_doNaming.cc
+split src/MMI3GApplication/mapviewer/CG2DRenderer_computeExtension.cc
 split src/MMI3GApplication/mapviewer/CGGlobeRenderer_doNaming.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_ctor.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_createTiles.cc

@@ -77,8 +77,8 @@ void CG25DRenderer::finishRender()
         glDepthMask(0);
         glDisable(GL_DEPTH_TEST);
         float matrix[16];
-        toMatrix(m_projection.matrix(), matrix);
-        const double *view = m_projection.matrix();
+        toMatrix(m_projection.viewMatrix(), matrix);
+        const double *view = m_projection.viewMatrix();
         matrix[10] = sqrt(view[0] * view[0] + view[3] * view[3]);
         glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
         glDepthMask(1);
@@ -157,7 +157,7 @@ void CG25DRenderer::finishRender()
         if (!m_fade)
             drawTexturedFaces();
         if (!((rendererFlags & NoCarsor) > 0) && m_styles) {
-            SGGRPoint position = *reinterpret_cast<const CGGRTransform *>(m_projection.matrix()) * reinterpret_cast<const SGGRPoint &>(m_styles->m_position);
+            SGGRPoint position = *reinterpret_cast<const CGGRTransform *>(m_projection.viewMatrix()) * reinterpret_cast<const SGGRPoint &>(m_styles->m_position);
             if (position.y() > m_area.y()) {
                 beginFog();
                 glEnable(GL_LIGHT0);
