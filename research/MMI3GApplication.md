@@ -2623,14 +2623,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     by reference, `goto`, a loop with the index tested after it.
     Retry: the firmware also keeps `this` in a stack slot and the index in `r12` (not by reference) and computes `this + 76`
     again in every block; a draft rebuilt against the current headers is 257 lines off, so the loop shape is still unknown.
-  - `08560ca8` (`MapPresCtrl::responseShowLandmark(int objectId, float aspectRatio)`, virtual at 364): the original
-    saves `r10` without using it and keeps `this` in `r11`. Ruled out: copies of each parameter, a reference.
-    Retry: `register int keep __asm__("r10"); __asm__ ("" : "+r" (objectId) : "r" (keep));` as the first statement gives
-    every register and leaves one pair: the firmware has `mov r14,r4` in the delay slot of the trace constructor call and
-    the parameter store `fmov fr5,@r8` before it, ours the other way round (sched2 issues `r4 = r14` together with
-    `add #4,r8`, so the store is the nearest candidate for the slot). `float ratio = aspectRatio;` before the trace gives
-    that order but keeps the copy in `fr12`. Ruled out: the closing-use and `"=r"` forms of the dummy (they also swap the
-    `fmov @r8,fr1` and `mov r9,r6` pair), a volatile barrier, the dummy after the constructor or tied to `this`,
     `-fno-omit-frame-pointer`, `-fcheck-new`, a reference or pointer to the ratio declared first, a trace reference.
   - `09255f98`: float member copies; GCC moves the first load above the `r14`/`pr` pushes.
   - Skipped: mid-function entries (`0925641a` family of 12, `09256232` family of 6, `09375fc8`,
@@ -2900,7 +2892,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     A never-running loop (`while (false) { }`) before, between or after the id and length reads gives 8 lines, a block
     around the three statements and a two-step `received` 4.
     Retry 881ex, read only: the firmware's order is what an unfolded argument gives (`id = sext(data[0])` in its own
-    address there is not folded into the `r6` load either. Combine links a use only to a set in the same basic block
+    pseudo tied to `r5`, so its instruction keeps the lower number). Combine links a use only to a set in the same basic block
     and refuses a set with a second use, so look for one of the two between the argument's evaluation and the call.
 - Not functions: `088f16f0` (static initialiser), `08926694` (tail of `08926644`).
   - `0898b7ec` (`CTelephonyCallListsImpl::updateMELists`, the call list response, 1457 instructions): drafted, same
