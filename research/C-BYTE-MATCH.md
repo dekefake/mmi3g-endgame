@@ -13856,3 +13856,16 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - Zero locals sharing one register with a loop counter: declare the counter first and start the others from it (`v = i`).
 - `if (a) { if (b) ... }` keeps two range tests as branches where `a && b` becomes `movt`/`and`.
 - `T *d = 0;` outside a loop and assigned inside keeps `new`'s temporary and the variable in one register.
+- Inlined parameters keep their copies (`mov r8,r12`) only if cse cannot see past the next join. It follows a path
+  around a plain `if (len < 0) len = strlen(in);`, so a copy that survives in the original points at a small inline
+  helper there (`n = Len(in, len)`), whose `return`s put a label in the block. Try that before pinning registers.
+- When only delay slots and branch-to-branch stubs around a two-way test differ, try `switch` for the `if`/`else if`,
+  with `case 0:` placed last: dbr predicts the compare tree differently.
+- `mov #3,ret` in a call's delay slot after the argument moves means `ret = 3;` stands after the call; before the call it
+  is scheduled ahead of the arguments.
+- loop.c hoists a constant only while threshold * savings * life reaches the loop's insn count, so constants can move in
+  the second pass and land after later ones. `-dL` prints "not desirable" and the insn counts.
+- cse keeps reusing a tested value (`ret == 0` as zero, `f8 == 1` as one) across calls until its variable is set again.
+  When the original loads fresh constants instead, one variable was reused: `ret = x->f8; if (ret == 1) { ret = f(...);`.
+- `mov.l =sym; mov.w =off; add` where ours has one `=sym+off` literal means the base was already in a pseudo from an
+  earlier block: an access before it, given as a symbol of its own, is really a field of the same struct.
