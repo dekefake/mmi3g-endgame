@@ -3792,7 +3792,6 @@ Parked functions, with the best attempt and what was ruled out:
 - `08087940` (`addServices`): the original loads the constant 1 into `r11` at the top of the loop and again in the
   `state() != Reassigning` branch, and stores it as the argument of `setPower(1)`. A flag set to 1 there, as `int` or
   `bool`, with three forms of the branch, gives no second load.
-- `080aba70` (`writeSessionResult`) one `extu.w r9,r8` where ours has `extu.w r5,r8`. `const` parameters do not help.
 - `080a82e4` (array of records): the branch for size 0 reuses the loaded size as the constant 0.
 - `080abecc`, `080ac30c` (START ACK and STARTRESULT ACK readers): the second `CHBParaTag` local, in another branch, takes the first
   one's stack slot in the original; ours gives it a new one (frame 84 against 60 and 64).

@@ -13551,3 +13551,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - A first call that sets no argument registers may pass the function's own first parameters. Written as a call without
   arguments, the parameter has one use less and gets a different register.
 - `T x; const C &c = C(value);` gives the later object the second stack slot when `x` has its address taken first.
+- A flag that is cleared after a call, tested, and set to 1 behind a second test (`mov #0,r8` in the slot of the call, `tst r8,r8`
+  behind the branch) is `flag = false; flag |= a && b;`: an `if` or a plain assignment is jump-threaded and loses the tests.
+- A chain of tests the compiler folds into `movt; and` keeps its branches as nested `if`s: `if (a == c) if (b) if (d)`.
+- A function whose `strlen` result dies differently from the draft may need `-fno-builtin`.

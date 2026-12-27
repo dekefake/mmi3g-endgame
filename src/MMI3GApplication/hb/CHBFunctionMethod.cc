@@ -31,6 +31,7 @@ enum {
 extern const CHBTraceInfo traceCanCreateResult __asm__("d_09a6bc50");
 extern const CHBTraceInfo traceCanCreateSessionResult __asm__("d_09a6bc44");
 extern const CHBTraceInfo traceWriteResult __asm__("d_09a6bbfc");
+extern const CHBTraceInfo traceWriteSessionResult __asm__("d_09a6bc08");
 extern const CHBTraceInfo traceReadParams __asm__("d_09a6bc14");
 extern const CHBTraceInfo traceSetErrorInfo __asm__("d_09a6bc8c");
 extern const CHBTraceInfo traceSetErrorCode __asm__("d_09a6bc98");
@@ -41,6 +42,9 @@ extern const char msgSessionResultSet[] __asm__("s_093dac1c");
 extern const char msgSessionResultMissing[] __asm__("s_093dac5c");
 extern const char msgResultNotAvailable[] __asm__("s_093daca0");
 extern const char msgWriteParameterError[] __asm__("s_093daccc");
+extern const char msgWriteHandleError[] __asm__("s_093dacf0");
+extern const char msgWriteResultError[] __asm__("s_093dad0c");
+extern const char msgWriteNoSession[] __asm__("s_093dad28");
 extern const char msgReadParameterError[] __asm__("s_093dad78");
 extern const char msgNoSession[] __asm__("s_093db2a0");
 extern const char msgSessionNotAvailable[] __asm__("s_093db2b8");
@@ -551,4 +555,27 @@ int CHBFunctionMethod::canCreateSessionRESULTMessage(unsigned long long id)
         notifySession(EVENT_SESSION_FAILED, id >> 32, id);
     }
     return result;
+}
+
+void CHBFunctionMethod::writeSessionResult(unsigned long long id, CHBMessageStream *stream)
+{
+    CHBTrace trace(&traceWriteSessionResult);
+    unsigned short handle = id;
+    CHBParaTag tag(0);
+    bool written;
+    int isSet = tag.setCurrentValue(handle);
+    written = false;
+    written |= isSet && tag.write(stream);
+    if (!written)
+        trace.error(msgWriteHandleError);
+    if (CHBMethodSession *methodSession = session(id)) {
+        CHBParameterList *parameters = &methodSession->m_resultParams;
+        int count = parameters->count();
+        for (int i = 0; i < count; i++) {
+            if (!parameters->at(i)->writeToStream(stream))
+                trace.error(msgWriteResultError, i);
+        }
+    } else {
+        trace.error(msgWriteNoSession);
+    }
 }
