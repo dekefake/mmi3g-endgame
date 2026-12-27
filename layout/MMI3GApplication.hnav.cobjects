@@ -6075,6 +6075,7 @@ split src/MMI3GApplication/nav/CCdmFileSystemAccess.cc
 split src/MMI3GApplication/nav/cdmAcline.cc
 split src/MMI3GApplication/nav/cdmDbInfo.cc
 split src/MMI3GApplication/nav/cdmDbInfoInterface.cc
+split src/MMI3GApplication/nav/cdmCompareFilename.c
 split src/MMI3GApplication/nav/cdmFileHandle.cc
 split src/MMI3GApplication/nav/cdmNavDbFiles.cc
 split src/MMI3GApplication/nav/cdmSingleFileDriver.cc
