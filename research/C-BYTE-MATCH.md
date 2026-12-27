@@ -13598,3 +13598,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `.LC` literals. Real `&Class::method` arguments schedule differently from `extern const` handlers (`CPIPodAutoplayStrategy`
   constructor, also `const` on the spilled parameter). In a `split` source bind them in `asmtree-syms` (`.LC0=0x095f5174 ...`):
   `splitfuncs.py` and `clscheck.py` then drop the emitted copy. All literals of the file must be bound. Works for constructors.
+- `or r1,r2` into the shifted half where `a << 8 | b` gives `or r2,r1`: an inline getter `unsigned key = a << 8; return key |= b;`
+  (`unsigned`, not the `unsigned short` of the result; `CDTCPJob::sourceKey`).
+- A member's base address (`this + 444`) kept across a one-armed `if` whose other `this + K` and zeros are formed again after it:
+  `-fno-cse-skip-blocks` plus `State &state = m_state;` ahead of the `if`, the member with its own inline constructor and `reset()`.

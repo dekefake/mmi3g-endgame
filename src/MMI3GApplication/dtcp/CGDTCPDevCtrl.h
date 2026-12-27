@@ -31,6 +31,11 @@ struct CDTCPJob {
     CDTCPJob(int state, int handle, int sourceId, int sinkId);
 
     unsigned short source() const { return m_sourceFBlock << 8 | m_sourceInstance; }
+    unsigned short sourceKey() const
+    {
+        unsigned key = m_sourceFBlock << 8;
+        return key |= m_sourceInstance;
+    }
     unsigned short sink() const { return m_sinkFBlock << 8 | m_sinkInstance; }
 
     int m_handle;
