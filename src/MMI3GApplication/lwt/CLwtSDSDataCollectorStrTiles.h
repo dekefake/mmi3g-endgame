@@ -50,6 +50,12 @@ private:
     int readTileHeaderFromBinary() __asm__("FUN_08f21044");
     int openTileIndex() __asm__("FUN_08f2115c");
     void turn() __asm__("FUN_08f21308");
+    void restart(int isTurning)
+    {
+        m_spiral.m_corner = 0;
+        m_spiral.m_step = 0;
+        m_spiral.m_isTurning = isTurning;
+    }
     int moveToNextTile() __asm__("FUN_08f214b0");
 
     unsigned m_index;

@@ -274,3 +274,74 @@ unsigned CLwtSDSDataCollectorStrTiles::getEstimatedSize() const
     unsigned size = (m_ring + 2) * m_tileExtent;
     return size * 3 / 2;
 }
+
+void CLwtSDSDataCollectorStrTiles::turn()
+{
+    if (m_ring <= 1 && m_firstRing <= 1) {
+        if (!m_firstRing) {
+            if (!m_ring) {
+                m_ring = 1;
+                m_spiral.m_x = 0;
+                m_spiral.m_y = 1;
+            } else {
+                m_firstRing = m_ring;
+                m_spiral.m_x = 1;
+                m_spiral.m_y = 1;
+            }
+        } else {
+            m_spiral.m_x = 0;
+            m_spiral.m_y = 2;
+            m_ring = 2;
+        }
+        restart(1);
+    } else if (m_spiral.m_isTurning) {
+        if (!m_spiral.m_step) {
+            m_spiral.m_corner++;
+            if (m_spiral.m_corner & 1)
+                m_spiral.m_step = 1;
+        }
+        if (!m_spiral.m_step) {
+            m_spiral.m_x = m_spiral.m_y = m_firstRing + (m_spiral.m_corner >> 1) - ((m_ring + 1) & 1) + 1;
+            m_spiral.m_step = 1;
+        } else {
+            if (m_spiral.m_step & 1) {
+                m_spiral.m_x = m_firstRing + ((m_spiral.m_corner - 1) >> 1) - (m_spiral.m_step >> 1);
+                m_spiral.m_y = m_firstRing + (m_spiral.m_corner >> 1) + (m_spiral.m_step >> 1) + 1;
+            } else {
+                int x = m_spiral.m_x;
+                m_spiral.m_x = m_spiral.m_y;
+                m_spiral.m_y = x;
+            }
+            if (m_spiral.m_step >= m_ring - m_spiral.m_corner + (m_spiral.m_corner & 1))
+                m_spiral.m_step = 0;
+            else
+                m_spiral.m_step++;
+        }
+        if (m_spiral.m_corner >= m_ring) {
+            restart(0);
+            m_firstRing = m_ring;
+        }
+    } else {
+        if (!m_spiral.m_step) {
+            m_spiral.m_corner++;
+            m_spiral.m_step = 1;
+            m_spiral.m_x = 0;
+            m_spiral.m_y = m_ring + m_spiral.m_corner;
+        } else {
+            if (m_spiral.m_step & 1) {
+                m_spiral.m_x = m_spiral.m_step / 2 + 1;
+                m_spiral.m_y = m_ring + m_spiral.m_corner;
+            } else {
+                m_spiral.m_x = -m_spiral.m_x;
+            }
+            if (m_spiral.m_step / 2 >= m_ring - m_spiral.m_corner)
+                m_spiral.m_step = 0;
+            else
+                m_spiral.m_step++;
+        }
+        if (m_spiral.m_corner == m_ring) {
+            restart(1);
+            m_ring *= 2;
+        }
+    }
+}
