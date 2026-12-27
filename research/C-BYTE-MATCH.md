@@ -14021,3 +14021,28 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   references where the draft passes one struct.
 - Header bytes or keys that come out with other registers or in another load order (`hi << 8 | lo`, zero and one stored in turns): try setters
   and key builders that take `const unsigned char &`, and build the two sides of a comparison with `or` operands in opposite order.
+- A function whose instructions match but whose prologue or stores are scheduled differently may be built with strict aliasing: drop
+  `-fno-strict-aliasing` for its file (float stores no longer hold back the saves of `pr` and the frame pointer).
+- A base address in the next free register (`r2` where ours takes `r1`) can come from a store that was deleted: a member cleared in the
+  initialiser list and again in the body leaves only the second store, but its address is computed at the first.
+- When a loop's first test compares with the register of another zero, that variable was set first: `for (i = 0, found = 0; ...)`
+  makes the test use the index, and gives the index the lower register.
+- A byte compared with `cmp/eq #imm,r0` and then used zero extended: compare the `char` itself first (`char first = *p++;
+  int code = (unsigned char)first; if (first == (char)0xc2)`), then go on with `code`. The byte then wants `r0`, which also moves
+  other values out of it, far above the comparison.
+- `mov #-1; negc; tst; subc; add #1` for a flag argument: an inline helper with `if (x()) return 1; return 0;` around an accessor
+  that already returns `m != 0`. A `!= 0`, a cast or `? 1 : 0` at the call folds to fewer instructions.
+- A constant 1 stored from a call-saved register that was set to 1 long before is a flag: `bool isNew = true; ... if (isNew == true)`.
+  Compared with a constant, cse knows the flag's value behind the test and uses its register for every later 1; `if (isNew)` does
+  not teach it that.
+- `mov #1,rN` a second time on one path: the flag was cleared in between (`isNew = false` before the inner tests); the dead store
+  goes away, the second load stays.
+- An address or value shared through one register in ours and computed again in the original (`mov r8,r7` against `mov r15,r7;
+  add #64,r7`), or a second load through `r0`: try `-fno-rerun-cse-after-loop` (or drop it) before touching the source, and
+  recheck the rest of the class with it; a class that matched without the flag may match with it as well.
+- `(unsigned)(x >> 32)` leaves a `nop` behind the load for `unsigned long long`, none for `long long`.
+- A long member by member copy with `memcpy` calls and copy constructors between them is the implicit copy constructor: declare
+  the members and write `new (to) T(from)`. A load that is one instruction early there: that member is a struct with one `int`.
+- Two loops whose counters and flags take the same registers, while ours gives a function address or another short lived value a
+  call-saved register in front of them: declare the variables once in front of both loops. The shared pseudo has more
+  references and so a higher priority.
