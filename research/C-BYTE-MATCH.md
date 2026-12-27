@@ -13582,3 +13582,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - An 8-byte struct result stored to the stack and read back (`mov.l r0,@(4,r14); mov.l @(4,r14),r2`): the local is a small class
   around it with a destructor, even an empty one (`CDivision` in `waveplayer/CHBGWavePlayer_device.cc`); constructors,
   references and `volatile` leave it in registers or load it too late.
+- Return types of a group of getters need not agree. Four values passed to an inline by-value setter took r8/r9 swapped
+  until exactly one of the getters returned `unsigned short` and the others `int`: sweep the types per getter, not all together.

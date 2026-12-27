@@ -2233,6 +2233,7 @@ split src/MMI3GApplication/hdd/CHddSmall3Nosib.cc
 split src/MMI3GApplication/hdd/CHddSmall3Trace.cc
 split src/MMI3GApplication/hdd/CHddSmall3Nosib2.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_process.cc
+split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_setUpProperty.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_play.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_sendSetUp.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_sendSynthesizer.cc

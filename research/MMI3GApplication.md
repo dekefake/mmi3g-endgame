@@ -3300,13 +3300,6 @@ Parked:
 ## HDD manager, wave player, time and map view (0x08530000-0x0855ffff, `hdd/CHddMgr*`, `waveplayer/`, `ndr/`, `tmc/`, `mapviewer/`, `iconrenderer/`)
 
 - Parked:
-  - `08547b44`, `085478a0` (`CGWavePlayerDevImpl::processWaveSetUpCurrent`, `processWaveSetUpNext`): four values read from the
-    property are stored to stack slots before they are copied to a `CWaveSetUp`. The addresses of the second and third
-    slot take `r8`/`r9` in the original, `r9`/`r8` in ours. Ruled out: a by-value and by-reference `set`, single setters, named
-    locals, reference locals in all mixes and declaration orders. Retry: the original's third slot address is live before the
-    first getter call (so it cannot share `r8` with the getter's address, and the second slot's takes it); ours computes
-    each address at its store. Ruled out: all 16 mixes of by-value and `const` reference parameters of an inline `set`
-    (all by value is the closest; any reference costs 70 lines or more). `-dl` confirms `local-alloc` assigns `r10`/`r9`/`r8` by live lengths 50/46/40 insns; `unsigned char`/`unsigned short` getter return types leave the same `r8`/`r9` swap.
   - `0854c6ec` (`CHBGWavePlayer::fillContinous`): only `r9` (`this`) and `r10` (sample byte count) are swapped. Ruled out:
     size types, scopes and arithmetic forms, stream and synthesizer references, setters.
   - `0854dda8` (`CHBGWavePlayer::validate` of a set-up): matches except that `this` (`r9` in the original) and the address of
