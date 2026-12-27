@@ -4272,7 +4272,7 @@ Differences are the number of instructions of the best draft that differ.
   order, extra locals and `*const` were tried.
 - `08cbf1c8` (`CGdbMrdObject::GetObjects`): written like `CGdbMrdRoot::GetObjects`, only `r10`-`r12` are permuted (trace context, `type`,
   `amount`; ours has the context in `r12`). Ruled out: index local, helper forms of both tests.
-- `08cce1a4` getCodes 7: the flag that ends the loop is tested again after `next()`; a `bool` helper gives the second test but not
+- : the flag that ends the loop is tested again after `next()`; a `bool` helper gives the second test but not
   the filled delay slots.
 - `08cceb48` iterator seek 40: only the place of the two failure blocks, which the firmware has between the two ways the cursor is null.
 - `08cd72e0` enter 80: `index` is spilled in the firmware and stays in a register in ours.
@@ -4285,7 +4285,7 @@ Differences are the number of instructions of the best draft that differ.
 - `08cd1d74` loadTree 51 and `08cd3750` collectTexts 11: the flags word is loaded again for each bit. `08cd2ce8` findCrossing 14:
   result variable folded in ours. `08cd2e80` readNames 94: `last` kept in r14.
 - Further away, structure right: `08ccc38c` 21,
-  `08cc7440` 26, `08cd14a0` 28, `08cb27dc` 8, `08cb16a8` read_prelude 20, `08cb56dc` 41,
+  `08cc7440` 26, `08cb27dc` 8, `08cb16a8` read_prelude 20, `08cb56dc` 41,
   `08cb4fd4` 102, `08cbc0a0` copyFrom 39, `08cbb404` addCallback 56,
   `08cbc5c8` 110.
 - `08cdc57c` addCode 22: the first four value bytes stay in r8 next to the 64-bit code in r9/r10; ours reuses r8. `08cdc840` findJoined

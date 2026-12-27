@@ -402,3 +402,34 @@ CISLitDatabaseIterator *CISLitSearch::getFirstRange(CISLitDatabaseIterator *iter
     m_rangeAmount = 0;
     return 0;
 }
+
+void CISLitSearchEntry::reset()
+{
+    m_origin = -1;
+    m_link = -1;
+    m_isHidden = 0;
+    m_value = 0;
+    m_firstValue = 0;
+    m_text[0] = 0;
+    m_lastValue = 0;
+    m_childAmount = 0;
+    m_children[0] = -1;
+    m_filter = 0;
+    m_amount = 0;
+    m_position = 0;
+    m_total = 0;
+    m_isRestricted = 0;
+    m_isFinished = 0;
+    m_state = 0;
+    m_children[1] = -1;
+    m_parent = -1;
+    m_type = 0;
+    m_kind = 0;
+    m_children[2] = -1;
+    m_area.reset();
+    m_location.reset();
+    m_first.reset();
+    m_last.reset();
+    m_target.reset();
+    m_previous.reset();
+}
