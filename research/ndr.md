@@ -407,12 +407,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   char` overload adds `extu.b`). Left: the loop registers (`i`/`f` in r2/r3, original r3/r2), the loaded wheel
   value in r0 (original r1, copied to r0 for `cmp/eq #2`), and the last updates address `w` through a base
   register. Declaration orders and a shared value variable tried.
-- `CProcessCh5::processGYRO` (0x805cdbc, draft `src/ndr/park/CProcessCh5_processGyro.cc`; needs `#define
-  CVALUE_IMPL` for `CValue(unsigned short)`, `#include "CGpsLog.h"` and `int mGyroInit; unsigned mGyroTime,
-  mGyroRest, mGyroTicks` at 0x98): 124 of 358. The integrator (`t = time - mGyroTime + mGyroRest`, `angle +=
-  t / d - 512` or `-= ... + 512` by the `m134` direction bit, `mGyroRest = t % d`) and its block layout match;
-  left are register choices where the two branches join (the `this + 124` base in r6, original r5) and in the
-  `CGpsLog::write` setup. Declaration orders, store orders and a ticks pointer tried.
 - The startup function (0x804ba28, 26 KB, called from `CNdrSystem::start`): `tools/ndrstartup.py` traces its
   code and prints it as C++ (`--trace` for the trace); draft `src/ndr/park/CStartup_startup.cc` (stand-in
   class declarations with the right sizes and slots, the asmtree-syms line and `#define CVALUE_IMPL` ahead of

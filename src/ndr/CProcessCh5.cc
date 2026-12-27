@@ -1,8 +1,9 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops */
-/* asmtree-syms: _ZTV11CProcessCh5=0x0808ef90 _ZN11CProcessCh5C1EiPKcS1_=0x0805c56c _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN6CValueC1Ev=0x08048910 _ZN11CProcessCh5D1Ev=0x0805c690 _ZN11CProcessCh5D0Ev=0x0805c6c4 _ZN10CContainerD2Ev=0x0804621c _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EjPKvi=0x08048894 */
+/* asmtree-syms: _ZN6CValueC1Et=0x08048534 _ZTV11CProcessCh5=0x0808ef90 _ZN11CProcessCh5C1EiPKcS1_=0x0805c56c _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN6CValueC1Ev=0x08048910 _ZN11CProcessCh5D1Ev=0x0805c690 _ZN11CProcessCh5D0Ev=0x0805c6c4 _ZN10CContainerD2Ev=0x0804621c _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EjPKvi=0x08048894 */
 #define CVALUE_IMPL
 #include <string.h>
 #include "CContainer.h"
+#include "CGpsLog.h"
 #include "CTrace.h"
 
 struct Ch5Acc {
@@ -77,13 +78,13 @@ public:
     int processRainSens(unsigned char id, const unsigned char *msg, unsigned short len, unsigned char flags)
         __asm__("FUN_0805dcc4");
 
-    int m8c;
-    int m90;
-    int m94;
-    int m98;
-    int m9c;
-    int ma0;
-    int ma4;
+    int mRizErrors;
+    int mRevErrors;
+    int mTempErrors;
+    int mGyroInit;
+    unsigned mGyroTime;
+    unsigned mGyroRest;
+    unsigned mGyroTicks;
     int mPulseIds[4];
     int mAccInit;
     Ch5Acc mAcc;
@@ -125,7 +126,7 @@ const char *CProcessCh5::className()
 
 CProcessCh5::CProcessCh5(int id, const char *name, const char *b)
     : CContainer(id, name, b),
-      m8c(0), m90(0), m94(0), m98(0), m9c(0), ma0(0), ma4(0),
+      mRizErrors(0), mRevErrors(0), mTempErrors(0), mGyroInit(0), mGyroTime(0), mGyroRest(0), mGyroTicks(0),
       mAccInit(0), mAccScale(0), mTime(0), mTime10(0), m120(0),
       mExtGyroInit(0), mExtGyroTicks(0), mExtGyroTime(0), mExtGyroVal(0),
       m134(1), m135(1)
@@ -191,6 +192,62 @@ int CProcessCh5::processOutsideTemp(unsigned char id, const unsigned char *msg, 
         debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), "Tempr", ts, t);
     m138.assign(-80);
     member(0x204a6)->update(m138, -1);
+    return 0;
+}
+
+struct Ch5GyroMsg {
+    unsigned time;
+    unsigned short ticks;
+};
+
+struct Ch5GyroRec {
+    int value;
+    unsigned short count;
+};
+
+int CProcessCh5::processGyro(unsigned char id, const unsigned char *msg, unsigned short len, unsigned char flags)
+{
+    if (len != 6) {
+        debugErr("CProcessCh5::processGYRO length error data/length received %i/%i\n", len, 6);
+        return -1;
+    }
+    const Ch5GyroMsg *g = (const Ch5GyroMsg *)msg;
+    m138.assign(mTime10);
+    member(0x200de)->update(m138, -1);
+    CIOSObject *angle = member(0x200dc);
+    short a = angle->value(-1).shortValue();
+    CIOSObject *count = member(0x200dd);
+    unsigned short n = count->value(-1).ushortValue();
+    if (mGyroInit) {
+        unsigned short d = g->ticks - mGyroTicks;
+        if (d != 0) {
+            unsigned t = g->time - mGyroTime + mGyroRest;
+            if (m134 & 1)
+                a += (short)(t / d - 512);
+            else
+                a -= (short)(t / d - 512);
+            mGyroRest = t - t / d * d;
+            n++;
+        }
+        m138.assign((int)a);
+        angle->update(m138, -1);
+    } else
+        mGyroInit = 1;
+    mGyroTicks = g->ticks;
+    mGyroTime = g->time;
+    m138.assign(n);
+    count->update(m138, -1);
+    unsigned short ts = 0;
+    memcpy(&ts, msg + 6, 2);
+    member(0x21100)->update(CValue(ts), -1);
+    Ch5GyroRec rec;
+    rec.value = a;
+    rec.count = n;
+    CGpsLog::instance()->write(2, 1, mTime, &rec, sizeof rec);
+    if (ch5StdTrace == 0)
+        debugInfo("[%010lu]!%s %04X %04X %08X\n", getTimeMs(), "IGyro", ts, g->ticks, g->time);
+    else
+        debugStd("[%010lu]!%s %04X %04X %08X\n", getTimeMs(), "IGyro", ts, g->ticks, g->time);
     return 0;
 }
 
