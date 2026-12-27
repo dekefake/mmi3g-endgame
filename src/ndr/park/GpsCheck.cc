@@ -4,26 +4,21 @@
 #include "../CIFFDataBlock.h"
 #include "../GpsCheck.h"
 #include "../SenTrace.h"
+#include "../WheelSensor.h"
+
+void gpsWatchdog(const char *why) __asm__("FUN_0807d548");
 
 void CGpsCheck::Set2(GpsData *src)
 {
-    register GpsData *g __asm__ ("r10") = src;
+    GpsData *g = src;
     mCount++;
     m1f8 = senPhalanx->Time();
-    if (m200 > 0)
-        m200--;
+    if (m200 > 0) m200--;
     if (mGps.m_x0 <= 499) {
-        if (mGps.m_msec == g->m_msec && mGps.m_second == g->m_second && mGps.m_minute == g->m_minute &&
-            mGps.m_hour == g->m_hour) {
+        if ((mGps.m_msec == g->m_msec && mGps.m_second == g->m_second) && (mGps.m_minute == g->m_minute && mGps.m_hour == g->m_hour)) {
             if (m1f4 > 2) {
-                senTrace(senTracer(), 4, "GPS SAME TIME DETECTED %02d:%02d:%02d, FORCE A GPS RESET", mGps.m_hour,
-                         mGps.m_minute, mGps.m_second);
-                mGps.m_x8 = 0;
-                mGps.m_msec = 0;
-                mGps.m_second = 0;
-                mGps.m_minute = 0;
-                mGps.m_hour = 0;
-                mValid = 0;
+                senTrace(senTracer(), 4, "GPS SAME TIME DETECTED %02d:%02d:%02d, FORCE A GPS RESET", mGps.m_hour, mGps.m_minute, mGps.m_second);
+                mGps.m_x8 = 0; mGps.m_msec = 0; mGps.m_second = 0; mGps.m_minute = 0; mGps.m_hour = 0; mValid = 0;
                 gpsWatchdog("SAME TIME, GPS DSP probable down");
                 m1f4 = 0;
                 return;
@@ -33,14 +28,12 @@ void CGpsCheck::Set2(GpsData *src)
             m1f4 = 0;
         }
     }
-    mNew = 1;
-    mGps = *g;
+    mNew = 1; mGps = *g;
     mValid = 0;
     switch (g->m_x8) {
     case 2:
     case 3: {
-        GyroKalman *k = wheelKalman();
-        float inv = k->LonScaleInv();
+        GyroKalman *k = wheelKalman(); float inv = k->LonScaleInv();
         if (inv != 0.0f) {
             unsigned short dt = senPhalanx->mSenTime - mGps.m_timeQuality;
             if (dt <= 149) {

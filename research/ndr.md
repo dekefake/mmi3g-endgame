@@ -550,10 +550,11 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   written out; the blocks are laid out differently from the `Has2D()` test on (the original returns through
   `bt`, ours falls through to a shared exit) and the frame is 72 bytes to the original's 60.
 - `CGpsCheck::Set2` (0x8079a30, draft `src/ndr/park/GpsCheck.cc`, the GPS record with the same-time watchdog and
-  the position extrapolation): 333 of 402, same blocks with `g` pinned to r10 and the scale through an inline
-  `GyroKalman::LonScaleInv()`. The original holds `this` in r9 and `this + 0x1bc` in r11 (ours r11/r12), keeps 0.5
-  in fr15 across the `cosf` call (`a * sin` lands in `a`'s fr12) and spills `&m_minute`/`&m_hour` to an 8-byte
-  frame for the reset block. A `register` copy of `this` in r9 is worse (395).
+  the position extrapolation): two parenthesised `&&` pairs keep `fold` from joining the time compares. With
+  `-frerun-cse-after-loop` (the file matches with and without it) 14 instructions are left, all in the same-time block:
+  reload puts `&mGps.m_hour` in r1, where the `&g->m_hour` that follows overwrites it, so ours loads it back from its
+  slot, and the last three time stores use a second zero (r7) in the original. Compare orders, zero-store orders,
+  argument forms and all flag pairs tried.
 - `GyroKalman::Print` (0x8075004, draft `src/ndr/park/GyroKalman.cc`, the `SOP CPGYRO3` dump with 13 varargs): 187 of 228; the
   original computes the heading before lat/lon, switches `fpscr` around each conversion and jumps over the body
   with `bra` (its body is out of `bf` range) where ours returns inline; argument locals make it worse.
@@ -587,8 +588,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CDrAdapter.cc` (drafts in `src/ndr/park/CDrAdapter_setters.cc`): `CDrLogCodec::Begin`
   (0x8067250) is drafted there too: `id > 127 ? 14 : 7` gives the hoisted 14 and the second `&mBits`. Left is the shared
   `bitPut` address: the DImode product of the `/ 7` counts as live from the entry and takes r11/r12, so ours evicts the
-  address and loads it twice (inline helpers, forms of the division and the choice, single flags tried). `CDrLog::Encode` (0x8065180, the
-  framed bit-stream record; the CRC-16 is a `CDrLog` member) 126 of 200, `this`/record registers swapped. `Init`
+  address and loads it twice (inline helpers, forms of the division and the choice, single flags tried). `Init`
   (0x8066588, draft `src/ndr/park/CDrAdapter_init.cc`): 22 root values (0x205c6-0x205db, type 6 int or 8 float, with
   defaults) handed to `setParamI`/`setParamF` (0x8071c04/0x8071a0c) as parameters 100-404; 1586 of 1642 with inline
   read helpers, frame 72 against 80.
