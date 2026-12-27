@@ -4448,8 +4448,6 @@ Differences are the number of instructions of the best draft that differ.
 - `08d3140c` (`CGMapPoiInfo::operator==`): the position compare takes both positions by value. With an `int` helper only the first name
   address differs (the firmware uses the copy of `other` in `r9`, ours the argument register); with a `bool` helper that is right but a second
   test of the result stays. Ruled out: ten bodies for each, early returns, ternaries, destructors, the flag sweep.
-- `08d3af80` (`CGMapView::setAppearance`): the firmware masks the traffic bit before the style compare (`and #1,r0; cmp/eq`),
-  ours in the branch after it. Ruled out: shift and mask, mask and `!= 0`, bit-field read, `bool`, inline flag helpers.
 - `08d344e4` (`CGMapView::setTarget`): only `r9`/`r10` (tile and `this`) are swapped, which makes the byte copy of the tile's layer one
   `mov` longer. Ruled out: inline setters, a tile reference, `const` locals.
 - `08d345b4` (`CGMapView::dragCenter`): storing the scaled x and y in the member through a reference before the stack copy gives the head. Left:
@@ -4651,7 +4649,8 @@ Parked:
   `08e9041c` getDatabaseNameKind, `08e992c4` compareFilename 2 (null test
   through an inline `either(int, int)`, name stepped only where the letters are equal; the name copied before the pattern gives the order,
   but swaps r10 and r11), `08e94b0c` SCdmTraceValue::set, `08ea1758`
-  createRing 13 (first `movt` before the zero stores), `08e91e04` read (untried: `long long` offset with `const` parameters).
+  createRing 4 (`if (!data || !count)` after the stores read, tags, count, `m_0`, data, `m_4`, write, size, lengths, callback;
+  only an `extu.b` too many, all `int` forms of the test move the first `movt` up), `08e91e04` read (untried: `long long` offset with `const` parameters).
 - Block layout: `08e91c78` getNext (`m_count == 0` return stays separate), `08e936c4` matchIniLine 17, `08e93f6c` checkConsistency 10,
   `08e94368` openFiles 63, `08e948e0` CCdmDatabaseFiles::read (stack slots of file and retries swapped), `08e9a60c` iterator init 17
   (length check as two flags), `08e958a4` buildNavDbFileName 4 (`switch` over 0 and `.` and a shared
