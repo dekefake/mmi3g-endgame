@@ -189,8 +189,8 @@ void CEmergencyOnOffDevCtrl::onError(Int32 const& error, EHBAttributeState const
         printf("OnOff: error %s!!!\n", text.getBuffer());
         mpDisplay->setPhase(text.getBuffer());
         mpDisplay->redraw();
-        setNotification(ATTRIBUTE_ERROR, false);
         setNotification(ATTRIBUTE_PHASE, false);
+        setNotification(ATTRIBUTE_PROGRESS, false);
     }
 }
 
@@ -316,7 +316,7 @@ void CEmergencyOnOffDevCtrl::onFileAccessName(CHBString const& name, EHBAttribut
     }
 }
 
-void CEmergencyOnOffDevCtrl::onFileAccessDuration(Int32 const& seconds, EHBAttributeState const& state)
+void CEmergencyOnOffDevCtrl::onFileAccessDuration(UInt32 const& seconds, EHBAttributeState const& state)
 {
     if (state == ATTRIBUTE_VALID)
     {
@@ -561,11 +561,11 @@ CEmergencyOnOffDevCtrl::CEmergencyOnOffDevCtrl(CHBString const& threadName)
     setNotification(ATTRIBUTE_DEVICE_NAME, true);
     setNotification(ATTRIBUTE_MAX_IMAGES, true);
     setNotification(ATTRIBUTE_IMAGE_INDEX, true);
-    setNotification(ATTRIBUTE_PROGRESS, true);
+    setNotification(ATTRIBUTE_ERROR, true);
     setNotification(ATTRIBUTE_IMAGE_NAME, true);
     setNotification(ATTRIBUTE_RELEASE_VERSION, true);
-    setNotification(ATTRIBUTE_ERROR, true);
     setNotification(ATTRIBUTE_PHASE, true);
+    setNotification(ATTRIBUTE_PROGRESS, true);
     setNotification(ATTRIBUTE_REGION, true);
     setNotification(ATTRIBUTE_VARIANT, true);
     setNotification(ATTRIBUTE_FILE_ACCESS_STATUS, true);
@@ -589,11 +589,11 @@ CEmergencyOnOffDevCtrl::~CEmergencyOnOffDevCtrl()
     setNotification(ATTRIBUTE_DEVICE_NAME, false);
     setNotification(ATTRIBUTE_MAX_IMAGES, false);
     setNotification(ATTRIBUTE_IMAGE_INDEX, false);
-    setNotification(ATTRIBUTE_PROGRESS, false);
+    setNotification(ATTRIBUTE_ERROR, false);
     setNotification(ATTRIBUTE_IMAGE_NAME, false);
     setNotification(ATTRIBUTE_RELEASE_VERSION, false);
-    setNotification(ATTRIBUTE_ERROR, false);
     setNotification(ATTRIBUTE_PHASE, false);
+    setNotification(ATTRIBUTE_PROGRESS, false);
     setNotification(ATTRIBUTE_REGION, false);
     setNotification(ATTRIBUTE_VARIANT, false);
     setNotification(ATTRIBUTE_FILE_ACCESS_STATUS, false);

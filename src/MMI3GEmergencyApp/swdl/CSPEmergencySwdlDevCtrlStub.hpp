@@ -1,17 +1,50 @@
 #ifndef CSPEMERGENCYSWDLDEVCTRLSTUB_HPP
 #define CSPEMERGENCYSWDLDEVCTRLSTUB_HPP
 
-#include "framework/core/base/CHBVersion.hpp"
-#include "framework/core/tscontainers/CHBString.hpp"
+#include "swdl/CHBStubBase.hpp"
+#include "swdl/CSPEmergencySwdlDevCtrlEvents.hpp"
+#include "swdl/CSPEmergencySwdlDevCtrlTypes.hpp"
 
-class CSPEmergencySwdlDevCtrlStub
+class CSPEmergencySwdlDevCtrlStub : public CHBStubBase
 {
 private:
-    Int32 mData[29];
+    ESwdlPhase mPhase;
+    ESwdlError mError;
+    UInt8 mProgress;
+    UInt8 mImageIndex;
+    UInt8 mMaxImages;
     CHBString mImageName;
-    Int32 mData2[8];
-    Int32 mFileAccessDuration;
-    Int32 mData1[15];
+    CHBString mDeviceName;
+    UInt32 mReleaseVersion;
+    CHBString mReserved;
+    CHBString mRegion;
+    CHBString mVariant;
+    bool mFileAccessStatus;
+    bool mFileAccessType;
+    CHBString mFileAccessName;
+    UInt32 mFileAccessDuration;
+    EHBAttributeState mPhaseState;
+    EHBAttributeState mErrorState;
+    EHBAttributeState mProgressState;
+    EHBAttributeState mImageIndexState;
+    EHBAttributeState mMaxImagesState;
+    EHBAttributeState mImageNameState;
+    EHBAttributeState mDeviceNameState;
+    EHBAttributeState mReleaseVersionState;
+    EHBAttributeState mReservedState;
+    EHBAttributeState mRegionState;
+    EHBAttributeState mVariantState;
+    EHBAttributeState mFileAccessStatusState;
+    EHBAttributeState mFileAccessTypeState;
+    EHBAttributeState mFileAccessNameState;
+    EHBAttributeState mFileAccessDurationState;
+
+    void sendBusy(SServiceNotification const& notification);
+    bool acceptRequest(SServiceNotification& notification, UInt32 request, Int32 requestID);
+    void processRequest(CSPEmergencySwdlDevCtrlRequestEvent const& event);
+    void processSubscription(CHBServiceRequestEvent const& event);
+    CSPEmergencySwdlDevCtrlResponseEvent* createResponse(SServiceNotification const& notification);
+    void notify(UInt32 attribute);
 
 public:
     CSPEmergencySwdlDevCtrlStub();
@@ -32,13 +65,13 @@ public:
     virtual void setFileAccessStatus(bool isBlocked);
     virtual void setFileAccessType(bool isRead);
     virtual void setFileAccessName(CHBString const& name);
-    virtual void setFileAccessDuration(Int32 seconds);
+    virtual void setFileAccessDuration(UInt32 seconds);
     virtual void startUpdate(UInt8 const& hwIndex, UInt8 const& hwVariant) = 0;
     virtual void sendFinished(bool const& success);
-    virtual void onConnected(void* pMessage);
-    virtual void onDisconnected(void* pMessage);
+    virtual void onSubscribed(UInt32 const& attribute);
+    virtual void onUnsubscribed(UInt32 const& attribute);
     CHBString const& getImageName() const { return mImageName; }
-    Int32 const& getFileAccessDuration() const { return mFileAccessDuration; }
+    UInt32 const& getFileAccessDuration() const { return mFileAccessDuration; }
 };
 
 #endif

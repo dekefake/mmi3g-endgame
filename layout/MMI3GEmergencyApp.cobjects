@@ -241,7 +241,6 @@ split src/dev-irc/irc/CGIrcLogEntry.cc
 split src/dev-irc/irc/GIrcLogEntryStreams.cc
 split src/dev-irc/smallFunctions.cc
 split src/dev-irc/staticInitObjects.cc
-split src/MMI3GApplication/hb/CDiagnoseSpeechClientBase.cc
 split src/MMI3GApplication/hb/CDmsStatement.cc
 split src/MMI3GApplication/hb/CHBString.cc
 split src/MMI3GApplication/hb/CHBStubBase.cc
@@ -311,6 +310,7 @@ split src/MMI3GApplication/swdl/swdlVersions.cc
 split src/MMI3GEmergencyApp/MMI3GEmergencyAppMain.cpp
 split src/MMI3GEmergencyApp/framework/core/containers/private/vectorInstances.cpp
 split src/MMI3GEmergencyApp/framework/core/itc/CHBTimer.cpp
+split src/MMI3GEmergencyApp/framework/core/oswrapper/private/IHBThreadConfigurator.cpp
 split src/MMI3GEmergencyApp/framework/core/stream/private/CHBIODeviceStream.cpp
 split src/MMI3GEmergencyApp/framework/core/trace/private/IHBTraceConfig.cpp
 split src/MMI3GEmergencyApp/onoff/CEmergencyOnOffDevCtrl.cpp
@@ -336,6 +336,12 @@ split src/MMI3GEmergencyApp/swdl/CEmergencySwdlDevCtrl.cpp
 split src/MMI3GEmergencyApp/swdl/CGProgressCtrl.cpp
 split src/MMI3GEmergencyApp/swdl/CGSwdlFlashBase.cpp
 split src/MMI3GEmergencyApp/swdl/CGSwdlProgressBase.cpp
+split src/MMI3GEmergencyApp/swdl/CHBStubBase.cpp
+split src/MMI3GEmergencyApp/swdl/CSPEmergencySwdlDevCtrlClientBase.cpp
+split src/MMI3GEmergencyApp/swdl/CSPEmergencySwdlDevCtrlData.cpp
+split src/MMI3GEmergencyApp/swdl/CSPEmergencySwdlDevCtrlProxy.cpp
+split src/MMI3GEmergencyApp/swdl/CSPEmergencySwdlDevCtrlRequestEvent.cpp
+split src/MMI3GEmergencyApp/swdl/CSPEmergencySwdlDevCtrlStub.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlDataSource.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlDataTarget.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlEventTimer.cpp
