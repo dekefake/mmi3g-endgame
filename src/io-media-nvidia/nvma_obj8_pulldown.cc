@@ -56,7 +56,6 @@ void nvma_surf_flush(nvma_surf *s, int mask) __asm__("FUN_0814dde0");
 void nvma_surf_release(nvma_surf *s, int mask) __asm__("FUN_0814b140");
 void nv_fifo_wait_fence(void *f, unsigned long long seq) __asm__("FUN_0814b0c0");
 
-
 static inline float nvma_field_diff(nvma_obj8 *o, int slot)
 {
     unsigned int sum = 0;
@@ -131,6 +130,8 @@ void nvma_obj8_step_b(nvma_obj8 *o, nvma_surf *s)
             unsigned p = q->phase;
             q->phase = p + 1;
             if (o->film == 0) {
+                if (q->n && q->low == 0.0)
+                    i = 0;
                 if (q->low == 0.0)
                     q->low = 0.00005f;
                 if (d < 0.01 && d < q->low * 50.0 && (o->count > 11 || d < q->low * 40.0)) {

@@ -15152,3 +15152,15 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A zero kept in a callee-saved register that the firmware reloads at each store, `-fno-gcse` no help**: it is the 0 passed to an
   inline helper's `int` parameter (`xacHasPart(parts, 0)`), and later zeros reuse it. Look up the register's setter in `.lreg`, then write
   that call out (`parts & 1`, `xacFillPoiTables`, 11 to 0).
+- **Try the order of the constants' values first** in every `switch`, with plain `if`/`else` arms: random climbing over the orders had stopped at
+  105 masked instructions where the enum order gave 58, then 5 (devg-fpga `fpga_3d_span_complex_x555`).
+- **A copy is taken from the source (`srcGreen = a`), ours from the first copy (`srcGreen = srcRed`)**: cse keeps the register whose last use stands
+  later in the function (`make_regs_eqv`). The source is used once more below, possibly in a result nothing reads: the spans compute and
+  clamp a destination alpha they never store. Look for what a sibling format would need (alpha, a fourth channel).
+- **The table of a `switch` points two cases into one arm, `GL_NEVER` into the `= 0` of `GL_LESS`**: a fall-through,
+  `case LESS: if (c) { x = 1; break; } case NEVER: x = 0; break;`. Compare the jump table targets before the code.
+- **With the size right, compare the registers of named variables** in the `-dg` dump with the firmware's; one changed spill makes the line count useless.
+- **A dead conditional has to survive until cse2** to stop its path at a label: `if (x) i = 0;` becomes a conditional move first and `if (x && y)` on
+  two plain variables one boolean. `if (p->n && p->low == 0.0) i = 0;` (right operand a load or a float compare, `i` used elsewhere) leaves two
+  branches to one label, which life analysis removes. Sweep pairs of the function's own conditions over every statement (io-media-nvidia
+  `FUN_0815e100`, where one copy of a float went wrong in one arm).
