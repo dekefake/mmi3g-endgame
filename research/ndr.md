@@ -114,7 +114,10 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `addClient` as `void` and `removeListener(l, arg)` and `removeNotification` as `int`, as a `switch` with `ret = -1` returned once and the
   error-object test as `cast(...) != 0` first; the startup object's slots 31/32 are its own
   (`setNotification(id, obj)`), not `CContainer::addMember`. Left are
-  register picks, from r2/r3 in the default case on. `receive`
+  register picks, all of them rename ticks. With `-fno-rerun-cse-after-loop`, `addClient`/`removeClient` as the headers have them or `void`, and both
+  `setNotification` and `removeNotification` as `int`, the two calls get the original's r12/r0 (the call block is crossjumped, so r0 is
+  live out of the load's block), but `ret = 0` then joins that block and is scheduled ahead of the call; the original has it in a block of
+  its own. Return types of every callee, `goto`, early `return 0`, inline helpers and `do`/`while (0)` around the call tried. `receive`
   (0x80602f0, the `CMsgQueue` loop over `CIOSMsg` telegrams, a copy of the socket task's dispatch): 309 of 350;
   the message comes back by reference (`CIOSMsg &t = mQueue.next(&key)`, then `t = mQueue.next(&key)`), kind 1
   calls `iosWrite`, 0 `CIOS::iosRead`, 3 the connect call; left are the registers holding the cached getter
