@@ -6060,6 +6060,7 @@ split src/MMI3GApplication/nav/xacTableCursor.cc
 split src/MMI3GApplication/nav/CNavCriteriaList.cc
 split src/MMI3GApplication/nav/CNavLocationTracer.cc
 split src/MMI3GApplication/nav/cdmRingBuffer.cc
+split src/MMI3GApplication/nav/cdmRingBuffer_create.c
 split src/MMI3GApplication/nav/navBlockText.cc
 split src/MMI3GApplication/nav/navPortIds.cc
 split src/MMI3GApplication/nav/CMostBuffer.cc

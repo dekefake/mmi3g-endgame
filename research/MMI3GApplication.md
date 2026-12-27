@@ -4281,9 +4281,7 @@ Parked:
 - Order of two instructions: `08e919ac` CCdmMultiDatabaseAccess::init (last two stores; volatile, local, ternary ruled out),
   `08e9041c` getDatabaseNameKind, `08e992c4` compareFilename 2 (null test
   through an inline `either(int, int)`, name stepped only where the letters are equal; the name copied before the pattern gives the order,
-  but swaps r10 and r11), `08e94b0c` SCdmTraceValue::set, `08ea1758`
-  createRing 4 (`if (!data || !count)` after the stores read, tags, count, `m_0`, data, `m_4`, write, size, lengths, callback;
-  only an `extu.b` too many, all `int` forms of the test move the first `movt` up), `08e91e04` read (untried: `long long` offset with `const` parameters).
+  but swaps r10 and r11), `08e94b0c` SCdmTraceValue::set, `08e91e04` read (untried: `long long` offset with `const` parameters).
 - Block layout: `08e91c78` getNext (`m_count == 0` return stays separate), `08e936c4` matchIniLine 17, `08e93f6c` checkConsistency 10,
   `08e94368` openFiles 63, `08e948e0` CCdmDatabaseFiles::read (stack slots of file and retries swapped), `08e9a60c` iterator init 17
   (length check as two flags), `08e958a4` buildNavDbFileName 4 (`switch` over 0 and `.` and a shared
