@@ -3730,9 +3730,7 @@ Lines that differ in the best draft are in brackets.
   pointer to it or an array of `const int` give the right registers but load the limit after `pr` is saved; `s_limits.m_limit` on a
   `const` extern gives the order and swaps `r9` and `r10`. `const int *source = &s_limits.m_limit` on a plain extern gives both, with
   the address folded to `d_09874a40`. Ruled out: C against C++, `-fstrict-aliasing`, `volatile`, accessors, a second set of the limit.
-- `082785b0` (90): the variadic trace; the original builds the argument list after the first trace call and keeps the pointers to the saved
-  float registers unmerged. `va_start` first, an inner scope and `-fno-optimize-sibling-calls` tried.
-- Further off: `08278004` (2: `mov r12,r1` stands in front of `mov r11,r3; add r3,r3` at the top of the outer loop, ours behind; reader helpers, pointer copies, loop notes and ignored boolean helpers ruled out), `0827be2c` (71, `xacNextLayerVector`: complete in C, position and index swap r10 and r11 and the inner loop takes other registers; a separate loop counter gives r10 but loses r11; declaration order and flags change nothing).
+ (2: `mov r12,r1` stands in front of `mov r11,r3; add r3,r3` at the top of the outer loop, ours behind; reader helpers, pointer copies, loop notes and ignored boolean helpers ruled out), `0827be2c` (71, `xacNextLayerVector`: complete in C, position and index swap r10 and r11 and the inner loop takes other registers; a separate loop counter gives r10 but loses r11; declaration order and flags change nothing).
 
 ## Navigation functions 0x829-0x82b (`nav/`)
 
