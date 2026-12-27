@@ -13620,4 +13620,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `-fsched-verbose=6` table. A field reached through a pointer or a base class also conflicts with spilled locals and goes earlier; with
   equal numbers the source order decides, so sweep the statement orders with the plain struct first (`addCrossingWay`).
 - **A member loaded into a call-saved register right after a call that doesn't need it saved**: the load stood before the call and was
-  scheduled across it, which only happens when the callee is declared `__attribute__((pure))` (`startPendingJob`).
+  scheduled across it, which only happens when the callee is declared `__attribute__((pure))` (`startPendingJob`). `pure` also puts the first of
+  several converted results in `r0` instead of the argument register (`CHBMOSTDiagnostics` constructor).

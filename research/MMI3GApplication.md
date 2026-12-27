@@ -4528,7 +4528,7 @@ Differences are the number of instructions of the best draft that differ.
 Parked functions, each complete in logic; the number is the differing lines.
 
 - Constructors: `08defd28` (`CMostHandle`: masks with `0xffff` and copies `this` to `r0`; no GCC 2.95, 3.3 or 3.4 level and no parameter type
-  gives it), `08dd7688` (`CHBMOSTDiagnostics`, 9: the first timer's listener is computed in `r0`).
+  gives it).
 - Net block and registry: `08dd7f44` (`requestNetBlockInformation`, 5: the information pointer is in `r0` with the offsets 576 and 756 in
   `r1`, ours in `r2` with the offsets in `r0`; the last trace takes the position too; draft shape: `int position`, the maximum read as
   `signed char` and cast, a local `unsigned short size` before `sendMessage`. The pointer as an `int` turns the second access only).
