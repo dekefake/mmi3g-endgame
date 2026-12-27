@@ -77,26 +77,3 @@ void CSensorPhalanx::Gyro(const GyroIn *g)
         Step(1, run);
     }
 }
-
-void CSensorPhalanx::LoadState()
-{
-    char *p = 0;
-    int n = 0;
-    GetBuffer(&p, &n);
-    Trace(2, "LoadNoBSS: len = %ld", n);
-    if (Decode(0, p, n) == 0) {
-        Trace(3, "LoadCalib: Decode error");
-        Load(p, &n);
-        if (n != 0)
-            Decode(1, p, n);
-    }
-    if (gSenCfg.mNoWheel == 2 || gSenCfg.mNoWheel == 3) {
-        float x, y;
-        mKalman.GetPosition(&x, &y);
-        mRec.pos[1] = y;
-        mRec.pos[0] = x;
-        mRec.heading = (short)(mKalman.Heading() * 57.2957764f + 0.5f);
-        mCalib = 5;
-        m14 = 1;
-    }
-}

@@ -1597,3 +1597,117 @@ CSensorPhalanx::CSensorPhalanx()
 {
     senPhalanx = (CSenPhalanx *)this;
 }
+
+int CSensorPhalanx::v2(CIFFDataBlock *b)
+{
+    if ((unsigned short)b->GetId() == 3) {
+        short v = b->GetULong();
+        if (v != 1003)
+            m1050 = 1;
+        Trace(2, "Load version=%d, implemented version=%d", v, 1003);
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 0) {
+        short v = b->GetULong();
+        mCalib = v;
+        m10 = v;
+        e14(v);
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 1 || (unsigned short)b->GetId() == 2) {
+        b->GetULong();
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 4) {
+        m1c = b->GetULong();
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 5) {
+        b->GetULong();
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 6) {
+        b->GetULong();
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 7)
+        return 1;
+    if ((unsigned short)b->GetId() == 8) {
+        mUcpMode = b->GetULong();
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 9) {
+        b->GetULong();
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 10) {
+        mMilage = b->GetULong();
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 12) {
+        mMilage2 = b->GetULong();
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 11) {
+        b->GetULong();
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 14) {
+        short m = b->GetULong();
+        switch (m) {
+        default:
+            gSenCfg.mNoWheel = 0;
+            break;
+        case 1:
+            gSenCfg.mNoWheel = 1;
+            break;
+        case 2:
+            gSenCfg.mNoWheel = 2;
+            break;
+        case 3:
+            gSenCfg.mNoWheel = 3;
+            break;
+        }
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 15) {
+        mTSensor = b->GetULong();
+        return 1;
+    }
+    if ((unsigned short)b->GetId() == 13) {
+        char *p = (char *)b->GetData();
+        mName.Set(p);
+        return 1;
+    }
+    if (mPol.Load(b) == 1)
+        return 1;
+    if (mKalman.Load(b) == 1)
+        return 1;
+    if (mGpsCheck.Load(b) == 1)
+        return 1;
+    return (unsigned short)b->GetId() == 0x7fff;
+}
+
+void CSensorPhalanx::LoadState()
+{
+    char *p = 0;
+    int n = 0;
+    GetBuffer(&p, &n);
+    Trace(2, "LoadNoBSS: len = %ld", n);
+    if (Decode(0, p, n) == 0) {
+        Trace(3, "LoadCalib: Decode error");
+        Load(p, &n);
+        if (n != 0)
+            Decode(1, p, n);
+    }
+    if (gSenCfg.mNoWheel == 2 || gSenCfg.mNoWheel == 3) {
+        float x, y;
+        mKalman.GetPosition(&x, &y);
+        float t1 = y, t0 = x;
+        mRec.pos[1] = t1;
+        mRec.pos[0] = t0;
+        mRec.heading = (short)(mKalman.Heading() * 57.2957764f + 0.5f);
+        mCalib = 5;
+        m14 = 1;
+    }
+}

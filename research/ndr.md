@@ -527,7 +527,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CIFFDataBlock` (draft `src/ndr/park/CIFFDataBlock.cc`): `Next` (0x807a2b0) 82 of 120: the original loads `mCur`'s zero into r0, the return value, and stores
   `mDecValid = 0` from a fresh zero after the alignment join; `-fno-cse-skip-blocks` gives that, in the source an
   `else mCur = e;` arm comes closest.
-- `CGpsCheck::Reset` (0x80796d8, draft `src/ndr/park/GpsCheck.cc`): 9 of 52, see the neon3 notes.
 - `GyroKalman` (draft `src/ndr/park/GyroKalman.cc`):
   `CWScaleCalib::Init` (0x8074358) 55 of 88: the original stores the scale through the `mQuality` address minus 8
   and reloads it for `fabsf`, ours passes the stored value (a local and the direct form tried). `CWScaleCalib::Set`
@@ -557,13 +556,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   assignment (`factor` in fr12 in the original), and the polarity goes through a `CWheelPolarity` pointer
   (+0x4cc).
 - `CSensorPhalanx` (drafts in `src/ndr/park/SensorPhalanx.cc`; its fields are read through inline accessors of the member
-  objects: `mState.Speed()`, `mKalman.ScaleSum()`, `mKalman.Heading()`): `LoadState` (0x807062c): 12 of 134, one line of
-  scheduling: the first `__fpscr_values` load comes ahead of the second `mRec.pos` store (all store orders, setters of
-  `SenRec`, rounding helpers and an `x`/`y` array tried).
-  `v2` (0x80713b8, the
-  per-id calibration loader) has the structure; left are the crossjumped `return 1` tails (case 7 joins the default
-  path's exit, cases 8 and 15 share a store) and case 14's `==2 / >2` compare tree (switch, `||` and per-case
-  stores tried).
+  objects: `mState.Speed()`, `mKalman.ScaleSum()`, `mKalman.Heading()`):
   `Gyro` (0x8070cd4, the gyro sample with the GPS virtual wheel when `mNoWheel` is set): 904 bytes to the original's
   892, the calls and blocks of the wheel arm match with `Age() <= 19999` as the first arm, `run` assigned in each arm and
   the speed trend set in an inline method of the block at +0x10bc. Left is block layout: the original copies the
@@ -693,12 +686,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   insns match byte-for-byte. Left: `regrename` shift starting at +248 (`r5` vs `r1` for `m298`) and `mov.w #0x444,r9`
   before `sqrtf` at +828. Ruled out: flipping `m480`, `mScaleSum2`, `d2 > lim0`, `mPolarityOk`, `lim2`, `mGain`
   direct/ternary/if-else, `int`/`short lim`, else-branch locals and store orders.
-- `CGpsCheck::Reset` (0x80796d8): down from 32 to 9 of 52 (`out/CGpsCheck_Reset.cc`) using `int zero = 0;` (no
-  `register __asm__`), `GpsResetSub *s = (GpsResetSub *)&mGps.m_x2c;`, `s->x2e = zero; s->x40 = zero;` ahead of
-  `m_resValid`. All 52 instructions and registers match; only `add #64,r7` (1 insn late) and `mov.l &senPhalanx,r3`
-  (6 insns late) scheduling in `sched2` remain. Ruled out: all 24 permutations of `x2e/gstValid/x2a/resValid`,
-  `s48` store positions, moving `resValid` after `x34..satValid`, `-fschedule-insns`, `-fno-web`,
-  `-frerun-cse-after-loop`, `-fregmove`.
 - `CInLVM::initializeLVM` (0x8055ac8, draft `CInLVM_initializeLVM.cc`): exact size with `do`/`while` under an `if` for the
   wait. 41 of 304 with `-fno-if-conversion -fno-cse-skip-blocks`, registers only; without those flags GCC turns
   `if (sendCommand(mdc) == 0) ret = 0;` into `subc`/`and` unless it is a `while` with a `break` (60 of 304). Ruled out:

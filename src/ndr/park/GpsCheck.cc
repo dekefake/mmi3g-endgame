@@ -5,42 +5,6 @@
 #include "../GpsCheck.h"
 #include "../SenTrace.h"
 
-struct GpsResetSub {
-    unsigned short x2c;
-    unsigned short x2e;
-    long x30;
-    long x34;
-    long x38;
-    long x3c;
-    long x40;
-};
-
-void CGpsCheck::Reset()
-{
-    if (mGps.m_x8 > 1)
-        mGps.m_x8 = 1;
-    int zero = 0;
-    GpsResetSub *s = (GpsResetSub *)&mGps.m_x2c;
-
-    mGps.m_x48 = zero;
-    mGps.m_x50 = 99;
-    mGps.m_x4c = 99;
-    mGps.m_x4e = 99;
-    s->x2e = zero;
-    mGps.m_gstValid = zero;
-    mGps.m_x2a = zero;
-    s->x40 = zero;
-    mGps.m_resValid = zero;
-    s->x34 = zero;
-    s->x30 = zero;
-    s->x38 = zero;
-    s->x3c = zero;
-    s->x2c = zero;
-    mGps.m_satValid = zero;
-
-    senPhalanx->SetGps(&mGps);
-}
-
 void CGpsCheck::Set2(GpsData *src)
 {
     register GpsData *g __asm__ ("r10") = src;
