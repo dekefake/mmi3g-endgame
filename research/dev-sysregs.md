@@ -38,3 +38,5 @@ The C is committed but not in `layout/dev-sysregs.cobjects`.
   message (630). Draft: `out/drafts/dev-sysregs/parse_line.c`.
   The order of the cases (device, cpurange, fpgaid, bcmu, rsrcdb, remark, default) and which of them test `key != NULL`
   first follow from the reload registers and are certain.
+  Also ruled out: `while`, `switch`, `goto` and `do {} while (0)` forms of `if (!error)`, an `else` arm with dead assignments, storing the maximum in
+  either arm.

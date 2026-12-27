@@ -13557,3 +13557,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   the loop is laid out as a `do` loop with an exit, unlike `for (;;)` and `while (1)` (videotest `enterViewport`).
 - `v >= 0` on a local that is in a register is merged with a neighbouring `ret == 0 &&` into one shift and test; on an address-taken variable
   it stays its own `cmp/pz` and branch.
+- **Stores to a small struct are scheduled apart in the firmware and in order in ours**: a `float *` or array parameter makes them depend on each
+  other; a struct with named fields does not (devg-fpga `fpga_2dengine_init`).
+- `movt` followed by `and` for a flag test comes from `if (bit && !failed)` inside an `if (!failed)`.
+- **Two copies of one address, one in a stack slot and one in a register**: an inlined helper computes `&log->sync[i]` itself from its `log`
+  parameter while the caller computes it too (multicored `log_loop`).
+- **Which probability a block needs** can be read off the `Trace` lists and block frequencies in `.31.bbro` once the firmware's block order is known.
+  A `goto` arm is predicted at 30%, an arm that starts with a call at 30%, `continue` at 56%, loop exits at a few percent; `== 0`, `!= 0`
+  and `== 1` on integers get no prediction. The frequencies also enter the allocation priorities, so an arm's form can move registers.

@@ -27,3 +27,5 @@ block did is unknown.
   `gf_display_attach` makes it conflict with `&displayIndex` (the index then keeps r8 and `&displayIndex` moves to r9,
   16 halfwords): that conflict gives the firmware's registers only if the index also ranks below `&displayIndex` (678).
   `register int i __asm__("r9")` is far off (259). Draft: `out/drafts/videotest/initGF.c`.
+  Also ruled out: `while`, `do` and `goto` forms of the loop and its exits, separate inlined helpers for attaching and binding, for one arm
+  or both. One more reference to the loop's `&layer` copy (4 instead of 3) would rank it above the index.
