@@ -6140,6 +6140,7 @@ split src/MMI3GApplication/nav/CGdbRawRouteContent_findVector.cc
 split src/MMI3GApplication/nav/readRawRouteHeader.cc
 split src/MMI3GApplication/nav/gdbIdText.cc
 split src/MMI3GApplication/nav/CGdbCluster.cc
+split src/MMI3GApplication/nav/CGdbCluster_layout.cc
 split src/MMI3GApplication/nav/CGdbLevel.cc
 split src/MMI3GApplication/nav/CGdbTileElementBag.cc
 split src/MMI3GApplication/nav/CGdbRefTableCache.cc
