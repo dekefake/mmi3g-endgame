@@ -2644,9 +2644,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - The MOST function constructors calling `080ab738`/`084f4cc0`/`08098884` do not match as lifted C (zero register,
     order of the `@8` stores) but do as real classes with the items as members (`most/CMost{Telephone,Microphone,Mme,
     ObjectPush,Phonebook}Functions.cc`, 58 constructors).
-  - `0900ed0c`, `090112c0` (telephone text properties storing `&m_item` at both `+0xf0` and `+0xec`): the original
-    computes `this + 0xbc` into `r8` before the item constructor call, ours into `r1` after it. Ruled out: two plain
-    stores, a chained assignment, a copy from `m_parameter`, a pointer local.
   - `08f43f28` family (3): parameter register assignment (4 variants).
   - `08f71310` family (3): `(p != 0) & (name != 0)` gives `and` plus `extu.b` where the original has `tst r1,r2`
     (6 variants).
@@ -4934,9 +4931,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   start, a constant done flag, and sets the inner index in the delay slot. An inline `mergeOne()` and `isDone` flags get folded.
 - `092b0790` (`CGTextureManager::update`, writes a picture and its empty border): 145 of 283 lines. The firmware reloads `GL_RGBA` and
   the type for each `glTexSubImage2D` from the pool, ours keeps them in registers, which spills the pointer to `m_y`. No flag changes it.
-- `092de61c` (`CG3DBrunnel::prepare`): 62 of 88 lines differ, frame 52 instead of 36. The original keeps the loop index in a
-  register and has no third corner copy on the stack; passing the corners as locals, temporaries or through value accessors
-  and `-fno-gcse` do not give that.
 - `092d5a30` (`CGGROpenGL::knownTiles`): 38 of 176 lines, 404 bytes instead of 408. With `result[found++]` in the last loop all loops
   match; the original keeps the tile array in `r13` and `this` on the stack, ours the other way round, and reads the tile's data
   before the level. `do {} while (0)` around the array's uses and assignments to the parameter do not swap them.
