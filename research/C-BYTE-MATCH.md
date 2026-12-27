@@ -15712,3 +15712,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A reload of a spilled parameter sits ahead of a store to a local object, ours after it**: `mov.l @(r0,r14)` overlaps every struct store whose object the compiler can't name. A store through the
   `this` of an inlined constructor is such a one; `to.m_y = y;` on the local itself is known to be another object. So: values in locals, then `Point to; to.m_x = x; to.m_y = y;`
   (the zeros of the default constructor vanish). `-dR` output lists the dependences. (`CGMapNameCollection::nextPresorted`)
+- **An argument of a later call is loaded in the delay slot of the test before it**: the source reads it into a local ahead of the `if` (`int shift = step.m_offset; if (isUnaligned(next)) f(next, shift);`).
+  When that turns an earlier `a || b` test into a 0/1 flag, that test comes from an inline predicate; written out in the `if` it is threaded again. (`checkRelocatedData`)
