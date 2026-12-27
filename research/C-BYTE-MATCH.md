@@ -13583,3 +13583,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - In a C library with a few C++ files, the C++ files may have been built without `-fno-rerun-cse-after-loop`: the last 12
   lines of `xacGetLayerNames.cc` (which pointer register holds which local) needed only that. Stack arguments of type
   `short` read with `mov.w` mark a C++ file; C reads them with `mov.l` and narrows.
+- **A `;` at the end of an inline asm moves the literal pool**: `asm_str_count` counts every separator as one more insn,
+  so `"swap.b %0, %0;"` is two insns to `find_barrier` and `"swap.b %0, %0"` is one. When only the place of a pool in the
+  middle of a function differs, write the asm without the trailing separator or split it into single statements.
+- **A loop exit after a `return`**: `do { ... if (ok) goto found; } while (1);` followed by the failure path and then
+  `found:` keeps `bt found; bra top`; `break` or a store in front of the `goto` turns it into `bf top`.
