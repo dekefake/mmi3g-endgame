@@ -61,7 +61,7 @@ public:
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void transfer(const void *data, unsigned length);
+    virtual int transfer(const void *data, unsigned length);
 };
 
 class CInfoXOutput : public CInfoXStream {
