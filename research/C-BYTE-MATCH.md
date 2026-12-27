@@ -15056,3 +15056,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - **Walking pointer over a local array ranked last (r12) where ours takes the first register**: `update_equiv_regs` doubles the live
   length of a pseudo initialised with a constant or the frame pointer, and an inline helper's array parameter hides that. Write the
   search in the function itself (`triangleKind`, 14 to 0). `Register N used R times across L insns` in `.lreg` gives log2(R)*R/L.
+- **Registers shifted by one in a call-free function, everything else equal**: a parameter register stays busy longer than ours. A cast in the
+  loop test (`i < (short)size`) extends the parameter after `i = 0` instead of in front of it, and `i` can no longer take that register
+  (`countWays`, 22 to 0).
