@@ -3798,9 +3798,6 @@ Parked functions, with the best attempt and what was ruled out:
   Ruled out: a second pointer local, single and early returns.
 - `08269450` (`CTmcSiriusDriver`, decode an SDTP stream): 259 of 257, the logic is known; the firmware keeps the header bytes in r3 and
   tests the size bit in r5, ours uses r0 and r6, and it walks to the market with a pointer. The coded size needs its own variable.
-- `0826e56c` (`CTmcServiceTable`, verify the chains): 3 off, 27 as C; with `bool isBad`, one shared `unsigned i` and three
-  `for (...; !isBad && i <= n; i++)` loops only an `extu.b` follows each negated call result, an `int` flag merges the loop
-  conditions. Ruled out: inline negation helpers, `^ 1`, `& 1`, do-while, helpers that return `bool`.
 - `0826f300` (`xacBuildVectorTree`, collect the vectors at a node, then the null vectors, with two inline helpers): 1502 of 1506, frame equal,
   everything before the null-vector helper equal except delay slots. Shapes that hold: `short level` as the sixth parameter, option bits 0-4
   through an inline `int` helper, `swap16` reading a `short` into an `unsigned` that is swapped in place and cast to `unsigned short`,

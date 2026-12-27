@@ -14313,3 +14313,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   if (m_type <= 1 && ...) isBuffered = bufferChunk();` compares with `isBuffered`. Declare the call's variable first and set it (`openDatabases`, `readNext`).
 - **The load of a stack argument moves ahead of stores to a local object** (`sched2`): the slot of a reference parameter counts as unchanging, that of a
   pointer does not. Written as `const unsigned *id` the load stays behind the stores (`requestGetContainer`).
+- **`for (...; !isBad && i <= 16; i++)` with `xor #1,r0; tst r0,r0` and no `extu.b`**: `isBad` is an `int` set by `call() ^ 1` (a `bool` adds the `extu.b`). To
+  keep the condition as two branches the limit goes into an inline function: `!isBad && !isAbove(i, 16)`; `isAbove` for `cmp/hi`, `i <= n` for `cmp/hs` (`verify`).
