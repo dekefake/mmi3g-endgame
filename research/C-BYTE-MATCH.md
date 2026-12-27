@@ -13837,3 +13837,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   moved every register of both loops (`nv_gdc_frame_resid.cc`).
 - A loop whose bottom jumps back to the exit test, with addresses recomputed in the body, is `for (;;) { if (...) break;`:
   everything after the `break` may not run, so loop.c hoists nothing. A top test copied to the bottom is a plain `while`.
+- Long floating-point code (matrix setup, solve, normalise) often comes from small inline helpers taking pointers: a
+  `const T *p` parameter makes cse forget `p->x` after a store through another pointer, so the original's reloads and
+  "dead" initial stores appear. A work array with its own stack slot per call is declared in the caller and passed in.
+  GCC 3.3 does not inline a helper of about 45 statements; split it.
+- `memcpy(&dst, &src, sizeof dst)` and `dst = src` give the same loads and stores, but only `=` keeps the declarations in
+  the memory references, so the two schedule differently. The same goes for a max computed inside a helper.
+- `if (x > n) return 0; flags |= 2;` can still set the flag before the branch: if-conversion moves the fall-through block up.

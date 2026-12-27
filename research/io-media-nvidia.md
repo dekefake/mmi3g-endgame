@@ -1328,7 +1328,7 @@ they wait for a separate agent with a fresh approach.
 
 ## NV graphics pushbuffer emits (0x81520c0 on)
 
-- q3.3 C++ with `-fno-strict-aliasing`. Left in asm: `FUN_081520c0` (large).
+- q3.3 C++ with `-fno-strict-aliasing`.
 - `nvma_cct_xy` (colour temperature to CIE xy in double) needs each branch's four constants assigned in polynomial
   order; another order adds FP register copies before the multiplies.
 - `FUN_08153560` (`nv_gr_init.cc`): matched cleanly with no asms or pins by keeping `surf` as a real member of `nv_gr`, writing `g->ops.*`, `g->surf.*`, `g->sync.*`, `g->ready`, `g->ops.flags |= 1` directly through `g` (so `nonoverlapping_memrefs_p` knows they don't alias under `-fno-strict-aliasing`), with `g->sync.set_dst` and `g->sync.release` together after `g->surf`.

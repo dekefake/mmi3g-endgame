@@ -1330,6 +1330,7 @@
 08151b40 src/io-media-nvidia/nvma_object.cc
 08151ee0 src/io-media-nvidia/nvma_destroy.cc
 08151f80 src/io-media-nvidia/nvma_object_list.cc
+081520c0 src/io-media-nvidia/nvma_mixer_csc.cc
 08152cc0 src/io-media-nvidia/nvma_cct_xy.cc
 08152ea0 src/io-media-nvidia/nv_mat3_invert.cc
 08153180 src/io-media-nvidia/nv_gr_blend.cc
