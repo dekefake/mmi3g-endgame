@@ -11098,6 +11098,7 @@ split src/MMI3GApplication/mapviewer/CGGRPolygonContainer_draw.cc
 split src/MMI3GApplication/mapviewer/CGGRPolygonContainer_drawFill.cc
 split src/MMI3GApplication/mapviewer/CGGRPolygonContainer_shadow.cc
 split src/MMI3GApplication/mapviewer/CGGRPolygon_outline.cc
+split src/MMI3GApplication/mapviewer/CGGRPolygon_addOutlinePoint.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_drawOverlays.cc
 split src/MMI3GApplication/mapviewer/CG2DRenderer_destroyNamingTiles.cc
 split src/MMI3GApplication/mapviewer/CG3DFrustum_isVisible.cc

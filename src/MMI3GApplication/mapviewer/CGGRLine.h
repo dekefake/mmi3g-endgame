@@ -85,6 +85,7 @@ private:
     enum { Triangles = 4, TriangleStrip = 5, TriangleFan = 6 };
 
     static int isEdge(const SGGRShortPoint *point) { return ((unsigned short)point->m_flags >> 7) & 1; }
+    const SGGRShortPoint &pointAt(int i, const SGGROutline &outline) const { return m_points[outline.m_indices[i]]; }
     void addOutlinePoint(SGGRDrawContext *context, unsigned short index, int isEdge, SGGROutline &outline, const CGColor &fill,
                          const CGColor &border, const CGColor &shadow, const CGGROffset &offset) const __asm__("FUN_092f3e2c");
 
