@@ -4480,11 +4480,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `08f1375c` (`CLwtTryBestMatchPlus::request`): all 885 instructions agree, but the branch on an empty house number skips the
   `nearest < 0` test in the firmware and goes to it in ours. A plain `nearest < 0` has the right target and loses the `not; cmp/pz`.
   It needs `allocate()` (`FUN_08f140c8`) in `CLwtBestMatchInstancePool`. About 60 forms tried.
-- `08f29688` (`LocationDescriptionTransformer::transform`): 35 of 1050 lines. The open question is the frame: country text at 376 and its
-  value object at 600, the path at 864, the crossing search (404 bytes, a nested filter with its lookup at 236) at 3848, and every later
-  value object at 376 again, so slot 376-864 is not free as a whole when the search is declared. With the country text in its own block the
-  search lands at 376; with it in the function the later objects land at 600. Also left: the end pointer of the two name marks, the
-  `extu.w` of the code type before `getNumber() > 0`. Ruled out: one value object with a setter, the scope of the path, `?:`.
 
 - `08ed7204` (`CKdvMetaArray::add`): `r11`-`r13` rotate and the original loads the twid before the member offset. Ruled out: declaration
   orders, all flag sets.
