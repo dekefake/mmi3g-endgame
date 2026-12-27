@@ -15070,3 +15070,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - **Call addresses in r1/r2 and one in r0**: the same address is shared by the calls and rebuilt at each, which needs `gcse`; a draft
   that is closer with `-fno-gcse` is a wrong turn. The odd one in r0 is not shared: a label stands in front of it, from an inline helper that
   returns 0 or 1 (`if (!skipNext(...)) break;`, `setTmcStart`, 40 to 0). A count and the array behind it as one struct moved the last registers.
+- **An address loaded again in a loop where ours shares it across iterations**: the loop has a second path to its head. `int isDone = 0;
+  if (match) { ...; isDone = 1; } if (isDone) break;` gives it, where a direct `break` lets `gcse` share the address (`findTouchPoint`, 40 to 3).
+- `cmp/ge` in a loop test where ours has `cmp/gt`: the bound comes from an inline accessor (`i < databaseCount(manager)`).

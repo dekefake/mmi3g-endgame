@@ -56,6 +56,8 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   an inlined list or timer helper, the success path nested, a shared `fail` label, `err |=`.
   Best now 7 lines. Ruled out on top of it: folded `d == 0`/`out == 0` guards in every place with and without
   `-fno-rerun-cse-after-loop` (792 forms), early return, flag and `else` styles with one `err` (2592), a result variable per call (375).
+  Around `TimerInit` the original reuses the `MutexInit` zero in r8 and loads a fresh 0 in the failure block; ours takes the `TimerInit` result.
+  3,900 forms (helpers returning 0 or 1, late `err`, a separate `rc`, folded guards) do not change that.
 - `sRecorder_Thread` (08087ccc): the code shape matches, register allocation does not. The original keeps the main
   `rec` in a stack slot (`@(28,r14)`) and gives r12/r13 to `pause`/`blocks` of the inlined `sRecorder_SegInit`; ours
   gives r12 to `rec` (65 refs, live over the whole function) and spills `blocks`. Settled: `if (param == 0)` passes
@@ -69,6 +71,8 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   with `path = 0` in the `len == 0` arm and the free after both arms everything fits except that store itself (and the arm's jump),
   and `strcpy` takes `path` from `r0` where the original reads the slot, as if a label stood before the call. No help: `&path` helpers for
   the allocation or the free, a copy for the free, `path = 0` at the top, the removals merged with `goto`.
+  The empty-name arm jumps past the free, so the free belongs to the arm that allocates and there is no `path = 0`; written that way `path`
+  keeps a register (priority .159, it has to fall below .117) and 30 lines differ. 725 forms of helper, free and guard and 12 flags do not lower it.
 
 - `Spellm_TwoListMatch_Step2` (`080d9d70`, spellm): exact size (1960, down to 154 of 980 halfwords). Chaining `tlm->positions = tlm->rows = tlm->bitPositions = 0;`, `row = -1; bitpos = 0; value = -1; first = 1; scores = tlm->scores;`, `if (tlm->nrows == tlm->maxRows)`, and splitting `bitpos += bits[code];` before `skipLow2` fixes `row` (r13) and `bitpos` (r12) at exact size; remaining are `code`/grown-list bases r8/r9 swap (`code` has 26 refs vs 32 needed), `Step1` `spellm` r8->r11 copy, store order at `0x48a`, and row compare at `0x59c`. Ruled out: duplicating `add` tail or whole `add` block, `for (;;)` skip/outer loops, `Step1` local `sp` copy/`void *` arg, `u32`/`u8` `code`, duplicating `readHigh`/`readLow`. Draft in the handoff as `Spellm_TwoListMatch_Step2.c`
 
@@ -86,6 +90,8 @@ orders and split conditions were tried; "swap" is two callee-saved registers exc
   `f3536` at the end. Left: the two `0x590b2` stores come out apart (the original has them around the `=252` load), the load of
   `tables[0]` and `tables[2]`. `long` or pointer types for the word members make no difference.
   The original stores `bands[3].f20` early through r2, `tables[0]` after band 1's first modes, `tables[1]` near band 2, `tables[2]` last.
+  The plain source order (each band's `step` first, tail `f3532, f0, f4, state, f3536`) is at 23: the constant loads come one cycle early throughout.
+  No help: 504 band and mode helper forms, 29 flags, 11,000 annealed placements.
 
 ### Drafts with the right structure
 
