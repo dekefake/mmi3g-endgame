@@ -14,6 +14,7 @@ int open64(const char *path, int flags, ...) __asm__("FUN_0804b9a8");
 int close(int handle) __asm__("FUN_0804d12c");
 }
 
+extern const CGnTraceContext traceCreate __asm__("d_093dd4d0");
 extern const CGnTraceContext traceDestroy __asm__("d_093dd4dc");
 extern const CGnTraceContext traceOpen __asm__("d_093dd4e8");
 extern const CGnTraceContext traceCheck __asm__("d_093dd4f4");
@@ -25,6 +26,9 @@ extern const CGnTraceContext traceExecuteCheck __asm__("d_093dd53c");
 extern const CGnTraceContext traceExecuteClose __asm__("d_093dd548");
 extern const CGnTraceContext traceCompleteClose __asm__("d_093dd554");
 
+extern const char textIsNotNull[] __asm__("s_093dcef4");
+extern const char textCanNotInstantiate[] __asm__("s_093dcf0c");
+extern const char textCreate[] __asm__("s_093dcf30");
 extern const char textDestroy[] __asm__("s_093dcf90");
 extern const char textIsCreated[] __asm__("s_093dcfc4");
 extern const char textNotInStateToOpen[] __asm__("s_093dd010");
@@ -58,6 +62,16 @@ inline unsigned long long minimum(unsigned long long a, unsigned long long b)
     return a;
 }
 
+static inline unsigned highWord(unsigned long long value)
+{
+    return value >> 32;
+}
+
+static inline unsigned lowWord(long long value)
+{
+    return value;
+}
+
 CGFileResource::CGFileResource(CGFileResourceAdministrator *administrator, const CHBString &name,
                                unsigned long long size, const CHBString &fileName, long long offset)
     : CGResource(name, size), m_administrator(administrator), m_fileName(fileName), m_offset(offset),
@@ -72,6 +86,24 @@ CGFileResource::~CGFileResource()
     m_handle = -1;
     m_busy = 0;
     m_state = CGFileResourceState::Destroyed;
+}
+
+bool CGFileResource::create(CGFileResourceAdministrator *administrator, const CGFileResourceDescription &description,
+                            CGFileResource *&resource)
+{
+    int line = 111;
+    CGnTraceScope trace(&traceCreate);
+    resource = new CGFileResource(administrator, description.m_name, description.m_size, description.m_fileName,
+                                  description.m_offset);
+    if (!resource) {
+        GN_ASSERT(&traceCreate, GnError, line, textIsNotNull, (textCanNotInstantiate));
+    } else {
+        GN_TRACE(&traceCreate, GnInfo,
+                 (textCreate, resource->m_name.c_str(), highWord(resource->m_size), lowWord(resource->m_size),
+                  resource->m_fileName.c_str(), highWord(resource->m_offset), lowWord(resource->m_offset)));
+        return true;
+    }
+    return false;
 }
 
 void CGFileResource::destroy()

@@ -14377,3 +14377,51 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   regrename walks the insns in source order (`mcVecBytes += n;` ahead of `mcVecCount++;`).
 - Find a binary's real flags by scoring every matched function under one candidate set: `-fno-rerun-cse-after-loop -fweb
   -funswitch-loops` on top of ndr's base flags matches 1654 of 1671, so new ndr drafts start from there.
+- **A byte store one or two instructions too early next to a cleared pair of shorts**: the pair is a plain struct cleared by its value initialisation
+  (`m_arrow()` on a struct without a constructor), not by an inline constructor. GCC then knows the pair as a member of the same class and lets the
+  other store wait. The same goes for a whole run of zero stores in an odd order: put the leading fields in a base struct
+  (`CRGManeuver` constructors, `clearTurn`).
+- **Two scratch registers swapped after `mov #50,r1; mul.l`**: the factor comes from a local set at the top of the function (`int middle = 50;`), while
+  the same constant elsewhere is written out (`CRGManeuverCalc::setEntryLanes`).
+- **A converted pointer (`self() ? self() + 20 : 0`) adjusted in `r0` and moved to its argument register afterwards**: the callee that returns it is
+  `const` (`__attribute__((const))`). It solved a constructor and two destructors after some twenty source forms had failed
+  (`CGTmcMsgQueueManager`).
+- **Check the return type of every callee declared in a header, not only in the draft**: `jsr @r0` on a call whose result is dropped means the callee
+  returns a value (`CTmcDetailsQueue::send`: `requestDetails` returned the result of its own `send`).
+- **A register that a condition proved zero is stored where the source would say `= 0`**: the source used that variable itself (`(int)data` in the
+  `else` of `if (data)`); a plain zero takes the constant's register (`xacFillCenterTables`).
+- **A frame pointer copy (or another free instruction) that fills the delay slot of a call where ours has an argument load**: try `const` on the callee
+  (`CWhereAmI::describeAhead`).
+- **Two parameters or a parameter and a trace context swap callee-saved registers**: name the assertion's line (or another late literal) in a
+  local set at the top of the function; the extra pseudo shifts the allocation order (`CGFileResource::create`).
+- **A field loaded once and used as `unsigned short` in some tests and zero-extended in others**: the getter returns, the local is and the inline takes
+  `const unsigned short &` (`tmcSetEventFlags`). A flag stored into a bit field as `x ? 1 : 0` keeps the shift count's load early.
+- **`pure` without an attribute**: GCC 3.4 marks a small getter it has already compiled in the same file as `pure`. A caller further down then
+  sets up the getter's `this` before pending loads, where an extern getter gives the load first. Define the getters above
+  the caller, in address order, before trying attributes (`CTmcMessageData::toString` and `dump`; `id()` alone was enough). When the
+  getter's body has to stay in another file, `__attribute__((pure))` on its declaration does the same (`CTmcEvent::dump`).
+- **Register arguments set before the stack stores at every call of a row, and no `add #N,r15` before the epilogue**: the function returns early
+  (`if (a || b) return;`) and the calls stand at its top level. Inside `if (!a && !b) { ... }` the pop at the closing brace is kept, and the
+  scheduler puts the stores first at all calls (`tmcInitTrace`, 64 differences to none).
+- **A stack argument loaded ahead of stores through a pointer**: strict aliasing with a `long` argument next to `int` fields. `int` and `long` are
+  separate alias sets, so check trace formats for `%ld` and `%lx` (`getAffectedLocations`).
+- **Argument registers set in reverse, `r4` last**: the next calls stand in the same scheduling region. A loop note ends the region, so the firmware
+  has one there: `while (0) { }` or a `for (;;) { ...; break; }` macro after the call (`08200dac`, 31 to 4).
+- **A value copied to a second register around its store** (`add #1,r1; mov r1,r2; mov.l r1,@(4,r8)`, then a test of `r2`): a reload that
+  the first CSE pass could not see through: something ended its path between the store and the test and was gone before
+  scheduling. An inline helper whose boolean result the caller ignores does that (`advance()` returning "at the end" through a
+  `&&`): its dead branches split the block and are deleted later. Loop notes split it too, but they also pin the store
+  (`xacFirstText`).
+- **Two callee-saved registers swapped between `this` and a call result that is tested against 0** (a tie in global-alloc, 4 uses each): the getter returns
+  `unsigned short` and an inline helper compares it through a `const unsigned short &`. That adds an insn that is gone after the allocation
+  (`CGrmMostMsgReorder::begin`: `isEmpty()` through `isZero(size())`).
+- **`add #28,r0; shll2 r9; mov.l @(r0,r9)` where a struct member gives `@(28,rN)`**: the address was built in steps on the variables
+  themselves (`entry += 28; index <<= 2; entry += index;`), and `*p++` on a variable changed in place gives `@r8+` (`xacGetVectorClass`).
+- **`mov r1,r6; mov.w r1,@r3` and an `extu.w r6,r1` only at the later use**: the value sits in a HImode register. A local of type `int` is extended at
+  the definition and one of type `short` gives `exts.w`; a struct with a single `unsigned short` member keeps the plain copy. Together with a byte
+  swap helper that returns the raw `int`, and the body in an inline function whose result comes in `r1` (`xacInitBlockScan`, 27 to none).
+- **A result store written to `@(4,r14)` in one path and through a pointer register in the other**: the inline helper takes pointers to the members
+  first (`unsigned *count = &index->m_count;`), uses them in one path and the members themselves in the other (`xacNextOffset`).
+  `add #8,r14` in the slot of the branch to the epilogue, with no `add #4,r15`, asks for `return a < b ? call(...) : 0;`.
+- xaclib files with that code match with `-fno-rerun-cse-after-loop -fno-cse-follow-jumps -fno-cse-skip-blocks` and strict aliasing left on.
+  Try that set first there (`xacFirstText`, `xacNextOffset`).
