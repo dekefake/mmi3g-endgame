@@ -12,7 +12,7 @@ static inline int is_prime(unsigned int n)
     return 1;
 }
 
-unsigned int hash_prime(unsigned int n) __asm__("FUN_00016ee8");
+unsigned int hash_prime(unsigned int n);
 
 unsigned int hash_prime(unsigned int n)
 {

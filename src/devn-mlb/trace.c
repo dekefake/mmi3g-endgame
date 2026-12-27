@@ -4,6 +4,7 @@
 #include <time.h>
 #include "trace.h"
 
+TRACE *TRACE_DEFAULT;
 
 TRACE *traceInit(unsigned major, unsigned minor, unsigned char channel)
 {

@@ -4,7 +4,7 @@ typedef struct Holder {
     void *first;
 } Holder;
 
-int sHolder_Free(Holder **h) __asm__("FUN_000230f0");
+int sHolder_Free(Holder **h);
 
 int sHolder_Free(Holder **h)
 {

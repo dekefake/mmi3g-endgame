@@ -9,28 +9,14 @@ typedef struct CCTime {
     int master;
 } CCTime;
 
-extern const char s_processing[] __asm__("s_000792e4") __attribute__((visibility("hidden")));
-extern const char s_cut_short[] __asm__("s_00079300") __attribute__((visibility("hidden")));
-extern const char s_init_done[] __asm__("s_00079368") __attribute__((visibility("hidden")));
-extern const char s_sync_fatal[] __asm__("s_00079388") __attribute__((visibility("hidden")));
-extern const char s_overrun[] __asm__("s_000793b0") __attribute__((visibility("hidden")));
-extern const char s_correction[] __asm__("s_000793dc") __attribute__((visibility("hidden")));
-extern const char s_underrun[] __asm__("s_00079414") __attribute__((visibility("hidden")));
-extern const char s_excessive_ce[] __asm__("s_00079444") __attribute__((visibility("hidden")));
-extern const char s_init_freq[] __asm__("s_00079478") __attribute__((visibility("hidden")));
-extern const char s_hard_adjust[] __asm__("s_00079494") __attribute__((visibility("hidden")));
-extern const char s_adjustment[] __asm__("s_000794c8") __attribute__((visibility("hidden")));
-extern const char s_reference[] __asm__("s_0007951c") __attribute__((visibility("hidden")));
-extern const char s_queue_fill[] __asm__("s_0007955c") __attribute__((visibility("hidden")));
-extern const char s_queue_lowest[] __asm__("s_00079594") __attribute__((visibility("hidden")));
 extern int StarRec_SRC_discardFromQueue(int src, int n, int *done);
 extern int StarRec_SRC_getUsedEntries(int src, int *n);
 extern int StarRec_SRC_getFreeEntries(int src, int *n);
 extern int StarRec_SRC_Write_setParam(int src, int id, int value);
 extern int StarRec_SRC_Write_getParam(int src, int id, int *value);
 extern int StarRec_SRC_Write_process(int src, const short *in, int n, int *done);
-extern void cc_restart(CC *c) __asm__("FUN_00029f54") __attribute__((visibility("hidden")));
-extern void cc_time(CCH *h, CCTime *time) __asm__("FUN_00029fac") __attribute__((visibility("hidden")));
+extern void cc_restart(CC *c) __attribute__((visibility("hidden")));
+extern void cc_time(CCH *h, CCTime *time) __attribute__((visibility("hidden")));
 
 int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done, int last)
 {
@@ -52,7 +38,7 @@ int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done
 
     pause = time == 0 || time->master == 0;
     all = !(last || pause);
-    CC_LOG(6, s_processing, h);
+    CC_LOG(6, "OutputProcessing for %x\n", h);
     c = h->c;
     n = c->n;
     ch = c->ch;
@@ -109,7 +95,7 @@ int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done
                     if (used < want) {
                         miss = want - used;
                         want = used;
-                        CC_LOG(3, s_cut_short, i);
+                        CC_LOG(3, "- Output Channel #%d: not enough data in queue for cut; insufficient processing delay or sync problem\n", i);
                         c->s.w20++;
                     }
                     StarRec_SRC_discardFromQueue(ch[i]->src, want, &cut);
@@ -117,7 +103,7 @@ int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done
                     ch[i]->t.w28 = m->t.w32 + miss;
                 }
                 cc_restart(c);
-                CC_LOG(4, s_init_done);
+                CC_LOG(4, "Output: Initialization done.\n");
                 c->w8 = 0;
             }
         }
@@ -137,7 +123,7 @@ int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done
                             ch[j]->t.l64 += cut;
                             if (rc != 0) {
                                 c->s.w24++;
-                                CC_LOG(2, s_sync_fatal, j);
+                                CC_LOG(2, "- Output channel #%d: fatal sync error\n", j);
                             }
                         }
                     }
@@ -152,7 +138,7 @@ int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done
     if (under) {
         c->w356 = 1;
         c->s.w12++;
-        CC_LOG(3, s_overrun, h);
+        CC_LOG(3, "- Output overrun for channel %x detected\n", h);
         h->t.w24++;
     }
     if (c->w8 == 0 && all && --c->w52 == 0) {
@@ -175,7 +161,7 @@ int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done
             if (o->t.w28 != o->t.w32) {
                 c->s.w28++;
                 c->w356 = 1;
-                CC_LOG(1, s_correction, i);
+                CC_LOG(1, "- Output: Fatal Error for channel #%d: correction fail\n", i);
             }
             do {
                 v = o->t.w4;
@@ -188,7 +174,7 @@ int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done
             if (d != 0) {
                 c->s.w16++;
                 c->w356 = 1;
-                CC_LOG(3, s_underrun, i);
+                CC_LOG(3, "- Output: Underrun for channel #%d detected\n", i);
             }
             if (c->w352 != 0 || force != 0) {
                 c->w356 = 0;
@@ -200,7 +186,7 @@ int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done
                     if (ce > c->w40 + 1000 || -ce > c->w40 + 1000) {
                         o->t.w32 = (long long)ce * o->w40 / 1000000;
                         c->s.w20++;
-                        CC_LOG(3, s_excessive_ce, i, ce);
+                        CC_LOG(3, "- Output: channel #%d: excessive CE (%d) detected\n", i, ce);
                     }
                 }
                 if (!pause) {
@@ -209,7 +195,7 @@ int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done
                         o->t.w20 = 0;
                         freq = o->w40;
                         o->t.w48 = freq * 100;
-                        CC_LOG(4, s_init_freq, i, freq);
+                        CC_LOG(4, "Output-%d: Init Freq -> %d\n", i, freq);
                         StarRec_SRC_Write_setParam(o->src, 3, freq);
                     } else if (m->w56 == 0 && c->w352 != 0) {
                         int smooth;
@@ -231,7 +217,7 @@ int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done
                             if (ABS(ce) > o->t.w44) {
                                 freq = (long long)smooth * (span - ce * gain / 10) / (span * 100);
                                 if (ABS(freq - old) > 1) {
-                                    CC_LOG(4, s_hard_adjust, old, freq, i);
+                                    CC_LOG(4, "- Output: Hard Adjustment %d -> %d for channel #%d\n", old, freq, i);
                                 }
                             } else {
                                 if (ce < 0)
@@ -241,12 +227,12 @@ int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done
                                 if (ABS(freq - old) > 1)
                                     freq = (old + freq) / 2;
                             }
-                            CC_LOG(5, s_adjustment, i, old, freq, smooth, ce, (int)o->t.l52, o->t.w16);
+                            CC_LOG(5, "- Output Adjustment for channel #%d: %d -> %d [cf = %d, ce = %d, dc = %d, sc = %d]\n", i, old, freq, smooth, ce, (int)o->t.l52, o->t.w16);
                             o->t.w20 = ce;
                         }
                         StarRec_SRC_Write_setParam(o->src, 3, freq);
                     } else if (ref) {
-                        CC_LOG(5, s_reference, i, ce, (int)o->t.l52, o->t.w16);
+                        CC_LOG(5, "- Output reference channel #%d: [ce = %d, dc = %d, sc = %d]\n", i, ce, (int)o->t.l52, o->t.w16);
                     }
                 }
             }
@@ -255,9 +241,9 @@ int StarRec_CC_OutputProcessing(CCH *h, const short *in, CCTime *time, int *done
     }
     if (pause && h->t.l52 != 0) {
         StarRec_SRC_getUsedEntries(h->src, &used);
-        CC_LOG(6, s_queue_fill, h, used);
+        CC_LOG(6, "- Channel %x: Actual Queue Fill for Prompting is %d\n", h, used);
         if (used < h->t.w92 || h->t.w92 == -1) {
-            CC_LOG(4, s_queue_lowest, h, used);
+            CC_LOG(4, "- Channel %x: New Lowest Queue Fill for Prompting: %d\n", h, used);
             h->t.w92 = used;
         }
     }

@@ -144,12 +144,12 @@ void hgPrintWarning(const char *msg)
     fflush(stderr);
 }
 
-void *hgSysMalloc(int size)
+void *hgMallocFunc(int size)
 {
     return malloc(size);
 }
 
-void hgSysFree(void *p)
+void hgOsFree(void *p)
 {
     free(p);
 }

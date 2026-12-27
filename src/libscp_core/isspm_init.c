@@ -23,14 +23,14 @@ int CDispatcher_GetSvcCompHandle(void *d, int comp, void *out);
 int CDispatcher_AddCallMsgListener(void *d, void *comp, const char *name, const char *params, const char *results,
                                    void *cb, void *arg);
 int CDispatcher_AddRespMsgListener(void *d, void *comp, const char *name, void *cb, void *arg);
-int sISCore_AddCheckComp(void *core, void *cb, void *arg) __asm__("FUN_0002f880");
-int sISCore_AddAbortCheckCb(void *core, void *cb, void *arg) __asm__("FUN_0002f96c");
-int sISSpm_CbDummy(void *c) __asm__("FUN_00033028") __attribute__((visibility("hidden")));
-int sISSpm_CheckComp(void *c) __asm__("FUN_00032abc") __attribute__((visibility("hidden")));
-int sISSpm_AbortCheck(void *c) __asm__("FUN_00032cc4") __attribute__((visibility("hidden")));
-int sISSpm_CbGetVersionInfo(void *c) __asm__("FUN_00032da8") __attribute__((visibility("hidden")));
-extern const char spmName[] __asm__("d_000534d4") __attribute__((visibility("hidden")));
-extern const char spmGetVersionInfo[] __asm__("d_000534c0") __attribute__((visibility("hidden")));
+int sISCore_AddCheckComp(void *core, void *cb, void *arg);
+int sISCore_AddAbortCheckCb(void *core, void *cb, void *arg);
+int sISSpm_CbDummy(void *c) __attribute__((visibility("hidden")));
+int sISSpm_CheckComp(void *c) __attribute__((visibility("hidden")));
+int sISSpm_AbortCheck(void *c) __attribute__((visibility("hidden")));
+int sISSpm_CbGetVersionInfo(void *c) __attribute__((visibility("hidden")));
+extern const char spmName[] __attribute__((visibility("hidden")));
+extern const char spmGetVersionInfo[] __attribute__((visibility("hidden")));
 
 static __inline__ int sISSpm_RegisterToISCore(ISSpm *s)
 {

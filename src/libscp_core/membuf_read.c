@@ -7,9 +7,9 @@ typedef struct MemBuf {
     int left;
 } MemBuf;
 
-int sMemBuf_PeekU16(MemBuf *b) __asm__("FUN_00022ed4");
-int sMemBuf_ReadI16(MemBuf *b) __asm__("FUN_00022f06");
-unsigned int sMemBuf_ReadByte(MemBuf *b) __asm__("FUN_00022f42");
+int sMemBuf_PeekU16(MemBuf *b);
+int sMemBuf_ReadI16(MemBuf *b);
+unsigned int sMemBuf_ReadByte(MemBuf *b);
 
 int sMemBuf_PeekU16(MemBuf *b)
 {

@@ -37,10 +37,10 @@ int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_GetIdentifier(VerMsg *msg, const char *name, char **value);
 int GCFStruct_GetNextFV4Name(void *list, const char *name, VerFV **fv);
 int StarRec_PAL_strcmp(const char *a, const char *b);
-int ISCore_SetNeedVerStr(void *core, VerFV *name, VerFV *version) __asm__("FUN_0002ff80");
-int ISCore_SetDefVerStr(void *core, VerFV *name, VerFV *version) __asm__("FUN_0002dc10");
-int ISCore_SetCheckResult(void *core, void *comp, int result) __asm__("FUN_0002fb78");
-int sISPrompter_CbCheckOtd(ISPrompter *s, VerMsg *msg) __asm__("FUN_00033698");
+int ISCore_SetNeedVerStr(void *core, VerFV *name, VerFV *version);
+int ISCore_SetDefVerStr(void *core, VerFV *name, VerFV *version);
+int ISCore_SetCheckResult(void *core, void *comp, int result);
+int sISPrompter_CbCheckOtd(ISPrompter *s, VerMsg *msg);
 
 int sISPrompter_CbCheckOtd(ISPrompter *s, VerMsg *msg)
 {

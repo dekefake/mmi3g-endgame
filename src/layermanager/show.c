@@ -5,9 +5,6 @@
 #include "layermanager.h"
 #include "surfacecache.h"
 
-extern int splashRemoved __asm__("d_08054470");
-extern int backgroundCleared __asm__("d_0805447c");
-
 void createDummySplash(int index)
 {
     Display *display = getDisplay(index);

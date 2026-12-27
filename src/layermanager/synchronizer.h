@@ -11,18 +11,15 @@ enum {
     SYNC_DONE = 4
 };
 
-extern IntMap *syncStates __asm__("d_08054484");
-extern IntMap *syncReceiveIds __asm__("d_08054488");
-
-void syncInit(void) __asm__("FUN_080502c8");
-void syncDestroy(void) __asm__("FUN_08050300");
-void syncAdd(int cid) __asm__("FUN_0805032c");
-void syncRemove(int cid) __asm__("FUN_08050368");
-void syncReply(void) __asm__("FUN_080503a0");
-void syncMarkDone(void) __asm__("FUN_08050408");
-void syncMarkUpdating(void) __asm__("FUN_08050448");
-void syncSetPending(int cid, int rcvid) __asm__("FUN_08050488");
-void syncRequest(int cid) __asm__("FUN_080504c4");
-int syncGetState(int cid) __asm__("FUN_0805050c");
+void syncInit(void);
+void syncDestroy(void);
+void syncAdd(int cid);
+void syncRemove(int cid);
+void syncReply(void);
+void syncMarkDone(void);
+void syncMarkUpdating(void);
+void syncSetPending(int cid, int rcvid);
+void syncRequest(int cid);
+int syncGetState(int cid);
 
 #endif

@@ -9,7 +9,7 @@ int CDispatcher_SendGCFStruct2Router(void *d, void *gcf);
 int GCFStruct_CreateRespHeader(void *call, void **gcf);
 int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value);
 int GCFStruct_FreeGCFStruct(void *gcf);
-int sConfigSvc_SendIdentFVResp(CfgSvcIdent *s, void *call, const char *ident, const char *value) __asm__("FUN_000107cc");
+int sConfigSvc_SendIdentFVResp(CfgSvcIdent *s, void *call, const char *ident, const char *value);
 
 int sConfigSvc_SendIdentFVResp(CfgSvcIdent *s, void *call, const char *ident, const char *value)
 {

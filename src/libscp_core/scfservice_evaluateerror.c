@@ -16,7 +16,7 @@ int dynstring_init(EvStr **pds);
 int dynstring_append(EvStr *ds, const char *format, ...);
 int dynstring_deInit(EvStr **pds);
 int StarRecSCF_GetState(void *h, int *a, int *line);
-int sSCFService_EvaluateSCFError(EvSvc *s, void *h, int *state, const char *file, int *out) __asm__("FUN_00027b54");
+int sSCFService_EvaluateSCFError(EvSvc *s, void *h, int *state, const char *file, int *out);
 
 int sSCFService_EvaluateSCFError(EvSvc *s, void *h, int *state, const char *file, int *out)
 {

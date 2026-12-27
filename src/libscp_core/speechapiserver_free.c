@@ -27,7 +27,7 @@ typedef struct SrvFObj {
     SrvFD *d;
 } SrvFObj;
 
-void sFree_IfEmpty(void *unused, void *p) __asm__("FUN_000376b8");
+void sFree_IfEmpty(void *unused, void *p);
 
 int sSpeechApiServer_Free(SrvFObj **pp)
 {

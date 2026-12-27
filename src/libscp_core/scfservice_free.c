@@ -26,7 +26,7 @@ typedef struct ScfData {
     void *rows;
 } ScfData;
 
-void sSCFService_Free(ScfData *s) __asm__("FUN_00027cc8");
+void sSCFService_Free(ScfData *s);
 
 void sSCFService_Free(ScfData *s)
 {

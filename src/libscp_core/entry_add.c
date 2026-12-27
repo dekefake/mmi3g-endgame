@@ -12,7 +12,7 @@ typedef struct EaOwner {
     int id;
 } EaOwner;
 
-int sEntry_Add(EaOwner *c, void *a, void *b, EaNode **list) __asm__("FUN_000125bc");
+int sEntry_Add(EaOwner *c, void *a, void *b, EaNode **list);
 
 int sEntry_Add(EaOwner *c, void *a, void *b, EaNode **list)
 {

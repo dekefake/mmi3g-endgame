@@ -25,7 +25,7 @@ typedef struct CtrlMsg {
 } CtrlMsg;
 
 int CDChannel_SendError2Router(void *chan, const char *text);
-int sCDispatcher_CallCtrlCb(CtrlDisp *d, CtrlSvc *svc, CtrlMsg *msg) __asm__("FUN_00013914");
+int sCDispatcher_CallCtrlCb(CtrlDisp *d, CtrlSvc *svc, CtrlMsg *msg);
 
 int sCDispatcher_CallCtrlCb(CtrlDisp *d, CtrlSvc *svc, CtrlMsg *msg)
 {

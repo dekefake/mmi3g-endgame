@@ -3,7 +3,7 @@ typedef struct SRCG {
     int f28, f32;
 } SRCG;
 
-int src_get_f(SRCG *h, int sel, int *out) __asm__("FUN_00025358");
+int src_get_f(SRCG *h, int sel, int *out);
 
 int src_get_f(SRCG *h, int sel, int *out)
 {

@@ -4,7 +4,7 @@ void *memset(void *s, int c, unsigned int n);
 int dynstring_reset(void *ds);
 int dynstring_append(void *ds, const char *format, ...);
 int StarRec_IoLineGet(void *io, char *buf, int size);
-int sDynString_ReadLines(void *io, void *ds) __asm__("FUN_0000dad4");
+int sDynString_ReadLines(void *io, void *ds);
 
 const char stringFormat[] __attribute__((aligned(4))) __attribute__((visibility("hidden"))) = "%s";
 

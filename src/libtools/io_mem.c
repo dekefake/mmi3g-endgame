@@ -8,8 +8,8 @@ typedef struct Io {
 
 extern void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n);
 
-int io_mem_read(Io *h, void *p, unsigned int n, unsigned int *out) __asm__("FUN_0001d194");
-int io_mem_write(Io *h, void *p, unsigned int n, unsigned int *out) __asm__("FUN_0001d220");
+int io_mem_read(Io *h, void *p, unsigned int n, unsigned int *out);
+int io_mem_write(Io *h, void *p, unsigned int n, unsigned int *out);
 
 int io_mem_read(Io *h, void *p, unsigned int n, unsigned int *out)
 {

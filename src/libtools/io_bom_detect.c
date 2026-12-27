@@ -20,16 +20,23 @@ typedef struct BomEnt {
     int n;
 } BomEnt;
 
-extern BomEnt io_bom_tab[] __asm__("d_0007efa4") __attribute__((visibility("hidden")));
-extern int io_fill(IoD *h, void *p, unsigned int n, int *got) __asm__("FUN_0001a2f4");
-extern int io_f1a880(IoD *h, int k) __asm__("FUN_0001a880");
+BomEnt io_bom_tab[] __attribute__((visibility("hidden"))) = {
+    { "", 0 },
+    { "\0\0\376\377", 4 },
+    { "\377\376\0\0", 4 },
+    { "\376\377", 2 },
+    { "\377\376", 2 },
+    { "\357\273\277", 3 }
+};
+extern int io_read(IoD *h, void *p, unsigned int n, int *got);
+extern int io_fmt_set(IoD *h, int k);
 extern void *StarRec_PAL_memset(void *d, int c, unsigned int n);
 extern void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n);
 extern int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
 
-unsigned int io_bomdet(IoD *h, int flag) __asm__("FUN_0001a8d4");
+unsigned int io_bom_detect(IoD *h, int flag);
 
-unsigned int io_bomdet(IoD *h0, int flag)
+unsigned int io_bom_detect(IoD *h0, int flag)
 {
     register IoD *h __asm__("r8") = h0;
     register unsigned int rc __asm__("r10") = 1;
@@ -44,7 +51,7 @@ unsigned int io_bomdet(IoD *h0, int flag)
 
     if (h != 0) {
         StarRec_PAL_memset(buf, 0x55, 4);
-        rc = io_fill(h, buf, 4, &got);
+        rc = io_read(h, buf, 4, &got);
         z = rc == 0;
         e = rc == 5;
         if (z | e) {
@@ -53,7 +60,7 @@ unsigned int io_bomdet(IoD *h0, int flag)
             k = 1;
             do {
                 if (StarRec_PAL_strncmp(buf, io_bom_tab[k].s, io_bom_tab[k].n) == 0) {
-                    rc = io_f1a880(h, k);
+                    rc = io_fmt_set(h, k);
                     h->w48 = 2;
                     extra = io_bom_tab[k].n;
                     h->w52 = extra;
@@ -72,7 +79,7 @@ unsigned int io_bomdet(IoD *h0, int flag)
                     { IoBuf *t = h->b; t->w20 = save; t->len = got; }
                     extra = 4;
                 }
-                { IoBuf *q = h->b; rc = io_fill(h, q->base + q->len, q->cap - q->len, &got); }
+                { IoBuf *q = h->b; rc = io_read(h, q->base + q->len, q->cap - q->len, &got); }
                 if (h->w48 == 1)
                     h->b->w20 = save;
                 else

@@ -24,7 +24,7 @@ int GCFStruct_Init(CheckGcf **gcf);
 int GCFStruct_AddGCFAddr(void **addr, const char *name);
 int GCFStruct_FreeGCFStruct(CheckGcf *gcf);
 int CDispatcher_SendGCFStruct2Router(void *d, CheckGcf *gcf);
-int sISGcfGdm_AbortCheck(ISGcfGdm *s) __asm__("FUN_00032400");
+int sISGcfGdm_AbortCheck(ISGcfGdm *s);
 extern const char gdmName[] __attribute__((visibility("hidden")));
 extern const char gdmGetDlgVerInfo[] __attribute__((visibility("hidden")));
 

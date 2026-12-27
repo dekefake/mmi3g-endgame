@@ -12,7 +12,7 @@ typedef struct L5Node {
     struct L5Node *next;
 } L5Node;
 
-int sL5_FreeAll(L5Node **head) __asm__("FUN_00031888");
+int sL5_FreeAll(L5Node **head);
 
 int sL5_FreeAll(L5Node **head)
 {

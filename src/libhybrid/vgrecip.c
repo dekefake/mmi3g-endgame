@@ -6,7 +6,16 @@ typedef struct VGIRecip {
     int e;
 } VGIRecip;
 
-extern const int vgiRecipTable[][3] __attribute__((visibility("hidden")));
+static const int vgiRecipTable[][3] = {
+    { 13657, -713818112, 758488064 },
+    { 9785, -571473920, 678615040 },
+    { 7246, -467697664, 613878784 },
+    { 5516, -389873664, 560447488 },
+    { 4292, -329809920, 515464192 },
+    { 3412, -283017216, 477493248 },
+    { 2748, -244973568, 444229632 },
+    { 2249, -214335488, 415521792 }
+};
 
 VGIRecip vgiRecip(unsigned x)
 {

@@ -9,11 +9,11 @@ extern int StarRec_PAL_seek(int fd, int off, unsigned int whence);
 extern int StarRec_PAL_ftell(void *fp);
 extern int StarRec_PAL_tell(int fd);
 
-int io_file_fseek(IoFile *h, int off, unsigned int whence) __asm__("FUN_0001ccc0");
-int io_file_seek(IoFile *h, int off, unsigned int whence) __asm__("FUN_0001cd40");
-int io_file_ftell(IoFile *h, int *out) __asm__("FUN_0001cdc0");
-int io_file_tell(IoFile *h, int *out) __asm__("FUN_0001ce14");
-int io_unsupported(void *h, void *p) __asm__("FUN_0001ce68");
+int io_file_fseek(IoFile *h, int off, unsigned int whence);
+int io_file_seek(IoFile *h, int off, unsigned int whence);
+int io_file_ftell(IoFile *h, int *out);
+int io_file_tell(IoFile *h, int *out);
+int io_unsupported(void *h, void *p);
 
 int io_file_fseek(IoFile *h, int off, unsigned int whence)
 {

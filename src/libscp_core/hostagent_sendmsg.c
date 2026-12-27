@@ -42,10 +42,10 @@ int GCFParse_ParseHeader(void *parser, char *text, HaGcf **gcf);
 int GCFParse_ParseParameter(void *parser, char *text, HaGcf *gcf);
 int GCFParse_FreeGCFStruct(void *parser, HaGcf *gcf);
 int GCFStruct_GetIdentifier(HaGcf *gcf, const char *name, char **value);
-int sHostAgent_SendMsg(HostAgent *o, char *text) __asm__("FUN_0001644c");
-extern const char kAll[] __asm__("d_00043868") __attribute__((visibility("hidden")));
-extern const char kMode[] __asm__("d_0004386c") __attribute__((visibility("hidden")));
-extern const char kShutdown[] __asm__("d_00043874") __attribute__((visibility("hidden")));
+int sHostAgent_SendMsg(HostAgent *o, char *text);
+const char kAll[] __attribute__((visibility("hidden"), aligned(4))) = "*";
+const char kMode[] __attribute__((visibility("hidden"), aligned(4))) = "mode";
+const char kShutdown[] __attribute__((visibility("hidden"), aligned(4))) = "SHUTDOWN";
 
 static __inline__ int sHostAgent_CheckMsg(HaData *d, char *text)
 {

@@ -9,7 +9,7 @@ typedef struct VaHolder {
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int size);
 int ConfigMgr_GetNumValueElems(void *c, const char *section, const char *key, unsigned int *count);
 int ConfigMgr_GetValueStringElem(void *c, const char *section, const char *key, int index, const char **value, int *len);
-unsigned int sSSS_GetValueArray(VaHolder *h, const char *section, const char *key, char ***out) __asm__("FUN_00033cb4");
+unsigned int sSSS_GetValueArray(VaHolder *h, const char *section, const char *key, char ***out);
 
 unsigned int sSSS_GetValueArray(VaHolder *h, const char *section, const char *key, char ***out)
 {

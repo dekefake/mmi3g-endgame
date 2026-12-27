@@ -29,9 +29,9 @@ extern int StarRec_LL_getFirst(void *list, Block **p);
 extern int StarRec_LL_getNext(void *list, Block **p);
 extern int StarRec_LL_deInit(void **list);
 extern void internStarRec_PAL_free(void *p);
-extern int bstr_crc(BStr *h, int n, int *crc) __asm__("FUN_00017bac");
-extern int bstr_crc_list(BStr *h, int *crc) __asm__("FUN_00017ac8");
-extern int bstr_block_count(BStr *h, int *n) __asm__("FUN_00017990");
+extern int bstr_header_crc(BStr *h, int n, int *crc);
+extern int bstr_list_crc(BStr *h, int *crc);
+extern int bstr_file_crc(BStr *h, int *n);
 
 int StarRec_BStrClose(BStr **hp)
 {
@@ -62,8 +62,8 @@ int StarRec_BStrClose(BStr **hp)
                     if ((*hp)->crc == 1) {
                         st = 12;
                         if (StarRec_IoSeek((*hp)->io, 32, 0) == 0) {
-                            if (bstr_crc(*hp, (*hp)->start, &crc) == 0) {
-                                st = bstr_crc_list(*hp, &crc);
+                            if (bstr_header_crc(*hp, (*hp)->start, &crc) == 0) {
+                                st = bstr_list_crc(*hp, &crc);
                                 if (st == 0)
                                     st = StarRec_BStrWriteInt32(*hp, crc);
                             }
@@ -72,7 +72,7 @@ int StarRec_BStrClose(BStr **hp)
                     if (st == 0) {
                         st = 12;
                         if (StarRec_IoSeek((*hp)->io, 24, 0) == 0) {
-                            st = bstr_block_count(*hp, &n);
+                            st = bstr_file_crc(*hp, &n);
                             if (st == 0)
                                 st = StarRec_BStrWriteInt32(*hp, n);
                         }

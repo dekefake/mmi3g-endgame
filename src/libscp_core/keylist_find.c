@@ -17,7 +17,7 @@ typedef struct KeyOwner {
 } KeyOwner;
 
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int size);
-int sKeyList_Find(KeyOwner *o, const char *text, KeyNode **out) __asm__("FUN_0000df90");
+int sKeyList_Find(KeyOwner *o, const char *text, KeyNode **out);
 
 int sKeyList_Find(KeyOwner *o, const char *text, KeyNode **out)
 {

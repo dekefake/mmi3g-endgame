@@ -36,14 +36,14 @@ typedef struct SysWorker {
     StarRec_PAL_Sema sema;
 } SysWorker;
 
-extern SysWorker *sysWorker __asm__("d_00059e08") __attribute__((visibility("hidden")));
+extern SysWorker *sysWorker __attribute__((visibility("hidden")));
 
 int StarRec_PAL_sprintf(char *buf, const char *format, ...);
 int CDispatcher_SendError2Router(void *d, const char *text);
 int CDispatcher_SendGCFStruct2Router(void *d, void *gcf);
 int GCFStruct_FreeGCFStruct(void *gcf);
 int SysCallMgr_CreateCallHeader(void *a, const char *b, int id, void **gcf);
-int sSysCallMgr_NextCallId(SysMgr *mgr) __asm__("FUN_00034e04");
+int sCounted_Inc(SysMgr *mgr);
 
 int SysCallMgr_Send(SysMgr *mgr, RespData *data, unsigned int factor)
 {
@@ -70,7 +70,7 @@ int SysCallMgr_Send(SysMgr *mgr, RespData *data, unsigned int factor)
             ret = 1;
             CDispatcher_SendError2Router(m->disp, "SysCallMgr_Send(), wait for \"pSysCallMgr->pMuxLock\"...failed.");
         } else {
-            id = sSysCallMgr_NextCallId(m);
+            id = sCounted_Inc(m);
             if (SysCallMgr_CreateCallHeader(data->a0, data->name, id, &gcf) != 0) {
                 ret = 1;
                 CDispatcher_SendError2Router(m->disp, "SysCallMgr_Send(), GCFStruct_CreateCallHeader() failed.");

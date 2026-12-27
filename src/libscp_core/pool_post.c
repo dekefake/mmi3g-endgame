@@ -16,10 +16,10 @@ typedef struct PoolOwner {
     Pool *pool;
 } PoolOwner;
 
-int sPool_Push(Pool *pool, PoolItem *item) __asm__("FUN_000384e4");
-int sPool_Post(PoolOwner *o, void *data) __asm__("FUN_00038cb4");
+int sPool_Push(Pool *pool, PoolItem *item);
+int SpApiSrvSend(PoolOwner *o, void *data);
 
-int sPool_Post(PoolOwner *o, void *data)
+int SpApiSrvSend(PoolOwner *o, void *data)
 {
     int ret = 0;
     Pool *pool;

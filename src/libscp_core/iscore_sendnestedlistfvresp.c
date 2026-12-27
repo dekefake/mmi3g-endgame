@@ -10,9 +10,8 @@ int GCFStruct_AppendIdentFV(void *hdr, const char *name, const char *value);
 int GCFStruct_FreeFV(void *fv);
 int GCFStruct_AppendListFV(void *fv, void *list);
 int CDispatcher_SendGCFStruct2Router(void *d, void *hdr);
-int sIntegrity_Status(ISCoreSl *c, int code, const char **text) __asm__("FUN_0002ca2c");
-int sISCore_SendNestedListFVResp(ISCoreSl *c, void *hdr, const char *name, void *list, const char *resp, int code)
-    __asm__("FUN_0002da90");
+int sIntegrity_Status(ISCoreSl *c, int code, const char **text);
+int sISCore_SendNestedListFVResp(ISCoreSl *c, void *hdr, const char *name, void *list, const char *resp, int code);
 
 int sISCore_SendNestedListFVResp(ISCoreSl *c, void *hdr, const char *name, void *list, const char *resp, int code)
 {

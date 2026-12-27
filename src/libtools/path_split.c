@@ -1,4 +1,3 @@
-extern const char s_empty[] __asm__("s_0003dcac") __attribute__((visibility("hidden")));
 extern char *StarRec_PAL_strcpy(char *d, const char *s);
 extern char *StarRec_PAL_strncpy(char *d, const char *s, int n);
 extern char *StarRec_PAL_strncat(char *d, const char *s, int n);
@@ -6,7 +5,7 @@ extern char *StarRec_PAL_strrchr(const char *s, int c);
 extern int StarRec_PAL_strlen(const char *s);
 extern char *str_ncopy(char *d, const char *s, int n);
 
-void path_split(const char *path, char *drive, char *dir, char *name, char *ext) __asm__("FUN_00011e38");
+void path_split(const char *path, char *drive, char *dir, char *name, char *ext);
 void path_split(const char *path, char *drive, char *dir, char *name, char *ext)
 {
     char buf[264];
@@ -14,13 +13,13 @@ void path_split(const char *path, char *drive, char *dir, char *name, char *ext)
     char *p;
 
     if (dir != 0)
-        StarRec_PAL_strcpy(dir, s_empty);
+        StarRec_PAL_strcpy(dir, "");
     if (drive != 0)
-        StarRec_PAL_strcpy(drive, s_empty);
+        StarRec_PAL_strcpy(drive, "");
     if (name != 0)
-        StarRec_PAL_strcpy(name, s_empty);
+        StarRec_PAL_strcpy(name, "");
     if (ext != 0)
-        StarRec_PAL_strcpy(ext, s_empty);
+        StarRec_PAL_strcpy(ext, "");
     if (path != 0) {
         str_ncopy(buf, path, 260);
         cur = buf;

@@ -47,8 +47,8 @@ int SpeechApiServer_Run(SrvObj *s);
 int SpeechApiServer_SendMsg(SrvObj *s, void *msg);
 int SpeechApiServer_Stop(SrvObj *s);
 int sSpeechApiServer_Free(SrvObj **pp);
-int sSpeechApiServer_WorkThread(void *arg) __asm__("FUN_00037818") __attribute__((visibility("hidden")));
-int sSpeechApiServer_ReadThread(void *arg) __asm__("FUN_00037980") __attribute__((visibility("hidden")));
+int sSpeechApiServer_JobThread(void *arg) __attribute__((visibility("hidden")));
+int sSpeechApiServer_AcceptThread(void *arg) __attribute__((visibility("hidden")));
 int ConfigMgr_Init(void **mgr);
 int ConfigMgr_DeInit(void **mgr);
 unsigned int ConfigMgr_LoadFile(void *mgr, const char *section, const char *file);
@@ -115,7 +115,7 @@ int SpeechApiServer_Init(SrvObj **out, SrvCfg *cfg)
         sSpeechApiServer_Free(&obj);
         return 4;
     }
-    if (StarRec_PAL_ThreadCreate(d->readThread, sSpeechApiServer_ReadThread, obj) != 0) {
+    if (StarRec_PAL_ThreadCreate(d->readThread, sSpeechApiServer_AcceptThread, obj) != 0) {
         StarRec_PAL_ThreadDeInit(&d->readThread);
         sSpeechApiServer_Free(&obj);
         return 4;
@@ -124,7 +124,7 @@ int SpeechApiServer_Init(SrvObj **out, SrvCfg *cfg)
         sSpeechApiServer_Free(&obj);
         return 4;
     }
-    if (StarRec_PAL_ThreadCreate(d->workThread, sSpeechApiServer_WorkThread, obj) != 0) {
+    if (StarRec_PAL_ThreadCreate(d->workThread, sSpeechApiServer_JobThread, obj) != 0) {
         StarRec_PAL_ThreadDeInit(&d->workThread);
         sSpeechApiServer_Free(&obj);
         return 4;

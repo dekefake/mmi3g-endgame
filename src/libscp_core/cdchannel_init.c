@@ -28,10 +28,10 @@ int SSSConfigMgr_Request(const char *name, void **c);
 int SSSConfigMgr_Free(void **c);
 int ConfigMgr_GetValueIntegerElemDef(void *c, const char *section, const char *key, int index, int min, int max,
                                      int def, int *value);
-int sCDChannel_SetCb(void) __asm__("FUN_00011b0c") __attribute__((visibility("hidden")));
-int sCDChannel_Run(void) __asm__("FUN_00011b44") __attribute__((visibility("hidden")));
-int sCDChannel_SendMsg(void) __asm__("FUN_00011c20") __attribute__((visibility("hidden")));
-int sCDChannel_Stop(void) __asm__("FUN_00011c94") __attribute__((visibility("hidden")));
+int sCbChan_SetCb(void) __attribute__((visibility("hidden")));
+int sCDChannel_Run(void) __attribute__((visibility("hidden")));
+int sCDChannel_SendMsg(void) __attribute__((visibility("hidden")));
+int sCDChannel_Stop(void) __attribute__((visibility("hidden")));
 int CDChannel_Init(CiChannel **pchan, CiName *ident);
 
 int CDChannel_Init(CiChannel **pchan, CiName *ident)
@@ -69,7 +69,7 @@ int CDChannel_Init(CiChannel **pchan, CiName *ident)
                     ret = 3;
                 } else {
                     (*pchan)->d = d;
-                    (*pchan)->setCb = sCDChannel_SetCb;
+                    (*pchan)->setCb = sCbChan_SetCb;
                     (*pchan)->run = sCDChannel_Run;
                     (*pchan)->sendMsg = sCDChannel_SendMsg;
                     (*pchan)->stop = sCDChannel_Stop;

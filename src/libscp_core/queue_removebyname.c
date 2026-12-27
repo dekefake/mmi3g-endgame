@@ -15,8 +15,8 @@ typedef struct NQueue {
     NItem *freelist;
 } NQueue;
 
-unsigned int sHash_Mask(const char *text) __asm__("FUN_000174d4");
-int sQueue_RemoveByName(NQueue *q, const char *name, void **out) __asm__("FUN_000175b4");
+unsigned int sHash_Mask(const char *text);
+int sQueue_RemoveByName(NQueue *q, const char *name, void **out);
 
 int sQueue_RemoveByName(NQueue *q, const char *name, void **out)
 {

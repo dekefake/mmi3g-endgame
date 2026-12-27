@@ -1,9 +1,9 @@
 static int crc_ready = 0;
 static unsigned int crc_table[256];
 
-unsigned int crc_update(unsigned int crc, const signed char *p, unsigned int n) __asm__("FUN_00011d6c");
+unsigned int calcCrc(unsigned int crc, const signed char *p, unsigned int n);
 
-unsigned int crc_update(unsigned int crc, const signed char *p, unsigned int n)
+unsigned int calcCrc(unsigned int crc, const signed char *p, unsigned int n)
 {
     unsigned int i;
     unsigned int j;

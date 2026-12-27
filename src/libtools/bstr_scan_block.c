@@ -25,9 +25,9 @@ extern int StarRec_IoSeek(void *io, int off, int whence);
 extern int StarRec_IoTell(void *io, int *pos);
 extern int StarRec_IoRead(void *io, void *buf, int n, int *got);
 extern int StarRec_LL_getLast(void *list, Block **p);
-extern int bstr_read_chunk(BStr *h, int id, int *len, int *done, int *pos) __asm__("FUN_00017f70");
+extern int bstr_read_chunk(BStr *h, int id, int *len, int *done, int *pos);
 
-int bstr_scan_block(BStr *h, int id, int *len) __asm__("FUN_000180b4");
+int bstr_scan_block(BStr *h, int id, int *len);
 int bstr_scan_block(BStr *h, int id, int *len)
 {
     int end = 0;

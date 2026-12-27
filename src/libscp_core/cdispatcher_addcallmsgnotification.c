@@ -23,8 +23,8 @@ typedef struct CallService {
 } CallService;
 
 int CDChannel_SendError2Router(void *chan, const char *text);
-int sHashList4_Find(void **d, const char *name, CallService **out) __asm__("FUN_0001222c");
-int sHashList_Find(void **d, CallEntry *list, const char *name, CallEntry **out) __asm__("FUN_00012524");
+int sHashList4_Find(void **d, const char *name, CallService **out);
+int sHashList_Find(void **d, CallEntry *list, const char *name, CallEntry **out);
 
 static __inline__ int sCDispatcher_AddStdNotificationCb(void **d, int type, const char *name, const char *key,
                                                          void *const cb, void *arg)

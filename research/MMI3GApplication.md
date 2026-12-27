@@ -4060,11 +4060,6 @@ Parked functions, each complete in logic; the number is the differing lines.
   Fourth round (draft `out/s/uc.cc` of the t3/mmi-opus10 worktree, 4 lines): in sched2 `add r10,r6` and the `m_178` store tie at priority 22; ours
   orders them through an output dependence on the `m_ec` store that the firmware does not have. Ruled out: an empty asm or `while (0)` at every place,
   the place of the reference with subsets of the literals and orders (513), repeating any assignment within 12 lines (586), 78 flag variants.
-- Parked: `080be87c` (`CGMapJVRenderer` constructor `(provider, client, name, kind, display, configurations)`: three spots left. The timer's
-  listener argument stays in r0, ours goes straight to r5; the 3 for `m_mode` is loaded after the first zero store; the shift count in
-  `getViewport` is in r0, ours r2). Found: `m_size` and the word at 0x9e8 are surfaces with the constructor `08d0678c`, the flags at
-  0xa10 are set by an inline method of the second one, a `CGMemoryScope` spans the end, `080d1a40` returns `int`. Ruled out: flags,
-  timer and mode wrapper classes, ways to write the viewport lookup.
 - Parked in the route classes: `08c933c8` (`onRouteChanged`: one stack slot, the tile cache reference in the removal case is at 72, ours
   at 116; numbers of empty trace objects ruled out), `08c9633c` (`handleNewRawPos`: the first two conversions keep the `long long` x and
   the int y in spill slots, frame 248, ours 224), `08c917d4` (`getMatchedPositionOnRoute`: `this` and the index swap r13 and r14, the

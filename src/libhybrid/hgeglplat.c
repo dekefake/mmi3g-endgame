@@ -20,11 +20,22 @@ typedef struct HGEGLConfigRow {
     int id;
 } HGEGLConfigRow;
 
-extern const HGEGLConfigRow hgeglConfigRows[10] __attribute__((visibility("hidden")));
+static const HGEGLConfigRow hgeglConfigRows[10] = {
+    { 4, 4, 4, 0, 0, { 0, 0, 0 }, 3 },
+    { 4, 4, 4, 4, 0, { 0, 0, 0 }, 3 },
+    { 5, 6, 5, 0, 0, { 0, 0, 0 }, 3 },
+    { 5, 6, 5, 8, 0, { 0, 0, 0 }, 2 },
+    { 5, 5, 5, 0, 0, { 0, 0, 0 }, 3 },
+    { 5, 5, 5, 1, 0, { 0, 0, 0 }, 3 },
+    { 8, 8, 8, 0, 0, { 0, 0, 0 }, 3 },
+    { 8, 8, 8, 8, 0, { 0, 0, 0 }, 3 },
+    { 0, 0, 0, 8, 0, { 0, 0, 0 }, 3 },
+    { 0, 0, 0, 0, 8, { 0, 0, 0 }, 3 }
+};
 
 void hgeglConfigPatch(int *a, HGEGLState *s);
 
-void hgeglNop(void)
+void hgeglNopRelease(void)
 {
 }
 
@@ -220,13 +231,13 @@ void hgeglStateInit(HGEGLState *s)
     s->missing = 5;
 }
 
-extern void vgiBackendInit(void *b);
+extern void vgiBackendInitializeDefault(void *b);
 
 void *hgeglBackendInit(int api, HGEGLState *s)
 {
     void *r = 0;
     if (api == 1)
-        r = (void *)vgiBackendInit;
+        r = (void *)vgiBackendInitializeDefault;
     else if (api == 0)
         r = 0;
     else

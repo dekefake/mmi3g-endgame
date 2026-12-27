@@ -4,7 +4,7 @@ typedef struct MemSeek {
     int pos;
 } MemSeek;
 
-int io_mem_seek(MemSeek *h, int off, unsigned int whence) __asm__("FUN_0001d2ac");
+int io_mem_seek(MemSeek *h, int off, unsigned int whence);
 
 int io_mem_seek(MemSeek *h, int off, unsigned int whence)
 {

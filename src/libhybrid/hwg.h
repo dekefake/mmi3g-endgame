@@ -73,8 +73,8 @@ typedef struct HWGRenderState {
     int flags;
 } HWGRenderState;
 
-extern void *hgSysMalloc(int size);
-extern void hgSysFree(void *p);
+extern void *hgMallocFunc(int size);
+extern void hgOsFree(void *p);
 extern int hgHasError(void *ctx);
 
 extern void *hwgPlatformImpl(HWGPlatform *p);
@@ -163,8 +163,8 @@ void hwgGlyphCacheDestroy(HWGGlyphCache *c);
 void hwgGlyphCacheAdd(HWGGlyphCache *c, short ch);
 void hwgGlyphCacheRelease(HWGGlyphCache *c, short ch);
 void hwgGlyphCacheGet(HWGGlyphCache *c, short ch, HWGGlyphEntry **e);
-unsigned hwgHashInt(int key);
-int hwgHashIntEquals(int a, int b);
+unsigned hwgIntHashFn(int key);
+int hwgHashEqualsFn(int a, int b);
 int hwgHashInit(HWGHash *h, unsigned (*hash)(int), int (*equals)(int, int), HWGHashAlloc *a);
 void hwgHashDone(HWGHash *h);
 void *hwgHashGet(HWGHash *h, int key);

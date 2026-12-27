@@ -1,6 +1,9 @@
 #include "vgi.h"
 
 extern const int vgiSegmentCoords[] __attribute__((visibility("hidden")));
+const int vgiSegmentCoords[] = {
+    0, 2, 2, 1, 1, 4, 6, 2, 4, 5, 5, 5, 5
+};
 
 VGIPaint *vgiPaintObject(VGPaint paint)
 {

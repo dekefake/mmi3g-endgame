@@ -11,8 +11,8 @@ static const char nameCmpData[] __attribute__((aligned(4))) = "sMonitorSvc_ToFil
 const char monitorFile[] __attribute__((visibility("hidden"), aligned(4))) = "sss/SW/monitorservice/monitorsvc.c";
 static const char nameCmpName[] __attribute__((aligned(4))) = "sMonitorSvc_ToFileNameCmp(): invalid parameter \"pFileName\".";
 
-int sMonitorSvc_ToFileNameCmp(const char **data, const char *name) __asm__("FUN_0001887c");
-int sMonitorSvc_ToFileMainIdCmp(MainIdData *data, const char *name) __asm__("FUN_0001890c");
+int sMonitorSvc_ToFileNameCmp(const char **data, const char *name);
+int sMonitorSvc_ToFileMainIdCmp(MainIdData *data, const char *name);
 
 int sMonitorSvc_ToFileNameCmp(const char **data, const char *name)
 {

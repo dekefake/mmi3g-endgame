@@ -18,10 +18,10 @@ typedef struct ConfigMgr {
 } ConfigMgr;
 
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
-int sConfig_ParseLine(const char *text, char ***prefix, char ***key, char ***value) __asm__("FUN_0000db70");
-int sConfig_Add(ConfigMgr *c, char ***prefix, char ***key, char ***value, void **entry) __asm__("FUN_0000e428");
-int sConfig_RemoveChain(ConfigMgr *c, void *entry) __asm__("FUN_0000e980");
-int sConfigBlock_Free(ConfigBlock **block) __asm__("FUN_0000df2c");
+int sConfig_ParseLine(const char *text, char ***prefix, char ***key, char ***value);
+int sConfig_Add(ConfigMgr *c, char ***prefix, char ***key, char ***value, void **entry);
+int sConfig_RemoveChain(ConfigMgr *c, void *entry);
+int sL3_Free(ConfigBlock **block);
 int ConfigMgr_LoadStringArray(ConfigMgr *c, const char **lines);
 
 static __inline__ int sConfigBlock_New(ConfigBlock **block)
@@ -147,7 +147,7 @@ int ConfigMgr_LoadStringArray(ConfigMgr *c, const char **lines)
             }
         }
         if (ret != 0 && block != NULL) {
-            sConfigBlock_Free(&block);
+            sL3_Free(&block);
         }
         if (StarRec_PAL_MutexSignal(c->mutex) != 0) {
             ret = 3;

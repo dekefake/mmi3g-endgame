@@ -5,6 +5,8 @@
 #include <pthread.h>
 #include "vdev-medialaunch.h"
 
+int hub_debug = 0;
+
 int check_existing_hub_device(struct usbd_connection *conn, usbd_device_instance_t *inst)
 {
     struct ml_dev *dev;

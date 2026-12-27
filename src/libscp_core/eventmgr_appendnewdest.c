@@ -12,7 +12,7 @@ typedef struct EvtItem {
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int StarRec_LL_addLast(void *ll, void *item);
-int sEventMgr_AppendNewDest(EvtMgr *m, EvtItem *item, const char *dest) __asm__("FUN_000362f4");
+int sEventMgr_AppendNewDest(EvtMgr *m, EvtItem *item, const char *dest);
 
 int sEventMgr_AppendNewDest(EvtMgr *m, EvtItem *item, const char *dest)
 {

@@ -7,7 +7,7 @@
 #define CTP_POOL_GROW 7
 #define CTP_POOL_SHRINK 5
 
-int ctpPoolGrow(ctp_pool_t *pool, int n) __asm__("FUN_0805076c");
+int ctpPoolGrow(ctp_pool_t *pool, int n);
 int ctpPoolGrow(ctp_pool_t *pool, int n)
 {
     ctp_item_t *item;
@@ -27,7 +27,7 @@ int ctpPoolGrow(ctp_pool_t *pool, int n)
     return i;
 }
 
-int ctpPoolShrink(ctp_pool_t *pool, int n) __asm__("FUN_080507c0");
+int ctpPoolShrink(ctp_pool_t *pool, int n);
 int ctpPoolShrink(ctp_pool_t *pool, int n)
 {
     ctp_item_t *next;

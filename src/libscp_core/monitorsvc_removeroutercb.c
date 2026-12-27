@@ -13,8 +13,8 @@ typedef struct RcSvc {
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFRouter_SetMonitorCallback(void *router, void *cb, void *arg);
-int sMonitor_SendFVResp(RcSvc *s, int *msg, const char *key, const char *value, int a, int b) __asm__("FUN_0001afb0");
-int sMonitorSvc_CBRemoveRouterCallback(RcSvc *s, int *msg) __asm__("FUN_0001c7f4");
+int monitorSvcSendFVResp(RcSvc *s, int *msg, const char *key, const char *value, int a, int b);
+int sMonitorSvc_CBRemoveRouterCallback(RcSvc *s, int *msg);
 
 int sMonitorSvc_CBRemoveRouterCallback(RcSvc *s, int *msg)
 {
@@ -41,7 +41,7 @@ int sMonitorSvc_CBRemoveRouterCallback(RcSvc *s, int *msg)
                 s->state = 0;
             }
         }
-        if (ret == 0 && sMonitor_SendFVResp(d, msg, monitorErrorKey, result, 0, 0) != 0) {
+        if (ret == 0 && monitorSvcSendFVResp(d, msg, monitorErrorKey, result, 0, 0) != 0) {
             CDispatcher_SendError2Router(d->disp,
                                          "monitorRemoveRouterCallbackCb(): monitorSvcSendFVResp() failed.");
             ret = 1;

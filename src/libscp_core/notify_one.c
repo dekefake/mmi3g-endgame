@@ -27,8 +27,8 @@ typedef struct NoteHdr {
 } NoteHdr;
 
 int sGCFRouter_CheckIf(void *fn) __asm__("sGCFRouter_CheckIfPub");
-int sMemMgr_Release(NoteOwner *o, char *data) __asm__("FUN_00009288");
-int sNotify_One(NoteOwner *o, NoteTarget *t, char *msg) __asm__("FUN_00009310");
+int sMemMgr_Release(NoteOwner *o, char *data);
+int sNotify_One(NoteOwner *o, NoteTarget *t, char *msg);
 
 int sNotify_One(NoteOwner *o, NoteTarget *t, char *msg)
 {

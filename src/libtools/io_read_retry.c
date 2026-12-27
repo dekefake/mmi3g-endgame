@@ -9,7 +9,7 @@ typedef struct Io {
 
 extern void StarRec_PAL_msleep(int ms);
 
-int FUN_0001a2f4(Io *h, char *p, unsigned n, unsigned *outn)
+int io_read(Io *h, char *p, unsigned n, unsigned *outn)
 {
     int rc = 0;
     int pos = 0;

@@ -62,27 +62,21 @@ typedef struct channel {
     char dump[100];
 } channel_t;
 
-extern channel_t *channels __asm__("d_08052114");
-extern dispatch_t *dispatch __asm__("d_0805211c");
-extern channel_t debugChannel __asm__("d_080521b0");
-extern int channelCoid __asm__("d_08052318");
-extern iofunc_mount_t channelMount __asm__("d_08051d9c");
+int commIsOn(void);
+void commOn(void);
+void commOff(void);
+int channelCreate(void);
+void channelDestroy(void);
+void channelLock(void);
+void channelUnlock(void);
+channel_t *channelGet(unsigned id);
+void channelSetClients(channel_t *ch, unsigned char count);
+void handlerWake(unsigned char data);
 
-int commIsOn(void) __asm__("FUN_08048aa0");
-void commOn(void) __asm__("FUN_080489e0");
-void commOff(void) __asm__("FUN_08049160");
-int channelCreate(void) __asm__("FUN_08048500");
-void channelDestroy(void) __asm__("FUN_08048760");
-void channelLock(void) __asm__("FUN_08048ac0");
-void channelUnlock(void) __asm__("FUN_08048ae0");
-channel_t *channelGet(unsigned id) __asm__("FUN_08048b00");
-void channelSetClients(channel_t *ch, unsigned char count) __asm__("FUN_08048f60");
-void handlerWake(unsigned char data) __asm__("FUN_08046fc0");
-
-int channelNotify(channel_t *ch) __asm__("FUN_08048f20");
-void channelReply(int reply, int rcvid, int status) __asm__("FUN_080492c0");
-int channelFlagWatchdog(unsigned char which) __asm__("FUN_08049440");
-void channelCommand(const char *name, const char *args, void *data) __asm__("FUN_08048b60");
-int resmgrRun(void) __asm__("FUN_08049640");
+int channelNotify(channel_t *ch);
+void channelReply(int reply, int rcvid, int status);
+int channelFlagWatchdog(unsigned char which);
+void channelCommand(const char *name, const char *args, void *data);
+int resmgrRun(void);
 
 #endif

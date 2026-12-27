@@ -6,7 +6,15 @@
 #include "hblog.h"
 #include "videoctrl.h"
 
-extern const char versionInfo[256] __asm__("d_0804590c");
+const char versionInfo[256] = "NAME=dev-videoctrl\0"
+                              "DATE=2008/04/08_08-14-14_UTC\0"
+                              "HOST=OEVSN224\0"
+                              "USER=HSaier\0"
+                              "PLABEL=PL_qnx_dev-videoctrl_08152A\0"
+                              "QNX_VERSION=632\0"
+                              "QNX_LABEL=RL_qnx_os_632_PSP3_08134A\0"
+                              "GCC_VERSION=3.4.4\0"
+                              "CPU=sh";
 
 void logDebug(const char *fmt, ...)
 {

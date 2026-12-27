@@ -33,22 +33,20 @@ int GCFParse_FreeGCFStruct(void *parser, RouterMsg *res);
 int GCFStruct_GetIdentifier(RouterMsg *res, const char *name, const char **value);
 int sGCFRouter_ReadLock(GCFRouterData *r);
 int sGCFRouter_ReadUnlock(GCFRouterData *r);
-int sRouter_SendCallback(GCFRouterIf *o, const char *text, char *msg, int c) __asm__("FUN_0000982c") HIDDEN;
-int sMemMgr_Release(GCFRouterIf *o, char *data) __asm__("FUN_00009288") HIDDEN;
-int sNotify_One(GCFRouterIf *o, GCFRouterNode *node, char *msg) __asm__("FUN_00009310") HIDDEN;
-int sNotify_All(GCFRouterIf *o, GCFRouterNode *skip, char *msg) __asm__("FUN_00009504") HIDDEN;
-int sGCFRoutingTable_AddService(void *table, const char *name, GCFRouterNode *node) __asm__("FUN_0000c0e0") HIDDEN;
-int sGCFRoutingTable_FindService(void *table, const char *name, GCFRouterNode **node) __asm__("FUN_0000c1d8") HIDDEN;
-int sGCFRoutingTable_RemoveService(void *table, const char *name) __asm__("FUN_0000c230") HIDDEN;
-int sGCFRoutingTable_AddSvcCall(void *table, const char *call, const char *name) __asm__("FUN_0000c328") HIDDEN;
-int sGCFRoutingTable_FindSvcCall(void *table, const char *name, GCFRouterNode **node) __asm__("FUN_0000c438") HIDDEN;
-int sGCFRoutingTable_RemoveSvcCall(void *table, const char *call) __asm__("FUN_0000c490") HIDDEN;
-int sGCFRouterCtrl_CtrlRackMsgReceived(GCFRouterIf *o, GCFRouterNode *chan, char *msg, RouterMsg *res)
-    __asm__("FUN_000098d4") HIDDEN;
-int sGCFRouterCtrl_CtrlShutMsgReceived(GCFRouterIf *o, GCFRouterNode *chan, char *msg, RouterMsg *res)
-    __asm__("FUN_00009b08") HIDDEN;
-int sGCFRoutingTable_Reset(void *table) __asm__("FUN_0000c7a4") HIDDEN;
-int sGCFRouter_RouterThread(void *arg) __asm__("FUN_00009d08") HIDDEN;
+int sRouter_SendCallback(GCFRouterIf *o, const char *text, char *msg, int c) HIDDEN;
+int sMemMgr_Release(GCFRouterIf *o, char *data) HIDDEN;
+int sNotify_One(GCFRouterIf *o, GCFRouterNode *node, char *msg) HIDDEN;
+int sNotify_All(GCFRouterIf *o, GCFRouterNode *skip, char *msg) HIDDEN;
+int sHashList_Add(void *table, const char *name, GCFRouterNode *node) HIDDEN;
+int sCfg_Lookup(void *table, const char *name, GCFRouterNode **node) HIDDEN;
+int sHashList_RemoveByName(void *table, const char *name) HIDDEN;
+int sHashList_AddAlias(void *table, const char *call, const char *name) HIDDEN;
+int sCfg_Lookup2(void *table, const char *name, GCFRouterNode **node) HIDDEN;
+int sHashList_Remove(void *table, const char *call) HIDDEN;
+int sGCFRouterCtrl_CtrlRackMsgReceived(GCFRouterIf *o, GCFRouterNode *chan, char *msg, RouterMsg *res) HIDDEN;
+int sGCFRouterCtrl_CtrlShutMsgReceived(GCFRouterIf *o, GCFRouterNode *chan, char *msg, RouterMsg *res) HIDDEN;
+int sNode_Close(void *table) HIDDEN;
+int sGCFRouter_RouterThread(void *arg) HIDDEN;
 
 int sGCFRouterCtrl_CtrlShutMsgReceived(GCFRouterIf *o, GCFRouterNode *chan, char *msg, RouterMsg *res)
 {
@@ -87,7 +85,7 @@ int sGCFRouterCtrl_CtrlShutMsgReceived(GCFRouterIf *o, GCFRouterNode *chan, char
         } else if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
             ret = 12;
         } else {
-            ret = sGCFRoutingTable_Reset(r->table);
+            ret = sNode_Close(r->table);
             if (ret != 0) {
                 StarRec_PAL_MutexSignal(r->listMutex);
                 sRouter_SendCallback(o, "ERROR sGCFRouterCtrl_CtrlShutMsgReceived(): GCFRoutingTable_Reset() failed.",
@@ -99,9 +97,9 @@ int sGCFRouterCtrl_CtrlShutMsgReceived(GCFRouterIf *o, GCFRouterNode *chan, char
     } else if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
         ret = 12;
     } else {
-        ret = sGCFRoutingTable_FindService(r->table, name, &node);
+        ret = sCfg_Lookup(r->table, name, &node);
         if (ret == 0) {
-            ret = sGCFRoutingTable_RemoveService(r->table, name);
+            ret = sHashList_RemoveByName(r->table, name);
             if (ret != 0) {
                 StarRec_PAL_MutexSignal(r->listMutex);
                 sRouter_SendCallback(
@@ -154,7 +152,7 @@ static inline int sGCFRouterCtrl_StdMsgReceived(GCFRouterIf *o, GCFRouterNode *c
                 if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
                     ret = 12;
                 } else {
-                    ret = sGCFRoutingTable_FindSvcCall(r->table, name, &dest);
+                    ret = sCfg_Lookup2(r->table, name, &dest);
                     if (StarRec_PAL_MutexSignal(r->listMutex) != 0) {
                         ret = 12;
                     } else {
@@ -231,7 +229,7 @@ static inline int sGCFRouterCtrl_CtrlRegsMsgReceived(GCFRouterIf *o, GCFRouterNo
         } else if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
             ret = 12;
         } else {
-            ret = sGCFRoutingTable_AddService(r->table, name, chan);
+            ret = sHashList_Add(r->table, name, chan);
             if (ret != 0) {
                 StarRec_PAL_MutexSignal(r->listMutex);
                 sRouter_SendCallback(o,
@@ -283,7 +281,7 @@ static inline int sGCFRouterCtrl_CtrlUrgsMsgReceived(GCFRouterIf *o, GCFRouterNo
         } else if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
             ret = 12;
         } else {
-            ret = sGCFRoutingTable_RemoveService(r->table, name);
+            ret = sHashList_RemoveByName(r->table, name);
             if (StarRec_PAL_MutexSignal(r->listMutex) != 0) {
                 ret = 12;
             }
@@ -336,7 +334,7 @@ static inline int sGCFRouterCtrl_CtrlRegcMsgReceived(GCFRouterIf *o, GCFRouterNo
         } else if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
             ret = 12;
         } else {
-            ret = sGCFRoutingTable_AddSvcCall(r->table, id, name);
+            ret = sHashList_AddAlias(r->table, id, name);
             if (StarRec_PAL_MutexSignal(r->listMutex) != 0) {
                 ret = 12;
             }
@@ -392,7 +390,7 @@ static inline int sGCFRouterCtrl_CtrlUrgcMsgReceived(GCFRouterIf *o, GCFRouterNo
         } else if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
             ret = 12;
         } else {
-            ret = sGCFRoutingTable_RemoveSvcCall(r->table, id);
+            ret = sHashList_Remove(r->table, id);
             if (StarRec_PAL_MutexSignal(r->listMutex) != 0) {
                 ret = 12;
             }
@@ -445,7 +443,7 @@ static inline int sGCFRouterCtrl_CtrlRegaMsgReceived(GCFRouterIf *o, GCFRouterNo
         } else if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
             ret = 12;
         } else {
-            ret = sGCFRoutingTable_AddSvcCall(r->table, id, name);
+            ret = sHashList_AddAlias(r->table, id, name);
             if (StarRec_PAL_MutexSignal(r->listMutex) != 0) {
                 ret = 12;
             }
@@ -499,7 +497,7 @@ static inline int sGCFRouterCtrl_CtrlUrgaMsgReceived(GCFRouterIf *o, GCFRouterNo
         } else if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
             ret = 12;
         } else {
-            ret = sGCFRoutingTable_RemoveSvcCall(r->table, id);
+            ret = sHashList_Remove(r->table, id);
             if (StarRec_PAL_MutexSignal(r->listMutex) != 0) {
                 ret = 12;
             }
@@ -628,7 +626,7 @@ static inline int sGCFRouterCtrl_CtrlCnfgMsgReceived(GCFRouterIf *o, GCFRouterNo
             if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
                 ret = 12;
             } else {
-                ret = sGCFRoutingTable_FindService(r->table, name, &node);
+                ret = sCfg_Lookup(r->table, name, &node);
                 if (StarRec_PAL_MutexSignal(r->listMutex) != 0) {
                     ret = 12;
                 }
@@ -684,7 +682,7 @@ static inline int sGCFRouterCtrl_CtrlSetcMsgReceived(GCFRouterIf *o, GCFRouterNo
             if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
                 ret = 12;
             } else {
-                ret = sGCFRoutingTable_FindService(r->table, name, &node);
+                ret = sCfg_Lookup(r->table, name, &node);
                 if (StarRec_PAL_MutexSignal(r->listMutex) != 0) {
                     ret = 12;
                 }
@@ -701,7 +699,7 @@ static inline int sGCFRouterCtrl_CtrlSetcMsgReceived(GCFRouterIf *o, GCFRouterNo
                         if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
                             ret = 12;
                         } else {
-                            ret = sGCFRoutingTable_AddSvcCall(r->table, call, name);
+                            ret = sHashList_AddAlias(r->table, call, name);
                             if (ret != 0) {
                                 StarRec_PAL_MutexSignal(r->listMutex);
                                 sRouter_SendCallback(
@@ -714,7 +712,7 @@ static inline int sGCFRouterCtrl_CtrlSetcMsgReceived(GCFRouterIf *o, GCFRouterNo
                         if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
                             ret = 12;
                         } else {
-                            ret = sGCFRoutingTable_RemoveSvcCall(r->table, call);
+                            ret = sHashList_Remove(r->table, call);
                             if (ret != 0) {
                                 StarRec_PAL_MutexSignal(r->listMutex);
                                 sRouter_SendCallback(
@@ -818,7 +816,7 @@ static inline int sGCFRouterCtrl_CtrlRsetMsgReceived(GCFRouterIf *o, GCFRouterNo
             if (StarRec_PAL_MutexWait(r->listMutex) != 0) {
                 ret = 12;
             } else {
-                ret = sGCFRoutingTable_FindService(r->table, name, &node);
+                ret = sCfg_Lookup(r->table, name, &node);
                 if (StarRec_PAL_MutexSignal(r->listMutex) != 0) {
                     ret = 12;
                 }

@@ -20,7 +20,7 @@ extern void hgjStringRelease(HGJString *s);
 extern int HWGPlatformSurfaceImpl_getWidth(void *s);
 extern int HWGPlatformSurfaceImpl_getHeight(void *s);
 
-int hwgFontMode = 0;
+int hwgTextMode = 0;
 
 void HWGContextImpl_setSurface(HWGContextImpl *c, void *s)
 {
@@ -53,7 +53,7 @@ void *HWGContextImpl_createFont(HWGContextImpl *c, HGJString *name, int size, in
 
         end = z;
     }
-    hwgFontMode = style;
+    hwgTextMode = style;
     if (!HWGContextImpl_checkIsCurrent(c))
         return 0;
     if (name == 0) {

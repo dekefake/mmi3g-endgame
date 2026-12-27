@@ -59,10 +59,10 @@ int GCFParse_ParseHeader(void *parser, char *text, HaGcf **gcf);
 int GCFParse_ParseParameter(void *parser, char *text, HaGcf *gcf);
 int GCFParse_FreeGCFStruct(void *parser, HaGcf *gcf);
 int GCFStruct_GetIdentifier(HaGcf *gcf, const char *name, char **value);
-int sQueue_Add(void *m, const char *key, void *value, void **out) __asm__("FUN_0001778c");
-int sLocked_RemoveByName(void *o, const char *name, void **out) __asm__("FUN_000178c4");
-int sHostAgent_SendRunMsgs(HaData *d, char **list) __asm__("FUN_000161f8");
-int sHostAgent_MsgThread(HostAgent *agent) __asm__("FUN_00016720") __attribute__((visibility("hidden")));
+int sQueue_Add(void *m, const char *key, void *value, void **out);
+int sLocked_RemoveByName(void *o, const char *name, void **out);
+int sStore_SendAll(HaData *d, char **list);
+int sHostAgent_MsgThread(HostAgent *agent) __attribute__((visibility("hidden")));
 
 int sHostAgent_MsgThread(HostAgent *agent)
 {
@@ -157,7 +157,7 @@ int sHostAgent_MsgThread(HostAgent *agent)
                             break;
                         case 13:
                             if (d->readyMsgList != NULL) {
-                                if (sHostAgent_SendRunMsgs(d, d->readyMsgList) != 0) {
+                                if (sStore_SendAll(d, d->readyMsgList) != 0) {
                                     ret = 4;
                                 }
                             }
@@ -172,7 +172,7 @@ int sHostAgent_MsgThread(HostAgent *agent)
                                         if (StarRec_PAL_strcmp(gcf->name, name) == 0) {
                                             w->count--;
                                             if (w->count == 0) {
-                                                if (sHostAgent_SendRunMsgs(d, w->msgList) != 0) {
+                                                if (sStore_SendAll(d, w->msgList) != 0) {
                                                     ret = 4;
                                                 }
                                             }

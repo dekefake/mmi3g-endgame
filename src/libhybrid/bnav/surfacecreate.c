@@ -2,7 +2,7 @@
 
 extern void *hgfTargetCreate(void *d, void *win, int *outOfMemory);
 
-void HWGPlatformSurfaceImpl_destroy(HWGSurface *s);
+void HWGPlatformSurfaceImpl_delete(HWGSurface *s);
 
 HWGSurface *HWGPlatformSurfaceImpl_create(HWGDisplay *d, void *win)
 {
@@ -12,7 +12,7 @@ HWGSurface *HWGPlatformSurfaceImpl_create(HWGDisplay *d, void *win)
 
     if (s == 0)
         return 0;
-    if (!hgObjectCreate(s, 3, 2, (void (*)(void *))HWGPlatformSurfaceImpl_destroy, ctx)) {
+    if (!hgObjectCreate(s, 3, 2, (void (*)(void *))HWGPlatformSurfaceImpl_delete, ctx)) {
         hgFree(ctx, s);
         return 0;
     }

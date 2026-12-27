@@ -4,7 +4,7 @@ typedef struct IoFmt {
     int mode;
 } IoFmt;
 
-int io_fmt_set(IoFmt *h, unsigned int kind) __asm__("FUN_0001a880");
+int io_fmt_set(IoFmt *h, unsigned int kind);
 
 int io_fmt_set(IoFmt *h, unsigned int kind)
 {

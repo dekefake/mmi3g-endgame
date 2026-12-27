@@ -79,9 +79,9 @@ int GCFStruct_FreeFV(GCFFV *fv);
 int GCFCreator_Create(GCFMsg *msg, char **text);
 int GCFCreator_FreeGCFMsg(char *text);
 int ConfigMgr_GetValueStringElem(void *config, const char *section, const char *key, int index, char **value, int *len);
-unsigned int sHash_Name(const char *text) __asm__("FUN_000121fc");
-int sCDispatcher_CreateSvcComp(CDispatcher *d, void *config, const char *name, SvcDesc *desc) __asm__("FUN_00012314");
-int sCDispatcher_InitService(CDispatcher *d, CDChannelSvc *svc, void *config) __asm__("FUN_00012b20");
+unsigned int sHash_Name(const char *text);
+int sCDispatcher_CreateSvcComp(CDispatcher *d, void *config, const char *name, SvcDesc *desc);
+int sCDispatcher_InitService(CDispatcher *d, CDChannelSvc *svc, void *config);
 
 static const char noDispatcher[] __attribute__((aligned(4))) =
     "sCDispatcher_SendCtrlRegs(): invalid parameter \"pCDispatcher\".";
@@ -96,7 +96,7 @@ static const char wrongMessageType[] __attribute__((aligned(4))) =
     "sCDispatcher_SendCtrlRegs(): pretended CTRL REGS message is not from message type CTRL REGS.";
 static const char wrongServiceName[] __attribute__((aligned(4))) =
     "sCDispatcher_SendCtrlRegs(): service name of configured CTRL REGS message does not match to the default CTRL REGS message.";
-const char configKey[] __asm__("d_0004200c") __attribute__((visibility("hidden"), aligned(4))) = "CONFIG";
+const char configKey[] __attribute__((visibility("hidden"), aligned(4))) = "CONFIG";
 static const char getConfigFailed[] __attribute__((aligned(4))) =
     "sCDispatcher_SendCtrlRegs(): GCFStruct_GetNextFV4Name() failed.";
 static const char wrongConfigType[] __attribute__((aligned(4))) =
@@ -158,7 +158,7 @@ static const char regfInitFailed[] __attribute__((aligned(4))) = "sCDispatcher_I
 static const char regfPrefix[] __attribute__((aligned(4))) = "CTRL REGF ";
 static const char regfAppendFailed[] __attribute__((aligned(4))) =
     "sCDispatcher_InitService(): dynstring_append() failed.";
-const char regfEnd[] __asm__("d_000428c0") __attribute__((visibility("hidden"), aligned(4))) = ";";
+const char regfEnd[] __attribute__((visibility("hidden"), aligned(4))) = ";";
 static const char regfSendFailed[] __attribute__((aligned(4))) =
     "sCDispatcher_InitService(): SSChannel_SendMsg2Router() failed.";
 static const char regfDeInitFailed[] __attribute__((aligned(4))) =

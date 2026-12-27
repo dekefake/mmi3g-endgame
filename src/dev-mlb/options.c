@@ -6,6 +6,8 @@
 #include "options.h"
 #include "info.h"
 
+OPTIONS options;
+
 void optionsInit(void)
 {
 	options.verbose = 3;

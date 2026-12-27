@@ -17,7 +17,7 @@ int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value);
 int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value);
 int GCFStruct_FreeGCFStruct(void *gcf);
 int ConfigMgr_GetValueString(void *c, const char *section, const char *key, const char **value, int *len);
-int sConfigSvc_GetValueString(CsvSvc *s, CsvCall *call) __asm__("FUN_00010be8");
+int sConfigSvc_GetValueString(CsvSvc *s, CsvCall *call);
 
 extern const char errNone[] __attribute__((visibility("hidden")));
 extern const char modulePrefix[] __attribute__((visibility("hidden")));

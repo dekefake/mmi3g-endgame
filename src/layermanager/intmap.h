@@ -8,11 +8,11 @@ typedef struct {
     int *values;
 } IntMap;
 
-IntMap *intMapCreate(int capacity) __asm__("FUN_0804e4f8");
-void intMapDestroy(IntMap *map) __asm__("FUN_0804e588");
-int intMapSet(IntMap *map, int key, int value) __asm__("FUN_0804e5c4");
-void intMapRemove(IntMap *map, int key) __asm__("FUN_0804e636");
-int intMapContains(IntMap *map, int key) __asm__("FUN_0804e676");
-int intMapGet(IntMap *map, int key) __asm__("FUN_0804e6b2");
+IntMap *intMapCreate(int capacity);
+void intMapDestroy(IntMap *map);
+int intMapSet(IntMap *map, int key, int value);
+void intMapRemove(IntMap *map, int key);
+int intMapContains(IntMap *map, int key);
+int intMapGet(IntMap *map, int key);
 
 #endif

@@ -1,4 +1,4 @@
-int utf8_get(const char **p, unsigned *out) __asm__("FUN_0001f6a0");
+int utf8_get(const char **p, unsigned *out);
 
 int utf8_get(const char **p, unsigned *out)
 {

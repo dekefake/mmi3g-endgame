@@ -5,7 +5,7 @@ typedef struct Counted {
     int count;
 } Counted;
 
-int sCounted_Inc(Counted *c) __asm__("FUN_00034e04");
+int sCounted_Inc(Counted *c);
 
 int sCounted_Inc(Counted *c)
 {

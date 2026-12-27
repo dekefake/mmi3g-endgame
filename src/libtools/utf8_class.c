@@ -4,7 +4,7 @@ typedef struct UDEntry {
 } UDEntry;
 
 extern int UTF8_Decode(const char **pos, unsigned int *code);
-extern UDEntry *ud_find(void *ud, unsigned int code) __asm__("FUN_00022690");
+extern UDEntry *ud_find(void *ud, unsigned int code);
 
 int UTF8_Whitespace(void *ud, const char *s, int *out)
 {

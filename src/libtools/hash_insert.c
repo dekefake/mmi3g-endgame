@@ -12,9 +12,9 @@ typedef struct HTab {
     signed char grow;
 } HTab;
 
-extern int hash_grow(HTab *h, unsigned int n) __asm__("FUN_00017270");
-extern unsigned int hash_lookup(HTab *h, const char *key) __asm__("FUN_00017184");
-extern unsigned int hash_string(const char *s, unsigned int n) __asm__("FUN_00016f70");
+extern int hash_grow(HTab *h, unsigned int n);
+extern unsigned int map_lookup(HTab *h, const char *key);
+extern unsigned int hash_string(const char *s, unsigned int n);
 
 static inline HEnt *hash_free_slot(HTab *h, const char * key)
 {
@@ -36,7 +36,7 @@ static inline HEnt *hash_free_slot(HTab *h, const char * key)
     return e;
 }
 
-int hash_insert(HTab *h, const char * key, unsigned int value) __asm__("FUN_00017368");
+int hash_insert(HTab *h, const char * key, unsigned int value);
 int hash_insert(HTab *h, const char * key, unsigned int value)
 {
     HEnt *e;
@@ -44,7 +44,7 @@ int hash_insert(HTab *h, const char * key, unsigned int value)
 
     if (h == 0)
         return -4;
-    if (hash_lookup(h, key) != 0)
+    if (map_lookup(h, key) != 0)
         return -5;
     if (h->used >= h->n * 97 / 100) {
         if (h->grow == 0)

@@ -6,7 +6,7 @@ typedef struct ISPrompterDummy {
 } ISPrompterDummy;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISPrompter_CbDummy(ISPrompterDummy *c) __asm__("FUN_00033918");
+int sISPrompter_CbDummy(ISPrompterDummy *c);
 
 int sISPrompter_CbDummy(ISPrompterDummy *c)
 {

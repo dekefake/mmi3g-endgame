@@ -5,7 +5,7 @@ typedef struct LBNode {
     struct LBNode *next;
 } LBNode;
 
-int sListLB_FreeAll(LBNode **head) __asm__("FUN_000311f8");
+int sListLB_FreeAll(LBNode **head);
 
 int sListLB_FreeAll(LBNode **head)
 {

@@ -2,7 +2,7 @@
 
 int dynstring_reset(void *ds);
 int dynstring_appendString(void *ds, const char *text);
-int sCfg_FormatLine(const char **prefix, const char **key, const char **value, void *ds) __asm__("FUN_0000de60");
+int sCfg_FormatLine(const char **prefix, const char **key, const char **value, void *ds);
 
 int sCfg_FormatLine(const char **prefix, const char **key, const char **value, void *ds)
 {

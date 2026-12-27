@@ -29,6 +29,6 @@ typedef struct stats {
     channel_stats_t *channels;
 } stats_t;
 
-extern stats_t stats __asm__("d_08052738");
+extern stats_t stats;
 
 #endif

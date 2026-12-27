@@ -1,6 +1,8 @@
 #include "vg.h"
 
-extern const unsigned char vguRoundRectSegments[] __attribute__((visibility("hidden")));
+static const unsigned char vguRoundRectSegments[] = {
+    2, 6, 18, 8, 18, 6, 18, 8, 18, 0
+};
 extern void vguAppend(VGPath path, int n, const unsigned char *segs, int coords, const float *data);
 
 static __inline__ int vguNonPositive(float v)

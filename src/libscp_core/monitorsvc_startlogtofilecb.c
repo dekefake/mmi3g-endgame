@@ -30,7 +30,7 @@ typedef struct DelCall {
 extern const char monitorOk[] __attribute__((visibility("hidden")));
 extern const char monitorError[] __attribute__((visibility("hidden")));
 extern const char monitorErrorKey[] __attribute__((visibility("hidden")));
-extern const char monitorInvalidValue[] __asm__("d_00045ba0") __attribute__((visibility("hidden")));
+extern const char monitorInvalidValue[] __attribute__((visibility("hidden")));
 extern const char monitorFile[] __attribute__((visibility("hidden")));
 extern const char monitorLogFileMode[] __attribute__((visibility("hidden")));
 static const char startNoHandle[] __attribute__((aligned(4))) =
@@ -53,11 +53,11 @@ int GCFStruct_FreeGCFStruct(void *gcf);
 int StarRec_LL_addLast(void *list, void *item);
 void *StarRec_PAL_fopen(const char *name, const char *mode);
 int StarRec_LL_search(void *list, void *elem, const char *key, int (*cmp)(const char **data, const char *name));
-int sMonitorSvc_ToFileCloseElem(DelMonitor *h, void *elem) __asm__("FUN_00018c04");
-int sMonitorSvc_ToFileNameCmp(const char **data, const char *name) __asm__("FUN_0001887c")
+int sMonitorSvc_ToFileCloseElem(DelMonitor *h, void *elem);
+int sMonitorSvc_ToFileNameCmp(const char **data, const char *name)
     __attribute__((visibility("hidden")));
-int sMonitorSvc_GCFGetStrValue(DelMonitor *h, DelCall *call, const char *key, char **out) __asm__("FUN_000189a0");
-int sMonitorSvc_CBStartLogToFile(DelMonitor *h, DelCall *call) __asm__("FUN_0001e1c0");
+int sMonitorSvc_GCFGetStrValue(DelMonitor *h, DelCall *call, const char *key, char **out);
+int sMonitorSvc_CBStartLogToFile(DelMonitor *h, DelCall *call);
 
 static __inline__ int sMonitorSvc_GCFGetLogMode(DelMonitor *m, DelCall *call, LogMode *mode)
 {

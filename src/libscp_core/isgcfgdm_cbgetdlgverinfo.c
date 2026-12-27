@@ -36,10 +36,10 @@ int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_GetIdentifier(VerMsg *msg, const char *name, char **value);
 int GCFStruct_GetNextFV4Name(void *list, const char *name, VerFV **fv);
 int StarRec_PAL_strcmp(const char *a, const char *b);
-int ISCore_SetNeedVerStr(void *core, VerFV *name, VerFV *version) __asm__("FUN_0002ff80");
-int ISCore_SetDefVerStr(void *core, VerFV *name, VerFV *version) __asm__("FUN_0002dc10");
-int ISCore_SetCheckResult(void *core, void *comp, int result) __asm__("FUN_0002fb78");
-int sISGcfGdm_CbGetDlgVerInfo(ISGcfGdm *s, VerMsg *msg) __asm__("FUN_000324e4");
+int ISCore_SetNeedVerStr(void *core, VerFV *name, VerFV *version);
+int ISCore_SetDefVerStr(void *core, VerFV *name, VerFV *version);
+int ISCore_SetCheckResult(void *core, void *comp, int result);
+int sISGcfGdm_CbGetDlgVerInfo(ISGcfGdm *s, VerMsg *msg);
 
 int sISGcfGdm_CbGetDlgVerInfo(ISGcfGdm *s, VerMsg *msg)
 {

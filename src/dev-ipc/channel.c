@@ -20,34 +20,46 @@
 
 #define MAX_DATA 0xfe
 
-extern unsigned char commActive __asm__("d_08052110");
-extern pthread_mutex_t *channelMutex __asm__("d_08052118");
+static unsigned char commActive;
+static channel_t *channels;
+static pthread_mutex_t *channelMutex;
+static dispatch_t *dispatch;
 
-void flowStart(void) __asm__("FUN_080424e0");
-void flowStop(void) __asm__("FUN_08042520");
-void handlerStart(void) __asm__("FUN_08046f60");
-void handlerStop(void) __asm__("FUN_08046fa0");
+void flowStart(void);
+void flowStop(void);
+void handlerStart(void);
+void handlerStop(void);
 
-extern resmgr_connect_funcs_t connectFuncs __asm__("d_08052120");
-extern resmgr_io_funcs_t ioFuncs __asm__("d_08052144");
+static resmgr_connect_funcs_t connectFuncs;
+static resmgr_io_funcs_t ioFuncs;
+static channel_t debugChannel;
+static int channelCoid;
 
-void flowUpdate(unsigned char id) __asm__("FUN_080425e0");
-void handlerSort(void) __asm__("FUN_08046660");
-unsigned statisticsPrint(client_t *ocb) __asm__("FUN_0804b900");
+void flowUpdate(unsigned char id);
+void handlerSort(void);
+unsigned statisticsPrint(client_t *ocb);
 
-int watchdogPulse(message_context_t *ctp, int code, unsigned flags, void *handle) __asm__("FUN_08049480");
-int clientsPulse(message_context_t *ctp, int code, unsigned flags, void *handle) __asm__("FUN_08049620");
-int channelRead(int rcvid, unsigned nbytes, channel_t *ch, int reader) __asm__("FUN_08049c60");
-int receivePulse(message_context_t *ctp, int code, unsigned flags, void *handle) __asm__("FUN_08049e60");
-client_t *clientCreate(resmgr_context_t *ctp, channel_t *ch) __asm__("FUN_08049f00");
-void clientDestroy(client_t *client) __asm__("FUN_0804a0a0");
-int ioClose(resmgr_context_t *ctp, void *reserved, client_t *client) __asm__("FUN_0804a200");
-int ioOpen(resmgr_context_t *ctp, io_open_t *msg, channel_t *ch, void *extra) __asm__("FUN_0804a340");
-int ioRead(resmgr_context_t *ctp, io_read_t *msg, client_t *client) __asm__("FUN_0804a380");
-int ioWrite(resmgr_context_t *ctp, io_write_t *msg, client_t *client) __asm__("FUN_0804a520");
-int ioNotify(resmgr_context_t *ctp, io_notify_t *msg, client_t *client) __asm__("FUN_0804a7e0");
-int ioDevctl(resmgr_context_t *ctp, io_devctl_t *msg, client_t *client) __asm__("FUN_0804a920");
-int ioUnblock(resmgr_context_t *ctp, io_pulse_t *msg, client_t *client) __asm__("FUN_0804ab40");
+int watchdogPulse(message_context_t *ctp, int code, unsigned flags, void *handle);
+int clientsPulse(message_context_t *ctp, int code, unsigned flags, void *handle);
+int channelRead(int rcvid, unsigned nbytes, channel_t *ch, int reader);
+int receivePulse(message_context_t *ctp, int code, unsigned flags, void *handle);
+client_t *clientCreate(resmgr_context_t *ctp, channel_t *ch);
+void clientDestroy(client_t *client);
+int ioClose(resmgr_context_t *ctp, void *reserved, client_t *client);
+int ioOpen(resmgr_context_t *ctp, io_open_t *msg, channel_t *ch, void *extra);
+int ioRead(resmgr_context_t *ctp, io_read_t *msg, client_t *client);
+int ioWrite(resmgr_context_t *ctp, io_write_t *msg, client_t *client);
+int ioNotify(resmgr_context_t *ctp, io_notify_t *msg, client_t *client);
+int ioDevctl(resmgr_context_t *ctp, io_devctl_t *msg, client_t *client);
+int ioUnblock(resmgr_context_t *ctp, io_pulse_t *msg, client_t *client);
+
+static iofunc_funcs_t ocbFuncs = {
+    _IOFUNC_NFUNCS,
+    (void *)clientCreate,
+    (void *)clientDestroy,
+};
+
+static iofunc_mount_t channelMount = {0, 0, 0, 0, &ocbFuncs};
 
 int channelCreate(void)
 {

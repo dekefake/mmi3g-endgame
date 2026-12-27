@@ -59,10 +59,10 @@ typedef struct SasAtInit {
 } SasAtInit;
 
 int GCFRouter_AddChannel(void *router, void *channel);
-int sWaitPool_Add(char *arg, void *o) __asm__("FUN_000376f4") __attribute__((visibility("hidden")));
-int sSpSvc_Open(void **channel, SasAtInit *init) __asm__("FUN_00038dc4");
-int sSpSvc_Close(void **channel) __asm__("FUN_00038fec");
-void *sSpeechApiServer_AcceptThread(SasAtServer *s) __asm__("FUN_00037980");
+int sWaitPool_Add(char *arg, void *o) __attribute__((visibility("hidden")));
+int sSasSub_Init(void **channel, SasAtInit *init);
+int sSpSvc_Close(void **channel);
+void *sSpeechApiServer_AcceptThread(SasAtServer *s);
 
 void *sSpeechApiServer_AcceptThread(SasAtServer *s)
 {
@@ -109,7 +109,7 @@ void *sSpeechApiServer_AcceptThread(SasAtServer *s)
                 init.server = s;
                 init.handler = d->cfg->info->handler;
                 init.add = sWaitPool_Add;
-                if (sSpSvc_Open(&node->channel, &init) != 0) {
+                if (sSasSub_Init(&node->channel, &init) != 0) {
                     init.conn->close(init.conn);
                     internStarRec_PAL_free(node);
                 } else if (StarRec_PAL_MutexWait(d->mutex) != 0) {

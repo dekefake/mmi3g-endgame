@@ -10,7 +10,7 @@ typedef struct AliveDe {
 int CDispatcher_SendError2Router(void *d, const char *text);
 int StarRec_PAL_TimerDeInit(void *timer);
 int StarRec_PAL_TimerUninitializeTiming(void);
-int sAlive_FreeEventList(AliveDe *s) __asm__("FUN_0002bd0c");
+int sAlive_FreeEventList(AliveDe *s);
 
 int Alive_DeInit(AliveDe **pp)
 {

@@ -5,10 +5,10 @@ typedef struct SbOwner {
     void *router;
 } SbOwner;
 
-int sRouter_Build(SbOwner *o, const char *b, void *c, int d, unsigned int e, char **out) __asm__("FUN_00009580");
-int sRouter_SendMsgBuf(SbOwner *o, void *key, char *buf, int timeout) __asm__("FUN_00009478");
-int sMemMgr_Release(void *o, char *data) __asm__("FUN_00009288");
-int sRouter_SendBuilt(SbOwner *o, void *a, const char *b, void *c, int d, unsigned int e) __asm__("FUN_0000978c");
+int sRouter_Build(SbOwner *o, const char *b, void *c, int d, unsigned int e, char **out);
+int sRouter_SendMsgBuf(SbOwner *o, void *key, char *buf, int timeout);
+int sMemMgr_Release(void *o, char *data);
+int sRouter_SendBuilt(SbOwner *o, void *a, const char *b, void *c, int d, unsigned int e);
 
 int sRouter_SendBuilt(SbOwner *o, void *a, const char *b, void *c, int d, unsigned int e)
 {

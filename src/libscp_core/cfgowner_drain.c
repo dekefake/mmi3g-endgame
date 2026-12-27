@@ -15,8 +15,8 @@ typedef struct DrainOwner {
     DrainList l;
 } DrainOwner;
 
-int sMsgData_Free(DrainOwner *o, DrainItem **pp) __asm__("FUN_0001603c");
-int sCfgOwner_Drain(DrainOwner *o) __asm__("FUN_000160c4");
+int sMsgData_Free(DrainOwner *o, DrainItem **pp);
+int sCfgOwner_Drain(DrainOwner *o);
 
 int sCfgOwner_Drain(DrainOwner *o)
 {

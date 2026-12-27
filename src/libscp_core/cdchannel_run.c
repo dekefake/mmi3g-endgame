@@ -2,8 +2,8 @@
 
 int CDispatcher_Init(void *cd, CDChannel *chan, void *ident, void *parser);
 int CDispatcher_DeInit(void *cd);
-int sCDChannel_Thread(void *arg) __asm__("FUN_000119d4") __attribute__((visibility("hidden")));
-int sCDChannel_Run(CDChannel *chan) __asm__("FUN_00011b44");
+int sCDChannel_Thread(void *arg) __attribute__((visibility("hidden")));
+int sCDChannel_Run(CDChannel *chan);
 
 int sCDChannel_Run(CDChannel *chan)
 {

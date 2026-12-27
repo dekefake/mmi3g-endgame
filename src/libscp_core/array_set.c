@@ -6,7 +6,7 @@ typedef struct PtrArray {
     unsigned int count;
 } PtrArray;
 
-int sArray_Set(void *owner, unsigned int index, void *value, PtrArray *arr) __asm__("FUN_000122d4");
+int sArray_Set(void *owner, unsigned int index, void *value, PtrArray *arr);
 
 int sArray_Set(void *owner, unsigned int index, void *value, PtrArray *arr)
 {

@@ -1,3 +1,0 @@
-080417e0 src/dev-videoctrl/hblog.c .rodata=08046360 .data=08048384
-08041d20 src/dev-videoctrl/log.c .rodata=080463c0
-08041f40 src/dev-videoctrl/videoctrl.c .rodata=080463d4

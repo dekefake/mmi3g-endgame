@@ -48,21 +48,21 @@ int GCFStruct_CreateRespHeader(int *gcf, void **hdr);
 int GCFStruct_GetString(int *gcf, const char *name, const char **value);
 int StarRec_PAL_TimerStart(void *timer, int ms, int (*cb)(void *timer, void *arg), void *arg, int *id);
 int StarRec_PAL_TimerStop(void *timer, int id);
-int sISCore_Reset(ISCore *s) __asm__("FUN_0002ce44");
-int sISCore_Interrupt(ISCore *s) __asm__("FUN_0002cf0c");
-int sISCore_Finish(ISCore *s) __asm__("FUN_0002d078");
-int sISCore_CheckSendResp(ISCore *s, void *hdr, int result, int error) __asm__("FUN_0002d1c4");
-int ISCore_SetDefVerStr(ISCore *s, const char *name, const char *ver) __asm__("FUN_0002dc10");
-int sISCore_CBCheckTimeout(void *timer, void *core) __asm__("FUN_0002ef80") __attribute__((visibility("hidden")));
-int sStrNode_PushN(void **list, const char *s, unsigned int len) __asm__("FUN_000310cc");
-int sStrNode_FreeAll(void **list) __asm__("FUN_000311f8");
-int sISCore_CBCheck(ISCore *c, int *call) __asm__("FUN_0002de60");
+int sISCore_Reset(ISCore *s);
+int sISCore_Interrupt(ISCore *s);
+int sISCore_Finish(ISCore *s);
+int sISCore_CheckSendResp(ISCore *s, void *hdr, int result, int error);
+int ISCore_SetDefVerStr(ISCore *s, const char *name, const char *ver);
+int sISCore_CBCheckTimeout(void *timer, void *core) __attribute__((visibility("hidden")));
+int sStrNode_PushN(void **list, const char *s, unsigned int len);
+int sListLB_FreeAll(void **list);
+int sISCore_CBCheck(ISCore *c, int *call);
 
 static const char invalidParameter[] __attribute__((aligned(4))) = "sISCore_CBCheck(): invalid parameter.";
 static const char createRespHeaderFailed[] __attribute__((aligned(4))) =
     "sISCore_CBCheck(): GCFStruct_CreateRespHeader() failed.";
 static const char mutexWaitFailed[] __attribute__((aligned(4))) = "sISCore_CBCheck(): StarRec_PAL_MutexWait() failed.";
-const char invalidState[] __asm__("d_00050800") __attribute__((visibility("hidden"), aligned(4))) =
+const char invalidState[] __attribute__((visibility("hidden"), aligned(4))) =
     "ISCore_GetDefVerStr(): invalid state.";
 static const char resetFailed[] __attribute__((aligned(4))) = "sISCore_CBCheck(): sISCore_Reset() failed.";
 static const char finishThreadStartFailed[] __attribute__((aligned(4))) =
@@ -199,7 +199,7 @@ static __inline__ __attribute__((always_inline)) int sISCore_GetConfigFileEntrie
                 internStarRec_PAL_free(s->errorMsg);
             }
             if (s->ignoreList != NULL) {
-                sStrNode_FreeAll(&s->ignoreList);
+                sListLB_FreeAll(&s->ignoreList);
             }
         }
     }

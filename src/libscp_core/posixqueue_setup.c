@@ -30,10 +30,9 @@ const char posixQueueRead[] __attribute__((visibility("hidden"), aligned(4))) = 
 int starRec_PAL_PosixQueuesCreate(void **q, const char *name, int mode, unsigned int maxMsg, unsigned int size);
 int starRec_PAL_PosixQueuesClose(void **q);
 int starRec_PAL_PosixQueuesDestroy(const char *name);
-int sPtrDist(const char *a, const char *b) __asm__("FUN_000390c8");
-int sQueue_SplitName(char *name, char *arg, char **out, unsigned int *major, unsigned int *minor, int mode)
-    __asm__("FUN_000393c8");
-int sPosixQ_Setup(PosixQ *p, char *key, int mode) __asm__("FUN_0003958c");
+int sPtrDist(const char *a, const char *b);
+int sQueue_SplitName(char *name, char *arg, char **out, unsigned int *major, unsigned int *minor, int mode);
+int sPosixQ_Setup(PosixQ *p, char *key, int mode);
 
 static inline int sPosixQ_Create(PosixQ *q, const char *name, unsigned int maxMsg, unsigned int size)
 {

@@ -19,9 +19,9 @@ typedef struct TraceOwner {
     TraceObj *tail;
 } TraceOwner;
 
-extern const char kMaxValue[] __asm__("d_000486f8") __attribute__((visibility("hidden")));
-extern const char kMaxElemNo[] __asm__("d_00048704") __attribute__((visibility("hidden")));
-extern const char kMaxElemValue[] __asm__("d_00048710") __attribute__((visibility("hidden")));
+extern const char kMaxValue[] __attribute__((visibility("hidden")));
+extern const char kMaxElemNo[] __attribute__((visibility("hidden")));
+extern const char kMaxElemValue[] __attribute__((visibility("hidden")));
 
 int ConfigMgr_SetValueIntegerList(void *c, const char *section, const char *key, int *values, unsigned int count);
 

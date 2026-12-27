@@ -6,7 +6,7 @@ typedef struct SRCC {
     void *p24;
 } SRCC;
 
-void src_clear(SRCC *h) __asm__("FUN_0002598c");
+void src_clear(SRCC *h);
 
 void src_clear(SRCC *h)
 {

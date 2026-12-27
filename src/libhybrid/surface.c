@@ -4,7 +4,7 @@ extern void hgfTargetDestroy(void *d, void *t);
 extern int hgfDisplayWidth(void *d, void *t);
 extern int hgfDisplayHeight(void *d, void *t);
 
-void HWGPlatformSurfaceImpl_destroy(HWGSurface *s)
+void HWGPlatformSurfaceImpl_delete(HWGSurface *s)
 {
     s->display->refs--;
     if (s->target != 0)

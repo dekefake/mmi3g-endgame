@@ -24,11 +24,11 @@ typedef struct SetSvc {
     void *files;
 } SetSvc;
 
-extern const char scfOk[] __asm__("d_0004a644") __attribute__((visibility("hidden")));
-extern const char scfError[] __asm__("d_0004a5e8") __attribute__((visibility("hidden")));
-extern const char scfInvalidValue[] __asm__("d_0004a7a8") __attribute__((visibility("hidden")));
-extern const char scfInvalidFile[] __asm__("d_0004a7c4") __attribute__((visibility("hidden")));
-extern const char fileNameKey[] __asm__("d_0004a79c") __attribute__((visibility("hidden")));
+extern const char scfOk[] __attribute__((visibility("hidden")));
+extern const char scfError[] __attribute__((visibility("hidden")));
+extern const char scfInvalidValue[] __attribute__((visibility("hidden")));
+extern const char scfInvalidFile[] __attribute__((visibility("hidden")));
+extern const char fileNameKey[] __attribute__((visibility("hidden")));
 
 static const char kInvalidMessage[] __attribute__((aligned(4))) =
     "sSCFService_GetHeaderInfoCallback(): invalid message.";
@@ -39,7 +39,7 @@ static const char kListInit[] __attribute__((aligned(4))) =
 static const char kHeaderName[] __attribute__((aligned(4))) = "header_name";
 static const char kInitFV[] __attribute__((aligned(4))) =
     "sSCFService_InitializeGetHeaderFVList(): GCFStruct_InitFV() failed.";
-const char emptyText[] __asm__("d_0004aabc") __attribute__((aligned(4), visibility("hidden"))) = "";
+const char emptyText[] __attribute__((aligned(4), visibility("hidden"))) = "";
 static const char kAddLast[] __attribute__((aligned(4))) =
     "sSCFService_InitializeGetHeaderFVList(): StarRec_LL_addLast() failed.";
 static const char kVersionMajor[] __attribute__((aligned(4))) = "header_version_major";
@@ -56,9 +56,9 @@ static const char kSetString[] __attribute__((aligned(4))) =
 static const char kSetInteger[] __attribute__((aligned(4))) =
     "sSCFService_GetHeaderInfoCallback(): GCFStruct_setFVValueInteger() failed.";
 static const char kRespKey[] __attribute__((aligned(4))) = "get_header_info_error";
-const char sendRespFailed[] __asm__("d_0004acac") __attribute__((aligned(4), visibility("hidden"))) =
+const char sendRespFailed[] __attribute__((aligned(4), visibility("hidden"))) =
     "sSCFService_GetSeparatorCallback(): sSCFService_SendGCFResp() failed.";
-const char deInitFailed[] __asm__("d_0004acf4") __attribute__((aligned(4), visibility("hidden"))) =
+const char deInitFailed[] __attribute__((aligned(4), visibility("hidden"))) =
     "sSCFService_GetSeparatorCallback(): StarRec_LL_deInit() failed.";
 
 int CDispatcher_SendError2Router(void *d, const char *text);
@@ -73,10 +73,9 @@ int StarRec_LL_addLast(void *list, void *item);
 int StarRec_LL_getFirst(void *list, void *item);
 int StarRec_LL_getNext(void *list, void *item);
 int StarRec_LL_search(void *list, void *found, const char *key, int (*cmp)());
-int sSCFService_CmpFileName() __asm__("FUN_00027b1c") __attribute__((visibility("hidden")));
-int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list)
-    __asm__("FUN_000257c8");
-int sSCFService_GetHeaderInfoCallback(SetSvc *s, SetCall *call) __asm__("FUN_00025cbc");
+int sStrCmp_Ref() __attribute__((visibility("hidden")));
+int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list);
+int sSCFService_GetHeaderInfoCallback(SetSvc *s, SetCall *call);
 
 static __inline__ __attribute__((always_inline)) int sSCFService_InitializeGetHeaderFVList(
     SetSvc *s, void **list, void **nameFv, void **majorFv, void **minorFv, void **charsetFv,
@@ -203,7 +202,7 @@ int sSCFService_GetHeaderInfoCallback(SetSvc *s, SetCall *call)
         if (GCFStruct_GetString(call, fileNameKey, &name) != 0) {
             status = scfInvalidValue;
         } else {
-            r = StarRec_LL_search(d->files, &file, name, sSCFService_CmpFileName);
+            r = StarRec_LL_search(d->files, &file, name, sStrCmp_Ref);
             if (r != 0) {
                 if (r == 3) {
                     status = scfInvalidFile;

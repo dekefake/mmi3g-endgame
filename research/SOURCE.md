@@ -13,8 +13,8 @@ MU9307 and MU9308 share one set of images; the discs carry their BO_D3, DSP_G3_C
 
 - 54 native components (40 in ifs-root, 14 in efs-system) build byte identical to the firmware; `src/README.md` lists
   the libraries and tools among them.
-- Five binaries link byte for byte from C/C++ plus asm generated from the firmware file for what is not converted yet:
-  `MMI3GApplication`, `mme-becker`, `io-media-nvidia`, `PSSBSSProcess` and `libpdiparser`.
+- Four binaries link byte for byte from C/C++ plus asm generated from the firmware file for what is not converted yet:
+  `MMI3GApplication`, `mme-becker`, `io-media-nvidia` and `PSSBSSProcess`.
   `PLAN.md` has the goal for each, `research/<binary>.md` the working notes.
 - The Java HMI (`de.audi`, `com.harmanbecker`, `org.dsi`) compiles from source to identical or provably equivalent
   bytecode. `DSITracer.jar` is byte identical; `lsd.jxe` is romized by IBM's own tool and differs only in bytes the

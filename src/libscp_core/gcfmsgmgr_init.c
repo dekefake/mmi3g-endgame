@@ -19,7 +19,7 @@ typedef struct MsgMgrIn {
     int state;
 } MsgMgrIn;
 
-int sGCFMsgMgr_Thread(void *arg) __asm__("FUN_00035e14") __attribute__((visibility("hidden")));
+int sEventMgr_Thread(void *arg) __attribute__((visibility("hidden")));
 int GCFMsgMgr_DeInit(MsgMgrIn **pp);
 
 int GCFMsgMgr_Init(MsgMgrIn **pp, unsigned int size, const char *name, int priority)
@@ -71,7 +71,7 @@ int GCFMsgMgr_Init(MsgMgrIn **pp, unsigned int size, const char *name, int prior
                     ret = 1;
                 } else if (StarRec_PAL_ThreadInit(&m->thread, name, priority) != 0) {
                     ret = 1;
-                } else if (StarRec_PAL_ThreadCreate(m->thread, sGCFMsgMgr_Thread, m) != 0) {
+                } else if (StarRec_PAL_ThreadCreate(m->thread, sEventMgr_Thread, m) != 0) {
                     ret = 1;
                 }
             }

@@ -31,7 +31,7 @@ typedef struct Src {
 
 extern void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n);
 
-int src_convert(Src *h, short *in, unsigned int n, short *out, unsigned int *done) __asm__("FUN_00025124");
+int src_convert(Src *h, short *in, unsigned int n, short *out, unsigned int *done);
 int src_convert(Src *h, short *in, unsigned int n, short *out, unsigned int *done)
 {
     unsigned int pos;

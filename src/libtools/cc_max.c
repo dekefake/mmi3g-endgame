@@ -12,7 +12,7 @@ typedef struct CCL {
 
 extern long long cc_divdi3(long long a, long long b) __asm__("__divdi3_i4");
 
-int cc_max(CCL *l) __asm__("FUN_00029dc0");
+int cc_max(CCL *l);
 
 int cc_max(CCL *l)
 {

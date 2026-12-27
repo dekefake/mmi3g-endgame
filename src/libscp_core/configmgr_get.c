@@ -4,12 +4,10 @@ typedef struct ConfigMgr {
     StarRec_PAL_Mutex mutex;
 } ConfigMgr;
 
-int sConfigMgr_GetValueString(ConfigMgr *c, const char *section, const char *key, const char **value, int *len)
-    __asm__("FUN_0000e0f8");
+int sKeyList_Lookup(ConfigMgr *c, const char *section, const char *key, const char **value, int *len);
 int sConfigMgr_GetValueStringElem(ConfigMgr *c, const char *section, const char *key, int index, const char **value,
-                                  int *len) __asm__("FUN_0000e1b8");
-int sConfigMgr_GetNumValueElems(ConfigMgr *c, const char *section, const char *key, int *count)
-    __asm__("FUN_0000e264");
+                                  int *len);
+int sConfigMgr_GetNumValueElems(ConfigMgr *c, const char *section, const char *key, int *count);
 
 int ConfigMgr_GetValueString(ConfigMgr *c, const char *section, const char *key, const char **value, int *len)
 {
@@ -30,7 +28,7 @@ int ConfigMgr_GetValueString(ConfigMgr *c, const char *section, const char *key,
     } else {
         *len = 0;
         *value = NULL;
-        ret = sConfigMgr_GetValueString(c, section, key, value, len);
+        ret = sKeyList_Lookup(c, section, key, value, len);
         if (StarRec_PAL_MutexSignal(c->mutex) != 0) {
             ret = 3;
         }

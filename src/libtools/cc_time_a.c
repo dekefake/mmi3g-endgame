@@ -22,9 +22,9 @@ typedef struct CCT {
 
 extern long long cc_divdi3(long long a, long long b) __asm__("__divdi3_i4");
 
-void cc_f29f54(CCT *h) __asm__("FUN_00029f54");
+void cc_restart(CCT *h);
 
-void cc_f29f54(CCT *h)
+void cc_restart(CCT *h)
 {
     int q = (int)cc_divdi3((long long)h->w16 * 1000000, (long long)h->c->i->w44);
     h->w52 = h->w32 / q;

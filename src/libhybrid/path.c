@@ -14,7 +14,7 @@ typedef struct A2DGPathObject {
 
 static const int coordCount[13] = { 0, 2, 2, 1, 1, 4, 6, 2, 4, 5, 5, 5, 5 };
 
-void A2DGPath_destroy(A2DGPathObject *p);
+void A2DGPathObjectPeer_destroy(A2DGPathObject *p);
 static const unsigned short ellipseCounts[4];
 static const unsigned short rectangleCounts[5];
 static const unsigned short roundedRectangleCounts[10];
@@ -26,7 +26,7 @@ A2DGPathObject *A2DGPath_create(int segments, int coords, void *ctx)
 
     if (p == 0)
         return 0;
-    if (!hgObjectCreate(p, 4, 2, (void (*)(void *))A2DGPath_destroy, ctx)) {
+    if (!hgObjectCreate(p, 4, 2, (void (*)(void *))A2DGPathObjectPeer_destroy, ctx)) {
         hgFree(ctx, p);
         return 0;
     }
@@ -54,7 +54,7 @@ A2DGPathObject *A2DGPath_create(int segments, int coords, void *ctx)
     return p;
 }
 
-void A2DGPath_destroy(A2DGPathObject *p)
+void A2DGPathObjectPeer_destroy(A2DGPathObject *p)
 {
     void *ctx = p->ctx;
 

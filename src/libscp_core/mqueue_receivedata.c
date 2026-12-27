@@ -23,9 +23,9 @@ extern const char closeConnection[] __attribute__((visibility("hidden")));
 int starRec_PAL_PosixQueuesReceive(void *q, unsigned int *kind, unsigned char *buf, unsigned int size);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n);
-int sMQueue_ReceiveData(MqRdObj *o, unsigned char *dst, unsigned int max, unsigned int *out) __asm__("FUN_0003a17c");
+int IPC_ComReceive_MQUEUE_QNX(MqRdObj *o, unsigned char *dst, unsigned int max, unsigned int *out);
 
-int sMQueue_ReceiveData(MqRdObj *o, unsigned char *dst, unsigned int max, unsigned int *out)
+int IPC_ComReceive_MQUEUE_QNX(MqRdObj *o, unsigned char *dst, unsigned int max, unsigned int *out)
 {
     unsigned int pos = 0;
     int ret = 0;

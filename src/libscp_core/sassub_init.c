@@ -39,14 +39,14 @@ typedef struct SasOuter {
     SasSub sub;
 } SasOuter;
 
-int sSasSub_SetValue(SasOuter *o, int value) __asm__("FUN_00038c2c");
-int sSasSub_Signal(SasOuter *o) __asm__("FUN_00038c4c");
-int sSasSub_Post(SasOuter *o, void *data) __asm__("FUN_00038cb4");
-int sSasSub_Shutdown(SasOuter *o) __asm__("FUN_00038d30");
-int sSasSub_Release(SasOuter **pp) __asm__("FUN_00038b2c");
-void sSasSub_ReadThread(void *arg) __asm__("FUN_000388cc") __attribute__((visibility("hidden")));
-void sSasSub_WorkThread(void *arg) __asm__("FUN_00038540") __attribute__((visibility("hidden")));
-int sSasSub_Init(SasOuter **out, SasParams *params) __asm__("FUN_00038dc4");
+int iSasSub_SetValue(SasOuter *o, int value);
+int SpApiSrvStart(SasOuter *o);
+int SpApiSrvSend(SasOuter *o, void *data);
+int SpApiSrvStop(SasOuter *o);
+int sSpSvc_Release(SasOuter **pp);
+void sSasSub_ReadThread(void *arg) __attribute__((visibility("hidden")));
+void sSasSub_WorkThread(void *arg) __attribute__((visibility("hidden")));
+int sSasSub_Init(SasOuter **out, SasParams *params);
 
 int sSasSub_Init(SasOuter **out, SasParams *params)
 {
@@ -62,10 +62,10 @@ int sSasSub_Init(SasOuter **out, SasParams *params)
     if (p == NULL) {
         return 3;
     }
-    p->signal = sSasSub_Signal;
-    p->post = sSasSub_Post;
-    p->shutdown = sSasSub_Shutdown;
-    p->setValue = sSasSub_SetValue;
+    p->signal = SpApiSrvStart;
+    p->post = SpApiSrvSend;
+    p->shutdown = SpApiSrvStop;
+    p->setValue = iSasSub_SetValue;
     p->sub.readThread = NULL;
     p->data = &p->sub;
     d = p->data;
@@ -77,7 +77,7 @@ int sSasSub_Init(SasOuter **out, SasParams *params)
     d->running = 0;
     d->mutex = NULL;
     if (params == NULL || params->iface == NULL || params->arg == NULL) {
-        sSasSub_Release(&h);
+        sSpSvc_Release(&h);
         return 4;
     } else {
         d->arg = params->arg;
@@ -85,33 +85,33 @@ int sSasSub_Init(SasOuter **out, SasParams *params)
         d->iface = params->iface;
         d->a52 = params->a12;
         if (d->iface->open(d->iface) != 0) {
-            sSasSub_Release(&h);
+            sSpSvc_Release(&h);
             return 4;
         } else if (StarRec_PAL_MutexInit(&p->sub.mutex) != 0) {
-            sSasSub_Release(&h);
+            sSpSvc_Release(&h);
             return 4;
         } else if (StarRec_PAL_SemaInit(&p->sub.readSema, 0) != 0) {
-            sSasSub_Release(&h);
+            sSpSvc_Release(&h);
             return 4;
         } else if (StarRec_PAL_SemaInit(&p->sub.sema, 0) != 0) {
-            sSasSub_Release(&h);
+            sSpSvc_Release(&h);
             return 4;
         } else if (GCFParse_Init(&p->sub.parser) != 0) {
-            sSasSub_Release(&h);
+            sSpSvc_Release(&h);
             return 4;
         } else if (StarRec_PAL_ThreadInit(&d->readThread, "SASSubChannel_Read_Thread", 3) != 0) {
-            sSasSub_Release(&h);
+            sSpSvc_Release(&h);
             return 4;
         } else if (StarRec_PAL_ThreadCreate(p->sub.readThread, sSasSub_ReadThread, h) != 0) {
             StarRec_PAL_ThreadDeInit(&d->readThread);
-            sSasSub_Release(&h);
+            sSpSvc_Release(&h);
             return 4;
         } else if (StarRec_PAL_ThreadInit(&p->sub.workThread, "SASSubChannel_Work_Thread", 3) != 0) {
-            sSasSub_Release(&h);
+            sSpSvc_Release(&h);
             return 4;
         } else if (StarRec_PAL_ThreadCreate(d->workThread, sSasSub_WorkThread, h) != 0) {
             StarRec_PAL_ThreadDeInit(&p->sub.workThread);
-            sSasSub_Release(&h);
+            sSpSvc_Release(&h);
             return 4;
         } else {
             *out = h;

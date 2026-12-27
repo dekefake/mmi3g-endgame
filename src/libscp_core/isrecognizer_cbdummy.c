@@ -6,7 +6,7 @@ typedef struct ISRecognizerDummy {
 } ISRecognizerDummy;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISRecognizer_CbDummy(ISRecognizerDummy *c) __asm__("FUN_00034628");
+int sISRecognizer_CbDummy(ISRecognizerDummy *c);
 
 int sISRecognizer_CbDummy(ISRecognizerDummy *c)
 {

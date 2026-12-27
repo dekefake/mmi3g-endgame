@@ -15,8 +15,8 @@ typedef struct ISCoreTo {
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int CDispatcher_SendInfo2Router(void *d, const char *text);
-int sISCore_Interrupt(ISCoreTo *c) __asm__("FUN_0002cf0c");
-int sISCore_CBCheckTimeout(void *timer, ISCoreTo *core) __asm__("FUN_0002ef80");
+int sISCore_Interrupt(ISCoreTo *c);
+int sISCore_CBCheckTimeout(void *timer, ISCoreTo *core);
 
 int sISCore_CBCheckTimeout(void *timer, ISCoreTo *core)
 {

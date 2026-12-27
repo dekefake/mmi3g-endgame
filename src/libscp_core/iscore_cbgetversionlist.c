@@ -46,9 +46,8 @@ int dynstring_init(VerString **ds);
 int dynstring_deInit(VerString **ds);
 int dynstring_reset(VerString *ds);
 int dynstring_sprintf(VerString *ds, const char *format, ...);
-int sISCore_SendNestedListFVResp(ISCoreVl *c, void *hdr, const char *name, void *list, const char *resp, int code)
-    __asm__("FUN_0002da90");
-int sISCore_CBGetVersionList(ISCoreVl *c, ISCall *call) __asm__("FUN_0002e7b0");
+int sISCore_SendNestedListFVResp(ISCoreVl *c, void *hdr, const char *name, void *list, const char *resp, int code);
+int sISCore_CBGetVersionList(ISCoreVl *c, ISCall *call);
 
 static const char invalidParameter[] __attribute__((aligned(4))) = "sISCore_CBGetVersionList(): invalid parameter.";
 static const char createRespHeaderFailed[] __attribute__((aligned(4))) =
@@ -59,7 +58,7 @@ static const char invalidState[] __attribute__((aligned(4))) = "sISCore_CBGetVer
 static const char versionListName[] __attribute__((aligned(4))) = "version_list";
 static const char systemId[] __attribute__((aligned(4))) = "ID_SYS";
 static const char systemVersion[] __attribute__((aligned(4))) = "SCP__Rel_P001_Trunk__08451A";
-const char versionFormat[] __asm__("d_00050e14") __attribute__((visibility("hidden"), aligned(4))) = "%d.%d.%d";
+const char versionFormat[] __attribute__((visibility("hidden"), aligned(4))) = "%d.%d.%d";
 static const char getVersionListFailed[] __attribute__((aligned(4))) =
     "sISCore_GetVersionListFV(): sISCore_GetVersionListFV() failed.";
 static const char errorName[] __attribute__((aligned(4))) = "getversionlist_error";

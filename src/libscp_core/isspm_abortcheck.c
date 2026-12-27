@@ -25,9 +25,9 @@ int GCFStruct_Init(CheckGcf **gcf);
 int GCFStruct_AddGCFAddr(void **addr, const char *name);
 int GCFStruct_FreeGCFStruct(CheckGcf *gcf);
 int CDispatcher_SendGCFStruct2Router(void *d, CheckGcf *gcf);
-int sISSpm_AbortCheck(ISSpm *s) __asm__("FUN_00032cc4");
-extern const char spmName[] __asm__("d_000534d4") __attribute__((visibility("hidden")));
-extern const char spmGetVersionInfo[] __asm__("d_000534c0") __attribute__((visibility("hidden")));
+int sISSpm_AbortCheck(ISSpm *s);
+extern const char spmName[] __attribute__((visibility("hidden")));
+extern const char spmGetVersionInfo[] __attribute__((visibility("hidden")));
 
 int sISSpm_AbortCheck(ISSpm *s)
 {

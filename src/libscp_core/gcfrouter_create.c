@@ -2,21 +2,19 @@
 
 #define HIDDEN __attribute__((visibility("hidden")))
 
-int sGCFRouter_Check(GCFRouterIf *r, void *b, int *out) __asm__("FUN_0000b008") HIDDEN;
-int sMemMgr_ReleaseChecked(void *o, char *data) __asm__("FUN_0000b04c") HIDDEN;
-int sRouter_ParseSend(GCFRouterIf *router, void *key, char *text, int timeout) __asm__("FUN_0000b080") HIDDEN;
-int sRouter_QueueMsg(GCFRouterIf *router, void *src, char *text, int prio) __asm__("FUN_0000b170") HIDDEN;
-int sRouter_PostMsg(GCFRouterIf *router, void *key, const char *name, const char *text) __asm__("FUN_0000b230") HIDDEN;
-int sRouter_PostMsgSync(GCFRouterIf *router, void *key, const char *name, const char *text)
-    __asm__("FUN_0000b2e4") HIDDEN;
-int sGCFRouter_Thread(void *arg) __asm__("FUN_00009d08") HIDDEN;
-int sNode_New(void **out, void *a) __asm__("FUN_0000c08c");
+int sGCFRouter_Check(GCFRouterIf *r, void *b, int *out) HIDDEN;
+int sMemMgr_ReleaseChecked(void *o, char *data) HIDDEN;
+int sRouter_ParseSend(GCFRouterIf *router, void *key, char *text, int timeout) HIDDEN;
+int sRouter_QueueMsg(GCFRouterIf *router, void *src, char *text, int prio) HIDDEN;
+int sRouter_PostMsg(GCFRouterIf *router, void *key, const char *name, const char *text) HIDDEN;
+int sRouter_PostMsgSync(GCFRouterIf *router, void *key, const char *name, const char *text) HIDDEN;
+int sGCFRouter_RouterThread(void *arg) HIDDEN;
+int sNode_New(void **out, void *a);
 void sGCFRouter_Free(GCFRouterIf **router) __asm__("sGCFRouter_FreePub");
-int sGCFRouter_Init(GCFRouterIf **out, const char *name, unsigned int queueSize, int memSize, int memCount)
-    __asm__("FUN_00009034");
+int sGCFRouter_Init(GCFRouterIf **out, const char *name, unsigned int queueSize, int memSize, int memCount);
 
-extern const char *errPrefix __asm__("d_00059b80") HIDDEN;
-extern const char *errOutOfMemory __asm__("d_00059b84") HIDDEN;
+const char *errPrefix __attribute__((visibility("hidden"))) = "CTRL ERRO GCFROUTER MSG='";
+const char *errOutOfMemory __attribute__((visibility("hidden"))) = ": Out of memory';";
 
 const char gcfRouterName[] HIDDEN __attribute__((aligned(4))) = "GCFROUTER";
 
@@ -89,7 +87,7 @@ int sGCFRouter_Init(GCFRouterIf **out, const char *name, unsigned int queueSize,
                             ret = 12;
                         }
                         if (ret == 0) {
-                            if (StarRec_PAL_ThreadCreate(r->thread, sGCFRouter_Thread, *out) != 0) {
+                            if (StarRec_PAL_ThreadCreate(r->thread, sGCFRouter_RouterThread, *out) != 0) {
                                 ret = 12;
                             }
                         }

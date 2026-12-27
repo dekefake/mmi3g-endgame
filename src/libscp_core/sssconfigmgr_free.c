@@ -13,7 +13,7 @@ typedef struct FrShared {
     FrCfg *list;
 } FrShared;
 
-extern FrShared *sharedLock __asm__("d_00059c50") __attribute__((visibility("hidden")));
+extern FrShared *sharedLock __attribute__((visibility("hidden")));
 
 int ConfigMgr_DeInit(void **c);
 

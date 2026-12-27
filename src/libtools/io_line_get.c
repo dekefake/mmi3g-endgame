@@ -2,10 +2,10 @@ typedef struct IoBuf { unsigned char *base, *pos; int size; unsigned left; int w
 typedef struct IoState { int p[15]; int w60; } IoState;
 typedef struct Io { int w0[5]; int mode; int w24; IoBuf *buf; int w32[3]; int csize; int fmt; int w52[18]; IoState x; } Io;
 
-extern int io_fmt_default(Io *h) __asm__("FUN_0001ab38");
-extern int io_fmt_apply(Io *h, int v) __asm__("FUN_0001a8d4");
-extern int io_get_char(Io *h, int *c) __asm__("FUN_0001a5b0");
-extern int io_read(Io *h, unsigned char *p, int n, unsigned *got) __asm__("FUN_0001a2f4");
+extern int io_fmt_default(Io *h);
+extern int io_bom_detect(Io *h, int v);
+extern int io_get_char(Io *h, int *c);
+extern int io_read(Io *h, unsigned char *p, int n, unsigned *got);
 
 int StarRec_IoLineGet(Io *h, char *s, unsigned n)
 {
@@ -28,7 +28,7 @@ int StarRec_IoLineGet(Io *h, char *s, unsigned n)
             rc = io_fmt_default(h);
         if (rc == 0) {
             if (h->fmt == 0)
-                rc = io_fmt_apply(h, 1);
+                rc = io_bom_detect(h, 1);
             if (rc == 0) {
                 if (h->csize == 0) {
                     do {
@@ -148,7 +148,7 @@ int StarRec_IoLineGetUTF16(Io *h, unsigned short *s, unsigned n)
             rc = io_fmt_default(h);
         if (rc == 0) {
             if (h->fmt == 0)
-                rc = io_fmt_apply(h, 1);
+                rc = io_bom_detect(h, 1);
             if (rc == 0) {
                 if (h->csize != 1)
                     rc = 8;
@@ -211,7 +211,7 @@ int StarRec_IoLineGetUTF32(Io *h, int *s, unsigned n)
             rc = io_fmt_default(h);
         if (rc == 0) {
             if (h->fmt == 0)
-                rc = io_fmt_apply(h, 1);
+                rc = io_bom_detect(h, 1);
             if (rc == 0) {
                 if (h->csize != 2)
                     rc = 8;

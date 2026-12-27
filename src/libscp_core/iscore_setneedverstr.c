@@ -13,13 +13,12 @@ typedef struct ISCoreNv {
 } ISCoreNv;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISCore_ParseVerStr(ISCoreNv *c, const char *ver, unsigned char *major, unsigned char *minor, unsigned char *patch)
-    __asm__("FUN_0002ca98");
-int sISCore_SetNeedVerNum(ISCoreNv *c, const char *name, unsigned char a, unsigned char b, unsigned char e) __asm__("FUN_0002ccb0");
-int sNameListD_Find(NeedNode *list, const char *name, NeedNode **out) __asm__("FUN_00031750");
-int sNvList_Prepend(NeedNode **pp, const char *name, const char *value) __asm__("FUN_00031648");
-int sStrNode_Push(NeedNode *o, const char *s) __asm__("FUN_000317d0");
-int ISCore_SetNeedVerStr(ISCoreNv *c, const char *name, const char *ver) __asm__("FUN_0002ff80");
+int sISCore_ParseVerStr(ISCoreNv *c, const char *ver, unsigned char *major, unsigned char *minor, unsigned char *patch);
+int sISCore_SetNeedVerNum(ISCoreNv *c, const char *name, unsigned char a, unsigned char b, unsigned char e);
+int sNameListD_Find(NeedNode *list, const char *name, NeedNode **out);
+int sNvList_Prepend(NeedNode **pp, const char *name, const char *value);
+int sStrNode_Push(NeedNode *o, const char *s);
+int ISCore_SetNeedVerStr(ISCoreNv *c, const char *name, const char *ver);
 
 static __inline__ int sISCore_SetNeedVerStr(ISCoreNv *s, const char *name, const char *ver)
 {

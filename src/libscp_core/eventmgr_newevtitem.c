@@ -13,7 +13,7 @@ typedef struct EvMgr {
 int CDispatcher_SendError2Router(void *d, const char *text);
 int StarRec_LL_init(void *list);
 int StarRec_LL_addLast(void *list, void *item);
-int sEventMgr_NewEvtItem(EvMgr *m, const char *name, const char *dest) __asm__("FUN_000363e0");
+int sEventMgr_NewEvtItem(EvMgr *m, const char *name, const char *dest);
 
 int sEventMgr_NewEvtItem(EvMgr *m, const char *name, const char *dest)
 {

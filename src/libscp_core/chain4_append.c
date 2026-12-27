@@ -12,7 +12,7 @@ typedef struct Chain4 {
     Chain4Node *head;
 } Chain4;
 
-int sChain4_Append(Chain4 *c, void *a, void *b, Chain4Node **out) __asm__("FUN_0000e3a0");
+int sChain4_Append(Chain4 *c, void *a, void *b, Chain4Node **out);
 
 int sChain4_Append(Chain4 *c, void *a, void *b, Chain4Node **out)
 {

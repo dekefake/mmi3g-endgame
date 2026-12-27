@@ -1,6 +1,10 @@
 #include "vgi.h"
 #include "hg.h"
 
+const VGIFormat vgiFormats[] = {
+    { 8, 8, 8, 8, 0, 5, 1, 1, 24, 16, 8, 0, 0, 0, 1 }
+};
+
 VGPaint vgCreatePaint(void)
 {
     VGIContext *ctx = vgiGetContext(1);

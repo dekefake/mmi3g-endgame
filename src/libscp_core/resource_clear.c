@@ -7,9 +7,9 @@ typedef struct ClrRes {
     int state;
 } ClrRes;
 
-int sClrRes_Clear(ClrRes *r) __asm__("FUN_00032a6c");
+int sISSpm_Reset(ClrRes *r);
 
-int sClrRes_Clear(ClrRes *r)
+int sISSpm_Reset(ClrRes *r)
 {
     int ret = 0;
 

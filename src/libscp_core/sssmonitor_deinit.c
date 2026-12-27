@@ -11,13 +11,13 @@ typedef struct SSSMonDe {
     int sssCfg;
 } SSSMonDe;
 
-extern SSSMonDe *sssMonitor __asm__("d_00059c4c") __attribute__((visibility("hidden")));
+extern SSSMonDe *sssMonitor __attribute__((visibility("hidden")));
 
 int MsgQueue_GetStatus(MsgQueue *q, int *status);
 int MsgQueue_ReceiveMsg(MsgQueue *q, void **msg);
 int ConfigMgr_DeInit(int *cfg);
 int SSSConfigMgr_Free(int *cfg);
-int sSSSMonitor_FreeMsg(void **msg) __asm__("FUN_0001f2d0");
+int sSSSMonitor_FreeMsg(void **msg);
 
 int SSSMonitor_DeInit(void)
 {

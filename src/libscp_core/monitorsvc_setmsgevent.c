@@ -40,10 +40,10 @@ int StarRec_LL_getFirst(void *list, EventElem **e);
 int StarRec_LL_getNext(void *list, EventElem **e);
 int StarRec_LL_addFirst(void *list, EventElem *e);
 int StarRec_LL_remove(void *list, EventElem *e);
-int sMonitorSvc_DrainList(MonitorSvc *s) __asm__("FUN_00019a40");
+int sMonitorSvc_DrainList(MonitorSvc *s);
 int monitorSvcSendFVResp(MonitorSvc *s, void *msg, const char *ident, const char *value, const char *strIdent,
-                         const char *strValue) __asm__("FUN_0001afb0");
-int monitorSetMsgEventCb(MonitorSvc *s, int *msg) __asm__("FUN_0001b108");
+                         const char *strValue);
+int monitorSetMsgEventCb(MonitorSvc *s, int *msg);
 
 static const char invalidMessage[] __attribute__((aligned(4))) = "monitorSetMsgEventCb(): invalid message.";
 static const char invalidMessageType[] __attribute__((aligned(4))) = "monitorSetMsgEventCb(): invalid message type.";
@@ -61,7 +61,7 @@ static const char getDestAddrFailed[] __attribute__((aligned(4))) =
     "monitorSetMsgEventCb(): GCFStruct_GetIdentifier(evnt_dest_addr) failed.";
 static const char invalidMutex[] __attribute__((aligned(4))) =
     "monitorSetMsgEventCb(): monitorSvcControlGCFEventMsg(), invalid parameter pHandle->pLLMsgEvntAccessMutex.";
-const char monitorInvalidValue[] __asm__("d_00045ba0")
+const char monitorInvalidValue[]
     __attribute__((visibility("hidden"), aligned(4))) = "MONITOR_INVALID_VALUE";
 static const char invalidList[] __attribute__((aligned(4))) =
     "monitorSetMsgEventCb(): monitorSvcControlGCFEventMsg(), invalid parameter pHandle->pLLMsgEvnt.";

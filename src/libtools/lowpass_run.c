@@ -3,7 +3,7 @@ typedef struct Lowpass {
     float *coef;
 } Lowpass;
 
-void lowpass_run(Lowpass *h, short *x, unsigned int n, unsigned int step) __asm__("FUN_00025e58");
+void lowpass_run(Lowpass *h, short *x, unsigned int n, unsigned int step);
 void lowpass_run(Lowpass *h, short *x, unsigned int n, unsigned int step)
 {
     unsigned int stages;

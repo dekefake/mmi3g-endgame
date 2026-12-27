@@ -8,15 +8,15 @@ extern void *internStarRec_PAL_calloc(unsigned n, unsigned size);
 extern void internStarRec_PAL_free(void *p);
 extern int StarRec_PAL_open(const char *name, int mode);
 extern void *StarRec_PAL_fopen(const char *name, const char *mode);
-extern int io_init(IoFile *h, int mode, int e) __asm__("FUN_0001adcc");
-extern int io_file_read(IoFile *h, void *p, int n, int *out) __asm__("FUN_0001cbf0") __attribute__((visibility("hidden")));
-extern int io_file_fread(IoFile *h, void *p, int n, int *out) __asm__("FUN_0001cb68") __attribute__((visibility("hidden")));
-extern int io_file_fwrite(IoFile *h, void *p, int n, int *out) __asm__("FUN_0001cc54") __attribute__((visibility("hidden")));
-extern int io_file_lseek(IoFile *h, int off, int whence) __asm__("FUN_0001cd40") __attribute__((visibility("hidden")));
-extern int io_file_fseek(IoFile *h, int off, int whence) __asm__("FUN_0001ccc0") __attribute__((visibility("hidden")));
-extern int io_file_tell(IoFile *h, int *pos) __asm__("FUN_0001ce14") __attribute__((visibility("hidden")));
-extern int io_file_ftell(IoFile *h, int *pos) __asm__("FUN_0001cdc0") __attribute__((visibility("hidden")));
-extern int io_file_close(IoFile *h) __asm__("FUN_0001ce68") __attribute__((visibility("hidden")));
+extern int io_init(IoFile *h, int mode, int e);
+extern int io_file_read(IoFile *h, void *p, int n, int *out) __attribute__((visibility("hidden")));
+extern int io_file_fread(IoFile *h, void *p, int n, int *out) __attribute__((visibility("hidden")));
+extern int io_file_fwrite(IoFile *h, void *p, int n, int *out) __attribute__((visibility("hidden")));
+extern int io_file_seek(IoFile *h, int off, int whence) __attribute__((visibility("hidden")));
+extern int io_file_fseek(IoFile *h, int off, int whence) __attribute__((visibility("hidden")));
+extern int io_file_tell(IoFile *h, int *pos) __attribute__((visibility("hidden")));
+extern int io_file_ftell(IoFile *h, int *pos) __attribute__((visibility("hidden")));
+extern int io_unsupported(IoFile *h) __attribute__((visibility("hidden")));
 
 static inline int io_file_mode(unsigned mode, int cached, const char **s)
 {
@@ -57,7 +57,7 @@ static inline int io_file_mode(unsigned mode, int cached, const char **s)
     return rc;
 }
 
-int FUN_0001ce84(IoFile **out, const char *name, int mode, int e, int cached)
+int io_file_open(IoFile **out, const char *name, int mode, int e, int cached)
 {
     int rc = 2;
     const char *fmt = "";
@@ -80,9 +80,9 @@ int FUN_0001ce84(IoFile **out, const char *name, int mode, int e, int cached)
                     *out = h;
                     h->read = io_file_read;
                     h->write = io_file_fwrite;
-                    h->seek = io_file_lseek;
+                    h->seek = io_file_seek;
                     h->tell = io_file_tell;
-                    h->close = io_file_close;
+                    h->close = io_unsupported;
                     rc = io_init(h, 2, e);
                     if (rc != 0) {
                         internStarRec_PAL_free(h);
@@ -104,7 +104,7 @@ int FUN_0001ce84(IoFile **out, const char *name, int mode, int e, int cached)
                         h->write = io_file_fwrite;
                         h->seek = io_file_fseek;
                         h->tell = io_file_ftell;
-                        h->close = io_file_close;
+                        h->close = io_unsupported;
                         rc = io_init(h, mode, e);
                         if (rc != 0) {
                             internStarRec_PAL_free(h);

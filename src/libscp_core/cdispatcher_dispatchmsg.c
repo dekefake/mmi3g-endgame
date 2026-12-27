@@ -65,11 +65,11 @@ int GCFCreator_FreeGCFMsg(char *text);
 int GCFParse_Parse(void *parser, const char *text, DmMsg **msg);
 int GCFParse_FreeGCFStruct(void *parser, DmMsg *msg);
 int strtoi(const char *s, unsigned int len, int *value);
-unsigned int sCDispatcher_Hash(const char *name) __asm__("FUN_000121fc");
-int sCDispatcher_GetSvc(DmDisp *d, const char *name, DmSvc **svc) __asm__("FUN_0001222c");
-int sCDispatcher_FindCb(DmDisp *d, void *callbacks, int num, DmNotify **cb) __asm__("FUN_00012630");
-int sCDispatcher_SendCtrlRack(DmDisp *d, const char *name) __asm__("FUN_00013810");
-int sCDispatcher_CallCtrlCb(DmDisp *d, DmSvc *svc, DmMsg *msg) __asm__("FUN_00013914");
+unsigned int sHash_Name(const char *name);
+int sHashList4_Find(DmDisp *d, const char *name, DmSvc **svc);
+int sIdList_Find(DmDisp *d, void *callbacks, int num, DmNotify **cb);
+int sCDispatcher_SendCtrlRack(DmDisp *d, const char *name);
+int sCDispatcher_CallCtrlCb(DmDisp *d, DmSvc *svc, DmMsg *msg);
 int CDispatcher_DispatchMsg(DmDisp *d, DmMsg *msg);
 
 static const char invalidSubAddress[] __attribute__((aligned(4))) =
@@ -141,7 +141,7 @@ static __inline__ int sCDispatcher_ReceivedStdMsg(DmDisp *d, DmMsg *msg)
             }
         }
     }
-    hash = sCDispatcher_Hash(name);
+    hash = sHash_Name(name);
     if (msg->type == 2) {
         srcName = msg->src->name;
         sub = msg->src->sub;
@@ -160,7 +160,7 @@ static __inline__ int sCDispatcher_ReceivedStdMsg(DmDisp *d, DmMsg *msg)
                 }
             }
         }
-        srcHash = sCDispatcher_Hash(srcName);
+        srcHash = sHash_Name(srcName);
     }
     for (svc = d->svcs; svc != NULL; svc = svc->next) {
         switch (msg->type) {
@@ -183,14 +183,14 @@ static __inline__ int sCDispatcher_ReceivedStdMsg(DmDisp *d, DmMsg *msg)
         while (listener != NULL && stop == 0) {
             if (hash == listener->hash) {
                 if (StarRec_PAL_strcmp(name, listener->name) == 0) {
-                    if (sCDispatcher_FindCb(d, listener->callbacks, num, &cb) == 0) {
+                    if (sIdList_Find(d, listener->callbacks, num, &cb) == 0) {
                         match = 1;
                     }
                 }
             } else if (msg->type == 2) {
                 if (srcHash == listener->hash) {
                     if (StarRec_PAL_strcmp(srcName, listener->name) == 0) {
-                        if (sCDispatcher_FindCb(d, listener->callbacks, srcNum, &cb) == 0) {
+                        if (sIdList_Find(d, listener->callbacks, srcNum, &cb) == 0) {
                             match = 1;
                         }
                     }
@@ -237,7 +237,7 @@ static __inline__ int sCDispatcher_ReceivedCtrlMsg(DmDisp *d, DmMsg *msg)
 
     switch (msg->ctrl) {
     case 8:
-        if (sCDispatcher_GetSvc(d, msg->name, &svc) == 0 && svc != NULL) {
+        if (sHashList4_Find(d, msg->name, &svc) == 0 && svc != NULL) {
             old = svc->msg;
             svc->msg = NULL;
             if (GCFCreator_Create(msg, &text) != 0) {
@@ -272,7 +272,7 @@ static __inline__ int sCDispatcher_ReceivedCtrlMsg(DmDisp *d, DmMsg *msg)
                 CDChannel_SendError2Router(d->chan, sendCtrlRackFailed);
                 return 4;
             }
-        } else if (sCDispatcher_GetSvc(d, msg->name, &svc) == 0) {
+        } else if (sHashList4_Find(d, msg->name, &svc) == 0) {
             if (sCDispatcher_CallCtrlCb(d, svc, msg) != 0) {
                 CDChannel_SendError2Router(d->chan, callCtrlCbFailed);
                 return 4;
@@ -289,7 +289,7 @@ static __inline__ int sCDispatcher_ReceivedCtrlMsg(DmDisp *d, DmMsg *msg)
                 CDChannel_SendError2Router(d->chan, callCtrlCbFailed);
                 return 4;
             }
-        } else if (sCDispatcher_GetSvc(d, msg->name, &svc) == 0) {
+        } else if (sHashList4_Find(d, msg->name, &svc) == 0) {
             if (sCDispatcher_CallCtrlCb(d, svc, msg) != 0) {
                 CDChannel_SendError2Router(d->chan, callCtrlCbFailed);
                 return 4;

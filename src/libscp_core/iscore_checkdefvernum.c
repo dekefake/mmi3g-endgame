@@ -22,9 +22,8 @@ typedef struct ISCoreCd {
 } ISCoreCd;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sDefVerNumList_GetElem(void *list, const char *name, DefElem **out) __asm__("FUN_000314e8");
-int ISCore_CheckDefVerNum(ISCoreCd *c, const char *name, unsigned char major, unsigned char minor, int *out)
-    __asm__("FUN_000303e4");
+int sNameListC_Find(void *list, const char *name, DefElem **out);
+int ISCore_CheckDefVerNum(ISCoreCd *c, const char *name, unsigned char major, unsigned char minor, int *out);
 
 int ISCore_CheckDefVerNum(ISCoreCd *c, const char *name, unsigned char major, unsigned char minor, int *out)
 {
@@ -51,7 +50,7 @@ int ISCore_CheckDefVerNum(ISCoreCd *c, const char *name, unsigned char major, un
         ret = 7;
     } else {
         { register int k __asm__ ("r1") = 1; *out = k; }
-        ret = sDefVerNumList_GetElem(cc->list, n, &elem);
+        ret = sNameListC_Find(cc->list, n, &elem);
         switch (ret) {
         case 0:
             v = elem->vers;

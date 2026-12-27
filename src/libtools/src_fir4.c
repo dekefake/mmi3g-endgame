@@ -15,7 +15,7 @@ static inline int clip(float v)
     return v < -32767.0f ? -32767 : v > 32767.0f ? 32767 : (int)v;
 }
 
-int src_fir4(SrcFir *f, short *in, unsigned int n, short *out, unsigned int room, unsigned int *done) __asm__("FUN_000259cc");
+int src_fir4(SrcFir *f, short *in, unsigned int n, short *out, unsigned int room, unsigned int *done);
 int src_fir4(SrcFir *f, short *in, unsigned int n, short *out, unsigned int room, unsigned int *done)
 {
     int rc = 0;

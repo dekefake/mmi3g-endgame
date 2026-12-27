@@ -2,11 +2,11 @@ int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strcpy(char *d, const char *s);
 void *StarRec_PAL_memmove(void *d, const void *s, unsigned int n);
 void *internStarRec_PAL_malloc(unsigned int size);
-extern char *str_skip_ws(char *s) __asm__("FUN_000235b6");
+extern char *str_skip_ws(char *s);
 
 #define WS(c) (c == 0 || c == '\n' || c == '\r' || c == ' ' || c == '\t')
 
-char *str_rtrim(char *s)
+char *str_trimRight(char *s)
 {
     char *p = s + StarRec_PAL_strlen(s);
 
@@ -23,7 +23,7 @@ char *str_rtrim(char *s)
 
 char *str_trim(char *s)
 {
-    return str_rtrim(str_skip_ws(s));
+    return str_trimRight(str_skip_ws(s));
 }
 
 char *str_nospace(char *s)

@@ -20,8 +20,8 @@ extern void hgHeapDestroy(void *h);
 extern void *hgHeapAlloc(void *h, int size);
 extern void hgHeapFree(void *h, void *p);
 extern void *hgHeapRealloc(void *h, void *p, unsigned int size);
-extern void *hgSysMalloc(int size);
-extern void hgSysFree(void *p);
+extern void *hgMallocFunc(int size);
+extern void hgOsFree(void *p);
 
 static const unsigned hgMemTempHeader;
 
@@ -38,7 +38,7 @@ HGJMemory *hgMemCreate(int size)
     tmp.failCount = 0;
     tmp.state.idx = 0;
     tmp.state.counter = 0;
-    tmp.heap = hgHeapCreate(hgSysMalloc, 0, hgSysFree);
+    tmp.heap = hgHeapCreate(hgMallocFunc, 0, hgOsFree);
     if (tmp.heap == 0)
         return 0;
     m = hgMemAlloc(&tmp, size + sizeof(HGJMemory), "HGJMemory", "../../../../libs/hgjava/src/c/core/hgjMemory.c",

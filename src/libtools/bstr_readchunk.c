@@ -19,7 +19,7 @@ extern int StarRec_LL_addLast(void *l, void *p);
 extern void *internStarRec_PAL_calloc(unsigned n, unsigned size);
 extern void internStarRec_PAL_free(void *p);
 
-int bstr_read_chunk(BStrK *h, int want, int *outlen, int *found, int *cnt) __asm__("FUN_00017f70");
+int bstr_read_chunk(BStrK *h, int want, int *outlen, int *found, int *cnt);
 
 int bstr_read_chunk(BStrK *h, int want, int *outlen, int *found, int *cnt)
 {

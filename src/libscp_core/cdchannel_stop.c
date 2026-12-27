@@ -2,7 +2,7 @@
 
 int MsgQueue_SendMsg(MsgQueue *queue, void *msg, int timeout);
 int CDispatcher_DeInit(void *cd);
-int sCDChannel_Stop(CDChannel *chan) __asm__("FUN_00011c94");
+int sCDChannel_Stop(CDChannel *chan);
 
 int sCDChannel_Stop(CDChannel *chan)
 {

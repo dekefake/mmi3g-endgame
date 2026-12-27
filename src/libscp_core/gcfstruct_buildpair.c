@@ -4,7 +4,7 @@ int GCFStruct_InitListFV();
 int GCFStruct_AppendStringListFV(void *list, const char *text);
 int GCFStruct_AppendListFV(void *list, void *sub);
 int GCFStruct_FreeFV(void *list);
-int sGCFStruct_BuildPair(void *p, const char *name, const char *a, const char *b, void **out) __asm__("FUN_0002bc08");
+int sGCFStruct_BuildPair(void *p, const char *name, const char *a, const char *b, void **out);
 
 int sGCFStruct_BuildPair(void *p, const char *name, const char *a, const char *b, void **out)
 {

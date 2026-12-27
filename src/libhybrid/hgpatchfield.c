@@ -1,7 +1,13 @@
 extern unsigned hgGetLE32(const unsigned char *p);
 extern void hgPutLE32(unsigned char *p, unsigned v);
 extern unsigned hgPutBits(unsigned w, int pos, int n, unsigned v);
-extern const unsigned char hgFieldBits[] __attribute__((visibility("hidden")));
+
+typedef struct HGFieldBits {
+    unsigned char pos;
+    unsigned char n;
+} HGFieldBits;
+
+extern const HGFieldBits hgFieldBits[] __attribute__((visibility("hidden")));
 
 void hgPatchField(int op, int off, unsigned char *base, int unused, int *tab, int v)
 {
@@ -13,8 +19,10 @@ void hgPatchField(int op, int off, unsigned char *base, int unused, int *tab, in
         pos = tab[1];
         n = tab[2];
     } else {
-        pos = hgFieldBits[op * 2];
-        n = hgFieldBits[op * 2 + 1];
+        const HGFieldBits *f = &hgFieldBits[op - 52];
+
+        pos = f->pos;
+        n = f->n;
     }
     w = hgGetLE32(p);
     switch (op) {

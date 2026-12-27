@@ -1,6 +1,8 @@
 #include "vg.h"
 
-extern const unsigned char vguLineSegments[] __attribute__((visibility("hidden")));
+static const unsigned char vguLineSegments[] = {
+    2, 4
+};
 extern void vguAppend(VGPath path, int n, const unsigned char *segs, int coords, const float *data);
 
 int vguLine(VGPath path, float x0, float y0, float x1, float y1)

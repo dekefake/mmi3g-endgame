@@ -10,17 +10,14 @@
      ((outAlpha) / 255.0))
 
 void blendArgb1555(gf_surface_t dstSurface, gf_surface_t dstAlphaSurface, gf_surface_t srcSurface,
-    gf_surface_t srcAlphaSurface, unsigned opacity, int dstX, int dstY, int srcX, int srcY, int w, int h)
-    __asm__("FUN_0804e85c");
+    gf_surface_t srcAlphaSurface, unsigned opacity, int dstX, int dstY, int srcX, int srcY, int w, int h);
 void blendBgra8888(gf_surface_t dstSurface, gf_surface_t srcSurface, unsigned opacity, int dstX, int dstY,
-    int srcX, int srcY, int w, int h) __asm__("FUN_0804eb90");
+    int srcX, int srcY, int w, int h);
 void blendArgb8888(gf_surface_t dstSurface, gf_surface_t srcSurface, unsigned opacity, int dstX, int dstY,
-    int srcX, int srcY, int w, int h) __asm__("FUN_0804ee58");
+    int srcX, int srcY, int w, int h);
 void blendRgba5551(gf_surface_t dstSurface, gf_surface_t dstAlphaSurface, gf_surface_t srcSurface,
-    gf_surface_t srcAlphaSurface, unsigned opacity, int dstX, int dstY, int srcX, int srcY, int w, int h)
-    __asm__("FUN_0804f120");
+    gf_surface_t srcAlphaSurface, unsigned opacity, int dstX, int dstY, int srcX, int srcY, int w, int h);
 void blendArgb8888Alpha(gf_surface_t dstSurface, gf_surface_t dstAlphaSurface, gf_surface_t srcSurface,
-    gf_surface_t srcAlphaSurface, unsigned opacity, int dstX, int dstY, int srcX, int srcY, int w, int h)
-    __asm__("FUN_0804f444");
+    gf_surface_t srcAlphaSurface, unsigned opacity, int dstX, int dstY, int srcX, int srcY, int w, int h);
 
 #endif

@@ -14,7 +14,7 @@ int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_LL_getFirst(void *ll, void **item);
 int StarRec_LL_getNext(void *ll, void **item);
 
-int sEventMgr_GetEvtItem(EvMgr *m, const char *name, EvItem **pp) __asm__("FUN_000361d8");
+int sEventMgr_GetEvtItem(EvMgr *m, const char *name, EvItem **pp);
 
 int sEventMgr_GetEvtItem(EvMgr *m, const char *name, EvItem **pp)
 {

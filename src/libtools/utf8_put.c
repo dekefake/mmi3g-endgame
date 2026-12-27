@@ -1,4 +1,4 @@
-int utf8_put(unsigned int c, char **p, int *avail) __asm__("FUN_0001f810");
+int utf8_put(unsigned int c, char **p, int *avail);
 
 int utf8_put(unsigned int c, char **p, int *avail)
 {

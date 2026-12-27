@@ -12,7 +12,7 @@ typedef struct Io {
     int start;
 } Io;
 
-extern int io_fmt_apply(Io *h, int v) __asm__("FUN_0001a8d4");
+extern int io_bom_detect(Io *h, int v);
 
 int StarRec_IoSeek(Io *h, int off, int whence)
 {
@@ -22,7 +22,7 @@ int StarRec_IoSeek(Io *h, int off, int whence)
         rc = 1;
     else {
         if (h->fmt == 0 && h->mode == 1) {
-            rc = io_fmt_apply(h, 0);
+            rc = io_bom_detect(h, 0);
             if (rc == 0)
                 rc = h->seek(h, off, whence);
         } else if (h->buf != 0 && h->buf->w16 == 0 && h->buf->w12 != 0 && whence == 1) {

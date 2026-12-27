@@ -6,9 +6,9 @@ typedef struct StrHolder {
     int count;
 } StrHolder;
 
-int sStrHolder_Reset(StrHolder *h) __asm__("FUN_00031918");
+int sISCommon_Reset(StrHolder *h);
 
-int sStrHolder_Reset(StrHolder *h)
+int sISCommon_Reset(StrHolder *h)
 {
     int ret = 0;
     char **p;

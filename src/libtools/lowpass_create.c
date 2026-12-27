@@ -4,9 +4,14 @@ typedef struct Lowpass {
 } Lowpass;
 
 extern void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
-extern void free_pair_ptr(Lowpass **h) __asm__("FUN_00025b58");
-extern float tan_series[6] __asm__("d_00081cb0");
-extern float butterworth[] __asm__("d_00081cc8");
+extern void free_pair_ptr(Lowpass **h);
+
+float tan_factors[] = { 1.0f, 0.33333334f, 0.13333333f, 0.05396825f, 0.02186949f, 0.00886324f };
+float butterworthQDamping[] = {
+    0.70710677f, 0.0f, 0.0f,
+    0.9238795f, 0.38268343f, 0.0f,
+    0.9659258f, 0.70710677f, 0.25881904f
+};
 
 static inline void lowpass_design(float *c, float w, unsigned int n)
 {
@@ -23,7 +28,7 @@ static inline void lowpass_design(float *c, float w, unsigned int n)
     x = w * 3.14159265f * 0.25f;
     x2 = x * x;
     for (i = 0; i < 6; i++) {
-        t += tan_series[i] * x;
+        t += tan_factors[i] * x;
         x *= x2;
     }
     y = t * t;
@@ -32,7 +37,7 @@ static inline void lowpass_design(float *c, float w, unsigned int n)
     t = t * x / (y * (y - 6.0f) + 1.0f);
     *c++ = n;
     for (i = 0; i < n; i++) {
-        float k = 2.0f * butterworth[(n - 1) * 3 + i];
+        float k = 2.0f * butterworthQDamping[(n - 1) * 3 + i];
         float a = (t + k) * t + 1.0f;
         float g = t * t;
         float b0 = g / a;
@@ -47,7 +52,7 @@ static inline void lowpass_design(float *c, float w, unsigned int n)
     }
 }
 
-int lowpass_create(Lowpass **out, unsigned int rin, unsigned int rout, unsigned int n) __asm__("FUN_00025bb4");
+int lowpass_create(Lowpass **out, unsigned int rin, unsigned int rout, unsigned int n);
 int lowpass_create(Lowpass **out, unsigned int rin, unsigned int rout, unsigned int n)
 {
     Lowpass *h = 0;

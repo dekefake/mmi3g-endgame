@@ -19,9 +19,9 @@ typedef struct StSvc {
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_CreateRespHeader(int *msg, int *header);
-int sSSSMonitor_Dispatch(void *a, const char *cmd, int b, int c, int d, int e, int f, int g) __asm__("FUN_0001f7c0");
-int sMonitor_SendFVResp(StSvc *s, int *msg, const char *key, const char *value, int a, int b) __asm__("FUN_0001afb0");
-int sMonitorSvc_CBStop(StSvc *s, int *msg) __asm__("FUN_0001c9f0");
+int sSSSMonitor_Dispatch(void *a, const char *cmd, int b, int c, int d, int e, int f, int g);
+int monitorSvcSendFVResp(StSvc *s, int *msg, const char *key, const char *value, int a, int b);
+int sMonitorSvc_CBStop(StSvc *s, int *msg);
 
 static const char stopInvalidMsg[] __attribute__((aligned(4))) = "monitorStopCb(): invalid message.";
 static const char stopInvalidMsgType[] __attribute__((aligned(4))) = "monitorStopCb(): invalid message type.";
@@ -47,7 +47,7 @@ int sMonitorSvc_CBStop(StSvc *s, int *msg)
         ret = 1;
     } else if (s->monitor->mode != 0) {
         if (s->header != 0) {
-            if (sMonitor_SendFVResp(s, msg, monitorErrorKey, monitorError, 0, 0) != 0) {
+            if (monitorSvcSendFVResp(s, msg, monitorErrorKey, monitorError, 0, 0) != 0) {
                 CDispatcher_SendError2Router(d->disp, stopSendRespFailed);
                 ret = 1;
             }
@@ -56,12 +56,12 @@ int sMonitorSvc_CBStop(StSvc *s, int *msg)
             ret = 1;
         } else if (sSSSMonitor_Dispatch(NULL, monitorStopCmd, 0, 0, 0, 0, 0, 0) != 0) {
             s->monitor->mode = 0;
-            if (sMonitor_SendFVResp(d, msg, monitorErrorKey, result, 0, 0) != 0) {
+            if (monitorSvcSendFVResp(d, msg, monitorErrorKey, result, 0, 0) != 0) {
                 CDispatcher_SendError2Router(d->disp, stopSendRespFailed);
                 ret = 1;
             }
         }
-    } else if (sMonitor_SendFVResp(s, msg, monitorErrorKey, result, 0, 0) != 0) {
+    } else if (monitorSvcSendFVResp(s, msg, monitorErrorKey, result, 0, 0) != 0) {
         CDispatcher_SendError2Router(d->disp, stopSendRespFailed);
         ret = 1;
     }

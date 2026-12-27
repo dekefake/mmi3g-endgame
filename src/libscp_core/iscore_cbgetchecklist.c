@@ -30,11 +30,10 @@ int GCFStruct_FreeFV(void *fv);
 int GCFStruct_InitListFV(void **fv, const char *name);
 int GCFStruct_AppendStringListFV(void *fv, const char *value);
 int GCFStruct_AppendListFV(void *fv, void *list);
-int sNameList_Find(void *list, const char *name, void **out) __asm__("FUN_00031184");
-int sIntegrity_Text(ISCoreCl *c, unsigned int index, const char **out) __asm__("FUN_0002c9c4");
-int sISCore_SendNestedListFVResp(ISCoreCl *c, void *hdr, const char *name, void *list, const char *resp, int code)
-    __asm__("FUN_0002da90");
-int sISCore_CBGetCheckList(ISCoreCl *c, ISCall *call) __asm__("FUN_0002e51c");
+int sNameListE_Find(void *list, const char *name, void **out);
+int sIntegrity_Text(ISCoreCl *c, unsigned int index, const char **out);
+int sISCore_SendNestedListFVResp(ISCoreCl *c, void *hdr, const char *name, void *list, const char *resp, int code);
+int sISCore_CBGetCheckList(ISCoreCl *c, ISCall *call);
 
 static __inline__ int sISCore_GetCheckListFV(ISCoreCl *s, const char *name, void **out)
 {
@@ -55,7 +54,7 @@ static __inline__ int sISCore_GetCheckListFV(ISCoreCl *s, const char *name, void
         ret = 7;
     } else {
         for (node = s->checks; node != NULL && ret == 0; node = node->next) {
-            ret = sNameList_Find(s->postChecks, node->name, &found);
+            ret = sNameListE_Find(s->postChecks, node->name, &found);
             if (ret == 6) {
                 if (GCFStruct_InitListFV(&item, NULL) != 0) {
                     ret = 7;

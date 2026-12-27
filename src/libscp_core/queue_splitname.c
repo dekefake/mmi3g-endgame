@@ -1,9 +1,8 @@
 #include "scp.h"
 
-int sField_Copy(const char *text, unsigned int index, char **out) __asm__("FUN_000391d8");
-int sDecimal_Parse(const char *text, unsigned int *out) __asm__("FUN_000392fc");
-int sQueue_SplitName(char *name, char *arg, char **out, unsigned int *major, unsigned int *minor, int mode)
-    __asm__("FUN_000393c8");
+int sField_Copy(const char *text, unsigned int index, char **out);
+int sDecimal_Parse(const char *text, unsigned int *out);
+int sQueue_SplitName(char *name, char *arg, char **out, unsigned int *major, unsigned int *minor, int mode);
 
 int sQueue_SplitName(char *name, char *arg, char **out, unsigned int *major, unsigned int *minor, int mode)
 {

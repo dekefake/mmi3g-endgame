@@ -13,10 +13,10 @@ typedef struct HTab {
 
 extern void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 extern void internStarRec_PAL_free(void *p);
-extern unsigned int fn_16ee8(unsigned int n) __asm__("FUN_00016ee8");
-extern int fn_17368(void *t, const char *name, unsigned int key) __asm__("FUN_00017368");
+extern unsigned int hash_prime(unsigned int n);
+extern int hash_insert(void *t, const char *name, unsigned int key);
 
-int hash_grow(HTab *h, unsigned int n) __asm__("FUN_00017270");
+int hash_grow(HTab *h, unsigned int n);
 
 typedef struct NT {
     unsigned int n;
@@ -37,9 +37,9 @@ int hash_grow(HTab *h, unsigned int n)
             n = h->a;
         rc = -3;
         if (h->a <= n) {
-            unsigned int sz = fn_16ee8(n);
+            unsigned int sz = hash_prime(n);
             unsigned int i;
-            b = fn_16ee8(n / 3);
+            b = hash_prime(n / 3);
             if (sz == b)
                 b -= 2;
             rc = -2;
@@ -58,7 +58,7 @@ int hash_grow(HTab *h, unsigned int n)
                         do {
                             HEnt *e = (HEnt *)((char *)h->tab + off);
                             if (e->state == 1)
-                                rc = fn_17368(&t, e->name, e->key);
+                                rc = hash_insert(&t, e->name, e->key);
                             off += 12;
                             i++;
                         } while ((i < h->n) & (rc == 0));

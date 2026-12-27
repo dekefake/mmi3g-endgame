@@ -5,8 +5,8 @@ int GCFParse_FreeGCFStruct(void *parser, void *msg);
 int sGCFRouter_ReadLock(GCFRouterData *r);
 int sGCFRouter_ReadUnlock(GCFRouterData *r);
 int sGCFRouter_FindChannel(GCFRouterData *r, void *channel, GCFRouterNode **found) __asm__("sGCFRouter_FindChannelPub");
-int sRouter_SendMsgBuf(void *o, void *key, char *buf, int timeout) __asm__("FUN_00009478");
-int sRouter_ParseSend(GCFRouterIf *router, void *key, char *text, int timeout) __asm__("FUN_0000b080");
+int sRouter_SendMsgBuf(void *o, void *key, char *buf, int timeout);
+int sRouter_ParseSend(GCFRouterIf *router, void *key, char *text, int timeout);
 
 int sRouter_ParseSend(GCFRouterIf *router, void *key, char *text, int timeout)
 {

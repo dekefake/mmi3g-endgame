@@ -20,7 +20,7 @@ int GCFStruct_GetString(void *gcf, const char *name, const char **out);
 int dynstring_init(char ***ds);
 int dynstring_deInit(char ***ds);
 int dynstring_append(char **ds, const char *format, ...);
-int sConfigSvc_GetKeyList(CsvSvc *s, CsvCall *call) __asm__("FUN_0001123c");
+int sConfigSvc_GetKeyList(CsvSvc *s, CsvCall *call);
 
 extern const char modulePrefix[] __attribute__((visibility("hidden")));
 extern const char listSeparator[] __attribute__((visibility("hidden")));

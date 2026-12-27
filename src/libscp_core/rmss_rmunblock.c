@@ -13,15 +13,15 @@ typedef struct RmssUnOcb {
     RmssUnPriv *priv;
 } RmssUnOcb;
 
-extern const char rmssFile[] __asm__("d_000572c0") __attribute__((visibility("hidden")));
+extern const char rmssFile[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int iofunc_unblock_default(void *ctp, void *msg, RmssUnOcb *ocb);
 int MsgError(int rcvid, int err);
 int *__get_errno_ptr(void);
-int sRmssSub_RmUnblock(void *ctp, void *msg, RmssUnOcb *ocb) __asm__("FUN_0003dc0c");
+int sRmss_RmUnblock(void *ctp, void *msg, RmssUnOcb *ocb);
 
-int sRmssSub_RmUnblock(void *ctp, void *msg, RmssUnOcb *ocb)
+int sRmss_RmUnblock(void *ctp, void *msg, RmssUnOcb *ocb)
 {
     int ret = 0x80000001;
     RmssUnPriv *p;

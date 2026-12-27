@@ -1,9 +1,10 @@
 #include "scp.h"
 
-extern int hashMask __asm__("d_0005a368") __attribute__((visibility("hidden")));
-extern int hashShift __asm__("d_0005a36c") __attribute__((visibility("hidden")));
+static int hashMask;
+static int hashShift;
+int hashStats[4];
 
-unsigned int sHash_Mask(const char *text) __asm__("FUN_000174d4");
+unsigned int sHash_Mask(const char *text);
 
 unsigned int sHash_Mask(const char *text)
 {

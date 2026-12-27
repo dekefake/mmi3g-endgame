@@ -14,7 +14,7 @@ typedef struct DtTracer {
 } DtTracer;
 
 int ConfigMgr_DeleteKey(void *c, const char *key, void *x);
-int sHolder_Free(DtNode **h) __asm__("FUN_000230f0");
+int sHolder_Free(DtNode **h);
 
 int Tracer_DeleteTraceObject(DtTracer *t, const char *name)
 {

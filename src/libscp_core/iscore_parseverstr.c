@@ -10,8 +10,7 @@ int dynstring_append(PvString *ds, const char *format, ...);
 int dynstring_reset(PvString *ds);
 int dynstring_deInit(PvString **pds);
 int strtoi(const char *text, int len, int *value);
-int sISCore_ParseVerStr(void *c, const char *ver, unsigned char *major, unsigned char *minor, unsigned char *patch)
-    __asm__("FUN_0002ca98");
+int sISCore_ParseVerStr(void *c, const char *ver, unsigned char *major, unsigned char *minor, unsigned char *patch);
 
 int sISCore_ParseVerStr(void *c, const char *ver, unsigned char *major, unsigned char *minor, unsigned char *patch)
 {

@@ -19,7 +19,7 @@ typedef struct WaitOwner {
     WaitPool *pool;
 } WaitOwner;
 
-int sWaitPool_Add(char *arg, WaitOwner *o) __asm__("FUN_000376f4");
+int sWaitPool_Add(char *arg, WaitOwner *o);
 
 static __inline__ void sWaitPool_Push(WaitPool *p, Waiter *w)
 {

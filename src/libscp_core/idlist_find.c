@@ -6,7 +6,7 @@ typedef struct IdNode {
     struct IdNode *next;
 } IdNode;
 
-int sIdList_Find(void *self, IdNode *list, int id, IdNode **out) __asm__("FUN_00012630");
+int sIdList_Find(void *self, IdNode *list, int id, IdNode **out);
 
 int sIdList_Find(void *self, IdNode *list, int id, IdNode **out)
 {

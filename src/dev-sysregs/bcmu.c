@@ -18,6 +18,7 @@
 #define BCMU_ADDRESS 0x14
 #define BCMU_MASTER 0x18
 
+bcmu_t bcmu = {0};
 static struct sigevent event;
 static pthread_t thread;
 static pthread_attr_t attr;

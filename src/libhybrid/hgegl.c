@@ -1,6 +1,10 @@
 #include <string.h>
 #include "hgegli.h"
 
+HGEGLThread hgEGLThread0 = { EGL_SUCCESS, EGL_NONE, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, { 1 } };
+static HGEGLDisplay hgeglDisplay0 = { 0, (EGLDisplay)1, 0, 0, 0, 0, 0, 0, { 1 }, 0, 0, 0 };
+HGEGLState hgeglDriverState = { EGL_SUCCESS, &hgeglDisplay0, 0, &hgEGLThread0 };
+
 int hgEglGetError(void)
 {
     HGEGLState *s = hgeglGetState();
@@ -1360,45 +1364,45 @@ HGEGLState *hgeglGetState(void)
 {
     HGEGLLock *l;
 
-    if (hgeglState.lock == 0) {
-        hgeglThread0.state = &hgeglState;
+    if (hgeglDriverState.lock == 0) {
+        hgEGLThread0.state = &hgeglDriverState;
         l = vgiAllocTagged(hgeglTag(), sizeof *l);
         if (l == 0) {
-            hgeglState.error = EGL_BAD_ALLOC;
-            hgeglState.owner = vgiThreadSelf();
+            hgeglDriverState.error = EGL_BAD_ALLOC;
+            hgeglDriverState.owner = vgiThreadSelf();
             return 0;
         }
         memset(l, 0, sizeof *l);
         hgeglRefInit(&l->ref);
         if (!vgiMutexInit(l)) {
-            hgeglState.error = EGL_BAD_ALLOC;
-            hgeglState.owner = vgiThreadSelf();
+            hgeglDriverState.error = EGL_BAD_ALLOC;
+            hgeglDriverState.owner = vgiThreadSelf();
             vgiFreeTagged(hgeglTag(), l);
             return 0;
         }
-        hgeglState.lock = l;
-        hgeglStateInit(&hgeglState);
-        hgeglState.threads->api = hgeglHasAPI(2, &hgeglState) || hgeglHasAPI(0, &hgeglState) ?
+        hgeglDriverState.lock = l;
+        hgeglStateInit(&hgeglDriverState);
+        hgeglDriverState.threads->api = hgeglHasAPI(2, &hgeglDriverState) || hgeglHasAPI(0, &hgeglDriverState) ?
             EGL_OPENGL_ES_API : EGL_NONE;
     }
-    if (hgeglState.displayLock == 0) {
+    if (hgeglDriverState.displayLock == 0) {
         l = vgiAllocTagged(hgeglTag(), sizeof *l);
         if (l == 0) {
-            hgeglState.error = EGL_BAD_ALLOC;
-            hgeglState.owner = vgiThreadSelf();
+            hgeglDriverState.error = EGL_BAD_ALLOC;
+            hgeglDriverState.owner = vgiThreadSelf();
             return 0;
         }
         memset(l, 0, sizeof *l);
         hgeglRefInit(&l->ref);
         if (!vgiMutexInit(l)) {
-            hgeglState.error = EGL_BAD_ALLOC;
-            hgeglState.owner = vgiThreadSelf();
+            hgeglDriverState.error = EGL_BAD_ALLOC;
+            hgeglDriverState.owner = vgiThreadSelf();
             vgiFreeTagged(hgeglTag(), l);
             return 0;
         }
-        hgeglState.displayLock = l;
+        hgeglDriverState.displayLock = l;
     }
-    return &hgeglState;
+    return &hgeglDriverState;
 }
 
 void hgeglThreadExit(void)
@@ -1424,10 +1428,10 @@ unsigned hgeglTag(void)
 
 int hgeglStateFree(void)
 {
-    vgiMutexDestroy(hgeglState.displayLock);
-    vgiFreeTagged(hgeglTag(), hgeglState.displayLock);
-    hgeglState.displayLock = 0;
-    hgeglState.threads->api = hgeglHasAPI(2, &hgeglState) || hgeglHasAPI(0, &hgeglState) ?
+    vgiMutexDestroy(hgeglDriverState.displayLock);
+    vgiFreeTagged(hgeglTag(), hgeglDriverState.displayLock);
+    hgeglDriverState.displayLock = 0;
+    hgeglDriverState.threads->api = hgeglHasAPI(2, &hgeglDriverState) || hgeglHasAPI(0, &hgeglDriverState) ?
         EGL_OPENGL_ES_API : EGL_NONE;
     return 1;
 }
@@ -2210,11 +2214,34 @@ typedef struct HGEGLConfigAttrs {
     int a[29];
 } HGEGLConfigAttrs;
 
-extern const HGEGLConfigDesc hgeglColorConfigs[] __attribute__((visibility("hidden")));
-extern const unsigned char hgeglDepthTable[] __attribute__((visibility("hidden")));
-extern const unsigned char hgeglStencilTable[] __attribute__((visibility("hidden")));
-extern const unsigned char hgeglMaskTable[] __attribute__((visibility("hidden")));
-extern const HGEGLConfigAttrs hgeglDefaultAttrs __attribute__((visibility("hidden")));
+static const HGEGLConfigDesc hgeglColorConfigs[] = {
+    { 1, 0, 0, 0, 8, 0, 0, 0, 2, 2, 0 },
+    { 1, 0, 0, 0, 0, 0, 0, 8, 2, 0, EGL_VG_COLORSPACE_LINEAR_BIT },
+    { 2, 4, 4, 4, 0, 0, 0, 0, 1, 1, 0 },
+    { 2, 4, 4, 4, 4, 0, 0, 0, 3, 3, 0 },
+    { 2, 5, 5, 5, 0, 0, 0, 0, 1, 1, 0 },
+    { 2, 5, 5, 5, 1, 0, 0, 0, 3, 3, 0 },
+    { 2, 5, 6, 5, 0, 0, 0, 0, 3, 3, 0 },
+    { 4, 5, 6, 5, 8, 0, 0, 0, 1, 1, 0 },
+    { 4, 8, 8, 8, 0, 0, 0, 0, 7, 7, EGL_VG_COLORSPACE_LINEAR_BIT },
+    { 4, 8, 8, 8, 8, 0, 0, 0, 7, 7, EGL_VG_COLORSPACE_LINEAR_BIT | EGL_VG_ALPHA_FORMAT_PRE_BIT },
+    { 4, 8, 8, 8, 0, 1, 0, 0, 7, 7, EGL_VG_COLORSPACE_LINEAR_BIT },
+    { 4, 8, 8, 8, 8, 1, 1, 0, 7, 7, EGL_VG_COLORSPACE_LINEAR_BIT | EGL_VG_ALPHA_FORMAT_PRE_BIT }
+};
+static const unsigned char hgeglDepthTable[] = {
+    0, 1, 2, 4
+};
+static const unsigned char hgeglStencilTable[] = {
+    0, 1
+};
+static const unsigned char hgeglMaskTable[] = {
+    0, 1
+};
+static const HGEGLConfigAttrs hgeglDefaultAttrs = {
+    {
+        0, 0, 0, 0, 0, 0x3038, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0x3038, -1, -1, -1, 0, 0, 1, 1, 0, 0x308e, 1, 0, 1
+    }
+};
 extern void hgeglConfigPatch(int *attrs, HGEGLState *s);
 
 static __inline__ void hgeglDecodeConfig(int *idx, int id)

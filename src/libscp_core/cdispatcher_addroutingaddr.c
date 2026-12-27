@@ -14,7 +14,7 @@ typedef struct RouteDisp {
 
 int CDChannel_SendMsg2Router(CDChannel *chan, const char *msg);
 int CDispatcher_AddRoutingAddr(RouteDisp *d, const char *svcName, const char *addr);
-extern const char rackTerm[] __asm__("d_000428c0") __attribute__((visibility("hidden")));
+extern const char regfEnd[] __attribute__((visibility("hidden")));
 
 static const char badSvcName[] __attribute__((aligned(4))) =
     "CDispatcher_AddRoutingAddr(): invalid parameter 'pSvcName'.";
@@ -25,7 +25,7 @@ static const char badAddr[] __attribute__((aligned(4))) =
 static const char emptyAddr[] __attribute__((aligned(4))) =
     "CDispatcher_AddRoutingAddr(): invalid parameter '(*pRoutingAddr)'.";
 static const char regaHead[] __attribute__((aligned(4))) = "CTRL REGA ";
-const char addrKey[] __asm__("d_0004357c") __attribute__((visibility("hidden"), aligned(4))) = " ADDR=";
+const char addrKey[] __attribute__((visibility("hidden"), aligned(4))) = " ADDR=";
 static const char noMemory[] __attribute__((aligned(4))) = "CDispatcher_AddRoutingAddr(): no memory available.";
 static const char sendFailed[] __attribute__((aligned(4))) =
     "CDispatcher_AddRoutingAddr(): CDChannel_SendMsg2Router() failed.";
@@ -65,7 +65,7 @@ int CDispatcher_AddRoutingAddr(RouteDisp *d, const char *svcName, const char *ad
         }
         if (found == 0) {
             len = StarRec_PAL_strlen(regaHead) + StarRec_PAL_strlen(svcName) + StarRec_PAL_strlen(addrKey)
-                + StarRec_PAL_strlen(addr) + StarRec_PAL_strlen(rackTerm);
+                + StarRec_PAL_strlen(addr) + StarRec_PAL_strlen(regfEnd);
             msg = internStarRec_PAL_malloc(len + 1);
             if (msg == NULL) {
                 CDChannel_SendError2Router(d->chan, noMemory);
@@ -75,7 +75,7 @@ int CDispatcher_AddRoutingAddr(RouteDisp *d, const char *svcName, const char *ad
                 StarRec_PAL_strcat(msg, svcName);
                 StarRec_PAL_strcat(msg, addrKey);
                 StarRec_PAL_strcat(msg, addr);
-                StarRec_PAL_strcat(msg, rackTerm);
+                StarRec_PAL_strcat(msg, regfEnd);
                 if (CDChannel_SendMsg2Router(d->chan, msg) != 0) {
                     CDChannel_SendError2Router(d->chan, sendFailed);
                     ret = 4;

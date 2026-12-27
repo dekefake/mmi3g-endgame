@@ -11,7 +11,7 @@ typedef struct BuiltGCF {
 int GCFStruct_Init(void **gcf);
 int GCFStruct_AddGCFAddr(void **addr, const char *name);
 int GCFStruct_FreeGCFStruct(void *gcf);
-int sGCFStruct_Build(const char *from, const char *to, int c, int d, BuiltGCF **pp) __asm__("FUN_00035208");
+int sGCFStruct_Build(const char *from, const char *to, int c, int d, BuiltGCF **pp);
 
 int sGCFStruct_Build(const char *from, const char *to, int c, int d, BuiltGCF **pp)
 {

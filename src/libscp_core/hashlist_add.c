@@ -13,9 +13,9 @@ typedef struct HaList {
     HaNode *head;
 } HaList;
 
-unsigned int sHash_Text(const char *text) __asm__("FUN_0000be80");
-int sHashList_Find(HaList *l, const char *name, HaNode **out) __asm__("FUN_0000beac");
-int sHashList_Add(HaList *l, const char *name, void *value) __asm__("FUN_0000c0e0");
+unsigned int sHash_Text(const char *text);
+int sHashList2_Find(HaList *l, const char *name, HaNode **out);
+int sHashList_Add(HaList *l, const char *name, void *value);
 
 int sHashList_Add(HaList *l, const char *name, void *value)
 {
@@ -29,7 +29,7 @@ int sHashList_Add(HaList *l, const char *name, void *value)
     } else if (*name == 0) {
         ret = 2;
     } else {
-        ret = sHashList_Find(l, name, &node);
+        ret = sHashList2_Find(l, name, &node);
         switch (ret) {
         case 3:
             ret = 0;

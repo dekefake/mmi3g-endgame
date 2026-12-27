@@ -36,7 +36,7 @@ typedef struct SamStop {
 int StarRec_PAL_printf(const char *format, ...);
 int GCFRouter_RemoveChannel(void *router, void *chan);
 int GCFRouter_DeInit(void *router);
-int sSAM_StopInternal(SamStop *sam) __asm__("FUN_00020d40");
+int sSAM_StopInternal(SamStop *sam);
 
 int sSAM_StopInternal(SamStop *sam)
 {

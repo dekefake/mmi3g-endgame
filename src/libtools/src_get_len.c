@@ -16,7 +16,7 @@ typedef struct SrcLen {
     int mode;
 } SrcLen;
 
-int src_get_len(SrcLen *h, int sel, unsigned int *out) __asm__("FUN_000252e4");
+int src_get_len(SrcLen *h, int sel, unsigned int *out);
 
 int src_get_len(SrcLen *h, int sel, unsigned int *out)
 {

@@ -5,8 +5,8 @@ typedef struct Found2 {
     struct Found2 *inner;
 } Found2;
 
-int sCfg_Find2(void *a, const char *name, Found2 **found) __asm__("FUN_0000bf54");
-int sCfg_Lookup2(void *a, const char *name, int *out) __asm__("FUN_0000c438");
+int sHashList3_Find(void *a, const char *name, Found2 **found);
+int sCfg_Lookup2(void *a, const char *name, int *out);
 
 int sCfg_Lookup2(void *a, const char *name, int *out)
 {
@@ -23,7 +23,7 @@ int sCfg_Lookup2(void *a, const char *name, int *out)
         ret = 2;
     } else {
         *out = ret;
-        ret = sCfg_Find2(a, name, &found);
+        ret = sHashList3_Find(a, name, &found);
         if (ret == 0) {
             *out = *(int *)((char *)found->inner + 8);
         }

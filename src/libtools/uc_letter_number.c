@@ -9,7 +9,7 @@ typedef struct UDTab {
     UDEntry *tab;
 } UDTab;
 
-extern UDEntry *ud_find(UDTab *t, unsigned int code) __asm__("FUN_00022690");
+extern UDEntry *ud_find(UDTab *t, unsigned int code);
 
 int UC_LetterNumberOther(UDTab *ud, unsigned int code, int *out)
 {

@@ -22,10 +22,10 @@ typedef struct Tracer {
 int ConfigMgr_GetValueStringElem(void *c, const char *section, const char *key, int index, char **text, int *len);
 int ConfigMgr_GetValueIntegerElem(void *c, const char *section, const char *key, int index, int *value);
 int ConfigMgr_DeleteKey(void *c, const char *section, const char *key);
-unsigned short sHash_Name16(const char *name) __asm__("FUN_00023144");
-int sNameFmt_Set(Tracer *t, const char *name, unsigned short n, int sub) __asm__("FUN_00023174");
-extern const char kId[] __asm__("d_00048728") __attribute__((visibility("hidden")));
-extern const char kValue[] __asm__("d_00048720") __attribute__((visibility("hidden")));
+unsigned short sHash_Name16(const char *name);
+int sNameFmt_Set(Tracer *t, const char *name, unsigned short n, int sub);
+extern const char kId[] __attribute__((visibility("hidden")));
+extern const char kValue[] __attribute__((visibility("hidden")));
 
 int Tracer_DeleteElem(Tracer *t, const char *section, const char *name)
 {

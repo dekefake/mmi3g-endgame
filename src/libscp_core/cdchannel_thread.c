@@ -8,7 +8,7 @@ typedef struct CtGcf {
 int GCFParse_Parse(void *parser, void *msg, CtGcf **out);
 int GCFParse_FreeGCFStruct(void *parser, CtGcf *gcf);
 int CDispatcher_DispatchMsg(void *disp, CtGcf *gcf);
-int sCDChannel_Thread(CDChannel *chan) __asm__("FUN_000119d4") __attribute__((visibility("hidden")));
+int sCDChannel_Thread(CDChannel *chan) __attribute__((visibility("hidden")));
 
 int sCDChannel_Thread(CDChannel *chan)
 {

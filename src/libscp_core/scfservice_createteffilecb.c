@@ -30,11 +30,11 @@ typedef struct SetSvc {
     void *files;
 } SetSvc;
 
-extern const char scfOk[] __asm__("d_0004a644") __attribute__((visibility("hidden")));
-extern const char scfError[] __asm__("d_0004a5e8") __attribute__((visibility("hidden")));
-extern const char scfInvalidValue[] __asm__("d_0004a7a8") __attribute__((visibility("hidden")));
-extern const char scfInvalidFile[] __asm__("d_0004a7c4") __attribute__((visibility("hidden")));
-extern const char fileNameKey[] __asm__("d_0004a79c") __attribute__((visibility("hidden")));
+extern const char scfOk[] __attribute__((visibility("hidden")));
+extern const char scfError[] __attribute__((visibility("hidden")));
+extern const char scfInvalidValue[] __attribute__((visibility("hidden")));
+extern const char scfInvalidFile[] __attribute__((visibility("hidden")));
+extern const char fileNameKey[] __attribute__((visibility("hidden")));
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_GetString(SetCall *call, const char *name, char **value);
@@ -49,11 +49,10 @@ int StarRecTEF_SetTEFData(TefFile *tef, int id, const char *ortho, int count, ch
 int StarRecTEF_SetTEFData2(TefFile *tef, int id, const char *ortho, const char *pho);
 int StarRecTEF_Close(TefFile *tef);
 int StarRec_PAL_sscanf(const char *text, const char *format, ...);
-int sSCFService_CmpFileName() __asm__("FUN_00027b1c") __attribute__((visibility("hidden")));
-int sSCFService_BuildFilePath(SetSvc *s, const char *key, const char *name, char **path) __asm__("FUN_00028020");
-int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list)
-__asm__("FUN_000257c8");
-int sSCFService_CreateTEFFileCallback(SetSvc *s, SetCall *call) __asm__("FUN_000282b8");
+int sStrCmp_Ref() __attribute__((visibility("hidden")));
+int sSCFService_BuildFilePath(SetSvc *s, const char *key, const char *name, char **path);
+int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list);
+int sSCFService_CreateTEFFileCallback(SetSvc *s, SetCall *call);
 
 static const char invalidMessage[] __attribute__((aligned(4))) =
     "sSCFService_CreateTEFFileCallback(): invalid message.";
@@ -71,10 +70,10 @@ static const char checkSearchFailed[] __attribute__((aligned(4))) =
     "sSCFService_CheckTEFColumns(): StarRec_LL_search() failed.";
 static const char checkColumnsFailed[] __attribute__((aligned(4))) =
     "sSCFService_CreateTEFFileCallback(): sSCFService_CheckTEFColumns() failed.";
-const char tefDirNameKey[] __asm__("d_0004c874") __attribute__((visibility("hidden"), aligned(4))) = "tef_dirname";
+const char tefDirNameKey[] __attribute__((visibility("hidden"), aligned(4))) = "tef_dirname";
 static const char buildFilePathFailed[] __attribute__((aligned(4))) =
     "sSCFService_CreateTEFFileCallback(): sSCFService_BuildFilePath() failed.";
-const char scfUtf8[] __asm__("d_0004c8cc") __attribute__((visibility("hidden"), aligned(4))) = "UTF-8";
+const char scfUtf8[] __attribute__((visibility("hidden"), aligned(4))) = "UTF-8";
 static const char setHeaderFailed[] __attribute__((aligned(4))) =
     "sSCFService_CreateTEFFileCallback(): StarRec_PAL_sprintf() failed.";
 static const char writeInvalidParameter[] __attribute__((aligned(4))) =
@@ -119,7 +118,7 @@ sSCFService_CheckTEFColumns(SetSvc *svc, ScfFile *file, const char *idName, cons
         CDispatcher_SendError2Router(s->disp, checkInvalidParameter);
         ret = 3;
     } else {
-        r = StarRec_LL_search(file->columns, &orthoElem, orthoName, sSCFService_CmpFileName);
+        r = StarRec_LL_search(file->columns, &orthoElem, orthoName, sStrCmp_Ref);
         if (r != 0) {
             if (r == 3) {
                 ret = 4;
@@ -134,7 +133,7 @@ sSCFService_CheckTEFColumns(SetSvc *svc, ScfFile *file, const char *idName, cons
             if (*phoName == '\0') {
                 *phoColumn = 0;
             } else {
-                r = StarRec_LL_search(file->columns, &phoElem, phoName, sSCFService_CmpFileName);
+                r = StarRec_LL_search(file->columns, &phoElem, phoName, sStrCmp_Ref);
                 if (r != 0) {
                     if (r == 3) {
                         ret = 4;
@@ -151,7 +150,7 @@ sSCFService_CheckTEFColumns(SetSvc *svc, ScfFile *file, const char *idName, cons
             if (*idName == '\0') {
                 *idColumn = 0;
             } else {
-                r = StarRec_LL_search(file->columns, &idElem, idName, sSCFService_CmpFileName);
+                r = StarRec_LL_search(file->columns, &idElem, idName, sStrCmp_Ref);
                 if (r != 0) {
                     if (r == 3) {
                         ret = 4;
@@ -309,7 +308,7 @@ int sSCFService_CreateTEFFileCallback(SetSvc *svc, SetCall *call)
             status = scfInvalidValue;
 
         } else {
-            r = StarRec_LL_search(s->files, &file, fileName, sSCFService_CmpFileName);
+            r = StarRec_LL_search(s->files, &file, fileName, sStrCmp_Ref);
             if (r != 0) {
                 if (r == 3) {
                     status = scfInvalidFile;

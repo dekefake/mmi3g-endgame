@@ -32,9 +32,9 @@ int GCFStruct_FreeGCFStruct(GddGcf *gcf);
 int CDispatcher_SendGCFStruct2Router(void *d, GddGcf *gcf);
 int ConfigMgr_GetValueString(void *c, const char *section, const char *key, const char **value, int *len);
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int size);
-int sISCore_AddCheck(void *c, const char *name) __asm__("FUN_0002fa3c");
-int sISGcfGdm_Reset(ISGcfGdm *s) __asm__("FUN_00032214");
-int sISGcfGdm_RequestGddName(ISGcfGdm *s, const char *section) __asm__("FUN_00032260");
+int sISCore_AddCheck(void *c, const char *name);
+int sISGcfGdm_Reset(ISGcfGdm *s);
+int sISGcfGdm_RequestGddName(ISGcfGdm *s, const char *section);
 
 static __inline__ int sISGcfGdm_LoadGddName(ISGcfGdm *s, const char *section)
 {

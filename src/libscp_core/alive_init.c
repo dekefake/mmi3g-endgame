@@ -21,10 +21,10 @@ int StarRec_PAL_TimerInitializeTiming(void);
 int StarRec_PAL_TimerInit(void **timer, int ms);
 int Alive_DeInit(AliveIn **pp);
 int Alive_Init(AliveIn **pp, void *disp, void *cfg, AliveParams *params);
-int sAlive_CBCtrlReset(void) __asm__("FUN_0002bec8") __attribute__((visibility("hidden")));
-int sAlive_CBGetState(void) __asm__("FUN_0002bf74") __attribute__((visibility("hidden")));
-int sAlive_CBSetEvent(void) __asm__("FUN_0002c0b4") __attribute__((visibility("hidden")));
-int sAlive_CBGetVersion(void) __asm__("FUN_0002c4ac") __attribute__((visibility("hidden")));
+int sAlive_CBCtrlReset(void) __attribute__((visibility("hidden")));
+int sAlive_CBGetState(void) __attribute__((visibility("hidden")));
+int sAlive_CBSetEvent(void) __attribute__((visibility("hidden")));
+int sAlive_CBGetVersion(void) __attribute__((visibility("hidden")));
 
 static const char invalidCompHandle[] __attribute__((aligned(4))) = "Alive_Init(): invalid parameter 'ppCompHandle'.";
 static const char invalidConfigMgr[] __attribute__((aligned(4))) = "Alive_Init(): invalid parameter 'pConfigMgr'.";

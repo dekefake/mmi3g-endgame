@@ -17,7 +17,7 @@ typedef struct RmssSubCh {
 } RmssSubCh;
 
 static const char kChannel[] __attribute__((aligned(4))) = "sRmssSub_ChSetRouter(): invalid parameter \"pChannel\".";
-const char rmssFile[] __asm__("d_000572c0") __attribute__((aligned(4), visibility("hidden"))) =
+const char rmssFile[] __attribute__((aligned(4), visibility("hidden"))) =
     "sss/SW/starrec_rmss/starrec_rmss_sub.c";
 static const char kPriv[] __attribute__((aligned(4))) =
     "sRmssSub_ChSetRouter(): invalid parameter \"pChannel->privateData\".";
@@ -39,7 +39,7 @@ static const char kState[] __attribute__((aligned(4))) =
 static const char kSet[] __attribute__((aligned(4))) = "sRmssSub_ChSetRouter(): GCFRouter handle already set.";
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
-int sRmssSub_ChSetRouter(RmssSubCh *c, int *r) __asm__("FUN_0003c400");
+int sRmssSub_ChSetRouter(RmssSubCh *c, int *r);
 
 int sRmssSub_ChSetRouter(RmssSubCh *c, int *r)
 {

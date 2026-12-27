@@ -19,9 +19,9 @@ typedef struct AnsEnc {
     int f68;
 } AnsEnc;
 
-extern int ans_put_word(AnsEnc *e, void *a, void *b, unsigned int w) __asm__("FUN_000352f8");
+extern int ans_put_word(AnsEnc *e, void *a, void *b, unsigned int w);
 
-int ans_put_bits(AnsEnc *e, void *a, void *b, unsigned int v, int bits) __asm__("FUN_00035390");
+int ans_put_bits(AnsEnc *e, void *a, void *b, unsigned int v, int bits);
 int ans_put_bits(AnsEnc *e, void *a, void *b, unsigned int v, int bits)
 {
     int rc = 0;

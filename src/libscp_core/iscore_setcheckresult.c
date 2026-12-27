@@ -25,10 +25,10 @@ typedef struct ISCoreSc {
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int StarRec_PAL_TimerStop(void *timer);
-int sCheckList_GetElem(void *list, const char *name, ScElem **out) __asm__("FUN_00030ff0");
-int sISCore_SetMode(ISCoreSc *c, const char *name, unsigned int result) __asm__("FUN_0002d148");
-int sISCore_Finish(ISCoreSc *c) __asm__("FUN_0002d078");
-int ISCore_SetCheckResult(ISCoreSc *c, const char *name, unsigned int result) __asm__("FUN_0002fb78");
+int sNameListA_Find(void *list, const char *name, ScElem **out);
+int sISCore_SetMode(ISCoreSc *c, const char *name, unsigned int result);
+int sISCore_Finish(ISCoreSc *c);
+int ISCore_SetCheckResult(ISCoreSc *c, const char *name, unsigned int result);
 
 int ISCore_SetCheckResult(ISCoreSc *c, const char *name, unsigned int result)
 {
@@ -57,7 +57,7 @@ int ISCore_SetCheckResult(ISCoreSc *c, const char *name, unsigned int result)
         if (cc->state != 1) {
             ret = 7;
             CDispatcher_SendError2Router(cc->disp, "ISCore_SetCheckResult(): invalid state.");
-        } else if (p = &cc->t, (ret = sCheckList_GetElem(p->list, n, &elem)) != 0) {
+        } else if (p = &cc->t, (ret = sNameListA_Find(p->list, n, &elem)) != 0) {
             CDispatcher_SendError2Router(cc->disp, "ISCore_SetCheckResult(): ISCore_CheckList_GetElem().");
         } else {
             elem->result = result;

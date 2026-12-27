@@ -6,8 +6,8 @@ typedef struct UniConv {
     int col;
 } UniConv;
 
-extern int utf8_get(const char **p, unsigned *c) __asm__("FUN_0001f6a0");
-int check_text(UniConv *h, int pos, const char *s) __asm__("FUN_0001f73c");
+extern int utf8_get(const char **p, unsigned *c);
+int check_text(UniConv *h, int pos, const char *s);
 
 int check_text(UniConv *h, int pos, const char *s)
 {

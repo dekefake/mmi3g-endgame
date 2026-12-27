@@ -7,7 +7,7 @@ typedef struct LockedHandle {
     int users;
 } LockedHandle;
 
-int sLocked_Free(LockedHandle **h) __asm__("FUN_000179c0");
+int sLocked_Free(LockedHandle **h);
 
 int sLocked_Free(LockedHandle **h)
 {

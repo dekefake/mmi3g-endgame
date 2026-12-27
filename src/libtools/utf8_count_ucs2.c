@@ -1,7 +1,7 @@
-extern int utf8_count(const char *s, int *n) __asm__("FUN_0001f8bc");
-extern int utf8_put(unsigned int c, char **p, int *avail) __asm__("FUN_0001f810");
+extern int utf8_count(const char *s, int *n);
+extern int utf8_put(unsigned int c, char **p, int *avail);
 
-int utf8_count_ucs2(const char *s, int *n) __asm__("FUN_0001f950");
+int utf8_count_ucs2(const char *s, int *n);
 
 int utf8_count_ucs2(const char *s, int *n)
 {
@@ -12,7 +12,7 @@ int utf8_count_ucs2(const char *s, int *n)
     return rc;
 }
 
-int ucs2_utf8_len(unsigned short *s, int *n) __asm__("FUN_0001f988");
+int ucs2_utf8_len(unsigned short *s, int *n);
 
 int ucs2_utf8_len(unsigned short *s, int *n)
 {

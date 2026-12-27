@@ -8,6 +8,8 @@
 
 extern char *__progname;
 
+unsigned char slogSeverity = _SLOG_INFO;
+
 void hb_slogi(int code, int severity, int nargs, ...)
 {
     int ret = 0;

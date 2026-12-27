@@ -17,7 +17,7 @@ typedef struct MemOwner {
     MemPool *pool;
 } MemOwner;
 
-int sMemMgr_Release(MemOwner *o, char *data) __asm__("FUN_00009288");
+int sMemMgr_Release(MemOwner *o, char *data);
 
 int sMemMgr_Release(MemOwner *o, char *data)
 {

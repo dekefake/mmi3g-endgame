@@ -17,7 +17,7 @@ typedef struct CtrlDispatcher {
 } CtrlDispatcher;
 
 int CDChannel_SendError2Router(void *chan, const char *text);
-int sHashList4_Find(CtrlDispatcher *d, const char *name, CtrlEntry **out) __asm__("FUN_0001222c");
+int sHashList4_Find(CtrlDispatcher *d, const char *name, CtrlEntry **out);
 int CDispatcher_AddCtrlMsgListener(CtrlDispatcher *d, const char *name, void *owner, void *cb, void *arg);
 
 int CDispatcher_AddCtrlMsgListener(CtrlDispatcher *d, const char *name, void *owner, void *cb, void *arg)

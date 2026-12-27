@@ -7,7 +7,7 @@ typedef struct DupOwner {
 
 int ConfigMgr_GetValueString(void *c, const char *section, const char *key, const char **value, int *len);
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int size);
-int sConfig_DupString(DupOwner *o, const char *section, const char *key, char **out) __asm__("FUN_00033c20");
+int sConfig_DupString(DupOwner *o, const char *section, const char *key, char **out);
 
 int sConfig_DupString(DupOwner *o, const char *section, const char *key, char **out)
 {

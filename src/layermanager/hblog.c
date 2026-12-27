@@ -5,7 +5,29 @@
 #include <sys/slog.h>
 #include "hblog.h"
 
-unsigned char hb_slog_level = _SLOG_INFO;
+void hb_slogi(int code, int severity, int nargs, ...)
+{
+    int ret = 0;
+    va_list ap;
+
+    if (severity <= hb_slog_config.level) {
+        va_start(ap, nargs);
+        ret = slogi(code, severity, nargs, ap);
+        if (ret == -1)
+            perror("Fatal: Could not write slog event");
+    }
+}
+
+void hb_slogb(int code, int severity, void *data, int size)
+{
+    int ret = 0;
+
+    if (severity <= hb_slog_config.level) {
+        ret = slogb(code, severity, data, size);
+        if (ret == -1)
+            perror("Fatal: Could not write slog event");
+    }
+}
 
 void hb_slogf(int code, int severity, const char *fmt, ...)
 {
@@ -16,7 +38,7 @@ void hb_slogf(int code, int severity, const char *fmt, ...)
 
     prefixlen = strlen(__progname);
     if (fmt != NULL) {
-        if (severity <= hb_slog_level) {
+        if (severity <= hb_slog_config.level) {
             if ((buf = calloc(1, prefixlen + strlen(fmt) + 3)) != NULL) {
                 strcpy(buf, __progname);
                 buf[prefixlen] = ':';
@@ -41,7 +63,7 @@ void hb_vslogf(int code, int severity, const char *fmt, va_list ap)
 
     prefixlen = strlen(__progname);
     if (fmt != NULL) {
-        if (severity <= hb_slog_level) {
+        if (severity <= hb_slog_config.level) {
             if ((buf = calloc(1, prefixlen + strlen(fmt) + 3)) != NULL) {
                 strcpy(buf, __progname);
                 buf[prefixlen] = ':';

@@ -24,9 +24,9 @@ typedef struct Block {
 extern int StarRec_IoSeek(void *io, int off, int whence);
 extern int StarRec_IoTell(void *io, int *pos);
 extern int StarRec_IoRead(void *io, void *buf, int n, int *got);
-extern int crc32_update(int crc, const void *buf, int n) __asm__("FUN_00011d6c");
+extern int calcCrc(int crc, const void *buf, int n);
 
-int bstr_file_crc(BStr *h, int *out) __asm__("FUN_00017990");
+int bstr_file_crc(BStr *h, int *out);
 int bstr_file_crc(BStr *h, int *out)
 {
     int crc = 0;
@@ -50,7 +50,7 @@ int bstr_file_crc(BStr *h, int *out)
             rc = 12;
         else if (StarRec_IoRead(io, buf, 24, &n) == 0) {
             if (n == 24)
-                crc = crc32_update(0, buf, 24);
+                crc = calcCrc(0, buf, 24);
             else
                 rc = 12;
         }
@@ -62,7 +62,7 @@ int bstr_file_crc(BStr *h, int *out)
                 do {
                     st = StarRec_IoRead(io, buf, 1024, &n);
                     if (st == 0 && n != 0)
-                        crc = crc32_update(crc, buf, n);
+                        crc = calcCrc(crc, buf, n);
                 } while (n != 0);
             }
             if (st != 5 || StarRec_IoSeek(io, pos, 0) != 0)

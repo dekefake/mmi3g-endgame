@@ -56,7 +56,8 @@ public:
     void detach(CHBClientBase* pClient);
     void removeListener(CHBServiceListener* pListener);
     Int32 startUpdate(CHBClientBase* pClient, UInt8 hwSample, UInt8 hwVariant);
-    virtual void handleMessage(CSPEmergencySwdlDevCtrlResponseEvent const& event);
+    virtual void processMessage(void* pMessage);
+    void handleMessage(CSPEmergencySwdlDevCtrlResponseEvent const& event);
 };
 
 #endif

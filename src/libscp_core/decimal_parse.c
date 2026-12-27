@@ -1,6 +1,6 @@
 #include "scp.h"
 
-int sDecimal_Parse(const char *text, unsigned int *out) __asm__("FUN_000392fc");
+int sDecimal_Parse(const char *text, unsigned int *out);
 
 int sDecimal_Parse(const char *text, unsigned int *out)
 {

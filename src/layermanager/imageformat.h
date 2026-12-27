@@ -5,7 +5,7 @@
 
 typedef unsigned img_format_t;
 
-gf_format_t imgFormatToGf(img_format_t format) __asm__("FUN_08050268");
-img_format_t gfFormatToImg(gf_format_t format) __asm__("FUN_08050298");
+gf_format_t imgFormatToGf(img_format_t format);
+img_format_t gfFormatToImg(gf_format_t format);
 
 #endif

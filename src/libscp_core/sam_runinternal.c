@@ -72,8 +72,8 @@ int dynstring_append(DynString *d, const char *fmt, ...);
 int GCFRouter_InitEx(void **router, void *config);
 int GCFRouter_AddChannel(void *router, void *chan);
 int GCFRouter_AddDefaultChannel(void *router, void *chan);
-int sMemCfg_Load(void *c, void *config) __asm__("FUN_0000c888");
-int sSAM_Run(SAM *sam) __asm__("FUN_00020380");
+int sMemCfg_Load(void *c, void *config);
+int sSAM_Run(SAM *sam);
 
 static __inline__ __attribute__((always_inline)) int sSAM_SelectChannels(SAM *sam)
 {

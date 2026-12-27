@@ -10,7 +10,7 @@ typedef struct CodeTable {
     CodeRange *tab;
 } CodeTable;
 
-CodeRange *ud_find(CodeTable *t, unsigned int code) __asm__("FUN_00022690");
+CodeRange *ud_find(CodeTable *t, unsigned int code);
 
 CodeRange *ud_find(CodeTable *t, unsigned int code)
 {

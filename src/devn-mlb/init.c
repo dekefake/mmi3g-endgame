@@ -6,23 +6,26 @@
 #include <string.h>
 #include <net/if_types.h>
 #include <sys/slog.h>
-#include <drvr/nicsupport.h>
 #include "trace.h"
 #include "device.h"
+#include <drvr/nicsupport.h>
 
 #define DCMD_MLB_QUEUE_SIZE		__DIOT(_DCMD_MISC, 5, int)
 #define DCMD_MLB_FILTER			__DIOT(_DCMD_MISC, 6, char[200])
 #define DCMD_MLB_DELAY			__DIOT(_DCMD_MISC, 8, int)
 
-extern io_net_registrant_t mlb_registrant __asm__("d_0000d0c8") __attribute__((visibility("hidden")));
-extern char *mlb_opts[] __asm__("d_0000d118") __attribute__((visibility("hidden")));
+extern io_net_registrant_t mlb_registrant __attribute__((visibility("hidden")));
+
+static char *mlb_opts[] = { "rxMod", "txMod", "filter", "delay", "broadcast", NULL };
 void mlb_rx_thread(THREAD *t, void *arg) __attribute__((visibility("hidden")));
 void mlb_tx_thread(THREAD *t, void *arg) __attribute__((visibility("hidden")));
 
 #define DEVCTL(fd, dcmd, data, size) ({ devctl((fd), (dcmd), (data), (size), NULL); })
 #define RODATA_STR __attribute__((section(".rodata.str1.4,\"aMS\",@progbits,1!")))
 
-static __attribute__((used)) int mlb_init(void *dll_hdl, dispatch_t *dpp, io_net_self_t *ion, char *options)
+__asm__(".hidden mlb_init");
+
+int mlb_init(void *dll_hdl, dispatch_t *dpp, io_net_self_t *ion, char *options)
 {
 	DEVICE *dev;
 	nic_config_t *cfg;

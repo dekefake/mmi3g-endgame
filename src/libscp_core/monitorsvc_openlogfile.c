@@ -37,7 +37,7 @@ int StarRec_PAL_sprintf(char *buf, const char *format, ...);
 void *StarRec_PAL_fopen(const char *name, const char *mode);
 int StarRec_PAL_fwrite(const void *data, int size, int count, void *file);
 int StarRec_PAL_open(const char *name, int mode);
-int monitorSvcOpenLogFile(MonLog *m, MonLogFile *f) __asm__("FUN_000194d8");
+int monitorSvcOpenLogFile(MonLog *m, MonLogFile *f);
 
 static const char logNameInvalid[] __attribute__((aligned(4))) = "monitorSvcOpenLogFile(): invalid filename.";
 static const char logNameCopyFailed[] __attribute__((aligned(4))) = "monitorSvcOpenLogFile(): gcf_strcpy() failed.";

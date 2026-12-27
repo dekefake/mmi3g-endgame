@@ -56,7 +56,7 @@ char *str_append(char **pbuf, char *add, unsigned int *psize)
     return StarRec_PAL_strcat(*pbuf, add);
 }
 
-int str_isdigits(char *s)
+int str_IsNumeric(char *s)
 {
     if (s == 0)
         return 0;
@@ -77,5 +77,5 @@ int str_isint(char *s)
     k = (*s == '+') | (*s == '-');
     if (k)
         s++;
-    return str_isdigits(s);
+    return str_IsNumeric(s);
 }

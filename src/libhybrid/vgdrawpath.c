@@ -42,7 +42,7 @@ extern int vgiStateIsOpaque(VGIState *st);
 extern VGIPaint *vgiPaintObject(VGPaint paint);
 extern void vgiMatrixMul(float *out, const float *a, const float *b);
 extern int vgiMatrixInvert(float *out, const float *a);
-extern void vgiFillSpans(void);
+extern void vgiSpanFillCallback(void);
 extern int vgiPathApply(void *o, VGIPathCall *c, VGIFillJob *job);
 
 static __inline__ float vgiClean(float x)
@@ -169,7 +169,7 @@ void vgDrawPath(VGPath path, int modes)
     vgiMatrixCopyAffine(m, ctx->params.matrices[0]);
     job.raster = ctx->fence;
     job.quality = ctx->params.renderingQuality;
-    job.callback = vgiFillSpans;
+    job.callback = vgiSpanFillCallback;
     job.scissoring = ctx->params.scissoring;
     job.numScissors = ctx->params.numScissors;
     job.scissors = ctx->params.scissors;

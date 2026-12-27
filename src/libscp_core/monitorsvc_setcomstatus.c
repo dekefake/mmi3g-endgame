@@ -9,7 +9,7 @@ typedef struct MonitorSvc {
 } MonitorSvc;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sMonitorSvc_SetComStatus(MonitorSvc *m, int status) __asm__("FUN_00018b84");
+int sMonitorSvc_SetComStatus(MonitorSvc *m, int status);
 
 int sMonitorSvc_SetComStatus(MonitorSvc *m, int status)
 {

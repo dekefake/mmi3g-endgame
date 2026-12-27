@@ -5,7 +5,7 @@ typedef struct NNode {
     int b[2];
 } NNode;
 
-int sNode_New(NNode **out, void *a) __asm__("FUN_0000c08c");
+int sNode_New(NNode **out, void *a);
 
 int sNode_New(NNode **out, void *a)
 {

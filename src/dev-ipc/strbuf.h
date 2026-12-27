@@ -7,6 +7,6 @@ typedef struct strbuf {
     unsigned len;
 } strbuf_t;
 
-void strbufPrintf(strbuf_t *sb, const char *fmt, ...) __asm__("FUN_080422c0");
+void strbufPrintf(strbuf_t *sb, const char *fmt, ...);
 
 #endif

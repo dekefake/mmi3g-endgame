@@ -23,10 +23,10 @@ typedef struct QcOwner {
 int starRec_PAL_PosixQueuesGetCurrentMessageNumber(void *q, unsigned int *n);
 int starRec_PAL_PosixQueuesClose(void *q);
 int starRec_PAL_PosixQueuesDestroy(void *q);
-int sQueue_SendClose(QcQueue *o, void *q) __asm__("FUN_000398f0");
-int sMQueue_Close(QcOwner *owner) __asm__("FUN_00039b58");
+int sQueue_SendClose(QcQueue *o, void *q);
+int IPC_ComClose_MQUEUE_QNX(QcOwner *owner);
 
-int sMQueue_Close(QcOwner *owner)
+int IPC_ComClose_MQUEUE_QNX(QcOwner *owner)
 {
     int ret = 0;
     QcQueue *q;

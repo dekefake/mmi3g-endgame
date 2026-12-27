@@ -6,7 +6,7 @@ typedef struct SysCallMgr {
     StarRec_PAL_Mutex mutex;
 } SysCallMgr;
 
-int sSysCallMgr_NextCallId(SysCallMgr *mgr) __asm__("FUN_00034e04");
+int sCounted_Inc(SysCallMgr *mgr);
 
 int SysCallMgr_GetNextCallId(SysCallMgr *mgr, int *id)
 {
@@ -19,7 +19,7 @@ int SysCallMgr_GetNextCallId(SysCallMgr *mgr, int *id)
     } else if (StarRec_PAL_MutexWait(mgr->mutex) != 0) {
         ret = 1;
     } else {
-        *id = sSysCallMgr_NextCallId(mgr);
+        *id = sCounted_Inc(mgr);
         if (StarRec_PAL_MutexSignal(mgr->mutex) != 0) {
             ret = 1;
         }

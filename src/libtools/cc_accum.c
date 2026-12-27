@@ -1,9 +1,9 @@
 #include "cc.h"
 
-extern void cc_sample(CCH *h, long long *time) __asm__("FUN_00029e30");
-extern int microsec_diff(CC *c, long long a, long long b) __asm__("FUN_00029c08");
+extern void cc_sample(CCH *h, long long *time);
+extern int microsec_diff(CC *c, long long a, long long b);
 
-void cc_accum(CCH *h, long long start) __asm__("FUN_00029ed8");
+void cc_accum(CCH *h, long long start);
 
 void cc_accum(CCH *h, long long start)
 {

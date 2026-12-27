@@ -1,7 +1,7 @@
 #include "scp.h"
 
-int sMemMgr_Release(void *o, char *data) __asm__("FUN_00009288");
-int sMemMgr_ReleaseChecked(void *o, char *data) __asm__("FUN_0000b04c");
+int sMemMgr_Release(void *o, char *data);
+int sMemMgr_ReleaseChecked(void *o, char *data);
 
 int sMemMgr_ReleaseChecked(void *o, char *data)
 {

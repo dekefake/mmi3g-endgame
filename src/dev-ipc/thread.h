@@ -27,20 +27,22 @@ typedef struct thread {
     void (*func)(struct thread *thread, void *arg);
 } thread_t;
 
-thread_t *threadCreate(void) __asm__("FUN_0804c300");
-void eventDestroy(event_t *event) __asm__("FUN_0804c340");
-int threadStart(thread_t *thread, void (*func)(thread_t *thread, void *arg), int priority, void *arg) __asm__("FUN_0804c380");
-void threadSetState(thread_t *thread, int state) __asm__("FUN_0804c500");
-void waitUntil(unsigned start, unsigned us) __asm__("FUN_0804c560");
-int channelOpen(unsigned flags) __asm__("FUN_0804c660");
-void channelClose(int chid) __asm__("FUN_0804c760");
-int channelConnect(int chid) __asm__("FUN_0804c840");
-void channelDisconnect(int coid) __asm__("FUN_0804c960");
-int pulseReceive(thread_t *thread, int chid, struct _pulse *pulse, unsigned ms) __asm__("FUN_0804ca40");
-event_t *eventCreate(int coid, int priority) __asm__("FUN_0804cc00");
-void threadAddEvent(thread_t *thread, int coid, int priority) __asm__("FUN_0804cc60");
-int pulseSend(thread_t *thread, event_t *event, int value) __asm__("FUN_0804cda0");
-void threadSleep(unsigned us) __asm__("FUN_0804cea0");
-void threadDestroy(thread_t *thread, unsigned timeout) __asm__("FUN_0804cfc0");
+thread_t *threadCreate(void);
+void eventDestroy(event_t *event);
+int threadStart(thread_t *thread, void (*func)(thread_t *thread, void *arg), int priority, void *arg);
+void threadSetState(thread_t *thread, int state);
+int threadGetState(thread_t *thread);
+int threadSetIOPrivileges(void);
+void waitUntil(unsigned start, unsigned us);
+int channelOpen(unsigned flags);
+void channelClose(int chid);
+int channelConnect(int chid);
+void channelDisconnect(int coid);
+int pulseReceive(thread_t *thread, int chid, struct _pulse *pulse, unsigned ms);
+event_t *eventCreate(int coid, int priority);
+void threadAddEvent(thread_t *thread, int coid, int priority);
+int pulseSend(thread_t *thread, event_t *event, int value);
+void threadSleep(unsigned us);
+void threadDestroy(thread_t *thread, unsigned timeout);
 
 #endif

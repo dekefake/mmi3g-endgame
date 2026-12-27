@@ -6,11 +6,11 @@
 
 #define NOW() ((unsigned)(ClockCycles() >> CLOCKCYCLES_INCR_BIT))
 
-extern int nextCode __asm__("d_08052724");
+static int nextCode;
 
-unsigned cyclesToMs(unsigned cycles) __asm__("FUN_0804dc20");
-unsigned cyclesToUs(unsigned cycles) __asm__("FUN_0804dc80");
-void *threadMain(void *arg) __asm__("FUN_0804d2a0");
+unsigned cyclesToMs(unsigned cycles);
+unsigned cyclesToUs(unsigned cycles);
+void *threadMain(void *arg);
 
 thread_t *threadCreate(void)
 {
@@ -66,6 +66,18 @@ void threadSetState(thread_t *thread, int state)
 {
     if (thread != NULL)
         thread->state = state;
+}
+
+int threadGetState(thread_t *thread)
+{
+    if (thread == NULL)
+        return THREAD_TERMINATED;
+    return thread->state;
+}
+
+int threadSetIOPrivileges(void)
+{
+    return ThreadCtl(_NTO_TCTL_IO, 0);
 }
 
 void waitUntil(unsigned start, unsigned us)

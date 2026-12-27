@@ -7,6 +7,9 @@
 #include "synchronizer.h"
 #include "updatethread.h"
 
+UpdateList updateList;
+pthread_t updateThread;
+
 #define UPDATE_TERMINATED 0
 #define UPDATE_REQUESTED 2
 

@@ -7,8 +7,8 @@ typedef struct HashNode {
     struct HashNode *next;
 } HashNode;
 
-unsigned int sHash_Name(const char *text) __asm__("FUN_000121fc");
-int sHashList_Find(void *self, HashNode *list, const char *name, HashNode **out) __asm__("FUN_00012524");
+unsigned int sHash_Name(const char *text);
+int sHashList_Find(void *self, HashNode *list, const char *name, HashNode **out);
 
 int sHashList_Find(void *self, HashNode *list, const char *name, HashNode **out)
 {

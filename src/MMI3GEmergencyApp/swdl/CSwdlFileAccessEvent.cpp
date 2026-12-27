@@ -22,22 +22,22 @@ CSwdlFileAccessData::~CSwdlFileAccessData()
 {
 }
 
-Int32 CSwdlFileAccessData::getCount() const
+Int32 ISwdlFileAccessData::getCount() const
 {
     return mCount;
 }
 
-Int32 CSwdlFileAccessData::getHandle() const
+Int32 ISwdlFileAccessData::getHandle() const
 {
     return mHandle;
 }
 
-Int32 CSwdlFileAccessData::getType() const
+Int32 ISwdlFileAccessData::getType() const
 {
     return mType;
 }
 
-Int32 CSwdlFileAccessData::getResult() const
+Int32 ISwdlFileAccessData::getResult() const
 {
     return mResult;
 }

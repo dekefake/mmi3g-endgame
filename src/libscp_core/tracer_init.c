@@ -22,11 +22,11 @@ typedef struct Tracer {
 
 static const char kEmpty[] __attribute__((aligned(4))) = "";
 static const char kMode[] __attribute__((aligned(4))) = "crb";
-extern const char kStar[] __asm__("d_000486f4") __attribute__((visibility("hidden")));
-extern const char kMaxValue[] __asm__("d_000486f8") __attribute__((visibility("hidden")));
-extern const char kMaxElemNo[] __asm__("d_00048704") __attribute__((visibility("hidden")));
-extern const char kMaxElemValue[] __asm__("d_00048710") __attribute__((visibility("hidden")));
-extern const char kValue[] __asm__("d_00048720") __attribute__((visibility("hidden")));
+extern const char kStar[] __attribute__((visibility("hidden")));
+extern const char kMaxValue[] __attribute__((visibility("hidden")));
+extern const char kMaxElemNo[] __attribute__((visibility("hidden")));
+extern const char kMaxElemValue[] __attribute__((visibility("hidden")));
+extern const char kValue[] __attribute__((visibility("hidden")));
 
 int ConfigMgr_Init(void **c);
 int ConfigMgr_DeInit(void **c);

@@ -5,7 +5,7 @@ typedef struct NENode {
     struct NENode *next;
 } NENode;
 
-int sNameListE_Find(NENode *list, const char *name, void *out) __asm__("FUN_00031184");
+int sNameListE_Find(NENode *list, const char *name, void *out);
 
 int sNameListE_Find(NENode *list, const char *name, void *out)
 {

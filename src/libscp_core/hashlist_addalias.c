@@ -12,10 +12,10 @@ typedef struct HalList {
     HalNode *head;
 } HalList;
 
-unsigned int sHash_Text(const char *text) __asm__("FUN_0000be80");
-int sHashList2_Find(HalList *l, const char *name, HalNode **out) __asm__("FUN_0000beac");
-int sHashList3_Find(HalList *l, const char *name, HalNode **out) __asm__("FUN_0000bf54");
-int sHashList_AddAlias(HalList *l, const char *name, const char *target) __asm__("FUN_0000c328");
+unsigned int sHash_Text(const char *text);
+int sHashList2_Find(HalList *l, const char *name, HalNode **out);
+int sHashList3_Find(HalList *l, const char *name, HalNode **out);
+int sHashList_AddAlias(HalList *l, const char *name, const char *target);
 
 int sHashList_AddAlias(HalList *l, const char *name, const char *target)
 {

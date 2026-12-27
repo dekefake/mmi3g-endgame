@@ -2,11 +2,11 @@ typedef struct IoBuf { unsigned char *base, *pos; int size; unsigned left; int w
 typedef struct IoState { int p[15]; int w60; } IoState;
 typedef struct Io { int w0[5]; int mode; int w24; IoBuf *buf; int w32[3]; int csize; int fmt; int w52[18]; IoState x; } Io;
 
-extern int io_fmt_default(Io *h) __asm__("FUN_0001ab38");
-extern int io_bom_write(Io *h) __asm__("FUN_0001aa90");
-extern int io_write_header(Io *h) __asm__("FUN_0001ab94");
-extern int io_put_char(Io *h, int c, int *full) __asm__("FUN_0001a6a0");
-extern int io_flush(Io *h, int size, unsigned *n) __asm__("FUN_0001a3c8");
+extern int io_fmt_default(Io *h);
+extern int io_fmt_sync(Io *h);
+extern int io_write_header(Io *h);
+extern int io_put_nl(Io *h, int c, int *full);
+extern int io_count_cb(Io *h, int size, unsigned *n);
 
 int StarRec_IoLinePut(Io *h, const char *s, unsigned *out)
 {
@@ -29,7 +29,7 @@ int StarRec_IoLinePut(Io *h, const char *s, unsigned *out)
     else if (h->csize != 0)
         rc = 8;
     else {
-        rc = io_bom_write(h);
+        rc = io_fmt_sync(h);
         if (rc == 0) {
             rc = io_write_header(h);
             if (rc == 0) {
@@ -46,13 +46,13 @@ int StarRec_IoLinePut(Io *h, const char *s, unsigned *out)
                         } else {
                             (*out)++;
                         }
-                        rc = io_put_char(h, c, &full);
+                        rc = io_put_nl(h, c, &full);
                         if (rc == 0) {
                             if (full != 1) {
-                                rc = io_flush(h, 1, &n);
+                                rc = io_count_cb(h, 1, &n);
                                 total += n;
                                 if (rc == 0) {
-                                    rc = io_put_char(h, c, &full);
+                                    rc = io_put_nl(h, c, &full);
                                     if (rc == 0)
                                         i++;
                                 } else {
@@ -65,7 +65,7 @@ int StarRec_IoLinePut(Io *h, const char *s, unsigned *out)
                     } while (!last && *out < 4096 && rc == 0);
                     if (rc == 0) {
                         if (h->buf->left != 0) {
-                            rc = io_flush(h, 1, &n);
+                            rc = io_count_cb(h, 1, &n);
                             total += n;
                             if (rc != 0)
                                 *out = total;
@@ -99,7 +99,7 @@ int StarRec_IoLinePutUTF16(Io *h, const unsigned short *s, unsigned *out)
     else if (h->csize != 1)
         rc = 8;
     else {
-        rc = io_bom_write(h);
+        rc = io_fmt_sync(h);
         if (rc == 0) {
             rc = io_write_header(h);
             if (rc == 0) {
@@ -116,13 +116,13 @@ int StarRec_IoLinePutUTF16(Io *h, const unsigned short *s, unsigned *out)
                         } else {
                             (*out)++;
                         }
-                        rc = io_put_char(h, c, &full);
+                        rc = io_put_nl(h, c, &full);
                         if (rc == 0) {
                             if (full != 1) {
-                                rc = io_flush(h, 2, &n);
+                                rc = io_count_cb(h, 2, &n);
                                 total += n;
                                 if (rc == 0) {
-                                    rc = io_put_char(h, c, &full);
+                                    rc = io_put_nl(h, c, &full);
                                     if (rc == 0)
                                         i++;
                                 } else {
@@ -135,7 +135,7 @@ int StarRec_IoLinePutUTF16(Io *h, const unsigned short *s, unsigned *out)
                     } while (!last && *out < 4096 && rc == 0);
                     if (rc == 0) {
                         if (h->buf->left != 0) {
-                            rc = io_flush(h, 2, &n);
+                            rc = io_count_cb(h, 2, &n);
                             total += n;
                             if (rc != 0)
                                 *out = total;
@@ -169,7 +169,7 @@ int StarRec_IoLinePutUTF32(Io *h, const int *s, unsigned *out)
     else if (h->csize != 2)
         rc = 8;
     else {
-        rc = io_bom_write(h);
+        rc = io_fmt_sync(h);
         if (rc == 0) {
             rc = io_write_header(h);
             if (rc == 0) {
@@ -186,13 +186,13 @@ int StarRec_IoLinePutUTF32(Io *h, const int *s, unsigned *out)
                         } else {
                             (*out)++;
                         }
-                        rc = io_put_char(h, c, &full);
+                        rc = io_put_nl(h, c, &full);
                         if (rc == 0) {
                             if (full != 1) {
-                                rc = io_flush(h, 4, &n);
+                                rc = io_count_cb(h, 4, &n);
                                 total += n;
                                 if (rc == 0) {
-                                    rc = io_put_char(h, c, &full);
+                                    rc = io_put_nl(h, c, &full);
                                     if (rc == 0)
                                         i++;
                                 } else {
@@ -205,7 +205,7 @@ int StarRec_IoLinePutUTF32(Io *h, const int *s, unsigned *out)
                     } while (!last && *out < 4096 && rc == 0);
                     if (rc == 0) {
                         if (h->buf->left != 0) {
-                            rc = io_flush(h, 4, &n);
+                            rc = io_count_cb(h, 4, &n);
                             total += n;
                             if (rc != 0)
                                 *out = total;

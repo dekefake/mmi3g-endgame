@@ -8,7 +8,7 @@ typedef struct SAMState {
     StarRec_PAL_Sema sema;
 } SAMState;
 
-int sSAM_Restart(SAMState *sam) __asm__("FUN_00020e70") __attribute__((visibility("hidden")));
+int sSAM_Restart(SAMState *sam) __attribute__((visibility("hidden")));
 
 int SAM_Reset(SAMState *s)
 {

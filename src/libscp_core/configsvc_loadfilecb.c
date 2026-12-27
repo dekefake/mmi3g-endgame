@@ -12,8 +12,8 @@ typedef struct LfCall {
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_GetString(void *gcf, const char *name, const char **out);
 int ConfigMgr_LoadFile(void *c, const char *file, const char *prefix);
-int sConfigSvc_SendIdentFVResp(LfSvc *s, void *call, const char *ident, const char *value) __asm__("FUN_000107cc");
-int sConfigSvc_LoadFile(LfSvc *s, LfCall *call) __asm__("FUN_000108c4");
+int sConfigSvc_SendIdentFVResp(LfSvc *s, void *call, const char *ident, const char *value);
+int sConfigSvc_LoadFile(LfSvc *s, LfCall *call);
 
 const char errNone[] __attribute__((aligned(4))) __attribute__((visibility("hidden"))) = "CONFIG_ERROR_NONE";
 static const char msgInvalid[] __attribute__((aligned(4))) = "ConfigSvc_LoadFile_Callback(): invalid message.";

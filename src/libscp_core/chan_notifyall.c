@@ -16,8 +16,8 @@ typedef struct NotifyOwner {
     NotifyData *data;
 } NotifyOwner;
 
-int sNotify_One(NotifyOwner *o, NotifyNode *n, int arg) __asm__("FUN_00009310");
-int sNotify_All(NotifyOwner *o, NotifyNode *skip, int arg) __asm__("FUN_00009504");
+int sNotify_One(NotifyOwner *o, NotifyNode *n, int arg);
+int sNotify_All(NotifyOwner *o, NotifyNode *skip, int arg);
 
 int sNotify_All(NotifyOwner *o, NotifyNode *skip, int arg)
 {

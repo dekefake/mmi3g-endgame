@@ -4,10 +4,10 @@ typedef struct FirTable {
     short *tab;
 } FirTable;
 
-int fir_back(short *x, FirTable *t, unsigned int pos) __asm__("FUN_00025734");
-int fir_fwd(short *x, FirTable *t, unsigned int pos) __asm__("FUN_00025780");
-int fir_back_step(short *x, FirTable *t, unsigned int frac, unsigned int step) __asm__("FUN_000257ca");
-int fir_fwd_step(short *x, FirTable *t, unsigned int frac, unsigned int step) __asm__("FUN_00025820");
+int fir_back(short *x, FirTable *t, unsigned int pos);
+int fir_fwd(short *x, FirTable *t, unsigned int pos);
+int fir_back_step(short *x, FirTable *t, unsigned int frac, unsigned int step);
+int fir_fwd_step(short *x, FirTable *t, unsigned int frac, unsigned int step);
 
 int fir_back(short *x, FirTable *t, unsigned int pos)
 {

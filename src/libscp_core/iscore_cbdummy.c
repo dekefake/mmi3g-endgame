@@ -5,7 +5,7 @@ typedef struct ISCoreDummy {
 } ISCoreDummy;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISCore_CBDummy(ISCoreDummy *c) __asm__("FUN_0002dbd0");
+int sISCore_CBDummy(ISCoreDummy *c);
 
 int sISCore_CBDummy(ISCoreDummy *c)
 {

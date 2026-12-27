@@ -10,7 +10,7 @@ typedef struct ISSpm {
 } ISSpm;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISSpm_Reset(ISSpm *s) __asm__("FUN_00032a6c");
+int sISSpm_Reset(ISSpm *s);
 
 int ISSpm_DeInit(ISSpm **pp)
 {

@@ -28,9 +28,9 @@ int GCFStruct_Init(CheckGcf **gcf);
 int GCFStruct_AddGCFAddr(void **addr, const char *name);
 int GCFStruct_FreeGCFStruct(CheckGcf *gcf);
 int CDispatcher_SendGCFStruct2Router(void *d, CheckGcf *gcf);
-int sISRecognizer_AbortCheck(ISRecognizer *s) __asm__("FUN_000342c4");
-extern const char recognizerName[] __asm__("d_00053dcc") __attribute__((visibility("hidden")));
-extern const char recognizerCheckDsr[] __asm__("d_00053dbc") __attribute__((visibility("hidden")));
+int sISRecognizer_AbortCheck(ISRecognizer *s);
+extern const char recognizerName[] __attribute__((visibility("hidden")));
+extern const char recognizerCheckDsr[] __attribute__((visibility("hidden")));
 
 int sISRecognizer_AbortCheck(ISRecognizer *s)
 {

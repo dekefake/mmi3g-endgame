@@ -15,7 +15,7 @@ typedef struct DisposeOwner {
     Disposer *disposer;
 } DisposeOwner;
 
-void sMsg_Dispose(DisposeOwner *o, DisposeMsg *m) __asm__("FUN_00038400");
+void sMsg_Dispose(DisposeOwner *o, DisposeMsg *m);
 
 void sMsg_Dispose(DisposeOwner *o, DisposeMsg *m)
 {

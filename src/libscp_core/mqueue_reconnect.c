@@ -21,13 +21,13 @@ typedef struct PqOwner {
 int starRec_PAL_PosixQueuesClose(void *q);
 int starRec_PAL_PosixQueuesSend(void *q, int prio, const char *data, unsigned int len);
 int starRec_PAL_PosixQueuesReceive(void *q, unsigned int *len, char *buf, unsigned int size);
-int sQueue_SplitName(char *name, void *arg, char **out, int major, int minor, int mode) __asm__("FUN_000393c8");
-int sQueue_OpenPair(PqPair *p, const char *name) __asm__("FUN_000399ac");
-int sMQueue_Reconnect(PqOwner *owner, void *arg) __asm__("FUN_00039cd8");
+int sQueue_SplitName(char *name, void *arg, char **out, int major, int minor, int mode);
+int sQueue_OpenPair(PqPair *p, const char *name);
+int IPC_ComConnect_MQUEUE_QNX(PqOwner *owner, void *arg);
 extern const char requestConnection[] __attribute__((visibility("hidden")));
 extern const char closeConnection[] __attribute__((visibility("hidden")));
 
-int sMQueue_Reconnect(PqOwner *owner, void *arg)
+int IPC_ComConnect_MQUEUE_QNX(PqOwner *owner, void *arg)
 {
     int ret = 0;
     char *name = NULL;

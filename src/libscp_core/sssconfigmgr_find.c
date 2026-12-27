@@ -13,12 +13,12 @@ typedef struct FrShared {
     SharedConfig *first;
 } FrShared;
 
-extern FrShared *sharedLock __asm__("d_00059c50") __attribute__((visibility("hidden")));
+extern FrShared *sharedLock __attribute__((visibility("hidden")));
 
 int ConfigMgr_Init(void **mgr);
 int ConfigMgr_DeInit(void **mgr);
 int StarRec_PAL_strcmp(const char *a, const char *b);
-int sSSSConfigMgr_Find(const char *name, SharedConfig **out) __asm__("FUN_00021398");
+int sSSSConfigMgr_Find(const char *name, SharedConfig **out);
 
 static __inline__ int sSSSConfigMgr_Search(const char *name, SharedConfig **out)
 {

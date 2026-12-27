@@ -6,8 +6,8 @@ typedef struct ISCoreInt {
     StarRec_PAL_Sema sema;
 } ISCoreInt;
 
-int sISCore_AbortThread(void *arg) __asm__("FUN_0002d62c") __attribute__((visibility("hidden")));
-int sISCore_Interrupt(ISCoreInt *c) __asm__("FUN_0002cf0c");
+int sISCore_AbortThread(void *arg) __attribute__((visibility("hidden")));
+int sISCore_Interrupt(ISCoreInt *c);
 
 int sISCore_Interrupt(ISCoreInt *c)
 {

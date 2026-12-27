@@ -32,8 +32,8 @@ extern int StarRec_LL_deInit(void **list);
 extern int StarRec_PAL_GetEndianess(void);
 extern void *internStarRec_PAL_calloc(int n, int size);
 extern void internStarRec_PAL_free(void *p);
-extern int bstr_read_info(BStr *h) __asm__("FUN_00017e58");
-extern int bstr_read_header(BStr *h, int check) __asm__("FUN_00018264");
+extern int bstr_read_header(BStr *h);
+extern int bstr_load_header(BStr *h, int check);
 
 int StarRec_BStrOpenEx(BStr **out, void *io, int mode, int id, int version, unsigned int check)
 {
@@ -138,9 +138,9 @@ int StarRec_BStrOpenEx(BStr **out, void *io, int mode, int id, int version, unsi
                                             rc = StarRec_BStrReadInt32(h, &tag);
                                             if (rc == 0) {
                                                 if (tag == 0x23232323)
-                                                    rc = bstr_read_info(h);
+                                                    rc = bstr_read_header(h);
                                                 else if (tag == 0x24242424)
-                                                    rc = bstr_read_header(h, check);
+                                                    rc = bstr_load_header(h, check);
                                                 else if (StarRec_IoSeek(h->io, -4, 1) != 0 || StarRec_IoTell(h->io, &h->pos) != 0)
                                                     rc = 12;
                                             }

@@ -7,9 +7,9 @@ typedef struct ByteSrc {
     int cap;
 } ByteSrc;
 
-int sByteSrc_Avail(ByteSrc *s) __asm__("FUN_00022f06");
-char sByteSrc_Next(ByteSrc *s) __asm__("FUN_00022f42");
-int sByteSrc_Read(ByteSrc *s, char *out) __asm__("FUN_00022f70");
+int sMemBuf_ReadI16(ByteSrc *s);
+char sMemBuf_ReadByte(ByteSrc *s);
+int sByteSrc_Read(ByteSrc *s, char *out);
 
 int sByteSrc_Read(ByteSrc *s, char *out)
 {
@@ -27,12 +27,12 @@ int sByteSrc_Read(ByteSrc *s, char *out)
     if (s->cap <= 1) {
         return 9;
     }
-    n = sByteSrc_Avail(s);
+    n = sMemBuf_ReadI16(s);
     if (n <= 0) {
         return 9;
     }
     while (--n != -1) {
-        *out++ = sByteSrc_Next(s);
+        *out++ = sMemBuf_ReadByte(s);
     }
     *out = 0;
     return 0;

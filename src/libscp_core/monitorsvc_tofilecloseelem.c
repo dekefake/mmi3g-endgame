@@ -19,7 +19,7 @@ extern const char monitorFile[] __attribute__((visibility("hidden")));
 
 int StarRec_LL_remove(void *list, void *item);
 int StarRec_PAL_fclose(void *file);
-int sMonitorSvc_ToFileCloseElem(TfMon *m, TfData **pp) __asm__("FUN_00018c04");
+int sMonitorSvc_ToFileCloseElem(TfMon *m, TfData **pp);
 
 int sMonitorSvc_ToFileCloseElem(TfMon *m, TfData **pp)
 {

@@ -9,12 +9,12 @@ typedef struct Io {
     unsigned int pos;
 } Io;
 
-extern int io_mem_read() __asm__("FUN_0001d194") __attribute__((visibility("hidden")));
-extern int io_mem_write() __asm__("FUN_0001d220") __attribute__((visibility("hidden")));
-extern int io_mem_seek() __asm__("FUN_0001d2ac") __attribute__((visibility("hidden")));
-extern int io_mem_getbase() __asm__("FUN_0001d308") __attribute__((visibility("hidden")));
-extern int io_mem_getptr() __asm__("FUN_0001d334") __attribute__((visibility("hidden")));
-extern int io_init(Io *h, unsigned int mode, int flags) __asm__("FUN_0001adcc");
+extern int io_mem_read() __attribute__((visibility("hidden")));
+extern int io_mem_write() __attribute__((visibility("hidden")));
+extern int io_mem_seek() __attribute__((visibility("hidden")));
+extern int io_mem_getbase() __attribute__((visibility("hidden")));
+extern int io_mem_getptr() __attribute__((visibility("hidden")));
+extern int io_init(Io *h, unsigned int mode, int flags);
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void internStarRec_PAL_free(void *p);
 

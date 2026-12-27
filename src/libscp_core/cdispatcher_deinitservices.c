@@ -50,7 +50,7 @@ typedef struct DsDisp {
 
 int SSSConfigMgr_Free(void **c);
 int GCFParse_FreeGCFStruct(void *parser, void *gcf);
-int sCDispatcher_DeInitServices(DsDisp *d) __asm__("FUN_00012868");
+int sCDispatcher_DeInitServices(DsDisp *d);
 
 static const char configFreeFailed[] __attribute__((aligned(4))) = "sCDispatcher_DeInitServices(): SSSConfigMgr_Free() failed.";
 static const char compDeInitFailed[] __attribute__((aligned(4))) = "sCDispatcher_DeInitServices(): svcCompDeInit() failed.";

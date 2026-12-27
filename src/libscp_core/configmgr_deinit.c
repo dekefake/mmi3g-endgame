@@ -19,8 +19,8 @@ typedef struct DiMgr {
     DiNode *list;
 } DiMgr;
 
-int sConfig_RemoveSection(DiMgr *o, const char *key) __asm__("FUN_0000e6a0");
-int sL3_Free(DiNode **l) __asm__("FUN_0000df2c");
+int sConfig_RemoveSection(DiMgr *o, const char *key);
+int sL3_Free(DiNode **l);
 int ConfigMgr_DeInit(DiMgr **pm);
 
 int ConfigMgr_DeInit(DiMgr **pm)

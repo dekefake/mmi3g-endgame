@@ -44,24 +44,24 @@ typedef struct smart_value {
     unsigned char reserved;
 } smart_value_t;
 
-const char *eidePowerModeName(unsigned mode) __asm__("FUN_0804dcf0");
-int eideClose(eide_t *eide) __asm__("FUN_0804dd3c");
-void eideReopen(eide_t *eide) __asm__("FUN_0804dd80");
-int eideOpen(eide_t *eide, const char *path, int retries) __asm__("FUN_0804dddc");
-int eideSetPowerMode(eide_t *eide, unsigned mode) __asm__("FUN_0804de98");
-int eideGetPowerMode(eide_t *eide, unsigned *mode) __asm__("FUN_0804df94");
-int eideGetTemperature(eide_t *eide, int *temp) __asm__("FUN_0804e0a4");
-int eideReadSmartData(eide_t *eide, void *buf, unsigned size) __asm__("FUN_0804e180");
-int eideGetSmartStatus(eide_t *eide, int *failing) __asm__("FUN_0804e238");
-int eideReadModel(eide_t *eide, char *buf, unsigned size) __asm__("FUN_0804e2e0");
-int eideReadSerial(eide_t *eide, char *buf, unsigned size) __asm__("FUN_0804e394");
-int eideReadFirmware(eide_t *eide, char *buf, unsigned size) __asm__("FUN_0804e448");
-int eideFindSmartAttr(unsigned id, const void *data, unsigned size, smart_value_t *value) __asm__("FUN_0804e4fc");
-int eideDiagnostics(eide_t *eide, unsigned *result) __asm__("FUN_0804e5a4");
-int eideSmartDiagnostics(eide_t *eide, int test, unsigned *result) __asm__("FUN_0804e6ac");
-int eideReadSmartThresholds(eide_t *eide, void *buf, unsigned size) __asm__("FUN_0804e7d4");
-int eideReadSmartLog(eide_t *eide, unsigned sector, void *buf, unsigned size) __asm__("FUN_0804e904");
-int eideIdentify(eide_t *eide, void *buf, unsigned size) __asm__("FUN_0804ea44");
-int eideGetApmLevel(eide_t *eide, int *level) __asm__("FUN_0804eb78");
+const char *eidePowerModeName(unsigned mode);
+int eideClose(eide_t *eide);
+void eideReopen(eide_t *eide);
+int eideOpen(eide_t *eide, const char *path, int retries);
+int eideSetPowerMode(eide_t *eide, unsigned mode);
+int eideGetPowerMode(eide_t *eide, unsigned *mode);
+int eideGetTemperature(eide_t *eide, int *temp);
+int eideReadSmartData(eide_t *eide, void *buf, unsigned size);
+int eideGetSmartStatus(eide_t *eide, int *failing);
+int eideReadModel(eide_t *eide, char *buf, unsigned size);
+int eideReadSerial(eide_t *eide, char *buf, unsigned size);
+int eideReadFirmware(eide_t *eide, char *buf, unsigned size);
+int eideFindSmartAttr(unsigned id, const void *data, unsigned size, smart_value_t *value);
+int eideDiagnostics(eide_t *eide, unsigned *result);
+int eideSmartDiagnostics(eide_t *eide, int test, unsigned *result);
+int eideReadSmartThresholds(eide_t *eide, void *buf, unsigned size);
+int eideReadSmartLog(eide_t *eide, unsigned sector, void *buf, unsigned size);
+int eideIdentify(eide_t *eide, void *buf, unsigned size);
+int eideGetApmLevel(eide_t *eide, int *level);
 
 #endif

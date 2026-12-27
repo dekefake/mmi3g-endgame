@@ -37,10 +37,10 @@ typedef struct smart_info {
     int temp;
 } smart_info_t;
 
-int smartReadAttr(unsigned id, void *raw, unsigned format, unsigned *value, const void *data, unsigned size) __asm__("FUN_0804ebc8");
-int smartReadInfo(eide_t *eide, smart_info_t *info) __asm__("FUN_0804eca0");
-int smartCheckAbove(unsigned warn, unsigned crit, unsigned value, unsigned warnBit, unsigned critBit, unsigned *alarms) __asm__("FUN_0804f1a8");
-int smartCheckBelow(unsigned warn, unsigned crit, unsigned value, unsigned warnBit, unsigned critBit, unsigned *alarms) __asm__("FUN_0804f1f4");
-int smartCheckLimits(smart_info_t *info, int *failing) __asm__("FUN_0804f240");
+int smartReadAttr(unsigned id, void *raw, unsigned format, unsigned *value, const void *data, unsigned size);
+int smartReadInfo(eide_t *eide, smart_info_t *info);
+int smartCheckAbove(unsigned warn, unsigned crit, unsigned value, unsigned warnBit, unsigned critBit, unsigned *alarms);
+int smartCheckBelow(unsigned warn, unsigned crit, unsigned value, unsigned warnBit, unsigned critBit, unsigned *alarms);
+int smartCheckLimits(smart_info_t *info, int *failing);
 
 #endif

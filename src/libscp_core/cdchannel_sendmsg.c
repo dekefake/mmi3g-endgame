@@ -2,7 +2,7 @@
 
 int MsgQueue_SendMsg(MsgQueue *queue, void *msg, int timeout);
 
-int sCDChannel_SendMsg(CDChannel *chan, void *msg) __asm__("FUN_00011c20");
+int sCDChannel_SendMsg(CDChannel *chan, void *msg);
 
 int sCDChannel_SendMsg(CDChannel *chan, void *msg)
 {
