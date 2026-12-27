@@ -4259,10 +4259,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   pointer (7 references, 7 insns) and the loaded `m_x` and takes the pointer first; a life one insn longer would turn it. The pointer
   formed ahead of the label gives the right registers there but swaps the loop's constants 136 and 192. Ruled out: all orders
   of the four loads and two sums with the label formed first, pointer and reference locals, `operator+`, member stores.
-- `0929496c` (`CGMapNameLine::releaseImages`): one instruction. With `element->m_letters[i].m_…` written out at each use (no `letter`
-  reference) every register is right; the original fills the delay slot of the `m_target.image()` test (`mov r9,r1`) and ours does not.
-  Ruled out: nested or swapped tests, loop forms, a named target, helpers for the length test, index types.
-  The branch right after it does get the same instruction in its slot, so liveness of `r1` is not the reason.
 - `092ae0c8` (`CGFaceRenderer::drawShadow`): the original keeps the address of the rotation matrix in a register and reloads the address of
   the matrix product function at each call, ours does it the other way round, which costs four bytes of frame. Ruled out: rotation as member or
   reference, named or temporary corners, assigned or constructed window positions, all single flags.

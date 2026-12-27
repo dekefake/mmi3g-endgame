@@ -15291,3 +15291,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   prints the heuristics.
   The same reading backwards tells which tested value was a local pointer: compare the two `bt`/`bt.s` forms of a chain of
   null tests one by one (`respIntegrityVersionRead`: the value, not the list entry).
+  A pointer read through an accessor that returns it has the hint too; `int isEmpty() { return image() == 0; }` does not
+  (`CGMapNameLine::releaseImages`).
