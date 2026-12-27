@@ -1358,8 +1358,14 @@ they wait for a separate agent with a fresh approach.
   movt` comes only from a `static inline nvrm_ioctl(fd, cmd, p, n, out, extra)` that returns 1 on devctl < 0 and
   memcpys `extra` bytes when non-zero, called with `out = 0, extra = 0`; the `mov #0; tst` lookup from a `static
   inline nvrm_find(id, dev)` returning the node or 0. The RM control senders `FUN_0815b5a0`/`FUN_0815b940` use the
-  same shape but dispatch through `braf` tables with case code in the .S data; they and `FUN_08159c00`,
-  `FUN_0815a4a0` (large) stay in asm.
+  same shape but dispatch through `braf` tables with case code in the .S data;
+  they stay in asm.
+- Parked: `FUN_0815a4a0` (`park/nvrm_alloc.cc`, the resource-manager alloc): right size, calls, branches and stack
+  slots; registers and the order of a few loads in cases 9 to 11 differ. Reload picks its registers in rotation from the
+  set the whole function needs; the firmware's `clrt; movt r0; mov.l r0,@r8` in case 2 fits the set r0-r2, the draft
+  also needs r3 for `cached |= ((*attr >> 25) & 3) == 1` and for `pg = addr - base` in case 6/13. A separate local for
+  the first clears that one; about 140 type, order and one/two-step forms of `off`, `base` and `pg` do not clear the
+  second without changing the size, and neither do the case 9 to 11 orders.
 - Parked: **Hard-parked.** Rounds h1, h2, h4, h6, h7, h8, h10. `FUN_0815b5a0` (query, 0x815b5a0-0x815b940) and `FUN_0815b940` (program, 0x815b940-0x815bc20, before
   `nvrm_client.cc`), the RM control senders `(client, object, cmd, params)`, first draft `park/nvrm_control.cc` (both
   in one file; score each alone, query 323 of ~460, program 204 of 384). `getExtraParamSize` gives the parameter size
