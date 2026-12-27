@@ -3870,8 +3870,9 @@ Parked functions, with the best attempt and what was ruled out:
   appearance and the maneuver, swap registers; returning from an inline search fixes both and drops the separate result).
 - Parked in `CGMapJVView`: `080c1884` (`createJunctions`: same structure; the tile and scene addresses are spilled differently,
   `(m_tiles + i)->` comes nearest).
-- Parked in the 3D segments: `080c5704` (`CG3dPolyline::draw`: the original walks `this` with `@r1+` over the vertices and the
-  amount and passes a second copy of it), `080c6aa0` (`CG3dJVSymbolicDoubleExit` constructor, 4 of 262: `m_tunnel(0)` in the
+- Parked in the 3D segments: `080c5704` (`CG3dPolyline::draw`, 3 of 21: inline accessors for the
+  vertices, amount, colour and length give the walk over `this`; left: the stack store of `this` and `fmov fr5,fr4` ahead of the load
+  of the length), `080c6aa0` (`CG3dJVSymbolicDoubleExit` constructor, 4 of 262: `m_tunnel(0)` in the
   initialiser list and `m_tunnel`, `m_ba0`, `m_isCalculated` cleared again behind the corners, which come in the order 0, 2, 3, 4, 5, 1,
   before the curves; left: the store to corner 1 one instruction later and the offset 3032 loaded ahead of the three). Ruled out:
   argument and member orders, local copies, helpers. `CG3dJVSymbolicTurn::calculate` needed strict aliasing.
