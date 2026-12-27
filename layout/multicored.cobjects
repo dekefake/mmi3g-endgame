@@ -51,3 +51,4 @@ split src/multicored/out_buffer.c
 split src/multicored/io_stat.c
 split src/multicored/io_read_reply.c
 split src/multicored/io_devctl.c
+split src/multicored/conn_demux.c
