@@ -13525,3 +13525,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   condition in its body that is always true but only a later pass knows it: `if (ret == 0) break;` on a `ret` that only the
   code behind the loop changes. The branch costs nothing in the output, but keeps PRE from anticipating the call address,
   so loop.c hoists all of them (dev-sysregs `fpga_attach`).
+- **Cold blocks behind a function in another order, and no arm swap moves them**: how a search loop is left decides which blocks end a
+  trace in bb-reorder. In `while (1) { if (cur != end) { if (cur->used == 0) { ...; continue; } goto done; } at_end = 1; break; } done:`
+  the `goto` out of the found arm gives another order than `break` there (multicored `log_next_buffer`).
