@@ -14972,3 +14972,9 @@ source indexes with the variable although its value is known there (`if (i == 2)
   jump between them is threaded away later, but at gcse two computations reach the second block, and classic gcse shares only one that is alone.
 - **`mov.l @(24,r10),r2; ...; mov r2,r4` where ours loads the object straight into `r4`**: the test on its character array ahead is `*object->m_text`, not
   `object->m_text[0]`. (both `CLwtTryBestMatchPlus::handleRequest`)
+- **The spill slots of the scalars are in another order, a value set in the first line behind ones set later**: slots go by pseudo number, that is by declaration. The
+  variables are declared together at the top (`int length; int distance; int isFound = 0;`), C style.
+- **A loop whose test stays at the top and whose invariants stay inside**: it is a `goto` back to a label ahead of the `if`; any loop statement is rotated or gets its
+  addresses hoisted. **A load from a table ahead of a store to a spill slot**: read the `const` table by its name (`limits[level].m_maximum`), through a pointer it conflicts.
+- **`&object.m_member` formed anew (`mov.w =900`) behind a call that took `&object`, ours adds 12 to the kept address**: end the cse path between them, here with a dead
+  `x = y ? 0 : -1;` of a variable set again later. A dead `if (y) x = 0;` does not do it. (all `startNetMatch`, 328 to 0)
