@@ -47,9 +47,9 @@ typedef struct {
     DisplayUpdate *displays;
 } UpdateList;
 
-extern UpdateList updateList __asm__("d_080586a0");
-extern void (*updateCallback)(int display) __asm__("d_08054400");
-extern pthread_t updateThread __asm__("d_080586a8");
+extern UpdateList updateList;
+extern void (*updateCallback)(int display);
+extern pthread_t updateThread;
 
 #define exchangeUids(displayable, a, b)                                     \
     do {                                                                    \
@@ -75,7 +75,7 @@ extern pthread_t updateThread __asm__("d_080586a8");
             exchangeUids(displayable, 1, 2);                                \
     } while (0)
 
-void *runUpdateThread(void *arg) __asm__("FUN_0804cde8");
+void *runUpdateThread(void *arg);
 
 static inline void waitForUpdates(void)
 {

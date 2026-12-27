@@ -1,5 +1,13 @@
 #include "surfacecache.h"
 #include "hblog.h"
+
+static int cachedMemory = 0;
+static int usedMemory = 0;
+static int cacheCount = 0;
+static int memoryLimit = 0;
+static CacheMode cacheMode = CACHE_NORMAL;
+static char statusBuffer[0x2000];
+static CacheEntry cache[CACHE_ENTRIES];
 #include <stdlib.h>
 #include <string.h>
 

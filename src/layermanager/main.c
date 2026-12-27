@@ -6,6 +6,7 @@
 #include <sys/dispatch.h>
 #include <sys/iofunc.h>
 #include <sys/neutrino.h>
+#include <sys/slog.h>
 #include <sys/stat.h>
 #include <sys/trace.h>
 #include <unistd.h>
@@ -17,15 +18,39 @@
 #include "splashscreen.h"
 #include "surfacecache.h"
 
-extern char deviceName[256] __asm__("d_080542cc");
-extern Chip graphicChip __asm__("d_080543cc");
-extern int maxMemory __asm__("d_080543d0");
-extern CacheMode surfaceCacheMode __asm__("d_080543d4");
-extern int signals[] __asm__("d_080543dc");
-extern char splashScreen[256] __asm__("d_0805ae14");
-extern char *const optionNames[] __asm__("d_080518a0");
+HbSlogConfig hb_slog_config = { _SLOG_INFO, 0 };
+char deviceName[256] = "/dev/layermanager";
+Chip graphicChip = CHIP_UNKNOWN;
+int maxMemory = 0x2000000;
+CacheMode surfaceCacheMode = CACHE_NORMAL;
+int debugOutput = 0;
+int signals[] = { SIGTERM, SIGINT, SIGHUP, SIGALRM, SIGQUIT, SIGABRT, 0 };
+char statusText[16384];
+IntMap *pendingReplies;
+extern char splashScreen[256];
+static char *const optionNames[] = {
+    "deviceName",
+    "splashScreen",
+    "graphicChip",
+    "reserveLayerForCid",
+    "profile",
+    "lastAvailableLayer",
+    "disableBackground",
+    "disableMerge",
+    "maxMemory",
+    "cacheMode",
+    "maxDisplays",
+    "updatePriority",
+    "setZone",
+    "memOpt",
+    "debugOpt",
+    "useDummySplash",
+    NULL
+};
 
-int main(int argc, char **argv) __asm__("main");
+#include "resmgr.c"
+#include "datawrite.c"
+#include "devctl.c"
 
 static inline int splitPair(char *text, int *first, int *second)
 {

@@ -2,128 +2,31 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 . "$root/tools/fw.sh" "${2:?usage: build.sh <outdir> <firmware>}"
+. "$root/tools/qnxlink.sh"
 fw_place mnt/ifs-root/usr/bin/layermanager
-ifs=$root/firmware/${FW_TREE}ifs-root_41
-original=$ifs/mnt/ifs-root/usr/bin/layermanager
-sdk=$("$root/tools/qnxsdk.sh")
+src=$root/src/layermanager
 out=${1:?usage: build.sh <outdir> <firmware>}
-gen=$out/gen
-image=$out/image
-link=$root/layout/layermanager.link
-cobjects=$root/layout/layermanager.cobjects
-bu=$BINUTILS_2_16_1
-as=("$bu/gas/as-new" -little)
-ld=$bu/ld/ld-new
 
 rm -rf "$out"
-mkdir -p "$out/units" "$out/c" "$out/objs"
+mkdir -p "$out"
 cd "$out"
 
-variant=(--defsym VARIANT_a=1 --defsym VARIANT_le=1 --defsym VARIANT_startup=1)
-pic=(--defsym __PIC__=1)
-sdk_obj() {
-    local name=$1 abs=$2 note=$3
-    shift 3
-    if [ "$note" = nonote ]; then
-        sed '/^\t\.section \.note,/{N;d}' "$sdk/$name.s" > "$name.s"
-    else
-        cp "$sdk/$name.s" "$name.s"
-    fi
-    "${as[@]}" "$@" -o "$name.o" "$name.s"
-    if [ "$abs" = abs ]; then
-        sh4-unknown-linux-gnu-objcopy --add-symbol '*ABS*=0,local' "$name.o"
-    fi
-}
-sdk_obj crt1 abs nonote "${variant[@]}"
-sdk_obj crti - nonote "${pic[@]}" "${variant[@]}" --defsym SHARED=1
-sdk_obj crtn - nonote "${pic[@]}" "${variant[@]}" --defsym SHARED=1
-sdk_obj crtbegin abs nonote "${pic[@]}" "${variant[@]}" --defsym SHARED=1
-sdk_obj crtend abs nonote "${pic[@]}" "${variant[@]}" --defsym SHARED=1
+qnx_crt nonote
+qnx_stub - libgf.so.1 libimg.so.1 libsocket.so.2 libecpp-ne.so.4 libc.so.2
 
-: > members.txt
-: > cobjects.txt
-: > extern.txt
-: > placement.txt
-: > cplace.txt
-qnxdefs=(-D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__)
-inc=$QNX_INCLUDE
-lmflags=(-Os -fno-omit-frame-pointer -fno-strict-aliasing -fno-unit-at-a-time -fno-crossjumping -fno-rerun-cse-after-loop)
-while read -r addr src rest; do
-    case $addr in ''|'#'*) continue ;; esac
-    name=c_$addr
-    sections=
-    flags=
-    for f in $rest; do
-        case $f in
-            .*=*) sections+=" $f" ;;
-            *) flags+=" $f" ;;
-        esac
-    done
-    src=${src//\$OPENQNX/$OPENQNX}
-    case $src in /*) path=$src ;; *) path=$root/$src ;; esac
-    [ -n "$flags" ] || flags="${lmflags[*]}"
-    cc=$GCC_3_4_4/gcc
-    cflags=()
-    for f in $flags; do
-        case $f in
-            -gcc=2.95) cc=$GCC_2_95_3/gcc ;;
-            *) cflags+=("$f") ;;
-        esac
-    done
-    case $path in
-        *.cc) cflags=(-nostdinc -nostdinc++ -I"$inc/cpp/c" -I"$inc/cpp" -I"$inc" "${cflags[@]}") ;;
-        *) cflags=(-nostdinc -I"$inc" -D__LANGUAGE_C -D_LANGUAGE_C "${cflags[@]}") ;;
-    esac
-    "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore "${qnxdefs[@]}" -I"$(dirname "$path")" "${cflags[@]}" \
-        -S -o "c/$name.s" "$path"
-    "${as[@]}" --isa=sh2a-or-sh4 --no-pad-sections -o "c/$name.o" "c/$name.s"
-    sh4-unknown-linux-gnu-objcopy -R .comment -R .ident "c/$name.o"
-    echo "$name c/$name.o $addr$sections" >> cplace.txt
-done < <(cat "$cobjects" 2>/dev/null || true)
-if [ -s cplace.txt ]; then
-    python3 -I "$root/tools/cplace.py" "$link" cplace.txt c
-    while read -r name obj rest; do
-        grep '^object ' "c/$name.place" >> cobjects.txt
-        awk '$1=="place" {print $2, $3, $4}' "c/$name.place" >> placement.txt
-        echo "$name $obj" >> members.txt
-        awk '$1=="extern" {print $2, $3}' "c/$name.place" >> extern.txt
-        ln -sf "$out/$obj" objs/
-    done < cplace.txt
-fi
-order=$(python3 -I "$root/tools/link_order.py" "$link" cobjects.txt members.txt link.txt)
-"$root/tools/fwasm.sh" "$original" layermanager link.txt "$out"
-shopt -s nullglob
-objs=(c/*.o)
-: > defined.txt
-: > undefined.txt
-if [ ${#objs[@]} -gt 0 ]; then
-    python3 -I "$root/tools/pss_alias.py" placement.txt extern.txt "${objs[@]}" | while read -r o args; do
-        sh4-unknown-linux-gnu-objcopy $args "$o"
-    done
-    sh4-unknown-linux-gnu-nm --defined-only "${objs[@]}" | awk 'NF==3 {print $3}' | sort -u > defined.txt
-    sh4-unknown-linux-gnu-nm -u "${objs[@]}" | awk 'NF==2 {print $2}' | sort -u > undefined.txt
-fi
-sort -u extern.txt | awk 'NR==FNR {def[$1]=1; next} FILENAME=="undefined.txt" {und[$1]=1; next} ($1 in und) && !($1 in def)' \
-    defined.txt undefined.txt - > need.txt
-python3 "$root/tools/linkasm.py" --objects objs --placement placement.txt --need-file need.txt \
-    "$image" "$gen" link.txt units
-for u in units/unit*.s; do
-    "${as[@]}" --isa=sh2a-or-sh4 --no-pad-sections -o "${u%.s}.o" "$u"
+objs=()
+for f in main display displayable videolayermoved layerposition videolayerposition buffers alphasurface \
+    mergedisplayable layersurface calculatebounds initdisplayable insertdisplayable assignsurfaces \
+    assignlayers chipsetup initgf triggerupdate updatelayer lifecycle swapbuffers framebuffer show \
+    settings dump options updatethread splashscreen list intmap parseoption blendargb1555 \
+    blendbgra8888 blendargb8888 blendrgba5551 blendargb8888alpha snapshot displaysnapshot \
+    imageformat synchronizer surfacecache hblog globals
+do
+    qnx_cc -m4 sh2a-or-sh4 "$src/$f.c" -Os -fno-omit-frame-pointer -fno-strict-aliasing -fno-unit-at-a-time \
+        -fno-crossjumping -fno-rerun-cse-after-loop -ffunction-sections -fdata-sections
+    objs+=("$f.o")
 done
 
-for l in usr/lib/libgf.so.1 usr/lib/libimg.so.1 usr/lib/libsocket.so.2 lib/libecpp-ne.so.4; do
-    python3 "$root/tools/soshdr.py" --sizes-from "$original" "$ifs/mnt/ifs-root/$l" "$(basename "$l")"
-done
-python3 "$root/tools/soshdr.py" --sizes-from "$original" "$ifs/proc/boot/libc.so.2" libc.so.2
-
-inputs=()
-for x in $order; do
-    case $x in
-        @LIBS) inputs+=(libgf.so.1 libimg.so.1 libsocket.so.2 libecpp-ne.so.4 libc.so.2) ;;
-        *) inputs+=("$x") ;;
-    esac
-done
-roots=$(sed -n 's/^\(__unit[0-9]*_[a-z]*\):$/-u \1/p' units/unit*.s)
-"$ld" -EL -m shlelf_nto -dynamic-linker /usr/lib/ldqnx.so.2 -z now -z nocombreloc --gc-sections $roots -o layermanager.elf \
-    crt1.o crti.o crtbegin.o "${inputs[@]}" crtend.o crtn.o
+qnx_link layermanager.elf --gc-sections "${objs[@]}" \
+    libgf.so.1 libimg.so.1 libsocket.so.2 libecpp-ne.so.4 libc.so.2
 "$root/tools/mkifs_strip.py" --paddr $fw_paddr --size $fw_size --fill-bss layermanager.elf layermanager
