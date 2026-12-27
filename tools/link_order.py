@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Merge C object lines into a link description in .text order and print the link line's input order: units and
-objects alternate. An object named @X stands for whatever the build script links there (a library, say)."""
+objects alternate. An object named @X stands for whatever the build script links there (a library, say). A data-only
+object with an empty .text range goes ahead of what else starts at that address."""
 import sys
 
 
@@ -10,12 +11,13 @@ def main():
     objs = [l for l in lines if l.startswith("object ")]
     objs += [l for l in open(extra).read().splitlines() if l.startswith("object ")]
 
-    def text_start(line):
+    def position(line):
         p = line.split()
-        spans = dict(zip(p[2::3], p[3::3]))
-        return int(spans.get(".text", p[3]), 16)
+        spans = {s: (int(a, 16), int(b, 16)) for s, a, b in zip(p[2::3], p[3::3], p[4::3])}
+        start, end = spans.get(".text", (int(p[3], 16), None))
+        return start, p[1].startswith("@") or start != end
 
-    objs.sort(key=text_start)
+    objs.sort(key=position)
     with open(out, "w") as f:
         done = False
         for l in lines:
