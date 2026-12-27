@@ -9,7 +9,6 @@ import org.dsi.ifc.base.DSINonFatalException;
 import org.dsi.ifc.media.DSIMedia;
 import org.dsi.ifc.media.EntryInfo;
 import org.dsi.ifc.media.ListEntry;
-import de.audi.tghu.media.app.ATIPServices;
 import de.audi.atip.hmi.model.ButtonListener;
 import de.audi.tghu.media.app.MediaSource;
 import de.audi.tghu.media.app.MediaPlayer;
@@ -20,8 +19,6 @@ public class AudioStreamContent extends AbstractMultiMediaContent
 {
     private static final int BLUETOOTH = 11;
     private static final int ANDROID_AUTO = 12;
-    private static final int TEXT_EXTERNAL_SOURCE = 27193;
-    private static final int TEXT_EXTERNAL_SOURCE_BASIC = 27199;
     private final ButtonListener btKeys = new BtKeys();
     private boolean seekHeld;
     private String trackTitle = "";
@@ -137,7 +134,7 @@ public class AudioStreamContent extends AbstractMultiMediaContent
         if (this.isPlayer() && title.length() > 0) {
             super.modelBank.ipodTitleLabel.setText(title + "\n" + (artist == null || artist.length() == 0 ? "-" : artist) + "\n" + (album == null || album.length() == 0 ? "-" : album));
         } else {
-            super.modelBank.ipodTitleLabel.setText(ATIPServices.getHMIService().getText(super.mediaPlayer.getConfiguration().isBasicVariant() ? TEXT_EXTERNAL_SOURCE_BASIC : TEXT_EXTERNAL_SOURCE));
+            super.modelBank.ipodTitleLabel.setText("");
         }
         final boolean aa = super.source == ANDROID_AUTO;
         super.modelBank.trackNameLabel.setText(this.isPlayer() ? (aa && title.length() == 0 ? "Android Auto" : title) : "");
