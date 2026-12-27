@@ -7,6 +7,7 @@
 extern int consoleChar __asm__("d_080997e8");
 int mcRootWarned __asm__("d_0809a928") = 0;
 int mcOpenWarned __asm__("d_0809a924") = 0;
+int lineLen __asm__("d_0809a920") = 0;
 int mcStop __asm__("d_0809a91c") = 0;
 int consoleFd __asm__("d_0809a918") = -1;
 unsigned mcNow(void) __asm__("FUN_0806f120");

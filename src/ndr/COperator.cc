@@ -2,17 +2,6 @@
 /* asmtree-syms: _ZTV9COperator=0x08097af8 _ZN9COperatorC1EiPKcS1_S1_=0x08088c74 _ZN9COperatorD1Ev=0x08088abc _ZN9COperatorD0Ev=0x08088a74 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x0804643c _ZN5TListIP10CIOSObjectED1Ev=0x08046194 _ZN5TListIP10CIOSObjectE3addEiS1_=0x08046334 _ZN10CComponentC2EiPKcS1_S1_=0x080896d4 _ZN10CComponentD2Ev=0x08089700 _ZN5TListIP10CIOSObjectE5countEv=0x08045b0c _ZN5TListIP10CIOSObjectE5objAtEi=0x08045b1c _ZN5TListIP10CIOSObjectE5keyAtEi=0x08046754 _ZN5TListIP10CIOSObjectE5clearEv=0x08046154 */
 #include "CDiagState.h"
 
-int COperator::addOperand(CIOSObject *o)
-{
-    o->addListener(this, -1);
-    return mArgs.add(o->id(), o);
-}
-
-void COperator::addOperator(int op)
-{
-    mArgs.add(op, this);
-}
-
 const char *CComponent::className()
 {
     const char *n = componentClass.mName;
@@ -154,6 +143,17 @@ CValue &COperator::vAbs(CArgList *args)
 
 COperator::~COperator()
 {
+}
+
+void COperator::addOperator(int op)
+{
+    mArgs.add(op, this);
+}
+
+int COperator::addOperand(CIOSObject *o)
+{
+    o->addListener(this, -1);
+    return mArgs.add(o->id(), o);
 }
 
 COperator::COperator(int id, const char *name, const char *b, const char *c)

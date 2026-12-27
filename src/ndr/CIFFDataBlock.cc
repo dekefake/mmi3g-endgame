@@ -20,8 +20,12 @@ CIFFDataBlock::CIFFDataBlock()
     mCur = 0;
 }
 
-CIFFDataBlock::~CIFFDataBlock()
+float CIFFDataBlock::GetFloat()
 {
+    float f;
+    unsigned long v = GetULong();
+    memcpy(&f, &v, 4);
+    return f;
 }
 
 int CIFFDataBlock::CreateForCoding(void *buf, unsigned long size)
@@ -113,12 +117,8 @@ unsigned long CIFFDataBlock::GetULong()
     return 0;
 }
 
-float CIFFDataBlock::GetFloat()
+CIFFDataBlock::~CIFFDataBlock()
 {
-    float f;
-    unsigned long v = GetULong();
-    memcpy(&f, &v, 4);
-    return f;
 }
 
 unsigned long iffChecksum(const void *p, unsigned long size, int swap)
