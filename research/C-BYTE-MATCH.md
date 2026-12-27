@@ -15224,3 +15224,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   test, `result = read(); if (result <= 0) return result - 100; count = result;` (`CTmcTextDecoder::writeMessage`, 96 to 35).
 - **Reload registers rotate from a few initial assignments on**: permute them together with the loop's own start value, `a = 0; b = 1; i = n - 1; c = -1; for (; ...)`
   (same function, 24 to 0).
+- **A spilled variable is loaded behind the stores to a local object, ours moves the load up between them**: the object is written through a reference local
+  (`CEvent &failure = event;`). Two named objects never conflict for the scheduler, a reference does (`CHBLogFuncMethod::processEvent`).
