@@ -13546,3 +13546,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   on a spilled `n` does it, because the jump pass puts `n = c` between the test's operands and the branch; `n = c; if (a) n = b;` does not.
 - **A zero store comes from the wrong one of two zeroed registers**: cse uses the variable whose last mention is latest. A dead assignment near the end
   (`err = SemaWait(..);` before `return handle;`) moves that choice and leaves no code.
+- **Two `add #1` on a string length that folds into `add #2`**: the first `strlen(a) + 1` went into a variable (`len = strlen(a) + 1; len += strlen(b);
+  calloc(len + 1, 1)`).
+- **A load stays behind a flag store and lands in the delay slot**: the flag is a bit-field member (`x.opened = 1`), whose store conflicts with other
+  loads; `|= 1` and `&= ~1` do not (PSSBSSProcess `RcCtrl_GcfMsgMgr_Event_ServiceConnectCB`).

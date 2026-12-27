@@ -58,6 +58,7 @@
 0804e000 src/PSSBSSProcess/VCard_GcfMsgMgr_Call_RecvAcceptCB.c
 0804e1c8 src/PSSBSSProcess/VCard_DASetEventDestination_Call.c
 0804e30c src/PSSBSSProcess/sVCard_DASetEventDest_callDataCompFunc.c
+0811c974 src/PSSBSSProcess/RcCtrl_GcfMsgMgr_Event_ServiceConnectCB.c
 08151344 src/PSSBSSProcess/sNetAccess_ProcessThread.c
 0804e368 src/PSSBSSProcess/sVCard_DASetEventDest_respDataDecompFunc.c
 0804e3ec src/PSSBSSProcess/VCard_BssOppOpen_Call.c
@@ -2459,6 +2460,7 @@
 08156858 src/PSSBSSProcess/sSimService_ClientCallback.c
 08156c8c src/PSSBSSProcess/sSimService_SIMClientWrite.c
 08156d80 src/PSSBSSProcess/sSimService_EventCallback.c
+08156f60 src/PSSBSSProcess/sSimService_ResponseCallbck.c
 08157784 src/PSSBSSProcess/sSimService_AppendReason.c
 081577c0 src/PSSBSSProcess/AT_Init.c
 08157852 src/PSSBSSProcess/AT_DeInit.c

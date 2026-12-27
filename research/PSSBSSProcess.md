@@ -554,15 +554,6 @@ it scored nothing; it was not started this round.
   pseudo (2 refs over 90 insns) r3 ahead of `mask` (2 over 96), and the others are rematerialised. Another `mask`
   reference (an asm use at five places) or `mask`/`lim` in hard registers (r3/r12) reallocate the whole
   function (33-38 aligned).
-- **Hard-parked.** Rounds a3, a5, a10, a16, a17, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. RcCtrl_GcfMsgMgr_Event_ServiceConnectCB (0811c974, first draft in out/wip/unpark-a3, 6 halfwords short, 48
-  opcode blocks off): a `do { mutex; switch (closing); switch (state) } while (state)` loop over 17 states, with
-  sRcCtrl_GetServiceDataPtrByName and RcCtrl_CopyRcModel inlined. The local RcModel is copied from an all-zero
-  68-byte constant at 08309530 (an initializer GCC doesn't count as zero, likely `{""}`), and the zero stores to
-  the other locals come before that memcpy, so the draft assigns it after the declarations. `renamed` is a
-  `_Bool` (`!renamed` is `xor #1`) spilled to frame 92. Left: e/cmd swapped (r9/r10), the zero stores take a fresh
-  r2 instead of `failed`'s r12, and the state bodies' delay slots and shared tails differ.
-  Asm-run sweep: 692 to 581.
-  Flag/expect sweep: `max-cse-path-length=2` gives 216 aligned lines but 686 raw.
 - **Hard-parked.** Rounds a6, a7, a8, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_ProcessResponseOK (0812c620, 6562 halfwords): this entry is really sPhone_ProcessResponse (its own
   `sPhone_ProcessResponse(): ...` strings: NULL checks, ResponseMgr_GetRespStruct/Remove, NOK call when
   `resp->reason != 0`) with sPhone_ProcessResponseOK inlined (`sPhone_ProcessResponseOK(): ...` strings and its
@@ -626,9 +617,6 @@ it scored nothing; it was not started this round.
   slot), and `model` is `struct { char s[96]; } model = {""};`, which copies the 96 zero bytes at d_08337ad1
   with `memcpy` like the original (`char model[96] = ""` is a byte store and `memset`).
   Round a16: `*const` parameters are 742 aligned lines (751 plain) but more raw halfwords.
-- **Hard-parked.** Rounds a6, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sSimService_ResponseCallbck (08156f60, 2084 bytes, first draft out/wip/unpark-pss-a6/sSimService_ResponseCallbck.c, 1000 vs 1042
-  halfwords, 402 aligned lines): a strcmp chain over the eight call names at 0x2c-0x48 with the HnWr/HnRd
-  SIMSrvr/SIMClnt and HnStrt/StopSimAP handlers inlined.
 - **Hard-parked.** Rounds a6, a7, a12, a16, a17, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. NetAccess_Init (0814f688, 2478 halfwords, sNetAccess_CheckDefValues and sNetAccess_RegistrCallbacks inlined;
   draft 2414) and sNetAccess_NADPowerThread (08151cb4, 5200 halfwords, RunIOPort, writeCustomerID,
   CheckNADRecovery and StartSermux inlined; draft 5984): Ghidra-derived drafts in out/wip/unpark-pss-a7, annotated
