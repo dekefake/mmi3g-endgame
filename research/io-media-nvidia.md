@@ -641,7 +641,9 @@ they wait for a separate agent with a fresh approach.
   ours duplicates the epilogue for the first return. One combined `if` for the four checks is no closer. The
   mode struct is zeroed from +12 and then assigned (`= {1, w, h}`), the monitor maps 0-3 to 1, 2, 3, 0.
   hp27: strict aliasing is 588 (from 559); a virtual base on `NvRenderCb` under `-fno-strict-aliasing` is 556, on `CNvmRenderManagerBase` 559.
-  neon4: down to 8/800 (`first at +0x11e`) with default flags (`-O2 -fomit-frame-pointer -frename-registers`, no asm/volatile).
+  neon4: down to 8/800 (`first at +0x11e`) with default flags (`-O2 -fomit-frame-pointer -frename-registers`, no asm/volatile). Left: the original stores
+  `r.size` before `rect.pos`, with width and height in r11/r13. Ruled out: every order of the five rect statements, set/point/size helpers and
+  constructors, field types of `NvPoint` and `direct`, callee return types.
   Matched 792/800 halfwords (lines 1..144 and 159..800 byte-identical): four separate `if (__builtin_expect(..., 0)) return 0x8000000f;`,
   plain `if (nv_trace_guard == 0)`, `if / else if` chains for both `c->monitor` blocks, `CNvmRenderManager::SetOutput` with virtual
   `NvRenderIf::create(..., c->direct ? this : 0, c->direct == 0, rp->size.w, rp->size.h, &info)` (cast after ternary gives the null-safe
@@ -1386,9 +1388,11 @@ they wait for a separate agent with a fresh approach.
   (`FUN_0815c860`, `FUN_0815d4e0` matched only with the right `int`/`void` callees). Overlay coefficients are written
   inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store. Left in asm:
   `FUN_0815d020` (large).
-- `FUN_0815e100` (`park/nvma_obj8_pulldown.cc`, 3:2 pulldown detection): 32, normalized 1. Only the two "back to video"
+- `FUN_0815e100` (`park/nvma_obj8_pulldown.cc`, 3:2 pulldown detection): 18, normalized 2. Only the two "back to video"
   loops differ: the original has the bound in r2, the index in r3 and the value in r7 in both, ours the index first. Ruled out: a shared
   index, the index set before `film`, `while`/`do`, pointers, a variable bound. The run flag cleared next to `phase` gives the reload of `phase`.
+  A 64-bit zero for `n`, `phase` and `film` keeps the index's own `mov #0` in the first loop; it still takes r2 there, the bound r3.
+  Callee return types and other types for that zero are no closer.
 - Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`: offset high word in r11; the size as
   one 64-bit expression gives 76, operand orders, a split size and a 32-bit difference none), **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9. `FUN_0815cac0`
   (`nv_rm_mmap.cc`: one more callee-saved register and preloaded call addresses; `nv_rm_map_add.cc` took `long`

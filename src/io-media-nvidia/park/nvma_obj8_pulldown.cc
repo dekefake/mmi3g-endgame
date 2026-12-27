@@ -103,10 +103,11 @@ void nvma_obj8_step_b(nvma_obj8 *o, nvma_surf *s)
         a->state = 0;
     }
     if (!(c->kind && c->slot >= 0)) {
-q->n = 0;
-q->phase = 0;
+unsigned long long z = 0;
+q->n = z;
+q->phase = z;
         if (o->film == 1) {
-            o->film = 0;
+            o->film = z;
             nvma_queue_video(q);
         }
     } else {
