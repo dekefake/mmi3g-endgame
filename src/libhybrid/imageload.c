@@ -20,8 +20,8 @@ extern int hgMutexCreate(pthread_mutex_t *m);
 extern void hgMutexDestroy(pthread_mutex_t *m);
 extern int hgMutexLock(pthread_mutex_t *m);
 extern int hgMutexUnlock(pthread_mutex_t *m);
-extern void *hgSysMalloc(int size);
-extern void hgSysFree(void *p);
+extern void *hgMallocFunc(int size);
+extern void hgOsFree(void *p);
 
 HGIImageLib *hgiCreate(void *ctx);
 void hgiDestroy(HGIImageLib *l);
@@ -255,13 +255,13 @@ int hgiLoad(HGIImageLib *l, HGError *err, HGImage *out, void *io)
     if (out->format == 3) {
         if (!(img.flags & 2)) {
             if (img.flags & 16)
-                hgSysFree(img.data);
+                hgOsFree(img.data);
             hgErrorSet(err, 6, "Image lib did not set format.");
             return 0;
         }
         if (img.format != 8) {
             if (img.flags & 16)
-                hgSysFree(img.data);
+                hgOsFree(img.data);
             hgErrorSet(err, 6, "Unsupported file format for alpha Bitmap.");
             return 0;
         }
@@ -274,7 +274,7 @@ int hgiLoad(HGIImageLib *l, HGError *err, HGImage *out, void *io)
         return 0;
     }
     if (stride != row) {
-        out->pixels = hgSysMalloc(img.h * row);
+        out->pixels = hgMallocFunc(img.h * row);
         if (out->pixels == 0) {
             hgErrorSet(err, 3, "");
             return 0;
@@ -282,7 +282,7 @@ int hgiLoad(HGIImageLib *l, HGError *err, HGImage *out, void *io)
         dst = out->pixels;
         for (y = 0; y < img.h; y++)
             memcpy(dst + y * row, data + y * stride, row);
-        hgSysFree(img.data);
+        hgOsFree(img.data);
     } else
         out->pixels = img.data;
     out->data = out->pixels;

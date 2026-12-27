@@ -1,5 +1,8 @@
 #include "hgsdata.h"
 
+static const char hgsDevPath[] = "/dev/resmgr";
+static int hgsDevFd = -1;
+
 int hgResourceReadOnce(int a, char *buf, int *out, int n)
 {
     int info;

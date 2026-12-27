@@ -1,5 +1,4 @@
 extern void *vgiAllocTagged(unsigned tag, int size);
-extern const char vgiTable[] __attribute__((visibility("hidden")));
 extern void vgiFreeObj(void *p) __attribute__((visibility("hidden")));
 extern void vgiRowCopy(void) __attribute__((visibility("hidden")));
 extern void vgiTexelSpan(void) __attribute__((visibility("hidden")));
@@ -21,7 +20,7 @@ VGIOps *vgiChainOpsCreate(void)
         r = 0;
     } else {
         int i;
-        p->table = vgiTable;
+        p->table = "C";
         for (i = 0; i <= 4; i++)
             p->unk04[i] = 0;
         p->fn[0] = (void (*)(void))vgiFreeObj;

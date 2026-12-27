@@ -67,7 +67,7 @@ int HWGBitmap_uploadTexture(HWGBitmapImpl *b)
         hgPoolOffset(b->image, &x, &y);
         c->funcs->textureUpload(r, hgPoolTexture(b->image), x, y, b->base.width, b->base.height, b->pixels);
         if (!HWGBitmap_keep(b)) {
-            hgSysFree(b->buffer);
+            hgOsFree(b->buffer);
             b->pixels = 0;
             b->buffer = 0;
         }
@@ -103,7 +103,7 @@ void HWGBitmap_destroy(HWGBitmapImpl *b)
 
     HWGDrawable_done((HWGDrawable *)b);
     if (b->buffer != 0)
-        hgSysFree(b->buffer);
+        hgOsFree(b->buffer);
     if (b->image != 0)
         hgPoolFree(b->base.context->pool, b->image);
     if (b->stream != 0)
@@ -146,7 +146,7 @@ int HWGBitmap_initEmpty(HWGBitmapImpl *b, unsigned format, int w, int h)
     b->base.height = h;
     b->format = format;
     size = w * h * HWGBitmap_bytesPerPixel(format);
-    b->pixels = b->buffer = hgSysMalloc(size);
+    b->pixels = b->buffer = hgMallocFunc(size);
     b->stream = 0;
     hwgOr(&b->base, 0x40);
     if (b->buffer == 0) {
@@ -219,7 +219,7 @@ int HWGBitmap_initFromResource(HWGBitmapImpl *b, int high, int rid, int keep)
         hgError(ctx, 6, "HWGBitmap_initFromResource: invalid resource size");
         return 0;
     }
-    res = hgSysMalloc(size + 4);
+    res = hgMallocFunc(size + 4);
     if (res == 0) {
         hgOutOfMemory(ctx);
         return 0;

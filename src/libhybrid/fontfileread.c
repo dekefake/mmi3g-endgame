@@ -7,9 +7,7 @@ typedef struct HGFontFile {
     int pos;
 } HGFontFile;
 
-__asm__(".section .rodata.align,\"a\"\n\t.p2align 3\n\t.text");
-
-const char hgFontReadMode[] __attribute__((visibility("hidden"))) = "rb";
+const char hgFontReadMode[] __attribute__((visibility("hidden"), aligned(8))) = "rb";
 
 int hgFontFileRead(HGFontFile *f, void *buf, int off, int len)
 {

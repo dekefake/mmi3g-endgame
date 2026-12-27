@@ -41,7 +41,24 @@ extern unsigned hgPutBits(unsigned w, int pos, int n, unsigned v);
 extern int hgEvalBinary(int op, int a, int b);
 extern int hgPairFind(const unsigned char *t, int n, int key);
 extern void hgPatchField(int op, int off, unsigned char *base, unsigned char *end, int *tab, int v);
-extern const unsigned char hgOperandCounts[] __attribute__((visibility("hidden")));
+static const unsigned char hgOperandCounts[] = {
+    0x11, 0x01, 0x10, 0x11, 0x21, 0x22, 0x22, 0x22, 0x14, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x11, 0x11, 0x10, 0x11, 0x11, 0x11, 0x01, 0x13, 0x11, 0x11, 0x11, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+};
+
+typedef struct HGFieldBits {
+    unsigned char pos;
+    unsigned char n;
+} HGFieldBits;
+
+const HGFieldBits hgFieldBits[] = {
+    { 0, 0 },
+    { 0, 12 },
+    { 0, 12 },
+    { 7, 5 },
+    { 0, 4 }
+};
 
 static __inline__ int hgOperandCount(int op)
 {

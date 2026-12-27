@@ -17,11 +17,6 @@ extern int devctl(int fd, int cmd, void *msg, unsigned n, int *info);
 extern int *__get_errno_ptr(void);
 
 extern int hgsKey;
-extern int hgsInit;
-extern char hgsMutex[];
-extern const char hgsPath[];
-extern int hgsDevFd;
-extern const char hgsDevPath[];
 
 extern void hgsFree(void *p);
 extern int hgsOpen(const char *path);

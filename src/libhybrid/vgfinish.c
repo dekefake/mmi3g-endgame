@@ -1,6 +1,6 @@
 #include "vgi.h"
 
-void vgiBackendApiFinish(void)
+void vgiBackendApiFinishInternal(void)
 {
     VGIContext *ctx = vgiGetContext(1);
     if (ctx == 0 || ctx->unk354 == 0)
@@ -16,7 +16,7 @@ void vgiBackendApiFinish(void)
     vgiUnlock(1);
 }
 
-void vgiBackendApiFlush(void)
+void vgiBackendFlushApiCb(void)
 {
     VGIContext *ctx = vgiGetContext(1);
     if (ctx == 0 || ctx->unk354 == 0)

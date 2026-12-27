@@ -3,7 +3,7 @@
 The procedure for turning a firmware binary into C sources that rebuild the file byte for byte (`make <name>`, checked by
 `make <name>-verify`). A finished binary's recipe is its `src/<dir>/build.sh` and its sources, and `src/README.md` says what each
 one does; this file holds only what helps with the next binary. The binaries still partly in asm are in `PLAN.md`;
-each has a file of its own for build facts and parked functions (`PSSBSSProcess.md`, `mme-becker.md`, `libhybrid.md`).
+each has a file of its own for build facts and parked functions (`PSSBSSProcess.md`, `mme-becker.md`).
 
 ## 1. Pick a binary
 

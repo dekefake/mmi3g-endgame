@@ -3,10 +3,7 @@
 extern int ClockTime(int id, const void *newtime, unsigned long long *oldtime);
 extern int TimerTimeout(int id, int flags, const void *notify, const unsigned long long *ntime, unsigned long long *otime);
 
-extern const unsigned long long hgsLimit;
-extern const unsigned long long hgsSpan;
-
-__asm__(".section .rodata\n\t.p2align 3\nhgsLimit:\n\t.long 0xa817c7ff, 4\nhgsSpan:\n\t.long 0xa817c800, 4\n\t.text");
+const unsigned long long hgsTimeout = 20000000000ULL;
 
 int hgsSend(int fd, int cmd, void *msg, int n)
 {
@@ -20,8 +17,8 @@ int hgsSend(int fd, int cmd, void *msg, int n)
     t1 = t0;
     do {
         used = t1 - t0;
-        if (!(used > hgsLimit)) {
-            left = hgsSpan - used;
+        if (used < hgsTimeout) {
+            left = hgsTimeout - used;
             if (TimerTimeout(2, 0x50, 0, &left, 0) >= 0)
                 r = devctl(fd, cmd, msg, n, 0);
         } else {

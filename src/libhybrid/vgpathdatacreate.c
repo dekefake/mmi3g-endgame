@@ -11,8 +11,12 @@ typedef struct VGIPathData {
     int block[8];
 } VGIPathData;
 
-extern const unsigned char vgiPathDataSegments[] __attribute__((visibility("hidden")));
-extern const float vgiPathDataCoords[] __attribute__((visibility("hidden")));
+static const unsigned char vgiPathDataSegments[] = {
+    2, 4, 4, 4
+};
+static const float vgiPathDataCoords[8] = {
+    0.0f
+};
 
 extern void *vgiAllocTagged(unsigned tag, int size);
 extern void vgiClearBlock(VGIPathData *d);

@@ -39,7 +39,7 @@ HGList *hgListCreate(void *ctx)
     return l;
 }
 
-__asm__(".section .rodata\n\t.align 2\n\t.string \"error with clock\"\n\t.text");
+const char clockError[] = "error with clock";
 
 void hgListScan(HGList *l, const char *path, int mode, const char *suffix)
 {

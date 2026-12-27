@@ -51,11 +51,6 @@ recorder, uni audio reader. It links from firmware asm with `tools/linkasm.py` (
 `layout/SSSProcess.cobjects` one function at a time. Looks like PSSBSSProcess's GCC 3.4.4 `-Os -fno-gcse` and shares
 its `main.c` skeleton (`research/SSSProcess.md`).
 
-## libhybrid
-
-Hybrid Graphics' JNI library (`lsd/libhybrid.so`), 1214 functions on the High and 1369 on the Basic. Left are
-the engine's constant tables. GCC 3.3.5 `-O -fno-delayed-branch -fPIC` (`research/libhybrid.md`).
-
 ## libsse
 
 Harman's StarRec speech signal enhancement library (`SSE (float) 2.6.7.10004`), about 410 functions of float DSP

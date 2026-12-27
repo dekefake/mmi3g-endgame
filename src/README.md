@@ -10,6 +10,7 @@
 - `libparsercreator.so`: GCF message parser and creator
 - `libpdiparser.so`: StarRec vCard/vCalendar parser
 - `libscp_core.so`: StarRec speech control core
+- `libhybrid.so`: Hybrid Graphics 2D JNI engine
 - `deva-ctrl-hbfab.so`: FPGA audio card driver
 - `deva-ctrl-hbfacb.so`: FPGA audio capture driver
 - `libmamacfilter.so.1`: MAMAC packet filter

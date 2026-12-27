@@ -1,5 +1,28 @@
 #include "vgi.h"
 
+const signed char vgiConfigs[20][12] = {
+    { 1, 8, 8, 8, 8, 0, 24, 16, 8, 0, 0, 0 },
+    { 14, 8, 8, 8, 8, 0, 16, 8, 0, 24, 0, 0 },
+    { 8, 8, 8, 8, 8, 0, 24, 16, 8, 0, 1, 0 },
+    { 19, 8, 8, 8, 8, 0, 16, 8, 0, 24, 1, 0 },
+    { 2, 8, 8, 8, 8, 0, 24, 16, 8, 0, 0, 1 },
+    { 15, 8, 8, 8, 8, 0, 16, 8, 0, 24, 0, 1 },
+    { 9, 8, 8, 8, 8, 0, 24, 16, 8, 0, 1, 1 },
+    { 20, 8, 8, 8, 8, 0, 16, 8, 0, 24, 1, 1 },
+    { 0, 8, 8, 8, 0, 0, 24, 16, 8, -1, 0, -1 },
+    { 13, 8, 8, 8, 0, 0, 16, 8, 0, -1, 0, -1 },
+    { 7, 8, 8, 8, 0, 0, 24, 16, 8, -1, 1, -1 },
+    { 18, 8, 8, 8, 0, 0, 16, 8, 0, -1, 1, -1 },
+    { 3, 5, 6, 5, 0, 0, 11, 5, 0, -1, 0, -1 },
+    { 4, 5, 5, 5, 1, 0, 11, 6, 1, 0, 0, -1 },
+    { 16, 5, 5, 5, 1, 0, 10, 5, 0, 15, 0, -1 },
+    { 5, 4, 4, 4, 4, 0, 12, 8, 4, 0, 0, 0 },
+    { 17, 4, 4, 4, 4, 0, 8, 4, 0, 12, 0, 0 },
+    { 6, 0, 0, 0, 0, 8, -1, -1, -1, -1, 0, -1 },
+    { 10, 0, 0, 0, 0, 8, -1, -1, -1, -1, 1, -1 },
+    { 11, 0, 0, 0, 8, 0, -1, -1, -1, 0, -1, -1 }
+};
+
 void vgiFormatToConfig(const VGIFormat *f, VGIConfig *c)
 {
     c->rBits = f->rBits;
@@ -111,7 +134,7 @@ int vgiImageConfigDiffers(VGIImage *img, VGIConfig *c)
     return 1;
 }
 
-void vgiBackendNop(void)
+void vgiBackendNoopCB(void)
 {
 }
 
@@ -119,48 +142,48 @@ typedef struct VGIBackend {
     void *fn[16];
 } VGIBackend;
 
-VGIContext *vgiBackendCreateContext(VGIContext *share);
-int vgiBackendIsTarget(VGIContext *ctx, VGIObject *h);
-void vgiBackendDestroyContext(VGIContext *ctx);
+VGIContext *vgiBackendCreateContextNative(VGIContext *share);
+int vgiBackendIsRenderSurfaceInternal(VGIContext *ctx, VGIObject *h);
+void vgiBackendDeleteContextCB(VGIContext *ctx);
 int vgiBackendFinish(VGIContext *ctx);
-int vgiBackendMakeCurrent(VGIContext *ctx, VGIConfig *c);
-void vgiBackendNop2(void);
-int vgiBackendBind(VGIContext *ctx, VGIObject *t);
-int vgiBackendUnbind(VGIContext *ctx);
-int vgiBackendRetain(VGIContext *ctx, VGIObject *h);
-int vgiBackendRelease(VGIContext *ctx, VGIImageRef *img);
-int vgiBackendQuery(VGIContext *ctx, VGIObject *h, VGIConfig *c);
-int vgiBackendIsBusy(VGIContext *ctx, VGIObject *h);
-int vgiBackendMaxSize(void);
-extern void vgiBackendApiFinish(void);
-extern void vgiBackendApiFlush(void);
+int vgiBackendSetTargetProc(VGIContext *ctx, VGIConfig *c);
+void vgiBackendNop2Callback(void);
+int vgiBackendBindTexImageImpl(VGIContext *ctx, VGIObject *t);
+int vgiBackendUnbindTexImageHG(VGIContext *ctx);
+int vgiBackendAcquireImageInternal(VGIContext *ctx, VGIObject *h);
+int vgiBackendReleaseImageHook(VGIContext *ctx, VGIImageRef *img);
+int vgiBackendQueryHandler(VGIContext *ctx, VGIObject *h, VGIConfig *c);
+int vgiBackendInUseDefault(VGIContext *ctx, VGIObject *h);
+int vgiBackendMaxSizeFunc(void);
+extern void vgiBackendApiFinishInternal(void);
+extern void vgiBackendFlushApiCb(void);
 
-void vgiBackendInit(VGIBackend *b)
+void vgiBackendInitializeDefault(VGIBackend *b)
 {
-    b->fn[0] = (void *)vgiBackendCreateContext;
-    b->fn[1] = (void *)vgiBackendIsTarget;
-    b->fn[2] = (void *)vgiBackendDestroyContext;
+    b->fn[0] = (void *)vgiBackendCreateContextNative;
+    b->fn[1] = (void *)vgiBackendIsRenderSurfaceInternal;
+    b->fn[2] = (void *)vgiBackendDeleteContextCB;
     b->fn[3] = (void *)vgiBackendFinish;
-    b->fn[4] = (void *)vgiBackendMakeCurrent;
-    b->fn[5] = (void *)vgiBackendNop2;
-    b->fn[6] = (void *)vgiBackendBind;
-    b->fn[7] = (void *)vgiBackendUnbind;
-    b->fn[8] = (void *)vgiBackendRetain;
-    b->fn[9] = (void *)vgiBackendRelease;
-    b->fn[10] = (void *)vgiBackendQuery;
-    b->fn[11] = (void *)vgiBackendIsBusy;
-    b->fn[12] = (void *)vgiBackendMaxSize;
-    b->fn[14] = (void *)vgiBackendApiFinish;
-    b->fn[15] = (void *)vgiBackendApiFlush;
-    b->fn[13] = (void *)vgiBackendNop;
+    b->fn[4] = (void *)vgiBackendSetTargetProc;
+    b->fn[5] = (void *)vgiBackendNop2Callback;
+    b->fn[6] = (void *)vgiBackendBindTexImageImpl;
+    b->fn[7] = (void *)vgiBackendUnbindTexImageHG;
+    b->fn[8] = (void *)vgiBackendAcquireImageInternal;
+    b->fn[9] = (void *)vgiBackendReleaseImageHook;
+    b->fn[10] = (void *)vgiBackendQueryHandler;
+    b->fn[11] = (void *)vgiBackendInUseDefault;
+    b->fn[12] = (void *)vgiBackendMaxSizeFunc;
+    b->fn[14] = (void *)vgiBackendApiFinishInternal;
+    b->fn[15] = (void *)vgiBackendFlushApiCb;
+    b->fn[13] = (void *)vgiBackendNoopCB;
 }
 
-VGIContext *vgiBackendCreateContext(VGIContext *share)
+VGIContext *vgiBackendCreateContextNative(VGIContext *share)
 {
     return vgiContextCreate(share);
 }
 
-void vgiBackendDestroyContext(VGIContext *ctx)
+void vgiBackendDeleteContextCB(VGIContext *ctx)
 {
     if (ctx != 0) {
         vgiContextSetTarget(ctx, 0);
@@ -180,7 +203,7 @@ int vgiBackendFinish(VGIContext *ctx)
     return 1;
 }
 
-int vgiBackendMakeCurrent(VGIContext *ctx, VGIConfig *c)
+int vgiBackendSetTargetProc(VGIContext *ctx, VGIConfig *c)
 {
     VGIFormat fmt;
     VGIImage *cur = 0;
@@ -226,12 +249,12 @@ int vgiBackendMakeCurrent(VGIContext *ctx, VGIConfig *c)
     return ok;
 }
 
-int vgiBackendBind(VGIContext *ctx, VGIObject *t)
+int vgiBackendBindTexImageImpl(VGIContext *ctx, VGIObject *t)
 {
     return vgiContextSetTarget(ctx, t);
 }
 
-int vgiBackendRetain(VGIContext *ctx, VGIObject *h)
+int vgiBackendAcquireImageInternal(VGIContext *ctx, VGIObject *h)
 {
     if (!vgiIsImage(ctx, h))
         return 0;
@@ -239,13 +262,13 @@ int vgiBackendRetain(VGIContext *ctx, VGIObject *h)
     return 1;
 }
 
-int vgiBackendRelease(VGIContext *ctx, VGIImageRef *img)
+int vgiBackendReleaseImageHook(VGIContext *ctx, VGIImageRef *img)
 {
     vgiImageRelease(img, 0);
     return 1;
 }
 
-int vgiBackendUnbind(VGIContext *ctx)
+int vgiBackendUnbindTexImageHG(VGIContext *ctx)
 {
     return vgiContextSetTarget(ctx, 0);
 }
@@ -255,21 +278,21 @@ static __inline__ int vgiIsNull(const void *p)
     return p == 0;
 }
 
-int vgiBackendIsTarget(VGIContext *ctx, VGIObject *h)
+int vgiBackendIsRenderSurfaceInternal(VGIContext *ctx, VGIObject *h)
 {
     if (!vgiIsImage(ctx, h))
         return 0;
     return !vgiIsNull(h->target);
 }
 
-int vgiBackendIsBusy(VGIContext *ctx, VGIObject *h)
+int vgiBackendInUseDefault(VGIContext *ctx, VGIObject *h)
 {
     if (h->target != 0 && h->target->refs == 0)
         return 0;
     return 1;
 }
 
-int vgiBackendQuery(VGIContext *ctx, VGIObject *h, VGIConfig *c)
+int vgiBackendQueryHandler(VGIContext *ctx, VGIObject *h, VGIConfig *c)
 {
     VGIImage *img = h->target;
     if (img == 0)
@@ -282,11 +305,11 @@ int vgiBackendQuery(VGIContext *ctx, VGIObject *h, VGIConfig *c)
     return 1;
 }
 
-int vgiBackendMaxSize(void)
+int vgiBackendMaxSizeFunc(void)
 {
     return 2048;
 }
 
-void vgiBackendNop2(void)
+void vgiBackendNop2Callback(void)
 {
 }

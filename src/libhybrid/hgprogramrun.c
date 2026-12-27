@@ -24,7 +24,7 @@ extern char *hgHeapFind(HGHeap *h, const int *key, int n);
 extern HGHeapEntry hgHeapAdd(HGHeap *h, const unsigned *data, int size, const int *key, int n);
 extern long long hgFontRunLocal(unsigned *out, int size, int *program, const int *key, int e, int f, int g, int h);
 extern void vgiQueueClearRefs(void *q);
-extern const char hgByteOrder[] __attribute__((visibility("hidden")));
+static const int hgByteOrder = 0x12345678;
 
 static __inline__ unsigned hgSwap(unsigned w)
 {
@@ -47,7 +47,7 @@ char *hgProgramRun(HGProgramCache *c, int id, const int *key, int n, int limit, 
     if (program == 0)
         return 0;
     used = hgFontRunLocal(buf, size, program, key, limit, 0, 0, 0);
-    if (hgByteOrder[0] == 0x12) {
+    if (*(const char *)&hgByteOrder == 0x12) {
         unsigned *p = buf;
         unsigned *end = (unsigned *)((char *)buf + ((int)used & ~3));
 

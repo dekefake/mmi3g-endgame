@@ -1,24 +1,33 @@
 #include "hgsdata.h"
 
+typedef struct HGSMutex {
+    unsigned count;
+    unsigned owner;
+} HGSMutex;
+
+int hgsKey;
+static int hgsInit = 0;
+static HGSMutex hgsMutex = { 0x80000000u, 0xffffffffu };
+
 int hgsConnect(void)
 {
     char buf[12];
     int *t;
 
     memset(buf, 0, 12);
-    pthread_mutex_lock(hgsMutex);
+    pthread_mutex_lock(&hgsMutex);
     if (hgsInit == 0) {
         if (pthread_key_create(&hgsKey, hgsFree) != 0)
             return 1;
         hgsInit = 1;
     }
-    pthread_mutex_unlock(hgsMutex);
+    pthread_mutex_unlock(&hgsMutex);
     t = pthread_getspecific(hgsKey);
     if (t == 0 || *t == -1) {
         t = malloc(4);
         if (t == 0)
             return 6;
-        *t = hgsOpen(hgsPath);
+        *t = hgsOpen("/dev/layermanager");
         pthread_setspecific(hgsKey, t);
     }
     if (*t == -1)

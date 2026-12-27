@@ -117,7 +117,12 @@ struct VGISpanState {
 };
 
 extern const int vgiConvertFlags[] __attribute__((visibility("hidden")));
-extern const int vgiConvertFlagsOpaque[] __attribute__((visibility("hidden")));
+const int vgiConvertFlags[] = {
+    0, 4, 8, 12, 2, 0, 10, 8, 1, 5, 0, 13, 3, 1, 11, 0
+};
+static const int vgiConvertFlagsOpaque[] = {
+    0, 4, 32, 36, 2, 0, 34, 32, 16, 20, 0, 52, 18, 16, 50, 0
+};
 extern int vgiPaintIsOpaque(VGISpanPaint *p);
 extern int vgiStateIsOpaque(VGISpanState *st);
 extern int vgiLinearSetup(VGISpanState *st, const float *p0, const float *p1, const VGIColor16 *ramp, int mode, const float *m);
@@ -294,7 +299,7 @@ static __inline__ int vgiSpanCover(unsigned w)
     return (unsigned short)c;
 }
 
-void vgiFillSpans(int y, void *user, const unsigned *spans, int count)
+void vgiSpanFillCallback(int y, void *user, const unsigned *spans, int count)
 {
     VGISpanState *st = user;
     VGIColor16 *colors;

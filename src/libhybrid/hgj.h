@@ -59,7 +59,7 @@ typedef struct HWGBitmap {
     int format;
 } HWGBitmap;
 
-extern int hwgFontStyle;
+extern int hwgFontStyleGlobal;
 
 void hgjLock(void *ctx);
 void hgjUnlock(void *ctx);

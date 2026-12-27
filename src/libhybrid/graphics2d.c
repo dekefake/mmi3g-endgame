@@ -26,7 +26,7 @@ typedef struct A2DGGraphics2D {
     int maxStops;
 } A2DGGraphics2D;
 
-void A2DGGraphics2D_destroy(A2DGGraphics2D *g);
+void A2DGGraphics2DBase_destroyCB(A2DGGraphics2D *g);
 void A2DGGraphics2D_setFillRule(A2DGGraphics2D *g, int rule);
 void A2DGGraphics2D_setStrokeWidth(A2DGGraphics2D *g, float w);
 void A2DGGraphics2D_setStrokeMiterLimit(A2DGGraphics2D *g, float l);
@@ -90,7 +90,7 @@ static void g2dPrepare(A2DGGraphics2D *g, int modes)
 
 static __inline__ void a2dgGraphics2DInit(A2DGGraphics2D *g, void *ctx)
 {
-    hgObjectInit(g, 4, 0, (void (*)(void *))A2DGGraphics2D_destroy, ctx);
+    hgObjectInit(g, 4, 0, (void (*)(void *))A2DGGraphics2DBase_destroyCB, ctx);
 }
 
 A2DGGraphics2D *A2DGGraphics2D_create(void *ctx)
@@ -151,7 +151,7 @@ A2DGGraphics2D *A2DGGraphics2D_create(void *ctx)
     return g;
 }
 
-void A2DGGraphics2D_destroy(A2DGGraphics2D *g)
+void A2DGGraphics2DBase_destroyCB(A2DGGraphics2D *g)
 {
     void *ctx = g->ctx;
 

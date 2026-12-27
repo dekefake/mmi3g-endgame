@@ -20,7 +20,7 @@ extern VGIState *vgiContextPush(VGIContext *ctx);
 extern void vgiStateSetup(VGIState *st, VGIContext *ctx, VGIImage *target, int c, int d, void *e, int f);
 extern void vgiStateSetColor(VGIState *st, float r, float g, float b, float a);
 extern void vgiSetValue(VGIState *st, int v);
-extern void vgiFillSpans(void);
+extern void vgiSpanFillCallback(void);
 extern int vgiPathApplyIdentity(void *o, VGIFillJob *job, VGIVec *points);
 
 void vgClear(int x, int y, int width, int height)
@@ -68,7 +68,7 @@ void vgClear(int x, int y, int width, int height)
     job.raster = ctx->fence;
     job.quality = 0x1200;
     job.fillRule = 0x1900;
-    job.callback = vgiFillSpans;
+    job.callback = vgiSpanFillCallback;
     job.state = st;
     job.solid = 1;
     job.scissoring = ctx->params.scissoring;
