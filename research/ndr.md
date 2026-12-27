@@ -689,8 +689,8 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `expect` result (a known zero) into r11 and stores it as `m_type = 0`, the original loads `mov #0,r1` in a delay
   slot. A local `t` for the type removes the copy but merges the duplicated store tail (148 of 216); `switch`,
   `?:`, `else if` chains, nested `if`s, `bool` `expect` and the cse flags tried.
-- `CDrAdapter.cc` (drafts in `src/ndr/park/CDrAdapter_setters.cc`): `CDrLogCodec`'s `Begin`
-  and `Finish` (0x8067250, 0x80672cc) are drafted there too: `Begin` keeps `&mBits` apart for the first call. `CDrLog::Encode` (0x8065180, the
+- `CDrAdapter.cc` (drafts in `src/ndr/park/CDrAdapter_setters.cc`): `CDrLogCodec::Begin`
+  (0x8067250) is drafted there too: it keeps `&mBits` apart for the first call. `CDrLog::Encode` (0x8065180, the
   framed bit-stream record; the CRC-16 is a `CDrLog` member) 126 of 200, `this`/record registers swapped. `Init`
   (0x8066588, draft `src/ndr/park/CDrAdapter_init.cc`): 22 root values (0x205c6-0x205db, type 6 int or 8 float, with
   defaults) handed to `setParamI`/`setParamF` (0x8071c04/0x8071a0c) as parameters 100-404; 1586 of 1642 with inline
