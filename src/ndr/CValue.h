@@ -41,11 +41,7 @@ public:
     virtual int setLong(long v) __asm__("FUN_08048374");
     virtual int putFloat(float v) __asm__("FUN_080482f4");
     virtual int putDouble(double v) __asm__("FUN_080482b0");
-#ifdef CVALUE_IMPL
     virtual int setBytes(const void *buf, int n) __asm__("FUN_08048214");
-#else
-    virtual void setBytes(const void *buf, int n) __asm__("FUN_08048214");
-#endif
     virtual int setData(const void *buf, int n) __asm__("FUN_080481d4");
     virtual int setElement(const CValue *v, unsigned i) __asm__("FUN_08047f74");
     virtual signed char asChar() __asm__("FUN_08046abc");

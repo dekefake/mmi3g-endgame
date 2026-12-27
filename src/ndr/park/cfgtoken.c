@@ -91,30 +91,32 @@ char *cfgTrim(struct CfgTokenizer *t, char *s, const char *delim)
 {
     char *start;
     char *end;
+    char *p;
     char c;
     if (delim == 0 || s == 0)
         return 0;
-    end = s + strlen(s);
-    c = *s;
+    p = s;
+    end = p + strlen(s);
+    c = *p;
     start = 0;
-    while (s < end && c != 0) {
+    while (p < end && c != 0) {
         const char *d = delim;
         int found = 0;
         char x;
         while ((x = *d++) != 0)
-            if (x == c) {
+            if (c == x) {
                 found = 1;
                 break;
             }
         if (!found) {
-            start = s;
+            start = p;
             break;
         }
-        *s = 0;
-        s++;
-        c = *s;
+        *p = 0;
+        p++;
+        c = *p;
     }
-    if (s == end)
+    if (p == end)
         return 0;
     end--;
     c = *end;
@@ -123,7 +125,7 @@ char *cfgTrim(struct CfgTokenizer *t, char *s, const char *delim)
         int found = 0;
         char x;
         while ((x = *d++) != 0)
-            if (x == c) {
+            if (c == x) {
                 found = 1;
                 break;
             }

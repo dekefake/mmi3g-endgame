@@ -35,10 +35,17 @@ Halfwords that differ in brackets.
   The firmware has two values for `&log.sync[i]`: it is built in `r2`, stored to its stack slot (read back only by the
   `!active[i]` arm's `= 0`) and then copied to `r12` for the test and the `= 1`; ours builds it in the register and
   stores that. `n` (`r9`) holds nothing else in the firmware, so it conflicts with the `r12` copy there.
-- `sloop_check` `080564a0` (341, 1344 of 1376 bytes): the firmware keeps a second stack copy of `&loop->wr` for the add
-  loop, which rotates `r9`/`r10` and `r12`/`r13`/`r14`, and tests `loop->flags >> 6 & 1` through `movt`. Needed: `while
-  (j < loop->max)` with `j++` last, `added = 0` after `pending[i] = NULL`. Ruled out: eight forms of the tail, a `for`
-  loop, signed counters.
+  Closer: an inlined `log_get_buffer(log, conn, i)` that computes `&log->sync[i]` itself and returns the buffer gives both copies of
+  the address and the firmware's blocks (852 of 860 bytes). Left: the register order, and the test of the returned buffer
+  in `r8` instead of `r0`. Also ruled out: exits that are always true on `ret`, `n`, `buf` or `buf->used`.
+- `sloop_check` `080564a0` (147, exact size, all blocks in place): only registers. The firmware has `loop` `r9`, `j` `r10`, the
+  socket base pointer `r13`, `added` `r14`; ours `j` `r9`, `loop` `r10`, `added` `r13`, base `r14`. Priorities: `j` 635 against `loop` 588,
+  `added` 174 against the base 125. The `sock == NULL` arm would have to be taken at 45% or more (the pointer prediction gives 23%), or
+  `added` needs one reference less. Needed: the inner failure as `i++; failed++; goto next;` with `next: continue;` at the end of the
+  `sockets[j] == NULL` block; `if (activate == NULL) { flags |= 2; goto acted; } if (activate() < 0) { i++; failed++; goto skip; }
+  acted:`; the `closed` callback in a `do {} while (0)` with `continue`; `if (sock == NULL) { i++; continue; }`; the tail `if (!failed) {
+  if ((loop->flags & 0x40) && !failed) loop->flags ^= 0x40; } else { ...; goto done; }`. Ruled out: declaration and initialisation
+  orders, types, loop forms, casts of `sock`, returns in the tail.
 - `io_write` `08050720` (2816 bytes, 983 halfwords at 2656 bytes): entry, dispatch and the main loop have the firmware's
   code; the shared `nbytes` exit sits before the loop body in the firmware and at the end in ours, which shifts the rest,
   and the `i + 1` of the session parse loop is spilled in the firmware. Needed: `data`, `conn`, `nbytes` first and the
@@ -55,3 +62,6 @@ Halfwords that differ in brackets.
   firmware) and has lock failure, `n < 0`, the `0x1000` arm, `switched`, lock failure. Also ruled out: `NOT TIMED OUT` as the first arm
   (297), the `0x1000` test inverted with its arm last in the loop (299), the arm as `if`/`else` ahead of one `break` (no change), a
   `do`/`while (count < 3)` loop (622). Draft `out/drafts/multicored/send_loop.c` (208).
+  In the frequencies of `.31.bbro` the `0x1000` arm needs about 50%, ours is a loop exit with 2%. Also ruled out: every mix of `break` and
+  `goto` (behind the loop or to the next connection) for the exits, `count = 3` or a flag instead of the `break`, the arm
+  joined with the `count >= 3` test, `switch`, a `do {} while (0)` around it.

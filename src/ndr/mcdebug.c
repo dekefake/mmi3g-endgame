@@ -701,3 +701,164 @@ const char *mcName(void)
     }
     return mcProcName;
 }
+
+#include <fcntl.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <sys/trace.h>
+#include <sys/uio.h>
+
+extern int mcVecCount __asm__("d_0809a410");
+extern unsigned mcLastFlush __asm__("d_0809a414");
+extern int mcVecBytes __asm__("d_0809a41c");
+extern struct iovec mcVec[] __asm__("d_0809cbb4");
+extern int mcOutFd __asm__("d_0809a420");
+extern int mcWriteOpenWarned __asm__("d_0809a434");
+extern int mcWriteWarned __asm__("d_0809a438");
+unsigned mcNow(void) __asm__("FUN_0806f120");
+void mcPutV(char module, const char *fmt, va_list ap) __asm__("FUN_0806eb98");
+
+static __inline__ int openOut(void)
+{
+    char path[64];
+    const char *name = "/hbsystem/multicore/navi/multi";
+    if (mcRootName != 0) {
+        if (mcRootLength == 0 || mcRootLength + 12 > 64) {
+            slogf(10000, 4, "%s writeQueuedOutput Opened filename root too big %s len =  %d", mcName(), mcRootName,
+                  mcRootLength);
+            return 0;
+        }
+        memcpy(path, mcRootName, mcRootLength);
+        memcpy(path + mcRootLength, "/navi/multi", 12);
+        name = path;
+    }
+    mcOutFd = open(name, O_WRONLY | O_NONBLOCK, 0200);
+    mcOpenCount++;
+    if (mcOutFd == -1) {
+        int e = errno;
+        mcOpenErrors++;
+        if (mcWriteOpenWarned == 0) {
+            slogf(10000, 4, "%s MultiConsole write open %s error %d", mcName(), name, e);
+            mcWriteOpenWarned = 1;
+        }
+        return 0;
+    }
+    slogf(10000, 4, "%s writeQueuedOutput Opened %s fd %d", mcName(), name, mcOutFd);
+    mcWriteOpenWarned = 0;
+    return 1;
+}
+
+void mcFlushAll(void)
+{
+    int tries = 0;
+    int r;
+    mcLastFlush = mcNow();
+    if (mcVecCount == 0)
+        return;
+    if (mcOutFd == -1 && !openOut()) {
+        mcReleaseBuffers();
+        mcVecCount = 0;
+        mcVecBytes = 0;
+        mcWriteIgnored++;
+        return;
+    }
+    do {
+        r = writev(mcOutFd, mcVec, mcVecCount);
+        if (r != mcVecBytes) {
+            int e = errno;
+            if (mcWriteWarned == 0) {
+                slogf(10000, 4, "%s writeQueuedOutput : writev error %d : wrote %d of %d", mcName(), e, r, mcVecBytes);
+                mcWriteWarned = 1;
+            }
+            mcWriteErrors++;
+            tries++;
+        }
+    } while (tries < 10 && mcOutFd != -1 && r != mcVecBytes);
+    mcReleaseBuffers();
+    mcVecCount = 0;
+    mcVecBytes = 0;
+    mcWriteCount++;
+}
+
+static __inline__ void traceText(const char *s, unsigned n)
+{
+    char tmp[64];
+    if (n > 63)
+        n = 63;
+    memcpy(tmp, s, n);
+    tmp[n] = 0;
+    TraceEvent(_NTO_TRACE_INSERTUSRSTREVENT, 2100, tmp);
+}
+
+void mcPutV(char module, const char *fmt, va_list ap)
+{
+    int len = 0;
+    char *buf = mcGetBuffer();
+    int flags = mcModuleState[module];
+    int room = 224;
+    char *p = buf;
+    char *msg;
+    int n;
+    int k;
+    if (buf == 0)
+        return;
+    if (flags & 1) {
+        unsigned t = mcNow();
+        n = snprintf(p, room, "%5.5lu.%03d ", t / 1000, t % 1000);
+        len = n;
+        if (len == -1)
+            len = 0;
+        else if (len >= room)
+            len = 0;
+        p += len;
+        room -= len;
+    }
+    if (flags & 2) {
+        const char *name = mcName();
+        int nl = mcConsole();
+        if (name != 0 && nl > 0 && nl < room) {
+            memcpy(p, name, nl);
+            p += nl;
+            *p = ' ';
+            room -= nl;
+            p++;
+            room--;
+            len += nl + 1;
+        }
+    }
+    if (flags & 4) {
+        unsigned t = mcThread(0);
+        if (t <= 9 && mcThreadNames[t] != 0)
+            n = snprintf(p, room, "[%6s] ", mcThreadNames[t]);
+        else
+            n = snprintf(p, room, "[%.3d] ", t);
+        k = n;
+        if (k == -1)
+            k = 0;
+        else if (k >= room)
+            k = 0;
+        p += k;
+        room -= k;
+        len += k;
+    }
+    msg = p;
+    n = vsnprintf(p, room, fmt, ap);
+    if (n == -1)
+        n = 0;
+    else if (n >= room) {
+        n = snprintf(p, room, "DATA LOST %10s\n", fmt);
+        if (n == -1)
+            n = 0;
+        else if (n >= room)
+            n = room - 1;
+    }
+    p += n;
+    room -= n;
+    len += n;
+    if (room > 0 && p[-1] != '\n') {
+        *p = '\n';
+        len++;
+    }
+    traceText(msg, len);
+    mcLogBuffer(module, len, buf);
+}

@@ -612,6 +612,7 @@ split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrlAdd.cc
 split src/MMI3GApplication/mme/CPIPodCtrl.cc
 split src/MMI3GApplication/mme/CPIPodData.cc
 split src/MMI3GApplication/mme/CPIPodAutoplay.cc
+split src/MMI3GApplication/mme/CPIPodAutoplay_construct.cc
 split src/MMI3GApplication/mme/CPIPodListHandling.cc
 split src/MMI3GApplication/mme/CPIPodSkipFolder.cc
 split src/MMI3GApplication/leaf/goto_ipod.cc
@@ -738,6 +739,8 @@ split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_contentKeyWithKeys.cc
 split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_dtor.cc
 split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_ctor.cc
 split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_mapping.cc
+split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_startMapping.cc
+split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_triggerAuthentication.cc
 split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_registry.cc
 split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_results.cc
 split src/MMI3GApplication/dtcp/CGDTCPDevCtrl_cipherState.cc
@@ -1038,6 +1041,7 @@ split src/MMI3GApplication/bt/CBTCallback18.cc
 split src/MMI3GApplication/bt/CGBtDev18.cc
 split src/MMI3GApplication/bt/CGBtDev19.cc
 split src/MMI3GApplication/bt/CSWDLBthsClient.cc
+split src/MMI3GApplication/bt/CSWDLBthsClient_construct.cc
 split src/MMI3GApplication/bt/CSGBluetoothDevice.cc
 split src/MMI3GApplication/bt/CSGBluetoothDeviceConnectionHistory.cc
 split src/MMI3GApplication/bt/CBthsBase.cc
@@ -2249,8 +2253,10 @@ split src/MMI3GApplication/waveplayer/CHBGWavePlayer_initHWDevice.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_fade.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_file.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_fill.cc
+split src/MMI3GApplication/waveplayer/CHBGWavePlayer_fillContinuous.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_job.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_setUp.cc
+split src/MMI3GApplication/waveplayer/CHBGWavePlayer_validate.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_synthesize.cc
 split src/MMI3GApplication/waveplayer/CHBWPLJobData.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_play.cc
@@ -5223,6 +5229,7 @@ split src/MMI3GApplication/tuner/CGAMFMTunerDevCtrl.cc
 split src/MMI3GApplication/tuner/CGAMFMTunerDevCtrlCtor.cc
 split src/MMI3GApplication/tuner/CGRequestFSM.cc
 split src/MMI3GApplication/tuner/CGEngineeringFSM.cc
+split src/MMI3GApplication/tuner/CTunerExclusiveFSM.cc
 split src/MMI3GApplication/tuner/CTunerRegionList.cc
 split src/MMI3GApplication/nav/locationElementTypeName.cc
 split src/MMI3GApplication/nav/CCdmLoaderStaticInit.cc
@@ -5556,6 +5563,7 @@ split src/MMI3GApplication/nav/CPNavUpdateCtrl_readInt.cc
 split src/MMI3GApplication/nav/CPNavUpdateCtrl_checkResults.cc
 split src/MMI3GApplication/nav/CPNavUpdateCtrl_stateOfOperation.cc
 split src/MMI3GApplication/nav/CPNavUpdateCtrl_acios.cc
+split src/MMI3GApplication/nav/CPNavUpdateCtrl_adjustPath.cc
 split src/MMI3GApplication/nav/CGNavAppCtrl_device.cc
 split src/MMI3GApplication/nav/CGNavAppCtrl_location.cc
 split src/MMI3GApplication/nav/CGNavAppCtrl_poi.cc
@@ -10439,6 +10447,7 @@ split src/MMI3GApplication/mapviewer/CGPRFEngine_path.cc
 split src/MMI3GApplication/mapviewer/CScreenRect_union.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngine_registry.cc
 split src/MMI3GApplication/iconrenderer/CIconrendererDevice.cc
+split src/MMI3GApplication/iconrenderer/CStyleArchive_instance.cc
 split src/MMI3GApplication/iconrenderer/CIconrendererImpl.cc
 split src/MMI3GApplication/multicore/console.c
 split src/MMI3GApplication/moip/CHBMOSTOverIPManager.cc
@@ -10772,6 +10781,8 @@ split src/MMI3GApplication/xaclib/xacGetLayerNames.cc
 split src/MMI3GApplication/xaclib/xacAreaOf.c
 split src/MMI3GApplication/xaclib/xacEncodeUtf8.c
 split src/MMI3GApplication/xaclib/xacIsLand.cc
+split src/MMI3GApplication/xaclib/xacReadTmcService.c
+split src/MMI3GApplication/xaclib/xacReadTmcLocationName.c
 split src/MMI3GApplication/mapviewer/CGMapStyleTrail.cc
 split src/MMI3GApplication/mapviewer/CGNamingTexturedInitializer.cc
 split src/MMI3GApplication/mapviewer/CGNamingText.cc
@@ -11534,6 +11545,9 @@ split src/MMI3GApplication/nav/ttiAppendDistance.c
 split src/MMI3GApplication/gcf/CscpObjectPushCtrlApi_vcards.cc
 split src/MMI3GApplication/gcf/Ctemicphonectrlapi_phones.cc
 split src/MMI3GApplication/mapviewer/CGMapNameIconContainer_release.cc
+split src/MMI3GApplication/nav/updateManeuverDistance.cc
+split src/MMI3GApplication/mapviewer/CGMapNameManager_streetSign.cc
+split src/MMI3GApplication/mapviewer/CGMapNameManager_redraw.cc
 093caae0 $GCC_3_4_4_SRC/gcc/libgcc2.c -libgcc -redefine-sym=__lshrdi3=FUN_093caae0 -DL_lshrdi3 -O2 -fno-delayed-branch
 093cab40 $GCC_3_4_4_SRC/gcc/libgcc2.c .rodata=09a29cb0 -libgcc -redefine-sym=__lshrdi3=FUN_093caae0 -redefine-sym=__floatdisf=FUN_093cab40 -DL_floatdisf -O2 -fno-delayed-branch
 093cac20 $OPENQNX/trunk/lib/c/1a/popen.c .rodata=09a29cc0 .data=09a6064c .bss=09da9e74 -gcc=2.95 -qnx -redefine-sym=popen=FUN_093cac20 -redefine-sym=pclose=FUN_093caea0 -O2 -fno-delayed-branch -msmallpools

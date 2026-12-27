@@ -6,7 +6,7 @@ extern const long long nv_time_invalid __asm__("d_082a6a18");
 
 struct fo_req {
     virtual void v0();
-    virtual int done();
+    virtual void done();
     long long start;
     long long cur;
     long long end;
@@ -14,7 +14,7 @@ struct fo_req {
 
 struct fo_buf;
 
-fo_req *fo_buf_req(fo_buf *b) __asm__("FUN_08106c60");
+fo_req *fo_buf_req(fo_buf *b)  __asm__("FUN_08106c60");
 int fo_aq_put(void *q, fo_req *r) __asm__("FUN_080e05a0");
 
 static inline bool NV_FAILED(int r) { return r < 0; }
@@ -30,9 +30,8 @@ int fo_dev_a9e0(fo_dev *const d, fo_buf *b, int x, int y, unsigned pos, unsigned
     r->end = e;
     r->cur = r->start;
     hr = fo_aq_put(d->b, r);
-    if (!NV_FAILED(hr)) goto ok;
-    return hr;
-ok:
+    if (NV_FAILED(hr))
+        return hr;
     r->done();
     return hr;
 }

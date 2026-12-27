@@ -42,6 +42,8 @@ mounts the navigation database packages. `make vdev-logvolmgr` links firmware as
   of 5% as a loop exit, the slots stay empty and the order becomes `comm`, base, offset, `c`; 41), the whole character
   handling in an inline that returns at `c < 0` (same code as the draft), the line end as a flag or an inline predicate
   compared with 1 or 0, `__builtin_expect`. Draft: `out/drafts/vdev-logvolmgr/res_comm_check_input.c`.
+  Also ruled out: the line-end test in a variable or an inlined function of any integer type, compared with 0 or 1 (`== 1` gets no
+  prediction, `> 0` makes the arm likely; a `char` result adds an `exts.b`).
 - `res_filedef_check_integrity` (`0x08052120`): 1208 of 2144 halfwords, 1038 of 1431 instructions equal; exact up to
   `0x080521a6`, so the prologue and both flags in `r13`/`r14` match. Draft `out/drafts/vdev-logvolmgr/
   res_filedef_check_integrity.c`. What the allocator says is still missing:

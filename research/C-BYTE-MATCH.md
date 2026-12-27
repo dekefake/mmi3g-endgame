@@ -13921,3 +13921,103 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Two zero stores side by side, one from a register known to be zero and one from a fresh `mov #0`**: the second goes through a
   variable that is assigned again later (`err = 0; m.b = err; ...; err = call(...)`), so cse takes that variable as the
   canonical zero. Its later assignment ends the life of that zero: later stores then use the new call result.
+- **A constant or address load stands ahead of a branch although only one arm uses it, and ours has it on the edge (with a copied loop test)**:
+  if-conversion (`find_if_case_1`) lifts a one-insn block over the branch only when that block is the fall-through arm. Put the arm with the
+  load first (`if (x == 'M') { loop } else ...` instead of `if (x != 'M') ... else { loop }`) (videotest `enterViewport`).
+- **An endless loop in the output can have a condition in the source**: `selection = ' '; } while (selection);` folds to an unconditional jump, but
+  the loop is laid out as a `do` loop with an exit, unlike `for (;;)` and `while (1)` (videotest `enterViewport`).
+- `v >= 0` on a local that is in a register is merged with a neighbouring `ret == 0 &&` into one shift and test; on an address-taken variable
+  it stays its own `cmp/pz` and branch.
+- **Stores to a small struct are scheduled apart in the firmware and in order in ours**: a `float *` or array parameter makes them depend on each
+  other; a struct with named fields does not (devg-fpga `fpga_2dengine_init`).
+- `movt` followed by `and` for a flag test comes from `if (bit && !failed)` inside an `if (!failed)`.
+- **Two copies of one address, one in a stack slot and one in a register**: an inlined helper computes `&log->sync[i]` itself from its `log`
+  parameter while the caller computes it too (multicored `log_loop`).
+- **Which probability a block needs** can be read off the `Trace` lists and block frequencies in `.31.bbro` once the firmware's block order is known.
+  A `goto` arm is predicted at 30%, an arm that starts with a call at 30%, `continue` at 56%, loop exits at a few percent; `== 0`, `!= 0`
+  and `== 1` on integers get no prediction. The frequencies also enter the allocation priorities, so an arm's form can move registers.
+- **A `mov #0` argument right after a 32-bit value argument** is that value passed as `unsigned long long`: `skip(ea + 0xb0)`, not `skip(ea + 0xb0, 0)`.
+  Only the 64-bit form computes the sum in a register of its own and moves it to the argument.
+- **A tested call result stored as zero** (`if (stat() == 0) { ...; mov.l r0,@(20,r13)`): the zero is a 32-bit member of its own (`size[1] = 0`);
+  a 64-bit store loads a fresh `mov #0`.
+- In SjLj code `T *const p` on every pointer parameter whose member or value is passed on moves the argument loads ahead of the call-site
+  store and computes `&p->m` directly in the argument register.
+- A second stack slot with a copy of `&obj.m` is `if (x.buf) delete[] x.buf;` on a local object, or a smart pointer whose overloaded `operator&` was inlined.
+  A `void` virtual instead of `int` changes the registers of the next call.
+- Two loads of the same stack argument in one block: a plain parameter that got no register. Don't add a local for it.
+- `mov.w` from a member whose neighbour is 4 bytes away: an `int` member narrowed at its use.
+- Byte stores that the scheduler moves freely are struct members; stores kept in order are `*p++`.
+- A block-local copy of `this` comes from small `static inline` helpers that take the object pointer; a push-buffer write without one is a macro.
+- A shared exit (`goto out`) makes the early exit the fall-through without `__builtin_expect`.
+- `tst; movt; xor #1` ahead of other set-up is `bool b = to_bool(x)` with `if (x == 0) return false; return true;` in the inline.
+- An `add` that is renamed after a compare but scheduled before it was if-converted from `else x += k;`.
+- An address kept in one callee-saved register across the joins after a loop is a loop invariant: that code is inside the loop,
+  `for (;;) { if (c) { ... } else { ...; return 0; } }`.
+- A bound recomputed at the bottom of a loop is one insn too cheap to hoist: `(len & ~3u) / 4`. `if (i < n) { again: ...; i++; if (i < n) goto again; }`
+  keeps `i * size` from being strength-reduced.
+- Check the argument registers on every path into a call that crossjumping merged: a near-miss draft can pass the wrong value there.
+- **`mov r9,r12` in the slot of a null test, then the copy used as zero (`mov.w r12,@r1`, `mov r12,r4` for a loop index)**: the tested
+  value is the result of an inline lookup (`char *n = 0; ...; return n;`), and the zero an `int` parameter of the inline helper called
+  in the null arm. The index takes that parameter (`int first`), which keeps the register busy and spills the next pointer (`bt_onStackEvent`).
+- **A wrong return type on a callee** (`int` against `void`, also for unused results) changes the scheduling around the call, the register of
+  the call address (`r0` for a value-returning call) and cross-jumping. Toggle the types of all callees, header methods included,
+  before calling a function "registers only" (ndr's `CValueQueue::write`: `CValue::setBytes` returns `int`).
+- **Error blocks at the end of the function, in reverse nesting order:** write nested `if (ok) { ... } else { error }`, not early `continue`,
+  `break` or `return`. The innermost `else` comes first in the RTL (ndr's `checkVersion`, `addFiledefs`: 259 and 420 halfwords gone).
+- A shared tail that keeps a call address from only one of its paths was written once per path (`return r` in each arm); cross-jumping
+  merges the copies (ndr's `hfsOpenId`).
+- `a == b` and `c != d` as `movt`/`negc`/`and` without `extu.b` is `(a == b) & (c != d)`; `&&` adds the `bool` extension.
+- A quantity computed, tested and computed again (`n = w - r; if (r > w) n + 20`) is an inlined helper with two `return`s.
+- `n = m; n += f();` loads `m` before the add, `n = m + f()` after the call.
+- `-funswitch-loops` changes the block order of functions without any loop to unswitch: try it when only block order differs.
+- The same `return` value from many exits: `int r = -1; ... return r;`, not constants, or the constant takes a call-saved register.
+- Constants a loop does not hoist come from a variable (`int count = 18; for (; i < count; )`).
+- `extu.b; cmp/gt` on an `unsigned char` against a constant: the byte goes through an `int` local, a direct compare becomes `cmp/hi`.
+- Stack slots of block-scope arrays and class temporaries follow the order of the `switch` cases in the source: a freed 16-byte
+  temporary in front of an array shows which case came first.
+- A jump-table or compare-tree test for a case that does nothing: its body held a dead assignment.
+- **A `;` at the end of an inline asm moves the literal pool**: `asm_str_count` counts every separator as one more insn,
+  so `"swap.b %0, %0;"` is two insns to `find_barrier` and `"swap.b %0, %0"` is one. When only the place of a pool in the
+  middle of a function differs, write the asm without the trailing separator or split it into single statements.
+- **A loop exit after a `return`**: `do { ... if (ok) goto found; } while (1);` followed by the failure path and then
+  `found:` keeps `bt found; bra top`; `break` or a store in front of the `goto` turns it into `bf top`.
+- **A `short` counter read again after unrelated stores**: read it through `short *count = &p->m_count` for the first uses
+  and through an inline `readCount(&p->m_count)` in the loop condition. The plain member is read once for all of them.
+- **`-fno-gcse` in the xaclib**: a byte that is extended twice (`extu.b r2,r4` in a loop, `extu.b r2,r8` behind it) where
+  ours extends it once, and a local read again through its pointer in an inline function, mean the file was built without
+  gcse. Try the flag on every xaclib draft that shares such a value.
+- Failing exits written as `goto failedX` blocks behind all cases of a `switch` keep `if (!f()) return -1; return 0;` as
+  `tst; mov r1,r0; subc r1,r0` in the cases. The `switch` default then leaves through `goto end; ... end: return status;`
+  with `status = -1` set ahead of the `switch`: a plain `return -1` there skips the sign extension of the shared exit.
+- An index loop that jumps to its bottom test is `goto test; do { ...; skip--; test:; } while (skip);`.
+- `this` and another long-lived value swapped although every branch weight leaves them so: check the priorities in the
+  `.lreg`/`.greg` dumps for a third pseudo that shares the other's register. An extra `result = 0;` in both arms of a later test
+  gave `result` its eighth reference (`floor_log2` 3), so it was allocated before `this` (`CHBGWavePlayer::validate`).
+- `x() + x()` for an inline getter keeps a separate load that `x() * 2` merges before allocation; it changes the registers of the
+  whole function even though the code is the same `add rN,rN` (`CHBGWavePlayer::fillContinous`).
+- Constant stores to one array schedule early, stores to separate scalar members late: when one store of a run of equal ones lands
+  in a later delay slot, make all of them elements of a single array.
+- A constant shared by two far stores that ours reloads: its register loses to another one by live length, which counts double for
+  constants. Moving the later store to the front of the body is enough (sched2 puts it back).
+- `mov.l r1,@(8,r12)` with `r12 = this + 124` means a member at 132 stored through `this`, not through an inlined sub-object method.
+- Member function pointers passed as arguments: when the constants sit in `.rodata` in the order of the calls they are GCC's own
+  `.LC` literals. Real `&Class::method` arguments schedule differently from `extern const` handlers (`CPIPodAutoplayStrategy`
+  constructor, also `const` on the spilled parameter). In a `split` source bind them in `asmtree-syms` (`.LC0=0x095f5174 ...`):
+  `splitfuncs.py` and `clscheck.py` then drop the emitted copy. All literals of the file must be bound. Works for constructors.
+- `or r1,r2` into the shifted half where `a << 8 | b` gives `or r2,r1`: an inline getter `unsigned key = a << 8; return key |= b;`
+  (`unsigned`, not the `unsigned short` of the result; `CDTCPJob::sourceKey`).
+- A member's base address (`this + 444`) kept across a one-armed `if` whose other `this + K` and zeros are formed again after it:
+  `-fno-cse-skip-blocks` plus `State &state = m_state;` ahead of the `if`, the member with its own inline constructor and `reset()`.
+- Two long-lived pseudos swapped where one is the register of a known zero: `m_errors = CDBErrorBits(); m_errors.m_bits = 0;`
+  (an extra dead struct copy ahead of the store) plus `const T &x = list.at(0);` before the assignment
+  (`CPNavUpdateCtrl::adjustPathToCheck`, 8 to 0; both were needed).
+- Two register parameters swapped, one of them used through `add #n` in place at its last use: make that one a pointer parameter instead of a
+  reference (`const T *tile`, `= *tile`). A reference is a constant register and ranks differently.
+- Stack slots of `short` and `char` locals passed by address come before those of `int` locals, whatever the declaration order. When the
+  firmware has them behind the `int`s, they are one-member structs (`struct { unsigned short value; }`).
+- A tail call that the firmware makes and ours does not, in a function with a class parameter: a member called on that parameter takes its
+  address, which rules out the tail call. Make the parameter a plain word and test it with a static function.
+- A register such as `r6` picked for an address while `r3` is free: the address is the third argument of the next call. The callee takes two
+  references where the draft passes one struct.
+- Header bytes or keys that come out with other registers or in another load order (`hi << 8 | lo`, zero and one stored in turns): try setters
+  and key builders that take `const unsigned char &`, and build the two sides of a comparison with `or` operands in opposite order.

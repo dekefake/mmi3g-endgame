@@ -37,8 +37,13 @@ struct NmeaMsg {
     }
 
     int type;
-    short len;
-    char text[0x1ae];
+    union {
+        struct {
+            short len;
+            char text[0x1ae];
+        };
+        GpsData d;
+    };
 };
 
 struct WheelPol {
@@ -47,12 +52,7 @@ struct WheelPol {
     long mChanges;
 };
 
-struct GpsMsg {
-    int type;
-    GpsData d;
-};
-
-int tokInit(Parser *p, const char *buf, int mode) __asm__("FUN_08081550");
+void tokInit(Parser *p, const char *buf, int mode) __asm__("FUN_08081550");
 int gpsNmea(GpsNormalizer *n, const char *buf, GpsData *out, unsigned short len) __asm__("FUN_08052180");
 int convertV1(const void *src, GpsData *dst) __asm__("FUN_080801a8");
 
@@ -169,4 +169,67 @@ void CSenGps::SendSats(GpsData *g)
         memmove(t, t + 1, n--);
         Nmea(&m, n + 6);
     }
+}
+
+NmeaMsg *CSenGps::Handle(NmeaMsg *m, int n, NmeaMsg *out)
+{
+    if (m->type != 5)
+        Nmea(m, n);
+    if (m->type == 5) {
+        GpsbData g;
+        NmeaMsg tmp;
+        Parser p;
+        int len;
+        tokInit(&p, m->data(), 0);
+        p.expect("~");
+        if (mOut.Parse(&p, &tmp, &len)) {
+            *m = tmp;
+            m20c = 1;
+            Nmea(m, len);
+            if (m->type == 26)
+                return 0;
+        } else {
+            if (mNorm.parseGpsb(&p, &g)) {
+                if (m20c == 0) {
+                    out->type = 24;
+                    *(GpsbData *)out->data() = g;
+                    return out;
+                }
+            } else if (SimCommand(&p)) {
+                return 0;
+            }
+        }
+    }
+    if (m->type == 4) {
+        GpsNormalizer *norm = &mNorm;
+        NmeaMsg r;
+        r.type = 23;
+        if (gpsNmea(norm, m->text, &r.d, m->len)) {
+            if (norm->m_x200 == 0)
+                SendSats(&r.d);
+            return (NmeaMsg *)Copy(&r, sizeof r.d, out);
+        }
+    } else if (m->type == 21) {
+        NmeaMsg r;
+        r.type = 23;
+        if (mNorm.parseUbx((const UbxFrame *)m->data(), &r.d, 0)) {
+            SendSats(&r.d);
+            return (NmeaMsg *)Copy(&r, sizeof r.d, out);
+        }
+    } else if (m->type == 28) {
+        GpsData d;
+        convertV1(m->data(), &d);
+        NmeaMsg r;
+        r.d = d;
+        r.type = 23;
+        return (NmeaMsg *)Copy(&r, sizeof r.d, out);
+    } else if (m->type == 5) {
+        Parser p;
+        tokInit(&p, m->data(), 0);
+        p.expect("~");
+        KalmanCommand(&p);
+    } else {
+        return m;
+    }
+    return 0;
 }

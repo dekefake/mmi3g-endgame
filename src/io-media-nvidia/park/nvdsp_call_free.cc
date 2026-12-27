@@ -118,9 +118,7 @@ int nvdsp_call_free(unsigned int cmd, void *p)
     case 13: {
         int h = a->handle;
         c = nvdsp_find(a->id, a->sub);
-        if (!(c)) {
-            err = 2;
-        } else {
+        if (c) {
             pthread_mutex_lock(nvdsp_lock);
             int i;
             for (i = 0; i < 20; i++)
@@ -129,8 +127,10 @@ int nvdsp_call_free(unsigned int cmd, void *p)
             if (i == 20)
                 err = 2;
             else
-            pthread_mutex_unlock(nvdsp_lock);
                 fd = h;
+            pthread_mutex_unlock(nvdsp_lock);
+        } else {
+            err = 2;
         }
         break;
     }

@@ -536,6 +536,7 @@
 080898a4 src/SSSProcess/memorecorder/recorder_start.c
 0808a534 src/SSSProcess/memorecorder/recorder_requests.c
 0808af30 src/SSSProcess/memorecorder/recorder_memos.c
+0808c0b4 src/SSSProcess/memorecorder/recorder_access.c
 0808c7f0 src/SSSProcess/memorecorder/recorder_deinit.c
 0808cdb0 src/SSSProcess/memorecorder/recorder_init.c
 0808e138 src/SSSProcess/saop/Saop_PreModeSwitchCallBack.c
@@ -972,6 +973,7 @@
 080af710 src/SSSProcess/starrec/DsrF_FinishModel.c
 080af980 src/SSSProcess/starrec/DsrF_AbortEnroll.c
 080afa84 src/SSSProcess/starrec/DsrF_Abort.c
+080afb14 src/SSSProcess/starrec/DsrF_AddPattern.c .rodata=0816073c
 080b018c src/SSSProcess/starrec/DsrF_GetUtterance.c
 080b026c src/SSSProcess/starrec/DsrF_RegisterCallbackEx.c
 080b03dc src/SSSProcess/starrec/DsrF_PutData.c .rodata=08160a2c
@@ -1223,6 +1225,7 @@
 080d999c src/SSSProcess/starrec/Tts_MergeResults.c
 080d9b3c src/SSSProcess/starrec/Tts_JoinResults.c
 080d9d3c src/SSSProcess/TtsUtil_1866.c
+080da518 src/SSSProcess/spellm/Spellm_TwoListMatch_Step4.c
 080dacb4 src/SSSProcess/TtsUtil_1870.c
 080dad0c src/SSSProcess/starrec/Tts_ReadBigEndian.c
 080db1d0 src/SSSProcess/TtsUtil_1875.c
