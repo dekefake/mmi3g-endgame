@@ -13543,3 +13543,31 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `yyssp = yyss` copy propagation rewrites the uses and takes another reload register.
 - **A function that compares equal but does not bind**: a name it uses is bound to an identical twin (empty destructors and empty virtuals
   look alike). Check the owner of the twin's address, a vtable slot belongs to the virtual.
+- **A load of a parameter or local moved past a store through a pointer** (`-fno-strict-aliasing` code, where the store should block it): the
+  variable is `const`. An address-taken `const unsigned count` is `RTX_UNCHANGING`, so no store conflicts with it. Try `const` on every
+  parameter and local first (ndr's `CValue` list constructor, 23 of 106 to 0).
+- **A second copy of a value kept in its own register across an `if`**: cse looks past `p = 0; if (c) p = f();` and folds the copy, but not past
+  `p = c ? f() : 0;` (ndr's `CValue::doSet`).
+- **`ret = 1` stored to the frame and read back at a shared exit**: the failure call is written in the `else` of every nested `if`
+  (cross-jumping merges the copies), not once behind an early `return ret` (ndr's `CValue::doSet`).
+- A `switch` whose cases line up but whose registers differ from block to block has its cases in another source order:
+  `regrename` runs before `bb-reorder` and picks the register unused for longest, so each case's registers depend on the cases
+  before it in the source, whatever the layout. Rebuild the order greedily: try each remaining case at the next position and
+  keep the one whose own block matches with no register difference (`CCommandProcessor::processCreate` of ndr, 25 cases).
+- `-funswitch-loops` can move blocks in a function without any loop: with it `CDiagState::check` of ndr matched, without it the
+  shared tail joined another block. `-O3` sets it together with `-frename-registers` and `-fweb`, so try all three wherever
+  `-frename-registers` is known to be on.
+- Reading swapped registers. Within a block `regrename` serves the scratch value whose last use comes last first, so two swapped
+  scratch constants (`r3`/`r4` before two `add`s) mean the two addresses are formed in the other order. Of two pointers with
+  equally many uses, the one with the shorter life gets the first callee-saved register. A trace call whose arguments are loaded
+  in another order than written had them in locals (`float range = c->mSigma; float init = c->mVar;`), in that order.
+- Scratch registers rotated through a whole loop come from `reload`, which takes its spill registers in turn: one load more or
+  less in the body shifts every later one. The `.rnreg` dump (`-dR`, "renamed as") shows the first pick that differs. An index
+  step written `i++; i %= n;` instead of `i = (i + 1) % n`, and a 16-bit difference kept as `int d = (a - b) & 0xffff` instead of
+  `unsigned short`, were such shifts (`GyroKalman::StillGal` of ndr).
+- A `cast()` tested in place and one kept in a local (`CIOSObject *c = o->cast(...); if (c != 0)`) are predicted differently: in
+  place the body moves out of line, from the local it stays inline.
+- `new T` whose result starts as 0 in its own register and is copied after the constructor call (`mov #0,r9 ... jsr ctor; mov r8,r9`)
+  has an inline constructor that calls an out-of-line `init()`; with the constructor itself out of line both share one register.
+- When the original keeps a parameter's raw value on the stack and its working copy in a register, the source copies the parameter
+  first (`raw = senTime`) and then overwrites the parameter itself; a new local for the result swaps the two.

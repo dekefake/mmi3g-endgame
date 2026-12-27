@@ -254,11 +254,26 @@ void mcAddWriteVector(struct McBuffer *b, unsigned n)
     }
 }
 
+static __inline__ int setLevel(char module, int level)
+{
+    if (level < -1 || level > 3)
+        return 0;
+    mcLevels[module] = level;
+    return 1;
+}
+
+static __inline__ int getLevel(char module)
+{
+    int l = mcLevels[module];
+    if (l == -1)
+        return mcDefaultLevel;
+    return l;
+}
+
 int mcCmdSetLevel(const char *cmd)
 {
     int ok = 0;
     char c;
-    int l;
     if (cmd == 0)
         return 0;
     cmd += 9;
@@ -276,32 +291,23 @@ int mcCmdSetLevel(const char *cmd)
         cmd++;
     switch (*cmd++) {
     case '-':
-        if (*cmd == '1') {
-            mcLevels[c] = -1;
-            ok = 1;
-        }
+        if (*cmd == '1')
+            ok = setLevel(c, -1);
         break;
     case '0':
-        mcLevels[c] = 0;
-        ok = 1;
+        ok = setLevel(c, 0);
         break;
     case '1':
-        mcLevels[c] = 1;
-        ok = 1;
+        ok = setLevel(c, 1);
         break;
     case '2':
-        mcLevels[c] = 2;
-        ok = 1;
+        ok = setLevel(c, 2);
         break;
     case '3':
-        mcLevels[c] = 3;
-        ok = 1;
+        ok = setLevel(c, 3);
         break;
     }
-    l = mcLevels[c];
-    if (l == -1)
-        l = mcDefaultLevel;
-    multicoreLog(48, 0, "setDbgLvl: %c %s actual dbglvl %d", c, ok ? "ok" : "failed", l);
+    multicoreLog(48, 0, "setDbgLvl: %c %s actual dbglvl %d", c, ok == 0 ? "failed" : "ok", getLevel(c));
     return 0;
 }
 

@@ -847,3 +847,40 @@ void CDrAdapter::LogOdo(const SenRec *r)
     rootObject()->member(0x205c4)->update(v, -1);
     rootObject()->member(0x205c4)->notifyListeners();
 }
+
+int CDrLogCodec::Finish()
+{
+    if (bitFinish(&mBits) == 0)
+        return 0;
+    int n = strlen(mOut);
+    if (n > 511) {
+        n = 511;
+        mOut[n] = 0;
+    }
+    if (mCount == 0) {
+        strcpy(mPrev.d, mOut);
+        mPrevLen = n;
+    } else {
+        if (mPrevLen < n) {
+            while (mPrevLen < n)
+                mPrev.d[mPrevLen++] = '%';
+            mPrev.d[mPrevLen] = 0;
+        } else if (n < mPrevLen) {
+            int len = n;
+            while (n < mPrevLen)
+                mOut[n++] = '%';
+            mOut[n] = 0;
+            mPrevLen = len;
+        }
+        for (int i = mStart; i <= 511 && mOut[i] != 0; i++) {
+            char c = mOut[i];
+            mOut[i] = (((mPrev.d[i] - 37) ^ (c - 37)) & 0x7f) + 37;
+            mPrev.d[i] = c;
+        }
+        mPrev.d[mPrevLen] = 0;
+    }
+    if (mCount++ >= mPeriod)
+        mCount = 0;
+    rleEncode(mOut);
+    return 1;
+}

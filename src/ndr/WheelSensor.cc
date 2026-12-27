@@ -46,6 +46,27 @@ void CWheelSensor::Idle()
 {
 }
 
+void CWheelSensor::Jitter(unsigned short *t)
+{
+    if (m44 > 9) {
+        int j = gSenCfg.mJitter;
+        if (((j != 0) & (t != 0)) != 0) {
+            short dt = *t - mTime;
+            if (dt <= 0) {
+                if (dt >= -j << 1)
+                    *t = mTime;
+                else
+                    senTrace(senTracer(), 4, "Wheel jitter corr. negative dTime: %f", dt / 100.0f);
+            } else {
+                if (dt <= j)
+                    *t = mTime + gSenCfg.mJitter;
+                else
+                    *t = mTime + dt / j * j;
+            }
+        }
+    }
+}
+
 void CWheelSensor::Shift(int keep, WheelOut *o)
 {
     if (keep == 0) {

@@ -1,8 +1,9 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops */
-/* asmtree-syms: _ZTV11CProcessCh5=0x0808ef90 _ZN11CProcessCh5C1EiPKcS1_=0x0805c56c _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN6CValueC1Ev=0x08048910 _ZN11CProcessCh5D1Ev=0x0805c690 _ZN11CProcessCh5D0Ev=0x0805c6c4 _ZN10CContainerD2Ev=0x0804621c _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EjPKvi=0x08048894 */
+/* asmtree-syms: _ZN6CValueC1Et=0x08048534 _ZTV11CProcessCh5=0x0808ef90 _ZN11CProcessCh5C1EiPKcS1_=0x0805c56c _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN6CValueC1Ev=0x08048910 _ZN11CProcessCh5D1Ev=0x0805c690 _ZN11CProcessCh5D0Ev=0x0805c6c4 _ZN10CContainerD2Ev=0x0804621c _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EjPKvi=0x08048894 _ZN6CValueC1Es=0x080485b4 */
 #define CVALUE_IMPL
 #include <string.h>
 #include "CContainer.h"
+#include "CGpsLog.h"
 #include "CTrace.h"
 
 struct Ch5Acc {
@@ -77,13 +78,13 @@ public:
     int processRainSens(unsigned char id, const unsigned char *msg, unsigned short len, unsigned char flags)
         __asm__("FUN_0805dcc4");
 
-    int m8c;
-    int m90;
-    int m94;
-    int m98;
-    int m9c;
-    int ma0;
-    int ma4;
+    int mRizErrors;
+    int mRevErrors;
+    int mTempErrors;
+    int mGyroInit;
+    unsigned mGyroTime;
+    unsigned mGyroRest;
+    unsigned mGyroTicks;
     int mPulseIds[4];
     int mAccInit;
     Ch5Acc mAcc;
@@ -95,7 +96,7 @@ public:
     unsigned mTime;
     unsigned short mTime10;
     short m11e;
-    int m120;
+    int mRizTime;
     int mExtGyroInit;
     unsigned short mExtGyroTicks;
     short m12a;
@@ -113,6 +114,7 @@ static inline long bitSet(unsigned char v, int mask)
 }
 
 extern int ch5StdTrace __asm__("d_0809977c");
+extern unsigned short prevRizTs __asm__("d_080997a4");
 CContainer *rootObject() __asm__("FUN_08048abc");
 
 const char *CProcessCh5::className()
@@ -125,8 +127,8 @@ const char *CProcessCh5::className()
 
 CProcessCh5::CProcessCh5(int id, const char *name, const char *b)
     : CContainer(id, name, b),
-      m8c(0), m90(0), m94(0), m98(0), m9c(0), ma0(0), ma4(0),
-      mAccInit(0), mAccScale(0), mTime(0), mTime10(0), m120(0),
+      mRizErrors(0), mRevErrors(0), mTempErrors(0), mGyroInit(0), mGyroTime(0), mGyroRest(0), mGyroTicks(0),
+      mAccInit(0), mAccScale(0), mTime(0), mTime10(0), mRizTime(0),
       mExtGyroInit(0), mExtGyroTicks(0), mExtGyroTime(0), mExtGyroVal(0),
       m134(1), m135(1)
 {
@@ -191,6 +193,110 @@ int CProcessCh5::processOutsideTemp(unsigned char id, const unsigned char *msg, 
         debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), "Tempr", ts, t);
     m138.assign(-80);
     member(0x204a6)->update(m138, -1);
+    return 0;
+}
+
+struct Ch5GyroMsg {
+    unsigned time;
+    unsigned short ticks;
+};
+
+struct Ch5GyroRec {
+    int value;
+    unsigned short count;
+};
+
+int CProcessCh5::processRiz(unsigned char id, const unsigned char *msg, unsigned short len, unsigned char flags)
+{
+    if (len < 1 || len > 8) {
+        if (++mRizErrors <= 10 || mRizErrors % 10 == 0)
+            debugErr("CProcessCh5::processRIZ length error %u/%i/%ld\n", len, 8, mRizErrors);
+        return -1;
+    }
+    unsigned char i = 0;
+    unsigned short v = i;
+    const unsigned char *p = msg;
+    unsigned short ts = i;
+    unsigned short w[4] = { 0, 0, 0, 0 };
+    m138.assign(mTime10);
+    member(0x200d9)->update(m138, -1);
+    unsigned char f = flags;
+    do {
+        if (f & 1) {
+            memcpy(&v, p, 2);
+            m138.assign(v);
+            member(mPulseIds[i])->update(m138, -1);
+        }
+        memcpy(&w[i], p, 2);
+        i++;
+        f >>= 1;
+        p += 2;
+    } while (i < 4);
+    memcpy(&ts, p, 2);
+    int own = mTime - mRizTime;
+    int ioc = ts - prevRizTs;
+    unsigned short count = 0;
+    memcpy(&count, msg + 8, 2);
+    if (ch5StdTrace == 0)
+        debugInfo("[%010lu]!%s %04X %04X %04X %04X %04X\n", getTimeMs(), "RizW4", count, w[0], w[1], w[2], w[3]);
+    else
+        debugStd("[%010lu]!%s %04X %04X %04X %04X %04X\n", getTimeMs(), "RizW4", count, w[0], w[1], w[2], w[3]);
+    if (own < 60 || own > 150)
+        debugErr("RIZ: JITTER OWN CPU [%d] ms, prev/current [%d/%d], mNaviTimestamp [%d]\n", own, mRizTime, mTime,
+                 mTime10);
+    if (ioc < 60 || ioc > 150) {
+        if (ioc + 0xffff < 60 || ioc + 0xffff > 150)
+            debugErr("RIZ: JITTER IOC [%d] ms, prev/current [%d/%d], mNaviTimestamp [%d]\n", ioc, prevRizTs, ts,
+                     mTime10);
+    }
+    mRizTime = mTime;
+    prevRizTs = ts;
+    return 0;
+}
+
+int CProcessCh5::processGyro(unsigned char id, const unsigned char *msg, unsigned short len, unsigned char flags)
+{
+    if (len != 6) {
+        debugErr("CProcessCh5::processGYRO length error data/length received %i/%i\n", len, 6);
+        return -1;
+    }
+    const Ch5GyroMsg *g = (const Ch5GyroMsg *)msg;
+    m138.assign(mTime10);
+    member(0x200de)->update(m138, -1);
+    CIOSObject *angle = member(0x200dc);
+    short a = angle->value(-1).shortValue();
+    CIOSObject *count = member(0x200dd);
+    unsigned short n = count->value(-1).ushortValue();
+    if (mGyroInit) {
+        unsigned short d = g->ticks - mGyroTicks;
+        if (d != 0) {
+            unsigned t = g->time - mGyroTime + mGyroRest;
+            if (m134 & 1)
+                a += (short)(t / d - 512);
+            else
+                a -= (short)(t / d - 512);
+            mGyroRest = t - t / d * d;
+            n++;
+        }
+        m138.assign((int)a);
+        angle->update(m138, -1);
+    } else
+        mGyroInit = 1;
+    mGyroTicks = g->ticks;
+    mGyroTime = g->time;
+    m138.assign(n);
+    count->update(m138, -1);
+    unsigned short ts = 0;
+    memcpy(&ts, msg + 6, 2);
+    member(0x21100)->update(CValue(ts), -1);
+    Ch5GyroRec rec;
+    rec.value = a;
+    rec.count = n;
+    CGpsLog::instance()->write(2, 1, mTime, &rec, sizeof rec);
+    if (ch5StdTrace == 0)
+        debugInfo("[%010lu]!%s %04X %04X %08X\n", getTimeMs(), "IGyro", ts, g->ticks, g->time);
+    else
+        debugStd("[%010lu]!%s %04X %04X %08X\n", getTimeMs(), "IGyro", ts, g->ticks, g->time);
     return 0;
 }
 
@@ -336,6 +442,45 @@ int CProcessCh5::processTimeDate(unsigned char id, const unsigned char *msg, uns
     else
         debugStd("[%010lu]!%s %04X %02X %02X %02X %02X %02X %02X %02X\n", getTimeMs(), "TimeD", ts,
                  p[0], p[1], p[2], p[3], p[4], p[5], *q);
+    return 0;
+}
+
+int CProcessCh5::processTemperature(unsigned char id, const unsigned char *msg, unsigned short len,
+                                    unsigned char flags)
+{
+    if (len != 16) {
+        if (++mTempErrors <= 10 || mTempErrors % 10 == 0)
+            debugErr("CProcessCh5::processTEMPERATURE length error %u/%i/%ld\n", len, 16, mTempErrors);
+        return -1;
+    }
+    m138.assign(mTime10);
+    member(0x20316)->update(m138, -1);
+    unsigned short ts = 0;
+    if (msg != 0)
+        memcpy(&ts, msg + 16, 2);
+    short t[8] = { 0 };
+    const unsigned char *p = msg;
+    unsigned char i = 0;
+    unsigned char f = flags;
+    do {
+        if (f & 1) {
+            memcpy(&t[i], p, 2);
+            member(0x20307)->value(-1).setElement(&CValue(t[i]), i);
+        }
+        i++;
+        f >>= 1;
+        p += 2;
+    } while (i < 8);
+    if (ch5StdTrace == 0)
+        debugInfo("[%010lu]!%s %04X %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i)\n",
+                  getTimeMs(), "Temperature", ts, (unsigned short)t[0], t[0], (unsigned short)t[1], t[1],
+                  (unsigned short)t[2], t[2], (unsigned short)t[3], t[3], (unsigned short)t[4], t[4],
+                  (unsigned short)t[5], t[5], (unsigned short)t[6], t[6], (unsigned short)t[7], t[7]);
+    else
+        debugStd("[%010lu]!%s %04X %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i)\n",
+                 getTimeMs(), "Temperature", ts, (unsigned short)t[0], t[0], (unsigned short)t[1], t[1],
+                 (unsigned short)t[2], t[2], (unsigned short)t[3], t[3], (unsigned short)t[4], t[4],
+                 (unsigned short)t[5], t[5], (unsigned short)t[6], t[6], (unsigned short)t[7], t[7]);
     return 0;
 }
 

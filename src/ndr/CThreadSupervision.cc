@@ -6,6 +6,9 @@
 #include "CTrace.h"
 #include "TList.h"
 
+void *operator new(unsigned n) throw();
+TList<CIOSObject *> *containerMembers(CContainer *c) __asm__("FUN_08045fbc");
+CContainer *rootObject() __asm__("FUN_08048abc");
 void sleepMs(unsigned ms) __asm__("FUN_080822f8");
 
 template <> int TList<CIOSObject *>::removeObj(CIOSObject *obj);
@@ -48,6 +51,26 @@ CIOSObject *CThreadSupervision::cast(const CClassInfo *info)
 
 void CThreadSupervision::notify(CIOSObject *src, int arg)
 {
+}
+
+int CThreadSupervision::threadInit()
+{
+    CContainer *root = rootObject();
+    TList<CIOSObject *> *l = containerMembers(root);
+    for (int i = 0; i < l->count(); i++) {
+        CIOSObject *o = l->objAt(i);
+        CThreadOwner *th = (CThreadOwner *)o->cast(&threadOwnerClass);
+        if (th != 0 && l->findObj(o) == i) {
+            char name[32] = {0};
+            memcpy(name, o->className(), 31);
+            name[31] = 0;
+            CThreadInfo *t = new CThreadInfo(o->id(), o, name, th->threadLoops());
+            mList.add(o->id(), (CIOSObject *)t);
+        }
+    }
+    mLoops = threadLoops();
+    mTid = pthread_self();
+    return mThread.start((IRunnable *)(CThreadOwner *)this);
 }
 
 int CThreadSupervision::threadRun()
