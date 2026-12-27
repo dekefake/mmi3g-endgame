@@ -11737,3 +11737,4 @@ split src/MMI3GApplication/swdl/CASWDLDigitalRightsManager_reportStatus.cc
 split src/MMI3GApplication/tuner/CAMFMTunerPresCtrl_wavebands.cc
 split src/MMI3GApplication/tuner/CAMFMTunerPresCtrl_fieldStrength.cc
 split src/MMI3GApplication/swdl/CSwdlIniFile_findModule.cc
+split src/MMI3GApplication/nav/CRGJunctionSymbols_crossing.cc
