@@ -2607,11 +2607,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     local for the copy's current index and `critical` for the wrong index. Ruled out too: a `const` local, `count()`,
     a reference to the index, a chained assignment, a `this` alias, the inverted compare, a `while` loop and
     `__builtin_expect` on the three conditions (18 combinations).
-  - `085814b4` (`CPNavDBChecker::finishFinalize`): the search for the previous packet tests `0 >= count` with its own zero and
-    ends in `mov #-1` on the index itself; ours goes through the return register. Ruled out: an inline function by value and
-    by reference, `goto`, a loop with the index tested after it.
-    Retry: the firmware also keeps `this` in a stack slot and the index in `r12` (not by reference) and computes `this + 76`
-    again in every block; a draft rebuilt against the current headers is 257 lines off, so the loop shape is still unknown.
   - `09255f98`: float member copies; GCC moves the first load above the `r14`/`pr` pushes.
   - Skipped: mid-function entries (`0925641a` family of 12, `09256232` family of 6, `09375fc8`,
     `093c6994`, `093c76b0`), unmatched `add #-4,r15` (`0922cae4`),

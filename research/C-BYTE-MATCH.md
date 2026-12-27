@@ -15309,3 +15309,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   holds something else** (`errno`): a variable that starts as `int error = 0;` before those stores and gets its real value
   later. The zero register and the later value share one hard register because they are one variable. Its position
   matters: before the first store it matched, after it the zeros merged (`CPNavDBChecker::initLvm`, 55 lines to 18).
+- **A loop's entry test compares the count with its own zero (`mov #0,r1; cmp/ge r2,r1; bt.s; mov #0,r11`)**: an older
+  zero exists, usually a found flag (`int isFound = 0;` before `for (int i = 0; ...)`) whose later tests jump threading removed.
+  The found arm then jumps straight past the not-found arm, which looks like a `goto` (`CPNavDBChecker::finishFinalize`).
+- **Several `list.at(i)` arguments are all called first and their members loaded afterwards at the full offset, before the
+  stack arguments are stored**: the element goes through an inline wrapper that returns the reference (`packetAt(list, i).m_index`).
+  A `const int &` getter also calls first but loads after the stack stores; a direct member read loads after each call.
