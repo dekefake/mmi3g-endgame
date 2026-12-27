@@ -15047,3 +15047,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   reload shifted): one statement behind `if (a ? b : c)`; the compiler duplicated the block (`scoutRebuildQueue`).
 - **The same formula in two arms, one loading an operand only after the first product**: not one helper called twice. The arm that loads
   everything first is the helper with the values as parameters, the other is the expression written out (`scoutUpdatePriority`, 17 to 0).
+- **`exts.w` of a 0/1 argument that combine should have dropped**: the argument is an assignment to a `short` local
+  (`f(..., isActive = a < b)`). A pointer reloaded after a flag was cleared through it: the flag is a bit field, not `flags &= ~mask`
+  (`scoutMoveBranch`, 31 to 0).
