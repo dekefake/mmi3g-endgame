@@ -37,54 +37,6 @@ run:
     CalibChanged();
 }
 
-void CSenName::Put(const char *key, const char *val)
-{
-    if (((key == 0) | (val == 0)) != 0)
-        return;
-    if (strlen(key) > 30)
-        return;
-    int n = strlen(val);
-    if (n > 100)
-        return;
-    int i;
-    for (i = 0; key[i] != 0; i++)
-        if (key[i] == '"')
-            return;
-    for (i = 0; val[i] != 0; i++)
-        if (val[i] == '"')
-            return;
-    char buf[500];
-    CmdParser p;
-    char kbuf[31];
-    char vbuf[101];
-    int pos;
-    int add;
-    buf[0] = 0;
-    pos = 0;
-    p.init(mText, 0, 0);
-    add = 1;
-    while (p.m_ok != 0 && !p.atEnd()) {
-        p.skipDelims();
-        char *k = p.word(kbuf, 31);
-        char *v = p.quoted(vbuf, 101);
-        if (((k != 0) & (v != 0)) == 0)
-            continue;
-        if (strlen(k) == 0)
-            continue;
-        if (strIcmp(key, k) == 0) {
-            if (n > 0)
-                pos += snprintf(buf + pos, 500 - pos, "%s \"%s\" ", key, val);
-            add = 0;
-        } else {
-            pos += snprintf(buf + pos, 500 - pos, "%s \"%s\" ", k, v);
-        }
-    }
-    if (add != 0)
-        if (n > 0)
-            snprintf(buf + pos, 500 - pos, "%s \"%s\" ", key, val);
-    Set(buf);
-}
-
 void CSensorPhalanx::Gyro(const GyroIn *g)
 {
     if (gSenCfg.mOdo == 0) {

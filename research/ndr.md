@@ -578,10 +578,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   per-id calibration loader) has the structure; left are the crossjumped `return 1` tails (case 7 joins the default
   path's exit, cases 8 and 15 share a store) and case 14's `==2 / >2` compare tree (switch, `||` and per-case
   stores tried).
-  `CSenName::Put` (0x8072c28, the key/value writer behind `Remove` 0x8072e0c and `Add` 0x8072e28): 103 of 242.
-  The original sets `pos = 0`, `add = 1` and `buf[0] = 0` from three separate constant registers ahead of the parser
-  `init`, all three spilled; ours shares the zero or stores `add` after the call (all 24 orders of the three stores
-  and the call, declaration initialisers and function-top declarations tried).
   `Gyro` (0x8070cd4, the gyro sample with the GPS virtual wheel when `mNoWheel` is set): 425 of 458. The head and
   the shared `mKalman.Gyro(g); Step(1, run)` tail match once `run` is assigned in each arm (`run = mGpsLost == 0`);
   the virtual-wheel arm's block order and registers do not (if/else swaps of the 19999/2000 age tests tried). The
