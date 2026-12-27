@@ -10229,6 +10229,7 @@ split src/MMI3GApplication/mapviewer/CGMapViewerApp_pois.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_maneuverViews.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_mapEvents.cc
 split src/MMI3GApplication/mapviewer/CGMapPoiInfo.cc
+split src/MMI3GApplication/mapviewer/CGMapPoiInfo_compare.cc
 split src/MMI3GApplication/mapviewer/CGMap2DCtrl_layers.cc
 split src/MMI3GApplication/mapviewer/CGMapRouteRangeList.cc
 split src/MMI3GApplication/mapviewer/CGMapTransformedObjectList.cc
