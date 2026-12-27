@@ -21847,6 +21847,7 @@ split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/mapviewer/CGGRLineContainer_drawThinLines.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/mapviewer/CGDrawJob_generateRouteTile.cc
+split src/MMI3GApplication/mapviewer/CGDrawJob_generateRoute.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/mapviewer/CGDrawJob_processTileInfo.cc
 split research/C-BYTE-MATCH.md
