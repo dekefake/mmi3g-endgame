@@ -3220,20 +3220,6 @@ calls of any other. Parked:
 
   `0853d9cc 0853ede8 08552be4 08557178 08557690 085577c4 08558510`.
 - AM/FM tuner devctrl and audio management, 0x835-0x838:
-  - `08364828` (`CGAMFMTunerStub::updateActiveStation`):
-    the code is equal, but the original keeps the addresses of the column and flag getters in callee-saved registers and
-    puts one more station value on the stack. Ruled out: `bool`/`unsigned char` parameters of the station's `set`
-    (`08360110`), getters by value and by reference, locals, an inline `set` wrapper, `-fno-caller-saves`, `-fno-gcse`,
-    `-fno-regmove`, the waveband compare with its operands swapped, the station and waveband references declared in the
-    other order or not at all, a `bool` valid flag, `const` on the info pointer and the frequency.
-    Neon retry: Adding `int &waveband() { return m_waveband; }` on `CGAMFMTunerStub` and using `int &wb = waveband();
-    CAMFMTunerStation &st = activeStation();` plus `lastStations().` in the `switch` matches all callee-saved registers,
-    the 44-byte frame with all 9 spill slots, and 100% of the `else` arm. Making `CGAMFMTunerDevice::waveband()` return
-    `const int &` for the `==` check alone matches 100% of both `if (valid)` and `else`, leaving only `0xa5c` shared
-    from `isStationOf` into `r9` by `06.cse` across the fallthrough (`08364886` needs `mov r3,r0; mov.w 0xa5c,r1;
-    mov.l @(r0,r1),r1`, while direct `m_device->m_waveband` splits `0xa3c+0x20` until `combine` and puts `0xa5c` in
-    `r0`). Also ruled out: all 32 combinations of `m_waveband` vs `waveband()`, `CGExclusiveFSM::waveband()` by value,
-    pointer/substruct wrappers, `valid` assign-or / `else if`, `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, `-O2`.
   - `08352328` (`CGExclusiveFSM::abortSelectStation`, trigger of the `083524a8` kind whose arm calls handler slot 21 with `(const int &0, SStationHD())`): 140 instructions on both sides in the form of the matched triggers; only the frame differs. The firmware does not reuse the 256-byte `CHBFormatString` slot of the illegal-call arm: its `SStationHD` temporary is at 260, the `int` at 272 and `processed` at 276 (frame 280); ours puts the station at 4 (frame 268). Without `-fno-strict-aliasing` the slots are right, but the vptr load moves behind the `SStationHD` constructor call and `mov r13,r4` before the busy store. Ruled out: the format string as a temporary or bound to a reference, station or flag in named locals (11 instructions fewer), station by value, a `char` third field.
   - `083604dc` (`CGInformationActionHandler::updateStationInfoHD`: fills the HD stub station info at 112 through `08f6c7f4` from fblock functions 47/48 and the HD program (dual tuner) or from the active HD station, then notifies `0xc0000001`; needs `-fno-optimize-sibling-calls`): 192 instructions against 206. The firmware keeps `this` and the info reference in stack slots, the address of the second byte temporary in r10 before the first getter call and loads `08c57118` again for each text; ours keeps `this` in r11 and computes the temporaries late. Ruled out: casts on the byte arguments, byte and flag parameters as small classes with inline constructors, 14 flags.
   - `08378630` is the static initialisation of the `CSoundSettingTable` ranges and trace infos (priority 0xffff); `083760c4`
