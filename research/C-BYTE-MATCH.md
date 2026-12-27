@@ -14754,3 +14754,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `nonzero_bits` that a variable only ever set to 0 and 1 is not negative, so `if (flag >= 0) offset += 4; else flag = 0;` folds there, not in cse. The set
   in the dead arm is what keeps gcse from putting the 1 in. The basic block border that was there also explains arithmetic nobody
   combined (`x - base`, `+ 4`, `+ base`) (`requestSDS_TranslateList`, 53 lines to 4). To see whether it is such a case, compile once with `-fno-gcse`.
+- **A parameter's spill store or load is out of order against a store through a pointer, everything else matches**: declare the parameter itself `const`
+  (`int *const heading`). Its stack slot is then unchanging and the scheduler sees no dependence (`CTmcCarPosition::read`, last 2 lines). `-fstrict-aliasing`
+  does the same, so try it once to see whether it is this.
+- `movt; exts.w; tst` or `negc; exts.w; tst` on a flag test: an inline function that returns `short` (`inline short isSystemState(int flag)`).
+- A zero shared between two address-taken variables and an argument, with a flag that has a zero of its own: the flag's `= 0` stands after the
+  others in the source. In a `while` loop of a list reader, language, region and the like are set to 0 before the loop (`readNavCoreMessage`).

@@ -3638,6 +3638,10 @@ Parked functions, with the best attempt and what was ruled out:
 - `CSNCNavTrailMgtImpl::requestTrailStore` (081f4bc8), about 30 words: `this`, the data object and one shared zero hold
   r12/r13/r11, GCC keeps the length address in a register and rotates the rest. Tried: every order of the three locals,
   the buffer handling as an inline helper (pointer and reference), a named zero.
+  With `int length = 0;` ahead of `int isOk = 0;` cse shares the zero as the original does (r11 for `length`, the offset argument and the
+  reset, r9 for `isOk`). What is left is `&length`: the original builds it once for the read block and by itself for the first store and the last
+  load, ours hoists it in gcse and spends a register on it; `-fno-gcse` gets the registers and loses the rest (76 lines). Not: length
+  as an array, struct member, reference or `volatile`, a pointer local, two levels of helpers.
 - `CSNCNavPositioningImpl::readGpsRawdata` (081e6f44), order of six loads at the first field: the latitude is loaded
   before `this` is set up for the first range check. Tried: array and struct raw data, latitude from the message before and
   after the raw pointer, the counter increment moved. The year is masked in a second statement, the accuracy locals are
@@ -3732,8 +3736,6 @@ Parked functions, with the best attempt and what was ruled out:
 - `08264e30` (`CTmcTrackLocationTables`, select tables by country): only four branches differ: the firmware leaves the slots of the two
   regional tests of each loop empty, ours fills them with the first instruction of the target. The loop body starts with a reference to the
   iterator's record. Ruled out: `continue`, accept flags, `?:`, inline helpers, negated `isEmpty`, single compiler passes switched off.
-- `08267d30` (TMC car position, read link, heading and position): 160 of 166; the firmware keeps the "is matched" flag on the stack and
-  tests the shared-state bit as a `short` (`negc; exts.w; tst`). Ruled out: inline helpers by pointer, `bool`/`?:` for the bit.
 - `08268764` (`CTmcTextDecoder`, write a location name): 149 of 151, 45 lines (test `left <= 1 || tmcLocationName(...)` with the failure first, one `status` returned at the end and stored as the first text byte); the firmware copies the request argument to a local stack slot, a changed parameter does not do it.
   Ruled out: a second pointer local, single and early returns.
 - `08269450` (`CTmcSiriusDriver`, decode an SDTP stream): 259 of 257, the logic is known; the firmware keeps the header bytes in r3 and
