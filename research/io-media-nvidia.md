@@ -2297,11 +2297,7 @@ they wait for a separate agent with a fresh approach.
 - `nv_vp1_dxva2_end.cc`: regrename's picks fix the statement order (each chain takes the least recently used
   register, so the order is read off the original's registers) and `end()` returns `int` (the call address then
   stays in r0); the schedule comes from per-field `int`/`long`/enum types on both structs.
-  **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `nv_vp1_dec_i.cc` (0x8250400, 61 with `pic` returning `int`: the header bytes through `c1`/`c2`/`c3` pointer locals, stored
-  `c2, c3, c1`, put `c` in r7 like the original (local-alloc then has a fourth register live and `c` loses r3);
-  left are the header's address registers and the ring updates after it; `long` ring fields, `c = p`
-  placement, an `hd_hdr` overlay, the `ring[3]` order and every order of the `c1`/`c2`/`c3` declarations and
-  stores don't help). Eight large spill-heavy functions are left in asm.
+  Eight large spill-heavy functions are left in asm.
 - `nv_vp1_dxva2_slice.cc` (0x824e820): the 0x360-byte slice record is a packed struct written through a
   `put16(unsigned char *, unsigned short)` helper, except the first `top` store, which is a plain packed field
   assignment; `o--; o->cnt++` for the repeat path and a separate `int i` per loop.
