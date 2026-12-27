@@ -1672,6 +1672,7 @@
 080fdfb4 src/SSSProcess/gdmres/GdmRes_ReadInfo.c
 080fdff4 src/SSSProcess/gdmres/GdmResHeap_Create.c
 080fe038 src/SSSProcess/gdmres/GdmResHeap_Destroy.c
+080fe080 src/SSSProcess/gdmres/GdmResHeap_Alloc.c
 080fe238 src/SSSProcess/gdmres/GdmResHeap_Free.c
 080fe2e0 src/SSSProcess/starrec/IntTable_InitOnce.c
 080fe304 src/SSSProcess/starrec/StarRecRef_Open.c .rodata=08179570

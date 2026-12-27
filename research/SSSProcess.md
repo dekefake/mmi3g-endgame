@@ -114,13 +114,6 @@ live length` from a `-dl -dg` dump.
   `if (ret == 1)` after `StarRec_CC_ChannelConfig_Normal` ends cse's block, which adds a `cmp/eq #1` the original does not
   have. Tried: zero locals and parameters, repeated stores, flat and nested `ret == 1` chains, foldable null checks,
   `max-cse-path-length` 1 to 13, and a hill-climb over statement and declaration orders (95 to 74, r11 stays with `channels`).
-- `GdmResHeap_Alloc` (`080fe080`, a best fit search, block link and new block, all inlined): 26 of 215. It needs
-  `if (found == 0) return 0;` in the search, `entry` advanced only in the arm below the end, `best = cur + 16` before the
-  other fields of a new block and `size` set before `owner`. Left: the search result and its copy sit in r1 and r7 and the
-  new block's data pointer and `best` in r2 and r4, where ours merges each pair: the original tests r1, uses r1 in the first
-  `if` and r7 in the second. Tried: a separate result variable, assignment orders, a 55 s permuter run, a `result` variable
-  with one return in the search helper (37), a result variable for the final `best` only, copies of the helper's result in
-  the caller in four forms, a hill-climb (all 28 or worse).
 - `prompterRegisterCallbacks` (`08054ee0`, `prompterCheckSystemcallConfiguration` inlined): 52; `err` r13, `ret` r12, the
   helper's result r11, configuration manager and name r10, component copy r9. Tried: declaration orders, `do while`, a
   permuter run, a hill-climb (no gain).
