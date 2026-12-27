@@ -13976,3 +13976,17 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - Stack slots of block-scope arrays and class temporaries follow the order of the `switch` cases in the source: a freed 16-byte
   temporary in front of an array shows which case came first.
 - A jump-table or compare-tree test for a case that does nothing: its body held a dead assignment.
+- **A `;` at the end of an inline asm moves the literal pool**: `asm_str_count` counts every separator as one more insn,
+  so `"swap.b %0, %0;"` is two insns to `find_barrier` and `"swap.b %0, %0"` is one. When only the place of a pool in the
+  middle of a function differs, write the asm without the trailing separator or split it into single statements.
+- **A loop exit after a `return`**: `do { ... if (ok) goto found; } while (1);` followed by the failure path and then
+  `found:` keeps `bt found; bra top`; `break` or a store in front of the `goto` turns it into `bf top`.
+- **A `short` counter read again after unrelated stores**: read it through `short *count = &p->m_count` for the first uses
+  and through an inline `readCount(&p->m_count)` in the loop condition. The plain member is read once for all of them.
+- **`-fno-gcse` in the xaclib**: a byte that is extended twice (`extu.b r2,r4` in a loop, `extu.b r2,r8` behind it) where
+  ours extends it once, and a local read again through its pointer in an inline function, mean the file was built without
+  gcse. Try the flag on every xaclib draft that shares such a value.
+- Failing exits written as `goto failedX` blocks behind all cases of a `switch` keep `if (!f()) return -1; return 0;` as
+  `tst; mov r1,r0; subc r1,r0` in the cases. The `switch` default then leaves through `goto end; ... end: return status;`
+  with `status = -1` set ahead of the `switch`: a plain `return -1` there skips the sign extension of the shared exit.
+- An index loop that jumps to its bottom test is `goto test; do { ...; skip--; test:; } while (skip);`.
