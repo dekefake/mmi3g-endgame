@@ -526,20 +526,8 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `mDecValid = 0` from a fresh zero after the alignment join; `-fno-cse-skip-blocks` gives that, in the source an
   `else mCur = e;` arm comes closest.
 - `GyroKalman` (draft `src/ndr/park/GyroKalman.cc`):
-  `CWScaleCalib::Init` (0x8074358) 55 of 88: the original stores the scale through the `mQuality` address minus 8
-  and reloads it for `fabsf`, ours passes the stored value (a local and the direct form tried). `CWScaleCalib::Set`
-  (0x8074e5c) 49 of 120 with `int ok = (v > 0.0f) & (q >= 1 && q <= 10)` and the stores in the order `mWScale`,
-  `mVar2`, `mQuality`, `mVar`; the original builds the range flag first, with `cmp/hi; subc; not` (`-(x <= 9)`),
-  ours with `cmp/hs`/`movt`. The range test written first gives the original's order but still `movt` (86); `!`,
-  `== 0`, `^ 1`, `-(...)`, `!= 0` and `if (...) ok = 0;`/`r = 0` store-flag forms tried (86-119).
   `GyroKalman::InitNoise` (0x8074760): 140 of 144, the original stores every Q element `r0`-indexed from `this`
   where ours keeps the element addresses in registers for the later reads; first draft only.
-  `GyroKalman::SaveData` (0x80748f4): 265 of 364; `this` and the block sit one callee-saved register higher in the
-  original, which computes `&gps` and the 0x6e4 offset before the slot-5 time call (ours after it). A `short *`
-  to `gps`, inline `CWScaleCalib::Save` and flag forms tried. `GyroKalman::Load` (0x807556c): 154 of 478 with one
-  `if`/`return 1` per id; the original's last test (`mBiasKalman.Load`) branches to the shared `return 1` where
-  ours if-converts to `subc`, and the 0x3f5 case keeps its `-1` from before the call; an `else if` chain, a
-  result variable and `?:` tried.
 - `CWheelSensor` (draft `src/ndr/park/WheelSensor.cc`): `Accept` (0x807b24c, the dt/kmh/acceleration
   plausibility check) 535 of 558 on a first draft: same blocks, but ours shares one `return 0` epilogue where the
   original has three, has three more `fpscr` switches and keeps `c0` in r9 instead of r10.
@@ -597,9 +585,9 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   slot. A local `t` for the type removes the copy but merges the duplicated store tail (148 of 216); `switch`,
   `?:`, `else if` chains, nested `if`s, `bool` `expect` and the cse flags tried.
 - `CDrAdapter.cc` (drafts in `src/ndr/park/CDrAdapter_setters.cc`): `CDrLogCodec::Begin`
-  (0x8067250) is drafted there too: `-fno-cse-skip-blocks` keeps
-  `&mBits` apart for the first call; left are the shared `bitPut` address (r9 in the original, loaded twice in ours) and the
-  registers after it (inline helpers, a `BitWriter *` local and the forms of the 7/14 choice tried). `CDrLog::Encode` (0x8065180, the
+  (0x8067250) is drafted there too: `id > 127 ? 14 : 7` gives the hoisted 14 and the second `&mBits`. Left is the shared
+  `bitPut` address: the DImode product of the `/ 7` counts as live from the entry and takes r11/r12, so ours evicts the
+  address and loads it twice (inline helpers, forms of the division and the choice, single flags tried). `CDrLog::Encode` (0x8065180, the
   framed bit-stream record; the CRC-16 is a `CDrLog` member) 126 of 200, `this`/record registers swapped. `Init`
   (0x8066588, draft `src/ndr/park/CDrAdapter_init.cc`): 22 root values (0x205c6-0x205db, type 6 int or 8 float, with
   defaults) handed to `setParamI`/`setParamF` (0x8071c04/0x8071a0c) as parameters 100-404; 1586 of 1642 with inline
@@ -676,9 +664,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `gGyroExternal == 0` arm (144 hw vs 112); `-fno-reorder-blocks` drops to 83 of 110 with `if/else` on `mQ[0]`,
   leaving `&mQ[0..2]` CSE'd into `r6/r7/r3` instead of `@(r0,r4)`. Ruled out: ternary/`if`/`else`, `mQ[4]=mQ[5]=1.0f`,
   `*=`, CSE/web/unswitch/if-conversion/crossjumping flags.
-- `cfgTrim` (0x806d2c4), `CDrLogCodec::Begin`
-  (0x8067250),
-  `CResMgr::devctl`
-  (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
+- `cfgTrim` (0x806d2c4), `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
   `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close their gaps.
 

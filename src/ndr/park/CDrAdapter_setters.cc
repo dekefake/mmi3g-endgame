@@ -90,9 +90,7 @@ void CDrLogCodec::Begin(unsigned id, char *buf, int size)
     mOut = buf;
     mSize = size;
     bitWriterInit(&mBits, buf, size);
-    int bits = 14;
-    if (id < 0x80)
-        bits = 7;
+    int bits = id > 127 ? 14 : 7;
     bitPut(&mBits, id, bits);
     bitPut(&mBits, mCount, 7);
     mStart = (bits + 13) / 7;

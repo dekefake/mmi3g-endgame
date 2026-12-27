@@ -1044,3 +1044,70 @@ int GyroKalman::Load(CIFFDataBlock *b)
     }
     return 0;
 }
+
+void GyroKalman::SaveData(CIFFDataBlock *b, int force)
+{
+    float p[6];
+    short gps;
+    short quality;
+    short end;
+    float lat;
+    float lon;
+    float heading;
+    long minutes;
+    float w;
+    if (!UseGps())
+        return;
+    if (force != 0) {
+        b->Add(0x3e8, 4, &m3a8);
+        b->Add(0x3e9, 4, &m3ac);
+        b->Add(0x3ea, 4, &m3b0);
+    } else {
+        b->Add(0x3e8, 4, &m39c);
+        b->Add(0x3e9, 4, &mBias);
+        b->Add(0x3ea, 4, &mWScale);
+    }
+    heading = mHeading;
+    lat = mLat.Get();
+    lon = mLon.Get();
+    if (senPhalanx->GetSpeed() > 20.0f && !(mGain > 10.0f)) {
+        if (senPhalanx->mGpsCheck.Has2D()) {
+            short age = senPhalanx->mGpsCheck.FixTime() / 100;
+            if (age > 20) {
+                senTrace(senTracer(), 3, "Forced use of GPS on next startup due to movement on shutdown!");
+                heading = 0.0f;
+                lat = 0.0f;
+                lon = 0.0f;
+            }
+        }
+    }
+    b->Add(0x407, 4, &lat);
+    b->Add(0x408, 4, &lon);
+    b->Add(0x406, 4, &heading);
+    for (int i = 0; i < 6; i++)
+        p[i] = mP[i][i];
+    b->Add(0x3f2, 24, p);
+    minutes = senPhalanx->Time() / 6000;
+    b->Add(0x3f4, 4, &minutes);
+    short *pg = &gps;
+    int saved;
+    if (m44c != 0)
+        saved = 1;
+    else
+        saved = 0;
+    *pg = saved;
+    b->Add(0x3f5, 2, &gps);
+    CWScaleCalib *c = &mWCalib;
+    quality = c->mQuality;
+    b->Add(0x3eb, 2, &quality);
+    w = c->mVar;
+    float *pw = &w;
+    b->Add(0x3ec, 4, pw);
+    w = c->mWScale;
+    b->Add(0x3ed, 4, &w);
+    w = c->mVar2;
+    b->Add(0x3ee, 4, &w);
+    mBiasKalman.Save(b);
+    end = 0;
+    b->Add(0x7fff, 2, &end);
+}
