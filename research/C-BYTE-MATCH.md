@@ -14461,3 +14461,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **An error arm that ends in a direct jump past the shared `tst ret`**: `if (ret != 0) report(); if (ret == 0) { ... }`; with `else` the
   arm runs into the test. An inlined helper has its own `ret`; a call result that goes straight into the outer `ret` is code of the
   outer body.
+- **A counter that starts as a copy of another variable's zero (`mov r12,r10`, or loaded from the stack slot of a spilled zero) where ours has
+  `mov #0`**: the counter is set to 0 twice, `int i = 0; int n = 0; ... for (i = 0; ...)`. cse prefers the constant for a first assignment, but
+  turns an assignment of the value the variable already holds into a copy of the longest living register of that class. The other zeros must be
+  declared after the counter's first one (ndr's `TList::removeObj`, `CTimerList::release`, `CProcessCh5::processRev`).

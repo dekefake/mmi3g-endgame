@@ -208,7 +208,6 @@ CDiagnosis::~CDiagnosis()
 }
 
 
-template <> int TList<CIOSObject *>::removeObj(CIOSObject *obj);
 template class TList<CIOSObject *>;
 
 extern CDiagNull diagNull __asm__("d_0809bd20");

@@ -167,7 +167,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   queue (+128); the OCB adds a queue read handle (+24). The OCB adds a reply id (+28), a blocked counter (+32) and a
   `CMutex` (+40); a device keeps its pulse code (+112), its OCBs in a `CArray` (+120) and its `CValueQueue` (+128). The open,
   close, notify, stat, unblock, pulse and `ENOSYS` callbacks, OCB allocation, `detachAll`, `sendReadReply` and
-  `findDevice` are C; write, devctl, `init` and the device classes are not written.
+  `findDevice` are C; write, devctl and the device classes are not written.
 - `CInLVM` (`CInLVM.cc`, `CContainer` plus `CThreadOwner` at +140) talks to the LVM process: its `CThread`, a
   `FILE *` and fd (+0xd4), command and pending queues (`TList<CIOSObject *>` +0xf68, +0xf84), the version and
   variant strings it reads at start (+0x102c, +0x142c, 1 KB each) and a `sem_t` (+0x18b4). The command, file and
@@ -361,10 +361,6 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
 A draft named here as `src/ndr/park/<file>` is the function as it scored, to paste into its unit (the
 `asmtree-syms` line goes into the unit's own); entries without one keep only the note.
 
-- `TList::removeObj` (0x80465fc, 0x8049b2c, 0x8056198, 0x8057142, 0x8068580, 0x8083afc, an explicit specialization in each unit):
-  6 of 47, the counter is a copy of the zero count (`mov r12,r10`, ours `mov #0,r10`). Ruled out: `n = i = 0`, `i = n`, an early
-  `return n`, `while` and `do` forms, `i` or `n` behind a reference or in a struct, `n` pinned to r12, other counter
-  types, 45 single flags on top of the unit's (`-funswitch-loops`, `-fweb`, `-O3` too).
 
 - `CProcessGPS::reconstruct` (0x805a16c, draft `src/ndr/park/CProcessGPS_reconstruct.cc`, not built): all but the four
   halfwords of the fix counter's reset arm at the end match with `-fweb`, `f48` signed and the date struct at function
@@ -374,11 +370,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   value and by reference; `fix = 0` in either arm.
 - `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
   returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
-- `CProcessCh5::processRev` (0x805d7e0, draft `src/ndr/park/CProcessCh5_processRev.cc`): one instruction off with `-fweb
-  -funswitch-loops` added, `void setByte(CValue *, unsigned)` and four plain `unsigned` locals, `rl` address-taken. At
-  0x805d84a the original loads the counter from the slot of `fr`, ours is `mov #0,r3`. An `unsigned` counter does load it
-  from a slot (that of `rl`), but swaps r2/r3 in the loop (17 off). Declaration and zeroing orders, which local is
-  address-taken, counter types and the step order were scanned.
 - The startup function (0x804ba28, 26 KB, called from `CNdrSystem::start`): `tools/ndrstartup.py` traces its
   code and prints it as C++ (`--trace` for the trace); draft `src/ndr/park/CStartup_startup.cc` (stand-in
   class declarations with the right sizes and slots, the asmtree-syms line and `#define CVALUE_IMPL` ahead of
@@ -420,13 +411,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   realloc of the header and calls the virtual `update`, `touch` stamps `sub` with the time; every setter is
   `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
-- The timer list's `release` (0x8043d30): 1 of 31 with `CTimeAccess.cc` built `-fno-rerun-cse-after-loop` (the rest of
-  the unit matches with and without it; without it 25): `int ret = 0; int unique = 1; for (...) unique &= -(*handle !=
-  *mData[i].handle); if (unique) { *handle = -1; ret = 1; } return ret;`. Left is the counter start, `mov r0,r2` from
-  the zero in `ret` where ours has `mov #0,r2`, the same as in `TList::removeObj`: cse1 always prefers the constant to a
-  pseudo, and later passes do not go back. 695 forms (types, initialisers from `ret`, inline helpers, walking pointer)
-  and all pairs of 60 flags give no copy; an address-taken counter gives it but then the loop is not reduced, and a label
-  between the two zeros (`while (n != 0) n--;`) gives it but loses the folded `mCapacity > 0` entry test.
 - `CMutex::init` (0x80822e8, empty) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
 - `CSemaphore::wait` (0x8081c94, draft `src/ndr/park/CSemaphore_wait.cc`, `sem_trywait` with an errno `switch`, then a 5 s
   `TimerTimeout` and `sem_wait` loop): `unsigned long long ns = 5000000000ULL` in the loop gives the 12-byte frame. The
@@ -434,21 +418,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CIDNodeList` (`CHfsNodes.cc`, a singleton list of `CIDNode`s linked through +20): `add` (0x8085ab0) tests the
   `new` result (`_Znwj`) and lays the constructor call out of line, which a plain `new` does not give (a `throw()`
   class `operator new` 32 of 60, explicit placement under `__builtin_expect(p != 0, 0)` 10 of 66).
-- `CResMgr::init` (0x8083690, draft `CResMgr_init.cc`): 122 of 470. The devices are `CHfsDevice`s (0x230 bytes,
-  ctor 0x80848e8, declared in `CResMgr.cc` as `CDevice`), built from the tables at 0x809a8f0 (sizes), 0x809a8fc
-  (names IOS/MSQ/NOTIFY) and 0x809a908 (`/dev/ndr/cmd`, `msq`, `notify`), with the mount 0x809a8bc; the event at
-  +0xbc is a `struct sigevent` whose code is the timer pulse. The draft takes `notify` as
-  `iofunc_notify_t[3]` in `CDevice` and a 36-byte `CArray`; `CDevice *d = 0` outside the loop is what keeps `d` in
-  one register, `int ret = -1` ahead of the first test gives the first return its own epilogue, `d->mOcbs = new CArray` in one
-  expression puts the constructor call at the end. Every block and size is right; left is the first loop test, where the
-  original compares `mMaxDevices` with a second zero (`r2`) and ours reuses the register of `i = 0`, which turns
-  regrename one register further from there on. Handler store orders, a second counter, `i` by reference and all single flags tried.
-- `hfs configure` (0x8083dd8, `parseConfig(dpp, file)`, draft `CResMgr_parseConfig.cc`): reads the HFS id file
-  (`<id> <path> [A|B|C[U]|F|L[U]|S[U]|x] [+][W]`), adds each id to the tree 0x80a3d10, then attaches
-  `/dev/ndr/name`, `/id`, `/debug/name` and `/debug/id` and registers "hfs-dump". 6 of 930, all in the letter
-  `switch`: the original has the `A` body next to the join with its pointer in `r3` and `x` in `r6`, ours the other way
-  round (`x` before `A`), or the registers right and `x` next to the join (`A` before `x`). All case orders, `p++`
-  before and after the type, `default` labels and nested forms tried. `hfsLog` must return `int`, `traceOut` `void`.
 - `CResMgr`: `devctl` (0x8082d3c, dcmds 0xc0040502-0xc004050a on the IOS singleton 0x8049ea8 and a stack `CTransTel`,
   vtable 0x8090ee8, ctor 0x8064a00, dtor 0x8064a24): 59 of 438; the shapes are the `(buf != 0 && n > 0) != 0`
   test, each `CTransTel` call chain as one expression (`CIOS::instance()->iosRead(t.id(), t.type(), t.len(),
@@ -509,8 +478,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
   orders, `default`, returns, gotos and loops around the switch tried).
 - `CSensorPhalanx::SetGpsMsg3` (0x806fe28, draft `src/ndr/park/SensorPhalanx_SetGpsMsg3.cc`): 308 of 667, a first structure only.
-- Tried again without a gain: `navTimeutc` 9, `CIDNode::read`, `release` and the six
-  `TList::removeObj` copies, `setdbglvl` (all with `-funswitch-loops` and callee types toggled as well).
+- Tried again without a gain: `navTimeutc` 9, `CIDNode::read`, `setdbglvl` (all with `-funswitch-loops` and callee types toggled as well).
 - `CTextParser` (draft `src/ndr/park/CTextParser.cc`): The binary writer 0x806c81c: 644 of 683.
   The original places the 0x34 case before the shared `return 1` block, which pushes the size-error and range-check
   branches out of `bt` range (`bf; bra`): `if (strlen(s) <= 0x3fff) { switch ... } else debugErr(...); return 1;` with 0x34 as the

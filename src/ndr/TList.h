@@ -86,8 +86,9 @@ template <class T> int TList<T>::add(int key, T obj)
 
 template <class T> int TList<T>::removeObj(T obj)
 {
+    int i = 0;
     int n = 0;
-    for (int i = 0; i < mCapacity; i++) {
+    for (i = 0; i < mCapacity; i++) {
         if (mData[i].key == -3)
             break;
         if (mData[i].obj == obj) {
