@@ -59,6 +59,3 @@ Halfwords that differ in brackets.
   firmware) and has lock failure, `n < 0`, the `0x1000` arm, `switched`, lock failure. Also ruled out: `NOT TIMED OUT` as the first arm
   (297), the `0x1000` test inverted with its arm last in the loop (299), the arm as `if`/`else` ahead of one `break` (no change), a
   `do`/`while (count < 3)` loop (622). Draft `out/drafts/multicored/send_loop.c` (208).
-- `io_devctl` `08051280` (34 instructions at the exact size): the stop loop of command `0x520` is not rotated and loads `&mc_config` again
-  in each turn, the "no length" error loads `nbytes` into `r7` (ours `r1`), one `bt.s` in the `statvfs` loop, and the base address of
-  the start loop. Needed: `mc_config.flags` as `unsigned short`. Ruled out: about 150 forms of the two loops.

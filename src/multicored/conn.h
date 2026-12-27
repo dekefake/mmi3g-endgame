@@ -141,7 +141,7 @@ typedef struct mc_config {
     void *poll;
     pthread_cond_t cond;
     pthread_mutex_t mutex;
-    unsigned int flags;
+    unsigned short flags;
     int f20;
     pthread_t send_thread;
     pthread_t log_thread;

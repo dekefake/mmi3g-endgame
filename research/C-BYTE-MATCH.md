@@ -13536,3 +13536,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Only the registers of a few locals differ and no load or declaration order helps**: the allocation priority depends on where each local dies,
   so vary the statement order inside the later blocks too, separately per `case`; the scheduler hides it from the output. Symmetric
   code is usually symmetric in the fields, not in the roles: every `case` of devg-fpga's `clip_edge` writes `x` before `y`.
+- **A value sits in r5-r7 for no visible reason**: it may be an argument the format string asks for and the draft left out ("l = %d" with one
+  value too few); reload finds it already in place, so no instruction shows it (multicored `io_devctl`, `nbytes` in r7).
+- **A loop index gets another register than the firmware although it dies where it should**: the variable is shared with another loop and
+  inherits its conflicts. Give each loop its own index.
+- **A load through a pointer in the delay slot of a conditional exit** was in front of the branch in the source: reorg does not move a load that
+  may trap from behind it. `buf = buf->next; if (++n >= max) break;` instead of advancing in the `for` header.
