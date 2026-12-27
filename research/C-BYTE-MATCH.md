@@ -13603,3 +13603,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   initialiser list and again in the body leaves only the second store, but its address is computed at the first.
 - When a loop's first test compares with the register of another zero, that variable was set first: `for (i = 0, found = 0; ...)`
   makes the test use the index, and gives the index the lower register.
+- A byte compared with `cmp/eq #imm,r0` and then used zero extended: compare the `char` itself first (`char first = *p++;
+  int code = (unsigned char)first; if (first == (char)0xc2)`), then go on with `code`. The byte then wants `r0`, which also moves
+  other values out of it, far above the comparison.
+- `mov #-1; negc; tst; subc; add #1` for a flag argument: an inline helper with `if (x()) return 1; return 0;` around an accessor
+  that already returns `m != 0`. A `!= 0`, a cast or `? 1 : 0` at the call folds to fewer instructions.
