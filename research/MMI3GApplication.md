@@ -1509,7 +1509,6 @@ Parked:
 ## Round mmi-med32 (media 0x8770000-0x8790000)
 
 - Matched (`media/CMed32A-F.cc`, `CMed32I.cc`, 12): `CPMMEPlayerPresCtrl::sync` (`switch (m_8dc) { case 7: ...; case 2: ...; default: return; }` puts the case 2 load out of line), `resetMaxDriveTemperature` (the zero of the out-of-range arm is `register int k __asm__("r2") = 0` in the `else`; `int *p = &d->m_ac.m_0` before the test), `processEmptyGeneralData` (`CPMMEFlags &f = m_63c;` after `m_5bc = 1` fixes the `mov.w` order), `requestSetEnable` (`int t = -(enable == 0); info(.., t + 1)` for the `subc`/`add #1` bool), `handleEvent` (locals `b` before `o` swap the r9/r10 roles), `enableDevices`/`disableDevices` (call chains over unknown helpers; no local for the second operand `this + 0x270`, no `-fno-optimize-sibling-calls`), `08777400`/`08780498` (`CHBList` ctor and copy ctor of a 28-byte element, `CMed32B/C.cc`), `08777a98` (four `at(i)` pointers evaluated first), `08775f34`, `08771a9c` (lower bound: `int v = h; if (cmp > 0) { v++; n -= v; lo += v; v = n; } n = v;`).
-- Parked: `08788a10` (`CHBList<12-byte>::remove`: `int m[3]` element gives the `__movstrSI12_i4` call; all but the order of the base load: firmware loads `m_data` into r4 and adds the source offset to r5 first, ours r5 then r4; `i`/`j` order, references, pointer locals did not change it). Retry: the firmware is the mirror of the 16-byte instance `087b04ec`: source address first as `mov r3,r5; add r4,r5`, destination second in place in `r4`, and the destination offset multiplied first. Every element shape builds the destination first: three ints, a nested 12-byte struct, an inline `operator=` assigning the nested struct (directly, through a reference local, a getter or a setter), a base-class assign, `__builtin_memcpy` of the element or its array; a by-value parameter or a temporary adds a second block move.
 ## Round mmi-med33 (media 0x8789000-0x87a0000, iPod autoplay and player position)
 
 - Matched: `0878e674` and `0878d7a4` (`mme/CPIPodAutoplayStep.cc`: autoplay list handlers; the item is a `CPIPodAutoplayItem` copy at `r14+4` made by a user-declared copy constructor mapped through `asmtree-syms`; `register int idle __asm__("r12") = isIdle()` fixes the callee-saved order; item and `{a, b}` pair in one frame struct give `mov r14,r1; add #48,r1`; `jsr @r0` callee returns `int`; fields past displacement 60 of the mapper through a `char *mp = (char *)m_mapper` local per use block and `int k = 0x84` give `mov r1,r0; @(r0,r9)`; `register int k __asm__("r0")` alone (no empty asm) keeps the index in r0 and the scheduling), `0879b554` (`media/CMed33A.cc`: player position update; direct `m_5bc.field` accesses instead of a pointer local give the per-block `add r10,rN`).
@@ -2460,20 +2459,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   read through inline `const int &` accessors (`mov.w #K,r0; mov.l @(r0,rN)` per field, where plain members share an
   `add` base); a `CVMValue` returned by value bound to a `const CVMValue &` keeps the virtual call; byte compares of
   several fields merge into one masked word compare when written as `a.x != b.x || ...` in the `if` itself.
-- Parked: `0887e638`, `0887e744` (`c = this->f548 (f544); if (c) c->vt[15](c); else 0887e5bc (0887e67c)(this, 3 by
-  reference, this + 0x4fc);`): the firmware keeps `this` in r2 and copies it to r6 for the third argument, ours puts it
-  in r6 from the start. A local `this` copy, an inline helper, `(char *)this + 0x4fc` and no `c` local give the same.
-  Also ruled out: the third argument as a real member by reference, through a reference or pointer local, an inline
-  getter, a base class at `+0x4fc` passed as `*this`, a static callee taking `this`, a `const int` local for the 3, an
-  early `return`. The callees are `ViewResult2nd`/`ViewResult(const int &, const T &)`. In ours expand loads `r4 = this`
-  first and combine folds the data address into the `r6` load after it, so `this` dies there and is tied to r6; the
-  firmware needs the `r6` value set while `this` is still live. A reference or pointer local declared inside the `else`
-  arm, an inline `data()` getter, an `int` local for the 3 and a `self` copy are all folded back the same way.
-  Retry 881ex: the initial RTL is `P = this + 0x4fc; r4 = this; r5 = &temp; r6 = P`. Ours folds `P` into the `r6`
-  load, so `this` dies there and global-alloc gives it r6; in the firmware `P` itself was tied to r6, which is then live
-  while `this` is, so `this` took r2. So combine was refused for `P`: a second use of it, or a set it cannot move.
-  Ruled out: the address taken before the test (it is then computed there), a pointer assigned in both arms, the
-  `second()` getter, an early `return` with `const` locals, the arms the other way round, a conditional expression.
 - Parked: `08874414` (`CCarServicePresCtrl` constructor; bases at 0, 20, 0x1a0 (named "OnOffPresCtrl", second vptr
   at 0x1b0), 0x1bc, 0x1cc, 0x1dc, 0x1ec, 0x1fc as in `car/CCarServicePresCtrl_dtor.cc`; models at 0x20c/0x210/0x214
   from 087ea540/08874308/0884d544 with the `+0x1cc` listener, nine zero words, zero 0x23c/0x240, persistence and key
@@ -2622,26 +2607,11 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     local for the copy's current index and `critical` for the wrong index. Ruled out too: a `const` local, `count()`,
     a reference to the index, a chained assignment, a `this` alias, the inverted compare, a `while` loop and
     `__builtin_expect` on the three conditions (18 combinations).
-  - `085802a8` (`CPNavDBChecker::errorBits`): the original spills the result and keeps `isFound` in `r13`, ours the reverse.
-    With a reference bound to the result only its return differs (loaded before the trace destructor). Ruled out: flag
-    types, scopes and tests, `?:`, `volatile`, casts, a union. Retry: with
-    the reference the two differences are the packet's bits copied through `r1` (original `r0`) and the result loaded
-    to `r8` before the destructor; the original reads its slot after it, so the slot is not address-taken there (the
-    load is a reload of an equivalent memory). Declaration order of `bits`/`isFound` and a late `bits = 32` are worse.
   - `085814b4` (`CPNavDBChecker::finishFinalize`): the search for the previous packet tests `0 >= count` with its own zero and
     ends in `mov #-1` on the index itself; ours goes through the return register. Ruled out: an inline function by value and
     by reference, `goto`, a loop with the index tested after it.
     Retry: the firmware also keeps `this` in a stack slot and the index in `r12` (not by reference) and computes `this + 76`
     again in every block; a draft rebuilt against the current headers is 257 lines off, so the loop shape is still unknown.
-  - `08560ca8` (`MapPresCtrl::responseShowLandmark(int objectId, float aspectRatio)`, virtual at 364): the original
-    saves `r10` without using it and keeps `this` in `r11`. Ruled out: copies of each parameter, a reference.
-    Retry: `register int keep __asm__("r10"); __asm__ ("" : "+r" (objectId) : "r" (keep));` as the first statement gives
-    every register and leaves one pair: the firmware has `mov r14,r4` in the delay slot of the trace constructor call and
-    the parameter store `fmov fr5,@r8` before it, ours the other way round (sched2 issues `r4 = r14` together with
-    `add #4,r8`, so the store is the nearest candidate for the slot). `float ratio = aspectRatio;` before the trace gives
-    that order but keeps the copy in `fr12`. Ruled out: the closing-use and `"=r"` forms of the dummy (they also swap the
-    `fmov @r8,fr1` and `mov r9,r6` pair), a volatile barrier, the dummy after the constructor or tied to `this`,
-    `-fno-omit-frame-pointer`, `-fcheck-new`, a reference or pointer to the ratio declared first, a trace reference.
   - `09255f98`: float member copies; GCC moves the first load above the `r14`/`pr` pushes.
   - Skipped: mid-function entries (`0925641a` family of 12, `09256232` family of 6, `09375fc8`,
     `093c6994`, `093c76b0`), unmatched `add #-4,r15` (`0922cae4`),
@@ -2898,8 +2868,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     A never-running loop (`while (false) { }`) before, between or after the id and length reads gives 8 lines, a block
     around the three statements and a two-step `received` 4.
     Retry 881ex, read only: the firmware's order is what an unfolded argument gives (`id = sext(data[0])` in its own
-    pseudo tied to `r5`, so its instruction keeps the lower number). `0887e638`/`0887e744` show the same: the data
-    address there is not folded into the `r6` load either. Combine links a use only to a set in the same basic block
+    pseudo tied to `r5`, so its instruction keeps the lower number). Combine links a use only to a set in the same basic block
     and refuses a set with a second use, so look for one of the two between the argument's evaluation and the call.
 - Not functions: `088f16f0` (static initialiser), `08926694` (tail of `08926644`).
   - `0898b7ec` (`CTelephonyCallListsImpl::updateMELists`, the call list response, 1457 instructions): drafted, same
@@ -2976,7 +2945,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   two-word struct member assigned from `{ 0, 0 }`, from a default-constructed temporary or from a union, a 32-bit zero
   (local or inline parameter, `int` or `unsigned`) widened into the member, a two-word struct or union
   local built from a zero variable ahead of the `-1` store (the struct goes to the frame, the union folds).
-- Untried in 0x8770000-0x87cffff after this round: `08788a10`,
+- Untried in 0x8770000-0x87cffff after this round:
   and the others of the 103 listed that have no note above.
   Porting a matched sibling (`CPMediaPlayerPresCtrlDefaultImpl.cc`, `CPCDCPlayerPresCtrl_*.cc`,
   `CPMMEPersistencyMapper_store.cc`) to the DVD or settings class matched four of them at once and is the first thing
@@ -3026,31 +2995,10 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 
 - Class and method names come from the trace infos (`project_dsi_CDSI..._method`). `CDSIStream(short, ...)` needs strict aliasing
   (`dsi/CDSIStream_request_ctor.cc`), the rest of the class does not match with it.
-- `08704e5c` (`CDSIShellSA::sendSetNotificationsEvent`): the store of the pointer member is `mov.l r9,@(8,r14)` before the type store, ours
-  `@(4,r8)` in the `clientId()` delay slot. Ruled out: every store order, a union, an inline setter, a nested struct.
-  Retry: with `int first = notifications[0];` before the trace everything else matches (`name()` is `FUN_086fcfd8`). Each
-  member access computes `&event` anew; in ours classic gcse replaces the copy in the pointer store by the constructor's
-  pseudo (`r8`), in the firmware it stays a pseudo of its own that reload replaces by its `r14 + 4` equivalent, as it does
-  for the type store. Ruled out: `0x9000 + !set`, `!set + 0x9000`, `0x9001 - set`, `if`/`else` for the type in all six
-  orders of the three stores, 38 flags (`-fno-gcse` keeps `@(4,r8)` and adds a second `r14 + 4`).
-  Classic gcse leaves a computation alone when two earlier ones reach it (see `CDSISocketChannelThread::execute` in the
-  playbook), so the original probably has a second `&event` in one arm of a branch between the constructor and the
-  pointer store; a `short` or `int` type local, `m_type = 0x9001; if (set) m_type = 0x9000;` and the client id read first
-  do not give one.
 
 ## MOST devices, media clients and HMI clients (0x8706000-0x876ffff)
 
 - Parked:
-  - `08739e6c`, `08739ecc` (a trace, then `return 0`): `mov #0,r0` comes before the frame `add`, ours after it. Ruled out:
-    return types, inline bodies, result variables, dead loops and branches, buffer kinds and the scheduling flags.
-    Retry: `char buf[8]` (`buffer[532]`) gives the frames, and the order is then the only difference. sched2 ranks
-    `mov #0,r0` (type `move`, latency 0) below the epilogue `add` (latency 1) whenever both are in one block, as in
-    the matched `open()` at `08739e9c`, so the firmware had the return value at the end of one basic block and the
-    epilogue in the next: the return label had a second predecessor that is gone from the final code. `-m3` (no SH4
-    pipeline model) matches `08739e6c` by accident and not `08739ecc`. Ruled out: a destructor that stores into a local
-    declared before the trace, dead stores of the arguments into a local struct, an empty `for`, `switch`, `goto`
-    to a label before the `return`, a nested scope with the result outside, `volatile` locals, a result read back
-    from a local array or struct.
   - `08767fb8` (`CMediaClient` constructor): `CMediaClient::CMediaClient() {}` added to `mme/CMediaClient.cc` (C1 at the
     address) matches except one pair: the offset 620 is loaded into `r0` after the vtable pointer, ours before it. Both
     loads are moved next to the store by local-alloc (`update_equiv_regs`) in the order of the store's `REG_DEAD` notes,
@@ -3107,29 +3055,6 @@ Parked:
     about 60 pairs of a test helper and a call helper. Global-alloc takes the configuration first (4 references over 22 insns, the
     notification 3 over 14); one reference less on the configuration or one more on the notification would turn them around.
     The configuration (4 references over 22) outranks the notification (3 over 14).
-
-## MOST properties and connectivity (0x8500000-0x852ffff, `most/`)
-
-- Parked:
-  - `0851dcd0` (`CPersistencyFileIO::processDeleteFiles`): clear and rescan both file lists, remove every file of the
-    profile, rescan; the function pointers around the loops stay in `r10` and the first index starts as a copy of
-    `result`, ours reloads them. Ruled out: shared or separate index, inline rescan helper, `^ 1` helper for the check.
-    Retry: The final rescan belongs behind the if/else (the not-operable branch jumps to it: `if
-    (!isFullyOperable()) result = -2; else { rescan; loops } rescan;`). With that gcse no longer joins the callee
-    addresses of the two rescans and both keep r10; 3 lines are left: the first index is a copy of the spilled result
-    made after the rescan (`mov.l @(16,r14),r13`, compare on r13), ours sets it to 0 before the rescan and compares
-    the result. cse must not know the result is 0 there. Ruled out: `i = 0`, `== 0`, two-return predicates and
-    `negate()` on the test, a bool local, empty `do/while (0)` in either branch or before the loop, a reference to the
-    result, volatile.
-    A pointer local to the result (`int *status = &result; *status = -3;`) does give the late load, but makes the
-    result a real stack variable ahead of the spilled job pointer (slots 12 and 16 swapped). Reading the result
-    through its address only for the final store (cast, `memcpy` of one byte, inline helpers by pointer or by
-    reference) changes nothing.
-    Neon retry: `int fail = removeFile(...) ^ 1; if (fail)` matches `add #4,r9`, `mov r0,r8; mov #1,r0; xor r0,r8; tst r8,r8`
-    in both loops; `unsigned i = 0;` after `int result = 0;` leaves 8 lines (`mov #0,r13` + `mov.l @(16,r14),r0` vs
-    `mov.l @(16,r14),r13`), and `-fno-cse-follow-jumps` leaves 3 lines (`mov #0,r13` vs `mov.l @(16,r14),r13`). Also ruled
-    out: `for (i = result; ...)`, `while`/`do-while`, `signed char`/`char` result, separate `unsigned i` per loop,
-    `-fno-cse-skip-blocks`, `-fweb`, `-fno-cprop-registers`, `-frerun-cse-after-loop`.
 
 ## HDD manager, wave player, time and map view (0x08530000-0x0855ffff, `hdd/CHddMgr*`, `waveplayer/`, `ndr/`, `tmc/`, `mapviewer/`, `iconrenderer/`)
 
@@ -3381,9 +3306,6 @@ Parked functions, with the best attempt and what was ruled out:
     the folder or the stored attribute, an inline constructor for the `memset`, declaration order,
     `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`.
     Earlier rounds: the real `memset`, `-fno-builtin`, by-reference mask helpers.
-  - `085d7388` (audio management constructor): the firmware has a dead `mov r9,r4` in front of the stores of `m_284` and `m_288`,
-    everything else matches with the `memset` of the features declared under another name. Ruled out: nested structs. Retry: a `pure` member
-    called for an unused value in the initialiser of `m_284` leaves nothing behind either.
   - `085eb11c` (`requestFadeToOpacity`, 49, same size): the reload registers rotate from the "already has opacity" block on.
     The comparison is `static inline bool sameOpacity(const int &a, const int &b) { if (a == b) return true; return false; }`
     tested as `if (sameOpacity(displayable.getRestoredOpacity(screen.getID()), opacity) != 0)`: that gives the firmware's
@@ -3400,15 +3322,8 @@ Parked functions, with the best attempt and what was ruled out:
     t3/mmi-opus8 worktree.
     Fourth round (draft `out/s/fade.cc` of the t3/mmi-opus10 worktree, 12 halfwords), also ruled out: a dead `x = y ? 0 : -1;` at every place with and
     without the dead `if`, `while (0)` pairs at the `getContext()` tests (193), repeated assignments (460), 78 flag variants.
-  - `085facac` (`requestKeyInputAvailable`): only the call-saved registers of the code, `this` and the key differ. Ruled out: key
-    types and order, a reference helper, a 16-bit mask.
   - `085d8ef8` (file attributes request): the reload of the entry is in `r7`, ours in `r6`, and the last argument of the
     `memset` is set later. Ruled out: an inline clear, the real `memset`, `-fno-builtin`, by-reference mask helpers.
-
-    types and order, a reference helper, a 16-bit mask. Retry: global alloc takes `code` first
-    (ours shifts it in place for the key source, which gives it a second set and five references), then the key, then
-    `this`; the original shifts a copy in `r1` and ranks key, `this`, `code`. Ruled out for the copy: eight forms of
-    the inline source helper (`int`, reference, `unsigned short`, own local, `>>=`), open code with one reused variable.
 
 ## Bluetooth controller and media services (0x89b0000-0x89cffff)
 
