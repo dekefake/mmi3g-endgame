@@ -9628,6 +9628,7 @@ split src/MMI3GApplication/ndr/CNdrPresCtrl.cc
 split src/MMI3GApplication/ndr/CNdrServiceClientBase_onMessage.cc
 split src/MMI3GApplication/ndr/CNdrServiceProxy.cc
 split src/MMI3GApplication/ndr/CLibResMgr.cc
+split src/MMI3GApplication/ndr/CLibResMgr_receive.cc
 split src/MMI3GApplication/ndr/CLibSocket.cc
 split src/MMI3GApplication/ndr/CLibNdr.cc
 split src/MMI3GApplication/ndr/CInfoXMessage.cc

@@ -4094,13 +4094,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 -fno-strict-aliasing -fno-gcse -fno-rerun-cse-after-loop`, most of them with `-fno-builtin` too (copy the `cflags` line of `ndr/CSocketBase.cc`).
 `CLibSocket` (vtable `0992e9a0`) and `CLibResMgr` (`0992eca0`) implement `Ndr::CNdrConnection` of `ndr/CNdrConnection.h`.
 
-- Parked `08f565b0` (`CLibResMgr::receive`): a `goto` loop gives the right size (144) with the trace addresses loaded at each call; the firmware also keeps `read`
-  in `r12` and has the `errno` block before the loop body. With a real loop `-O3` also hoists the trace address. Loop forms and case orders ruled out.
-  The body is `do { error = 0; count = read(...); if (count == -1) { error = errno; switch (error) ... } else { ... } } while (error ==
-  EINTR);`. With gcse on (the flags of `nav/CLibResMgr_getStatus.cc`) the block order is the firmware's, `read` alone is hoisted and the
-  trace addresses stay in place, but gcse then drops the second `error` test and the repeated loads of `m_available`, which the firmware
-  keeps. With `-fno-gcse` `loop.c` hoists `read`, `memcpy` and the trace address. Also ruled out: `goto`, `for`, swapped arms, `count` and
-  `error` set at the top, the error handling behind the loop, `-fno-gcse-lm`, `-fno-thread-jumps`, `-fno-loop-optimize`.
 
 ## Telephone and phonebook function blocks (0x9001ab8-0x901e000, `most/`)
 

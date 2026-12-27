@@ -15268,3 +15268,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   reference and takes the index as `unsigned short` (`p->item(i).m_x`) the multiply is expanded on its own and stays 16 bit.
 - **Address of an object formed before an argument is loaded, but dereferenced after it**: the call sits in an inline function that takes the object
   by reference and the value as a parameter (`readName(data[i], index)`), not in `data[i].geometry()->name(index)` (`CGMapNameCollection::nextName`).
+- **Block order wrong with every instruction right: check the attributes of the called functions.** At `-O2`/`-O3` the static branch prediction marks a
+  block with a call as unlikely, but not a call to a `const` or `pure` function. Declaring `__get_errno_ptr` `const` moved the `errno` arm of a retry loop in
+  front of the loop head (`CLibResMgr::receive`). Force each prediction with `__builtin_expect` first to see which branch has to change, then look for its cause.
+- **Which `case` comes first in the source** shows in the scratch registers of the call addresses: reload hands them out in source order, before the
+  blocks are moved.
