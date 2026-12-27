@@ -2953,9 +2953,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 - Parked: `08c60bd8` (CHBLogFuncPropArrayOfRecord GET check, otherwise the SET check on the get mask): only the `m_posY = 0` after
   `m_posX = posXOf(start)` differs, firmware loads the zero after the `m_posX` store (`r2`, offset in `r1`), ours before it;
   ruled out: statement orders, a zero local, conditions and one-pass loops around the pair, scopes of the loop variables.
-- Parked: `08c684bc` (CHBLogFuncMethod::processEvent): firmware gives each block-local `CHBParaTag`, event and stream its own stack slot
-  (frame 156, loop flags spilled), ours shares them (frame 64, 84 with strict aliasing); ruled out: copy initialisation,
-  `-fexceptions`, flag widths, a result flag for the early returns.
 - Parked: `08c6cd50` (CHBLogFuncCreateDataChannel::start: create a session, enter the mother channel, set the function id, select the
   result parameters, send): only the reload register of the initial `senderHandle = 0` differs, firmware `r0`, ours `r1`; ruled
   out: conditional and late initialisation, zero locals, early returns, nested conditions.
@@ -4168,8 +4165,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 - `08f22e18` (`CLwtSDSFileHeader` constructor), 46 instructions against 48: `m_version`, `m_language` and `m_text` are cleared through address
   registers and one zero serves the byte and int stores; ours clears the first two through `@(r0,r8)`. Ruled out: statement orders (hill
   climb), inline `clear`, `strcpy`/`memset`, member text classes, double or volatile stores.
-- `08f18210` (`CLwtSDSPrepareList::handleResult`): the firmware frame is 200 bytes larger, because the search and collector objects of the
-  four result blocks have their own stack slots; ours share them. Ruled out: a request reference, an inline helper for the blocks.
 - `08f19cb8` (`CLwtSDSGetListInfo::handleRequest`): the firmware reads the search type once for the index and the comparison but loads a new 1
   for the size flag; a local type matches the former and then shares the 1 of the option strings.
 - `08f16a1c` (`handleRequest` of the same class): 458 against 448. The firmware spills `this` and the request and keeps 1024 in `r11`.
