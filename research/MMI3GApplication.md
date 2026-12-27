@@ -3747,9 +3747,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## NavCore TMC decoder and scout (0x08240000-0x0825ffff, `navcore/`)
 
-- Parked: `0825d01c` (sets the traffic jam and other event flags of a message, 14 of 73): the firmware copies the event's address
-  (`mov r5,r1; add #34,r1`) where ours steps it in place, and loads the shift count 25 earlier. Ternary, `bool`, `&&`, getter and
-  reference forms and the event code's type ruled out.
 - Parked: `0825bce8` (`CTmcEventDecoder::sendEvent`, 22 of 183): the firmware reads `text[1]` straight from the frame and early, and keeps the
   event code in `r10`, ours in `r8`. Two separate tests on the character (inline helpers or `goto`) are needed, `||` and `switch` fold to
   a range test. A struct with a leading marker character is worse.
@@ -3819,8 +3816,6 @@ Parked functions, with the best attempt and what was ruled out:
   Ruled out: a second pointer local, single and early returns.
 - `08269450` (`CTmcSiriusDriver`, decode an SDTP stream): 259 of 257, the logic is known; the firmware keeps the header bytes in r3 and
   tests the size bit in r5, ours uses r0 and r6, and it walks to the market with a pointer. The coded size needs its own variable.
-- `0826b148` (`CTmcRdsDriver`, request switch): equal count; the firmware loads the 1 of the
-  header before the flag test. The flag is an `int` tested with `<= 0`. Ruled out: order of the header stores, a local for the 1, `switch`.
 - `0826e56c` (`CTmcServiceTable`, verify the chains): 3 off, 27 as C; with `bool isBad`, one shared `unsigned i` and three
   `for (...; !isBad && i <= n; i++)` loops only an `extu.b` follows each negated call result, an `int` flag merges the loop
   conditions. Ruled out: inline negation helpers, `^ 1`, `& 1`, do-while, helpers that return `bool`.

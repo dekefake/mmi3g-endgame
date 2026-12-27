@@ -10659,6 +10659,7 @@ split src/MMI3GApplication/tmc/CGTmcTimedBuffer_ctor.cc
 split src/MMI3GApplication/tmc/tmcNearestArea.cc
 split src/MMI3GApplication/tmc/CGTmcMsgQueueManager_ctor.cc
 split src/MMI3GApplication/tmc/CTmcEventCodeList_lowerBound.cc
+split src/MMI3GApplication/tmc/CTmcRdsDriver_switch.cc
 split src/MMI3GApplication/hb/CSGTmcWndCmdProxyMessage.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_select.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_findNext.cc
@@ -11554,6 +11555,7 @@ split src/MMI3GApplication/nav/runMainLoop.cc
 split src/MMI3GApplication/nav/CScoutWayList_readRules.cc
 split src/MMI3GApplication/nav/CRouteSegmentSender_result.cc
 split src/MMI3GApplication/navcore/tmc/tmcLocationNames.c
+split src/MMI3GApplication/navcore/tmc/tmcEventFlags.cc
 split src/MMI3GApplication/nav/announceEarly.cc
 split src/MMI3GApplication/nav/SotMovePoint.cc
 split src/MMI3GApplication/nav/isSamePoint.cc
