@@ -33,11 +33,19 @@ extern const char s_noJob[] __asm__("s_0991b3c0");
 extern const char s_readError[] __asm__("s_0991b3f8");
 extern const char s_noRequest[] __asm__("s_0991ba8c");
 extern const char s_losing[] __asm__("s_0991bacc");
+extern const char s_waiting[] __asm__("s_0991bb18");
+extern const char loadRecordedTour __asm__("d_09874970");
+extern const char isNameNeeded __asm__("d_09874972");
+
+class CLimMultiCriterionParser;
 
 void fixResult(SLimResult *result) __asm__("FUN_08efbb20");
 int isMostType(int type) __asm__("FUN_08efba60");
 void setSlow(int isSlow) __asm__("FUN_08efa0fc");
 unsigned convertDescription(SLimMostRequest *most, const SLimRequest *request) __asm__("FUN_08efbc18");
+CLimMultiCriterionParser *getParser() __asm__("FUN_08efcf20");
+void resetParser(CLimMultiCriterionParser *parser) __asm__("FUN_08efa090");
+int startWithJob(CLimFunction *function, SLimMostRequest *request, CLimFilter *filter) __asm__("FUN_08f04160");
 
 CLimFunction *CLim::getFunction(unsigned type)
 {
@@ -308,7 +316,49 @@ void CLim::convertToMostStart()
     }
 }
 
-static inline int isAccepted(CLimFunction *function, const CLimFilter *filter)
+int CLim::handleRequest()
 {
-    return function && function->accepts(filter);
+    handleLwtStatus();
+    if (m_isMediumNeeded)
+        return 5;
+    if (m_isWaiting) {
+        if (m_isReady)
+            m_isWaiting = navLocaleId() != 6;
+        else
+            handleLwtMessage();
+        return 5;
+    }
+    if (handleLwtMessage() || !getRequest())
+        return 5;
+    CLimFunction *function = getFunction(m_mostRequest.m_type);
+    if (isAccepted(function)) {
+        if (!loadRecordedTour && (!m_isReady || (m_isConnected && navLocaleId() != 6))) {
+            m_isWaiting = 1;
+            m_hasRequest = 1;
+            navTrace(&limTrace, 1, s_waiting, navQueue_count(m_requestQueue) + 1);
+            return 5;
+        }
+        m_hasRequest = 0;
+        if (m_isConnected) {
+            if (!function)
+                return 5;
+            resetParser(getParser());
+            int result = 1;
+            if (m_isPartial && (m_filter.getState() == 2 || m_filter.getState() == 3))
+                result = startWithJob(function, &m_mostRequest, &m_filter);
+            else if (!isNameNeeded || m_filter.hasName())
+                result = function->run(&m_mostRequest, &m_filter);
+            if (!result)
+                return 5;
+            if (result != 1) {
+                function->cancel(m_mostRequest.m_number);
+                return 5;
+            }
+        }
+    }
+    if (m_isMost)
+        convertToMostStart();
+    m_request.m_number |= 0x2000000;
+    sendLimRequest(&m_request);
+    return 5;
 }

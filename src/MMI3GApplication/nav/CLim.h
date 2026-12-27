@@ -665,6 +665,8 @@ public:
     int handleRequest() __asm__("FUN_08efb394");
 
 private:
+    int isAccepted(CLimFunction *function) const { return function && function->accepts(&m_filter); }
+
     CLimFunction *m_functions[14];
     CLimJobTable m_jobs;
     CLimFilter m_filter;
