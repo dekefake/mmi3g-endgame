@@ -1,5 +1,6 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
-/* asmtree-syms: _ZTV11CIDNodeList=0x08096fc8 _ZN11CIDNodeListD1Ev=0x080859e0 _ZN11CIDNodeListD0Ev=0x080859fc _ZN7CIDNodeC1EiPS_RK8NodeInfoi=0x080864ec _ZTV7CIDNode=0x08097190 _ZN7CIDNodeD1Ev=0x08086530 _ZN7CIDNodeD0Ev=0x08086550 _ZTV5CNode=0x0809743c _ZN5CNodeC2EiRK8NodeInfo=0x08086c90 _ZN5CNodeD2Ev=0x08086cb4 _ZN5CNodeD1Ev=0x08086ccc _ZN5CNodeD0Ev=0x08086ce4 _ZTV8CDirNode=0x08097104 _ZN8CDirNodeC1Ei=0x08085f90 _ZN8CDirNodeD1Ev=0x08085fc0 _ZN8CDirNodeD0Ev=0x0808600c _ZTV9CDirEntry=0x080975a8 _ZN9CDirEntryC1EPKcP5CNodePS_i=0x080870b0 _ZN9CDirEntryD1Ev=0x08087148 _ZN9CDirEntryD0Ev=0x080871ac _ZTV10CHfsObject=0x080974c0 _ZN10CHfsObjectC1Ev=0x08086edc _ZN10CHfsObjectD1Ev=0x08086f18 _ZN10CHfsObjectD0Ev=0x08086f38 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 _ZTV11CAttribPool=0x08097034 _ZN11CAttribPoolC1Ei=0x08085bf4 _ZN11CAttribPoolD1Ev=0x08085c54 _ZN11CAttribPoolD0Ev=0x08085c98 */
+/* asmtree-syms: _ZTV11CIDNodeList=0x08096fc8 _ZN11CIDNodeListD1Ev=0x080859e0 _ZN11CIDNodeListD0Ev=0x080859fc _ZN7CIDNodeC1EiPS_RK8NodeInfoi=0x080864ec _ZTV7CIDNode=0x08097190 _ZN7CIDNodeD1Ev=0x08086530 _ZN7CIDNodeD0Ev=0x08086550 _ZTV5CNode=0x0809743c _ZN5CNodeC2EiRK8NodeInfo=0x08086c90 _ZN5CNodeD2Ev=0x08086cb4 _ZN5CNodeD1Ev=0x08086ccc _ZN5CNodeD0Ev=0x08086ce4 _ZTV8CDirNode=0x08097104 _ZN8CDirNodeC1Ei=0x08085f90 _ZN8CDirNodeD1Ev=0x08085fc0 _ZN8CDirNodeD0Ev=0x0808600c _ZTV9CDirEntry=0x080975a8 _ZN9CDirEntryC1EPKcP5CNodePS_i=0x080870b0 _ZN9CDirEntryD1Ev=0x08087148 _ZN9CDirEntryD0Ev=0x080871ac _ZTV10CHfsObject=0x080974c0 _ZN10CHfsObjectC1Ev=0x08086edc _ZN10CHfsObjectD1Ev=0x08086f18 _ZN10CHfsObjectD0Ev=0x08086f38 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EijPKv=0x08048760 _ZTV11CAttribPool=0x08097034 _ZN11CAttribPoolC1Ei=0x08085bf4 _ZN11CAttribPoolD1Ev=0x08085c54 _ZN11CAttribPoolD0Ev=0x08085c98 */
+#define CVALUE_IMPL
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -1218,4 +1219,91 @@ int hfsNotify(resmgr_context_t *ctp, io_notify_t *msg, iofunc_ocb_t *ocb)
     int r = iofunc_notify(ctp, msg, (iofunc_notify_t *)((HfsAttr *)ocb->attr)->m88, trig, 0, 0);
     traceOut(75, 3, "hfs_io_notify exit %d %p", r, ocb->attr);
     return r;
+}
+
+static inline int valueType(int t)
+{
+    switch (t) {
+    case 0: return 1;
+    case 1: return 2;
+    case 2: return 3;
+    case 3: return 4;
+    case 4: return 5;
+    case 5: return 6;
+    case 6: return 7;
+    case 7: return 8;
+    case 8: return 10;
+    }
+    return 0;
+}
+
+static inline int valueSize(int t)
+{
+    switch (t) {
+    case 0: return 1;
+    case 1:
+    case 2: return 1;
+    case 3:
+    case 4: return 2;
+    case 5:
+    case 6: return 4;
+    case 7: return 4;
+    }
+    return 0;
+}
+
+int CIDNode::write(int off, const char *buf, int n, iofunc_attr_t *a)
+{
+    if (buf == 0 || (mObject == 0 || off != 0) != 0) {
+        traceOut(75, 1, "write failed: IDNode 0x%p, buffer 0x%p, object 0x%p, offset %d", this, buf, mObject, off);
+        return -1;
+    }
+    int type;
+    int size;
+    if (m36 == 9) {
+        CValue &v = mObject->value(-1);
+        size = v.size();
+        type = v.type();
+        switch (type) {
+        case 0:
+            size = n;
+            type = 10;
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            if (n != size) {
+                traceOut(75, 1, "write failed: IDNode 0x%p, can not write %d bytes to %d must be %d", this, n, type, size);
+                return -1;
+            }
+            break;
+        case 9:
+            traceOut(75, 1, "write failed: IDNode 0x%p, can not write to CValue array", this);
+            return -1;
+        case 10:
+            size = n;
+            break;
+        case 11:
+            traceOut(75, 1, "write failed: IDNode 0x%p, can not write to SUB container", this);
+            return -1;
+        default:
+            traceOut(75, 1, "write failed: IDNode 0x%p, unknown type %d", this, type);
+            return -1;
+        }
+    } else {
+        type = valueType(m36);
+        if ((unsigned)(type - 1) < 8)
+            size = valueSize(m36);
+        else
+            size = n;
+    }
+    CValue v(type, size, buf);
+    mObject->update(v, -1);
+    mObject->notifyListeners();
+    return size;
 }

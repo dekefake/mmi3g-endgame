@@ -501,12 +501,9 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   temporary and `volatile` tried. Draft: `CResMgr_devctl.cc`.
 - `CIDNode::read` (0x80865c0, draft `CHfsNodes_idNodeRead.cc`, raw copy or a hex dump when the attribute's text flag is
   set): raw arm first, `v->size() - off / 3` (the call before the division) and a `CValue *`; the original also spills
-  the attribute parameter (12-byte frame, ours 8). `CIDNode::write` (0x8086744, builds a `CValue(type, size, buf)` from the node type or
-  the current value's type; ctor 0x8048760): 90 of 234 with `(mObject == 0 || off != 0) != 0` and the size switch
-  written with one body per case (merged bodies become a bit test); left is block order: the original puts the
-  first size case before the type stubs and the second after them. All 120 orders of the value-type cases score
-  the same; inline switches and `?:` tried. Draft: `CHfsNodes_idNodeWrite.cc` (needs
-  `int write(int off, const char *buf, int n, iofunc_attr_t *a)` in `CIDNode`, as declared).
+  the attribute parameter (12-byte frame, ours 8). `int cnt = n;` ahead of the first `size()` call gives the raw arm's order. The
+  parameter gets its own slot when it is copied to a local and a label joins behind the null tests (`int bad = 0; if (...) bad = 1; if
+  (bad) return -1;`), but then the raw arm moves inline and `off` is spilled too; references and accessors tried.
 - `CDirNode::segment` (0x8086064, copies one `[A-Za-z0-9_$]` path segment): 59 of 62 with separate null tests and
   the letter tests as one `(... || ...) != 0`; register allocation only (the original keeps the pointer in r9 and
   saves it, ours uses r3).
