@@ -13532,3 +13532,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   the asm works on an `int`, `int v = *p; asm("swap.b %0, %0;" : "=r"(v) : "0"(v)); v = (unsigned short)v;` (`xaclib/xacIndexedEnd.c`).
 - **An early `return` with its own block (`bf ok; bra end; mov #0,r1`) that ours merges into another return's delay slot**: the test is an
   inline predicate returning `int` with one `if (...) return 1;` per condition (`xaclib/xacIndexedOffset.c`).
+- **Two byte fields merged into one word compare (`mov.l @(28,r5); and #0xffff00; cmp/eq #0x10100`)**: fold merges
+  adjacent byte fields only when the struct is word aligned, so give it an `int` member (`nav/CRGManeuverCalc_narrowTurn.cc`).
+- **`mov.w @p,r2; ...; mov r2,r1; add #1,r1; mov.w r1,@p` before the call, `p` in its own register**: a `short &count` local, the element
+  address taken first, then `count++`, then the call (`nav/CRGManeuverCalc_sign.cc`).
+- **Two big-endian bytes read into the same two registers twice**: one `char` variable per byte, with `chunk++` steps, and `-fno-regmove` when
+  the output pointer is copied instead of stepped (`xaclib/xacReadStructureHeader.c`).
