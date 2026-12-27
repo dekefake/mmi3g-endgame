@@ -61,11 +61,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   the maximum of `count` and `pause` as an `if`/`else`, `rec->segBlockSize * 500` for `blockMs`, states 0, 3, 5 and 7
   as an explicit empty case. Ruled out: `rec` as the parameter, `const`/`register`, `for (;;)`, other types or
   splits of `blocks` and `pause`.
-- `SSVERulePatternList_GetFileName4Rule` (`080703f0`): written like `080706d4`, with `list` not initialised: exact size, 11 lines, only
-  the block that builds the "@voice:" name. The original keeps a second copy of the rule name in r10, leaves r8 free (a `list` copy that is
-  gone, as in `080706d4`) and has the text in r11; ours has the text in r8 and reads the name from its slot. The null checks on
-  copies that match `080706d4` fold here in the first cse pass, whatever their number, order or kind: nothing ends the path between
-  the `rulename == 0` guard and the block, where `080706d4` has the join after its mutex wait.
 - `SSDsrEnroll_StorePattern` (`080655f4`): exact flow with single `else if` guards, `len += 2; len += strlen(extension);`, `path` freed inside
   the `else`, and both prompt lookups written `if (LookUp(...) != 0) ret = 0; else ...`, which keeps `enroll + 64` in one register. Left:
   the original spills `path` and `rulename` and has `number` in r13, ours `path` in r11 and `number` in the frame. `path` (10 references

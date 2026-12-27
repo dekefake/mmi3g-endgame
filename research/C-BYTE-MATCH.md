@@ -14730,3 +14730,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `-fno-rerun-cse-after-loop`, since the second pass no longer sees it. The arms tell the place: which arm's join still knows the copy gives the
   guard it belongs to (`DSR_GetVersion`, 242 to 0; the arms with the check first gave 1). Also check the prototypes: a call with `nop` in its slot
   has no argument.
+- A spill slot or second pointer that no arrangement of locals gives: the switch arms each call an inlined setter
+  (`SetRate(codec, rates, old, 8000, &ret)`) and `-Os` cross-jumps the copies into one. Before that merge every copy counts, so
+  `old` and the helper's `codec` have three to four times the references the asm shows and are allocated first.
+- A callee-saved register that is skipped (r9, then r10) belonged to a copy that `reload_cse_regs` replaced by its source: the
+  copy (`owner = list`) must survive cse and be allocated before the next one. Lengths decide it: guards between two copies
+  lengthen only the first, an equal priority goes to the variable declared first.
+- When an old draft's masked score hides a wrong jump target, check every guard's target: labels are masked in the compare.
