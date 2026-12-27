@@ -4127,9 +4127,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   inline helper for the larger extent.
 - `08f209a4` (`CLwtSDSDataCollectorSpellchars::moveToFirst`): 144 against 136. The firmware spills the statistics address and the character
   pointer to the stack and derives the end of the text from the former. Ruled out: index and pointer loops, a separate end pointer.
-- `08f22cb8` (`CLwtSDSRowData` constructor): 105 against 99. The firmware has the zero of the first loop test in its own register and so keeps
-  the created flag on the stack. Ruled out: `bool`, a guard before the loop, `do`, unsigned index.
-  28 more loop and exit forms are all worse.
 - `08f22e18` (`CLwtSDSFileHeader` constructor), 46 instructions against 48: `m_version`, `m_language` and `m_text` are cleared through address
   registers and one zero serves the byte and int stores; ours clears the first two through `@(r0,r8)`. Ruled out: statement orders (hill
   climb), inline `clear`, `strcpy`/`memset`, member text classes, double or volatile stores.

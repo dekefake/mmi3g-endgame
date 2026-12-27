@@ -15250,3 +15250,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   the difference goes ahead of the branch and combine turns it back into the width. With `width + 1` the sum is hoisted.
 - Two stack arguments whose loads both come before the first store were passed by value: named locals or helpers that return a
   value for both of them. With one local only, its load and store stay together.
+- A register that holds zero from the prologue on and is used only in the first test of a loop is another variable set to 0
+  ahead of the index, such as a result the loop body assigns: cse takes the older zero for the test.
+- A loop exit with the increment in its delay slot (`tst; bt.s end; add #1`) had the increment ahead of the test in the source:
+  `while (i < n) { ... i++; if (!ok) break; }`. With `for` and `break` the slot stays empty.
