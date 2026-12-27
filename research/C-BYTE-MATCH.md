@@ -14300,3 +14300,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Two callee-saved registers swapped by a near tie of `refs * log2(refs) / live length`** (`Register N used .. times across .. insns` in `.lreg`): an 8-byte
   struct filled by an initialiser list (`{a, b}`) emits a clobber that counts as one instruction in the live ranges around it and is
   gone in the output; a whole copy does not (`CGMapCommandQueue::run`, 17 to none).
+- **A result variable that starts as a constant and loses its register to a parameter**: local-alloc doubles the live length of a register whose first set
+  is a constant. The firmware escapes that when the constant sits in its own local at the top (`int none = -1; ... offset = none;`) and GCSE and
+  the longer CSE paths are off, so that the copy is replaced by the constant only after the doubling (`-fno-gcse -fno-rerun-cse-after-loop
+  -fno-cse-follow-jumps -fno-cse-skip-blocks`, `xacGetTextById`).

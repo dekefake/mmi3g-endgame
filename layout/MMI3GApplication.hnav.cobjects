@@ -10831,6 +10831,7 @@ split src/MMI3GApplication/xaclib/xacGetVectorClass.c
 split src/MMI3GApplication/xaclib/xacInitBlockScan.c
 split src/MMI3GApplication/xaclib/xacNextOffset.c
 split src/MMI3GApplication/xaclib/xacCheckEndian.c
+split src/MMI3GApplication/xaclib/xacTextById.c
 split src/MMI3GApplication/mapviewer/CGMapStyleTrail.cc
 split src/MMI3GApplication/mapviewer/CGNamingTexturedInitializer.cc
 split src/MMI3GApplication/mapviewer/CGNamingText.cc
