@@ -3452,7 +3452,6 @@ Parked:
   - `09027a74` (`errorMemoryUpdate`): the original evaluates `connected == 0` first and the zero extension of the first
     parameter between the zone store and the sign extension; 25 forms of the block and of the parameter types.
   - `09028df8` (`CGIrcFileContents` constructor): only the registers of the descriptor, size and count rotate.
-  - `0902909c` (`CGIrcFileIOStream::open`): the exits of the first `creat` retry loop.
   - `0903b628` (`CGAllocLogDevCtrl::processExtAllocateResult`): `r8` and `r11` swap, the original takes the address of the
     channel list before `allocateDone`; aliases of list and payload, inline values and 24 local types tried. Its siblings are
     in `most/CGAllocLogDevCtrlResult.cc`.
