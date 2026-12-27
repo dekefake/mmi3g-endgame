@@ -6497,6 +6497,7 @@ split src/MMI3GApplication/nav/navManeuverConfig.cc
 split src/MMI3GApplication/nav/navLaneSearch.cc
 split src/MMI3GApplication/nav/navGuidancePoint.cc
 split src/MMI3GApplication/nav/CRGSignPostCalculator.cc
+split src/MMI3GApplication/nav/describeSignPost.cc
 split src/MMI3GApplication/nav/CRGRoundaboutPoints.cc
 split src/MMI3GApplication/nav/CRGMultipleManeuverCalc_init.cc
 split src/MMI3GApplication/nav/CRGManeuverCalc_init.cc
