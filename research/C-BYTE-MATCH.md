@@ -15247,3 +15247,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   an inline helper (`static inline int isEither(const int &first, const int &second)`) keeps them apart.
 - **A big `switch` with many empty cases that each have their own compare**: `return 0;` in every empty case, the assertion in `default`
   without a `return`, and one `return 0;` behind the switch. To get the case list, simulate the compare tree of the listing for every value.
+- Reload registers rotate (`#1` in `r1`, `#15` in `r2`, `#0` in `r0`...). When all of them are off by one step while everything else
+  matches, look before the first wrong one for one reload more or less: a spilled variable tested directly
+  (`if (current & marker)`) and only then copied (`mask = marker`) reloads once more than testing the copy.
+- A variable that serves several purposes in turn keeps its register: a pointer that walked the header and later points at the found
+  entry stays in `r4`, an index reused for each offset stays in `r0`. If a new local gets a wrong register, try an existing one.

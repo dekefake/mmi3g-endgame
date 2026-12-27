@@ -3712,17 +3712,12 @@ Parked functions, each complete in logic; the differences are what is left after
   Ruled out: part and heading pointers at every position, references, both positions at function scope, single flags.
 - `082a3464` (`zfsc_look4scout`): `r11`/`r12` swapped around `scoutBreak` and the caller string, 29 lines; the `else` branch loads `&scoutBreak` again. 256 forms of the
   condition helper and the cse flags ruled out.
-- `0829e6d4` (`trystart_newweg`): the detour test is `length > 1999 && !isTurnPossible(...)` (the draft had it without the
-  `!`); with that 127 lines differ, all from one allocation: the original keeps the kind in `r13` for the whole function, ours
-  gives `r13` to the address of `08298b58` (4 references over 152 insns, priority 0.053 against the kind's 0.041) and to
-  `08298d18`. In the original `08298b58` is loaded to `r0` for the first call and, with `082a1f38`, to `r8`/`r9` at the start
-  of the detour body before the first inner call, so its three calls do not share one pseudo there. `-fno-gcse` gives the
-  matching prologue and 150 lines. Ruled out: the two `break` tests joined with `&&`/`||`.
-
-
-  Now 84, 554 of 555 (draft `out/s/rb.cc` of the t3/mmi-opus10 worktree): `copyCosts` and `resetCosts` take one argument, flags `-fno-cse-skip-blocks
-  -fno-cse-follow-jumps` (97 without). Left: the kind belongs in `r13` and the scout in `r12`; the shared address of `08298d18` gets no register in
-  the firmware, and the `08298b58` of the detour body is a pseudo of its own in `r8`.
+- `0829e6d4` (`trystart_newweg`): 553 of 555, 52 lines, two without register names. Settled: `copyCosts` and `resetCosts` take one argument,
+  `setTmcStart(currentElement, 2)` two, the detour test is `length > 1999 && !isTurnPossible(...)`, `int length = 0;` stands behind
+  `clearDetour(...)`, `startStreet != routeList()->streetId(...)`, standard flags. Left: gcse shares the address of `08298b58`
+  between `clearDetour` and the detour body, and the address of `0829908c` between the top of the length loop and its end; the firmware loads
+  both again there, which shifts r9 to r12. Ruled out: loop forms (`do`, endless with `break`, `while`), five forms of the change test,
+  the body behind the loop with a flag, inline functions around every part of the detour block, `-fno-gcse` (23), the cse flags.
 - `08290fac` (`get_triangle_val`): only the inner search's registers (`r10`, `r11`, `r12` rotated between index, inner index and object
   pointer), 30 lines. Loop forms, `goto`, reference parameters and nine flags do not change it.
 
@@ -4648,14 +4643,6 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 
-- `0827659c` (`xacReadTmcInfo`, the reading of a traffic location), 1073 of 1081 instructions, 62 lines differ: in the plain
-  half the shared result sits in `r3` (firmware `r1`, which then fills the delay slots with `mov #-1,r1`), because
-  `update_equiv_regs` lengthens a result set to -1 several times and it is allocated after the offset; in the packed half
-  the variables of the binary search are permuted and the table pointer is copied before the first test. Settled: two
-  inline readers returning `short`, versions up to 5 and 16-31. Ruled out: C++ (168 lines), return types, a single failure
-  label, a separate group variable, `goto failed` to an exit at the end (which matched `xacGetPoiLinks`), two offset variables. The
-  draft also needs `-fno-optimize-sibling-calls` and the middle as `(high + low) / 2`. Ruled out too: a single failure block or a
-  status variable with a shared exit in the plain half (its -1 loses the sign extension), the search over `blocks[middle]`. Draft: `out/drafts/xacReadTmcInfo.c`.
 - `080c3f04` (`CG3dJVDrawList::draw`), 884 of 885 instructions, about 100 lines differ: the pointer to the shadow colour is
   hoisted out of the entry loop and gets the last spill slot (564) in the firmware, ours the one after the drawn colour,
   which shifts the slots after it; `r9`/`r10` (the constant 12 and the pointer to the entry's amount) are swapped, and a few
