@@ -4,6 +4,7 @@
 
 extern const CGnTraceContext traceCreate __asm__("d_099f1500");
 extern const CGnTraceContext traceAddResource __asm__("d_099f150c");
+extern const CGnTraceContext traceStartLoadJob __asm__("d_099f1518");
 extern const CGnTraceContext traceAcknowledgeLoadedJob __asm__("d_099f1524");
 extern const CGnTraceContext traceIsJobAcknowledged __asm__("d_099f1530");
 extern const CGnTraceContext traceAddReference __asm__("d_099f153c");
@@ -12,6 +13,8 @@ extern const char s_loaderNotNull[] __asm__("s_099f1390");
 extern const char s_canNotInstantiate[] __asm__("s_099f13a0");
 extern const char s_indexInRange[] __asm__("s_099f13d8");
 extern const char s_indexOverflow[] __asm__("s_099f1400");
+extern const char s_statusAndFound[] __asm__("s_099f142c");
+extern const char s_partNotFound[] __asm__("s_099f1440");
 extern const char s_false[] __asm__("s_099f147c");
 extern const char s_notAvailable[] __asm__("s_099f1484");
 
@@ -60,6 +63,40 @@ unsigned long long CGLoader::getSize()
         size += m_resources[i]->m_size;
     }
     return size;
+}
+
+int CGLoader::startLoadJob(CHeapSingleFileJob *job)
+{
+    CGnTraceScope trace(&traceStartLoadJob);
+    unsigned long long begin = job->m_offset;
+    unsigned long long end = begin + job->m_dataSize;
+    unsigned char index = 0;
+    bool status = true;
+    bool found = false;
+    while (status && !found) {
+        if (index < MaximumResourceAmount && m_resources[index]) {
+            unsigned long long size = m_resources[index]->m_size;
+            if (begin < size) {
+                if (end <= size)
+                    found = true;
+                else
+                    status = false;
+            } else {
+                begin -= size;
+                end -= size;
+                index++;
+            }
+        } else {
+            status = false;
+        }
+    }
+    if (!(status && found))
+        GN_ASSERT(&traceStartLoadJob, GnError, 262, s_statusAndFound, (s_partNotFound));
+    if (found && index < MaximumResourceAmount)
+        status = m_resources[index]->read(job->m_jobId, begin, job->m_dataSize, job->m_data);
+    else
+        status = false;
+    return status;
 }
 
 void CGLoader::acknowledgeLoadedJob()

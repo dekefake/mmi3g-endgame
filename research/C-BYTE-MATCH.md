@@ -15200,3 +15200,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   later one that the code never shows next to it. Look in the `;; N conflicts` lists for the pair that has to clash, then for one variable that takes both
   results (`result = finder.init(1); if (!result) { ... result = finder.findFirst(...);`). A `count` in the same register in three blocks was one function-level
   variable too, which also makes the subtraction work in place (`CNavVersionTelegram::encode`, 99 to 0).
+- **A flag that sits in `r0` where ours takes another scratch register**: it is also the function's return variable (`status = object->read(...); else status = false;
+  return status;`). The missing `m_check = 0` of a trace object's destructor says the same thing: flow deletes that store only when the function has a single
+  return point (`CGLoader::startLoadJob`, 43 to 7; the order of the initialisers gave the rest).
