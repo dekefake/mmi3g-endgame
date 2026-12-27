@@ -97,7 +97,7 @@ struct pk_proxy : pk_nav, pk_owner {
 
 int pk_proxy::link(int c) throw(int)
 {
-    unsigned a, s, y, x, p, q, n;
+    unsigned a, s, y, x, z, p, q, n, m;
     switch (c) {
     case 1:
         pk_set_dom(title()->dom());
@@ -133,9 +133,9 @@ int pk_proxy::link(int c) throw(int)
             p = cur->read(7);
             cur->skip(1);
             q = cur->read(7);
-            { register int z__ __asm__("r1"); __asm__ volatile ("" : "=z" (z__)); }
             cur->skip(4);
-            { unsigned r = cur->read(4); return v27(q, p, r); }
+            z = cur->read(4);
+            return v27(q, p, z);
         case 3:
             cur->skip(1);
             x = cur->read(15);
@@ -145,43 +145,42 @@ int pk_proxy::link(int c) throw(int)
         }
     case 8:
         if (pk_disc_pos(title()->disc()) == 7)
-            { return 0; }
+            return 0;
         cur->skip(1);
         x = cur->read(15);
         y = cur->read(8);
         s = cur->read(2);
         cur->skip(2);
-        {
-            unsigned z = cur->read(4);
-            switch (s) {
-            case 0:
-                return v28(y);
-            case 1:
-                return v29(0, y);
-            case 2:
-                return v30(z, y);
-            case 3:
-                return v29(x, y);
-            default:
-                return (int)0x80000044;
-            }
+        z = cur->read(4);
+        switch (s) {
+        case 0:
+            return v28(y);
+        case 1:
+            return v29(0, y);
+        case 2:
+            return v30(z, y);
+        case 3:
+            return v29(x, y);
+        default:
+            return (int)0x80000044;
         }
     case 9:
         pk_set_dom(title()->dom());
         cur->skip(28);
         n = cur->read(4);
         return v31(n, 1);
-    case 11:
-        if (pk_disc_ok(title()->disc()) == 0)
-            { return 0; }
-        return v13();
     case 10:
         pk_set_dom(title()->dom());
         cur->skip(12);
         n = cur->read(4);
         cur->skip(9);
-        { unsigned m = cur->read(7); return v31(n, m); }
+        m = cur->read(7);
+        return v31(n, m);
+    case 11:
+        if (pk_disc_ok(title()->disc()))
+            return v13();
+        else
+            return 0;
     }
-    { register int z__ __asm__("r1"); __asm__ volatile ("" : "=z" (z__)); }
     return (int)0x80000044;
 }

@@ -2359,6 +2359,7 @@
 08236540 src/io-media-nvidia/nv_ustr_vcall9.cc .gcc_except_table=0837e9c0
 08236840 src/io-media-nvidia/nv_conn_req_f.cc .gcc_except_table=0837e9d4
 08237200 src/io-media-nvidia/nv_ustr_vcall11.cc .gcc_except_table=0837ea00
+08237500 src/io-media-nvidia/nv_netdir_enum.cc .gcc_except_table=0837ea14
 08238200 src/io-media-nvidia/nv_netdir_enum_recursive.cc .gcc_except_table=0837ea3d
 08239080 src/io-media-nvidia/nv_conn_req_info.cc .gcc_except_table=0837ea6c
 0823ab00 src/io-media-nvidia/nv_conn_req_size.cc .gcc_except_table=0837eacc
@@ -2498,6 +2499,7 @@
 08262dc0 src/io-media-nvidia/nv_sprm_proxy_cmp_go.cc .gcc_except_table=0837f1f4
 08262ee0 src/io-media-nvidia/nv_sprm_proxy_jump.cc .gcc_except_table=0837f208
 08263940 src/io-media-nvidia/nv_sprm_proxy_cmp_jump.cc .gcc_except_table=0837f21c
+08263a60 src/io-media-nvidia/nv_sprm_proxy_link.cc .gcc_except_table=0837f230
 08264180 src/io-media-nvidia/nv_sprm_proxy_set.cc .gcc_except_table=0837f244
 08264460 src/io-media-nvidia/nv_sprm_proxy_streams.cc .gcc_except_table=0837f26c
 08264b80 src/io-media-nvidia/nv_sprm_proxy_cond.cc .gcc_except_table=0837f280

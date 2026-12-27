@@ -1882,18 +1882,6 @@ they wait for a separate agent with a fresh approach.
   first (cse then reuses `lj` as the call-site value 1), `(int)0x80000044` returns, and that `read(3)` result in
   cases 4-6 as `register unsigned k __asm__ ("r1")` (three greedy pin rounds, 36 to 0). The cmp handlers take
   `op`, not the 4-bit value.
-- Parked **Hard-parked.** Rounds h2, h4, h6, h7, h8, h10. `park/nv_sprm_proxy_link.cc` (`FUN_08263a60`, the second link executor: set domain, SPRM reset and the
-  navigator's virtuals 13..31 with arguments): same size and frame (108, slots `a, s, y, x, p, q, n` from 56, then
-  the this+4/vtable temporaries of cases 2, 3 and 5), LSDA 0x837f230, 211 of 912 halfwords off. What placed it:
-  `pk_set_dom` (`FUN_082118c0`) returning `int` (its address goes to a call-saved register, 348 to 291), case 6's
-  `s == 3` read into the function-scope `x` (the original's store to @68 and reload, and the `v26` call
-  crossjumped into `s == 1`'s), and a `default: return 0x80000044` in case 6's inner switch as well as case 8's.
-  The frame only matched with the last reads of case 6's `v27` and case 10's `v31` as block-locals.
-  Left, all renaming and reload: the case 6 `v27` call reloads `this` from @48 for its argument where ours copies
-  the vtable reload's register, case 6's default stores the constant to the result slot through r14 (ours loads it
-  into r0 and shares the `b10` store), and the `s == 1` block's call-site `1` takes r8 and the `v26` address r0
-  in the original (ours r2 and r8). Ruled out: `z` function-scope, case 5's last read and case 9's read as
-  block-locals, other case orders, `int` returns for `reset`/`skip`/`seek` (worse) and the usual flag sweep.
 - A stack `CSprmProxy` (`nv_sprm_proxy_run.cc`, `nv_hli_btn_cmd.cc`) is a class named `sp_proxy` with an
   out-of-line `sp_proxy(sr_title *)`, so the C1 binds to `nv_sprm_proxy.cc`'s symbol (a `FUN_082622c0` `.set`
   fails the link: it is not in a unit). Its destructor is `throw()`: out of line (`.set` to 0x8266d00) in the
