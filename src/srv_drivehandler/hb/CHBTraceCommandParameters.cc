@@ -154,7 +154,7 @@ public:
 };
 
 CHBTracer *hbTracer() __asm__("FUN_08051204");
-extern const char defaultParameterName[] __asm__("s_08076ee4");
+extern const char defaultParameterName[] __asm__("s_08076ee4") = "Generated default parameter";
 
 class CHBTraceCommand {
 public:

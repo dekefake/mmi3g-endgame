@@ -10,7 +10,7 @@
 #include "res_package.h"
 #include "tool.h"
 
-extern res_create_t res_package_on_create __asm__("d_0807092c");
+extern res_create_t res_package_on_create;
 
 int res_package_if_ctl(res_object_t *obj, int cmd, void *arg)
 {

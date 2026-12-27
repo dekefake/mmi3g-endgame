@@ -46,7 +46,7 @@ struct E08053998 {
 template CHBList<E08053998>::CHBList();
 
 struct V080455cc;
-extern V080455cc *d0807f4dc __asm__("d_0807f4dc");
+V080455cc *d0807f4dc __asm__("d_0807f4dc") = 0;
 struct V080455cc {
     virtual ~V080455cc();
 };

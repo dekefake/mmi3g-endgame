@@ -8,15 +8,24 @@
 #include "flash.h"
 #include "slogcode.h"
 
-#define FILE_NAME "Flashio_iface.c"
+static const char fileName[] = "Flashio_iface.c";
 #define FLASH_DEVICE "/dev/fs0"
 
-extern unsigned char *flashBase __asm__("d_0804b604");
-extern volatile unsigned short *flashDst __asm__("d_0804b5d4");
-extern unsigned short *src16 __asm__("d_0804b5dc");
-extern unsigned short val16 __asm__("d_0804b5fc");
-extern unsigned *src32 __asm__("d_0804b5e8");
-extern unsigned val32 __asm__("d_0804b5f0");
+unsigned flashSize = 0;
+unsigned char *flashBase = NULL;
+int flashError = 0;
+unsigned short val16 = 0;
+unsigned flashDevice = 0;
+unsigned sectorSize = 0;
+unsigned val32 = 0;
+unsigned flashBaseAddr = 0;
+unsigned *src32 = NULL;
+unsigned flashMapped = 0;
+unsigned accessMode = 0;
+unsigned short *src16 = NULL;
+unsigned dataWidth = 0;
+volatile unsigned short *flashDst = NULL;
+unsigned flashHandle = 0;
 
 #define FLASH16(offset) (*(volatile unsigned short *)(flashBase + (offset)))
 #define FLASH32(offset) (*(volatile unsigned *)(flashBase + (offset)))
@@ -66,7 +75,7 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
         case FLASH_READ:
             if (arg2 == 0) {
                 slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo value '0' given in argument for Dst-Pointer [%s:%d]",
-                      FILE_NAME, 223);
+                      fileName, 223);
                 return 1;
             }
             dst = (unsigned char *)arg2;
@@ -74,25 +83,25 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
             if (fp == NULL) {
                 flashError = FLASHIO_OPEN_FAILED;
                 slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fopen...ffs missing: err=%d: %s  [%s:%d]", errno,
-                      strerror(errno), FILE_NAME, 236);
+                      strerror(errno), fileName, 236);
                 return 1;
             }
             status = fseek(fp, arg0, SEEK_SET);
             if (status != 0) {
                 slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fseek...: err=%d: %s  [%s:%d]", errno, strerror(errno),
-                      FILE_NAME, 246);
+                      fileName, 246);
                 return 1;
             }
             nread = fread(dst, 1, arg1, fp);
             if (nread != arg1) {
-                slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fread...: err=%d: %s  [" FILE_NAME ":%d]", errno,
+                slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fread...: err=%d: %s  [Flashio_iface.c:%d]", errno,
                       strerror(errno), 256);
                 return 1;
             }
             status = fclose(fp);
             if (status != 0) {
                 slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fclose...: err=%d: %s  [%s:%d]", errno, strerror(errno),
-                      FILE_NAME, 266);
+                      fileName, 266);
                 return 1;
             }
             flashError = 0;
@@ -100,7 +109,7 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
         case FLASH_WRITE:
             if (arg2 == 0) {
                 slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo value '0' given in argument for Dst-Pointer [%s:%d]",
-                      FILE_NAME, 284);
+                      fileName, 284);
                 return 1;
             }
             src = (unsigned char *)arg2;
@@ -108,31 +117,31 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
             if (fp == NULL) {
                 flashError = FLASHIO_OPEN_FAILED;
                 slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fopen...ffs missing: err=%d: %s  [%s:%d]", errno,
-                      strerror(errno), FILE_NAME, 297);
+                      strerror(errno), fileName, 297);
                 return 1;
             }
             status = fseek(fp, arg0, SEEK_SET);
             if (status != 0) {
                 slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fseek...: err=%d: %s  [%s:%d]", errno, strerror(errno),
-                      FILE_NAME, 307);
+                      fileName, 307);
                 return 1;
             }
             status = fseek(fp, 0, SEEK_CUR);
             if (status != 0) {
                 slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fseek...: err=%d: %s  [%s:%d]", errno, strerror(errno),
-                      FILE_NAME, 319);
+                      fileName, 319);
                 return 1;
             }
             written = fwrite(src, 1, arg1, fp);
             if (written != arg1) {
                 slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fwrite...: err=%d: %s  [%s:%d]", errno, strerror(errno),
-                      FILE_NAME, 329);
+                      fileName, 329);
                 return 1;
             }
             status = fclose(fp);
             if (status != 0) {
                 slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fclose...: err=%d: %s  [%s:%d]", errno, strerror(errno),
-                      FILE_NAME, 339);
+                      fileName, 339);
                 return 1;
             }
             flashError = 0;
@@ -142,13 +151,13 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
             if (fp == NULL) {
                 flashError = FLASHIO_OPEN_FAILED;
                 slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fopen...ffs missing: err=%d: %s  [%s:%d]", errno,
-                      strerror(errno), FILE_NAME, 362);
+                      strerror(errno), fileName, 362);
                 return 1;
             }
             status = fclose(fp);
             if (status != 0) {
                 slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fclose...: err=%d: %s  [%s:%d]", errno, strerror(errno),
-                      FILE_NAME, 370);
+                      fileName, 370);
                 return 1;
             }
             flashError = 0;
@@ -158,7 +167,7 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
                 addr += sectorSize * i;
                 if (addr > flashSize - 1) {
                     slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo illegal sector (0x%08X) for erase  [%s:%d]", addr,
-                          FILE_NAME, 387);
+                          fileName, 387);
                     return 1;
                 }
                 sprintf(command, "flashctl -p /dev/fs0 -e -o 0x%08X -l 0x%08X", addr, size);
@@ -170,7 +179,7 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
                 if (result != 0) {
                     slogf(SLOG_ERROR, TRACE_ERROR,
                           "** FlashFileIo secerase...no success with flashctl: err=%d: %s  [%s:%d]", errno,
-                          strerror(errno), FILE_NAME, 405);
+                          strerror(errno), fileName, 405);
                     return 1;
                 }
                 if (verbose > 2)
@@ -180,35 +189,35 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
                 dst = malloc(sectorSize);
                 if (dst == NULL) {
                     slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo secerase...error alloc mem: err=%d: %s  [%s:%d]",
-                          errno, strerror(errno), FILE_NAME, 427);
+                          errno, strerror(errno), fileName, 427);
                     return 1;
                 }
                 fp = fopen(FLASH_DEVICE, "rb+");
                 if (fp == NULL) {
                     flashError = FLASHIO_OPEN_FAILED;
                     slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fopen...: err=%d: %s  [%s:%d]", errno,
-                          strerror(errno), FILE_NAME, 436);
+                          strerror(errno), fileName, 436);
                     free(dst);
                     return 1;
                 }
                 status = fseek(fp, addr, SEEK_SET);
                 if (status != 0) {
                     slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fseek...: err=%d: %s  [%s:%d]", errno,
-                          strerror(errno), FILE_NAME, 444);
+                          strerror(errno), fileName, 444);
                     free(dst);
                     return 1;
                 }
                 nread = fread(dst, 1, sectorSize, fp);
                 if (nread != size) {
                     slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fread...: err=%d: %s  [%s:%d]", errno,
-                          strerror(errno), FILE_NAME, 452);
+                          strerror(errno), fileName, 452);
                     free(dst);
                     return 1;
                 }
                 status = fclose(fp);
                 if (status != 0) {
                     slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo close...: err=%d: %s  [%s:%d]", errno,
-                          strerror(errno), FILE_NAME, 460);
+                          strerror(errno), fileName, 460);
                     free(dst);
                     return 1;
                 }
@@ -216,7 +225,7 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
                     if (dst[i] != 0xff) {
                         slogf(SLOG_ERROR, TRACE_ERROR,
                               "** FlashFileIo secearse...: flash addr %08X not empty [%s:%d]", addr + i,
-                              FILE_NAME, 470);
+                              fileName, 470);
                         free(dst);
                         return 1;
                     }
@@ -228,7 +237,7 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
             flashError = 0;
             return 0;
         default:
-            slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo...: call with wrong fct-no [%s:%d]", FILE_NAME, 490);
+            slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo...: call with wrong fct-no [%s:%d]", fileName, 490);
             return 1;
         }
     }
@@ -240,12 +249,12 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
     if (fp != NULL) {
         slogf(SLOG_ERROR, TRACE_ERROR,
               "** FlashRawio: test fopen...ffs running direct access denied: err=%d: %s  [%s:%d]", errno,
-              strerror(errno), FILE_NAME, 518);
+              strerror(errno), fileName, 518);
         flashError = FLASHIO_DENIED;
         status = fclose(fp);
         if (status != 0) {
             slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo fclose...: err=%d: %s  [%s:%d]", errno, strerror(errno),
-                  FILE_NAME, 526);
+                  fileName, 526);
             return 1;
         }
         return 1;
@@ -255,13 +264,13 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
             printf("** FlashRawio: map flash for direct access \n");
         if (ThreadCtl(_NTO_TCTL_IO, 0) != 0) {
             slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: ...failed to get IO priority: err=%d: %s  [%s:%d]", errno,
-                  strerror(errno), FILE_NAME, 544);
+                  strerror(errno), fileName, 544);
             return 1;
         }
         flashBase = mmap_device_memory(0, flashSize, PROT_READ | PROT_WRITE | PROT_NOCACHE, MAP_SHARED | MAP_PHYS, 0);
         if (flashBase == MAP_FAILED) {
             slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: ...map device memory failed: err=%d: %s  [%s:%d]", errno,
-                  strerror(errno), FILE_NAME, 556);
+                  strerror(errno), fileName, 556);
             return 1;
         }
         flashMapped = 1;
@@ -273,11 +282,11 @@ int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg
         src = flashBase + arg0;
         dst = (unsigned char *)arg2;
         if (src == NULL) {
-            slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo generated NULL-Pointer for Src [%s:%d]", FILE_NAME, 586);
+            slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo generated NULL-Pointer for Src [%s:%d]", fileName, 586);
             return 1;
         }
         if (dst == NULL) {
-            slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo generated NULL-Pointer for Dst [%s:%d]", FILE_NAME, 592);
+            slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo generated NULL-Pointer for Dst [%s:%d]", fileName, 592);
             return 1;
         }
         for (i = 0; i < arg1; i++)
@@ -303,7 +312,7 @@ retries++;
 *flashDst = val16;
 }
 if (retries > 2) {
-slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: flashwr_err [%s:%d]", FILE_NAME, 640);
+slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: flashwr_err [%s:%d]", fileName, 640);
 return 1;
 }
 }
@@ -330,7 +339,7 @@ retries++;
 *DST32 = val32;
 }
 if (retries > 2) {
-slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: flashwr_err [%s:%d]", FILE_NAME, 682);
+slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: flashwr_err [%s:%d]", fileName, 682);
 return 1;
 }
 }
@@ -340,7 +349,7 @@ return 1;
             flashError = 0;
             return 0;
         } else {
-            slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo illegal data width given  [%s:%d]", FILE_NAME, 697);
+            slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo illegal data width given  [%s:%d]", fileName, 697);
             return 1;
         }
     case FLASH_ERASE:
@@ -364,7 +373,7 @@ return 1;
                 while (*flashDst != 0xffff) {
                     delay(50);
                     if (--count == 0) {
-                        slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: timeout sector erase [%s:%d]", FILE_NAME, 742);
+                        slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: timeout sector erase [%s:%d]", fileName, 742);
                         return 1;
                     }
                 }
@@ -372,7 +381,7 @@ return 1;
                 for (i = 0; i < sectorSize; i++) {
                     if (*src != 0xff) {
                         slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: flash sec not empty after erase [%s:%d]",
-                              FILE_NAME, 756);
+                              fileName, 756);
                         return 1;
                     }
                 }
@@ -401,7 +410,7 @@ return 1;
                 while (*DST32 != 0xffffffff) {
                     delay(50);
                     if (--count == 0) {
-                        slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: timeout sector erase [%s:%d]", FILE_NAME, 805);
+                        slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: timeout sector erase [%s:%d]", fileName, 805);
                         return 1;
                     }
                 }
@@ -409,7 +418,7 @@ return 1;
                 for (i = 0; i < sectorSize; i++) {
                     if (*src != 0xff) {
                         slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: flash sec not empty after erase [%s:%d]",
-                              FILE_NAME, 819);
+                              fileName, 819);
                         return 1;
                     }
                 }
@@ -419,11 +428,11 @@ return 1;
             flashError = 0;
             return 0;
         } else {
-            slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo illegal data width given  [%s:%d]", FILE_NAME, 833);
+            slogf(SLOG_ERROR, TRACE_ERROR, "** FlashFileIo illegal data width given  [%s:%d]", fileName, 833);
             return 1;
         }
     default:
-        slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: call with wrong fct-no [%s:%d]", FILE_NAME, 844);
+        slogf(SLOG_ERROR, TRACE_ERROR, "** FlashRawio: call with wrong fct-no [%s:%d]", fileName, 844);
         return 1;
     }
 }

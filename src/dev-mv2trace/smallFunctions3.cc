@@ -47,8 +47,8 @@ struct W08044140 {
 };
 
 extern W08044140 version08044140 __asm__("d_08051934");
-extern const char fmt08044140[] __asm__("d_0804e5f0");
-extern const char date08044140[] __asm__("d_0804e614");
+extern const char fmt08044140[] __asm__("d_0804e5f0") = "dev-mv2trace version %d.%d.%d (%s)\n";
+extern const char date08044140[] __asm__("d_0804e614") = "Dec  4 2007";
 void version08044140f() __asm__("FUN_08044140");
 
 void version08044140f()
@@ -137,13 +137,15 @@ int get08045fc4()
 }
 
 struct T08046200 {
-    int a;
+    void (*a)();
     int b;
 };
 
-extern const T08046200 init08046200 __asm__("d_0804e85c");
-extern T08046200 cur08046200 __asm__("d_080504ac");
-extern const char msg08046200[] __asm__("d_0804e864");
+void die08046238() __asm__("FUN_08046238");
+extern const T08046200 init08046200 __asm__("d_0804e85c") = { die08046238, 0 };
+void die08046200() __asm__("FUN_08046200");
+T08046200 cur08046200 __asm__("d_080504ac") = { die08046200, 0 };
+extern const char msg08046200[] __asm__("d_0804e864") = "terminating process using exit()";
 void log08046200(int a, int b, const char *fmt, ...) __asm__("FUN_08046300");
 void die08046200() __asm__("FUN_08046200");
 
@@ -267,7 +269,7 @@ void reset08046f58(R08046e60 **p)
     }
 }
 
-extern char empty08047238[] __asm__("d_08051928");
+char empty08047238[12] __asm__("d_08051928");
 void *alloc08047238(unsigned int n) __asm__("_Znaj");
 void init08047238(void *p) __asm__("FUN_08047218");
 void *make08047238(unsigned int n) __asm__("FUN_08047238");
@@ -717,7 +719,7 @@ int get0804bb64(S0804bb64 *s)
     return r;
 }
 
-extern S0804bb64 cur0804bb90 __asm__("d_08051a0c");
+S0804bb64 cur0804bb90 __asm__("d_08051a0c");
 void *get0804bb90() __asm__("FUN_08046cc4");
 int level0804bb90() __asm__("FUN_0804bb90");
 
@@ -825,7 +827,7 @@ void stop0804928c(S0804928c *s)
     join08049260(&s->m20a0);
 }
 
-extern char obj08046540[] __asm__("d_08051908");
+char obj08046540[20] __asm__("d_08051908");
 void ctor08046540(void *p, short a, int b, char c, bool d, short e, short f) __asm__("FUN_0804637c");
 void init08046540() __asm__("FUN_08046540");
 
@@ -900,7 +902,7 @@ int *check080455b0(int *block, P08045514 *pool)
     return p;
 }
 
-extern P08045514 *pool08045628 __asm__("d_08050088");
+P08045514 *pool08045628 __asm__("d_08050088") = 0;
 P08045514 *init08045628() __asm__("FUN_08045628");
 void *alloc080456d8(unsigned int n) __asm__("FUN_080456d8");
 void free08045740(int *p) __asm__("FUN_08045740");
@@ -932,7 +934,9 @@ void free08045740(int *p)
     }
 }
 
-extern P08045514 pool08050064 __asm__("d_08050064");
+P08045514 pool08050064 __asm__("d_08050064") = {
+    1, 0, 4, (int *(*)(int *, int, P08045514 *))ref080454e8, release08045514, 0xabbaaffe, 0xdeadbeef, 0, 0xcd
+};
 unsigned int flags08045628() __asm__("FUN_0804612c");
 
 P08045514 *init08045628()

@@ -14,7 +14,7 @@ public:
 };
 
 void hbRemoveProxyClient(const char *interface, CHBEventReceiver *client) __asm__("FUN_0804b544");
-extern const char driveHandlerInterface[] __asm__("s_0807b2c8");
+extern const char driveHandlerInterface[] __asm__("s_0807b2c8") = "SGDriveHandler";
 
 CSGDriveHandlerClient::~CSGDriveHandlerClient()
 {

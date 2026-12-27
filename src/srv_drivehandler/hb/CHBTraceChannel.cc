@@ -7,14 +7,14 @@ extern "C" unsigned strlen(const char *text);
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 void hbErrorLog(int thread, int level, const char *format, ...) __asm__("FUN_08059664");
 
-extern const char channelFile[] __asm__("s_08076204");
-extern const char tracePath[] __asm__("s_080761f0");
-extern const char registerPath[] __asm__("s_080761b4");
-extern const char makeCommand[] __asm__("s_08076200");
-extern const char cannotOpen[] __asm__("s_0807621c");
-extern const char cannotConnect[] __asm__("s_0807623c");
-extern const char readFailed[] __asm__("s_08076260");
-extern const char writeFailed[] __asm__("s_0807628c");
+extern const char channelFile[] __asm__("s_08076204") = "CHBTraceChannelQNX.cpp";
+extern const char tracePath[] __asm__("s_080761f0") = "/dev/mv2trace/";
+extern const char registerPath[] __asm__("s_080761b4") = "/dev/mv2trace/register";
+extern const char makeCommand[] __asm__("s_08076200") = "mk:";
+extern const char cannotOpen[] __asm__("s_0807621c") = "Cannot open trace device: %d";
+extern const char cannotConnect[] __asm__("s_0807623c") = "Cannot connect to trace server: %d";
+extern const char readFailed[] __asm__("s_08076260") = "Error during read(), closing trace device";
+extern const char writeFailed[] __asm__("s_0807628c") = "Error during write(), closing trace device [%d]";
 
 class CHBIODevice {
 public:

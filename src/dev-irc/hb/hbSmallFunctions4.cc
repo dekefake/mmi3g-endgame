@@ -9,8 +9,8 @@ void *dlsym(void *handle, const char *name);
 void *pthread_getspecific(int key);
 }
 
-extern int on0805781c __asm__("d_0807531c");
-extern int key0805781c __asm__("d_080763f8");
+int on0805781c __asm__("d_0807531c") = 0;
+int key0805781c __asm__("d_080763f8");
 void *get0805781c() __asm__("FUN_0806d270");
 
 void *get0805781c()
@@ -39,7 +39,7 @@ int get0804da3c(S0804da3c *s)
     return r;
 }
 
-extern S0804da3c cur0804da68 __asm__("d_080763bc");
+S0804da3c cur0804da68 __asm__("d_080763bc");
 int level0804da68() __asm__("FUN_0806c528");
 
 int level0804da68()
@@ -77,15 +77,20 @@ int level08059818()
     return r;
 }
 
-extern const char name08058424[] __asm__("s_08073000");
-extern char obj08058424[] __asm__("d_080752d8");
+extern const char name08058424[] __asm__("s_08073000") = "memtracer_set_callback";
+void target0806c528() __asm__("FUN_0806c528");
+int get08058450() __asm__("FUN_0806ae10");
+struct {
+    void (*run)();
+    int (*get)();
+} obj08058424 __asm__("d_080752d8") = { target0806c528, get08058450 };
 void hook08058424() __asm__("FUN_0806ade4");
 
 void hook08058424()
 {
     void (*f)(void *, int) = (void (*)(void *, int))dlsym((void *)-2, name08058424);
     if (f)
-        f(obj08058424, 8);
+        f(&obj08058424, 8);
 }
 
 int *a08058450() __asm__("FUN_0806adbc");

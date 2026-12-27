@@ -81,8 +81,8 @@ private:
 };
 
 extern const char traceRegister[] __asm__("s_080761b4");
-extern const char removeCommand[] __asm__("s_080761cc");
-extern const char removeFailed[] __asm__("s_080761d0");
+extern const char removeCommand[] __asm__("s_080761cc") = "rm:";
+extern const char removeFailed[] __asm__("s_080761d0") = "Cannot remove trace device: %s";
 
 class CHBTraceSinkBase {
 public:

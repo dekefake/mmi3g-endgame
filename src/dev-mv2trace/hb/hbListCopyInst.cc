@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-mv2trace/hb */
-/* asmtree-syms: memcpy=0x0804223c _ZN9C080449c4aSERKS_=0x080449a8 _Z10hbListCopyI9C080449c4EvPT_PKS1_i=0x080449c4 _ZN9C08044d40aSERKS_=0x08044d1c _Z10hbListCopyI9C08044d40EvPT_PKS1_i=0x08044d40 _ZN9C08048800aSERKS_=0x080487d4 _Z10hbListCopyI9C08048800EvPT_PKS1_i=0x08048800 _Z10hbListCopyIiEvPT_PKS0_i=0x08046a04 _Z10hbListCopyIjEvPT_PKS0_i=0x0804c07c _Z10hbListCopyIcEvPT_PKS0_i=0x08047994 */
+/* asmtree-syms: _ZN9C080449c4aSERKS_=0x080449a8 _Z10hbListCopyI9C080449c4EvPT_PKS1_i=0x080449c4 _ZN9C08044d40aSERKS_=0x08044d1c _Z10hbListCopyI9C08044d40EvPT_PKS1_i=0x08044d40 _ZN9C08048800aSERKS_=0x080487d4 _Z10hbListCopyI9C08048800EvPT_PKS1_i=0x08048800 _Z10hbListCopyIiEvPT_PKS0_i=0x08046a04 _Z10hbListCopyIjEvPT_PKS0_i=0x0804c07c _Z10hbListCopyIcEvPT_PKS0_i=0x08047994 */
 #include "CHBList.h"
 
 template <class T> void hbListCopy(T *dst, const T *src, int n)

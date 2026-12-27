@@ -14,9 +14,9 @@ extern const char ircSourceFile[] __asm__("s_080726cc");
 
 extern char *__progname;
 
-extern int runningFlag __asm__("d_08074d4c");
-extern int exitStatus __asm__("d_08074d48");
-extern sigset_t ircSignals __asm__("d_080761f4");
+int runningFlag __asm__("d_08074d4c") = 1;
+int exitStatus __asm__("d_08074d48") = 0;
+sigset_t ircSignals __asm__("d_080761f4");
 
 void ircExit(int code) __asm__("FUN_08067920");
 int ircParseInt(const char *text) __asm__("FUN_08067a14");

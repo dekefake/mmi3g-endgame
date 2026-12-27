@@ -14,8 +14,8 @@ struct HBOptions {
 extern int _argc;
 extern char **_argv;
 
-extern HBOptions s_optionValues __asm__("d_080752e0");
-extern HBOptions *s_options __asm__("d_080752f4");
+HBOptions s_optionValues __asm__("d_080752e0") = { 1, 1, 0, 5000, 10 };
+HBOptions *s_options __asm__("d_080752f4") = 0;
 
 HBOptions *hbOptions() __asm__("FUN_0806ae44");
 

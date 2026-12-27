@@ -24,11 +24,11 @@ unsigned short startDeviceThread(CHBPOSIXInterface *const &interface, const char
 int compareRequests(const CHBPOSIXRequest &a, const CHBPOSIXRequestKey &b) __asm__("FUN_0806f088");
 int lowerBound(const CHBPOSIXRequest *items, int count, const CHBPOSIXRequestKey &key, CHBPOSIXRequestCompare compare) __asm__("FUN_0806f0f4");
 
-extern const std::nothrow_t noThrow __asm__("d_08077040");
-extern const char sourceFile[] __asm__("s_0807db0c");
-extern const char msgUnblockFailed[] __asm__("s_0807db20");
-extern int deviceCount __asm__("d_0807fca0");
-extern CHBMutex deviceCountMutex __asm__("d_08080d00");
+extern const std::nothrow_t noThrow __asm__("_ZSt7nothrow");
+extern const char sourceFile[] __asm__("s_0807db0c") = "CHBPOSIXDevice.cpp";
+extern const char msgUnblockFailed[] __asm__("s_0807db20") = "CHBPOSIXDevice: cannot unblock client";
+int deviceCount __asm__("d_0807fca0") = 0;
+CHBMutex deviceCountMutex __asm__("d_08080d00");
 
 enum {
     REQUEST_REMOVED = -4,

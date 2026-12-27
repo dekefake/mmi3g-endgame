@@ -3,7 +3,7 @@
 #include "CHBTrace.h"
 
 extern "C" int fprintf(void *stream, const char *fmt, ...);
-extern char hbStderr[] __asm__("d_0807ffb0");
+extern char hbStderr[] __asm__("_Stderr");
 void hbShutdown() __asm__("FUN_08046874");
 
 extern const CHBTraceInfo tracePollingExecute __asm__("d_08080acc");

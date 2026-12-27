@@ -42,6 +42,7 @@ typedef struct IoFuncs {
     void *notify;
     void *devctl;
     void *unblock;
+    void *others[19];
 } IoFuncs;
 
 typedef struct Options {
@@ -54,19 +55,20 @@ typedef struct Options {
     int interval;
 } Options;
 
-extern Options options __asm__("d_0805004c");
+Options options __asm__("d_0805004c") = { 0, -1, -1, -1, -1, 1, 0 };
 extern char progname[] __asm__("d_08051a60");
 extern unsigned int deviceCount __asm__("d_08051b3c");
 extern char **devices __asm__("d_08051b38");
 extern Attr **attrs __asm__("d_08051a5c");
 extern int resmgrId __asm__("d_08051a7c");
 extern void *dispatch __asm__("d_08051b14");
-extern void *context __asm__("d_08051aec");
-extern int stopped __asm__("d_08050048");
+void *context __asm__("d_08051aec");
+int stopped __asm__("d_08050048") = 0;
 extern char resmgrAttr[32] __asm__("d_08051b18");
 extern char connectFuncs[] __asm__("d_08051af0");
-extern IoFuncs ioFuncs __asm__("d_08051a80");
-extern char mountFuncs[] __asm__("d_08050018");
+IoFuncs ioFuncs __asm__("d_08051a80");
+typedef struct Mount Mount;
+extern Mount mount __asm__("d_08050018");
 extern int optind;
 extern char *optarg;
 extern char _Stdout[];
@@ -172,7 +174,7 @@ int parseOptions(int argc, char **argv)
     return 0;
 }
 
-int main(int argc, char **argv) __asm__("FUN_08043970");
+int main(int argc, char **argv);
 
 int main(int argc, char **argv)
 {
@@ -226,7 +228,7 @@ int main(int argc, char **argv)
     if (options.verbose > 2)
         printf("%s: attaching init pathname %s\n", progname, "/dev/mv2trace/register");
     iofunc_attr_init(attrs[deviceCount - 1], 0x21b6, 0, 0);
-    attrs[deviceCount - 1]->mount = mountFuncs;
+    attrs[deviceCount - 1]->mount = &mount;
     attrs[deviceCount - 1]->prj.device = deviceCount - 1;
     resmgrId = resmgr_attach(dispatch, resmgrAttr, "/dev/mv2trace/register", 0, 0, connectFuncs, &ioFuncs,
                              attrs[deviceCount - 1]);

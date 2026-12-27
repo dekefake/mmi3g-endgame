@@ -4,7 +4,7 @@
 
 extern "C" void *memset(void *memory, int value, unsigned size);
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
-extern const char threadConfiguratorFile[] __asm__("s_08077cc4");
+extern const char threadConfiguratorFile[] __asm__("s_08077cc4") = "CHBSystemConfigThreadConfigurator.cpp";
 
 enum { NO_THREAD = 0x7fff };
 

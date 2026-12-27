@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
-/* asmtree-syms: __udivdi3_i4=0x08074640 _ZdlPv=0x08054dcc _ZnwjRK9nothrow_t=0x080550b4 _ZN13CHBTimerQueueC1Ej=0x0805f280 _Znwj=0x080550a0 */
+/* asmtree-syms: _ZdlPv=0x08054dcc _ZnwjRK9nothrow_t=0x080550b4 _ZN13CHBTimerQueueC1Ej=0x0805f280 _Znwj=0x080550a0 */
 struct CHBTimerData {
     int m_0;
     int m_interval;
@@ -108,15 +108,15 @@ unsigned long long hbClockTime(unsigned long long *time) __asm__("FUN_08057134")
 unsigned long long hbClockStart(unsigned long long *time) __asm__("FUN_0805ed24");
 unsigned long long hbClockGet(int id) __asm__("FUN_080570b8");
 int hbPulseArm(CHBChannel *channel, int pulse, int ms, void (*handler)(), void *owner) __asm__("FUN_08056080");
-extern const char sourceFileClock[] __asm__("s_08077618");
-extern const char msgDisarmFailed[] __asm__("s_08077f4c");
-extern int s_clockStarted __asm__("d_0807faf8");
-extern unsigned long long s_clockStart __asm__("d_080807d4");
+extern const char sourceFileClock[] __asm__("s_08077618") = "HBOperatingSystemQNX.cpp";
+extern const char msgDisarmFailed[] __asm__("s_08077f4c") = "cannot cancel timer (handle=%d)";
+int s_clockStarted __asm__("d_0807faf8") = 0;
+unsigned long long s_clockStart __asm__("d_080807d4");
 void hbTimerPulse() __asm__("FUN_0805d044");
 void hbFatal(int code, const char *fmt, ...) __asm__("FUN_08058c74") __attribute__((noreturn));
 extern const char sourceFileTimer[] __asm__("s_093d7b1c");
-extern const char sourceFileTimerManager[] __asm__("s_08077f6c");
-extern const char msgArmFailed[] __asm__("s_08077f80");
+extern const char sourceFileTimerManager[] __asm__("s_08077f6c") = "CHBTimerManager.cpp";
+extern const char msgArmFailed[] __asm__("s_08077f80") = "cannot set timer (handle=%d)";
 
 int hbTickCount()
 {

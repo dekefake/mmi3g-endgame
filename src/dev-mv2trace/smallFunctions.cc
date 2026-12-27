@@ -17,7 +17,7 @@ void zero0804440c(int *p)
     init0804440c(p + 1);
 }
 
-int *get08046b44() __asm__("FUN_080424f8");
+int *get08046b44() __asm__("__get_errno_ptr");
 int deref08046b44() __asm__("FUN_08046b44");
 
 int deref08046b44()
@@ -25,7 +25,7 @@ int deref08046b44()
     return *get08046b44();
 }
 
-int *get08046cf0() __asm__("FUN_080424f8");
+int *get08046cf0() __asm__("__get_errno_ptr");
 int deref08046cf0() __asm__("FUN_08046cf0");
 
 int deref08046cf0()

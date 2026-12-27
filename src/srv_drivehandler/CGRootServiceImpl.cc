@@ -11,7 +11,7 @@ int fclose(FILE *f);
 int fprintf(FILE *f, const char *fmt, ...);
 }
 
-extern FILE hbStderr __asm__("d_0807ffb0");
+extern FILE hbStderr __asm__("_Stderr");
 void hbShutdown() __asm__("FUN_08046874");
 
 extern const CHBTraceInfo traceRequestBoot __asm__("d_0808082c");
@@ -48,8 +48,8 @@ private:
     char m_d[356];
 };
 
-extern int hbArgc __asm__("d_08080000");
-extern char **hbArgv __asm__("d_0807ff48");
+extern int hbArgc __asm__("_argc");
+extern char **hbArgv __asm__("_argv");
 extern const CHBTraceInfo traceRootServiceCtor __asm__("d_08080838");
 
 class CHBService_0804d9b4 {
@@ -127,7 +127,7 @@ private:
     CPGui m_gui;
 };
 
-extern const char driveHandlerName[] __asm__("s_08078688");
+extern const char driveHandlerName[] __asm__("s_08078688") = "DriveHandler";
 
 CGRootServiceImpl::CGRootServiceImpl() : CSGDriveHandlerClientBase((void *)driveHandlerName), m_gui(hbArgc, hbArgv)
 {

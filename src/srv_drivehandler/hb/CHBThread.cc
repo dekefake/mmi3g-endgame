@@ -1,7 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZN8CHBEventC1Eii=0x0805ae2c _ZN8CHBEventD1Ev=0x0805ae70 _ZN9CHBThreadD1Ev=0x08059b2c _ZdlPv=0x08054dcc _Znwj=0x080550a0 */
 void hbFatal(int code, const char *fmt, ...) __asm__("FUN_08058c74");
-extern const char msgSetPriorityFailed[] __asm__("s_08077a74");
+extern const char msgSetPriorityFailed[] __asm__("s_08077a74") = "cannot change thread priority";
 
 struct sync_t {
     int count;
@@ -107,7 +107,7 @@ _mux_smp_xchg(volatile unsigned *__dst, unsigned __new)
 #define _mutex_unlock(__m) ((_mux_smp_xchg(&(__m)->owner, 0) & 0x80000000) ? ({ __asm__ __volatile__("nop" : : : "memory"); }), SyncMutexUnlock_r((__m)) : 0)
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
-extern const char sourceFileThread[] __asm__("s_0807770c");
+extern const char sourceFileThread[] __asm__("s_0807770c") = "CHBThreadQNX.cpp";
 
 class CHBMutex {
 public:
@@ -225,14 +225,14 @@ public:
 
 inline int hbIsThreadId(unsigned short id) { return id != 0x7fff && id != 0xffff; }
 
-extern CHBThreadManager *g_threadManager __asm__("d_0807fae8");
+CHBThreadManager *g_threadManager __asm__("d_0807fae8") = 0;
 
 CHBThread *hbCreateThreadObject(const char *name, int a, const int &b, int c, int d, int e, CHBThreadFactory *f) __asm__("FUN_08059bf4");
 int hbThreadPriority(unsigned short id) __asm__("FUN_0808380c");
 CHBThread *hbCurrentThread() __asm__("FUN_0805781c");
 int hbMapPriority(int priority) __asm__("FUN_08055f80");
 void *hbThreadEntry(void *arg) __asm__("FUN_080575bc");
-extern int g_threadSlots __asm__("d_0807fadc");
+int g_threadSlots __asm__("d_0807fadc") = 0;
 void *operator new(unsigned size);
 void operator delete(void *p);
 unsigned hbCreateThread(void *entry, void *arg, const char *name) __asm__("FUN_08059cec");

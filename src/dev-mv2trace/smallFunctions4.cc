@@ -8,7 +8,7 @@ struct S0804b360 {
     S0804b360() : p(empty0804b360) {}
 };
 
-extern S0804b360 obj0804b360 __asm__("d_0805193c");
+S0804b360 obj0804b360 __asm__("d_0805193c");
 void dtor0804b360(void *p) __asm__("FUN_0804b004");
 void init0804b360(int init, int prio) __asm__("FUN_0804b360");
 
@@ -480,7 +480,7 @@ void send0804837c(D0804837c *d, void *w)
 }
 
 extern "C" int open(const char *path, int flags, ...);
-extern const int modes0804adc4[] __asm__("d_0804ecac");
+extern const int modes0804adc4[4] __asm__("d_0804ecac") = { 0, 0x2000, 0x2001, 0x2002 };
 
 struct F0804adc4 {
     int m0;
@@ -614,9 +614,9 @@ int P080494dc::open(int fd)
     return r;
 }
 
-extern unsigned int crcXor0804bdf8[] __asm__("d_0805160c");
-extern int crcReflect0804bdf8[] __asm__("d_080515fc");
-extern unsigned short crcWidth0804bdf8[] __asm__("d_080515e4");
+unsigned int crcXor0804bdf8[4] __asm__("d_0805160c") = { 0, 0xffffffff, 0, 0 };
+int crcReflect0804bdf8[4] __asm__("d_080515fc") = { 0, 1, 1, 0 };
+unsigned short crcWidth0804bdf8[4] __asm__("d_080515e4") = { 16, 32, 16, 16 };
 extern unsigned int crcTable0804bdf8[][256] __asm__("d_080505e4");
 
 struct C0804bdf8 {

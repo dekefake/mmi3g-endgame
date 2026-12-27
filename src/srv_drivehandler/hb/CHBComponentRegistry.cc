@@ -9,7 +9,7 @@ extern "C" int strcmp(const char *a, const char *b);
 extern "C" int sprintf(char *text, const char *format, ...);
 extern "C" unsigned __stackavail();
 #define alloca(size) ((((size) + 3) & ~3) < __stackavail() ? __builtin_alloca(size) : 0)
-char *hbFindLastCharacter(const char *text, int character) __asm__("FUN_08042b80");
+char *hbFindLastCharacter(const char *text, int character) __asm__("strrchr");
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 void hbCheckFailed(int line, const char *file, const char *text) __asm__("FUN_08055810");
 int hbThreadId() __asm__("FUN_08059818");
@@ -19,10 +19,10 @@ int hbMayAccessComponent(const char *const *process, int index) __asm__("FUN_080
 int hbCurrentComponent() __asm__("FUN_0804da68");
 
 extern const char registryFile[] __asm__("s_080762c8");
-extern const char accessDenied[] __asm__("s_080762e4");
-extern const char componentNotFound[] __asm__("s_08076314");
-extern const char qualifiedNameFormat[] __asm__("s_08076328");
-extern const char interfaceNotFound[] __asm__("s_08076330");
+extern const char accessDenied[] __asm__("s_080762e4") = "May not access %s from component %s , id 0x%.8x";
+extern const char componentNotFound[] __asm__("s_08076314") = "Could not find %s";
+extern const char qualifiedNameFormat[] __asm__("s_08076328") = "%s.%s";
+extern const char interfaceNotFound[] __asm__("s_08076330") = "CHBComponentRegistry::getComponentIndices: Interface \"%s\" not found!";
 extern const CHBTraceInfo registryTrace __asm__("d_0808033c");
 extern const CHBString emptyString __asm__("d_08080614");
 

@@ -9,10 +9,10 @@ extern "C" int *__get_errno_ptr();
 extern "C" char *strerror(int err);
 extern "C" int fprintf(void *stream, const char *fmt, ...);
 
-extern const char msgPid[] __asm__("s_080782dc");
+extern const char msgPid[] __asm__("s_080782dc") = "pid %d: ";
 extern const char logData[] __asm__("d_080782e5");
-extern const char msgSyslogFailed[] __asm__("s_080782ec");
-extern char hbStderr[] __asm__("d_0807ffb0");
+extern const char msgSyslogFailed[] __asm__("s_080782ec") = "pid: %d: cannot write to syslog: %s\n";
+extern char hbStderr[] __asm__("_Stderr");
 
 void hbLogV(int module, int level, const char *fmt, va_list ap) __asm__("FUN_0805e440");
 void hbLog(int module, int level, const char *fmt, ...) __asm__("FUN_08059664");

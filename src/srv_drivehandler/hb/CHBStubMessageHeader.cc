@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 #pragma interface
-void *hbFill(void *to, int value, unsigned size) __asm__("FUN_0804306c");
+void *hbFill(void *to, int value, unsigned size) __asm__("memset");
 
 class CInterfaceVersion {
 public:

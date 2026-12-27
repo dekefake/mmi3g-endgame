@@ -16,20 +16,20 @@ struct CHBProcessOptions {
     unsigned m_cyclicBoundCheckPriority;
 };
 
-extern CHBProcessOptions *s_options __asm__("d_0807fabc");
-extern CHBProcessOptions s_optionValues __asm__("d_0807faa8");
-extern int g_argumentCount __asm__("d_08080000");
-extern const char **g_arguments __asm__("d_0807ff48");
-extern const char optionNoBreak[] __asm__("s_08077780");
-extern const char optionMemoryTrace[] __asm__("s_0807778c");
-extern const char optionUnsigned[] __asm__("s_08077798");
-extern const char optionCyclicDelay[] __asm__("s_0807779c");
-extern const char optionCyclicPriority[] __asm__("s_080777b8");
-extern const char optionDsiTrace[] __asm__("s_080777d4");
-extern const char variableMemoryTrace[] __asm__("s_080777e0");
-extern const char variableDsiTrace[] __asm__("s_080777f0");
-extern const char variableCyclicDelay[] __asm__("s_08077800");
-extern const char variableCyclicPriority[] __asm__("s_0807781c");
+CHBProcessOptions *s_options __asm__("d_0807fabc") = 0;
+CHBProcessOptions s_optionValues __asm__("d_0807faa8") = { 1, 1, 0, 5000, 10 };
+extern int g_argumentCount __asm__("_argc");
+extern const char **g_arguments __asm__("_argv");
+extern const char optionNoBreak[] __asm__("s_08077780") = "--nobreak";
+extern const char optionMemoryTrace[] __asm__("s_0807778c") = "--memtrace=";
+extern const char optionUnsigned[] __asm__("s_08077798") = "%u";
+extern const char optionCyclicDelay[] __asm__("s_0807779c") = "--cyclicboundcheckdelay=";
+extern const char optionCyclicPriority[] __asm__("s_080777b8") = "--cyclicboundcheckpriority=";
+extern const char optionDsiTrace[] __asm__("s_080777d4") = "--dsitrace=";
+extern const char variableMemoryTrace[] __asm__("s_080777e0") = "MOCCA_MEMTRACE";
+extern const char variableDsiTrace[] __asm__("s_080777f0") = "MOCCA_DSITRACE";
+extern const char variableCyclicDelay[] __asm__("s_08077800") = "MOCCA_CYCLICBOUNDCHECKDELAY";
+extern const char variableCyclicPriority[] __asm__("s_0807781c") = "MOCCA_CYCLICBOUNDCHECKPRIORTY";
 
 const CHBProcessOptions *hbProcessOptions() __asm__("FUN_08058484");
 

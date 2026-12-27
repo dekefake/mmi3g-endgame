@@ -19,7 +19,7 @@ void hbFatalSystemError(int code, const char *text) __asm__("FUN_08058d44") __at
 int createAbortTimer() __asm__("FUN_08055210");
 
 extern const char timerNotCreated[] __asm__("s_080771ac");
-extern const char timerNotSet[] __asm__("s_080771e4");
+extern const char timerNotSet[] __asm__("s_080771e4") = "cannot set abort timer";
 extern const char contextFormat[] __asm__("s_080771fc");
 extern const char processFormat[] __asm__("s_08077218");
 

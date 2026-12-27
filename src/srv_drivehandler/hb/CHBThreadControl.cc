@@ -16,10 +16,10 @@ void hbLogError(int channel, int level, int error, const char *text) __asm__("FU
 
 extern const char *const s_threadTag __asm__("d_0807fad4");
 extern const CHBTraceInfo runThreadTrace __asm__("d_0808072c");
-extern const char threadFile[] __asm__("s_08077aac");
-extern const char messageStarting[] __asm__("s_08077abc");
-extern const char messageSetCurrent[] __asm__("s_08077ad8");
-extern const char unknownProcessName[] __asm__("s_08077b1c");
+extern const char threadFile[] __asm__("s_08077aac") = "CHBThread.cpp";
+extern const char messageStarting[] __asm__("s_08077abc") = "Starting MoCCA thread %s";
+extern const char messageSetCurrent[] __asm__("s_08077ad8") = "cannot set current thread";
+extern const char unknownProcessName[] __asm__("s_08077b1c") = "";
 
 int hbSetThreadPriority(int priority, unsigned short id) __asm__("FUN_08059f8c");
 int hbStartThreads(const CHBThreadStartup *startup) __asm__("FUN_0805a078");

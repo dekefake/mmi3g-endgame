@@ -20,7 +20,7 @@ unsigned fwrite(const void *buf, unsigned size, unsigned n, FILE *f);
 int stat(const char *path, struct stat *st);
 }
 
-extern const char *persistenceDir __asm__("d_0807fb04");
+extern const char *persistenceDir __asm__("d_0807fb04") = "/HBpersistence/";
 extern const CHBTraceInfo tracePersistence __asm__("d_08080878");
 
 struct CHBBuffer {
@@ -51,7 +51,7 @@ public:
 };
 
 extern bool tracePersistenceCreated __asm__("d_08080884");
-extern CPTracePersistence *tracePersistenceInstance __asm__("d_0808088c");
+CPTracePersistence *tracePersistenceInstance __asm__("d_0808088c");
 
 CPTracePersistence::CPTracePersistence() : m_4(0), m_8(0), m_12(0), m_16(0), m_20(0)
 {

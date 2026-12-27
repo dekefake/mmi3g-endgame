@@ -10,18 +10,25 @@ extern const char ircSourceFile[] __asm__("s_08070534");
 #include "GIrcLogEntryFields.h"
 #include "irc.h"
 
-extern int ircTelDropCount __asm__("d_08074d24");
-extern CHBMutex ircTriggerMutex __asm__("d_080761ec");
-extern unsigned char ircTriggerState __asm__("d_08074d2a");
-extern int ircTriggerActive[64] __asm__("d_08074c24");
-extern unsigned long long ircTriggered __asm__("d_08074d2c");
+CGIrcControlJob *ircJob __asm__("d_08074b9c") = 0;
 
-extern unsigned int ircSimapStart1 __asm__("d_08074c20");
-extern unsigned int ircSimapStart2 __asm__("d_08074c1c");
-extern unsigned int ircSimapStartMobile __asm__("d_08074c18");
-extern unsigned int ircHfpStart __asm__("d_08074c14");
-extern unsigned int ircA2dpStart1 __asm__("d_08074c10");
-extern unsigned int ircA2dpStart2 __asm__("d_08074c0c");
+int ircTelDropCount __asm__("d_08074d24") = 0;
+extern CHBMutex ircTriggerMutex __asm__("d_080761ec");
+unsigned char ircTriggerState __asm__("d_08074d2a") = 0;
+int ircTriggerActive[64] __asm__("d_08074c24") = {
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+};
+unsigned long long ircTriggered __asm__("d_08074d2c") = 0;
+
+unsigned int ircSimapStart1 __asm__("d_08074c20") = 0;
+unsigned int ircSimapStart2 __asm__("d_08074c1c") = 0;
+unsigned int ircSimapStartMobile __asm__("d_08074c18") = 0;
+unsigned int ircHfpStart __asm__("d_08074c14") = 0;
+unsigned int ircA2dpStart1 __asm__("d_08074c10") = 0;
+unsigned int ircA2dpStart2 __asm__("d_08074c0c") = 0;
 void ircHexDump(const unsigned char *data, int length, int width) __asm__("FUN_080677d4");
 void ircWatchdogTriggered(const CGIrcLogEntryFields &e) __asm__("FUN_0804e8a0");
 

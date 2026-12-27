@@ -28,8 +28,8 @@ void f08045f44_w(const void *) __asm__("FUN_08045f44");
 void f0804d068_w(const void *) __asm__("FUN_0804d068");
 void f0804d080_w(const void *) __asm__("FUN_0804d080");
 void f08045f5c_w(const void *) __asm__("FUN_08045f5c");
-extern char d_08051a54_[] __asm__("d_08051a54");
-extern char d_08051a34_[] __asm__("d_08051a34");
+char d_08051a54_[8] __asm__("d_08051a54");
+char d_08051a34_[32] __asm__("d_08051a34");
 
 void staticInit0804d098(int initialize, int priority) __asm__("FUN_0804d098");
 

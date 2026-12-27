@@ -1,10 +1,7 @@
 #include <string.h>
 #include "md5.h"
 
-extern const int md5_order_probe __asm__("d_080666d0");
-extern const md5_byte_t md5_padding[64] __asm__("d_080666d4");
-
-static void md5_process(md5_state_t *pms, const md5_byte_t *data) __asm__("FUN_080470c0");
+static void md5_process(md5_state_t *pms, const md5_byte_t *data);
 
 #define ROTATE_LEFT(x, n) (((x) << (n)) | ((x) >> (32 - (n))))
 
@@ -23,8 +20,9 @@ static void md5_process(md5_state_t *pms, const md5_byte_t *data)
     md5_word_t t;
     md5_word_t xbuf[16];
     const md5_word_t *X;
+    static const int w = 1;
 
-    if (*((const md5_byte_t *)&md5_order_probe)) {
+    if (*((const md5_byte_t *)&w)) {
         if (!((data - (const md5_byte_t *)0) & 3)) {
             X = (const md5_word_t *)data;
         } else {
@@ -158,12 +156,13 @@ void md5_append(md5_state_t *pms, const md5_byte_t *data, int nbytes)
 
 void md5_finish(md5_state_t *pms, md5_byte_t digest[16])
 {
+    static const md5_byte_t pad[64] = { 0x80 };
     md5_byte_t data[8];
     int i;
 
     for (i = 0; i < 8; ++i)
         data[i] = (md5_byte_t)(pms->count[i >> 2] >> ((i & 3) << 3));
-    md5_append(pms, md5_padding, ((55 - (pms->count[0] >> 3)) & 63) + 1);
+    md5_append(pms, pad, ((55 - (pms->count[0] >> 3)) & 63) + 1);
     md5_append(pms, data, 8);
     for (i = 0; i < 16; ++i)
         digest[i] = (md5_byte_t)(pms->abcd[i >> 2] >> ((i & 3) << 3));

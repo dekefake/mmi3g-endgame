@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms:  */
+
 
 void staticInit080448d0(int initialize, int priority) __asm__("FUN_080447c8");
 void global080448d0() __asm__("FUN_080448d0");

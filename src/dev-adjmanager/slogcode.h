@@ -12,6 +12,6 @@
 #define TRACE_ERROR 10
 #define TRACE_DEBUG 13
 
-extern char *progname __asm__("d_0804b628");
+extern char *progname;
 
 #endif

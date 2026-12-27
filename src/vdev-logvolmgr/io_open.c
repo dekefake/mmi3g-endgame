@@ -10,7 +10,7 @@ int io_open(resmgr_context_t *ctp, io_open_t *msg, RESMGR_HANDLE_T *handle, void
     int ret = ENOENT;
 
     LVM_TRACE(2, 26, "open path: [%s], allocate (%d)\n", msg->connect.path, sizeof(*attr));
-    obj = io_dir_open_file(io_root, msg->connect.path, 0);
+    obj = io_dir_open_file(io_dir_root, msg->connect.path, 0);
     if (obj != NULL) {
         attr = calloc(sizeof(*attr), 1);
         attr->obj = obj;

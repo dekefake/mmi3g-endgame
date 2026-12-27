@@ -4,7 +4,7 @@
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 void hbWorkerStarted(int on) __asm__("FUN_080583d8");
-extern const char sourceFileWorkerThread[] __asm__("s_0807dde8");
+extern const char sourceFileWorkerThread[] __asm__("s_0807dde8") = "CHBWorkerThread.cpp";
 
 class CHBThread {
 public:
@@ -22,7 +22,7 @@ public:
 
 void registerThread(const unsigned &id) __asm__("FUN_0804dbc4");
 extern CHBThreadRegistry threadRegistry __asm__("d_08080604");
-extern CHBThreadLocal<CHBWorkerThread> currentWorker __asm__("d_08080d30");
+CHBThreadLocal<CHBWorkerThread> currentWorker __asm__("d_08080d30");
 
 inline unsigned combine(const unsigned short &low, const unsigned short &high)
 {

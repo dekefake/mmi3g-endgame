@@ -39,7 +39,7 @@ void f080541b8(void **p, void *const *q)
         g08054124(v);
 }
 
-extern char d080806ac[] __asm__("d_08076294");
+char d080806ac[12] __asm__("d_08076294");
 void f080547c0(char *p) __asm__("FUN_08069ec8");
 void f080547c0(char *p)
 {

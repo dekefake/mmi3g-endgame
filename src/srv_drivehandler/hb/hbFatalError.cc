@@ -3,18 +3,18 @@
 typedef __builtin_va_list va_list;
 #include "CHBTrace.h"
 
-extern const char msgFatalErrorText[] __asm__("s_0807733c");
-extern const char msgFatalError[] __asm__("s_0807735c");
+extern const char msgFatalErrorText[] __asm__("s_0807733c") = "%s:%d: FATAL ERROR \"%s\" occured";
+extern const char msgFatalError[] __asm__("s_0807735c") = "%s:%d: FATAL ERROR occured";
 
 extern "C" int fprintf(void *stream, const char *fmt, ...);
 extern "C" void abort() __attribute__((noreturn));
 
 extern const CHBTraceInfo traceFatalLog __asm__("d_080806d8");
-extern const char msgFatalLogText[] __asm__("s_080778d4");
-extern const char msgFatalLog[] __asm__("s_080778f4");
-extern const char msgFatalPrintText[] __asm__("s_080778b0");
-extern const char msgFatalPrint[] __asm__("s_08077910");
-extern char hbStderr[] __asm__("d_0807ffb0");
+extern const char msgFatalLogText[] __asm__("s_080778d4") = "%s:%u: FATAL ERROR \"%s\" occured";
+extern const char msgFatalLog[] __asm__("s_080778f4") = "%s:%u: FATAL ERROR occured";
+extern const char msgFatalPrintText[] __asm__("s_080778b0") = "\n%s:%u: FATAL ERROR \"%s\" occured\n";
+extern const char msgFatalPrint[] __asm__("s_08077910") = "\n%s:%u: FATAL ERROR occured\n";
+extern char hbStderr[] __asm__("_Stderr");
 
 void hbFatalLog(int line, const char *file, const char *text) __asm__("FUN_0805887c");
 void hbFatalExit(int code, int fatal, const char *fmt, va_list ap) __asm__("FUN_0805e440");

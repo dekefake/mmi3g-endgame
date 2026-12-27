@@ -3,17 +3,17 @@
 #include <unistd.h>
 #include "io_resmgr.h"
 
-extern resmgr_connect_funcs_t io_connect_funcs __asm__("d_0806e7b8");
-extern resmgr_io_funcs_t io_io_funcs __asm__("d_0806e7dc");
-extern iofunc_attr_t io_attr __asm__("d_0806e848");
+iofunc_attr_t io_attr = { 0 };
+resmgr_io_funcs_t io_io_funcs = { 0 };
+resmgr_connect_funcs_t io_connect_funcs = { 0 };
 
 int pathmgr_symlink(const char *path, const char *symlink);
 int pathmgr_unlink(const char *path);
 
-int lvm_iobase_init(void) __asm__("FUN_08044b00");
-int io_hello_dev_add(const char *path) __asm__("FUN_08044100");
-int io_acdb_dev_add(const char *path) __asm__("FUN_080553e0");
-int io_comm_dev_add(const char *path) __asm__("FUN_08055ba0");
+int lvm_iobase_init(void);
+int io_hello_dev_add(const char *path);
+int io_acdb_dev_add(const char *path);
+int io_comm_dev_add(const char *path);
 
 int io_resmgr_cleanup(void)
 {
@@ -51,8 +51,8 @@ int io_resmgr_start(const char *path)
         printf("attach failed\n");
         return 1;
     }
-    io_root = io_dir_create_root();
-    if (io_root != NULL) {
+    io_dir_root = io_dir_create_root();
+    if (io_dir_root != NULL) {
         io_hello_dev_add("comif/hi");
         io_acdb_dev_add("acios_db.ini");
         io_comm_dev_add("comif/console");

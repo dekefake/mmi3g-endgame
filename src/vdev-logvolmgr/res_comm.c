@@ -66,10 +66,17 @@ enum res_comm_keyword {
     KEYWORD_VALUE
 };
 
-extern res_comm_t *comm_channels[RES_COMM_CHANNELS] __asm__("d_08070d48");
-extern pthread_mutex_t comm_list_mutex __asm__("d_0806c88c");
-extern const char *comm_keywords[RES_COMM_KEYWORDS] __asm__("d_0806c7b4");
-extern int comm_put_count __asm__("d_0806e8a0");
+res_comm_t *comm_channels[RES_COMM_CHANNELS];
+
+pthread_mutex_t comm_list_mutex = PTHREAD_MUTEX_INITIALIZER;
+const char *comm_keywords[] = {
+    "MOUNT", "STORAGE", "DEVICE", "AS", "FROM", "TO", "MODE_RAW", "TYPE_HDD", "READ", "REMOVE", "FILEDEF", "PACKAGE",
+    "DISPLAY", "RESOURCES", "INSTALL", "ACTIVATE", "SET", "POST", "PROCESS", "SYSTEM", "COMMAND", "DOWN", "EXIT",
+    "DISMOUNT", "LINK", "ON", "DEACTIVATE", "SLEEPING", "RAW", "REPAIR", "REPLACE", "WITH", "ORPHANED", "DISCARD",
+    "FILE", "DEFINITIONS", "DEFINITION", "DECLARE", "BE", "EXECUTE", "QUICK", "CHECK", "OF", "INITIALISE", "THOROUGH",
+    "COMMIT", "ACTIVATION", "PERSISTENT", "UNSET", "OPTION", "UNPACK", "KEY", "VALUE", "?\?\?"
+};
+int comm_put_count = 0;
 
 int pthread_mutex_lock_test(pthread_mutex_t *mutex, const char *keyword)
 {

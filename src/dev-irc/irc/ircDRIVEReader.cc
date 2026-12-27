@@ -7,7 +7,7 @@
 #include <string.h>
 #include <unistd.h>
 
-extern const char ircSourceFile[] __asm__("s_0806ef50");
+extern const char ircSourceFile[] __asm__("s_0806ef50") = "ircDRIVEReader.cpp";
 
 #include "GIrcLogEntries.h"
 #include "GIrcLogEntryFields.h"
@@ -43,13 +43,13 @@ static inline int hasChanged(const LoaderInfo &loader, int bit)
 #define DCMD_CREATE_NOTIFICATION __DIOTF(5, 9, int)
 #define DCMD_LOADER_INFO __DIOTF(5, 7, LoaderInfo)
 
-extern int driveFd __asm__("d_08075760");
-extern int drivePriority __asm__("d_0807575c");
-extern int driveBufferHandle __asm__("d_08075758");
-extern int driveNumEntries __asm__("d_08075754");
-extern CHBString driveHandler __asm__("d_08075750");
-extern CGIrcLog<E080445cc> *driveLog __asm__("d_08074be8");
-extern int driveIsDvd __asm__("d_08074be4");
+int driveFd __asm__("d_08075760");
+int drivePriority __asm__("d_0807575c");
+int driveBufferHandle __asm__("d_08075758");
+int driveNumEntries __asm__("d_08075754");
+CHBString driveHandler __asm__("d_08075750");
+CGIrcLog<E080445cc> *driveLog __asm__("d_08074be8") = 0;
+int driveIsDvd __asm__("d_08074be4") = 0;
 
 int initDriveReader(CGIrcConfig *config) __asm__("FUN_08044604");
 int initDriveReader(CGIrcConfig *config)

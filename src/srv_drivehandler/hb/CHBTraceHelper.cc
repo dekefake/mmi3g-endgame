@@ -6,19 +6,19 @@
 extern "C" unsigned strlen(const char *text);
 extern "C" char *strcpy(char *to, const char *from);
 extern "C" void *memset(void *to, int value, unsigned size);
-int hbCompareText(const char *a, const char *b, unsigned size) __asm__("FUN_08042e90");
+int hbCompareText(const char *a, const char *b, unsigned size) __asm__("strncmp");
 extern "C" int sscanf(const char *text, const char *format, ...);
 extern "C" int fprintf(void *file, const char *format, ...);
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 
-extern const char traceHelperFile[] __asm__("s_08076c6c");
-extern const char emptyName[] __asm__("d_08076cb0");
-extern const char consoleFormat[] __asm__("s_08076d38");
-extern const char tracePathOption[] __asm__("s_08076d6c");
-extern const char pathFormat[] __asm__("s_08076d74");
-extern const char bootPersistentOption[] __asm__("s_08076d7c");
-extern char standardOutput[] __asm__("d_0807ff50");
-extern char standardError[] __asm__("d_0807ffb0");
+extern const char traceHelperFile[] __asm__("s_08076c6c") = "CHBTraceHelper.cpp";
+extern const char emptyName[4] __asm__("d_08076cb0") = { 0 };
+extern const char consoleFormat[] __asm__("s_08076d38") = "[%s]@%d (%d.%d): %s\n";
+extern const char tracePathOption[] __asm__("s_08076d6c") = "--tp=";
+extern const char pathFormat[] __asm__("s_08076d74") = "%255s";
+extern const char bootPersistentOption[] __asm__("s_08076d7c") = "--bp";
+extern char standardOutput[] __asm__("_Stdout");
+extern char standardError[] __asm__("_Stderr");
 
 struct CHBTraceVersion {
     CHBTraceVersion(const CHBTraceVersion &version);
@@ -78,7 +78,7 @@ public:
     virtual int isEmpty();
 };
 
-extern CHBTracePersistence noPersistence __asm__("d_080806a8");
+CHBTracePersistence noPersistence __asm__("d_080806a8");
 
 struct CHBTracerBase {
     ~CHBTracerBase() {}

@@ -67,10 +67,10 @@ extern const CHBTraceArg loadComponent __asm__("d_08080130");
 extern const CHBTraceArg loadName __asm__("d_08080128");
 extern const CHBTraceArg loadScale __asm__("d_08080120");
 extern const CHBTraceArg loadPercent __asm__("d_08080118");
-extern int loadStarted __asm__("d_0807f4e8");
-extern const char threadMark[] __asm__("s_08075afc");
-extern const char threadFormat[] __asm__("s_08075b00");
-extern const char totalFormat[] __asm__("s_08075b20");
+int loadStarted __asm__("d_0807f4e8") = 0;
+extern const char threadMark[] __asm__("s_08075afc") = "TID";
+extern const char threadFormat[] __asm__("s_08075b00") = "CPU : %3.3f %% %s %s Prio : %s ";
+extern const char totalFormat[] __asm__("s_08075b20") = "Current CPU load %3.3f %%";
 
 int hbReportCpuLoad(int) __asm__("FUN_08046028");
 int hbReportCpuLoad(int)

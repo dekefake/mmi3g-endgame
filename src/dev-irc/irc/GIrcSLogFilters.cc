@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
-extern const char ircSourceFile[] __asm__("s_0806fa0c");
+extern const char ircSourceFile[] __asm__("s_0806fa0c") = "GIrcSLogFilters.cpp";
 
 #include "GIrcLogEntries.h"
 #include "GIrcLogEntryFields.h"
@@ -11,7 +11,7 @@ extern const char ircSourceFile[] __asm__("s_0806fa0c");
 #include "GIrcTypes.h"
 #include "irc.h"
 
-extern CGIrcSLogFilterBase **slogFilters __asm__("d_08074c04");
+CGIrcSLogFilterBase **slogFilters __asm__("d_08074c04") = 0;
 extern CHBMutex triggerMutex __asm__("d_080761ec");
 extern unsigned char highestTrigger __asm__("d_08074d2a");
 extern int backupDisabled __asm__("d_08074d40");
@@ -21,7 +21,7 @@ extern struct {
     int backupOnWatchDog;
 } ircSettings __asm__("d_08074ce0");
 int ircCopyLogFiles(int type, int from, int to) __asm__("FUN_08048c70");
-extern int slogFilterCount __asm__("d_08074c08");
+int slogFilterCount __asm__("d_08074c08") = 0;
 
 CGIrcSLogFilterBase *ircFindSlogFilter(int major, int minor, int severity)
 {

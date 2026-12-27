@@ -21,7 +21,7 @@ struct Ocb;
 #include <time.h>
 #include <unistd.h>
 
-extern const char ircSourceFile[] __asm__("s_0806ed64");
+extern const char ircSourceFile[] __asm__("s_0806ed64") = "dev-ircQNX.cpp";
 
 #include "GIrcLogEntries.h"
 #include "GIrcLogEntryFields.h"
@@ -56,18 +56,24 @@ struct Ocb {
     Pending pending;
 };
 
-extern unsigned int runMode __asm__("d_08074bac");
-extern int logFiles __asm__("d_08074be0");
-extern int memoryLogSeconds __asm__("d_08074ba8");
-extern int autoStoreSeconds __asm__("d_08074ba4");
-extern int autoStoreOnShutdown __asm__("d_08074ba0");
+unsigned int runMode __asm__("d_08074bac") = 0;
+int logFiles __asm__("d_08074be0") = 0;
+int memoryLogSeconds __asm__("d_08074ba8") = 0;
+int autoStoreSeconds __asm__("d_08074ba4") = 0;
+int autoStoreOnShutdown __asm__("d_08074ba0") = 0;
 extern int writeCacheSize __asm__("d_08074c00");
-extern iofunc_mount_t ircMount __asm__("d_08074bb0");
-extern iofunc_attr_t deviceAttr __asm__("d_08075668");
-extern iofunc_attr_t fileAttr __asm__("d_08075610");
-extern iofunc_attr_t directoryAttr __asm__("d_080755b8");
-extern resmgr_connect_funcs_t connectFuncs __asm__("d_0807572c");
-extern resmgr_io_funcs_t ioFuncs __asm__("d_080756c0");
+struct Ocb;
+Ocb *ocbCalloc(resmgr_context_t *ctp, iofunc_attr_t *attr) __asm__("FUN_08043044");
+void ocbFree(Ocb *ocb) __asm__("FUN_080430f0");
+iofunc_funcs_t ocbFuncs __asm__("d_08074bc8") = {
+    _IOFUNC_NFUNCS, ocbCalloc, ocbFree
+};
+iofunc_mount_t ircMount __asm__("d_08074bb0") = { 0, 0, 0, 0, &ocbFuncs };
+iofunc_attr_t deviceAttr __asm__("d_08075668");
+iofunc_attr_t fileAttr __asm__("d_08075610");
+iofunc_attr_t directoryAttr __asm__("d_080755b8");
+resmgr_connect_funcs_t connectFuncs __asm__("d_0807572c");
+resmgr_io_funcs_t ioFuncs __asm__("d_080756c0");
 
 int ioDevctl(resmgr_context_t *ctp, io_devctl_t *msg, Ocb *ocb) __asm__("FUN_08043b84");
 

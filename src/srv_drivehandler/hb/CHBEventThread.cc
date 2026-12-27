@@ -91,7 +91,7 @@ public:
     CHBDispatcherSlot *m_slots;
 };
 
-extern CHBDispatcherTable dispatchers __asm__("d_08080604");
+CHBDispatcherTable dispatchers __asm__("d_08080604");
 
 int CHBDispatcher::attach()
 {

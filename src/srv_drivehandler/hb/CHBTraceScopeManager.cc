@@ -4,7 +4,7 @@
 
 extern "C" unsigned strlen(const char *text);
 
-extern CHBTraceScopeIndex *s_traceScopeIndex __asm__("d_0807faf0");
+CHBTraceScopeIndex *s_traceScopeIndex __asm__("d_0807faf0") = 0;
 
 CHBTraceScopeIndex *hbTraceScopeIndex(const CHBTraceScopeList *scopes)
 {

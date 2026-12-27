@@ -10,7 +10,7 @@
 #include <sys/select.h>
 #include <unistd.h>
 
-extern const char ircSourceFile[] __asm__("s_0806f1fc");
+extern const char ircSourceFile[] __asm__("s_0806f1fc") = "ircUSBSDReader.cpp";
 
 #include "GIrcLogEntries.h"
 #include "GIrcLogEntryFields.h"
@@ -36,14 +36,14 @@ struct Storage {
 
 #define DCMD_STORAGE_INFO __DIOTF(5, 3, Storage)
 
-extern int launcherFd __asm__("d_080761bc");
-extern int launcherPriority __asm__("d_080761b8");
-extern int filterCount __asm__("d_080761b4");
-extern int activeFilters __asm__("d_080761b0");
-extern CHBString launcherDevice __asm__("d_080761ac");
-extern int usbEnabled __asm__("d_08074bf0");
-extern int sdEnabled __asm__("d_08074bec");
-extern Storage storages[7] __asm__("d_08075764");
+int launcherFd __asm__("d_080761bc");
+int launcherPriority __asm__("d_080761b8");
+int filterCount __asm__("d_080761b4");
+int activeFilters __asm__("d_080761b0");
+CHBString launcherDevice __asm__("d_080761ac");
+int usbEnabled __asm__("d_08074bf0") = 0;
+int sdEnabled __asm__("d_08074bec") = 0;
+Storage storages[7] __asm__("d_08075764");
 
 int sdSlot(int event) __asm__("FUN_08044cf0");
 int sdSlot(int event)

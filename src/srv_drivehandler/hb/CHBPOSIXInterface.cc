@@ -7,7 +7,7 @@ void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 void *hbMalloc(unsigned size) __asm__("FUN_08054d14");
 void freeOcb(CHBPOSIXOcb *ocb) __asm__("FUN_08070b70");
 CHBPOSIXOcb *allocateOcb(resmgr_context_t *ctp, CHBPOSIXAttr *attr) __asm__("FUN_08070b84");
-extern const char sourceFile[] __asm__("s_0807db64");
+extern const char sourceFile[] __asm__("s_0807db64") = "CHBPOSIXInterface.cpp";
 
 CHBPOSIXOcb *allocateOcb(resmgr_context_t *ctp, CHBPOSIXAttr *attr)
 {

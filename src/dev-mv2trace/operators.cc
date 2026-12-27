@@ -76,3 +76,8 @@ void operator delete[](void *p, const std::nothrow_t &) throw()
 {
     free080457a4(p);
 }
+
+
+namespace std {
+extern const nothrow_t nothrow = {};
+};

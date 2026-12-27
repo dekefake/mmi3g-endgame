@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
-/* asmtree-syms: __movstrSI12_i4=0x08074460 _ZdlPv=0x08054dcc _ZN9S0806a710C1ERK9T0806a710RKi=0x0806a710 _ZN9S08048918C1Eiiii=0x08048918 _ZN9M08048918C1Ei=0x08048b1c _ZN9S080672d8C1Ev=0x080672d8 _ZN9R0804688cC1Ev=0x080589c8 _ZN9R0804688c4initEv=0x08045698 _ZN9S0806b064aSERKS_=0x0806b064 _ZN9V0805b324C1Eiii=0x0805b324 _ZN9V0805b324C1Eii=0x0805b33e _ZN9V0805b324C1ERKS_=0x0805b35a _ZN9P080480683putERK9I08048068=0x08047ce2 _ZN9S0804c364C1Esi=0x0804c364 _ZN9S0805a794C1Ev=0x0805a794 _ZNK9S0804c364eqERKS_=0x0804c300 _ZN9B08048630C2Ev=0x08058d68 _ZTV9S08048630=0x08075ff4 _ZN9S08048630C1Esi=0x08048630 _ZNK9S0804c938eqERKS_=0x0804c938 _ZN9CHBStringC1EPKc=0x08050088 _ZN9CHBStringD1Ev=0x0804fd4c _ZN9T08049064C1Ev=0x08049038 _ZN9T08049064D1Ev=0x08049138 _ZN9T08062664C1Ei=0x08065554 _ZN9T08062664D1Ev=0x080653d8 _ZN9T080709d0C1Ei=0x08070aa0 _ZN9T080709d0D1Ev=0x08070ad4 _ZN9V08071200C1Eiii=0x0805b324 _ZNK9S080712004getVEv=0x08071200 _ZN9T08045488C1Eiii=0x08048970 _ZN9T08045488D1Ev=0x08048a00 _ZN9T08045444C1Eiii=0x08047704 _ZN9T08045444D1Ev=0x080471fc _ZN9E08044a98D1Ev=0x0804e0bc _ZN9B080672fcaSERKS_=0x080457b0 _ZN9A080672fcaSERKS_=0x080672fc _ZN9L0805d3f65clearEv=0x0805d3f6 _ZN9P0805b1483runEv=0x0805b148 _ZN9P080543b0aSEPv=0x080543b0 _ZN9R080468b8C1ERK9S080468b8=0x08058bac _ZN9S0805e7b0D1Ev=0x0805e7b0 _ZN9M0805e7b0D1Ev=0x080583c4 _ZN9L080525c8D1Ev=0x080525a0 _ZN9S08058b64C1Ev=0x08058b64 _ZN9C0804afbcC1ERKS_=0x0804afbc _ZN9S0804afbcC1ERKS_=0x0804c9ca _ZN9C080536d8C1Eii=0x080536d8 _ZN9C08058b182atEi=0x08058b18 _ZTV9L0805986c=0x08077a3c _ZN9L0805986cC1Ev=0x0805986c _ZN9L0805986cD2Ev=0x080598cc _ZN9L0805986cD1Ev=0x08059918 _ZN9L0805986cD0Ev=0x08059964 _ZN9E08044924C1ERK9V08044924=0x0804e088 _Znwj=0x080550a0 _ZN9X080486f4C1Eti=0x0805b8ac _ZN9S080486f45spawnEi=0x080486f4 str08076d20=0x08076d20 str08076d24=0x08076d24 str08076d28=0x08076d28 str08076d2c=0x08076d2c str08076d30=0x08076d30 str08076d34=0x08076d34 _ZN9T080454c8C1Eiiiii=0x0804df48 _ZN9T080454c8D1Ev=0x0804dff8 _ZN9P08053b00C1Ev=0x08053aec _ZN9K08072454C1Eiii=0x08071a54 */
+/* asmtree-syms: _ZdlPv=0x08054dcc _ZN9S0806a710C1ERK9T0806a710RKi=0x0806a710 _ZN9S08048918C1Eiiii=0x08048918 _ZN9M08048918C1Ei=0x08048b1c _ZN9S080672d8C1Ev=0x080672d8 _ZN9R0804688cC1Ev=0x080589c8 _ZN9R0804688c4initEv=0x08045698 _ZN9S0806b064aSERKS_=0x0806b064 _ZN9V0805b324C1Eiii=0x0805b324 _ZN9V0805b324C1Eii=0x0805b33e _ZN9V0805b324C1ERKS_=0x0805b35a _ZN9P080480683putERK9I08048068=0x08047ce2 _ZN9S0804c364C1Esi=0x0804c364 _ZN9S0805a794C1Ev=0x0805a794 _ZNK9S0804c364eqERKS_=0x0804c300 _ZN9B08048630C2Ev=0x08058d68 _ZTV9S08048630=0x08075ff4 _ZN9S08048630C1Esi=0x08048630 _ZNK9S0804c938eqERKS_=0x0804c938 _ZN9CHBStringC1EPKc=0x08050088 _ZN9CHBStringD1Ev=0x0804fd4c _ZN9T08049064C1Ev=0x08049038 _ZN9T08049064D1Ev=0x08049138 _ZN9T08062664C1Ei=0x08065554 _ZN9T08062664D1Ev=0x080653d8 _ZN9T080709d0C1Ei=0x08070aa0 _ZN9T080709d0D1Ev=0x08070ad4 _ZN9V08071200C1Eiii=0x0805b324 _ZNK9S080712004getVEv=0x08071200 _ZN9T08045488C1Eiii=0x08048970 _ZN9T08045488D1Ev=0x08048a00 _ZN9T08045444C1Eiii=0x08047704 _ZN9T08045444D1Ev=0x080471fc _ZN9E08044a98D1Ev=0x0804e0bc _ZN9B080672fcaSERKS_=0x080457b0 _ZN9A080672fcaSERKS_=0x080672fc _ZN9L0805d3f65clearEv=0x0805d3f6 _ZN9P0805b1483runEv=0x0805b148 _ZN9P080543b0aSEPv=0x080543b0 _ZN9R080468b8C1ERK9S080468b8=0x08058bac _ZN9S0805e7b0D1Ev=0x0805e7b0 _ZN9M0805e7b0D1Ev=0x080583c4 _ZN9L080525c8D1Ev=0x080525a0 _ZN9S08058b64C1Ev=0x08058b64 _ZN9C0804afbcC1ERKS_=0x0804afbc _ZN9S0804afbcC1ERKS_=0x0804c9ca _ZN9C080536d8C1Eii=0x080536d8 _ZN9C08058b182atEi=0x08058b18 _ZTV9L0805986c=0x08077a3c _ZN9L0805986cC1Ev=0x0805986c _ZN9L0805986cD2Ev=0x080598cc _ZN9L0805986cD1Ev=0x08059918 _ZN9L0805986cD0Ev=0x08059964 _ZN9E08044924C1ERK9V08044924=0x0804e088 _Znwj=0x080550a0 _ZN9X080486f4C1Eti=0x0805b8ac _ZN9S080486f45spawnEi=0x080486f4 str08076d20=0x08076d20 str08076d24=0x08076d24 str08076d28=0x08076d28 str08076d2c=0x08076d2c str08076d30=0x08076d30 str08076d34=0x08076d34 _ZN9T080454c8C1Eiiiii=0x0804df48 _ZN9T080454c8D1Ev=0x0804dff8 _ZN9P08053b00C1Ev=0x08053aec _ZN9K08072454C1Eiii=0x08071a54 */
 #include "CHBString.h"
 extern "C" {
 void pthread_exit(void *value);
@@ -10,7 +10,7 @@ unsigned delay(unsigned ms);
 void *memcpy(void *d, const void *s, unsigned n);
 }
 
-extern const char path08045880[] __asm__("s_0807592c");
+extern const char path08045880[] __asm__("s_0807592c") = "/proc";
 int size08045880() __asm__("FUN_08045880");
 int size08045880()
 {
@@ -56,14 +56,15 @@ bool empty0805c108(L0805c130 *l)
 }
 
 struct V0805dda8 { unsigned count; };
-const int &at0804b394(V0805dda8 *v, unsigned i) __asm__("FUN_0804b394");
-extern const int zero08077fd4 __asm__("d_08077fd4");
-int get0805dda8(V0805dda8 *v, unsigned i) __asm__("FUN_0805dda8");
-int get0805dda8(V0805dda8 *v, unsigned i)
+struct HBColor;
+HBColor *const &at0804b394(V0805dda8 *v, unsigned i) __asm__("FUN_0804b394");
+extern HBColor *const hbNoColorPointer __asm__("d_08077fd4");
+HBColor *get0805dda8(V0805dda8 *v, unsigned i) __asm__("FUN_0805dda8");
+HBColor *get0805dda8(V0805dda8 *v, unsigned i)
 {
     if (i < v->count)
         return at0804b394(v, i);
-    return zero08077fd4;
+    return hbNoColorPointer;
 }
 
 struct T0806b064 { int m[3]; };
@@ -176,10 +177,10 @@ char *get0805a6a4()
     return default0805a6a4;
 }
 
-extern int value0807fbe0 __asm__("d_0807fbe0");
-extern int value0807fbdc __asm__("d_0807fbdc");
-int select0806d5e0(int which) __asm__("FUN_0806d5e0");
-int select0806d5e0(int which)
+const char *value0807fbe0 __asm__("d_0807fbe0") = "HBDRV_CONNECTED";
+const char *value0807fbdc __asm__("d_0807fbdc") = "HBDRV_NOT_CONNECTED";
+const char *select0806d5e0(int which) __asm__("FUN_0806d5e0");
+const char *select0806d5e0(int which)
 {
     if (which == 1)
         return value0807fbe0;
@@ -337,7 +338,8 @@ bool S0804c938::operator==(const S0804c938 &o) const
 int get08059818() __asm__("FUN_08059818");
 void reg0804dbc4(int *v) __asm__("FUN_0804dbc4");
 int handler0804dc20() __asm__("FUN_0804dc20");
-extern int (*hook0807fad0)() __asm__("d_0807fad0");
+int defaultHook0807fad0() __asm__("FUN_080595ec");
+int (*hook0807fad0)() __asm__("d_0807fad0") = defaultHook0807fad0;
 int init0804dbe0() __asm__("FUN_0804dbe0");
 int init0804dbe0()
 {
@@ -348,7 +350,7 @@ int init0804dbe0()
 }
 
 struct T0805835c { int m[3]; };
-extern const T0805835c args0805835c __asm__("d_0807775c");
+extern const T0805835c args0805835c __asm__("d_0807775c") = { { 18, 16, 13 } };
 int run0805724c(T0805835c *t, int a, int b, int c) __asm__("FUN_0805724c");
 bool run0805835c() __asm__("FUN_0805835c");
 bool run0805835c()
@@ -357,7 +359,7 @@ bool run0805835c()
     return run0805724c(&t, 3, 0, 2) != -1;
 }
 
-extern const char file0805ec84[] __asm__("s_08078390");
+extern const char file0805ec84[] __asm__("s_08078390") = "CHBWDog.cpp";
 int run0805eb48(void *p) __asm__("FUN_0805eb48");
 int run0805ec84(void *p) __asm__("FUN_0805ec84");
 int run0805ec84(void *p)
@@ -370,7 +372,7 @@ int run0805ec84(void *p)
     return r;
 }
 
-extern const char file08071468[] __asm__("s_0807dbd8");
+extern const char file08071468[] __asm__("s_0807dbd8") = "CHBStubBase.cpp";
 int eq0804c938(const char *a, const char *b) __asm__("FUN_0804c938");
 void check08071468(char *x, char *y) __asm__("FUN_08071468");
 void check08071468(char *x, char *y)
@@ -439,7 +441,7 @@ void f0804ebd8(X0804ebd8 *x)
         delete x;
 }
 
-extern const char msg08055238[] __asm__("s_080771ac");
+extern const char msg08055238[] __asm__("s_080771ac") = "cannot create abort timer";
 int open08055210() __asm__("FUN_08055210");
 void f08055238(int *fd) __asm__("FUN_08055238");
 void f08055238(int *fd)
@@ -450,7 +452,7 @@ void f08055238(int *fd)
         hbError(0, 4, msg08055238);
 }
 
-extern const char msg08055274[] __asm__("s_080771c8");
+extern const char msg08055274[] __asm__("s_080771c8") = "cannot destroy abort timer";
 void f08055274(int *t) __asm__("FUN_08055274");
 void f08055274(int *t)
 {
@@ -640,7 +642,7 @@ void f08045444(A08045444 *a, void *x)
     run08059e1c(x, &t);
 }
 
-extern volatile int enabled080462c8 __asm__("d_0807f4e0");
+volatile int enabled080462c8 __asm__("d_0807f4e0") = { 0 };
 int f08045ad8(int v) __asm__("FUN_08045ad8");
 int f08045d40(int v) __asm__("FUN_08045d40");
 int f08045e5c(int v) __asm__("FUN_08045e5c");
@@ -1053,8 +1055,8 @@ void f080540cc(int v)
         start08053a58();
 }
 
-extern const char unknown08056514[] __asm__("s_080774f8");
-extern const char fmt08056514[] __asm__("s_08077524");
+extern const char unknown08056514[] __asm__("s_080774f8") = "unknown";
+extern const char fmt08056514[] __asm__("s_08077524") = "%s (operating system error %d, %s) - aborting process";
 void log08056514(int a, int b, const char *fmt, ...) __asm__("FUN_08059664");
 void fatal08056514(int a, int err, const char *what) __asm__("FUN_08056514");
 void fatal08056514(int a, int err, const char *what)
@@ -1236,7 +1238,7 @@ C0804afbc::C0804afbc(const C0804afbc &o)
 {
 }
 
-extern const char file0804ec24[] __asm__("s_08076a5c");
+extern const char file0804ec24[] __asm__("s_08076a5c") = "CHBEvent.cpp";
 int get0804ec10() __asm__("FUN_0804ec10");
 void a0804ea9c(int x, int a, int b) __asm__("FUN_0804ea9c");
 void b0804eadc(int x, int a, int b) __asm__("FUN_0804eadc");
@@ -1261,7 +1263,7 @@ void f0804ec74(int a, int b)
     b0804eadc(x, a, b);
 }
 
-extern const char file080536d8[] __asm__("s_08076f20");
+extern const char file080536d8[] __asm__("s_08076f20") = "CHBSerializationID.cpp";
 struct C080536d8;
 void start08053fe8(C080536d8 *c) __asm__("FUN_08053fe8");
 struct C080536d8 {
@@ -1279,7 +1281,7 @@ C080536d8::C080536d8(int a, int b) : m0(a), m4(b), m8(-1)
     start08053fe8(this);
 }
 
-extern const char file08058b18[] __asm__("s_08077974");
+extern const char file08058b18[] __asm__("s_08077974") = "CHBThreadInfoVector.cpp";
 struct E08058b18 { char m[96]; };
 struct T08058b18 { int m0; int count; E08058b18 e[1]; };
 struct C08058b18 {
@@ -1303,10 +1305,10 @@ struct L0805986c {
     int id;
     L0805986c();
 };
-extern int disabled0805986c __asm__("d_0807fad8");
+int disabled0805986c __asm__("d_0807fad8") = 0;
 extern int counter0805986c __asm__("d_0807fadc");
-extern L0805986c *tail0805986c __asm__("d_0807fae0");
-extern L0805986c *head0805986c __asm__("d_0807fae4");
+L0805986c *tail0805986c __asm__("d_0807fae0") = 0;
+L0805986c *head0805986c __asm__("d_0807fae4") = 0;
 L0805986c::L0805986c() : prev(0), next(0), id(-1)
 {
     if (!disabled0805986c) {
@@ -1493,7 +1495,7 @@ void f080454c8(A080454c8 *a, void *x)
 }
 
 struct S0804c078 { int m[5]; int m20; unsigned short m24; };
-extern const char file0804c078[] __asm__("s_08076740");
+extern const char file0804c078[] __asm__("s_08076740") = "CHBProxyEvent.cpp";
 void a0804eb48(S0804c078 *s, int id) __asm__("FUN_0804eb48");
 void b0804eb90(S0804c078 *s, int id, int z) __asm__("FUN_0804eb90");
 void f0804c078(S0804c078 *s) __asm__("FUN_0804c078");
@@ -1507,7 +1509,7 @@ void f0804c078(S0804c078 *s)
 }
 
 struct P08053b00 { P08053b00(); char m[28]; };
-extern P08053b00 *inst08053b00 __asm__("d_0807f628");
+P08053b00 *inst08053b00 __asm__("d_0807f628") = 0;
 extern const char file08053b00[] __asm__("s_08076f9c");
 P08053b00 *create08053b00() __asm__("FUN_08053b00");
 P08053b00 *create08053b00()
@@ -1536,8 +1538,8 @@ void release08054d7c(void *p)
     }
 }
 
-extern const char named08057418[] __asm__("s_08077638");
-extern const char unnamed08057418[] __asm__("s_08077650");
+extern const char named08057418[] __asm__("s_08077638") = "cannot set thread name";
+extern const char unnamed08057418[] __asm__("s_08077650") = "cannot reset thread name";
 void fail080564c0(int a, int b, int err, const char *what) __asm__("FUN_080564c0");
 void setName08057418(const char *name) __asm__("FUN_08057418");
 void setName08057418(const char *name)
@@ -1548,7 +1550,7 @@ void setName08057418(const char *name)
 }
 
 struct S0805a2ec { int m0; char name[100]; void *m104; int m[4]; int m124; int m128[4]; int m144; };
-extern const char fmt0805a2ec[] __asm__("s_08077a94");
+extern const char fmt0805a2ec[] __asm__("s_08077a94") = "terminating thread \"%s\"";
 void close08057000(void *p) __asm__("FUN_08057000");
 void f0805a2ec(S0805a2ec *s) __asm__("FUN_0805a2ec");
 void f0805a2ec(S0805a2ec *s)

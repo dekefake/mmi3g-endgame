@@ -125,8 +125,8 @@ void call08045f70()
     use08045f70(&v);
 }
 
-extern const char name08045f98[] __asm__("d_0804e81c");
-extern char obj08045f98[] __asm__("d_08050494");
+extern const char name08045f98[] __asm__("d_0804e81c") = "memtracer_set_callback";
+char obj08045f98[8] __asm__("d_08050494") = { 144, 187, 4, 8, 196, 95, 4, 8 };
 void hook08045f98() __asm__("FUN_08045f98");
 
 void hook08045f98()
@@ -141,7 +141,7 @@ struct V0804612c {
     int b;
 };
 
-extern V0804612c *cur0804612c __asm__("d_080504a8");
+V0804612c *cur0804612c __asm__("d_080504a8") = 0;
 V0804612c *make0804612c() __asm__("FUN_08045ff8");
 int get0804612c() __asm__("FUN_0804612c");
 
@@ -154,7 +154,7 @@ int get0804612c()
 }
 
 void log08046238(int a, int b, const char *fmt, ...) __asm__("FUN_08046300");
-extern const char msg08046238[] __asm__("d_0804e888");
+extern const char msg08046238[] __asm__("d_0804e888") = "terminating process using abort()";
 void die08046238() __asm__("FUN_08046238");
 
 void die08046238()
@@ -163,7 +163,7 @@ void die08046238()
     abort();
 }
 
-extern const char msg080462dc[] __asm__("d_0804e8ac");
+extern const char msg080462dc[] __asm__("d_0804e8ac") = "%s - aborting process";
 void die080462dc(int a, const char *what) __asm__("FUN_080462dc");
 
 void die080462dc(int a, const char *what)
@@ -194,8 +194,8 @@ int call08046bf8()
     return target08046b7c(0, 0, 0);
 }
 
-extern int on08046cc4 __asm__("d_080504c4");
-extern int key08046cc4 __asm__("d_0805191c");
+int on08046cc4 __asm__("d_080504c4") = 0;
+int key08046cc4 __asm__("d_0805191c");
 void *get08046cc4() __asm__("FUN_08046cc4");
 
 void *get08046cc4()
@@ -629,7 +629,7 @@ void max0804bbe8(void *self, int *p)
 }
 
 extern char vt0804bd9c[] __asm__("d_0804ecf8");
-extern int tab0804bd9c[] __asm__("d_080515ec");
+int tab0804bd9c[4] __asm__("d_080515ec") = { 0xffff, 0, 0xffff, 0 };
 void ctor0804bd9c(int *p, int i) __asm__("FUN_0804bd9c");
 
 void ctor0804bd9c(int *p, int i)
@@ -670,7 +670,7 @@ void call0804c79c(char *p, int v)
 }
 
 extern char vt0804c7bc[] __asm__("d_0804ed68");
-extern int count0804c7bc __asm__("d_0805161c");
+int count0804c7bc __asm__("d_0805161c") = 0;
 void ctor0804c7bc(int *p, int a, int b) __asm__("FUN_0804c7bc");
 
 void ctor0804c7bc(int *p, int a, int b)
@@ -732,7 +732,7 @@ int recv0804cda0(int s, void *buf, unsigned int len)
 }
 
 long long time0804ce44(int id) __asm__("FUN_0804cdb8");
-extern long long start0804ce44 __asm__("d_08051a24");
+long long start0804ce44 __asm__("d_08051a24");
 void init0804ce44() __asm__("FUN_0804ce44");
 
 void init0804ce44()

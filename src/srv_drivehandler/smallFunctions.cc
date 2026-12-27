@@ -19,7 +19,7 @@ int f080597c0()
     return -1;
 }
 
-extern char d0807f498[] __asm__("d_0807f498");
+char d0807f498[32] __asm__("d_0807f498") = { 0 };
 void *f08043860(int *n) __asm__("FUN_08043860");
 void *f08043860(int *n)
 {
@@ -27,7 +27,7 @@ void *f08043860(int *n)
     return d0807f498;
 }
 
-extern char d0807f4b8[] __asm__("d_0807f4b8");
+const char *d0807f4b8[1] __asm__("d_0807f4b8") = { "srv_drivehandler" };
 void *f08043878(int *n) __asm__("FUN_08043878");
 void *f08043878(int *n)
 {
@@ -35,7 +35,10 @@ void *f08043878(int *n)
     return d0807f4b8;
 }
 
-extern char d0807f4bc[] __asm__("d_0807f4bc");
+const char *d0807f4bc[8] __asm__("d_0807f4bc") = {
+    "PosixDeviceThread_DriveHandler", "PollingThread_LoaderControl", "RootThread", "DCS1", "DCS2", "Trace", "MainThread",
+    "Watchdog"
+};
 void *f08043890(int *n) __asm__("FUN_08043890");
 void *f08043890(int *n)
 {
@@ -108,7 +111,7 @@ int f0805a690(S108 *s)
 }
 
 extern char d080762c4[] __asm__("d_080762c4");
-extern void *d08080338 __asm__("d_08080338");
+void *d08080338 __asm__("d_08080338");
 void f08048ff4() __asm__("FUN_08048ff4");
 void f08048ff4()
 {
@@ -203,7 +206,7 @@ void f080553dc(void *p)
 }
 
 extern const char s08076420[] __asm__("s_08076420");
-extern const char s08076430[] __asm__("s_08076430");
+extern const char s08076430[] __asm__("s_08076430") = "not implemented";
 int g08055810(int line, const char *a, const char *b) __asm__("FUN_08055810");
 int f08049dcc() __asm__("FUN_08049dcc");
 int f08049dcc()
@@ -379,7 +382,7 @@ void f08050f80(P08050f80 *p)
     p->m_16 = 0;
 }
 
-extern int *d0807f61c __asm__("d_0807f61c");
+int *d0807f61c __asm__("d_0807f61c") = 0;
 int *f08051218() __asm__("FUN_08051218");
 int *f08051218()
 {
@@ -439,7 +442,7 @@ int f080605bc(int *p)
     return p[2];
 }
 
-extern "C" int atomic_add_value(volatile unsigned *loc, unsigned incr) __asm__("FUN_08042918");
+extern "C" int atomic_add_value(volatile unsigned *loc, unsigned incr) __asm__("atomic_add");
 int f08054124(char *p) __asm__("FUN_08054124");
 int f08054124(char *p)
 {
@@ -469,7 +472,7 @@ void f080586a0(void *p, void (*fn)())
     fn();
 }
 
-int g080429a4(void *p) __asm__("FUN_080429a4");
+int g080429a4(void *p) __asm__("sem_destroy");
 void f0805642c(char *p) __asm__("FUN_0805642c");
 void f0805642c(char *p)
 {
@@ -478,7 +481,7 @@ void f0805642c(char *p)
     }
 }
 
-int g2080433ec(void *p) __asm__("FUN_080433ec");
+int g2080433ec(void *p) __asm__("pthread_mutex_lock");
 void f0805348c(void *p) __asm__("FUN_0805348c");
 void f0805348c(void *p)
 {
@@ -493,7 +496,7 @@ int f08056608(char *p)
     return g2080433ec(p + 12);
 }
 
-int g08043210(void *p) __asm__("FUN_08043210");
+int g08043210(void *p) __asm__("pthread_mutex_unlock");
 int f08056620(char *p) __asm__("FUN_08056620");
 int f08056620(char *p)
 {
@@ -513,7 +516,7 @@ void f080568bc(P080568bc *p)
     p->m_8 = -1;
 }
 
-extern "C" int *__get_errno_ptr() __asm__("FUN_08042d78");
+extern "C" int *__get_errno_ptr() __asm__("__get_errno_ptr");
 int f08057348() __asm__("FUN_08057348");
 int f08057348()
 {
@@ -539,17 +542,17 @@ int f080573fc()
     return g08057060(0, 0, 0);
 }
 
-int g0804353c(void *a, void *b) __asm__("FUN_0804353c");
+int g0804353c(void *a, void *b) __asm__("pthread_mutex_init");
 int f080583ac(void *a) __asm__("FUN_080583ac");
 int f080583ac(void *a)
 {
     return g0804353c(a, 0);
 }
 
-extern const char s080779c4[] __asm__("s_080779c4");
-extern const char s080779e8[] __asm__("s_080779e8");
+extern const char s080779c4[] __asm__("s_080779c4") = "terminating process using abort()";
+extern const char s080779e8[] __asm__("s_080779e8") = "%s - aborting process";
 void g08059664(int a, int b, const char *s, ...) __asm__("FUN_08059664");
-extern "C" void abort_() __asm__("FUN_08042af4") __attribute__((noreturn));
+extern "C" void abort_() __asm__("abort") __attribute__((noreturn));
 void f08058c10() __asm__("FUN_08058c10");
 void f08058c10()
 {
@@ -643,7 +646,7 @@ void f0805f2a8(P0805f2a8 *p)
     operator delete(p->m_8);
 }
 
-extern "C" int strcmp_(const char *a, const char *b) __asm__("FUN_080431f4");
+extern "C" int strcmp_(const char *a, const char *b) __asm__("strcmp");
 int f0805f8ec(void *p, const char **a, const char **b) __asm__("FUN_0805f8ec");
 int f0805f8ec(void *p, const char **a, const char **b)
 {
@@ -677,9 +680,9 @@ int f0806056a(const P0806056a *p)
     return p->m_352;
 }
 
-extern const char s08078860[] __asm__("s_08078860");
-extern const char s08078868[] __asm__("s_08078868");
-extern const char s08078874[] __asm__("s_08078874");
+extern const char s08078860[] __asm__("s_08078860") = "1.33a";
+extern const char s08078868[] __asm__("s_08078868") = "26 May 2010";
+extern const char s08078874[] __asm__("s_08078874") = "16:16:117";
 const char *f08060580() __asm__("FUN_08060580");
 const char *f08060580()
 {
