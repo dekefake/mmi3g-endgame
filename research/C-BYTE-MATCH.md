@@ -13601,3 +13601,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `-fno-strict-aliasing` for its file (float stores no longer hold back the saves of `pr` and the frame pointer).
 - A base address in the next free register (`r2` where ours takes `r1`) can come from a store that was deleted: a member cleared in the
   initialiser list and again in the body leaves only the second store, but its address is computed at the first.
+- When a loop's first test compares with the register of another zero, that variable was set first: `for (i = 0, found = 0; ...)`
+  makes the test use the index, and gives the index the lower register.

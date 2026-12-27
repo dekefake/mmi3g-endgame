@@ -3866,8 +3866,6 @@ Parked functions, with the best attempt and what was ruled out:
   size made for the default viewport, ours gets a new one) and `080bdb90` (`setManeuver`: the copy of the style base address stays
   behind the `distanceChanged` test, ours fills a delay slot before it). Ruled out: named locals, block scopes, constructors and
   inline helpers for the first; inline predicates, early returns and negated tests for the second.
-- Parked in `CGMapJVView`: `080c0db4` (`selectSign`: same instructions, but the loop index and the sign list, and the
-  appearance and the maneuver, swap registers; returning from an inline search fixes both and drops the separate result).
 - Parked in `CGMapJVView`: `080c1884` (`createJunctions`: same structure; the tile and scene addresses are spilled differently,
   `(m_tiles + i)->` comes nearest).
 - Parked in the 3D segments: `080c5704` (`CG3dPolyline::draw`, 3 of 21: inline accessors for the
