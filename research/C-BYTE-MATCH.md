@@ -14258,3 +14258,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   sets up the getter's `this` before pending loads, where an extern getter gives the load first. Define the getters above
   the caller, in address order, before trying attributes (`CTmcMessageData::toString` and `dump`; `id()` alone was enough). When the
   getter's body has to stay in another file, `__attribute__((pure))` on its declaration does the same (`CTmcEvent::dump`).
+- **Register arguments set before the stack stores at every call of a row, and no `add #N,r15` before the epilogue**: the function returns early
+  (`if (a || b) return;`) and the calls stand at its top level. Inside `if (!a && !b) { ... }` the pop at the closing brace is kept, and the
+  scheduler puts the stores first at all calls (`tmcInitTrace`, 64 differences to none).
