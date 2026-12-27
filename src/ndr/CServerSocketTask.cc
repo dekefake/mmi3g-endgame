@@ -14,7 +14,7 @@
 extern CClassInfo serverSocketTaskClass __asm__("d_0809b4dc");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 extern CIOSSocket invalidSocket __asm__("d_0809b3a8");
-extern const char *socketPath __asm__("d_08099794");
+const char *socketPath __asm__("d_08099794") = "/dev/io-net/ip0";
 extern CClassInfo iosObjectClass __asm__("d_0809abf8");
 extern CClassInfo componentClass __asm__("d_080a4118");
 extern CClassInfo seActClass __asm__("d_080a402c");

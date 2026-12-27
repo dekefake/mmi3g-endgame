@@ -114,7 +114,7 @@ static inline long bitSet(unsigned char v, int mask)
 }
 
 extern int ch5StdTrace __asm__("d_0809977c");
-extern unsigned short prevRizTs __asm__("d_080997a4");
+unsigned short prevRizTs __asm__("d_080997a4") = 0;
 CContainer *rootObject() __asm__("FUN_08048abc");
 
 struct Ch5GyroMsg {

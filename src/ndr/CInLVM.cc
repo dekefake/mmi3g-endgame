@@ -65,8 +65,8 @@ public:
 };
 
 void *operator new(unsigned n) throw();
-extern const char *lvmPath __asm__("d_08099788");
-extern unsigned char lvmRetries __asm__("d_0809978c");
+const char *lvmPath __asm__("d_08099788") = "/dev/lvm";
+unsigned char lvmRetries __asm__("d_0809978c") = 0;
 extern CClassInfo inLVMClass __asm__("d_0809afa0");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 CContainer *rootObject() __asm__("FUN_08048abc");

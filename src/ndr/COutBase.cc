@@ -36,9 +36,9 @@ unsigned short sensorMsgSize(const void *msg, int n) __asm__("FUN_0807cd34");
 
 extern const char coldMsg[] __asm__("d_0808fb94");
 extern int gOldGyrCalc __asm__("d_08099558");
-extern int gGyrSumFactor __asm__("d_080997a8");
-extern unsigned short gGyrLastDt __asm__("d_080997ac");
-extern unsigned short gGyrLastCount __asm__("d_080997ae");
+int gGyrSumFactor __asm__("d_080997a8") = 0;
+unsigned short gGyrLastDt __asm__("d_080997ac") = 0;
+unsigned short gGyrLastCount __asm__("d_080997ae") = 0;
 
 class COutBase : public CContainer {
 public:

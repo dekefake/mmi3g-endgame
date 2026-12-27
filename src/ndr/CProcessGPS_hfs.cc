@@ -7,8 +7,8 @@
 #include "CTrace.h"
 
 extern CClassInfo processGpsHfsClass __asm__("d_0809b4e4");
-extern int dataCount __asm__("d_08099798");
-extern int lastSecond __asm__("d_0809979c");
+int dataCount __asm__("d_08099798") = 0;
+int lastSecond __asm__("d_0809979c") = 0;
 
 
 typedef char check_data[sizeof(CGpsData) == 0x1b0 ? 1 : -1];

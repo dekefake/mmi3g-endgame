@@ -148,7 +148,7 @@ UbxMonHW::UbxMonHW(const unsigned char *data, int len)
 {
 }
 
-extern void *gpsHookA __asm__("d_0809a8b8");
+void *gpsHookA __asm__("d_0809a8b8") = 0;
 extern void (*gpsCallback)() __asm__("d_0809a8b4");
 
 void setGpsHookA(void *p) __asm__("FUN_0807d518");

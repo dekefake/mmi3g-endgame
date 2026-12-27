@@ -6,7 +6,8 @@ symbols GCC names itself (constructors, destructors, thunks, vtables) to their F
 .LC literals are all in the map is dropped, its firmware copy is used; functions left
 without an address are dropped as unused; --data=ADDR is where d_ names start, --lits=FILE moves the
 literals and __FUNCTION__ arrays GCC puts in .rodata into FILE as global __lit_ labels (tools/litresolve.py binds them), --objend=FILE lists the
-addresses of functions that end an original object: two zero bytes follow them. Prints 'name file address' lines for cplace.py."""
+addresses of functions that end an original object: two zero bytes follow them. Variables named d_xxxxxxxx in
+sections of their own (-fdata-sections) link as objects too. Prints 'name file address' lines for cplace.py."""
 import os
 import re
 import sys
@@ -14,6 +15,8 @@ import sys
 SEC = re.compile(r"^\t\.section\t\.(?:text|gnu\.linkonce\.t)\.([^,]+),|^\.section\t\.(FUN_[0-9a-f]{8}),")
 REF = re.compile(r"\bFUN_([0-9a-f]{8})\b")
 DREF = re.compile(r"\bd_([0-9a-f]{8})\b")
+VAR = re.compile(r"^(?:\t\.global\td_\w+\n)?(\t\.section\t\.(data|bss)\.d_([0-9a-f]{8}),[^\n]*\n"
+                 r"(?:(?!\t\.(?:section|text|global|weak|local|comm|ident)\b).*\n)*)", re.M)
 
 
 def drop_bound_literals(text, syms):
@@ -62,6 +65,8 @@ def main():
         tag = re.sub(r"\W", "_", os.path.basename(lits).split(".")[0])
         text = re.sub(r"\.LC(\d+)\b", lambda r: "__lit_%s_%s" % (tag, r.group(1)), text)
         text = re.sub(r"\b__(?:FUNCTION|func|PRETTY_FUNCTION)__\.(\d+)\b", lambda r: "__lit_%s_f%s" % (tag, r.group(1)), text)
+    variables = []
+    text = VAR.sub(lambda r: variables.append(r.groups()) or "", text)
     for line in text.splitlines():
         m = SEC.match(line)
         if lits and re.match(r"^\t\.section\t\.rodata(\.|$|,)", line):
@@ -108,6 +113,12 @@ def main():
             if name not in exported:
                 f.write("\t.hidden %s\n" % name)
         print("c_%s %s.o %s" % (addr, path[:-2], addr))
+    for body, sec, addr in variables:
+        path = os.path.join(outdir, "v_%s.s" % addr)
+        body = REF.sub(lambda r: named.get(r.group(1), r.group(0)), body)
+        with open(path, "w") as f:
+            f.write("\t.little\n%s\t.global d_%s\n\t.hidden d_%s\n" % (body, addr, addr))
+        print("v_%s %s.o 0 .%s.d_%s=%s" % (addr, path[:-2], sec, addr, addr))
     if lits:
         with open(lits, "w") as f:
             f.write("\n".join(litlines) + "\n")

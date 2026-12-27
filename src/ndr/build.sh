@@ -105,7 +105,7 @@ while read -r addr src rest; do
     if [ "$addr" = split ]; then
         base=$(basename "${path%.*}")
         "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore "${qnxdefs[@]}" -I"$(dirname "$path")" "${cflags[@]}" \
-            -ffunction-sections -S -o "cs/$base.s" "$path"
+            -ffunction-sections -fdata-sections -S -o "cs/$base.s" "$path"
         sed -n 's|^/\* asmtree-syms: \(.*\) \*/$|\1|p' "$path" | tr ' ' '\n' | tr '=' ' ' |
             awk 'NF == 2 {printf "%s %08x\n", $1, strtonum($2)}' > "cs/$base.syms"
         python3 -I "$root/tools/splitfuncs.py" --data=0x0808ad0c --lits="cs/$base.lits.s" "cs/$base.s" cs exports.txt \

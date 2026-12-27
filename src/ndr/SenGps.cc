@@ -82,8 +82,8 @@ public:
     int m210;
 };
 
-extern int gNmeaState __asm__("d_0809a8b0");
-extern int *gNmeaStatePtr __asm__("d_0809a8ac");
+int gNmeaState __asm__("d_0809a8b0") = 0;
+int *gNmeaStatePtr __asm__("d_0809a8ac") = 0;
 void SetNmeaState() __asm__("FUN_0807c610");
 
 static inline void senVLog(CSenPhalanx *s, const char *fmt, va_list ap)

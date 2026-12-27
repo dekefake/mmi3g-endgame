@@ -53,8 +53,8 @@ public:
 };
 
 extern char logName[256] __asm__("d_0809bd48");
-extern FILE *logFile __asm__("d_080997d4");
-extern int logOpened __asm__("d_080997d8");
+FILE *logFile __asm__("d_080997d4") = 0;
+int logOpened __asm__("d_080997d8") = 0;
 
 CConfigLogger::CConfigLogger(const char *name)
 {

@@ -120,9 +120,9 @@ extern CClassInfo startupClass __asm__("d_0809af9c");
 extern CClassInfo iosObjectClass __asm__("d_0809abf8");
 extern CClassInfo storageQueueClass __asm__("d_0809afa4");
 extern CIOSErrorObject errorObject __asm__("d_0809ac10");
-extern char gCfgPath[] __asm__("d_080996f8");
-extern char gBinPath[] __asm__("d_08099678");
-extern char gLogPath[] __asm__("d_080995f8");
+char gCfgPath[128] __asm__("d_080996f8") = "";
+char gBinPath[128] __asm__("d_08099678") = "";
+char gLogPath[128] __asm__("d_080995f8") = "";
 static void ndrSystemDestroy() __asm__("FUN_08049e8c");
 
 class CSisConfig {
@@ -180,11 +180,11 @@ void startup() __asm__("FUN_0804ba28");
 
 void *operator new(unsigned n) throw();
 
-extern int gDummyCh5 __asm__("d_0809955c");
-extern int gDeadReckoning __asm__("d_08099560");
-extern int gLvm __asm__("d_08099564");
-extern char gIdFile[] __asm__("d_08099578");
-extern const char *gStorageDir __asm__("d_08099780");
+int gDummyCh5 __asm__("d_0809955c") = 0;
+int gDeadReckoning __asm__("d_08099560") = 0;
+int gLvm __asm__("d_08099564") = 0;
+char gIdFile[128] __asm__("d_08099578") = "";
+const char *gStorageDir __asm__("d_08099780") = "/HBpersistence";
 extern const char *gBuildDate __asm__("d_08099790");
 
 void dumpIds(CContainer *root, const char *path) __asm__("FUN_08048f8c");
@@ -317,24 +317,20 @@ extern const int startupReady __asm__("d_0808cd74");
 int strnicmp(const char *a, const char *b, unsigned n);
 int setTraceLevel(int module, int level) __asm__("FUN_0806d82c");
 
-extern int gLogToConsole __asm__("d_080994cc");
-extern int gPropertyDumpSelection __asm__("d_080994d0");
-extern char gCh5Device[] __asm__("d_080994d4");
-extern int gChina __asm__("d_08099554");
-extern int gDynGyroFreq __asm__("d_08099558");
-extern int gDummyCh5 __asm__("d_0809955c");
-extern int gDeadReckoning __asm__("d_08099560");
-extern int gLvm __asm__("d_08099564");
-extern long gDebugLevel __asm__("d_08099568");
-extern const char *gHfsConfig __asm__("d_0809956c");
-extern int gNoMapMatchFeedback __asm__("d_08099570");
-extern int gSensorReplay __asm__("d_08099574");
-extern char gIdFile[] __asm__("d_08099578");
+int gLogToConsole __asm__("d_080994cc") = 0;
+int gPropertyDumpSelection __asm__("d_080994d0") = 0;
+char gCh5Device[128] __asm__("d_080994d4") = "";
+int gChina __asm__("d_08099554") = 1;
+int gDynGyroFreq __asm__("d_08099558") = 0;
+long gDebugLevel __asm__("d_08099568") = 2;
+const char *gHfsConfig __asm__("d_0809956c") = 0;
+int gNoMapMatchFeedback __asm__("d_08099570") = 0;
+int gSensorReplay __asm__("d_08099574") = 0;
 extern char gBinaryConfig[] __asm__("d_080995f8");
 extern char gConfigLog[] __asm__("d_08099678");
 extern char gConfig[] __asm__("d_080996f8");
-extern int gExtSignal __asm__("d_08099778");
-extern int gShowSensors __asm__("d_0809977c");
+int gExtSignal __asm__("d_08099778") = 0;
+int gShowSensors __asm__("d_0809977c") = 0;
 
 void staticInit(int init, int prio) __asm__("FUN_0804b988");
 void globalInit() __asm__("FUN_0804b9f0");

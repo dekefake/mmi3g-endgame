@@ -11,14 +11,14 @@
 #include "CGpsLog.h"
 #include "CTrace.h"
 
-extern const char *gpsDevice __asm__("d_080997bc");
+const char *gpsDevice __asm__("d_080997bc") = "/dev/flexgps";
 CContainer *rootObject() __asm__("FUN_08048abc");
 
 extern CClassInfo inGpsClass __asm__("d_0809b524");
 extern CClassInfo inGpsCastClass __asm__("d_0809abac");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 extern int inGpsType __asm__("d_0809b528");
-extern int readErrors __asm__("d_080997c0");
+int readErrors __asm__("d_080997c0") = 0;
 
 void sleepMs(int ms) __asm__("FUN_080822f8");
 void checkTimeDbg(int start, int max, const char *name) __asm__("FUN_08043840");

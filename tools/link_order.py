@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Merge C object lines into a link description in .text order and print the link line's input order: units and
-objects alternate. An object named @X stands for whatever the build script links there (a library, say)."""
+objects alternate. Variables (v_xxxxxxxx) go ahead of the first object that has the same section further up. An
+object named @X stands for whatever the build script links there (a library, say)."""
 import sys
 
 
@@ -10,12 +11,19 @@ def main():
     objs = [l for l in lines if l.startswith("object ")]
     objs += [l for l in open(extra).read().splitlines() if l.startswith("object ")]
 
-    def text_start(line):
+    def spans(line):
         p = line.split()
-        spans = dict(zip(p[2::3], p[3::3]))
-        return int(spans.get(".text", p[3]), 16)
+        return {k: int(v, 16) for k, v in zip(p[2::3], p[3::3])}
 
-    objs.sort(key=text_start)
+    def text_start(line):
+        s = spans(line)
+        return s[".text"] if ".text" in s else int(line.split()[3], 16)
+
+    data = sorted((l for l in objs if l.split()[1].startswith("v_")), key=text_start)
+    objs = sorted((l for l in objs if l not in data), key=text_start)
+    for l in data:
+        (sec, addr), = spans(l).items()
+        objs.insert(next((i for i, o in enumerate(objs) if spans(o).get(sec, 0) > addr), len(objs)), l)
     with open(out, "w") as f:
         done = False
         for l in lines:

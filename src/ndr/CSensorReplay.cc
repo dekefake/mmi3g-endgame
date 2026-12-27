@@ -76,7 +76,7 @@ struct CReplayNmea {
     unsigned u50[19];
 };
 
-extern int replayStarted __asm__("d_08099784");
+int replayStarted __asm__("d_08099784") = 0;
 CContainer *rootObject() __asm__("FUN_08048abc");
 
 class CSensorReplay : public CContainer {

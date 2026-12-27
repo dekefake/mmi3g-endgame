@@ -7,7 +7,7 @@
 
 extern CClassInfo iosObjectClass __asm__("d_0809abf8");
 extern CMutex globalMutex __asm__("d_0809abfc");
-extern int lockCount __asm__("d_080994c4");
+int lockCount __asm__("d_080994c4") = 1;
 extern CIOSObject errorObject __asm__("d_0809ac10");
 extern CValue emptyValue __asm__("d_0809ac94");
 extern const char iosObjectType[] __asm__("d_0808b114");

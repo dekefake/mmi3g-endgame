@@ -125,8 +125,8 @@ struct CDrMapMatch {
     unsigned long v[8];
 };
 
-extern short drDisplacement __asm__("d_080997c8");
-extern int drTimeDebug __asm__("d_080997c4");
+short drDisplacement __asm__("d_080997c8") = -20;
+int drTimeDebug __asm__("d_080997c4") = 0;
 
 class CDrFrame {
 public:

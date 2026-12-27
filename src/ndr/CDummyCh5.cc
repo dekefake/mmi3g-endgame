@@ -27,7 +27,7 @@ public:
 };
 
 extern int ch5StdTrace __asm__("d_0809977c");
-extern unsigned short dummyGyro __asm__("d_080997b0");
+unsigned short dummyGyro __asm__("d_080997b0") = 0;
 extern CClassInfo dummyCh5Class __asm__("d_0809b50c");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 void sleepMs(int ms) __asm__("FUN_080822f8");

@@ -85,7 +85,7 @@ class CNdrMode {
 public:
     static CNdrMode *instance() __asm__("FUN_0804aff4");
     int mode() { return sMode; }
-    static int sMode;
+    static int sMode __asm__("d_08099554");
 };
 
 class CProcessGPS : public CContainer {
@@ -107,8 +107,7 @@ public:
 };
 
 extern CClassInfo processGpsClass __asm__("d_0809b4e8");
-extern int gpsFixCount __asm__("d_080997a0");
-int CNdrMode::sMode __asm__("d_08099554");
+int gpsFixCount __asm__("d_080997a0") = 0;
 CContainer *rootObject() __asm__("FUN_08048abc");
 void checkTimeDbg(int start, int max, const char *name) __asm__("FUN_08043840");
 

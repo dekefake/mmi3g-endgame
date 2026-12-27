@@ -61,7 +61,7 @@ extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 extern CClassInfo containerClass __asm__("d_0809ac90");
 extern CClassInfo iosObjectClass __asm__("d_0809abf8");
 extern CIOSErrorObject errorObject __asm__("d_0809ac10");
-extern int invalidTimer __asm__("d_080994ac");
+int invalidTimer __asm__("d_080994ac") = -1;
 extern CTimerList timerList __asm__("d_0809abb0");
 extern int nextTimerId __asm__("d_0809aba8");
 unsigned getTime(unsigned div) __asm__("FUN_0804370c");

@@ -9,7 +9,7 @@
 
 extern char traceGuard __asm__("d_0809abec");
 extern CTrace traceInstance __asm__("d_0809abf4");
-extern short tracePoint __asm__("d_080994b0");
+short tracePoint __asm__("d_080994b0") = 0;
 extern TraceOut traceOut0 __asm__("d_080994b4");
 extern TraceOut traceOut1 __asm__("d_080994b8");
 extern TraceOut traceOut2 __asm__("d_080994bc");
