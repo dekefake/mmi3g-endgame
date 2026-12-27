@@ -4077,9 +4077,6 @@ Differences are the number of instructions of the best draft that differ.
   - `08cfef10` (`CGPRFont::areCrossing`): only float registers differ in the two rotations. Plain `float`s, not `CGPRFFloat`; the four
     test vectors keep their own stack slots. Ruled out: coordinates as `int`, reused variables, factor and term orders, products as locals,
     `-=`/`+=` on the first product.
-  - `08eebd00` (`CISPosParkingPossibility::update`), 5 lines: `getPath` is loaded again for the length case, and the store of the zero state is
-    not in the delay slot of its `bra`. The rest matches with the tests of attributes 40 and 44 written out, `!(length < 5.0f)` first and a switch on
-    0, 1 and 3. Ruled out: inline helpers for the tests and the length, `return` or `goto` after the zero, `__builtin_expect`, all flag sets.
   - `08cff580` (`CGPathStepperSpline` constructor, declared in `CGPathStepperSpline.h`): the four B-spline weight tables match when written as
     `CGFixed` expressions without locals (`w1 = (3vvv - 6vv + 4) / 6` and so on, `v = CGFixed(i) / CGFixed(256)`). What differs is how
     the two groups of three words at 1752 and 1776 are cleared: the firmware steps a pointer. Ruled out: `CGFixed` members and
@@ -4129,10 +4126,6 @@ Differences are the number of instructions of the best draft that differ.
   that assigns the layer first, `const unsigned short segment`, a `findObjects` that returns a value and both tests written `(a || b) != 0` give
   the rest. Ruled out: all orders of the copies, x to offset in a base class (four splits, with setters), x through a local, a reference or a
   pointer, the flag sweep.
-- `08d30138` (`CGManeuverDescriptions::read` of a payload, with a hex dump): only `r8` and `r10` are swapped, the firmware has the end pointer
-  in `r8` and the index in `r10`. A plain buffer, `unsigned i = 0; int bytes = 0;` and `buffer[0] = 0; char *end = buffer;` give the rest;
-  `*end = 0` gives the registers but clears through `end`. Ruled out: 36 forms of the start with a line pointer or a double store, four
-  loop forms, the flag sweep.
 - `08d3cdc8` (`CGMapViewImpl::requestShowLimits`): two spots are left. The firmware compares the from and to positions through one saved
   pointer to `m_to`, ours computes the address of `m_to.m_y` anew; and it loads the rect's width before the middle and the lower edge.
   `scale` rounded up by an inline function returning `float`, and the differences taken by an inline function of two `const double &`, give
@@ -4150,11 +4143,6 @@ Differences are the number of instructions of the best draft that differ.
   firmware keeps the position in `r13`/`r11` and both fixed y values in `r12`/`r8`, and spills the entry pointer and both bit
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
-- Parked `08d58b0c` (`CGManeuverTile::classifyFork`, 21 lines): only registers differ (`street` in `r12`, step counter in `r13`, ours swapped).
-  The class is an `int` cast to `unsigned short` in each comparison, the angle a `short`, and offset 12 of the node two `unsigned short` streets.
-  Ruled out: separate variables per loop, order of the initial values, accessor and parameter types, casts.
-  The global allocator puts the step counter (24/528) just ahead of `street` (14/310), a few insns less before the allocation would swap them.
-  Also ruled out: 32 accessor forms for class, type and street type, negated loop conditions, forms of the angle and the comparison chain.
 - Swept without a match over `08c7c970`, `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `08f21308`, `08f32d2c`, `08f40cb0`, `08f41128`, `09287888`, `092b0fe4`,
   `092b38f0`, `09372aa0`, `09378f90` and `09387980`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
@@ -4221,19 +4209,10 @@ Parked functions, each complete in logic; the number is the differing lines.
 
 - Constructors: `08defd28` (`CMostHandle`: masks with `0xffff` and copies `this` to `r0`; no GCC 2.95, 3.3 or 3.4 level and no parameter type
   gives it), `08dd7688` (`CHBMOSTDiagnostics`, 9: the first timer's listener is computed in `r0`).
-- Net block and registry: `08dd7f44` (`requestNetBlockInformation`, 6: the information pointer is in `r0` with the offset in `r1`, ours in
-  `r2` with the offset in `r0`; draft shape: `unsigned position`, a local `unsigned short size` before `sendMessage`).
 - Device scanner: `08ddbe98` (`checkForConflict`, 56: the firmware loads the list access function anew after the loop).
 
   gives it).
-- Net block and registry: `08dd7f44` (`requestNetBlockInformation`, 5: the information pointer is in `r0` with the offsets 576 and 756 in
-  `r1`, ours in `r2` with the offsets in `r0`; the last trace takes the position too; draft shape: `int position`, the maximum read as
-  `signed char` and cast, a local `unsigned short size` before `sendMessage`. The pointer as an `int` turns the second access only).
 - Device scanner: `08ddbe98` (`checkForConflict`, 56: the firmware loads the list access function anew after the loop), `08ddc308` (`sendConfiguration`, 17: counter and text pointer swap `r10`/`r11`).
-- Net service wrapper: `08ddf898` (`onSyncInitResourceCompleted`, 5: `r8`/`r9` of the information pointer and the
-  constant 240; pointer parameters, inline wrappers for the token and the response, references and flags ruled out).
-- Packetizer, monitor and routing: `08de1d14` (`onInicMsg`, 3: the guard of the loop compares the count with a zero loaded into
-  `r1`, the counter gets its own zero; 25 loop headers ruled out).
 
 - Parked: `080bf854` (`CGMapSymbolicJVStyleDB::updateCache`: the store of 0 to `m_178` goes before the one to `m_ec`, ours after it, which
   also moves the next address load). Found: single exit with nested `if`s, `08d1db38` takes `&m_ec` as a third argument, and the zero in a

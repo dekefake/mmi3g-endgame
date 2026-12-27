@@ -327,6 +327,11 @@ public:
     CHBMOSTSyncStub &sync() { return m_sync; }
     CHBMOSTNetBlockStub &netBlock() { return m_netBlock; }
     void selectSyncToken(int token) { m_sync.selectToken(token); }
+    void responseInitResource(const CHBString &handle, const CHBString &connection, const int &result,
+                              const CHBMessageStream &channels, const CHBMessageStream &details)
+    {
+        (&m_sync)->responseInitResource(handle, connection, result, channels, details);
+    }
     void setFallbackMode(int isFallback) __asm__("FUN_08dd4ca8");
     CHBMOSTTransceiver *transceiver() const { return m_transceiver; }
     CHBMOSTMsgDispatcher *dispatcher() { return &m_dispatcher; }

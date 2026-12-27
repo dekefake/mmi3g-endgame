@@ -38,6 +38,9 @@ extern const char s_allocFailed[] __asm__("s_09855e90");
 extern const char s_netOff[] __asm__("s_09855fe8");
 extern const char s_unknownMode[] __asm__("s_0985618c");
 extern const char s_brokerName[] __asm__("s_09856204");
+extern const char s_initCompleted[] __asm__("s_098562c4");
+extern const char s_initNoJob[] __asm__("s_0985631c");
+CHBString &toString(const CHBMessageStream &stream, CHBString &text) __asm__("FUN_0807d6fc");
 extern const char s_deinitCompleted[] __asm__("s_09856218");
 extern const char s_deinitNoJob[] __asm__("s_09856264");
 
@@ -293,6 +296,24 @@ void CHBNetServiceWrapper::onSyncDeinitResourceCompleted(const CHBString &handle
         m_information->sync().responseDeinitResource(handle, result, details);
     } else {
         trace.error(s_deinitNoJob, handle.c_str());
+    }
+}
+
+void CHBNetServiceWrapper::onSyncInitResourceCompleted(const CHBString &handle, const CHBString &connection, int result,
+                                                       const CHBMessageStream &details,
+                                                       const CHBMessageStream &channels)
+{
+    CHBTrace trace(&traceSync);
+    CHBString text;
+    toString(channels, text);
+    trace.info(s_initCompleted, handle.c_str(), result, text.c_str());
+    int index = m_syncJobs.find(handle);
+    if (index != -1) {
+        m_information->selectSyncToken(m_syncJobs.at(index).token);
+        m_syncJobs.removeAt(index);
+        m_information->responseInitResource(handle, connection, result, channels, details);
+    } else {
+        trace.error(s_initNoJob, handle.c_str());
     }
 }
 
