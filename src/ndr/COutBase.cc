@@ -43,6 +43,7 @@ class COutBase : public CContainer {
 public:
     COutBase(int id, const char *name, const char *b);
     virtual ~COutBase();
+    static const char *typeName();
     virtual void notify(CIOSObject *src, int arg) __asm__("FUN_0805fc00");
     virtual void send(const void *data, unsigned short len) __asm__("FUN_0805f3e0");
 
@@ -66,6 +67,16 @@ public:
     int mA4;
 };
 
+
+extern CClassInfo containerClass __asm__("d_0809ac90");
+
+const char *COutBase::typeName()
+{
+    const char *n = containerClass.mName;
+    if (n == 0)
+        n = "unknown";
+    return n;
+}
 
 COutBase::COutBase(int id, const char *name, const char *b)
     : CContainer(id, name, b)

@@ -1,28 +1,6 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb -funswitch-loops */
-/* asmtree-syms: _ZTV7CParser=0x080934dc _ZN7CParserC2Ev=0x0806ced8 _ZN7CParserD2Ev=0x0806cef0 _ZN7CParserD1Ev=0x0806cf08 _ZN7CParserD0Ev=0x0806cf20 _ZTV10CPreParser=0x080934f4 _ZN10CPreParserC1Ev=0x0806cf3c _ZN10CPreParserD1Ev=0x0806cf5c _ZN10CPreParserD0Ev=0x0806cf74 _ZTV11CTextParser=0x08092eb0 _ZN11CTextParserC1EiiPKcS1_=0x0806b814 _ZN11CTextParserD1Ev=0x0806b8b4 _ZN11CTextParserD0Ev=0x0806b92c */
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-#include <stdlib.h>
-#include <fcntl.h>
-#include <sys/stat.h>
-#include "CTextParser.h"
-#include "CTrace.h"
-
-class CConfigLogger {
-public:
-    static void print(const char *fmt, ...) __asm__("FUN_0806b034");
-};
-
-struct CTokenName {
-    const char *name;
-    int type;
-};
-
-extern const CTokenName tokenNames[18] __asm__("d_08093444");
-
-extern const int binMagic __asm__("d_08092fd0");
+/* asmtree-syms: _ZN7CParserC2Ev=0x0806ced8 _ZN7CParserD2Ev=0x0806cef0 _ZN10CPreParserC1Ev=0x0806cf3c _ZN10CPreParserD1Ev=0x0806cf5c _ZTV11CTextParser=0x08092eb0 _ZN11CTextParserC1EiiPKcS1_=0x0806b814 _ZN11CTextParserD1Ev=0x0806b8b4 _ZN11CTextParserD0Ev=0x0806b92c */
+#include "CParser.h"
 
 CTextParser::CTextParser(int fd, int size, const char *file, const char *bin)
     : mOut(0), mFd(fd), mSize(size), mBuf(0), mCur(0), mEnd(0), mFile(file), mLine(1)
@@ -370,6 +348,7 @@ int CTextParser::next(int *t)
         CConfigLogger::print("ERROR: not a valid token!\n");
     return r;
 }
+
 int CTextParser::includeConfig(const char *file, char **out)
 {
     int r = -1;
@@ -521,23 +500,4 @@ int CTextParser::readParams(int *t, char *s)
     } else
         debugErr("CTextParser::processToken: parameter size exceeds max. size of %d bytes\n", 0x100);
     return r;
-}
-
-CParser::CParser()
-{
-}
-
-CParser::~CParser()
-{
-}
-
-CPreParser::CPreParser()
-{
-    m4 = 0;
-    m8 = 0;
-    mC = 0;
-}
-
-CPreParser::~CPreParser()
-{
 }

@@ -12,9 +12,6 @@ extern CIOSObject errorObject __asm__("d_0809ac10");
 extern CValue emptyValue __asm__("d_0809ac94");
 extern const char iosObjectType[] __asm__("d_0808b114");
 
-
-
-
 CValue &CIOSObject::value(int id)
 {
     return mValue;
@@ -63,6 +60,10 @@ int TList2::remove(CIOSObject *obj, int arg)
         }
     }
     return n;
+}
+
+CIOSObject::~CIOSObject()
+{
 }
 
 void CIOSObject::removeListener(CIOSObject *l, int arg)
@@ -250,10 +251,6 @@ void TList2::clear()
 TList2::~TList2()
 {
     clear();
-}
-
-CIOSObject::~CIOSObject()
-{
 }
 
 int TList2::find(int key, CIOSObject *obj, int arg)

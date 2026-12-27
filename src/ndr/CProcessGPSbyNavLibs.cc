@@ -34,6 +34,24 @@ public:
 
 CClassInfo navLibsClass __asm__("d_0809b4e0")("CProcessGPSbyNavLibs");
 
+extern CClassInfo iosObjectClass __asm__("d_0809abf8");
+extern CClassInfo componentClass __asm__("d_080a4118");
+extern CClassInfo seActClass __asm__("d_080a402c");
+
+CIOSObject *CComponent::cast(const CClassInfo *info)
+{
+    if (info == &componentClass)
+        return this;
+    return info == &iosObjectClass ? this : 0;
+}
+
+CIOSObject *CSeAct::cast(const CClassInfo *info)
+{
+    if (__builtin_expect(info == &seActClass, 1))
+        return this;
+    return CComponent::cast(info);
+}
+
 const char *CProcessGPSbyNavLibs::className()
 {
     const char *n = navLibsClass.mName;

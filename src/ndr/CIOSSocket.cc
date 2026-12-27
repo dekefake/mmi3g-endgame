@@ -5,8 +5,6 @@
 #include "CIOSSocket.h"
 #include "CTrace.h"
 
-extern template class TList<CIOSObject *>;
-
 int iosSocketType __asm__("d_0809b508") = newType();
 CClassInfo iosSocketClass __asm__("d_0809b504")("CIOSSocket");
 

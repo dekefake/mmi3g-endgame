@@ -4,8 +4,6 @@
 #include "CContainer.h"
 #include "TList.h"
 
-extern template class TList<CIOSObject *>;
-
 extern CClassInfo containerClass __asm__("d_0809ac90");
 extern CIOSObject errorObject __asm__("d_0809ac10");
 

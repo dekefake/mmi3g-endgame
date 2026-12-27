@@ -3,7 +3,6 @@
 #include "CComponent.h"
 #include "TList.h"
 
-extern template class TList<CIOSObject *>;
 
 typedef TList<CIOSObject *> CArgList;
 

@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN5TListIP10CIOSObjectED1Ev=0x08083420 _ZN5TListIP10CIOSObjectED0Ev=0x08083518 _ZN5TListIP10CIOSObjectE3addEiS1_=0x08083600 _ZN5TListIP10CIOSObjectE9removeObjES1_=0x08083afc _ZN5TListIP10CIOSObjectE6removeEiS1_=0x08083b5a _ZN5TListIP10CIOSObjectE7replaceES1_S1_=0x08083b8c _ZN5TListIP10CIOSObjectE7replaceEiS1_S1_=0x08083bda _ZN5TListIP10CIOSObjectE7findKeyEi=0x08083c16 _ZN5TListIP10CIOSObjectE7findObjES1_=0x08083c4c _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x08083c86 _ZN5TListIP10CIOSObjectE5objAtEi=0x0808247c _ZN5TListIP10CIOSObjectE5keyAtEi=0x08083cc6 _ZN5TListIP10CIOSObjectE5countEv=0x080833d0 _ZN5TListIP10CIOSObjectE5clearEv=0x080833e0 _ZN5TListIP10CIOSObjectE4findEiS1_=0x08083544 _ZN5TListIP10CIOSObjectE8removeAtEi=0x08083cf4 _ZN5TListIP10CIOSObjectE6setObjEiS1_=0x08083d70 _ZN5TListIP10CIOSObjectE4initERKiS4_=0x08083998 _ZN5TListIP10CIOSObjectE4growERKi=0x08083588 _ZN5TListIP10CIOSObjectE9freeIndexEv=0x080833b8 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x080839b8 _ZTV5TListIP10CIOSObjectE=0x080968e8 _ZN7CDeviceC1Ei=0x080847c8 _Z41__static_initialization_and_destruction_0ii=0x08083a9c _ZTV7CResMgr=0x08096280 _ZN7CResMgrC1Ev=0x080839dc _ZN7CResMgrD1Ev=0x080834a4 _ZN7CResMgrD0Ev=0x08083440 _ZN6DevOcbD1Ev=0x080845fc _ZN6DevOcbC1Ev=0x080845d4 _ZN6CArrayD1Ev=0x08084614 _ZN7CDeviceD1Ev=0x08084814 _ZN7CDeviceC1EPKci=0x080848e8 _ZN6CArrayC1Eii=0x08084668 _GLOBAL__D_d_0809a908=0x08083dbc _GLOBAL__I_d_0809a908=0x08083da0 */
+/* asmtree-syms: _ZN5TListIP10CIOSObjectED1Ev=0x08046194 _ZN5TListIP10CIOSObjectED0Ev=0x0804624c _ZN5TListIP10CIOSObjectE3addEiS1_=0x08046334 _ZN5TListIP10CIOSObjectE6removeEiS1_=0x08045a28 _ZN5TListIP10CIOSObjectE7replaceES1_S1_=0x0804665a _ZN5TListIP10CIOSObjectE7replaceEiS1_S1_=0x080466a8 _ZN5TListIP10CIOSObjectE7findObjES1_=0x0804671a _ZN5TListIP10CIOSObjectE9removeObjES1_=0x080465fc _ZN5TListIP10CIOSObjectE7findKeyEi=0x080466e4 _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x08045ab4 _ZN5TListIP10CIOSObjectE8removeAtEi=0x08046518 _ZN5TListIP10CIOSObjectE5objAtEi=0x08045b1c _ZN5TListIP10CIOSObjectE5keyAtEi=0x08046754 _ZN5TListIP10CIOSObjectE5countEv=0x08045b0c _ZN5TListIP10CIOSObjectE5clearEv=0x08046154 _ZN5TListIP10CIOSObjectE4findEiS1_=0x08046278 _ZN5TListIP10CIOSObjectE6setObjEiS1_=0x08046780 _ZN5TListIP10CIOSObjectE4initERKiS4_=0x0804641c _ZN5TListIP10CIOSObjectE4growERKi=0x080462bc _ZN5TListIP10CIOSObjectE9freeIndexEv=0x0804613a _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x0804643c _ZN5TListIP7CDeviceED1Ev=0x08083420 _ZN5TListIP7CDeviceED0Ev=0x08083518 _ZN5TListIP7CDeviceE3addEiS1_=0x08083600 _ZN5TListIP7CDeviceE9removeObjES1_=0x08083afc _ZN5TListIP7CDeviceE6removeEiS1_=0x08083b5a _ZN5TListIP7CDeviceE7replaceES1_S1_=0x08083b8c _ZN5TListIP7CDeviceE7replaceEiS1_S1_=0x08083bda _ZN5TListIP7CDeviceE7findKeyEi=0x08083c16 _ZN5TListIP7CDeviceE7findObjES1_=0x08083c4c _ZN5TListIP7CDeviceE8objOfKeyEi=0x08083c86 _ZN5TListIP7CDeviceE5objAtEi=0x0808247c _ZN5TListIP7CDeviceE5keyAtEi=0x08083cc6 _ZN5TListIP7CDeviceE5countEv=0x080833d0 _ZN5TListIP7CDeviceE5clearEv=0x080833e0 _ZN5TListIP7CDeviceE4findEiS1_=0x08083544 _ZN5TListIP7CDeviceE8removeAtEi=0x08083cf4 _ZN5TListIP7CDeviceE6setObjEiS1_=0x08083d70 _ZN5TListIP7CDeviceE4initERKiS4_=0x08083998 _ZN5TListIP7CDeviceE4growERKi=0x08083588 _ZN5TListIP7CDeviceE9freeIndexEv=0x080833b8 _ZN5TListIP7CDeviceEC1ES1_RKiS4_=0x080839b8 _ZTV5TListIP7CDeviceE=0x080968e8 _ZN7CDeviceC1Ei=0x080847c8 _Z41__static_initialization_and_destruction_0ii=0x08083a9c _ZTV7CResMgr=0x08096280 _ZN7CResMgrC1Ev=0x080839dc _ZN7CResMgrD1Ev=0x080834a4 _ZN7CResMgrD0Ev=0x08083440 _ZN6DevOcbD1Ev=0x080845fc _ZN6DevOcbC1Ev=0x080845d4 _ZN6CArrayD1Ev=0x08084614 _ZN7CDeviceD1Ev=0x08084814 _ZN7CDeviceC1EPKci=0x080848e8 _ZN6CArrayC1Eii=0x08084668 _GLOBAL__D_d_0809a908=0x08083dbc _GLOBAL__I_d_0809a908=0x08083da0 */
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
@@ -31,7 +31,7 @@ public:
     resmgr_connect_funcs_t mConnect;
     resmgr_io_funcs_t mIo;
     int mPulseCoid;
-    TList<CIOSObject *> mDevices;
+    TList<CDevice *> mDevices;
     struct sigevent mEvent;
 };
 
@@ -122,10 +122,6 @@ static void resmgrDestroy() __asm__("FUN_080834fc");
 
 inline void *operator new(unsigned, void *p) { return p; }
 
-template class TList<CIOSObject *>;
-
-
-
 dispatch_context_t *CResMgr::start()
 {
     dispatch_context_t *ctp = dispatch_context_alloc(mDpp);
@@ -163,7 +159,7 @@ int CResMgr::stop()
 int CResMgr::detachAll()
 {
     for (unsigned i = 0; i < (unsigned)mMaxDevices; i++) {
-        CDevice *d = (CDevice *)mDevices.objAt(i);
+        CDevice *d = mDevices.objAt(i);
         if (d == 0)
             continue;
         if (d->mOcbs != 0)
@@ -249,6 +245,13 @@ DevOcb *ocbCalloc(resmgr_context_t *ctp, CDevice *d)
     ocb->mutex.unlock();
     debugErr("new client connected to device %s\n", d->name());
     return ocb;
+}
+
+CResMgr::CResMgr()
+    : mMaxDevices(3), mDpp(0), mPulseCoid(-1), mDevices(&resmgrInvalid, 3, 1)
+{
+    memset(&mEvent, 0, 16);
+    mEvent.sigev_code = -1;
 }
 
 void freeOcb(DevOcb *ocb)
@@ -396,11 +399,80 @@ int ioUnblock(resmgr_context_t *ctp, io_pulse_t *msg, DevOcb *ocb)
 CDevice *CResMgr::findDevice(const char *name)
 {
     for (unsigned i = 0; i < (unsigned)mMaxDevices; i++) {
-        CDevice *d = (CDevice *)mDevices.objAt(i);
+        CDevice *d = mDevices.objAt(i);
         if (strnicmp(d->name(), name, d->nameLen()) == 0 && d->nameLen() > 0)
             return d;
     }
     return 0;
+}
+
+int CResMgr::init()
+{
+    int ret = -1;
+    unsigned i;
+    resmgr_attr_t rattr;
+    CDevice *d;
+    mDpp = dispatch_create();
+    if (mDpp == 0)
+        return ret;
+    ret = 1;
+    d = 0;
+    memset(&rattr, 0, sizeof(rattr));
+    rattr.nparts_max = 1;
+    rattr.msg_max_size = 0x3ff8;
+    iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &mConnect, _RESMGR_IO_NFUNCS, &mIo);
+    mConnect.open = (int (*)(resmgr_context_t *, io_open_t *, RESMGR_HANDLE_T *, void *))ioOpen;
+    mIo.read = (int (*)(resmgr_context_t *, io_read_t *, RESMGR_OCB_T *))ioRead;
+    mIo.write = (int (*)(resmgr_context_t *, io_write_t *, RESMGR_OCB_T *))ioWrite;
+    mIo.notify = (int (*)(resmgr_context_t *, io_notify_t *, RESMGR_OCB_T *))ioNotify;
+    mIo.devctl = (int (*)(resmgr_context_t *, io_devctl_t *, RESMGR_OCB_T *))ioDevctl;
+    mIo.close_ocb = (int (*)(resmgr_context_t *, void *, RESMGR_OCB_T *))ioCloseOcb;
+    mIo.unblock = (int (*)(resmgr_context_t *, io_pulse_t *, RESMGR_OCB_T *))ioUnblock;
+    mIo.stat = (int (*)(resmgr_context_t *, io_stat_t *, RESMGR_OCB_T *))ioStat;
+    for (i = 0; i < (unsigned)mMaxDevices; i++) {
+        d = new CDevice(devNames[i], devSizes[i]);
+        if (d == 0) {
+            CTrace::instance();
+            CTrace::point(0x578, 15);
+            CTrace::log(2, "CResMgr: could not allocate memory for CDeviceAttribute");
+            return -1;
+        }
+        mDevices.add(0, d);
+        iofunc_attr_init(&d->attr, S_IFNAM | 0666, 0, 0);
+        d->attr.nbytes = 0U;
+        d->attr.mount = &resmgrMount;
+        d->mClients = 0;
+        d->mOcbs = new CArray(4, 10);
+        IOFUNC_NOTIFY_INIT(d->mNotify);
+        d->mResId = resmgr_attach(mDpp, &rattr, devPaths[i], _FTYPE_ANY, 0, &mConnect, &mIo, &d->attr);
+        if (d->mResId == -1)
+            return -2;
+        d->mPulseCode = pulse_attach(mDpp, MSG_FLAG_ALLOC_PULSE, 0, handleReceivePulse, d);
+        d->m116 = pulse_attach(mDpp, MSG_FLAG_ALLOC_PULSE, 0, onPulse, d);
+    }
+    const char *cf = resmgrConfig;
+    if (cf != 0)
+        parseConfig(mDpp, cf);
+    mPulseCoid = message_connect(mDpp, MSG_FLAG_SIDE_CHANNEL);
+    mEvent.sigev_code = pulse_attach(mDpp, MSG_FLAG_ALLOC_PULSE, 0, timerTick, &mDevices);
+    if (mEvent.sigev_code == -1) {
+        debugErr("CResMgr::init() Unable to attach timer pulse.\n");
+        return ret;
+    }
+    mEvent.sigev_coid = mPulseCoid;
+    mEvent.sigev_notify = SIGEV_PULSE;
+    mEvent.sigev_priority = -1;
+    mEvent.sigev_value.sival_int = 0;
+    int t = TimerCreate(CLOCK_MONOTONIC, &mEvent);
+    if (t == -1) {
+        debugErr("CResMgr::init() Unable to attach channel and connection.\n");
+        return ret;
+    }
+    struct _itimer it;
+    it.nsec = 1000000000;
+    it.interval_nsec = 1000000000;
+    TimerSettime(t, 0, &it, 0);
+    return ret;
 }
 
 int CResMgr::send(const void *buf, unsigned n, const char *dev)
@@ -420,7 +492,7 @@ int CResMgr::send(const void *buf, unsigned n, const char *dev)
 
 int timerTick(message_context_t *ctp, int code, unsigned flags, void *handle)
 {
-    TList<CIOSObject *> *l = (TList<CIOSObject *> *)handle;
+    TList<CDevice *> *l = (TList<CDevice *> *)handle;
     if (l == 0) {
         debugErr("CResMgr::timerTick, no access to device list\n");
         return 0;
@@ -467,82 +539,6 @@ CResMgr::~CResMgr()
 static void resmgrDestroy()
 {
     resmgr.~CResMgr();
-}
-
-int CResMgr::init()
-{
-    int ret = -1;
-    unsigned i;
-    resmgr_attr_t rattr;
-    CDevice *d;
-    mDpp = dispatch_create();
-    if (mDpp == 0)
-        return ret;
-    ret = 1;
-    d = 0;
-    memset(&rattr, 0, sizeof(rattr));
-    rattr.nparts_max = 1;
-    rattr.msg_max_size = 0x3ff8;
-    iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &mConnect, _RESMGR_IO_NFUNCS, &mIo);
-    mConnect.open = (int (*)(resmgr_context_t *, io_open_t *, RESMGR_HANDLE_T *, void *))ioOpen;
-    mIo.read = (int (*)(resmgr_context_t *, io_read_t *, RESMGR_OCB_T *))ioRead;
-    mIo.write = (int (*)(resmgr_context_t *, io_write_t *, RESMGR_OCB_T *))ioWrite;
-    mIo.notify = (int (*)(resmgr_context_t *, io_notify_t *, RESMGR_OCB_T *))ioNotify;
-    mIo.devctl = (int (*)(resmgr_context_t *, io_devctl_t *, RESMGR_OCB_T *))ioDevctl;
-    mIo.close_ocb = (int (*)(resmgr_context_t *, void *, RESMGR_OCB_T *))ioCloseOcb;
-    mIo.unblock = (int (*)(resmgr_context_t *, io_pulse_t *, RESMGR_OCB_T *))ioUnblock;
-    mIo.stat = (int (*)(resmgr_context_t *, io_stat_t *, RESMGR_OCB_T *))ioStat;
-    for (i = 0; i < (unsigned)mMaxDevices; i++) {
-        d = new CDevice(devNames[i], devSizes[i]);
-        if (d == 0) {
-            CTrace::instance();
-            CTrace::point(0x578, 15);
-            CTrace::log(2, "CResMgr: could not allocate memory for CDeviceAttribute");
-            return -1;
-        }
-        mDevices.add(0, (CIOSObject *)d);
-        iofunc_attr_init(&d->attr, S_IFNAM | 0666, 0, 0);
-        d->attr.nbytes = 0U;
-        d->attr.mount = &resmgrMount;
-        d->mClients = 0;
-        d->mOcbs = new CArray(4, 10);
-        IOFUNC_NOTIFY_INIT(d->mNotify);
-        d->mResId = resmgr_attach(mDpp, &rattr, devPaths[i], _FTYPE_ANY, 0, &mConnect, &mIo, &d->attr);
-        if (d->mResId == -1)
-            return -2;
-        d->mPulseCode = pulse_attach(mDpp, MSG_FLAG_ALLOC_PULSE, 0, handleReceivePulse, d);
-        d->m116 = pulse_attach(mDpp, MSG_FLAG_ALLOC_PULSE, 0, onPulse, d);
-    }
-    const char *cf = resmgrConfig;
-    if (cf != 0)
-        parseConfig(mDpp, cf);
-    mPulseCoid = message_connect(mDpp, MSG_FLAG_SIDE_CHANNEL);
-    mEvent.sigev_code = pulse_attach(mDpp, MSG_FLAG_ALLOC_PULSE, 0, timerTick, &mDevices);
-    if (mEvent.sigev_code == -1) {
-        debugErr("CResMgr::init() Unable to attach timer pulse.\n");
-        return ret;
-    }
-    mEvent.sigev_coid = mPulseCoid;
-    mEvent.sigev_notify = SIGEV_PULSE;
-    mEvent.sigev_priority = -1;
-    mEvent.sigev_value.sival_int = 0;
-    int t = TimerCreate(CLOCK_MONOTONIC, &mEvent);
-    if (t == -1) {
-        debugErr("CResMgr::init() Unable to attach channel and connection.\n");
-        return ret;
-    }
-    struct _itimer it;
-    it.nsec = 1000000000;
-    it.interval_nsec = 1000000000;
-    TimerSettime(t, 0, &it, 0);
-    return ret;
-}
-
-CResMgr::CResMgr()
-    : mMaxDevices(3), mDpp(0), mPulseCoid(-1), mDevices((CIOSObject *)&resmgrInvalid, 3, 1)
-{
-    memset(&mEvent, 0, 16);
-    mEvent.sigev_code = -1;
 }
 
 CResMgr *CResMgr::instance()

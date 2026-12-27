@@ -4,7 +4,8 @@ hidden unless the exports list names it, so every function links as its own obje
 of an import's PLT entry or of an export, and to the d_ address of an imported object, use that name. An optional map of 'symbol address' lines first renames
 symbols GCC names itself (constructors, destructors, thunks, vtables) to their FUN_/d_ address; a .rodata run whose
 .LC literals are all in the map is dropped, its firmware copy is used; functions left
-without an address are dropped as unused; --data=ADDR is where d_ names start, --lits=FILE moves the
+without an address are dropped as unused, weak ones below the source's first own function as the link's copy from an
+earlier object; --data=ADDR is where d_ names start, --lits=FILE moves the
 literals and __FUNCTION__ arrays GCC puts in .rodata into FILE as global __lit_ labels (tools/litresolve.py binds them), --objend=FILE lists the
 addresses of functions that end an original object: two zero bytes follow them. Variables named d_xxxxxxxx in
 sections of their own (-fdata-sections) link as objects too. --sections='.ctors=ADDR .dtors=ADDR' places the entries of the
@@ -71,6 +72,8 @@ def main():
     tors = re.findall(r"^\t\.section\t\.([cd]tors),.*\n(?:\t\.align.*\n)?\t\.long\t(FUN_\w+)\n", text, re.M)
     text = re.sub(r"^\t\.section\t\.[cd]tors,.*\n(?:\t\.align.*\n)?\t\.long\tFUN_\w+\n", "", text, flags=re.M)
     tors = {f: s for s, f in tors}
+    first = min(re.findall(r"^\t\.section\t\.text\.FUN_([0-9a-f]{8}),", text, re.M), default="")
+    weak = set(re.findall(r"^\t\.section\t\.gnu\.linkonce\.t\.(FUN_[0-9a-f]{8}),", text, re.M))
     variables = []
     text = VAR.sub(lambda r: variables.append(r.groups()) or "", text)
     for line in text.splitlines():
@@ -103,7 +106,7 @@ def main():
             head.append(line)
     for sec, body in funcs:
         m = re.match(r"FUN_([0-9a-f]{8})$", sec)
-        if not m:
+        if not m or sec in weak and m.group(1) < first:
             continue
         addr = m.group(1)
         if any(l.startswith("\t.section") for l in body[1:]):

@@ -3,6 +3,8 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
 #include "CSocketBase.h"
 #include "CTrace.h"
 
@@ -100,6 +102,13 @@ int CSocketBase::receive(void *buf, int *len)
         debugErr("CSocketBase::receive() --- error buffer pointer is null\n");
     }
     return r;
+}
+
+void CSocketBase::setAddress(struct sockaddr_in *a, unsigned addr, int port)
+{
+    a->sin_family = AF_INET;
+    a->sin_addr.s_addr = htonl(addr);
+    a->sin_port = port;
 }
 
 int CSocketBase::fd()

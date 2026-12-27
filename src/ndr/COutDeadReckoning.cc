@@ -1,6 +1,16 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb -funswitch-loops */
-/* asmtree-syms: _ZGVZN9CDrEngine8instanceEvE1e=0x0809b538 _ZZN9CDrEngine8instanceEvE1e=0x0809b540 _ZTV17COutDeadReckoning=0x080909d8 _ZN17COutDeadReckoningC1EiPKcS1_=0x080637a4 _ZN17COutDeadReckoningD1Ev=0x08063838 _ZN17COutDeadReckoningD0Ev=0x08063880 _ZN8COutBaseC2EiPKcS1_=0x0805f31c _ZN8COutBaseD2Ev=0x0805f374 _ZN10CDrAdapterC1Ev=0x08065f3c _ZN10CDrAdapterD1Ev=0x08065410 */
+/* asmtree-syms: _ZTV17COutDeadReckoning=0x080909d8 _ZN17COutDeadReckoningC1EiPKcS1_=0x080637a4 _ZN17COutDeadReckoningD1Ev=0x08063838 _ZN17COutDeadReckoningD0Ev=0x08063880 _ZN8COutBaseC2EiPKcS1_=0x0805f31c _ZN8COutBaseD2Ev=0x0805f374 _ZN10CDrAdapterC1Ev=0x08065f3c _ZN10CDrAdapterD1Ev=0x08065410 */
 #include "COutDeadReckoning.h"
+
+extern CClassInfo containerClass __asm__("d_0809ac90");
+
+const char *COutDeadReckoning::typeName()
+{
+    const char *n = containerClass.mName;
+    if (n == 0)
+        n = "unknown";
+    return n;
+}
 
 COutDeadReckoning::COutDeadReckoning(int id, const char *name, const char *b)
     : COutBase(id, name, b), mClosed(0)

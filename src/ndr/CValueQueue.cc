@@ -6,8 +6,6 @@
 
 void *operator new(unsigned n) throw();
 
-extern template class TList<CIOSObject *>;
-
 extern CIOSObject valueQueueInvalid __asm__("d_0809ac94");
 
 static inline void moved(CValueQueue *q, int n)

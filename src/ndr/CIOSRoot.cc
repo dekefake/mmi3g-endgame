@@ -56,8 +56,6 @@ int sortList(TList2 *l) __asm__("FUN_08048ef8");
 
 inline void *operator new(unsigned, void *p) { return p; }
 
-extern template class TList<CIOSObject *>;
-
 CIOSRoot::~CIOSRoot()
 {
     shutdown();

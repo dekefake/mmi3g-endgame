@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb */
-/* asmtree-syms: _ZN5TListIP10CIOSObjectED1Ev=0x08054f70 _ZN5TListIP10CIOSObjectED0Ev=0x080551e8 _ZN5TListIP10CIOSObjectE3addEiS1_=0x080552e8 _ZN5TListIP10CIOSObjectE9removeObjES1_=0x08056198 _ZN5TListIP10CIOSObjectE6removeEiS1_=0x080561f6 _ZN5TListIP10CIOSObjectE7replaceES1_S1_=0x08056228 _ZN5TListIP10CIOSObjectE7replaceEiS1_S1_=0x08056276 _ZN5TListIP10CIOSObjectE7findKeyEi=0x080562b2 _ZN5TListIP10CIOSObjectE7findObjES1_=0x080562e8 _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x08056322 _ZN5TListIP10CIOSObjectE5objAtEi=0x08054448 _ZN5TListIP10CIOSObjectE5keyAtEi=0x08056362 _ZN5TListIP10CIOSObjectE5countEv=0x08054438 _ZN5TListIP10CIOSObjectE5clearEv=0x08054bfc _ZN5TListIP10CIOSObjectE4findEiS1_=0x0805522c _ZN5TListIP10CIOSObjectE8removeAtEi=0x08056390 _ZN5TListIP10CIOSObjectE6setObjEiS1_=0x0805640c _ZN5TListIP10CIOSObjectE4initERKiS4_=0x08055f78 _ZN5TListIP10CIOSObjectE4growERKi=0x08055270 _ZN5TListIP10CIOSObjectE9freeIndexEv=0x08055214 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x08055f98 _ZTV5TListIP10CIOSObjectE=0x0808ddb8 _Z41__static_initialization_and_destruction_0ii=0x08056130 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _ZTV6CInLVM=0x0808d2b8 _ZN6CInLVMC1EiPKcS1_ii=0x08055fbc _ZN6CInLVMD1Ev=0x080550d0 _ZN6CInLVMD0Ev=0x08054fa0 _ZN6CValueC1Ejj=0x080487c0 _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1ERKS_=0x08047778 _ZN6CValueD1Ev=0x08046a20 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _GLOBAL__D_d_0809978c=0x08056458 _GLOBAL__I_d_0809978c=0x0805643c */
+/* asmtree-syms: _ZN5TListIP10CIOSObjectED1Ev=0x08046194 _ZN5TListIP10CIOSObjectED0Ev=0x0804624c _ZN5TListIP10CIOSObjectE3addEiS1_=0x08046334 _ZN5TListIP10CIOSObjectE6removeEiS1_=0x08045a28 _ZN5TListIP10CIOSObjectE7replaceES1_S1_=0x0804665a _ZN5TListIP10CIOSObjectE7replaceEiS1_S1_=0x080466a8 _ZN5TListIP10CIOSObjectE7findObjES1_=0x0804671a _ZN5TListIP10CIOSObjectE9removeObjES1_=0x080465fc _ZN5TListIP10CIOSObjectE7findKeyEi=0x080466e4 _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x08045ab4 _ZN5TListIP10CIOSObjectE8removeAtEi=0x08046518 _ZN5TListIP10CIOSObjectE5objAtEi=0x08045b1c _ZN5TListIP10CIOSObjectE5keyAtEi=0x08046754 _ZN5TListIP10CIOSObjectE5countEv=0x08045b0c _ZN5TListIP10CIOSObjectE5clearEv=0x08046154 _ZN5TListIP10CIOSObjectE4findEiS1_=0x08046278 _ZN5TListIP10CIOSObjectE6setObjEiS1_=0x08046780 _ZN5TListIP10CIOSObjectE4initERKiS4_=0x0804641c _ZN5TListIP10CIOSObjectE4growERKi=0x080462bc _ZN5TListIP10CIOSObjectE9freeIndexEv=0x0804613a _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x0804643c _ZN5TListIP6CValueED1Ev=0x08054f70 _ZN5TListIP6CValueED0Ev=0x080551e8 _ZN5TListIP6CValueE3addEiS1_=0x080552e8 _ZN5TListIP6CValueE9removeObjES1_=0x08056198 _ZN5TListIP6CValueE6removeEiS1_=0x080561f6 _ZN5TListIP6CValueE7replaceES1_S1_=0x08056228 _ZN5TListIP6CValueE7replaceEiS1_S1_=0x08056276 _ZN5TListIP6CValueE7findKeyEi=0x080562b2 _ZN5TListIP6CValueE7findObjES1_=0x080562e8 _ZN5TListIP6CValueE8objOfKeyEi=0x08056322 _ZN5TListIP6CValueE5objAtEi=0x08054448 _ZN5TListIP6CValueE5keyAtEi=0x08056362 _ZN5TListIP6CValueE5countEv=0x08054438 _ZN5TListIP6CValueE5clearEv=0x08054bfc _ZN5TListIP6CValueE4findEiS1_=0x0805522c _ZN5TListIP6CValueE8removeAtEi=0x08056390 _ZN5TListIP6CValueE6setObjEiS1_=0x0805640c _ZN5TListIP6CValueE4initERKiS4_=0x08055f78 _ZN5TListIP6CValueE4growERKi=0x08055270 _ZN5TListIP6CValueE9freeIndexEv=0x08055214 _ZN5TListIP6CValueEC1ES1_RKiS4_=0x08055f98 _ZTV5TListIP6CValueE=0x0808ddb8 _Z41__static_initialization_and_destruction_0ii=0x08056130 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _ZTV6CInLVM=0x0808d2b8 _ZN6CInLVMC1EiPKcS1_ii=0x08055fbc _ZN6CInLVMD1Ev=0x080550d0 _ZN6CInLVMD0Ev=0x08054fa0 _ZN6CValueC1Ejj=0x080487c0 _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1ERKS_=0x08047778 _ZN6CValueD1Ev=0x08046a20 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _GLOBAL__D_d_0809978c=0x08056458 _GLOBAL__I_d_0809978c=0x0805643c */
 #define CVALUE_IMPL
 #include <errno.h>
 #include <semaphore.h>
@@ -48,8 +48,8 @@ public:
     int mWrite;
     int mRead;
     int mf64;
-    TList<CIOSObject *> mQueue;
-    TList<CIOSObject *> mPending;
+    TList<CValue *> mQueue;
+    TList<CValue *> mPending;
     int mfa0;
     int mState;
     int mfa8;
@@ -221,7 +221,7 @@ int CInLVM::split(char *s, char **tok, int max, const char *sep)
     return n;
 }
 
-extern CIOSObject inLVMInvalid __asm__("d_0809ac94");
+extern CValue inLVMInvalid __asm__("d_0809ac94");
 
 int CInLVM::queueCommand(const char *cmd)
 {
@@ -254,11 +254,11 @@ void CInLVM::publishQueues()
     CIOSObject *a = rootObject()->member(0x203b5);
     CValue va(mQueue.count(), 0x400);
     for (; i < mQueue.count(); i++)
-        va.setElement((CValue *)mQueue.objAt(i), i);
+        va.setElement(mQueue.objAt(i), i);
     CIOSObject *b = rootObject()->member(0x203b4);
     CValue vb(mPending.count(), 0x400);
     for (i = 0; i < mPending.count(); i++)
-        vb.setElement((CValue *)mPending.objAt(i), i);
+        vb.setElement(mPending.objAt(i), i);
     a->value(-1) = va;
     a->changed();
     a->notifyListeners();
@@ -318,13 +318,13 @@ int CInLVM::checkVersion(const char *name, const char *version)
 void CInLVM::clearQueues()
 {
     for (int i = 0; i < mQueue.count(); i++) {
-        CIOSObject *o = mQueue.objAt(i);
+        CValue *o = mQueue.objAt(i);
         if (o != 0)
             delete o;
     }
     mQueue.clear();
     for (int i = 0; i < mPending.count(); i++) {
-        CIOSObject *o = mPending.objAt(i);
+        CValue *o = mPending.objAt(i);
         if (o != 0)
             delete o;
     }
@@ -343,7 +343,7 @@ int CInLVM::requestPackage()
         mIdle = 1;
         memset(tok, 0, sizeof(tok));
         memset(buf, 0, sizeof(buf));
-        strncpy(buf, (const char *)((CValue *)mQueue.objAt(mState))->payload(), 0x3ff);
+        strncpy(buf, (const char *)(mQueue.objAt(mState))->payload(), 0x3ff);
         int n = split(buf, tok, 32, "=,:@# ");
         if (n == 4) {
             snprintf(mdc, 127, "DISPLAY PACKAGE %s ON STORAGE DEVICE %s\n", tok[0], tok[2]);
@@ -601,7 +601,7 @@ void CInLVM::addFiledefs()
             memset(buf, 0, sizeof(buf));
             memset(p, 0, sizeof(p));
             for (int i = 0; i < mPending.count(); i++) {
-                ((CValue *)mPending.objAt(i))->get(0x400, buf);
+                (mPending.objAt(i))->get(0x400, buf);
                 int k = split(buf, p, 32, "=,:@# ");
                 debugStd("CInLVM %s %s %s %s %s\n", p[2], p[0], p[1], p[3], mLine);
                 debugStd("CInLVM %s %s %s\n", tok[6], tok[5], tok[4]);
@@ -610,7 +610,7 @@ void CInLVM::addFiledefs()
                         strnicmp(p[1], tok[5], 0x400) == 0 && strnicmp(p[3], tok[4], 0x400) == 0) {
                         memset(line, 0, sizeof(line));
                         snprintf(line, 0x400, "%s=%s#%s@%s:%s:%s", p[0], p[1], mLine, p[3], p[4], p[5]);
-                        ((CValue *)mPending.objAt(i))->setBytes(line, strlen(line));
+                        (mPending.objAt(i))->setBytes(line, strlen(line));
                     }
                 } else {
                     debugErr("CInLVM addLVMFiledefs: wrong number of filetokens (%ld)\n", k);
@@ -619,7 +619,7 @@ void CInLVM::addFiledefs()
             if (mIdle == 1) {
                 mIdle = checkVersion(tok[6], tok[5]);
                 if (mIdle == 0) {
-                    char *h = strchr((char *)((CValue *)mQueue.objAt(mState - 1))->payload(), '#');
+                    char *h = strchr((char *)(mQueue.objAt(mState - 1))->payload(), '#');
                     if (h != 0)
                         h[1] = '0';
                 }
@@ -630,15 +630,15 @@ void CInLVM::addFiledefs()
     } else {
         memset(buf, 0, sizeof(buf));
         if (n > 2)
-            snprintf(buf, 0x3ff, "%s:%s=%s", (const char *)((CValue *)mQueue.objAt(mState - 1))->payload(), tok[1],
+            snprintf(buf, 0x3ff, "%s:%s=%s", (const char *)(mQueue.objAt(mState - 1))->payload(), tok[1],
                      tok[2]);
         else
-            snprintf(buf, 0x3ff, "%s:%s=", (const char *)((CValue *)mQueue.objAt(mState - 1))->payload(), tok[1]);
+            snprintf(buf, 0x3ff, "%s:%s=", (const char *)(mQueue.objAt(mState - 1))->payload(), tok[1]);
         for (int i = 3; i < n; i++) {
             strncat(buf, ",", 1);
             strncat(buf, tok[i], 0x400);
         }
-        *(CValue *)mQueue.objAt(mState - 1) = buf;
+        *mQueue.objAt(mState - 1) = buf;
     }
 }
 
@@ -666,7 +666,7 @@ void CInLVM::addResources()
             snprintf(buf, 0x3ff, "%s=%s@%s#1", tok[1], tok[5], tok[3]);
             CValue *v = new CValue(buf);
             if (v != 0)
-                mQueue.add(mQueue.count(), (CIOSObject *)v);
+                mQueue.add(mQueue.count(), v);
             else
                 debugErr("initializeLVM error not enough memory!\n");
         } else {
@@ -681,7 +681,7 @@ void CInLVM::addResources()
             if (v == 0)
                 debugErr("initializeLVM error not enough memory!\n");
             else
-                mPending.add(mPending.count(), (CIOSObject *)v);
+                mPending.add(mPending.count(), v);
         } else {
             debugErr("CInLVM addLVMResources: wrong number of parameters (%ld) for LVM_TPE_FILEDEF\n", n);
         }

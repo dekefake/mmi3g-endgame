@@ -91,6 +91,7 @@ class COutDeadReckoning : public COutBase {
 public:
     COutDeadReckoning(int id, const char *name, const char *b);
     virtual ~COutDeadReckoning();
+    static const char *typeName();
     virtual void notify(CIOSObject *src, int arg) __asm__("FUN_08063944");
     virtual void send(const void *data, unsigned short len) __asm__("FUN_080638d0");
     virtual int waitData() __asm__("FUN_08063e54");
