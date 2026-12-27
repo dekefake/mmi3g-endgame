@@ -14560,3 +14560,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   were in references (`const T &view = m_view;`), everything else is computed again (`CG2DRenderer::computeExtension`).
 - Destination address and value of a struct assignment in swapped registers: `dest = value` computes the address first, a helper
   `copy(value, dest)` last (shorter life, first choice of a register); a reference declared earlier does the opposite.
+- A register that dies twice in one block is left to global-alloc, which runs after local-alloc: `data = data + offset + step` (one
+  statement, the sum goes through a temporary) gives the offset the lower register, `data += offset; data += step` gives it to
+  `data`. Loading `data` ahead of the other operands lengthens its life and lowers its priority the same way.
