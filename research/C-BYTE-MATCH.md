@@ -15239,3 +15239,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - A spilled parameter or local that the firmware loads ahead of stores through pointers, where ours loads it after them, was
   declared `const`: its spill slot is marked unchanging and conflicts with no store. `const` on the parameters of the
   definition alone took a function from 48 differing lines to 11.
+- Stack arguments that the firmware computes and stores one by one, where ours computes them all first and then stores, are
+  plain expressions in the call. Inline accessors as arguments are evaluated ahead of the first store, which takes more
+  registers; one such call can add a reload register and shift the scratch registers of the whole function.

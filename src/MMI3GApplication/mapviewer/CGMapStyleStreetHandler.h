@@ -29,6 +29,11 @@ struct SGMapStreet {
 };
 
 struct SGMapStreetRule {
+    enum { MaskSingle = 63 };
+    enum { MaskClass, MaskSubClass, MaskTunnel, MaskBridge, MaskControlled, MaskRamp, MaskGroup, MaskDirection };
+
+    unsigned has(int field) const { return m_mask >> field & 1; }
+
     unsigned m_value;
     unsigned m_style;
     unsigned m_mask;
