@@ -1659,6 +1659,7 @@
 080fe038 src/SSSProcess/gdmres/GdmResHeap_Destroy.c
 080fe238 src/SSSProcess/gdmres/GdmResHeap_Free.c
 080fe2e0 src/SSSProcess/starrec/IntTable_InitOnce.c
+080fe304 src/SSSProcess/starrec/StarRecRef_Open.c .rodata=08179570
 080fe5e8 src/SSSProcess/starrec/StarRec_GetParam.c
 080fe680 src/SSSProcess/starrec/StarRec_IsConv.c .rodata=0817957c
 080fe6bc src/SSSProcess/starrec/StarRecRef_Release.c
