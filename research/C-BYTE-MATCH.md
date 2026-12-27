@@ -14315,3 +14315,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   pointer does not. Written as `const unsigned *id` the load stays behind the stores (`requestGetContainer`).
 - **`for (...; !isBad && i <= 16; i++)` with `xor #1,r0; tst r0,r0` and no `extu.b`**: `isBad` is an `int` set by `call() ^ 1` (a `bool` adds the `extu.b`). To
   keep the condition as two branches the limit goes into an inline function: `!isBad && !isAbove(i, 16)`; `isAbove` for `cmp/hi`, `i <= n` for `cmp/hs` (`verify`).
+- **Temporaries of the two arms of an `if` have separate stack slots** (ours share one, the frame is smaller): both arms are one statement,
+  `!isKnown ? checkFailed(..., CHBFormatString(...).c_str()) : find(address, result);`. An inline method for the arm also moves the `&m_list`
+  computation behind the copy of its argument (`CHBProxyMux::proxy`).
