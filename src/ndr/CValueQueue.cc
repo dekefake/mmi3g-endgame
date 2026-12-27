@@ -207,3 +207,24 @@ int CValueQueue::read(int handle, void **buf)
     }
     return n;
 }
+
+static inline void moved(CValueQueue *q, int n)
+{
+    for (int i = 0; i < 10; i++)
+        if (q->mRead[i] != -1)
+            q->mPos[i] += n;
+}
+
+int CValueQueue::write(const void *buf, unsigned n)
+{
+    if (strnicmp((const char *)name().payload(), "MSQ", 3) == 0) {
+        CValue *v = &mValue;
+        v->setBytes(buf, n);
+        int r = put(v->header(), v->totalSize());
+        moved(this, v->totalSize());
+        return r;
+    }
+    int r = put(buf, n);
+    moved(this, n);
+    return r;
+}
