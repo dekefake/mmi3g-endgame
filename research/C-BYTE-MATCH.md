@@ -13826,3 +13826,21 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `mov #16,rX; add r15,rX` and an unfolded `(r15+16) - r15` in a length: the buffer address is a variable (`char *d = q.data`) set after the `switch`,
   and the length is summed as `extra + size + (d - (char *)&q)`; folded or reordered sums give other registers.
 - Two compares of `errno` after one `__get_errno_ptr` call: declare it `__attribute__((const))`.
+- **Loads that wait behind parameter spills in the prologue** (GCC 3.4: the original loads `@(4,r4)` before `mov.l r7,@(36,r14)`, ours
+  after): a spill slot has its own alias set, so only a load with alias set 0 waits for it. A field read through a `union` has
+  set 0; give the function a plain struct with just the fields it uses (`Agenda_Push`).
+- **A store that stays in a one-statement `do { x->f = 1; } while (retry)` loop**: `load_mems` moves such a store behind the loop unless
+  the loop has a second exit, so the statement went through the same `call; if (error) return 0;` macro as its neighbours. The
+  test leaves no code after the loop pass (`Chart_Parse`).
+- **One of two pseudos of equal weight gets the other's register** (GCC 3.4 global alloc goes by refs / life): splitting a loop variable that
+  counts two different things (`start`, `end` for one `i`), or setting `low = 0` in both arms instead of ahead of the test, moves
+  its life enough to flip the order (`Chart_Parse`, `Agenda_Push`).
+- **Pool, scope and type locals in the frame, `out` in a register** (ours the other way round): write every error arm in full
+  instead of a shared `goto bad` tail, and call the function in both arms (`if (ret != 0) s = add(pool, A); else s = add(pool, B);`).
+  Cross-jumping merges them again, but the extra references change the global-alloc order (`GDM_SetScope`).
+- **Two registers of an inlined helper swapped, priorities within 1% of each other** (`.lreg` refs and life): put the parameter that
+  should lose first in the helper's list (its life starts one insn earlier), and return `neg > 0 ? -v : v` from a nested helper
+  instead of `if (neg > 0) v = -v; return v;`, which adds a copy that is gone after reload (`GDM_AppendFvList`).
+- **Zeros stored from an older status than the original's** (`mov.l r11` against `r8`): cse stores the pseudo of the zero class with the
+  latest last use, so reuse one `res` for the loop's status, the calls in its body and the close call after it, and keep the status
+  from before the loop in a variable of its own (`spm/MatcherReadSCT.c`).
