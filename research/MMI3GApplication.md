@@ -2449,8 +2449,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     pointers and masks the outer id once. Ruled out: `while`/`for`/`do` forms, an inline compare, loop flags.
   - `082c2ca4` (twin of `082c2bd0` in `nav/navVectorLists.cc`, no directions): 14 off; the original keeps the `0` for
     the last stack argument in r8 and compares the count with it. Ruled out: pointer walk, a null local.
-  - `082cc214` (get way info, twin of `082cc2c0` in `nav/navWayInfos.cc`): 6 off, `number` and `info` swap r8 and r9.
-    Ruled out: `const` parameters, struct assignment, an early return, locals.
   - `082d1e20` (fill the maneuver copy, structs in `nav/navManeuverCopy.cc`): 9 off, the data pointer and the kept
     `memcpy` address swap r9 and r10. Ruled out: each store through `self` or through the data reference.
   - `082ea8b4` (junction symbols, `nav/CRGJunctionSymbols.cc`): 8 off, all in the loop that counts the lane nibbles;
