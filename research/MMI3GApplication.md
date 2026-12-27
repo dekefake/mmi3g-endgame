@@ -3255,9 +3255,6 @@ Parked:
     reference parameters, `volatile`, enum/struct arguments, free function, inline getters.
   - `08f90cb4` (`CSGExternalMediaPlayerDevCtrl` constructor): `r8`/`r9` swapped between the configuration and the notification
     pointer of the `createConsumer` call. Ruled out: locals for either argument, inline casts, a consumer local or reference.
-  - `08fbeb2c` (`CtemicBthsApi::getCallid`): the zero for the `value` slot sits in `r0` and is stored right before the
-    `CHBTrace` constructor call, ours uses `r1` and stores it earlier; the rest matches. Ruled out: declaration order,
-    `result`/`value`/`callid` types, late initialisation, locals for the zero, `0xffff` and the trace info, `const` parameters.
 
 ## MOST properties and connectivity (0x8500000-0x852ffff, `most/`)
 
@@ -3464,8 +3461,6 @@ Parked:
   - `08fd54ac` (the performance table of `diag/diagLog.cc`, 43 lines): the original reloads with r3 as well as r1 and r2, ours
     only with r1 and r2, and loads the record index before the table. Ruled out: counter types, a record copy, named quotients
     and times, `%` against a subtraction.
-  - `08fcced8` (`CtemicBthsApi::onAddressBookResolve`, 5 lines): the zero of the list and the count is in r0 before the load of
-    the parser's address, ours takes r1 after it. Ruled out: declaration orders, a shared zero, chained assignments.
   - `08fe3d38` (`Ctemicmicrophoneapi::onMicClippingStatistic`, 10 lines): the zero stored to the error pointer is in r0, ours in
     r1 or shared with the flag. Declaring `error, param, rest, token, it` before `clipped, channel, samples, failed` leaves only
     the initialisation block. The pinned zero that matched its siblings `08fe3bf8` and `08fe3c98` in `gcf/Ctemicmicrophoneapi.cc`
