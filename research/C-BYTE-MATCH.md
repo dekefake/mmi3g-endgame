@@ -13629,3 +13629,60 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   of a test (`if (uar != 0) ret = 0; else ret = 0;`) before the loop gives it (`uniaudioreader/uar_local.c`).
 - **Only the callee-saved registers rotate**: drop the `= 0` of a pointer local that is always set before use (its life then starts at the
   assignment), and pass inlined helpers their parameters in the order the asm loads them (`starrec/Srec_ComputeFeatures.c`).
+- **An inlined function's result compared in r0 while a copy lives on in another register**: the caller's variable has a second set. Initialise
+  it (`int r = 0;`) or reuse one variable for two calls (PSSBSSProcess `smlc_Receive`).
+- **Every spill and many registers differ in one large inlined function**: an inlined helper returns or passes `unsigned char` where the original
+  had `int`. The extra zero-extension costs a register (PSSBSSProcess `FbusPhonet_Input`, 167 aligned lines to 52).
+- **Far error branches share one `bra` island and the shared error block sits last**: the source has a single error call after the `switch`,
+  reached by `break`, and the good cases `return`. Several equal error calls cross-jump into the first one instead.
+- **A large function with spilled locals and registers off everywhere** (PSSBSSProcess `sPhone_OpenCallback`, 375 aligned lines to 0). In order:
+  - In `-dg`, `grep 'Using reg 0'`: an insn that spills r0 adds it to the reload rotation of the whole function. Here it was `r == 3` on a variable
+    shared by two calls. One variable per call keeps it in r0 (290 to 72).
+  - Locals whose address is taken lie in the frame in order of first use, so the frame does not give the order of their `= 0`. Hill-climb that
+    order on the first 60 instructions only.
+  - A store the original keeps ahead of a load, or two stores it swaps, shows the alias sets: equal types conflict, `void *` against
+    `struct T *` or `int` against an `enum` do not. Retype the member.
+  - An inlined helper that copies its pointer after the null test takes `void *handle` and sets `p = handle` in the `else`.
+- **`mov.l` of a zero from a callee-saved register just before a call**: the source set another variable to 0 first (`item = 0; fv = 0;`).
+- **A call through r3 with only r4 and r5 set** is `__movstrSI12_i4`, a 12-byte struct assignment. Bigger sizes have their own helper.
+- **A spilled or shared error string misses its register by priority**: write the error block once per failing call (`else if`) instead of `||`. The copies
+  cross-jump away but add references (PSSBSSProcess `sChat_Run`).
+- **A block that loop.c moves out of a loop lands elsewhere**: it goes to the last barrier before the exit label at the target depth. An early
+  `if (size <= 0) return 0;` before the loop provides one.
+- **Every reload register differs after the first few, and the original uses one spill register more** (PSSBSSProcess `sNetAccess_ProcessThread`,
+  156 aligned lines to 1): one insn stores a spilled variable while local pseudos hold r1 or r2, so `find_reg` takes r3 there. `n = a ? b : c;`
+  on a spilled `n` does it, because the jump pass puts `n = c` between the test's operands and the branch; `n = c; if (a) n = b;` does not.
+- **A zero store comes from the wrong one of two zeroed registers**: cse uses the variable whose last mention is latest. A dead assignment near the end
+  (`err = SemaWait(..);` before `return handle;`) moves that choice and leaves no code.
+- **Two `add #1` on a string length that folds into `add #2`**: the first `strlen(a) + 1` went into a variable (`len = strlen(a) + 1; len += strlen(b);
+  calloc(len + 1, 1)`).
+- **A load stays behind a flag store and lands in the delay slot**: the flag is a bit-field member (`x.opened = 1`), whose store conflicts with other
+  loads; `|= 1` and `&= ~1` do not (PSSBSSProcess `RcCtrl_GcfMsgMgr_Event_ServiceConnectCB`).
+- **A test flag of an argument check (`movt`) is spilled although registers are free, and read back later with `cmp/pl`**: an inlined function tests
+  the same argument again. The `cmp/pl` is that `cfg == 0`, read from the flag, not a signed test of the argument (PSSBSSProcess `DataAccess_Init`).
+- **Two stores of constants into neighbouring members come in the other order**: one of the members is an `enum`.
+- **A large inlined function is off by its spills** (PSSBSSProcess `NetAccess_Init`, 551 aligned lines to 0):
+  - An inlined function's variable is spilled in the original and has a register in ours: it is initialised again at the top (`int id = -1; i = 0;`)
+    and cse takes it for the zeros stored after it. The longer live range lowers its priority.
+  - The registers of a loop's variables show whether the source used one variable for several loops or one each.
+  - A stack pointer `m` reloaded inside a run of `m->x = 0`: the member stored just before has a type that aliases `m`.
+  - A loop test of `&`: only one operand order leaves the flag born after the load that needs r0. Swap the operands before anything else.
+  - A loop whose bottom jumps back to the `tst` of its entry test: `go = test; for (;;) { if (!go) break; ...; go = test; }`.
+  - Two insns of the block entry swapped at equal priority: the scheduler then counts dependents. The stores depend on each other only when the locals
+    have the same alias set, so `unsigned long` against `unsigned int` for a zeroed local decides it.
+- One error block per failing call. `if (a != 0 || b != 0) { err; }` and `if (a != 0) { err; } else if (b != 0) { err; }`
+  crossjump to the same code, but global alloc counts references before that, and the priority jumps where
+  `floor_log2(refs)` steps (16, 32, 64). When a flag, result or owner is spilled or sits a few registers too late, split
+  every `||` first (DiagExecuteCB 538 to 0 aligned lines, SimService_Init, DataBase_AddPhonebookEntries).
+- When an old draft is stuck on registers, a fresh one written from the listing in the style of a matched twin
+  (`DD_` against `SMS_`, `AddNew...` against `Add...`) is quicker than tuning it.
+- Zeros stored to locals from a register that later holds the malloc'd pointer: `struct X *p = 0;` comes first in the block.
+- Inline helper parameters with their own copies or slots: make the caller's parameters `const` as well as the helper's, so
+  the inliner substitutes them.
+- Store order at equal scheduler priority follows alias sets: give handles, states and pointers their own types
+  (`struct EventMgr *`, an `enum`, `void *`) instead of `int`.
+- A variable that should stand in for the constant it was compared with (`cmd == 1`, then `flag = 1` stored from it) must
+  be live outside cse's block: an initial `int cmd = 0;` before the loop is enough, even though flow deletes the store.
+- `== 1` and `== 2` tested one by one instead of as a range: two `case` bodies with the same code.
+- A loop that jumps back to its top test after a second condition: `stop != 1 && p < end` with the condition whose first
+  value is known placed first.

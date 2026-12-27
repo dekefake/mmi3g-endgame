@@ -58,6 +58,17 @@
 0804e000 src/PSSBSSProcess/VCard_GcfMsgMgr_Call_RecvAcceptCB.c
 0804e1c8 src/PSSBSSProcess/VCard_DASetEventDestination_Call.c
 0804e30c src/PSSBSSProcess/sVCard_DASetEventDest_callDataCompFunc.c
+08064738 src/PSSBSSProcess/sDataAccess_Common_RespCB.c
+08094920 src/PSSBSSProcess/SMS_GcfMsgMgr_Call_DeleteEntryCB.c
+080ac2c0 src/PSSBSSProcess/DataBase_AddPhonebookEntries.c
+08135668 src/PSSBSSProcess/sPhone_GcfMsgMgr_Call_DiagExecuteCB.c
+08141828 src/PSSBSSProcess/sPCtrl_Connect.c .rodata=08337438
+08154834 src/PSSBSSProcess/SimService_Init.c
+08061e24 src/PSSBSSProcess/DataAccess_Init.c
+0811c974 src/PSSBSSProcess/RcCtrl_GcfMsgMgr_Event_ServiceConnectCB.c
+0813f644 src/PSSBSSProcess/PhoneCtrl_Init.c
+0814f688 src/PSSBSSProcess/NetAccess_Init.c
+08151344 src/PSSBSSProcess/sNetAccess_ProcessThread.c
 0804e368 src/PSSBSSProcess/sVCard_DASetEventDest_respDataDecompFunc.c
 0804e3ec src/PSSBSSProcess/VCard_BssOppOpen_Call.c
 0804e588 src/PSSBSSProcess/VCard_DAOpen_Call.c
@@ -1367,6 +1378,7 @@
 080c3608 src/PSSBSSProcess/FbusPhonet_Request.c
 080c36e0 src/PSSBSSProcess/FbusPhonet_Nop.c
 080c36f0 src/PSSBSSProcess/FbusPhonet_TextDone.c
+080c3798 src/PSSBSSProcess/FbusPhonet_Input.c
 080c3fd0 src/PSSBSSProcess/smlc_Open.c
 080c416c src/PSSBSSProcess/smlc_Close.c
 080c4214 src/PSSBSSProcess/smlc_AddTarget.c
@@ -1398,6 +1410,7 @@
 080c6020 src/PSSBSSProcess/smlc_DispatchCmd.c
 080c6094 src/PSSBSSProcess/smlc_FindTarget.c
 080c60d4 src/PSSBSSProcess/smlc_StatusChal.c
+080c6390 src/PSSBSSProcess/smlc_Receive.c
 080c6fc8 src/PSSBSSProcess/wbxml_core.c
 080c75c0 src/PSSBSSProcess/wbxml_PopByte.c
 080c75f4 src/PSSBSSProcess/wbxml_bytes.c
@@ -2106,6 +2119,7 @@
 081290d0 src/PSSBSSProcess/sPhone_SetHandsfreeMode.c
 081291c4 src/PSSBSSProcess/sPhone_SetAudioMode.c
 08129280 src/PSSBSSProcess/sPhone_CloseCallback.c
+081294f4 src/PSSBSSProcess/sPhone_OpenCallback.c
 08129f6c src/PSSBSSProcess/sPhone_SendGetTemperatureResp.c
 0812a01c src/PSSBSSProcess/sPhone_SendGetPhonebooksResp.c
 0812a0c8 src/PSSBSSProcess/sPhone_SendReadPhonebookEntryResp.c
@@ -2455,6 +2469,7 @@
 08156858 src/PSSBSSProcess/sSimService_ClientCallback.c
 08156c8c src/PSSBSSProcess/sSimService_SIMClientWrite.c
 08156d80 src/PSSBSSProcess/sSimService_EventCallback.c
+08156f60 src/PSSBSSProcess/sSimService_ResponseCallbck.c
 08157784 src/PSSBSSProcess/sSimService_AppendReason.c
 081577c0 src/PSSBSSProcess/AT_Init.c
 08157852 src/PSSBSSProcess/AT_DeInit.c
@@ -2699,6 +2714,7 @@
 08162978 src/PSSBSSProcess/GPhoneLoader_Step.c
 08162ab8 src/PSSBSSProcess/GPhoneLoader_AtHandlers.c
 08162bc0 src/PSSBSSProcess/GPhoneLoader_Identify.c
+08162d2c src/PSSBSSProcess/GPhoneLoader_Poll.c
 081631a8 src/PSSBSSProcess/GPhoneLoader_Map.c
 0816332c src/PSSBSSProcess/GPhoneTask_Reset.c
 0816334e src/PSSBSSProcess/GPhoneTask_Clear.c
@@ -2750,6 +2766,7 @@
 0816557c src/PSSBSSProcess/sModem_Modem_SysCallCB.c
 081655c4 src/PSSBSSProcess/sModem_PutItem.c
 08165788 src/PSSBSSProcess/sChat_GetToken.c
+0816584c src/PSSBSSProcess/sChat_Run.c
 08165cb0 src/PSSBSSProcess/sModem_StrDup.c
 08165d00 src/PSSBSSProcess/sModem_ChatThread.c
 08165de4 src/PSSBSSProcess/sModem_ChatStart.c
@@ -6132,6 +6149,7 @@
 08231760 src/PSSBSSProcess/MD5Transform.c
 08231f8c src/PSSBSSProcess/MD5Update.c
 08232154 src/PSSBSSProcess/btpool_clear.c
+082321a0 src/PSSBSSProcess/io-char/io_write.c
 08232700 src/PSSBSSProcess/io-char/tx_inject.c
 08232840 src/PSSBSSProcess/io-char/job.c
 08232980 src/PSSBSSProcess/io-char/timer_queue.c
