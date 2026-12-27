@@ -510,6 +510,11 @@ struct CRecorderMessage {
     unsigned short m_parameter;
 };
 
+struct CRecorderWorkerEvent {
+    char m_0[22];
+    CRecorderMessage m_message;
+};
+
 class CRecorderReader {
 public:
     CRecorderReader();
@@ -545,6 +550,7 @@ public:
     virtual ~CInfotainmentRecorderDevImpl();
     int openConnection() __asm__("FUN_084dbff8");
     void initVersions() __asm__("FUN_084dc0a4");
+    void processWorkerEvent(const CRecorderWorkerEvent &event) __asm__("FUN_084dc144");
     void talkToRM(CRecorderMessage *message) __asm__("FUN_084dcbf0");
     void sendEntry(unsigned short functionId, CMostPayload *payload) __asm__("FUN_084dcc8c");
     void processSet(const CRecorderEvent &event) __asm__("FUN_084dccf4");
