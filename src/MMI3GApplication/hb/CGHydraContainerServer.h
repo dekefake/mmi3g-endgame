@@ -37,7 +37,7 @@ private:
 
 class CGTraceCheck {
 public:
-    CGTraceCheck(const CGTraceInfo *const &info, int level, int line, const char *condition) : m_info(info), m_level(level), m_line(line), m_condition(condition) {}
+    CGTraceCheck(const CGTraceInfo *const info, const int level, const int line, const char *const condition) : m_info(info), m_level(level), m_line(line), m_condition(condition) {}
     void log(const char *format, ...) __asm__("FUN_080b5b98");
 
 private:

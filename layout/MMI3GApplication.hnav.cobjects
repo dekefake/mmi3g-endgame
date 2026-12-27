@@ -6260,6 +6260,7 @@ split src/MMI3GApplication/nav/CFeatureDescription_constraints.cc
 split src/MMI3GApplication/nav/CSpeechGrammar_load.cc
 split src/MMI3GApplication/nav/CGTerrainController_layers.cc
 split src/MMI3GApplication/nav/CGTrailController_list.cc
+split src/MMI3GApplication/nav/CGTrailController_pushTrackpointUpdate.cc
 split src/MMI3GApplication/nav/CGTrailController_updates.cc
 split src/MMI3GApplication/nav/CGdbTileSetIterator_tiles.cc
 split src/MMI3GApplication/nav/readRawRoutePoint.cc

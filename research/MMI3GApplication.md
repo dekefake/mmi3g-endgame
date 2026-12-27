@@ -3733,7 +3733,6 @@ Parked functions, each complete in logic; the differences are what is left after
 ## Navigation atlas, trail, terrain and gdb (`nav/`, 0x8ca0000-0x8caffff)
 
 - Trail and terrain (`CGTrailController.cc`, `CGTerrainController.cc`):
-  - `08ca1bf8` `pushTrackpointUpdate` (7 lines): `const int isSync` fixes the load-before-store diff, leaving only `r10`/`r11` swapped between `&pushInfo` (4 refs / 130 insns) and `&cgTraceLog` (3 refs / 48 insns). Ruled out: store orders, slot reference, `const CGTraceInfo *info` subsets, `const` on all params, `if`/`else` layouts, `-fno-gcse`.
   - `08ca16d4` `requestGetSingleContainer` (-16 +15): the firmware keeps `&accessor` in `r9` from the block's start. Ruled out:
     references, pointers, inline setters, destructor forms.
 - Gdb (`CGdb*.cc`):
@@ -3923,7 +3922,7 @@ Differences are the number of instructions of the best draft that differ.
   firmware keeps the position in `r13`/`r11` and both fixed y values in `r12`/`r8`, and spills the entry pointer and both bit
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
-- Swept without a match over `08c7c970`, `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `08f21308`, `09287888`, `092b0fe4`,
+- Swept without a match over `08c7c970`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `08f21308`, `09287888`, `092b0fe4`,
   `092b38f0`, `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
 - `08d57f54` (plots a `CGManeuverTile`): 7 lines, one thing. For the slip roads the firmware loads `m_streets` and `m_nodes` for the end
