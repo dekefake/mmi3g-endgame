@@ -5929,6 +5929,7 @@ split src/MMI3GApplication/isdb/CGdbMrdWay.cc
 split src/MMI3GApplication/isdb/CGdbMrdWay_process.cc
 split src/MMI3GApplication/isdb/CGdbRouteAdministration.cc
 split src/MMI3GApplication/isdb/CGdbRawRoute.cc
+split src/MMI3GApplication/isdb/CGdbRawRoute_checkEntryAndExitConsistency.cc
 split src/MMI3GApplication/isdb/CGdbRawRoute_getConvRoute.cc
 split src/MMI3GApplication/isdb/CGdbRouteTile.cc
 split src/MMI3GApplication/isdb/CGdbRouteTile_create.cc
