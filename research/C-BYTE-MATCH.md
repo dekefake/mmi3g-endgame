@@ -14250,3 +14250,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `else` of `if (data)`); a plain zero takes the constant's register (`xacFillCenterTables`).
 - **A frame pointer copy (or another free instruction) that fills the delay slot of a call where ours has an argument load**: try `const` on the callee
   (`CWhereAmI::describeAhead`).
+- **Two parameters or a parameter and a trace context swap callee-saved registers**: name the assertion's line (or another late literal) in a
+  local set at the top of the function; the extra pseudo shifts the allocation order (`CGFileResource::create`).
+- **A field loaded once and used as `unsigned short` in some tests and zero-extended in others**: the getter returns, the local is and the inline takes
+  `const unsigned short &` (`tmcSetEventFlags`). A flag stored into a bit field as `x ? 1 : 0` keeps the shift count's load early.
