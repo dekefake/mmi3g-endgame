@@ -95,3 +95,8 @@ CSwdlString CSwdlString::trimmed() const
     result.mString.trim();
     return result;
 }
+
+bool CSwdlString::isWide() const
+{
+    return !mString.isASCII();
+}

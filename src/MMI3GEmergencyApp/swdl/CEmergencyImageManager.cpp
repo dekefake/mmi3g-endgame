@@ -374,7 +374,7 @@ void CEmergencyImageManager::readOldImages(CSwdlVector<SMetaInfoImage>& images)
     file.openDirectory(directory);
     CSwdlString name;
     CSwdlString type;
-    while (file.readDirectory(name, type))
+    while (file.readDirectory(name, &type))
     {
         if (!(type == "FILE"))
         {

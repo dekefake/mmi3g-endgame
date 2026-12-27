@@ -712,7 +712,7 @@ Int32 CEmergencySwdlDevCtrl::saveDirectory(CSwdlString const& path, UInt32 addre
     directory.openDirectory(path);
     CSwdlString name;
     CSwdlString type;
-    while (directory.readDirectory(name, type))
+    while (directory.readDirectory(name, &type))
     {
         if (type == "ERR")
         {

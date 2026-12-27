@@ -11,6 +11,8 @@ private:
     Int32 mWidth;
 
 public:
+    static CSwdlString const sSeparator;
+
     CSwdlString();
     CSwdlString(char const* pString);
     CSwdlString(CHBString const& string);
@@ -33,6 +35,10 @@ public:
     CSwdlString toUpper() const;
     CSwdlString replace(char from, char to) const;
     CSwdlString replace(CSwdlString const& from, CSwdlString const& to) const;
+    void setNarrow();
+    void setWide();
+    bool isWide() const;
+    WChar getCharacter(UInt32 position) const;
     CSwdlString& setDecimal(bool decimal);
     CSwdlString& setWidth(Int32 width);
     Int32 charAt(Int32 position) const;
