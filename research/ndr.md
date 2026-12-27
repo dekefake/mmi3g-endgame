@@ -523,8 +523,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   first size case before the type stubs and the second after them. All 120 orders of the value-type cases score
   the same; inline switches and `?:` tried. Draft: `CHfsNodes_idNodeWrite.cc` (needs
   `int write(int off, const char *buf, int n, iofunc_attr_t *a)` in `CIDNode`, as declared).
-- HFS `read_ID` (0x8084dcc, the file read; `src/ndr/park/CHfsNodes_readFile.cc`): 168 of 298. The size is
-  `msg->i.nbytes < (attr->nbytes - offset) ? msg->i.nbytes : (...)` (the macro, no temporary); the block order differs.
 - `CDirNode::segment` (0x8086064, copies one `[A-Za-z0-9_$]` path segment): 59 of 62 with separate null tests and
   the letter tests as one `(... || ...) != 0`; register allocation only (the original keeps the pointer in r9 and
   saves it, ours uses r3).
