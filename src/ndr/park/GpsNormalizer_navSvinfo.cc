@@ -2,7 +2,6 @@
 void GpsNormalizer::navSvinfo(const UbxFrame *f)
 {
     short ok = 1;
-    int q;
     UbxNavSVINFO msg(f->payload, f->len);
     setTime(21, getLong(msg.m_data));
     m_data.m_satValid = ok;
@@ -27,20 +26,20 @@ void GpsNormalizer::navSvinfo(const UbxFrame *f)
         m_data.m_residual[i] = msg.prRes(i);
         if (m_data.m_x8a[i] > 90 || m_data.m_x8a[i] < 0 || m_data.m_xaa[i] > 359 || m_data.m_xaa[i] < 0)
             m_data.m_used[i] |= 0x80;
-        q = msg.m_data[12 * i + 11];
-        if (q > 0)
+        int q0 = msg.m_data[12 * i + 11];
+        if (q0 > 0)
             m_data.m_x2a++;
-        q = msg.m_data[12 * i + 11];
-        if (q > 2)
+        int q1 = msg.m_data[12 * i + 11];
+        if (q1 > 2)
             m_data.m_satQ3++;
-        q = msg.m_data[12 * i + 11];
-        if (q > 3)
+        int q2 = msg.m_data[12 * i + 11];
+        if (q2 > 3)
             m_data.m_satQ4++;
-        q = msg.m_data[12 * i + 11];
-        if (q > 4)
+        int q3 = msg.m_data[12 * i + 11];
+        if (q3 > 4)
             m_data.m_satQ5++;
-        q = msg.m_data[12 * i + 11];
-        if (q == 7)
+        int q4 = msg.m_data[12 * i + 11];
+        if (q4 == 7)
             m_data.m_satQ7++;
         if (m_data.m_used[i] & 1) {
             if (m_data.m_used[i] & 8) {

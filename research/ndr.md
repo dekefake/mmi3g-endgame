@@ -408,6 +408,11 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the frame but not the compares; struct and pointer forms of the message, uchar/short temporaries and store orders tried. Moving it into
   `GpsNormalizer.cc` also moves `UbxNavSVINFO`'s D1 mapping there from `UbxMessage.cc`. `navTimeutc` is in its own file
   because `handleNav` picks r7 for one tail call with only `navTimeutc` added to the unit; it belongs there with `navSvinfo`.
+  The draft is at 186 lines off (from 204): `navTimeutc`'s flags with `-fno-inline`, which gives the destructor call instead of an
+  inlined one, and an own `int` for each of the five quality reads. No change from `int` or `short` locals for the elevation, flag
+  and satellite bytes, the forms of the loop head, `x = x + 1` and the flag tests. Worse: chained zero stores or a zero variable
+  (one zero register as in the original, but 209 or more), locals for the other three fields, `if`/`else` arms that repeat the
+  counters or the sum, the four range tests split up.
 - The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 4 of 222 with the `switch` in the order 0, `default`, 1, the high
   nibble arm first and `n++` ahead of the store. Left: the two flags of the first `' '`/`'\b'` test have r3 and r5 swapped, so the original
   used r3 for something before it. Declaration orders, `c`'s type and scope, forms of the `case 0` body, `break` for `continue` and
