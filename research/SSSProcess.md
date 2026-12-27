@@ -67,7 +67,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   The empty-name arm jumps past the free, so the free belongs to the arm that allocates and there is no `path = 0`; written that way `path`
   keeps a register (priority .159, it has to fall below .117) and 30 lines differ. 725 forms of helper, free and guard and 12 flags do not lower it.
 
-- `Spellm_TwoListMatch_Step2` (`080d9d70`, spellm): exact size (1960, down to 154 of 980 halfwords). Chaining `tlm->positions = tlm->rows = tlm->bitPositions = 0;`, `row = -1; bitpos = 0; value = -1; first = 1; scores = tlm->scores;`, `if (tlm->nrows == tlm->maxRows)`, and splitting `bitpos += bits[code];` before `skipLow2` fixes `row` (r13) and `bitpos` (r12) at exact size; remaining are `code`/grown-list bases r8/r9 swap (`code` has 26 refs vs 32 needed), `Step1` `spellm` r8->r11 copy, store order at `0x48a`, and row compare at `0x59c`. Ruled out: duplicating `add` tail or whole `add` block, `for (;;)` skip/outer loops, `Step1` local `sp` copy/`void *` arg, `u32`/`u8` `code`, duplicating `readHigh`/`readLow`. Draft in the handoff as `Spellm_TwoListMatch_Step2.c`
 
 ### Near misses
 
