@@ -14329,3 +14329,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   twice, `if (!jobs) GN_ASSERT(...); if (!jobs) return 0;`. The jumps are threaded, only the reused zero is left of the second test (`insertJob`).
 - **A frame 4 bytes larger with an unused word between two objects**: an empty class, `GN_DEBUG();` or `CGnTraceNull trace;`, at that place
   (`CHeapManagement::allocate`). The block of a `return` out of a loop can end up inside the last assertion of the function; it needs nothing special.
+- 16 unused bytes between two assertion records: an assertion whose test is always true for its type
+  (`if (!(size >= 0)) GN_ASSERT(...)` on an `unsigned`) emits no code but keeps its stack slot.
+- An argument that is copied to `r4` in the prologue instead of staying in `r5` until the call: assign the result back to the
+  parameter (`size = align(size)`) instead of a new local.
