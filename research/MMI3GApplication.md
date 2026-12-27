@@ -3618,8 +3618,6 @@ Parked functions, each complete in logic; the differences are what is left after
 - `083013f4` `CSecDriver::retrievePhoneme(name, phoneme)` (-4 +3): the firmware sets a zero register before `phoneme.clear()`,
   tests the loop entry with it and reuses it for the entry name; ours tests `count` with `cmp/pl`. Ruled out: locals initialised
   early, do-while, a second index, a const table reference, nested ifs.
-- `08303f70` `CSecDriver::streetName` (-4 +4): `mov r9,r4` and `mov r1,r5` swap around the call for the two
-  `name.append(secTextContent(...))`. Ruled out: inline helpers, locals, reference casts, `append` return types.
 
 ## Navigation atlas, trail, terrain and gdb (`nav/`, 0x8ca0000-0x8caffff)
 

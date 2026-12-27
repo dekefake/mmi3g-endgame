@@ -15301,3 +15301,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   reloading it): `-Os` code hoisting, which only sees loads into pseudos. `list[index]` with `int &index` loads straight
   into `r5` and is not hoisted; read it through an inline helper with a by-value `int` in both arms. It also takes one
   reference off `index`, which can flip its register with a neighbour (`CHBDmsSqlServiceImpl::appendQuery`, 35 to 0).
+- **`mov r9,r4` and `mov r1,r5` swapped around one call, the source order of the rest equal**: sched2 breaks a priority tie
+  by the number of dependents (`-fsched-verbose=6`, forward dependences), and the copy out of `r1` has one more when the
+  next statement loads `r1` again. A callee that returns 64 bits sets `r1` itself and takes that dependent away: declare
+  it `long long` (`CSecText::append`, seen in `CSecDriver::streetName`; every other user still matched).

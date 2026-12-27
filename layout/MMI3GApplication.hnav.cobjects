@@ -11740,3 +11740,4 @@ split src/MMI3GApplication/swdl/CSwdlIniFile_findModule.cc
 split src/MMI3GApplication/nav/CRGJunctionSymbols_crossing.cc
 split src/MMI3GApplication/media/CMediaKeyEventDispatcher.cc
 split src/MMI3GApplication/dms/CHBDmsSqlServiceAppendQuery.cc
+split src/MMI3GApplication/nav/CSecDriver_streetName.cc
