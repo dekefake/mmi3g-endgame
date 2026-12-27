@@ -503,8 +503,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
 - The id dump (0x8048f8c): 115 of 378, the first loop matches with `objAt` in a local before `add` and the
   container sort behind `if (... == 0) goto skip;`; the container and listener loops keep `o`/`key` in r9/r11
-  where the original shares r8 between `o` and the member list. `CThreadSupervision::threadInit` (0x8049870):
-  130 of 170, a permutation of the callee-saved registers over the whole loop.
+  where the original shares r8 between `o` and the member list.
 - The timer list's `release` (0x8043d30): 1 of 31 with `CTimeAccess.cc` built `-fno-rerun-cse-after-loop` (the rest of
   the unit matches with and without it; without it 25): `int ret = 0; int unique = 1; for (...) unique &= -(*handle !=
   *mData[i].handle); if (unique) { *handle = -1; ret = 1; } return ret;`. Left is the counter start, `mov r0,r2` from
