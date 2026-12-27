@@ -15005,3 +15005,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - **A stack argument loaded at entry and stored straight into a frame slot of its own** (`mov.l @(44,r14),r0; mov.l r0,@(4,r14)`, ours reads the
   argument slot at each use and has a frame one word smaller): the parameter is `const` (`HfsAttr *const a`). Its slot is `RTX_UNCHANGING_P`, so reload
   ignores the equivalence, while local-alloc has already halved its priority (ndr's `CIDNode::read`, 54 to 0).
+- **Two call-saved registers swapped by a near tie of `floor(log2(refs)) * refs / live length`**: print both lengths from the `lreg` dump for every variant, not only
+  the difference of the output. Most rewrites leave them alone, and the numbers show at once which place counts for one register and not for the other. A
+  value set twice with a constant start counts double, so one more instruction in the loop (an empty `__asm__ ("");`) tips it (`updateWayPoints`, 11 to 0).
