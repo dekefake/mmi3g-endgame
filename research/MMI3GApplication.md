@@ -4399,9 +4399,6 @@ Differences are the number of instructions of the best draft that differ.
   Ruled out: a size by value (adds a `memcpy`), members and helpers for the comparison.
 
 - Raw route (`CGdbRawRouteContent*.cc`):
-  - `08ca9820` find vector by id or nearest position (-68 +65): the first `return start` has its own jump and the two returns of the
-    neighbour loop keep `mov r7,r0` out of the branch's slot; the count is in `r2`. The nearest search counts in `start` itself.
-    Ruled out: inline predicates, an index variable, nested ifs, eight flags (`-fno-cse-follow-jumps` gives -53 +52).
   - `08cafe50` `CGdbCluster::loadTile` (-32 +34): `this` and the tile entry swap `r9`/`r10`; `size = 50000` is stored ahead of the kind
     test, yet the kind is read again for the next one. Ruled out: ternary, `switch`, inline size helpers, a separate null test after the check.
   - `08ca1870` `CGTrailController::addUpdateBounds` (-6 +6): only the register that holds `last` before it goes to the stack differs (`r8`,
