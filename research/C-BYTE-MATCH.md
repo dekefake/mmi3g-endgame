@@ -13604,3 +13604,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **One swapped store pair that no statement order fixes**: sched2 ranks equal priorities by the number of dependent insns, and a store
   counts every later store it may overlap. Members inherited from a base class overlap members of the derived class for GCC, members of
   one class don't. Move the fields between base and derived class (`CLimFilter::setEntries`, `m_number` and `m_type`).
+- **A load from read-only data (`d_0987…`) and a store or constant load near it swapped**: declare the object `const`. Loads through a
+  non-const `extern` depend on the earlier stores and pull them forward in sched2, loads of a `const` one don't (`CLim::work`, the `CLim`
+  constructor, both with the configuration at `098749e8`).

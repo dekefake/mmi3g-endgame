@@ -6498,6 +6498,7 @@ split src/MMI3GApplication/nav/CLimSelectionCriteria.cc
 split src/MMI3GApplication/nav/CLimSdsPrepare.cc
 split src/MMI3GApplication/nav/CLimNewTrip.cc
 split src/MMI3GApplication/nav/CLimDetailGet.cc
+split src/MMI3GApplication/nav/CLim_ctor.cc
 split src/MMI3GApplication/nav/CLimCountGet.cc
 split src/MMI3GApplication/nav/mmi_most_routen.c
 split src/MMI3GApplication/nav/mmi_most_context.c
