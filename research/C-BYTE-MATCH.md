@@ -14001,3 +14001,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Loop registers that all avoid a free scratch register, and a pointer used in the loop that lost its priority order**: the original had insns there that
   vanished later. Empty `__asm__` statements clobbering that register at the top of the loop body do both; add them one at a time, each also lengthens
   the lives around it by one insn (`DialUp_GetGPRSContext`, four).
+- **A constant hoisted into a scratch register that ours reloads, while a call address does the opposite**: bind the constant (`register int mask __asm__ ("r3")`)
+  and set it through `__asm__ ("" : "=r" (mask) : "0" (~0x40), "r" (max));` after the first call, then empty cse's table (`"X" (0)`), so that the first
+  call's address dies at that call and the loop's own is reloaded. `__asm__ ("" : "+r" (c)); return c & mask;` keeps `c` as the `and`'s
+  first operand (`AT_strtoul`).

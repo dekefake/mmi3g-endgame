@@ -449,15 +449,6 @@ rounds, counted from the entries and from the job lists, score files and drafts 
 (`rcount.py`, `tag.py`), reach 3. DeviceData_Init stays untagged: its draft never compiled, so the sweeps that list
 it scored nothing; it was not started this round.
 
-- AT_strtoul (08117080, C in out/drafts/AT_strtoul.c, 6 of 216 aligned lines): a 24-bit BSD strtoul with `flags` (1 unsigned,
-  2 neg, 4 overflow, 8 any), `lim = 25` set after `cutoff` and a toupper helper returning `int`. Left: `~0x40` gets r3
-  in the original and the in-loop `__udivsi3_i4` address is reloaded, ours the other way round. Both are 2 refs, so
-  the shorter life wins, and loop.c hoists in insn order: the original's `~0x40` must miss the first loop pass
-  (threshold * savings * life < insn count) and move in the second, after the udiv address. That needs 64 to 70 real
-  insns in the loop at the first pass (`-dL`), ours has 52; duplicated arms that crossjump again give 55 to 62, but the
-  62 one changes the registers. A literal 25 is not hoisted (its register is shared across blocks).
-  Also ruled out: a mask local with or without an empty `+r` asm (it takes a callee-saved register and spills `endptr`),
-  the mask bound to r3 (right size, `c` and `d` swap r6/r7, 28 to 37 lines), r3 clobbered before the mask, a `goto` loop.
 - **Hard-parked.** Rounds a6, a7, a8, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_ProcessResponseOK (0812c620, 6562 halfwords): this entry is really sPhone_ProcessResponse (its own
   `sPhone_ProcessResponse(): ...` strings: NULL checks, ResponseMgr_GetRespStruct/Remove, NOK call when
   `resp->reason != 0`) with sPhone_ProcessResponseOK inlined (`sPhone_ProcessResponseOK(): ...` strings and its

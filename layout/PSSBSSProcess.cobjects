@@ -71,6 +71,7 @@
 080ad28c src/PSSBSSProcess/BasePlugin_Exec.c
 080b01cc src/PSSBSSProcess/dproto_DecodeStream.c
 080b0fac src/PSSBSSProcess/dproto_Decode.c
+08117080 src/PSSBSSProcess/AT_strtoul.c
 08135668 src/PSSBSSProcess/sPhone_GcfMsgMgr_Call_DiagExecuteCB.c
 0813ce14 src/PSSBSSProcess/sPhone_ResponseCallback.c
 08141828 src/PSSBSSProcess/sPCtrl_Connect.c .rodata=08337438
