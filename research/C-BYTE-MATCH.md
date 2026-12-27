@@ -15023,3 +15023,8 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   (`082785b0`).
 - **A value stored through a reload register that the next statement needs**: the store comes first in the source (`after = ...;` in front of
   `rest = count - 10;`), so the same register is free for it (`082785b0`).
+- **A loop pointer that starts at the struct and adds the member offset in each round, where the original starts at `&s.m_links[0]`**: no
+  `link = &s.m_links[i]`. Write `s.m_links[i].m_flags` at each use and keep only the flags in a local (`082475bc`).
+- **`mov rA,rB; shlr2 rB; ... mov #3,r1; and r1,rB` where ours computes in `r0`**: the word is read from memory again in the source and gcse
+  turns the second read into a copy. Mix a local (`flags`) and an accessor on the element (`s.m_links[i].isOpenForward()`) per use; which use
+  takes which form also decides the last register swap (`082475bc`, by script over all combinations).
