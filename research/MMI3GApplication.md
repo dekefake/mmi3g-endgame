@@ -3668,7 +3668,6 @@ Parked functions, with the best attempt and what was ruled out:
 - `08264e30` (`CTmcTrackLocationTables`, select tables by country): only four branches differ: the firmware leaves the slots of the two
   regional tests of each loop empty, ours fills them with the first instruction of the target. The loop body starts with a reference to the
   iterator's record. Ruled out: `continue`, accept flags, `?:`, inline helpers, negated `isEmpty`, single compiler passes switched off.
-- `08268764` (`CTmcTextDecoder`, write a location name): 149 of 151, 45 lines (test `left <= 1 || tmcLocationName(...)` with the failure first, one `status` returned at the end and stored as the first text byte); the firmware copies the request argument to a local stack slot, a changed parameter does not do it.
   Ruled out: a second pointer local, single and early returns.
 - `0826f300` (`xacBuildVectorTree`, collect the vectors at a node, then the null vectors, with two inline helpers): 1502 of 1506, frame equal,
   everything before the null-vector helper equal except delay slots. Shapes that hold: `short level` as the sixth parameter, option bits 0-4

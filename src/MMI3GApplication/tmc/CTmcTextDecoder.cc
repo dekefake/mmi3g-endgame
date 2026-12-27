@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin-memset */
-/* asmtree-syms: memset=0x0804b7cc strlen=0x0804cc08 strncpy=0x0804b1ac strcpy=0x08048cd0 __udivsi3_i4=0x0804a33c */
+/* asmtree-syms: memset=0x0804b7cc strlen=0x0804cc08 strncpy=0x0804b1ac strcpy=0x08048cd0 __udivsi3_i4=0x0804a33c memmove=0x0804929c */
 #pragma interface
 #include "CTmcTextOutput.h"
 #include "tmcLogic.h"
@@ -74,6 +74,10 @@ int equalsLanguage(const char *first, const char *second) __asm__("FUN_08e859ca"
 unsigned tmcKindSpeed(int kind) __asm__("FUN_0824b5e4");
 int tmcSendCommand(int channel, STmcCommand *command, int size, int priority) __asm__("FUN_0825f024");
 const char *tmcActionName(int action) __asm__("FUN_08268724");
+
+int tmcNumberText(unsigned number, char *text, int size) __asm__("FUN_0824da68");
+int tmcLocationName(int country, int table, int location, char *name, int size) __asm__("FUN_08277504");
+extern "C" void *memmove(void *destination, const void *source, unsigned size);
 
 static inline unsigned travelTime(unsigned length, unsigned speed)
 {
@@ -266,6 +270,68 @@ static inline int isMark(char value)
     if (value == 2)
         return 1;
     return 0;
+}
+
+int CTmcTextDecoder::writeLocation(STmcTextOutput *output, int country, int table, STmcTextRequest *const request, int *remaining,
+                                   int location, int kind, int number)
+{
+    STmcTextRequest *target = request;
+    int status = 0;
+    char text[256];
+    if (!output->m_sink) {
+        status = -8;
+    } else {
+        status = 0;
+        if (location) {
+            char *result = 0;
+            char *prefix = 0;
+            char *position = text;
+            unsigned left = sizeof(text);
+            text[0] = 0;
+            if (number >= 0) {
+                int length = tmcNumberText(number, text + 1, sizeof(text) - 1);
+                if (length > 0) {
+                    if (isMark(position[1])) {
+                        prefix = position + 1;
+                    } else {
+                        *position = 1;
+                        prefix = position;
+                    }
+                    left -= length;
+                    left--;
+                    position += length;
+                    position++;
+                    if (left > 1) {
+                        *position++ = ' ';
+                        *position = 0;
+                        left--;
+                    }
+                }
+            }
+            if (left <= 1 || tmcLocationName(country, table, location, position + 1, left - 1)) {
+                target->m_status = -1;
+            } else {
+                char *name;
+                if (isMark(position[1])) {
+                    name = position + 1;
+                } else {
+                    *position = 1;
+                    name = position;
+                }
+                result = name;
+                if (prefix && *prefix == *name) {
+                    memmove(prefix + 1, prefix, name - prefix);
+                    result = prefix + 1;
+                }
+            }
+            if (!result) {
+                text[0] = 0;
+                result = text;
+            }
+            status = output->m_sink->write(target, remaining, output->m_size, result, kind);
+        }
+    }
+    return status;
 }
 
 int CTmcTextDecoder::writeText(STmcTextOutput *output, STmcTextRequest *request, int *remaining, unsigned short id, int kind)

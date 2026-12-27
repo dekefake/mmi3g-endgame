@@ -15062,3 +15062,5 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - **A zero kept in a callee-saved register that the firmware reloads at each store, `-fno-gcse` no help**: it is the 0 passed to an
   inline helper's `int` parameter (`xacHasPart(parts, 0)`), and later zeros reuse it. Look up the register's setter in `.lreg`, then write
   that call out (`parts & 1`, `xacFillPoiTables`, 11 to 0).
+- An argument copied at entry to its own stack slot although it is never changed: the parameter is `T *const p` and the
+  function works on `T *q = p;`. Without the `const` the copy is propagated away and the argument's own slot is used.
