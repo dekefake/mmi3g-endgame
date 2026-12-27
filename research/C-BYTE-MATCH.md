@@ -13826,3 +13826,23 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `mov #16,rX; add r15,rX` and an unfolded `(r15+16) - r15` in a length: the buffer address is a variable (`char *d = q.data`) set after the `switch`,
   and the length is summed as `extra + size + (d - (char *)&q)`; folded or reordered sums give other registers.
 - Two compares of `errno` after one `__get_errno_ptr` call: declare it `__attribute__((const))`.
+- **A `mov #0` argument right after a 32-bit value argument** is that value passed as `unsigned long long`: `skip(ea + 0xb0)`, not `skip(ea + 0xb0, 0)`.
+  Only the 64-bit form computes the sum in a register of its own and moves it to the argument.
+- **A tested call result stored as zero** (`if (stat() == 0) { ...; mov.l r0,@(20,r13)`): the zero is a 32-bit member of its own (`size[1] = 0`);
+  a 64-bit store loads a fresh `mov #0`.
+- In SjLj code `T *const p` on every pointer parameter whose member or value is passed on moves the argument loads ahead of the call-site
+  store and computes `&p->m` directly in the argument register.
+- A second stack slot with a copy of `&obj.m` is `if (x.buf) delete[] x.buf;` on a local object, or a smart pointer whose overloaded `operator&` was inlined.
+  A `void` virtual instead of `int` changes the registers of the next call.
+- Two loads of the same stack argument in one block: a plain parameter that got no register. Don't add a local for it.
+- `mov.w` from a member whose neighbour is 4 bytes away: an `int` member narrowed at its use.
+- Byte stores that the scheduler moves freely are struct members; stores kept in order are `*p++`.
+- A block-local copy of `this` comes from small `static inline` helpers that take the object pointer; a push-buffer write without one is a macro.
+- A shared exit (`goto out`) makes the early exit the fall-through without `__builtin_expect`.
+- `tst; movt; xor #1` ahead of other set-up is `bool b = to_bool(x)` with `if (x == 0) return false; return true;` in the inline.
+- An `add` that is renamed after a compare but scheduled before it was if-converted from `else x += k;`.
+- An address kept in one callee-saved register across the joins after a loop is a loop invariant: that code is inside the loop,
+  `for (;;) { if (c) { ... } else { ...; return 0; } }`.
+- A bound recomputed at the bottom of a loop is one insn too cheap to hoist: `(len & ~3u) / 4`. `if (i < n) { again: ...; i++; if (i < n) goto again; }`
+  keeps `i * size` from being strength-reduced.
+- Check the argument registers on every path into a call that crossjumping merged: a near-miss draft can pass the wrong value there.

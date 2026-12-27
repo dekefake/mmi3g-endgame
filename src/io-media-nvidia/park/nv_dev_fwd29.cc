@@ -30,9 +30,8 @@ int fo_dev_a9e0(fo_dev *const d, fo_buf *b, int x, int y, unsigned pos, unsigned
     r->end = e;
     r->cur = r->start;
     hr = fo_aq_put(d->b, r);
-    if (!NV_FAILED(hr)) goto ok;
-    return hr;
-ok:
+    if (NV_FAILED(hr))
+        return hr;
     r->done();
     return hr;
 }

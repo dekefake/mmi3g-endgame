@@ -47,7 +47,7 @@ struct NvG {
     int x344;
     int x348;
     int x34c;
-    unsigned x350 __attribute__((may_alias));
+    unsigned x350;
     char pad354[8];
     unsigned long long x35c;
     char pad364[0x214];
@@ -69,7 +69,8 @@ int nv_src_g_seek_time(NvG *s, long long t, long long *out)
     unsigned long long pos;
     if (s->x588 && s->x350) {
         unsigned idx;
-        long long tt = ms_to_100ns(s->x338) + t2;
+        long long tt = ms_to_100ns(s->x338);
+        tt += t2;
         int r = nv_g_index(s->index, s->x350, tt, &idx);
         if (NV_FAILED(r))
             return r;
@@ -77,7 +78,7 @@ int nv_src_g_seek_time(NvG *s, long long t, long long *out)
     } else {
         if (__builtin_expect(!s->x350 || !s->x330 || !s->x328, 0))
             return 0x8000000a;
-        pos = s->x35c + t2 * s->x328 / s->x330 * s->x350;
+        pos = t2 * s->x328 / s->x330 * s->x350 + s->x35c;
     }
     int r = nv_g_seek(s->demux, pos);
     if (__builtin_expect(NV_FAILED(r), 0))
