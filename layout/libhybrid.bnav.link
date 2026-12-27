@@ -511,7 +511,6 @@ cflags inffast -Os -fno-function-sections
 cflags trees -Os -fno-function-sections
 cflags compress -Os -fno-function-sections
 cflags adler32 -Os -fno-function-sections
-park hgBitmapScan 0000819c 00008404 bitmapfont
 name vgDrawPath 0002990c
 name vgiRadialSpan 00035b64
 name vgiRasterCoverage 0003f774

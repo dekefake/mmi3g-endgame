@@ -2,8 +2,8 @@
 
 Hybrid Graphics' Java binding library (`lsd/libhybrid.so`): the `fi.hybrid.a2dg` and `fi.hybrid.hwg` natives and
 the 2D/OpenGL ES engine behind them. `make libhybrid hnav` and `make libhybrid bnav` are byte
-identical. Everything is C except `vgDrawPath`, `vgiRadialSpan` and `vgiRasterCoverage` on both, `hgBitmapScan` on the
-Basic, and the engine's constant tables, which come as asm from the firmware file.
+identical. Everything is C except `vgDrawPath`, `vgiRadialSpan` and `vgiRasterCoverage` on both, and the engine's
+constant tables, which come as asm from the firmware file.
 
 ## The Basic's build
 
@@ -17,7 +17,7 @@ same sources with another graphics backend. Files both compile are in `src/libhy
 | only on the Basic | 175 | 34344 |
 | only on the High | 20 | 0 (6112 on the High) |
 
-- The Basic has 1369 functions (1365 in C), the High 1214 (1211). 7 of the 51 changed functions differ only in `.bss`
+- The Basic has 1369 functions (1366 in C), the High 1214 (1211). 7 of the 51 changed functions differ only in `.bss`
   offsets and share their source.
 - `name <symbol> <address>` lines in a link description give the addresses of symbols still in asm, so a shared source
   needs no `__asm__("FUN_...")` label with one firmware's address. A name also exported by a linked library must not be
@@ -36,12 +36,6 @@ same sources with another graphics backend. Files both compile are in `src/libhy
   `compress`, `adler32` at `0x4a2d8`-`0x4dcc8`) is the unchanged upstream source, `$GCC_3_3_QNX` `-Os
   -fno-delayed-branch` without `-fPIC` and `-ffunction-sections`, fetched into `.cache` by the build.
 - `.comment` opens with a `GCC: (GNU) 3.3.5 (qnx-nto)` entry ahead of the three 3.4.4 ones.
-
-Parked: `hgBitmapScan` (`0x819c`, 616 bytes) is spliced into `bitmapfont.c`'s object from the firmware file (the `park`
-line of the link description); its C is there and has the right length. Only `tag[4] = 0;` differs: the original has the
-zero in `r2` and the address in `r1`, ours the other way round. Ruled out: declaration order, a struct or a longer buffer
-for the tag, other `char` types, a zero from a variable, a pointer to the tag, inline read helpers, `while`, `goto` and
-`else` loop shapes, `return` for `break`, and the functions compiled before it.
 
 ## The High's build
 
@@ -391,7 +385,8 @@ Fourteenth pass (the twelve entries without a draft; drafts in out/wip/hyb14/d):
   Seen since: elements 3 and 6 have no store before the clean at all and the address of their one store is computed at
   that store, the six reread elements keep their address in a register or a slot from the copy on; whether the cleaned
   value is stored as a float or as the integer follows from where that address ended up, not from the source. The
-  alias rules that gave the same split in `vgmatrixinvert.c` (pointer set twice, named members) are untried here.
+  pointer set twice of `vgmatrixinvert.c` does not give the split here, neither in the copy, the affine row nor the clean
+  (all collapse to one form, 17 instructions worse); its named members are untried.
 
 Fifteenth pass (stroker, soft-float, VGU, keyed cache; drafts in out/drafts):
 - Stroker (`VGIStroker`, context block at `0xfc`..`0x224`), one file per function: `vgstrokestart.c` (`0x3a2a8`), `vgstrokeend.c`,
