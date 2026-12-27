@@ -1525,18 +1525,11 @@ they wait for a separate agent with a fresh approach.
   `nv_fs_mem.cc`) and `FsFile` (0x82b82b8, `nv_fs_file*.cc`, dtors in `nv_strm_buf_dtor.cc`) on top. The `throw(int)`
   readers each have a `cmp/eq #-1` landing pad (`__cxa_call_unexpected`); their LSDAs stay in asm through `-lsda=`.
   `FsFile`'s base init only matches with `const int order` set by a mem-initializer, `FsMem`'s only with a plain
-  assignment. Left in asm: the base and `FsMem` D1/D0 at 0x8183000..0x8183060, and the
-  UDF catch-block users 0x81802e0, 0x8180840 and 0x8180a80 (`nv_udf_find.cc` and `nv_udf_walk.cc` match
-  with `try` around the whole body, `catch (int e) { return e; }` and `__builtin_expect` on the error returns).
-  catch-block user 0x8180140..0x8180a80.
+  assignment. Left in asm: the base and `FsMem` D1/D0 at 0x8183000..0x8183060.
+  The UDF functions (`nv_udf_find.cc`, `nv_udf_walk.cc`, `nv_udf_open.cc`) match with `try` around the whole
+  body, `catch (int e) { return e; }` and `__builtin_expect` on the error returns; `FsFile::skip` takes one 64-bit count.
 - `nv_udf_vds.cc` (`FUN_0817fe60`, CNvUdf volume descriptor scan, `try`/`catch (int)`): `i++` before `loc++` puts
   `r15+64` into r2 so `have_lvd` clobbers it before `have_pd`.
-- UDF entry open 0x8180a80 (the UDF functions in `nv_udf_find.cc` and `nv_udf_walk.cc` match with `try` around the
-  whole body, `catch (int e) { return e; }` and `__builtin_expect` on the error returns).
-- Parked in `park/`: **Hard-parked.** Rounds m3, m5, m6, m8, m9. `nv_udf_open.cc` (0x8180a80: a stack `FsFile` of 0x44
-  bytes, `switch (__builtin_expect(at, 3))`; case 3 loads the `&n->ext` slot twice where the original loads it once
-  and crossjumps the `off` store into the shared tail; store orders, `e = &n->ext`, an `off` variable and the
-  field types don't fix it).
 - `FsFile::Seek` (`nv_fs_file_seek.cc`) aligns the position as `r = t % size; a = t - r;`: the remainder's
   `__udivdi3` and its spilled product come before `a`'s slot, which is the copy the read, `last` and `pos` use.
 - `FsFile::Advance` (`nv_fs_file_advance.cc`) needs the read count as `unsigned long`: as `unsigned` its zero store
