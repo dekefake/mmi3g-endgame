@@ -82,6 +82,7 @@ split src/ndr/CBinaryParser.cc -O2 -fno-gcse -frename-registers -fno-regmove -fn
 split src/ndr/CTextParser.cc -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop
 split src/ndr/CMutex.cc
 split src/ndr/CMutex_init.cc
+split src/ndr/CMutex_timedLock.cc -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb
 split src/ndr/CStorage.cc
 split src/ndr/COutNotify.cc
 split src/ndr/COutBase.cc -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb

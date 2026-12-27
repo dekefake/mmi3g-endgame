@@ -476,9 +476,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the zero in `ret` where ours has `mov #0,r2`, the same as in `TList::removeObj`: cse1 always prefers the constant to a
   pseudo, and later passes do not go back. 695 forms (types, initialisers from `ret`, inline helpers, walking pointer)
   and all pairs of 60 flags give no copy; an address-taken counter gives it but then the loop is not reduced.
-- `CMutex::timedLock` (0x80820b4): 88 of 104; loop hoists `200000000ULL` into callee-saved regs where original
-  reloads it per call and keeps `&pthread_mutex_lock` in r13 (frame 8 bytes). The empty
-  `init` (0x80822e8) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
+- `CMutex::init` (0x80822e8, empty) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
 - `CSemaphore::wait` (0x8081c94, draft `src/ndr/park/CSemaphore_wait.cc`, `sem_trywait` with an errno `switch`, then a 5 s
   `TimerTimeout` and `sem_wait` loop): `unsigned long long ns = 5000000000ULL` in the loop gives the 12-byte frame. The
   original keeps the `r == -1` test after the `EINTR` loop, which ours folds, and does not hoist `errno`'s address.
