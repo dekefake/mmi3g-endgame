@@ -3784,9 +3784,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## HB framework 08080000..080affff
 
-- `08087940` (`addServices`): the original loads the constant 1 into `r11` at the top of the loop and again in the
-  `state() != Reassigning` branch, and stores it as the argument of `setPower(1)`. A flag set to 1 there, as `int` or
-  `bool`, with three forms of the branch, gives no second load.
 - `080a82e4` (array of records): the branch for size 0 reuses the loaded size as the constant 0.
 - `080adb30` (session processing reply, 13 as a member): the flag test survives when an inline `int` helper returns it
   (`int set = 0; if (tag.setCurrentValue(handle)) set = 1; return set;`); left are the thread and queue address locals in swapped

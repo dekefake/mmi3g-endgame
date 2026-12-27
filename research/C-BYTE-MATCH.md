@@ -13608,3 +13608,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   other values out of it, far above the comparison.
 - `mov #-1; negc; tst; subc; add #1` for a flag argument: an inline helper with `if (x()) return 1; return 0;` around an accessor
   that already returns `m != 0`. A `!= 0`, a cast or `? 1 : 0` at the call folds to fewer instructions.
+- A constant 1 stored from a call-saved register that was set to 1 long before is a flag: `bool isNew = true; ... if (isNew == true)`.
+  Compared with a constant, cse knows the flag's value behind the test and uses its register for every later 1; `if (isNew)` does
+  not teach it that.
+- `mov #1,rN` a second time on one path: the flag was cleared in between (`isNew = false` before the inner tests); the dead store
+  goes away, the second load stays.
