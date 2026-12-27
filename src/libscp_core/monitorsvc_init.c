@@ -82,24 +82,23 @@ int ConfigMgr_GetValueString(void *c, const char *section, const char *key, cons
 int StarRec_LL_init(void *ll);
 int GCFParse_Init(void *parser);
 int monitorSvcDeInit(MonitorSvc **pp);
-int SSSMonitor_GetMonitorHandle(MonitorHandle **handle) __asm__("FUN_0001ef2c");
+int SSSMonitor_GetMonitorHandle(MonitorHandle **handle);
 int sCDispatcher_GetRouterHandle(void *disp, void **router) __attribute__((visibility("hidden")));
-int sMonitorSvc_ReceiveThread(void *arg) __asm__("FUN_00018da8") __attribute__((visibility("hidden")));
-int sMonitorSvc_SendThread(void *arg) __asm__("FUN_0001cd04") __attribute__((visibility("hidden")));
-int sMonitorSvc_ReadFileThread(void *arg) __asm__("FUN_00019240") __attribute__((visibility("hidden")));
+int sMonitorSvc_ReceiveThread(void *arg) __attribute__((visibility("hidden")));
+int sMonitorSvc_SendThread(void *arg) __attribute__((visibility("hidden")));
+int sMonitorSvc_ReadFileThread(void *arg) __attribute__((visibility("hidden")));
 
-int sMonitorSvc_CBStart(void *arg, void *msg) __asm__("FUN_0001cb78") __attribute__((visibility("hidden")));
-int sMonitorSvc_CBStop(void *arg, void *msg) __asm__("FUN_0001c9f0") __attribute__((visibility("hidden")));
-int sMonitorSvc_CBSetRouterCallback(void *arg, void *msg) __asm__("FUN_0001c8ec") __attribute__((visibility("hidden")));
-int sMonitorSvc_CBRemoveRouterCallback(void *arg, void *msg)
-    __asm__("FUN_0001c7f4") __attribute__((visibility("hidden")));
-int sMonitorSvc_CBSetConfig(void *arg, void *msg) __asm__("FUN_0001bfac") __attribute__((visibility("hidden")));
-int sMonitorSvc_CBGetConfig(void *arg, void *msg) __asm__("FUN_0001bc00") __attribute__((visibility("hidden")));
-int sMonitorSvc_CBSetMsgEvent(void *arg, void *msg) __asm__("FUN_0001b108") __attribute__((visibility("hidden")));
-int sMonitorSvc_CBReInit(void *arg, void *msg) __asm__("FUN_0001dfb8") __attribute__((visibility("hidden")));
-int sMonitorSvc_CBStartLogToFile(void *arg, void *msg) __asm__("FUN_0001e1c0") __attribute__((visibility("hidden")));
-int sMonitorSvc_CBStopLogToFile(void *arg, void *msg) __asm__("FUN_0001e8c4") __attribute__((visibility("hidden")));
-int sMonitorSvc_CBDeleteLogToFile(void *arg, void *msg) __asm__("FUN_0001ebe4") __attribute__((visibility("hidden")));
+int sMonitorSvc_CBStart(void *arg, void *msg) __attribute__((visibility("hidden")));
+int sMonitorSvc_CBStop(void *arg, void *msg) __attribute__((visibility("hidden")));
+int sMonitorSvc_CBSetRouterCallback(void *arg, void *msg) __attribute__((visibility("hidden")));
+int sMonitorSvc_CBRemoveRouterCallback(void *arg, void *msg) __attribute__((visibility("hidden")));
+int monitorSetConfigCb(void *arg, void *msg) __attribute__((visibility("hidden")));
+int monitorGetConfigCb(void *arg, void *msg) __attribute__((visibility("hidden")));
+int monitorSetMsgEventCb(void *arg, void *msg) __attribute__((visibility("hidden")));
+int sMonitorSvc_CBReInit(void *arg, void *msg) __attribute__((visibility("hidden")));
+int sMonitorSvc_CBStartLogToFile(void *arg, void *msg) __attribute__((visibility("hidden")));
+int sMonitorSvc_CBStopLogToFile(void *arg, void *msg) __attribute__((visibility("hidden")));
+int sMonitorSvc_CBDeleteLogToFile(void *arg, void *msg) __attribute__((visibility("hidden")));
 
 static const char msgGetHandle[] __attribute__((aligned(4))) =
     "monitorSvcInit(): SSSMonitor_GetMonitorHandle() failed.";
@@ -335,7 +334,7 @@ static __inline__ int monitorSvcRegisterCallbacks(MonitorSvc *m)
                                                                    TriggerPreBuf, TriggerPostBuf, Filter, Prefix_Timestamp], Value:STRING",
                                               "monitor_error:[MONITOR_TIMEOUT, MONITOR_OK, MONITOR_ERROR, "
                                               "MONITOR_INVALID_VALUE]",
-                                              sMonitorSvc_CBSetConfig, m) != 0) {
+                                              monitorSetConfigCb, m) != 0) {
         CDispatcher_SendError2Router(m->disp,
                                      "monitorSvcRegisterCallbacks(): CDispatcher_AddCallMsgListener() failed.");
         ret = 1;
@@ -345,7 +344,7 @@ static __inline__ int monitorSvcRegisterCallbacks(MonitorSvc *m)
                                                                    TriggerPreBuf, TriggerPostBuf, Filter, Prefix_Timestamp]",
                                               "monitor_error:[MONITOR_TIMEOUT, MONITOR_OK, MONITOR_ERROR, MONITOR_INVALID_VALUE],\
                                                                    ResultValue:STRING",
-                                              sMonitorSvc_CBGetConfig, m) != 0) {
+                                              monitorGetConfigCb, m) != 0) {
         CDispatcher_SendError2Router(m->disp,
                                      "monitorSvcRegisterCallbacks(): CDispatcher_AddCallMsgListener() failed.");
         ret = 1;
@@ -359,7 +358,7 @@ static __inline__ int monitorSvcRegisterCallbacks(MonitorSvc *m)
                                                                    MONITOR_MSG_INFO], msg_addr:STRING, evnt_dest_addr:STRING",
                                               "monitor_error:[MONITOR_TIMEOUT, MONITOR_OK, MONITOR_ERROR, "
                                               "MONITOR_INVALID_VALUE]",
-                                              sMonitorSvc_CBSetMsgEvent, m) != 0) {
+                                              monitorSetMsgEventCb, m) != 0) {
         CDispatcher_SendError2Router(m->disp,
                                      "monitorSvcRegisterCallbacks(): CDispatcher_AddCallMsgListener() failed.");
         ret = 1;

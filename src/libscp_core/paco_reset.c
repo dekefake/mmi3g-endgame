@@ -21,7 +21,7 @@ typedef struct PaCo {
     PaCoSlot *slots;
 } PaCo;
 
-int PaCo_Next(PaCo *paco, unsigned int *index) __asm__("FUN_00024ad0");
+int sRing_Next(PaCo *paco, unsigned int *index);
 
 int PaCo_Reset(PaCo *p, void **out)
 {
@@ -42,7 +42,7 @@ int PaCo_Reset(PaCo *p, void **out)
             }
             p->slots[p->tail].pkg = NULL;
             p->slots[p->tail].state = 0;
-            PaCo_Next(p, &p->tail);
+            sRing_Next(p, &p->tail);
             } while (p->slots[p->tail].state != 0 && p->cb != NULL);
         }
         StarRec_PAL_memset(p->totals, 0, p->channels * 4);

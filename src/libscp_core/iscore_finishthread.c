@@ -78,12 +78,12 @@ int CDispatcher_AddRespMsgListener(void *d, void *comp, const char *name, void *
 int CDispatcher_SendMsg2Router(void *d, const char *msg);
 int GCFParse_Parse(void *parser, const char *text, ISCoreGcf **result);
 int GCFParse_FreeGCFStruct(void *parser, ISCoreGcf *gcf);
-int sCheckList_GetElem(void *list, const char *name, void **out) __asm__("FUN_00030ff0");
-int sCheckList_AddElem(void **list, const char *name, int result) __asm__("FUN_00030f2c");
-void sISCore_SetMode(ISCore *s, const char *name, int result) __asm__("FUN_0002d148");
-int sISCore_CheckSendResp(ISCore *s, void *hdr, int result, int error) __asm__("FUN_0002d1c4");
-int sISCore_CbDummy(void *c) __asm__("FUN_0002dbd0") __attribute__((visibility("hidden")));
-int sISCore_FinishThread(ISCore *s) __asm__("FUN_0002d27c") __attribute__((visibility("hidden")));
+int sNameListA_Find(void *list, const char *name, void **out);
+int sTypedNode_Push(void **list, const char *name, int result);
+void sISCore_SetMode(ISCore *s, const char *name, int result);
+int sISCore_CheckSendResp(ISCore *s, void *hdr, int result, int error);
+int sISCore_CBDummy(void *c) __attribute__((visibility("hidden")));
+int sISCore_FinishThread(ISCore *s) __attribute__((visibility("hidden")));
 
 static __inline__ int sISCore_RunCheckCbs(ISCore *s)
 {
@@ -145,11 +145,11 @@ static __inline__ int sISCore_CheckVersions(ISCore *s)
                         }
                     }
                 }
-                ret = sCheckList_GetElem(s->checkList, check->name, &elem);
+                ret = sNameListA_Find(s->checkList, check->name, &elem);
                 if (ret == 0) {
                     ret = 7;
                 } else if (ret == 6) {
-                    ret = sCheckList_AddElem(&s->checkList, check->name, result);
+                    ret = sTypedNode_Push(&s->checkList, check->name, result);
                     if (ret == 0) {
                         sISCore_SetMode(s, check->name, result);
                     } else {
@@ -198,11 +198,11 @@ static __inline__ int sISCore_CheckStrings(ISCore *s)
                         }
                     }
                 }
-                ret = sCheckList_GetElem(s->checkList, check->name, &elem);
+                ret = sNameListA_Find(s->checkList, check->name, &elem);
                 if (ret == 0) {
                     ret = 7;
                 } else if (ret == 6) {
-                    ret = sCheckList_AddElem(&s->checkList, check->name, result);
+                    ret = sTypedNode_Push(&s->checkList, check->name, result);
                     if (ret == 0) {
                         sISCore_SetMode(s, check->name, result);
                     } else {
@@ -264,7 +264,7 @@ static __inline__ int sISCore_SendResultMsg(ISCore *s)
                 ret = 7;
             } else {
                 if (gcf->type == 1) {
-                    if (CDispatcher_AddRespMsgListener(s->disp, (void *)s->cfg->name, gcf->dest, sISCore_CbDummy, s) !=
+                    if (CDispatcher_AddRespMsgListener(s->disp, (void *)s->cfg->name, gcf->dest, sISCore_CBDummy, s) !=
                         0) {
                         ret = 7;
                     }

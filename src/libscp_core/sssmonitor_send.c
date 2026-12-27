@@ -25,20 +25,20 @@ typedef struct SmMon {
     char lostType[4];
 } SmMon;
 
-extern SmMon *sssMonitor __asm__("d_00059c4c") __attribute__((visibility("hidden")));
+extern SmMon *sssMonitor __attribute__((visibility("hidden")));
 
 void *memset(void *s, int c, unsigned int n);
 int StarRec_PAL_sprintf(char *buf, const char *fmt, ...);
 void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int size);
 int MsgQueue_GetStatus(MsgQueue *queue, SmStatus *status);
 int MsgQueue_TrySendMsg(MsgQueue *queue, void *msg, int size);
-int sSSSMonitor_NewMsg(int type, int size, int textLen, SmMsg **out) __asm__("FUN_0001f1c0");
+int sSSSMonitor_NewMsg(int type, int size, int textLen, SmMsg **out);
 int sSSSMonitor_BuildMsg(SmMsg *msg, const char *name, int size, const char *idKey, const char *id, const char *key,
-                         const char *value, int end) __asm__("FUN_0001ef68");
-int sSSSMonitor_FreeMsg(SmMsg **msg) __asm__("FUN_0001f2d0");
-int sSSSMonitor_Send(const char *name, const char *idKey, int id, const char *key, const char *value) __asm__("FUN_0001f39c");
+                         const char *value, int end);
+int sSSSMonitor_FreeMsg(SmMsg **msg);
+int sSSSMonitor_Send(const char *name, const char *idKey, int id, const char *key, const char *value);
 int sSSSMonitor_SendData(const char *name, int size, const char *idKey, int id, const char *key, const char *value,
-                         const void *data) __asm__("FUN_0001f4dc");
+                         const void *data);
 
 int sSSSMonitor_Send(const char *name, const char *idKey, int id, const char *key, const char *value)
 {

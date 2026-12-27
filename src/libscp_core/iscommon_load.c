@@ -22,8 +22,8 @@ typedef struct CommonString {
     char *text;
 } CommonString;
 
-int sISCommon_Reset(ISCommon *s) __asm__("FUN_00031918");
-int sISCore_AddCheck(void *c, const char *name) __asm__("FUN_0002fa3c");
+int sISCommon_Reset(ISCommon *s);
+int sISCore_AddCheck(void *c, const char *name);
 int ConfigMgr_GetNumValueElems(void *c, const char *section, const char *key, unsigned int *count);
 int ConfigMgr_GetValueStringElem(void *c, const char *section, const char *key, int index, const char **text, int *len);
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int size);
@@ -35,7 +35,7 @@ int CDispatcher_SendMsg2Router(void *d, const char *msg);
 
 static const char callNameListKey[] __attribute__((aligned(4))) = "ISCommon_CallNameList";
 static const char callFormat[] __attribute__((aligned(4))) = "CALL %s:%d %s;";
-const char commonName[] __asm__("d_00052ca0") __attribute__((visibility("hidden"), aligned(4))) = "ISCommon";
+const char commonName[] __attribute__((visibility("hidden"), aligned(4))) = "ISCommon";
 
 static __inline__ int sISCommon_LoadCalls(ISCommon *s, const char *name)
 {
@@ -137,7 +137,7 @@ static __inline__ int sISCommon_SendCalls(ISCommon *s)
     return ret;
 }
 
-int sISCommon_Load(ISCommon *s, const char *name) __asm__("FUN_0003197c");
+int sISCommon_Load(ISCommon *s, const char *name);
 
 int sISCommon_Load(ISCommon *h, const char *name)
 {

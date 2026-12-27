@@ -21,7 +21,7 @@ typedef struct GkConfig {
     StarRec_PAL_Mutex mutex;
 } GkConfig;
 
-int sKeyList_Find(GkConfig *c, const char *text, GkSection **out) __asm__("FUN_0000df90");
+int sKeyList_Find(GkConfig *c, const char *text, GkSection **out);
 
 int ConfigMgr_GetKeyElem(GkConfig *c, const char *prefix, int index, const char **value, int *len)
 {

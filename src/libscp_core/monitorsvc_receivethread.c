@@ -42,9 +42,9 @@ int GCFStruct_FreeGCFStruct(void *gcf);
 int GCFDecollator_Init(void **decollator, void *cb, void *arg, int *a, int *b);
 unsigned int GCFDecollator_NewData(void *decollator, void *data, int len);
 int GCFDecollator_DeInit(void **decollator);
-int sMonitorSvc_SetComStatus(MonitorSvc *m, int status) __asm__("FUN_00018b84");
-int sMonitorSvc_DecollatorCb(void *arg, void *msg) __asm__("FUN_000198f0") __attribute__((visibility("hidden")));
-int sMonitorSvc_ReceiveThread(void *arg) __asm__("FUN_00018da8");
+int sMonitorSvc_SetComStatus(MonitorSvc *m, int status);
+int sMonitorSvc_GetTcpData(void *arg, void *msg) __attribute__((visibility("hidden")));
+int sMonitorSvc_ReceiveThread(void *arg);
 
 const char monitorOk[] __attribute__((visibility("hidden"), aligned(4))) = "MONITOR_OK";
 static const char msgCalloc[] __attribute__((aligned(4))) = "receiveThread(): StarRec_PAL_calloc() failed";
@@ -72,7 +72,7 @@ int sMonitorSvc_ReceiveThread(void *arg)
         if ((buf = internStarRec_PAL_calloc(1024, 1)) == NULL) {
             CDispatcher_SendError2Router(m->disp, msgCalloc);
             ret = 1;
-        } else if (GCFDecollator_Init(&decollator, sMonitorSvc_DecollatorCb, m, &a, &b) != 0) {
+        } else if (GCFDecollator_Init(&decollator, sMonitorSvc_GetTcpData, m, &a, &b) != 0) {
             CDispatcher_SendError2Router(m->disp, msgDecollatorInit);
             ret = 1;
         } else if (m->owner->vt->init(&m->com, m->owner->vt->config) != 0) {

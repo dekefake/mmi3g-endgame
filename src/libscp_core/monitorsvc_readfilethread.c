@@ -29,8 +29,8 @@ int StarRec_PAL_read(int fd, char *buf, unsigned int size);
 int GCFDecollator_Init(void **pd, void (*cb)(void), void *arg, unsigned int *block, unsigned int *count);
 int GCFDecollator_DeInit(void **pd);
 int GCFDecollator_NewData(void *d, const char *data, unsigned int len);
-void sMonitorSvc_LogFileMsg(void) __asm__("FUN_000198f0") __attribute__((visibility("hidden")));
-int sMonitorSvc_ReadFileThread(LogReadMonitor *m) __asm__("FUN_00019240");
+void sMonitorSvc_GetTcpData(void) __attribute__((visibility("hidden")));
+int sMonitorSvc_ReadFileThread(LogReadMonitor *m);
 
 static const char fdSetInitFailed[] __attribute__((aligned(4))) = "readFileThread(): StarRec_PAL_FdSetInit() failed";
 static const char callocFailed[] __attribute__((aligned(4))) = "readFileThread(): StarRec_PAL_calloc() failed";
@@ -117,7 +117,7 @@ int sMonitorSvc_ReadFileThread(LogReadMonitor *m)
             if (ctx.buf == NULL) {
                 CDispatcher_SendError2Router(m->disp, callocFailed);
                 ret = 1;
-            } else if (GCFDecollator_Init(&ctx.decollator, sMonitorSvc_LogFileMsg, m, &ctx.block, &ctx.count) != 0) {
+            } else if (GCFDecollator_Init(&ctx.decollator, sMonitorSvc_GetTcpData, m, &ctx.block, &ctx.count) != 0) {
                 CDispatcher_SendError2Router(m->disp, decollatorInitFailed);
                 ret = 1;
             } else {

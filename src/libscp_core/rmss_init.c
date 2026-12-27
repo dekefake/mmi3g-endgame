@@ -36,17 +36,17 @@ struct RmssInitChannel {
     RmssInit *priv;
 };
 
-extern const char rmssFile2[] __asm__("d_00055c2c") __attribute__((visibility("hidden")));
+extern const char rmssFile2[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int SSSConfigMgr_Request(const char *name, void **c);
 int ConfigMgr_GetValueIntegerElemDef(void *c, const char *section, const char *key, int index, int min, int max,
                                      int def, int *out);
 int ConfigMgr_GetValueString(void *c, const char *section, const char *key, const char **value, int *len);
-int sRmss_ChRun(void) __asm__("FUN_0003b7a8") __attribute__((visibility("hidden")));
-int sRmss_ChStop(void) __asm__("FUN_0003b63c") __attribute__((visibility("hidden")));
-int sRmss_ChSetRouter(void) __asm__("FUN_0003a6d8") __attribute__((visibility("hidden")));
-int sRmss_ChSendMsg(void) __asm__("FUN_0003a910") __attribute__((visibility("hidden")));
+int sRmss_ChRun(void) __attribute__((visibility("hidden")));
+int sRmss_ChStop(void) __attribute__((visibility("hidden")));
+int sRmss_ChSetRouter(void) __attribute__((visibility("hidden")));
+int sRmss_ChSendMsg(void) __attribute__((visibility("hidden")));
 int StarRec_Rmss_DeInit(RmssInitChannel **ppChannel);
 int StarRec_Rmss_Init(RmssInitChannel **ppChannel, RmssInitParams *pParams);
 

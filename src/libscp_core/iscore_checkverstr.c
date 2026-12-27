@@ -20,10 +20,9 @@ typedef struct CvCore {
 } CvCore;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISCore_ParseVerStr(CvCore *c, const char *ver, unsigned char *a, unsigned char *b, unsigned char *d)
-    __asm__("FUN_0002ca98");
-int sNameListC_Find(void *list, const char *name, void *out) __asm__("FUN_000314e8");
-int sNameListD_Find(void *list, const char *name, void *out) __asm__("FUN_00031750");
+int sISCore_ParseVerStr(CvCore *c, const char *ver, unsigned char *a, unsigned char *b, unsigned char *d);
+int sNameListC_Find(void *list, const char *name, void *out);
+int sNameListD_Find(void *list, const char *name, void *out);
 typedef struct VNum {
     unsigned char major;
     unsigned char minor;
@@ -48,8 +47,8 @@ typedef struct VNameStr {
     VStr *list;
 } VNameStr;
 
-int ISCore_CheckNeedVerStr(CvCore *c, const char *name, const char *ver, int *out) __asm__("FUN_00030540");
-int ISCore_CheckDefVerStr(CvCore *c, const char *name, const char *ver, int *out) __asm__("FUN_00030754");
+int ISCore_CheckNeedVerStr(CvCore *c, const char *name, const char *ver, int *out);
+int ISCore_CheckDefVerStr(CvCore *c, const char *name, const char *ver, int *out);
 
 int ISCore_CheckNeedVerStr(CvCore *c, const char *name, const char *ver, int *out)
 {

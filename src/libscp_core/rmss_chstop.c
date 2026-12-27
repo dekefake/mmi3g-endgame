@@ -13,12 +13,12 @@ typedef struct RmssStopCh {
     RmssStop *priv;
 } RmssStopCh;
 
-extern const char rmssFile2[] __asm__("d_00055c2c") __attribute__((visibility("hidden")));
+extern const char rmssFile2[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
-int sRmss_Detach(RmssStop *p) __asm__("FUN_0003b474");
-int sRmss_SubDestroy(RmssStop *p, void *sub) __asm__("FUN_0003ad84");
-int sRmss_ChStop(RmssStopCh *ch) __asm__("FUN_0003b63c");
+int sRmss_Detach(RmssStop *p);
+int sRmss_SubDestroy(RmssStop *p, void *sub);
+int sRmss_ChStop(RmssStopCh *ch);
 
 int sRmss_ChStop(RmssStopCh *ch)
 {

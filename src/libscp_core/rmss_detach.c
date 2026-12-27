@@ -12,14 +12,14 @@ typedef struct RmssDet {
     int flag;
 } RmssDet;
 
-extern const char rmssFile2[] __asm__("d_00055c2c") __attribute__((visibility("hidden")));
+extern const char rmssFile2[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int dispatch_unblock(void *ctp);
 void dispatch_context_free(void *ctp);
 int resmgr_detach(void *dpp, int id, unsigned flags);
 int dispatch_destroy(void *dpp);
-int sRmss_Detach(RmssDet *p) __asm__("FUN_0003b474");
+int sRmss_Detach(RmssDet *p);
 
 int sRmss_Detach(RmssDet *p)
 {

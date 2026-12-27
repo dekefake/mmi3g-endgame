@@ -11,7 +11,7 @@ typedef struct Pool {
     PoolItem *head;
 } Pool;
 
-int sPool_Push(Pool *pool, PoolItem *item) __asm__("FUN_000384e4");
+int sPool_Push(Pool *pool, PoolItem *item);
 
 int sPool_Push(Pool *pool, PoolItem *item)
 {

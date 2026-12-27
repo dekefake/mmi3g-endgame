@@ -24,12 +24,12 @@ typedef struct RmssSd {
     RmssSdCd cd;
 } RmssSd;
 
-extern const char rmssFile2[] __asm__("d_00055c2c") __attribute__((visibility("hidden")));
+extern const char rmssFile2[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int GCFRouter_RemoveChannel(void *router, int *chan);
-int StarRec_RmssSub_DeInit(RmssSdSub **pp) __asm__("FUN_0003ceb4");
-int sRmss_SubDestroy(RmssSd *p, RmssSdSub **psub) __asm__("FUN_0003ad84");
+int StarRec_RmssSub_DeInit(RmssSdSub **pp);
+int sRmss_SubDestroy(RmssSd *p, RmssSdSub **psub);
 
 static __inline__ int sRmss_SubListRemove(RmssSd *p, RmssSdSub *sub)
 {

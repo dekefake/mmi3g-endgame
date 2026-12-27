@@ -12,7 +12,7 @@ int StarRec_PAL_sprintf(char *out, const char *fmt, ...);
 int StarRec_PAL_strncpy(char *dst, const char *src, int n);
 int StarRec_PAL_getCurrentTime(void);
 
-int FUN_0001ef68(HdrBuf *p, const char *a, int unused, const char *v1, const char *n1, const char *v2,
+int sSSSMonitor_BuildMsg(HdrBuf *p, const char *a, int unused, const char *v1, const char *n1, const char *v2,
                  const char *n2, int flag)
 {
     int ret = 0;

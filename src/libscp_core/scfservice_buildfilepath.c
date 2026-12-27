@@ -14,7 +14,7 @@ void CDC_ThrowMsg(void *d, const char *text, const char *file, int line, int typ
 int CDispatcher_GetSvcConfig(void *d, const char *svc, const char *name, SvcConfig **out);
 char *Files_MakeFileName(const char *dir, const char *file);
 char *StarRec_PAL_strchr(const char *s, int c);
-int sSCFService_BuildFilePath(ScfSvc *s, const char *base, const char *file, char **path) __asm__("FUN_00028020");
+int sSCFService_BuildFilePath(ScfSvc *s, const char *base, const char *file, char **path);
 
 int sSCFService_BuildFilePath(ScfSvc *s, const char *base, const char *file, char **path)
 {

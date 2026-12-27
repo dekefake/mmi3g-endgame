@@ -11,9 +11,9 @@ typedef struct LookupEntry {
     LookupPair *pair;
 } LookupEntry;
 
-int sKeyList_Find(void *o, const char *text, void **out) __asm__("FUN_0000df90");
-int sPrefixList_Find(void *o, const char *text, LookupEntry **out) __asm__("FUN_0000e050");
-int sKeyList_Lookup(void *o, const char *prefix, const char *key, void **outA, void **outB) __asm__("FUN_0000e0f8");
+int sKeyList_Find(void *o, const char *text, void **out);
+int sPrefixList_Find(void *o, const char *text, LookupEntry **out);
+int sKeyList_Lookup(void *o, const char *prefix, const char *key, void **outA, void **outB);
 
 int sKeyList_Lookup(void *o, const char *prefix, const char *key, void **outA, void **outB)
 {

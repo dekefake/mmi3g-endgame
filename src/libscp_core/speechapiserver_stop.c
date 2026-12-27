@@ -30,7 +30,7 @@ typedef struct SpeechApiServer {
 } SpeechApiServer;
 
 int GCFRouter_RemoveChannel(void *router, void *channel);
-void sSpeechApiServer_FreeChannel(void *item) __asm__("FUN_00038fec");
+void sSpSvc_Close(void *item);
 
 int SpeechApiServer_Stop(SpeechApiServer *server)
 {
@@ -61,7 +61,7 @@ int SpeechApiServer_Stop(SpeechApiServer *server)
         while (d->channels != NULL) {
             next = d->channels->next;
             GCFRouter_RemoveChannel(d->router, d->channels->item);
-            sSpeechApiServer_FreeChannel(&d->channels->item);
+            sSpSvc_Close(&d->channels->item);
             internStarRec_PAL_free(d->channels);
             d->channels = next;
         }

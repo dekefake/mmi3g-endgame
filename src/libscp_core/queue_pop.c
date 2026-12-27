@@ -19,7 +19,7 @@ typedef struct Queue {
     QItem *freelist;
 } Queue;
 
-int sQueue_Pop(Queue *q, void **out) __asm__("FUN_00017534");
+int sQueue_Pop(Queue *q, void **out);
 
 int sQueue_Pop(Queue *q, void **out)
 {

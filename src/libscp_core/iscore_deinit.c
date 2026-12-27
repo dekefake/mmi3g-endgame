@@ -24,10 +24,10 @@ int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFParse_DeInit(void *parser);
 int StarRec_PAL_TimerDeInit(void *timer);
 int StarRec_PAL_TimerUninitializeTiming(void);
-int sISCore_Reset(ISCoreDe *s) __asm__("FUN_0002ce44");
-int sISCore_FreeCheckList(void **head) __asm__("FUN_00030e20");
-int sISCore_FreeAbortList(void **head) __asm__("FUN_00030ee0");
-int sISCore_FreeVerLists(ISCoreDe *s) __asm__("FUN_0002cd5c");
+int sISCore_Reset(ISCoreDe *s);
+int sListA_FreeAll(void **head);
+int sListB_FreeAll(void **head);
+int sCfgHolder_Quiesce(ISCoreDe *s);
 int ISCore_DeInit(ISCoreDe **pp);
 
 static __inline__ int sISCore_FreeAllLists(ISCoreDe *s)
@@ -38,17 +38,17 @@ static __inline__ int sISCore_FreeAllLists(ISCoreDe *s)
         ret = 1;
     } else {
         if (s->checkList != NULL) {
-            if (sISCore_FreeCheckList(&s->checkList) != 0) {
+            if (sListA_FreeAll(&s->checkList) != 0) {
                 ret = 7;
             }
         }
         if (s->abortList != NULL && ret == 0) {
-            if (sISCore_FreeAbortList(&s->abortList) != 0) {
+            if (sListB_FreeAll(&s->abortList) != 0) {
                 ret = 7;
             }
         }
         if (ret == 0) {
-            if (sISCore_FreeVerLists(s) != 0) {
+            if (sCfgHolder_Quiesce(s) != 0) {
                 ret = 7;
             }
         }

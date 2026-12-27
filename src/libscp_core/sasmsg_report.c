@@ -18,7 +18,7 @@ typedef struct SasSvc {
     SasInner *inner;
 } SasSvc;
 
-void sSasMsg_Report(SasSvc *s, const char *a, const char *b) __asm__("FUN_00038624");
+void sSasMsg_Report(SasSvc *s, const char *a, const char *b);
 
 void sSasMsg_Report(SasSvc *s, const char *a, const char *b)
 {

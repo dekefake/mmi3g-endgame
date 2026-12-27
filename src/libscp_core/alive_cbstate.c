@@ -32,9 +32,9 @@ int GCFStruct_GetString(void *call, const char *name, const char **out);
 int GCFStruct_GetInteger(void *call, const char *name, int **out);
 int StarRec_PAL_TimerStart(void *timer, int ms, int (*cb)(void *, AliveEvent *), void *arg, int *id);
 int StarRec_PAL_TimerStop(void *timer, int id);
-int sAlive_CBSendEvent(void *timer, AliveEvent *ev) __asm__("FUN_0002bda0") __attribute__((visibility("hidden")));
-int sAlive_CBGetState(AliveSvc *s, AliveCall *call) __asm__("FUN_0002bf74");
-int sAlive_CBSetEvent(void *p, AliveCall *call) __asm__("FUN_0002c0b4");
+int sAlive_CBSendEvent(void *timer, AliveEvent *ev) __attribute__((visibility("hidden")));
+int sAlive_CBGetState(AliveSvc *s, AliveCall *call);
+int sAlive_CBSetEvent(void *p, AliveCall *call);
 
 int sAlive_CBGetState(AliveSvc *s, AliveCall *call)
 {

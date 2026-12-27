@@ -6,7 +6,7 @@ typedef struct MRes {
     StarRec_PAL_Mutex mutex;
 } MRes;
 
-int sMRes_Reset(MRes *r) __asm__("FUN_00031c38");
+int sMRes_Reset(MRes *r);
 
 int sMRes_Reset(MRes *r)
 {

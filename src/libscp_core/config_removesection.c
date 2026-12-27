@@ -23,8 +23,8 @@ typedef struct CsOwner {
 
 int dynstring_deInit(CsStr **ds);
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
-int sConfig_RemoveEntry(void *o, const char *key) __asm__("FUN_0000e598");
-int sConfig_RemoveSection(CsOwner *o, const char *key) __asm__("FUN_0000e6a0");
+int sConfig_RemoveEntry(void *o, const char *key);
+int sConfig_RemoveSection(CsOwner *o, const char *key);
 
 int sConfig_RemoveSection(CsOwner *o, const char *key)
 {

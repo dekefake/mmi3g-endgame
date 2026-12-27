@@ -12,8 +12,8 @@ typedef struct HrList {
     HrNode *head;
 } HrList;
 
-unsigned int sHash_Text(const char *text) __asm__("FUN_0000be80");
-int sHashList_Remove(HrList *l, const char *name) __asm__("FUN_0000c490");
+unsigned int sHash_Text(const char *text);
+int sHashList_Remove(HrList *l, const char *name);
 
 int sHashList_Remove(HrList *l, const char *name)
 {

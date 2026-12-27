@@ -12,7 +12,7 @@ typedef struct SendOwner {
     int arg;
 } SendOwner;
 
-int sStore_SendAll(SendOwner *o, const char **list) __asm__("FUN_000161f8");
+int sStore_SendAll(SendOwner *o, const char **list);
 
 int sStore_SendAll(SendOwner *o, const char **list)
 {

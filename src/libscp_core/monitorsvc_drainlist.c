@@ -17,7 +17,7 @@ typedef struct LogOwner {
 int StarRec_LL_isEmpty(void *list, int *empty);
 int StarRec_LL_getFirst(void *list, LogElem **e);
 int StarRec_LL_remove(void *list, LogElem *e);
-int sMonitorSvc_DrainList(LogOwner *o) __asm__("FUN_00019a40");
+int sMonitorSvc_DrainList(LogOwner *o);
 
 int sMonitorSvc_DrainList(LogOwner *o)
 {

@@ -8,7 +8,7 @@ extern const char monitorFile[] __attribute__((visibility("hidden")));
 
 void CDC_ThrowMsg(void *d, const char *text, const char *file, int line, int type, int ret);
 int GCFStruct_GetString(void *gcf, const char *key, char **out);
-int sMonitorSvc_GCFGetStrValue(MonSvcStr *m, void *call, const char *name, char **out) __asm__("FUN_000189a0");
+int sMonitorSvc_GCFGetStrValue(MonSvcStr *m, void *call, const char *name, char **out);
 
 int sMonitorSvc_GCFGetStrValue(MonSvcStr *m, void *call, const char *name, char **out)
 {

@@ -16,9 +16,9 @@ typedef struct SSSMonAlloc {
     void *memB;
 } SSSMonAlloc;
 
-extern SSSMonAlloc *sssMonitor __asm__("d_00059c4c") __attribute__((visibility("hidden")));
+extern SSSMonAlloc *sssMonitor __attribute__((visibility("hidden")));
 
-int sSSSMonitor_NewMsg(int type, int size, int textLen, SSSMsg **out) __asm__("FUN_0001f1c0");
+int sSSSMonitor_NewMsg(int type, int size, int textLen, SSSMsg **out);
 
 int sSSSMonitor_NewMsg(int type, int size, int textLen, SSSMsg **out)
 {

@@ -18,7 +18,7 @@ typedef struct PaCo {
     PaCoSlot *slots;
 } PaCo;
 
-int PaCo_Next(PaCo *paco, unsigned int *index) __asm__("FUN_00024ad0");
+int sRing_Next(PaCo *paco, unsigned int *index);
 int PaCo_DeInit(PaCo **paco, void **out);
 
 int PaCo_DeInit(PaCo **paco, void **out)
@@ -42,7 +42,7 @@ int PaCo_DeInit(PaCo **paco, void **out)
                         }
                         (*paco)->slots[(*paco)->tail].pkg = NULL;
                         (*paco)->slots[(*paco)->tail].state = 0;
-                        PaCo_Next(*paco, &(*paco)->tail);
+                        sRing_Next(*paco, &(*paco)->tail);
                     } while ((*paco)->slots[(*paco)->tail].state != 0 && (*paco)->cb != NULL);
                 }
                 if (ret != 1) {

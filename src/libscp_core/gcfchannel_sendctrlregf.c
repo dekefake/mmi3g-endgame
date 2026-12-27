@@ -31,7 +31,7 @@ static const char kDeInit[] __attribute__((aligned(4))) =
     "GCFChannel_SendCtrlRegf(): dynstring_deInit() failed.";
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
-int sGCFChannel_SendMsg2Router(GCFChannelData *cd, const char *msg) __asm__("FUN_0000c9fc");
+int sGCFChannel_SendMsg2Router(GCFChannelData *cd, const char *msg);
 int dynstring_init(char ***pds);
 int dynstring_append(char **ds, const char *format, ...);
 int dynstring_deInit(char ***pds);

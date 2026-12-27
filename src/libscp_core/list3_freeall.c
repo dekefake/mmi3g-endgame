@@ -9,7 +9,7 @@ typedef struct L3 {
     L3Node *first;
 } L3;
 
-int sL3_Free(L3 **l) __asm__("FUN_0000df2c");
+int sL3_Free(L3 **l);
 
 int sL3_Free(L3 **l)
 {

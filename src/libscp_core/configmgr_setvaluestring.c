@@ -14,12 +14,12 @@ int dynstring_init(char ***pds);
 int dynstring_append(char **ds, const char *format, ...);
 int dynstring_reset(char **ds);
 int dynstring_deInit(char ***pds);
-int sKeyList_Find(ConfigMgr *c, const char *text, void **out) __asm__("FUN_0000df90");
-int sChain_Append(ConfigMgr *c, char **prefix, void **out) __asm__("FUN_0000e320");
-int sPrefixList_Find(void *section, const char *text, SvEntry **out) __asm__("FUN_0000e050");
-int sChain4_Append(void *section, char **key, char **value, SvEntry **out) __asm__("FUN_0000e3a0");
-int sConfig_RemoveEntry(void *section, const char *key) __asm__("FUN_0000e598");
-int sConfig_RemoveSection(ConfigMgr *c, const char *key) __asm__("FUN_0000e6a0");
+int sKeyList_Find(ConfigMgr *c, const char *text, void **out);
+int sChain_Append(ConfigMgr *c, char **prefix, void **out);
+int sPrefixList_Find(void *section, const char *text, SvEntry **out);
+int sChain4_Append(void *section, char **key, char **value, SvEntry **out);
+int sConfig_RemoveEntry(void *section, const char *key);
+int sConfig_RemoveSection(ConfigMgr *c, const char *key);
 extern const char stringFormat[] __attribute__((visibility("hidden")));
 
 int ConfigMgr_SetValueString(ConfigMgr *c, const char *section, const char *key, const char *value)

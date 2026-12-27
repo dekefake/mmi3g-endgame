@@ -1,8 +1,7 @@
 #include "scp.h"
 
 int CDChannel_SendError2Router(void *chan, const char *text);
-int sCDispatcher_AddStdNotificationCb(void **d, int type, const char *name, const char *key, void *cb, void *arg)
-    __asm__("FUN_00012674");
+int sCDispatcher_AddStdNotificationCb(void **d, int type, const char *name, const char *key, void *cb, void *arg);
 
 int CDispatcher_AddRespMsgListener(void **d, const char *name, const char *key, void *cb, void *arg)
 {

@@ -12,8 +12,7 @@ int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *text);
 int GCFStruct_FreeGCFStruct(void *gcf);
 int StarRec_LL_getFirst(void *ll, void *item);
 int StarRec_LL_getNext(void *ll, void *item);
-int sSCFService_SendGCFResp(SCFService *s, void *call, const char *ident, const char *text, void *list)
-    __asm__("FUN_000257c8");
+int sSCFService_SendGCFResp(SCFService *s, void *call, const char *ident, const char *text, void *list);
 
 int sSCFService_SendGCFResp(SCFService *s, void *call, const char *ident, const char *text, void *list)
 {

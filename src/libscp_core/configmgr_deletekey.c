@@ -4,7 +4,7 @@ typedef struct ConfigMgr {
     StarRec_PAL_Mutex mutex;
 } ConfigMgr;
 
-int sConfigMgr_DeleteKey(ConfigMgr *c, const char *section, const char *key, int flags) __asm__("FUN_0000ea80");
+int sConfig_SetState(ConfigMgr *c, const char *section, const char *key, int flags);
 
 int ConfigMgr_DeleteKey(ConfigMgr *c, const char *section, const char *key)
 {
@@ -13,7 +13,7 @@ int ConfigMgr_DeleteKey(ConfigMgr *c, const char *section, const char *key)
     if (c != NULL) {
         ret = 3;
         if (StarRec_PAL_MutexWait(c->mutex) == 0) {
-            ret = sConfigMgr_DeleteKey(c, section, key, 2);
+            ret = sConfig_SetState(c, section, key, 2);
             if (StarRec_PAL_MutexSignal(c->mutex) != 0) {
                 ret = 3;
             }

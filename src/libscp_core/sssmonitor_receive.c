@@ -12,10 +12,10 @@ typedef struct SSSMonState {
     int pending;
 } SSSMonState;
 
-extern SSSMonState *sssMonitor __asm__("d_00059c4c") __attribute__((visibility("hidden")));
+extern SSSMonState *sssMonitor __attribute__((visibility("hidden")));
 
 int MsgQueue_ReceiveMsg(MsgQueue *q, void **msg);
-int sSSSMonitor_Receive(MonMsg **out) __asm__("FUN_0001f12c");
+int sSSSMonitor_Receive(MonMsg **out);
 
 int sSSSMonitor_Receive(MonMsg **out)
 {

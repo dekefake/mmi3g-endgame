@@ -31,11 +31,11 @@ static unsigned int connectionCount = 0;
 int starRec_PAL_PosixQueuesSend(void *q, int prio, const char *data, unsigned int len);
 int starRec_PAL_PosixQueuesReceive(void *q, unsigned int *len, char *buf, unsigned int size);
 int IPC_Com_DeInit_MQUEUE_QNX(MQueue **h);
-int sPtrDist(const char *a, const char *b) __asm__("FUN_000390c8");
-MQueue *sMQueue_Create(char **name) __asm__("FUN_000390f4");
-int sPosixQ_Setup(PosixQ *p, char *key, int mode) __asm__("FUN_0003958c");
-int sMQueue_Close(MQueue *owner) __asm__("FUN_00039b58");
-int sMQueue_Accept(MQueue *owner, MQueue **out, char *key) __asm__("FUN_0003a3c0");
+int sPtrDist(const char *a, const char *b);
+MQueue *sMQueue_Create(char **name);
+int sPosixQ_Setup(PosixQ *p, char *key, int mode);
+int IPC_ComClose_MQUEUE_QNX(MQueue *owner);
+int IPC_ComWaitConnection_MQUEUE_QNX(MQueue *owner, MQueue **out, char *key);
 
 static __inline__ MQueue *sMQueue_Connect(PosixQ *q)
 {
@@ -84,7 +84,7 @@ static __inline__ MQueue *sMQueue_Connect(PosixQ *q)
                         StarRec_PAL_sprintf(name, "%s%x_%x", name, time, connectionCount);
                     }
                     if (starRec_PAL_PosixQueuesSend(q->writeQueue, 2, name, q->msgSize) != 0) {
-                        sMQueue_Close(conn);
+                        IPC_ComClose_MQUEUE_QNX(conn);
                         IPC_Com_DeInit_MQUEUE_QNX(&conn);
                         conn = NULL;
                     }
@@ -102,7 +102,7 @@ static __inline__ MQueue *sMQueue_Connect(PosixQ *q)
     return conn;
 }
 
-int sMQueue_Accept(MQueue *owner, MQueue **out, char *key)
+int IPC_ComWaitConnection_MQUEUE_QNX(MQueue *owner, MQueue **out, char *key)
 {
     int ret = 0;
     unsigned int len = 0;

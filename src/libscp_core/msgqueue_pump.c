@@ -24,7 +24,7 @@ typedef struct PumpOwner {
 } PumpOwner;
 
 int MsgQueue_ReceiveMsg(MsgQueue *q, void **msg);
-int sMsgQueue_Pump(PumpOwner *o) __asm__("FUN_00016bac");
+int sMsgQueue_Pump(PumpOwner *o);
 
 int sMsgQueue_Pump(PumpOwner *o)
 {

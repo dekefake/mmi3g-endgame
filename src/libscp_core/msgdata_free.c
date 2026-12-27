@@ -12,7 +12,7 @@ typedef struct MsgOwner {
 } MsgOwner;
 
 int ConfigMgr_FreeStringArray(void *c, char ***array);
-int sMsgData_Free(MsgOwner *o, MsgData **pp) __asm__("FUN_0001603c");
+int sMsgData_Free(MsgOwner *o, MsgData **pp);
 
 int sMsgData_Free(MsgOwner *o, MsgData **pp)
 {

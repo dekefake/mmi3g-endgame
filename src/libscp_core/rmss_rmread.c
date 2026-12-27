@@ -21,14 +21,14 @@ typedef struct RmssRdMsg {
     unsigned int xtype;
 } RmssRdMsg;
 
-extern const char rmssFile[] __asm__("d_000572c0") __attribute__((visibility("hidden")));
+extern const char rmssFile[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int iofunc_read_verify(void *ctp, RmssRdMsg *msg, RmssRdOcb *ocb, int *nonblock);
-int sRmssSub_MsgSynchRead(RmssRdPriv *p, RmssRdOcb *ocb, void *ctp, int max) __asm__("FUN_0003ca08");
-int sRmssSub_RmRead(void *ctp, RmssRdMsg *msg, RmssRdOcb *ocb) __asm__("FUN_0003d34c");
+int sRmssSub_MsgSynchRead(RmssRdPriv *p, RmssRdOcb *ocb, void *ctp, int max);
+int sRmss_RmReadHandler(void *ctp, RmssRdMsg *msg, RmssRdOcb *ocb);
 
-int sRmssSub_RmRead(void *ctp, RmssRdMsg *msg, RmssRdOcb *ocb)
+int sRmss_RmReadHandler(void *ctp, RmssRdMsg *msg, RmssRdOcb *ocb)
 {
     int ret = 0;
     int nonblock = 0;

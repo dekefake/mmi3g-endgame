@@ -6,7 +6,7 @@ typedef struct NBNode {
     struct NBNode *next;
 } NBNode;
 
-int sNameListB_Find(NBNode *list, const char *name, NBNode **out) __asm__("FUN_0003131c");
+int sNameListB_Find(NBNode *list, const char *name, NBNode **out);
 
 int sNameListB_Find(NBNode *list, const char *name, NBNode **out)
 {

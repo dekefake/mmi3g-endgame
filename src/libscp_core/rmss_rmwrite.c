@@ -39,7 +39,7 @@ typedef struct RmssWrCtp {
     int status;
 } RmssWrCtp;
 
-extern const char rmssFile[] __asm__("d_000572c0") __attribute__((visibility("hidden")));
+extern const char rmssFile[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int iofunc_write_verify(RmssWrCtp *ctp, RmssWrMsg *msg, RmssWrOcb *ocb, int *nonblock);
@@ -47,9 +47,9 @@ int iofunc_attr_lock(RmssWrAttr *attr);
 int iofunc_attr_unlock(RmssWrAttr *attr);
 int resmgr_msgread(RmssWrCtp *ctp, void *msg, int size, int offset);
 void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n);
-int sRmssSub_RmWrite(RmssWrCtp *ctp, RmssWrMsg *msg, RmssWrOcb *ocb) __asm__("FUN_0003d5c8");
+int iRmss_RmWrite(RmssWrCtp *ctp, RmssWrMsg *msg, RmssWrOcb *ocb);
 
-int sRmssSub_RmWrite(RmssWrCtp *ctp, RmssWrMsg *msg, RmssWrOcb *ocb)
+int iRmss_RmWrite(RmssWrCtp *ctp, RmssWrMsg *msg, RmssWrOcb *ocb)
 {
     int ret = 0;
     char *buf = NULL;

@@ -26,8 +26,8 @@ const char closeConnection[] __attribute__((visibility("hidden"))) = "CLOSE_CONN
 
 int starRec_PAL_PosixQueuesGetMaxMessageSize(void *q, unsigned int *size);
 int starRec_PAL_PosixQueuesSend(void *q, int prio, const char *data, unsigned int len);
-int sQueue_SendClose(CloseOwner *o, void *q) __asm__("FUN_000398f0");
-int sQueue_OpenPair(PqPair *p, const char *name) __asm__("FUN_000399ac");
+int sQueue_SendClose(CloseOwner *o, void *q);
+int sQueue_OpenPair(PqPair *p, const char *name);
 
 int sQueue_SendClose(CloseOwner *o, void *q)
 {

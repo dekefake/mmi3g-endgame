@@ -44,15 +44,15 @@ int StarRec_PAL_TimerInitializeTiming(void);
 int StarRec_PAL_TimerUninitializeTiming(void);
 int StarRec_PAL_TimerInit(void *timer, int interval);
 int StarRec_PAL_TimerDeInit(void *timer);
-int sISCore_PreDeInit(void *c) __asm__("FUN_0002ef28") __attribute__((visibility("hidden")));
-int sISCore_CbCtrl(void *c) __asm__("FUN_0002ee94") __attribute__((visibility("hidden")));
-int sISCore_CbDummy(void *c) __asm__("FUN_0002dbd0") __attribute__((visibility("hidden")));
-int sISCore_CbCheck(void *c) __asm__("FUN_0002de60") __attribute__((visibility("hidden")));
-int sISCore_CbCheckAbrt(void *c) __asm__("FUN_0002e438") __attribute__((visibility("hidden")));
-int sISCore_CbGetCheckList(void *c) __asm__("FUN_0002e51c") __attribute__((visibility("hidden")));
-int sISCore_CbGetVersionList(void *c) __asm__("FUN_0002e7b0") __attribute__((visibility("hidden")));
-int sISCore_CbGetErrorList(void *c) __asm__("FUN_0002eb3c") __attribute__((visibility("hidden")));
-int sISCore_CbGetWarningList(void *c) __asm__("FUN_0002ece8") __attribute__((visibility("hidden")));
+int sISCore_CBCtrlStop(void *c) __attribute__((visibility("hidden")));
+int sISCore_CBCtrlReset(void *c) __attribute__((visibility("hidden")));
+int sISCore_CBDummy(void *c) __attribute__((visibility("hidden")));
+int sISCore_CBCheck(void *c) __attribute__((visibility("hidden")));
+int sISCore_CBCheckAbrt(void *c) __attribute__((visibility("hidden")));
+int sISCore_CBGetCheckList(void *c) __attribute__((visibility("hidden")));
+int sISCore_CBGetVersionList(void *c) __attribute__((visibility("hidden")));
+int sISCore_CBGetErrorList(void *c) __attribute__((visibility("hidden")));
+int sISCore_CBGetWarningList(void *c) __attribute__((visibility("hidden")));
 
 static __inline__ int sISCore_RegisterCallbacks(ISCore *s)
 {
@@ -60,40 +60,40 @@ static __inline__ int sISCore_RegisterCallbacks(ISCore *s)
 
     if (s == NULL) {
         ret = 1;
-    } else if (CDispatcher_AddPreDeInitListener(s->disp, sISCore_PreDeInit, s) != 0
-               || CDispatcher_AddCtrlMsgListener(s->disp, s->cfg->name, 12, sISCore_CbCtrl, s) != 0
-               || CDispatcher_AddCallMsgListener(s->disp, s->cfg->name, "Integrity", "", "", sISCore_CbDummy, s) != 0
+    } else if (CDispatcher_AddPreDeInitListener(s->disp, sISCore_CBCtrlStop, s) != 0
+               || CDispatcher_AddCtrlMsgListener(s->disp, s->cfg->name, 12, sISCore_CBCtrlReset, s) != 0
+               || CDispatcher_AddCallMsgListener(s->disp, s->cfg->name, "Integrity", "", "", sISCore_CBDummy, s) != 0
                || CDispatcher_AddCallMsgListener(s->disp, s->cfg->name, "Integrity_Check", "sys_config:STRING",
                                                  "check_result:[INTEGRITY_CHECK_OK, INTEGRITY_CHECK_INVALID, "
                                                  "INTEGRITY_CHECK_WARNING, INTEGRITY_CHECK_ERROR], "
                                                  "check_error:[INTEGRITY_OK, INTEGRITY_ERROR, INTEGRITY_BUSY, "
                                                  "INTEGRITY_ABORTED, INTEGRITY_TIMEOUT]",
-                                                 sISCore_CbCheck, s)
+                                                 sISCore_CBCheck, s)
                       != 0
-               || CDispatcher_AddAbrtMsgListener(s->disp, s->cfg->name, "Integrity_Check", sISCore_CbCheckAbrt, s) != 0
+               || CDispatcher_AddAbrtMsgListener(s->disp, s->cfg->name, "Integrity_Check", sISCore_CBCheckAbrt, s) != 0
                || CDispatcher_AddCallMsgListener(s->disp, s->cfg->name, "Integrity_GetCheckList", "",
                                                  "check_list: LIST (2) OF STRING, getchecklist_error:[INTEGRITY_OK, "
                                                  "INTEGRITY_ERROR, INTEGRITY_BUSY, INTEGRITY_ABORTED, "
                                                  "INTEGRITY_TIMEOUT]",
-                                                 sISCore_CbGetCheckList, s)
+                                                 sISCore_CBGetCheckList, s)
                       != 0
                || CDispatcher_AddCallMsgListener(s->disp, s->cfg->name, "Integrity_GetVersionList", "",
                                                  "version_list: LIST (2) OF STRING, getversionlist_error:[INTEGRITY_OK, "
                                                  "INTEGRITY_ERROR, INTEGRITY_BUSY, INTEGRITY_ABORTED, "
                                                  "INTEGRITY_TIMEOUT]",
-                                                 sISCore_CbGetVersionList, s)
+                                                 sISCore_CBGetVersionList, s)
                       != 0
                || CDispatcher_AddCallMsgListener(s->disp, s->cfg->name, "Integrity_GetErrorList", "",
                                                  "error_list:LIST (1) OF STRING, geterrorlist_error:[INTEGRITY_OK, "
                                                  "INTEGRITY_ERROR, INTEGRITY_BUSY, INTEGRITY_ABORTED, "
                                                  "INTEGRITY_TIMEOUT]",
-                                                 sISCore_CbGetErrorList, s)
+                                                 sISCore_CBGetErrorList, s)
                       != 0
                || CDispatcher_AddCallMsgListener(s->disp, s->cfg->name, "Integrity_GetWarningList", "",
                                                  "warning_list:LIST (1) OF STRING, getwarninglist_error:[INTEGRITY_OK, "
                                                  "INTEGRITY_ERROR, INTEGRITY_BUSY, INTEGRITY_ABORTED, "
                                                  "INTEGRITY_TIMEOUT]",
-                                                 sISCore_CbGetWarningList, s)
+                                                 sISCore_CBGetWarningList, s)
                       != 0) {
         ret = 7;
     }

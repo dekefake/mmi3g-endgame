@@ -71,15 +71,15 @@ int dynstring_init(char ***pds);
 int dynstring_reset(char **ds);
 int dynstring_append(char **ds, const char *format, ...);
 int dynstring_deInit(char ***pds);
-int sDecOuter_SetCb(void) __asm__("FUN_000162b4") __attribute__((visibility("hidden")));
-int sHostAgent_Fn1(void) __asm__("FUN_000162d8") __attribute__((visibility("hidden")));
-int sHostAgent_Fn2(void) __asm__("FUN_0001644c") __attribute__((visibility("hidden")));
-int sHostAgent_Fn3(void) __asm__("FUN_00016584") __attribute__((visibility("hidden")));
-int sMsgData_Free(HostAgentData *o, RegfItem **pp) __asm__("FUN_0001603c");
-int sCfgOwner_Drain(HostAgentData *o) __asm__("FUN_000160c4");
-int sItemPool_Init(void **pp, unsigned int size) __asm__("FUN_0001768c");
-int sLocked_Free(void **h) __asm__("FUN_000179c0");
-int sCfgOwner_Free(HostAgentData *o) __asm__("FUN_00016138");
+int sDecOuter_SetCb(void) __attribute__((visibility("hidden")));
+int sHostAgent_Start(void) __attribute__((visibility("hidden")));
+int sHostAgent_SendMsg(void) __attribute__((visibility("hidden")));
+int sHostAgent_Stop(void) __attribute__((visibility("hidden")));
+int sMsgData_Free(HostAgentData *o, RegfItem **pp);
+int sCfgOwner_Drain(HostAgentData *o);
+int sItemPool_Init(void **pp, unsigned int size);
+int sLocked_Free(void **h);
+int sCfgOwner_Free(HostAgentData *o);
 
 int HostAgent_DeInit(HostAgent **pp)
 {
@@ -346,16 +346,16 @@ int HostAgent_Init(HostAgent **pp, HostAgentCfg *cfg)
             } else {
                 a = *pp;
                 d->cfg = cfg;
-                a->fn[1] = (void *)sHostAgent_Fn1;
+                a->fn[1] = (void *)sHostAgent_Start;
                 a->data = d;
                 d->a44 = 0;
-                a->fn[3] = (void *)sHostAgent_Fn3;
+                a->fn[3] = (void *)sHostAgent_Stop;
                 d->a60 = 0;
                 d->conf.a0 = 0;
                 a->fn[0] = (void *)sDecOuter_SetCb;
                 d->conf.a112 = 0;
                 d->conf.agent = a;
-                a->fn[2] = (void *)sHostAgent_Fn2;
+                a->fn[2] = (void *)sHostAgent_SendMsg;
                 d->a48 = 1;
                 if (GCFParse_Init(&d->parser) != 0) {
                     ret = 4;

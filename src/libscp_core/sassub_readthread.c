@@ -49,9 +49,9 @@ typedef struct SasOuter {
 int GCFParse_ParseHeader(void *parser, char *text, SasGcf **gcf);
 int GCFParse_FreeGCFStruct(void *parser, SasGcf *gcf);
 int GCFRouter_CheckGCFMsg(SasRouter *router, const char *text);
-void sSasMsg_Report(SasOuter *o, const char *a, const char *b) __asm__("FUN_00038624");
-void sSasMsg_Event(SasSub *d, const char *name, const char *desc, const char *reason) __asm__("FUN_00038764");
-void *sSasSub_ReadThread(SasOuter *o) __asm__("FUN_000388cc");
+void sSasMsg_Report(SasOuter *o, const char *a, const char *b);
+void sSasMsg_Event(SasSub *d, const char *name, const char *desc, const char *reason);
+void *sSasSub_ReadThread(SasOuter *o);
 
 void *sSasSub_ReadThread(SasOuter *o)
 {

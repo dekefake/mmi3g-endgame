@@ -6,9 +6,9 @@ typedef struct EvMgr {
 } EvMgr;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sEventMgr_GetEvtItem(EvMgr *m, const char *name, void **item) __asm__("FUN_000361d8");
-int sEventMgr_AppendNewDest(EvMgr *m, void *item, const char *dest) __asm__("FUN_000362f4");
-int sEventMgr_NewEvtItem(EvMgr *m, const char *name, const char *dest) __asm__("FUN_000363e0");
+int sEventMgr_GetEvtItem(EvMgr *m, const char *name, void **item);
+int sEventMgr_AppendNewDest(EvMgr *m, void *item, const char *dest);
+int sEventMgr_NewEvtItem(EvMgr *m, const char *name, const char *dest);
 
 int EventMgr_RegisterEvent(EvMgr *m, const char *name, const char *dest)
 {

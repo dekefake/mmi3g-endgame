@@ -29,12 +29,12 @@ typedef struct RmssDcCtp {
     RmssDcIov iov[1];
 } RmssDcCtp;
 
-extern const char rmssFile[] __asm__("d_000572c0") __attribute__((visibility("hidden")));
+extern const char rmssFile[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int iofunc_devctl_default(RmssDcCtp *ctp, RmssDcMsg *msg, RmssDcOcb *ocb);
-int sRmssSub_MsgTryGet(RmssDcPriv *p) __asm__("FUN_0003c6ec");
-int sRmssSub_RmDevCtl(RmssDcCtp *ctp, RmssDcMsg *msg, RmssDcOcb *ocb) __asm__("FUN_0003d8e4");
+int sRmssSub_MsgTryGet(RmssDcPriv *p);
+int iRmss_RmDevCtrl(RmssDcCtp *ctp, RmssDcMsg *msg, RmssDcOcb *ocb);
 
 static __inline__ int sRmssSub_MsgLen(RmssDcPriv *p, int *len)
 {
@@ -61,7 +61,7 @@ static __inline__ int sRmssSub_MsgLen(RmssDcPriv *p, int *len)
     return ret;
 }
 
-int sRmssSub_RmDevCtl(RmssDcCtp *ctp, RmssDcMsg *msg, RmssDcOcb *ocb)
+int iRmss_RmDevCtrl(RmssDcCtp *ctp, RmssDcMsg *msg, RmssDcOcb *ocb)
 {
     int ret;
     int len = 0;

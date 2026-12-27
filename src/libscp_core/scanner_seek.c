@@ -8,8 +8,8 @@ typedef struct Scanner {
     int mode;
 } Scanner;
 
-int sScanner_Step(Scanner *s) __asm__("FUN_00022d7c");
-int sScanner_Seek(Scanner *s, int key) __asm__("FUN_0002306c");
+int sMemBuf_ReadI32(Scanner *s);
+int sScanner_Seek(Scanner *s, int key);
 
 int sScanner_Seek(Scanner *s, int key)
 {
@@ -20,16 +20,16 @@ int sScanner_Seek(Scanner *s, int key)
     }
     s->pos = s->end;
     s->mode = 8;
-    n = sScanner_Step(s);
+    n = sMemBuf_ReadI32(s);
     while (n != 0) {
         if (n == key) {
-            n = sScanner_Step(s);
+            n = sMemBuf_ReadI32(s);
             s->mode = n;
             return n;
         }
-        s->pos += sScanner_Step(s);
+        s->pos += sMemBuf_ReadI32(s);
         s->mode = 8;
-        n = sScanner_Step(s);
+        n = sMemBuf_ReadI32(s);
     }
     return -1;
 }

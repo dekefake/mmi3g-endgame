@@ -21,7 +21,7 @@ typedef struct PaCo {
     PaCoSlot *slots;
 } PaCo;
 
-int PaCo_Next(PaCo *paco, unsigned int *index) __asm__("FUN_00024ad0");
+int sRing_Next(PaCo *paco, unsigned int *index);
 void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n);
 void *StarRec_PAL_memset(void *d, int c, unsigned int n);
 int PaCo_StoreSamplePackage(PaCo *p, void *pkg, unsigned int *samples);
@@ -68,7 +68,7 @@ int PaCo_StoreSamplePackage(PaCo *p, void *pkg, unsigned int *samples)
                 StarRec_PAL_memcpy(p->slots[p->head].samples, s, p->channels * 4);
                 p->slots[p->head].pkg = pkg;
                 p->slots[p->head].state = 1;
-                PaCo_Next(p, &p->head);
+                sRing_Next(p, &p->head);
             } else {
                 p->cb(pkg, p->cbArg);
             }

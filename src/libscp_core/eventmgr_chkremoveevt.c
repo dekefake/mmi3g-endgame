@@ -14,7 +14,7 @@ int CDispatcher_SendError2Router(void *d, const char *text);
 int StarRec_LL_isEmpty(void *ll, int *empty);
 int StarRec_LL_deInit(void **ll);
 int StarRec_LL_remove(void *ll, void *item);
-int sEventMgr_ChkRemoveEvtFromList(EvtMgr *m, EvtItem *item) __asm__("FUN_00036b4c");
+int sEventMgr_ChkRemoveEvtFromList(EvtMgr *m, EvtItem *item);
 
 int sEventMgr_ChkRemoveEvtFromList(EvtMgr *m, EvtItem *item)
 {

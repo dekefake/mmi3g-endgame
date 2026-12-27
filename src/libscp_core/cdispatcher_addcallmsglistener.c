@@ -5,12 +5,11 @@ typedef struct CDispatcherCfg {
     int withParams;
 } CDispatcherCfg;
 
-extern const char rackTerm[] __asm__("d_000428c0") __attribute__((visibility("hidden")));
+extern const char regfEnd[] __attribute__((visibility("hidden")));
 
 int CDChannel_SendError2Router(void *chan, const char *text);
 int CDChannel_SendMsg2Router(void *chan, const char *msg);
-int sCDispatcher_AddStdNotificationCb(void **d, int type, const char *name, const char *key, void *cb, void *arg)
-    __asm__("FUN_00012674");
+int sCDispatcher_AddStdNotificationCb(void **d, int type, const char *name, const char *key, void *cb, void *arg);
 
 int CDispatcher_AddCallMsgListener(CDispatcherCfg *d, const char *name, const char *call, const char *params,
                                    const char *results, void *cb, void *arg)
@@ -30,7 +29,7 @@ int CDispatcher_AddCallMsgListener(CDispatcherCfg *d, const char *name, const ch
     if (d->withParams != 0) {
         len = len + StarRec_PAL_strlen(" PARAMS={") + StarRec_PAL_strlen(params) + StarRec_PAL_strlen("} RESULTS={") + StarRec_PAL_strlen(results) + StarRec_PAL_strlen("}");
     }
-    len = len + StarRec_PAL_strlen(rackTerm);
+    len = len + StarRec_PAL_strlen(regfEnd);
     msg = internStarRec_PAL_malloc(len + 1);
     if (msg == NULL) {
         CDChannel_SendError2Router(*(void **)d, "CDispatcher_AddCallMsgListener(): StarRec_PAL_malloc() failed.");
@@ -47,7 +46,7 @@ int CDispatcher_AddCallMsgListener(CDispatcherCfg *d, const char *name, const ch
         StarRec_PAL_strcat(msg, results);
         StarRec_PAL_strcat(msg, "}");
     }
-    StarRec_PAL_strcat(msg, rackTerm);
+    StarRec_PAL_strcat(msg, regfEnd);
     if (CDChannel_SendMsg2Router(*(void **)d, msg) != 0) {
         CDChannel_SendError2Router(*(void **)d, "CDispatcher_AddCallMsgListener(): CDChannel_SendMsg2Router() failed.");
         internStarRec_PAL_free(msg);

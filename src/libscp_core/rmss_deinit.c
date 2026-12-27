@@ -16,7 +16,7 @@ typedef struct RmssChannel {
     RmssData *priv;
 } RmssChannel;
 
-extern const char rmssFile2[] __asm__("d_00055c2c") __attribute__((visibility("hidden")));
+extern const char rmssFile2[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int SSSConfigMgr_Free(void **config);

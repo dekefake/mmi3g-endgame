@@ -28,13 +28,13 @@ int dynstring_init(char ***ds);
 int dynstring_reset(char **ds);
 int dynstring_deInit(char ***ds);
 int dynstring_append(char **ds, const char *format, ...);
-int sConfig_CheckHeader(void *io) __asm__("FUN_0000da38");
-int sDynString_ReadLines(void *io, char **ds) __asm__("FUN_0000dad4");
-int sConfig_ParseLine(const char *text, char ***prefix, char ***key, char ***value) __asm__("FUN_0000db70");
-int sCfg_FormatLine(const char **prefix, const char **key, const char **value, char **ds) __asm__("FUN_0000de60");
-int sKeyList_Find(ConfigMgr *c, const char *text, CfSection **out) __asm__("FUN_0000df90");
-int sPrefixList_Find(CfSection *section, const char *text, CfItem **out) __asm__("FUN_0000e050");
-int sConfig_SetState(ConfigMgr *c, const char *prefix, const char *key, int state) __asm__("FUN_0000ea80");
+int sISCore_CheckHeader(void *io);
+int sDynString_ReadLines(void *io, char **ds);
+int sConfig_ParseLine(const char *text, char ***prefix, char ***key, char ***value);
+int sCfg_FormatLine(const char **prefix, const char **key, const char **value, char **ds);
+int sKeyList_Find(ConfigMgr *c, const char *text, CfSection **out);
+int sPrefixList_Find(CfSection *section, const char *text, CfItem **out);
+int sConfig_SetState(ConfigMgr *c, const char *prefix, const char *key, int state);
 
 extern const char stringFormat[] __attribute__((visibility("hidden")));
 extern const char configFileType[] __attribute__((visibility("hidden")));
@@ -112,7 +112,7 @@ int ConfigMgr_StoreFile(ConfigMgr *c, const char *file, const char *prefix, cons
                 if (dynstring_init(&line) != 0) {
                     ret = 3;
                 } else if (in != NULL) {
-                    if (sConfig_CheckHeader(in) != 0) {
+                    if (sISCore_CheckHeader(in) != 0) {
                         ret = 3;
                     }
                     while (rc != 5 && ret == 0) {

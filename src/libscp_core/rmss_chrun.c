@@ -15,10 +15,10 @@ typedef struct RmssChannel {
     RmssPriv *priv;
 } RmssChannel;
 
-extern const char rmssFile[] __asm__("d_000572c0") __attribute__((visibility("hidden")));
+extern const char rmssFile[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
-int sRmssSub_ChRun(RmssChannel *c) __asm__("FUN_0003c634");
+int sRmssSub_ChRun(RmssChannel *c);
 
 int sRmssSub_ChRun(RmssChannel *c)
 {

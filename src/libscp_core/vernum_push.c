@@ -11,7 +11,7 @@ typedef struct VerNum {
 } VerNum;
 
 int sVerNum_Push(VerNum **pp, const char *name, unsigned int kind, unsigned char major, unsigned char minor,
-                 unsigned char patch) __asm__("FUN_000313f8");
+                 unsigned char patch);
 
 int sVerNum_Push(VerNum **pp, const char *name, unsigned int kind, unsigned char major, unsigned char minor,
                  unsigned char patch)

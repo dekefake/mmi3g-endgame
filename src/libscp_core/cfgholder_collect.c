@@ -17,10 +17,10 @@ typedef struct CcHolder {
 int GCFStruct_InitListFV(void **list);
 int GCFStruct_AppendStringListFV(void *list, void *text);
 int GCFStruct_FreeFV(void *list);
-int sCfgReg_Lookup(void *reg, void *name, int *out) __asm__("FUN_00031184");
-int sCfgHolder_Collect(CcHolder *h, const char *name, unsigned int kind, void **out) __asm__("FUN_0002d8b0");
+int sNameListE_Find(void *reg, void *name, int *out);
+int sISCore_GetSpecCheckListFV(CcHolder *h, const char *name, unsigned int kind, void **out);
 
-int sCfgHolder_Collect(CcHolder *h, const char *name, unsigned int kind, void **out)
+int sISCore_GetSpecCheckListFV(CcHolder *h, const char *name, unsigned int kind, void **out)
 {
     int ret = 0;
     int tmp = 0;
@@ -42,7 +42,7 @@ int sCfgHolder_Collect(CcHolder *h, const char *name, unsigned int kind, void **
         n = h->items;
         while (n != NULL && ret == 0) {
             if (kind == n->kind) {
-                ret = sCfgReg_Lookup(h->reg, n->name, &tmp);
+                ret = sNameListE_Find(h->reg, n->name, &tmp);
                 if (ret == 6) {
                     ret = 0;
                     if (GCFStruct_AppendStringListFV(*out, n->name) != 0) {

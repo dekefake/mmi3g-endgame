@@ -12,9 +12,9 @@ typedef struct ISCoreChk {
 } ISCoreChk;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sCheckList_GetElem(void *list, const char *name, void **out) __asm__("FUN_00030ff0");
-int sCheckList_AddElem(void **list, const char *name, void *arg) __asm__("FUN_00030f2c");
-int sISCore_AddCheck(ISCoreChk *c, const char *name) __asm__("FUN_0002fa3c");
+int sNameListA_Find(void *list, const char *name, void **out);
+int sTypedNode_Push(void **list, const char *name, void *arg);
+int sISCore_AddCheck(ISCoreChk *c, const char *name);
 
 int sISCore_AddCheck(ISCoreChk *c, const char *name)
 {
@@ -36,10 +36,10 @@ int sISCore_AddCheck(ISCoreChk *c, const char *name)
         if (c->state != 1) {
             CDispatcher_SendError2Router(c->disp, "ISCore_AddCheck(): invalid state.");
             ret = 7;
-        } else if (sCheckList_GetElem(c->list, name, &elem) != 6) {
+        } else if (sNameListA_Find(c->list, name, &elem) != 6) {
             CDispatcher_SendError2Router(c->disp, "ISCore_AddCheck(): ISCore_CheckList_GetElem().");
             ret = 7;
-        } else if (sCheckList_AddElem(&c->list, name, NULL) != 0) {
+        } else if (sTypedNode_Push(&c->list, name, NULL) != 0) {
             CDispatcher_SendError2Router(c->disp, "ISCore_AddCheck(): ISCore_CheckList_AddElem().");
             ret = 7;
         } else {

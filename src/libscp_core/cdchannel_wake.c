@@ -19,7 +19,7 @@ typedef struct Wake {
     int pending;
 } Wake;
 
-int sWake_Signal(Wake *w) __asm__("FUN_00016c4c");
+int sWake_Signal(Wake *w);
 
 int sWake_Signal(Wake *w)
 {

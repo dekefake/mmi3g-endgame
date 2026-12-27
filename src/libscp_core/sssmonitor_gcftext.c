@@ -2,11 +2,11 @@
 
 int SSSMonitor_Write(void *a, void *b, void *c, int d, int e, int f, int g);
 
-int sSSSMonitor_GCFText(void *a, const char *text) __asm__("FUN_000191dc");
+int SSSMonitor_GCFMonitorCB(void *a, const char *text);
 
 const char monitorGcfPrefix[] __attribute__((visibility("hidden"), aligned(4))) = "GCF ";
 
-int sSSSMonitor_GCFText(void *a, const char *text)
+int SSSMonitor_GCFMonitorCB(void *a, const char *text)
 {
     int ret = 0;
 

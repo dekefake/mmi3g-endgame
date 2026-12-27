@@ -20,14 +20,13 @@ typedef struct ISCore {
     ISCoreT t;
 } ISCore;
 
-int sVerNum_Find(VerNum *list, const char *name, VerNum **out) __asm__("FUN_000314e8");
+int sNameListC_Find(VerNum *list, const char *name, VerNum **out);
 int sVerNum_Push(VerNum **pp, const char *name, unsigned int kind, unsigned char major, unsigned char minor,
-                 unsigned char patch) __asm__("FUN_000313f8");
-int sVerNum_Update(VerNum *n, unsigned char major, unsigned char minor, unsigned char patch) __asm__("FUN_00031568");
-int sISCore_UpdateVerNum(ISCore *c, const char *name, unsigned char major, unsigned char minor, unsigned char patch)
-    __asm__("FUN_0002ccb0");
+                 unsigned char patch);
+int sTriplet_Add(VerNum *n, unsigned char major, unsigned char minor, unsigned char patch);
+int sISCore_SetNeedVerNum(ISCore *c, const char *name, unsigned char major, unsigned char minor, unsigned char patch);
 
-int sISCore_UpdateVerNum(ISCore *c, const char *name, unsigned char major, unsigned char minor, unsigned char patch)
+int sISCore_SetNeedVerNum(ISCore *c, const char *name, unsigned char major, unsigned char minor, unsigned char patch)
 {
     int ret = 0;
     VerNum *n = NULL;
@@ -39,7 +38,7 @@ int sISCore_UpdateVerNum(ISCore *c, const char *name, unsigned char major, unsig
     } else if (*name == 0) {
     } else {
         t = &c->t;
-        ret = sVerNum_Find(t->list, name, &n);
+        ret = sNameListC_Find(t->list, name, &n);
         if (ret != 0) {
             if (ret == 6) {
                 ret = sVerNum_Push(&c->t.list, name, 0, 0, 0, 0);
@@ -51,7 +50,7 @@ int sISCore_UpdateVerNum(ISCore *c, const char *name, unsigned char major, unsig
             }
         }
         if (ret == 0) {
-            ret = sVerNum_Update(n, major, minor, patch);
+            ret = sTriplet_Add(n, major, minor, patch);
         }
     }
     return ret;

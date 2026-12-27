@@ -6,7 +6,7 @@ typedef struct ISGcfGdmDummy {
 } ISGcfGdmDummy;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISGcfGdm_CbDummy(ISGcfGdmDummy *c) __asm__("FUN_00032764");
+int sISGcfGdm_CbDummy(ISGcfGdmDummy *c);
 
 int sISGcfGdm_CbDummy(ISGcfGdmDummy *c)
 {

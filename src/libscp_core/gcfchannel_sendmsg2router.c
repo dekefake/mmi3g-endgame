@@ -24,7 +24,7 @@ static const char kRoute[] __attribute__((aligned(4))) =
     "sGCFChannel_SendMsg2Router(): pRouter->fpRouteMsg() failed.";
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
-int sGCFChannel_SendMsg2Router(GCFChannelData *cd, const char *msg) __asm__("FUN_0000c9fc");
+int sGCFChannel_SendMsg2Router(GCFChannelData *cd, const char *msg);
 
 int sGCFChannel_SendMsg2Router(GCFChannelData *cd, const char *msg)
 {

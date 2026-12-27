@@ -7,10 +7,10 @@ typedef struct ISCore {
 } ISCore;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISCore_Abort(ISCore *c) __asm__("FUN_0002cfd8");
-int sISCore_Reset(ISCore *c) __asm__("FUN_0002ce44");
-int sISCore_CBCtrlReset(ISCore *c, void *msg) __asm__("FUN_0002ee94");
-int sISCore_CBCtrlStop(ISCore *c) __asm__("FUN_0002ef28");
+int sISCore_Abort(ISCore *c);
+int sISCore_Reset(ISCore *c);
+int sISCore_CBCtrlReset(ISCore *c, void *msg);
+int sISCore_CBCtrlStop(ISCore *c);
 
 int sISCore_CBCtrlReset(ISCore *c, void *msg)
 {

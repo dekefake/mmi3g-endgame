@@ -21,8 +21,8 @@ typedef struct ISPrompter {
     char *value;
 } ISPrompter;
 
-int sISPrompter_Reset(ISPrompter *s) __asm__("FUN_00033330");
-int sISCore_AddCheck(void *c, const char *name) __asm__("FUN_0002fa3c");
+int sISPrompter_Reset(ISPrompter *s);
+int sISCore_AddCheck(void *c, const char *name);
 int ConfigMgr_GetValueString(void *c, const char *section, const char *key, const char **value, int *len);
 int ConfigMgr_GetValueIntegerElemDef(void *c, const char *section, const char *key, int index, int min, int max,
                                      int def, int *value);
@@ -38,8 +38,8 @@ static const char otdFileKey[] __attribute__((aligned(4))) = "ISPrompter_OtdFile
 static const char checkPromptsCondKey[] __attribute__((aligned(4))) = "ISPrompter_CheckPromptsCond";
 static const char starRecFalse[] __attribute__((aligned(4))) = "StarRec_FALSE";
 static const char starRecTrue[] __attribute__((aligned(4))) = "StarRec_TRUE";
-const char prompterCheckOtd[] __asm__("d_00053914") __attribute__((visibility("hidden"), aligned(4))) = "prompt_CheckOTD";
-const char prompterName[] __asm__("d_00053924") __attribute__((visibility("hidden"), aligned(4))) = "ISPrompter";
+const char prompterCheckOtd[] __attribute__((visibility("hidden"), aligned(4))) = "prompt_CheckOTD";
+const char prompterName[] __attribute__((visibility("hidden"), aligned(4))) = "ISPrompter";
 static const char otdFileIdent[] __attribute__((aligned(4))) = "otd_file";
 static const char checkPromptsIdent[] __attribute__((aligned(4))) = "check_prompts";
 
@@ -117,7 +117,7 @@ static __inline__ int sISPrompter_SendRequest(ISPrompter *s)
     return ret;
 }
 
-int sISPrompter_CheckComp(ISPrompter *s, const char *name) __asm__("FUN_00033384");
+int sISPrompter_CheckComp(ISPrompter *s, const char *name);
 
 int sISPrompter_CheckComp(ISPrompter *h, const char *name)
 {

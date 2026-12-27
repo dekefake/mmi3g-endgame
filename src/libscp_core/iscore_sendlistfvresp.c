@@ -9,9 +9,8 @@ int GCFStruct_AppendFV(void *hdr, void *fv);
 int GCFStruct_AppendIdentFV(void *hdr, const char *name, const char *value);
 int GCFStruct_FreeFV(void *fv);
 int CDispatcher_SendGCFStruct2Router(void *d, void *hdr);
-int sIntegrity_Status(ISCoreSl *c, int code, const char **text) __asm__("FUN_0002ca2c");
-int sISCore_SendListFVResp(ISCoreSl *c, void *hdr, const char *name, void *list, const char *resp, int code)
-    __asm__("FUN_0002d988");
+int sIntegrity_Status(ISCoreSl *c, int code, const char **text);
+int sISCore_SendListFVResp(ISCoreSl *c, void *hdr, const char *name, void *list, const char *resp, int code);
 
 int sISCore_SendListFVResp(ISCoreSl *c, void *hdr, const char *name, void *list, const char *resp, int code)
 {

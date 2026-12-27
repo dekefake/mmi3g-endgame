@@ -10,13 +10,13 @@ typedef struct SetSvc {
 
 static const char msgInvalid[] __attribute__((aligned(4))) = "sSCFService_SetHeaderInfoCallback(): invalid message.";
 static const char errKey[] __attribute__((aligned(4))) = "set_header_info_error";
-const char scfError[] __asm__("d_0004a5e8") __attribute__((aligned(4), visibility("hidden"))) = "SCF_SERVICE_ERROR";
+const char scfError[] __attribute__((aligned(4), visibility("hidden"))) = "SCF_SERVICE_ERROR";
 static const char msgFailed[] __attribute__((aligned(4))) =
     "sSCFService_SetHeaderInfoCallback(): sSCFService_SendGCFResp() failed.";
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, int a) __asm__("FUN_000257c8");
-int sSCFService_SetHeaderInfoCallback(SetSvc *s, SetCall *call) __asm__("FUN_00025984");
+int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, int a);
+int sSCFService_SetHeaderInfoCallback(SetSvc *s, SetCall *call);
 
 int sSCFService_SetHeaderInfoCallback(SetSvc *s, SetCall *call)
 {

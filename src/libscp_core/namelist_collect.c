@@ -13,8 +13,8 @@ typedef struct NcList {
 } NcList;
 
 void *internStarRec_PAL_realloc(void *p, unsigned int size);
-void sNcList_Cleanup(NcList *l, int *count, char ***out) __asm__("FUN_0000c560");
-int sNcList_Collect(NcList *l, int key, int *count, char ***out) __asm__("FUN_0000c5e4");
+void sPtrArray_Free(NcList *l, int *count, char ***out);
+int sNcList_Collect(NcList *l, int key, int *count, char ***out);
 
 int sNcList_Collect(NcList *l, int key, int *count, char ***out)
 {
@@ -59,7 +59,7 @@ int sNcList_Collect(NcList *l, int key, int *count, char ***out)
                 ret = 3;
             }
         } else {
-            sNcList_Cleanup(l, count, out);
+            sPtrArray_Free(l, count, out);
         }
     }
     return ret;

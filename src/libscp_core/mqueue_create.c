@@ -25,14 +25,14 @@ typedef struct MqObj {
     MqSub data;
 } MqObj;
 
-int sMq_Fn4(void) __asm__("FUN_00039b58");
-int sMq_Fn0(void) __asm__("FUN_00039b48");
-int sMq_Fn16(void) __asm__("FUN_0003a17c");
-int sMq_Fn20(void) __asm__("FUN_00039e60");
-int sMq_Fn12(void) __asm__("FUN_00039cd8");
-int sMq_Fn8(void) __asm__("FUN_0003a3c0");
-int sMq_Fn24(void) __asm__("FUN_0003a098");
-MqObj *sMQueue_Create(const char *name) __asm__("FUN_000390f4");
+int IPC_ComClose_MQUEUE_QNX(void);
+int IPC_ComOpen_MQUEUE_QNX(void);
+int IPC_ComReceive_MQUEUE_QNX(void);
+int IPC_ComSend_MQUEUE_QNX(void);
+int IPC_ComConnect_MQUEUE_QNX(void);
+int IPC_ComWaitConnection_MQUEUE_QNX(void);
+int IPC_ComWait_MQUEUE_QNX(void);
+MqObj *sMQueue_Create(const char *name);
 
 MqObj *sMQueue_Create(const char *name)
 {
@@ -41,14 +41,14 @@ MqObj *sMQueue_Create(const char *name)
 
     o = internStarRec_PAL_calloc(1, 96);
     if (o != NULL) {
-        o->fn[1] = (void *)sMq_Fn4;
+        o->fn[1] = (void *)IPC_ComClose_MQUEUE_QNX;
         s = &o->data;
-        o->fn[0] = (void *)sMq_Fn0;
-        o->fn[4] = (void *)sMq_Fn16;
-        o->fn[5] = (void *)sMq_Fn20;
-        o->fn[3] = (void *)sMq_Fn12;
-        o->fn[2] = (void *)sMq_Fn8;
-        o->fn[6] = (void *)sMq_Fn24;
+        o->fn[0] = (void *)IPC_ComOpen_MQUEUE_QNX;
+        o->fn[4] = (void *)IPC_ComReceive_MQUEUE_QNX;
+        o->fn[5] = (void *)IPC_ComSend_MQUEUE_QNX;
+        o->fn[3] = (void *)IPC_ComConnect_MQUEUE_QNX;
+        o->fn[2] = (void *)IPC_ComWaitConnection_MQUEUE_QNX;
+        o->fn[6] = (void *)IPC_ComWait_MQUEUE_QNX;
         o->sub = s;
         o->data.a0 = 0;
         s->f8 = 0;

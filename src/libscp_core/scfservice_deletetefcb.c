@@ -8,17 +8,17 @@ typedef struct DelSvc {
     void *disp;
 } DelSvc;
 
-extern const char scfOk[] __asm__("d_0004a644") __attribute__((visibility("hidden")));
-extern const char scfInvalidValue[] __asm__("d_0004a7a8") __attribute__((visibility("hidden")));
-extern const char scfError[] __asm__("d_0004a5e8") __attribute__((visibility("hidden")));
-extern const char fileNameKey[] __asm__("d_0004a79c") __attribute__((visibility("hidden")));
-extern const char tefDirKey[] __asm__("d_0004c874") __attribute__((visibility("hidden")));
+extern const char scfOk[] __attribute__((visibility("hidden")));
+extern const char scfInvalidValue[] __attribute__((visibility("hidden")));
+extern const char scfError[] __attribute__((visibility("hidden")));
+extern const char fileNameKey[] __attribute__((visibility("hidden")));
+extern const char tefDirNameKey[] __attribute__((visibility("hidden")));
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_GetString(void *gcf, const char *key, char **out);
-int sSCFService_DeleteFile(DelSvc *s, const char *file, const char *dir) __asm__("FUN_0002ad18");
-int sSCFService_SendGCFResp(DelSvc *s, DelCall *call, const char *key, const char *value, int a) __asm__("FUN_000257c8");
-int sSCFService_DeleteTEFFileCallback(DelSvc *s, DelCall *call) __asm__("FUN_0002aed0");
+int sSCFService_DeleteFile(DelSvc *s, const char *file, const char *dir);
+int sSCFService_SendGCFResp(DelSvc *s, DelCall *call, const char *key, const char *value, int a);
+int sSCFService_DeleteTEFFileCallback(DelSvc *s, DelCall *call);
 
 int sSCFService_DeleteTEFFileCallback(DelSvc *s, DelCall *call)
 {
@@ -40,7 +40,7 @@ int sSCFService_DeleteTEFFileCallback(DelSvc *s, DelCall *call)
             CDispatcher_SendError2Router(
                 s->disp, "sSCFService_DeleteTEFFileCallback(): GCFStruct_GetIdentifier('file_name') failed.");
             result = scfInvalidValue;
-        } else if (sSCFService_DeleteFile(s, file, tefDirKey) != 0) {
+        } else if (sSCFService_DeleteFile(s, file, tefDirNameKey) != 0) {
             CDispatcher_SendError2Router(
                 s->disp, "sSCFService_DeleteTEFFileCallback(): sSCFService_DeleteFile() failed.");
             result = scfError;

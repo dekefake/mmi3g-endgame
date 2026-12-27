@@ -8,8 +8,8 @@ typedef struct ISCoreFin {
     int state;
 } ISCoreFin;
 
-int sISCore_FinishThread(void *arg) __asm__("FUN_0002d27c") __attribute__((visibility("hidden")));
-int sISCore_Finish(ISCoreFin *c) __asm__("FUN_0002d078");
+int sISCore_FinishThread(void *arg) __attribute__((visibility("hidden")));
+int sISCore_Finish(ISCoreFin *c);
 
 int sISCore_Finish(ISCoreFin *c)
 {

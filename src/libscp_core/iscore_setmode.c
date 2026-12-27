@@ -12,8 +12,8 @@ typedef struct ISCore {
     ISCoreT t;
 } ISCore;
 
-int sNameList_Find(void *list, const char *name, void **out) __asm__("FUN_00031184");
-void sISCore_SetMode(ISCore *c, const char *name, unsigned int mode) __asm__("FUN_0002d148");
+int sNameListE_Find(void *list, const char *name, void **out);
+void sISCore_SetMode(ISCore *c, const char *name, unsigned int mode);
 
 void sISCore_SetMode(ISCore *c, const char *name, unsigned int mode)
 {
@@ -26,7 +26,7 @@ void sISCore_SetMode(ISCore *c, const char *name, unsigned int mode)
     } else if (*name == 0) {
     } else if (mode > 3) {
     } else {
-        ret = sNameList_Find(c->names, name, &item);
+        ret = sNameListE_Find(c->names, name, &item);
         if (ret == 6) {
             t = &c->t;
             if ((t->mode <= 1 && mode != 0) || (t->mode == 2 && mode == 3)) {

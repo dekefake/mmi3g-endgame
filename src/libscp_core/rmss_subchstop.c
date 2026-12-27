@@ -29,13 +29,13 @@ typedef struct RmssStopChannel {
     RmssStopPriv *priv;
 } RmssStopChannel;
 
-extern const char rmssFile[] __asm__("d_000572c0") __attribute__((visibility("hidden")));
+extern const char rmssFile[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int MsgError(int rcvid, int err);
 int *__get_errno_ptr(void);
-int sRmssSub_MsgTryGet(RmssStopSub *p) __asm__("FUN_0003c6ec");
-int sRmssSub_ChStop(RmssStopChannel *c) __asm__("FUN_0003c7f8");
+int sRmssSub_MsgTryGet(RmssStopSub *p);
+int sRmssSub_ChStop(RmssStopChannel *c);
 
 static __inline__ int sRmssSub_MsgsRelease(RmssStopSub *p)
 {

@@ -15196,3 +15196,178 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   gives a window for the count of each pass. Then print the counts per source variant instead of the mismatch: instructions that combine removes
   later (`unsigned char` accessors that go through a nested inline byte reader, a `short` return) count here and leave no trace in the code
   (ndr's `navSvinfo`, 218/205 to 236/223). A repeated store in several arms also fits the window, but raises the references of its address and swaps registers.
+
+## Shapes from the StarRec control core (GCC 3.4.4 `-Os`, libscp_core)
+
+- A `switch` whose bodies sit in the original's order puts the case bodies in source order and the compares in value
+  order (`GCFMem_Seek`: `case 2` written first); a failure block that sits ahead of the success block needs a `goto`
+  to the later one.
+- Field stores of a known zero that the original issues from a call result proven zero (`mov.l r0,@(24,r8)`) with
+  `ret = 0` in `r1` come before the `ret = 0;` (`sTcp_Close`).
+- Return values that the original sets in a branch delay slot (`mov #3,r0`) are early `return 3;`; one that ends up in
+  a call-saved register (`TcpCom_DeInit`'s `ret = sTcp_Close(...)`) is the pseudo that survives the calls.
+- A derived value computed into a fresh register (`mov r8,r1; add #-28,r1`) while the source is stored later is
+  computed before that store in the source (`p->room = size - 28; p->size = size;`, `MemMgr_Init`).
+- A field read after a join is reloaded without `volatile`: cse does not carry the stored value over the label,
+  and dbr copies the reload into a `bra` slot that jumps to it, which it does not do for a volatile load
+  (`MemMgr_SetGC`'s `ret = p->gc`).
+- A void function whose last statement is a call is tail-called through the GOT (`jmp @r1`); a dead `p = NULL;` after
+  it keeps the call (`MemMgr_Shutdown`).
+- Two field stores sched2 swapped against the source (`cb` and `state` of `GCFDecollator_Init`) settle when the
+  field's type gets its own alias set (`long state`); no store order moves them.
+- A `ret` that loses its callee-saved register to a parameter by a factor of two in priority gets the refs from
+  `__asm__ ("" : "+r" (ret));` at the top of the branch that does the work (`GCFDecollator_GetGCFMsg`,
+  `GCFDecollator_ReadGCFMsg`); at the function's top it is a barrier that moves `ret = 0` ahead of the stack stores.
+- A `ret = 2;` that the first guard already left in `ret` is dropped by cse, while the original keeps its `mov #2,r9`
+  in a `bra` slot; `__asm__ ("" : "+r" (ret));` ahead of it keeps the store (`CDispatcher_AddRespMsgListenerSrc`).
+- A guard that is plain `tst`/`bt.s` branches into one `mov #2` block (`key == NULL`, `*key == 0`, `value == NULL`,
+  `len == NULL`) is one `else if` per test, each with `ret = 2;`; `||` gives `movt`/`or` (`ConfigMgr_GetValueString`).
+- A local that the original copies out of a tested load (`mov.l @r5,r1; tst r1,r1; ... mov r1,r8` in the `bf.s` slot) is
+  assigned in the else block after an `else if (*array == NULL)` test; `else if ((p = *array) == NULL)` loads straight
+  into `r8` (`ConfigMgr_FreeStringArray`).
+- A merged `||` chain (`a == NULL || b == NULL || *b != NULL`) puts the failure block as the fall-through; use it when
+  the original's failure block precedes the success block (`locked_op`, `membuf_read`). A redundant
+  `else if (b != NULL)` after `if (a == NULL || b == NULL)` reproduces a `cmp/pl`.
+- An error test that the original issues first is the first `else if` (`else if (f() != 0) { error; ret = 1; } else {...}`).
+- `unsigned char` locals give the `extu.b` placement of byte readers; a void function that the original does not
+  tail-call is `int` with no return.
+- A store through a `void *` field followed by a load of a field that the original loads after it keeps the order only when
+  both have the same type (`NItem.name` as `void *` next to `*out = n->payload;`); a `char *` name is hoisted into the
+  `bsrf` slot.
+- `ret = rc;` ahead of `if (rc != 0)` puts the `mov r10,r9` into the guard's `bt.s` slot; inside the block it follows the
+  test.
+- A local whose zero initialiser the original shares with another register (`mov #0,r8; mov.l r8,@r14`) is the first declared
+  and initialised one, and the other local copies it (`HbNode *prev = NULL; HbNode *cur = prev;`, `FUN_0000c230`).
+- `ret = f(); if (ret == 0) ret = 12; else if (ret == 3) ret = 0;` is if-converted to `subc`/`not`/`and`; a `switch (ret)` with
+  the `case 3` body written ahead of `case 0` keeps the branches and the original's block order (`FUN_0000c0e0`).
+- Cleanup of a failed allocation that the original reaches only from inside the `if (ret == 0)` block that allocates sits in
+  that block; after it, the guard's `bf.s` slot takes the allocation's `mov #16,r5` instead of the cleanup's load.
+- A `chan->d` that the original keeps in `r4` and copies to a callee-saved register in the slot of the state test
+  (`mov r4,r8` in `bt.s`) is a second local assigned inside the test: `else if ((t = chan->d) == NULL)`, then
+  `else if (d = t, d->state != 1)` (`CDChannel_Run`).
+- The original's two-arm `else if (x == NULL)` / `else if (*x == NULL)` guards that return through a shared tail with
+  `mov #N,rK` in the call's delay slot and `ret` kept in a callee-saved register came out right as an ordinary else-if
+  chain with each `ret = N;` written ahead of its error send (`sEventMgr_AppendNewDest`, `sEventMgr_ChkRemoveEvtFromList`).
+- `ret == 0 && n != NULL` and `n != NULL && ret == 0` give the two `negc`/`movt` operand orders: the original's order
+  decides which (`Tracer_GetTraceObjects`: `ret == 0 && n != NULL`; `hashlist_remove`: `cur != NULL && ret != 0`).
+- A struct pointer derived from a call result (`s = &o->data` after `o = calloc(...)`) is hoisted into the test's slot as
+  `mov r0,r8` unless it is assigned after the first field store (`mqueue_create.c`).
+- A `strlen` that the original calls once is a `len` local used for the test and the allocation size
+  (`Tracer_GetTraceObjects`).
+- A first guard `tst r4,r4` whose `mov r4,r8` the original places after `mov #0,r9` is `__asm__ ("" : "+r" (ret));` before
+  the guards (`iscore_cbcheckabrt.c`).
+- A pointer the original loads into `r4`, tests there and copies to a callee-saved register only after the test (`mov.l @r4,r4;
+  tst r4,r4; ... mov r4,r8`, later loads still through `r4`) is `register T *d __asm__ ("r4");` assigned in the guard, with
+  a second plain local `e = d` in the next test and `e` used after the first call (`IS*_DeInit`, `CDChannel_SendError2Router`,
+  `CDChannel_Send*2Router`, `CDChannel_DeInit`; `sCDChannel_Stop` declares `e` first and tests `e->state`).
+- A copy the original makes in the `bf.s` slot of the second guard (`tst r5,r5; bf.s; mov r4,r8`) while the failure block
+  still reads the parameter (`mov.l @r4,r4`) is a local pinned to the callee-saved register, assigned in that test:
+  `register T *c __asm__ ("r8"); ... else if (c = s, call == NULL)` (the SCFService setters, `UnloadFileCallback`).
+- Parameter copies the original issues in an unusual order (`mov r5,r9` before `mov r4,r8`) are plain locals initialised
+  in that order, `const char *n = name; T *cc = c;`, with `cc` used throughout and `n` passed on (`ISCore_SetDefVerNum`,
+  `ISCore_CheckNeedVerNum`); a result whose `0` path the original places right after the test and the error send last
+  is `switch (ret) { case 0: ...; case 6: ...; default: send }`.
+- `ret` and a copied parameter swapped against the original (`ret` `r10`, `name` `r11`) settle when the copy is pinned:
+  `register const char *n __asm__ ("r11") = name;` (`ISCore_AddPostCheck`, `CheckDefVerNum`, `SetCheckResult`). A
+  `c + 64` base the original keeps in a callee-saved register for fields past `@(60,rN)` is an explicit pointer to a
+  sub-struct at offset 64, pinned and assigned in the test that first needs it (`p = &cc->t, f(p->list, ...)`); a field
+  the original loads into an argument register (`mov.l @(56,r10),r5; cmp/pl r5`) is a block-local `register int on
+  __asm__ ("r5") = p->timerOn;` (`ISCore_SetCheckResult`).
+- Parameters and counters stored in the frame (`mov.l r5,@(4,r14)`) are register-allocation spills of a function that already
+  holds six values in `r8`-`r13`, not `volatile` or address-taken locals: write plain locals (`ConfigMgr_GetPrefixElem`).
+- A `ret = 0;` that sits in the delay slot of the test of a later field (`bt.s`, `mov #0,r9`) is assigned ahead of that test
+  in the source (`if (item != NULL) { ret = 0; if (sec->name != NULL) {...} }`).
+- A `ret = N;` that the original sets in the `bsrf` slot of an error send (`mov #1,r9` after `bsrf`) is written ahead of
+  the `CDispatcher_SendError2Router` call; after it `ret` is a plain r0 return and the blocks lose their callee-saved
+  register (`EventMgr_RegisterEvent`).
+- Strings whose addresses are not in first-use order (`Tracer_Save`: `"*"`, `MaxValue`, `MaxElemNo`, `MaxElemValue`)
+  come out as file-scope `static const char k[] __attribute__((aligned(4))) = "...";` declared in memory order.
+- A `*pp == NULL` guard that shares its `tst` with `pp == NULL` (`bt.s` to the `tst r4,r4` after `mov.l @r4,r4`) is
+  `if (pp == NULL || *pp == NULL)`, with `s = *pp` in the else block (`Alive_DeInit`, `GCFMsgMgr_DeInit`); a local that
+  must not hold a separate register for `*pp` is `m = NULL; *pp = m;` at the end.
+- Several `if (ret == 0 && ...)` steps in a row keep their `tst` per step only when they follow calls that can change
+  `ret`; fields stored as `(*pp)->x` after a calloc into `*pp` give the original's `r0`-based stores (`SAM_Init`: no
+  local for the allocation, and a trailing zero store the original issues in the `bsrf` slot is needed for the register order).
+- A struct field of pointer type next to integer fields changes store scheduling: `PoolItem *a12; ... a12 = NULL;`
+  put the store behind the `head` reload (`FUN_0001768c`).
+- `if (rc != 0 && rc != 9) {} else if (...)` with an empty first block keeps the original's `negc` pair and branch where
+  `rc == 0 || rc == 9` gives `movt`/`or` (`ConfigMgr_GetValueArray`).
+- `if (count == 0) ret = 0; count++;` is the `tst r11,r11` ... `subc`/`not`/`and r1,r10` mask on the way to a break
+  (`ConfigMgr_GetPrefixArray`); a loop whose match path sets `item = NULL` and whose other path advances `item` is
+  `while (item != NULL) { if (m) {...; item = NULL;} else item = item->next; }`.
+- `switch (x) { default: ret = 12; break; case 0: ...; case 1: ...; }` puts the default block ahead of the case bodies
+  while the compares stay in value order (`GCFRouter_AddChannel`); `case 7` written ahead of `case 0` keeps the
+  `ret == 0 -> 8` block after the `7 -> 0` one (`GCFRouter_AddDefaultChannel`).
+- A thread body whose `d` is copied after the first store through it (`mov r4,r9` after `mov.l r1,@(20,r4)`) is
+  `CDRouter *d = NULL; ... if (chan != NULL && (t = chan->d) != NULL) { t->flag = 1; d = t; ... }` (`cdchannel_thread.c`).
+- A constant that sits in the middle of the zero-initialised locals (`add r12,r11` between two frame stores) is a local
+  declared between them (`const char *err = errNone;` after `key` and before `name`, `configsvc_setvalue.c`); the
+  ConfigSvc callbacks `FUN_00010e28`, `FUN_00011524`, `FUN_0001165c` share the shape.
+- A frame local the original copies into a callee-saved register right after the allocation (`mov.l @r14,r8` after `m = malloc(...)`,
+  `&m` later passed to the cleanup call) is a second local assigned from it, with the field stores written through the copy and
+  the `calloc` result tested from its own local (`GCFMsgMgr_Init`: `mgr = m;`, `it = calloc(...); mgr->items = it; if (it == NULL)`).
+- A global the original reaches through one `r10 = &global` kept across calls is `T **pm = &global;` with every use `(*pm)->`
+  (`SSSMonitor` senders); a local array declared to cover the unused part of a status struct (`int status[3]`) sets the frame size
+  (`SSSMonitor_DeInit`).
+- `x += 7; x += f();` as two statements puts the `add #7` in the call's `bsrf` slot, `x = x + 7 + f()` adds it after the call; a constant argument that the original
+  passes from the zero in `ret` is `ret` (`sSSSMonitor_Send`).
+- A function pointer called through a list node (`l->fn(l->arg)`) and strings that are not in first-use order are file-scope
+  `static const char[]` arrays (`CDispatcher_DeInit`); a loop that reads `next` before a free call keeps `next = n->next;` ahead of it
+  (`sSpeechApiServer_Free`).
+- Early returns that the original routes through the guard block's `bra end; mov r9,r0` (plain `bf` back to it) are
+  `ret = 2; goto out;` in the guard and `if (ret != 0) { out: return ret; }` after the first step, later steps
+  `goto out` while the branch is in range (`HostAgent_DeInit`).
+- A parameter copy of an inlined helper spilled to the frame (`mov.l r9,@(16,r14)`) and read back only from some
+  later step on is where cse2's path (9 taken branches) stops: write each step as its own `else if`/nested `else`
+  block, not one `||` chain, and keep a `d == NULL` test that the inliner's copy needs (`HostAgent_Init`'s
+  `sHostAgent_ReadConfig`/`sHostAgent_ReadRegf`). `rc != 0 && rc != 9` as a statement after `rc = f();` gives the
+  `negc` pair; inside a condition with the assignment it gives branches.
+- `mov r14,r5` before the call-address load and `mov rN,r4` (`&local` argument computed ahead of the first) is
+  `register T **p __asm__ ("r5") = &local;` passed to the call: the ADDRESSOF local is otherwise materialised after `r4`.
+- A list head reloaded in the loop body with a callee-saved register saved and never used (`r8`) is `o->l.head` written
+  out at every use; a `l = &o->l` local keeps the test's load for the body (`FUN_000160c4`).
+- An error path reached through a value the original keeps in `r0` (`bf.s <test>; mov #1,r0` into a shared `tst r0,r0`, a
+  later failure threaded straight to the error block) is a `static __inline__` helper returning its own `ret`; written inline
+  in the caller, the result becomes a callee-saved local and swaps the caller's registers (`IS*_Init`:
+  `sX_RegisterToISCore`/`sX_RegisterToCDispatcher`, `ISCommon_Init` included).
+- A zero the original keeps in `ret`'s register for the locals' `NULL` stores before `ret` gets its real start value
+  (`mov #0,r9`, three `mov.l r9,@(n,r14)`, `mov #2,r9`) is `int ret = 0;` with the `NULL`s as statements after it and
+  `ret = 2;` last (`sCDispatcher_AddStdNotificationCb`); `int ret = 2;` with `= NULL` initialisers takes a scratch zero.
+- An inlined helper's own `ret` that also stores its zero (`*g = r8` after `free`) starts as `int ret = 0;` in the helper,
+  with no `ret = 0;` in the success arm (`sSharedLock_DeInit` in `SSSConfigMgr_Free`); an early `return 2;` for two
+  guards is two `if (...) return 2;` statements, `||` puts the return block between them.
+- A string used by several C objects whose first user sits in the middle of its span (`gcfchannel_tools.c` file literal, `";"`) is a named hidden global between `static const char[] aligned(4)` arrays of that object, in memory order; the other objects declare it `extern`. A single-unit diff must mask only pc-relative pool loads: a wrong field offset (`mov.l @(60,r8)` against `@(56,r8)`) passes a diff that masks every `mov.l`.
+- A shared zero between `ret` and a loop index is `i = ret;` with the guard written `if (i < count)` (`cmp/hs count,ret`), not `count != 0` (`SysCallMgr_DeInit`); a test of `*pp` followed by `m = *pp` in the else block copies the load into the callee-saved register after the test.
+- A `switch` whose constant cases share one store block that sits behind the second case (`a`, `b`, store, then `t`, `n`, `v`
+  jumping back to it) has the pointer increment and the flag reset inside every case (`*p++ = 7; esc = 0; break;`), not behind
+  the `switch`: the longer common tail is merged from the first pair on, a join behind the `switch` leaves the store in the
+  last case (`GCFString_Unescape`).
+- A field past offset 255 read twice through `mov.w #304,r0; mov.l @(r0,r9)` where ours hoists `p + 252` into a callee-saved
+  register: the two tests are two statements with the same guard (`if (p->config != NULL && p->name != NULL) {...}` then
+  `if (p->config != NULL && SSSConfigMgr_Free(&p->config) != 0)`), not one block nested in the other (`StarRec_Rmss_DeInit`).
+- `sQueue_SplitName` (`0x393c8`): the two last `sField_Copy(name, 1, &maj)` calls load `mov r14,r6` ahead of `r4`/`r5` and
+  add the 8 in the `bsrf` slot. The arguments all have the same scheduling priority, so sched2 keeps the insn order: the
+  frame address was in a register before the other arguments were loaded and the offset added last. The source holds
+  that with `char **pm = &base; __asm__ ("" : "+r" (pm)); sField_Copy(name, 1, pm + 2);`; a plain `&maj`, an inline
+  wrapper, a pinned `r6` and the three strings as an array all give `r4`, `r5`, `r6` or put the add ahead of `r5`. The
+  natural source of that order is not known.
+- `StarRec_RmssSub_Init` (`0x3d070`): no local for the owner, every access is `(*ppRmssSub)->sub->...`; the sub channel
+  local is `RmssSub *sub = NULL;`, read back from the field after the stores, which gives the original's `r4` for the
+  tested value and `mov r4,r8` (no pinned register). `sRmssSub_ConfigGet(sub, pConfigMgr)` is inlined and takes the
+  config manager as a parameter (with `sub->config` the helper's `ret` gets `r11` instead of the frame slot); the
+  interface struct has real function pointer types, `void *privateData` and a `struct ConfigMgr *` config field, or the
+  reads are repeated after the stores. The order of the ten field stores came from a search.
+- `sRmssSub_ChStop` (`0x3c7f8`): the two extra copies of the sub pointer are source variables: `cdm = p;` in the caller
+  for the `CDM_ThrowMsg` handle (spilled) and `RmssStopSub *q = p;` in the inlined `sRmssSub_MsgsRelease` for the router
+  call and its throw; the release loop is `do { switch (ret) { case 0: ... case 4: ret = 0; default: throw } } while (ret == 4)`.
+- `sRmss_RmDispatchThread` (`0x3ab44`): `__get_errno_ptr` is declared `const` (one call for both `errno` reads), the
+  context is a local read once after `dispatch_handler`, and `p = pRmss` is assigned after the `memset` with the first
+  two checks on `pRmss`. The original saves `r13` without using it: `register int keep __asm__("r13");` with its use
+  before the `snprintf` (the playbook's dummy; a use after the loop or before the return keeps `mov #0,r0` out of the
+  `bra` delay slot). What the original had there is not known.
+- `sSasSub_ReadThread` (`0x388cc`): the four entry checks are one condition with the assignment inside (`o == NULL || o->data == NULL || (d = o->data)->iface == NULL || d->readSema == NULL`, `SasSub *d = NULL;` declared first so its zero feeds the three local inits), the loop is one three-part `while`, and the buffer `get` result has its own variable `ret` that is reused for the `GCFParse_ParseHeader` and `GCFRouter_CheckGCFMsg` results: only then does cse take the later zeros (`gcf = NULL`, `d->reading = 0`) from `ret` (`mov r0,r8`) and not from the receive result.
+- `sMonitorSvc_CBStartLogToFile` (`0x1e1c0`): the spilled `ret` is declared ahead of the other zeroed locals and the search
+  result `elem` after them, `len == 0 || len > 4` is one `(unsigned)(len - 1) > 3` test (one branch less on cse's path,
+  so the inlined helper still knows `call->type` is 1), and the logging mode is an `enum` (an `int` store would hold back
+  the `*size` load).
+- `GCFString_Escape` (`0x22824`): the hex digits are written in the function itself, not in a helper that takes `&p` (an address-taken `p` chains the two pointer copies through cse, so they overlap). Each digit goes through one temporary (`t = p++; *t = hexDigits[hi];`), and the byte is a block-local `register unsigned b __asm__ ("r7") = uc;` reduced in place (`b -= hi * 16;`): a plain local is tied to `uc` and both become one global pseudo, which takes the first free register instead of the one local-alloc picks after the pointer copy. The digit lookup is written out; through an inline `char f(unsigned n)` the pinned value is copied first (`mov r7,r1; sub r2,r1`). `"%s"` (`0x486d8`) is its hidden global, shared with `GCFString_Unescape`.

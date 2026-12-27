@@ -28,12 +28,12 @@ typedef struct RmssSendCh {
     RmssSendPriv *priv;
 } RmssSendCh;
 
-extern const char rmssFile[] __asm__("d_000572c0") __attribute__((visibility("hidden")));
+extern const char rmssFile[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int MsgReply(int rcvid, int status, const void *msg, int size);
-int sRmssSub_MsgSynchRead(RmssSendSub *p, void *ocb, void *ctp, int max) __asm__("FUN_0003ca08");
-int sRmssSub_ChSendMsg(RmssSendCh *ch, char *gcf) __asm__("FUN_0003cc58");
+int sRmssSub_MsgSynchRead(RmssSendSub *p, void *ocb, void *ctp, int max);
+int sRmssSub_ChSendMsg(RmssSendCh *ch, char *gcf);
 
 int sRmssSub_ChSendMsg(RmssSendCh *ch, char *gcf)
 {

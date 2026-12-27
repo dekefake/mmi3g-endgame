@@ -2,8 +2,8 @@
 
 char *StarRec_PAL_strchr(const char *s, int c);
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int size);
-int sPtrDist(const char *a, const char *b) __asm__("FUN_000390c8");
-int sField_Copy(const char *text, unsigned int index, char **out) __asm__("FUN_000391d8");
+int sPtrDist(const char *a, const char *b);
+int sField_Copy(const char *text, unsigned int index, char **out);
 
 int sField_Copy(const char *text, unsigned int index, char **out)
 {

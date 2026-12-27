@@ -23,9 +23,9 @@ typedef struct HostAgent {
 } HostAgent;
 
 int GCFDecollator_ReadGCFMsg(void *dec, char *buf, int *len);
-int sHostAgent_SendMsg(HostAgent *o, char *text) __asm__("FUN_0001644c");
-int sHostAgent_DataReceived(void *dec, HostAgent *agent) __asm__("FUN_00016c98");
-extern const char *kMsgTooLong __asm__("d_00059c44") __attribute__((visibility("hidden")));
+int sHostAgent_SendMsg(HostAgent *o, char *text);
+int sHostAgent_DataReceived(void *dec, HostAgent *agent);
+const char *kMsgTooLong __attribute__((visibility("hidden"))) = "CTRL ERRO HOSTAGENT MSG='Received GCF message dropped -> message too long for internal buffer of GCFMsgDecollator.';";
 
 int sHostAgent_DataReceived(void *dec, HostAgent *agent)
 {

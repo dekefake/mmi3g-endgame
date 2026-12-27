@@ -9,7 +9,7 @@ typedef struct DecOuter {
     DecInner *inner;
 } DecOuter;
 
-int sDecOuter_SetCb(DecOuter *o, void *cb) __asm__("FUN_000162b4");
+int sDecOuter_SetCb(DecOuter *o, void *cb);
 
 int sDecOuter_SetCb(DecOuter *o, void *cb)
 {

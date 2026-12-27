@@ -4,7 +4,7 @@ int dynstring_init(char ***ds);
 int dynstring_reset(char **ds);
 int dynstring_deInit(char ***ds);
 int dynstring_append(char **ds, const char *format, ...);
-int sConfig_ParseLine(const char *text, char ***prefix, char ***key, char ***value) __asm__("FUN_0000db70");
+int sConfig_ParseLine(const char *text, char ***prefix, char ***key, char ***value);
 
 extern const char stringFormat[] __attribute__((visibility("hidden")));
 

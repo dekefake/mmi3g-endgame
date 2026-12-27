@@ -24,8 +24,8 @@ typedef struct AllocHdr {
     int refs;
 } AllocHdr;
 
-int sNotify_One(AllocOwner *o, void *t, char *msg) __asm__("FUN_00009310");
-int sMemMgr_Alloc(AllocOwner *o, unsigned int size, char **out) __asm__("FUN_000093c0");
+int sNotify_One(AllocOwner *o, void *t, char *msg);
+int sMemMgr_Alloc(AllocOwner *o, unsigned int size, char **out);
 
 int sMemMgr_Alloc(AllocOwner *o, unsigned int size, char **out)
 {

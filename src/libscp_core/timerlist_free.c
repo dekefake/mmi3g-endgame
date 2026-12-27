@@ -14,9 +14,9 @@ typedef struct TimerList {
 } TimerList;
 
 int StarRec_PAL_TimerStop(void *timer, int id);
-int sTimerList_Free(TimerList *l) __asm__("FUN_0002bd0c");
+int sAlive_FreeEventList(TimerList *l);
 
-int sTimerList_Free(TimerList *l)
+int sAlive_FreeEventList(TimerList *l)
 {
     int ret = 0;
     TimerEntry *e;

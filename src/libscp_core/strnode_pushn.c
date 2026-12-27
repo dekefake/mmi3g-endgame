@@ -11,7 +11,7 @@ typedef struct StrOwner {
 } StrOwner;
 
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int size);
-int sStrNode_PushN(StrNode **list, const char *s, unsigned int len) __asm__("FUN_000310cc");
+int sStrNode_PushN(StrNode **list, const char *s, unsigned int len);
 
 int sStrNode_PushN(StrNode **list, const char *s, unsigned int len)
 {

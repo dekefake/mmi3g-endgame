@@ -1,7 +1,7 @@
 #include "scp.h"
 
-int sGCFRouter_Query(GCFRouterIf *r, void *b, int *out) __asm__("FUN_000093c0");
-int sGCFRouter_Check(GCFRouterIf *r, void *b, int *out) __asm__("FUN_0000b008");
+int sMemMgr_Alloc(GCFRouterIf *r, void *b, int *out);
+int sGCFRouter_Check(GCFRouterIf *r, void *b, int *out);
 
 int sGCFRouter_Check(GCFRouterIf *r, void *b, int *out)
 {
@@ -17,7 +17,7 @@ int sGCFRouter_Check(GCFRouterIf *r, void *b, int *out)
         ret = 2;
     } else {
         *out = 0;
-        ret = sGCFRouter_Query(r, b, out);
+        ret = sMemMgr_Alloc(r, b, out);
     }
     return ret;
 }

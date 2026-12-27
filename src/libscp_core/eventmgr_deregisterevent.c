@@ -13,8 +13,8 @@ typedef struct EvtItem {
 int CDispatcher_SendError2Router(void *d, const char *text);
 int StarRec_LL_getFirst(void *ll, EvtItem **item);
 int StarRec_LL_getNext(void *ll, EvtItem **item);
-int sEventMgr_RemoveDest(EvtMgr *m, void *list, const char *dest) __asm__("FUN_00036a08");
-int sEventMgr_ChkRemoveEvtFromList(EvtMgr *m, EvtItem *item) __asm__("FUN_00036b4c");
+int sEventMgr_RemoveDest(EvtMgr *m, void *list, const char *dest);
+int sEventMgr_ChkRemoveEvtFromList(EvtMgr *m, EvtItem *item);
 int EventMgr_DeRegisterEvent(EvtMgr *m, const char *name, const char *dest);
 
 int EventMgr_DeRegisterEvent(EvtMgr *m, const char *name, const char *dest)

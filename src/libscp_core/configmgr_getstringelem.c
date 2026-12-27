@@ -1,9 +1,7 @@
 #include "scp.h"
 
-int sConfigMgr_GetValueString(void *c, const char *section, const char *key, char **value, int *len)
-    __asm__("FUN_0000e0f8");
-int sConfigMgr_GetValueStringElem(void *c, const char *section, const char *key, int index, char **value, int *len)
-    __asm__("FUN_0000e1b8");
+int sKeyList_Lookup(void *c, const char *section, const char *key, char **value, int *len);
+int sConfigMgr_GetValueStringElem(void *c, const char *section, const char *key, int index, char **value, int *len);
 
 static inline int sConfigMgr_SplitElem(char **value, int index, int *len)
 {
@@ -52,7 +50,7 @@ static inline int sConfigMgr_SplitElem(char **value, int index, int *len)
 
 int sConfigMgr_GetValueStringElem(void *c, const char *section, const char *key, int index, char **value, int *len)
 {
-    int ret = sConfigMgr_GetValueString(c, section, key, value, len);
+    int ret = sKeyList_Lookup(c, section, key, value, len);
 
     if (ret != 0) {
         return ret;

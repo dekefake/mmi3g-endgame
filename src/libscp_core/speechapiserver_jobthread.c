@@ -33,9 +33,9 @@ typedef struct SpServer {
 } SpServer;
 
 int GCFRouter_RemoveChannel(void *router, void *channel);
-void sSpeechApiServer_FreeChannel(void *item) __asm__("FUN_00038fec");
-void sFree_IfEmpty(SpData *d, SpJob *p) __asm__("FUN_000376b8");
-void *sSpeechApiServer_JobThread(SpServer *server) __asm__("FUN_00037818");
+void sSpSvc_Close(void *item);
+void sFree_IfEmpty(SpData *d, SpJob *p);
+void *sSpeechApiServer_JobThread(SpServer *server);
 
 static __inline__ SpJob *sSpeechApiServer_PopJob(SpData *d)
 {
@@ -94,7 +94,7 @@ static __inline__ void sSpeechApiServer_RemoveChannel(SpData *d, SpJob *job)
         StarRec_PAL_MutexSignal(d->chanMutex);
         if (found == 1 && n != NULL) {
             GCFRouter_RemoveChannel(d->router, n->id);
-            sSpeechApiServer_FreeChannel(&n->id);
+            sSpSvc_Close(&n->id);
             internStarRec_PAL_free(n);
         }
     }

@@ -7,7 +7,7 @@ typedef struct NameFmtOwner {
 
 int dynstring_reset(void *ds);
 int dynstring_sprintf(void *ds, const char *format, ...);
-int sNameFmt_Set(NameFmtOwner *o, const char *name, unsigned short n, int sub) __asm__("FUN_00023174");
+int sNameFmt_Set(NameFmtOwner *o, const char *name, unsigned short n, int sub);
 
 int sNameFmt_Set(NameFmtOwner *o, const char *name, unsigned short n, int sub)
 {

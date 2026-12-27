@@ -13,15 +13,14 @@ typedef struct RbStr {
 int dynstring_init(RbStr **pds);
 int dynstring_deInit(RbStr **pds);
 int GCFString_Escape(const char *in, RbStr *out);
-extern const char *kCtrlErro __asm__("d_00059b88") __attribute__((visibility("hidden")));
-extern const char *kCtrlInfo __asm__("d_00059b8c") __attribute__((visibility("hidden")));
-extern const char *kMsgOpen __asm__("d_00059b90") __attribute__((visibility("hidden")));
-extern const char *kArrow __asm__("d_00059b94") __attribute__((visibility("hidden")));
-extern const char *kMsgClose __asm__("d_00059b98") __attribute__((visibility("hidden")));
-int sRouter_AllocBuf(void *o, int size, char **out) __asm__("FUN_000093c0");
+const char *kCtrlErro __attribute__((visibility("hidden"))) = "CTRL ERRO ";
+const char *kCtrlInfo __attribute__((visibility("hidden"))) = "CTRL INFO ";
+const char *kMsgOpen __attribute__((visibility("hidden"))) = " MSG='";
+const char *kArrow __attribute__((visibility("hidden"))) = " -> ";
+const char *kMsgClose __attribute__((visibility("hidden"))) = "';";
+int sMemMgr_Alloc(void *o, int size, char **out);
 
-int sRouter_Build(RbOwner *o, const char *b, const char *c, const char *d, unsigned int e, char **out)
-    __asm__("FUN_00009580");
+int sRouter_Build(RbOwner *o, const char *b, const char *c, const char *d, unsigned int e, char **out);
 
 int sRouter_Build(RbOwner *o, const char *b, const char *c, const char *d, unsigned int e, char **out)
 {
@@ -71,7 +70,7 @@ int sRouter_Build(RbOwner *o, const char *b, const char *c, const char *d, unsig
                 }
                 if (ret == 0) {
                     total += StarRec_PAL_strlen(kMsgClose);
-                    if (sRouter_AllocBuf(o, total + 1, &buf) != 0) {
+                    if (sMemMgr_Alloc(o, total + 1, &buf) != 0) {
                         ret = 12;
                     } else {
                         if (e == 0) {

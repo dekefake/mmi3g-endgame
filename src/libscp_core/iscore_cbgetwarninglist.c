@@ -17,10 +17,9 @@ int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_CreateRespHeader(ISCall *call, void **hdr);
 int GCFStruct_FreeGCFStruct(void *hdr);
 int GCFStruct_FreeFV(void *fv);
-int sISCore_GetSpecCheckListFV(ISCoreEl *c, const char *name, int kind, void **list) __asm__("FUN_0002d8b0");
-int sISCore_SendListFVResp(ISCoreEl *c, void *hdr, const char *name, void *list, const char *resp, int code)
-    __asm__("FUN_0002d988");
-int sISCore_CBGetWarningList(ISCoreEl *c, ISCall *call) __asm__("FUN_0002ece8");
+int sISCore_GetSpecCheckListFV(ISCoreEl *c, const char *name, int kind, void **list);
+int sISCore_SendListFVResp(ISCoreEl *c, void *hdr, const char *name, void *list, const char *resp, int code);
+int sISCore_CBGetWarningList(ISCoreEl *c, ISCall *call);
 
 int sISCore_CBGetWarningList(ISCoreEl *c, ISCall *call)
 {

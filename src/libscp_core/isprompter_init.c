@@ -23,14 +23,14 @@ int CDispatcher_GetSvcCompHandle(void *d, int comp, void *out);
 int CDispatcher_AddCallMsgListener(void *d, void *comp, const char *name, const char *params, const char *results,
                                    void *cb, void *arg);
 int CDispatcher_AddRespMsgListener(void *d, void *comp, const char *name, void *cb, void *arg);
-int sISCore_AddCheckComp(void *core, void *cb, void *arg) __asm__("FUN_0002f880");
-int sISCore_AddAbortCheckCb(void *core, void *cb, void *arg) __asm__("FUN_0002f96c");
-int sISPrompter_CbDummy(void *c) __asm__("FUN_00033918") __attribute__((visibility("hidden")));
-int sISPrompter_CheckComp(void *c) __asm__("FUN_00033384") __attribute__((visibility("hidden")));
-int sISPrompter_AbortCheck(void *c) __asm__("FUN_000335b4") __attribute__((visibility("hidden")));
-int sISPrompter_CbCheckOtd(void *c) __asm__("FUN_00033698") __attribute__((visibility("hidden")));
-extern const char prompterName[] __asm__("d_00053924") __attribute__((visibility("hidden")));
-extern const char prompterCheckOtd[] __asm__("d_00053914") __attribute__((visibility("hidden")));
+int sISCore_AddCheckComp(void *core, void *cb, void *arg);
+int sISCore_AddAbortCheckCb(void *core, void *cb, void *arg);
+int sISPrompter_CbDummy(void *c) __attribute__((visibility("hidden")));
+int sISPrompter_CheckComp(void *c) __attribute__((visibility("hidden")));
+int sISPrompter_AbortCheck(void *c) __attribute__((visibility("hidden")));
+int sISPrompter_CbCheckOtd(void *c) __attribute__((visibility("hidden")));
+extern const char prompterName[] __attribute__((visibility("hidden")));
+extern const char prompterCheckOtd[] __attribute__((visibility("hidden")));
 
 static __inline__ int sISPrompter_RegisterToISCore(ISPrompter *s)
 {

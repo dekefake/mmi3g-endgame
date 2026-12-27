@@ -39,11 +39,11 @@ typedef struct HostAgent {
 } HostAgent;
 
 int MsgQueue_SendMsg(MsgQueue *queue, void *msg, int timeout);
-int sHostAgent_SendRunMsgs(HaData *d, char **list) __asm__("FUN_000161f8");
-void sHostAgent_ReceiveThread(void *arg) __asm__("FUN_000169a0") __attribute__((visibility("hidden")));
-void sHostAgent_SendThread(void *arg) __asm__("FUN_00016bac") __attribute__((visibility("hidden")));
-void sHostAgent_MsgThread(void *arg) __asm__("FUN_00016720") __attribute__((visibility("hidden")));
-int sHostAgent_Start(HostAgent *agent) __asm__("FUN_000162d8");
+int sStore_SendAll(HaData *d, char **list);
+void sHostAgent_ReceiveThread(void *arg) __attribute__((visibility("hidden")));
+void sMsgQueue_Pump(void *arg) __attribute__((visibility("hidden")));
+void sHostAgent_MsgThread(void *arg) __attribute__((visibility("hidden")));
+int sHostAgent_Start(HostAgent *agent);
 
 int sHostAgent_Start(HostAgent *agent)
 {
@@ -79,14 +79,14 @@ int sHostAgent_Start(HostAgent *agent)
                 }
             } else {
                 started = 1;
-                if (StarRec_PAL_ThreadCreate(d->ddsSend, sHostAgent_SendThread, agent) != 0) {
+                if (StarRec_PAL_ThreadCreate(d->ddsSend, sMsgQueue_Pump, agent) != 0) {
                     ret = 4;
                 }
             }
         }
         if (ret == 0 && started != 1) {
             if (d->runMsgList != NULL) {
-                if (sHostAgent_SendRunMsgs(d, d->runMsgList) != 0) {
+                if (sStore_SendAll(d, d->runMsgList) != 0) {
                     ret = 4;
                 }
             }

@@ -10,8 +10,8 @@ typedef struct AliveSvc {
 } AliveSvc;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sAlive_FreeEventList(AliveSvc *s) __asm__("FUN_0002bd0c");
-int sAlive_CBCtrlReset(AliveSvc *s, AliveCall *call) __asm__("FUN_0002bec8");
+int sAlive_FreeEventList(AliveSvc *s);
+int sAlive_CBCtrlReset(AliveSvc *s, AliveCall *call);
 
 int sAlive_CBCtrlReset(AliveSvc *s, AliveCall *call)
 {

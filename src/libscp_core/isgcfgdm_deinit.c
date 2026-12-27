@@ -10,7 +10,7 @@ typedef struct ISGcfGdm {
 } ISGcfGdm;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISGcfGdm_Reset(ISGcfGdm *s) __asm__("FUN_00032214");
+int sISGcfGdm_Reset(ISGcfGdm *s);
 
 int ISGcfGdm_DeInit(ISGcfGdm **pp)
 {

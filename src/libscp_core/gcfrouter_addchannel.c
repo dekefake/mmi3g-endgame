@@ -6,11 +6,11 @@ int sGCFRouter_FindChannel(GCFRouterData *r, void *channel, GCFRouterNode **foun
 int sGCFRouter_CheckIf(void **fn) __asm__("sGCFRouter_CheckIfPub");
 int sGCFRouter_ReadLock(GCFRouterData *r);
 int sGCFRouter_ReadUnlock(GCFRouterData *r);
-int sNotify_One(void *o, void *node, char *msg) __asm__("FUN_00009310");
-int sRouter_AllocBuf(void *o, int size, char **out) __asm__("FUN_000093c0");
-int sMemMgr_Release(void *o, char *data) __asm__("FUN_00009288");
-extern const char *modeStandard __asm__("d_00059ba4") __attribute__((visibility("hidden")));
-extern const char *modeDebug __asm__("d_00059ba8") __attribute__((visibility("hidden")));
+int sNotify_One(void *o, void *node, char *msg);
+int sMemMgr_Alloc(void *o, int size, char **out);
+int sMemMgr_Release(void *o, char *data);
+const char *modeStandard __attribute__((visibility("hidden"))) = "CTRL CNFG GCFROUTER MODE=STANDARD;";
+const char *modeDebug __attribute__((visibility("hidden"))) = "CTRL CNFG GCFROUTER MODE=DEBUG;";
 
 int GCFRouter_AddChannel(GCFRouterIf *router, void **channel)
 {
@@ -58,7 +58,7 @@ int GCFRouter_AddChannel(GCFRouterIf *router, void **channel)
                     break;
                 }
                 if (ret == 0) {
-                    if (sRouter_AllocBuf(router, StarRec_PAL_strlen(text), &buf) != 0) {
+                    if (sMemMgr_Alloc(router, StarRec_PAL_strlen(text), &buf) != 0) {
                         ret = 12;
                     } else {
                         StarRec_PAL_strcpy(buf, text);

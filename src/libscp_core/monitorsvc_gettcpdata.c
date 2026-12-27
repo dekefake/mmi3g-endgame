@@ -11,7 +11,7 @@ int CDispatcher_RequestRouterMsgBuffer(void *disp, int len, char **buf);
 int CDispatcher_SendRouterMsgBuffer(void *disp, char **buf, int flags);
 int CDispatcher_ReleaseRouterMsgBuffer(void *disp, char **buf);
 int CDispatcher_SendError2Router(void *disp, const char *text);
-int sMonitorSvc_GetTcpData(void *dec, MonSvc *s) __asm__("FUN_000198f0");
+int sMonitorSvc_GetTcpData(void *dec, MonSvc *s);
 
 int sMonitorSvc_GetTcpData(void *dec, MonSvc *s)
 {

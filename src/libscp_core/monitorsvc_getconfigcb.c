@@ -29,7 +29,7 @@ typedef struct MonitorSvc {
 extern const char monitorOk[] __attribute__((visibility("hidden")));
 extern const char monitorError[] __attribute__((visibility("hidden")));
 extern const char monitorErrorKey[] __attribute__((visibility("hidden")));
-extern const char monitorInvalidValue[] __asm__("d_00045ba0") __attribute__((visibility("hidden")));
+extern const char monitorInvalidValue[] __attribute__((visibility("hidden")));
 extern const char monitorKeyLogFileSize[] __attribute__((visibility("hidden")));
 extern const char monitorKeyLogFileCount[] __attribute__((visibility("hidden")));
 extern const char monitorKeyLogFileName[] __attribute__((visibility("hidden")));
@@ -46,10 +46,10 @@ char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n);
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 void internStarRec_PAL_free(void *p);
 int monitorSvcSendFVResp(MonitorSvc *s, void *msg, const char *ident, const char *value, const char *strIdent,
-                         const char *strValue) __asm__("FUN_0001afb0");
+                         const char *strValue);
 int StarRec_PAL_sprintf(char *out, const char *fmt, ...);
-int monitorGetConfigCb(MonitorSvc *s, int *msg) __asm__("FUN_0001bc00");
-int monitorSetConfigCb(MonitorSvc *s, int *msg) __asm__("FUN_0001bfac");
+int monitorGetConfigCb(MonitorSvc *s, int *msg);
+int monitorSetConfigCb(MonitorSvc *s, int *msg);
 
 static const char resultValue[];
 static const char msgInvalid[];

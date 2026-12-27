@@ -21,9 +21,9 @@ typedef struct PaCo {
     PaCoSlot *slots;
 } PaCo;
 
-int PaCo_Next(PaCo *paco, unsigned int *index) __asm__("FUN_00024ad0");
-int sPaCo_Drain(PaCo *p, void **out) __asm__("FUN_00024b04");
-int PaCo_Release(PaCo *p, void *x) __asm__("FUN_00024bb8");
+int sRing_Next(PaCo *paco, unsigned int *index);
+int sPaCo_Drain(PaCo *p, void **out);
+int PaCo_Release(PaCo *p, void *x);
 
 int PaCo_Release(PaCo *p, void *x)
 {
@@ -68,7 +68,7 @@ int PaCo_Release(PaCo *p, void *x)
                     ret = sPaCo_Drain(p, x);
                     idx = p->tail;
                 } else {
-                    PaCo_Next(p, &idx);
+                    sRing_Next(p, &idx);
                 }
                 if (released == 0) {
                     for (i = 0; ret == 0 && i < p->channels; i++) {

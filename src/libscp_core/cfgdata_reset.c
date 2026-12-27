@@ -25,10 +25,10 @@ typedef struct CfgHolder {
 
 void internStarRec_PAL_free(void *p);
 int GCFStruct_FreeGCFStruct(void *gcf);
-int sCfgHolder_Quiesce(CfgHolder *h) __asm__("FUN_0002cd5c");
-int sCfgHolder_Reset(CfgHolder *h) __asm__("FUN_0002ce44");
+int sCfgHolder_Quiesce(CfgHolder *h);
+int sISCore_Reset(CfgHolder *h);
 
-int sCfgHolder_Reset(CfgHolder *h)
+int sISCore_Reset(CfgHolder *h)
 {
     int ret = 0;
     CfgState *d;

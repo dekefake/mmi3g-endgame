@@ -53,8 +53,8 @@ typedef struct HostAgent {
 int MsgQueue_SendMsg(MsgQueue *queue, void *msg, int timeout);
 int MsgQueue_ReceiveMsg(MsgQueue *q, void **msg);
 int MsgQueue_GetStatus(MsgQueue *q, MsgQueueStatus *status);
-int sLocked_Op(StarRec_PAL_Mutex *o, void **p) __asm__("FUN_00017948");
-int sHostAgent_Stop(HostAgent *agent) __asm__("FUN_00016584") __attribute__((visibility("hidden")));
+int sLocked_Op(StarRec_PAL_Mutex *o, void **p);
+int sHostAgent_Stop(HostAgent *agent) __attribute__((visibility("hidden")));
 
 static __inline__ int sHostAgent_FreePool(HostAgent *agent)
 {

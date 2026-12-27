@@ -20,7 +20,7 @@ typedef struct RmssThreadData {
     int stop;
 } RmssThreadData;
 
-extern const char rmssFile2[] __asm__("d_00055c2c") __attribute__((visibility("hidden")));
+extern const char rmssFile2[] __attribute__((visibility("hidden")));
 
 void *memset(void *s, int c, unsigned int n);
 int snprintf(char *s, unsigned int n, const char *format, ...);
@@ -30,7 +30,7 @@ RmssDispatchContext *dispatch_block(RmssDispatchContext *ctp);
 int dispatch_handler(RmssDispatchContext *ctp);
 int StarRec_PAL_SemaSignal(StarRec_PAL_Sema sema);
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
-void *sRmss_RmDispatchThread(void *arg) __asm__("FUN_0003ab44");
+void *sRmss_RmDispatchThread(void *arg);
 
 void *sRmss_RmDispatchThread(void *arg)
 {

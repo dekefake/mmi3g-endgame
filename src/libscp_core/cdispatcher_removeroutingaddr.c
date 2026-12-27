@@ -14,8 +14,8 @@ typedef struct RouteDisp {
 
 int CDChannel_SendMsg2Router(CDChannel *chan, const char *msg);
 int CDispatcher_RemoveRoutingAddr(RouteDisp *d, const char *svcName, const char *addr);
-extern const char addrKey[] __asm__("d_0004357c") __attribute__((visibility("hidden")));
-extern const char rackTerm[] __asm__("d_000428c0") __attribute__((visibility("hidden")));
+extern const char addrKey[] __attribute__((visibility("hidden")));
+extern const char regfEnd[] __attribute__((visibility("hidden")));
 
 int CDispatcher_RemoveRoutingAddr(RouteDisp *d, const char *svcName, const char *addr)
 {
@@ -70,7 +70,7 @@ int CDispatcher_RemoveRoutingAddr(RouteDisp *d, const char *svcName, const char 
         }
         if (removed == 1) {
             len = StarRec_PAL_strlen("CTRL URGA ") + StarRec_PAL_strlen(svcName) + StarRec_PAL_strlen(addrKey)
-                + StarRec_PAL_strlen(addr) + StarRec_PAL_strlen(rackTerm);
+                + StarRec_PAL_strlen(addr) + StarRec_PAL_strlen(regfEnd);
             msg = internStarRec_PAL_malloc(len + 1);
             if (msg == NULL) {
                 CDChannel_SendError2Router(d->chan, "CDispatcher_RemoveRoutingAddr(): no memory available.");
@@ -80,7 +80,7 @@ int CDispatcher_RemoveRoutingAddr(RouteDisp *d, const char *svcName, const char 
                 StarRec_PAL_strcat(msg, svcName);
                 StarRec_PAL_strcat(msg, addrKey);
                 StarRec_PAL_strcat(msg, addr);
-                StarRec_PAL_strcat(msg, rackTerm);
+                StarRec_PAL_strcat(msg, regfEnd);
                 if (CDChannel_SendMsg2Router(d->chan, msg) != 0) {
                     CDChannel_SendError2Router(d->chan,
                                                "CDispatcher_RemoveRoutingAddr(): CDChannel_SendMsg2Router() failed.");

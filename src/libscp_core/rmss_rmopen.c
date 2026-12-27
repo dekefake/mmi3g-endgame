@@ -27,7 +27,7 @@ typedef struct RmssOp {
     RmssOpCd cd;
 } RmssOp;
 
-extern const char rmssFile2[] __asm__("d_00055c2c") __attribute__((visibility("hidden")));
+extern const char rmssFile2[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int GCFRouter_AddChannel(void *router, int *chan);
@@ -35,9 +35,9 @@ int iofunc_attr_lock(void *attr);
 int iofunc_attr_unlock(void *attr);
 int iofunc_open(void *ctp, void *msg, void *attr, void *dattr, void *info);
 int iofunc_ocb_attach(void *ctp, void *msg, void *ocb, void *attr, void *funcs);
-int StarRec_RmssSub_Init(RmssOpSub **pp, void *config) __asm__("FUN_0003d070");
-int sRmss_SubDestroy(RmssOp *p, RmssOpSub **psub) __asm__("FUN_0003ad84");
-int sRmss_RmOpen(void *ctp, void *msg, RmssOp *h, void *extra) __asm__("FUN_0003b11c");
+int StarRec_RmssSub_Init(RmssOpSub **pp, void *config);
+int sRmss_SubDestroy(RmssOp *p, RmssOpSub **psub);
+int sRmss_RmOpen(void *ctp, void *msg, RmssOp *h, void *extra);
 
 static __inline__ int sRmss_SubListAdd(RmssOp *p, RmssOpSub *sub)
 {

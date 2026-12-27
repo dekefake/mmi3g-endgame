@@ -6,7 +6,7 @@ typedef struct LCNode {
     struct LCNode *next;
 } LCNode;
 
-int sListLC_FreeAll(LCNode **head) __asm__("FUN_0003139c");
+int sListLC_FreeAll(LCNode **head);
 
 int sListLC_FreeAll(LCNode **head)
 {

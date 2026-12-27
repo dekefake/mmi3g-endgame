@@ -14,8 +14,7 @@ int dynstring_init(GaString **ds);
 int dynstring_deInit(GaString **ds);
 int dynstring_reset(GaString *ds);
 int dynstring_append(GaString *ds, const char *format, ...);
-int sConfigMgr_GetValueString(GaConfig *c, const char *section, const char *key, const char **value, int *len)
-    __asm__("FUN_0000e0f8");
+int sKeyList_Lookup(GaConfig *c, const char *section, const char *key, const char **value, int *len);
 
 int ConfigMgr_GetValueArrayEx(GaConfig *c, const char *prefix, const char *key, char ***out)
 {
@@ -50,7 +49,7 @@ int ConfigMgr_GetValueArrayEx(GaConfig *c, const char *prefix, const char *key, 
                     len = 0;
                     ret = 3;
                     if (dynstring_reset(ds) == 0 && dynstring_append(ds, "%s_%d", key, i + 1) == 0) {
-                        ret = sConfigMgr_GetValueString(c, prefix, ds->text, &text, &len);
+                        ret = sKeyList_Lookup(c, prefix, ds->text, &text, &len);
                         switch (ret) {
                         case 0:
                             n++;
@@ -74,7 +73,7 @@ int ConfigMgr_GetValueArrayEx(GaConfig *c, const char *prefix, const char *key, 
                             text = NULL;
                             len = 0;
                             if (dynstring_reset(ds) != 0 || dynstring_append(ds, "%s_%d", key, i + 1) != 0 ||
-                                sConfigMgr_GetValueString(c, prefix, ds->text, &text, &len) != 0) {
+                                sKeyList_Lookup(c, prefix, ds->text, &text, &len) != 0) {
                                 ret = 3;
                             } else if ((*p = internStarRec_PAL_calloc(len + 1, 1)) == NULL) {
                                 ret = 4;

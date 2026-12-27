@@ -23,8 +23,8 @@ typedef struct SpOuter {
     SpHandle *h;
 } SpOuter;
 
-int sSpSvc_Release(SpOuter *o) __asm__("FUN_00038b2c");
-int sSpSvc_Close(SpOuter *o) __asm__("FUN_00038fec");
+int sSpSvc_Release(SpOuter *o);
+int sSpSvc_Close(SpOuter *o);
 
 int sSpSvc_Close(SpOuter *o)
 {

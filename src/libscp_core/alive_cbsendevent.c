@@ -26,7 +26,7 @@ int GCFStruct_InitListFV(void **fv, const char *name);
 int GCFStruct_AppendFV(void *hdr, void *fv);
 int GCFStruct_FreeGCFStruct(void *hdr);
 int GCFStruct_FreeFV(void *fv);
-int sAlive_CBSendEvent(void *timer, AliveEv *ev) __asm__("FUN_0002bda0");
+int sAlive_CBSendEvent(void *timer, AliveEv *ev);
 
 int sAlive_CBSendEvent(void *timer, AliveEv *ev)
 {

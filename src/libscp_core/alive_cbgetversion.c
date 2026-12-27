@@ -15,8 +15,8 @@ int GCFStruct_AppendIdentFV(void *list, const char *a, const char *b);
 int GCFStruct_AppendFV(void *list, void *fv);
 int GCFStruct_FreeFV(void *fv);
 int GCFStruct_FreeGCFStruct(void *gcf);
-int sGCFStruct_BuildPair(void *s, const char *name, const char *a, const char *b, void **out) __asm__("FUN_0002bc08");
-int sAlive_CBGetVersion(AliveGvSvc *s, AliveGvCall *call) __asm__("FUN_0002c4ac");
+int sGCFStruct_BuildPair(void *s, const char *name, const char *a, const char *b, void **out);
+int sAlive_CBGetVersion(AliveGvSvc *s, AliveGvCall *call);
 
 int sAlive_CBGetVersion(AliveGvSvc *s, AliveGvCall *call)
 {
