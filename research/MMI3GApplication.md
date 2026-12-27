@@ -3959,8 +3959,7 @@ Parked functions, each complete in logic; the differences are what is left after
 
 ## Hydra client and controllers (0x8c8-0x8c9, `hydra/`)
 
-- Parked in the client: `08c84170` (`CGClient::processRequestEvent`: the block for a found request sits behind the trace's null test,
-  ours in front of the event's constructor; loop, local, macro and nested forms ruled out), `08c85944` (`processAttributeEvent`:
+- Parked in the client: `08c85944` (`processAttributeEvent`:
   copy of the frame address and load of the proxy swapped around the inner jump table; proxy locals and the place of the switch ruled
   out).
 - Parked in the messages and proxies: `08c88ea8` (r3 and r7 swapped, client in r10, ours r8).
@@ -4277,7 +4276,6 @@ Parked functions, each complete in logic; the number is the differing lines.
   routes and the trace r10 and r11).
 - 64-bit literals (`08c8fbe0`, `08c8fdfc`) can be bound with a file per function and a layout line
   `<address> <path> .rodata=<literal>`, as `CGAtlasSurfaceContainerId.cc` does; not tried on these two.
-- `08c84170` is worth a retry with the changed `CGnTrace::isTraceEnabled` (early return), which solved `08c84398` and `08c922e8`.
 
 ## Speech grammar and GPS (0x8e6-0x8e7, `fuf/`, `gps/`)
 
