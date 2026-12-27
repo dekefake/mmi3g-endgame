@@ -114,7 +114,10 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `addClient` as `void` and `removeListener(l, arg)` and `removeNotification` as `int`, as a `switch` with `ret = -1` returned once and the
   error-object test as `cast(...) != 0` first; the startup object's slots 31/32 are its own
   (`setNotification(id, obj)`), not `CContainer::addMember`. Left are
-  register picks, from r2/r3 in the default case on. `receive`
+  register picks, all of them rename ticks. With `-fno-rerun-cse-after-loop`, `addClient`/`removeClient` as the headers have them or `void`, and both
+  `setNotification` and `removeNotification` as `int`, the two calls get the original's r12/r0 (the call block is crossjumped, so r0 is
+  live out of the load's block), but `ret = 0` then joins that block and is scheduled ahead of the call; the original has it in a block of
+  its own. Return types of every callee, `goto`, early `return 0`, inline helpers and `do`/`while (0)` around the call tried. `receive`
   (0x80602f0, the `CMsgQueue` loop over `CIOSMsg` telegrams, a copy of the socket task's dispatch): 309 of 350;
   the message comes back by reference (`CIOSMsg &t = mQueue.next(&key)`, then `t = mQueue.next(&key)`), kind 1
   calls `iosWrite`, 0 `CIOS::iosRead`, 3 the connect call; left are the registers holding the cached getter
@@ -397,11 +400,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   t.payload(), &buf)`) and `ret_val` stored before `nbytes`. Left: the result variable gets frame slot 16 and
   case 0xc0040508's spilled `instance()` slot 20, swapped against the original; declaration order, a named
   temporary and `volatile` tried. Draft: `CResMgr_devctl.cc`.
-- `CIDNode::read` (0x80865c0, draft `CHfsNodes_idNodeRead.cc`, raw copy or a hex dump when the attribute's text flag is
-  set): raw arm first, `v->size() - off / 3` (the call before the division) and a `CValue *`; the original also spills
-  the attribute parameter (12-byte frame, ours 8). `int cnt = n;` ahead of the first `size()` call gives the raw arm's order. The
-  parameter gets its own slot when it is copied to a local and a label joins behind the null tests (`int bad = 0; if (...) bad = 1; if
-  (bad) return -1;`), but then the raw arm moves inline and `off` is spilled too; references and accessors tried.
 - `GpsNormalizer::navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
   keeps the largest residual instead of vdev-flexgps' median and counts `m_satCount` per channel): block order
   and every instruction of the loop match when each quality byte goes through an `int` local (with `-funswitch-loops`). Left: the
@@ -410,11 +408,11 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the frame but not the compares; struct and pointer forms of the message, uchar/short temporaries and store orders tried. Moving it into
   `GpsNormalizer.cc` also moves `UbxNavSVINFO`'s D1 mapping there from `UbxMessage.cc`. `navTimeutc` is in its own file
   because `handleNav` picks r7 for one tail call with only `navTimeutc` added to the unit; it belongs there with `navSvinfo`.
-- Tried again without a gain: `CIDNode::read` (with `-funswitch-loops` and callee types toggled as well).
 - The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 4 of 222 with the `switch` in the order 0, `default`, 1, the high
   nibble arm first and `n++` ahead of the store. Left: the two flags of the first `' '`/`'\b'` test have r3 and r5 swapped, so the original
   used r3 for something before it. Declaration orders, `c`'s type and scope, forms of the `case 0` body, `break` for `continue` and
-  inline helpers tried.
+  inline helpers tried. Also ruled out: `goto` forms of the arms and copies of the parameters. In a rename replay r3 is either
+  taken by a chain of the entry block that later vanishes, or the second flag has it before renaming.
 - `CDrCore` (0x8081658-0x8081b04, C++): a table of 256 channel pointers (`prev`
   buffer, length, counter, period); `run` delta-codes each log stream (`LogStream` from `logstream.c`) against the previous one.
 - `COperator` (`CDiagState.cc`, vtable 0x8097af8, a `CComponent`) evaluates an operator list: operands and
@@ -432,5 +430,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 ### Parked retry notes (neon3)
 - `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
   `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close its gap; `void setPayload`
-  brings it to 51 of 438, with the frame slots 16 and 20 swapped.
+  brings it to 51 of 438, with the frame slots 16 and 20 swapped. Reload numbers never-allocated pseudos first, so the
+  original's result variable had a register in global alloc and was evicted in reload. `-fweb` with the result reused for
+  `iofunc_devctl_default`'s return, a local `ios` pointer and the forms of the `ret`/`len` stores give nothing.
 

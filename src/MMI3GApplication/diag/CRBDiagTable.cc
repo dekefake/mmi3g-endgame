@@ -285,6 +285,35 @@ int CRBDiagTable::checkParameters(CRBDiagExecInfo *execInfo, CDiagParameters *va
     return ResultOutput;
 }
 
+int CRBDiagTable::mapNext(CRBDiagExecInfo *execInfo, CDiagParameters **result, int isFirst)
+{
+    unsigned range[2] = { 0, 0 };
+    if (!getCell(&range[0], 0, m_page)) {
+        sendOutput(FunctionDenial, m_factory, execInfo, 0);
+        return ResultNone;
+    }
+    if (m_columnCount > 1)
+        getCell(&range[1], 1, m_page);
+    if (isFirst == 1)
+        m_position = range[0];
+    else {
+        m_position++;
+        if (m_position > range[1]) {
+            m_page++;
+            if (!getCell(&m_position, 0, m_page)) {
+                sendOutput(FunctionDenial, m_factory, execInfo, 0);
+                return ResultNone;
+            }
+        }
+    }
+    *result = createParameters(0, 0);
+    (*result)->append(m_position);
+    unsigned value;
+    if (getCell(&value, 1, 0, m_page))
+        (*result)->append(value);
+    return ResultOutput;
+}
+
 int CRBDiagTable::map(CRBDiagExecInfo *execInfo, CDiagParameters *values, CDiagParameters **result, int isUnsigned,
                       int isReverse)
 {

@@ -129,7 +129,7 @@ live length` from a `-dl -dg` dump.
   through r0-r2, which turns the reload rotation everywhere; the pronunciation loop ends `mov.l; bra test; tst` where ours
   has the load in the slot. Ruled out: for/while/do forms, volatile, a separate loop variable (closest), types of the mask.
   A hill climb over declarations took it from 164 to 147 lines, size unchanged.
-- `MatcherGetResult` (`0807d9cc`, inlines the text and TEF store helpers): 130 lines at exact size; main body and text helpers
+- `MatcherGetResult` (`0807d9cc`, inlines the text and TEF store helpers): 115 lines at exact size; main body and text helpers
   match but for four scratch registers. Left are the entry zeros of the two TEF helpers. Their order in the firmware is `i`, `count`, the two
   strings, `ortho`, `pho`, `list`, `language`, `charset`, `io`, `region`, `separator`, `ret`, `stop`, `noPho`, `tef`, `marked` (multi: `i`, `count`,
   `nparts`, `pseudo`, `pho`, `parts`, `id`, `list`, `language`, `dbid`, `charset`, `io`, `region`, `separator`, `ret`, `stop`, `noPho`, `noPseudo`,

@@ -14940,3 +14940,71 @@ source indexes with the variable although its value is known there (`if (i == 2)
   zero register for the `short` stores and another for the `int` ones: `a = b = c = 0;` (ndr's `CGpsCheck::Set2`, 121 to 0).
 - **Two tails that differ only in where one argument is loaded, or an argument move hoisted into the first path's branch**: the source has one tail. Crossjumping
   would have merged two, bb-reorder copies one (`a = ns;` on the fallback path and a single `return a / div;`, ndr's `getTime`, 39 to 0).
+- **An address shared up to one test and loaded again behind it, while a constant of the next statement is not shared** (`checkGpsTime`): the cse path ended
+  at the join behind an `if` block. It walks around a block only if no label lies in it and its end label has one use. A conditional whose result is dead
+  at the end of the block (`if (difference < 0) difference = -difference;` ahead of a new `difference`) ends the path and leaves no code.
+- **Reload registers one step ahead of ours from a narrow value on**: a byte value that is widened (`int fix = (unsigned char)(data.m_fix & 15);`) needs
+  one more hidden reload than the plain `& 15`.
+- **Two objects in each other's stack slot, the second constructed one allocated first** (`printMemoryStatus`): an inline helper that builds both and
+  returns the second one by value, even when the result is unused, gives the returned object its slot before the body's locals.
+- **A pointer to a local that is loaded from its spill slot although its value is known** (`xacGetPoiLinks`): cse has to lose it at once. A dead value that
+  depends on the pointer (`count = tables ? 0 : -1;`) ahead of the first check puts a label there; launders and extra assertions are not needed.
+- **`bra` to a far `return -1` in the middle of the function that several early checks branch to, with no constant pool behind it**: the checks all
+  `goto failed` to one exit behind the last `return`; machine reorg makes the shared far branch itself. An exit written there has a barrier and attracts the pool.
+- **A pointer lands in r4 with nothing asking for it**: `REG_DEAD` at a load merges the preference of the loaded value, here an argument of a later call.
+  Reading on through a second pointer (`in = data`) drops the preference.
+- **A read through the object in a loop where ours goes through the strength-reduced pointer of an earlier read** (`CGMapJVView::onMessage`): a label that
+  still exists at the loop pass must lie behind the definition of the object. A dead `if` gives it only if its variable is used elsewhere in the function (else
+  it is gone before). What the dead `if` reads counts too: it takes part in the reduction and sets the order of the pointers' inits.
+- **A shared call or string address spilled and reloaded where the firmware keeps it in a register, or the other way round** (`requestSetActiveMedia`): the
+  sharing chain of classic gcse has to break at one statement. Put a dead `if (x) i = 0;` (`i` used elsewhere) ahead of each statement in turn, one
+  variant each: a scripted sweep finds the spot in under a minute, and any place in the same stretch gives the same code. Repeat the store order sweep afterwards.
+- **Two constants stored one after the other sit in different registers, one of them a rotating spill register** (`r0` here, `r2` there), where
+  ours adds 1 to the first: the first is one long-lived variable used at several places, which got no register and is rebuilt from its constant.
+- **Stack slots in another order**: a slot follows the pseudo's creation, so the slot list is the declaration list: locals first, then
+  the inlined function's parameters in their order, then its locals. A loop counter with a slot behind the inline's locals is a local, not the
+  parameter. Copies made after a call mean the call stands before the inlined function, not in it.
+- With slots right, split declaration from assignment to order the loads alone. (devg-fpga `fpga_dmac_transfer`, 302 to 0 halfwords.)
+- **A guard around a whole branch**: `if (mask) { ... }` against `if (!mask) goto next;` moves the arms inside it (251 to 116 instructions in devg-fpga
+  `fpga_3d_span_complex_x888`). Try it when an inner `if` has the wrong arm in line although neither arm order helps.
+- **Large functions with many `switch` blocks**: compare with registers and stack slots masked (weight 2) plus the exact lines, and climb over
+  case orders and assignment forms with one to three changes at a time. Afterwards replace each form by the plainest one with the same score.
+- **A variable with several assignments is allocated too late**: `update_equiv_regs` doubles its live length for every constant assignment at the
+  head of the function's insns, as long as they are equal. Another case first keeps the priority.
+
+Bit-field comparisons of two records field by field: a direct `a.m_x == b.m_x` on neighbouring fields is folded into one masked
+compare, inline accessors on both sides keep them apart, and `a.x() == b.m_x` loads the second word after the first field is
+extracted. Accessors hand out `this`, which stops strength reduction of the array index, so the first field may need the direct
+form. A pointer parameter that is reloaded once for two struct assignments is `T *const p`. (`CTmcRoadExpansion::move`)
+- The stack pop after a call (`add #4,r15`) in front of the copy of the result, instead of behind it, marks an inlined helper: inside one the
+  pop is not deferred to the next jump. A loop written straight into its caller pops later.
+- Spilled variables get their stack slots in declaration order, inlined parameters in parameter order. A slot order that contradicts the
+  order in which the variables are set means locals of the helper, not parameters: let the helper take the raw arguments and compute them.
+- One register holding `-1` for `negc` over several blocks needs nested `if (visible) { if (option) visible = ...; }`; with
+  `if (visible && option)` the constant is loaded per block.
+- A spilled `*const` parameter or local is unchanging: the scheduler moves its reload across stores, also with `-fno-strict-aliasing`.
+  Code that is equal except that the reload of a pointer comes earlier than a store wants `const` on the variable itself (`T *const p`),
+  on the parameter and on a cast copy of it.
+- `value & 0xffff` as `and` with a register instead of `extu.w` had the mask in `const int &mask = 0xffff;`.
+- A `switch` that starts at its second comparison, behind an `if (request == A && ...) { ... }` block: the block sets `isDone = 1` and the
+  `switch` stands in `if (!isDone)`. gcse then threads every way into the `switch`; an `else` keeps the first comparison a second time.
+- One value in the same unusual register (`r4`) in two distant places, copied to a lower one before each use: one variable for both. Its
+  long life lowers its priority, so the local constants take `r1`-`r3` first. (`collectGuidance`: bar length and all three angles)
+- `add #-N,r15` ahead of a constructor call while arguments are pushed: a temporary (`CRouteText()`) in the argument list of a call with stack arguments.
+- A load in the delay slot of a branch whose fall-through is the only user (`bt.s L; mov.b @(r0,r14),r8`): the variable is assigned in front of
+  the `if`. Inside a block, `x = a; if (b > 0) x += b;` loads `a` the same way. Such an assignment also moves the argument copies of the call before it.
+- Two objects that never live together but have separate frame slots: both are declared at the top of the enclosing block. In inner blocks they share one slot.
+- `mov.w @(stack argument)` and `extu.w` for a 16-bit parameter, where `unsigned short` gives `mov.l`: a struct with one `unsigned short`, passed by value and
+  copied to an `unsigned short` local. `xor #1; and #1; tst` on it is `(flags & 1) ^ 1`.
+- `cmp/gt #79` with 80 stored otherwise: `if (total < 80) total = 80;` on a local; `?:` and maximum helpers compare with 80.
+- `a->x = a->y = f() + g();` forms both addresses before the calls; two statements form them behind.
+- `cmp/eq #38,r0; bf; tst r0,r0; bt`: the zero test right after `*p == '&'` is folded away when both read the same type. A test through `const unsigned char *` keeps it.
+- Pointers computed again (`mov r14,r7; add r8,r7`) where ours keeps the one from the condition before: `-fno-cse-skip-blocks`. An address that is still shared
+  is then a pointer variable (`signed char *last = &road.m_end`). (`addRoadIcon`)
+- One `int result` carried through all stages instead of early `return`s when the function has an object with a destructor: each `return` gets its own copy of the destructor.
+- **A stack argument loaded at entry and stored straight into a frame slot of its own** (`mov.l @(44,r14),r0; mov.l r0,@(4,r14)`, ours reads the
+  argument slot at each use and has a frame one word smaller): the parameter is `const` (`HfsAttr *const a`). Its slot is `RTX_UNCHANGING_P`, so reload
+  ignores the equivalence, while local-alloc has already halved its priority (ndr's `CIDNode::read`, 54 to 0).
+- **Two call-saved registers swapped by a near tie of `floor(log2(refs)) * refs / live length`**: print both lengths from the `lreg` dump for every variant, not only
+  the difference of the output. Most rewrites leave them alone, and the numbers show at once which place counts for one register and not for the other. A
+  value set twice with a constant start counts double, so one more instruction in the loop (an empty `__asm__ ("");`) tips it (`updateWayPoints`, 11 to 0).
