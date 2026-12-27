@@ -147,6 +147,10 @@ private:
     void clearValidBufferRect();
     void checkNewTiles();
     void updateRenderingNaming(const CScreenRect &area, const CScreenRect &shown, const SGGRRenderOptions &options);
+    void handleSurfaceSize();
+    void activateSurface();
+    void clipGroups();
+    CScreenRect bufferedArea(const CG2DTransform &view, const CScreenPoint &low, const CScreenPoint &high) const;
     CScreenPoint viewOffset() const { return CScreenPoint((int)m_view.x(), (int)m_view.y()); }
 
 public:

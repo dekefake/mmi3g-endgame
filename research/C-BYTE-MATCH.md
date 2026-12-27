@@ -14555,3 +14555,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   after the block was in a variable (a reference) before it.
 - Two locals with swapped stack slots of which the first is the argument of the second's constructor: declare the second first and
   fill it by a call.
+- The same in many places at once, and a draft that only fits with `-fno-cse-follow-jumps`: the first test of each `if (!x && …)` went
+  through a predicate helper with two returns, so cse starts anew at every arm. Addresses the firmware shares across such a test
+  were in references (`const T &view = m_view;`), everything else is computed again (`CG2DRenderer::computeExtension`).
+- Destination address and value of a struct assignment in swapped registers: `dest = value` computes the address first, a helper
+  `copy(value, dest)` last (shorter life, first choice of a register); a reference declared earlier does the opposite.

@@ -4877,11 +4877,6 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
   `gf_surface_get_info` in a saved register (`r8`, so the zero result moves to `r9`) and copies `info.paddr` before the base is
   subtracted. Ruled out: a pointer or class around `info`, packed, volatile or 64 bit fields, helpers for offset and size. The 2D
   vertex needs a destructor (all vertices share one slot). Draft `out/drafts/CGGROpenGL_displayVRAMUsage.cc` with its `.patch`.
-- `09314ed8` `CG2DRenderer::computeExtension` (draft `CG2DRenderer_computeExtension.cc` with its header patch): same size
-  (2740), 25 lines differ in three places. The firmware's cse forgets addresses after every condition: `&m_surface.m_visibleSize` and the
-  second `&area` are computed again, and `&m_3640` is in `r2`, not `r0`. The draft needs `-fno-cse-follow-jumps`, probably not
-  the original flag. Ruled out: helpers for the flag tests, nested `if`, helpers for the size compare and for
-  `right()`, the other cse/gcse/jump flags.
 - `093187d8` `CG2DRenderer::renderChanges` (draft `CG2DRenderer_renderChanges.cc` with its header patch): same size (2956),
   27 to 30 lines differ. In the part that redraws around the centre of the buffer the firmware reads `margin.m_y` again from
   the stack (`mov.l @(4,r8),r7`) while `margin.m_x` stays in its register; the first call of `extendedArea` has `&m_3664` and
