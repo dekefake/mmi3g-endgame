@@ -4027,8 +4027,6 @@ Differences are the number of instructions of the best draft that differ.
   `08cc7440` 26, `08cd14a0` 28, `08cb27dc` 8, `08cb0964` loadDirectory 19, `08cb16a8` read_prelude 20, `08cb56dc` 41,
   `08cb4fd4` 102, `08cbbc40` Reset 15, `08cbeb68` 10, `08cbdf60` 25, `08cbc0a0` copyFrom 39, `08cbb404` addCallback 56,
   `08cbc5c8` 110.
-- `08cdc840` findCombinedNode
-  119: `text` is spilled in the firmware and stays in r14 in ours.
 - `08cd6ac8` nextText 59 (register names ignored): result in r2 where ours uses r0/r3, with the return branches that follow; gcse shares the addresses of
   getLocation and position, which the firmware loads again. Tried: `while`, `break` and `return` loops, a start variable, isLast inlines.
 

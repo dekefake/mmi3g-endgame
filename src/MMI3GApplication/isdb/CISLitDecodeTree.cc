@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN15CISLitTreeTableC1Ev=0x08cdc534 _ZN16CISLitDecodeTreeC1Eiii=0x08cdc54c _ZN12CISLitBufferD1Ev=0x08cdb820 _ZN17CISLitIndexBufferD1Ev=0x08cdbef8 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 __lshrdi3=0x093caae0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN15CISLitTreeTableC1Ev=0x08cdc534 _ZN16CISLitDecodeTreeC1Eiii=0x08cdc54c _ZN12CISLitBufferD1Ev=0x08cdb820 _ZN17CISLitIndexBufferD1Ev=0x08cdbef8 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 __lshrdi3=0x093caae0 .LC0=0x09827c5c */
 #include "CISLitDecodeTree.h"
 
 extern const CISLitCodeEntry s_codes1[] __asm__("d_09a5ae08");
@@ -259,6 +259,30 @@ unsigned long long CISLitDecodeTree::findCode(unsigned long long key) const
             return 0;
     }
     return node->code;
+}
+
+unsigned long long CISLitDecodeTree::findCombinedNode(const unsigned char **text) const
+{
+    unsigned long long code = findNode(text);
+    while ((code & 7) == 7)
+        code = findCode(code) + (code & 0xff00);
+    const unsigned char *cursor;
+    while (code && !(code & 0xff00000000000000ULL) && *(cursor = *text)) {
+        unsigned long long next = findNode(text);
+        while ((next & 7) == 7)
+            next = findCode(next) + (next & 0xff00);
+        if (!next) {
+            if (cursor == *text) {
+                code = ((unsigned long long)(*cursor++) << 56) | (code & 0xff00);
+                *text = cursor;
+            } else {
+                code = 0;
+            }
+            break;
+        }
+        code = (code & 0xff00) + next;
+    }
+    return code;
 }
 
 unsigned long long CISLitDecodeTree::findNode(const unsigned char **text) const
