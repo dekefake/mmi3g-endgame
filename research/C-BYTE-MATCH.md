@@ -14129,3 +14129,41 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `mov #N,rX` before a `bt` to the exit is `if (x) { err = N; goto out; }`, not `err = N; if (x) goto out;`.
 - Known algorithms (MD5, AES, CRC) match from the published source with its own macros: `b[i + 1]` in `GET_UINT32`, not `*b++`,
   and the xor chain without extra parentheses. Look for their constants before drafting a large function without calls.
+- **A spilled loop counter in one register at the init, the compare and the latch add, stored in the delay slot of the exit branch**: a
+  plain `for (i = 0; i < n; i++)` with a second exit as `if (empty) break;` in the body. Joining both exits with `&&` moves the test to the
+  latch, and a separate `next` variable costs a register (`bt_coreTxFill`).
+- **One constant of a switch tree is hoisted out of the loop and the next one is not, or the other way round**: loop.c compares the loop's
+  insn count with a falling threshold (`Loop from ... real insns` and `moved to` in the `.loop` dump). One to four empty `__asm__ ("")`
+  in an arm that ends in a cross-jumped tail set the count without a code change (`dproto_Decode`).
+- **A spilled flag loaded through a base register kept for the next block, not through `@(r0,r14)`**: test a register copy of it
+  (`seen = cr;` kept apart by an empty `"+r"` asm), so address and value need two registers (`dproto_Decode`).
+- **An inlined helper that uses the caller's register for a parameter, where ours keeps a second copy live**: declare the parameter `const` in the
+  helper and in the caller (`T *const m` in both); the inliner then substitutes the caller's variable (`sVCardDyn_Send`, 555 to 275 lines).
+- **Constants, addresses or register priorities off by a little in a long `else if` chain whose arms share one message**: write one arm per
+  call, not `a() || b()`. The arms are cross-jumped to the same code, but each adds a reference to the result variable, and jumps that end
+  cse's path (10 per path), so a later use of an address is computed again (`sVCardDyn_Send`).
+- **The same string loaded from the pool at each of several calls in a row where ours keeps it in a register**: a local initialised at the
+  top of the helper (`const char *empty = "";`); its long life leaves it without a register (`sVCardDyn_Send`).
+- **Zero stores to locals scheduled in another order**: two `int`-sized locals of one alias set stored through registers wait for each other;
+  an `enum` type on one of them removes the dependency (`sVCardDyn_Send`).
+- **A loop index copied from the register just stored to another local (`mov r9,r8`), with the entry test on the copy**: `i = pbId;` followed by
+  an empty `__asm__ ("" : "+r" (i));` before `for (; i < n; i++)`; without it cse compares the older register (`MtagPlugin_Exec`, `MergePlugin_Exec`).
+- **A scratch zero for one local in a register that a later call result uses**: that result's variable was declared at the top of the loop body
+  with `= 0` (`int m = 0;`), so its register supplies the zero (`MergePlugin_Exec`, 28 to 4 lines).
+- **`cnt = to - from + 1` computed from registers instead of reloaded locals**: place it before the first `char` store (`sql[0] = 0`), which
+  invalidates every remembered local (`MergePlugin_Exec`).
+- **Which cases of a switch share code by `goto` and which by cross-jumping**: reload hands out scratch registers in turn, in source order. A
+  shared tail that continues the rotation of only one case is a `goto` into that case; a cross-jumped tail has the same registers in each
+  (`dproto_DecodeStream`).
+- **`bt; mov #0,rN` where ours computes the zero with `movt`**: assign from a variable already holding zero (`cr = none;`), not a literal
+  (`dproto_DecodeStream`).
+- **`pb` one callee-saved register too low (`r9` for `r10`) through a whole function of inlined state machines**: the
+  original gave that register to one helper's `state`, whose priority (`floor_log2(refs) * refs / life`) must pass
+  `pb`'s. Write `state` in every arm (`if (msg == 0) state = 9; else ...`, `if (ret == 1) state = 3; else state = 0;`)
+  instead of a preset that one arm overrides: more references, shorter life. dbr removes the extra moves again, so the
+  listing does not show them. The same holds for a call that computes an address first (`if (Contained(...) == 6)
+  state = 9; else ...`): with a preset the address cannot share `state`'s register
+  (`sPhonebook_BckGrndDwnldStorage`, 214 to 0 lines after fourteen parked rounds).
+- **Spilled flags initialised to 0 store from the register of the nearest earlier `x = 0`**: `pbData = 0; msg = 0;
+  timeout = 0; opened = 0;` stores the flags from `timeout`'s register, `timeout = 0; pbData = 0;` from `pbData`'s; a
+  spilled `timeout` gives a scratch register (`sPhonebook_BckGrndDwnldStorage`).

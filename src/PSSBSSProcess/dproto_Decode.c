@@ -137,6 +137,7 @@ static __inline__ int sDproto_ScanName(char *data, int len, char **out, int *out
     int cr = 0;
     int lines = 0;
     int fold = 0;
+    int seen;
     int i;
 
     if (out == 0 || outLen == 0 || rest == 0 || restLen == 0)
@@ -157,8 +158,10 @@ static __inline__ int sDproto_ScanName(char *data, int len, char **out, int *out
             (*outLen)++;
             break;
         case '\n':
-            if (cr != 0) {
-                (*outLen)++;
+            (*outLen)++;
+            seen = cr;
+            __asm__ ("" : "+r" (seen));
+            if (seen != 0) {
                 lines++;
                 cr = 0;
                 if (lines == 1)
@@ -166,8 +169,7 @@ static __inline__ int sDproto_ScanName(char *data, int len, char **out, int *out
                 *rest = data + i + 1;
                 *restLen = len - i - 1;
                 *outLen -= 2;
-            } else
-                (*outLen)++;
+            }
             break;
         case ':':
         case ';':
@@ -175,6 +177,8 @@ static __inline__ int sDproto_ScanName(char *data, int len, char **out, int *out
             *restLen = len - i;
             return 0;
         default:
+            __asm__ ("");
+            __asm__ ("");
             cr = 0;
             (*outLen)++;
             break;
@@ -385,7 +389,7 @@ static __inline__ int sDproto_ParseNode(char *data, int len, struct dproto_node 
     return 0;
 }
 
-int dproto_Decode(void *self, int mode, char *data, int len, struct dproto_node **list, struct dproto_result *res,
+int dproto_Decode(void *self, int mode, char *src, int srcLen, struct dproto_node **head, struct dproto_result *res,
                   char **rest, int *restLen) __asm__("FUN_080b0fac");
 
 int dproto_Decode(void *self, int mode, char *src, int srcLen, struct dproto_node **head, struct dproto_result *res,
@@ -440,12 +444,12 @@ int dproto_Decode(void *self, int mode, char *src, int srcLen, struct dproto_nod
         if (r < 0) {
             *rest = data;
             *restLen = len;
-if (dproto_FreeList(list) != 0)
-ret = -2;
-else
-ret = r;
-done = 1;
-break;
+            if (dproto_FreeList(list) != 0)
+                ret = -2;
+            else
+                ret = r;
+            done = 1;
+            break;
         }
         (*list)->type = -1;
         for (i = 0; dproto_tags[i].id != -1; i++) {
