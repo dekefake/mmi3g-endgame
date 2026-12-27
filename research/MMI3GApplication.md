@@ -3569,10 +3569,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Hydra server (0x80b)
 
-- Parked in `CGFileResource`: `080b28ec` (`read` without check, own `.rodata`
-  for `10000000000ULL`): 26 lines, order only: the two halves of the 64-bit position are stored on the stack in front of the
-  loads of the other arguments, the original stores them behind (`pread64` and the trace). It needs strict aliasing, a second
-  variable for the position, `bool status = TimerTimeout_r(...) >= 0` and a second timeout variable set to 0.
 - The Hydra server and heap sources need `-fno-rerun-cse-after-loop`: without it constants and addresses are kept in
   callee-saved registers where the original loads them again.
 

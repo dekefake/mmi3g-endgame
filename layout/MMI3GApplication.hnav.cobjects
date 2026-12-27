@@ -11327,6 +11327,7 @@ split src/MMI3GApplication/nav/mostPositionList.cc
 split src/MMI3GApplication/nav/mostScreenLookup.cc
 split src/MMI3GApplication/nav/nameCache.c
 0938f830 src/MMI3GApplication/nav/nameCacheFind.c .rodata=09a1ecf0
+080b28ec src/MMI3GApplication/hydra/CGFileResource_read.cc .rodata=093dd264
 split src/MMI3GApplication/nav/nameCacheMerge.c
 split src/MMI3GApplication/nav/nameCacheSort.c
 split src/MMI3GApplication/nav/nameCacheText.c
