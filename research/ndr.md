@@ -519,10 +519,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CDrAdapter.cc` (drafts in `src/ndr/park/CDrAdapter_setters.cc`): `CDrLogCodec::Begin`
   (0x8067250) is drafted there too: `id > 127 ? 14 : 7` gives the hoisted 14 and the second `&mBits`. Left is the shared
   `bitPut` address: the DImode product of the `/ 7` counts as live from the entry and takes r11/r12, so ours evicts the
-  address and loads it twice (inline helpers, forms of the division and the choice, single flags tried). `Init`
-  (0x8066588, draft `src/ndr/park/CDrAdapter_init.cc`): 22 root values (0x205c6-0x205db, type 6 int or 8 float, with
-  defaults) handed to `setParamI`/`setParamF` (0x8071c04/0x8071a0c) as parameters 100-404; 1586 of 1642 with inline
-  read helpers, frame 72 against 80.
+  address and loads it twice (inline helpers, forms of the division and the choice, single flags tried).
 - `CConfig::processConfig` (0x8069730, draft `src/ndr/park/CConfig.cc`): with `-fno-rerun-cse-after-loop` and `return r`
   in the early exit 4 lines left: the original loads the `process` address before the `mCmd` offset, and the parser
   after storing `m46c`.
