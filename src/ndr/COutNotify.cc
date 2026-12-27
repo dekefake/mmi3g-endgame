@@ -76,9 +76,9 @@ int COutNotify::sendData()
     return sent;
 }
 
-int COutNotify::addClient(CIOSObject *o)
+void COutNotify::addClient(CIOSObject *o)
 {
-    return mClients.add(o->id(), o);
+    mClients.add(o->id(), o);
 }
 
 COutNotify::COutNotify(int id, const char *name, const char *b)

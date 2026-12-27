@@ -2,7 +2,7 @@
 
 StarRec support library (`usr/lib/libtools.so`): linked lists, strings and character set conversion, the uio
 reader/writer, SML/SCF/TEF stream formats, the ANS decoder and zlib 1.2.2. `make libtools hnav` is byte identical; zlib
-is built from its source, the rest from C except `PDI_ParseLines` (`layout/libtools.park`); the data no C object owns is asm generated
+is built from its source, the rest from C; the data no C object owns is asm generated
 from the firmware file.
 
 - Link: `crti crtbegin <units/objects> libpal_core.so libm.so.2 libasound.so.2 libsocket.so.2 libgcc.a libc.so.2
@@ -28,18 +28,14 @@ from the firmware file.
 - Code is GCC 3.4.4 `-Os -fPIC -ffunction-sections -fno-omit-frame-pointer` like libpal_core (`mov #3,r0` scheduled
   ahead of the first `bt.s`, frame pointer and `pr` saved in leaves).
 - `pdiparser.c`, `codec.c` and `utf8.c` are libpdiparser's sources under the names libtools exports. Exported
-  functions are called through the PLT, so the converters libpdiparser declares hidden or static (`hex2bin`) are plain
+  functions are called through the PLT, so the converters that are static in libpdiparser (`hex2bin`) are plain
   globals here. `utf8.c` adds `StarRec_DataBase_GetDataBaseFctPtr` ahead of the trace functions.
 
-## Parked
+## Objects
 
-- `PDI_ParseLines` (`0x37360`-`0x39cf4`): the function parked in libpdiparser, same C and same difference.
 - uio (`uio` object, `0x27504`-`0x28d64`): one object owns the 64-record table (`.bss` `0x92784`, 40 bytes), the
   256-byte skip buffer (`0x93184`), the last-error/verbose/init words (`.data` `0x81df4`) and the strings from
-  `0x78dbc`. Functions still raw sit in the C file as `PARK(name);` stubs and `layout/libtools.park` holds one section per
-  stub: `@half` ranges of the firmware body with every PLT `bsrf` word written as
-  `.long <sym>@PLT-(<fn>+<bsrf address+4-fn start>-(.))` and every GOT slot load word as `.long <sym>@GOT`, because a
-  raw word no C code references would drop its PLT entry or GOT slot and shift the image. The
+  `0x78dbc`. The
   `.rodata` span of the object grows with each function that gets its strings (up to `openfile`'s `opened`). The
   trace helper `FUN_00027568` is `static`: `closefile` matches either way, `openfile` only with it.
 - Channel controller (`0x29a00`-`0x2dcf4`): `cc_ring` holds the ring buffer globals (`.bss` `0x93384`-`0x9339c`, hidden and
@@ -63,11 +59,7 @@ from the firmware file.
   cluster shares. Each string is its own `static const char s_<text>[N] __attribute__((used, aligned(4)))` array of the
   firmware's padded size, in address order; `""` is the 4 bytes behind `*`. A single array indexed by offset gives
   `GOTOFF + add` where the firmware has one `sym@GOTOFF` word. `struct SCF` is in `scf.h` (the part from offset 64 is
-  a nested `e`: `h->e.msg` then reads `add #64` + `@(8,rN)` like the firmware). Functions not yet in C are stubs the
-  build replaces with their `layout/libtools.park` bodies; a parked callee reached by direct `bsrf` is a `static`
-  stub with a `noinline` declaration and an `__asm__ volatile ("")` body (without it GCC drops calls whose result
-  is unused); one called through the PLT (`StarRecSCF_CheckNextLine`, `GetKeyInfo`) is a global stub with the real
-  prototype.
+  a nested `e`: `h->e.msg` then reads `add #64` + `@(8,rN)` like the firmware).
 
 ## Build facts for C objects
 

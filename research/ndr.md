@@ -109,19 +109,10 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   invalid object is the unit's static `CIOSSocket` 0x809b3a8), the port, backlog, peer address, a 16 KB receive
   buffer and the client count and limit (+0x4130). `CIOSSocket` (`CIOSSocket.cc`, a `COutNotify`, 308 bytes)
   holds its client `CSocketBase` (+168), a receive buffer pointer (+0xd0) and a message queue (+0xd8, the
-  0x8064xxx unit). `iosWrite` (0x8060074, set/remove notification 0x2000/0x2001 on a root member or the
-  startup object 0x201ed, else `CIOS::iosWrite`): 99 of 316 (209 with the types of the headers) with
-  `addClient` as `void` and `removeListener(l, arg)` and `removeNotification` as `int`, as a `switch` with `ret = -1` returned once and the
-  error-object test as `cast(...) != 0` first; the startup object's slots 31/32 are its own
-  (`setNotification(id, obj)`), not `CContainer::addMember`. Left are
-  register picks, all of them rename ticks. With `-fno-rerun-cse-after-loop`, `addClient`/`removeClient` as the headers have them or `void`, and both
-  `setNotification` and `removeNotification` as `int`, the two calls get the original's r12/r0 (the call block is crossjumped, so r0 is
-  live out of the load's block), but `ret = 0` then joins that block and is scheduled ahead of the call; the original has it in a block of
-  its own. Return types of every callee, `goto`, early `return 0`, inline helpers and `do`/`while (0)` around the call tried. `receive`
-  (0x80602f0, the `CMsgQueue` loop over `CIOSMsg` telegrams, a copy of the socket task's dispatch): 309 of 350;
-  the message comes back by reference (`CIOSMsg &t = mQueue.next(&key)`, then `t = mQueue.next(&key)`), kind 1
-  calls `iosWrite`, 0 `CIOS::iosRead`, 3 the connect call; left are the registers holding the cached getter
-  addresses. Both drafts: `src/ndr/park/CIOSSocket_iosWrite_receive.cc` (builds on its own with `ndrcheck`).
+  0x8064xxx unit). `iosWrite` (0x8060074) sets or removes a notification (0x2000/0x2001) on a root member or on the
+  startup object 0x201ed, whose slots 31/32 are its own (`setNotification(id, obj)`), not `CContainer::addMember`; else it is
+  `CIOS::iosWrite`. `receive` (0x80602f0) loops over the `CIOSMsg` telegrams of its `CMsgQueue`, a copy of the socket task's
+  dispatch: kind 0 is `CIOS::iosRead`, 1 `iosWrite`, 3 the connect call.
 - `CDiagnosis` (`CDiagnosis.cc`, a `CSeAct`): a `TList<CIOSObject *>` (+112), three `CDiagState` components (+0x8c
   Riz, +0x12c gyro, +0x1cc reverse gear; a `CComponent` with ok/fail values and a level, ctor 0x8088ce8), the Ch5
   and GPS timer handles and periods (+0x26c-0x278) and the received/seen counters of 0x10c0002/4/3 (+0x27c). `init`
@@ -170,18 +161,11 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   queue (+128); the OCB adds a queue read handle (+24). The OCB adds a reply id (+28), a blocked counter (+32) and a
   `CMutex` (+40); a device keeps its pulse code (+112), its OCBs in a `CArray` (+120) and its `CValueQueue` (+128). The open,
   close, notify, stat, unblock, pulse and `ENOSYS` callbacks, OCB allocation, `detachAll`, `sendReadReply` and
-  `findDevice` are C; write, devctl and the device classes are not written.
+  `findDevice` are C; `devctl` (dcmds 0xc0040502-0xc004050a on the IOS singleton 0x8049ea8) has its own file for its flags.
 - `CInLVM` (`CInLVM.cc`, `CContainer` plus `CThreadOwner` at +140) talks to the LVM process: its `CThread`, a
   `FILE *` and fd (+0xd4), command and pending queues (`TList<CIOSObject *>` +0xf68, +0xf84), the version and
   variant strings it reads at start (+0x102c, +0x142c, 1 KB each) and a `sem_t` (+0x18b4). The command, file and
-  version handlers (0x8053f20-0x8055fbc) are partly written: `requestLVMPackage` (0x8054e18) is C. Drafts in
-  `src/ndr/park/CInLVM_*.cc` (paste into `CInLVM.cc`):
-  `processInput` (0x80555c8, `CInLVM_processInput.cc`, needs `<sys/select.h>`): 492 of
-  638, every block and instruction there, mostly registers left. The `*` before the line end is stripped through a pointer
-  (`char *e = &m15c[len - 4]`), the `fgets` result is stored as the null `mFile`, case 205 needs a dead assignment to get its own
-  test, and the frame puts a case with a `CValue` temporary before 206 and 206 before 202. The case order that gives the original's
-  registers is open (a hill climb over the ten cases stops here; no arm comes out exact as the first one either, so something ahead
-  of the `switch` differs too; the outer `if`s inverted are worse).
+  version handlers are in `CInLVM.cc`; `processInput` (0x80555c8) reads the LVM process's numbered replies.
 - The HFS side starts with `CHfsDevice.cc` (unit 0x808451c): `CArray` (count, element size, capacity, data,
   `CMutex` +16), the resmgr OCB (`CHfsOcb`, `iofunc_ocb_t` plus read handle, reply id, blocked flag and a
   `CMutex` at +40), `CHfsDevice` (a `CValueQueue` at +0x80, index +0x220, name +0x224 and its length) and the
@@ -394,30 +378,13 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
 - `CMutex::init` (0x80822e8, empty) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
-- `CResMgr`: `devctl` (0x8082d3c, dcmds 0xc0040502-0xc004050a on the IOS singleton 0x8049ea8 and a stack `CTransTel`,
-  vtable 0x8090ee8, ctor 0x8064a00, dtor 0x8064a24): 59 of 438; the shapes are the `(buf != 0 && n > 0) != 0`
-  test, each `CTransTel` call chain as one expression (`CIOS::instance()->iosRead(t.id(), t.type(), t.len(),
-  t.payload(), &buf)`) and `ret_val` stored before `nbytes`. Left: the result variable gets frame slot 16 and
-  case 0xc0040508's spilled `instance()` slot 20, swapped against the original; declaration order, a named
-  temporary and `volatile` tried. Draft: `CResMgr_devctl.cc`.
-- `GpsNormalizer::navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
-  keeps the largest residual instead of vdev-flexgps' median and counts `m_satCount` per channel): block order
-  and every instruction of the loop match when each quality byte goes through an `int` local (with `-funswitch-loops`). Left: the
-  original's loop pass counts 10-23 more insns, so it leaves the address of `m_satQ5` in the loop (frame 44, ours 48), and it
-  keeps the constant 1 in r13 and one zero register for the short and int stores. A `bool` accessor `quality(i) >= n` gives
-  the frame but not the compares; struct and pointer forms of the message, uchar/short temporaries and store orders tried. Moving it into
-  `GpsNormalizer.cc` also moves `UbxNavSVINFO`'s D1 mapping there from `UbxMessage.cc`. `navTimeutc` is in its own file
-  because `handleNav` picks r7 for one tail call with only `navTimeutc` added to the unit; it belongs there with `navSvinfo`.
-  The draft is at 186 lines off (from 204): `navTimeutc`'s flags with `-fno-inline`, which gives the destructor call instead of an
-  inlined one, and an own `int` for each of the five quality reads. No change from `int` or `short` locals for the elevation, flag
-  and satellite bytes, the forms of the loop head, `x = x + 1` and the flag tests. Worse: chained zero stores or a zero variable
-  (one zero register as in the original, but 209 or more), locals for the other three fields, `if`/`else` arms that repeat the
-  counters or the sum, the four range tests split up.
+- `GpsNormalizer::navTimeutc` is in its own file because `handleNav` picks r7 for one tail call with it in the unit.
 - The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 4 of 222 with the `switch` in the order 0, `default`, 1, the high
   nibble arm first and `n++` ahead of the store. Left: the two flags of the first `' '`/`'\b'` test have r3 and r5 swapped, so the original
   used r3 for something before it. Declaration orders, `c`'s type and scope, forms of the `case 0` body, `break` for `continue` and
   inline helpers tried. Also ruled out: `goto` forms of the arms and copies of the parameters. In a rename replay r3 is either
-  taken by a chain of the entry block that later vanishes, or the second flag has it before renaming.
+  taken by a chain of the entry block that later vanishes, or the second flag has it before renaming. Dead statements at every position
+  (1278 variants) and 6000 mixes of `case 0`, flag test and `c` forms give nothing either.
 - `CDrCore` (0x8081658-0x8081b04, C++): a table of 256 channel pointers (`prev`
   buffer, length, counter, period); `run` delta-codes each log stream (`LogStream` from `logstream.c`) against the previous one.
 - `COperator` (`CDiagState.cc`, vtable 0x8097af8, a `CComponent`) evaluates an operator list: operands and
@@ -431,11 +398,3 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `asFloat`, `isNumeric`, `equals`, `greater`. `COperator::evaluate` (0x80883f8,
   listed as 0x80883fc in `ndr.bodies`) matched 0/84 in `CDiagState.cc` with devirtualised
   `CIOSErrorObject::value(-1)` on `default:`.
-
-### Parked retry notes (neon3)
-- `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
-  `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close its gap; `void setPayload`
-  brings it to 51 of 438, with the frame slots 16 and 20 swapped. Reload numbers never-allocated pseudos first, so the
-  original's result variable had a register in global alloc and was evicted in reload. `-fweb` with the result reused for
-  `iofunc_devctl_default`'s return, a local `ios` pointer and the forms of the `ret`/`len` stores give nothing.
-

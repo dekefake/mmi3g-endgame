@@ -15015,7 +15015,9 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   branch: the source then nests the body or jumps to the end, and has no `return` there (`PDI_ParseLines`).
 - **A variable that must lose its register although all its references are right**: look for a path on which it is still live, not for
   fewer references. An `else if` where the draft has `else` leaves a path that skips the assignment, so the variable is live over the
-  whole loop top and its global priority drops (`ret` in `PDI_ParseLines`, 2367 to 896).
+  whole loop top and its global priority drops (`ret` in `PDI_ParseLines`, 2367 to 896). The test leaves no code when only
+  combine can fold it: `else if (stop >= 0)` on a flag that is only ever set to 0 and 1. combine deletes the branch, but the
+  liveness from before it stays.
 - **An inline helper's result variable in the wrong call-saved register**: each exit written `ret = x; break;` adds a reference, each
   `return x;` adds none. Mix the two per exit until the priority falls between its neighbours' (`PDI_NextParam`).
 - **Count the references a register needs**: a shortfall can mean the source repeats statements in each arm, which crossjumping merges
@@ -15164,3 +15166,33 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   two plain variables one boolean. `if (p->n && p->low == 0.0) i = 0;` (right operand a load or a float compare, `i` used elsewhere) leaves two
   branches to one label, which life analysis removes. Sweep pairs of the function's own conditions over every statement (io-media-nvidia
   `FUN_0815e100`, where one copy of a float went wrong in one arm).
+- **A load or address move scheduled one place off right at a call: try the callee's linkage.** A PLT call, a `hidden` one and a `static` one schedule
+  differently, and the linked binary doesn't show which it was: a version script with `local: *` turns `@PLT` into a direct branch.
+  Sweep `hidden` / plain / `static` per callee (`PDI_TrimLeft` static, `PDI_Utf8CopyChars` plain).
+- **A field load ahead of a store to another `int` field**: one of the two fields is an `enum`. Sweep the id, type and state fields one by one
+  and in pairs with an `enum` of their own (`grouplen` ahead of `state1328` in `PDI_ParseLines`, 6 lines at once).
+- **`p == NULL || n < 0` merged into `shld; or; tst` where the firmware has two branches and one `ret = -2`**: a third check between them that folds
+  away after inlining, `p == NULL || last == NULL || n < 0` with `&local` passed for `last`. Two separate `ret = -2` cost a reference.
+- **An inlined helper's `ret` has too many references because the caller's tests of the result use it directly**: set the result variable ahead of the
+  call (`s = -1; s = next(...);`). With two sets cse keeps `s` for the later tests and `ret` loses two references (`PDI_NextParam`).
+- **A zero that sits in a callee-saved register from before the first call and is stored for another variable later** is the loop index with an initialiser,
+  `unsigned int i = 0; unsigned int count = 0; ... for (i = 0; ...)`, not `count` (`PDI_Utf8Clean`).
+- **Callee return types and the order of `switch` cases hide each other**: with one of them wrong no value of the other scores better, so a climb over
+  either alone stops early. Put both into one sweep (`setPayload` as `int` and case 0x508 ahead of 0x507 in ndr's `ioDevctl`, 40 lines to 0 in 20 seconds).
+- **Only rename registers left (`-frename-registers`): compute the block order instead of sweeping it.** regrename walks the blocks in source order and
+  gives each chain the free register whose last pick is oldest, so the firmware's registers fix the order. The dumps before and in the pass (`-dE`, `-dn`)
+  list each chain, its insns and the live registers; a small model of the pass must first reproduce every pick of our own build. Two details matter: a
+  call address in r0 without a `REG_DEAD` note (the call returns a value) needs a call-saved register, and death notes keep the old
+  register number. Then search the order of the `switch` arms for the firmware's picks, with the call types and the crossjumped tails free. A tail or an
+  `else` arm that only fits behind another block gives the direction of an `if` as well (ndr's `processInput`, 146 to 0; ten arms, two inverted `if`s).
+- **Two arms with the same code apart from a constant** (`x++` and `x--`) are easily assigned to the wrong `case` when registers are compared: check the compare tree.
+- **`x = 0` for a call-saved variable stands in a block of its own behind a call that two arms share**: one more arm ends in the same assignment. There
+  sched2 moves it up over the calls, so the assembler shows it far earlier than the source has it. Move such an assignment through every
+  position of each arm, behind the last call too (`ret = 0` behind `unlock()` in ndr's `CIOSSocket::iosWrite`, 99 to 0).
+- **The address of a local object kept in a call-saved register for its constructor and first use, but computed again for the destructor** (ours computes it each
+  time): the second loop pass moved it out of the loop. `-fno-rerun-cse-after-loop` stops that (ndr's `CIOSSocket::receive`).
+- **One address too many (or too few) moved out of a loop, the rest right: compute the insn count loop.c needs.** The `-dL` dump gives "real insns" per
+  pass and the savings and life of each candidate; it moves one when `threshold * savings * life >= insns`, and the threshold falls by 3 per move. That
+  gives a window for the count of each pass. Then print the counts per source variant instead of the mismatch: instructions that combine removes
+  later (`unsigned char` accessors that go through a nested inline byte reader, a `short` return) count here and leave no trace in the code
+  (ndr's `navSvinfo`, 218/205 to 236/223). A repeated store in several arms also fits the window, but raises the references of its address and swaps registers.
