@@ -158,7 +158,7 @@ device_t *parse_line(void **handle, char *text, int *state, area_t *areas, int l
     error = 0;
     type = DEV_PCI;
     switch (id) {
-/*dev cpur fpga bcmu rsrc rem def*/    case KEY_CPUDEV:
+    case KEY_CPUDEV:
         type = DEV_CPU;
     case KEY_DEVICE:
         if (section_valid) {
