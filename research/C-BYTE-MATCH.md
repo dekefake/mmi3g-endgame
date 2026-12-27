@@ -14713,3 +14713,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Two callee-saved registers swapped between a loop counter and the address of a global, the address a few references short**: `__asm__ ("" : "+m" (layer));`
   in the loop counts as two references to the address and as one instruction, so loop.c still hoists the same call addresses; `"r" (&layer)` makes
   a new pseudo, a dead compare costs three instructions (videotest `initGF`, 13 to 0).
+- **Two loads swapped right behind an empty `asm`**: a volatile `asm` is a barrier, so a load through a register depends on it more strongly than a
+  constant load and is issued after it. `while (0) ;` behind the `asm` ends the scheduling region and restores the source order; the `asm` still
+  keeps the block's first load out of the branch's delay slot (vdev-logvolmgr `res_comm_check_input`, 2 to 0).
