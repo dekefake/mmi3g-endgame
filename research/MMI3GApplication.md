@@ -3924,7 +3924,6 @@ Parked functions, each complete in logic; the differences are what is left after
 
 - Trail and terrain (`CGTrailController.cc`, `CGTerrainController.cc`):
   - `08ca1bf8` `pushTrackpointUpdate` (7 lines): `const int isSync` fixes the load-before-store diff, leaving only `r10`/`r11` swapped between `&pushInfo` (4 refs / 130 insns) and `&cgTraceLog` (3 refs / 48 insns). Ruled out: store orders, slot reference, `const CGTraceInfo *info` subsets, `const` on all params, `if`/`else` layouts, `-fno-gcse`.
-  - `08ca17d8` `requestFreeContainer` (2 lines): load order of `base` and `end`. Ruled out: operand order, pointer types, helpers.
   - `08ca16d4` `requestGetSingleContainer` (-16 +15): the firmware keeps `&accessor` in `r9` from the block's start. Ruled out:
     references, pointers, inline setters, destructor forms.
 - Gdb (`CGdb*.cc`):
