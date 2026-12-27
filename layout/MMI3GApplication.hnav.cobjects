@@ -6108,6 +6108,7 @@ split src/MMI3GApplication/nav/CNavSpeakerList_stream.cc
 split src/MMI3GApplication/nav/CNavTrackpointList.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfoList.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfoList_elements.cc
+split src/MMI3GApplication/nav/CNavRISegmentInfoList_locations.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfo_cast.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfo_containers.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfo_stream.cc
