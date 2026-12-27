@@ -2966,7 +2966,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   two-word struct member assigned from `{ 0, 0 }`, from a default-constructed temporary or from a union, a 32-bit zero
   (local or inline parameter, `int` or `unsigned`) widened into the member, a two-word struct or union
   local built from a zero variable ahead of the `-1` store (the struct goes to the frame, the union folds).
-- Untried in 0x8770000-0x87cffff after this round: `08788a10`,
+- Untried in 0x8770000-0x87cffff after this round:
   and the others of the 103 listed that have no note above.
   Porting a matched sibling (`CPMediaPlayerPresCtrlDefaultImpl.cc`, `CPCDCPlayerPresCtrl_*.cc`,
   `CPMMEPersistencyMapper_store.cc`) to the DVD or settings class matched four of them at once and is the first thing
@@ -3369,15 +3369,8 @@ Parked functions, with the best attempt and what was ruled out:
     t3/mmi-opus8 worktree.
     Fourth round (draft `out/s/fade.cc` of the t3/mmi-opus10 worktree, 12 halfwords), also ruled out: a dead `x = y ? 0 : -1;` at every place with and
     without the dead `if`, `while (0)` pairs at the `getContext()` tests (193), repeated assignments (460), 78 flag variants.
-  - `085facac` (`requestKeyInputAvailable`): only the call-saved registers of the code, `this` and the key differ. Ruled out: key
-    types and order, a reference helper, a 16-bit mask.
   - `085d8ef8` (file attributes request): the reload of the entry is in `r7`, ours in `r6`, and the last argument of the
     `memset` is set later. Ruled out: an inline clear, the real `memset`, `-fno-builtin`, by-reference mask helpers.
-
-    types and order, a reference helper, a 16-bit mask. Retry: global alloc takes `code` first
-    (ours shifts it in place for the key source, which gives it a second set and five references), then the key, then
-    `this`; the original shifts a copy in `r1` and ranks key, `this`, `code`. Ruled out for the copy: eight forms of
-    the inline source helper (`int`, reference, `unsigned short`, own local, `>>=`), open code with one reused variable.
 
 ## Bluetooth controller and media services (0x89b0000-0x89cffff)
 

@@ -15265,3 +15265,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`mov.l @(16,r14),r13`), it is `for (i = result; ...)` and the arm is entered through a test that does not reveal the value,
   `if (bad) result = -2; if (result >= 0) {...}`. (`CPersistencyFileIO::processDeleteFiles`)
 - **A callee-saved register that is saved but never used**: a parameter is 64 bits wide and only its low word is used. (`MapPresCtrl::responseShowLandmark`)
+- **A parameter copied before an in-place operation** (`mov r12,r1; shlr16 r1`, or a copy before `add #n`) although it is dead
+  afterwards: the parameter is `const` in the definition. Its pseudo is unchanging, and regmove (`fixup_match_1`) then
+  leaves the operation in a register of its own. Ours without `const` works in the parameter's register, which gives it
+  two more references and another call-saved register (`CKeyPanelDevCtrl::requestKeyInputAvailable`).
