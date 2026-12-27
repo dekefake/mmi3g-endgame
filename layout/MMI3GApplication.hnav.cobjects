@@ -1940,6 +1940,8 @@ split src/MMI3GApplication/persistence/CEngineeringAccessBluetooth_profileName.c
 split src/MMI3GApplication/persistence/CEngineeringAccessBluetooth_readString.cc
 split src/MMI3GApplication/persistence/CEngineeringAccessBluetooth_writeInt.cc
 split src/MMI3GApplication/persistence/CEngineeringAccessMost_readBuffer.cc
+split src/MMI3GApplication/persistence/CEngineeringAccessMost_processAllocation.cc
+split src/MMI3GApplication/persistence/CEngineeringAccessMost_readInt.cc
 split src/MMI3GApplication/persistence/CEngineeringAccessPresCtrl_clearAllNotification.cc
 split src/MMI3GApplication/persistence/CEngineeringAccessPresCtrl_readInt.cc
 split src/MMI3GApplication/persistence/CEngineeringAccessPresCtrl_access.cc
@@ -5155,10 +5157,12 @@ split src/MMI3GApplication/hydra/CGGdbControllerContainersInArea.cc
 split src/MMI3GApplication/hydra/CGGdbControllerOpen.cc
 split src/MMI3GApplication/hydra/CGGdbRouteController.cc
 split src/MMI3GApplication/hydra/CGGdbRouteControllerConversions.cc
+split src/MMI3GApplication/hydra/CGGdbRouteControllerLayers.cc
 split src/MMI3GApplication/hydra/CGGdbRouteConversionCompletion.cc
 split src/MMI3GApplication/hydra/CGGdbRouteConversionHandling.cc
 split src/MMI3GApplication/hydra/CGGdbRouteCarPosition.cc
 split src/MMI3GApplication/hydra/CGGdbRouteControllerRequests.cc
+split src/MMI3GApplication/hydra/CGGdbRouteContainerRelease.cc
 split src/MMI3GApplication/hydra/CGGdbRouteLists.cc
 split src/MMI3GApplication/hydra/GGdbServer.cc
 split src/MMI3GApplication/hydra/CGGdbCarPosController.cc
@@ -5226,6 +5230,7 @@ split src/MMI3GApplication/hydra/CGLitPoiGetContainerTask.cc
 split src/MMI3GApplication/hydra/GTerrainServer.cc
 split src/MMI3GApplication/hydra/CGTerrainServerController.cc
 split src/MMI3GApplication/hydra/CGGdbRouteConversionTask.cc
+split src/MMI3GApplication/hydra/CGGdbRouteConversionTask_execute.cc
 split src/MMI3GApplication/hydra/CGGdbRoutePosition.cc
 split src/MMI3GApplication/hydra/CGLitElementClasses.cc
 split src/MMI3GApplication/hydra/CGLitPoiExtendedElementInformationTask.cc
@@ -5910,7 +5915,9 @@ split src/MMI3GApplication/isdb/CGdbBlobDirectory.cc
 split src/MMI3GApplication/isdb/CGdbConvRouteRefSearch.cc
 split src/MMI3GApplication/isdb/CGdbConvRouteRefDirection.cc
 split src/MMI3GApplication/isdb/CGdbLevelHeader.cc
+split src/MMI3GApplication/isdb/CGdbPrelude.cc
 split src/MMI3GApplication/isdb/CGdbHeader.cc
+split src/MMI3GApplication/isdb/CGdbOpening.cc
 split src/MMI3GApplication/isdb/CGdbMrdRootProcess.cc
 split src/MMI3GApplication/isdb/CGdbMrdTripProcess.cc
 split src/MMI3GApplication/isdb/CGdbMrdWayEnd.cc
@@ -5962,6 +5969,7 @@ split src/MMI3GApplication/isdb/CISLitNextRange.cc
 split src/MMI3GApplication/isdb/CISLitSearchOpen.cc
 split src/MMI3GApplication/isdb/CISLitText.cc
 split src/MMI3GApplication/isdb/CISLitDecodeTree.cc
+split src/MMI3GApplication/isdb/CISLitTreeDeletion.cc
 split src/MMI3GApplication/isdb/CISLitTreeCompare.cc
 split src/MMI3GApplication/isdb/CLitPoiTileCollection.cc
 split src/MMI3GApplication/isdb/CLitPoiTileCreation.cc
@@ -5982,6 +5990,7 @@ split src/MMI3GApplication/isdb/CISLitRangeList.cc
 split src/MMI3GApplication/isdb/CISLitReadBlockRanges.cc
 split src/MMI3GApplication/isdb/CISLitCharacter.cc
 split src/MMI3GApplication/isdb/CISLitDatabaseIterator.cc
+split src/MMI3GApplication/isdb/CISLitDatabaseIterator_seek.cc
 split src/MMI3GApplication/isdb/CISLitSearch.cc
 split src/MMI3GApplication/isdb/CISLitSearchPool.cc
 split src/MMI3GApplication/isdb/CISLitIndexBuffer.cc
@@ -5989,6 +5998,7 @@ split src/MMI3GApplication/isdb/CISLitNumberBuffer.cc
 split src/MMI3GApplication/isdb/CISLitColumns.cc
 split src/MMI3GApplication/isdb/CISLitSearchEntry.cc
 split src/MMI3GApplication/isdb/CISLitSearchPosition.cc
+split src/MMI3GApplication/isdb/CISLitSearch_readNames.cc
 split src/MMI3GApplication/isdb/CISLitSearchText.cc
 split src/MMI3GApplication/isdb/CISLitNameOpening.cc
 split src/MMI3GApplication/isdb/CISLitSearchCharacters.cc
@@ -6002,6 +6012,7 @@ split src/MMI3GApplication/isdb/CISLitSearchTargets.cc
 split src/MMI3GApplication/isdb/CISLitSearchRanges.cc
 split src/MMI3GApplication/isdb/CGdbRouteKnotKiller.cc
 split src/MMI3GApplication/isdb/CGdbRouteMatcher.cc
+split src/MMI3GApplication/isdb/CGdbRouteMatcher_element.cc
 split src/MMI3GApplication/isdb/CGdbTileElement.cc
 split src/MMI3GApplication/isdb/CGdbTileElementIterator_next.cc
 split src/MMI3GApplication/isdb/CGdbTileLookup.cc
@@ -6142,6 +6153,7 @@ split src/MMI3GApplication/nav/CGdbRawRouteContent_findVector.cc
 split src/MMI3GApplication/nav/readRawRouteHeader.cc
 split src/MMI3GApplication/nav/gdbIdText.cc
 split src/MMI3GApplication/nav/CGdbCluster.cc
+split src/MMI3GApplication/nav/CGdbCluster_layout.cc
 split src/MMI3GApplication/nav/CGdbLevel.cc
 split src/MMI3GApplication/nav/CGdbTileElementBag.cc
 split src/MMI3GApplication/nav/CGdbRefTableCache.cc
@@ -6266,6 +6278,7 @@ split src/MMI3GApplication/nav/CGdbTileElementBag_create.cc
 split src/MMI3GApplication/nav/CGdbBagContent_sections.cc
 split src/MMI3GApplication/nav/CGdbBagContent_offsets.cc
 split src/MMI3GApplication/nav/CGdbTile_stringSizes.cc
+split src/MMI3GApplication/nav/CGdbTile_string.cc
 split src/MMI3GApplication/nav/CGdbTileElementBag_names.cc
 split src/MMI3GApplication/nav/CGdbTile_indexStrings.cc
 split src/MMI3GApplication/nav/CGdbTile_elementBag.cc
@@ -6275,7 +6288,9 @@ split src/MMI3GApplication/nav/CAtlasSoarTerrainModule_load.cc
 split src/MMI3GApplication/nav/CGMostTrailSotCom_message.cc
 split src/MMI3GApplication/nav/CGdbRawRouteContent_moveAlong.cc
 split src/MMI3GApplication/nav/CGTerrainController_addResource.cc
+split src/MMI3GApplication/nav/CGTerrainController_readHeader.cc
 split src/MMI3GApplication/nav/CGTrailController_clearPoints.cc
+split src/MMI3GApplication/nav/CGTrailController_updateBounds.cc
 split src/MMI3GApplication/nav/CGTrailController_findStamp.cc
 split src/MMI3GApplication/nav/coordinateDistance.cc
 split src/MMI3GApplication/nav/integerSquareRoot.cc
@@ -9360,6 +9375,7 @@ split src/MMI3GApplication/most/CHBLogFuncMotherDataChannel.cc
 split src/MMI3GApplication/most/CHBLogFuncPropArrayOfRecord.cc
 split src/MMI3GApplication/most/CHBLogFuncPropArray.cc
 split src/MMI3GApplication/most/CHBLogFuncPropDynamicArrayOfRecord.cc
+split src/MMI3GApplication/most/CHBLogFuncPropDynamicArrayOfRecord_write.cc
 split src/MMI3GApplication/most/CHBLogDevHandlers.cc
 split src/MMI3GApplication/most/CHBLogDevAdmin.cc
 split src/MMI3GApplication/hb/HBTimerServerCreate.cc
@@ -10610,6 +10626,7 @@ split src/MMI3GApplication/timemanager/SGTimeClockShm_setTime.cc
 split src/MMI3GApplication/waveplayer/CWavePlayerPresCtrl_audioManagement.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_initDevice.cc
 split src/MMI3GApplication/usb/CMediaLauncher.cc
+split src/MMI3GApplication/usb/CMediaLauncherWorker.cc
 split src/MMI3GApplication/usb/CUsbSdcDeviceState_equal.cc
 split src/MMI3GApplication/tuner/CTVTunerPresCtrl_programs.cc
 split src/MMI3GApplication/tuner/CTVTunerPresCtrl_processEvent.cc
