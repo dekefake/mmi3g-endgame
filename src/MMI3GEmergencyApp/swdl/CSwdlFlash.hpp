@@ -11,6 +11,12 @@ private:
     CHBString mDevice;
     CHBString mTempFile;
 
+    static Int16 sNumFlashes;
+    static UInt32 sFlashSize;
+    static UInt32 sSectorSize;
+
+    bool readArrayInfo();
+
 public:
     enum ECommand
     {

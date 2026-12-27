@@ -11,7 +11,6 @@ public:
     {
     }
 
-    bool lock(bool wait);
     void unlock();
 };
 

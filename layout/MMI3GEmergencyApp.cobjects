@@ -274,7 +274,6 @@ split src/MMI3GApplication/swdl/CGSwdlFlashBase_rawAccess.cc
 split src/MMI3GApplication/swdl/CGSwdlFlashBase_verifyErased.cc
 split src/MMI3GApplication/swdl/CSwdlDeviceKey_format.cc
 split src/MMI3GApplication/swdl/CSwdlFileIn_readText.cc
-split src/MMI3GApplication/swdl/CSwdlFileOut.cc
 split src/MMI3GApplication/swdl/CSwdlFileReader.cc
 split src/MMI3GApplication/swdl/CSwdlFlashWorker.cc
 split src/MMI3GApplication/swdl/CSwdlFlash_control.cc
@@ -321,11 +320,14 @@ split src/MMI3GEmergencyApp/swdl/CASWDLEmergencyFSFileAccess.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLEmergencyFileAccesWorker.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLEmergencyProcessFileAccessEvent.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLEmergencySource.cpp
+split src/MMI3GEmergencyApp/swdl/CASWDLFlashAccess.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLFpgaPersistenceInfo.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLMetainfoContainer.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLScriptManager.cpp
 split src/MMI3GEmergencyApp/swdl/CEmergencyImageManager.cpp
 split src/MMI3GEmergencyApp/swdl/CEmergencySwdlDevCtrl.cpp
+split src/MMI3GEmergencyApp/swdl/CGProgressCtrl.cpp
+split src/MMI3GEmergencyApp/swdl/CGSwdlFlashBase.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlMutex.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlString.cpp
 split src/MMI3GEmergencyApp/systemconfig/HBEmergencySystemConfig.cpp
