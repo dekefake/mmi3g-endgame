@@ -1367,6 +1367,7 @@
 0815cc60 src/io-media-nvidia/nv_rm_client_free.cc
 0815d000 src/io-media-nvidia/nvma_rec_probe.cc
 0815d420 src/io-media-nvidia/nvma_obj8.cc
+0815d560 src/io-media-nvidia/nvma_obj8_fields.cc
 0815e600 src/io-media-nvidia/nvma_vmix_hw_init.cc
 0815e880 src/io-media-nvidia/nvma_ring_reserve.cc
 0815e980 src/io-media-nvidia/nvma_ring_kick.cc
@@ -1634,8 +1635,10 @@
 08198b00 src/io-media-nvidia/nv_strm_ioctl.cc .gcc_except_table=0837d158
 08198c60 src/io-media-nvidia/nv_ev_owner.cc .gcc_except_table=0837d178
 08198e80 src/io-media-nvidia/nv_seek_wrap.cc
+0819a440 src/io-media-nvidia/nv_seek_wrap_open.cc .gcc_except_table=0837d1c9
 0819a700 src/io-media-nvidia/nv_seek_wrap_dtor.cc
 0819a880 src/io-media-nvidia/nv_file_dir_dtor.cc .gcc_except_table=0837d1e8
+0819b8e0 src/io-media-nvidia/nv_file_dir_set_root.cc .gcc_except_table=0837d23f
 0819bba0 src/io-media-nvidia/nv_file_dir_ops.cc
 0819cb20 src/io-media-nvidia/nv_file_dir_read.cc
 0819d680 src/io-media-nvidia/nv_file_dir_tcf.cc

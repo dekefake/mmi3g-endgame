@@ -1414,8 +1414,10 @@ they wait for a separate agent with a fresh approach.
 - q3.3 C++; ring and pushbuffer files add `-fno-strict-aliasing`. Callee return types change register choice
   (`FUN_0815c860`, `FUN_0815d4e0` matched only with the right `int`/`void` callees). Overlay coefficients are written
   inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store. Left in asm:
-  `FUN_0815d020`, `FUN_0815db60` (large), `FUN_0815d560`, `FUN_0815d860`, `FUN_0815e100` (`braf` jump tables with case
-  code in the .S data).
+  `FUN_0815d020` (large), `FUN_0815e100` (the 3:2 pulldown twin of `FUN_0815db60`, `braf` jump table).
+- `FUN_0815db60` (`park/nvma_obj8_cadence.cc`, 2:2 cadence detection): 91, normalized 6; only registers from the fence wait on. The
+  original has the device in r6 and the fence address in r7 there, ours r1 and r0. Ruled out: the fence by value, pointer, reference and as
+  a struct, the wait and the sum as separate inlines or in the caller, all operand orders of the sum, area and index.
 - Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`: offset high word in r11; the size as
   one 64-bit expression gives 76, operand orders, a split size and a 32-bit difference none), **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9. `FUN_0815cac0`
   (`nv_rm_mmap.cc`: one more callee-saved register and preloaded call addresses; `nv_rm_map_add.cc` took `long`
