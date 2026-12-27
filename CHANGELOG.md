@@ -11,6 +11,7 @@
 - Control menu for Bluetooth audio
 - Version and build on the project page (3G High)
 - Android Auto video back at full brightness
+- Fault code 01043 (software version) no longer set by our version numbers
 - AUX text no longer `<ERROR>` after starting on AUX
 - Android Auto and Bluetooth audio stability fixes
 
