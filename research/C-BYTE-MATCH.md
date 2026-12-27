@@ -14299,3 +14299,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   reload. A page of Python with the block's chains, checked first against our own `-dn` dump, then run over chain positions, spill sets
   and rotations, gave the one arrangement with all 18 picks of `cd_read10.c`: `lba << 24` computed after the addresses, which is
   `((x) & 0xff) << 24` in the swap macro (134 to 0). 260 blind spellings had not found it.
+- **A phantom call argument shifts the rename ticks**: a value that happens to sit in r5-r7 at a call may be a rename pick, not an argument.
+  As an argument its chain ends in the call and is never renamed, so its register keeps an old tick, and a later free pick takes that
+  register where the original avoids it. Drop the argument (`set(6, busy != 0)`, not `set(6, busy != 0, busy)`), then try the return type
+  of the calls next to the picks still wrong (`nv_ipc_switch_source.cc`, 20 to 5 to 0 after eight parked rounds).

@@ -675,11 +675,7 @@ they wait for a separate agent with a fresh approach.
   `&ps.handle[j]` in r13 in the second loop, 28-byte frame), `st.h1`/`h2` as `int` assigned before `ps.id`, and
   `c.x = 1` assigned last.
   Parked in `src/io-media-nvidia/park/`:
-  **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `FUN_08111f20` (SwitchSource, `park/nv_ipc_switch_source.cc`): the original reloads `busy` (0xe0) after the
-  `c.pal` block and keeps a dead `c.x0` store. Clean `virtual` `NvDev::set`, `NvRect` sub-structs with inline
-  `Set()`, `long busy`, `c.x0`/`c.x16`/`c.x24` in `if/else`, and `c.x20 = st.busy` drop it to 20 of 336 (zero
-  `__asm__`, normalized 0; all remaining diffs are one `rnreg` tick shift at `c.pal` `movt r0` vs `r7`: twelve ways
-  to write `pal`, the store orders and chained assignments, `const` parameters don't move it). The unit's linkonce tail (0x81126c0-0x8112d80: render manager tcf, inline dtors, `-4` thunks, the
+  The unit's linkonce tail (0x81126c0-0x8112d80: render manager tcf, inline dtors, `-4` thunks, the
   `CNvQueue<NvVideoIpcPacket>` ctor/dtor and `CNvWorkerThread<NvVideoIpcPacket, 32>` D1/D0) matches as plain C
   functions plus templates (`nv_render_mgr_thunks.cc`, `nv_video_ipc_queue.cc`, `nv_video_ipc_dtors.cc`).
   `nv_video_ipc_thread_ctor.cc` (`CNvVideoIpcThread` C2/C1 0x810f420/0x810fa40) matched with `NvVideoIpcCfg::Copy(o)`

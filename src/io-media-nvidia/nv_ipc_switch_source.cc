@@ -53,7 +53,7 @@ struct NvIpcCapCfg {
 };
 
 struct NvObj {
-    virtual void configure(NvIpcCapCfg *c);
+    virtual int configure(NvIpcCapCfg *c);
     virtual int start();
     virtual int stop();
     virtual void v3();
@@ -61,7 +61,7 @@ struct NvObj {
 };
 struct NvDev {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual int set(int what, int on, int src);
+    virtual int set(int what, int on);
 };
 struct NvDisp;
 struct NvDispVt { void *v[10]; int (*source)(NvDisp *d, int src); };
@@ -98,7 +98,7 @@ int NvIpcCap::SwitchSource(void *in_, int *res)
         b->b->stop();
     st.busy = in->src;
     nv_trace_print(nv_trace_get(), 3, s_switch_fmt, st.busy, in->format == 2 ? s_pal : s_ntsc);
-    st.dev->set(6, st.busy != 0, st.busy);
+    st.dev->set(6, st.busy != 0);
     NvDisp *d = nv_display_get();
     d->vt->source(d, st.busy);
     NvIpcCapCfg c;
