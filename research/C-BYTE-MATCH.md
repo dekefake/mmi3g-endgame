@@ -14407,3 +14407,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (ndr's `setdbglvl` handler returns `char *`).
 - `mov #0,r8; add #1,r8` in one arm and `mov #0,r8; add #2,r8` in the other is `n = 0; if (...) n++; else n += 2;` (ndr's
   `CDrCore::run`), not `n = c ? 1 : 2`.
+- **Registers rotated from a call on: toggle that callee's return type between `void` and `int`.** An unused `int` result still sets
+  r0, and the call address before it is then renamed differently (ndr's `CGpsLog::write`: `streamReset` and `append` both `int`).

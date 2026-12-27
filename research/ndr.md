@@ -397,11 +397,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CProcessCh5::processSpeedoPulse` and the setters around it use `CValue::assign` (returns `CValue &`; as `void
   setUShort` the address lands in another register). Single-bit flags come from an inline helper (`bitSet`), whose
   `(v & mask) != 0` is not folded to a shift.
-- `CGpsLog::write` (0x80632d8): 197 of 288, the structure, pool and jump table match with the stream as a
-  `CLogBuffer : CLogStream` local (`char mData[0x200]` after the base, `CLogStream`'s ctor then as `C2`) and the
-  kinds 4, 6 and 7 as an inline `return 0` encoder; regrename puts the `streamReset` address in `r1` (original
-  `r8`) and the `instance` address of the empty encoders in `r9`, so `mov #0,r8` fills the delay slot one
-  halfword early. Store orders, `int r` placement and the kind-7 branch shape tried.
 - `CValue` (`CValue.cc`, 0x80469d0-0x80489c4): `doSet(type, sub, size, data)` (0x80470fc) stores a value through a
   realloc of the header and calls the virtual `update`, `touch` stamps `sub` with the time; every setter is
   `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
