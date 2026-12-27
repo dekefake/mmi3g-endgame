@@ -14762,3 +14762,15 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A stack argument loaded at entry and stored straight into a frame slot of its own** (`mov.l @(44,r14),r0; mov.l r0,@(4,r14)`, ours reads the
   argument slot at each use and has a frame one word smaller): the parameter is `const` (`HfsAttr *const a`). Its slot is `RTX_UNCHANGING_P`, so reload
   ignores the equivalence, while local-alloc has already halved its priority (ndr's `CIDNode::read`, 54 to 0).
+- **A `bra` over a block that only a later branch reaches** (a loop's `return -2` placed near the function entry): loop.c moved the
+  block behind the last barrier before the loop, and that barrier belongs to a jump that would normally be deleted. A label in the
+  arm of a check that folds away (`if (stop != 0) { fail: return -2; }`, later `goto fail`) keeps both (`PDI_ParseLines`).
+- **An early exit reached by several short branches that loads the return value and does `braf`** can be the stub of an out-of-range
+  branch: the source then nests the body or jumps to the end, and has no `return` there (`PDI_ParseLines`).
+- **A variable that must lose its register although all its references are right**: look for a path on which it is still live, not for
+  fewer references. An `else if` where the draft has `else` leaves a path that skips the assignment, so the variable is live over the
+  whole loop top and its global priority drops (`ret` in `PDI_ParseLines`, 2367 to 896).
+- **An inline helper's result variable in the wrong call-saved register**: each exit written `ret = x; break;` adds a reference, each
+  `return x;` adds none. Mix the two per exit until the priority falls between its neighbours' (`PDI_NextParam`).
+- **Count the references a register needs**: a shortfall can mean the source repeats statements in each arm, which crossjumping merges
+  later. Fix those first, then sweep the parameter orders of the inline helpers again; the natural order usually wins once the body is right.
