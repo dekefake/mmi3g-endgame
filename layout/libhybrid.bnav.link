@@ -413,6 +413,7 @@ object vgurect .text 0003ef84 0003f07c
 object vguroundrect .text 0003f07c 0003f254
 object vguellipse .text 0003f254 0003f38c
 object vgcovercell .text 0003f38c 0003f774
+object vgrastercoverage .text 0003f774 0003fac8
 object vgrasterrow .text 0003fac8 00040540
 object vgrasterflush .text 00040540 000407c4
 object vgedgecut .text 000407c4 00040aac
@@ -513,7 +514,6 @@ cflags trees -Os -fno-function-sections
 cflags compress -Os -fno-function-sections
 cflags adler32 -Os -fno-function-sections
 name vgiRadialSpan 00035b64
-name vgiRasterCoverage 0003f774
 name hgFontItalic 0004ea48
 name hgFontBold 0004ea56
 name hgeglColorConfigs 0004fc48

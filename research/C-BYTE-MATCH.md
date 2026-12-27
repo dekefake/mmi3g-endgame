@@ -14017,3 +14017,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   stored late were locals (`float b = s[3];`) that never went into the array before (`vgDrawPath`).
 - **An integer argument loaded after the float ones**: the registers do not show the parameter order of a mixed prototype. Move the pointer behind the
   floats in the prototype, and in the callee's definition too (`vgiStateSetPaint` in `vgDrawPath`).
+- **Only the reload registers differ (GCC 3.3)**: a spilled variable or constant that reload loads into another scratch register than the original's
+  is copied into a bound local at that use, `register int t __asm__ ("r0") = top; if (y1 > t)`. A bound constant is propagated back into the insn
+  by cse; `mask4 = 15; __asm__ ("" : "+r" (mask4)); a &= mask4;` keeps it (`vgiRasterCoverage`).
+- **Two loop variables with each other's registers**: bind one only, the one whose register no reload wants. Binding both or the other one moved the
+  reload registers elsewhere in the function (`edges` in `r7`, `vgiRasterCoverage`).
