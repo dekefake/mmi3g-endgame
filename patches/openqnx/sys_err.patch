@@ -1,0 +1,20 @@
+--- a/unix/sys_err.c
++++ b/unix/sys_err.c
+@@ -80,7 +80,7 @@
+     /* 055 EBADSLT		*/	"Invalid slot",
+     /* 056 EDEADLOCK	*/	"File locking deadlock",
+     /* 057 EBFONT		*/	"Bad font file format",
+-    /* 058 EOWNERDEAD	*/	"Owner died holding lock",
++    /* 058 EOWNERDEAD	*/	unknown,
+     /* 059 ???			*/	unknown,
+     /* 060 ENOSTR		*/	"Device not a stream",
+     /* 061 ENODATA		*/	"No data (for no delay io)",
+@@ -259,7 +259,7 @@
+     /* 234 ???			*/	unknown,
+     /* 235 ???			*/	unknown,
+     /* 236 EINPROGRESS	*/	"Operation now in progress",
+-    /* 237 EALREADY		*/	"Operation already in progress",
++    /* 237 EALREADY		*/	unknown,
+     /* 238 ENOTSOCK		*/	"Socket operation on non-socket",
+     /* 239 EDESTADDRREQ	*/	"Destination address required",
+     /* 240 EMSGSIZE		*/	"Message too long",

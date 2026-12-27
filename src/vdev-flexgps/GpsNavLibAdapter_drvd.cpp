@@ -2,12 +2,7 @@
 
 extern "C" {
 #include "flexgps.h"
-int FlexGPS_Timestamp(void);
-int FlexGPS_Tx(const char *buf, int len);
-void FlexGPS_ConfigReady(void);
-void FlexGPS_NMEA_TelegrammEmpfangen(int ts, const char *msg, int len) __asm__("FUN_080419c0");
-void FlexGPS_UBX_TelegrammEmpfangen(int ts) __asm__("FUN_08041ee0");
-void FlexGPS_DatenAusserh_TelegrEmpf(int reason, const unsigned char *data, unsigned int len);
+void FlexGPS_UBX_TelegrammEmpfangen(int tel);
 }
 
 static int s_cfgCtx;
@@ -46,9 +41,9 @@ GpsConfiguratorAdapter_drvd::~GpsConfiguratorAdapter_drvd()
 {
 }
 
-extern "C" int GpsConfAdapt_SetContext(int ctx)
+extern "C" int FlexGPS_SetConfigBuffer(const char *buf, long size)
 {
-    s_cfgCtx = ctx;
+    s_cfgCtx = (int)buf;
     return 0;
 }
 

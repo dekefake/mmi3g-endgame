@@ -5,14 +5,6 @@
 
 extern "C" {
 #include "flexgps.h"
-int DbgLvlOutput(int fd, int lvl, const char *fmt, va_list ap) __asm__("FUN_08040220");
-int FlexGPS_Timestamp(void);
-int FlexGPS_Tx(const char *buf, int len);
-void FlexGPS_ChangeGPS_SIO_Baudrate(int baud, char parity);
-int FlexGPS_get_GPS_SIO_TxBuffAnzZeichen(void);
-int FlexGPS_get_GPS_SIO_TxBuffSize(void);
-void GpsDecAdapt_SetPlainMode(int on);
-int GpsDecAdapt_GetPlainData(unsigned short *data);
 }
 
 class CFlexGpsUpdaterDebug : public Util::GenericDebugOutput {
@@ -26,9 +18,9 @@ void CFlexGpsUpdaterDebug::print(int lvl, const char *fmt, ...)
     va_list ap;
 
     va_start(ap, fmt);
-    sprintf(buf, "FlexGPS NavLibUpd: t=%ld ", (long)(FlexGPS_Timestamp() - g_FlexGPS.startTime));
+    sprintf(buf, "FlexGPS NavLibUpd: t=%ld ", (long)(FlexGPS_Timestamp() - FlexGPS_State.startTime));
     strncat(buf, fmt, 200);
-    DbgLvlOutput(DbgFd, DbgLvlInfo + 1, buf, ap);
+    DbgLvlOutput(FlexGPS_DbgFd, DbgLvlInfo + 1, buf, ap);
 }
 
 class CFlexGps_NavLibUpdater : public Sensors::GpsUpdateAdapter {
@@ -59,25 +51,25 @@ int CFlexGps_NavLibUpdater::getTime()
 
 void CFlexGps_NavLibUpdater::changeBaudrate(int baud, char parity)
 {
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "FlexGPS_Updater: ChgSH3_Baudr(%d, 0x%X)\n", baud, parity);
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "FlexGPS_Updater: ChgSH3_Baudr(%d, 0x%X)\n", baud, parity);
     FlexGPS_ChangeGPS_SIO_Baudrate(baud, parity);
 }
 
 void CFlexGps_NavLibUpdater::resetGps()
 {
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "FlexGPS_Updater: GPSReset\n");
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "FlexGPS_Updater: GPSReset\n");
 }
 
 void CFlexGps_NavLibUpdater::enableFlash(int on)
 {
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "FlexGPS_Updater: EnableFlash(%d)\n", on);
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "FlexGPS_Updater: EnableFlash(%d)\n", on);
 }
 
 void CFlexGps_NavLibUpdater::sendData(const char *buf, int len)
 {
     int ret = FlexGPS_Tx(buf, len);
     if (ret != len)
-        DbgLvlOut(DbgFd, DbgLvlInfo + 3, "NLU:SendDataToGps $ERR: ret =  %u, AnzSoll = %d\n", ret, len);
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "NLU:SendDataToGps $ERR: ret =  %u, AnzSoll = %d\n", ret, len);
 }
 
 int CFlexGps_NavLibUpdater::getTxBuffCount()
@@ -94,22 +86,22 @@ int CFlexGps_NavLibUpdater::getPlainData(unsigned short *data)
 {
     int ret = GpsDecAdapt_GetPlainData(data);
     if (*data != 0)
-        DbgLvlOut(DbgFd, DbgLvlInfo + 1, "FlexGPS_Updater: PlainData(%d)\n", *data);
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "FlexGPS_Updater: PlainData(%d)\n", *data);
     return ret;
 }
 
 void CFlexGps_NavLibUpdater::setPlainMode(int on)
 {
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "FlexGPS_Updater: SetPlainMode(%d)\n", on);
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "FlexGPS_Updater: SetPlainMode(%d)\n", on);
     GpsDecAdapt_SetPlainMode(on);
 }
 
-static Sensors::GpsUpdater *s_pUpdater;
+static Sensors::AtmelGpsUpdate *s_pUpdater;
 static CFlexGps_NavLibUpdater *s_pAdapter;
 
 extern "C" int FlexGps_NavLibUpdaterAdapt_init(void)
 {
-    static Sensors::GpsUpdater updater;
+    static Sensors::AtmelGpsUpdate updater;
     s_pUpdater = &updater;
     static CFlexGps_NavLibUpdater adapter;
     s_pAdapter = &adapter;
@@ -122,7 +114,7 @@ extern "C" int FlexGps_NavLibUpdaterAdapt_init(void)
 extern "C" void NLUpdAdapt_GpsUpdateStart(FlexGPS_UpdateInfo *info, int arg)
 {
     if (info == 0) {
-        DbgLvlOut(DbgFd, DbgLvlInfo + 3, "NLUpdAdapt_GpsUpdateStart $ERR NULL-Ptr call\n");
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "NLUpdAdapt_GpsUpdateStart $ERR NULL-Ptr call\n");
         return;
     }
     s_pUpdater->start(info->pLoader, info->loaderLen, info->pFirmware, info->firmwareLen, arg);
@@ -130,7 +122,7 @@ extern "C" void NLUpdAdapt_GpsUpdateStart(FlexGPS_UpdateInfo *info, int arg)
 
 extern "C" void NLUpdAdapt_SetBaudrate(int baud)
 {
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "FlexGPS_Updater Set the firmware download baudrate (%dbaud)\n", baud);
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "FlexGPS_Updater Set the firmware download baudrate (%dbaud)\n", baud);
     s_pUpdater->setBaudrate(baud);
 }
 

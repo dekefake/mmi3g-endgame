@@ -74,8 +74,8 @@ static UbxMsgEntry s_defaultList[64] = {
 GpsConfigurator::GpsConfigurator(int version)
     : m_list(0), m_count(0), m_startTime(0), m_config(0), m_lastTime(0), m_info()
 {
-    m_config = getUbxConfig(version);
-    getUbxConfigInfo(m_config, &m_info);
+    m_config = GpsGetUbxConfigVersion(version);
+    GpsGetUbxConfig(m_config, &m_info);
 }
 
 void GpsConfigurator::setMessageList(UbxMsgEntry *list, int count)
@@ -172,8 +172,8 @@ void GpsConfigurator::listDone()
 
 int GpsConfigurator::setBaudrate(short baud, int ctx)
 {
-    m_config = getUbxConfig(baud);
-    getUbxConfigInfo(m_config, &m_info);
+    m_config = GpsGetUbxConfigVersion(baud);
+    GpsGetUbxConfig(m_config, &m_info);
     if (m_config == 0)
         return -1;
     m_lastTime = 0;
@@ -184,7 +184,7 @@ int GpsConfigurator::setBaudrate(short baud, int ctx)
 void GpsConfigurator::setMode(int mode, int ctx)
 {
     m_config = (const char *)mode;
-    getUbxConfigInfo(m_config, &m_info);
+    GpsGetUbxConfig(m_config, &m_info);
     if (m_config != 0) {
         m_lastTime = 0;
         configure(1, ctx);
@@ -199,12 +199,11 @@ void GpsConfigurator::configure(int full, int ctx)
         return;
     configStart();
     m_lastTime = getTime();
-    Util::Tokenizer t;
-    t.init(m_config, 0, 0);
-    t.setDelimiters("\r\n");
-    while (t.m_cur != 0 && !t.isEnd()) {
+    Util::Tokenizer t(m_config);
+    t.setDelims("\r\n");
+    while (t.ok() && !t.atEnd()) {
         char line[500];
-        UbxGps *m = m_creator.createFromString(t.getToken(line, 500), (const char *)ctx);
+        UbxGps *m = m_creator.createFromString(t.token(line, 500), (const char *)ctx);
         if (m == 0)
             continue;
         if (!filter(m->getClass(), m->getId(), m->getData(), m->getLength()))

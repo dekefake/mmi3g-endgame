@@ -80,6 +80,7 @@
 - `videotest`: `dev-videoctrl` test tool
 - `layermanager`: display layer manager
 - `devc-ser8250hb`: 8250 serial driver
+- `vdev-flexgps`: u-blox GPS resource manager
 - `ftdendiag`: FTEN drive deck diagnostic
 - `devg-fpga.so`: FPGA display graphics driver
 - `eject-cd`: CD tray eject command

@@ -15467,3 +15467,17 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   so the inlined helper still knows `call->type` is 1), and the logging mode is an `enum` (an `int` store would hold back
   the `*size` load).
 - `GCFString_Escape` (`0x22824`): the hex digits are written in the function itself, not in a helper that takes `&p` (an address-taken `p` chains the two pointer copies through cse, so they overlap). Each digit goes through one temporary (`t = p++; *t = hexDigits[hi];`), and the byte is a block-local `register unsigned b __asm__ ("r7") = uc;` reduced in place (`b -= hi * 16;`): a plain local is tied to `uc` and both become one global pseudo, which takes the first free register instead of the one local-alloc picks after the pointer copy. The digit lookup is written out; through an inline `char f(unsigned n)` the pinned value is copied first (`mov r7,r1; sub r2,r1`). `"%s"` (`0x486d8`) is its hidden global, shared with `GCFString_Unescape`.
+
+## What joining single-function files into the original unit settles (GCC 3.4, vdev-flexgps)
+
+- Strings shared between functions, inlined helpers and `__func__` names come out right without externs. A function that matched
+  alone and differs in the unit usually depended on a declaration that was too loose there.
+- **Symbol names change register choice**: cse hashes the characters of a `SYMBOL_REF`, so the order in which it tries equal values
+  depends on the name. When a last register swap resists every source shape, try the variable's likely real name.
+- **An `enum` variable has its own alias set**: stores to it may move across `int` stores, and the reverse. A state variable whose store
+  sits at another place than ours is probably an enum.
+- **A structure of `char` members has alignment 1**: assigning a `static const` one to a local gives a `memcpy` from an unaligned address.
+- **Constants handed to an inlined constructor become pseudos** that later zeros are taken from. If the original loads its zeros
+  afresh, the constants stand in the constructor's own base call: `Tokenizer(const char *s) : Parser(s, 0, 0) {}`.
+- **Stack slots follow the declaration order**, also between a class object with a constructor and plain arrays: a buffer above the
+  object is declared after it.

@@ -28,6 +28,7 @@ public:
     char peekChar();
     int expect(const char *s);
     void setSkip(int skip) { m_skip = skip; }
+    int ok() { return m_ok; }
 private:
     const char *m_buf;
     unsigned m_len;

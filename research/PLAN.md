@@ -64,12 +64,6 @@ Links with ld 2.16.1 from firmware asm; one object (`main`) sits before `libsock
 libsupc++'s `pure.cc` (QNX GCC 3.3.5 `-O2 -fPIC`) and libgcc between `libecpp-ne` and `libc`, libc.a objects after
 `libc` (`research/ndr.md`).
 
-## vdev-flexgps
-
-The u-blox GPS driver, a static executable: Harman C (GCC 3.4.4 PSP3 `-O3 -fno-regmove -fno-crossjumping`), NavLibs
-C++, libstdc++/libsupc++, QNX libc. Every function is in source; the crt objects and
-some data words are left (`research/vdev-flexgps.md`).
-
 ## pci-sh7785
 
 The SH7785 PCI server (`usr/bin/pci-sh7785`, `PL_qnx_pci-sh7785`), GCC 3.4.4 `-m4a -O2 -fomit-frame-pointer`, behind
