@@ -7430,6 +7430,7 @@ split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlAmFmRadio_readBuffer.cc
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlAudioManagement_readInt.cc
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlAmFmRadio_readInt.cc
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlSystem_readInt.cc
+08944048 src/MMI3GApplication/eng/CEngineeringAccessPresCtrlSystem_readString.cc .rodata=096e0b9c
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlAmFmRadio_writeInt.cc
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlAmFmRadio_readString.cc
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlNavi_readInt.cc
