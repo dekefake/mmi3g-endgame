@@ -101,7 +101,6 @@ asm-first link (ld 2.16.1, `hashorder split`, `linkasm.py --pic`). `_pcidma_setu
 Harman's FPGA I2C resource manager, GCC 3.4.4 `-m4a` C. Four functions with unaligned loads wait for a `movua.l`
 pattern in the compiler patch that cse and combine leave alone (`research/dev-i2c-hbfpga.md`).
 
-
 ## MMI3GEmergencyApp
 
 The emergency update application. All functions are built from source; strings, vtables and variables that only functions in
