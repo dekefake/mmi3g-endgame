@@ -3596,11 +3596,13 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Navigation application state machines (0x814-0x817)
 
-- Parked: `08149938` (`CGNavAppLISM::processEvent`, 4630 bytes): written out completely, about 30 lines differ in two places.
-  The state of `IsExtendableByTown` is loaded with the offset in r0 and the proxy in r2, ours the other way round; and the
-  search for the first `.` of the house number range starts with a test of the length against zero, ours compares it with the
-  index. Ruled out: `for`, `while` and `do` loops, inline search functions, a length variable, the getter returning a value or
-  taking the address first, `int` and class types for the state.
+- Parked: `08149938` (`CGNavAppLISM::processEvent`, 4630 bytes): four lines, all in the load of `IsExtendableByTown` and its
+  state: the firmware keeps the proxy in r2, offset 5116 in r0 and 5480 in r1. A proxy variable shared with the
+  `getLI_ValidCharacters` or `getLI_Data` branch makes the proxy global: right size, r2 and r0 right, but 5480 lands in r0.
+  The house number loop needs `first = last = 0`, the header an `operator!=` as `(*this == other) ^ 1` and
+  `getETC_CountryAbbreviation` a plain `int` read of the state. Ruled out: getter forms (value, reference, pointer first,
+  copied state, 38), dead conditionals and `while (0)` at each statement and inside the getter, the shared proxy with every
+  other call and with 30 getter forms.
 - Parked: `08147a8c` (`CGNavAppLISM::onMultiCriteriaData`, 1520 bytes): the original spills `this + 188` and keeps the address
   of the second unique characters in r13, its frame is 4 bytes larger. The statements agree. Ruled out: an inline function for
   the loop condition, `const` locals, the ways to combine the two full match flags.
@@ -3869,9 +3871,6 @@ Differences are the number of instructions of the best draft that differ.
 
   Also ruled out: a single result variable with one exit.
 - Parked:
-  - `08d968a0` (`CGNavDevLIPrepareRouteSM::prepareNextPoint`): 626 against 624. In the waypoint branch the firmware keeps the address of
-    `FUN_0855e064` in `r8` from the test on and uses it in both "Waypoint needs Details" requests, ours loads it again. Ruled
-    out: a local for the result, a reference to the position, `&&`, inverted branches, inline helpers for the request.
   - `08d8da38` (`CGNavDevRTGetChildsCommand::processMessage`): 257 of 257, only the block order differs. The firmware puts the
     `return 1` of the path without a machine between the notify return and the follow-up request, ours puts it last. Ruled
     out: early return, both `else` positions, nested ifs, `goto`, `switch`, `do`, `while` and `for` with `break` or returns.
@@ -4145,6 +4144,10 @@ Where only the count of differing lines is given, the function has the right str
   spills it (frame 32, ours 28), and loads `getPath` again in the `m_amount == 0` block. Ruled out: references and pointers to `m_next.m_vid`
   with four ways of storing (83-112), a base pointer to the slot (42-44).
   `assign(candidate.m_next.m_vid, 0)` makes the address in the common part, but it gets r11 and `getPath` is reloaded; it has to lose r11 to `getPath`.
+  With `SPosNext &next = candidate.m_next;` before `candidate.m_next.m_vid = 0` and only `next.m_offset` written through it the frame is
+  right (757 of 756 instructions, 17 structural lines): left are `findNext`'s third argument (firmware `r13 + 84`, ours the candidate slot), the
+  `m_vid` store of state 54 (through `next`) and the `getPath` reload. Ruled out on that form: 300 ways to write the element
+  address, a candidate pointer stepped with the index (145), one to nine dead conditionals or `while (0)` at each statement (900), each optimisation flag.
   Dead conditionals at six places of the candidate loop make it worse. The draft needs `nav/CISPos.h` patched (`out/drafts/navlarge/CISPos.h.patch`).
 - `CNavVersionTelegram::encode` (08f34ac4), 50 lines: the string length stays in r13 and the prefix length is spilled.
 - `SotHistory::restore` (08f37450), 2 lines.
