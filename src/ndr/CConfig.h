@@ -73,6 +73,7 @@ class CCommandProcessor : public CIOSObject {
 public:
     CCommandProcessor(int id);
     virtual ~CCommandProcessor();
+    static const char *typeName();
     virtual void notify(CIOSObject *src, int arg) __asm__("FUN_0806aa58");
 
     int process(void *token) __asm__("FUN_0806ab2c");
@@ -170,6 +171,8 @@ public:
 class COperator : public CIOSObject {
 public:
     COperator(int id, const char *name, const char *b, const char *c);
+    virtual int addOperand(CIOSObject *o) __asm__("FUN_08088c38");
+    virtual void addOperator(int op) __asm__("FUN_08088c20");
     char mRest[0xa4 - sizeof(CIOSObject)];
 };
 

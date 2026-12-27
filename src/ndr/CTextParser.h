@@ -30,6 +30,8 @@ class CTextParser : public CParser {
 public:
     CTextParser(int fd, int size, const char *file, const char *bin);
     virtual ~CTextParser();
+    static const char *typeName();
+    static const char *tokenName(int token);
     virtual int init() __asm__("FUN_0806b9b0");
     virtual int next(int *t) __asm__("FUN_0806cd88");
 

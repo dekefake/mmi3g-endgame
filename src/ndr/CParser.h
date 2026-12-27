@@ -23,6 +23,4 @@ struct CTokenName {
 
 extern const CTokenName tokenNames[18] __asm__("d_08093444");
 
-extern const int binMagic __asm__("d_08092fd0");
-
 #endif

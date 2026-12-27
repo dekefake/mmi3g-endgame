@@ -1,6 +1,16 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb -funswitch-loops */
-/* asmtree-syms: _ZTV17CCommandProcessor=0x08091cf4 _ZN17CCommandProcessorC1Ei=0x080699b4 _ZN17CCommandProcessorD1Ev=0x08069a08 _ZN17CCommandProcessorD0Ev=0x08069a3c _ZN10CSemaphoreC1Ev=0x08081b94 _ZN10CSemaphoreD1Ev=0x08081bf0 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 _ZN6CValueC1EjPKvi=0x08048894 _ZN6CValueD1Ev=0x08046a20 _ZN10CContainerC1EiPKcS1_=0x08046460 _ZN10CDiagStateC1EiPKcS1_S1_=0x08088ce8 _ZN10COutNotifyC1EiPKcS1_=0x0805f284 _ZN11CProcessGPSC1EiPKcS1_=0x0805a06c _ZN13CSensorReplayC1EiPKcS1_=0x080521c0 _ZN13CStorageQueueC1EiPKcS1_ii=0x08056828 _ZN8CStorageC1EiPKcS1_S1_=0x08056978 _ZN6CSeActC1EiPKcS1_S1_=0x08088114 _ZN6CInCh5C1EiPKcS1_ii=0x08060b6c _ZN20CProcessGPSbyNavLibsC1EiPKcS1_=0x08058154 _ZN15CProcessGPS_hfsC1EiPKcS1_=0x08058650 _ZN15CProcessCh5_hfsC1EiPKcS1_=0x0805ace4 _ZN8CStartupC1EiPKcS1_i=0x0804b92c _ZN17CServerSocketTaskC1EiPKcS1_iii=0x08057cd4 _ZN9COperatorC1EiPKcS1_S1_=0x08088c74 _ZN8COutBaseC1EiPKcS1_=0x0805f348 _ZN11CProcessCh5C1EiPKcS1_=0x0805c56c _ZN6CInLVMC1EiPKcS1_ii=0x08055fbc _ZN6CInGpsC1EiPKcS1_ii=0x080613dc _ZN11CTimeAccessC1EiPKcS1_ii=0x08043894 _ZN17COutDeadReckoningC1EiPKcS1_ii=0x080637a4 _ZN6CValueC1Ei=0x080484b4 _ZN6CValueD1Ev=0x08046a20 */
+/* asmtree-syms: _ZTV17CCommandProcessor=0x08091cf4 _ZN17CCommandProcessorC1Ei=0x080699b4 _ZN17CCommandProcessorD1Ev=0x08069a08 _ZN17CCommandProcessorD0Ev=0x08069a3c _ZN10CSemaphoreC1Ev=0x08081b94 _ZN10CSemaphoreD1Ev=0x08081bf0 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 _ZN6CValueC1EjPKvi=0x08048894 _ZN6CValueD1Ev=0x08046a20 _ZN10CContainerC1EiPKcS1_=0x08046460 _ZN10CDiagStateC1EiPKcS1_S1_=0x08088ce8 _ZN10COutNotifyC1EiPKcS1_=0x0805f284 _ZN11CProcessGPSC1EiPKcS1_=0x0805a06c _ZN13CSensorReplayC1EiPKcS1_=0x080521c0 _ZN13CStorageQueueC1EiPKcS1_ii=0x08056828 _ZN8CStorageC1EiPKcS1_S1_=0x08056978 _ZN6CSeActC1EiPKcS1_S1_=0x08088114 _ZN6CInCh5C1EiPKcS1_ii=0x08060b6c _ZN20CProcessGPSbyNavLibsC1EiPKcS1_=0x08058154 _ZN15CProcessGPS_hfsC1EiPKcS1_=0x08058650 _ZN15CProcessCh5_hfsC1EiPKcS1_=0x0805ace4 _ZN8CStartupC1EiPKcS1_i=0x0804b92c _ZN17CServerSocketTaskC1EiPKcS1_iii=0x08057cd4 _ZN9COperatorC1EiPKcS1_S1_=0x08088c74 _ZN8COutBaseC1EiPKcS1_=0x0805f348 _ZN11CProcessCh5C1EiPKcS1_=0x0805c56c _ZN6CInLVMC1EiPKcS1_ii=0x08055fbc _ZN6CInGpsC1EiPKcS1_ii=0x080613dc _ZN11CTimeAccessC1EiPKcS1_ii=0x08043894 _ZN17COutDeadReckoningC1EiPKcS1_ii=0x080637a4 _ZN6CValueC1Ei=0x080484b4 */
 #include "CConfig.h"
+
+extern CClassInfo iosObjectClass __asm__("d_0809abf8");
+
+const char *CCommandProcessor::typeName()
+{
+    const char *n = iosObjectClass.mName;
+    if (n == 0)
+        n = "unknown";
+    return n;
+}
 
 CCommandProcessor::CCommandProcessor(int id) : CIOSObject(id, "", "", "")
 {
@@ -9,12 +19,6 @@ CCommandProcessor::CCommandProcessor(int id) : CIOSObject(id, "", "", "")
 
 CCommandProcessor::~CCommandProcessor()
 {
-}
-
-void CCommandProcessor::notify(CIOSObject *src, int arg)
-{
-    int ok = 1;
-    ok &= mSem.post();
 }
 
 int CCommandProcessor::processMonitorAlias(int *t)
@@ -42,6 +46,22 @@ int CCommandProcessor::processStart(int *t)
         debugErr("CCommandProcessor: processStart failed with unknown or not startable id (%08x)\n", t[1]);
     }
     return r;
+}
+
+int CCommandProcessor::processOperation(int *t)
+{
+    CContainer *root = rootObject();
+    COperator *op = (COperator *)root->member(t[1]);
+    if (op->cast(&errorObjectClass) != 0) {
+        CConfigLogger::print("ERROR ! processAddOperation: id: 0x%lx not found\n", t[1]);
+        debugErr("CCommandProcessor: processAddOperation failed with unknown id (%08x)\n", t[1]);
+        return -1;
+    }
+    for (int i = 0; i < t[3]; i++)
+        op->addOperand(root->member(t[4 + i]));
+    op->addOperator(t[2]);
+    CConfigLogger::print("processAddOperation, operator: 0x%lx, Op-Type: 0x%lx, NumOperands: %d\n", t[1], t[2], t[3]);
+    return -1;
 }
 
 int CCommandProcessor::processListener(int *t)
@@ -384,6 +404,12 @@ int CCommandProcessor::processMonitor(int *t)
     mon->setDelay(t[133]);
     CConfigLogger::print("processMonitorConfig, id: 0x%lx, Type: %d \n", t[1], t[2]);
     return -1;
+}
+
+void CCommandProcessor::notify(CIOSObject *src, int arg)
+{
+    int ok = 1;
+    ok &= mSem.post();
 }
 
 int CCommandProcessor::processWait(int *t)

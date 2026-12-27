@@ -13,6 +13,7 @@ public:
     virtual void threadExit(int timeout) __asm__("FUN_08089618");
     virtual CThread *thread() __asm__("FUN_08089324");
 
+    static const char *typeName();
     static CDebug *instance() __asm__("FUN_080893c4");
 
     CThread mThread;
@@ -26,17 +27,22 @@ void multicoreInit(const char *name) __asm__("FUN_0806eb68");
 int multicoreFlush(int module, int ms) __asm__("FUN_08089eb4");
 void sleepMs(unsigned ms) __asm__("FUN_080822f8");
 
+const char *CDebug::typeName()
+{
+    return debugClass.mName;
+}
+
+CThread *CDebug::thread()
+{
+    return &mThread;
+}
+
 const char *CDebug::className()
 {
     const char *n = debugClass.mName;
     if (n == 0)
         n = "unknown";
     return n;
-}
-
-CThread *CDebug::thread()
-{
-    return &mThread;
 }
 
 CDebug::CDebug(int id, const char *name, const char *b, int prio, int policy)
