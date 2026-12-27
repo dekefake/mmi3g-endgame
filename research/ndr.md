@@ -477,10 +477,8 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 64 of 217 with the `switch` in the order 0, `default`, 1;
   what differs is the high nibble arm (`mov #9,r1` in the slot of its branch, the shifted value stored through r5) and
   registers. Regrename's picks want 1 before `default`, but then the argument test and the arm come out worse.
-- `CDrCore` (0x8081658-0x8081b04, C++; draft `src/ndr/park/drcore.cc`): a table of 256 channel pointers (`prev`
-  buffer, length, counter, period) that delta-codes each log stream against the previous one. `drCoreRun`
-  (0x8081658, `LogStream` from `logstream.c`) 168 of 256: the header length is set as `n = 2; if (nbits == 7) n =
-  1;` and `bitPut`'s address stays in r13, ours r11; `?:`, `2 - (nbits == 7)` and `if`/`else` forms tried.
+- `CDrCore` (0x8081658-0x8081b04, C++): a table of 256 channel pointers (`prev`
+  buffer, length, counter, period); `run` delta-codes each log stream (`LogStream` from `logstream.c`) against the previous one.
 - `COperator` (`CDiagState.cc`, vtable 0x8097af8, a `CComponent`) evaluates an operator list: operands and
   operator codes in `mArgs` (+108, an operator is the object itself with the code as key), the operand stack
   `mStack` (+0x88); slot 32 (0x80883f8) dispatches a code to the operator slots 33-37 (`opAnd`...). `notify`

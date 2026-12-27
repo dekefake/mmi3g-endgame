@@ -14405,3 +14405,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   that returns a pointer (0 and 1 are exempt in an `int` one; -1 and other constants count). Block frequencies decide the
   traces (`.bbro`: "Trace", thresholds 1/2, 1/5 and 1/20 of the entry's frequency), so this moves blocks far from the return
   (ndr's `setdbglvl` handler returns `char *`).
+- `mov #0,r8; add #1,r8` in one arm and `mov #0,r8; add #2,r8` in the other is `n = 0; if (...) n++; else n += 2;` (ndr's
+  `CDrCore::run`), not `n = c ? 1 : 2`.
