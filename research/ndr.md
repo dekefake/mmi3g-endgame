@@ -552,11 +552,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   wait. 41 of 304 with `-fno-if-conversion -fno-cse-skip-blocks`, registers only; without those flags GCC turns
   `if (sendCommand(mdc) == 0) ret = 0;` into `subc`/`and` unless it is a `while` with a `break` (60 of 304). Ruled out:
   `if (e.type() == 10)` nesting, the array test inverted, a `sendCommand` result local.
-- `GyroKalman::InitNoise` (0x8074760, draft `src/ndr/park/GyroKalman.cc`): 48 of 112, exact size, same blocks.
-  `bb-reorder` duplicates the `mQ[]` body unless the `mMode == 1` arm is the likely one (`__builtin_expect` in the draft;
-  what made it likely in the original is open). Left: ours shares `&mQ[1]` and `&mQ[2]` with the later uses, the original
-  shares only `&mQBias`. An inline accessor for the later uses gives `r0`-indexed stores but 114 halfwords. Ruled out:
-  `switch`/`while` for the mode test, a `mQBias` reference, `*=`, the cse, gcse, regmove and force-mem flags.
 - `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
   `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close its gap; `void setPayload`
   brings it to 51 of 438, with the frame slots 16 and 20 swapped.
