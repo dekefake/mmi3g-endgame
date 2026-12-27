@@ -80,3 +80,20 @@ int CGraIZArea::contains(const SGraIZPosition *position) const
         isInside = contains(position->m_x, position->m_y);
     return isInside;
 }
+
+void CGraIZArea::intersect() const
+{
+    SGraIZAreaCorner a;
+    SGraIZAreaCorner b;
+    a.m_x = m_corners[0].m_x;
+    a.m_y = m_corners[0].m_y;
+    unsigned short next = 1;
+    for (unsigned short i = 0; m_isValid && m_count > i; i++) {
+        b.m_x = m_corners[next].m_x;
+        while (0)
+            ;
+        b.m_y = m_corners[next].m_y;
+        a = b;
+        next = (++next == 4) ? 0 : next;
+    }
+}
