@@ -2404,6 +2404,7 @@
 082552c0 src/io-media-nvidia/nv_gdc_mem_flush.cc
 08255400 src/io-media-nvidia/nv_gdc_mem.cc
 082555a0 src/io-media-nvidia/nv_ddsp_resid.cc
+08255960 src/io-media-nvidia/nv_gdc_frame_resid.cc
 08256840 src/io-media-nvidia/nv_ddsp_flush.cc
 08256a00 src/io-media-nvidia/nv_sei_vui_dtor.cc
 08256b80 src/io-media-nvidia/nv_sei_message.cc

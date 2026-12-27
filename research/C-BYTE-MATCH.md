@@ -13828,3 +13828,12 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `mov #N,rX` before a `bt` to the exit is `if (x) { err = N; goto out; }`, not `err = N; if (x) goto out;`.
 - Known algorithms (MD5, AES, CRC) match from the published source with its own macros: `b[i + 1]` in `GET_UINT32`, not `*b++`,
   and the xor chain without extra parentheses. Look for their constants before drafting a large function without calls.
+- One statement order far earlier than the first differing register can be the cause: regrename hands out registers in
+  RTL order, so check the blocks before it, out-of-line `case` blocks too (`nv_gr_draw_video.cc`: the float updates
+  come before the integer ones).
+- `x = A; if (c) x = B;` and `if (c) x = B; else x = A;` give cse different paths; a constant shared across the `if`
+  points to the second (`nv_gr_blend_image.cc`).
+- Loop counters and coordinates reused by several loops belong at function scope: block-scoped `int x, y` in each loop
+  moved every register of both loops (`nv_gdc_frame_resid.cc`).
+- A loop whose bottom jumps back to the exit test, with addresses recomputed in the body, is `for (;;) { if (...) break;`:
+  everything after the `break` may not run, so loop.c hoists nothing. A top test copied to the bottom is a plain `while`.
