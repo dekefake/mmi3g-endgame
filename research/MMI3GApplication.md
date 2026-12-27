@@ -4217,10 +4217,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   a local column count give the frame. The firmware tests the spilled integer flag itself; ours needs `(...) & 1` to keep it an
   integer, a plain `if` keeps a byte (36 lines), a separate `int` is threaded away (232). Ruled out: inline helpers, `bool`, comma,
   conditional and `switch` forms, dead values beside the test, `-fno-gcse`.
-- `092dd3f8` (`CG3DBrunnel::collectKnots`: walks the edges from a knot, collects the knots in a list, recursive; edge by value):
-  same length and instructions, only callee-saved registers differ: the firmware keeps the address of the edge list's `operator[]`
-  in r13 through the loop and rebuilds `&next` each time, ours keeps `&next`. Ruled out: passing the edge without a local, loop as
-  `while`, condition as `&&`/`continue`/a flag, inline accessors for the edge and the knot.
 - `092e0a94` (`CGGlobeRenderer::setVisible` for a tile range): the original keeps the tile, its visibility and its changed
   flag in three walking pointers and forms the flag address from the tile; ours walks the flag address too, runs out of
   registers and spills the counter (94 of 131 lines).

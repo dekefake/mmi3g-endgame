@@ -15256,3 +15256,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   `while (i < n) { ... i++; if (!ok) break; }`. With `for` and `break` the slot stays empty.
 - A loop that keeps the byte offset `i * size` in a stack slot and adds the base at each use has `list->m_entries[i].m_name`
   written out every time. An accessor, an entry reference or a named pointer makes the loop pass step pointers instead.
+- **A by-value struct argument read through `list[...]`**: written directly as `f(list[i])` the stack copy comes first, with a named local its address
+  gets a register across the calls. A small inline accessor that returns the element by reference (`f(edgeAt(list, i))`) gives a hidden copy whose
+  address is rebuilt at each use. If a random mutation run finds that splitting out an index helps, an inline function with that index as its
+  parameter is the likely source (`CG3DBrunnel::collectKnots`).
