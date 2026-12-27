@@ -295,6 +295,7 @@ public:
     void UpdateLatAcc() __asm__("FUN_0806f9e8");
     void UpdateTurn() __asm__("FUN_0806fb1c");
     void PrintCalib() __asm__("FUN_0807038c");
+    void Record(short time) __asm__("FUN_0806fbe4");
     void Shutdown() __asm__("FUN_08070ab8");
     void Step(int a, int b) __asm__("FUN_08070ad0");
     void SetGps1(GpsData *g) __asm__("FUN_08070c00");
@@ -637,6 +638,34 @@ static inline unsigned long iffSize(CIFFDataBlock *b)
     return 0;
 }
 
+static inline short absShort(short v)
+{
+    if (v < 0)
+        return -v;
+    return v;
+}
+
+void CSensorPhalanx::Record(short time)
+{
+    mRec.count2++;
+    mRec.count++;
+    mRec.dist = (short)mDist;
+    short d = mRec.dist;
+    mDist -= d;
+    mMilage += absShort(d);
+    mRec.milage = mMilage;
+    mRec.f[0] = 0.0f;
+    mRec.f[1] = 0.0f;
+    mRec.f[2] = 0.0f;
+    mRec.f[3] = 0.0f;
+    mRec.time = time;
+    mRec.f[7] = 0.0f;
+    mRec.f[5] = 0.0f;
+    mRec.f[6] = 0.0f;
+    mRec.f[4] = 0.0f;
+    e15(&mRec);
+}
+
 int CSensorPhalanx::Decode(int ffs, void *buf, unsigned long size)
 {
     CCalibDecoder dec(buf, size);
@@ -877,6 +906,50 @@ int CSensorPhalanx::NewCalib(int calib, int force)
     if (force != 0)
         ApplyCalib();
     return 1;
+}
+
+const char *CSensorPhalanx::Mode(const char *arg, int n)
+{
+    if (arg != 0) {
+        CmdParser p;
+        p.init(arg, 0, 0);
+        p.skipDelims();
+        long l = p.longValue();
+        int m = l;
+        if ((unsigned)l <= 3 && l != gSenCfg.mNoWheel) {
+            switch (m) {
+            case 1:
+                gSenCfg.mNoWheel = 1;
+                break;
+            case 2:
+                gSenCfg.mNoWheel = 2;
+                break;
+            case 3:
+                gSenCfg.mNoWheel = 3;
+                break;
+            default:
+                gSenCfg.mNoWheel = 0;
+                break;
+            }
+            Trace(2, "Calib reset because of gps/wheel using change");
+            NewCalib(0, 1);
+        }
+        switch (gSenCfg.mNoWheel) {
+        default:
+            snprintf(mText, 80, "MODE 0 NORMAL");
+            break;
+        case 1:
+            snprintf(mText, 80, "MODE 1 IGNORE WHEEL");
+            break;
+        case 2:
+            snprintf(mText, 80, "MODE 2 GPS ONLY");
+            break;
+        case 3:
+            snprintf(mText, 80, "MODE 3 GPS ONLY+");
+            break;
+        }
+    }
+    return mText;
 }
 
 void CSensorPhalanx::UseManufacturerCalibration()

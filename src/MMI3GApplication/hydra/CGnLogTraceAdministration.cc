@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN22CGnTraceAdministrationC2Ev=0x080b5860 _ZN25CGnLogTraceAdministrationC1Ev=0x080b6064 _ZTV25CGnLogTraceAdministration=0x093de5a0 _ZN6CMutexC1EPKc=0x080b63fc */
+/* asmtree-syms: _ZN22CGnTraceAdministrationC2Ev=0x080b5860 _ZN25CGnLogTraceAdministrationC1Ev=0x080b6064 _ZTV25CGnLogTraceAdministration=0x093de5a0 _ZN6CMutexC1EPKc=0x080b63fc memcpy=0x08049910 */
 #include "CGnLogTraceAdministration.h"
 #include "CGnSystem.h"
 
@@ -12,6 +12,9 @@ extern const char s_created[] __asm__("s_093de768");
 
 void flushLog() __asm__("FUN_08181360");
 unsigned getLogBufferSize() __asm__("FUN_08181730");
+void *getLogBuffer() __asm__("FUN_0818138c");
+int sendLogBuffer(int kind, unsigned char length, void *buffer) __asm__("FUN_081815ac");
+extern "C" void *memcpy(void *destination, const void *source, unsigned size);
 const char *getBaseName(const char *path) __asm__("FUN_080b63b0");
 unsigned clamp(unsigned value, unsigned minimum, unsigned maximum) __asm__("FUN_080b5c08");
 
@@ -44,6 +47,24 @@ void CGnLogTraceAdministration::traceContext(double time, const CGnTraceContext 
     text[length] = '\n';
     write(text, length + 1);
     flushLog();
+}
+
+void CGnLogTraceAdministration::write(const char *text, unsigned length)
+{
+    m_mutex.lock();
+    while (length) {
+        void *buffer = getLogBuffer();
+        if (!buffer)
+            break;
+        unsigned size = length;
+        if (length >= m_bufferSize)
+            size = m_bufferSize;
+        memcpy(buffer, text, size);
+        length -= size;
+        text += size;
+        sendLogBuffer(72, size, buffer);
+    }
+    m_mutex.unlock();
 }
 
 CGnLogTraceAdministration::CGnLogTraceAdministration() : m_mutex(s_logTraceAdministration)

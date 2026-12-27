@@ -256,10 +256,12 @@ struct smlc {
     char pad792[0x794 - 0x792];
     struct smlc_cfg *stCfg;
     void *stRef;
-    char pad79c[0x7a4 - 0x79c];
+    char *stLuid;
+    const char *itemType;
     char *chalData;
     unsigned short chalLen;
-    char pad7aa[0x7b0 - 0x7aa];
+    char pad7aa[2];
+    unsigned int itemSize;
     void *stNonce;
     unsigned short itemStatus;
     unsigned char hasItem;
@@ -267,7 +269,8 @@ struct smlc {
     unsigned short opts;
     char pad7ba[0x814 - 0x7ba];
     void *devInf;
-    char pad818[0x820 - 0x818];
+    unsigned int chunkLeft;
+    char pad81c[0x820 - 0x81c];
     const char *authNonce;
     void *user;
     unsigned short userLen;

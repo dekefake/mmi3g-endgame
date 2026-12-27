@@ -13521,3 +13521,297 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A call address, or the argument moves around a call, pick other registers than the original**: flip the callee's return type between `void`
   and `int`; an unused result still sets r0 for regrename. It alone matched ndr's `processOperation` (`addOperand` returns `int`), so sweep
   every callee of a near miss.
+
+## Block ends, tail calls and parameters (GCC 3.4 `-Os` C++, MMI3GEmergencyApp)
+
+- **An address computed again later while ours keeps it in one register or spills it**: cse merges over the extended block. A loop that
+  vanishes (`for (i = 0; i < 1; ++i)`, `while (0)`, `for (;;) { ..; break; }`, but not `do {} while (0)`) leaves a `NOTE_INSN_LOOP_END`
+  that ends the block; it is a scheduling barrier too, for an insn that stays ahead of one with a higher priority
+  (`CEmergencyOnOffDevCtrl`'s constructor, 105 to 0).
+- **The last destructor of a static initialiser is `jmp` in the original and `jsr` in ours, or the reverse**: a destructor the compiler
+  generates inline (derived class, or a struct around the member) gives `jsr`, an object of the class itself gives `jmp`. So `jmp` rules
+  out a derived class with an implicit destructor, and `jsr` to a class with a declared destructor means a wrapping struct.
+- **A by-value parameter in a stack slot that is not reloaded after a call**: declare it `const`, its memory then survives calls.
+- **The load of a spilled reference parameter moves ahead of stores; the original's waits for them**: the parameter is a class passed by value
+  (invisible reference) or a pointer. The temporary in the caller tells which.
+- **A variable set from a call avoids `r0`**: initialise it ahead of a statement whose temporaries use `r0`-`r2`.
+- **No tail call anywhere in a function**: look for a temporary made for a `const &` argument of another type (`Int32` passed as
+  `UInt32 const &`), or a checked result that nothing uses.
+- **Statement order of a long run of stores**: values that share a register give the order; compile many variants as `f_1`, `f_2`, ..
+  in one file to search the rest.
+- **Bison 1.28's parser** (`return 2`, `size * sizeof(*yyssp)`): `yyssp = yyss - 1` and `*++yyssp = yystate` after a vanished loop. With a plain
+  `yyssp = yyss` copy propagation rewrites the uses and takes another reload register.
+- **A function that compares equal but does not bind**: a name it uses is bound to an identical twin (empty destructors and empty virtuals
+  look alike). Check the owner of the twin's address, a vtable slot belongs to the virtual.
+- **A load of a parameter or local moved past a store through a pointer** (`-fno-strict-aliasing` code, where the store should block it): the
+  variable is `const`. An address-taken `const unsigned count` is `RTX_UNCHANGING`, so no store conflicts with it. Try `const` on every
+  parameter and local first (ndr's `CValue` list constructor, 23 of 106 to 0).
+- **A second copy of a value kept in its own register across an `if`**: cse looks past `p = 0; if (c) p = f();` and folds the copy, but not past
+  `p = c ? f() : 0;` (ndr's `CValue::doSet`).
+- **`ret = 1` stored to the frame and read back at a shared exit**: the failure call is written in the `else` of every nested `if`
+  (cross-jumping merges the copies), not once behind an early `return ret` (ndr's `CValue::doSet`).
+- A `switch` whose cases line up but whose registers differ from block to block has its cases in another source order:
+  `regrename` runs before `bb-reorder` and picks the register unused for longest, so each case's registers depend on the cases
+  before it in the source, whatever the layout. Rebuild the order greedily: try each remaining case at the next position and
+  keep the one whose own block matches with no register difference (`CCommandProcessor::processCreate` of ndr, 25 cases).
+- `-funswitch-loops` can move blocks in a function without any loop: with it `CDiagState::check` of ndr matched, without it the
+  shared tail joined another block. `-O3` sets it together with `-frename-registers` and `-fweb`, so try all three wherever
+  `-frename-registers` is known to be on.
+- Reading swapped registers. Within a block `regrename` serves the scratch value whose last use comes last first, so two swapped
+  scratch constants (`r3`/`r4` before two `add`s) mean the two addresses are formed in the other order. Of two pointers with
+  equally many uses, the one with the shorter life gets the first callee-saved register. A trace call whose arguments are loaded
+  in another order than written had them in locals (`float range = c->mSigma; float init = c->mVar;`), in that order.
+- Scratch registers rotated through a whole loop come from `reload`, which takes its spill registers in turn: one load more or
+  less in the body shifts every later one. The `.rnreg` dump (`-dR`, "renamed as") shows the first pick that differs. An index
+  step written `i++; i %= n;` instead of `i = (i + 1) % n`, and a 16-bit difference kept as `int d = (a - b) & 0xffff` instead of
+  `unsigned short`, were such shifts (`GyroKalman::StillGal` of ndr).
+- A `cast()` tested in place and one kept in a local (`CIOSObject *c = o->cast(...); if (c != 0)`) are predicted differently: in
+  place the body moves out of line, from the local it stays inline.
+- `new T` whose result starts as 0 in its own register and is copied after the constructor call (`mov #0,r9 ... jsr ctor; mov r8,r9`)
+  has an inline constructor that calls an out-of-line `init()`; with the constructor itself out of line both share one register.
+- When the original keeps a parameter's raw value on the stack and its working copy in a register, the source copies the parameter
+  first (`raw = senTime`) and then overwrites the parameter itself; a new local for the result swaps the two.
+- **An `A || B` body laid out inline with `B`'s blocks out of line**: the source kept the result in a flag (`bool play = true; if (A) play = B;
+  if (play) ...`). Jump threading removes the flag, but the branch probabilities stay those of the assignments; `__builtin_expect` gives the
+  same layout with other frequencies, so other registers (io-media-nvidia's `LoadNav`).
+- **`r >> 31` tests next to one `cmp/pz` test, off by a scheduled constant**: a failure macro written as `static inline bool failed(int r) {
+  return r < 0; }`. The inlined comparison goes through `>> 31`, and combine turns it back into `cmp/pz` where the shift count is not shared.
+- **Right shape, but a variable loses its register to a neighbour**: look at its reference count in the `.lreg` dump. The priority has a
+  `floor(log2(refs))` factor, so `x = a; x += b;` instead of `x = a + b` can lift it over 16 or 32 (io-media-nvidia's `Deliver`).
+- **Registers rotate from some block on, though everything before it is identical**: regrename numbers the blocks in source order, so a block
+  laid out further down may come first in the source. See which registers the original avoids there, find the block that uses them and move it up:
+  `if (!a || b < 0) { reset } else { work }` instead of the reverse. It matched io-media-nvidia's `nvma_obj8_step_a` after eleven rounds.
+- **A member function whose `this` lives in another register or slot**: write the free function's first parameter as `T *const p` (`this` is
+  read-only), in inline helpers too, or declare a real member with `__asm__("FUN_...")`.
+- **Stack slots in another order**: slots follow the pseudo numbers, so declare a variable where it is first used when an address computed by an
+  earlier call has the lower slot, and at the top (`int r;`) when the variable has it (io-media-nvidia's `nv_mpa_src_probe`).
+- **SjLj `call_site` stores**: one missing before a call means the callee is `throw()` (nothrow `new[]`); an extra one between two calls of the
+  same region means a label between them, as an inline helper with an early `return` leaves.
+- **Loads and stores in another order that no statement order gives**: sched2 follows the alias sets. Try `long` against `int` fields, a
+  virtual base or `-fno-strict-aliasing`.
+- **An exception table that starts unaligned** follows its predecessor from the same source file: put both functions in one file.
+- **The callee-saved registers rotate, or a spilled parameter is reloaded elsewhere**: the draft may have a local the source never had. Write
+  `buf + size` out at each use instead of `char *end`; cse merges the copies, but only at the first use, which moves the reload and the
+  priorities. Remove any empty `asm` from an old draft first (io-media-nvidia's `dsp_ring_read`, parked for four rounds).
+- **A wrap-around counter stored once**: `p = p + 1 >= n ? 0 : p + 1;` branches over the `mov #0`, where a local with `if (x >= n) x = 0;`
+  if-converts to `movt; neg; and`. It needs no `-fno-if-conversion` (io-media-nvidia's `nv_h264_mb_nbrs`).
+- **`@(0,rN)` in the original, `@rN` in ours**: the member is reached through the outer struct (`c->nb.cur`), whose large offset is split into a
+  base and a zero displacement; a pointer to the inner struct gives `@rN`.
+- **Two sibling loops with the same body, one of them with two registers swapped**: the source declared the shared variables once, at the top of
+  the function (`unsigned p, v; T *w;`), and used them again after the loops too. One pseudo then covers every use (io-media-nvidia's
+  `nvma_ring_pack`).
+- **A frame area no instruction touches, with spill slots above it**: a local array used only with constant indices. Cse forwards every read and
+  flow deletes the dead stores, so it looks like scalars. Write `double t[9]`, not nine variables (io-media-nvidia's `nv_mat3_invert`).
+## Per-file flags that show in small functions (GCC 3.4 `-Os`, SSSProcess)
+
+- **A narrow value copied before it is changed in place** (`mov r4,r1; add #-40,r1`, or the result constant already in `r0` with
+  the parameter in `r3` and a copy of it in `r0`) where ours modifies the original register: try `-fno-regmove` in the file's
+  flags before other source shapes (`starrec/StarRecPhone_IsClass.c`).
+- **`return 0` after an early `return err`, where ours hoists `ret = err` over the test**: `-fno-if-conversion`
+  (`starrec/PNet_AddNode.c`).
+- **Only two registers swapped**: raise the reference count of one variable without adding code. The same statement in both arms of a test
+  the compiler folds (cross-jumping merges them), a call result tested through an existing local (`size = fclose(fp); if (size != 0)`), or one
+  function-level pointer shared by several loops each add references (`uniaudioreader/uar_stop.c`, `starrec/Decoder_Transform.c`).
+- **`clrt; movt rN` for a stored zero**: the comparison is tested again inside a merged condition,
+  `if (a == b || c == 0) { if (a == b) .. else x = 0; }` (`saip/SAIPConfData_GetListElem.c`).
+- `mov.b @p,r1; tst r1,r1; bt.s ...; extu.b r1,r1` is a plain `char c = *p` tested against 0 and compared later as
+  `(unsigned char)c`.
+- **Guards on parameters are separate `else if` arms with the same body** (`if (a == 0 || b == 0) ret = 1; else if (*a == 0) ret = 1;`), not
+  one `||` chain: the tests fold differently, which moves the cse path and register references (`starrec/DecoderTts_SetOption.c`).
+- **An arm reads a value again, or uses the inlined copy of a parameter, where ours still uses the older register**: cse's path
+  is at most 10 branches long and counts branches it folds. The original had a guard there that is always false after inlining, such as
+  `else if (version == 0) err = 3;` with `&version` passed. Its place decides from which arm on the older register is
+  forgotten (`dsrservice/DSR_CheckDSR.c`).
+- **A search loop entered with a `bra` to its bottom test, with a pointer stepped next to the index**: `while (infos[i].name != 0 && !found)` with
+  `infos` a local pointer to the table; with the array itself the address is added at each use, and with a
+  pointer stepped by hand the test is duplicated before the loop (`dsrservice/DSR_GetRecogInfo.c`).
+- **A stored zero reloaded into a fresh register although an older one holds 0**: a join stood before it. The same live assignment in both arms
+  of a test (`if (uar != 0) ret = 0; else ret = 0;`) before the loop gives it (`uniaudioreader/uar_local.c`).
+- **Only the callee-saved registers rotate**: drop the `= 0` of a pointer local that is always set before use (its life then starts at the
+  assignment), and pass inlined helpers their parameters in the order the asm loads them (`starrec/Srec_ComputeFeatures.c`).
+- **An inlined function's result compared in r0 while a copy lives on in another register**: the caller's variable has a second set. Initialise
+  it (`int r = 0;`) or reuse one variable for two calls (PSSBSSProcess `smlc_Receive`).
+- **Every spill and many registers differ in one large inlined function**: an inlined helper returns or passes `unsigned char` where the original
+  had `int`. The extra zero-extension costs a register (PSSBSSProcess `FbusPhonet_Input`, 167 aligned lines to 52).
+- **Far error branches share one `bra` island and the shared error block sits last**: the source has a single error call after the `switch`,
+  reached by `break`, and the good cases `return`. Several equal error calls cross-jump into the first one instead.
+- **A large function with spilled locals and registers off everywhere** (PSSBSSProcess `sPhone_OpenCallback`, 375 aligned lines to 0). In order:
+  - In `-dg`, `grep 'Using reg 0'`: an insn that spills r0 adds it to the reload rotation of the whole function. Here it was `r == 3` on a variable
+    shared by two calls. One variable per call keeps it in r0 (290 to 72).
+  - Locals whose address is taken lie in the frame in order of first use, so the frame does not give the order of their `= 0`. Hill-climb that
+    order on the first 60 instructions only.
+  - A store the original keeps ahead of a load, or two stores it swaps, shows the alias sets: equal types conflict, `void *` against
+    `struct T *` or `int` against an `enum` do not. Retype the member.
+  - An inlined helper that copies its pointer after the null test takes `void *handle` and sets `p = handle` in the `else`.
+- **`mov.l` of a zero from a callee-saved register just before a call**: the source set another variable to 0 first (`item = 0; fv = 0;`).
+- **A call through r3 with only r4 and r5 set** is `__movstrSI12_i4`, a 12-byte struct assignment. Bigger sizes have their own helper.
+- **A spilled or shared error string misses its register by priority**: write the error block once per failing call (`else if`) instead of `||`. The copies
+  cross-jump away but add references (PSSBSSProcess `sChat_Run`).
+- **A block that loop.c moves out of a loop lands elsewhere**: it goes to the last barrier before the exit label at the target depth. An early
+  `if (size <= 0) return 0;` before the loop provides one.
+- **Every reload register differs after the first few, and the original uses one spill register more** (PSSBSSProcess `sNetAccess_ProcessThread`,
+  156 aligned lines to 1): one insn stores a spilled variable while local pseudos hold r1 or r2, so `find_reg` takes r3 there. `n = a ? b : c;`
+  on a spilled `n` does it, because the jump pass puts `n = c` between the test's operands and the branch; `n = c; if (a) n = b;` does not.
+- **A zero store comes from the wrong one of two zeroed registers**: cse uses the variable whose last mention is latest. A dead assignment near the end
+  (`err = SemaWait(..);` before `return handle;`) moves that choice and leaves no code.
+- **Two `add #1` on a string length that folds into `add #2`**: the first `strlen(a) + 1` went into a variable (`len = strlen(a) + 1; len += strlen(b);
+  calloc(len + 1, 1)`).
+- **A load stays behind a flag store and lands in the delay slot**: the flag is a bit-field member (`x.opened = 1`), whose store conflicts with other
+  loads; `|= 1` and `&= ~1` do not (PSSBSSProcess `RcCtrl_GcfMsgMgr_Event_ServiceConnectCB`).
+- **A test flag of an argument check (`movt`) is spilled although registers are free, and read back later with `cmp/pl`**: an inlined function tests
+  the same argument again. The `cmp/pl` is that `cfg == 0`, read from the flag, not a signed test of the argument (PSSBSSProcess `DataAccess_Init`).
+- **Two stores of constants into neighbouring members come in the other order**: one of the members is an `enum`.
+- **A large inlined function is off by its spills** (PSSBSSProcess `NetAccess_Init`, 551 aligned lines to 0):
+  - An inlined function's variable is spilled in the original and has a register in ours: it is initialised again at the top (`int id = -1; i = 0;`)
+    and cse takes it for the zeros stored after it. The longer live range lowers its priority.
+  - The registers of a loop's variables show whether the source used one variable for several loops or one each.
+  - A stack pointer `m` reloaded inside a run of `m->x = 0`: the member stored just before has a type that aliases `m`.
+  - A loop test of `&`: only one operand order leaves the flag born after the load that needs r0. Swap the operands before anything else.
+  - A loop whose bottom jumps back to the `tst` of its entry test: `go = test; for (;;) { if (!go) break; ...; go = test; }`.
+  - Two insns of the block entry swapped at equal priority: the scheduler then counts dependents. The stores depend on each other only when the locals
+    have the same alias set, so `unsigned long` against `unsigned int` for a zeroed local decides it.
+- One error block per failing call. `if (a != 0 || b != 0) { err; }` and `if (a != 0) { err; } else if (b != 0) { err; }`
+  crossjump to the same code, but global alloc counts references before that, and the priority jumps where
+  `floor_log2(refs)` steps (16, 32, 64). When a flag, result or owner is spilled or sits a few registers too late, split
+  every `||` first (DiagExecuteCB 538 to 0 aligned lines, SimService_Init, DataBase_AddPhonebookEntries).
+- When an old draft is stuck on registers, a fresh one written from the listing in the style of a matched twin
+  (`DD_` against `SMS_`, `AddNew...` against `Add...`) is quicker than tuning it.
+- Zeros stored to locals from a register that later holds the malloc'd pointer: `struct X *p = 0;` comes first in the block.
+- Inline helper parameters with their own copies or slots: make the caller's parameters `const` as well as the helper's, so
+  the inliner substitutes them.
+- Store order at equal scheduler priority follows alias sets: give handles, states and pointers their own types
+  (`struct EventMgr *`, an `enum`, `void *`) instead of `int`.
+- A variable that should stand in for the constant it was compared with (`cmd == 1`, then `flag = 1` stored from it) must
+  be live outside cse's block: an initial `int cmd = 0;` before the loop is enough, even though flow deletes the store.
+- `== 1` and `== 2` tested one by one instead of as a range: two `case` bodies with the same code.
+- A loop that jumps back to its top test after a second condition: `stop != 1 && p < end` with the condition whose first
+  value is known placed first.
+- A loop whose hoisted addresses are allocated in the wrong order (gcse's PRE lifts one of them, loop.c the others) can have a
+  condition in its body that is always true but only a later pass knows it: `if (ret == 0) break;` on a `ret` that only the
+  code behind the loop changes. The branch costs nothing in the output, but keeps PRE from anticipating the call address,
+  so loop.c hoists all of them (dev-sysregs `fpga_attach`).
+- **Cold blocks behind a function in another order, and no arm swap moves them**: how a search loop is left decides which blocks end a
+  trace in bb-reorder. In `while (1) { if (cur != end) { if (cur->used == 0) { ...; continue; } goto done; } at_end = 1; break; } done:`
+  the `goto` out of the found arm gives another order than `break` there (multicored `log_next_buffer`).
+- **Independent stores to fields of one struct come out in another order than any source order gives**: read `-dR -fsched-verbose=5`. Equal
+  priorities are broken by the number of dependents, and two stores through `p->a` and `p->b` depend on each other only when one of them has
+  lost its field information (`*p->path = 0` on an array loses it, `p->path[0] = 0` keeps it). Writing one through a cast
+  (`*(void **)&p->a = NULL;`) keeps the address and adds the dependence; a pointer
+  variable also changes the address (srv-hddmgr `hddMgrAttach`, Basic).
+- **Only the registers of a few locals differ and no load or declaration order helps**: the allocation priority depends on where each local dies,
+  so vary the statement order inside the later blocks too, separately per `case`; the scheduler hides it from the output. Symmetric
+  code is usually symmetric in the fields, not in the roles: every `case` of devg-fpga's `clip_edge` writes `x` before `y`.
+- **A value sits in r5-r7 for no visible reason**: it may be an argument the format string asks for and the draft left out ("l = %d" with one
+  value too few); reload finds it already in place, so no instruction shows it (multicored `io_devctl`, `nbytes` in r7).
+- **A loop index gets another register than the firmware although it dies where it should**: the variable is shared with another loop and
+  inherits its conflicts. Give each loop its own index.
+- **A load through a pointer in the delay slot of a conditional exit** was in front of the branch in the source: reorg does not move a load that
+  may trap from behind it. `buf = buf->next; if (++n >= max) break;` instead of advancing in the `for` header.
+- **`mov index,r8; add base,r8` where ours adds the index to the base**: the table is a reference to an array
+  (`SCounterWay (&ways)[50]`), not a pointer (`nav/zfTurnCross.cc`).
+- **`mov.w; exts.w; cmp/ge n,i; bt` at a loop entry and `cmp/ge; bf` at its end instead of `cmp/pl` and `cmp/gt`**: the loop condition is the
+  negation of an inline `bool` test, `!isBehind(i, count)` with `index >= count` in it (`nav/remainingLength.cc`).
+- **Two stores through different base registers that will not swap in the schedule**: name the elements as separate struct members instead
+  of indexing an array of them (`xaclib/xacInitLists.c`).
+- **A field loaded again in every arm of an `else if` chain**: `-fno-cse-follow-jumps -fno-cse-skip-blocks` (`nav/SotMovePoint.cc`).
+- **A `swap.b` halfword read whose value stays in one register (`mov.w @p,r5; swap.b r5,r5; extu.w r5,r5`)** where ours loads into `r1` first:
+  the asm works on an `int`, `int v = *p; asm("swap.b %0, %0;" : "=r"(v) : "0"(v)); v = (unsigned short)v;` (`xaclib/xacIndexedEnd.c`).
+- **An early `return` with its own block (`bf ok; bra end; mov #0,r1`) that ours merges into another return's delay slot**: the test is an
+  inline predicate returning `int` with one `if (...) return 1;` per condition (`xaclib/xacIndexedOffset.c`).
+- **Two byte fields merged into one word compare (`mov.l @(28,r5); and #0xffff00; cmp/eq #0x10100`)**: fold merges
+  adjacent byte fields only when the struct is word aligned, so give it an `int` member (`nav/CRGManeuverCalc_narrowTurn.cc`).
+- **`mov.w @p,r2; ...; mov r2,r1; add #1,r1; mov.w r1,@p` before the call, `p` in its own register**: a `short &count` local, the element
+  address taken first, then `count++`, then the call (`nav/CRGManeuverCalc_sign.cc`).
+- **Two big-endian bytes read into the same two registers twice**: one `char` variable per byte, with `chunk++` steps, and `-fno-regmove` when
+  the output pointer is copied instead of stepped (`xaclib/xacReadStructureHeader.c`).
+- **A last `mov #-1,r0` block of its own that ours loads in the delay slot of the test (`bt.s end; mov #-1,r0`)**: the block has more than one
+  predecessor, or if-conversion moves it. Give the function one shared `return -1` at its end that several tests fall through to
+  (`if (!a) trace(); else if (!b) trace(); else { ... return 0; } return -1;`, or `if (!f() && g()) return h(); return -1;`). An earlier
+  `bra end; mov #-1,r0` is no proof of an own `return`: reorg takes it from the shared block (`xaclib/xacReadNameInfo.c`, `xacSearchAreaName.c`).
+- Two arms that load the same constant (`bt end; mov #0,r1` with another `mov #0,r1` behind it) are separate results that
+  if-conversion merges: `if (a == b) r = 0; else r = 0;` with `-fno-if-conversion` keeps both.
+- `x < 0 ? 0 : x` in one variable becomes a mask (`movt; neg; and`). The branch with `mov r0,r8` stays when the source and
+  the result are two variables: `const short &g = global; short m; if (g >= 0) m = g; else m = 0;`.
+- A callee address that stays in one register across a join, where ours loads it again after the join: try
+  `-fno-cse-skip-blocks`.
+- A first call that sets no argument registers may pass the function's own first parameters. Written as a call without
+  arguments, the parameter has one use less and gets a different register.
+- `T x; const C &c = C(value);` gives the later object the second stack slot when `x` has its address taken first.
+- A flag that is cleared after a call, tested, and set to 1 behind a second test (`mov #0,r8` in the slot of the call, `tst r8,r8`
+  behind the branch) is `flag = false; flag |= a && b;`: an `if` or a plain assignment is jump-threaded and loses the tests.
+- A chain of tests the compiler folds into `movt; and` keeps its branches as nested `if`s: `if (a == c) if (b) if (d)`.
+- A function whose `strlen` result dies differently from the draft may need `-fno-builtin`.
+- Draft a method as a real member (a struct derived from the class, with an `__asm__` label), not as a function taking the object: `this` is
+  constant and is allocated differently.
+- `mov #0,rX` ahead of a call, `mov #1,rX` behind its test and `rX` copied to the result is an inline `int` helper
+  (`int isRead = 0; if (tag.read(stream)) isRead = 1; return isRead;`); the same statements in the body give swapped registers.
+- A stack argument that is loaded into a register ahead of the other argument stores comes from an inline getter
+  (`info.id()` instead of `info.m_id`): arguments with calls, even inlined ones, are evaluated first.
+- A loop index copied from an argument that is known to be 0 (`mov r11,r8`, and `cmp/ge` rather than `cmp/pl` on entry) is
+  `int i = 0; for (i = position; ...)`: only the second set of the index keeps the copy, a single one is folded to 0.
+- Separate constants 0 and 1 per branch where ours shares or if-converts them: try `-fno-if-conversion`.
+- 64-bit arguments split by small inline helpers (`(unsigned)(x >> 32)`, `(unsigned)x`) are loaded into registers before the call's other stores.
+- `tst r1,r1; subc r1,r1; add #1,r1` (ours `mov #-1; negc`) is a flag chosen by a branch between two set values, not by a comparison:
+  `char c; if (x) c = 1; else c = 0;`, or inside a call `x ? yes : no` with `int yes = 1; int no = 0;`.
+- A few instructions gone in an inlined open or check function: give it a `short` result (`static inline short xacOpen...`).
+- One delay slot filled from the other side of a branch (or left empty) is a branch prediction: `continue` at the end of an arm, instead of
+  `else`, changes it. Try each arm of the loop body with `continue`.
+- **An `extu.b` too many after two `movt` and an `or`, or `and` + `extu.b` + `tst` where the original has one `tst r1,r2`**: each comparison is an
+  inline function returning `int`, and `a == x || a == -1` as one such function (fold makes it a non-short-circuit OR of plain locals). A constant passed
+  to the function as a parameter is shared with other uses of the same value (`mov #-1` in the branch's delay slot); written inside the function it is
+  not (`CGdbMrdRoot::GetObjects`).
+
+- **First of a row of zero stores issued early, ahead of a neighbouring member's store**: the row is an array (`int m_ids[4]`), not separate members.
+  Element stores through different base registers (`@(32,r8)`, `@(4,r1)`) count as dependent in sched2, member stores do not; one wrong layout
+  kept six functions of the class family a few instructions off (`CRouteIdentifier`).
+
+- **Two class temporaries of neighbouring assignments in separate stack slots where ours shares one**: both are created in one full expression
+  (`a = A(x), b = B();`, or a call that takes the first by reference); a temporary's slot is free again only at the end of the statement
+  (`CGdbRouteAdministration::Reset`).
+- **`base` loaded before the index is scaled, `mov idx,rN; add base,rN`**: ours adds the index to the base for `&m_tables[index]`.
+  Compute the address on integers with the base in a local: `unsigned tables = (unsigned)m_tables; entry = (T *)(index * sizeof(T) + tables);`
+  (`CGdbRefTableDirectory::onLoaded`).
+- **`&iterator` and the reader's address in swapped callee-saved registers** in a row of `iterator >> field`: the operand order of the
+  inline decides which pseudo comes first. `static inline void readValue(int &value, CBlockIterator &iterator)` against `operator>>`.
+- **`if (!p) { GN_ASSERT; return 0; }` with registers off all over**: write `if (!p) GN_ASSERT(...); if (!p) return 0;`. The return path then
+  stores the known-zero `p` in the trace scope, and the trace context is shared.
+- **Object followed by tables in the same block** (constructor): advance one `char *position` over the parts, instead of `base + n` for each.
+- **`@(0,rN)` for the first member of a sub-struct at an offset above 64**: store the members directly (`m_box.m_left = 0;`), not through
+  an inline method of the struct.
+- **Body instructions that never move above the prologue's stack adjustment, or above some other point, for no visible reason**: a
+  disabled trace, `while (0) CGnTraceNull();` (or `while (0) ;` where the frame has no extra 4 bytes). The empty loop is gone, its loop notes
+  stay, and sched2 treats them as a barrier. Try it at the start of a function, then between statements, before searching statement orders
+  (`CISLitSearchSlot::openText`, `CGdbRouteKnotKiller` constructor).
+- **`mov rX,rN; add #44,rN; mov.w @rN` for each field where ours steps one register over the fields** (the pointer is dead after): declare the
+  pointer parameter `T *const p` in the definition; the mangled name stays (`CGdbLevel`, `CHBLogDevBase::processMessage`).
+- **Two int parameters in consecutive callee-saved registers, ranked together**: one struct passed by value (`CISLitLocation`).
+- **`mov #1,r1; and rX,r1; tst r1,r1` where ours has `and #1,r0`**: the mask is a local set in an earlier block than the test
+  (`int mask = 1; if ((slot & mask) != 0)`). Calls through a member pointer that GCC 3.4.4 inverts (`xor #1,r0`) match written out this
+  way, over a union of a `long long` and the pair (`navRussianPhraseDispatch.cc`).
+- **`&& result` as the last loop condition folds into `negc`/`and`**: test it through an inline function (`isFound(result)`).
+- **`cmp/hs first,code; bf` or `cmp/hi first,code; bt`**: a direct compare gives the first, `!(first > code) && !(code > last)` the second.
+  In the same way `distance < offset` is `cmp/ge; bt` and `offset > distance` is `cmp/gt; bf`.
+- **Register priorities swapped between a flag and another variable**: merge the flag through itself
+  (`int isClipped = f(); if (isClipped) isClipped = g(); if (isClipped) return 1;`).
+- **Loop guard `bt cond; bra after; nop; body; cond:` where ours has `bf after; bra cond`**: an explicit `if (list.count() > 0)` around a
+  `for` that tests `i < list.count()` itself, with the index set to 0 both before the guard and in the `for`
+  (`CHBLogFuncPropUnclassified::canCreateSETGETMessage`).
+- **A member read again from `this` instead of the base register kept next to it, copied to a temporary for a `const int &`**: the test
+  before it is an inline function with two returns (`if (x->isOn()) return 1; return 0;`); its join ends the cse block
+  (`CTVHI01Connection::setConnected`).
+- **QNX byte swaps as three asm statements**: `swap.b; swap.w; swap.b` written as three `__asm__`s that each take and give the variable
+  (`"=r"(v) : "r"(v)`) gives the value more references than one combined statement, which moves it to a better register.
+- **`mov #1,r0; bra; nop` for an early return** means that another branch shared this return: `if (a || b) return 1;`, not two `if`s. A `return` of
+  its own takes the `mov` into the delay slot.
+- **A plain copy before a shift at the last use of an index** (`mov r11,r1; shll2 r1`), with the registers of the rest right: `-fno-regmove`.
+- **A constant kept in a register over calls** (`mov #100,r12`, a zero in `r8`): it was a parameter of an inlined function or a plain local
+  (`int none = 0;`). A fresh zero although a register is known to be zero comes from an inline helper with `if (x) return 0; else return 1;`.
+- **A flag tested again that jump threading should remove**: separate `if` blocks one after the other instead of nested `else`s.
+- **`and` without `extu.b` after two `movt`s**: both comparisons in brackets with `|` or `&`, as `int`.
+- **A value stored to the frame and still used from its register**: a local for the value and an array or struct element that takes it
+  (`unsigned v = f(); part[0] = v;`), with the parts read through a cast of the element.
+- `dmulu.l` with two `mul.l` for a square is `long long s = x; s *= x;`. `x ^ sign` with `sign = x >> 31` steers the registers of an absolute value.
+- A copy of an address before an `add` comes from a `T *const p` parameter.
+- An operand read through an inline accessor is loaded before one read as a member: `a.m_x - b.x()` loads `b` first, `a.m_x - b.m_x` and `a.x() - b.x()` load `a` first.
+- Two tests that GCC folds into one `or` (`c && !d`) stay separate branches when each goes through an inline that branches and returns `char`
+  (`static inline char isUnset(int v) { if (v) return 0; return 1; }`).

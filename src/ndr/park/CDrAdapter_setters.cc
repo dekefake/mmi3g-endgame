@@ -98,45 +98,6 @@ void CDrLogCodec::Begin(unsigned id, char *buf, int size)
     mStart = (bits + 13) / 7;
 }
 
-int CDrLogCodec::Finish()
-{
-    if (!bitFinish(&mBits))
-        return 0;
-    int n = strlen(mOut);
-    if (n > 511) {
-        mOut[511] = 0;
-        n = 511;
-    }
-    if (mCount == 0) {
-        strcpy(mPrev.d, mOut);
-        mPrevLen = n;
-    } else {
-        if (mPrevLen < n) {
-            int i;
-            for (i = mPrevLen; i < n; i++)
-                mPrev.d[i] = '%';
-            mPrevLen = i;
-            mPrev.d[mPrevLen] = 0;
-        } else if (n < mPrevLen) {
-            int i;
-            for (i = n; i < mPrevLen; i++)
-                mOut[i] = '%';
-            mOut[i] = 0;
-            mPrevLen = n;
-        }
-        for (int i = mStart; i <= 511 && mOut[i]; i++) {
-            char c = mOut[i];
-            mOut[i] = (((mPrev.d[i] - 37) ^ (c - 37)) & 0x7f) + 37;
-            mPrev.d[i] = c;
-        }
-        mPrev.d[mPrevLen] = 0;
-    }
-    if (mCount++ >= mPeriod)
-        mCount = 0;
-    rleEncode(mOut);
-    return 1;
-}
-
 struct CDrLog {
     CDrLog(int ch) : m0(0), m4(0), mCodec(ch) {}
     int m0;

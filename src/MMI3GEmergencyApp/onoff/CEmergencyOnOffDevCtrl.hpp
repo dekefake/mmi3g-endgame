@@ -32,7 +32,7 @@ public:
     virtual void processMessage(void* pMessage);
     virtual void sendAttribute(UInt32 attribute);
     virtual void updateAttribute(UInt32 attribute);
-    virtual void processRequest(void* pMessage);
+    virtual void start();
     virtual void addNotification(void* pMessage);
     virtual void removeNotification(void* pMessage);
     virtual void clearNotifications(void* pMessage);
@@ -89,8 +89,8 @@ public:
     virtual void onFileAccessStatus(bool const& isBlocked, EHBAttributeState const& state);
     virtual void onFileAccessType(bool const& isOpen, EHBAttributeState const& state);
     virtual void onFileAccessName(CHBString const& name, EHBAttributeState const& state);
-    virtual void onFileAccessDuration(Int32 const& seconds, EHBAttributeState const& state);
-    virtual void onTimer(UInt32 timerID);
+    virtual void onFileAccessDuration(UInt32 const& seconds, EHBAttributeState const& state);
+    virtual void onTimer(CHBTimerEvent const& event);
     virtual void processEvent(COnOffIPCEvent const& event);
 
 private:

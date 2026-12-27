@@ -55,10 +55,18 @@ void CPTracePersistence::load(char const* pKey, CHBByteStream& stream)
     FILE* pFile = fopen(fileName, "rb");
     if (pFile != 0)
     {
-        UInt32 count;
-        while ((count = fread(buffer, 1, sizeof(buffer), pFile)) != 0)
+        bool isEnd = false;
+        while (!isEnd)
         {
-            static_cast<IHBOStream&>(stream).write(buffer, count);
+            UInt32 count = fread(buffer, 1, sizeof(buffer), pFile);
+            if (count != 0)
+            {
+                static_cast<IHBOStream&>(stream).write(buffer, count);
+            }
+            else
+            {
+                isEnd = true;
+            }
         }
         fclose(pFile);
     }

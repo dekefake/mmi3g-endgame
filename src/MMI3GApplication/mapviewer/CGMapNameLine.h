@@ -200,7 +200,8 @@ public:
     virtual int elementAt(const SGMapNamePoint &from, const SGMapNamePoint &to) __asm__("FUN_0929645c");
     virtual int isShown(const SGMapStreetClass *street, const CGMapNameContext *view) __asm__("FUN_09294c88");
     virtual void set(const SGMapNameLineSource &source) __asm__("FUN_09294bbc");
-    virtual int update(CGMapNameContext *view, int changes, SGMapNameLineSource *source, CGMapNameDrawContext *context, int mode) __asm__("FUN_092989e4");
+    virtual int update(CGMapNameContext *view, CGMapNameTileSource *tiles, SGMapNameLineSource *source, CGMapNameLineFilter *filter, int mode)
+        __asm__("FUN_092989e4");
     virtual int refresh(CGMapNameContext *view, CGMapNameDrawContext *context, CGMapNameTileSource *tiles, int mode, int changes, SGMapNameLineSource *source,
                         int isForced) __asm__("FUN_0929806c");
     virtual int describe(CGMapPoiInfo *info, const SGMapNamePoint &point, int index) __asm__("FUN_092959ac");

@@ -11,6 +11,12 @@ private:
     CHBString mDevice;
     CHBString mTempFile;
 
+    static Int16 sNumFlashes;
+    static UInt32 sFlashSize;
+    static UInt32 sSectorSize;
+
+    bool readArrayInfo();
+
 public:
     enum ECommand
     {
@@ -21,6 +27,8 @@ public:
     CSwdlFlash();
     ~CSwdlFlash();
     Int32 access(Int32 command, UInt32 address, UInt32 size, void* pBuffer);
+    UInt32 getFlashSize();
+    UInt32 getSectorSize();
 };
 
 class CSwdlFlashParam
@@ -43,7 +51,9 @@ public:
 
     CSwdlFlashParam(Int32 mode, UInt32 address, UInt32 size, UInt8* pBuffer, THBVector<UInt32> const* pChecksums,
         Int32 checkImages);
+    CSwdlFlashParam(CSwdlFlashParam const& param);
     virtual ~CSwdlFlashParam();
+    THBVector<UInt32> const& getChecksums() const { return mChecksums; }
     HBOSTypes::ThreadContextID start(char const* pThreadName);
 };
 

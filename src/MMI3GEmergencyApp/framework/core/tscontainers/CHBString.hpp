@@ -157,6 +157,11 @@ inline bool CHBString::isEmpty() const
     return mStrObj->length == 0;
 }
 
+inline bool CHBString::isASCII() const
+{
+    return mStrObj->size <= mStrObj->length;
+}
+
 inline UInt32 CHBString::getLength() const
 {
     return mStrObj->length;

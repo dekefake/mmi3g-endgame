@@ -828,6 +828,8 @@ public:
     void drawTemporaryIcons(SGGlobeStyles *styles) __asm__("FUN_0931c348");
     void drawCarsor(SGGlobeStyles *styles) __asm__("FUN_0931bca4");
     void transformCorners(SGGRPoint *corners, const CScreenRect &area, const CGGRTransform &transform) const __asm__("FUN_0931b808");
+    void invertCorners(SGGRPoint *corners, const CGGRTransform &transform, float left, float top, float right, float bottom) const
+        __asm__("FUN_0931cda8");
     void mapCorners(CScreenPoint *corners) const __asm__("FUN_0931b3e2");
     void drawStyle(CGSurfaceQnx *surface, const CScreenRect &area) __asm__("FUN_0931be30");
     float polygonArea(const SGPolygonVertex *polygon) const __asm__("FUN_0931cd08");

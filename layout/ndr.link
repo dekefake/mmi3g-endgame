@@ -13,7 +13,7 @@ namepos socket 0808782c 1
 namepos send 0808782c 2
 namepos recv 0808782c 3
 namepos htonl 0808782c 4
-namepos strcmp 08056e4c
+namepos strcmp 08057090
 import free 08043040
 import dispatch_block 08043024
 export __movstrSI12_i4 0808a0a0 function 14

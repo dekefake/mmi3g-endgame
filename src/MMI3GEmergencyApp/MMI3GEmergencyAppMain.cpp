@@ -200,35 +200,38 @@ THBMap<UInt32, CHBComponentInfo const*>* createComponentMap()
     return pMap;
 }
 
+static SHBComponentEntry const sRootComponent = {0, createOnOffDevCtrl};
+static SHBComponentEntry const sSwdlComponent = {0, createSwdlDevCtrl};
+
 int main(int argc, char* argv[])
 {
     THBMap<UInt32, CHBComponentInfo const*>* pMap = createComponentMap();
     CHBComponentInfo::setMap(pMap);
     SHBServiceThread threads[2];
-    SHBComponentEntry rootComponents[] = {{0, createOnOffDevCtrl}};
+    SHBProcessConfig config;
+    SHBComponentEntry rootComponents[] = {sRootComponent};
     threads[0].numComponents = 2;
     threads[0].pComponents = rootComponents;
     threads[0].pName = "RootThread";
-    SHBComponentEntry swdlComponents[] = {{0, createSwdlDevCtrl}};
+    SHBComponentEntry swdlComponents[] = {sSwdlComponent};
+    threads[1].numComponents = 2;
     threads[1].pName = "SWDLThread";
-    SHBProcessConfig config;
+    threads[1].pComponents = swdlComponents;
     config.pName = "MainThread";
     config.pApplication = "EmergencyOnOffDevCtrl";
-    config.numServiceThreads = 2;
-    config.mainWatchdogLimit = 0;
     config.mainPriority = 0;
-    threads[1].pComponents = swdlComponents;
-    config.pWatchdogThread = "Watchdog";
-    config.numComponents = 3;
     config.reserved0 = 0;
     config.pTraceThread = "Trace";
+    config.numComponents = 3;
+    config.mainWatchdogLimit = 0;
+    config.pWatchdogThread = "Watchdog";
     config.reserved1 = 0;
     config.reserved2 = 0;
-    threads[1].numComponents = 2;
-    config.pServiceThreads = threads;
     config.rootComponent = 4;
     config.rootInstance = 1;
     config.shutdownTimeout = -1;
+    config.numServiceThreads = 2;
+    config.pServiceThreads = threads;
     config.processName = 0xd5aa056;
     Int32 result = HBMain(config, argc, argv);
     for (Int32 i = pMap->size() - 1; i >= 0; --i)

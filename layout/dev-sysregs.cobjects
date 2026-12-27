@@ -14,6 +14,7 @@
 08044f00 src/dev-sysregs/options.c .rodata=0804c37c -O2 -fomit-frame-pointer -fno-regmove -redefine-sym=verbose=d_0804f900 -redefine-sym=poweron=d_0804f8fc -redefine-sym=foreground=d_0804f8f8 -redefine-sym=dma_delay=d_0804ed0c -redefine-sym=config_file=d_0804f8f4 -redefine-sym=dll_handle=d_0804f8f0
 080452e0 src/dev-sysregs/shadow.c -O2 -fomit-frame-pointer -fno-regmove
 08046900 src/dev-sysregs/config.c .rodata=0804ccb4 -O2 -fomit-frame-pointer -fno-regmove -redefine-sym=parse_line=FUN_08045340
+08046d00 src/dev-sysregs/fpga_attach.c .rodata=0804cdbc -O2 -fomit-frame-pointer -fno-regmove -redefine-sym=pci_info=d_0804f9c4 -redefine-sym=pci_handle=d_0804f90c
 08046ec0 src/dev-sysregs/cpu_map.c .rodata=0804ce64 -O2 -fomit-frame-pointer -fno-regmove
 08046f20 src/dev-sysregs/access.c .rodata=0804ce80 -O2 -fomit-frame-pointer -fno-regmove -redefine-sym=verbose=d_0804f900 -redefine-sym=poweron=d_0804f8fc
 08047580 src/dev-sysregs/pcidma.c .rodata=0804cff4 .data=0804ed34 .data.rel.ro=0804eb38 .bss=0804f924 -O2 -fpic

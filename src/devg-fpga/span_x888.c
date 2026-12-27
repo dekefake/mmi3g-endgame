@@ -162,7 +162,8 @@ void fpga_3d_span_aa_x888(rend_ctx_t *rend, int x, int y, int width, span_t *spa
             dstGreen = GREEN(pixel);
             dstBlue = BLUE(pixel);
             factor = MUL(cover, factor);
-            inverse = ONE - factor;
+            inverse = ONE;
+            inverse -= factor;
             r = MUL(red, factor) + MUL(dstRed, inverse);
             if (r > ONE)
                 r = ONE;

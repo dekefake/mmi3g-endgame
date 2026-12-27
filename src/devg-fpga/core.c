@@ -217,11 +217,12 @@ void fpga_core_wait_idle(draw_ctx_t *draw)
 void fpga_core_draw_solid_rect(draw_ctx_t *draw, unsigned color, int x1, int y1, int x2, int y2)
 {
     fpga_ctx_t *ctx = draw->ctx;
+    disp_surface_t *surface = draw->surface;
     int width = x2 - x1 + 1;
     int height = y2 - y1 + 1;
     unsigned flags = 0;
 
-    switch (draw->surface->format) {
+    switch (surface->format) {
     case FORMAT_ARGB1555:
         flags = FILL_1555;
         break;

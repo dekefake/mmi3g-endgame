@@ -78,9 +78,12 @@ void fpga_3d_set_tex_image(fpga_ctx_t *ctx, texture_t *texture, int width, int h
     texture->heights[level] = height;
     texture->strides[level] = stride;
     texture->formats[level] = format;
-    if (!image || !texture->levels[level])
-        return;
-    fpga_3d_imagecopy(srcFormat, format, width, height, bpp, srcStride, stride, image, texture->levels[level]);
+    if (image) {
+        char *dst = texture->levels[level];
+
+        if (dst)
+            fpga_3d_imagecopy(srcFormat, format, width, height, bpp, srcStride, stride, image, dst);
+    }
 }
 
 void fpga_3d_set_tex_image_copy(fpga_ctx_t *ctx, texture_t *texture, disp_surface_t *surface, int x, int y, int width,

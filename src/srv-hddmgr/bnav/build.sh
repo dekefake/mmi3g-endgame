@@ -44,7 +44,6 @@ for l in usr/lib/libsocket.so.2 lib/libecpp-ne.so.4; do
 done
 python3 -I "$root/tools/soshdr.py" --sizes-from "$original" "$ifs/proc/boot/libc.so.2" libc.so.2
 
-python3 -I "$root/tools/parkgen.py" "$original" "$root/layout/srv-hddmgr.park" .
 hddflags=(-Os -fno-omit-frame-pointer -fno-strict-aliasing -fno-crossjumping -fno-rerun-cse-after-loop
     -ffunction-sections -fdata-sections)
 cc() {
@@ -52,7 +51,6 @@ cc() {
     shift 2
     "$gcc/xgcc" -B"$gcc/" -m4 -ml -fno-leading-underscore -nostdinc -I"$src" -I"$QNX_INCLUDE" "${qnxdefs[@]}" \
         "${hddflags[@]}" "$@" -S -o "$name.s" "$src/$file"
-    python3 -I "$root/tools/splicefn.py" "$name.s" park
     "${as[@]}" --isa=sh4 -o "$name.o" "$name.s"
 }
 cc main main.c -fno-unit-at-a-time

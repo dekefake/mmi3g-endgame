@@ -6,19 +6,6 @@
 #include "../GyroKalman.h"
 #include "../SenTrace.h"
 
-int GyroKalman::HeadingDeg()
-{
-    int d;
-    if (UseGps())
-        d = (int)(mHeading * 57.29578f);
-    else
-        d = mHeadingDeg;
-    d = 90 - d;
-    if (d < 0)
-        d += 360;
-    return d;
-}
-
 void CWScaleCalib::Init()
 {
     mQuality = 0;
@@ -663,34 +650,6 @@ void GyroKalman::GpsUpdate(CGpsCheck *g)
     mReset = 0;
 }
 
-int GyroKalman::StillCheck(int moving)
-{
-    if (moving != 0) {
-        if (m36c != 0) {
-            m36c = 0;
-            senTrace(senTracer(), 6, "Move no GAL off\n");
-        }
-        return moving;
-    }
-    if (StillGal() == 0) {
-        if (m36c == 0) {
-            m384 = 1;
-            m380++;
-            senTrace(senTracer(), 6, "Move no GAL (%d/%d)\n", m37c, m380);
-        }
-        m36c = mTick;
-    }
-    unsigned short t = m36c;
-    if (t != 0) {
-        moving = 1;
-        if ((unsigned short)(mTick - t) > 2000) {
-            senTrace(senTracer(), 6, "Move no GAL timeout\n");
-            m36c = 0;
-        }
-    }
-    return moving;
-}
-
 void GyroKalman::Print()
 {
     if (!UseGps())
@@ -712,61 +671,3 @@ void GyroKalman::Print()
     senTrace(senTracer(), 2, "Standstills %d/%d", m37c, m380);
 }
 
-void GyroKalman::CheckGScale()
-{
-    CWScaleCalib *c = &mWCalib;
-    float *init = &c->mVar;
-    if (fabsf(m39c - *init) > c->mSigma && (mReset & 1) == 0) {
-        if (c->mQuality > 2) {
-            mReset |= 1;
-            senTrace(senTracer(), 3, "Request Kalman Reset (GScale): scale=%e init=%e range=%e", m39c, *init,
-                     c->mSigma);
-        } else {
-            senTrace(senTracer(), 3, "Clear Initial Kalman Data: scale=%e init=%e range=%e quality:%d", m39c,
-                     *init, c->mSigma, c->mQuality);
-            c->Init();
-            mBiasKalman.Reset();
-            mBiasReset = 1;
-        }
-    }
-}
-
-int GyroKalman::StillGal()
-{
-    if (mHistCount < gHistSize)
-        return 1;
-    int i = mHist36a;
-    int min = 999999;
-    int max = -999999;
-    float b = mHist[i].b;
-    unsigned short a = mHist[i].a;
-    i = (i + 1) % gHistSize;
-    for (int k = 1; k < mHistCount; k++) {
-        int d = (int)(mHist[i].b - b);
-        unsigned short dt = mHist[i].a - a;
-        if (abs(d) > 32767)
-            d = (short)d;
-        if (dt != 0) {
-            int r = d / dt;
-            if (r > max)
-                max = r;
-            if (r < min)
-                min = r;
-        }
-        b = mHist[i].b;
-        a = mHist[i].a;
-        i = (i + 1) % gHistSize;
-    }
-    if (max - min >= gSenCfg.mGalRange) {
-        senTrace(senTracer(), 6, "Move no GAL min:%d max:%d", min, max);
-        return 0;
-    }
-    if (mBiasUsed == 0)
-        return 1;
-    int cur = (int)(mBias * 5.0f / m39c);
-    if (abs(max - cur) > gSenCfg.mGalTol || abs(min - cur) > gSenCfg.mGalTol) {
-        senTrace(senTracer(), 6, "Move no GAL cur:%d min:%d max:%d", cur, min, max);
-        return 0;
-    }
-    return 1;
-}

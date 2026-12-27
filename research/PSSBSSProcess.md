@@ -449,76 +449,6 @@ rounds, counted from the entries and from the job lists, score files and drafts 
 (`rcount.py`, `tag.py`), reach 3. DeviceData_Init stays untagged: its draft never compiled, so the sweeps that list
 it scored nothing; it was not started this round.
 
-- **Hard-parked.** Rounds pss-low11, a16, a17, a19, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43, hp31. DataAccess_Init (08061e24, C in out/wip/pss-low11, sDataAccess_CheckDefValues inlined): the field stores, the
-  `cfg == 0` flag spill and the config reads match; the PropertyFilter part is a `switch (r)` with `case 9` first and
-  a `filter = m->filter` pointer local (r8 with `add #1`/`add #37` stores). The loop is left: the original keeps `i`
-  in r12 and reloads `str` as `@(r0,r14)`, ours cse's `&str` and `&slen` into callee-saved registers and spills `i`
-  (frame 120, not 116). The bottom test `(ret ^ 1) & (count > i)` is computed bitwise in the original; ours splits
-  it with `cmp/pl`, and `_Bool ret` with `!ret & ...` stops the rotation. `do`/`while`, `&&`, declaration orders and a
-  cast `&str` tried. `(ret != 1) & (count > i)` with an `int ret` (VCardDyn_Init's loop test) keeps the top-tested
-  loop and the 120-byte frame in both drafts.
-  Round a19: a block-scoped `i` in `case 0`, `(ret != 1) & (count > i)`, `i < count`, a `while` with `i++` at the
-  end, no early `i = 0` and `-fno-strength-reduce` stay at 103-118 aligned.
-  Round a39 (out/wip/unpark-pss-a39/da): Ghidra's loop is `if (count != 0) do { ... } while ((ret ^ 1) & (i <
-  count));`, and the original recomputes `&str` (`mov #76,r2; add r14,r2`, call-clobbered) and `&slen` (`mov
-  r14,r10; add #80,r10`) inside the loop and rereads `str` as `@(r0,r14)` after the call: no loop-invariant motion,
-  so the loop may be a `goto` one without loop notes. `i++; if ((ret ^ 1) & (count > i)) goto next;` (g3.c) does
-  recompute both addresses per pass (raw 593 to 420) but still spills `i` (frame 120) and splits the bottom test
-  with `cmp/pl`; `do`/`while`, a `count != 0` guard and a volatile `str` are 106-118. The r9/r10 swap of `m` and
-  the info pointer from +0x160 on is untouched.
-  Round hp31 (out/wip/unpark-hp31/DataAccess_Init.c, 94 aligned): `m->pb = 0;` belongs to DataAccess_Init, just
-  before the `sDataAccess_CheckDefValues(m, cfg)` call, not to the inlined function: the store then uses the loaded
-  `m` (`mov.l @r12,r1; add r1,r8`) and the inline parameter is the original's separate copy (`mov r1,r9`), which also
-  fixes the `m` r9/r10 swap (101 to 94 with VCardDyn_Init's `for (i = 0; (ret != 1) & (count > i); i++)`). The
-  drafts' `*&i = 0` makes `i` addressable (an ADDRESSOF `reg/s`), which is the frame-120 spill; without it `i` (6
-  refs, length 134) loses r12 to two loop address pseudos (4/56, 4/60) that the original recomputes in r2. Launders
-  on `m` and the goto loop forms are no better.
-- **Hard-parked.** Rounds a23, a24, a40, a41, a42, a43. sDataAccess_Common_RespCB (08064738, 1882 of 1906 halfwords, ~500 op lines): a strcmp
-  chain over 13 system call names. Frame (`char buf[200]` at 0, the handlers' address-taken locals in chain order,
-  `ret` spilled to 0x13c last) matches with the result handlers (IrmcPull, PbftpPull, the aborts, ServiceWrite,
-  OppPush, PbapPull) written as blocks in the function that store `ret = 1`, and the four read handlers
-  (ServiceRead, IrmcRead, OppRead, PbapRead) as inline helpers with their own `int ret = 0;` after `error`, the
-  result ignored: cse stores that zero into `id`/`data`, and it keeps main's `ret` out of a register. Open: the
-  three entry checks share one `ret = 1` store where the original has three (r2/r1/r0); `service == 1 ||
-  service == 2` folds to a range test the original does not have; scheduling in most handlers. Helpers with
-  `int *ret`, or `ret = H()` for every handler, put `ret` in a register or a slot at 0xc8.
-  Round a23 redrafted it from Ghidra (out/wip/unpark-pss-a23/sDataAccess_Common_RespCB.c, 1880 of 1906
-  halfwords): the chain tests 0x108 (pull, type 0 IrMC / 6 PBFTP), 0x110 (abort), 0x114 || 0x120 (service write),
-  0x130 (SysCallMgr_RecvResp when opened and `opp->state == 1`), 0x12c (OPP push), 0x118 || 0x124 (service read),
-  0x10c, 0x128, 0x13c (IrMC/OPP/PBAP read), 0x134 (PBAP pull), 0x140 (PBAP abort), 0x11c (`fbus->f4 = 0`), else the
-  sprintf/Info; the callbacks are the matched DataAccess_SCResponse_* functions. IrMC abort, PBAP abort and PBAP pull
-  share the "InsertSysCall(BssIrmcPullCB) failed" string, which crossjumping merges. With plain helper parameters
-  `ret` spills to 0x13c like the original but the helpers' `m`/`call` copies spill to 0x140/0x148 (frame 0x150);
-  with `*const` parameters on the helpers and the function (`-const.c`) the frame is 0x13c but `ret` takes r13 and
-  `call` r12 (the original: `call` r13, `ret` spilled). The original loads the call name into r5 and copies it to
-  r8 in the first strcmp's `bt.s` slot; ours loads it into r8.
-  Round a24 (`-dg` on the `-const.c` draft, 1411 of 1784 halfwords): `call` (160) and `ret` (161) are the last of
-  86 pseudos in global's priority order, so they take what the handler pseudos leave: `call` r12, `ret` r13. The
-  original's `call` in r13 with `ret` spilled means one more call-crossing pseudo held r12 before them: its
-  handlers keep frame addresses (`r14 + 0x100`, `+ 0x11c`) in r12 across their calls. The draft is also 122
-  halfwords short, so the handler bodies come first.
-  Round a40 (out/wip/unpark-pss-a40/sDataAccess_Common_RespCB.c, 1022 of 1934 raw halfwords, from the a39 g1 draft's
-  1548): the block order was already right (`border.py`: all 85 string and callback loads in the firmware's
-  order). Three changes give the original's prologue, frame (0x140) and first 0x24e bytes: the call name read
-  into `n` for the null test and the first strcmp, copied to `name` for the rest of the chain (`else if (name = n,
-  m->scPull != 0 && ...)`: the original's `mov.l @r1,r5; tst r5,r5; ... bt.s; mov r5,r8`); `struct DA_call *const
-  call` on the function and on the four read helpers, so the inliner substitutes `call` instead of spilling a
-  copy (the same on `m` puts `ret` in r13); and a39's both-arms `malloc` in the PBFTP abort undone (1321 to 1059).
-  Left from 0x24e: the IrMC abort's `ident = 0` stores the strcmp result (ours copies r0 to r1 in the `bt.s`
-  slot) where the original stores the `m->type` register its `tst` proved zero, a `switch (m->type)` does not change
-  it; the helpers still copy `m` (r11). Greedy both-arms and workaround drops after this find only `m->fbus->f4 =
-  0` in both arms of the fbus abort.
-  Round a41 (dumps of the a40 draft): cse1 still stores the IrMC abort's `ident` from `m->type` (the original's
-  choice); cse2 (`.18.cse2`) swaps it to the strcmp result. The PBFTP abort shows why: the original stores its
-  `ident` from a fresh `mov #0,r10`, so no cse path that knew the abort strcmp's zero reached the `m->type == 6` arm,
-  while ours follows the type-0 test's jump into it (cse1 already uses the strcmp result there). With that arm off
-  the path, `m->type` lives past the path's end and becomes the class head in the IrMC arm too. Neither
-  `--param max-cse-path-length` 3-12 nor `-fno-rerun-cse-after-loop` moves it (the chain's `&&` labels have two
-  uses, so the abort's path already starts at the abort test). Untried: shapes that put a second jump on the
-  `m->type == 6` label or a barrier-less fall into it without reloading `m->type`.
-  Round a42 (out/wip/unpark-pss-a42/rc/f1.c): a second use of the type-6 test's label (a forced label, `static void
-  *const keep = &&t6;`, which counts in `LABEL_NUSES`, so cse does not follow the jump into it) makes the arm
-  reload `m->type` (1326 raw). The original's arm still knows `m->type`, so its barrier is not a second label use.
 - **Hard-parked.** Rounds pss-low23, a16, a17, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. sPhonebook_BckGrndDwnldStorage (08056cb4-080580a0, C in out/wip/pss-low23, 249 op lines, 2554 against 2550
   halfwords): a 5-state loop around sPhonebook_ProcessDownload, which inlines sPhonebook_InitPhonebook, the
   per-service loop over `svcOrder` (EvtModeMultiple/EvtMode, IRMCMultiple/IrMC, PBAP, RemovePhonebook; AT, Fbus and
@@ -554,18 +484,6 @@ it scored nothing; it was not started this round.
   pseudo (2 refs over 90 insns) r3 ahead of `mask` (2 over 96), and the others are rematerialised. Another `mask`
   reference (an asm use at five places) or `mask`/`lim` in hard registers (r3/r12) reallocate the whole
   function (33-38 aligned).
-- **Hard-parked.** Rounds a3, a5, a10, a16, a17, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. RcCtrl_GcfMsgMgr_Event_ServiceConnectCB (0811c974, first draft in out/wip/unpark-a3, 6 halfwords short, 48
-  opcode blocks off): a `do { mutex; switch (closing); switch (state) } while (state)` loop over 17 states, with
-  sRcCtrl_GetServiceDataPtrByName and RcCtrl_CopyRcModel inlined. The local RcModel is copied from an all-zero
-  68-byte constant at 08309530 (an initializer GCC doesn't count as zero, likely `{""}`), and the zero stores to
-  the other locals come before that memcpy, so the draft assigns it after the declarations. `renamed` is a
-  `_Bool` (`!renamed` is `xor #1`) spilled to frame 92. Left: e/cmd swapped (r9/r10), the zero stores take a fresh
-  r2 instead of `failed`'s r12, and the state bodies' delay slots and shared tails differ.
-  Asm-run sweep: 692 to 581.
-  Flag/expect sweep: `max-cse-path-length=2` gives 216 aligned lines but 686 raw.
-- **Hard-parked.** Rounds a6, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_OpenCallback (081294f4, 2680 bytes, first draft out/wip/unpark-pss-a6/sPhone_OpenCallback.c, 1324 vs 1340 halfwords,
-  683 aligned lines): sPhone_RegisterNADEvents and sPhone_GetNADPower inlined; the event registrations fall through
-  to the GPhone_Open part on error, the early GetString/GetInteger failures return 0 without freeing `resp`.
 - **Hard-parked.** Rounds a6, a7, a8, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_ProcessResponseOK (0812c620, 6562 halfwords): this entry is really sPhone_ProcessResponse (its own
   `sPhone_ProcessResponse(): ...` strings: NULL checks, ResponseMgr_GetRespStruct/Remove, NOK call when
   `resp->reason != 0`) with sPhone_ProcessResponseOK inlined (`sPhone_ProcessResponseOK(): ...` strings and its
@@ -573,43 +491,6 @@ it scored nothing; it was not started this round.
   the main switch in block order and the NOK inversions is out/wip/unpark-pss-a8/sPhone_ProcessResponse.c (5280
   of 6626); it still needs the outer/inner split written as two functions. Annotated asm (`*.an`) is in
   out/wip/unpark-pss-a6.
-- **Hard-parked.** Rounds a21, a22, a23, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_GcfMsgMgr_Call_DiagExecuteCB (08135668, 1294 halfwords; listed before as sPhone_GetWriteError, which has
-  no symbol or string): sPhone_GcfMsgMgr_Call_DiagOpenCB's shape (C in
-  out/wip/unpark-pss-a21/sPhone_GcfMsgMgr_Call_DiagExecuteCB.c) with a `switch (diagOpened)` (case 1 first; the
-  original's `cmp/hs r12,r0` is cse's `status` for the 1 of the decision tree), a strcmp chain into a spilled `which`
-  and a `switch (which)` whose cases add result pairs `if (Add(values, buf) != 0 || Add(names, key) != 0) { result =
-  SYSERR; err = 1; }` behind `if (err == 0)`. The case bodies match; left is allocation: the original has err r9
-  (its zero also stores the four locals), d r10, result r11, status r12, `&names` r13 and `which` spilled (frame
-  124). Ours at the default path length cse's `&str` into a register from its `str = 0` store and spills `result`
-  (682 aligned); `--param max-cse-path-length=5` gives the original size and 196 aligned, but `which` gets r13 and
-  the `cmp/hs` takes `mov #1`.
-  Round a22 (out/wip/unpark-pss-a22/sPhone_GcfMsgMgr_Call_DiagExecuteCB.c, `-DV=9`, plain flags): `__asm__ ("" : :
-  "m" (which))` before the strcmp chain spills `which` (frame 124, the `cmp/hs` on `status`); `case 2` before `case
-  0` in the diagOpened switch gives the original's body order; the locals declared bare and zeroed `err = 0; names =
-  0; values = 0; str = 0; which = 0;` share err's zero for the four stores. Left: status r9, err r11, `&names` r12,
-  result r13 (the original err r9, result r11, status r12, `&names` r13), 1030 raw (2 halfwords short), aligned 183.
-  A greedy asm-use sweep over 144 statements x 6 variables (out/wip/unpark-pss-a22/greedy.py) reaches 174 (uses of
-  `err` in the notOpen arm and `status` in the diagF38 arm), raw 250; a parameter renamed and copied after the
-  locals, `d` assigned late, declaration orders, end-of-function uses and the cse/ifcvt flags don't reorder the
-  four.
-  Round a23: the original reads `str` as `mov #116,r0; @(r0,r14)` and stores `which` through reload's `r14 + 64`
-  base, so both are pseudos without a hard register (reload substitutes the address's REG_EQUIV). Ours keeps the
-  chain's `&str` pseudo (5 refs over 44 insns, priority above `d`) in r9: the `"m" (which)` asm is a volatile asm,
-  which flushes cse's table, so the entry `str = 0` store's `fp + 116` is not reused there. Without the asm (or with
-  it at the top or end) `&str` joins the entry store and `which` spills like the original, but `result` spills too
-  (`d` r9, `status` r10, `err` r11). With `status` and `&names` uses at the end, a `switch (status)`, `str`/`which` as
-  one-element arrays or structs and max-cse-path-length 1-30 the allocation stays off. The original's order (err r9
-  before status, the case 2 call-address pseudo in r9 pushing `d` to r10) needs `err` and `result` allocated before
-  `status`.
-- **Hard-parked.** Rounds pss-r4e, a16, a17, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. PhoneCtrl_Init (0813f644, C in out/wip/pss-r4e, first draft, 1594 vs 1554 halfwords): sPCtrl_CheckDefValues with
-  sPCtrl_GetPhoneProperties and sPCtrl_GetModemProperties inlined, `err = 1;` before every error call, `void
-  *const cfg` and `struct PhoneCtrl *const c` on all three helpers (gives the frame of 76). The prologue, the field
-  init and the CheckDefValues entry match. Open: in the original the helpers' first `else if` chain (c, cfg, inst,
-  name, InitInstData) is threaded to the return and crossjumped with the last error call (version too long), while
-  the Name arms stay before an unfolded `if (err == 0)`; ours sends the chain to the Name/InitInstData error call
-  (with `else { inst->type = 0; ... }`) or threads all but the fall-through InitInstData arm (`if (err == 0) {
-  inst->type = 0; ...}` after the chain). `max-cse-path-length` 2-30 does not change it. Init store order
-  (types, 5000, f58, f50, f54, info, owner, stop) not checked yet; the zero for them comes from reloaded `ret`.
 - **Hard-parked.** Rounds a6, a7, a12, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_ResponseCallback (0813ce14, 2678 halfwords to the next entry; Ghidra-derived draft out/wip/unpark-pss-a7,
   2408): annotated asm in out/wip/unpark-pss-a6. Round a12: aligned, the draft is 1740 of 2040 lines off; the frame is
   0x2a4 (the draft's 128), with eight int locals at 0x210-0x234 and a flag at 0x238 zeroed in the prologue before the
@@ -622,57 +503,11 @@ it scored nothing; it was not started this round.
   offsets, the entry checks, the SysCallMgr branch, the data branch's GetString/GetIdentifier/error tests and an
   inline sPhone_ParsePeikerFrame up to the header bytes; the frame body, ParseBTPCFrame, the HW-version reply and
   the response-name chain are still to be written from the Ghidra draft.
-- **Hard-parked.** Rounds a6, a15, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPCtrl_Connect (08141828, 3612 bytes, first draft out/wip/unpark-pss-a6/sPCtrl_Connect.c, 1902 vs 1806 halfwords): a 27-state
-  machine re-entered through the mode check under the mutex each round; sPCtrl_GetServiceByName inlined. The
-  errors of states 1-4 share one Error + PCtrlDump tail, the others one Error tail; ours is 96 halfwords long.
-  Round a15 (out/wip/unpark-pss-a15): `StarRec_PAL_memcpy` is FUN_08048e38 (the draft had the libc `memcpy`
-  slot), and `model` is `struct { char s[96]; } model = {""};`, which copies the 96 zero bytes at d_08337ad1
-  with `memcpy` like the original (`char model[96] = ""` is a byte store and `memset`).
-  Round a16: `*const` parameters are 742 aligned lines (751 plain) but more raw halfwords.
-- **Hard-parked.** Rounds a6, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sSimService_ResponseCallbck (08156f60, 2084 bytes, first draft out/wip/unpark-pss-a6/sSimService_ResponseCallbck.c, 1000 vs 1042
-  halfwords, 402 aligned lines): a strcmp chain over the eight call names at 0x2c-0x48 with the HnWr/HnRd
-  SIMSrvr/SIMClnt and HnStrt/StopSimAP handlers inlined.
-- **Hard-parked.** Rounds a6, a7, a8, a9, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sNetAccess_ProcessThread (08151344, 1768 bytes, draft out/wip/unpark-pss-a9/sNetAccess_ProcessThread.c, 222
-  aligned lines, 654 of 886 halfwords): the loop is the house `while (running != 0 && err == 0)`, the rx check
-  calls GetTickCount before `if (rx->used > 15 || now - rx->tick > 99)`, the locals are declared without
-  initialisers and zeroed as `err = 0; nread = 0; msg = 0; n = 0; running = 0; enc = 0; encLen = 0;` (`encLen`
-  last gives the index-form store at 0x88), the memcpy goes through a block-local `b = n->rx`, and `k = 0` sits
-  before `len = nread + pos`. Returns `arg`; the read length is `115 - pos` with an `int pos = 0` never changed
-  (its REG_EQUIV constant is rematerialised as `mov #0; neg; add #115` and `add #0`). The ring log is a `goto`
-  loop over a `{ pos; buf[256]; } *rg` reading `buf[k + pos]` (the address is reloaded as a sum, `mov r6,r1; add
-  r14,r1`, like the original); the received data goes `if (running != 0) { Sermux or memcpy } else Info`, and
-  Sermux_Receive is `void` here. Left: the original's reload registers rotate over r0-r3 (`err = 1` stores `mov
-  #1,r3` through `@(r0,r14)`, `i++` uses base r3 and value r0), ours never spills into r3 (`-dg`: only `Using reg
-  0/1/2`), so every round-robin choice after the first differs, and the crossjumped error tails follow. 600 random
-  declaration and zero-statement orders, ring-body temporaries and multi-output asms on dead spilled locals don't
-  add r3.
-- **Hard-parked.** Rounds a6, a7, a12, a16, a17, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. NetAccess_Init (0814f688, 2478 halfwords, sNetAccess_CheckDefValues and sNetAccess_RegistrCallbacks inlined;
-  draft 2414) and sNetAccess_NADPowerThread (08151cb4, 5200 halfwords, RunIOPort, writeCustomerID,
-  CheckNADRecovery and StartSermux inlined; draft 5984): Ghidra-derived drafts in out/wip/unpark-pss-a7, annotated
-  asm in out/wip/unpark-pss-a6. NetAccess_Init's field stores after `calloc(1, 0x904)` are Phone_Init's shape
-  (`ret`, `if (pp == 0 || ...) ret = 1; else if ((n = calloc(..)) == 0) ...`).
-  Round a12: NetAccess_Init rewritten (out/wip/unpark-pss-a12/NetAccess_Init.c, 764 of 2160 aligned lines off, the
-  Ghidra draft 1455): `struct NetAccess` 0x904 with four `struct NADLine { char name[44]; int polarity; }` at 0xa8,
-  the sermux ports and channel tables typed, `_Bool` fail flags (`xor #1`), both helpers `static inline`, the
-  NADOpen call taking the four lines by value (four 48-byte `memcpy` libcalls) and one return. Left: `ret` spilled
-  and `power` in r13 (the original the reverse), frame 0x1b4 against 0x1b8, and the main errors sharing one `Err;
-  ret = 1` tail in the original. sNetAccess_NADPowerThread was only surveyed: frame 0x434, `arg` spilled at 0x3b8
-  and three locals zeroed and one set to 1 in the prologue, 347 calls; its error strings repeat (16 MutexWait, 13
-  MutexSignal, 9 EventMgr_Send sites), so the inlined helpers are called from several places.
-- **Hard-parked.** Rounds a3, a5, a16, a17, a19, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. SimService_Init (08154834, 1KB, C in out/wip/unpark-a3, 568 vs 572 halfwords, ~40 op lines off, all strings
-  and callees named): control flow and the field-init stores follow; the helpers' errors are `Err(...); fail = 1;`.
-  Left: registers. The original keeps `owner` r13, `info` r12, CheckDef's `fail` r10, `s + 124` r9 and the
-  CheckDef copy of `s` in r8, and spills the calloc result to frame 28 (reloaded only for the strcpy error) besides
-  the address-taken `s` at 12; ours has one pseudo for the calloc result and the helper's `s` (cse knows `s` in
-  memory equals it), keeps it in r12 and spills `owner` (frame 36 instead of 40). `const`/`void *` helper
-  parameters and a separate `m` register local (worse, 317) don't split them. MediaRm_Init's shape (`ret` r11, `calloc(1, 0x704)`, field
-  inits, `SimService_DeInit(&s)` on a local `s` at frame+12, `*pp = s` at the end) with sSimService_CheckDefValues
-  (fail r10; `cfg == 0` kept as a spilled `movt` flag reused by the helper, else-if chain StringListSize/Name/calloc
-  `buf88`/strcpy) and sSimService_RegCallbacks (fail at frame+32, Phonebook_RegisterCallbacks' loop over the
-  16-byte table at 083b1934 with `name + "_" + msg` built by calloc/strcpy/strcat, then RespMsgListenerSrc
-  08156f60 and EvntMsgListener 08156d80) inlined; then ThreadCreate of the timer and process threads.
-  Asm-run sweep: 428 to 357.
-  Flag/expect sweep: no change.
+- sNetAccess_NADPowerThread (08151cb4, 5200 halfwords): RunIOPort, writeCustomerID, CheckNADRecovery and
+  StartSermux inlined. Only surveyed, no draft from the disassembly yet: frame 0x434, `arg` spilled at 0x3b8, three
+  locals zeroed and one set to 1 in the prologue, 347 calls; its error strings repeat (16 MutexWait, 13 MutexSignal,
+  9 EventMgr_Send sites), so the inlined helpers are called from several places. `struct NetAccess` is in
+  NetAccess_Init.c.
 - **Hard-parked.** Rounds pss-r5c, a5, a16, a17, a19, a27, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. DialUp_GetGPRSContext (08161f20, C in out/wip/pss-r5c, 323 of 440 halfwords, 12 bytes short): `AT+CGDCONT?`
   over `/dev/<device>`, then two passes per `+CGDCONT: ` line (pass 1 sizes and reallocs the 24-byte entry array
   with its strings behind it, pass 2 fills it). Control flow and the two `switch (field)` (jump table for the field
@@ -685,11 +520,6 @@ it scored nothing; it was not started this round.
   Flag/expect sweep: `-fno-crossjumping` gives 211 aligned lines, raw no better.
   Round a27 (out/wip/unpark-pss-a27): an inline query helper gives 250 of 251 halfwords off; the `free` address is
   cse'd into r12 where the original rematerialises it.
-- **Hard-parked.** Rounds a20, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. GPhoneLoader_Poll (08162d2c, 1148 bytes, C in out/wip): first drafts; the original frame (0x128) holds two
-  128-byte trace buffers and address-taken `line`/`code` from an inlined ReadLine. Flat C gives 0x118, static inline
-  helpers 0x144 with extra spills.
-  Round a20: out/wip/unpark-pss-a20/GPhoneLoader_Poll.c, ReadLine inlined after the matched GPhoneSrv_ReadLine, a
-  bitfield flag struct and the handler table at `d_083a0907+70061`: raw 498 of 554, aligned 117.
 - **Hard-parked.** Rounds a16, a17, a19, a28, a29, a30, a31, a38, a39, a40, a43. sppch_sdpParse (081e88c8): the 0x111e/0x111f retry reproduces the stack copy of the first result, but the original
   keeps `ret = 1` live in r13 and loads the stack copy into r2, so both paths cross-jump at the length compare; ours
   loads it into r0 and merges only after the first store.
@@ -713,34 +543,6 @@ it scored nothing; it was not started this round.
   Retry: `nothrow` on the earlier callees and the flag sweep (`-fno-if-conversion2` 146 of 198) don't change it.
   Asm-block search: no block improves it (51 lines).
   Round a27: appended to bt_lnkConnDone.c (same-file callees, implicit nothrow) it is 97 aligned lines.
-- **Hard-parked.** Rounds b6, b17, b37, hp31. sChat_Run (0816584c, 562 halfwords, C in out/wip/unpark-pss-b6, 552 of them, 468 differ): the chat-script
-  interpreter. Decoded: `m->rxBuf`/`rxLen` (0x100/0x108) cleared, `timeout = 10000`, the line buffer is a 50-byte
-  local whose address and size go into `m` (0x10c/0x110), GCFStrArray_Init of the ABORT list and TimerInit(`&c->timer`,
-  1000) (`ret = 1` on failure), `c->state = 1`, a SemaTryWait drain loop (`rc != 1` fails, the original builds it with
-  `negc`), then the token loop: TIMEOUT (`atoi * 1000`), ABORT (list add), WAIT (FUN_08049180, a sleep), ESCAPE
-  (PutItem without CR), `""` and a matched expect send the next token with PutItem(…, 1). The expect is TimerStart
-  with sModem_RxTimeoutCB, a read-line loop (CR ends the line, a byte comes from the rx buffer or after an inlined
-  modem copy of send_driver_rx_request plus SemaWait), ABORT strings and the expect string matched by strstr,
-  TimerStop. The end is `if (ret == 0) c->state = 1; else if (c->state == 1) c->state = 5; return c->state;`. Left:
-  the frame (original 116, ours 108: the original spills more of the expect's values) and register allocation; the
-  original uses one register for `tok` and the 0/1 result and its zero for the entry clears.
-  Retry (unpark-pss-b17): the file-flag sweep with `-fno-thread-jumps` (alone and with the cse flags) is 219-222
-  aligned lines at best (`-fno-rerun-cse-after-loop`), no structural change.
-  Retry (unpark-pss-b37, out/wip/unpark-pss-b37/chat10.c, 130 aligned lines; chat11.c 80): a fresh rewrite with
-  the helpers as `static __inline__` functions. `struct ModemRx { char *buf; unsigned char *pos; int len; }` cleared
-  through `(struct ModemRx *)&m->rxBuf` gives the separate `m + 0x100` base, `m` in r13 and `timeout` spilled at 72;
-  `ret = 0` first, each init failure `ret = 1; goto out;`, the drain as `while ((rc = SemaTryWait(c->sema)) == 0);
-  return rc != 1;` (the `negc`), the expect's locals in the order size/line/ret/id/n and the read-line loop as `if
-  (size > 0) do ... while (size != 0);`. chat11 adds greedy asm uses (send_rx's `ret`, read-line's `c` in the else
-  arm, IsAbort's `item`, `timeout`; the `item` one may emit a load). Left: the original places the `'\r'` block
-  before the read-line body behind a `bra` from the entry, swaps `ret` and the AddGCFAddr value between r9/r10, puts
-  `mov #1,r8` in TimerInit's `jsr` slot with r8 as the zero register, orders the expect's spill stores differently
-  and reloads `c` from its slot through a shared `mov.l @(r0,r14),r0` on the `c < 0` return.
-  Round hp31 (out/wip/unpark-hp31/chat*.py): the `'\r'` block (`*buf = 0`, then `bra` to the exit) sits between
-  the read-line loop's entry `bra` and its body, i.e. loop.c moved it to the barrier of a loop entered by a jump
-  (`bt.s` on `size > 0` lands on that `bra`); none of ours has the entry jump. Read-line as `while (size > 0)`,
-  `while (size != 0)`, `for (; size > 0;)`, `for (;;)` with `break`/`return n`, `do` with `return n` and a
-  `goto top` loop: 79-95 on chat11, 122-133 on chat10, no entry jump in any.
 - **Hard-parked.** Rounds b17, b18, b19, b20, b22, b23, b24, b27, b37, hp16, hp26. Mds_PbDecodeUcs2 (08179590, C in out/wip/unpark-pss-b22/Mds_PbDecodeUcs2.c, 33 aligned lines): `"80"` (strstr `"FFFF"` then
   FUN_08046bc4, else gsm0_To_utf8), `"81"`/`"82"` (malloc `len / 2`, hex decode, Mds_PbDecodeUcs2Ext with base
   `buf[2] << 7` or the u16 at `buf + 2`) and a gsm0_To_utf8 fallback, each a `static __inline__` helper; strncmp's
@@ -844,18 +646,6 @@ it scored nothing; it was not started this round.
   only); the `sms == 1` call first is 15.
   Retry (unpark-pss-b23, b24): see SieHfp_UrcCpin's notes (a crossjump stub like BssGap_CallServiceListGetCB's).
   Round hp4: see SieHfp_UrcCpin's.
-- **Hard-parked.** Rounds pss-r2, b17, b28, b37. SMS_GcfMsgMgr_Call_DeleteEntryCB (08094920, early draft in out/wip/pss-r2, 452 halfwords differ, 606 against 610):
-  sSMS_DeleteEntry and sSMS_CheckObject inlined (strings name both), frame 80: obj 0, storage 36 (`unsigned`), count
-  40, items 44, index 48, result 52, value 56, str 60, spills objectId/mode 64/68 and CheckObject's ret/ok 72/76.
-  `struct SMS *const m` on both inlines gives the original's prologue, the m copies (r8/r10) and the frame; the
-  first difference is the items/count zero stores (the original stores them from the outer `str = 0` register, index
-  from `i`'s), then the CheckObject storage branches and the literal pool position. Its loops test
-  `(i < count) & (ret == 1)` at the top, `mode == 0` jumps straight to the Object_Delete block. One session of work.
-  Retry (unpark-pss-b17): the file-flag sweep with `-fno-thread-jumps` (alone and with the cse flags) changes nothing.
-  Retry (unpark-pss-b28): DD_GcfMsgMgr_Call_DeleteEntryCB's nested `SmsResult_toStr(sSMS_DeleteEntry(...), &str)` is
-  unchanged (108 aligned lines).
-  Retry (unpark-pss-b37, out/wip/unpark-pss-b37/g_u8/SMS_GcfMsgMgr_Call_DeleteEntryCB.best.c): greedy asm uses and
-  adjacent non-call swaps take it from 108 to 93 aligned lines.
 - **Hard-parked.** Rounds r6d, b17, b39. bt_coreTxFill (081eac48, ACL/SCO segmenter called from 081eb2cc, C in out/wip/r6d/bt_coreTxFill.c, first
   draft, 576 of 628 halfwords against 564; opcode-level match ratio 0.875): counts the packets (`left / mtu`
   through `__udivsi3_i4`), clamps by `acl` and `d_083d8f58`, then fills pool buffers from `d_083d8ecc` segment by
@@ -933,24 +723,6 @@ it scored nothing; it was not started this round.
   Round hp26: the b37 draft without its two asm uses is 439 raw halfwords against 294 (the case 50 frame appears
   first). A `struct sppch_chan *c = &sppch.ch[idx];` per arm (the sppch_linkEvent idiom) is 416 and 444 halfwords
   long against the original's 482, so the original indexes `sppch.ch[idx]` throughout.
-- **Hard-parked.** Rounds pss-r2b, b17, b18, b26, b28, b37. DataBase_AddPhonebookEntries (080ac2c0, C in out/wip/pss-r2b, 434 of 464 halfwords): the inserts loop of 7
-  GCFStrArray_Get calls per entry and `INSERT INTO` per row. Control flow and the stack layout (address-taken
-  `n`, `ncol`, `err`, `table`, `nrow`, then `s0`..`s6` as separate scalars, not an array) match; `ret` is spilled to the
-  frame where the original keeps it in r13 and spills `q3` (the Unidb_Quote results `q0`..`q3` are in the frame,
-  `q4`..`q6` in r11/r10/r9). `register int ret __asm__("r13")` gets the frame size but loses the original's zero
-  stores from r13 and spills `&nrow` instead of `&err`. `n != n / 7 * 7` is the original's `cmp/eq` order. A use asm
-  on `ret` in the loop and separate `else if` chains for the entry checks don't change the allocation.
-  Retry (unpark-pss-b17): the seven GCFStrArray_Get tests as separate `else if` arms (more `ret = 1` references)
-  compile the same; separate entry checks are worse (141); the flag sweep changes nothing. `ret` (22 refs over 624
-  insns) still loses to the quote pointers.
-  Retry (unpark-pss-b18): the quote/insert/free block as an inline with its own `ret` (`!= 0`, `== 3` and `|=` at
-  the call) is 229-264 lines of a full compare against the draft's 141.
-  Retry (unpark-pss-b26): a one-asm-use sweep of `ret` over every statement moves nothing (123); the `nrow == 1` arms
-  flipped are 122.
-  Retry (unpark-pss-b28): DataBase_AddNewPhonebookEntries (matched, call-sequence similarity 0.81) has the same loop;
-  its declaration order, separate `else if` Gets and `(ret == 0) & (count <= 9999)` give 122-123.
-  Retry (unpark-pss-b37, out/wip/unpark-pss-b37/g_u8/DataBase_AddPhonebookEntries.best.c): greedy asm uses and
-  adjacent non-call swaps, 123 to 112.
 - **Hard-parked.** Rounds b17, b23, b24, b25, b27, b37, hp26. bt_onStackEvent (081d7044, C in out/wip/unpark-pss-b23/bt_onStackEvent.c): the stack event dispatcher that fills the step
   table and notifies the handlers. Case order is 1, 2-4, 5-6, 7, 15, 16, 17, 8, 11-12, 9-10, 13-14, 18-20; case
   17's reason switch stores its own constant per case (one `cmp/eq` each, root 20), the 1/2/0 mode is a `switch` into
@@ -1009,8 +781,6 @@ it scored nothing; it was not started this round.
   insns both, 707 aligned lines differ; frame 0x2ac against 0x2b8, the original returns `result` through one frame-slot epilogue
   from every early exit and stores `mode` before the argument checks, ours returns constants.
 - dproto_DecodeStream (080b01cc, streaming dproto_Decode with inlined ParseNode scanners, C in out/wip/ns6/d01cc.c, 1556 insns both): 914 aligned lines differ; the original keeps the frame at 68 with `ret` in r8 and one shared zero in r10, ours (pinning ret to r8 is 918) lays the argument checks and the `data` null test out differently.
-- FbusPhonet parser (080c3798, Ghidra flow with byte-offset accessor macros, gotos kept, C in out/wip/ns6/d3798.c): 638 aligned lines differ; the original has the same size but its inner switch nests differently (a local struct for ctx/buf/len/i and merging `iVar4` into the context pointer are 761 and 796).
-- 080c6390 (SyncML client packet state machine, Ghidra flow with offset accessor macros and the RAM globals as offsets from four base symbols, C in out/wip/ns6/d6390g.c): 944 aligned lines differ (963 with one extern per global); the original loads its 0x83d4550 and 0x83d46cc groups through base registers but the nested `switch(bRam083d455d)` fallthroughs and gotos are still the Ghidra layout.
 - 080a9a54 (MergePlugin command switch, Ghidra flow with offset accessor macros and a `result` variable pinned to r8 for the
   returns, C in out/wip/ns6/e9a54.c): 1747 aligned lines differ (1826 before the result variable); frame 0x1318 against the
   original 0x1314, which keeps the shared zero for three counter slots in r8 and orders the case bodies differently.

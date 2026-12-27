@@ -63,12 +63,6 @@ Harman's StarRec speech signal enhancement library (`SSE (float) 2.6.7.10004`), 
 code behind the `sse*` API. Built with `tools/linkso.py` from the firmware asm, C objects by `object` lines in
 `layout/libsse.link`. GCC 3.4.4 with libpdiparser's flags (`research/libsse.md`).
 
-## libscp_core
-
-The speech control core (`usr/lib/libscp_core.so`), about 600 functions. It links from firmware asm with C objects
-unit by unit (GCF router, config, channels, MsgQueue, Tracer, PaCo, the IS* services, SysCallMgr, Rmss); the router
-unit needs to be in C as a whole. GCC 3.4.4 `-Os -fPIC` as libpdiparser (`research/libscp_core.md`).
-
 ## libtools
 
 StarRec support library (`usr/lib/libtools.so`), about 800 functions, linked by `tools/linkso.py` (ld 2.16.1).
@@ -86,7 +80,6 @@ libsupc++'s `pure.cc` (QNX GCC 3.3.5 `-O2 -fPIC`) and libgcc between `libecpp-ne
 
 - `libpdiparser`: the bodies in `layout/libpdiparser.park`.
 - `devg-fpga.so`: the `park` lines in `layout/devg-fpga.link`, notes in `research/devg-fpga.md`.
-- `srv-hddmgr` (Basic): `hddMgrAttach`, notes in `research/srv-hddmgr.md`.
 
 ## vdev-flexgps
 
@@ -100,12 +93,6 @@ The SH7785 PCI server (`usr/bin/pci-sh7785`, `PL_qnx_pci-sh7785`), GCC 3.4.4 `-m
 the asm-first link (ld 2.16.1, `hashorder split`); QNX's static slog object (`slog-1.17-nopic.s`) is linked behind
 `libc.so.2`. Left in asm: `main`, `scan_device` and the message handler `0x08047a80`, whose C waits for the
 `movua.l` pattern (`research/pci-sh7785.md`).
-
-## devc-ser8250hb
-
-Harman's 8250 serial driver on io-char (`usr/bin/devc-ser8250hb`), GCC 3.4.4 `-m4a`, behind the asm-first link (ld
-2.16.1, `hashorder split`, `.data` 8-aligned by `units/align.o`). The driver's zeroed variables are left in asm. The code from
-`0x08050120` (the `_Salloc_*` allocator helpers) and QNX's static slog are linked behind `libc.so.2`.
 
 ## vdev-logvolmgr
 
@@ -137,13 +124,6 @@ about 2300 functions behind the asm-first link (ndr's layout); C++ goes to sourc
 The InfotainmentRecorder (slog filter into buffer, log files and clients), HB framework C++, about 1800 functions
 behind the asm-first link (ndr's layout); C++ goes to source unit by unit (`research/dev-irc.md`).
 
-## MMI3GEmergencyApp
-
-The emergency update application of the ifs-emg image, HB framework C++ of 2009, 2977 functions behind the asm-first link
-(ld 2.16.1, `hashorder split`). The framework code is shared with ircCtrl, srv_drivehandler, dev-mv2trace, dev-irc and
-MMI3GApplication through `layout/MMI3GEmergencyApp.shared`; its own code goes to C++ in `src/MMI3GEmergencyApp`
-(`research/MMI3GEmergencyApp.md`).
-
 ## srv-starter-QNX
 
 Harman's process launch manager, C (GCC 3.4.4 `-O2`, srv-starter-ClientQNX's flags), 93 functions behind the
@@ -153,11 +133,6 @@ asm-first link; `io_devctl_starter` and its literals are left in asm (`research/
 
 Harman's MV2 trace resource manager, C++ (libecpp-ne), 601 functions behind the asm-first link; functions go to C++
 one file each (`research/dev-mv2trace.md`).
-
-## layermanager
-
-Harman's display layer manager, 139 functions behind the asm-first link; functions go to C one file each
-(`research/layermanager.md`).
 
 ## dev-i2c-hbfpga
 

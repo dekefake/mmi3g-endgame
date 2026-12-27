@@ -43,7 +43,7 @@ void fpga_vcap_check_version(fpga_t *fpga)
 
 int fpga_vcap_bind_layer(disp_adapter_t *adapter, int unit, int source, int layer)
 {
-    if (!adapter->fpga->vcap || unit != 0)
+    if (!((fpga_t *)adapter->fpga)->vcap || unit != 0)
         return -1;
     if (layer == -1)
         return 0;

@@ -19,6 +19,7 @@ sources. The card does not build the ifs-emg image, so `make fw` does not pack t
 - `layout/MMI3GEmergencyApp.bodies`: Ghidra's functions, plus the targets of data words, with ranges traced through the
   `braf` jump tables. Ghidra had followed the tail jumps into `0805af28`, `0805b90c` and `0808c004`.
 - zlib 1.2.3 (`0808a0f0`-`0808edcc`) is byte for byte MMI3GApplication's `zlib` object: same patch, flags and order.
+- All functions are built from source; the asm of the build holds only data (vtables, constants, `.ctors`/`.dtors`, `.data`) and padding.
 - Compiler: MMI3GApplication's HB flags for `.cc`, ircCtrl's for `.cpp`.
 
 ## Shared sources

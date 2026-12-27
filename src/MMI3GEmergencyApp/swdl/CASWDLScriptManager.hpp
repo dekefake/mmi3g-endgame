@@ -45,7 +45,7 @@ private:
 public:
     CASWDLScriptManager();
     virtual ~CASWDLScriptManager();
-    virtual void onTimer(UInt32 timerID);
+    virtual void onTimer(CHBTimerEvent const& event);
     bool run(bool isPreScript);
     bool isRunning();
     void queue(Int32 type, CHBStringVector const& updateSteps);

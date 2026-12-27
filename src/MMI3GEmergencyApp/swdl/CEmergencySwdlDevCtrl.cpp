@@ -84,9 +84,9 @@ bool CEmergencySwdlDevCtrl::writeFpga(UInt32 address, UInt32 value)
     return true;
 }
 
-void CEmergencySwdlDevCtrl::processEvent(CSwdlMountEvent const& event)
+void CEmergencySwdlDevCtrl::processEvent(CASWDLEmergencySourceEvent const& event)
 {
-    onMounted(event.mSuccess);
+    onMounted(event.isAvailable());
 }
 
 Int32 CEmergencySwdlDevCtrl::convertFlashError(Int32 error)
@@ -576,6 +576,18 @@ CSwdlString CEmergencySwdlDevCtrl::getVariant()
     return "";
 }
 
+CSwdlVector<UInt32> CEmergencySwdlDevCtrl::getBlockedIDs()
+{
+#line 1710
+    doCheapAssert(__LINE__, HB_SOURCE_FILE);
+    return CSwdlVector<UInt32>(1, 1);
+}
+
+CSwdlVector<UInt32> getBlockedIDs()
+{
+    return CEmergencySwdlDevCtrl::getBlockedIDs();
+}
+
 CSwdlString CEmergencySwdlDevCtrl::getDeviceName()
 {
 #line 1753
@@ -712,7 +724,7 @@ Int32 CEmergencySwdlDevCtrl::saveDirectory(CSwdlString const& path, UInt32 addre
     directory.openDirectory(path);
     CSwdlString name;
     CSwdlString type;
-    while (directory.readDirectory(name, type))
+    while (directory.readDirectory(name, &type))
     {
         if (type == "ERR")
         {
@@ -818,7 +830,7 @@ void CEmergencySwdlDevCtrl::initFpga()
             finish(29);
             return;
         }
-        if (!mpImageManager->eraseOrphanedHeaders())
+        if (!mpImageManager->eraseOrphanedImageHeaders())
         {
 #line 216
             doCheapAssert(__LINE__, HB_SOURCE_FILE);
@@ -957,7 +969,7 @@ void CEmergencySwdlDevCtrl::remountEfs()
 void CEmergencySwdlDevCtrl::updateFpga()
 {
     restartEfsDriver(false);
-    mpImageManager->eraseFpgaHeaders();
+    mpImageManager->eraseOrphanedEfsHeaders();
     mIsFpgaUpdate = true;
     mStep = STEP_ERASE;
     CSPEmergencySwdlDevCtrlStub::setImageName("FPGA");
@@ -1015,10 +1027,10 @@ CEmergencySwdlDevCtrl::~CEmergencySwdlDevCtrl()
         spFileAccess->close(mFileHandle);
         mFileHandle = -1;
     }
-    if (mpFileAccessThread != 0)
+    if (mpFileAccessEvent != 0)
     {
-        delete mpFileAccessThread;
-        mpFileAccessThread = 0;
+        delete mpFileAccessEvent;
+        mpFileAccessEvent = 0;
     }
     if (spFileAccess != 0)
     {
@@ -1058,7 +1070,8 @@ bool CEmergencySwdlDevCtrl::checkMetaInfoFile()
         CSwdlString const& line = mUpdateLines[i];
         if (line.startsWith("MetafileCRC = "))
         {
-            CSwdlString value(line.substr(14).trimmed());
+            CSwdlString value(line.substr(14));
+            value.trimmed();
             return (value == "skip" && isSkipAllowed) || value == checksum.getBuffer();
         }
     }
@@ -1237,19 +1250,19 @@ void CEmergencySwdlDevCtrl::finishScripts()
     updateFpga();
 }
 
-void CEmergencySwdlDevCtrl::onTimer(UInt32 timerID)
+void CEmergencySwdlDevCtrl::onTimer(CHBTimerEvent const& event)
 {
-    if (mFileTimer.isExpired(timerID))
+    if (mFileTimer.isExpired(event))
     {
         CSPEmergencySwdlDevCtrlStub::setFileAccessDuration(30);
         CSPEmergencySwdlDevCtrlStub::setFileAccessStatus(true);
         mFileAccessTimer.start(5000, -1);
     }
-    else if (mFileAccessTimer.isExpired(timerID))
+    else if (mFileAccessTimer.isExpired(event))
     {
         CSPEmergencySwdlDevCtrlStub::setFileAccessDuration(getFileAccessDuration() + 1);
     }
-    else if (mScriptTimer.isExpired(timerID))
+    else if (mScriptTimer.isExpired(event))
     {
 #line 335
         HB_CHEAP_ASSERT(mpScriptManager != 0);
@@ -1266,7 +1279,7 @@ bool CEmergencySwdlDevCtrl::updateNextImage()
     while (mImageIndex < mImages.getSize())
     {
         CSwdlString fileName(getFileName(mImages[mImageIndex].mName));
-        if (mpImageManager->isUpdateNeeded(mImages[mImageIndex].mName) && !fileName.isEmpty())
+        if (mpImageManager->isImageUpdated(mImages[mImageIndex]) && !fileName.isEmpty())
         {
             CSPEmergencySwdlDevCtrlStub::setImageName(mImages[mImageIndex].mName.getString());
             CSPEmergencySwdlDevCtrlStub::setImageIndex(mImageIndex);
@@ -1416,14 +1429,14 @@ void CEmergencySwdlDevCtrl::initImages()
 void CEmergencySwdlDevCtrl::useMetaInfo()
 {
     mIsMetaInfoRead = false;
-    mpImageManager = new CASWDLImageManager(CHBString("MU") + getVariant().getString());
+    mpImageManager = new CEmergencyImageManager(CHBString("MU") + getVariant().getString());
 #line 1267
     HB_CHEAP_ASSERT(mpImageManager != 0);
     if (!mpImageManager->checkConsistency())
     {
         finish(20);
     }
-    else if (mpImageManager->isEmergencyOverwritten())
+    else if (mpImageManager->isNewIfsRootOverwritingOldEmergencyIfs())
     {
         finish(31);
     }
@@ -1485,7 +1498,7 @@ CSwdlString CEmergencySwdlDevCtrl::getReleasePath()
     CASWDLMetaInfo* pMetaInfo = getMetaInfo();
     CSwdlString release(pMetaInfo->getValue("[common]", "release"));
     CSwdlString section;
-    Int32 index = 1;
+    UInt32 index = 1;
     CSwdlString name;
     do
     {
@@ -1594,7 +1607,15 @@ bool CEmergencySwdlDevCtrl::checkVariant()
             variants.append(entry);
         }
     } while (entry.length() != 0);
-    if (variants.getSize() < 1 || variants.find(getVariant()) == -1)
+    if (variants.getSize() > 0)
+    {
+        CSwdlString variant(getVariant());
+        if (variants.find(variant) == -1)
+        {
+            return false;
+        }
+    }
+    else
     {
         return false;
     }
@@ -1714,7 +1735,7 @@ void CEmergencySwdlDevCtrl::getChecksums(THBVector<UInt32>& checksums)
     {
         CSwdlString value;
         CSwdlString key;
-        Int32 index = 0;
+        UInt32 index = 0;
         while (true)
         {
             key = "CheckSum";
@@ -2038,16 +2059,21 @@ CEmergencySwdlDevCtrl::CEmergencySwdlDevCtrl()
       mIsRegionValid(false),
       mSubDirIndex(0)
 {
-    CSwdlMountEventClient::registerClient(this);
-    mpFileAccessThread = new CASWDLFileAccessThread(this);
+    CASWDLEmergencySourceEventClient::registerClient(this);
+    mpFileAccessEvent = new CASWDLEmergencyProcessFileAccessEvent(this);
 #line 98
-    HB_CHEAP_ASSERT(mpFileAccessThread != 0);
+    HB_CHEAP_ASSERT(mpFileAccessEvent != 0);
 #line 99
-    spFileAccess = new CASWDLEmergencyFSFileAccess(this, mpFileAccessThread);
+    spFileAccess = new CASWDLEmergencyFSFileAccess(this, mpFileAccessEvent);
     HB_CHEAP_ASSERT(spFileAccess != 0);
     mSource.setFileAccess(spFileAccess);
-    mMedia.append(MEDIUM_CD);
     mMedia.append(MEDIUM_USB);
-    mMedia.append(MEDIUM_SD);
-    mMedia.append(MEDIUM_NFS);
+    mMedia.append(MEDIUM_SD1);
+    mMedia.append(MEDIUM_SD2);
+    mMedia.append(MEDIUM_CD);
+}
+
+CHBVersion CEmergencySwdlDevCtrl::getVersion() const
+{
+    return CHBVersion(0, 5);
 }

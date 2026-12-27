@@ -5,6 +5,7 @@
 #include "framework/core/trace/CHBTraceCallbackContext.hpp"
 #include "framework/core/trace/CHBTraceCallbackDef.hpp"
 
+class CHBByteStream;
 class CHBTraceHelper;
 
 class CHBTraceCallbackManager
@@ -25,6 +26,8 @@ public:
 
 private:
     static CHBTraceCallbackManager& getInstance();
+    Int32 getCount() const;
+    UInt32 call(UInt16 act, UInt16 callbackID, CHBByteStream const& data);
     CHBTraceCallbackManager(CHBTraceCallbackManager const&);
     CHBTraceCallbackManager& operator=(CHBTraceCallbackManager const&);
 };

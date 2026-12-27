@@ -2,6 +2,7 @@
 #define CONOFFIPC_HPP
 
 #include "framework/core/base/HBTypes.h"
+#include "framework/core/itc/CHBEvent.hpp"
 #include "framework/core/oswrapper/CHBThread.hpp"
 #include "framework/core/oswrapper/HBOSTypes.hpp"
 
@@ -55,21 +56,19 @@ public:
     Int32 write(void const* pBuffer, UInt32 size, Int32 timeoutMs);
 };
 
-class CHBEvent
-{
-private:
-    Int32 mData[4];
-
-public:
-    CHBEvent();
-    virtual ~CHBEvent();
-};
-
-class COnOffIPCEvent : public CHBEvent
+class COnOffIPCStatusEvent : public CHBEvent
 {
 public:
     SOnOffIpcStatus mStatus;
 
+    COnOffIPCStatusEvent(SOnOffIpcStatus const& status);
+    virtual ~COnOffIPCStatusEvent();
+};
+
+class COnOffIPCEvent : public COnOffIPCStatusEvent
+{
+public:
+    COnOffIPCEvent(SOnOffIpcStatus const& status);
     static COnOffIPCEvent* create(SOnOffIpcStatus const& status);
     virtual ~COnOffIPCEvent();
     virtual void dispatch(void* pClient);

@@ -189,8 +189,8 @@ void CEmergencyOnOffDevCtrl::onError(Int32 const& error, EHBAttributeState const
         printf("OnOff: error %s!!!\n", text.getBuffer());
         mpDisplay->setPhase(text.getBuffer());
         mpDisplay->redraw();
-        setNotification(ATTRIBUTE_ERROR, false);
         setNotification(ATTRIBUTE_PHASE, false);
+        setNotification(ATTRIBUTE_PROGRESS, false);
     }
 }
 
@@ -316,7 +316,7 @@ void CEmergencyOnOffDevCtrl::onFileAccessName(CHBString const& name, EHBAttribut
     }
 }
 
-void CEmergencyOnOffDevCtrl::onFileAccessDuration(Int32 const& seconds, EHBAttributeState const& state)
+void CEmergencyOnOffDevCtrl::onFileAccessDuration(UInt32 const& seconds, EHBAttributeState const& state)
 {
     if (state == ATTRIBUTE_VALID)
     {
@@ -338,12 +338,16 @@ void CEmergencyOnOffDevCtrl::sendCommand()
     {
         mIpc.open("/dev/ipc/ch2", 2);
     }
-    if (mCommand.mRequest != sLastStatus)
+    if (mCommand.mDisplayStatus != sLastStatus)
     {
-        sLastStatus = mCommand.mRequest;
-        printf("Set DisplayStatus to %d\n", mCommand.mRequest);
+        sLastStatus = mCommand.mDisplayStatus;
+        printf("Set DisplayStatus to %d\n", mCommand.mDisplayStatus);
     }
-    mIpc.write(&mCommand, sizeof(mCommand), 2000);
+    Int32 written = mIpc.write(&mCommand, sizeof(mCommand), 2000);
+    if (written < 0)
+    {
+        return;
+    }
 }
 
 bool CEmergencyOnOffDevCtrl::isDeveloperMode()
@@ -518,19 +522,19 @@ void CEmergencyOnOffDevCtrl::writeResult()
     }
 }
 
-void CEmergencyOnOffDevCtrl::onTimer(UInt32 timerID)
+void CEmergencyOnOffDevCtrl::onTimer(CHBTimerEvent const& event)
 {
     TRACE_SCOPE(project_devctrl_onoff_COnOffDevCtrl_timerExpired);
-    if (mIpcTimer.isExpired(timerID))
+    if (mIpcTimer.isExpired(event))
     {
         sendCommand();
     }
-    else if (mResetTimer.isExpired(timerID))
+    else if (mResetTimer.isExpired(event))
     {
         mCommand.mRequest = 3;
         enableWatchdog();
     }
-    else if (mShutdownTimer.isExpired(timerID))
+    else if (mShutdownTimer.isExpired(event))
     {
         if (mShutdownTimer.getRemaining() < 30)
         {
@@ -557,15 +561,18 @@ CEmergencyOnOffDevCtrl::CEmergencyOnOffDevCtrl(CHBString const& threadName)
       mFileAccessOpen(false), mFileAccessDuration(0), mReserved0(0), mReserved1(0), mAppFpgaValid(false),
       mEmergencyFpgaValid(false), mShutdownInitiated(false), mUpdateFailed(false)
 {
-    checkFpgas();
+    for (Int32 i = 0; i < 1; ++i)
+    {
+        checkFpgas();
+    }
     setNotification(ATTRIBUTE_DEVICE_NAME, true);
     setNotification(ATTRIBUTE_MAX_IMAGES, true);
     setNotification(ATTRIBUTE_IMAGE_INDEX, true);
-    setNotification(ATTRIBUTE_PROGRESS, true);
+    setNotification(ATTRIBUTE_ERROR, true);
     setNotification(ATTRIBUTE_IMAGE_NAME, true);
     setNotification(ATTRIBUTE_RELEASE_VERSION, true);
-    setNotification(ATTRIBUTE_ERROR, true);
     setNotification(ATTRIBUTE_PHASE, true);
+    setNotification(ATTRIBUTE_PROGRESS, true);
     setNotification(ATTRIBUTE_REGION, true);
     setNotification(ATTRIBUTE_VARIANT, true);
     setNotification(ATTRIBUTE_FILE_ACCESS_STATUS, true);
@@ -576,10 +583,10 @@ CEmergencyOnOffDevCtrl::CEmergencyOnOffDevCtrl(CHBString const& threadName)
     mIpcThread = startOnOffIpcThread(threadName.getBuffer());
     mCommand.mVersion = 0x22;
     mCommand.mResetReason = 3;
-    mCommand.mRequest = 2;
+    mCommand.mDisplayStatus = 2;
+    mCommand.mRequest = 0;
     mCommand.mReserved0 = 0;
     mCommand.mReserved1 = 0;
-    mCommand.mReserved2 = 0;
     disableWatchdog();
     mIpcTimer.start(500, CSwdlTimer::UNLIMITED);
 }
@@ -589,11 +596,11 @@ CEmergencyOnOffDevCtrl::~CEmergencyOnOffDevCtrl()
     setNotification(ATTRIBUTE_DEVICE_NAME, false);
     setNotification(ATTRIBUTE_MAX_IMAGES, false);
     setNotification(ATTRIBUTE_IMAGE_INDEX, false);
-    setNotification(ATTRIBUTE_PROGRESS, false);
+    setNotification(ATTRIBUTE_ERROR, false);
     setNotification(ATTRIBUTE_IMAGE_NAME, false);
     setNotification(ATTRIBUTE_RELEASE_VERSION, false);
-    setNotification(ATTRIBUTE_ERROR, false);
     setNotification(ATTRIBUTE_PHASE, false);
+    setNotification(ATTRIBUTE_PROGRESS, false);
     setNotification(ATTRIBUTE_REGION, false);
     setNotification(ATTRIBUTE_VARIANT, false);
     setNotification(ATTRIBUTE_FILE_ACCESS_STATUS, false);

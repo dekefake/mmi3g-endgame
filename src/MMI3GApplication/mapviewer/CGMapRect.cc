@@ -11,6 +11,22 @@ extern const char axisParallelRectText[] __asm__("s_098344a0");
 extern const char originFormat[] __asm__("s_098344c0");
 extern const char endFormat[] __asm__("s_098344d8");
 
+CGMapAxisParallelRect &CGMapAxisParallelRect::normalize()
+{
+    int shiftX = 0;
+    int shiftY = 0;
+    if (m_size.x() < 0) {
+        m_size.setX(-m_size.x());
+        shiftX = m_size.x();
+    }
+    if (m_size.y() < 0) {
+        m_size.setY(-m_size.y());
+        shiftY = m_size.y();
+    }
+    m_origin -= CGMapRectPoint(shiftX, shiftY);
+    return *this;
+}
+
 CGMapAxisParallelRect CGMapAxisParallelRect::square(int size, const CGMapRectPoint &center) const
 {
     CGMapRectPoint extent(size, size);

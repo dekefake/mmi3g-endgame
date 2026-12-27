@@ -39,6 +39,9 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   (`-fno-rerun-cse-after-loop`), `CIOSObject.cc` with `-funswitch-loops` too; try both on a parked loop. The
   build reads flags from the unit's `layout/ndr.cobjects` line, `ndrcheck.py` from its `cflags` comment: change both. List entries have constructors:
   `Entry e(key, obj)` and `Entry e(mData[n])` give the store order that separate member assignments do not.
+- `-fno-rerun-cse-after-loop` is the whole project's flag: every unit matches with it except one function each in `CDiagState.cc`,
+  `CHfsDevice.cc` and `CIOSRoot.cc` (0x80886ec, 0x808453c, 0x8048e1c). Use it for every parked function; most drafts here were tuned
+  without it, so a plain rewrite does better than the draft. An address loaded again in or behind a loop is its sign.
 - `tools/ndrcheck.py <source>` compiles a source as the build does and compares every `FUN_` with the firmware,
   pool words and string literals included (`--dis FUN_x`: ours left, firmware right).
 
@@ -141,7 +144,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `CThreadOwner`) and its thread supervision (+0x118); the started flag is +0x210. `CThreadSupervision`
   (`CThreadSupervision.cc`, its own unit with its `TList` copy, class info named "CThreadInfo") is a `CContainer` plus
   `CThreadOwner` (+0x8c), its `CThread` (+0x90), a list of `CThreadInfo` (id, object, 32-byte name, loop count;
-  +0xd4) and the main thread's id and loop count (+0xf0). The id dump (0x8048f8c) sorts lists with two local
+  +0xd4) and the main thread's id and loop count (+0xf0). The id dump (`dumpIds.cc`, 0x8048f8c) sorts lists with two local
   insertion sorts over the 8- and 12-byte entries (0x8048e1c, 0x8048ef8).
 - `CStartup.cc` is the unit at 0x8049e08: the "NDR system entry" container (`CNdrSystem`, id 0x7c000000, a
   singleton; `main` calls its `instance` and `stop`), the command-line parser singleton `CCmdLine` (`parse`
@@ -155,8 +158,6 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `CContainer.cc`'s, so the source declares `extern template class TList<CIOSObject *>;` and maps those members.
 - `COutNotify` (`COutNotify.cc`, a `CContainer` with its clients in a `TList<CIOSObject *>` at +140) packs each
   changed value into a type-11 list value and sends it to `/dev/ndr` (`CResMgr::send`, device "NOTIFY").
-  `sendData` (0x805ef14, sends the members' values in batches of ten): 174 of 210 at best; the original keeps the
-  item count's zero apart from the loop index and spills the `% 10` remainder; `while` and `for` forms tried.
 - `CResMgr` (`CResMgr.cc`) is the `/dev/ndr` resource manager, a singleton (0x80a3c40, guard 0x80a3c38): device
   limit (+4), dispatch handle (+8), timer (+156), devices in a `TList<CIOSObject *>` (+160, invalid object
   0x80a3a08), a pulse event (+0xbc) and a connection id (+0xc8). The run flag 0x809a8ec is `volatile`. A device
@@ -223,12 +224,8 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   the gyro values (+0x8c-0x9c), the reverse flag (+0xa0, `unsigned short`) and a first-sample flag (+0xa4);
   `send` hands a message to `CResMgr::send(..., "MSQ")`. The messages are an `int` type and a 0x1b0-byte
   payload (`OutMsg`), filled from the value through a `CValueIter` (`CValue.cc`'s list iterator). `notify`
-  (0x805fc00) dispatches on the value id to the senders. Parked (`src/ndr/park/COutBase.cc`): `sendGyrSum` (0x805f644, the gyro sum factor kept in
-  `.data` 0x80997a8-0x80997ae) 150 of 312, same blocks and frame, registers differ from the first `next` call;
-  `sendTemp` (0x805f9cc) 228 of 238: the `at()` temporaries end before `toTemp` (a `short t` local), which gives
-  the original's 0x200 frame with `this` spilled, but loop.c hoists the `next` address where the original
-  hoists `~CValue` and the 0x1b4 offset. The "-40 C" format has a non-ASCII byte and is used as
-  `d_0808fb94`.
+  (0x805fc00) dispatches on the value id to the senders. The "-40 C" format has a
+  non-ASCII byte and is used as `d_0808fb94`.
 - The NavLibs dead-reckoning block (0x806f760-0x807c62c) is built like `GpsNormalizer.cc` but with inlining on:
   `-fno-rerun-cse-after-loop -funswitch-loops -fweb` on top of the ndr flags (the `cflags` comment and the
   `layout/ndr.cobjects` line of each of its sources), which with `-frename-registers` is GCC 3.4's `-O3` without
@@ -317,8 +314,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   0x310-byte zeroed block and a `CSemaphore` at +0x37c; `process` 0x806ab2c dispatches the tokens), the parser factory (+0x45c, vtable 0x8092dd4: the parser it made and
   an fd), token counters (+0x468/+0x46c), the parser (+0x470), the configuration and binary file names (+0x474/+0x478,
   `malloc` copies) and the timer (+0x47c) whose expiry deletes the object. `CConfig::create` (0x80691b4) names the
-  `CConfigLogger` output first. `threadInit` starts at 0x8069968, four bytes before the `FUN_0806996c` of
-  `ndr.bodies`, and stays asm.
+  `CConfigLogger` output first.
 - `CConfigLogger` (`CConfigLogger.cc`, unit 0x806ad6c) writes the configuration log: a singleton (`instance`,
   function-local static 0x809be50) whose constructor copies the file name to 0x809bd48; the file (0x80997d4) is
   opened on first use after `mkdir -p` of its directory. The parser factory (`CParserFactory`, vtable 0x8092dd4,
@@ -382,28 +378,8 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   frame +12 where ours reuses +0 (the freed date and satellite slots combine). A function-scope date struct or a
   union with the satellite buffer gives +12, but then cse shares `&q` across the QoS block and two more pseudos spill
   (frame 0x16c). The counter as `&&` tests (folds to `movt`/`and`), other field types and cse flags were tried.
-- `CGpsLog::instance` (0x8062540): the original reloads the guard and pointer addresses after the `new` call where
-  ours keeps the guard address in `r8`; an explicit guard, a function-local static, an early return and
-  `__builtin_expect` give the same.
-- `CDummyCh5::process` (0x8060864): 40 of 152 (down from 121 of 154) with `o1`/`o2` separate locals and `int ret = 0; return ret;`; left is `mov #0, r8` hoisted above `if (ch5StdTrace == 0)` vs CSE reusing `ch5StdTrace` as 0 inside the `if` (`volatile`, `switch`, CSE flags, `int debugInfo` tried).
 - `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
   returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
-- `CProcessCh5_hfs`:
-  `processGyro` (0x805b52c): 184 of 228; the original stores `+4` and `+5` through their own `this + 0xf8`/`0xf9`
-  pointers (ours `r0`-relative), all 24 orders of the three header stores and typed zero locals tried.
-- `CProcessCh5::processRIZ` (0x805cabc, the four wheel counters with jitter checks): 352 of 382; the branch shapes
-  match, the original keeps `this` in `r11` and the counter in the zero register of the `v` local (`r9`); counter
-  placement, the `msg` copy and loop forms tried.
-- `CProcessCh5::processTEMPERATURE` (0x805e374, draft `src/ndr/park/CProcessCh5_processTemperature.cc`; needs
-  `#define CVALUE_IMPL`, `_ZN6CValueC1Es=0x080485b4` in the unit's asmtree-syms and `char m8c[4]; int mRevErrors;
-  int mTempErrors; char m98[0x10]` for `char m8c[0x1c]`): 250 of 332. The error counter is `mTempErrors`
-  (+0x94, printed when `++n <= 10 || n % 10 == 0`); `ts` is copied only when `msg != 0`; the eight values go to
-  value 0x20307 through `member(0x20307)->value(-1).setElement(&CValue(t[i]), i)` (the temporary's address in
-  the argument list keeps the vptr load ahead of the constructor and spills `this` as the original does). Left:
-  the original also spills the `flags` parameter to the frame (+40) and copies it into the loop's shift register
-  at the loop head, frame 44 where ours is 40. `f` as `int`/`unsigned short`, shifting `flags` itself, `(flags >>
-  i) & 1`, `msg + 2 * i`, `p`/`f` declared first, `t` before `ts`, `while` and comma-increment loops, and the
-  loop and cse flags were tried.
 - `CProcessCh5::processREV` (0x805d7e0, draft `src/ndr/park/CProcessCh5_processRev.cc`; needs `char m8c[4]; int
   mRevErrors; char m94[0x14]` and an added `CValue &assignByte(unsigned v) __asm__("FUN_08046ec4");`): 235 of
   336. Shapes that match: the four wheel values as an `unsigned w[4]` zeroed in the frame, the counter's start
@@ -413,12 +389,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   char` overload adds `extu.b`). Left: the loop registers (`i`/`f` in r2/r3, original r3/r2), the loaded wheel
   value in r0 (original r1, copied to r0 for `cmp/eq #2`), and the last updates address `w` through a base
   register. Declaration orders and a shared value variable tried.
-- `CProcessCh5::processGYRO` (0x805cdbc, draft `src/ndr/park/CProcessCh5_processGyro.cc`; needs `#define
-  CVALUE_IMPL` for `CValue(unsigned short)`, `#include "CGpsLog.h"` and `int mGyroInit; unsigned mGyroTime,
-  mGyroRest, mGyroTicks` at 0x98): 124 of 358. The integrator (`t = time - mGyroTime + mGyroRest`, `angle +=
-  t / d - 512` or `-= ... + 512` by the `m134` direction bit, `mGyroRest = t % d`) and its block layout match;
-  left are register choices where the two branches join (the `this + 124` base in r6, original r5) and in the
-  `CGpsLog::write` setup. Declaration orders, store orders and a ticks pointer tried.
 - The startup function (0x804ba28, 26 KB, called from `CNdrSystem::start`): `tools/ndrstartup.py` traces its
   code and prints it as C++ (`--trace` for the trace); draft `src/ndr/park/CStartup_startup.cc` (stand-in
   class declarations with the right sizes and slots, the asmtree-syms line and `#define CVALUE_IMPL` ahead of
@@ -504,17 +474,8 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CDiagnosis::CDiagnosis` (0x8067c7c, 1964 bytes, builds and registers the dynamic `CDiagState`s) is not written.
 - `CValue` (`CValue.cc`, 0x80469d0-0x80489c4): `doSet(type, sub, size, data)` (0x80470fc) stores a value through a
   realloc of the header and calls the virtual `update`, `touch` stamps `sub` with the time; every setter is
-  `doSet` plus `touch`. Parked: `doSet` 126 of 136 (the original spills `type`, `sub` and `ret` to a 12-byte
-  frame and keeps a second copy of `size + 8` for the `m12` store; a separate `cap` local copy-propagates away)
-  and the list constructor (0x80487c0) on
-  first drafts (frame layout and case-body order). The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
+  `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
-- `CIOSRoot::start` (0x8048b50): the original addresses `mStarted` (+0x210) as `@(r0,this)` at every use and
-  reloads it after the store; ours shares a `this + 0x1fc` base. `volatile` (field or casts) keeps the base.
-  The id dump (0x8048f8c): 115 of 378, the first loop matches with `objAt` in a local before `add` and the
-  container sort behind `if (... == 0) goto skip;`; the container and listener loops keep `o`/`key` in r9/r11
-  where the original shares r8 between `o` and the member list. `CThreadSupervision::threadInit` (0x8049870):
-  130 of 170, a permutation of the callee-saved registers over the whole loop.
 - The timer list's `release` (0x8043d30): 1 of 31 with `CTimeAccess.cc` built `-fno-rerun-cse-after-loop` (the rest of
   the unit matches with and without it; without it 25): `int ret = 0; int unique = 1; for (...) unique &= -(*handle !=
   *mData[i].handle); if (unique) { *handle = -1; ret = 1; } return ret;`. Left is the counter start, `mov r0,r2` from
@@ -523,41 +484,31 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   and all pairs of 60 flags give no copy; an address-taken counter gives it but then the loop is not reduced.
 - `CMutex::timedLock` (0x80820b4): 88 of 104; loop hoists `200000000ULL` into callee-saved regs where original
   reloads it per call and keeps `&pthread_mutex_lock` in r13 (frame 8 bytes). The empty
-  `init` (0x80822e8) stays asm: defined in C it is const and its calls vanish.
+  `init` (0x80822e8) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
 - `CSemaphore::wait` (0x8081c94, `sem_trywait` with an errno `switch`, then a 5 s `TimerTimeout` and `sem_wait`
   loop): 247 of 266; the original frame is 12 bytes (ours 20) and the `trywait` success test branches to the
   return (`bt.s`). Case orders and where the 64-bit timeout local lives tried; `semTimeout` is `.rodata`
   0x809606c.
-- `CStorage::loadPersistentValues` (0x8056cf4, the directory scan): 80 of 174; the original reloads `readdir`'s
-  address into r8 inside the loop where ours keeps it hoisted in r12, and is two halfwords longer. Branch arm
-  order and a `for (;;)` with `break` tried.
-- `CInLVM::split` (0x8053e8c, `strtok_r` into an array): 54 of 74; the original reloads the separator (a stack
-  argument) for each call where ours keeps it in r13, and tests `(tok != 0) & (max > 0)` as `negc`/`movt`/`tst`.
-  An `ok` local, `(...) != 0` forms and a pointer walk tried.
 - `CIDNodeList` (`CHfsNodes.cc`, a singleton list of `CIDNode`s linked through +20): `add` (0x8085ab0) tests the
   `new` result (`_Znwj`) and lays the constructor call out of line, which a plain `new` does not give (a `throw()`
   class `operator new` 32 of 60, explicit placement under `__builtin_expect(p != 0, 0)` 10 of 66).
-- `CValueQueue`: `write` (0x808782c, draft
-  `CValueQueue_write.cc`): 75 of 118; the original copies `this` into r9 at the `put` call and reuses r10 for the
-  `totalSize` address, ours keeps `this` in r10. One loop after the `if`, a loop per arm, an inline member and a
-  static inline helper for the position update tried.
+- `CValueQueue`: `write` (0x808782c, draft `CValueQueue_write.cc`): 16 of 120, the structure is exact with an inline
+  member that moves the read positions; only regrename's picks differ (at the `setBytes` call the original has the
+  function in r0 and the vtable in r7, ours r7/r2, which shifts the later loops). Loop forms, arm orders, flags and
+  the permuter tried.
 - `CResMgr::init` (0x8083690, draft `CResMgr_init.cc`): 458 of 470. The devices are `CHfsDevice`s (0x230 bytes,
   ctor 0x80848e8, declared in `CResMgr.cc` as `CDevice`), built from the tables at 0x809a8f0 (sizes), 0x809a8fc
   (names IOS/MSQ/NOTIFY) and 0x809a908 (`/dev/ndr/cmd`, `msq`, `notify`), with the mount 0x809a8bc; the event at
-  +0xbc is a `struct sigevent` whose code is the timer pulse. Left: the original keeps `this` in r11 (ours r9)
-  and gives the `dispatch_create` failure its own epilogue.
+  +0xbc is a `struct sigevent` whose code is the timer pulse. The draft takes `notify` as
+  `iofunc_notify_t[3]` in `CDevice` and a 36-byte `CArray`; `CDevice *d = 0` outside the loop is what keeps `d` in
+  one register. Left (358 of 374 aligned, right size): the original compares `mMaxDevices` against a second zero before
+  the loop, gives the `dispatch_create` failure its own epilogue and moves the `CArray` constructor call to the end.
 - `hfs configure` (0x8083dd8, `parseConfig(dpp, file)`, draft `CResMgr_parseConfig.cc`): reads the HFS id file
   (`<id> <path> [A|B|C[U]|F|L[U]|S[U]|x] [+][W]`), adds each id to the tree 0x80a3d10, then attaches
   `/dev/ndr/name`, `/id`, `/debug/name` and `/debug/id` and registers "hfs-dump". The `W`/`+` flags are a
   `NodeInfo` in memory (GCC 3.4 does not split structs), which gives the original's 0x408 frame. 889 of 915: the
   original keeps `dpp` in the slot between `p` and that struct, ours after it, which shifts every frame access.
-- `CResMgr` `timerTick` (0x808327c, the pulse handler that unblocks clients after 5 s): 140 of 164;
-  the original fetches the virtual `count()` into r0 at each test where ours keeps it in a callee-saved register,
-  and keeps the device index in a stack slot. Reloading `mOcbs` at each use helped a little. `freeOcb`
-  (0x8082940): 90 of 106, the original computes the OCB array address twice and is two halfwords longer; `int`
-  index and count tried. `io_read` (0x8082a98): 118 of 152 with the blocking code written twice as in the
-  original (`EAGAIN` or a `_RESMGR_NOREPLY` block); ours needs an 8-byte frame where the original uses 4.
-  `devctl` (0x8082d3c, dcmds 0xc0040502-0xc004050a on the IOS singleton 0x8049ea8 and a stack `CTransTel`,
+- `CResMgr`: `devctl` (0x8082d3c, dcmds 0xc0040502-0xc004050a on the IOS singleton 0x8049ea8 and a stack `CTransTel`,
   vtable 0x8090ee8, ctor 0x8064a00, dtor 0x8064a24): 59 of 438; the shapes are the `(buf != 0 && n > 0) != 0`
   test, each `CTransTel` call chain as one expression (`CIOS::instance()->iosRead(t.id(), t.type(), t.len(),
   t.payload(), &buf)`) and `ret_val` stored before `nbytes`. Left: the result variable gets frame slot 16 and
@@ -598,9 +549,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `mDecValid = 0` from a fresh zero after the alignment join; `-fno-cse-skip-blocks` gives that, in the source an
   `else mCur = e;` arm comes closest.
 - `CGpsCheck::Reset` (0x80796d8, draft `src/ndr/park/GpsCheck.cc`): 9 of 52, see the neon3 notes.
-- `GyroKalman::HeadingDeg` (0x806f40c, draft `src/ndr/park/GyroKalman.cc`): 13 of 52 with the gps test through an
-  inline `UseGps()` and `d = 90 - d` after the branch; the original reloads `__fpscr_values` for the mode restore
-  where ours reuses the pointer (`add #-4`/`add #4`). A `Compass()` helper and negated forms tried.
+- `GyroKalman` (draft `src/ndr/park/GyroKalman.cc`):
   `CWScaleCalib::Init` (0x8074358) 55 of 88: the original stores the scale through the `mQuality` address minus 8
   and reloads it for `fabsf`, ours passes the stored value (a local and the direct form tried). `CWScaleCalib::Set`
   (0x8074e5c) 49 of 120 with `int ok = (v > 0.0f) & (q >= 1 && q <= 10)` and the stores in the order `mWScale`,
@@ -615,14 +564,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `if`/`return 1` per id; the original's last test (`mBiasKalman.Load`) branches to the shared `return 1` where
   ours if-converts to `subc`, and the 0x3f5 case keeps its `-1` from before the call; an `else if` chain, a
   result variable and `?:` tried.
-- `CWheelSensor` (draft `src/ndr/park/WheelSensor.cc`):
-  `CheckAxes` (0x807b010) 143 of 226 (186 aligned): the `&&` tests with a local on the right fold into
-  `movt`/`negc`/`and` store-flag code in ours, so the draft nests them and leaves the wheel block with a `goto`;
-  left are the zero stores of the axis block (the original chains one pointer through +34, +4, +36, +6) and the
-  order of the two `+= 5` blocks. `Jitter` (0x807b6ac) 28 of 96 (early returns + `-j - j`, down from 34 of 96): the
-  `(j != 0) & (t != 0)` test needs the `!= 0` around it; the original adds the raw `mov.w` value of the jitter for
-  `mTime + j` where ours crossjumps the `+ mTime` of both arms (operand orders, `short` copies, `-fno-crossjumping`
-  and flag combos tried). `Accept` (0x807b24c, the dt/kmh/acceleration
+- `CWheelSensor` (draft `src/ndr/park/WheelSensor.cc`): `Accept` (0x807b24c, the dt/kmh/acceleration
   plausibility check) 535 of 558 on a first draft: same blocks, but ours shares one `return 0` epilogue where the
   original has three, has three more `fpscr` switches and keeps `c0` in r9 instead of r10.
 - `CSenGps` drafts in `src/ndr/park/SenGps.cc` (it carries `SenGps.cc`'s declarations):
@@ -638,17 +580,12 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CSensorPhalanx` (draft `src/ndr/park/SensorPhalanx.cc`): `UpdateTurn` (0x806fb1c) 89 of 96: the original saves fr12-fr15 and keeps
   the scale sum in fr14 and `0.1f` in fr15 across the second `fabsf`, ours saves fr12-fr14 with the sum in fr12
   (a `GyroKalman *` local and a named `0.1f` tried).
-  `Mode` (0x8072884) 102 of 142, one instruction short: the original copies the parsed mode into r2 in the first
-  branch's delay slot and stores that copy, ours stores r0 (types, compare forms and `= m` cases tried).
   `UpdateLatAcc` (0x806f9e8): one saved register short, the same as `UpdateTurn` (the original saves fr12-fr15,
-  ours fr12-fr14); `GetSpeed()`, `/ 10.0f`, a `float *` and both arm orders tried. `Record` (0x806fbe4, its own start
-  now) shifts every register by the `t` argument the original moves to r8 at once; a `register` r8 local gives that
-  but then the field stores are scheduled differently (the original reloads `mMilage` after storing it); store
-  orders and a loop tried. `SetGpsMsg` (0x806fca4) 0.66 alike: lat/lon read through a base at +0x274 (`GpsPos`), the
+  ours fr12-fr14); `GetSpeed()`, `/ 10.0f`, a `float *` and both arm orders tried. `SetGpsMsg` (0x806fca4) 0.66 alike: lat/lon read through a base at +0x274 (`GpsPos`), the
   rest is register choice and the early load of `m_x48`. `PrintCalib` (0x807038c): `double w` gives the dr14/dr12
-  split, left is one callee-saved register (r12) the original uses more. `LoadState` (0x807062c) 12 of 134: the
-  two `__fpscr_values` loads are scheduled ahead of the `mRecPos` stores (all 120 orders of the five stores and
-  heading forms tried).
+  split, left is one callee-saved register (r12) the original uses more. `LoadState` (0x807062c, a
+  `GyroKalman *` local, `mCalib`/`m14` stored last): the two `__fpscr_values` loads are scheduled ahead of the
+  `mRec.pos` stores (all store orders and heading forms tried), nothing else differs.
   `v2` (0x80713b8, the
   per-id calibration loader) has the structure; left are the crossjumped `return 1` tails (case 7 joins the default
   path's exit, cases 8 and 15 share a store) and case 14's `==2 / >2` compare tree (switch, `||` and per-case
@@ -675,30 +612,14 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   pairs, the `dmuls` spills). `GyroKalman::GpsUpdate` (0x80787e8): 1232 of 1268 on a first draft with all paths
   written out; the blocks are laid out differently from the `Has2D()` test on (the original returns through
   `bt`, ours falls through to a shared exit) and the frame is 72 bytes to the original's 60.
-- `GyroKalman::StillGal` (0x8076b6c, draft `src/ndr/park/GyroKalman.cc`; the tolerances are `gSenCfg` +0x18/+0x1a):
-  227 of 272, same blocks. In the loop the original keeps the 0x2d4 offset in r13 as a loop invariant and indexes
-  `@(r0 = this + i * 6, r13)`, ours loads 0x2d4 into r0 each time; it also reads the next sample's `a` through
-  `&mHist[i]` + 2 (0x2d0, then `add #2`). Declaring `i` before `min`/`max` (222) and a `TickRec *` for the second
-  read (244) tried.
 - `CGpsCheck::Set2` (0x8079a30, draft `src/ndr/park/GpsCheck.cc`, the GPS record with the same-time watchdog and
   the position extrapolation): 333 of 402, same blocks with `g` pinned to r10 and the scale through an inline
   `GyroKalman::LonScaleInv()`. The original holds `this` in r9 and `this + 0x1bc` in r11 (ours r11/r12), keeps 0.5
   in fr15 across the `cosf` call (`a * sin` lands in `a`'s fr12) and spills `&m_minute`/`&m_hour` to an 8-byte
   frame for the reset block. A `register` copy of `this` in r9 is worse (395).
-- `GyroKalman::StillCheck` (0x8076d88, draft `src/ndr/park/GyroKalman.cc`, calls `StillGal` 0x8076b6c): 82 of 126.
-  The original keeps the moving path's `m36c` in r10 with `this` in r8 (ours r1 from r4), gives the off trace its own
-  epilogue and puts the 2000-tick timeout trace out of line behind `bt.s` with `r9 = 1` in the slot; a result
-  variable, `moving = 1`, early returns, an `unsigned short t` copy, `__builtin_expect` and a `<= 2000` early
-  return tried; a `register short` copy of `m36c` pinned to r10 is not honoured (90) and an `unsigned short *` to
-  `m36c` gives 92. `GyroKalman::Print` (0x8075004, same draft, the `SOP CPGYRO3` dump with 13 varargs): 187 of 228; the
+- `GyroKalman::Print` (0x8075004, draft `src/ndr/park/GyroKalman.cc`, the `SOP CPGYRO3` dump with 13 varargs): 187 of 228; the
   original computes the heading before lat/lon, switches `fpscr` around each conversion and jumps over the body
   with `bra` (its body is out of `bf` range) where ours returns inline; argument locals make it worse.
-- `GyroKalman::CheckGScale` (0x8076f2c, draft `src/ndr/park/GyroKalman.cc`): 20 of 144 with `float *init =
-  &c->mVar`; the original holds `&mVar` in r9 and `&m39c` in r11, ours the other way. Plain member access, a
-  `CWScaleCalib` inline `Outside(v)`, a `float *scale` local in either declaration order, `else`/early-return arms
-  and a `d` local tried. Pinning both pointers (`register float *scale __asm__ ("r11")` before `c`, `init` in r9)
-  puts them right but gives 24: the original then loads `*init` before `*scale` and keeps the `mSigma` pointer in
-  r2 and the `mReset` byte in r3 (ours r3/r2).
 - `main` (`0x80432c0`): structure matches (the loop exits `break` to one shared tail, `if (gCreateLink == 0) goto
   skip;` keeps the symlink block inline), 144 of 338 halfwords differ, all regrename register choices from the two
   `debugPrint` calls on (`r6`/`r0` in the original, `r10`/`r6` ours). Local copies of the arguments and `if`/`else`
@@ -707,15 +628,11 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the torn-read loop compares `(ns2, ns)` where ours compares `(ns, ns2)`, and sched2 puts `mov r8,r6` after the
   `bt.s` and `mov #0,r7` in the `jsr` slot. `p = qtp` local, nested `if`s instead of `||` (which folds to
   `movt`/`or`), both assignment orders of the syspage pointer and both loop compare orders were tried.
-- `encodeId` (`0x8081600`, 6- or 13-bit id with a tag bit): 34 of 44. The original copies `v` into `r0` and `r2`
-  before the first branch and builds `(v & 63) << 7` before `(v >> 6) & 63`; `if`/`else if` chains, a single
-  return and the operand orders tried all came out longer.
 - Tokenizer (`src/ndr/park/tokStrings.c`): `tokQuoted` (0x8081258): 163 of 184; the original reloads
   `mPos` at the top of the quote scan where ours keeps it in a register. `for`/`do` loops, a static delimiter helper and the vdev-flexgps
   shape tried.
 
-- NavLibs Util (`navutil.cc` neighbours): `bitRead` (0x808094a) 81 of 100 and `rleDecode` (0x8080a12) 123 of 127
-  with the vdev-flexgps drafts.
+- NavLibs Util (`navutil.cc` neighbours): `rleDecode` (0x8080a12) 123 of 127 with the vdev-flexgps draft.
   `rleEncode` (0x8080c4c, draft `src/ndr/park/navutil_rleEncode.cc`): 132 of 134, 124 with `-fno-loop-optimize`;
   the original neither hoists the constants nor strength-reduces `s + o` in the run loop and keeps a second copy of
   `s` for the stores (r6); a separate `dst` pointer and the loop flags tried.
@@ -734,31 +651,31 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `expect` result (a known zero) into r11 and stores it as `m_type = 0`, the original loads `mov #0,r1` in a delay
   slot. A local `t` for the type removes the copy but merges the duplicated store tail (148 of 216); `switch`,
   `?:`, `else if` chains, nested `if`s, `bool` `expect` and the cse flags tried.
-- `CDrAdapter.cc` (drafts in `src/ndr/park/CDrAdapter_setters.cc`): `CDrLogCodec`'s `Begin`
-  and `Finish` (0x8067250, 0x80672cc) are drafted there too: `Begin` keeps `&mBits` apart for the first call. `CDrLog::Encode` (0x8065180, the
+- `CDrAdapter.cc` (drafts in `src/ndr/park/CDrAdapter_setters.cc`): `CDrLogCodec::Begin`
+  (0x8067250) is drafted there too: it keeps `&mBits` apart for the first call. `CDrLog::Encode` (0x8065180, the
   framed bit-stream record; the CRC-16 is a `CDrLog` member) 126 of 200, `this`/record registers swapped. `Init`
   (0x8066588, draft `src/ndr/park/CDrAdapter_init.cc`): 22 root values (0x205c6-0x205db, type 6 int or 8 float, with
   defaults) handed to `setParamI`/`setParamF` (0x8071c04/0x8071a0c) as parameters 100-404; 1586 of 1642 with inline
   read helpers, frame 72 against 80.
-- `CConfig::convertConfig` (0x806949c) and `processConfig` (0x8069730, draft `src/ndr/park/CConfig.cc`): 69 of 84
-  and 131 of 132. The original reads the parser as `@(0x470, this)` and builds the `this + 0x43c` base only after
-  `getTimeMs`; with `-fno-rerun-cse-after-loop` the head matches (51 of 86), but then the base is recomputed after
-  the loop and the factory address is `+0x43c + 32` where the original loads `0x45c`.
+- `CConfig::processConfig` (0x8069730, draft `src/ndr/park/CConfig.cc`): with `-fno-rerun-cse-after-loop` and `return r`
+  in the early exit 4 lines left: the original loads the `process` address before the `mCmd` offset, and the parser
+  after storing `m46c`.
 - Multicore client (draft `src/ndr/park/mcdebug.c`): `mcOpenChannel` (0x806d970) 134 of 320: needs `memcpy(buf, root, len)` with
   `len` a variable (a constant 19 is inlined) and an `int c = ch` copy for the names path; left is register
   allocation around `len + strlen(n) + 1`. `mcFlushAll` (0x806de34) 185
   of 282: the write loop matches, the original lays the root-too-long path out as the fall-through of the length
   test. `mcAddWriteVector` (0x806e05c, needs `<sys/uio.h>`, `<sys/neutrino.h>`, `<sys/trace.h>`) 160 of 206: the
-  original keeps `&mcVecCount` in r9 from the vector add to the flush test. `setdbglvl` (0x806e22c) 87 of 139: the
-  original puts the jump table (halfword entries) and the case bodies after the epilogue; case orders tried.
+  original keeps `&mcVecCount` in r9 from the vector add to the flush test. `setdbglvl` (0x806e22c): with
+  inline `setLevel`/`getLevel` every instruction matches; only the block order differs. The original predicts the
+  switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
+  orders, `default`, returns, gotos and loops around the switch tried).
   The `vsnprintf` writer `mcPut` (0x806eb98, `(char module, const char *fmt, va_list ap)`, the
   `va_list` passed by value on the stack; `mcWrite` calls it with two arguments, so the draft declares it as
   `mcPutV`): 252 of 296 with `len = 0` declared before the `mcGetBuffer` call; the original copies `p` into the
   register of `flags` for the `memcpy` source and keeps `room - n` and `p + n` apart; a `msg` copy, `end` pointer
   and declaration orders tried.
-- `CTextParser` (draft `src/ndr/park/CTextParser.cc`): the list readers 0x806bb28/0x806bd70 (first drafts). The
-  tokenizer 0x806d010 (C): 105 of 134, control flow close; the original loads `t->cur` before the null tests and
-  compares the found flag with `== 1`. `next` (0x806cd88, token-name table 0x8093444 of 18 entries): 152 of 170,
+- `CTextParser` (draft `src/ndr/park/CTextParser.cc`): `next`
+  (0x806cd88, token-name table 0x8093444 of 18 entries): 152 of 170,
   the flow matches but ours spills the token pointer to the frame where the original keeps it in r12.
   The parameter switch 0x806c48c: 432 of 456. The original lays the 0x16 case out right after the jump table, puts
   the size-error block after the epilogue, and reaches it with `bf; bra`. Ours puts 0x60 first; the source order of
@@ -772,21 +689,10 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 205 of 217. The original lays the quoted and hex states
   out of line behind `tst`/`cmp/eq #1` with the start state inline, and keeps `high` in r9 next to the `sscanf`
   address in r10; `if` chains and a `switch` were tried.
-- `CCommandProcessor` (drafts in `src/ndr/park/CConfig.cc`): `processCreate` (0x8069d00, constructor stubs sized to
-  each class): 1117 of 1402 positionally. The compare tree and the case bodies line up,
-  but our frame is 16 bytes where the original's is 20: it spills the `CSeAct` pointer next to the `CValue(0)`
-  temporary. The error blocks are also placed differently. `postProcess` (0x8069544):
-  169 of 242, the calls and their order match; the original adds 0xd4 and 0x17c for `&mCmd.mProject` separately
-  and regrename picks other registers.
 - The trim helper 0x806d2c4 (`cfgTrim`, C, `src/ndr/park/cfgtoken.c`: strips the delimiter characters from both
   ends of a string): 85 of 100. The original keeps `end` in r7 and returns the early 0 straight in r0; `start = 0`
   set after `strlen` keeps it out of a callee-saved register, but `end`, `c` and the flag take other registers.
-- `CDrEngine::instance` (0x8063518, draft in `src/ndr/park/COutDeadReckoning.cc`): 39 of 56 / 40 of 58 (down from 56 of
-  58) as a function-local `static CDrEngine *p = new CDrEngine(new CDrCore);`; original keeps `new CDrCore` result in r9
-  initialized to 0 before `tst r0, r0` and reloads `operator new` (`-fcheck-new`, helper inline, base class, flag sweeps
-  tried). `CDrFrame::convert`
-  (0x8063f6c, the clock drift compensation) 183 of 194: same blocks, but the original spills `senTime` to a stack
-  slot and uses one register less for the result. `COutDeadReckoning::notify` (0x8063944, draft
+- `COutDeadReckoning::notify` (0x8063944, draft
   `src/ndr/park/COutDeadReckoning_notify.cc`): 404 of 606 (the original is 592). It needs
   `-fno-rerun-cse-after-loop` (the `get` buffers are read back through `@(r0,r14)`) and the operation-mode and
   command values as `unsigned` in `switch`es, with `0x20318` before `0x20319` (their 8-byte locals get the frame
@@ -805,13 +711,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (0x80580b4, 0x80580dc) and defined there.
 - The `CComponent`-unit operators (`opAnd`, `opOr`, `opNot`, `opSub`, `opDiv`, `opAbs` in `CDiagState.cc`) combine
   `self->value(-1)` over a `TList<CIOSObject *>` of operands; `CValue` slots 36/37/41/42/43 are `asBool`,
-  `asFloat`, `isNumeric`, `equals`, `greater`. `CDiagState::check` (0x8088e94, draft in `src/ndr/park/CDiagState.cc`): 12 of
-  222, only regrename picks. `mFail.greater(v)` is a direct (devirtualised) call on the member, `enable` is called in
-  each arm of case 3, and `mState` goes into a local before the final compare (operand order). The original's
-  register rotation says case 4 tests `mDelay > 0` with the `mNext` arm first like the others, but bb-reorder then
-  joins the shared tail to case 4's `mState` store (the newest of equal edges; 45 differences aligned), so the
-  draft swaps the arms. Case orders, `switch`/`do` wrappers, dead statements at the joins, inline range helpers and
-  every pair of 15 spellings of the two `&&` stores tried. `COperator::evaluate` (0x80883f8,
+  `asFloat`, `isNumeric`, `equals`, `greater`. `COperator::evaluate` (0x80883f8,
   listed as 0x80883fc in `ndr.bodies`) matched 0/84 in `CDiagState.cc` with devirtualised
   `CIOSErrorObject::value(-1)` on `default:`.
 
@@ -832,21 +732,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (6 insns late) scheduling in `sched2` remain. Ruled out: all 24 permutations of `x2e/gstValid/x2a/resValid`,
   `s48` store positions, moving `resValid` after `x34..satValid`, `-fschedule-insns`, `-fno-web`,
   `-frerun-cse-after-loop`, `-fregmove`.
-- `encodeId` (0x8081600): 34 of 44 default, 27 of 44 with `-fregmove` (exact size 44, `out/encodeId.cc`); remaining
-  diff is copying `r5 -> r2` in `bf.s` delay slot and two `and #63,r0` instead of `mov #63,r7; and r3,r7`. Ruled
-  out: `+` vs `|`, parenthesisation, `id >>= 6`, bitfields, `-O1`/`-Os`/`-O3`/`-fno-schedule-insns2`.
-- `CValue::CValue(unsigned, unsigned)` (0x80487c0, list ctor): down to 23 of 106 (exact size 106, `out/CValue_listCtor.cc`)
-  with `CValueHeader *h = mHdr; unsigned n = h ? h->size + 8 : 0; memcpy((char *)h + n, ...)` (39/106 with `unsigned
-  zero = 0;` at function top and a `for` loop). Loop body matches byte-for-byte; left are `mov.l r6,@(8,r14)` 2 insns
-  early and `mHdr->size = 4;` before `cmp/hs` instead of in `bt.s`'s delay slot. Ruled out: `static inline` helpers,
-  `while`/`do-while`, local copies of `count`/`elemSize`, `-frerun-cse-after-loop`, `-fno-web`, `-fno-unswitch-loops`,
-  `-fschedule-insns`, `-fno-schedule-insns2`, `-fstrict-aliasing`.
-- `CTextParser::parseList` (0x806bb28) and `parseIdList` (0x806bd70): down from 79/98 and 89/96 to 28 of 102 (with
-  `-fno-rerun-cse-after-loop`, `out/CTextParser_parseList.cc`) and 30 of 98 (default flags, `out/CTextParser_parseIdList.cc`)
-  using early `return -1;` guards and `int n = 0;` after the 3rd `token` call. Left: ours copies `&strtol` to `r12`
-  and puts `t` in `r13`, whereas the original puts `t` in `r11`/`r10`, clobbers `r9` (`&strtol`) with `n = 0`, and
-  reloads `&strtol` into `r13` at loop entry. Ruled out: `while` vs `do-while`, `t[4 + n]` vs `*++q`, `TokList`
-  struct, `-fweb`, `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`.
 - `CInLVM::initializeLVM` (0x8055ac8): `snprintf` in the park draft was missing its first `%s` arg `tok[0]` (5 args:
   `tok[0], tok[1], mVariant, tok[0], user`); fixing that + `-fno-rerun-cse-after-loop -fno-if-conversion
   -fno-cse-skip-blocks` drops it from 212/304 to 41 of 304 (exact size 304, `out/CInLVM_initializeLVM.cc`). Left:
@@ -857,10 +742,9 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `gGyroExternal == 0` arm (144 hw vs 112); `-fno-reorder-blocks` drops to 83 of 110 with `if/else` on `mQ[0]`,
   leaving `&mQ[0..2]` CSE'd into `r6/r7/r3` instead of `@(r0,r4)`. Ruled out: ternary/`if`/`else`, `mQ[4]=mQ[5]=1.0f`,
   `*=`, CSE/web/unswitch/if-conversion/crossjumping flags.
-- `CConfig::convertConfig` (0x806949c),
-  `cfgTrim` (0x806d2c4), `CIOSRoot::start` (0x8048b50), `CInLVM::split` (0x8053e8c), `CDrLogCodec::Begin`
-  (0x8067250), `CDrFrame::convert` (0x8063f6c),
-  `CSensorPhalanx::Mode` (0x8072884), `mcCmdSetLevel` (0x806e22c), `CResMgr::devctl`
-  (0x8082d3c), `CValueQueue::write` (0x808782c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
+- `cfgTrim` (0x806d2c4), `CDrLogCodec::Begin`
+  (0x8067250),
+  `CResMgr::devctl`
+  (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
   `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close their gaps.
 

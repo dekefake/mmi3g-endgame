@@ -1,3 +1,4 @@
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZTV7CParser=0x080934dc _ZN7CParserC2Ev=0x0806ced8 _ZN7CParserD2Ev=0x0806cef0 _ZN7CParserD1Ev=0x0806cf08 _ZN7CParserD0Ev=0x0806cf20 _ZTV10CPreParser=0x080934f4 _ZN10CPreParserC1Ev=0x0806cf3c _ZN10CPreParserD1Ev=0x0806cf5c _ZN10CPreParserD0Ev=0x0806cf74 _ZTV11CTextParser=0x08092eb0 _ZN11CTextParserC1EiiPKcS1_=0x0806b814 _ZN11CTextParserD1Ev=0x0806b8b4 _ZN11CTextParserD0Ev=0x0806b92c */
 #include <stdio.h>
 #include <stdlib.h>
@@ -169,6 +170,63 @@ int CTextParser::parse7(int *t, char *s)
         return -1;
     t[7] = strtol(p, &end, 0);
     return -1;
+}
+
+int CTextParser::parseList(int *t, char *s)
+{
+    char *end;
+    int r = -1;
+
+    if (s == 0)
+        return r;
+    char *p = mPre.token(s, " ,{", 0);
+    if (p == 0)
+        return r;
+    t[1] = strtol(p, &end, 0);
+    p = mPre.token(0, " ,{", 0);
+    if (p == 0)
+        return r;
+    t[2] = strtol(p, &end, 0);
+    int n = 0;
+    p = mPre.token(0, " ,{", 0);
+    int k = 3;
+    while (p != 0) {
+        r = 0;
+        t[++k] = strtol(p, &end, 0);
+        p = mPre.token(0, " \t{},", 0);
+        if (++n > 0xfff)
+            break;
+    }
+    t[3] = n;
+    return r;
+}
+
+int CTextParser::parseIdList(int *t, char *s)
+{
+    char *end;
+    int r = -1;
+
+    if (s == 0)
+        return r;
+    char *p = mPre.token(s, " ,{", 0);
+    if (p == 0)
+        return r;
+    t[1] = strtol(p, &end, 0);
+    p = mPre.token(0, " ,{", 0);
+    if (p == 0)
+        return r;
+    t[3] = strtol(p, &end, 0);
+    int n = 0;
+    p = mPre.token(0, " ,{", 0);
+    int k = 3;
+    while (p != 0) {
+        t[++k] = strtol(p, &end, 0);
+        p = mPre.token(0, " \t{},", 0);
+        if (++n > 0xfff)
+            break;
+    }
+    t[2] = n;
+    return r;
 }
 
 int CTextParser::parsePair(int *t, char *s)

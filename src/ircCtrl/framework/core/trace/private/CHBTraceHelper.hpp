@@ -10,6 +10,7 @@
 #include "framework/core/trace/private/CHBTraceScopeManager.hpp"
 #include "framework/core/trace/private/IHBTraceChannel.hpp"
 
+class CHBTraceCommand;
 class IHBTracePersistence;
 
 class CHBTraceHelper
@@ -73,6 +74,14 @@ private:
     static void sendToConsole(tTraceMessageInfo const& msgInfo);
     static void sendToSysLog(tTraceMessageInfo const& msgInfo);
     static void sendToKernelTrace(tTraceMessageInfo const& msgInfo);
+    static void sendToNowhere(tTraceMessageInfo const& msgInfo);
+    void handleCommand(UInt32 command, UInt32 value);
+    void callCallback(CHBTraceCommand const& command);
+    void sendProcessInfo();
+    void sendScopeList();
+    void sendCallbackCount();
+    void sendCallbackList();
+    void reloadPersistence();
     void setHandler(UInt8 mediaType, tMessageFunction pFunction, char const* pName);
     static char const* getPrefix(HBTraceTypes::SubType const subType);
     bool const isConnected() const;
