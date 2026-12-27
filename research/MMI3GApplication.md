@@ -4316,10 +4316,8 @@ Differences are the number of instructions of the best draft that differ. The fl
   references, pointer forms, loop forms, all flag sets.
   Draft `out/drafts/08ed96dc.cc`. Ours is reload's displacement split (`0xfc + 40`), chosen because the loaded name is in `r0`; the original loads it
   into `r1` and has `r0` free for the index. Also ruled out: a volatile name local, the name local used in the tests or in the assignment.
-- `08f45d38`, `08f46bd8`, `08f47438` (`SotTriangleSubstitution`: tracer, five points, first and last index; replaces a run of way points by one
+- `08f46bd8`, `08f47438` (`SotTimeReducer`: tracer, five points, first and last index; replaces a run of way points by one
   corner): the code is complete.
-  - `08f45d38` (37 lines, registers only): the products are compared as `long long` locals, the limit is a `long long` local set before them, and
-    `deltaX`, `deltaY` are declared before the direction bits. The original has the deltas in `r2`/`r3` and the right product in the limit's `r8`/`r9`.
   - `08f46bd8`: products through an inline `long long` multiply, the difference of the cross products passed to it twice. The original spills the
     first product to the stack before it adds the second. Ruled out: named parts, `+=`, argument orders.
   - `08f47438` (19 lines): the zero that widens the square root is set in `r8` before the call. Ruled out: result variables, `long long` scales, all flag sets.

@@ -15293,3 +15293,10 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   null tests one by one (`respIntegrityVersionRead`: the value, not the list entry).
   A pointer read through an accessor that returns it has the hint too; `int isEmpty() { return image() == 0; }` does not
   (`CGMapNameLine::releaseImages`).
+
+## One variable for several values (08f45d38)
+
+- A register that nothing uses, with every later register shifted by one, can be the trace of a reused variable: `SotWayPoint *wayPoint` declared
+  once for three loops crossed a call in the first, so it owned `r8` in the last too, where reload replaced its only use by `r0`.
+- Two values that sit in the same register pair at different times (`limit` and the right product in `r8`/`r9`) were one `long long` variable set
+  twice; separate variables get separate pairs.
