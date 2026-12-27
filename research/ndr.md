@@ -582,12 +582,12 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   search loop: life analysis moves our `d = delim` below `found = 0`, which swaps r1 and r2 of the pointer and the
   character; the second, identical loop matches. Loop forms, compare order and single flags tried.
 - `COutDeadReckoning::notify` (0x8063944, draft
-  `src/ndr/park/COutDeadReckoning_notify.cc`): 404 of 606 (the original is 592). It needs
-  `-fno-rerun-cse-after-loop` (the `get` buffers are read back through `@(r0,r14)`) and the operation-mode and
-  command values as `unsigned` in `switch`es, with `0x20318` before `0x20319` (their 8-byte locals get the frame
-  slots 0x378/0x380 in that order). Left: both `unknown` `debugErr` calls reload the value and share one block in
-  the original; ours passes the switch register whenever the default comes first and the shared copy lands on the
-  other side otherwise. All case orders of both inner switches and of the outer one tried.
+  `src/ndr/park/COutDeadReckoning_notify.cc`): 383 of 608 (the original is 592; 207 when aligned). It needs
+  `-fno-rerun-cse-after-loop`, each `CDrCmd` built by its constructor inside its case, and the default first in both
+  inner `switch`es. Left: both `unknown` `debugErr` calls reload `m.value` from the frame and share one block in the
+  original, ours pass the switch register (`volatile` reloads but stops the cross-jump; casts, `int debugErr`, extra
+  labels on the default and single flags tried); 0x20289 forms `&c.len` on its own before the call; the block order of
+  the 0x70000003 type cases (original: char, int, ushort, short, uchar, isTrue) and OFF_ROAD ahead of them.
 - `CDrCore` (0x8081658-0x8081b04, C++; draft `src/ndr/park/drcore.cc`): a table of 256 channel pointers (`prev`
   buffer, length, counter, period) that delta-codes each log stream against the previous one. `drCoreRun`
   (0x8081658, `LogStream` from `logstream.c`) 168 of 256: the header length is set as `n = 2; if (nbits == 7) n =
