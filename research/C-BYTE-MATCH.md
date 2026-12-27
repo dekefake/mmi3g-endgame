@@ -13590,3 +13590,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `found:` keeps `bt found; bra top`; `break` or a store in front of the `goto` turns it into `bf top`.
 - **A `short` counter read again after unrelated stores**: read it through `short *count = &p->m_count` for the first uses
   and through an inline `readCount(&p->m_count)` in the loop condition. The plain member is read once for all of them.
+- **`-fno-gcse` in the xaclib**: a byte that is extended twice (`extu.b r2,r4` in a loop, `extu.b r2,r8` behind it) where
+  ours extends it once, and a local read again through its pointer in an inline function, mean the file was built without
+  gcse. Try the flag on every xaclib draft that shares such a value.

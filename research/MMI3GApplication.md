@@ -4129,8 +4129,6 @@ Lines that differ in the best draft are in brackets.
   Integer types, byte offsets, a `switch` on the kind and a pointer to the entries ruled out.
 - `082785b0` (90): the variadic trace; the original builds the argument list after the first trace call and keeps the pointers to the saved
   float registers unmerged. `va_start` first, an inner scope and `-fno-optimize-sibling-calls` tried.
-- `0827735c` (189): decoder of coded names, an inline `short` function with the reader (20 bytes) and count of the caller; the original
-  keeps the data pointer in `r4` and reads the number from `r5` throughout.
 - Drafted without finding the cause: `08281754` (7), `0828b128`, `0828f8d4`,
   `0827e810` (9), `082724a0` (17),
   `082721cc` (19), `08272548` (15, `xacPreviousOffset`: only registers; `next` gets a caller-saved register ahead of the two pointers of the inlined block index reader, more references to those pointers give `r8` as in the firmware), `08285f40` (26).
