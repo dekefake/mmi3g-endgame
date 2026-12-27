@@ -6,6 +6,7 @@
 #include "CMediaQuery.h"
 
 struct STimerEvent;
+struct SDriveModel;
 
 struct SMediaEntry {
     SMediaEntry();
@@ -191,7 +192,9 @@ public:
     void onMediaStoreEvent(const struct SMediaStoreEvent &event) __asm__("FUN_0879d42c");
 
 protected:
-    char m_36[56 - 36];
+    char m_36[48 - 36];
+    SDriveModel *m_internalDrive;
+    SDriveModel *m_externalDrive;
     CMediaStore *m_mediaStore;
     CPMMEMediaBaseModel *m_mediaModel;
     char m_64[84 - 64];

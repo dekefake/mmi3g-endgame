@@ -10538,6 +10538,7 @@ split src/MMI3GApplication/most/CPhonebookDeviceBlock.cc
 split src/MMI3GApplication/most/CRACFunctionBlock.cc
 split src/MMI3GApplication/most/CNavRecordLists.cc
 split src/MMI3GApplication/mme/CMixerGraph.cc
+split src/MMI3GApplication/mme/CPMMEPlayerPresCtrl_constructor.cc
 split src/MMI3GApplication/most/CMostMethoddf3.cc
 split src/MMI3GApplication/most/CRPMLogDevRangesStaticInit.cc
 split src/MMI3GApplication/tuner/CTVTunerPresCtrl_ctor.cc
