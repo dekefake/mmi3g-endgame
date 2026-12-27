@@ -14965,3 +14965,6 @@ source indexes with the variable although its value is known there (`if (i == 2)
 - **`mov #1,rA; mov r0,rB; xor rA,rB; ...; tst rB,rB`, no `extu.b`, on a `bool` call whose temporaries die before the test**: `const int isOther = (a == b) ^ 1; if (isOther)`.
   With the `^ 1` inside the `if` the byte is widened again. The two registers that looked swapped over 300 instructions around it came right with it: finish
   the one small structural spot before anything else, however far away it looks (`CASWDLFileCopyThread::nextModule`, 61 to 0).
+- **A spilled parameter loaded ahead of stores that ours puts first** (`mov.l @(24,r14),r5` before three `mov.l r10,@(n,r3)`): the scheduler saw no conflict, because
+  the stack slot of a read-only parameter counts as unchanging. Declare it as a reference (`CGMapRenderer &renderer`) or `*const`. No other rewrite of the
+  statements around it has that effect (`CGMapView::CGMapView`, 17 to 0).
