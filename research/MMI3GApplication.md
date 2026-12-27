@@ -3300,8 +3300,6 @@ Parked:
 ## HDD manager, wave player, time and map view (0x08530000-0x0855ffff, `hdd/CHddMgr*`, `waveplayer/`, `ndr/`, `tmc/`, `mapviewer/`, `iconrenderer/`)
 
 - Parked:
-  - `0854c6ec` (`CHBGWavePlayer::fillContinous`): only `r9` (`this`) and `r10` (sample byte count) are swapped. Ruled out:
-    size types, scopes and arithmetic forms, stream and synthesizer references, setters.
   - `0854e22c` (`CHBGWavePlayer` play loop, 78 lines): the original loads the retry function's address at each call and
     computes the job base before the `isEnabled` test; ours keeps the address in `r13`. Ruled out: loop forms, gcse and
     loop flags. Retry: the original is 4 bytes longer. Its base `this + 0x1fc` for the buffer and its size sits in `r11`,
@@ -3310,10 +3308,6 @@ Parked:
     indexes it in every pass. So something ahead of the trace test already addresses the buffer. Ruled out for the scan:
     a words pointer local (80), a separate index (77, right length, but the retry counter then goes to the stack and
     `setUp` to `r13`), a `break` body (97 and 118), `while`, an empty block, a count local (101), `sizeof(int)`.
-  - `0854c6ec` retry: only the allocation order of `this` against the configuration base and the size differs; the
-    original gives `this` the lower register. Ruled out: branch weights on all eight conditions, `const` parameter and
-    size, declaration order of result and trace, a `written` local, a `self` local, the wave branch as an inline
-    helper (115).
   - `085490b4` (`CGWavePlayerDevImpl::buildMOSTStopMsg`, 30 lines): the original keeps the data length and the request's
     timeout 0 in `r2` and builds the fblock address in `r3`; ours has them the other way round and loads the 0 late. Ruled
     out: locals for length, timeout and address, their types, inline wrappers and derived request/header classes, and on

@@ -13587,3 +13587,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `this` and another long-lived value swapped although every branch weight leaves them so: check the priorities in the
   `.lreg`/`.greg` dumps for a third pseudo that shares the other's register. An extra `result = 0;` in both arms of a later test
   gave `result` its eighth reference (`floor_log2` 3), so it was allocated before `this` (`CHBGWavePlayer::validate`).
+- `x() + x()` for an inline getter keeps a separate load that `x() * 2` merges before allocation; it changes the registers of the
+  whole function even though the code is the same `add rN,rN` (`CHBGWavePlayer::fillContinous`).
