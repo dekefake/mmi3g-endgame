@@ -40,8 +40,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   build reads flags from the unit's `layout/ndr.cobjects` line, `ndrcheck.py` from its `cflags` comment: change both. List entries have constructors:
   `Entry e(key, obj)` and `Entry e(mData[n])` give the store order that separate member assignments do not.
 - `-fno-rerun-cse-after-loop` is the whole project's flag: every unit matches with it except one function each in `CDiagState.cc`,
-  `CHfsDevice.cc` and `CIOSRoot.cc` (0x80886ec, 0x808453c, 0x8048e1c). Use it for every parked function; most drafts here were tuned
-  without it, so a plain rewrite does better than the draft. An address loaded again in or behind a loop is its sign.
+  `CHfsDevice.cc` and `CIOSRoot.cc` (0x80886ec, 0x808453c, 0x8048e1c). An address loaded again in or behind a loop is its sign.
 - `tools/ndrcheck.py <source>` compiles a source as the build does and compares every `FUN_` with the firmware,
   pool words and string literals included (`--dis FUN_x`: ours left, firmware right).
 
@@ -134,8 +133,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   (+0x450) and a `CGpsState` (+0x600). `reconstruct` loads a type-10 value, reads the kind and calls the
   decoder slot for kinds 1-5, 21, 22 and 28; each decoder reads big-endian fields and updates member values.
   The kind 4/21 decoder (`replayCh5`, 0x805381c) dispatches with a `switch` on `mKind` (an `if` chain lets cse
-  derive 0x24c from the 0x23c base register) and reads the UBX header bytes through an inline `readU8`. The kind
-  28 decoder (0x8052e1c) is parked (see Parked).
+  derive 0x24c from the 0x23c base register) and reads the UBX header bytes through an inline `readU8`.
 - `CIOSRoot` (`CIOSRoot.cc`) starts and stops the `CTimeAccess` object (id 0x70000003, a `CContainer` plus
   `CThreadOwner`) and its thread supervision (+0x118); the started flag is +0x210. `CThreadSupervision`
   (`CThreadSupervision.cc`, its own unit with its `TList` copy, class info named "CThreadInfo") is a `CContainer` plus
@@ -184,7 +182,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `TList<CIOSObject *>` (+108, `CInLVM.cc`'s copy), the handle count and size (+136), ten read handles and the write
   index (+144), ten read positions (+188), a `CMutex` (+228) and two 84-byte blocks. Its `new CValue` tests the
   result before the constructor: the source declares `void *operator new(unsigned) throw();` (the firmware's
-  `operator new` was `throw()`), which also explains the parked `CIDNodeList::add`.
+  `operator new` was `throw()`).
 - NavLibs (`0x807d040`-`0x8081600`) is the Sensors 4.2.0 and Util library that vdev-flexgps links in a later
   version (`src/vdev-flexgps/Sensors`, `navlibs-util`): start from those sources, but RMC/GGA/GSV parsing differs.
   It was linked with `--gc-sections`, so a constructor or destructor has only its used clone. `navutil.cc` holds the
@@ -343,14 +341,8 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `newType()` (counter 0x80994c8). Most of them start four bytes before the entry `ndr.bodies` had (its pool's
   `0xffff` load and `mov r4,r0` were an orphan range of the `_GLOBAL__I`).
 
-## Parked
+## Classes and helpers
 
-A draft named here as `src/ndr/park/<file>` is the function as it scored, to paste into its unit (the
-`asmtree-syms` line goes into the unit's own); entries without one keep only the note.
-
-
-- `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
-  returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
 - There is no `COutNavCore` class: `OutNavCore` is the name the startup function (0x804ba28) gives a `COutBase`
   object, whose handler prints the `COutNavCore` messages. ndr has no fusion, odometry or map-matching classes
   (navcore does that); its computation side is the `CProcessCh5*`/`CProcessGPS*` processors.
@@ -363,15 +355,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
 - `CMutex::init` (0x80822e8, empty) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
 - `GpsNormalizer::navTimeutc` is in its own file because `handleNav` picks r7 for one tail call with it in the unit.
-- The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 4 of 222 with the `switch` in the order 0, `default`, 1, the high
-  nibble arm first and `n++` ahead of the store. Left: the two flags of the first `' '`/`'\b'` test have r3 and r5 swapped, so the original
-  used r3 for something before it. Declaration orders, `c`'s type and scope, forms of the `case 0` body, `break` for `continue` and
-  inline helpers tried. Also ruled out: `goto` forms of the arms and copies of the parameters. In a rename replay r3 is either
-  taken by a chain of the entry block that later vanishes, or the second flag has it before renaming. Dead statements at every position
-  (1278 variants) and 6000 mixes of `case 0`, flag test and `c` forms give nothing either.
-  Nor do 86 single compiler flags, 2100 `isBlank` helper forms and 12,900 mixes over the whole function. A repeated term (`(c == ' ') | (c == '\b') | (c == ' ')`)
-  gives 2 of 222, but the result then sits in r3 instead of r5. The rename dump needs the `'\b'` flag in r3 before renaming: something takes r2 across that
-  block and vanishes later.
 - `CDrCore` (0x8081658-0x8081b04, C++): a table of 256 channel pointers (`prev`
   buffer, length, counter, period); `run` delta-codes each log stream (`LogStream` from `logstream.c`) against the previous one.
 - `COperator` (`CDiagState.cc`, vtable 0x8097af8, a `CComponent`) evaluates an operator list: operands and

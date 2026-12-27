@@ -15478,3 +15478,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   statement, not for all at once.
 - A `const` local array filled by stores (`const unsigned char b[9] = {10, 0, 0, 0, 1};`) gives its stores a read-only
   `MEM_EXPR`; sched2 then keeps the byte stores behind the clearing stores in another order than for a non-const array.
+- **A search that scores only the whole function hides the cause**: `cfgEscape` (ndr `cfgtoken.c`) stayed at two swapped registers through
+  21,000 forms. Logging every variant that had the right register pair in the wrong block, however bad the rest, showed the one
+  thing they shared (`case 1` ahead of `default`) within a minute; a second change (a `char c` per case instead of one for the
+  function) was needed at the same time, so no single change to the draft showed anything. Try the plain source order (cases in
+  numeric order, `default` last, locals in their block) before the order of the firmware's blocks: bb-reorder moved them.
