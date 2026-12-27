@@ -418,12 +418,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CIDNodeList` (`CHfsNodes.cc`, a singleton list of `CIDNode`s linked through +20): `add` (0x8085ab0) tests the
   `new` result (`_Znwj`) and lays the constructor call out of line, which a plain `new` does not give (a `throw()`
   class `operator new` 32 of 60, explicit placement under `__builtin_expect(p != 0, 0)` 10 of 66).
-- `hfs configure` (0x8083dd8, `parseConfig(dpp, file)`, draft `CResMgr_parseConfig.cc`): reads the HFS id file
-  (`<id> <path> [A|B|C[U]|F|L[U]|S[U]|x] [+][W]`), adds each id to the tree 0x80a3d10, then attaches
-  `/dev/ndr/name`, `/id`, `/debug/name` and `/debug/id` and registers "hfs-dump". 6 of 930, all in the letter
-  `switch`: the original has the `A` body next to the join with its pointer in `r3` and `x` in `r6`, ours the other way
-  round (`x` before `A`), or the registers right and `x` next to the join (`A` before `x`). All case orders, `p++`
-  before and after the type, `default` labels and nested forms tried. `hfsLog` must return `int`, `traceOut` `void`.
 - `CResMgr`: `devctl` (0x8082d3c, dcmds 0xc0040502-0xc004050a on the IOS singleton 0x8049ea8 and a stack `CTransTel`,
   vtable 0x8090ee8, ctor 0x8064a00, dtor 0x8064a24): 59 of 438; the shapes are the `(buf != 0 && n > 0) != 0`
   test, each `CTransTel` call chain as one expression (`CIOS::instance()->iosRead(t.id(), t.type(), t.len(),

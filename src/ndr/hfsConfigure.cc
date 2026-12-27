@@ -1,4 +1,12 @@
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/dispatch.h>
+#include <sys/iofunc.h>
+#include <sys/resmgr.h>
+#include <sys/slog.h>
+
 struct NodeInfo {
     int flags;
     int a;
@@ -13,7 +21,6 @@ public:
 
 void traceLevel(int module, int level) __asm__("FUN_0806eed0");
 void traceOut(int module, int kind, const char *fmt, ...) __asm__("FUN_0806ee38");
-int hfsLog(int module, int kind, const char *fmt, ...) __asm__("FUN_0808ac00");
 void registerCommand(const char *name, void (*fn)(), const char *desc) __asm__("FUN_0806d4a4");
 void hfsDump() __asm__("FUN_0808451c");
 int hfsOpenNameText() __asm__("FUN_08084b8c");
@@ -46,6 +53,8 @@ typedef int (*CloseFn)(resmgr_context_t *, void *, RESMGR_OCB_T *);
 typedef int (*NotifyFn)(resmgr_context_t *, io_notify_t *, RESMGR_OCB_T *);
 typedef int (*UnblockFn)(resmgr_context_t *, io_pulse_t *, RESMGR_OCB_T *);
 
+void parseConfig(dispatch_t *dpp, const char *file) __asm__("FUN_08083dd8");
+
 static inline int isPath(const char *q)
 {
     while (((unsigned char)(*q - 'a') < 26 || (unsigned char)(*q - 'A') < 26) != 0) {
@@ -66,10 +75,12 @@ static inline int addId(const char *name, int id, int flags, int a, int type)
         return 0;
 
     NodeInfo info;
-    info.b = a ^ 1; info.flags = flags; info.a = 0;
+    info.b = a ^ 1;
+    info.flags = flags;
+    info.a = 0;
     int ok = hfsTree.insert(id, name, info, type);
     if (ok == 0)
-        hfsLog(20001, 3, "hfs configure : Can not add ID %8.8ld %s\n", id, name);
+        slogf(20001, 3, "hfs configure : Can not add ID %8.8ld %s\n", id, name);
     else
         traceOut(75, 2, "Add ID 0x%8.8lx %s\n", id, name);
     return ok;
@@ -83,11 +94,12 @@ void parseConfig(dispatch_t *dpp, const char *file)
     if (file != 0) {
         FILE *fp = fopen(file, "r");
         if (fp == 0) {
-            hfsLog(20001, 1, "hfs configure : Couldn't open %s for read\n", file);
+            slogf(20001, 1, "hfs configure : Couldn't open %s for read\n", file);
         } else {
             while (!feof(fp) && fgets(line, 1000, fp) != 0) {
                 int type = 9;
-                int flags = 0; int a = 0;
+                int flags = 0;
+                int a = 0;
                 p = line;
                 while ((*p != 0 && *p != '\n') != 0 && *p != '\r') {
                     if (*p == '\t')
@@ -115,7 +127,6 @@ void parseConfig(dispatch_t *dpp, const char *file)
                         p++;
                         base = 8;
                         break;
-
                     }
                 }
                 long id = strtol(p, &p, base);
@@ -128,58 +139,52 @@ void parseConfig(dispatch_t *dpp, const char *file)
                     *p++ = 0;
                     while (*p == ' ')
                         p++;
-                    switch (*p) {
-                    case 'B':
-                        p++;
-                        type = 2;
-                        break;
-
-
-                    case 'C':
-                        p++;type = 0;
-                        if (*p == 'U') {
+                    for (;;) {
+                        switch (*p) {
+                        case 'B':
                             p++;
-                            type = 1;
+                            type = 2;
+                            break;
+                        case 'C':
+                            p++;
+                            type = 0;
+                            if (*p == 'U') {
+                                p++;
+                                type = 1;
+                            }
+                            break;
+                        case 'F':
+                            p++;
+                            type = 7;
+                            break;
+                        case 'L':
+                            p++;
+                            type = 5;
+                            if (*p == 'U') {
+                                p++;
+                                type = 6;
+                            }
+                            break;
+                        case 'S':
+                            p++;
+                            type = 3;
+                            if (*p == 'U') {
+                                p++;
+                                type = 4;
+                            }
+                            break;
+                        case 'A':
+                            p++;
+                            type = 8;
+                            break;
+                        case 'x':
+                            p++;
+                            type = 9;
+                            goto typed;
                         }
                         break;
-
-
-                    case 'F':
-                        p++;
-                        type = 7;
-                        break;
-
-
-                    case 'L':
-                        p++;type = 5;
-                        if (*p == 'U') {
-                            p++;
-                            type = 6;
-                        }
-                        break;
-
-
-                    case 'S':
-                        p++;type = 3;
-                        if (*p == 'U') {
-                            p++;
-                            type = 4;
-                        }
-                        break;
-
-
-                    case 'x':
-                        p++;
-                        type = 9;
-                        break;
-
-                    case 'A':
-                        type = 8;
-                        p++;
-                        break;
-
-
                     }
+                typed:
                     while (*p == ' ')
                         p++;
                     unsigned char done = 0;
@@ -196,13 +201,12 @@ void parseConfig(dispatch_t *dpp, const char *file)
                             flags = 1;
                             done = 0;
                             break;
-
                         }
                     }
                     while (*p == ' ')
                         p++;
                     if ((*p != 0 && *p != '#') != 0) {
-                        hfsLog(20001, 3, "hfs configure : Can not add ID %8.8ld %s : unexpected extra data %s\n", id, name, p);
+                        slogf(20001, 3, "hfs configure : Can not add ID %8.8ld %s : unexpected extra data %s\n", id, name, p);
                         continue;
                     }
                 }
