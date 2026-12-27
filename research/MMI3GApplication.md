@@ -3260,9 +3260,6 @@ Parked:
 - Parked:
   - `09028df8` (`CGIrcFileContents` constructor): only the registers of the descriptor, size and count rotate.
     The count must outrank the descriptor and the size; retry and loop forms give identical code.
-  - `0903b628` (`CGAllocLogDevCtrl::processExtAllocateResult`): `r8` and `r11` swap, the original takes the address of the
-    channel list before `allocateDone`; aliases of list and payload, inline values and 24 local types tried. Its siblings are
-    in `most/CGAllocLogDevCtrlResult.cc`.
 
 ## Bluetooth handset, diagnosis and MOST device APIs (0x08fc0000-0x08feffff)
 
