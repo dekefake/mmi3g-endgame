@@ -3723,8 +3723,17 @@ yy_current_buffer 0809f460
 yy_hold_char 080a1330
 yy_init 0809f468
 yy_n_chars 080a1334
+yycheck 08098f8e
+yydefact 08098f58
+yydefgoto 08098f18
 yyin 0809f45c
+yypact 080990ac
+yypgoto 08098f24
+yyr1 08098f30
+yyr2 08098f44
+yytable 08098f78
 yytext 080a1328
+yytranslate 08098fa4
 _GLOBAL__D__Z14getFpgaVersionj 080529f8
 _GLOBAL__D__Z15getServiceCountv 08045260
 _GLOBAL__D__ZN14CGProgressCtrlC2Ei 08072ef0
@@ -3789,6 +3798,7 @@ _Z13getBlockedIDsv 0805f504
 _Z13getMountFlagsbbbb 08080ec0
 _Z13getProxyTableRi 08044250
 _Z13getThreadInfot 0804722c
+_Z13metaInfoErrorPKc 0807628c
 _Z13parseMetaInfoP20CASWDLMetaInfoParser 080801f8
 _Z13remountDeviceRK10CSwdlMountb 08081014
 _Z13retryOpenFilePKcS0_ 0807b60c
@@ -6396,6 +6406,9 @@ source src/MMI3GEmergencyApp/swdl/SwdlRetry.cpp
 defines _Z13retryOpenFilePKcS0_ _Z14retryCloseFileP6_Filet _Z13retrySeekFileP6_Filetii _Z13retryTellFileP6_Filet
 defines _Z14retryFlushFileP6_Filet _Z10retryClosei _Z10retryMountPKcS0_iS0_PKvi _Z18retryMakeDirectoryPKcj
 defines _Z10retryChmodPKcj _Z9retryStatPKcP4stat _Z9retryTelli _Z11retryRemovePKc _Z11retryRenamePKcS0_
+source src/MMI3GEmergencyApp/swdl/metaInfoGrammar.cpp
+defines _Z13parseMetaInfoP20CASWDLMetaInfoParser
+_ZN11CSwdlStringC1Ev 080801e4
 source src/MMI3GEmergencyApp/swdl/metaInfoScanner.cpp
 defines _Z20yy_load_buffer_statev _Z20resetMetaInfoScannerv _Z15yy_flush_bufferP15yy_buffer_state
 defines _Z14yy_init_bufferP15yy_buffer_stateP6_Filet _Z14yy_fatal_errorPKc _Z16yy_create_bufferP6_Fileti

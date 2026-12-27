@@ -368,5 +368,6 @@ split src/MMI3GEmergencyApp/swdl/SMetaInfoImage.cpp
 split src/MMI3GEmergencyApp/swdl/SSwdlProgressState.cpp
 split src/MMI3GEmergencyApp/swdl/SWDLMountHelper.cpp
 split src/MMI3GEmergencyApp/swdl/SwdlRetry.cpp
+split src/MMI3GEmergencyApp/swdl/metaInfoGrammar.cpp
 split src/MMI3GEmergencyApp/swdl/metaInfoScanner.cpp
 split src/MMI3GEmergencyApp/systemconfig/HBEmergencySystemConfig.cpp

@@ -63,17 +63,21 @@ Int32 parseMetaInfo(CASWDLMetaInfoParser* pParser)
     yyval = "";
     yystate = 0;
     yyerrstatus = 0;
-    yynerrs = 0;
     yychar = YYEMPTY;
-    yyssp = yyss;
-    yyvsp = yyvs;
+    yyssp = yyss - 1;
+    yyvsp = yyvs - 1;
+    for (int i = 0; i < 1; ++i)
+    {
+    }
+    yyssp++;
+    yyvsp++;
+    *yyssp = yystate;
     goto yysetstate;
 
 yynewstate:
-    yyssp++;
+    *++yyssp = yystate;
 
 yysetstate:
-    *yyssp = yystate;
     if (yyssp >= yyss + yystacksize - 1)
     {
         YYSTYPE* yyvs1 = yyvs;
