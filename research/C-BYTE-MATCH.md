@@ -14719,3 +14719,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   the other zeros for cse because it is used last (`Svox_LoadLingware`, `Search_Run`, both to 0 at once).
 - Three zero stores with the zero in the wrong scratch register: look at the member types. A pointer member next to two `int` ones changes the schedule
   and the register (`STTS_PlayFile`).
+- **All entry zeros of an inlined helper stored from a scratch register while a callee-saved register is zeroed among them**: reload takes any register
+  that already holds the constant, so the callee-saved variable's `= 0` stands after all the spilled ones in the source. If that register then goes into
+  a later call as a `0` argument, it is a result variable that is set to 0 at the top and assigned from calls (`res = 0; ... res = getNext(...)`); keep the
+  other error code uninitialised. A `void *` for one of the address-taken locals moved the last store (`prompterInit`, 48 to 0).
+- An empty string that is loaded at each call although a callee-saved register is free: `const char *empty = "";` next to the other constants at the top
+  of the block, used for all of them (`DsrF_Initialize`, 17 to 0 after five parked rounds).

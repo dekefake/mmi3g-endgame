@@ -196,6 +196,7 @@
 08057d80 src/SSSProcess/prompter/prompterReceiveCtrlMsg.c
 080584cc src/SSSProcess/prompter/prompterInitConceptPrompting.c
 080587d8 src/SSSProcess/prompter/prompterSetPromptInstancesInComp.c
+0805963c src/SSSProcess/prompter/prompterInit.c
 0805a150 src/SSSProcess/prompter/OTD_ReadTypeValue.c
 0805b004 src/SSSProcess/prompter/prompterSetErrorAndSendResp.c
 0805b098 src/SSSProcess/prompterSendPlayTTSWaitDomainResp.c
@@ -963,6 +964,7 @@
 080abb38 src/SSSProcess/starrec/DsrLists_Free.c
 080abcd4 src/SSSProcess/starrec/DsrLists_Create.c
 080abf04 src/SSSProcess/starrec/DsrF_FreeBuffers.c
+080ac104 src/SSSProcess/starrec/DsrF_Initialize.c
 080ad090 src/SSSProcess/starrec/DsrF_StartRecog.c
 080ad894 src/SSSProcess/starrec/DsrF_AbortRecog.c
 080ad950 src/SSSProcess/starrec/DsrF_SetData.c
