@@ -4565,9 +4565,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## Map tiles (0x9254000-0x926ffff, `mapviewer/`)
 
-- `0926a54c` (`CGMapStyleStreet::nameOffset`: anchor `if` chain, 16 the
-  text's bottom, 24 half the line width, 40 offset plus half the line width, 32 the offset): in the third case the halved width is
-  computed in `r0` instead of `r1`. Ruled out: named widths and offsets, a shared local, inline helpers.
 - `092695e0` (`CGMapStyleStreetRules::add`): same instructions and size; for each `mask` bit `first = 0; last = maximum; if (bit)
   first = last = field`, then eight nested loops, the outer one on `firstClass` itself; the single rule call (`mask & 63 == 63`) is the
   `else` branch. The firmware stores `m_count - 1` at once, ours keeps it in `r9`, which shifts the constants from `r1`/`r2`. Ruled
