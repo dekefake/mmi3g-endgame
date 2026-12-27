@@ -66,3 +66,4 @@ split src/dev-mv2trace/messagePost.cc
 0804d260 libgcc34:divdi
 0804d300 libgcc34:udivmoddi4
 0804d300 libgcc34:clz .rodata=0804ed9c
+0804d160 $GCC_3_3_QNX_SRC/libstdc++-v3/libsupc++/pure.cc .rodata.str1.4=0804ed80 -gcc=q3.3 -Isrc/ndr/supc++ -I$GCC_3_3_QNX_SRC/libstdc++-v3/libsupc++ -I$CC/include -O2 -fno-delayed-branch -fPIC -weak=__cxa_pure_virtual
