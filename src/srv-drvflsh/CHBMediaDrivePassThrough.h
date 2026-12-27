@@ -38,6 +38,8 @@ public:
     }
 
 private:
+    static const unsigned char mCdbLength;
+
     void initPassThroughStructure();
 
     unsigned int mSenseSize;

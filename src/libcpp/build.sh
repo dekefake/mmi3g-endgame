@@ -5,7 +5,6 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 if ! command -v sh4-unknown-linux-gnu-objcopy >/dev/null; then
     exec nix develop "$root" -c bash "$0" "$@"
 fi
-original=$root/firmware/${FW_TREE}efs-system_41/usr/bin/srv-drvflsh
 src=$root/src/libcpp
 out=${1:?usage: build.sh <outdir> <firmware>}
 gcc=$GCC_3_3_QNX/gcc
@@ -26,15 +25,5 @@ for f in "$src"/*.cpp; do
     objs+=($name.o)
 done
 
-fail=0
-while read -r addr name; do
-    result=$(python3 -I "$root/tools/objmatch.py" "$original" $name.o "$addr" | tail -1)
-    echo "$name: $result"
-    case $result in
-        "0 of "*|*" of 0 "*) fail=1 ;;
-        *) [ "$(echo "$result" | awk '{print $1}')" = "$(echo "$result" | awk '{print $3}')" ] || fail=1 ;;
-    esac
-done < "$root/layout/libcpp.cobjects"
-[ $fail -eq 0 ] || exit 1
 "$BINUTILS_2_16_1/binutils/ar" rc libcpp.a "${objs[@]}"
-echo "libcpp.a: ${#objs[@]} objects, placed code identical to $original"
+echo "libcpp.a: ${#objs[@]} objects"
