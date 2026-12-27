@@ -113,7 +113,9 @@ while read -r addr src rest; do
         wait -n
         jobs=$((jobs - 1))
     fi
-    names+=("c/c_$addr.cplace")
+    name=c_$addr
+    [ "$addr" != 00000000 ] || { name=${src##*/}; name=c_new_${name%.*}; }
+    names+=("c/$name.cplace")
     compile "$addr" "$src" "$rest" < /dev/null &
     jobs=$((jobs + 1))
 done < "$cobjects"
