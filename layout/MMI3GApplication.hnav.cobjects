@@ -6071,6 +6071,7 @@ split src/MMI3GApplication/nav/xacTableCursor.cc
 split src/MMI3GApplication/nav/CNavCriteriaList.cc
 split src/MMI3GApplication/nav/CNavLocationTracer.cc
 split src/MMI3GApplication/nav/cdmRingBuffer.cc
+split src/MMI3GApplication/nav/cdmRingBuffer_create.c
 split src/MMI3GApplication/nav/navBlockText.cc
 split src/MMI3GApplication/nav/navPortIds.cc
 split src/MMI3GApplication/nav/CMostBuffer.cc
@@ -6085,6 +6086,7 @@ split src/MMI3GApplication/nav/CCdmFileSystemAccess.cc
 split src/MMI3GApplication/nav/cdmAcline.cc
 split src/MMI3GApplication/nav/cdmDbInfo.cc
 split src/MMI3GApplication/nav/cdmDbInfoInterface.cc
+split src/MMI3GApplication/nav/cdmCompareFilename.c
 split src/MMI3GApplication/nav/cdmFileHandle.cc
 split src/MMI3GApplication/nav/cdmNavDbFiles.cc
 split src/MMI3GApplication/nav/cdmSingleFileDriver.cc
@@ -6099,6 +6101,7 @@ split src/MMI3GApplication/nav/cdmLock.cc
 split src/MMI3GApplication/nav/CCdmISO9660Access.cc
 split src/MMI3GApplication/nav/CCdmCommunicationToMOST.cc
 split src/MMI3GApplication/nav/CCdmMultiDatabaseAccess.cc
+split src/MMI3GApplication/nav/CCdmMultiDatabaseAccess_getNext.cc
 split src/MMI3GApplication/nav/cdmDatabaseNames.cc
 split src/MMI3GApplication/nav/cdmTask.cc
 split src/MMI3GApplication/nav/CCdmDatabaseList.cc
