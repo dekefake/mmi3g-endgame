@@ -3619,8 +3619,6 @@ Parked functions, with the best attempt and what was ruled out:
 - Parked in `CGnLogTraceAdministration`: `080b5d7c`
   (`traceAssert`) and `080b5f08` (`trace`: the two halves of the `length >= 0 & length <= available` test swap r1 and r2).
   Ruled out: operand order, `bool`/`int` helpers, locals, macros, minimum helpers, loop forms.
-- Parked in the heap classes (`CHeapMemoryHeap`): `080b9a40` (`find`: `const` pointer parameters bring it near) (`allocate`: the store of
-  the type comes before the load of the next object). No optimisation flag changes these.
 - The Hydra server and heap sources need `-fno-rerun-cse-after-loop`: without it constants and addresses are kept in
   callee-saved registers where the original loads them again.
 

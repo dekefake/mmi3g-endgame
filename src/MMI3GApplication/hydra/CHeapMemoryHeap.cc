@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN15CHeapFreeObjectC1Ev=0x080b8990 _ZN15CHeapMemoryHeapC1EjPS_=0x080b9378 _ZN15CHeapMemoryHeapC1EPvjPS_i=0x080b9444 _ZN15CHeapMemoryHeapD1Ev=0x080b9528 memset=0x0804b7cc _Znaj=0x0807e760 _ZdaPv=0x0807e79c */
+/* asmtree-syms: _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN15CHeapFreeObjectC1Ev=0x080b8990 _ZN15CHeapMemoryHeapC1EjPS_=0x080b9378 _ZN15CHeapMemoryHeapC1EPvjPS_i=0x080b9444 _ZN15CHeapMemoryHeapD1Ev=0x080b9528 memset=0x0804b7cc __udivdi3_i4=0x0804c428 _Znaj=0x0807e760 _ZdaPv=0x0807e79c */
 #include "CHeapMemoryHeap.h"
 #include "CHeapObject.h"
 #include "CHeapManagement.h"
@@ -349,4 +349,108 @@ CHeapObject *CHeapMemoryHeap::allocate(unsigned size, CHeapObject *object, CHeap
             memset(object + 1, 204, size);
     }
     return object;
+}
+
+static inline int isMissing(CHeapObject *object, unsigned found, unsigned size)
+{
+    return (found < size) & (object != 0);
+}
+
+static inline int getHigherClass(int first, int second)
+{
+    if (first > second)
+        return first;
+    return second;
+}
+
+static inline int getLowerClass(int first, int second)
+{
+    if (first < second)
+        return first;
+    return second;
+}
+
+int CHeapMemoryHeap::find(const unsigned size, int time, CHeapObject **const best, int *const bestTime,
+                          int *const bestInUse)
+{
+    CGnTraceNull trace;
+    unsigned sizes[17];
+    memset(sizes, 0, sizeof(sizes));
+    unsigned used = 0;
+    for (CHeapObject *object = m_first;; object = object->m_next) {
+        if (!object)
+            break;
+        unsigned objectSize = object->getSize();
+        if (!object->saveCallIsFree()) {
+            unsigned char sizeClass = getSizeClass(objectSize);
+            sizes[sizeClass + 1] += objectSize;
+        } else {
+            used += objectSize;
+        }
+    }
+    unsigned char i = 0;
+    do {
+        unsigned char last = i++;
+        unsigned sum = sizes[last] + (used >> 4);
+        sizes[i] += sum;
+    } while (i <= MaximumSizeClass);
+    int sizeClass = getSizeClass(size);
+    char *start = (char *)m_first + (unsigned long long)sizes[getHigherClass(sizeClass - 6, 0)] * m_size / sizes[16];
+    char *end = (char *)m_first + (unsigned long long)sizes[getLowerClass(sizeClass + 2, 16)] * m_size / sizes[16];
+    if (m_size <= 0xffffff) {
+        start = (char *)m_first;
+        end = (char *)m_first + m_size;
+    }
+    *best = 0;
+    *bestTime = time + 1;
+    *bestInUse = 1;
+    unsigned available = 0;
+    for (CHeapObject *object = m_first; object; object = object->m_next) {
+        if (((char *)object + object->m_size >= start) & ((char *)object <= end)) {
+            if (object->saveCallIsFree()) {
+                int objectTime = 0;
+                int inUse = 0;
+                if (object->isValidObject()) {
+                    objectTime = object->getTimestamp();
+                    inUse = object->isInUse();
+                }
+                if (objectTime < time) {
+                    int anyInUse = inUse;
+                    available += object->m_size;
+                    unsigned found = object->m_size;
+                    int newest = objectTime;
+                    for (CHeapObject *next = object->m_next;
+                         isMissing(next, found, size) && next->saveCallIsFree() && next->getTimestamp() < time;
+                         next = next->m_next) {
+                        int nextTime = next->getTimestamp();
+                        if (!(newest >= nextTime))
+                            newest = nextTime;
+                        if (next->isInUse())
+                            anyInUse = 1;
+                        found += next->m_size;
+                    }
+                    if (found >= size && (anyInUse == *bestInUse ? newest < *bestTime : anyInUse < *bestInUse)) {
+                        *bestTime = newest;
+                        *bestInUse = anyInUse;
+                        *best = object;
+                        if (newest == 0)
+                            break;
+                    }
+                }
+            }
+        }
+    }
+    if (*best)
+        return 1;
+    if (available < size)
+        return 0;
+    unsigned largest = 0;
+    for (CHeapObject *object = m_first; object; object = object->m_next) {
+        unsigned found = 0;
+        for (CHeapObject *next = object; isMissing(next, found, size) && next->saveCallIsFree(); next = next->m_next)
+            found += next->m_size;
+        if (largest < found)
+            largest = found;
+    }
+    return largest <= size;
 }

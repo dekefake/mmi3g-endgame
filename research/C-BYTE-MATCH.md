@@ -14333,3 +14333,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`if (!(size >= 0)) GN_ASSERT(...)` on an `unsigned`) emits no code but keeps its stack slot.
 - An argument that is copied to `r4` in the prologue instead of staying in `r5` until the call: assign the result back to the
   parameter (`size = align(size)`) instead of a new local.
+- **`mov.l @(4,r2)` on an element of a local array whose address is already in a register**: the index has a `+ 1`
+  (`sizes[sizeClass + 1]`), not a second base address (`CHeapMemoryHeap::find`).
+- **A value goes through a scratch register into two variables** (`mov.l @(16,r9),r1; add r1,r13; mov r1,r11`): the member is read twice in the source,
+  `available += object->m_size; found = object->m_size;`, not copied from the first variable.
+- A loop that jumps back to its test at the top instead of repeating it at the bottom: `for (;; next) { if (!object) break; ... }`.
