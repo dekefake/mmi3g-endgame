@@ -1268,6 +1268,7 @@
 08147c20 src/io-media-nvidia/nvma_yuv_surf_create.cc
 081482e0 src/io-media-nvidia/nvma_yuv_surf_fill.cc
 08148520 src/io-media-nvidia/nvma_yuv_surf_size.cc
+08148640 src/io-media-nvidia/nvma_mixer_create.cc
 08148a40 src/io-media-nvidia/nvma_mixer_render.cc
 08148e80 src/io-media-nvidia/nvma_mixer_lut.cc
 08149a20 src/io-media-nvidia/nvma_mixer_submit.cc
@@ -1317,6 +1318,7 @@
 0814fa60 src/io-media-nvidia/nvma_rm_heap_create.cc
 0814fbc0 src/io-media-nvidia/nvma_rm_heap.cc
 0814fca0 src/io-media-nvidia/nvma_dec_regs.cc
+0814fde0 src/io-media-nvidia/nvma_disp_init.cc
 08150160 src/io-media-nvidia/nvma_hw.c
 08150340 src/io-media-nvidia/nvma_recs_init.c
 081506a0 src/io-media-nvidia/nvma_error.cc
