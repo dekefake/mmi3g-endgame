@@ -10,7 +10,7 @@
 #define LVM_TERM_DEVICE "/mnt/lvm/comif/console"
 #define LVM_TERM_LFLAG (ISIG | ICANON | ECHO | ECHOE | ECHOK | ECHONL)
 
-extern volatile int lvm_term_fd __asm__("d_08072dd8");
+volatile int lvm_term_fd;
 
 int lvm_term_set_tty(int fd)
 {

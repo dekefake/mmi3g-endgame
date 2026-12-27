@@ -71,11 +71,6 @@ the asm-first link (ld 2.16.1, `hashorder split`); QNX's static slog object (`sl
 `libc.so.2`. Left in asm: `main`, `scan_device` and the message handler `0x08047a80`, whose C waits for the
 `movua.l` pattern (`research/pci-sh7785.md`).
 
-## vdev-logvolmgr
-
-Harman's logical volume manager (`usr/bin/vdev-logvolmgr`), GCC 3.4.4 `-m4` C behind the asm-first link. All
-functions are in C, one original source file each; its literals and data are left (`research/vdev-logvolmgr.md`).
-
 ## multicored
 
 Harman's multicore logging daemon (`usr/bin/multicored`, QNX 6.3.0 SP2 PSP10 runtime: crt objects without

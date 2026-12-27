@@ -2590,6 +2590,11 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
 - **Order inside an object**: `-fno-unit-at-a-time` writes variables and strings in source order (a function's strings with the
   function), unit-at-a-time writes variables in reverse order. `= 0` goes to `.bss` (`.data` with `-fno-zero-initialized-in-bss`); a
   global without initializer is COMMON and ends up behind all `.bss`.
+- **Order of variables, GCC 3.4 unit-at-a-time**: globals come in reverse source order, then the file's `static` ones; function-local
+  statics follow in function order (`md5.c`'s `w` and `pad`). A string that heads the file's `.rodata` ahead of the strings the first
+  function uses is a file-scope `static const char name[]`, not a macro. `char x[N] = ""` lies in `.data`, `= { 0 }` in `.bss`.
+- **A `.bss` end off its 8-byte alignment**: gas pads the section of an object with an 8-aligned variable, commons are not padded. The
+  last variable is then a common (no initializer).
 - **`-fdata-sections`**: a constant with addresses in it (an array initializer copied onto the stack) stays in plain `.data` and comes
   ahead of the file's own variables, which have a section each. Relocations of `.data` and `.data.rel*` are then in separate groups.
 - **Padding**: gas pads every section to its alignment. A table of 2-byte entries that ends on a halfword and has no gap behind it is

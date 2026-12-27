@@ -68,9 +68,9 @@ typedef int (*res_mount_t)(res_object_t *obj, int arg);
 typedef int (*res_unmount_t)(res_object_t *obj);
 typedef int (*res_ctl_t)(res_object_t *obj, int cmd, void *arg);
 
-res_object_t *res_objbase_create(res_mount_t mount, res_unmount_t unmount, res_ctl_t ctl, int size) __asm__("FUN_080482a0");
-int res_objbase_set_magic(res_object_t *obj, int magic) __asm__("FUN_08048380");
-int res_objbase_check_magic(res_object_t *obj, int magic) __asm__("FUN_080483a0");
-const char *res_objbase_type_name(int type) __asm__("FUN_080483c0");
+res_object_t *res_objbase_create(res_mount_t mount, res_unmount_t unmount, res_ctl_t ctl, int size);
+int res_objbase_set_magic(res_object_t *obj, int magic);
+int res_objbase_check_magic(res_object_t *obj, int magic);
+const char *res_objbase_type_name(int type);
 
 #endif

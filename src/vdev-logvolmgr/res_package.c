@@ -3,7 +3,7 @@
 #include "res_config.h"
 #include "res_package.h"
 
-extern res_create_t res_package_on_create __asm__("d_0807092c");
+res_create_t res_package_on_create = NULL;
 
 int res_package_if_mount(res_object_t *obj, int arg)
 {

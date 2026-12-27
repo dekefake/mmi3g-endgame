@@ -21,18 +21,18 @@ typedef struct io_comm {
     pthread_mutex_t mutex;
 } io_comm_t;
 
-extern int io_comm_key_created __asm__("d_08070120");
-extern pthread_key_t io_comm_key __asm__("d_08070dcc");
+int io_comm_key_created = 0;
+pthread_key_t io_comm_key;
 
-int io_comm_dev_wakeup(void *arg) __asm__("FUN_080554e0");
-io_obj_t *io_comm_dev_open(io_comm_t *p_ioacdb, int oflag) __asm__("FUN_08055560");
-int io_comm_dev_close(io_comm_t *p_ioacdb) __asm__("FUN_080556a0");
-int io_comm_dev_seek(io_comm_t *p_ioacdb, int op, long long *pos) __asm__("FUN_08055780");
-int io_comm_dev_write(io_comm_t *p_ioacdb, void *buf, int nbytes) __asm__("FUN_08055820");
-int io_comm_dev_read(io_comm_t *p_ioacdb, void *buf, int nbytes) __asm__("FUN_080558c0");
-int io_comm_dev_notify(io_comm_t *p_ioacdb, io_trigger_t *notify) __asm__("FUN_08055a40");
-int io_comm_dev_stat(io_comm_t *p_ioacdb, struct stat *p_stat) __asm__("FUN_08055ae0");
-int io_comm_dev_add(const char *path) __asm__("FUN_08055ba0");
+int io_comm_dev_wakeup(void *arg);
+io_obj_t *io_comm_dev_open(io_comm_t *p_ioacdb, int oflag);
+int io_comm_dev_close(io_comm_t *p_ioacdb);
+int io_comm_dev_seek(io_comm_t *p_ioacdb, int op, long long *pos);
+int io_comm_dev_write(io_comm_t *p_ioacdb, void *buf, int nbytes);
+int io_comm_dev_read(io_comm_t *p_ioacdb, void *buf, int nbytes);
+int io_comm_dev_notify(io_comm_t *p_ioacdb, io_trigger_t *notify);
+int io_comm_dev_stat(io_comm_t *p_ioacdb, struct stat *p_stat);
+int io_comm_dev_add(const char *path);
 
 int io_comm_dev_wakeup(void *arg)
 {
@@ -200,6 +200,6 @@ int io_comm_dev_add(const char *path)
         p_nioacdb->st.st_mtime = p_nioacdb->st.st_atime = time(NULL);
     }
     LVM_TRACE(LVM_LOG_INFO, 358, "Invoking io_dir_add_file, path: %s, newfile at %p, rootdir at 0x%p\n", path, p_nioacdb,
-              io_root);
-    return io_dir_add_file(io_root, p_nioacdb, path);
+              io_dir_root);
+    return io_dir_add_file(io_dir_root, p_nioacdb, path);
 }

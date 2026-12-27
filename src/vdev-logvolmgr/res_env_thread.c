@@ -3,7 +3,7 @@
 #include "lvm.h"
 #include "res_env_thread.h"
 
-extern pthread_key_t env_key __asm__("d_08070dc8");
+extern pthread_key_t env_key;
 
 void *res_env_thread(void *arg)
 {

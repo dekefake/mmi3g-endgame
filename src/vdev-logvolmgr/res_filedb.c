@@ -15,7 +15,7 @@
 #include "tool.h"
 #include "tool_shmem.h"
 
-extern res_create_t res_filedb_on_create __asm__("d_08070118");
+res_create_t res_filedb_on_create = NULL;
 
 int res_filedb_cleanup(res_filedb_t *db, unsigned int flags)
 {

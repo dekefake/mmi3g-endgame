@@ -12,18 +12,17 @@
 #include "res_if.h"
 #include "res_list.h"
 #include "res_storagedev.h"
+#include "tool.h"
+#include "tool_persistency.h"
+#include "tool_shmem.h"
 
 #define ACIOS_DB_SOURCE "/mnt/lvm/acios_db.ini"
 #define ACIOS_DB_TEMP "acios_db.ini.lvm"
 
-int res_checkpoint_flush(void) __asm__("FUN_08062500");
-int res_checkpoint_set(const char *name) __asm__("FUN_08061860");
-int tool_unlink(const char *path) __asm__("FUN_08061040");
-int tool_symlink(const char *target, const char *path) __asm__("FUN_08060f40");
-extern int res_list_depth __asm__("d_08070924");
-extern int res_recalc_blocked __asm__("d_08070114");
+extern int res_list_depth;
+extern int res_recalc_blocked;
 
-int tool_copy_file(const char *from, const char *to, int f2, int f3, int f4) __asm__("FUN_080603a0");
+int tool_copy_file(const char *from, const char *to, int f2, int f3, int f4);
 
 int res_if_quick_check(const char *name, const char *owner)
 {
@@ -205,8 +204,8 @@ int res_if_initialize_storagedev(const char *name)
             obj->ctl(obj, RES_CTL_UNLOCK, (void *)__FUNCTION__);
         }
     }
-    res_checkpoint_flush();
-    res_checkpoint_set("integrity_check");
+    tool_delete_checkpoints();
+    tool_persistency_kill_all("integrity_check");
     res_list_unlock();
     return ret;
 }
@@ -300,8 +299,8 @@ int res_if_discard_orphans(const char *owner)
             }
         }
     }
-    res_checkpoint_flush();
-    res_checkpoint_set("integrity_check");
+    tool_delete_checkpoints();
+    tool_persistency_kill_all("integrity_check");
     if (result != NULL)
         free(result);
     res_recalculate_dependencies();
@@ -644,12 +643,12 @@ int res_if_solidify_file_positions(const char *ini, const char *path, int remove
                         if (target != NULL && strlen(target) > 2 && (target += 2) != NULL) {
                             if (remove)
                                 LVM_TRACE(LVM_LOG_ERROR, 1508, "Deleting permanent symlink at %s, pointing to %s\n", link, target);
-                            tool_unlink(link);
+                            tool_fsys_destroy_perm_symlink(link);
                             if (!remove) {
                                 int err;
 
                                 LVM_TRACE(LVM_LOG_ERROR, 1519, "Creating permanent symlink at %s, pointing to %s\n", link, target);
-                                err = tool_symlink(target, link);
+                                err = tool_fsys_make_perm_symlink(target, link);
                                 if (ret == 0)
                                     ret = err;
                             }
@@ -680,6 +679,56 @@ int res_if_thorough_check(const char *name, const char *owner)
     }
     res_recalculate_dependencies();
     res_list_unlock();
+    return ret;
+}
+
+int res_if_activate_package(const char *owner, const char *name, const char *path)
+{
+    res_object_t *obj = NULL;
+    int ret;
+
+    res_list_lock_keyword(__FUNCTION__);
+    ret = res_find_resource_by_name(name, owner, LVM_TPE_PACKAGE, 2, 1, &obj);
+    if (ret == 0) {
+        LVM_TRACE(LVM_LOG_ERROR, 1803, "Package found, activating\n");
+        if (path != NULL)
+            ret = obj->ctl(obj, RES_CTL_ACTIVATE, (void *)path);
+        else
+            ret = obj->ctl(obj, RES_CTL_ACTIVATE, "/database");
+        if (ret == 0) {
+            if (res_env_test_global(0x40)) {
+                LVM_TRACE(LVM_LOG_ERROR, 1814, "Flushing checkpoint cache after activation\n");
+                tool_delete_checkpoints();
+            }
+        } else {
+            LVM_TRACE(LVM_LOG_ERROR, 1820, "Activation failed with error %d\n", ret);
+        }
+        obj->ctl(obj, RES_CTL_UNLOCK, (void *)__FUNCTION__);
+    }
+    res_list_unlock();
+    if (!res_env_test_global(0x40000)) {
+        if (ret == 0) {
+            LVM_TRACE(LVM_LOG_ERROR, 1832, "Activation succeeded, proceeding to acios_db.ini updates\n");
+            if (res_env_test_global(0x20)) {
+                ret = res_if_update_acios_db(owner, 0);
+                if (ret == 0)
+                    LVM_TRACE(LVM_LOG_ERROR, 1840, "acios_db.ini update OK\n");
+                else
+                    LVM_TRACE(LVM_LOG_ERROR, 1844, "acios_db.ini update failed\n");
+            }
+            if (res_env_test_global(0x8000)) {
+                ret = res_if_replicate_acios_db(path, 0);
+                if (ret == 0)
+                    LVM_TRACE(LVM_LOG_ERROR, 1854, "acios_db.ini replication OK\n");
+                else
+                    LVM_TRACE(LVM_LOG_ERROR, 1858, "acios_db.ini replication failed\n");
+            }
+        }
+    } else {
+        LVM_TRACE(LVM_LOG_ERROR, 1887, "Automatic acios_db.ini update disabled.\n");
+    }
+    if (ret == 0 && res_env_test_global(0x1000000))
+        res_if_discard_orphans(owner);
     return ret;
 }
 
@@ -731,56 +780,6 @@ int res_if_update_acios_db(const char *name, int remove)
             obj->ctl(obj, RES_CTL_UNLOCK, (void *)__FUNCTION__);
     }
     res_list_unlock();
-    return ret;
-}
-
-int res_if_activate_package(const char *owner, const char *name, const char *path)
-{
-    res_object_t *obj = NULL;
-    int ret;
-
-    res_list_lock_keyword(__FUNCTION__);
-    ret = res_find_resource_by_name(name, owner, LVM_TPE_PACKAGE, 2, 1, &obj);
-    if (ret == 0) {
-        LVM_TRACE(LVM_LOG_ERROR, 1803, "Package found, activating\n");
-        if (path != NULL)
-            ret = obj->ctl(obj, RES_CTL_ACTIVATE, (void *)path);
-        else
-            ret = obj->ctl(obj, RES_CTL_ACTIVATE, "/database");
-        if (ret == 0) {
-            if (res_env_test_global(0x40)) {
-                LVM_TRACE(LVM_LOG_ERROR, 1814, "Flushing checkpoint cache after activation\n");
-                res_checkpoint_flush();
-            }
-        } else {
-            LVM_TRACE(LVM_LOG_ERROR, 1820, "Activation failed with error %d\n", ret);
-        }
-        obj->ctl(obj, RES_CTL_UNLOCK, (void *)__FUNCTION__);
-    }
-    res_list_unlock();
-    if (!res_env_test_global(0x40000)) {
-        if (ret == 0) {
-            LVM_TRACE(LVM_LOG_ERROR, 1832, "Activation succeeded, proceeding to acios_db.ini updates\n");
-            if (res_env_test_global(0x20)) {
-                ret = res_if_update_acios_db(owner, 0);
-                if (ret == 0)
-                    LVM_TRACE(LVM_LOG_ERROR, 1840, "acios_db.ini update OK\n");
-                else
-                    LVM_TRACE(LVM_LOG_ERROR, 1844, "acios_db.ini update failed\n");
-            }
-            if (res_env_test_global(0x8000)) {
-                ret = res_if_replicate_acios_db(path, 0);
-                if (ret == 0)
-                    LVM_TRACE(LVM_LOG_ERROR, 1854, "acios_db.ini replication OK\n");
-                else
-                    LVM_TRACE(LVM_LOG_ERROR, 1858, "acios_db.ini replication failed\n");
-            }
-        }
-    } else {
-        LVM_TRACE(LVM_LOG_ERROR, 1887, "Automatic acios_db.ini update disabled.\n");
-    }
-    if (ret == 0 && res_env_test_global(0x1000000))
-        res_if_discard_orphans(owner);
     return ret;
 }
 
