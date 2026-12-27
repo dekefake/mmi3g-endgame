@@ -1271,6 +1271,7 @@
 08148640 src/io-media-nvidia/nvma_mixer_create.cc
 08148a40 src/io-media-nvidia/nvma_mixer_render.cc
 08148e80 src/io-media-nvidia/nvma_mixer_lut.cc
+081490a0 src/io-media-nvidia/nvma_mixer_attrs.cc
 08149a20 src/io-media-nvidia/nvma_mixer_submit.cc
 08149ae0 src/io-media-nvidia/nvma_mixer_push.cc
 08149c60 src/io-media-nvidia/nvma_subpic_create.cc
