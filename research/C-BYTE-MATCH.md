@@ -14186,3 +14186,52 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `fail:` block that ours has inside one of the tests belongs at the end of the function (devg-fpga `fpga_ctx_blit`).
 - **One delay slot is filled from the branch target instead of the fall-through**: the branch is predicted taken. The last test of an `a || b` is, a test of its own
   with `goto` is not: try which neighbouring tests are joined.
+- A cast of `a ? b : c` is folded into both arms. Bind the conditional to a reference to keep one conversion behind the join:
+  `static_cast<UInt16>(static_cast<const int &>(isWide ? text.charAt(i) : data[i]))`.
+- A `0` that takes an odd register right before a call and shifts the registers of later reloads is a variable set to 0 at the top of the
+  function (`int padding = 0;`) and used once: its pseudo gets no register and is loaded again as a constant, in turn with the reloads.
+- A long-lived variable that starts at 0 takes the register of the zero shared by the constructors before it when `x = 0` follows them.
+  Set before them it is allocated later and all saved registers rotate.
+- An argument computed ahead of the jump of an earlier `a ? b : c` argument, in place (`shld r9,r5`), is an inline helper that takes the
+  variable by reference and changes it: `toShade(distance)` with `distance *= 32; return distance;`.
+- A store at `@(base,index)` followed by `base + index + 1` computed anew is a byte pointer with the offset in a variable: `position = i * 3;
+  bytes[position] = a; write(bytes + position + 1, b)`. With `items[i].m_a = a` the address is computed once and cse shares it.
+- A loop test that the firmware repeats although the branch before it proves it: write the two comparisons in opposite order
+  (`if (!(count > written)) return 1; ... while (written < count)`), then cse does not see that they agree.
+- A vtable load that stays behind a store to a member right before the virtual call: the vtable pointer belongs to a base class. In a class
+  that declares all virtuals itself both are fields of one record, GCC knows that they do not overlap and moves the load up.
+- The same goes for constructors: a store that the firmware puts ahead of its neighbours in scheduling order, with a store of the same struct
+  after it, is a member of a base class or a member with its own constructor. `-fsched-verbose=6` in the cflags with `-da` lists the
+  dependences in `*.sched2`.
+- **`mov rT,r2; add #64,r2; ... mov.l rN,@(0,r2)` for the zeroes of a member struct past offset 60, next to a double store**: the fields are
+  assigned one by one through `this` (no reference, no inline helper), and the double is assigned between them. The place of the double among
+  the assignments decides whether its address register is reused (`CSoarTerrainHeader` constructor).
+- **One zero store past offset 60 goes through its own address register (`add #64,r3; mov.l r1,@(0,r3)`) while its neighbours share `r2`**: the
+  source assigns that member twice. GCC deletes the first store, but only after its address was given a register. Repeat the assignment
+  anywhere before the kept one (`CGMapRGSStyleDB` destructor).
+- **A delay slot filled from the fall-through where ours copies the branch target's insn** (`bt.s; cmp/eq #3,r0` against `bt.s; tst r2,r2`): the
+  branch probability differs. `if (!(kind != A && kind != B))` or `if (kind == A) … else if (kind == B) …` predicts the other way than
+  `if (kind == A || kind == B)`, with otherwise the same code (`CGManeuverTile::isRamp`).
+- **One swapped store pair that no statement order fixes**: sched2 ranks equal priorities by the number of dependent insns, and a store
+  counts every later store it may overlap. Members inherited from a base class overlap members of the derived class for GCC, members of
+  one class don't. Move the fields between base and derived class (`CLimFilter::setEntries`, `m_number` and `m_type`).
+- **A load from read-only data (`d_0987…`) and a store or constant load near it swapped**: declare the object `const`. Loads through a
+  non-const `extern` depend on the earlier stores and pull them forward in sched2, loads of a `const` one don't (`CLim::work`, the `CLim`
+  constructor, both with the configuration at `098749e8`).
+- **A prologue load scheduled among the register pushes (firmware: `sts.l pr,@-r15` first)**: with equal priority the insn with more
+  dependents goes first. A loop note is a scheduling barrier and hides the later uses, so a loop starting right after the call
+  (`for (;;) { take(&lock); break; }`) lowers the load's count (`lockDatabase`, `lockNdl`, with `-fno-loop-optimize` for the registers).
+- A virtual call through a second base whose adjusted `this` is computed before an argument's own call, with the vtable loaded after it:
+  an inline member of that base wraps the call (`stream->writeAll(bytes(), size)`). Converting to a pointer or reference to the base
+  adds a null check instead.
+- Two bytes of a word both loaded before either `extu.b`, the second address taken as `add #-1` from the first: the bytes are read into
+  `signed char` locals and cast to `unsigned char` when joined (`processMOSTMessage`). With `unsigned char` the first load reuses the
+  address register and the second address is computed anew.
+- Stores to a local struct in another order although all fields are in one class: read their `prio` and dependents in the
+  `-fsched-verbose=6` table. A field reached through a pointer or a base class also conflicts with spilled locals and goes earlier; with
+  equal numbers the source order decides, so sweep the statement orders with the plain struct first (`addCrossingWay`).
+- **A member loaded into a call-saved register right after a call that doesn't need it saved**: the load stood before the call and was
+  scheduled across it, which only happens when the callee is declared `__attribute__((pure))` (`startPendingJob`). `pure` also puts the first of
+  several converted results in `r0` instead of the argument register (`CHBMOSTDiagnostics` and `CGCarPositionData` constructors).
+- **`mov base,r0; mov.l @(r0,r1),r1; mov r1,r0` for a member far into an object** (ours: offset in `r0`, straight into `r0`): the base isn't
+  a pointer for GCC. Keep the address in an `int` and cast at the read (`navInfoChanged`).
