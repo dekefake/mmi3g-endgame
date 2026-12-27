@@ -331,6 +331,7 @@ object noise_reset .text 0002b520 0002b770
 object noise_new .text 0002b770 0002bd50 .rodata 0003cfd0 0003d048
 object release_obj7 .text 0002bd50 0002be48
 object nearest .text 0002be48 0002bec8
+object pitch_step .text 0002bec8 0002d174
 object init_types_multi .text 0002d174 0002d444
 object export_rates .text 0002d444 0002d540
 object release_obj13 .text 0002d540 0002d66c

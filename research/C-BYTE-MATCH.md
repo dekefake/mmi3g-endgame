@@ -14367,3 +14367,13 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A result that stays out of the register of its first operand** is one variable reused for both (`g = MAX(before[i], over); g = 1.0f -
   noise / (e * g);`, `g = gains[i]; g = 1.0f - v * v / (p * g + ...)`). A `const float` factor used in both arms of a conditional gets the
   product folded into each arm; a plain local does not.
+- **A store that ends in the delay slot of a `bra` to a copy elsewhere** (`bra 1f; movt r2` against `movt; mov.l r2,slot; bra; nop`) was
+  cross-jumped with an equal block tail. The firmware has another statement last in one of the two blocks: permute their
+  assignments. A lost merge also moves far-branch splitting and delay slots well before it (`pitch_step`).
+- **`fcmp` constant and `ABS` value in each other's registers**: assign the difference to a shared local first
+  (`diff = a - b; if (ABS(diff) < k * c)`); the macro on the expression itself ranks the constant first.
+- **Base register copied for the second element, then `add #8` for the third** (`mov r1,r2; add #4,r2; ...; add #8,r1`): an inlined helper
+  that takes the array and keeps `u = t + 1`. Direct subscripts turn into `@(r0,rn)`, one pointer into `@rn+`.
+- **`for (i = 0; i < o->n; i++)` against a local `n`**: the hoisted field load leaves a copy (`mov r1,r5`) in the preheader, a
+  local has the copy in the delay slot of the guard. Loop reversal (`dt`) stops when the counter also sets another induction
+  variable (`k = i;` before the loop): write the constant.
