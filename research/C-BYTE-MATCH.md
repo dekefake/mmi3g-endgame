@@ -13598,3 +13598,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **One zero store past offset 60 goes through its own address register (`add #64,r3; mov.l r1,@(0,r3)`) while its neighbours share `r2`**: the
   source assigns that member twice. GCC deletes the first store, but only after its address was given a register. Repeat the assignment
   anywhere before the kept one (`CGMapRGSStyleDB` destructor).
+- **A delay slot filled from the fall-through where ours copies the branch target's insn** (`bt.s; cmp/eq #3,r0` against `bt.s; tst r2,r2`): the
+  branch probability differs. `if (!(kind != A && kind != B))` or `if (kind == A) … else if (kind == B) …` predicts the other way than
+  `if (kind == A || kind == B)`, with otherwise the same code (`CGManeuverTile::isRamp`).
