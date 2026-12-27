@@ -99,8 +99,7 @@ private:
 };
 
 struct CViewFreeze {
-    CViewFreeze(int freeze);
-    void assign(const CViewFreeze &other) __asm__("FUN_0856699c");
+    CViewFreeze(int isFrozen, int isRequested);
 
     int m_isFrozen;
     int m_isRequested;
@@ -110,6 +109,7 @@ class CViewFreezeList {
 public:
     const int &count() const { return m_count; }
     CViewFreeze &operator[](int index) __asm__("FUN_08563948");
+    void append(const CViewFreeze &other) __asm__("FUN_0856699c");
     void remove(int first, int last) __asm__("FUN_08564834");
 
 private:
