@@ -13559,3 +13559,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   constant and is allocated differently.
 - `mov #0,rX` ahead of a call, `mov #1,rX` behind its test and `rX` copied to the result is an inline `int` helper
   (`int isRead = 0; if (tag.read(stream)) isRead = 1; return isRead;`); the same statements in the body give swapped registers.
+- A stack argument that is loaded into a register ahead of the other argument stores comes from an inline getter
+  (`info.id()` instead of `info.m_id`): arguments with calls, even inlined ones, are evaluated first.
