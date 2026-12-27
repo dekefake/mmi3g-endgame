@@ -4178,11 +4178,6 @@ Parked:
 - `08eb454c` unloadDestinations 12: loops are right, the address of the unload function goes through r2, ours r1; return types and
   the count getter ruled out.
 - `08eb4a54` createFreeMemory 5: `cmp/ge; bt.s; mov #1; mov #0` at the end, ours `movt`; `if`, ternary, inline getter ruled out.
-- `08eb7dbc` printMemoryStatus 5: only two frame slots differ (record at 148 and trace stream at 200; ours stream at 148, record at 160). Ruled out:
-  temporaries, inline writers, nested scopes, one struct for info and buffer, stream sizes 4 and 8.
-  The first scope takes exactly 200 bytes without any filler, and info (116), buffer (32) and record (52) fill them again, so the firmware allocates the
-  record ahead of the stream but constructs it after. Needs `short m_status` at offset 12 of `SNavDatabase`.
-  Draft: `out/drafts/08eb7dbc_printMemoryStatus.cc` of the t3/mmi-opus8 worktree.
 - `08eb280c` updateSystem 44 of about 900 (belongs in `dbmInstall.cc`): in the retry part the firmware keeps the address of the trace object in a second
   register, which pushes `start` to the stack (frame 68, ours 64). Ruled out: nested or inlined conditions, all loop forms, declaration orders.
   The copy (`mov r8,r9`) is one that gcse makes only if the register of the first `navTrace` address is set twice in the function.

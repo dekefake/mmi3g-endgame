@@ -14619,3 +14619,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   at the end of the block (`if (difference < 0) difference = -difference;` ahead of a new `difference`) ends the path and leaves no code.
 - **Reload registers one step ahead of ours from a narrow value on**: a byte value that is widened (`int fix = (unsigned char)(data.m_fix & 15);`) needs
   one more hidden reload than the plain `& 15`.
+- **Two objects in each other's stack slot, the second constructed one allocated first** (`printMemoryStatus`): an inline helper that builds both and
+  returns the second one by value, even when the result is unused, gives the returned object its slot before the body's locals.
