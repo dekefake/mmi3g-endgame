@@ -2484,8 +2484,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   live before the test of `m_enabled & kinds`, which pushes its reloads to `r7` and `r0`. A helper that takes both and does the test
   (120 forms) has that order, but gcse then keeps the index address in `r13` for the later `display->m_index == maneuver->m_index`, where
   the firmware computes it again: that needs a second computation of the address ahead of it.
-- `082c09dc` (arrows of a lane): the original keeps `flags` in `r13` and spills `arrows`, ours the reverse, and
-  `(kind == 2) & (turning != 0)` has an extra `extu.b`.
 - `082d3398` (rest areas along the route): the original keeps id and direction in `r12`/`r13` and spills the entry and exit
   fields; ours the reverse, with one more spill slot.
 - `082ca098` (entrance way of a cross): blocks and calls agree; reloads take `r0`/`r7` where the original takes `r1`-`r3`, and the

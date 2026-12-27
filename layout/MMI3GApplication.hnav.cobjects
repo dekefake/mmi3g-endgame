@@ -6445,6 +6445,7 @@ split src/MMI3GApplication/nav/zfArmSlots.cc
 split src/MMI3GApplication/nav/zfArmSectors.cc
 split src/MMI3GApplication/nav/zfSignPostTexts.cc
 split src/MMI3GApplication/nav/zfLaneConnections.cc
+split src/MMI3GApplication/nav/turnArrows.c
 split src/MMI3GApplication/nav/navSpdSender.cc
 split src/MMI3GApplication/nav/navSpdWay.cc
 split src/MMI3GApplication/nav/zfInterval.cc
