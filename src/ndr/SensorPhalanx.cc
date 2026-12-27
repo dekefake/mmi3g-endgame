@@ -106,6 +106,7 @@ struct GpsAge {
     short m4;
     long m8;
     long mc;
+    long mSpeed;
 };
 
 static inline GpsAge *gpsAge(CGpsCheck *c)
@@ -311,7 +312,7 @@ public:
     void UpdateLatAcc() __asm__("FUN_0806f9e8");
     void UpdateTurn() __asm__("FUN_0806fb1c");
     void PrintCalib() __asm__("FUN_0807038c");
-    void Record(short time) __asm__("FUN_0806fbe4");
+    void Record(unsigned short time) __asm__("FUN_0806fbe4");
     void Shutdown() __asm__("FUN_08070ab8");
     void Step(int a, int b) __asm__("FUN_08070ad0");
     void SetGps1(GpsData *g) __asm__("FUN_08070c00");
@@ -730,7 +731,7 @@ void CSensorPhalanx::UpdateTurn()
         md08 = (md08 * 9.0f + s / (v * 15.916f)) * 0.1f;
 }
 
-void CSensorPhalanx::Record(short time)
+void CSensorPhalanx::Record(unsigned short time)
 {
     mRec.count2++;
     mRec.count++;
@@ -749,6 +750,41 @@ void CSensorPhalanx::Record(short time)
     mRec.f[6] = 0.0f;
     mRec.f[4] = 0.0f;
     e15(&mRec);
+}
+
+void CSensorPhalanx::SetGpsMsg(SenMsg *m)
+{
+    if (m->type != 23) {
+        mGpsCheck.Tick();
+        return;
+    }
+    CGpsCheck *g = &mGpsCheck;
+    g->Set2((GpsData *)m->data);
+    unsigned short t = g->mGps.m_timeQuality;
+    unsigned short dt = t - mRec.time;
+    if (dt > 300)
+        dt = 0;
+    if ((g->mGps.m_x8 & 3) > 1) {
+        if (gpsAge(g)->mSpeed > 250) {
+            float speed = gpsAge(g)->mSpeed * 0.01f;
+            float course = g->mGps.m_x48 * 0.1f;
+            mRec.speed = speed;
+            mRec.heading = 90 - (int)(course + 0.5f);
+            if (mRec.heading < 0)
+                mRec.heading += 360;
+            float dist = gpsAge(g)->mSpeed * 2.77777763e-05f;
+            dist *= dt;
+            mDist += dist;
+        } else {
+            mRec.speed = 0.0f;
+        }
+        GpsPos *p = (GpsPos *)&mGpsCheck.mGps.m_x2c;
+        float y = p->lon / 10 * 1e-5f;
+        float x = p->lat / 10 * 1e-5f;
+        mRec.pos[1] = y;
+        mRec.pos[0] = x;
+    }
+    Record(t);
 }
 
 void CSensorPhalanx::PrintCalib()

@@ -565,8 +565,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   117 halfwords longer than the original's 527: the keyword values live in stack slots and fr12-fr15 in another
   assignment (`factor` in fr12 in the original), and the polarity goes through a `CWheelPolarity` pointer
   (+0x4cc).
-- `CSensorPhalanx` (draft `src/ndr/park/SensorPhalanx.cc`): `SetGpsMsg` (0x806fca4) 0.66 alike: lat/lon read through a base at +0x274 (`GpsPos`), the
-  rest is register choice and the early load of `m_x48`. `LoadState` (0x807062c, a
+- `CSensorPhalanx` (draft `src/ndr/park/SensorPhalanx.cc`): `LoadState` (0x807062c, a
   `GyroKalman *` local, `mCalib`/`m14` stored last): the two `__fpscr_values` loads are scheduled ahead of the
   `mRec.pos` stores (all store orders and heading forms tried), nothing else differs.
   `v2` (0x80713b8, the
