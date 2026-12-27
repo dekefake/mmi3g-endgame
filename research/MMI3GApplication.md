@@ -3726,8 +3726,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 - `08266d38` (TMC road expansion, close one road as a route segment): 2, the zero high word of the divisor is loaded before `dmulu.l` instead of after it. In-place 64-bit statements (`scaled *= 2899; scaled /= d; ...`) and direct field reads settle the rest. Ruled out: inline helpers, declaration order, signedness, divisor locals, single flags.
   the firmware the other way round. The speed needs `unsigned long long scaled` set before the size test.
-- `08266e70` (TMC road expansion, move to a position): 335 of 339; the firmware walks the road keys with a spilled pointer in
-  either loop. Ruled out: one or two key pointers, indexing.
 - `08264e30` (`CTmcTrackLocationTables`, select tables by country): only four branches differ: the firmware leaves the slots of the two
   regional tests of each loop empty, ours fills them with the first instruction of the target. The loop body starts with a reference to the
   iterator's record. Ruled out: `continue`, accept flags, `?:`, inline helpers, negated `isEmpty`, single compiler passes switched off.

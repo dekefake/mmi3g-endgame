@@ -14776,3 +14776,8 @@ flags keep both tests. (`CTmcSiriusDriver::decode`)
 An array element reached through its own address literal (`mov.l =s_maneuvers+8`) while a neighbour goes through the array base: the
 source indexes with the variable although its value is known there (`if (i == 2) ... s_maneuvers[i]`), the neighbour with a constant.
 (`firstManeuver`)
+
+Bit-field comparisons of two records field by field: a direct `a.m_x == b.m_x` on neighbouring fields is folded into one masked
+compare, inline accessors on both sides keep them apart, and `a.x() == b.m_x` loads the second word after the first field is
+extracted. Accessors hand out `this`, which stops strength reduction of the array index, so the first field may need the direct
+form. A pointer parameter that is reloaded once for two struct assignments is `T *const p`. (`CTmcRoadExpansion::move`)
