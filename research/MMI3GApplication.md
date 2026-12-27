@@ -3136,9 +3136,6 @@ Parked:
     post-increment) and the size; 29 lines are left. local-alloc gives the bytes 3 and 4 of the length `r1` and `r2`
     before the pointer, which then takes `r3` and leaves `r0` for the first byte; the firmware places the pointer before
     them. Extra references to the pointer and read helpers do not change that; no `-fno-gcse`.
-  - `086e08e8` (find the image layout section): only `add r14,r1` and `mov #0,r12` swap before the two flags; 9 shapes.
-    Retry: also not the condition without the stored flag, a `bool` flag, `== 0`, De Morgan, or
-    `-fno-cse-skip-blocks`, `-fno-force-mem`, `-fno-peephole2`, `-fno-thread-jumps` (others make it worse).
   - `086ed3e8` (`CASWDLMountWorker` run): one scratch register left, the last `trace.info` goes through `r1` in the original
     and `r3` in ours. A `const` member in the packed-file class gives the three objects their own stack slots, an inline
     `setServer()` the string assignment; 30 forms of the tail, the event and the count do not move the register.

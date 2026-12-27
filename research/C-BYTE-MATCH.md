@@ -15290,3 +15290,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - A `static inline bool isValid(int status)` around a compare keeps cse from learning the constant; use it on the one
   test after which the firmware loads the constant again, and the plain compare where it reuses the register.
 - `int value = byteReference; array[i] = value;` instead of the direct assignment swaps the load and address registers.
+- **sched2 swaps a load of a spilled parameter with neighbouring stores, nothing else differs**: a `const T &` parameter's slot is
+  marked unchanging, so no store depends on it. When every caller passes an explicit copy (`find(CASWDLString(name))`), the
+  parameter is by value: the callee gets the address of the copy, the slot is ordinary and the priorities shift.
+  `-fsched-verbose=6` with `-dR` prints the ready lists. (`CSwdlIniFile_findModule.cc`)
