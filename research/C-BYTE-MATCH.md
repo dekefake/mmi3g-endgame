@@ -14348,3 +14348,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`CNdlLoader::useSharedHeap`).
 - **A field cleared from the register of a value just tested to be zero, where ours uses another variable that is 0 too** (`result`): assign that variable
   first (`result = 1; m_posX = 0; m_posY = 0;`); the only register left with a zero is the tested one (`canCreateSTATUSMessage`).
+- **A 0/1 flag for a call argument set next to a result that lives in a stack slot** (`mov #0,r13; ... bf.s; mov #1,r1; mov #1,r13; mov.l r1,@(r0,r14)`): a
+  `bool` without initialiser, set in both arms of the `if` (`{ hasZoom = 1; isZoomable = 1; } else isZoomable = 0;`). An initialised `int` takes the
+  stack slot instead of the loop counter. Spill slots follow the order of declaration: counter first (`appendCards`, `appendRanges`).
