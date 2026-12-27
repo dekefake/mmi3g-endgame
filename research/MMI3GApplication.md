@@ -4476,7 +4476,7 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `09245aa0` `initializeGdbClient` (gdb client factories): the addresses of `operator new` and the trace info swap `r9`/`r10`. Ruled out:
   10 forms, 41 flags, const locals. Its atlas, lit and terrain siblings match.
 - `09246434` `CGLoader::startLoadJob` (17): `status` stays in `r5`, the firmware's in `r0`; `CHeapSingleFileJob *const job` is best.
-- `CAtlasSceneryIterator`: `09247510` `getBounds` (11, `r9`/`r10` swap), `09247b2c` `nextMaterial` (222), `09247d74` `readPackedVertices`
+- `CAtlasSceneryIterator`: `09247b2c` `nextMaterial` (222), `09247d74` `readPackedVertices`
   (110). Not tried: const parameters in the inline helpers of `CAtlasFields.h`.
 - `092475ec` `nextObject` (3) and `09247a50` `nextPrimitive` (16), plain sibling flags. The item helper takes a member pointer to the array,
   loads `m_data` first, then reads the array, the item offset and `index * m_stride` into locals, and ends with
