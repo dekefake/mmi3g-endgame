@@ -13521,3 +13521,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A call address, or the argument moves around a call, pick other registers than the original**: flip the callee's return type between `void`
   and `int`; an unused result still sets r0 for regrename. It alone matched ndr's `processOperation` (`addOperand` returns `int`), so sweep
   every callee of a near miss.
+- **An inlined function's result compared in r0 while a copy lives on in another register**: the caller's variable has a second set. Initialise
+  it (`int r = 0;`) or reuse one variable for two calls (PSSBSSProcess `smlc_Receive`).
+- **Every spill and many registers differ in one large inlined function**: an inlined helper returns or passes `unsigned char` where the original
+  had `int`. The extra zero-extension costs a register (PSSBSSProcess `FbusPhonet_Input`, 167 aligned lines to 52).
+- **Far error branches share one `bra` island and the shared error block sits last**: the source has a single error call after the `switch`,
+  reached by `break`, and the good cases `return`. Several equal error calls cross-jump into the first one instead.

@@ -1367,6 +1367,7 @@
 080c3608 src/PSSBSSProcess/FbusPhonet_Request.c
 080c36e0 src/PSSBSSProcess/FbusPhonet_Nop.c
 080c36f0 src/PSSBSSProcess/FbusPhonet_TextDone.c
+080c3798 src/PSSBSSProcess/FbusPhonet_Input.c
 080c3fd0 src/PSSBSSProcess/smlc_Open.c
 080c416c src/PSSBSSProcess/smlc_Close.c
 080c4214 src/PSSBSSProcess/smlc_AddTarget.c

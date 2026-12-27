@@ -1009,7 +1009,6 @@ it scored nothing; it was not started this round.
   insns both, 707 aligned lines differ; frame 0x2ac against 0x2b8, the original returns `result` through one frame-slot epilogue
   from every early exit and stores `mode` before the argument checks, ours returns constants.
 - dproto_DecodeStream (080b01cc, streaming dproto_Decode with inlined ParseNode scanners, C in out/wip/ns6/d01cc.c, 1556 insns both): 914 aligned lines differ; the original keeps the frame at 68 with `ret` in r8 and one shared zero in r10, ours (pinning ret to r8 is 918) lays the argument checks and the `data` null test out differently.
-- FbusPhonet parser (080c3798, Ghidra flow with byte-offset accessor macros, gotos kept, C in out/wip/ns6/d3798.c): 638 aligned lines differ; the original has the same size but its inner switch nests differently (a local struct for ctx/buf/len/i and merging `iVar4` into the context pointer are 761 and 796).
 - 080a9a54 (MergePlugin command switch, Ghidra flow with offset accessor macros and a `result` variable pinned to r8 for the
   returns, C in out/wip/ns6/e9a54.c): 1747 aligned lines differ (1826 before the result variable); frame 0x1318 against the
   original 0x1314, which keeps the shared zero for three counter slots in r8 and orders the case bodies differently.
