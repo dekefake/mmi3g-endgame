@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fno-rerun-loop-opt -funswitch-loops -fweb */
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -90,31 +90,13 @@ int CSenGps::KalmanCommand(Parser *p)
 {
     char buf[0x100];
     if (p->expect("KALMAN INIT")) {
-        long lat = 0;
-        long lon = 0;
-        long heading = 0;
-        int backpol = 0;
-        float c2 = 0.0f;
-        float c1 = 0.0f;
-        float c0 = 0.0f;
-        int tmin = 0;
-        int temp = 0;
-        int tmax = 0;
-        long tcount = 0;
-        int npos = 0;
-        int ncalib = 0;
-        int nbias = 0;
-        float factor = 0.0f;
-        float bias = 0.0f;
-        float wscale = 0.0f;
-        float c3 = 0.0f;
+        long lat; long lon; long heading; int backpol; float factor; float bias; float wscale; float c3; float c2; float c1; float c0; int tmin; int temp; int tmax; long tcount; int nbias; int npos; int ncalib;
+        factor = 0.0f; bias = 0.0f; wscale = 0.0f; lat = 0; lon = 0; heading = 0; backpol = 0; c3 = 0.0f; c2 = 0.0f; c1 = 0.0f; c0 = 0.0f; tmin = 0; temp = 0; tmax = 0; tcount = 0; nbias = 0; npos = 0; ncalib = 0; 
         while (p->m_ok != 0 && !p->atEnd()) {
             if (p->expect("FACTOR")) {
-                nbias++;
-                factor = p->floatValue();
+                factor = p->floatValue(); nbias++;
             } else if (p->expect("BIAS")) {
-                nbias++;
-                bias = p->floatValue();
+                bias = p->floatValue(); nbias++;
             } else if (p->expect("WSCALE")) {
                 wscale = p->floatValue();
             } else if (p->expect("POS")) {
@@ -148,14 +130,8 @@ int CSenGps::KalmanCommand(Parser *p)
             }
         }
         senPhalanx->Reset();
-        WheelPol *w = (WheelPol *)((char *)senPhalanx + 0x4cc);
-        w->mPolarity = backpol;
-        if (backpol != 0)
-            w->mChanges = 10;
-        if (wscale != 0.0f) {
-            wheelKalman()->ResetState((int)(wscale * 16384.0f));
-            wheelKalman()->InitInput(0);
-        }
+        WheelPol *w = (WheelPol *)((char *)senPhalanx + 0x4cc); int k = backpol; w->mPolarity = k; if (backpol != 0) w->mChanges = 10;
+        if (wscale != 0.0f) { wheelKalman()->ResetState((int)(wscale * 16384.0f)); wheelKalman()->InitInput(0); }
         if (npos == 2)
             wheelKalman()->SetPosition(lat, lon, heading);
         if (nbias == 2)
@@ -163,18 +139,14 @@ int CSenGps::KalmanCommand(Parser *p)
         if (ncalib == 3)
             wheelKalman()->mBiasKalman.SetCalib(tcount, temp, tmin, tmax, c0, c1, c2, c3);
     } else if (p->expect("SR")) {
-        if (p->m_ok == 0)
-            return 1;
-        if (p->getChar() == 'S')
+        if (p->m_ok != 0 && p->getChar() == 'S')
             senPhalanx->Reset();
         return 1;
     } else if (p->expect("REVERSE SENSORIC")) {
-        senPhalanx->mReverse = 1;
-        senPhalanx->SetReverse(1);
+        { CSenPhalanx *s = senPhalanx; s->mReverse = 1; s->SetReverse(1); }
         senTrace(senTracer(), 3, "Set Reverse Mode ON");
     } else if (p->expect("NORMAL SENSORIC")) {
-        senPhalanx->mReverse = 0;
-        senPhalanx->SetReverse(0);
+        { CSenPhalanx *s = senPhalanx; s->mReverse = 0; s->SetReverse(0); }
         senTrace(senTracer(), 2, "Set Reverse Mode OFF");
     } else if (p->expect("USE TEMPCALIB")) {
         senTrace(senTracer(), 2, "use temperatur calibration");

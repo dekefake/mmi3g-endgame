@@ -533,10 +533,10 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   original has three, has three more `fpscr` switches and keeps `c0` in r9 instead of r10.
 - `CSenGps` drafts in `src/ndr/park/SenGps.cc` (it carries `SenGps.cc`'s declarations):
   `KalmanCommand` (0x807be68, the `KALMAN INIT` keywords into the sensor's
-  `GyroKalman`, then the SR, sensoric-direction and temperature-calibration commands) 619 of 644 on a first draft,
-  117 halfwords longer than the original's 527: the keyword values live in stack slots and fr12-fr15 in another
-  assignment (`factor` in fr12 in the original), and the polarity goes through a `CWheelPolarity` pointer
-  (+0x4cc).
+  `GyroKalman`, then the SR, sensoric-direction and temperature-calibration commands): with `-fno-rerun-loop-opt` (the
+  file matches with and without it) every instruction is there, 102 halfwords differ by the choice between r12, r13
+  and r2 from the loop test on: the DImode product of the `/ 10` counts as live from the entry in ours and holds
+  r12/r13, as in `CDrLogCodec::Begin`. Division forms, loop forms and all flag pairs tried.
 - `GyroKalman::Step` (0x80778dc, draft `src/ndr/park/GyroKalman.cc`): 262 of 926, same size and blocks; the
   `e->a < 2 || dt == 0` flag gets an `extu.b` (C++ `bool`) where the original tests the `or` in `int`, and the
   register rotation after it follows. Every `int` spelling (`|`, `(int)` casts, a flag local, an inline
@@ -576,11 +576,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   original reads each channel's quality byte with `extu.b` and compares it signed (`cmp/pl`, `cmp/gt`) where ours
   narrows to `tst`/`cmp/hi`, which shifts the registers after it. `int` locals and casts tried. Moving it into
   `GpsNormalizer.cc` also moves `UbxNavSVINFO`'s D1 mapping there from `UbxMessage.cc`.
-  `parseTxt` (0x807e218, the `GPTXT` core version, receiver type and antenna status; draft
-  `src/ndr/park/GpsNormalizer_parseTxt.cc`): 209 of 216 with the right size and blocks; ours copies the failed
-  `expect` result (a known zero) into r11 and stores it as `m_type = 0`, the original loads `mov #0,r1` in a delay
-  slot. A local `t` for the type removes the copy but merges the duplicated store tail (148 of 216); `switch`,
-  `?:`, `else if` chains, nested `if`s, `bool` `expect` and the cse flags tried.
 - `CDrAdapter.cc` (drafts in `src/ndr/park/CDrAdapter_setters.cc`): `CDrLogCodec::Begin`
   (0x8067250) is drafted there too: `id > 127 ? 14 : 7` gives the hoisted 14 and the second `&mBits`. Left is the shared
   `bitPut` address: the DImode product of the `/ 7` counts as live from the entry and takes r11/r12, so ours evicts the
@@ -616,8 +611,9 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   out of line behind `tst`/`cmp/eq #1` with the start state inline, and keeps `high` in r9 next to the `sscanf`
   address in r10; `if` chains and a `switch` were tried.
 - The trim helper 0x806d2c4 (`cfgTrim`, C, `src/ndr/park/cfgtoken.c`: strips the delimiter characters from both
-  ends of a string): 85 of 100. The original keeps `end` in r7 and returns the early 0 straight in r0; `start = 0`
-  set after `strlen` keeps it out of a callee-saved register, but `end`, `c` and the flag take other registers.
+  ends of a string): 6 of 102 with `-fno-builtin` (rest of the file's flags as in `cfgtoken.c`). Left is the first
+  search loop: life analysis moves our `d = delim` below `found = 0`, which swaps r1 and r2 of the pointer and the
+  character; the second, identical loop matches. Loop forms, compare order and single flags tried.
 - `COutDeadReckoning::notify` (0x8063944, draft
   `src/ndr/park/COutDeadReckoning_notify.cc`): 404 of 606 (the original is 592). It needs
   `-fno-rerun-cse-after-loop` (the `get` buffers are read back through `@(r0,r14)`) and the operation-mode and
@@ -660,6 +656,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `gGyroExternal == 0` arm (144 hw vs 112); `-fno-reorder-blocks` drops to 83 of 110 with `if/else` on `mQ[0]`,
   leaving `&mQ[0..2]` CSE'd into `r6/r7/r3` instead of `@(r0,r4)`. Ruled out: ternary/`if`/`else`, `mQ[4]=mQ[5]=1.0f`,
   `*=`, CSE/web/unswitch/if-conversion/crossjumping flags.
-- `cfgTrim` (0x806d2c4), `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
-  `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close their gaps.
+- `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
+  `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close its gap.
 
