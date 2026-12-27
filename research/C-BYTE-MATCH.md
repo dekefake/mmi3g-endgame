@@ -14743,3 +14743,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `find_barrier` counts each conditional branch as 6 bytes and labels by their alignment, so the pool shows it although the code is the same. A `goto`
   predicts its arm at 30%, `break` and `continue` don't: sweep `break`/`continue`/early exit against `goto` for every arm of the loops
   (`if (sock != NULL) goto add; i++; continue; add:`, `goto out` for a `break`, multicored's `sloop_check`, 155 to 0 in 20 seconds).
+- **A call's address loaded twice, or a value and that address sharing no register, because a parameter lives up to its argument move**: the
+  parameter was copied early by an inlined helper with an out parameter, `int bits = encodeId(&v, id); bitPut(&w, v, bits);` with `*out = id;` ahead of
+  the test (ndr's `CDrLogCodec::Begin`, 48 to 0). Try pointer, reference and return-value helpers for any local a block computes.
