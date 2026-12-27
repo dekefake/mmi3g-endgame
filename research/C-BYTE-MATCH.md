@@ -13577,3 +13577,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   condition, `for (i = 0; !result && i < amount; i++)`.
 - A cast of `a ? b : c` is folded into both arms. Bind the conditional to a reference to keep one conversion behind the join:
   `static_cast<UInt16>(static_cast<const int &>(isWide ? text.charAt(i) : data[i]))`.
+- A `0` that takes an odd register right before a call and shifts the registers of later reloads is a variable set to 0 at the top of the
+  function (`int padding = 0;`) and used once: its pseudo gets no register and is loaded again as a constant, in turn with the reloads.
