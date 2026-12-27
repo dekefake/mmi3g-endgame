@@ -15,9 +15,6 @@ with firmware asm for what is not in C yet.
 
 `park <function>` in the layout splices the firmware body over the C one; a static function also gets its address and size.
 
-- `fpga_read_pnp_config` (config.c): 868/868 bytes, 123 halfwords: same instructions, but `pnp`, the constant -1, `major` and
-  `minor` get other registers and the blocks that fill missing options come in another order. Condition forms, block
-  order and initial values were tried.
 - `fpga_dmac_transfer` (dmac.c): 1268 for 1344 bytes. The original places the copy after the final return and keeps the
   misalignment in a saved register. The copy as inline function with early returns or nested tests, the order of the offset
   terms, of the tests for the one-block transfer and the forms of the idle test were tried.

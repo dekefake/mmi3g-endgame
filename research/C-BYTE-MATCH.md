@@ -14727,3 +14727,13 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`find_reg` takes the register with the lowest priority). The order of the global pseudos ("regs to allocate" in `-dg`)
   decides who is evicted. References in rarely executed blocks move a pseudo by one place, in hot ones by many.
 - Packed values that are all computed before the first of several volatile stores: give each a variable of its own.
+
+- **Out-of-line blocks in another order than the tests**: the order is what bb-reorder's heap gives for the block frequencies, so it
+  tells which branches the original wrote as `goto`. `-dB` prints the traces with frequencies: `if (x == C) {...}` is taken 29%, the
+  same with `goto` over the body 49%, a `goto` into the block 15%, `if (!flag) goto` 30%. A trace also ends when both successors
+  fall under the round's threshold (5% of the function's entry in round 3). (devg-fpga `fpga_read_pnp_config`: `if (id == X) goto found;` with
+  `found:` behind the return, and `if (vram != NOT_SET) goto known;`, 123 to 32 halfwords.)
+- **A call's address register is `r0` instead of `r1` in one printf**: reload hands out spill registers in rotation in insn order. The first jump
+  pass moves the block ahead of the return to the function's end if it is the return's only predecessor, which shifts the
+  rotation. `if (p) __asm__ (""); else __asm__ ("");` before the return keeps it in place; crossjump merges the arms after reload and
+  the compare goes with them. Arms with operands merge only from the same source line.
