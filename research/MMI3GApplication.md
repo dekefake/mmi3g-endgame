@@ -3569,10 +3569,9 @@ Parked functions, with the best attempt and what was ruled out:
   the two positions come from the loaded size, ours from `result`, which is 0 there as well; without the initialiser of `result`
   the arm is right. The rest matches with one `count`, `isInterrupted` and `i` for both loops and `unsigned char column`.
   Ruled out: `volatile`, a struct or reference for `result`, inline setters, `switch`, helpers around both tests, cse flags.
-- `080adb30` (session processing reply, 13 as a member): the flag test survives when an inline `int` helper returns it
-  (`int set = 0; if (tag.setCurrentValue(handle)) set = 1; return set;`); left are the thread and queue address locals in swapped
-  `r9`/`r8` and the stream address of its destructor in a register. `080aded8` (session error, 65): chain `ok = ok && ...` for the flags, whose
-  registers are swapped, and the pending flag is cleared at `188 + 4`.
+- `080adb30` (session processing reply, 3): written like `sendSessionError`, `if (isSet && tag.write(&stream))`; left is the stream address of its
+  destructor (`mov r14,r4; add #4,r4`), which needs a second computation of that address in another block. A helper that also does the write gives it but
+  tests its result once more. Ruled out: cse flags, wrappers for the stream, `do`/`while` around the reply.
 - `080a6864` (its `vf30`, sending after insertions and deletions): code and branches agree, the registers do not: the original spills
   `this + 64` and keeps the session object in `r9`, ours the reverse.
 

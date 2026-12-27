@@ -14321,3 +14321,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A stack slot comes later in the frame than one of a later statement**: a variable whose address is taken first lives in a register and gets its slot
   after the whole function is expanded, except `char`/`short` variables (promoted) and classes, which get it at once. A byte passed by reference that sits
   *before* the earlier `unsigned long long id` is a named `unsigned char opType = 7; info.writeByte(opType);`, not `writeByte(7)` (`readABORTACKMessage`).
+- **A store to a large offset split as `base + 188; mov.l @(4,base)`** where ours has `mov.w =192; mov.l @(r0,...)`: the compiler splits every such address
+  itself and `combine` joins it again. A named value, `int isPending = 0; session->m_errorPending = isPending;`, keeps the split (`sendSessionError`).
+- **Thread and queue address locals of `event->post(...)` in swapped registers**: the queue address comes from the inline `queueAddress(id >> 16)`
+  helper of the other methods, not from its constructor (`sendSessionError`, `sendSessionProcessing`).

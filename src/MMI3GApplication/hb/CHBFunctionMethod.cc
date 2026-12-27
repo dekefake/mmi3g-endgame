@@ -48,6 +48,7 @@ extern const CHBTraceInfo traceCanCreateSessionResult __asm__("d_09a6bc44");
 extern const CHBTraceInfo traceReadStartAck __asm__("d_09a6bc38");
 extern const CHBTraceInfo traceReadStartResultAck __asm__("d_09a6bc2c");
 extern const CHBTraceInfo traceReadAbortAck __asm__("d_09a6bc20");
+extern const CHBTraceInfo traceSendSessionError __asm__("d_09a6bc74");
 extern const CHBTraceInfo traceWriteResult __asm__("d_09a6bbfc");
 extern const CHBTraceInfo traceWriteSessionResult __asm__("d_09a6bc08");
 extern const CHBTraceInfo traceReadParams __asm__("d_09a6bc14");
@@ -519,6 +520,52 @@ void CHBFunctionMethod::sendProcessing()
         MOSTHeader header(static_cast<unsigned short>(m_receiver), fblock, instance, m_functionId, 11, length);
         CHBMessageEvent *event = CHBMessageEvent::create(MOSTMessage(header, stream, 0, 255));
         event->post(currentThread(), CHBQueueAddress(static_cast<unsigned>(m_receiver) >> 16, 0));
+    }
+}
+
+static inline int setHandle(CHBParaTag &tag, unsigned short handle)
+{
+    int isSet = 0;
+    if (tag.setCurrentValue(handle))
+        isSet = 1;
+    return isSet;
+}
+
+static inline int writeAll(CHBMessageStream &target, CHBMessageStream &source)
+{
+    int size = source.m_size;
+    return size == target.write(streamData(&source), source.m_size);
+}
+
+void CHBFunctionMethod::sendSessionError(unsigned long long id)
+{
+    CHBTrace trace(&traceSendSessionError);
+    CHBMethodSession *methodSession = session(id);
+    if (!m_block) {
+        hbAssertFailed(639, fileFunctionMethod);
+    } else if (methodSession) {
+        int fblock = m_block->m_fblockId;
+        int instance = m_block->m_instanceId;
+        bool isWritten = false;
+        unsigned short handle = id;
+        CHBMessageStream stream;
+        CHBParaTag tag(0);
+        isWritten = setHandle(tag, handle);
+        isWritten = isWritten && tag.write(&stream);
+        isWritten = isWritten && stream.write(&methodSession->m_errorCode, 1) == 1;
+        CHBMessageStream &info = methodSession->m_errorInfo;
+        if (info.m_size && streamData(&info))
+            isWritten = isWritten && writeAll(stream, info);
+        if (isWritten) {
+            unsigned short length = stream.m_size;
+            MOSTHeader header(static_cast<unsigned short>(id >> 32), fblock, instance, m_functionId, 9, length);
+            CHBMessageEvent *event = CHBMessageEvent::create(MOSTMessage(header, stream, 0, 255));
+            event->post(currentThread(), queueAddress(static_cast<unsigned>(id >> 32) >> 16));
+            int isPending = 0;
+            methodSession->m_errorPending = isPending;
+        }
+    } else {
+        trace.error(msgNoSession);
     }
 }
 
