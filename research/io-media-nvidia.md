@@ -1315,8 +1315,8 @@ they wait for a separate agent with a fresh approach.
 ## NVMA vmix, decoder RPC and RM memory (0x814db60 on)
 
 - q3.3 C++; RM control messages go through `FUN_0815a4a0`/`FUN_0815b060`/`FUN_0815b5a0`. `d_082c5438` is
-  `d_082c53f8 + 64`; declaring it so gives the original's `mov.l @(0,rN)` loads. Left in asm: `FUN_0814e040`,
-  `FUN_0814e580` (large).
+  `d_082c53f8 + 64`; declaring it so gives the original's `mov.l @(0,rN)` loads. Left in asm: `FUN_0814e040`
+  (large).
 - `nvma_heap_alloc.cc`: the `id == 1` arm out of line at 0x814f020 with its own caps compare is the plain test
   in `if (id == 1)`, the other arm `id = 1; unsigned int c = d->caps;` before the same test; `d->handle` is an `int`
   (as `long` its load no longer waits for the `int` store `m[0] = d->client`).
