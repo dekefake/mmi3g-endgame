@@ -14346,3 +14346,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A flag tested in one register and copied to another in the delay slot, which is then returned and stored as zero** (`tst r10,r10; bt.s; mov r10,r8`
   ... `mov r8,r0`): a second variable is set from the first, `isValid = isValid && finish(); isRecovered = isValid;`, and the function returns it
   (`CNdlLoader::useSharedHeap`).
+- **A field cleared from the register of a value just tested to be zero, where ours uses another variable that is 0 too** (`result`): assign that variable
+  first (`result = 1; m_posX = 0; m_posY = 0;`); the only register left with a zero is the tested one (`canCreateSTATUSMessage`).
