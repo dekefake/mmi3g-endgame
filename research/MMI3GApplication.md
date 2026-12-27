@@ -5186,8 +5186,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   Draft `out/drafts/093adc30.cc` (the whole file, needs `-Isrc/MMI3GApplication/diag`). Ours has one pseudo for both zeros after cse1; the firmware's
   second zero is set in the prologue. Also ruled out: chained assignments in both orders, one local initialised from the other, `0u`, `false`.
 - `093a0b68`: 10 lines (`out/ms4_x3_v_eq_0.c`, `out/ms2_v1_eq_0.c`): the 0 of the last entry is made with `clrt; movt` and stored through a pointer (`r2 = r0 + 12`, `@(8,r2)`). Writing `result->m_values[0] = 4; result->m_values[1] = 3;` before `int *v = result->m_values;` matches `@(4..16,r0)`, and `result->m_values[1] == 0` emits `clrt; movt r1` but `combine` folds `v[2]` to `@(20,r0)`. Also ruled out: `!result`, `v == 0`, `result->m_values[0] == 0`, `m_amount`/`m_type` compares, sub-struct, cast `(char *)result + 12`.
-- `093b2860` (`CRBDiagIOSub::Impl::readFile`): 27 of 306 lines: the four stacked locals behind the 500 byte buffer go through one
-  base register, ours index each one. Ruled out: the buffer and the parameters at function scope, the state declared first.
 
 ## MOST modules (0x9392000-0x93a4800, `nav/mmi_most_*`)
 
