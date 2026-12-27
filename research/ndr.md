@@ -454,14 +454,14 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   empty buffer gives the first quote scan as in the original (`mPos` reloaded at the top, the tested zero stored to
   `mValid`). Left is the main loop: the original loads `mBuf` again for the quote test, ours reuses the loop test's load
   and moves `esc` to r7. Nested tests, an accessor, `break` on overflow and per-case step forms tried.
-- `GpsNormalizer::navTimeutc` (0x807fa38, draft `src/ndr/park/GpsNormalizer_navTimeutc.cc`): 9 of 268, registers only, in
-  the leap-year test (the year's address is in r8, ours r4); inline `isLeap` helpers, bitfields and `goto` tried. `navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
+- `GpsNormalizer::navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
   keeps the largest residual instead of vdev-flexgps' median and counts `m_satCount` per channel): block order
   and every instruction of the loop match when each quality byte goes through an `int` local (with `-funswitch-loops`). Left: the
   original's loop pass counts 10-23 more insns, so it leaves the address of `m_satQ5` in the loop (frame 44, ours 48), and it
   keeps the constant 1 in r13 and one zero register for the short and int stores. A `bool` accessor `quality(i) >= n` gives
   the frame but not the compares; struct and pointer forms of the message, uchar/short temporaries and store orders tried. Moving it into
-  `GpsNormalizer.cc` also moves `UbxNavSVINFO`'s D1 mapping there from `UbxMessage.cc`.
+  `GpsNormalizer.cc` also moves `UbxNavSVINFO`'s D1 mapping there from `UbxMessage.cc`. `navTimeutc` is in its own file
+  because `handleNav` picks r7 for one tail call with only `navTimeutc` added to the unit; it belongs there with `navSvinfo`.
 - `CDrAdapter.cc` (drafts in `src/ndr/park/CDrAdapter_setters.cc`): `CDrLogCodec::Begin`
   (0x8067250) is drafted there too: `id > 127 ? 14 : 7` gives the hoisted 14 and the second `&mBits`. Left is the shared
   `bitPut` address: the DImode product of the `/ 7` counts as live from the entry and takes r11/r12, so ours evicts the
@@ -473,7 +473,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
   orders, `default`, returns, gotos and loops around the switch tried).
 - `CSensorPhalanx::SetGpsMsg3` (0x806fe28, draft `src/ndr/park/SensorPhalanx_SetGpsMsg3.cc`): 308 of 667, a first structure only.
-- Tried again without a gain: `navTimeutc` 9, `CIDNode::read`, `setdbglvl` (all with `-funswitch-loops` and callee types toggled as well).
+- Tried again without a gain: `CIDNode::read`, `setdbglvl` (all with `-funswitch-loops` and callee types toggled as well).
 - `CTextParser` (draft `src/ndr/park/CTextParser.cc`): The binary writer 0x806c81c: 644 of 683.
   The original places the 0x34 case before the shared `return 1` block, which pushes the size-error and range-check
   branches out of `bt` range (`bf; bra`): `if (strlen(s) <= 0x3fff) { switch ... } else debugErr(...); return 1;` with 0x34 as the

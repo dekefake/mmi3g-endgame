@@ -14395,3 +14395,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   and wins in both (ndr's `cfgTrim`).
 - A scorer that masks addresses hides a wrong overload: check that the called constructors are the intended ones
   (`CValue(signed char)` is only declared with `CVALUE_IMPL`, else `(signed char)1` calls the `int` one).
+- Registers rotated by one after a local array is read: try `const` on the array. The read counts as unchanging and its
+  address is renamed at another moment (ndr's `navTimeutc`, `const char days[12]`).
