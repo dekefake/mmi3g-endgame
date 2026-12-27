@@ -14273,3 +14273,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Two callee-saved registers swapped between `this` and a call result that is tested against 0** (a tie in global-alloc, 4 uses each): the getter returns
   `unsigned short` and an inline helper compares it through a `const unsigned short &`. That adds an insn that is gone after the allocation
   (`CGrmMostMsgReorder::begin`: `isEmpty()` through `isZero(size())`).
+- **`add #28,r0; shll2 r9; mov.l @(r0,r9)` where a struct member gives `@(28,rN)`**: the address was built in steps on the variables
+  themselves (`entry += 28; index <<= 2; entry += index;`), and `*p++` on a variable changed in place gives `@r8+` (`xacGetVectorClass`).
