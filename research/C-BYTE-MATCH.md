@@ -13613,3 +13613,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - A virtual call through a second base whose adjusted `this` is computed before an argument's own call, with the vtable loaded after it:
   an inline member of that base wraps the call (`stream->writeAll(bytes(), size)`). Converting to a pointer or reference to the base
   adds a null check instead.
+- Two bytes of a word both loaded before either `extu.b`, the second address taken as `add #-1` from the first: the bytes are read into
+  `signed char` locals and cast to `unsigned char` when joined (`processMOSTMessage`). With `unsigned char` the first load reuses the
+  address register and the second address is computed anew.
