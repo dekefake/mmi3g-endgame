@@ -13869,3 +13869,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   When the original loads fresh constants instead, one variable was reused: `ret = x->f8; if (ret == 1) { ret = f(...);`.
 - `mov.l =sym; mov.w =off; add` where ours has one `=sym+off` literal means the base was already in a pseudo from an
   earlier block: an access before it, given as a symbol of its own, is really a field of the same struct.
+- **A state test behind a `switch` stays in the firmware although every case has just stored another state, and ours jumps past it**: jump
+  bypassing (`-da`, `.10.bypass`: "Bypass edge") only takes a block that holds nothing but the compare and the branch. A local that is
+  loaded from the field at the loop top (`state = mc->state;`, tested there) leaves a register copy in front of the later test on the field
+  and blocks it (multicored `conn_demux`).
+- **Blocks of a state machine in another order**: `continue` makes an arm slightly more likely (56%), and bb-reorder places blocks by frequency,
+  so choose `continue` or `break`/fall-through separately per arm. Case order matters too when the tails of cases are merged.
+- **Both operands of a range test are extended once more in front of the subtractions**: the test is an inlined helper with an `unsigned char`
+  parameter, not a macro.

@@ -35,10 +35,6 @@ Halfwords that differ in brackets.
   The firmware has two values for `&log.sync[i]`: it is built in `r2`, stored to its stack slot (read back only by the
   `!active[i]` arm's `= 0`) and then copied to `r12` for the test and the `= 1`; ours builds it in the register and
   stores that. `n` (`r9`) holds nothing else in the firmware, so it conflicts with the `r12` copy there.
-- `conn_demux` `08047ae0` (443, same size): block order (the firmware has the `'!'` case inline and the alphanumeric
-  range test later), one more zero extension before the range test, and the state test after the level switch is
-  threaded in ours. Needed: void `multicons_flush`, an if-chain on the state, `f28 = 0` in each level case. Ruled out:
-  signedness, compare orders, a local character, inverted range and digit tests.
 - `sloop_check` `080564a0` (341, 1344 of 1376 bytes): the firmware keeps a second stack copy of `&loop->wr` for the add
   loop, which rotates `r9`/`r10` and `r12`/`r13`/`r14`, and tests `loop->flags >> 6 & 1` through `movt`. Needed: `while
   (j < loop->max)` with `j++` last, `added = 0` after `pending[i] = NULL`. Ruled out: eight forms of the tail, a `for`
