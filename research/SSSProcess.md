@@ -85,12 +85,14 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
 Drafts with the right calls and blocks, by differing lines of the disassembly. For most of them only declaration
 orders and split conditions were tried; "swap" is two callee-saved registers exchanged throughout.
 
-- `Wbd11Stream_Create` `080dab34` (26 aligned, size right, only sched2 order). Two `calloc`s, then a run of constant stores into a
+- `Wbd11Stream_Create` `080dab34` (13 aligned, size right, only sched2 order). Two `calloc`s, then a run of constant stores into a
   3540 byte state: `int` at 3404, four 28 byte band records from 3408 (`short mode[5], low, high, shift; int step; short f16, f18,
   f20, f22`), three table pointers at 3520, two `int`s, the stream's `in`, `out` and `state`. The order of the `short` stores is
   settled (per band f16, f20, f18, f22, low, high, shift; then all modes, each band's after its table pointer). Left: the places
   of the word stores among them. Tried: 4600 random placements, the two `0x590b2` stores adjacent, the stream stores ahead of the
-  last band's modes.
+  last band's modes. Climbing over the word store positions gives 13: `stream->f0` among the modes of band 2, `tables[2]`, `f3532`, `f4`, `state`,
+  `f3536` at the end. Left: the two `0x590b2` stores come out apart (the original has them around the `=252` load), the load of
+  `tables[0]` and `tables[2]`. `long` or pointer types for the word members make no difference.
 - Speech output (`stts/`): `STTS_PlayFile` `080e322c`
   (size right: `stts` r9, the inlined helpers' error code r10, `ret` r11, ours r11, r9, r10. One `else if (...) ret =
   STTS_ERROR;` arm per call gives the second helper its own `mov #0`, as the firmware has; left are the order of
