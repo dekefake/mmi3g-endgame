@@ -671,3 +671,27 @@ int CISLitSearchSlot::openText(int index, CISLitSearchPool *)
     m_index = -1;
     return 0;
 }
+
+static inline int isFound(int result) { return result; }
+
+int CISLitSearchPool::countTexts(int total, int amount, int &position, int &matches, int &texts)
+{
+    CISLitSearchSlot *active = getActive();
+    if (active)
+        return active->m_search.countTexts(total, amount, position, matches, texts);
+    int result = 1;
+    const CISLitSearchSlot *slot;
+    texts = matches = position = 0;
+    for (int i = 0; i < SlotAmount && (slot = m_slots[i]) && slot->m_isUsed && isFound(result); i++) {
+        if (m_slots[i]->m_isActive) {
+            int slotPosition;
+            int slotTexts;
+            int slotMatches;
+            result = m_slots[i]->m_search.countTexts(total, amount, slotPosition, slotMatches, slotTexts);
+            position = slotPosition;
+            matches = slotMatches;
+            texts = slotTexts;
+        }
+    }
+    return result;
+}

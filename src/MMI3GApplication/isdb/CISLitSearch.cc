@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: memcpy=0x08049910 _ZN16CISLitSearchListC1Ev=0x08cd1484 _ZN22CISLitDatabaseIteratorD1Ev=0x0822c41c _ZN12CISLitBufferD1Ev=0x08cdb820 _ZN17CISLitIndexBufferD1Ev=0x08cdbef8 _ZN12CISLitSearchD1Ev=0x08cd1734 _ZdlPv=0x0807e414 atoi=0x0804c9d8 */
+/* asmtree-syms: memcpy=0x08049910 _ZN16CISLitSearchListC1Ev=0x08cd1484 _ZN22CISLitDatabaseIteratorD1Ev=0x0822c41c _ZN12CISLitBufferD1Ev=0x08cdb820 _ZN17CISLitIndexBufferD1Ev=0x08cdbef8 _ZN12CISLitSearchD1Ev=0x08cd1734 _ZdlPv=0x0807e414 atoi=0x0804c9d8 strlen=0x0804cc08 */
 #include "CISLitSearch.h"
 
 extern "C" int atoi(const char *text);
@@ -343,4 +343,62 @@ unsigned CISLitSearch::getSides()
     for (CISLitDatabaseIterator *iterator = getFirstRange(&m_iterator); iterator; iterator = getNextRange(&m_iterator))
         sides |= iterator->getSides(number);
     return sides;
+}
+
+extern "C" unsigned strlen(const char *text);
+static inline int isMissing(int value) { return value == 0; }
+static inline int isMissing(const void *data) { return data == 0; }
+
+int CISLitSearch::getRangeTexts(char *text, int size)
+{
+    if (isMissing(text) | isMissing(size))
+        return 0;
+    if (m_iterator.m_recordType == CISLitIterator::RecordFirstRange) {
+        char *position = text;
+        for (CISLitDatabaseIterator *iterator = getFirstRange(&m_iterator); iterator; iterator = getNextRange(&m_iterator)) {
+            if (position + 10 > text + size)
+                return 0;
+            if (position != text)
+                *position++ = ';';
+            if (iterator->getRangeText(position, text + size - position))
+                position += strlen(position);
+        }
+        *position = 0;
+        return 1;
+    }
+    if (m_iterator.isRange() || m_iterator.m_recordType == 16 || m_iterator.m_recordType == 5)
+        return m_iterator.getRangeText(text, size);
+    *text = 0;
+    return 0;
+}
+
+static inline bool openRange(CISLitDatabaseIterator &iterator, const CISLitLocation &location) { return iterator.position(&location, 0, 0) == 1; }
+
+CISLitDatabaseIterator *CISLitSearch::getFirstRange(CISLitDatabaseIterator *iterator)
+{
+    if (iterator->m_recordType == CISLitIterator::RecordFirstRange) {
+        m_rangeAmount = iterator->m_side;
+        if (iterator->hasIndex()) {
+            iterator->rewind();
+        } else {
+            if (isUnset(iterator->m_elementStart) != 1) {
+                CISLitLocation location = iterator->m_elementStart;
+                if (!openRange(m_rangeIterator, location))
+                    return 0;
+                if (!m_rangeIterator.isRange())
+                    return 0;
+                m_rangeAmount--;
+                return &m_rangeIterator;
+            }
+            m_rangeIterator = *iterator;
+            m_block = -1;
+        }
+        return getNextRange(iterator);
+    }
+    if (iterator->isRange() || iterator->m_recordType == 16 || iterator->m_recordType == 5) {
+        m_rangeAmount = 0;
+        return iterator;
+    }
+    m_rangeAmount = 0;
+    return 0;
 }
