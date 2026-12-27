@@ -13535,3 +13535,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `-funswitch-loops` can move blocks in a function without any loop: with it `CDiagState::check` of ndr matched, without it the
   shared tail joined another block. `-O3` sets it together with `-frename-registers` and `-fweb`, so try all three wherever
   `-frename-registers` is known to be on.
+- Reading swapped registers. Within a block `regrename` serves the scratch value whose last use comes last first, so two swapped
+  scratch constants (`r3`/`r4` before two `add`s) mean the two addresses are formed in the other order. Of two pointers with
+  equally many uses, the one with the shorter life gets the first callee-saved register. A trace call whose arguments are loaded
+  in another order than written had them in locals (`float range = c->mSigma; float init = c->mVar;`), in that order.

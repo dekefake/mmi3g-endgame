@@ -72,6 +72,30 @@ void GyroKalman::Reinit(int mode)
         mGpsMode = 1;
 }
 
+void GyroKalman::CheckGScale()
+{
+    float *scale = &m39c;
+    CWScaleCalib *c = &mWCalib;
+    float init = c->mVar;
+
+    if (fabsf(*scale - init) > c->mSigma && (mReset & 1) == 0) {
+        if (c->mQuality > 2) {
+            mReset |= 1;
+            float range = c->mSigma;
+            float start = c->mVar;
+            senTrace(senTracer(), 3, "Request Kalman Reset (GScale): scale=%e init=%e range=%e", m39c, start, range);
+        } else {
+            float range = c->mSigma;
+            float start = c->mVar;
+            senTrace(senTracer(), 3, "Clear Initial Kalman Data: scale=%e init=%e range=%e quality:%d", m39c, start,
+                     range, c->mQuality);
+            c->Init();
+            mBiasKalman.Reset();
+            mBiasReset = 1;
+        }
+    }
+}
+
 void GyroKalman::Transition()
 {
     mA[3][0] = mU[0];
