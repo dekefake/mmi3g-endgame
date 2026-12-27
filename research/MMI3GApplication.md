@@ -3635,8 +3635,6 @@ Parked functions, with the best attempt and what was ruled out:
 ## TMC device controllers and data handling (0x80d2000-0x80fffff, `tmc/`)
 
 - Parked:
-  - `080d79e8` (TMC details setter of `CGTmcShm2SGTmcDevCtrl`): the same separate zero, the registers around the first trace call, and the
-    address of the country name, taken after `countryCode()` in the firmware.
   - `080d7df8` (its `requestGetMessages`): only the `CTmcMessageData` construction differs: the firmware loads the addresses of the
     event part and reception temporaries after the third and fourth `directory[i]` call, ours before. Ruled out: references to
     the entries, local or inline-made temporaries, casts, copy initialisation, appending the temporary directly, single flags.
