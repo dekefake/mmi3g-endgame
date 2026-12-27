@@ -3059,8 +3059,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   body assignments in every order, reference and pointer init helpers, default arguments.
 - `most/CHBLogFuncBase.h` has the shared vtable slots 0-18 (`CHBLogFuncBase`), the property slots 19-25 and the parameter
   lists; the error info stream of `sendError` is passed by value.
-- Parked: `08c5aacc 08c5abb4` (CHBLogFuncPropUnclassified SETGET/GET checks): only the loop guards differ, `bt cond; bra after; nop`
-  against our `bf after; bra cond; nop`; ruled out: guard spellings, gotos, early exits, no-op else arms.
 - Parked: `08c6f830` (disconnect): firmware computes `&m_functions` at the loop head before the compare and saves an unused
   `r12`; ruled out: `for`/`while` shapes, a reference to the list inside and outside the loop.
 - Parked: `08c5df48` (CHBLogFuncPropDynamicArrayOfRecord, writes one element, one record or all): firmware starts both loop indices

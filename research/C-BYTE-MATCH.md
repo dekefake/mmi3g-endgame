@@ -13559,3 +13559,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   In the same way `distance < offset` is `cmp/ge; bt` and `offset > distance` is `cmp/gt; bf`.
 - **Register priorities swapped between a flag and another variable**: merge the flag through itself
   (`int isClipped = f(); if (isClipped) isClipped = g(); if (isClipped) return 1;`).
+- **Loop guard `bt cond; bra after; nop; body; cond:` where ours has `bf after; bra cond`**: an explicit `if (list.count() > 0)` around a
+  `for` that tests `i < list.count()` itself, with the index set to 0 both before the guard and in the `for`
+  (`CHBLogFuncPropUnclassified::canCreateSETGETMessage`).
+- **A member read again from `this` instead of the base register kept next to it, copied to a temporary for a `const int &`**: the test
+  before it is an inline function with two returns (`if (x->isOn()) return 1; return 0;`); its join ends the cse block
+  (`CTVHI01Connection::setConnected`).
