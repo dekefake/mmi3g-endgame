@@ -3,12 +3,15 @@
 #include "CGdbMrdObject.h"
 #include "CGnTrace.h"
 
+extern const CGnTraceContext traceGetObjects __asm__("d_098246c0");
 extern const CGnTraceContext traceDeleteObject __asm__("d_098246cc");
 extern const CGnTraceContext traceBeginProcess __asm__("d_098246d8");
 extern const CGnTraceContext traceProcess __asm__("d_098246e4");
 extern const CGnTraceContext traceAbortProcess __asm__("d_098246f0");
 extern const CGnTraceContext traceEndProcess __asm__("d_098246fc");
 extern const CGnTraceContext traceDump __asm__("d_09824708");
+extern const char s_objects[] __asm__("s_0982445c");
+extern const char s_noObjects[] __asm__("s_0982446c");
 extern const char s_false[] __asm__("s_09824328");
 extern const char s_notImplemented[] __asm__("s_09824564");
 extern const char s_notImplemented2[] __asm__("s_098245bc");
@@ -20,6 +23,22 @@ unsigned CGdbMrdObject::GetObject(const CRouteIdentifier &identifier, CGdbMrdObj
         object.set(this);
     else
         object.clear();
+    return 0;
+}
+
+static inline int isPresent(const void *data) { return data != 0; }
+static inline int isLess(unsigned first, unsigned second) { return first < second; }
+
+unsigned CGdbMrdObject::GetObjects(unsigned type, CGdbMrdObjectPointer *objects, unsigned maximumAmount, unsigned &amount)
+{
+    CGnTraceScope trace(&traceGetObjects);
+    if (!objects)
+        GN_ASSERT(&traceGetObjects, GnError, 120, s_objects, (s_noObjects));
+    if (type == GetType() || type == (unsigned)AllObjectTypes) {
+        if (isLess(amount, maximumAmount) & isPresent(objects))
+            objects[amount].set(this);
+        amount++;
+    }
     return 0;
 }
 

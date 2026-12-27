@@ -71,7 +71,7 @@ struct CGnTraceMessage {
 };
 
 struct CGnTraceAssert {
-    CGnTraceAssert(const CGnTraceContext *context, int level, int line, const char *condition)
+    CGnTraceAssert(const CGnTraceContext *const context, const int level, const int line, const char *const condition)
         : m_context(context), m_level(level), m_line(line), m_condition(condition)
     {
     }
