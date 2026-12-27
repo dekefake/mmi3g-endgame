@@ -1280,7 +1280,10 @@ they wait for a separate agent with a fresh approach.
   the frame base and `n` above it, every declaration order is 75-83; m7: `m` then `n` declared, `f` in the
   failure block, gives the original's frame, m@0, n@32, f@68, at 76; left, the original saves r8-r14 where ours
   saves r8-r12: two more pseudos live across the first send, and regrename then uses r8/r9 for the second
-  block's `client`/`handle` loads; m8: `n` or `f` as an initializer list, 108 and 91). In `FUN_081504e0`
+  block's `client`/`handle` loads; m8: `n` or `f` as an initializer list, 108 and 91). `park/nvma_rm_sys_alloc.cc` is a
+  clean rewrite at 63: `size` is unsigned, both failures share `ret = 0` and the offset and size are 32-bit pairs; that gives the
+  original's blocks and sizes. A 64-bit local that lives across the first send (there a zero) gives the r8-r14 save set; what
+  it holds in the original is open. In `FUN_081504e0`
   `m.size` stored through `p = &m` gives the `@(24,r11)` stores and `if (!(d->flags & 2)) { second send }` the
   tail; left, ours keeps the `1` of `d->flags = 1` in r13 for `n[2] = 1` where the original rematerialises it and
   holds `0x85` and the send address instead (r14, r13). `-fno-gcse`, `-fno-thread-jumps`, `-fno-cse-skip-blocks`,
