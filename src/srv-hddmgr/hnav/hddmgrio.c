@@ -95,7 +95,7 @@ void hddMgrThreadBuffDestroy(void *buf)
 static msg_queue_t hddMgrQueue;
 static ctp_pool_t hddMgrEventQueue;
 
-int hddMgrIoInit(hddmgr_t *mgr) __asm__("FUN_08043454");
+int hddMgrIoInit(hddmgr_t *mgr);
 int hddMgrIoInit(hddmgr_t *mgr)
 {
     int ret;
@@ -339,18 +339,18 @@ int hddMgrAttach(void)
 }
 
 
-void hddMgrNop(void) __asm__("FUN_08043cc0");
+void hddMgrNop(void);
 void hddMgrNop(void)
 {
 }
 
-int hddMgrReturnZero(void) __asm__("FUN_08043cce");
+int hddMgrReturnZero(void);
 int hddMgrReturnZero(void)
 {
     return 0;
 }
 
-int hddMgrCountOpen(void) __asm__("FUN_08043ce0");
+int hddMgrCountOpen(void);
 int hddMgrCountOpen(void)
 {
     hddMgrOpenCount++;
@@ -558,7 +558,7 @@ void hddMgrOcbFree(IOFUNC_OCB_T *ocb)
     free(ocb);
 }
 
-int hddMgrCountDevs(void) __asm__("FUN_08044270");
+int hddMgrCountDevs(void);
 int hddMgrCountDevs(void)
 {
     int n = 0;
@@ -579,7 +579,7 @@ int hddMgrCountDevs(void)
     return n;
 }
 
-int hddMgrDetachAttr(hddmgr_t *mgr, IOFUNC_ATTR_T *attr) __asm__("FUN_08044310");
+int hddMgrDetachAttr(hddmgr_t *mgr, IOFUNC_ATTR_T *attr);
 int hddMgrDetachAttr(hddmgr_t *mgr, IOFUNC_ATTR_T *attr)
 {
     int ret;
@@ -624,7 +624,7 @@ int hddMgrDetachAttr(hddmgr_t *mgr, IOFUNC_ATTR_T *attr)
     return ret;
 }
 
-int hddMgrDetachAll(void) __asm__("FUN_08044464");
+int hddMgrDetachAll(void);
 int hddMgrDetachAll(void)
 {
     hddmgr_t *mgr = &hddMgr;
@@ -640,7 +640,7 @@ int hddMgrDetachAll(void)
     return ret;
 }
 
-IOFUNC_ATTR_T *hddMgrGetDev(hddmgr_t *mgr, int idx) __asm__("FUN_080444d0");
+IOFUNC_ATTR_T *hddMgrGetDev(hddmgr_t *mgr, int idx);
 IOFUNC_ATTR_T *hddMgrGetDev(hddmgr_t *mgr, int idx)
 {
     IOFUNC_ATTR_T *dev;
@@ -693,7 +693,7 @@ static const char *hddMgrIoMsgNames[] = {
     "_IO_POWER",
 };
 
-const char *hddMgrMsgName(unsigned short type) __asm__("FUN_08044564");
+const char *hddMgrMsgName(unsigned short type);
 const char *hddMgrMsgName(unsigned short type)
 {
     if (type == 0)
@@ -803,7 +803,7 @@ int hddMgrHandler(THREAD_POOL_PARAM_T *ctp)
 }
 
 
-int hddMgrSendPulse(void) __asm__("FUN_08044834");
+int hddMgrSendPulse(void);
 int hddMgrSendPulse(void)
 {
     int ret;
@@ -815,8 +815,7 @@ int hddMgrSendPulse(void)
     return 0;
 }
 
-int hddMgrSignalLoop(const int *sigs) __asm__("FUN_080448a4");
-int hddMgrSignalLoop(const int *sigs)
+int hddMgrRun(const int *sigs)
 {
     siginfo_t info;
     struct sigaction act;
@@ -875,7 +874,7 @@ int hddMgrTimerPulse(message_context_t *ctp, int code, unsigned flags, void *han
 {
     hddmgr_t *mgr = &hddMgr;
 
-    hddMgrFsmState.timestamp = hddMgrTime();
+    hddMgrFsmState.timestamp = loadTimestamp();
     if (hddMgrFsmRun(&hddMgrFsmState) != 0) {
         hddMgrLogError(0, "FSM call failed");
         return -1;
@@ -886,7 +885,7 @@ int hddMgrTimerPulse(message_context_t *ctp, int code, unsigned flags, void *han
     return 0;
 }
 
-struct hddmgr_proc *hddMgrProcAdd(hddmgr_t *mgr, const char *name, unsigned flags) __asm__("FUN_08044a9c");
+struct hddmgr_proc *hddMgrProcAdd(hddmgr_t *mgr, const char *name, unsigned flags);
 struct hddmgr_proc *hddMgrProcAdd(hddmgr_t *mgr, const char *name, unsigned flags)
 {
     struct hddmgr_proc *proc = NULL;
@@ -914,7 +913,7 @@ struct hddmgr_proc *hddMgrProcAdd(hddmgr_t *mgr, const char *name, unsigned flag
     return NULL;
 }
 
-char *hddMgrConnectPath(struct hddmgr_attr *attr, struct _io_connect *msg, char *buf, int size) __asm__("FUN_08044b70");
+char *hddMgrConnectPath(struct hddmgr_attr *attr, struct _io_connect *msg, char *buf, int size);
 char *hddMgrConnectPath(struct hddmgr_attr *attr, struct _io_connect *msg, char *buf, int size)
 {
     int len;
@@ -932,7 +931,7 @@ char *hddMgrConnectPath(struct hddmgr_attr *attr, struct _io_connect *msg, char 
     return buf;
 }
 
-char *hddMgrProcName(pid_t pid, int nd) __asm__("FUN_08044c30");
+char *hddMgrProcName(pid_t pid, int nd);
 char *hddMgrProcName(pid_t pid, int nd)
 {
     char path[0x100];
@@ -979,7 +978,7 @@ char *hddMgrProcName(pid_t pid, int nd)
     return name;
 }
 
-int hddMgrProcParent(pid_t pid, int nd, pid_t *ppid) __asm__("FUN_08044da0");
+int hddMgrProcParent(pid_t pid, int nd, pid_t *ppid);
 int hddMgrProcParent(pid_t pid, int nd, pid_t *ppid)
 {
     char path[0x100];
@@ -1014,7 +1013,7 @@ int hddMgrProcParent(pid_t pid, int nd, pid_t *ppid)
     return ret;
 }
 
-struct hddmgr_proc *hddMgrProcFind(hddmgr_t *mgr, const char *name, unsigned *flags) __asm__("FUN_08044ee8");
+struct hddmgr_proc *hddMgrProcFind(hddmgr_t *mgr, const char *name, unsigned *flags);
 struct hddmgr_proc *hddMgrProcFind(hddmgr_t *mgr, const char *name, unsigned *flags)
 {
     struct hddmgr_proc *proc;
@@ -1131,7 +1130,7 @@ char *hddMgrProcCacheName(hddmgr_t *mgr, pid_t pid, int nd, unsigned *flags)
     return result;
 }
 
-int hddMgrProcAccess(hddmgr_t *mgr, resmgr_context_t *ctp, struct hddmgr_ocb *ocb, unsigned *pflags) __asm__("FUN_080451d4");
+int hddMgrProcAccess(hddmgr_t *mgr, resmgr_context_t *ctp, struct hddmgr_ocb *ocb, unsigned *pflags);
 int hddMgrProcAccess(hddmgr_t *mgr, resmgr_context_t *ctp, struct hddmgr_ocb *ocb, unsigned *pflags)
 {
     unsigned flags = 0;
@@ -1165,7 +1164,7 @@ int hddMgrProcAccess(hddmgr_t *mgr, resmgr_context_t *ctp, struct hddmgr_ocb *oc
 
 
 void hddMgrTrace(hddmgr_t *mgr, int level, resmgr_context_t *ctp, const char *path, const char *fmt, ...)
-    __asm__("FUN_08045280");
+   ;
 void hddMgrTrace(hddmgr_t *mgr, int level, resmgr_context_t *ctp, const char *path, const char *fmt, ...)
 {
     va_list ap;
@@ -1189,7 +1188,7 @@ void hddMgrTrace(hddmgr_t *mgr, int level, resmgr_context_t *ctp, const char *pa
     slogf(HDDMGR_SLOG_CODE(2), _SLOG_INFO, "%s", buf);
 }
 
-void hddMgrClientCred(hddmgr_t *mgr, resmgr_context_t *ctp, int ioflag) __asm__("FUN_080453c8");
+void hddMgrClientCred(hddmgr_t *mgr, resmgr_context_t *ctp, int ioflag);
 void hddMgrClientCred(hddmgr_t *mgr, resmgr_context_t *ctp, int ioflag)
 {
     struct _client_info info;
@@ -1226,7 +1225,7 @@ void hddMgrClientCred(hddmgr_t *mgr, resmgr_context_t *ctp, int ioflag)
     }
 }
 
-int hddMgrDevAlloc(hddmgr_t *mgr, int id) __asm__("FUN_080454cc");
+int hddMgrDevAlloc(hddmgr_t *mgr, int id);
 int hddMgrDevAlloc(hddmgr_t *mgr, int id)
 {
     struct hddmgr_attr *devs;
@@ -1359,7 +1358,7 @@ int hddMgrFindServer(const char *name, pid_t pid, char *buf, unsigned size, pid_
     return ENAMETOOLONG;
 }
 
-int hddMgrAttachPath(hddmgr_t *mgr, const char *name, int attached, int lookup) __asm__("FUN_08045858");
+int hddMgrAttachPath(hddmgr_t *mgr, const char *name, int attached, int lookup);
 int hddMgrAttachPath(hddmgr_t *mgr, const char *name, int attached, int lookup)
 {
     char path[0x100];
@@ -1411,7 +1410,7 @@ int hddMgrAttachPath(hddmgr_t *mgr, const char *name, int attached, int lookup)
     return ret;
 }
 
-int hddMgrAttachPaths(void) __asm__("FUN_08045a5c");
+int hddMgrAttachPaths(void);
 int hddMgrAttachPaths(void)
 {
     struct hddmgr_path *head;
@@ -1443,7 +1442,7 @@ int hddMgrAttachPaths(void)
     return ret;
 }
 
-int hddMgrWaitForPartitions(int timeout, int *pending) __asm__("FUN_08045b14");
+int hddMgrWaitForPartitions(int timeout, int *pending);
 int hddMgrWaitForPartitions(int timeout, int *pending)
 {
     struct stat st;
@@ -1546,7 +1545,7 @@ int hddMgrMountPartitions(int mode, int *mounted, unsigned *mask)
     return ret;
 }
 
-int hddMgrClearPartitions(void) __asm__("FUN_08045e60");
+int hddMgrClearPartitions(void);
 int hddMgrClearPartitions(void)
 {
     struct hddmgr_part *head;
@@ -1651,7 +1650,7 @@ int hddMgrAddPartition(const struct hddmgr_part *src)
     return ret;
 }
 
-int hddMgrPrefixAdd(hddmgr_t *mgr, const char *path, int value) __asm__("FUN_080460e4");
+int hddMgrPrefixAdd(hddmgr_t *mgr, const char *path, int value);
 int hddMgrPrefixAdd(hddmgr_t *mgr, const char *path, int value)
 {
     struct hddmgr_prefix *tab;
@@ -1684,7 +1683,7 @@ int hddMgrPrefixAdd(hddmgr_t *mgr, const char *path, int value)
     return EOK;
 }
 
-int hddMgrPrefixFind(hddmgr_t *mgr, const char *path, unsigned *value) __asm__("FUN_080461a8");
+int hddMgrPrefixFind(hddmgr_t *mgr, const char *path, unsigned *value);
 int hddMgrPrefixFind(hddmgr_t *mgr, const char *path, unsigned *value)
 {
     int len;
@@ -1716,7 +1715,7 @@ int hddMgrPrefixFind(hddmgr_t *mgr, const char *path, unsigned *value)
     return EOK;
 }
 
-int hddMgrAccessMode(hddmgr_t *mgr, resmgr_context_t *ctp, const char *path, unsigned *pflags) __asm__("FUN_08046280");
+int hddMgrAccessMode(hddmgr_t *mgr, resmgr_context_t *ctp, const char *path, unsigned *pflags);
 int hddMgrAccessMode(hddmgr_t *mgr, resmgr_context_t *ctp, const char *path, unsigned *pflags)
 {
     unsigned flags = 0;
@@ -1750,7 +1749,7 @@ int hddMgrAccessMode(hddmgr_t *mgr, resmgr_context_t *ctp, const char *path, uns
     return ret;
 }
 
-int hddMgrCheckBlock(hddmgr_t *mgr, resmgr_context_t *ctp, int *block, int *self, char *path, int size) __asm__("FUN_08046370");
+int hddMgrCheckBlock(hddmgr_t *mgr, resmgr_context_t *ctp, int *block, int *self, char *path, int size);
 int hddMgrCheckBlock(hddmgr_t *mgr, resmgr_context_t *ctp, int *block, int *self, char *path, int size)
 {
     struct _io_connect *connect;
@@ -1830,7 +1829,7 @@ int hddMgrCheckBlock(hddmgr_t *mgr, resmgr_context_t *ctp, int *block, int *self
     return ret;
 }
 
-int hddMgrDispatch(hddmgr_t *mgr, dispatch_context_t *ctp) __asm__("FUN_08046590");
+int hddMgrDispatch(hddmgr_t *mgr, dispatch_context_t *ctp);
 int hddMgrDispatch(hddmgr_t *mgr, dispatch_context_t *ctp)
 {
     char path[0x400];
@@ -1898,7 +1897,7 @@ int hddMgrIoHandler(THREAD_POOL_PARAM_T *ctp)
     return hddMgrDispatch(&hddMgr, ctp);
 }
 
-int hddMgrPrefixSet(hddmgr_t *mgr, const char *path, int value) __asm__("FUN_080467a8");
+int hddMgrPrefixSet(hddmgr_t *mgr, const char *path, int value);
 int hddMgrPrefixSet(hddmgr_t *mgr, const char *path, int value)
 {
     int len;
@@ -1962,7 +1961,7 @@ int hddMgrAddPrefix(const char *path, int value)
     return ret;
 }
 
-int hddMgrWaitQueueIdle(int tries) __asm__("FUN_0804698c");
+int hddMgrWaitQueueIdle(int tries);
 int hddMgrWaitQueueIdle(int tries)
 {
     int n = 0;
@@ -1979,7 +1978,7 @@ int hddMgrWaitQueueIdle(int tries)
     return ret;
 }
 
-int hddMgrWaitHandlersIdle(int tries) __asm__("FUN_080469e8");
+int hddMgrWaitHandlersIdle(int tries);
 int hddMgrWaitHandlersIdle(int tries)
 {
     int ret = ETIMEDOUT;
@@ -2042,7 +2041,7 @@ int hddMgrAddPath(const char *name)
     return 0;
 }
 
-int hddMgrPathAttached(const char *path) __asm__("FUN_08046b54");
+int hddMgrPathAttached(const char *path);
 int hddMgrPathAttached(const char *path)
 {
     hddmgr_t *mgr = &hddMgr;
@@ -2071,7 +2070,7 @@ int hddMgrPathAttached(const char *path)
     return ret;
 }
 
-int hddMgrSetAccess(int sup, int adv, int def, int unblock) __asm__("FUN_08046c38");
+int hddMgrSetAccess(int sup, int adv, int def, int unblock);
 int hddMgrSetAccess(int sup, int adv, int def, int unblock)
 {
     int tries;
@@ -2104,7 +2103,7 @@ int hddMgrSetAccess(int sup, int adv, int def, int unblock)
     return 0;
 }
 
-int hddMgrConnectFits(hddmgr_t *mgr, struct _io_connect *msg) __asm__("FUN_08046d34");
+int hddMgrConnectFits(hddmgr_t *mgr, struct _io_connect *msg);
 int hddMgrConnectFits(hddmgr_t *mgr, struct _io_connect *msg)
 {
     unsigned len;
@@ -2124,7 +2123,7 @@ int hddMgrConnectFits(hddmgr_t *mgr, struct _io_connect *msg)
     return ok;
 }
 
-char *hddMgrMountPath(struct hddmgr_attr *attr, struct _io_connect *msg, char *buf) __asm__("FUN_08046d98");
+char *hddMgrMountPath(struct hddmgr_attr *attr, struct _io_connect *msg, char *buf);
 char *hddMgrMountPath(struct hddmgr_attr *attr, struct _io_connect *msg, char *buf)
 {
     int len;
@@ -2142,7 +2141,7 @@ char *hddMgrMountPath(struct hddmgr_attr *attr, struct _io_connect *msg, char *b
     return buf;
 }
 
-void *hddMgrThreadBuffer(hddmgr_t *mgr, unsigned size) __asm__("FUN_08046e44");
+void *hddMgrThreadBuffer(hddmgr_t *mgr, unsigned size);
 void *hddMgrThreadBuffer(hddmgr_t *mgr, unsigned size)
 {
     void *buf;
@@ -2172,7 +2171,7 @@ void *hddMgrThreadBuffer(hddmgr_t *mgr, unsigned size)
     return buf;
 }
 
-int hddMgrXtypeSize(unsigned xtype) __asm__("FUN_08046eec");
+int hddMgrXtypeSize(unsigned xtype);
 int hddMgrXtypeSize(unsigned xtype)
 {
     int ret;
@@ -2221,7 +2220,7 @@ int hddMgrUnblock(resmgr_context_t *ctp, io_pulse_t *msg, RESMGR_OCB_T *ocb)
     return _RESMGR_NOREPLY;
 }
 
-int hddMgrCtlStop(hddmgr_ctl_t *ctl) __asm__("FUN_08047164");
+int hddMgrCtlStop(hddmgr_ctl_t *ctl);
 int hddMgrCtlStop(hddmgr_ctl_t *ctl)
 {
     if (ctl == NULL)
@@ -2728,7 +2727,7 @@ int hddMgrMountDevctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb
 }
 
 int hddMgrUnblockMatch(resmgr_context_t *ctp, resmgr_context_t *queued, void *arg, int *where)
-    __asm__("FUN_080482f4");
+   ;
 int hddMgrUnblockMatch(resmgr_context_t *ctp, resmgr_context_t *queued, void *arg, int *where)
 {
     int ret = EOK;
@@ -3076,10 +3075,10 @@ int hddMgrMountSync(resmgr_context_t *ctp, io_sync_t *msg, RESMGR_OCB_T *ocb)
 #include "helper.c"
 
 
-int helperLoadBitmaps(hddmgr_ctl_t *ctl) __asm__("FUN_0804975c");
-int helperRemount(int set, unsigned *mode, const char *path) __asm__("FUN_08049818");
+int helperLoadBitmaps(hddmgr_ctl_t *ctl);
+int helperRemount(int set, unsigned *mode, const char *path);
 
-int hddMgrDevctlHandler(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb) __asm__("FUN_08049b64");
+int hddMgrDevctlHandler(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb);
 
 static inline int helperGetPartitionInfo(dcmd_partition_t *info, unsigned mounted, int state, hddmgr_ctl_t *ctl)
 {

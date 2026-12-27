@@ -36,6 +36,20 @@ int hddMgrQueueInit(void *queue, int count, int arg, int timeout)
     return EOK;
 }
 
+int hddMgrQueueDestroy(void *queue)
+{
+    msg_queue_t *q = queue;
+
+    if (q == NULL)
+        return EINVAL;
+    free(q->entries);
+    q->entries = NULL;
+    q->size = 0;
+    pthread_cond_destroy(&q->cond);
+    pthread_mutex_destroy(&q->mutex);
+    return EOK;
+}
+
 int hddMgrQueueQuery(void *queue, int what, int *value)
 {
     msg_queue_t *q = queue;

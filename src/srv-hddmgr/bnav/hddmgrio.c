@@ -11,8 +11,7 @@
 #include "fsm.h"
 #include "dcmd.h"
 
-int hddMgrAttach(void) __asm__("FUN_080438a8");
-int hddMgrRun(const int *signals) __asm__("FUN_080448a4");
+int hddMgrAttach(void);
 
 int hddMgrLock(pthread_mutex_t *mutex)
 {

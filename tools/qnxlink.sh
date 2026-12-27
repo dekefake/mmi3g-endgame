@@ -24,10 +24,7 @@ qnx_libgcc() {
     shift
     for member; do
         libgcc34 "$member" "_$member" "$isa"
-        case $member in
-            movstr_i4|sdivsi3_i4|udivsi3_i4|set_fpscr) ;;
-            *) "${as[@]}" --isa="$isa" -o "_$member.o" "_$member.s" ;;
-        esac
+        "${as[@]}" --isa="$isa" -o "_$member.o" "_$member.s"
         members+=("_$member.o")
     done
     rm -f libgcc.a
