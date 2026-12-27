@@ -3638,10 +3638,6 @@ Parked functions, with the best attempt and what was ruled out:
   reset, r9 for `isOk`). What is left is `&length`: the original builds it once for the read block and by itself for the first store and the last
   load, ours hoists it in gcse and spends a register on it; `-fno-gcse` gets the registers and loses the rest (76 lines). Not: length
   as an array, struct member, reference or `volatile`, a pointer local, two levels of helpers.
-- `CSNCNavPositioningImpl::readGpsRawdata` (081e6f44), order of six loads at the first field: the latitude is loaded
-  before `this` is set up for the first range check. Tried: array and struct raw data, latitude from the message before and
-  after the raw pointer, the counter increment moved. The year is masked in a second statement, the accuracy locals are
-  declared before the satellites.
 - `CSNCNavLocationInputImpl::readLI_Error` (081e1b54), branch lengths only: with an "unhandled" flag set in the default
   case the code is the same, but GCC takes the branch to case 51 as too far. A flag that starts at 1 has the right
   lengths and shares the 1 with the range checks. Tried: flag types, an inline lookup function, a zero request,

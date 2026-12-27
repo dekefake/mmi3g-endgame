@@ -14787,3 +14787,7 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   order in which the variables are set means locals of the helper, not parameters: let the helper take the raw arguments and compute them.
 - One register holding `-1` for `negc` over several blocks needs nested `if (visible) { if (option) visible = ...; }`; with
   `if (visible && option)` the constant is loaded per block.
+- A spilled `*const` parameter or local is unchanging: the scheduler moves its reload across stores, also with `-fno-strict-aliasing`.
+  Code that is equal except that the reload of a pointer comes earlier than a store wants `const` on the variable itself (`T *const p`),
+  on the parameter and on a cast copy of it.
+- `value & 0xffff` as `and` with a register instead of `extu.w` had the mask in `const int &mask = 0xffff;`.
