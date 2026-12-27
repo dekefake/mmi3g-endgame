@@ -380,16 +380,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (frame 0x16c). The counter as `&&` tests (folds to `movt`/`and`), other field types and cse flags were tried.
 - `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
   returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
-- `CProcessCh5::processTEMPERATURE` (0x805e374, draft `src/ndr/park/CProcessCh5_processTemperature.cc`; needs
-  `#define CVALUE_IMPL`, `_ZN6CValueC1Es=0x080485b4` in the unit's asmtree-syms and `char m8c[4]; int mRevErrors;
-  int mTempErrors; char m98[0x10]` for `char m8c[0x1c]`): 250 of 332. The error counter is `mTempErrors`
-  (+0x94, printed when `++n <= 10 || n % 10 == 0`); `ts` is copied only when `msg != 0`; the eight values go to
-  value 0x20307 through `member(0x20307)->value(-1).setElement(&CValue(t[i]), i)` (the temporary's address in
-  the argument list keeps the vptr load ahead of the constructor and spills `this` as the original does). Left:
-  the original also spills the `flags` parameter to the frame (+40) and copies it into the loop's shift register
-  at the loop head, frame 44 where ours is 40. `f` as `int`/`unsigned short`, shifting `flags` itself, `(flags >>
-  i) & 1`, `msg + 2 * i`, `p`/`f` declared first, `t` before `ts`, `while` and comma-increment loops, and the
-  loop and cse flags were tried.
 - `CProcessCh5::processREV` (0x805d7e0, draft `src/ndr/park/CProcessCh5_processRev.cc`; needs `char m8c[4]; int
   mRevErrors; char m94[0x14]` and an added `CValue &assignByte(unsigned v) __asm__("FUN_08046ec4");`): 235 of
   336. Shapes that match: the four wheel values as an `unsigned w[4]` zeroed in the frame, the counter's start
