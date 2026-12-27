@@ -13571,3 +13571,34 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   has an inline constructor that calls an out-of-line `init()`; with the constructor itself out of line both share one register.
 - When the original keeps a parameter's raw value on the stack and its working copy in a register, the source copies the parameter
   first (`raw = senTime`) and then overwrites the parameter itself; a new local for the result swaps the two.
+- **An `A || B` body laid out inline with `B`'s blocks out of line**: the source kept the result in a flag (`bool play = true; if (A) play = B;
+  if (play) ...`). Jump threading removes the flag, but the branch probabilities stay those of the assignments; `__builtin_expect` gives the
+  same layout with other frequencies, so other registers (io-media-nvidia's `LoadNav`).
+- **`r >> 31` tests next to one `cmp/pz` test, off by a scheduled constant**: a failure macro written as `static inline bool failed(int r) {
+  return r < 0; }`. The inlined comparison goes through `>> 31`, and combine turns it back into `cmp/pz` where the shift count is not shared.
+- **Right shape, but a variable loses its register to a neighbour**: look at its reference count in the `.lreg` dump. The priority has a
+  `floor(log2(refs))` factor, so `x = a; x += b;` instead of `x = a + b` can lift it over 16 or 32 (io-media-nvidia's `Deliver`).
+- **Registers rotate from some block on, though everything before it is identical**: regrename numbers the blocks in source order, so a block
+  laid out further down may come first in the source. See which registers the original avoids there, find the block that uses them and move it up:
+  `if (!a || b < 0) { reset } else { work }` instead of the reverse. It matched io-media-nvidia's `nvma_obj8_step_a` after eleven rounds.
+- **A member function whose `this` lives in another register or slot**: write the free function's first parameter as `T *const p` (`this` is
+  read-only), in inline helpers too, or declare a real member with `__asm__("FUN_...")`.
+- **Stack slots in another order**: slots follow the pseudo numbers, so declare a variable where it is first used when an address computed by an
+  earlier call has the lower slot, and at the top (`int r;`) when the variable has it (io-media-nvidia's `nv_mpa_src_probe`).
+- **SjLj `call_site` stores**: one missing before a call means the callee is `throw()` (nothrow `new[]`); an extra one between two calls of the
+  same region means a label between them, as an inline helper with an early `return` leaves.
+- **Loads and stores in another order that no statement order gives**: sched2 follows the alias sets. Try `long` against `int` fields, a
+  virtual base or `-fno-strict-aliasing`.
+- **An exception table that starts unaligned** follows its predecessor from the same source file: put both functions in one file.
+- **The callee-saved registers rotate, or a spilled parameter is reloaded elsewhere**: the draft may have a local the source never had. Write
+  `buf + size` out at each use instead of `char *end`; cse merges the copies, but only at the first use, which moves the reload and the
+  priorities. Remove any empty `asm` from an old draft first (io-media-nvidia's `dsp_ring_read`, parked for four rounds).
+- **A wrap-around counter stored once**: `p = p + 1 >= n ? 0 : p + 1;` branches over the `mov #0`, where a local with `if (x >= n) x = 0;`
+  if-converts to `movt; neg; and`. It needs no `-fno-if-conversion` (io-media-nvidia's `nv_h264_mb_nbrs`).
+- **`@(0,rN)` in the original, `@rN` in ours**: the member is reached through the outer struct (`c->nb.cur`), whose large offset is split into a
+  base and a zero displacement; a pointer to the inner struct gives `@rN`.
+- **Two sibling loops with the same body, one of them with two registers swapped**: the source declared the shared variables once, at the top of
+  the function (`unsigned p, v; T *w;`), and used them again after the loops too. One pseudo then covers every use (io-media-nvidia's
+  `nvma_ring_pack`).
+- **A frame area no instruction touches, with spill slots above it**: a local array used only with constant indices. Cse forwards every read and
+  flow deletes the dead stores, so it looks like scalars. Write `double t[9]`, not nine variables (io-media-nvidia's `nv_mat3_invert`).
