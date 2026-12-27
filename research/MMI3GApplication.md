@@ -4517,8 +4517,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   a struct, an array, references, by-value helpers, temporaries, scopes, all cse flags.
 - `092acfc4` (`CGTexturedFace` height from the brunnels or the view): the point for the view lies below the height on
   the stack. Ruled out: an early point declaration, an inline helper for the brunnel half.
-- `092acea0` (light direction for the 3D models): the addresses of the matrix and the rotated vector swap `r8` and
-  `r9`. Ruled out: reference and by-value results, an inline setter, all flag sets.
 
 ## POI texts and intersection zoom (0x8f28000-0x8f2ffff, `lwt/`, `nav/CGraIZ*`)
 
