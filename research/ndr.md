@@ -459,7 +459,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (0x8067250) is drafted there too: `id > 127 ? 14 : 7` gives the hoisted 14 and the second `&mBits`. Left is the shared
   `bitPut` address: the DImode product of the `/ 7` counts as live from the entry and takes r11/r12, so ours evicts the
   address and loads it twice (inline helpers, forms of the division and the choice, single flags tried).
-- `CSensorPhalanx::SetGpsMsg3` (0x806fe28, draft `src/ndr/park/SensorPhalanx_SetGpsMsg3.cc`): 308 of 667, a first structure only.
 - Tried again without a gain: `CIDNode::read` (with `-funswitch-loops` and callee types toggled as well).
 - The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 64 of 217 with the `switch` in the order 0, `default`, 1;
   what differs is the high nibble arm (`mov #9,r1` in the slot of its branch, the shifted value stored through r5) and

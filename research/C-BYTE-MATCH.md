@@ -14426,3 +14426,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - No `add #4,r15` after a call with stack arguments: a `return` follows it directly. With code after the `if`/`else` the pop stays.
 - Regrename picks the least recently used free register over the whole function, so the original's picks can be replayed by hand:
   list them per block (the `.rnreg` dump gives the order within a block) and look for the block order in which each pick is the oldest.
+- **`mov rG,r0` before `mov.w K,rI; mov.l @(r0,rI)` with the base in a callee-saved register** (GCC 3.4): the base is the pseudo of a call's
+  `&mMember` argument, which has no pointer flag, shared by cse. Read the fields through inline getters taking `&mMember`; with a
+  pointer variable of our own regclass knows the base and puts the offset into r0 (ndr's `CSensorPhalanx::SetGpsMsg3`).
+- `mov rThis,rA; add K,rA` formed ahead of the value stored through it: a reference to the member (`short &h = mRec.heading;`) declared
+  before the value's statements.
