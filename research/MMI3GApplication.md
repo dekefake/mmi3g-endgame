@@ -4277,7 +4277,7 @@ Differences are the number of instructions of the best draft that differ.
 - `08cceb48` iterator seek 40: only the place of the two failure blocks, which the firmware has between the two ways the cursor is null.
 - `08cd72e0` enter 80: `index` is spilled in the firmware and stays in a register in ours.
 - `08cdc7d8` findCode 10: the 64-bit node is loaded in r3/r4 and copied to the result; ours loads r0/r1.
-- `08cc141c` tile id of a route conversion 15: every member address is rebuilt from a second copy of the pointer.
+- : every member address is rebuilt from a second copy of the pointer.
 - `08cd162c` search constructor 28: the members after the sub-objects are stored in another order; local search over it stopped there.
 - `08cb3e70` tile element iterator 14: the zero of the `short` at 12 is a separate constant.
 - `08cdb82c` 12: loop over array constructors tested at the bottom. `08cdbf04` 6: zero kept in r8. `08cdc3d8` 37: the text pointer is
