@@ -91,14 +91,6 @@ orders and split conditions were tried; "swap" is two callee-saved registers exc
 Every call and block is in place; what is left is register allocation. Priorities are greg's `floor_log2(refs) * refs /
 live length` from a `-dl -dg` dump.
 
-- `prompterThread` (`0805ecb8`): 145 of 1387. `void *prompterThread(void *arg)` with `inst = 0`, `msg = 0`, `queue`,
-  `done = 0` and a queue status, nested `if (arg != 0) { inst = arg; if (inst->cdispatcher != 0) {` with one exit; message
-  ids 2, 3, 4, 6 play, 5 prepare, 7 abort, 8 stop, 9 exit. It inlines the prompt loop (`switch` on the action: 0 file,
-  8 value, 1 id, 12/13 TTS begin/end, 3 TTS id, 2 TTS, 4 TTS value, 5 voice enrol, 6 wait, 7 phone, 9 marker, 10 end),
-  a wait loop `while (done != 1 && err == 0 && end != 0)` and a result `switch` (1, 8, 14, 15, 16). The TTS buffer grows
-  through `grown = realloc(...)`; the drain loop reads `ret = GetStatus`, `err = ReceiveMsg`. Left: `result = 6` is not
-  loaded early (`mov #6,r0` in the init block), which arm holds the master copy of `Send(...); ret = 9;` in the action
-  switch, the store order in case 13 and a register rotation in the stopped-state stores.
 - `prompterCheckOTD` (`0805a1a0`): 139 of 1531. Six helpers inlined (project, CPD, language and country version data, the
   prompt file check and the file prompt check); frame 144 against the original's 152. In the CPD helper the original spills
   its `cpd` copy to `@(116,r14)` and keeps the addresses of `StarRec_BStrReadChar`, `itostr`, `strlen` and `strcat` in

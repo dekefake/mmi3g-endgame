@@ -227,6 +227,7 @@
 0805e61c src/SSSProcess/prompter/prompt_SetUserLevel.c
 0805e858 src/SSSProcess/prompter/prompterSendPromptResp.c
 0805e91c src/SSSProcess/prompter/prompterSendRespMessage4PrompterThread.c
+0805ecb8 src/SSSProcess/prompter/prompterThread.c
 0805f968 src/SSSProcess/prompter/prompterPlayDomain.c
 0805fdbc src/SSSProcess/prompter/prompterPlay.c
 080601b0 src/SSSProcess/prompter/prompterPlayTTSDomainPrepare.c
