@@ -4448,9 +4448,6 @@ Differences are the number of instructions of the best draft that differ.
 
 - `08d65468` (`CTmcMessageStore::collect`) needs `-fno-loop-optimize`: its loop exits stay inside the loops. The other
   functions of the class need the loop pass, so it has its own file.
-- Parked `08d60774` (`CGTmcVehicleDistanceFilter::insert`, 80 to 100 lines): the original keeps the result flag in `r13` and loads the
-  address of `readPosition` again for each call; ours keeps that address in `r11` and spills the flag. Order of the flag and the
-  reason list, one combined condition, `if (!isInserted)` tests, a loop over both ends and `-fno-gcse` ruled out.
 - Parked `08d6ccd8` (`CGNavDevRTSM::onError`): one instruction off, the vtable load of `setState(m_specialReturnState)`
   comes before the store to `m_specialRequest`, in the firmware after it. The function id has to be read again into a
   local before `stateText()`. Ruled out: `int` and `short` parameters, casts, locals and references for the state.
