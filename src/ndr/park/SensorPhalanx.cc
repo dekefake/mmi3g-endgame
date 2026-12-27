@@ -1,42 +1,5 @@
 
 
-void CSensorPhalanx::ApplyCalib()
-{
-    int n = mNewCalib;
-    if (n != 1)
-        return;
-    mNewCalib = 0;
-    Trace(2, "New Calib Request is detected");
-    Trace(2, "Reset SensorPhalanx with (%ld)", mCalibValue);
-    m14 = -1;
-    mCalib = 0;
-    mWheel.Idle();
-    mPol.Reset();
-    mKalman.ResetAll(mCalibValue);
-    m1c = mCalibValue;
-    Trace(2, "New DiagCalib data %d", m1c);
-    if (mCalibValue != 0) {
-        m10 = 0;
-        mCalib = 3;
-    } else {
-        m10 = 0;
-        if (gSenCfg.mNoWheel == 2 || gSenCfg.mNoWheel == 3) {
-            mCalib = 5;
-        } else {
-            mCalib = 0;
-            m14 = 0;
-            Trace(4, "CheckNewCalib: Data insufficient, Calibration necessary");
-            goto run;
-        }
-    }
-    m14 = n;
-run:
-    Run(1);
-    PrintInfo();
-    e14(mCalib);
-    CalibChanged();
-}
-
 void CSensorPhalanx::Gyro(const GyroIn *g)
 {
     if (gSenCfg.mOdo == 0) {
@@ -104,47 +67,4 @@ void CSensorPhalanx::Gyro(const GyroIn *g)
         mKalman.Gyro(g);
         Step(1, run);
     }
-}
-
-static inline short sabs(short v)
-{
-    short a;
-    if (v < 0)
-        a = -v;
-    else
-        a = v;
-    return a;
-}
-
-void CSensorPhalanx::Tick(int force)
-{
-    mRec.count2++;
-    if (!(fabsf(mDist) > gCfg878)) {
-        if (fabsf(mTurnSum) < 10.0f && !mPol.BackChanged() && (unsigned short)(mTick - mRec.time) <= 200 &&
-            force == 0)
-            return;
-    }
-    mRec.dist = (int)mDist;
-    mDist -= mRec.dist;
-    mDistSum += sabs(mRec.dist);
-    mMilage += sabs(mRec.dist);
-    mRec.milage = mMilage;
-    mRec.time = mTick;
-    mRec.f[0] = -mTurnSum;
-    mRec.heading = mKalman.HeadingDeg();
-    float p = mKalman.mP[3][3];
-    mRec.f[1] = p > 39.4784203f ? 360.0f : sqrtf(p) * 57.2957764f;
-    mRec.f[2] = sqrtf(mKalman.mP[5][5]);
-    mRec.f[3] = sqrtf(mKalman.mP[4][4]);
-    mRec.speed = mSpeed;
-    mRec.f[7] = m50c;
-    mRec.f[5] = md08;
-    mRec.f[6] = mLatAcc;
-    mRec.f[4] = mKalman.mScaleSum;
-    mRec.count++;
-    mKalman.GetPosition(&mRec.pos[1], &mRec.pos[0]);
-    mGpsCheck.Tick();
-    e15(&mRec);
-    mTurnSum = 0.0f;
-    ApplyCalib();
 }

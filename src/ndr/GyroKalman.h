@@ -1,6 +1,7 @@
 #ifndef NDR_GYROKALMAN_H
 #define NDR_GYROKALMAN_H
 
+#include <math.h>
 #include "GyroBiasKalman.h"
 #include "GpsCheck.h"
 
@@ -160,6 +161,14 @@ public:
     int UseGps()
     {
         return mGpsMode != 0;
+    }
+    float HeadingSigma()
+    {
+        return mP[3][3] > 39.4784203f ? 360.0f : sqrtf(mP[3][3]) * 57.2957764f;
+    }
+    float ScaleSum()
+    {
+        return mScaleSum;
     }
     float LonScaleInv()
     {

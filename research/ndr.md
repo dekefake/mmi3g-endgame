@@ -582,9 +582,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the shared `mKalman.Gyro(g); Step(1, run)` tail match once `run` is assigned in each arm (`run = mGpsLost == 0`);
   the virtual-wheel arm's block order and registers do not (if/else swaps of the 19999/2000 age tests tried). The
   age is `CGpsCheck` +0x23c..+0x248 through an inline accessor (`gpsAge`).
-  `Tick` (0x8072358, fills the 72-byte record at +0xcb8 for slot 15): 356 of 416 with the record kept whole and
-  the two distance sums through an inline `if`/`else` absolute value (`abs`, `?:` and `-v`-first forms are worse);
-  left are registers through the two copies of the tail after the `P[3][3] > 4 pi^2 ? 360 : sqrt * 180/pi` test.
   0x806fe28 (the `mNoWheel == 3` GPS-message path of `Data`, three ranges) has no draft: it repeats `Gyro`'s
   virtual-wheel block (speed from `CGpsCheck` +0x24c, the 0x10bc-0x10c4 fields, the 2000/19999 age tests) with the
   heading update from the GPS course (+0x290, `* 0.1f`, the +-180 wrap) in front; match `Gyro` first.
