@@ -13580,3 +13580,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - A flag tested again although it is known (`mov #0,r12; ... tst r12,r12`) and a zero register shared by two loop
   headers: a second variable set to 0 in front of the test (`int isFound = 0; if (isNew)`) keeps the jump from being
   threaded and supplies the zero.
+- In a C library with a few C++ files, the C++ files may have been built without `-fno-rerun-cse-after-loop`: the last 12
+  lines of `xacGetLayerNames.cc` (which pointer register holds which local) needed only that. Stack arguments of type
+  `short` read with `mov.w` mark a C++ file; C reads them with `mov.l` and narrows.

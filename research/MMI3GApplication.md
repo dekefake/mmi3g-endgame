@@ -4136,7 +4136,7 @@ Lines that differ in the best draft are in brackets.
   `082721cc` (19), `08278cd0` (23), `08272548` (24), `0827fe84` (25), `08285f40` (26).
 - `08271034` (`xacInitBlockScan`, 23 of 94 with `-fno-gcse`, 27 without): the firmware builds the result in `r1` and copies it to `r0` at the end; ours goes
   to `r0` or stays in a register from the first test. Ruled out: one result variable, early returns, an inline helper with returns.
-- Further off: `082760bc` (32), `08278004` (36), `082743e8` (37), `0827e98c` (41), `082864f2` (43), `082725ec` (56), `0828c2cc` (150), `0827be2c` (207), `082740bc` (226, better as C++).
+- Further off: `082760bc` (32), `08278004` (36), `0827e98c` (41), `082864f2` (43), `082725ec` (56), `0828c2cc` (150), `0827be2c` (207).
 
 ## Navigation functions 0x829-0x82b (`nav/`)
 
