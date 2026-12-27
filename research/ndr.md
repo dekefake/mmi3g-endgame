@@ -366,16 +366,12 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `return n`, `while` and `do` forms, `i` or `n` behind a reference or in a struct, `n` pinned to r12, other counter
   types, 45 single flags on top of the unit's (`-funswitch-loops`, `-fweb`, `-O3` too).
 
-- `CProcessGPS::reconstruct` (0x805a16c, `NormGpsData` to the 0x200ae-0x200e7 values; draft
-  `src/ndr/park/CProcessGPS_reconstruct.cc`, not built): 1060 of 1316. Block layout, strings, the 0x164 frame and its
-  slots match: start time (0xdc), the cse'd `this + 0x8bc` base and date field pointers (0xe0-0xf8, reused by the
-  once-a-second print), seven zero-initialised lat/lon/alt locals (0xfc-0x114), the `/ 1000000` products
-  (0x118-0x154) and the QoS field pointers (0x158-0x160). The fix counter's two stores share one block through
-  `int *cnt` and a `goto` join. Left: regrename and sched2 choices from the head on (the original keeps the
-  `setBytes` address and the counter's `2` both in r11, ours r7/r11), and the QoS struct, which the original puts at
-  frame +12 where ours reuses +0 (the freed date and satellite slots combine). A function-scope date struct or a
-  union with the satellite buffer gives +12, but then cse shares `&q` across the QoS block and two more pseudos spill
-  (frame 0x16c). The counter as `&&` tests (folds to `movt`/`and`), other field types and cse flags were tried.
+- `CProcessGPS::reconstruct` (0x805a16c, draft `src/ndr/park/CProcessGPS_reconstruct.cc`, not built): all but the four
+  halfwords of the fix counter's reset arm at the end match with `-fweb`, `f48` signed and the date struct at function
+  scope (the QoS struct then sits at +12). The original has `k = 0` on its own in the arm (`bt; bra done; bra store; mov
+  #0,r1`); with one shared store ours hoists it over the branch (ce2), with a store per arm cse stores `fix`, known to
+  be 0, instead. Tried: conditions as `<=`, `!`, `switch`, `while`, `bool`; a separate raw value; inline helpers by
+  value and by reference; `fix = 0` in either arm.
 - `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
   returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
 - `CProcessCh5::processRev` (0x805d7e0, draft `src/ndr/park/CProcessCh5_processRev.cc`): 14 lines and 40 registers off with
