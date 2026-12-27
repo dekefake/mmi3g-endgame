@@ -4443,9 +4443,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   rotate from the parameter stores on: the firmware never reloads through `r5`/`r6` in `placeOnElement`. Its sibling `placeFirst` matches in
   `CGMapNameStreetSign_place.cc`. Shapes that are right: inline `isOnScreen` with `-right < 0 && -bottom < 0`, an inline collision check with the
   anchor and size as references, `isPlaced` declared before the tile. Ruled out: `const` on every parameter.
-- `092aa284` (`CG3DGLModel::updateOutlines`): everything matches except the two copies of an edge's end points: ours keep their frame
-  addresses in `r8`/`r9` across both branches, the firmware keeps `removeOutline` there and forms the addresses at each use. Ruled out:
-  a struct, an array, references, by-value helpers, temporaries, scopes, all cse flags.
 - `092acfc4` (`CGTexturedFace` height from the brunnels or the view): the point for the view lies below the height on
   the stack. Ruled out: an early point declaration, an inline helper for the brunnel half.
 

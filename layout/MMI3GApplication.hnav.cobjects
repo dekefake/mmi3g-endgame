@@ -10008,6 +10008,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameLine_addCollisions.cc
 split src/MMI3GApplication/mapviewer/CG3DGLModel_draw.cc
 split src/MMI3GApplication/mapviewer/CG3DGLModel_shadow.cc
 split src/MMI3GApplication/mapviewer/CG3DGLModel_fillPart.cc
+split src/MMI3GApplication/mapviewer/CG3DGLModel_updateOutlines.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_describe.cc
 split src/MMI3GApplication/mapviewer/CGMapNameLine_bounds.cc
 split src/MMI3GApplication/mapviewer/CGMapNameLine_checkCollisions.cc
