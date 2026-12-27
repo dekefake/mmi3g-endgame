@@ -33,7 +33,7 @@ struct nv_clidev {
 extern nv_clidev *nv_clidevs __asm__("d_08382248");
 
 nv_map *nv_clidev_find_map(nv_clidev *c, unsigned int a, unsigned int n) __asm__("FUN_0815c040");
-void *nv_mmap(int fd, int region, unsigned long long off, unsigned int len, int x, int flags, int id) __asm__("FUN_0815cac0");
+void *nv_mmap(int fd, int region, unsigned long long off, unsigned int len, int x, int flags, int id) __asm__("FUN_0815cac0") __attribute__((pure));
 nv_map *nv_map_add(nv_clidev *c, nv_map **l, int region, void *p, unsigned int len, int u, int h, int id) __asm__("FUN_0815ca00");
 
 nv_map *nv_map_region(nv_clidev *c, nv_map **list, int region, unsigned int len, unsigned long long off, int flags,

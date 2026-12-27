@@ -41,7 +41,7 @@ struct NvAsfPayloadExt {
 
 struct NvAvItem {
     NvGuid id;
-    unsigned short size;
+    union { unsigned short size; char u_size_; };
 };
 
 struct NvAvConf {

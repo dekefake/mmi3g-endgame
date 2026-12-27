@@ -14311,3 +14311,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Sweep the branch expectations of a draft whose flow already matches**: `__builtin_expect` 0 and 1 on every `if`, then again on the best.
   Two block frequencies can reverse a global-allocation swap that no extra reference explains (`nvdsp_call_free.cc`: `err` unlikely after the
   first switch, `err == 0` likely after the ioctl, 99 to 58 to 0).
+- **A hard-register preference can come from an address**: `d0 = *(&p)` makes `d0` prefer the register that local allocation gave `&p`, and
+  every conflicting pseudo avoids it. `;; N preferences:` in `-dg` lists them.
