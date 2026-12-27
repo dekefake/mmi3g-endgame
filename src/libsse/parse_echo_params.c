@@ -1,20 +1,18 @@
+#include "config_names.h"
+
 typedef struct {
     char pad0[28];
     int f28;
 } Obj;
 
-extern char *g_name_main __asm__("d_0003eaf8");
-extern char *g_name_skip __asm__("d_0003eaf4");
-extern char *g_name_table __asm__("d_0003eaf0");
-
 extern int StarRec_PAL_strcmp(const char *a, const char *b);
 extern void set_type(int i, int type, int val, char *types, int *vals);
-extern int call_1f750(void *a, void *b, void *c, void *d, void *e);
+extern int read_config_fields(void *a, void *b, void *c, void *d, void *e);
 extern int read_table(void *out, unsigned type, unsigned d, int check, void *e);
 
 #define ST(k, t, off) set_type(k, t, (int)((char *)a + off) - (int)b, types, vals)
 
-int init_types76(Obj *a, char *name, int type, int d, void *e)
+int parse_echo_params(Obj *a, char *name, int type, int d, void *e)
 {
     char types[76];
     int vals[76];
@@ -23,7 +21,7 @@ int init_types76(Obj *a, char *name, int type, int d, void *e)
 
     if (a == 0 || name == 0 || e == 0)
         ret = 0x101;
-    else if (StarRec_PAL_strcmp(name, g_name_main) == 0) {
+    else if (StarRec_PAL_strcmp(name, SSE_AEC_CONFIG) == 0) {
         int n = 76;
         Obj *b;
 
@@ -120,10 +118,10 @@ int init_types76(Obj *a, char *name, int type, int d, void *e)
             ret = 0x302;
         }
         if (ret == 0)
-            ret = call_1f750(a, (void *)n, types, vals, e);
-    } else if (StarRec_PAL_strcmp(name, g_name_skip) == 0)
+            ret = read_config_fields(a, (void *)n, types, vals, e);
+    } else if (StarRec_PAL_strcmp(name, SSE_AEC_MIN_CONFIG) == 0)
         ret = 0x302;
-    else if (StarRec_PAL_strcmp(name, g_name_table) == 0) {
+    else if (StarRec_PAL_strcmp(name, SSE_AEC_SHADOW_FREQS) == 0) {
         tmp = 0;
         ret = read_table(&tmp, 4, d, 0, e);
         if (ret == 0)

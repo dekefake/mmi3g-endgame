@@ -33,7 +33,7 @@ typedef struct {
 
 extern short frame_rms(const short *samples, int n);
 extern void loudness_run(float *x, void *o);
-extern void biquad(void *s, const float *coef, float *x, int n);
+extern void iir_float(void *s, const float *coef, float *x, int n);
 extern void periodogram_step(Limiter *an, const float *const *frames);
 extern int limit_ring(float *p, int n, int c, int count, float g, float *out, void *s);
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -101,7 +101,7 @@ int filter_step(const short *in, int unused, const float *const *frames, int lim
         for (i = 0; i < o->f0; i++)
             x[i] *= gain;
         if (filtering != 0)
-            biquad(o->f20, o->f16, x, o->f0);
+            iir_float(o->f20, o->f16, x, o->f0);
         if (limiting != 0) {
             Limiter *s;
 

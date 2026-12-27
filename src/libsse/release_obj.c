@@ -4,7 +4,7 @@ typedef struct {
 } Obj;
 
 int release_box3(void *a, void *o);
-static void pool_free(void *a, void *b);
+static void memory_free_area(void *a, void *b);
 
 int release_obj(void *a, Obj **pp)
 {
@@ -13,8 +13,8 @@ int release_obj(void *a, Obj **pp)
 
     if (pp != 0 && (o = *pp) != 0) {
         ret = release_box3(a, o);
-        pool_free(a, o->f8);
-        pool_free(a, o);
+        memory_free_area(a, o->f8);
+        memory_free_area(a, o);
         *pp = 0;
     }
     return ret;

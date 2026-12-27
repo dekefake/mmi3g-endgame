@@ -49,7 +49,7 @@ extern void echo_update(Complex *const *scratch, Complex *echo, Complex *const *
 extern void cross_update(Complex *const *scratch, Complex *const *diff, Complex *const *weights,
     Complex *const *inputs, float rate, float share, float floor, int ref, const unsigned char *flags, int count,
     int start, int len, int size, Complex *tmp);
-extern void copy_complex(Complex *dst, const Complex *src, int n);
+extern void cvec_dup_array(Complex *dst, const Complex *src, int n);
 extern void band_level(unsigned frames, const float *x, float *power, float *smooth, float dt, float *out, int *cnt,
     float *lo, float *hi, int n);
 extern void channel_weights(float speed, int channels, int n, const Channel *ch, float gain, float ratio,
@@ -82,7 +82,7 @@ int beam_step(Complex **in, Complex *echo, const unsigned char *flags, Beam *o, 
             cross_update(o->f76, o->f84, o->f88, in, rate, o->f92, o->f96, ref, flags, o->f28, o->f12, o->f20, o->f8, o->f136);
         }
         if (o->f48 == 0)
-            copy_complex(o->f80, echo, o->f8);
+            cvec_dup_array(o->f80, echo, o->f8);
     }
     if (o->f44 != 0) {
         if (o->f0 == 0)

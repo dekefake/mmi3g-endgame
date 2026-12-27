@@ -1,12 +1,11 @@
 #include "sse.h"
+#include "trig_tables.h"
 
 typedef struct {
     int f0;
     float *f4;
 } Xf;
 
-extern float g_a[] __asm__("d_0003d12c");
-extern float g_b[] __asm__("d_0003d530");
 extern int fft(float *p, int a, int n, float *t, float *u);
 extern int real_transform(float *p, int a, int n);
 
@@ -24,6 +23,6 @@ void transform_load(Xf *o, int n, float *in, unsigned char *out)
         i++;
     } while (i <= half);
     real_transform(o->f4, 1, n);
-    fft(o->f4, 1, n, g_b, g_a);
+    fft(o->f4, 1, n, g_cos_half, g_sin_table_256);
     StarRec_PAL_memcpy(out, o->f4, n << 2);
 }

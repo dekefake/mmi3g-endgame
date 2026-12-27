@@ -40,7 +40,7 @@ typedef struct {
     float f48;
 } BufSrc;
 
-extern void copy_complex(void *dst, void *src, int n);
+extern void cvec_dup_array(void *dst, void *src, int n);
 
 void copy_bufs(BufIn *a, BufDst *d, BufSrc *s, void *x)
 {
@@ -48,7 +48,7 @@ void copy_bufs(BufIn *a, BufDst *d, BufSrc *s, void *x)
 
     if (a->n != 0) {
         size = a->w;
-        copy_complex(d->p0, x, a->cnt);
+        cvec_dup_array(d->p0, x, a->cnt);
         size <<= 2;
         StarRec_PAL_memcpy(d->p1, s->p0, size);
         StarRec_PAL_memcpy(d->p2, s->p1, size);

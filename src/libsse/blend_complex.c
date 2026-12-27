@@ -1,4 +1,4 @@
-extern void copy_complex(float *dst, const float *src, int n);
+extern void cvec_dup_array(float *dst, const float *src, int n);
 extern void complex_mul(float *dst, float *a, float *b, int n);
 
 void blend_complex(float *dst, float *src, float *w, int n, int k, int total)
@@ -7,8 +7,8 @@ void blend_complex(float *dst, float *src, float *w, int n, int k, int total)
     int rest = total - m;
 
     if (n != 0)
-        copy_complex(dst, src, n);
+        cvec_dup_array(dst, src, n);
     complex_mul(dst + 2 * n, w, src + 2 * n, k);
     if (rest > 0)
-        copy_complex(dst + 2 * m, src + 2 * m, rest);
+        cvec_dup_array(dst + 2 * m, src + 2 * m, rest);
 }

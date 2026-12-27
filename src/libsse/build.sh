@@ -2,92 +2,41 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 . "$root/tools/fw.sh" "${2:?usage: build.sh <outdir> <firmware>}"
+. "$root/tools/qnxlink.sh"
 fw_place mnt/ifs-root/usr/lib/libsse.so
-ifs=$root/firmware/${FW_TREE}ifs-root_41
-original=$ifs/mnt/ifs-root/usr/lib/libsse.so
-sdk=$("$root/tools/qnxsdk.sh")
-out=${1:?usage: build.sh <outdir> <firmware>}
 src=$root/src/libsse
-gen=$out/gen
-image=$out/image
-bu=$BINUTILS_2_16_1
-ld=$bu/ld/ld-new
-as=("$bu/gas/as-new" -little)
-variant=(--defsym VARIANT_a=1 --defsym VARIANT_le=1 --defsym VARIANT_startup=1)
-pic=(--defsym __PIC__=1)
+out=${1:?usage: build.sh <outdir> <firmware>}
+
 rm -rf "$out"
 mkdir -p "$out"
 cd "$out"
-"$root/tools/fwasm.sh" "$original" libsse - "$out"
 
-for name in crti crtn crtbegin crtend; do
-    "${as[@]}" "${pic[@]}" "${variant[@]}" --defsym SHARED=1 -o $name.o "$sdk/$name.s"
-done
-"${as[@]}" --isa=sh3e "${pic[@]}" --defsym L_set_fpscr=1 -o _set_fpscr.o "$sdk/lib1funcs-3.4.s"
+qnx_crt
+"${as[@]}" --isa=sh3e --defsym __PIC__=1 --defsym L_set_fpscr=1 -o _set_fpscr.o "$sdk/lib1funcs-3.4.s"
 "$bu/binutils/ar" rc libgcc.a _set_fpscr.o
+qnx_stub sdk2.sizes libpal_core.so libtools.so libm.so.2 libasound.so.2 libsocket.so.2 libc.so.2
 
-stub() {
-    local lib=$1 soname
-    shift
-    soname=$("$root/tools/sostub.py" --sizes-from "$root/layout/so/sdk2.sizes" "$@" "$lib" stub.s)
-    "${as[@]}" -o stub.o stub.s
-    "$ld" -EL -m shlelf_nto -shared -soname "$soname" "${map[@]}" -o "$soname" stub.o
+compile() {
+    qnx_cc -m4 sh4 "$src/$1.c" -fno-omit-frame-pointer -falign-functions=1 -falign-jumps=1 -falign-labels=1 \
+        -falign-loops=1 -Os -fPIC -ffunction-sections -fno-gcse -fno-unit-at-a-time -fno-zero-initialized-in-bss \
+        -I"$src"
+    sed -i 's/^\t\.section\t\.data\.rel.*/\t.data/' "$1.s"
+    "${as[@]}" --isa=sh4 -o "$1.o" "$1.s"
 }
-map=()
-stub "$root/layout/so/libm.so.2"
-stub "$root/layout/so/libasound.so.2"
-stub "$root/layout/so/libsocket.so.2"
-stub "$root/layout/so/libc.so.2"
-map=(--version-script pal_core.map)
-stub "$root/layout/so/libpal_core.so" --version-script pal_core.map
-map=(--version-script tools.map)
-stub "$root/layout/so/libtools.so" --version-script tools.map
-
-objects=($(awk '$1=="object" {print $2}' "$root/layout/libsse.link"))
-mkdir -p objs
-gcc=$GCC_3_4_4/gcc
-for name in "${objects[@]}"; do
-    case $name in libgcc) continue ;; esac
-    "$gcc/xgcc" -B"$gcc/" -m4 -ml -fno-leading-underscore -nostdinc -I"$QNX_INCLUDE" \
-        -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__LITTLEENDIAN__ -D__SH__ \
-        -fno-omit-frame-pointer -falign-functions=1 -falign-jumps=1 -falign-labels=1 -falign-loops=1 \
-        -Os -fPIC -ffunction-sections -fno-gcse -fno-unit-at-a-time -fno-zero-initialized-in-bss -I"$src" -S -o objs/$name.s "$src/$name.c"
-    sed -i 's/^\t\.section\t\.data\.rel.*/\t.data/' objs/$name.s
-    "${as[@]}" --isa=sh4 -o objs/$name.o objs/$name.s
+mapfile -t names < "$src/objects.txt"
+jobs=${BUILD_JOBS:-4}
+pids=()
+for ((j = 0; j < jobs; j++)); do
+    for ((i = j; i < ${#names[@]}; i += jobs)); do
+        compile "${names[i]}"
+    done &
+    pids+=($!)
+done
+for p in "${pids[@]}"; do
+    wait "$p"
 done
 
-python3 -I "$root/tools/linkso.py" --objects objs "$image" "$root/layout/libsse.link" units
-for u in units/unit*.s; do
-    "${as[@]}" --isa=sh4 --no-pad-sections -o "${u%.s}.o" "$u"
-done
-inputs=(units/unit0.o)
-i=1
-for name in "${objects[@]}"; do
-    case $name in
-        libgcc) inputs+=(libpal_core.so libtools.so libm.so.2 libasound.so.2 libsocket.so.2 libgcc.a libc.so.2) ;;
-        *)
-            if [ -d "$out/fw/park" ]; then
-                python3 -I "$root/tools/splicefn.py" objs/$name.s "$out/fw/park"
-                "${as[@]}" --isa=sh4 -o objs/$name.o objs/$name.s
-            fi
-            [ ! -s units/redefine.txt ] || sh4-unknown-linux-gnu-objcopy $(cat units/redefine.txt) objs/$name.o
-            [ ! -s units/addsym-$name.txt ] || sh4-unknown-linux-gnu-objcopy $(cat units/addsym-$name.txt) objs/$name.o
-            inputs+=(objs/$name.o)
-            ;;
-    esac
-    inputs+=(units/unit$i.o)
-    i=$((i + 1))
-done
-
-cat > libsse.map <<'MAP'
-VERSION {
-    global:
-        sse*;
-    local:
-        *;
-};
-MAP
-"$ld" -EL -m shlelf_nto -shared -soname libsse.so -z now -z nocombreloc \
-    --version-script libsse.map -o libsse.elf \
-    crti.o crtbegin.o "${inputs[@]}" crtend.o crtn.o
-"$root/tools/mkifs_strip.py" --paddr $fw_paddr --size "$(stat -c %s "$original")" libsse.elf libsse.so
+"$ld" -EL -m shlelf_nto -shared -soname libsse.so -z now -z nocombreloc --version-script "$src/libsse.map" \
+    -o libsse.elf crti.o crtbegin.o "${names[@]/%/.o}" libpal_core.so libtools.so libm.so.2 libasound.so.2 \
+    libsocket.so.2 libgcc.a libc.so.2 crtend.o crtn.o
+"$root/tools/mkifs_strip.py" --paddr $fw_paddr --size $fw_size libsse.elf libsse.so

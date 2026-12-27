@@ -300,7 +300,7 @@ int core_new(SseMem *m, const Cfg *c, Core **pa, CoreWork **pb)
         if (ret == 0) {
             if (c->f28 != 0 && c->f28[1] <= 10) {
                 o->f428 = c->f28[1];
-                ret = mem_alloc(m, o->f428, 4, (void **)&o->f424);
+                ret = mem_get_elems(m, o->f428, 4, (void **)&o->f424);
                 if (ret == 0) {
                     const int *t = c->f28 + c->f28[0];
                     int over = 0;
@@ -325,15 +325,15 @@ int core_new(SseMem *m, const Cfg *c, Core **pa, CoreWork **pb)
         if (ret == 0)
             ret = mem_array(m, o->f452, o->f444, 8, &o->f300);
         if (ret == 0)
-            ret = mem_alloc(m, o->f428, 8, &o->f304);
+            ret = mem_get_elems(m, o->f428, 8, &o->f304);
         if (ret == 0)
             ret = mem_array(m, o->f452, o->f448, 8, &o->f308);
         if (ret == 0)
-            ret = mem_alloc(m, o->f428, 8, &o->f312);
+            ret = mem_get_elems(m, o->f428, 8, &o->f312);
         if (ret == 0)
-            ret = mem_alloc(m, o->f444, 8, &o->f316);
+            ret = mem_get_elems(m, o->f444, 8, &o->f316);
         if (ret == 0)
-            ret = mem_alloc(m, o->f444, 4, &o->f332);
+            ret = mem_get_elems(m, o->f444, 4, &o->f332);
         if (ret == 0)
             ret = mem_array(m, o->f452, o->f444, 4, &o->f336);
         if (ret == 0)
@@ -341,13 +341,13 @@ int core_new(SseMem *m, const Cfg *c, Core **pa, CoreWork **pb)
         if (ret == 0)
             ret = mem_array(m, o->f452, o->f428, 4, &o->f340);
         if (ret == 0)
-            ret = mem_alloc(m, o->f444, 4, &o->f344);
+            ret = mem_get_elems(m, o->f444, 4, &o->f344);
         if (ret == 0)
-            ret = mem_alloc(m, o->f444, 4, &o->f352);
+            ret = mem_get_elems(m, o->f444, 4, &o->f352);
         if (ret == 0)
-            ret = mem_alloc(m, o->f444, 4, &o->f356);
+            ret = mem_get_elems(m, o->f444, 4, &o->f356);
         if (ret == 0)
-            ret = mem_alloc(m, o->f444, 4, &o->f360);
+            ret = mem_get_elems(m, o->f444, 4, &o->f360);
         if (ret == 0)
             ret = mem_array(m, o->f452, o->f444, 4, &o->f364);
         if (ret == 0)
@@ -359,7 +359,7 @@ int core_new(SseMem *m, const Cfg *c, Core **pa, CoreWork **pb)
         if (ret == 0)
             ret = mem_array2(m, o->f452, 2, o->f444, 4, &o->f324);
         if (ret == 0)
-            ret = mem_alloc(m, o->f452, 4, &o->f328);
+            ret = mem_get_elems(m, o->f452, 4, &o->f328);
         if (ret == 0)
             ret = mem_array(m, o->f452, o->f444, 4, &o->f376);
         if (ret == 0)
@@ -367,29 +367,29 @@ int core_new(SseMem *m, const Cfg *c, Core **pa, CoreWork **pb)
         if (ret == 0)
             ret = mem_array(m, o->f452, o->f428, 4, &o->f384);
         if (ret == 0)
-            ret = mem_alloc(m, o->f452, 4, &o->f388);
+            ret = mem_get_elems(m, o->f452, 4, &o->f388);
         if (ret == 0)
             ret = mem_array(m, o->f452, o->f444, 4, &o->f392);
         if (ret == 0)
             ret = mem_array(m, o->f452, o->f428, 4, &o->f412);
         if (ret == 0)
-            ret = mem_alloc(m, o->f452, 4, &o->f416);
+            ret = mem_get_elems(m, o->f452, 4, &o->f416);
         if (ret == 0)
             ret = mem_array(m, o->f452, o->f444, 4, &o->f420);
         if (ret == 0)
-            ret = mem_alloc(m, o->f452, 4, &o->f396);
+            ret = mem_get_elems(m, o->f452, 4, &o->f396);
         if (ret == 0)
-            ret = mem_alloc(m, o->f452, 4, &o->f400);
+            ret = mem_get_elems(m, o->f452, 4, &o->f400);
         if (ret == 0)
-            ret = mem_alloc(m, o->f452, 4, &o->f404);
+            ret = mem_get_elems(m, o->f452, 4, &o->f404);
         if (ret == 0)
-            ret = mem_alloc(m, o->f452, 2, &o->f524);
+            ret = mem_get_elems(m, o->f452, 2, &o->f524);
         if (ret == 0)
-            ret = mem_alloc(m, o->f452, 4, &o->f408);
+            ret = mem_get_elems(m, o->f452, 4, &o->f408);
         if (ret == 0)
-            ret = mem_alloc(m, o->f452, 4, &o->f488);
+            ret = mem_get_elems(m, o->f452, 4, &o->f488);
         if (ret == 0)
-            ret = mem_alloc(m, o->f452, 4, &o->f496);
+            ret = mem_get_elems(m, o->f452, 4, &o->f496);
         if (ret == 0) {
             o->f472 = (int)(474.0f / c->f20);
             o->f472 = MIN(o->f472, last);
@@ -485,7 +485,7 @@ int core_new(SseMem *m, const Cfg *c, Core **pa, CoreWork **pb)
             w->f0 = o->f308;
             w->f8 = o->f416;
             w->f12 = o->f292;
-            ret = mem_alloc(m, o->f444, 4, &w->f4);
+            ret = mem_get_elems(m, o->f444, 4, &w->f4);
             if (ret == 0)
                 ret = reset_core(o);
         }

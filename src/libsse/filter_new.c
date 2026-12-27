@@ -67,7 +67,7 @@ int filter_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
         ret = mem_bytes(m, 4, (void **)pb);
         p = *pb;
         if (ret == 0)
-            ret = mem_alloc(m, (unsigned short)c->h0, 2, &p->f0);
+            ret = mem_get_elems(m, (unsigned short)c->h0, 2, &p->f0);
         if (ret == 0) {
             ret = mem_bytes(m, 48, (void **)pa);
             o = *pa;
@@ -100,16 +100,16 @@ int filter_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
             o->f28->f52 = c->f56;
             o->f28->f8 = c->f40 * (float)(unsigned short)c->h6 * 0.001f;
             o->f28->f12 = (unsigned short)c->h0 + o->f28->f8 - 1;
-            ret = mem_alloc(m, o->f28->f12, 4, &o->f28->f0);
+            ret = mem_get_elems(m, o->f28->f12, 4, &o->f28->f0);
         }
         if (ret == 0)
             ret = ramp_new(m, c->f40, c->f44, c->f48, (unsigned short)c->h6, &o->f28->f4);
         if (ret == 0)
-            ret = mem_alloc(m, 1, 4, (void **)((char *)o->f28 + 76));
+            ret = mem_get_elems(m, 1, 4, (void **)((char *)o->f28 + 76));
         if (ret == 0)
-            ret = mem_alloc(m, o->f28->f96, 4, (void **)((char *)o->f28 + 68));
+            ret = mem_get_elems(m, o->f28->f96, 4, (void **)((char *)o->f28 + 68));
         if (ret == 0)
-            ret = mem_alloc(m, 1, 4, (void **)((char *)o->f28 + 72));
+            ret = mem_get_elems(m, 1, 4, (void **)((char *)o->f28 + 72));
     }
     if (ret == 0 && c->f24 != 0)
         ret = loudness_new(m, (unsigned short)c->h0, c->h70, c->h72, c->h74, c->h76, c->h78, c->h80, c->f84, c->f88, c->f92, &o->f32);

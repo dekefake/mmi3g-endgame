@@ -56,7 +56,7 @@ typedef struct {
     float f36;
 } Out;
 
-void copy_complex(Complex *dst, const Complex *src, int n);
+void cvec_dup_array(Complex *dst, const Complex *src, int n);
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -259,7 +259,7 @@ int mixer_step(Complex **spec, Stage *s, Frame *f, Mixer *o, Out *out)
         }
     }
     if (count > 0)
-        copy_complex(out->f8 + start, spec[0] + start, count);
+        cvec_dup_array(out->f8 + start, spec[0] + start, count);
     w0 = (float)sqrt(g0) * g0;
     w1 = (float)sqrt(g1) * g1;
     for (k = 0; k < start; k++) {

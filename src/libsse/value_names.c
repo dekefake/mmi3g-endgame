@@ -1,0 +1,37 @@
+#include "value_names.h"
+
+const char SSE_GAINANDSHAPE_STR[] = "sseGainAndShape";
+const char SSE_GAINONLY_STR[] = "sseGainOnly";
+const char SSE_INPUT3_STR[] = "sseInput3";
+const char SSE_INPUT2_STR[] = "sseInput2";
+const char SSE_INPUT1_STR[] = "sseInput1";
+const char SSE_INPUT0_STR[] = "sseInput0";
+const char SSE_NOINPUT_STR[] = "sseNoInput";
+const char SSE_HFETIME_STR[] = "sseHFETime";
+const char SSE_HFEFREQ_STR[] = "sseHFEFreq";
+const char SSE_LOOKAHEADLIMIT_STR[] = "sseLookAheadLimit";
+const char SSE_HARDLIMIT_STR[] = "sseHardLimit";
+const char SSE_COMBINEDMODE_STR[] = "sseCombined";
+const char SSE_MULTICHANNELMODE_NAME[] = "sseMultiChannel";
+const char SSE_SINGLECHANNELS_NAME[] = "sseSingleChannel";
+const char SSE_FIXEDMIX_STR[] = "sseFixedMix";
+const char SSE_AGILEMIX_STR[] = "sseAgileMix";
+const char SSE_STICKYMIX_STR[] = "sseStickyMix";
+const char SSE_METHODCC_STR[] = "sseMethodCc";
+const char SSE_METHODB_STR[] = "sseMethodB";
+const char SSE_DUALMICADAPT1_STR[] = "sseDualMicAdapt1";
+const char SSE_DUALMICFIX_STR[] = "sseDualMicFix";
+const char SSE_ADAPTBEAM2_STR[] = "sseAdaptiveBeam2";
+const char SSE_ADAPT_BEAM1_NAME[] = "sseAdaptiveBeam1";
+const char SSE_FILTERSUM_STR[] = "sseFilterSumBeam";
+const char SSE_DELAYSUM_STR[] = "sseDelaySumBeam";
+const char SSE_ACOUSTICECHO_POS2_STRING[] = "sseAcousticEchoPos2";
+const char SSE_ACOUSTIC_ECHO_POS1_STR[] = "sseAcousticEchoPos1";
+const char SSE_PASSTHROUGHVR_STR[] = "ssePassThroughVR";
+const char SSE_PASSTHROUGHHF_STR[] = "ssePassThroughHF";
+const char SSE_PASSTHROUGH_STR[] = "ssePassThrough";
+const char SSE_VOICERECOG_STR[] = "sseVoiceRecog";
+const char SSE_HANDSFREE_STR[] = "sseHandsFree";
+const char SSE_DISABLED_STR[] = "sseDisabled";
+const char SSE_OFF_STR[] = "sseOff";
+const char SSE_ON_STR[] = "sseOn";

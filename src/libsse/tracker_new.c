@@ -43,11 +43,11 @@ int tracker_new(SseMem *mem, const TrackerConfig *config, Tracker **trackers, Le
         }
     }
     if (ret == 0)
-        ret = mem_alloc(mem, config->n, 4, (void **)&tracker->mag);
+        ret = mem_get_elems(mem, config->n, 4, (void **)&tracker->mag);
     if (ret == 0)
-        ret = mem_alloc(mem, config->n, 4, (void **)&tracker->smooth);
+        ret = mem_get_elems(mem, config->n, 4, (void **)&tracker->smooth);
     if (ret == 0)
-        ret = mem_alloc(mem, config->n, 4, (void **)&tracker->logs);
+        ret = mem_get_elems(mem, config->n, 4, (void **)&tracker->logs);
     if (ret == 0) {
         tracker->n = config->n;
         tracker->up = level_curve(config->up, config->speed);

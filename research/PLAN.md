@@ -51,12 +51,6 @@ recorder, uni audio reader. It links from firmware asm with `tools/linkasm.py` (
 `layout/SSSProcess.cobjects` one function at a time. Looks like PSSBSSProcess's GCC 3.4.4 `-Os -fno-gcse` and shares
 its `main.c` skeleton (`research/SSSProcess.md`).
 
-## libsse
-
-Harman's StarRec speech signal enhancement library (`SSE (float) 2.6.7.10004`), about 410 functions of float DSP
-code behind the `sse*` API. Built with `tools/linkso.py` from the firmware asm, C objects by `object` lines in
-`layout/libsse.link`. GCC 3.4.4 with libpdiparser's flags (`research/libsse.md`).
-
 ## ndr
 
 Navigation dead reckoning (`usr/bin/ndr`, NavLibs Sensors 4.2.0), C++ against libecpp-ne, about 1700 functions.

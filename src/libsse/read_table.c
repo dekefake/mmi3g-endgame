@@ -4,7 +4,7 @@ typedef struct {
 } Ctx;
 
 extern int dispatch_call2(int a, unsigned type, Ctx *c);
-extern void pool_free(void *a, void *b);
+extern void memory_free_area(void *a, void *b);
 
 int read_table(void **out, unsigned type, unsigned d, int check, Ctx *e)
 {
@@ -42,7 +42,7 @@ int read_table(void **out, unsigned type, unsigned d, int check, Ctx *e)
             }
             if (ret == 0 && (a <= 1 || d != a + b || (check != 0 && b != c))) {
                 ret = 0x304;
-                pool_free(e->mem, buf);
+                memory_free_area(e->mem, buf);
                 buf = 0;
             }
         }

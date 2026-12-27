@@ -91,17 +91,17 @@ int band_tracker_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
         o->f56 = c->f24 * o->f48 * 0.001f;
         o->f60 = c->f92 * o->f48 * 0.001f;
         if (ret == 0) {
-            ret = mem_alloc(m, c->f0, 4, (void **)&o->f0);
+            ret = mem_get_elems(m, c->f0, 4, (void **)&o->f0);
             if (ret == 0) {
-                ret = mem_alloc(m, c->f0, 4, (void **)&o->f8);
+                ret = mem_get_elems(m, c->f0, 4, (void **)&o->f8);
                 if (ret == 0) {
-                    ret = mem_alloc(m, c->f0, 4, (void **)&o->f4);
+                    ret = mem_get_elems(m, c->f0, 4, (void **)&o->f4);
                     if (ret == 0) {
-                        ret = mem_alloc(m, c->f0, 4, (void **)&o->f16);
+                        ret = mem_get_elems(m, c->f0, 4, (void **)&o->f16);
                         if (ret == 0) {
-                            ret = mem_alloc(m, c->f0, 4, (void **)&o->f12);
+                            ret = mem_get_elems(m, c->f0, 4, (void **)&o->f12);
                             if (ret == 0) {
-                                ret = mem_alloc(m, o->f20, 64, (void **)&o->f24);
+                                ret = mem_get_elems(m, o->f20, 64, (void **)&o->f24);
                                 if (ret == 0) {
                                     Band *const t = o->f24;
                                     Band *b;
@@ -129,7 +129,7 @@ int band_tracker_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
                 p->f12 = &o->f20;
                 p->f8 = o->f8;
                 p->f4 = o->f4;
-                ret = mem_alloc(m, c->f0, 4, (void **)&p->f0);
+                ret = mem_get_elems(m, c->f0, 4, (void **)&p->f0);
                 if (ret == 0)
                     ret = clear_pair(o);
             }

@@ -73,7 +73,7 @@ int gains_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
         ret = mem_bytes(m, sizeof(Out), (void **)pb);
         out = *pb;
         if (ret == 0)
-            ret = mem_alloc(m, c->rows, 8, &out->p);
+            ret = mem_get_elems(m, c->rows, 8, &out->p);
         if (ret == 0) {
             ret = mem_bytes(m, sizeof(Obj), (void **)pa);
             o = *pa;
@@ -180,19 +180,19 @@ int gains_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
         if (c->pairs != 0)
             ret = mem_array(m, 2, n, 4, &o->f164);
         if (ret == 0)
-            ret = mem_alloc(m, n, 4, &o->f160);
+            ret = mem_get_elems(m, n, 4, &o->f160);
         if (ret == 0)
-            ret = mem_alloc(m, n, 4, &o->f176);
+            ret = mem_get_elems(m, n, 4, &o->f176);
         if (ret == 0)
-            ret = mem_alloc(m, n, 4, &o->f168);
+            ret = mem_get_elems(m, n, 4, &o->f168);
         if (ret == 0)
             ret = mem_scratch(m, n, 4, &o->f180);
         if (ret == 0 && c->spare != 0)
-            ret = mem_alloc(m, n, 4, &o->f172);
+            ret = mem_get_elems(m, n, 4, &o->f172);
         if (ret == 0 && c->table != 0)
             ret = gain_table_new(m, c->table, &o->f216, &o->f212);
         if (ret == 0)
-            ret = mem_alloc(m, n, 1, &o->f224);
+            ret = mem_get_elems(m, n, 1, &o->f224);
         if (ret == 0)
             ret = reset_gains(o);
     }

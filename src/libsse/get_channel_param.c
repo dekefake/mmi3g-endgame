@@ -1,10 +1,5 @@
-typedef struct {
-    char p[32];
-    int type, f36;
-    short h40;
-} PEntry;
+#include "param_table.h"
 
-extern const PEntry g_params[] __asm__("d_0003b2a0");
 extern unsigned table_lookup(int i);
 extern float level_log(float);
 extern short float_to_short(float);
@@ -28,8 +23,8 @@ typedef struct {
 int get_channel_param(const O *o, const int index, unsigned *const size, void *const buf)
 {
     int ret = 0;
-    const int type = g_params[index].type;
-    int count = g_params[index].h40;
+    const int type = g_parameter_table_all[index].id;
+    int count = g_parameter_table_all[index].count;
     float x;
     int i;
 
@@ -43,7 +38,7 @@ int get_channel_param(const O *o, const int index, unsigned *const size, void *c
 
         if (type == 0x1008)
             count = o->f12;
-        need = count * table_lookup(g_params[index].f36);
+        need = count * table_lookup(g_parameter_table_all[index].type);
         *size = need;
         if (buf == 0)
             ret = 0x119a;

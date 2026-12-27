@@ -1,5 +1,5 @@
-extern const float g_sin[] __asm__("d_0003d12c");
-extern const float g_cos[] __asm__("d_0003d530");
+#include "trig_tables.h"
+
 void real_transform(float *const x, const int sign, const unsigned n)
 {
     unsigned i, idx, step, len, half;
@@ -30,8 +30,8 @@ void real_transform(float *const x, const int sign, const unsigned n)
         c = x[n - i];
         b = x[i + 1];
         d = x[n - i + 1];
-        wi = g_cos[idx] * s;
-        wr = g_sin[idx];
+        wi = g_cos_half[idx] * s;
+        wr = g_sin_table_256[idx];
         h = a - c;
         k = b + d;
         t1 = wr * h - wi * k;

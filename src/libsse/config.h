@@ -2,7 +2,7 @@
 #define CONFIG_H
 
 typedef struct {
-    int f0;
+    float header;
     float len;
 } Filter;
 

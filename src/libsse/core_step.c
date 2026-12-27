@@ -238,7 +238,7 @@ void ring_adapt(Complex *const *const ring, Complex *const *const dst, const Com
     const float *level, const float *floor, const float *gain, const float *weight, int d, const int n, const int rows);
 void follow_peak(Complex *const *const rows, const int start, const int limit, const int count, int *const pos, const int n,
     float *const val, const float gain);
-void copy_complex(Complex *dst, const Complex *src, int n);
+void cvec_dup_array(Complex *dst, const Complex *src, int n);
 void envelope_track(const Complex *in, float *fast, float *inverse, float *slow, float *floor, short *active, short *idle,
     int n, int frames, short step, const void *k, const SseFrame *state, float *work);
 void wind_detect(const Complex *a, const Complex *b, const Complex *c, float *gain, float over, float *level, float *step,
@@ -374,7 +374,7 @@ int core_step(Complex **spec, Complex **ref, SseFrame *f, Core *o, CoreOut *out)
         if (f->f59 != 0) {
             o->f308[k][0].re = 0.0f;
             o->f308[k][0].im = 0.0f;
-            copy_complex(o->f308[k] + 1, spec[k] + 1, o->f448 - 1);
+            cvec_dup_array(o->f308[k] + 1, spec[k] + 1, o->f448 - 1);
         }
     }
     out->f20 = 0.0f;

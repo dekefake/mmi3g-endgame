@@ -1,10 +1,5 @@
-typedef struct {
-    char p[32];
-    int type, f36;
-    short h40;
-} PEntry;
+#include "param_table.h"
 
-extern const PEntry g_params[] __asm__("d_0003b2a0");
 extern unsigned table_lookup(int i);
 
 typedef struct {
@@ -21,8 +16,8 @@ extern short level_db(float a, float values);
 int get_coupling_param(const O *o, const int idx, unsigned *size, void *buf)
 {
     int ret = 0;
-    const int type = g_params[idx].type;
-    const int count = g_params[idx].h40;
+    const int type = g_parameter_table_all[idx].id;
+    const int count = g_parameter_table_all[idx].count;
 
     if (o == 0)
         ret = 0x102;
@@ -30,7 +25,7 @@ int get_coupling_param(const O *o, const int idx, unsigned *size, void *buf)
         ret = 0x101;
     else {
         const unsigned have = *size;
-        const unsigned need = count * table_lookup(g_params[idx].f36);
+        const unsigned need = count * table_lookup(g_parameter_table_all[idx].type);
 
         *size = need;
         if (buf == 0)

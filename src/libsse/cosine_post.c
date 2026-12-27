@@ -1,5 +1,5 @@
-extern const float g_sin[] __asm__("d_0003d12c");
-extern const float g_cos[] __asm__("d_0003d530");
+#include "trig_tables.h"
+
 extern void transform_copy(void *, int, float *, float *);
 void cosine_post(float *x, int n, void *a)
 {
@@ -21,7 +21,7 @@ void cosine_post(float *x, int n, void *a)
         float *const p = &x[i];
         const float b = x[n - i];
         float c = *p;
-        float v = g_cos[idx], u = g_sin[idx];
+        float v = g_cos_half[idx], u = g_sin_table_256[idx];
         float t = c;
 
         c -= b;

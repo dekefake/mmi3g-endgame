@@ -95,7 +95,7 @@ typedef struct {
     char f56;
 } SseFrame;
 
-extern const float g_reciprocal[] __asm__("d_0003cf78") __attribute__((visibility("hidden")));
+extern const float g_reciprocal[] __attribute__((visibility("hidden")));
 
 void adapt_params(PitchState *o, float s);
 void spectral_overlap(Complex *spec, int a, int n, float *out, void *b, void *c, void *d, void *e);

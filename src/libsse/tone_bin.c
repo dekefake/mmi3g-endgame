@@ -1,5 +1,5 @@
-extern const float g_sin[] __asm__("d_0003d12c");
-extern const float g_cos[] __asm__("d_0003d530");
+#include "trig_tables.h"
+
 int tone_bin(const float *in, float *out)
 {
     int m, n, size;
@@ -30,16 +30,16 @@ int tone_bin(const float *in, float *out)
             p = in + m;
         for (i = 0, j = 0; i < count; i++) {
             out[0] += *p;
-            out[1] += *p * g_cos[j];
-            out[2] += *p++ * g_sin[j];
+            out[1] += *p * g_cos_half[j];
+            out[2] += *p++ * g_sin_table_256[j];
             j += step;
         }
     } else
         p = in + m;
     for (i = count, j = count; i > 0; i--) {
         out[0] += *p;
-        out[1] += *p * g_cos[j];
-        out[2] += -*p++ * g_sin[j];
+        out[1] += *p * g_cos_half[j];
+        out[2] += -*p++ * g_sin_table_256[j];
         j -= step;
     }
     out[0] *= 0.001953125f;

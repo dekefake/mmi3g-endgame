@@ -1,6 +1,6 @@
 #include "sse.h"
 
-extern void copy_complex(Complex *dst, const Complex *src, int n);
+extern void cvec_dup_array(Complex *dst, const Complex *src, int n);
 extern void complex_sub(Complex *const dst, const Complex *const a, const Complex *const b, const int n);
 
 void gather_diff(const Complex *const a, const Complex *const b, const Complex *const c, Complex *diff, Complex *dst,
@@ -11,7 +11,7 @@ void gather_diff(const Complex *const a, const Complex *const b, const Complex *
 
     complex_sub(diff, a, b, n);
     if (rest > 0)
-        copy_complex(diff + n, a + n, rest);
+        cvec_dup_array(diff + n, a + n, rest);
     diff->re = 0.0f;
     diff->im = 0.0f;
     for (i = 0; i < count; i++) {

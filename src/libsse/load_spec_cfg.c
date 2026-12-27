@@ -1,7 +1,8 @@
-extern char *g_name __asm__("d_0003eaec");
+#include "config_names.h"
+
 extern int StarRec_PAL_strcmp(const char *a, const char *b);
 extern void set_type(int i, int type, int val, char *types, int *vals);
-extern int call_1f750(void *a, void *b, void *c, void *d, void *e);
+extern int read_config_fields(void *a, void *b, void *c, void *d, void *e);
 typedef struct {
     char p[16];
     int f16, f20, f24, f28;
@@ -13,7 +14,7 @@ typedef struct {
     short h80, f82, f84, f86, f88;
 } O;
 #define ST(k, t, f) set_type(k, t, (int)&o->f - (int)b, types, vals)
-int init_types22(O *o, char *name, int type, void *d, void *e)
+int load_spec_cfg(O *o, char *name, int type, void *d, void *e)
 {
     char types[24];
     int vals[23];
@@ -21,7 +22,7 @@ int init_types22(O *o, char *name, int type, void *d, void *e)
 
     if (o == 0 || name == 0 || e == 0)
         ret = 0x101;
-    else if (StarRec_PAL_strcmp(name, g_name) == 0) {
+    else if (StarRec_PAL_strcmp(name, SSE_SPEC_CONFIG) == 0) {
         int n = 23;
         O *b;
 
@@ -65,7 +66,7 @@ int init_types22(O *o, char *name, int type, void *d, void *e)
             ret = 0x302;
         }
         if (ret == 0)
-            ret = call_1f750(o, (void *)n, types, vals, e);
+            ret = read_config_fields(o, (void *)n, types, vals, e);
     } else
         ret = 0x118;
     return ret;

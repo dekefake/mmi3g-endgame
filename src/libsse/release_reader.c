@@ -15,7 +15,7 @@ typedef struct {
 } View;
 
 extern void table_free(SseMem *const m, void *p);
-extern void pool_free(SseMem *m, void *p);
+extern void memory_free_area(SseMem *m, void *p);
 
 int release_reader(SseMem *const m, Reader **const p, View **const q)
 {
@@ -23,16 +23,16 @@ int release_reader(SseMem *const m, Reader **const p, View **const q)
         Reader *const o = *p;
 
         table_free(m, &o->table);
-        pool_free(m, o);
+        memory_free_area(m, o);
         *p = 0;
     }
     if (q != 0 && *q != 0) {
         View *const o = *q;
 
-        pool_free(m, o->f8);
-        pool_free(m, o->f24);
-        pool_free(m, o->f32);
-        pool_free(m, o);
+        memory_free_area(m, o->f8);
+        memory_free_area(m, o->f24);
+        memory_free_area(m, o->f32);
+        memory_free_area(m, o);
         *q = 0;
     }
     return 0;

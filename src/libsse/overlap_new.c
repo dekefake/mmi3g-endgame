@@ -77,7 +77,7 @@ int overlap_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
             p = *pb;
         }
         if (ret == 0)
-            ret = mem_alloc(m, bins, 8, (void **)&p->f0);
+            ret = mem_get_elems(m, bins, 8, (void **)&p->f0);
         if (ret == 0) {
             ret = mem_bytes(m, 84, (void **)pa);
             o = *pa;
@@ -98,7 +98,7 @@ int overlap_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
         o->f64 = c->f28 * o->f0 / 1000;
         if (o->f60 > o->f64)
             o->f64 = o->f60;
-        ret = mem_alloc(m, size + o->f64, 4, (void **)&o->f24);
+        ret = mem_get_elems(m, size + o->f64, 4, (void **)&o->f24);
         if (ret == 0)
             ret = mem_scratch(m, half + 1, 4, (void **)&o->f44);
         if (ret == 0 && c->f16 != 0) {

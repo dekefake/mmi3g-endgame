@@ -42,7 +42,7 @@ int ramp_new(SseMem *const m, const int attack, const int hold, const int releas
                 o->f32 = release * rate / 1000;
                 o->f24 = 1.0f / (float)o->f32;
                 o->f28 = 1.0f / (float)o->f12;
-                ret = mem_alloc(m, o->f12, sizeof(float), (void **)&o->f0);
+                ret = mem_get_elems(m, o->f12, sizeof(float), (void **)&o->f0);
             }
         }
     }

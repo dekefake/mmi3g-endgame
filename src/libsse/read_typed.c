@@ -3,10 +3,10 @@
 typedef int (*ReadFn)(MStream *s, void *dst, int n);
 
 static int mask_test(unsigned n);
-int mstream_read8(MStream *s, void *dst, int n);
-void mstream_read16(MStream *s, short *dst, int n);
-int mstream_read32n(MStream *s, char *dst, int n);
-int mstream_readFloats(MStream *s, float *dst, int n);
+int mem_stream_load_n_byte(MStream *s, void *dst, int n);
+void mstream_fetch_int16(MStream *s, short *dst, int n);
+int mstream_fetch_n_ints(MStream *s, char *dst, int n);
+int mstream_read_real32(MStream *s, float *dst, int n);
 
 int read_typed(MStream *s, int count, signed char *types, int *vals, char *base, int *psum, int *psum2, int *rem)
 {
@@ -35,21 +35,21 @@ int read_typed(MStream *s, int count, signed char *types, int *vals, char *base,
         switch (type) {
         case 2:
         case 12:
-            fn = (ReadFn)mstream_readFloats;
+            fn = (ReadFn)mstream_read_real32;
             size = n * 4;
             break;
         case 3:
         case 4:
         case 13:
         case 14:
-            fn = (ReadFn)mstream_read32n;
+            fn = (ReadFn)mstream_fetch_n_ints;
             size = n * 4;
             break;
         case 5:
         case 6:
         case 15:
         case 16:
-            fn = (ReadFn)mstream_read16;
+            fn = (ReadFn)mstream_fetch_int16;
             size = n * 2;
             break;
         case 7:
@@ -57,7 +57,7 @@ int read_typed(MStream *s, int count, signed char *types, int *vals, char *base,
         case 9:
         case 17:
         case 18:
-            fn = (ReadFn)mstream_read8;
+            fn = (ReadFn)mem_stream_load_n_byte;
             size = n;
             break;
         default:

@@ -101,27 +101,27 @@ int band_filter_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
         o->f96 = c->f68 * c->h4 * 0.001f;
         o->f88 = c->f60;
         n = mid - lo + 1;
-        ret = mem_alloc(m, n, 12, (void **)&o->f44);
+        ret = mem_get_elems(m, n, 12, (void **)&o->f44);
         for (i = 0; i < n; i++)
             if (ret == 0)
-                ret = mem_alloc(m, hi - lo + 1, 4, (void **)&o->f44[i].f8);
+                ret = mem_get_elems(m, hi - lo + 1, 4, (void **)&o->f44[i].f8);
         if (ret == 0)
-            ret = mem_alloc(m, o->f12, 4, &o->f60);
+            ret = mem_get_elems(m, o->f12, 4, &o->f60);
         if (ret == 0)
             ret = mem_scratch(m, o->f12, 4, &o->f48);
         if (ret == 0) {
             band_filter_init(lo, mid, hi, o->f44, o->h22, o->h24, o->f36, o->f40);
-            ret = mem_alloc(m, c->f20, 8, &p->f0);
+            ret = mem_get_elems(m, c->f20, 8, &p->f0);
         }
         if (ret == 0)
-            ret = mem_alloc(m, c->f20, 4, &p->f4);
+            ret = mem_get_elems(m, c->f20, 4, &p->f4);
         if (ret == 0)
-            ret = mem_alloc(m, c->f20, 4, &p->f8);
+            ret = mem_get_elems(m, c->f20, 4, &p->f8);
         if (ret == 0)
-            ret = mem_alloc(m, c->f20, 4, &p->f12);
+            ret = mem_get_elems(m, c->f20, 4, &p->f12);
         if (ret == 0) {
             p->f16 = c->f72;
-            ret = mem_alloc(m, c->f72, 64, &p->f20);
+            ret = mem_get_elems(m, c->f72, 64, &p->f20);
         }
         if (ret == 0)
             ret = clear_buf60(o);

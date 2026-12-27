@@ -26,7 +26,7 @@ int vec_new2(SseMem *m, int n, Vec **out)
                 v = *out;
                 v->f4 = n;
                 if (n > 0)
-                    ret = mem_alloc(m, n << 2, 4, (void **)v);
+                    ret = mem_get_elems(m, n << 2, 4, (void **)v);
                 if (ret == 0)
                     ret = clear_vec2((Buf *)v);
             }

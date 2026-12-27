@@ -58,7 +58,7 @@ int beam_new(SseMem *m, Cfg *c, Beam **pa, Out **pb)
         ret = mem_bytes(m, 4, (void **)pb);
         p = *pb;
         if (ret == 0)
-            ret = mem_alloc(m, c->f12, 8, &p->f0);
+            ret = mem_get_elems(m, c->f12, 8, &p->f0);
         if (ret == 0) {
             ret = mem_bytes(m, 144, (void **)pa);
             o = *pa;
@@ -100,17 +100,17 @@ int beam_new(SseMem *m, Cfg *c, Beam **pa, Out **pb)
             o->f52 = 0;
         }
         if (o->f48 != 0) {
-            ret = mem_alloc(m, o->f52, 72, (void **)&o->f56);
+            ret = mem_get_elems(m, o->f52, 72, (void **)&o->f56);
             for (i = 0; ret == 0 && i < o->f52; i++) {
-                ret = mem_alloc(m, o->f4, 4, &o->f56[i].f0);
+                ret = mem_get_elems(m, o->f4, 4, &o->f56[i].f0);
                 if (ret == 0)
-                    ret = mem_alloc(m, o->f4, 4, &o->f56[i].f4);
+                    ret = mem_get_elems(m, o->f4, 4, &o->f56[i].f4);
             }
             if (ret == 0)
                 ret = mem_array(m, o->f28, o->f4, 4, &o->f60);
         }
         if (ret == 0)
-            ret = mem_alloc(m, o->f8, 8, &o->f80);
+            ret = mem_get_elems(m, o->f8, 8, &o->f80);
         if (ret == 0 && o->f36 != 1) {
             ret = mem_array(m, o->f28, o->f8, 8, &o->f76);
             if (ret == 0)

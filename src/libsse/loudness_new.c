@@ -78,15 +78,15 @@ int loudness_new(SseMem *m, unsigned short n, short k, short a, short b, short c
         o->f60 = 1.2f;
         o->f64 = 1.0f;
         o->f68 = 1.0f;
-        ret = mem_alloc(m, o->f0, 4, (void **)&o->f40);
+        ret = mem_get_elems(m, o->f0, 4, (void **)&o->f40);
         if (ret == 0)
-            ret = mem_alloc(m, o->f0, 4, (void **)&o->f36);
+            ret = mem_get_elems(m, o->f0, 4, (void **)&o->f36);
         if (ret == 0) {
             step = 6.28318548f / o->f48;
             for (i = 0; i < o->f48; i++)
                 window[i] = _Sin(i * step, 1);
             if (ret == 0)
-                ret = mem_alloc(m, o->f0 + o->f48, 4, (void **)&o->f44);
+                ret = mem_get_elems(m, o->f0 + o->f48, 4, (void **)&o->f44);
             if (ret == 0) {
                 step = 6.28318548f / o->f48;
                 for (i = 0; i < o->f48; i++)

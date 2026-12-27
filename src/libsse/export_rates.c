@@ -1,4 +1,4 @@
-extern const float g_rate_table[] __asm__("d_0003d048") __attribute__((visibility("hidden")));
+static const float g_rate_table[] = { 2.0f, 1.0f, 0.0f };
 
 typedef struct {
     char pad0[20];

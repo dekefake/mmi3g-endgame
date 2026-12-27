@@ -1,4 +1,4 @@
-extern const float g_cos[] __asm__("d_0003d530");
+#include "trig_tables.h"
 
 void dft(float *out, int from, int to, const float *samples, int n, int size)
 {
@@ -20,9 +20,9 @@ void dft(float *out, int from, int to, const float *samples, int n, int size)
         phase = 0;
         for (i = 0; i < n; i++) {
             if (phase >= half)
-                out[bin] += samples[i] * -g_cos[phase - half];
+                out[bin] += samples[i] * -g_cos_half[phase - half];
             else
-                out[bin] += samples[i] * g_cos[phase];
+                out[bin] += samples[i] * g_cos_half[phase];
             phase += stride;
             if (phase > 512)
                 phase -= 512;

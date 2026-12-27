@@ -10,7 +10,7 @@ typedef struct {
 
 extern const char g_empty[] __attribute__((visibility("hidden")));
 extern int field_ptr(H *, unsigned short, void ****);
-extern void pool_free(void *, void *);
+extern void memory_free_area(void *, void *);
 
 int release_callback(H *h, unsigned short id)
 {
@@ -28,13 +28,13 @@ int release_callback(H *h, unsigned short id)
     if (ret == 0 && s != 0 && *s != 0) {
         int i;
 
-        pool_free(h->mem, (*s)[id & 63]);
+        memory_free_area(h->mem, (*s)[id & 63]);
         (*s)[id & 63] = 0;
         for (i = 31; i >= 0; i--)
             if ((*s)[i] != 0)
                 break;
         if (i < 0) {
-            pool_free(h->mem, *s);
+            memory_free_area(h->mem, *s);
             *s = 0;
         }
     }

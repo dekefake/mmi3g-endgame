@@ -1,11 +1,6 @@
-typedef struct {
-    char p[32];
-    int type, f36;
-    short h40;
-} PEntry;
+#include "param_table.h"
+#include "trig_tables.h"
 
-extern const PEntry g_params[] __asm__("d_0003b2a0");
-extern const float g_cos[] __asm__("d_0003d530");
 extern unsigned table_lookup(int i);
 extern float level_exp(float);
 extern void fill_one(float *, int, float);
@@ -41,18 +36,18 @@ typedef struct {
 int set_channel_param(Channel *o, int idx, int n, const void *buf)
 {
     int ret = 0;
-    const int size = g_params[idx].h40;
+    const int size = g_parameter_table_all[idx].count;
 
     if (o == 0)
         ret = 0x102;
     else if (buf == 0)
         ret = 0x101;
-    else if (n != size * table_lookup(g_params[idx].f36))
+    else if (n != size * table_lookup(g_parameter_table_all[idx].type))
         ret = 0x10e;
-    else if ((g_params[idx].type & 0xfc00) == 0x4800)
+    else if ((g_parameter_table_all[idx].id & 0xfc00) == 0x4800)
         ret = set_group_param(o->f72, idx, n, buf);
     else
-        switch (g_params[idx].type) {
+        switch (g_parameter_table_all[idx].id) {
         case 0x1000: {
             const float x = (float)*(const int *)buf * 0.01f;
 
@@ -114,7 +109,7 @@ int set_channel_param(Channel *o, int idx, int n, const void *buf)
                             const unsigned at = (abs(d) * 256 + (short)(bw / 2)) / bw;
 
                             if (at <= 256)
-                                gain[k] += (float)level * (g_cos[at] + 1.0f) * 0.5f;
+                                gain[k] += (float)level * (g_cos_half[at] + 1.0f) * 0.5f;
                         }
                     } else {
                         ret = 0x10f;

@@ -38,9 +38,9 @@ typedef struct {
     void **f100;
 } Filter;
 
-extern void pool_free(void *m, void *p);
+extern void memory_free_area(void *m, void *p);
 extern void free_all(void *m, int n, void **p);
-extern void call_27180(void *m, void *p);
+extern void free_if_pool(void *m, void *p);
 
 int filter_release(void *m, Filter **po, Work **pw)
 {
@@ -50,9 +50,9 @@ int filter_release(void *m, Filter **po, Work **pw)
         Work *w = *pw;
 
         free_all(m, w->count, w->rows);
-        pool_free(m, w->f8);
-        pool_free(m, w->f1c);
-        pool_free(m, w);
+        memory_free_area(m, w->f8);
+        memory_free_area(m, w->f1c);
+        memory_free_area(m, w);
         *pw = 0;
     }
     if (po == 0 || *po == 0)
@@ -62,28 +62,28 @@ int filter_release(void *m, Filter **po, Work **pw)
         int i;
 
         for (i = 0; i < 32; i++)
-            pool_free(m, o->f100[i]);
-        pool_free(m, o->f100);
+            memory_free_area(m, o->f100[i]);
+        memory_free_area(m, o->f100);
     }
     free_all(m, o->f8, o->f14);
-    pool_free(m, o->f18);
-    pool_free(m, o->f1c);
-    pool_free(m, o->f20);
+    memory_free_area(m, o->f18);
+    memory_free_area(m, o->f1c);
+    memory_free_area(m, o->f20);
     free_all(m, o->f8, o->f38);
     free_all(m, o->f8, o->f3c);
     free_all(m, o->f8, o->f44);
-    pool_free(m, o->f54);
-    pool_free(m, o->f58);
-    pool_free(m, o->f5c);
-    pool_free(m, o->fb4);
-    pool_free(m, o->fb8);
-    pool_free(m, o->fbc);
-    pool_free(m, o->fc0);
-    pool_free(m, o->fc4);
-    pool_free(m, o->fc8);
-    pool_free(m, o->fe4);
-    call_27180(m, o->ffc);
-    pool_free(m, o);
+    memory_free_area(m, o->f54);
+    memory_free_area(m, o->f58);
+    memory_free_area(m, o->f5c);
+    memory_free_area(m, o->fb4);
+    memory_free_area(m, o->fb8);
+    memory_free_area(m, o->fbc);
+    memory_free_area(m, o->fc0);
+    memory_free_area(m, o->fc4);
+    memory_free_area(m, o->fc8);
+    memory_free_area(m, o->fe4);
+    free_if_pool(m, o->ffc);
+    memory_free_area(m, o);
     *po = 0;
     return 0;
 }

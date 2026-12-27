@@ -59,7 +59,7 @@ typedef struct {
 extern void gain_track(Complex **, int, int, int, float, float, int, float, float, float *, float *, float *, float *, float *, float *, int *, float *, float *, float *, float *, int *, float *, float *);
 extern void mul_rows(int, float **, Complex **, Complex **, int, int);
 extern void mix_rows(Complex *, Complex *const *, int, int, int);
-extern void copy_complex(Complex *, const Complex *, int);
+extern void cvec_dup_array(Complex *, const Complex *, int);
 extern void floor_track(const Complex *, float *, float *, float, unsigned char *, float *, unsigned short *, float *, float *, int, float, unsigned);
 extern void equalize_channels(Complex **, Complex **, float **, float **, float, float *, int *, const unsigned short *, int);
 extern void smooth_gains(Complex **, const Complex *, float *, float *, float, float, float, float *, int, int, int, float *, int, int, float *);
@@ -83,7 +83,7 @@ static inline void sum_rows(int cnt, const float *const w, Complex **rows, Compl
         mix_rows(dst, rows, cnt, 0, low);
     }
     if (n > 0)
-        copy_complex(dst + low, rows[0] + low, n);
+        cvec_dup_array(dst + low, rows[0] + low, n);
 }
 
 int suppressor_step(Complex **rows, int track, Suppressor *o, Frame *s, float mean, float excess)
@@ -97,8 +97,8 @@ int suppressor_step(Complex **rows, int track, Suppressor *o, Frame *s, float me
         sum_rows(o->channels, o->mix, s->rows, s->sum, o->low, o->size);
     } else {
         for (i = 0; i < o->channels; i++)
-            copy_complex(s->rows[i], rows[i], o->size);
-        copy_complex(s->sum, s->rows[0], o->size);
+            cvec_dup_array(s->rows[i], rows[i], o->size);
+        cvec_dup_array(s->sum, s->rows[0], o->size);
     }
     if (o->mode == 2) {
         if (o->bypass == 0) {

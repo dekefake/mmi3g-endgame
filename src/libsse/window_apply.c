@@ -1,4 +1,4 @@
-extern const float g_cos[] __asm__("d_0003d530");
+#include "trig_tables.h"
 
 void window_apply(const short *src, float *dst, const int n)
 {
@@ -15,9 +15,9 @@ void window_apply(const short *src, float *dst, const int n)
     idx = 0;
     for (i = 0; i < n; i++) {
         if (idx > 255)
-            w = g_cos[idx - 256] + 1.0f;
+            w = g_cos_half[idx - 256] + 1.0f;
         else
-            w = 1.0f - g_cos[idx];
+            w = 1.0f - g_cos_half[idx];
         dst[i] = 0.5f * src[i] * w;
         idx += step;
         if (idx > 512)

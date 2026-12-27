@@ -35,9 +35,9 @@ int band_monitor_new(SseMem *const m, const BandConfig *cfg, BandMonitor **const
         ret = mem_bytes(m, sizeof(BandLevels), (void **)levels);
         o = *levels;
         if (ret == 0)
-            ret = mem_alloc(m, n, 1, (void **)&o->flags[0]);
+            ret = mem_get_elems(m, n, 1, (void **)&o->flags[0]);
         if (ret == 0)
-            ret = mem_alloc(m, n, 1, (void **)&o->flags[1]);
+            ret = mem_get_elems(m, n, 1, (void **)&o->flags[1]);
         if (ret == 0) {
             ret = mem_bytes(m, sizeof(BandMonitor), (void **)out);
             s = *out;
@@ -59,15 +59,15 @@ int band_monitor_new(SseMem *const m, const BandConfig *cfg, BandMonitor **const
         s->low = (short)(220.0f * ratio);
         s->high = (short)(4000.0f * ratio);
         s->high = n < s->high ? n : s->high;
-        ret = mem_alloc(m, bands, sizeof(Band), (void **)&s->band);
+        ret = mem_get_elems(m, bands, sizeof(Band), (void **)&s->band);
     }
     if (ret == 0)
         ret = mem_scratch(m, n, 1, &s->scratch);
     if (ret == 0) {
         for (i = 0; ret == 0 && i < s->bands; i++) {
-            ret = mem_alloc(m, n, 4, (void **)&s->band[i].power);
+            ret = mem_get_elems(m, n, 4, (void **)&s->band[i].power);
             if (ret == 0)
-                ret = mem_alloc(m, n, 4, (void **)&s->band[i].smooth);
+                ret = mem_get_elems(m, n, 4, (void **)&s->band[i].smooth);
         }
     }
     if (ret == 0)
