@@ -11,6 +11,25 @@ extern const char s_noVectInfo[] __asm__("s_09924434");
 int readVectInfo(unsigned int way, unsigned int direction, SGraIZVectInfo *info) __asm__("FUN_082731a4");
 int lengthOf(const SGraIZVectInfo *info, const SGraIZPosition *end) __asm__("FUN_0827c6ac");
 
+static inline int isEither(int first, int second)
+{
+    return first | second;
+}
+
+static inline int isNot(int flag)
+{
+    return !flag;
+}
+
+inline void CGraIZRouteExpander::append(int way)
+{
+    m_vectors[m_count].m_way = way;
+    memcpy(&m_vectors[m_count].m_attributes, &m_info.m_flags1, 4);
+    memcpy(&m_vectors[m_count].m_length, &m_info.m_flags2, 4);
+    m_count++;
+    m_length += lengthOf(&m_info, &m_info.m_end);
+}
+
 int CGraIZRouteExpander::create()
 {
     if (!m_vectors) {
@@ -75,6 +94,68 @@ int CGraIZRouteExpander::isInside(const CGraIZArea *area, unsigned int way, int 
         return 0;
     }
     return area->contains(isStart ? m_info.m_x : m_info.m_end.m_x, isStart ? m_info.m_y : m_info.m_end.m_y);
+}
+
+int CGraIZRouteExpander::expand(CGraIZRoute *route, const CGraIZArea *const area, int from, int to)
+{
+    int isComplete;
+    int result = 0;
+    int isFound = 0;
+    int isFull = 0;
+    m_isFailed = 0;
+    m_length = 0;
+    m_firstWay = 0;
+    m_lastWay = 0;
+    m_count = 0;
+    if (m_vectors) {
+        int position = route->position();
+        int way = from;
+        if (!findWay(route, from)) {
+            if (route->seek(position))
+                goto failed;
+            way = route->previous();
+            while (((way != 0) & (from != way)) != 0)
+                way = route->previous();
+        }
+        if (!way)
+            goto failed;
+        while (way && (m_isStartInside = isInside(area, way, 1)))
+            way = route->previous();
+        if (!way)
+            way = route->next();
+        m_firstWay = way;
+        while (way && (m_isInside = isInside(area, way, 0))) {
+            if (m_count < m_capacity - 1) {
+                if (way == to)
+                    isFound = 1;
+                append(way);
+                way = route->next();
+            } else {
+                isFull = 1;
+                break;
+            }
+        }
+        isComplete = isEither(isFound != 0, to != way) ? isFound : 1;
+        if (!isNot(isComplete) && !isFull) {
+            if (way)
+                append(way);
+            m_lastWay = way;
+        } else {
+            if (m_isFailed)
+                result = 6;
+            else if (!isComplete)
+                result = 8;
+            else
+                result = 1;
+        }
+        goto done;
+failed:
+        result = 7;
+    } else {
+        result = 1;
+    }
+done:
+    return result;
 }
 
 int CGraIZRouteExpander::next(CGraIZVector *vector)

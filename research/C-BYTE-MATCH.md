@@ -14536,3 +14536,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   like strict aliasing, but members are still read again after each store (`CGraIZRouteExpander::expand`).
 - The zero shared by the first member stores sits in `r0` and `mov #1,r0` fills the branch slot: it is `int result = 0;` of a function
   whose early exits assign `result` and share one `return result;`.
+- **`x = c ? y : 1; if (x)` keeps the `tst x` on the constant arm, ours jumps past it**: gcse's jump bypass threads the constant arm only
+  when the block after the merge starts with the test itself. A test through an inline predicate (`if (!isNot(x))`) is two instructions
+  there, blocks the bypass and is folded to one `tst` by combine later. `-fno-gcse` on the draft shows whether this is the cause.
+- Which side fills the delay slot of an early test follows the branch prediction: `if (a && !b) { … } else { … }` and the same code with
+  a `goto` out of the first arm differ only there (both `CGraIZRouteExpander::expand`).
