@@ -13539,3 +13539,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   scratch constants (`r3`/`r4` before two `add`s) mean the two addresses are formed in the other order. Of two pointers with
   equally many uses, the one with the shorter life gets the first callee-saved register. A trace call whose arguments are loaded
   in another order than written had them in locals (`float range = c->mSigma; float init = c->mVar;`), in that order.
+- Scratch registers rotated through a whole loop come from `reload`, which takes its spill registers in turn: one load more or
+  less in the body shifts every later one. The `.rnreg` dump (`-dR`, "renamed as") shows the first pick that differs. An index
+  step written `i++; i %= n;` instead of `i = (i + 1) % n`, and a 16-bit difference kept as `int d = (a - b) & 0xffff` instead of
+  `unsigned short`, were such shifts (`GyroKalman::StillGal` of ndr).
