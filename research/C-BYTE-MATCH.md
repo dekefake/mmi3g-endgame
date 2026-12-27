@@ -14278,3 +14278,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **`mov r1,r6; mov.w r1,@r3` and an `extu.w r6,r1` only at the later use**: the value sits in a HImode register. A local of type `int` is extended at
   the definition and one of type `short` gives `exts.w`; a struct with a single `unsigned short` member keeps the plain copy. Together with a byte
   swap helper that returns the raw `int`, and the body in an inline function whose result comes in `r1` (`xacInitBlockScan`, 27 to none).
+- **A result store written to `@(4,r14)` in one path and through a pointer register in the other**: the inline helper takes pointers to the members
+  first (`unsigned *count = &index->m_count;`), uses them in one path and the members themselves in the other (`xacNextOffset`).
+  `add #8,r14` in the slot of the branch to the epilogue, with no `add #4,r15`, asks for `return a < b ? call(...) : 0;`.
+- xaclib files with that code match with `-fno-rerun-cse-after-loop -fno-cse-follow-jumps -fno-cse-skip-blocks` and strict aliasing left on.
+  Try that set first there (`xacFirstText`, `xacNextOffset`).
