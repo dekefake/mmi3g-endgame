@@ -3840,7 +3840,7 @@ Lines that differ in the best draft are in brackets.
   float registers unmerged. `va_start` first, an inner scope and `-fno-optimize-sibling-calls` tried.
 - Drafted without finding the cause: `0827e810` (7, with a `const` chunk parameter; only the load of the second stack argument, `mov.l; exts.w` where the firmware has
   `mov r14,r1; add #52,r1; mov.w @r1`; parameter types, `const`, structs of one `short` and copies ruled out).
-- Further off: `08278004` (36), `082725ec` (2, `xacOppositeNode`: complete with `__builtin_expect(kind != 0xc000, 0)` on the error branch, a separate variable for the 14-bit target and `twice = target * 2` ahead of the block lookup; the test of `next` is scheduled in front of the load of the flag byte; statement orders, types, inline readers and the flags ruled out), `0827be2c` (71, `xacNextLayerVector`: complete in C, position and index swap r10 and r11 and the inner loop takes other registers; a separate loop counter gives r10 but loses r11; declaration order and flags change nothing).
+- Further off: `08278004` (36) (2, `xacOppositeNode`: complete with `__builtin_expect(kind != 0xc000, 0)` on the error branch, a separate variable for the 14-bit target and `twice = target * 2` ahead of the block lookup; the test of `next` is scheduled in front of the load of the flag byte; statement orders, types, inline readers and the flags ruled out), `0827be2c` (71, `xacNextLayerVector`: complete in C, position and index swap r10 and r11 and the inner loop takes other registers; a separate loop counter gives r10 but loses r11; declaration order and flags change nothing).
 
 ## Navigation functions 0x829-0x82b (`nav/`)
 

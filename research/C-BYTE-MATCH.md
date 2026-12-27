@@ -14304,3 +14304,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   is a constant. The firmware escapes that when the constant sits in its own local at the top (`int none = -1; ... offset = none;`) and GCSE and
   the longer CSE paths are off, so that the copy is replaced by the constant only after the doubling (`-fno-gcse -fno-rerun-cse-after-loop
   -fno-cse-follow-jumps -fno-cse-skip-blocks`, `xacGetTextById`).
+- **Two neighbours scheduled the other way round at the start of a block, with an `add #N` in the delay slot in front**: the slot instruction may come from
+  before the branch, not from the block. Move the statement up (`position += 2` in front of the error test, `xacOppositeNode`); one instruction more in the block shifts all pairs.
