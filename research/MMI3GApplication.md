@@ -4082,7 +4082,6 @@ Where only the count of differing lines is given, the function has the right str
   with four ways of storing (83-112), a base pointer to the slot (42-44).
   `assign(candidate.m_next.m_vid, 0)` makes the address in the common part, but it gets r11 and `getPath` is reloaded; it has to lose r11 to `getPath`.
   Dead conditionals at six places of the candidate loop make it worse. The draft needs `nav/CISPos.h` patched (`out/drafts/navlarge/CISPos.h.patch`).
-- `CNavVersionTelegram::encode` (08f34ac4), 50 lines: the string length stays in r13 and the prefix length is spilled.
 - `SotHistory::restore` (08f37450), 2 lines.
 - `SotWayPointExtractor::extractRange` (08f39c44), 19 lines: point and index swap r12 and r13. `int index = first` at the top gives
   the right registers but copies too early.

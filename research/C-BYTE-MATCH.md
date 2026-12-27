@@ -15196,3 +15196,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   gives a window for the count of each pass. Then print the counts per source variant instead of the mismatch: instructions that combine removes
   later (`unsigned char` accessors that go through a nested inline byte reader, a `short` return) count here and leave no trace in the code
   (ndr's `navSvinfo`, 218/205 to 236/223). A repeated store in several arms also fits the window, but raises the references of its address and swaps registers.
+- **Every call-saved register from one point on is one higher than ours, and the last value is spilled although a register looks free**: a pseudo conflicts with a
+  later one that the code never shows next to it. Look in the `;; N conflicts` lists for the pair that has to clash, then for one variable that takes both
+  results (`result = finder.init(1); if (!result) { ... result = finder.findFirst(...);`). A `count` in the same register in three blocks was one function-level
+  variable too, which also makes the subtraction work in place (`CNavVersionTelegram::encode`, 99 to 0).
