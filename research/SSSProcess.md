@@ -232,10 +232,6 @@ live length` from a `-dl -dg` dump.
   `080dad38` (unpacks one coded frame into 29 `unsigned short` parameters with `080dad0c`) and its caller `080daef0`
   (decodes the frame through `081119e4`, `08112208`, `08111d1c` into 240 samples) sit outside those ranges but are
   the same decoder's entry: skip.
-- `DecoderTts_SetOption` (`080dc37c`, options `VoiceID`, `OutputSampleRateID`, `TTSScrapTimeID`, `Mode` and `Reset`): down to 146 of 652 halfwords (exact size `080dc898` with `if/else if/else` on `MutexTryWait` and split `else if (handle->rates == 0)` aligning the `080dc636` pool); prologue and first half match. In the reset part the original stores `f80 = 0` and
-  `callbackArg = 0` from fresh zeros in r0/r1, ours from r13, known 0. The inlined request helper has its own copy of the
-  codec in r13, used only to signal the text mutex, and loads the name again for `*name` (diagnostic `--param max-cse-path-length=7` reproduces `mov.l @(48,r13), r4`, confirming the original's CSE path is ~3 blocks longer). Ruled out: `codec->textMutex`, `handle` vs `codec` in `Request`, `void *` arg, `&&` vs `&`, `-fno-delete-null-pointer-checks`, `if (ret == 0)` mid-chain. `codec = handle` has to follow the initialisation of the text buffer. The `SampleRate`
-  string lies in the `.rodata` of `DecoderTts_Create.c`, so the two need one file or the `extern` form.
 - `SSDsr_RecogFromFile` (`080ea6c0`): down to 678 of 992 halfwords (`err = DsrF_RegisterCallbackEx(dsr->handle, 0, 0, 0)` fixes `mov r0, r12`; `dsr->recording = vqvFile` matches current `dsrservice.h`); remaining are `isVqvFile` spilled to `@(28,r14)` (36-byte frame), `header == 0` not cross-jumping into `fclose`, and `mov #24, r3` reload on `dataSize`. Ruled out: `err = DsrF_SetParam`, `isVqvFile`/`vqv` decl order, `SSDsr_CheckVqv` inline helper, `strcmp == 0` arm swap, `return err`.
 - `DSR_CheckDSR` (`080ee68c`, 263 aligned): the search loops of the original are entered with a `bra` to a bottom test
   on `found ^ 1`, a shape ours does not give.
