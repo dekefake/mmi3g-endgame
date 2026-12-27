@@ -466,12 +466,8 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (0x8067250) is drafted there too: `id > 127 ? 14 : 7` gives the hoisted 14 and the second `&mBits`. Left is the shared
   `bitPut` address: the DImode product of the `/ 7` counts as live from the entry and takes r11/r12, so ours evicts the
   address and loads it twice (inline helpers, forms of the division and the choice, single flags tried).
-- Multicore client (draft `src/ndr/park/mcdebug.c`): `setdbglvl` (0x806e22c): with
-  inline `setLevel`/`getLevel` every instruction matches; only the block order differs. The original predicts the
-  switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
-  orders, `default`, returns, gotos and loops around the switch tried).
 - `CSensorPhalanx::SetGpsMsg3` (0x806fe28, draft `src/ndr/park/SensorPhalanx_SetGpsMsg3.cc`): 308 of 667, a first structure only.
-- Tried again without a gain: `CIDNode::read`, `setdbglvl` (all with `-funswitch-loops` and callee types toggled as well).
+- Tried again without a gain: `CIDNode::read` (with `-funswitch-loops` and callee types toggled as well).
 - `CTextParser` (draft `src/ndr/park/CTextParser.cc`): The binary writer 0x806c81c: 644 of 683.
   The original places the 0x34 case before the shared `return 1` block, which pushes the size-error and range-check
   branches out of `bt` range (`bf; bra`): `if (strlen(s) <= 0x3fff) { switch ... } else debugErr(...); return 1;` with 0x34 as the

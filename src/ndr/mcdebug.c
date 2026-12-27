@@ -85,8 +85,8 @@ int mcHash(int unused, const char *s, int n) __asm__("FUN_0806d390");
 int mcSetDefault(unsigned level) __asm__("FUN_0806d904");
 void mcCloseChannel(char ch) __asm__("FUN_0806dd18");
 void mcUnlock(void) __asm__("FUN_0806e200");
-int mcShowNames(void) __asm__("FUN_0806e508");
-int mcFlush(void) __asm__("FUN_0806e558");
+char *mcShowNames(void) __asm__("FUN_0806e508");
+char *mcFlush(void) __asm__("FUN_0806e558");
 void mcShowSizes(void) __asm__("FUN_0806eb30");
 void mcSetState(char module, int v) __asm__("FUN_0806eed0");
 int mcThread(int tid) __asm__("FUN_0806eeec");
@@ -131,7 +131,7 @@ void mcUnlock(void)
     mcUnlockOut(0);
 }
 
-int mcShowNames(void)
+char *mcShowNames(void)
 {
     multicoreLog(48, 2, "multiFilename %s, processName %s", mcRootName ? mcRootName : "NULL",
                  mcProcName ? mcProcName : "NULL");
@@ -139,7 +139,7 @@ int mcShowNames(void)
     return 0;
 }
 
-int mcFlush(void)
+char *mcFlush(void)
 {
     multicoreLog(48, 2, "Flush output buffer");
     mcUnlock();
@@ -224,12 +224,12 @@ pthread_mutex_t *mcMutex(unsigned which)
 #include <errno.h>
 
 extern int mcCommandsAdded __asm__("d_0809a430");
-void mcAddCommand(const char *name, int (*fn)(), const char *help) __asm__("FUN_0806d4a4");
-int mcCmdSetLevel() __asm__("FUN_0806e22c");
-int mcCmdShowLevels() __asm__("FUN_0806e34c");
-int mcCmdStats() __asm__("FUN_0806e46c");
-int mcCmdInputFiles() __asm__("FUN_0806e3ec");
-int mcCmdInput(const char *cmd) __asm__("FUN_0806e584");
+void mcAddCommand(const char *name, char *(*fn)(), const char *help) __asm__("FUN_0806d4a4");
+char *mcCmdSetLevel() __asm__("FUN_0806e22c");
+char *mcCmdShowLevels() __asm__("FUN_0806e34c");
+char *mcCmdStats() __asm__("FUN_0806e46c");
+char *mcCmdInputFiles() __asm__("FUN_0806e3ec");
+char *mcCmdInput(const char *cmd) __asm__("FUN_0806e584");
 void mcAddCommands(void) __asm__("FUN_0806dd60");
 
 void mcAddCommands(void)
@@ -270,7 +270,7 @@ extern unsigned long mcWriteIgnored __asm__("d_08099bf8");
 extern unsigned long mcBadVectors __asm__("d_08099bf4");
 void mcShowBuffers(void) __asm__("FUN_0806ea04");
 
-int mcCmdStats()
+char *mcCmdStats()
 {
     multicoreLog(48, 2, "blockBuffer_OpenCount %lu", mcOpenCount);
     multicoreLog(48, 2, "blockBuffer_WriteCount %lu", mcWriteCount);
@@ -282,7 +282,7 @@ int mcCmdStats()
     return 0;
 }
 
-int mcCmdInputFiles()
+char *mcCmdInputFiles()
 {
     int n = 0;
     int i;
@@ -324,7 +324,7 @@ int consoleReadLine(char ch, char *buf, int n)
     return r;
 }
 
-int mcCmdInput(const char *cmd)
+char *mcCmdInput(const char *cmd)
 {
     char buf[1024];
     char c;
@@ -346,7 +346,7 @@ int mcCmdInput(const char *cmd)
 
 struct McCommand {
     char name[16];
-    int (*fn)();
+    char *(*fn)();
     const char *help;
 };
 extern short mcCommandCount __asm__("d_080997dc");
@@ -379,7 +379,7 @@ int mcFindCommand(const char *name, struct McCommand **out)
     return 0;
 }
 
-void mcAddCommand(const char *name, int (*fn)(), const char *help)
+void mcAddCommand(const char *name, char *(*fn)(), const char *help)
 {
     struct McCommand *e;
     if (name == 0)
@@ -415,9 +415,9 @@ void mcAddCommand(const char *name, int (*fn)(), const char *help)
 extern int mcHelpAdded __asm__("d_080997e4");
 extern const char *(*mcCurrentCommand)() __asm__("d_080997e0");
 const char *mcExecCommand(const char *line, char key) __asm__("FUN_0806d5bc");
-int mcCmdHelp(const char *cmd) __asm__("FUN_0806d69c");
+char *mcCmdHelp(const char *cmd) __asm__("FUN_0806d69c");
 
-int mcCmdHelp(const char *cmd)
+char *mcCmdHelp(const char *cmd)
 {
     struct McCommand *e;
     int i;
@@ -452,7 +452,7 @@ const char *mcExecCommand(const char *line, char key)
         mcHelpAdded = 1;
     }
     if (line != 0) {
-        int (*fn)() = 0;
+        char *(*fn)() = 0;
         mcLockOut(2);
         if (mcFindCommand(line, &e) == 0)
             multicoreLog(102, 2, "unknown acline cmd '%s'", line);
@@ -614,7 +614,7 @@ char *mcGetBuffer(void)
     return 0;
 }
 
-int mcCmdShowLevels()
+char *mcCmdShowLevels()
 {
     int n = 0;
     int i;
@@ -984,4 +984,61 @@ int mcOpenChannel(char ch)
     } else
         slogf(10000, 4, "%s Opened %s for input fd %d", mcName(), buf, fd);
     return fd;
+}
+
+static __inline__ int setLevel(char module, int level)
+{
+    if (level < -1 || level > 3)
+        return 0;
+    mcLevels[module] = level;
+    return 1;
+}
+
+static __inline__ int getLevel(char module)
+{
+    int l = mcLevels[module];
+    if (l == -1)
+        return mcDefaultLevel;
+    return l;
+}
+
+char *mcCmdSetLevel(const char *cmd)
+{
+    int ok = 0;
+    char c;
+    if (cmd == 0)
+        return 0;
+    cmd += 9;
+    while (*cmd == ' ')
+        cmd++;
+    c = *cmd;
+    if (!isprint(c))
+        return 0;
+    cmd++;
+    while (*cmd == ' ')
+        cmd++;
+    if (*cmd++ != ',')
+        return 0;
+    while (*cmd == ' ')
+        cmd++;
+    switch (*cmd++) {
+    case '-':
+        if (*cmd == '1')
+            ok = setLevel(c, -1);
+        break;
+    case '0':
+        ok = setLevel(c, 0);
+        break;
+    case '1':
+        ok = setLevel(c, 1);
+        break;
+    case '2':
+        ok = setLevel(c, 2);
+        break;
+    case '3':
+        ok = setLevel(c, 3);
+        break;
+    }
+    multicoreLog(48, 0, "setDbgLvl: %c %s actual dbglvl %d", c, ok == 0 ? "failed" : "ok", getLevel(c));
+    return 0;
 }

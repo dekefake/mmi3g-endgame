@@ -14401,3 +14401,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   blocks. With one call the test uses r0 itself, with two it goes through the variable, which shifts regrename
   (ndr's `mcOpenChannel`).
 - `buf[len + 6] = c; buf[len + 7] = 0;` indexes with a constant offset; `len += 6;` ahead of the test keeps the index in a register.
+- **Block order wrong with every instruction right: check the return type.** `return 0;` is predicted not taken only in a function
+  that returns a pointer (0 and 1 are exempt in an `int` one; -1 and other constants count). Block frequencies decide the
+  traces (`.bbro`: "Trace", thresholds 1/2, 1/5 and 1/20 of the entry's frequency), so this moves blocks far from the return
+  (ndr's `setdbglvl` handler returns `char *`).
