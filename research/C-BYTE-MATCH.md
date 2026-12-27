@@ -15036,3 +15036,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   pointer to the base class, so the reference binds to a temporary made at the call.
 - **A load that stays behind a store into a local object**: the store went through a scalar reference
   (`setRequestId(event.m_requestId, id)`), which drops the struct flag on the memory and with it the no-alias answer.
+- **Members kept in registers across stores into an array of vertices in the same object** with `-fno-strict-aliasing`: gcse tells two
+  members apart only by their field path, and the path stops at an array of structs. Declare the array as `float m_points[N][3]`
+  and the stores no longer kill the other members (`CG3dJVSymbolicFork2::calculate`, 77 to 0). A locals or `const` rewrite does not do it.
