@@ -3139,6 +3139,9 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   `short` counter `int next = j + 1;` after the second `find` with `j = (short)next;` at the end. Ruled out for the
   address: the target as `?:` or through a local, the original branch order in either half, a second result variable,
   a named temporary for the last name.
+  The `fp + 24` computed for that `device.name()` gets a pseudo of its own (cse's path from the first `find` ends at the target's `if`/`else` and at the
+  `sApp : sBolo` label). Without it the one address would span the whole loop and lose its register, as in the original. Also ruled out: wrappers,
+  copies, references, blocks and loops around that `notify`.
 
 ## Software download logs and containers (`swdl/`), 0x8680000-0x86cffff
 
