@@ -3582,13 +3582,6 @@ Differences are the number of instructions of the best draft that differ.
   function with its own `this`, the search loop sets a `found` flag; `const` parameters and return forms tried), `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
   getDistance 5, `08cc4b38` reAlloc 9, `08cc11d4` converted route constructor 12, `08cba878`
   knot killer constructor (argument loads earlier) 14. Statement orders were searched.
-- `08cdf848`, `08cdf968` (`load` of `COrionIndexLoader` and `COrionContainerLoader`): one pair swapped, the firmware stores the context of the
-  `CGnTraceScope` before its check. Shape: `int status = createOrionIndexJob(...)`; `if (!status) { GN_ASSERT } else { status = startLoading(job, queue, 0);
-  if (!status) { GN_ASSERT } else { status = waitForLoading(queue); lock(); job->release(); return status; } job->release(); } return 0;`. Ruled out:
-  declaration orders, scope classes with other initialisers, flag sets.
-  sched2 breaks a tie by the number of dependents: ours has no conflict between the load of `loading->m_parent` (`@(4,r3)`) and the stack stores,
-  because `r3` is known to come from the argument. The firmware needs a `loading` that alias analysis can't trace to it; inline functions,
-  wrapper classes and copies of the pointer didn't give that.
 - One instruction more or fewer: `08cbe318`, `08cc3250`: an
   `extu.b` that only one side has, with `int`, `bool` and `|` forms of the test tried.
 - `08cb993c` getEndRoutePart 4: only the delay slot of the `bf` before the last visibility test, firmware `mov r13,r4`. 396 forms of the tail and
