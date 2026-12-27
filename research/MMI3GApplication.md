@@ -3775,8 +3775,7 @@ Differences are the number of instructions of the best draft that differ.
   wrapper classes and copies of the pointer didn't give that.
 - One instruction more or fewer: `08cbe318`, `08cc3250`: an
   `extu.b` that only one side has, with `int`, `bool` and `|` forms of the test tried.
-- Same code, registers swapped: `08cb993c` getEndRoutePart (r8/r10, saved position and clip result) 6, `08cba110`
-  skipRawRouteElementsByCoordBoundings (r11/r12, `this` and the raw route) 23, `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48. Declaration
+- Same code, registers swapped: `08cb993c` getEndRoutePart (r8/r10, saved position and clip result) 6, `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48. Declaration
   order, extra locals and `*const` were tried.
 - `08cbf1c8` (`CGdbMrdObject::GetObjects`): written like `CGdbMrdRoot::GetObjects`, only `r10`-`r12` are permuted (trace context, `type`,
   `amount`; ours has the context in `r12`). Ruled out: index local, helper forms of both tests.
