@@ -2623,7 +2623,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     by reference, `goto`, a loop with the index tested after it.
     Retry: the firmware also keeps `this` in a stack slot and the index in `r12` (not by reference) and computes `this + 76`
     again in every block; a draft rebuilt against the current headers is 257 lines off, so the loop shape is still unknown.
-    `-fno-omit-frame-pointer`, `-fcheck-new`, a reference or pointer to the ratio declared first, a trace reference.
   - `09255f98`: float member copies; GCC moves the first load above the `r14`/`pr` pushes.
   - Skipped: mid-function entries (`0925641a` family of 12, `09256232` family of 6, `09375fc8`,
     `093c6994`, `093c76b0`), unmatched `add #-4,r15` (`0922cae4`),
@@ -3093,25 +3092,6 @@ Parked:
 ## MOST properties and connectivity (0x8500000-0x852ffff, `most/`)
 
 - Parked:
-  - `0851dcd0` (`CPersistencyFileIO::processDeleteFiles`): clear and rescan both file lists, remove every file of the
-    profile, rescan; the function pointers around the loops stay in `r10` and the first index starts as a copy of
-    `result`, ours reloads them. Ruled out: shared or separate index, inline rescan helper, `^ 1` helper for the check.
-    Retry: The final rescan belongs behind the if/else (the not-operable branch jumps to it: `if
-    (!isFullyOperable()) result = -2; else { rescan; loops } rescan;`). With that gcse no longer joins the callee
-    addresses of the two rescans and both keep r10; 3 lines are left: the first index is a copy of the spilled result
-    made after the rescan (`mov.l @(16,r14),r13`, compare on r13), ours sets it to 0 before the rescan and compares
-    the result. cse must not know the result is 0 there. Ruled out: `i = 0`, `== 0`, two-return predicates and
-    `negate()` on the test, a bool local, empty `do/while (0)` in either branch or before the loop, a reference to the
-    result, volatile.
-    A pointer local to the result (`int *status = &result; *status = -3;`) does give the late load, but makes the
-    result a real stack variable ahead of the spilled job pointer (slots 12 and 16 swapped). Reading the result
-    through its address only for the final store (cast, `memcpy` of one byte, inline helpers by pointer or by
-    reference) changes nothing.
-    Neon retry: `int fail = removeFile(...) ^ 1; if (fail)` matches `add #4,r9`, `mov r0,r8; mov #1,r0; xor r0,r8; tst r8,r8`
-    in both loops; `unsigned i = 0;` after `int result = 0;` leaves 8 lines (`mov #0,r13` + `mov.l @(16,r14),r0` vs
-    `mov.l @(16,r14),r13`), and `-fno-cse-follow-jumps` leaves 3 lines (`mov #0,r13` vs `mov.l @(16,r14),r13`). Also ruled
-    out: `for (i = result; ...)`, `while`/`do-while`, `signed char`/`char` result, separate `unsigned i` per loop,
-    `-fno-cse-skip-blocks`, `-fweb`, `-fno-cprop-registers`, `-frerun-cse-after-loop`.
 
 ## HDD manager, wave player, time and map view (0x08530000-0x0855ffff, `hdd/CHddMgr*`, `waveplayer/`, `ndr/`, `tmc/`, `mapviewer/`, `iconrenderer/`)
 
