@@ -4087,9 +4087,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 `CLibSocket` (vtable `0992e9a0`) and `CLibResMgr` (`0992eca0`) implement `Ndr::CNdrConnection` of `ndr/CNdrConnection.h`.
 
 
-## Telephone and phonebook function blocks (0x9001ab8-0x901e000, `most/`)
-
-
 ## SQL client (0x8f5a000-0x8f5fe72, `hb/CHBDms*`)
 
 
@@ -4151,10 +4148,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 ## Map style and name functions (0x927-0x928, `mapviewer/`)
 
-- `0927a830` (`CGMapStylePOI::drawIcon`): everything matches but one delay slot. The branch for a container style without an
-  entry (`tst r2,r2; bt.s; mov #0,r1`) takes `frames = 0` from its target in the original, ours leaves the slot empty. The
-  rest needs `int` for the inlined container flag with a `bool` local holding it, and constant layers read straight from the
-  layer table. Ruled out: `entry` as a default 0, nested tests, `?:`, an icon helper, `frameCount` set first.
 - `09270c20` (`CGNamingTexturedInitializer::initialize`): 34 of 513 lines. The counter's zero in `r8` is reused for the glyph
   constructor's zeros (the firmware has a separate `r3`), and the first parameter spill and the arguments of the last `upload` call are
   ordered differently. Ruled out: about 40 single flags, places and types of the counter, length helpers, `?:`.

@@ -10291,6 +10291,7 @@ split src/MMI3GApplication/mapviewer/CGMapStyleCity.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleTopTarget.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleTMC_icons.cc
 split src/MMI3GApplication/mapviewer/CGMapStylePOI_icons.cc
+split src/MMI3GApplication/mapviewer/CGMapStylePOI_drawIcon.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleManeuver_texture.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleStreetSign_icons.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleTopTarget_draw.cc

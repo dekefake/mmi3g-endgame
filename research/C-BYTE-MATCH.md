@@ -15285,3 +15285,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - An offset added in a register of its own (`mov.w =516,r9; add r9,r1`) where a member address would be folded into one
   constant: the pointer is converted to a second base class at that offset. Declare it with multiple inheritance
   (`CPhonebookDeviceBlock::registerProperties`).
+- A branch with its delay slot filled from the target in the firmware and from the fall-through (`bt` without `.s`) in ours:
+  the branch was predicted the other way. A test of a pointer variable counts as "not null" (81%), a test of the member it is
+  loaded from does not. Test the member and take the local or reference inside the block (`CGMapStylePOI::drawIcon`); `-dB`
+  prints the heuristics.
