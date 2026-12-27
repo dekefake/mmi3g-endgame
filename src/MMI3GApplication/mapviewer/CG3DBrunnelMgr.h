@@ -29,6 +29,7 @@ struct SGBrunnelVertex {
     SGBrunnelVertex operator+(const SGBrunnelVertex &other) const __asm__("FUN_093c746c");
     SGBrunnelVertex operator-(const SGBrunnelVertex &other) const __asm__("FUN_093c7390");
     SGBrunnelVertex &operator*=(float factor) __asm__("FUN_093c76ac");
+    void normalize() __asm__("FUN_093c75f8");
     SGBrunnelVertex cross(const SGBrunnelVertex &other) const __asm__("FUN_093c74b0");
     float length() const __asm__("FUN_093c75c0");
 
