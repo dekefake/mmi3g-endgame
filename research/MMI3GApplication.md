@@ -4156,11 +4156,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   references, pointer forms, loop forms, all flag sets.
   Draft `out/drafts/08ed96dc.cc`. Ours is reload's displacement split (`0xfc + 40`), chosen because the loaded name is in `r0`; the original loads it
   into `r1` and has `r0` free for the index. Also ruled out: a volatile name local, the name local used in the tests or in the assignment.
-- `08f46bd8` (`SotTimeReducer::findCorner`): same size, 6 lines (draft `out/drafts/08f46bd8.cc`): the addresses of `toPoint` and `fromStart` swap `r11` and
-  `r12`. `divisor` is one variable for `lastX - endX`, its product and the sum, the cross product is written out twice. A few more instructions
-  between the two `fromStart` calls (gone in the final code) decide the order of the three function addresses: two `int *` locals bring 56 lines to 6, a
-  named result of the second null check gives the right order but keeps its test. Ruled out: a range object for `m_first` and `m_last`, 1260 mixes of
-  copies of the point, the tracer, the list and the index.
 - `08f477fc` (`xacCheckVia`): a via point is accepted when the detour through the place stays inside the limit, distances shifted left by 10, all
   comparisons unsigned. The original spills the radius, the end point and both distances and keeps the last sum in `r11`/`r12`. Ruled out: orders of
   the sum, inline helpers, min/max forms, all flag sets.

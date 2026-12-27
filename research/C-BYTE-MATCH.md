@@ -15725,3 +15725,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   of the other locals from it and it prefers `r0` as a call result. No register variable pinned to `r0` is needed.
 - **A store that ours moves into the delay slot stays ahead of the call, with an earlier `mov` in the slot**: the stored local is `const` (`const char empty = 0;`).
   The delay slot pass lets a store to a constant object conflict with the constant pool load of an argument. (`Ctemicphoneapi::respVoiceMailNumber`)
+- **Global registers swapped by a live length off by a few instructions**: a constant kept in a local and passed as the same argument of several calls (`int isSwapped = 0;` ...
+  `fromStart(&point, &x, &y, isSwapped)`) adds a copy at each call that is counted in the live lengths and is gone in the final code. Try it for every repeated literal argument
+  before inventing pointer locals. (`SotTimeReducer::findCorner`)

@@ -4525,6 +4525,7 @@ split src/MMI3GApplication/xaclib/xacAreaCodes.c
 split src/MMI3GApplication/xaclib/xacMixSelect.c
 split src/MMI3GApplication/xaclib/xacMix.c
 split src/MMI3GApplication/nav/SotTimeReducer.cc
+split src/MMI3GApplication/nav/SotTimeReducer_findCorner.cc
 split src/MMI3GApplication/nav/SotPositionQueue_state.cc
 split src/MMI3GApplication/nav/SotNavigation.cc
 split src/MMI3GApplication/nav/SotLwdbIndex.cc
