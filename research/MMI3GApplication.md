@@ -3757,8 +3757,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 - `082613e8` (TMC main loop): everything but the allocation matches; the firmware keeps the round counter in r13 and spills the
   idle counter, ours the other way round. Ruled out: scopes and declaration order, `volatile`, sharing the zero.
-- `08264928` (TMC: format one event into a text): 151 of 152 instructions. The firmware keeps `size -= prefix length` in r9 and
-  loads the unit before the first `mov #-1,r0`. Ruled out: early return, order of the target and length locals.
 - `082664bc` (`CTmcRouteList::copyMessages`): equal instructions; the lost messages and the bit of the first loop get each
   other's register pair. Ruled out: shared and separate locals, order of declaration, `continue`.
 - `08266d38` (TMC road expansion, close one road as a route segment): 2, the zero high word of the divisor is loaded before `dmulu.l` instead of after it. In-place 64-bit statements (`scaled *= 2899; scaled /= d; ...`) and direct field reads settle the rest. Ruled out: inline helpers, declaration order, signedness, divisor locals, single flags.
