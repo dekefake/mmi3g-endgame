@@ -4203,6 +4203,11 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 - Parked `08f565b0` (`CLibResMgr::receive`): a `goto` loop gives the right size (144) with the trace addresses loaded at each call; the firmware also keeps `read`
   in `r12` and has the `errno` block before the loop body. With a real loop `-O3` also hoists the trace address. Loop forms and case orders ruled out.
+  The body is `do { error = 0; count = read(...); if (count == -1) { error = errno; switch (error) ... } else { ... } } while (error ==
+  EINTR);`. With gcse on (the flags of `nav/CLibResMgr_getStatus.cc`) the block order is the firmware's, `read` alone is hoisted and the
+  trace addresses stay in place, but gcse then drops the second `error` test and the repeated loads of `m_available`, which the firmware
+  keeps. With `-fno-gcse` `loop.c` hoists `read`, `memcpy` and the trace address. Also ruled out: `goto`, `for`, swapped arms, `count` and
+  `error` set at the top, the error handling behind the loop, `-fno-gcse-lm`, `-fno-thread-jumps`, `-fno-loop-optimize`.
 
 ## Telephone and phonebook function blocks (0x9001ab8-0x901e000, `most/`)
 
@@ -4640,7 +4645,7 @@ The drafts named `out/parked/` are not in the repository; the notes say what the
 `.rodata=0x09a14d4c` for the container key): size equal, 29 lines differ, all scheduling at the start (the firmware loads the
 proxy and the address of `find` ahead of the key's shifts) and `r2`/`r3` swapped in the two attribute reads. The stack slots
 need the read result to be a plain struct without a constructor. Ruled out: key as a class, a function or built in steps, order of the
-key and the accessor, the proxy or the map as parameter, `dataOf`/`tableOf` helpers in either order. `09354c80` `getHeight`
+key and the accessor, the proxy or the map as parameter, `dataOf`/`tableOf` helpers in either order, the index read ahead of the point (worse), the point's constructor forms, orders of the two attribute sums. `09354c80` `getHeight`
 uses the same `findPoint` (line 274) and waits for it.
 
 `0935c650` `CGMapViewportHandler::update`: size equal, 43 lines differ. `changes` and the address of `center()` swap `r11`/`r12`,
