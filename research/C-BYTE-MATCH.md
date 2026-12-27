@@ -14962,3 +14962,6 @@ source indexes with the variable although its value is known there (`if (i == 2)
 - **Two call-saved registers swapped by a near tie of `floor(log2(refs)) * refs / live length`**: print both lengths from the `lreg` dump for every variant, not only
   the difference of the output. Most rewrites leave them alone, and the numbers show at once which place counts for one register and not for the other. A
   value set twice with a constant start counts double, so one more instruction in the loop (an empty `__asm__ ("");`) tips it (`updateWayPoints`, 11 to 0).
+- **`mov #1,rA; mov r0,rB; xor rA,rB; ...; tst rB,rB`, no `extu.b`, on a `bool` call whose temporaries die before the test**: `const int isOther = (a == b) ^ 1; if (isOther)`.
+  With the `^ 1` inside the `if` the byte is widened again. The two registers that looked swapped over 300 instructions around it came right with it: finish
+  the one small structural spot before anything else, however far away it looks (`CASWDLFileCopyThread::nextModule`, 61 to 0).

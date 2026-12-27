@@ -2347,20 +2347,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   `085a7960` (address of an uninitialised local passed);
   `enter` `0834c91c`
   (no `TOP` error case), `085a4174` (local address argument).
-- `0863ec4c` is not a `resetInitial`: it is `CASWDLFileCopyThread::nextModule` (5828 bytes, `swdl/`, the file's flags plus
-  `-fno-omit-frame-pointer -fno-optimize-sibling-calls`). Drafted to the firmware's size with 63 differing lines. Shapes
-  that hold: the nested `if (m_index > 0) { if (restart == 0 && !finishModule()) return 0; }`; the path as one
-  `path << root + CSwdlString("/") + ... << (int)hardware << ...` chain; `if (isInfoFile(name)) {...} else {...} continue;`;
-  the directory arms as `int other; if (exists && (other = target == CHBString(def) || name != CSwdlString(target + CHBString(tmp))) != 0)
-  {...} else if (exists && target != CHBString(def)) {...} else if (!exists) {...} else hbAssertFailed(681)` with
-  `const CHBString &target` declared after `CSwdlString entry;`; the tail `if (m_resumed) {...; return 1;} return nextModule();`.
-  Open: from `CSwdlString entry` on the temporary's address and `&target` sit in each other's register (firmware r11 and r13);
-  the kept-directory assert tests `name == ...` as `mov #1,r3; mov r0,r8; xor r3,r8; tst r8,r8` after the temporaries
-  die where ours has `xor r0,r11; extu.b` (`!`, `!= 1`, `!= true`, `== false`, `^ 1` and an `int` local all give ours);
-  the loop flag is tested from r0, ours r3. Ruled out: the reference declared before `entry` (72) or at the loop top (176),
-  an inline `isDefault(name)` helper for the comparisons (215 to 336), the arms in Ghidra's order, the comparison
-  declared as returning `int` (74 to 81), its result kept in `other` or a `bool`/`int` local (81 to 169), `other`
-  declared before `exists` or `entry` (69), the reference declared after `exists` (63).
 
   - `0834d40c 08973334 088eca98`: two arms test the same field first; the original's failed test jumps to the next
     arm's start, ours past that arm's identical test (GCC threads the jump).

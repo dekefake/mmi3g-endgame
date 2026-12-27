@@ -9575,6 +9575,7 @@ split src/MMI3GApplication/swdl/CSwdlGpsClientStaticInit.cc
 split src/MMI3GApplication/swdl/CSoftwareDownloadCtrlLogDevRangesStaticInit.cc
 split src/MMI3GApplication/swdl/CSoftwareDownloadLogDevRangesStaticInit.cc
 split src/MMI3GApplication/swdl/CASWDLDigitalRightsManager_checkSingle.cc
+split src/MMI3GApplication/swdl/CASWDLFileCopyThread_nextModule.cc
 split src/MMI3GApplication/swdl/CASWDLUpdateImages_pause.cc
 split src/MMI3GApplication/swdl/CASWDLWakeUp.cc
 split src/MMI3GApplication/swdl/illegalFscsAttribute.cc
