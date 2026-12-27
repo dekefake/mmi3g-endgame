@@ -14381,3 +14381,12 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `mov #0`**: the counter is set to 0 twice, `int i = 0; int n = 0; ... for (i = 0; ...)`. cse prefers the constant for a first assignment, but
   turns an assignment of the value the variable already holds into a copy of the longest living register of that class. The other zeros must be
   declared after the counter's first one (ndr's `TList::removeObj`, `CTimerList::release`, `CProcessCh5::processRev`).
+- Reload hands out registers round-robin, so the same call in several places getting r1 here and r2 there (and pairs of
+  equal tails being cross-jumped or not) counts the reloads in between. One too many is often an address the loop pass
+  hoisted (`-da`, `.loop`: "moved to"); its life counts from where the address is expanded. `global = f(...)` expands the
+  address first when the assignment converts the type and last when it does not, so try the global's other integer types.
+- `if (c) x = 0;` hoisted over its branch: ifcvt does it when the arm is the fall-through of its test.
+- A store that comes too early in a run of field stores: write the first field through the enclosing object
+  (`c.i = 26`) and the rest through the pointer, then permute the order.
+- A `for (;;) { switch (...) { case 'x': ...; goto typed; } break; } typed:` run once moves a case next to the join; a
+  wrong `__builtin_expect` in a draft spoils the layout the same way.

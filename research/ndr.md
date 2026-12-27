@@ -367,7 +367,9 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   scope (the QoS struct then sits at +12). The original has `k = 0` on its own in the arm (`bt; bra done; bra store; mov
   #0,r1`); with one shared store ours hoists it over the branch (ce2), with a store per arm cse stores `fix`, known to
   be 0, instead. Tried: conditions as `<=`, `!`, `switch`, `while`, `bool`; a separate raw value; inline helpers by
-  value and by reference; `fix = 0` in either arm.
+  value and by reference; `fix = 0` in either arm; every order of the arms written with `goto`. `find_if_case_1` hoists
+  `k = 0` whenever the arm is the fall-through of its test; it stays put only as the taken side of an unlikely branch or
+  with two predecessors.
 - `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
   returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
 - The startup function (0x804ba28, 26 KB, called from `CNdrSystem::start`): `tools/ndrstartup.py` traces its
@@ -389,12 +391,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (+0x14 bytes). Single-`p` declarations, buffers without inner braces and the 1-byte locals at the top tried.
   "OutNavCore" (0x7c000003) is a plain `COutBase` (168 bytes, C1 0x805f348); `CDiagnosis` is built through
   its 2-argument constructor 0x8067c7c; `COutDeadReckoning`'s constructor takes `(id, name, b, 0, 2)`.
-- `CCmdLine::parse` (0x804b078, draft `src/ndr/park/CStartup_parse.cc`, needs `void parse(int argc, char **argv)
-  __asm__("FUN_0804b078");` and `usage` as `static` in `CCmdLine`): 382 of 586, but only 41 when aligned; the frame,
-  spills and prologue match. The option names are `const char x[] = "..."` locals, `char *end = 0` comes first, every use is
-  `argv[i]`, and `setTraceLevel` returns `int`. Left is which `strncpy` tails are cross-jumped together: the original
-  pairs `-c=` with `-ch5=` and `-b=`/`-l=` with `-p=`, ours the other way round, so the merged block and its register
-  swap. `continue` in any subset of the arms, nested `if`s, locals for the argument and single flags tried.
 - There is no `COutNavCore` class: `OutNavCore` is the name the startup function (0x804ba28) gives a `COutBase`
   object, whose handler prints the `COutNavCore` messages. ndr has no fusion, odometry or map-matching classes
   (navcore does that); its computation side is the `CProcessCh5*`/`CProcessGPS*` processors.
