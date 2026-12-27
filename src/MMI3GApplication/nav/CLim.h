@@ -170,18 +170,6 @@ struct SLwtStatus {
     unsigned short getJob() const { return m_job; }
 };
 
-class CLimJobId {
-public:
-    unsigned getNumber() const __asm__("FUN_08efa0a6");
-    int getType() const __asm__("FUN_08efa0b6");
-    void setNumber(unsigned number) __asm__("FUN_08efa0c6");
-    void setType(int type) __asm__("FUN_08efa0d6");
-
-protected:
-    unsigned m_number;
-    int m_type;
-};
-
 struct SLimLwtRequest {
     SNavDataQueue *m_queue;
     int m_4;
@@ -262,11 +250,15 @@ private:
     int m_0[66];
 };
 
-class CLimFilter : public CLimJobId {
+class CLimFilter {
 public:
     CLimFilter();
     ~CLimFilter();
     CLimFilter &operator=(const CLimFilter &other) __asm__("FUN_08efd1e8");
+    unsigned getNumber() const __asm__("FUN_08efa0a6");
+    int getType() const __asm__("FUN_08efa0b6");
+    void setNumber(unsigned number) __asm__("FUN_08efa0c6");
+    void setType(int type) __asm__("FUN_08efa0d6");
     int getState() const __asm__("FUN_08efa0e6");
     int isStart() const __asm__("FUN_08f0331e");
     int isForward() const __asm__("FUN_08f0330a");
@@ -297,6 +289,8 @@ public:
     int readName(char *name, int size, unsigned index) const __asm__("FUN_08efd78c");
 
 private:
+    unsigned m_number;
+    int m_type;
     SLimEntry m_entries[8];
     unsigned short m_amount;
     unsigned short m_current;

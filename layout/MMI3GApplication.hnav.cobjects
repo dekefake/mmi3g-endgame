@@ -6503,6 +6503,7 @@ split src/MMI3GApplication/nav/mmi_most_routen.c
 split src/MMI3GApplication/nav/mmi_most_context.c
 split src/MMI3GApplication/nav/mmi_most_locationsave.c
 split src/MMI3GApplication/nav/CLimFilter.cc
+split src/MMI3GApplication/nav/CLimFilter_setEntries.cc
 split src/MMI3GApplication/nav/CLim_work.cc
 split src/MMI3GApplication/nav/CLimSds.cc
 split src/MMI3GApplication/nav/CLimPoiSearcher.cc

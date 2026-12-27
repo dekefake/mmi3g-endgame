@@ -4356,7 +4356,8 @@ Differences are the number of instructions of the best draft that differ.
     and the height address to `r3`, the firmware has them the other way round.
   - `08cfb088` (`CGLetterImageCache::drawLetter` on a draw context): a `tst` of `isRotated` is scheduled earlier and
     `isRotated ? 0 : angle` branches the other way. Needs a named colour, centre and rectangle parts in each branch, the background
-    colour and `baseline + CScreenPoint(1, 1)` as temporaries. Ruled out: other parameter types, an angle variable or helper.
+    colour and `baseline + CScreenPoint(1, 1)` as temporaries. Ruled out: other parameter types, an angle
+    variable, 18 forms of the conditional (helpers, `bool` tests, casts), two calls.
   - `08cfbbac` (`CGPRFEngine::arrange` with the ink box, ellipsis when wider than the area): one allocation tie, everything else matches: the firmware
     keeps the index of the search loop in `r13` and reloads `glyph.m_width` for the copy, ours keeps the width in `r13` and spills the index
     (priority 0.075 against 0.068 in `.greg`). An ungrouped `+ width - x` gives the index `r13` but another sum. Needs `int ellipsis` cast to
@@ -4417,6 +4418,8 @@ Differences are the number of instructions of the best draft that differ.
 - `08d3c54c` (`CGMapAxisParallelRect::intersects`): one pair is swapped, the firmware loads the height before `mov r15,r14`, ours after. What gives the
   rest: a point class with copy constructor and empty destructor, `operator+` taking the size by value, `int isInside = 1;` first and
   `if ((a || b || c || d) != 0) isInside = 0;`. Ruled out: forms of `end()` and `operator+`, accessors, the flag sweep.
+  sched2 needs the store of the copied height to conflict with the load of the origin's x (priority 11 instead of 7) and the load of the width
+  to conflict with the store of the sum's y. A size of a class of its own or `m_x` in a base class gives the first, but then the width comes second.
 - `08d33728` (`CSortedMap<int, int>::lowerBound`): the `rest` shape of `most/CHBLogDevSearch.cc` with the inlined three-way compare gives
   all but one branch: the firmware leaves the second `bf` without a delay slot, ours fills it with the `cmp/pl` of the loop test. Ruled
   out: other compare bodies, loop forms and flag sets.
@@ -4455,6 +4458,8 @@ Differences are the number of instructions of the best draft that differ.
 - Parked `08d58b0c` (`CGManeuverTile::classifyFork`, 21 lines): only registers differ (`street` in `r12`, step counter in `r13`, ours swapped).
   The class is an `int` cast to `unsigned short` in each comparison, the angle a `short`, and offset 12 of the node two `unsigned short` streets.
   Ruled out: separate variables per loop, order of the initial values, accessor and parameter types, casts.
+  The global allocator puts the step counter (24/528) just ahead of `street` (14/310), a few insns less before the allocation would swap them.
+  Also ruled out: 32 accessor forms for class, type and street type, negated loop conditions, forms of the angle and the comparison chain.
 - Swept without a match over `08c7c970`, `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `08f21308`, `08f32d2c`, `08f40cb0`, `08f41128`, `09287888`, `092b0fe4`,
   `092b38f0`, `09372aa0`, `09378f90` and `09387980`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
@@ -4762,10 +4767,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
     inline function for the size, assignments in the body. With the size read through an inline that returns the configuration's address and
     an `int` parameter the order is right, but the `extu.w` is gone.
   - `08efa6c4` (`CLim::work`): everything matches except one swapped pair in the ready message: the firmware loads `=navQueue_commit` before the store of the queue pointer `mov.l r8,@(4,r9)`, ours after it. Ruled out: every order of the three stores, inline fill/constructor/commit helpers, reference and named-pointer forms, struct assignment, `__builtin_expect`.
-  - `08efddb4` (`CLimFilter::setEntries`): one pair swapped, the store of `type` stands before the `add` for `this + 3196` here, after it in the
-    firmware. Shape: `int isFirst = 1`, `m_isStart`, `m_isForward = isFirst`, `m_state`, `m_number`, `m_type`, `m_isSorted`, `m_isList`, `m_amount`, then
-    `for (i = 0; i < 8 && (kind = *&entries[i].m_kind) != 0; i++, m_amount++)`; the kind as in `next`, the start test as
-    `((k == 2) | (k == 6)) != 0`. Ruled out: about 3000 orders of the first stores, references and pointers to the flags, all flag sets.
   - `08ef5340` (`mostReadTexts` of mmi_most_strlist), 392 against 390: reload registers rotate. `!iterator->m_current` through an inline
     helper with an `if` for the first use gives the right size and the separate zero of the first stores, with that zero in r2 for r0. Ruled out:
     2600 orders of the first statements, 0 or the length for the two sizes.

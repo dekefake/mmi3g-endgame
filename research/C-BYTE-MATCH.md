@@ -13601,3 +13601,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A delay slot filled from the fall-through where ours copies the branch target's insn** (`bt.s; cmp/eq #3,r0` against `bt.s; tst r2,r2`): the
   branch probability differs. `if (!(kind != A && kind != B))` or `if (kind == A) … else if (kind == B) …` predicts the other way than
   `if (kind == A || kind == B)`, with otherwise the same code (`CGManeuverTile::isRamp`).
+- **One swapped store pair that no statement order fixes**: sched2 ranks equal priorities by the number of dependent insns, and a store
+  counts every later store it may overlap. Members inherited from a base class overlap members of the derived class for GCC, members of
+  one class don't. Move the fields between base and derived class (`CLimFilter::setEntries`, `m_number` and `m_type`).
