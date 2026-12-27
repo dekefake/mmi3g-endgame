@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
 /* asmtree-syms: lseek64=0x08045d2c */
 extern "C" long long lseek64(int fd, long long off, int whence);
 
@@ -25,20 +25,15 @@ struct NvFileM : NvFile {
 
 int NvFileM::seek(long long off, int whence)
 {
-    if (fd == -1)
+    if (__builtin_expect(fd == -1, 0))
         return 0x8000000a;
     long long old = pos;
-    switch (whence) {
-    case 0:
+    if (__builtin_expect(whence == 0, 0))
         pos = off;
-        break;
-    case 1:
+    else if (__builtin_expect(whence == 1, 0))
         pos = size + off;
-        break;
-    default:
+    else
         pos = old + off;
-        break;
-    }
     int d = pos - old;
     unsigned ad = d < 0 ? -d : d;
     if (old <= pos) {

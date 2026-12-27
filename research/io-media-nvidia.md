@@ -1347,13 +1347,7 @@ they wait for a separate agent with a fresh approach.
 
 - `timeval` needs an `int tv_usec` and the seconds a separate `unsigned` local; the singleton getter needs
   `*(void **)&obj = vptr` for store order; the buffered read needs `__builtin_expect` on the `count == 0` half of the EOF
-  test. Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_081711a0` with hidden GetPos/GetSize
-  (`nv_file_seek.cc`, 65 without the getters): as a member function with a plain `int d = pos - old;` every instruction and block is the
-  original's; only the registers differ. Global allocation serves `this` (15385) ahead of `old` (14546) and gives it r8, where the
-  original has `old` in r7:r8 first, then `this` in r9 and `off` left in r5:r6. Every form that turns the order round changes the
-  distance code: an inline taking the `long long` difference shares the load of `pos` (41), an inline `Fwd`/`Back` on the
-  buffer returning a `bool ok` keeps the front to +0x46 but adds the flag. Ruled out: `__builtin_expect` on every test in
-  all combinations, switch case orders, `goto`/result variable exits, a free function, inline compares.
+  test.
 
 ## Marshal strings, refcounted buffers, GUID and AES (0x817e640 on)
 

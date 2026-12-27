@@ -15258,3 +15258,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - A bottom-tested loop whose invariants are all recomputed in the body has no loop notes: `goto test; body: ...; test:
   if (cond) goto body;`. A `for` gives the same code only when PRE inserts something in its entry block ("phony" in the
   loop dump). Whether the test is at the top or the bottom shows only in the order of the renamer's picks.
+- Two variables a few percent apart in global allocation (`23.lreg` has refs and insns, priority = log2(refs) * freq / insns): list
+  which arms mention only the one that must lose, and mark those unlikely. An if-chain with `__builtin_expect` on both
+  tests did what no expect on a `switch` could (`FUN_081711a0`).
