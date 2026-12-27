@@ -4357,6 +4357,7 @@ split src/MMI3GApplication/nav/dbmLoadingReduction.cc
 split src/MMI3GApplication/nav/dbmMemoryStatus.cc
 split src/MMI3GApplication/nav/zfscScoutFlags.cc
 split src/MMI3GApplication/nav/zfscControl.cc
+split src/MMI3GApplication/nav/trystartNewWay.cc
 split src/MMI3GApplication/nav/CRGIPD.cc
 split src/MMI3GApplication/nav/CManeuverRules.cc
 split src/MMI3GApplication/nav/CManeuverScreenList.cc
@@ -5061,6 +5062,7 @@ split src/MMI3GApplication/mapviewer/CG3dJVSymbolicFork_draw.cc
 split src/MMI3GApplication/mapviewer/CG3dJVSymbolicFork_drawTunnel.cc
 split src/MMI3GApplication/mapviewer/CG3dJVSymbolicFork_calculate.cc
 split src/MMI3GApplication/mapviewer/CGMapJVRenderer_setTile.cc
+split src/MMI3GApplication/mapviewer/CGMapJVRenderer_drawTile.cc
 split src/MMI3GApplication/mapviewer/CGMapJVRenderer_clear.cc
 split src/MMI3GApplication/mapviewer/CGMapJVRenderer_images.cc
 split src/MMI3GApplication/mapviewer/CGIntersectionPathList.cc

@@ -47,8 +47,8 @@ public:
 
 private:
     friend void drawStippledSegment(const CG3dVertex *vertices, CGLineStipple *stipple);
-    friend void drawPolyline(const CG3dVertex *vertices, unsigned short amount, const CGLineColor *color,
-                             CGLineStipple *stipple, float width, float offset, const CG3dPolyline *line);
+    friend void drawPolyline(const CG3dVertex *vertices, unsigned short amount, float width,
+                             const CGLineColor *color, CGLineStipple *stipple, float offset, const CG3dPolyline *line);
 
     void reset()
     {
@@ -77,7 +77,7 @@ private:
 };
 
 void drawStippledSegment(const CG3dVertex *vertices, CGLineStipple *stipple) __asm__("FUN_080c4fb8");
-void drawPolyline(const CG3dVertex *vertices, unsigned short amount, const CGLineColor *color, CGLineStipple *stipple,
-                  float width, float offset, const CG3dPolyline *line) __asm__("FUN_080c534c");
+void drawPolyline(const CG3dVertex *vertices, unsigned short amount, float width, const CGLineColor *color,
+                  CGLineStipple *stipple, float offset, const CG3dPolyline *line) __asm__("FUN_080c534c");
 
 #endif

@@ -15714,3 +15714,27 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Ternary three-way compare avoids a delay-slot fill on `bf`**: `a > b ? -1 : (b > a ? 1 : 0)` emits `cmp/gt; bt.s; cmp/gt; bf` without filling the second branch's delay slot, where `if`/`if`/`return` emits `cmp/ge; bt.s` with `cmp/pl` pulled into the slot (`MMI3GApplication` `hbListLowerBound<int, int>`).
 - **64-bit `(int)((code ^ 1) & 1)` drops `extu.b` after `REG_RETVAL`**: testing `(int)((node->code ^ 1) & 1)` on a 64-bit field matches `xor #1; and #1; tst` without `extu.b` (`MMI3GApplication` `CISLitDecodeTree::findNode`, `findCode`, `addCode`).
 - **Dual `if (found) break;` in nested loops under `-fno-rerun-cse-after-loop`**: `do { isDone = true; for (...) { int found = 0; for (...; !found && ...; ...) { ... isDone = false; found = 1; break; } if (found) break; } } while (!isDone);` keeps `found` in a callee-saved register and leaves `mov #1,r1; tst r1,r1; bt` unfolded (`MMI3GApplication` `CG3DRectangleSet::edgeCollapse`).
+- **A call address loaded again behind a join although an earlier load dominates it** (ours shares it in a call-saved register, which also
+  rotates the others): in the source some path came around that earlier load. A flag does it: `int hasDetour = 0; if (...) { ...; hasDetour = 1; }
+  if (hasDetour) { loop }`, where the jump over the test is threaded only after gcse and leaves no trace. Inside a loop the same goes
+  for `isStopped` set in the arms of an `if` and one `if (isStopped) break;` behind them.
+- **Float stores that ours issues earlier everywhere in a block, in strict source order, while the firmware's pass each other**: the stores
+  depend on each other. `arrow[0].m_coordinates[1]` (an array inside a struct inside an array) loses its base in the memory attributes, a
+  plain `float arrow[4][3]` keeps the array and the offset, so sched2 sees them as independent. `-fsched-verbose=6 -dR` lists the dependences.
+- A spill slot behind those of all variables belongs to a register that gcse made: the same expression is computed once before the
+  loop, by the initial value of a variable that every use overwrites (`const CGLineColor *color = &style->m_shadowColor;`).
+- Integer and float arguments of a call use separate registers, so the listing does not show their order in the prototype. It does decide the
+  order of the reloads: a spilled integer argument reloaded one register further than ours comes after a float argument.
+- **A wrong allocation order can come from much further down**: `this + offset` kept in a register and only increased by 4 for the argument
+  is a reference bound earlier (`const CGMapJVArrowStyle &arrow = m_styles.arrow();` before the calls ahead of its use). The pseudo it adds
+  moved the registers of the whole function, although the visible difference was elsewhere. Fix the small shape differences first.
+- Two loops whose index sits in the same register although other registers are free share one variable declared before the first.
+- A parameter stored to its stack slot before `mov r14,r4` of the first call instead of in the delay slot is declared `const` (`T *const scene`).
+- **An inline accessor in one of several equal traces matters**: `tile->maneuver(0)` instead of `tile->m_maneuvers[0]` as an argument moved a
+  tile address out of a saved register, which then went to the trace function. Try it per call site, not for all of them at once.
+- Member loads as `@(r0,Rn)` with the offset in `Rn` and the object loaded again each time: every address has a single use when combine runs.
+  Uses in different blocks do that, and so does the loop optimizer when it reduces an indexed object. The `-dL` dump lists `giv at N reduced to`.
+- cse keeps `pointer + offset` in one register for a whole block. If the firmware forms it again at each use although nothing separates the uses, the
+  pointer was made by the loop optimizer from an index. For diagnosis `pointer++; pointer--;` between the uses gives the same code.
+- Two spill slots whose store and load the firmware leaves in order while ours swaps them: only the slots of declared variables are known not to
+  overlap. One of the two is a register the compiler made (loop optimizer, gcse), not a variable of the source.

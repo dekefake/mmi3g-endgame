@@ -182,8 +182,8 @@ void drawStippledSegment(const CG3dVertex *vertices, CGLineStipple *stipple)
     }
 }
 
-void drawPolyline(const CG3dVertex *vertices, unsigned short amount, const CGLineColor *color, CGLineStipple *const stipple,
-                  float width, float offset, const CG3dPolyline *line)
+void drawPolyline(const CG3dVertex *vertices, unsigned short amount, float width, const CGLineColor *color,
+                  CGLineStipple *const stipple, float offset, const CG3dPolyline *line)
 {
     if ((color != 0 && vertices != 0) == 0)
         return;
