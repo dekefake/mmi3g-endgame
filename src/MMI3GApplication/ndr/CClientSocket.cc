@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -falign-loops=1 -falign-labels=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop -fno-builtin */
-/* asmtree-syms: _ZdlPv=0x0807e414 memset=0x0804b7cc memcpy=0x08049910 htons=0x0804c6ac ntohs=0x0804b9e0 connect=0x0804baf8 gethostbyname=0x0804c540 _ZTV13CClientSocket=0x0992eb04 _ZN13CClientSocketC1Eiii=0x08f55348 _ZN13CClientSocketD1Ev=0x08f55390 _ZN13CClientSocketD0Ev=0x08f553c0 _ZN11CSocketBaseC2Eiii=0x08f57160 _ZN11CSocketBaseD2Ev=0x08f57434 strlen=0x0804cc08 strtok_r=0x08048f70 strncpy=0x0804b1ac strcpy=0x08048cd0 strtol=0x0804a400 */
+/* asmtree-syms: _ZdlPv=0x0807e414 memset=0x0804b7cc select=0x08049f30 memcpy=0x08049910 htons=0x0804c6ac ntohs=0x0804b9e0 connect=0x0804baf8 gethostbyname=0x0804c540 _ZTV13CClientSocket=0x0992eb04 _ZN13CClientSocketC1Eiii=0x08f55348 _ZN13CClientSocketD1Ev=0x08f55390 _ZN13CClientSocketD0Ev=0x08f553c0 _ZN11CSocketBaseC2Eiii=0x08f57160 _ZN11CSocketBaseD2Ev=0x08f57434 strlen=0x0804cc08 strtok_r=0x08048f70 strncpy=0x0804b1ac strcpy=0x08048cd0 strtol=0x0804a400 */
 #include "CClientSocket.h"
 #include "ndrTrace.h"
 
@@ -11,7 +11,17 @@ struct HostEntry {
     char **m_addresses;
 };
 
+struct FileSet {
+    int m_bits[8];
+};
+
+struct TimeValue {
+    long m_seconds;
+    long m_microseconds;
+};
+
 extern "C" {
+int select(int count, FileSet *read, FileSet *write, FileSet *error, TimeValue *timeout);
 void *memset(void *target, int value, unsigned size);
 void *memcpy(void *target, const void *source, unsigned size);
 unsigned short htons(unsigned short value);
@@ -147,6 +157,30 @@ int CClientSocket::init()
             result = 1;
     } else {
         ndrTraceError(sNoSocket);
+    }
+    return result;
+}
+
+int CClientSocket::waitForData(int timeout)
+{
+    int result = -1;
+    if (m_state == Connected) {
+        FileSet set;
+        TimeValue time;
+        memset(&set, 0, sizeof set);
+        set.m_bits[(unsigned)m_socket >> 5] |= 1 << (m_socket & 31);
+        int seconds = timeout / 1000;
+        time.m_seconds = seconds;
+        time.m_microseconds = timeout * 1000 - seconds * 1000000;
+        int count = select(m_socket + 1, &set, 0, 0, &time);
+        if (count != -1) {
+            while (0)
+                ;
+            if (count == 0)
+                result = 0;
+            else if ((set.m_bits[(unsigned)m_socket >> 5] >> (m_socket & 31)) & 1)
+                result = 1;
+        }
     }
     return result;
 }

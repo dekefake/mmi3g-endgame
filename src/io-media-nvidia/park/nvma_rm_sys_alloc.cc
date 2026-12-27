@@ -24,7 +24,7 @@ struct nvma_ctx_msg {
     int flags;
     int mem;
     int offset;
-    u64 limit;
+    volatile u64 limit;
 };
 
 struct nvma_rm_dev {
@@ -52,7 +52,7 @@ int nvma_sys_alloc(nvma_rm_dev *d, unsigned size, int h, int obj, int flag)
     m.offset[1] = 0;
     m.size[0] = size;
     m.size[1] = 0;
-    if (__builtin_expect(nvma_send(10, &m, sizeof m), 0))
+    if (nvma_send(10, &m, sizeof m))
         goto fail;
     n.client = d->client;
     n.parent = d->handle;

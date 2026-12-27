@@ -61,6 +61,8 @@
 0804e30c src/PSSBSSProcess/sVCard_DASetEventDest_callDataCompFunc.c
 08056cb4 src/PSSBSSProcess/sPhonebook_BckGrndDwnldStorage.c .rodata=08250070
 08064738 src/PSSBSSProcess/sDataAccess_Common_RespCB.c
+08081380 src/PSSBSSProcess/sDeviceData_ProcessDownload.c
+08082858 src/PSSBSSProcess/DD_GcfMsgMgr_Call_DownloadCB.c
 08094920 src/PSSBSSProcess/SMS_GcfMsgMgr_Call_DeleteEntryCB.c
 0809c2c4 src/PSSBSSProcess/sVCardDyn_Send.c
 080a7354 src/PSSBSSProcess/MtagPlugin_Exec.c
@@ -69,9 +71,13 @@
 080ad28c src/PSSBSSProcess/BasePlugin_Exec.c
 080b01cc src/PSSBSSProcess/dproto_DecodeStream.c
 080b0fac src/PSSBSSProcess/dproto_Decode.c
+08117080 src/PSSBSSProcess/AT_strtoul.c
 08135668 src/PSSBSSProcess/sPhone_GcfMsgMgr_Call_DiagExecuteCB.c
+0813ce14 src/PSSBSSProcess/sPhone_ResponseCallback.c
 08141828 src/PSSBSSProcess/sPCtrl_Connect.c .rodata=08337438
+08151cb4 src/PSSBSSProcess/sNetAccess_NADPowerThread.c .rodata=0834c13c
 08154834 src/PSSBSSProcess/SimService_Init.c
+08161f20 src/PSSBSSProcess/DialUp_GetGPRSContext.c
 08179590 src/PSSBSSProcess/Mds_PbDecodeUcs2.c
 08061e24 src/PSSBSSProcess/DataAccess_Init.c
 0811c974 src/PSSBSSProcess/RcCtrl_GcfMsgMgr_Event_ServiceConnectCB.c
@@ -2155,6 +2161,7 @@
 0812b254 src/PSSBSSProcess/sPhone_ProcessNADModemState.c
 0812b338 src/PSSBSSProcess/sPhone_ReasonToString.c
 0812b470 src/PSSBSSProcess/sPhone_ProcessResponseNOK.c
+0812c620 src/PSSBSSProcess/sPhone_ProcessResponse.c .rodata=08324fd4
 0812f964 src/PSSBSSProcess/sPhone_Callback.c
 081303b8 src/PSSBSSProcess/sPhone_CreateCallName.c
 0813043c src/PSSBSSProcess/sPhone_SwitchOFFCallback.c
@@ -5201,6 +5208,7 @@
 081ea76c src/PSSBSSProcess/bt_stackStopped.c
 081ea7a8 src/PSSBSSProcess/bt_coreOpDone.c
 081ea7c8 src/PSSBSSProcess/bt_coreCmdDone.c
+081ea838 src/PSSBSSProcess/bt_hciEventIn.c
 081eab98 src/PSSBSSProcess/bt_coreKickLater.c
 081eabb8 src/PSSBSSProcess/bt_coreTxDone.c
 081eac08 src/PSSBSSProcess/bt_coreRxQueue.c
@@ -5283,6 +5291,7 @@
 081eeb18 src/PSSBSSProcess/bt_lnkConnected.c
 081eebd4 src/PSSBSSProcess/bt_lnkFlushRegs.c
 081eec28 src/PSSBSSProcess/bt_lnkConnDone.c
+081eed44 src/PSSBSSProcess/bt_lnkReqDrop.c
 081eeecc src/PSSBSSProcess/bt_hciAcceptStep.c
 081eef48 src/PSSBSSProcess/bt_hciAcceptConnStep.c
 081eefe4 src/PSSBSSProcess/bt_hciCreateConnStep.c

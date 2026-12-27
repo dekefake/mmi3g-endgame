@@ -9,8 +9,9 @@ extern "C" void *memset(void *dst, int c, unsigned n);
 
 void logMileage(int kilometers, int time, int flags) __asm__("FUN_090279a0");
 void logOperatingTime(int minutes, int time, int flags) __asm__("FUN_090279dc");
-void logErrorMemory(unsigned char block, unsigned char instance, unsigned char channel, int source,
+void logErrorMemory(int block, unsigned char instance, unsigned char channel, int source,
                     unsigned long long channels, int time, int flags) __asm__("FUN_09027a18");
+void logConnection(int zone, int channel, bool isConnected, int time, int flags) __asm__("FUN_09027a74");
 void logState(int component, int state, int value, int time, int flags) __asm__("FUN_09027ab0");
 void logSystemTime(int year, int month, int day, int hour, int minute, int second, const char *ident,
                    const char *serial, int time, int flags) __asm__("FUN_09027aec");
@@ -81,7 +82,7 @@ void logOperatingTime(int minutes, int time, int flags)
     ircWriteEntry(&entry, 8, time, flags);
 }
 
-void logErrorMemory(unsigned char block, unsigned char instance, unsigned char channel, int source,
+void logErrorMemory(int block, unsigned char instance, unsigned char channel, int source,
                     unsigned long long channels, int time, int flags)
 {
     IrcLogEntry entry;
@@ -430,4 +431,9 @@ void logTransferEnd(int a, int b, char state, int time, int flags)
     memcpy(&entry.data[5], &b, 4);
     entry.data[9] = state;
     ircWriteEntry(&entry, 10, time, flags);
+}
+
+void logConnection(int zone, int channel, bool isConnected, int time, int flags)
+{
+    logErrorMemory(isConnected ? 18 : 19, zone, 0, 0, channel, time, flags);
 }

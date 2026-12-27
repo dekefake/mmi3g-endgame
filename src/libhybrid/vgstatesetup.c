@@ -83,7 +83,7 @@ static __inline__ int vgiPaintMode(int m, int caps)
     return m & 4 ? 4 : (m & 2 ? 2 : 1);
 }
 
-int vgiStateSetPaint(VGIStateSetup *st, VGIPaint *p, int mode, const float *m, float r, float g, float b, float a)
+int vgiStateSetPaint(VGIStateSetup *st, VGIPaint *p, int mode, float r, float g, float b, float a, const float *m)
 {
     const VGIMatrix9 *sm = (const VGIMatrix9 *)m;
     VGIMatrix9 *dm = &st->matrix;

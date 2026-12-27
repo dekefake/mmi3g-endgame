@@ -296,6 +296,7 @@ object vgclearpath .text 000293dc 00029480
 object vgdestroypath .text 00029480 00029514
 object vgremovecaps .text 00029514 000295b4
 object vgpathdata .text 000295b4 0002990c
+object vgdrawpath .text 0002990c 0002a1f8
 object vgpathquery .text 0002a1f8 0002a774
 object vgpaintapi .text 0002a774 0002ada0
 object vgformat .text 0002ada0 0002b33c
@@ -350,6 +351,7 @@ object vgpathinit .text 000351c4 000351fc
 object vgpathfitsrange .text 000351fc 00035330
 object vgrepeatsetup .text 00035330 00035798
 object vgspansetup .text 00035798 00035b64
+object vgradialspan .text 00035b64 00036734
 object vgcopy .text 00036734 00036768
 object vgrampbase .text 00036768 000369c0
 object vglinearsetup .text 000369c0 00036b80
@@ -412,6 +414,7 @@ object vgurect .text 0003ef84 0003f07c
 object vguroundrect .text 0003f07c 0003f254
 object vguellipse .text 0003f254 0003f38c
 object vgcovercell .text 0003f38c 0003f774
+object vgrastercoverage .text 0003f774 0003fac8
 object vgrasterrow .text 0003fac8 00040540
 object vgrasterflush .text 00040540 000407c4
 object vgedgecut .text 000407c4 00040aac
@@ -511,10 +514,6 @@ cflags inffast -Os -fno-function-sections
 cflags trees -Os -fno-function-sections
 cflags compress -Os -fno-function-sections
 cflags adler32 -Os -fno-function-sections
-park hgBitmapScan 0000819c 00008404 bitmapfont
-name vgDrawPath 0002990c
-name vgiRadialSpan 00035b64
-name vgiRasterCoverage 0003f774
 name hgFontItalic 0004ea48
 name hgFontBold 0004ea56
 name hgeglColorConfigs 0004fc48

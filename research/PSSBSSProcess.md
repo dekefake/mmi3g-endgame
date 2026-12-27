@@ -449,56 +449,6 @@ rounds, counted from the entries and from the job lists, score files and drafts 
 (`rcount.py`, `tag.py`), reach 3. DeviceData_Init stays untagged: its draft never compiled, so the sweeps that list
 it scored nothing; it was not started this round.
 
-- AT_strtoul (08117080, C in out/drafts/AT_strtoul.c, 6 of 216 aligned lines): a 24-bit BSD strtoul with `flags` (1 unsigned,
-  2 neg, 4 overflow, 8 any), `lim = 25` set after `cutoff` and a toupper helper returning `int`. Left: `~0x40` gets r3
-  in the original and the in-loop `__udivsi3_i4` address is reloaded, ours the other way round. Both are 2 refs, so
-  the shorter life wins, and loop.c hoists in insn order: the original's `~0x40` must miss the first loop pass
-  (threshold * savings * life < insn count) and move in the second, after the udiv address. That needs 64 to 70 real
-  insns in the loop at the first pass (`-dL`), ours has 52; duplicated arms that crossjump again give 55 to 62, but the
-  62 one changes the registers. A literal 25 is not hoisted (its register is shared across blocks).
-- **Hard-parked.** Rounds a6, a7, a8, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_ProcessResponseOK (0812c620, 6562 halfwords): this entry is really sPhone_ProcessResponse (its own
-  `sPhone_ProcessResponse(): ...` strings: NULL checks, ResponseMgr_GetRespStruct/Remove, NOK call when
-  `resp->reason != 0`) with sPhone_ProcessResponseOK inlined (`sPhone_ProcessResponseOK(): ...` strings and its
-  own NULL checks); `p` is spilled (frame 0x4bc, the Ghidra draft's 0x4a0). The a7 draft with real prototypes,
-  the main switch in block order and the NOK inversions is out/wip/unpark-pss-a8/sPhone_ProcessResponse.c (5280
-  of 6626); it still needs the outer/inner split written as two functions. Annotated asm (`*.an`) is in
-  out/wip/unpark-pss-a6.
-- **Hard-parked.** Rounds a6, a7, a12, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_ResponseCallback (0813ce14, 2678 halfwords to the next entry; Ghidra-derived draft out/wip/unpark-pss-a7,
-  2408): annotated asm in out/wip/unpark-pss-a6. Round a12: aligned, the draft is 1740 of 2040 lines off; the frame is
-  0x2a4 (the draft's 128), with eight int locals at 0x210-0x234 and a flag at 0x238 zeroed in the prologue before the
-  `param == 0` tests. The strings name the inlined helpers: sPhone_ParsePeikerFrame (calling
-  sPhone_ProcessPSCFrame), sPhone_ParseBTPCFrame (sPhone_ProcessBTPCFrame), sPhone_SendGetHWVersionResp, and a
-  `strcmp` chain over the response names (PhoneCtrl_SetHandsfree, _SetPhonePower, NetAccess_RegisterEvents,
-  _GetPhonePower, _GetIODump, _StartUpdate/_TransferData/_FinishUpdate/_GetVersion) answering through
-  SysCallMgr_RecvResp and sPhone_SendGCFResp. It needs a rewrite in that shape, not edits to the Ghidra draft.
-  Round a16 started it (out/wip/unpark-pss-a16/sPhone_ResponseCallback.c, 354 halfwords compiled): `struct Phone`
-  offsets, the entry checks, the SysCallMgr branch, the data branch's GetString/GetIdentifier/error tests and an
-  inline sPhone_ParsePeikerFrame up to the header bytes; the frame body, ParseBTPCFrame, the HW-version reply and
-  the response-name chain are still to be written from the Ghidra draft.
-- sNetAccess_NADPowerThread (08151cb4, 5200 halfwords): RunIOPort, writeCustomerID, CheckNADRecovery and
-  StartSermux inlined. Only surveyed, no draft from the disassembly yet: frame 0x434, `arg` spilled at 0x3b8, three
-  locals zeroed and one set to 1 in the prologue, 347 calls; its error strings repeat (16 MutexWait, 13 MutexSignal,
-  9 EventMgr_Send sites), so the inlined helpers are called from several places. `struct NetAccess` is in
-  NetAccess_Init.c.
-- DialUp_GetGPRSContext (08161f20, C in out/drafts/DialUp_GetGPRSContext.c, 43 of 403 aligned lines, one insn short):
-  `field++` sits in each case before `if (pass == 2)`, `strs` is reused as the memmove source, `to` is set before `strs`
-  and the relocation is an inline helper `(contexts, *pCount, strs - to)`. Left: `p` and `contexts` swap r9/r11
-  (priorities .213 and .227: `contexts` needs a longer life), and the relocation loop's registers (offset r2 copied
-  from r1, i r6, count r5, ptr r7). Ruled out: seven other forms of `to`, offset types and an offset local, `const`
-  parameters, passing `pCount` or both pointers, the loop written out, `p +=` forms.
-- bt_hciEventIn (081ea838, C and its `btstack.h` in out/drafts/bt_hciEventIn, 13 of 374 aligned lines): the HCI event
-  dispatch. The core's state, timer and MTU words are fields of `struct bt_glob` (state 0x241c, credits 0x241e, `aclMtu`
-  0x21ee): reading the state through `bt_glob` gives the original's base + offset addresses. Left is the 0x1005 (Read
-  Buffer Size) arm: the original forgets everything known before the `aclMtu > 0x104` clamp (re-reads `aclMtu`, reloads
-  `le16_get` and 0xc33), so cse starts a new block there. A helper that stores both MTUs and returns a status gives
-  that and every register, but leaves its `mov #0/#1; tst r1,r1; bt`. Ruled out: `do {} while (0)`, `for (;;)` with
-  `break`, a second test of `*r` or of a status local (any type), an unused branch before the clamp, early returns.
-- bt_lnkReqDrop (081eed44, C in out/drafts/bt_lnkReqDrop.c, 5 of 136 aligned lines): a 38-case switch. `int ret = 1` with
-  `return ret` on every hit and `return 0` at the end gives the whole body and the `r9` save, but keeps `mov #1,r9` and
-  three `mov r9,r0` where the original has `mov #1,r0` and no set of r9. That is what reload leaves when global puts a
-  constant pseudo in r9 and reload spills it again; what makes it spill is open. Literal returns give the body without
-  the r9 save (7 lines). Ruled out: `ret` in single cases or in all but one, `ret` set per case, copies of `l` and `c`,
-  `nothrow` callees, the flag sweep, same-file callees.
 - **Hard-parked.** Rounds b20, b23, b24, hp4. SieHfp_UrcCpin (08189f54, C in out/wip/unpark-pss-b20/SieHfp_UrcCpin.c): the `add #-8,r15` of the SMS-type-1 call sits at the branch site in the
   original (`bf L; add #-8,r15; bra X`), ours schedules it into the call block. `==`/`!=` swaps, a goto to a shared
   call and a `cmds` variable don't move it.
@@ -521,6 +471,7 @@ it scored nothing; it was not started this round.
   push. flow2 crossjumps, then combine_stack_adjustments, then ce3 crossjumps again (toplev.c), so a partner whose
   push was cancelled against a preceding pop between the two would be merged in ce3 with the push left at the
   branch site; the partner's own entry must then disappear, and no source shape found does that.
+  Ruled out since (all three): the push as `register ... __asm__ ("r15")` with `goto` or `&&label` forms folds back into one block (19 to 29 lines).
 - **Hard-parked.** Rounds b3, b4, b5, b7, b17, b19, b21, b23, b24, hp4. SieHfp_InitSeqDone (081883c8, C in out/wip): the `type == 1` call's `add #-8,r15` placement, same as
   SieHfp_UrcCpin. Needed so far: `while (cmds[i] && strncmp(cmds[i], s_cnmi, 7) != 0) i++;`, an int-declared
   GPhoneInd_QueryCIND and an unsigned `type`. Best draft (out/wip/unpark-pss-b3, 98 halfwords, mostly a 2-byte
@@ -558,48 +509,5 @@ it scored nothing; it was not started this round.
   only); the `sms == 1` call first is 15.
   Retry (unpark-pss-b23, b24): see SieHfp_UrcCpin's notes (a crossjump stub like BssGap_CallServiceListGetCB's).
   Round hp4: see SieHfp_UrcCpin's.
-- **Hard-parked.** Rounds pss-mid16, b8, b9, b10, hp16, hp21. sml_SetCredData (080d84d8, C in out/wip/unpark-hp16/sml_SetCredData.c, the whole
-  `sml_auth.c` with it appended, 7 of 268 aligned lines; compare with `cc.sh <file> 080d785c/080d84d8`): hp16
-  has the allocation and control flow. The third in-group stores in the order len, pos, size, data (local-alloc's
-  priority for the three field addresses against the encode address, which global then kicks out of r11); the md5
-  arm a `static __inline__` taking `(c, data, len)` with ctx/digest/buf as its own locals (the `c` copy in r10 and
-  `len` in r12), MD5Init and the first MD5Update written in both arms with `buf`/`c->data` directly (crossjumped,
-  so the first call's address stays out of the cse'd one); the data arm `short dl; char *d;` assigned in the test;
-  the basic arm ending in its own `return ret;`. Left: sched2 in the first store group. The original issues out.size
-  and out.pos (`add #-2,r1`, postreload's move2add, so out.pos follows out.size in the source) before any of the
-  in-field address setups, as if a barrier or block boundary sat after out.pos; `out.size, out.data, out.pos, ...`
-  (out/wip/unpark-hp16/sml_SetCredData_movetoadd.c, 11) gets the `add #-2` but interleaves the setups. Store-order
-  sweeps of all three groups (out.size first), an inline for the in-buffer stores (21) and an empty volatile asm
-  after out.pos (9-11) do not reach it; out.pos before out.data gives the malloc result's r0 to `ret`.
-  Earlier: the basic-auth arm returns
-  through r1 (`ret` copied to r0 at one exit) while the md5 and plain arms set r0 directly, and keeps the malloc
-  result in r0 for `out.data`. A `ret` variable, a static (inline) helper for the basic arm and store orders tried.
-  Rescored (unpark-pss-b8): appended to the current sml_auth.c it is 63 of 268 aligned lines.
-  Retry (unpark-pss-b9, out/wip/unpark-pss-b9/scd_d.c, 59): the arms as `if (basic) {...} else if (md5 || mac)
-  {...} else {...}` with one `return ret;` at the end (the md5 and data arms keep their own `return`s) gives the
-  original's `ret` in r1 and the shared exit. Left: the original keeps `&in.len` (r14+8) and `&in.size` (r14+12) in
-  r9/r10 and sml_b64Encode in r11 (n's register) across the three encode calls; ours stores `in.len` through
-  `mov #8,r0; @(r0,r14)`. Inline helpers for either arm are worse (105-114).
-  Retry (unpark-pss-b10): every HImode field store gets its own address pseudo at expand and cse shares them, so
-  `&in.len` is a pseudo (4 refs over 56 insns) that loses global allocation: ours gives sml_b64Encode's address r10
-  and `n` r11 apart, the original shares r11 between `n` (dead after the first stores) and the encode address and so
-  has a register left for `&in.len`. A function-pointer local for the encode calls (set at each point before the
-  first call), an asm use of `&in.len`, `in.len = in.size = n` chains and a pair-move sweep of the arm's 22
-  statements (window 4) don't give it.
-  Round hp21 (out/wip/unpark-hp21/sml_SetCredData_barrier.c, 15 halfwords; the movetoadd draft is 14): the
-  original's `mov r14,r1; add #32; mov.w; add #-2; mov.w` runs with nothing paired, so a sched2 barrier sits after
-  out.pos. `out.size, out.pos, __asm__ volatile ("" : "+r" (p)), out.data = p, ...` (`c->out = p = malloc`) gives
-  that whole run, the late out.data store, `ret` in r1 and r12 as the zero: the in-out operand gives the malloc
-  pseudo the extra ref it needs to outrank `ret` for r0 (plain `asm volatile ("")` there is 137; an input-only
-  operand flushes cse, 131). Left: the post-barrier block issues the `c->user` load with `add #12,r10` where the
-  original issues it a cycle later with `add #8,r9`. The asm owns its whole cycle, so the original's barrier was
-  probably a note barrier on a real insn (loop notes: `for (;;) { ...; break; }` or `while (0) {}` there drop cse's
-  r12 zero, 58-214). Permutations of the six post-barrier statements, chained `in.len = in.size = n` /
-  `in.pos = out.len = 0` forms, a second non-volatile `"+r" (p)` asm anywhere in the block (5040), the barrier
-  between out.size and out.pos, and `volatile struct sml_buf out` (19-204) stay at 15 or more.
 
 - 08048b0c is a PLT-style jump stub, not C.
-- 08082858 (Ghidra flow with offset accessor macros, C in out/wip/ns6/e8082858.c): 1802 aligned lines differ, same frame 0x9bc; a
-  `result` variable did not move it, the case bodies are still in Ghidra order.
-- 08081380 (Ghidra flow with offset accessor macros, C in out/wip/ns6/d08081380.c): 1861 aligned lines differ; frame 0x2b8 against
-  the original 0x2a8, a pinned `result` variable did not change it.

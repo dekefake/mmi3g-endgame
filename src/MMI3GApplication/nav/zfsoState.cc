@@ -4,12 +4,17 @@
 class CRGRouteList;
 
 extern int routeOptimizerState __asm__("d_09cb0564");
+extern int positionMode __asm__("d_09cafd3c");
+extern int tracedOptimizerState __asm__("d_09a32d8c");
+extern int tracedPositionMode __asm__("d_09a32d90");
+extern const char *const positionModeNames[] __asm__("d_0945fc20");
 extern int navCdAvailable __asm__("d_09a32da0");
 extern int navCdRejected __asm__("d_09cb86f4");
 extern int routeValid __asm__("d_09cb86fc");
 extern int phase __asm__("d_09a32e4c");
 extern const char *const phaseNames[] __asm__("d_0946298c");
 
+extern const char s_stateChange[] __asm__("s_0945e244");
 extern const char s_noCause[] __asm__("s_0945e28c");
 extern const char s_wayState[] __asm__("s_0945e290");
 extern const char s_navCdEjected[] __asm__("s_0945e2f4");
@@ -37,10 +42,29 @@ int isScoutBusy() __asm__("FUN_082a2f18");
 int optimizerState() __asm__("FUN_0829d5f4");
 int activeScout() __asm__("FUN_082a1ea0");
 
+void traceOptimizerState() __asm__("FUN_0829df80");
 void setOptimizerState(const char *cause, int state) __asm__("FUN_0829e0e0");
 void checkNavCd() __asm__("FUN_0829e244");
 void checkScout() __asm__("FUN_0829e4ac");
 void setPhase(const char *caller, unsigned int newPhase, const char *comment) __asm__("FUN_082ada00");
+
+void traceOptimizerState()
+{
+    if (traceDepth() > 0) {
+        int mode = positionMode;
+        unsigned int shown = mode;
+        if (shown > 4)
+            shown = 5;
+        const int *current = &routeOptimizerState;
+        int traced = tracedOptimizerState;
+        int state = *current;
+        if (traced != state || tracedPositionMode != mode)
+            rgTrace(&traceInfo, s_stateChange, positionModeNames[tracedPositionMode], positionModeNames[shown],
+                    stateName(traced), stateName(state));
+        tracedOptimizerState = routeOptimizerState;
+        tracedPositionMode = shown;
+    }
+}
 
 void setOptimizerState(const char *cause, int state)
 {

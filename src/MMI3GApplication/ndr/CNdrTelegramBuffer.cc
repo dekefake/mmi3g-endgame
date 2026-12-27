@@ -158,7 +158,7 @@ int CNdrTelegramList::add(CNdrTelegram *telegram)
     return index;
 }
 
-void CNdrTelegramBuffer::add(CNdrTelegram *telegram)
+int CNdrTelegramBuffer::add(CNdrTelegram *telegram)
 {
     m_mutex.lock(-1);
     m_list.add(telegram);
@@ -190,6 +190,19 @@ CNdrTelegramBuffer::CNdrTelegramBuffer(int size)
         return;
     }
     m_size = size;
+}
+
+void CNdrTelegramList::removeAt(int index)
+{
+    if (index < m_count - 1 && m_entries != 0) {
+        for (int i = index; i < m_count - 1; i++)
+            m_entries[i] = m_entries[i + 1];
+        m_entries[m_count - 1].key = -1;
+        m_count--;
+    } else {
+        m_entries[index].key = -1;
+        m_count--;
+    }
 }
 
 int CNdrTelegramList::remove(int index)

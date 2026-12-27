@@ -42,6 +42,7 @@ Android Auto, Bluetooth audio and more for the Audi MMI 3G.
 | **Navigation maps off** | ❌ | ✅ | Keeps the stock navigation's map database from starting, for those who only navigate with Android Auto. The cluster arrows and the car GPS for the phone keep working. |
 | **adblink** | ❌ | ✅ | Shell and file transfer on the MMI through the phone on the USB, even while Android Auto runs on it. See [`DEBUGGING.md`](DEBUGGING.md). |
 | **Display off shortcut** | ✅ | ✅ | Hold the top-left soft key for 0.8 s on any screen; hold it again or press any application key to wake the display. Also a "Display off" entry in the radio's band list in the cluster. |
+| **GPS time** | ✅ | ✅ | A third time source in SETUP > Time: the clock follows the GPS receiver, with a time zone and automatic summer time, as on the 3G+. |
 | **Volume pop-up** | ✅ | ✅ | The 3G+'s [volume pop-up](docs/images/volume-popup.png): turning the volume knob shows what is being adjusted and its level. A checkbox in SETUP MMI turns it off. |
 | **MMI 3G endgame page** | ✅ | ✅ | In SETUP MMI: version, project page and the volume pop-up switch. The High also has the switches for Android Auto, navigation maps and Bluetooth AAC. |
 | **Unattended update** | ✅ | ✅ | No more waiting around to press OK; the update runs through and restarts by itself. |
@@ -52,7 +53,8 @@ If the phone shows no PIN confirmation when pairing it as a media player, pair i
 Bluetooth audio then connects too, and the hands-free connection can be turned off again.
 
 The deep dives live in `research/`: `ANDROID-AUTO.md` for Android Auto, `A2DP.md` for Bluetooth audio,
-`CLUSTER.md` for what the cluster can show, `NAV-MAPS.md` for the maps switch.
+`CLUSTER.md` for what the cluster can show, `NAV-MAPS.md` for the maps switch,
+`GPS-TIME.md` for the clock.
 
 ## Android Auto
 

@@ -19,7 +19,7 @@ struct nvma_field {
 struct nvma_queue {
     nvma_field e[7];
     unsigned int n;
-    unsigned int phase;
+    volatile unsigned int phase;
     float low;
     float last;
 };
@@ -68,18 +68,12 @@ static inline float nvma_field_diff(nvma_obj8 *o, int slot)
     return (float)sum / (float)(o->width * o->height * 8);
 }
 
-static inline void nvma_queue_video(nvma_queue *q)
-{
-    for (int i = 0; i < 2; i++)
-        if (q->e[i].state)
-            q->e[i].state = 1;
-}
-
 void nvma_obj8_step_b(nvma_obj8 *o, nvma_surf *s) __asm__("FUN_0815e100");
 void nvma_obj8_step_b(nvma_obj8 *o, nvma_surf *s)
 {
     nvma_dev *dev = o->dev;
     nvma_queue *q = &o->q;
+    int i;
     memcpy(&q->e[0], &q->e[1], 6 * sizeof(nvma_field));
     nvma_field *a = &q->e[6];
     nvma_field *b = &q->e[4];
@@ -103,20 +97,18 @@ void nvma_obj8_step_b(nvma_obj8 *o, nvma_surf *s)
         a->state = 0;
     }
     if (!(c->kind && c->slot >= 0)) {
-unsigned long long z = 0;
-q->n = z;
-q->phase = z;
+        q->n = 0;
+        q->phase = 0;
         if (o->film == 1) {
-            o->film = z;
-            nvma_queue_video(q);
+            o->film = 0;
+            for (i = 0; i < 2; i++)
+                if (q->e[i].state)
+                    q->e[i].state = 1;
         }
     } else {
         float d = nvma_field_diff(o, c->slot);
-        float v = d;
-bool x = 1;
         if (q->n == 0 || q->phase == 4) {
-x = 0;
-q->phase = x;
+            q->phase = 0;
             if (d < 0.001) {
                 q->n++;
                 q->low = d;
@@ -130,11 +122,12 @@ q->phase = x;
                 q->n = 0;
                 if (o->film == 1) {
                     o->film = 0;
-                    nvma_queue_video(q);
+                    for (i = 0; i < 2; i++)
+                        if (q->e[i].state)
+                            q->e[i].state = 1;
                 }
             }
-        }
-        if (x) {
+        } else {
             unsigned p = q->phase;
             q->phase = p + 1;
             if (o->film == 0) {
@@ -145,8 +138,9 @@ q->phase = x;
                     if (d < 0.001) {
                         q->n = 1;
                         q->low = d;
-                    } else
+                    } else {
                         q->n = 0;
+                    }
                 }
             } else {
                 switch (p) {
@@ -162,16 +156,16 @@ q->phase = x;
                     break;
                 case 3:
                     if (d == 0.0)
-                        v = 0.00005f;
-                    if (q->last > v * 1.5 && q->last > 0.01)
+                        d = 0.00005f;
+                    if (q->last > d * 1.5 && q->last > 0.01)
                         q->e[1].state = 1;
                     else
                         c->state = 3;
                     break;
                 }
             }
-                }
-}
+        }
+    }
     if (o->film == 1)
         o->count = 0;
     else

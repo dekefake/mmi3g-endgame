@@ -86,6 +86,7 @@ public:
     CValue(unsigned short v) __asm__("FUN_08048534");
     CValue(short v) __asm__("FUN_080485b4");
     CValue(unsigned char v) __asm__("FUN_08048634");
+    CValue(signed char v) __asm__("FUN_080486b4");
     CValue &assign(bool v) __asm__("FUN_08046e8c");
     CValue &assign(short v) __asm__("FUN_08046f34");
     CValue &assign(unsigned v) __asm__("FUN_08046fdc");

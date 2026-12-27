@@ -11,7 +11,6 @@ TList<CIOSObject *> *containerMembers(CContainer *c) __asm__("FUN_08045fbc");
 CContainer *rootObject() __asm__("FUN_08048abc");
 void sleepMs(unsigned ms) __asm__("FUN_080822f8");
 
-template <> int TList<CIOSObject *>::removeObj(CIOSObject *obj);
 template class TList<CIOSObject *>;
 
 extern CClassInfo threadInfoClass __asm__("d_0809aec8");
