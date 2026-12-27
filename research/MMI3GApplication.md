@@ -3596,7 +3596,7 @@ Differences are the number of instructions of the best draft that differ.
 - `08cd2ce8` findCrossing 14:
   result variable folded in ours.
 - Further away, structure right: `08ccf6a4` 8, `08ccda44` 12, `08cd524c` 7, `08cd324c` 7, `08cc4e78` 16, `08ccc38c` 21, `08ccd97c` 23,
-  `08cc7440` 26, `08cd14a0` 28, `08cb0964` loadDirectory 19,
+  `08cd14a0` 28, `08cb0964` loadDirectory 19,
   `08cbbc40` Reset 15, `08cbeb68` 10, `08cbdf60` 25, `08cbc0a0` copyFrom 39,
   `08cbc5c8` 110.
 

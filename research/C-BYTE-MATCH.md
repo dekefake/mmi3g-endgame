@@ -15899,3 +15899,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   down (`__asm__("" : : "r"(kind))` if no source form is found) turns it round. Fields of a local struct written directly, not through an inline helper's pointer,
   let a parameter's stack load pass their stores (`CTmcLocationDecoder::getLocation`, 11 to 0).
 - **Integer vs `void *` cookie parameter controls `REG_POINTER` in `sched2` alias analysis**: a `void *context` parameter gives its copied register `REG_POINTER` (`/f`), letting `init_alias_analysis` prove loads through it cannot alias stack stores (e.g. `CGnTraceScope` fields) and shifting `sched2` tie-breaks; typing the parameter as `unsigned` (as in Hydra's `UInt32` loader cookie) drops `REG_POINTER`, adds the memory dependence, and preserves store order (`MMI3GApplication` `COrionIndexLoader::load` `08cdf848`, `COrionContainerLoader::load` `08cdf968`).
+- **A long constructor whose shorts and ints share one register for -1**: the value is a non-`const` `int` local (`int invalid = -1;`), set after the first short
+  that keeps its own -1 register. The rest is statement order, and it can be read off: stores through `@(r0,this)` are a chain in source order, the others are
+  free until sched2, and which of two constants or bases gets r3 follows from live lengths (`-dl`): move the group that shortens the wanted one
+  (`CISLitIterator::CISLitIterator`, 20 to 0).
