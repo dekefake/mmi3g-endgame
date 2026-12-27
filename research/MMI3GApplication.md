@@ -4412,9 +4412,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   predicate helper in the first test the address lives on and is kept apart, but then the flags are loaded twice. Ruled out: inline
   helpers, bit fields, copies and references of the position or the flags, `?:`, one variable for the result, all flag sets.
   Null-check helpers are no better.
-- `08f49f9c` (`xacGetFirstHouse`, uses `xaclib/xacHouse.h`): 23 lines left, registers only (index, constant 3, version address and block start are
-  rotated by one: `r7 r6 r5 r0` in the original). The search for the start is a `goto again`, one `entry` pointer serves both table forms.
-  Ruled out: locals for start and end, inline number readers, declaration orders, all flag sets.
 - `08ecdf48` (`buildWayInfo`): 15 lines left in the two restriction switches at the end (blocked, warning). The first result lives in `r2` and the
   second switch reuses it without a new zero; the jump past the warning test is not threaded only when that condition is first made an `int`
   (`int warn = !limit && (...)`), which then moves the second result to `r1`. Ruled out: shared and separate results, inline forms, all flag sets.

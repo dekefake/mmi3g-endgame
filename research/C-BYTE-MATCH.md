@@ -15207,3 +15207,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   functions with reference parameters, which put both into the frame. `rotcl` right behind a `tst` is always such an `asm` (`CNavTreeReader::selectPoint`, 909 to 0).
 - `movt; negc; and; extu.b; tst` where the firmware has two branches to one label: nest the two tests (`if (a <= n) { if (b) { ... } }`) instead of `a <= n && b`
   (`CNavTreeReader::selectQuadrant`).
+- **Scratch registers rotated by one, one value in `r0` that ours puts in `r7`**: the value has a copy preference for `r0`, because the same variable takes a call result
+  in another branch (`start = readLong(entry);` in one arm, `start = byte << 8 | ...; start += base;` in the other). A pointer that takes the register the base
+  had before it (`r3`) is the base variable reused: `data = house->m_base; ... data = house->m_next + 1;` (`xacGetFirstHouse`, 23 to 11 to 0).
+  `alloc order` and preferences are in the `-dg` dump; `regs_someone_prefers` explains why a free `r4` is skipped.

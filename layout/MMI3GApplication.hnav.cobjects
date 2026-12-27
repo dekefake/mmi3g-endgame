@@ -4508,6 +4508,7 @@ split src/MMI3GApplication/xaclib/xacBorders.c
 split src/MMI3GApplication/xaclib/xacHouseNumber.c
 split src/MMI3GApplication/xaclib/xacHouseVectors.c
 split src/MMI3GApplication/xaclib/xacHouse.c
+split src/MMI3GApplication/xaclib/xacGetFirstHouse.c
 split src/MMI3GApplication/xaclib/xacMixSearch.c
 split src/MMI3GApplication/xaclib/xacViaLimit.c
 split src/MMI3GApplication/xaclib/xacVia.c
