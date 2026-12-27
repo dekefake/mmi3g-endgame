@@ -11266,6 +11266,7 @@ split src/MMI3GApplication/nav/CGMap2DClientBaseMessage.cc
 split src/MMI3GApplication/nav/CDeadReckoningStatistics.cc
 split src/MMI3GApplication/mapviewer/SGTmcMessageEntry.cc
 split src/MMI3GApplication/hb/CSGNetworkMasterDiagnosticsProxyMessage.cc
+split src/MMI3GApplication/hb/CHBFunctionPropDynamicArrayOfRecord_write.cc
 split src/MMI3GApplication/nav/CGyroKalman_temperature.cc
 split src/MMI3GApplication/mapviewer/CGSceneryImageTextureSearches.cc
 split src/MMI3GApplication/mapviewer/CGCityVisibleSpots_reserve.cc

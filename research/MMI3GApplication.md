@@ -3064,7 +3064,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   `r12`; ruled out: `for`/`while` shapes, a reference to the list inside and outside the loop.
 - Parked: `08c5df48` (CHBLogFuncPropDynamicArrayOfRecord, writes one element, one record or all): firmware starts both loop indices
   with a copy of the zero position argument, ours loads or reuses a zero; ruled out: every width of the tag and position
-  arguments, `i = position`, `switch`, combined conditions.
+  arguments, `i = position`, `switch`, combined conditions. Untried: `int i = 0; for (i = position; ...)`, which matched `080a1a9c`.
 - Parked: `08c60bd8` (CHBLogFuncPropArrayOfRecord GET check, otherwise the SET check on the get mask): only the `m_posY = 0` after
   `m_posX = posXOf(start)` differs, firmware loads the zero after the `m_posX` store (`r2`, offset in `r1`), ours before it;
   ruled out: statement orders, a zero local, conditions and one-pass loops around the pair, scopes of the loop variables.
@@ -3797,8 +3797,6 @@ Parked functions, with the best attempt and what was ruled out:
   (`int set = 0; if (tag.setCurrentValue(handle)) set = 1; return set;`); left are the thread and queue address locals in swapped
   `r9`/`r8` and the stream address of its destructor in a register. `080aded8` (session error, 65): chain `ok = ok && ...` for the flags, whose
   registers are swapped, and the pending flag is cleared at `188 + 4`.
-- `080a1a9c` (`CHBFunctionPropDynamicArrayOfRecord::writeRecords`): the original starts the record loop and the parameter loop from the
-  `position` register, known to be 0 there. A loop starting at `position` gives that in the first loop, with `cmp/pl` instead of `cmp/ge`.
 - `080a6864` (its `vf30`, sending after insertions and deletions): code and branches agree, the registers do not: the original spills
   `this + 64` and keeps the session object in `r9`, ours the reverse.
 
@@ -4040,7 +4038,7 @@ Parked functions, with the best attempt and what was ruled out:
 - Parked: `082408fc` (rates a label, 12 of 103): one inline rating function called for near and far labels gives the shape; the remaining length
   is in `r9`, ours `r11`, and the length weight is loaded before the multiply. 56 parameter orders, separate helpers, locals before the `if`, C++ and
   `-fno-gcse` ruled out.
-- Parked: `082492dc` (attaches a label to its parent, 7 of 196): each test sets a short 0 or 1 of its own (`bt.s; mov #1,r2; mov #0,r2; extu.w`).
+- Parked: `082492dc` (attaches a label to its parent, 11 of 196 with `-fno-if-conversion` and no `-fno-gcse`): each test sets a short 0 or 1 of its own (`bt.s; mov #1,r2; mov #0,r2; extu.w`).
   `unsigned short` variables, nested `if`s, ternaries, inline helpers, C++ and `-fno-gcse` ruled out.
 - Parked: `082498e8` (moves a label to another parent, 54 of 127, C++): the firmware keeps the parent in `r3` and reloads `label->m_parent` for the
   priority test. An inline function for the traffic entry, C and `-fno-gcse` ruled out.

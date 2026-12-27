@@ -13561,3 +13561,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`int isRead = 0; if (tag.read(stream)) isRead = 1; return isRead;`); the same statements in the body give swapped registers.
 - A stack argument that is loaded into a register ahead of the other argument stores comes from an inline getter
   (`info.id()` instead of `info.m_id`): arguments with calls, even inlined ones, are evaluated first.
+- A loop index copied from an argument that is known to be 0 (`mov r11,r8`, and `cmp/ge` rather than `cmp/pl` on entry) is
+  `int i = 0; for (i = position; ...)`: only the second set of the index keeps the copy, a single one is folded to 0.
+- Separate constants 0 and 1 per branch where ours shares or if-converts them: try `-fno-if-conversion`.
+- 64-bit arguments split by small inline helpers (`(unsigned)(x >> 32)`, `(unsigned)x`) are loaded into registers before the call's other stores.
