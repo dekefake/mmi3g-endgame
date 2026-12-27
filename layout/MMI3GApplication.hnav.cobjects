@@ -4686,6 +4686,7 @@ split src/MMI3GApplication/nav/CWhereAmINodes.cc
 split src/MMI3GApplication/nav/CVidSearch.cc
 split src/MMI3GApplication/nav/CNTMTrail_info.cc
 split src/MMI3GApplication/nav/CWhereAmIFilter.cc
+split src/MMI3GApplication/nav/roadIcon.c
 split src/MMI3GApplication/nav/CWhereAmISignPost.cc
 split src/MMI3GApplication/nav/CWhereAmISearch.cc
 split src/MMI3GApplication/nav/CWhereAmICandidates.cc
