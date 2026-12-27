@@ -14343,3 +14343,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   local ones, so the other half takes r1 first (`CGnLogTraceAdministration::trace`).
 - **A member passed to a call is loaded before the inner call of the same argument list** (`condition` in r8 across `formatTime(...)`): it comes from an
   inline accessor, `getCondition(assertion)`. A plain member is loaded after it (`traceAssert`).
+- **A flag tested in one register and copied to another in the delay slot, which is then returned and stored as zero** (`tst r10,r10; bt.s; mov r10,r8`
+  ... `mov r8,r0`): a second variable is set from the first, `isValid = isValid && finish(); isRecovered = isValid;`, and the function returns it
+  (`CNdlLoader::useSharedHeap`).

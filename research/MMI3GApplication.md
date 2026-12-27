@@ -4818,8 +4818,6 @@ centre coordinates are locals and the first argument is `int isActive; if (m_isA
 - `08226c30` (`CWayFlagReader::append`): 3; the original tests `isNew` again after the name loop, ours knows that it is 1. A second flag `bool isFound = 0` set in front of `if (isNew)` gives the shared zero and the kept test (`isFound = 1; break;` in both loops, `if (isFound) return;` behind them), and `isNew = 0` belongs outside the `!isHidden` test. Ruled out: loop forms, `isNew` cleared in the loops, returns in place of the flag, all types, single flags.
   Ruled out: types and copies of the flag, `-fno-gcse`, `-fno-thread-jumps`, an inline append.
 - `0822fec0` (delete tours): 97 lines; the firmware keeps the target name (`@(3188) + 4`) in r11 and loads the trace function per call.
-- `08236550` (`CNdlLoader::useSharedHeap`): 23 lines; recovery as an inline helper with one result, whose last value the firmware
-  tests in r10 and copies to r8.
 - `08239474` (`applyTrouble`): 37 instructions, all in the second branch loop; its index has its own zero, ours takes `isFailed`'s, and
   the type test addresses the frame while the rest goes through a branch pointer. Settled: `(isForward != 0) & (next != way)` in an
   `if (... != 0)`, `limit > type`, an `int` best level, a branch pointer in the first loop. Ruled out: a joined read test (then the whole

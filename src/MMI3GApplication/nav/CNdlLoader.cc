@@ -284,3 +284,55 @@ void CNdlLoader::initHeap()
     initNdlFiles();
     navTrace(ndlTrace, s_heapReady, m_heap, size);
 }
+
+int CNdlLoader::useSharedHeap(char *start, unsigned int size)
+{
+    if (!isRegionValid() || !m_region) {
+        navTrace(ndlTrace, s_normalStartup);
+        return 0;
+    }
+    m_region->m_magic = 0;
+    navTrace(ndlTrace, s_recovering);
+    int difference = start - m_region->m_start;
+    if (difference) {
+        navTrace(ndlWarning, s_moved, difference);
+        return 0;
+    }
+    m_value2 = m_region->m_value;
+    m_lit = m_region->m_lit;
+    m_xacdb = m_region->m_xacdb;
+    m_heap = new (m_region->m_heap) CNdlHeap(start, size, 10000, 0);
+    int isRecovered;
+    if (m_heap && m_heap->isValid()) {
+        int isValid = 1;
+        isValid = isValid && m_heap->startRecovery(0);
+        if (m_lit) {
+            isValid = isValid && m_lit->recover(0);
+            m_lit->setLoaded();
+        }
+        if (m_xacdb) {
+            isValid = isValid && m_xacdb->recover(0);
+            m_xacdb->setLoaded();
+        }
+        for (unsigned int i = 0; i < getListenerCount(); i++) {
+            if (listeners[i])
+                listeners[i]->started();
+        }
+        isValid = isValid && m_heap->finishRecovery();
+        isRecovered = isValid;
+    } else {
+        isRecovered = 0;
+    }
+    if (isRecovered) {
+        navTrace(ndlTrace, s_recovered);
+    } else {
+        navTrace(ndlError, s_recoveryFailed);
+        if (m_heap)
+            m_heap->~CNdlHeap();
+        m_heap = 0;
+        m_value2 = 0;
+        m_lit = 0;
+        m_xacdb = 0;
+    }
+    return isRecovered;
+}
