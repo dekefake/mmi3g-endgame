@@ -15709,3 +15709,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   blocks of one function in separate searches and combine the best of each. (`CLwtSDSDataCollectorStrTiles::turn`)
 - **A spilled flag set by `||` and tested right after** (`mov #1,r1; mov.l r1,@(r0,r14); mov.l @(r0,r14),r2; tst r2,r2`): the value goes into an `int` local that already had another use,
   assigned inside the condition (`if ((shift = a || b || c || d))`). A new local is threaded away, `(...) & 1` differs by a reload register. (`CG3DRenderer::checkDilation`)
+- **A reload of a spilled parameter sits ahead of a store to a local object, ours after it**: `mov.l @(r0,r14)` overlaps every struct store whose object the compiler can't name. A store through the
+  `this` of an inlined constructor is such a one; `to.m_y = y;` on the local itself is known to be another object. So: values in locals, then `Point to; to.m_x = x; to.m_y = y;`
+  (the zeros of the default constructor vanish). `-dR` output lists the dependences. (`CGMapNameCollection::nextPresorted`)
