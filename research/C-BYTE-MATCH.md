@@ -15728,3 +15728,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Global registers swapped by a live length off by a few instructions**: a constant kept in a local and passed as the same argument of several calls (`int isSwapped = 0;` ...
   `fromStart(&point, &x, &y, isSwapped)`) adds a copy at each call that is counted in the live lengths and is gone in the final code. Try it for every repeated literal argument
   before inventing pointer locals. (`SotTimeReducer::findCorner`)
+- **`ok = 0;` ahead of or behind the trace of the error** is free per block and moves `ok`'s live length: search it for each error block on its own, together with the result
+  variable. (`Ctemicbluetoothdiagnoseapi::onExecute`)
