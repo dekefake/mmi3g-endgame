@@ -210,6 +210,7 @@ split src/MMI3GApplication/hb/hbListCopyPlain.cc
 split src/MMI3GApplication/hb/CHBComponentAddress.cc
 split src/MMI3GApplication/hb/CHBStubBase.cc
 split src/MMI3GApplication/hb/CHBMOSTControlClientBase.cc
+split src/MMI3GApplication/hb/CHBMOSTControlClientBase_onMessage.cc
 split src/MMI3GApplication/hb/CHBMOSTControlStub.cc
 split src/MMI3GApplication/hb/CHBNetBlockInformationClientBase.cc
 split src/MMI3GApplication/hb/CHBSyncRoutingClientBase.cc
@@ -816,6 +817,7 @@ split src/MMI3GApplication/mme/CGMmeRipImplStates.cc
 split src/MMI3GApplication/mme/CGMmeRipImplMetadata.cc
 split src/MMI3GApplication/mme/CGMmeRipImplLife.cc
 split src/MMI3GApplication/mme/CGMmeRipImplEvents.cc
+split src/MMI3GApplication/mme/CGMmeRipImpl_copyStatus.cc
 split src/MMI3GApplication/mme/CGMmeRipImplDelete.cc
 split src/MMI3GApplication/mme/CGMmeOnOffIf.cc
 split src/MMI3GApplication/mme/CGMmeGlobalOnOffFSM.cc
@@ -2069,6 +2071,7 @@ split src/MMI3GApplication/persistence/CPersistencyFileCache.cc
 split src/MMI3GApplication/persistence/CPersistencyDataSetStreams.cc
 split src/MMI3GApplication/persistence/CPersistencyDataSetStreams_stream.cc
 split src/MMI3GApplication/persistence/CPersistencyDataSetIndex.cc
+split src/MMI3GApplication/persistence/dataSetChecksum.cc
 split src/MMI3GApplication/persistence/CPersistencyFileHeader_stream.cc
 split src/MMI3GApplication/persistence/CPersistencyFileIO_cleanUp.cc
 split src/MMI3GApplication/persistence/CPersistencyGlobals_staticInit.cc
@@ -2312,6 +2315,7 @@ split src/MMI3GApplication/hdd/CHddMgrIntProxy.cc
 split src/MMI3GApplication/hdd/CHddMgrDebugInt.cc
 split src/MMI3GApplication/hdd/CHddMgrInt_requests.cc
 split src/MMI3GApplication/hdd/CHddMgrJob_device.cc
+split src/MMI3GApplication/hdd/CHddMgrJob_debugMode.cc
 split src/MMI3GApplication/hdd/CHddMgrJob_partition.cc
 split src/MMI3GApplication/hdd/CHddMgrDriveJob.cc
 split src/MMI3GApplication/hdd/CHddMgrJob_execute.cc
@@ -2592,6 +2596,7 @@ split src/MMI3GApplication/eng/CEngBt26A.cc
 split src/MMI3GApplication/eng/CEngBt26B.cc
 split src/MMI3GApplication/eng/CEngBt26C.cc
 split src/MMI3GApplication/eng/CEngBt26D.cc
+split src/MMI3GApplication/eng/CIOCPresCtrlOnOff_ctor.cc
 split src/MMI3GApplication/bt/CBTBt27A.cc
 split src/MMI3GApplication/bt/CBTBt27B.cc
 split src/MMI3GApplication/bt/CBTBt27C.cc
@@ -3914,6 +3919,7 @@ split src/MMI3GApplication/most/CPDTCPNvidiaDSPChannelAllocation.cc
 split src/MMI3GApplication/most/CPDTCPNvidiaDSPLogDevInfo.cc
 split src/MMI3GApplication/most/CPDTCPNvidiaDSPParamsLoaded.cc
 split src/MMI3GApplication/most/CRemoteAccessDevImplError.cc
+split src/MMI3GApplication/most/CRemoteAccessDevImpl_logDevInfoEvent.cc
 split src/MMI3GApplication/most/CRemoteAccessDevImplEvent.cc
 split src/MMI3GApplication/most/dtcpFunctionName.cc
 split src/MMI3GApplication/most/CHBDCStaticFBlockCounts.cc
@@ -5307,6 +5313,7 @@ split src/MMI3GApplication/dms/listStaticInit.cc
 split src/MMI3GApplication/display/CSGDisplayManagementStub.cc
 split src/MMI3GApplication/display/displayConsoleCommands_context.cc
 split src/MMI3GApplication/display/CSGDisplayManagementProxy_response.cc
+split src/MMI3GApplication/display/CSGDisplayManagementProxy_requests.cc
 split src/MMI3GApplication/mme/CSPHMlDeviceInfoStub.cc
 split src/MMI3GApplication/dvd/CSPDiagDVDTestStub_attributes.cc
 split src/MMI3GApplication/display/CDisplayable_settings.cc
@@ -6091,6 +6098,7 @@ split src/MMI3GApplication/nav/tableValue.cc
 split src/MMI3GApplication/nav/CGdbTile.cc
 split src/MMI3GApplication/nav/CGdbTileSetIterator.cc
 split src/MMI3GApplication/nav/CGdbRawRouteContent.cc
+split src/MMI3GApplication/nav/CGdbRawRouteContent_findVector.cc
 split src/MMI3GApplication/nav/readRawRouteHeader.cc
 split src/MMI3GApplication/nav/gdbIdText.cc
 split src/MMI3GApplication/nav/CGdbCluster.cc
@@ -6229,7 +6237,9 @@ split src/MMI3GApplication/nav/CGTrailController_clearPoints.cc
 split src/MMI3GApplication/nav/CGTrailController_findStamp.cc
 split src/MMI3GApplication/nav/coordinateDistance.cc
 split src/MMI3GApplication/nav/integerSquareRoot.cc
+split src/MMI3GApplication/nav/vectorLength.cc
 split src/MMI3GApplication/nav/CAtlasContainerJob.cc
+split src/MMI3GApplication/nav/CAtlasContainerJob_execute.cc
 split src/MMI3GApplication/nav/CAtlasSurfaceModule.cc
 split src/MMI3GApplication/nav/CAtlasSurfaceLevel.cc
 split src/MMI3GApplication/nav/CAtlasRecord.cc
@@ -7289,6 +7299,7 @@ split src/MMI3GApplication/swdl/CSWDLDevCtrlProgress.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_download.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_config.cc
+split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_consistency.cc
 split src/MMI3GApplication/swdl/CSwdlDomainList.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_update.cc
 split src/MMI3GApplication/swdl/CSwdlEventMessage.cc

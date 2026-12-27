@@ -14046,3 +14046,33 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - Two loops whose counters and flags take the same registers, while ours gives a function address or another short lived value a
   call-saved register in front of them: declare the variables once in front of both loops. The shared pseudo has more
   references and so a higher priority.
+- A constant loaded again right after a one-armed `if` although another local holds it: the condition is an inline `int` helper
+  (`if (o) return 1; return 0;`), whose labels end cse's block before jump threading removes them. Object addresses are then
+  recomputed too; sweep a `T &r = obj;` reference against the object itself per use (`CHddMgrJob::setDebugMode`, 24 to 3), and two
+  constant stores through an inline `clear()` with `&obj.first` as the argument move a stack adjustment (3 to 0).
+- An object's address formed again in the last arm of a chain and after it, with the tested register stored as the zero: the
+  arms are separate `if`s on the same value (threaded into a chain after gcse) and the last one stores the value itself
+  (`if (!status.m_units) progress.m_percent = status.m_units;`, `CGMmeRipImpl::onCopyStatus`).
+- **A cse barrier that emits nothing**: `if (hasErrors(x)) { }` with `static inline int hasErrors(int e) { if (e) return 1; return 0; }`
+  and an `x` cse knows nothing about. Its join label ends cse1's block, flow deletes the rest. Everything after it loads its own
+  constants and forms its own addresses. Put it at the place where the firmware stops reusing a zero, a `this + K` or a frame
+  address (`CSWDLDevCtrlSelection::checkConsistency`, 12 to 0). Known values (`0`, a local just set) fold and do not break anything.
+- **`&x` recomputed after a join while another address keeps its register** (3.4 `-Os`): classic gcse reuses an address pseudo only when it is
+  available on every edge into the join and exactly one computation reaches it. A read kept in a register up to the test and `&flags` formed
+  again behind it is `bool ok = read(info) && read(flags); if (ok && ...)`: at gcse time the failed first read still reaches the test (jump
+  threading removes that edge later), so `&flags` is not available there. Nested `if`s keep it. A no-op barrier adds a second computation and
+  spoils the reuse in a destructor's `this`. `grep GCSE: x.ii.08.gcse` shows which insns were shared (`CRemoteAccessDevImpl_logDevInfoEvent.cc`).
+- **`mov #0,r1` after the address add of a far store** (`mov r8,r2; add #64,r2; mov #0,r1; mov.l r1,@(20,r2)`): the store goes through a
+  cast lvalue (`reinterpret_cast<int &>(m_pending) = 0`); a plain member store loads the zero first.
+- **New values computed at the top of a loop and copied over the old ones at the bottom** (`mov.b @r2+,r0; mov r2,r3; xor r1,r6 ... mov r6,r1`), or a load
+  ahead of a test that both arms use: 3.4 `-Os` runs code hoisting instead of PRE and moves an expression both arms compute ahead of the branch.
+  Write the load and the step in each arm (`if (even) { sum += *p; p++; } else sum += *p++ * 13;`), not locals ahead of the `if`
+  (`persistence/dataSetChecksum.cc`).
+- **64-bit square built from `dmulu.l` and two `mul.l` with a sign word made by `shll; subc`**: not `(long long)x * x` (that is one `dmuls.l`) but
+  an inline `long long square(int v) { long long r = v; r *= v; return r; }` (`nav/vectorLength.cc`).
+- **Several `return value;` that jump instead of sharing the epilogue branch** (`bf.s next; mov r8,r0; bra end; nop` and `bt out; ... out: bra end; mov r7,r0`): the
+  function has a `result` variable next to plain returns: `int result = -1; ... { result = start; return result; } ... return next; ... return result;`. Which returns
+  use the variable is worth a sweep (`nav/CGdbRawRouteContent_findVector.cc`). An unused 4-byte slot at the bottom of the frame is an empty scope object.
+- **A store that sits on the wrong side of another store, or of a load, in every source order**: the original was scheduled with strict aliasing on and
+  the two members have types of different alias sets (`int` against an enum, a pointer or a `short`). Drop `-fno-strict-aliasing` and give one of the
+  members or parameters an enum type; with plain `int` members the flag alone changes nothing (`display/CSGDisplayManagementProxy_requests.cc`).
