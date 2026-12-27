@@ -463,11 +463,6 @@ it scored nothing; it was not started this round.
   the main switch in block order and the NOK inversions is out/wip/unpark-pss-a8/sPhone_ProcessResponse.c (5280
   of 6626); it still needs the outer/inner split written as two functions. Annotated asm (`*.an`) is in
   out/wip/unpark-pss-a6.
-- sNetAccess_NADPowerThread (08151cb4, 5200 halfwords): RunIOPort, writeCustomerID, CheckNADRecovery and
-  StartSermux inlined. Only surveyed, no draft from the disassembly yet: frame 0x434, `arg` spilled at 0x3b8, three
-  locals zeroed and one set to 1 in the prologue, 347 calls; its error strings repeat (16 MutexWait, 13 MutexSignal,
-  9 EventMgr_Send sites), so the inlined helpers are called from several places. `struct NetAccess` is in
-  NetAccess_Init.c.
 - DialUp_GetGPRSContext (08161f20, C in out/drafts/DialUp_GetGPRSContext.c, 43 of 403 aligned lines, one insn short):
   `field++` sits in each case before `if (pass == 2)`, `strs` is reused as the memmove source, `to` is set before `strs`
   and the relocation is an inline helper `(contexts, *pCount, strs - to)`. Left: `p` and `contexts` swap r9/r11

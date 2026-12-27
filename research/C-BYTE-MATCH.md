@@ -13970,3 +13970,20 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`sPhone_ResponseCallback`).
 - **A field loaded again for a test that already has its value minus one**: `unsigned int last = p->length; last -= 1;` before
   `if (p->pos >= last)`; the decrement overwrites the register (`sPhone_ResponseCallback`).
+- **Reading the inlined helpers' locals off the frame**: spilled scalars get their slots in declaration order, helper by helper, so the slots
+  give each helper's declarations. Arrays of an inlined helper are reused by a later one only when the array types are identical
+  (`char[116]` and `char[115]` are not) and the first call is the initialiser of a local in its own block (`int found = helper(n); switch (found)`);
+  called in a plain `if` or assignment they keep their slots. `switch (helper(n))` also frees them, but moves the helper's loops out of
+  their loop notes ("Loop is phony" in `-dL`), so nothing in them is optimised (`sNetAccess_NADPowerThread`).
+- **Zero initialisers of address-taken locals (`&written`)**: each store takes its zero from the known-zero variable that lives longest, so
+  the register shows which `x = 0` came before it. Sweep the positions of these declarations against the function's entry and first
+  reload registers before trying other shapes. A zero in `r0` that no declaration order gives was a result variable of the caller
+  set to 0 before the inlined call (`r = 0;`) (`sNetAccess_NADPowerThread`).
+- **Stores to address-taken locals scheduled ahead of a field load they do not touch**: the types share an alias set. `long` is not `int` to
+  the alias pass although both are 4 bytes; making the locals `long` removed the dependency (`sNetAccess_NADPowerThread`).
+- **`mov #0,r3` for `buf[end] = 0` and the following `strstr` result in the same register, not the argument's**: `q = 0; p = buf; buf[end] = 0;`
+  before `while (p != 0 && ...) { q = strstr(p, ...);` (`sNetAccess_NADPowerThread`).
+- **The other operand of `@(r0,rN)` in `r0` for an array at the start of the frame**: `*(char *)(i + (unsigned int)buf) = c;` puts the index
+  there; `buf[i]`, `i[buf]` and `*(buf + i)` all put the frame pointer there (`sNetAccess_NADPowerThread`).
+- **Aligned diff 0 but the size or raw bytes differ**: the lister does not follow far `braf` arms. Disassemble both sides linearly over the first
+  raw difference (`sNetAccess_NADPowerThread`: a swapped `if`/`else` and a whole loop were hidden there).
