@@ -13616,3 +13616,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - Two bytes of a word both loaded before either `extu.b`, the second address taken as `add #-1` from the first: the bytes are read into
   `signed char` locals and cast to `unsigned char` when joined (`processMOSTMessage`). With `unsigned char` the first load reuses the
   address register and the second address is computed anew.
+- Stores to a local struct in another order although all fields are in one class: read their `prio` and dependents in the
+  `-fsched-verbose=6` table. A field reached through a pointer or a base class also conflicts with spilled locals and goes earlier; with
+  equal numbers the source order decides, so sweep the statement orders with the plain struct first (`addCrossingWay`).
