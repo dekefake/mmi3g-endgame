@@ -173,10 +173,6 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   variant strings it reads at start (+0x102c, +0x142c, 1 KB each) and a `sem_t` (+0x18b4). The command, file and
   version handlers (0x8053f20-0x8055fbc) are partly written: `requestLVMPackage` (0x8054e18) is C. Drafts in
   `src/ndr/park/CInLVM_*.cc` (paste into `CInLVM.cc`):
-  `initializeLVM` (0x8055ac8, mounts each entry of value 0x203bb, waits for `mf64` (+0xf64)
-  between them): 61 of 304. With the wrong-format error before the "not a buffer" error (nested `else` arms) everything
-  up to `snprintf` matches; left is `if (sendCommand(mdc) == 0) ret = 0;`, which ours if-converts (`subc`/`not`/`and`)
-  and the original branches around (loop and `switch` forms, a second assignment, `-fno-if-conversion` tried).
   `processInput` (0x80555c8, `CInLVM_processInput.cc`, needs `<sys/select.h>`): 492 of
   638, every block and instruction there, mostly registers left. The `*` before the line end is stripped through a pointer
   (`char *e = &m15c[len - 4]`), the `fgets` result is stored as the null `mFile`, case 205 needs a dead assignment to get its own
@@ -475,11 +471,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `CIOSErrorObject::value(-1)` on `default:`.
 
 ### Parked retry notes (neon3)
-- `CInLVM::initializeLVM` (0x8055ac8, draft `CInLVM_initializeLVM.cc`): exact size with `do`/`while` under an `if` for the
-  wait. 41 of 304 with `-fno-if-conversion -fno-cse-skip-blocks`, registers only; without those flags GCC turns
-  `if (sendCommand(mdc) == 0) ret = 0;` into `subc`/`and` unless it is a `while` with a `break` (60 of 304). Ruled out:
-  `if (e.type() == 10)` nesting, the array test inverted, a `sendCommand` result local. `ret` set through an `int &` helper keeps the branch,
-  but stores the known-zero result register and reads `ret` ahead of the list destructor (182 of 306).
 - `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
   `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close its gap; `void setPayload`
   brings it to 51 of 438, with the frame slots 16 and 20 swapped.

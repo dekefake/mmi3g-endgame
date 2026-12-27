@@ -14435,3 +14435,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   five arms compile all 120 orders (`CSemaphore::wait`; found in 15 seconds).
 - A test repeated right after the loop that decided it (`mov r8,r0; cmp/eq #-1` after `while (r == -1 && errno == EINTR)`) and `errno`'s
   function loaded per block: `-fno-rerun-cse-after-loop -fweb -funswitch-loops`.
+- **`if (f() == 0) x = 0;` kept as a branch where ours if-converts it (`subc`, `not`, `and`)**, inside a loop with `break` arms: the
+  statements after it follow the whole `if`/`else` chain, not the success arm. The loop pass then moves an error arm in between, which
+  if-conversion cannot cross. Replaying the regrename picks showed the arm's place (ndr's `CInLVM::initializeLVM`; `-fno-if-conversion`
+  only hid it).
