@@ -12,6 +12,44 @@
 
 #include "videotest.h"
 
+int layerIndex = -1;
+int layerEnabled = 1;
+int duration = -1;
+char *standardNames[] = {"NTSC", "PAL", NULL};
+char *modeNames[] = {"BOB", "WEAVE", "ODD_ONLY", NULL};
+char *viewportNames[] = {"x1", "y1", "x2", "y2", "xi1", "yi1", "xi2", "yi2", "debug", NULL};
+int deviceFd = -1;
+int64_t devctlTimeout = 1000;
+char deviceName[] = "/dev/videoctrl";
+
+const char info[256] = "NAME=videotest\0"
+                       "DATE=2008/04/08_08-15-28_UTC\0"
+                       "HOST=OEVSN224\0"
+                       "USER=HSaier\0"
+                       "PLABEL=PL_qnx_dev-videoctrl_08152A\0"
+                       "QNX_VERSION=632\0"
+                       "QNX_LABEL=RL_qnx_os_632_PSP3_08134A\0"
+                       "GCC_VERSION=3.4.4\0"
+                       "CPU=sh";
+
+static int askViewport;
+static int forceUpdate;
+static int standardSet;
+static int inputSet;
+static int outputSet;
+static int initialized;
+static int displayIndex;
+static int processorIndex;
+static int displayWidth;
+static int displayHeight;
+static gf_vcap_t vcap;
+static gf_layer_t layer;
+static Parameter standard;
+static Parameter mode;
+static Dimension inputDimension;
+static InputViewport inputViewport;
+static OutputViewport outputViewport;
+
 void printUsage(void)
 {
     fprintf(stderr, "VideoTest  Version: 1.0\n");
@@ -436,10 +474,6 @@ void fadeVideo(void)
         gf_layer_update(layer, 0);
     }
 }
-
-extern char *standardNames[] __asm__("d_08045264");
-extern char *modeNames[] __asm__("d_08045254");
-extern char *viewportNames[] __asm__("d_0804522c");
 
 int main(int argc, char **argv)
 {
