@@ -14241,3 +14241,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`CRGManeuver` constructors, `clearTurn`).
 - **Two scratch registers swapped after `mov #50,r1; mul.l`**: the factor comes from a local set at the top of the function (`int middle = 50;`), while
   the same constant elsewhere is written out (`CRGManeuverCalc::setEntryLanes`).
+- **A converted pointer (`self() ? self() + 20 : 0`) adjusted in `r0` and moved to its argument register afterwards**: the callee that returns it is
+  `const` (`__attribute__((const))`). It solved a constructor and two destructors after some twenty source forms had failed
+  (`CGTmcMsgQueueManager`).
+- **Check the return type of every callee declared in a header, not only in the draft**: `jsr @r0` on a call whose result is dropped means the callee
+  returns a value (`CTmcDetailsQueue::send`: `requestDetails` returned the result of its own `send`).

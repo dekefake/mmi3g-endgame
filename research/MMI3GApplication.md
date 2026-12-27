@@ -3445,8 +3445,8 @@ Parked functions, with the best attempt and what was ruled out:
   end of the arm. Not: mode inside the block, `type` declared before the position, an `int` copy of the type, a `switch`
   (54 lines), `operator>>` for the mode (24). The draft needs `CHBMemoryStream &` to compile against the header.
 - `0811a7e4`, `0811a8c4` CGMapCommandQueue run/processEvent, 52 lines: the member pointer test is GCC 3.3's.
-- `081176e4` appendRanges 91 lines, `08117870` appendCards 28, `08117df4` updateRouteZoomability 63 requestRouteRange 20
-  (`r0` reused for the constant 1). Not: flag position, set order, helpers, named features, references.
+- `081176e4` appendRanges 91 lines, `08117870` appendCards 28, `08117df4` updateRouteZoomability 63
+  lines. Not: flag position, set order, helpers, named features, references.
 - `0811d1c8` handleDCNavEvents, 41 lines, `r9`/`r10` swap in case 4. Not: `operator!=`, inline comparison, `switch`, a shared flag.
 - `08116ac4` handleEventViewInterface, 134 lines, only a `this`/temporary `r9`/`r10` swap. Not: reference or outer flags, char
   count, view local, outer index, `switch`.
@@ -3667,22 +3667,6 @@ Parked functions, with the best attempt and what was ruled out:
   - `080f54c4` (`CTmcEvent::dump`), `080f7314` and `080f78a4` (`CTmcMessageData::toString` and `dump`): only the order of
     `mov rN,r4` and the load of the last `c_str()` in front of the first getter call of one long `format` line. Ruled out:
     `int`/`bool`/unsigned getters, `? 1 : 0`, casts of the string argument, single flags.
-  - `080e9f0c`, `080e9e64`, `080e9dc0` (`CGTmcMsgQueueManager` constructor and destructors, class in `tmc/CGTmcMsgQueueManager.h`):
-    the null-checked upcast of `self()` (`CTmcMsgReceiver::detach(self())`, `m_timer(self())`) is adjusted in `r0` and then moved to
-    the argument register, ours moves first. Ruled out: locals, inline and template helpers, casts, `dynamic_cast`, `void *` and
-    base class parameters, single flags. Everything else matches.
-    The firmware's result lives in the register of the call result and reaches the argument register only in the delay
-    slot, so that pseudo has no preference for the argument register or conflicts with it. Not: a receiver local with a loop
-    note behind it, a late assignment, a `const` reference to the pointer, `&*self()` (all 9 lines in the destructor), a zero
-    preset with an `if` (37), `self() ? self() : 0` (26).
-  - `080e8f4c` (`CTmcDetailsQueue::send`, class in `tmc/CTmcDetailsQueue.h`): `requestDetails(request.messageId(), request.details(),
-    jobId)`, `m_current = CTmcCurrentDetails(jobId, request.storageId())` and the message id into `m_current.m_data`; the second
-    temporary is stored before the callee's address is loaded, ours puts the store in the delay slot. Ruled out: locals, casts.
-  - `080dd928` (lower bound over the event codes, `CTmcEventCodeListFind.cc`): `int half = count / 2; if (less) { half++; count -=
-    half; position += half; half = count; } count = half;` matches but for the `bf` delay slot, empty in the firmware.
-    Ours copies the `cmp/pl r2` of the join into the slot. Not: a `for` with `count = half` as its step, `do while` under an
-    `if`, `half` at function scope, a named result or element reference, a loop note in the arm or at the join; `continue`
-    in the arm or an `else` for `count = half` (23 lines), a `bool` inline for the comparison (70).
 - Parked in `dvd/CDiagDVDTestExecuteJob` (class header complete): `085e2b80` startTest matches except for the open result, negated with `mov #1,r3; xor r3,r8` where ours gives `tst; movt` (`? 0 : 1`) or `cmp/eq #1` (`^ 1`); `085e2578` readBlocks: the original keeps `bytes` in a stack slot and `this` in r12, about 180 lines differ. The three `insert` calls are the arms of a `?:` chain (separate frame slots for the temporaries).
 
 ## Navigation application state machines (0x814-0x817)
@@ -3884,7 +3868,6 @@ Parked:
 
 Lines that differ in the best draft are in brackets.
 
-- Schedule or operand order only: `0828bca8` (3).
 - `0828fa38` (8): the original loads the limit before it saves `pr`. A `const` extern gives that order, but then swaps `r9` and `r10` (24).
   Pointer, reference and accessor forms and no local at all give one or the other.
 - `0828266c`, `082826f0` (10): `r9` and `r10` swapped.
