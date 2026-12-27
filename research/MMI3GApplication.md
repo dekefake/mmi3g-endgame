@@ -2761,6 +2761,8 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   temporary stepped by an inline helper, `CHBStringIterator position(...)`, an explicit `CHBString("000")`, a
   `CHBString &` local for the member. Both address pseudos have 4-5 references, so the shorter-lived string temporary is
   allocated first and takes r8; the firmware's order needs the temporary's address to have one reference fewer.
+  An inline helper `(iterator &, string &, const CHBString &text)` that advances and replaces gives the right registers, but constructs "000"
+  before `advance`; with a `const char *` parameter the swap is back.
 - Skipped: `08955030` and `089545e4` (their first
   instructions belong to the function before).
 
@@ -3728,7 +3730,7 @@ Parked functions, each complete in logic; the differences are what is left after
   - `08ca16d4` `requestGetSingleContainer` (-16 +15): the firmware keeps `&accessor` in `r9` from the block's start. Ruled out:
     references, pointers, inline setters, destructor forms, `const` on parameters and locals.
 - Gdb (`CGdb*.cc`):
-  - `08cad594` `CGdbRefTableCache::addReference` (7 lines): `r8`/`r9` of `this` and the count swapped; `-dg` shows an exact `6/36 == 5/30` global priority tie broken by lower regno (`this`). Inline `++m_referenceCount` breaks the tie (`5/27 > 6/33`) and fixes `r8`/`r9` but clobbers `r1` so `add #122, r1` becomes a pool load of `0x80`. Ruled out: count types, decrement, reference, next-index local, inline increment, `const` on parameters and locals.
+  - `08cad594` `CGdbRefTableCache::addReference` (7 lines): `r8`/`r9` of `this` and the count swapped; `-dg` shows an exact `6/36 == 5/30` global priority tie broken by lower regno (`this`). Inline `++m_referenceCount` breaks the tie (`5/27 > 6/33`) and fixes `r8`/`r9` but clobbers `r1` so `add #122, r1` becomes a pool load of `0x80`. Ruled out: count types, decrement, reference, next-index local, inline increment, `const` on parameters and locals. `unsigned short count` with `(*rc)++; count--;` gives the right registers and one difference, an `extu.w` after the decrement; every form that decrements an `int` copy ties again.
   - `08cadbb8` `CGdbRefCache::addItem` (7 lines): `r9`/`r10` of the trace info and the id swapped. Ruled out: index declared
     early, item pointer, direct array access. With an inline item setter 3 lines are left: `m_twid` is stored ahead of `m_wasUsed`.
   - `08cafa8c` `CGdbCluster::tileAt` (6 lines): `sts fpul` of the first quotient belongs in the second call's delay slot.
@@ -3934,7 +3936,7 @@ Differences are the number of instructions of the best draft that differ.
 
 - Raw route (`CGdbRawRouteContent*.cc`):
   - `08ca2634` `CGTrailController::findRange` (-5 +5): the zero of the two flags is loaded into `r0` ahead of the trace scope's stores, ours
-    into `r1` after them. Ruled out: order, type and position of the flags, a shared zero, clearing helpers, an info pointer.
+    into `r1` after them. Ruled out: order, type and position of the flags, a shared zero (also set before the trace scope), clearing helpers, an info pointer.
   - `08ca85c4` `convertPosition` (-160 +176, mostly shifted pool offsets): `switch` on the source unit, inside it on the target unit, cases in the order
     2, 1, 3, 4, 5, `goto done`, scale factors as `double` locals. The converted longitude is always in `r1` and the latitude in `r0`; from unit 3
     the latitude comes first and each constant is loaded just before its use. Ruled out: temporaries per case or shared by all, literal factors, helpers.
