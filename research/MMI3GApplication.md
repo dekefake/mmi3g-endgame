@@ -1329,7 +1329,6 @@ Parked:
 ## CBths, media and eng leftovers, round 38 (mmi-bt38)
 
 - Matched (`media/CMedR38C.cc`): `087cb9e0` (DMS statement builder: `{ CHBString s(..); Variant v(n); st.add(s, v); }` blocks with a `jsr @r0` int-returning final member call and an sret `get()` result).
-- Parked: `08831a60` (21 calls with a parked callee `0883080c`).
 - Untried in the area: `08839a28`, `088345d4 08837f44`, `0877f848`, `085d50e0 085d903c`, `08812970`.
 ## Round mmi-av33 (0x8420000-0x843a000, 0x8600000-0x8610000, 0x89b0000-0x89c0000 leftovers)
 
