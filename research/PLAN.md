@@ -63,12 +63,6 @@ Harman's StarRec speech signal enhancement library (`SSE (float) 2.6.7.10004`), 
 code behind the `sse*` API. Built with `tools/linkso.py` from the firmware asm, C objects by `object` lines in
 `layout/libsse.link`. GCC 3.4.4 with libpdiparser's flags (`research/libsse.md`).
 
-## libscp_core
-
-The speech control core (`usr/lib/libscp_core.so`), about 600 functions. It links from firmware asm with C objects
-unit by unit (GCF router, config, channels, MsgQueue, Tracer, PaCo, the IS* services, SysCallMgr, Rmss); the router
-unit needs to be in C as a whole. GCC 3.4.4 `-Os -fPIC` as libpdiparser (`research/libscp_core.md`).
-
 ## libtools
 
 StarRec support library (`usr/lib/libtools.so`), about 800 functions, linked by `tools/linkso.py` (ld 2.16.1).
