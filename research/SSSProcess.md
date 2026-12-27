@@ -91,11 +91,6 @@ orders and split conditions were tried; "swap" is two callee-saved registers exc
 Every call and block is in place; what is left is register allocation. Priorities are greg's `floor_log2(refs) * refs /
 live length` from a `-dl -dg` dump.
 
-- `prompterCheckOTD` (`0805a1a0`): 139 of 1531. Six helpers inlined (project, CPD, language and country version data, the
-  prompt file check and the file prompt check); frame 144 against the original's 152. In the CPD helper the original spills
-  its `cpd` copy to `@(116,r14)` and keeps the addresses of `StarRec_BStrReadChar`, `itostr`, `strlen` and `strcat` in
-  r13/r8/r9/r8; ours keeps `cpd` in r12 and reloads the first address, which moves every later frame offset by 4. The
-  `\\` and `/` scan needs an `(unsigned char)` cast; the section length test is `if (n == 11) ... else if (n == 12)`.
 - `DSR_TextEnroll` (`08067f50`, 4 KB): a first draft has the calls in order and nothing aligned (2030 instructions against
   1995, a larger frame). GCC does not inline the tail helpers of that draft at `-Os` (they compile only with `always_inline`), so
   the original has the tail written out at each site, and its failure paths share exits (`SS_FreePath` and `DSR_ERROR`)

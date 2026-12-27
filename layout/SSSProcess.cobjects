@@ -199,6 +199,7 @@
 080587d8 src/SSSProcess/prompter/prompterSetPromptInstancesInComp.c
 0805963c src/SSSProcess/prompter/prompterInit.c
 0805a150 src/SSSProcess/prompter/OTD_ReadTypeValue.c
+0805a1a0 src/SSSProcess/prompter/prompterCheckOTD.c
 0805b004 src/SSSProcess/prompter/prompterSetErrorAndSendResp.c
 0805b098 src/SSSProcess/prompterSendPlayTTSWaitDomainResp.c
 0805b104 src/SSSProcess/prompter/prompterPlayTTSWaitDomain.c
