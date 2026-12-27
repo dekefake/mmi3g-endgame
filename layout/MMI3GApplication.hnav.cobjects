@@ -10329,6 +10329,7 @@ split src/MMI3GApplication/mapviewer/CGManeuverDescriptions_read.cc
 split src/MMI3GApplication/mapviewer/CGManeuverDescriptions_signs.cc
 split src/MMI3GApplication/mapviewer/CGMap2DRequestData.cc
 split src/MMI3GApplication/mapviewer/CGMap2DRequestData_streams.cc
+split src/MMI3GApplication/mapviewer/CGMapRotatedRect_contains.cc
 split src/MMI3GApplication/mapviewer/CGMapRotatedRect_overlap.cc
 split src/MMI3GApplication/mapviewer/CGMapView_shapes.cc
 split src/MMI3GApplication/mapviewer/CGMapView_update.cc
