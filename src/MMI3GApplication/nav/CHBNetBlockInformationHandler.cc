@@ -3,6 +3,7 @@
 #include "CHBNetBlockInformationHandler.h"
 
 extern const CHBTraceInfo traceReset __asm__("d_09d0fcb4");
+extern const CHBTraceInfo traceDeviceInfo __asm__("d_09d0fccc");
 extern const CHBTraceInfo traceGetDeviceInfo __asm__("d_09d0fcd8");
 extern const CHBTraceInfo traceNetBlockMessage __asm__("d_09d0fce4");
 extern const CHBTraceInfo traceErrorResponse __asm__("d_09d0fcf0");
@@ -18,6 +19,10 @@ extern const char s_sendError[] __asm__("s_09853848");
 extern const char s_unknownFunction[] __asm__("s_09853898");
 extern const char s_timeoutGivingUp[] __asm__("s_09853a38");
 extern const char s_timeoutRetrying[] __asm__("s_09853aac");
+extern const char s_noRequest[] __asm__("s_09853b14");
+extern const char s_sendResult[] __asm__("s_09853b78");
+extern const char s_infoError[] __asm__("s_09853bcc");
+extern const char s_noRequester[] __asm__("s_09853c1c");
 extern const char s_ignoredMessage[] __asm__("s_09853c6c");
 extern const char s_getDeviceInfo[] __asm__("s_09853cdc");
 
@@ -125,6 +130,46 @@ void CHBNetBlockInformationHandler::processEvent(CHBTimerEvent &event)
 inline int CHBMostChipMessage::isStatus() const
 {
     return opType == OPTYPE_STATUS;
+}
+
+struct CHBDeviceAddress {
+    unsigned short value;
+};
+
+struct CHBFBlockInstance {
+    unsigned char value;
+};
+
+void CHBNetBlockInformationHandler::processDeviceInfoResult(const CHBMostChipMessage &message)
+{
+    CHBTrace trace(&traceDeviceInfo);
+    if (m_requests.count()) {
+        unsigned size = message.data.m_size;
+        const unsigned char *bytes = streamBytes(&message.data);
+        CHBMessageStream data;
+        int index = findRequest(message);
+        if (index == -1) {
+            trace.warning(s_noRequest);
+            return;
+        }
+        CHBNetBlockRequest &request = m_requests[index];
+        request.timer->stop();
+        if (message.isStatus() && size > 1) {
+            int position = *bytes++;
+            data.write(bytes, size - 1);
+            trace.info(s_sendResult);
+            m_information->stub()->selectToken(request.token);
+            CHBDeviceAddress device = { message.deviceId() };
+            CHBFBlockInstance instance = { message.instance() };
+            m_information->stub()->responseDeviceInfo(1, device.value, instance.value, position, data);
+            m_requests.remove(index, index);
+        } else {
+            trace.info(s_infoError);
+            sendErrorResponse(request);
+        }
+    } else {
+        trace.warning(s_noRequester);
+    }
 }
 
 void CHBNetBlockInformationHandler::processNetBlockMessage(const CHBMostChipMessage &message)

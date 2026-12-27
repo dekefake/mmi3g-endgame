@@ -13544,3 +13544,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   passed by address (MMI3GApplication `CLwtPhonemeReader::read`).
 - **Every instruction equal but one `bf` skips the reload at its target that ours still jumps to**: write the test as `x > -1` instead of
   `x >= 0`; both give `cmp/pz`, but the delay slot pass redirects only the former.
+- Two register parameters swapped, one of them used through `add #n` in place at its last use: make that one a pointer parameter instead of a
+  reference (`const T *tile`, `= *tile`). A reference is a constant register and ranks differently.
+- Stack slots of `short` and `char` locals passed by address come before those of `int` locals, whatever the declaration order. When the
+  firmware has them behind the `int`s, they are one-member structs (`struct { unsigned short value; }`).
