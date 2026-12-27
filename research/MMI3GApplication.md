@@ -3478,6 +3478,9 @@ Parked functions, with the best attempt and what was ruled out:
     tested as `if (sameOpacity(displayable.getRestoredOpacity(screen.getID()), opacity) != 0)`: that gives the firmware's
     `movt; tst`. Ruled out: other `bool`, `int` and helper forms of the comparison and of `contains() != 1`, a do-while around
     the lock block, the display name helper by value and by reference.
+    The reload dump shows the one cause: the `getID` address of the call in the "already has opacity" trace has a register of its own (`r0`) in the
+    original and is not reloaded from the shared one, so every later reload is one step off. Also ruled out: 540 forms of the comparison and its test, 12
+    forms of that trace call.
     Retry: the firmware uses `r0` as a reload register at the `getID` call of the debug block, ours never does; 44
     spellings of the `isEnabled`, `contains` and `sameOpacity` tests change nothing.
   - `085facac` (`requestKeyInputAvailable`): only the call-saved registers of the code, `this` and the key differ. Ruled out: key
@@ -4175,6 +4178,7 @@ Parked:
   Draft: `out/drafts/08eb7dbc_printMemoryStatus.cc` of the t3/mmi-opus8 worktree.
 - `08eb280c` updateSystem 44 of about 900 (belongs in `dbmInstall.cc`): in the retry part the firmware keeps the address of the trace object in a second
   register, which pushes `start` to the stack (frame 68, ours 64). Ruled out: nested or inlined conditions, all loop forms, declaration orders.
+  The copy (`mov r8,r9`) is one that gcse makes only if the register of the first `navTrace` address is set twice in the function.
 
 CSISAdaptor (`08ea1f38`-`08ea2ac8`) is untried but read: `d_09a5bd8c` isCreated, `d_09a5bd88` isConnected, `d_09a5bd84` last error,
 `d_09a5bd90` channel, `d_09874976` isDisabled, mutex `d_09d22248`. The writers `08ea25e0` (float), `08ea26c4` (int), `08ea27a4`
@@ -4599,6 +4603,8 @@ Differences are the number of instructions of the best draft that differ. The fl
   (`i < count && (fe = fes[i], 1)`), `iterator`, `fe`, `neighbour` and `group` are one variable each for all loops. Two causes are left: the choice of the
   spill registers from the first `addVirtualLayer` loop on (one more hidden reload in the original), and the walk over the copied list, where the original keeps
   the offset 696 in `r3` from the loop test into the body. Ruled out: inline helpers with the list by value or by pointer, conditional and comma forms, all flag sets.
+  The draft with its includes fixed has 42 lines left (563 of 567). Also ruled out: 170 combinations of count and element accessors for the copied list, a
+  list pointer set in the test.
 - `08eaaa74` (`loadLocationTables`: loads the `.tlt` files of the database, uses the declarations of `nav/dbmTableLoading.cc`): 15 lines left, registers
   only. The file loop is a `for` with `getNextFile` twice, the name parser zeroes its results behind null checks (`clrt; movt`). The reload
   registers for the spilled callee address, that zero and the pass counter are `r0` in the original and `r1`, `r2`, `r2` in ours. Ruled out: loop
@@ -4818,6 +4824,8 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
   Draft: `out/drafts/CGMapJVView_messages.cc`.
   Also ruled out: 144 combinations of loop bodies (`continue`, `else`, flags, `do while (0)`) with inline tests of the obsolete scene, and 40 ways to
   index the scene.
+  The loop pass misses the second read only if a label that still exists there lies between the definition of `scene` and the read, and `scene` is
+  set behind a branch. A flag for the first test keeps its code (606 instructions), and a dead `if` in between is gone before the loop pass.
 - `082b0e78` (`updateWayPoints`), same 2656 bytes, one swap left: in the look-ahead loop the firmware has the lot
   distance `line` in r12 and `&m_ahead[i]` in r13, ours the other way round (12 lines). Global alloc ranks by refs and live
   length: `line` 5 refs / 133 insns, the pointer 7 / 186 (with `point` declared in the block of the prints; 180 at the top of
