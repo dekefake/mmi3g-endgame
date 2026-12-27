@@ -15,10 +15,10 @@ typedef struct NamedQueue {
     NqNode *free;
 } NamedQueue;
 
-int sQueue_RemoveByName(NamedQueue *m, const char *key, NqNode **out) __asm__("FUN_000175b4");
-int sQueue_Pop(NamedQueue *m, NqNode **out) __asm__("FUN_00017534");
-unsigned int sHash_Mask(const char *key) __asm__("FUN_000174d4");
-int sQueue_Add(NamedQueue *m, const char *key, void *value, NqNode **out) __asm__("FUN_0001778c");
+int sQueue_RemoveByName(NamedQueue *m, const char *key, NqNode **out);
+int sQueue_Pop(NamedQueue *m, NqNode **out);
+unsigned int sHash_Mask(const char *key);
+int sQueue_Add(NamedQueue *m, const char *key, void *value, NqNode **out);
 
 static __inline__ int sQueue_Insert(NamedQueue *m, const char *key, void *value, NqNode **out)
 {

@@ -18,8 +18,8 @@ typedef struct Pool {
     PoolIf *rif;
 } Pool;
 
-int sPool_Push(Pool *pool, PoolItem *item) __asm__("FUN_000384e4");
-void sSasMsg_Event(Pool *pool, const char *name, const char *desc, const char *reason) __asm__("FUN_00038764");
+int sPool_Push(Pool *pool, PoolItem *item);
+void sSasMsg_Event(Pool *pool, const char *name, const char *desc, const char *reason);
 
 void sSasMsg_Event(Pool *pool, const char *name, const char *desc, const char *reason)
 {

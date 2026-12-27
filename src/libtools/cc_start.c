@@ -14,14 +14,9 @@ typedef struct SrcConfig {
     int w32;
 } SrcConfig;
 
-extern const char s_output[] __asm__("s_00078f8c") __attribute__((visibility("hidden")));
-extern const char s_input[] __asm__("s_00078f94") __attribute__((visibility("hidden")));
-extern const char s_title[] __asm__("s_00078f9c") __attribute__((visibility("hidden")));
-extern const char s_con_qr[] __asm__("s_00078fa4") __attribute__((visibility("hidden")));
-extern const char s_con_sod[] __asm__("s_00078fb4") __attribute__((visibility("hidden")));
-extern const char s_queue_size[] __asm__("s_00078fc8") __attribute__((visibility("hidden")));
-extern const char s_start_fail[] __asm__("s_00078fe0") __attribute__((visibility("hidden")));
-extern int cc_max(CC *c) __asm__("FUN_00029dc0");
+extern const char cc_output[] __attribute__((visibility("hidden")));
+extern const char cc_input[] __attribute__((visibility("hidden")));
+extern int cc_max(CC *c);
 extern int StarRec_SRC_Write_open(int *src, const SrcConfig *g);
 extern int StarRec_SRC_Read_open(int *src, const SrcConfig *g);
 extern int StarRec_SRC_Write_close(int *src);
@@ -74,11 +69,11 @@ int StarRec_CC_Start(CC *c)
             min = ch[i]->w36;
     }
     c->w40 = (int)((long long)c->w32 * c->w28 / (c->w24 * 48000)) + far + 1;
-    CC_LOG(4, s_title, c->w12 != 0 ? s_output : s_input);
-    CC_LOG(4, s_con_qr, c->w40);
+    CC_LOG(4, "%s:\n", c->w12 != 0 ? cc_output : cc_input);
+    CC_LOG(4, "- conQR = %d\n", c->w40);
     q = c->w40 + max;
     c->w44 = c->w12 != 0 ? c->w20 + (int)(c->w16 * 1000000LL / c->ch[0]->w44) + max + q : q + 1000;
-    CC_LOG(4, s_con_sod, c->w44);
+    CC_LOG(4, "- conIOL_SOD = %d\n", c->w44);
     m = cc_master(c);
     for (i = 1; i < c->n; i++) {
         if ((ch[i]->w56 != 0) & (m != i))
@@ -100,7 +95,7 @@ int StarRec_CC_Start(CC *c)
         g.w12 = (int)((long long)size * c->ch[i]->w40 / 1000000);
         if (g.w12 < h->t.w60)
             g.w12 = h->t.w60;
-        CC_LOG(4, s_queue_size, i, g.w12);
+        CC_LOG(4, "- QueueSize[%d] = %d\n", i, g.w12);
         g.w16 = c->w12 != 0 ? c->w16 : h->w32;
         g.w20 = c->w12 != 0 ? h->w32 : c->w16;
         g.w24 = 1;
@@ -121,7 +116,7 @@ int StarRec_CC_Start(CC *c)
                 if (r != 0)
                     return 4;
             }
-            CC_LOG(1, s_start_fail, rc);
+            CC_LOG(1, "Start Fail: SRC returns error #%d.", rc);
             return 3;
         }
     }

@@ -16,9 +16,9 @@ typedef struct Sig2Owner {
     Sig2 *s;
 } Sig2Owner;
 
-int sSig2_Signal(Sig2Owner *o) __asm__("FUN_00038c4c");
+int SpApiSrvStart(Sig2Owner *o);
 
-int sSig2_Signal(Sig2Owner *o)
+int SpApiSrvStart(Sig2Owner *o)
 {
     Sig2 *s;
 

@@ -1,7 +1,7 @@
 #include "scp.h"
 
-int sQueue_RemoveByName(StarRec_PAL_Mutex *o, const char *name, void **p) __asm__("FUN_000175b4");
-int sLocked_RemoveByName(StarRec_PAL_Mutex *o, const char *name, void **out) __asm__("FUN_000178c4");
+int sQueue_RemoveByName(StarRec_PAL_Mutex *o, const char *name, void **p);
+int sLocked_RemoveByName(StarRec_PAL_Mutex *o, const char *name, void **out);
 
 int sLocked_RemoveByName(StarRec_PAL_Mutex *o, const char *name, void **out)
 {

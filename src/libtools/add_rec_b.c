@@ -8,10 +8,10 @@ typedef struct RecB {
     int w[2];
 } RecB;
 
-extern int has_rec_b(RecB *p) __asm__("FUN_00017588");
-extern SlotB *get_rec_b(RecB *p, int idx) __asm__("FUN_000170a4");
+extern int ptr_value_b(RecB *p);
+extern SlotB *hash_num_find(RecB *p, int idx);
 
-int add_rec_b(RecB *p, int idx, int val) __asm__("FUN_00017804");
+int add_rec_b(RecB *p, int idx, int val);
 
 int add_rec_b(RecB *p, int idx, int val)
 {
@@ -20,9 +20,9 @@ int add_rec_b(RecB *p, int idx, int val)
     if (p != 0) {
         SlotB *q;
 
-        if (has_rec_b(p) == 0)
+        if (ptr_value_b(p) == 0)
             return -6;
-        q = get_rec_b(p, idx);
+        q = hash_num_find(p, idx);
         rc = -1;
         if (q != 0) {
             q->val = val;

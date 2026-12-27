@@ -12,8 +12,8 @@ typedef struct Hash3Owner {
     Hash3Node *head;
 } Hash3Owner;
 
-unsigned int sHash_Text(const char *text) __asm__("FUN_0000be80");
-int sHashList3_Find(Hash3Owner *o, const char *name, Hash3Node **out) __asm__("FUN_0000bf54");
+unsigned int sHash_Text(const char *text);
+int sHashList3_Find(Hash3Owner *o, const char *name, Hash3Node **out);
 
 int sHashList3_Find(Hash3Owner *o, const char *name, Hash3Node **out)
 {

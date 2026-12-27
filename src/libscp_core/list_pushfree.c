@@ -6,10 +6,10 @@ typedef struct ListNode {
     struct ListNode *next;
 } ListNode;
 
-int sListA_Push(ListNode **head, int a, int b) __asm__("FUN_00030dac");
-int sListA_FreeAll(ListNode **head) __asm__("FUN_00030e20");
-int sListB_Push(ListNode **head, int a, int b) __asm__("FUN_00030e6c");
-int sListB_FreeAll(ListNode **head) __asm__("FUN_00030ee0");
+int sListA_Push(ListNode **head, int a, int b);
+int sListA_FreeAll(ListNode **head);
+int sListB_Push(ListNode **head, int a, int b);
+int sListB_FreeAll(ListNode **head);
 
 int sListA_Push(ListNode **head, int a, int b)
 {

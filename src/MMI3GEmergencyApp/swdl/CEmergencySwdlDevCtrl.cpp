@@ -10,6 +10,9 @@
 #include "swdl/CEmergencySwdlDevCtrl.hpp"
 #include "swdl/CSwdlFile.hpp"
 
+CASWDLFileAccess* CEmergencySwdlDevCtrl::spFileAccess = 0;
+UInt8 CEmergencySwdlDevCtrl::sHwIndex = 0;
+CASWDLMetaInfo* CEmergencySwdlDevCtrl::spMetaInfo = 0;
 CHBMutex CEmergencySwdlDevCtrl::sMetaInfoMutex(true, false);
 CHBString CEmergencySwdlDevCtrl::sFlashThreadName("SwdlDevCtrlFlashWorkerThread");
 CSwdlString CEmergencySwdlDevCtrl::sDeviceName("");

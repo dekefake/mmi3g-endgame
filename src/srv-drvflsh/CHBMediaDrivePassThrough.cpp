@@ -2,6 +2,8 @@
 #include <string.h>
 #include "CHBMediaDrivePassThrough.h"
 
+const unsigned char CHBMediaDrivePassThrough::mCdbLength = 12;
+
 void CHBMediaDrivePassThrough::setCommand(unsigned char command)
 {
     mpPassThru->cam_cdb[0] = command;
@@ -48,7 +50,7 @@ void CHBMediaDrivePassThrough::initPassThroughStructure()
         passThru->cam_dxfer_len = mDataSize;
     }
     passThru->cam_timeout = 0;
-    passThru->cam_cdb_len = 12;
+    passThru->cam_cdb_len = mCdbLength;
 }
 
 void CHBMediaDrivePassThrough::setDirection(EHBPassThroughDirection direction)
@@ -67,14 +69,14 @@ void CHBMediaDrivePassThrough::enableAutoSense(bool enable)
 
 void CHBMediaDrivePassThrough::setCdbValue(unsigned char index, unsigned char value)
 {
-    if (index < 12)
+    if (index < mCdbLength)
         mpPassThru->cam_cdb[index] = value;
 }
 
 unsigned char CHBMediaDrivePassThrough::getCdbValue(unsigned char index) const
 {
     unsigned char value = 0;
-    if (index < 12)
+    if (index < mCdbLength)
         value = mpPassThru->cam_cdb[index];
     return value;
 }

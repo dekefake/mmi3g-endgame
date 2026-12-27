@@ -1,6 +1,6 @@
 #include "scp.h"
 
-int sStrCmp_Ref(const char **a, const char *b) __asm__("FUN_00027b1c");
+int sStrCmp_Ref(const char **a, const char *b);
 
 int sStrCmp_Ref(const char **a, const char *b)
 {

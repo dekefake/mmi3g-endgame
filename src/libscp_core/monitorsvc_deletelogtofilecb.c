@@ -15,7 +15,7 @@ extern const char monitorOk[] __attribute__((visibility("hidden")));
 extern const char monitorError[] __attribute__((visibility("hidden")));
 extern const char monitorErrorKey[] __attribute__((visibility("hidden")));
 extern const char monitorFileNameKey[] __attribute__((visibility("hidden")));
-extern const char monitorInvalidValue[] __asm__("d_00045ba0") __attribute__((visibility("hidden")));
+extern const char monitorInvalidValue[] __attribute__((visibility("hidden")));
 extern const char monitorFile[] __attribute__((visibility("hidden")));
 
 void CDC_ThrowMsg(void *d, const char *text, const char *file, int line, int type, int ret);
@@ -26,9 +26,9 @@ int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value);
 int GCFStruct_FreeGCFStruct(void *gcf);
 int StarRec_LL_search(void *list, void **elem, const char *key, int (*cmp)(const char **data, const char *name));
 int StarRec_PAL_remove(const char *name);
-int sMonitorSvc_ToFileNameCmp(const char **data, const char *name) __asm__("FUN_0001887c")
+int sMonitorSvc_ToFileNameCmp(const char **data, const char *name)
     __attribute__((visibility("hidden")));
-int sMonitorSvc_CBDeleteLogToFile(DelMonitor *h, DelCall *call) __asm__("FUN_0001ebe4");
+int sMonitorSvc_CBDeleteLogToFile(DelMonitor *h, DelCall *call);
 
 int sMonitorSvc_CBDeleteLogToFile(DelMonitor *h, DelCall *call)
 {

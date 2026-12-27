@@ -18,7 +18,7 @@ typedef struct PfxOwner {
 } PfxOwner;
 
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int size);
-int sPrefixList_Find(PfxOwner *o, const char *text, PfxNode **out) __asm__("FUN_0000e050");
+int sPrefixList_Find(PfxOwner *o, const char *text, PfxNode **out);
 
 int sPrefixList_Find(PfxOwner *o, const char *text, PfxNode **out)
 {

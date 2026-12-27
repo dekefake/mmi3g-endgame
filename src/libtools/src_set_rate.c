@@ -30,10 +30,10 @@ typedef struct Src {
     SrcState s;
 } Src;
 
-extern int conv_set(void *c, int what, unsigned int rate) __asm__("FUN_00025530");
+extern int conv_set_rate(void *c, int what, unsigned int rate);
 extern void *internStarRec_PAL_realloc(void *p, unsigned int size);
 
-int src_set_rate(Src *h, unsigned int which, unsigned int rate) __asm__("FUN_00023f94");
+int src_set_rate(Src *h, unsigned int which, unsigned int rate);
 int src_set_rate(Src *h, unsigned int which, unsigned int rate)
 {
     int rc = 0x18004;
@@ -48,12 +48,12 @@ int src_set_rate(Src *h, unsigned int which, unsigned int rate)
             if (rc == 0) {
                 if (which == 2) {
                     if (h->s.conv != 0)
-                        rc = conv_set(h->s.conv, 1, rate);
+                        rc = conv_set_rate(h->s.conv, 1, rate);
                     if (rc == 0)
                         h->r.in = rate;
                 } else {
                     if (h->s.conv != 0)
-                        rc = conv_set(h->s.conv, 2, rate);
+                        rc = conv_set_rate(h->s.conv, 2, rate);
                     if (rc == 0)
                         h->r.out = rate;
                 }

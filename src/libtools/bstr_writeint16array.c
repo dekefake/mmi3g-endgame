@@ -27,7 +27,7 @@ extern int StarRec_BStrWriteChar(BStr *h, char c);
 extern void *internStarRec_PAL_malloc(unsigned n);
 extern void internStarRec_PAL_free(void *p);
 extern void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n);
-extern int bstr_swap(BStr *h, void *p, int n, int size) __asm__("FUN_00017ca4");
+extern int bstr_swap(BStr *h, void *p, int n, int size);
 
 int StarRec_BStrWriteInt16Array(BStr *h, void *buf, int n, int endian)
 {

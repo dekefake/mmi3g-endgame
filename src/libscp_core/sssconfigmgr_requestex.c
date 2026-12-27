@@ -11,10 +11,10 @@ typedef struct RqShared {
     StarRec_PAL_Mutex mutex;
 } RqShared;
 
-extern RqShared *sharedLock __asm__("d_00059c50") __attribute__((visibility("hidden")));
+extern RqShared *sharedLock __attribute__((visibility("hidden")));
 
-int sSharedLock_Init(void) __asm__("FUN_00021324");
-int sSSSConfigMgr_Find(const char *name, RqCfg **out) __asm__("FUN_00021398");
+int sSharedLock_Init(void);
+int sSSSConfigMgr_Find(const char *name, RqCfg **out);
 int ConfigMgr_LoadStringArray(void *c, char **list);
 int ConfigMgr_LoadFile(void *c, const char *file, const char *prefix);
 int SSSConfigMgr_Free(void **c);

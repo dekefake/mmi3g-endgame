@@ -16,7 +16,7 @@ typedef struct Tracer {
 
 int ConfigMgr_DeInit(void **c);
 int dynstring_deInit(void *ds);
-int sHolder_Free(TraceNode **h) __asm__("FUN_000230f0");
+int sHolder_Free(TraceNode **h);
 
 int Tracer_DeInit(Tracer **pt)
 {

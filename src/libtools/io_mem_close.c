@@ -1,4 +1,4 @@
-extern int io_buf_free(void *h) __asm__("FUN_0001ae9c");
+extern int io_buf_free(void *h);
 extern void internStarRec_PAL_free(void *p);
 
 int StarRec_IoMemClose(void **h)

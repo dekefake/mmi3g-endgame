@@ -6,7 +6,7 @@ typedef struct CodecRec {
 
 extern int StarRec_PAL_strcmp(const char *a, const char *b);
 
-CodecRec *codec_find(CodecRec **m, const char *name) __asm__("FUN_0002e394");
+CodecRec *codec_find(CodecRec **m, const char *name);
 
 CodecRec *codec_find(CodecRec **m, const char *name)
 {

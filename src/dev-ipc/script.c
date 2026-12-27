@@ -3,14 +3,14 @@
 #include "thread.h"
 #include "trace.h"
 
-extern char numberBuf[] __asm__("d_08052320");
+static char numberBuf[1024];
 
-int scriptInt(const char *args) __asm__("FUN_0804b2a0");
-unsigned scriptHex(const char *args) __asm__("FUN_0804b3a0");
-char *scriptString(const char *args, char *buf) __asm__("FUN_0804b420");
-void commandWait(const char *name, const char *args, void *data) __asm__("FUN_0804b4a0");
-void commandVerbose(const char *name, const char *args, void *data) __asm__("FUN_0804b5a0");
-void commandTrace(const char *name, const char *args, void *data) __asm__("FUN_0804b660");
+int scriptInt(const char *args);
+unsigned scriptHex(const char *args);
+char *scriptString(const char *args, char *buf);
+void commandWait(const char *name, const char *args, void *data);
+void commandVerbose(const char *name, const char *args, void *data);
+void commandTrace(const char *name, const char *args, void *data);
 
 void scriptDestroy(script_t *script)
 {
@@ -38,6 +38,19 @@ char *scriptLine(script_t *script)
     if (script != NULL)
         line = script->line;
     return line;
+}
+
+void scriptStop(script_t *script)
+{
+    if (script != NULL)
+        script->state = SCRIPT_STOPPING;
+}
+
+script_state_t scriptGetState(script_t *script)
+{
+    if (script == NULL)
+        return SCRIPT_TERMINATED;
+    return script->state;
 }
 
 int scriptAdd(script_t *script, const char *name, script_func_t func, void *data)

@@ -4,7 +4,7 @@ typedef struct CodecRec {
     int (*dec)(void *, void *, int, int);
 } CodecRec;
 
-extern CodecRec *codec_find(void *m, void *b) __asm__("FUN_0002e394");
+extern CodecRec *codec_find(void *m, void *b);
 
 int StarRec_StrCodecMgrEncode(void **m, void *b, void *c, void *d, int e, int f)
 {

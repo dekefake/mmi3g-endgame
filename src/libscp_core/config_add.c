@@ -7,11 +7,11 @@ typedef struct CaEntry {
 } CaEntry;
 
 int dynstring_deInit(char ***pds);
-int sKeyList_Find(void *c, const char *text, void **out) __asm__("FUN_0000df90");
-int sChain_Append(void *c, char **prefix, void **out) __asm__("FUN_0000e320");
-int sPrefixList_Find(void *section, const char *text, CaEntry **out) __asm__("FUN_0000e050");
-int sChain4_Append(void *section, char **key, char **value, CaEntry **out) __asm__("FUN_0000e3a0");
-int sConfig_Add(void *c, char ***prefix, char ***key, char ***value, CaEntry **entry) __asm__("FUN_0000e428");
+int sKeyList_Find(void *c, const char *text, void **out);
+int sChain_Append(void *c, char **prefix, void **out);
+int sPrefixList_Find(void *section, const char *text, CaEntry **out);
+int sChain4_Append(void *section, char **key, char **value, CaEntry **out);
+int sConfig_Add(void *c, char ***prefix, char ***key, char ***value, CaEntry **entry);
 
 static __inline__ int sConfig_Replace(CaEntry *e, char ***key, char ***value)
 {

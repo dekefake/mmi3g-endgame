@@ -12,7 +12,7 @@ typedef struct HTab {
     signed char grow;
 } HTab;
 
-HEnt *hash_num_find(HTab *h, unsigned int key) __asm__("FUN_000170a4");
+HEnt *hash_num_find(HTab *h, unsigned int key);
 HEnt *hash_num_find(HTab *h, unsigned int key)
 {
     unsigned int size = h->n;

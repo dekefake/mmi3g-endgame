@@ -6,7 +6,7 @@ typedef struct NANode {
     struct NANode *next;
 } NANode;
 
-int sNameListA_Find(NANode *list, const char *name, NANode **out) __asm__("FUN_00030ff0");
+int sNameListA_Find(NANode *list, const char *name, NANode **out);
 
 int sNameListA_Find(NANode *list, const char *name, NANode **out)
 {

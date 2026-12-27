@@ -34,19 +34,19 @@ typedef struct SetSvc {
     void *files;
 } SetSvc;
 
-extern const char scfOk[] __asm__("d_0004a644") __attribute__((visibility("hidden")));
-extern const char scfError[] __asm__("d_0004a5e8") __attribute__((visibility("hidden")));
-extern const char fileNameKey[] __asm__("d_0004a79c") __attribute__((visibility("hidden")));
-extern const char scfInvalidValue[] __asm__("d_0004a7a8") __attribute__((visibility("hidden")));
-extern const char scfInvalidFile[] __asm__("d_0004a7c4") __attribute__((visibility("hidden")));
-extern const char emptyText[] __asm__("d_0004aabc") __attribute__((visibility("hidden")));
-extern const char scfSetValueFailed[] __asm__("d_0004b44c") __attribute__((visibility("hidden")));
-extern const char scfListInitFailed[] __asm__("d_0004b968") __attribute__((visibility("hidden")));
-extern const char scfListAddFailed[] __asm__("d_0004b9a4") __attribute__((visibility("hidden")));
-extern const char lineNumberKey[] __asm__("d_0004b9e4") __attribute__((visibility("hidden")));
-extern const char scfUnloadFileSearch[] __asm__("d_0004b9fc") __attribute__((visibility("hidden")));
-extern const char scfSendRespFailed[] __asm__("d_0004bb50") __attribute__((visibility("hidden")));
-extern const char scfListDeInitFailed[] __asm__("d_0004bb94") __attribute__((visibility("hidden")));
+extern const char scfOk[] __attribute__((visibility("hidden")));
+extern const char scfError[] __attribute__((visibility("hidden")));
+extern const char fileNameKey[] __attribute__((visibility("hidden")));
+extern const char scfInvalidValue[] __attribute__((visibility("hidden")));
+extern const char scfInvalidFile[] __attribute__((visibility("hidden")));
+extern const char emptyText[] __attribute__((visibility("hidden")));
+extern const char scfSetValueFailed[] __attribute__((visibility("hidden")));
+extern const char scfListInitFailed[] __attribute__((visibility("hidden")));
+extern const char scfListAddFailed[] __attribute__((visibility("hidden")));
+extern const char lineNumberKey[] __attribute__((visibility("hidden")));
+extern const char scfUnloadFileSearch[] __attribute__((visibility("hidden")));
+extern const char scfSendRespFailed[] __attribute__((visibility("hidden")));
+extern const char scfListDeInitFailed[] __attribute__((visibility("hidden")));
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_InitFV(GCFFV **fv, const char *name);
@@ -64,10 +64,9 @@ int dynstring_init(DynString **ds);
 int dynstring_deInit(DynString **ds);
 int dynstring_append(DynString *ds, const char *format, ...);
 int dynstring_nappend(DynString *ds, const char *text, unsigned int len);
-int sSCFService_CmpFileName() __asm__("FUN_00027b1c") __attribute__((visibility("hidden")));
-int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list)
-__asm__("FUN_000257c8");
-int sSCFService_GetPhonemeTagCallback(SetSvc *s, SetCall *call) __asm__("FUN_0002b2b0");
+int sStrCmp_Ref() __attribute__((visibility("hidden")));
+int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list);
+int sSCFService_GetPhonemeTagCallback(SetSvc *s, SetCall *call);
 
 static const char invalidMessage[] __attribute__((aligned(4))) =
     "sSCFService_GetPhonemeTagCallback(): invalid message.";
@@ -143,7 +142,7 @@ int sSCFService_GetPhoAlphabet4Column(ScfFile *file, void *disp,
         }
     }
     if (ret == 0) {
-        r = StarRec_LL_search(file->headers, &header, key, sSCFService_CmpFileName);
+        r = StarRec_LL_search(file->headers, &header, key, sStrCmp_Ref);
         if (r != 0) {
             if (r == 3) {
                 *alphabet = defaultAlphabet;
@@ -186,7 +185,7 @@ int sSCFService_CreatePhonemeTag(ScfFile *file, int line, const char *orthoName,
     if (fv == NULL || file == NULL || orthoName == NULL || phoName == NULL || *fv == NULL || disp == NULL) {
         ret = 3;
     } else {
-        r = StarRec_LL_search(file->columns, &phoColumn, phoName, sSCFService_CmpFileName);
+        r = StarRec_LL_search(file->columns, &phoColumn, phoName, sStrCmp_Ref);
         if (r != 0) {
             if (r == 3) {
                 CDispatcher_SendError2Router(disp, invalidPhoColumn);
@@ -205,7 +204,7 @@ int sSCFService_CreatePhonemeTag(ScfFile *file, int line, const char *orthoName,
             CDispatcher_SendError2Router(disp, noPhonetics);
             ret = 7;
         } else {
-            r = StarRec_LL_search(file->columns, &orthoColumn, orthoName, sSCFService_CmpFileName);
+            r = StarRec_LL_search(file->columns, &orthoColumn, orthoName, sStrCmp_Ref);
             if (r != 0) {
                 if (r == 3) {
                     ret = 4;
@@ -346,7 +345,7 @@ int sSCFService_GetPhonemeTagCallback(SetSvc *s, SetCall *call)
             res = 1;
         }
         if (res == 0) {
-            r = StarRec_LL_search(d->files, &file, name, sSCFService_CmpFileName);
+            r = StarRec_LL_search(d->files, &file, name, sStrCmp_Ref);
             if (r != 0) {
                 if (r == 3) {
                     status = scfInvalidFile;

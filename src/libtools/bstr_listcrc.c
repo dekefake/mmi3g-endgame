@@ -5,12 +5,12 @@ typedef struct BStrL {
     int mode;
 } BStrL;
 
-extern unsigned crc32_update(unsigned crc, const void *buf, unsigned len) __asm__("FUN_00011d6c");
+extern unsigned calcCrc(unsigned crc, const void *buf, unsigned len);
 extern int StarRec_LL_isEmpty(void *l, int *out);
 extern int StarRec_LL_getFirst(void *l, char **out);
 extern int StarRec_LL_getNext(void *l, char **out);
 
-int bstr_list_crc(BStrL *h, unsigned *out) __asm__("FUN_00017ac8");
+int bstr_list_crc(BStrL *h, unsigned *out);
 
 int bstr_list_crc(BStrL *h, unsigned *out)
 {
@@ -33,8 +33,8 @@ int bstr_list_crc(BStrL *h, unsigned *out)
             if (StarRec_LL_getFirst(h->list, &node) != 0)
                 rc = 12;
             while ((node != 0) & (rc == 0)) {
-                crc = crc32_update(crc, node, 4);
-                crc = crc32_update(crc, node + 8, 4);
+                crc = calcCrc(crc, node, 4);
+                crc = calcCrc(crc, node + 8, 4);
                 r = StarRec_LL_getNext(h->list, &node);
                 if (r != 0) {
                     if (r == 3)

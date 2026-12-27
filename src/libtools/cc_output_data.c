@@ -1,7 +1,6 @@
 #include "cc.h"
 #include "cc_log.h"
 
-extern const char s_output_data[] __asm__("s_00079014") __attribute__((visibility("hidden")));
 extern int StarRec_SRC_getUsedEntries(int src, int *n);
 extern int StarRec_SRC_discardFromQueue(int src, int n, int *done);
 extern int StarRec_SRC_Write_getData(int src, short *data, int n, int *done);
@@ -17,7 +16,7 @@ int StarRec_CC_OutputData(CCH *h, short *data, int *played, int *last, int *n)
     int ending;
     int i;
 
-    CC_LOG(6, s_output_data, h);
+    CC_LOG(6, "OutputData-%x:\n", h);
     c = h->c;
     *last = mute;
     *n = h->w32;

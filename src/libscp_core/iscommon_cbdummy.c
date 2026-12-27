@@ -6,7 +6,7 @@ typedef struct ISCommonDummy {
 } ISCommonDummy;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISCommon_CbDummy(ISCommonDummy *c) __asm__("FUN_00031f18");
+int sISCommon_CbDummy(ISCommonDummy *c);
 
 int sISCommon_CbDummy(ISCommonDummy *c)
 {

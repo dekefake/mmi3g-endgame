@@ -83,6 +83,4 @@ typedef struct {
     int changed;
 } Settings;
 
-extern Settings settings[MAX_VIDEO_PROCESSORS] __asm__("d_080483dc");
-
 #endif

@@ -1,7 +1,7 @@
 #include "scp.h"
 
-int sNode_Close(void *n) __asm__("FUN_0000c7a4");
-int sNode_Free(void **n) __asm__("FUN_0000c834");
+int sNode_Close(void *n);
+int sNode_Free(void **n);
 
 int sNode_Free(void **n)
 {

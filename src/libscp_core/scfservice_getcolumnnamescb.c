@@ -21,30 +21,30 @@ typedef struct SetSvc {
 } SetSvc;
 
 
-extern const char scfError[] __asm__("d_0004a5e8") __attribute__((visibility("hidden")));
+extern const char scfError[] __attribute__((visibility("hidden")));
 
-const char scfOk[] __asm__("d_0004a644") __attribute__((aligned(4), visibility("hidden"))) = "SCF_SERVICE_OK";
+const char scfOk[] __attribute__((aligned(4), visibility("hidden"))) = "SCF_SERVICE_OK";
 static const char kInvalidMessage[] __attribute__((aligned(4))) =
     "sSCFService_GetColumnNamesCallback(): invalid message.";
 static const char kInvalidType[] __attribute__((aligned(4))) =
     "sSCFService_GetColumnNamesCallback(): invalid message type.";
-const char scfColumnNames[] __asm__("d_0004a6c8") __attribute__((aligned(4), visibility("hidden"))) = "column_names";
-const char scfGetDataInitListFV[] __asm__("d_0004a6d8") __attribute__((aligned(4), visibility("hidden"))) =
+const char scfColumnNames[] __attribute__((aligned(4), visibility("hidden"))) = "column_names";
+const char scfGetDataInitListFV[] __attribute__((aligned(4), visibility("hidden"))) =
     "sSCFService_GetDataCallback(): GCFStruct_InitListFV() failed.";
 static const char kListInit[] __attribute__((aligned(4))) =
     "sSCFService_GetColumnNamesCallback(): StarRec_LL_init() failed.";
 static const char kAddFirst[] __attribute__((aligned(4))) =
     "sSCFService_GetColumnNamesCallback(): StarRec_LL_addFirst() failed.";
-const char fileNameKey[] __asm__("d_0004a79c") __attribute__((aligned(4), visibility("hidden"))) = "file_name";
-const char scfInvalidValue[] __asm__("d_0004a7a8") __attribute__((aligned(4), visibility("hidden"))) =
+const char fileNameKey[] __attribute__((aligned(4), visibility("hidden"))) = "file_name";
+const char scfInvalidValue[] __attribute__((aligned(4), visibility("hidden"))) =
     "SCF_SERVICE_INVALID_VALUE";
-const char scfInvalidFile[] __asm__("d_0004a7c4") __attribute__((aligned(4), visibility("hidden"))) =
+const char scfInvalidFile[] __attribute__((aligned(4), visibility("hidden"))) =
     "SCF_SERVICE_INVALID_FILE";
 static const char kSearch[] __attribute__((aligned(4))) =
     "sSCFService_GetColumnNamesCallback(): StarRec_LL_search() failed.";
 static const char kGetFirst[] __attribute__((aligned(4))) =
     "sSCFService_GetColumnNamesCallback(): StarRec_LL_getFirst() failed.";
-const char scfMore[] __asm__("d_0004a868") __attribute__((aligned(4), visibility("hidden"))) = "SCF_SERVICE_MORE";
+const char scfMore[] __attribute__((aligned(4), visibility("hidden"))) = "SCF_SERVICE_MORE";
 static const char kAppend[] __attribute__((aligned(4))) =
     "sSCFService_GetColumnNamesCallback(): GCFStruct_AppendStringListFV() failed.";
 static const char kGetNext[] __attribute__((aligned(4))) =
@@ -66,9 +66,9 @@ int StarRec_LL_addFirst(void *list, void *item);
 int StarRec_LL_getFirst(void *list, void *item);
 int StarRec_LL_getNext(void *list, void *item);
 int StarRec_LL_search(void *list, void *found, const char *key, int (*cmp)());
-int sSCFService_CmpFileName() __asm__("FUN_00027b1c") __attribute__((visibility("hidden")));
-int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list) __asm__("FUN_000257c8");
-int sSCFService_GetColumnNamesCallback(SetSvc *s, SetCall *call) __asm__("FUN_00025a0c");
+int sStrCmp_Ref() __attribute__((visibility("hidden")));
+int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list);
+int sSCFService_GetColumnNamesCallback(SetSvc *s, SetCall *call);
 
 int sSCFService_GetColumnNamesCallback(SetSvc *s, SetCall *call)
 {
@@ -104,7 +104,7 @@ int sSCFService_GetColumnNamesCallback(SetSvc *s, SetCall *call)
         } else if (GCFStruct_GetString(call, fileNameKey, &name) != 0) {
             status = scfInvalidValue;
         } else {
-            rc = StarRec_LL_search(d->files, &file, name, sSCFService_CmpFileName);
+            rc = StarRec_LL_search(d->files, &file, name, sStrCmp_Ref);
             if (rc != 0) {
                 if (rc == 3) {
                     status = scfInvalidFile;

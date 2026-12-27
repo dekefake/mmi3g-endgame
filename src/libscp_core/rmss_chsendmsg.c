@@ -36,13 +36,13 @@ typedef struct RmssSmCh {
     RmssSm *priv;
 } RmssSmCh;
 
-extern const char rmssFile2[] __asm__("d_00055c2c") __attribute__((visibility("hidden")));
+extern const char rmssFile2[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int GCFParse_ParseHeader(void *parser, char *msg, RmssSmGcf **gcf);
 int GCFParse_FreeGCFStruct(void *parser, RmssSmGcf *gcf);
 int GCFChannel_SendCtrlRack(RmssSmCd *cd, const char *name);
-int sRmss_ChSendMsg(RmssSmCh *ch, char *gcf) __asm__("FUN_0003a910");
+int sRmss_ChSendMsg(RmssSmCh *ch, char *gcf);
 
 int sRmss_ChSendMsg(RmssSmCh *ch, char *gcf)
 {

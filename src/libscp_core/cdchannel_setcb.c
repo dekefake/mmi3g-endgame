@@ -11,7 +11,7 @@ typedef struct CbChan {
     CbData *d;
 } CbChan;
 
-int sCbChan_SetCb(CbChan *c, void *cb) __asm__("FUN_00011b0c");
+int sCbChan_SetCb(CbChan *c, void *cb);
 
 int sCbChan_SetCb(CbChan *c, void *cb)
 {

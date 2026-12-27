@@ -5,8 +5,8 @@
 #include "trace.h"
 #include "fpga.h"
 
-extern int pciHandle __asm__("d_08051f78");
-extern struct pci_dev_info pciInfo __asm__("d_08051f7c");
+static int pciHandle;
+static struct pci_dev_info pciInfo;
 
 int fpgaAttach(unsigned short vendorId, unsigned short deviceId, unsigned offset, unsigned size, unsigned bar,
                void **base)
@@ -43,6 +43,11 @@ int fpgaAttach(unsigned short vendorId, unsigned short deviceId, unsigned offset
         return 0;
     }
     return 6;
+}
+
+void fpgaDetach(void)
+{
+    pci_detach(pciHandle);
 }
 
 int fpgaInterrupt(void)

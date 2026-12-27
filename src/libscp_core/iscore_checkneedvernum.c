@@ -18,9 +18,8 @@ typedef struct ISCoreCv {
 } ISCoreCv;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sDefVerNumList_GetElem(void *list, const char *name, VerElem **out) __asm__("FUN_000314e8");
-int ISCore_CheckNeedVerNum(ISCoreCv *c, const char *name, unsigned char kind, unsigned char ver, int *out)
-    __asm__("FUN_000302a8");
+int sNameListC_Find(void *list, const char *name, VerElem **out);
+int ISCore_CheckNeedVerNum(ISCoreCv *c, const char *name, unsigned char kind, unsigned char ver, int *out);
 
 int ISCore_CheckNeedVerNum(ISCoreCv *c, const char *name, unsigned char kind, unsigned char ver, int *out)
 {
@@ -46,7 +45,7 @@ int ISCore_CheckNeedVerNum(ISCoreCv *c, const char *name, unsigned char kind, un
         ret = 7;
     } else {
         *out = 3;
-        ret = sDefVerNumList_GetElem(cc->list, n, &elem);
+        ret = sNameListC_Find(cc->list, n, &elem);
         switch (ret) {
         case 0:
             if (elem->kind == kind && elem->ver >= ver) {

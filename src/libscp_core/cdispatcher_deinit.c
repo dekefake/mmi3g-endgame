@@ -22,7 +22,7 @@ typedef struct CDDeInit {
 } CDDeInit;
 
 int CDChannel_SendError2Router(void *chan, const char *text);
-int sCDispatcher_DeInitServices(CDDeInit *d) __asm__("FUN_00012868");
+int sCDispatcher_DeInitServices(CDDeInit *d);
 
 static const char errServices[] __attribute__((aligned(4))) = "CDispatcher_DeInit(): sCDispatcher_DeInitServices() failed.";
 static const char errCallback[] __attribute__((aligned(4))) = "CDispatcher_DeInit(): calling pre-deinitialization callback function failed.";

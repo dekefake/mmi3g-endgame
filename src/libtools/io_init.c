@@ -34,7 +34,7 @@ typedef struct Io {
 extern int StarRec_PAL_GetEndianess(void);
 extern void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 
-int io_init(Io *h, unsigned int mode, int arg) __asm__("FUN_0001adcc");
+int io_init(Io *h, unsigned int mode, int arg);
 
 int io_init(Io *h, unsigned int mode, int arg)
 {

@@ -60,9 +60,9 @@ int GCFDecollator_DeInit(GCFDecollator **pd);
 unsigned int GCFDecollator_NewData(GCFDecollator *d, const unsigned char *data, unsigned int len);
 int GCFDecollator_Clear(GCFDecollator *d);
 int SAM_Reset(void *s);
-void sHostAgent_DataReceived(GCFDecollator *dec, void *agent) __asm__("FUN_00016c98") __attribute__((visibility("hidden")));
-int sHostAgent_TimeoutThread(void *arg) __asm__("FUN_00016c4c") __attribute__((visibility("hidden")));
-int sHostAgent_ReceiveThread(HostAgent *agent) __asm__("FUN_000169a0") __attribute__((visibility("hidden")));
+void sHostAgent_DataReceived(GCFDecollator *dec, void *agent) __attribute__((visibility("hidden")));
+int sWake_Signal(void *arg) __attribute__((visibility("hidden")));
+int sHostAgent_ReceiveThread(HostAgent *agent) __attribute__((visibility("hidden")));
 
 static __inline__ int sHostAgent_ResetSam(HostAgent *agent)
 {
@@ -99,7 +99,7 @@ int sHostAgent_ReceiveThread(HostAgent *agent)
             ret = 4;
         } else {
             if (d->cfg->value->timeout >= 0) {
-                if (StarRec_PAL_ThreadCreate(d->timeout, sHostAgent_TimeoutThread, d) != 0) {
+                if (StarRec_PAL_ThreadCreate(d->timeout, sWake_Signal, d) != 0) {
                     ret = 4;
                 }
             }

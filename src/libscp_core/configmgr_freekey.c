@@ -18,10 +18,10 @@ typedef struct ConfigMgr {
     CfNode *head;
 } ConfigMgr;
 
-int sKeyList_Find(ConfigMgr *c, const char *text, CfSection **out) __asm__("FUN_0000df90");
-int sPrefixList_Find(CfSection *o, const char *text, void **out) __asm__("FUN_0000e050");
-int sConfig_RemoveEntry(CfSection *o, const char *key) __asm__("FUN_0000e598");
-int sConfig_RemoveSection(ConfigMgr *o, const char *key) __asm__("FUN_0000e6a0");
+int sKeyList_Find(ConfigMgr *c, const char *text, CfSection **out);
+int sPrefixList_Find(CfSection *o, const char *text, void **out);
+int sConfig_RemoveEntry(CfSection *o, const char *key);
+int sConfig_RemoveSection(ConfigMgr *o, const char *key);
 
 int ConfigMgr_FreeKey(ConfigMgr *c, const unsigned char *prefix, const char *key)
 {

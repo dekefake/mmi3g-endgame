@@ -6,7 +6,7 @@ typedef struct TypedNode {
     struct TypedNode *next;
 } TypedNode;
 
-int sTypedNode_Push(TypedNode **list, const char *s, unsigned int type) __asm__("FUN_00030f2c");
+int sTypedNode_Push(TypedNode **list, const char *s, unsigned int type);
 
 int sTypedNode_Push(TypedNode **list, const char *s, unsigned int type)
 {

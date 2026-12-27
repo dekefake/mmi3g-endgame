@@ -13,7 +13,7 @@ typedef struct SmbOwner {
 } SmbOwner;
 
 int MsgQueue_SendMsg(MsgQueue *queue, void *msg, int timeout);
-int sRouter_SendMsgBuf(SmbOwner *o, void *key, char *buf, int timeout) __asm__("FUN_00009478");
+int sRouter_SendMsgBuf(SmbOwner *o, void *key, char *buf, int timeout);
 
 int sRouter_SendMsgBuf(SmbOwner *o, void *key, char *buf, int timeout)
 {

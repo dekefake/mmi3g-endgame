@@ -1,5 +1,7 @@
 #include "hgj.h"
 
+int hwgFontStyleGlobal = 0;
+
 extern void A2DGGradientPaint_setStopList(void *, HGJArray *, HGJArray *);
 extern int A2DGGradientPaint_getNumStops(void *);
 extern void A2DGGradientPaint_adjustStop(void *, int, float, int);
@@ -1697,7 +1699,7 @@ JNIEXPORT jint JNICALL Java_fi_hybrid_hwg_ContextImpl_createFont(JNIEnv *env, jc
 
     if (p0 == -1)
         return 0;
-    hwgFontStyle = p3;
+    hwgFontStyleGlobal = p3;
     ctx = *(void **)p0;
     a1.ctx = ctx;
     a1.env = env;

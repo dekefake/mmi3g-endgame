@@ -10,7 +10,7 @@ typedef struct ISRecognizer {
 } ISRecognizer;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISRecognizer_Reset(ISRecognizer *s) __asm__("FUN_00033e08");
+int sISRecognizer_Reset(ISRecognizer *s);
 
 int ISRecognizer_DeInit(ISRecognizer **pp)
 {

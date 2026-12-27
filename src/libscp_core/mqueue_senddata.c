@@ -17,9 +17,9 @@ typedef struct MqSdObj {
 
 int starRec_PAL_PosixQueuesSend(void *q, int prio, const char *data, unsigned int len);
 void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n);
-int sMQueue_SendData(MqSdObj *o, const char *data, unsigned int len, unsigned int *out) __asm__("FUN_00039e60");
+int IPC_ComSend_MQUEUE_QNX(MqSdObj *o, const char *data, unsigned int len, unsigned int *out);
 
-int sMQueue_SendData(MqSdObj *o, const char *data, unsigned int len, unsigned int *out)
+int IPC_ComSend_MQUEUE_QNX(MqSdObj *o, const char *data, unsigned int len, unsigned int *out)
 {
     char head[11];
     MqSdSub *t;

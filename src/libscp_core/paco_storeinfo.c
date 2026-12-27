@@ -18,7 +18,7 @@ typedef struct PaCo {
     PaCoSlot *slots;
 } PaCo;
 
-int PaCo_Next(PaCo *paco, unsigned int *index) __asm__("FUN_00024ad0");
+int sRing_Next(PaCo *paco, unsigned int *index);
 
 int PaCo_StoreInfoPackage(PaCo *paco, void *pkg)
 {
@@ -36,7 +36,7 @@ int PaCo_StoreInfoPackage(PaCo *paco, void *pkg)
         } else {
             paco->slots[paco->head].pkg = pkg;
             paco->slots[paco->head].state = 2;
-            PaCo_Next(paco, &paco->head);
+            sRing_Next(paco, &paco->head);
         }
         if (StarRec_PAL_MutexSignal(paco->mutex) != 0) {
             ret = 7;

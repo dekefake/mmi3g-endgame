@@ -26,14 +26,14 @@ int CDispatcher_GetSvcCompHandle(void *d, int comp, void *out);
 int CDispatcher_AddCallMsgListener(void *d, void *comp, const char *name, const char *params, const char *results,
                                    void *cb, void *arg);
 int CDispatcher_AddRespMsgListener(void *d, void *comp, const char *name, void *cb, void *arg);
-int sISCore_AddCheckComp(void *core, void *cb, void *arg) __asm__("FUN_0002f880");
-int sISCore_AddAbortCheckCb(void *core, void *cb, void *arg) __asm__("FUN_0002f96c");
-int sISRecognizer_CbDummy(void *c) __asm__("FUN_00034628") __attribute__((visibility("hidden")));
-int sISRecognizer_CheckComp(void *c) __asm__("FUN_00033ed4") __attribute__((visibility("hidden")));
-int sISRecognizer_AbortCheck(void *c) __asm__("FUN_000342c4") __attribute__((visibility("hidden")));
-int sISRecognizer_CbCheckDsr(void *c) __asm__("FUN_000343a8") __attribute__((visibility("hidden")));
-extern const char recognizerName[] __asm__("d_00053dcc") __attribute__((visibility("hidden")));
-extern const char recognizerCheckDsr[] __asm__("d_00053dbc") __attribute__((visibility("hidden")));
+int sISCore_AddCheckComp(void *core, void *cb, void *arg);
+int sISCore_AddAbortCheckCb(void *core, void *cb, void *arg);
+int sISRecognizer_CbDummy(void *c) __attribute__((visibility("hidden")));
+int sISRecognizer_CheckComp(void *c) __attribute__((visibility("hidden")));
+int sISRecognizer_AbortCheck(void *c) __attribute__((visibility("hidden")));
+int sISRecognizer_CbCheckDsr(void *c) __attribute__((visibility("hidden")));
+extern const char recognizerName[] __attribute__((visibility("hidden")));
+extern const char recognizerCheckDsr[] __attribute__((visibility("hidden")));
 
 static __inline__ int sISRecognizer_RegisterToISCore(ISRecognizer *s)
 {

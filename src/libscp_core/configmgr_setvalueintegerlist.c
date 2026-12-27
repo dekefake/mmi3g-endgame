@@ -6,7 +6,7 @@ int dynstring_deInit(char ***pds);
 int itostr(int value, char **text);
 int ConfigMgr_SetValueString(void *c, const char *section, const char *key, const char *value);
 extern const char stringFormat[] __attribute__((visibility("hidden")));
-extern const char listSeparator[] __asm__("d_00040544") __attribute__((visibility("hidden")));
+const char listComma[] __attribute__((visibility("hidden"), aligned(4))) = ",";
 
 int ConfigMgr_SetValueIntegerList(void *c, const char *section, const char *key, int *values, unsigned int count)
 {
@@ -37,7 +37,7 @@ int ConfigMgr_SetValueIntegerList(void *c, const char *section, const char *key,
             } else {
                 internStarRec_PAL_free(text);
                 text = (char *)rc;
-                if (i + 1 < count && dynstring_append(ds, listSeparator) != 0) {
+                if (i + 1 < count && dynstring_append(ds, listComma) != 0) {
                     ret = 3;
                 }
                 values++;

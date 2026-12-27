@@ -7,7 +7,7 @@ typedef struct NvNode {
     struct NvNode *next;
 } NvNode;
 
-int sNvList_Prepend(NvNode **pp, const char *name, const char *value) __asm__("FUN_00031648");
+int sNvList_Prepend(NvNode **pp, const char *name, const char *value);
 
 int sNvList_Prepend(NvNode **pp, const char *name, const char *value)
 {

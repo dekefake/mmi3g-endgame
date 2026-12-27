@@ -29,8 +29,8 @@ typedef struct {
 #define DCMD_I2C_SENDRECV __DIOTF(_DCMD_MISC, 7, i2c_sendrecv_t)
 #define DCMD_I2C_SELECT_BUS __DIOT(_DCMD_MISC, 23, int)
 
-int readI2C(int fd, unsigned address, uint8_t reg, void *data, unsigned length) __asm__("FUN_08042040");
-int writeI2C(int fd, unsigned address, const void *data, unsigned length) __asm__("FUN_08042160");
-int writeI2CRegister(int fd, unsigned address, uint8_t reg, uint8_t value) __asm__("FUN_08042280");
+int readI2C(int fd, unsigned address, uint8_t reg, void *data, unsigned length);
+int writeI2C(int fd, unsigned address, const void *data, unsigned length);
+int writeI2CRegister(int fd, unsigned address, uint8_t reg, uint8_t value);
 
 #endif

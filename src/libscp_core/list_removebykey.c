@@ -13,8 +13,8 @@ typedef struct RbList {
     RbItem *head;
 } RbList;
 
-int sRbList_Detach(RbList *l, RbItem *item) __asm__("FUN_0000bffc");
-int sRbList_RemoveKey(RbList *l, int key) __asm__("FUN_0000c6ec");
+int sRkList_Remove(RbList *l, RbItem *item);
+int sRbList_RemoveKey(RbList *l, int key);
 
 int sRbList_RemoveKey(RbList *l, int key)
 {
@@ -31,7 +31,7 @@ int sRbList_RemoveKey(RbList *l, int key)
         cur = prev = l->head;
         while (cur != NULL && ret == 0) {
             if (cur->key == key) {
-                ret = sRbList_Detach(l, cur);
+                ret = sRkList_Remove(l, cur);
                 if (ret == 0) {
                     tmp = cur;
                     if (cur == prev) {

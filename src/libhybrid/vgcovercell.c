@@ -6,6 +6,20 @@ typedef struct VGIEdge {
 } VGIEdge;
 
 extern const unsigned vgiCoverTable[2][16] __attribute__((visibility("hidden")));
+const unsigned vgiCoverTable[2][16] = {
+    {
+        0x00000000, 0x000000ff, 0x0000ff00, 0x0000ffff,
+        0x00ff0000, 0x00ff00ff, 0x00ffff00, 0x00ffffff,
+        0xff000000, 0xff0000ff, 0xff00ff00, 0xff00ffff,
+        0xffff0000, 0xffff00ff, 0xffffff00, 0xffffffff
+    },
+    {
+        0x00000000, 0x00000001, 0x00000100, 0x00000101,
+        0x00010000, 0x00010001, 0x00010100, 0x00010101,
+        0x01000000, 0x01000001, 0x01000100, 0x01000101,
+        0x01010000, 0x01010001, 0x01010100, 0x01010101
+    }
+};
 
 static __inline__ unsigned vgiAddBytes(unsigned a, unsigned b)
 {

@@ -21,7 +21,7 @@ typedef struct EvQueue {
     int state;
 } EvQueue;
 
-void *sEventMgr_Thread(EvQueue *q) __asm__("FUN_00035e14");
+void *sEventMgr_Thread(EvQueue *q);
 
 void *sEventMgr_Thread(EvQueue *q)
 {

@@ -14,7 +14,7 @@ typedef struct PaCo {
     unsigned int *releaseArray;
 } PaCo;
 
-int PaCo_Release(PaCo *paco, void *x) __asm__("FUN_00024bb8");
+int PaCo_Release(PaCo *paco, void *x);
 
 int PaCo_ReleaseSamples(PaCo *paco, unsigned int *samples, void *x)
 {

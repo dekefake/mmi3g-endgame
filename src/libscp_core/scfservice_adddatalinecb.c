@@ -30,15 +30,15 @@ typedef struct SetSvc {
     void *files;
 } SetSvc;
 
-extern const char scfOk[] __asm__("d_0004a644") __attribute__((visibility("hidden")));
-extern const char scfError[] __asm__("d_0004a5e8") __attribute__((visibility("hidden")));
-extern const char scfInvalidValue[] __asm__("d_0004a7a8") __attribute__((visibility("hidden")));
-extern const char scfInvalidFile[] __asm__("d_0004a7c4") __attribute__((visibility("hidden")));
-extern const char fileNameKey[] __asm__("d_0004a79c") __attribute__((visibility("hidden")));
+extern const char scfOk[] __attribute__((visibility("hidden")));
+extern const char scfError[] __attribute__((visibility("hidden")));
+extern const char scfInvalidValue[] __attribute__((visibility("hidden")));
+extern const char scfInvalidFile[] __attribute__((visibility("hidden")));
+extern const char fileNameKey[] __attribute__((visibility("hidden")));
 extern const char scfColumnNameKey[] __attribute__((visibility("hidden")));
-extern const char dataKey[] __asm__("d_0004b960") __attribute__((visibility("hidden")));
-extern const char lineNumberKey[] __asm__("d_0004b9e4") __attribute__((visibility("hidden")));
-extern const char scfAllColumns[] __asm__("d_0004ba3c") __attribute__((visibility("hidden")));
+extern const char dataKey[] __attribute__((visibility("hidden")));
+extern const char lineNumberKey[] __attribute__((visibility("hidden")));
+extern const char scfAllColumns[] __attribute__((visibility("hidden")));
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_GetString(SetCall *call, const char *name, char **value);
@@ -51,9 +51,9 @@ int StarRec_DynArray_Get(void *array, int index, void *item);
 int StarRec_DynArray_Set(void *array, int index, void *item);
 int StarRec_DynArray_Inc(void *array, int count);
 int StarRec_DynArray_GetSize(void *array, unsigned int *size);
-int sSCFService_CmpFileName() __asm__("FUN_00027b1c") __attribute__((visibility("hidden")));
-int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list) __asm__("FUN_000257c8");
-int sSCFService_AddDataLineCallback(SetSvc *s, SetCall *call) __asm__("FUN_00029d6c");
+int sStrCmp_Ref() __attribute__((visibility("hidden")));
+int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list);
+int sSCFService_AddDataLineCallback(SetSvc *s, SetCall *call);
 
 static __inline__ int sSCFService_AppendDataLine(SetSvc *s, ScfFile *file, const char *columnName, GCFFV *list)
 {
@@ -199,7 +199,7 @@ int sSCFService_AddDataLineCallback(SetSvc *s, SetCall *call)
                                          "sSCFService_AddDataLineCallback(): invalid feature value list.");
             status = scfInvalidValue;
         } else {
-            r = StarRec_LL_search(s->files, &file, name, sSCFService_CmpFileName);
+            r = StarRec_LL_search(s->files, &file, name, sStrCmp_Ref);
             if (r != 0) {
                 if (r == 3) {
                     CDispatcher_SendError2Router(s->disp,

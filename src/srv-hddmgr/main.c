@@ -4,9 +4,8 @@
 #include <sys/slog.h>
 #include "hddmgr.h"
 
-int hddMgrConfigure(int argc, char *argv[]) __asm__("FUN_08050444");
-int hddMgrAttach(void) __asm__("FUN_080438a8");
-int hddMgrRun(void *signals) __asm__("FUN_080448a4");
+int hddMgrConfigure(int argc, char *argv[]);
+int hddMgrAttach(void);
 
 int hddMgrDaemon = 1;
 int hddMgrEnable = 11;

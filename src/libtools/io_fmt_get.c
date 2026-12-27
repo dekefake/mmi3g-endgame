@@ -7,7 +7,7 @@ typedef struct IoFormatG {
     unsigned int mode;
 } IoFormatG;
 
-int io_fmt_get(IoFormatG *h, int *out) __asm__("FUN_0001aa38");
+int io_fmt_get(IoFormatG *h, int *out);
 
 int io_fmt_get(IoFormatG *h, int *out)
 {

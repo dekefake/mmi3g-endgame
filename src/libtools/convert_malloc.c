@@ -2,7 +2,7 @@ extern void *internStarRec_PAL_malloc(unsigned n);
 extern void internStarRec_PAL_free(void *p);
 
 int convert_malloc(const void *in, void **out, int (*size)(const void *, int *),
-                   int (*fn)(const void *, void *, int)) __asm__("FUN_000209fc");
+                   int (*fn)(const void *, void *, int));
 
 int convert_malloc(const void *in, void **out, int (*size)(const void *, int *), int (*fn)(const void *, void *, int))
 {

@@ -8,7 +8,7 @@ typedef struct StrNode2 {
     struct StrNode2 *next;
 } StrNode2;
 
-int sStrNode2_Push(StrNode2 **list, const char *s, int a, int b) __asm__("FUN_00031254");
+int sStrNode2_Push(StrNode2 **list, const char *s, int a, int b);
 
 int sStrNode2_Push(StrNode2 **list, const char *s, int a, int b)
 {

@@ -11,7 +11,7 @@ typedef struct Chain {
     ChainNode *head;
 } Chain;
 
-int sChain_Append(Chain *c, void *data, ChainNode **out) __asm__("FUN_0000e320");
+int sChain_Append(Chain *c, void *data, ChainNode **out);
 
 int sChain_Append(Chain *c, void *data, ChainNode **out)
 {

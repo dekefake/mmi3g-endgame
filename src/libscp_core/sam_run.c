@@ -4,7 +4,7 @@ typedef struct SAM {
     StarRec_PAL_Mutex mutex;
 } SAM;
 
-int sSAM_Run(SAM *sam) __asm__("FUN_00020380");
+int sSAM_Run(SAM *sam);
 
 int SAM_Run(SAM *sam)
 {

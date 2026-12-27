@@ -16,12 +16,11 @@ typedef struct ISCoreDs {
 } ISCoreDs;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISCore_ParseVerStr(ISCoreDs *c, const char *ver, unsigned char *major, unsigned char *minor, unsigned char *patch)
-    __asm__("FUN_0002ca98");
-int sISCore_SetDefVerNum(ISCoreDs *c, const char *name, unsigned char a, unsigned char b, unsigned char e) __asm__("FUN_0002cc00");
-int sNameListD_Find(DefNode *list, const char *name, DefNode **out) __asm__("FUN_00031750");
-int sNvList_Prepend(DefNode **pp, const char *name, const char *value) __asm__("FUN_00031648");
-int ISCore_SetDefVerStr(ISCoreDs *c, const char *name, const char *ver) __asm__("FUN_0002dc10");
+int sISCore_ParseVerStr(ISCoreDs *c, const char *ver, unsigned char *major, unsigned char *minor, unsigned char *patch);
+int sISCore_SetDefVerNum(ISCoreDs *c, const char *name, unsigned char a, unsigned char b, unsigned char e);
+int sNameListD_Find(DefNode *list, const char *name, DefNode **out);
+int sNvList_Prepend(DefNode **pp, const char *name, const char *value);
+int ISCore_SetDefVerStr(ISCoreDs *c, const char *name, const char *ver);
 
 static __inline__ int sISCore_SetDefVerStr(ISCoreDs *s, const char *name, const char *ver)
 {

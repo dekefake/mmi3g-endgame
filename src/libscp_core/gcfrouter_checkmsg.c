@@ -12,7 +12,7 @@ typedef struct CheckMsg {
 
 int GCFParse_ParseHeader(void *parser, const char *text, CheckMsg **result);
 int GCFParse_FreeGCFStruct(void *parser, CheckMsg *msg);
-int sCfg_Lookup2(void *a, const char *name, int *out) __asm__("FUN_0000c438");
+int sCfg_Lookup2(void *a, const char *name, int *out);
 
 int GCFRouter_CheckGCFMsg(GCFRouterIf *router, const char *text);
 

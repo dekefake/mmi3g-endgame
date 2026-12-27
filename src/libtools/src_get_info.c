@@ -20,8 +20,8 @@ typedef struct Src {
     SrcState s;
 } Src;
 
-extern int queue_level(void *q, unsigned int *level) __asm__("FUN_00024d9c");
-extern int conv_info(void *c, int what, unsigned int *v) __asm__("FUN_000252e4");
+extern int q_get_used(void *q, unsigned int *level);
+extern int src_get_len(void *c, int what, unsigned int *v);
 
 int StarRec_SRC_getInfo(Src *h, int what, unsigned int *out)
 {
@@ -48,19 +48,19 @@ int StarRec_SRC_getInfo(Src *h, int what, unsigned int *out)
 
                 if (h->s.conv == 0 && h->s.bypass == 0) {
                     size = h->block;
-                    rc = queue_level(h->s.queue, &level);
+                    rc = q_get_used(h->s.queue, &level);
                 } else if (h->s.bypass != 0) {
                     if (h->mode == 1)
                         size = h->limit;
                     else
                         size = h->size;
-                    rc = queue_level(h->s.queue, &level);
+                    rc = q_get_used(h->s.queue, &level);
                 } else {
-                    rc = conv_info(h->s.conv, 1, &need);
+                    rc = src_get_len(h->s.conv, 1, &need);
                     if (rc == 0) {
                         if (h->mode == 1) {
                             size = need;
-                            rc = queue_level(h->s.queue, &level);
+                            rc = q_get_used(h->s.queue, &level);
                         } else {
                             size = h->size;
                             level = need;

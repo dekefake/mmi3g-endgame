@@ -6,8 +6,8 @@ typedef struct Io {
     unsigned int pos;
 } Io;
 
-int io_mem_getbase(Io *h, int *out) __asm__("FUN_0001d308");
-int io_mem_getptr(Io *h, char **out) __asm__("FUN_0001d334");
+int io_mem_getbase(Io *h, int *out);
+int io_mem_getptr(Io *h, char **out);
 
 int io_mem_getbase(Io *h, int *out)
 {

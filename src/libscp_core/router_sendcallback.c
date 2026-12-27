@@ -15,10 +15,10 @@ typedef struct ScbOwner {
     ScbRouter *router;
 } ScbOwner;
 
-int sRouter_Build(ScbOwner *o, void *c28, void *a, void *b, unsigned int c, char **out) __asm__("FUN_00009580");
-int sNotify_One(ScbOwner *o, void *target, char *buf) __asm__("FUN_00009310");
-int sMemMgr_Release(ScbOwner *o, char *data) __asm__("FUN_00009288");
-int sRouter_SendCallback(ScbOwner *o, void *a, void *b, unsigned int c) __asm__("FUN_0000982c");
+int sRouter_Build(ScbOwner *o, void *c28, void *a, void *b, unsigned int c, char **out);
+int sNotify_One(ScbOwner *o, void *target, char *buf);
+int sMemMgr_Release(ScbOwner *o, char *data);
+int sRouter_SendCallback(ScbOwner *o, void *a, void *b, unsigned int c);
 
 int sRouter_SendCallback(ScbOwner *o, void *a, void *b, unsigned int c)
 {

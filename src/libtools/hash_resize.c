@@ -14,12 +14,12 @@ typedef struct HashTable {
 
 extern void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 extern void internStarRec_PAL_free(void *p);
-extern unsigned int hash_prime(unsigned int n) __asm__("FUN_00016ee8");
-extern int hash_insert(HashTable *t, const char *name, unsigned int key) __asm__("FUN_000175c0");
+extern unsigned int hash_prime(unsigned int n);
+extern int hash_num_insert(HashTable *t, const char *name, unsigned int key);
 
-int hash_grow(HashTable *h, unsigned int n) __asm__("FUN_0001770c");
+int hash_num_grow(HashTable *h, unsigned int n);
 
-int hash_grow(HashTable *h, unsigned int n)
+int hash_num_grow(HashTable *h, unsigned int n)
 {
     HashTable t;
     unsigned int step;
@@ -47,7 +47,7 @@ int hash_grow(HashTable *h, unsigned int n)
                 rc = 0;
                 for (i = 0; (i < h->size) & (rc == 0); i++) {
                     if (h->tab[i].state == 1)
-                        rc = hash_insert(&t, h->tab[i].name, h->tab[i].key);
+                        rc = hash_num_insert(&t, h->tab[i].name, h->tab[i].key);
                 }
                 if (rc == 0) {
                     h->count = t.count;

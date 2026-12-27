@@ -12,8 +12,8 @@ typedef struct SfCall {
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_GetString(void *gcf, const char *name, const char **out);
 int ConfigMgr_StoreFile(void *c, const char *file, const char *prefix, const char *key);
-int sConfigSvc_SendIdentFVResp(SfSvc *s, void *call, const char *ident, const char *value) __asm__("FUN_000107cc");
-int sConfigSvc_StoreFile(SfSvc *s, SfCall *call) __asm__("FUN_00010a3c");
+int sConfigSvc_SendIdentFVResp(SfSvc *s, void *call, const char *ident, const char *value);
+int sConfigSvc_StoreFile(SfSvc *s, SfCall *call);
 
 extern const char errNone[] __attribute__((visibility("hidden")));
 extern const char keyFile[] __attribute__((visibility("hidden")));

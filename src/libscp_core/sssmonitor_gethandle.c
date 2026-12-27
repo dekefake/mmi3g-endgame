@@ -1,10 +1,10 @@
 #include "scp.h"
 
-extern void *sssMonitor __asm__("d_00059c4c") __attribute__((visibility("hidden")));
+void *sssMonitor __attribute__((visibility("hidden"))) = NULL;
 
-int sSSSMonitor_GetHandle(void **out) __asm__("FUN_0001ef2c");
+int SSSMonitor_GetMonitorHandle(void **out);
 
-int sSSSMonitor_GetHandle(void **out)
+int SSSMonitor_GetMonitorHandle(void **out)
 {
     int ret = 0;
 

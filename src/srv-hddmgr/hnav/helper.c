@@ -21,7 +21,7 @@
 #define PART_FORMAT_COMMAND 8
 
 
-void *helperDiskCheckThread(void *arg) __asm__("FUN_08048fac");
+void *helperDiskCheckThread(void *arg);
 
 int helperPerformDiskChecks(unsigned mask, hddmgr_ctl_t *ctl)
 {
@@ -84,7 +84,7 @@ unsigned helperGetArg(hddmgr_ctl_t *ctl)
     return ctl->mask;
 }
 
-int helperSetDiskCheckThreadState(hddmgr_ctl_t *ctl, int state) __asm__("FUN_08048f28");
+int helperSetDiskCheckThreadState(hddmgr_ctl_t *ctl, int state);
 int helperSetDiskCheckThreadState(hddmgr_ctl_t *ctl, int state)
 {
     int err;
@@ -299,7 +299,7 @@ void *helperDiskCheckThread(void *arg)
     return (void *)ret;
 }
 
-int helperLoadBitmaps(hddmgr_ctl_t *ctl) __asm__("FUN_0804975c");
+int helperLoadBitmaps(hddmgr_ctl_t *ctl);
 int helperLoadBitmaps(hddmgr_ctl_t *ctl)
 {
     int ret;
@@ -333,7 +333,7 @@ int helperLoadBitmaps(hddmgr_ctl_t *ctl)
     return ret;
 }
 
-int helperRemount(int set, unsigned *mode, const char *path) __asm__("FUN_08049818");
+int helperRemount(int set, unsigned *mode, const char *path);
 int helperRemount(int set, unsigned *mode, const char *path)
 {
     struct stat st;

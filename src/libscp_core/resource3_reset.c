@@ -7,9 +7,9 @@ typedef struct Res3 {
     int state;
 } Res3;
 
-int sRes3_Reset(Res3 *r) __asm__("FUN_00033330");
+int sISPrompter_Reset(Res3 *r);
 
-int sRes3_Reset(Res3 *r)
+int sISPrompter_Reset(Res3 *r)
 {
     int ret = 0;
 

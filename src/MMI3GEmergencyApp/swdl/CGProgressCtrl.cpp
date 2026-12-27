@@ -39,3 +39,7 @@ Int32 CGProgressCtrl::getResult() const
 {
     return mResult;
 }
+
+void CGProgressCtrl::onFinished()
+{
+}

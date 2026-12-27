@@ -24,7 +24,7 @@ typedef struct ScMgr {
 } ScMgr;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-void *sSysCallMgr_ProcessThread(ScMgr *m) __asm__("FUN_00034fc4");
+void *sSysCallMgr_ProcessThread(ScMgr *m);
 
 void *sSysCallMgr_ProcessThread(ScMgr *m)
 {

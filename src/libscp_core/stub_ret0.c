@@ -1,6 +1,6 @@
-int sStub_Ret0(void) __asm__("FUN_00039b48");
+int IPC_ComOpen_MQUEUE_QNX(void);
 
-int sStub_Ret0(void)
+int IPC_ComOpen_MQUEUE_QNX(void)
 {
     return 0;
 }

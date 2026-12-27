@@ -6,7 +6,7 @@ typedef struct ISSpmDummy {
 } ISSpmDummy;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISSpm_CbDummy(ISSpmDummy *c) __asm__("FUN_00033028");
+int sISSpm_CbDummy(ISSpmDummy *c);
 
 int sISSpm_CbDummy(ISSpmDummy *c)
 {

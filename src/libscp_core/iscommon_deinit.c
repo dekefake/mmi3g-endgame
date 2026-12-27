@@ -10,7 +10,7 @@ typedef struct ISCommon {
 } ISCommon;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISCommon_Reset(ISCommon *s) __asm__("FUN_00031918");
+int sISCommon_Reset(ISCommon *s);
 
 int ISCommon_DeInit(ISCommon **pp)
 {

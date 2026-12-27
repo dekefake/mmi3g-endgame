@@ -12,11 +12,11 @@ int StarRec_IoFileClose(void **io);
 int dynstring_init(char ***ds);
 int dynstring_reset(char **ds);
 int dynstring_deInit(char ***ds);
-int sConfig_CheckHeader(void *io) __asm__("FUN_0000da38");
-int sDynString_ReadLines(void *io, char **ds) __asm__("FUN_0000dad4");
-int sConfig_ParseLine(const char *text, char ***prefix, char ***key, char ***value) __asm__("FUN_0000db70");
-int sConfig_Add(ConfigMgr *c, char ***prefix, char ***key, char ***value, void **entry) __asm__("FUN_0000e428");
-int sConfig_RemoveChain(ConfigMgr *c, void *entry) __asm__("FUN_0000e980");
+int sISCore_CheckHeader(void *io);
+int sDynString_ReadLines(void *io, char **ds);
+int sConfig_ParseLine(const char *text, char ***prefix, char ***key, char ***value);
+int sConfig_Add(ConfigMgr *c, char ***prefix, char ***key, char ***value, void **entry);
+int sConfig_RemoveChain(ConfigMgr *c, void *entry);
 
 const char defaultConfigFile[] __attribute__((visibility("hidden"), aligned(4))) = "default.cfg";
 
@@ -46,7 +46,7 @@ int ConfigMgr_LoadFile(ConfigMgr *c, const char *file, const char *prefix)
         }
         if (rc != 0) {
             ret = 5;
-        } else if (sConfig_CheckHeader(io) != 0) {
+        } else if (sISCore_CheckHeader(io) != 0) {
             ret = 6;
         } else if (dynstring_init(&line) != 0) {
             ret = 3;

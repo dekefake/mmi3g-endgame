@@ -24,17 +24,17 @@ typedef struct {
     int success;
 } tRefreshRate;
 
-extern IntMap *pendingReplies __asm__("d_08058678");
-extern int debugOutput __asm__("d_080543d8");
-extern char statusText[16384] __asm__("d_08054678");
+extern char statusText[16384];
+extern IntMap *pendingReplies;
+extern int debugOutput;
 
-void replyPending(int cid) __asm__("FUN_08042528");
-void terminate(int status) __asm__("FUN_08042590");
-void signalHandler(int signal) __asm__("FUN_080425ac");
-int dataReadHandler(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_080425dc");
-char *nextToken(char *text, char **rest) __asm__("FUN_08042694");
-int dataWriteHandler(resmgr_context_t *ctp, io_write_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_08042714");
-int unblockHandler(resmgr_context_t *ctp, io_pulse_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_080428d0");
-int devCtlHandler(resmgr_context_t *ctp, io_devctl_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_08042940");
+void replyPending(int cid);
+void terminate(int status);
+void signalHandler(int signal);
+int dataReadHandler(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb);
+char *nextToken(char *text, char **rest);
+int dataWriteHandler(resmgr_context_t *ctp, io_write_t *msg, iofunc_ocb_t *ocb);
+int unblockHandler(resmgr_context_t *ctp, io_pulse_t *msg, iofunc_ocb_t *ocb);
+int devCtlHandler(resmgr_context_t *ctp, io_devctl_t *msg, iofunc_ocb_t *ocb);
 
 #endif

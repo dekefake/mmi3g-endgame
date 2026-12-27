@@ -13,7 +13,7 @@ typedef struct Io {
 
 extern void internStarRec_PAL_free(void *p);
 
-int io_buf_free(Io *h) __asm__("FUN_0001ae9c");
+int io_buf_free(Io *h);
 
 int io_buf_free(Io *h)
 {

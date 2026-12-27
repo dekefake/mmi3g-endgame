@@ -97,12 +97,12 @@ extern const char monitorEmptyText[] __attribute__((visibility("hidden")));
 extern int sendErrors __attribute__((visibility("hidden")));
 
 int GCFRouter_SetMonitorCallback(void *router, void *cb, void *arg);
-int sMonitorSvc_RouterCb(void *a, void *b) __asm__("FUN_000191dc");
+int SSSMonitor_GCFMonitorCB(void *a, void *b);
 int CDispatcher_SendError2Router(void *d, const char *text);
 int CDispatcher_SendGCFStruct2Router(void *d, void *gcf);
 void CDC_ThrowMsg(void *d, const char *text, const char *file, int line, int type, int ret);
-int sSSSMonitor_Receive(MonitorMsg **msg) __asm__("FUN_0001f12c");
-int sSSSMonitor_FreeMsg(MonitorMsg **msg) __asm__("FUN_0001f2d0");
+int sSSSMonitor_Receive(MonitorMsg **msg);
+int sSSSMonitor_FreeMsg(MonitorMsg **msg);
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
 int StarRec_PAL_fclose(void *f);
 int StarRec_PAL_fflush(void *f);
@@ -123,12 +123,12 @@ int StarRec_LL_searchNext(void *list, ToFileData **item, const char *key, int (*
 int StarRec_LL_isEmpty(void *list, int *empty);
 int StarRec_LL_getFirst(void *list, MsgEvntElem **elem);
 int StarRec_LL_getNext(void *list, MsgEvntElem **elem);
-int sMonitorSvc_ToFileMainIdCmp(ToFileData *data, const char *name) __asm__("FUN_0001890c")
+int sMonitorSvc_ToFileMainIdCmp(ToFileData *data, const char *name)
     __attribute__((visibility("hidden")));
-int sMonitorSvc_ToFileCloseElem(MonitorSvc *m, ToFileData **pp) __asm__("FUN_00018c04");
-int monitorSvcOpenLogFile(MonitorSvc *m, MonLogFile *f) __asm__("FUN_000194d8");
+int sMonitorSvc_ToFileCloseElem(MonitorSvc *m, ToFileData **pp);
+int monitorSvcOpenLogFile(MonitorSvc *m, MonLogFile *f);
 
-int sMonitorSvc_SendThread(void *arg) __asm__("FUN_0001cd04") __attribute__((visibility("hidden")));
+int sMonitorSvc_SendThread(void *arg) __attribute__((visibility("hidden")));
 
 static __inline__ __attribute__((always_inline)) int sMonitorSvc_ToFileWrite(MonitorSvc *m, MonitorMsg *msg,
                                                                              ToFileData *data)
@@ -620,7 +620,7 @@ int sMonitorSvc_SendThread(void *arg)
     } else {
         m = (MonitorSvc *)arg;
         if (m->routerCb != 0) {
-            if (GCFRouter_SetMonitorCallback(m->router, sMonitorSvc_RouterCb, m) != 0) {
+            if (GCFRouter_SetMonitorCallback(m->router, SSSMonitor_GCFMonitorCB, m) != 0) {
                 CDispatcher_SendError2Router(m->disp, "sendThread(): CDispatcher_SetMonitorCallback() failed.");
                 ret = 1;
             }

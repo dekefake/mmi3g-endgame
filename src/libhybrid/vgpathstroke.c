@@ -21,7 +21,9 @@ typedef struct VGIStrokeKey {
     VGIPath *path;
 } VGIStrokeKey;
 
-extern const int vgiStrokeCoords[] __attribute__((visibility("hidden")));
+static const int vgiStrokeCoords[] = {
+    0, 2, 2, 1, 1, 4, 6, 2, 4, 5, 5, 5, 5
+};
 extern void vgiChainListReset(void *l);
 extern int hgObjMarked(void *o);
 extern void *vgiChainTake(void *l);

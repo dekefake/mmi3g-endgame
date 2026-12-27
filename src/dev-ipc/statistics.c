@@ -5,12 +5,12 @@
 #include "timer.h"
 #include "trace.h"
 
-extern ipc_timer_t *rateTimer __asm__("d_08052720");
+stats_t stats;
+static ipc_timer_t *rateTimer;
 
-unsigned cyclesToMs(unsigned cycles) __asm__("FUN_0804dc20");
-unsigned cyclesToNs(unsigned cycles) __asm__("FUN_0804dce0");
+unsigned cyclesToMs(unsigned cycles);
+unsigned cyclesToNs(unsigned cycles);
 
-int statisticsInit(unsigned startTime) __asm__("FUN_0804b720");
 int statisticsInit(unsigned startTime)
 {
     unsigned i;
@@ -48,7 +48,6 @@ int statisticsInit(unsigned startTime)
     return 0;
 }
 
-void statisticsStart(struct sigevent *event) __asm__("FUN_0804b7e0");
 void statisticsStart(struct sigevent *event)
 {
     rateTimer = timerCreate(event);
@@ -58,14 +57,12 @@ void statisticsStart(struct sigevent *event)
     }
 }
 
-void statisticsStop(void) __asm__("FUN_0804b840");
 void statisticsStop(void)
 {
     if (rateTimer != NULL)
         timerDestroy(rateTimer);
 }
 
-void statisticsRate(void) __asm__("FUN_0804b880");
 void statisticsRate(void)
 {
     channel_stats_t *ch;
@@ -87,7 +84,6 @@ void statisticsRate(void)
     }
 }
 
-unsigned statisticsPrint(client_t *client) __asm__("FUN_0804b900");
 unsigned statisticsPrint(client_t *client)
 {
     unsigned len = 0;
@@ -140,7 +136,6 @@ unsigned statisticsPrint(client_t *client)
     return len;
 }
 
-void statisticsTrace(void) __asm__("FUN_0804bb80");
 void statisticsTrace(void)
 {
     channel_stats_t *st;

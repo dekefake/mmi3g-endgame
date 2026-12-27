@@ -1,6 +1,6 @@
 #include "a2dg.h"
 
-void A2DGPaint_destroy(A2DGPaint *p);
+void A2DGVGPaintRef_destroy(A2DGPaint *p);
 
 A2DGPaint *A2DGPaint_create(void *ctx, unsigned type)
 {
@@ -8,7 +8,7 @@ A2DGPaint *A2DGPaint_create(void *ctx, unsigned type)
 
     if (p == 0)
         return 0;
-    if (!hgObjectCreate(p, 4, 1, (void (*)(void *))A2DGPaint_destroy, ctx)) {
+    if (!hgObjectCreate(p, 4, 1, (void (*)(void *))A2DGVGPaintRef_destroy, ctx)) {
         hgFree(ctx, p);
         return 0;
     }
@@ -35,7 +35,7 @@ A2DGPaint *A2DGPaint_create(void *ctx, unsigned type)
     return p;
 }
 
-void A2DGPaint_destroy(A2DGPaint *p)
+void A2DGVGPaintRef_destroy(A2DGPaint *p)
 {
     if (p->paint != 0)
         vgDestroyPaint(p->paint);

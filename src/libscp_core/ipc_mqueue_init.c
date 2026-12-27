@@ -1,6 +1,6 @@
 #include "scp.h"
 
-void *sMQueue_Create(const char *name) __asm__("FUN_000390f4");
+void *sMQueue_Create(const char *name);
 int starRec_PAL_PosixQueuesInitImplementation(void);
 
 int IPC_Com_Init_MQUEUE_QNX(void **out, const char *name)

@@ -13,10 +13,10 @@ typedef struct Io {
     int w52[18];
     IoState x;
 } Io;
-extern int io_fmt_default(Io *h) __asm__("FUN_0001ab38");
-extern int io_fmt_apply(Io *h, int v) __asm__("FUN_0001a8d4");
-extern int io_get_char(Io *h, int *c) __asm__("FUN_0001a5b0");
-extern int io_read(Io *h, char *p, int n, unsigned *got) __asm__("FUN_0001a2f4");
+extern int io_fmt_default(Io *h);
+extern int io_bom_detect(Io *h, int v);
+extern int io_get_char(Io *h, int *c);
+extern int io_read(Io *h, char *p, int n, unsigned *got);
 
 int StarRec_IoRead(Io *h, char *buf, unsigned n, unsigned *out)
 {
@@ -40,7 +40,7 @@ int StarRec_IoRead(Io *h, char *buf, unsigned n, unsigned *out)
                 rc = io_fmt_default(h);
             if (rc == 0) {
                 if (h->fmt == 0)
-                    rc = io_fmt_apply(h, 1);
+                    rc = io_bom_detect(h, 1);
                 if (rc == 0) {
                     if (h->csize == 0) {
                         i = 0;
@@ -153,7 +153,7 @@ int StarRec_IoReadUTF16(Io *h, unsigned short *buf, unsigned n, unsigned *out)
             rc = io_fmt_default(h);
         if (rc == 0) {
             if (h->fmt == 0)
-                rc = io_fmt_apply(h, 1);
+                rc = io_bom_detect(h, 1);
             if (rc == 0) {
                 if (h->csize != 1)
                     rc = 8;
@@ -202,7 +202,7 @@ int StarRec_IoReadUTF32(Io *h, int *buf, unsigned n, unsigned *out)
             rc = io_fmt_default(h);
         if (rc == 0) {
             if (h->fmt == 0)
-                rc = io_fmt_apply(h, 1);
+                rc = io_bom_detect(h, 1);
             if (rc == 0) {
                 if (h->csize != 2)
                     rc = 8;

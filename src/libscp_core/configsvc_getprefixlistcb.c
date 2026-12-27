@@ -19,7 +19,7 @@ int ConfigMgr_GetPrefixElem(void *c, int index, const char **value, int *len);
 int dynstring_init(char ***ds);
 int dynstring_deInit(char ***ds);
 int dynstring_append(char **ds, const char *format, ...);
-int sConfigSvc_GetPrefixList(CsvSvc *s, CsvCall *call) __asm__("FUN_00010f90");
+int sConfigSvc_GetPrefixList(CsvSvc *s, CsvCall *call);
 
 extern const char errNone[] __attribute__((visibility("hidden")));
 extern const char errNotFound[] __attribute__((visibility("hidden")));

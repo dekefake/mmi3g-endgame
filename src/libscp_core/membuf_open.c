@@ -8,9 +8,9 @@ typedef struct MemBuf {
     int left;
 } MemBuf;
 
-int sMemBuf_ReadI32(MemBuf *b) __asm__("FUN_00022d7c");
-int sPtr_Free(void **p) __asm__("FUN_00022dd0");
-int sMemBuf_Open(MemBuf **out, int tag1, int tag2, const unsigned char *data) __asm__("FUN_00022e10");
+int sMemBuf_ReadI32(MemBuf *b);
+int sPtr_Free(void **p);
+int sMemBuf_Open(MemBuf **out, int tag1, int tag2, const unsigned char *data);
 
 int sMemBuf_Open(MemBuf **out, int tag1, int tag2, const unsigned char *data)
 {

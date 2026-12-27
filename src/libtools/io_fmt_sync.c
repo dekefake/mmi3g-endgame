@@ -9,10 +9,10 @@ typedef struct IoFmtH {
     int state;
 } IoFmtH;
 
-extern IoFmtEnt io_fmt_tab[] __asm__("d_0007efa4") __attribute__((visibility("hidden")));
-extern int io_fmt_get(IoFmtH *h, int *idx) __asm__("FUN_0001aa38");
+extern IoFmtEnt io_bom_tab[] __attribute__((visibility("hidden")));
+extern int io_fmt_get(IoFmtH *h, int *idx);
 
-int io_fmt_sync(IoFmtH *h) __asm__("FUN_0001aa90");
+int io_fmt_sync(IoFmtH *h);
 
 int io_fmt_sync(IoFmtH *h)
 {
@@ -38,7 +38,7 @@ int io_fmt_sync(IoFmtH *h)
             rc = io_fmt_get(h, v);
             if (rc != 0)
                 break;
-            e = &io_fmt_tab[v[0]];
+            e = &io_bom_tab[v[0]];
             rc = h->cb(h, e->a, e->b, &v[1]);
             if (rc != 0)
                 break;

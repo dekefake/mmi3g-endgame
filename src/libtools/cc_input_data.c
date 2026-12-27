@@ -1,7 +1,6 @@
 #include "cc.h"
 #include "cc_log.h"
 
-extern const char s_input_data[] __asm__("s_00079004") __attribute__((visibility("hidden")));
 extern int StarRec_SRC_getFreeEntries(int src, int *n);
 extern int StarRec_SRC_getUsedEntries(int src, int *n);
 extern int StarRec_SRC_Read_putData(int src, const void *data, int n, int *done);
@@ -15,7 +14,7 @@ int StarRec_CC_InputData(CCH *h, const void *data, int *ready)
     int used;
     int i;
 
-    CC_LOG(6, s_input_data, h);
+    CC_LOG(6, "InputData-%x:\n", h);
     c = h->c;
     *ready = 0;
     if (data == 0) {

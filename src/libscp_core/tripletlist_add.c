@@ -12,7 +12,7 @@ typedef struct TripletOwner {
     Triplet *head;
 } TripletOwner;
 
-int sTriplet_Add(TripletOwner *o, unsigned char a, unsigned char b, unsigned char c) __asm__("FUN_00031568");
+int sTriplet_Add(TripletOwner *o, unsigned char a, unsigned char b, unsigned char c);
 
 int sTriplet_Add(TripletOwner *o, unsigned char a, unsigned char b, unsigned char c)
 {

@@ -1,6 +1,6 @@
 #include "src_types.h"
 
-extern int src_open(SRC **ph, SRCParams *p, int dir) __asm__("FUN_00024244");
+extern int src_open(SRC **ph, SRCParams *p, int dir);
 
 int StarRec_SRC_Write_open(SRC **ph, SRCParams *p)
 {

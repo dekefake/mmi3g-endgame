@@ -3,7 +3,7 @@
 int GCFParse_Parse(void *parser, const char *text, void **result);
 int GCFParse_FreeGCFStruct(void *parser, void *msg);
 int MsgQueue_TrySendMsg(MsgQueue *q, void *msg, int prio);
-int sRouter_QueueMsg(GCFRouterIf *router, void *src, char *text, int prio) __asm__("FUN_0000b170");
+int sRouter_QueueMsg(GCFRouterIf *router, void *src, char *text, int prio);
 
 int sRouter_QueueMsg(GCFRouterIf *router, void *src, char *text, int prio)
 {

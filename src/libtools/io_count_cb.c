@@ -11,7 +11,7 @@ typedef struct IoH {
     IoQ *q;
 } IoH;
 
-int io_count_cb(IoH *h, unsigned int n, unsigned int *out) __asm__("FUN_0001a3c8");
+int io_count_cb(IoH *h, unsigned int n, unsigned int *out);
 
 int io_count_cb(IoH *h, unsigned int n, unsigned int *out)
 {

@@ -23,14 +23,14 @@ typedef struct RaOwner {
     RaRouter *router;
 } RaOwner;
 
-extern const char *kCtrlRack __asm__("d_00059b9c") __attribute__((visibility("hidden")));
-extern const char *kCtrlEnd __asm__("d_00059ba0") __attribute__((visibility("hidden")));
+const char *kCtrlRack __attribute__((visibility("hidden"))) = "CTRL RACK ";
+const char *kCtrlEnd __attribute__((visibility("hidden"))) = ";";
 
-int sRouter_SendCallback(RaOwner *o, const char *text, char *msg, int c) __asm__("FUN_0000982c");
-int sRouter_AllocBuf(RaOwner *o, int size, char **out) __asm__("FUN_000093c0");
-int sMemMgr_Release(RaOwner *o, char *data) __asm__("FUN_00009288");
-int sNotify_One(RaOwner *o, RaChan *node, char *msg) __asm__("FUN_00009310");
-int sGCFRouterCtrl_CtrlRackMsgReceived(RaOwner *o, RaChan *chan, char *msg, void *res) __asm__("FUN_000098d4");
+int sRouter_SendCallback(RaOwner *o, const char *text, char *msg, int c);
+int sMemMgr_Alloc(RaOwner *o, int size, char **out);
+int sMemMgr_Release(RaOwner *o, char *data);
+int sNotify_One(RaOwner *o, RaChan *node, char *msg);
+int sGCFRouterCtrl_CtrlRackMsgReceived(RaOwner *o, RaChan *chan, char *msg, void *res);
 
 int sGCFRouterCtrl_CtrlRackMsgReceived(RaOwner *o, RaChan *chan, char *msg, void *res)
 {
@@ -76,7 +76,7 @@ int sGCFRouterCtrl_CtrlRackMsgReceived(RaOwner *o, RaChan *chan, char *msg, void
                 len = StarRec_PAL_strlen(kCtrlRack);
                 len += StarRec_PAL_strlen(r->name);
                 len += StarRec_PAL_strlen(kCtrlEnd);
-                ret = sRouter_AllocBuf(o, len, &buf);
+                ret = sMemMgr_Alloc(o, len, &buf);
                 if (ret != 0) {
                     sRouter_SendCallback(
                         o, "ERROR sGCFRouterCtrl_CtrlRackMsgReceived(): sGCFRouter_RequestMsgBuffer() failed.", msg, 0);

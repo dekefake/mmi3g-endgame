@@ -16,8 +16,8 @@ typedef struct ConfigMgr {
     CrChain *chains;
 } ConfigMgr;
 
-int sConfig_DropItem(ConfigMgr *c, CrItem *item) __asm__("FUN_0000e7bc");
-int sConfig_RemoveChain(ConfigMgr *c, void *data) __asm__("FUN_0000e980");
+int sConfig_DropEntry(ConfigMgr *c, CrItem *item);
+int sConfig_RemoveChain(ConfigMgr *c, void *data);
 
 int sConfig_RemoveChain(ConfigMgr *c, void *data)
 {
@@ -53,7 +53,7 @@ int sConfig_RemoveChain(ConfigMgr *c, void *data)
             for (item = chain->items; item != NULL && ret == 0; item = chain->items) {
                 chain->items = item->next;
                 if (data != item->data) {
-                    ret = sConfig_DropItem(c, item);
+                    ret = sConfig_DropEntry(c, item);
                 }
                 internStarRec_PAL_free(item);
             }

@@ -33,9 +33,9 @@ typedef struct ISCoreAt {
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int StarRec_PAL_TimerStop(void *timer, int ms);
-int sISCore_CheckSendResp(ISCoreAt *s, void *hdr, int result, int error) __asm__("FUN_0002d1c4");
-int sISCore_Reset(ISCoreAt *s) __asm__("FUN_0002ce44");
-int sISCore_AbortThread(ISCoreAt *s) __asm__("FUN_0002d62c");
+int sISCore_CheckSendResp(ISCoreAt *s, void *hdr, int result, int error);
+int sISCore_Reset(ISCoreAt *s);
+int sISCore_AbortThread(ISCoreAt *s);
 
 int sISCore_AbortThread(ISCoreAt *s)
 {

@@ -6,11 +6,11 @@ typedef struct IntegritySvc {
 
 int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value);
 int CDispatcher_SendGCFStruct2Router(void *d, void *gcf);
-int sIntegrity_Text(void *a, unsigned int index, const char **out) __asm__("FUN_0002c9c4");
-int sIntegrity_Status(void *a, unsigned int index, const char **out) __asm__("FUN_0002ca2c");
-int sIntegrity_Send(IntegritySvc *s, void *gcf, unsigned int result, unsigned int error) __asm__("FUN_0002d1c4");
+int sIntegrity_Text(void *a, unsigned int index, const char **out);
+int sIntegrity_Status(void *a, unsigned int index, const char **out);
+int sISCore_CheckSendResp(IntegritySvc *s, void *gcf, unsigned int result, unsigned int error);
 
-int sIntegrity_Send(IntegritySvc *s, void *gcf, unsigned int result, unsigned int error)
+int sISCore_CheckSendResp(IntegritySvc *s, void *gcf, unsigned int result, unsigned int error)
 {
     int ret = 0;
     const char *text = NULL;

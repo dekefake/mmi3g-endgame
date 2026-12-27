@@ -8,9 +8,9 @@ typedef struct BStrW {
     int f36;
 } BStrW;
 
-extern unsigned crc32_update(unsigned crc, const void *buf, unsigned len) __asm__("FUN_00011d6c");
+extern unsigned calcCrc(unsigned crc, const void *buf, unsigned len);
 
-int bstr_header_crc(BStrW *h, int a, unsigned *out) __asm__("FUN_00017bac");
+int bstr_header_crc(BStrW *h, int a, unsigned *out);
 
 int bstr_header_crc(BStrW *h, int a, unsigned *out)
 {
@@ -23,19 +23,19 @@ int bstr_header_crc(BStrW *h, int a, unsigned *out)
         rc = 2;
     else {
         t = 0x42535452;
-        crc = crc32_update(0, &t, 4);
-        crc = crc32_update(crc, &a, 4);
-        crc = crc32_update(crc, &h->f24, 4);
+        crc = calcCrc(0, &t, 4);
+        crc = calcCrc(crc, &a, 4);
+        crc = calcCrc(crc, &h->f24, 4);
         t = 0x24242424;
-        crc = crc32_update(crc, &t, 4);
+        crc = calcCrc(crc, &t, 4);
         t = 16;
-        crc = crc32_update(crc, &t, 4);
-        crc = crc32_update(crc, &h->f36, 4);
+        crc = calcCrc(crc, &t, 4);
+        crc = calcCrc(crc, &h->f36, 4);
         if (h->ext == 0)
             t = (h->ver[0] << 16) | (h->ver[1] << 8) | h->ver[2] | 0x56000000;
         else
             t = 0x56010006;
-        *out = crc32_update(crc, &t, 4);
+        *out = calcCrc(crc, &t, 4);
     }
     return rc;
 }

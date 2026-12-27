@@ -19,7 +19,7 @@ typedef struct ConfigMgr {
 } ConfigMgr;
 
 int dynstring_deInit(void *ds);
-int sConfig_DropEntry(ConfigMgr *c, DiEntry **pe) __asm__("FUN_0000e7bc");
+int sConfig_DropEntry(ConfigMgr *c, DiEntry **pe);
 
 static __inline__ int sConfig_DropSection(ConfigMgr *c, DiSection **ps)
 {

@@ -27,42 +27,42 @@ typedef struct level {
     struct level *next;
 } level_t;
 
-extern unsigned char rxToggle __asm__("d_08051d50");
-extern int chid __asm__("d_08051d54");
-extern int coid __asm__("d_08051d58");
-extern unsigned char idle __asm__("d_080520c4");
-extern int pending __asm__("d_080520c8");
-extern pthread_mutex_t *pendingMutex __asm__("d_080520cc");
-extern event_t *sendEvent __asm__("d_080520d0");
-extern thread_t *handler __asm__("d_080520d4");
-extern volatile unsigned flags __asm__("d_080520d8");
-extern channel_t *txChannel __asm__("d_080520dc");
-extern unsigned char txToggle __asm__("d_080520e0");
-extern unsigned retries __asm__("d_080520e4");
-extern pthread_mutex_t *sortMutex __asm__("d_080520e8");
-extern event_t *rateEvent __asm__("d_080520ec");
-extern event_t *timeoutEvent __asm__("d_080520f0");
-extern event_t *errorEvent __asm__("d_080520f4");
-extern event_t *nackEvent __asm__("d_080520f8");
-extern event_t *ackEvent __asm__("d_080520fc");
-extern event_t *txWatchdogEvent __asm__("d_08052100");
-extern event_t *rxWatchdogEvent __asm__("d_08052104");
-extern event_t *rxEvent __asm__("d_08052108");
-extern level_t *levels __asm__("d_0805210c");
+static unsigned char rxToggle = 0xff;
+static int chid = -1;
+static int coid = -1;
+static unsigned char idle;
+static int pending;
+static pthread_mutex_t *pendingMutex;
+static event_t *sendEvent;
+static thread_t *handler;
+static volatile unsigned flags;
+static channel_t *txChannel;
+static unsigned char txToggle;
+static unsigned retries;
+static pthread_mutex_t *sortMutex;
+static event_t *rateEvent;
+static event_t *timeoutEvent;
+static event_t *errorEvent;
+static event_t *nackEvent;
+static event_t *ackEvent;
+static event_t *txWatchdogEvent;
+static event_t *rxWatchdogEvent;
+static event_t *rxEvent;
+static level_t *levels;
 
-void flowInit(void) __asm__("FUN_08042440");
-unsigned char flowTxOn(channel_t *ch) __asm__("FUN_080425a0");
-void flowUpdate(unsigned char id) __asm__("FUN_080425e0");
-void flowReceive(unsigned char version, unsigned char count) __asm__("FUN_08042700");
-void flowSend(unsigned char type) __asm__("FUN_08042ac0");
-void statisticsStart(struct sigevent *event) __asm__("FUN_0804b7e0");
-void statisticsStop(void) __asm__("FUN_0804b840");
-void statisticsRate(void) __asm__("FUN_0804b880");
+void flowInit(void);
+unsigned char flowTxOn(channel_t *ch);
+void flowUpdate(unsigned char id);
+void flowReceive(unsigned char version, unsigned char count);
+void flowSend(unsigned char type);
+void statisticsStart(struct sigevent *event);
+void statisticsStop(void);
+void statisticsRate(void);
 
-int handlerRepeat(ipc_timer_t *timer) __asm__("FUN_08044ea0");
-void handlerDone(thread_t *thread, ipc_timer_t *timer, unsigned char failed) __asm__("FUN_08045140");
-void handlerRun(thread_t *thread, void *arg) __asm__("FUN_08045440");
-void levelsFree(void) __asm__("FUN_08046600");
+int handlerRepeat(ipc_timer_t *timer);
+void handlerDone(thread_t *thread, ipc_timer_t *timer, unsigned char failed);
+void handlerRun(thread_t *thread, void *arg);
+void levelsFree(void);
 
 int handlerRepeat(ipc_timer_t *timer)
 {
@@ -80,7 +80,7 @@ int handlerRepeat(ipc_timer_t *timer)
             if (msg != NULL) {
                 TRACE_WARNING("dev-ipc: Repeat message (ch: %u)", msg->channel & CHANNEL_MASK);
                 halStartWrite(retries);
-                halWrite(msg->len + 2, msg);
+                halWriteData(msg->len + 2, msg);
                 halEndWrite();
             }
         }
@@ -201,7 +201,7 @@ void handlerRun(thread_t *thread, void *arg)
                                     if (out != NULL) {
                                         out->channel |= txToggle;
                                         halStartWrite(retries);
-                                        halWrite(out->len + 2, out);
+                                        halWriteData(out->len + 2, out);
                                         halEndWrite();
                                         if (timerStart(timer) == -1)
                                             TRACE_ERROR("dev-ipc: Can't start ack timer");
@@ -252,7 +252,7 @@ void handlerRun(thread_t *thread, void *arg)
                 watchdogSend();
             } else if (pulse.code == rxEvent->sig.sigev_code) {
                 halStartRead();
-                halRead(sizeof(head), head);
+                halReadData(sizeof(head), head);
                 if (optionsGet()->protocol != PROTOCOL_2)
                     rxToggle = 0xff;
                 switch (head[1] & CHANNEL_MASK) {
@@ -287,7 +287,7 @@ void handlerRun(thread_t *thread, void *arg)
                                     msg->data[0] = head[2];
                                     msg->data[1] = head[3];
                                     if (msg->len > 2)
-                                        halRead(msg->len - 2, &msg->data[2]);
+                                        halReadData(msg->len - 2, &msg->data[2]);
                                     stats.channels[msg->channel].f24++;
                                     if (msg->len > stats.channels[msg->channel].f4)
                                         stats.channels[msg->channel].f4 = msg->len;

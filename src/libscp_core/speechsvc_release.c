@@ -23,9 +23,9 @@ typedef struct SrHandle {
     SrData *d;
 } SrHandle;
 
-void sMsg_Dispose(SrData *o, SrJob *m) __asm__("FUN_00038400");
+void sMsg_Dispose(SrData *o, SrJob *m);
 
-int sSpSvc_Release(SrHandle **pp) __asm__("FUN_00038b2c");
+int sSpSvc_Release(SrHandle **pp);
 
 int sSpSvc_Release(SrHandle **pp)
 {

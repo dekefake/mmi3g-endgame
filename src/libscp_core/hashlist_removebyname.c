@@ -13,9 +13,9 @@ typedef struct HbList {
     HbNode *head;
 } HbList;
 
-unsigned int sHash_Text(const char *text) __asm__("FUN_0000be80");
-int sRkList_Remove(HbList *l, HbNode *key) __asm__("FUN_0000bffc");
-int sHashList_RemoveByName(HbList *l, const char *name) __asm__("FUN_0000c230");
+unsigned int sHash_Text(const char *text);
+int sRkList_Remove(HbList *l, HbNode *key);
+int sHashList_RemoveByName(HbList *l, const char *name);
 
 int sHashList_RemoveByName(HbList *l, const char *name)
 {

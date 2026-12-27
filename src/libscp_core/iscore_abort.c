@@ -10,8 +10,8 @@ typedef struct ISCoreAbort {
     int f44;
 } ISCoreAbort;
 
-int sISCore_Interrupt(ISCoreAbort *c) __asm__("FUN_0002cf0c");
-int sISCore_Abort(ISCoreAbort *c) __asm__("FUN_0002cfd8");
+int sISCore_Interrupt(ISCoreAbort *c);
+int sISCore_Abort(ISCoreAbort *c);
 
 int sISCore_Abort(ISCoreAbort *c)
 {

@@ -80,7 +80,7 @@ char *STRINGS_Str2Upper(char *s)
     return r;
 }
 
-char *str_skip_ws(char *s) __asm__("FUN_000235b6");
+char *str_skip_ws(char *s);
 
 char *str_skip_ws(char *s)
 {

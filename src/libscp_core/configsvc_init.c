@@ -1,4 +1,5 @@
 #include "scp.h"
+#include "configsvc_calls.h"
 
 typedef struct ConfigSvc {
     void *disp;
@@ -6,19 +7,10 @@ typedef struct ConfigSvc {
     const char **name;
 } ConfigSvc;
 
-typedef struct ConfigSvcCall {
-    const char *call;
-    const char *params;
-    void *cb;
-    void *arg;
-} ConfigSvcCall;
-
-extern ConfigSvcCall configSvcCalls[] __asm__("d_00059bb4") __attribute__((visibility("hidden")));
-
 int ConfigMgr_Init(void **c);
 int ConfigMgr_DeInit(void **c);
 int CDispatcher_SendError2Router(void *d, const char *text);
-int CDispatcher_AddCallMsgListener(void *d, const char *name, const char *call, const char *params, void *cb,
+int CDispatcher_AddCallMsgListener(void *d, const char *name, const char *call, const char *params, const char *results,
                                    void *arg, void *user);
 int ConfigSvc_Init(ConfigSvc **h, void *disp, void *cfg, const char **name);
 
@@ -31,7 +23,7 @@ static __inline__ int ConfigSvc_RegisterCallbacks(ConfigSvc *s)
         ret = 1;
     } else {
         for (c = configSvcCalls; c->call != NULL && ret == 0; c++) {
-            if (CDispatcher_AddCallMsgListener(s->disp, *s->name, c->call, c->params, c->cb, c->arg, s) != 0) {
+            if (CDispatcher_AddCallMsgListener(s->disp, *s->name, c->call, c->params, c->results, c->cb, s) != 0) {
                 CDispatcher_SendError2Router(
                     s->disp, "ConfigSvc_RegisterCallbacks(): CDispatcher_AddCallMsgListener() failed.");
                 ret = 1;

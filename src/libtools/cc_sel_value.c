@@ -1,4 +1,4 @@
-int cc_sel_value(char *p, int sel, int *out) __asm__("FUN_0002a7e0");
+int cc_sel_value(char *p, int sel, int *out);
 
 int cc_sel_value(char *p, int sel, int *out)
 {

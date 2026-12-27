@@ -1,7 +1,7 @@
 #include "src_types.h"
 
 extern int field_value(void *o, int type, void *out);
-extern int q_put(void *q, void *data, unsigned int count, unsigned int *out) __asm__("FUN_00024e44");
+extern int q_put(void *q, void *data, unsigned int count, unsigned int *out);
 
 int StarRec_SRC_Read_getParam(SRC *h, int param, int *out)
 {

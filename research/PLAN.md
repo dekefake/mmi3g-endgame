@@ -51,22 +51,11 @@ recorder, uni audio reader. It links from firmware asm with `tools/linkasm.py` (
 `layout/SSSProcess.cobjects` one function at a time. Looks like PSSBSSProcess's GCC 3.4.4 `-Os -fno-gcse` and shares
 its `main.c` skeleton (`research/SSSProcess.md`).
 
-## libhybrid
-
-Hybrid Graphics' JNI library (`lsd/libhybrid.so`), 1214 functions on the High and 1369 on the Basic. Left are
-the engine's constant tables. GCC 3.3.5 `-O -fno-delayed-branch -fPIC` (`research/libhybrid.md`).
-
 ## libsse
 
 Harman's StarRec speech signal enhancement library (`SSE (float) 2.6.7.10004`), about 410 functions of float DSP
 code behind the `sse*` API. Built with `tools/linkso.py` from the firmware asm, C objects by `object` lines in
 `layout/libsse.link`. GCC 3.4.4 with libpdiparser's flags (`research/libsse.md`).
-
-## libtools
-
-StarRec support library (`usr/lib/libtools.so`), about 800 functions, linked by `tools/linkso.py` (ld 2.16.1).
-zlib 1.2.2 is built from its source. Only data tables are left. Harman's code is GCC 3.4.4 `-Os -fPIC -ffunction-sections -fno-gcse`
-with the frame pointer, as libpal_core (`research/libtools.md`).
 
 ## ndr
 
@@ -137,6 +126,12 @@ pattern in the compiler patch that cse and combine leave alone (`research/dev-i2
 
 Harman's adjust data resource manager, GCC 3.4.4 `-m4` C, 24 functions behind the asm-first link (dev-ipc's
 layout). Open: `flashRawIo` (`research/dev-adjmanager.md`).
+
+## MMI3GEmergencyApp
+
+The emergency update application. All functions are built from source; strings, vtables and variables that only functions in
+shared per-function files use are still read from the firmware file. Move those functions into the framework's original
+files and classes, then link in object order without `linkasm.py` (`research/MMI3GEmergencyApp.md`).
 
 ## Out of scope
 

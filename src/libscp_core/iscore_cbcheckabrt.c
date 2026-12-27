@@ -10,8 +10,8 @@ typedef struct ISCoreChk {
 } ISCoreChk;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISCore_Interrupt(ISCoreChk *c) __asm__("FUN_0002cf0c");
-int sISCore_CBCheckAbrt(ISCoreChk *c, int *msg) __asm__("FUN_0002e438");
+int sISCore_Interrupt(ISCoreChk *c);
+int sISCore_CBCheckAbrt(ISCoreChk *c, int *msg);
 
 int sISCore_CBCheckAbrt(ISCoreChk *c, int *msg)
 {

@@ -20,7 +20,7 @@ typedef struct SSSMonInit {
     int a64;
 } SSSMonInit;
 
-extern SSSMonInit *sssMonitor __asm__("d_00059c4c") __attribute__((visibility("hidden")));
+extern SSSMonInit *sssMonitor __attribute__((visibility("hidden")));
 
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 int SSSConfigMgr_Request(const char *name, void **c);

@@ -1,6 +1,6 @@
 #include "scp.h"
 
-int sPtr_Free(void **p) __asm__("FUN_00022dd0");
+int sPtr_Free(void **p);
 
 int sPtr_Free(void **p)
 {

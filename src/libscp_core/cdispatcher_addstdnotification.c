@@ -20,13 +20,13 @@ typedef struct NotifyDispatcher {
     int id;
 } NotifyDispatcher;
 
-unsigned int sHash_Name(const char *text) __asm__("FUN_000121fc");
-int sHashList4_Find(NotifyDispatcher *d, const char *name, NotifyService **out) __asm__("FUN_0001222c");
-int sHashList_Find(NotifyDispatcher *d, NotifyEntry *list, const char *name, NotifyEntry **out) __asm__("FUN_00012524");
-int sIdList_Find(NotifyDispatcher *d, void *list, int id, void **out) __asm__("FUN_00012630");
-int sCDispatcher_AddCb(NotifyDispatcher *d, void *cb, void *arg, void **list) __asm__("FUN_000125bc");
+unsigned int sHash_Name(const char *text);
+int sHashList4_Find(NotifyDispatcher *d, const char *name, NotifyService **out);
+int sHashList_Find(NotifyDispatcher *d, NotifyEntry *list, const char *name, NotifyEntry **out);
+int sIdList_Find(NotifyDispatcher *d, void *list, int id, void **out);
+int sEntry_Add(NotifyDispatcher *d, void *cb, void *arg, void **list);
 int sCDispatcher_AddStdNotificationCb(NotifyDispatcher *d, int type, const char *name, const char *key, void *cb,
-                                      void *arg) __asm__("FUN_00012674");
+                                      void *arg);
 
 int sCDispatcher_AddStdNotificationCb(NotifyDispatcher *d, int type, const char *name, const char *key, void *cb,
                                       void *arg)
@@ -78,7 +78,7 @@ int sCDispatcher_AddStdNotificationCb(NotifyDispatcher *d, int type, const char 
                 } else if ((list->name = internStarRec_PAL_calloc(StarRec_PAL_strlen(key) + 1, 1)) == NULL) {
                     internStarRec_PAL_free(list);
                     ret = 5;
-                } else if (sCDispatcher_AddCb(d, cb, arg, &list->cbs) != 0) {
+                } else if (sEntry_Add(d, cb, arg, &list->cbs) != 0) {
                     internStarRec_PAL_free(list);
                     ret = 4;
                 } else if (list->cbs == NULL) {
@@ -118,7 +118,7 @@ int sCDispatcher_AddStdNotificationCb(NotifyDispatcher *d, int type, const char 
                 ret = 4;
             } else if (sIdList_Find(d, e->cbs, d->id, &id) != 3) {
                 ret = 4;
-            } else if (sCDispatcher_AddCb(d, cb, arg, &e->cbs) != 0) {
+            } else if (sEntry_Add(d, cb, arg, &e->cbs) != 0) {
                 ret = 4;
             } else if (e->cbs == NULL) {
                 ret = 4;

@@ -15,11 +15,11 @@ typedef struct RmssDiOwner {
     RmssDiSub *sub;
 } RmssDiOwner;
 
-extern const char rmssFile[] __asm__("d_000572c0") __attribute__((visibility("hidden")));
+extern const char rmssFile[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int StarRec_PAL_MutexDeInit(StarRec_PAL_Mutex *mutex);
-int StarRec_RmssSub_DeInit(RmssDiOwner **pp) __asm__("FUN_0003ceb4");
+int StarRec_RmssSub_DeInit(RmssDiOwner **pp);
 
 int StarRec_RmssSub_DeInit(RmssDiOwner **pp)
 {

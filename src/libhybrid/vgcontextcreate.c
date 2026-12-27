@@ -13,7 +13,7 @@ extern int hgHeapInit(void *h, void *(*alloc)(int size), void (*free)(void *p), 
 extern void vgiPathCacheClear(VGIPathCache *p);
 extern void *vgiAlloc(int size) __attribute__((visibility("hidden")));
 extern void vgiFree(void *p) __attribute__((visibility("hidden")));
-extern void hgeglNop(void);
+extern void hgeglNopRelease(void);
 
 #define VGI_HEAP_TAG 0xbabe07ca
 
@@ -132,7 +132,7 @@ VGIContext *vgiContextCreate(VGIContext *share)
         vgiFreeTagged(VGI_QUEUE_TAG, ctx);
         return 0;
     }
-    if (!hgHeapInit(ctx->unk36c, vgiAlloc, vgiFree, hgeglNop, vgiRawLoadWord(ctx->unk4ac), 0x4000, 64, 72)) {
+    if (!hgHeapInit(ctx->unk36c, vgiAlloc, vgiFree, hgeglNopRelease, vgiRawLoadWord(ctx->unk4ac), 0x4000, 64, 72)) {
         vgiFreeTagged2(VGI_HEAP_TAG, ctx->unk4ac);
         vgiPathDataDestroy(ctx->unk368);
         vgiImageRelease((VGITableNode *)ctx->image, 2);

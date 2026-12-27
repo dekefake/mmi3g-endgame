@@ -9,7 +9,7 @@ typedef struct MmConfig {
 
 int ConfigMgr_GetValueIntegerElemDef(void *c, const char *section, const char *key, int index, int min, int max,
                                      int def, int *value);
-int sMemCfg_Load(void *c, MmConfig *o) __asm__("FUN_0000c888");
+int sMemCfg_Load(void *c, MmConfig *o);
 
 int sMemCfg_Load(void *c, MmConfig *o)
 {

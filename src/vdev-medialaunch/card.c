@@ -9,6 +9,8 @@
 #include <sys/mount.h>
 #include "vdev-medialaunch.h"
 
+int card_debug = 0;
+
 static void unmount_card(struct ml_card *card);
 static struct ml_card *find_card(struct ml_card_info *info);
 static void free_card(struct ml_card *card);

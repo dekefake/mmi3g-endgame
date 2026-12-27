@@ -7,7 +7,7 @@ typedef struct MemBuf {
     int left;
 } MemBuf;
 
-int sMemBuf_ReadI32(MemBuf *b) __asm__("FUN_00022d7c");
+int sMemBuf_ReadI32(MemBuf *b);
 
 int sMemBuf_ReadI32(MemBuf *b)
 {

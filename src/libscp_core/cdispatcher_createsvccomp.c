@@ -27,9 +27,9 @@ typedef struct SvcDisp {
 
 int ConfigMgr_GetValueIntegerElemDef(void *c, const char *section, const char *key, int index, int min, int max,
                                      int def, int *value);
-int sHashList4_Find(SvcDisp *d, const char *name, SvcEntry **out) __asm__("FUN_0001222c");
-int sArray_Set(SvcDisp *d, unsigned int index, void *value, SvcComp *comp) __asm__("FUN_000122d4");
-int sCDispatcher_CreateSvcComp(SvcDisp *d, void *cfg, const char *name, SvcDesc *desc) __asm__("FUN_00012314");
+int sHashList4_Find(SvcDisp *d, const char *name, SvcEntry **out);
+int sArray_Set(SvcDisp *d, unsigned int index, void *value, SvcComp *comp);
+int sCDispatcher_CreateSvcComp(SvcDisp *d, void *cfg, const char *name, SvcDesc *desc);
 
 static const char instCnt[] __attribute__((aligned(4))) = "InstCnt";
 static const char countFailed[] __attribute__((aligned(4))) = "sCDispatcher_CreateSvcComp(): ConfigMgr_GetValueIntegerElemDef(instance count) failed.";

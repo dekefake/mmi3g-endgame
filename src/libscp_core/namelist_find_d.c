@@ -6,7 +6,7 @@ typedef struct NDNode {
     struct NDNode *next;
 } NDNode;
 
-int sNameListD_Find(NDNode *list, const char *name, NDNode **out) __asm__("FUN_00031750");
+int sNameListD_Find(NDNode *list, const char *name, NDNode **out);
 
 int sNameListD_Find(NDNode *list, const char *name, NDNode **out)
 {

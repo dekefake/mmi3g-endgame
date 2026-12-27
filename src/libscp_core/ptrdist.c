@@ -1,6 +1,6 @@
 #include "scp.h"
 
-int sPtrDist(const char *a, const char *b) __asm__("FUN_000390c8");
+int sPtrDist(const char *a, const char *b);
 
 int sPtrDist(const char *a, const char *b)
 {

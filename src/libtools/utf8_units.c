@@ -1,4 +1,4 @@
-int utf8_units(const char *s, int *n) __asm__("FUN_0001f924");
+int utf8_units(const char *s, int *n);
 
 int utf8_units(const char *s, int *n)
 {

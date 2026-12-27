@@ -19,7 +19,7 @@ typedef struct CrOwner {
 
 int dynstring_deInit(CrStr **ds);
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
-int sConfig_RemoveEntry(CrOwner *o, const char *key) __asm__("FUN_0000e598");
+int sConfig_RemoveEntry(CrOwner *o, const char *key);
 
 int sConfig_RemoveEntry(CrOwner *o, const char *key)
 {

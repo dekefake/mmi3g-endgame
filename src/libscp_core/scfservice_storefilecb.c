@@ -51,15 +51,15 @@ typedef struct SetSvc {
     void *files;
 } SetSvc;
 
-extern const char scfOk[] __asm__("d_0004a644") __attribute__((visibility("hidden")));
-extern const char scfError[] __asm__("d_0004a5e8") __attribute__((visibility("hidden")));
-extern const char scfColumnNames[] __asm__("d_0004a6c8") __attribute__((visibility("hidden")));
-extern const char scfInvalidValue[] __asm__("d_0004a7a8") __attribute__((visibility("hidden")));
-extern const char scfInvalidFile[] __asm__("d_0004a7c4") __attribute__((visibility("hidden")));
-extern const char fileNameKey[] __asm__("d_0004a79c") __attribute__((visibility("hidden")));
-extern const char scfAllColumns[] __asm__("d_0004ba3c") __attribute__((visibility("hidden")));
-extern const char scfUtf8[] __asm__("d_0004c8cc") __attribute__((visibility("hidden")));
-extern const char scfDirNameKey[] __asm__("d_0004cc80") __attribute__((visibility("hidden")));
+extern const char scfOk[] __attribute__((visibility("hidden")));
+extern const char scfError[] __attribute__((visibility("hidden")));
+extern const char scfColumnNames[] __attribute__((visibility("hidden")));
+extern const char scfInvalidValue[] __attribute__((visibility("hidden")));
+extern const char scfInvalidFile[] __attribute__((visibility("hidden")));
+extern const char fileNameKey[] __attribute__((visibility("hidden")));
+extern const char scfAllColumns[] __attribute__((visibility("hidden")));
+extern const char scfUtf8[] __attribute__((visibility("hidden")));
+extern const char scfDirNameKey[] __attribute__((visibility("hidden")));
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_GetString(SetCall *call, const char *name, char **value);
@@ -81,11 +81,10 @@ int StarRecSCF_SetColumnDataByIndex(ScfOut *scf, int index, const char *text);
 int StarRecSCF_SetColumnDataByName(ScfOut *scf, const char *name, const char *text);
 int StarRecSCF_WriteDataLine(ScfOut *scf);
 int StarRecSCF_Close(ScfOut *scf);
-int sSCFService_CmpFileName() __asm__("FUN_00027b1c") __attribute__((visibility("hidden")));
-int sSCFService_BuildFilePath(SetSvc *s, const char *key, const char *name, char **path) __asm__("FUN_00028020");
-int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list)
-__asm__("FUN_000257c8");
-int sSCFService_StoreFileCallback(SetSvc *s, SetCall *call) __asm__("FUN_0002a264");
+int sStrCmp_Ref() __attribute__((visibility("hidden")));
+int sSCFService_BuildFilePath(SetSvc *s, const char *key, const char *name, char **path);
+int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list);
+int sSCFService_StoreFileCallback(SetSvc *s, SetCall *call);
 
 static const char invalidMessage[] __attribute__((aligned(4))) =
     "sSCFService_StoreFileCallback(): invalid parameter 'pCallGCFStruct'.";
@@ -204,7 +203,7 @@ int sSCFService_CheckColumns(SetSvc *s, ScfFile *file, GCFFV *columns)
                         CDispatcher_SendError2Router(s->disp, checkInvalidType);
                         ret = 1;
                     } else {
-                        r = StarRec_LL_search(file->columns, &column, it->value.text, sSCFService_CmpFileName);
+                        r = StarRec_LL_search(file->columns, &column, it->value.text, sStrCmp_Ref);
                         if (r != 0) {
                             if (r == 3) {
                                 CDispatcher_SendError2Router(s->disp, checkNotAvailable);
@@ -287,7 +286,7 @@ int sSCFService_SetHeaderInfoToSCF(SetSvc *s, ScfOut *scf, ScfFile *file, GCFFV 
                         CDispatcher_SendError2Router(s->disp, headerInvalidType);
                         ret = 1;
                     } else {
-                        r = StarRec_LL_search(file->columns, &column, it->value.text, sSCFService_CmpFileName);
+                        r = StarRec_LL_search(file->columns, &column, it->value.text, sStrCmp_Ref);
                         if (r != 0 && r != 3) {
                             CDispatcher_SendError2Router(s->disp, headerSearchFailed);
                             ret = 1;
@@ -401,7 +400,7 @@ int sSCFService_SetDataToSCF(SetSvc *s, ScfOut *scf, ScfFile *file, GCFFV *colum
                             CDispatcher_SendError2Router(s->disp, dataInvalidType);
                             ret = 1;
                         } else if (StarRec_LL_search(file->columns, &column, it->value.text,
-                                sSCFService_CmpFileName) != 0) {
+                                sStrCmp_Ref) != 0) {
                             CDispatcher_SendError2Router(s->disp, dataSearchFailed);
                             ret = 1;
                         } else if (StarRec_DynArray_Get(file->lines, column->index - 1, &array) != 0) {
@@ -468,7 +467,7 @@ int sSCFService_StoreFileCallback(SetSvc *s, SetCall *call)
             CDispatcher_SendError2Router(s->disp, invalidList);
             status = scfInvalidValue;
         } else {
-            r = StarRec_LL_search(s->files, &file, name, sSCFService_CmpFileName);
+            r = StarRec_LL_search(s->files, &file, name, sStrCmp_Ref);
             if (r != 0) {
                 if (r == 3) {
                     CDispatcher_SendError2Router(s->disp, notOpened);

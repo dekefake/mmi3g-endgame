@@ -17,12 +17,6 @@ typedef struct UDNames {
     int n;
 } UDNames;
 
-extern const char s_rb[] __asm__("s_00077e2c") __attribute__((visibility("hidden")));
-extern const char s_first[] __asm__("s_00077e30") __attribute__((visibility("hidden")));
-extern const char s_last[] __asm__("s_00077e38") __attribute__((visibility("hidden")));
-extern const char s_lu[] __asm__("s_00077e40") __attribute__((visibility("hidden")));
-extern const char s_ll[] __asm__("s_00077e44") __attribute__((visibility("hidden")));
-extern const char s_zs[] __asm__("s_00077e48") __attribute__((visibility("hidden")));
 extern void *StarRec_PAL_fopen(const char *path, const char *mode);
 extern int StarRec_PAL_fclose(void *f);
 extern void *internStarRec_PAL_malloc(unsigned int n);
@@ -35,8 +29,8 @@ extern int TE_Realloc_Final(void *buf, unsigned int size);
 extern int Hex_CS_To_Long(const char *s, unsigned int *out);
 extern void CS_Trim(char *s);
 extern void *memcpy(void *d, const void *s, unsigned int n);
-extern int str_dup(const char *src, char **out) __asm__("FUN_00021efc");
-extern unsigned int ud_name_code(UDNames *h, int i) __asm__("FUN_00021f64");
+extern int str_dup(const char *src, char **out);
+extern unsigned int ud_name_code(UDNames *h, int i);
 
 static inline unsigned short cs_split(const char *s, int sep, int first, char **a, char **b)
 {
@@ -92,7 +86,7 @@ int Unicode_Data_Load(const char *path, UDTable **out, UDNames *filter)
     last.flags = 0;
     if (path == 0 || out == 0)
         return 0x501;
-    f = StarRec_PAL_fopen(path, s_rb);
+    f = StarRec_PAL_fopen(path, "rb");
     if (f == 0)
         return 0x506;
     while (1) {
@@ -132,17 +126,17 @@ int Unicode_Data_Load(const char *path, UDTable **out, UDNames *filter)
                     cur.code = val;
                     break;
                 case 1:
-                    if (StarRec_PAL_strstr(field, s_first) != 0)
+                    if (StarRec_PAL_strstr(field, "First>") != 0)
                         cur.flags += 1;
-                    else if (StarRec_PAL_strstr(field, s_last) != 0)
+                    else if (StarRec_PAL_strstr(field, "Last>") != 0)
                         cur.flags += 2;
                     break;
                 case 2:
-                    if (StarRec_PAL_strstr(field, s_lu) != 0)
+                    if (StarRec_PAL_strstr(field, "Lu") != 0)
                         cur.flags += 4;
-                    else if (StarRec_PAL_strstr(field, s_ll) != 0)
+                    else if (StarRec_PAL_strstr(field, "Ll") != 0)
                         cur.flags += 8;
-                    else if (StarRec_PAL_strstr(field, s_zs) != 0)
+                    else if (StarRec_PAL_strstr(field, "Zs") != 0)
                         cur.flags += 16;
                     if (*field == 'L')
                         cur.flags += 128;

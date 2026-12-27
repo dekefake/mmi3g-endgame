@@ -34,10 +34,10 @@ public:
 
     ISwdlFileAccessData();
     virtual ~ISwdlFileAccessData();
-    virtual Int32 getCount() const = 0;
-    virtual Int32 getHandle() const = 0;
-    virtual Int32 getType() const = 0;
-    virtual Int32 getResult() const = 0;
+    virtual Int32 getCount() const;
+    virtual Int32 getHandle() const;
+    virtual Int32 getType() const;
+    virtual Int32 getResult() const;
     Int32 getRequestID() const { return mRequestID; }
 };
 
@@ -49,10 +49,6 @@ public:
 
     CSwdlFileAccessData();
     virtual ~CSwdlFileAccessData();
-    virtual Int32 getCount() const;
-    virtual Int32 getHandle() const;
-    virtual Int32 getType() const;
-    virtual Int32 getResult() const;
 };
 
 class CSwdlFileAccessEvent

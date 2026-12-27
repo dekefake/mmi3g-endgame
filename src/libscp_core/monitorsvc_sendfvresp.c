@@ -11,7 +11,7 @@ int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value);
 int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value);
 int GCFStruct_FreeGCFStruct(void *gcf);
 int monitorSvcSendFVResp(MonitorSvc *s, void *msg, const char *ident, const char *value, const char *strIdent,
-                         const char *strValue) __asm__("FUN_0001afb0");
+                         const char *strValue);
 
 int monitorSvcSendFVResp(MonitorSvc *s, void *msg, const char *ident, const char *value, const char *strIdent,
                          const char *strValue)

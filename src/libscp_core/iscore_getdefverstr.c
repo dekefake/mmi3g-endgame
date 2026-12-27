@@ -28,14 +28,14 @@ typedef struct ISCoreGs {
 } ISCoreGs;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sNameListD_Find(GsStrElem *list, const char *name, GsStrElem **out) __asm__("FUN_00031750");
-int sDefVerNumList_GetElem(void *list, const char *name, GsNumElem **out) __asm__("FUN_000314e8");
+int sNameListD_Find(GsStrElem *list, const char *name, GsStrElem **out);
+int sNameListC_Find(void *list, const char *name, GsNumElem **out);
 int dynstring_init(GsString **ds);
 int dynstring_deInit(GsString **ds);
 int dynstring_sprintf(GsString *ds, const char *format, ...);
-int ISCore_GetDefVerStr(ISCoreGs *c, const char *name, char **out) __asm__("FUN_00030b28");
-extern const char invalidState[] __asm__("d_00050800") __attribute__((visibility("hidden")));
-extern const char versionFormat[] __asm__("d_00050e14") __attribute__((visibility("hidden")));
+int ISCore_GetDefVerStr(ISCoreGs *c, const char *name, char **out);
+extern const char invalidState[] __attribute__((visibility("hidden")));
+extern const char versionFormat[] __attribute__((visibility("hidden")));
 
 int ISCore_GetDefVerStr(ISCoreGs *c, const char *name, char **out)
 {
@@ -76,7 +76,7 @@ int ISCore_GetDefVerStr(ISCoreGs *c, const char *name, char **out)
                 }
                 break;
             case 6:
-                ret = sDefVerNumList_GetElem(s->numList, name, &numElem);
+                ret = sNameListC_Find(s->numList, name, &numElem);
                 if (ret != 0) {
                     CDispatcher_SendError2Router(s->disp,
                                                  "ISCore_GetDefVerStr(): ISCore_DefVerNumList_GetElem() failed.");

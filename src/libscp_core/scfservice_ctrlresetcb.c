@@ -10,8 +10,8 @@ typedef struct ResetSvc {
 } ResetSvc;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sSCFService_UnloadFiles(ResetSvc *s) __asm__("FUN_0002b120");
-int sSCFService_CtrlResetCallback(ResetSvc *s, ResetCall *call) __asm__("FUN_0002b204");
+int sSCFService_UnloadFiles(ResetSvc *s);
+int sSCFService_CtrlResetCallback(ResetSvc *s, ResetCall *call);
 
 int sSCFService_CtrlResetCallback(ResetSvc *s, ResetCall *call)
 {

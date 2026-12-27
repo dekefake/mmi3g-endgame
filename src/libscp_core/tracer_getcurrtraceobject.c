@@ -19,10 +19,10 @@ typedef struct TraceOwner {
 
 int ConfigMgr_GetKeyElem(void *c, const char *section, int index, const char **key, int *len);
 int ConfigMgr_GetValueIntegerElem(void *c, const char *section, const char *key, int index, int *value);
-extern const char kMaxValue[] __asm__("d_000486f8") __attribute__((visibility("hidden")));
-extern const char kMaxElemNo[] __asm__("d_00048704") __attribute__((visibility("hidden")));
-extern const char kMaxElemValue[] __asm__("d_00048710") __attribute__((visibility("hidden")));
-extern const char kValue[] __asm__("d_00048720") __attribute__((visibility("hidden")));
+extern const char kMaxValue[] __attribute__((visibility("hidden")));
+extern const char kMaxElemNo[] __attribute__((visibility("hidden")));
+extern const char kMaxElemValue[] __attribute__((visibility("hidden")));
+extern const char kValue[] __attribute__((visibility("hidden")));
 
 static __inline__ int sTracer_ComparePrefix(const char *key, const char *prefix)
 {

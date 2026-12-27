@@ -5,7 +5,7 @@ typedef struct Ring {
     unsigned int count;
 } Ring;
 
-int sRing_Next(Ring *r, unsigned int *index) __asm__("FUN_00024ad0");
+int sRing_Next(Ring *r, unsigned int *index);
 
 int sRing_Next(Ring *r, unsigned int *index)
 {

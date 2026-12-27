@@ -9,7 +9,7 @@ int CDispatcher_SendError2Router(void *d, const char *text);
 int StarRec_LL_getFirst(void *ll, void *item);
 int StarRec_LL_getNext(void *ll, void *item);
 int StarRec_LL_remove(void *ll, void *item);
-int sEventMgr_RemoveDest(EvtMgr *m, void *list, const char *dest) __asm__("FUN_00036a08");
+int sEventMgr_RemoveDest(EvtMgr *m, void *list, const char *dest);
 
 int sEventMgr_RemoveDest(EvtMgr *m, void *list, const char *dest)
 {

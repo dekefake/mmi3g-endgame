@@ -7,10 +7,10 @@ typedef struct LlOwner {
 
 int StarRec_LL_getFirst(void *ll, void **item);
 int StarRec_LL_removeFirst(void *ll);
-void sLlItem_Free(void *item) __asm__("FUN_00027cc8");
-int sLl_Drain(LlOwner *o) __asm__("FUN_0002b120");
+void sSCFService_Free(void *item);
+int sSCFService_UnloadFiles(LlOwner *o);
 
-int sLl_Drain(LlOwner *o)
+int sSCFService_UnloadFiles(LlOwner *o)
 {
     int ret = 0;
     void *item = NULL;
@@ -26,7 +26,7 @@ int sLl_Drain(LlOwner *o)
                     ret = 1;
                 }
             } else {
-                sLlItem_Free(item);
+                sSCFService_Free(item);
                 item = NULL;
                 if (StarRec_LL_removeFirst(o->ll) != 0) {
                     ret = 1;

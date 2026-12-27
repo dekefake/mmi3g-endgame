@@ -12,8 +12,8 @@ typedef struct HTab {
     signed char grow;
 } HTab;
 
-extern int hash_grow(HTab *h, unsigned int n) __asm__("FUN_0001770c");
-extern unsigned int hash_lookup(HTab *h, unsigned int key) __asm__("FUN_00017588");
+extern int hash_num_grow(HTab *h, unsigned int n);
+extern unsigned int ptr_value_b(HTab *h, unsigned int key);
 
 static inline HEnt *hash_free_slot(HTab *h, unsigned int key)
 {
@@ -35,7 +35,7 @@ static inline HEnt *hash_free_slot(HTab *h, unsigned int key)
     return e;
 }
 
-int hash_num_insert(HTab *h, unsigned int key, unsigned int value) __asm__("FUN_000175c0");
+int hash_num_insert(HTab *h, unsigned int key, unsigned int value);
 int hash_num_insert(HTab *h, unsigned int key, unsigned int value)
 {
     HEnt *e;
@@ -43,12 +43,12 @@ int hash_num_insert(HTab *h, unsigned int key, unsigned int value)
 
     if (h == 0)
         return -4;
-    if (hash_lookup(h, key) != 0)
+    if (ptr_value_b(h, key) != 0)
         return -5;
     if (h->used >= h->n * 97 / 100) {
         if (h->grow == 0)
             return -3;
-        rc = hash_grow(h, h->n * 11 / 10 + 1);
+        rc = hash_num_grow(h, h->n * 11 / 10 + 1);
         if (rc != 0)
             return rc;
     }

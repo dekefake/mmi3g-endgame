@@ -6,6 +6,33 @@
 #include "surfacecache.h"
 #include "updatethread.h"
 
+int dumpOnAllocate = 0;
+int alwaysCache = 0;
+void (*updateCallback)(int display) = NULL;
+gf_dev_t device = NULL;
+Chip chip = CHIP_UNKNOWN;
+Display *displays = NULL;
+int pendingUpdates = 0;
+pthread_cond_t updateCondition = PTHREAD_COND_INITIALIZER;
+int updateState = UPDATE_IDLE;
+pthread_mutex_t updateMutex = PTHREAD_MUTEX_INITIALIZER;
+int updatePriority = -1;
+gf_format_t pixelFormat = 0;
+ListNode *displayables = NULL;
+int verbose = 0;
+int zone = -1;
+int maxDisplays = -1;
+int mergeDisabled = 0;
+int dummySplash = 0;
+int backgroundDisabled = 0;
+int firstLayers[8] = { -1, -1, -1, -1, -1, -1, -1, -1 };
+int empOption = 0;
+int splashRemoved = 0;
+IntMap *videoSources = NULL;
+gf_surface_t dummySurface = NULL;
+int backgroundCleared = 0;
+gf_dev_info_t deviceInfo;
+
 gf_dev_t getDevice(void)
 {
     return device;

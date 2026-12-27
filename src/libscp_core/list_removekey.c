@@ -12,7 +12,7 @@ typedef struct RkList {
     RkItem *head;
 } RkList;
 
-int sRkList_Remove(RkList *l, int key) __asm__("FUN_0000bffc");
+int sRkList_Remove(RkList *l, int key);
 
 int sRkList_Remove(RkList *l, int key)
 {

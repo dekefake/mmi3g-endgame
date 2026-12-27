@@ -10,17 +10,17 @@
 #include "layermanager.h"
 #include "splashscreen.h"
 
-extern int splashCid __asm__("d_08054480");
-extern gf_dev_t splashDevice __asm__("d_080586ac");
-extern gf_display_t splashDisplay __asm__("d_080586b0");
-extern gf_display_info_t splashInfo __asm__("d_080586b4");
-extern gf_context_t splashContext __asm__("d_080586e0");
-extern img_t splashImage __asm__("d_080586e4");
-extern gf_surface_t imageSurface __asm__("d_08058708");
-extern gf_surface_t copySurface __asm__("d_0805870c");
-extern gf_surface_t targetSurface __asm__("d_08058710");
+static int splashCid = 0;
+static gf_dev_t splashDevice;
+static gf_display_t splashDisplay;
+static gf_display_info_t splashInfo;
+static gf_context_t splashContext;
+static img_t splashImage;
+static gf_surface_t imageSurface;
+static gf_surface_t copySurface;
+static gf_surface_t targetSurface;
 
-void freeImage(img_t *image) __asm__("FUN_0804db40");
+void freeImage(img_t *image);
 
 #define SURFACES_SHARED \
     (chip == CHIP_VMWARE || chip == CHIP_ATLAS || chip == CHIP_FPGA || chip == CHIP_FPGA16)

@@ -34,14 +34,14 @@ typedef struct HWGLoadQueueBatch {
 extern int hgCondLock(void *c);
 extern int hgCondUnlock(void *c);
 extern int hgCondWaitLocked(void *c);
-extern void *hgSysMalloc(int size);
-extern void hgSysFree(void *p);
+extern void *hgMallocFunc(int size);
+extern void hgOsFree(void *p);
 extern char *hgjStringUTFDefault(HGJString *s);
 extern void hgjStringRelease(HGJString *s);
 
 void *hwgObjectContext(void *obj);
 
-void HWGLoadQueueBatch_destroy(HWGLoadQueueBatch *l);
+void HWGLoadQueueBatchBase_destroy(HWGLoadQueueBatch *l);
 
 float hgByteToUnit(unsigned char b)
 {
@@ -99,7 +99,7 @@ HWGLoadQueueBatch *HWGLoadQueueBatch_create(void *ctx, void *cond, int count)
     l->current = 0;
     *(unsigned *)&l->flags = 0;
     memset((void *)l->entries, 0, count * 16);
-    if (!hgObjectCreate(l, 3, 10, (void (*)(void *))HWGLoadQueueBatch_destroy, ctx)) {
+    if (!hgObjectCreate(l, 3, 10, (void (*)(void *))HWGLoadQueueBatchBase_destroy, ctx)) {
         hgFree(ctx, l);
         return 0;
     }
@@ -107,7 +107,7 @@ HWGLoadQueueBatch *HWGLoadQueueBatch_create(void *ctx, void *cond, int count)
     return l;
 }
 
-void HWGLoadQueueBatch_destroy(HWGLoadQueueBatch *l)
+void HWGLoadQueueBatchBase_destroy(HWGLoadQueueBatch *l)
 {
     l->refs--;
     hgObjectDone(l);
@@ -181,7 +181,7 @@ void HWGLoadQueueBatch_release(HWGLoadQueueBatch *l)
         void *p;
 
         if ((p = e->name) != 0) {
-            hgSysFree(p);
+            hgOsFree(p);
             e->name = 0;
         }
         if (e->object != 0 && e->state == 2)
@@ -191,7 +191,7 @@ void HWGLoadQueueBatch_release(HWGLoadQueueBatch *l)
             e->object = 0;
         }
         if ((p = e->error) != 0) {
-            hgSysFree(p);
+            hgOsFree(p);
             e->error = 0;
         }
     }
@@ -232,7 +232,7 @@ void HWGLoadQueueBatch_complete(HWGLoadQueueBatch *l, int i, HGError *err)
     if (err->code != 0)
         f.failed = 1;
     l->flags = f;
-    hgSysFree(l->entries[i].name);
+    hgOsFree(l->entries[i].name);
     l->entries[i].name = 0;
     switch (err->code) {
     case 3:
@@ -242,7 +242,7 @@ void HWGLoadQueueBatch_complete(HWGLoadQueueBatch *l, int i, HGError *err)
         l->entries[i].state = 1;
         break;
     default:
-        e = hgSysMalloc(sizeof(HGError));
+        e = hgMallocFunc(sizeof(HGError));
         if (e == 0) {
             l->entries[i].state = 3;
             break;
@@ -303,7 +303,7 @@ void HWGLoadQueueBatch_push(HWGLoadQueueBatch *l, HGResource *object, HGJString 
     char *str = hgjStringUTFDefault(s);
     int n = strlen(str) + 1;
 
-    l->entries[l->current].name = hgSysMalloc(n);
+    l->entries[l->current].name = hgMallocFunc(n);
     strncpy(l->entries[l->current].name, str, n);
     hgjStringRelease(s);
     l->entries[l->current].object = object;

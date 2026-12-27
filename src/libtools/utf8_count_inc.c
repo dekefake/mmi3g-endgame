@@ -1,6 +1,6 @@
-extern int utf8_count(const char *s, int *n) __asm__("FUN_0001f8bc");
+extern int utf8_count(const char *s, int *n);
 
-int utf8_count_inc(const char *s, int *n) __asm__("FUN_0001f8f0");
+int utf8_count_inc(const char *s, int *n);
 
 int utf8_count_inc(const char *s, int *n)
 {

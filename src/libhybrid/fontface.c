@@ -1,5 +1,8 @@
 #include "hg.h"
 
+const unsigned short hgFontItalic[] = { 'I', 'T', 'A', 'L', 'I', 'C', 0 };
+const unsigned short hgFontBold[] = { 'B', 'O', 'L', 'D', 0 };
+
 typedef struct HWGPathNode {
     char *path;
     struct HWGPathNode *next;

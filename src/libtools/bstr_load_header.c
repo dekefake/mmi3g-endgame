@@ -28,9 +28,9 @@ extern int StarRec_BStrReadChar(BStr *h, char *c);
 extern int StarRec_LL_addLast(void *list, Block *p);
 extern void *internStarRec_PAL_calloc(int n, int size);
 extern void internStarRec_PAL_free(void *p);
-extern int bstr_file_crc(BStr *h, int *crc) __asm__("FUN_00017990") __attribute__((visibility("hidden")));
-extern int bstr_header_crc(BStr *h, int version, int *crc) __asm__("FUN_00017bac") __attribute__((visibility("hidden")));
-extern int bstr_list_crc(BStr *h, int *crc) __asm__("FUN_00017ac8") __attribute__((visibility("hidden")));
+extern int bstr_file_crc(BStr *h, int *crc) __attribute__((visibility("hidden")));
+extern int bstr_header_crc(BStr *h, int version, int *crc) __attribute__((visibility("hidden")));
+extern int bstr_list_crc(BStr *h, int *crc) __attribute__((visibility("hidden")));
 
 static inline int bstr_list_block(BStr *h, int *pos)
 {
@@ -72,7 +72,7 @@ static inline int bstr_list_block(BStr *h, int *pos)
     return rc;
 }
 
-int bstr_load_header(BStr *h, int check) __asm__("FUN_00018264");
+int bstr_load_header(BStr *h, int check);
 
 int bstr_load_header(BStr *h, int check)
 {

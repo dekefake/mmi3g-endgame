@@ -24,9 +24,9 @@ typedef struct SrcBuf {
     int *data;
 } SrcBuf;
 
-extern int src_buf_free(SrcBuf **h) __asm__("FUN_00025878");
+extern int free_rec24(SrcBuf **h);
 
-int src_buf_create(SrcBuf **h, SrcBufParams *q) __asm__("FUN_000258c0");
+int src_buf_create(SrcBuf **h, SrcBufParams *q);
 
 int src_buf_create(SrcBuf **h, SrcBufParams *q)
 {
@@ -67,6 +67,6 @@ int src_buf_create(SrcBuf **h, SrcBufParams *q)
         }
     }
     if (rc != 0)
-        src_buf_free(h);
+        free_rec24(h);
     return rc;
 }

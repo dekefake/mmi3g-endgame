@@ -10,21 +10,21 @@ typedef struct UlSvc {
     void *files;
 } UlSvc;
 
-extern const char scfOk[] __asm__("d_0004a644") __attribute__((visibility("hidden")));
-extern const char scfInvalidValue[] __asm__("d_0004a7a8") __attribute__((visibility("hidden")));
-extern const char scfInvalidFile[] __asm__("d_0004a7c4") __attribute__((visibility("hidden")));
-extern const char scfError[] __asm__("d_0004a5e8") __attribute__((visibility("hidden")));
-extern const char fileNameKey[] __asm__("d_0004a79c") __attribute__((visibility("hidden")));
-extern const char errUnloadSearch[] __asm__("d_0004b9fc") __attribute__((visibility("hidden")));
+extern const char scfOk[] __attribute__((visibility("hidden")));
+extern const char scfInvalidValue[] __attribute__((visibility("hidden")));
+extern const char scfInvalidFile[] __attribute__((visibility("hidden")));
+extern const char scfError[] __attribute__((visibility("hidden")));
+extern const char fileNameKey[] __attribute__((visibility("hidden")));
+extern const char scfUnloadFileSearch[] __attribute__((visibility("hidden")));
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_GetString(void *gcf, const char *key, char **out);
 int StarRec_LL_search(void *ll, void **out, const char *key, int (*cmp)(const char **, const char *));
 int StarRec_LL_remove(void *ll, void *item);
-int sStrCmp_Ref(const char **a, const char *b) __asm__("FUN_00027b1c") __attribute__((visibility("hidden")));
-int sSCFService_FreeFile(void *item) __asm__("FUN_00027cc8");
-int sSCFService_SendGCFResp(UlSvc *s, UlCall *call, const char *key, const char *value, int a) __asm__("FUN_000257c8");
-int sSCFService_UnloadFileCallback(UlSvc *s, UlCall *call) __asm__("FUN_00027ebc");
+int sStrCmp_Ref(const char **a, const char *b) __attribute__((visibility("hidden")));
+int sSCFService_Free(void *item);
+int sSCFService_SendGCFResp(UlSvc *s, UlCall *call, const char *key, const char *value, int a);
+int sSCFService_UnloadFileCallback(UlSvc *s, UlCall *call);
 
 int sSCFService_UnloadFileCallback(UlSvc *s, UlCall *call)
 {
@@ -52,7 +52,7 @@ int sSCFService_UnloadFileCallback(UlSvc *s, UlCall *call)
                 if (rc == 3) {
                     result = scfInvalidFile;
                 } else {
-                    CDispatcher_SendError2Router(c->disp, errUnloadSearch);
+                    CDispatcher_SendError2Router(c->disp, scfUnloadFileSearch);
                     ret = 1;
                 }
             } else {
@@ -61,7 +61,7 @@ int sSCFService_UnloadFileCallback(UlSvc *s, UlCall *call)
                                              "sSCFService_UnloadFileCallback(): StarRec_LL_remove() failed.");
                     ret = 1;
                 } else {
-                    sSCFService_FreeFile(item);
+                    sSCFService_Free(item);
                     item = NULL;
                 }
             }

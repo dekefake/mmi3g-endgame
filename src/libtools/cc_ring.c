@@ -11,9 +11,9 @@ static const char *ring_cut = "\n\n***** DATA CUT *****\n\n";
 extern void *internStarRec_PAL_malloc(unsigned n);
 extern void internStarRec_PAL_free(void *p);
 
-int ring_init(int rate, unsigned size, void *cb) __asm__("FUN_00029a00");
-void ring_put(const char *s) __asm__("FUN_00029ae4");
-void ring_get(char **p, int *n) __asm__("FUN_00029b94");
+int ring_init(int rate, unsigned size, void *cb);
+void ring_put(const char *s);
+void ring_get(char **p, int *n);
 
 int ring_init(int rate, unsigned size, void *cb)
 {
@@ -31,7 +31,7 @@ int ring_init(int rate, unsigned size, void *cb)
     return 0;
 }
 
-void FUN_00029aa0(void)
+void ring_deinit(void)
 {
     char *b = ring_buf;
     log_level = 0;

@@ -1,7 +1,7 @@
 #include "scp.h"
 
 int StarRec_IoHeaderGet(void *io, const char **id, int *version, int *flags, const char **charset, int *extra);
-int sISCore_CheckHeader(void *io) __asm__("FUN_0000da38");
+int sISCore_CheckHeader(void *io);
 
 const char configFileType[] __attribute__((visibility("hidden"), aligned(4))) = "CFG";
 const char configFileEncoding[] __attribute__((visibility("hidden"), aligned(4))) = "UTF-8";

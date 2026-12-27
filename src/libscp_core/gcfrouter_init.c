@@ -7,7 +7,7 @@ typedef struct GCFRouterCfg {
     int d;
 } GCFRouterCfg;
 
-int sGCFRouter_Init(void *a, int b, int c, int d, int e) __asm__("FUN_00009034");
+int sGCFRouter_Init(void *a, int b, int c, int d, int e);
 
 int GCFRouter_Init(void *a, int b, int c)
 {

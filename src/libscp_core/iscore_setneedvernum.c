@@ -9,8 +9,8 @@ typedef struct ISCoreDv {
 } ISCoreDv;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISCore_SetNeedVerNum(ISCoreDv *c, const char *name, unsigned char a, unsigned char b, unsigned char e) __asm__("FUN_0002ccb0");
-int ISCore_SetNeedVerNum(ISCoreDv *c, const char *name, unsigned char a, unsigned char b, unsigned char e) __asm__("FUN_00030198");
+int sISCore_SetNeedVerNum(ISCoreDv *c, const char *name, unsigned char a, unsigned char b, unsigned char e);
+int ISCore_SetNeedVerNum(ISCoreDv *c, const char *name, unsigned char a, unsigned char b, unsigned char e);
 
 int ISCore_SetNeedVerNum(ISCoreDv *c, const char *name, unsigned char a, unsigned char b, unsigned char e)
 {

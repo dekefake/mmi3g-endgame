@@ -1,8 +1,7 @@
 #include "scp.h"
 
-int sConfigMgr_GetValueStringElem(void *c, const char *prefix, const char *key, int index, char **text, int *len)
-    __asm__("FUN_0000e1b8");
-int sConfigMgr_GetNumValueElems(void *c, const char *prefix, const char *key, int *count) __asm__("FUN_0000e264");
+int sConfigMgr_GetValueStringElem(void *c, const char *prefix, const char *key, int index, char **text, int *len);
+int sConfigMgr_GetNumValueElems(void *c, const char *prefix, const char *key, int *count);
 
 int sConfigMgr_GetNumValueElems(void *c, const char *prefix, const char *key, int *count)
 {

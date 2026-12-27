@@ -10,7 +10,7 @@ typedef struct Io {
     int w48[2];
     IoHeader hd;
 } Io;
-extern int io_encode(Io *h, unsigned c, char *p) __asm__("FUN_0001a1a4") __attribute__((visibility("hidden")));
+extern int io_put_char(Io *h, unsigned c, char *p) __attribute__((visibility("hidden")));
 extern int StarRec_PAL_sprintf(char *d, const char *f, ...);
 
 static inline int io_write_char(Io *h, unsigned c)
@@ -43,7 +43,7 @@ static inline int io_write_char(Io *h, unsigned c)
             rc = 1;
         else if (c == '\n') {
             if (h->nl == 1 || h->nl == 2) {
-                rc = io_encode(h, '\r', tmp);
+                rc = io_put_char(h, '\r', tmp);
                 if (rc == 0) {
                     rc = h->write(h, tmp, n, &out);
                     if (rc == 0 && out != n)
@@ -52,7 +52,7 @@ static inline int io_write_char(Io *h, unsigned c)
             }
             if (rc == 0) {
                 if (h->nl == 0 || h->nl == 2) {
-                    rc = io_encode(h, '\n', tmp);
+                    rc = io_put_char(h, '\n', tmp);
                     if (rc == 0) {
                         rc = h->write(h, tmp, n, &out);
                         if (rc == 0 && out != n)
@@ -61,7 +61,7 @@ static inline int io_write_char(Io *h, unsigned c)
                 }
             }
         } else {
-            rc = io_encode(h, c, tmp);
+            rc = io_put_char(h, c, tmp);
             if (rc == 0) {
                 rc = h->write(h, tmp, n, &out);
                 if (rc != 0 && out != n)
@@ -72,7 +72,7 @@ static inline int io_write_char(Io *h, unsigned c)
     return rc;
 }
 
-int io_write_header(Io *h) __asm__("FUN_0001ab94");
+int io_write_header(Io *h);
 
 int io_write_header(Io *h)
 {

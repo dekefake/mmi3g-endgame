@@ -25,9 +25,9 @@ typedef struct SasOuter {
     SasSub *data;
 } SasOuter;
 
-SasItem *sSasSub_PopTail(SasSub *s) __asm__("FUN_00038470");
-void sSasSub_FreeItem(SasSub *s, SasItem *item) __asm__("FUN_00038400");
-void *sSasSub_WorkThread(SasOuter *o) __asm__("FUN_00038540");
+SasItem *sPool_PopTail(SasSub *s);
+void sMsg_Dispose(SasSub *s, SasItem *item);
+void *sSasSub_WorkThread(SasOuter *o);
 
 void *sSasSub_WorkThread(SasOuter *o)
 {
@@ -55,17 +55,17 @@ void *sSasSub_WorkThread(SasOuter *o)
         if (StarRec_PAL_SemaWait(s->sema) != 0) {
             return NULL;
         }
-        item = sSasSub_PopTail(s);
+        item = sPool_PopTail(s);
         while (item != NULL) {
             if (item->kind > 1) {
                 return NULL;
             }
             rc = s->iface->send(s->iface, item->text, StarRec_PAL_strlen(item->text) + 1, &out);
-            sSasSub_FreeItem(s, item);
+            sMsg_Dispose(s, item);
             if (rc == 9) {
                 return NULL;
             }
-            item = sSasSub_PopTail(s);
+            item = sPool_PopTail(s);
         }
     }
     return NULL;

@@ -7,9 +7,8 @@ typedef struct GaConfig {
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int size);
 int ConfigMgr_FreeStringArray(void *c, char ***array);
 int sConfigMgr_GetValueStringElem(GaConfig *c, const char *section, const char *key, int index, const char **value,
-                                  int *len) __asm__("FUN_0000e1b8");
-int sConfigMgr_GetNumValueElems(GaConfig *c, const char *section, const char *key, unsigned int *count)
-    __asm__("FUN_0000e264");
+                                  int *len);
+int sConfigMgr_GetNumValueElems(GaConfig *c, const char *section, const char *key, unsigned int *count);
 
 int ConfigMgr_GetValueArray(GaConfig *c, const char *prefix, const char *key, char ***out)
 {

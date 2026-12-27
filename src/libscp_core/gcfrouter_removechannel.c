@@ -3,14 +3,14 @@
 int sGCFRouter_RemoveChannel(GCFRouterData *r, void *channel) __asm__("sGCFRouter_RemoveChannelPub");
 int sGCFRouter_FindChannel(GCFRouterData *r, void *channel, GCFRouterNode **found) __asm__("sGCFRouter_FindChannelPub");
 int sGCFRouter_CheckIf(void **fn) __asm__("sGCFRouter_CheckIfPub");
-int sNotify_One(void *o, void *node, char *msg) __asm__("FUN_00009310");
-int sRouter_AllocBuf(void *o, int size, char **out) __asm__("FUN_000093c0");
-int sMemMgr_Release(void *o, char *data) __asm__("FUN_00009288");
-int sNcList_Collect(void *table, GCFRouterNode *key, unsigned int *count, char ***out) __asm__("FUN_0000c5e4");
-int sRbList_RemoveKey(void *table, GCFRouterNode *key) __asm__("FUN_0000c6ec");
-int sPtrArray_Free(void *table, unsigned int *count, char ***array) __asm__("FUN_0000c560");
-extern const char *kCtrlUrgs __asm__("d_00059bac") __attribute__((visibility("hidden")));
-extern const char *kCtrlUrgsEnd __asm__("d_00059bb0") __attribute__((visibility("hidden")));
+int sNotify_One(void *o, void *node, char *msg);
+int sMemMgr_Alloc(void *o, int size, char **out);
+int sMemMgr_Release(void *o, char *data);
+int sNcList_Collect(void *table, GCFRouterNode *key, unsigned int *count, char ***out);
+int sRbList_RemoveKey(void *table, GCFRouterNode *key);
+int sPtrArray_Free(void *table, unsigned int *count, char ***array);
+const char *kCtrlUrgs __attribute__((visibility("hidden"))) = "CTRL URGS ";
+const char *kCtrlUrgsEnd __attribute__((visibility("hidden"))) = " ;";
 
 int GCFRouter_RemoveChannel(GCFRouterIf *router, void **channel)
 {
@@ -69,7 +69,7 @@ int GCFRouter_RemoveChannel(GCFRouterIf *router, void **channel)
                         len = StarRec_PAL_strlen(kCtrlUrgs);
                         len += StarRec_PAL_strlen(names[i]);
                         len += StarRec_PAL_strlen(kCtrlUrgsEnd);
-                        ret = sRouter_AllocBuf(router, len + 1, &buf);
+                        ret = sMemMgr_Alloc(router, len + 1, &buf);
                         if (ret == 0) {
                             StarRec_PAL_strcpy(buf, kCtrlUrgs);
                             StarRec_PAL_strcat(buf, names[i]);

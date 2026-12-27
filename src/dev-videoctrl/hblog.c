@@ -5,6 +5,8 @@
 #include <sys/slog.h>
 #include "hblog.h"
 
+unsigned char hb_slog_level = _SLOG_INFO;
+
 void hb_slogi(int code, int severity, int nargs, ...)
 {
     int ret = 0;

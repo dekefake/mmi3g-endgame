@@ -10,9 +10,9 @@ typedef struct Outer {
     Inner *inner;
 } Outer;
 
-int sOuter_SetValue(Outer *o, int value) __asm__("FUN_00038c2c");
+int iSasSub_SetValue(Outer *o, int value);
 
-int sOuter_SetValue(Outer *o, int value)
+int iSasSub_SetValue(Outer *o, int value)
 {
     int ret = 0;
 

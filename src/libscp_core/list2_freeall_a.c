@@ -6,7 +6,7 @@ typedef struct LANode {
     struct LANode *next;
 } LANode;
 
-int sListLA_FreeAll(LANode **head) __asm__("FUN_00031070");
+int sListLA_FreeAll(LANode **head);
 
 int sListLA_FreeAll(LANode **head)
 {

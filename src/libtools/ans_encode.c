@@ -23,7 +23,7 @@ extern void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 extern void internStarRec_PAL_free(void *p);
 extern int StarRec_PAL_GetEndianess(void);
 extern int abs(int x);
-extern int ans_put_bits(AnsEncoder *h, void *dst, int *count, unsigned int v, int bits) __asm__("FUN_00035390")
+extern int ans_put_bits(AnsEncoder *h, void *dst, int *count, unsigned int v, int bits)
     __attribute__((visibility("hidden")));
 
 static inline int ans_put_count(AnsEncoder *h, void *dst, int *count, unsigned int n)

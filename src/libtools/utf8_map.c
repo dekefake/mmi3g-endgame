@@ -7,9 +7,9 @@ typedef struct UMRange {
 extern int UTF8_Decode(const char **pos, unsigned int *code);
 extern int UTF8_Code(unsigned int code, char **out, int *avail);
 extern int UTF8_Code_Size(unsigned int code, int *size);
-extern UMRange *ud_find(void *ud, unsigned int code) __asm__("FUN_00022690");
+extern UMRange *ud_find(void *ud, unsigned int code);
 
-int utf8_map(void *ud, const char *s, char *out, int alt, int size, int *outlen) __asm__("FUN_000228e4");
+int utf8_map(void *ud, const char *s, char *out, int alt, int size, int *outlen);
 
 int utf8_map(void *ud, const char *s, char *out, int alt, int size, int *outlen)
 {

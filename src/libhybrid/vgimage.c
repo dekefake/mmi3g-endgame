@@ -1,6 +1,8 @@
 #include <string.h>
 #include "vgi.h"
 
+const char vgiImageTag[] = "Res:Image:data";
+
 int vgiLevelAlloc(VGILevel *l, const VGIFormat *f, int w, int h)
 {
     int stride = ((w << f->order) + 7) >> 3;

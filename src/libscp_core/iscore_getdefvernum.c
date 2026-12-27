@@ -18,9 +18,8 @@ typedef struct ISCoreGd {
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int CDispatcher_SendInfo2Router(void *d, const char *text);
-int sDefVerNumList_GetElem(void *list, const char *name, GdElem **out) __asm__("FUN_000314e8");
-int ISCore_GetDefVerNum(ISCoreGd *c, const char *name, unsigned char *a, unsigned char *b, unsigned char *e)
-    __asm__("FUN_00030998");
+int sNameListC_Find(void *list, const char *name, GdElem **out);
+int ISCore_GetDefVerNum(ISCoreGd *c, const char *name, unsigned char *a, unsigned char *b, unsigned char *e);
 
 int ISCore_GetDefVerNum(ISCoreGd *c, const char *name, unsigned char *a, unsigned char *b, unsigned char *e)
 {
@@ -58,7 +57,7 @@ int ISCore_GetDefVerNum(ISCoreGd *c, const char *name, unsigned char *a, unsigne
         if (cc->state == 0) {
             CDispatcher_SendError2Router(cc->disp, "ISCore_GetDefVerNum(): invalid state.");
             ret = 7;
-        } else if ((ret = sDefVerNumList_GetElem(cc->list, n, &elem)) != 0) {
+        } else if ((ret = sNameListC_Find(cc->list, n, &elem)) != 0) {
             CDispatcher_SendError2Router(cc->disp,
                                          "ISCore_GetDefVerNum(): ISCore_DefVerNumList_GetElem() failed.");
             ret = 7;

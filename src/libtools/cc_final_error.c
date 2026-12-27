@@ -17,9 +17,10 @@ typedef struct CC {
     char buf[64];
 } CC;
 
-extern const char s_00078f10[] __attribute__((visibility("hidden")));
-extern const char s_00078f8c[] __attribute__((visibility("hidden")));
-extern const char s_00078f94[] __attribute__((visibility("hidden")));
+static const char cc_summary[] __attribute__((aligned(4))) =
+    "ChannelControl-%s-Summary: InitState=%d; Err/SRC=%d, Err/Overrun=%d, Err/Underrun=%d, Err/CE=%d, Err/Sync=%d, Err/Fatal=%d";
+const char cc_output[] __attribute__((visibility("hidden"), aligned(4))) = "Output";
+const char cc_input[] __attribute__((visibility("hidden"), aligned(4))) = "Input";
 int StarRec_PAL_sprintf(char *b, const char *f, ...);
 
 int StarRec_CC_FinalErrorString(CC *h, char **out)
@@ -48,7 +49,7 @@ int StarRec_CC_FinalErrorString(CC *h, char **out)
                     over++;
             }
         }
-        StarRec_PAL_sprintf(h->buf, s_00078f10, h->dir != 0 ? s_00078f8c : s_00078f94, h->state, h->e.w32, over, under,
+        StarRec_PAL_sprintf(h->buf, cc_summary, h->dir != 0 ? cc_output : cc_input, h->state, h->e.w32, over, under,
                             h->e.w20, h->e.w24, h->e.w28);
         *out = h->buf;
         return 0;

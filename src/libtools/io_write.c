@@ -13,11 +13,11 @@ typedef struct IoW {
     unsigned int csize;
 } IoW;
 
-extern int io_fmt_sync(IoW *h) __asm__("FUN_0001aa90");
-extern int io_hdr_write(IoW *h) __asm__("FUN_0001ab94");
-extern int io_fmt_default(IoW *h) __asm__("FUN_0001ab38");
-extern int io_put_char(IoW *h, unsigned int c, int *full) __asm__("FUN_0001a6a0");
-extern int io_count_cb(IoW *h, unsigned int n, unsigned int *out) __asm__("FUN_0001a3c8");
+extern int io_fmt_sync(IoW *h);
+extern int io_write_header(IoW *h);
+extern int io_fmt_default(IoW *h);
+extern int io_put_nl(IoW *h, unsigned int c, int *full);
+extern int io_count_cb(IoW *h, unsigned int n, unsigned int *out);
 
 int StarRec_IoWrite(IoW *h, char *s, unsigned int n, unsigned int *out)
 {
@@ -43,20 +43,20 @@ int StarRec_IoWrite(IoW *h, char *s, unsigned int n, unsigned int *out)
         case 4:
             rc = io_fmt_sync(h);
             if (rc == 0)
-                rc = io_hdr_write(h);
+                rc = io_write_header(h);
             if (rc == 0 && h->b->w16 != 0)
                 rc = io_fmt_default(h);
             if (rc == 0) {
                 i = 0;
                 do {
                     c = s[i];
-                    rc = io_put_char(h, c, &full);
+                    rc = io_put_nl(h, c, &full);
                     if (rc == 0) {
                         if (full != 1) {
                             rc = io_count_cb(h, 1, &got);
                             total += got;
                             if (rc == 0) {
-                                rc = io_put_char(h, c, &full);
+                                rc = io_put_nl(h, c, &full);
                                 if (rc == 0)
                                     i++;
                             } else
@@ -111,20 +111,20 @@ int StarRec_IoWriteUTF16(IoW *h, unsigned short *s, unsigned int n, unsigned int
     else {
         rc = io_fmt_sync(h);
         if (rc == 0)
-            rc = io_hdr_write(h);
+            rc = io_write_header(h);
         if (rc == 0 && h->b->w16 != 0)
             rc = io_fmt_default(h);
         if (rc == 0) {
             i = 0;
             do {
                 c = s[i];
-                rc = io_put_char(h, c, &full);
+                rc = io_put_nl(h, c, &full);
                 if (rc == 0) {
                     if (full != 1) {
                         rc = io_count_cb(h, 2, &got);
                         total += got;
                         if (rc == 0) {
-                            rc = io_put_char(h, c, &full);
+                            rc = io_put_nl(h, c, &full);
                             if (rc == 0)
                                 i++;
                         } else
@@ -170,20 +170,20 @@ int StarRec_IoWriteUTF32(IoW *h, unsigned int *s, unsigned int n, unsigned int *
     else {
         rc = io_fmt_sync(h);
         if (rc == 0)
-            rc = io_hdr_write(h);
+            rc = io_write_header(h);
         if (rc == 0 && h->b->w16 != 0)
             rc = io_fmt_default(h);
         if (rc == 0) {
             i = 0;
             do {
                 c = s[i];
-                rc = io_put_char(h, c, &full);
+                rc = io_put_nl(h, c, &full);
                 if (rc == 0) {
                     if (full != 1) {
                         rc = io_count_cb(h, 4, &got);
                         total += got;
                         if (rc == 0) {
-                            rc = io_put_char(h, c, &full);
+                            rc = io_put_nl(h, c, &full);
                             if (rc == 0)
                                 i++;
                         } else

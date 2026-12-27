@@ -16,8 +16,8 @@ typedef struct CfgOwner {
 } CfgOwner;
 
 int ConfigMgr_FreeStringArray(void *c, char ***array);
-int sCfgOwner_Drain(CfgOwner *o) __asm__("FUN_000160c4");
-int sCfgOwner_Free(CfgOwner *o) __asm__("FUN_00016138");
+int sCfgOwner_Drain(CfgOwner *o);
+int sCfgOwner_Free(CfgOwner *o);
 
 int sCfgOwner_Free(CfgOwner *o)
 {

@@ -10,9 +10,9 @@ typedef struct ResultSet {
     int valid;
 } ResultSet;
 
-int sResultSet_Free(ResultSet *r) __asm__("FUN_00033e08");
+int sISRecognizer_Reset(ResultSet *r);
 
-int sResultSet_Free(ResultSet *r)
+int sISRecognizer_Reset(ResultSet *r)
 {
     int ret = 0;
     void **p;

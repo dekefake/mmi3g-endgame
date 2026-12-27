@@ -22,13 +22,13 @@ int CDispatcher_GetSvcCompHandle(void *d, int comp, void *out);
 int CDispatcher_AddCallMsgListener(void *d, void *comp, const char *name, const char *params, const char *results,
                                    void *cb, void *arg);
 int CDispatcher_AddRespMsgListenerSrc(void *d, void *comp, const char *name, void *cb, void *arg);
-int sISCore_AddCheckComp(void *core, void *cb, void *arg) __asm__("FUN_0002f880");
-int sISCore_AddAbortCheckCb(void *core, void *cb, void *arg) __asm__("FUN_0002f96c");
-int sISCommon_CbDummy(void *c) __asm__("FUN_00031f18") __attribute__((visibility("hidden")));
-int sISCommon_Load(void *c) __asm__("FUN_0003197c") __attribute__((visibility("hidden")));
-int sMRes_Reset(void *c) __asm__("FUN_00031c38") __attribute__((visibility("hidden")));
-int sISCommon_CbCommon(void *c) __asm__("FUN_00031c90") __attribute__((visibility("hidden")));
-extern const char commonName[] __asm__("d_00052ca0") __attribute__((visibility("hidden")));
+int sISCore_AddCheckComp(void *core, void *cb, void *arg);
+int sISCore_AddAbortCheckCb(void *core, void *cb, void *arg);
+int sISCommon_CbDummy(void *c) __attribute__((visibility("hidden")));
+int sISCommon_Load(void *c) __attribute__((visibility("hidden")));
+int sMRes_Reset(void *c) __attribute__((visibility("hidden")));
+int sISCommon_CbCommon(void *c) __attribute__((visibility("hidden")));
+extern const char commonName[] __attribute__((visibility("hidden")));
 
 static __inline__ int sISCommon_RegisterToISCore(ISCommon *s)
 {

@@ -5,7 +5,7 @@ typedef struct BufA {
     void *buf;
 } BufA;
 
-int free_buf_a(BufA *p) __asm__("FUN_00017548");
+int free_buf_a(BufA *p);
 
 int free_buf_a(BufA *p)
 {

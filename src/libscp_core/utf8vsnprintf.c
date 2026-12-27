@@ -1,7 +1,7 @@
 #include "scp.h"
 #include <stdarg.h>
 
-char utf8_digits[] = "0123456789";
+char utf8DigitSet[] = "0123456789";
 
 int StarRec_utf8vsnprintf(char *buf, int len, const unsigned char *format, va_list ap);
 
@@ -93,9 +93,9 @@ static __inline__ char *sPutInt(char *buf, int val, int left, unsigned char pad,
             t = val;
             do {
                 if (t < 0)
-                    *p-- = utf8_digits[-(t % 10)];
+                    *p-- = utf8DigitSet[-(t % 10)];
                 else
-                    *p-- = (t % 10)[utf8_digits];
+                    *p-- = (t % 10)[utf8DigitSet];
                 t /= 10;
             } while (t != 0);
         }

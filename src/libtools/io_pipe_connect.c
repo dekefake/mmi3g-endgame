@@ -5,7 +5,7 @@ typedef struct IoPipe {
 
 extern int StarRec_PAL_PipeConnect(int pipe);
 
-int io_pipe_connect(IoPipe *h) __asm__("FUN_0001d69c");
+int io_pipe_connect(IoPipe *h);
 
 int io_pipe_connect(IoPipe *h)
 {

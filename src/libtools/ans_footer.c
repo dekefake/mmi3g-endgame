@@ -7,7 +7,7 @@ typedef struct AnsF {
     int fill;
 } AnsF;
 
-extern int ans_flush(AnsF *h, unsigned char **buf, int *len, int a, int b) __asm__("FUN_00035390");
+extern int ans_put_bits(AnsF *h, unsigned char **buf, int *len, int a, int b);
 
 int StarRec_ANS_Encoder_GetFooter(AnsF *h, unsigned char **buf, int *len)
 {
@@ -21,7 +21,7 @@ int StarRec_ANS_Encoder_GetFooter(AnsF *h, unsigned char **buf, int *len)
         rc = 1;
     else if (*len != 0)
         rc = 1;
-    else if (ans_flush(h, buf, len, 0, 31) != 0)
+    else if (ans_put_bits(h, buf, len, 0, 31) != 0)
         rc = 3;
     else {
         int n = h->fill;

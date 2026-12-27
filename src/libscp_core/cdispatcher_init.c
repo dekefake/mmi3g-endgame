@@ -34,8 +34,8 @@ int ConfigMgr_GetValueIntegerElemDef(void *c, const char *section, const char *k
 int ConfigMgr_GetValueStringElem(void *c, const char *section, const char *key, int index, const char **value,
                                  unsigned int *len);
 int CDChannel_SendError2Router(void *chan, const char *text);
-int sCDispatcher_SvcCompInit(CDInit *d, CDInitSvc *svc, void *config) __asm__("FUN_00012b20");
-int sCDispatcher_DeInitServices(CDInit *d) __asm__("FUN_00012868");
+int sCDispatcher_InitService(CDInit *d, CDInitSvc *svc, void *config);
+int sCDispatcher_DeInitServices(CDInit *d);
 int CDispatcher_Init(CDInit **out, void *channel, CDInitSvcs *svcs, void *arg);
 
 static inline int sCDispatcher_InitServices(CDInit *d)
@@ -86,7 +86,7 @@ static inline int sCDispatcher_InitServices(CDInit *d)
                     switch (rc) {
                     case 0:
                         if (len == StarRec_PAL_strlen(svc->name) && StarRec_PAL_strncmp(svc->name, name, len) == 0) {
-                            if (sCDispatcher_SvcCompInit(d, svc, d->config) != 0) {
+                            if (sCDispatcher_InitService(d, svc, d->config) != 0) {
                                 CDChannel_SendError2Router(
                                     d->channel, "sCDispatcher_InitServices(): CDChannel_SvcCompInit() failed.");
                                 SSSConfigMgr_Free(&d->config);
@@ -105,7 +105,7 @@ static inline int sCDispatcher_InitServices(CDInit *d)
                     }
                     i++;
                 } while (rc != 9);
-            } else if (sCDispatcher_SvcCompInit(d, svc, d->config) != 0) {
+            } else if (sCDispatcher_InitService(d, svc, d->config) != 0) {
                 CDChannel_SendError2Router(d->channel, "sCDispatcher_InitServices(): CDChannel_SvcCompInit() failed.");
                 SSSConfigMgr_Free(&d->config);
                 return 4;

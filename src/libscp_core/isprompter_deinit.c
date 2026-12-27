@@ -10,7 +10,7 @@ typedef struct ISPrompter {
 } ISPrompter;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sISPrompter_Reset(ISPrompter *s) __asm__("FUN_00033330");
+int sISPrompter_Reset(ISPrompter *s);
 
 int ISPrompter_DeInit(ISPrompter **pp)
 {

@@ -20,13 +20,12 @@ typedef struct ISCore {
     ISCoreT t;
 } ISCore;
 
-int sVerNum_Find(VerNum *list, const char *name, VerNum **out) __asm__("FUN_000314e8");
+int sNameListC_Find(VerNum *list, const char *name, VerNum **out);
 int sVerNum_Push(VerNum **pp, const char *name, unsigned int kind, unsigned char major, unsigned char minor,
-                 unsigned char patch) __asm__("FUN_000313f8");
-int sISCore_SetVerNum(ISCore *c, const char *name, unsigned char major, unsigned char minor, unsigned char patch)
-    __asm__("FUN_0002cc00");
+                 unsigned char patch);
+int sISCore_SetDefVerNum(ISCore *c, const char *name, unsigned char major, unsigned char minor, unsigned char patch);
 
-int sISCore_SetVerNum(ISCore *c, const char *name, unsigned char major, unsigned char minor, unsigned char patch)
+int sISCore_SetDefVerNum(ISCore *c, const char *name, unsigned char major, unsigned char minor, unsigned char patch)
 {
     int ret = 0;
     VerNum *n = NULL;
@@ -38,7 +37,7 @@ int sISCore_SetVerNum(ISCore *c, const char *name, unsigned char major, unsigned
     } else if (*name == 0) {
     } else {
         t = &c->t;
-        ret = sVerNum_Find(t->list, name, &n);
+        ret = sNameListC_Find(t->list, name, &n);
         switch (ret) {
         case 0:
             if (n->kind == 0) {

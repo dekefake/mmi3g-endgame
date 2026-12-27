@@ -6,9 +6,9 @@ typedef struct Res {
     int state;
 } Res;
 
-int sRes_Reset(Res *r) __asm__("FUN_00032214");
+int sISGcfGdm_Reset(Res *r);
 
-int sRes_Reset(Res *r)
+int sISGcfGdm_Reset(Res *r)
 {
     int ret = 0;
 

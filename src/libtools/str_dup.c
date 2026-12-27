@@ -2,7 +2,7 @@ extern unsigned int StarRec_PAL_strlen(const char *s);
 extern void *internStarRec_PAL_malloc(unsigned int n);
 extern char *StarRec_PAL_strcpy(char *d, const char *s);
 
-int str_dup(const char *src, char **out) __asm__("FUN_00021efc");
+int str_dup(const char *src, char **out);
 
 int str_dup(const char *src, char **out)
 {

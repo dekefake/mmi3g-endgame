@@ -11,9 +11,9 @@ typedef struct ISCoreComp {
 } ISCoreComp;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sCheckCompList_AddElem(int *list, void *a, void *b) __asm__("FUN_00030dac");
+int sListA_Push(int *list, void *a, void *b);
 
-int sISCore_AddCheckComp(ISCoreComp *c, void *a, void *b) __asm__("FUN_0002f880");
+int sISCore_AddCheckComp(ISCoreComp *c, void *a, void *b);
 
 int sISCore_AddCheckComp(ISCoreComp *c, void *a, void *b)
 {
@@ -32,7 +32,7 @@ int sISCore_AddCheckComp(ISCoreComp *c, void *a, void *b)
                 ret = 7;
                 CDispatcher_SendError2Router(c->disp, "ISCore_AddCheckComp(): invalid state.");
             } else {
-                ret = sCheckCompList_AddElem(&c->list, a, b);
+                ret = sListA_Push(&c->list, a, b);
                 if (ret != 0) {
                     CDispatcher_SendError2Router(c->disp, "ISCore_AddCheckComp(): ISCore_CheckCompList_AddElem() failed.");
                 }

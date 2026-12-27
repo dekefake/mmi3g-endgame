@@ -15,7 +15,7 @@ typedef struct ItemPool {
     PoolItem *head;
 } ItemPool;
 
-int sItemPool_Init(ItemPool **pp, unsigned int size) __asm__("FUN_0001768c");
+int sItemPool_Init(ItemPool **pp, unsigned int size);
 
 int sItemPool_Init(ItemPool **pp, unsigned int size)
 {

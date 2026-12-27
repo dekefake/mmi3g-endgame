@@ -1,8 +1,8 @@
 #include "scp.h"
 
-extern void *sharedLock __asm__("d_00059c50") __attribute__((visibility("hidden")));
+void *sharedLock __attribute__((visibility("hidden"))) = NULL;
 
-int sSharedLock_Init(void) __asm__("FUN_00021324");
+int sSharedLock_Init(void);
 
 int sSharedLock_Init(void)
 {

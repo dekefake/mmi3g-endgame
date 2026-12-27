@@ -53,10 +53,10 @@ extern void *internStarRec_PAL_malloc(unsigned int size);
 extern void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n);
 extern unsigned int q_new(void **q, unsigned int size, int dir);
 extern SrcFilter *StarRec_SRC_AddrOfMedFilterParamSet(void);
-extern unsigned int src_conv_create(void **h, SrcConv *q) __asm__("FUN_000255d0");
-extern int src_buf_create(void **h, SrcFir *q) __asm__("FUN_000258c0");
-extern int src_post_create(void **h, unsigned int rin, unsigned int rout, int n) __asm__("FUN_00025bb4");
-extern void src_free(Src **h) __asm__("FUN_00024148");
+extern unsigned int src_create(void **h, SrcConv *q);
+extern int src_buf_create(void **h, SrcFir *q);
+extern int lowpass_create(void **h, unsigned int rin, unsigned int rout, int n);
+extern void src_free(Src **h);
 
 static inline unsigned int src_check(SrcParams *p)
 {
@@ -73,7 +73,7 @@ static inline unsigned int src_check(SrcParams *p)
     return rc;
 }
 
-unsigned int src_open(Src **out, SrcParams *p, int mode) __asm__("FUN_00024244");
+unsigned int src_open(Src **out, SrcParams *p, int mode);
 unsigned int src_open(Src **out, SrcParams *p, int mode)
 {
     SrcConv q;
@@ -141,10 +141,10 @@ unsigned int src_open(Src **out, SrcParams *p, int mode)
                             q.dir = 1;
                         }
                         q.flt = c->flt;
-                        rc = src_conv_create(&h->conv, &q);
+                        rc = src_create(&h->conv, &q);
                         h->post = 0;
                         if (rc == 0 && c->flt != 0 && c->flt->w12 != 0)
-                            src_post_create(&h->post, c->rin, c->rout, c->flt->w12);
+                            lowpass_create(&h->post, c->rin, c->rout, c->flt->w12);
                     } else
                         rc = 0x10003;
                 }

@@ -1,6 +1,6 @@
 #include "scp.h"
 
-void FUN_0001c834(void *table) __asm__("FUN_0000c834");
+void sNode_Free(void *table);
 
 int sGCFRouter_ReadLock(GCFRouterData *r)
 {
@@ -164,7 +164,7 @@ static void sGCFRouter_Free(GCFRouterIf **router)
             if (r->queue != NULL)
                 MsgQueue_DeInit(&r->queue);
             if (r->table != NULL)
-                FUN_0001c834(&r->table);
+                sNode_Free(&r->table);
             if (r->name != NULL)
                 MemMgr_Free__(r->mem, &r->name);
             if (r->errMsg != NULL) {

@@ -16,7 +16,7 @@ typedef struct StoreOwner {
     StoreCtx *ctx;
 } StoreOwner;
 
-int sStore_SendString(StoreOwner *o, const char *str) __asm__("FUN_00037788");
+int sStore_SendString(StoreOwner *o, const char *str);
 
 int sStore_SendString(StoreOwner *o, const char *str)
 {

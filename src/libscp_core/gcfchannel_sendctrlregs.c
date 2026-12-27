@@ -29,7 +29,7 @@ extern const char gcfToolsFile[] __attribute__((visibility("hidden")));
 
 int StarRec_PAL_strcmp(const char *a, const char *b);
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
-int sGCFChannel_SendMsg2Router(GCFChannelData *cd, const char *msg) __asm__("FUN_0000c9fc");
+int sGCFChannel_SendMsg2Router(GCFChannelData *cd, const char *msg);
 int dynstring_init(char ***pds);
 int dynstring_append(char **ds, const char *format, ...);
 int dynstring_nappend(char **ds, const char *text, int len);

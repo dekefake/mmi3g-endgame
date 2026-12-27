@@ -51,3 +51,7 @@ int fpga_attach(void **handle, uint16_t vendor, uint16_t device, area_t *area)
     }
     return ret;
 }
+
+void fpga_detach(void)
+{
+}

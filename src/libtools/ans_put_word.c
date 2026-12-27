@@ -7,7 +7,7 @@ typedef struct AnsW {
     int fill;
 } AnsW;
 
-int ans_put_word(AnsW *h, unsigned char **buf, int *len, unsigned int v) __asm__("FUN_000352f8");
+int ans_put_word(AnsW *h, unsigned char **buf, int *len, unsigned int v);
 
 int ans_put_word(AnsW *h, unsigned char **buf, int *len, unsigned int v)
 {

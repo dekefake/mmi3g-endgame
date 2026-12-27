@@ -19,18 +19,40 @@ sources. The card does not build the ifs-emg image, so `make fw` does not pack t
 - `layout/MMI3GEmergencyApp.bodies`: Ghidra's functions, plus the targets of data words, with ranges traced through the
   `braf` jump tables. Ghidra had followed the tail jumps into `0805af28`, `0805b90c` and `0808c004`.
 - zlib 1.2.3 (`0808a0f0`-`0808edcc`) is byte for byte MMI3GApplication's `zlib` object: same patch, flags and order.
-- All functions are built from source; the asm of the build holds only data (vtables, constants, `.ctors`/`.dtors`, `.data`) and padding.
+- The libraries are linked through descriptions in `layout/so/`; the import sizes are in `sdk12.sizes`.
+- `.ctors`, `.dtors` and the two zero bytes after an original object's last function come from the `ctors`, `dtors` and
+  `objend` lines of `layout/MMI3GEmergencyApp.cobjects`.
+- `tools/sharedata.py` keeps the data the sources define, one object per address. `layout/MMI3GEmergencyApp.literals` has
+  the addresses of the string literals (`tools/litplace.py`).
+- `swdl/metaInfoScanner.l` is the scanner; `flex` 2.6.4 generates the tables in `metaInfoScanner.cpp` from it. The scanner's
+  functions come from MMI3GApplication's `swdlIniScanner.cc`.
+- `crcTables_gen.py` computes the CRC tables of `dev-mv2trace/smallFunctions4.cc` at build time.
 - Compiler: MMI3GApplication's HB flags for `.cc`, ircCtrl's for `.cpp`.
 
 ## Shared sources
 
 `layout/MMI3GEmergencyApp.shared` lists what is taken from other components: per source file the functions (`defines`), and
 the address here of every name they use (`names <dir>` for a component, or below the `source` line when one file differs).
-`tools/sharesyms.py` renames GCC's output with it and drops the file's other functions and data. Without a `source` block a file
+`tools/sharesyms.py` renames GCC's output with it and drops the file's other functions; `tools/sharedata.py` keeps its data that has an address in the map. Without a `source` block a file
 from another component does not build. A function that disappears from its source stops the build with `does not define`.
 
 Preferred in this order: `ircCtrl/framework` (the original file, class and member names), `srv_drivehandler`, `dev-mv2trace`,
 `dev-irc`, MMI3GApplication's `hb` and `swdl`. Generated MMI3GApplication sources (`leaf/`, `fam*/`) are not shared.
+
+A vtable shows which of several functions with the same code belongs to a class: the addresses of `start` and `stop`, say,
+cannot be told apart by their bytes. When a vtable a source defines differs from the file, correct the map or the class
+(a function that is not virtual, or not pure) before anything else.
+
+## Still read from the stock file
+
+`linkasm.py` takes the data no source defines from the file: 489 strings (16 KB), 93 vtables, 77 small tables and zero blocks (2 KB) and 22
+variables of the HB framework. Nearly all of it is used only by functions in shared files: `srv_drivehandler`
+(`smallFunctions*`, `lifted*`, `vtableCtorsDtors`, `hb/`), MMI3GApplication, `dev-mv2trace` and `dev-irc`, which refer to it
+as `extern` with an address. It gets a source when those functions move into the framework's original files and classes
+(`ircCtrl/framework`), with the string at its use and the vtable from the class. After that the build can link in object
+order without `linkasm.py`; now 2857 functions from 371 sources alternate in 1622 runs.
+
+`out/<fw>/MMI3GEmergencyApp/units/` shows what is left.
 
 ## Comparison with MMI3GApplication
 

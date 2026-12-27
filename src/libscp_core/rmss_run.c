@@ -65,7 +65,7 @@ typedef struct RmssRunChannel {
     RmssRun *priv;
 } RmssRunChannel;
 
-extern const char rmssFile2[] __asm__("d_00055c2c") __attribute__((visibility("hidden")));
+extern const char rmssFile2[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 void *memset(void *s, int c, unsigned int n);
@@ -77,15 +77,15 @@ int resmgr_attach(void *dpp, RmssRunResAttr *attr, const char *path, int type, u
                   RmssRunConnect *connect, RmssRunIo *io, void *handle);
 int GCFChannel_SendCtrlRegs(void *chan, void *regs, void *count, const char *name, const char *type, int flags);
 int GCFChannel_SendCtrlRegf(void *chan, const char *name);
-int sRmss_RmOpen(void) __asm__("FUN_0003b11c") __attribute__((visibility("hidden")));
-int sRmss_RmClose(void) __asm__("FUN_0003af94") __attribute__((visibility("hidden")));
-int sRmss_RmDispatchThread(void *arg) __asm__("FUN_0003ab44") __attribute__((visibility("hidden")));
-int sRmssSub_RmRead(void) __asm__("FUN_0003d34c");
-int sRmssSub_RmWrite(void) __asm__("FUN_0003d5c8");
-int sRmssSub_RmDevCtl(void) __asm__("FUN_0003d8e4");
-int sRmssSub_RmUnblock(void) __asm__("FUN_0003dc0c");
-int sRmss_Detach(RmssRun *p) __asm__("FUN_0003b474");
-int sRmss_ChRun(RmssRunChannel *c) __asm__("FUN_0003b7a8");
+int sRmss_RmOpen(void) __attribute__((visibility("hidden")));
+int sRmss_RmClose(void) __attribute__((visibility("hidden")));
+int sRmss_RmDispatchThread(void *arg) __attribute__((visibility("hidden")));
+int sRmss_RmReadHandler(void);
+int iRmss_RmWrite(void);
+int iRmss_RmDevCtrl(void);
+int sRmss_RmUnblock(void);
+int sRmss_Detach(RmssRun *p);
+int sRmss_ChRun(RmssRunChannel *c);
 
 static __inline__ int sRmss_Attach(RmssRun *p)
 {
@@ -101,10 +101,10 @@ static __inline__ int sRmss_Attach(RmssRun *p)
         p->resAttr.msg_max_size = p->msgMax;
         iofunc_func_init(8, &p->connect, 26, &p->io);
         p->connect.open = sRmss_RmOpen;
-        p->io.write = sRmssSub_RmWrite;
-        p->io.read = sRmssSub_RmRead;
-        p->io.devctl = sRmssSub_RmDevCtl;
-        p->io.unblock = sRmssSub_RmUnblock;
+        p->io.write = iRmss_RmWrite;
+        p->io.read = sRmss_RmReadHandler;
+        p->io.devctl = iRmss_RmDevCtrl;
+        p->io.unblock = sRmss_RmUnblock;
         p->io.close_ocb = sRmss_RmClose;
         iofunc_attr_init(&p->attr, 20918, NULL, NULL);
         p->attr.nbytes = p->size;

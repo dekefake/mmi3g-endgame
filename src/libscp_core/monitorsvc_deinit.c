@@ -64,9 +64,9 @@ int MsgQueue_SendMsg(void *queue, void *msg, int type);
 int StarRec_PAL_fclose(void *file);
 int StarRec_LL_getFirst(void *ll, void *item);
 int StarRec_LL_deInit(void *ll);
-int sMonitorSvc_SetComStatus(MonitorSvc *m, int status) __asm__("FUN_00018b84");
-int sMonitorSvc_ToFileCloseElem(MonitorSvc *m, void **pp) __asm__("FUN_00018c04");
-int sMonitorSvc_DrainList(MonitorSvc *m) __asm__("FUN_00019a40");
+int sMonitorSvc_SetComStatus(MonitorSvc *m, int status);
+int sMonitorSvc_ToFileCloseElem(MonitorSvc *m, void **pp);
+int sMonitorSvc_DrainList(MonitorSvc *m);
 int monitorSvcDeInit(MonitorSvc **pp);
 
 const char monitorFcloseFailed[] __attribute__((visibility("hidden"), aligned(4))) =

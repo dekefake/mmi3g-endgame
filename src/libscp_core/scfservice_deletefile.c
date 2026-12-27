@@ -10,9 +10,9 @@ int CDispatcher_SendError2Router(void *d, const char *text);
 int CDispatcher_SendInfo2Router(void *d, const char *text);
 int StarRec_LL_search(void *ll, void **out, const char *key, int (*cmp)(const char **, const char *));
 unsigned int StarRec_PAL_remove(const char *path);
-int sStrCmp_Ref(const char **a, const char *b) __asm__("FUN_00027b1c") __attribute__((visibility("hidden")));
-int sSCFService_BuildFilePath(DelFSvc *s, const char *dir, const char *file, char **out) __asm__("FUN_00028020");
-int sSCFService_DeleteFile(DelFSvc *s, const char *file, const char *dir) __asm__("FUN_0002ad18");
+int sStrCmp_Ref(const char **a, const char *b) __attribute__((visibility("hidden")));
+int sSCFService_BuildFilePath(DelFSvc *s, const char *dir, const char *file, char **out);
+int sSCFService_DeleteFile(DelFSvc *s, const char *file, const char *dir);
 
 int sSCFService_DeleteFile(DelFSvc *s, const char *file, const char *dir)
 {

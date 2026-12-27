@@ -8,7 +8,7 @@ typedef struct RmssTg {
     int size;
 } RmssTg;
 
-extern const char rmssFile[] __asm__("d_000572c0") __attribute__((visibility("hidden")));
+extern const char rmssFile[] __attribute__((visibility("hidden")));
 
 static const char kParam[] __attribute__((aligned(4))) = "sRmssSub_MsgTryGet(): invalid parameter \"pRmssSubPriv\".";
 static const char kStatus[] __attribute__((aligned(4))) = "sRmssSub_MsgTryGet(): MsgQueue_GetStatus() failed.";
@@ -18,7 +18,7 @@ void *memset(void *s, int c, unsigned int n);
 int MsgQueue_GetStatus(MsgQueue *q, int *status);
 int MsgQueue_ReceiveMsg(MsgQueue *q, void **msg);
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
-int sRmssSub_MsgTryGet(RmssTg *p) __asm__("FUN_0003c6ec");
+int sRmssSub_MsgTryGet(RmssTg *p);
 
 int sRmssSub_MsgTryGet(RmssTg *p)
 {

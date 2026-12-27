@@ -23,9 +23,9 @@ typedef struct PoolOwner {
     PoolState *state;
 } PoolOwner;
 
-int sPool_Shutdown(PoolOwner *o) __asm__("FUN_00038d30");
+int SpApiSrvStop(PoolOwner *o);
 
-int sPool_Shutdown(PoolOwner *o)
+int SpApiSrvStop(PoolOwner *o)
 {
     int ret = 0;
     PoolState *p;

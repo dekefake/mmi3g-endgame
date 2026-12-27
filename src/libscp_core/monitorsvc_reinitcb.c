@@ -37,11 +37,11 @@ typedef struct RiSvc {
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_CreateRespHeader(int *msg, int *header);
 int MsgQueue_SendMsg(MsgQueue *queue, void *msg, int timeout);
-int sMonitorSvc_SetComStatus(RiSvc *s, int status) __asm__("FUN_00018b84");
-int sMonitor_SendFVResp(RiSvc *s, int *msg, const char *key, const char *value, int a, int b) __asm__("FUN_0001afb0");
-int sMonitorSvc_ReceiveThread(void *arg) __asm__("FUN_00018da8") __attribute__((visibility("hidden")));
-int sMonitorSvc_SendThread(void *arg) __asm__("FUN_0001cd04") __attribute__((visibility("hidden")));
-int sMonitorSvc_CBReInit(RiSvc *s, int *msg) __asm__("FUN_0001dfb8");
+int sMonitorSvc_SetComStatus(RiSvc *s, int status);
+int monitorSvcSendFVResp(RiSvc *s, int *msg, const char *key, const char *value, int a, int b);
+int sMonitorSvc_ReceiveThread(void *arg) __attribute__((visibility("hidden")));
+int sMonitorSvc_SendThread(void *arg) __attribute__((visibility("hidden")));
+int sMonitorSvc_CBReInit(RiSvc *s, int *msg);
 
 int sMonitorSvc_CBReInit(RiSvc *s, int *msg)
 {
@@ -59,7 +59,7 @@ int sMonitorSvc_CBReInit(RiSvc *s, int *msg)
         CDispatcher_SendError2Router(s->disp, "monitorReInitCb(): invalid message type.");
         ret = 1;
     } else if (s->header != 0) {
-        if (sMonitor_SendFVResp(s, msg, monitorErrorKey, monitorError, 0, 0) != 0) {
+        if (monitorSvcSendFVResp(s, msg, monitorErrorKey, monitorError, 0, 0) != 0) {
             CDispatcher_SendError2Router(d->disp, "monitorReInitCb(): monitorSvcSendFVResp() failed.");
             ret = 1;
         }
@@ -87,7 +87,7 @@ int sMonitorSvc_CBReInit(RiSvc *s, int *msg)
             if (ret == 0) {
                 if (d->conn != NULL) {
                     if (d->cfg->ops->deInit(&d->conn) != 0) {
-                        if (sMonitor_SendFVResp(d, msg, monitorErrorKey, monitorError, 0, 0) != 0) {
+                        if (monitorSvcSendFVResp(d, msg, monitorErrorKey, monitorError, 0, 0) != 0) {
                             CDispatcher_SendError2Router(d->disp,
                                                          "monitorReInitCb(): monitorSvcSendFVResp() failed.");
                             ret = 1;

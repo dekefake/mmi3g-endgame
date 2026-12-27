@@ -12,8 +12,8 @@ typedef struct CsvCall {
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_GetString(void *gcf, const char *name, const char **out);
 int ConfigMgr_FreeKey(void *c, const char *section, const char *key);
-int sConfigSvc_SendIdentFVResp(CsvSvc *s, void *call, const char *ident, const char *value) __asm__("FUN_000107cc");
-int sConfigSvc_FreeKey(CsvSvc *s, CsvCall *call) __asm__("FUN_0001165c");
+int sConfigSvc_SendIdentFVResp(CsvSvc *s, void *call, const char *ident, const char *value);
+int sConfigSvc_FreeKey(CsvSvc *s, CsvCall *call);
 
 extern const char errNone[] __attribute__((visibility("hidden")));
 extern const char modulePrefix[] __attribute__((visibility("hidden")));

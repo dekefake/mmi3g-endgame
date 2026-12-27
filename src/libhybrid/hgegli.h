@@ -180,11 +180,7 @@ struct HGEGLState {
     int unk20[6];
     int owner;
     unsigned missing;
-    int unk40[4];
 };
-
-extern HGEGLThread hgeglThread0;
-extern HGEGLState hgeglState;
 
 extern HGEGLState *hgeglGetState(void);
 extern void hgeglThreadExit(void);

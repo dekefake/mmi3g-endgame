@@ -22,7 +22,7 @@ typedef struct SasRunServer {
     SasRunData *data;
 } SasRunServer;
 
-int sStore_SendString(SasRunServer *s, const char *text) __asm__("FUN_00037788");
+int sStore_SendString(SasRunServer *s, const char *text);
 int SpeechApiServer_Run(SasRunServer *s);
 
 static __inline__ int sSpeechApiServer_SendNames(SasRunServer *s)

@@ -8,11 +8,11 @@ typedef struct SetSvc {
     void *disp;
 } SetSvc;
 
-extern const char scfError[] __asm__("d_0004a5e8") __attribute__((visibility("hidden")));
+extern const char scfError[] __attribute__((visibility("hidden")));
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, int a) __asm__("FUN_000257c8");
-int sSCFService_SetSeparatorCallback(SetSvc *s, SetCall *call) __asm__("FUN_00026f38");
+int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, int a);
+int sSCFService_SetSeparatorCallback(SetSvc *s, SetCall *call);
 
 int sSCFService_SetSeparatorCallback(SetSvc *s, SetCall *call)
 {

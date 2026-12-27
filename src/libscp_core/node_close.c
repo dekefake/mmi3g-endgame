@@ -12,7 +12,7 @@ typedef struct CloseNode {
     CloseItem *listB;
 } CloseNode;
 
-int sNode_Close(CloseNode *n) __asm__("FUN_0000c7a4");
+int sNode_Close(CloseNode *n);
 
 int sNode_Close(CloseNode *n)
 {

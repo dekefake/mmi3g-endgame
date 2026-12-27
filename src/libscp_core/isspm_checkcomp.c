@@ -21,8 +21,8 @@ typedef struct ISSpm {
     char *value;
 } ISSpm;
 
-int sISSpm_Reset(ISSpm *s) __asm__("FUN_00032a6c");
-int sISCore_AddCheck(void *c, const char *name) __asm__("FUN_0002fa3c");
+int sISSpm_Reset(ISSpm *s);
+int sISCore_AddCheck(void *c, const char *name);
 int ConfigMgr_GetValueString(void *c, const char *section, const char *key, const char **value, int *len);
 int ConfigMgr_GetValueIntegerElem(void *c, const char *section, const char *key, int index, int *value);
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int size);
@@ -35,8 +35,8 @@ int CDispatcher_SendGCFStruct2Router(void *d, SpmMsg *m);
 
 static const char matrixFileKey[] __attribute__((aligned(4))) = "ISSpm_ConfMatrixFile";
 static const char matrixNoListKey[] __attribute__((aligned(4))) = "ISSpm_ConfMatrixNoList";
-const char spmGetVersionInfo[] __asm__("d_000534c0") __attribute__((visibility("hidden"), aligned(4))) = "SPM_GetVersionInfo";
-const char spmName[] __asm__("d_000534d4") __attribute__((visibility("hidden"), aligned(4))) = "ISSpm";
+const char spmGetVersionInfo[] __attribute__((visibility("hidden"), aligned(4))) = "SPM_GetVersionInfo";
+const char spmName[] __attribute__((visibility("hidden"), aligned(4))) = "ISSpm";
 static const char matrixIdent[] __attribute__((aligned(4))) = "confusion_matrix";
 static const char matrixNoIdent[] __attribute__((aligned(4))) = "confusion_matrix_no";
 
@@ -106,7 +106,7 @@ static __inline__ int sISSpm_SendRequest(ISSpm *s)
     return ret;
 }
 
-int sISSpm_CheckComp(ISSpm *s, const char *name) __asm__("FUN_00032abc");
+int sISSpm_CheckComp(ISSpm *s, const char *name);
 
 int sISSpm_CheckComp(ISSpm *h, const char *name)
 {

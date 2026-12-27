@@ -1,6 +1,6 @@
-unsigned int h_hash(const unsigned char *s, unsigned int n) __asm__("FUN_00016f70");
+unsigned int hash_string(const unsigned char *s, unsigned int n);
 
-unsigned int h_hash(const unsigned char *s, unsigned int n)
+unsigned int hash_string(const unsigned char *s, unsigned int n)
 {
     unsigned int v = 0;
     if (s != 0) {

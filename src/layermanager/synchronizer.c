@@ -1,4 +1,8 @@
+#include <stddef.h>
 #include "synchronizer.h"
+
+static IntMap *syncStates = NULL;
+static IntMap *syncReceiveIds = NULL;
 #include <errno.h>
 #include <sys/neutrino.h>
 

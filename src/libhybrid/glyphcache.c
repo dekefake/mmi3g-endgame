@@ -37,7 +37,7 @@ HWGGlyphCache *hwgGlyphCacheCreate(HWGFont *f, int w, int h)
     a.ctx = c->ctx;
     a.alloc = (void *(*)(void *, int, const char *))hwgGlyphAlloc;
     a.free = hwgGlyphFree;
-    if (hwgHashInit(c->hash, hwgHashInt, hwgHashIntEquals, &a) == 0)
+    if (hwgHashInit(c->hash, hwgIntHashFn, hwgHashEqualsFn, &a) == 0)
         return c;
     hgFree(c->ctx, c->hash);
     c->hash = 0;

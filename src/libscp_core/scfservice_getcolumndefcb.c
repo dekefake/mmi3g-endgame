@@ -21,11 +21,11 @@ typedef struct SetSvc {
     void *files;
 } SetSvc;
 
-extern const char scfOk[] __asm__("d_0004a644") __attribute__((visibility("hidden")));
-extern const char scfError[] __asm__("d_0004a5e8") __attribute__((visibility("hidden")));
-extern const char scfInvalidValue[] __asm__("d_0004a7a8") __attribute__((visibility("hidden")));
-extern const char scfInvalidFile[] __asm__("d_0004a7c4") __attribute__((visibility("hidden")));
-extern const char fileNameKey[] __asm__("d_0004a79c") __attribute__((visibility("hidden")));
+extern const char scfOk[] __attribute__((visibility("hidden")));
+extern const char scfError[] __attribute__((visibility("hidden")));
+extern const char scfInvalidValue[] __attribute__((visibility("hidden")));
+extern const char scfInvalidFile[] __attribute__((visibility("hidden")));
+extern const char fileNameKey[] __attribute__((visibility("hidden")));
 
 static const char kInvalidMessage[] __attribute__((aligned(4))) =
     "sSCFService_GetColumnDefinitionCallback(): invalid message.";
@@ -59,9 +59,9 @@ int StarRec_LL_init(void **list);
 int StarRec_LL_deInit(void **list);
 int StarRec_LL_addFirst(void *list, void *item);
 int StarRec_LL_search(void *list, void *found, const char *key, int (*cmp)());
-int sSCFService_CmpFileName() __asm__("FUN_00027b1c") __attribute__((visibility("hidden")));
-int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list) __asm__("FUN_000257c8");
-int sSCFService_GetColumnDefinitionCallback(SetSvc *s, SetCall *call) __asm__("FUN_00026330");
+int sStrCmp_Ref() __attribute__((visibility("hidden")));
+int sSCFService_SendGCFResp(SetSvc *s, SetCall *call, const char *key, const char *value, void *list);
+int sSCFService_GetColumnDefinitionCallback(SetSvc *s, SetCall *call);
 
 int sSCFService_GetColumnDefinitionCallback(SetSvc *s, SetCall *call)
 {
@@ -115,7 +115,7 @@ int sSCFService_GetColumnDefinitionCallback(SetSvc *s, SetCall *call)
                    GCFStruct_GetString(call, scfColumnNameKey, &columnName) != 0) {
             status = scfInvalidValue;
         } else {
-            r = StarRec_LL_search(d->files, &file, name, sSCFService_CmpFileName);
+            r = StarRec_LL_search(d->files, &file, name, sStrCmp_Ref);
             if (r != 0) {
                 if (r == 3) {
                     status = scfInvalidFile;
@@ -124,7 +124,7 @@ int sSCFService_GetColumnDefinitionCallback(SetSvc *s, SetCall *call)
                     ret = 1;
                 }
             } else {
-                r = StarRec_LL_search(file->columns, &column, columnName, sSCFService_CmpFileName);
+                r = StarRec_LL_search(file->columns, &column, columnName, sStrCmp_Ref);
                 if (r != 0) {
                     if (r == 3) {
                         status = scfInvalidValue;

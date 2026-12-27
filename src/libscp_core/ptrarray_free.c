@@ -1,6 +1,6 @@
 #include "scp.h"
 
-int sPtrArray_Free(void *owner, unsigned int *count, void ***array) __asm__("FUN_0000c560");
+int sPtrArray_Free(void *owner, unsigned int *count, void ***array);
 
 int sPtrArray_Free(void *owner, unsigned int *count, void ***array)
 {

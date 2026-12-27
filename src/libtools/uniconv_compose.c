@@ -1,24 +1,8 @@
-typedef struct NormRec {
-    unsigned int code;
-    unsigned short compat;
-    unsigned char flags;
-    unsigned char klass;
-    unsigned short decomp;
-    unsigned short first;
-    unsigned short second;
-    unsigned short pad;
-} NormRec;
-
-extern const unsigned short norm_top[] __asm__("d_00076e2a") __attribute__((visibility("hidden")));
-extern const unsigned short *const norm_trie[] __asm__("d_0007f054") __attribute__((visibility("hidden")));
-extern const NormRec norm_recs[] __asm__("d_0003eb70") __attribute__((visibility("hidden")));
-extern const unsigned short norm_decomp[] __asm__("d_0006146c") __attribute__((visibility("hidden")));
-extern const unsigned char norm_pairs[] __asm__("d_0005c91c") __attribute__((visibility("hidden")));
-extern const unsigned short norm_blocks[] __asm__("d_0005bfb0") __attribute__((visibility("hidden")));
+#include "norm.h"
 
 static inline unsigned short norm_find(unsigned int c)
 {
-    unsigned short k = norm_top[c >> 21];
+    unsigned short k = norm_top.next[c >> 21];
 
     k = norm_trie[k][(c & 0x1fffff) >> 13];
     k = norm_trie[k][(c & 0x1fff) >> 6];
@@ -116,10 +100,10 @@ int UniConv_Normalization_First(const unsigned char *s, unsigned int *codes, uns
                 }
             } else {
                 unsigned short p = norm_recs[key].decomp;
-                int len = norm_decomp[p++];
+                int len = norm_decomp.rec[p++];
 
                 for (k = 0; k < len; k++) {
-                    unsigned short kd = norm_decomp[p++];
+                    unsigned short kd = norm_decomp.rec[p++];
 
                     if (count >= *n)
                         return 0x581;

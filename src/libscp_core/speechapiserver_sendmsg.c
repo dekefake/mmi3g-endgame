@@ -32,13 +32,13 @@ typedef struct SasSendServer {
     SasSendData *data;
 } SasSendServer;
 
-extern const char sasCtrlRack[] __asm__("d_00055a2c") __attribute__((visibility("hidden")));
-extern const char sasTerm[] __asm__("d_00055a38") __attribute__((visibility("hidden")));
-extern const char sasRegfOk[] __asm__("d_00055a3c") __attribute__((visibility("hidden")));
+const char sasCtrlRack[] __attribute__((visibility("hidden"), aligned(4))) = "CTRL RACK ";
+const char sasTerm[] __attribute__((visibility("hidden"), aligned(4))) = ";";
+const char sasRegfOk[] __attribute__((visibility("hidden"), aligned(4))) = "REGF_OK";
 
 int GCFParse_ParseHeader(void *parser, char *msg, SasSendGcf **gcf);
 int GCFParse_FreeGCFStruct(void *parser, SasSendGcf *gcf);
-int sStore_SendString(SasSendServer *s, const char *text) __asm__("FUN_00037788");
+int sStore_SendString(SasSendServer *s, const char *text);
 int SpeechApiServer_SendMsg(SasSendServer *s, char *msg);
 
 int SpeechApiServer_SendMsg(SasSendServer *s, char *msg)

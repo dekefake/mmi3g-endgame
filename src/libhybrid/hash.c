@@ -178,7 +178,7 @@ int hwgHashNext(HWGHash *h, int i)
     return -1;
 }
 
-unsigned hwgHashInt(int key)
+unsigned hwgIntHashFn(int key)
 {
     unsigned a = 0x9e3779b9;
     unsigned b = 0x9e3779b9;
@@ -196,7 +196,7 @@ unsigned hwgHashInt(int key)
     return c;
 }
 
-int hwgHashIntEquals(int a, int b)
+int hwgHashEqualsFn(int a, int b)
 {
     return a == b;
 }

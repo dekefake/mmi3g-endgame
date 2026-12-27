@@ -10,9 +10,9 @@ extern int StarRec_PAL_ferror(void *fp);
 extern int StarRec_PAL_feof(void *fp);
 extern int StarRec_PAL_read(int fd, void *p, int n);
 
-int io_file_fread(IoFile *h, void *p, int n, int *out) __asm__("FUN_0001cb68");
-int io_file_read(IoFile *h, void *p, int n, int *out) __asm__("FUN_0001cbf0");
-int io_file_fwrite(IoFile *h, void *p, int n, int *out) __asm__("FUN_0001cc54");
+int io_file_fread(IoFile *h, void *p, int n, int *out);
+int io_file_read(IoFile *h, void *p, int n, int *out);
+int io_file_fwrite(IoFile *h, void *p, int n, int *out);
 
 int io_file_fread(IoFile *h, void *p, int n, int *out)
 {

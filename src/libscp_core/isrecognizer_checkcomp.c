@@ -24,10 +24,10 @@ typedef struct ISRecognizer {
     char *value;
 } ISRecognizer;
 
-int sISRecognizer_Reset(ISRecognizer *s) __asm__("FUN_00033e08");
-int sISCore_AddCheck(void *c, const char *name) __asm__("FUN_0002fa3c");
-int sConfig_DupString(ISRecognizer *s, const char *section, const char *key, char **out) __asm__("FUN_00033c20");
-int sSSS_GetValueArray(ISRecognizer *s, const char *section, const char *key, char ***out) __asm__("FUN_00033cb4");
+int sISRecognizer_Reset(ISRecognizer *s);
+int sISCore_AddCheck(void *c, const char *name);
+int sConfig_DupString(ISRecognizer *s, const char *section, const char *key, char **out);
+int sSSS_GetValueArray(ISRecognizer *s, const char *section, const char *key, char ***out);
 int GCFStruct_Init(RecognizerMsg **m);
 int GCFStruct_AddGCFAddr(void *addr, const char *name);
 int GCFStruct_AppendStringFV(RecognizerMsg *m, const char *key, const char *value);
@@ -44,8 +44,8 @@ static const char brdFileKey[] __attribute__((aligned(4))) = "ISRecognizer_BrdFi
 static const char checkCoverageKey[] __attribute__((aligned(4))) = "ISRecognizer_CheckCoverage";
 static const char vePatternListKey[] __attribute__((aligned(4))) = "ISRecognizer_VePatternList";
 static const char tePatternListKey[] __attribute__((aligned(4))) = "ISRecognizer_TePatternList";
-const char recognizerCheckDsr[] __asm__("d_00053dbc") __attribute__((visibility("hidden"), aligned(4))) = "DSR_CheckDSR";
-const char recognizerName[] __asm__("d_00053dcc") __attribute__((visibility("hidden"), aligned(4))) = "ISRecognizer";
+const char recognizerCheckDsr[] __attribute__((visibility("hidden"), aligned(4))) = "DSR_CheckDSR";
+const char recognizerName[] __attribute__((visibility("hidden"), aligned(4))) = "ISRecognizer";
 static const char ardFileIdent[] __attribute__((aligned(4))) = "ard_file";
 static const char brdFileIdent[] __attribute__((aligned(4))) = "brd_file";
 static const char vePatternListIdent[] __attribute__((aligned(4))) = "ve_pattern_list";
@@ -193,7 +193,7 @@ static __inline__ int sISRecognizer_SendRequest(ISRecognizer *s)
     return ret;
 }
 
-int sISRecognizer_CheckComp(ISRecognizer *s, const char *name) __asm__("FUN_00033ed4");
+int sISRecognizer_CheckComp(ISRecognizer *s, const char *name);
 
 int sISRecognizer_CheckComp(ISRecognizer *h, const char *name)
 {

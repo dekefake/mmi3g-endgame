@@ -10,7 +10,9 @@
 #include "trace.h"
 #include "device.h"
 
-static __attribute__((used)) int mlb_rx_down(npkt_t *npkt, void *hdl)
+__asm__(".hidden mlb_rx_down");
+
+int mlb_rx_down(npkt_t *npkt, void *hdl)
 {
 	DEVICE *dev = hdl;
 	net_buf_t *nb;
@@ -48,7 +50,9 @@ static __attribute__((used)) int mlb_rx_down(npkt_t *npkt, void *hdl)
 	return 0;
 }
 
-static __attribute__((used)) int mlb_tx_done(npkt_t *npkt, void *done_hdl, void *hdl)
+__asm__(".hidden mlb_tx_done");
+
+int mlb_tx_done(npkt_t *npkt, void *done_hdl, void *hdl)
 {
 	DEVICE *dev = hdl;
 
@@ -58,7 +62,9 @@ static __attribute__((used)) int mlb_tx_done(npkt_t *npkt, void *done_hdl, void 
 	return 0;
 }
 
-static __attribute__((used)) int mlb_devctl(void *hdl, int dcmd, void *data, size_t size,
+__asm__(".hidden mlb_devctl");
+
+int mlb_devctl(void *hdl, int dcmd, void *data, size_t size,
 	union _io_net_dcmd_ret_cred *ret)
 {
 	DEVICE *dev = hdl;
@@ -87,7 +93,9 @@ static __attribute__((used)) int mlb_devctl(void *hdl, int dcmd, void *data, siz
 	return status;
 }
 
-static __attribute__((used)) int mlb_shutdown1(int reg_hdl, void *hdl)
+__asm__(".hidden mlb_shutdown1");
+
+int mlb_shutdown1(int reg_hdl, void *hdl)
 {
 	DEVICE *dev = hdl;
 

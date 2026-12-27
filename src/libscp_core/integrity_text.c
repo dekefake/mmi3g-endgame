@@ -1,6 +1,6 @@
 #include "scp.h"
 
-int sIntegrity_Text(void *a, unsigned int index, const char **out) __asm__("FUN_0002c9c4");
+int sIntegrity_Text(void *a, unsigned int index, const char **out);
 
 int sIntegrity_Text(void *a, unsigned int index, const char **out)
 {

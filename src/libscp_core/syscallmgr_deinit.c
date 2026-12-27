@@ -24,7 +24,7 @@ typedef struct SysWorker {
     unsigned int count;
 } SysWorker;
 
-extern SysWorker *sysWorker __asm__("d_00059e08") __attribute__((visibility("hidden")));
+extern SysWorker *sysWorker __attribute__((visibility("hidden")));
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 

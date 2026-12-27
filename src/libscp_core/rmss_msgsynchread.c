@@ -30,14 +30,14 @@ typedef struct RmssCtp {
     int offset;
 } RmssCtp;
 
-extern const char rmssFile[] __asm__("d_000572c0") __attribute__((visibility("hidden")));
+extern const char rmssFile[] __attribute__((visibility("hidden")));
 
 void CDM_ThrowMsg(void *m, const char *text, const char *file, int line, int type, int ret);
 int resmgr_msgwrite(RmssCtp *ctp, const void *msg, int n, int offset);
 int iofunc_attr_lock(RmssAttr *attr);
 int iofunc_attr_unlock(RmssAttr *attr);
-int sRmssSub_MsgTryGet(RmssSr *p) __asm__("FUN_0003c6ec");
-int sRmssSub_MsgSynchRead(RmssSr *p, RmssOcb *ocb, RmssCtp *ctp, int max) __asm__("FUN_0003ca08");
+int sRmssSub_MsgTryGet(RmssSr *p);
+int sRmssSub_MsgSynchRead(RmssSr *p, RmssOcb *ocb, RmssCtp *ctp, int max);
 
 int sRmssSub_MsgSynchRead(RmssSr *s, RmssOcb *ocb, RmssCtp *ctp, int max)
 {

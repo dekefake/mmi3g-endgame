@@ -1,6 +1,6 @@
 #include "scp.h"
 
-unsigned int sHash_Name(const char *text) __asm__("FUN_000121fc");
+unsigned int sHash_Name(const char *text);
 
 unsigned int sHash_Name(const char *text)
 {

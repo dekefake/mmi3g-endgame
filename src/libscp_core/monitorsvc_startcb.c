@@ -3,7 +3,7 @@
 extern const char monitorOk[] __attribute__((visibility("hidden")));
 extern const char monitorError[] __attribute__((visibility("hidden")));
 extern const char monitorErrorKey[] __attribute__((visibility("hidden")));
-extern const char monitorInvalidValue[] __asm__("d_00045ba0") __attribute__((visibility("hidden")));
+extern const char monitorInvalidValue[] __attribute__((visibility("hidden")));
 extern const char logToFile[] __attribute__((visibility("hidden")));
 extern const char logToCom[] __attribute__((visibility("hidden")));
 extern const char logToBoth[] __attribute__((visibility("hidden")));
@@ -24,8 +24,8 @@ typedef struct MonSvc {
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFStruct_GetIdentifier(void *msg, const char *name, char **out);
-int sMonitor_SendFVResp(MonSvc *s, int *msg, const char *key, const char *value, int a, int b) __asm__("FUN_0001afb0");
-int sMonitorSvc_CBStart(MonSvc *s, int *msg) __asm__("FUN_0001cb78");
+int monitorSvcSendFVResp(MonSvc *s, int *msg, const char *key, const char *value, int a, int b);
+int sMonitorSvc_CBStart(MonSvc *s, int *msg);
 
 int sMonitorSvc_CBStart(MonSvc *s, int *msg)
 {
@@ -61,7 +61,7 @@ int sMonitorSvc_CBStart(MonSvc *s, int *msg)
             CDispatcher_SendError2Router(d->disp, "monitorStartCb(): GCFStruct_GetIdentifier(LogMode) failed.");
             result = monitorError;
         }
-        if (ret == 0 && sMonitor_SendFVResp(d, msg, monitorErrorKey, result, 0, 0) != 0) {
+        if (ret == 0 && monitorSvcSendFVResp(d, msg, monitorErrorKey, result, 0, 0) != 0) {
             CDispatcher_SendError2Router(d->disp, "monitorStartCb(): monitorSvcSendFVResp() failed.");
             ret = 1;
         }

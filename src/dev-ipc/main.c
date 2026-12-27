@@ -16,13 +16,24 @@ typedef struct signal_name {
     const char *name;
 } signal_name_t;
 
-extern signal_name_t signals[] __asm__("d_08051d5c");
+trace_t *trace;
 
-int statisticsInit(unsigned startTime) __asm__("FUN_0804b720");
-void statisticsTrace(void) __asm__("FUN_0804bb80");
-void ipcExit(int status) __asm__("FUN_08047080");
-void ipcSignal(int id) __asm__("FUN_08047680");
-int main(int argc, char **argv) __asm__("FUN_080471a0");
+static signal_name_t signals[] = {
+    {SIGTERM, "SIGTERM"},
+    {SIGINT, "SIGINT"},
+    {SIGHUP, "SIGHUP"},
+    {SIGALRM, "SIGALRM"},
+    {SIGSEGV, "SIGSEGV"},
+    {SIGBUS, "SIGBUS"},
+    {SIGABRT, "SIGABRT"},
+    {0, ""},
+};
+
+int statisticsInit(unsigned startTime);
+void statisticsTrace(void);
+void ipcExit(int status);
+void ipcSignal(int id);
+int main(int argc, char **argv);
 
 void ipcExit(int status)
 {

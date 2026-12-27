@@ -25,10 +25,10 @@ typedef struct SysWorker {
     unsigned int count;
 } SysWorker;
 
-extern SysWorker *sysWorker __asm__("d_00059e08") __attribute__((visibility("hidden")));
+SysWorker *sysWorker __attribute__((visibility("hidden"))) = NULL;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-void *sSysCallMgr_ProcessThread(void *arg) __asm__("FUN_00034fc4") __attribute__((visibility("hidden")));
+void *sSysCallMgr_ProcessThread(void *arg) __attribute__((visibility("hidden")));
 int SysCallMgr_DeInit(SysMgr **pp);
 
 int SysCallMgr_Init(SysMgr **pp, void *disp, unsigned int size, int timeout, int startId)

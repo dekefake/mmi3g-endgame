@@ -11,9 +11,9 @@ typedef struct ISCorePc {
 } ISCorePc;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int sPostCheckList_GetElem(void *list, const char *name, void **out) __asm__("FUN_0003131c");
-int sPostCheckList_AddElem(void **list, const char *name, void *a, void *b) __asm__("FUN_00031254");
-int ISCore_AddPostCheck(ISCorePc *c, const char *name, void *a, void *b) __asm__("FUN_0002fd1c");
+int sNameListB_Find(void *list, const char *name, void **out);
+int sStrNode2_Push(void **list, const char *name, void *a, void *b);
+int ISCore_AddPostCheck(ISCorePc *c, const char *name, void *a, void *b);
 
 int ISCore_AddPostCheck(ISCorePc *c, const char *name, void *a, void *b)
 {
@@ -41,10 +41,10 @@ int ISCore_AddPostCheck(ISCorePc *c, const char *name, void *a, void *b)
         if (cc->state != 1) {
             CDispatcher_SendError2Router(cc->disp, "ISCore_AddPostCheck(): invalid state.");
             ret = 7;
-        } else if (sPostCheckList_GetElem(cc->list, n, &elem) != 6) {
+        } else if (sNameListB_Find(cc->list, n, &elem) != 6) {
             CDispatcher_SendError2Router(cc->disp, "ISCore_AddPostCheck(): ISCore_PostCheckList_GetElem().");
             ret = 7;
-        } else if (sPostCheckList_AddElem(&cc->list, n, pa, b) != 0) {
+        } else if (sStrNode2_Push(&cc->list, n, pa, b) != 0) {
             ret = 5;
             CDispatcher_SendError2Router(cc->disp,
                                          "ISCore_AddPostCheck(): ISCore_PostCheckList_AddElem() failed.");

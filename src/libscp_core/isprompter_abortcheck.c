@@ -25,9 +25,9 @@ int GCFStruct_Init(CheckGcf **gcf);
 int GCFStruct_AddGCFAddr(void **addr, const char *name);
 int GCFStruct_FreeGCFStruct(CheckGcf *gcf);
 int CDispatcher_SendGCFStruct2Router(void *d, CheckGcf *gcf);
-int sISPrompter_AbortCheck(ISPrompter *s) __asm__("FUN_000335b4");
-extern const char prompterName[] __asm__("d_00053924") __attribute__((visibility("hidden")));
-extern const char prompterCheckOtd[] __asm__("d_00053914") __attribute__((visibility("hidden")));
+int sISPrompter_AbortCheck(ISPrompter *s);
+extern const char prompterName[] __attribute__((visibility("hidden")));
+extern const char prompterCheckOtd[] __attribute__((visibility("hidden")));
 
 int sISPrompter_AbortCheck(ISPrompter *s)
 {

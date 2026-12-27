@@ -11,7 +11,7 @@ typedef struct Pool {
     PoolItem *head;
 } Pool;
 
-PoolItem *sPool_PopTail(Pool *pool) __asm__("FUN_00038470");
+PoolItem *sPool_PopTail(Pool *pool);
 
 PoolItem *sPool_PopTail(Pool *pool)
 {

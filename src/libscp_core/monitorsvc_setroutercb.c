@@ -13,9 +13,9 @@ typedef struct RcSvc {
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int GCFRouter_SetMonitorCallback(void *router, void *cb, void *arg);
-int sMonitorSvc_RouterCb(void *a, void *b) __asm__("FUN_000191dc");
-int sMonitor_SendFVResp(RcSvc *s, int *msg, const char *key, const char *value, int a, int b) __asm__("FUN_0001afb0");
-int sMonitorSvc_CBSetRouterCallback(RcSvc *s, int *msg) __asm__("FUN_0001c8ec");
+int SSSMonitor_GCFMonitorCB(void *a, void *b);
+int monitorSvcSendFVResp(RcSvc *s, int *msg, const char *key, const char *value, int a, int b);
+int sMonitorSvc_CBSetRouterCallback(RcSvc *s, int *msg);
 
 int sMonitorSvc_CBSetRouterCallback(RcSvc *s, int *msg)
 {
@@ -34,7 +34,7 @@ int sMonitorSvc_CBSetRouterCallback(RcSvc *s, int *msg)
             CDispatcher_SendError2Router(s->disp, "monitorSetRouterCallbackCb(): invalid message type.");
             ret = 1;
         } else if (s->state == 0) {
-            if (GCFRouter_SetMonitorCallback(s->router, sMonitorSvc_RouterCb, d) != 0) {
+            if (GCFRouter_SetMonitorCallback(s->router, SSSMonitor_GCFMonitorCB, d) != 0) {
                 CDispatcher_SendError2Router(d->disp,
                                              "monitorSetRouterCallbackCb(): GCFRouter_SetMonitorCallback() failed.");
                 ret = 1;
@@ -42,7 +42,7 @@ int sMonitorSvc_CBSetRouterCallback(RcSvc *s, int *msg)
                 s->state = type;
             }
         }
-        if (ret == 0 && sMonitor_SendFVResp(d, msg, monitorErrorKey, result, 0, 0) != 0) {
+        if (ret == 0 && monitorSvcSendFVResp(d, msg, monitorErrorKey, result, 0, 0) != 0) {
             CDispatcher_SendError2Router(d->disp, "monitorSetRouterCallbackCb(): monitorSvcSendFVResp() failed.");
             ret = 1;
         }

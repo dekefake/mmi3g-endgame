@@ -4,7 +4,7 @@
 #include "hal.h"
 #include "channel.h"
 
-extern unsigned char flowActive __asm__("d_08051f74");
+static unsigned char flowActive;
 
 typedef struct flow_msg {
     unsigned char channel;
@@ -13,7 +13,6 @@ typedef struct flow_msg {
     unsigned char count;
 } flow_msg_t;
 
-void flowInit(void) __asm__("FUN_08042440");
 void flowInit(void)
 {
     channel_t *ch;
@@ -34,7 +33,6 @@ void flowInit(void)
     channelUnlock();
 }
 
-void flowStart(void) __asm__("FUN_080424e0");
 void flowStart(void)
 {
     channel_t *ch;
@@ -47,7 +45,6 @@ void flowStart(void)
     flowActive = 1;
 }
 
-void flowStop(void) __asm__("FUN_08042520");
 void flowStop(void)
 {
     channel_t *ch;
@@ -66,7 +63,6 @@ void flowStop(void)
     channelUnlock();
 }
 
-unsigned char flowTxOn(channel_t *ch) __asm__("FUN_080425a0");
 unsigned char flowTxOn(channel_t *ch)
 {
     unsigned char on = 0;
@@ -79,7 +75,6 @@ unsigned char flowTxOn(channel_t *ch)
     return on;
 }
 
-void flowUpdate(unsigned char id) __asm__("FUN_080425e0");
 void flowUpdate(unsigned char id)
 {
     channel_t *ch;
@@ -110,7 +105,6 @@ void flowUpdate(unsigned char id)
     }
 }
 
-void flowReceive(unsigned char version, unsigned char count) __asm__("FUN_08042700");
 void flowReceive(unsigned char version, unsigned char count)
 {
     flow_msg_t msg;
@@ -119,7 +113,7 @@ void flowReceive(unsigned char version, unsigned char count)
 
     if ((optionsGet()->protocol & 0xf0) == (version & 0xf0)) {
         for (i = 0; i < count; i++) {
-            halRead(sizeof(msg), &msg);
+            halReadData(sizeof(msg), &msg);
             ch = channelGet(msg.channel);
             if (ch != NULL) {
                 if (msg.state <= 1) {
@@ -155,7 +149,6 @@ void flowReceive(unsigned char version, unsigned char count)
     }
 }
 
-void flowSend(unsigned char type) __asm__("FUN_08042ac0");
 void flowSend(unsigned char type)
 {
     options_t *opt = optionsGet();
@@ -168,7 +161,7 @@ void flowSend(unsigned char type)
     msg.clients = type;
     msg.state = opt->protocol;
     msg.count = opt->channels + 2;
-    halWrite(sizeof(msg), &msg);
+    halWriteData(sizeof(msg), &msg);
     for (i = 0; i < opt->channels + 2; i++) {
         msg.channel = i;
         ch = channelGet(i);
@@ -180,7 +173,7 @@ void flowSend(unsigned char type)
             msg.state = 0;
         }
         msg.count = 0;
-        halWrite(sizeof(msg), &msg);
+        halWriteData(sizeof(msg), &msg);
     }
     channelUnlock();
     TRACE_DEBUG1("dev-ipc: Flow control message sent");

@@ -320,19 +320,19 @@ static int PDI_HexBytes(const char *src, unsigned char *dst)
     return 0;
 }
 
-const unsigned char gsm_escape_chars[] = "\n\024()/<=>@e";
-const short gsm_escape_codes[] = {
+const unsigned char gsm_escape_keys[] = "\n\024()/<=>@e";
+const short gsm_escaped_unicode[] = {
     0x000c, 0x005e, 0x007b, 0x007d, 0x005c, 0x005b, 0x007e, 0x005d, 0x007c, 0x20ac
 };
-const short gsm_7b[] = { 0x00e4, 0x00f6, 0x00f1, 0x00fc, 0x00e0 };
-const short gsm_5b[] = { 0x00c4, 0x00d6, 0x00d1, 0x00dc, 0x00a7, 0x00bf };
-const short gsm_00[] = {
+const short gsm_lower_letters[] = { 0x00e4, 0x00f6, 0x00f1, 0x00fc, 0x00e0 };
+const short gsm_upper[] = { 0x00c4, 0x00d6, 0x00d1, 0x00dc, 0x00a7, 0x00bf };
+const short gsm_normal[] = {
     0x0040, 0x00a3, 0x0024, 0x00a5, 0x00e8, 0x00e9, 0x00f9, 0x00ec,
     0x00f2, 0x00e7, 0x000a, 0x00d8, 0x00f8, 0x000d, 0x00c5, 0x00e5,
     0x0394, 0x005f, 0x03a6, 0x0393, 0x039b, 0x03a9, 0x03a0, 0x03a8,
     0x03a3, 0x0398, 0x039e, 0x00a0, 0x00c6, 0x00e6, 0x00df, 0x00c9
 };
-const short gsm_specials[] = { 0x2018, 0x2019, 0x00a3, 0x20ac, 0x20af };
+const short gsm_a1_unicode[] = { 0x2018, 0x2019, 0x00a3, 0x20ac, 0x20af };
 
 static int PDI_GsmToUtf8(const char *src, unsigned int len, char *dst, unsigned int *size)
 {
@@ -349,15 +349,15 @@ static int PDI_GsmToUtf8(const char *src, unsigned int len, char *dst, unsigned 
         if ((unsigned char)src[i] <= 31) {
             if (src[i] == 27 && i < len - 1) {
                 for (j = 0; j <= 9; j++) {
-                    if (src[i + 1] == gsm_escape_chars[j]) {
+                    if (src[i + 1] == gsm_escape_keys[j]) {
                         i++;
-                        code = gsm_escape_codes[j];
+                        code = gsm_escaped_unicode[j];
                         break;
                     }
                 }
             }
             if (code == 0)
-                code = gsm_00[(int)src[i]];
+                code = gsm_normal[(int)src[i]];
         } else if ((unsigned char)src[i] <= 'Z') {
             switch (src[i]) {
             case '$':
@@ -371,11 +371,11 @@ static int PDI_GsmToUtf8(const char *src, unsigned int len, char *dst, unsigned 
                 break;
             }
         } else if ((unsigned char)src[i] <= '`') {
-            code = gsm_5b[src[i] - 0x5b];
+            code = gsm_upper[src[i] - 0x5b];
         } else if ((unsigned char)src[i] > 'z') {
             if (src[i] < 0)
                 return 1;
-            code = gsm_7b[src[i] - 0x7b];
+            code = gsm_lower_letters[src[i] - 0x7b];
         }
         if (code != 0) {
             if (PDI_Utf8Encode(code, buf) != 0)
@@ -463,14 +463,14 @@ static int PDI_Utf8ToGsm(const char *src, char *dst, unsigned int *size, char re
         if (code != 0) {
             gsm = 0;
             for (j = 0; j < 32; j++) {
-                if ((unsigned short)gsm_00[j] == code) {
+                if ((unsigned short)gsm_normal[j] == code) {
                     gsm = j;
                     break;
                 }
             }
             if (gsm == 0) {
                 for (j = 0; j < 6; j++) {
-                    if ((unsigned short)gsm_5b[j] == code) {
+                    if ((unsigned short)gsm_upper[j] == code) {
                         gsm = j + 0x5b;
                         break;
                     }
@@ -478,7 +478,7 @@ static int PDI_Utf8ToGsm(const char *src, char *dst, unsigned int *size, char re
             }
             if (gsm == 0) {
                 for (j = 0; j < 5; j++) {
-                    if ((unsigned short)gsm_7b[j] == code) {
+                    if ((unsigned short)gsm_lower_letters[j] == code) {
                         gsm = j + 0x7b;
                         break;
                     }
@@ -486,8 +486,8 @@ static int PDI_Utf8ToGsm(const char *src, char *dst, unsigned int *size, char re
             }
             if (gsm == 0) {
                 for (j = 0; j < 10; j++) {
-                    if ((unsigned short)gsm_escape_codes[j] == code) {
-                        gsm = gsm_escape_chars[j];
+                    if ((unsigned short)gsm_escaped_unicode[j] == code) {
+                        gsm = gsm_escape_keys[j];
                         if (dst == NULL) {
                             (*size)++;
                         } else if (pos < *size) {
@@ -536,16 +536,16 @@ static int PDI_GsmToUtf8N(const char *src, int len, char *dst, unsigned int *siz
         if (c <= 31) {
             if (c == 27 && *src != '\0') {
                 for (j = 0; j <= 9; j++) {
-                    if (*src == gsm_escape_chars[j]) {
+                    if (*src == gsm_escape_keys[j]) {
                         src++;
                         len--;
-                        code = gsm_escape_codes[j];
+                        code = gsm_escaped_unicode[j];
                         break;
                     }
                 }
             }
             if (code == 0)
-                code = gsm_00[c];
+                code = gsm_normal[c];
         } else if (c <= 'Z') {
             switch (c) {
             case '$':
@@ -559,10 +559,10 @@ static int PDI_GsmToUtf8N(const char *src, int len, char *dst, unsigned int *siz
                 break;
             }
         } else if (c <= '`') {
-            code = gsm_5b[c - 0x5b];
+            code = gsm_upper[c - 0x5b];
         } else if (c > 'z') {
             if ((signed char)c >= 0) {
-                code = gsm_7b[c - 0x7b];
+                code = gsm_lower_letters[c - 0x7b];
             } else if (c == 0x80) {
                 code = '@';
             } else {
@@ -655,14 +655,14 @@ static int PDI_Utf8ToGsmZ(const char *src, char *dst, unsigned int *size, char r
         if (code != 0) {
             gsm = 0;
             for (j = 0; j < 32; j++) {
-                if ((unsigned short)gsm_00[j] == code) {
+                if ((unsigned short)gsm_normal[j] == code) {
                     gsm = j;
                     break;
                 }
             }
             if (gsm == 0) {
                 for (j = 0; j < 6; j++) {
-                    if ((unsigned short)gsm_5b[j] == code) {
+                    if ((unsigned short)gsm_upper[j] == code) {
                         gsm = j + 0x5b;
                         break;
                     }
@@ -670,7 +670,7 @@ static int PDI_Utf8ToGsmZ(const char *src, char *dst, unsigned int *size, char r
             }
             if (gsm == 0) {
                 for (j = 0; j < 5; j++) {
-                    if ((unsigned short)gsm_7b[j] == code) {
+                    if ((unsigned short)gsm_lower_letters[j] == code) {
                         gsm = j + 0x7b;
                         break;
                     }
@@ -678,8 +678,8 @@ static int PDI_Utf8ToGsmZ(const char *src, char *dst, unsigned int *size, char r
             }
             if (gsm == 0) {
                 for (j = 0; j < 10; j++) {
-                    if ((unsigned short)gsm_escape_codes[j] == code) {
-                        gsm = gsm_escape_chars[j];
+                    if ((unsigned short)gsm_escaped_unicode[j] == code) {
+                        gsm = gsm_escape_keys[j];
                         if (dst == NULL) {
                             (*size)++;
                         } else if (pos < *size) {
@@ -1086,7 +1086,7 @@ static int PDI_GreekToUtf8(const char *src, int len, char *dst, unsigned int *si
             if (u <= 0xa0) {
                 code = u;
             } else if (u <= 0xa5) {
-                code = (unsigned short)gsm_specials[u - 0xa1];
+                code = (unsigned short)gsm_a1_unicode[u - 0xa1];
             } else if (u <= 0xb3) {
                 switch ((int)u) {
                 case 0xaa:

@@ -18,9 +18,9 @@ typedef struct ConfigMgr {
     CsSection *head;
 } ConfigMgr;
 
-int sKeyList_Find(ConfigMgr *c, const unsigned char *text, CsSection **out) __asm__("FUN_0000df90");
-int sPrefixList_Find(CsSection *o, const char *text, CsEntry **out) __asm__("FUN_0000e050");
-int sConfig_SetState(ConfigMgr *c, const unsigned char *prefix, const char *key, int state) __asm__("FUN_0000ea80");
+int sKeyList_Find(ConfigMgr *c, const unsigned char *text, CsSection **out);
+int sPrefixList_Find(CsSection *o, const char *text, CsEntry **out);
+int sConfig_SetState(ConfigMgr *c, const unsigned char *prefix, const char *key, int state);
 
 int sConfig_SetState(ConfigMgr *c, const unsigned char *prefix, const char *key, int state)
 {
