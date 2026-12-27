@@ -13605,3 +13605,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - Two long-lived pseudos swapped where one is the register of a known zero: `m_errors = CDBErrorBits(); m_errors.m_bits = 0;`
   (an extra dead struct copy ahead of the store) plus `const T &x = list.at(0);` before the assignment
   (`CPNavUpdateCtrl::adjustPathToCheck`, 8 to 0; both were needed).
+- A constant loaded again right after a one-armed `if` although another local holds it: the condition is an inline `int` helper
+  (`if (o) return 1; return 0;`), whose labels end cse's block before jump threading removes them. Object addresses are then
+  recomputed too; sweep a `T &r = obj;` reference against the object itself per use (`CHddMgrJob::setDebugMode`, 24 to 3), and two
+  constant stores through an inline `clear()` with `&obj.first` as the argument move a stack adjustment (3 to 0).

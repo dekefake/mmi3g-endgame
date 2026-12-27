@@ -3325,13 +3325,6 @@ Parked:
     skip the null test. A plain zero local is single-set and its load moves to the first use. Ruled out for the swap:
     `number` declared at the top, explicit `result` in the three zero places, store order, swapped arms, `goto done` and
     early `return` forms (all worse).
-  - `08534b90` (`CHddMgrJob::setDebugMode`, 18 lines): the original loads 0 again for the `info` argument of the first
-    `hddMgrDeviceControl` call, ours reuses the 0 of the debug state local. Ruled out: `bool`, `int` and `unsigned` locals,
-    a struct, reference setters, declaration orders. On retry: cse replaces the argument's own zero register with the
-    `wasDebug` one, since both are in one block; the original kept them apart. Ruled out: a null `int *info` local in five
-    places (folds the same way, or takes `r13` when used by all three calls), the two locals as one `long long` union (they
-    move to registers and the constant to the pool), redundant `else` arms setting them again (cse deletes them), `volatile`
-    on either or both (81 to 119 lines).
   - `08533efc` (`readPartitionInfo`): only `r8` (the mounted state) and `r9` (the result) are swapped. Ruled out: a local for
     the state, `switch`, inverted branches, a name reference, cse, gcse and regmove flags.
     Retry (allocation order is info, state, device; the state needs to come first): Bit-field flags, flags
