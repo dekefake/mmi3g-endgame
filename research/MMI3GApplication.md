@@ -4437,7 +4437,8 @@ Differences are the number of instructions of the best draft that differ.
   const, before the switch, read again from the lane, a `do` loop.
 - `operator-(CGPixel, CGPixel)` (08d0ba98) and `operator+(CGVector, CGVector)` (08d0f2f0), registers: the return slot in r2 is copied
   to r0 first and `b` is loaded before `a`. Tried: locals, members, a named result, the sums in the constructor body, const
-  references, a destructor, a copy constructor, swapped operands.
+  references, a destructor, a copy constructor, swapped operands. Best 7 with a class
+  that has an empty destructor and `return P(a.x - b.x, a.y - b.y)`; the difference of `x` is in `r3` for `r2`.
 - `CG3DRectangleSet::edgeCollapse` (08d0c410), loop structure: two index loops around `adjacentEdge((*this)[i], (*this)[j])` with
   `(*this)[j]` evaluated first; a collapse jumps back to the first loop, and the end keeps `mov #1,r1; tst r1,r1` of the outer
   `do while`. The four cases match (cases in the order top, bottom, left, right; two pixels, the merged rectangle, remove i, remove
@@ -4664,7 +4665,8 @@ Parked:
   `08e94368` openFiles 63, `08e948e0` CCdmDatabaseFiles::read (stack slots of file and retries swapped), `08e9a60c` iterator init 17
   (length check as two flags), `08e958a4` buildNavDbFileName 7, `08e96bf0` searchDbInfo 12, `08e92208` getIsoStatus (second
   `cmp/pz r0` after the stores), `08e9b398` CCdmAttachJob::execute 37.
-- `08ea3bcc` lockDatabase, `08ea3cac` lockNdl: the lock address is copied to a second register after `pthread_mutex_lock`. Pointer,
+- `08ea3bcc` lockDatabase 8, `08ea3cac` lockNdl 7: all registers match with `-fno-loop-optimize`, a lock pointer passed to an inlined function and
+  `for (;;)` loops that return on the right count; the load of the lock address is scheduled before the `pr` push here. Before that: Pointer,
   reference, `const` pointer and volatile subsets ruled out; best 7 with a non-volatile `m_writers`, which breaks `08ea3abc`.
 - `08ea4b34` getExternalPoiData 8: data pointer in r7, then copied to r0; result variable and early returns ruled out.
 - `08ea9380` getChunkListText, `08ea9644` getNodeListText about 60: the inner loop stands before the outer test.
@@ -5019,10 +5021,12 @@ Differences are the number of instructions of the best draft that differ. The fl
   execute 6.
 - Registers swapped: `08e823ac` initializeNobss (r9/r10; the settings value is read from
   0x987496c with `mov #188,r0; mov.l @(r0,r1)` in both branches) 62.
-- `08e83ad4` createChannelLock 14, `08e8d96c`
-  checkHeader 13, `08e8401c` splitSeconds 31.
-- `08e8a2e0` watchDebugLevel 117: a switch with fall-through is right, but the firmware tests a known flag again and computes
-  `r14+64` again.
+- `08e83ad4` createChannelLock 14 (right size, `r9`-`r11` rotated: result, task, table), `08e8d96c`
+  checkHeader 13, `08e8401c` splitSeconds 32
+  (the year lives in the frame after the leap year test, one store and two loads).
+- `08e8a2e0` watchDebugLevel 35 with `-fno-gcse` and the wait in an inline function that returns the "still open" flag in a `for` over all
+  opened files: all that is left is that the firmware keeps the addresses of three functions and of `g_isEnabled` in registers, which gcse does.
+  With gcse 49: the flag has to be a `char` to be tested again, and the address of the file set is shared with the text buffer's.
 - `08e85b40` readBits 53: the firmware jumps into the middle of its loop and does not hoist the mask table.
 - Untried: `08e862b4` (formatter, 3292 bytes), `08e8720c` (scanner, 1968 bytes), `08e8ace0` readBlocks.
 - `08e80f1c` has no `F` line in the layout; `08e88d8c` is the tail of the static initialiser adapter `08e88d7c`, not a function.
