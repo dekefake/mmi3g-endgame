@@ -4334,7 +4334,6 @@ Differences are the number of instructions of the best draft that differ.
 ## XAC database (0x8cf0e00-0x8cf6100, `xac/`)
 
 - Parked:
-  - `08cf4730` (`CXacDataBlock::buildTable`): only the branch after the second `strcmp` differs, its delay slot is filled in the firmware.
 
 ## Map graphics (0x8cf6300-0x8cfff00, `mapviewer/`)
 
