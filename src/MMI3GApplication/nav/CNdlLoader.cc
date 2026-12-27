@@ -164,6 +164,50 @@ private:
     CXacDatabase *m_xacdb;
 };
 
+static inline int isStopping(CNdlThread *thread)
+{
+    int state = thread->getState();
+    return (state == 3) | (state == 5);
+}
+
+int CNdlLoader::openDatabases()
+{
+    if (!m_heap)
+        assertFailed(s_heap, s_file, 0, 346);
+    if (!isReady())
+        return 0;
+    while (!loaderThread)
+        sleepMilliseconds(10);
+    CLitDatabase *lit = 0;
+    CNdlThread *thread = loaderThread;
+    int error = 0;
+    if (m_lit)
+        m_lit->unlock();
+    lit = openLit(&litStorage, m_heap, &error, litVersion);
+    m_lit = lit;
+    if (!error) {
+        navTrace(ndlTrace, s_litOpened);
+    } else {
+        if (isStopping(thread))
+            return 0;
+        navTrace(ndlError, s_litFailed);
+    }
+    if (m_xacdb)
+        m_xacdb->unlock();
+    CNdlJobQueue *queue = getJobQueue();
+    m_xacdb = openXacdb(m_heap, queue);
+    if (m_xacdb) {
+        m_xacdb->setLoaded();
+        navTrace(ndlTrace, s_xacdbOpened);
+    } else {
+        if (isStopping(thread))
+            return 0;
+        navTrace(ndlError, s_xacdbFailed);
+    }
+    m_state = STARTED;
+    return 1;
+}
+
 void CNdlLoader::shutdown()
 {
     int state = m_state;

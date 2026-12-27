@@ -4828,8 +4828,6 @@ and in the trace call the firmware has the outgoing stack pointer in `r2` and `t
 centre coordinates are locals and the first argument is `int isActive; if (m_isAnimating) isActive = 1; else isActive = 0;`
 (the only form with `subc; add #1`). Ruled out: rotation, scale and time as locals, their order, forms of `changes`.
 - `CGCityModelRendererBase::getBuildings` (`09365ce8`, virtual slot 14 of the city model renderer): 77 lines, size equal (1356). Overlap tests, hit and the three float traces match; the firmware reloads the area parameter from the stack for its width in the first trace, ours copies it from r3, and every later reload register is one step off. Ruled out: all argument orders and by-value or by-reference helpers for the first trace, the area's members instead of its getters, a separate buffers reference. Coordinates reach the trace as (west value, east reference, north value, south reference).
-- `08232200` (hard destinations, next viewpoint): 3 instructions; `m_type <= 1` has the 1 in r0 and the type in r1, ours r1 and
-  r2. The nested form with one `return point` gives the rest. Ruled out: `switch`, `== 0 || == 1`, enum, getters.
 - `082320a8` (hard destinations, fill the viewpoint buffer): `size = 0` after the read error gives the loop; the firmware
   computes `this + 64` again after the count, ours keeps it.
 - `0823bee0` (scout way search, recursive; uses `scoutWaySearch.cc`'s types): 7 instructions; the `return 0` for a way that is
@@ -4839,8 +4837,6 @@ centre coordinates are locals and the first argument is `int isActive; if (m_isA
 - `08226c30` (`CWayFlagReader::append`): 3; the original tests `isNew` again after the name loop, ours knows that it is 1. A second flag `bool isFound = 0` set in front of `if (isNew)` gives the shared zero and the kept test (`isFound = 1; break;` in both loops, `if (isFound) return;` behind them), and `isNew = 0` belongs outside the `!isHidden` test. Ruled out: loop forms, `isNew` cleared in the loops, returns in place of the flag, all types, single flags.
   Ruled out: types and copies of the flag, `-fno-gcse`, `-fno-thread-jumps`, an inline append.
 - `0822fec0` (delete tours): 97 lines; the firmware keeps the target name (`@(3188) + 4`) in r11 and loads the trace function per call.
-- `08236158` (`CNdlLoader::openDatabases`): 6 instructions; `error = 0` takes r0 ahead of the loader thread's address. Ruled out:
-  both orders of the locals, a getter, the database as a local.
 - `08236550` (`CNdlLoader::useSharedHeap`): 23 lines; recovery as an inline helper with one result, whose last value the firmware
   tests in r10 and copies to r8.
 - `08239474` (`applyTrouble`): 37 instructions, all in the second branch loop; its index has its own zero, ours takes `isFailed`'s, and

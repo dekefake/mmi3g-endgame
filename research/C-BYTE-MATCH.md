@@ -14308,3 +14308,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   before the branch, not from the block. Move the statement up (`position += 2` in front of the error test, `xacOppositeNode`); one instruction more in the block shifts all pairs.
 - **`bf.s L; ...; bra epilogue; L:` in a row of early returns that otherwise share one label**: the test is the second half of an `||` whose first half is an
   inline helper (`if (isEither(!list, !position) || !news) return 0;`). As a statement of its own it is merged with the others (`findNews`).
+- **A stored or compared constant sits in r0 although r1 is free**: it shares its register with a variable that later takes a call result.
+  `CLitDatabase *lit = 0; int error = 0; ... lit = openLit(..., &error); m_lit = lit;` stores `lit`'s zero into `error`; `int isBuffered = 1;
+  if (m_type <= 1 && ...) isBuffered = bufferChunk();` compares with `isBuffered`. Declare the call's variable first and set it (`openDatabases`, `readNext`).
