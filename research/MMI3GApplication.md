@@ -3848,7 +3848,6 @@ Lines that differ in the best draft are in brackets.
 
 Parked functions, each complete in logic; the differences are what is left after the tries named.
 
-- `0829df80`: which of two globals sits in `r13`. 32 flag combinations.
 - `082b3f74`: register allocation only.
 - `082a1c28`: 46 lines, the address of the route list getter.
 - `08295fec`: member-pointer test. Written out on a `{function, delta}` pair 4 are left (`mov r2,r0; and #1,r0` against `mov #1,r1; and r2,r1`); a real

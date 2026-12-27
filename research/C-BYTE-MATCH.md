@@ -14290,3 +14290,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   the classic GCSE, which reuses an address only when exactly one earlier computation of it reaches the spot. The shared register is a pointer
   parameter of an inline helper called in both branches with different locals; the single uses name the variable. An `int *const p = array;`
   passed to the helper keeps the array's address out of a register of its own (`matchScoutLinks`).
+- **Address of global A loaded before that of B, values read in the order A, B, and B's value kept to the end of the block**: read B into a local
+  and A through a pointer taken first (`const int *current = &a; int traced = b; int state = *current;`) (`traceOptimizerState`).
