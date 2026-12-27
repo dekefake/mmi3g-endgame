@@ -15303,3 +15303,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - A `long long` local set twice in one block goes to the global allocator (local-alloc takes only registers that die once), after which reload may
   leave only one half behind: a lone `mov #0,r8` before the call and `mov r8,r4` after it was `length = a + b; length = squareRoot(length * c);`.
   Look which earlier value sits in the same register pair and give both one name (08f47438).
+- A store that must come after a later load of another object at the same offset (sched2 keeps `store @(8,r9)`, `load @(8,r8)` in source order) was
+  an assignment inside the expression: `squareRoot(own.m_length * (other.m_length = squares))` (093a2b8c).

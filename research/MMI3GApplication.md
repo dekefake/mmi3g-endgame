@@ -4403,8 +4403,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   the text, r13 for the position). Ruled out: field orders, an inline clear, chained stores, short and unsigned positions.
   `add(isUtf8 ? decodeUtf8(&current) : *current)` is the nearest call (23 lines from a plain draft); the stores want a zero
   of their own in `r3` and `position = 0` apart from them.
-- `093a2b8c` (`extendWay`): 23 lines (`out/extendWay.c`): the sum of squares is in the register of `start.y`, the loop's way is copied into r7.
-  Ruled out: `setVector` forms, inline search helpers, id locals, order swaps.
 - `093a277c` (`collectWays`): about 187 lines (`out/cw9_no_last.c`, `out/gra_plot_all.c`): the firmware computes `i * 4` anew at each access, keeps the state in r12 and
   way and direction on the stack (`cse_follow_jumps` + `gcse` CSE `i * 4` across `readWay`, spilling `state`). Also ruled out: `routeWays[i]` without `entry`, `i >= 0 && state != 2`, `do-while`, `-fno-strength-reduce`, `-fno-gcse`, `-fno-cse-follow-jumps`, `-frerun-cse-after-loop`, function-scope `way`/`direction`/`state`.
 - `093a23bc` (`findRoundabout`): about 237 lines (`out/gra_plot_all.c`): the address of the extreme points and the order of the max and min
