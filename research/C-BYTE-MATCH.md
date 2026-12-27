@@ -13521,3 +13521,25 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A call address, or the argument moves around a call, pick other registers than the original**: flip the callee's return type between `void`
   and `int`; an unused result still sets r0 for regrename. It alone matched ndr's `processOperation` (`addOperand` returns `int`), so sweep
   every callee of a near miss.
+
+## Block ends, tail calls and parameters (GCC 3.4 `-Os` C++, MMI3GEmergencyApp)
+
+- **An address computed again later while ours keeps it in one register or spills it**: cse merges over the extended block. A loop that
+  vanishes (`for (i = 0; i < 1; ++i)`, `while (0)`, `for (;;) { ..; break; }`, but not `do {} while (0)`) leaves a `NOTE_INSN_LOOP_END`
+  that ends the block; it is a scheduling barrier too, for an insn that stays ahead of one with a higher priority
+  (`CEmergencyOnOffDevCtrl`'s constructor, 105 to 0).
+- **The last destructor of a static initialiser is `jmp` in the original and `jsr` in ours, or the reverse**: a destructor the compiler
+  generates inline (derived class, or a struct around the member) gives `jsr`, an object of the class itself gives `jmp`. So `jmp` rules
+  out a derived class with an implicit destructor, and `jsr` to a class with a declared destructor means a wrapping struct.
+- **A by-value parameter in a stack slot that is not reloaded after a call**: declare it `const`, its memory then survives calls.
+- **The load of a spilled reference parameter moves ahead of stores; the original's waits for them**: the parameter is a class passed by value
+  (invisible reference) or a pointer. The temporary in the caller tells which.
+- **A variable set from a call avoids `r0`**: initialise it ahead of a statement whose temporaries use `r0`-`r2`.
+- **No tail call anywhere in a function**: look for a temporary made for a `const &` argument of another type (`Int32` passed as
+  `UInt32 const &`), or a checked result that nothing uses.
+- **Statement order of a long run of stores**: values that share a register give the order; compile many variants as `f_1`, `f_2`, ..
+  in one file to search the rest.
+- **Bison 1.28's parser** (`return 2`, `size * sizeof(*yyssp)`): `yyssp = yyss - 1` and `*++yyssp = yystate` after a vanished loop. With a plain
+  `yyssp = yyss` copy propagation rewrites the uses and takes another reload register.
+- **A function that compares equal but does not bind**: a name it uses is bound to an identical twin (empty destructors and empty virtuals
+  look alike). Check the owner of the twin's address, a vtable slot belongs to the virtual.

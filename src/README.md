@@ -78,3 +78,4 @@
 - `eject-cd`: CD tray eject command
 - `PrintTime`: boot-time stamp logger
 - `ircCtrl`: infotainment recorder command line client
+- `MMI3GEmergencyApp`: emergency software update application
