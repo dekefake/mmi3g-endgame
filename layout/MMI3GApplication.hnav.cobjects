@@ -10349,6 +10349,7 @@ split src/MMI3GApplication/mapviewer/CGMapView_update.cc
 split src/MMI3GApplication/mapviewer/CGMapView_kinds.cc
 split src/MMI3GApplication/mapviewer/CGMapView_lifetime.cc
 split src/MMI3GApplication/mapviewer/CGMapFeature_write.cc
+split src/MMI3GApplication/mapviewer/CGMapView_pendingJob.cc
 split src/MMI3GApplication/mapviewer/CGMapView_projection.cc
 split src/MMI3GApplication/mapviewer/CGMapView_followCar.cc
 split src/MMI3GApplication/mapviewer/CGMapDistanceFormat.cc
