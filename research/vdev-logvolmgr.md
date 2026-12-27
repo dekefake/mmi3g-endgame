@@ -25,20 +25,6 @@ mounts the navigation database packages. `make vdev-logvolmgr` links firmware as
 - `-O3` turns on `-frename-registers`: a function that differs only in scratch registers has its if/else arms in the
   other order in the source.
 
-## Parked
+## Left in asm
 
-- `res_filedef_check_integrity` (`0x08052120`): 1208 of 2144 halfwords, 1038 of 1431 instructions equal; exact up to
-  `0x080521a6`, so the prologue and both flags in `r13`/`r14` match. Draft `out/drafts/vdev-logvolmgr/
-  res_filedef_check_integrity.c`. What the allocator says is still missing:
-  1. `ret` has to be live over the check area loops (it then conflicts with `r13`/`r14` and goes to the stack). The draft
-     does it with `else if (ret == 0)` ahead of the partial check, which leaves a test the firmware does not have.
-  2. The progress code is `last = percent; now = done; if (total / 100 != 0) now = done / (total / 100); percent = now;
-     if (last != now) ...`: `percent` in `r9` over the back edge, `last` at 980, the new value in `r13`. The new value
-     has 3 references (priority 3.33) and loses `r13` to the 64-bit `left` (2.14, times 2 for its size); a fourth
-     reference is enough, but regmove (`optimize_reg_copy_1`) turns the compare's into `percent`. With both forced by an
-     `asm`, `checks` still moves to `r14` and the area loops' offset stays 4 bytes low.
-  Needed: a chain of `if (ret == 0)` blocks (`dir != NULL && ret == 0` first, `(checks & 0x40) && ret == 0` last), both
-  flags `= 0` at the top, set by the two strings and cleared with `if (!(checks & 2))`, the limit read three times,
-  `areas[i][k++] = strtol(...)` with `j += 2`. Ruled out: `last = percent` behind the compare (gives `last` a register),
-  an inline function that takes `last` (the copy is propagated away), other forms of the `RES_BADOBJ` guard (a main path
-  at 45-47% would also free the registers, no guard gives that), 48 ways to set and mask the flags.
+Every function is in C. The literals and tables (`.rodata`, `.data`, `.bss`) still come from the firmware file.

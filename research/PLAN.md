@@ -90,8 +90,8 @@ the asm-first link (ld 2.16.1, `hashorder split`); QNX's static slog object (`sl
 
 ## vdev-logvolmgr
 
-Harman's logical volume manager (`usr/bin/vdev-logvolmgr`), GCC 3.4.4 `-m4` C behind the asm-first link; its
-functions go to C one original source file each, as `split` lines (`research/vdev-logvolmgr.md`).
+Harman's logical volume manager (`usr/bin/vdev-logvolmgr`), GCC 3.4.4 `-m4` C behind the asm-first link. All
+functions are in C, one original source file each; its literals and data are left (`research/vdev-logvolmgr.md`).
 
 ## multicored
 

@@ -15248,3 +15248,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   for the whole function and use it in a later `case` too; web splits it again.
 - `i = 0` at the head of an outer loop's body instead of in the inner `for` lengthens its life and so lowers its allocation priority
   (`io_devctl_starter`, 47 to 3). `p = dcp->list;` ahead of a loop puts the base load in front of the hoisted constants.
+- `x = c ? a : b` and `x = b; if (c) x = a;` build different pseudos: the ternary's arms go to a temporary first, so `x` keeps its register and the temporary
+  gets one of its own. Try it whenever a "new value" sits in another register than the variable (`res_filedef_check_integrity`, 1194 to 456). The reverse for a
+  clamp: `chunk = MAX; if (left < chunk) chunk = left;` with an `int` chunk is not the `min` macro, which becomes a `MIN_EXPR` (446 to 0).
+- A draft with a test the firmware does not have hides the other gains: score every variant with and without it.
