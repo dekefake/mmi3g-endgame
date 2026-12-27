@@ -26,10 +26,10 @@ typedef struct Src {
     SrcState s;
 } Src;
 
-extern int queue_put(void *q, const short *in, unsigned int n, unsigned int *done) __asm__("FUN_00024e44");
-extern int src_fir4(void *f, const short *in, unsigned int n, short *out, unsigned int size, unsigned int *done) __asm__("FUN_000259cc");
-extern int src_convert(void *c, const short *in, unsigned int n, short *out, unsigned int *done) __asm__("FUN_00025124");
-extern void src_filter(void *f, short *buf, const short *in, unsigned int n) __asm__("FUN_00025e58");
+extern int q_put(void *q, const short *in, unsigned int n, unsigned int *done);
+extern int src_fir4(void *f, const short *in, unsigned int n, short *out, unsigned int size, unsigned int *done);
+extern int src_convert(void *c, const short *in, unsigned int n, short *out, unsigned int *done);
+extern void lowpass_run(void *f, short *buf, const short *in, unsigned int n);
 
 int StarRec_SRC_Write_process(Src *h, const short *in, unsigned int n, unsigned int *used)
 {
@@ -56,7 +56,7 @@ int StarRec_SRC_Write_process(Src *h, const short *in, unsigned int n, unsigned 
                 queue = h->s.queue;
                 lost = 0;
                 if (conv == 0 && h->s.fir == 0) {
-                    rc = queue_put(queue, in, n, &done[0]);
+                    rc = q_put(queue, in, n, &done[0]);
                     lost = n - done[0];
                 } else {
                     SrcState *q;
@@ -77,13 +77,13 @@ int StarRec_SRC_Write_process(Src *h, const short *in, unsigned int n, unsigned 
                         a = h->in;
                         b = h->out;
                         if ((q->filter != 0) & (a > b))
-                            src_filter(q->filter, (short *)in, 0, n);
+                            lowpass_run(q->filter, (short *)in, 0, n);
                         rc = src_convert(conv, in, n, buf, &done[0]);
                         if ((q->filter != 0) & (b > a))
-                            src_filter(q->filter, buf, 0, done[0]);
+                            lowpass_run(q->filter, buf, 0, done[0]);
                     }
                     if (rc == 0) {
-                        rc = queue_put(queue, buf, done[0], &done[1]);
+                        rc = q_put(queue, buf, done[0], &done[1]);
                         lost = done[0] - done[1];
                     }
                 }

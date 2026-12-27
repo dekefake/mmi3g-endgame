@@ -45,9 +45,9 @@ typedef struct IoState {
             rc = 9; \
     } while (0)
 
-extern int io_fmt_default(Io *h) __asm__("FUN_0001ab38");
-extern int io_bom_detect(Io *h, int flag) __asm__("FUN_0001a8d4");
-extern int io_get_char(Io *h, int *c) __asm__("FUN_0001a5b0");
+extern int io_fmt_default(Io *h);
+extern int io_bom_detect(Io *h, int flag);
+extern int io_get_char(Io *h, int *c);
 extern void *StarRec_PAL_memset(void *p, int c, unsigned n);
 extern void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n);
 extern int StarRec_PAL_atoi32(const char *s);

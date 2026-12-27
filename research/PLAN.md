@@ -57,12 +57,6 @@ Harman's StarRec speech signal enhancement library (`SSE (float) 2.6.7.10004`), 
 code behind the `sse*` API. Built with `tools/linkso.py` from the firmware asm, C objects by `object` lines in
 `layout/libsse.link`. GCC 3.4.4 with libpdiparser's flags (`research/libsse.md`).
 
-## libtools
-
-StarRec support library (`usr/lib/libtools.so`), about 800 functions, linked by `tools/linkso.py` (ld 2.16.1).
-zlib 1.2.2 is built from its source. Only data tables are left. Harman's code is GCC 3.4.4 `-Os -fPIC -ffunction-sections -fno-gcse`
-with the frame pointer, as libpal_core (`research/libtools.md`).
-
 ## ndr
 
 Navigation dead reckoning (`usr/bin/ndr`, NavLibs Sensors 4.2.0), C++ against libecpp-ne, about 1700 functions.

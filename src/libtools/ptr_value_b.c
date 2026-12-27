@@ -1,12 +1,12 @@
-extern int *get_b(void *p) __asm__("FUN_000170a4");
+extern int *hash_num_find(void *p);
 
-int ptr_value_b(void *p) __asm__("FUN_00017588");
+int ptr_value_b(void *p);
 
 int ptr_value_b(void *p)
 {
     int *q = 0;
 
     if (p != 0)
-        q = get_b(p);
+        q = hash_num_find(p);
     return q ? *q : 0;
 }

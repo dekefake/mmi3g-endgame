@@ -1,4 +1,4 @@
-int utf8_count(const char *s, int *n) __asm__("FUN_0001f8bc");
+int utf8_count(const char *s, int *n);
 
 int utf8_count(const char *s, int *n)
 {

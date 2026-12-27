@@ -12,7 +12,7 @@ typedef struct BStrX {
 extern int StarRec_BStrGetIntArrayInfo(BStrX *h, int *count, int *size, int *flag);
 extern int StarRec_IoSeek(void *io, int off, int whence);
 extern int StarRec_IoRead(void *io, void *p, int n, int *got);
-extern int bstr_swap(void *h, void *buf, int n, int size) __asm__("FUN_00017ca4");
+extern int bstr_swap(void *h, void *buf, int n, int size);
 
 int StarRec_BStrReadInt32Array(BStrX *h, void *out)
 {

@@ -14,7 +14,7 @@ typedef struct IoD {
 
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 
-int io_fmt_default(IoD *h) __asm__("FUN_0001ab38");
+int io_fmt_default(IoD *h);
 
 int io_fmt_default(IoD *h)
 {

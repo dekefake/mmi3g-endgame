@@ -75,7 +75,7 @@ static int q_used(Q *q)
     return n;
 }
 
-int q_discard(Q *q, unsigned int n, unsigned int *pdone) __asm__("FUN_00024c84");
+int q_discard(Q *q, unsigned int n, unsigned int *pdone);
 int q_discard(Q *q, unsigned int n, unsigned int *pdone)
 {
     int rc = 0x20003;
@@ -106,7 +106,7 @@ int q_discard(Q *q, unsigned int n, unsigned int *pdone)
     return rc;
 }
 
-int q_sync(Q *q) __asm__("FUN_00024cfc");
+int q_sync(Q *q);
 int q_sync(Q *q)
 {
     int rc = 0x28001;
@@ -132,7 +132,7 @@ static int q_freecnt(Q *q)
     return n;
 }
 
-int q_get_free(Q *q, unsigned int *out) __asm__("FUN_00024d54");
+int q_get_free(Q *q, unsigned int *out);
 int q_get_free(Q *q, unsigned int *out)
 {
     int rc = 0x20003;
@@ -148,7 +148,7 @@ int q_get_free(Q *q, unsigned int *out)
     return rc;
 }
 
-int q_get_used(Q *q, unsigned int *out) __asm__("FUN_00024d9c");
+int q_get_used(Q *q, unsigned int *out);
 int q_get_used(Q *q, unsigned int *out)
 {
     int rc = 0x20003;
@@ -181,7 +181,7 @@ int q_push1(Q *q, short v)
     return 0;
 }
 
-int q_put(Q *q, short *src, unsigned int n, unsigned int *pdone) __asm__("FUN_00024e44");
+int q_put(Q *q, short *src, unsigned int n, unsigned int *pdone);
 int q_put(Q *q, short *src, unsigned int n, unsigned int *pdone)
 {
     int rc;
@@ -301,7 +301,7 @@ void *src_param_med(void)
     return StarRec_SRC_AddrOfMedFilterParamSet();
 }
 
-int q_ptr(SRCOwner *o, unsigned int idx, short **out) __asm__("FUN_000250ac");
+int q_ptr(SRCOwner *o, unsigned int idx, short **out);
 int q_ptr(SRCOwner *o, unsigned int idx, short **out)
 {
     int rc = 0x30003;
@@ -321,7 +321,7 @@ int q_ptr(SRCOwner *o, unsigned int idx, short **out)
     return rc;
 }
 
-void q_zero(SRCOwner *o) __asm__("FUN_000250e8");
+void q_zero(SRCOwner *o);
 void q_zero(SRCOwner *o)
 {
     unsigned int n;

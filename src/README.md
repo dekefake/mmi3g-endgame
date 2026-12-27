@@ -11,6 +11,7 @@
 - `libpdiparser.so`: StarRec vCard/vCalendar parser
 - `libscp_core.so`: StarRec speech control core
 - `libhybrid.so`: Hybrid Graphics 2D JNI engine
+- `libtools.so`: StarRec I/O, text and codecs
 - `deva-ctrl-hbfab.so`: FPGA audio card driver
 - `deva-ctrl-hbfacb.so`: FPGA audio capture driver
 - `libmamacfilter.so.1`: MAMAC packet filter

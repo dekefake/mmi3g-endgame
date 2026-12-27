@@ -5,7 +5,7 @@ typedef struct Rec24 {
     void *p24;
 } Rec24;
 
-void free_rec24(Rec24 **h) __asm__("FUN_00025878");
+void free_rec24(Rec24 **h);
 
 void free_rec24(Rec24 **h)
 {

@@ -6,7 +6,7 @@ typedef struct UdNames {
 
 extern int UTF8_Decode(const unsigned char **p, unsigned int *c);
 
-unsigned int FUN_00021f64(UdNames *h, int i)
+unsigned int ud_name_code(UdNames *h, int i)
 {
     const unsigned char *p;
     unsigned int c;

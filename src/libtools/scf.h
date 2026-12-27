@@ -17,7 +17,8 @@ struct SCF {
         int e12;
         char star;
         char **keys;
-        int nkeys, w92;
+        int nkeys;
+        void *w92;
         void *p96;
         void *spool;
         char **keys2;
@@ -67,7 +68,7 @@ extern int StarRec_IoModeGet(int io, int *mode);
 extern int StarRec_IoFormatGetCharSize(int io, int *size);
 extern int StarRec_IoHeaderGet(int io, int *a, int *b, int *c, const char **enc, char **s);
 extern void *internStarRec_PAL_calloc(unsigned n, unsigned size);
-extern void *hash_new(int a, int b) __asm__("FUN_000174b0");
+extern void *new_hash_a(int a, int b);
 extern void *stringpool_newEx(int a, int b);
 extern char *StarRec_PAL_strncat(char *d, const char *s, unsigned n);
 extern char *StarRec_PAL_strchr(const char *s, int c);

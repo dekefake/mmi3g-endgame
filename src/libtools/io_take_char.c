@@ -1,7 +1,7 @@
 typedef struct IoBuf { unsigned char *base; char *pos; int size; unsigned left; int w16; } IoBuf;
 typedef struct Io { int w0[7]; IoBuf *buf; int w32[2]; int endian; unsigned csize; } Io;
 
-int FUN_0001a21c(Io *h, unsigned *c)
+int io_take_char(Io *h, unsigned *c)
 {
     int rc = 0;
 

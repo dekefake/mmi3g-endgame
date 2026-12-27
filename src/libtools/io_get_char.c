@@ -12,10 +12,10 @@ typedef struct Io {
     unsigned int csize;
 } Io;
 
-extern int io_take_char(Io *h, int *c) __asm__("FUN_0001a21c");
-extern int io_fill_char(Io *h, int *c, unsigned int n) __asm__("FUN_0001a440");
+extern int io_take_char(Io *h, int *c);
+extern int io_fill_char(Io *h, int *c, unsigned int n);
 
-int io_get_char(Io *h, int *c) __asm__("FUN_0001a5b0");
+int io_get_char(Io *h, int *c);
 
 int io_get_char(Io *h, int *c)
 {

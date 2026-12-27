@@ -5,7 +5,7 @@ typedef struct AVN {
     float scale_clip;
 } AVN;
 
-extern short clamp_abs(int limit, int value) __asm__("FUN_000296fa") __attribute__((visibility("hidden")));
+extern short clamp_abs(int limit, int value) __attribute__((visibility("hidden")));
 
 int avn_ComputeMax(AVN *a, short *x, int n)
 {

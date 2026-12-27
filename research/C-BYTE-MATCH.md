@@ -10073,6 +10073,47 @@ from the final code.
   firmware loads and tests in r4 and copies to the callee-saved register afterwards (`ans_encoder_deinit.c`).
 - A fill or copy loop whose entry branch lands one instruction off: move it to a `static inline` helper with `int`
   parameters (`src_pull_padded.c`).
+- A local `struct uio_rec *base = uio_tab; r = &base[n];` per lookup gives the firmware's constant in r2 and table
+  address first; `&uio_tab[n]` directly puts the 40 first. A second lookup after a call needs its own base variable.
+  A struct field at offset 64 or more reads as `mov.l @(0,r1),r4` after `add #64,r1`; a plain `*(int *)(p + 64)`
+  gives `@r1`. A `for (i = 0; i < n; i++)` over `short *` with `*buf = ((unsigned short)*buf >> 8) | (*buf << 8);
+  buf++;` is the byte swap with `extu.w r1,r2`; an `unsigned` inner counter keeps `cmp/hi` instead of `dt`.
+- A global callee in the same object is called through `bsrf` with a PLT reloc (the caller sets up r12 even when it has no
+  other GOT use); `static` makes it pc-relative. A switch whose last blocks are `default` then `case 5` keeps the
+  firmware's block order (`StarRec_IoFormatSetEndianess`, `SetCharSize`, one object each).
+- A status preset to 0 and compared with a count (`if (rc < len)`) keeps the firmware's `cmp/ge r1,r8`; `len > 0` gives `cmp/pl`. An out-parameter pre-set to -1 (`int len = -1`) and a pointer declared ahead of a flag (`char *node = 0; int empty = 1;`) fix the order of the stack stores.
+- `int id = 0; int len = 0; int rc = 0;` (stack values declared ahead of the status) share the first `mov #0,r1` the way the firmware does.
+- `int rc = err; if (h) rc = f(h); return rc;` keeps the `bsrf` instead of a GOT sibcall.
+- A callee that is a pure status mapper needs `__attribute__((const))`: nested in a call with stack
+  arguments, the pop of the inner call is then deferred past the outer call like the firmware does.
+- `(c & 0xc0)` on a byte loaded through `@(r0,rn)` gives `and #192,r0` only with `(unsigned char)` on the load; `unsigned
+  char lead, mask` (not `unsigned int`) fixed the register numbers of `UTF8_Code`.
+- `(a == 0 || b == 0)` gives `movt`/`or`, `(a != 0 && b != 0)` the `negc` form; the result shape depends on whether
+  the status is set in an `else` (`rc = 2` in a separate block, `bra` over it) or preset (`mov #2,r0` in the slot).
+- `(found == 0) & (n > i)` in a `do`-`while` gives the bitwise `xor #1`/`and` loop test.
+- `a == 0 || b == 0 || c == 0` gives `movt`/`or` for the first two and a branch for the third; spelled as a chain of
+  `else if (x == 0) rc = 2;` each it gives the firmware's `bt.s` chain with `mov #2` in the slot (the Io file and
+  memory functions). A `||` in the head where the firmware has the chain adds the `movt`/`or`.
+- Where the firmware has `movt`/`or` for two null tests write `||` (`Unicode_Data_Copy` with early `return` statuses); where it has two `bt.s` branches to one status write two `else if` arms (`NoneCodecDecode`, `FUN_0001d2ac`'s `t > end` then `t < 0`). A positive test first (`if (*outlen >= n) copy; else rc = 4;`) gives the firmware's block order. A multiply written `size * count` or `count * size` picks the `mul.l` operand order; swap it before touching anything else.
+- A wrapper that tail-calls a function in the same object needs that function `static` to get `braf`; an extern or
+  global callee gives the GOT `jmp` (`StarRec_SRC_Write_close` and `Read_close` call `FUN_000241dc`).
+- `if ((a != 0 && b <= 3) || Io(...) != 0 || n != 4) rc = 12; else { ok }` gives the BStr readers and writers' single
+  `rc = 12` block ahead of the success block (`BStrReadChar`, `ReadInt32`, `WriteInt16/32`, `WriteInt8Array`: write
+  side `base != 0 && pos > 0 && pos < n + k`).
+- `f(g(x), ...)` with stack arguments pushes the outgoing space before the inner call: write the inner calls and the
+  clamps inline in the argument list; with temporaries the push comes after them.
+- `free(h->a); h->a = 0; free(h->b); h->b = 0;` in that order gives the firmware's stores in the `bsrf` delay slots.
+  A field stored before a call and read after it is reloaded (`h->f16 = 0x500; free(p); calloc(h->f16, 2)`).
+- `i = 0` after a loop, stored as `h->n = i`, makes the firmware's `mov #0,r2` on the loop counter's register
+  (`ans_put_word`); a copy of the length in a local that the test and the loop share keeps the load once
+  (`ANS_Encoder_GetFooter`).
+- `x * y` of two `short` loads is `muls.w`; the firmware's `mul.l` appears when both are `int` locals.
+- A mask of `0xff00` loads with `mov.w` and sign-extends: the firmware's `mov.w ff00,r11` is `0xffffff00`.
+- A `switch` with the `default:` block first and the cases in the firmware's block order reproduces the compare
+  chain (`io_get_char` order 0, 2, 1); a tail shared by cases is written with `goto` labels (`io_put_char`: size 2 does
+  its first two bytes, then jumps into the size 1 big/little endian halves).
+- Declaration order of locals decides the register of a copy of a parameter: `const char *p = s; short n = 0;` puts
+  `p` in r2 ahead of `r4` (`BStrWriteString8`).
 
 ## Record decoders (GCC 3.4 `-Os`, dev-irc)
 

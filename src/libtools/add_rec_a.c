@@ -8,10 +8,10 @@ typedef struct RecA {
     int w[2];
 } RecA;
 
-extern int has_rec_a(RecA *p) __asm__("FUN_00017184");
-extern Slot *get_rec_a(RecA *p, int idx) __asm__("FUN_00016fdc");
+extern int map_lookup(RecA *p);
+extern Slot *hash_find(RecA *p, int idx);
 
-int add_rec_a(RecA *p, int idx, int val) __asm__("FUN_000171bc");
+int add_rec_a(RecA *p, int idx, int val);
 
 int add_rec_a(RecA *p, int idx, int val)
 {
@@ -20,9 +20,9 @@ int add_rec_a(RecA *p, int idx, int val)
     if (p != 0) {
         Slot *q;
 
-        if (has_rec_a(p) == 0)
+        if (map_lookup(p) == 0)
             return -6;
-        q = get_rec_a(p, idx);
+        q = hash_find(p, idx);
         rc = -1;
         if (q != 0) {
             q->val = val;

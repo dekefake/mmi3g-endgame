@@ -62,7 +62,6 @@ typedef struct CC {
 } CC;
 
 extern void *internStarRec_PAL_malloc(unsigned int n);
-extern const unsigned long long cc_max_time __asm__("d_00078f08") __attribute__((visibility("hidden")));
 
 int StarRec_CC_Init(CC **out, const CCConfig *c)
 {
@@ -123,7 +122,7 @@ int StarRec_CC_Init(CC **out, const CCConfig *c)
             return 4;
     }
     {
-        int ok = c->w44 - 2000 <= cc_max_time;
+        int ok = c->w44 >= 2000 && c->w44 <= 2000ULL << 32;
 
         if (!ok)
             return 4;

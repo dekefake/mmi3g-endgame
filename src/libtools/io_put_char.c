@@ -4,7 +4,7 @@ typedef struct IoC {
     unsigned int size;
 } IoC;
 
-int io_put_char(IoC *h, unsigned int v, unsigned char *p) __asm__("FUN_0001a1a4");
+int io_put_char(IoC *h, unsigned int v, unsigned char *p);
 
 int io_put_char(IoC *h, unsigned int v, unsigned char *p)
 {

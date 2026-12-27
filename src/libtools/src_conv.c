@@ -32,14 +32,14 @@ extern void *internStarRec_PAL_malloc(unsigned n);
 extern void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n);
 extern void *StarRec_PAL_memset(void *p, int c, unsigned n);
 extern void *src_param_med(void) __attribute__((visibility("hidden")));
-extern void src_free_inner(Src **h) __asm__("FUN_00025390") __attribute__((visibility("hidden")));
-extern int fir_down(void) __asm__("FUN_00025734") __attribute__((visibility("hidden")));
-extern int fir_down2(void) __asm__("FUN_00025780") __attribute__((visibility("hidden")));
-extern int fir_up(void) __asm__("FUN_000257ca") __attribute__((visibility("hidden")));
-extern int fir_up2(void) __asm__("FUN_00025820") __attribute__((visibility("hidden")));
+extern void src_free_inner(Src **h) __attribute__((visibility("hidden")));
+extern int fir_back(void) __attribute__((visibility("hidden")));
+extern int fir_fwd(void) __attribute__((visibility("hidden")));
+extern int fir_back_step(void) __attribute__((visibility("hidden")));
+extern int fir_fwd_step(void) __attribute__((visibility("hidden")));
 
 
-int src_setup(Src *h, unsigned int a, unsigned int b) __asm__("FUN_00025414");
+int src_setup(Src *h, unsigned int a, unsigned int b);
 
 int src_setup(Src *h, unsigned int a, unsigned int b)
 {
@@ -81,9 +81,9 @@ int src_setup(Src *h, unsigned int a, unsigned int b)
     return rc;
 }
 
-int src_set_rate(Src *h, unsigned int sel, unsigned long rate) __asm__("FUN_00025530");
+int conv_set_rate(Src *h, unsigned int sel, unsigned long rate);
 
-int src_set_rate(Src *h, unsigned int sel, unsigned long rate)
+int conv_set_rate(Src *h, unsigned int sel, unsigned long rate)
 {
     int rc;
 
@@ -122,7 +122,7 @@ static __inline__ __attribute__((always_inline)) int src_check(SrcCfg *c)
     return r;
 }
 
-int src_create(Src **out, SrcCfg *cfg) __asm__("FUN_000255d0");
+int src_create(Src **out, SrcCfg *cfg);
 
 int src_create(Src **out, SrcCfg *cfg)
 {
@@ -144,12 +144,12 @@ int src_create(Src **out, SrcCfg *cfg)
                         h->ps = (unsigned short *)cfg->e;
                     if (cfg->a > cfg->b) {
                         h->mode = 1;
-                        h->f56 = fir_up;
-                        h->f52 = fir_up2;
+                        h->f56 = fir_back_step;
+                        h->f52 = fir_fwd_step;
                     } else {
                         h->mode = 2;
-                        h->f56 = fir_down;
-                        h->f52 = fir_down2;
+                        h->f56 = fir_back;
+                        h->f52 = fir_fwd;
                     }
                     rc = src_setup(h, cfg->a, cfg->b);
                     if (rc == 0) {

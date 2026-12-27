@@ -16,7 +16,7 @@ const char microsec_error[] __attribute__((visibility("hidden"), aligned(4))) =
     "*** Fatal Error *** Microsec_Diff: Out of bounds exception.\n";
 const char log_format[] __attribute__((visibility("hidden"), aligned(4))) = " VL%d %6d.%06d %s";
 
-int microsec_diff(CCC *c, long long t, long long q) __asm__("FUN_00029c08");
+int microsec_diff(CCC *c, long long t, long long q);
 
 int microsec_diff(CCC *c, long long t, long long q)
 {

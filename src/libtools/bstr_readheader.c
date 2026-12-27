@@ -11,7 +11,7 @@ extern int StarRec_BStrReadChar(BStrH *h, char *out);
 extern int StarRec_IoSeek(void *io, int off, int whence);
 extern int StarRec_IoTell(void *io, int *pos);
 
-int bstr_read_header(BStrH *h) __asm__("FUN_00017e58");
+int bstr_read_header(BStrH *h);
 
 int bstr_read_header(BStrH *h)
 {

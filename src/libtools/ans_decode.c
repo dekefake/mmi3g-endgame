@@ -27,7 +27,7 @@ typedef struct AnsDecoder {
 
 extern void *internStarRec_PAL_realloc(void *p, unsigned n);
 extern int StarRec_PAL_GetEndianess(void);
-__attribute__((visibility("hidden"))) int ans_get_bits(AnsDecoder *h, int n, int *out) __asm__("FUN_000345f8");
+__attribute__((visibility("hidden"))) int ans_get_bits(AnsDecoder *h, int n, int *out);
 
 int StarRec_ANS_Decoder_Decode(AnsDecoder *h, const unsigned char *src, int n, unsigned short **out,
                                unsigned int *count)

@@ -9,10 +9,10 @@ typedef struct UniConv {
     int w44;
     int (*size)(void *ctx, const char *s, unsigned n, unsigned *len);
 } UniConv;
-extern int check_text(UniConv *h, int pos, const char *s) __asm__("FUN_0001f73c");
-extern int latin_size(const char *s, unsigned *len) __asm__("FUN_0001f924");
-extern int ucs2_size(const char *s, unsigned *len) __asm__("FUN_0001f988");
-extern int utf8_put(unsigned c, char **p, unsigned *n) __asm__("FUN_0001f810");
+extern int check_text(UniConv *h, int pos, const char *s);
+extern int utf8_units(const char *s, unsigned *len);
+extern int ucs2_utf8_len(const char *s, unsigned *len);
+extern int utf8_put(unsigned c, char **p, unsigned *n);
 extern unsigned StarRec_PAL_strlen(const char *s);
 extern void *internStarRec_PAL_malloc(unsigned n);
 extern int UCS2_To_UTF8(const char *s, char *out, unsigned len);
@@ -44,11 +44,11 @@ int StarRecUniConv_XToUTF8(UniConv *h, const char *s, char **out, unsigned *len)
             if (rc == 0) {
                 if (out == 0) {
                     if (h->kind == 1)
-                        rc = latin_size(s, len);
+                        rc = utf8_units(s, len);
                     else if (h->kind == 0)
                         *len = StarRec_PAL_strlen(s) + 1;
                     else if (h->kind == 2)
-                        rc = ucs2_size(s, len);
+                        rc = ucs2_utf8_len(s, len);
                     else if (h->kind == 3)
                         rc = h->size(h->ctx, s, StarRec_PAL_strlen(s), len);
                     else
@@ -58,11 +58,11 @@ int StarRecUniConv_XToUTF8(UniConv *h, const char *s, char **out, unsigned *len)
                 } else {
                     if (*len == 0) {
                         if (h->kind == 1)
-                            rc = latin_size(s, &need);
+                            rc = utf8_units(s, &need);
                         else if (h->kind == 0)
                             need = StarRec_PAL_strlen(s) + 1;
                         else if (h->kind == 2)
-                            rc = ucs2_size(s, &need);
+                            rc = ucs2_utf8_len(s, &need);
                         else if (h->kind == 3)
                             rc = h->size(h->ctx, s, StarRec_PAL_strlen(s), &need);
                     }

@@ -3,9 +3,9 @@ typedef struct CntA {
     int count;
 } CntA;
 
-extern char *get_rec_a(CntA *p) __asm__("FUN_00016fdc");
+extern char *hash_find(CntA *p);
 
-int dec_count_a(CntA *p) __asm__("FUN_00017220");
+int dec_count_a(CntA *p);
 
 int dec_count_a(CntA *p)
 {
@@ -13,7 +13,7 @@ int dec_count_a(CntA *p)
 
     if (p == 0)
         return -4;
-    q = get_rec_a(p);
+    q = hash_find(p);
     if (q != 0 && q[8] == 1) {
         q[8] = 2;
         p->count--;

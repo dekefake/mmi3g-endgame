@@ -8,7 +8,7 @@ typedef struct UcGrow {
     void *c;
 } UcGrow;
 
-int uc_grow(UcGrow *h) __asm__("FUN_00021c04");
+int uc_grow(UcGrow *h);
 
 int uc_grow(UcGrow *h)
 {

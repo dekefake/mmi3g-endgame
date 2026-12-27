@@ -4,8 +4,8 @@ typedef struct IoFile {
     int fd;
 } IoFile;
 
-extern int io_file_open(void *a, void *b, int c, int d, int crc) __asm__("FUN_0001ce84");
-extern int io_flush(IoFile *f) __asm__("FUN_0001ae9c");
+extern int io_file_open(void *a, void *b, int c, int d, int crc);
+extern int io_buf_free(IoFile *f);
 extern int StarRec_PAL_fclose(void *fp);
 extern int StarRec_PAL_close(int fd);
 extern void internStarRec_PAL_free(void *p);
@@ -38,7 +38,7 @@ int StarRec_IoFileClose(IoFile **h)
     IoFile *f;
     if (h != 0) {
         if (*h != 0) {
-            rc = io_flush(*h);
+            rc = io_buf_free(*h);
             f = *h;
             if (f->fp != 0) {
                 if (StarRec_PAL_fclose(f->fp) != 0)

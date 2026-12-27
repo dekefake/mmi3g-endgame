@@ -1,7 +1,7 @@
 typedef struct IoBuf { char *base, *pos; int size; unsigned left; int w16; } IoBuf;
 typedef struct Io { int w0[6]; int nl; IoBuf *buf; int w32[2]; int endian; enum IoCharSize { IO_CHAR_8, IO_CHAR_16, IO_CHAR_32 } csize; } Io;
-extern int io_take_char(Io *h, unsigned *c) __asm__("FUN_0001a21c");
-extern int io_read(Io *h, char *p, int n, unsigned *got) __asm__("FUN_0001a2f4");
+extern int io_take_char(Io *h, unsigned *c);
+extern int io_read(Io *h, char *p, int n, unsigned *got);
 extern void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n);
 
 static inline int io_decode(Io *h, const char *p, unsigned *c)
@@ -31,7 +31,7 @@ static inline int io_decode(Io *h, const char *p, unsigned *c)
     return rc;
 }
 
-int FUN_0001a440(Io *h, unsigned *c, unsigned n)
+int io_fill_char(Io *h, unsigned *c, unsigned n)
 {
     int rc = 0;
     unsigned got = 0;

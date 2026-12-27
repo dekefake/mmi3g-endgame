@@ -29,7 +29,7 @@ static inline void fill_samples(short *out, int n, int v)
     }
 }
 
-int src_pull_padded(SrcTail *s, short *in, int n, int *out) __asm__("FUN_00024598");
+int src_pull_padded(SrcTail *s, short *in, int n, int *out);
 int src_pull_padded(SrcTail *s, short *in, int n, int *out)
 {
     unsigned int count;

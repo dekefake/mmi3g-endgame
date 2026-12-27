@@ -7,10 +7,10 @@ typedef struct IoFormatG {
     unsigned int mode;
 } IoFormatG;
 
-extern int io_fmt_default(IoFormatG *h) __asm__("FUN_0001ab38");
-extern int io_fmt_apply(IoFormatG *h, int v) __asm__("FUN_0001a8d4");
-extern int io_fmt_get(IoFormatG *h, int *out) __asm__("FUN_0001aa38");
-extern int io_fmt_set(IoFormatG *h, unsigned int kind) __asm__("FUN_0001a880");
+extern int io_fmt_default(IoFormatG *h);
+extern int io_bom_detect(IoFormatG *h, int v);
+extern int io_fmt_get(IoFormatG *h, int *out);
+extern int io_fmt_set(IoFormatG *h, unsigned int kind);
 
 int StarRec_IoFormatGet(IoFormatG *h, int *out)
 {
@@ -30,7 +30,7 @@ int StarRec_IoFormatGet(IoFormatG *h, int *out)
             case 0:
                 rc = io_fmt_default(h);
                 if (rc == 0) {
-                    rc = io_fmt_apply(h, 1);
+                    rc = io_bom_detect(h, 1);
                     if (rc == 0) {
                         if (h->mode == 1)
                             *out = 0;

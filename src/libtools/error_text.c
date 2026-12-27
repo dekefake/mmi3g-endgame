@@ -7,18 +7,72 @@ typedef struct ErrModule {
     const char **text;
 } ErrModule;
 
-extern ErrModule err_modules[] __asm__("d_00081b64") __attribute__((visibility("hidden")));
-extern const char *err_end __asm__("d_00081b50") __attribute__((visibility("hidden")));
-extern const char *err_text __asm__("d_00081b54") __attribute__((visibility("hidden")));
-extern const char *err_in __asm__("d_00081b58") __attribute__((visibility("hidden")));
-extern const char *err_sep __asm__("d_00081b5c") __attribute__((visibility("hidden")));
-extern const char *err_fatal __asm__("d_00081b60") __attribute__((visibility("hidden")));
+static const char *common_errors[6];
+static const char *src_errors[7];
+static const char *queue_errors[6];
+static const char *blimip_errors[10];
+static const char *chctrl_errors[2];
+
+static const char *err_end = " !";
+static const char *err_text = ": ";
+static const char *err_in = "in Module ";
+static const char *err_sep = "ERROR ";
+static const char *err_fatal = "FATAL ";
+static ErrModule err_modules[] = {
+    { 0, 0, 5, 0, "COMMON ", common_errors },
+    { 1, 1, 6, 0, "STARREC_SRC ", src_errors },
+    { 2, 1, 5, 0, "QUEUE ", queue_errors },
+    { 3, 1, 9, 0, "BLIMIP ", blimip_errors },
+    { 4, 1, 1, 0, "CHCTRL ", chctrl_errors }
+};
+static const char *chctrl_errors[] = {
+    "This channel control error is not defined",
+    "Handle of the given bandlimited interpolator is undefined"
+};
+static const char *blimip_errors[] = {
+    "This queue error is not defined",
+    "Handle of the given bandlimited interpolator is undefined",
+    "Information key is unknown",
+    "Parameter key is unknown",
+    "Parameter key is invalid",
+    "Sampling mode is unkonown",
+    "State is unknown",
+    "The given value for the buffer-of-constant-size is not valid",
+    "There is not enough space within the internal buffer of the bandlimited interpolator",
+    "There are not enough data within the internal buffer of the bandlimited interpolator"
+};
+static const char *queue_errors[] = {
+    "This queue error is not defined",
+    "Handle of the given queue is undefined",
+    "Information key is unknown",
+    "There is not enough space within the queue to take up all of the data",
+    "There are not enough data within the queue",
+    "Queue access type is not defined"
+};
+static const char *src_errors[] = {
+    "This StarRec_SRC error is not defined",
+    "Data stream has been used up ( no error in a closer sense )",
+    "Handle of the given StarRec SRC channel is undefined",
+    "Information key is unknown",
+    "Parameter key is unknown",
+    "Parameter key is invalid",
+    "Size of the buffer is invalid"
+};
+static const char *common_errors[] = {
+    "No error",
+    "There is no implementation for the feature",
+    "The feature is still under construction",
+    "Parameter is not within the specified range",
+    "The number of given parameters is not valid",
+    "Desired memory could not be allocated"
+};
+
 extern int StarRec_PAL_strlen(const char *s);
 extern char *StarRec_PAL_strcat(char *d, const char *s);
 extern int StarRec_PAL_sprintf(char *d, const char *fmt, ...);
 extern void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 
-char *err_message(unsigned int code) __asm__("FUN_0002480c");
+char *err_message(unsigned int code);
 char *err_message(unsigned int code)
 {
     char num[8];

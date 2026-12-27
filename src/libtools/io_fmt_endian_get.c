@@ -7,8 +7,8 @@ typedef struct IoFormatG {
     unsigned int mode;
 } IoFormatG;
 
-extern int io_fmt_default(IoFormatG *h) __asm__("FUN_0001ab38");
-extern int io_fmt_apply(IoFormatG *h, int v) __asm__("FUN_0001a8d4");
+extern int io_fmt_default(IoFormatG *h);
+extern int io_bom_detect(IoFormatG *h, int v);
 
 int StarRec_IoFormatGetEndianess(IoFormatG *h, int *out)
 {
@@ -31,7 +31,7 @@ int StarRec_IoFormatGetEndianess(IoFormatG *h, int *out)
             case 0:
                 rc = io_fmt_default(h);
                 if (rc == 0)
-                    rc = io_fmt_apply(h, 1);
+                    rc = io_bom_detect(h, 1);
                 *out = h->endian;
                 break;
             case 1:

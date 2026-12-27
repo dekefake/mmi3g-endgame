@@ -23,7 +23,7 @@ static inline void refill(AnsReader *h, int left)
     h->left = left;
 }
 
-int ans_get_bits(AnsReader *h, int n, int *out) __asm__("FUN_000345f8");
+int ans_get_bits(AnsReader *h, int n, int *out);
 
 int ans_get_bits(AnsReader *h, int n, int *out)
 {

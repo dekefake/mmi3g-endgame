@@ -5,7 +5,7 @@ typedef struct SrcClr {
     float *len;
 } SrcClr;
 
-void src_clear_buf(SrcClr *h) __asm__("FUN_00025de4");
+void src_clear_buf(SrcClr *h);
 
 void src_clear_buf(SrcClr *h)
 {

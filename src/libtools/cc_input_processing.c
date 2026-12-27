@@ -9,30 +9,16 @@ typedef struct CCTime {
     int master;
 } CCTime;
 
-extern const char s_input_processing[] __asm__("s_00079024") __attribute__((visibility("hidden")));
-extern const char s_input_overrun[] __asm__("s_00079038") __attribute__((visibility("hidden")));
-extern const char s_overrun_sync[] __asm__("s_00079064") __attribute__((visibility("hidden")));
-extern const char s_overrun_reinit[] __asm__("s_000790b4") __attribute__((visibility("hidden")));
-extern const char s_cut_equalize[] __asm__("s_000790cc") __attribute__((visibility("hidden")));
-extern const char s_init_freq[] __asm__("s_00079104") __attribute__((visibility("hidden")));
-extern const char s_cut_room[] __asm__("s_00079124") __attribute__((visibility("hidden")));
-extern const char s_init_sync[] __asm__("s_00079150") __attribute__((visibility("hidden")));
-extern const char s_reinit_ce[] __asm__("s_0007919c") __attribute__((visibility("hidden")));
-extern const char s_hard_adjust[] __asm__("s_000791c8") __attribute__((visibility("hidden")));
-extern const char s_adjustment[] __asm__("s_000791fc") __attribute__((visibility("hidden")));
-extern const char s_adjust_freq[] __asm__("s_00079234") __attribute__((visibility("hidden")));
-extern const char s_adjust_error[] __asm__("s_00079254") __attribute__((visibility("hidden")));
-extern const char s_adjust_fatal[] __asm__("s_0007928c") __attribute__((visibility("hidden")));
 extern int StarRec_SRC_discardFromQueue(int src, int n, int *done);
 extern int StarRec_SRC_getUsedEntries(int src, int *n);
 extern int StarRec_SRC_getFreeEntries(int src, int *n);
 extern int StarRec_SRC_Read_setParam(int src, int id, int value);
 extern int StarRec_SRC_Read_getParam(int src, int id, int *value);
 extern int StarRec_SRC_Read_process(int src, void *out, int n, int *done);
-extern void cc_accum(CCH *h, long long start) __asm__("FUN_00029ed8") __attribute__((visibility("hidden")));
-extern int cc_max(CC *c) __asm__("FUN_00029dc0") __attribute__((visibility("hidden")));
-extern void cc_restart(CC *c) __asm__("FUN_00029f54") __attribute__((visibility("hidden")));
-extern void cc_sample(CCH *h, CCTime *time) __asm__("FUN_00029e30") __attribute__((visibility("hidden")));
+extern void cc_accum(CCH *h, long long start) __attribute__((visibility("hidden")));
+extern int cc_max(CC *c) __attribute__((visibility("hidden")));
+extern void cc_restart(CC *c) __attribute__((visibility("hidden")));
+extern void cc_sample(CCH *h, CCTime *time) __attribute__((visibility("hidden")));
 
 static inline int cc_master_index(CC *c)
 {
@@ -66,7 +52,7 @@ int StarRec_CC_InputProcessing(CC *c, void **out, CCTime *time, int *ready, int 
 
     for (i = 0; i < c->n; i++)
         ;
-    CC_LOG(6, s_input_processing);
+    CC_LOG(6, "InputProcessing:\n");
     *ready = 0;
     *partial = 0;
     ch = c->ch;
@@ -86,7 +72,7 @@ int StarRec_CC_InputProcessing(CC *c, void **out, CCTime *time, int *ready, int 
         if (v != h->t.w8) {
             overrun++;
             c->s.w12++;
-            CC_LOG(3, s_input_overrun, i);
+            CC_LOG(3, "- Input Overrun for channel #%d detected\n", i);
         }
     }
     if (overrun != 0) {
@@ -102,7 +88,7 @@ int StarRec_CC_InputProcessing(CC *c, void **out, CCTime *time, int *ready, int 
                         if (k != 0) {
                             if (StarRec_SRC_discardFromQueue(h->src, max - d, &cut) != 0) {
                                 c->s.w24++;
-                                CC_LOG(2, s_overrun_sync, i);
+                                CC_LOG(2, "Input/Overrun: Fatal Sync Error for channel #%d detected: SRC discard failed\n", i);
                             }
                         } else if (d > max)
                             max = d;
@@ -112,7 +98,7 @@ int StarRec_CC_InputProcessing(CC *c, void **out, CCTime *time, int *ready, int 
         }
         for (i = 0; i < n; i++)
             ch[i]->t.w8 = ch[i]->w48;
-        CC_LOG(3, s_overrun_reinit);
+        CC_LOG(3, "- Input-Overrun-Reinit\n");
         c->w8 = 1;
     }
     if (c->w8 != 0) {
@@ -161,7 +147,7 @@ int StarRec_CC_InputProcessing(CC *c, void **out, CCTime *time, int *ready, int 
                                 j = -1;
                             }
                             if (i == 1) {
-                                CC_LOG(4, s_cut_equalize, j, drop);
+                                CC_LOG(4, "- Input-%d: %d samples cut to equalize queues in init\n", j, drop);
                                 StarRec_SRC_discardFromQueue(h->src, drop, &cut2);
                             }
                         }
@@ -172,7 +158,7 @@ int StarRec_CC_InputProcessing(CC *c, void **out, CCTime *time, int *ready, int 
                             int freq = rate;
 
                             ch[j]->t.w48 = rate * 100;
-                            CC_LOG(4, s_init_freq, j, rate);
+                            CC_LOG(4, "- Input-%d: Init Freq -> %d\n", j, rate);
                             StarRec_SRC_Read_setParam(ch[j]->src, 2, freq);
                             ch[j]->t.w20 = 0;
                         }
@@ -205,11 +191,11 @@ int StarRec_CC_InputProcessing(CC *c, void **out, CCTime *time, int *ready, int 
                     if (max != 0) {
                         for (j = i; j < n; j++) {
                             if (j == i || ch[j]->w60 == ch[i]) {
-                                CC_LOG(ch[j]->t.w84 != 0 ? 3 : 4, s_cut_room, j, max);
+                                CC_LOG(ch[j]->t.w84 != 0 ? 3 : 4, "- Input-%d: %d samples cut to make room\n", j, max);
                                 k = StarRec_SRC_discardFromQueue(ch[j]->src, max, &cut3);
                                 if (k != 0) {
                                     c->s.w24++;
-                                    CC_LOG(2, s_init_sync, i);
+                                    CC_LOG(2, "Input/Init: Fatal Sync Error for channel #%d detected: SRC discard failed\n", i);
                                 }
                             }
                         }
@@ -257,7 +243,7 @@ int StarRec_CC_InputProcessing(CC *c, void **out, CCTime *time, int *ready, int 
 
                         if (d > c->w40 + 1000 || -d > c->w40 + 1000) {
                             d = m->t.w20;
-                            CC_LOG(3, s_reinit_ce, j);
+                            CC_LOG(3, "Input: Reinit due to excessive CE for %d\n", j);
                             c->s.w20++;
                             c->w8 = 1;
                         }
@@ -271,7 +257,7 @@ int StarRec_CC_InputProcessing(CC *c, void **out, CCTime *time, int *ready, int 
                         if (ABS(d) > m->t.w44) {
                             freq = (long long)smooth * (d * gain / 10 + span) / (span * 100);
                             if (ABS(freq - old) > 1) {
-                                CC_LOG(4, s_hard_adjust, old, freq, j);
+                                CC_LOG(4, "- Input: Hard Adjustment %d -> %d for channel #%d\n", old, freq, j);
                             }
                         } else {
                             if (d > 0)
@@ -281,21 +267,21 @@ int StarRec_CC_InputProcessing(CC *c, void **out, CCTime *time, int *ready, int 
                             if (ABS(freq - old) > 1)
                                 freq = (old + freq) / 2;
                         }
-                        CC_LOG(5, s_adjustment, j, old, freq, smooth);
+                        CC_LOG(5, "- Input Adjustment for channel #%d: %d -> %d [cf = %d]\n", j, old, freq, smooth);
                         ch[j]->t.w20 = d;
                         next = freq;
                         do {
-                            CC_LOG(5, s_adjust_freq, j, next);
+                            CC_LOG(5, "- Input-%d: Adjust Freq -> %d\n", j, next);
                             rc = StarRec_SRC_Read_setParam(ch[j]->src, 2, next);
                             if (rc != 0) {
-                                CC_LOG(3, s_adjust_error, j, next);
+                                CC_LOG(3, "  SRC returns error for adjustment (Input=%d, Freq=%d)\n", j, next);
                                 c->s.w32++;
                                 if (next > ch[j]->w40)
                                     next--;
                                 else if (next < ch[j]->w40)
                                     next++;
                                 else {
-                                    CC_LOG(1, s_adjust_fatal, j);
+                                    CC_LOG(1, "*** FATAL ERROR *** SRC returns error for adjustment to default frequency (input=%d)\n\n", j);
                                     c->s.w28++;
                                     rc = 0;
                                 }

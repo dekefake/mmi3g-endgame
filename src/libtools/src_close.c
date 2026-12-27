@@ -14,18 +14,18 @@ typedef struct SRC {
 } SRC;
 
 extern void internStarRec_PAL_free(void *p);
-extern void q_free24(void *p) __asm__("FUN_00025b58");
-extern void q_free16(void *p) __asm__("FUN_000253d4");
+extern void free_pair_ptr(void *p);
+extern void src_free_checked(void *p);
 extern int q_delete(void **p);
-extern void src_free(SRC **ph) __asm__("FUN_00024148");
-static int src_close(SRC **ph) __asm__("FUN_000241dc");
+extern void src_free(SRC **ph);
+static int src_close(SRC **ph);
 
 void src_free(SRC **ph)
 {
     if ((*ph)->q.p16 != 0) {
         if ((*ph)->q.p24 != 0)
-            q_free24(&(*ph)->q.p24);
-        q_free16(&(*ph)->q.p16);
+            free_pair_ptr(&(*ph)->q.p24);
+        src_free_checked(&(*ph)->q.p16);
     }
     if ((*ph)->q.q12 != 0)
         q_delete(&(*ph)->q.q12);

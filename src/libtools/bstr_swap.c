@@ -1,4 +1,4 @@
-int bstr_swap(void *h, char *p, int n, int size) __asm__("FUN_00017ca4");
+int bstr_swap(void *h, char *p, int n, int size);
 
 int bstr_swap(void *h, char *p, int n, int size)
 {

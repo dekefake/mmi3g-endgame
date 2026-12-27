@@ -2,7 +2,7 @@
 
 extern int StarRec_SRC_getUsedEntries(int src, int *n);
 
-void cc_sample(CCH *h, long long *out) __asm__("FUN_00029e30");
+void cc_sample(CCH *h, long long *out);
 
 void cc_sample(CCH *h, long long *out)
 {

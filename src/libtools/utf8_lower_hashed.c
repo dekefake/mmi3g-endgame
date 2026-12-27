@@ -10,7 +10,7 @@ typedef struct CaseHash {
     CaseEntry *entries;
 } CaseHash;
 
-extern const char ascii_lower[] __asm__("d_0007efd4") __attribute__((visibility("hidden")));
+extern const char ascii_lower[] __attribute__((visibility("hidden")));
 
 int UTF8_Lower_Hashed(CaseHash *h, const unsigned char *s, char *out, int room)
 {

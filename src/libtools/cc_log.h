@@ -2,7 +2,7 @@ extern int log_level __attribute__((visibility("hidden")));
 extern long long (*log_clock)(void) __attribute__((visibility("hidden")));
 extern const char log_format[] __attribute__((visibility("hidden")));
 extern int StarRec_PAL_sprintf(char *s, const char *f, ...);
-extern void ring_put(const char *s) __asm__("FUN_00029ae4") __attribute__((visibility("hidden")));
+extern void ring_put(const char *s) __attribute__((visibility("hidden")));
 
 #define CC_LOG_BUFFERS \
     char msg[400]; \

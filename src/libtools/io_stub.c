@@ -1,6 +1,6 @@
-int io_stub1(void *h) __asm__("FUN_0001d55c");
-int io_stub2(void *h) __asm__("FUN_0001d572");
-int io_stub3(void *h, void *p) __asm__("FUN_0001d588");
+int io_stub1(void *h);
+int io_stub2(void *h);
+int io_stub3(void *h, void *p);
 
 int io_stub1(void *h)
 {

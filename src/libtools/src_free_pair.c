@@ -5,8 +5,8 @@ typedef struct SrcInner {
 
 extern void internStarRec_PAL_free(void *p);
 
-void src_free_inner(SrcInner **h) __asm__("FUN_00025390");
-int src_free_checked(SrcInner **h) __asm__("FUN_000253d4");
+void src_free_inner(SrcInner **h);
+int src_free_checked(SrcInner **h);
 
 void src_free_inner(SrcInner **h)
 {

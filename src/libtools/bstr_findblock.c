@@ -24,7 +24,7 @@ typedef struct Block {
 extern int StarRec_LL_getFirst(void *list, Block **p);
 extern int StarRec_LL_getNext(void *list, Block **p);
 extern int StarRec_IoSeek(void *io, int off, int whence);
-extern int bstr_scan_block(BStr *h, int id, int *len) __asm__("FUN_000180b4");
+extern int bstr_scan_block(BStr *h, int id, int *len);
 
 static inline int bstr_find_listed(BStr *h, int id, int *len)
 {

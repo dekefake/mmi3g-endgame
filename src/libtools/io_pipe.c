@@ -6,8 +6,8 @@ typedef struct IoPipe {
 extern int StarRec_PAL_PipeRead(int pipe, void *p, int n);
 extern int StarRec_PAL_PipeWrite(int pipe, void *p, int n);
 
-int io_pipe_read(IoPipe *h, void *p, int n, int *out) __asm__("FUN_0001d4ac");
-int io_pipe_write(IoPipe *h, void *p, int n, int *out) __asm__("FUN_0001d504");
+int io_pipe_read(IoPipe *h, void *p, int n, int *out);
+int io_pipe_write(IoPipe *h, void *p, int n, int *out);
 
 int io_pipe_read(IoPipe *h, void *p, int n, int *out)
 {

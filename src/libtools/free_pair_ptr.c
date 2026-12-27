@@ -5,7 +5,7 @@ typedef struct Pair {
     void *b;
 } Pair;
 
-void free_pair_ptr(Pair **h) __asm__("FUN_00025b58");
+void free_pair_ptr(Pair **h);
 
 void free_pair_ptr(Pair **h)
 {

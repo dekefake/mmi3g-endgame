@@ -18,19 +18,19 @@ typedef struct CCQ {
 } CCQ;
 
 extern long long cc_divdi3(long long a, long long b) __asm__("__divdi3_i4");
-extern void cc_f29e30(CCT *h, long long *out) __asm__("FUN_00029e30");
-extern int cc_f29c08(CCC *c, long long t, long long q) __asm__("FUN_00029c08");
+extern void cc_sample(CCT *h, long long *out);
+extern int microsec_diff(CCC *c, long long t, long long q);
 
-void cc_f29fac(CCT *h, CCQ *q) __asm__("FUN_00029fac");
+void cc_time(CCT *h, CCQ *q);
 
-void cc_f29fac(CCT *h, CCQ *q)
+void cc_time(CCT *h, CCQ *q)
 {
     long long t;
     int s;
-    cc_f29e30(h, &t);
+    cc_sample(h, &t);
     s = (int)cc_divdi3((long long)h->w32 * 2000000, (long long)h->w40);
     s += h->w52;
     if (q != 0 && q->w12 != 0)
-        s += cc_f29c08(h->c, t, q->v) - q->w8;
+        s += microsec_diff(h->c, t, q->v) - q->w8;
     h->w48 = s;
 }
