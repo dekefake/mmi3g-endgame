@@ -11,7 +11,7 @@ void rewind(FILE *file);
 class CGIZTextBuffer {
 public:
     CGIZTextBuffer(FILE *file);
-    void readId() __asm__("FUN_08d57300");
+    void convertLineEnds() __asm__("FUN_08d57300");
 
 private:
     char *m_text;
@@ -36,7 +36,7 @@ CGIZTextBuffer::CGIZTextBuffer(FILE *file)
                 text[i] = fgetc(file);
             }
             m_text[size - 1] = 0;
-            readId();
+            convertLineEnds();
         }
     }
 }
