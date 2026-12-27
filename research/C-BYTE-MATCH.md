@@ -14940,3 +14940,28 @@ source indexes with the variable although its value is known there (`if (i == 2)
   zero register for the `short` stores and another for the `int` ones: `a = b = c = 0;` (ndr's `CGpsCheck::Set2`, 121 to 0).
 - **Two tails that differ only in where one argument is loaded, or an argument move hoisted into the first path's branch**: the source has one tail. Crossjumping
   would have merged two, bb-reorder copies one (`a = ns;` on the fallback path and a single `return a / div;`, ndr's `getTime`, 39 to 0).
+
+Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
+
+- **Every stack slot after one object is off**: a class with a `const` member never shares its slot, so an object that takes a new slot although a freed one fits
+  has one (`LocationDescriptionTransformer::transform`). A class with a user copy constructor or destructor gets its slot at the declaration, an 8-byte
+  local without one only later, when its address is taken (`CGTerrainFace::updateHeight`).
+- **A store and a later reload of a spilled pointer parameter come in the other order**: the parameter is `T *const result`. Its slot counts as unchanging, so the
+  scheduler sees no dependence on stores through other pointers. (`LocationDescriptionTransformer::transform`)
+- **The same unexpected register in two separate blocks, neither the return register nor the argument register the value is copied to**: both blocks use one
+  variable of the enclosing scope (`char *end;`). (`LocationDescriptionTransformer::transform`)
+- **Two conditional branches in a row to one label, the test before them on `extu.w`**: the field is `unsigned short` and an inline accessor's test is followed by
+  a getter that tests it again (`getType() == Road && getNumber() > 0`). (`LocationDescriptionTransformer::transform`)
+- **A by-value class argument built in a temporary and copied from there to the stack, the address formed again at each use**: the argument goes through an inlined
+  accessor that returns `const T &` (`f(positionOf(a), positionOf(b))`). A named local keeps its address in a register. (`CG3DGLModel::updateOutlines`)
+- **One member at `(frame+64)+16`, its neighbours through a pointer**: SH splits addresses only for 4 and 8-byte modes, so that object is reached through its 8-byte
+  base class. (`CGGR25DFramebufferBackendFixed::updateTable`)
+- **A pseudo avoids a free register**: the global allocator leaves out registers that another pseudo prefers through a copy. Make the source of that copy a
+  variable shared between blocks, for example a reused loop index. (`CGGR25DFramebufferBackendFixed::updateTable`)
+- **An address computed twice although gcse would share it, or `clrt; movt rN` as a zero**: a branch on a flag that is known to be false, from an inline check of a
+  local's address (`int missing = isMissing(&box); if (missing) ...`). (`CG25DRenderer::drawInstances`, `CGCityModelRendererVbo::newTile`)
+- **Two zeros in successive registers to adjacent slots** are one 8-byte aggregate (`unsigned range[2] = { 0, 0 };`). (`CRBDiagTable::mapNext`)
+- **Fields read again while their address is kept**: an inline test with its own `return 1; return 0;` makes a join that ends cse's path.
+  (`CGGRTriangleRasterizer::fill`)
+- **Constructor arguments in another order**: `T x = T(args)` against `T x(args)`. (`CG3DRenderer::renderStripes`)
+- **An outer loop index that is reloaded after the inner loop**: the match in the inner loop ends both with `j = high; break;`. (`CG3DGLModel::updateOutlines`)
