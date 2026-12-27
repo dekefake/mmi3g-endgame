@@ -13936,3 +13936,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Which probability a block needs** can be read off the `Trace` lists and block frequencies in `.31.bbro` once the firmware's block order is known.
   A `goto` arm is predicted at 30%, an arm that starts with a call at 30%, `continue` at 56%, loop exits at a few percent; `== 0`, `!= 0`
   and `== 1` on integers get no prediction. The frequencies also enter the allocation priorities, so an arm's form can move registers.
+- **The first pass of a loop stands copied in front of it (the loop head's block twice), ours jumps into the loop instead**: bb-reorder copies the
+  head only if the back edge carries at most 80% of its frequency. A `continue` with its own step (`while (count--) { if (out) { p++; continue; } f();
+  p++; }`) keeps the loop heuristics off the exit test and gives that; `for (; count--; p++)` does not (devg-fpga `fpga_3d_draw_points`).

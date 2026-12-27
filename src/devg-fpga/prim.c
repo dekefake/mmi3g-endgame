@@ -418,13 +418,16 @@ void fpga_3d_draw_points(rend_ctx_t *rend, vertex_t *vertex, int count)
     span.blue = FIXED(draw->color[2]);
     span.alpha = FIXED(draw->color[3]);
     span.colors = 0;
-    for (; count--; vertex++) {
+    while (count--) {
         int x = vertex->x;
         int y = vertex->y;
 
-        if (x < draw->clearX1 || x > draw->clearX2 || y < draw->clearY1 || y > draw->clearY2)
+        if (x < draw->clearX1 || x > draw->clearX2 || y < draw->clearY1 || y > draw->clearY2) {
+            vertex++;
             continue;
+        }
         func(rend, x, height - y, 1, &span);
+        vertex++;
     }
 }
 

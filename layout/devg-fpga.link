@@ -236,7 +236,6 @@ park fpga_read_pnp_config
 park fpga_ctx_blit
 park fpga_2dengine_draw_aa_line
 park fpga_3d_draw_triangle
-park fpga_3d_draw_points
 park fpga_snapshot
 park fpga_dmac_transfer
 park fpga_3d_span_complex_x555
