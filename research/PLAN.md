@@ -80,7 +80,6 @@ libsupc++'s `pure.cc` (QNX GCC 3.3.5 `-O2 -fPIC`) and libgcc between `libecpp-ne
 
 - `libpdiparser`: the bodies in `layout/libpdiparser.park`.
 - `devg-fpga.so`: the `park` lines in `layout/devg-fpga.link`, notes in `research/devg-fpga.md`.
-- `srv-hddmgr` (Basic): `hddMgrAttach`, notes in `research/srv-hddmgr.md`.
 
 ## vdev-flexgps
 

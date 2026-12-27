@@ -13528,3 +13528,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Cold blocks behind a function in another order, and no arm swap moves them**: how a search loop is left decides which blocks end a
   trace in bb-reorder. In `while (1) { if (cur != end) { if (cur->used == 0) { ...; continue; } goto done; } at_end = 1; break; } done:`
   the `goto` out of the found arm gives another order than `break` there (multicored `log_next_buffer`).
+- **Independent stores to fields of one struct come out in another order than any source order gives**: read `-dR -fsched-verbose=5`. Equal
+  priorities are broken by the number of dependents, and two stores through `p->a` and `p->b` depend on each other only when one of them has
+  lost its field information (`*p->path = 0` on an array loses it, `p->path[0] = 0` keeps it). Writing one through a cast
+  (`*(void **)&p->a = NULL;`) keeps the address and adds the dependence; a pointer
+  variable also changes the address (srv-hddmgr `hddMgrAttach`, Basic).
