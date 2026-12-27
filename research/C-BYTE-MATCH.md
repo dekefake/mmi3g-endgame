@@ -14978,3 +14978,6 @@ source indexes with the variable although its value is known there (`if (i == 2)
   addresses hoisted. **A load from a table ahead of a store to a spill slot**: read the `const` table by its name (`limits[level].m_maximum`), through a pointer it conflicts.
 - **`&object.m_member` formed anew (`mov.w =900`) behind a call that took `&object`, ours adds 12 to the kept address**: end the cse path between them, here with a dead
   `x = y ? 0 : -1;` of a variable set again later. A dead `if (y) x = 0;` does not do it. (all `startNetMatch`, 328 to 0)
+- **A constant and a member's address in other registers than ours in a straight stretch, one of them stored in the delay slot of the next branch**
+  (`CGdbMrdWay::Process`, 13 to 0): the store is there twice. The constructor sets the member, a reset right behind the following `if (...) return` sets it
+  again; cse drops the second store but by then the pseudos live across blocks and go through global instead of local allocation.
