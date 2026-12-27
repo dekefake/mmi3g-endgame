@@ -100,24 +100,17 @@ typedef struct {
     int value;
 } Parameter;
 
-extern Config config __asm__("d_080487a0");
-extern gf_dev_t gfDevice __asm__("d_080486c8");
-extern volatile unsigned *fpgaMemory __asm__("d_080486c0");
-extern void *pciHandle __asm__("d_080486c4");
-extern int pciServer __asm__("d_080486cc");
-extern struct pci_dev_info pciInfo __asm__("d_080486d0");
-
-void logDebug(const char *fmt, ...) __asm__("FUN_08041d20");
-void logError(const char *fmt, ...) __asm__("FUN_08041da0");
-void terminate(int code) __asm__("FUN_08041e20");
-void signalHandler(int number) __asm__("FUN_08041e40");
-const char *getVersionInfo(const char *key) __asm__("FUN_08041e80");
-int attachFpga(void) __asm__("FUN_08041f40");
-int isInRange(int value, int min, int max) __asm__("FUN_080422a0");
-Parameter *checkParameter(Parameter *parameter, int size, int min, int max) __asm__("FUN_080422c0");
-Parameter *checkSource(Parameter *parameter, int size) __asm__("FUN_08042320");
-int unblock(resmgr_context_t *ctp, io_pulse_t *msg, RESMGR_OCB_T *ocb) __asm__("FUN_08042400");
-int handleDevctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb) __asm__("FUN_08042420");
-int readConfig(const char *filename) __asm__("FUN_080438e0");
+void logDebug(const char *fmt, ...);
+void logError(const char *fmt, ...);
+void terminate(int code);
+void signalHandler(int number);
+const char *getVersionInfo(const char *key);
+int attachFpga(void);
+int isInRange(int value, int min, int max);
+Parameter *checkParameter(Parameter *parameter, int size, int min, int max);
+Parameter *checkSource(Parameter *parameter, int size);
+int unblock(resmgr_context_t *ctp, io_pulse_t *msg, RESMGR_OCB_T *ocb);
+int handleDevctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb);
+int readConfig(const char *filename);
 
 #endif
