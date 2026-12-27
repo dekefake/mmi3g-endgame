@@ -52,7 +52,7 @@ struct SortEntry2 {
 };
 
 int sortList(TList<CIOSObject *> *l) __asm__("FUN_08048e1c");
-int sortList(TList2 *l) __asm__("FUN_08048ef8");
+int sortList(TList2<CIOSObject *> *l) __asm__("FUN_08048ef8");
 
 inline void *operator new(unsigned, void *p) { return p; }
 
@@ -183,7 +183,7 @@ SortEntry2 &SortEntry2::operator=(const SortEntry2 &o)
     return *this;
 }
 
-int sortList(TList2 *l)
+int sortList(TList2<CIOSObject *> *l)
 {
     if (l->mData != 0) {
         for (int i = 1; i < l->mCount; i++) {

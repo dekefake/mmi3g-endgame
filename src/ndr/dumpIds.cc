@@ -9,7 +9,7 @@ extern CIOSObject errorObject __asm__("d_0809ac10");
 
 TList<CIOSObject *> *containerMembers(CContainer *c) __asm__("FUN_08045fbc");
 int sortList(TList<CIOSObject *> *l) __asm__("FUN_08048e1c");
-int sortList(TList2 *l) __asm__("FUN_08048ef8");
+int sortList(TList2<CIOSObject *> *l) __asm__("FUN_08048ef8");
 void dumpIds(CContainer *root, const char *file) __asm__("FUN_08048f8c");
 
 void dumpIds(CContainer *root, const char *file)
@@ -59,7 +59,7 @@ void dumpIds(CContainer *root, const char *file)
         fprintf(f, "========================================================================\n");
         fprintf(f, "List of all listeners\n");
         for (i = 0; i < l.count(); i++) {
-            TList2 *ls = &l.objAt(i)->mListeners;
+            TList2<CIOSObject *> *ls = &l.objAt(i)->mListeners;
             int key = l.keyAt(i);
             fprintf(f, "%08lx: ", key);
             sortList(ls);
