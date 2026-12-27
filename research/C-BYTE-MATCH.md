@@ -15279,3 +15279,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - One store scheduled too early into the wait for a spilled address: sched2 may pass a store over another when both are
   named members of the same object. Written through a reference or pointer (`unsigned char &count = m_count; count = 4;`)
   the stores may overlap for the compiler and keep their order. `-fsched-verbose=6 -dR` lists the dependences.
+- Two instructions ahead of a call swapped, one of them a load: sched2 breaks a tie by the number of dependent instructions,
+  and a load depends on every later call but a `const` or `pure` one. Declare the called name function
+  `__attribute__((const))` (`dumpAttributes`).

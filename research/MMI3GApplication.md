@@ -3211,11 +3211,6 @@ Parked:
   stored back from memory, ours still has it in `fr0`/`fr1`. Ruled out: copies by member, setter, reference and pointer, reference locals for
   either offset, every form of the speed test, `do … while (0)`.
   Swapped arms are worse.
-- `08f8a608` (`dumpAttributes(int role)`, Bluetooth DevCtrl test): two pairs differ, both before a call to `08f8893c`: for the
-  connections count and the passkey device the firmware sets `r4` (state) first and loads `r8` in the delay slot, ours
-  the other way round. Everything else matches with one shared `int state` read before each `const T &` attribute.
-  Ruled out: separate state locals, count and required locals or references, getters by reference, early return, loop
-  forms.
 
   087be91c 087cfe34` start inside another function or are static initialiser glue. `087913cc 087a3270 087baca8`
   read their caller's registers.
