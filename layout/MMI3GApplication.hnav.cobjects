@@ -10709,6 +10709,7 @@ split src/MMI3GApplication/navcore/acbs/kernelTrace.c
 split src/MMI3GApplication/navcore/acbs/messageBaskets.c
 split src/MMI3GApplication/navcore/acbs/messageText.cc
 split src/MMI3GApplication/navcore/acbs/multicoreConsole.c
+split src/MMI3GApplication/navcore/acbs/consoleOpening.c
 split src/MMI3GApplication/navcore/acbs/muxLocks.c
 split src/MMI3GApplication/navcore/acbs/muxTasks.c
 split src/MMI3GApplication/navcore/acbs/nobssSections.c
