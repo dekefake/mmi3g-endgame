@@ -520,10 +520,10 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CIDNodeList` (`CHfsNodes.cc`, a singleton list of `CIDNode`s linked through +20): `add` (0x8085ab0) tests the
   `new` result (`_Znwj`) and lays the constructor call out of line, which a plain `new` does not give (a `throw()`
   class `operator new` 32 of 60, explicit placement under `__builtin_expect(p != 0, 0)` 10 of 66).
-- `CValueQueue`: `write` (0x808782c, draft
-  `CValueQueue_write.cc`): 75 of 118; the original copies `this` into r9 at the `put` call and reuses r10 for the
-  `totalSize` address, ours keeps `this` in r10. One loop after the `if`, a loop per arm, an inline member and a
-  static inline helper for the position update tried.
+- `CValueQueue`: `write` (0x808782c, draft `CValueQueue_write.cc`): 16 of 120, the structure is exact with an inline
+  member that moves the read positions; only regrename's picks differ (at the `setBytes` call the original has the
+  function in r0 and the vtable in r7, ours r7/r2, which shifts the later loops). Loop forms, arm orders, flags and
+  the permuter tried.
 - `CResMgr::init` (0x8083690, draft `CResMgr_init.cc`): 458 of 470. The devices are `CHfsDevice`s (0x230 bytes,
   ctor 0x80848e8, declared in `CResMgr.cc` as `CDevice`), built from the tables at 0x809a8f0 (sizes), 0x809a8fc
   (names IOS/MSQ/NOTIFY) and 0x809a908 (`/dev/ndr/cmd`, `msq`, `notify`), with the mount 0x809a8bc; the event at
@@ -609,14 +609,11 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the scale sum in fr14 and `0.1f` in fr15 across the second `fabsf`, ours saves fr12-fr14 with the sum in fr12
   (a `GyroKalman *` local and a named `0.1f` tried).
   `UpdateLatAcc` (0x806f9e8): one saved register short, the same as `UpdateTurn` (the original saves fr12-fr15,
-  ours fr12-fr14); `GetSpeed()`, `/ 10.0f`, a `float *` and both arm orders tried. `Record` (0x806fbe4, its own start
-  now) shifts every register by the `t` argument the original moves to r8 at once; a `register` r8 local gives that
-  but then the field stores are scheduled differently (the original reloads `mMilage` after storing it); store
-  orders and a loop tried. `SetGpsMsg` (0x806fca4) 0.66 alike: lat/lon read through a base at +0x274 (`GpsPos`), the
+  ours fr12-fr14); `GetSpeed()`, `/ 10.0f`, a `float *` and both arm orders tried. `SetGpsMsg` (0x806fca4) 0.66 alike: lat/lon read through a base at +0x274 (`GpsPos`), the
   rest is register choice and the early load of `m_x48`. `PrintCalib` (0x807038c): `double w` gives the dr14/dr12
-  split, left is one callee-saved register (r12) the original uses more. `LoadState` (0x807062c) 12 of 134: the
-  two `__fpscr_values` loads are scheduled ahead of the `mRecPos` stores (all 120 orders of the five stores and
-  heading forms tried).
+  split, left is one callee-saved register (r12) the original uses more. `LoadState` (0x807062c, a
+  `GyroKalman *` local, `mCalib`/`m14` stored last): the two `__fpscr_values` loads are scheduled ahead of the
+  `mRec.pos` stores (all store orders and heading forms tried), nothing else differs.
   `v2` (0x80713b8, the
   per-id calibration loader) has the structure; left are the crossjumped `return 1` tails (case 7 joins the default
   path's exit, cases 8 and 15 share a store) and case 14's `==2 / >2` compare tree (switch, `||` and per-case
@@ -697,8 +694,10 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   allocation around `len + strlen(n) + 1`. `mcFlushAll` (0x806de34) 185
   of 282: the write loop matches, the original lays the root-too-long path out as the fall-through of the length
   test. `mcAddWriteVector` (0x806e05c, needs `<sys/uio.h>`, `<sys/neutrino.h>`, `<sys/trace.h>`) 160 of 206: the
-  original keeps `&mcVecCount` in r9 from the vector add to the flush test. `setdbglvl` (0x806e22c) 87 of 139: the
-  original puts the jump table (halfword entries) and the case bodies after the epilogue; case orders tried.
+  original keeps `&mcVecCount` in r9 from the vector add to the flush test. `setdbglvl` (0x806e22c): with
+  inline `setLevel`/`getLevel` every instruction matches; only the block order differs. The original predicts the
+  switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
+  orders, `default`, returns, gotos and loops around the switch tried).
   The `vsnprintf` writer `mcPut` (0x806eb98, `(char module, const char *fmt, va_list ap)`, the
   `va_list` passed by value on the stack; `mcWrite` calls it with two arguments, so the draft declares it as
   `mcPutV`): 252 of 296 with `len = 0` declared before the `mcGetBuffer` call; the original copies `p` into the
@@ -775,7 +774,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `*=`, CSE/web/unswitch/if-conversion/crossjumping flags.
 - `cfgTrim` (0x806d2c4), `CDrLogCodec::Begin`
   (0x8067250),
-  `mcCmdSetLevel` (0x806e22c), `CResMgr::devctl`
-  (0x8082d3c), `CValueQueue::write` (0x808782c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
+  `CResMgr::devctl`
+  (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
   `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close their gaps.
 

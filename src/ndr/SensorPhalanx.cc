@@ -295,6 +295,7 @@ public:
     void UpdateLatAcc() __asm__("FUN_0806f9e8");
     void UpdateTurn() __asm__("FUN_0806fb1c");
     void PrintCalib() __asm__("FUN_0807038c");
+    void Record(short time) __asm__("FUN_0806fbe4");
     void Shutdown() __asm__("FUN_08070ab8");
     void Step(int a, int b) __asm__("FUN_08070ad0");
     void SetGps1(GpsData *g) __asm__("FUN_08070c00");
@@ -635,6 +636,34 @@ static inline unsigned long iffSize(CIFFDataBlock *b)
     if (b->mCodeHdr != 0)
         return b->mCodeHdr->size;
     return 0;
+}
+
+static inline short absShort(short v)
+{
+    if (v < 0)
+        return -v;
+    return v;
+}
+
+void CSensorPhalanx::Record(short time)
+{
+    mRec.count2++;
+    mRec.count++;
+    mRec.dist = (short)mDist;
+    short d = mRec.dist;
+    mDist -= d;
+    mMilage += absShort(d);
+    mRec.milage = mMilage;
+    mRec.f[0] = 0.0f;
+    mRec.f[1] = 0.0f;
+    mRec.f[2] = 0.0f;
+    mRec.f[3] = 0.0f;
+    mRec.time = time;
+    mRec.f[7] = 0.0f;
+    mRec.f[5] = 0.0f;
+    mRec.f[6] = 0.0f;
+    mRec.f[4] = 0.0f;
+    e15(&mRec);
 }
 
 int CSensorPhalanx::Decode(int ffs, void *buf, unsigned long size)
