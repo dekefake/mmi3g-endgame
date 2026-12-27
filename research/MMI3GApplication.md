@@ -4267,7 +4267,11 @@ Differences are the number of instructions of the best draft that differ.
   `this` later) 4, `08cc7830` restart 4, `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
   getDistance 5, `08cc4b38` reAlloc 9, `08cc11d4` converted route constructor 12, `08cba878`
   knot killer constructor (argument loads earlier) 14. Statement orders were searched.
-- One instruction more or fewer: `08cdf848`, `08cdf968` loadObject 2 each; `08cd15bc`, `08cdc7a0`, `08cbe318`, `08cc3250`: an
+- `08cdf848`, `08cdf968` (`load` of `COrionIndexLoader` and `COrionContainerLoader`): one pair swapped, the firmware stores the context of the
+  `CGnTraceScope` before its check. Shape: `int status = createOrionIndexJob(...)`; `if (!status) { GN_ASSERT } else { status = startLoading(job, queue, 0);
+  if (!status) { GN_ASSERT } else { status = waitForLoading(queue); lock(); job->release(); return status; } job->release(); } return 0;`. Ruled out:
+  declaration orders, scope classes with other initialisers, flag sets.
+- One instruction more or fewer: `08cd15bc`, `08cdc7a0`, `08cbe318`, `08cc3250`: an
   `extu.b` that only one side has, with `int`, `bool` and `|` forms of the test tried.
 - Same code, registers swapped: `08cb993c` getEndRoutePart (r8/r10, saved position and clip result) 6, `08cba110`
   skipRawRouteElementsByCoordBoundings (r11/r12, `this` and the raw route) 23, `08cd50e0` getRangeTexts (r1/r3) 7, `08ccbf38` countTexts
@@ -4359,8 +4363,6 @@ Differences are the number of instructions of the best draft that differ.
   - `08cfc1ec` (`CGPRFEngine::getExtent` of a `CHBString`, twin of `08cfc458`): `i` and `bottom` swap `r12` and `r13`, and the character code
     is zero extended after both arms of `isWide ? character : data[i]`. Ruled out: code variables, inline helper, `short` results.
   - `08cfd494` (`CGPRFEngine::layoutRotated`): `right` and `top` swap `r6` and `r7`. Ruled out: declaration order, `glyphs[i]`, a point for the origin.
-  - `08cfe4f8` (`CGPRFont::placeGlyph`): the vertical origin is read in every case in the firmware, ours hoists the load above the switch.
-    Ruled out: origin references and pointers, a position per case, constructor calls, direct member stores.
   - `08cff164` (`CGPRFont` constructor, declared in `CGPRFont.h`): matches except that the firmware zero extends the first and last code
     again for the size of the index table, and advances the data pointer in the arm for old versions instead of computing `data + 8`.
     Needs `CGPRFAngle` with its own copy constructor and assignment, `do` loops, a chained assignment for the zero rotations.

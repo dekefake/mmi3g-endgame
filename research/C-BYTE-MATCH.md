@@ -13570,3 +13570,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - A load that the firmware keeps behind a store or addresses as `@(r0,r1)`, and ours moves up or addresses as `@(disp,rn)`: read the member as
   `*&p->m_member`. The access loses its field, which changes the alias check of the scheduler and the form of the address. Cheap to sweep over
   every member read of a draft.
+
+- A load that the firmware repeats in every arm of a `switch` while GCC hoists it above: take the reference or pointer to the struct inside each `case`
+  (or read it through an inline getter). Hoisting then merges only the addresses, the loads through them stay in the arms.
+- A `switch` default that the firmware sends to the test of a flag set just before (`result = 1; switch ... ; if (result)`) needs the flag in the loop
+  condition, `for (i = 0; !result && i < amount; i++)`.
