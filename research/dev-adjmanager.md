@@ -29,4 +29,10 @@ recipe with `-m4` and `--isa=sh4` (`e_flags` 0x9).
   (`+0x4c4`) the firmware keeps `src = (unsigned char *)arg2` in `r9` into `fwrite`, whereas our `18.cse2` replaces
   `src` (4 refs) with `arg2` (9 refs) while keeping `dst` (18 refs) in `fread`. Ruled out: wait loop forms, sharing
   of the counters, timeout and source pointers, types of `flashBase`/`flashDst`, store orders, `switch` for the width.
+- Retried 2026-12-28 on a rewritten direct path (n==0 stores `arg2` from `mov #124,r3; mov.l @(4,r3)`, read loop as
+  `fp+80` counter / `fp+84` dst pair with `dt r8`, erase arms re-polarised): 2406/2912 halfwords, size 5824 want
+  6176, still frame 92. The firmware's prologue interleaves `mov #64,r0` / `mov #0,r1` between the `mov.l` push
+  slots (0x8042ca2-0x8042cac), giving `r0 = fp+64` for both entry spills and no `mov r5,r9` / `mov r7,r11` copy;
+  no C-source shape reached that from our GCC. Ruled out additionally: `const`-ness of the entry spills, `r0`-vs
+  `r15` spill base, `c[84]`-plus-tail locals for the `fp+80`/`fp+84` slots.
 
