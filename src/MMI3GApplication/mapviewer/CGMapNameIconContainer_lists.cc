@@ -15,3 +15,23 @@ template <> void hbListCopy<SGMapNameIconEntry>(SGMapNameIconEntry *to, const SG
 template CHBList<SGMapNameIconEntry>::CHBList(int capacity);
 template void CHBList<SGMapNameIconEntry>::insert(int index, int count, const SGMapNameIconEntry *values);
 template CHBList<SGMapNameFaceVertex>::CHBList(int capacity);
+
+void CGMapNameIconContainer::addIcon(CGMapNameContext *const view, CGMapNameIcon *icon, int isPlaced)
+{
+    SGMapNamePoint position(&icon->m_geoPosition);
+    view->toDisplay(position);
+    int isFirst = 0;
+    if (!m_entries.count()) {
+        m_tile = icon->m_tile;
+        m_element = icon->m_element;
+        m_position = position;
+        m_geoPosition = icon->m_geoPosition;
+        if (isPlaced == 1)
+            isFirst = 1;
+    }
+    SGMapNameIconEntry entry(icon->m_element, icon->m_tile, icon->m_geoPosition, icon->m_globalLow, icon->m_globalHigh, icon->shownPriority(),
+                             icon->m_style, position - m_position, 0);
+    m_entries.insert(m_entries.count(), 1, &entry);
+    if (isFirst)
+        projectScale(view, &m_faceScale, &m_faceAnchor.m_x, &m_faceAnchor.m_y, &m_position);
+}
