@@ -29,6 +29,8 @@ template <class T> struct NvPtr {
     }
 };
 
+typedef unsigned ua __attribute__((may_alias));
+typedef unsigned long long ull_a __attribute__((may_alias));
 struct NvG {
     void *vt;
     char pad4[0x8c];
@@ -67,14 +69,16 @@ int nv_src_g_seek_time(NvG *s, long long t, long long *out)
     unsigned long long pos;
     if (s->x588 && s->x350) {
         unsigned idx;
-        int r = nv_g_index(s->index, s->x350, ms_to_100ns(s->x338) + t2, &idx);
+        long long tt = ms_to_100ns(s->x338);
+        tt += t2;
+        int r = nv_g_index(s->index, s->x350, tt, &idx);
         if (NV_FAILED(r))
             return r;
-        pos = s->x35c + idx * s->x350;
+        pos = idx * s->x350; pos += s->x35c;
     } else {
         if (__builtin_expect(!s->x350 || !s->x330 || !s->x328, 0))
             return 0x8000000a;
-        pos = s->x35c + t2 * s->x328 / s->x330 * s->x350;
+        pos = t2 * s->x328 / s->x330 * s->x350 + s->x35c;
     }
     int r = nv_g_seek(s->demux, pos);
     if (__builtin_expect(NV_FAILED(r), 0))

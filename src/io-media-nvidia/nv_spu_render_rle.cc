@@ -29,15 +29,15 @@ int gr_render_rle(gr_render *r) __asm__("FUN_081f0260");
 int gr_render_rle(gr_render *r)
 {
     unsigned int bits = 0;
+    unsigned int n = 32;
     unsigned short line = 0;
-    unsigned char *data = r->buf;
     unsigned short x = 0;
+    unsigned char *data = r->buf;
     unsigned short w = r->slots.w;
     unsigned short h = r->slots.h;
+    unsigned char *out = r->bufs[r->cur];
     int o = 0;
     int row = 0;
-    unsigned char *out = r->bufs[r->cur];
-    unsigned int n = 32;
     unsigned char fill[4];
     memcpy(fill, gr_fill, 4);
     if (!r->bufs)
@@ -50,11 +50,12 @@ int gr_render_rle(gr_render *r)
         }
         int k;
         unsigned short run;
-        unsigned int c;
+        int c;
         if (bits >> 24) {
             k = gr_len[bits >> 24];
+            unsigned char m = (1 << (k >> 1)) - 1;
+            run = (bits >> (34 - k)) & m;
             c = (bits >> (32 - k)) & 3;
-            run = (bits >> (34 - k)) & (unsigned char)((1 << (k >> 1)) - 1);
         } else {
             c = (bits >> 16) & 3;
             run = w;
@@ -76,8 +77,8 @@ int gr_render_rle(gr_render *r)
                 out[o++] |= c;
                 break;
             }
-            run--;
             x++;
+            run--;
         }
         if (run >> 2) {
             memset(out + o, fill[c], run >> 2);
@@ -102,12 +103,13 @@ int gr_render_rle(gr_render *r)
         if (x >= w) {
             x = 0;
             line++;
-            row += 0x168;
             if (line == (h + 1) >> 1) {
                 pos = r->slots.bottom;
                 bits = 0;
                 row = 0xb4;
                 n = 32;
+            } else {
+                row += 0x168;
             }
             o = row;
             if (n & 7) {

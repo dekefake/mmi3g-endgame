@@ -23,18 +23,17 @@ void gq_mb_pos(gq_ctx *d, int mb, int field, unsigned char **dst, int *ls, int *
 void gq_mb_pos(gq_ctx *d, int mb, int field, unsigned char **dst, int *ls, int *cs, int *top, int *x, int *y,
                int *w, int *f)
 {
-    __asm__ ("" : "+r" (top));
-    __asm__ ("" : "+r" (top));
-    if (__builtin_expect(!d->mbaff, 0)) {
+    int px, py;
+    if (!d->mbaff) {
         int n = gq_div(d->width, 16);
-        int px = mb % n * 16;
-        int py = mb / n * 16;
+        px = mb % n * 16;
+        py = mb / n * 16;
         *top = py;
         *ls = d->ls;
         *cs = d->cs;
-        dst[0] = d->plane[0] + py * d->ls + px;
-        dst[2] = d->plane[2] + (py >> 1) * d->cs + (px >> 1);
-        dst[1] = d->plane[1] + (py >> 1) * d->cs + (px >> 1);
+        dst[0] = d->plane[0] + d->ls * py + px;
+        dst[1] = d->plane[1] + d->cs * (py >> 1) + (px >> 1);
+        dst[2] = d->plane[2] + d->cs * (py >> 1) + (px >> 1);
         *w = d->width;
         *f = d->f1914;
         *x = px;
@@ -43,30 +42,29 @@ void gq_mb_pos(gq_ctx *d, int mb, int field, unsigned char **dst, int *ls, int *
     }
     int m = mb / 2;
     int n = gq_div(d->width, 16);
-    int px = m % n * 16;
-    int py = m / n * 32;
-    *top = py;
+    px = m % n * 16;
+    int ty = m / n * 32;
+    *top = ty;
     if (!field) {
-        py += (mb - m * 2) * 16;
+        py = ty + mb % 2 * 16;
         *ls = d->ls;
         *cs = d->cs;
-        dst[0] = d->plane[0] + py * d->ls + px;
-        dst[1] = d->plane[1] + (py >> 1) * d->cs + (px >> 1);
+        dst[0] = d->plane[0] + d->ls * py + px;
+        dst[1] = d->plane[1] + d->cs * (py >> 1) + (px >> 1);
+        dst[2] = d->plane[2] + d->cs * (py >> 1) + (px >> 1);
         *w = d->width;
-        dst[2] = d->plane[2] + (py >> 1) * d->cs + (px >> 1);
         *f = d->f1914;
         *x = px;
         *y = py;
         return;
     }
-    int p = mb - m * 2;
     *ls = d->ls * 2;
     *cs = d->cs * 2;
-    dst[0] = d->plane[0] + (py + p) * d->ls + px;
-    dst[1] = d->plane[1] + (p + (py >> 1)) * d->cs + (px >> 1);
+    dst[0] = d->plane[0] + d->ls * (ty + mb % 2) + px;
+    dst[1] = d->plane[1] + d->cs * ((ty >> 1) + mb % 2) + (px >> 1);
+    dst[2] = d->plane[2] + d->cs * ((ty >> 1) + mb % 2) + (px >> 1);
     *w = d->width;
-    dst[2] = d->plane[2] + (p + (py >> 1)) * d->cs + (px >> 1);
     *f = d->f1914 >> 1;
     *x = px;
-    *y = py >> 1;
+    *y = ty >> 1;
 }

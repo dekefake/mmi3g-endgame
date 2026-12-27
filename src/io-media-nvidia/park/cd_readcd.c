@@ -118,24 +118,24 @@ int cd_send_passthru(struct cd_drive *d) __asm__("FUN_080aae40");
 
 int cd_readcd(struct cd_drive *const d, unsigned int lba, unsigned int n, char *buf)
 {
-    unsigned int l;
-    unsigned int be;
-    unsigned int c;
+    unsigned int l, be, c;
     int r;
     int res;
+    unsigned char *cdb;
 
     __builtin_memset(&d->pt, 0, sizeof(d->pt));
     l = lba - 150;
+    cdb = d->pt.cdb;
     be = SWAP32(l);
     c = SWAP24(n);
     d->pt.cdb_len = 12;
     d->pt.dlen = n * 2352;
-    d->pt.flags = 0x200040;
-    d->pt.cdb[0] = 0xbe;
-    d->pt.cdb[1] = 4;
-    d->pt.cdb[9] = 0xf0;
     d->pt.cdb[2] = be;
     d->pt.cdb[3] = be >> 8;
+    d->pt.flags = 0x200040;
+    d->pt.cdb[9] = 0xf0;
+    d->pt.cdb[1] = 4;
+    cdb[0] = 0xbe;
     d->pt.cdb[4] = be >> 16;
     d->pt.cdb[5] = be >> 24;
     d->pt.cdb[6] = c;

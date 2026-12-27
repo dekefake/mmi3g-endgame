@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-cse-skip-blocks */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 
 struct NvAsfStream;
 struct NvAsfStreamVt {
@@ -48,9 +48,10 @@ struct CNvAsfParser {
 int CNvAsfParser::Seek(unsigned long long p)
 {
     int st = state;
+    int r;
     if (p == pos)
         return 0;
-    switch (st) {
+    switch (state) {
     case 0:
     case 1:
         return 0x8000000a;
@@ -64,29 +65,27 @@ int CNvAsfParser::Seek(unsigned long long p)
     default:
         return 0x8000000a;
     }
-    unsigned sz = min_packet;
-    if (!sz || max_packet != sz)
+    if (min_packet == 0 || min_packet != max_packet)
         return 0x8000000a;
-    unsigned long long base = data_start;
-    int r;
-    if (__builtin_expect(p >= base + 50, 1)) {
-        if ((flags & 1) || p < base + data_size) {
-            p -= (p - base - 50) % sz;
-            r = io->vt->seek(io, p);
-            __asm__ volatile ("" : : "r" (p));
-            st = 3;
-        } else {
-            if (p != base + data_size)
-                return 0x8000000a;
-            r = io->vt->seek(io, p);
-            st = 2;
-        }
-    } else {
-        r = io->vt->seek(io, p);
+    if (p < data_start + 50) {
+        r = io->vt->seek(io, data_start + 50);
+        if (r < 0)
+            return r;
         st = 3;
+    } else if ((flags & 1) || p < data_start + data_size) {
+        p -= (p - data_start - 50) % min_packet;
+        r = io->vt->seek(io, p);
+        if (r < 0)
+            return r;
+        st = 3;
+    } else {
+        if (p != data_start + data_size)
+            return 0x8000000a;
+        r = io->vt->seek(io, p);
+        if (r < 0)
+            return r;
+        st = 2;
     }
-    if (r < 0)
-        return r;
     state = st;
     pos = p;
     x32 = 0;

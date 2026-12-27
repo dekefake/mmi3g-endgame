@@ -20,28 +20,26 @@ extern const char gu_date_fmt[] __asm__("s_082bc998");
 struct gu_info {
     gu_str name;
     gu_str date;
-    unsigned long long mtime;
-    unsigned long long size;
+    unsigned mtime[2];
+    unsigned size[2];
 };
 
-int gu_path_info(const gu_str *name, gu_info *info) __asm__("FUN_0822af00");
-int gu_path_info(const gu_str *name, gu_info *info)
+int gu_path_info(const gu_str *const name, gu_info *const info) __asm__("FUN_0822af00");
+int gu_path_info(const gu_str *const name, gu_info *const info)
 {
     std::string path;
     if (__builtin_expect(gu_get_path(name, path) < 0, 0))
         return 0x8000000a;
     info->name = *name;
     struct stat st;
-    int r = stat(path.c_str(), &st);
-    if (__builtin_expect(r == 0, 1)) {
-        info->size = (unsigned long)st.st_size;
-        { int z_; __asm__ volatile ("" : "=z" (z_)); }
-        info->mtime = st.st_mtime;
+    if (__builtin_expect(stat(path.c_str(), &st) == 0, 1)) {
+        info->size[0] = st.st_size;
+        info->size[1] = 0;
+        info->mtime[0] = st.st_mtime;
+        info->mtime[1] = 0;
         char buf[16];
         strftime(buf, 16, gu_date_fmt, gmtime(&st.st_mtime));
-        { register __typeof__(info) info_h __asm__("r10") = info;
-        gu_str_assign(&info_h->date, buf);
-        }
+        gu_str_assign(&info->date, buf);
         return 0;
     }
     return 0x8000000a;
