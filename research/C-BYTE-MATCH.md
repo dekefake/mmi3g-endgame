@@ -13617,3 +13617,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   add #64,r7`), or a second load through `r0`: try `-fno-rerun-cse-after-loop` (or drop it) before touching the source, and
   recheck the rest of the class with it; a class that matched without the flag may match with it as well.
 - `(unsigned)(x >> 32)` leaves a `nop` behind the load for `unsigned long long`, none for `long long`.
+- A long member by member copy with `memcpy` calls and copy constructors between them is the implicit copy constructor: declare
+  the members and write `new (to) T(from)`. A load that is one instruction early there: that member is a struct with one `int`.
