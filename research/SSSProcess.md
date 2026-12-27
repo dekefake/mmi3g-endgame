@@ -44,10 +44,6 @@ About 250 functions outside this list are still in asm and untried (`out/build-h
 recognition service handlers (`080e963c`-`080f1aa4`), speech output (`080dab34`-`080e442c`), the StarRec session and
 lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`080cbd60`-`080d9d70`).
 
-- `uarSysCallPlayCallback` (`0809dcf8`, `uniaudioreader/`, between `uar_syscalls.c` and `uar_syscalls_wait.c`): 17 of
-  496 halfwords. The original stores the zeroed locals from two zero registers in another order, and has the list
-  element in r9 and `&msg->u.play.count` in r10 where the draft swaps them. Not moved by: all 60 declaration orders,
-  `for` against `while`, the order of the `count` and `virtualChannels` stores, `elem = 0` in both arms.
 - `uarLocal` (`080f9b18`, with inlined `uarLocalExistFiles`, `uarLocalInit`, `uarLocalPlay`, `uarLocalDeInit`; `play`
   is `struct uarPlay *const` in all of them): about 40 instructions of 840 once aligned, all from the counter of
   `uarLocalExistFiles`. The original compares it in r0 and stores it to its slot in the delay slot of the exit branch,
