@@ -706,6 +706,30 @@ static inline short absShort(short v)
     return v;
 }
 
+void CSensorPhalanx::UpdateLatAcc()
+{
+    float v = mState.Speed();
+    float s = mKalman.ScaleSum();
+    if (fabsf(s) < 0.1f || fabsf(v) < 0.01f)
+        mLatAcc *= 0.9f;
+    else
+        mLatAcc = (mLatAcc * 9.0f + v * s * 0.00485f) * 0.1f;
+    if (fabsf(mLatAcc) > 20.0f) {
+        Trace(4, "GyroKalman: Reset illegal mLateralAcceleration: %.1fm/s\262", mLatAcc);
+        mKalman.Reinit(0);
+    }
+}
+
+void CSensorPhalanx::UpdateTurn()
+{
+    float s = mKalman.ScaleSum();
+    float v = mState.Speed();
+    if (fabsf(s) < 0.1f || fabsf(v) < 0.01f)
+        md08 *= 0.9f;
+    else
+        md08 = (md08 * 9.0f + s / (v * 15.916f)) * 0.1f;
+}
+
 void CSensorPhalanx::Record(short time)
 {
     mRec.count2++;

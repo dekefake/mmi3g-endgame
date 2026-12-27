@@ -565,11 +565,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   117 halfwords longer than the original's 527: the keyword values live in stack slots and fr12-fr15 in another
   assignment (`factor` in fr12 in the original), and the polarity goes through a `CWheelPolarity` pointer
   (+0x4cc).
-- `CSensorPhalanx` (draft `src/ndr/park/SensorPhalanx.cc`): `UpdateTurn` (0x806fb1c) 89 of 96: the original saves fr12-fr15 and keeps
-  the scale sum in fr14 and `0.1f` in fr15 across the second `fabsf`, ours saves fr12-fr14 with the sum in fr12
-  (a `GyroKalman *` local and a named `0.1f` tried).
-  `UpdateLatAcc` (0x806f9e8): one saved register short, the same as `UpdateTurn` (the original saves fr12-fr15,
-  ours fr12-fr14); `GetSpeed()`, `/ 10.0f`, a `float *` and both arm orders tried. `SetGpsMsg` (0x806fca4) 0.66 alike: lat/lon read through a base at +0x274 (`GpsPos`), the
+- `CSensorPhalanx` (draft `src/ndr/park/SensorPhalanx.cc`): `SetGpsMsg` (0x806fca4) 0.66 alike: lat/lon read through a base at +0x274 (`GpsPos`), the
   rest is register choice and the early load of `m_x48`. `PrintCalib` (0x807038c): `double w` gives the dr14/dr12
   split, left is one callee-saved register (r12) the original uses more. `LoadState` (0x807062c, a
   `GyroKalman *` local, `mCalib`/`m14` stored last): the two `__fpscr_values` loads are scheduled ahead of the
