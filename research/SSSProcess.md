@@ -131,13 +131,6 @@ live length` from a `-dl -dg` dump.
   its `cpd` copy to `@(116,r14)` and keeps the addresses of `StarRec_BStrReadChar`, `itostr`, `strlen` and `strcat` in
   r13/r8/r9/r8; ours keeps `cpd` in r12 and reloads the first address, which moves every later frame offset by 4. The
   `\\` and `/` scan needs an `(unsigned char)` cast; the section length test is `if (n == 11) ... else if (n == 12)`.
-- `SAIP_SyncThread` (`08095158`): 746 of 1702, structure only. Helpers inlined: start message (data and reference
-  channel, four header setters each), recognition data, hands-free data (takes the 16 byte header the thread got from
-  `StarRec_CC_InputProcessing`), the `switch (saip->state)` over them, AMX packet reset and release, packet handling. The
-  inner loop is `do { ... } while (ret == 1 && more != 0 && last == 0)`. Left: the original has `saip`, `done` and the
-  overrun counter of the thread in stack slots 112 to 120 and gives every helper's `saip` copy a register; ours keeps the
-  thread's `saip` in r11 and spills the helpers' copies and results, eight bytes more frame. A parameter typed
-  `struct Saip *`, a `const` local, `while` and `for (;;)` loops change nothing.
 - `DSR_TextEnroll` (`08067f50`, 4 KB): a first draft has the calls in order and nothing aligned (2030 instructions against
   1995, a larger frame). GCC does not inline the tail helpers of that draft at `-Os` (they compile only with `always_inline`), so
   the original has the tail written out at each site, and its failure paths share exits (`SS_FreePath` and `DSR_ERROR`)

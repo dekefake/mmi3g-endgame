@@ -642,6 +642,7 @@
 080948d8 src/SSSProcess/saip/SAIP_DeInitHandle.c
 08094c84 src/SSSProcess/saip/SAIP_InitHandle.c
 080950c0 src/SSSProcess/SAIP_1179.c
+08095158 src/SSSProcess/saip/SAIP_SyncThread.c
 080960cc src/SSSProcess/saip/SAIP_ActivateSendRecogDataCB.c
 080967b4 src/SSSProcess/saip/SAIP_InitDevices.c
 08096900 src/SSSProcess/saip/SAIP_InitPdb.c
