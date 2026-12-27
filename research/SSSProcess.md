@@ -100,8 +100,10 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   declaration order. Only an extra store after it moves it.
 - `playerStartVoiceMemo` (`080628f4`): 424 of 588 halfwords; the instance takes r9 instead of r10 and the decoder name
   is not kept in r9. Tried argument orders and a struct by value.
-- `SSVERulePatternList_GetFileName4Rule` (`080703f0`): 283 of 356 halfwords; the original spills the rule name, file name
-  and dot index, ours keeps them in registers. Probably an inlined helper builds the "@voice:" name. `080706d4`
+- `SSVERulePatternList_GetFileName4Rule` (`080703f0`): written like its sibling below, with `list` not initialised: all registers and the
+  code after the prefix match, 16 bytes short. The original spills `dot` (slot 24) where ours gives it r8, and keeps
+  a second copy of the rule name in r10 while it builds the "@voice:" name. A later use of `dot` spills it; the copy is folded
+  by cse in every form tried (local, inline helper by value or address). `080706d4`
   (`LookUp4IncompleteEncodedVEPrompt`): 3 of 352 halfwords, the "@voice:" text is in r8 instead of r11 (greg allocates it
   after the 3 higher-priority pseudos with no conflict on r8/r9). Ruled out: non-mutated `baseLen`, top-level
   decls/inits, `addPrefix` inline helper, `strlen` arg order, signed `int` lens, string literal `"@voice:"`, `pfx`
@@ -224,7 +226,10 @@ live length` from a `-dl -dg` dump.
   `080dad38` (unpacks one coded frame into 29 `unsigned short` parameters with `080dad0c`) and its caller `080daef0`
   (decodes the frame through `081119e4`, `08112208`, `08111d1c` into 240 samples) sit outside those ranges but are
   the same decoder's entry: skip.
-- `SSDsr_RecogFromFile` (`080ea6c0`): down to 678 of 992 halfwords (`err = DsrF_RegisterCallbackEx(dsr->handle, 0, 0, 0)` fixes `mov r0, r12`; `dsr->recording = vqvFile` matches current `dsrservice.h`); remaining are `isVqvFile` spilled to `@(28,r14)` (36-byte frame), `header == 0` not cross-jumping into `fclose`, and `mov #24, r3` reload on `dataSize`. Ruled out: `err = DsrF_SetParam`, `isVqvFile`/`vqv` decl order, `SSDsr_CheckVqv` inline helper, `strcmp == 0` arm swap, `return err`.
+- `SSDsr_RecogFromFile` (`080ea6c0`): 3 of 1008 halfwords, size right: `isVqvFile = 0` is stored after the other zeros in
+  the original, before `msg = 0` in ours. Put last, `isVqvFile` gets r10 instead of slot 28: `err` (r10) must be live at least up to
+  it. What got it there: `int vqv` declared first but zeroed last, and in the byte swap of `dataSize` the two middle masks read into locals.
+  Ruled out: all 720 orders of the zeros, single compiler flags, an `err` test around `DsrF_StartRecog`.
 - Drafts with the calls in place but registers or loop shapes far off, by aligned lines: `DecoderAns_Decode` `080a1954`
   (134), `StarRecNet_Activate` `081023b4` (183),
   `Agenda_Push` `081131f8` (49, size right), `Chart_FindPath` `08113b40` (35, size right).
