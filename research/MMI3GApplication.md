@@ -4406,10 +4406,11 @@ Differences are the number of instructions of the best draft that differ.
   length, the third middle point adds `points[i + 1]` first, and the sums for `points[0]` go through an int (`pointX += y.truncated()`).
   Tried: the coordinates as a struct, an array, copies and references, by-value helpers, the sums reversed, `const` parameters, a shared
   loop counter, `truncated()` with a local, all the scaling orders, twenty single flags.
-- `CG3DRectangleSet::edgeCollapse` (08d0c410), loop structure: two index loops around `adjacentEdge((*this)[i], (*this)[j])` with
-  `(*this)[j]` evaluated first; a collapse jumps back to the first loop, and the end keeps `mov #1,r1; tst r1,r1` of the outer
-  `do while`. The four cases match (cases in the order top, bottom, left, right; two pixels, the merged rectangle, remove i, remove
-  j or j - 1, insert). Tried: a flag as bool, int and char in both senses, in the loop conditions and as breaks, recursion.
+- `CG3DRectangleSet::edgeCollapse` (08d0c410): everything matches except the flag of the inner loop, which is in r13 for the guard of
+  the loop (ours r1), and the `mov #1,r1; tst r1,r1` of the outer `do while` (ours folded). Shape: `isDone` tested by
+  `do while (!isDone)`, per `i` an `int found = 0`, the inner loop `!found && j < m_count`, `i != j` around `const CG3DRectangle &other =
+  (*this)[j]` and the edge, each case ends with `goto` past both loops. Same with an inline helper that returns. Leaving by `break`
+  gives r13 but keeps the tests of the flag. Tried: flags as return values, one flag for both loops, the flag outside the loops.
 
 ## Map viewer value types and proxies (0x08d20000-0x08d3ffff)
 
