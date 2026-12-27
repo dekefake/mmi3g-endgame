@@ -14273,3 +14273,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A chain regrename leaves alone in the original but renames in ours** is live out of its block there. If it sits in an argument
   register (r5-r7) of the next call, that call takes it: `SetStride(d->stride, d->cstride)`, not `Reset()` (`nv_h264_decode_c_alloc.cc`).
   Registers the later picks avoid, although free in ours, are the hint. Check virtual calls first, their arguments are guesses.
+- **A 64-bit copy whose schedule and later picks fit no statement order may be two word members**, `cur.lo = start.lo; cur.hi = start.hi;`.
+  A DImode reload needs a register pair, which changes the spill register rotation for the whole function, so even earlier insns
+  move. The word types then steer the schedule: the word stored late must not share an alias set with the loads after it
+  (`unsigned long lo; int hi;`, `nv_dev_fwd28.cc`; 95 to 0, and its twins with it).
