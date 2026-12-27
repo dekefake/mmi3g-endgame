@@ -413,11 +413,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   zero in the second call. `-fno-if-conversion2` leaves 2 of 72 (the load order), `-fno-crossjumping` only the merged
   epilogue: the epilogue has to be in both division blocks when sched2 runs. Division, result and inline-helper
   forms tried.
-- Tokenizer (`src/ndr/park/tokStrings.c`): `tokQuoted` (0x8081258): 44 lines off, 152 of 184 halfwords. An early return for the
-  empty buffer gives the first quote scan as in the original, and `mPos++` in every `case` the per-case tails. Left is the main
-  loop: the original loads `mBuf` and `mPos` again for the quote test and stores the tested zero to `mValid` at the exit, ours
-  keeps the loop test's loads. `do`/`while` under an `if` reloads but loses the tails; `for (;;)`, `continue`, an inline end
-  test that clears `mValid` and single flags tried.
 - `GpsNormalizer::navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
   keeps the largest residual instead of vdev-flexgps' median and counts `m_satCount` per channel): block order
   and every instruction of the loop match when each quality byte goes through an `int` local (with `-funswitch-loops`). Left: the

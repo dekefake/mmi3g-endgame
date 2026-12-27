@@ -14746,3 +14746,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A call's address loaded twice, or a value and that address sharing no register, because a parameter lives up to its argument move**: the
   parameter was copied early by an inlined helper with an out parameter, `int bits = encodeId(&v, id); bitPut(&w, v, bits);` with `*out = id;` ahead of
   the test (ndr's `CDrLogCodec::Begin`, 48 to 0). Try pointer, reference and return-value helpers for any local a block computes.
+- **Reading a copied loop header** (ndr's `tokQuoted`, 152 to 0). Work from the block copies and the register picks, not from the diff:
+  - `bra L; tst rN,rN` with `L` at a lone `bt` means the test and the branch are in different blocks. Crossjumping (before renaming, no minimum length)
+    merged only the `bt`, so an insn stood between the two on one path: an assignment behind the test, hoisted over the branch
+    by if-conversion (`n = 0; if (!c) goto fail; esc = 0;`, not `n = 0; esc = 0;` ahead of it).
+  - The fields read again after a store in a copied block mean that bb-reorder made the copy; written twice in the source, cse would reuse them.
+  - bb-reorder's trace ends ahead of any block of several predecessors that is no longer than a far jump (22 bytes with PIC), and it copies that block later.
+  - The rename picks go up through the unused registers in RTL order, so they date a block: `return dst` picked the register between the loop's
+    header and its body, so its label stood there (`goto loop; end: ...; return dst; loop: do {`).
