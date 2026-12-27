@@ -13609,3 +13609,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`if (o) return 1; return 0;`), whose labels end cse's block before jump threading removes them. Object addresses are then
   recomputed too; sweep a `T &r = obj;` reference against the object itself per use (`CHddMgrJob::setDebugMode`, 24 to 3), and two
   constant stores through an inline `clear()` with `&obj.first` as the argument move a stack adjustment (3 to 0).
+- An object's address formed again in the last arm of a chain and after it, with the tested register stored as the zero: the
+  arms are separate `if`s on the same value (threaded into a chain after gcse) and the last one stores the value itself
+  (`if (!status.m_units) progress.m_percent = status.m_units;`, `CGMmeRipImpl::onCopyStatus`).

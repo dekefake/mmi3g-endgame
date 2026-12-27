@@ -3466,12 +3466,6 @@ Parked:
 
 ## MME ripper and folder jobs (`mme/`), 0x83d0000-0x83effff
 
-- `083d831c` (`CGMmeRipImpl::onCopyStatus`): one place differs. The last branch, `else if (status.m_units == 0)
-  progress.m_percent = 0`, and the `updateProgress` argument compute the address of `progress` again from `r14`; ours
-  reuse `r8`. A separate `if` after the chain fixes the argument only. Ruled out: `switch`, `goto`, pointer, reference and
-  inline-function forms, `progress` at function scope, `noRipProgress` copy, strict aliasing, gcse and cse flags.
-  Also ruled out: storing `status.m_units` in the last branch, reference locals for the last store and the argument,
-  `progress` declared after the first store, a `volatile` pointer (128 instructions).
 
 ## Bluetooth call handler
 
