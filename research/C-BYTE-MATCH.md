@@ -14528,3 +14528,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `tst rN,rN` in the delay slot of the branch that skips a loop body's `result = …`: the loop condition starts with the
   result (`!result && i < count()`), not an `if (result) break;`. Float parameters among integer ones show their place only by the
   order of the entry moves, since they use their own registers.
+- **A call-saved register is pushed but never used**: a pseudo that equals the frame pointer (`int *length = size;` with `size` the
+  address of the first local) got the register, then reload replaced its uses by `r14` and the copy was deleted. Give the inlined helper a
+  second pointer to the local.
