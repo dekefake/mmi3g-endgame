@@ -13583,3 +13583,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   Set before them it is allocated later and all saved registers rotate.
 - An argument computed ahead of the jump of an earlier `a ? b : c` argument, in place (`shld r9,r5`), is an inline helper that takes the
   variable by reference and changes it: `toShade(distance)` with `distance *= 32; return distance;`.
+- A store at `@(base,index)` followed by `base + index + 1` computed anew is a byte pointer with the offset in a variable: `position = i * 3;
+  bytes[position] = a; write(bytes + position + 1, b)`. With `items[i].m_a = a` the address is computed once and cse shares it.
+- A loop test that the firmware repeats although the branch before it proves it: write the two comparisons in opposite order
+  (`if (!(count > written)) return 1; ... while (written < count)`), then cse does not see that they agree.
