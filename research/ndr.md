@@ -542,10 +542,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `GyroKalman::Print` (0x8075004, draft `src/ndr/park/GyroKalman.cc`, the `SOP CPGYRO3` dump with 13 varargs): 187 of 228; the
   original computes the heading before lat/lon, switches `fpscr` around each conversion and jumps over the body
   with `bra` (its body is out of `bf` range) where ours returns inline; argument locals make it worse.
-- `main` (`0x80432c0`): structure matches (the loop exits `break` to one shared tail, `if (gCreateLink == 0) goto
-  skip;` keeps the symlink block inline), 144 of 338 halfwords differ, all regrename register choices from the two
-  `debugPrint` calls on (`r6`/`r0` in the original, `r10`/`r6` ours). Local copies of the arguments and `if`/`else`
-  calls instead of the `?:` did not change them.
 - `getTime` (`0x804370c`, qtime `nsec` divided, `ClockTime_r` fallback; draft `src/ndr/park/getTime.cc`): 39 of 72,
   5 lines, all order. The original has no `mov #0,r7` moved up into the first `bt.s` slot and loads `ns` before the
   zero in the second call. `-fno-if-conversion2` leaves 2 of 72 (the load order), `-fno-crossjumping` only the merged
