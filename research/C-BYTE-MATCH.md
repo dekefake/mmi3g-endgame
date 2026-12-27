@@ -15903,3 +15903,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   that keeps its own -1 register. The rest is statement order, and it can be read off: stores through `@(r0,this)` are a chain in source order, the others are
   free until sched2, and which of two constants or bases gets r3 follows from live lengths (`-dl`): move the group that shortens the wanted one
   (`CISLitIterator::CISLitIterator`, 20 to 0).
+- **A zero-extended 32-bit factor and a 64-bit constant swap register pairs in a product**: the 32-bit factor is a `const unsigned &` parameter of an inline
+  helper (`multiply(const unsigned &count, const unsigned long long &factor)`). By value, or widened to 64 bits first, gives the other order
+  (`CHBDateAndTime::set`).

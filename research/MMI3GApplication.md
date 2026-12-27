@@ -3122,9 +3122,6 @@ Parked:
   `remainder(local, 1000000)` before `seconds = local / 1000000`. The firmware keeps a second copy of `zone` in `r6`.
   An inline helper that takes `(total, hours &, minutes &, seconds &)` gives the spilled addresses of the bytes. Ruled out: about 80 forms of the
   divisions, helpers and locals, and 900 forms of the zone product.
-- `08c7c970` (`CHBDateAndTime::set(date, time, zone)`): 11 instructions, register names only (8 with a u64 day count).
-  The body is `daysOfDate(date) * microsecondsPerDay + time.toMicroseconds(zone)`. Ruled out: inline and reference
-  multiply helpers, locals, operand order. Read from the dumps (draft `out/drafts/08c7c970.cc`, 22 lines): the firmware has the zero-extended day count as a 64-bit value in r1:r2 and the constant in r3:r4 (so `mov r8,r4` waits); ours leaves the day count to global (r6:r7) after local gave the constant r1:r2. Ruled out besides: signed 64-bit, the product in a local, the sum in two statements.
 - Not functions of their own: `08c74f84`, `08c77fd4` and `08c7d6e0` are static-init glue. The bodies layout starts three
   character comparers four bytes late: `08c7a19c`, `08c7a1b2` and `08c7a1de` should be `08c7a198`, `08c7a1ae` and
   `08c7a1da`.
@@ -3727,7 +3724,7 @@ Differences are the number of instructions of the best draft that differ.
   firmware keeps the position in `r13`/`r11` and both fixed y values in `r12`/`r8`, and spills the entry pointer and both bit
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
-- Swept without a match over `08c7c970`, `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
+- Swept without a match over `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
   `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
 - `08d57f54` (plots a `CGManeuverTile`): 7 lines, one thing. For the slip roads the firmware loads `m_streets` and `m_nodes` for the end
