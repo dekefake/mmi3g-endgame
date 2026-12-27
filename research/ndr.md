@@ -532,11 +532,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   plausibility check) 535 of 558 on a first draft: same blocks, but ours shares one `return 0` epilogue where the
   original has three, has three more `fpscr` switches and keeps `c0` in r9 instead of r10.
 - `CSenGps` drafts in `src/ndr/park/SenGps.cc` (it carries `SenGps.cc`'s declarations):
-  `Handle` (0x807c38c, routes a message: type 5 text through `CNmeaOut::Parse` 0x807cba4, the GPSB parser and the
-  SIM commands, then types 4/21/28 into a type-23 `GpsData` message copied to the output, type 5 to
-  `KalmanCommand`; returns the message to send or 0) 311 of 320: the head is `if (t != 5) Nmea(); if (t == 5)`;
-  the original saves r12 as well and places the type-5 `KalmanCommand` block right after the dispatch, ours last
-  (`switch` and `else` forms tried). `KalmanCommand` (0x807be68, the `KALMAN INIT` keywords into the sensor's
+  `KalmanCommand` (0x807be68, the `KALMAN INIT` keywords into the sensor's
   `GyroKalman`, then the SR, sensoric-direction and temperature-calibration commands) 619 of 644 on a first draft,
   117 halfwords longer than the original's 527: the keyword values live in stack slots and fr12-fr15 in another
   assignment (`factor` in fr12 in the original), and the polarity goes through a `CWheelPolarity` pointer

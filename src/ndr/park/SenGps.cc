@@ -86,68 +86,6 @@ extern int gNmeaState __asm__("d_0809a8b0");
 extern int *gNmeaStatePtr __asm__("d_0809a8ac");
 void SetNmeaState() __asm__("FUN_0807c610");
 
-NmeaMsg *CSenGps::Handle(NmeaMsg *m, int n, NmeaMsg *out)
-{
-    if (m->type != 5)
-        Nmea(m, n);
-    if (m->type == 5) {
-        Parser p;
-        NmeaMsg tmp;
-        int len;
-        tokInit(&p, m->data(), 0);
-        p.expect("~");
-        if (mOut.Parse(&p, &tmp, &len)) {
-            *m = tmp;
-            m20c = 1;
-            Nmea(m, len);
-            if (m->type == 26)
-                return 0;
-        } else {
-            GpsbData g;
-            if (mNorm.parseGpsb(&p, &g)) {
-                if (m20c == 0) {
-                    out->type = 24;
-                    *(GpsbData *)out->data() = g;
-                    return out;
-                }
-            } else if (SimCommand(&p)) {
-                return 0;
-            }
-        }
-    }
-    if (m->type == 4) {
-
-        GpsMsg r;
-        r.type = 23;
-        if (!gpsNmea(&mNorm, m->text, &r.d, m->len))
-            return 0;
-        if (mNorm.m_x200 == 0)
-            SendSats(&r.d);
-        return (NmeaMsg *)Copy(&r, sizeof r.d, out);
-    } else if (m->type == 21) {
-        GpsMsg r;
-        r.type = 23;
-        if (!mNorm.parseUbx((const UbxFrame *)m->data(), &r.d, 0))
-            return 0;
-        SendSats(&r.d);
-        return (NmeaMsg *)Copy(&r, sizeof r.d, out);
-    } else if (m->type == 28) {
-        GpsData d;
-        convertV1(m->data(), &d);
-        GpsMsg r;
-        r.d = d;
-        r.type = 23;
-        return (NmeaMsg *)Copy(&r, sizeof r.d, out);
-    } else if (m->type == 5) {
-        Parser p;
-        tokInit(&p, m->data(), 0);
-        p.expect("~");
-        KalmanCommand(&p);
-        return 0;
-    }
-    return m;
-}
-
 int CSenGps::KalmanCommand(Parser *p)
 {
     char buf[0x100];
