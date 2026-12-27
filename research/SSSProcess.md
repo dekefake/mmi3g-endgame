@@ -185,4 +185,3 @@ live length` from a `-dl -dg` dump.
   declaration, statement and helper parameter orders.
 - `SpeakerStats_Adapt` (`0810bd30`): size right, registers differ (554 aligned). The original has the offset pointer in
   r11, `score`, `ret` and the line pointer in r12, the shift in r7 (ours r5) and the line in r6.
-- `080d5784` (14712 bytes, spell matcher): untried.

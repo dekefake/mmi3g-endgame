@@ -14363,3 +14363,16 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - Parameters stored to the frame late, after the first loads through them (`mov.l @(16,r5),r12; ...; mov.l r5,@(4,r14)`), and
   frame slots in parameter order: the rest of the body is an inlined function with its own copies of the parameters. The loop label
   starts a new cse path, so the copies survive there and carry few references (`starrec/Scores_Accumulate.c`).
+- Large GCC 3.4 functions (`Spellm_Load`, 14 KB): registers far away from a difference follow from which variables are
+  shared. Try both ways for every loop counter, `ret` and temporary: one variable for several loops has more references
+  and a higher priority; a loop with its own variable frees the register. A scratch use of a loop counter
+  (`n = room; if (n < num) num = n; for (n = 0; ...)`) and one `unsigned char byte` for the four bytes of a read macro
+  were the last register swaps.
+  - `x = 0; if (c) x = a[i];` leaves one label where `c ? a[i] : 0` leaves two, so cse carries a constant (a struct
+    offset) past it.
+  - `add #-1; and #1; tst` on a flag is `(flag & 1)` of `flag = v != 0`; `|| (char)b == 0` keeps the second test of an
+    `||` a branch of its own, a plain `|| !b` is merged into one `or`.
+  - A lone wrong branch target (`bf.s` to the reload of a value instead of past it) is reorg filling the slot from the
+    other side, decided by `REG_BR_PROB`. After jump threading that is 0 when the block's frequency (`-dC` dump) is
+    too small; a predictor note upstream changes it: `if (++n < 4) continue; break;` in a loop for the `for` form,
+    `return ret` for `return 4`. Compare raw bytes, not disassembly with masked branch targets.
