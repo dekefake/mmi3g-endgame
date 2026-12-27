@@ -601,5 +601,3 @@ it scored nothing; it was not started this round.
 - 08048b0c is a PLT-style jump stub, not C.
 - 08082858 (Ghidra flow with offset accessor macros, C in out/wip/ns6/e8082858.c): 1802 aligned lines differ, same frame 0x9bc; a
   `result` variable did not move it, the case bodies are still in Ghidra order.
-- 08081380 (Ghidra flow with offset accessor macros, C in out/wip/ns6/d08081380.c): 1861 aligned lines differ; frame 0x2b8 against
-  the original 0x2a8, a pinned `result` variable did not change it.

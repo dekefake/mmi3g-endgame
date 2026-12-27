@@ -61,6 +61,7 @@
 0804e30c src/PSSBSSProcess/sVCard_DASetEventDest_callDataCompFunc.c
 08056cb4 src/PSSBSSProcess/sPhonebook_BckGrndDwnldStorage.c .rodata=08250070
 08064738 src/PSSBSSProcess/sDataAccess_Common_RespCB.c
+08081380 src/PSSBSSProcess/sDeviceData_ProcessDownload.c
 08094920 src/PSSBSSProcess/SMS_GcfMsgMgr_Call_DeleteEntryCB.c
 0809c2c4 src/PSSBSSProcess/sVCardDyn_Send.c
 080a7354 src/PSSBSSProcess/MtagPlugin_Exec.c
