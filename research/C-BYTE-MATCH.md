@@ -15045,3 +15045,5 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   for a late `T(0, 0)`: an inline helper with an `int` parameter got 0 earlier (`selectConfiguration(0)`).
 - **The same small statement in two arms with the same reload register** (`mov #1,r1; or r1,r6` twice, ours r1 then r2, and every later
   reload shifted): one statement behind `if (a ? b : c)`; the compiler duplicated the block (`scoutRebuildQueue`).
+- **The same formula in two arms, one loading an operand only after the first product**: not one helper called twice. The arm that loads
+  everything first is the helper with the values as parameters, the other is the expression written out (`scoutUpdatePriority`, 17 to 0).
