@@ -13815,3 +13815,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - An operand read through an inline accessor is loaded before one read as a member: `a.m_x - b.x()` loads `b` first, `a.m_x - b.m_x` and `a.x() - b.x()` load `a` first.
 - Two tests that GCC folds into one `or` (`c && !d`) stay separate branches when each goes through an inline that branches and returns `char`
   (`static inline char isUnset(int v) { if (v) return 0; return 1; }`).
+- **Which copies of a struct are 64-bit (GCC 3.3 sched2, strict aliasing)**: in `a->p = b.p; a->n = b.n; a->q = b.q;` a load that moves
+  above an earlier store has another type than that store. A 64-bit source field read into a 32-bit one moves; a 32-bit one waits.
