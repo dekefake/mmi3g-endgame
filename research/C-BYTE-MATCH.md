@@ -15277,3 +15277,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   another zero. A plain `unsigned` that is only stored to the struct at the end lets that test reuse the variable itself.
   The other way round, a result kept in a frame slot and read after the destructors is the struct.
   (`CPNavDBChecker::errorBits`, 34 to 0)
+- **Two parameters swapped while each looks symmetric**: change the statements of the *other* parameters one at a time. A value taken
+  through a local first (`const int shortWave = frequencySW; m->f = shortWave;`) moves that load ahead of the object's pointer
+  load and shifts the ranks of parameters it has nothing to do with. (`CTunerProperties::statusLastSituation`)
