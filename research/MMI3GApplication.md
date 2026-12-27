@@ -3917,6 +3917,7 @@ Differences are the number of instructions of the best draft that differ.
 
 ## Navigation device controller (0x8d70000-0x8d9ffff, `nav/CGNavDev*`)
 
+  Also ruled out: a single result variable with one exit.
 - Parked:
   - `08d968a0` (`CGNavDevLIPrepareRouteSM::prepareNextPoint`): 626 against 624. In the waypoint branch the firmware keeps the address of
     `FUN_0855e064` in `r8` from the test on and uses it in both "Waypoint needs Details" requests, ours loads it again. Ruled
@@ -4127,6 +4128,9 @@ Parked functions, each complete in logic; the number is the differing lines.
   zero into the low half of the known 32-bit one. A dead `if`/`else` on a variable that is set to 0 again after it gives the exact order
   with `m_ec = 0`, but the zero is then set twice, its range doubles and r8 and r9 swap. Ruled out: 16-bit locals before `m_178 = 0`,
   stores through inline helpers by value, by reference (a stack slot) and with a null check.
+  Closest shape since: a dead `if`/`else` on a variable used further down (`size`) between the two stores, and one `int zero` for all 32-bit stores. The
+  16-bit zero then has its own register, but `add r10,r6` is a slot late and the second `m_viewport = 0` loads a zero of its own (7 lines). With `zero`
+  there too, its range is 120 insns, 112 or less would keep r8. Not enough: 12 cheaper conditions, ternaries.
 - Parked: `080be87c` (`CGMapJVRenderer` constructor `(provider, client, name, kind, display, configurations)`: three spots left. The timer's
   listener argument stays in r0, ours goes straight to r5; the 3 for `m_mode` is loaded after the first zero store; the shift count in
   `getViewport` is in r0, ours r2). Found: `m_size` and the word at 0x9e8 are surfaces with the constructor `08d0678c`, the flags at
@@ -4825,6 +4829,7 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
   reading `m_ahead[i - 1].m_point.m_x` ahead of `if (i > 0)` does (8 lines, the load is then too early), so does dropping
   the hoisted `result = 0` of the second `return 0` (which the firmware has). Ruled out: print helpers, `last` pointers,
   other forms of the limit, of the early returns, of the offset and of the last test.
+  Dead conditionals in the loop that read any field of `m_ahead[i]` or `m_ahead[i - 1]`, at five places, change the reduced pointers but not the swap.
   Draft: `out/drafts/082b0e78_wayPointUpdate.cc`.
 - `0827659c` (`xacReadTmcInfo`, the reading of a traffic location), 1073 of 1081 instructions, 62 lines differ: in the plain
   half the shared result sits in `r3` (firmware `r1`, which then fills the delay slots with `mov #-1,r1`), because
