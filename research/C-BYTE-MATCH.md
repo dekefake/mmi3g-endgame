@@ -15224,3 +15224,19 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Two callee-saved registers saved, never holding anything visible**: a 64-bit variable lived there. `hi = x64 >> 32` on a zero-extended
   value becomes 0 only after global allocation, and the later passes drop the pair. Find the kind of value first with a placeholder
   (`__asm__ volatile ("" : : "r" (q))`), then look for the C that needs it (io-media-nvidia `FUN_081505c0`, 57 to 12).
+- **`x & mask` with the mask in `.rodata` between the strings of the neighbouring functions**: look at 8 bytes there. A zero word behind it makes it a
+  spilled `long long` literal (`inode & 0xff000000`), not a `const` variable; written as a variable no form gives the firmware's registers.
+- **Block order nearly right, frequencies a few units off in `.bbro`**: bbro rotates a loop only when its back edge has more than 4/5 of the header's
+  frequency and sorts traces by frequency, all in integers scaled to the hottest loop. A different form of an unrelated loop then moves blocks elsewhere.
+  Compare the `Trace` lists of the two closest variants and sweep equal forms of the hottest loop: `if (busy) { ...; continue; } waited = 0; break;` instead of
+  `else { waited = 0; break; }`, and `if (n != 0) do { } while (n != 0);` for `while` (multicored's `io_write`, 34 to 0).
+- **The wrong variable is spilled to the stack**: global-alloc ranks by `log2(refs) * frequency / live length` (`.lreg` lists them). `return ret;` instead of
+  `return -1;` in an error arm emits the same `mov #-1` but drops the negative-return prediction, which shifts all frequencies in front of it.
+- **An arm that leaves a loop sits at about 50% in the firmware (inline, or first in the out-of-line blocks) and ours at 1-2%**: predict.c skips the
+  loop-exit heuristic for a branch whose arm holds a C `continue`. Write the other arm as `if (!x) { ...; continue; } y; break;` in a `while (count < 3)`
+  loop, though the `continue` at the end of the body looks redundant (multicored's `send_loop`, 187 to 0 with the wrap step below).
+- **One scratch register rotates (`r1` for `r2`) at call addresses in the arms**: reload hands out spill registers in the fixed cycle r0, r1, r2, r3 along
+  the insn chain, so the register tells the order of the arms when reload runs. loop.c moves the arms that leave a loop out in source order; reorder
+  the exits (`if (n < 0) {...} if (n != 0) {...} else {...}`) instead of working on the registers.
+- **A long loop step in a `for` increment**: an inline helper that returns the new index gives other registers than the statements written out. Put them
+  behind a `next:` label at the end of the body when an inner loop already jumps there.

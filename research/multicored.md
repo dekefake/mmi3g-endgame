@@ -42,26 +42,8 @@ Halfwords that differ in brackets.
   and `buf->used = ret`. The registers say that the success path went back to the loop test until after the allocation: with an opaque `if (x) goto
   again;` behind the last print the unlock address loses its register as in the firmware. `n` also needs one use more (it ranks ahead of `ret`),
   so that test is probably on `n`. No test that folds that late was found (`n >= 0`, `n > 0`, `!ret`, `tries = 0`, a flag).
-- `io_write` `08050720` (2816 bytes, 983 halfwords at 2656 bytes): entry, dispatch and the main loop have the firmware's
-  code; the shared `nbytes` exit sits before the loop body in the firmware and at the end in ours, which shifts the rest,
-  and the `i + 1` of the session parse loop is spilled in the firmware. Needed: `data`, `conn`, `nbytes` first and the
-  parse pointer last in the declarations, a `goto` from the closed level to the last exit, `waited = 0` in both lock
-  arms, `total == 0` tested first. Ruled out: about 200 forms of the parse loop.
-- `send_loop` `08043a40` (170, exact size): the `events & 0x1000` arm with `pending[i] = 0` sits out of line behind the `NOT TIMED OUT`
-  arm in the firmware, the `n < 0`, `n == 0` and `switched` blocks stand in another order, and one scratch register rotates. Needed: the
-  success arm of the lock ahead of the error, the `ETIMEDOUT` test inverted, `n = 0` in the declarations (it gives the entry stores), the
-  wrap step in the `for` increment, the `conn->state == 1` test nested, the `sock` advance arm first, `switched` tested first with
-  `if (++count < 3) continue; break;`, `NO CLIENT` last. Ruled out: all exit forms, nestings and outer arm orders, eight forms of the
-  last arm with seven escape tests and four `switched` tests.
-  Behind the function the firmware has `n < 0`, `n == 0`, `switched`, the two lock failures and the escape write failure, each
-  by itself; ours joins `n == 0` with the escape failure (the unlock address is in one register for both, `r2` and `r1` in the
-  firmware) and has lock failure, `n < 0`, the `0x1000` arm, `switched`, lock failure. Also ruled out: `NOT TIMED OUT` as the first arm
-  (297), the `0x1000` test inverted with its arm last in the loop (299), the arm as `if`/`else` ahead of one `break` (no change), a
-  `do`/`while (count < 3)` loop (622). Draft `out/drafts/multicored/send_loop.c` (208).
-  In the frequencies of `.31.bbro` the `0x1000` arm needs about 50%, ours is a loop exit with 2%. Also ruled out: every mix of `break` and
-  `goto` (behind the loop or to the next connection) for the exits, `count = 3` or a flag instead of the `break`, the arm
-  joined with the `count >= 3` test, `switch`, a `do {} while (0)` around it.
-  Closer (51 aligned lines off, was 144): `n == 0` as its own exit, `if (switched) { switched = 0; goto next; }`, then `if (!(events & 0x1000)) { count++;
-  pending[i] = 1; } else pending[i] = 0; if (pending[i]) { if (count < 3) continue; } break;`: the test behind the arms puts the `0x1000` arm where the firmware
-  has it, but stays in the code. Needed: a test there that goes away after the branch probabilities are set. Ruled out: a flag variable, `count`, dead
-  stores, `goto` into the `NOT TIMED OUT` arm, `do`/`while` conditions, `__builtin_expect` on every condition.
+  Per aligned line the written-out form with `for (; tries > 0; tries--)` is still the closest (71 of 354). Also ruled out (6600 forms, none better): the
+  retry as a label with `goto`, `do`/`while`, `for (;;)` and `while (tries > 0)` with `continue` (the forms that settled `send_loop`), an explicit
+  `sync` pointer, the buffer and `used` tests inverted or nested, `tries = 0; continue;` as the success or error exit. `i` reaches `r14` only
+  with the `!active[i]` test ahead of the retry loop, but the firmware repeats that test on every try.
+  Inline helpers that return a status for the locked part or the whole retry (960 forms) are much further off.
