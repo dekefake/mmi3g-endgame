@@ -237,7 +237,6 @@ park fpga_read_pnp_config
 park fpga_ctx_blit
 park fpga_2dengine_init
 park fpga_2dengine_draw_aa_line
-park fpga_3d_set_tex_image
 park clip_edge 0000c040 248
 park fpga_3d_draw_triangle
 park fpga_3d_draw_points

@@ -30,9 +30,6 @@ with firmware asm for what is not in C yet.
   `engineColor[1]` is computed. Pointer, index and increment forms and the place of the `engine` load were tried.
 - `fpga_2dengine_draw_aa_line` (engine2d.c): 752/752 bytes, 8 halfwords in the steep branch: place of the 0x8000 load before
   the direction test. Statement orders and separate variables for the offset were tried.
-- `fpga_3d_set_tex_image` (texture.c): 748/748 bytes, same instructions: the original places the final `fpga_3d_imagecopy` call
-  right after the tests of `image` and the level buffer and the return at the end, the C version the other way round.
-  Combined, nested, inverted and `goto` forms of the tests and of the palette block were tried.
 - `clip_edge` (prim.c, static): 248/248 bytes, 14 halfwords: only the registers of the four coordinates. All load orders,
   declaration orders and formula forms were tried.
 - `fpga_3d_draw_triangle` (prim.c): 1088 for 1160 bytes. Same steps; the original keeps `head`, `count`, `used`, `first` and
