@@ -13528,3 +13528,15 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   return r < 0; }`. The inlined comparison goes through `>> 31`, and combine turns it back into `cmp/pz` where the shift count is not shared.
 - **Right shape, but a variable loses its register to a neighbour**: look at its reference count in the `.lreg` dump. The priority has a
   `floor(log2(refs))` factor, so `x = a; x += b;` instead of `x = a + b` can lift it over 16 or 32 (io-media-nvidia's `Deliver`).
+- **Registers rotate from some block on, though everything before it is identical**: regrename numbers the blocks in source order, so a block
+  laid out further down may come first in the source. See which registers the original avoids there, find the block that uses them and move it up:
+  `if (!a || b < 0) { reset } else { work }` instead of the reverse. It matched io-media-nvidia's `nvma_obj8_step_a` after eleven rounds.
+- **A member function whose `this` lives in another register or slot**: write the free function's first parameter as `T *const p` (`this` is
+  read-only), in inline helpers too, or declare a real member with `__asm__("FUN_...")`.
+- **Stack slots in another order**: slots follow the pseudo numbers, so declare a variable where it is first used when an address computed by an
+  earlier call has the lower slot, and at the top (`int r;`) when the variable has it (io-media-nvidia's `nv_mpa_src_probe`).
+- **SjLj `call_site` stores**: one missing before a call means the callee is `throw()` (nothrow `new[]`); an extra one between two calls of the
+  same region means a label between them, as an inline helper with an early `return` leaves.
+- **Loads and stores in another order that no statement order gives**: sched2 follows the alias sets. Try `long` against `int` fields, a
+  virtual base or `-fno-strict-aliasing`.
+- **An exception table that starts unaligned** follows its predecessor from the same source file: put both functions in one file.
