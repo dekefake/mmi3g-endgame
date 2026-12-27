@@ -13602,3 +13602,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`unsigned`, not the `unsigned short` of the result; `CDTCPJob::sourceKey`).
 - A member's base address (`this + 444`) kept across a one-armed `if` whose other `this + K` and zeros are formed again after it:
   `-fno-cse-skip-blocks` plus `State &state = m_state;` ahead of the `if`, the member with its own inline constructor and `reset()`.
+- Two long-lived pseudos swapped where one is the register of a known zero: `m_errors = CDBErrorBits(); m_errors.m_bits = 0;`
+  (an extra dead struct copy ahead of the store) plus `const T &x = list.at(0);` before the assignment
+  (`CPNavUpdateCtrl::adjustPathToCheck`, 8 to 0; both were needed).
