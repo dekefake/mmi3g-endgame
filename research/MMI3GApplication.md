@@ -4123,6 +4123,10 @@ Parked functions, each complete in logic; the number is the differing lines.
   appears when `m_178 = 0` comes first in the source and a label lies between it and the clear of `m_ec` (a one-pass `for` around either store); then
   cse does not reuse the int zero, but `add r10,r6` comes a slot late and the later `m_viewport = 0` loses `r8` (7 lines). Ruled out: an inline
   wrapper of the lookup that clears its output, a short local for the zero, 126 combinations of loops, references and orders.
+  Third round: the scheduler sees the two stores as dependent, so `m_178 = 0` does come first in the source, and cse must not turn the 16-bit
+  zero into the low half of the known 32-bit one. A dead `if`/`else` on a variable that is set to 0 again after it gives the exact order
+  with `m_ec = 0`, but the zero is then set twice, its range doubles and r8 and r9 swap. Ruled out: 16-bit locals before `m_178 = 0`,
+  stores through inline helpers by value, by reference (a stack slot) and with a null check.
 - Parked: `080be87c` (`CGMapJVRenderer` constructor `(provider, client, name, kind, display, configurations)`: three spots left. The timer's
   listener argument stays in r0, ours goes straight to r5; the 3 for `m_mode` is loaded after the first zero store; the shift count in
   `getViewport` is in r0, ours r2). Found: `m_size` and the word at 0x9e8 are surfaces with the constructor `08d0678c`, the flags at
