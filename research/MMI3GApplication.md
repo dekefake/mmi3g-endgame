@@ -4406,9 +4406,6 @@ Differences are the number of instructions of the best draft that differ.
 
 ## Map viewer value types and proxies (0x08d20000-0x08d3ffff)
 
-- `08d30f1c` (path block `>>`): the firmware loads the bit-field word at +20 before the value read into the frame, ours
-  after it. Ruled out: signed and unsigned fields, the value `int`, `unsigned`, an array or a bit-field struct, a pointer or
-  reference to the block, the mask written out on an `int` (gives the load order, but the `or` lands in the other register).
 - `08d345b4` (`CGMapView::dragCenter`): storing the scaled x and y in the member through a reference before the stack copy gives the head. Left:
   the address of the camera control is loaded after the step in the firmware, before it in ours, and the target is cleared later. Ruled
   out: 90 forms of the scaling, the step and the tail.
@@ -4492,8 +4489,6 @@ Differences are the number of instructions of the best draft that differ.
     index and reference forms, zero variables, `memset`, inline helpers and values, branch order, ternary.
   - `08e31b34` `CNavTripSegment::setValues` (-1 +2): our copy loop counts down from `count + 0` (`mov r2,r7; add #0,r7`), the firmware's
     from `count`. Ruled out: one or two index variables, unsigned index, `!=` and `<=` bounds, pointers, copy helpers, `do` loops.
-  - `08e34cc4` `CNavRISegmentInfoList::isListInfo` (-5 +5): the bit test of the `switch` shifts in `r0`, which also holds the 1 returned for types
-    above 12; ours shifts in `r1`. Ruled out: a result variable of either type, a default case, the or-chain, inverted flag.
   - `08e5a528` `CNavGrammarBuilder::addNumber` (-8 +8): only the registers of `number` (`r8`) and the quotient (`r10`) differ;
     tried digit locals, a stepping slot pointer, quotient by hand and signed/long types.
   - `08e5fa80` `CConstituentTraversor::resume` (-15 +15): the pending flag is in `r9` and `this + 64` in `r10`, ours swapped; tried a list
