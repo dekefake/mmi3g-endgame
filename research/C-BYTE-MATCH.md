@@ -14360,3 +14360,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **An error arm that ends in a direct jump past the shared `tst ret`**: `if (ret != 0) report(); if (ret == 0) { ... }`; with `else` the
   arm runs into the test. An inlined helper has its own `ret`; a call result that goes straight into the outer `ret` is code of the
   outer body.
+- **An inlined helper's parameter order is the load and allocation order of its arguments**: two reloads of the same base where the
+  firmware has one, or a spilled argument, go away by permuting the parameters (`postfilter`, 5 parameters: 120 compiles).
+- **Declaration and assignment order are separate knobs**: stack slots follow the declarations (pseudo numbers), the loads follow the
+  assignments. Declare without initialisers and permute only the assignments.
+- **A result that stays out of the register of its first operand** is one variable reused for both (`g = MAX(before[i], over); g = 1.0f -
+  noise / (e * g);`, `g = gains[i]; g = 1.0f - v * v / (p * g + ...)`). A `const float` factor used in both arms of a conditional gets the
+  product folded into each arm; a plain local does not.
