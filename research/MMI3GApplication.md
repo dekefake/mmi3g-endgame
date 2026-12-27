@@ -4808,8 +4808,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   adds the offset. Ruled out: a local country, a reference to the columns or to the country, an `int` access.
 - `08f19cb8` (`CLwtSDSGetListInfo::handleRequest`): the firmware reads the search type once for the index and the comparison but loads a new 1
   for the size flag; a local type matches the former and then shares the 1 of the option strings.
-- `08f168ac` (`CLwtSDSTranslateList::setFileOptions`): the firmware keeps the second test of the valid flag, ours is threaded away. Nested
-  `else` blocks give the shared zero register.
 - `08f16a1c` (`handleRequest` of the same class): 458 against 448. The firmware spills `this` and the request and keeps 1024 in `r11`.
 - `08f1d84c` (`CLwtPoiSearchManager::startSearch`), 395 instructions against 388: the same/sorted/change tests are separate branches in the firmware and joined in ours. Ruled out: `bool` flags, reordered condition.
 - `08f1f168` (`CLwtListRequest::request`): as `08f19240`, the firmware copies the columns pointer before adding the offset at the second use.
