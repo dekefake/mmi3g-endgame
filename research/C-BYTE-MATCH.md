@@ -13844,3 +13844,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `memcpy(&dst, &src, sizeof dst)` and `dst = src` give the same loads and stores, but only `=` keeps the declarations in
   the memory references, so the two schedule differently. The same goes for a max computed inside a helper.
 - `if (x > n) return 0; flags |= 2;` can still set the flag before the branch: if-conversion moves the fall-through block up.
+- A parameter loaded once from its spill slot, pushed twice and then modified in place (`or`) is a function-scope
+  temporary (`uv = w; ... uv = w | (h << 16);`): cse replaces a parameter by its copy only when the copy's last use in the
+  function comes later, so the temporary's scope decides it (`nv_gr_copy_yuv.cc`). For an `or` that lands in the other
+  operand's register, write `x = b; x |= a;`; swapping the operands of `|` changes nothing.

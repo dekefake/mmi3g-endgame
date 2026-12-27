@@ -1333,8 +1333,7 @@ they wait for a separate agent with a fresh approach.
 - `FUN_08153560` (`nv_gr_init.cc`): matched cleanly with no asms or pins by keeping `surf` as a real member of `nv_gr`, writing `g->ops.*`, `g->surf.*`, `g->sync.*`, `g->ready`, `g->ops.flags |= 1` directly through `g` (so `nonoverlapping_memrefs_p` knows they don't alias under `-fno-strict-aliasing`), with `g->sync.set_dst` and `g->sync.release` together after `g->surf`.
 - `FUN_08154e00` (nv_gr_bind) needs its floats set as v[4], v[0], v[1], v[5], v[2], v[3]. `FUN_081565e0`
   (`nvma_vip_alloc.cc`) reads `v->w`/`v->h` in the expressions, `v->pitch * v->h`, and frees and returns in the
-  failed-allocation arm (no `goto`). Left in asm: `FUN_08155400`
-  (copy_rect, large). Parked: **Hard-parked.** Rounds m3, m5, m6, m8, m9. `FUN_08154c80` (`park/nv_gr_copy_field.cc`: `src`/`w`/`x` kept in stack slots, frame 12
+  failed-allocation arm (no `goto`). Parked: **Hard-parked.** Rounds m3, m5, m6, m8, m9. `FUN_08154c80` (`park/nv_gr_copy_field.cc`: `src`/`w`/`x` kept in stack slots, frame 12
   vs 8); VIP capture object (type 9, struct size 144): `FUN_081567c0` (`nvma_vip_next.cc`) matched cleanly with `volatile nvma_vip_ent *ents;` and `*ts = v->ents[i].x4; *ts <<= 32; *ts |= v->ents[i].x0;` (no asms).
   **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9, m10, m11. `FUN_08156860`
   (`park/nvma_vip_capture.cc`: registers, 0x8000 loaded twice; m4: the original stores `misses = 0` before the

@@ -1342,6 +1342,7 @@
 08154060 src/io-media-nvidia/nv_gr_blit_quad.cc
 08154a80 src/io-media-nvidia/nv_gr_upload.cc
 08154e00 src/io-media-nvidia/nv_gr_bind.cc
+08155400 src/io-media-nvidia/nv_gr_copy_yuv.cc
 081561a0 src/io-media-nvidia/nvma_vip_create.cc
 08156340 src/io-media-nvidia/nvma_vip_ops.cc
 08156500 src/io-media-nvidia/nvma_vip_free.cc
