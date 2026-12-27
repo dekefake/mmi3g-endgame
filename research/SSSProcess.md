@@ -51,15 +51,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   `malloc` in r13 and the tail moves. A `goto` cleanup ladder also fails to match (114 of 152).
   Nesting from the timer on gets r8/r9/r10 right too, with the blocks moved. The original stores its zeros after `TimerInit` from
   the `MutexInit` result, ours from the `TimerInit` one; not the cse path length, a named result or an inlined timer helper.
-- Channel thread (`0804ce84`, 2.6 KB: receive loop, an `INTERNAL_` handler with a call timeout scan, the message
-  handler with the response and event checks, then the command step loop): 166 structural differences (opd) out of
-  about 1300 halfwords; the draft is `GcfGdm_ChanThread.c` on `t3/sss-gdm-buildevent-draft`. The frame layout and
-  block order match. Left: the `INTERNAL_` handler stores `reply`/`mode` from the receive status register where
-  the original uses the `strncmp` result; the timeout scan returns its result through `c` on the null path (the
-  draft's `if (c != 0) {...}` lets GCC fold `done == 1 ? 2 : 1` into `done + 1`); the step keeps `ret` in a frame
-  slot and `d` in r12 where the original spills `d` and keeps `ret` in r11. Ruled out for the step: an inlined helper
-  with pointer parameters for all eight outputs (the `ret = 2` stores sit before the `r` test in the original, which
-  needs one function), every position of `d`, `ret` and `r` among the locals, and `default:`/`case 5:` arms.
 - `SAIPDevCBData_AMXPacketCapturedCB` (`080f88ec`, AMX capture callback: switch on the message type, case 0 dumps,
   demultiplexes and stores samples, cases 4/5 walk the source list, case 2/3 set the capture state): the structure
   matches (the PAL twin `SAIPDevCBData_PALPacketCapturedCB` shows the shape); only `ret`, `size` and `msg` sit in
