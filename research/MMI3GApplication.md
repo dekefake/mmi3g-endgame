@@ -4409,8 +4409,6 @@ Differences are the number of instructions of the best draft that differ.
 
 - `082a2414` (`restartRoute`, 24 lines): the original keeps the address of the local position in `r8` across `readTwidPosition`. Scope, reference,
   pointer and inline forms, loop forms and `-fno-cse-follow-jumps` were tried.
-- `082ad0f4` (announcement update, 12): in the `UNIT_NONE` case the original clears `isArrival` before `isDistance` but uses the known-zero
-  register for `isDistance`. Statement and case order, chained assignment, flag types and setters were tried.
 
 ## MOST subsystem (0x8dd0000-0x8dfffff, `nav/CGMOST*`, `nav/CHBMOST*`, `nav/CGDevice*`)
 

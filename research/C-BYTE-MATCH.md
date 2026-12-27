@@ -14034,3 +14034,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   first of several like loops**: something behind the previous loop read the same variable and was then dropped as dead, and cse kept the
   load. A comparison with an unused result (`complete = i == count;`, or an empty `if (i != count)`) gives it; a plain copy does not.
   MMI3GApplication `Ctemicphoneapi::getCallList`.
+- **Two flags cleared together use two separate zeros (`mov #0,r1; mov #0,r2`), or the second store takes a register that is only known to be
+  zero, while ours shares the first flag's zero**: the first flag is cleared through an inline function with a reference parameter
+  (`clearFlags(first, second)`); the reference hides it from cse. Statement order and types do not matter (MMI3GApplication
+  `repeatAnnouncement`).
+- **`a || b` stays two branches instead of `or`**: the right-hand variable's address was taken earlier in the source (reference argument).
+- **`shlr2 r0; and #1,r0` for a flag test (`xor #1` in between when negated) instead of `tst #4,r0`**: one inline function per flag that
+  returns `(flags & 4) != 0`; a common `hasFlag(flags, flag)` gives `negc`, a bit field `and #4`.

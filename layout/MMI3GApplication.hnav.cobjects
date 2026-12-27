@@ -22985,6 +22985,7 @@ split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/announceNow.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/offroadGuidance.cc
+split src/MMI3GApplication/nav/repeatAnnouncement.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/runMainLoop.cc
 split research/C-BYTE-MATCH.md
