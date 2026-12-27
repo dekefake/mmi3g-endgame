@@ -3941,6 +3941,7 @@ split src/MMI3GApplication/most/CPDebugShellOpen.cc
 split src/MMI3GApplication/most/CRemoteAccessDevImpl.cc
 split src/MMI3GApplication/most/CInfotainmentRecorderNotification.cc
 split src/MMI3GApplication/most/CInfotainmentRecorderEvents.cc
+split src/MMI3GApplication/most/CInfotainmentRecorderDevImpl_workerEvent.cc
 split src/MMI3GApplication/most/CInfotainmentRecorderConnection.cc
 split src/MMI3GApplication/most/CInfotainmentRecorderDevImpl.cc
 split src/MMI3GApplication/most/CInfotainmentRecorderSessionEvent.cc

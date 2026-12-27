@@ -3323,18 +3323,6 @@ calls of any other. Parked:
   at the head of the response case; `const` locals; a `const` proxy pointer global (232 instructions).
   Also ruled out: the states read as public members instead of through getters (no change); every value as a
   member, the state tested without a local, values as `const int &` locals (224 to 227 instructions).
-- `084dc144` (`CInfotainmentRecorderDevImpl` worker event handler, IRC-MOST): 1152 instructions against 1150. The firmware has
-  the length in `r13`, the message in `r12`, `this` in `r11` and reloads the `CMostPayload` constructor address; ours keeps
-  that address in `r10`, which rotates the others. The last block info field (offset 18) is computed again from
-  `offset + message`. Ruled out: data pointer, array references, offset types, a struct with the header, 30 flags.
-  In the `1281` arm the firmware holds the address of the entries payload (frame + 24) in `r10` for its
-  constructor, `setValue` and destructor (`mov r14,r10; add #24,r10`), where ours rebuilds `#24 + r14` each time;
-  that register is why the constructor address stays out of `r10`. The block payload of the `1280` arm is addressed
-  directly on both sides. In the error arm the firmware reads the code (`mov.w @r9,r1`) ahead of `add #28,r8`.
-  Also ruled out for the entries payload: a `const` reference or pointer to it for `setValue`, a pointer local
-  (`const` or not) used for every access, `= CMostPayload()`, the declaration after `field`, a derived class with an
-  inline constructor (adds vtable stores, 1157), a second class name for the same constructor (1158; the register
-  rotation of `this`, message and length stays).
 
   `0853d9cc 0853ede8 08552be4 08557178 08557690 085577c4 08558510`.
 - AM/FM tuner devctrl and audio management, 0x835-0x838:
