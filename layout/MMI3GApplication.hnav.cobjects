@@ -5989,6 +5989,7 @@ split src/MMI3GApplication/isdb/CISLitNumberBuffer.cc
 split src/MMI3GApplication/isdb/CISLitColumns.cc
 split src/MMI3GApplication/isdb/CISLitSearchEntry.cc
 split src/MMI3GApplication/isdb/CISLitSearchPosition.cc
+split src/MMI3GApplication/isdb/CISLitSearch_readNames.cc
 split src/MMI3GApplication/isdb/CISLitSearchText.cc
 split src/MMI3GApplication/isdb/CISLitNameOpening.cc
 split src/MMI3GApplication/isdb/CISLitSearchCharacters.cc
