@@ -374,9 +374,11 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   value and by reference; `fix = 0` in either arm.
 - `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
   returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
-- `CProcessCh5::processRev` (0x805d7e0, draft `src/ndr/park/CProcessCh5_processRev.cc`): 14 lines and 40 registers off with
-  the four wheel values as a struct of `unsigned` zeroed one by one and the counter started from its last field
-  (`i = w.d`), bumped as `(unsigned char)(i + 1)` ahead of `f >>= 1; p++`. An `unsigned w[4]` is further off.
+- `CProcessCh5::processRev` (0x805d7e0, draft `src/ndr/park/CProcessCh5_processRev.cc`): one instruction off with `-fweb
+  -funswitch-loops` added, `void setByte(CValue *, unsigned)` and four plain `unsigned` locals, `rl` address-taken. At
+  0x805d84a the original loads the counter from the slot of `fr`, ours is `mov #0,r3`. An `unsigned` counter does load it
+  from a slot (that of `rl`), but swaps r2/r3 in the loop (17 off). Declaration and zeroing orders, which local is
+  address-taken, counter types and the step order were scanned.
 - The startup function (0x804ba28, 26 KB, called from `CNdrSystem::start`): `tools/ndrstartup.py` traces its
   code and prints it as C++ (`--trace` for the trace); draft `src/ndr/park/CStartup_startup.cc` (stand-in
   class declarations with the right sizes and slots, the asmtree-syms line and `#define CVALUE_IMPL` ahead of
