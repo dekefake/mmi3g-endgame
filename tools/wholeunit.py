@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Turn the -ffunction-sections assembly of a whole source into one object's assembly: the functions that have a
+FUN_xxxxxxxx address follow each other in .text, the others (constructor clones the link dropped as unused) go.
+Names map as in splitfuncs.py. A .gnu.linkonce.r section stays when the map gives its symbol an address and the
+unit's sections name it. Usage: wholeunit.py <in.s> <out.s> <exports> <link> <syms> [section=address ...]"""
+import re
+import sys
+
+FUNC = re.compile(r"^\t?\.section\t\.(?:text|gnu\.linkonce\.t)\.([^,]+),|^\.section\t\.(FUN_[0-9a-f]{8}),")
+DATA = 0x0808AD0C
+
+
+def main():
+    src, out, exports, link, symfile = sys.argv[1:6]
+    given = {a.split("=")[0] for a in sys.argv[6:]}
+    syms = {}
+    for line in open(symfile):
+        k, a = line.split()
+        syms[k] = ("FUN_%08x" if int(a, 16) < DATA else "d_%08x") % int(a, 16)
+    exported = set(open(exports).read().split())
+    named = {}
+    imported = {}
+    for line in open(link):
+        p = line.split("#", 1)[0].split()
+        if len(p) >= 3 and p[0] in ("import", "export"):
+            named.setdefault(p[2], p[1])
+            if p[0] == "import":
+                imported.setdefault(p[2], p[1])
+    text = open(src).read()
+    if syms:
+        text = re.sub(r"(?<![\w$])(" + "|".join(map(re.escape, syms)) + r")\b", lambda r: syms[r.group(1)], text)
+    alias = dict(re.findall(r"^\t\.set\t(\.LTHUNK\d+),(\S+)$", text, re.M))
+    text = re.sub(r"^\t\.set\t\.LTHUNK\d+,\S+\n", "", text, flags=re.M)
+    text = re.sub(r"\.LTHUNK\d+\b", lambda r: alias[r.group(0)], text)
+    text = re.sub(r"\bFUN_([0-9a-f]{8})\b", lambda r: named.get(r.group(1), r.group(0)), text)
+    text = re.sub(r"\bd_([0-9a-f]{8})\b", lambda r: imported.get(r.group(1), r.group(0)), text)
+    lines = []
+    funcs = []
+    keep = True
+    for line in text.splitlines():
+        m = FUNC.match(line)
+        if m:
+            name = m.group(1) or m.group(2)
+            keep = bool(re.match(r"FUN_[0-9a-f]{8}$", name)) or name in named.values()
+            if keep:
+                funcs.append(name)
+            line = "\t.text"
+        elif line.startswith("\t.section\t.gnu.linkonce."):
+            keep = line.split("\t")[2].split(",")[0] in given
+        elif re.match(r"^\t\.(section\t|text|data|bss\b)", line):
+            keep = True
+        if keep and not line.startswith(("\t.ident", "\t.weak")):
+            lines.append(line)
+    text = "\n".join(lines) + "\n"
+    defined = set(re.findall(r"^((?:FUN|d)_[0-9a-f]{8}):", text, re.M)) | set(funcs)
+    with open(out, "w") as f:
+        f.write(text)
+        for name in sorted(defined):
+            f.write("\t.global %s\n" % name)
+            if name not in exported:
+                f.write("\t.hidden %s\n" % name)
+
+
+if __name__ == "__main__":
+    main()

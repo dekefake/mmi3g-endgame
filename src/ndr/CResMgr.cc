@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN5TListIP10CIOSObjectED1Ev=0x08083420 _ZN5TListIP10CIOSObjectED0Ev=0x08083518 _ZN5TListIP10CIOSObjectE3addEiS1_=0x08083600 _ZN5TListIP10CIOSObjectE9removeObjES1_=0x08083afc _ZN5TListIP10CIOSObjectE6removeEiS1_=0x08083b5a _ZN5TListIP10CIOSObjectE7replaceES1_S1_=0x08083b8c _ZN5TListIP10CIOSObjectE7replaceEiS1_S1_=0x08083bda _ZN5TListIP10CIOSObjectE7findKeyEi=0x08083c16 _ZN5TListIP10CIOSObjectE7findObjES1_=0x08083c4c _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x08083c86 _ZN5TListIP10CIOSObjectE5objAtEi=0x0808247c _ZN5TListIP10CIOSObjectE5keyAtEi=0x08083cc6 _ZN5TListIP10CIOSObjectE5countEv=0x080833d0 _ZN5TListIP10CIOSObjectE5clearEv=0x080833e0 _ZN5TListIP10CIOSObjectE4findEiS1_=0x08083544 _ZN5TListIP10CIOSObjectE8removeAtEi=0x08083cf4 _ZN5TListIP10CIOSObjectE6setObjEiS1_=0x08083d70 _ZN5TListIP10CIOSObjectE4initERKiS4_=0x08083998 _ZN5TListIP10CIOSObjectE4growERKi=0x08083588 _ZN5TListIP10CIOSObjectE9freeIndexEv=0x080833b8 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x080839b8 _ZTV5TListIP10CIOSObjectE=0x080968e8 _ZN7CDeviceC1Ei=0x080847c8 _Z41__static_initialization_and_destruction_0ii=0x08083a9c _GLOBAL__D_d_0809a8fc=0x08083dbc _GLOBAL__I_d_0809a8fc=0x08083da0 */
+/* asmtree-syms: _ZN5TListIP10CIOSObjectED1Ev=0x08083420 _ZN5TListIP10CIOSObjectED0Ev=0x08083518 _ZN5TListIP10CIOSObjectE3addEiS1_=0x08083600 _ZN5TListIP10CIOSObjectE9removeObjES1_=0x08083afc _ZN5TListIP10CIOSObjectE6removeEiS1_=0x08083b5a _ZN5TListIP10CIOSObjectE7replaceES1_S1_=0x08083b8c _ZN5TListIP10CIOSObjectE7replaceEiS1_S1_=0x08083bda _ZN5TListIP10CIOSObjectE7findKeyEi=0x08083c16 _ZN5TListIP10CIOSObjectE7findObjES1_=0x08083c4c _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x08083c86 _ZN5TListIP10CIOSObjectE5objAtEi=0x0808247c _ZN5TListIP10CIOSObjectE5keyAtEi=0x08083cc6 _ZN5TListIP10CIOSObjectE5countEv=0x080833d0 _ZN5TListIP10CIOSObjectE5clearEv=0x080833e0 _ZN5TListIP10CIOSObjectE4findEiS1_=0x08083544 _ZN5TListIP10CIOSObjectE8removeAtEi=0x08083cf4 _ZN5TListIP10CIOSObjectE6setObjEiS1_=0x08083d70 _ZN5TListIP10CIOSObjectE4initERKiS4_=0x08083998 _ZN5TListIP10CIOSObjectE4growERKi=0x08083588 _ZN5TListIP10CIOSObjectE9freeIndexEv=0x080833b8 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x080839b8 _ZTV5TListIP10CIOSObjectE=0x080968e8 _ZN7CDeviceC1Ei=0x080847c8 _Z41__static_initialization_and_destruction_0ii=0x08083a9c _GLOBAL__D_d_0809a908=0x08083dbc _GLOBAL__I_d_0809a908=0x08083da0 */
 /* asmtree-syms: _ZTV7CResMgr=0x08096280 _ZN7CResMgrC1Ev=0x080839dc _ZN7CResMgrD1Ev=0x080834a4 _ZN7CResMgrD0Ev=0x08083440 _ZN6DevOcbD1Ev=0x080845fc _ZN6DevOcbC1Ev=0x080845d4 _ZN6CArrayD1Ev=0x08084614 _ZN7CDeviceD1Ev=0x08084814 _ZN7CDeviceC1EPKci=0x080848e8 _ZN6CArrayC1Eii=0x08084668 */
 #include <errno.h>
 #include <stdio.h>
@@ -105,15 +105,15 @@ int ioWrite() __asm__("FUN_08082bec");
 int handleReceivePulse(message_context_t *ctp, int code, unsigned flags, void *handle) __asm__("FUN_080826b4");
 int ioDevctl(resmgr_context_t *ctp, io_devctl_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_08082d3c");
 void parseConfig(dispatch_t *dpp, const char *file) __asm__("FUN_08083dd8");
-const char *devNames[3] __asm__("d_0809a8fc") = {"IOS", "MSQ", "NOTIFY"};
-int devSizes[3] __asm__("d_0809a8f0") = {0, 800, 64};
-const char *devPaths[3] __asm__("d_0809a908") = {"/dev/ndr/cmd", "/dev/ndr/msq", "/dev/ndr/notify"};
 extern iofunc_mount_t resmgrMount __asm__("d_0809a8bc");
 extern const char *resmgrConfig __asm__("d_0809956c");
 int timerTick(message_context_t *ctp, int code, unsigned flags, void *handle) __asm__("FUN_0808327c");
 
 void *operator new(unsigned n) throw();
 void checkTimeDbg(int start, int max, const char *name) __asm__("FUN_08043840");
+const char *devPaths[3] __asm__("d_0809a908") = {"/dev/ndr/cmd", "/dev/ndr/msq", "/dev/ndr/notify"};
+const char *devNames[3] __asm__("d_0809a8fc") = {"IOS", "MSQ", "NOTIFY"};
+int devSizes[3] __asm__("d_0809a8f0") = {0, 800, 64};
 volatile int resmgrRunning __asm__("d_0809a8ec") = 0;
 extern char resmgrGuard __asm__("d_080a3c38");
 extern CResMgr resmgr __asm__("d_080a3c40");

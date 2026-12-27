@@ -42,12 +42,12 @@ CClassInfo inCh5Class __asm__("d_0809b510")("CInCh5");
 extern CClassInfo inputCastClass __asm__("d_0809abac");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 extern char ch5Arg[] __asm__("d_080994d4") __attribute__((weak));
-const char *ch5DefaultPath __asm__("d_080997b4") = "/dev/ipc/ioc/ch5";
 CContainer *rootObject() __asm__("FUN_08048abc");
-unsigned char ch5OpenRetries __asm__("d_080997ba") = 0;
 extern char ch5SimGuard __asm__("d_0809b518");
 extern unsigned ch5SimLast __asm__("d_0809b520");
+unsigned char ch5OpenRetries __asm__("d_080997ba") = 0;
 unsigned short ch5SimPrev __asm__("d_080997b8") = 0;
+const char *ch5DefaultPath __asm__("d_080997b4") = "/dev/ipc/ioc/ch5";
 void sleepMs(int ms) __asm__("FUN_080822f8");
 void checkTimeDbg(int start, int max, const char *name) __asm__("FUN_08043840");
 

@@ -1,7 +1,35 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-rerun-cse-after-loop -funswitch-loops -fweb */
-const char *mcRootName __asm__("d_08099bf0") = 0;
-unsigned mcRootLength __asm__("d_0809a40c") = 0;
+int mcModuleState[256] __asm__("d_0809a454") = {0};
+int mcNoFreeWarned __asm__("d_0809a450") = 0;
+unsigned long mcNoFree __asm__("d_0809a44c") = 0;
+unsigned long mcNoFreeFlushes __asm__("d_0809a448") = 0;
+unsigned long mcNoBuffer __asm__("d_0809a444") = 0;
+int mcVecWarned __asm__("d_0809a440") = 0;
+unsigned mcLastWrite __asm__("d_0809a43c") = 0;
+int mcWriteWarned __asm__("d_0809a438") = 0;
+int mcWriteOpenWarned __asm__("d_0809a434") = 0;
+int mcCommandsAdded __asm__("d_0809a430") = 0;
+int mcReadOpenWarned __asm__("d_0809a42c") = 0;
 int mcDefaultLevel __asm__("d_0809a428") = 2;
+int mcConsoleLevel __asm__("d_0809a424") = 0;
+int mcOutFd __asm__("d_0809a420") = -1;
+int mcVecBytes __asm__("d_0809a41c") = 0;
+unsigned mcFlushPeriod __asm__("d_0809a418") = 500;
+unsigned mcLastFlush __asm__("d_0809a414") = 0;
+int mcVecCount __asm__("d_0809a410") = 0;
+unsigned mcRootLength __asm__("d_0809a40c") = 0;
+int mcChannelPos[256] __asm__("d_0809a00c") = {
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1
+};
 int mcLevels[256] __asm__("d_08099c0c") = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -14,7 +42,28 @@ int mcLevels[256] __asm__("d_08099c0c") = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1
 };
-int mcConsoleLevel __asm__("d_0809a424") = 0;
+unsigned long mcOpenCount __asm__("d_08099c08") = 0;
+unsigned long mcWriteCount __asm__("d_08099c04") = 0;
+unsigned long mcOpenErrors __asm__("d_08099c00") = 0;
+unsigned long mcWriteErrors __asm__("d_08099bfc") = 0;
+unsigned long mcWriteIgnored __asm__("d_08099bf8") = 0;
+unsigned long mcBadVectors __asm__("d_08099bf4") = 0;
+const char *mcRootName __asm__("d_08099bf0") = 0;
+const char *mcProcName __asm__("d_08099bec") = 0;
+int mcChannelFd[256] __asm__("d_080997ec") = {
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1
+};
+int mcHelpAdded __asm__("d_080997e4") = 0;
+short mcCommandCount __asm__("d_080997dc") = 0;
 
 const char *mcRoot(void) __asm__("FUN_0806d77c");
 unsigned mcRootLen(void) __asm__("FUN_0806d794");
@@ -73,32 +122,6 @@ int mcConsole(void)
 #include <pthread.h>
 #include <sys/slog.h>
 
-int mcChannelFd[256] __asm__("d_080997ec") = {
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1
-};
-int mcChannelPos[256] __asm__("d_0809a00c") = {
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1
-};
-const char *mcProcName __asm__("d_08099bec") = 0;
-int mcModuleState[256] __asm__("d_0809a454") = {0};
 
 struct McBuffer {
     int state;
@@ -256,7 +279,6 @@ pthread_mutex_t *mcMutex(unsigned which)
 
 #include <errno.h>
 
-int mcCommandsAdded __asm__("d_0809a430") = 0;
 void mcAddCommand(const char *name, char *(*fn)(), const char *help) __asm__("FUN_0806d4a4");
 char *mcCmdSetLevel() __asm__("FUN_0806e22c");
 char *mcCmdShowLevels() __asm__("FUN_0806e34c");
@@ -295,12 +317,6 @@ void mcUnlockOut(int which)
     slogf(10000, 4, "%s miInternal_Unlock %d error", mcName(), r);
 }
 
-unsigned long mcOpenCount __asm__("d_08099c08") = 0;
-unsigned long mcWriteCount __asm__("d_08099c04") = 0;
-unsigned long mcOpenErrors __asm__("d_08099c00") = 0;
-unsigned long mcWriteErrors __asm__("d_08099bfc") = 0;
-unsigned long mcWriteIgnored __asm__("d_08099bf8") = 0;
-unsigned long mcBadVectors __asm__("d_08099bf4") = 0;
 void mcShowBuffers(void) __asm__("FUN_0806ea04");
 
 char *mcCmdStats()
@@ -382,7 +398,6 @@ struct McCommand {
     char *(*fn)();
     const char *help;
 };
-short mcCommandCount __asm__("d_080997dc") = 0;
 extern struct McCommand mcCommands[100] __asm__("d_0809be54");
 int mcFindCommand(const char *name, struct McCommand **out) __asm__("FUN_0806d3c8");
 
@@ -445,7 +460,6 @@ void mcAddCommand(const char *name, char *(*fn)(), const char *help)
     mcUnlockOut(2);
 }
 
-int mcHelpAdded __asm__("d_080997e4") = 0;
 extern const char *(*mcCurrentCommand)() __asm__("d_080997e0");
 const char *mcExecCommand(const char *line, char key) __asm__("FUN_0806d5bc");
 char *mcCmdHelp(const char *cmd) __asm__("FUN_0806d69c");
@@ -589,10 +603,6 @@ int mcLogBuffer(char module, unsigned char len, char *p)
     return 1;
 }
 
-unsigned long mcNoBuffer __asm__("d_0809a444") = 0;
-unsigned long mcNoFreeFlushes __asm__("d_0809a448") = 0;
-unsigned long mcNoFree __asm__("d_0809a44c") = 0;
-int mcNoFreeWarned __asm__("d_0809a450") = 0;
 char *mcGetBuffer(void) __asm__("FUN_0806e610");
 
 char *mcGetBuffer(void)
@@ -741,13 +751,7 @@ const char *mcName(void)
 #include <sys/trace.h>
 #include <sys/uio.h>
 
-int mcVecCount __asm__("d_0809a410") = 0;
-unsigned mcLastFlush __asm__("d_0809a414") = 0;
-int mcVecBytes __asm__("d_0809a41c") = 0;
 extern struct iovec mcVec[] __asm__("d_0809cbb4");
-int mcOutFd __asm__("d_0809a420") = -1;
-int mcWriteOpenWarned __asm__("d_0809a434") = 0;
-int mcWriteWarned __asm__("d_0809a438") = 0;
 unsigned mcNow(void) __asm__("FUN_0806f120");
 void mcPutV(char module, const char *fmt, va_list ap) __asm__("FUN_0806eb98");
 
@@ -896,9 +900,6 @@ void mcPutV(char module, const char *fmt, va_list ap)
     mcLogBuffer(module, len, buf);
 }
 
-unsigned mcLastWrite __asm__("d_0809a43c") = 0;
-int mcVecWarned __asm__("d_0809a440") = 0;
-unsigned mcFlushPeriod __asm__("d_0809a418") = 500;
 unsigned mcNow(void) __asm__("FUN_0806f120");
 
 static __inline__ int checkVec(char *d, int n)
@@ -952,7 +953,6 @@ void mcAddWriteVector(struct McBuffer *b, unsigned n)
 }
 
 extern int mcInputWarned[] __asm__("d_0809c7b4");
-int mcReadOpenWarned __asm__("d_0809a42c") = 0;
 
 int mcOpenChannel(char ch)
 {

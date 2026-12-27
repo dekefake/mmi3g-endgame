@@ -120,9 +120,6 @@ CClassInfo startupClass __asm__("d_0809af9c")("CStartup");
 extern CClassInfo iosObjectClass __asm__("d_0809abf8");
 extern CClassInfo storageQueueClass __asm__("d_0809afa4");
 extern CIOSErrorObject errorObject __asm__("d_0809ac10");
-char gCfgPath[128] __asm__("d_080996f8") = "";
-char gBinPath[128] __asm__("d_08099678") = "";
-char gLogPath[128] __asm__("d_080995f8") = "";
 static void ndrSystemDestroy() __asm__("FUN_08049e8c");
 
 class CSisConfig {
@@ -180,11 +177,6 @@ void startup() __asm__("FUN_0804ba28");
 
 void *operator new(unsigned n) throw();
 
-int gDummyCh5 __asm__("d_0809955c") = 0;
-int gDeadReckoning __asm__("d_08099560") = 0;
-int gLvm __asm__("d_08099564") = 0;
-char gIdFile[128] __asm__("d_08099578") = "";
-const char *gStorageDir __asm__("d_08099780") = "/HBpersistence";
 extern const char *gBuildDate __asm__("d_08099790");
 
 void dumpIds(CContainer *root, const char *path) __asm__("FUN_08048f8c");
@@ -317,20 +309,28 @@ extern const int startupReady __asm__("d_0808cd74");
 int strnicmp(const char *a, const char *b, unsigned n);
 int setTraceLevel(int module, int level) __asm__("FUN_0806d82c");
 
-int gLogToConsole __asm__("d_080994cc") = 0;
-int gPropertyDumpSelection __asm__("d_080994d0") = 0;
-char gCh5Device[128] __asm__("d_080994d4") = "";
-int gChina __asm__("d_08099554") = 1;
-int gDynGyroFreq __asm__("d_08099558") = 0;
-long gDebugLevel __asm__("d_08099568") = 2;
-const char *gHfsConfig __asm__("d_0809956c") = 0;
-int gNoMapMatchFeedback __asm__("d_08099570") = 0;
-int gSensorReplay __asm__("d_08099574") = 0;
 extern char gBinaryConfig[] __asm__("d_080995f8");
 extern char gConfigLog[] __asm__("d_08099678");
 extern char gConfig[] __asm__("d_080996f8");
-int gExtSignal __asm__("d_08099778") = 0;
+const char *gStorageDir __asm__("d_08099780") = "/HBpersistence";
 int gShowSensors __asm__("d_0809977c") = 0;
+int gExtSignal __asm__("d_08099778") = 0;
+char gCfgPath[128] __asm__("d_080996f8") = "";
+char gBinPath[128] __asm__("d_08099678") = "";
+char gLogPath[128] __asm__("d_080995f8") = "";
+char gIdFile[128] __asm__("d_08099578") = "";
+int gSensorReplay __asm__("d_08099574") = 0;
+int gNoMapMatchFeedback __asm__("d_08099570") = 0;
+const char *gHfsConfig __asm__("d_0809956c") = 0;
+long gDebugLevel __asm__("d_08099568") = 2;
+int gLvm __asm__("d_08099564") = 0;
+int gDeadReckoning __asm__("d_08099560") = 0;
+int gDummyCh5 __asm__("d_0809955c") = 0;
+int gDynGyroFreq __asm__("d_08099558") = 0;
+int gChina __asm__("d_08099554") = 1;
+char gCh5Device[128] __asm__("d_080994d4") = "";
+int gPropertyDumpSelection __asm__("d_080994d0") = 0;
+int gLogToConsole __asm__("d_080994cc") = 0;
 
 
 CNdrSystem::CNdrSystem()
