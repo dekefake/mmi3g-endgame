@@ -2104,9 +2104,7 @@ they wait for a separate agent with a fresh approach.
   `FUN_08258b60 + 0xe0/0x120/0x1e0/0x240/0x280`. The hidden setter at 0x8256820 is inside `FUN_08255960.S`.
 - The reference-list adds (`nv_h264_reflist_add.cc`) copy the incoming `n` into a local (`int n = n0;`).
 - `nv_sei_film_grain_get.cc` (0x8258460): matched as `hf_sei::GetFilmGrain(hf_film_grain *)` (member `this` is `hf_sei *const`, so its stack spill slot gets `RTX_UNCHANGING_P` and `sched2` hoists the reload above the alias-set-0 bitfield store) with `unsigned char present : 1; unsigned char x_a38 : 1;` bitfields (giving `extu.b` with no `and #1`) and shared function-scope `int c, i, j;`.
-- Parked in `park/`:
-  **Hard-parked.** Rounds m3, m5, m6, m8, m9. `nv_h264_reflist_b_field.cc` (0x82588a0: hoisted pointer-to-member
-  zeros). pic_timing, spare_pic and the VUI slot-0 copy are left in asm.
+- pic_timing, spare_pic and the VUI slot-0 copy are left in asm.
 
 ## DVD file names and SPU entries (0x825a000 on)
 
