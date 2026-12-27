@@ -110,10 +110,6 @@ live length` from a `-dl -dg` dump.
   the same decoder's entry: skip.
 - `08114e14`, `08114f90`, `0811511c`, `08115390` and `081144a0` call each other and the codec (`08114cbc`, `081164e8`)
   and do its LPC arithmetic: part of it, skip.
-- `PNet_AddPhases` (`08109a2c`): 1336 for 1328 bytes, frame and flow match. The original spills through r0-r3 and r7, ours
-  through r0-r2, which turns the reload rotation everywhere; the pronunciation loop ends `mov.l; bra test; tst` where ours
-  has the load in the slot. Ruled out: for/while/do forms, volatile, a separate loop variable (closest), types of the mask.
-  A hill climb over declarations took it from 164 to 147 lines, size unchanged.
 - `Phonetizer_Start` (`0810a508`): 1 halfword, size right: `0810a9c6` is `mov r5,r9` where ours has `mov #0,r9`: the
   index of the lookup helper starts as a copy of its `err` (r5), set to 0 just before. cse folds any copy written in
   the same block (`index = err`, chained assignments, a zero pinned to r5); `err` itself pinned to r5 keeps the copy

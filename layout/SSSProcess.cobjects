@@ -1850,6 +1850,7 @@
 08108b70 src/SSSProcess/starrec/LangSet_Read.c .rodata=0817a420
 0810947c src/SSSProcess/starrec/PNet_ToUtf8.c
 081094d0 src/SSSProcess/starrec/PNet_ScoreLanguages.c
+08109a2c src/SSSProcess/starrec/PNet_AddPhases.c
 08109f5c src/SSSProcess/starrec/Scores_Mask.c
 08109fb4 src/SSSProcess/starrec/PNet_LookUp.c
 0810a148 src/SSSProcess/starrec/UdpList_GetNames.c
