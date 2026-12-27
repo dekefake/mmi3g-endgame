@@ -13552,3 +13552,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   address, which rules out the tail call. Make the parameter a plain word and test it with a static function.
 - A register such as `r6` picked for an address while `r3` is free: the address is the third argument of the next call. The callee takes two
   references where the draft passes one struct.
+- Header bytes or keys that come out with other registers or in another load order (`hi << 8 | lo`, zero and one stored in turns): try setters
+  and key builders that take `const unsigned char &`, and build the two sides of a comparison with `or` operands in opposite order.

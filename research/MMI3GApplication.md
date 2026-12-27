@@ -4593,7 +4593,7 @@ Parked functions, each complete in logic; the number is the differing lines.
   constant 240; pointer parameters, inline wrappers for the token and the response, references and flags ruled out).
 - Packetizer, monitor and routing: `08de1d14` (`onInicMsg`, 3: the guard of the loop compares the count with a zero loaded into
   `r1`, the counter gets its own zero; 25 loop headers ruled out).
-- MOST message transport: `08df2d68` (`sendMOSTMessageToClient`, 33), `08df30ac` (`processMOSTMessage`, 6:
+- MOST message transport: `08df30ac` (`processMOSTMessage`, 6:
   only the two byte loads of the function id differ, the firmware steps one pointer back; 16 forms ruled out), `08df321c` (`sendMOSTMessageToClients`, 62), `08df3630` (`sendMostMessage`, 22), `08df38a0` (`sendDeviceId`, 2: with `int length = sizeof(packet)` and
   the fields written one by one, `deviceHigh` before `lengthHigh`, only those two stores are swapped).
   The header words are built in another order; value, const reference and word helpers, `-fno-regmove`, `-fno-gcse`, `-O2` and
