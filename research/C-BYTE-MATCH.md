@@ -15043,3 +15043,5 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   pointer comes from a function returning its argument (`self()`), declared `__attribute__((const))` (`CGMapJVRenderer` constructor).
 - **All constants of a row of member stores loaded first**: an inline `set(a, b, c)`. A zero kept in a callee-saved register across calls
   for a late `T(0, 0)`: an inline helper with an `int` parameter got 0 earlier (`selectConfiguration(0)`).
+- **The same small statement in two arms with the same reload register** (`mov #1,r1; or r1,r6` twice, ours r1 then r2, and every later
+  reload shifted): one statement behind `if (a ? b : c)`; the compiler duplicated the block (`scoutRebuildQueue`).
