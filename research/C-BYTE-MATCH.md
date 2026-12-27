@@ -13528,3 +13528,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Two stores through different base registers that will not swap in the schedule**: name the elements as separate struct members instead
   of indexing an array of them (`xaclib/xacInitLists.c`).
 - **A field loaded again in every arm of an `else if` chain**: `-fno-cse-follow-jumps -fno-cse-skip-blocks` (`nav/SotMovePoint.cc`).
+- **A `swap.b` halfword read whose value stays in one register (`mov.w @p,r5; swap.b r5,r5; extu.w r5,r5`)** where ours loads into `r1` first:
+  the asm works on an `int`, `int v = *p; asm("swap.b %0, %0;" : "=r"(v) : "0"(v)); v = (unsigned short)v;` (`xaclib/xacIndexedEnd.c`).
+- **An early `return` with its own block (`bf ok; bra end; mov #0,r1`) that ours merges into another return's delay slot**: the test is an
+  inline predicate returning `int` with one `if (...) return 1;` per condition (`xaclib/xacIndexedOffset.c`).

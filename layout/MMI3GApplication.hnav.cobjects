@@ -10729,6 +10729,11 @@ split src/MMI3GApplication/navcore/dbm/dbmFileScan.cc
 split src/MMI3GApplication/xaclib/xacMixSteps.c
 split src/MMI3GApplication/xaclib/xacGetNameKind.c
 split src/MMI3GApplication/xaclib/xacInitLists.c
+split src/MMI3GApplication/xaclib/xacCheckBlock.c
+split src/MMI3GApplication/xaclib/xacGetVectorKind.c
+split src/MMI3GApplication/xaclib/xacGetVectorSize.c
+split src/MMI3GApplication/xaclib/xacIndexedEnd.c
+split src/MMI3GApplication/xaclib/xacIndexedOffset.c
 split src/MMI3GApplication/mapviewer/CGMapStyleTrail.cc
 split src/MMI3GApplication/mapviewer/CGNamingTexturedInitializer.cc
 split src/MMI3GApplication/mapviewer/CGNamingText.cc
