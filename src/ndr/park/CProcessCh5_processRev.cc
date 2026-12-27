@@ -2,64 +2,62 @@ int CProcessCh5::processRev(unsigned char id, const unsigned char *msg, unsigned
 {
     if (len < 1 || len > 4) {
         if (++mRevErrors <= 10 || mRevErrors % 10 == 0)
-            debugErr("CProcessCh5::processREV length error %i/%i\n", len, 4);
+            debugErr("CProcessCh5::processREV length error %u/%i/%ld\n", len, 4, mRevErrors);
         return -1;
     }
     unsigned short ts;
-    unsigned w[4];
-    w[0] = 0;
-    w[1] = 0;
-    w[2] = 0;
-    w[3] = 0;
+    struct {
+        unsigned a, b, c, d;
+    } w;
+    w.a = 0;
+    w.b = 0;
+    w.c = 0;
+    w.d = 0;
     const unsigned char *p = msg;
     m138.assign(mTime10);
     member(0x200db)->update(m138, -1);
     unsigned char dir = 0;
-    unsigned i = w[3];
-    unsigned v;
     unsigned char f = flags;
+    unsigned i = w.d;
     do {
         switch (i) {
         case 0:
-            w[0] = 0;
+            w.a = 0;
             if (f & 1) {
-                v = *p;
-                w[0] = v;
-                if (v == 2)
+                w.a = *p;
+                if (w.a == 2)
                     dir = 1;
             }
             break;
         case 1:
-            w[1] = 0;
+            w.b = 0;
             if (f & 1) {
-                v = *p;
-                w[1] = v;
-                if (v == 2)
+                w.b = *p;
+                if (w.b == 2)
                     dir = 1;
             }
             break;
         case 2:
-            w[2] = 0;
+            w.c = 0;
             if (f & 1) {
-                v = *p;
-                w[2] = v;
-                if (v == 2)
+                w.c = *p;
+                if (w.c == 2)
                     dir = 1;
             }
             break;
         case 3:
-            w[3] = 0;
+            w.d = 0;
             if (f & 1) {
-                v = *p;
-                w[3] = v;
-                if (v == 2)
+                w.d = *p;
+                if (w.d == 2)
                     dir = 1;
             }
             break;
         }
-            p++;
+        i = (unsigned char)(i + 1);
         f >>= 1;
-    } while ((i = (unsigned char)(i + 1)) < 4);
+        p++;
+    } while (i < 4);
     ts = 0;
     memcpy(&ts, msg + 4, 2);
     if (ch5StdTrace == 0)
@@ -68,13 +66,13 @@ int CProcessCh5::processRev(unsigned char id, const unsigned char *msg, unsigned
         debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), "RevW4", ts, dir);
     m138.assign(dir);
     member(0x200da)->update(m138, -1);
-    m138.assignByte(w[0]);
+    setByte(&m138, w.a);
     member(0x200e3)->update(m138, -1);
-    m138.assignByte(w[1]);
+    setByte(&m138, w.b);
     member(0x200e4)->update(m138, -1);
-    m138.assignByte(w[2]);
+    setByte(&m138, w.c);
     member(0x200e5)->update(m138, -1);
-    m138.assignByte(w[3]);
+    setByte(&m138, w.d);
     member(0x200e6)->update(m138, -1);
     return 0;
 }

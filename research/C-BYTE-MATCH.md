@@ -13844,3 +13844,15 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Zeros stored from an older status than the original's** (`mov.l r11` against `r8`): cse stores the pseudo of the zero class with the
   latest last use, so reuse one `res` for the loop's status, the calls in its body and the close call after it, and keep the status
   from before the loop in a variable of its own (`spm/MatcherReadSCT.c`).
+- Retry a parked near miss under its file's real flags before anything else: shapes ruled out under other flags are not ruled out.
+  `CSenName::Put` of ndr was parked after 24 store orders and matched with one of them once the flags were right.
+- **`this + big` formed separately, then small offsets from it**, next to fields read straight off `this`: the field belongs to a member
+  object and is read through that object's inline accessor. Direct member access folds into one offset. An accessor also changes
+  how many call-saved registers a function uses (`mKalman.ScaleSum()`, `HeadingSigma()` in ndr's `CSensorPhalanx`: four functions).
+- An expression used once can still sit in an inline function: `p > a ? b : sqrtf(p) * c` written in place kept `p` in a local, from an
+  accessor it matched.
+- Two results computed before either is stored are two locals (`float y = ..., x = ...; r.y = y; r.x = x;`).
+- Error blocks in the middle of a function that no branch order moves come from an inlined helper with early `return`s.
+- Zero locals sharing one register with a loop counter: declare the counter first and start the others from it (`v = i`).
+- `if (a) { if (b) ... }` keeps two range tests as branches where `a && b` becomes `movt`/`and`.
+- `T *d = 0;` outside a loop and assigned inside keeps `new`'s temporary and the variable in one register.

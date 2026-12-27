@@ -106,6 +106,7 @@ struct GpsAge {
     short m4;
     long m8;
     long mc;
+    long mSpeed;
 };
 
 static inline GpsAge *gpsAge(CGpsCheck *c)
@@ -190,6 +191,22 @@ struct WheelData {
     float mDist;
     float mTurn;
     int m0c;
+};
+
+struct WheelState {
+    float Speed()
+    {
+        return mSpeed;
+    }
+    float Yaw()
+    {
+        return mYaw;
+    }
+
+    WheelData mData;
+    float mSpeed;
+    float m14;
+    float mYaw;
 };
 
 class CStill {
@@ -295,7 +312,7 @@ public:
     void UpdateLatAcc() __asm__("FUN_0806f9e8");
     void UpdateTurn() __asm__("FUN_0806fb1c");
     void PrintCalib() __asm__("FUN_0807038c");
-    void Record(short time) __asm__("FUN_0806fbe4");
+    void Record(unsigned short time) __asm__("FUN_0806fbe4");
     void Shutdown() __asm__("FUN_08070ab8");
     void Step(int a, int b) __asm__("FUN_08070ad0");
     void SetGps1(GpsData *g) __asm__("FUN_08070c00");
@@ -327,10 +344,7 @@ public:
     CGpsCheck mGpsCheck;
     CWheelSensor mWheel;
     CWheelPol mPol;
-    WheelData mData;
-    float mSpeed;
-    float m508;
-    float m50c;
+    WheelState mState;
     char m510[0x51c - 0x510];
     float m51c;
     char m520[0x5a0 - 0x520];
@@ -558,6 +572,54 @@ int CSensorPhalanx::UcpCheck()
     return 0;
 }
 
+void CSenName::Put(const char *key, const char *val)
+{
+    if (((key == 0) | (val == 0)) != 0)
+        return;
+    if (strlen(key) > 30)
+        return;
+    int n = strlen(val);
+    if (n > 100)
+        return;
+    int i;
+    for (i = 0; key[i] != 0; i++)
+        if (key[i] == '"')
+            return;
+    for (i = 0; val[i] != 0; i++)
+        if (val[i] == '"')
+            return;
+    char buf[500];
+    CmdParser p;
+    char kbuf[31];
+    char vbuf[101];
+    int pos;
+    int add;
+    buf[0] = 0;
+    pos = 0;
+    add = 1;
+    p.init(mText, 0, 0);
+    while (p.m_ok != 0 && !p.atEnd()) {
+        p.skipDelims();
+        char *k = p.word(kbuf, 31);
+        char *v = p.quoted(vbuf, 101);
+        if (((k != 0) & (v != 0)) == 0)
+            continue;
+        if (strlen(k) == 0)
+            continue;
+        if (strIcmp(key, k) == 0) {
+            if (n > 0)
+                pos += snprintf(buf + pos, 500 - pos, "%s \"%s\" ", key, val);
+            add = 0;
+        } else {
+            pos += snprintf(buf + pos, 500 - pos, "%s \"%s\" ", k, v);
+        }
+    }
+    if (add != 0)
+        if (n > 0)
+            snprintf(buf + pos, 500 - pos, "%s \"%s\" ", key, val);
+    Set(buf);
+}
+
 void CSenName::Remove(const char *key)
 {
     Put(key, "");
@@ -570,7 +632,7 @@ void CSenName::Add(const char *key, const char *val)
 
 float CSensorPhalanx::GetSpeed()
 {
-    return mSpeed;
+    return mState.mSpeed;
 }
 
 static inline long biasCount(CISGyroBiasKalman *b)
@@ -645,7 +707,31 @@ static inline short absShort(short v)
     return v;
 }
 
-void CSensorPhalanx::Record(short time)
+void CSensorPhalanx::UpdateLatAcc()
+{
+    float v = mState.Speed();
+    float s = mKalman.ScaleSum();
+    if (fabsf(s) < 0.1f || fabsf(v) < 0.01f)
+        mLatAcc *= 0.9f;
+    else
+        mLatAcc = (mLatAcc * 9.0f + v * s * 0.00485f) * 0.1f;
+    if (fabsf(mLatAcc) > 20.0f) {
+        Trace(4, "GyroKalman: Reset illegal mLateralAcceleration: %.1fm/s\262", mLatAcc);
+        mKalman.Reinit(0);
+    }
+}
+
+void CSensorPhalanx::UpdateTurn()
+{
+    float s = mKalman.ScaleSum();
+    float v = mState.Speed();
+    if (fabsf(s) < 0.1f || fabsf(v) < 0.01f)
+        md08 *= 0.9f;
+    else
+        md08 = (md08 * 9.0f + s / (v * 15.916f)) * 0.1f;
+}
+
+void CSensorPhalanx::Record(unsigned short time)
 {
     mRec.count2++;
     mRec.count++;
@@ -664,6 +750,49 @@ void CSensorPhalanx::Record(short time)
     mRec.f[6] = 0.0f;
     mRec.f[4] = 0.0f;
     e15(&mRec);
+}
+
+void CSensorPhalanx::SetGpsMsg(SenMsg *m)
+{
+    if (m->type != 23) {
+        mGpsCheck.Tick();
+        return;
+    }
+    CGpsCheck *g = &mGpsCheck;
+    g->Set2((GpsData *)m->data);
+    unsigned short t = g->mGps.m_timeQuality;
+    unsigned short dt = t - mRec.time;
+    if (dt > 300)
+        dt = 0;
+    if ((g->mGps.m_x8 & 3) > 1) {
+        if (gpsAge(g)->mSpeed > 250) {
+            float speed = gpsAge(g)->mSpeed * 0.01f;
+            float course = g->mGps.m_x48 * 0.1f;
+            mRec.speed = speed;
+            mRec.heading = 90 - (int)(course + 0.5f);
+            if (mRec.heading < 0)
+                mRec.heading += 360;
+            float dist = gpsAge(g)->mSpeed * 2.77777763e-05f;
+            dist *= dt;
+            mDist += dist;
+        } else {
+            mRec.speed = 0.0f;
+        }
+        GpsPos *p = (GpsPos *)&mGpsCheck.mGps.m_x2c;
+        float y = p->lon / 10 * 1e-5f;
+        float x = p->lat / 10 * 1e-5f;
+        mRec.pos[1] = y;
+        mRec.pos[0] = x;
+    }
+    Record(t);
+}
+
+void CSensorPhalanx::PrintCalib()
+{
+    double w = mWheel.Scale() * 16384.0f;
+    Trace(2, "Calib %d: Wheel%d=%.1f (%d) Q=%dp @=%.2f", mCalib, 0, w, mPol.Quality(), mPol.Quality(), 0.0);
+    Trace(2, "Calib %d: Gyro=%e/%e (Q%d)", mCalib, mKalman.Factor(), mKalman.Bias(), mKalman.Accuracy());
+    Trace(2, "WScale: %e", mKalman.WScale());
 }
 
 int CSensorPhalanx::Decode(int ffs, void *buf, unsigned long size)
@@ -760,12 +889,12 @@ void CSensorPhalanx::Wheel(const WheelIn *d)
     if (gSenCfg.mNoWheel != 0)
         return;
     mOdoCount++;
-    wheelProcess(&mWheel, d, &mData);
-    mPol.Apply(&mData);
-    mStill.Update(&mData);
+    wheelProcess(&mWheel, d, &mState.mData);
+    mPol.Apply(&mState.mData);
+    mStill.Update(&mState.mData);
     GyroKalman *k = &mKalman;
-    float a = mData.Dist();
-    float b = mData.Turn();
+    float a = mState.mData.Dist();
+    float b = mState.mData.Turn();
     k->mDistAcc += a;
     k->mTurnAcc += b;
     k->mWheelMoves = 0;
@@ -1096,7 +1225,7 @@ void CSensorPhalanx::Msg27(const void *p)
     float s = (((float *)m10a4)[m10b8] * 4.0f + f) * 0.2f;
     if (++m10b8 > 4)
         m10b8 = 0;
-    float x = (m50c - ((float *)m10a4)[m10b8]) * 0.101936795f;
+    float x = (mState.mYaw - ((float *)m10a4)[m10b8]) * 0.101936795f;
     ((float *)m10a4)[m10b8] = s;
     if (x > 1.0f || x < -1.0f)
         return;
@@ -1110,6 +1239,51 @@ void CSensorPhalanx::Msg26(const void *p)
     if ((unsigned short)(mTick - m->time) > 50)
         return;
     mKalman.GpsCheck(m->lat, m->lon, m->m0c, m->mode != 0);
+}
+
+static inline short sabs(short v)
+{
+    short a;
+    if (v < 0)
+        a = -v;
+    else
+        a = v;
+    return a;
+}
+
+void CSensorPhalanx::Tick(int force)
+{
+    mRec.count2++;
+    if (!(fabsf(mDist) > gCfg878)) {
+        if (fabsf(mTurnSum) < 10.0f && !mPol.BackChanged()) {
+            if ((unsigned short)(mTick - mRec.time) <= 200) {
+                if (force == 0)
+                    return;
+            }
+        }
+    }
+    mRec.dist = (int)mDist;
+    mDist -= mRec.dist;
+    mDistSum += sabs(mRec.dist);
+    mMilage += sabs(mRec.dist);
+    mRec.milage = mMilage;
+    mRec.time = mTick;
+    mRec.f[0] = -mTurnSum;
+    mRec.heading = mKalman.HeadingDeg();
+    mRec.f[1] = mKalman.HeadingSigma();
+    mRec.f[2] = sqrtf(mKalman.mP[5][5]);
+    mRec.f[3] = sqrtf(mKalman.mP[4][4]);
+    mRec.speed = mState.Speed();
+    mRec.f[7] = mState.Yaw();
+    mRec.f[5] = md08;
+    mRec.f[6] = mLatAcc;
+    mRec.f[4] = mKalman.ScaleSum();
+    mRec.count++;
+    mKalman.GetPosition(&mRec.pos[1], &mRec.pos[0]);
+    mGpsCheck.Tick();
+    e15(&mRec);
+    mTurnSum = 0.0f;
+    ApplyCalib();
 }
 
 void CSensorPhalanx::Data(const void *p, int n)
@@ -1271,7 +1445,7 @@ static inline int kWheelOk(GyroKalman *k)
 void CSensorPhalanx::Step(int a, int b)
 {
     if (b != 0)
-        mDist += mData.Dist();
+        mDist += mState.mData.Dist();
     if (a != 0) {
         UpdateLatAcc();
         UpdateTurn();
