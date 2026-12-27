@@ -1998,17 +1998,6 @@ they wait for a separate agent with a fresh approach.
   free register (tick 15); the original's r7 (tick 26) needs r2, r3, r6, r8 and r9 all unavailable, and no
   block walk order replays that, so the original's address load overlaps more of the block (computing `h`
   before the `mbaff` store or from `slice->field` breaks the rest, 225+).
-- Parked **Hard-parked.** Rounds m3, m5, m6, m8, m9. `park/nv_h264_decode_c_mbpos.cc` (`FUN_081e7bc0`) and its three-plane twin `park/nv_h264_decode_c_mbpos3.cc`
-  (`FUN_081e79e0`): macroblock address to pixel position and plane pointers. The `/ 16` of the width is a
-  `__sdivsi3_i4` call, so the divisor came through an inline function's parameter (`gp_div(d->width, 16)`). Left:
-  the original reads `d->width`, the luma pointer and the stride with the full offset in r0 (`@(r0,rN)`) in the
-  non-field paths and with `add` anchors in the field path, and keeps `mb` in r8 (ours: a scratch register, the
-  division call clobbers none) without saving `field`. A plane sub-struct pointer gives `@(r0,rN)` off the wrong base.
-  In mbpos3 (227) the original lays the `!mbaff` path out first with both MBAFF paths jumping into its tail; a plain
-  `if` gets that order but is 16 halfwords longer (235-237). There the original keeps `mb` in r8 and `field` in r6
-  across both `__sdivsi3_i4` calls (ours: `mb` in r3, `field` copied to r10); the `-f` sweep doesn't move it.
-  neon5: `mbpos` at 135/208; ruled out inline `gp_div` variants, member function, `const` params, and `mbaff` branch
-  flips (still fails to keep `mb` in r8 and `@(r0,rN)` loads).
 - Parked: `park/nv_h264_implicit_wp.cc` (`FUN_081e5800`, implicit weighted-prediction weights), clean C++ in the shapes of the
   matched `nv_h264_direct_temporal.cc`: hw 107, norm 5, flow and size equal. Only a register rotation is left: the original has
   `cur` r10, `par` r11, `ref` r12; ours allocates `ref` first (priority 60000/58 against 122304/128 and 120108/143). A
