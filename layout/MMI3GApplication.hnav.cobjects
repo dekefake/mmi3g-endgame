@@ -4024,6 +4024,7 @@ split src/MMI3GApplication/most/CPDTCPNvidiaDSPResponse.cc
 split src/MMI3GApplication/most/CPDTCPNvidiaDSPDeviceInfoEvent.cc
 split src/MMI3GApplication/most/CPResourcePrioManagerDevImplCtor.cc
 split src/MMI3GApplication/most/CPAudi3GDiagnosticsProcessEvent.cc
+split src/MMI3GApplication/most/CPAudi3GDiagnosticsCtor.cc
 split src/MMI3GApplication/most/CHBDeviceSWDownloadExReadNotification.cc
 split src/MMI3GApplication/most/CHBDeviceSWDownloadExReplyFunctions.cc
 split src/MMI3GApplication/most/CPDTCPNvidiaDSPDeviceInfo.cc
@@ -10550,6 +10551,7 @@ split src/MMI3GApplication/tuner/CSPHAMFMTunerEngineeringStub_version.cc
 split src/MMI3GApplication/tuner/CSPHSDARSTunerStub_version.cc
 split src/MMI3GApplication/tuner/CTunerStationCopy.cc
 split src/MMI3GApplication/usb/CSGUSBSDC_processMediaLauncher.cc
+split src/MMI3GApplication/usb/CSGUSBSDC_ctor.cc
 split src/MMI3GApplication/timemanager/CSGTimeClockHBTime_adjust.cc
 split src/MMI3GApplication/timemanager/CSGTimeClockStaticInit.cc
 split src/MMI3GApplication/timemanager/CSGTimeClock_dtor.cc
