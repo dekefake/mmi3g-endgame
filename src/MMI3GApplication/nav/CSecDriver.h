@@ -38,7 +38,7 @@ static __inline__ unsigned _smp_xchg(volatile unsigned *dst, unsigned src)
 class CSecText {
 public:
     virtual const char *text() const;
-    virtual int append(const char *text);
+    virtual long long append(const char *text);
     virtual int append(char character);
     virtual int vf3();
     virtual int vf4();

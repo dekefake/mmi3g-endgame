@@ -15790,3 +15790,46 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   A block of stores placed behind a loop: the loop sets a `found` flag and breaks, `if (!found) return 0;` follows.
 - `*x = (int)(a * k)` with the converted values in the wrong one of `r0` and `r1`, or constants loaded too early or too late: vary for each factor whether it is a
   literal or a `double` local. In `convertPosition` only the latitude factor is a local, and only where it differs from the longitude factor.
+- **Two parameters swapped while each looks symmetric**: change the statements of the *other* parameters one at a time. A value taken
+  through a local first (`const int shortWave = frequencySW; m->f = shortWave;`) moves that load ahead of the object's pointer
+  load and shifts the ranks of parameters it has nothing to do with. (`CTunerProperties::statusLastSituation`)
+- **A small local that seems to be recomputed, or a copy that will not merge**: somewhere its address is taken by an inline helper
+  (`readDeviceType(data, type)` with `int &type`). The local is memory until `addressof`, so cse does not follow its value
+  across the helper, although no stack slot is left. Try it on the one assignment before touching the rest
+  (`CBthsHmiCtrl::onReadIMEI`, 7 to 0).
+- A value that is stored to a stack slot right after it is loaded and still used from the register, with the slot read
+  back much later, is a local whose address is taken: bind it to a `const T &` (`const int &valid = status;`) and test the
+  reference. The slot order shows which locals were declared first. (`CAMFMTunerPresCtrl_fieldStrength.cc`)
+- A `static inline bool isValid(int status)` around a compare keeps cse from learning the constant; use it on the one
+  test after which the firmware loads the constant again, and the plain compare where it reuses the register.
+- `int value = byteReference; array[i] = value;` instead of the direct assignment swaps the load and address registers.
+- **sched2 swaps a load of a spilled parameter with neighbouring stores, nothing else differs**: a `const T &` parameter's slot is
+  marked unchanging, so no store depends on it. When every caller passes an explicit copy (`find(CASWDLString(name))`), the
+  parameter is by value: the callee gets the address of the copy, the slot is ordinary and the priorities shift.
+  `-fsched-verbose=6` with `-dR` prints the ready lists. (`CSwdlIniFile_findModule.cc`)
+- **Frame far larger than every slot used, all temporaries still at offset 0**: an unused local array. Declared after the
+  statements whose temporaries sit at offset 0 it takes the space behind them and leaves no other trace
+  (`CMediaKeyEventDispatcher::dispatch`: `char text[140]` in the middle of the function, 168 instead of 28 bytes).
+- **A load both arms of a branch start with sits before the branch** (`bf.s` with `mov.l @r12,r5` in the slot, neither arm
+  reloading it): `-Os` code hoisting, which only sees loads into pseudos. `list[index]` with `int &index` loads straight
+  into `r5` and is not hoisted; read it through an inline helper with a by-value `int` in both arms. It also takes one
+  reference off `index`, which can flip its register with a neighbour (`CHBDmsSqlServiceImpl::appendQuery`, 35 to 0).
+- **`mov r9,r4` and `mov r1,r5` swapped around one call, the source order of the rest equal**: sched2 breaks a priority tie
+  by the number of dependents (`-fsched-verbose=6`, forward dependences), and the copy out of `r1` has one more when the
+  next statement loads `r1` again. A callee that returns 64 bits sets `r1` itself and takes that dependent away: declare
+  it `long long` (`CSecText::append`, seen in `CSecDriver::streetName`; every other user still matched).
+- **One constant zero in two registers, the first store using a tested flag and the later ones a register that afterwards
+  holds something else** (`errno`): a variable that starts as `int error = 0;` before those stores and gets its real value
+  later. The zero register and the later value share one hard register because they are one variable. Its position
+  matters: before the first store it matched, after it the zeros merged (`CPNavDBChecker::initLvm`, 55 lines to 18).
+- **A loop's entry test compares the count with its own zero (`mov #0,r1; cmp/ge r2,r1; bt.s; mov #0,r11`)**: an older
+  zero exists, usually a found flag (`int isFound = 0;` before `for (int i = 0; ...)`) whose later tests jump threading removed.
+  The found arm then jumps straight past the not-found arm, which looks like a `goto` (`CPNavDBChecker::finishFinalize`).
+- **Several `list.at(i)` arguments are all called first and their members loaded afterwards at the full offset, before the
+  stack arguments are stored**: the element goes through an inline wrapper that returns the reference (`packetAt(list, i).m_index`).
+  A `const int &` getter also calls first but loads after the stack stores; a direct member read loads after each call.
+- **A constructor computes `this + 128` again for a later call where ours keeps the pointer from the base constructor**: only cse
+  shares such sums (the constant needs a register, gcse does not see them equal), so its path ended in between. An inline
+  accessor taking the class pointer (`listenerOf(CPNavUpdateCtrl *ctrl) { return ctrl; }`) converts to the second base with a
+  null test that folds away later and ends the path. To find the place, put `cut(p, v) { if (p) return v; return v; }`
+  around one initialiser after the other and score each (`CPNavUpdateCtrl::CPNavUpdateCtrl`, 55 lines to 0).

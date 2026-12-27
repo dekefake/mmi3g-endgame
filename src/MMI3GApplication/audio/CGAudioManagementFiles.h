@@ -116,6 +116,11 @@ struct CMediaPathReply {
     char m_path[604];
 };
 
+struct CMediaAttributesReply {
+    int m_id;
+    int m_size;
+};
+
 struct CMediaTextReply {
     int m_id;
     int m_4;
@@ -141,7 +146,7 @@ public:
     virtual void slot6();
     virtual void posixFolderEntry(const CMediaPathReply &reply, int status);
     virtual void posixPath(const CMediaPathReply &reply, int status);
-    virtual void slot9();
+    virtual void attributes(const CMediaAttributesReply &reply, int status);
     virtual void slot10();
     virtual void slot11();
     virtual void slot12();
@@ -483,6 +488,7 @@ public:
     void handleFolderInfo() __asm__("FUN_085da7e8");
     void handlePOSIXGetFolderEntry(const int &entry) __asm__("FUN_085d939c");
     void handlePOSIXGetPath(const int &id) __asm__("FUN_085d903c");
+    void handlePOSIXGetAttributes(const int &id) __asm__("FUN_085d8ef8");
     void requestDriveInfo() __asm__("FUN_085d50e0");
 
 
