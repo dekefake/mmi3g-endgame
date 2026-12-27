@@ -449,17 +449,6 @@ rounds, counted from the entries and from the job lists, score files and drafts 
 (`rcount.py`, `tag.py`), reach 3. DeviceData_Init stays untagged: its draft never compiled, so the sweeps that list
 it scored nothing; it was not started this round.
 
-- **Hard-parked.** Rounds pss-low23, a16, a17, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. sPhonebook_BckGrndDwnldStorage (08056cb4-080580a0, C in out/wip/pss-low23, 249 op lines, 2554 against 2550
-  halfwords): a 5-state loop around sPhonebook_ProcessDownload, which inlines sPhonebook_InitPhonebook, the
-  per-service loop over `svcOrder` (EvtModeMultiple/EvtMode, IRMCMultiple/IrMC, PBAP, RemovePhonebook; AT, Fbus and
-  SyncML are calls) and the SyncML-shaped state machines. Frame (0x1c4), case order, jump tables and InitPhonebook
-  match; every helper needs `*const pb`/`const` type and phone (non-`const` on any one is far worse), the inlines
-  assign their locals after `memset(&st, ...)` like sPhonebook_DownloadViaSyncML, `msg->type` is unsigned, and
-  `char addr[18] = ""` comes after PBAP's other initialisations. Left: pb lands in r9 and ProcessDownload's `ret` in
-  r10 (the original r10/r9), and from that the zero-register choices of the IrMC/PBAP initialisations (the original
-  stores the spilled flags from a reload register, `msg` from pbData's register); EvtMode's type-1 free/`msg = 0`
-  is crossjumped into case 8's failure copy in the original, ours reuses `&msg` and the receive result's zero so
-  it stays separate. Inlining ProcessDownload into the case by hand is worse.
 - AT_strtoul (08117080, C in out/drafts/AT_strtoul.c, 6 of 216 aligned lines): a 24-bit BSD strtoul with `flags` (1 unsigned,
   2 neg, 4 overflow, 8 any), `lim = 25` set after `cutoff` and a toupper helper returning `int`. Left: `~0x40` gets r3
   in the original and the in-loop `__udivsi3_i4` address is reloaded, ours the other way round. Both are 2 refs, so

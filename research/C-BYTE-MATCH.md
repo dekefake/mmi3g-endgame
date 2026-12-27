@@ -13952,3 +13952,13 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`dproto_DecodeStream`).
 - **`bt; mov #0,rN` where ours computes the zero with `movt`**: assign from a variable already holding zero (`cr = none;`), not a literal
   (`dproto_DecodeStream`).
+- **`pb` one callee-saved register too low (`r9` for `r10`) through a whole function of inlined state machines**: the
+  original gave that register to one helper's `state`, whose priority (`floor_log2(refs) * refs / life`) must pass
+  `pb`'s. Write `state` in every arm (`if (msg == 0) state = 9; else ...`, `if (ret == 1) state = 3; else state = 0;`)
+  instead of a preset that one arm overrides: more references, shorter life. dbr removes the extra moves again, so the
+  listing does not show them. The same holds for a call that computes an address first (`if (Contained(...) == 6)
+  state = 9; else ...`): with a preset the address cannot share `state`'s register
+  (`sPhonebook_BckGrndDwnldStorage`, 214 to 0 lines after fourteen parked rounds).
+- **Spilled flags initialised to 0 store from the register of the nearest earlier `x = 0`**: `pbData = 0; msg = 0;
+  timeout = 0; opened = 0;` stores the flags from `timeout`'s register, `timeout = 0; pbData = 0;` from `pbData`'s; a
+  spilled `timeout` gives a scratch register (`sPhonebook_BckGrndDwnldStorage`).

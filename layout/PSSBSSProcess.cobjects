@@ -59,12 +59,14 @@
 0804e000 src/PSSBSSProcess/VCard_GcfMsgMgr_Call_RecvAcceptCB.c
 0804e1c8 src/PSSBSSProcess/VCard_DASetEventDestination_Call.c
 0804e30c src/PSSBSSProcess/sVCard_DASetEventDest_callDataCompFunc.c
+08056cb4 src/PSSBSSProcess/sPhonebook_BckGrndDwnldStorage.c .rodata=08250070
 08064738 src/PSSBSSProcess/sDataAccess_Common_RespCB.c
 08094920 src/PSSBSSProcess/SMS_GcfMsgMgr_Call_DeleteEntryCB.c
 0809c2c4 src/PSSBSSProcess/sVCardDyn_Send.c
 080a7354 src/PSSBSSProcess/MtagPlugin_Exec.c
 080a9a54 src/PSSBSSProcess/MergePlugin_Exec.c
 080ac2c0 src/PSSBSSProcess/DataBase_AddPhonebookEntries.c
+080ad28c src/PSSBSSProcess/BasePlugin_Exec.c
 080b01cc src/PSSBSSProcess/dproto_DecodeStream.c
 080b0fac src/PSSBSSProcess/dproto_Decode.c
 08135668 src/PSSBSSProcess/sPhone_GcfMsgMgr_Call_DiagExecuteCB.c
