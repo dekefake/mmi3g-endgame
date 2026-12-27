@@ -11733,3 +11733,4 @@ split src/MMI3GApplication/nav/CPNavDBChecker_errorBits.cc
 split src/MMI3GApplication/tuner/CTunerProperties_lastSituation.cc
 split src/MMI3GApplication/bt/CBthsHmiCtrl_imei.cc
 split src/MMI3GApplication/audio/CGAudioManagementFiles_attributes.cc
+split src/MMI3GApplication/swdl/CASWDLDigitalRightsManager_reportStatus.cc
