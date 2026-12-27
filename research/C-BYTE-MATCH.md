@@ -15028,3 +15028,11 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - **`mov rA,rB; shlr2 rB; ... mov #3,r1; and r1,rB` where ours computes in `r0`**: the word is read from memory again in the source and gcse
   turns the second read into a copy. Mix a local (`flags`) and an accessor on the element (`s.m_links[i].isOpenForward()`) per use; which use
   takes which form also decides the last register swap (`082475bc`, by script over all combinations).
+- **Two consecutive `int` parameters keep registers of higher priority away and stand in a pair** (`mov r5,r11; mov r6,r12`,
+  passed on together at every use, while an address with more references loses its register and is rebuilt as `mov #N,rX;
+  add r14,rX`): they are one 8-byte value, a struct of two `int`s or a `long long`. A DImode pseudo counts twice in global
+  allocation. Two `int`s cost 84 lines in `CHBFunctionPropMotherArray::createWindow`.
+- **`mov.l rX,@(N,r14)` of a new pointer just before a call taking `T *const &`**, where ours stores it at once: the parameter is a
+  pointer to the base class, so the reference binds to a temporary made at the call.
+- **A load that stays behind a store into a local object**: the store went through a scalar reference
+  (`setRequestId(event.m_requestId, id)`), which drops the struct flag on the memory and with it the no-alias answer.
