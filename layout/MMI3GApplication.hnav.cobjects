@@ -6090,6 +6090,7 @@ split src/MMI3GApplication/nav/cdmLock.cc
 split src/MMI3GApplication/nav/CCdmISO9660Access.cc
 split src/MMI3GApplication/nav/CCdmCommunicationToMOST.cc
 split src/MMI3GApplication/nav/CCdmMultiDatabaseAccess.cc
+split src/MMI3GApplication/nav/CCdmMultiDatabaseAccess_getNext.cc
 split src/MMI3GApplication/nav/cdmDatabaseNames.cc
 split src/MMI3GApplication/nav/cdmTask.cc
 split src/MMI3GApplication/nav/CCdmDatabaseList.cc
