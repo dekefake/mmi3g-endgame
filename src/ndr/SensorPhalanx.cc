@@ -879,6 +879,50 @@ int CSensorPhalanx::NewCalib(int calib, int force)
     return 1;
 }
 
+const char *CSensorPhalanx::Mode(const char *arg, int n)
+{
+    if (arg != 0) {
+        CmdParser p;
+        p.init(arg, 0, 0);
+        p.skipDelims();
+        long l = p.longValue();
+        int m = l;
+        if ((unsigned)l <= 3 && l != gSenCfg.mNoWheel) {
+            switch (m) {
+            case 1:
+                gSenCfg.mNoWheel = 1;
+                break;
+            case 2:
+                gSenCfg.mNoWheel = 2;
+                break;
+            case 3:
+                gSenCfg.mNoWheel = 3;
+                break;
+            default:
+                gSenCfg.mNoWheel = 0;
+                break;
+            }
+            Trace(2, "Calib reset because of gps/wheel using change");
+            NewCalib(0, 1);
+        }
+        switch (gSenCfg.mNoWheel) {
+        default:
+            snprintf(mText, 80, "MODE 0 NORMAL");
+            break;
+        case 1:
+            snprintf(mText, 80, "MODE 1 IGNORE WHEEL");
+            break;
+        case 2:
+            snprintf(mText, 80, "MODE 2 GPS ONLY");
+            break;
+        case 3:
+            snprintf(mText, 80, "MODE 3 GPS ONLY+");
+            break;
+        }
+    }
+    return mText;
+}
+
 void CSensorPhalanx::UseManufacturerCalibration()
 {
     if (m1c == 0)

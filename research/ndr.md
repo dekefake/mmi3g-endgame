@@ -608,8 +608,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CSensorPhalanx` (draft `src/ndr/park/SensorPhalanx.cc`): `UpdateTurn` (0x806fb1c) 89 of 96: the original saves fr12-fr15 and keeps
   the scale sum in fr14 and `0.1f` in fr15 across the second `fabsf`, ours saves fr12-fr14 with the sum in fr12
   (a `GyroKalman *` local and a named `0.1f` tried).
-  `Mode` (0x8072884) 102 of 142, one instruction short: the original copies the parsed mode into r2 in the first
-  branch's delay slot and stores that copy, ours stores r0 (types, compare forms and `= m` cases tried).
   `UpdateLatAcc` (0x806f9e8): one saved register short, the same as `UpdateTurn` (the original saves fr12-fr15,
   ours fr12-fr14); `GetSpeed()`, `/ 10.0f`, a `float *` and both arm orders tried. `Record` (0x806fbe4, its own start
   now) shifts every register by the `t` argument the original moves to r8 at once; a `register` r8 local gives that
@@ -777,7 +775,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `*=`, CSE/web/unswitch/if-conversion/crossjumping flags.
 - `cfgTrim` (0x806d2c4), `CDrLogCodec::Begin`
   (0x8067250),
-  `CSensorPhalanx::Mode` (0x8072884), `mcCmdSetLevel` (0x806e22c), `CResMgr::devctl`
+  `mcCmdSetLevel` (0x806e22c), `CResMgr::devctl`
   (0x8082d3c), `CValueQueue::write` (0x808782c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
   `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close their gaps.
 
