@@ -659,9 +659,7 @@ they wait for a separate agent with a fresh approach.
   of line, reproduced with a tag ctor `NvHmsf(Zero) { Set(0,0,0,0); }`; `==`/`!=` share a `bool r = false; if (...)
   r = true;` helper. Files whose functions are all mangled members define the layout names with global `.set`, and are
   checked with `AH_FN=<mangled> out/ah_ms.sh` (first.sh finds no layout function).
-- NV demux core (`nv_dmx_core.cc`, `nv_dmx_close.cc`): **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `FUN_08113d40` (open, `src/io-media-nvidia/park/nv_dmx_open.cc`):
-  flat init of ~50 fields; the original saves r8-r12 and uses three zero registers. Source in its emitted store order is
-  closest (221 normalized lines).
+- NV demux core (`nv_dmx_core.cc`, `nv_dmx_open.cc`, `nv_dmx_close.cc`): matched.
   AVI parse/index (`nv_dmx_parse.cc`, `nv_dmx_idx_*.cc`): ctl 0x46c, need 0x470, state 0x474, rate 0x48c, dur 0x49c,
   idx 0x93c (20-byte entries), per-stream lists 0x958-0x978; the ctl-seek helper is a `static inline` per file. The
   need inline (`nv_dmx_parse_hdr.cc`) tests `r == 1` after the `if (c)` call, outside it.
@@ -891,11 +889,13 @@ they wait for a separate agent with a fresh approach.
   (`nv_ac3_hdr_parse.cc`) stores its last bitfield, `lfeon`, as a mask through an `unsigned *` cast of the word.
 - NV source G (vtable 0x82b02ac, `nv_src_g*.cc`, `nv_dmx_src_c.cc`): a `__attribute__((may_alias))` int field keeps a
   load outside a split 64-bit store where file-wide `-fno-strict-aliasing` breaks the NvPtr releases. **Hard-parked.** Rounds h2, h4, h6, h7, h8, h10. `FUN_080fd3e0`
-  (seek to time, `src/io-media-nvidia/park/nv_src_g_seek.cc`, asm-free, 83 halfwords, 14 normalized with `x350` as a union member): the NvPtr
-  conversion operator in the wait loops and an inline `ms * 10000` helper give the original frame, spills and pairs.
-  Left: the reload registers of `this + 0x33c` (r6 and r7 in the two arms, ours r1 twice, which also overwrites the
-  copy of `t2`'s high word the original still adds from r1) and a second reload of that slot before the `x35c` load.
-  Every order of the two `pos` sums, of `tt` and of the declarations stays at 83 or gets worse.
+  (seek to time, `src/io-media-nvidia/park/nv_src_g_seek.cc`, asm-free, 104 halfwords but 7 normalized): `pos = s->x35c + idx * s->x350;` and a
+  `volatile` read of `p2`/`p3` in the wait loops make everything up to the end of the first loop and the whole index arm identical. Left: ours
+  loads `b` a second time after each loop, the rest is shifted by that load. The original reads the pointer once, through an address computed inside the loop
+  (`&s->p2`, turned into `@(r0,r14)` after reload). The second read has to survive cse2 and die in postreload, or the address has to
+  be used after the loop. If the constant 0x314 needs a reload into r0 (plain `!s->p2`, 77-83 halfwords), the reload registers at the top move from r1 to r0.
+  Ruled out: `b` assigned from the volatile read (address hoisted), the volatile read second, pointers or references to `p2`/`p3` (they take r13), with or
+  without `release()` through them, `may_alias` reads, `done` flags, top-tested loops.
 - NV demux (ASF/AVI) source (`nv_dmx_src*.cc`): ctl 0x88, demux 0x8c, ev 0xa20, queue 0xa3c, NvPtrs 0xaa4/0xaa8, dur
   0xaac, step 0xab4, skip 0xabc, trick 0xac0, has_audio 0xac8, video info 0xacc-0xae0, blob flag 0xae4 + 1024 bytes,
   format tag 0xee8, audio 0xeec-0xef8, time 0xefc, valid 0xf04. `nv_dmx_src.cc` needs `-fno-strict-aliasing`;
@@ -1151,7 +1151,7 @@ they wait for a separate agent with a fresh approach.
   (`nvma_rm_sys_alloc.cc`, 12 of 112 halfwords, plain C, everything after the first send identical but one register): the r8/r9 pair the original
   saves without a visible use is the 64-bit limit; `n.hi = limit64 >> 32` is folded to 0 only after register allocation. Left: the original has two
   zeros in the first block, `offset` low in r3 and both high words in r1, and `n.hi` stored from the send's result (r0). With `m.offlo`, `m.offhi` as a
-  literal 0 or from a 64-bit offset 18 at best, store orders by climbing (about 90000 forms) none below 12. In `FUN_081504e0`
+  literal 0 or from a 64-bit offset 18 at best, store orders by climbing (about 90000 forms) none below 12; `u64` fields for the offset and limit are 63 and up; chained stores with `volatile` fields and 64-bit zero locals 11 (22000 forms). In `FUN_081504e0`
   `m.size` stored through `p = &m` gives the `@(24,r11)` stores and `if (!(d->flags & 2)) { second send }` the
   tail; left, ours keeps the `1` of `d->flags = 1` in r13 for `n[2] = 1` where the original rematerialises it and
   holds `0x85` and the send address instead (r14, r13). `-fno-gcse`, `-fno-thread-jumps`, `-fno-cse-skip-blocks`,
@@ -1347,13 +1347,7 @@ they wait for a separate agent with a fresh approach.
 
 - `timeval` needs an `int tv_usec` and the seconds a separate `unsigned` local; the singleton getter needs
   `*(void **)&obj = vptr` for store order; the buffered read needs `__builtin_expect` on the `count == 0` half of the EOF
-  test. Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_081711a0` with hidden GetPos/GetSize
-  (`nv_file_seek.cc`, 65 without the getters): as a member function with a plain `int d = pos - old;` every instruction and block is the
-  original's; only the registers differ. Global allocation serves `this` (15385) ahead of `old` (14546) and gives it r8, where the
-  original has `old` in r7:r8 first, then `this` in r9 and `off` left in r5:r6. Every form that turns the order round changes the
-  distance code: an inline taking the `long long` difference shares the load of `pos` (41), an inline `Fwd`/`Back` on the
-  buffer returning a `bool ok` keeps the front to +0x46 but adds the flag. Ruled out: `__builtin_expect` on every test in
-  all combinations, switch case orders, `goto`/result variable exits, a free function, inline compares.
+  test.
 
 ## Marshal strings, refcounted buffers, GUID and AES (0x817e640 on)
 
@@ -1655,16 +1649,7 @@ they wait for a separate agent with a fresh approach.
   `j` for the run-length and rectangle loops; with its own counter the run-length loop swaps `i` and the hoisted
   `0x7e0c` in r9/r10.
 - Parked in `park/`:
-  **Hard-parked.** Rounds b24, h2, h4, neon4. `nv_h264p_mb_pred_cabac.cc` (`FUN_081d20a0`, CABAC mb_pred, 105 of 496, zero asms; was 273/286):
-  using `#define c (&p->ctx)`, declaring `int i = 0;` before `if (fy_part_pred(t, 0) != 6)`, writing the `ref_l0` loop as `for (; i < ...; i++)`
-  and `ref_l1` as a `t1: if (i < ...) { ... i++; goto t1; }` loop matches the 20-byte frame (`p` r14, `t` @r15, `c` r12, `i` r11), `c`/`i`
-  hoisted ahead of `part_pred(t, 0)`, all four inter loops and both intra loops structurally. Flipping to `if (t != 0 && part_pred != 5)`
-  removes the extra `mov r0,r13` at 0x81d2320 (105/496, all remaining diffs are regrename ticks because inter comes before intra);
-  keeping intra first gives 116/496 (first diff +0x58, exact intra/inter rename order) except gcse+cse keeps `mov r0,r13` at 0x81d2320.
-  Ruled out: member functions, local `fy_ctx *c` (either spills `c` or hoists `c+64`), `while` for `ref_l1` (hoists `0x7cfc`),
-  own counters for mvd loops, `unsigned char n`, `int t`, `__builtin_expect`, early returns, single `-fno-*` flags.
-  neon5: ruled out splitting `if (t != 0 && part_pred != 5)` with nested `if`s, `switch` on `part_pred`, and
-  `for`/`do-while` loop restructurings (all >= 105/496). Large context derivations are left in asm. The CAVLC macroblock_layer `nv_h264p_mb_cavlc.cc` stores
+  Large context derivations are left in asm. The CAVLC macroblock_layer `nv_h264p_mb_cavlc.cc` stores
   `cbp % 16` before `cbp / 16`, its CABAC twin the other way round. **Hard-parked.** Rounds h2, h4, h12, hp12. `nv_h264p_residual.cc` (`FUN_081d2b00`,
   CAVLC residual; the draft uses getters for every nested member, hw 362, norm 126): the 4x4/8x8 arms, `cdc` ternary and OR loop are laid out like the original, but the
   outer `i8` loop hoists `c+64` and `c+0x4ebc` out of the inner loops' preheaders (the original recomputes them
@@ -1809,7 +1794,9 @@ they wait for a separate agent with a fresh approach.
   `cur` r10, `par` r11, `ref` r12; ours allocates `ref` first (priority 60000/58 against 122304/128 and 120108/143). A
   `__builtin_expect` on the scaled arm puts `ref` last but swaps `cur` and `par`, so the original predicts that arm below 0.9 and above
   ours. Predicates, early-return helpers, `bool IsLong` and an expect on each of the three tests don't reach it; a `short tx` is 65
-  but adds an `exts.w`, `-fno-rerun-cse-after-loop` 58.
+  but adds an `exts.w`, `-fno-rerun-cse-after-loop` 58. `ref` would go last with a life of 72 insns, or with the scaled arm
+  taken 46-62% of the time (250 more shapes tried). Expects on every combination of the tests (5400) and statement orders of the
+  field arm (7700) stay at 107.
 - `nv_h264_pred_mv.cc` (motion-vector prediction with the 16x8/8x16 rules): separate neighbour locals (a `{n, x,
   y, mv, ref}` struct per neighbour lets cse address `C.ref` and `C.mv` from `&B.ref`), element-wise `out` copies,
   and the `w == h` call first as its own then-arm, the four rules and the shared call in the `else`.
@@ -2079,7 +2066,9 @@ they wait for a separate agent with a fresh approach.
   in the 4x4 loop the registers of `j`, `y` and the `j * 32` giv: `d0` prefers r8, which keeps `y` and `j` off it
   (the preference comes from its load through `&p`, which local allocation puts in r8; `d` first, a later copy and an inline wrapper for
   `get` don't move it).
-  Ruled out: `d0`/`d`/`q0`/`q` declarations and types, load and mask orders of `x` and `y`, loop bounds, a `slot` member.
+  Ruled out: `d0`/`d`/`q0`/`q` declarations and types, load and mask orders of `x` and `y`, loop bounds, a `slot` member, loop forms, accessors, a nested
+  struct and `unsigned`/`void *` for the pointers (380 forms). In the original `&p` is in r9 before renaming, because a constant local to that block (0xf3c) took r8 first; in
+  ours 0xf3c is also used by the loop's entry test and so is global.
 - `nv_vp1_dxva2_open.cc` (`FUN_0824e180`, fills packed `DXVA_PicParams_H264`): matched by keeping the `r0` `"=z"` tie
   on a fresh `hp_src *s_ = src;` copy *after* the `r2`-pinned `vt_ = *(void ***)src;` load inside the non-field
   `top_poc` call, so `mov.l @r10,r1` is not blocked and `mov r7,r5` has no asm between `and r5,r7` and `jsr` and
@@ -2210,7 +2199,11 @@ they wait for a separate agent with a fresh approach.
   virtual base `INvDirectory`'s own vptr (0x82bef78). `nv_netdir_dtor.cc` (`CNvNetDirectory` D2/D1/D0,
   0x82323c0..0x82329e0) matched by passing `m_dev` to `m_cache->v1(m_dev)` (returning `int`, as in
   `CNvFileHandleNet::~CNvFileHandleNet`), keeping `r5` live into the branch and aligning the vptr stores and regrename.
-- Parked in `park/`: **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9. `nv_bits_get.cc` (0x8231480, 32 of 80: `cur` vs mask load order and the `bits`/`cur` registers; the refill reads `p[0] << 24 | ... | p[3]` off a local `p`, then `ptr = p + 4`; the sibling `show`'s field types, `left` decremented before `cur` is stored, `w` reused for the result, `b = bits - n` locals, `gv_mask[n] & v` and `bits >= n` don't change it; m4: Ghidra's arm order, refill first, is 75). `unsigned char *p` member + `int b = bits - n` + inline `refill` reaches 8 of 80 cleanly (`out/nv_bits_get.cc`; remaining 8 halfwords are `cur` vs mask schedule and `r2`/`r3` swap). The pthread/mutex, catch-block,
+- Parked in `park/`: **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9. `nv_bits_get.cc` (0x8231480, 21 lines, 10 normalized; everything from the refill arm's start to the `left` store is identical): the original does not schedule the
+  refill into the tail, so a loop ends there (`while (n > bits) { ...; break; }` gives it, `do { } while (0)` does not). `int b = bits - n; bits = b; val = cur >> b; return
+  gv_mask[n] & val;` makes the first arm identical, but only with `val` stored straight from both shift arms, and that loses r5 in the refill. Left: the first
+  arm's registers and the tail, where the original copies `w` (r3 to r6) before shifting it. Ruled out (about 250000 forms): one result variable for both arms, helpers for mask and
+  shift, `refill` returning `w`, `cur` or nothing, all int types of the fields. The pthread/mutex, catch-block,
   NvRefCountImpl and VTT ctor functions (SjLj) are left in asm.
 
 ## Connection and UTF-16 string wrappers (0x8232000 on)

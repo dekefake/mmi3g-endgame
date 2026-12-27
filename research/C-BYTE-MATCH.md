@@ -15738,3 +15738,20 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   pointer was made by the loop optimizer from an index. For diagnosis `pointer++; pointer--;` between the uses gives the same code.
 - Two spill slots whose store and load the firmware leaves in order while ours swaps them: only the slots of declared variables are known not to
   overlap. One of the two is a register the compiler made (loop optimizer, gcse), not a variable of the source.
+- An extra `mov rA,rB` of an address after gcse means cse made the PRE register canonical, because that register is
+  mentioned later in the function than the original. Give the later arm its own copy of the address (a local pointer
+  used once is enough): the PRE copies are then dead and go away before cse.
+- A bottom-tested loop whose invariants are all recomputed in the body has no loop notes: `goto test; body: ...; test:
+  if (cond) goto body;`. A `for` gives the same code only when PRE inserts something in its entry block ("phony" in the
+  loop dump). Whether the test is at the top or the bottom shows only in the order of the renamer's picks.
+- Two variables a few percent apart in global allocation (`23.lreg` has refs and insns, priority = log2(refs) * freq / insns): list
+  which arms mention only the one that must lose, and mark those unlikely. An if-chain with `__builtin_expect` on both
+  tests did what no expect on a `switch` could (`FUN_081711a0`).
+- A block of plain stores where one store comes earlier than its register order allows: read the priorities in the `-dR -fsched-verbose=6` dump. A store
+  that is exactly one step more urgent has another store depending on it, so both fields are `volatile` (`nv_dmx_open`, 24 to 5).
+- `a = b = 1.0` keeps both addresses alive at once and so allocates other registers than two statements. For a long initialiser, search the statement order
+  by single moves and score registers and masked instructions separately; the last swap went away with one more move.
+- Instructions of two source parts that never mix although the scheduler could mix them: a loop note stands between them. A loop that runs once and
+  ends in `break` leaves one.
+- The renamer never gives a register its own number back and skips those live across the chain, so the first renamed register of a block tells the raw one.
+  Reload hands out its registers in rotation over all spill registers of the function: one reload into r0 anywhere shifts the ones at the top (`FUN_080fd3e0`).
