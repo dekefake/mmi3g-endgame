@@ -96,7 +96,7 @@ public:
     unsigned mTime;
     unsigned short mTime10;
     short m11e;
-    int m120;
+    int mRizTime;
     int mExtGyroInit;
     unsigned short mExtGyroTicks;
     short m12a;
@@ -114,6 +114,7 @@ static inline long bitSet(unsigned char v, int mask)
 }
 
 extern int ch5StdTrace __asm__("d_0809977c");
+extern unsigned short prevRizTs __asm__("d_080997a4");
 CContainer *rootObject() __asm__("FUN_08048abc");
 
 const char *CProcessCh5::className()
@@ -127,7 +128,7 @@ const char *CProcessCh5::className()
 CProcessCh5::CProcessCh5(int id, const char *name, const char *b)
     : CContainer(id, name, b),
       mRizErrors(0), mRevErrors(0), mTempErrors(0), mGyroInit(0), mGyroTime(0), mGyroRest(0), mGyroTicks(0),
-      mAccInit(0), mAccScale(0), mTime(0), mTime10(0), m120(0),
+      mAccInit(0), mAccScale(0), mTime(0), mTime10(0), mRizTime(0),
       mExtGyroInit(0), mExtGyroTicks(0), mExtGyroTime(0), mExtGyroVal(0),
       m134(1), m135(1)
 {
@@ -204,6 +205,54 @@ struct Ch5GyroRec {
     int value;
     unsigned short count;
 };
+
+int CProcessCh5::processRiz(unsigned char id, const unsigned char *msg, unsigned short len, unsigned char flags)
+{
+    if (len < 1 || len > 8) {
+        if (++mRizErrors <= 10 || mRizErrors % 10 == 0)
+            debugErr("CProcessCh5::processRIZ length error %u/%i/%ld\n", len, 8, mRizErrors);
+        return -1;
+    }
+    unsigned char i = 0;
+    unsigned short v = i;
+    const unsigned char *p = msg;
+    unsigned short ts = i;
+    unsigned short w[4] = { 0, 0, 0, 0 };
+    m138.assign(mTime10);
+    member(0x200d9)->update(m138, -1);
+    unsigned char f = flags;
+    do {
+        if (f & 1) {
+            memcpy(&v, p, 2);
+            m138.assign(v);
+            member(mPulseIds[i])->update(m138, -1);
+        }
+        memcpy(&w[i], p, 2);
+        i++;
+        f >>= 1;
+        p += 2;
+    } while (i < 4);
+    memcpy(&ts, p, 2);
+    int own = mTime - mRizTime;
+    int ioc = ts - prevRizTs;
+    unsigned short count = 0;
+    memcpy(&count, msg + 8, 2);
+    if (ch5StdTrace == 0)
+        debugInfo("[%010lu]!%s %04X %04X %04X %04X %04X\n", getTimeMs(), "RizW4", count, w[0], w[1], w[2], w[3]);
+    else
+        debugStd("[%010lu]!%s %04X %04X %04X %04X %04X\n", getTimeMs(), "RizW4", count, w[0], w[1], w[2], w[3]);
+    if (own < 60 || own > 150)
+        debugErr("RIZ: JITTER OWN CPU [%d] ms, prev/current [%d/%d], mNaviTimestamp [%d]\n", own, mRizTime, mTime,
+                 mTime10);
+    if (ioc < 60 || ioc > 150) {
+        if (ioc + 0xffff < 60 || ioc + 0xffff > 150)
+            debugErr("RIZ: JITTER IOC [%d] ms, prev/current [%d/%d], mNaviTimestamp [%d]\n", ioc, prevRizTs, ts,
+                     mTime10);
+    }
+    mRizTime = mTime;
+    prevRizTs = ts;
+    return 0;
+}
 
 int CProcessCh5::processGyro(unsigned char id, const unsigned char *msg, unsigned short len, unsigned char flags)
 {
