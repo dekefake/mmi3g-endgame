@@ -13584,3 +13584,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   references and `volatile` leave it in registers or load it too late.
 - Return types of a group of getters need not agree. Four values passed to an inline by-value setter took r8/r9 swapped
   until exactly one of the getters returned `unsigned short` and the others `int`: sweep the types per getter, not all together.
+- `this` and another long-lived value swapped although every branch weight leaves them so: check the priorities in the
+  `.lreg`/`.greg` dumps for a third pseudo that shares the other's register. An extra `result = 0;` in both arms of a later test
+  gave `result` its eighth reference (`floor_log2` 3), so it was allocated before `this` (`CHBGWavePlayer::validate`).

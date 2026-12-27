@@ -2251,6 +2251,7 @@ split src/MMI3GApplication/waveplayer/CHBGWavePlayer_file.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_fill.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_job.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_setUp.cc
+split src/MMI3GApplication/waveplayer/CHBGWavePlayer_validate.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_synthesize.cc
 split src/MMI3GApplication/waveplayer/CHBWPLJobData.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_play.cc
