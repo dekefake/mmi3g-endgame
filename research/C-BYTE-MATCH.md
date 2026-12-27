@@ -15042,3 +15042,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   register number. Then search the order of the `switch` arms for the firmware's picks, with the call types and the crossjumped tails free. A tail or an
   `else` arm that only fits behind another block gives the direction of an `if` as well (ndr's `processInput`, 146 to 0; ten arms, two inverted `if`s).
 - **Two arms with the same code apart from a constant** (`x++` and `x--`) are easily assigned to the wrong `case` when registers are compared: check the compare tree.
+- **`x = 0` for a call-saved variable stands in a block of its own behind a call that two arms share**: one more arm ends in the same assignment. There
+  sched2 moves it up over the calls, so the assembler shows it far earlier than the source has it. Move such an assignment through every
+  position of each arm, behind the last call too (`ret = 0` behind `unlock()` in ndr's `CIOSSocket::iosWrite`, 99 to 0).
