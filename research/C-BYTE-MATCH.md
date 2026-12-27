@@ -14965,3 +14965,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`CGGRTriangleRasterizer::fill`)
 - **Constructor arguments in another order**: `T x = T(args)` against `T x(args)`. (`CG3DRenderer::renderStripes`)
 - **An outer loop index that is reloaded after the inner loop**: the match in the inner loop ends both with `j = high; break;`. (`CG3DGLModel::updateOutlines`)
+- **A loop's first element is loaded and copied (`mov.b @..,r1; mov r1,r3`), the next ones go straight to `r3`**: the test and the body both read the element
+  (`i < size && m_buffer[i]`, then `m_buffer[i]` twice in the body) and gcse shares the load. (`CNavTelegramWriter::finish`)

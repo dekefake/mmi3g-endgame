@@ -1,17 +1,25 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav */
+/* asmtree-syms: strlen=0x0804cc08 strcpy=0x08048cd0 */
 #include "CNavTelegram.h"
+
+extern "C" {
+unsigned strlen(const char *text);
+char *strcpy(char *target, const char *source);
+}
 
 struct SNavTelegramAddress;
 
 int encodeAddress(const SNavTelegramAddress *address, int *value) __asm__("FUN_09387850");
 void beginStream(CNavBitStream *stream, char *buffer, int size) __asm__("FUN_08e7d544");
+int addChecksum(char *text) __asm__("FUN_08e7d760");
 
 class CNavTelegramWriter {
 public:
     void begin(const SNavTelegramAddress *address, char *buffer, int size) __asm__("FUN_093878f0");
+    int finish() __asm__("FUN_09387980");
 
 private:
-    enum { TextSize = 512 };
+    enum { TextSize = 512, Offset = '%', Mask = 127 };
 
     char *m_buffer;
     int m_size;
@@ -33,4 +41,41 @@ void CNavTelegramWriter::begin(const SNavTelegramAddress *address, char *buffer,
     m_stream.put(value, bits);
     m_stream.put(m_number, 7);
     m_headLength = (bits + 13) / 7;
+}
+
+int CNavTelegramWriter::finish()
+{
+    if (!m_stream.finish())
+        return 0;
+    int length = strlen(m_buffer);
+    if (length >= TextSize) {
+        length = TextSize - 1;
+        m_buffer[TextSize - 1] = 0;
+    }
+    if (m_number == 0) {
+        strcpy(m_last, m_buffer);
+        m_lastLength = length;
+    } else {
+        if (length > m_lastLength) {
+            while (length > m_lastLength)
+                m_last[m_lastLength++] = Offset;
+            m_last[m_lastLength] = 0;
+        } else if (length < m_lastLength) {
+            int end = length;
+            while (length < m_lastLength)
+                m_buffer[length++] = Offset;
+            m_buffer[length] = 0;
+            m_lastLength = end;
+        }
+        for (int i = m_headLength; i < TextSize && m_buffer[i]; i++) {
+            char character = m_buffer[i];
+            m_buffer[i] = ((m_last[i] - Offset ^ m_buffer[i] - Offset) & Mask) + Offset;
+            m_last[i] = character;
+        }
+        m_last[m_lastLength] = 0;
+    }
+    if (m_number++ >= m_period)
+        m_number = 0;
+    addChecksum(m_buffer);
+    return 1;
 }
