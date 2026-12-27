@@ -13756,3 +13756,46 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - A few instructions gone in an inlined open or check function: give it a `short` result (`static inline short xacOpen...`).
 - One delay slot filled from the other side of a branch (or left empty) is a branch prediction: `continue` at the end of an arm, instead of
   `else`, changes it. Try each arm of the loop body with `continue`.
+- **An `extu.b` too many after two `movt` and an `or`, or `and` + `extu.b` + `tst` where the original has one `tst r1,r2`**: each comparison is an
+  inline function returning `int`, and `a == x || a == -1` as one such function (fold makes it a non-short-circuit OR of plain locals). A constant passed
+  to the function as a parameter is shared with other uses of the same value (`mov #-1` in the branch's delay slot); written inside the function it is
+  not (`CGdbMrdRoot::GetObjects`).
+
+- **First of a row of zero stores issued early, ahead of a neighbouring member's store**: the row is an array (`int m_ids[4]`), not separate members.
+  Element stores through different base registers (`@(32,r8)`, `@(4,r1)`) count as dependent in sched2, member stores do not; one wrong layout
+  kept six functions of the class family a few instructions off (`CRouteIdentifier`).
+
+- **Two class temporaries of neighbouring assignments in separate stack slots where ours shares one**: both are created in one full expression
+  (`a = A(x), b = B();`, or a call that takes the first by reference); a temporary's slot is free again only at the end of the statement
+  (`CGdbRouteAdministration::Reset`).
+- **`base` loaded before the index is scaled, `mov idx,rN; add base,rN`**: ours adds the index to the base for `&m_tables[index]`.
+  Compute the address on integers with the base in a local: `unsigned tables = (unsigned)m_tables; entry = (T *)(index * sizeof(T) + tables);`
+  (`CGdbRefTableDirectory::onLoaded`).
+- **`&iterator` and the reader's address in swapped callee-saved registers** in a row of `iterator >> field`: the operand order of the
+  inline decides which pseudo comes first. `static inline void readValue(int &value, CBlockIterator &iterator)` against `operator>>`.
+- **`if (!p) { GN_ASSERT; return 0; }` with registers off all over**: write `if (!p) GN_ASSERT(...); if (!p) return 0;`. The return path then
+  stores the known-zero `p` in the trace scope, and the trace context is shared.
+- **Object followed by tables in the same block** (constructor): advance one `char *position` over the parts, instead of `base + n` for each.
+- **`@(0,rN)` for the first member of a sub-struct at an offset above 64**: store the members directly (`m_box.m_left = 0;`), not through
+  an inline method of the struct.
+- **Body instructions that never move above the prologue's stack adjustment, or above some other point, for no visible reason**: a
+  disabled trace, `while (0) CGnTraceNull();` (or `while (0) ;` where the frame has no extra 4 bytes). The empty loop is gone, its loop notes
+  stay, and sched2 treats them as a barrier. Try it at the start of a function, then between statements, before searching statement orders
+  (`CISLitSearchSlot::openText`, `CGdbRouteKnotKiller` constructor).
+- **`mov rX,rN; add #44,rN; mov.w @rN` for each field where ours steps one register over the fields** (the pointer is dead after): declare the
+  pointer parameter `T *const p` in the definition; the mangled name stays (`CGdbLevel`, `CHBLogDevBase::processMessage`).
+- **Two int parameters in consecutive callee-saved registers, ranked together**: one struct passed by value (`CISLitLocation`).
+- **`mov #1,r1; and rX,r1; tst r1,r1` where ours has `and #1,r0`**: the mask is a local set in an earlier block than the test
+  (`int mask = 1; if ((slot & mask) != 0)`). Calls through a member pointer that GCC 3.4.4 inverts (`xor #1,r0`) match written out this
+  way, over a union of a `long long` and the pair (`navRussianPhraseDispatch.cc`).
+- **`&& result` as the last loop condition folds into `negc`/`and`**: test it through an inline function (`isFound(result)`).
+- **`cmp/hs first,code; bf` or `cmp/hi first,code; bt`**: a direct compare gives the first, `!(first > code) && !(code > last)` the second.
+  In the same way `distance < offset` is `cmp/ge; bt` and `offset > distance` is `cmp/gt; bf`.
+- **Register priorities swapped between a flag and another variable**: merge the flag through itself
+  (`int isClipped = f(); if (isClipped) isClipped = g(); if (isClipped) return 1;`).
+- **Loop guard `bt cond; bra after; nop; body; cond:` where ours has `bf after; bra cond`**: an explicit `if (list.count() > 0)` around a
+  `for` that tests `i < list.count()` itself, with the index set to 0 both before the guard and in the `for`
+  (`CHBLogFuncPropUnclassified::canCreateSETGETMessage`).
+- **A member read again from `this` instead of the base register kept next to it, copied to a temporary for a `const int &`**: the test
+  before it is an inline function with two returns (`if (x->isOn()) return 1; return 0;`); its join ends the cse block
+  (`CTVHI01Connection::setConnected`).

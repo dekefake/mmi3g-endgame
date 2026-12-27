@@ -13,7 +13,8 @@ struct TGdbConversionInfo {
     int m_finalVectors;
     int m_12[6];
     short m_level;
-    int m_40[6];
+    int m_40[2];
+    int m_bounds[4];
     int m_tileId;
     CGdbConvRoutePointer m_reusedRoute;
     int m_reusedRawStart;
@@ -269,4 +270,17 @@ int CGdbConvRoute::convertVectors(const CGdbRawRoutePointer &rawRoute, int count
         conversion.m_rawPos = oldRawPos;
     }
     return missing;
+}
+
+static inline int isInside(const TGdbConversionInfo &conversion, int x, int y)
+{
+    return x >= conversion.m_bounds[0] && x < conversion.m_bounds[2] && y >= conversion.m_bounds[1]
+        && y < conversion.m_bounds[3];
+}
+
+int findTile(CGdb *const gdb, TGdbConversionInfo &conversion, int x, int y)
+{
+    if (!isInside(conversion, x, y) || conversion.m_tileId == -1)
+        return conversion.m_tileId = gdb->getTileIdAtPosition(conversion.m_level, x, y, 1, conversion.m_bounds);
+    return conversion.m_tileId;
 }
