@@ -4588,13 +4588,13 @@ Parked functions, each complete in logic; the number is the differing lines.
   gives it), `08dd7688` (`CHBMOSTDiagnostics`, 9: the first timer's listener is computed in `r0`).
 - Net block and registry: `08dd7f44` (`requestNetBlockInformation`, 6: the information pointer is in `r0` with the offset in `r1`, ours in
   `r2` with the offset in `r0`; draft shape: `unsigned position`, a local `unsigned short size` before `sendMessage`).
-- Device scanner: `08ddbe98` (`checkForConflict`, 73), `08ddc308` (`sendConfiguration`, 17: counter and text pointer swap `r10`/`r11`).
+- Device scanner: `08ddbe98` (`checkForConflict`, 56: the firmware loads the list access function anew after the loop), `08ddc308` (`sendConfiguration`, 17: counter and text pointer swap `r10`/`r11`).
 - Net service wrapper: `08ddf898` (`onSyncInitResourceCompleted`, 5: `r8`/`r9` of the information pointer and the
   constant 240; pointer parameters, inline wrappers for the token and the response, references and flags ruled out).
 - Packetizer, monitor and routing: `08de1d14` (`onInicMsg`, 3: the guard of the loop compares the count with a zero loaded into
   `r1`, the counter gets its own zero; 25 loop headers ruled out).
-- MOST message transport: `08df2d68` (`sendMOSTMessageToClient`, 34), `08df2ee0` (`changeInstanceId`, 36), `08df30ac`
-  (`processMOSTMessage`, 35), `08df321c` (`sendMOSTMessageToClients`, 62), `08df3630` (`sendMostMessage`, 22), `08df38a0` (`sendDeviceId`, 2: with `int length = sizeof(packet)` and
+- MOST message transport: `08df2d68` (`sendMOSTMessageToClient`, 33), `08df30ac` (`processMOSTMessage`, 6:
+  only the two byte loads of the function id differ, the firmware steps one pointer back; 16 forms ruled out), `08df321c` (`sendMOSTMessageToClients`, 62), `08df3630` (`sendMostMessage`, 22), `08df38a0` (`sendDeviceId`, 2: with `int length = sizeof(packet)` and
   the fields written one by one, `deviceHigh` before `lengthHigh`, only those two stores are swapped).
   The header words are built in another order; value, const reference and word helpers, `-fno-regmove`, `-fno-gcse`, `-O2` and
   `-fforce-addr` were tried.
