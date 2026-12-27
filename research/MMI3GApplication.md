@@ -4453,8 +4453,6 @@ Differences are the number of instructions of the best draft that differ.
 - Parked `08d58b0c` (`CGManeuverTile::classifyFork`, 21 lines): only registers differ (`street` in `r12`, step counter in `r13`, ours swapped).
   The class is an `int` cast to `unsigned short` in each comparison, the angle a `short`, and offset 12 of the node two `unsigned short` streets.
   Ruled out: separate variables per loop, order of the initial values, accessor and parameter types, casts.
-- Parked `08d551ac`, `08d55240`, `08d552d4` (destructors of `CGMapRGSStyleDB`): only the place of the store to field 64 differs. About 700 orders
-  of the stores and a helper of the member ruled out.
 - Swept without a match over `08c7c970`, `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `08f21308`, `08f32d2c`, `08f40cb0`, `08f41128`, `09287888`, `092b0fe4`,
   `092b38f0`, `09372aa0`, `09378f90` and `09387980`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.

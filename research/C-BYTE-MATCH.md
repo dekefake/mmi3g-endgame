@@ -13595,3 +13595,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **`mov rT,r2; add #64,r2; ... mov.l rN,@(0,r2)` for the zeroes of a member struct past offset 60, next to a double store**: the fields are
   assigned one by one through `this` (no reference, no inline helper), and the double is assigned between them. The place of the double among
   the assignments decides whether its address register is reused (`CSoarTerrainHeader` constructor).
+- **One zero store past offset 60 goes through its own address register (`add #64,r3; mov.l r1,@(0,r3)`) while its neighbours share `r2`**: the
+  source assigns that member twice. GCC deletes the first store, but only after its address was given a register. Repeat the assignment
+  anywhere before the kept one (`CGMapRGSStyleDB` destructor).
