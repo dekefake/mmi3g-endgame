@@ -226,9 +226,6 @@ live length` from a `-dl -dg` dump.
   (decodes the frame through `081119e4`, `08112208`, `08111d1c` into 240 samples) sit outside those ranges but are
   the same decoder's entry: skip.
 - `SSDsr_RecogFromFile` (`080ea6c0`): down to 678 of 992 halfwords (`err = DsrF_RegisterCallbackEx(dsr->handle, 0, 0, 0)` fixes `mov r0, r12`; `dsr->recording = vqvFile` matches current `dsrservice.h`); remaining are `isVqvFile` spilled to `@(28,r14)` (36-byte frame), `header == 0` not cross-jumping into `fclose`, and `mov #24, r3` reload on `dataSize`. Ruled out: `err = DsrF_SetParam`, `isVqvFile`/`vqv` decl order, `SSDsr_CheckVqv` inline helper, `strcmp == 0` arm swap, `return err`.
-- `DSR_CheckDSR` (`080ee68c`, 263 aligned): the search loops of the original are entered with a `bra` to a bottom test
-  on `found ^ 1`, a shape ours does not give.
-  `DSR_GetRecogInfo` (`080f002c`, no draft) has the same loop.
 - Drafts with the calls in place but registers or loop shapes far off, by aligned lines: `DecoderAns_Decode` `080a1954`
   (134), `StarRecNet_Activate` `081023b4` (183),
   `Agenda_Push` `081131f8` (49, size right), `Chart_FindPath` `08113b40` (35, size right).
