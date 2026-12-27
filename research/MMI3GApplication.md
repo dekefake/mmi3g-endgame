@@ -3404,7 +3404,8 @@ Parked functions, with the best attempt and what was ruled out:
 - `08117df4` updateRouteZoomability, 16 lines, same length: `this` is in `r10` and the address of `route` in `r9`, ours the other way round.
   Shape: `int type = m_routeVisibilities[i].m_type; route = m_position->route(type);`, the test `hid(m_isRouteHidden) == 0 && isZoomable == 1`
   through an inline getter, then `showFeatures(features, 0, 1, 1)`. Not: flag position, set order, helpers, named features, references,
-  680 orders of declarations and statements, 12 flags.
+  680 orders of declarations and statements, 12 flags. The route's address loses to `this` by a hair (priority .21 to .25, one more use in the loop would
+  do); `const CGMapFeatureInfo &r = (route = ...)` gets everything but an extra `mov r0,r9` (2 lines).
 
 ## Navigation and TMC controllers (0x8590000-0x85c0000, `nav/`)
 
@@ -3732,8 +3733,6 @@ Parked functions, each complete in logic; the differences are what is left after
   `08298d18`. In the original `08298b58` is loaded to `r0` for the first call and, with `082a1f38`, to `r8`/`r9` at the start
   of the detour body before the first inner call, so its three calls do not share one pseudo there. `-fno-gcse` gives the
   matching prologue and 150 lines. Ruled out: the two `break` tests joined with `&&`/`||`.
-- `08290fac` (`get_triangle_val`): only the inner search's registers (`r10`, `r11`, `r12` rotated between index, inner index and object
-  pointer), 30 lines. Loop forms, `goto`, reference parameters and nine flags do not change it.
 
 ## Speech driver for the navigation (`nav/CSecDriver*`, 0x82f0000-0x830ffff)
 

@@ -15053,3 +15053,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - **`mov #0,r0` in the slot of the branch out of a failed call, ours merges the returns**: `if (!read()) { ...; return 0; } return 0;`
   with both returns written. Loop constants loaded in another order in front of the loop: index the array at each use instead of a
   reference to the element (`searchWay`, 8 to 0).
+- **Walking pointer over a local array ranked last (r12) where ours takes the first register**: `update_equiv_regs` doubles the live
+  length of a pseudo initialised with a constant or the frame pointer, and an inline helper's array parameter hides that. Write the
+  search in the function itself (`triangleKind`, 14 to 0). `Register N used R times across L insns` in `.lreg` gives log2(R)*R/L.
