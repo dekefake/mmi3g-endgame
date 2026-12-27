@@ -595,16 +595,10 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   inline `setLevel`/`getLevel` every instruction matches; only the block order differs. The original predicts the
   switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
   orders, `default`, returns, gotos and loops around the switch tried).
-- `CTextParser` (draft `src/ndr/park/CTextParser.cc`): `next`
-  (0x806cd88, token-name table 0x8093444 of 18 entries): 152 of 170,
-  the flow matches but ours spills the token pointer to the frame where the original keeps it in r12.
-  The parameter switch 0x806c48c: 432 of 456. The original lays the 0x16 case out right after the jump table, puts
+- `CTextParser` (draft `src/ndr/park/CTextParser.cc`): the parameter switch 0x806c48c: 432 of 456. The original lays the
+  0x16 case out right after the jump table, puts
   the size-error block after the epilogue, and reaches it with `bf; bra`. Ours puts 0x60 first; the source order of
-  the cases does not move bb-reorder's layout. `includeConfig` 0x806c24c: 101 of 180. The original keeps `len`
-  in r12 and spills the `malloc` size `len + 1` and the `read` result. Ours folds `len + 1` into `size - 1` and
-  spills `len`. `parseMonitor` 0x806beb0 (180 of 208) and `parseCreate` 0x806c04c (231 of 254): the list arms
-  match with the `strchr` result in a pointer local and a separate local for the list tokens. Register allocation is
-  off: ours spills `this`, and the token functions land in other registers. The binary writer 0x806c81c: 644 of 683.
+  the cases does not move bb-reorder's layout. The binary writer 0x806c81c: 644 of 683.
   The original places the 0x34 case before the shared `return 1` block, which pushes the size-error and range-check
   branches out of `bt` range (`bf; bra`); ours lays 0x34 out among the others, wherever the case is in the source.
   The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 205 of 217. The original lays the quoted and hex states

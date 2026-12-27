@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb */
 /* asmtree-syms: _ZTV7CParser=0x080934dc _ZN7CParserC2Ev=0x0806ced8 _ZN7CParserD2Ev=0x0806cef0 _ZN7CParserD1Ev=0x0806cf08 _ZN7CParserD0Ev=0x0806cf20 _ZTV10CPreParser=0x080934f4 _ZN10CPreParserC1Ev=0x0806cf3c _ZN10CPreParserD1Ev=0x0806cf5c _ZN10CPreParserD0Ev=0x0806cf74 _ZTV11CTextParser=0x08092eb0 _ZN11CTextParserC1EiiPKcS1_=0x0806b814 _ZN11CTextParserD1Ev=0x0806b8b4 _ZN11CTextParserD0Ev=0x0806b92c */
 #include <stdio.h>
 #include <stdlib.h>
@@ -11,7 +11,7 @@
 
 class CConfigLogger {
 public:
-    static int print(const char *fmt, ...) __asm__("FUN_0806b034");
+    static void print(const char *fmt, ...) __asm__("FUN_0806b034");
 };
 
 struct CTokenName {
@@ -316,6 +316,191 @@ allocated:
         debugErr("CConfig::read and preprocess ConfigFile: required time %ld ms.\n", t);
         CTrace::instance()->point(0x578, 14);
         CTrace::log(5, "CTextParser::init: required time %ld ms\n", t);
+    }
+    return r;
+}
+
+int CTextParser::parseMonitor(int *t, char *s)
+{
+    char *end;
+    int r = -1;
+    if (s == 0)
+        return r;
+    char *p = mPre.token(s, " ,{", 0);
+    if (p == 0)
+        return r;
+    t[1] = strtol(p, &end, 0);
+    p = mPre.token(0, " ,{", 0);
+    if (p == 0)
+        return r;
+    t[2] = strtol(p, &end, 0);
+    char *q = (char *)&t[4];
+    char *v = mPre.token(0, "}", 0);
+    if (v == 0)
+        return r;
+    if (strchr(v, '{') != 0) {
+        for (char *l = mPre.token(v, " \t{},", 1); l != 0; l = mPre.token(0, " \t{},", 0))
+            q += mPre.escape(q, l);
+        t[3] = q - (char *)t - 16;
+    } else {
+        t[3] = 0;
+        mPre.token(v, " ,{", 0);
+    }
+    char *q2 = (char *)&t[69];
+    char *v2 = mPre.token(0, "}", 0);
+    if (v2 == 0)
+        return r;
+    if (strchr(v2, '{') != 0) {
+        for (char *l = mPre.token(v2, " \t{},", 1); l != 0; l = mPre.token(0, " \t{},", 0))
+            q2 += mPre.escape(q2, l);
+        t[68] = q2 - (char *)t - 0x114;
+    } else {
+        t[68] = 0;
+        mPre.token(v2, " ,{", 0);
+    }
+    p = mPre.token(0, " ,{", 0);
+    if (p == 0)
+        return r;
+    t[133] = strtol(p, &end, 0);
+    return r;
+}
+
+int CTextParser::parseCreate(int *t, char *s)
+{
+    char *end;
+    char *save;
+    int r = -1;
+    if (s == 0)
+        return r;
+    char *p = mPre.token(s, " ,{", 0);
+    if (p == 0)
+        return r;
+    t[1] = strtol(p, &end, 0);
+    char *name = mPre.token(0, " ,{", 0);
+    if (name == 0)
+        return r;
+    t[2] = mPre.hash(name, strlen(name));
+    r = 0;
+    p = mPre.token(0, " ,{", 0);
+    if (p == 0)
+        return r;
+    ((short *)t)[8] = strtol(p, &end, 0);
+    char *q = (char *)t + 0x11c;
+    char *v = mPre.token(0, "}", 0);
+    if (v == 0)
+        return r;
+    if (strchr(v, '{') != 0) {
+        char *l = mPre.token(v, " \t{},", 1);
+        while (l != 0) {
+            q += mPre.escape(q, l);
+            l = mPre.token(0, " \t{},", 0);
+        }
+        ((short *)t)[13] = q - (char *)t - 0x11c;
+    } else {
+        if (strchr(v, ',') == 0)
+            return r;
+        ((short *)t)[13] = 0;
+        mPre.token(v, " ,{", 0);
+    }
+    p = mPre.token(0, " ,{", 0);
+    if (p == 0)
+        return r;
+    ((short *)t)[9] = strtol(p, &end, 0);
+    p = mPre.token(0, " ,{", 0);
+    if (p == 0)
+        return r;
+    ((short *)t)[10] = strtol(p, &end, 0);
+    p = mPre.token(0, " ,{", 0);
+    if (p == 0)
+        return r;
+    ((short *)t)[11] = strtol(p, &end, 0);
+    p = mPre.token(0, " ,{", 0);
+    if (p == 0)
+        return r;
+    save = 0;
+    char *n = strtok_r(p, "\",{", &save);
+    if (n != 0)
+        strcpy((char *)&t[7], n);
+    p = mPre.token(0, " ,{", 0);
+    if (p == 0)
+        return r;
+    t[3] = strtol(p, &end, 0);
+    return r;
+}
+
+int CTextParser::next(int *t)
+{
+    char *save;
+    int r = -1;
+    if (mCur == 0 || mEnd == 0)
+        return -1;
+    if (mCur >= mEnd)
+        return r;
+    save = 0;
+    char *line = strtok_r(mCur, ";", &save);
+    if (line != 0) {
+        mCur = line + strlen(line) + 1;
+        char *name = strtok_r(line, " \t=", &save);
+        if (name == 0)
+            return r;
+        int i = 0;
+        int count = 18;
+        const CTokenName *n = tokenNames;
+        CConfigLogger::print("%s: ", name);
+        memset(t, 0, 0x411c);
+        t[0] = -1;
+        for (; i < count; i++, n++) {
+            if (strcmp(name, n->name) == 0) {
+                t[0] = n->type;
+                char *p = strtok_r(0, "=;", &save);
+                if (p != 0) {
+                    readParams(t, p);
+                    processToken(t, p);
+                } else {
+                    CConfigLogger::print("CTextParser::nextToken: no parameters found");
+                    debugErr("CTextParser::nextToken: no parameters found");
+                }
+                break;
+            }
+        }
+        r = 0;
+    }
+    if (t[0] == -1)
+        CConfigLogger::print("ERROR: not a valid token!\n");
+    return r;
+}
+int CTextParser::includeConfig(const char *file, char **out)
+{
+    int r = -1;
+    int size = -1;
+    struct stat st;
+    char hdr[2];
+    if ((out == 0 || file == 0) != 0)
+        return r;
+    CConfigLogger::print(" %s -------------------------------------------\n", file);
+    if (stat(file, &st) == 0)
+        size = st.st_size;
+    int fd = open(file, O_RDONLY);
+    if (fd >= 0 && read(fd, hdr, 2) == 2) {
+        int len = size -= 2;
+        int need = len + 1;
+        char *buf = (char *)malloc(need);
+        if (buf == 0) {
+            debugErr("CTextParser::includeConfig: required memory(%ld bytes) not available\n", need);
+            close(fd);
+            return 0;
+        }
+        int n = read(fd, buf, len);
+        if (n != len) {
+            debugErr("CTextParser::init: could not read the required amount of bytes\n");
+            close(fd);
+            free(buf);
+            return r;
+        }
+        close(fd);
+        buf[n] = 0;
+        r = mPre.process(buf, buf);
+        *out = buf;
     }
     return r;
 }
