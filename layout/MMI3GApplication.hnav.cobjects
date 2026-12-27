@@ -258,6 +258,7 @@ split src/MMI3GApplication/browser/CBrowserPresCtrlFwd.cc
 split src/MMI3GApplication/browser/CBrowserPresCtrlTrace.cc
 split src/MMI3GApplication/browser/CSGBrowserImplCall.cc
 split src/MMI3GApplication/browser/CSGBrowserImplFwd.cc
+split src/MMI3GApplication/mme/CPMMEMediaRecorderPresCtrl_activeMedia.cc
 split src/MMI3GApplication/mme/SGMmeExploreEntryList.cc
 split src/MMI3GApplication/browser/CSGBrowser.cc
 split src/MMI3GApplication/browser/CSGBrowserPayload.cc
@@ -4236,6 +4237,7 @@ split src/MMI3GApplication/audio/CAudioChannels.cc
 split src/MMI3GApplication/hb/stubNotifyRequestInst.cc
 split src/MMI3GApplication/hb/stubNotifyRequestNoFp.cc
 split src/MMI3GApplication/hb/stubNotifyRequestStructs.cc
+split src/MMI3GApplication/xaclib/xacGetPoiLinks.c
 split src/MMI3GApplication/xaclib/xacRoute.c
 split src/MMI3GApplication/xaclib/xac_dbm.c
 split src/MMI3GApplication/xaclib/xac_glob.c
@@ -4342,6 +4344,7 @@ split src/MMI3GApplication/nav/CRGSegInfo.cc
 split src/MMI3GApplication/nav/announceMain.cc
 split src/MMI3GApplication/nav/arrivalCheck.cc
 split src/MMI3GApplication/nav/dbmLoadingReduction.cc
+split src/MMI3GApplication/nav/dbmMemoryStatus.cc
 split src/MMI3GApplication/nav/zfscScoutFlags.cc
 split src/MMI3GApplication/nav/zfscControl.cc
 split src/MMI3GApplication/nav/CRGIPD.cc
@@ -4456,6 +4459,7 @@ split src/MMI3GApplication/nav/CCISSotGpsMost_command.cc
 split src/MMI3GApplication/nav/CCISSotGpsMost_frequency.cc
 split src/MMI3GApplication/nav/SotWayPointExtractor_range.cc
 split src/MMI3GApplication/nav/CNavPositionTelegram.cc
+split src/MMI3GApplication/mapviewer/CGMapJVView_messages.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperLinear_label.cc
 split src/MMI3GApplication/nav/graIZWays_section.cc
 split src/MMI3GApplication/nav/graIZSlots.cc
@@ -9890,6 +9894,7 @@ split src/MMI3GApplication/navcore/sop/CSopTaskRun.cc
 split src/MMI3GApplication/navcore/sop/dbgPrintf.cc
 split src/MMI3GApplication/navcore/sop/CISPosKernelCarpark.cc
 split src/MMI3GApplication/navcore/icb/icbGpsLine.cc
+split src/MMI3GApplication/navcore/icb/icbGpsTime.cc
 split src/MMI3GApplication/navcore/icb/icbMain.cc
 split src/MMI3GApplication/navcore/icb/icbPower.cc
 split src/MMI3GApplication/navcore/icb/icbSend.cc

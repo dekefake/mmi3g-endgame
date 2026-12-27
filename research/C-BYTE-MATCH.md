@@ -14940,3 +14940,22 @@ source indexes with the variable although its value is known there (`if (i == 2)
   zero register for the `short` stores and another for the `int` ones: `a = b = c = 0;` (ndr's `CGpsCheck::Set2`, 121 to 0).
 - **Two tails that differ only in where one argument is loaded, or an argument move hoisted into the first path's branch**: the source has one tail. Crossjumping
   would have merged two, bb-reorder copies one (`a = ns;` on the fallback path and a single `return a / div;`, ndr's `getTime`, 39 to 0).
+- **An address shared up to one test and loaded again behind it, while a constant of the next statement is not shared** (`checkGpsTime`): the cse path ended
+  at the join behind an `if` block. It walks around a block only if no label lies in it and its end label has one use. A conditional whose result is dead
+  at the end of the block (`if (difference < 0) difference = -difference;` ahead of a new `difference`) ends the path and leaves no code.
+- **Reload registers one step ahead of ours from a narrow value on**: a byte value that is widened (`int fix = (unsigned char)(data.m_fix & 15);`) needs
+  one more hidden reload than the plain `& 15`.
+- **Two objects in each other's stack slot, the second constructed one allocated first** (`printMemoryStatus`): an inline helper that builds both and
+  returns the second one by value, even when the result is unused, gives the returned object its slot before the body's locals.
+- **A pointer to a local that is loaded from its spill slot although its value is known** (`xacGetPoiLinks`): cse has to lose it at once. A dead value that
+  depends on the pointer (`count = tables ? 0 : -1;`) ahead of the first check puts a label there; launders and extra assertions are not needed.
+- **`bra` to a far `return -1` in the middle of the function that several early checks branch to, with no constant pool behind it**: the checks all
+  `goto failed` to one exit behind the last `return`; machine reorg makes the shared far branch itself. An exit written there has a barrier and attracts the pool.
+- **A pointer lands in r4 with nothing asking for it**: `REG_DEAD` at a load merges the preference of the loaded value, here an argument of a later call.
+  Reading on through a second pointer (`in = data`) drops the preference.
+- **A read through the object in a loop where ours goes through the strength-reduced pointer of an earlier read** (`CGMapJVView::onMessage`): a label that
+  still exists at the loop pass must lie behind the definition of the object. A dead `if` gives it only if its variable is used elsewhere in the function (else
+  it is gone before). What the dead `if` reads counts too: it takes part in the reduction and sets the order of the pointers' inits.
+- **A shared call or string address spilled and reloaded where the firmware keeps it in a register, or the other way round** (`requestSetActiveMedia`): the
+  sharing chain of classic gcse has to break at one statement. Put a dead `if (x) i = 0;` (`i` used elsewhere) ahead of each statement in turn, one
+  variant each: a scripted sweep finds the spot in under a minute, and any place in the same stretch gives the same code. Repeat the store order sweep afterwards.
