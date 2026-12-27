@@ -4482,7 +4482,7 @@ Differences are the number of instructions of the best draft that differ. The fl
   loads `m_data` first, then reads the array, the item offset and `index * m_stride` into locals, and ends with
   `data = data + offset + step`. All of `nextObject` matches but the register of the first sum (`r2`, tied to the offset; the firmware adds in
   place in `r3`). With `data += offset; data += step` it is in place, but data and offset have `r2` and `r3` swapped (5): local-alloc places
-  data first because it has 7 references. The firmware's data behaves like a register global-alloc places. Ruled out: about 130 forms of
+  data first because it has 7 references. The firmware's data behaves like a register global-alloc places. Ruled out: about 200 forms of
   the helper (locals, references, inline adders, loop notes, checks). `nextPrimitive` has the same two sums; the rest is its first block,
   which matches when `m_object.m_container` is read between the two zero stores of `reference` (`m_container`, then `m_data`). No
   constructor or declaration order gave that.
