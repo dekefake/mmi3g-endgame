@@ -15690,3 +15690,11 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   thing they shared (`case 1` ahead of `default`) within a minute; a second change (a `char c` per case instead of one for the
   function) was needed at the same time, so no single change to the draft showed anything. Try the plain source order (cases in
   numeric order, `default` last, locals in their block) before the order of the firmware's blocks: bb-reorder moved them.
+- **A load that sits between two stores to a local object** (`store m_container; load other.m_container; store m_data`): strict aliasing is on, and the load has the type of
+  the first store only. If plain `int` loads still wait for every pointer store, those fields are in alias set 0: a description mapped from a file is a union or `may_alias`
+  (`typedef int SAtlasInt __attribute__((may_alias))`). Then temporaries of a class template share a stack slot only when they are the same instantiation.
+  (`CAtlasSceneryIterator::nextPrimitive`; siblings that match with `-fno-strict-aliasing` were built without it too)
+- **Which operand an in-place `add` keeps**: regmove puts the sum into the operand that is not a named variable. Data from an accessor
+  (`getData(pointer)`) and the offset in a named local gives `add offset,data`; the other way round gives `add data,offset`.
+- **An address `add #n,r1` ahead of an unrelated byte store**: the two stores go to members of one named object (`material.m_specular[3] = ...; material.m_shininess = 0;`).
+  Behind a pointer or reference parameter of an inline helper they may overlap, and the store goes first.

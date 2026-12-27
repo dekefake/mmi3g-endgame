@@ -4137,17 +4137,9 @@ Differences are the number of instructions of the best draft that differ. The fl
   combinations of const locals, expression forms and declaration order.
 - `09245aa0` `initializeGdbClient` (gdb client factories): the addresses of `operator new` and the trace info swap `r9`/`r10`. Ruled out:
   10 forms, 41 flags, const locals. Its atlas, lit and terrain siblings match.
-- `CAtlasSceneryIterator`: `09247b2c` `nextMaterial` (222), `09247d74` `readPackedVertices`
-  (110). Not tried: const parameters in the inline helpers of `CAtlasFields.h`.
-- `092475ec` `nextObject` (3) and `09247a50` `nextPrimitive` (16), plain sibling flags. The item helper takes a member pointer to the array,
-  loads `m_data` first, then reads the array, the item offset and `index * m_stride` into locals, and ends with
-  `data = data + offset + step`. All of `nextObject` matches but the register of the first sum (`r2`, tied to the offset; the firmware adds in
-  place in `r3`). With `data += offset; data += step` it is in place, but data and offset have `r2` and `r3` swapped (5): local-alloc places
-  data first because it has 7 references. The firmware's data behaves like a register global-alloc places. Ruled out: about 200 forms of
-  the helper (locals, references, inline adders, loop notes, checks). `nextPrimitive` has the same two sums; the rest is its first block,
-  which matches when `m_object.m_container` is read between the two zero stores of `reference` (`m_container`, then `m_data`). No
-  constructor or declaration order gave that.
-  In-place and pointer forms are worse.
+- `CAtlasSceneryIterator::readPackedVertices` (`09247d74`, 62): same instructions. The vertices are read as separate members (one pointer that walks is
+  worse, 190). The pointer to the packed fields outranks the one to the coordinate fields for `r8` (`r8`/`r9` swapped, `first` then lands in `r13`). Ruled out:
+  every order of the locals, all 64 mixes of inline and macro reads, strict and non-strict aliasing.
 
 ## Map name classes (0x929-0x92a, `mapviewer/`)
 
