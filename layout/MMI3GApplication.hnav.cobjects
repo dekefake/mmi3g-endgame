@@ -5177,6 +5177,7 @@ split src/MMI3GApplication/hydra/CGGdbRouteContainersInAreaTask.cc
 split src/MMI3GApplication/hydra/CGGdbRouteContainersInAreaExecute.cc
 split src/MMI3GApplication/hydra/CGGdbMostRouteProvider.cc
 split src/MMI3GApplication/hydra/CGGdbMostRouteProviderLists.cc
+split src/MMI3GApplication/hydra/CGGdbMostRouteProviderMrd.cc
 split src/MMI3GApplication/hydra/SGMrdState.cc
 split src/MMI3GApplication/hydra/CGGdbMostRouteProviderRequests.cc
 split src/MMI3GApplication/hydra/CGGdbMostRouteProviderSegments.cc
@@ -5939,6 +5940,7 @@ split src/MMI3GApplication/isdb/CGdbMrdWay.cc
 split src/MMI3GApplication/isdb/CGdbMrdWay_process.cc
 split src/MMI3GApplication/isdb/CGdbRouteAdministration.cc
 split src/MMI3GApplication/isdb/CGdbRawRoute.cc
+split src/MMI3GApplication/isdb/CGdbRawRoute_checkEntryAndExitConsistency.cc
 split src/MMI3GApplication/isdb/CGdbRawRoute_getConvRoute.cc
 split src/MMI3GApplication/isdb/CGdbRouteTile.cc
 split src/MMI3GApplication/isdb/CGdbRouteTile_create.cc
@@ -6015,6 +6017,7 @@ split src/MMI3GApplication/isdb/CISLitSearchRanges.cc
 split src/MMI3GApplication/isdb/CGdbRouteKnotKiller.cc
 split src/MMI3GApplication/isdb/CGdbRouteMatcher.cc
 split src/MMI3GApplication/isdb/CGdbRouteMatcher_element.cc
+split src/MMI3GApplication/isdb/CGdbRouteMatcher_skipRawRouteElements.cc
 split src/MMI3GApplication/isdb/CGdbTileElement.cc
 split src/MMI3GApplication/isdb/CGdbTileElementIterator_next.cc
 split src/MMI3GApplication/isdb/CGdbTileLookup.cc
@@ -6269,7 +6272,9 @@ split src/MMI3GApplication/nav/CFeatureDescription_constraints.cc
 split src/MMI3GApplication/nav/CSpeechGrammar_load.cc
 split src/MMI3GApplication/nav/CGTerrainController_layers.cc
 split src/MMI3GApplication/nav/CGTrailController_list.cc
+split src/MMI3GApplication/nav/CGTrailController_pushTrackpointUpdate.cc
 split src/MMI3GApplication/nav/CGTrailController_updates.cc
+split src/MMI3GApplication/nav/convertPosition.cc
 split src/MMI3GApplication/nav/CGdbTileSetIterator_tiles.cc
 split src/MMI3GApplication/nav/readRawRoutePoint.cc
 split src/MMI3GApplication/nav/snapToSegment.cc
@@ -7439,6 +7444,7 @@ split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlAmFmRadio_readBuffer.cc
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlAudioManagement_readInt.cc
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlAmFmRadio_readInt.cc
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlSystem_readInt.cc
+08944048 src/MMI3GApplication/eng/CEngineeringAccessPresCtrlSystem_readString.cc .rodata=096e0b9c
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlAmFmRadio_writeInt.cc
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlAmFmRadio_readString.cc
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlNavi_readInt.cc

@@ -15768,3 +15768,25 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   Sweep the member types of the structs involved before the statement order (`GcfGdmData_Create`).
 - **A second register for a value or address ours keeps once**: a redundant assignment stops the copy from being merged. `index = 0; index = err;`
   (`Phonetizer_Start`), `level = &o->level;` written again after `hit = &o->level;` (libsse `high_step`).
+- **A register swapped with the trace context, or any two equal-priority registers swapped**: `const` on the parameters of an inline function or constructor
+  (`const CGnTraceContext *const context, const int level`) changes the reference counts and live lengths global-alloc sorts by. The parameters of
+  `CGnTraceAssert` and `CGTraceCheck` are all `const`; retry notes that say "trace context swapped". `T *const self` does the same for a real function.
+- **Local object and a value swapped in a call such as `text.format(fmt, list[i])`**: wrap it in an inline helper with the source first and the
+  destination second (`byteToString(list[i], text)`, `requestReadString` 31 to 0).
+- **Computations of both arms standing before the branch in the wrong order**: gcse hoists them in the order of their first occurrence in the function. Make
+  the arms compute them in that order; an inline helper that returns an object computes the address of the result before its own locals (`readFromStream`).
+- **A 1 (or 0) in a callee-saved register from the function's start, stored in places far apart**: a local such as `int received = 1;` at the top, used in one of them;
+  cse finds it for the other constants. A status copied to a second register after its test: it was read by a getter with an `int &validity` result parameter.
+- A test of `x | y` for one point and `x || y` for the next one, fields read from registers although the struct is in memory: two `int` locals whose addresses are taken
+  later, and an inline check that takes them by `const int &`.
+- An address computed long before its store but allocated ahead of others: bind the reference between the two calls that produce the value; sched2 moves it up.
+- 48 unexplained bytes of frame: a `char text[48]` for a switched-off trace, one per `case`.
+- One differing line that shows no difference: a branch target. Compare the raw bytes; a statement is on the wrong side of an `if`.
+- Skip loops in decoders: `int next = i + count; if (next > index) break; i = next; reader.skip(count);`.
+- `extu.b` missing in `(code ^ 1) & 1`: an inline helper that returns `int` and keeps the value in a `const unsigned long long`.
+- One field loaded as `@(r0,this)` with `add #n,r0` where its neighbours use a shared base: it was read through an inline getter that returns
+  `const int &` (a getter that returns `int` gives the shared base; `CISLitIterator::restart`).
+- `this` copied to its saved register only after the first test: the body behind the test is an inlined function with its own `this` or object parameter.
+  A block of stores placed behind a loop: the loop sets a `found` flag and breaks, `if (!found) return 0;` follows.
+- `*x = (int)(a * k)` with the converted values in the wrong one of `r0` and `r1`, or constants loaded too early or too late: vary for each factor whether it is a
+  literal or a `double` local. In `convertPosition` only the latitude factor is a local, and only where it differs from the longitude factor.

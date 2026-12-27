@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: memcpy=0x08049910 _ZN7CHBListI11CGLayerInfoE6resizeEiRKS0_=0x080b151c _ZN7CHBListI11CGLayerInfoEixEi=0x080b034c _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN14CHeapReferenceD1Ev=0x08cc48ec _ZN14CHeapReferenceD2Ev=0x08cc48ec _ZN14CHeapReferenceaSERKS_=0x08cc4914 _ZN7CHBListI15SGGdbRouteLayerEixEi=0x08c91274 */
+/* asmtree-syms: memcpy=0x08049910 _ZN7CHBListI11CGLayerInfoE6resizeEiRKS0_=0x080b151c _ZN7CHBListI11CGLayerInfoEixEi=0x080b034c _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN14CHeapReferenceD1Ev=0x08cc48ec _ZN14CHeapReferenceD2Ev=0x08cc48ec _ZN14CHeapReferenceaSERKS_=0x08cc4914 _ZN7CHBListI15SGGdbRouteLayerEixEi=0x08c91274 _ZN22CGGdbRawRouteReferenceC1Ev=0x08c90248 _ZN7CHBListI15SGGdbRouteLayerE6insertEiiPKS0_=0x08c9320c _ZN9CGGdbListI15SGGdbRouteLayerE10removeLastEv=0x08c905ae */
 #include "CGGdbMostRouteProvider.h"
 
+extern const CGnTraceContext traceRouteChanged __asm__("d_0980e31c");
 extern const CGnTraceContext traceGetLayers __asm__("d_0980e328");
 extern const char textLevelNotAvailable[] __asm__("s_0980e23c");
 extern const char textLevelNotNull[] __asm__("s_0980e250");
@@ -10,6 +11,16 @@ extern const long long noStamp __asm__("d_0980e260");
 template <> void CHBList<CGLayerInfo>::resize(int n, const CGLayerInfo &fill);
 template <> CGLayerInfo &CHBList<CGLayerInfo>::operator[](int i);
 template <> SGGdbRouteLayer &CHBList<SGGdbRouteLayer>::operator[](int i);
+template <> void CHBList<SGGdbRouteLayer>::insert(int index, int n, const SGGdbRouteLayer *values);
+template <> void CGGdbList<SGGdbRouteLayer>::removeLast();
+
+class CGGdbRouteTileCacheReference : public CHeapReference {
+public:
+    int isValid() const { return m_object != 0; }
+};
+
+CGGdbRouteTileCacheReference getTileCache(CGGdbRawRoute *rawRoute, CHeapObject *gdb) __asm__("FUN_08cbcae8");
+int removeRouteTiles(CHeapObject *cache, int isComplete, int amount, int *tiles, SGArea *areas) __asm__("FUN_08cb732c");
 
 inline unsigned makeRouteLayerHandle(unsigned short layer) { return layer | 0x2000000; }
 
@@ -78,4 +89,76 @@ void CGGdbRouteController::getLayers(unsigned type, CHBList<CGLayerInfo> &layers
         }
     }
     m_changed = 0;
+}
+
+bool CGGdbRouteController::onRouteChanged(const SGRouteKey &key, int state)
+{
+    CGnTraceScope trace(&traceRouteChanged);
+    CGnTraceNull start;
+    CGGdbDatabaseReference database;
+    CGGdbRawRouteReference rawRoute;
+    int provider = findProvider(key.m_index);
+    if (provider < 0)
+        return false;
+    CGGdbRouteAdministratorReference administrator = m_providers[provider]->getRouteAdministrator(0);
+    if (!administrator.get())
+        return false;
+    if (state != 1) {
+        database = m_gdbController->getDatabase(0);
+        if (!database.get())
+            return false;
+    }
+    getRawRoute(administrator.get(), key, rawRoute);
+    if (!rawRoute.get())
+        return false;
+    switch (state) {
+    case 0: {
+        SGGdbRouteLayer layer;
+        layer.m_key = key;
+        layer.m_rawRoute = rawRoute;
+        layer.m_firstLayer = m_nextLayer;
+        layer.m_layerAmount = database.get()->m_levelAmount;
+        m_nextLayer = layer.m_layerAmount + m_nextLayer;
+        CGGdbRawRouteReference previousRoute;
+        char text[48];
+        int index = findRoute(key);
+        if (index < 0) {
+            m_routes.insert(m_routes.count(), 1, &layer);
+        } else {
+            previousRoute = m_routes[index].m_rawRoute;
+            if (previousRoute.isValid() && rawRoute != previousRoute) {
+                CGGdbRouteTileCacheReference cache = getTileCache(previousRoute.operator->(), database.get());
+                if (cache.isValid())
+                    removeRouteTiles(cache.get(), 1, 0, 0, 0);
+                CGnTraceNull tiles, areas, amount;
+            }
+            m_routes[index] = layer;
+        }
+        m_changed = 1;
+        m_server->sendLayerEvent();
+        if (rawRoute->m_path.getLastPoint() > 0 && rawRoute != previousRoute)
+            addConversionTasks(database.get(), key, rawRoute, previousRoute);
+        break;
+    }
+    case 1: {
+        char text[48];
+        int index = findRoute(key);
+        if (index >= 0) {
+            if (m_routes[index].m_rawRoute.isValid()) {
+                CGGdbRouteTileCacheReference cache = getTileCache(m_routes[index].m_rawRoute.operator->(), database.get());
+                if (cache.isValid())
+                    removeRouteTiles(cache.get(), 1, 0, 0, 0);
+            }
+            if (index + 1 < m_routes.count())
+                m_routes[index] = m_routes[m_routes.count() - 1];
+            m_routes.removeLast();
+        }
+        m_changed = 1;
+        m_server->sendLayerEvent();
+        break;
+    }
+    }
+    if (!m_isConversionRunning)
+        handleConversionTasks();
+    return false;
 }

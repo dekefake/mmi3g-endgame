@@ -4,7 +4,9 @@
 
 extern const CHBTraceInfo traceCheckForResponse __asm__("d_09d01a48");
 extern const CHBTraceInfo traceReadString __asm__("d_09d01a54");
+extern const CHBTraceInfo traceReadBuffer __asm__("d_09d01a60");
 extern const char textNotAvailable[] __asm__("s_096a6364");
+extern const char textRequestStatusError[] __asm__("s_096a63f0");
 
 void *copyMemory(void *to, const void *from, unsigned size) __asm__("FUN_08049910");
 
@@ -95,6 +97,95 @@ void CMOSTInfoPresCtrl::processReadString()
                     m_hardwareVersion = textNotAvailable;
                 }
                 checkForResponse();
+            }
+            break;
+        }
+    }
+}
+
+void CMOSTInfoPresCtrl::processReadBuffer()
+{
+    CHBTrace trace(&traceReadBuffer);
+    int received = 1;
+    const CPersistenceBroker *broker = m_persistence;
+    int nameSpaceValidity = broker->m_nameSpaceValidity;
+    const int &nameSpace = broker->m_nameSpace;
+    int keyValidity = broker->m_keyValidity;
+    const long long &key = broker->m_key;
+    int resultValidity = broker->m_resultValidity;
+    const int &result = broker->m_result;
+    int dataValidity;
+    const CPersistenceData &data = broker->getData(dataValidity);
+    if (nameSpaceValidity == 2)
+        if (keyValidity == 2)
+            if (resultValidity == 2)
+                if (dataValidity == 2)
+                {
+        switch (nameSpace) {
+        case 3:
+            switch (key) {
+            case 0x110010: {
+                int status;
+                if (result == 0) {
+                    status = 2;
+                } else {
+                    status = received;
+                    trace.warning(textRequestStatusError);
+                }
+                CByteList list;
+                unsigned char bytes[14];
+                fillMemory(bytes, 0, sizeof(bytes));
+                unsigned char i;
+                int size = data.size();
+                for (i = 0; i <= 10 && i < size; i++)
+                    bytes[i + 1] = data.at(i);
+                bytes[12] = ' ';
+                list.insert(0, sizeof(bytes), bytes);
+                for (i = 0; i < sizeof(bytes); i++) {
+                }
+                responseDeviceInfo(status, ownDevice, ownInstance, DEVICE_NAME, list);
+                break;
+            }
+            case 0x20: {
+                CByteList list;
+                int status;
+                if (result == 0 && data.size() > 23) {
+                    status = 2;
+                    unsigned char bytes[10];
+                    bytes[0] = data.at(4);
+                    bytes[1] = data.at(5);
+                    bytes[2] = data.at(6);
+                    bytes[3] = data.at(10);
+                    bytes[4] = data.at(11);
+                    bytes[5] = data.at(12);
+                    bytes[6] = data.at(20);
+                    bytes[7] = data.at(21);
+                    bytes[8] = data.at(22);
+                    bytes[9] = data.at(23);
+                    list.insert(0, sizeof(bytes), bytes);
+                    for (unsigned char i = 0; i < sizeof(bytes); i++) {
+                    }
+                } else {
+                    status = 1;
+                    trace.warning(textRequestStatusError);
+                }
+                responseDeviceInfo(status, ownDevice, ownInstance, DEVICE_SERIAL, list);
+                break;
+            }
+            case 0x110011:
+                m_received[3] = received;
+                if (result == 0) {
+                    m_versionData = data;
+                } else {
+                    m_versionData.resize(0, 0);
+                    for (unsigned char i = 0; i < 3; i++)
+                        m_versionData.append(-1);
+                    m_valid = 0;
+                }
+                for (unsigned char i = 0; i < m_versionData.size(); i++) {
+                }
+                checkForResponse();
+                break;
             }
             break;
         }

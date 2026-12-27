@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most -fno-omit-frame-pointer */
-/* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c memcpy=0x08049910 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBMessageStreamC1Ei=0x0807dc60 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN12CHBParameterC2Ev=0x0809e198 _ZTV13CHBParaString=0x098015bc _ZN13CHBParaStringC1ERK9CHBStringPFS0_PKciEPFiS2_PcicEc=0x08c56fbc _ZN13CHBParaStringC1ERK9CHBStringjiPFS0_PKciEPFiS2_PcicEc=0x08c57028 _ZN13CHBParaString7recoverEv=0x08c5712c _ZN13CHBParaString14validateStreamEP9CHBStream=0x08c571ac _ZN13CHBParaString13writeToStreamEP9CHBStream=0x08c57820 _ZN13CHBParaString14setValueStringERK9CHBString=0x08c57c08 */
+/* asmtree-syms: _ZN13CHBParaString14readFromStreamEP9CHBStreami=0x08c57460 _Znaj=0x0807e760 _ZdaPv=0x0807e79c memcpy=0x08049910 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBMessageStreamC1Ei=0x0807dc60 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN12CHBParameterC2Ev=0x0809e198 _ZTV13CHBParaString=0x098015bc _ZN13CHBParaStringC1ERK9CHBStringPFS0_PKciEPFiS2_PcicEc=0x08c56fbc _ZN13CHBParaStringC1ERK9CHBStringjiPFS0_PKciEPFiS2_PcicEc=0x08c57028 _ZN13CHBParaString7recoverEv=0x08c5712c _ZN13CHBParaString14validateStreamEP9CHBStream=0x08c571ac _ZN13CHBParaString13writeToStreamEP9CHBStream=0x08c57820 _ZN13CHBParaString14setValueStringERK9CHBString=0x08c57c08 */
 #include "CHBParaString.h"
 
 extern "C" void *memcpy(void *to, const void *from, unsigned size);
@@ -10,12 +10,29 @@ void removeInvalid(CHBString &string) __asm__("FUN_086ff8b4");
 void truncateString(CHBString &string, unsigned maxLength, int encoding) __asm__("FUN_08c57bf4");
 
 extern const CHBTraceInfo traceValidateStream __asm__("d_09d0a788");
+extern const CHBTraceInfo traceReadFromStream __asm__("d_09d0a794");
 extern const CHBTraceInfo traceWriteToStream __asm__("d_09d0a7a0");
 extern const CHBTraceInfo traceSetValue __asm__("d_09d0a7ac");
 extern const char msgUnknownEncoding[] __asm__("s_09801644");
 extern const char msgValidateError[] __asm__("s_0980165c");
+extern const char msgReadFailed[] __asm__("s_09801674");
+extern const char msgUnknownIncomingEncoding[] __asm__("s_0980168c");
 extern const char msgTooLong[] __asm__("s_098016b4");
 extern const char msgNotSet[] __asm__("s_098016d8");
+
+CHBString decodeWestern(const char *text, int size) __asm__("FUN_08c7ac6c");
+
+static inline CHBString decodeWesternText(const char *data, int read)
+{
+    int length = read - 2;
+    return decodeWestern(data + 1, length);
+}
+
+static inline CHBString decodeText(CHBStringDecoder decoder, const char *data, int read)
+{
+    int length = read - 2;
+    return decoder(data + 1, length);
+}
 
 static inline int isSingleByte(const CHBString &string)
 {
@@ -193,6 +210,101 @@ CHBString CHBParaString::decodeUcs2(const char *data, unsigned count)
         CHBString string;
         return string;
     }
+}
+
+int CHBParaString::readFromStream(CHBStream *stream, int statusOnly)
+{
+    int finished = 0;
+    CHBTrace trace(&traceReadFromStream);
+    if (!stream)
+        return 0;
+    char buffer[2];
+    int count = stream->read(buffer, 1);
+    int failed = 0;
+    CHBMessageStream message(stream->m_size);
+    unsigned length = 0;
+    if (count == 1) {
+        int size = 0;
+        switch ((unsigned char)buffer[0]) {
+        case ENCODING_UCS2:
+            size = 2;
+            break;
+        case ENCODING_LATIN1:
+        case ENCODING_UTF8:
+            size = 1;
+            break;
+        }
+        if (size) {
+            message.write(buffer, 1);
+            do {
+                count = stream->read(buffer, size);
+                if (count != size) {
+                    failed = 1;
+                } else if (size == 2) {
+                    if (!((unsigned char)buffer[1] | (unsigned char)buffer[0] << 8))
+                        finished = 1;
+                    else
+                        length++;
+                } else {
+                    if (!buffer[0])
+                        finished = 1;
+                    else
+                        length++;
+                }
+                message.write(buffer, count);
+            } while (!failed && !finished);
+            message.rewind();
+            if (finished) {
+                char *data = new char[message.m_size];
+                if (data) {
+                    int read = message.read(data, message.m_size);
+                    if (read == message.m_size) {
+                        switch (size) {
+                        case 1:
+                            if (data[0] == ENCODING_LATIN1) {
+                                if (!m_decoder) {
+                                    CHBString string = decodeWesternText(data, read);
+                                    m_value = string;
+                                } else {
+                                    CHBString string = decodeText(m_decoder, data, read);
+                                    m_value = string;
+                                }
+                            } else {
+                                m_value = CHBString(data + 1);
+                            }
+                            break;
+                        case 2:
+                            m_value = decodeUcs2(data + 1, length);
+                            break;
+                        }
+                        setPending(1);
+                        setRequested(1);
+                        resetError();
+                        m_encoding = ENCODING_UNKNOWN;
+                        finished = 1;
+                        if (statusOnly || !mostConfiguration()->keepsSetValues())
+                            m_setValue = m_value;
+                    } else {
+                        trace.warning(msgReadFailed);
+                        m_error = PARAMETER_BAD_LENGTH;
+                        finished = 0;
+                    }
+                    delete[] data;
+                }
+            }
+        } else {
+            trace.error(msgUnknownIncomingEncoding);
+        }
+    } else {
+        m_value = CHBString();
+        if (statusOnly || !mostConfiguration()->keepsSetValues())
+            m_setValue = CHBString();
+        setPending(1);
+        setRequested(1);
+        resetError();
+        finished = 1;
+    }
+    return finished;
 }
 
 char *CHBParaString::encodeUcs2(CHBString string)
