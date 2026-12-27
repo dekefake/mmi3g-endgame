@@ -1911,6 +1911,7 @@
 0810f7a8 src/SSSProcess/starrec/Search_Clear.c
 0810f81c src/SSSProcess/starrec/Search_Free.c
 0810f8b8 src/SSSProcess/starrec/Chart_Create.c
+0810f96c src/SSSProcess/starrec/Chart_Parse.c
 081100b4 src/SSSProcess/DsrPhase_2611.c
 081100f8 src/SSSProcess/starrec/Grammar_Add.c
 08110188 src/SSSProcess/starrec/TextNode_FreeList.c
