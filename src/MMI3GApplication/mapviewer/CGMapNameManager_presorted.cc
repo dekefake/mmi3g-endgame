@@ -6,8 +6,33 @@
 #include "CGMapNameIconWithText.h"
 #include "CGMapNameManager.h"
 
+class CGMapStyleHandler {
+public:
+    unsigned maximumCount(int category) const { return m_maximumCounts[category]; }
+
+    int m_0[386];
+    unsigned m_maximumCounts[13];
+};
+
 extern const CHBTraceInfo traceFindPresortedGDBPointName __asm__("d_09d85a84");
 extern const CHBTraceInfo traceFindPresortedPointName __asm__("d_09d85ae4");
+extern const CHBTraceInfo traceFindPresorted __asm__("d_09d85afc");
+extern const char textType[] __asm__("s_099fe874");
+
+static inline bool lacksKind(unsigned kinds, int kind) { return !((kinds >> kind) & 1); }
+
+static inline int hasEarlierName(const CGMapNameArray &names, int count, unsigned id)
+{
+    if (names.count() >= count && names.last() && names.last()->id() > id) {
+        CGMapName *name = names.first();
+        int i = count;
+        i++;
+        for (; name && --i >= 0; name = name->m_next)
+            if (name->id() < id)
+                return 1;
+    }
+    return 0;
+}
 
 inline void CGMapNameManager::markSource(const SGMapNameSource &source, int isPlaced)
 {
@@ -100,4 +125,59 @@ void CGMapNameManager::placeArea(CGMapNameContext *view, SGMapNameAreaSource *so
             }
         }
     }
+}
+
+int CGMapNameManager::placePresorted(CGMapNameContext *view)
+{
+    CHBTrace trace(&traceFindPresorted);
+    unsigned kinds = m_newKinds & 6332;
+    if (lacksKind(m_progress, 8)) {
+        m_collection->startPresorted(m_modes[4] == 1, kinds);
+        m_progress |= 1 << 8;
+    }
+    int isTimeLeft = view->isTimeLeft();
+    SGMapNameSource *source;
+    SGMapFoundName *found;
+    while ((isTimeLeft == 1) & (kinds != 0)
+           && (source = static_cast<SGMapNameSource *>(m_collection->nextPresorted(view, &m_vtables[1], 1, view->bufferRect(), m_hasShownMode, kinds)))
+           && (found = source)) {
+        trace.info(textType, found->m_type);
+        switch (found->m_type) {
+        case 4:
+            placeCity(view, static_cast<SGMapNameSource *>(found), 0, 1);
+            if (hasEarlierName(m_names[4], m_styles->maximumCount(4), found->m_id) && m_names[4].shownCount() >= m_styles->maximumCount(4))
+                kinds &= ~(1 << 4);
+            break;
+        case 2: {
+            SGMapNameSource *sign = static_cast<SGMapNameSource *>(found);
+            placeStreetSign(view, (SGMapStreetSignSource *)sign);
+            if (m_names[2].shownCount() >= m_styles->maximumCount(2))
+                kinds &= ~(1 << 2);
+            break;
+        }
+        case 3:
+        case 7: {
+            SGMapNameSource *line = static_cast<SGMapNameSource *>(found);
+            placeLine(view, (SGMapNameLineSource *)line, found->m_type);
+            if (m_names[found->m_type].shownCount() >= m_styles->maximumCount(found->m_type))
+                kinds &= ~(1 << found->m_type);
+            break;
+        }
+        case 5:
+            placeArea(view, (SGMapNameAreaSource *)found);
+            if (m_names[5].shownCount() >= m_styles->maximumCount(5))
+                kinds &= ~(1 << 5);
+            break;
+        case 11:
+        case 12: {
+            SGMapNameSource *landmark = static_cast<SGMapNameSource *>(found);
+            placeLandmark(view, *landmark, found->m_type);
+            if (m_names[found->m_type].shownCount() >= m_styles->maximumCount(found->m_type))
+                kinds &= ~(1 << found->m_type);
+            break;
+        }
+        }
+        isTimeLeft = view->isTimeLeft();
+    }
+    return isTimeLeft;
 }
