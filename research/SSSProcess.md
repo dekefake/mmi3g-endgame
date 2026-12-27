@@ -102,12 +102,6 @@ orders and split conditions were tried; "swap" is two callee-saved registers exc
 Every call and block is in place; what is left is register allocation. Priorities are greg's `floor_log2(refs) * refs /
 live length` from a `-dl -dg` dump.
 
-- `SAIP_InitDevice` (`080962d8`, the channel source creation inlined): 74. The original keeps a zero for `config.f12` and
-  `config.parent` in r11 across the calls and spills `channels` to `@(144,r14)`; ours gives r11 to `channels` (4 refs over
-  140 insns). An outer `int zero = 0;` passed to the helper has the right priority and the frame only when a test
-  `if (ret == 1)` after `StarRec_CC_ChannelConfig_Normal` ends cse's block, which adds a `cmp/eq #1` the original does not
-  have. Tried: zero locals and parameters, repeated stores, flat and nested `ret == 1` chains, foldable null checks,
-  `max-cse-path-length` 1 to 13, and a hill-climb over statement and declaration orders (95 to 74, r11 stays with `channels`).
 - `prompterRegisterCallbacks` (`08054ee0`, `prompterCheckSystemcallConfiguration` inlined): 52; `err` r13, `ret` r12, the
   helper's result r11, configuration manager and name r10, component copy r9. Tried: declaration orders, `do while`, a
   permuter run, a hill-climb (no gain).
