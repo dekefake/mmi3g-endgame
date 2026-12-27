@@ -2288,6 +2288,7 @@
 08228a40 src/io-media-nvidia/nv_minirm_inline.cc
 08228d60 src/io-media-nvidia/nv_minirm_str_obj.cc .gcc_except_table=0837e5b0
 08229360 src/io-media-nvidia/nv_dir_enum.cc .gcc_except_table=0837e5e4
+0822af00 src/io-media-nvidia/nv_path_info.cc .gcc_except_table=0837e640
 0822b460 src/io-media-nvidia/nv_path_size.cc .gcc_except_table=0837e658
 0822b880 src/io-media-nvidia/nv_path_utime.cc .gcc_except_table=0837e670
 0822bd60 src/io-media-nvidia/nv_path_dir.cc .gcc_except_table=0837e688

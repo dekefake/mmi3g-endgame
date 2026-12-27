@@ -96,7 +96,7 @@ statement, a member offset as a hard-register `(int)&((T *)0)->f` before one acc
 `mp4_stream_info.cc` 20, `nv_udf_vds.cc` 33 (without `-fno-strict-aliasing`),
 `nv_spu_render_ent.cc` 34, `nv_dev_fwd27.cc` 36, `nv_dev_fwd29.cc` 40, `dsp_ti_read.cc` 42, `nv_ipc_switch_source.cc`
 57, `nv_rm_map_region.cc` 57, `nvma_vmix_hw_init.cc` 61, `nv_sprm_proxy_exec.cc` 62, `nv_mpa_src_speed.cc` 74,
-`nv_path_info.cc` 79, `nv_udf_open.cc` 79, `nv_dvd_vinfo.cc` 91, `nv_ts_restart.cc` 97 (without `-fno-regmove`),
+`nv_dvd_vinfo.cc` 91, `nv_ts_restart.cc` 97 (without `-fno-regmove`),
 `nv_spu_pes_header.cc` 98, and 1-17 fewer in twenty others. `throw()` on every callee took `nv_dev_fwd27.cc` from
 59; the other large gains are the hard-register shapes. `nvma_open.cc` 17, `nvma_ring_term.cc` 23, `nv_ps_parser.cc` 34, `nvma_rm_sync.c` 37
 and `nv_ats_speed.cc` 41 did not move (twelve rounds; their entries below).
@@ -2492,7 +2492,6 @@ they wait for a separate agent with a fresh approach.
 - `mp4_mdhd_read.cc` (0x82215a0): the atom as one flat struct like mvhd's (derived from `Mp4Atom`, the version-0
   high word is stored after `bytes_read`), and `err = 0` in `GET16` before the `bytes_read` add (the `mov #0,r0`
   return value).
-- Parked in `park/`: **Hard-parked.** Rounds m3, m5, m6, m8, m9. `nv_path_info.cc` (0x822af00: argument loads vs call-site store, high words from r0; `const gu_str *const name, gu_info *const info` matches `+0x00..+0xd0` cleanly without `info_h`, leaving `stat == 0` high-word reuse and `gmtime`/`strftime` hoisting, 173 of 688).
 - `CreateTree` 0x81747c0, `DeleteTree` 0x81751e0 and `CleanPath` 0x8175900 (`nv_dir_*_tree.cc`,
   `nv_dir_clean_path.cc`) and `INvNetFile::ParseRemotePath` 0x8183080 (`nv_netfile_parse_path.cc`) are NvSpy's too.
   `NvEnumRequest` has a constructor zeroing `hidden`, `r20`, `fileCount` and `cancel` (the field-store schedule shows
