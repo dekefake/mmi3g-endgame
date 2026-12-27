@@ -15721,3 +15721,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - The integer and float argument registers are filled in parameter order, but which register an argument gets doesn't show the order across the two classes. When an
   `fmov fr12,fr5` stands ahead of `mov #2,r5` and ours has it in the delay slot, the float is an earlier parameter: `set(float value, int row, int column)`
   against `set(int row, int column, float value)`. Compare how other files declare the callee.
+- **`mov #0,r0` stored into locals ahead of the first call**: an `int error = 0;` declared first and later assigned from calls (`error = GCFStruct_GetString(...)`). CSE takes the zeros
+  of the other locals from it and it prefers `r0` as a call result. No register variable pinned to `r0` is needed.
+- **A store that ours moves into the delay slot stays ahead of the call, with an earlier `mov` in the slot**: the stored local is `const` (`const char empty = 0;`).
+  The delay slot pass lets a store to a constant object conflict with the constant pool load of an argument. (`Ctemicphoneapi::respVoiceMailNumber`)

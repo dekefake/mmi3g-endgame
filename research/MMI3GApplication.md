@@ -2586,12 +2586,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     five more insns or `gcf` one more reference). With the address of `ok` taken all registers are right and only the last `ok = 0` is
     `mov r0,r12`. Ruled out: every subset of calls through `rc`, forms of the null test, the send test and the return, declaration orders, `if (!gcf)` first, `i` and `count` spellings.
     The last `ok = 0` is `mov r0,r12` in ours. 970 more mixes of the test forms, types and the status reference are ruled out.
-  - `0923764c`, `092378b4` (`Ctemicphoneapi::respNetworkOperator`, `respVoiceMailNumber`): all matches but the
-    scheduling of the trace constructor's `mov r10,r4` against the last zero store (4 lines). Ruled out: `char[1]`
-    and `char[2]` empties, declaration orders, barriers, a pinned trace pointer, a second `r0` local. The other
-    replies of `gcf/Ctemicphoneapi_responses.cc` match with the zero in an `r0` local.
-    Drafts `out/drafts/0923764c.cc`, `out/drafts/092378b4.cc`, 6 points each: `mov r10,r4` sits between the byte stores in ours and in the delay slot in the
-    firmware. Ruled out besides: barriers, volatile, the store orders, single flags, random mutations.
   - `09239ce4` (`Ctemicphoneapi::onCallWaiting`): `onCLIR` with a list value. With both zeroes from an `r0` local,
     declared before `cmd` and an empty `asm` on it between them, only the trace argument's load lands one line late.
     `actionName` needs a live length over 153 insns to lose `r13` to the string destructor's address.
