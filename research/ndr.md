@@ -359,15 +359,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 `asmtree-syms` line goes into the unit's own); entries without one keep only the note.
 
 
-- `CProcessGPS::reconstruct` (0x805a16c, draft `src/ndr/park/CProcessGPS_reconstruct.cc`, not built): all but the four
-  halfwords of the fix counter's reset arm at the end match with `-fweb`, `f48` signed and the date struct at function
-  scope (the QoS struct then sits at +12). The original has `k = 0` on its own in the arm (`bt; bra done; bra store; mov
-  #0,r1`); with one shared store ours hoists it over the branch (ce2), with a store per arm cse stores `fix`, known to
-  be 0, instead. Tried: conditions as `<=`, `!`, `switch`, `while`, `bool`; a separate raw value; inline helpers by
-  value and by reference; `fix = 0` in either arm; every order of the arms written with `goto`. `find_if_case_1` hoists
-  `k = 0` whenever the arm is the fall-through of its test; it stays put only as the taken side of an unlikely branch or
-  with two predecessors. `__builtin_expect` against both tests gives the original's blocks, still with `k = 0` hoisted;
-  `-fno-if-conversion2` leaves the arm as it is and breaks the entry.
 - `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
   returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
 - The startup function (0x804ba28, 26 KB, called from `CNdrSystem::start`): `tools/ndrstartup.py` traces its

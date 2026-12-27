@@ -341,8 +341,11 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   left in the output (ndr `CProcessCh5::process3DAcceleration`, 155 to 0).
 - **One store block reached from two arms, with `mov #0,rN` where ours stores the tested register**: cse replaces
   the constant with the register it knows is zero, so the two stores no longer crossjump. A shared assignment
-  through a pointer local keeps the address and the value apart: `int *cnt = &g; if (*cnt > 2) { if (fix) goto
-  done; k = 0; } else { if (!fix) goto done; k = *cnt + 1; fix = 0; } *cnt = k; done:` (ndr `CProcessGPS::reconstruct`).
+  through a pointer local keeps the address and the value apart: `int *cnt = &g; ... k = 0; store: *cnt = k;`. If-conversion then
+  hoists a lone `k = 0` over the test of its arm; it stays put in an arm that falls into the store and is reached by a `goto`
+  (30%, so also laid out at the end): `if (*cnt > 2) goto full; if (fix == 0) goto done; k = *cnt + 1; fix = 0; goto store; full: if
+  (fix == 0) goto reset; goto done; reset: k = 0; store: *cnt = k; done:`. Compile every order of the blocks and both senses of the
+  tests by script (960 forms, half a minute) (ndr `CProcessGPS::reconstruct`).
 - **A block-scoped struct at a frame offset above a freed one**: block-scoped addressable locals get temp slots
   that are freed at the block end, and under `-fno-strict-aliasing` adjacent freed slots are combined, so a later
   block's struct lands at the lowest free offset. One at a higher offset sat beside a slot that was still live (a
