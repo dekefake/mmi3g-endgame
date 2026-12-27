@@ -14376,3 +14376,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
     other side, decided by `REG_BR_PROB`. After jump threading that is 0 when the block's frequency (`-dC` dump) is
     too small; a predictor note upstream changes it: `if (++n < 4) continue; break;` in a loop for the `for` form,
     `return ret` for `return 4`. Compare raw bytes, not disassembly with masked branch targets.
+- `Spellm_BiCompressFinish` (16 KB) added:
+  - A counter in the wrong register: compute `floor(log2(refs)) * refs / live length` for it and its rival from the `.lreg` dump and
+    look for a variable already in the wanted register that it could share. A count merged with a loop counter of later loops
+    gained the priority it lacked.
+  - Reload registers rotate from one insn on although the insns are the same: rewrite the nearest condition above it.
+    `lo + 1 < hi` for `hi - lo > 1` and `max = lo * 2;` ahead of `limit = (hi + lo) / 2` give the same code with one reload more or less.
+  - `x = c; if (x) x = a[i];` leaves `movt` in the slot where `c ? a[i] : 0` leaves a `mov #0` or a second copy of the tail.
+  - Frame slots follow declaration order: a slot on the wrong side of a macro's temporary means the variable is declared after the macro.

@@ -42,7 +42,7 @@ firmware file plus the C objects in `layout/SSSProcess.cobjects`.
 
 About 250 functions outside this list are still in asm and untried (`out/build-hnav/SSSProcess/asm`): most of the
 recognition service handlers (`080e963c`-`080f1aa4`), speech output (`080dab34`-`080e442c`), the StarRec session and
-lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`080cbd60`-`080d9d70`).
+lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`080cbd60`-`080cca24`, `080d19f8`-`080d9d70`).
 
 - `GcfGdmData_Create` (`0804dd7c`, malloc 80, mutex, params, timer, pending list): ahead of its own failure
   blocks the original keeps `*out` (known zero), `d` and the `MutexInit` result in r10, r9 and r8 and loads the
