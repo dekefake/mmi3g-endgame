@@ -157,7 +157,7 @@ static inline int Spellm_TwoListMatch_Join(struct SpellmTLM *tlm, int **pairs)
         return 3;
     }
     maxResults = tlm->maxResults;
-    if (tlm->owner != 0 && (tlm->owner->f872 != 1 || *(int *)tlm->owner->r868 != tlm->language2)) {
+    if (tlm->owner != 0 && (tlm->owner->f872 != 1 || tlm->owner->crc != tlm->language2)) {
         if (SpellTables_Free(tlm))
             return 5;
         return 3;

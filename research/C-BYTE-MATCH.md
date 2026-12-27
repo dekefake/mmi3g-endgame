@@ -14610,3 +14610,30 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   first switch, `err == 0` likely after the ioctl, 99 to 58 to 0).
 - **A hard-register preference can come from an address**: `d0 = *(&p)` makes `d0` prefer the register that local allocation gave `&p`, and
   every conflicting pseudo avoids it. `;; N preferences:` in `-dg` lists them.
+- Large GCC 3.4 functions (`Spellm_Load`, 14 KB): registers far away from a difference follow from which variables are
+  shared. Try both ways for every loop counter, `ret` and temporary: one variable for several loops has more references
+  and a higher priority; a loop with its own variable frees the register. A scratch use of a loop counter
+  (`n = room; if (n < num) num = n; for (n = 0; ...)`) and one `unsigned char byte` for the four bytes of a read macro
+  were the last register swaps.
+  - `x = 0; if (c) x = a[i];` leaves one label where `c ? a[i] : 0` leaves two, so cse carries a constant (a struct
+    offset) past it.
+  - `add #-1; and #1; tst` on a flag is `(flag & 1)` of `flag = v != 0`; `|| (char)b == 0` keeps the second test of an
+    `||` a branch of its own, a plain `|| !b` is merged into one `or`.
+  - A lone wrong branch target (`bf.s` to the reload of a value instead of past it) is reorg filling the slot from the
+    other side, decided by `REG_BR_PROB`. After jump threading that is 0 when the block's frequency (`-dC` dump) is
+    too small; a predictor note upstream changes it: `if (++n < 4) continue; break;` in a loop for the `for` form,
+    `return ret` for `return 4`. Compare raw bytes, not disassembly with masked branch targets.
+- `Spellm_BiCompressFinish` (16 KB) added:
+  - A counter in the wrong register: compute `floor(log2(refs)) * refs / live length` for it and its rival from the `.lreg` dump and
+    look for a variable already in the wanted register that it could share. A count merged with a loop counter of later loops
+    gained the priority it lacked.
+  - Reload registers rotate from one insn on although the insns are the same: rewrite the nearest condition above it.
+    `lo + 1 < hi` for `hi - lo > 1` and `max = lo * 2;` ahead of `limit = (hi + lo) / 2` give the same code with one reload more or less.
+  - `x = c; if (x) x = a[i];` leaves `movt` in the slot where `c ? a[i] : 0` leaves a `mov #0` or a second copy of the tail.
+  - Frame slots follow declaration order: a slot on the wrong side of a macro's temporary means the variable is declared after the macro.
+- `Voices_Score` (2200 bytes, 600 differing lines to none in an hour), a loop-heavy function with a complete but unmatched draft:
+  - Pointers loaded after the loop guard are reduced `ids[i]` / `ids[count]`; a pointer variable is loaded ahead of the guard. Settle that first.
+  - Then name every use of a scratch variable separately and hill-climb over which uses share one variable, the declaration order and
+    a few written alternatives per statement, scored by differing lines plus differing lines with registers masked. A minute (4000 compiles)
+    per round, reading the aligned difference between rounds for the next structural fix. Two uses that hold the same register in the
+    original start as one variable. Do not forbid sharing across `sum = scores[i] += sum << n`.

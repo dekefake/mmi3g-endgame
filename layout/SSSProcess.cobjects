@@ -1167,6 +1167,7 @@
 080cc6a4 src/SSSProcess/starrec/Matrix_Distance.c
 080cc8ae src/SSSProcess/starrec/Candidates_GetBest.c
 080cc964 src/SSSProcess/starrec/LogProbs_Normalize.c
+080cca24 src/SSSProcess/starrec/Voices_Score.c
 080cd2bc src/SSSProcess/starrec/Tts_GetMemSize.c
 080cd2d4 src/SSSProcess/starrec/Tts_GetHeapSize.c
 080cd2ec src/SSSProcess/starrec/Tts_GetHandle.c
@@ -1185,6 +1186,7 @@
 080cd678 src/SSSProcess/TtsUtil_1807.c
 080cd6cc src/SSSProcess/spellm/Spellm_SortSymbols.c
 080cd990 src/SSSProcess/spellm/Utf8_Write.c
+080cda00 src/SSSProcess/spellm/Spellm_BiCompressFinish.c
 080d19f8 src/SSSProcess/TtsUtil_1812.c
 080d1a54 src/SSSProcess/starrec/Tts_Compare.c
 080d1a84 src/SSSProcess/spellm/Spellm_UpdateList.c .rodata=081623f0
@@ -1226,6 +1228,7 @@
 080d4cfc src/SSSProcess/spellm/Spellm_GetParam.c
 080d4f70 src/SSSProcess/spellm/Spellm_AddMatch.c
 080d5214 src/SSSProcess/spellm/Spellm_MatchWord.c
+080d5784 src/SSSProcess/spellm/Spellm_Load.c
 080d90fc src/SSSProcess/spellm/Spellm_LoadData.c
 080d93fc src/SSSProcess/spellm/Spellm_SetSpellings.c
 080d9574 src/SSSProcess/spellm/Spellm_GetSpelling.c
@@ -1724,6 +1727,7 @@
 081017dc src/SSSProcess/starrec/StarRecCodes_Swap.c
 0810180c src/SSSProcess/starrec/StarRecCodes_Rotate.c
 08101940 src/SSSProcess/starrec/StarRecTree_MergeNodes.c
+08101af4 src/SSSProcess/starrec/StarRecTree_Remove.c
 0810218c src/SSSProcess/starrec/StarRecTree_CountLinks.c
 081021c4 src/SSSProcess/starrec/StarRecNet_CountCands.c
 08102262 src/SSSProcess/starrec/StarRecNet_SetActive.c
