@@ -4443,6 +4443,10 @@ Parked functions, each complete in logic; the number is the differing lines.
   also moves the next address load). Found: single exit with nested `if`s, `08d1db38` takes `&m_ec` as a third argument, and the zero in a
   register of its own needs `unsigned short &type = m_ec; type = 0;` before `m_178 = 0`. Ruled out: all orders of the zero stores,
   volatile, bit-field, `memset`, struct and chained assignments, `do while (0)`.
+  Second round (draft `out/drafts/080bf854_updateCache.cc` of the t3/mmi-opus5 worktree, written fresh, 4 lines left). The store order of the firmware
+  appears when `m_178 = 0` comes first in the source and a label lies between it and the clear of `m_ec` (a one-pass `for` around either store); then
+  cse does not reuse the int zero, but `add r10,r6` comes a slot late and the later `m_viewport = 0` loses `r8` (7 lines). Ruled out: an inline
+  wrapper of the lookup that clears its output, a short local for the zero, 126 combinations of loops, references and orders.
 - Parked: `080be87c` (`CGMapJVRenderer` constructor `(provider, client, name, kind, display, configurations)`: three spots left. The timer's
   listener argument stays in r0, ours goes straight to r5; the 3 for `m_mode` is loaded after the first zero store; the shift count in
   `getViewport` is in r0, ours r2). Found: `m_size` and the word at 0x9e8 are surfaces with the constructor `08d0678c`, the flags at
@@ -5195,6 +5199,8 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
   without a branch between them. Ruled out: `scene` at the top of the loop, declared outside it or stepped as a pointer,
   helpers and accessors by value, reference or index for either test, flags between the two tests.
   Draft: `out/drafts/CGMapJVView_messages.cc`.
+  Also ruled out: 144 combinations of loop bodies (`continue`, `else`, flags, `do while (0)`) with inline tests of the obsolete scene, and 40 ways to
+  index the scene.
 - `082b0e78` (`updateWayPoints`), same 2656 bytes, one swap left: in the look-ahead loop the firmware has the lot
   distance `line` in r12 and `&m_ahead[i]` in r13, ours the other way round (12 lines). Global alloc ranks by refs and live
   length: `line` 5 refs / 133 insns, the pointer 7 / 186 (with `point` declared in the block of the prints; 180 at the top of
