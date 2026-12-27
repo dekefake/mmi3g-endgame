@@ -10745,6 +10745,7 @@ split src/MMI3GApplication/xaclib/xacSearchAreaName.c
 split src/MMI3GApplication/xaclib/xacSearchTownAreaName.c
 split src/MMI3GApplication/xaclib/xacGetChunkTables.c
 split src/MMI3GApplication/xaclib/xacReadNameInfo.c
+split src/MMI3GApplication/xaclib/xacLimitParts.c
 split src/MMI3GApplication/mapviewer/CGMapStyleTrail.cc
 split src/MMI3GApplication/mapviewer/CGNamingTexturedInitializer.cc
 split src/MMI3GApplication/mapviewer/CGNamingText.cc

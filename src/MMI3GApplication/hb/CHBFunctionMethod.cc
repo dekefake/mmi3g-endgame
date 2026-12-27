@@ -29,6 +29,7 @@ enum {
 };
 
 extern const CHBTraceInfo traceCanCreateResult __asm__("d_09a6bc50");
+extern const CHBTraceInfo traceCanCreateSessionResult __asm__("d_09a6bc44");
 extern const CHBTraceInfo traceWriteResult __asm__("d_09a6bbfc");
 extern const CHBTraceInfo traceReadParams __asm__("d_09a6bc14");
 extern const CHBTraceInfo traceSetErrorInfo __asm__("d_09a6bc8c");
@@ -36,6 +37,9 @@ extern const CHBTraceInfo traceSetErrorCode __asm__("d_09a6bc98");
 extern const CHBTraceInfo traceClearResult __asm__("d_09a6bca4");
 extern const char msgResultSet[] __asm__("s_093dabac");
 extern const char msgResultMissing[] __asm__("s_093dabe4");
+extern const char msgSessionResultSet[] __asm__("s_093dac1c");
+extern const char msgSessionResultMissing[] __asm__("s_093dac5c");
+extern const char msgResultNotAvailable[] __asm__("s_093daca0");
 extern const char msgWriteParameterError[] __asm__("s_093daccc");
 extern const char msgReadParameterError[] __asm__("s_093dad78");
 extern const char msgNoSession[] __asm__("s_093db2a0");
@@ -522,4 +526,29 @@ int CHBFunctionMethod::finishSession(unsigned long long id)
     if (!m_keepsSessions)
         finished = finished && removeSession(id);
     return finished;
+}
+
+int CHBFunctionMethod::canCreateSessionRESULTMessage(unsigned long long id)
+{
+    CHBTrace trace(&traceCanCreateSessionResult);
+    int result = 0;
+    CHBMethodSession *methodSession = session(id);
+    int set = 0;
+    if (methodSession) {
+        for (int i = 0; i < methodSession->m_resultParams.count(); i++) {
+            CHBParameterList *parameters = &methodSession->m_resultParams;
+            if (methodSession->m_resultMask.contains(parameters->at(i), parameters))
+                set++;
+        }
+        if (set == methodSession->m_resultParams.count()) {
+            result = 1;
+            trace.info(msgSessionResultSet);
+        } else {
+            trace.info(msgSessionResultMissing);
+        }
+    } else {
+        trace.warning(msgResultNotAvailable);
+        notifySession(EVENT_SESSION_FAILED, id >> 32, id);
+    }
+    return result;
 }

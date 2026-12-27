@@ -3792,8 +3792,7 @@ Parked functions, with the best attempt and what was ruled out:
 - `08087940` (`addServices`): the original loads the constant 1 into `r11` at the top of the loop and again in the
   `state() != Reassigning` branch, and stores it as the argument of `setPower(1)`. A flag set to 1 there, as `int` or
   `bool`, with three forms of the branch, gives no second load.
-- `080ab8e4` (`canCreateSessionRESULTMessage`) has `this` and the parameter set in swapped registers,
-  `080aba70` (`writeSessionResult`) one `extu.w r9,r8` where ours has `extu.w r5,r8`. `const` parameters do not help.
+- `080aba70` (`writeSessionResult`) one `extu.w r9,r8` where ours has `extu.w r5,r8`. `const` parameters do not help.
 - `080a82e4` (array of records): the branch for size 0 reuses the loaded size as the constant 0.
 - `080abecc`, `080ac30c` (START ACK and STARTRESULT ACK readers): the second `CHBParaTag` local, in another branch, takes the first
   one's stack slot in the original; ours gives it a new one (frame 84 against 60 and 64).
@@ -4139,7 +4138,7 @@ Lines that differ in the best draft are in brackets.
 - Drafted without finding the cause: `08281754` (7), `0828b128`, `0828f8d4`,
   `0827e810` (9), `082754d0`, `08274558` (14), `082724a0` (17),
   `082721cc` (19), `08278cd0` (23), `08272548` (24), `0827fe84` (25), `08285f40` (26).
-- Further off: `082760bc` (32), `08278004` (36), `0828837c`, `082743e8` (37), `0827e98c` (41), `082864f2` (43), `08271034` (55), `082725ec` (56), `0827a864` (104), `082757ec` (137), `0828c2cc` (150), `0827be2c` (207), `082740bc` (226, better as C++).
+- Further off: `082760bc` (32), `08278004` (36), `082743e8` (37), `0827e98c` (41), `082864f2` (43), `08271034` (55), `082725ec` (56), `0827a864` (104), `082757ec` (137), `0828c2cc` (150), `0827be2c` (207), `082740bc` (226, better as C++).
 
 ## Navigation functions 0x829-0x82b (`nav/`)
 
