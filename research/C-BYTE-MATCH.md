@@ -14499,3 +14499,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - With regrename the scratch registers also give the order of the arms in the source: the arm that continues the rotation of the block before it comes first.
 - **One load or store pair swapped inside a run of straight statements, any function**: put `while (0) ;` between the statements before trying anything
   else. The loop note ends the scheduling region (`CGMapNameTopTargetTMC::collect`, `CGraIZArea::intersect`).
+- **Ours keeps a constant or stack address in a register across the whole function and spills something else**: suspect the nesting, not the flags.
+  One guard as an early return and the other as a nested `if … else` moves the labels at which cse's path ends (`CLibResMgr::wait`: 328 to 0 by
+  generating all mixes of early return and nesting).
