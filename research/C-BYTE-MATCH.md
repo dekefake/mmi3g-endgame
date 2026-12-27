@@ -13550,3 +13550,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   calloc(len + 1, 1)`).
 - **A load stays behind a flag store and lands in the delay slot**: the flag is a bit-field member (`x.opened = 1`), whose store conflicts with other
   loads; `|= 1` and `&= ~1` do not (PSSBSSProcess `RcCtrl_GcfMsgMgr_Event_ServiceConnectCB`).
+- **A test flag of an argument check (`movt`) is spilled although registers are free, and read back later with `cmp/pl`**: an inlined function tests
+  the same argument again. The `cmp/pl` is that `cfg == 0`, read from the flag, not a signed test of the argument (PSSBSSProcess `DataAccess_Init`).
+- **Two stores of constants into neighbouring members come in the other order**: one of the members is an `enum`.
