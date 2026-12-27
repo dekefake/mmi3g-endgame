@@ -10138,6 +10138,7 @@ split src/MMI3GApplication/mapviewer/CGHighwaySignStyleDB_smallSigns.cc
 split src/MMI3GApplication/mapviewer/CGMapLaneRecommendation_styles.cc
 split src/MMI3GApplication/mapviewer/CGMapLaneRecommendation_draw.cc
 split src/MMI3GApplication/mapviewer/CGMapLaneRecommendation_load.cc
+split src/MMI3GApplication/mapviewer/CGMapLaneRecommendation_laneImage.cc
 split src/MMI3GApplication/mapviewer/CGMapLaneRecommendation_presets.cc
 split src/MMI3GApplication/mapviewer/CGMapLaneRecommendation_shapes.cc
 split src/MMI3GApplication/mapviewer/CGAGLQnx_windows.cc
