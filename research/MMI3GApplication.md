@@ -3644,6 +3644,7 @@ Parked functions, with the best attempt and what was ruled out:
   flag that starts at 1 still takes the branch to case 51 as too far (34 lines). Two decisions differ and both span the
   first four case bodies: the branch to case 51 and the default branch of the 54/55 range check, which ours sends
   through the nearer jump the earlier range checks use.
+  Best natural form 9 lines (233 of 231 instructions); 200 variants of the flag's name, type and scope and of the `send` arguments change nothing.
 - `CRouteManager::checkRouteAfterInterDestination` (081fef64), registers: `this` and the done flag swap r11/r13, and the stop test
   keeps `^ 1` in r0 behind the flag test where GCC makes `movt`. `-fno-cse-follow-jumps -fno-cse-skip-blocks -fcrossjumping` gives
   the accessor address its r8 before and inside the loop. Inline helpers for the stop test and for the scout job keep both flag
@@ -3662,13 +3663,16 @@ Parked functions, with the best attempt and what was ruled out:
 
 - These files need `-fno-cse-skip-blocks`: every function that takes `CNavSemaphore` recomputes its address after a join.
   `acquire()` returns `int` (compared with 1), `release()` returns `bool` and its result is stored, which stops the tail call.
-- Parked `0821f6ac` (`CManeuverListCalculator::updateSegment`): same length, only the scratch registers (r0/r1/r2) of reloads differ from the
-  first `addLink` on; flag sets, order of link, index and distance, and forms of the reverse bit (flag evaluated before the link) tried. The
-  functions in front of it, separate or `const` locals and `const` parameters change nothing.
+- Parked `0821f6ac` (`CManeuverListCalculator::updateSegment`): 21 lines, same length, all scratch registers of reloads (`r0`/`r1`/`r2`).
+  Settled: `list->addLink(..., CRouteText(), ...)` with the temporary built in the argument list, both branches with their own
+  `CRouteText text`, the end link as `bool isReverse` before the link, the end length through `list->m_maneuver`, `index` between link and
+  distance. The registers follow from the spill set of the whole function; inline helpers with `const int &` for link or distance fix the
+  address forms but change that set (98 lines). The functions in front of it, `const` locals and `const` parameters change nothing.
 - `CRouteManager::getHRSectionsLevel1FromLevel0` (08200dac), only the order of argument moves at five calls: the firmware sets
   `r4` first and the constant in the delay slot, ours the other way round (`setOption(0)`, the two list getters, `execute`). The
   message, options and map display parameters are `const`. Tried: every mix of `const`, 26 single flags, the visitor through a
-  pointer; without the job destructor it gets worse. 4 lines now, all at `send()`: the firmware pops with `add #4,r15` where ours has `mov r12,r4`.
+  pointer; without the job destructor it gets worse. 4 lines now, all at `send()`: the firmware pops with `add #4,r15` where ours has `mov r12,r4`. 110 forms of an
+  inline `send`, of the list getters and of loops around them give the same 4 lines.
 
 ## NavCore TMC decoder and scout (0x08240000-0x0825ffff, `navcore/`)
 
@@ -3748,8 +3752,10 @@ Parked:
 
 Lines that differ in the best draft are in brackets.
 
-- `0828fa38` (8): the original loads the limit before it saves `pr`. A `const` extern gives that order, but then swaps `r9` and `r10` (24).
-  Pointer, reference and accessor forms and no local at all give one or the other.
+- `0828fa38` (4, `isSmallRoundabout`, the limit is 6.28 times the exit limit): the first call takes `this` and the maneuver. A plain extern, a
+  pointer to it or an array of `const int` give the right registers but load the limit after `pr` is saved; `s_limits.m_limit` on a
+  `const` extern gives the order and swaps `r9` and `r10`. `const int *source = &s_limits.m_limit` on a plain extern gives both, with
+  the address folded to `d_09874a40`. Ruled out: C against C++, `-fstrict-aliasing`, `volatile`, accessors, a second set of the limit.
 - `082785b0` (90): the variadic trace; the original builds the argument list after the first trace call and keeps the pointers to the saved
   float registers unmerged. `va_start` first, an inner scope and `-fno-optimize-sibling-calls` tried.
 - Drafted without finding the cause: `0827e810` (7, with a `const` chunk parameter; only the load of the second stack argument, `mov.l; exts.w` where the firmware has
