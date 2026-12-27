@@ -1,11 +1,13 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN5TListIP7CDeviceED1Ev=0x08083420 _ZN5TListIP7CDeviceED0Ev=0x08083518 _ZN5TListIP7CDeviceE3addEiS1_=0x08083600 _ZN5TListIP7CDeviceE9removeObjES1_=0x08083afc _ZN5TListIP7CDeviceE6removeEiS1_=0x08083b5a _ZN5TListIP7CDeviceE7replaceES1_S1_=0x08083b8c _ZN5TListIP7CDeviceE7replaceEiS1_S1_=0x08083bda _ZN5TListIP7CDeviceE7findKeyEi=0x08083c16 _ZN5TListIP7CDeviceE7findObjES1_=0x08083c4c _ZN5TListIP7CDeviceE8objOfKeyEi=0x08083c86 _ZN5TListIP7CDeviceE5objAtEi=0x0808247c _ZN5TListIP7CDeviceE5keyAtEi=0x08083cc6 _ZN5TListIP7CDeviceE5countEv=0x080833d0 _ZN5TListIP7CDeviceE5clearEv=0x080833e0 _ZN5TListIP7CDeviceE4findEiS1_=0x08083544 _ZN5TListIP7CDeviceE8removeAtEi=0x08083cf4 _ZN5TListIP7CDeviceE6setObjEiS1_=0x08083d70 _ZN5TListIP7CDeviceE4initERKiS4_=0x08083998 _ZN5TListIP7CDeviceE4growERKi=0x08083588 _ZN5TListIP7CDeviceE9freeIndexEv=0x080833b8 _ZN5TListIP7CDeviceEC1ES1_RKiS4_=0x080839b8 _ZTV5TListIP7CDeviceE=0x080968e8 _ZN7CDeviceC1Ei=0x080847c8 _Z41__static_initialization_and_destruction_0ii=0x08083a9c _ZTV7CResMgr=0x08096280 _ZN7CResMgrC1Ev=0x080839dc _ZN7CResMgrD1Ev=0x080834a4 _ZN7CResMgrD0Ev=0x08083440 _ZN6DevOcbD1Ev=0x080845fc _ZN6DevOcbC1Ev=0x080845d4 _ZN6CArrayD1Ev=0x08084614 _ZN7CDeviceD1Ev=0x08084814 _ZN7CDeviceC1EPKci=0x080848e8 _ZN6CArrayC1Eii=0x08084668 _GLOBAL__D_d_0809a908=0x08083dbc _GLOBAL__I_d_0809a908=0x08083da0 */
+/* asmtree-syms: _ZN9CTransTelC1EiPKv=0x08064a00 _ZN9CTransTelD1Ev=0x08064a24 _ZN5TListIP7CDeviceED1Ev=0x08083420 _ZN5TListIP7CDeviceED0Ev=0x08083518 _ZN5TListIP7CDeviceE3addEiS1_=0x08083600 _ZN5TListIP7CDeviceE9removeObjES1_=0x08083afc _ZN5TListIP7CDeviceE6removeEiS1_=0x08083b5a _ZN5TListIP7CDeviceE7replaceES1_S1_=0x08083b8c _ZN5TListIP7CDeviceE7replaceEiS1_S1_=0x08083bda _ZN5TListIP7CDeviceE7findKeyEi=0x08083c16 _ZN5TListIP7CDeviceE7findObjES1_=0x08083c4c _ZN5TListIP7CDeviceE8objOfKeyEi=0x08083c86 _ZN5TListIP7CDeviceE5objAtEi=0x0808247c _ZN5TListIP7CDeviceE5keyAtEi=0x08083cc6 _ZN5TListIP7CDeviceE5countEv=0x080833d0 _ZN5TListIP7CDeviceE5clearEv=0x080833e0 _ZN5TListIP7CDeviceE4findEiS1_=0x08083544 _ZN5TListIP7CDeviceE8removeAtEi=0x08083cf4 _ZN5TListIP7CDeviceE6setObjEiS1_=0x08083d70 _ZN5TListIP7CDeviceE4initERKiS4_=0x08083998 _ZN5TListIP7CDeviceE4growERKi=0x08083588 _ZN5TListIP7CDeviceE9freeIndexEv=0x080833b8 _ZN5TListIP7CDeviceEC1ES1_RKiS4_=0x080839b8 _ZTV5TListIP7CDeviceE=0x080968e8 _ZN7CDeviceC1Ei=0x080847c8 _Z41__static_initialization_and_destruction_0ii=0x08083a9c _ZTV7CResMgr=0x08096280 _ZN7CResMgrC1Ev=0x080839dc _ZN7CResMgrD1Ev=0x080834a4 _ZN7CResMgrD0Ev=0x08083440 _ZN6DevOcbD1Ev=0x080845fc _ZN6DevOcbC1Ev=0x080845d4 _ZN6CArrayD1Ev=0x08084614 _ZN7CDeviceD1Ev=0x08084814 _ZN7CDeviceC1EPKci=0x080848e8 _ZN6CArrayC1Eii=0x08084668 _GLOBAL__D_d_0809a908=0x08083dbc _GLOBAL__I_d_0809a908=0x08083da0 */
 #include <errno.h>
+#include <devctl.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include <sys/dispatch.h>
 #include <sys/iofunc.h>
+#include <sys/neutrino.h>
 #include "CIOSObject.h"
 #include "TList.h"
 #include "CTrace.h"
@@ -87,6 +89,40 @@ public:
     CDevice(int id);
     CDevice(const char *name, int size);
     ~CDevice();
+};
+
+enum {
+    DEVCTL_IOS_WRITE = 0xc0040502,
+    DEVCTL_IOS_READ_OLD = 0xc0040503,
+    DEVCTL_IOS_READ = 0xc0040504,
+    DEVCTL_FLUSH = 0xc0040505,
+    DEVCTL_VERSION = 0xc0040506,
+    DEVCTL_SIS_WRITE = 0xc0040507,
+    DEVCTL_SIS_READ = 0xc0040508,
+    DEVCTL_SIS_VERSION = 0xc004050a
+};
+
+class CNdrSystem {
+public:
+    static CNdrSystem *instance() __asm__("FUN_08049ea8");
+    int iosWrite(int id, int type, int len, const void *data) __asm__("FUN_08049f3c");
+    int iosRead(int id, int type, int len, const void *data, void **out) __asm__("FUN_0804a830");
+    int flush() __asm__("FUN_0804ae80");
+    int version(unsigned n, void *buf) __asm__("FUN_0804aec4");
+};
+
+class CTransTel {
+public:
+    CTransTel(int len, const void *data);
+    virtual ~CTransTel();
+    int id() __asm__("FUN_08064ad4");
+    int type() __asm__("FUN_08064b60");
+    int len() __asm__("FUN_08064c50");
+    void *payload() __asm__("FUN_08064c30");
+    int setPayload(int n, const void *data) __asm__("FUN_08064b90");
+
+    int mLen;
+    char *mData;
 };
 
 int ioOpen(resmgr_context_t *ctp, io_open_t *msg, DevAttr *attr, void *extra) __asm__("FUN_08082a6c");
@@ -180,37 +216,33 @@ int onPulse(message_context_t *ctp, int code, unsigned flags, void *handle)
     return 0;
 }
 
-int sendReadReply(int rcvid, CDevice *d, DevOcb *ocb)
+int handleReceivePulse(message_context_t *ctp, int code, unsigned flags, void *handle)
 {
-    int ret = 0;
-    int t;
-    void *buf = 0;
-    if ((d == 0 || ocb == 0) != 0) {
-        debugErr("CResMgr::resmgrSendReadReply zero pointer for pDeviceAttr or pOcb\n");
-        return 0;
-    }
-    int max = 0x3ff8;
-    int n = d->mQueue.read(ocb->handle, &buf);
-    if (n > max) {
-        debugErr("CResMgr::resmgrSendReadReply with too much data (%d Bytes), we're cutting off the last bytes\n", n);
-        n = max;
-    }
-    if (n > 0) {
-        if (n > ocb->m36) {
-            debugErr("CResMgr: data loss, having more data (%d) than requested (%d)\n", n, ocb->m36);
-            t = getTimeMs();
-            MsgReply(rcvid, ocb->m36, buf, ocb->m36);
-            checkTimeDbg(t, 1, "Ndr::CResMgr resmgrSendReadReply");
-        } else {
-            t = getTimeMs();
-            MsgReply(rcvid, n, buf, n);
-            checkTimeDbg(t, 1, "Ndr::CResMgr resmgrSendReadReply");
+    CDevice *d = (CDevice *)handle;
+    iofunc_notify_trigger(d->mNotify, 1, IOFUNC_NOTIFY_INPUT);
+    if (d != 0) {
+        d->mOcbs->lock();
+        for (int i = 0; i < d->mOcbs->count(); i++) {
+            DevOcb **pp = (DevOcb **)d->mOcbs->at(i);
+            (*pp)->mutex.lock(-1);
+            if ((*pp)->rcvid != -1) {
+                d->mQueue.lock();
+                int n = sendReadReply((*pp)->rcvid, d, *pp);
+                d->mQueue.unlock();
+                if (n > 0) {
+                    (*pp)->rcvid = -1;
+                    (*pp)->blocked = 0;
+                } else {
+                    CTrace::instance();
+                    CTrace::point(0x578, 15);
+                    CTrace::log(2, "CResMgr::resmgrHandleReceivePulse failed, no data");
+                }
+            }
+            (*pp)->mutex.unlock();
         }
-        ret = n;
-    } else {
-        debugErr("CResMgr::resmgrSendReadReply with negative data length (%d Bytes), waiting for next data ...\n", n);
+        d->mOcbs->unlock();
     }
-    return ret;
+    return 0;
 }
 
 DevOcb *ocbCalloc(resmgr_context_t *ctp, CDevice *d)
@@ -374,6 +406,98 @@ int ioStat(resmgr_context_t *ctp, io_stat_t *msg, DevOcb *ocb)
     a->attr.nbytes = a->queue.size(ocb->handle);
     a->queue.unlock();
     return iofunc_stat_default(ctp, msg, &ocb->ocb);
+}
+
+int ioDevctl(resmgr_context_t *ctp, io_devctl_t *msg, iofunc_ocb_t *ocb)
+{
+    void *buf = 0;
+    int ret = iofunc_devctl_default(ctp, msg, ocb);
+    if (ret != _RESMGR_DEFAULT)
+        return ret;
+    ret = 0;
+    if ((int)msg->i.nbytes > (int)ctp->msg_max_size)
+        return EMSGSIZE;
+    int *data = (int *)_DEVCTL_DATA(msg->i);
+    int len;
+    int r;
+    switch (msg->i.dcmd) {
+    case DEVCTL_IOS_WRITE:
+        len = CNdrSystem::instance()->iosWrite(data[0], data[1], data[2], &data[3]);
+        data[2] = len;
+        ret = len;
+        break;
+    case DEVCTL_IOS_READ_OLD:
+        len = CNdrSystem::instance()->iosRead(data[0], data[1], data[2], &data[3], &buf);
+        if ((buf != 0 && len > 0) != 0) {
+            memcpy(data, buf, len);
+            ret = len;
+        } else {
+            CTrace::instance();
+            CTrace::point(0x578, 15);
+            CTrace::log(2, "devctl_ios_read_old failed, id(%08x), bytesRead(%d)", data[0], len);
+        }
+        break;
+    case DEVCTL_IOS_READ:
+        len = CNdrSystem::instance()->iosRead(data[0], data[1], data[2], &data[3], &buf);
+        if ((buf != 0 && len > 0) != 0) {
+            memcpy(&data[1], buf, len);
+            len += 4;
+            ret = len;
+        } else {
+            CTrace::instance();
+            CTrace::point(0x578, 15);
+            CTrace::log(2, "devctl_ios_read failed, id(%08x), bytesRead(%d)", data[0], len);
+        }
+        break;
+    case DEVCTL_FLUSH:
+        len = CNdrSystem::instance()->flush();
+        ret = len;
+        break;
+    case DEVCTL_VERSION:
+        r = CNdrSystem::instance()->version(data[2], &data[3]);
+        len = data[2] + 12;
+        ret = len;
+        if (r == -1)
+            data[2] = -1;
+        break;
+    case DEVCTL_SIS_READ: {
+        CTransTel t(msg->i.nbytes, data);
+        len = CNdrSystem::instance()->iosRead(t.id(), t.type(), t.len(), t.payload(), &buf);
+        if ((buf != 0 && len > 0) != 0) {
+            t.setPayload(len, buf);
+            len = t.mLen;
+            memcpy(data, t.mData, len);
+            ret = len;
+        } else {
+            CTrace::instance();
+            CTrace::point(0x578, 15);
+            CTrace::log(2, "devctl_sis_read failed (no data) id(%08x), bytesRead(%d)", t.id(), len);
+        }
+        break;
+    }
+    case DEVCTL_SIS_WRITE: {
+        CTransTel t(msg->i.nbytes, data);
+        len = CNdrSystem::instance()->iosWrite(t.id(), t.type(), t.len(), t.payload());
+        ret = len;
+        break;
+    }
+    case DEVCTL_SIS_VERSION: {
+        CTransTel t(msg->i.nbytes, data);
+        CNdrSystem::instance()->version(t.len(), t.payload());
+        len = msg->i.nbytes;
+        memcpy(data, t.mData, len);
+        ret = len;
+        break;
+    }
+    default:
+        return ENOSYS;
+    }
+    memset(&msg->o, 0, sizeof(msg->o));
+    msg->o.ret_val = ret;
+    msg->o.nbytes = len;
+    ctp->iov[0].iov_base = &msg->o;
+    ctp->iov[0].iov_len = sizeof(msg->o) + len;
+    return _RESMGR_NPARTS(1);
 }
 
 int ioUnblock(resmgr_context_t *ctp, io_pulse_t *msg, DevOcb *ocb)

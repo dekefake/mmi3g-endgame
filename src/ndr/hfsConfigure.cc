@@ -1,4 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZN8CHfsTreeC1Ev=0x08084964 _ZN8CHfsTreeD1Ev=0x08084984 _Z41__static_initialization_and_destruction_0ii=0x0808453c _GLOBAL__D_d_080a3f70=0x080845b8 _GLOBAL__I_d_080a3f70=0x0808459c */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -6,23 +7,11 @@
 #include <sys/iofunc.h>
 #include <sys/resmgr.h>
 #include <sys/slog.h>
-
-struct NodeInfo {
-    int flags;
-    int a;
-    int b;
-};
-
-class CHfsTree {
-public:
-    int insert(int id, const char *path, const NodeInfo &info, int type) __asm__("FUN_080849d4");
-    void dump() __asm__("FUN_08084a04");
-};
+#include "CHfsTree.h"
 
 void traceLevel(int module, int level) __asm__("FUN_0806eed0");
-void traceOut(int module, int kind, const char *fmt, ...) __asm__("FUN_0806ee38");
-void registerCommand(const char *name, void (*fn)(), const char *desc) __asm__("FUN_0806d4a4");
-void hfsDump() __asm__("FUN_0808451c");
+void registerCommand(const char *name, int (*fn)(), const char *desc) __asm__("FUN_0806d4a4");
+int hfsDump() __asm__("FUN_0808451c");
 int hfsOpenNameText() __asm__("FUN_08084b8c");
 int hfsOpenNameRaw() __asm__("FUN_08084ba8");
 int hfsOpenIdText() __asm__("FUN_08084d94");
@@ -34,17 +23,17 @@ int hfsWriteDebug() __asm__("FUN_080856ec");
 int hfsNotify() __asm__("FUN_08085784");
 int hfsUnblock() __asm__("FUN_080858b4");
 int hfsCloseOcb() __asm__("FUN_08085944");
-extern int hfsDumpEnabled __asm__("d_080a3d0c");
-extern CHfsTree hfsTree __asm__("d_080a3d10");
-extern resmgr_attr_t hfsAttr __asm__("d_080a3f70");
-extern resmgr_connect_funcs_t hfsNameConnect __asm__("d_080a3f4c");
-extern resmgr_io_funcs_t hfsNameIo __asm__("d_080a3ee0");
-extern resmgr_connect_funcs_t hfsIdConnect __asm__("d_080a3ebc");
-extern resmgr_io_funcs_t hfsIdIo __asm__("d_080a3e50");
-extern resmgr_connect_funcs_t hfsDebugNameConnect __asm__("d_080a3e2c");
-extern resmgr_io_funcs_t hfsDebugNameIo __asm__("d_080a3dc0");
-extern resmgr_connect_funcs_t hfsDebugIdConnect __asm__("d_080a3d9c");
-extern resmgr_io_funcs_t hfsDebugIdIo __asm__("d_080a3d30");
+resmgr_attr_t hfsAttr __asm__("d_080a3f70");
+resmgr_connect_funcs_t hfsNameConnect __asm__("d_080a3f4c");
+resmgr_io_funcs_t hfsNameIo __asm__("d_080a3ee0");
+resmgr_connect_funcs_t hfsIdConnect __asm__("d_080a3ebc");
+resmgr_io_funcs_t hfsIdIo __asm__("d_080a3e50");
+resmgr_connect_funcs_t hfsDebugNameConnect __asm__("d_080a3e2c");
+resmgr_io_funcs_t hfsDebugNameIo __asm__("d_080a3dc0");
+resmgr_connect_funcs_t hfsDebugIdConnect __asm__("d_080a3d9c");
+resmgr_io_funcs_t hfsDebugIdIo __asm__("d_080a3d30");
+CHfsTree hfsTree __asm__("d_080a3d10");
+int hfsDumpEnabled __asm__("d_080a3d0c");
 
 typedef int (*OpenFn)(resmgr_context_t *, io_open_t *, RESMGR_HANDLE_T *, void *);
 typedef int (*ReadFn)(resmgr_context_t *, io_read_t *, RESMGR_OCB_T *);
@@ -255,4 +244,10 @@ void parseConfig(dispatch_t *dpp, const char *file)
     hfsDebugIdIo.unblock = (UnblockFn)hfsUnblock;
     resmgr_attach(dpp, &hfsAttr, "/dev/ndr/debug/id", _FTYPE_ANY, _RESMGR_FLAG_DIR, &hfsDebugIdConnect, &hfsDebugIdIo, (RESMGR_HANDLE_T *)&hfsTree);
     registerCommand(dumpCommand, hfsDump, "Dump the HFS name tree");
+}
+
+int hfsDump()
+{
+    hfsTree.dump();
+    return 0;
 }

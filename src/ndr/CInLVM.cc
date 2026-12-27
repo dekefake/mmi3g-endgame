@@ -66,10 +66,10 @@ public:
 void *operator new(unsigned n) throw();
 unsigned char lvmRetries __asm__("d_0809978c") = 0;
 const char *lvmPath __asm__("d_08099788") = "/dev/lvm";
+extern const char lvmSeparators[] __asm__("d_0808d38c") = "=,:@# ";
 CClassInfo inLVMClass __asm__("d_0809afa0")("CInLVM");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 CContainer *rootObject() __asm__("FUN_08048abc");
-
 
 static inline int nextSlot(int i)
 {
@@ -77,6 +77,43 @@ static inline int nextSlot(int i)
     if (i > 19)
         i = 0;
     return i;
+}
+
+extern CValue inLVMInvalid __asm__("d_0809ac94");
+
+static inline int pending(int read, int write)
+{
+    if (read > write)
+        return write - read + 20;
+    return write - read;
+}
+
+CInLVM::CInLVM(int id, const char *name, const char *b, int prio, int policy)
+    : CContainer(id, name, b), mThread(prio, policy), mFile(0), mFd(-1), mWrite(0), mRead(0), mf64(1),
+      mQueue(&inLVMInvalid, 10, 5), mPending(&inLVMInvalid, 10, 5), mfa0(0), mState(0), mfa8(0), mIdle(1), m18b0(0)
+{
+    memset(mdc, 0, sizeof(mdc));
+    memset(m15c, 0, sizeof(m15c));
+    memset(mLine, 0, sizeof(mLine));
+    memset(m182c, 0, sizeof(m182c));
+    int r = sem_init(&mSem, 0, 0);
+    if (r != 0)
+        debugErr("CInLVM::sem_init() error (%s)\n", strerror(r));
+    else
+        __asm__ volatile ("");
+    for (int i = 0; i < 20; i++)
+        memset(m55c[i], 0, sizeof(m55c[i]));
+}
+
+CInLVM::~CInLVM()
+{
+    if (mFile != 0)
+        fclose(mFile);
+    mFile = 0;
+    mFd = -1;
+    int r = sem_destroy(&mSem);
+    if (r != 0)
+        debugErr("CInLVM::sem_destroy() error (%s)\n", strerror(r));
 }
 
 const char *CInLVM::className()
@@ -142,7 +179,7 @@ void CInLVM::notify(CIOSObject *src, int arg)
             return;
         char *s = (char *)src->value(-1).payload();
         memset(tok, 0, sizeof(tok));
-        int n = split(s, tok, 32, "=,:@# ");
+        int n = split(s, tok, 32, lvmSeparators);
         if (n == 1)
             strnicmp(tok[0], "connect", 8);
         if (n == 2 && strnicmp(tok[0], "init", 5) == 0)
@@ -187,7 +224,7 @@ void CInLVM::notify(CIOSObject *src, int arg)
             return;
         char *s = (char *)src->value(-1).payload();
         memset(tok, 0, sizeof(tok));
-        if (split(s, tok, 32, "=,:@# ") != 3)
+        if (split(s, tok, 32, lvmSeparators) != 3)
             return;
         if (strnicmp(tok[0], "mount", 6) == 0) {
             snprintf(cmd, 127, "MOUNT STORAGE DEVICE AS %s FROM %s TO %s/%s LINK READ ONLY\n", tok[1], tok[2],
@@ -220,8 +257,6 @@ int CInLVM::split(char *s, char **tok, int max, const char *sep)
     }
     return n;
 }
-
-extern CValue inLVMInvalid __asm__("d_0809ac94");
 
 int CInLVM::queueCommand(const char *cmd)
 {
@@ -344,7 +379,7 @@ int CInLVM::requestPackage()
         memset(tok, 0, sizeof(tok));
         memset(buf, 0, sizeof(buf));
         strncpy(buf, (const char *)(mQueue.objAt(mState))->payload(), 0x3ff);
-        int n = split(buf, tok, 32, "=,:@# ");
+        int n = split(buf, tok, 32, lvmSeparators);
         if (n == 4) {
             snprintf(mdc, 127, "DISPLAY PACKAGE %s ON STORAGE DEVICE %s\n", tok[0], tok[2]);
             strncpy(mLine, tok[0], 127);
@@ -383,11 +418,116 @@ int CInLVM::sendCommand(const char *cmd)
     return ret;
 }
 
-static inline int pending(int read, int write)
+void CInLVM::addFiledefs()
 {
-    if (read > write)
-        return write - read + 20;
-    return write - read;
+    char *tok[32];
+    char *ext[32];
+    char buf[0x400];
+    char *p[32];
+    char line[0x400];
+    memset(tok, 0, sizeof(tok));
+    memset(ext, 0, sizeof(ext));
+    int n = split(m15c, ext, 32, "\"");
+    if (n > 2) {
+        debugErr("CInLVM::addLVMFiledefs: extended userflags found (%s)", ext[1]);
+        int k = split(ext[0], tok, 32, ",=");
+        tok[k] = ext[1];
+        int m = k + 1;
+        n = m;
+        n += split(ext[2], tok + m, 32, ",=");
+    } else {
+        n = split(m15c, tok, 32, ",=");
+    }
+    if (strnicmp(tok[1], "FILEDEF", 8) == 0) {
+        if (n == 7) {
+            memset(buf, 0, sizeof(buf));
+            memset(p, 0, sizeof(p));
+            for (int i = 0; i < mPending.count(); i++) {
+                (mPending.objAt(i))->get(0x400, buf);
+                int k = split(buf, p, 32, lvmSeparators);
+                debugStd("CInLVM %s %s %s %s %s\n", p[2], p[0], p[1], p[3], mLine);
+                debugStd("CInLVM %s %s %s\n", tok[6], tok[5], tok[4]);
+                if (k > 5) {
+                    if (strnicmp(p[2], "**UNKNOWN**", 12) == 0 && strnicmp(p[0], tok[6], 0x400) == 0 &&
+                        strnicmp(p[1], tok[5], 0x400) == 0 && strnicmp(p[3], tok[4], 0x400) == 0) {
+                        memset(line, 0, sizeof(line));
+                        snprintf(line, 0x400, "%s=%s#%s@%s:%s:%s", p[0], p[1], mLine, p[3], p[4], p[5]);
+                        (mPending.objAt(i))->setBytes(line, strlen(line));
+                    }
+                } else {
+                    debugErr("CInLVM addLVMFiledefs: wrong number of filetokens (%ld)\n", k);
+                }
+            }
+            if (mIdle == 1) {
+                mIdle = checkVersion(tok[6], tok[5]);
+                if (mIdle == 0) {
+                    char *h = strchr((char *)(mQueue.objAt(mState - 1))->payload(), '#');
+                    if (h != 0)
+                        h[1] = '0';
+                }
+            }
+        } else {
+            debugErr("CInLVM addLVMFiledefs: wrong number of parameters (%ld)\n", n);
+        }
+    } else {
+        memset(buf, 0, sizeof(buf));
+        if (n > 2)
+            snprintf(buf, 0x3ff, "%s:%s=%s", (const char *)(mQueue.objAt(mState - 1))->payload(), tok[1],
+                     tok[2]);
+        else
+            snprintf(buf, 0x3ff, "%s:%s=", (const char *)(mQueue.objAt(mState - 1))->payload(), tok[1]);
+        for (int i = 3; i < n; i++) {
+            strncat(buf, ",", 1);
+            strncat(buf, tok[i], 0x400);
+        }
+        *mQueue.objAt(mState - 1) = buf;
+    }
+}
+
+void CInLVM::addResources()
+{
+    char *tok[32];
+    char *ext[32];
+    char buf[0x400];
+    memset(tok, 0, sizeof(tok));
+    memset(ext, 0, sizeof(ext));
+    int n = split(m15c, ext, 32, "\"");
+    if (n > 2) {
+        debugErr("CInLVM::addLVMResources: extended userflags found (%s)", ext[1]);
+        int k = split(ext[0], tok, 32, ",=");
+        tok[k] = ext[1];
+        int m = k + 1;
+        m += split(ext[2], tok + m, 32, ",=");
+        n = m;
+    } else {
+        n = split(m15c, tok, 32, ",=");
+    }
+    if (strnicmp(tok[2], "LVM_TPE_PACKAGE", 16) == 0) {
+        if (n > 5) {
+            memset(buf, 0, sizeof(buf));
+            snprintf(buf, 0x3ff, "%s=%s@%s#1", tok[1], tok[5], tok[3]);
+            CValue *v = new CValue(buf);
+            if (v != 0)
+                mQueue.add(mQueue.count(), v);
+            else
+                debugErr("initializeLVM error not enough memory!\n");
+        } else {
+            debugErr("CInLVM addLVMResources: wrong number of parameters (%ld) for LVM_TPE_PACKAGE\n", n);
+        }
+    }
+    if (strnicmp(tok[2], "LVM_TPE_FILEDEF", 16) == 0) {
+        if (n > 10) {
+            memset(buf, 0, sizeof(buf));
+            snprintf(buf, 0x3ff, "%s=%s#%s@%s:%s:%s", tok[10], tok[5], "**UNKNOWN**", tok[3], tok[6], tok[7]);
+            CValue *v = new CValue(buf);
+            if (v == 0)
+                debugErr("initializeLVM error not enough memory!\n");
+            else
+                mPending.add(mPending.count(), v);
+        } else {
+            debugErr("CInLVM addLVMResources: wrong number of parameters (%ld) for LVM_TPE_FILEDEF\n", n);
+        }
+    }
 }
 
 void CInLVM::processInput()
@@ -464,14 +604,14 @@ void CInLVM::processInput()
                 case 206: {
                     char *tok[32];
                     memset(tok, 0, sizeof(tok));
-                    if (split(m15c, tok, 32, "=,:@# ") > 1)
+                    if (split(m15c, tok, 32, lvmSeparators) > 1)
                         snprintf(m182c, 127, "%s", tok[1]);
                     break;
                 }
                 case 202: {
                     char *tok[32];
                     memset(tok, 0, sizeof(tok));
-                    if (split(m15c, tok, 32, "=,:@# ") > 2) {
+                    if (split(m15c, tok, 32, lvmSeparators) > 2) {
                         char buf[0x80];
                         memset(buf, 0, sizeof(buf));
                         snprintf(buf, 127, "%ld,%s,%s,%s,%s", mfa8, tok[3], tok[4], tok[6], m182c);
@@ -565,146 +705,6 @@ int CInLVM::threadRun()
     return 1;
 }
 
-CInLVM::~CInLVM()
-{
-    if (mFile != 0)
-        fclose(mFile);
-    mFile = 0;
-    mFd = -1;
-    int r = sem_destroy(&mSem);
-    if (r != 0)
-        debugErr("CInLVM::sem_destroy() error (%s)\n", strerror(r));
-}
-
-void CInLVM::addFiledefs()
-{
-    char *tok[32];
-    char *ext[32];
-    char buf[0x400];
-    char *p[32];
-    char line[0x400];
-    memset(tok, 0, sizeof(tok));
-    memset(ext, 0, sizeof(ext));
-    int n = split(m15c, ext, 32, "\"");
-    if (n > 2) {
-        debugErr("CInLVM::addLVMFiledefs: extended userflags found (%s)", ext[1]);
-        int k = split(ext[0], tok, 32, ",=");
-        tok[k] = ext[1];
-        int m = k + 1;
-        n = m;
-        n += split(ext[2], tok + m, 32, ",=");
-    } else {
-        n = split(m15c, tok, 32, ",=");
-    }
-    if (strnicmp(tok[1], "FILEDEF", 8) == 0) {
-        if (n == 7) {
-            memset(buf, 0, sizeof(buf));
-            memset(p, 0, sizeof(p));
-            for (int i = 0; i < mPending.count(); i++) {
-                (mPending.objAt(i))->get(0x400, buf);
-                int k = split(buf, p, 32, "=,:@# ");
-                debugStd("CInLVM %s %s %s %s %s\n", p[2], p[0], p[1], p[3], mLine);
-                debugStd("CInLVM %s %s %s\n", tok[6], tok[5], tok[4]);
-                if (k > 5) {
-                    if (strnicmp(p[2], "**UNKNOWN**", 12) == 0 && strnicmp(p[0], tok[6], 0x400) == 0 &&
-                        strnicmp(p[1], tok[5], 0x400) == 0 && strnicmp(p[3], tok[4], 0x400) == 0) {
-                        memset(line, 0, sizeof(line));
-                        snprintf(line, 0x400, "%s=%s#%s@%s:%s:%s", p[0], p[1], mLine, p[3], p[4], p[5]);
-                        (mPending.objAt(i))->setBytes(line, strlen(line));
-                    }
-                } else {
-                    debugErr("CInLVM addLVMFiledefs: wrong number of filetokens (%ld)\n", k);
-                }
-            }
-            if (mIdle == 1) {
-                mIdle = checkVersion(tok[6], tok[5]);
-                if (mIdle == 0) {
-                    char *h = strchr((char *)(mQueue.objAt(mState - 1))->payload(), '#');
-                    if (h != 0)
-                        h[1] = '0';
-                }
-            }
-        } else {
-            debugErr("CInLVM addLVMFiledefs: wrong number of parameters (%ld)\n", n);
-        }
-    } else {
-        memset(buf, 0, sizeof(buf));
-        if (n > 2)
-            snprintf(buf, 0x3ff, "%s:%s=%s", (const char *)(mQueue.objAt(mState - 1))->payload(), tok[1],
-                     tok[2]);
-        else
-            snprintf(buf, 0x3ff, "%s:%s=", (const char *)(mQueue.objAt(mState - 1))->payload(), tok[1]);
-        for (int i = 3; i < n; i++) {
-            strncat(buf, ",", 1);
-            strncat(buf, tok[i], 0x400);
-        }
-        *mQueue.objAt(mState - 1) = buf;
-    }
-}
-
-void CInLVM::addResources()
-{
-    char *tok[32];
-    char *ext[32];
-    char buf[0x400];
-    memset(tok, 0, sizeof(tok));
-    memset(ext, 0, sizeof(ext));
-    int n = split(m15c, ext, 32, "\"");
-    if (n > 2) {
-        debugErr("CInLVM::addLVMResources: extended userflags found (%s)", ext[1]);
-        int k = split(ext[0], tok, 32, ",=");
-        tok[k] = ext[1];
-        int m = k + 1;
-        m += split(ext[2], tok + m, 32, ",=");
-        n = m;
-    } else {
-        n = split(m15c, tok, 32, ",=");
-    }
-    if (strnicmp(tok[2], "LVM_TPE_PACKAGE", 16) == 0) {
-        if (n > 5) {
-            memset(buf, 0, sizeof(buf));
-            snprintf(buf, 0x3ff, "%s=%s@%s#1", tok[1], tok[5], tok[3]);
-            CValue *v = new CValue(buf);
-            if (v != 0)
-                mQueue.add(mQueue.count(), v);
-            else
-                debugErr("initializeLVM error not enough memory!\n");
-        } else {
-            debugErr("CInLVM addLVMResources: wrong number of parameters (%ld) for LVM_TPE_PACKAGE\n", n);
-        }
-    }
-    if (strnicmp(tok[2], "LVM_TPE_FILEDEF", 16) == 0) {
-        if (n > 10) {
-            memset(buf, 0, sizeof(buf));
-            snprintf(buf, 0x3ff, "%s=%s#%s@%s:%s:%s", tok[10], tok[5], "**UNKNOWN**", tok[3], tok[6], tok[7]);
-            CValue *v = new CValue(buf);
-            if (v == 0)
-                debugErr("initializeLVM error not enough memory!\n");
-            else
-                mPending.add(mPending.count(), v);
-        } else {
-            debugErr("CInLVM addLVMResources: wrong number of parameters (%ld) for LVM_TPE_FILEDEF\n", n);
-        }
-    }
-}
-
-CInLVM::CInLVM(int id, const char *name, const char *b, int prio, int policy)
-    : CContainer(id, name, b), mThread(prio, policy), mFile(0), mFd(-1), mWrite(0), mRead(0), mf64(1),
-      mQueue(&inLVMInvalid, 10, 5), mPending(&inLVMInvalid, 10, 5), mfa0(0), mState(0), mfa8(0), mIdle(1), m18b0(0)
-{
-    memset(mdc, 0, sizeof(mdc));
-    memset(m15c, 0, sizeof(m15c));
-    memset(mLine, 0, sizeof(mLine));
-    memset(m182c, 0, sizeof(m182c));
-    int r = sem_init(&mSem, 0, 0);
-    if (r != 0)
-        debugErr("CInLVM::sem_init() error (%s)\n", strerror(r));
-    else
-        __asm__ volatile ("");
-    for (int i = 0; i < 20; i++)
-        memset(m55c[i], 0, sizeof(m55c[i]));
-}
-
 int CInLVM::initializeLVM()
 {
     int ret = -1;
@@ -722,7 +722,7 @@ int CInLVM::initializeLVM()
             CValue e = list.at(i);
             if (e.type() == 10) {
                 char *s = (char *)e.payload();
-                if (split(s, tok, 32, "=,:@# ") == 2) {
+                if (split(s, tok, 32, lvmSeparators) == 2) {
                     snprintf(mdc, 0x7f, "MOUNT STORAGE DEVICE AS %s FROM %s TO %s/%s %s\n", tok[0], tok[1], mVariant, tok[0],
                              user);
                     if (sendCommand(mdc) == 0)
