@@ -211,6 +211,26 @@ int CISLitDecodeTree::decode(const unsigned char *text, int maximum, short *char
     return amount;
 }
 
+unsigned long long CISLitDecodeTree::findNode(const unsigned char **text) const
+{
+    const unsigned char *cursor = *text;
+    if (!cursor)
+        return 0;
+    const CISLitTreeNode *table = m_table.m_nodes;
+    for (;;) {
+        const CISLitTreeNode *node = &table[*cursor++];
+        unsigned long long next = (node->code ^ 1) & 1;
+        if ((int)next) {
+            table = node->next;
+            if (!table)
+                return 0;
+        } else {
+            *text = cursor;
+            return node->code;
+        }
+    }
+}
+
 static inline unsigned readShort(const char *&data)
 {
     unsigned value = (unsigned char)*data++ << 8;
