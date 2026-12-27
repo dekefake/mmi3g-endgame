@@ -14266,3 +14266,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `mov rA,rB` copies in front of a search loop mean the loop reads the members (`i < d->n`, `d->v[i]`), not cached locals.
 - `x->n = v; x->pad = 0;` always written together, `pad` right after `n`, is one 64-bit member taking a 32-bit value. As two
   members it schedules the same, but lacks the register copy that shifts the regrename picks after it (`nv_dmx_parse_list.cc`).
+- **A regrename pick that only fits if the SjLj landing pads come before a later block** (the landing pad's `-1` takes the older register):
+  the pads are emitted where their region ends, so the `throw()` specification or `try` sits on an inlined callee, not on the function.
+  `for (...) cmd[i].load(s);` with `void load(T *s) throw(int) { s->read(b, sizeof(b)); }` also kept `i * 8` from being strength-reduced
+  (`nv_pgc_cmds_load.cc`, parked for eight rounds with a hand-made `goto` loop).
+- **A chain regrename leaves alone in the original but renames in ours** is live out of its block there. If it sits in an argument
+  register (r5-r7) of the next call, that call takes it: `SetStride(d->stride, d->cstride)`, not `Reset()` (`nv_h264_decode_c_alloc.cc`).
+  Registers the later picks avoid, although free in ours, are the hint. Check virtual calls first, their arguments are guesses.

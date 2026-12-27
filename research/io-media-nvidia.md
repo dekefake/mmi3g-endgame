@@ -1957,32 +1957,7 @@ they wait for a separate agent with a fresh approach.
   cold `Output` block and the used-mask arm after the others.
 - `nv_h264_decode_c_sps.cc` (0x81e6240) passes `w` and the `hc` product to the picture allocator
   (`gd_alloc_pics(d, w, hc)`, the allocator's own prototype) and multiplies `w * h`.
-- **Hard-parked.** Rounds b27, b30, b34, b37, b38, b39, b40, hp1, hp5, hp14, hp19, hp22, hp27, hp32. hp32: rno.py
-  lists six differing chains (the loop's `#15`, `stride >> 1` and product as hp14 found, and the tail's `Reset`
-  vptr/function, one "orig reg busy"); its search over 2000 block orders keeps all six, the `"+r"` sweep
-  nothing, and the masked twin search finds no matched function above 0.46. hp22: every order of the loop body's five stores (`stride`, `cstride` last included, `cb` before `cr`), with `cr` from `stride >> 1` or the stored `d->cstride` and `f` declared first or at its first use, is 15 or worse. hp19: in its original TU (appended to `nv_h264_decode_c_pics.cc`, whose span 0x81e6a00-0x81e6bc0 holds it) it is the same 15. hp14: in the loop body the `#15` chain closes at the loop test, so it is renamed first and takes the oldest free register (r6); the original's r7 needs r6 live there pre-rename or ticked in the loop head, and the head block's chains (vptr, slot, `&stride`, `-31`) already match the original's picks, so no head copy gives the tick. hp5: the size test as an early `return 1`, `goto`, nested `if`s, `!(a && b)`, `h` tested first and expects on either half (15-97), and `h << 4` written in place of `h16` at the call or everywhere (15) don't move it. hp1: the binary's per-file flag variants (`-fno-strict-aliasing`, `-fno-optimize-sibling-calls`, `-fno-regmove`, `-fno-gcse`, `-fno-cse-skip-blocks`, `-fpcc-struct-return`, no `-frename-registers`) singly and in pairs are no better (15). b40: an `alloc` local, a `gd_dec *` copy, `ww`/`hh` copies, `unsigned *sp`, an `int r` result and inline helpers (`Alloc` wrapper, `d->alloc` getter, failure test) at the loop head stay 15-64 (helpers with parameters move the `base`/`stride` slots, 21); with the `SetSize` vtable slot loaded into a function pointer before the `w`/`h` stores r10 becomes busy over its chain, but r11-r13 are still free (15). Parked in `park/`: `nv_h264_decode_c_alloc.cc` (`FUN_081e6ac0`: three-register loop permutation; the loop body's
-  `#15`, `stride >> 1` and product take r6/r2/r7 for the original's r7/r6/r2, and the `Reset`/`SetSize` vtable
-  chains after the loop are off too, so the original's ticks differ before the loop; local copies of `stride >>
-  1`, `f->cb`, operand orders and the `f` pointer's place don't help. Replaying the `.rnreg` dump, the loop body
-  matches only with r6 out of reach for the `#15`, `cr` sum and product chains (the last three) yet free for the
-  `stride >> 1` chain, as if something lived in r6 from the second `mul.l` to the loop test. The `SetSize` vtable
-  chain takes r11 where the original has r6, which needs the `d->h` store (r10) after the vtable load and r11-r13
-  busy. Ruled out as well: all 60 orders of the five loop stores with `f` before or after them, `int`/`void`
-  returns of `Reset`, `SetSize` and `gd_reset_refs`, an `ops` local, and one `__builtin_expect` per condition,
-  `*const`/`const` parameters and the single `-fno-*` flags; b27: the caller passes `(d, w, hc)`, which this
-  prototype already has; `d->cstride`/`d->stride` reloads, stride stores after `cb`, parameter copies and `void`
-  `Reset`/`SetSize` stay at 15 or worse; b30: the loop test as `i++; register int k __asm__ ("r6") = 15; if (i > k)
-  break;` gives the `#15` r7, but the `cr` sum then takes the freed r6 (17); pins on the product and sum fold
-  away, and an r6 placeholder live from the second `mul.l` to the test moves global allocation, 100; b34: in
-  `-dn` the `#15` chain closes last and is renamed first, taking r6 as the lowest tick-0 register; r1-r7 dummies
-  set after the `cr` store and used in a statement-expression loop test, or a `cs` local used there, are 83-92; b37: the tick replay needs r6 ticked
-  before tick 3, an extra early rename into r6, so that `#15` takes r7 and `stride >> 1` r6; b38: expects on the
-  `Alloc` and size tests, the failure as `goto fail` to a shared `return 0` or as an `else`, and an early
-  `return 1` stay 15-23),
-  b39: in the replay one extra rename into r6 at the `Alloc` loop head (a chain cprop deleted, as in b37) fixes
-  the loop body; the `Reset`/`SetSize` block still needs r10-r13 busy over the `SetSize` vtable chain. Body in an
-  always-inline helper (whole or the realloc part), parameter copies and `w16`/`h16` order stay at 15-54.
-  `nv_h264_decode_c_wait.cc` (0x81e8240)
+- `nv_h264_decode_c_wait.cc` (0x81e8240)
   computes the mask inside the inline (`busy(idx)` shifting after the two loads), which gives it r1,
   hp27: strict aliasing alone is 15; a virtual base on `gd_dec` 31.
   The 21 large decode functions are left in asm.
@@ -2145,11 +2120,7 @@ they wait for a separate agent with a fresh approach.
   for the loaded value (no `v`), `c == 0 && imm != 0` as one condition (551).
   hp12: `c == 0` expected false and the `g` launder dropped, 385 to 338 ld.py lines.
 - `nv_sprm_proxy_gprm.cc` (0x82667a0..0x8266840): the proxy's GPRM read and title register read, through the
-  owner base at +4. Parked **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `park/nv_sprm_proxy_cmds_load.cc` (`FUN_08266840`, SjLj reader of `n` 8-byte commands),
-  6 of 64 halfwords, stock flags: only `i++` is in r2 instead of r5 (one rename pick, swapped with the landing pad's `-1`).
-  The loop has to be an `if` with a `goto`: every `for`, `while` and `do` strength-reduces `i * 8` (47 at best).
-  Ruled out for the last pick: 15000 forms of the setters, `i`, both tests, the element access and `const` parameters.
-- The typeinfo names give the IFO table classes: `CVtsi_Mat`, `CVts_Ptt_Srpt`, `CVts_Pgcit`, `CVtsm_Pgci_Ut` and
+  owner base at +4.
   `CVts_Tmapt` (the `CVtsi` members), `CVmgi` with `CVmgi_Mat`, `CTt_Srpt`, `CVmgm_Pgci_Ut`, `CPtl_Mait`, `CVts_Atrt`
   and `CTxtdt_Mg`; the two `*_Pgci_Ut` derive from `CPgci_Ut` (0x8269e80). Each is one object: C2/C1, loader,
   getters, then its implicit D1/D0 as linkonce text (only the `CBase` vptr store is left), kept with

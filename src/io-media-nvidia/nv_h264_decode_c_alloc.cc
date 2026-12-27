@@ -20,7 +20,7 @@ struct gd_ops {
     virtual void f1();
     virtual int SetSize(int w, int h);
     virtual void f3();
-    virtual int Reset();
+    virtual int SetStride(unsigned stride, unsigned cstride);
 };
 
 struct gd_frame {
@@ -68,7 +68,7 @@ int gd_alloc_pics(gd_dec *d, int w, int h)
             f->cb = base + h16 * stride;
             f->cr = f->cb + ((unsigned)h16 >> 1) * (stride >> 1);
         }
-        d->ops->Reset();
+        d->ops->SetStride(d->stride, d->cstride);
         d->w = w;
         d->h = h;
         d->ops->SetSize(w, h);
