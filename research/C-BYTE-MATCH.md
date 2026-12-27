@@ -15263,3 +15263,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Search the tree for the same method name in sibling classes before drafting.** Classes generated from one template (`sendStringArray` of the five
   `gcf` control APIs) share the body: a matched sibling gave the flag variable, the loop condition and the statement order that register-only tries
   had missed. Assign every call's result to the shared `rc` too (`rc = f(list); if (rc)`), it settles which variable gets the lower register.
+- **`mulu.w` in the original, `mul.l` in ours for `array[index]` with an `unsigned short` index**: an index inside an address expression
+  (`p->m_items[i].m_x`) is expanded as part of the address, with a 32 bit multiply. Through an inline accessor that returns the element or the field by
+  reference and takes the index as `unsigned short` (`p->item(i).m_x`) the multiply is expanded on its own and stays 16 bit.
+- **Address of an object formed before an argument is loaded, but dereferenced after it**: the call sits in an inline function that takes the object
+  by reference and the value as a parameter (`readName(data[i], index)`), not in `data[i].geometry()->name(index)` (`CGMapNameCollection::nextName`).
