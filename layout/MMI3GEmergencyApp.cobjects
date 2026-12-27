@@ -336,4 +336,5 @@ split src/MMI3GEmergencyApp/swdl/CSwdlDataSource.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlDataTarget.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlMutex.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlString.cpp
+split src/MMI3GEmergencyApp/swdl/SwdlRetry.cpp
 split src/MMI3GEmergencyApp/systemconfig/HBEmergencySystemConfig.cpp
