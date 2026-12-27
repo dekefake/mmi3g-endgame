@@ -101,12 +101,6 @@ the asm-first link (ld 2.16.1, `hashorder split`); QNX's static slog object (`sl
 `libc.so.2`. Left in asm: `main`, `scan_device` and the message handler `0x08047a80`, whose C waits for the
 `movua.l` pattern (`research/pci-sh7785.md`).
 
-## devc-ser8250hb
-
-Harman's 8250 serial driver on io-char (`usr/bin/devc-ser8250hb`), GCC 3.4.4 `-m4a`, behind the asm-first link (ld
-2.16.1, `hashorder split`, `.data` 8-aligned by `units/align.o`). The driver's zeroed variables are left in asm. The code from
-`0x08050120` (the `_Salloc_*` allocator helpers) and QNX's static slog are linked behind `libc.so.2`.
-
 ## vdev-logvolmgr
 
 Harman's logical volume manager (`usr/bin/vdev-logvolmgr`), GCC 3.4.4 `-m4` C behind the asm-first link; its
@@ -153,11 +147,6 @@ asm-first link; `io_devctl_starter` and its literals are left in asm (`research/
 
 Harman's MV2 trace resource manager, C++ (libecpp-ne), 601 functions behind the asm-first link; functions go to C++
 one file each (`research/dev-mv2trace.md`).
-
-## layermanager
-
-Harman's display layer manager, 139 functions behind the asm-first link; functions go to C one file each
-(`research/layermanager.md`).
 
 ## dev-i2c-hbfpga
 
