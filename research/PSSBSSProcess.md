@@ -565,15 +565,6 @@ it scored nothing; it was not started this round.
   one-element arrays or structs and max-cse-path-length 1-30 the allocation stays off. The original's order (err r9
   before status, the case 2 call-address pseudo in r9 pushing `d` to r10) needs `err` and `result` allocated before
   `status`.
-- **Hard-parked.** Rounds pss-r4e, a16, a17, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. PhoneCtrl_Init (0813f644, C in out/wip/pss-r4e, first draft, 1594 vs 1554 halfwords): sPCtrl_CheckDefValues with
-  sPCtrl_GetPhoneProperties and sPCtrl_GetModemProperties inlined, `err = 1;` before every error call, `void
-  *const cfg` and `struct PhoneCtrl *const c` on all three helpers (gives the frame of 76). The prologue, the field
-  init and the CheckDefValues entry match. Open: in the original the helpers' first `else if` chain (c, cfg, inst,
-  name, InitInstData) is threaded to the return and crossjumped with the last error call (version too long), while
-  the Name arms stay before an unfolded `if (err == 0)`; ours sends the chain to the Name/InitInstData error call
-  (with `else { inst->type = 0; ... }`) or threads all but the fall-through InitInstData arm (`if (err == 0) {
-  inst->type = 0; ...}` after the chain). `max-cse-path-length` 2-30 does not change it. Init store order
-  (types, 5000, f58, f50, f54, info, owner, stop) not checked yet; the zero for them comes from reloaded `ret`.
 - **Hard-parked.** Rounds a6, a7, a12, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_ResponseCallback (0813ce14, 2678 halfwords to the next entry; Ghidra-derived draft out/wip/unpark-pss-a7,
   2408): annotated asm in out/wip/unpark-pss-a6. Round a12: aligned, the draft is 1740 of 2040 lines off; the frame is
   0x2a4 (the draft's 128), with eight int locals at 0x210-0x234 and a flag at 0x238 zeroed in the prologue before the
@@ -586,13 +577,6 @@ it scored nothing; it was not started this round.
   offsets, the entry checks, the SysCallMgr branch, the data branch's GetString/GetIdentifier/error tests and an
   inline sPhone_ParsePeikerFrame up to the header bytes; the frame body, ParseBTPCFrame, the HW-version reply and
   the response-name chain are still to be written from the Ghidra draft.
-- **Hard-parked.** Rounds a6, a15, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPCtrl_Connect (08141828, 3612 bytes, first draft out/wip/unpark-pss-a6/sPCtrl_Connect.c, 1902 vs 1806 halfwords): a 27-state
-  machine re-entered through the mode check under the mutex each round; sPCtrl_GetServiceByName inlined. The
-  errors of states 1-4 share one Error + PCtrlDump tail, the others one Error tail; ours is 96 halfwords long.
-  Round a15 (out/wip/unpark-pss-a15): `StarRec_PAL_memcpy` is FUN_08048e38 (the draft had the libc `memcpy`
-  slot), and `model` is `struct { char s[96]; } model = {""};`, which copies the 96 zero bytes at d_08337ad1
-  with `memcpy` like the original (`char model[96] = ""` is a byte store and `memset`).
-  Round a16: `*const` parameters are 742 aligned lines (751 plain) but more raw halfwords.
 - sNetAccess_NADPowerThread (08151cb4, 5200 halfwords): RunIOPort, writeCustomerID, CheckNADRecovery and
   StartSermux inlined. Only surveyed, no draft from the disassembly yet: frame 0x434, `arg` spilled at 0x3b8, three
   locals zeroed and one set to 1 in the prologue, 347 calls; its error strings repeat (16 MutexWait, 13 MutexSignal,
