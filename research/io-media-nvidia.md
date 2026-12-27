@@ -7,7 +7,7 @@ The drafts in `park/` hold the best variant of a greedy sweep (`*const` per poin
 per test, `NV_FAILED` for `< 0` tests, `int` for `void` callees, `long` per `int` field, 16 `-f` flags, repeated
 while the count drops), so a draft's cflags may carry a `-fno-*` that only lowered its count. An
 `__asm__ ("" : "+r" (x));` line in a draft is a laundering-sweep result too; the m4 sweep left these counts, newer
-than the entries below: `nv_ts_open.cc` 83, `nv_rm_mmap.cc` 95, `nv_file_stream.cc` 98/102,
+than the entries below: `nv_ts_open.cc` 83, `nv_rm_mmap.cc` 95,
 `nv_h264_cabac_coef.cc` 71, `mp4_track_add_udta.cc` 76, `nvma_ring_wait.cc` 39,
 `nv_h264_mb_nbr_frame.cc` 90, `nv_h264_nbr_a.cc` 120, `nv_h264_nbr_b.cc` 139, `nv_ats_error.cc` 123. A swap and
 flag sweep after it moved none of the first four. h4 ran the greedy laundering sweep (to convergence) and a
@@ -1573,14 +1573,13 @@ they wait for a separate agent with a fresh approach.
   `.set`, not asmtree-syms.
 - `nv_file_stdio_read.cc` (read, write and the hidden getter at 0x8172940) needs `long long *const got` for the
   stack-argument copy and set_mode as `if (r < 0) return r; f->mode = mode; return 0;`.
-- Parked in `park/`: **Hard-parked.** Rounds m3, m5, m6, m8, m9. `nv_file_stream.cc` (rd_u64 0x8173400: `long long` count stored high word first, which rd_u16
-  and rd_u32 (`nv_file_stream_rd_u32.cc`, with an inline `sw32()` for the swap) get from a
-  `union { long long v; int w[2]; }` set low word first under strict aliasing; rd_u24
-  (`nv_file_stream_rd_u24.cc`) keeps buffer and count in one frame struct, so the stores address `r15` directly, and
-  needs the high word in alias set 0 (`union { int v; char c; } hi`) so it conflicts with the vtable load), wr_u64 and rd_u64 (~100 lines: the original keeps each
-  64-bit mask constant in one register for both of its uses and saves r14; the masked terms in source order
-  `(x & 0xffULL) << 56 | ... | (x >> 56)` are closest). Try strict aliasing first on the rest: wr_u16 and wr_line
-  only needed that, wr_u32 (`nv_file_stream_wr_u32.cc`) that and the `sw32()` inline. rd_f32
+- Byte-order stream accessors: the `long long` count is stored high word first, which rd_u16 and rd_u32
+  (`nv_file_stream_rd_u32.cc`, with an inline `sw32()` for the swap) get from a `union { long long v; int w[2]; }` set low
+  word first under strict aliasing. rd_u24 (`nv_file_stream_rd_u24.cc`) keeps buffer and count in one frame struct, so the
+  stores address `r15` directly, and needs the high word in alias set 0 (`union { int v; char c; } hi`) so it conflicts with
+  the vtable load. wr_u16 and wr_line only needed strict aliasing, wr_u32 (`nv_file_stream_wr_u32.cc`) that and the `sw32()`
+  inline. rd_u64 and wr_u64 (`nv_file_stream_rd_u64.cc`, `nv_file_stream_wr_u64.cc`) swap through an inline that takes a pointer
+  and reads `*p` in every term, with `-fno-strict-aliasing`. rd_f32
   (`nv_file_stream_rd_f32.cc`) copies the bytes through `*d++` and needs `__builtin_expect(r < 0, 1)` on the
   plain read's test for the original's branch sense. rd_line (`nv_file_stream_rd_line.cc`) is rd_str's `while`
   with the read in the condition; the `for (;;)` with the tests as `break`s renames the loop body's chains first.

@@ -1467,6 +1467,7 @@
 08173360 src/io-media-nvidia/nv_file_stream_rd_s24.cc
 08173380 src/io-media-nvidia/nv_file_stream_rd_u32.cc
 081733e0 src/io-media-nvidia/nv_file_stream_rd_s32.cc
+08173400 src/io-media-nvidia/nv_file_stream_rd_u64.cc
 08173500 src/io-media-nvidia/nv_file_stream_rd_s64.cc
 08173520 src/io-media-nvidia/nv_file_stream_rd_f32.cc
 081735a0 src/io-media-nvidia/nv_file_stream_rd_str.cc
@@ -1475,6 +1476,7 @@
 081737e0 src/io-media-nvidia/nv_file_stream_wr_s16.cc
 08173800 src/io-media-nvidia/nv_file_stream_wr_u32.cc
 08173880 src/io-media-nvidia/nv_file_stream_wr_s32.cc
+081738a0 src/io-media-nvidia/nv_file_stream_wr_u64.cc
 081739c0 src/io-media-nvidia/nv_file_stream_wr.cc
 08173b20 src/io-media-nvidia/nv_file_stream_thunks.cc
 08173f00 src/io-media-nvidia/nv_vec_sort.cc
