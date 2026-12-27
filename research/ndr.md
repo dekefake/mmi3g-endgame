@@ -477,13 +477,15 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CIDNodeList` (`CHfsNodes.cc`, a singleton list of `CIDNode`s linked through +20): `add` (0x8085ab0) tests the
   `new` result (`_Znwj`) and lays the constructor call out of line, which a plain `new` does not give (a `throw()`
   class `operator new` 32 of 60, explicit placement under `__builtin_expect(p != 0, 0)` 10 of 66).
-- `CResMgr::init` (0x8083690, draft `CResMgr_init.cc`): 458 of 470. The devices are `CHfsDevice`s (0x230 bytes,
+- `CResMgr::init` (0x8083690, draft `CResMgr_init.cc`): 122 of 470. The devices are `CHfsDevice`s (0x230 bytes,
   ctor 0x80848e8, declared in `CResMgr.cc` as `CDevice`), built from the tables at 0x809a8f0 (sizes), 0x809a8fc
   (names IOS/MSQ/NOTIFY) and 0x809a908 (`/dev/ndr/cmd`, `msq`, `notify`), with the mount 0x809a8bc; the event at
   +0xbc is a `struct sigevent` whose code is the timer pulse. The draft takes `notify` as
   `iofunc_notify_t[3]` in `CDevice` and a 36-byte `CArray`; `CDevice *d = 0` outside the loop is what keeps `d` in
-  one register. Left (358 of 374 aligned, right size): the original compares `mMaxDevices` against a second zero before
-  the loop, gives the `dispatch_create` failure its own epilogue and moves the `CArray` constructor call to the end.
+  one register, `int ret = -1` ahead of the first test gives the first return its own epilogue, `d->mOcbs = new CArray` in one
+  expression puts the constructor call at the end. Every block and size is right; left is the first loop test, where the
+  original compares `mMaxDevices` with a second zero (`r2`) and ours reuses the register of `i = 0`, which turns
+  regrename one register further from there on. Handler store orders, a second counter, `i` by reference and all single flags tried.
 - `hfs configure` (0x8083dd8, `parseConfig(dpp, file)`, draft `CResMgr_parseConfig.cc`): reads the HFS id file
   (`<id> <path> [A|B|C[U]|F|L[U]|S[U]|x] [+][W]`), adds each id to the tree 0x80a3d10, then attaches
   `/dev/ndr/name`, `/id`, `/debug/name` and `/debug/id` and registers "hfs-dump". The `W`/`+` flags are a
