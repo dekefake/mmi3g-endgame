@@ -26,13 +26,18 @@ enum {
 
 enum {
     SUPPORTS_STARTRESULTACK = 64,
+    SUPPORTS_ABORTACK = 128,
     SUPPORTS_STARTACK = 256
 };
 
-enum { ERROR_NOT_PROCESSED = 65 };
+enum {
+    ERROR_NOT_PROCESSED = 65,
+    ERROR_ABORTED = 67
+};
 
 enum {
     EVENT_STARTRESULTACK = 9,
+    EVENT_ABORTACK = 10,
     EVENT_STARTACK = 11,
     EVENT_SESSION_FAILED = 21,
     EVENT_SESSION_EXISTS = 22
@@ -42,6 +47,8 @@ extern const CHBTraceInfo traceCanCreateResult __asm__("d_09a6bc50");
 extern const CHBTraceInfo traceCanCreateSessionResult __asm__("d_09a6bc44");
 extern const CHBTraceInfo traceReadStartAck __asm__("d_09a6bc38");
 extern const CHBTraceInfo traceReadStartResultAck __asm__("d_09a6bc2c");
+extern const CHBTraceInfo traceReadAbortAck __asm__("d_09a6bc20");
+extern const CHBTraceInfo traceSendSessionError __asm__("d_09a6bc74");
 extern const CHBTraceInfo traceWriteResult __asm__("d_09a6bbfc");
 extern const CHBTraceInfo traceWriteSessionResult __asm__("d_09a6bc08");
 extern const CHBTraceInfo traceReadParams __asm__("d_09a6bc14");
@@ -62,6 +69,9 @@ extern const char msgStartAckRead[] __asm__("s_093dadb0");
 extern const char msgSessionNotCreated[] __asm__("s_093daddc");
 extern const char msgReadStartResultAckHandleError[] __asm__("s_093dadfc");
 extern const char msgStartResultAckRead[] __asm__("s_093dae18");
+extern const char msgAbortAckRead[] __asm__("s_093dae48");
+extern const char msgWrongSession[] __asm__("s_093dae6c");
+extern const char msgSessionNotFound[] __asm__("s_093daea4");
 extern const char msgReadParameterError[] __asm__("s_093dad78");
 extern const char msgNoSession[] __asm__("s_093db2a0");
 extern const char msgSessionNotAvailable[] __asm__("s_093db2b8");
@@ -513,6 +523,52 @@ void CHBFunctionMethod::sendProcessing()
     }
 }
 
+static inline int setHandle(CHBParaTag &tag, unsigned short handle)
+{
+    int isSet = 0;
+    if (tag.setCurrentValue(handle))
+        isSet = 1;
+    return isSet;
+}
+
+static inline int writeAll(CHBMessageStream &target, CHBMessageStream &source)
+{
+    int size = source.m_size;
+    return size == target.write(streamData(&source), source.m_size);
+}
+
+void CHBFunctionMethod::sendSessionError(unsigned long long id)
+{
+    CHBTrace trace(&traceSendSessionError);
+    CHBMethodSession *methodSession = session(id);
+    if (!m_block) {
+        hbAssertFailed(639, fileFunctionMethod);
+    } else if (methodSession) {
+        int fblock = m_block->m_fblockId;
+        int instance = m_block->m_instanceId;
+        bool isWritten = false;
+        unsigned short handle = id;
+        CHBMessageStream stream;
+        CHBParaTag tag(0);
+        isWritten = setHandle(tag, handle);
+        isWritten = isWritten && tag.write(&stream);
+        isWritten = isWritten && stream.write(&methodSession->m_errorCode, 1) == 1;
+        CHBMessageStream &info = methodSession->m_errorInfo;
+        if (info.m_size && streamData(&info))
+            isWritten = isWritten && writeAll(stream, info);
+        if (isWritten) {
+            unsigned short length = stream.m_size;
+            MOSTHeader header(static_cast<unsigned short>(id >> 32), fblock, instance, m_functionId, 9, length);
+            CHBMessageEvent *event = CHBMessageEvent::create(MOSTMessage(header, stream, 0, 255));
+            event->post(currentThread(), queueAddress(static_cast<unsigned>(id >> 32) >> 16));
+            int isPending = 0;
+            methodSession->m_errorPending = isPending;
+        }
+    } else {
+        trace.error(msgNoSession);
+    }
+}
+
 void CHBFunctionMethod::sendSessionMessage(unsigned long long id, CHBMessageStream *stream, unsigned char opType)
 {
     if (!m_block) {
@@ -690,6 +746,62 @@ void CHBFunctionMethod::readSTARTRESULTACKMessage(CHBMessageStream *stream, int 
             setSessionErrorCode(id, ERROR_OPTYPE_NOT_AVAILABLE);
             CHBMessageStream info;
             info.writeByte(OPTYPE_STARTRESULTACK);
+            setSessionErrorInfo(id, info);
+            sendSessionError(id);
+            removeSession(id);
+        }
+    }
+}
+
+void CHBFunctionMethod::readABORTACKMessage(CHBMessageStream *stream, int receiver)
+{
+    CHBTrace trace(&traceReadAbortAck);
+    if (supports(SUPPORTS_ABORTACK)) {
+        CHBParaTag tag(0);
+        if (!tag.read(stream, 0)) {
+            trace.error(msgReadHandleError);
+            return;
+        }
+        unsigned short handle = tag.currentValue();
+        unsigned long long id = static_cast<unsigned long long>(receiver) << 32 | handle;
+        if (m_sessions.indexOf(id) != -1) {
+            CHBMethodSession *methodSession = session(id);
+            if (methodSession) {
+                CHBParameterList *parameters = &methodSession->m_abortAckParams;
+                if (validateParams(stream, parameters, receiver) && tag.read(stream, 0)) {
+                    readParams(stream, parameters);
+                    trace.info(msgAbortAckRead);
+                }
+                notifySession(EVENT_ABORTACK, receiver, id);
+            }
+        } else {
+            trace.info(msgWrongSession);
+            CHBMethodSession *methodSession = sessionWithHandle(handle);
+            if (methodSession) {
+                CHBParameterList *parameters = &methodSession->m_abortAckParams;
+                if (validateParams(stream, parameters, receiver) && tag.read(stream, 0))
+                    readParams(stream, parameters);
+                id = static_cast<unsigned long long>(methodSession->m_160) << 32 | handle;
+                notifySession(EVENT_ABORTACK, receiver, id);
+                sendError(ERROR_ABORTED, CHBMessageStream(), receiver);
+                sendError(ERROR_ABORTED, CHBMessageStream(), methodSession->m_160);
+            } else {
+                trace.warning(msgSessionNotFound);
+                notifySession(EVENT_SESSION_FAILED, id >> 32, id);
+            }
+        }
+    } else {
+        CHBParaTag tag(0);
+        if (!tag.read(stream, 0)) {
+            trace.error(msgReadHandleError);
+            return;
+        }
+        unsigned long long id = sessionId(tag.currentValue(), receiver);
+        if (createSession(id)) {
+            setSessionErrorCode(id, ERROR_OPTYPE_NOT_AVAILABLE);
+            CHBMessageStream info;
+            unsigned char opType = OPTYPE_ABORTACK;
+            info.writeByte(opType);
             setSessionErrorInfo(id, info);
             sendSessionError(id);
             removeSession(id);

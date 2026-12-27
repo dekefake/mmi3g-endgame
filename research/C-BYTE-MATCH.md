@@ -14492,3 +14492,85 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A comparison that follows the control flow skips code behind a jump table** unless it reads the table: take the byte compare of the
   linked binary as the only proof.
 - **`visibility("hidden")` on a callee changes scheduling around its calls**, not only the relocation: keep it where the match needs it.
+- **`mov r14,r4; add #56,r4` for a call although a callee-saved register already holds that address** (needed again after the call): the local is a union
+  passed as `&word`, and the later stores go through a pointer to its byte member. With a plain array the two addresses are one register
+  (`xacCheckEndian`, 7 to none).
+- **Address of a local formed afresh in one place (`mov r14,r1; add #42,r1; mov.w @r1`) and taken from a callee-saved register in the others**: `-Os` runs
+  the classic GCSE, which reuses an address only when exactly one earlier computation of it reaches the spot. The shared register is a pointer
+  parameter of an inline helper called in both branches with different locals; the single uses name the variable. An `int *const p = array;`
+  passed to the helper keeps the array's address out of a register of its own (`matchScoutLinks`).
+- **Address of global A loaded before that of B, values read in the order A, B, and B's value kept to the end of the block**: read B into a local
+  and A through a pointer taken first (`const int *current = &a; int traced = b; int state = *current;`) (`traceOptimizerState`).
+- **Member pointer call with `mov #1,r1; and rN,r1; tst r1,r1`** in a GCC 3.4 file: GCC 3.4.4 folds the test of a real member pointer to
+  `xor #1` and GCC 3.3 gives other registers. Write it out on a `{function, delta}` pair copied as a whole
+  (`((pair.function & 1) ? *(F *)(*(int *)((char *)object + pair.delta) + pair.function - 1) : (F)pair.function)(...)`). When the firmware loads the object ahead of the
+  arguments, adds the delta after them and loads the object again for the table, take the object into a local first, then the arguments, then
+  `local += delta` (`CGMapCommandQueue::run`).
+- **Two callee-saved registers swapped by a near tie of `refs * log2(refs) / live length`** (`Register N used .. times across .. insns` in `.lreg`): an 8-byte
+  struct filled by an initialiser list (`{a, b}`) emits a clobber that counts as one instruction in the live ranges around it and is
+  gone in the output; a whole copy does not (`CGMapCommandQueue::run`, 17 to none).
+- **A result variable that starts as a constant and loses its register to a parameter**: local-alloc doubles the live length of a register whose first set
+  is a constant. The firmware escapes that when the constant sits in its own local at the top (`int none = -1; ... offset = none;`) and GCSE and
+  the longer CSE paths are off, so that the copy is replaced by the constant only after the doubling (`-fno-gcse -fno-rerun-cse-after-loop
+  -fno-cse-follow-jumps -fno-cse-skip-blocks`, `xacGetTextById`).
+- **Two neighbours scheduled the other way round at the start of a block, with an `add #N` in the delay slot in front**: the slot instruction may come from
+  before the branch, not from the block. Move the statement up (`position += 2` in front of the error test, `xacOppositeNode`); one instruction more in the block shifts all pairs.
+- **`bf.s L; ...; bra epilogue; L:` in a row of early returns that otherwise share one label**: the test is the second half of an `||` whose first half is an
+  inline helper (`if (isEither(!list, !position) || !news) return 0;`). As a statement of its own it is merged with the others (`findNews`).
+- **A stored or compared constant sits in r0 although r1 is free**: it shares its register with a variable that later takes a call result.
+  `CLitDatabase *lit = 0; int error = 0; ... lit = openLit(..., &error); m_lit = lit;` stores `lit`'s zero into `error`; `int isBuffered = 1;
+  if (m_type <= 1 && ...) isBuffered = bufferChunk();` compares with `isBuffered`. Declare the call's variable first and set it (`openDatabases`, `readNext`).
+- **The load of a stack argument moves ahead of stores to a local object** (`sched2`): the slot of a reference parameter counts as unchanging, that of a
+  pointer does not. Written as `const unsigned *id` the load stays behind the stores (`requestGetContainer`).
+- **`for (...; !isBad && i <= 16; i++)` with `xor #1,r0; tst r0,r0` and no `extu.b`**: `isBad` is an `int` set by `call() ^ 1` (a `bool` adds the `extu.b`). To
+  keep the condition as two branches the limit goes into an inline function: `!isBad && !isAbove(i, 16)`; `isAbove` for `cmp/hi`, `i <= n` for `cmp/hs` (`verify`).
+- **Temporaries of the two arms of an `if` have separate stack slots** (ours share one, the frame is smaller): both arms are one statement,
+  `!isKnown ? checkFailed(..., CHBFormatString(...).c_str()) : find(address, result);`. An inline method for the arm also moves the `&m_list`
+  computation behind the copy of its argument (`CHBProxyMux::proxy`).
+- **A stack slot comes later in the frame than one of a later statement**: a variable whose address is taken first lives in a register and gets its slot
+  after the whole function is expanded, except `char`/`short` variables (promoted) and classes, which get it at once. A byte passed by reference that sits
+  *before* the earlier `unsigned long long id` is a named `unsigned char opType = 7; info.writeByte(opType);`, not `writeByte(7)` (`readABORTACKMessage`).
+- **A store to a large offset split as `base + 188; mov.l @(4,base)`** where ours has `mov.w =192; mov.l @(r0,...)`: the compiler splits every such address
+  itself and `combine` joins it again. A named value, `int isPending = 0; session->m_errorPending = isPending;`, keeps the split (`sendSessionError`).
+- **Thread and queue address locals of `event->post(...)` in swapped registers**: the queue address comes from the inline `queueAddress(id >> 16)`
+  helper of the other methods, not from its constructor (`sendSessionError`, `sendSessionProcessing`).
+- **A known zero stored from the register of a null pointer behind an assertion** (`mov.l r10,@(4,r15)` for `m_check = 0`): the original tests the pointer
+  twice, `if (!jobs) GN_ASSERT(...); if (!jobs) return 0;`. The jumps are threaded, only the reused zero is left of the second test (`insertJob`).
+- **A frame 4 bytes larger with an unused word between two objects**: an empty class, `GN_DEBUG();` or `CGnTraceNull trace;`, at that place
+  (`CHeapManagement::allocate`). The block of a `return` out of a loop can end up inside the last assertion of the function; it needs nothing special.
+- 16 unused bytes between two assertion records: an assertion whose test is always true for its type
+  (`if (!(size >= 0)) GN_ASSERT(...)` on an `unsigned`) emits no code but keeps its stack slot.
+- An argument that is copied to `r4` in the prologue instead of staying in `r5` until the call: assign the result back to the
+  parameter (`size = align(size)`) instead of a new local.
+- **`mov.l @(4,r2)` on an element of a local array whose address is already in a register**: the index has a `+ 1`
+  (`sizes[sizeClass + 1]`), not a second base address (`CHeapMemoryHeap::find`).
+- **A value goes through a scratch register into two variables** (`mov.l @(16,r9),r1; add r1,r13; mov r1,r11`): the member is read twice in the source,
+  `available += object->m_size; found = object->m_size;`, not copied from the first variable.
+- A loop that jumps back to its test at the top instead of repeating it at the bottom: `for (;; next) { if (!object) break; ... }`.
+- **The two halves of `(n >= 0) & (n <= size)` in swapped scratch registers** (`not` in r2, `movt` in r1): the result is a variable that is assigned
+  again after the next call, `bool isComplete = ...; if (isComplete) { ...; isComplete = ...; }`. A value used in several blocks is allocated after the
+  local ones, so the other half takes r1 first (`CGnLogTraceAdministration::trace`).
+- **A member passed to a call is loaded before the inner call of the same argument list** (`condition` in r8 across `formatTime(...)`): it comes from an
+  inline accessor, `getCondition(assertion)`. A plain member is loaded after it (`traceAssert`).
+- **A flag tested in one register and copied to another in the delay slot, which is then returned and stored as zero** (`tst r10,r10; bt.s; mov r10,r8`
+  ... `mov r8,r0`): a second variable is set from the first, `isValid = isValid && finish(); isRecovered = isValid;`, and the function returns it
+  (`CNdlLoader::useSharedHeap`).
+- **A field cleared from the register of a value just tested to be zero, where ours uses another variable that is 0 too** (`result`): assign that variable
+  first (`result = 1; m_posX = 0; m_posY = 0;`); the only register left with a zero is the tested one (`canCreateSTATUSMessage`).
+- **A 0/1 flag for a call argument set next to a result that lives in a stack slot** (`mov #0,r13; ... bf.s; mov #1,r1; mov #1,r13; mov.l r1,@(r0,r14)`): a
+  `bool` without initialiser, set in both arms of the `if` (`{ hasZoom = 1; isZoomable = 1; } else isZoomable = 0;`). An initialised `int` takes the
+  stack slot instead of the loop counter. Spill slots follow the order of declaration: counter first (`appendCards`, `appendRanges`).
+- **The separate zero of an inner line loop behind `trace.isEnabled(8)`** (`mov #0,r8` for the index, `mov #0,r2; cmp/ge r1,r2` for the first test) and the
+  short form in the other arm: not an `if`/`else`, but a flag that is cleared first, as in the other `set...` functions:
+  `bool isShort = true; if (trace.isEnabled(8)) { isShort = false; CNavStringList lines; ... } if (isShort && trace.isEnabled(64)) ...`.
+- **Look for one variable with two jobs** before permuting registers. Two values in the same callee-saved register, in different parts of a function, are
+  often one source variable: the inner index and the later count (`tmcCombineEvents`), the text and what is left of it (`source = copyText(..., source)`,
+  `sendEvent`). Splitting them moves every other register.
+- **A zero register set at the top and then used for other things** (`mov #0,r8` before the first call, `mov.b r8,@r14`): a variable declared with `= 0`
+  and only set again deep in a loop (`unsigned programme = 0;` in `tmcParseParameters`). It must be set twice, or constant propagation removes it.
+- **`extu.b` before the `tst` of an `a || b`**: the condition is `bool`. The firmware without it is C, or an inline helper that returns `int`
+  (`hasBoth` in `tmcFormatEvent`).
+- **Loop body in front of the loop that finds it**, entered by `bra`: a `for` inside a `do ... while` whose body always leaves
+  (`for (i = n - 1; i >= 0; i--) { ...; return; }`, `scoutJoinTrees`). No `add #4,r15` after a last variadic call: `return` stands right behind the call.
+- **Trace arguments read before `add #-4,r15`**: name each argument first (`int count = events.size(); ... trace.debug(..., count, ...)`, `onMessages`).
+- **`*(keys + i)` walks a pointer** (`mov.l @r2+`) where `keys[i]` keeps an offset (`tmcAddLinkDelay`).
