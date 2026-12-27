@@ -3846,8 +3846,6 @@ Lines that differ in the best draft are in brackets.
   float registers unmerged. `va_start` first, an inner scope and `-fno-optimize-sibling-calls` tried.
 - Drafted without finding the cause: `0827e810` (7, with a `const` chunk parameter), `082724a0` (17),
   `082721cc` (19), `08272548` (15, `xacPreviousOffset`: only registers; `next` gets a caller-saved register ahead of the two pointers of the inlined block index reader, more references to those pointers give `r8` as in the firmware).
-- `08271034` (`xacInitBlockScan`, 23 of 94 with `-fno-gcse`, 27 without): the firmware builds the result in `r1` and copies it to `r0` at the end; ours goes
-  to `r0` or stays in a register from the first test. Ruled out: one result variable, early returns, an inline helper with returns.
 - Further off: `08278004` (36), `082725ec` (2, `xacOppositeNode`: complete with `__builtin_expect(kind != 0xc000, 0)` on the error branch, a separate variable for the 14-bit target and `twice = target * 2` ahead of the block lookup; the test of `next` is scheduled in front of the load of the flag byte; statement orders, types, inline readers and the flags ruled out), `0827be2c` (71, `xacNextLayerVector`: complete in C, position and index swap r10 and r11 and the inner loop takes other registers; a separate loop counter gives r10 but loses r11; declaration order and flags change nothing).
 
 ## Navigation functions 0x829-0x82b (`nav/`)
