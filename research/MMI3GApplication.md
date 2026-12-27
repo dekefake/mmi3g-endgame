@@ -4335,8 +4335,6 @@ Differences are the number of instructions of the best draft that differ.
 
 - Parked:
   - `08cf4730` (`CXacDataBlock::buildTable`): only the branch after the second `strcmp` differs, its delay slot is filled in the firmware.
-  - `08cf2fb8` (`CXacDb::checkIsFree`): the loops compare `cmp/hs i,m` in the firmware, `cmp/hi m,i` in ours, and fill other delay
-    slots. Ruled out: casts, `break` with a flag, nested `if`s, a conditional expression.
 
 ## Map graphics (0x8cf6300-0x8cfff00, `mapviewer/`)
 

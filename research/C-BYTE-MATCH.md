@@ -13554,3 +13554,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   references where the draft passes one struct.
 - Header bytes or keys that come out with other registers or in another load order (`hi << 8 | lo`, zero and one stored in turns): try setters
   and key builders that take `const unsigned char &`, and build the two sides of a comparison with `or` operands in opposite order.
+- `cmp/hs count,i` in the firmware and `cmp/hi i,count` in ours, both sides `unsigned short`: the two types have different names. Declare the
+  counter `unsigned short` when the member is a `UInt16` typedef (or the other way round). An inline getter for the element
+  then gives `mulu.w` for the subscript.
