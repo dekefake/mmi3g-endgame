@@ -346,12 +346,22 @@ Int32 CGraphicsInterface::drawString(char const* pText, Int32 x, Int32 y, T2K* p
         {
             bearing = pScaler->fLeft26Dot6 < 0 ? pScaler->fLeft26Dot6 << 10 : 0;
         }
-        unsigned char* pBitmap = pScaler->baseARGB != 0 ? pScaler->baseARGB : pScaler->baseAddr;
+        unsigned char* pBitmap;
+        if (pScaler->baseARGB != 0)
+        {
+            pBitmap = pScaler->baseARGB;
+        }
+        else
+        {
+            pBitmap = pScaler->baseAddr;
+        }
         if (pBitmap != 0)
         {
-            area.point.y = (static_cast<UInt32>(ascender + 0x8000) >> 16) - (pScaler->fTop26Dot6 >> 6) + y;
-            area.point.x = (static_cast<UInt32>(position + bearing + 0x8000) >> 16) + x;
             Int32 stride = pScaler->rowBytes;
+            Int32 left = (static_cast<UInt32>(position + bearing + 0x8000) >> 16);
+            Int32 top = (static_cast<UInt32>(ascender + 0x8000) >> 16) - (pScaler->fTop26Dot6 >> 6);
+            area.point.x = left + x;
+            area.point.y = top + y;
             if (gf_draw_begin(context) != -1)
             {
                 gf_context_set_fgcolor(context, color);
@@ -364,9 +374,9 @@ Int32 CGraphicsInterface::drawString(char const* pText, Int32 x, Int32 y, T2K* p
                     if (gf_surface_reattach(surface, pScaler->width, pScaler->height, pScaler->width, 0, pBitmap, 0) == 0)
                     {
                         area.alpha.mode = 0x80102;
+                        area.alpha.map = surface;
                         area.alpha.reserved[0] = 0;
                         area.alpha.reserved[1] = 0;
-                        area.alpha.map = surface;
                         gf_context_set_alpha(context, &area.alpha);
                         gf_draw_rect(context, area.point.x, area.point.y, area.point.x + pScaler->width - 1,
                             area.point.y + pScaler->height - 1);
