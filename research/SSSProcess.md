@@ -54,6 +54,8 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   Early returns with one `err` assigned by all three init calls are closest (23 aligned lines, exact size): only the zeros after
   `TimerInit` (ours `r0`, copied to r8) and the placement of the last cleanup differ. No help there: `err` for some of the calls only,
   an inlined list or timer helper, the success path nested, a shared `fail` label, `err |=`.
+  Best now 7 lines. Ruled out on top of it: folded `d == 0`/`out == 0` guards in every place with and without
+  `-fno-rerun-cse-after-loop` (792 forms), early return, flag and `else` styles with one `err` (2592), a result variable per call (375).
 - `sRecorder_Thread` (08087ccc): the code shape matches, register allocation does not. The original keeps the main
   `rec` in a stack slot (`@(28,r14)`) and gives r12/r13 to `pause`/`blocks` of the inlined `sRecorder_SegInit`; ours
   gives r12 to `rec` (65 refs, live over the whole function) and spills `blocks`. Settled: `if (param == 0)` passes
@@ -126,12 +128,15 @@ live length` from a `-dl -dg` dump.
 - `PNet_AddPhases` (`08109a2c`): 1336 for 1328 bytes, frame and flow match. The original spills through r0-r3 and r7, ours
   through r0-r2, which turns the reload rotation everywhere; the pronunciation loop ends `mov.l; bra test; tst` where ours
   has the load in the slot. Ruled out: for/while/do forms, volatile, a separate loop variable (closest), types of the mask.
-- `MatcherGetResult` (`0807d9cc`, inlines the text and TEF store helpers): size right (6184), main body and text helpers
-  match. In the two TEF helpers the original spills the `matcher + 64` pointer (slot 320) and keeps `&ortho` in r13,
-  `&language` in r12 and `&region` in r9; ours keeps `matcher + 64` in r12 (priority 0.125, must fall below about 0.08).
-  `stop = 0` is declared first. Ruled out: a sub-struct pointer as parameter or local, `||` chain, nested and two-step
-  open tests, switch and ternary forms of the `f112` test, a shared open helper, declaration orders, parameter orders of
-  the TEF helpers.
+  A hill climb over declarations took it from 164 to 147 lines, size unchanged.
+- `MatcherGetResult` (`0807d9cc`, inlines the text and TEF store helpers): 130 lines at exact size; main body and text helpers
+  match but for four scratch registers. Left are the entry zeros of the two TEF helpers. Their order in the firmware is `i`, `count`, the two
+  strings, `ortho`, `pho`, `list`, `language`, `charset`, `io`, `region`, `separator`, `ret`, `stop`, `noPho`, `tef`, `marked` (multi: `i`, `count`,
+  `nparts`, `pseudo`, `pho`, `parts`, `id`, `list`, `language`, `dbid`, `charset`, `io`, `region`, `separator`, `ret`, `stop`, `noPho`, `noPseudo`,
+  `marked`, `empty`, `line`, `tef`); stack slots follow the first use, not the declaration. With that order the `matcher + 64` pointer
+  gets r12 (8 refs, 192 insns, 0.125) where the original spills it (slot 320) and gives r13 to `&ortho` (0.075), so it has a reference less or
+  `r8` in the header block is a copy of it. Ruled out: a sub-struct pointer as parameter or local, `||` chain, nested and two-step open tests,
+  switch, ternary, helper and local forms of the `f112` test, folded `matcher == 0` guards, a shared open helper, parameter orders.
 - `Phonetizer_Start` (`0810a508`): 1 halfword, size right: `0810a9c6` is `mov r5,r9` where ours has `mov #0,r9`: the
   index of the lookup helper starts as a copy of its `err` (r5), set to 0 just before. cse folds any copy written in
   the same block (`index = err`, chained assignments, a zero pinned to r5); `err` itself pinned to r5 keeps the copy
