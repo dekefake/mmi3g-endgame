@@ -149,6 +149,25 @@ struct Ch5Gear {
 };
 
 
+extern const char tagIGyro[] __asm__("d_0808f0cc") = "IGyro";
+extern const char tagEGyro[] __asm__("d_0808f0c4") = "EGyro";
+extern const char tagRizW4[] __asm__("d_0808f0bc") = "RizW4";
+extern const char tagRevW4[] __asm__("d_0808f0b4") = "RevW4";
+extern const char tagStWhe[] __asm__("d_0808f0ac") = "StWhe";
+extern const char tagBrESP[] __asm__("d_0808f0a4") = "BrESP";
+extern const char tagTrBrk[] __asm__("d_0808f09c") = "TrBrk";
+extern const char tagOutTempr[] __asm__("d_0808f094") = "Tempr";
+extern const char tagRSens[] __asm__("d_0808f08c") = "RSens";
+extern const char tagWipSt[] __asm__("d_0808f084") = "WipSt";
+extern const char tagCurve[] __asm__("d_0808f07c") = "Curve";
+extern const char tagRevGear[] __asm__("d_0808f074") = "RevGear";
+extern const char tagSpeedoPulse[] __asm__("d_0808f068") = "SpeedoPulse";
+extern const char tagGearPosition[] __asm__("d_0808f058") = "GearPosition";
+extern const char tagAcceleration[] __asm__("d_0808f048") = "3D-Acceleration";
+extern const char tagTemperature[] __asm__("d_0808f03c") = "Temperature";
+extern const char tagTimeD[] __asm__("d_0808f034") = "TimeD";
+extern const char tagPrVer[] __asm__("d_0808f02c") = "PrVer";
+
 const char *CProcessCh5::className()
 {
     const char *n = processCh5Class.mName;
@@ -202,9 +221,9 @@ int CProcessCh5::processSpeedoPulse(unsigned char id, const unsigned char *msg, 
     unsigned short ts = 0;
     memcpy(&ts, msg + 2, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %02X\n", getTimeMs(), "SpeedoPulse", ts, pulses);
+        debugInfo("[%010lu]!%s %04X %02X\n", getTimeMs(), tagSpeedoPulse, ts, pulses);
     else
-        debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), "SpeedoPulse", ts, pulses);
+        debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), tagSpeedoPulse, ts, pulses);
     m138.assign(pulses);
     member(mPulseIds[0])->update(m138, -1);
     member(mPulseIds[1])->update(m138, -1);
@@ -224,9 +243,9 @@ int CProcessCh5::processOutsideTemp(unsigned char id, const unsigned char *msg, 
     unsigned short ts = 0;
     memcpy(&ts, msg, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %02X\n", getTimeMs(), "Tempr", ts, t);
+        debugInfo("[%010lu]!%s %04X %02X\n", getTimeMs(), tagOutTempr, ts, t);
     else
-        debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), "Tempr", ts, t);
+        debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), tagOutTempr, ts, t);
     m138.assign(-80);
     member(0x204a6)->update(m138, -1);
     return 0;
@@ -247,9 +266,9 @@ int CProcessCh5::processSteeringAngle(unsigned char id, const unsigned char *msg
     unsigned short ts = 0;
     memcpy(&ts, msg + 3, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %04X %02X\n", getTimeMs(), "StWhe", ts, p->a, p->b);
+        debugInfo("[%010lu]!%s %04X %04X %02X\n", getTimeMs(), tagStWhe, ts, p->a, p->b);
     else
-        debugStd("[%010lu]!%s %04X %04X %02X\n", getTimeMs(), "StWhe", ts, p->a, p->b);
+        debugStd("[%010lu]!%s %04X %04X %02X\n", getTimeMs(), tagStWhe, ts, p->a, p->b);
     return 0;
 }
 
@@ -285,9 +304,9 @@ int CProcessCh5::processRiz(unsigned char id, const unsigned char *msg, unsigned
     unsigned short count = 0;
     memcpy(&count, msg + 8, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %04X %04X %04X %04X\n", getTimeMs(), "RizW4", count, w[0], w[1], w[2], w[3]);
+        debugInfo("[%010lu]!%s %04X %04X %04X %04X %04X\n", getTimeMs(), tagRizW4, count, w[0], w[1], w[2], w[3]);
     else
-        debugStd("[%010lu]!%s %04X %04X %04X %04X %04X\n", getTimeMs(), "RizW4", count, w[0], w[1], w[2], w[3]);
+        debugStd("[%010lu]!%s %04X %04X %04X %04X %04X\n", getTimeMs(), tagRizW4, count, w[0], w[1], w[2], w[3]);
     if (own < 60 || own > 150)
         debugErr("RIZ: JITTER OWN CPU [%d] ms, prev/current [%d/%d], mNaviTimestamp [%d]\n", own, mRizTime, mTime,
                  mTime10);
@@ -341,9 +360,9 @@ int CProcessCh5::processGyro(unsigned char id, const unsigned char *msg, unsigne
     rec.count = n;
     CGpsLog::instance()->write(2, 1, mTime, &rec, sizeof rec);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %04X %08X\n", getTimeMs(), "IGyro", ts, g->ticks, g->time);
+        debugInfo("[%010lu]!%s %04X %04X %08X\n", getTimeMs(), tagIGyro, ts, g->ticks, g->time);
     else
-        debugStd("[%010lu]!%s %04X %04X %08X\n", getTimeMs(), "IGyro", ts, g->ticks, g->time);
+        debugStd("[%010lu]!%s %04X %04X %08X\n", getTimeMs(), tagIGyro, ts, g->ticks, g->time);
     return 0;
 }
 
@@ -378,9 +397,9 @@ int CProcessCh5::processExternalGyro(unsigned char id, const unsigned char *msg,
     unsigned short ts = 0;
     memcpy(&ts, msg + 8, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %04X %08X %04X\n", getTimeMs(), "EGyro", ts, g->ticks, g->time, g->a);
+        debugInfo("[%010lu]!%s %04X %04X %08X %04X\n", getTimeMs(), tagEGyro, ts, g->ticks, g->time, g->a);
     else
-        debugStd("[%010lu]!%s %04X %04X %08X %04X\n", getTimeMs(), "EGyro", ts, g->ticks, g->time, g->a);
+        debugStd("[%010lu]!%s %04X %04X %08X %04X\n", getTimeMs(), tagEGyro, ts, g->ticks, g->time, g->a);
     return 0;
 }
 
@@ -398,9 +417,9 @@ int CProcessCh5::processGearPosition(unsigned char id, const unsigned char *msg,
     unsigned short ts = 0;
     memcpy(&ts, msg + 10, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %02X\n", getTimeMs(), "GearPosition", ts, g.gear);
+        debugInfo("[%010lu]!%s %04X %02X\n", getTimeMs(), tagGearPosition, ts, g.gear);
     else
-        debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), "GearPosition", ts, g.gear);
+        debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), tagGearPosition, ts, g.gear);
     m138.assign(g.gear);
     rootObject()->member(0x200da)->update(m138, -1);
     return 0;
@@ -418,9 +437,9 @@ int CProcessCh5::processRevGear(unsigned char id, const unsigned char *msg, unsi
     unsigned short ts = 0;
     memcpy(&ts, msg, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %02X\n", getTimeMs(), "RevGear", ts, rev);
+        debugInfo("[%010lu]!%s %04X %02X\n", getTimeMs(), tagRevGear, ts, rev);
     else
-        debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), "RevGear", ts, rev);
+        debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), tagRevGear, ts, rev);
     m138.assign(rev);
     rootObject()->member(0x200da)->update(m138, -1);
     return 0;
@@ -448,9 +467,9 @@ int CProcessCh5::processTractionBrake(unsigned char id, const unsigned char *msg
     unsigned short ts = 0;
     memcpy(&ts, msg + 1, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %02X %02X %02X %02X \n", getTimeMs(), "TrBrk", ts, a, b, c, d);
+        debugInfo("[%010lu]!%s %04X %02X %02X %02X %02X \n", getTimeMs(), tagTrBrk, ts, a, b, c, d);
     else
-        debugStd("[%010lu]!%s %04X %02X %02X %02X %02X \n", getTimeMs(), "TrBrk", ts, a, b, c, d);
+        debugStd("[%010lu]!%s %04X %02X %02X %02X %02X \n", getTimeMs(), tagTrBrk, ts, a, b, c, d);
     return 0;
 }
 
@@ -469,9 +488,9 @@ int CProcessCh5::processBrakeLightEsp(unsigned char id, const unsigned char *msg
     unsigned short ts = 0;
     memcpy(&ts, msg + 2, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %02X %02X\n", getTimeMs(), "BrESP", ts, p->a, p->b);
+        debugInfo("[%010lu]!%s %04X %02X %02X\n", getTimeMs(), tagBrESP, ts, p->a, p->b);
     else
-        debugStd("[%010lu]!%s %04X %02X %02X\n", getTimeMs(), "BrESP", ts, p->a, p->b);
+        debugStd("[%010lu]!%s %04X %02X %02X\n", getTimeMs(), tagBrESP, ts, p->a, p->b);
     return 0;
 }
 
@@ -531,9 +550,9 @@ int CProcessCh5::processRev(unsigned char id, const unsigned char *msg, unsigned
     unsigned short ts = 0;
     memcpy(&ts, msg + 4, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %02X\n", getTimeMs(), "RevW4", ts, dir);
+        debugInfo("[%010lu]!%s %04X %02X\n", getTimeMs(), tagRevW4, ts, dir);
     else
-        debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), "RevW4", ts, dir);
+        debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), tagRevW4, ts, dir);
     m138.assign(dir);
     member(0x200da)->update(m138, -1);
     m138.assign(rl);
@@ -558,9 +577,9 @@ int CProcessCh5::processCurvetronic(unsigned char id, const unsigned char *msg, 
     unsigned short ts = 0;
     memcpy(&ts, msg, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %02X\n", getTimeMs(), "Curve", c);
+        debugInfo("[%010lu]!%s %02X\n", getTimeMs(), tagCurve, c);
     else
-        debugStd("[%010lu]!%s %02X\n", getTimeMs(), "Curve", c);
+        debugStd("[%010lu]!%s %02X\n", getTimeMs(), tagCurve, c);
     m138.assign((long)(c & 1));
     member(0x20102)->update(m138, -1);
     return 0;
@@ -585,9 +604,9 @@ int CProcessCh5::processWiper(unsigned char id, const unsigned char *msg, unsign
     unsigned short ts = 0;
     memcpy(&ts, msg, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %02X %02X %02X\n", getTimeMs(), "WipSt", ts, a, b, c);
+        debugInfo("[%010lu]!%s %04X %02X %02X %02X\n", getTimeMs(), tagWipSt, ts, a, b, c);
     else
-        debugStd("[%010lu]!%s %04X %02X %02X %02X\n", getTimeMs(), "WipSt", ts, a, b, c);
+        debugStd("[%010lu]!%s %04X %02X %02X %02X\n", getTimeMs(), tagWipSt, ts, a, b, c);
     return 0;
 }
 
@@ -602,9 +621,9 @@ int CProcessCh5::processRainSens(unsigned char id, const unsigned char *msg, uns
     unsigned short ts = 0;
     memcpy(&ts, msg, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %02X\n", getTimeMs(), "RSens", ts, r);
+        debugInfo("[%010lu]!%s %04X %02X\n", getTimeMs(), tagRSens, ts, r);
     else
-        debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), "RSens", ts, r);
+        debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), tagRSens, ts, r);
     long rain = bitSet(r, 0x10);
     m138.assign((unsigned short)(r & 7));
     member(0x2039f)->update(m138, -1);
@@ -650,10 +669,10 @@ int CProcessCh5::process3DAcceleration(unsigned char id, const unsigned char *ms
         unsigned short ts = 0;
         memcpy(&ts, msg + 14, 2);
         if (ch5StdTrace == 0)
-            debugInfo("[%010lu]!%s %04X %04d,%04d,%04d,%04d\n", getTimeMs(), "3D-Acceleration", ts, mAccRec.x,
+            debugInfo("[%010lu]!%s %04X %04d,%04d,%04d,%04d\n", getTimeMs(), tagAcceleration, ts, mAccRec.x,
                       mAccRec.y, mAccRec.z, mAccRec.count);
         else
-            debugInfo("[%010lu]!%s %04X %04d,%04d,%04d,%04d\n", getTimeMs(), "3D-Acceleration", ts, mAccRec.x,
+            debugInfo("[%010lu]!%s %04X %04d,%04d,%04d,%04d\n", getTimeMs(), tagAcceleration, ts, mAccRec.x,
                       mAccRec.y, mAccRec.z, mAccRec.count);
     } else {
         int n = rootObject()->member(0x2064a)->value(-1).size();
@@ -717,12 +736,12 @@ int CProcessCh5::processTemperature(unsigned char id, const unsigned char *msg, 
     } while (i < 8);
     if (ch5StdTrace == 0)
         debugInfo("[%010lu]!%s %04X %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i)\n",
-                  getTimeMs(), "Temperature", ts, (unsigned short)t[0], t[0], (unsigned short)t[1], t[1],
+                  getTimeMs(), tagTemperature, ts, (unsigned short)t[0], t[0], (unsigned short)t[1], t[1],
                   (unsigned short)t[2], t[2], (unsigned short)t[3], t[3], (unsigned short)t[4], t[4],
                   (unsigned short)t[5], t[5], (unsigned short)t[6], t[6], (unsigned short)t[7], t[7]);
     else
         debugStd("[%010lu]!%s %04X %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i) %.04X(%i)\n",
-                 getTimeMs(), "Temperature", ts, (unsigned short)t[0], t[0], (unsigned short)t[1], t[1],
+                 getTimeMs(), tagTemperature, ts, (unsigned short)t[0], t[0], (unsigned short)t[1], t[1],
                  (unsigned short)t[2], t[2], (unsigned short)t[3], t[3], (unsigned short)t[4], t[4],
                  (unsigned short)t[5], t[5], (unsigned short)t[6], t[6], (unsigned short)t[7], t[7]);
     return 0;
@@ -742,9 +761,9 @@ int CProcessCh5::processProtocol(unsigned char id, const unsigned char *msg, uns
     unsigned short ts = 0;
     memcpy(&ts, msg + 4, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %04X %04X\n", getTimeMs(), "PrVer", ts, p[0], p[1]);
+        debugInfo("[%010lu]!%s %04X %04X %04X\n", getTimeMs(), tagPrVer, ts, p[0], p[1]);
     else
-        debugStd("[%010lu]!%s %04X %04X %04X\n", getTimeMs(), "PrVer", ts, p[0], p[1]);
+        debugStd("[%010lu]!%s %04X %04X %04X\n", getTimeMs(), tagPrVer, ts, p[0], p[1]);
     return 0;
 }
 
@@ -765,10 +784,10 @@ int CProcessCh5::processTimeDate(unsigned char id, const unsigned char *msg, uns
     unsigned short ts = 0;
     memcpy(&ts, msg + 7, 2);
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %02X %02X %02X %02X %02X %02X %02X\n", getTimeMs(), "TimeD", ts,
+        debugInfo("[%010lu]!%s %04X %02X %02X %02X %02X %02X %02X %02X\n", getTimeMs(), tagTimeD, ts,
                   p[0], p[1], p[2], p[3], p[4], p[5], *q);
     else
-        debugStd("[%010lu]!%s %04X %02X %02X %02X %02X %02X %02X %02X\n", getTimeMs(), "TimeD", ts,
+        debugStd("[%010lu]!%s %04X %02X %02X %02X %02X %02X %02X %02X\n", getTimeMs(), tagTimeD, ts,
                  p[0], p[1], p[2], p[3], p[4], p[5], *q);
     return 0;
 }

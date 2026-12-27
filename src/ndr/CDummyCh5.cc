@@ -32,6 +32,9 @@ CClassInfo dummyCh5Class __asm__("d_0809b50c")("CDummyCh5");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 void sleepMs(int ms) __asm__("FUN_080822f8");
 
+extern const char tagIGyro[] __asm__("d_0808ff74") = "IGyro";
+extern const char tagDummy[] __asm__("d_0808ff6c") = "dummy";
+
 const char *CDummyCh5::className()
 {
     const char *n = dummyCh5Class.mName;
@@ -62,9 +65,9 @@ int CDummyCh5::threadInit()
 static inline void traceGyro(int ticks, int time)
 {
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %04X %08X %s\n", getTimeMs(), "IGyro", time, dummyGyro, ticks, "dummy");
+        debugInfo("[%010lu]!%s %04X %04X %08X %s\n", getTimeMs(), tagIGyro, time, dummyGyro, ticks, tagDummy);
     else
-        debugInfo("[%010lu]!%s %i %s\n", getTimeMs(), "IGyro", time, dummyGyro, ticks, "dummy");
+        debugInfo("[%010lu]!%s %i %s\n", getTimeMs(), tagIGyro, time, dummyGyro, ticks, tagDummy);
 }
 
 int CDummyCh5::process()

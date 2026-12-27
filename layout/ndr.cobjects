@@ -55,7 +55,7 @@ unit src/ndr/CContainer_set.cc .text=08046014 -O2 -fno-gcse -frename-registers -
 split src/ndr/CIOSRoot.cc .ctors=080992a8 .dtors=08099330
 split src/ndr/CThreadSupervision.cc .ctors=080992ac .dtors=08099334 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop
 split src/ndr/CStartup.cc .ctors=080992b0 .dtors=08099338 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -funswitch-loops -fno-rerun-cse-after-loop
-split src/ndr/CSensorReplay.cc -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb
+unit src/ndr/CSensorReplay.cc .text=08052180 .data=08099784 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb
 split src/ndr/CInLVM.cc .ctors=080992b4 .dtors=0809933c -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb -fno-rerun-cse-after-loop
 split src/ndr/CInLVM_queue.cc -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb
 split src/ndr/CServerSocketTask.cc .ctors=080992bc .dtors=08099344 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop
@@ -67,15 +67,15 @@ unit src/ndr/CResMgr_pulse.cc .text=080826b4 .rodata=080964c4 -O2 -fno-gcse -fre
 split src/ndr/CValue.cc .ctors=080992a4 .dtors=0809932c -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb
 unit src/ndr/CComponent.cc .text=080896d4 .rodata=08097df8 .bss=080a4118 .ctors=0809930c .dtors=0809938c
 unit src/ndr/CSeAct.cc .text=080880b8 .rodata=08097aa4 .bss=080a402c .ctors=08099304 .dtors=08099384
-split src/ndr/CInGps.cc .ctors=080992e0 .dtors=08099368
+unit src/ndr/CInGps.cc .text=08061394 .rodata=080902d4 .data=080997bc .bss=0809b524 .ctors=080992e0 .dtors=08099368
 unit src/ndr/CProcessGPS_hfs.cc .text=08058600 .rodata=0808e92c .data=08099798 .bss=0809b4e4 .ctors=080992c4 .dtors=0809934c -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb
 unit src/ndr/CProcessGPSbyNavLibs.cc .text=08058104 .rodata=0808e754 .bss=0809b4e0 .ctors=080992c0 .dtors=08099348
 unit src/ndr/CProcessGPS.cc .text=0805a01c .rodata=0808ea1c .data=080997a0 .bss=0809b4e8 .ctors=080992c8 .dtors=08099350 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb
 unit src/ndr/CGpsLog.cc .text=080624f4 .rodata=08090998 .bss=0809b52c -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops
-split src/ndr/CDummyCh5.cc .ctors=080992d8 .dtors=08099360 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop
-split src/ndr/CInCh5.cc .ctors=080992dc .dtors=08099364
+unit src/ndr/CDummyCh5.cc .text=0806068c .rodata=0808ff6c .data=080997b0 .bss=0809b50c .ctors=080992d8 .dtors=08099360 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop
+unit src/ndr/CInCh5.cc .text=08060b24 .rodata=08090080 .data=080997b4 .bss=0809b510 .ctors=080992dc .dtors=08099364
 unit src/ndr/CProcessCh5_hfs.cc .text=0805ac94 .rodata=0808ebe4 .bss=0809b4f8 .ctors=080992cc .dtors=08099354 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop
-split src/ndr/CProcessCh5.cc .ctors=080992d0 .dtors=08099358 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops
+unit src/ndr/CProcessCh5.cc .text=0805c544 .rodata=0808f02c .data=080997a4 .bss=0809b500 .ctors=080992d0 .dtors=08099358 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops
 unit src/ndr/CSocketBase.cc .text=08087c64 .rodata=080978e4
 unit src/ndr/CGyroDiagBD315.cc .text=080688dc .rodata=080919e8 .bss=0809bd40 .ctors=080992ec .dtors=08099374
 unit src/ndr/CGpsDiagBD320.cc .text=08068d0c .rodata=08091ae8 .bss=0809bd44 .ctors=080992f0 .dtors=08099378

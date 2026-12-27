@@ -44,6 +44,7 @@ def main():
     lines = []
     funcs = []
     ends = []
+    after_thunk = False
     keep = True
     for line in text.splitlines():
         m = FUNC.match(line)
@@ -55,9 +56,10 @@ def main():
                 if not thunk:
                     funcs.append(name)
                 body = text_after(text, line)
-                align = "\t.align 2,0" if "\t.align 2\n" in body else "\t.align 1"
-                lines += ["\t.text"] + ends + [align]
-                ends = [align]
+                align = 2 if "\t.align 2\n" in body or after_thunk else 1
+                after_thunk = thunk
+                lines += ["\t.text"] + ends + ["\t.align %d,0" % align]
+                ends = ["\t.align %d" % align]
             continue
         elif line.startswith("\t.section\t.gnu.linkonce."):
             keep = line.split("\t")[2].split(",")[0] in given

@@ -45,9 +45,6 @@ extern char ch5Arg[] __asm__("d_080994d4") __attribute__((weak));
 CContainer *rootObject() __asm__("FUN_08048abc");
 extern char ch5SimGuard __asm__("d_0809b518");
 extern unsigned ch5SimLast __asm__("d_0809b520");
-unsigned char ch5OpenRetries __asm__("d_080997ba") = 0;
-unsigned short ch5SimPrev __asm__("d_080997b8") = 0;
-const char *ch5DefaultPath __asm__("d_080997b4") = "/dev/ipc/ioc/ch5";
 void sleepMs(int ms) __asm__("FUN_080822f8");
 void checkTimeDbg(int start, int max, const char *name) __asm__("FUN_08043840");
 
@@ -82,6 +79,7 @@ CInCh5::~CInCh5()
 
 int CInCh5::threadInit()
 {
+    static const char *ch5DefaultPath __asm__("d_080997b4") = "/dev/ipc/ioc/ch5";
     debugStd("Ndr::CInCh5::startThread()\n");
     if (ch5Arg != 0 && ch5Arg[0] != 0) {
         strncpy(mPath, ch5Arg, sizeof mPath - 1);
@@ -138,6 +136,7 @@ CIOSObject *CInCh5::cast(const CClassInfo *info)
 
 int CInCh5::fileSimu(const char *buf, int n, int len)
 {
+    static unsigned short ch5SimPrev __asm__("d_080997b8") = 0;
     if (!ch5SimGuard) {
         ch5SimLast = getTimeMs();
         ch5SimGuard = 1;
@@ -172,6 +171,7 @@ int CInCh5::fileSimu(const char *buf, int n, int len)
 
 int CInCh5::threadRun()
 {
+    static unsigned char ch5OpenRetries __asm__("d_080997ba") = 0;
     if (mPos.mValue.intValue() != 0) {
         sleepMs(mPollMs);
         return 1;

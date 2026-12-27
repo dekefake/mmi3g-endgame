@@ -66,7 +66,7 @@ CInGps::CInGps(int id, const char *name, const char *b, int prio, int policy)
 {
     memset(mBuf, 0, sizeof mBuf);
     memset(m8d8, 0, sizeof m8d8);
-    memset(m9e4, 0, sizeof m9e4);
+    memset(mBinaryGpsData, 0, sizeof mBinaryGpsData);
     memset(mb94, 0, sizeof mb94);
     memset(&md48, 0, sizeof md48);
     rootObject()->addMember(&mPos, 0);
@@ -93,6 +93,16 @@ int CInGps::isA(const void *type)
     if (type == &inGpsType)
         return 1;
     return CSeAct::isA(type);
+}
+
+int CInGps::convertBinaryGpsToUblox(int gpsDev, unsigned long length)
+{
+    if (length != sizeof(mBinaryGpsData)) {
+        debugErr("convertBinaryGpsToUblox error!(gpsDev = %i), length/sizeOF(mBinaryGpsData) = %lu/%i\n", gpsDev, length,
+                 sizeof(mBinaryGpsData));
+        return 0;
+    }
+    return 1;
 }
 
 int CInGps::isRegularFile(int fd)
