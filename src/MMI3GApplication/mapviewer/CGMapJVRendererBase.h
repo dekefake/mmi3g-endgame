@@ -28,6 +28,7 @@ struct CGManeuverTile;
 
 class CGMapJVRendererBase {
 public:
+    CGMapJVRendererBase(CGMapWindowClient *client);
     virtual void setStyleName(const CHBString &name) = 0;
     virtual void setOverlayName(const CHBString &name) = 0;
     virtual void setPosition(int x, int y) = 0;
