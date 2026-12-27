@@ -14377,3 +14377,13 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **`for (i = 0; i < o->n; i++)` against a local `n`**: the hoisted field load leaves a copy (`mov r1,r5`) in the preheader, a
   local has the copy in the delay slot of the guard. Loop reversal (`dt`) stops when the counter also sets another induction
   variable (`k = i;` before the loop): write the constant.
+- **Loop counter and a later result in the same register, and every other register in the loop off by one**: they are one variable
+  (`for (i = 0; ...) ...; i = 1; ... return i;`). Compute the global-alloc priorities (`log2(refs) * refs / live length` from `-dl`)
+  for the firmware's order: two that both miss it at once usually merge (`StarRec_ANS_Encoder_Encode`).
+- **Zero stores to address-taken locals from `r0`, with the spilled zero locals after them**: an initialised local that needs no
+  register (`unsigned offset0 = 0;`) stands first in the declarations; its zero is shared and rematerialised by reload.
+- **Reload registers that shift from one `switch` case to the next**: the reload count per case is off. Two arms with their own
+  `if (f(...) != 0) rc = 3;` count one more than a shared `r = f(...)` and still merge into the same code.
+- **A comparison that follows the control flow skips code behind a jump table** unless it reads the table: take the byte compare of the
+  linked binary as the only proof.
+- **`visibility("hidden")` on a callee changes scheduling around its calls**, not only the relocation: keep it where the match needs it.
