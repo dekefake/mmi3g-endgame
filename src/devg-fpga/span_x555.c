@@ -381,7 +381,6 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
     }
     if (fogged)
         constant = 0;
-    logicOp = 0;
     if (rend->logicOp) {
         logicOpMode = rend->logicOpMode;
         logicOp = 1;
@@ -389,15 +388,15 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
         case GL_COPY:
             logicOp = 0;
             break;
+        case GL_SET:
+            pixel = 0xffff;
+            logicOp = 0;
+            constant = 1;
+            break;
         case GL_CLEAR:
             pixel = 0x8000;
             logicOp = 0;
             blend = 0;
-            constant = 1;
-            break;
-        case GL_SET:
-            pixel = 0xffff;
-            logicOp = 0;
             constant = 1;
             break;
         }
@@ -405,6 +404,8 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
             readPixel = 0;
         else
             readPixel = 1;
+    } else {
+        logicOp = 0;
     }
     if (depthTest) {
         depthFunc = rend->depthFunc;
@@ -484,22 +485,14 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
                 break;
             case GL_LESS:
                 depthValue = DEPTH(z);
-                if ((unsigned)depthValue >= *depth)
-                    depthPass = 0;
-                else
+                if ((unsigned)depthValue < *depth)
                     depthPass = 1;
+                else
+                    depthPass = 0;
                 break;
             case GL_EQUAL:
                 depthValue = DEPTH(z);
-                if ((unsigned)depthValue == *depth) {
-                    depthPass = 1;
-                    break;
-                }
-                depthPass = 0;
-                break;
-            case GL_NOTEQUAL:
-                depthValue = DEPTH(z);
-                if ((unsigned)depthValue != *depth)
+                if ((unsigned)depthValue == *depth)
                     depthPass = 1;
                 else
                     depthPass = 0;
@@ -513,23 +506,28 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
                 break;
             case GL_GREATER:
                 depthValue = DEPTH(z);
-                if ((unsigned)depthValue > *depth) {
+                if ((unsigned)depthValue > *depth)
                     depthPass = 1;
-                    break;
-                }
-                depthPass = 0;
+                else
+                    depthPass = 0;
+                break;
+            case GL_NOTEQUAL:
+                depthValue = DEPTH(z);
+                if ((unsigned)depthValue != *depth)
+                    depthPass = 1;
+                else
+                    depthPass = 0;
+                break;
+            case GL_GEQUAL:
+                depthValue = DEPTH(z);
+                if ((unsigned)depthValue >= *depth)
+                    depthPass = 1;
+                else
+                    depthPass = 0;
                 break;
             case GL_ALWAYS:
                 depthValue = DEPTH(z);
                 depthPass = 1;
-                break;
-            case GL_GEQUAL:
-                depthValue = DEPTH(z);
-                if ((unsigned)depthValue >= *depth) {
-                    depthPass = 1;
-                    break;
-                }
-                depthPass = 0;
                 break;
             }
             if (depthPass) {
@@ -543,19 +541,35 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
             unsigned operation;
 
             switch (stencilFunc) {
-            case GL_NOTEQUAL:
-                if ((unsigned)stencilMasked != (*stencil & stencilMask))
+            case GL_NEVER:
+                stencilPass = 0;
+                break;
+            case GL_LESS:
+                if ((unsigned)stencilMasked < (*stencil & stencilMask))
+                    stencilPass = 1;
+                else
+                    stencilPass = 0;
+                break;
+            case GL_EQUAL:
+                if ((unsigned)stencilMasked == (*stencil & stencilMask))
                     stencilPass = 1;
                 else
                     stencilPass = 0;
                 break;
             case GL_LEQUAL:
-                stencilPass = 1;
-                if ((unsigned)stencilMasked > (*stencil & stencilMask))
+                if ((unsigned)stencilMasked <= (*stencil & stencilMask))
+                    stencilPass = 1;
+                else
                     stencilPass = 0;
                 break;
-            case GL_LESS:
-                if ((unsigned)stencilMasked < (*stencil & stencilMask))
+            case GL_GREATER:
+                if ((unsigned)stencilMasked > (*stencil & stencilMask))
+                    stencilPass = 1;
+                else
+                    stencilPass = 0;
+                break;
+            case GL_NOTEQUAL:
+                if ((unsigned)stencilMasked != (*stencil & stencilMask))
                     stencilPass = 1;
                 else
                     stencilPass = 0;
@@ -569,30 +583,13 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
             case GL_ALWAYS:
                 stencilPass = 1;
                 break;
-            case GL_NEVER:
-                stencilPass = 0;
-                break;
-            case GL_GREATER:
-                if ((unsigned)stencilMasked > (*stencil & stencilMask))
-                    stencilPass = 1;
-                else
-                    stencilPass = 0;
-                break;
-            case GL_EQUAL:
-                if ((unsigned)stencilMasked == (*stencil & stencilMask)) {
-                    stencilPass = 1;
-                    break;
-                }
-                stencilPass = 0;
-                break;
             }
-            if (stencilPass) {
-                if (depthPass)
-                    operation = stencilZPass;
-                else
-                    operation = stencilZFail;
-            } else
+            if (!stencilPass)
                 operation = stencilFail;
+            else if (depthPass)
+                operation = stencilZPass;
+            else
+                operation = stencilZFail;
             switch (operation) {
             case GL_ZERO:
                 *stencil = 0;
@@ -615,7 +612,7 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
                 goto next;
         }
         if (blend) {
-            int outRed, outGreen, outBlue;
+            int outRed, outGreen, outBlue, outAlpha;
 
             old = *dst;
             dstRed = RED(old);
@@ -628,62 +625,62 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
             case GL_ZERO:
                 srcRed = srcGreen = srcBlue = 0;
                 break;
-            case GL_SRC_ALPHA:
-                srcBlue = srcRed = srcGreen = a;
-                break;
-            case GL_SRC_ALPHA_SATURATE:
-                srcGreen = srcBlue = srcRed = a < ONE - dstAlpha ? a : ONE - dstAlpha;
-                break;
             case GL_SRC_COLOR:
                 srcRed = r;
                 srcGreen = g;
                 srcBlue = b;
-                break;
-            case GL_DST_ALPHA:
-                factor = dstAlpha;
-                srcRed = factor;
-                srcBlue = srcRed;
-                srcGreen = srcRed;
-                break;
-            case GL_DST_COLOR:
-                srcRed = dstRed;
-                srcGreen = dstGreen;
-                srcBlue = dstBlue;
-                break;
-            case GL_ONE_MINUS_SRC_ALPHA:
-                factor = ONE - a;
-                srcRed = factor;
-                srcBlue = srcRed;
-                srcGreen = srcRed;
-                break;
-            default:
-                srcRed = srcGreen = srcBlue = ONE;
-                break;
-            case GL_ONE_MINUS_DST_ALPHA:
-                srcGreen = srcRed = srcBlue = ONE - dstAlpha;
-                break;
-            case GL_ONE_MINUS_DST_COLOR:
-                srcRed = ONE - dstRed;
-                srcGreen = ONE - dstGreen;
-                srcBlue = ONE - dstBlue;
                 break;
             case GL_ONE_MINUS_SRC_COLOR:
                 srcRed = ONE - r;
                 srcGreen = ONE - g;
                 srcBlue = ONE - b;
                 break;
+            case GL_SRC_ALPHA:
+                srcRed = a;
+                srcGreen = srcRed;
+                srcBlue = srcRed;
+                break;
+            case GL_ONE_MINUS_SRC_ALPHA:
+                factor = ONE - a;
+                srcRed = factor;
+                srcGreen = factor;
+                srcBlue = factor;
+                break;
+            case GL_DST_ALPHA:
+                srcRed = dstAlpha;
+                srcGreen = srcRed;
+                srcBlue = srcRed;
+                break;
+            case GL_ONE_MINUS_DST_ALPHA:
+                srcRed = ONE - dstAlpha;
+                srcGreen = srcRed;
+                srcBlue = srcRed;
+                break;
+            case GL_DST_COLOR:
+                srcRed = dstRed;
+                srcGreen = dstGreen;
+                srcBlue = dstBlue;
+                break;
+            case GL_ONE_MINUS_DST_COLOR:
+                srcRed = ONE - dstRed;
+                srcGreen = ONE - dstGreen;
+                srcBlue = ONE - dstBlue;
+                break;
+            case GL_SRC_ALPHA_SATURATE:
+                srcGreen = srcBlue = srcRed = a >= ONE - dstAlpha ? ONE - dstAlpha : a;
+                break;
+            default:
+                srcRed = srcGreen = srcBlue = factor = ONE;
+                break;
             }
             switch (blendDst) {
             case GL_ZERO:
-                factorRed = factorGreen = factorBlue = 0;
+                factorRed = factorGreen = factorBlue = factor = 0;
                 break;
             case GL_SRC_COLOR:
                 factorRed = r;
                 factorGreen = g;
                 factorBlue = b;
-                break;
-            default:
-                factorBlue = factorRed = factorGreen = ONE;
                 break;
             case GL_ONE_MINUS_SRC_COLOR:
                 factorRed = ONE - r;
@@ -691,18 +688,28 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
                 factorBlue = ONE - b;
                 break;
             case GL_SRC_ALPHA:
-                factorBlue = factorRed = factorGreen = a;
+                factor = a;
+                factorRed = factor;
+                factorGreen = factor;
+                factorBlue = factor;
                 break;
             case GL_ONE_MINUS_SRC_ALPHA:
-                factorBlue = factorRed = factorGreen = ONE - a;
+                factor = ONE - a;
+                factorRed = factor;
+                factorGreen = factor;
+                factorBlue = factor;
                 break;
             case GL_DST_ALPHA:
-                factorBlue = factorRed = factorGreen = dstAlpha;
+                factor = dstAlpha;
+                factorRed = factor;
+                factorGreen = factor;
+                factorBlue = factor;
                 break;
             case GL_ONE_MINUS_DST_ALPHA:
-                factorRed = ONE - dstAlpha;
-                factorGreen = ONE - dstAlpha;
-                factorBlue = ONE - dstAlpha;
+                factor = ONE - dstAlpha;
+                factorRed = factor;
+                factorGreen = factor;
+                factorBlue = factor;
                 break;
             case GL_DST_COLOR:
                 factorRed = dstRed;
@@ -715,10 +722,14 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
                 factorBlue = ONE - dstBlue;
                 break;
             case GL_SRC_ALPHA_SATURATE:
-                factor = a < ONE - dstAlpha ? a : ONE - dstAlpha;
+                factor = a >= ONE - dstAlpha ? ONE - dstAlpha : a;
                 factorRed = factor;
                 factorGreen = factor;
                 factorBlue = factor;
+                break;
+            default:
+                factor = ONE;
+                factorRed = factorGreen = factorBlue = factor;
                 break;
             }
             outRed = MUL(r, srcRed) + MUL(dstRed, factorRed);
@@ -730,12 +741,14 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
             outBlue = MUL(b, srcBlue) + MUL(dstBlue, factorBlue);
             if (outBlue > ONE)
                 outBlue = ONE;
+            outAlpha = MUL(a, srcRed) + MUL(dstAlpha, factorRed);
+            if (outAlpha > ONE)
+                outAlpha = ONE;
             if (colorMasked) {
                 if (colorMask) {
-                    unsigned value = PACK(outRed, outGreen, outBlue);
+                    factor = PACK(outRed, outGreen, outBlue);
 
-
-                    *dst = value & colorMask | old & ~colorMask;
+                    *dst = factor & colorMask | old & ~colorMask;
                 }
             } else {
                 *dst = PACK(outRed, outGreen, outBlue);
@@ -746,6 +759,7 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
                 if (!constant)
                     pixel = PACK(r, g, b);
                 switch (logicOpMode) {
+
                 case GL_AND:
                     *dst = pixel & old & colorMask | old & ~colorMask;
                     break;
@@ -758,29 +772,29 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
                 case GL_XOR:
                     *dst = pixel ^ old & colorMask | old & ~colorMask;
                     break;
-                case GL_INVERT:
-                    *dst = ~old & colorMask | old & ~colorMask;
-                    break;
-                case GL_EQUIV:
-                    *dst = ~(pixel ^ old) & colorMask | old & ~colorMask;
-                    break;
                 case GL_OR:
                     *dst = pixel | old & colorMask | old & ~colorMask;
                     break;
                 case GL_NOR:
                     *dst = ~(pixel | old) & colorMask | old & ~colorMask;
                     break;
+                case GL_EQUIV:
+                    *dst = ~(pixel ^ old) & colorMask | old & ~colorMask;
+                    break;
+                case GL_INVERT:
+                    *dst = ~old & colorMask | old & ~colorMask;
+                    break;
                 case GL_OR_REVERSE:
                     *dst = pixel | ~old & colorMask | old & ~colorMask;
-                    break;
-                case GL_NAND:
-                    *dst = ~(pixel & old) & colorMask | old & ~colorMask;
                     break;
                 case GL_COPY_INVERTED:
                     *dst = ~pixel & colorMask | old & ~colorMask;
                     break;
                 case GL_OR_INVERTED:
                     *dst = ~pixel | old & colorMask | old & ~colorMask;
+                    break;
+                case GL_NAND:
+                    *dst = ~(pixel & old) & colorMask | old & ~colorMask;
                     break;
                 }
             } else {
@@ -789,14 +803,20 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
                 if (!constant)
                     pixel = PACK(r, g, b);
                 switch (logicOpMode) {
-                case GL_OR:
-                    *dst = pixel | old;
+                case GL_AND:
+                    *dst = pixel & old;
                     break;
                 case GL_AND_REVERSE:
                     *dst = pixel & ~old;
                     break;
+                case GL_AND_INVERTED:
+                    *dst = ~pixel & old;
+                    break;
                 case GL_XOR:
                     *dst = pixel ^ old;
+                    break;
+                case GL_OR:
+                    *dst = pixel | old;
                     break;
                 case GL_NOR:
                     *dst = ~(pixel | old);
@@ -807,23 +827,18 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
                 case GL_INVERT:
                     *dst = ~old;
                     break;
-                case GL_OR_INVERTED:
-                    *dst = ~pixel | old;
+                case GL_OR_REVERSE:
+                    *dst = pixel | ~old;
                     break;
                 case GL_COPY_INVERTED:
                     *dst = ~pixel;
                     break;
-                case GL_OR_REVERSE:
-                    *dst = pixel | ~old;
+                case GL_OR_INVERTED:
+                    *dst = ~pixel | old;
                     break;
+
                 case GL_NAND:
                     *dst = ~(pixel & old);
-                    break;
-                case GL_AND:
-                    *dst = pixel & old;
-                    break;
-                case GL_AND_INVERTED:
-                    *dst = ~pixel & old;
                     break;
                 }
             }
@@ -864,9 +879,7 @@ void fpga_3d_span_complex_x555(rend_ctx_t *rend, int x, int y, int width, span_t
         fog += fogStep;
         depth++;
         z += zStep;
-        if (smoothLines) {
-            cover = *coverage;
-            coverage++;
-        }
+        if (smoothLines)
+            cover = *coverage++;
     }
 }

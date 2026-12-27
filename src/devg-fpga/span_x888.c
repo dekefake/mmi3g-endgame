@@ -382,7 +382,6 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
     }
     if (fogged)
         constant = 0;
-    logicOp = 0;
     if (rend->logicOp) {
         logicOpMode = rend->logicOpMode;
         logicOp = 1;
@@ -406,6 +405,8 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
             readPixel = 0;
         else
             readPixel = 1;
+    } else {
+        logicOp = 0;
     }
     if (depthTest) {
         depthFunc = rend->depthFunc;
@@ -541,14 +542,13 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
             unsigned operation;
 
             switch (stencilFunc) {
-            case GL_ALWAYS:
-                stencilPass = 1;
-                break;
             case GL_LESS:
-                if ((unsigned)stencilMasked < (*stencil & stencilMask))
+                if ((unsigned)stencilMasked < (*stencil & stencilMask)) {
                     stencilPass = 1;
-                else
-                    stencilPass = 0;
+                    break;
+                }
+            case GL_NEVER:
+                stencilPass = 0;
                 break;
             case GL_EQUAL:
                 if ((unsigned)stencilMasked == (*stencil & stencilMask))
@@ -580,17 +580,16 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
                 else
                     stencilPass = 0;
                 break;
-            case GL_NEVER:
-                stencilPass = 0;
+            case GL_ALWAYS:
+                stencilPass = 1;
                 break;
             }
-            if (stencilPass) {
-                if (depthPass)
-                    operation = stencilZPass;
-                else
-                    operation = stencilZFail;
-            } else
+            if (!stencilPass)
                 operation = stencilFail;
+            else if (depthPass)
+                operation = stencilZPass;
+            else
+                operation = stencilZFail;
             switch (operation) {
             case GL_ZERO:
                 *stencil = 0;
@@ -613,7 +612,7 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
                 goto next;
         }
         if (blend) {
-            int outRed, outGreen, outBlue;
+            int outRed, outGreen, outBlue, outAlpha;
 
             old = *dst;
             dstRed = RED(old);
@@ -623,84 +622,94 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
             if (cover != ONE)
                 a = MUL(cover, alpha);
             switch (blendSrc) {
-            case GL_ONE_MINUS_DST_ALPHA:
-                srcGreen = srcBlue = srcRed = ONE - dstAlpha;
-                break;
             case GL_ZERO:
                 srcRed = srcGreen = srcBlue = 0;
-                break;
-            case GL_SRC_ALPHA:
-                factor = a;
-                srcBlue = srcGreen = srcRed = factor;
-                break;
-            case GL_SRC_ALPHA_SATURATE:
-                factor = a < ONE - dstAlpha ? a : ONE - dstAlpha;
-                srcGreen = srcBlue = srcRed = factor;
-                break;
-            case GL_ONE_MINUS_SRC_ALPHA:
-                factor = ONE - a;
-                srcRed = factor;
-                srcBlue = srcRed;
-                srcGreen = srcRed;
-                break;
-            case GL_ONE_MINUS_SRC_COLOR:
-                srcRed = ONE - r;
-                srcGreen = ONE - g;
-                srcBlue = ONE - b;
-                break;
-            case GL_DST_COLOR:
-                srcRed = dstRed;
-                srcGreen = dstGreen;
-                srcBlue = dstBlue;
-                break;
-            case GL_DST_ALPHA:
-                factor = dstAlpha;
-                srcGreen = srcBlue = srcRed = factor;
-                break;
-            case GL_ONE_MINUS_DST_COLOR:
-                srcRed = ONE - dstRed;
-                srcGreen = ONE - dstGreen;
-                srcBlue = ONE - dstBlue;
                 break;
             case GL_SRC_COLOR:
                 srcRed = r;
                 srcGreen = g;
                 srcBlue = b;
                 break;
+            case GL_ONE_MINUS_SRC_COLOR:
+                srcRed = ONE - r;
+                srcGreen = ONE - g;
+                srcBlue = ONE - b;
+                break;
+            case GL_SRC_ALPHA:
+                srcRed = a;
+                srcGreen = srcRed;
+                srcBlue = srcRed;
+                break;
+            case GL_ONE_MINUS_SRC_ALPHA:
+                factor = ONE - a;
+                srcRed = factor;
+                srcGreen = factor;
+                srcBlue = factor;
+                break;
+            case GL_DST_ALPHA:
+                srcRed = dstAlpha;
+                srcGreen = srcRed;
+                srcBlue = srcRed;
+                break;
+            case GL_ONE_MINUS_DST_ALPHA:
+                srcRed = ONE - dstAlpha;
+                srcGreen = srcRed;
+                srcBlue = srcRed;
+                break;
+            case GL_DST_COLOR:
+                srcRed = dstRed;
+                srcGreen = dstGreen;
+                srcBlue = dstBlue;
+                break;
+            case GL_ONE_MINUS_DST_COLOR:
+                srcRed = ONE - dstRed;
+                srcGreen = ONE - dstGreen;
+                srcBlue = ONE - dstBlue;
+                break;
+            case GL_SRC_ALPHA_SATURATE:
+                srcGreen = srcBlue = srcRed = a >= ONE - dstAlpha ? ONE - dstAlpha : a;
+                break;
             default:
-                srcRed = srcGreen = srcBlue = ONE;
+                srcRed = srcGreen = srcBlue = factor = ONE;
                 break;
             }
             switch (blendDst) {
             case GL_ZERO:
-                factorGreen = factorRed = factorBlue = 0;
-                break;
-            case GL_ONE_MINUS_SRC_COLOR:
-                factorRed = ONE - r;
-                factorGreen = ONE - g;
-                factorBlue = ONE - b;
+                factorRed = factorGreen = factorBlue = factor = 0;
                 break;
             case GL_SRC_COLOR:
                 factorRed = r;
                 factorGreen = g;
                 factorBlue = b;
                 break;
-            default:
-                factorBlue = factorRed = factorGreen = ONE;
+            case GL_ONE_MINUS_SRC_COLOR:
+                factorRed = ONE - r;
+                factorGreen = ONE - g;
+                factorBlue = ONE - b;
                 break;
             case GL_SRC_ALPHA:
-                factorRed = factorGreen = factorBlue = a;
+                factor = a;
+                factorRed = factor;
+                factorGreen = factor;
+                factorBlue = factor;
                 break;
             case GL_ONE_MINUS_SRC_ALPHA:
-                factorBlue = factorRed = factorGreen = ONE - a;
+                factor = ONE - a;
+                factorRed = factor;
+                factorGreen = factor;
+                factorBlue = factor;
                 break;
             case GL_DST_ALPHA:
-                factorBlue = factorRed = factorGreen = dstAlpha;
+                factor = dstAlpha;
+                factorRed = factor;
+                factorGreen = factor;
+                factorBlue = factor;
                 break;
             case GL_ONE_MINUS_DST_ALPHA:
-                factorRed = ONE - dstAlpha;
-                factorGreen = ONE - dstAlpha;
-                factorBlue = ONE - dstAlpha;
+                factor = ONE - dstAlpha;
+                factorRed = factor;
+                factorGreen = factor;
+                factorBlue = factor;
                 break;
             case GL_DST_COLOR:
                 factorRed = dstRed;
@@ -713,8 +722,14 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
                 factorBlue = ONE - dstBlue;
                 break;
             case GL_SRC_ALPHA_SATURATE:
-                factor = a < ONE - dstAlpha ? a : ONE - dstAlpha;
-                factorRed = factorBlue = factorGreen = factor;
+                factor = a >= ONE - dstAlpha ? ONE - dstAlpha : a;
+                factorRed = factor;
+                factorGreen = factor;
+                factorBlue = factor;
+                break;
+            default:
+                factor = ONE;
+                factorRed = factorGreen = factorBlue = factor;
                 break;
             }
             outRed = MUL(r, srcRed) + MUL(dstRed, factorRed);
@@ -726,12 +741,14 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
             outBlue = MUL(b, srcBlue) + MUL(dstBlue, factorBlue);
             if (outBlue > ONE)
                 outBlue = ONE;
+            outAlpha = MUL(a, srcRed) + MUL(dstAlpha, factorRed);
+            if (outAlpha > ONE)
+                outAlpha = ONE;
             if (colorMasked) {
                 if (colorMask) {
-                    unsigned value = PACK(outRed, outGreen, outBlue);
+                    factor = PACK(outRed, outGreen, outBlue);
 
-
-                    *dst = value & colorMask | old & ~colorMask;
+                    *dst = factor & colorMask | old & ~colorMask;
                 }
             } else {
                 *dst = PACK(outRed, outGreen, outBlue);
@@ -754,20 +771,17 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
                 case GL_XOR:
                     *dst = pixel ^ old & colorMask | old & ~colorMask;
                     break;
-                case GL_INVERT:
-                    *dst = ~old & colorMask | old & ~colorMask;
-                    break;
-                case GL_EQUIV:
-                    *dst = ~(pixel ^ old) & colorMask | old & ~colorMask;
-                    break;
                 case GL_OR:
                     *dst = pixel | old & colorMask | old & ~colorMask;
                     break;
                 case GL_NOR:
                     *dst = ~(pixel | old) & colorMask | old & ~colorMask;
                     break;
-                case GL_NAND:
-                    *dst = ~(pixel & old) & colorMask | old & ~colorMask;
+                case GL_EQUIV:
+                    *dst = ~(pixel ^ old) & colorMask | old & ~colorMask;
+                    break;
+                case GL_INVERT:
+                    *dst = ~old & colorMask | old & ~colorMask;
                     break;
                 case GL_OR_REVERSE:
                     *dst = pixel | ~old & colorMask | old & ~colorMask;
@@ -778,6 +792,9 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
                 case GL_OR_INVERTED:
                     *dst = ~pixel | old & colorMask | old & ~colorMask;
                     break;
+                case GL_NAND:
+                    *dst = ~(pixel & old) & colorMask | old & ~colorMask;
+                    break;
                 }
             } else {
                 if (readPixel)
@@ -785,14 +802,14 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
                 if (!constant)
                     pixel = PACK(r, g, b);
                 switch (logicOpMode) {
-                case GL_NAND:
-                    *dst = ~(pixel & old);
+                case GL_AND:
+                    *dst = pixel & old;
                     break;
                 case GL_AND_REVERSE:
                     *dst = pixel & ~old;
                     break;
-                case GL_OR_INVERTED:
-                    *dst = ~pixel | old;
+                case GL_AND_INVERTED:
+                    *dst = ~pixel & old;
                     break;
                 case GL_XOR:
                     *dst = pixel ^ old;
@@ -800,8 +817,8 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
                 case GL_OR:
                     *dst = pixel | old;
                     break;
-                case GL_COPY_INVERTED:
-                    *dst = ~pixel;
+                case GL_NOR:
+                    *dst = ~(pixel | old);
                     break;
                 case GL_EQUIV:
                     *dst = ~(pixel ^ old);
@@ -812,14 +829,15 @@ void fpga_3d_span_complex_x888(rend_ctx_t *rend, int x, int y, int width, span_t
                 case GL_OR_REVERSE:
                     *dst = pixel | ~old;
                     break;
-                case GL_NOR:
-                    *dst = ~(pixel | old);
+                case GL_COPY_INVERTED:
+                    *dst = ~pixel;
                     break;
-                case GL_AND_INVERTED:
-                    *dst = ~pixel & old;
+                case GL_OR_INVERTED:
+                    *dst = ~pixel | old;
                     break;
-                case GL_AND:
-                    *dst = pixel & old;
+
+                case GL_NAND:
+                    *dst = ~(pixel & old);
                     break;
                 }
             }

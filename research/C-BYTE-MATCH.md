@@ -14971,3 +14971,11 @@ source indexes with the variable although its value is known there (`if (i == 2)
   case orders and assignment forms with one to three changes at a time. Afterwards replace each form by the plainest one with the same score.
 - **A variable with several assignments is allocated too late**: `update_equiv_regs` doubles its live length for every constant assignment at the
   head of the function's insns, as long as they are equal. Another case first keeps the priority.
+- **Try the order of the constants' values first** in every `switch`, with plain `if`/`else` arms: random climbing over the orders had stopped at
+  105 masked instructions where the enum order gave 58, then 5 (devg-fpga `fpga_3d_span_complex_x555`).
+- **A copy is taken from the source (`srcGreen = a`), ours from the first copy (`srcGreen = srcRed`)**: cse keeps the register whose last use stands
+  later in the function (`make_regs_eqv`). The source is used once more below, possibly in a result nothing reads: the spans compute and
+  clamp a destination alpha they never store. Look for what a sibling format would need (alpha, a fourth channel).
+- **The table of a `switch` points two cases into one arm, `GL_NEVER` into the `= 0` of `GL_LESS`**: a fall-through,
+  `case LESS: if (c) { x = 1; break; } case NEVER: x = 0; break;`. Compare the jump table targets before the code.
+- **With the size right, compare the registers of named variables** in the `-dg` dump with the firmware's; one changed spill makes the line count useless.
