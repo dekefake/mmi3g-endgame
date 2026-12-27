@@ -17,10 +17,6 @@ recipe.
 
 ## Open functions
 
-The C is committed but not in `layout/dev-sysregs.cobjects`.
-
-- `bcmu_attach` (`0x08041b60`, `bcmu.c`): 1/160, `movua.l @r3+` for `movua.l @r3`, the compiler's `movua.l` pattern
-  (`dev-i2c-hbfpga.md`). Identical with the diagnostic build. Packed views, bit-fields and 64-bit locals are worse.
 - `parse_line` (`0x08045340`): 42 halfwords off, one place. The BCMU case loads `error` for `if (!error)` behind the priority check as `mov #64,r2;
   add r15,r2; mov.l @(32,r2),r2`, ours as `mov #96,r0; mov.l @(r0,r15),r2`; the rest is the 4 bytes this moves.
   `reload_combine` makes ours because `r0` is free there; in the firmware `r0` (the `sched_get_priority_max` result)

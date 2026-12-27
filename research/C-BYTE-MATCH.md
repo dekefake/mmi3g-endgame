@@ -14703,3 +14703,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   gives the address a longer life than `CGMatrix rotation; rotation.rotate(tilt(view) / 180)`. local-alloc ranks by
   references over life, so the longer life passes the better register to the other value. Compute the angle first in a
   local and the swap is back.
+- **`movua.l @rN+` where the original has `movua.l @rN`, on the low word of a packed 64-bit field**: flow turns the unused read of the high word into a
+  post-increment. A `uint64_t` variable that takes the field and is changed (`phys = info.base[0]; phys += offset;`), next to the truncated read in
+  the call, gives the plain form, even when nothing reads the variable (dev-sysregs `bcmu_attach`).
