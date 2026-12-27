@@ -51,25 +51,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   `malloc` in r13 and the tail moves. A `goto` cleanup ladder also fails to match (114 of 152).
   Nesting from the timer on gets r8/r9/r10 right too, with the blocks moved. The original stores its zeros after `TimerInit` from
   the `MutexInit` result, ours from the `TimerInit` one; not the cse path length, a named result or an inlined timer helper.
-- `GDM_BuildEvent` (`08052048`, `GCFStruct_Init`, `GdmDb_GetCommandName`, an inlined header fill, then by command
-  name an inlined prompt, recog or recog_ex builder or the field builder, `GCFCreator_Create`): 111 of 1098
-  halfwords. The header's `from == 0` test reuses the flag the entry test stored at frame 48: the original tests it
-  with `tst`/`bt`, the draft with `cmp/pl`/`bf`. In the field builder the original coalesces its `ret` with the
-  outer `ret` (r9) and its value c‍ursor with `target` (r12); the draft keeps `ret` in r13 with a copy out and copies
-  `target` to r10. The draft (local branch `t3/sss-gdm-buildevent-draft`) needs `const int id` on the outer and on
-  the field builder and `r = header; if (r != 0) ret = r; else if ...`. Not moved by: header test orders, `id == 0`,
-  `!from`, a `const` `from` or `slot`, helper parameter orders, field builder declaration orders, an early-return or
-  single-exit field builder, the field builder written inline in the outer (170 and 285 off), a `void` helper with
-  `int *pret` (640).
-- Channel thread (`0804ce84`, 2.6 KB: receive loop, an `INTERNAL_` handler with a call timeout scan, the message
-  handler with the response and event checks, then the command step loop): 166 structural differences (opd) out of
-  about 1300 halfwords; the draft is `GcfGdm_ChanThread.c` on `t3/sss-gdm-buildevent-draft`. The frame layout and
-  block order match. Left: the `INTERNAL_` handler stores `reply`/`mode` from the receive status register where
-  the original uses the `strncmp` result; the timeout scan returns its result through `c` on the null path (the
-  draft's `if (c != 0) {...}` lets GCC fold `done == 1 ? 2 : 1` into `done + 1`); the step keeps `ret` in a frame
-  slot and `d` in r12 where the original spills `d` and keeps `ret` in r11. Ruled out for the step: an inlined helper
-  with pointer parameters for all eight outputs (the `ret = 2` stores sit before the `r` test in the original, which
-  needs one function), every position of `d`, `ret` and `r` among the locals, and `default:`/`case 5:` arms.
 - `SAIPDevCBData_AMXPacketCapturedCB` (`080f88ec`, AMX capture callback: switch on the message type, case 0 dumps,
   demultiplexes and stores samples, cases 4/5 walk the source list, case 2/3 set the capture state): the structure
   matches (the PAL twin `SAIPDevCBData_PALPacketCapturedCB` shows the shape); only `ret`, `size` and `msg` sit in
@@ -83,8 +64,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   the maximum of `count` and `pause` as an `if`/`else`, `rec->segBlockSize * 500` for `blockMs`, states 0, 3, 5 and 7
   as an explicit empty case. Ruled out: `rec` as the parameter, `const`/`register`, `for (;;)`, other types or
   splits of `blocks` and `pause`.
-- `playerStartVoiceMemo` (`080628f4`): 424 of 588 halfwords; the instance takes r9 instead of r10 and the decoder name
-  is not kept in r9. Tried argument orders and a struct by value.
 - `SSVERulePatternList_GetFileName4Rule` (`080703f0`): written like its sibling below, with `list` not initialised: all registers and the
   code after the prefix match, 16 bytes short. The original spills `dot` (slot 24) where ours gives it r8, and keeps
   a second copy of the rule name in r10 while it builds the "@voice:" name. A later use of `dot` spills it; the copy is folded
@@ -142,10 +121,6 @@ live length` from a `-dl -dg` dump.
   `if` and r7 in the second. Tried: a separate result variable, assignment orders, a 55 s permuter run, a `result` variable
   with one return in the search helper (37), a result variable for the final `best` only, copies of the helper's result in
   the caller in four forms, a hill-climb (all 28 or worse).
-- `GdmRes_LoadCode` (`080fd95c`): 35. After the string table's allocation the original tests r0, ours r10, and in the UTF-8
-  reader it keeps `b1` out of the `& 0x1f` and `& 0xf` results, which ours computes in place in r8. Tried: `const`,
-  parameters, byte types (`unsigned char` gives the masks and an extra `extu.b`), operand orders, helpers, a hill-climb over
-  statement and declaration orders (no gain on the 35 shape).
 - `prompterRegisterCallbacks` (`08054ee0`, `prompterCheckSystemcallConfiguration` inlined): 52; `err` r13, `ret` r12, the
   helper's result r11, configuration manager and name r10, component copy r9. Tried: declaration orders, `do while`, a
   permuter run, a hill-climb (no gain).
@@ -156,11 +131,6 @@ live length` from a `-dl -dg` dump.
   `sectionLen = 0`, `noTts = 0`, `initialized = 0`, `found = 0`, `i`. Left: `ret`, `name`, `err` of the first helper in
   r10/r12/r11 against r11/r10/r12, and the second helper's entry zeros stored from r8 against r1. Tried: all orders of the
   first helper's locals (three sets of up to 6720), `err` zeroed late, a separate zero variable.
-- `uarRemote` (`080fa714`, the remote state machine of `uniaudioreader/`): 85. `while (state != 7)` around an
-  `if / else if` chain in the order 0, 2, 1, 4, 5, 3, 6, default, `struct uarPlay *const play`, `type` an `unsigned char`;
-  `struct uarCom` needs a `send` function pointer after its last member. Left: reload rotates r0 to r3 where ours uses r0 to
-  r2, `msg + 2` not folded and a fresh `mov #0,r3` for the loop test in the sample block response, `clrt`/`movt` for
-  `msg->data = 0`, and the pool placement in the receive arm. `max-cse-path-length` 4 to 14 does not help.
 - `prompterThread` (`0805ecb8`): 145 of 1387. `void *prompterThread(void *arg)` with `inst = 0`, `msg = 0`, `queue`,
   `done = 0` and a queue status, nested `if (arg != 0) { inst = arg; if (inst->cdispatcher != 0) {` with one exit; message
   ids 2, 3, 4, 6 play, 5 prepare, 7 abort, 8 stop, 9 exit. It inlines the prompt loop (`switch` on the action: 0 file,

@@ -501,12 +501,9 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   temporary and `volatile` tried. Draft: `CResMgr_devctl.cc`.
 - `CIDNode::read` (0x80865c0, draft `CHfsNodes_idNodeRead.cc`, raw copy or a hex dump when the attribute's text flag is
   set): raw arm first, `v->size() - off / 3` (the call before the division) and a `CValue *`; the original also spills
-  the attribute parameter (12-byte frame, ours 8). `CIDNode::write` (0x8086744, builds a `CValue(type, size, buf)` from the node type or
-  the current value's type; ctor 0x8048760): 90 of 234 with `(mObject == 0 || off != 0) != 0` and the size switch
-  written with one body per case (merged bodies become a bit test); left is block order: the original puts the
-  first size case before the type stubs and the second after them. All 120 orders of the value-type cases score
-  the same; inline switches and `?:` tried. Draft: `CHfsNodes_idNodeWrite.cc` (needs
-  `int write(int off, const char *buf, int n, iofunc_attr_t *a)` in `CIDNode`, as declared).
+  the attribute parameter (12-byte frame, ours 8). `int cnt = n;` ahead of the first `size()` call gives the raw arm's order. The
+  parameter gets its own slot when it is copied to a local and a label joins behind the null tests (`int bad = 0; if (...) bad = 1; if
+  (bad) return -1;`), but then the raw arm moves inline and `off` is spilled too; references and accessors tried.
 - `CDirNode::segment` (0x8086064, copies one `[A-Za-z0-9_$]` path segment): 59 of 62 with separate null tests and
   the letter tests as one `(... || ...) != 0`; register allocation only (the original keeps the pointer in r9 and
   saves it, ours uses r3).
@@ -516,9 +513,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CIFFDataBlock` (draft `src/ndr/park/CIFFDataBlock.cc`): `Next` (0x807a2b0) 82 of 120: the original loads `mCur`'s zero into r0, the return value, and stores
   `mDecValid = 0` from a fresh zero after the alignment join; `-fno-cse-skip-blocks` gives that, in the source an
   `else mCur = e;` arm comes closest.
-- `GyroKalman` (draft `src/ndr/park/GyroKalman.cc`):
-  `GyroKalman::InitNoise` (0x8074760): 140 of 144, the original stores every Q element `r0`-indexed from `this`
-  where ours keeps the element addresses in registers for the later reads; first draft only.
 - `CWheelSensor` (draft `src/ndr/park/WheelSensor.cc`): `Accept` (0x807b24c, the dt/kmh/acceleration
   plausibility check) 535 of 558 on a first draft: same blocks, but ours shares one `return 0` epilogue where the
   original has three, has three more `fpscr` switches and keeps `c0` in r9 instead of r10.
@@ -528,27 +522,12 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   file matches with and without it) every instruction is there, 102 halfwords differ by the choice between r12, r13
   and r2 from the loop test on: the DImode product of the `/ 10` counts as live from the entry in ours and holds
   r12/r13, as in `CDrLogCodec::Begin`. Division forms, loop forms and all flag pairs tried.
-- `GyroKalman::Step` (0x80778dc, draft `src/ndr/park/GyroKalman.cc`): 262 of 926, same size and blocks; the
-  `e->a < 2 || dt == 0` flag gets an `extu.b` (C++ `bool`) where the original tests the `or` in `int`, and the
-  register rotation after it follows. Every `int` spelling (`|`, `(int)` casts, a flag local, an inline
-  returning `int`) moves `dt` behind the stores and costs 700. `GyroKalman::GpsPosition` (0x8076144, the GPS
-  distance and trust check before each GPS update): 174 of 884, register allocation only (`t`, the `lim` constant
-  pairs, the `dmuls` spills). `GyroKalman::GpsUpdate` (0x80787e8): 1232 of 1268 on a first draft with all paths
-  written out; the blocks are laid out differently from the `Has2D()` test on (the original returns through
-  `bt`, ours falls through to a shared exit) and the frame is 72 bytes to the original's 60.
 - `CGpsCheck::Set2` (0x8079a30, draft `src/ndr/park/GpsCheck.cc`, the GPS record with the same-time watchdog and
   the position extrapolation): two parenthesised `&&` pairs keep `fold` from joining the time compares. With
   `-frerun-cse-after-loop` (the file matches with and without it) 14 instructions are left, all in the same-time block:
   reload puts `&mGps.m_hour` in r1, where the `&g->m_hour` that follows overwrites it, so ours loads it back from its
   slot, and the last three time stores use a second zero (r7) in the original. Compare orders, zero-store orders,
   argument forms and all flag pairs tried.
-- `GyroKalman::Print` (0x8075004, draft `src/ndr/park/GyroKalman.cc`, the `SOP CPGYRO3` dump with 13 varargs): 187 of 228; the
-  original computes the heading before lat/lon, switches `fpscr` around each conversion and jumps over the body
-  with `bra` (its body is out of `bf` range) where ours returns inline; argument locals make it worse.
-- `main` (`0x80432c0`): structure matches (the loop exits `break` to one shared tail, `if (gCreateLink == 0) goto
-  skip;` keeps the symlink block inline), 144 of 338 halfwords differ, all regrename register choices from the two
-  `debugPrint` calls on (`r6`/`r0` in the original, `r10`/`r6` ours). Local copies of the arguments and `if`/`else`
-  calls instead of the `?:` did not change them.
 - `getTime` (`0x804370c`, qtime `nsec` divided, `ClockTime_r` fallback; draft `src/ndr/park/getTime.cc`): 39 of 72,
   5 lines, all order. The original has no `mov #0,r7` moved up into the first `bt.s` slot and loads `ns` before the
   zero in the second call. `-fno-if-conversion2` leaves 2 of 72 (the load order), `-fno-crossjumping` only the merged
@@ -632,19 +611,15 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   and single `mCur = e;` after `if (a != 0)`). Ruled out: inline `isValid`/`hasNext`, `bool ok`, `-fno-web`,
   `-fno-cse-skip-blocks`, `-fno-cse-follow-jumps`; remaining gap is why the original does not keep a callee-saved
   zero (`r11`) and reloads `mDecBuf` after `mIndex >= mDecHdr->count`.
-- `GyroKalman::GpsPosition` (0x8076144): down from 174 to 133 of 884 (exact size 884, `out/GyroKalman_GpsPosition.cc`)
-  by replacing `goto second/check` with `if (m298 != 0 || m44c != 0) { if (m44c != 0) ... else ... }`; first 247
-  insns match byte-for-byte. Left: `regrename` shift starting at +248 (`r5` vs `r1` for `m298`) and `mov.w #0x444,r9`
-  before `sqrtf` at +828. Ruled out: flipping `m480`, `mScaleSum2`, `d2 > lim0`, `mPolarityOk`, `lim2`, `mGain`
-  direct/ternary/if-else, `int`/`short lim`, else-branch locals and store orders.
 - `CInLVM::initializeLVM` (0x8055ac8, draft `CInLVM_initializeLVM.cc`): exact size with `do`/`while` under an `if` for the
   wait. 41 of 304 with `-fno-if-conversion -fno-cse-skip-blocks`, registers only; without those flags GCC turns
   `if (sendCommand(mdc) == 0) ret = 0;` into `subc`/`and` unless it is a `while` with a `break` (60 of 304). Ruled out:
   `if (e.type() == 10)` nesting, the array test inverted, a `sendCommand` result local.
-- `GyroKalman::InitNoise` (0x8074760): `bb-reorder` duplicates the 37-insn `mQ[0..5]` + `mMode == 1` body into the
-  `gGyroExternal == 0` arm (144 hw vs 112); `-fno-reorder-blocks` drops to 83 of 110 with `if/else` on `mQ[0]`,
-  leaving `&mQ[0..2]` CSE'd into `r6/r7/r3` instead of `@(r0,r4)`. Ruled out: ternary/`if`/`else`, `mQ[4]=mQ[5]=1.0f`,
-  `*=`, CSE/web/unswitch/if-conversion/crossjumping flags.
+- `GyroKalman::InitNoise` (0x8074760, draft `src/ndr/park/GyroKalman.cc`): 48 of 112, exact size, same blocks.
+  `bb-reorder` duplicates the `mQ[]` body unless the `mMode == 1` arm is the likely one (`__builtin_expect` in the draft;
+  what made it likely in the original is open). Left: ours shares `&mQ[1]` and `&mQ[2]` with the later uses, the original
+  shares only `&mQBias`. An inline accessor for the later uses gives `r0`-indexed stores but 114 halfwords. Ruled out:
+  `switch`/`while` for the mode test, a `mQBias` reference, `*=`, the cse, gcse, regmove and force-mem flags.
 - `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
   `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close its gap; `void setPayload`
   brings it to 51 of 438, with the frame slots 16 and 20 swapped.

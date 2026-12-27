@@ -79,6 +79,7 @@ void fpga_3d_draw_triangle(rend_ctx_t *rend, vertex_t *a, vertex_t *b, vertex_t 
     clip_node_t nodes[CLIP_NODES];
     clip_node_t *head;
     clip_node_t *node;
+    clip_node_t *added;
     int count;
     int used;
     int first;
@@ -91,69 +92,74 @@ void fpga_3d_draw_triangle(rend_ctx_t *rend, vertex_t *a, vertex_t *b, vertex_t 
     }
     if (a->clip & b->clip & c->clip)
         return;
-    head = &nodes[0];
     count = 3;
     used = 3;
-    nodes[0].prev = &nodes[2];
+    head = added = &nodes[0];
     nodes[0].next = &nodes[1];
+    nodes[1].next = &nodes[2];
+    nodes[2].next = &nodes[0];
+    nodes[0].prev = &nodes[2];
+    nodes[1].prev = &nodes[0];
+    nodes[2].prev = &nodes[1];
     nodes[0].vertex.x = a->x;
     nodes[0].vertex.y = a->y;
     nodes[0].vertex.clip = a->clip;
-    nodes[0].clipped = 0;
-    nodes[1].prev = &nodes[0];
-    nodes[1].next = &nodes[2];
     nodes[1].vertex.x = b->x;
     nodes[1].vertex.y = b->y;
     nodes[1].vertex.clip = b->clip;
-    nodes[1].clipped = 0;
-    nodes[2].prev = &nodes[1];
-    nodes[2].next = &nodes[0];
     nodes[2].vertex.x = c->x;
     nodes[2].vertex.y = c->y;
     nodes[2].vertex.clip = c->clip;
-    nodes[2].clipped = 0;
+    nodes[0].clipped = nodes[1].clipped = nodes[2].clipped = 0;
     for (plane = 0; plane < 4; plane++) {
         outside = 0;
-        node = head;
-        do {
+        first = 1;
+        for (node = head;; node = node->next) {
+            vertex_t *vertex;
+
+            if (!first) {
+                if (node == head)
+                    break;
+            } else {
+                first = 0;
+            }
+            vertex = &node->vertex;
             node->outside = 0;
             switch ((unsigned)plane) {
-            case EDGE_LEFT:
-                if (node->vertex.x < CLIP_MIN)
-                    node->outside = 1;
-                break;
-            case EDGE_RIGHT:
-                if (node->vertex.x > CLIP_MAX)
+            case EDGE_BOTTOM:
+                if (vertex->y > CLIP_MAX)
                     node->outside = 1;
                 break;
             case EDGE_TOP:
-                if (node->vertex.y < CLIP_MIN)
+                if (vertex->y < CLIP_MIN)
                     node->outside = 1;
                 break;
-            case EDGE_BOTTOM:
-                if (node->vertex.y > CLIP_MAX)
+            case EDGE_RIGHT:
+                if (vertex->x > CLIP_MAX)
+                    node->outside = 1;
+                break;
+            case EDGE_LEFT:
+                if (vertex->x < CLIP_MIN)
                     node->outside = 1;
                 break;
             }
             if (node->outside)
                 outside = 1;
-            node = node->next;
-        } while (node != head);
+        }
         if (!outside)
             continue;
         first = 1;
-        node = head;
-        for (;;) {
+        for (node = head;; node = node->next) {
             int nextOutside, prevOutside;
-            clip_node_t *added;
 
-            if (!first && node == head)
-                break;
-            first = 0;
-            if (!node->outside) {
-                node = node->next;
-                continue;
+            if (!first) {
+                if (node == head)
+                    break;
+            } else {
+                first = 0;
             }
+            if (!node->outside)
+                continue;
             nextOutside = node->next->outside;
             prevOutside = node->prev->outside;
             if (nextOutside && prevOutside) {
@@ -166,43 +172,42 @@ void fpga_3d_draw_triangle(rend_ctx_t *rend, vertex_t *a, vertex_t *b, vertex_t 
                 count--;
                 if (count <= 2)
                     return;
-                node = node->next;
-                continue;
-            }
-            added = NULL;
-            if (!nextOutside && !prevOutside) {
-                added = &nodes[used++];
-                added->next = node->next;
-                added->prev = node;
-                node->next->prev = added;
-                node->next = added;
-                count++;
-                added->vertex.x = node->vertex.x;
-                added->vertex.y = node->vertex.y;
-                added->vertex.clip = node->vertex.clip;
-            }
-            if (!nextOutside) {
-                clip_node_t *target = added ? added : node;
+            } else {
+                added = NULL;
+                if (!nextOutside && !prevOutside) {
+                    added = &nodes[used++];
+                    added->next = node->next;
+                    added->prev = node;
+                    node->next->prev = added;
+                    node->next = added;
+                    count++;
+                    added->vertex.x = node->vertex.x;
+                    added->vertex.y = node->vertex.y;
+                    added->vertex.clip = node->vertex.clip;
+                }
+                if (!nextOutside) {
+                    clip_node_t *target = added ? added : node;
 
-                clip_edge(plane, &target->vertex, &target->next->vertex);
-                target->outside = 0;
-                target->clipped = 1;
+                    clip_edge(plane, &target->vertex, &target->next->vertex);
+                    target->outside = 0;
+                    target->clipped = 1;
+                }
+                if (!prevOutside) {
+                    clip_edge(plane, &node->vertex, &node->prev->vertex);
+                    node->outside = 0;
+                    node->clipped = 1;
+                }
+                if (added)
+                    node = added;
             }
-            if (!prevOutside) {
-                clip_edge(plane, &node->vertex, &node->prev->vertex);
-                node->outside = 0;
-                node->clipped = 1;
-            }
-            if (added)
-                node = added->next;
-            else
-                node = node->next;
         }
     }
     node = head->next;
     while (count > 2) {
-        fpga_2dengine_draw_triangle(rend->ctx, head->vertex.x, head->vertex.y, node->vertex.x, node->vertex.y,
-                                    node->next->vertex.x, node->next->vertex.y);
+        vertex_t *second = &node->vertex;
+        vertex_t *third = &node->next->vertex;
+
+        fpga_2dengine_draw_triangle(rend->ctx, head->vertex.x, head->vertex.y, second->x, second->y, third->x, third->y);
         node = node->next;
         count--;
     }
@@ -418,13 +423,16 @@ void fpga_3d_draw_points(rend_ctx_t *rend, vertex_t *vertex, int count)
     span.blue = FIXED(draw->color[2]);
     span.alpha = FIXED(draw->color[3]);
     span.colors = 0;
-    for (; count--; vertex++) {
+    while (count--) {
         int x = vertex->x;
         int y = vertex->y;
 
-        if (x < draw->clearX1 || x > draw->clearX2 || y < draw->clearY1 || y > draw->clearY2)
+        if (x < draw->clearX1 || x > draw->clearX2 || y < draw->clearY1 || y > draw->clearY2) {
+            vertex++;
             continue;
+        }
         func(rend, x, height - y, 1, &span);
+        vertex++;
     }
 }
 

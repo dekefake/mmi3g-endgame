@@ -275,11 +275,11 @@ typedef struct vertex {
         struct {
             float x;
             float y;
-            int reserved78;
-            int clip;
+            float z;
         };
-        float position[4];
+        float position[3];
     };
+    int clip;
 } vertex_t;
 
 typedef struct span {

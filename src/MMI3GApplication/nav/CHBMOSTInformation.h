@@ -229,7 +229,7 @@ public:
     virtual void vf10();
     virtual void vf14();
     virtual int configuration();
-    virtual void resetAllocation();
+    virtual void resetAllocation(CHBMOSTInformation *information);
     virtual int scanTimeout();
     virtual void vf24();
     virtual void vf28();

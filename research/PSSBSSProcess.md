@@ -265,7 +265,7 @@ for matched functions with a similar call sequence, `protos.py` for callee proto
 units' declarations, and each function's own Ghidra signature. Two DataAccess functions matched with types from a
 matched sibling; the other gains are noted per entry. Ghidra's return types agree with every draft; the prototype
 mismatches besides obsrv_close are the known sSMS_DevPropSet and avrcp_connSendKey ones. `int` instead of `void`
-callbacks change nothing for bt_coreTxFill, smltObex_Event, Psc_Process, avrcpdev_write and bt_onStackEvent.
+callbacks change nothing for smltObex_Event, Psc_Process, avrcpdev_write and bt_onStackEvent.
 Round b30 (scripts and drafts in out/wip/unpark-pss-b30: `asmpos.py` puts an asm use before every statement,
 `minperm.py` permutes case bodies, `ops.py` aligns opcodes only) matched SMS_GcfMsgMgr_Call_DownloadCB and
 SMS_GcfMsgMgr_Call_GetPropertiesCB (a `long *` storage list in both) and wrote the first
@@ -449,17 +449,6 @@ rounds, counted from the entries and from the job lists, score files and drafts 
 (`rcount.py`, `tag.py`), reach 3. DeviceData_Init stays untagged: its draft never compiled, so the sweeps that list
 it scored nothing; it was not started this round.
 
-- **Hard-parked.** Rounds pss-low23, a16, a17, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. sPhonebook_BckGrndDwnldStorage (08056cb4-080580a0, C in out/wip/pss-low23, 249 op lines, 2554 against 2550
-  halfwords): a 5-state loop around sPhonebook_ProcessDownload, which inlines sPhonebook_InitPhonebook, the
-  per-service loop over `svcOrder` (EvtModeMultiple/EvtMode, IRMCMultiple/IrMC, PBAP, RemovePhonebook; AT, Fbus and
-  SyncML are calls) and the SyncML-shaped state machines. Frame (0x1c4), case order, jump tables and InitPhonebook
-  match; every helper needs `*const pb`/`const` type and phone (non-`const` on any one is far worse), the inlines
-  assign their locals after `memset(&st, ...)` like sPhonebook_DownloadViaSyncML, `msg->type` is unsigned, and
-  `char addr[18] = ""` comes after PBAP's other initialisations. Left: pb lands in r9 and ProcessDownload's `ret` in
-  r10 (the original r10/r9), and from that the zero-register choices of the IrMC/PBAP initialisations (the original
-  stores the spilled flags from a reload register, `msg` from pbData's register); EvtMode's type-1 free/`msg = 0`
-  is crossjumped into case 8's failure copy in the original, ours reuses `&msg` and the receive result's zero so
-  it stays separate. Inlining ProcessDownload into the case by hand is worse.
 - AT_strtoul (08117080, C in out/drafts/AT_strtoul.c, 6 of 216 aligned lines): a 24-bit BSD strtoul with `flags` (1 unsigned,
   2 neg, 4 overflow, 8 any), `lim = 25` set after `cutoff` and a toupper helper returning `int`. Left: `~0x40` gets r3
   in the original and the in-loop `__udivsi3_i4` address is reloaded, ours the other way round. Both are 2 refs, so
@@ -569,22 +558,6 @@ it scored nothing; it was not started this round.
   only); the `sms == 1` call first is 15.
   Retry (unpark-pss-b23, b24): see SieHfp_UrcCpin's notes (a crossjump stub like BssGap_CallServiceListGetCB's).
   Round hp4: see SieHfp_UrcCpin's.
-- **Hard-parked.** Rounds r6d, b17, b39. bt_coreTxFill (081eac48, ACL/SCO segmenter called from 081eb2cc, C in out/wip/r6d/bt_coreTxFill.c, first
-  draft, 576 of 628 halfwords against 564; opcode-level match ratio 0.875): counts the packets (`left / mtu`
-  through `__udivsi3_i4`), clamps by `acl` and `d_083d8f58`, then fills pool buffers from `d_083d8ecc` segment by
-  segment. Established: `n` is an `unsigned short` whose address goes to an inline count helper (`&n`; a promoted
-  mode gets no ADDRESSOF, so its slot is at frame 0 before the helper's event struct at 4); `idx` is `int`
-  (`mul.l`); the SCO quotient is an `int q` (`mul.l` in the `q * room != left` test); `i` is unsigned; the fill
-  loop addresses `bt_glob.conn[idx].field` (row base plus 0x23xx, loop.c hoists the field addresses into spill
-  slots 44..68), not a `c` pointer, while the count helper reads flags and handle through `c = &g->conn[idx]`.
-  Left: ours is 64 bytes longer and keeps fewer values spilled (frame and register allocation not yet aligned,
-  `handle` r11 against r13).
-  Retry (unpark-pss-b17): the file-flag sweep with `-fno-thread-jumps` (alone and with the cse flags) changes nothing.
-  Retry (unpark-pss-b39, out/wip/unpark-pss-b39/bt_coreTxFill.c): 194 aligned lines at the start; greedy asm uses,
-  swaps and label arms reach 166 with uses of `i` (twice) and `done`. `g->` for every `bt_txGlob.` access (and `g`
-  passed to the count helper) gives the original's frame 72 and keeps `&bt_txGlob` in r11 like the original, but is
-  224 overall (`g->` only in the main body 205, only in the helper 211); the 48 orders of `n`, `sent`, `len`, `res`
-  as initialisers or statements before `bt_connFind` are 203 or more.
 - **Hard-parked.** Rounds pss-mid16, b8, b9, b10, hp16, hp21. sml_SetCredData (080d84d8, C in out/wip/unpark-hp16/sml_SetCredData.c, the whole
   `sml_auth.c` with it appended, 7 of 268 aligned lines; compare with `cc.sh <file> 080d785c/080d84d8`): hp16
   has the allocation and control flow. The third in-group stores in the order len, pos, size, data (local-alloc's
@@ -624,28 +597,9 @@ it scored nothing; it was not started this round.
   r12 zero, 58-214). Permutations of the six post-barrier statements, chained `in.len = in.size = n` /
   `in.pos = out.len = 0` forms, a second non-volatile `"+r" (p)` asm anywhere in the block (5040), the barrier
   between out.size and out.pos, and `volatile struct sml_buf out` (19-204) stay at 15 or more.
-- MtagPlugin_Exec (080a7354, C in out/drafts/MtagPlugin_Exec.c, 5 of 939 aligned lines, all in one place): case 8 starts
-  its loop with `mov r7,r8` (`i` copied from the register just stored to `pbId`) and compares `i`, so the entry and
-  latch compares merge; ours loads 0 and compares the `values` register. With `i = pbId` cse1 leaves the load alone as
-  in the original, but cse2 still knows `values == 0` from the case's argument check and folds it. The original's
-  cse2 path must start after that check. Ruled out: check order and nesting, checks inside the helper, `ret == 0`
-  steps instead of the `else if` chain, `for`/`while`/`do` forms, chained and cast zero assignments, pointer and struct
-  forms of `pbId`, the cse/loop/ifcvt flags and path lengths 4, 5 and 20.
 
 - 08048b0c is a PLT-style jump stub, not C.
-- dproto_Decode (080b0fac, the vCard decode loop after dproto_Parse/dproto_ParseNode, C in out/wip/ns5/dproto_Decode_080b0fac.c;
-  its four scanners are not ParseNode's: the group scan has no CR/LF folding and the value scans track only `cr`/`eq`): 1378
-  insns both, 707 aligned lines differ; frame 0x2ac against 0x2b8, the original returns `result` through one frame-slot epilogue
-  from every early exit and stores `mode` before the argument checks, ours returns constants.
-- dproto_DecodeStream (080b01cc, streaming dproto_Decode with inlined ParseNode scanners, C in out/wip/ns6/d01cc.c, 1556 insns both): 914 aligned lines differ; the original keeps the frame at 68 with `ret` in r8 and one shared zero in r10, ours (pinning ret to r8 is 918) lays the argument checks and the `data` null test out differently.
-- 080a9a54 (MergePlugin command switch, Ghidra flow with offset accessor macros and a `result` variable pinned to r8 for the
-  returns, C in out/wip/ns6/e9a54.c): 1747 aligned lines differ (1826 before the result variable); frame 0x1318 against the
-  original 0x1314, which keeps the shared zero for three counter slots in r8 and orders the case bodies differently.
-- 080ad28c (Mtag/Merge plugin command switch with a dozen 1 KiB buffers, same conversion, C in out/wip/ns6/e80ad28cr.c): 1739
-  aligned lines differ; frame 0x3558 against the original 0x3540 (the fifteen `piStack_*` pointer locals are probably one array).
 - 08082858 (Ghidra flow with offset accessor macros, C in out/wip/ns6/e8082858.c): 1802 aligned lines differ, same frame 0x9bc; a
   `result` variable did not move it, the case bodies are still in Ghidra order.
 - 08081380 (Ghidra flow with offset accessor macros, C in out/wip/ns6/d08081380.c): 1861 aligned lines differ; frame 0x2b8 against
   the original 0x2a8, a pinned `result` variable did not change it.
-- 0809c2c4 (VCardDyn export state machine, Ghidra flow, C in out/wip/ns6/p9c2c4b.c): 1474 aligned lines differ (1640 raw) with
-  `register int iVar6 __asm__("r11")` and `iVar5` in r9; frame 92 against the original's 96.
