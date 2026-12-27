@@ -4100,9 +4100,6 @@ Differences are the number of instructions of the best draft that differ.
   - `08cfef10` (`CGPRFont::areCrossing`): only float registers differ in the two rotations. Plain `float`s, not `CGPRFFloat`; the four
     test vectors keep their own stack slots. Ruled out: coordinates as `int`, reused variables, factor and term orders, products as locals,
     `-=`/`+=` on the first product.
-  - `08eebd00` (`CISPosParkingPossibility::update`), 5 lines: `getPath` is loaded again for the length case, and the store of the zero state is
-    not in the delay slot of its `bra`. The rest matches with the tests of attributes 40 and 44 written out, `!(length < 5.0f)` first and a switch on
-    0, 1 and 3. Ruled out: inline helpers for the tests and the length, `return` or `goto` after the zero, `__builtin_expect`, all flag sets.
   - `08cff580` (`CGPathStepperSpline` constructor, declared in `CGPathStepperSpline.h`): the four B-spline weight tables match when written as
     `CGFixed` expressions without locals (`w1 = (3vvv - 6vv + 4) / 6` and so on, `v = CGFixed(i) / CGFixed(256)`). What differs is how
     the two groups of three words at 1752 and 1776 are cleared: the firmware steps a pointer. Ruled out: `CGFixed` members and
