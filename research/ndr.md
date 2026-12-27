@@ -516,9 +516,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CIFFDataBlock` (draft `src/ndr/park/CIFFDataBlock.cc`): `Next` (0x807a2b0) 82 of 120: the original loads `mCur`'s zero into r0, the return value, and stores
   `mDecValid = 0` from a fresh zero after the alignment join; `-fno-cse-skip-blocks` gives that, in the source an
   `else mCur = e;` arm comes closest.
-- `GyroKalman` (draft `src/ndr/park/GyroKalman.cc`):
-  `GyroKalman::InitNoise` (0x8074760): 140 of 144, the original stores every Q element `r0`-indexed from `this`
-  where ours keeps the element addresses in registers for the later reads; first draft only.
 - `CWheelSensor` (draft `src/ndr/park/WheelSensor.cc`): `Accept` (0x807b24c, the dt/kmh/acceleration
   plausibility check) 535 of 558 on a first draft: same blocks, but ours shares one `return 0` epilogue where the
   original has three, has three more `fpscr` switches and keeps `c0` in r9 instead of r10.
@@ -641,10 +638,11 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   wait. 41 of 304 with `-fno-if-conversion -fno-cse-skip-blocks`, registers only; without those flags GCC turns
   `if (sendCommand(mdc) == 0) ret = 0;` into `subc`/`and` unless it is a `while` with a `break` (60 of 304). Ruled out:
   `if (e.type() == 10)` nesting, the array test inverted, a `sendCommand` result local.
-- `GyroKalman::InitNoise` (0x8074760): `bb-reorder` duplicates the 37-insn `mQ[0..5]` + `mMode == 1` body into the
-  `gGyroExternal == 0` arm (144 hw vs 112); `-fno-reorder-blocks` drops to 83 of 110 with `if/else` on `mQ[0]`,
-  leaving `&mQ[0..2]` CSE'd into `r6/r7/r3` instead of `@(r0,r4)`. Ruled out: ternary/`if`/`else`, `mQ[4]=mQ[5]=1.0f`,
-  `*=`, CSE/web/unswitch/if-conversion/crossjumping flags.
+- `GyroKalman::InitNoise` (0x8074760, draft `src/ndr/park/GyroKalman.cc`): 48 of 112, exact size, same blocks.
+  `bb-reorder` duplicates the `mQ[]` body unless the `mMode == 1` arm is the likely one (`__builtin_expect` in the draft;
+  what made it likely in the original is open). Left: ours shares `&mQ[1]` and `&mQ[2]` with the later uses, the original
+  shares only `&mQBias`. An inline accessor for the later uses gives `r0`-indexed stores but 114 halfwords. Ruled out:
+  `switch`/`while` for the mode test, a `mQBias` reference, `*=`, the cse, gcse, regmove and force-mem flags.
 - `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
   `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close its gap; `void setPayload`
   brings it to 51 of 438, with the frame slots 16 and 20 swapped.
