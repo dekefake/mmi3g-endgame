@@ -4017,8 +4017,9 @@ Parked functions, with the best attempt and what was ruled out:
   and all store orders ruled out. In `0825e360` the job is filled and sent by inline functions taking a pointer.
 - Parked: `0824fd84` (checks the message tables, 39 of 312): the firmware keeps the table size and the message limit in one register (`r8`).
   Separate and stepwise size expressions ruled out.
-- Parked: `082505c8` (channel selection, 24 of 123): the firmware enters the loop at the selection test at its bottom. `do ... while` with `&&`
-  or `&` ruled out.
+- Parked: `082505c8` (channel selection, 15 of 123): the comparisons stand behind the barrier of the early `return result`, ahead of the
+  loop, as if they were an inner loop's exit block. `int n = first(); while ((result < 0) & (n > 0)) { while (a && b) { if (...) result = 1;
+  break; } n = next(); }` gives the rest. An early return next to it gives 18, `do ... while` 22.
 - Parked: `08252178` (selects the data messages, 145 of 286): the firmware puts two error exits in front of the inner loop and keeps `found` in
   `r10`. Manual inlining, `return` against `break` and ternaries ruled out.
 - Parked: `082511e8` (combines events, 16 of 158): registers of the count, target and offset. Pointer target, `int` count, `memcpy`, `do ... while`
@@ -4061,7 +4062,7 @@ Parked functions, with the best attempt and what was ruled out:
   loads the unit before the first `mov #-1,r0`. Ruled out: early return, order of the target and length locals.
 - `082664bc` (`CTmcRouteList::copyMessages`): equal instructions; the lost messages and the bit of the first loop get each
   other's register pair. Ruled out: shared and separate locals, order of declaration, `continue`.
-- `08266d38` (TMC road expansion, close one road as a route segment): equal instructions; the open road gets r10 and its key r11,
+- `08266d38` (TMC road expansion, close one road as a route segment): 2, the zero high word of the divisor is loaded before `dmulu.l` instead of after it. In-place 64-bit statements (`scaled *= 2899; scaled /= d; ...`) and direct field reads settle the rest. Ruled out: inline helpers, declaration order, signedness, divisor locals, single flags.
   the firmware the other way round. The speed needs `unsigned long long scaled` set before the size test.
 - `08266e70` (TMC road expansion, move to a position): 335 of 339; the firmware walks the road keys with a spilled pointer in
   either loop. Ruled out: one or two key pointers, indexing.
@@ -4076,7 +4077,7 @@ Parked functions, with the best attempt and what was ruled out:
   tests the size bit in r5, ours uses r0 and r6, and it walks to the market with a pointer. The coded size needs its own variable.
 - `0826b148` (`CTmcRdsDriver`, request switch): equal count; the firmware loads the 1 of the
   header before the flag test. The flag is an `int` tested with `<= 0`. Ruled out: order of the header stores, a local for the 1, `switch`.
-- `0826e56c` (`CTmcServiceTable`, verify the chains): 3 off; with `bool isBad`, one shared `unsigned i` and three
+- `0826e56c` (`CTmcServiceTable`, verify the chains): 3 off, 27 as C; with `bool isBad`, one shared `unsigned i` and three
   `for (...; !isBad && i <= n; i++)` loops only an `extu.b` follows each negated call result, an `int` flag merges the loop
   conditions. Ruled out: inline negation helpers, `^ 1`, `& 1`, do-while, helpers that return `bool`.
 - `0826f300` (`xacBuildVectorTree`, collect the vectors at a node, then the null vectors, with two inline helpers): 1502 of 1506, frame equal,
@@ -4134,7 +4135,9 @@ Lines that differ in the best draft are in brackets.
 - Drafted without finding the cause: `08281754` (7), `0828b128`, `0828f8d4`,
   `0827e810` (9), `082754d0`, `08274558` (14), `082724a0` (17),
   `082721cc` (19), `08278cd0` (23), `08272548` (24), `0827fe84` (25), `08285f40` (26).
-- Further off: `082760bc` (32), `08278004` (36), `082743e8` (37), `0827e98c` (41), `082864f2` (43), `08271034` (55), `082725ec` (56), `0827a864` (104), `082757ec` (137), `0828c2cc` (150), `0827be2c` (207), `082740bc` (226, better as C++).
+- `08271034` (`xacInitBlockScan`, 23 of 94 with `-fno-gcse`, 27 without): the firmware builds the result in `r1` and copies it to `r0` at the end; ours goes
+  to `r0` or stays in a register from the first test. Ruled out: one result variable, early returns, an inline helper with returns.
+- Further off: `082760bc` (32), `08278004` (36), `082743e8` (37), `0827e98c` (41), `082864f2` (43), `082725ec` (56), `0827a864` (104), `082757ec` (137), `0828c2cc` (150), `0827be2c` (207), `082740bc` (226, better as C++).
 
 ## Navigation functions 0x829-0x82b (`nav/`)
 
@@ -4143,7 +4146,8 @@ Parked functions, each complete in logic; the differences are what is left after
 - `0829df80`: which of two globals sits in `r13`. 32 flag combinations.
 - `082b3f74`: register allocation only.
 - `082a1c28`: 46 lines, the address of the route list getter.
-- `08295fec`: `xor #1` on a member-pointer test.
+- `08295fec`: member-pointer test. Written out on a `{function, delta}` pair 4 are left (`mov r2,r0; and #1,r0` against `mov #1,r1; and r2,r1`); a real
+  member pointer gives `xor #1`, GCC 3.3 swaps registers (12).
 - `082afc48` (12, 121 of 123 instructions): the `!result` return is not merged: its
   test jumps over a `bra` to the epilogue with `add #12,r14` in its slot, ours shares the label of the other returns; the length
   reader and the y coordinate then swap `r10` and `r11`. One result variable, combined conditions and nested forms change nothing.
