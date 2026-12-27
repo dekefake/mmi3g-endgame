@@ -98,6 +98,10 @@ compile() {
     "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore "${qnxdefs[@]}" -I"$(dirname "$path")" "${cflags[@]}" "$@" \
         -S -o "$to" "$path"
 }
+awk '$1=="objend" {for (i = 2; i <= NF; i++) print $i}' "$cobjects" > objend.txt
+awk '$1=="section" && ($2==".ctors" || $2==".dtors") {at[substr($2, 2)] = strtonum("0x" $3)}
+    $1=="ctors" || $1=="dtors" {for (i = 2; i <= NF; i++) {printf "%s .%s %08x\n", $i, $1, at[$1]; at[$1] += 4}}' \
+    "$link" "$cobjects" > initfini.txt
 split_source() {
     local src=$1 base n o a args
     base=$(echo "${1%.*}" | tr / _)
@@ -107,11 +111,18 @@ split_source() {
     mv "cs/$base.s" "cs/$base.shared.s"
     python3 -I "$root/tools/sharesyms.py" "$layout.shared" "$src" "cs/$base.shared.s" "cs/$base.syms" $rodata "cs/$base.s"
     : > "cs/$base.syms"
-    python3 -I "$root/tools/splitfuncs.py" --data=$rodata --lits="cs/$base.lits.s" "cs/$base.s" cs exports.txt \
-        names.link "cs/$base.syms" > "cs/$base.split"
+    python3 -I "$root/tools/splitfuncs.py" --data=$rodata --lits="cs/$base.lits.s" --objend=objend.txt "cs/$base.s" cs \
+        exports.txt names.link "cs/$base.syms" > "cs/$base.split"
+    awk 'NR==FNR {sec[$1]=$2; at[$1]=$3; next}
+        $3 in sec {
+            s = $2; sub(/o$/, "s", s)
+            printf "\t.section\t%s,\"aw\",@progbits\n\t.align 2\n\t.long\tFUN_%s\n", sec[$3], $3 >> s
+            $0 = $0 " " sec[$3] "=" at[$3]
+        } {print}' initfini.txt "cs/$base.split" > "cs/$base.placed"
+    mv "cs/$base.placed" "cs/$base.split"
     "${as[@]}" --isa=sh4 -o "cs/$base.lits.o" "cs/$base.lits.s"
     while read -r n o a; do
-        "${as[@]}" --isa=sh4 -o "$o" "${o%.o}.s"
+        "${as[@]}" --isa=sh4 --no-pad-sections -o "$o" "${o%.o}.s"
     done < "cs/$base.split"
     python3 -I "$root/tools/litplace.py" "$layout.literals" "cs/$base.lits" "cs/$base.lits.o" \
         $(awk '{print $2}' "cs/$base.split") > "cs/$base.bind"
@@ -136,7 +147,7 @@ cat cs/*.split /dev/null > cplace.txt
 dup=$(awk '{print $3}' cplace.txt | sort | uniq -d)
 [ -z "$dup" ] || { echo "defined in two sources:" $dup >&2; exit 1; }
 while read -r addr src sections flags; do
-    case $addr in ''|'#'*|split) continue ;; esac
+    case $addr in ''|'#'*|split|objend|ctors|dtors) continue ;; esac
     compile "${src//\$GCC_3_3_QNX_SRC/$GCC_3_3_QNX_SRC}" "c/c_$addr.s" "$flags"
     "${as[@]}" --isa=sh4 -o "c/c_$addr.o" "c/c_$addr.s"
     sh4-unknown-linux-gnu-objcopy -R .comment -R .ident -W __cxa_pure_virtual "c/c_$addr.o"
