@@ -12,6 +12,7 @@
 #include "res_error.h"
 #include "res_filedef.h"
 #include "tool.h"
+#include "tool_crc.h"
 #include "tool_dbc.h"
 #include "tool_persistency.h"
 
@@ -284,6 +285,262 @@ int res_filedef_check_unclean(res_filedef_t *def)
         free(dir);
     }
     return 0;
+}
+
+typedef struct res_filedef_bag {
+    long long reserved;
+    long long done;
+    long long size;
+    int crc;
+    md5_state_t md5;
+    char path[0x104];
+} res_filedef_bag_t;
+
+int res_filedef_check_integrity(res_filedef_t *def, int checks)
+{
+    res_process_t process;
+    res_filedef_bag_t bag;
+    unsigned char *buf = NULL;
+    char *path = NULL;
+    char *dir;
+    char *checkpoint = NULL;
+    int ret = 0;
+    int fd = 0;
+    int check_crc = 0;
+    int check_md5 = 0;
+
+    if (RES_BADOBJ(def))
+        return -22;
+    memset(&bag, 0, sizeof(bag));
+    dir = strdup(def->path);
+    if (dir != NULL && ret == 0) {
+        char *parent = dirname(dir);
+
+        path = lvm_join_path(parent, def->config.target);
+        checkpoint = lvm_join_path(parent, "lvm.checkpoint");
+        if (checkpoint == NULL || path == NULL) {
+            LVM_TRACE(LVM_LOG_ERROR, 1194, "Error, could not allocate path names\n");
+            ret = -8;
+        }
+    } else {
+        LVM_TRACE(LVM_LOG_ERROR, 1200, "Error, could not copy path name\n");
+        ret = -8;
+    }
+    if (ret == 0) {
+        res_env_process_init(&process, "CHECKFILE", 102);
+        res_env_process_start(&process, path);
+        res_env_process_next(&process);
+        buf = malloc(0x8000);
+        if (buf == NULL) {
+            LVM_TRACE(LVM_LOG_ERROR, 1218, "Could not allocate check buffer\n");
+            ret = -8;
+        }
+    }
+    if (ret == 0) {
+        struct stat st;
+
+        if (stat(path, &st) != 0 && S_ISLNK(st.st_mode)) {
+            LVM_TRACE(LVM_LOG_ERROR, 1232, "Attempt to use symlink %s\n", path);
+            ret = -10;
+        }
+    }
+    if (ret == 0) {
+        fd = open(path, O_RDONLY);
+        if (fd == -1) {
+            LVM_TRACE(LVM_LOG_ERROR, 1250, "Could not open file %s\n", path);
+            ret = -19;
+        }
+    }
+    if (ret == 0) {
+        ret = res_filedef_check_unclean(def);
+        if (ret != 0) {
+            LVM_TRACE(LVM_LOG_ERROR, 1261, "File definition is unclean!\n");
+            ret = -16;
+        }
+    }
+    if (ret == 0) {
+        struct stat st;
+
+        if (stat(checkpoint, &st) == 0) {
+            LVM_TRACE(LVM_LOG_ERROR, 1275, "File %s exists, definition unclean\n", checkpoint);
+            ret = -16;
+        }
+    }
+    if (ret == 0) {
+        long long size = lseek64(fd, 0, SEEK_END);
+
+        if (def->config.size != size) {
+            LVM_TRACE(LVM_LOG_ERROR, 1285, "File size mismatch\n");
+            ret = -16;
+        }
+        if (ret == 0 && res_env_test_global(0x100) == 0 && (lvm_has_suffix(path, ".DB") || lvm_has_suffix(path, ".db"))) {
+            char magic[4] = { 0xa5, 0xb6, 0xc7, 0xd8 };
+
+            if (lseek(fd, 20, SEEK_SET) != 20 || tool_assisted_read(fd, 4, magic) != 4 || memcmp(magic, "FLDB", 4) != 0) {
+                LVM_TRACE(LVM_LOG_ERROR, 1315, "Failed to validate .DB file header. Got '%c%c%c%c'\n", magic[0], magic[1], magic[2], magic[3]);
+                ret = -16;
+            }
+        }
+        if (ret == 0) {
+            if (tool_persistency_get_file_bag("integrity_check", path, def->config.size, (char *)&bag, sizeof(bag)) != 0) {
+                LVM_TRACE(LVM_LOG_ERROR, 1334, "Starting new check bag\n");
+                memset(&bag, 0, sizeof(bag));
+                strncpy(bag.path, path, 0xfe);
+                bag.size = size;
+                md5_init(&bag.md5);
+            } else {
+                if (bag.size != size) {
+                    LVM_TRACE(LVM_LOG_ERROR, 1350, "File size changed (was: %llu, is: %llu)!\n", bag.size, size);
+                    ret = -16;
+                }
+                if (strcmp(bag.path, path) != 0) {
+                    LVM_TRACE(LVM_LOG_ERROR, 1359, "Check bag belongs to other file (%s)!\n", bag.path);
+                    ret = -16;
+                    tool_persistency_kill_file_bag("integrity_check", path, def->config.size);
+                }
+            }
+        }
+    }
+    if (ret == 0) {
+        int crc = strtol(def->config.reserved, NULL, 16);
+
+        if (def->config.reserved[0] != '\0')
+            check_crc = 1;
+        if (def->config.check[0] != '\0')
+            check_md5 = 1;
+        if (!(checks & 2))
+            check_crc = 0;
+        if (!(checks & 1))
+            check_md5 = 0;
+        if (check_crc || check_md5) {
+            long long left;
+            long long remaining;
+            long long total;
+            int last;
+            long long done;
+            int percent;
+            int n;
+            int chunk;
+
+            remaining = left = bag.size - bag.done;
+            LVM_TRACE(LVM_LOG_ERROR, 1398, "Checking md5 of file %s\n", path);
+            LVM_TRACE(LVM_LOG_ERROR, 1400, "overall data left: %lld\n", remaining);
+            if (res_env_get_limit() != 0xffffffff && (long long)res_env_get_limit() < left)
+                left = res_env_get_limit();
+            total = left;
+            LVM_TRACE(LVM_LOG_ERROR, 1410, "bytes to check during this run: %lld\n", left);
+            if (bag.done == lseek64(fd, bag.done, SEEK_SET)) {
+                percent = 0;
+                done = 0;
+                while (left > 0) {
+                    chunk = 0x8000;
+                    if (left < chunk)
+                        chunk = left;
+                    n = tool_assisted_read(fd, chunk, buf);
+                    if (n < 0)
+                        ret = -18;
+                    last = percent;
+                    percent = (total / 100 != 0) ? done / (total / 100) : done;
+                    if (last != percent)
+                        res_env_process_next(&process);
+                    if (n == 0) {
+                        LVM_TRACE(LVM_LOG_ERROR, 1446, "File appears to be too short (size: %lld, read: %lld, remain %lld)\n", done, bag.size, left);
+                        ret = -16;
+                        break;
+                    }
+                    if (ret != 0)
+                        break;
+                    if (check_crc)
+                        tool_crc_update(&bag.crc, (int *)buf, n);
+                    if (check_md5)
+                        md5_append(&bag.md5, buf, n);
+                    if (left < n)
+                        left = 0;
+                    else
+                        left -= n;
+                    if (remaining < n)
+                        remaining = 0;
+                    else
+                        remaining -= n;
+                    bag.done += n;
+                    done += n;
+                }
+            } else {
+                ret = -18;
+            }
+            tool_persistency_put_file_bag("integrity_check", path, def->config.size, (char *)&bag, sizeof(bag));
+            if (ret == 0 && remaining == 0) {
+                if (check_crc && bag.crc != crc) {
+                    LVM_TRACE(LVM_LOG_ERROR, 1492, "CRC32 misatch in file %s\n", path);
+                    ret = -16;
+                }
+                if (check_md5) {
+                    unsigned char md5[0x12] = { 0 };
+                    char hex[0x40] = { 0 };
+                    int i;
+
+                    md5_finish(&bag.md5, md5);
+                    for (i = 0; i < 16; i++) {
+                        char byte[3] = { 0 };
+
+                        sprintf(byte, "%02x", md5[i]);
+                        strcat(hex, byte);
+                    }
+                    strlwr(def->config.check);
+                    LVM_TRACE(LVM_LOG_ERROR, 1513, "Calculated md5: %s\n", hex);
+                    if (strcmp(hex, def->config.check) != 0) {
+                        LVM_TRACE(LVM_LOG_ERROR, 1518, "MD5 misatch (%s vs. %s)\n", hex, def->config.check);
+                        ret = -16;
+                    } else {
+                        LVM_TRACE(LVM_LOG_ERROR, 1524, "MD5 is matching file definition specification\n");
+                    }
+                }
+            }
+        }
+    }
+    if ((checks & 0x40) && ret == 0) {
+        if (def->config.digest_type != 'n' && def->config.digest_type != '\0' && def->config.digest_type != 'i' && def->config.digest_type != 'u') {
+            unsigned char areas[RES_DIGEST_MAX][0x12];
+            char *digests[RES_DIGEST_MAX];
+            int count = def->config.ndigests;
+            int i;
+            int j;
+            int k;
+
+            LVM_TRACE(LVM_LOG_ERROR, 1545, "There are %d check areas for this file.\n", count);
+            if (count > RES_DIGEST_MAX)
+                count = RES_DIGEST_MAX;
+            for (i = 0; i < count; i++)
+                digests[i] = (char *)areas[i];
+            for (i = 0; i < count; i++) {
+                char byte[3] = { 0 };
+
+                for (j = 0, k = 0; j < 32; j += 2) {
+                    byte[0] = def->config.digests[i][j];
+                    byte[1] = def->config.digests[i][j + 1];
+                    byte[2] = '\0';
+                    areas[i][k++] = strtol(byte, NULL, 16);
+                }
+            }
+            LVM_TRACE(LVM_LOG_ERROR, 1572, "type: %c, quantity: %d, areas: %d\n", def->config.digest_type, def->config.digest_blocks, def->config.ndigests);
+            if (def->config.digest_type == 'a')
+                ret = res_filedef_check_three_chunks(def, def->config.digest_blocks, def->config.ndigests, digests);
+            else
+                ret = res_filedef_check_partial_integrity(def, def->config.digest_type, def->config.digest_blocks, def->config.ndigests, digests);
+        }
+    }
+    if (path != NULL)
+        free(path);
+    if (dir != NULL)
+        free(dir);
+    if (checkpoint != NULL)
+        free(checkpoint);
+    if (buf != NULL)
+        free(buf);
+    if (fd != -1)
+        close(fd);
+    res_env_process_stop(&process, ret);
+    return ret;
 }
 
 int res_filedef_if_ctl(res_object_t *obj, int cmd, void *arg)

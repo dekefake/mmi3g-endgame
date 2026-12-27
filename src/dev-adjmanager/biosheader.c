@@ -15,13 +15,13 @@ int readBiosHeaderCrc(void)
     if (verbose > 1)
         printf("** read_BiosHeaderCRC: Search MagigPattern using DEFs \n");
     for (value = flashSize - sectorSize; value != 0; value -= sectorSize) {
-        if (flashRawIo(0, FLASH_READ, value, sizeof(magic), magic) != 0)
+        if (flashRawIo(0, FLASH_READ, value, sizeof(magic), (unsigned)magic) != 0)
             return ADJ_FLASH_ERROR;
         if (memcmp(BIOS_MAGIC, magic, sizeof(magic)) == 0) {
             biosFlash = value;
             break;
         }
-        if (flashRawIo(0, FLASH_READ, value + 16, sizeof(magic), magic) != 0)
+        if (flashRawIo(0, FLASH_READ, value + 16, sizeof(magic), (unsigned)magic) != 0)
             return ADJ_FLASH_ERROR;
         if (memcmp(BIOS_MAGIC, magic, sizeof(magic)) == 0) {
             biosFlash = value + 16;
@@ -35,7 +35,7 @@ int readBiosHeaderCrc(void)
     }
     if (verbose > 1)
         printf("** read_BiosHeaderCRC: BiosBlock found at         0x%08X \n", (unsigned)biosFlash);
-    if (flashRawIo(0, FLASH_READ, biosFlash, sizeof(biosRam), &biosRam) != 0)
+    if (flashRawIo(0, FLASH_READ, biosFlash, sizeof(biosRam), (unsigned)&biosRam) != 0)
         return ADJ_FLASH_ERROR;
     if (verbose > 1)
         printf("** read_BiosHeaderCRC: read in bios header ready \n");
@@ -52,12 +52,12 @@ int readBiosHeaderCrc(void)
     if (buf == NULL)
         return ADJ_NO_HEADER;
     value = 24;
-    if (flashRawIo(0, FLASH_READ, biosFlash, 24, buf) != 0) {
+    if (flashRawIo(0, FLASH_READ, biosFlash, 24, (unsigned)buf) != 0) {
         free(buf);
         return ADJ_FLASH_ERROR;
     }
     stored = end - biosFlash - 40;
-    if (flashRawIo(0, FLASH_READ, biosFlash + 40, stored, buf + value) != 0) {
+    if (flashRawIo(0, FLASH_READ, biosFlash + 40, stored, (unsigned)(buf + value)) != 0) {
         free(buf);
         return ADJ_FLASH_ERROR;
     }
@@ -65,7 +65,7 @@ int readBiosHeaderCrc(void)
         free(buf);
         return ADJ_FAILED;
     }
-    if (flashRawIo(0, FLASH_READ, end, sizeof(stored), &stored) != 0) {
+    if (flashRawIo(0, FLASH_READ, end, sizeof(stored), (unsigned)&stored) != 0) {
         free(buf);
         return ADJ_FLASH_ERROR;
     }

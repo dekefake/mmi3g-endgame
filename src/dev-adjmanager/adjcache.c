@@ -42,7 +42,7 @@ int adjustCacheRead(int reread)
               "dev-adjmanager.c", 1381);
         return 1;
     }
-    if (flashRawIo(0, FLASH_READ, start, length, cache) != 0) {
+    if (flashRawIo(0, FLASH_READ, start, length, (unsigned)cache) != 0) {
         slogf(SLOG_ERROR, TRACE_ERROR, "%s: flashrd_err caching adj data [%s:%d] ", progname,
               "dev-adjmanager.c", 1389);
         return 1;

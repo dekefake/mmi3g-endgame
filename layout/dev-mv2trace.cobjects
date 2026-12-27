@@ -52,6 +52,7 @@ split src/dev-mv2trace/fillAddress.cc
 split src/dev-mv2trace/listClear.cc
 split src/dev-mv2trace/clientRead.cc
 split src/dev-mv2trace/serverRun.cc
+split src/dev-mv2trace/serverListen.cc
 split src/dev-mv2trace/traceOptions.cc
 split src/dev-mv2trace/socketAccept.cc
 split src/dev-mv2trace/serverCommand.cc
@@ -59,6 +60,7 @@ split src/dev-mv2trace/hb/CHBSemaphore.cc
 split src/dev-mv2trace/traceSend.cc
 split src/dev-mv2trace/messageReceive.cc
 split src/dev-mv2trace/messagePost.cc
+split src/dev-mv2trace/hbTraceFile.cc
 0804d1a0 libgcc34:movstr_i4
 0804d200 libgcc34:sdivsi3_i4
 0804d210 libgcc34:udivsi3_i4

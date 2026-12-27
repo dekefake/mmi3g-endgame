@@ -26,7 +26,7 @@ int bcGetBiosPacketInfo(char *info)
         strcpy(info, text);
         return ADJ_NO_HEADER;
     }
-    if (flashRawIo(0, FLASH_READ, i + 96, sizeof(text), text) != 0) {
+    if (flashRawIo(0, FLASH_READ, i + 96, sizeof(text), (unsigned)text) != 0) {
         if (verbose > 1)
             printf("** bcGetBiosPacketInfo: error - reading info header from flash \n");
         strcpy(text, "error reading BiosPacketInfo from Flash");

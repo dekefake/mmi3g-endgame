@@ -15646,3 +15646,31 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   another zero. A plain `unsigned` that is only stored to the struct at the end lets that test reuse the variable itself.
   The other way round, a result kept in a frame slot and read after the destructors is the struct.
   (`CPNavDBChecker::errorBits`, 34 to 0)
+- **A loop's exit test copied to its entry, but its addresses not shared through new pseudos** (ours has a second register for each address, the firmware one
+  for the whole function): cse1's `cse_around_loop` ran. It is skipped when cse folds a jump in the block that ends the loop: `while (*p != v && retries < 3)`
+  whose body returns on `retries > 2`. The second test leaves no code (dev-adjmanager's `flashRawIo`, 2117 to 160).
+- **One variable for a loop counter in some loops, another in the rest**: list per loop which register holds the counter and which the timeout, and give the
+  same register the same variable, even where the names then swap (`flashRawIo`, 160 to 6).
+- **Two call addresses of equal priority in each other's register**: global alloc truncates the priority to an integer and breaks the tie by pseudo number, which gcse
+  gives in bucket order. Hash of a `symbol_ref` in GCC 3.4: `h = 0; h += (h << 7) + c` per character, plus `81 << 7`, modulo the table size (insns / 4, odd). Compute
+  the sizes that give the wanted order, then reach one with what survives until gcse without leaving code: `= 0` initialisers and result variables (`int status = fclose(fp)`).
+- **Copies of a string or address loaded twice, call-saved registers local to one arm, dead tests**: an inline helper with constant arguments (`handler`, `offset`, `signal`
+  all 0) whose arms fold after gcse. Look for the caller's fuller version in another binary (`hbTraceFile`, MMI3GApplication) before inventing dead arms.
+- A big `switch` under `-frename-registers`: regrename walks the blocks in source order and takes the least recently used
+  register, so replaying that against the firmware's registers gives the order of the `case` bodies. Score an order per
+  `case`, not as a whole, and extend it from the front. A `case` that only fits in one place may be standing in for its
+  reloads: reload picks spill registers in rotation, and two tails merge only when both picked the same one
+  (`res_package_if_ctl`: `WRITE_ENABLE` belonged behind the next `case`).
+- A local declared in a `case`'s own block gets another pseudo number than the function's, which decides ties in global
+  allocation.
+- Registers regrename left alone (merged tails) show reload's rotation: write down the register of each spilled variable's stores in source order. A step
+  that is missing at the start of a `case` usually means an arm stands elsewhere: `if (ok) { ... } else status = EINVAL;` instead of the early `EINVAL`
+  (`io_devctl_starter`).
+- A loop's entry test against another variable that is also 0: cse1 keeps the register whose last mention in the function comes later. Declare the counter
+  for the whole function and use it in a later `case` too; web splits it again.
+- `i = 0` at the head of an outer loop's body instead of in the inner `for` lengthens its life and so lowers its allocation priority
+  (`io_devctl_starter`, 47 to 3). `p = dcp->list;` ahead of a loop puts the base load in front of the hoisted constants.
+- `x = c ? a : b` and `x = b; if (c) x = a;` build different pseudos: the ternary's arms go to a temporary first, so `x` keeps its register and the temporary
+  gets one of its own. Try it whenever a "new value" sits in another register than the variable (`res_filedef_check_integrity`, 1194 to 456). The reverse for a
+  clamp: `chunk = MAX; if (left < chunk) chunk = left;` with an `int` chunk is not the `min` macro, which becomes a `MIN_EXPR` (446 to 0).
+- A draft with a test the firmware does not have hides the other gains: score every variant with and without it.
