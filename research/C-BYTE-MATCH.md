@@ -14757,3 +14757,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A spilled address read back from its slot where the original still has it in the register**, in a chain of compares: read that field through an inline
   getter on both sides (`hourOf(&mGps) == hourOf(g)`), which loads the first value before it forms the second address. One
   zero register for the `short` stores and another for the `int` ones: `a = b = c = 0;` (ndr's `CGpsCheck::Set2`, 121 to 0).
+- **Two tails that differ only in where one argument is loaded, or an argument move hoisted into the first path's branch**: the source has one tail. Crossjumping
+  would have merged two, bb-reorder copies one (`a = ns;` on the fallback path and a single `return a / div;`, ndr's `getTime`, 39 to 0).

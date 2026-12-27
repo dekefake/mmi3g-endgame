@@ -402,11 +402,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the attribute parameter (12-byte frame, ours 8). `int cnt = n;` ahead of the first `size()` call gives the raw arm's order. The
   parameter gets its own slot when it is copied to a local and a label joins behind the null tests (`int bad = 0; if (...) bad = 1; if
   (bad) return -1;`), but then the raw arm moves inline and `off` is spilled too; references and accessors tried.
-- `getTime` (`0x804370c`, qtime `nsec` divided, `ClockTime_r` fallback; draft `src/ndr/park/getTime.cc`): 39 of 72,
-  5 lines, all order. The original has no `mov #0,r7` moved up into the first `bt.s` slot and loads `ns` before the
-  zero in the second call. `-fno-if-conversion2` leaves 2 of 72 (the load order), `-fno-crossjumping` only the merged
-  epilogue: the epilogue has to be in both division blocks when sched2 runs. Division, result and inline-helper
-  forms tried.
 - `GpsNormalizer::navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
   keeps the largest residual instead of vdev-flexgps' median and counts `m_satCount` per channel): block order
   and every instruction of the loop match when each quality byte goes through an `int` local (with `-funswitch-loops`). Left: the
