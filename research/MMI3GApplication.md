@@ -4263,7 +4263,7 @@ Parked functions, each complete in logic; the differences are what is left after
 Differences are the number of instructions of the best draft that differ.
 
 - Order or scheduling only: `08cb03a4` 2, `08cb8a7c` route matcher constructor (one store) 1, `08cb9370` getElementFromReference
-  (`extu.w` one instruction early) 2, `08cb1600` read 3, `08cbead4` 3, `08cb54d8` init_nach_laden 4, `08cd1eac` setValue (copy of
+  (`extu.w` one instruction early) 2, `08cb1600` read 3, `08cb54d8` init_nach_laden 4, `08cd1eac` setValue (copy of
   `this` later) 4, `08cc7830` restart 4, `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
   getDistance 5, `08cc4b38` reAlloc 9, `08cc11d4` converted route constructor 12, `08cba878`
   knot killer constructor (argument loads earlier) 14. Statement orders were searched.
@@ -4273,8 +4273,8 @@ Differences are the number of instructions of the best draft that differ.
   skipRawRouteElementsByCoordBoundings (r11/r12, `this` and the raw route) 23, `08cd50e0` getRangeTexts (r1/r3) 7, `08ccbf38` countTexts
   (result in r2) 9, `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48, `08cce738` findText (r10-r12) 14. Declaration
   order, extra locals and `*const` were tried.
-- `08cbef74`, `08cbf0d0` (7 each), `08cbf1c8` 10, `08cc3b1c` 13: MRD object constructor, Destroy and GetObjects; the empty pointer
-  temporaries land in other stack slots.
+- `08cbf1c8` (`CGdbMrdObject::GetObjects`): written like `CGdbMrdRoot::GetObjects`, only `r10`-`r12` are permuted (trace context, `type`,
+  `amount`; ours has the context in `r12`). Ruled out: index local, helper forms of both tests.
 - `08cce1a4` getCodes 7: the flag that ends the loop is tested again after `next()`; a `bool` helper gives the second test but not
   the filled delay slots.
 - `08cceb48` iterator seek 40: only the place of the two failure blocks, which the firmware has between the two ways the cursor is null.
@@ -4289,7 +4289,7 @@ Differences are the number of instructions of the best draft that differ.
   result variable folded in ours. `08cd2e80` readNames 94: `last` kept in r14.
 - Further away, structure right: `08ccda44` 12, `08cd524c` 7, `08cd324c` 7, `08cc4e78` 16, `08ccc38c` 21,
   `08cc7440` 26, `08cd14a0` 28, `08cb27dc` 8, `08cb0964` loadDirectory 19, `08cb16a8` read_prelude 20, `08cb56dc` 41,
-  `08cb4fd4` 102, `08cbbc40` Reset 15, `08cbeb68` 10, `08cbdf60` 25, `08cbc0a0` copyFrom 39, `08cbb404` addCallback 56,
+  `08cb4fd4` 102, `08cbbc40` Reset 15, `08cbc0a0` copyFrom 39, `08cbb404` addCallback 56,
   `08cbc5c8` 110.
 - `08cdc57c` addCode 22: the first four value bytes stay in r8 next to the 64-bit code in r9/r10; ours reuses r8. `08cdc840` findJoined
   119: `text` is spilled in the firmware and stays in r14 in ours.

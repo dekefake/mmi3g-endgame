@@ -225,3 +225,38 @@ unsigned CGdbMrdRoot::GetObjects(unsigned type, CGdbMrdObjectPointer *objects, u
         m_trips[index]->GetObjects(type, objects, maximumAmount, amount);
     return 0;
 }
+
+void CGdbMrdRoot::Create(CGdb *gdb, CGdbMrdObjectPointer &root, unsigned char navId)
+{
+    CGnTraceNull trace;
+    root.clear();
+    CGdbMrdRoot *object = new (gdb->getManagement(), 0) CGdbMrdRoot;
+    if (object) {
+        object->m_gdb = gdb;
+        object->m_identifier = CRouteIdentifier(navId);
+        object->m_index = 0;
+        object->m_state = StateIdle;
+        object->m_change.m_flags = 32;
+        object->m_change.m_offset = 0;
+        
+        for (unsigned index = 0; index < MaximumTripAmount; index++)
+            object->m_trips[index] = CGdbMrdObjectPointer();
+        object->m_tripAmount = 0;
+        root.set(object);
+    }
+}
+
+void CGdbMrdRoot::Destroy()
+{
+    CGnTraceNull trace;
+    m_state = StateDestroyed;
+    while (m_tripAmount) {
+        m_trips[m_tripAmount - 1]->Destroy();
+        m_trips[--m_tripAmount] = CGdbMrdObjectPointer();
+    }
+    m_gdb = 0;
+    m_identifier = CRouteIdentifier();
+    m_index = 0;
+    m_change.m_flags = 0;
+    m_change.m_offset = 0;
+}

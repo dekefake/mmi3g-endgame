@@ -273,3 +273,27 @@ unsigned CGdbMrdTrip::GetObjects(unsigned type, CGdbMrdObjectPointer *objects, u
         m_ways[index]->GetObjects(type, objects, maximumAmount, amount);
     return 0;
 }
+
+extern const CGnTraceContext traceDestroy __asm__("d_09826e04");
+extern const char s_text[] __asm__("s_09826ad8");
+
+void CGdbMrdTrip::Destroy()
+{
+    CGnTraceScope trace(&traceDestroy);
+    m_state = StateDestroyed;
+    while (m_wayAmount) {
+        if (m_ways[m_wayAmount - 1].isValid())
+            m_ways[m_wayAmount - 1]->Destroy();
+        else
+            GN_TRACE(&traceDestroy, GnError, (s_text, m_wayAmount - 1));
+        m_ways[--m_wayAmount] = CGdbMrdObjectPointer();
+    }
+    m_currentWay = -1;
+    m_gdb = 0;
+    m_identifier = CRouteIdentifier();
+    m_index = 0;
+    m_change.m_flags = 0;
+    m_change.m_offset = 0;
+    m_root = CGdbMrdObjectPointer();
+    
+}

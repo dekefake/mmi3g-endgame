@@ -13526,3 +13526,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   inline function returning `int`, and `a == x || a == -1` as one such function (fold makes it a non-short-circuit OR of plain locals). A constant passed
   to the function as a parameter is shared with other uses of the same value (`mov #-1` in the branch's delay slot); written inside the function it is
   not (`CGdbMrdRoot::GetObjects`).
+
+- **First of a row of zero stores issued early, ahead of a neighbouring member's store**: the row is an array (`int m_ids[4]`), not separate members.
+  Element stores through different base registers (`@(32,r8)`, `@(4,r1)`) count as dependent in sched2, member stores do not; one wrong layout
+  kept six functions of the class family a few instructions off (`CRouteIdentifier`).
