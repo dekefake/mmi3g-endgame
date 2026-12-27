@@ -2361,11 +2361,6 @@ blocks go to FILE as global `__lit_` labels, `.gnu.linkonce.r`/`.d` blocks (temp
 firmware pool word at the same offset holds, after checking the literal's bytes there. Names a static libc object or
 libgcc defines (`slogf`) go to `cplace.py --real` so the final link resolves them.
 
-To stop reading the firmware for the data of such a build (MMI3GEmergencyApp), list the literals' addresses per function in
-`layout/<name>.literals`: `tools/litplace.py` then binds them without the file, and `tools/sharedata.py` links the
-literals and every table, variable and vtable a source defines at an address of the map as objects of their own. Assemble them with
-`--no-pad-sections`. `ctors`/`dtors` lines in the cobjects list replace the pointer tables.
-
 A flex scanner's tables decode back to its rules: walk `yy_ec`, `yy_base`, `yy_def`, `yy_nxt`, `yy_chk` and `yy_accept` to list each
 state's transitions and rules, write the `.l` from that, and compare flex's output. flex 2.6.4 gives the tables of the
 2009 build (`yy_acclist` means `%option reject`). A CRC table is its polynomial: entry 1 (shift left) or 128 (shift right).
@@ -2629,6 +2624,16 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
   In a binary built without `-ffunction-sections` (dev-irc) the gaps in `.text` tell the units apart: `0900` before a 4-aligned
   function ends an object, `0000` ends a `.gnu.linkonce` section without a pool inside one; `section` lines mark those.
   `shared` after a string keeps it in the mergeable section, `early` places the first strings a function uses.
+- **Sources of another component** (MMI3GEmergencyApp takes most of the HB framework from ircCtrl, srv_drivehandler, dev-mv2trace,
+  dev-irc and MMI3GApplication): `layout/<name>.shared` lists per file the functions to take (`defines`) and the address here
+  of every name they use, `names <dir>` for a whole component. `tools/sharesyms.py` renames GCC's output with it before
+  `regroup.py`; shared data becomes weak, so a definition in the binary's own sources (`names <dir> own`) wins. Take a function from the
+  file with the original class and member names if there is one. A string that names the process or a build is the
+  binary's own.
+- **Functions with the same code** (`start` and `stop` of a small class) cannot be told apart by their bytes; the
+  vtable slot shows which is which. When a vtable differs from the file, correct the map or the class (a function that is not virtual, or
+  not pure) before anything else.
+- `again` in `objects.txt` is for a string that is in one object twice, `file` for an object that is built separately (zlib).
 - **Strings a header declares** go in a source of their own (`strings.cc`): defined where they are used, GCC folds
   `extern const char x[]` into a literal. Strings of dropped functions are in `droppedStrings.cc`.
 - **this-adjusting thunks** come from classes with a second base (`thunks.cc`); GCC 3.4.4 crashes on one unless an ordinary function

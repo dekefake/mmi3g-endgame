@@ -10,7 +10,8 @@ hb_compile() {
         case $f in
             -gcc=2.95) cc=$GCC_2_95_3/gcc ;;
             -gcc=q3.3) cc=$GCC_3_3_QNX/gcc ;;
-            -gcc=3.4) ;;
+            -gcc=sjlj) cc=$GCC_3_4_4_SJLJ/gcc ;;
+            -gcc=3.4|-qnx) ;;
             -I\$GCC_3_3_QNX_SRC/*) incs+=("-I$GCC_3_3_QNX_SRC/${f#-I\$GCC_3_3_QNX_SRC/}") ;;
             -I\$CC/*) incs+=("-I$cc/${f#-I\$CC/}") ;;
             -I*) incs+=("-I$root/${f#-I}") ;;
@@ -19,7 +20,7 @@ hb_compile() {
     done
     incs+=(-I"$PWD")
     case $path in
-        *.cc) incs=(-nostdinc++ "${incs[@]}" -I"$QNX_INCLUDE/cpp/c" -I"$QNX_INCLUDE/cpp" -I"$QNX_INCLUDE") ;;
+        *.cc|*.cpp) incs=(-nostdinc++ "${incs[@]}" -I"$QNX_INCLUDE/cpp/c" -I"$QNX_INCLUDE/cpp" -I"$QNX_INCLUDE") ;;
         *) incs+=(-I"$QNX_INCLUDE" -D__LANGUAGE_C -D_LANGUAGE_C) ;;
     esac
     "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ \
