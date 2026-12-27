@@ -4737,8 +4737,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 ## SQL client (0x8f5a000-0x8f5fe72, `hb/CHBDms*`)
 
-- Parked `08f5e1f8` (`CHBDmsViewClient::update` of `hb/CHBDmsSqlClientView.h`): only the entry of the loop over the tables differs. The firmware
-  compares with a zero of its own (`mov #0,r2; cmp/ge r1,r2`) before it clears the counter in `r10`. 20 loop forms ruled out.
 
 ## Literature application, SDS lists (0x8f16000-0x8f24000, `lwt/`)
 
