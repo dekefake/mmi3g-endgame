@@ -5156,6 +5156,7 @@ split src/MMI3GApplication/hydra/CGGdbRouteControllerRequests.cc
 split src/MMI3GApplication/hydra/CGGdbRouteLists.cc
 split src/MMI3GApplication/hydra/GGdbServer.cc
 split src/MMI3GApplication/hydra/CGGdbCarPosController.cc
+split src/MMI3GApplication/hydra/CGGdbCarPosController_rawPosition.cc
 split src/MMI3GApplication/hydra/CGGdbPositionMatchingTask.cc
 split src/MMI3GApplication/hydra/CGGdbGetContainersInAreaTask.cc
 split src/MMI3GApplication/hydra/CGGdbGetSingleContainerTask.cc

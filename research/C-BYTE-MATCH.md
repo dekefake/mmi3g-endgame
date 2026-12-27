@@ -15239,3 +15239,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A member load made ahead of a jump table although one arm does not use it**: code hoisting needs the load in every arm, so the odd arm has
   an unused one. A plain unused local is deleted too early; `const int &state = object->getState();` (a reference to the returned value)
   survives until after hoisting and leaves nothing else behind.
+- **Results stored to a struct and also kept in spill slots for a later call** (a division's `long long` in 8 bytes): the helper writes through
+  an out parameter (`toPrecise(from, precise)`) member by member. A helper that returns the struct copies it whole, and cse no longer knows
+  the members.
