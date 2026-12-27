@@ -13532,3 +13532,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `regrename` runs before `bb-reorder` and picks the register unused for longest, so each case's registers depend on the cases
   before it in the source, whatever the layout. Rebuild the order greedily: try each remaining case at the next position and
   keep the one whose own block matches with no register difference (`CCommandProcessor::processCreate` of ndr, 25 cases).
+- `-funswitch-loops` can move blocks in a function without any loop: with it `CDiagState::check` of ndr matched, without it the
+  shared tail joined another block. `-O3` sets it together with `-frename-registers` and `-fweb`, so try all three wherever
+  `-frename-registers` is known to be on.
