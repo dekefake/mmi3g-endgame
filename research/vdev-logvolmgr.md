@@ -56,4 +56,5 @@ mounts the navigation database packages. `make vdev-logvolmgr` links firmware as
   twice), and the rest follows from it: the epilogue's scratch (`r3`, ours `r9`), `DESTROY` (`i` in `r11`, the lookup's
   address in `r14`), `INSTALL`. In the recalculation's "Failed to bind" arm the firmware has `mov #3,r3` in the slot of
   the branch around the trace, ours has `stuff_delay_slot` there. Ruled out: every single move of one `case` from this
-  order (moving `LOCK` ahead of `4` fixes that chain and breaks 80 others).
+  order (moving `LOCK` ahead of `4` fixes that chain and breaks 80 others). Also ruled out: one statement added at any point ahead of
+  `case 4` (deleted compares, empty `asm`s that need one to five reloads, loop notes; 1300 variants) and 13 forms of each `state = 3`.
