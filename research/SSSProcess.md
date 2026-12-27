@@ -142,10 +142,6 @@ live length` from a `-dl -dg` dump.
   `if` and r7 in the second. Tried: a separate result variable, assignment orders, a 55 s permuter run, a `result` variable
   with one return in the search helper (37), a result variable for the final `best` only, copies of the helper's result in
   the caller in four forms, a hill-climb (all 28 or worse).
-- `GdmRes_LoadCode` (`080fd95c`): 35. After the string table's allocation the original tests r0, ours r10, and in the UTF-8
-  reader it keeps `b1` out of the `& 0x1f` and `& 0xf` results, which ours computes in place in r8. Tried: `const`,
-  parameters, byte types (`unsigned char` gives the masks and an extra `extu.b`), operand orders, helpers, a hill-climb over
-  statement and declaration orders (no gain on the 35 shape).
 - `prompterRegisterCallbacks` (`08054ee0`, `prompterCheckSystemcallConfiguration` inlined): 52; `err` r13, `ret` r12, the
   helper's result r11, configuration manager and name r10, component copy r9. Tried: declaration orders, `do while`, a
   permuter run, a hill-climb (no gain).

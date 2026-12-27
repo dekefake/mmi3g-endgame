@@ -1663,6 +1663,7 @@
 080fd6d4 src/SSSProcess/gdmres/GdmRes_FreeNumbers.c
 080fd6fc src/SSSProcess/gdmres/GdmRes_FreeCode.c
 080fd860 src/SSSProcess/gdmres/GdmRes_ReadHeader.c
+080fd95c src/SSSProcess/gdmres/GdmRes_LoadCode.c
 080fdfb4 src/SSSProcess/gdmres/GdmRes_ReadInfo.c
 080fdff4 src/SSSProcess/gdmres/GdmResHeap_Create.c
 080fe038 src/SSSProcess/gdmres/GdmResHeap_Destroy.c
