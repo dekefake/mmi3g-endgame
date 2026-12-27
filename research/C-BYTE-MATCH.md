@@ -13293,6 +13293,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **First load of a copied loop test in the wrong register** (`mov.l @r1,r1; mov r1,r3` against `mov.l @r1,r3; mov r3,r1`):
   `duplicate_loop_exit_test` renames registers used only in the test. `i < (p = global)->count` with `p` used in the body and
   set again in one arm of it keeps both copies in one register without moving the global's address out of the loop.
+  The second set can be dead, a `p = global;` after the call that may change it (`nav/dbmLoadingReduction.cc`).
 - **A switch tree root that no case list explains**: a case whose body is dead code (`case X: { int n = get(); break; }`) still
   counts as a node, while `case X: break;` is stripped, and an `enum` index balances by count, an `int` one by character cost.
   Work out from the original's root how many nodes each side lacks (`isdb/CISLitIteratorRecord.cc`).
@@ -14778,3 +14779,42 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - A register that dies twice in one block is left to global-alloc, which runs after local-alloc: `data = data + offset + step` (one
   statement, the sum goes through a temporary) gives the offset the lower register, `data += offset; data += step` gives it to
   `data`. Loading `data` ahead of the other operands lengthens its life and lowers its priority the same way.
+- **Large functions: fix them from the top.** Reload registers rotate, so one wrong spill or one pseudo with a different lifetime renames everything
+  after it. Compare with register names masked to find the structural spots, fix the first one, look again (`scoutExpandLabel`: 1700 lines to 0 this way).
+- **An odd argument register is still live at a call** (a limit kept in r6 up to `jsr`): the callee takes it as a parameter the prototype lacks.
+- **`&object` reloaded in the loop test and copied for the body** (`mov.w =off,r2; add r14,r2; mov r2,r1; add #68,r1; ... mov r2,r3`): the pointer is
+  assigned in the test, `for (k = 0; c = &crossing, k < c->m_count; k++)`; set twice, it is not moved out of the loop.
+- **A member of a large local addressed from its own base** (`mov.w =6900,r1; ... @(16,r1)`) instead of from the object: a macro on a pointer,
+  `(&crossing.m_road)->m_options`. C folds `&crossing.m_road` passed to an inline function into `&crossing + 12`.
+- **A field update after which another field of the same struct is read again**: the update is a bit-field store (`label->m_state = 4`), not `& ~mask | value`.
+- **`mov #-1` loaded blocks before the only `negc` that uses it**: an unused `const int isSet = value != 0;` in front of the test left its constant behind.
+- **Same register for short-lived values far apart, where the obvious one is free** (`turn` in r2, not r0): one variable declared outside both blocks.
+- **Two constants or loads swapped right after a call** can be a scheduling tie: a struct copy read through `&copy` in an inline function conflicts with
+  spill stores, the same member read directly does not. The copy needs its own nested block to share its stack slot.
+- **Exits ahead of a search loop skip the `tst` of the result, the exits of the loop do not** (`scoutJoinTraffic`): a flag set in every arm of the
+  `switch` and tested behind it (`isFound = 1; break; ... if (isFound) break;`). Jump bypassing removes the flag, but its path back into the loop hides
+  that the result is still 0. Initialise the flag once in front of the loop: a store per iteration changes the first reload register.
+- **`exts.b` on a value that can only be 0 or 1, tested in the same register before** (`mov.b @r1,r1; tst r1,r1; mov #1,r1; ... exts.b r1,r5`): one
+  variable starts as the tested flag and is then overwritten in both arms (`int end = s_isBackward; if (end) end = 1 ^ (last & 1); else end = last & 1;`).
+- **A 4-byte struct argument built with `memcpy` into a local and loaded from the frame**: the callee is declared with an `int` parameter here and gets
+  `*(int *)&copy`; passing the struct by value takes other registers for the whole function.
+- **A value starts at 0 and the same condition is tested again behind it** (`int detour = DETOUR_NONE; if (isLimited) ...` after two other
+  `if (isLimited)`, `scoutTurnCost`): the initialiser between the tests keeps the last one from being threaded into the one before. That moved the
+  allocation of a whole 2900-byte function; try the position of dead or early initialisers before the types.
+- **One result constant twice, once ahead of and once behind the only call of the other arm**: a negated conditional with the call first,
+  `if (a ? x < cost : cost > y) result = call(); else result = 1;`. The positive form, `&&`/`||` chains and early returns put both constants on one side.
+- **`add #-4,r15` for a stack argument in the delay slot of the branch of a clamp**: the clamp is a conditional expression inside the argument,
+  not a variable or an inline function in front of the call.
+- **The default arm of a `switch` reads a variable again that is known there, and its end jumps past tests that the other arms run into**
+  (`announceMain`): the arms set `isFound = 1` and the "default" stands behind the switch, `if (!isFound) { ... } else { tests }`. Jump bypassing sends
+  each arm to its side afterwards and the flag vanishes.
+- **`mov.w #1788,r8; add r8,r1; mov.l @(20,r1)` for a member at 1808, with r8 used again for a second object**: the plain member twice on one cse path.
+  A helper with an `&&` between the two accesses puts a label there and both become `mov.w #1808,r0; mov.l @(r0,rn)`; write the condition out.
+- **Two call-crossing registers swapped although all expressions agree**: compare `floor(log2(refs)) * refs / length` of both in the `lreg` dump and look
+  for a statement whose position moves one length, such as `status = 0;` ahead of the trace call instead of behind it.
+- **`tst r0,r0; subc r4,r4; not r4,r4; add #3,r4`** (`checkArrival`): `(isSilent == 0) + 2`. The ternary `isSilent ? 2 : 3` gives `movt; add #2`.
+- **A call-crossing register skips one that looks free** (a function address in r11 while r8 is only used later): the later value shares its variable
+  with an earlier short-lived one (`length = endDistance(); if (...) return; length = lengthFrom();`), whose copy is optimised out but still conflicts.
+- **`r0`/`r1` of a table lookup and the reload registers after it rotated** (`tmcDataWork`): count the pseudos that hold the table address in the
+  `lreg` dump. One used twice gets no register and is reloaded at each use; one used once is loaded next to its use. Which lookups share it is
+  decided by the source: a non-const local `known = table;` ahead of two loops shares it between them and not with the lookup before.

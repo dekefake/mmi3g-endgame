@@ -4292,6 +4292,8 @@ split src/MMI3GApplication/xaclib/xacLayers.c
 split src/MMI3GApplication/nav/CGpsRingQueue_nextManeuver.cc
 split src/MMI3GApplication/nav/CRouteCalculator_run.cc
 split src/MMI3GApplication/nav/CRGRouteScan.cc
+split src/MMI3GApplication/nav/CSPHNavAudiNG3Impl_navAppEvent.cc
+split src/MMI3GApplication/nav/CSPHNavAudiNG3Impl_navDevEvent.cc
 split src/MMI3GApplication/nav/CTtiFormatter.cc
 split src/MMI3GApplication/xaclib/xacTmcTables.c
 split src/MMI3GApplication/xaclib/xacTmcLocations.cc
@@ -4335,6 +4337,9 @@ split src/MMI3GApplication/hb/CHBWDogCheck.cc
 split src/MMI3GApplication/nav/CRGManeuver.cc
 split src/MMI3GApplication/nav/CRGRouteList.cc
 split src/MMI3GApplication/nav/CRGSegInfo.cc
+split src/MMI3GApplication/nav/announceMain.cc
+split src/MMI3GApplication/nav/arrivalCheck.cc
+split src/MMI3GApplication/nav/dbmLoadingReduction.cc
 split src/MMI3GApplication/nav/zfscScoutFlags.cc
 split src/MMI3GApplication/nav/zfscControl.cc
 split src/MMI3GApplication/nav/CRGIPD.cc
@@ -4876,6 +4881,8 @@ split src/MMI3GApplication/xaclib/xacNoTurns.c
 split src/MMI3GApplication/xaclib/xacLaneRecord.c
 split src/MMI3GApplication/xaclib/xacLaneLinks.c
 split src/MMI3GApplication/xaclib/xacCacheVector.cc
+split src/MMI3GApplication/navcore/scout/scoutExpandLabel.c
+split src/MMI3GApplication/navcore/scout/scoutJoinTraffic.c
 split src/MMI3GApplication/navcore/scout/scoutOpenLabel.cc
 split src/MMI3GApplication/nav/sendRouteAdvice.cc
 split src/MMI3GApplication/xaclib/xacNextVectorInArea.c
@@ -4894,6 +4901,7 @@ split src/MMI3GApplication/xaclib/xacCorrectionTable.c
 split src/MMI3GApplication/nav/scoutPathCopy.cc
 split src/MMI3GApplication/nav/CCdmLoaderThread.cc
 split src/MMI3GApplication/nav/CRouteListCalculator_highLevel.cc
+split src/MMI3GApplication/navcore/tmc/tmcDataWork.cc
 split src/MMI3GApplication/navcore/tmc/tmcDetailNames.c
 split src/MMI3GApplication/navcore/tmc/tmcScoutWork.cc
 split src/MMI3GApplication/nav/routeAdvice.cc
@@ -6679,6 +6687,7 @@ split src/MMI3GApplication/nav/CGPacketizerHandler.cc
 split src/MMI3GApplication/nav/CGPacketizerConnection.cc
 split src/MMI3GApplication/nav/CGMOSTSubSystem.cc
 split src/MMI3GApplication/nav/guidanceOutput.cc
+split src/MMI3GApplication/navcore/scout/scoutTurnCost.cc
 split src/MMI3GApplication/navcore/scout/scoutWeights.cc
 split src/MMI3GApplication/nav/maneuverSigns.cc
 split src/MMI3GApplication/nav/routeElementLoad.cc
