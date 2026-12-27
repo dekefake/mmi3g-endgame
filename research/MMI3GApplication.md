@@ -4139,8 +4139,6 @@ Lines that differ in the best draft are in brackets.
 - `0828fa38` (8): the original loads the limit before it saves `pr`. A `const` extern gives that order, but then swaps `r9` and `r10` (24).
   Pointer, reference and accessor forms and no local at all give one or the other.
 - `0828266c`, `082826f0` (10): `r9` and `r10` swapped.
-- `0827f8f4` (19), `082832c8`, `08283350` (20): the original has a separate last `return -1` block. A `result = -1` local gives 7 to 9 in the
-  last two; `switch`, `goto`, an inline predicate and `if`/`else` ruled out.
 - `08283580` (15): the chunk version is read again before its `> 8` compare. A `volatile` field and a pointer to the version ruled out.
 - `08282170` (37): 9 with `-fno-gcse`, so an accessor or another variable split is missing. `0828bd5c` (30): the last compare has two
   `mov #0` results; inline helpers are worse.
@@ -4150,7 +4148,7 @@ Lines that differ in the best draft are in brackets.
   float registers unmerged. `va_start` first, an inner scope and `-fno-optimize-sibling-calls` tried.
 - `0827735c` (189): decoder of coded names, an inline `short` function with the reader (20 bytes) and count of the caller; the original
   keeps the data pointer in `r4` and reads the number from `r5` throughout.
-- Drafted without finding the cause: `08281754` (7), `082798e8`, `0828b128`, `0828f8d4`,
+- Drafted without finding the cause: `08281754` (7), `0828b128`, `0828f8d4`,
   `0827e810` (9), `082754d0`, `08274558` (14), `082724a0` (17),
   `082721cc` (19), `08278cd0` (23), `08272548` (24), `0827fe84` (25), `08285f40` (26).
 - Further off: `082760bc` (32), `08278004` (36), `0828837c`, `082743e8` (37), `0827e98c` (41), `082864f2` (43), `08271034` (55), `082725ec` (56),

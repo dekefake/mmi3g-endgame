@@ -13538,3 +13538,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   address taken first, then `count++`, then the call (`nav/CRGManeuverCalc_sign.cc`).
 - **Two big-endian bytes read into the same two registers twice**: one `char` variable per byte, with `chunk++` steps, and `-fno-regmove` when
   the output pointer is copied instead of stepped (`xaclib/xacReadStructureHeader.c`).
+- **A last `mov #-1,r0` block of its own that ours loads in the delay slot of the test (`bt.s end; mov #-1,r0`)**: the block has more than one
+  predecessor, or if-conversion moves it. Give the function one shared `return -1` at its end that several tests fall through to
+  (`if (!a) trace(); else if (!b) trace(); else { ... return 0; } return -1;`, or `if (!f() && g()) return h(); return -1;`). An earlier
+  `bra end; mov #-1,r0` is no proof of an own `return`: reorg takes it from the shared block (`xaclib/xacReadNameInfo.c`, `xacSearchAreaName.c`).
