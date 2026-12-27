@@ -3755,7 +3755,8 @@ Parked functions, each complete in logic; the differences are what is left after
 Differences are the number of instructions of the best draft that differ.
 
 - Order or scheduling only: `08cb03a4` 2, `08cb8a7c` route matcher constructor (one store) 1, `08cb1600` read 3, `08cbead4` 3, `08cb54d8` init_nach_laden 4, `08cd1eac` setValue (copy of
-  `this` later) 4 (`const` on parameters tried), `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
+  `this` later) 4 (one `mov #0,r0` too many after the failed `parseNext`; the body behind `isValued` is an inlined
+  function with its own `this`, the search loop sets a `found` flag; `const` parameters and return forms tried), `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
   getDistance 5, `08cc4b38` reAlloc 9, `08cc11d4` converted route constructor 12, `08cba878`
   knot killer constructor (argument loads earlier) 14. Statement orders were searched.
 - `08cdf848`, `08cdf968` (`load` of `COrionIndexLoader` and `COrionContainerLoader`): one pair swapped, the firmware stores the context of the
@@ -3937,9 +3938,6 @@ Differences are the number of instructions of the best draft that differ.
 - Raw route (`CGdbRawRouteContent*.cc`):
   - `08ca2634` `CGTrailController::findRange` (-5 +5): the zero of the two flags is loaded into `r0` ahead of the trace scope's stores, ours
     into `r1` after them. Ruled out: order, type and position of the flags, a shared zero (also set before the trace scope), clearing helpers, an info pointer.
-  - `08ca85c4` `convertPosition` (-160 +176, mostly shifted pool offsets): `switch` on the source unit, inside it on the target unit, cases in the order
-    2, 1, 3, 4, 5, `goto done`, scale factors as `double` locals. The converted longitude is always in `r1` and the latitude in `r0`; from unit 3
-    the latitude comes first and each constant is loaded just before its use. Ruled out: temporaries per case or shared by all, literal factors, helpers.
   - `08e31b34` `CNavTripSegment::setValues` (-1 +2): our copy loop counts down from `count + 0` (`mov r2,r7; add #0,r7`), the firmware's
     from `count`. Ruled out: one or two index variables, unsigned index, `!=` and `<=` bounds, pointers, copy helpers, `do` loops.
   - `08e5a528` `CNavGrammarBuilder::addNumber` (-8 +8): only the registers of `number` (`r8`) and the quotient (`r10`) differ;

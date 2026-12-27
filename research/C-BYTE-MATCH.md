@@ -15269,3 +15269,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - `extu.b` missing in `(code ^ 1) & 1`: an inline helper that returns `int` and keeps the value in a `const unsigned long long`.
 - One field loaded as `@(r0,this)` with `add #n,r0` where its neighbours use a shared base: it was read through an inline getter that returns
   `const int &` (a getter that returns `int` gives the shared base; `CISLitIterator::restart`).
+- `this` copied to its saved register only after the first test: the body behind the test is an inlined function with its own `this` or object parameter.
+  A block of stores placed behind a loop: the loop sets a `found` flag and breaks, `if (!found) return 0;` follows.
+- `*x = (int)(a * k)` with the converted values in the wrong one of `r0` and `r1`, or constants loaded too early or too late: vary for each factor whether it is a
+  literal or a `double` local. In `convertPosition` only the latitude factor is a local, and only where it differs from the longitude factor.
