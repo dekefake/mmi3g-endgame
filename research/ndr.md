@@ -479,9 +479,9 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   branches out of `bt` range (`bf; bra`): `if (strlen(s) <= 0x3fff) { switch ... } else debugErr(...); return 1;` with 0x34 as the
   first case and `-fweb -funswitch-loops` gives that. Left are `this`/`t` in r12/r11 and the `strncpy` target, which the original
   forms again after `strlen`.
-  The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 205 of 217. The original lays the quoted and hex states
-  out of line behind `tst`/`cmp/eq #1` with the start state inline, and keeps `high` in r9 next to the `sscanf`
-  address in r10; `if` chains and a `switch` were tried.
+  The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 64 of 217 with the `switch` in the order 0, `default`, 1;
+  what differs is the high nibble arm (`mov #9,r1` in the slot of its branch, the shifted value stored through r5) and
+  registers. Regrename's picks want 1 before `default`, but then the argument test and the arm come out worse.
 - `CDrCore` (0x8081658-0x8081b04, C++; draft `src/ndr/park/drcore.cc`): a table of 256 channel pointers (`prev`
   buffer, length, counter, period) that delta-codes each log stream against the previous one. `drCoreRun`
   (0x8081658, `LogStream` from `logstream.c`) 168 of 256: the header length is set as `n = 2; if (nbits == 7) n =

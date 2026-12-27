@@ -22,64 +22,75 @@ int cfgEscape(struct CfgTokenizer *t, char *dst, char *src)
     if (src == 0 || dst == 0)
         return -1;
     while (*src != 0) {
-        if (state == 0) {
-            if (*src == '"')
-                return n;
-            *dst++ = *src++;
-            n++;
-        } else if (state == 1) {
-            c = *src;
-            if (c == ' ' || c == '\b') {
-                src++;
-                continue;
-            }
-            if (high) {
-                char v = hexValue(*src++);
-                if (v < 0)
+        switch (state) {
+            case 0: {
+                if (*src == '"')
                     return n;
-                if (*src == 0) {
-                    *dst = v;
-                    return n + 1;
-                }
-                *dst = v << 4;
-                high = 1 - high;
-            } else {
-                if (c < '0' || c > 'f')
-                    return n;
-                char v = hexValue(*src++);
-                if (v < 0)
-                    return n;
-                *dst++ += v;
-                high = 1 - high;
+                *dst++ = *src++;
                 n++;
+                break;
             }
-        } else {
-            c = *src;
-            if (c == '"')
-                state = 0;
-            else if (c == ' ' || c == '\b')
-                ;
-            else if (c == '0') {
-                if (src[1] == 'x' || src[1] == 'X') {
-                    src += 2;
-                    state = 1;
+            default: {
+                c = *src;
+                if (c == '"') {
+                    state = 0;
+                    src++;
+                } else if (c == ' ' || c == '\b') {
+                    src++;
+                    continue;
+                } else if (c == '0') {
+                    if (src[1] == 'x' || src[1] == 'X') {
+                        src += 2;
+                        state = 1;
+                        continue;
+                    }
+                    char v;
+                    if (sscanf(src, "%c", &v) == 1) {
+                        *dst = v;
+                        return 1;
+                    }
+                    return -1;
+                } else {
+                    char w;
+                    if (sscanf(src, "%c", &w) == 1) {
+                        *dst = w;
+                        return 1;
+                    }
+                    return -1;
+                }
+                break;
+            }
+            case 1: {
+                c = *src;
+                if (c == ' ' || c == '\b') {
+                    src++;
                     continue;
                 }
-                char v;
-                if (sscanf(src, "%c", &v) == 1) {
-                    *dst = v;
-                    return 1;
+                if (!high) {
+                    int v;
+                    if (*src < '0' || *src > 'f')
+                        return n;
+                    v = hexValue(*src++);
+                    if (v < 0)
+                        return n;
+                    *dst += v;
+                    dst++;
+                    high = 1 - high;
+                    n++;
+                } else {
+                    int v;
+                    v = hexValue(*src++);
+                    if (v < 0)
+                        return n;
+                    if (*src == 0) {
+                        *dst = v;
+                        return n + 1;
+                    }
+                    *dst = v << 4;
+                    high = 1 - high;
                 }
-                return -1;
-            } else {
-                char w[1];
-                if (sscanf(src, "%c", w) == 1) {
-                    *dst = w[0];
-                    return 1;
-                }
-                return -1;
+                break;
             }
-            src++;
         }
     }
     return n;
