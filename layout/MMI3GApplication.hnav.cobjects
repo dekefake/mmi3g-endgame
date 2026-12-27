@@ -10752,6 +10752,7 @@ split src/MMI3GApplication/xaclib/xacReadPoiRecord.c
 split src/MMI3GApplication/xaclib/xacGetTimeZone.c
 split src/MMI3GApplication/xaclib/xacGetVectorNames.c
 split src/MMI3GApplication/xaclib/xacGetParentName.c
+split src/MMI3GApplication/xaclib/xacGetTmcCodes.c
 split src/MMI3GApplication/mapviewer/CGMapStyleTrail.cc
 split src/MMI3GApplication/mapviewer/CGNamingTexturedInitializer.cc
 split src/MMI3GApplication/mapviewer/CGNamingText.cc

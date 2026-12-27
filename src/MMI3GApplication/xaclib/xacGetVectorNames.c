@@ -30,7 +30,7 @@ unsigned xacNameId(unsigned type, int area, int number) __asm__("FUN_082828dc");
 int xacTypeOf(int index, SXacVectorChunk *chunk) __asm__("FUN_08279ec8");
 int xacPartArea(int part) __asm__("FUN_08ea44f4");
 int xacPartPlace(int part) __asm__("FUN_08ea44cc");
-int xacGetLayerNames(int layer, int area, int place, int part, int letters, short size, short *count,
+int xacGetLayerNames(SXacGlobals *state, int area, int place, int part, int letters, short size, short *count,
                      unsigned *names, int *types) __asm__("FUN_082740bc");
 
 static inline int xacHasKind(unsigned kinds, int kind)
