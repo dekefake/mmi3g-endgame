@@ -437,3 +437,51 @@ int CInLVM::threadRun()
     }
     return 1;
 }
+
+int CInLVM::checkVersion(const char *name, const char *version)
+{
+    int force = 0;
+    int ok = 1;
+    lock(id());
+    CValue list(rootObject()->member(0x203b3)->value(-1));
+    unlock();
+    if (list.type() == 9) {
+        for (unsigned i = 0; i < (unsigned)list.toInt(); i++) {
+            CValue e = list.at(i);
+            if (e.type() == 10) {
+                char *s = (char *)e.payload();
+                if (strstr(s, name) != 0) {
+                    int len = strlen(s);
+                    char *eq = strchr(s, '=');
+                    if (eq != 0) {
+                        if (eq[-1] == '[' && s[len] == ']') {
+                            s[len] = 0;
+                            force = 1;
+                        }
+                        bool neg = eq[-1] == '!';
+                        long a = 0;
+                        unsigned long b = 0;
+                        unsigned long c = 0;
+                        if (sscanf(eq + 1, "%ld.%ld.%ld", &a, &b, &c) == 3) {
+                            long x = 0;
+                            unsigned long y = 0;
+                            unsigned long z = 0;
+                            if (sscanf(version, "%ld.%ld.%ld", &x, &y, &z) == 3) {
+                                ok = 0;
+                                if ((x == a && y >= b && z >= c && neg == 0) || force != 0)
+                                    ok = 1;
+                            }
+                        }
+                    } else {
+                        debugErr("CInLVM::checkVersion(): required list element is not a valid entry %s!\n", s);
+                    }
+                }
+            } else {
+                debugErr("CInLVM::checkVersion(): required list element is not a buffer!\n");
+            }
+        }
+    } else {
+        debugErr("CInLVM::checkVersion(): required list is not an array!\n");
+    }
+    return ok;
+}
