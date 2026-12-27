@@ -15755,3 +15755,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   block (`CTmcRoadExpansion::finish`: `mov #0,r7` two places later).
 - A null pointer argument kept in a call-saved register, used for the first loop test and then holding the loop's element address is one
   variable: `int *vector = 0; read(..., vector); for (...) { vector = &vectors[i]; ... }` (`readVectorIds`, 14 to 0).
+- **A constant in a call-saved register where ours gives that register to a parameter used later**: update_equiv_regs doubles the live length of a register that is
+  set once to a constant. The `-dl` list (`used N times across M insns`) shows how far it is off; the priority is `log2(N) * N / M`. An extra use further
+  down (`__asm__("" : : "r"(kind))` if no source form is found) turns it round. Fields of a local struct written directly, not through an inline helper's pointer,
+  let a parameter's stack load pass their stores (`CTmcLocationDecoder::getLocation`, 11 to 0).

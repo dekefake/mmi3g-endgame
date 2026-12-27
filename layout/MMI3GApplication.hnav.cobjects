@@ -11787,3 +11787,4 @@ split src/MMI3GApplication/nav/CPNavDBChecker_errorBits.cc
 split src/MMI3GApplication/nav/CRGManeuverCalc_smallRoundabout.cc
 split src/MMI3GApplication/xaclib/xacFindNeighbours.c
 split src/MMI3GApplication/nav/navVectorIds.cc
+split src/MMI3GApplication/navcore/tmc/CTmcLocationDecoder_location.cc
