@@ -1562,6 +1562,7 @@
 08183ca0 src/io-media-nvidia/nv_guid.cc
 08183d60 src/io-media-nvidia/nv_guid_eq.cc
 08183de0 src/io-media-nvidia/nv_guid_dtor.cc
+08183e60 src/io-media-nvidia/nv_aes.cc
 08185c60 src/io-media-nvidia/nv_aes_ecb.cc
 08185e00 src/io-media-nvidia/nv_dev_ctor.cc .gcc_except_table=0837cd00
 08186c00 src/io-media-nvidia/nv_dev_dtor.cc .gcc_except_table=0837cd28
