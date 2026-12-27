@@ -13562,3 +13562,19 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   - A loop whose bottom jumps back to the `tst` of its entry test: `go = test; for (;;) { if (!go) break; ...; go = test; }`.
   - Two insns of the block entry swapped at equal priority: the scheduler then counts dependents. The stores depend on each other only when the locals
     have the same alias set, so `unsigned long` against `unsigned int` for a zeroed local decides it.
+- One error block per failing call. `if (a != 0 || b != 0) { err; }` and `if (a != 0) { err; } else if (b != 0) { err; }`
+  crossjump to the same code, but global alloc counts references before that, and the priority jumps where
+  `floor_log2(refs)` steps (16, 32, 64). When a flag, result or owner is spilled or sits a few registers too late, split
+  every `||` first (DiagExecuteCB 538 to 0 aligned lines, SimService_Init, DataBase_AddPhonebookEntries).
+- When an old draft is stuck on registers, a fresh one written from the listing in the style of a matched twin
+  (`DD_` against `SMS_`, `AddNew...` against `Add...`) is quicker than tuning it.
+- Zeros stored to locals from a register that later holds the malloc'd pointer: `struct X *p = 0;` comes first in the block.
+- Inline helper parameters with their own copies or slots: make the caller's parameters `const` as well as the helper's, so
+  the inliner substitutes them.
+- Store order at equal scheduler priority follows alias sets: give handles, states and pointers their own types
+  (`struct EventMgr *`, an `enum`, `void *`) instead of `int`.
+- A variable that should stand in for the constant it was compared with (`cmd == 1`, then `flag = 1` stored from it) must
+  be live outside cse's block: an initial `int cmd = 0;` before the loop is enough, even though flow deletes the store.
+- `== 1` and `== 2` tested one by one instead of as a range: two `case` bodies with the same code.
+- A loop that jumps back to its top test after a second condition: `stop != 1 && p < end` with the condition whose first
+  value is known placed first.

@@ -646,18 +646,6 @@ it scored nothing; it was not started this round.
   only); the `sms == 1` call first is 15.
   Retry (unpark-pss-b23, b24): see SieHfp_UrcCpin's notes (a crossjump stub like BssGap_CallServiceListGetCB's).
   Round hp4: see SieHfp_UrcCpin's.
-- **Hard-parked.** Rounds pss-r2, b17, b28, b37. SMS_GcfMsgMgr_Call_DeleteEntryCB (08094920, early draft in out/wip/pss-r2, 452 halfwords differ, 606 against 610):
-  sSMS_DeleteEntry and sSMS_CheckObject inlined (strings name both), frame 80: obj 0, storage 36 (`unsigned`), count
-  40, items 44, index 48, result 52, value 56, str 60, spills objectId/mode 64/68 and CheckObject's ret/ok 72/76.
-  `struct SMS *const m` on both inlines gives the original's prologue, the m copies (r8/r10) and the frame; the
-  first difference is the items/count zero stores (the original stores them from the outer `str = 0` register, index
-  from `i`'s), then the CheckObject storage branches and the literal pool position. Its loops test
-  `(i < count) & (ret == 1)` at the top, `mode == 0` jumps straight to the Object_Delete block. One session of work.
-  Retry (unpark-pss-b17): the file-flag sweep with `-fno-thread-jumps` (alone and with the cse flags) changes nothing.
-  Retry (unpark-pss-b28): DD_GcfMsgMgr_Call_DeleteEntryCB's nested `SmsResult_toStr(sSMS_DeleteEntry(...), &str)` is
-  unchanged (108 aligned lines).
-  Retry (unpark-pss-b37, out/wip/unpark-pss-b37/g_u8/SMS_GcfMsgMgr_Call_DeleteEntryCB.best.c): greedy asm uses and
-  adjacent non-call swaps take it from 108 to 93 aligned lines.
 - **Hard-parked.** Rounds r6d, b17, b39. bt_coreTxFill (081eac48, ACL/SCO segmenter called from 081eb2cc, C in out/wip/r6d/bt_coreTxFill.c, first
   draft, 576 of 628 halfwords against 564; opcode-level match ratio 0.875): counts the packets (`left / mtu`
   through `__udivsi3_i4`), clamps by `acl` and `d_083d8f58`, then fills pool buffers from `d_083d8ecc` segment by
@@ -735,24 +723,6 @@ it scored nothing; it was not started this round.
   Round hp26: the b37 draft without its two asm uses is 439 raw halfwords against 294 (the case 50 frame appears
   first). A `struct sppch_chan *c = &sppch.ch[idx];` per arm (the sppch_linkEvent idiom) is 416 and 444 halfwords
   long against the original's 482, so the original indexes `sppch.ch[idx]` throughout.
-- **Hard-parked.** Rounds pss-r2b, b17, b18, b26, b28, b37. DataBase_AddPhonebookEntries (080ac2c0, C in out/wip/pss-r2b, 434 of 464 halfwords): the inserts loop of 7
-  GCFStrArray_Get calls per entry and `INSERT INTO` per row. Control flow and the stack layout (address-taken
-  `n`, `ncol`, `err`, `table`, `nrow`, then `s0`..`s6` as separate scalars, not an array) match; `ret` is spilled to the
-  frame where the original keeps it in r13 and spills `q3` (the Unidb_Quote results `q0`..`q3` are in the frame,
-  `q4`..`q6` in r11/r10/r9). `register int ret __asm__("r13")` gets the frame size but loses the original's zero
-  stores from r13 and spills `&nrow` instead of `&err`. `n != n / 7 * 7` is the original's `cmp/eq` order. A use asm
-  on `ret` in the loop and separate `else if` chains for the entry checks don't change the allocation.
-  Retry (unpark-pss-b17): the seven GCFStrArray_Get tests as separate `else if` arms (more `ret = 1` references)
-  compile the same; separate entry checks are worse (141); the flag sweep changes nothing. `ret` (22 refs over 624
-  insns) still loses to the quote pointers.
-  Retry (unpark-pss-b18): the quote/insert/free block as an inline with its own `ret` (`!= 0`, `== 3` and `|=` at
-  the call) is 229-264 lines of a full compare against the draft's 141.
-  Retry (unpark-pss-b26): a one-asm-use sweep of `ret` over every statement moves nothing (123); the `nrow == 1` arms
-  flipped are 122.
-  Retry (unpark-pss-b28): DataBase_AddNewPhonebookEntries (matched, call-sequence similarity 0.81) has the same loop;
-  its declaration order, separate `else if` Gets and `(ret == 0) & (count <= 9999)` give 122-123.
-  Retry (unpark-pss-b37, out/wip/unpark-pss-b37/g_u8/DataBase_AddPhonebookEntries.best.c): greedy asm uses and
-  adjacent non-call swaps, 123 to 112.
 - **Hard-parked.** Rounds b17, b23, b24, b25, b27, b37, hp26. bt_onStackEvent (081d7044, C in out/wip/unpark-pss-b23/bt_onStackEvent.c): the stack event dispatcher that fills the step
   table and notifies the handlers. Case order is 1, 2-4, 5-6, 7, 15, 16, 17, 8, 11-12, 9-10, 13-14, 18-20; case
   17's reason switch stores its own constant per case (one `cmp/eq` each, root 20), the 1/2/0 mode is a `switch` into

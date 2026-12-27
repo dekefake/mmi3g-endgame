@@ -59,6 +59,8 @@
 0804e1c8 src/PSSBSSProcess/VCard_DASetEventDestination_Call.c
 0804e30c src/PSSBSSProcess/sVCard_DASetEventDest_callDataCompFunc.c
 08064738 src/PSSBSSProcess/sDataAccess_Common_RespCB.c
+08094920 src/PSSBSSProcess/SMS_GcfMsgMgr_Call_DeleteEntryCB.c
+080ac2c0 src/PSSBSSProcess/DataBase_AddPhonebookEntries.c
 08135668 src/PSSBSSProcess/sPhone_GcfMsgMgr_Call_DiagExecuteCB.c
 08141828 src/PSSBSSProcess/sPCtrl_Connect.c .rodata=08337438
 08154834 src/PSSBSSProcess/SimService_Init.c
