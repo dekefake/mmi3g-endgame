@@ -4262,10 +4262,10 @@ Parked functions, each complete in logic; the differences are what is left after
 
 Differences are the number of instructions of the best draft that differ.
 
-- Order or scheduling only: `08cb8a7c` route matcher constructor (one store) 1, `08cb9370` getElementFromReference
-  (`extu.w` one instruction early) 2, `08cb1600` read 3, `08cb54d8` init_nach_laden 4, `08cd1eac` setValue (copy of
+- Order or scheduling only: `08cb9370` getElementFromReference
+  (`extu.w` one instruction early) 2, `08cd1eac` setValue (copy of
   `this` later) 4, `08cc7830` restart 4, `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
-  getDistance 5, `08cc4b38` reAlloc 9, `08cc11d4` converted route constructor 12, `08cba878`
+  getDistance 5, `08cba878`
   knot killer constructor (argument loads earlier) 14. Statement orders were searched.
 - One instruction more or fewer: `08cdf848`, `08cdf968` loadObject 2 each; `08cd15bc`, `08cdc7a0`: an
   `extu.b` that only one side has, with `int`, `bool` and `|` forms of the test tried.
@@ -4287,8 +4287,8 @@ Differences are the number of instructions of the best draft that differ.
   read again after `strlen`.
 - `08cd1d74` loadTree 51 and `08cd3750` collectTexts 11: the flags word is loaded again for each bit. `08cd2ce8` findCrossing 14:
   result variable folded in ours. `08cd2e80` readNames 94: `last` kept in r14.
-- Further away, structure right: `08ccda44` 12, `08cd524c` 7, `08cd324c` 7, `08cc4e78` 16, `08ccc38c` 21,
-  `08cc7440` 26, `08cd14a0` 28, `08cb27dc` 8, `08cb0964` loadDirectory 19, `08cb16a8` read_prelude 20, `08cb56dc` 41,
+- Further away, structure right: `08ccda44` 12, `08cd524c` 7, `08cd324c` 7, `08ccc38c` 21,
+  `08cc7440` 26, `08cd14a0` 28, `08cb27dc` 8, `08cb16a8` read_prelude 20, `08cb56dc` 41,
   `08cb4fd4` 102, `08cbc0a0` copyFrom 39, `08cbb404` addCallback 56,
   `08cbc5c8` 110.
 - `08cdc57c` addCode 22: the first four value bytes stay in r8 next to the 64-bit code in r9/r10; ours reuses r8. `08cdc840` findJoined

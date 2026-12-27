@@ -374,3 +374,31 @@ int CGdbRouteMatcher::getNextUnconvertedRoutePart(CGdbRoutePartDescription &part
     }
 }
 
+CGdbRouteMatcher::CGdbRouteMatcher(CGdb *gdb)
+    : m_gdb(gdb), m_cache(150)
+{
+    m_level = 0;
+    m_tile = CGdbTilePointer();
+    m_bag = CGdbElementBagPointer();
+    m_waitForData = 1;
+    m_24 = 1;
+    m_useLastPosition = 0;
+    m_lastRawVector = 0;
+    m_referenceAmount = 0;
+    m_nextReference = -1;
+    m_currentReference = -1;
+    m_lastX = 0;
+    m_lastY = 0;
+    m_startPosition = 0;
+    m_endPosition = 0;
+    m_visibleBox.m_left = 0;
+    m_visibleBox.m_bottom = 0;
+    m_visibleBox.m_right = 0;
+    m_visibleBox.m_top = 0;
+    m_lastRawVector = 0;
+    m_visibleBlock = 0;
+    m_lastRawPos = 0;
+    m_endState = 0;
+    m_startId = 0;
+    m_destinationId = 0;
+}

@@ -13534,3 +13534,13 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Two class temporaries of neighbouring assignments in separate stack slots where ours shares one**: both are created in one full expression
   (`a = A(x), b = B();`, or a call that takes the first by reference); a temporary's slot is free again only at the end of the statement
   (`CGdbRouteAdministration::Reset`).
+- **`base` loaded before the index is scaled, `mov idx,rN; add base,rN`**: ours adds the index to the base for `&m_tables[index]`.
+  Compute the address on integers with the base in a local: `unsigned tables = (unsigned)m_tables; entry = (T *)(index * sizeof(T) + tables);`
+  (`CGdbRefTableDirectory::onLoaded`).
+- **`&iterator` and the reader's address in swapped callee-saved registers** in a row of `iterator >> field`: the operand order of the
+  inline decides which pseudo comes first. `static inline void readValue(int &value, CBlockIterator &iterator)` against `operator>>`.
+- **`if (!p) { GN_ASSERT; return 0; }` with registers off all over**: write `if (!p) GN_ASSERT(...); if (!p) return 0;`. The return path then
+  stores the known-zero `p` in the trace scope, and the trace context is shared.
+- **Object followed by tables in the same block** (constructor): advance one `char *position` over the parts, instead of `base + n` for each.
+- **`@(0,rN)` for the first member of a sub-struct at an offset above 64**: store the members directly (`m_box.m_left = 0;`), not through
+  an inline method of the struct.
