@@ -1,3 +1,5 @@
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -funswitch-loops -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZN6CValueC1Ev=0x08048910 _ZN10CValueIterC1ERK6CValue=0x08046884 */
 /* asmtree-syms: _ZTV10CNdrSystem=0x0808bbc8 _ZN10CNdrSystemC1Ev=0x08049e08 _ZN10CNdrSystemD1Ev=0x08049e40 _ZN10CNdrSystemD0Ev=0x08049e60 _ZN6CValueC1EjPKvi=0x08048894 _ZN6CValueD1Ev=0x08046a20 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c */
 /* asmtree-syms: _ZTV8CCmdLine=0x0808c150 _ZN8CCmdLineD1Ev=0x0804afa4 _ZN8CCmdLineD0Ev=0x0804afbc */
 /* asmtree-syms: _ZTV8CStartup=0x0808cce8 _ZN8CStartupC1EiPKcS1_i=0x0804b92c _ZN8CStartupD1Ev=0x0804b8e4 _ZN8CStartupD0Ev=0x0804b8ac _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 */
@@ -19,11 +21,31 @@ public:
 
     static CNdrSystem *instance() __asm__("FUN_08049ea8");
     void setValue(CIOSObject *o, int id, const CValue &v) __asm__("FUN_08049ef8");
+    int iosRead(int id, int type, int len, const void *data, void **out) __asm__("FUN_0804a830");
+    int iosWrite(int id, int type, int len, const void *data) __asm__("FUN_08049f3c");
     void start() __asm__("FUN_0804af5c");
     void stop() __asm__("FUN_0804af84");
     int flush() __asm__("FUN_0804ae80");
     int version(unsigned n, void *buf) __asm__("FUN_0804aec4");
 };
+
+class CValueIter {
+public:
+    CValueIter(const CValue &v);
+    void reset(int recurse) __asm__("FUN_0804681c");
+    int done() __asm__("FUN_0804680a");
+    CValue next(int *key) __asm__("FUN_080468b8");
+
+    CValue mValue;
+    char *mCur;
+    char *mEnd;
+    int mDone;
+    int mRecurse;
+};
+
+extern CValue invalidValue __asm__("d_0809ac94");
+extern CClassInfo errorObjectClass __asm__("d_0809ac8c");
+void checkTimeDbg(int start, int max, const char *name) __asm__("FUN_08043840");
 
 class CCmdLine {
 public:
@@ -182,6 +204,144 @@ void CNdrSystem::setValue(CIOSObject *o, int id, const CValue &v)
         debugInfo("iosWrite: setValue() on %08x\n", id);
     } else
         debugInfo("iosWrite: setValue() on %08x failed (the new value might be the old value ?)\n", id);
+}
+
+int CNdrSystem::iosRead(int id, int type, int len, const void *data, void **out)
+{
+    unsigned start = getTimeMs();
+    if ((data == 0 || out == 0) != 0)
+        return 0;
+    lock(this->id());
+    CIOSObject *obj = rootObject()->member(id);
+    CValue &v = value(-1);
+    v = invalidValue;
+    int ret = 0;
+    debugErr("iosRead: id(0x%08X), requestType(0x%04X), paramLength (%d)\n", id, type, len);
+    if (len != 0 && traceLevel() == 3) {
+        char line[256] = "input data: 0x";
+        char hb[4] = { 0 };
+        const unsigned char *p = (const unsigned char *)data;
+        unsigned i;
+        for (i = 0; i < ((unsigned)len > 24 ? 24 : (unsigned)len); i++) {
+            sprintf(hb, "%02X ", *p++);
+            strcat(line, hb);
+        }
+        debugInfo("%s\n", line);
+    }
+    if (obj->cast(&errorObjectClass) != 0) {
+        debugErr("ERROR: iosRead: unknown object id, getValue() on 0x%08X failed\n", id);
+        v = invalidValue;
+        *out = v.header();
+        ret = v.totalSize();
+    } else {
+        switch (type) {
+        case 0:
+            v = obj->value(id);
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 1:
+            v.assignChar(obj->value(id).charValue());
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 2:
+            v.assign(obj->value(id).ucharValue());
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 3:
+            v.assign((long)obj->value(id).boolValue());
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 4:
+            v.assign(obj->value(id).shortValue());
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 5:
+            v.assign(obj->value(id).ushortValue());
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 6:
+            v.assignInt(obj->value(id).intValue());
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 7:
+            v.assignUInt(obj->value(id).isTrue());
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 8:
+            v.assignFloat(obj->value(id).floatValue());
+            goto put;
+        case 11:
+            v = obj->value(id);
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 0x1000:
+            v = obj->name();
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 0x1001:
+            v = obj->v52();
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 0x1002:
+            v = obj->v68();
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 0x40:
+            v.assignInt(obj->mode());
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        case 0x4002: {
+            unsigned idx = 0;
+            CValue req;
+            req.setRaw(len, data);
+            if (req.type() == 11) {
+                CValueIter it(req);
+                it.reset(1);
+                int key = -1;
+                if (!it.done())
+                    idx = it.next(&key).isTrue();
+                v = obj->value(id).at(idx);
+                *out = v.header();
+                ret = v.totalSize();
+            } else
+                debugErr("iosRead: GET_AT_INDEX failed!\n");
+            break;
+        }
+        default:
+            v = invalidValue;
+        put:
+            *out = v.header();
+            ret = v.totalSize();
+            break;
+        }
+    }
+    if (ret != 0 && traceLevel() == 3) {
+        char line[256] = "iosRead returned data: 0x";
+        char hb[4] = { 0 };
+        const unsigned char *p = (const unsigned char *)*out;
+        unsigned i;
+        for (i = 0; i < ((unsigned)ret > 24 ? 24 : (unsigned)ret); i++) {
+            sprintf(hb, "%02X ", *p++);
+            strcat(line, hb);
+        }
+        debugInfo("%s\n", line);
+    }
+    unlock();
+    checkTimeDbg(start, 1, "Ndr::CIOSubsystem read");
+    return ret;
 }
 
 void CNdrSystem::start()
