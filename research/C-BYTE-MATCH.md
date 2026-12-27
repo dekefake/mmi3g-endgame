@@ -14521,3 +14521,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   gives the address a longer life than `CGMatrix rotation; rotation.rotate(tilt(view) / 180)`. local-alloc ranks by
   references over life, so the longer life passes the better register to the other value. Compute the angle first in a
   local and the swap is back.
+- **Loop index and `this` (or another long-lived value) swapped**: read the numbers instead of guessing. The `.lreg` dump gives
+  `used N times across M insns`; global-alloc ranks by `floor(log2(N)) * N / M`, and the first in rank takes the lower register. An index
+  set before the locals the loop does not need (`int i = 0; Position position(x, y); while (!result && i < n)`) lives
+  longer and drops behind `this`; `for (int i = 0; …)` after them does not (`CG3DBrunnelMgr::checkSegment`).
+- `tst rN,rN` in the delay slot of the branch that skips a loop body's `result = …`: the loop condition starts with the
+  result (`!result && i < count()`), not an `if (result) break;`. Float parameters among integer ones show their place only by the
+  order of the entry moves, since they use their own registers.

@@ -10009,6 +10009,7 @@ split src/MMI3GApplication/mapviewer/CGMapNamingTileCollection_ctor.cc
 split src/MMI3GApplication/mapviewer/CGTexturedFace_vertices.cc
 split src/MMI3GApplication/mapviewer/CGTexturedFace_shadowFace.cc
 split src/MMI3GApplication/mapviewer/CGTexturedFace_shadowTexture.cc
+split src/MMI3GApplication/mapviewer/CG3DBrunnelMgr_checkSegment.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelMgr_drawAll.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelMgr_passed.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelMgr_removeBrunnels.cc

@@ -4515,8 +4515,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `092aa284` (`CG3DGLModel::updateOutlines`): everything matches except the two copies of an edge's end points: ours keep their frame
   addresses in `r8`/`r9` across both branches, the firmware keeps `removeOutline` there and forms the addresses at each use. Ruled out:
   a struct, an array, references, by-value helpers, temporaries, scopes, all cse flags.
-- `092a6bfc` (`CG3DBrunnelMgr::hit`): `this` and the loop index swap `r10` and `r11`. Its last two parameters are
-  `const`. Ruled out: loop forms, declaration orders, `break`.
 - `092acfc4` (`CGTexturedFace` height from the brunnels or the view): the point for the view lies below the height on
   the stack. Ruled out: an early point declaration, an inline helper for the brunnel half.
 - `092acea0` (light direction for the 3D models): the addresses of the matrix and the rotated vector swap `r8` and
