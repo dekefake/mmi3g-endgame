@@ -15743,3 +15743,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   late. `-fno-gcse` keeps `const` and drops the note (`CRGManeuverCalc::isSmallRoundabout`).
 - A `float` argument read through an accessor (`stipple->length()`) goes through a register of its own before the call; the plain member
   (`stipple->m_length`) is loaded straight into the argument register, behind the integer arguments (`CG3dPolyline::draw`).
+- **A constant or offset loaded several stores earlier than ours, in a constructor that clears one element per array**: the stores have a chain of
+  dependences in ours and none in the firmware. `m_curve[0].m_coordinates[0]` loses the member's name in the memory attributes (an array of structs), a
+  member `float m_curve[36][3]` keeps it, so stores to different members are independent and get equal priority
+  (`CG3dJVSymbolicDoubleExit`; the priorities in the `-fsched-verbose=6` list showed it: nothing in the source order can move them).

@@ -153,22 +153,22 @@ void CG3dJVSymbolicDoubleExit::drawStreet(const CGMapSymbolicJVStyleDB *const st
             const float stippleWidth = style->stippleWidth();
             if (m_isSecond) {
                 int lane = m_sideStreetsAmount;
-                float y = m_corners[0].m_coordinates[1] + stippleWidth * 0.5f;
+                float y = m_corners[0][1] + stippleWidth * 0.5f;
                 float laneWidth = style->laneWidth();
                 for (lane = lane - m_sideStreetsBefore - 1; lane >= 0; lane--) {
                     y += m_widthAfter;
                     CG3dVertex curved[ShortAmount];
                     CG3dPolyline line(curved, ShortAmount);
                     float corners[ShortCorners][3] = {{0.0f}};
-                    corners[0][0] = m_corners[0].m_coordinates[0] + m_lengthBefore * laneWidth * 4.0f * 8.0f;
+                    corners[0][0] = m_corners[0][0] + m_lengthBefore * laneWidth * 4.0f * 8.0f;
                     corners[0][1] = y + m_lengthAfter * laneWidth * 4.0f * 8.0f;
-                    corners[0][2] = m_corners[0].m_coordinates[2];
-                    corners[1][0] = m_corners[0].m_coordinates[0];
+                    corners[0][2] = m_corners[0][2];
+                    corners[1][0] = m_corners[0][0];
                     corners[1][1] = y;
-                    corners[1][2] = m_corners[0].m_coordinates[2];
-                    corners[2][0] = m_corners[0].m_coordinates[0];
+                    corners[1][2] = m_corners[0][2];
+                    corners[2][0] = m_corners[0][0];
                     corners[2][1] = y;
-                    corners[2][2] = m_corners[0].m_coordinates[2];
+                    corners[2][2] = m_corners[0][2];
                     line.setCurves(reinterpret_cast<CG3dVertex *>(corners), ShortCorners);
                     CGLineStipple stipple;
                     stipple.setLength(style->stippleWidth());
@@ -178,35 +178,35 @@ void CG3dJVSymbolicDoubleExit::drawStreet(const CGMapSymbolicJVStyleDB *const st
                 }
                 laneWidth = style->laneWidth();
                 for (unsigned lane = 1; lane < m_sideStreetsBefore; lane++) {
-                    const float x = m_corners[0].m_coordinates[0] + lane * (m_ba0 ? laneWidth : -laneWidth);
-                    y = m_corners[0].m_coordinates[1] + (m_sideStreetsAmount + lane - m_sideStreetsBefore) * m_widthAfter
+                    const float x = m_corners[0][0] + lane * (m_ba0 ? laneWidth : -laneWidth);
+                    y = m_corners[0][1] + (m_sideStreetsAmount + lane - m_sideStreetsBefore) * m_widthAfter
                         + lane * laneWidth * m_lengthAfter / length;
                     CG3dVertex curved[MiddleAmount];
                     CG3dPolyline line(curved, MiddleAmount);
                     float corners[MiddleCorners][3] = {{0.0f}};
                     corners[0][0] = x;
                     corners[0][1] = m_widthBefore;
-                    corners[0][2] = m_corners[0].m_coordinates[2];
+                    corners[0][2] = m_corners[0][2];
                     corners[1][0] = x;
                     corners[1][1] = m_widthBefore - 1.0f;
-                    corners[1][2] = m_corners[0].m_coordinates[2];
+                    corners[1][2] = m_corners[0][2];
                     corners[2][0] = x;
                     corners[2][1] = y + laneWidth;
-                    corners[2][2] = m_corners[0].m_coordinates[2];
+                    corners[2][2] = m_corners[0][2];
                     corners[3][0] = x;
                     corners[3][1] = y;
-                    corners[3][2] = m_corners[0].m_coordinates[2];
+                    corners[3][2] = m_corners[0][2];
                     corners[4][0] = x + m_lengthBefore * laneWidth;
                     corners[4][1] = y + m_lengthAfter * laneWidth;
-                    corners[4][2] = m_corners[0].m_coordinates[2];
-                    corners[5][0] = m_corners[2].m_coordinates[0];
-                    corners[5][1] = m_corners[2].m_coordinates[1]
+                    corners[4][2] = m_corners[0][2];
+                    corners[5][0] = m_corners[2][0];
+                    corners[5][1] = m_corners[2][1]
                         + (m_sideStreetsAmount + lane - m_sideStreetsBefore) * m_widthAfter;
-                    corners[5][2] = m_corners[2].m_coordinates[2];
-                    corners[6][0] = m_corners[2].m_coordinates[0];
-                    corners[6][1] = m_corners[2].m_coordinates[1]
+                    corners[5][2] = m_corners[2][2];
+                    corners[6][0] = m_corners[2][0];
+                    corners[6][1] = m_corners[2][1]
                         + (m_sideStreetsAmount + lane - m_sideStreetsBefore) * m_widthAfter;
-                    corners[6][2] = m_corners[2].m_coordinates[2];
+                    corners[6][2] = m_corners[2][2];
                     line.setCurves(reinterpret_cast<CG3dVertex *>(corners), MiddleCorners);
                     CGLineStipple stipple;
                     stipple.setLength(style->stippleWidth());
@@ -222,55 +222,55 @@ void CG3dJVSymbolicDoubleExit::drawStreet(const CGMapSymbolicJVStyleDB *const st
                 edge.getVertex(edge.amount() - 1, &last);
                 for (; lane < m_sideStreetsAmount; lane++) {
                     const int street = lane - (m_sideStreetsAmount - m_sideStreetsBefore);
-                    const float x = m_corners[0].m_coordinates[0] + side * street * laneWidth;
-                    const float y = m_corners[0].m_coordinates[1]
+                    const float x = m_corners[0][0] + side * street * laneWidth;
+                    const float y = m_corners[0][1]
                         + (m_sideStreetsAmount + street - m_sideStreetsBefore) * m_widthAfter
                         + street * laneWidth * m_lengthAfter / length;
                     CG3dVertex curved[LongAmount];
                     CG3dPolyline line(curved, LongAmount);
                     float corners[LongCorners][3] = {{0.0f}};
-                    corners[0][0] = m_corners[2].m_coordinates[0] + lane * laneWidth * side;
+                    corners[0][0] = m_corners[2][0] + lane * laneWidth * side;
                     corners[0][1] = last.m_coordinates[1];
-                    corners[0][2] = m_corners[2].m_coordinates[2];
+                    corners[0][2] = m_corners[2][2];
                     corners[1][0] = corners[0][0];
-                    corners[1][1] = m_corners[2].m_coordinates[1] - 30.0f;
-                    corners[1][2] = m_corners[2].m_coordinates[2];
-                    corners[2][0] = m_corners[2].m_coordinates[0]
-                        + (m_corners[5].m_coordinates[0] - m_corners[2].m_coordinates[0]) / m_sideStreetsAmount * lane;
-                    corners[2][1] = m_corners[2].m_coordinates[1]
-                        + (m_corners[5].m_coordinates[1] - m_corners[2].m_coordinates[1]) / m_sideStreetsAmount * lane;
-                    corners[2][2] = m_corners[2].m_coordinates[2]
-                        + (m_corners[5].m_coordinates[2] - m_corners[2].m_coordinates[2]) / m_sideStreetsAmount * lane;
-                    corners[3][0] = m_corners[1].m_coordinates[0]
-                        + (m_corners[4].m_coordinates[0] - m_corners[1].m_coordinates[0]) / m_sideStreetsAmount * lane;
-                    corners[3][1] = m_corners[1].m_coordinates[1]
-                        + (m_corners[4].m_coordinates[1] - m_corners[1].m_coordinates[1]) / m_sideStreetsAmount * lane;
-                    corners[3][2] = m_corners[1].m_coordinates[2]
-                        + (m_corners[4].m_coordinates[2] - m_corners[1].m_coordinates[2]) / m_sideStreetsAmount * lane;
-                    corners[4][0] = m_corners[0].m_coordinates[0]
-                        + (m_corners[3].m_coordinates[0] - m_corners[0].m_coordinates[0]) / m_sideStreetsAmount * lane;
-                    corners[4][1] = m_corners[0].m_coordinates[1]
-                        + (m_corners[3].m_coordinates[1] - m_corners[0].m_coordinates[1]) / m_sideStreetsAmount * lane;
-                    corners[4][2] = m_corners[0].m_coordinates[2]
-                        + (m_corners[3].m_coordinates[2] - m_corners[0].m_coordinates[2]) / m_sideStreetsAmount * lane;
-                    corners[5][0] = m_corners[0].m_coordinates[0];
-                    corners[5][1] = m_corners[0].m_coordinates[1] + m_widthAfter * lane;
-                    corners[5][2] = m_corners[0].m_coordinates[2];
-                    corners[6][0] = m_corners[0].m_coordinates[0];
-                    corners[6][1] = m_corners[0].m_coordinates[1] + m_widthAfter * lane;
-                    corners[6][2] = m_corners[0].m_coordinates[2];
+                    corners[1][1] = m_corners[2][1] - 30.0f;
+                    corners[1][2] = m_corners[2][2];
+                    corners[2][0] = m_corners[2][0]
+                        + (m_corners[5][0] - m_corners[2][0]) / m_sideStreetsAmount * lane;
+                    corners[2][1] = m_corners[2][1]
+                        + (m_corners[5][1] - m_corners[2][1]) / m_sideStreetsAmount * lane;
+                    corners[2][2] = m_corners[2][2]
+                        + (m_corners[5][2] - m_corners[2][2]) / m_sideStreetsAmount * lane;
+                    corners[3][0] = m_corners[1][0]
+                        + (m_corners[4][0] - m_corners[1][0]) / m_sideStreetsAmount * lane;
+                    corners[3][1] = m_corners[1][1]
+                        + (m_corners[4][1] - m_corners[1][1]) / m_sideStreetsAmount * lane;
+                    corners[3][2] = m_corners[1][2]
+                        + (m_corners[4][2] - m_corners[1][2]) / m_sideStreetsAmount * lane;
+                    corners[4][0] = m_corners[0][0]
+                        + (m_corners[3][0] - m_corners[0][0]) / m_sideStreetsAmount * lane;
+                    corners[4][1] = m_corners[0][1]
+                        + (m_corners[3][1] - m_corners[0][1]) / m_sideStreetsAmount * lane;
+                    corners[4][2] = m_corners[0][2]
+                        + (m_corners[3][2] - m_corners[0][2]) / m_sideStreetsAmount * lane;
+                    corners[5][0] = m_corners[0][0];
+                    corners[5][1] = m_corners[0][1] + m_widthAfter * lane;
+                    corners[5][2] = m_corners[0][2];
+                    corners[6][0] = m_corners[0][0];
+                    corners[6][1] = m_corners[0][1] + m_widthAfter * lane;
+                    corners[6][2] = m_corners[0][2];
                     corners[7][0] = x;
                     corners[7][1] = y;
-                    corners[7][2] = m_corners[0].m_coordinates[2];
+                    corners[7][2] = m_corners[0][2];
                     corners[8][0] = x;
                     corners[8][1] = y + laneWidth;
-                    corners[8][2] = m_corners[0].m_coordinates[2];
+                    corners[8][2] = m_corners[0][2];
                     corners[9][0] = x;
                     corners[9][1] = m_widthBefore - 1.0f;
-                    corners[9][2] = m_corners[0].m_coordinates[2];
+                    corners[9][2] = m_corners[0][2];
                     corners[10][0] = x;
                     corners[10][1] = m_widthBefore;
-                    corners[10][2] = m_corners[0].m_coordinates[2];
+                    corners[10][2] = m_corners[0][2];
                     if (left.isCurved() && right.isCurved() && m_selection.m_isSet && lane < m_selection.m_nextType)
                         corners[0][1] = left.vertices()[1].m_coordinates[1];
                     corners[1][1] = (corners[0][1] + corners[2][1]) * 0.5f;
