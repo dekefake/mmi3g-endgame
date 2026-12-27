@@ -142,12 +142,12 @@ int CG3dJVSymbolicDoubleExit::calculateStreet(int isRamp, const CGMapSymbolicJVS
                 curve.vertices()[1].m_coordinates[0] = last->m_coordinates[0];
                 curve.vertices()[1].m_coordinates[1] = last->m_coordinates[1] - width;
                 curve.vertices()[1].m_coordinates[2] = last->m_coordinates[2];
-                m_corners[2].m_coordinates[0] = curve.vertices()[1].m_coordinates[0];
-                m_corners[2].m_coordinates[1] = curve.vertices()[1].m_coordinates[1];
-                m_corners[2].m_coordinates[2] = curve.vertices()[1].m_coordinates[2];
-                m_corners[0].m_coordinates[0] = curve.vertices()[0].m_coordinates[0];
-                m_corners[0].m_coordinates[1] = curve.vertices()[0].m_coordinates[1];
-                m_corners[0].m_coordinates[2] = curve.vertices()[0].m_coordinates[2];
+                m_corners[2][0] = curve.vertices()[1].m_coordinates[0];
+                m_corners[2][1] = curve.vertices()[1].m_coordinates[1];
+                m_corners[2][2] = curve.vertices()[1].m_coordinates[2];
+                m_corners[0][0] = curve.vertices()[0].m_coordinates[0];
+                m_corners[0][1] = curve.vertices()[0].m_coordinates[1];
+                m_corners[0][2] = curve.vertices()[0].m_coordinates[2];
                 if (isBorder) {
                     curve.vertices()[0].m_coordinates[0] -= offset;
                     curve.vertices()[1].m_coordinates[0] -= offset;
@@ -159,16 +159,16 @@ int CG3dJVSymbolicDoubleExit::calculateStreet(int isRamp, const CGMapSymbolicJVS
                 m_rightEnd.m_coordinates[0] = m_lengthBefore;
                 m_rightEnd.m_coordinates[1] = m_lengthAfter;
                 CG3dVertex &leftStart = m_leftStart;
-                const CG3dVertex &corner = m_corners[0];
+                const float *corner = m_corners[0];
                 const float streetsBefore = m_sideStreetsBefore;
                 const float shift = m_ba0 ? laneWidth * streetsBefore * 0.5f : -laneWidth * streetsBefore * 0.5f;
-                leftStart.m_coordinates[0] = corner.m_coordinates[0] + shift;
+                leftStart.m_coordinates[0] = corner[0] + shift;
                 m_leftStart.m_coordinates[1] = m_widthBefore;
-                m_leftStart.m_coordinates[2] = m_corners[0].m_coordinates[2];
+                m_leftStart.m_coordinates[2] = m_corners[0][2];
                 m_leftEnd.m_coordinates[0] = m_leftStart.m_coordinates[0];
-                m_leftEnd.m_coordinates[1] = m_corners[0].m_coordinates[1] + m_sideStreetsAmount * m_widthAfter * 0.5f
+                m_leftEnd.m_coordinates[1] = m_corners[0][1] + m_sideStreetsAmount * m_widthAfter * 0.5f
                     + direction * m_sideStreetsBefore * laneWidth * m_lengthAfter / m_lengthBefore * 0.5f
-                    + (m_leftEnd.m_coordinates[0] - m_corners[0].m_coordinates[0]) * m_lengthAfter / m_lengthBefore;
+                    + (m_leftEnd.m_coordinates[0] - m_corners[0][0]) * m_lengthAfter / m_lengthBefore;
                 m_leftEnd.m_coordinates[2] = m_leftStart.m_coordinates[2];
             } else {
                 const float cosAngle = cosine(ExitAngle);
@@ -324,24 +324,24 @@ int CG3dJVSymbolicDoubleExit::calculateStreet(int isRamp, const CGMapSymbolicJVS
             bends[4][0] = nearX;
             bends[4][1] = nearY - 130.0f;
             bends[4][2] = origin[2];
-            m_corners[0].m_coordinates[0] = bends[0][0];
-            m_corners[0].m_coordinates[1] = bends[0][1];
-            m_corners[0].m_coordinates[2] = bends[0][2];
-            m_corners[1].m_coordinates[0] = bends[1][0];
-            m_corners[1].m_coordinates[1] = bends[1][1];
-            m_corners[1].m_coordinates[2] = bends[1][2];
-            m_corners[2].m_coordinates[0] = bends[2][0];
-            m_corners[2].m_coordinates[1] = bends[2][1];
-            m_corners[2].m_coordinates[2] = bends[2][2];
-            m_corners[3].m_coordinates[0] = corners[10][0];
-            m_corners[3].m_coordinates[1] = corners[10][1];
-            m_corners[3].m_coordinates[2] = corners[10][2];
-            m_corners[4].m_coordinates[0] = corners[11][0];
-            m_corners[4].m_coordinates[1] = corners[11][1];
-            m_corners[4].m_coordinates[2] = corners[11][2];
-            m_corners[5].m_coordinates[0] = corners[12][0];
-            m_corners[5].m_coordinates[1] = corners[12][1];
-            m_corners[5].m_coordinates[2] = corners[12][2];
+            m_corners[0][0] = bends[0][0];
+            m_corners[0][1] = bends[0][1];
+            m_corners[0][2] = bends[0][2];
+            m_corners[1][0] = bends[1][0];
+            m_corners[1][1] = bends[1][1];
+            m_corners[1][2] = bends[1][2];
+            m_corners[2][0] = bends[2][0];
+            m_corners[2][1] = bends[2][1];
+            m_corners[2][2] = bends[2][2];
+            m_corners[3][0] = corners[10][0];
+            m_corners[3][1] = corners[10][1];
+            m_corners[3][2] = corners[10][2];
+            m_corners[4][0] = corners[11][0];
+            m_corners[4][1] = corners[11][1];
+            m_corners[4][2] = corners[11][2];
+            m_corners[5][0] = corners[12][0];
+            m_corners[5][1] = corners[12][1];
+            m_corners[5][2] = corners[12][2];
             if (before) {
                 *before++ = corners[12][0];
                 *before++ = corners[12][1] - gap;
@@ -422,14 +422,14 @@ int CG3dJVSymbolicDoubleExit::calculateStreet(int isRamp, const CGMapSymbolicJVS
             m_rightEnd.m_coordinates[0] = direction * sinAngle;
             m_rightEnd.m_coordinates[1] = -cosAngle;
             CG3dVertex &leftStart = m_leftStart;
-            const CG3dVertex &corner = m_corners[0];
+            const float *corner = m_corners[0];
             const float streetsBefore = m_sideStreetsBefore;
             const float shift = m_ba0 ? laneWidth * streetsBefore * 0.5f : -laneWidth * streetsBefore * 0.5f;
-            leftStart.m_coordinates[0] = corner.m_coordinates[0] + shift;
+            leftStart.m_coordinates[0] = corner[0] + shift;
             m_leftStart.m_coordinates[1] = m_widthBefore;
-            m_leftStart.m_coordinates[2] = m_corners[0].m_coordinates[2];
+            m_leftStart.m_coordinates[2] = m_corners[0][2];
             m_leftEnd.m_coordinates[0] = m_leftStart.m_coordinates[0];
-            m_leftEnd.m_coordinates[1] = m_corners[0].m_coordinates[1] + m_sideStreetsAmount * m_widthAfter * 0.5f
+            m_leftEnd.m_coordinates[1] = m_corners[0][1] + m_sideStreetsAmount * m_widthAfter * 0.5f
                 + m_sideStreetsBefore * direction * laneWidth * m_lengthAfter / m_lengthBefore * 0.5f;
             m_leftEnd.m_coordinates[2] = m_leftStart.m_coordinates[2];
             if (m_selection.m_isSet)

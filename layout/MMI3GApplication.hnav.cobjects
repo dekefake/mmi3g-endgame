@@ -11818,3 +11818,7 @@ split src/MMI3GApplication/nav/CPNavDBChecker_initLvm.cc
 split src/MMI3GApplication/nav/CPNavDBChecker_finishFinalize.cc
 split src/MMI3GApplication/nav/CPNavUpdateCtrl_ctor.cc
 split src/MMI3GApplication/nav/MapPresCtrl_ctor.cc
+split src/MMI3GApplication/nav/CRGManeuverCalc_smallRoundabout.cc
+split src/MMI3GApplication/xaclib/xacFindNeighbours.c
+split src/MMI3GApplication/nav/navVectorIds.cc
+split src/MMI3GApplication/navcore/tmc/CTmcLocationDecoder_location.cc

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: __fpscr_values=0x09a61230 */
-#include "CG3dGeometry.h"
+#include "CGLineStipple.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char s_file[] __asm__("s_093e1c08");
@@ -23,4 +23,9 @@ void CG3dPolyline::setCurve(const CG3dVertex *points, unsigned short first, unsi
             t += step;
         }
     }
+}
+
+void CG3dPolyline::draw(float offset, const CGLineStipple *stipple)
+{
+    drawPolyline(vertices(), amount(), stipple->m_length, &stipple->color(), const_cast<CGLineStipple *>(stipple), offset, this);
 }

@@ -15877,3 +15877,24 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   order of the callee-saved registers although neither use needs one. Try it for every call tested against a constant. (`CGIrcFileContents`)
 - **`size <= limit ? size : limit`** and `if (size > limit) size = limit;` differ in more than the branch, and `unsigned short` parameters give the late `extu.w` that looks like
   an explicit cut. Write the short version of the source first. (`mhpPacketCount`)
+- **A value loaded from a `const` object loses its register to a call address**, although four uses should win: gcse's constant propagation puts a `REG_EQUAL`
+  note on the load, and local-alloc doubles the live length of a register with such a note. Without `const` the registers are right and the load comes
+  late. `-fno-gcse` keeps `const` and drops the note (`CRGManeuverCalc::isSmallRoundabout`).
+- A `float` argument read through an accessor (`stipple->length()`) goes through a register of its own before the call; the plain member
+  (`stipple->m_length`) is loaded straight into the argument register, behind the integer arguments (`CG3dPolyline::draw`).
+- **A constant or offset loaded several stores earlier than ours, in a constructor that clears one element per array**: the stores have a chain of
+  dependences in ours and none in the firmware. `m_curve[0].m_coordinates[0]` loses the member's name in the memory attributes (an array of structs), a
+  member `float m_curve[36][3]` keeps it, so stores to different members are independent and get equal priority
+  (`CG3dJVSymbolicDoubleExit`; the priorities in the `-fsched-verbose=6` list showed it: nothing in the source order can move them).
+- **Two copies at a loop head in the wrong order (`mov r12,r1` ahead of `mov r11,r3`), `add #1,r11` right before the loop and again in the slot of the jump
+  back**: the increment is the first statement of the loop. The delay slot pass took it from the jump's target and moved the label behind it. The
+  scheduler still saw it in the block, where the second copy waits for it (`for (;;) { index++; ... }`, `xacFindNeighbours`).
+- The same trick in an `if`/`else`: an instruction in the slot of the branch to the `else` block may have been taken from the head of that block. In the
+  source it belongs there (`scaled = time;` inside the block, not ahead of the test), and the scheduler counted it when it ordered the rest of the
+  block (`CTmcRoadExpansion::finish`: `mov #0,r7` two places later).
+- A null pointer argument kept in a call-saved register, used for the first loop test and then holding the loop's element address is one
+  variable: `int *vector = 0; read(..., vector); for (...) { vector = &vectors[i]; ... }` (`readVectorIds`, 14 to 0).
+- **A constant in a call-saved register where ours gives that register to a parameter used later**: update_equiv_regs doubles the live length of a register that is
+  set once to a constant. The `-dl` list (`used N times across M insns`) shows how far it is off; the priority is `log2(N) * N / M`. An extra use further
+  down (`__asm__("" : : "r"(kind))` if no source form is found) turns it round. Fields of a local struct written directly, not through an inline helper's pointer,
+  let a parameter's stack load pass their stores (`CTmcLocationDecoder::getLocation`, 11 to 0).

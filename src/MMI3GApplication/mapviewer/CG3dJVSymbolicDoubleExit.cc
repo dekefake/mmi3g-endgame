@@ -12,6 +12,52 @@ struct CGRGSymbol {
     int m_hasStreetsAfter;
 };
 
+CG3dJVSymbolicDoubleExit::CG3dJVSymbolicDoubleExit(int isSecond)
+    : m_isSecond(isSecond),
+      m_leftCurveLine(reinterpret_cast<CG3dVertex *>(m_leftCurve), CurveAmount),
+      m_leftEdgeLine(reinterpret_cast<CG3dVertex *>(m_leftEdge), EdgeAmount),
+      m_rightCurveLine(reinterpret_cast<CG3dVertex *>(m_rightCurve), CurveAmount),
+      m_rightEdgeLine(reinterpret_cast<CG3dVertex *>(m_rightEdge), EdgeAmount),
+      m_endLine(reinterpret_cast<CG3dVertex *>(m_end), LineAmount),
+      m_leftSideLine(m_leftSidePoints, LineAmount),
+      m_rightSideLine(m_rightSidePoints, LineAmount),
+      m_frontLine(m_front, LineAmount),
+      m_backLine(m_back, LineAmount)
+{
+    m_tunnel = 0;
+    m_widthBefore = 0.0f;
+    m_widthAfter = 0.0f;
+    m_lengthBefore = 0.0f;
+    m_lengthAfter = 0.0f;
+    m_sideStreetsBefore = 0;
+    m_sideStreetsAmount = 0;
+    m_side = 0;
+    m_ba0 = 0;
+    m_isCalculated = 0;
+    m_corners[0][0] = 0.0f;
+    m_corners[2][0] = 0.0f;
+    m_corners[3][0] = 0.0f;
+    m_corners[4][0] = 0.0f;
+    m_corners[5][0] = 0.0f;
+    m_corners[1][0] = 0.0f;
+    m_tunnel = 0;
+    m_ba0 = 0;
+    m_isCalculated = 0;
+    m_leftCurve[0][0] = 0.0f;
+    m_leftEdge[0][0] = 0.0f;
+    m_rightCurve[0][0] = 0.0f;
+    m_rightEdge[0][0] = 0.0f;
+    m_end[0][0] = 0.0f;
+    m_rightStart.m_coordinates[0] = 0.0f;
+    m_rightEnd.m_coordinates[0] = 0.0f;
+    m_leftStart.m_coordinates[0] = 0.0f;
+    m_leftEnd.m_coordinates[0] = 0.0f;
+    m_leftSide.m_coordinates[0] = 0.0f;
+    m_rightSide.m_coordinates[0] = 0.0f;
+    m_leftSidePoints[0].m_coordinates[0] = 0.0f;
+    m_rightSidePoints[0].m_coordinates[0] = 0.0f;
+}
+
 CG3dJVSymbolicDoubleExit::~CG3dJVSymbolicDoubleExit()
 {
     delete m_tunnel;
