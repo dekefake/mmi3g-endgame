@@ -152,11 +152,6 @@ live length` from a `-dl -dg` dump.
   `sectionLen = 0`, `noTts = 0`, `initialized = 0`, `found = 0`, `i`. Left: `ret`, `name`, `err` of the first helper in
   r10/r12/r11 against r11/r10/r12, and the second helper's entry zeros stored from r8 against r1. Tried: all orders of the
   first helper's locals (three sets of up to 6720), `err` zeroed late, a separate zero variable.
-- `uarRemote` (`080fa714`, the remote state machine of `uniaudioreader/`): 85. `while (state != 7)` around an
-  `if / else if` chain in the order 0, 2, 1, 4, 5, 3, 6, default, `struct uarPlay *const play`, `type` an `unsigned char`;
-  `struct uarCom` needs a `send` function pointer after its last member. Left: reload rotates r0 to r3 where ours uses r0 to
-  r2, `msg + 2` not folded and a fresh `mov #0,r3` for the loop test in the sample block response, `clrt`/`movt` for
-  `msg->data = 0`, and the pool placement in the receive arm. `max-cse-path-length` 4 to 14 does not help.
 - `prompterThread` (`0805ecb8`): 145 of 1387. `void *prompterThread(void *arg)` with `inst = 0`, `msg = 0`, `queue`,
   `done = 0` and a queue status, nested `if (arg != 0) { inst = arg; if (inst->cdispatcher != 0) {` with one exit; message
   ids 2, 3, 4, 6 play, 5 prepare, 7 abort, 8 stop, 9 exit. It inlines the prompt loop (`switch` on the action: 0 file,
