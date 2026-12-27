@@ -179,6 +179,7 @@
 08054970 src/SSSProcess/prompter/prompterGetAMXMode4DomainName.c
 08054a6c src/SSSProcess/prompter/prompterSetResetAMXMode.c
 08054c9c src/SSSProcess/prompter/prompterInitPromptInst.c
+08054ee0 src/SSSProcess/prompter/prompterRegisterCallbacks.c
 08055c9c src/SSSProcess/prompter/prompterCreatePreProcDataDomainArrayElem.c
 08055ef8 src/SSSProcess/prompter/prompterRegisterPrompterInstance.c
 080560bc src/SSSProcess/prompter/prompterWaitForMessage.c

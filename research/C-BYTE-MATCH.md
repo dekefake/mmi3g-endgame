@@ -14743,3 +14743,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `bra; mov #0,rX` at the end of some arms, `mov.l; bra; nop` in ours: `sh_reorg` puts a label in front of a near `bra` and sends
   a far conditional branch over it. Look where that far branch goes: to a shared `ret = 0` at the very end means that all
   successful cases `break` and only the failures `goto done`.
+- **0/1 flags tested as ORed pairs (`or; tst; bf`) or as `negc; and`**: the source says `flag == 1`. combine turns `x == 1` of a value it knows to be 0 or 1
+  into `x`, after the branches are laid out: `a == 1 || b == 1 || c == 1` gives pairs, `a || b || c` merges all of them, and `*p != 0 && search == 1` gives
+  `negc; and`.
+- A loop test that is kept on entry although the variable was set to 0 just before (`err = 0; while (err == 0)`): folded guards in front of the loop used
+  up the cse path. The same guards make the error calls between them load a member again (`prompterRegisterCallbacks`, 28 lines to 0).
+- An `else if` chain whose errors differ in order (`ret = 9; Err();` in single tests, `Err(); ret = 9;` in chained ones) keeps them apart from cross-jumping:
+  when one block is 4-8 bytes short, look for two blocks with the same end and swap the two statements in one of them.
