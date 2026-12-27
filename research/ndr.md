@@ -177,7 +177,8 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   638, every block and instruction there, mostly registers left. The `*` before the line end is stripped through a pointer
   (`char *e = &m15c[len - 4]`), the `fgets` result is stored as the null `mFile`, case 205 needs a dead assignment to get its own
   test, and the frame puts a case with a `CValue` temporary before 206 and 206 before 202. The case order that gives the original's
-  registers is open (a hill climb over the ten cases stops here).
+  registers is open (a hill climb over the ten cases stops here; no arm comes out exact as the first one either, so something ahead
+  of the `switch` differs too; the outer `if`s inverted are worse).
 - The HFS side starts with `CHfsDevice.cc` (unit 0x808451c): `CArray` (count, element size, capacity, data,
   `CMutex` +16), the resmgr OCB (`CHfsOcb`, `iofunc_ocb_t` plus read handle, reply id, blocked flag and a
   `CMutex` at +40), `CHfsDevice` (a `CValueQueue` at +0x80, index +0x220, name +0x224 and its length) and the
@@ -398,9 +399,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
 - `CMutex::init` (0x80822e8, empty) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
-- `CIDNodeList` (`CHfsNodes.cc`, a singleton list of `CIDNode`s linked through +20): `add` (0x8085ab0) tests the
-  `new` result (`_Znwj`) and lays the constructor call out of line, which a plain `new` does not give (a `throw()`
-  class `operator new` 32 of 60, explicit placement under `__builtin_expect(p != 0, 0)` 10 of 66).
 - `CResMgr`: `devctl` (0x8082d3c, dcmds 0xc0040502-0xc004050a on the IOS singleton 0x8049ea8 and a stack `CTransTel`,
   vtable 0x8090ee8, ctor 0x8064a00, dtor 0x8064a24): 59 of 438; the shapes are the `(buf != 0 && n > 0) != 0`
   test, each `CTransTel` call chain as one expression (`CIOS::instance()->iosRead(t.id(), t.type(), t.len(),
@@ -412,12 +410,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   the attribute parameter (12-byte frame, ours 8). `int cnt = n;` ahead of the first `size()` call gives the raw arm's order. The
   parameter gets its own slot when it is copied to a local and a label joins behind the null tests (`int bad = 0; if (...) bad = 1; if
   (bad) return -1;`), but then the raw arm moves inline and `off` is spilled too; references and accessors tried.
-- `CDirNode::segment` (0x8086064, copies one `[A-Za-z0-9_$]` path segment): 59 of 62 with separate null tests and
-  the letter tests as one `(... || ...) != 0`; register allocation only (the original keeps the pointer in r9 and
-  saves it, ours uses r3).
-- `CDirNode::insert` (0x8086170, adds a path below a directory, creating subdirectories): 79 of 164; the original
-  moves the new node into the register of the dead `id` argument (r10) where ours uses r11, and its pool is one
-  halfword further on.
 - `CSenGps` drafts in `src/ndr/park/SenGps.cc` (it carries `SenGps.cc`'s declarations):
   `KalmanCommand` (0x807be68, the `KALMAN INIT` keywords into the sensor's
   `GyroKalman`, then the SR, sensoric-direction and temperature-calibration commands): with `-fno-rerun-loop-opt` (the
@@ -453,9 +445,10 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `bitPut` address: the DImode product of the `/ 7` counts as live from the entry and takes r11/r12, so ours evicts the
   address and loads it twice (inline helpers, forms of the division and the choice, single flags tried).
 - Tried again without a gain: `CIDNode::read` (with `-funswitch-loops` and callee types toggled as well).
-- The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 64 of 217 with the `switch` in the order 0, `default`, 1;
-  what differs is the high nibble arm (`mov #9,r1` in the slot of its branch, the shifted value stored through r5) and
-  registers. Regrename's picks want 1 before `default`, but then the argument test and the arm come out worse.
+- The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 4 of 222 with the `switch` in the order 0, `default`, 1, the high
+  nibble arm first and `n++` ahead of the store. Left: the two flags of the first `' '`/`'\b'` test have r3 and r5 swapped, so the original
+  used r3 for something before it. Declaration orders, `c`'s type and scope, forms of the `case 0` body, `break` for `continue` and
+  inline helpers tried.
 - `CDrCore` (0x8081658-0x8081b04, C++): a table of 256 channel pointers (`prev`
   buffer, length, counter, period); `run` delta-codes each log stream (`LogStream` from `logstream.c`) against the previous one.
 - `COperator` (`CDiagState.cc`, vtable 0x8097af8, a `CComponent`) evaluates an operator list: operands and
