@@ -7,6 +7,9 @@ enum { MaximumTextLength = 255 };
 
 extern const char traceIndentation[16][16] __asm__("d_093de5c0");
 extern const char s_contextFormat[] __asm__("s_093de6c8");
+extern const char s_messageFormat[] __asm__("s_093de710");
+extern const char s_assertFormat[] __asm__("s_093de6e8");
+extern const char s_assertContextFormat[] __asm__("s_093de700");
 extern const char s_logTraceAdministration[] __asm__("s_093de74c");
 extern const char s_created[] __asm__("s_093de768");
 
@@ -74,6 +77,28 @@ CGnLogTraceAdministration::CGnLogTraceAdministration() : m_mutex(s_logTraceAdmin
     char text[256];
     unsigned length = formatText(text, MaximumTextLength, s_created, m_bufferSize);
     if (length > MaximumTextLength)
+        length = MaximumTextLength;
+    text[length] = '\n';
+    write(text, length + 1);
+}
+
+void CGnLogTraceAdministration::trace(double time, const CGnTraceMessage &, const CGnThreadInfo *thread,
+                                      const char *format, __builtin_va_list arguments)
+{
+    char text[256];
+    CGnTimeText timeText;
+    int available = MaximumTextLength;
+    int length = formatText(text, available, s_messageFormat, formatTime(time, timeText), thread->m_processId,
+                            thread->m_threadId);
+    bool isComplete = (length >= 0) & (length <= available);
+    if (isComplete) {
+        available -= length;
+        int added = formatText(text + length, available, format, arguments);
+        isComplete = (added >= 0) & (added <= available);
+        if (isComplete)
+            length += added;
+    }
+    if (!isComplete)
         length = MaximumTextLength;
     text[length] = '\n';
     write(text, length + 1);

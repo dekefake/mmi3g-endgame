@@ -3617,7 +3617,7 @@ Parked functions, with the best attempt and what was ruled out:
   loads of the other arguments, the original stores them behind (`pread64` and the trace). It needs strict aliasing, a second
   variable for the position, `bool status = TimerTimeout_r(...) >= 0` and a second timeout variable set to 0.
 - Parked in `CGnLogTraceAdministration`: `080b5d7c`
-  (`traceAssert`) and `080b5f08` (`trace`: the two halves of the `length >= 0 & length <= available` test swap r1 and r2).
+  (`traceAssert`).
   Ruled out: operand order, `bool`/`int` helpers, locals, macros, minimum helpers, loop forms.
 - The Hydra server and heap sources need `-fno-rerun-cse-after-loop`: without it constants and addresses are kept in
   callee-saved registers where the original loads them again.

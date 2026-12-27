@@ -14338,3 +14338,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A value goes through a scratch register into two variables** (`mov.l @(16,r9),r1; add r1,r13; mov r1,r11`): the member is read twice in the source,
   `available += object->m_size; found = object->m_size;`, not copied from the first variable.
 - A loop that jumps back to its test at the top instead of repeating it at the bottom: `for (;; next) { if (!object) break; ... }`.
+- **The two halves of `(n >= 0) & (n <= size)` in swapped scratch registers** (`not` in r2, `movt` in r1): the result is a variable that is assigned
+  again after the next call, `bool isComplete = ...; if (isComplete) { ...; isComplete = ...; }`. A value used in several blocks is allocated after the
+  local ones, so the other half takes r1 first (`CGnLogTraceAdministration::trace`).
