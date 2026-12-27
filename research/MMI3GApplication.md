@@ -4264,9 +4264,7 @@ Differences are the number of instructions of the best draft that differ.
 
 - Order or scheduling only: `08cb9370` getElementFromReference
   (`extu.w` one instruction early) 2, `08cd1eac` setValue (copy of
-  `this` later) 4, `08cc7830` restart 4, `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
-  getDistance 5, `08cba878`
-  knot killer constructor (argument loads earlier) 14. Statement orders were searched.
+  `this` later) 4, `08cc7830` restart 4, `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, Statement orders were searched.
 - One instruction more or fewer: `08cdf848`, `08cdf968` loadObject 2 each; `08cd15bc`, `08cdc7a0`: an
   `extu.b` that only one side has, with `int`, `bool` and `|` forms of the test tried.
 - Same code, registers swapped: `08cb993c` getEndRoutePart (r8/r10, saved position and clip result) 6, `08cba110`
@@ -4287,7 +4285,7 @@ Differences are the number of instructions of the best draft that differ.
   read again after `strlen`.
 - `08cd1d74` loadTree 51 and `08cd3750` collectTexts 11: the flags word is loaded again for each bit. `08cd2ce8` findCrossing 14:
   result variable folded in ours. `08cd2e80` readNames 94: `last` kept in r14.
-- Further away, structure right: `08ccda44` 12, `08cd524c` 7, `08cd324c` 7, `08ccc38c` 21,
+- Further away, structure right: `08cd324c` 7, `08ccc38c` 21,
   `08cc7440` 26, `08cd14a0` 28, `08cb27dc` 8, `08cb16a8` read_prelude 20, `08cb56dc` 41,
   `08cb4fd4` 102, `08cbc0a0` copyFrom 39, `08cbb404` addCallback 56,
   `08cbc5c8` 110.

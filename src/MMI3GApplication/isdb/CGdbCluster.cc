@@ -179,3 +179,15 @@ int CGdbCluster::isFree()
     }
     return isFree;
 }
+
+int CGdbCluster::findTileAtPosition(int x, int y, const CGdbLevel *level, int isRelative) const
+{
+    CGdbCluster *cluster = (CGdbCluster *)this;
+    int index = cluster->findTile((x - m_left) / level->m_tileWidth, (y - m_bottom) / level->m_tileHeight, isRelative);
+    int id = -1;
+    if (index >= 0) {
+        const CGdbTileEntry &entry = m_tiles[index];
+        id = entry.m_id;
+    }
+    return id;
+}

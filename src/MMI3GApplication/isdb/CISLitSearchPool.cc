@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fno-builtin -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
 /* asmtree-syms: memset=0x0804b7cc memcpy=0x08049910 strlen=0x0804cc08 __ashldi3=0x08048cec strcpy=0x08048cd0 strncpy=0x0804b1ac sprintf=0x0804bf58 _ZN17CISLitSearchMatchC1Ev=0x08301d88 _ZN16CISLitSearchPoolC1EP14CISLitDatabase=0x08ccb574 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN14CISLitLocationC1Ev=0x0822c3c6 _ZN14CISLitLocationC1Eit=0x08c9e3b0 _ZN12CISLitSearchD1Ev=0x08cd1734 _ZN16CISLitSearchSlotC1EP14CISLitDatabase=0x08ccd97c _ZN12CISLitSearchC1EP14CISLitDatabase=0x08cd162c */
 #include "CISLitSearchPool.h"
+#include "CISLitText.h"
 
 extern "C" void *memset(void *target, int value, unsigned size);
 extern "C" unsigned strlen(const char *text);
@@ -652,4 +653,21 @@ CISLitSearchSlot::CISLitSearchSlot(CISLitDatabase *database) : m_search(database
     m_isActive = 0;
     m_isKept = 0;
     m_extra[0] = 0;
+}
+
+int CISLitSearchSlot::openText(int index, CISLitSearchPool *)
+{
+    while (0)
+        ;
+    const char *text = m_search.readText(index, &m_first, &m_last, 0, 0, 0);
+    if (text) {
+        strcpy(m_text, m_prefix);
+        appendLitText(m_text, text);
+        m_index = index;
+        m_state = m_search.getState(&m_first);
+        m_isDuplicate = 0;
+        return 1;
+    }
+    m_index = -1;
+    return 0;
 }

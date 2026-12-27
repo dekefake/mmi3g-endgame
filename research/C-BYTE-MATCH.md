@@ -13544,3 +13544,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Object followed by tables in the same block** (constructor): advance one `char *position` over the parts, instead of `base + n` for each.
 - **`@(0,rN)` for the first member of a sub-struct at an offset above 64**: store the members directly (`m_box.m_left = 0;`), not through
   an inline method of the struct.
+- **Body instructions that never move above the prologue's stack adjustment, or above some other point, for no visible reason**: a
+  disabled trace, `while (0) CGnTraceNull();` (or `while (0) ;` where the frame has no extra 4 bytes). The empty loop is gone, its loop notes
+  stay, and sched2 treats them as a barrier. Try it at the start of a function, then between statements, before searching statement orders
+  (`CISLitSearchSlot::openText`, `CGdbRouteKnotKiller` constructor).
