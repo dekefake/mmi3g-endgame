@@ -14760,3 +14760,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `movt; exts.w; tst` or `negc; exts.w; tst` on a flag test: an inline function that returns `short` (`inline short isSystemState(int flag)`).
 - A zero shared between two address-taken variables and an argument, with a flag that has a zero of its own: the flag's `= 0` stands after the
   others in the source. In a `while` loop of a list reader, language, region and the like are set to 0 before the loop (`readNavCoreMessage`).
+
+`if (a) ... else if (b) ... else ...` as the last statement of a loop: a `continue` at the end of one arm changes nothing but the
+branch prediction, and with it which side fills the delay slot. A conditional range test written as `if (done) break;` at the top
+of `for (;;)` keeps the test at the top, `for (; !done;)` moves it to the end. A comparison of a 0/1 value that comes out as
+`cmp/pl` is written `flag > 0`. (`tmcMain`)
+
+Two loops that use the same stack slot or register pair for `i` and `bit` share one function-scope variable. (`CTmcRouteList::copyMessages`)
