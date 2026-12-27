@@ -4748,8 +4748,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   the created flag on the stack. Ruled out: `bool`, a guard before the loop, `do`, unsigned index.
 - `08f22e18` (`CLwtSDSFileHeader` constructor): only the store order and address registers differ (31 lines after permuting the statements);
   the firmware stores the last member first.
-- `08f23f70` (`CLwtSDSFileIO::convertLocationName`): the firmware loads and tests the first character again at the loop entry and compares the
-  lower case range unsigned. Ruled out: `int` range helpers, an assignment in the loop condition, an early return.
 - `08f18210` (`CLwtSDSPrepareList::handleResult`): the firmware frame is 200 bytes larger, because the search and collector objects of the
   four result blocks have their own stack slots; ours share them. Ruled out: a request reference, an inline helper for the blocks.
 - `08f19240` (`CLwtSDSGetListInfo::getPoiInfo`): only the address of the country differs, the firmware copies the request pointer before it
