@@ -2661,9 +2661,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     assert, ours loads `0x4fc` again at the fifth. Needs `-fcheck-new`; `if (!x) if (!x) assert` on the second or third
     assert ends the cse path there. Ruled out: doubled tests on every assert and timer, `-fno-gcse`, branches in the
     initialisers.
-  - `087e31e4` (waveband info, 10 of 218): only `isEnabled` and the list append address swap `r12`/`r13`. Both have five
-    uses; ours gives the append address the shorter life by one instruction (the `1000` load between the two sets).
-    Ruled out: field orders, `stub` or the list bound earlier, per-band references.
 - Parked: `087d3ae4` (`CPMMEBaseDBLCtrl::vcSelectList`, 33 of 576): only the reload registers are one step off, from the
   `start = 0` store on and again after the `index < 0` arm, with `start`, `count` and `flags` declared before the list;
   with the list first (as the original calls its constructor first) 85 differ. The original seems to pick the zero's
