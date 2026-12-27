@@ -4,7 +4,6 @@
 #include <unistd.h>
 #include "ser8250hb.h"
 
-
 TTYINIT devinit = {
 	.baud = 57600,
 	.isize = 2048,
@@ -34,7 +33,7 @@ int options(int argc, char *argv[])
 	ttc(TTC_INIT_RAW, &devinit, 0);
 	devinit.c_cflag |= CLOCAL;
 	set_defaults(&devinit);
-	pci_index = pci_vendor = pci_device = -1;
+	pci_base_index = pci_vendor_id = pci_deviceid = -1;
 	devinit.intr = -1;
 	while (optind < argc) {
 		rx_timeout = 4;
@@ -83,13 +82,13 @@ int options(int argc, char *argv[])
 					devinit.div = strtoul(p + 1, NULL, 0);
 				break;
 			case 'B':
-				pci_index = strtoul(optarg, NULL, 10);
+				pci_base_index = strtoul(optarg, NULL, 10);
 				break;
 			case 'D':
-				pci_device = atoh(optarg);
+				pci_deviceid = atoh(optarg);
 				break;
 			case 'V':
-				pci_vendor = atoh(optarg);
+				pci_vendor_id = atoh(optarg);
 				break;
 			}
 		}
@@ -100,7 +99,7 @@ int options(int argc, char *argv[])
 				devinit.port_shift = strtoul(optarg + 1, &optarg, 0);
 			if (*optarg == ',')
 				devinit.intr = strtoul(optarg + 1, NULL, 0);
-			if (pci_vendor == 0xffff || pci_device == 0xffff) {
+			if (pci_vendor_id == 0xffff || pci_deviceid == 0xffff) {
 				WARN("%s: Vendor and device ID must be defined!");
 				return 0;
 			}

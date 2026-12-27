@@ -4,9 +4,6 @@
 #include <sys/mman.h>
 #include "ser8250hb.h"
 
-extern void *pci_dev __asm__("d_08053ba0");
-extern struct pci_dev_info pci_info __asm__("d_08053ba4");
-
 int pci_handle = -1;
 
 #define ERR(fmt, ...) do { \
@@ -37,7 +34,7 @@ static inline void clear_port(volatile uint8_t **port)
 
 static inline struct intr_list *get_intr_list(DEV8250 *dev)
 {
-	struct intr_list **p = &intr_lists, *e;
+	struct intr_list **p = &irq_lists, *e;
 
 	for (;;) {
 		e = *p;
@@ -108,24 +105,24 @@ int create_device(TTYINIT *dip, unsigned unit, int rx_timeout, int dbg)
 			ERR("%s: Could not attach to PCI.");
 			return -1;
 		}
-		memset(&pci_info, 0, 0xf0);
-		pci_info.VendorId = pci_vendor;
-		pci_info.DeviceId = pci_device;
-		pci_dev = pci_attach_device(NULL, 0xfd0023, 0, &pci_info);
-		if (pci_dev == NULL) {
-			ERR("%s: Could not locate adapter %04X:%04X", pci_info.VendorId, pci_info.DeviceId);
+		memset(&pci_info, 0, sizeof(pci_info));
+		(&pci_info.dev)->VendorId = pci_vendor_id;
+		(&pci_info.dev)->DeviceId = pci_deviceid;
+		pci_dev_handle = pci_attach_device(NULL, 0xfd0023, 0, &pci_info.dev);
+		if (pci_dev_handle == NULL) {
+			ERR("%s: Could not locate adapter %04X:%04X", (&pci_info.dev)->VendorId, (&pci_info.dev)->DeviceId);
 			return -1;
 		}
 	}
 	port = mmap_device_memory(NULL, REG_COUNT << dip->port_shift, PROT_READ | PROT_WRITE | PROT_NOCACHE, 0,
-		pci_info.CpuBaseAddress[pci_index] + dip->port);
+		(&pci_info.dev)->CpuBaseAddress[pci_base_index] + dip->port);
 	for (i = 0; i < REG_COUNT; i++) {
 		dev->port[i] = port;
 		port += 1 << dip->port_shift;
 	}
 	dev->intr = dip->intr;
 	if (dev->intr == -1)
-		dev->intr = pci_info.Irq;
+		dev->intr = (&pci_info.dev)->Irq;
 	set_port(dev->port[REG_LC], 0x80, 0x80);
 	printf("UART: %s\n", fpga_version(dev->port[REG_ID]));
 	LOG(5, "UART version: %s", fpga_version(dev->port[REG_ID]));

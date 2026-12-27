@@ -5,13 +5,24 @@
 #include <sys/syspage.h>
 #include "ser8250hb.h"
 
+TTYCTRL ttyctrl;
+char *progname;
+uint64_t clock_start;
+uint64_t cycles_sec;
+uint16_t pci_vendor_id;
+uint16_t pci_deviceid;
+uint16_t pci_base_index;
+void *pci_dev_handle;
+struct pci_adapter pci_info;
+struct intr_list *irq_lists;
+
 int main(int argc, char *argv[])
 {
 	static const int sigs[] = {SIGBUS, SIGSEGV, SIGILL, 0};
 	const char *plabel, *date, *user, *host;
 
-	cycles_per_sec = SYSPAGE_ENTRY(qtime)->cycles_per_sec;
-	start_cycles = ClockCycles();
+	cycles_sec = SYSPAGE_ENTRY(qtime)->cycles_per_sec;
+	clock_start = ClockCycles();
 	stackdump_init(sigs);
 	if (argv == NULL) {
 		LOG(2, "devc-ser8250hb: argv pointer was NULL");
