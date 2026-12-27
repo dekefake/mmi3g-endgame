@@ -35,6 +35,7 @@
 0804cc18 src/SSSProcess/GcfGdm_CallVersion.c
 0804ccf0 src/SSSProcess/GcfGdm_CallIds.c
 0804cdc8 src/SSSProcess/GcfGdm_TimerCb.c
+0804ce84 src/SSSProcess/GcfGdm_ChanThread.c
 0804d8c0 src/SSSProcess/GcfGdm_SplitPath.c
 0804d948 src/SSSProcess/GcfGdm_SetString.c
 0804d9c0 src/SSSProcess/GcfGdmData_ClearParams.c
@@ -119,6 +120,7 @@
 08051b9c src/SSSProcess/GDM_AppendValues.c
 08051d98 src/SSSProcess/GDM_AppendField.c
 08051f5c src/SSSProcess/GDM_BuildRequest.c
+08052048 src/SSSProcess/GDM_BuildEvent.c
 080528d8 src/SSSProcess/GDM_BuildErrorReply.c
 08052970 src/SSSProcess/GDM_BuildStatusReply.c
 08052a08 src/SSSProcess/GDM_BuildScopeReply.c
@@ -250,6 +252,7 @@
 08062438 src/SSSProcess/prompter/playerDecoderCb.c
 08062640 src/SSSProcess/prompter/playerRemoveLastSetMarkerLL.c
 0806275c src/SSSProcess/prompter/playerStartDecode.c
+080628f4 src/SSSProcess/prompter/playerStartVoiceMemo.c
 08062d7c src/SSSProcess/prompter/playerStartPlayPreProcTTS.c
 0806314c src/SSSProcess/prompter/playerPlayTTS.c
 08063464 src/SSSProcess/prompter/playerStartDirectTTS.c
@@ -1663,6 +1666,7 @@
 080fd6d4 src/SSSProcess/gdmres/GdmRes_FreeNumbers.c
 080fd6fc src/SSSProcess/gdmres/GdmRes_FreeCode.c
 080fd860 src/SSSProcess/gdmres/GdmRes_ReadHeader.c
+080fd95c src/SSSProcess/gdmres/GdmRes_LoadCode.c
 080fdfb4 src/SSSProcess/gdmres/GdmRes_ReadInfo.c
 080fdff4 src/SSSProcess/gdmres/GdmResHeap_Create.c
 080fe038 src/SSSProcess/gdmres/GdmResHeap_Destroy.c
