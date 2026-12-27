@@ -6297,6 +6297,7 @@ split src/MMI3GApplication/lwt/CLwtPoiSearchFilter.cc
 split src/MMI3GApplication/lwt/CLwtPoiDetailBuilder.cc
 split src/MMI3GApplication/lwt/CLwtPoiDetailResult.cc
 split src/MMI3GApplication/lwt/CLwtPoiDetailSearch.cc
+split src/MMI3GApplication/lwt/CLwtBlockTable_add.cc
 split src/MMI3GApplication/lwt/CLwtLocationInputCache.cc
 split src/MMI3GApplication/lwt/CLwtLitAccess.cc
 split src/MMI3GApplication/lwt/CLwtGetDetails.cc
