@@ -4796,6 +4796,7 @@
 081d6d2c src/PSSBSSProcess/bt_stepName.c
 081d6e24 src/PSSBSSProcess/bt_runAction.c
 081d6f20 src/PSSBSSProcess/bt_stepLinkKey.c
+081d7044 src/PSSBSSProcess/bt_onStackEvent.c
 081d7484 src/PSSBSSProcess/history_event.c
 081d7500 src/PSSBSSProcess/bt_profileEnable.c
 081d7550 src/PSSBSSProcess/bt_profileDisable.c

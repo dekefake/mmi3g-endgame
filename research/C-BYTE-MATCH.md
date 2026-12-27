@@ -13921,3 +13921,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Two zero stores side by side, one from a register known to be zero and one from a fresh `mov #0`**: the second goes through a
   variable that is assigned again later (`err = 0; m.b = err; ...; err = call(...)`), so cse takes that variable as the
   canonical zero. Its later assignment ends the life of that zero: later stores then use the new call result.
+- **`mov r9,r12` in the slot of a null test, then the copy used as zero (`mov.w r12,@r1`, `mov r12,r4` for a loop index)**: the tested
+  value is the result of an inline lookup (`char *n = 0; ...; return n;`), and the zero an `int` parameter of the inline helper called
+  in the null arm. The index takes that parameter (`int first`), which keeps the register busy and spills the next pointer (`bt_onStackEvent`).
