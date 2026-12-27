@@ -1,6 +1,7 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
 /* asmtree-syms: _ZTV11CIDNodeList=0x08096fc8 _ZN11CIDNodeListD1Ev=0x080859e0 _ZN11CIDNodeListD0Ev=0x080859fc _ZN7CIDNodeC1EiPS_RK8NodeInfoi=0x080864ec _ZTV7CIDNode=0x08097190 _ZN7CIDNodeD1Ev=0x08086530 _ZN7CIDNodeD0Ev=0x08086550 _ZTV5CNode=0x0809743c _ZN5CNodeC2EiRK8NodeInfo=0x08086c90 _ZN5CNodeD2Ev=0x08086cb4 _ZN5CNodeD1Ev=0x08086ccc _ZN5CNodeD0Ev=0x08086ce4 _ZTV8CDirNode=0x08097104 _ZN8CDirNodeC1Ei=0x08085f90 _ZN8CDirNodeD1Ev=0x08085fc0 _ZN8CDirNodeD0Ev=0x0808600c _ZTV9CDirEntry=0x080975a8 _ZN9CDirEntryC1EPKcP5CNodePS_i=0x080870b0 _ZN9CDirEntryD1Ev=0x08087148 _ZN9CDirEntryD0Ev=0x080871ac _ZTV10CHfsObject=0x080974c0 _ZN10CHfsObjectC1Ev=0x08086edc _ZN10CHfsObjectD1Ev=0x08086f18 _ZN10CHfsObjectD0Ev=0x08086f38 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 _ZTV11CAttribPool=0x08097034 _ZN11CAttribPoolC1Ei=0x08085bf4 _ZN11CAttribPoolD1Ev=0x08085c54 _ZN11CAttribPoolD0Ev=0x08085c98 */
 #include <errno.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/iofunc.h>
@@ -883,6 +884,178 @@ int hfsOpenName(resmgr_context_t *ctp, io_open_t *msg, void *attr, void *extra, 
     int r = iofunc_open_default(ctp, msg, &a->attr, extra);
     traceOut(75, 2, "open \"%s\" ok: attr 0x%p, stts %d", msg->connect.path, a, r);
     return r;
+}
+
+int hfsReadFile(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb, int block) __asm__("FUN_08084dcc");
+int hfsReadName(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_08085020");
+
+static inline int readNameDir(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb, HfsAttr *a)
+{
+    CNode *n = a->mNode;
+    traceOut(75, 3, "reading from dir @ 0x%p, attr 0x%p", n, a);
+    if (n == 0)
+        return 302;
+    CDirNode *d = (CDirNode *)n->v4();
+    if (d == 0) {
+        traceOut(75, 1, "No directory node found in NameTree");
+        return 302;
+    }
+    int count = d->mCount;
+    if (ocb->offset == count) {
+        traceOut(75, 3, "end of dir file");
+        MsgReply(ctp->rcvid, 0, 0, 0);
+        return _RESMGR_NOREPLY;
+    }
+    if (ocb->offset > count) {
+        traceOut(75, 2, "oops... someone seeked past end of dir");
+        return EINVAL;
+    }
+    HfsDirent *e = (HfsDirent *)d->at(ocb->offset);
+    MsgReply(ctp->rcvid, e->reclen, e, e->reclen);
+    ocb->offset++;
+    if (msg->i.nbytes > 0)
+        ocb->attr->flags |= IOFUNC_ATTR_ATIME;
+    traceOut(75, 3, "io_read_directory ok");
+    return _RESMGR_NOREPLY;
+}
+
+int hfsReadName(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb)
+{
+    int nonblock;
+    traceOut(75, 3, "read_name attr %p", ocb->attr);
+    int r = iofunc_read_verify(ctp, msg, ocb, &nonblock);
+    if (r != 0) {
+        traceOut(75, 1, "read_verify failed: %d %s", r, strerror(r));
+        return r;
+    }
+    if ((msg->i.xtype & _IO_XTYPE_MASK) != _IO_XTYPE_NONE) {
+        traceOut(75, 1, "read special type requested: 0x%x", msg->i.xtype);
+        return ENOSYS;
+    }
+    HfsAttr *a = (HfsAttr *)ocb->attr;
+    if (S_ISDIR(a->attr.mode))
+        return readNameDir(ctp, msg, ocb, a);
+    if (S_ISREG(a->attr.mode))
+        return hfsReadFile(ctp, msg, ocb, nonblock == 0);
+    traceOut(75, 1, "attrib corrupt");
+    return ENOSYS;
+}
+
+int hfsReadId(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_0808522c");
+
+static inline int readIdDir(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb, HfsAttr *a)
+{
+    traceOut(75, 3, "reading from ID dir attr 0x%p", a);
+    int count = CIDNodeList::instance()->mCount;
+    if (ocb->offset == count) {
+        traceOut(75, 3, "end of dir file");
+        MsgReply(ctp->rcvid, 0, 0, 0);
+        return _RESMGR_NOREPLY;
+    }
+    if (ocb->offset > count) {
+        traceOut(75, 2, "oops... someone seeked past end of dir");
+        return EINVAL;
+    }
+    CIDNode *n = CIDNodeList::instance()->at(ocb->offset);
+    if (n == 0) {
+        traceOut(75, 1, "No Name tree ID node index %d", ocb->offset);
+        return 302;
+    }
+    HfsDirent *e = (HfsDirent *)malloc(0x20);
+    if (e == 0) {
+        traceOut(75, 1, "can not allocate buffer");
+        return ENOMEM;
+    }
+    short len = snprintf(e->name, 11, "0x%lx", n->mId);
+    e->ino = 1;
+    e->inoHigh = 0;
+    e->offset = 0;
+    e->offsetHigh = 0;
+    e->reclen = 0x20;
+    e->namelen = len;
+    MsgReply(ctp->rcvid, 0x20, e, 0x20);
+    ocb->offset++;
+    free(e);
+    if (msg->i.nbytes > 0)
+        ocb->attr->flags |= IOFUNC_ATTR_ATIME;
+    traceOut(75, 3, "io_read_ID_directory ok");
+    return _RESMGR_NOREPLY;
+}
+
+int hfsReadId(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb)
+{
+    int nonblock;
+    traceOut(75, 3, "read_id attr %p", ocb->attr);
+    if (((HfsAttr *)ocb->attr)->info.b != 0)
+        ocb->offset = 0;
+    int r = iofunc_read_verify(ctp, msg, ocb, &nonblock);
+    if (r != 0) {
+        traceOut(75, 1, "read_verify failed: %d %s", r, strerror(r));
+        return r;
+    }
+    if ((msg->i.xtype & _IO_XTYPE_MASK) != _IO_XTYPE_NONE) {
+        traceOut(75, 1, "read special type requested: 0x%x", msg->i.xtype);
+        return ENOSYS;
+    }
+    HfsAttr *a = (HfsAttr *)ocb->attr;
+    if (S_ISDIR(a->attr.mode))
+        return readIdDir(ctp, msg, ocb, a);
+    if (S_ISREG(a->attr.mode))
+        return hfsReadFile(ctp, msg, ocb, nonblock == 0);
+    traceOut(75, 1, "attrib corrupt");
+    return ENOSYS;
+}
+
+int hfsWrite(resmgr_context_t *ctp, io_write_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_080854d0");
+
+int hfsWrite(resmgr_context_t *ctp, io_write_t *msg, iofunc_ocb_t *ocb)
+{
+    traceOut(75, 3, "writing ID ln %d, offset %lld", msg->i.nbytes, ocb->offset);
+    int r = iofunc_write_verify(ctp, msg, ocb, 0);
+    if (r != 0) {
+        traceOut(75, 1, "write_verify failed: %d %s", r, strerror(r));
+        return r;
+    }
+    if (msg->i.xtype & 1) {
+        traceOut(75, 1, "write special type requested: 0x%x", msg->i.xtype);
+        return ENOSYS;
+    }
+    if (S_ISREG(ocb->attr->mode)) {
+        char *buf = (char *)malloc(msg->i.nbytes);
+        if (buf == 0) {
+            traceOut(75, 1, "can not allocate buffer");
+            return ENOMEM;
+        }
+        CNode *node = ((HfsAttr *)ocb->attr)->mNode;
+        if (node == 0) {
+            traceOut(75, 1, "No Name tree node");
+            return 302;
+        }
+        CIDNode *n = (CIDNode *)node->v5();
+        if (n == 0) {
+            traceOut(75, 1, "No Name tree ID node");
+            return 302;
+        }
+        if (((HfsAttr *)ocb->attr)->info.flags == 0) {
+            traceOut(75, 2, "write ACCESS not enabled");
+            return EACCES;
+        }
+        resmgr_msgread(ctp, buf, msg->i.nbytes, sizeof(msg->i));
+        int w = n->write(ocb->offset, buf, msg->i.nbytes, ocb->attr);
+        if (w < 0)
+            return 302;
+        if (((HfsAttr *)ocb->attr)->info.b == 0)
+            ocb->offset += w;
+        else
+            ocb->offset = 0;
+        _IO_SET_WRITE_NBYTES(ctp, w);
+        free(buf);
+        ocb->attr->flags |= IOFUNC_ATTR_MTIME | IOFUNC_ATTR_CTIME;
+        traceOut(75, 3, "hfs_io_write ok");
+        return 0;
+    }
+    traceOut(75, 1, "attrib corrupt");
+    return ENOSYS;
 }
 
 int hfsWriteDebug(resmgr_context_t *ctp, io_write_t *msg, iofunc_ocb_t *ocb)

@@ -523,18 +523,8 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   first size case before the type stubs and the second after them. All 120 orders of the value-type cases score
   the same; inline switches and `?:` tried. Draft: `CHfsNodes_idNodeWrite.cc` (needs
   `int write(int off, const char *buf, int n, iofunc_attr_t *a)` in `CIDNode`, as declared).
-- HFS `read_ID` (0x8084dcc, the file read; `src/ndr/park/CHfsNodes_readFile.cc`) and `read_id` (0x808522c, the
-  ID directory; `CHfsNodes_readId.cc`), pasted into `CHfsNodes.cc`: 168 of 298 and 310 of 342. The size is
-  `msg->i.nbytes < (attr->nbytes - offset) ? msg->i.nbytes : (...)` (the macro, no temporary). Both, like
-  `read_name` and `write`, differ in block order: the original keeps its error blocks (special type, attribute
-  corrupt, no node) mid-function where ours moves them last; the node tests come out the same either way round.
-- HFS `read_name` (0x8085020, draft `CHfsNodes_readName.cc`): 235 of 264; the special-type test (its trace passes `msg->i.xtype`)
-  branches to a block the original places mid-function where ours puts it last, and the directory offset compare
-  comes out the same for `==`/`>` nesting, a `long long` count and `<`. HFS `write` (0x80854d0, draft `CHfsNodes_write.cc`): 203 of 268
-  with `if (mNode != 0) { ... }` and the attribute reread through `ocb->attr` at each use; the `CIDNode::write`
-  call passes the attribute as a fifth argument. Left: the original gives the "No Name tree node" path the shared
-  `return 302` epilogue and jumps there from the ID-node trace placed last; ours does the reverse. Branch order of
-  the two null tests tried.
+- HFS `read_ID` (0x8084dcc, the file read; `src/ndr/park/CHfsNodes_readFile.cc`): 168 of 298. The size is
+  `msg->i.nbytes < (attr->nbytes - offset) ? msg->i.nbytes : (...)` (the macro, no temporary); the block order differs.
 - `CDirNode::segment` (0x8086064, copies one `[A-Za-z0-9_$]` path segment): 59 of 62 with separate null tests and
   the letter tests as one `(... || ...) != 0`; register allocation only (the original keeps the pointer in r9 and
   saves it, ours uses r3).
