@@ -13534,3 +13534,4 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`unsigned v = f(); part[0] = v;`), with the parts read through a cast of the element.
 - `dmulu.l` with two `mul.l` for a square is `long long s = x; s *= x;`. `x ^ sign` with `sign = x >> 31` steers the registers of an absolute value.
 - A copy of an address before an `add` comes from a `T *const p` parameter.
+- An operand read through an inline accessor is loaded before one read as a member: `a.m_x - b.x()` loads `b` first, `a.m_x - b.m_x` and `a.x() - b.x()` load `a` first.

@@ -5,12 +5,14 @@
 int findLast(const CHBList<CHBDispatchTarget> &list, const CHBDispatchTarget &value) __asm__("FUN_08de2b04");
 
 extern const int isSessionStart[] __asm__("d_09a5b0e0");
+extern const CHBTraceInfo traceRemoveEntries __asm__("d_09d0ff38");
 extern const CHBTraceInfo traceClear __asm__("d_09d0ff44");
 extern const CHBTraceInfo traceRemoveNotifications __asm__("d_09d0ff50");
 extern const CHBTraceInfo traceExternal __asm__("d_09d0ff5c");
 extern const CHBTraceInfo traceInternal __asm__("d_09d0ff68");
 extern const CHBTraceInfo traceAdd __asm__("d_09d0ff80");
 extern const char s_file[] __asm__("s_09857e20");
+extern const char s_removedEntries[] __asm__("s_09857e3c");
 extern const char s_clearInvalid[] __asm__("s_09857e74");
 extern const char s_clearExternal[] __asm__("s_09857eac");
 extern const char s_removedNotifications[] __asm__("s_09857edc");
@@ -111,6 +113,27 @@ void CHBMOSTDispatchDataBase::readFunctionIds(const CHBMessageStream &data, CHBC
     const unsigned char *bytes = streamBytes(&data);
     for (int i = 0; i < length; i += 2)
         functionIds.insert(bytes[i + 3] << 8 | bytes[i + 4]);
+}
+
+void CHBMOSTDispatchDataBase::removeEntries(int fblockKey)
+{
+    CHBTrace trace(&traceRemoveEntries);
+    CHBDispatchKey key(0, 0);
+    for (int functionId = 0; functionId < MAX_FUNCTIONS; functionId++) {
+        key = CHBDispatchKey(fblockKey, functionId);
+        int index = m_entries.find(key);
+        if (index != -1) {
+            int count = m_entries.count();
+            while (index < count) {
+                if (fblockKey != m_entries.at(index).key.fblockKey())
+                    break;
+                m_entries.removeAt(index);
+                count--;
+                trace.info(s_removedEntries, fblockKey);
+            }
+            break;
+        }
+    }
 }
 
 void CHBMOSTDispatchDataBase::removeServices(const CHBMOSTServiceAddressList &services)

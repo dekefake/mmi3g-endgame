@@ -4610,8 +4610,7 @@ Parked functions, each complete in logic; the number is the differing lines.
   `08ddcdbc` (`onAnswerFromIgnoredDevice`, 18).
 - Net service wrapper: `08ddf650` (service status event, 15), `08ddf898` (`onSyncInitResourceCompleted`, 6: `r8`/`r9`).
 - Packetizer, monitor and routing: `08de073c` (`checkForPacketizerActions`, 10: `r8`/`r9`), `08de1d14` (`onInicMsg`, 30),
-  `08de3744` (`removeEntries`, 7: a zero store to the key before it is filled, and the operand order of the key compare is
-  `fblockKey != ...`), `08de419c` (`addSession`, 28).
+  `08de419c` (`addSession`, 28).
 - MOST message transport: `08df2d68` (`sendMOSTMessageToClient`, 34), `08df2ee0` (`changeInstanceId`, 36), `08df30ac`
   (`processMOSTMessage`, 35), `08df321c` (`sendMOSTMessageToClients`, 62), `08df3630` (`sendMostMessage`, 22), `08df38a0` (`sendDeviceId`, 7).
   The header words are built in another order; value, const reference and word helpers, `-fno-regmove`, `-fno-gcse`, `-O2` and
