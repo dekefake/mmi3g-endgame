@@ -14984,3 +14984,18 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   freed register): the argument is a named local (`CGGRTransform inverse = m.inverse(); CGGRQuad quad(corners, inverse);`).
   With the call written inside the constructor's arguments the address comes first. (`CGGRTile::prepare`)
 - **A member is loaded for an argument ahead of the inlined helper's own test**: the helper takes it by value, not as `const T &`.
+- **Two loops count in the same stack slot, or a loop's zero is loaded in the prologue**: one counter shared by the loops, declared and
+  initialised at the top of the function. (`CGBrunnelRouteSegment::updateHeights`)
+- **A parameter is copied before it is changed, or a spilled one is only ever reloaded**: it is `const` itself (`T *const tile`,
+  `const float near`), so regmove does not modify it in place. (`CG3DRenderer::updateTextureArea`)
+- **Float stores and loads next to each other in another order**: sched2's priorities depend on which stores may overlap. The same field of
+  two array elements conflicts, members of a struct with named points do not; `-fsched-verbose=6` shows the priorities.
+  (`CG3DRenderer::makeDummyDrawArrays`)
+- **Pointer copies made after a loop's entry test**: strength reduction of `buffer[i * n + k]`; pointers stepped in the source are copied
+  ahead of it. (`CGGRPolygon::addOutlinePoint`)
+- **A function's address is loaded again in the next block although gcse could share it**: an inline helper with two `return`s in the
+  condition ends cse's path there. (`CG3DRenderer::updateHeightScale`)
+- **0.0 loaded after the `fpscr` switch**: a non-const `float zero = 0;` used in several blocks, set again by reload. Arguments widened
+  before a reference is formed are `double` locals in front of it. (`CG3DRenderer::updateHeightScale`)
+- **An address formed again after a loop that also forms it**: the reference is declared inside the loop body.
+  (`CGGRRectangleInstance::drawShadow`, not matched yet)
