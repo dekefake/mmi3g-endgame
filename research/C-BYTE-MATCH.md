@@ -13553,3 +13553,12 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A test flag of an argument check (`movt`) is spilled although registers are free, and read back later with `cmp/pl`**: an inlined function tests
   the same argument again. The `cmp/pl` is that `cfg == 0`, read from the flag, not a signed test of the argument (PSSBSSProcess `DataAccess_Init`).
 - **Two stores of constants into neighbouring members come in the other order**: one of the members is an `enum`.
+- **A large inlined function is off by its spills** (PSSBSSProcess `NetAccess_Init`, 551 aligned lines to 0):
+  - An inlined function's variable is spilled in the original and has a register in ours: it is initialised again at the top (`int id = -1; i = 0;`)
+    and cse takes it for the zeros stored after it. The longer live range lowers its priority.
+  - The registers of a loop's variables show whether the source used one variable for several loops or one each.
+  - A stack pointer `m` reloaded inside a run of `m->x = 0`: the member stored just before has a type that aliases `m`.
+  - A loop test of `&`: only one operand order leaves the flag born after the load that needs r0. Swap the operands before anything else.
+  - A loop whose bottom jumps back to the `tst` of its entry test: `go = test; for (;;) { if (!go) break; ...; go = test; }`.
+  - Two insns of the block entry swapped at equal priority: the scheduler then counts dependents. The stores depend on each other only when the locals
+    have the same alias set, so `unsigned long` against `unsigned int` for a zeroed local decides it.

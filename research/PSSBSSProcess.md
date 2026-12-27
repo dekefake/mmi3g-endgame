@@ -593,19 +593,11 @@ it scored nothing; it was not started this round.
   slot), and `model` is `struct { char s[96]; } model = {""};`, which copies the 96 zero bytes at d_08337ad1
   with `memcpy` like the original (`char model[96] = ""` is a byte store and `memset`).
   Round a16: `*const` parameters are 742 aligned lines (751 plain) but more raw halfwords.
-- **Hard-parked.** Rounds a6, a7, a12, a16, a17, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. NetAccess_Init (0814f688, 2478 halfwords, sNetAccess_CheckDefValues and sNetAccess_RegistrCallbacks inlined;
-  draft 2414) and sNetAccess_NADPowerThread (08151cb4, 5200 halfwords, RunIOPort, writeCustomerID,
-  CheckNADRecovery and StartSermux inlined; draft 5984): Ghidra-derived drafts in out/wip/unpark-pss-a7, annotated
-  asm in out/wip/unpark-pss-a6. NetAccess_Init's field stores after `calloc(1, 0x904)` are Phone_Init's shape
-  (`ret`, `if (pp == 0 || ...) ret = 1; else if ((n = calloc(..)) == 0) ...`).
-  Round a12: NetAccess_Init rewritten (out/wip/unpark-pss-a12/NetAccess_Init.c, 764 of 2160 aligned lines off, the
-  Ghidra draft 1455): `struct NetAccess` 0x904 with four `struct NADLine { char name[44]; int polarity; }` at 0xa8,
-  the sermux ports and channel tables typed, `_Bool` fail flags (`xor #1`), both helpers `static inline`, the
-  NADOpen call taking the four lines by value (four 48-byte `memcpy` libcalls) and one return. Left: `ret` spilled
-  and `power` in r13 (the original the reverse), frame 0x1b4 against 0x1b8, and the main errors sharing one `Err;
-  ret = 1` tail in the original. sNetAccess_NADPowerThread was only surveyed: frame 0x434, `arg` spilled at 0x3b8
-  and three locals zeroed and one set to 1 in the prologue, 347 calls; its error strings repeat (16 MutexWait, 13
-  MutexSignal, 9 EventMgr_Send sites), so the inlined helpers are called from several places.
+- sNetAccess_NADPowerThread (08151cb4, 5200 halfwords): RunIOPort, writeCustomerID, CheckNADRecovery and
+  StartSermux inlined. Only surveyed, no draft from the disassembly yet: frame 0x434, `arg` spilled at 0x3b8, three
+  locals zeroed and one set to 1 in the prologue, 347 calls; its error strings repeat (16 MutexWait, 13 MutexSignal,
+  9 EventMgr_Send sites), so the inlined helpers are called from several places. `struct NetAccess` is in
+  NetAccess_Init.c.
 - **Hard-parked.** Rounds a3, a5, a16, a17, a19, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. SimService_Init (08154834, 1KB, C in out/wip/unpark-a3, 568 vs 572 halfwords, ~40 op lines off, all strings
   and callees named): control flow and the field-init stores follow; the helpers' errors are `Err(...); fail = 1;`.
   Left: registers. The original keeps `owner` r13, `info` r12, CheckDef's `fail` r10, `s + 124` r9 and the

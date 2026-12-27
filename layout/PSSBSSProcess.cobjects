@@ -60,6 +60,7 @@
 0804e30c src/PSSBSSProcess/sVCard_DASetEventDest_callDataCompFunc.c
 08061e24 src/PSSBSSProcess/DataAccess_Init.c
 0811c974 src/PSSBSSProcess/RcCtrl_GcfMsgMgr_Event_ServiceConnectCB.c
+0814f688 src/PSSBSSProcess/NetAccess_Init.c
 08151344 src/PSSBSSProcess/sNetAccess_ProcessThread.c
 0804e368 src/PSSBSSProcess/sVCard_DASetEventDest_respDataDecompFunc.c
 0804e3ec src/PSSBSSProcess/VCard_BssOppOpen_Call.c
