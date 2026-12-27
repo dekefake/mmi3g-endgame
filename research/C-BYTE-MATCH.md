@@ -14607,3 +14607,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   A helper with an `&&` between the two accesses puts a label there and both become `mov.w #1808,r0; mov.l @(r0,rn)`; write the condition out.
 - **Two call-crossing registers swapped although all expressions agree**: compare `floor(log2(refs)) * refs / length` of both in the `lreg` dump and look
   for a statement whose position moves one length, such as `status = 0;` ahead of the trace call instead of behind it.
+- **`tst r0,r0; subc r4,r4; not r4,r4; add #3,r4`** (`checkArrival`): `(isSilent == 0) + 2`. The ternary `isSilent ? 2 : 3` gives `movt; add #2`.
+- **A call-crossing register skips one that looks free** (a function address in r11 while r8 is only used later): the later value shares its variable
+  with an earlier short-lived one (`length = endDistance(); if (...) return; length = lengthFrom();`), whose copy is optimised out but still conflicts.

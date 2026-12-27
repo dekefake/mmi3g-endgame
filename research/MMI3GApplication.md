@@ -3808,8 +3808,6 @@ Parked functions, each complete in logic; the differences are what is left after
   matching prologue and 150 lines. Ruled out: the two `break` tests joined with `&&`/`||`.
 - `08290fac` (`get_triangle_val`): only the inner search's registers (`r10`, `r11`, `r12` rotated between index, inner index and object
   pointer), 30 lines. Loop forms, `goto`, reference parameters and nine flags do not change it.
-- `082adcbc` (`zfdoit_mache_ggf_zielansage`): 31 lines. The trace function sits in `r11` where ours takes `r8`, and the announcement flags
-  (2 when silent, else 3) come from `subc; not; add #3` against `movt; add #2`; the ternary, `3 - (x != 0)` and a decrement were tried.
 
 ## Speech driver for the navigation (`nav/CSecDriver*`, 0x82f0000-0x830ffff)
 
@@ -4174,6 +4172,9 @@ Parked:
   `for`, `while` and `do` forms, index types, shared and local variables, list and database accessors, references.
 - `08eb7dbc` printMemoryStatus 5: only two frame slots differ (record at 148 and trace stream at 200; ours stream at 148, record at 160). Ruled out:
   temporaries, inline writers, nested scopes, one struct for info and buffer, stream sizes 4 and 8.
+  The first scope takes exactly 200 bytes without any filler, and info (116), buffer (32) and record (52) fill them again, so the firmware allocates the
+  record ahead of the stream but constructs it after. Needs `short m_status` at offset 12 of `SNavDatabase`.
+  Draft: `out/drafts/08eb7dbc_printMemoryStatus.cc` of the t3/mmi-opus8 worktree.
 - `08eb280c` updateSystem 44 of about 900 (belongs in `dbmInstall.cc`): in the retry part the firmware keeps the address of the trace object in a second
   register, which pushes `start` to the stack (frame 68, ours 64). Ruled out: nested or inlined conditions, all loop forms, declaration orders.
 
