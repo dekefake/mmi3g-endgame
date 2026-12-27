@@ -14283,3 +14283,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `add #8,r14` in the slot of the branch to the epilogue, with no `add #4,r15`, asks for `return a < b ? call(...) : 0;`.
 - xaclib files with that code match with `-fno-rerun-cse-after-loop -fno-cse-follow-jumps -fno-cse-skip-blocks` and strict aliasing left on.
   Try that set first there (`xacFirstText`, `xacNextOffset`).
+- **`mov r14,r4; add #56,r4` for a call although a callee-saved register already holds that address** (needed again after the call): the local is a union
+  passed as `&word`, and the later stores go through a pointer to its byte member. With a plain array the two addresses are one register
+  (`xacCheckEndian`, 7 to none).
