@@ -15747,3 +15747,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   dependences in ours and none in the firmware. `m_curve[0].m_coordinates[0]` loses the member's name in the memory attributes (an array of structs), a
   member `float m_curve[36][3]` keeps it, so stores to different members are independent and get equal priority
   (`CG3dJVSymbolicDoubleExit`; the priorities in the `-fsched-verbose=6` list showed it: nothing in the source order can move them).
+- **Two copies at a loop head in the wrong order (`mov r12,r1` ahead of `mov r11,r3`), `add #1,r11` right before the loop and again in the slot of the jump
+  back**: the increment is the first statement of the loop. The delay slot pass took it from the jump's target and moved the label behind it. The
+  scheduler still saw it in the block, where the second copy waits for it (`for (;;) { index++; ... }`, `xacFindNeighbours`).

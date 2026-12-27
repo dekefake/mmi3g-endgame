@@ -3578,7 +3578,7 @@ Parked:
 
 Lines that differ in the best draft are in brackets.
 
-- `08278004` (2: `mov r12,r1` stands in front of `mov r11,r3; add r3,r3` at the top of the outer loop, ours behind; reader helpers, pointer copies, loop notes and ignored boolean helpers ruled out), `0827be2c` (71, `xacNextLayerVector`: complete in C, position and index swap r10 and r11 and the inner loop takes other registers; a separate loop counter gives r10 but loses r11; declaration order and flags change nothing).
+- `0827be2c` (71, `xacNextLayerVector`: complete in C, position and index swap r10 and r11 and the inner loop takes other registers; a separate loop counter gives r10 but loses r11; declaration order and flags change nothing).
 
 ## Navigation functions 0x829-0x82b (`nav/`)
 
