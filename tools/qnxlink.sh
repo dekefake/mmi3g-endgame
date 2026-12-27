@@ -4,6 +4,7 @@ ld=$bu/ld/ld-new
 gcc=$GCC_3_4_4/gcc
 sdk=$("$root/tools/qnxsdk.sh")
 . "$root/tools/libgcc34.sh"
+lib1funcs_asflags=()
 
 qnx_crt() {
     local obj args
@@ -20,11 +21,13 @@ qnx_crt() {
 }
 
 qnx_libgcc() {
-    local isa=$1 member members=()
+    local isa=$1 member members=() asflags
     shift
     for member; do
         libgcc34 "$member" "_$member" "$isa"
-        "${as[@]}" --isa="$isa" -o "_$member.o" "_$member.s"
+        asflags=()
+        case $member in movstr_i4|sdivsi3_i4|udivsi3_i4|set_fpscr) asflags=("${lib1funcs_asflags[@]}") ;; esac
+        "${as[@]}" --isa="$isa" "${asflags[@]}" -o "_$member.o" "_$member.s"
         members+=("_$member.o")
     done
     rm -f libgcc.a

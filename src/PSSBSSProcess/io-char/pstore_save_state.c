@@ -2,7 +2,7 @@
 #include <string.h>
 #include "iochar.h"
 
-extern const char s_pstore_save_err[] __asm__("s_0839cc9c");
+static const char save_err[] = "io-char: pstore_save_state: ps_obj_store for %s = %d: %s";
 extern int ps_obj_write_x(ps_handle_t *hdl, void *data, size_t size, unsigned flags) __asm__("FUN_0823c1a0");
 
 int pstore_save_state(TTYDEV *dev)
@@ -38,7 +38,7 @@ int pstore_save_state(TTYDEV *dev)
 	return -1;
 err:
 	if (dev->verbose > 4)
-		slogf(6, 3, s_pstore_save_err, dev->name, n, strerror(errno));
+		slogf(6, 3, save_err, dev->name, n, strerror(errno));
 	return -1;
 out:
 	return 0;
