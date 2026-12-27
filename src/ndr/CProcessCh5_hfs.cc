@@ -157,6 +157,10 @@ extern CClassInfo processCh5HfsClass __asm__("d_0809b4f8");
 extern int temperatureErrors __asm__("d_0809b4fc");
 CContainer *rootObject() __asm__("FUN_08048abc");
 
+void staticInit(int init, int prio) __asm__("FUN_0805c4a4");
+void globalInit() __asm__("FUN_0805c50c");
+void globalExit() __asm__("FUN_0805c528");
+
 const char *CProcessCh5_hfs::className()
 {
     const char *n = processCh5HfsClass.mName;
@@ -201,66 +205,6 @@ CProcessCh5_hfs::CProcessCh5_hfs(int id, const char *name, const char *b)
 
 CProcessCh5_hfs::~CProcessCh5_hfs()
 {
-}
-
-int CProcessCh5_hfs::interpretBuffer(unsigned char id, const unsigned char *msg, unsigned short len,
-                                     unsigned char flags)
-{
-    if (msg == 0) {
-        debugErr("CProcessCh5_hfs::interpretBuffer null pointer tag/subtag/length %u/%u/%u \n", id, flags, len);
-        return 0;
-    }
-    switch (id) {
-    case 1:
-        processGyro(id, msg, len, flags);
-        break;
-    case 2:
-        processRiz(id, msg, len, flags);
-        break;
-    case 3:
-        processRev(id, msg, len, flags);
-        break;
-    case 5:
-        processExternalGyro(id, msg, len, flags);
-        break;
-    case 12:
-        processRevGear(id, msg, len, flags);
-        break;
-    case 14:
-        processId14(id, msg, len, flags);
-        break;
-    case 15:
-        processTemperature(id, msg, len, flags);
-        break;
-    case 16:
-        process3DAcceleration(id, msg, len, flags);
-        break;
-    default:
-        debugInfo("no valid ID for ch5_hfs! %i\n", id);
-        return 0;
-    }
-    return 0;
-}
-
-void CProcessCh5_hfs::notify(CIOSObject *src, int arg)
-{
-    if (arg == -1)
-        arg = src->id();
-    switch (arg) {
-    case 0x7c000002:
-        mTime = getTimeMs();
-        update(src->value(-1), -1);
-        clearMembers();
-        break;
-    case 0x2021b:
-        me0 = src->value(-1).ucharValue();
-        break;
-    }
-}
-
-CValue &CProcessCh5_hfs::getChangedValue(int id)
-{
-    return value(id);
 }
 
 int CProcessCh5_hfs::processTemperature(unsigned char id, const unsigned char *msg, unsigned short len,
@@ -321,63 +265,6 @@ int CProcessCh5_hfs::processRev(unsigned char id, const unsigned char *msg, unsi
     if (msg[0] == 2)
         mRev.b6 = 1;
     CGpsLog::instance()->write(3, 5, mTime, &mRev, sizeof mRev);
-    changed();
-    notifyListeners(this, 0x21006);
-    return 0;
-}
-
-int CProcessCh5_hfs::processGyro(unsigned char id, const unsigned char *msg, unsigned short len, unsigned char flags)
-{
-    unsigned short ts = 0;
-    if (len != 6) {
-        debugErr("CProcessCh5_hfs::processGYRO length error data/length %i (setpoint: %i)\n", len, 6);
-        return -1;
-    }
-    const Ch5GyroMsg *m = (const Ch5GyroMsg *)msg;
-    memcpy(&ts, msg + 6, 2);
-    mf4.time = mTime;
-    mf4.valid = 0;
-    mf4.b5 = 0;
-    int v = 0;
-    if (mGyroInit) {
-        unsigned d;
-        if (m->ticks > mGyroTicks)
-            d = m->ticks - mGyroTicks;
-        else
-            d = m->ticks - mGyroTicks + 0x10000;
-        if (d != 0) {
-            unsigned t = m->time - mGyroTime + mGyroRest;
-            v = t / d;
-            bool up = me0 & 1;
-            if (!up)
-                v = 1024 - v;
-            mGyroRest = t - t / d * d;
-        }
-        mf4.value = v;
-    } else
-        mGyroInit = 1;
-    mGyroTicks = m->ticks;
-    mGyroTime = m->time;
-    mf4.ticks = m->ticks;
-    CGpsLog::instance()->write(3, 8, mTime, &mf4, sizeof mf4);
-    mGyroCount++;
-    changed();
-    notifyListeners(this, 0x21000);
-    return 0;
-}
-
-int CProcessCh5_hfs::processRevGear(unsigned char id, const unsigned char *msg, unsigned short len,
-                                    unsigned char flags)
-{
-    unsigned short ts = 0;
-    unsigned char valid = 0;
-    memcpy(&ts, msg + 1, 2);
-    mRev.time = mTime;
-    mRev.b5 = 0;
-    mRev.valid = valid;
-    mRev.b6 = msg[0];
-    CGpsLog::instance()->write(3, 6, mTime, &mRev, sizeof mRev);
-    debugStd("[%010lu]!%s %04X\n", mTime, "RevGearHfs", ts, (unsigned char)mRev.b6);
     changed();
     notifyListeners(this, 0x21006);
     return 0;
@@ -454,6 +341,63 @@ int CProcessCh5_hfs::processRiz(unsigned char id, const unsigned char *msg, unsi
     notifyListeners(this, 0x21004);
     changed();
     notifyListeners(this, 0x21005);
+    return 0;
+}
+
+int CProcessCh5_hfs::processGyro(unsigned char id, const unsigned char *msg, unsigned short len, unsigned char flags)
+{
+    unsigned short ts = 0;
+    if (len != 6) {
+        debugErr("CProcessCh5_hfs::processGYRO length error data/length %i (setpoint: %i)\n", len, 6);
+        return -1;
+    }
+    const Ch5GyroMsg *m = (const Ch5GyroMsg *)msg;
+    memcpy(&ts, msg + 6, 2);
+    mf4.time = mTime;
+    mf4.valid = 0;
+    mf4.b5 = 0;
+    int v = 0;
+    if (mGyroInit) {
+        unsigned d;
+        if (m->ticks > mGyroTicks)
+            d = m->ticks - mGyroTicks;
+        else
+            d = m->ticks - mGyroTicks + 0x10000;
+        if (d != 0) {
+            unsigned t = m->time - mGyroTime + mGyroRest;
+            v = t / d;
+            bool up = me0 & 1;
+            if (!up)
+                v = 1024 - v;
+            mGyroRest = t - t / d * d;
+        }
+        mf4.value = v;
+    } else
+        mGyroInit = 1;
+    mGyroTicks = m->ticks;
+    mGyroTime = m->time;
+    mf4.ticks = m->ticks;
+    CGpsLog::instance()->write(3, 8, mTime, &mf4, sizeof mf4);
+    mGyroCount++;
+    changed();
+    notifyListeners(this, 0x21000);
+    return 0;
+}
+
+int CProcessCh5_hfs::processRevGear(unsigned char id, const unsigned char *msg, unsigned short len,
+                                    unsigned char flags)
+{
+    unsigned short ts = 0;
+    unsigned char valid = 0;
+    memcpy(&ts, msg + 1, 2);
+    mRev.time = mTime;
+    mRev.b5 = 0;
+    mRev.valid = valid;
+    mRev.b6 = msg[0];
+    CGpsLog::instance()->write(3, 6, mTime, &mRev, sizeof mRev);
+    debugStd("[%010lu]!%s %04X\n", mTime, "RevGearHfs", ts, (unsigned char)mRev.b6);
+    changed();
+    notifyListeners(this, 0x21006);
     return 0;
 }
 
@@ -563,6 +507,45 @@ int CProcessCh5_hfs::process3DAcceleration(unsigned char id, const unsigned char
     return 0;
 }
 
+int CProcessCh5_hfs::interpretBuffer(unsigned char id, const unsigned char *msg, unsigned short len,
+                                     unsigned char flags)
+{
+    if (msg == 0) {
+        debugErr("CProcessCh5_hfs::interpretBuffer null pointer tag/subtag/length %u/%u/%u \n", id, flags, len);
+        return 0;
+    }
+    switch (id) {
+    case 1:
+        processGyro(id, msg, len, flags);
+        break;
+    case 2:
+        processRiz(id, msg, len, flags);
+        break;
+    case 3:
+        processRev(id, msg, len, flags);
+        break;
+    case 5:
+        processExternalGyro(id, msg, len, flags);
+        break;
+    case 12:
+        processRevGear(id, msg, len, flags);
+        break;
+    case 14:
+        processId14(id, msg, len, flags);
+        break;
+    case 15:
+        processTemperature(id, msg, len, flags);
+        break;
+    case 16:
+        process3DAcceleration(id, msg, len, flags);
+        break;
+    default:
+        debugInfo("no valid ID for ch5_hfs! %i\n", id);
+        return 0;
+    }
+    return 0;
+}
+
 int CProcessCh5_hfs::reconstruct(const CValue &v)
 {
     int off = 0;
@@ -591,26 +574,25 @@ int CProcessCh5_hfs::reconstruct(const CValue &v)
     return 1;
 }
 
-void staticInit(int init, int prio) __asm__("FUN_0805c4a4");
-void globalInit() __asm__("FUN_0805c50c");
-void globalExit() __asm__("FUN_0805c528");
-
-void staticInit(int init, int prio)
+void CProcessCh5_hfs::notify(CIOSObject *src, int arg)
 {
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&processCh5HfsClass, "CProcessCh5_hfs");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&processCh5HfsClass);
+    if (arg == -1)
+        arg = src->id();
+    switch (arg) {
+    case 0x7c000002:
+        mTime = getTimeMs();
+        update(src->value(-1), -1);
+        clearMembers();
+        break;
+    case 0x2021b:
+        me0 = src->value(-1).ucharValue();
+        break;
+    }
 }
 
-void globalInit()
+CValue &CProcessCh5_hfs::getChangedValue(int id)
 {
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
+    return value(id);
 }
 
 CValue &CProcessCh5_hfs::value(int id)
@@ -665,4 +647,22 @@ CValue &CProcessCh5_hfs::value(int id)
         return v;
     }
     return v;
+}
+
+void staticInit(int init, int prio)
+{
+    if (int c = (prio == 0xffff) & (init == 1))
+        classInfoInit(&processCh5HfsClass, "CProcessCh5_hfs");
+    if (int c = (prio == 0xffff) & (init == 0))
+        classInfoExit(&processCh5HfsClass);
+}
+
+void globalInit()
+{
+    staticInit(1, 0xffff);
+}
+
+void globalExit()
+{
+    staticInit(0, 0xffff);
 }

@@ -94,39 +94,35 @@ extern CHfsTree hfsTree __asm__("d_080a3d10");
 
 int hfsDump() __asm__("FUN_0808451c");
 
+void hfsTreeInit(CHfsTree *t) __asm__("FUN_08084964");
+void hfsTreeExit(CHfsTree *t) __asm__("FUN_08084984");
+
+void staticInit(int init, int prio) __asm__("FUN_0808453c");
+void globalInit() __asm__("FUN_0808459c");
+void globalExit() __asm__("FUN_080845b8");
+
 int hfsDump()
 {
     hfsTree.dump();
     return 0;
 }
 
-CHfsTree::CHfsTree()
-    : mRoot(1)
+void staticInit(int init, int prio)
 {
+    if (int c = (prio == 0xffff) & (init == 1))
+        hfsTreeInit(&hfsTree);
+    if (int c = (prio == 0xffff) & (init == 0))
+        hfsTreeExit(&hfsTree);
 }
 
-CHfsTree::~CHfsTree()
+void globalInit()
 {
+    staticInit(1, 0xffff);
 }
 
-int CHfsTree::find(int a, int b, int c)
+void globalExit()
 {
-    return mRoot.find(a, b, c);
-}
-
-int CHfsTree::add(int a, int b, int c)
-{
-    return mRoot.add(a, b, c);
-}
-
-void CHfsTree::dump()
-{
-    traceOut(75, 2, "ID Name Tree \n");
-    mRoot.dump(0);
-    traceOut(75, 2, "\n");
-    CIDNodeList::instance()->dump();
-    traceOut(75, 2, "\n");
-    CAttribPool::instance()->dump();
+    staticInit(0, 0xffff);
 }
 
 CHfsOcb::CHfsOcb()
@@ -241,27 +237,31 @@ int CHfsDevice::nameLen()
     return mNameLen;
 }
 
-void hfsTreeInit(CHfsTree *t) __asm__("FUN_08084964");
-void hfsTreeExit(CHfsTree *t) __asm__("FUN_08084984");
-
-void staticInit(int init, int prio) __asm__("FUN_0808453c");
-void globalInit() __asm__("FUN_0808459c");
-void globalExit() __asm__("FUN_080845b8");
-
-void staticInit(int init, int prio)
+CHfsTree::CHfsTree()
+    : mRoot(1)
 {
-    if (int c = (prio == 0xffff) & (init == 1))
-        hfsTreeInit(&hfsTree);
-    if (int c = (prio == 0xffff) & (init == 0))
-        hfsTreeExit(&hfsTree);
 }
 
-void globalInit()
+CHfsTree::~CHfsTree()
 {
-    staticInit(1, 0xffff);
 }
 
-void globalExit()
+int CHfsTree::find(int a, int b, int c)
 {
-    staticInit(0, 0xffff);
+    return mRoot.find(a, b, c);
+}
+
+int CHfsTree::add(int a, int b, int c)
+{
+    return mRoot.add(a, b, c);
+}
+
+void CHfsTree::dump()
+{
+    traceOut(75, 2, "ID Name Tree \n");
+    mRoot.dump(0);
+    traceOut(75, 2, "\n");
+    CIDNodeList::instance()->dump();
+    traceOut(75, 2, "\n");
+    CAttribPool::instance()->dump();
 }

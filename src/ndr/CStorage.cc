@@ -62,6 +62,10 @@ extern CClassInfo storageQueueClass __asm__("d_0809afa4");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 extern CIOSErrorObject errorObject __asm__("d_0809ac10");
 
+void staticInit(int init, int prio) __asm__("FUN_080568d8");
+void globalInit() __asm__("FUN_08056940");
+void globalExit() __asm__("FUN_0805695c");
+
 const char *CStorageQueue::className()
 {
     const char *n = storageQueueClass.mName;
@@ -134,6 +138,42 @@ CStorageQueue::CStorageQueue(int id, const char *name, const char *b, int prio, 
 {
 }
 
+void staticInit(int init, int prio)
+{
+    if (int c = (prio == 0xffff) & (init == 1))
+        classInfoInit(&storageQueueClass, "CStorageQueue");
+    if (int c = (prio == 0xffff) & (init == 0))
+        classInfoExit(&storageQueueClass);
+}
+
+void globalInit()
+{
+    staticInit(1, 0xffff);
+}
+
+void globalExit()
+{
+    staticInit(0, 0xffff);
+}
+
+CStorage::CStorage(int id, const char *name, const char *b, const char *dir)
+    : CContainer(id, name, b)
+{
+    mDirMade = 0;
+    mDisabled = 0;
+    memset(mParts, 0, sizeof(mParts));
+    mDir[0] = 0;
+    if (dir != 0) {
+        strncpy(mDir, dir, sizeof(mDir) - 1);
+        mDir[sizeof(mDir) - 1] = 0;
+    }
+    mParts[0] = mDir;
+    mParts[1] = "/";
+    mParts[2] = "CVALUE";
+    mParts[3] = "%08lx";
+    mParts[4] = ".CVA";
+}
+
 CStorage::~CStorage()
 {
 }
@@ -145,35 +185,6 @@ void CStorage::notify(CIOSObject *src, int arg)
     changed();
     lock(id());
     notifyListeners(src, -1);
-}
-
-int CStorage::load(CIOSObject *obj)
-{
-    int r = 0;
-    const char *name = pathName(obj->id());
-    if (name != 0) {
-        CValue &v = value(-1);
-        r = loadValue(name, v);
-        if (r == 1)
-            r = obj->set(v);
-    }
-    return r;
-}
-
-int CStorage::store(CIOSObject *obj)
-{
-    int r = 0;
-    const char *name = pathName(obj->id());
-    if (name != 0)
-        r = storeValue(name, obj->get());
-    return r;
-}
-
-int CStorage::loadAll()
-{
-    if (mDisabled != 0)
-        return 0;
-    return loadPersistentValues();
 }
 
 int storeValue(const char *name, CValue &v)
@@ -223,24 +234,6 @@ int loadValue(const char *name, CValue &v)
     }
     close(fd);
     return ok;
-}
-
-CStorage::CStorage(int id, const char *name, const char *b, const char *dir)
-    : CContainer(id, name, b)
-{
-    mDirMade = 0;
-    mDisabled = 0;
-    memset(mParts, 0, sizeof(mParts));
-    mDir[0] = 0;
-    if (dir != 0) {
-        strncpy(mDir, dir, sizeof(mDir) - 1);
-        mDir[sizeof(mDir) - 1] = 0;
-    }
-    mParts[0] = mDir;
-    mParts[1] = "/";
-    mParts[2] = "CVALUE";
-    mParts[3] = "%08lx";
-    mParts[4] = ".CVA";
 }
 
 int CStorage::loadPersistentValues()
@@ -307,24 +300,31 @@ const char *CStorage::pathName(int id)
     return storagePath;
 }
 
-void staticInit(int init, int prio) __asm__("FUN_080568d8");
-void globalInit() __asm__("FUN_08056940");
-void globalExit() __asm__("FUN_0805695c");
-
-void staticInit(int init, int prio)
+int CStorage::load(CIOSObject *obj)
 {
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&storageQueueClass, "CStorageQueue");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&storageQueueClass);
+    int r = 0;
+    const char *name = pathName(obj->id());
+    if (name != 0) {
+        CValue &v = value(-1);
+        r = loadValue(name, v);
+        if (r == 1)
+            r = obj->set(v);
+    }
+    return r;
 }
 
-void globalInit()
+int CStorage::store(CIOSObject *obj)
 {
-    staticInit(1, 0xffff);
+    int r = 0;
+    const char *name = pathName(obj->id());
+    if (name != 0)
+        r = storeValue(name, obj->get());
+    return r;
 }
 
-void globalExit()
+int CStorage::loadAll()
 {
-    staticInit(0, 0xffff);
+    if (mDisabled != 0)
+        return 0;
+    return loadPersistentValues();
 }

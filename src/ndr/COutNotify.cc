@@ -41,13 +41,6 @@ void COutNotify::notify(CIOSObject *src, int arg)
     send(v.header(), v.totalSize());
 }
 
-COutNotify::~COutNotify()
-{
-    for (int i = 0; i < mClients.count(); i++)
-        mClients.objAt(i)->removeListener(this);
-    mClients.clear();
-}
-
 int COutNotify::sendData()
 {
     CValue v;
@@ -74,6 +67,13 @@ int COutNotify::sendData()
         checkTimeDbg(t, 1, "Ndr::COutNotify::sendData rest");
     }
     return sent;
+}
+
+COutNotify::~COutNotify()
+{
+    for (int i = 0; i < mClients.count(); i++)
+        mClients.objAt(i)->removeListener(this);
+    mClients.clear();
 }
 
 void COutNotify::addClient(CIOSObject *o)

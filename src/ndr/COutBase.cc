@@ -67,6 +67,7 @@ public:
     int mA4;
 };
 
+
 COutBase::COutBase(int id, const char *name, const char *b)
     : CContainer(id, name, b)
 {
@@ -134,46 +135,6 @@ int COutBase::sendGps(CValue &v)
         debugInfo("processNavGPS, wrong sensorUnion.mTypeid = %i)\n", m.type);
     }
     send(&m, n);
-    return 1;
-}
-
-int COutBase::sendTemp(CValue &v)
-{
-    OutMsg m;
-    int count = 0;
-    m.type = 22;
-    CValueIter it(v);
-    it.reset(1);
-    do {
-        int key = 0;
-        CValue e = it.next(&key);
-        if (key == 0x20307) {
-            if (e.type() == 9)
-                memcpy(&count, e.payload(), 4);
-            if (count != 8)
-                debugStd("arraySize temperature error = %i)\n", count);
-            short t = e.at(0).shortValue();
-            m.w[1] = toTemp(t);
-            m.w[2] = 1;
-            send(&m, sizeof(m));
-            e.at(1).shortValue();
-            t = e.at(2).shortValue();
-            m.w[1] = toTemp(t);
-            m.w[2] = 0;
-        } else if (key == 0x20316) {
-            m.w[0] = e.ushortValue();
-        }
-    } while (!it.done());
-    send(&m, 10);
-    return 1;
-}
-
-int COutBase::sendRaw(CValue &v)
-{
-    OutMsg m;
-    m.type = 5;
-    v.get(0x104, m.w);
-    send(&m, sensorMsgSize(&m, 4));
     return 1;
 }
 
@@ -255,6 +216,46 @@ unsigned short COutBase::toTemp(int t)
     return r;
 }
 
+int COutBase::sendTemp(CValue &v)
+{
+    OutMsg m;
+    int count = 0;
+    m.type = 22;
+    CValueIter it(v);
+    it.reset(1);
+    do {
+        int key = 0;
+        CValue e = it.next(&key);
+        if (key == 0x20307) {
+            if (e.type() == 9)
+                memcpy(&count, e.payload(), 4);
+            if (count != 8)
+                debugStd("arraySize temperature error = %i)\n", count);
+            short t = e.at(0).shortValue();
+            m.w[1] = toTemp(t);
+            m.w[2] = 1;
+            send(&m, sizeof(m));
+            e.at(1).shortValue();
+            t = e.at(2).shortValue();
+            m.w[1] = toTemp(t);
+            m.w[2] = 0;
+        } else if (key == 0x20316) {
+            m.w[0] = e.ushortValue();
+        }
+    } while (!it.done());
+    send(&m, 10);
+    return 1;
+}
+
+int COutBase::sendRaw(CValue &v)
+{
+    OutMsg m;
+    m.type = 5;
+    v.get(0x104, m.w);
+    send(&m, sensorMsgSize(&m, 4));
+    return 1;
+}
+
 void COutBase::notify(CIOSObject *src, int arg)
 {
     if (arg == -1)
@@ -293,4 +294,3 @@ void COutBase::notify(CIOSObject *src, int arg)
         break;
     }
 }
-

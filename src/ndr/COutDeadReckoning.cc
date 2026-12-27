@@ -58,6 +58,106 @@ public:
     short mResetId;
 };
 
+class CDrCore {
+public:
+    CDrCore() { init(); }
+    void init() __asm__("FUN_08081858");
+    char m[0x400];
+};
+
+void multicoreLog(int module, int kind, const char *fmt, ...) __asm__("FUN_0806ee38");
+int drCoreRun(void *core, const char *cmd, char *buf, int size, int *len) __asm__("FUN_08081658");
+
+class CDrEngine {
+public:
+    CDrEngine(CDrCore *core) : mCore(core) {}
+    static CDrEngine *instance() __asm__("FUN_08063518");
+    int run(const char *cmd) __asm__("FUN_08063590");
+    CDrCore *mCore;
+};
+
+
+class COutBase : public CContainer {
+public:
+    COutBase(int id, const char *name, const char *b);
+    virtual ~COutBase();
+    virtual void notify(CIOSObject *src, int arg) __asm__("FUN_0805fc00");
+    virtual void send(const void *data, unsigned short len) __asm__("FUN_0805f3e0");
+    char m8c[0xa0 - 0x8c];
+    short mA0;
+};
+
+class COutDeadReckoning : public COutBase {
+public:
+    COutDeadReckoning(int id, const char *name, const char *b);
+    virtual ~COutDeadReckoning();
+    virtual void notify(CIOSObject *src, int arg) __asm__("FUN_08063944");
+    virtual void send(const void *data, unsigned short len) __asm__("FUN_080638d0");
+    virtual int waitData() __asm__("FUN_08063e54");
+    virtual void close() __asm__("FUN_08063e6c");
+
+    int wait() __asm__("FUN_08063e04");
+    static unsigned short now10() __asm__("FUN_08063ecc");
+
+    int mA4;
+    sem_t mSem;
+    int mClosed;
+    CDrAdapter mAdapter;
+};
+
+extern int drNoMapMatch __asm__("d_08099570");
+
+struct CDrState {
+    unsigned value;
+    int id;
+};
+
+struct CDrMapData {
+    int a;
+    int b;
+    int c;
+    int d;
+    unsigned short e;
+    short f;
+};
+
+struct CDrMapMatch {
+    unsigned long v[8];
+};
+
+extern short drDisplacement __asm__("d_080997c8");
+extern int drTimeDebug __asm__("d_080997c4");
+
+class CDrFrame {
+public:
+    CDrFrame();
+    virtual ~CDrFrame();
+    unsigned short convert(unsigned short senTime, int sync) __asm__("FUN_08063f6c");
+    unsigned short m4;
+    int m8;
+    int mC;
+    short m10[32];
+    unsigned short m50;
+    short m52;
+};
+
+CDrEngine *CDrEngine::instance()
+{
+    static CDrEngine *e = new CDrEngine(new CDrCore);
+
+    return e;
+}
+
+int CDrEngine::run(const char *cmd)
+{
+    char buf[0x16e4];
+    int len;
+    int r = drCoreRun(mCore, cmd, buf, 0x16e3, &len);
+    if (r == 0)
+        multicoreLog(114, 2, "%s", buf);
+    return r;
+}
+
 void CDrAdapter::setIgnition(int on)
 {
     if (on == 1) {
@@ -117,70 +217,6 @@ void CDrAdapter::dispatch(CDrCmd *c)
     }
 }
 
-class CDrCore {
-public:
-    CDrCore() { init(); }
-    void init() __asm__("FUN_08081858");
-    char m[0x400];
-};
-
-void multicoreLog(int module, int kind, const char *fmt, ...) __asm__("FUN_0806ee38");
-int drCoreRun(void *core, const char *cmd, char *buf, int size, int *len) __asm__("FUN_08081658");
-
-class CDrEngine {
-public:
-    CDrEngine(CDrCore *core) : mCore(core) {}
-    static CDrEngine *instance() __asm__("FUN_08063518");
-    int run(const char *cmd) __asm__("FUN_08063590");
-    CDrCore *mCore;
-};
-
-
-CDrEngine *CDrEngine::instance()
-{
-    static CDrEngine *e = new CDrEngine(new CDrCore);
-
-    return e;
-}
-
-int CDrEngine::run(const char *cmd)
-{
-    char buf[0x16e4];
-    int len;
-    int r = drCoreRun(mCore, cmd, buf, 0x16e3, &len);
-    if (r == 0)
-        multicoreLog(114, 2, "%s", buf);
-    return r;
-}
-
-class COutBase : public CContainer {
-public:
-    COutBase(int id, const char *name, const char *b);
-    virtual ~COutBase();
-    virtual void notify(CIOSObject *src, int arg) __asm__("FUN_0805fc00");
-    virtual void send(const void *data, unsigned short len) __asm__("FUN_0805f3e0");
-    char m8c[0xa0 - 0x8c];
-    short mA0;
-};
-
-class COutDeadReckoning : public COutBase {
-public:
-    COutDeadReckoning(int id, const char *name, const char *b);
-    virtual ~COutDeadReckoning();
-    virtual void notify(CIOSObject *src, int arg) __asm__("FUN_08063944");
-    virtual void send(const void *data, unsigned short len) __asm__("FUN_080638d0");
-    virtual int waitData() __asm__("FUN_08063e54");
-    virtual void close() __asm__("FUN_08063e6c");
-
-    int wait() __asm__("FUN_08063e04");
-    static unsigned short now10() __asm__("FUN_08063ecc");
-
-    int mA4;
-    sem_t mSem;
-    int mClosed;
-    CDrAdapter mAdapter;
-};
-
 COutDeadReckoning::COutDeadReckoning(int id, const char *name, const char *b)
     : COutBase(id, name, b), mClosed(0)
 {
@@ -195,59 +231,15 @@ COutDeadReckoning::~COutDeadReckoning()
     mAdapter.shutdown();
 }
 
-int COutDeadReckoning::wait()
+void COutDeadReckoning::send(const void *data, unsigned short len)
 {
-    int r = sem_wait(&mSem);
-    if (r != 0) {
-        debugErr("COutDeadReckoning::sem_wait() error (%s)\n", strerror(r));
-        return r;
-    }
-    return 0;
-}
-
-int COutDeadReckoning::waitData()
-{
-    wait();
-    return 1;
-}
-
-void COutDeadReckoning::close()
-{
-    if (mClosed)
+    if (len == 0)
         return;
-    int r = sem_destroy(&mSem);
-    if (r == 0) {
-        mClosed = 1;
-    } else {
-        printf("COutDeadReckoning::sem_destroy() error (%s)\n", strerror(r));
-        mClosed = 1;
-    }
+    CDrCmd c(1, 0);
+    memcpy(c.data, data, len);
+    c.len = len;
+    mAdapter.dispatch(&c);
 }
-
-unsigned short COutDeadReckoning::now10()
-{
-    return (getTimeMs() + 5) / 10;
-}
-
-extern int drNoMapMatch __asm__("d_08099570");
-
-struct CDrState {
-    unsigned value;
-    int id;
-};
-
-struct CDrMapData {
-    int a;
-    int b;
-    int c;
-    int d;
-    unsigned short e;
-    short f;
-};
-
-struct CDrMapMatch {
-    unsigned long v[8];
-};
 
 void COutDeadReckoning::notify(CIOSObject *src, int id)
 {
@@ -385,31 +377,39 @@ void COutDeadReckoning::notify(CIOSObject *src, int id)
     }
 }
 
-void COutDeadReckoning::send(const void *data, unsigned short len)
+int COutDeadReckoning::wait()
 {
-    if (len == 0)
-        return;
-    CDrCmd c(1, 0);
-    memcpy(c.data, data, len);
-    c.len = len;
-    mAdapter.dispatch(&c);
+    int r = sem_wait(&mSem);
+    if (r != 0) {
+        debugErr("COutDeadReckoning::sem_wait() error (%s)\n", strerror(r));
+        return r;
+    }
+    return 0;
 }
 
-extern short drDisplacement __asm__("d_080997c8");
-extern int drTimeDebug __asm__("d_080997c4");
+int COutDeadReckoning::waitData()
+{
+    wait();
+    return 1;
+}
 
-class CDrFrame {
-public:
-    CDrFrame();
-    virtual ~CDrFrame();
-    unsigned short convert(unsigned short senTime, int sync) __asm__("FUN_08063f6c");
-    unsigned short m4;
-    int m8;
-    int mC;
-    short m10[32];
-    unsigned short m50;
-    short m52;
-};
+void COutDeadReckoning::close()
+{
+    if (mClosed)
+        return;
+    int r = sem_destroy(&mSem);
+    if (r == 0) {
+        mClosed = 1;
+    } else {
+        printf("COutDeadReckoning::sem_destroy() error (%s)\n", strerror(r));
+        mClosed = 1;
+    }
+}
+
+unsigned short COutDeadReckoning::now10()
+{
+    return (getTimeMs() + 5) / 10;
+}
 
 CDrFrame::CDrFrame()
 {

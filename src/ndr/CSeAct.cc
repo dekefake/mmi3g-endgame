@@ -6,6 +6,10 @@
 extern CClassInfo seActClass __asm__("d_080a402c");
 extern int seActType __asm__("d_080a4030");
 
+void staticInit(int init, int prio) __asm__("FUN_0808830c");
+void globalInit() __asm__("FUN_08088388");
+void globalExit() __asm__("FUN_080883a4");
+
 const char *CSeAct::className()
 {
     const char *n = seActClass.mName;
@@ -22,21 +26,6 @@ CSeAct::CSeAct(int id, const char *name, const char *b, const char *c)
 
 CSeAct::~CSeAct()
 {
-}
-
-void CSeAct::setValid(const CValue &v)
-{
-    if (!v.isTrue())
-        mInvalid = 1;
-    else
-        mInvalid = 0;
-}
-
-int CSeAct::isA(const void *type)
-{
-    if (type == &seActType)
-        return 1;
-    return CComponent::isA(type);
 }
 
 int CSeAct::reconstruct(const CValue &v)
@@ -56,6 +45,21 @@ int CSeAct::reconstruct(const CValue &v)
     return 1;
 }
 
+void CSeAct::setValid(const CValue &v)
+{
+    if (!v.isTrue())
+        mInvalid = 1;
+    else
+        mInvalid = 0;
+}
+
+int CSeAct::isA(const void *type)
+{
+    if (type == &seActType)
+        return 1;
+    return CComponent::isA(type);
+}
+
 int CSeAct::update(const CValue &v, int id)
 {
     CValue &nv = (CValue &)v;
@@ -66,10 +70,6 @@ int CSeAct::update(const CValue &v, int id)
     }
     return CIOSObject::update(v, -1);
 }
-
-void staticInit(int init, int prio) __asm__("FUN_0808830c");
-void globalInit() __asm__("FUN_08088388");
-void globalExit() __asm__("FUN_080883a4");
 
 void staticInit(int init, int prio)
 {

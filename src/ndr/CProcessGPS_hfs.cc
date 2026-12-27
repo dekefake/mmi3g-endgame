@@ -14,6 +14,21 @@ extern int lastSecond __asm__("d_0809979c");
 typedef char check_data[sizeof(CGpsData) == 0x1b0 ? 1 : -1];
 typedef char check_size[sizeof(CProcessGPS_hfs) == 0x8238 ? 1 : -1];
 
+#define REC(fn, rec, id, nid, field) \
+void CProcessGPS_hfs::fn(const CGpsData &d) \
+{ \
+    rec.time = mTime; \
+    rec.valid = 0; \
+    rec.value = d.field; \
+    CGpsLog::instance()->write(5, id, mTime, &rec, sizeof rec); \
+    changed(); \
+    notifyListeners(this, nid); \
+}
+
+void staticInit(int init, int prio) __asm__("FUN_08059f7c");
+void globalInit() __asm__("FUN_08059fe4");
+void globalExit() __asm__("FUN_0805a000");
+
 const char *CProcessGPS_hfs::className()
 {
     const char *n = processGpsHfsClass.mName;
@@ -76,17 +91,6 @@ void CProcessGPS_hfs::setRaw(CValue &v)
     mRaw.size = n;
     changed();
     notifyListeners(this, 0x2101d);
-}
-
-#define REC(fn, rec, id, nid, field) \
-void CProcessGPS_hfs::fn(const CGpsData &d) \
-{ \
-    rec.time = mTime; \
-    rec.valid = 0; \
-    rec.value = d.field; \
-    CGpsLog::instance()->write(5, id, mTime, &rec, sizeof rec); \
-    changed(); \
-    notifyListeners(this, nid); \
 }
 
 REC(set80, mRec80, 0x80, 0x2100a, f30)
@@ -317,28 +321,6 @@ CValue &CProcessGPS_hfs::getChangedValue(int id)
     return value(id);
 }
 
-void staticInit(int init, int prio) __asm__("FUN_08059f7c");
-void globalInit() __asm__("FUN_08059fe4");
-void globalExit() __asm__("FUN_0805a000");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&processGpsHfsClass, "CProcessGPS_hfs");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&processGpsHfsClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
-}
-
 CValue &CProcessGPS_hfs::value(int id)
 {
     if (id == this->id() || id == -1)
@@ -457,4 +439,22 @@ CValue &CProcessGPS_hfs::value(int id)
         return v;
     }
     return v;
+}
+
+void staticInit(int init, int prio)
+{
+    if (int c = (prio == 0xffff) & (init == 1))
+        classInfoInit(&processGpsHfsClass, "CProcessGPS_hfs");
+    if (int c = (prio == 0xffff) & (init == 0))
+        classInfoExit(&processGpsHfsClass);
+}
+
+void globalInit()
+{
+    staticInit(1, 0xffff);
+}
+
+void globalExit()
+{
+    staticInit(0, 0xffff);
 }

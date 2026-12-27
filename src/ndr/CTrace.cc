@@ -20,6 +20,11 @@ inline void *operator new(unsigned, void *p) { return p; }
 
 static void traceDestroy() __asm__("FUN_08044354");
 
+static void consoleOutput0(const char *fmt, va_list ap) __asm__("FUN_08044860");
+static void consoleOutput1(const char *fmt, va_list ap) __asm__("FUN_080448c4");
+static void consoleOutput2(const char *fmt, va_list ap) __asm__("FUN_0804493c");
+static void consoleOutput3(const char *fmt, va_list ap) __asm__("FUN_080449c4");
+
 CTrace *CTrace::instance()
 {
     if (!traceGuard) {
@@ -54,11 +59,6 @@ int CTrace::write(int id, int level, const char *fmt, va_list ap)
     return ret;
 }
 
-void CTrace::point(int id, int state)
-{
-    tracePoint = state + id;
-}
-
 int CTrace::log(int level, const char *fmt, ...)
 {
     va_list ap;
@@ -66,6 +66,11 @@ int CTrace::log(int level, const char *fmt, ...)
     int r = write(tracePoint, level, fmt, ap);
     va_end(ap);
     return r;
+}
+
+void CTrace::point(int id, int state)
+{
+    tracePoint = state + id;
 }
 
 void debugCrit(const char *fmt, ...)
@@ -105,6 +110,14 @@ int traceLevel()
     return getTraceLevel(114);
 }
 
+void traceInit()
+{
+    traceOut0 = consoleOutput0;
+    traceOut1 = consoleOutput1;
+    traceOut2 = consoleOutput2;
+    traceOut3 = consoleOutput3;
+}
+
 void multicoreCritOutput(const char *fmt, va_list ap) __asm__("FUN_08044700");
 void multicoreCritOutput(const char *fmt, va_list ap)
 {
@@ -136,11 +149,6 @@ void multicoreInfoOutput(const char *fmt, va_list ap)
     multicoreOutput(114, 3, fmt, ap);
     checkTime(start, 2, "Ndr::multicoreInfoOutput");
 }
-
-static void consoleOutput0(const char *fmt, va_list ap) __asm__("FUN_08044860");
-static void consoleOutput1(const char *fmt, va_list ap) __asm__("FUN_080448c4");
-static void consoleOutput2(const char *fmt, va_list ap) __asm__("FUN_0804493c");
-static void consoleOutput3(const char *fmt, va_list ap) __asm__("FUN_080449c4");
 
 static void consoleOutput0(const char *fmt, va_list ap)
 {
@@ -178,12 +186,4 @@ static void consoleOutput3(const char *fmt, va_list ap)
         buf[511] = 0;
         printf("%s", buf);
     }
-}
-
-void traceInit()
-{
-    traceOut0 = consoleOutput0;
-    traceOut1 = consoleOutput1;
-    traceOut2 = consoleOutput2;
-    traceOut3 = consoleOutput3;
 }

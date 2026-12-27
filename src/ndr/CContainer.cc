@@ -8,6 +8,15 @@ extern CClassInfo containerClass __asm__("d_0809ac90");
 extern CIOSObject errorObject __asm__("d_0809ac10");
 extern int lockCount __asm__("d_080994c4");
 
+static inline CValue &iosV68(CIOSObject *o)
+{
+    return o->m68;
+}
+
+void staticInit(int init, int prio) __asm__("FUN_08046594");
+void globalInit() __asm__("FUN_080467b0");
+void globalExit() __asm__("FUN_080467cc");
+
 const char *CContainer::className()
 {
     const char *n = containerClass.mName;
@@ -95,11 +104,6 @@ CValue &CContainer::name()
     return v;
 }
 
-static inline CValue &iosV68(CIOSObject *o)
-{
-    return o->m68;
-}
-
 CValue &CContainer::v68()
 {
     CValue &v = val();
@@ -134,6 +138,19 @@ int CContainer::setModeAll(unsigned mode)
     return CIOSObject::setMode(mode);
 }
 
+TList<CIOSObject *> *CContainer::members()
+{
+    return &mMembers;
+}
+
+void CContainer::notifyMembers()
+{
+    TList<CIOSObject *> *l = &mMembers;
+    int n = l->count();
+    for (int i = 0; i < n;)
+        l->objAt(i++)->notifyListeners();
+}
+
 void CContainer::notify(CIOSObject *src, int arg)
 {
     if (mStamp != lockCount) {
@@ -164,33 +181,6 @@ CContainer::CContainer(int id, const char *name, const char *b)
 {
 }
 
-TList<CIOSObject *> *CContainer::members()
-{
-    return &mMembers;
-}
-
-void CContainer::notifyMembers()
-{
-    TList<CIOSObject *> *l = &mMembers;
-    int n = l->count();
-    for (int i = 0; i < n;)
-        l->objAt(i++)->notifyListeners();
-}
-
-CClassInfo::CClassInfo(const char *name)
-{
-    mName = name;
-}
-
-CClassInfo::~CClassInfo()
-{
-    mName = 0;
-}
-
-void staticInit(int init, int prio) __asm__("FUN_08046594");
-void globalInit() __asm__("FUN_080467b0");
-void globalExit() __asm__("FUN_080467cc");
-
 void staticInit(int init, int prio)
 {
     if (int c = (prio == 0xffff) & (init == 1))
@@ -207,4 +197,14 @@ void globalInit()
 void globalExit()
 {
     staticInit(0, 0xffff);
+}
+
+CClassInfo::CClassInfo(const char *name)
+{
+    mName = name;
+}
+
+CClassInfo::~CClassInfo()
+{
+    mName = 0;
 }

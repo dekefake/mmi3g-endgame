@@ -312,6 +312,34 @@ public:
     char mPad[0x4138 - sizeof(CContainer)];
 };
 
+extern const int startupReady __asm__("d_0808cd74");
+
+int strnicmp(const char *a, const char *b, unsigned n);
+int setTraceLevel(int module, int level) __asm__("FUN_0806d82c");
+
+extern int gLogToConsole __asm__("d_080994cc");
+extern int gPropertyDumpSelection __asm__("d_080994d0");
+extern char gCh5Device[] __asm__("d_080994d4");
+extern int gChina __asm__("d_08099554");
+extern int gDynGyroFreq __asm__("d_08099558");
+extern int gDummyCh5 __asm__("d_0809955c");
+extern int gDeadReckoning __asm__("d_08099560");
+extern int gLvm __asm__("d_08099564");
+extern long gDebugLevel __asm__("d_08099568");
+extern const char *gHfsConfig __asm__("d_0809956c");
+extern int gNoMapMatchFeedback __asm__("d_08099570");
+extern int gSensorReplay __asm__("d_08099574");
+extern char gIdFile[] __asm__("d_08099578");
+extern char gBinaryConfig[] __asm__("d_080995f8");
+extern char gConfigLog[] __asm__("d_08099678");
+extern char gConfig[] __asm__("d_080996f8");
+extern int gExtSignal __asm__("d_08099778");
+extern int gShowSensors __asm__("d_0809977c");
+
+void staticInit(int init, int prio) __asm__("FUN_0804b988");
+void globalInit() __asm__("FUN_0804b9f0");
+void globalExit() __asm__("FUN_0804ba0c");
+
 CNdrSystem::CNdrSystem()
     : CContainer(0x7c000000, "NDR system entry", "")
 {
@@ -344,8 +372,6 @@ void CNdrSystem::setValue(CIOSObject *o, int id, const CValue &v)
     } else
         debugInfo("iosWrite: setValue() on %08x failed (the new value might be the old value ?)\n", id);
 }
-
-extern const int startupReady __asm__("d_0808cd74");
 
 int CNdrSystem::iosWrite(int id, int type, int len, const void *data)
 {
@@ -665,17 +691,6 @@ int CNdrSystem::iosRead(int id, int type, int len, const void *data, void **out)
     return ret;
 }
 
-void CNdrSystem::start()
-{
-    CDebugService::instance()->threadInit();
-    startup();
-}
-
-void CNdrSystem::stop()
-{
-    ((CRootControl *)rootObject())->shutdown();
-}
-
 int CNdrSystem::flush()
 {
     CIOSObject *o = rootObject()->member(0x7c000005);
@@ -695,6 +710,17 @@ int CNdrSystem::version(unsigned n, void *buf)
     return 0x2000004;
 }
 
+void CNdrSystem::start()
+{
+    CDebugService::instance()->threadInit();
+    startup();
+}
+
+void CNdrSystem::stop()
+{
+    ((CRootControl *)rootObject())->shutdown();
+}
+
 CCmdLine::~CCmdLine()
 {
 }
@@ -702,6 +728,16 @@ CCmdLine::~CCmdLine()
 static void cmdLineDestroy()
 {
     cmdLine.~CCmdLine();
+}
+
+CCmdLine *CCmdLine::instance()
+{
+    if (!cmdLineGuard) {
+        new (&cmdLine) CCmdLine;
+        cmdLineGuard = 1;
+        atexit(cmdLineDestroy);
+    }
+    return &cmdLine;
 }
 
 void CCmdLine::usage()
@@ -752,28 +788,6 @@ void CCmdLine::usage()
     printf("%s", text);
     exit(0);
 }
-
-int strnicmp(const char *a, const char *b, unsigned n);
-int setTraceLevel(int module, int level) __asm__("FUN_0806d82c");
-
-extern int gLogToConsole __asm__("d_080994cc");
-extern int gPropertyDumpSelection __asm__("d_080994d0");
-extern char gCh5Device[] __asm__("d_080994d4");
-extern int gChina __asm__("d_08099554");
-extern int gDynGyroFreq __asm__("d_08099558");
-extern int gDummyCh5 __asm__("d_0809955c");
-extern int gDeadReckoning __asm__("d_08099560");
-extern int gLvm __asm__("d_08099564");
-extern long gDebugLevel __asm__("d_08099568");
-extern const char *gHfsConfig __asm__("d_0809956c");
-extern int gNoMapMatchFeedback __asm__("d_08099570");
-extern int gSensorReplay __asm__("d_08099574");
-extern char gIdFile[] __asm__("d_08099578");
-extern char gBinaryConfig[] __asm__("d_080995f8");
-extern char gConfigLog[] __asm__("d_08099678");
-extern char gConfig[] __asm__("d_080996f8");
-extern int gExtSignal __asm__("d_08099778");
-extern int gShowSensors __asm__("d_0809977c");
 
 void CCmdLine::parse(int argc, char **argv)
 {
@@ -839,16 +853,6 @@ void CCmdLine::parse(int argc, char **argv)
     }
     if (m4 != 0)
         debugErr("Ndr command line argument error %lu\n", m4);
-}
-
-CCmdLine *CCmdLine::instance()
-{
-    if (!cmdLineGuard) {
-        new (&cmdLine) CCmdLine;
-        cmdLineGuard = 1;
-        atexit(cmdLineDestroy);
-    }
-    return &cmdLine;
 }
 
 const char *CStartup::className()
@@ -966,10 +970,6 @@ CStartup::CStartup(int id, const char *name, const char *b, int period)
     : CIOSObject(id, name, b, ""), mList((CIOSObject *)&errorObject, 20, 20), mTimer(-1), mPeriod(period)
 {
 }
-
-void staticInit(int init, int prio) __asm__("FUN_0804b988");
-void globalInit() __asm__("FUN_0804b9f0");
-void globalExit() __asm__("FUN_0804ba0c");
 
 void staticInit(int init, int prio)
 {

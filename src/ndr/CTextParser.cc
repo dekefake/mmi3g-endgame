@@ -24,25 +24,6 @@ extern const CTokenName tokenNames[18] __asm__("d_08093444");
 
 extern const int binMagic __asm__("d_08092fd0");
 
-CParser::CParser()
-{
-}
-
-CParser::~CParser()
-{
-}
-
-CPreParser::CPreParser()
-{
-    m4 = 0;
-    m8 = 0;
-    mC = 0;
-}
-
-CPreParser::~CPreParser()
-{
-}
-
 CTextParser::CTextParser(int fd, int size, const char *file, const char *bin)
     : mOut(0), mFd(fd), mSize(size), mBuf(0), mCur(0), mEnd(0), mFile(file), mLine(1)
 {
@@ -65,6 +46,37 @@ CTextParser::~CTextParser()
         fclose(mOut);
 }
 
+int CTextParser::init()
+{
+    int n;
+    unsigned start;
+    int r = -1;
+    mBuf = (char *)malloc(mSize + 1);
+    mCur = mBuf;
+    if (mBuf != 0)
+        goto allocated;
+    debugErr("CTextParser::init: required memory(%ld bytes) not available\n", mSize);
+    close(mFd);
+    return r;
+
+allocated:
+    start = getTimeMs();
+    n = read(mFd, mBuf, mSize);
+    close(mFd);
+    if (mSize != n) {
+        debugErr("CTextParser::init: could not read the required amount of bytes\n");
+    } else {
+        mBuf[mSize] = 0;
+        r = mPre.process(mBuf, mBuf);
+        mEnd = mBuf + r;
+        unsigned t = getTimeMs() - start;
+        debugErr("CConfig::read and preprocess ConfigFile: required time %ld ms.\n", t);
+        CTrace::instance()->point(0x578, 14);
+        CTrace::log(5, "CTextParser::init: required time %ld ms\n", t);
+    }
+    return r;
+}
+
 int CTextParser::parse2(int *t, char *s)
 {
     char *end;
@@ -80,6 +92,35 @@ int CTextParser::parse2(int *t, char *s)
         return r;
     t[2] = strtol(p, &end, 0);
     return 0;
+}
+
+int CTextParser::parseList(int *t, char *s)
+{
+    char *end;
+    int r = -1;
+
+    if (s == 0)
+        return r;
+    char *p = mPre.token(s, " ,{", 0);
+    if (p == 0)
+        return r;
+    t[1] = strtol(p, &end, 0);
+    p = mPre.token(0, " ,{", 0);
+    if (p == 0)
+        return r;
+    t[2] = strtol(p, &end, 0);
+    int n = 0;
+    p = mPre.token(0, " ,{", 0);
+    int k = 3;
+    while (p != 0) {
+        r = 0;
+        t[++k] = strtol(p, &end, 0);
+        p = mPre.token(0, " \t{},", 0);
+        if (++n > 0xfff)
+            break;
+    }
+    t[3] = n;
+    return r;
 }
 
 int CTextParser::parse7(int *t, char *s)
@@ -118,11 +159,10 @@ int CTextParser::parse7(int *t, char *s)
     return -1;
 }
 
-int CTextParser::parseList(int *t, char *s)
+int CTextParser::parsePair(int *t, char *s)
 {
     char *end;
     int r = -1;
-
     if (s == 0)
         return r;
     char *p = mPre.token(s, " ,{", 0);
@@ -133,17 +173,6 @@ int CTextParser::parseList(int *t, char *s)
     if (p == 0)
         return r;
     t[2] = strtol(p, &end, 0);
-    int n = 0;
-    p = mPre.token(0, " ,{", 0);
-    int k = 3;
-    while (p != 0) {
-        r = 0;
-        t[++k] = strtol(p, &end, 0);
-        p = mPre.token(0, " \t{},", 0);
-        if (++n > 0xfff)
-            break;
-    }
-    t[3] = n;
     return r;
 }
 
@@ -175,23 +204,6 @@ int CTextParser::parseIdList(int *t, char *s)
     return r;
 }
 
-int CTextParser::parsePair(int *t, char *s)
-{
-    char *end;
-    int r = -1;
-    if (s == 0)
-        return r;
-    char *p = mPre.token(s, " ,{", 0);
-    if (p == 0)
-        return r;
-    t[1] = strtol(p, &end, 0);
-    p = mPre.token(0, " ,{", 0);
-    if (p == 0)
-        return r;
-    t[2] = strtol(p, &end, 0);
-    return r;
-}
-
 int CTextParser::parsePair2(int *t, char *s)
 {
     char *end;
@@ -206,63 +218,6 @@ int CTextParser::parsePair2(int *t, char *s)
     if (p == 0)
         return r;
     t[2] = strtol(p, &end, 0);
-    return r;
-}
-
-int CTextParser::insertIncludedConfig(int len, const char *text)
-{
-    if (mCur == 0 || mBuf == 0 || (mEnd == 0 || text == 0) != 0)
-        return -1;
-    int used = mCur - mBuf;
-    int rest = mEnd - mCur + 1;
-    int size = rest + len;
-    if (len > used) {
-        char *p = (char *)realloc(mBuf, size);
-        if (p == 0) {
-            debugErr("CTextParser::insertIncludedConfig: could not allocate the required amount of %ld bytes\n", size);
-            return -1;
-        }
-        mBuf = p;
-        __asm__ ("" : : "r" (len));
-    }
-    if (rest < 1)
-        debugErr("CTextParser::insertIncludedConfig: wrong size of lRemainingBytes %ld bytes\n", rest);
-    else
-        memcpy(mBuf + len, mBuf + used, rest);
-    memcpy(mBuf, text, len);
-    mEnd = mBuf + size - 1;
-    mCur = mBuf;
-    return 0;
-}
-
-int CTextParser::init()
-{
-    int n;
-    unsigned start;
-    int r = -1;
-    mBuf = (char *)malloc(mSize + 1);
-    mCur = mBuf;
-    if (mBuf != 0)
-        goto allocated;
-    debugErr("CTextParser::init: required memory(%ld bytes) not available\n", mSize);
-    close(mFd);
-    return r;
-
-allocated:
-    start = getTimeMs();
-    n = read(mFd, mBuf, mSize);
-    close(mFd);
-    if (mSize != n) {
-        debugErr("CTextParser::init: could not read the required amount of bytes\n");
-    } else {
-        mBuf[mSize] = 0;
-        r = mPre.process(mBuf, mBuf);
-        mEnd = mBuf + r;
-        unsigned t = getTimeMs() - start;
-        debugErr("CConfig::read and preprocess ConfigFile: required time %ld ms.\n", t);
-        CTrace::instance()->point(0x578, 14);
-        CTrace::log(5, "CTextParser::init: required time %ld ms\n", t);
-    }
     return r;
 }
 
@@ -451,6 +406,32 @@ int CTextParser::includeConfig(const char *file, char **out)
     return r;
 }
 
+int CTextParser::insertIncludedConfig(int len, const char *text)
+{
+    if (mCur == 0 || mBuf == 0 || (mEnd == 0 || text == 0) != 0)
+        return -1;
+    int used = mCur - mBuf;
+    int rest = mEnd - mCur + 1;
+    int size = rest + len;
+    if (len > used) {
+        char *p = (char *)realloc(mBuf, size);
+        if (p == 0) {
+            debugErr("CTextParser::insertIncludedConfig: could not allocate the required amount of %ld bytes\n", size);
+            return -1;
+        }
+        mBuf = p;
+        __asm__ ("" : : "r" (len));
+    }
+    if (rest < 1)
+        debugErr("CTextParser::insertIncludedConfig: wrong size of lRemainingBytes %ld bytes\n", rest);
+    else
+        memcpy(mBuf + len, mBuf + used, rest);
+    memcpy(mBuf, text, len);
+    mEnd = mBuf + size - 1;
+    mCur = mBuf;
+    return 0;
+}
+
 int CTextParser::readParams(int *t, char *s)
 {
     int r = -1;
@@ -540,4 +521,23 @@ int CTextParser::readParams(int *t, char *s)
     } else
         debugErr("CTextParser::processToken: parameter size exceeds max. size of %d bytes\n", 0x100);
     return r;
+}
+
+CParser::CParser()
+{
+}
+
+CParser::~CParser()
+{
+}
+
+CPreParser::CPreParser()
+{
+    m4 = 0;
+    m8 = 0;
+    mC = 0;
+}
+
+CPreParser::~CPreParser()
+{
 }

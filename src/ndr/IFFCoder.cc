@@ -21,11 +21,11 @@ CIFFEncoder::~CIFFEncoder()
 {
 }
 
-CIFFDecoder::~CIFFDecoder()
+CCalibEncoder::CCalibEncoder(void *buf, unsigned long size) : CIFFEncoder(buf, size)
 {
 }
 
-CCalibEncoder::CCalibEncoder(void *buf, unsigned long size) : CIFFEncoder(buf, size)
+CIFFDecoder::~CIFFDecoder()
 {
 }
 

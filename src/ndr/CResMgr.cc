@@ -122,6 +122,15 @@ static void resmgrDestroy() __asm__("FUN_080834fc");
 
 inline void *operator new(unsigned, void *p) { return p; }
 
+template class TList<CIOSObject *>;
+
+void deviceInit(CIOSObject *d, int id) __asm__("FUN_080847c8");
+void deviceExit(CIOSObject *d) __asm__("FUN_08084814");
+
+void staticInit(int init, int prio) __asm__("FUN_08083a9c");
+void globalInit() __asm__("FUN_08083da0");
+void globalExit() __asm__("FUN_08083dbc");
+
 dispatch_context_t *CResMgr::start()
 {
     dispatch_context_t *ctp = dispatch_context_alloc(mDpp);
@@ -156,79 +165,129 @@ int CResMgr::stop()
     return 0;
 }
 
-CResMgr::~CResMgr()
+int CResMgr::detachAll()
 {
-    if (mDpp != 0) {
-        int r = dispatch_destroy(mDpp);
-        if (r == 0)
-            mDpp = 0;
-    }
-}
-
-int timerTick(message_context_t *ctp, int code, unsigned flags, void *handle)
-{
-    TList<CIOSObject *> *l = (TList<CIOSObject *> *)handle;
-    if (l == 0) {
-        debugErr("CResMgr::timerTick, no access to device list\n");
-        return 0;
-    }
-    for (int i = 0; i < l->count(); i++) {
-        CDevice *d = (CDevice *)l->objAt(i);
-        if (d != 0) {
-            d->mOcbs->lock();
-            for (int j = 0; j < d->mOcbs->count(); j++) {
-                DevOcb **p = (DevOcb **)d->mOcbs->at(j);
-                if (p == 0) {
-                    debugErr("CResMgr::timerTick (pOcb = 0)\n");
-                } else {
-                    (*p)->mutex.lock(-1);
-                    if ((*p)->rcvid != -1) {
-                        if ((*p)->blocked > 5) {
-                            debugErr("CResMgr::timerTick, client blocked for at least %d s, we're unblocking this client\n",
-                                     (*p)->blocked);
-                            MsgReply((*p)->rcvid, 0, 0, 0);
-                        } else {
-                            (*p)->blocked++;
-                        }
-                    }
-                    (*p)->mutex.unlock();
-                }
-            }
-            d->mOcbs->unlock();
-        } else {
-            debugErr("CResMgr::timerTick (pDeviceAttr = 0)\n");
+    for (unsigned i = 0; i < (unsigned)mMaxDevices; i++) {
+        CDevice *d = (CDevice *)mDevices.objAt(i);
+        if (d == 0)
+            continue;
+        if (d->mOcbs != 0)
+            delete d->mOcbs;
+        if (resmgr_detach(mDpp, d->mResId, 0) == -1) {
+            d->name();
+            return -1;
         }
+        d->mResId = 0;
+        delete d;
     }
-    return 0;
+    return 1;
 }
-
-static void resmgrDestroy()
-{
-    resmgr.~CResMgr();
-}
-
-CResMgr::CResMgr()
-    : mMaxDevices(3), mDpp(0), mPulseCoid(-1), mDevices(&resmgrInvalid, 3, 1)
-{
-    memset(&mEvent, 0, 16);
-    mEvent.sigev_code = -1;
-}
-
-CResMgr *CResMgr::instance()
-{
-    if (!resmgrGuard) {
-        new (&resmgr) CResMgr;
-        resmgrGuard = 1;
-        atexit(resmgrDestroy);
-    }
-    return &resmgr;
-}
-
-template class TList<CIOSObject *>;
 
 int onPulse(message_context_t *ctp, int code, unsigned flags, void *handle)
 {
     iofunc_notify_trigger(((DevAttr *)handle)->notify, 1, IOFUNC_NOTIFY_OBAND);
+    return 0;
+}
+
+int sendReadReply(int rcvid, CDevice *d, DevOcb *ocb)
+{
+    int ret = 0;
+    int t;
+    void *buf = 0;
+    if ((d == 0 || ocb == 0) != 0) {
+        debugErr("CResMgr::resmgrSendReadReply zero pointer for pDeviceAttr or pOcb\n");
+        return 0;
+    }
+    int max = 0x3ff8;
+    int n = d->mQueue.read(ocb->handle, &buf);
+    if (n > max) {
+        debugErr("CResMgr::resmgrSendReadReply with too much data (%d Bytes), we're cutting off the last bytes\n", n);
+        n = max;
+    }
+    if (n > 0) {
+        if (n > ocb->m36) {
+            debugErr("CResMgr: data loss, having more data (%d) than requested (%d)\n", n, ocb->m36);
+            t = getTimeMs();
+            MsgReply(rcvid, ocb->m36, buf, ocb->m36);
+            checkTimeDbg(t, 1, "Ndr::CResMgr resmgrSendReadReply");
+        } else {
+            t = getTimeMs();
+            MsgReply(rcvid, n, buf, n);
+            checkTimeDbg(t, 1, "Ndr::CResMgr resmgrSendReadReply");
+        }
+        ret = n;
+    } else {
+        debugErr("CResMgr::resmgrSendReadReply with negative data length (%d Bytes), waiting for next data ...\n", n);
+    }
+    return ret;
+}
+
+DevOcb *ocbCalloc(resmgr_context_t *ctp, CDevice *d)
+{
+    DevOcb *ocb = new DevOcb;
+    if (ocb == 0) {
+        CTrace::instance();
+        CTrace::point(0x578, 15);
+        CTrace::log(2, "CResMgr::ocb_calloc failed, no memory for allocating OCB buffer");
+        return 0;
+    }
+    ocb->mutex.lock(-1);
+    d->mClients++;
+    d->mQueue.lock();
+    if (((struct _io_connect *)ctp->msg)->ioflag & _IO_FLAG_RD)
+        ocb->handle = d->mQueue.createReadHandle();
+    d->mQueue.unlock();
+    d->mOcbs->lock();
+    DevOcb **pp = (DevOcb **)d->mOcbs->add();
+    if (pp == 0) {
+        CTrace::instance();
+        CTrace::point(0x578, 15);
+        CTrace::log(2, "arrayAdd failed, maximum number of clients reached");
+        d->mClients--;
+        d->mOcbs->unlock();
+        ocb->mutex.unlock();
+        delete ocb;
+        return 0;
+    }
+    *pp = ocb;
+    d->mOcbs->unlock();
+    ocb->mutex.unlock();
+    debugErr("new client connected to device %s\n", d->name());
+    return ocb;
+}
+
+void freeOcb(DevOcb *ocb)
+{
+    CDevice *d = (CDevice *)ocb->ocb.attr;
+    ocb->mutex.lock(-1);
+    d->mOcbs->lock();
+    for (int i = 0; i < d->mOcbs->count(); i++) {
+        DevOcb **p = (DevOcb **)d->mOcbs->at(i);
+        if (p != 0 && *p == ocb) {
+            d->mOcbs->remove(i);
+            break;
+        }
+    }
+    d->mOcbs->unlock();
+    if (ocb->handle >= 0) {
+        d->mQueue.lock();
+        d->mQueue.deleteReadHandle(ocb->handle);
+        d->mQueue.unlock();
+    }
+    ocb->mutex.unlock();
+    delete ocb;
+}
+
+int ioCloseOcb(resmgr_context_t *ctp, void *reserved, DevOcb *ocb)
+{
+    ((DevAttr *)ocb->ocb.attr)->nClients--;
+    iofunc_notify_remove(ctp, ((DevAttr *)ocb->ocb.attr)->notify);
+    if (ocb->rcvid != -1) {
+        MsgReply(ocb->rcvid, 0, 0, 0);
+        ocb->rcvid = -1;
+        ocb->blocked = 0;
+    }
+    freeOcb(ocb);
     return 0;
 }
 
@@ -319,41 +378,6 @@ int ioStat(resmgr_context_t *ctp, io_stat_t *msg, DevOcb *ocb)
     return iofunc_stat_default(ctp, msg, &ocb->ocb);
 }
 
-void freeOcb(DevOcb *ocb)
-{
-    CDevice *d = (CDevice *)ocb->ocb.attr;
-    ocb->mutex.lock(-1);
-    d->mOcbs->lock();
-    for (int i = 0; i < d->mOcbs->count(); i++) {
-        DevOcb **p = (DevOcb **)d->mOcbs->at(i);
-        if (p != 0 && *p == ocb) {
-            d->mOcbs->remove(i);
-            break;
-        }
-    }
-    d->mOcbs->unlock();
-    if (ocb->handle >= 0) {
-        d->mQueue.lock();
-        d->mQueue.deleteReadHandle(ocb->handle);
-        d->mQueue.unlock();
-    }
-    ocb->mutex.unlock();
-    delete ocb;
-}
-
-int ioCloseOcb(resmgr_context_t *ctp, void *reserved, DevOcb *ocb)
-{
-    ((DevAttr *)ocb->ocb.attr)->nClients--;
-    iofunc_notify_remove(ctp, ((DevAttr *)ocb->ocb.attr)->notify);
-    if (ocb->rcvid != -1) {
-        MsgReply(ocb->rcvid, 0, 0, 0);
-        ocb->rcvid = -1;
-        ocb->blocked = 0;
-    }
-    freeOcb(ocb);
-    return 0;
-}
-
 int ioUnblock(resmgr_context_t *ctp, io_pulse_t *msg, DevOcb *ocb)
 {
     int r = _RESMGR_DEFAULT;
@@ -399,114 +423,55 @@ int CResMgr::send(const void *buf, unsigned n, const char *dev)
     return -2;
 }
 
-DevOcb *ocbCalloc(resmgr_context_t *ctp, CDevice *d)
+int timerTick(message_context_t *ctp, int code, unsigned flags, void *handle)
 {
-    DevOcb *ocb = new DevOcb;
-    if (ocb == 0) {
-        CTrace::instance();
-        CTrace::point(0x578, 15);
-        CTrace::log(2, "CResMgr::ocb_calloc failed, no memory for allocating OCB buffer");
+    TList<CIOSObject *> *l = (TList<CIOSObject *> *)handle;
+    if (l == 0) {
+        debugErr("CResMgr::timerTick, no access to device list\n");
         return 0;
     }
-    ocb->mutex.lock(-1);
-    d->mClients++;
-    d->mQueue.lock();
-    if (((struct _io_connect *)ctp->msg)->ioflag & _IO_FLAG_RD)
-        ocb->handle = d->mQueue.createReadHandle();
-    d->mQueue.unlock();
-    d->mOcbs->lock();
-    DevOcb **pp = (DevOcb **)d->mOcbs->add();
-    if (pp == 0) {
-        CTrace::instance();
-        CTrace::point(0x578, 15);
-        CTrace::log(2, "arrayAdd failed, maximum number of clients reached");
-        d->mClients--;
-        d->mOcbs->unlock();
-        ocb->mutex.unlock();
-        delete ocb;
-        return 0;
-    }
-    *pp = ocb;
-    d->mOcbs->unlock();
-    ocb->mutex.unlock();
-    debugErr("new client connected to device %s\n", d->name());
-    return ocb;
-}
-
-int CResMgr::detachAll()
-{
-    for (unsigned i = 0; i < (unsigned)mMaxDevices; i++) {
-        CDevice *d = (CDevice *)mDevices.objAt(i);
-        if (d == 0)
-            continue;
-        if (d->mOcbs != 0)
-            delete d->mOcbs;
-        if (resmgr_detach(mDpp, d->mResId, 0) == -1) {
-            d->name();
-            return -1;
-        }
-        d->mResId = 0;
-        delete d;
-    }
-    return 1;
-}
-
-int sendReadReply(int rcvid, CDevice *d, DevOcb *ocb)
-{
-    int ret = 0;
-    int t;
-    void *buf = 0;
-    if ((d == 0 || ocb == 0) != 0) {
-        debugErr("CResMgr::resmgrSendReadReply zero pointer for pDeviceAttr or pOcb\n");
-        return 0;
-    }
-    int max = 0x3ff8;
-    int n = d->mQueue.read(ocb->handle, &buf);
-    if (n > max) {
-        debugErr("CResMgr::resmgrSendReadReply with too much data (%d Bytes), we're cutting off the last bytes\n", n);
-        n = max;
-    }
-    if (n > 0) {
-        if (n > ocb->m36) {
-            debugErr("CResMgr: data loss, having more data (%d) than requested (%d)\n", n, ocb->m36);
-            t = getTimeMs();
-            MsgReply(rcvid, ocb->m36, buf, ocb->m36);
-            checkTimeDbg(t, 1, "Ndr::CResMgr resmgrSendReadReply");
+    for (int i = 0; i < l->count(); i++) {
+        CDevice *d = (CDevice *)l->objAt(i);
+        if (d != 0) {
+            d->mOcbs->lock();
+            for (int j = 0; j < d->mOcbs->count(); j++) {
+                DevOcb **p = (DevOcb **)d->mOcbs->at(j);
+                if (p == 0) {
+                    debugErr("CResMgr::timerTick (pOcb = 0)\n");
+                } else {
+                    (*p)->mutex.lock(-1);
+                    if ((*p)->rcvid != -1) {
+                        if ((*p)->blocked > 5) {
+                            debugErr("CResMgr::timerTick, client blocked for at least %d s, we're unblocking this client\n",
+                                     (*p)->blocked);
+                            MsgReply((*p)->rcvid, 0, 0, 0);
+                        } else {
+                            (*p)->blocked++;
+                        }
+                    }
+                    (*p)->mutex.unlock();
+                }
+            }
+            d->mOcbs->unlock();
         } else {
-            t = getTimeMs();
-            MsgReply(rcvid, n, buf, n);
-            checkTimeDbg(t, 1, "Ndr::CResMgr resmgrSendReadReply");
+            debugErr("CResMgr::timerTick (pDeviceAttr = 0)\n");
         }
-        ret = n;
-    } else {
-        debugErr("CResMgr::resmgrSendReadReply with negative data length (%d Bytes), waiting for next data ...\n", n);
     }
-    return ret;
+    return 0;
 }
 
-void deviceInit(CIOSObject *d, int id) __asm__("FUN_080847c8");
-void deviceExit(CIOSObject *d) __asm__("FUN_08084814");
-
-void staticInit(int init, int prio) __asm__("FUN_08083a9c");
-void globalInit() __asm__("FUN_08083da0");
-void globalExit() __asm__("FUN_08083dbc");
-
-void staticInit(int init, int prio)
+CResMgr::~CResMgr()
 {
-    if (int c = (prio == 0xffff) & (init == 1))
-        deviceInit(&resmgrInvalid, -1);
-    if (int c = (prio == 0xffff) & (init == 0))
-        deviceExit(&resmgrInvalid);
+    if (mDpp != 0) {
+        int r = dispatch_destroy(mDpp);
+        if (r == 0)
+            mDpp = 0;
+    }
 }
 
-void globalInit()
+static void resmgrDestroy()
 {
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
+    resmgr.~CResMgr();
 }
 
 int CResMgr::init()
@@ -576,4 +541,39 @@ int CResMgr::init()
     it.interval_nsec = 1000000000;
     TimerSettime(t, 0, &it, 0);
     return ret;
+}
+
+CResMgr::CResMgr()
+    : mMaxDevices(3), mDpp(0), mPulseCoid(-1), mDevices(&resmgrInvalid, 3, 1)
+{
+    memset(&mEvent, 0, 16);
+    mEvent.sigev_code = -1;
+}
+
+CResMgr *CResMgr::instance()
+{
+    if (!resmgrGuard) {
+        new (&resmgr) CResMgr;
+        resmgrGuard = 1;
+        atexit(resmgrDestroy);
+    }
+    return &resmgr;
+}
+
+void staticInit(int init, int prio)
+{
+    if (int c = (prio == 0xffff) & (init == 1))
+        deviceInit(&resmgrInvalid, -1);
+    if (int c = (prio == 0xffff) & (init == 0))
+        deviceExit(&resmgrInvalid);
+}
+
+void globalInit()
+{
+    staticInit(1, 0xffff);
+}
+
+void globalExit()
+{
+    staticInit(0, 0xffff);
 }

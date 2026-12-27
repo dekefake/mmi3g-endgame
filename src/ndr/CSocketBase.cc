@@ -58,6 +58,24 @@ int CSocketBase::send(const void *buf, int len)
     return r;
 }
 
+void CSocketBase::close()
+{
+    mMutex.lock(-1);
+    if (mState != 3) {
+        if (mFd != -1)
+            ::close(mFd);
+        mFd = -1;
+        mState = 3;
+    }
+    mMutex.unlock();
+}
+
+CSocketBase::~CSocketBase()
+{
+    if (mState == 2)
+        close();
+}
+
 int CSocketBase::receive(void *buf, int *len)
 {
     if (mState != 2)
@@ -82,24 +100,6 @@ int CSocketBase::receive(void *buf, int *len)
         debugErr("CSocketBase::receive() --- error buffer pointer is null\n");
     }
     return r;
-}
-
-void CSocketBase::close()
-{
-    mMutex.lock(-1);
-    if (mState != 3) {
-        if (mFd != -1)
-            ::close(mFd);
-        mFd = -1;
-        mState = 3;
-    }
-    mMutex.unlock();
-}
-
-CSocketBase::~CSocketBase()
-{
-    if (mState == 2)
-        close();
 }
 
 int CSocketBase::fd()

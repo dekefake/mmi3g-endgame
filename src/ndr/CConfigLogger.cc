@@ -68,22 +68,10 @@ CConfigLogger::~CConfigLogger()
 {
 }
 
-CConfigLogger *CConfigLogger::instance(const char *name)
-{
-    static CConfigLogger logger(name);
-    open(name);
-    return &logger;
-}
-
 void CConfigLogger::close()
 {
     if (__builtin_expect(logFile != 0, 1))
         fclose(logFile);
-}
-
-void CConfigLogger::init(const char *name)
-{
-    instance(name);
 }
 
 char *CConfigLogger::getDir(const char *path, char *buf, int size)
@@ -157,6 +145,18 @@ int CConfigLogger::print(const char *fmt, ...)
     return vprint(fmt, ap);
 }
 
+CConfigLogger *CConfigLogger::instance(const char *name)
+{
+    static CConfigLogger logger(name);
+    open(name);
+    return &logger;
+}
+
+void CConfigLogger::init(const char *name)
+{
+    instance(name);
+}
+
 CParserFactory::CParserFactory()
 {
     mParser = 0;
@@ -169,17 +169,6 @@ CParserFactory::~CParserFactory()
         delete mParser;
         mParser = 0;
     }
-}
-
-CParser *CParserFactory::release(CParser *p)
-{
-    if (p != 0) {
-        if (mParser != p)
-            debugErr("CTextParser::deleteParser: instances of parsers are not identical, but why ???\n");
-        delete p;
-        mParser = 0;
-    }
-    return 0;
 }
 
 CParser *CParserFactory::create(const char *file, const char *bin)
@@ -203,4 +192,15 @@ CParser *CParserFactory::create(const char *file, const char *bin)
         }
     }
     return mParser;
+}
+
+CParser *CParserFactory::release(CParser *p)
+{
+    if (p != 0) {
+        if (mParser != p)
+            debugErr("CTextParser::deleteParser: instances of parsers are not identical, but why ???\n");
+        delete p;
+        mParser = 0;
+    }
+    return 0;
 }

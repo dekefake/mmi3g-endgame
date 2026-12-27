@@ -56,6 +56,12 @@ int sortList(TList2 *l) __asm__("FUN_08048ef8");
 
 inline void *operator new(unsigned, void *p) { return p; }
 
+extern template class TList<CIOSObject *>;
+
+void staticInit(int init, int prio) __asm__("FUN_08049280");
+void globalInit() __asm__("FUN_080492e8");
+void globalExit() __asm__("FUN_08049304");
+
 const char *CIOSRoot::className()
 {
     const char *n = iosRootClass.mName;
@@ -139,11 +145,14 @@ void CIOSRoot::shutdown()
     }
 }
 
-extern template class TList<CIOSObject *>;
-
 CIOSRoot::~CIOSRoot()
 {
     shutdown();
+}
+
+static void iosRootDestroy()
+{
+    iosRoot.~CIOSRoot();
 }
 
 SortEntry &SortEntry::operator=(const SortEntry &o)
@@ -197,15 +206,6 @@ int sortList(TList2 *l)
     }
     return 0;
 }
-
-static void iosRootDestroy()
-{
-    iosRoot.~CIOSRoot();
-}
-
-void staticInit(int init, int prio) __asm__("FUN_08049280");
-void globalInit() __asm__("FUN_080492e8");
-void globalExit() __asm__("FUN_08049304");
 
 void staticInit(int init, int prio)
 {

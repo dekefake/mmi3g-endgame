@@ -12,6 +12,14 @@ extern CIOSObject errorObject __asm__("d_0809ac10");
 extern CValue emptyValue __asm__("d_0809ac94");
 extern const char iosObjectType[] __asm__("d_0808b114");
 
+
+void mutexInit(CMutex *m, const char *name) __asm__("FUN_08081f10");
+void mutexExit(CMutex *m) __asm__("FUN_08081ffc");
+
+void staticInit(int init, int prio) __asm__("FUN_0804548c");
+void globalInit() __asm__("FUN_080456c4");
+void globalExit() __asm__("FUN_080456e0");
+
 CValue &CIOSObject::value(int id)
 {
     return mValue;
@@ -40,30 +48,26 @@ CIOSObject *CIOSObject::cast(const CClassInfo *info)
     return info == &iosObjectClass ? this : 0;
 }
 
-int CIOSObject::addListener(CIOSObject *l, int arg)
-{
-    int ret = 1;
-    if (this != l) {
-        if (l->acceptListener(this)) {
-            int r = mListeners.add(l->id(), l, arg);
-            if ((r < 0 && r != -5) != 0) {
-                debugErr("Ndr::CIOSObject::addListener: unable to add to listener list\n");
-                ret = 0;
-            }
-        } else {
-            debugStd("Ndr::CIOSObject::addListener: object rejected attempt to add as listener\n");
-            ret = 0;
-        }
-    } else {
-        debugErr("Ndr::CIOSObject::addListener: could not add me as a listener to myself\n");
-        ret = 0;
-    }
-    return ret;
-}
-
 int CIOSObject::acceptListener(CIOSObject *o)
 {
     return 1;
+}
+
+int TList2::remove(CIOSObject *obj, int arg)
+{
+    int n = 0;
+    for (int i = mCount - 1; i >= 0; i--) {
+        if (arg != -1) {
+            if (mData[i].obj == obj && mData[i].arg == arg) {
+                removeAt(i);
+                n++;
+            }
+        } else if (mData[i].obj == obj) {
+            removeAt(i);
+            n++;
+        }
+    }
+    return n;
 }
 
 void CIOSObject::removeListener(CIOSObject *l, int arg)
@@ -301,6 +305,27 @@ int TList2::add(int key, CIOSObject *obj, int arg)
     return i;
 }
 
+int CIOSObject::addListener(CIOSObject *l, int arg)
+{
+    int ret = 1;
+    if (this != l) {
+        if (l->acceptListener(this)) {
+            int r = mListeners.add(l->id(), l, arg);
+            if ((r < 0 && r != -5) != 0) {
+                debugErr("Ndr::CIOSObject::addListener: unable to add to listener list\n");
+                ret = 0;
+            }
+        } else {
+            debugStd("Ndr::CIOSObject::addListener: object rejected attempt to add as listener\n");
+            ret = 0;
+        }
+    } else {
+        debugErr("Ndr::CIOSObject::addListener: could not add me as a listener to myself\n");
+        ret = 0;
+    }
+    return ret;
+}
+
 void TList2::init(const int &initial, const int &grow)
 {
     mGrowBy = grow;
@@ -321,6 +346,31 @@ CIOSObject::CIOSObject(int id, const char *name, const char *b, const char *c)
 {
     mMode = 1;
     mChanged = 0;
+}
+
+void TList2::removeAt(int i)
+{
+    if (i < mCount - 1) {
+        TListEntry e(mData[mCount - 1].key, mData[mCount - 1].arg, mData[mCount - 1].obj);
+        memcpy(&mData[i], &e, sizeof(e));
+        mData[mCount - 1].key = -3;
+        mCount--;
+    } else {
+        mData[i].key = -3;
+        mCount--;
+    }
+}
+
+void staticInit(int init, int prio)
+{
+    if (int c = (prio == 0xffff) & (init == 1))
+        mutexInit(&globalMutex, "global");
+    if (int c = (prio == 0xffff) & (init == 1))
+        classInfoInit(&iosObjectClass, "CIOSObject");
+    if (int c = (prio == 0xffff) & (init == 0))
+        classInfoExit(&iosObjectClass);
+    if (int c = (prio == 0xffff) & (init == 0))
+        mutexExit(&globalMutex);
 }
 
 int TList2::remove(int key, CIOSObject *obj, int arg)
@@ -355,79 +405,6 @@ int TList2::replace(int key, CIOSObject *obj, int arg)
     return i;
 }
 
-void TList2::removeAt(int i)
-{
-    if (i < mCount - 1) {
-        TListEntry e(mData[mCount - 1].key, mData[mCount - 1].arg, mData[mCount - 1].obj);
-        memcpy(&mData[i], &e, sizeof(e));
-        mData[mCount - 1].key = -3;
-        mCount--;
-    } else {
-        mData[i].key = -3;
-        mCount--;
-    }
-}
-
-void TList2::setArg(int i, int arg)
-{
-    TListEntry e(mData[i].key, mData[i].arg, (CIOSObject *)arg);
-    memcpy(&mData[i], &e, sizeof(e));
-}
-
-int TList2::keyAt(int i)
-{
-    if (i < 0 || i >= mCount)
-        return -3;
-    return mData[i].key;
-}
-
-
-void mutexInit(CMutex *m, const char *name) __asm__("FUN_08081f10");
-void mutexExit(CMutex *m) __asm__("FUN_08081ffc");
-
-void staticInit(int init, int prio) __asm__("FUN_0804548c");
-void globalInit() __asm__("FUN_080456c4");
-void globalExit() __asm__("FUN_080456e0");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        mutexInit(&globalMutex, "global");
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&iosObjectClass, "CIOSObject");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&iosObjectClass);
-    if (int c = (prio == 0xffff) & (init == 0))
-        mutexExit(&globalMutex);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
-}
-
-int TList2::remove(CIOSObject *obj, int arg)
-{
-    int n = 0;
-    for (int i = mCount - 1; i >= 0; i--) {
-        if (arg != -1) {
-            if (mData[i].obj == obj && mData[i].arg == arg) {
-                removeAt(i);
-                n++;
-            }
-        } else if (mData[i].obj == obj) {
-            removeAt(i);
-            n++;
-        }
-    }
-    return n;
-}
-
 int TList2::findKey(int key)
 {
     int i;
@@ -450,4 +427,27 @@ CIOSObject *TList2::objOfKey(int key)
             return e.obj;
     }
     return mInvalid;
+}
+
+int TList2::keyAt(int i)
+{
+    if (i < 0 || i >= mCount)
+        return -3;
+    return mData[i].key;
+}
+
+void TList2::setArg(int i, int arg)
+{
+    TListEntry e(mData[i].key, mData[i].arg, (CIOSObject *)arg);
+    memcpy(&mData[i], &e, sizeof(e));
+}
+
+void globalInit()
+{
+    staticInit(1, 0xffff);
+}
+
+void globalExit()
+{
+    staticInit(0, 0xffff);
 }

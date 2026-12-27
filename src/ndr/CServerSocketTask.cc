@@ -22,6 +22,16 @@ void *operator new(unsigned) throw();
 void sleepMs(unsigned ms) __asm__("FUN_080822f8");
 CContainer *rootObject() __asm__("FUN_08048abc");
 
+
+template class TList<CIOSObject *>;
+
+void iosSocketInit(CIOSSocket *s, int id) __asm__("FUN_0805fdec");
+void iosSocketExit(CIOSSocket *s) __asm__("FUN_0805feb4");
+
+void staticInit(int init, int prio) __asm__("FUN_08057e20");
+void globalInit() __asm__("FUN_0805807c");
+void globalExit() __asm__("FUN_08058098");
+
 const char *CServerSocketTask::className()
 {
     const char *n = serverSocketTaskClass.mName;
@@ -48,7 +58,6 @@ CIOSObject *CServerSocketTask::cast(const CClassInfo *info)
         return (CIOSObject *)(CThreadOwner *)this;
     return CContainer::cast(info);
 }
-
 
 int CServerSocketTask::setPort(const char *s)
 {
@@ -151,6 +160,16 @@ int CServerSocketTask::accept(struct sockaddr *addr, int *len)
     return fd;
 }
 
+void CServerSocketTask::threadExit(int timeout)
+{
+    mSock.close();
+    mThread.stop(timeout);
+}
+
+CServerSocketTask::~CServerSocketTask()
+{
+}
+
 int CServerSocketTask::threadRun()
 {
     fd_set fds;
@@ -231,16 +250,6 @@ int CServerSocketTask::threadRun()
     return 1;
 }
 
-void CServerSocketTask::threadExit(int timeout)
-{
-    mSock.close();
-    mThread.stop(timeout);
-}
-
-CServerSocketTask::~CServerSocketTask()
-{
-}
-
 CServerSocketTask::CServerSocketTask(int id, const char *name, const char *b, int port, int prio, int policy)
     : CContainer(id, name, b), mThread(prio, policy), mSock(0, SOCK_STREAM, 6),
       mClients(&invalidSocket, 20, 10)
@@ -252,29 +261,6 @@ CServerSocketTask::CServerSocketTask(int id, const char *name, const char *b, in
     memset(&mAddr, 0, sizeof(mAddr));
     memset(mBuf, 0, sizeof(mBuf));
 }
-
-template class TList<CIOSObject *>;
-
-CIOSObject *CComponent::cast(const CClassInfo *info)
-{
-    if (info == &componentClass)
-        return this;
-    return info == &iosObjectClass ? this : 0;
-}
-
-CIOSObject *CSeAct::cast(const CClassInfo *info)
-{
-    if (__builtin_expect(info == &seActClass, 1))
-        return this;
-    return CComponent::cast(info);
-}
-
-void iosSocketInit(CIOSSocket *s, int id) __asm__("FUN_0805fdec");
-void iosSocketExit(CIOSSocket *s) __asm__("FUN_0805feb4");
-
-void staticInit(int init, int prio) __asm__("FUN_08057e20");
-void globalInit() __asm__("FUN_0805807c");
-void globalExit() __asm__("FUN_08058098");
 
 void staticInit(int init, int prio)
 {
@@ -296,4 +282,18 @@ void globalInit()
 void globalExit()
 {
     staticInit(0, 0xffff);
+}
+
+CIOSObject *CComponent::cast(const CClassInfo *info)
+{
+    if (info == &componentClass)
+        return this;
+    return info == &iosObjectClass ? this : 0;
+}
+
+CIOSObject *CSeAct::cast(const CClassInfo *info)
+{
+    if (__builtin_expect(info == &seActClass, 1))
+        return this;
+    return CComponent::cast(info);
 }

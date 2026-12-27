@@ -14,14 +14,6 @@ public:
 
 extern CClassInfo componentClass __asm__("d_080a4118");
 
-const char *CComponent::className()
-{
-    const char *n = componentClass.mName;
-    if (n == 0)
-        n = "unknown";
-    return n;
-}
-
 class CDiagState : public CComponent {
 public:
     CDiagState(int id, const char *name, const char *b, const char *c);
@@ -49,175 +41,57 @@ public:
     int mDelay;
 };
 
-CDiagState::CDiagState(int id, const char *name, const char *b, const char *c)
-    : CComponent(id, name, b, c), mOk(0), mFail(0)
-{
-    mLevel = 0;
-    mState = 0;
-    mNext = 0;
-    mTimer = -1;
-    mDelay = 0;
-}
-
-CDiagState::~CDiagState()
-{
-}
-
-int CDiagState::level()
-{
-    return mLevel;
-}
-
-void CDiagState::setLevel(unsigned level)
-{
-    if (level < 6)
-        mLevel = level;
-}
-
-void CDiagState::setValues(const CValue &ok, const CValue &fail)
-{
-    mOk = ok;
-    mFail = fail;
-}
-
-void CDiagState::setDelay(int ms)
-{
-    mDelay = ms;
-}
-
-int CDiagState::state()
-{
-    return mState;
-}
-
-void CDiagState::enable(int on)
-{
-    if (on == 1) {
-        if (mState != 1) {
-            stopTimer();
-            startTimer(mDelay);
-        }
-    } else {
-        stopTimer();
-    }
-}
-
-int CDiagState::startTimer(int ms)
-{
-    if (mTimer == -1)
-        mTimer = CTimerService::instance()->start(&mTimer, ms, this);
-    return mTimer != -1;
-}
-
-void CDiagState::stopTimer()
-{
-    if (mTimer != -1) {
-        CTimerService::instance()->stop(&mTimer);
-        mTimer = -1;
-    }
-}
-
-void CDiagState::notify(CIOSObject *src, int arg)
-{
-    if (!check(src->value(-1)))
-        return;
-    int m = mode();
-    if (m == 1) {
-        update(CValue((long)state()), -1);
-    } else if (m == 2) {
-        update2(CValue((long)state()), -1);
-    }
-    notifyListeners();
-}
-
-int CDiagState::check(const CValue &cv)
-{
-    CValue &v = (CValue &)cv;
-    int old = mState;
-    if (v.type() == 3) {
-        if (mDelay > 0) {
-            mNext = v.boolValue();
-            enable(mNext);
-        } else {
-            mState = v.boolValue();
-        }
-    } else {
-        switch (mLevel) {
-        case 1:
-            if (mDelay > 0) {
-                mNext = v.equals(mOk);
-                enable(mNext);
-            } else {
-                mState = v.equals(mOk);
-            }
-            break;
-        case 2:
-            if (mDelay > 0) {
-                mNext = v.greater(mOk);
-                enable(mNext);
-            } else {
-                mState = v.greater(mOk);
-            }
-            break;
-        case 3:
-            if (mDelay > 0) {
-                if (old != 0) {
-                    mNext = v.equals(mFail);
-                    enable(mNext);
-                } else {
-                    mNext = v.equals(mOk);
-                    enable(mNext);
-                }
-            } else if (old != 0) {
-                mState = v.equals(mFail);
-            } else {
-                mState = v.equals(mOk);
-            }
-            break;
-        case 4:
-            if (mDelay > 0) {
-                mNext = mFail.greater(v) && v.greater(mOk);
-                enable(mNext);
-            } else {
-                mState = mFail.greater(v) && v.greater(mOk);
-            }
-            break;
-        }
-    }
-    int now = mState;
-    return old != now || value(-1).type() == 0;
-}
-
-void CDiagState::onTimer(int *t)
-{
-    if (*t != mTimer)
-        return;
-    mState = mNext;
-    int m = mode();
-    if (m == 1) {
-        update(CValue((long)state()), -1);
-    } else if (m == 2) {
-        update2(CValue((long)state()), -1);
-    }
-    notifyListeners();
-}
-
-int CDiagState::update(const CValue &v, int id)
-{
-    if (!check(v))
-        return 0;
-    int m = mode();
-    if (m == 1) {
-        CValue s((long)state());
-        return CIOSObject::update(s, -1);
-    } else if (m == 2) {
-        CValue s((long)state());
-        return CIOSObject::update2(s, -1);
-    }
-    return 0;
-}
-
 typedef TList<CIOSObject *> CArgList;
+
+extern CValue invalidValue __asm__("d_0809ac94");
+
+extern CIOSObject errorObject __asm__("d_0809ac10");
+
+class COperator : public CComponent {
+public:
+    COperator(int id, const char *name, const char *b, const char *c);
+    virtual ~COperator();
+    virtual int reconstruct(const CValue &v) __asm__("FUN_080883e8");
+    virtual void notify(CIOSObject *src, int arg) __asm__("FUN_08088afc");
+    virtual int addOperand(CIOSObject *o) __asm__("FUN_08088c38");
+    virtual void addOperator(int op) __asm__("FUN_08088c20");
+    virtual CValue &evaluate(int op, CArgList *args) __asm__("FUN_080883f8");
+    virtual CValue &vAnd(CArgList *args);
+    virtual CValue &vOr(CArgList *args);
+    virtual CValue &vNot(CArgList *args);
+    virtual CValue &vSub(CArgList *args);
+    virtual CValue &vDiv(CArgList *args);
+    virtual CValue &vAbs(CArgList *args);
+
+    CArgList mArgs;
+    CArgList mStack;
+};
+
+const char *CComponent::className()
+{
+    const char *n = componentClass.mName;
+    if (n == 0)
+        n = "unknown";
+    return n;
+}
+
+int COperator::reconstruct(const CValue &v)
+{
+    return 1;
+}
+
+CValue &COperator::evaluate(int op, CArgList *args)
+{
+    switch (op) {
+    case 0x70090001: return vAnd(args);
+    case 0x70090002: return vOr(args);
+    case 0x70090003: return vNot(args);
+    case 0x70090005: return vSub(args);
+    case 0x70090007: return vDiv(args);
+    case 0x70090008: return vAbs(args);
+    default: return (*(CIOSErrorObject *)&errorObject).CIOSErrorObject::value(-1);
+    }
+}
 
 CValue &opAnd(CIOSObject *self, CArgList *args) __asm__("FUN_080884a0");
 CValue &opAnd(CIOSObject *self, CArgList *args)
@@ -265,8 +139,6 @@ CValue &opNot(CIOSObject *self, CArgList *args)
         r.assign(0L);
     return r;
 }
-
-extern CValue invalidValue __asm__("d_0809ac94");
 
 CValue &opSub(CIOSObject *self, CArgList *args) __asm__("FUN_080886ec");
 CValue &opSub(CIOSObject *self, CArgList *args)
@@ -340,40 +212,13 @@ CValue &opAbs(CIOSObject *self, CArgList *args)
     return r;
 }
 
-extern CIOSObject errorObject __asm__("d_0809ac10");
-
-class COperator : public CComponent {
-public:
-    COperator(int id, const char *name, const char *b, const char *c);
-    virtual ~COperator();
-    virtual int reconstruct(const CValue &v) __asm__("FUN_080883e8");
-    virtual void notify(CIOSObject *src, int arg) __asm__("FUN_08088afc");
-    virtual int addOperand(CIOSObject *o) __asm__("FUN_08088c38");
-    virtual void addOperator(int op) __asm__("FUN_08088c20");
-    virtual CValue &evaluate(int op, CArgList *args) __asm__("FUN_080883f8");
-    virtual CValue &vAnd(CArgList *args);
-    virtual CValue &vOr(CArgList *args);
-    virtual CValue &vNot(CArgList *args);
-    virtual CValue &vSub(CArgList *args);
-    virtual CValue &vDiv(CArgList *args);
-    virtual CValue &vAbs(CArgList *args);
-
-    CArgList mArgs;
-    CArgList mStack;
-};
-
-COperator::COperator(int id, const char *name, const char *b, const char *c)
-    : CComponent(id, name, b, c), mArgs(&errorObject, 5, 5), mStack(&errorObject, 5, 5)
-{
-}
-
 COperator::~COperator()
 {
 }
 
-int COperator::reconstruct(const CValue &v)
+void COperator::addOperator(int op)
 {
-    return 1;
+    mArgs.add(op, this);
 }
 
 int COperator::addOperand(CIOSObject *o)
@@ -382,20 +227,175 @@ int COperator::addOperand(CIOSObject *o)
     return mArgs.add(o->id(), o);
 }
 
-void COperator::addOperator(int op)
+COperator::COperator(int id, const char *name, const char *b, const char *c)
+    : CComponent(id, name, b, c), mArgs(&errorObject, 5, 5), mStack(&errorObject, 5, 5)
 {
-    mArgs.add(op, this);
 }
 
-CValue &COperator::evaluate(int op, CArgList *args)
+CDiagState::CDiagState(int id, const char *name, const char *b, const char *c)
+    : CComponent(id, name, b, c), mOk(0), mFail(0)
 {
-    switch (op) {
-    case 0x70090001: return vAnd(args);
-    case 0x70090002: return vOr(args);
-    case 0x70090003: return vNot(args);
-    case 0x70090005: return vSub(args);
-    case 0x70090007: return vDiv(args);
-    case 0x70090008: return vAbs(args);
-    default: return (*(CIOSErrorObject *)&errorObject).CIOSErrorObject::value(-1);
+    mLevel = 0;
+    mState = 0;
+    mNext = 0;
+    mTimer = -1;
+    mDelay = 0;
+}
+
+CDiagState::~CDiagState()
+{
+}
+
+int CDiagState::level()
+{
+    return mLevel;
+}
+
+void CDiagState::setLevel(unsigned level)
+{
+    if (level < 6)
+        mLevel = level;
+}
+
+void CDiagState::setValues(const CValue &ok, const CValue &fail)
+{
+    mOk = ok;
+    mFail = fail;
+}
+
+void CDiagState::setDelay(int ms)
+{
+    mDelay = ms;
+}
+
+int CDiagState::state()
+{
+    return mState;
+}
+
+void CDiagState::enable(int on)
+{
+    if (on == 1) {
+        if (mState != 1) {
+            stopTimer();
+            startTimer(mDelay);
+        }
+    } else {
+        stopTimer();
     }
+}
+
+int CDiagState::check(const CValue &cv)
+{
+    CValue &v = (CValue &)cv;
+    int old = mState;
+    if (v.type() == 3) {
+        if (mDelay > 0) {
+            mNext = v.boolValue();
+            enable(mNext);
+        } else {
+            mState = v.boolValue();
+        }
+    } else {
+        switch (mLevel) {
+        case 1:
+            if (mDelay > 0) {
+                mNext = v.equals(mOk);
+                enable(mNext);
+            } else {
+                mState = v.equals(mOk);
+            }
+            break;
+        case 2:
+            if (mDelay > 0) {
+                mNext = v.greater(mOk);
+                enable(mNext);
+            } else {
+                mState = v.greater(mOk);
+            }
+            break;
+        case 3:
+            if (mDelay > 0) {
+                if (old != 0) {
+                    mNext = v.equals(mFail);
+                    enable(mNext);
+                } else {
+                    mNext = v.equals(mOk);
+                    enable(mNext);
+                }
+            } else if (old != 0) {
+                mState = v.equals(mFail);
+            } else {
+                mState = v.equals(mOk);
+            }
+            break;
+        case 4:
+            if (mDelay > 0) {
+                mNext = mFail.greater(v) && v.greater(mOk);
+                enable(mNext);
+            } else {
+                mState = mFail.greater(v) && v.greater(mOk);
+            }
+            break;
+        }
+    }
+    int now = mState;
+    return old != now || value(-1).type() == 0;
+}
+
+void CDiagState::notify(CIOSObject *src, int arg)
+{
+    if (!check(src->value(-1)))
+        return;
+    int m = mode();
+    if (m == 1) {
+        update(CValue((long)state()), -1);
+    } else if (m == 2) {
+        update2(CValue((long)state()), -1);
+    }
+    notifyListeners();
+}
+
+void CDiagState::onTimer(int *t)
+{
+    if (*t != mTimer)
+        return;
+    mState = mNext;
+    int m = mode();
+    if (m == 1) {
+        update(CValue((long)state()), -1);
+    } else if (m == 2) {
+        update2(CValue((long)state()), -1);
+    }
+    notifyListeners();
+}
+
+int CDiagState::startTimer(int ms)
+{
+    if (mTimer == -1)
+        mTimer = CTimerService::instance()->start(&mTimer, ms, this);
+    return mTimer != -1;
+}
+
+void CDiagState::stopTimer()
+{
+    if (mTimer != -1) {
+        CTimerService::instance()->stop(&mTimer);
+        mTimer = -1;
+    }
+}
+
+int CDiagState::update(const CValue &v, int id)
+{
+    if (!check(v))
+        return 0;
+    int m = mode();
+    if (m == 1) {
+        CValue s((long)state());
+        return CIOSObject::update(s, -1);
+    } else if (m == 2) {
+        CValue s((long)state());
+        return CIOSObject::update2(s, -1);
+    }
+    return 0;
 }

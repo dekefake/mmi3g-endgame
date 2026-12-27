@@ -125,6 +125,14 @@ public:
     CGpsState mState;
 };
 
+static inline signed char nextPart(float &f)
+{
+    signed char v = (signed char)(int)f;
+    f -= (int)f;
+    f *= 60.0f;
+    return v;
+}
+
 int CGpsState::nmea(const char *buf, CGpsData *out, unsigned short len)
 {
     CTokenizer t;
@@ -175,6 +183,17 @@ int CSensorReplay::read(void *dst, unsigned n)
     return r;
 }
 
+int CSensorReplay::replayText()
+{
+    int r = read(mText, 0);
+    if (r == 1) {
+        member(0x205c2)->update(CValue(mText), -1);
+        notifyMembers();
+    } else
+        mKind = 0;
+    return r;
+}
+
 int CSensorReplay::readU16(unsigned short *v)
 {
     int r = 0;
@@ -195,75 +214,6 @@ int CSensorReplay::readS16(short *v)
         *v = ntohs(*(unsigned short *)(mBuf + p));
         r = 1;
         mPos = p + 2;
-    }
-    return r;
-}
-
-int CSensorReplay::readU32(unsigned *v)
-{
-    int r = 0;
-    if (mPos != -1 && (unsigned)mPos < mLen) {
-        unsigned p = (mPos + 3) & ~3;
-        *v = ntohl(*(unsigned *)(mBuf + p));
-        r = 1;
-        mPos = p + 4;
-    }
-    return r;
-}
-
-int CSensorReplay::readS32(int *v)
-{
-    int r = 0;
-    if (mPos != -1 && (unsigned)mPos < mLen) {
-        unsigned p = (mPos + 3) & ~3;
-        *v = ntohl(*(unsigned *)(mBuf + p));
-        r = 1;
-        mPos = p + 4;
-    }
-    return r;
-}
-
-int CSensorReplay::replayText()
-{
-    int r = read(mText, 0);
-    if (r == 1) {
-        member(0x205c2)->update(CValue(mText), -1);
-        notifyMembers();
-    } else
-        mKind = 0;
-    return r;
-}
-
-int CSensorReplay::reconstruct(const CValue &v)
-{
-    int r = 0;
-    int kind;
-    if (const_cast<CValue &>(v).type() == 10 && load(v) != 0 && readS32(&kind) != 0) {
-        mKind = kind;
-        switch (kind) {
-        case 1:
-            r = replayGps();
-            break;
-        case 2:
-            r = replaySpeed();
-            break;
-        case 3:
-            r = replayGyro();
-            break;
-        case 22:
-            r = replayWheel();
-            break;
-        case 4:
-        case 21:
-            r = replayCh5();
-            break;
-        case 28:
-            r = replayNmea();
-            break;
-        case 5:
-            r = replayText();
-            break;
-        }
     }
     return r;
 }
@@ -339,6 +289,18 @@ int CSensorReplay::replayGps()
     return r;
 }
 
+int CSensorReplay::readU32(unsigned *v)
+{
+    int r = 0;
+    if (mPos != -1 && (unsigned)mPos < mLen) {
+        unsigned p = (mPos + 3) & ~3;
+        *v = ntohl(*(unsigned *)(mBuf + p));
+        r = 1;
+        mPos = p + 4;
+    }
+    return r;
+}
+
 int CSensorReplay::replayGyro()
 {
     int r = 0;
@@ -362,58 +324,16 @@ int CSensorReplay::replayGyro()
     return r;
 }
 
-int CSensorReplay::replayCh5()
+int CSensorReplay::readS32(int *v)
 {
     int r = 0;
-    int ok = 0;
-    switch (mKind) {
-    case 4: {
-        int n;
-        if (readS16(&mRec.s0) != 0 && readS32(&n) != 0 && read(mText + 2, n) != 0)
-            r = 1;
-        if (r == 1) {
-            unsigned short len = mOut.wheel(mRec.s0, 0);
-            mRec.s0 = len;
-            ok = mState.nmea(mText + 2, &mGps, len);
-        }
-        break;
+    if (mPos != -1 && (unsigned)mPos < mLen) {
+        unsigned p = (mPos + 3) & ~3;
+        *v = ntohl(*(unsigned *)(mBuf + p));
+        r = 1;
+        mPos = p + 4;
     }
-    case 21: {
-        int u = 0;
-        if (readS16(&mUbx.time) != 0 && readU8(&mUbx.cls) != 0 && readU8(&mUbx.id) != 0 &&
-            readS16(&mUbx.len) != 0 && readU8(&mUbx.ckA) != 0 && readU8(&mUbx.ckB) != 0 &&
-            read(mUbx.payload, (unsigned short)mUbx.len) != 0)
-            u = 1;
-        r = u;
-        if (r == 1) {
-            mUbx.time = mOut.wheel(mUbx.time, 0);
-            ok = mState.ubx(&mUbx, &mGps, 1);
-        }
-        break;
-    }
-    }
-    if (r == 1) {
-        if (replayStarted == 0) {
-            CContainer *root = rootObject();
-            root->member(0x7c000102)->update(CValue(1L), -1);
-            root->member(0x7c000101)->update(CValue(1L), -1);
-            replayStarted = r;
-        }
-        member(0x2066a)->update(CValue(0x1b4, &mKind, 0), -1);
-        if (ok != 0)
-            rootObject()->member(0x7c000103)->reconstruct(CValue(0x1b0, &mGps, 0));
-        notifyMembers();
-    } else
-        mKind = 0;
     return r;
-}
-
-static inline signed char nextPart(float &f)
-{
-    signed char v = (signed char)(int)f;
-    f -= (int)f;
-    f *= 60.0f;
-    return v;
 }
 
 int CSensorReplay::replayNmea()
@@ -521,5 +441,85 @@ int CSensorReplay::replayNmea()
         notifyMembers();
     } else
         mKind = 0;
+    return r;
+}
+
+int CSensorReplay::replayCh5()
+{
+    int r = 0;
+    int ok = 0;
+    switch (mKind) {
+    case 4: {
+        int n;
+        if (readS16(&mRec.s0) != 0 && readS32(&n) != 0 && read(mText + 2, n) != 0)
+            r = 1;
+        if (r == 1) {
+            unsigned short len = mOut.wheel(mRec.s0, 0);
+            mRec.s0 = len;
+            ok = mState.nmea(mText + 2, &mGps, len);
+        }
+        break;
+    }
+    case 21: {
+        int u = 0;
+        if (readS16(&mUbx.time) != 0 && readU8(&mUbx.cls) != 0 && readU8(&mUbx.id) != 0 &&
+            readS16(&mUbx.len) != 0 && readU8(&mUbx.ckA) != 0 && readU8(&mUbx.ckB) != 0 &&
+            read(mUbx.payload, (unsigned short)mUbx.len) != 0)
+            u = 1;
+        r = u;
+        if (r == 1) {
+            mUbx.time = mOut.wheel(mUbx.time, 0);
+            ok = mState.ubx(&mUbx, &mGps, 1);
+        }
+        break;
+    }
+    }
+    if (r == 1) {
+        if (replayStarted == 0) {
+            CContainer *root = rootObject();
+            root->member(0x7c000102)->update(CValue(1L), -1);
+            root->member(0x7c000101)->update(CValue(1L), -1);
+            replayStarted = r;
+        }
+        member(0x2066a)->update(CValue(0x1b4, &mKind, 0), -1);
+        if (ok != 0)
+            rootObject()->member(0x7c000103)->reconstruct(CValue(0x1b0, &mGps, 0));
+        notifyMembers();
+    } else
+        mKind = 0;
+    return r;
+}
+
+int CSensorReplay::reconstruct(const CValue &v)
+{
+    int r = 0;
+    int kind;
+    if (const_cast<CValue &>(v).type() == 10 && load(v) != 0 && readS32(&kind) != 0) {
+        mKind = kind;
+        switch (kind) {
+        case 1:
+            r = replayGps();
+            break;
+        case 2:
+            r = replaySpeed();
+            break;
+        case 3:
+            r = replayGyro();
+            break;
+        case 22:
+            r = replayWheel();
+            break;
+        case 4:
+        case 21:
+            r = replayCh5();
+            break;
+        case 28:
+            r = replayNmea();
+            break;
+        case 5:
+            r = replayText();
+            break;
+        }
+    }
     return r;
 }

@@ -11,6 +11,13 @@ extern template class TList<CIOSObject *>;
 
 extern CIOSObject valueQueueInvalid __asm__("d_0809ac94");
 
+static inline void moved(CValueQueue *q, int n)
+{
+    for (int i = 0; i < 10; i++)
+        if (q->mRead[i] != -1)
+            q->mPos[i] += n;
+}
+
 int CValueQueue::empty(int handle)
 {
     return mPos[handle] <= 0;
@@ -72,50 +79,11 @@ int CValueQueue::createReadHandle()
     return h;
 }
 
-void CValueQueue::lock()
-{
-    mMutex.lock(-1);
-}
-
-void CValueQueue::unlock()
-{
-    mMutex.unlock();
-}
-
-CValueQueue::CValueQueue(int id, const char *name, const char *b, int size)
-    : CIOSObject(id, name, b, ""), mValues(&valueQueueInvalid, size, 5), mHandles(0), mSize(size),
-      mWrite(size), mMutex(name)
-{
-    for (int i = 0; i < 10; i++) {
-        mRead[i] = -1;
-        mPos[i] = 0;
-    }
-    for (int i = 0; i < size; i++) {
-        CValue *v = new CValue;
-        mValues.add(i, (CIOSObject *)v);
-    }
-    memset(mF8, 0, sizeof(mF8));
-    memset(m14c, 0, sizeof(m14c));
-}
-
-CValueQueue::~CValueQueue()
-{
-    for (int i = 0; i < mSize; i++)
-        delete (CValue *)mValues.objOfKey(i);
-}
-
 CIOSObject *CValueQueue::readValue(int handle)
 {
     if (mRead[handle] < 0)
         return &valueQueueInvalid;
     return mValues.objAt(mRead[handle]);
-}
-
-int CValueQueue::put(const void *buf, unsigned n)
-{
-    advance();
-    ((CValue *)mValues.objAt(mWrite))->setRaw(n, buf);
-    return 0;
 }
 
 int CValueQueue::advance()
@@ -177,6 +145,27 @@ int CValueQueue::advance()
     return ret;
 }
 
+int CValueQueue::put(const void *buf, unsigned n)
+{
+    advance();
+    ((CValue *)mValues.objAt(mWrite))->setRaw(n, buf);
+    return 0;
+}
+
+int CValueQueue::write(const void *buf, unsigned n)
+{
+    if (strnicmp((const char *)name().payload(), "MSQ", 3) == 0) {
+        CValue *v = &mValue;
+        v->setBytes(buf, n);
+        int r = put(v->header(), v->totalSize());
+        moved(this, v->totalSize());
+        return r;
+    }
+    int r = put(buf, n);
+    moved(this, n);
+    return r;
+}
+
 int CValueQueue::read(int handle, void **buf)
 {
     CValue *v = (CValue *)readValue(handle);
@@ -208,23 +197,34 @@ int CValueQueue::read(int handle, void **buf)
     return n;
 }
 
-static inline void moved(CValueQueue *q, int n)
+void CValueQueue::lock()
 {
-    for (int i = 0; i < 10; i++)
-        if (q->mRead[i] != -1)
-            q->mPos[i] += n;
+    mMutex.lock(-1);
 }
 
-int CValueQueue::write(const void *buf, unsigned n)
+void CValueQueue::unlock()
 {
-    if (strnicmp((const char *)name().payload(), "MSQ", 3) == 0) {
-        CValue *v = &mValue;
-        v->setBytes(buf, n);
-        int r = put(v->header(), v->totalSize());
-        moved(this, v->totalSize());
-        return r;
+    mMutex.unlock();
+}
+
+CValueQueue::~CValueQueue()
+{
+    for (int i = 0; i < mSize; i++)
+        delete (CValue *)mValues.objOfKey(i);
+}
+
+CValueQueue::CValueQueue(int id, const char *name, const char *b, int size)
+    : CIOSObject(id, name, b, ""), mValues(&valueQueueInvalid, size, 5), mHandles(0), mSize(size),
+      mWrite(size), mMutex(name)
+{
+    for (int i = 0; i < 10; i++) {
+        mRead[i] = -1;
+        mPos[i] = 0;
     }
-    int r = put(buf, n);
-    moved(this, n);
-    return r;
+    for (int i = 0; i < size; i++) {
+        CValue *v = new CValue;
+        mValues.add(i, (CIOSObject *)v);
+    }
+    memset(mF8, 0, sizeof(mF8));
+    memset(m14c, 0, sizeof(m14c));
 }
