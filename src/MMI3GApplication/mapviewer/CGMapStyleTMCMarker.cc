@@ -57,3 +57,25 @@ int CGMapStyleTMCMarker::texture(int isLeft, int length)
     }
     return result;
 }
+
+CGMapLineAppearance CGMapStyleTMCMarker::appearance(int isLeft, int length)
+{
+    CGMapLineAppearance result(m_appearance);
+    if (m_isAlignedOnRoad)
+        result.m_line.m_offset = CGFloatValue(0.0f);
+    else
+        result.m_line.m_offset = CGFloatValue(1) + CGFloatValue(length) / CGFloatValue(m_appearance.m_line.m_width);
+    result.m_line.m_pattern = -1;
+    short offset = result.m_line.m_width + (signed char)(length / 2);
+    CHBList<CShortPoint> &points = result.m_primitives[0].m_points;
+    for (int i = 0; i < points.count(); i++)
+        points[i].m_x += offset;
+    if (isLeft) {
+        for (int i = 0; i < points.count(); i++) {
+            CShortPoint &point = points[i];
+            point.m_x = -point.m_x;
+        }
+        result.m_line.m_offset = CGFloatValue(-result.m_line.m_offset.value());
+    }
+    return result;
+}
