@@ -5,8 +5,8 @@
 #include "trace.h"
 #include "version.h"
 
-extern hal_options_t halOptions __asm__("d_08052068");
-extern options_t options __asm__("d_0805207c");
+static hal_options_t halOptions;
+static options_t options;
 
 void optionsInit(void)
 {

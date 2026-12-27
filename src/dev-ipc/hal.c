@@ -19,11 +19,11 @@ typedef struct hal_regs {
     unsigned mask;
 } hal_regs_t;
 
-extern int interruptId __asm__("d_08051d4c");
-extern struct sigevent *ackEvent __asm__("d_0805204c");
-extern struct sigevent *rxEvent __asm__("d_08052050");
-extern volatile unsigned *fpgaBase __asm__("d_08052054");
-extern hal_regs_t regs __asm__("d_08052058");
+static int interruptId = -1;
+static struct sigevent *ackEvent;
+static struct sigevent *rxEvent;
+static volatile unsigned *fpgaBase;
+static hal_regs_t regs;
 
 typedef struct core_version {
     unsigned version;
@@ -32,7 +32,10 @@ typedef struct core_version {
     int type;
 } core_version_t;
 
-extern const core_version_t coreVersions[2] __asm__("d_0804f2e8");
+static const core_version_t coreVersions[2] = {
+    {0x00030528, 0x00ffffff, 64, 0},
+    {0x56020000, 0xffff0000, 84, 0},
+};
 
 static int halReadVersion(unsigned *version, unsigned *date)
 {
@@ -110,7 +113,6 @@ int halInit(void)
     return ret;
 }
 
-const struct sigevent *halInterrupt(void *area, int id) __asm__("FUN_080436a0");
 const struct sigevent *halInterrupt(void *area, int id)
 {
     struct sigevent *event;
@@ -270,7 +272,7 @@ void halStartRead(void)
     out32(regs.ctrl, 1);
 }
 
-void halRead(int len, void *buf)
+void halReadData(int len, void *buf)
 {
     unsigned *p = buf;
     unsigned char *c;
@@ -307,7 +309,7 @@ void halStartWrite(unsigned repeat)
     out32(regs.ctrl, 2);
 }
 
-void halWrite(int len, const void *buf)
+void halWriteData(int len, const void *buf)
 {
     const char *p = buf;
     unsigned val;

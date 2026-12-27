@@ -4,10 +4,10 @@
 #include "trace.h"
 #include "watchdog.h"
 
-extern unsigned char elapsed __asm__("d_08052728");
-extern unsigned char active __asm__("d_08052729");
-extern ipc_timer_t *rxTimer __asm__("d_0805272c");
-extern ipc_timer_t *txTimer __asm__("d_08052730");
+static unsigned char elapsed;
+static unsigned char active;
+static ipc_timer_t *rxTimer;
+static ipc_timer_t *txTimer;
 
 int watchdogCreate(struct sigevent *rxEvent, struct sigevent *txEvent)
 {
@@ -75,6 +75,11 @@ void watchdogStop(void)
         TRACE_ERROR("dev-ipc: Can't stop watchdog rx timer");
     if (timerStop(txTimer) == -1)
         TRACE_ERROR("dev-ipc: Can't stop watchdog tx timer");
+}
+
+unsigned char watchdogIsActive(void)
+{
+    return active;
 }
 
 void watchdogRestart(unsigned char which)
