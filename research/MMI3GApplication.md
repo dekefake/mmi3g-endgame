@@ -4159,7 +4159,7 @@ Parked functions, each complete in logic; the differences are what is left after
 
 - `0829df80`: which of two globals sits in `r13`. `08298c68`: `bt L` against `bt.s L; cmp/eq r10,r8`. 32 flag combinations on both.
 - `082b5e74` (`r3` and a reload against `r10`), `082b044c` and `082b063c` (`r8`/`r9`), `082b3f74`: register allocation only.
-- `0829bb60`: `mov #-1,r0` in the first branch's delay slot. `0829dd64`: the third `isScoutRunning` call does not
+- `0829dd64`: the third `isScoutRunning` call does not
   share `r9`. `082a1c28`: 46 lines, the address of the route list getter.
 - `08294454`: temporary copy in the flags constructor. `08295dac`: the parameter's stack
   home. `08295fec`: `xor #1` on a member-pointer test.
