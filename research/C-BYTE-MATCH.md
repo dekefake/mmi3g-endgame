@@ -14265,3 +14265,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   separate alias sets, so check trace formats for `%ld` and `%lx` (`getAffectedLocations`).
 - **Argument registers set in reverse, `r4` last**: the next calls stand in the same scheduling region. A loop note ends the region, so the firmware
   has one there: `while (0) { }` or a `for (;;) { ...; break; }` macro after the call (`08200dac`, 31 to 4).
+- **A value copied to a second register around its store** (`add #1,r1; mov r1,r2; mov.l r1,@(4,r8)`, then a test of `r2`): a reload that
+  the first CSE pass could not see through: something ended its path between the store and the test and was gone before
+  scheduling. An inline helper whose boolean result the caller ignores does that (`advance()` returning "at the end" through a
+  `&&`): its dead branches split the block and are deleted later. Loop notes split it too, but they also pin the store
+  (`xacFirstText`).

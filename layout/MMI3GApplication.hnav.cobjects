@@ -10825,6 +10825,8 @@ split src/MMI3GApplication/xaclib/xacIsLand.cc
 split src/MMI3GApplication/xaclib/xacReadTmcService.c
 split src/MMI3GApplication/xaclib/xacReadTmcLocationName.c
 split src/MMI3GApplication/xaclib/xacFillCenterTables.c
+split src/MMI3GApplication/xaclib/xacFirstText.c
+split src/MMI3GApplication/xaclib/xacFirstCountryText.c
 split src/MMI3GApplication/mapviewer/CGMapStyleTrail.cc
 split src/MMI3GApplication/mapviewer/CGNamingTexturedInitializer.cc
 split src/MMI3GApplication/mapviewer/CGNamingText.cc
