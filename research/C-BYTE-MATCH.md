@@ -15067,3 +15067,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - One global's address held in a callee-saved register for some uses and loaded again for others: the function has a local pointer
   (`order = &scoutBreak`, set in the middle of the first test) and uses it only at the former. Try pointer or global at each use, 2^n forms
   (`zfsc_look4scout`, 30 to 0).
+- **Call addresses in r1/r2 and one in r0**: the same address is shared by the calls and rebuilt at each, which needs `gcse`; a draft
+  that is closer with `-fno-gcse` is a wrong turn. The odd one in r0 is not shared: a label stands in front of it, from an inline helper that
+  returns 0 or 1 (`if (!skipNext(...)) break;`, `setTmcStart`, 40 to 0). A count and the array behind it as one struct moved the last registers.
