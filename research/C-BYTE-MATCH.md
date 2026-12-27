@@ -14465,3 +14465,30 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `mov #0`**: the counter is set to 0 twice, `int i = 0; int n = 0; ... for (i = 0; ...)`. cse prefers the constant for a first assignment, but
   turns an assignment of the value the variable already holds into a copy of the longest living register of that class. The other zeros must be
   declared after the counter's first one (ndr's `TList::removeObj`, `CTimerList::release`, `CProcessCh5::processRev`).
+- **An inlined helper's parameter order is the load and allocation order of its arguments**: two reloads of the same base where the
+  firmware has one, or a spilled argument, go away by permuting the parameters (`postfilter`, 5 parameters: 120 compiles).
+- **Declaration and assignment order are separate knobs**: stack slots follow the declarations (pseudo numbers), the loads follow the
+  assignments. Declare without initialisers and permute only the assignments.
+- **A result that stays out of the register of its first operand** is one variable reused for both (`g = MAX(before[i], over); g = 1.0f -
+  noise / (e * g);`, `g = gains[i]; g = 1.0f - v * v / (p * g + ...)`). A `const float` factor used in both arms of a conditional gets the
+  product folded into each arm; a plain local does not.
+- **A store that ends in the delay slot of a `bra` to a copy elsewhere** (`bra 1f; movt r2` against `movt; mov.l r2,slot; bra; nop`) was
+  cross-jumped with an equal block tail. The firmware has another statement last in one of the two blocks: permute their
+  assignments. A lost merge also moves far-branch splitting and delay slots well before it (`pitch_step`).
+- **`fcmp` constant and `ABS` value in each other's registers**: assign the difference to a shared local first
+  (`diff = a - b; if (ABS(diff) < k * c)`); the macro on the expression itself ranks the constant first.
+- **Base register copied for the second element, then `add #8` for the third** (`mov r1,r2; add #4,r2; ...; add #8,r1`): an inlined helper
+  that takes the array and keeps `u = t + 1`. Direct subscripts turn into `@(r0,rn)`, one pointer into `@rn+`.
+- **`for (i = 0; i < o->n; i++)` against a local `n`**: the hoisted field load leaves a copy (`mov r1,r5`) in the preheader, a
+  local has the copy in the delay slot of the guard. Loop reversal (`dt`) stops when the counter also sets another induction
+  variable (`k = i;` before the loop): write the constant.
+- **Loop counter and a later result in the same register, and every other register in the loop off by one**: they are one variable
+  (`for (i = 0; ...) ...; i = 1; ... return i;`). Compute the global-alloc priorities (`log2(refs) * refs / live length` from `-dl`)
+  for the firmware's order: two that both miss it at once usually merge (`StarRec_ANS_Encoder_Encode`).
+- **Zero stores to address-taken locals from `r0`, with the spilled zero locals after them**: an initialised local that needs no
+  register (`unsigned offset0 = 0;`) stands first in the declarations; its zero is shared and rematerialised by reload.
+- **Reload registers that shift from one `switch` case to the next**: the reload count per case is off. Two arms with their own
+  `if (f(...) != 0) rc = 3;` count one more than a shared `r = f(...)` and still merge into the same code.
+- **A comparison that follows the control flow skips code behind a jump table** unless it reads the table: take the byte compare of the
+  linked binary as the only proof.
+- **`visibility("hidden")` on a callee changes scheduling around its calls**, not only the relocation: keep it where the match needs it.
