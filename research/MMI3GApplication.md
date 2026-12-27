@@ -3825,8 +3825,8 @@ Differences are the number of instructions of the best draft that differ.
   firmware keeps the position in `r13`/`r11` and both fixed y values in `r12`/`r8`, and spills the entry pointer and both bit
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
-- Swept without a match over `08c7c970`, `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `08f21308`, `09287888`, `092b0fe4`,
-  `092b38f0`, `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
+- Swept without a match over `08c7c970`, `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
+  `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
 - `08d57f54` (plots a `CGManeuverTile`): 7 lines, one thing. For the slip roads the firmware loads `m_streets` and `m_nodes` for the end
   `y` ahead of `width -= x`, ours behind it. Settled: the coordinates are whole conditionals, `width` is the end `x` reused, the
@@ -4067,11 +4067,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 - `092e0a94` (`CGGlobeRenderer::setVisible` for a tile range): the original keeps the tile, its visibility and its changed
   flag in three walking pointers and forms the flag address from the tile; ours walks the flag address too, runs out of
   registers and spills the counter (94 of 131 lines).
-- `092b38f0` (`CGGRLineRenderer::joinNormal`, 11 of 202 lines). The copy of 1.0 for `1 - projection` is loaded before the
-  first subtraction in ours, right before the use in the firmware. Moving the cross product, scalar or class
-  operands, a separate zero and other operand orders were tried. Draft `out/drafts/092b38f0.cc`. All 20 lines come from one choice: the product `square * rest` is the argument of `sqrtf` in fr5, and the firmware multiplies into the square (`fmul fr2,fr5`, so the square lives in fr5 and the rest in fr2 with its copy of 1.0 late), ours into the rest: regmove copies the rest into the result (`507 = 468` before `507 = 375 * 507`). Ruled out: `rest * square`, the product before the square, the cross product behind the square or the product, `rest` built with `-=`, no `projection` local. Why: the rest is set once in another block and gcse leaves a `REG_EQUAL` note with the 1.0 on it, so regmove takes it for a remote constant and copies it; a rest that is set twice or has no note would not be copied. A named 1.0 (`CGGRValue` or `float`) changes the frame and is worse.
-  700 of the 2080 statement orders that keep the dependencies are ruled out, and a loop note or a reference local at each statement.
-  In-place products are worse.
 - `09280c18` (`CGMapNameCollection::setTiles`): first draft only, about 310 of 695 lines (698 instructions against 695). The structure is right: two
   passes over the current tiles and the requests, compared by kind first, then by 64-bit id, with kind 4 as the default for
   an index out of range; `isKept` is `i >= 0` of the inner loop's counter. The frame is 4 bytes too small (`this` in r12, not

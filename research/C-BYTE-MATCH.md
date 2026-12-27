@@ -15702,7 +15702,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   when the array construction is a plain call, two when it holds a statement expression (`safe_from_p` in `expand_expr`). So `T`'s constructor is inline and the
   function called in the loop is the constructor of its first member or base, not `T`'s. (`CHBList<CGSceneryOutline>`'s copy constructor)
 - **`fadd ratio,one` against `fadd one,ratio`** (also integer sums whose first operand is a constant): cse swaps the operands because the first is known, and register allocation then
-  ties the sum to the first that dies. An `int` constructor (`CGFloatValue(1) + length / width`, not `1.0f`) keeps the constant first. (`CGMapStyleTMCMarker::appearance`)
+  ties the sum to the first that dies. An `int` constructor (`CGFloatValue(1) + length / width`, not `1.0f`) keeps the constant first. The same literal moves the copy of 1.0 for `1 - x` to its use. Try it on every whole float literal
+  that goes into a class. (`CGMapStyleTMCMarker::appearance`, `CGGRLineRenderer::joinNormal`)
 - **Two registers swapped between a pointer and the value loaded through it** where local-alloc has a tie: compute both halves in one local (`sum = a.x + b.x; x = sum; sum = a.y + b.y;`).
   The copy survives until register allocation and lengthens the pointer's life by one insn. (`CGMapNameIconWithText::move`)
 - **Load order and base registers wrong in a block that ends in a small helper call plus one more store**: try the store after the helper (`restart(1); m_ring *= 2;`). Score independent
