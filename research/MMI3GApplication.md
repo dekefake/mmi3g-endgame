@@ -4936,9 +4936,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   start, a constant done flag, and sets the inner index in the delay slot. An inline `mergeOne()` and `isDone` flags get folded.
 - `092b0790` (`CGTextureManager::update`, writes a picture and its empty border): 145 of 283 lines. The firmware reloads `GL_RGBA` and
   the type for each `glTexSubImage2D` from the pool, ours keeps them in registers, which spills the pointer to `m_y`. No flag changes it.
-- `092d0dc8` (`CGGRTile::touch`): 28 of 116 instructions, registers only. The copy of the position on the stack is written
-  through a saved pointer (`r9`), which spills the vector argument; `operator=`, copy constructors, plain structs, arrays
-  and inline helpers returning a point all store straight to the frame.
 - `092de61c` (`CG3DBrunnel::prepare`): 62 of 88 lines differ, frame 52 instead of 36. The original keeps the loop index in a
   register and has no third corner copy on the stack; passing the corners as locals, temporaries or through value accessors
   and `-fno-gcse` do not give that.
@@ -5131,8 +5128,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## Tile geometry (0x9250000-0x9253fff, `isdb/`, `hydra/`)
 
-- `09250d54` (`get_lbits`): `count = -end & 7`, `255 >> (position & 7)` in every case; 19 lines differ, all from
-  `position & 7` staying a second register instead of r5.
 - `09250f64` (`readExtra`): only the default case differs (29 lines), registers of the rest count and the addresses.
 - `09251d10` (`CGdbTileGeometry::findNearestNode`): 10 of 486; the clamp's low value sits in `r3` instead of `r2` and one store
   moves. Ruled out: min/max helpers by value and by reference, `?:` clamps.
@@ -5428,8 +5423,6 @@ MOST IPC decoder (`src/MMI3GApplication/most/CHBIpcDecoder.cc`), two members lef
 - `093c7d7c` `send`: 44 lines. The firmware loads both address bytes ahead of forming the field pointers, and 5 field pointers
   swap registers. The allocation is not a `malloc` the compiler knows (byte 1 is loaded again after the store of byte 0).
   Ruled out: the address as a local of any type, both comparison orders, order of the locals.
-- `093c84e0` `handleTransmitStatus`: size equal, 12 halfwords. The last trace loads the block and the instance right after the
-  low address byte, ours after the function. Best form: all arguments but the block as locals. Ruled out: all orders of the locals, `if (data)` guard and `m_retries` offset 40 (matches first ~100 insns, epilogue and pool, leaving the final `trace.info` `r8`/`r1` argument chain).
 
 IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 
