@@ -14431,3 +14431,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   pointer variable of our own regclass knows the base and puts the offset into r0 (ndr's `CSensorPhalanx::SetGpsMsg3`).
 - `mov rThis,rA; add K,rA` formed ahead of the value stored through it: a reference to the member (`short &h = mRec.heading;`) declared
   before the value's statements.
+- `switch` arms that differ only in the scratch register of their calls: the arms' order in the source, which regrename follows. With
+  five arms compile all 120 orders (`CSemaphore::wait`; found in 15 seconds).
+- A test repeated right after the loop that decided it (`mov r8,r0; cmp/eq #-1` after `while (r == -1 && errno == EINTR)`) and `errno`'s
+  function loaded per block: `-fno-rerun-cse-after-loop -fweb -funswitch-loops`.

@@ -18,7 +18,7 @@ void CGpsCheck::Set2(GpsData *src)
         if ((mGps.m_msec == g->m_msec && mGps.m_second == g->m_second) && (mGps.m_minute == g->m_minute && mGps.m_hour == g->m_hour)) {
             if (m1f4 > 2) {
                 senTrace(senTracer(), 4, "GPS SAME TIME DETECTED %02d:%02d:%02d, FORCE A GPS RESET", mGps.m_hour, mGps.m_minute, mGps.m_second);
-                mGps.m_x8 = 0; mGps.m_msec = 0; mGps.m_second = 0; mGps.m_minute = 0; mGps.m_hour = 0; mValid = 0;
+                mGps.m_x8 = 0; mGps.m_msec = 0; { short z = 0; mGps.m_second = z; mGps.m_minute = z; mGps.m_hour = z; } mValid = 0;
                 gpsWatchdog("SAME TIME, GPS DSP probable down");
                 m1f4 = 0;
                 return;

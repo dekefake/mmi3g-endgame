@@ -402,9 +402,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
 - `CMutex::init` (0x80822e8, empty) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
-- `CSemaphore::wait` (0x8081c94, draft `src/ndr/park/CSemaphore_wait.cc`, `sem_trywait` with an errno `switch`, then a 5 s
-  `TimerTimeout` and `sem_wait` loop): `unsigned long long ns = 5000000000ULL` in the loop gives the 12-byte frame. The
-  original keeps the `r == -1` test after the `EINTR` loop, which ours folds, and does not hoist `errno`'s address.
 - `CIDNodeList` (`CHfsNodes.cc`, a singleton list of `CIDNode`s linked through +20): `add` (0x8085ab0) tests the
   `new` result (`_Znwj`) and lays the constructor call out of line, which a plain `new` does not give (a `throw()`
   class `operator new` 32 of 60, explicit placement under `__builtin_expect(p != 0, 0)` 10 of 66).
@@ -432,11 +429,11 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   and r2 from the loop test on: the DImode product of the `/ 10` counts as live from the entry in ours and holds
   r12/r13, as in `CDrLogCodec::Begin`. Division forms, loop forms and all flag pairs tried.
 - `CGpsCheck::Set2` (0x8079a30, draft `src/ndr/park/GpsCheck.cc`, the GPS record with the same-time watchdog and
-  the position extrapolation): two parenthesised `&&` pairs keep `fold` from joining the time compares. With
-  `-frerun-cse-after-loop` (the file matches with and without it) 14 instructions are left, all in the same-time block:
-  reload puts `&mGps.m_hour` in r1, where the `&g->m_hour` that follows overwrites it, so ours loads it back from its
-  slot, and the last three time stores use a second zero (r7) in the original. Compare orders, zero-store orders,
-  argument forms and all flag pairs tried.
+  the position extrapolation): two parenthesised `&&` pairs keep `fold` from joining the time compares, and a `short` zero for the
+  last three time stores gives everything with the file's own flags but the same-time block (8 registers, one load): reload
+  puts `&mGps.m_hour` in r1, where the `&g->m_hour` that follows overwrites it, so ours loads it back from its slot, and those three
+  stores use a second zero (r7) in the original. Compare orders, zero-store orders and setters, argument forms and all flag
+  pairs tried.
 - `getTime` (`0x804370c`, qtime `nsec` divided, `ClockTime_r` fallback; draft `src/ndr/park/getTime.cc`): 39 of 72,
   5 lines, all order. The original has no `mov #0,r7` moved up into the first `bt.s` slot and loads `ns` before the
   zero in the second call. `-fno-if-conversion2` leaves 2 of 72 (the load order), `-fno-crossjumping` only the merged
