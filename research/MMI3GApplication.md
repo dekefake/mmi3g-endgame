@@ -4592,8 +4592,8 @@ Parked functions, each complete in logic; the number is the differing lines.
   `08ddcdbc` (`onAnswerFromIgnoredDevice`, 18).
 - Net service wrapper: `08ddf898` (`onSyncInitResourceCompleted`, 5: `r8`/`r9` of the information pointer and the
   constant 240; pointer parameters, inline wrappers for the token and the response, references and flags ruled out).
-- Packetizer, monitor and routing: `08de1d14` (`onInicMsg`, 30),
-  `08de419c` (`addSession`, 28).
+- Packetizer, monitor and routing: `08de1d14` (`onInicMsg`, 3: the guard of the loop compares the count with a zero loaded into
+  `r1`, the counter gets its own zero; 25 loop headers ruled out).
 - MOST message transport: `08df2d68` (`sendMOSTMessageToClient`, 34), `08df2ee0` (`changeInstanceId`, 36), `08df30ac`
   (`processMOSTMessage`, 35), `08df321c` (`sendMOSTMessageToClients`, 62), `08df3630` (`sendMostMessage`, 22), `08df38a0` (`sendDeviceId`, 2: with `int length = sizeof(packet)` and
   the fields written one by one, `deviceHigh` before `lengthHigh`, only those two stores are swapped).

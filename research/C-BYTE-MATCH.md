@@ -13548,3 +13548,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   reference (`const T *tile`, `= *tile`). A reference is a constant register and ranks differently.
 - Stack slots of `short` and `char` locals passed by address come before those of `int` locals, whatever the declaration order. When the
   firmware has them behind the `int`s, they are one-member structs (`struct { unsigned short value; }`).
+- A tail call that the firmware makes and ours does not, in a function with a class parameter: a member called on that parameter takes its
+  address, which rules out the tail call. Make the parameter a plain word and test it with a static function.
+- A register such as `r6` picked for an address while `r3` is free: the address is the third argument of the next call. The callee takes two
+  references where the draft passes one struct.
