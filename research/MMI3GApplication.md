@@ -4522,9 +4522,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 - `08f28b38` (`LocationDescriptionTransformer::calcRefineByInclusion`): the firmware keeps the byte offset of the entry on the
   stack and adds the list base at each use, ours reduces to pointers. Ruled out: accessor, index, entry reference, 14 flag sets.
-- `08f2dfb4` (`CGraIZManDescGenerator::buildPointChunk`): only the loop index (`r12`) and the address of `putShort` (`r13`) swap.
-  The loop is `if (isBuilt) while (i < count) { ...; i++; point++; if (!isBuilt) break; }`. Ruled out: indexed points, temporaries,
-  declaration orders.
 - `08f2e620` (`CGraIZManDescGenerator::buildLaneChunk`): only `isBuilt` (`r11`) and the chunk size (`r10`) swap. The loop index and
   the chunk start are declared first. Ruled out: declaration orders, `if` and `?:` forms of the `isBuilt` updates.
 - `08f2f5e4` (`CGraIZServer::measureArms`): same instructions and size, but `xx`, `yy` and the first eigenvalue sum use `r10`, `r11`,
