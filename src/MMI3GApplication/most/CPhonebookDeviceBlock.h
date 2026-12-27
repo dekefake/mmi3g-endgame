@@ -5,13 +5,53 @@
 
 #include "CMostPropertyBase.h"
 
+class CMostDeviceBlock;
+class CMostRecordBase;
+class CMostArrayProperty;
+void setFunctionBlock(CMostPropertyBase *function, CMostDeviceBlock *block) __asm__("FUN_0808e878");
+unsigned short functionId(const CMostPropertyBase *function) __asm__("FUN_0808e864");
+
+class CMostFunctionMap {
+public:
+    void insert(const unsigned short &functionId, CMostPropertyBase *const &function) __asm__("FUN_080914c4");
+
+private:
+    int m_0[7];
+};
+
+class CMostArrayMap {
+public:
+    void insert(const unsigned short &functionId, CMostArrayProperty *const &function) __asm__("FUN_0900c6ec");
+
+private:
+    int m_0[7];
+};
+
+class CMostRecordMap {
+public:
+    void insert(const unsigned short &functionId, CMostRecordBase *const &record) __asm__("FUN_0900c43c");
+
+private:
+    int m_0[7];
+};
+
 class CMostDeviceBlock {
 public:
     CMostDeviceBlock(unsigned char id, unsigned instance, void *device, void *client, void *existing);
     virtual ~CMostDeviceBlock();
+    void registerProperty(CMostPropertyBase *property) __asm__("FUN_08091478");
 
-private:
-    int m_4[45];
+protected:
+    int m_4[7];
+    CMostFunctionMap m_functions;
+    int m_60;
+    CMostArrayMap m_arrays;
+    CMostRecordMap m_records;
+    int m_120[13];
+    unsigned char m_172;
+    unsigned char m_173;
+    unsigned char m_174;
+    int m_176[2];
 };
 
 class CPhonebookFunction093 : public CMostPropertyBase {
@@ -38,60 +78,55 @@ private:
     int m_data[98];
 };
 
-class CPhonebookFunction400 : public CMostPropertyBase {
+class CMostRecordBase {
+private:
+    int m_0[25];
+};
+
+class CMostArrayBase : public CMostPropertyBase {
+public:
+    int m_data[129];
+};
+
+class CMostArrayProperty : public CMostArrayBase, public CMostRecordBase {
+public:
+    CMostArrayProperty();
+    void createEndRecord() __asm__("FUN_080a4a54");
+};
+
+class CPhonebookFunction400 : public CMostArrayProperty {
 public:
     CPhonebookFunction400();
-
-private:
-    int m_data[154];
 };
 
-class CPhonebookFunction410 : public CMostPropertyBase {
+class CPhonebookFunction410 : public CMostArrayProperty {
 public:
     CPhonebookFunction410();
-
-private:
-    int m_data[154];
 };
 
-class CPhonebookFunction420 : public CMostPropertyBase {
+class CPhonebookFunction420 : public CMostArrayProperty {
 public:
     CPhonebookFunction420();
-
-private:
-    int m_data[154];
 };
 
-class CPhonebookFunction430 : public CMostPropertyBase {
+class CPhonebookFunction430 : public CMostArrayProperty {
 public:
     CPhonebookFunction430();
-
-private:
-    int m_data[154];
 };
 
-class CPhonebookFunction500 : public CMostPropertyBase {
+class CPhonebookFunction500 : public CMostArrayProperty {
 public:
     CPhonebookFunction500();
-
-private:
-    int m_data[154];
 };
 
-class CPhonebookFunction600 : public CMostPropertyBase {
+class CPhonebookFunction600 : public CMostArrayProperty {
 public:
     CPhonebookFunction600();
-
-private:
-    int m_data[154];
 };
 
-class CPhonebookFunction700 : public CMostPropertyBase {
+class CPhonebookFunction700 : public CMostArrayProperty {
 public:
     CPhonebookFunction700();
-
-private:
-    int m_data[154];
 };
 
 class CPhonebookFunctiond00 : public CMostPropertyBase {

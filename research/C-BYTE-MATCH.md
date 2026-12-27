@@ -15282,3 +15282,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - Two instructions ahead of a call swapped, one of them a load: sched2 breaks a tie by the number of dependent instructions,
   and a load depends on every later call but a `const` or `pure` one. Declare the called name function
   `__attribute__((const))` (`dumpAttributes`).
+- An offset added in a register of its own (`mov.w =516,r9; add r9,r1`) where a member address would be folded into one
+  constant: the pointer is converted to a second base class at that offset. Declare it with multiple inheritance
+  (`CPhonebookDeviceBlock::registerProperties`).
