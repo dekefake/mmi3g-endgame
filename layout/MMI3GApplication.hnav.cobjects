@@ -6234,6 +6234,7 @@ split src/MMI3GApplication/nav/coordinateDistance.cc
 split src/MMI3GApplication/nav/integerSquareRoot.cc
 split src/MMI3GApplication/nav/vectorLength.cc
 split src/MMI3GApplication/nav/CAtlasContainerJob.cc
+split src/MMI3GApplication/nav/CAtlasContainerJob_execute.cc
 split src/MMI3GApplication/nav/CAtlasSurfaceModule.cc
 split src/MMI3GApplication/nav/CAtlasSurfaceLevel.cc
 split src/MMI3GApplication/nav/CAtlasRecord.cc
