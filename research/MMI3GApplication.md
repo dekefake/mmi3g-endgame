@@ -3565,9 +3565,6 @@ Parked functions, with the best attempt and what was ruled out:
 ## TMC device controllers and data handling (0x80d2000-0x80fffff, `tmc/`)
 
 - Parked:
-  - `080d7df8` (its `requestGetMessages`): only the `CTmcMessageData` construction differs: the firmware loads the addresses of the
-    event part and reception temporaries after the third and fourth `directory[i]` call, ours before. Ruled out: references to
-    the entries, local or inline-made temporaries, casts, copy initialisation, appending the temporary directly, single flags.
 - Parked in `dvd/CDiagDVDTestExecuteJob` (class header complete): `085e2b80` startTest matches except for the open result, negated with `mov #1,r3;
   xor r3,r8` where ours gives `tst; movt` (`? 0 : 1`) or `cmp/eq #1` (`^ 1`). `085e2578` readBlocks: 124 lines, 576 of 587 (draft `out/s/rd3.cc` of
   the t3/mmi-opus10 worktree). Settled: `isCancelled()` returns `int`; the three `insert` calls are the arms of a `?:` chain; `i++` comes before

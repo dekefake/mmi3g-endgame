@@ -15216,3 +15216,11 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Sweep hygiene**: a text replacement must not reach the helper it introduces. One made its helper call itself; the call it left lowered the difference from
   178 to 126 lines and looked like progress. Read the masked diff of a new best before building on it. A masked diff also hides branch targets and
   swapped compare operands: compare the bytes at the end.
+- **Calls of an index operator all come first, but the members are loaded only behind the temporaries of the argument list**: an inline wrapper that returns the reference
+  with a direct member read, `list.at(i).m_x`. `list[i].m_x` interleaves the calls with the temporaries, and an accessor returning `const int &` loads
+  the members last (`requestGetMessages`, 124 to 15).
+- **A flag bit or'ed in behind a branch, with one store at the end and no variable in the way**: one expression, `x = (...) | (d & 1 ? 0x20 : 0)`.
+- **Return value and a count swap r0 and r1 over every early return**: the call result goes into the function-wide `result`, and the count is a copy behind the
+  test, `result = read(); if (result <= 0) return result - 100; count = result;` (`CTmcTextDecoder::writeMessage`, 96 to 35).
+- **Reload registers rotate from a few initial assignments on**: permute them together with the loop's own start value, `a = 0; b = 1; i = n - 1; c = -1; for (; ...)`
+  (same function, 24 to 0).
