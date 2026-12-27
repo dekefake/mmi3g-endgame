@@ -13799,3 +13799,19 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A member read again from `this` instead of the base register kept next to it, copied to a temporary for a `const int &`**: the test
   before it is an inline function with two returns (`if (x->isOn()) return 1; return 0;`); its join ends the cse block
   (`CTVHI01Connection::setConnected`).
+- **QNX byte swaps as three asm statements**: `swap.b; swap.w; swap.b` written as three `__asm__`s that each take and give the variable
+  (`"=r"(v) : "r"(v)`) gives the value more references than one combined statement, which moves it to a better register.
+- **`mov #1,r0; bra; nop` for an early return** means that another branch shared this return: `if (a || b) return 1;`, not two `if`s. A `return` of
+  its own takes the `mov` into the delay slot.
+- **A plain copy before a shift at the last use of an index** (`mov r11,r1; shll2 r1`), with the registers of the rest right: `-fno-regmove`.
+- **A constant kept in a register over calls** (`mov #100,r12`, a zero in `r8`): it was a parameter of an inlined function or a plain local
+  (`int none = 0;`). A fresh zero although a register is known to be zero comes from an inline helper with `if (x) return 0; else return 1;`.
+- **A flag tested again that jump threading should remove**: separate `if` blocks one after the other instead of nested `else`s.
+- **`and` without `extu.b` after two `movt`s**: both comparisons in brackets with `|` or `&`, as `int`.
+- **A value stored to the frame and still used from its register**: a local for the value and an array or struct element that takes it
+  (`unsigned v = f(); part[0] = v;`), with the parts read through a cast of the element.
+- `dmulu.l` with two `mul.l` for a square is `long long s = x; s *= x;`. `x ^ sign` with `sign = x >> 31` steers the registers of an absolute value.
+- A copy of an address before an `add` comes from a `T *const p` parameter.
+- An operand read through an inline accessor is loaded before one read as a member: `a.m_x - b.x()` loads `b` first, `a.m_x - b.m_x` and `a.x() - b.x()` load `a` first.
+- Two tests that GCC folds into one `or` (`c && !d`) stay separate branches when each goes through an inline that branches and returns `char`
+  (`static inline char isUnset(int v) { if (v) return 0; return 1; }`).

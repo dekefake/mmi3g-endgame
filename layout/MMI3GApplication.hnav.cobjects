@@ -6371,6 +6371,7 @@ split src/MMI3GApplication/nav/CGNavDevRouteSM_reset.cc
 split src/MMI3GApplication/nav/CGNavDevExternalDevices.cc
 split src/MMI3GApplication/nav/CGNavDCHelperRT2.cc
 split src/MMI3GApplication/nav/CGNavDCHelper.cc
+split src/MMI3GApplication/nav/CGNavDCHelper_events.cc
 split src/MMI3GApplication/nav/CGNavDCHelperRT2_routes.cc
 split src/MMI3GApplication/nav/CGNavDCHelperRT2_dtor.cc
 split src/MMI3GApplication/nav/CGNavDCHelperRT2_ctor.cc
@@ -8456,6 +8457,7 @@ split src/MMI3GApplication/fuf/CFeatureCountTable.cc
 split src/MMI3GApplication/fuf/CExtGrammar.cc
 split src/MMI3GApplication/gps/savedSolution.cc
 split src/MMI3GApplication/gps/gpsUbxFrames.cc
+split src/MMI3GApplication/gps/gpsUbxMessages.cc
 split src/MMI3GApplication/gps/gpsSentences.cc
 split src/MMI3GApplication/fuf/arcDescriptions.cc
 split src/MMI3GApplication/fuf/CNodeStorage.cc
@@ -9739,6 +9741,7 @@ split src/MMI3GApplication/navcore/kdv/kdvWayAttributes.cc
 split src/MMI3GApplication/navcore/kdv/kdvWayBuild.cc
 split src/MMI3GApplication/navcore/kdv/kdvWayMove.cc
 split src/MMI3GApplication/navcore/kdv/kdvMemoryTrace.cc
+split src/MMI3GApplication/navcore/kdv/kdvScale.cc
 split src/MMI3GApplication/navcore/kdv/kdvSort.cc
 split src/MMI3GApplication/navcore/kdv/kdvSortOrder.cc
 split src/MMI3GApplication/navcore/kdv/kdvNameSearch.cc
@@ -10328,6 +10331,7 @@ split src/MMI3GApplication/mapviewer/CGManeuverDescriptions_read.cc
 split src/MMI3GApplication/mapviewer/CGManeuverDescriptions_signs.cc
 split src/MMI3GApplication/mapviewer/CGMap2DRequestData.cc
 split src/MMI3GApplication/mapviewer/CGMap2DRequestData_streams.cc
+split src/MMI3GApplication/mapviewer/CGMapRotatedRect_contains.cc
 split src/MMI3GApplication/mapviewer/CGMapRotatedRect_overlap.cc
 split src/MMI3GApplication/mapviewer/CGMapView_shapes.cc
 split src/MMI3GApplication/mapviewer/CGMapView_update.cc
@@ -10407,6 +10411,7 @@ split src/MMI3GApplication/mapviewer/GMapGeometryTools_areas.cc
 split src/MMI3GApplication/mapviewer/GMapGeometryTools_points.cc
 split src/MMI3GApplication/mapviewer/GMapGeometryTools_rounding.cc
 split src/MMI3GApplication/mapviewer/TGeometryPoint.cc
+split src/MMI3GApplication/mapviewer/TGeometryPoint_difference.cc
 split src/MMI3GApplication/mapviewer/GMapGeometryTools_collect.cc
 split src/MMI3GApplication/mapviewer/GScenerySegmentRegions.cc
 split src/MMI3GApplication/mapviewer/CGSceneryArea_intersection.cc
@@ -10662,6 +10667,7 @@ split src/MMI3GApplication/mapviewer/CGMapStyleHandler_dtor.cc
 split src/MMI3GApplication/nav/CCollationTablePool.cc
 split src/MMI3GApplication/nav/CCollationTables.cc
 split src/MMI3GApplication/nav/collationCharacters.cc
+split src/MMI3GApplication/nav/characterWeights.cc
 split src/MMI3GApplication/nav/navTrigonometry.cc
 split src/MMI3GApplication/nav/coordinateUnits.cc
 split src/MMI3GApplication/nav/CLimListTracers.cc
@@ -10709,6 +10715,7 @@ split src/MMI3GApplication/navcore/acbs/kernelTrace.c
 split src/MMI3GApplication/navcore/acbs/messageBaskets.c
 split src/MMI3GApplication/navcore/acbs/messageText.cc
 split src/MMI3GApplication/navcore/acbs/multicoreConsole.c
+split src/MMI3GApplication/navcore/acbs/consoleOpening.c
 split src/MMI3GApplication/navcore/acbs/muxLocks.c
 split src/MMI3GApplication/navcore/acbs/muxTasks.c
 split src/MMI3GApplication/navcore/acbs/nobssSections.c
@@ -11419,6 +11426,7 @@ split src/MMI3GApplication/mapviewer/CGLineIterator.cc
 split src/MMI3GApplication/mapviewer/CGVBOManager.cc
 split src/MMI3GApplication/mapviewer/CGGRPainter.cc
 split src/MMI3GApplication/mapviewer/CGAngles.cc
+split src/MMI3GApplication/mapviewer/SGPolygonVector.cc
 split src/MMI3GApplication/mapviewer/SGPolygonVertex.cc
 split src/MMI3GApplication/mapviewer/CG3DMatrix.cc
 split src/MMI3GApplication/mapviewer/CG3DVector3D.cc

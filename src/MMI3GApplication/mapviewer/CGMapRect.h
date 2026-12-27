@@ -43,7 +43,7 @@ public:
     CGMapAxisParallelRect(const CGMapRectPoint &origin, const CGMapRectPoint &size);
     virtual ~CGMapAxisParallelRect() {}
     CGMapAxisParallelRect &operator=(const CGMapAxisParallelRect &other) __asm__("FUN_08d36f0c");
-    void normalize() __asm__("FUN_08d37244");
+    CGMapAxisParallelRect &normalize() __asm__("FUN_08d37244");
     void setOrigin(int x, int y) { m_origin.setY(y); m_origin.setX(x); }
     void setSize(const CGMapRectPoint &size) { m_size = size; }
     CGMapAxisParallelRect square(int size, const CGMapRectPoint &center) const __asm__("FUN_08d37318");
