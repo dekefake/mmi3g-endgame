@@ -1,8 +1,9 @@
 #ifndef CASWDLMETAINFO_HPP
 #define CASWDLMETAINFO_HPP
 
-#include "framework/core/oswrapper/CHBMutex.hpp"
+#include "swdl/CSwdlMutex.hpp"
 #include "swdl/CSwdlString.hpp"
+#include "swdl/CSwdlVector.hpp"
 
 class CASWDLMetaInfoKey
 {
@@ -20,16 +21,71 @@ private:
 public:
     CASWDLMetaInfoKey(CSwdlString const& name, UInt8 hwIndex, Int32 value0, Int32 value1);
     virtual ~CASWDLMetaInfoKey();
+    CSwdlString getName() const;
+};
+
+template <class T>
+class CSwdlReference
+{
+private:
+    mutable T* mpObject;
+
+    T* release() const;
+
+public:
+    CSwdlReference(T* pObject = 0);
+    ~CSwdlReference();
+    CSwdlReference<T>& operator=(CSwdlReference<T> const& rhs);
+    T* operator->() const;
+    T* get() const;
+};
+
+struct SMetaInfoLine
+{
+    CSwdlString mKey;
+    CSwdlString mValue;
+
+    SMetaInfoLine();
+};
+
+struct SMetaInfoSection
+{
+    CSwdlString mName;
+    CSwdlString mText;
+    CSwdlVector<CSwdlReference<SMetaInfoLine> > mLines;
+
+    SMetaInfoSection();
+};
+
+typedef CSwdlVector<CSwdlReference<SMetaInfoSection> > CMetaInfoSections;
+
+class CASWDLMetaInfoParser
+{
+private:
+    CMetaInfoSections* mpSections;
+
+public:
+    CASWDLMetaInfoParser(UInt8 const* pData, UInt32 size);
+    ~CASWDLMetaInfoParser();
+    bool parse(CMetaInfoSections* pSections);
+    void addSection(char const* pText);
+    void addLine(char const* pKey, char const* pValue);
 };
 
 class CASWDLMetaInfo
 {
 private:
-    Int32 mData[7];
+    CMetaInfoSections mSections;
+    CSwdlMutex& mMutex;
+    Int32 mReserved;
     Int32 mImageIndex;
 
+    bool findLink(CSwdlString const& section, CSwdlString& link, CSwdlVector<CSwdlString>& links) const;
+    bool getLinkedSection(CSwdlString const& section, CSwdlString& link) const;
+    Int32 findSection(CSwdlString const& section) const;
+
 public:
-    CASWDLMetaInfo(CHBMutex& mutex);
+    CASWDLMetaInfo(CSwdlMutex& mutex);
     virtual ~CASWDLMetaInfo();
     bool parse(UInt8 const* pData, UInt32 size, Int32& line);
     void clear();

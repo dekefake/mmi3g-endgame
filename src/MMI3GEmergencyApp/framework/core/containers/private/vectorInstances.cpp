@@ -74,20 +74,6 @@ struct SScript
     SScript& operator=(SScript const&);
     int mValues[4];
 };
-struct CIniLineReference
-{
-    CIniLineReference(int value = 0);
-    ~CIniLineReference();
-    CIniLineReference& operator=(CIniLineReference const&);
-    int mValue;
-};
-struct CIniSectionReference
-{
-    CIniSectionReference(int value = 0);
-    ~CIniSectionReference();
-    CIniSectionReference& operator=(CIniSectionReference const&);
-    int mValue;
-};
 struct SFileAccessRequest
 {
     SFileAccessRequest();
@@ -172,15 +158,6 @@ template CASWDLSource*& THBVector<CASWDLSource*>::get(int);
 template void THBVector<CASWDLUpdateStep*>::insert(int, int, CASWDLUpdateStep* const*);
 template void THBVector<SScript>::insert(int, int, SScript const*);
 template void THBVector<SScript>::resize(int, SScript const&);
-template THBVector<CIniLineReference>::THBVector(int);
-template void THBVector<CIniLineReference>::insert(int, int, CIniLineReference const*);
-template void THBVector<CIniLineReference>::resize(int, CIniLineReference const&);
-template void THBVector<CIniLineReference>::reserve(int);
-template CIniLineReference& THBVector<CIniLineReference>::get(int);
-template CIniLineReference const& THBVector<CIniLineReference>::get(int) const;
-template THBVector<CIniSectionReference>::THBVector(int);
-template void THBVector<CIniSectionReference>::insert(int, int, CIniSectionReference const*);
-template CIniSectionReference& THBVector<CIniSectionReference>::get(int);
 template UInt8 const& THBVector<UInt8>::get(int) const;
 template void THBVector<UInt8>::resize(int, UInt8 const&);
 template void THBVector<UInt8>::insert(int, int, UInt8 const*);
