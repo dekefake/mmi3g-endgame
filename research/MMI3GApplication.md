@@ -3783,7 +3783,10 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## HB framework 08080000..080affff
 
-- `080a82e4` (array of records): the branch for size 0 reuses the loaded size as the constant 0.
+- `080a82e4` (`CHBFunctionPropArrayOfRecord::canCreateSTATUSMessage`), 23 lines, all in the arm `m_size == 0`: the zeros for
+  the two positions come from the loaded size, ours from `result`, which is 0 there as well; without the initialiser of `result`
+  the arm is right. The rest matches with one `count`, `isInterrupted` and `i` for both loops and `unsigned char column`.
+  Ruled out: `volatile`, a struct or reference for `result`, inline setters, `switch`, helpers around both tests, cse flags.
 - `080adb30` (session processing reply, 13 as a member): the flag test survives when an inline `int` helper returns it
   (`int set = 0; if (tag.setCurrentValue(handle)) set = 1; return set;`); left are the thread and queue address locals in swapped
   `r9`/`r8` and the stream address of its destructor in a register. `080aded8` (session error, 65): chain `ok = ok && ...` for the flags, whose

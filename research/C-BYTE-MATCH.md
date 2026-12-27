@@ -13619,3 +13619,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - `(unsigned)(x >> 32)` leaves a `nop` behind the load for `unsigned long long`, none for `long long`.
 - A long member by member copy with `memcpy` calls and copy constructors between them is the implicit copy constructor: declare
   the members and write `new (to) T(from)`. A load that is one instruction early there: that member is a struct with one `int`.
+- Two loops whose counters and flags take the same registers, while ours gives a function address or another short lived value a
+  call-saved register in front of them: declare the variables once in front of both loops. The shared pseudo has more
+  references and so a higher priority.
