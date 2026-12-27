@@ -15050,3 +15050,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - **`exts.w` of a 0/1 argument that combine should have dropped**: the argument is an assignment to a `short` local
   (`f(..., isActive = a < b)`). A pointer reloaded after a flag was cleared through it: the flag is a bit field, not `flags &= ~mask`
   (`scoutMoveBranch`, 31 to 0).
+- **`mov #0,r0` in the slot of the branch out of a failed call, ours merges the returns**: `if (!read()) { ...; return 0; } return 0;`
+  with both returns written. Loop constants loaded in another order in front of the loop: index the array at each use instead of a
+  reference to the element (`searchWay`, 8 to 0).
