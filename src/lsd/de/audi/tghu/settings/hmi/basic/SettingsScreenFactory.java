@@ -39,6 +39,9 @@ import de.audi.tghu.settings.hmi.basic.SettingsScreenBag1;
 import de.audi.tghu.settings.hmi.basic.SettingsScreenBag2;
 import de.audi.tghu.settings.hmi.basic.SettingsScreenBag3;
 import de.audi.tghu.settings.hmi.basic.SettingsScreenBag4;
+import de.audi.tghu.tone.app.volume.popup.VolumePopup;
+import de.audi.tghu.tone.app.volume.popup.VolumePopupScreen;
+import de.audi.tghu.tone.app.volume.popup.VolumePopupTexts;
 import fi.hybrid.a2dg.SolidPaint;
 import java.util.NoSuchElementException;
 
@@ -47,7 +50,7 @@ extends AbstractScreenFactory {
     static SolidPaint[] paints = new SolidPaint[9];
     static SolidPaint[][] paintArrays = new SolidPaint[6][];
     private static HMIService hmiService;
-    private static final int SIZE = 109;
+    private static final int SIZE = 110;
     public static AbstractWidget[] refWidgets;
     private static final int MODULE_ID = 11;
     private static SettingsScreenFactory screenFactory;
@@ -137,7 +140,7 @@ extends AbstractScreenFactory {
     }
 
     private SettingsScreenFactory() {
-        super(11, 109);
+        super(11, 110);
     }
 
     public static SettingsScreenFactory getInstance() {
@@ -164,6 +167,9 @@ extends AbstractScreenFactory {
     }
 
     public String getText(int n) {
+        if (VolumePopupTexts.contains(n)) {
+            return VolumePopupTexts.get(n, this.getLanguage());
+        }
         String string = ClockTexts.get(n);
         return string != null ? string : super.getText(n);
     }
@@ -474,6 +480,9 @@ extends AbstractScreenFactory {
             }
             case 110108: {
                 return SettingsScreenEndgame.endgameProject(this);
+            }
+            case VolumePopup.BASIC_SCREEN_ID: {
+                return VolumePopupScreen.create(this);
             }
         }
         return this.createDefaultScreen(n);
@@ -1750,6 +1759,10 @@ extends AbstractScreenFactory {
 
     public void executeCondition(int n, int n2, HMIView[] hMIViewArray) {
         switch (n2) {
+            case VolumePopup.BASIC_SCREEN_ID: {
+                VolumePopupScreen.executeCondition(n, hMIViewArray);
+                break;
+            }
             case 110014: {
                 this.executeConditionbluetoothBondExtMainScreen(n, hMIViewArray);
                 break;

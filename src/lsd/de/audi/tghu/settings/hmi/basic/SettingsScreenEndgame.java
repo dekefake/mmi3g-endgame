@@ -8,6 +8,7 @@ import de.audi.tghu.hmi.view.LabelWidget;
 import de.audi.tghu.hmi.view.MenuWidget;
 import de.audi.tghu.hmi.view.ScreenWidget;
 import de.audi.tghu.hmi.view.SnakeWidget;
+import de.audi.tghu.hmi.view.TextCheckBoxWidget;
 import de.audi.tghu.hmi.view.TextSubmenuWidget;
 import de.audi.tghu.hmi.view.basic.CommonWidgetTemplatesBasic;
 import de.audi.tghu.hmi.view.basic.CursorBarWidgetBasic;
@@ -19,17 +20,20 @@ public class SettingsScreenEndgame {
         TextSubmenuWidget textSubmenuWidget = new TextSubmenuWidget("Project page");
         textSubmenuWidget.setMulticolorBitmaps(new int[][]{{-1, 8140, 8103, 8104}, {8041, 8096, 8097, 8098}});
         textSubmenuWidget.setEvent(110251);
+        TextCheckBoxWidget textCheckBoxWidget = new TextCheckBoxWidget("Volume pop-up");
+        textCheckBoxWidget.setModelID(110206);
         CursorBarWidgetBasic cursorBarWidgetBasic = new CursorBarWidgetBasic(39, 60, 33, 147);
         cursorBarWidgetBasic.setBitmaps(new int[]{8129, 8130, 8517});
         MenuWidget menuWidget = new MenuWidget(40, 72, 303, 125);
         menuWidget.setToolTipTime(10000);
         menuWidget.add(cursorBarWidgetBasic);
+        menuWidget.add(textCheckBoxWidget);
         menuWidget.add(textSubmenuWidget);
         String[] stringArray = EndgameInfo.lines();
         for (int i = 0; i < stringArray.length; ++i) {
             menuWidget.add(new TextSubmenuWidget(stringArray[i]));
         }
-        return SettingsScreenEndgame.screen(settingsScreenFactory, 110107, SettingsScreenEndgame.subtitle(EndgameInfo.TITLE), new AbstractWidget[]{menuWidget});
+        return SettingsScreenEndgame.screen(settingsScreenFactory, 110107, SettingsScreenEndgame.subtitle(EndgameInfo.TITLE), new AbstractWidget[]{menuWidget}, new HMIView[]{textCheckBoxWidget});
     }
 
     public static Screen endgameProject(SettingsScreenFactory settingsScreenFactory) {
@@ -39,7 +43,7 @@ public class SettingsScreenEndgame {
         AbstractWidget[] abstractWidgetArray2 = new AbstractWidget[abstractWidgetArray.length + 1];
         System.arraycopy(abstractWidgetArray, 0, abstractWidgetArray2, 0, abstractWidgetArray.length);
         abstractWidgetArray2[abstractWidgetArray.length] = new SnakeWidget(68, 68, 12, 25, abstractWidgetArray, labelWidget, SettingsScreenEndgame.score(68, 33, 60, 30, 1), SettingsScreenEndgame.score(258, 33, 74, 30, 3));
-        return SettingsScreenEndgame.screen(settingsScreenFactory, 110108, labelWidget, abstractWidgetArray2);
+        return SettingsScreenEndgame.screen(settingsScreenFactory, 110108, labelWidget, abstractWidgetArray2, new HMIView[0]);
     }
 
     private static LabelWidget subtitle(String string) {
@@ -61,7 +65,7 @@ public class SettingsScreenEndgame {
         return labelWidget;
     }
 
-    private static Screen screen(SettingsScreenFactory settingsScreenFactory, int n, LabelWidget labelWidget2, AbstractWidget[] abstractWidgetArray) {
+    private static Screen screen(SettingsScreenFactory settingsScreenFactory, int n, LabelWidget labelWidget2, AbstractWidget[] abstractWidgetArray, HMIView[] views) {
         LabelWidget labelWidget = new LabelWidget(100, 2, 200, 25);
         labelWidget.setAlignment(2, 5);
         labelWidget.setTextId(117004);
@@ -77,8 +81,9 @@ public class SettingsScreenEndgame {
         AbstractWidget abstractWidget3 = SettingsScreenFactory.getRefWidget(3);
         AbstractWidget abstractWidget4 = SettingsScreenFactory.getRefWidget(5);
         AbstractWidget abstractWidget5 = SettingsScreenFactory.getRefWidget(6);
-        HMIView[] hMIViewArray = new HMIView[14];
-        for (int i = 0; i < hMIViewArray.length; ++i) {
+        HMIView[] hMIViewArray = new HMIView[14 + views.length];
+        System.arraycopy(views, 0, hMIViewArray, 14, views.length);
+        for (int i = 0; i < 14; ++i) {
             hMIViewArray[i] = SettingsScreenFactory.refWidgets[7 + i];
         }
         ScreenWidget screenWidget = new ScreenWidget(n);

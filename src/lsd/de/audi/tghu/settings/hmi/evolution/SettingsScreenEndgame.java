@@ -24,6 +24,8 @@ public class SettingsScreenEndgame {
         textCheckBoxWidget2.setModelID(110200);
         TextCheckBoxWidget textCheckBoxWidget3 = new TextCheckBoxWidget("Bluetooth AAC audio");
         textCheckBoxWidget3.setModelID(110201);
+        TextCheckBoxWidget textCheckBoxWidget4 = new TextCheckBoxWidget("Volume pop-up");
+        textCheckBoxWidget4.setModelID(110206);
         TextSubmenuWidget textSubmenuWidget2 = new TextSubmenuWidget("Restart MMI to apply");
         textSubmenuWidget2.setVisible(false);
         TextSubmenuWidget textSubmenuWidget = new TextSubmenuWidget("Project page");
@@ -35,9 +37,10 @@ public class SettingsScreenEndgame {
         menuWidget.add(textCheckBoxWidget);
         menuWidget.add(textCheckBoxWidget2);
         menuWidget.add(textCheckBoxWidget3);
+        menuWidget.add(textCheckBoxWidget4);
         menuWidget.add(textSubmenuWidget2);
         menuWidget.add(textSubmenuWidget);
-        return SettingsScreenEndgame.screen(settingsScreenFactory, 110107, SettingsScreenEndgame.subtitle(EndgameInfo.TITLE), new AbstractWidget[]{menuWidget}, new HMIView[]{textCheckBoxWidget, textCheckBoxWidget2, textCheckBoxWidget3}, textSubmenuWidget2);
+        return SettingsScreenEndgame.screen(settingsScreenFactory, 110107, SettingsScreenEndgame.subtitle(EndgameInfo.TITLE), new AbstractWidget[]{menuWidget}, new HMIView[]{textCheckBoxWidget, textCheckBoxWidget2, textCheckBoxWidget3, textCheckBoxWidget4}, textSubmenuWidget2);
     }
 
     public static void executeCondition(SettingsScreenFactory settingsScreenFactory, int n, HMIView[] hMIViewArray) {
