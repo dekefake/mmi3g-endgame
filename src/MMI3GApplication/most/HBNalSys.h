@@ -22,6 +22,11 @@ public:
     virtual void v8();
     virtual int boundary();
     virtual int nodeAddress();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual unsigned frameSize();
 };
 
 struct CGNalConfig {

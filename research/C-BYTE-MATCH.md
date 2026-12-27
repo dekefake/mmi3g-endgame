@@ -15730,3 +15730,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   before inventing pointer locals. (`SotTimeReducer::findCorner`)
 - **`ok = 0;` ahead of or behind the trace of the error** is free per block and moves `ok`'s live length: search it for each error block on its own, together with the result
   variable. (`Ctemicbluetoothdiagnoseapi::onExecute`)
+- **`int result` for a status call that has no visible local** (`result = fstat(fd, &status); if (result == -1)`), the same variable again for the next call's loop: it swaps the
+  order of the callee-saved registers although neither use needs one. Try it for every call tested against a constant. (`CGIrcFileContents`)
+- **`size <= limit ? size : limit`** and `if (size > limit) size = limit;` differ in more than the branch, and `unsigned short` parameters give the late `extu.w` that looks like
+  an explicit cut. Write the short version of the source first. (`mhpPacketCount`)

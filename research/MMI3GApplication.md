@@ -3142,12 +3142,6 @@ Parked:
   declaration orders, 38 flags, the `alloca` size held in
   `yyn`, `yylen`, `yychar1` or `yystate`, the test of `alloca` turned round.
 
-## Round mmi-hmi902 (0x9020000-0x904ffff: infotainment recorder client, resource manager, sync sources; `irc/`, `most/`)
-
-- Parked:
-  - `09028df8` (`CGIrcFileContents` constructor): only the registers of the descriptor, size and count rotate.
-    The count must outrank the descriptor and the size; retry and loop forms give identical code.
-
 ## Bluetooth handset, diagnosis and MOST device APIs (0x08fc0000-0x08feffff)
 
 - Parked:
@@ -4321,14 +4315,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   firmware stores `count` ahead of `extu.b r1,r8`, ours behind it, as if that block had no jump at its end when sched2 ran. Ruled out: every order
   of the three resets, flags, `continue`, `goto`, `while (available > 1)` with the reset behind the loop, helpers for the reset.
 
-MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmware's `ns_cb_mh.cpp`), one function left:
-
-- `093c97f0` (packet count from the frame size, returned as `unsigned short`): 4 halfwords. With a plain `MhpSizes *sizes` parameter (not
-  `T *const`), `b = (unsigned short)b;` ahead of the call and an own count, all 34 instructions match and only `r8`/`r9` are swapped: the
-  pointer has 8 references over 25 insns (0.96), the limit 6 over 16 (0.75). Storing the quotient into `b` first gives the right
-  registers but leaves it in `r8` instead of `r2` and turns the two argument moves around. With the 16-bit cut in an own local the
-  registers are right but the limit stays in `r5` and the first `mov` goes. Ruled out: about 100 combinations of the comparison (helpers,
-  references, conditional, flag), the cut, the division, the test and the stores; an early return, a pair or array for the counts.
 - `0929b394` (`CGMapNameIconWithText::placeText`): length and block layout match; the zeros of the default places and the spill
   registers after them are allocated differently (107 instructions out of place, most of them only by register). The set of
   places is `count` entries of the style or the twelve defaults; GCSE merges `&m_position` of the first block into the label loop
