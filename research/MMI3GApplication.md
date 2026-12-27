@@ -3551,7 +3551,7 @@ Parked functions, with the best attempt and what was ruled out:
   scheduler takes its stack slot and that of `scene` for overlapping and keeps the order; two declared variables never overlap. To find: an index form where
   the loop optimizer takes the scene as base, not `m_maneuver` (`-dL`: the giv of the scene has benefit 0, those of the members win).
   Ruled out: 430 mixes of index, pointer and member access, 1100 combinations of loop form, locals for the ids and accessors, 700 with a byte offset
-  beside the index, 430 with an index and a copied pointer, 640 orders and separators of the decrements, 32 single flags.
+  beside the index, 430 with an index and a copied pointer, 440 that set the pointer from the index again before its uses, 640 orders and separators of the decrements, 32 single flags.
 - Parked in the 3D segments: `080c5704` (`CG3dPolyline::draw`, 3 of 21: inline accessors for the
   vertices, amount, colour and length give the walk over `this`; left: the stack store of `this` and `fmov fr5,fr4` ahead of the load
   of the length), `080c6aa0` (`CG3dJVSymbolicDoubleExit` constructor, 4 of 262: `m_tunnel(0)` in the
