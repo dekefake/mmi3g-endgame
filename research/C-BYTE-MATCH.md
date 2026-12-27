@@ -15833,3 +15833,47 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   accessor taking the class pointer (`listenerOf(CPNavUpdateCtrl *ctrl) { return ctrl; }`) converts to the second base with a
   null test that folds away later and ends the path. To find the place, put `cut(p, v) { if (p) return v; return v; }`
   around one initialiser after the other and score each (`CPNavUpdateCtrl::CPNavUpdateCtrl`, 55 lines to 0).
+- **A load that sits between two stores to a local object** (`store m_container; load other.m_container; store m_data`): strict aliasing is on, and the load has the type of
+  the first store only. If plain `int` loads still wait for every pointer store, those fields are in alias set 0: a description mapped from a file is a union or `may_alias`
+  (`typedef int SAtlasInt __attribute__((may_alias))`). Then temporaries of a class template share a stack slot only when they are the same instantiation.
+  (`CAtlasSceneryIterator::nextPrimitive`; siblings that match with `-fno-strict-aliasing` were built without it too)
+- **Which operand an in-place `add` keeps**: regmove puts the sum into the operand that is not a named variable. Data from an accessor
+  (`getData(pointer)`) and the offset in a named local gives `add offset,data`; the other way round gives `add data,offset`.
+- **An address `add #n,r1` ahead of an unrelated byte store**: the two stores go to members of one named object (`material.m_specular[3] = ...; material.m_shininess = 0;`).
+  Behind a pointer or reference parameter of an inline helper they may overlap, and the store goes first.
+- **`mov #0,r1` in two delay slots around `p ? new T[n] : 0`, one shared zero in ours**: with `-fcheck-new` the raw pointer of `new[]` and the result are one pseudo
+  when the array construction is a plain call, two when it holds a statement expression (`safe_from_p` in `expand_expr`). So `T`'s constructor is inline and the
+  function called in the loop is the constructor of its first member or base, not `T`'s. (`CHBList<CGSceneryOutline>`'s copy constructor)
+- **`fadd ratio,one` against `fadd one,ratio`** (also integer sums whose first operand is a constant): cse swaps the operands because the first is known, and register allocation then
+  ties the sum to the first that dies. An `int` constructor (`CGFloatValue(1) + length / width`, not `1.0f`) keeps the constant first. The same literal moves the copy of 1.0 for `1 - x` to its use. Try it on every whole float literal
+  that goes into a class. (`CGMapStyleTMCMarker::appearance`, `CGGRLineRenderer::joinNormal`)
+- **Two registers swapped between a pointer and the value loaded through it** where local-alloc has a tie: compute both halves in one local (`sum = a.x + b.x; x = sum; sum = a.y + b.y;`).
+  The copy survives until register allocation and lengthens the pointer's life by one insn. (`CGMapNameIconWithText::move`)
+- **Load order and base registers wrong in a block that ends in a small helper call plus one more store**: try the store after the helper (`restart(1); m_ring *= 2;`). Score independent
+  blocks of one function in separate searches and combine the best of each. (`CLwtSDSDataCollectorStrTiles::turn`)
+- **A spilled flag set by `||` and tested right after** (`mov #1,r1; mov.l r1,@(r0,r14); mov.l @(r0,r14),r2; tst r2,r2`): the value goes into an `int` local that already had another use,
+  assigned inside the condition (`if ((shift = a || b || c || d))`). A new local is threaded away, `(...) & 1` differs by a reload register. (`CG3DRenderer::checkDilation`)
+- **A reload of a spilled parameter sits ahead of a store to a local object, ours after it**: `mov.l @(r0,r14)` overlaps every struct store whose object the compiler can't name. A store through the
+  `this` of an inlined constructor is such a one; `to.m_y = y;` on the local itself is known to be another object. So: values in locals, then `Point to; to.m_x = x; to.m_y = y;`
+  (the zeros of the default constructor vanish). `-dR` output lists the dependences. (`CGMapNameCollection::nextPresorted`)
+- **An argument of a later call is loaded in the delay slot of the test before it**: the source reads it into a local ahead of the `if` (`int shift = step.m_offset; if (isUnaligned(next)) f(next, shift);`).
+  When that turns an earlier `a || b` test into a 0/1 flag, that test comes from an inline predicate; written out in the `if` it is threaded again. (`checkRelocatedData`)
+- **A walked array element spelled two ways** (`tile` and `m_tiles[i]`): the loop pass treats them as separate induction variables, so mixing them adds or removes pointers and moves address
+  calculations across tests. Cross the spelling of every use; often one of them alone is right. (`CGGlobeRenderer::setVisible`)
+- **`mov #2,r1` ahead of a call and `mov.b r1,@r9` in its delay slot**: the store comes before the call in the source.
+- The integer and float argument registers are filled in parameter order, but which register an argument gets doesn't show the order across the two classes. When an
+  `fmov fr12,fr5` stands ahead of `mov #2,r5` and ours has it in the delay slot, the float is an earlier parameter: `set(float value, int row, int column)`
+  against `set(int row, int column, float value)`. Compare how other files declare the callee.
+- **`mov #0,r0` stored into locals ahead of the first call**: an `int error = 0;` declared first and later assigned from calls (`error = GCFStruct_GetString(...)`). CSE takes the zeros
+  of the other locals from it and it prefers `r0` as a call result. No register variable pinned to `r0` is needed.
+- **A store that ours moves into the delay slot stays ahead of the call, with an earlier `mov` in the slot**: the stored local is `const` (`const char empty = 0;`).
+  The delay slot pass lets a store to a constant object conflict with the constant pool load of an argument. (`Ctemicphoneapi::respVoiceMailNumber`)
+- **Global registers swapped by a live length off by a few instructions**: a constant kept in a local and passed as the same argument of several calls (`int isSwapped = 0;` ...
+  `fromStart(&point, &x, &y, isSwapped)`) adds a copy at each call that is counted in the live lengths and is gone in the final code. Try it for every repeated literal argument
+  before inventing pointer locals. (`SotTimeReducer::findCorner`)
+- **`ok = 0;` ahead of or behind the trace of the error** is free per block and moves `ok`'s live length: search it for each error block on its own, together with the result
+  variable. (`Ctemicbluetoothdiagnoseapi::onExecute`)
+- **`int result` for a status call that has no visible local** (`result = fstat(fd, &status); if (result == -1)`), the same variable again for the next call's loop: it swaps the
+  order of the callee-saved registers although neither use needs one. Try it for every call tested against a constant. (`CGIrcFileContents`)
+- **`size <= limit ? size : limit`** and `if (size > limit) size = limit;` differ in more than the branch, and `unsigned short` parameters give the late `extu.w` that looks like
+  an explicit cut. Write the short version of the source first. (`mhpPacketCount`)

@@ -96,7 +96,7 @@ struct SAtlasObject {
 
 struct SAtlasPrimitive {
     int m_container;
-    unsigned long long m_identifier;
+    unsigned long long m_identifier __attribute__((may_alias));
     int m_classification;
 };
 

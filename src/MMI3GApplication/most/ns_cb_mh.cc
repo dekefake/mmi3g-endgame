@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-implicit-templates -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZdaPv=0x0807e79c sprintf=0x0804bf58 _ZN12CGNalMessageC1Ev=0x0808cd14 _ZN20CGNalTransmitMessageC1ERK12CGNalAddressRK15CGNalDataStreamii=0x0808cd48 _ZN12CGNalAddressC1Etiiiii=0x0808d18c _ZN12CGNalAddressD1Ev=0x0808d21c _ZN15CGNalDataStreamC1Ei=0x0807dc60 _ZN15CGNalDataStreamD1Ev=0x0807d524 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdaPv=0x0807e79c sprintf=0x0804bf58 _ZN12CGNalMessageC1Ev=0x0808cd14 _ZN20CGNalTransmitMessageC1ERK12CGNalAddressRK15CGNalDataStreamii=0x0808cd48 _ZN12CGNalAddressC1Etiiiii=0x0808d18c _ZN12CGNalAddressD1Ev=0x0808d21c _ZN15CGNalDataStreamC1Ei=0x0807dc60 _ZN15CGNalDataStreamD1Ev=0x0807d524 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __udivsi3_i4=0x0804a33c */
 #include "HBNal.h"
+#include "HBNalSys.h"
 #include "CHBTrace.h"
 
 enum {
@@ -93,6 +94,12 @@ private:
     int m_0[6];
 };
 
+struct MhpPacketCounts {
+    char m_0[42];
+    unsigned short m_total;
+    unsigned short m_remaining;
+};
+
 class CGNalTransmitMessage : public CGNalMessage {
 public:
     CGNalTransmitMessage(const CGNalAddress &address, const CGNalDataStream &data, int type, int status);
@@ -168,6 +175,7 @@ extern const char textReceiveConnectionBuildReady[] __asm__("s_09a290b8");
 extern const char textReceiveConnectionError[] __asm__("s_09a29124");
 extern const char textReceiveConnectionKilled[] __asm__("s_09a2918c");
 extern const char textReceiveConnectionEnd[] __asm__("s_09a291f4");
+extern CGNalMostConfig *mostConfig __asm__("d_09a5f9c8");
 extern const char textReceiveConnectionNoBuffer[] __asm__("s_09a2925c");
 extern const char textReceiveConnectionHoldActive[] __asm__("s_09a292c8");
 extern const char textReceiveConnectionHoldPassive[] __asm__("s_09a29334");
@@ -468,6 +476,18 @@ int mhpRxConStatus(int status, const MhpReceiveTelegram *telegram)
         break;
     }
     return 0;
+}
+
+unsigned short mhpPacketCount(unsigned short limit, unsigned short size, int priority, MhpPacketCounts *counts) __asm__("FUN_093c97f0");
+unsigned short mhpPacketCount(unsigned short limit, unsigned short size, int priority, MhpPacketCounts *counts)
+{
+    size = size <= limit ? size : limit;
+    unsigned short count = size / mostConfig->frameSize();
+    if (counts) {
+        counts->m_total = count;
+        counts->m_remaining = count;
+    }
+    return count;
 }
 
 void mhpTraceTransmitFrame(int channel, const MhpTransmitFrame *telegram) __asm__("FUN_093c983c");

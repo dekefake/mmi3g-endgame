@@ -5,6 +5,11 @@
 
 extern const CHBTraceInfo traceSetTMCSelectionState __asm__("d_09d85a3c");
 extern const CHBTraceInfo traceSetPOISelectionState __asm__("d_09d85ab4");
+extern const CHBTraceInfo traceSelectTarget __asm__("d_09d85a24");
+extern const char s_099fe784[] __asm__("s_099fe784");
+extern const char s_099fe798[] __asm__("s_099fe798");
+extern const char s_099fe7a8[] __asm__("s_099fe7a8");
+extern const char s_099fe7b8[] __asm__("s_099fe7b8");
 
 void CGMapNameManager::releaseNames(CGMapNameDrawContext *context)
 {
@@ -166,6 +171,36 @@ int CGMapNameManager::setStyle(int &isSelected, const SGMapSelectionCircle &circ
         m_requestedState = state;
     }
     isSelected = m_requestedState != StateNone;
+    return isChanged;
+}
+
+int CGMapNameManager::setVisible(const int &type, int number)
+{
+    CHBTrace trace(&traceSelectTarget);
+    int isChanged = 0;
+    trace.info(s_099fe784, type, number);
+    if (number < 0 || type > 6) {
+        trace.info(s_099fe798);
+        m_isStateChanged = m_state != StateNone;
+        m_state = StateNone;
+        m_requestedState = StateNone;
+        isChanged = m_isStateChanged;
+        m_isSelectionChanged = isChanged;
+        m_selection.m_number = number;
+        m_selection.m_category = 999;
+        m_selection.m_type = KindNone;
+    } else if (m_target.m_type != KindTarget || type != m_target.m_category || number != m_target.m_number) {
+        trace.info(s_099fe7a8);
+        isChanged = 1;
+        m_selection.m_number = number;
+        m_selection.m_category = type;
+        m_selection.m_type = KindTarget;
+        m_isStateChanged = m_state != StateTarget;
+        m_state = StateTarget;
+        m_requestedState = StateTarget;
+        m_isSelectionChanged = 1;
+    }
+    trace.info(s_099fe7b8, isChanged);
     return isChanged;
 }
 
