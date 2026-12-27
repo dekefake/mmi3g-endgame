@@ -14586,3 +14586,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Same register for short-lived values far apart, where the obvious one is free** (`turn` in r2, not r0): one variable declared outside both blocks.
 - **Two constants or loads swapped right after a call** can be a scheduling tie: a struct copy read through `&copy` in an inline function conflicts with
   spill stores, the same member read directly does not. The copy needs its own nested block to share its stack slot.
+- **Exits ahead of a search loop skip the `tst` of the result, the exits of the loop do not** (`scoutJoinTraffic`): a flag set in every arm of the
+  `switch` and tested behind it (`isFound = 1; break; ... if (isFound) break;`). Jump bypassing removes the flag, but its path back into the loop hides
+  that the result is still 0. Initialise the flag once in front of the loop: a store per iteration changes the first reload register.
+- **`exts.b` on a value that can only be 0 or 1, tested in the same register before** (`mov.b @r1,r1; tst r1,r1; mov #1,r1; ... exts.b r1,r5`): one
+  variable starts as the tested flag and is then overwritten in both arms (`int end = s_isBackward; if (end) end = 1 ^ (last & 1); else end = last & 1;`).
+- **A 4-byte struct argument built with `memcpy` into a local and loaded from the frame**: the callee is declared with an `int` parameter here and gets
+  `*(int *)&copy`; passing the struct by value takes other registers for the whole function.
