@@ -138,6 +138,7 @@ public:
         __asm__("FUN_08cb06cc");
     const void *getExtraBlock(char type, const CGdb *gdb, int *size) const __asm__("FUN_08cb0264");
     void freeAll() __asm__("FUN_08cb072c");
+    int isXac() const { return m_type == 8; }
     int findTileAtPosition(int x, int y, const CGdbLevel *level, int isRelative) const __asm__("FUN_08cafa8c");
     int findTileIndex(int tile, int isExternal, CGdb *gdb) const __asm__("FUN_08cafae0");
     void getTileIndices(const CGdbLevel &level, int index, int &indexX, int &indexY) __asm__("FUN_08cb0088");
@@ -145,7 +146,7 @@ public:
         __asm__("FUN_08cafc18");
 
 private:
-    int m_32;
+    CGdb *m_gdb;
     int m_36;
     int m_left;
     int m_bottom;
@@ -163,7 +164,8 @@ private:
             int m_76;
             short m_80;
             unsigned short m_tileAmount;
-            int m_84;
+            unsigned short m_localTileAmount;
+            short m_86;
             char *m_88;
             int m_92;
         };
@@ -177,9 +179,12 @@ public:
     int getBottom() const { return m_bottom; }
     int getRight() const { return m_right; }
     int getTop() const { return m_top; }
+    char *getData() { return (char *)this + m_dataOffset; }
 
 private:
-    int m_0[5];
+    short m_0;
+    unsigned short m_dataOffset;
+    int m_4[4];
     int m_left;
     int m_bottom;
     int m_right;
@@ -190,6 +195,8 @@ private:
 class CGdbTile : public CHeapObject {
 public:
     CGdbTile(CHeapObjectBasePointer *pointer);
+    CGdbTile(const CGdbTileEntry *entry, CGdb *gdb, CHeapObjectBasePointer *pointer, int left, int bottom, int right,
+             int top, int isXac, int isReplaced);
     virtual ~CGdbTile();
 
     void freeAll() __asm__("FUN_08cace54");
@@ -200,6 +207,7 @@ public:
 
     CGdbTileData m_data;
     CGdb *m_gdb;
+    int m_76[7];
 };
 
 #endif
