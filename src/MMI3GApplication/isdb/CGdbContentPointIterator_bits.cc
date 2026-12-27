@@ -40,3 +40,44 @@ int CGdbContentPointIterator::get_lbits(const unsigned char *data, int position,
         return 0;
     }
 }
+
+int CGdbContentPointIterator::readExtra()
+{
+    int value;
+    switch (m_extraBits) {
+    case 8:
+        value = static_cast<signed char>(*m_nextExtra++);
+        return value;
+    case 16:
+        value = static_cast<signed char>(*m_nextExtra++);
+        value = value << 8 | *m_nextExtra++;
+        return value;
+    case 24:
+        value = static_cast<signed char>(*m_nextExtra++);
+        value = value << 8 | *m_nextExtra++;
+        value = value << 8 | *m_nextExtra++;
+        return value;
+    case 32:
+        value = static_cast<signed char>(*m_nextExtra++);
+        value = value << 8 | *m_nextExtra++;
+        value = value << 8 | *m_nextExtra++;
+        value = value << 8 | *m_nextExtra++;
+        return value;
+    default: {
+        int byte = m_extraByte;
+        signed char rest = m_extraRest;
+        if (rest <= 0) {
+            byte = *m_nextExtra++;
+            rest = 8;
+        }
+        rest -= m_extraBits;
+        value = byte & m_extraMask;
+        m_extraRest = rest;
+        byte >>= m_extraBits;
+        m_extraByte = byte;
+        if (value & m_extraSign)
+            value -= m_extraMask + 1;
+        return value;
+    }
+    }
+}

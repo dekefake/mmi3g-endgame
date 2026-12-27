@@ -5128,9 +5128,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## Tile geometry (0x9250000-0x9253fff, `isdb/`, `hydra/`)
 
-- `09250f64` (`readExtra`): only the default case differs (29 lines), registers of the rest count and the addresses.
-- `09251d10` (`CGdbTileGeometry::findNearestNode`): 10 of 486; the clamp's low value sits in `r3` instead of `r2` and one store
-  moves. Ruled out: min/max helpers by value and by reference, `?:` clamps.
 
 ## Map tiles (0x9254000-0x926ffff, `mapviewer/`)
 
