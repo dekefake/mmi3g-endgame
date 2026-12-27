@@ -3747,7 +3747,6 @@ Parked functions, each complete in logic; the differences are what is left after
 - Parked in the client: `08c85944` (`processAttributeEvent`:
   copy of the frame address and load of the proxy swapped around the inner jump table; proxy locals and the place of the switch ruled
   out).
-- Parked in the messages and proxies: `08c88ea8` (r3 and r7 swapped, client in r10, ours r8).
 - `08c8f704` (`CGAtlasGetSurfaceContainersInAreaTask::deliver`): 4 lines left.
 - Parked: `08c9a640` (`CGGdbMostRouteProvider`: r11 and r12 swapped with separate key words; retry with the `m_words` array of `SGRouteKey`).
 - Parked: `08c949d4` (`CGGdbController::close`: same instructions, the index and the database's address swap r9 and r10; index types,

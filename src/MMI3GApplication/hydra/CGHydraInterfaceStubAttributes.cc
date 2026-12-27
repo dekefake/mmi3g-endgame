@@ -1,6 +1,18 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN14CGHydraMessageC1ERKiij=0x08c8a780 memcpy=0x08049910 */
+/* asmtree-syms: _ZN14CGHydraMessageC1ERKiij=0x08c8a780 memcpy=0x08049910 _ZN7CHBListI11CGLayerInfoEaSERKS1_=0x08c88e6c */
 #include "CGHydraInterfaceStub.h"
+
+template <> CHBList<CGLayerInfo> &CHBList<CGLayerInfo>::operator=(const CHBList<CGLayerInfo> &other);
+
+template <class T> inline void copyValue(T &to, const T &from)
+{
+    to = from;
+}
+
+inline void copyPosition(const SGMatchedPosition &from, CGHydraMessageData &data)
+{
+    data.m_position = from;
+}
 
 void CGHydraInterfaceStub::rejectRequest(unsigned id)
 {
@@ -103,6 +115,58 @@ void CGHydraInterfaceStub::rejectRequest(unsigned id)
         const int &address = m_clients[client].m_address;
         CGHydraMessage *message = new CGHydraMessage(address, type, id);
         sendError(client, message);
+    }
+}
+
+void CGHydraInterfaceStub::notifyAttribute(unsigned id)
+{
+    int client;
+    switch (id) {
+    case 0xc0000000:
+        m_layersState = Valid;
+        client = findClient(id);
+        if (client >= 0) {
+            CGHydraMessage *message = createAttribute(m_clients[client]);
+            copyValue(message->m_data.m_layers, m_layers);
+            sendAttribute(client, message);
+        }
+        break;
+    case 0xc0000001:
+        m_positionState = Valid;
+        client = findClient(id);
+        if (client >= 0) {
+            CGHydraMessage *message = createAttribute(m_clients[client]);
+            copyPosition(m_position, message->m_data);
+            sendAttribute(client, message);
+        }
+        break;
+    case 0xc0000002:
+        m_rangeState = Valid;
+        client = findClient(id);
+        if (client >= 0) {
+            CGHydraMessage *message = createAttribute(m_clients[client]);
+            copyValue(message->m_data.m_range, m_range);
+            sendAttribute(client, message);
+        }
+        break;
+    case 0xc0000003:
+        m_errorState = Valid;
+        client = findClient(id);
+        if (client >= 0) {
+            CGHydraMessage *message = createAttribute(m_clients[client]);
+            copyValue(message->m_data.m_error, m_error);
+            sendAttribute(client, message);
+        }
+        break;
+    case 0xc0000004:
+        m_scaleState = Valid;
+        client = findClient(id);
+        if (client >= 0) {
+            CGHydraMessage *message = createAttribute(m_clients[client]);
+            copyValue(message->m_data.m_scale, m_scale);
+            sendAttribute(client, message);
+        }
+        break;
     }
 }
 
