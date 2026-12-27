@@ -5901,7 +5901,9 @@ split src/MMI3GApplication/isdb/CGdbBlobDirectory.cc
 split src/MMI3GApplication/isdb/CGdbConvRouteRefSearch.cc
 split src/MMI3GApplication/isdb/CGdbConvRouteRefDirection.cc
 split src/MMI3GApplication/isdb/CGdbLevelHeader.cc
+split src/MMI3GApplication/isdb/CGdbPrelude.cc
 split src/MMI3GApplication/isdb/CGdbHeader.cc
+split src/MMI3GApplication/isdb/CGdbOpening.cc
 split src/MMI3GApplication/isdb/CGdbMrdRootProcess.cc
 split src/MMI3GApplication/isdb/CGdbMrdTripProcess.cc
 split src/MMI3GApplication/isdb/CGdbMrdWayEnd.cc
