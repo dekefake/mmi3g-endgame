@@ -2645,8 +2645,9 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     Ruled out: accessors, inline helpers, a second pointer or reference, a nested struct.
   - `0922d204` (`Ctemicbluetoothdiagnoseapi::onExecute`, class in `gcf/Ctemicbluetoothdiagnoseapi.h`): `onOpen` with a
     string-list loop and the send after the append `if`/`else`. The list's zero is an `int rc = 0` that also takes
-    call results; all matches but `gcf` and `ok` swapped in r11/r12 (priorities 0.125 and 0.129). Ruled out: every
-    subset of calls through `rc`, declaration orders, `if (!gcf)` first, `i` and `count` spellings.
+    call results; all matches but `gcf` and `ok` swapped in r11/r12 (5 references in 80 insns against 10 in 236; `ok` needs
+    five more insns or `gcf` one more reference). With the address of `ok` taken all registers are right and only the last `ok = 0` is
+    `mov r0,r12`. Ruled out: every subset of calls through `rc`, forms of the null test, the send test and the return, declaration orders, `if (!gcf)` first, `i` and `count` spellings.
   - `0922cfdc` (`respIntegrityVersionRead`, same class): 5 delay-slot lines; the original fills the `bt` of the
     second entry's null test and leaves the one of its value open, ours the reverse. Ruled out: nested `if`s, `continue`,
     an inverted condition, `fv` reused for the second entry.
@@ -3312,13 +3313,11 @@ Parked:
   - `08fd54ac` (the performance table of `diag/diagLog.cc`, 43 lines): the original reloads with r3 as well as r1 and r2, ours
     only with r1 and r2, and loads the record index before the table. Ruled out: counter types, a record copy, named quotients
     and times, `%` against a subtraction.
-  - `08fe75e4` (`CGDSPSinkDTCPExchange::processMessage`, 8 lines): the event pointer and the zero of the text buffer have r8 and
-    r9 swapped. Ruled out: declaration orders of the buffers and index, message before the trace, an early index.
   - `08fe84c8` (`CGDSPSinkDTCPExchange` constructor, 16 lines): after the open check the original computes `this + 64` again for
     `m_config` and `m_source`, ours keeps the register of the timer listener base. Ruled out: inline helpers, a local copy of
     `this`, a reference to `m_config`, inverted condition, `-fno-gcse`, `-frerun-cse-after-loop`, the `-fno-cse-*` flags.
-  - A sweep of 29 optimisation flags improved none of `08fd1080`, `08fe3d38`,
-    `08fe75e4`; `08fd54ac` only went from 43 to 41 lines with `-fforce-addr`.
+  - A sweep of 29 optimisation flags improved none of `08fd1080` and
+    `08fe3d38`; `08fd54ac` only went from 43 to 41 lines with `-fforce-addr`.
 
 - `08c7c6b8` (time of day with a zone from microseconds): 28 instructions. Needs the literal `zone * 3600000000ULL`
   (a constant at `09808108`, so its own file with `.rodata=09808108`), a separate u64 `local`, and
@@ -4251,16 +4250,6 @@ Where only the count of differing lines is given, the function has the right str
 - `CCISSotGpsMost::update` (08f3bb10), 3 lines: at the last timer check the frame is popped and pushed again around the branch.
 - `CCISSotGpsMost::handleCommand` (08f3bd4c), 29 lines: the frequency is in r7, ours in r2. `checkFrequency` (08f426e8), 18 lines:
   frequency and queue swap r8 and r9.
-- `SotWayPointTracer::flushPending` (08f40cb0), 6 lines: the address of `notify` is loaded for each of the last two calls, ours keeps
-  it in r8. Tried: the test of the flag as loop, switch, else branch and helper. Draft `out/drafts/08f40cb0.cc`; ruled out now: `do`/`while (0)`, `switch`, `while` and `?:` forms of the reduced test.
-  Draft `out/drafts/08f40cb0.cc` (written again from the asm; `time` declared ahead of `isChanged` gives the slots). One cause is left. Ours calls both
-  `notify` through one pseudo in `r8`: cse1 follows the branch around `traceInfo()` (a skipped block whose label has one use), and with
-  `-fno-cse-skip-blocks -fno-cse-follow-jumps` the classic gcse of `-Os` replaces the second load all the same (`GCSE: Replacing the source in insn 528
-  with reg 268`). The firmware loads the address into `r0` at both calls, so there either a second path reached the label ahead of `notify(2)` without
-  a `notify` (two uses of the label stop cse1, a missing computation stops gcse), or two computations reached it (`computing_insn` gives up). Ruled
-  out: a predicate with two constant returns (threaded before cse1), an empty `else`, a doubled test, `do { if (!isChanged) break; ... } while (0)`,
-  `do ... while (0)` around the call, a `goto` to a label behind the call.
-  Calling the second `notify` through a second name gives every instruction, but it adds a literal to the pool, so the original has one symbol.
 - `SotMostCommand::notifyUpdate` (08f41470), 18 lines: the first search loop stands before its entry (the step `at(++index)` first,
   then `first()`), and the registers follow. Tried: `for`, `while`, `for (;;)` and an outer `if`.
 - `SotWayPointTracer::removeBetween` (08f3f7e8), 4 lines: the difference is formed in r8 and copied to r11 before `dt`. Closest is a
