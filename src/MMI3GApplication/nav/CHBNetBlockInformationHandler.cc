@@ -127,6 +127,20 @@ void CHBNetBlockInformationHandler::processEvent(CHBTimerEvent &event)
     }
 }
 
+int CHBNetBlockInformationHandler::findRequest(const CHBMostChipMessage &message)
+{
+    const unsigned char &functionId = message.functionId();
+    const unsigned char &instanceId = message.instance();
+    const unsigned short &length = message.dataLength();
+    const CHBMessageStream *content = &message.data;
+    int i;
+    for (i = 0; i < m_requests.count(); i++) {
+        if (m_requests[i].matches(functionId, instanceId, length, *content))
+            break;
+    }
+    return m_requests.count() == i ? -1 : i;
+}
+
 inline int CHBMostChipMessage::isStatus() const
 {
     return opType == OPTYPE_STATUS;
