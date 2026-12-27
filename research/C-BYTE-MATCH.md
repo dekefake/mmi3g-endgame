@@ -15236,3 +15236,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`movt`, `movt`, `or`/`and` and a bare `tst` without `extu.b`** in a condition: the test sits in an inline helper that returns `int`
   (`static inline int isOutside(int sum) { return sum >= -150 || sum <= -230; }`). Written in the `if` itself, the result is a `bool` and
   gets the `extu.b`.
+- **A member load made ahead of a jump table although one arm does not use it**: code hoisting needs the load in every arm, so the odd arm has
+  an unused one. A plain unused local is deleted too early; `const int &state = object->getState();` (a reference to the returned value)
+  survives until after hoisting and leaves nothing else behind.
