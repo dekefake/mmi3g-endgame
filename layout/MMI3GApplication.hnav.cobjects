@@ -4331,6 +4331,7 @@ split src/MMI3GApplication/hb/CHBMOSTVersionBlock.cc
 split src/MMI3GApplication/hb/hbOpenTracePersistence.cc
 split src/MMI3GApplication/hb/CHBMOSTFunctionListBlock.cc
 split src/MMI3GApplication/hb/CHBDeviceBaseMessage.cc
+split src/MMI3GApplication/hb/CHBDeviceBaseReadNotification.cc
 split src/MMI3GApplication/hb/CHBTraceScopeListLoad.cc
 split src/MMI3GApplication/hb/CHBTraceScopeListSave.cc
 split src/MMI3GApplication/xaclib/xacCheckBits.c
