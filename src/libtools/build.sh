@@ -6,11 +6,8 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 fw_place mnt/ifs-root/usr/lib/libtools.so
 src=$root/src/libtools
 out=${1:?usage: build.sh <outdir> <firmware>}
-ucd=$root/.cache/src/UnicodeData-4.0.1.txt
 zlib=$root/.cache/src/zlib-1.2.2.tar.gz
 
-"$root/tools/fetch_src.sh" "$ucd" de54d68f2df927a20ea4a83dfd74a543ca7f3e3df2441576e7f6a185ec6fa217 \
-    https://www.unicode.org/Public/4.0-Update1/UnicodeData-4.0.1.txt
 "$root/tools/fetch_src.sh" "$zlib" ebb6f4ded5d95b9c4915c60b53926e4268c4ff06079a4ee15b1714df16d61881 \
     https://zlib.net/fossils/zlib-1.2.2.tar.gz \
     https://downloads.sourceforge.net/project/libpng/zlib/1.2.2/zlib-1.2.2.tar.gz
@@ -20,7 +17,7 @@ mkdir -p "$out"
 cd "$out"
 tar -xzf "$zlib"
 patch -s -d zlib-1.2.2 -p1 < "$src/zlib-1.2.2.patch"
-python3 -I "$src/norm_gen.py" "$ucd" norm_tables.c
+python3 -I "$src/norm_gen.py" "$src/UnicodeData-4.0.1.txt" norm_tables.c
 
 qnx_crt
 "${as[@]}" --isa=sh3e --defsym __PIC__=1 --defsym L_set_fpscr=1 -o _set_fpscr.o "$sdk/lib1funcs-3.4.s"
