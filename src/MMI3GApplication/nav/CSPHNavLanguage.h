@@ -185,6 +185,7 @@ public:
     void setAvailableTTSLanguages(const CNavStringList &languages) __asm__("FUN_0858595c");
     void setLanguage(const CHBString &language) __asm__("FUN_08585a58");
     void onLanguageUpdate(const CHBString &language, const int &status) __asm__("FUN_08585b78");
+    void setCurrentSpeaker(unsigned char id) __asm__("FUN_085858f0");
     void processEvent(const CNavTimerEvent &event) __asm__("FUN_08585c08");
     void setAvailableNavLanguages(const CNavSpeakerList &languages) __asm__("FUN_08585cd0");
 

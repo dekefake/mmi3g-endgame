@@ -6,7 +6,9 @@
 #include "CHBTrace.h"
 #include "CHBTimer.h"
 #include "CLocation.h"
+#include "CLocationElement.h"
 #include "CNavStateContainer.h"
+#include "CSPHNavLanguage.h"
 
 struct CManeuverDistance {
     int m_0[4];
@@ -498,8 +500,11 @@ struct CRouteCostChange {
     int m_endLatitude;
 };
 
+class CRouteCostChangeInfo;
+
 class CRouteCostDistance {
 public:
+    CRouteCostDistance &operator=(const CRouteCostChangeInfo &other) __asm__("FUN_08339140");
     int value() const __asm__("FUN_0856f780");
 
 private:
@@ -872,6 +877,65 @@ private:
     CNavStateContainer m_poiState;
 };
 
+class CNavManeuvers;
+
+class CNavByteArray {
+public:
+    const unsigned char *data() const __asm__("FUN_0807d964");
+    const unsigned char &operator[](int index) const __asm__("FUN_08085ec0");
+    const int &count() const { return m_count; }
+    unsigned int size() const { return m_size; }
+
+private:
+    int m_count;
+    int m_4[3];
+    unsigned int m_size;
+};
+
+class CNavByteList {
+public:
+    CNavByteList();
+    ~CNavByteList();
+    CNavByteList &operator=(const CNavByteArray &other) __asm__("FUN_08086194");
+    const unsigned char &at(int index) const __asm__("FUN_08085ef4");
+    void append(const unsigned char &value) __asm__("FUN_08066ae0");
+    int count() const { return m_count; }
+
+private:
+    int m_count;
+    int m_4[3];
+};
+
+struct CNavTestRoute {
+    int m_0;
+};
+
+struct CNavManeuverData {
+    int m_0;
+};
+
+class CRouteCostChangeInfo {
+public:
+    CHBString toString() const __asm__("FUN_08338c9c");
+
+private:
+    int m_0[7];
+};
+
+struct CRouteBlocks {
+    int m_count;
+};
+
+struct CNavMatchResult {
+    CNavMatchResult();
+    ~CNavMatchResult();
+
+    int m_0[2];
+    CTransformDescription m_location;
+    int m_40[16];
+    CNavByteList m_states;
+};
+
 class CNavVoiceCtrl {
 public:
     void trigger(const CHBString &command, int priority) __asm__("FUN_08105d9c");
@@ -879,10 +943,192 @@ public:
         __asm__("FUN_08106448");
     int send(CNavVoiceListener *listener, const CHBString &command) __asm__("FUN_08105fb0");
     int routeStatus() const { return m_routeStatus; }
+    const int &guidanceState(int &status) const
+    {
+        status = m_guidanceStateStatus;
+        return m_guidanceState;
+    }
+    const unsigned int &timeToDestination(int &status) const
+    {
+        status = m_timeToDestinationStatus;
+        return m_timeToDestination;
+    }
+    const CLocation &details(int &status) const
+    {
+        status = m_detailsStatus;
+        return m_details;
+    }
+    const int &isRrdActive(int &status) const
+    {
+        status = m_rrdActiveStatus;
+        return m_isRrdActive;
+    }
+    const int &isBlockActive(int &status) const
+    {
+        status = m_blockActiveStatus;
+        return m_isBlockActive;
+    }
+    const int &testCommand(int &status) const
+    {
+        status = m_testCommandStatus;
+        return m_testCommand;
+    }
+    const CNavTestRoute &testRoute(int &status) const
+    {
+        status = m_testRouteStatus;
+        return m_testRoute;
+    }
+    const CNavByteArray &maneuverDescriptor(int &status) const
+    {
+        status = m_maneuverDescriptorStatus;
+        return m_maneuverDescriptor;
+    }
+    const int &audioRequest(int &status) const
+    {
+        status = m_audioRequestStatus;
+        return m_audioRequest;
+    }
+    const CNavSpeakerList &speakers(int &status) const
+    {
+        status = m_speakersStatus;
+        return m_speakers;
+    }
+    const unsigned char &speakerId(int &status) const
+    {
+        status = m_speakerIdStatus;
+        return m_speakerId;
+    }
+    const CNavManeuvers &maneuvers(int &status) const
+    {
+        status = m_maneuversStatus;
+        return reinterpret_cast<const CNavManeuvers &>(m_maneuvers);
+    }
+    const int &languageLoadProgress(int &status) const
+    {
+        status = m_languageLoadProgressStatus;
+        return m_languageLoadProgress;
+    }
+    const int &languageLoadState(int &status) const
+    {
+        status = m_languageLoadStateStatus;
+        return m_languageLoadState;
+    }
+    const CRouteCostList &calculatedRoute(int &status) const
+    {
+        status = m_routeStatus;
+        return m_calculatedRoute;
+    }
+    const CRouteCostList &previousRoute(int &status) const
+    {
+        status = m_previousRouteStatus;
+        return m_previousRoute;
+    }
+    const CRouteCostChangeInfo &rerouteInformation(int &status) const
+    {
+        status = m_rerouteStatus;
+        return m_rerouteInformation;
+    }
+    const CRouteBlocks &blocks(int &status) const
+    {
+        status = m_blocksStatus;
+        return m_blocks;
+    }
+    int testPositionStatus() const { return m_testPositionStatus; }
+    int abbreviationStatus() const { return m_abbreviationStatus; }
+    int responseStatus() const { return m_responseStatus; }
+    int countryCode() const { return m_countryCode; }
+    const CHBString &abbreviation() const { return m_abbreviation; }
+    int matchLocationStatus() const { return m_matchLocationStatus; }
+    int matchCardStatus() const { return m_matchCardStatus; }
+    int matchStatesStatus() const { return m_matchStatesStatus; }
+    unsigned char matchCardId() const { return m_matchCardId; }
+    const CLocation &matchLocation() const { return m_matchLocation; }
+    const CNavByteArray &matchStates() const { return m_matchStates; }
 
 private:
-    char m_0[5008];
+    char m_0[104];
+    int m_audioRequest;
+    char m_108[32];
+    int m_testCommand;
+    CNavTestRoute m_testRoute;
+    char m_148[164];
+    CNavSpeakerList m_speakers;
+    char m_356[4];
+    unsigned char m_speakerId;
+    char m_361[3];
+    int m_languageLoadState;
+    int m_languageLoadProgress;
+    char m_372[40];
+    int m_isBlockActive;
+    char m_416[152];
+    CNavManeuverData m_maneuvers;
+    char m_572[68];
+    CNavByteArray m_maneuverDescriptor;
+    char m_660[4];
+    CRouteCostChangeInfo m_rerouteInformation;
+    char m_692[4];
+    int m_guidanceState;
+    char m_700[32];
+    unsigned int m_timeToDestination;
+    char m_736[16];
+    int m_isRrdActive;
+    char m_756[1568];
+    CRouteBlocks m_blocks;
+    char m_2328[756];
+    CRouteCostList m_previousRoute;
+    CRouteCostList m_calculatedRoute;
+    char m_3844[956];
+    int m_guidanceStateStatus;
+    char m_4804[32];
+    int m_audioRequestStatus;
+    char m_4840[16];
+    int m_blockActiveStatus;
+    char m_4860[60];
+    int m_languageLoadProgressStatus;
+    int m_languageLoadStateStatus;
+    char m_4928[8];
+    int m_rrdActiveStatus;
+    char m_4940[16];
+    int m_testCommandStatus;
+    int m_testPositionStatus;
+    int m_testRouteStatus;
+    int m_speakerIdStatus;
+    char m_4972[20];
+    int m_rerouteStatus;
+    int m_maneuverDescriptorStatus;
+    char m_5000[8];
     int m_routeStatus;
+    char m_5012[4];
+    int m_blocksStatus;
+    char m_5020[12];
+    int m_speakersStatus;
+    char m_5036[4];
+    int m_previousRouteStatus;
+    char m_5044[24];
+    int m_timeToDestinationStatus;
+    char m_5072[4];
+    int m_maneuversStatus;
+    char m_5080[56];
+    int m_detailsStatus;
+    char m_5140[60];
+    int m_abbreviationStatus;
+    char m_5204[8];
+    int m_responseStatus;
+    char m_5216[16];
+    int m_matchLocationStatus;
+    int m_matchCardStatus;
+    int m_matchStatesStatus;
+    char m_5244[40];
+    int m_countryCode;
+    char m_5288[4];
+    CHBString m_abbreviation;
+    char m_5296[144];
+    CLocation m_details;
+    char m_5472[268];
+    unsigned char m_matchCardId;
+    char m_5741[3];
+    CLocation m_matchLocation;
+    CNavByteArray m_matchStates;
 };
 
 struct CNavSpellerQuery {
@@ -916,6 +1162,9 @@ public:
     void liRestoreStateCalled() __asm__("FUN_085a7318");
     void poiRestoreStateCalled() __asm__("FUN_085a4e38");
     void trigger() __asm__("FUN_085a71f0");
+    void onLocationTransformed() __asm__("FUN_085a7440");
+    void onDetails() __asm__("FUN_085a763c");
+    void onAbbreviation() __asm__("FUN_085a6054");
     void setQueryState(int state) { m_query.m_state = state; }
     int &queryState() { return m_query.m_state; }
     void setCurrentDetail(const CLocation &detail) { m_currentDetail = detail; }
@@ -924,9 +1173,14 @@ public:
     CNavSpellerQuery m_query;
     int m_isLiUpdated;
     int m_isZipCodeExpanded;
-    char m_248[24];
+    int m_isAbbreviationMissing;
+    CHBString m_country;
+    CHBString m_countryAbbreviation;
+    int m_260;
+    CHBString m_requestedAbbreviation;
+    unsigned short m_countryCode;
     int m_isTransformNeeded;
-    int m_276;
+    CHBString m_town;
     int m_corridor;
     int m_length;
     CNavStateContainer m_state;
@@ -944,7 +1198,16 @@ public:
     int m_hasPosition;
     CNavPosition m_position;
     CLocation m_transformDetail;
-    char m_520[184];
+    CLocation m_transformedLocation;
+    char m_552[32];
+    CLocation m_detailsLocation;
+    char m_616[4];
+    int m_hasInternalData;
+    CLocationElement m_internalData;
+    char m_644[4];
+    int m_hasGeoPosition;
+    CLocationElement m_geoPosition;
+    char m_672[32];
     CLocation m_currentDetail;
     CLocation m_location;
     int m_criterion;
@@ -975,6 +1238,8 @@ private:
 class CNavPoiNotifier {
 public:
     void onValueList() __asm__("FUN_08592f28");
+    void startQueuedRequest(int state) __asm__("FUN_08592b78");
+    void updateCalculatedInfo() __asm__("FUN_085930f0");
 
 private:
     int m_0;
@@ -996,8 +1261,8 @@ public:
     virtual void vf14();
     virtual void vf18();
     virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
+    virtual void updateLanguageLoadProgress(int progress);
+    virtual void updateLanguageLoadState(const int &state);
     virtual void vf28();
     virtual void vf2c();
     virtual void vf30();
@@ -1018,7 +1283,7 @@ public:
     virtual void vf6c();
     virtual void updateManeuverPois(const CNavManeuverPois &pois);
     virtual void vf74();
-    virtual void vf78();
+    virtual void setRgBlockActive(int isActive);
     virtual void vf7c();
     virtual void vf80();
     virtual void vf84();
@@ -1026,8 +1291,8 @@ public:
     virtual void vf8c();
     virtual void vf90();
     virtual void vf94();
-    virtual void vf98();
-    virtual void vf9c();
+    virtual void updateRgiString(const CNavByteList &bytes);
+    virtual void requestAudio(int request);
     virtual void vfa0();
     virtual void vfa4();
     virtual void vfa8();
@@ -1167,7 +1432,7 @@ public:
     virtual void vf2a8();
     virtual void vf2ac();
     virtual void vf2b0();
-    virtual void vf2b4();
+    virtual void responseLiTryBestMatch(const unsigned char &cardId, const CNavMatchResult &result);
     virtual void vf2b8();
     virtual void vf2bc();
     virtual void vf2c0();
@@ -1193,7 +1458,7 @@ private:
     char m_4[1896];
 };
 
-class CNavManeuvers;
+class CNavAppEvent;
 struct CNavSignEntry;
 template <class T> class CHBList;
 
@@ -1243,6 +1508,9 @@ public:
                                           const CHBString &title) __asm__("FUN_08573e28");
     void requestDmLastDestinationsAdd(const CDestinationDescription &description,
                                       const CHBString &title) __asm__("FUN_08573f18");
+    void processEventNavDevCtrl(const CNavAppEvent &event) __asm__("FUN_08579d7c");
+    void onTestRoute(const CNavTestRoute &route, const int &status) __asm__("FUN_08574580");
+    int requestTimeUpdate(int &isSent) __asm__("FUN_0856ff20");
     void sendAclineFromQueue() __asm__("FUN_08574a08");
     void onTurnListChange(const CTurnList &turns) __asm__("FUN_08574d44");
     void sendSetRgCalculatedRoutes(const CCalculatedRouteList &routes) __asm__("FUN_08574e28");
@@ -1286,7 +1554,8 @@ private:
     char m_2044[280];
     CNavDevCtrl *m_device;
     CNavVoiceCtrl *m_voice;
-    char m_2332[212];
+    char m_2332[20];
+    CSPHNavLanguage m_language;
     unsigned int m_indexOfStartedDestination;
     CRouteDescription m_route;
     int m_2688;
@@ -1327,7 +1596,8 @@ private:
     int m_timeToDestination;
     int m_airDistanceToDestination;
     int m_signCount;
-    char m_4904[12];
+    char m_4904[8];
+    int m_4912;
     CNavJobQueue *m_jobQueue;
     unsigned int m_maximumSatelliteTime;
     int m_satelliteTime;
@@ -1339,7 +1609,7 @@ private:
     int m_isPoiListEnabled;
     int m_isPoiListDisabled;
     int m_6252;
-    int m_routeOptionsState;
+    unsigned int m_routeOptionsState;
     int m_selectionCriterion;
     CHBStringQueue m_aclineQueue;
     CHBTimer m_aclineTimer;
