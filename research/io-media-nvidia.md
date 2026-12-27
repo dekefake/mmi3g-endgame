@@ -1917,14 +1917,6 @@ they wait for a separate agent with a fresh approach.
   `-fno-cse-skip-blocks` with the pair's neighbour in its own `t`/`l`. The blk 2 arm's `0x100` sits in r8, loaded
   after the flag load that regrename also put in r8, so sched2 can't hoist it: `register int k asm("r8")` set after
   the flag is read into its own local. A plain `k` set there takes r4; set before the load, sched2 hoists it.
-- Parked in `park/`: **Hard-parked.** Rounds h2, h3, h4, h6, h7, h8, h10, hp12. `nv_h264_dpb_store.cc` (`FUN_081de5e0`: d+0x15fc base kept in r12; the original
-  computes it for the non-field `d->cur` test and reuses it (r12) after the full/bump loop for `out_idx` and `cur`,
-  ours reads `d->cur` r0-indexed there; h3: without the `__builtin_expect` on the field-pair call the flow and
-  size match but the r12 save is missing (223 halfwords, all shifted); `cur` locals per block and the `-f` sweep
-  don't make the base),
-  hp12: without the field-path `__builtin_expect`, 262 to 246 ld.py lines.
-  neon5: draft at 177/384; ruled out local `cur` pointer, member `d->cur` sub-struct at `+0x15fc`, and moving
-  `d->cur` loads around the full/bump loop (all >= 177/384).
 - The top-right test 0x81e1e20 (`nv_h264_ctx_nbr_cr.cc`) needed the availability test written
   out per branch with its own locals, so cross-jumping merges only the `sts macl` tail; so did its luma twin
   0x81e1620 (`nv_h264_ctx_nbr_tr.cc`, with the `blk <= 4` sibcall expected true). Seven untried functions are left in asm.
