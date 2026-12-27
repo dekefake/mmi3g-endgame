@@ -175,11 +175,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   between them): 61 of 304. With the wrong-format error before the "not a buffer" error (nested `else` arms) everything
   up to `snprintf` matches; left is `if (sendCommand(mdc) == 0) ret = 0;`, which ours if-converts (`subc`/`not`/`and`)
   and the original branches around (loop and `switch` forms, a second assignment, `-fno-if-conversion` tried).
-  `addFiledefs`
-  (0x80547e8, `CInLVM_addFiledefs.cc`): 463 of 538, same
-  flow; the original keeps the 0x400 constant out of the pending-list loop and spills four address pointers
-  to a 0x990 frame, where loop.c hoists the 0x400 in ours (0x99c frame); block-scope and function-scope
-  buffers lay out the same. `processInput` (0x80555c8, `CInLVM_processInput.cc`, needs `<sys/select.h>`): 623 of
+  `processInput` (0x80555c8, `CInLVM_processInput.cc`, needs `<sys/select.h>`): 623 of
   640 on a first draft with the `fgets` result kept for the `mFile = 0` store and the codes as one `switch`
   (200-206, 210, 300, 301); the original places the `fgets` failure block out of line and keeps `this`, the 1 and
   the 0 in r12/r11/r13.
