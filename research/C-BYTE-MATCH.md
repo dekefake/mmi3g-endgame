@@ -14246,3 +14246,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`CGTmcMsgQueueManager`).
 - **Check the return type of every callee declared in a header, not only in the draft**: `jsr @r0` on a call whose result is dropped means the callee
   returns a value (`CTmcDetailsQueue::send`: `requestDetails` returned the result of its own `send`).
+- **A register that a condition proved zero is stored where the source would say `= 0`**: the source used that variable itself (`(int)data` in the
+  `else` of `if (data)`); a plain zero takes the constant's register (`xacFillCenterTables`).
+- **A frame pointer copy (or another free instruction) that fills the delay slot of a call where ours has an argument load**: try `const` on the callee
+  (`CWhereAmI::describeAhead`).

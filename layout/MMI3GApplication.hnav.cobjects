@@ -10822,6 +10822,7 @@ split src/MMI3GApplication/xaclib/xacEncodeUtf8.c
 split src/MMI3GApplication/xaclib/xacIsLand.cc
 split src/MMI3GApplication/xaclib/xacReadTmcService.c
 split src/MMI3GApplication/xaclib/xacReadTmcLocationName.c
+split src/MMI3GApplication/xaclib/xacFillCenterTables.c
 split src/MMI3GApplication/mapviewer/CGMapStyleTrail.cc
 split src/MMI3GApplication/mapviewer/CGNamingTexturedInitializer.cc
 split src/MMI3GApplication/mapviewer/CGNamingText.cc
@@ -11602,6 +11603,7 @@ split src/MMI3GApplication/nav/CGyroKalman_store.cc
 split src/MMI3GApplication/nav/CRGJunctionTurn_clear.cc
 split src/MMI3GApplication/nav/CRGManeuverCalc_entryLanes.cc
 split src/MMI3GApplication/nav/CRGManeuver_ctor.cc
+split src/MMI3GApplication/nav/CWhereAmI_ahead.cc
 split src/MMI3GApplication/dtcp/CGDSPSinkDTCPExchange_constructor.cc
 split src/MMI3GApplication/most/CHBFunctionMethodUnclassified_startAck.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_resolve.cc

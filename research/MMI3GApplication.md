@@ -3737,13 +3737,6 @@ Parked functions, with the best attempt and what was ruled out:
   Global allocates the stream first (r12), then the tied pair: the first takes r13, the second steals r11 from the local that
   held the constructor's address. Also ruled out: a stream reference or pointer local, early returns, nested `if`s, inline
   helpers taking the object or the stream (their copies of `this` are merged back into the parameter's pseudo). One `__asm__ volatile ("");` at the top gives the registers (size 2424, `this` 2352) but keeps the prologue out of the body (14 lines); an asm use of the size and `CNetworkLong(size)` change the code. Draft `out/drafts/08204798.cc`.
-- Parked `0820f8e0` (`CWhereAmI::describeAhead`): the direction byte is loaded before the frame pointer is set and the latter fills the
-  delay slot, ours the other way round. `findNextIntersection` is void with an `int` direction; accessors, `const` and `volatile`
-  reads, parameter types and flags ruled out.
-  With `int direction = oppositeDirection(...)` as a local before the call the registers are right and only that order is left.
-  In sched2 the frame pointer copy and the byte load become ready in the same cycle after the `pr` push and ours issues the
-  copy first; the load depends on the pushes (not unchanging). Ruled out: a `const` field view of the candidate, `const` block and
-  position parameters, a `const` local for the byte or the direction.
 - Parked `082028e8` (`CGrmRouteGuidance::check`): with `-fno-gcse` and "start requested and already running" as an `if` before the
   `switch`, only a second `request == 1` test is left over; the firmware jumps past it. With gcse `this + 24` is shared and the
   registers change. The plain `switch` has the right length and the arms in the wrong order.
@@ -3880,7 +3873,7 @@ Lines that differ in the best draft are in brackets.
   `082721cc` (19), `08272548` (15, `xacPreviousOffset`: only registers; `next` gets a caller-saved register ahead of the two pointers of the inlined block index reader, more references to those pointers give `r8` as in the firmware), `08285f40` (26).
 - `08271034` (`xacInitBlockScan`, 23 of 94 with `-fno-gcse`, 27 without): the firmware builds the result in `r1` and copies it to `r0` at the end; ours goes
   to `r0` or stays in a register from the first test. Ruled out: one result variable, early returns, an inline helper with returns.
-- Further off: `08278004` (36), `0827e98c` (10, `xacFillCenterTables`: complete with `parts & 1` taken in front of the version; the address of `m_version` is computed too early, all store orders tried), `082725ec` (2, `xacOppositeNode`: complete with `__builtin_expect(kind != 0xc000, 0)` on the error branch, a separate variable for the 14-bit target and `twice = target * 2` ahead of the block lookup; the test of `next` is scheduled in front of the load of the flag byte; statement orders, types, inline readers and the flags ruled out), `0827be2c` (71, `xacNextLayerVector`: complete in C, position and index swap r10 and r11 and the inner loop takes other registers; a separate loop counter gives r10 but loses r11; declaration order and flags change nothing).
+- Further off: `08278004` (36), `082725ec` (2, `xacOppositeNode`: complete with `__builtin_expect(kind != 0xc000, 0)` on the error branch, a separate variable for the 14-bit target and `twice = target * 2` ahead of the block lookup; the test of `next` is scheduled in front of the load of the flag byte; statement orders, types, inline readers and the flags ruled out), `0827be2c` (71, `xacNextLayerVector`: complete in C, position and index swap r10 and r11 and the inner loop takes other registers; a separate loop counter gives r10 but loses r11; declaration order and flags change nothing).
 
 ## Navigation functions 0x829-0x82b (`nav/`)
 
