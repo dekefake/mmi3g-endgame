@@ -3267,8 +3267,6 @@ Parked:
   - `08fa60cc` (`CGSwdlIpcWorker::init`): ours hoists the `CHBTrace` destructor address of the last two exits into `r12`, the
     firmware loads it at each exit. Ruled out: `else if`, no early returns, inverted tests, a scoped block, event and result
     locals, `-fno-gcse`, `-fno-gcse-lm`, `-fno-cse-follow-jumps`, with and without the aliasing and rerun-cse flags.
-  - `08fa524c` (`CHBIpcBase::diagParser`): two instructions in the null exit are swapped (`*code = 0` against `mov r14,r4`).
-    Ruled out: `code` as reference and as other byte types, the result type, `return *code = 0`, a zero local.
   - `08f91080` (`CSGExternalMediaPlayerDevCtrl::devctl`, a switch over the client request codes): all but one pair matches: the
     code argument of `eventName(command->m_code)` loads before `mov r8,r4`, ours after. Ruled out: locals, `const` and
     reference parameters, `volatile`, enum/struct arguments, free function, inline getters.
@@ -5039,8 +5037,8 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0924e6ec` `CGdbRouteTileAccessor::findPosition`: same 1085 instructions and frame (1884 bytes), only the scratch
   registers of reloads rotate, as `r5` is never picked in ours. `const unsigned vectorIndex` makes the count exact. Ruled out: about 4000
   combinations of const locals, expression forms and declaration order.
-- `09242efc` `scanAdditionalData` (11) and `09243340` `createAlphaStream` (23): register order; ruled out 41 flags and const
-  parameters and locals on the second.
+- `09243340` `createAlphaStream` (23): register order; ruled out 41 flags and const
+  parameters and locals.
 - `09245aa0` `initializeGdbClient` (gdb client factories): the addresses of `operator new` and the trace info swap `r9`/`r10`. Ruled out:
   10 forms, 41 flags, const locals. Its atlas, lit and terrain siblings match.
 - `09246434` `CGLoader::startLoadJob` (17): `status` stays in `r5`, the firmware's in `r0`; `CHeapSingleFileJob *const job` is best.
@@ -5092,8 +5090,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   register allocation. Ruled out: early return or nested tests, const parameters, index and element types, `goto` out of the loop, every single flag.
 - `09292df8` (`CGMapNameStreetSign` slot 22, `show`): one swap, the original loads the context argument before the
   reference to the source. Ruled out: a named offset, late or `const` references, all flag sets.
-- `092a1980` (text decoding): only the delay slot of the UTF-8 test differs, the original stores the zero there and
-  loads the Latin flag later. Ruled out: early returns, inline helpers, `const` parameters, all flag sets.
 - `092aa284` (`CG3DGLModel::updateOutlines`): everything matches except the two copies of an edge's end points: ours keep their frame
   addresses in `r8`/`r9` across both branches, the firmware keeps `removeOutline` there and forms the addresses at each use. Ruled out:
   a struct, an array, references, by-value helpers, temporaries, scopes, all cse flags.

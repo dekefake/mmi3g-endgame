@@ -41,6 +41,8 @@ typedef CHBColorStream *(*CreateColor)(CHBXimBitmapImplementation *bitmap);
 extern CHBMutexSemaphore creatorMutex __asm__("d_09d836e0");
 extern CHBCreatorList<CreateMask> maskCreators __asm__("d_09d836b0");
 extern CHBCreatorList<CreateColor> colorCreators __asm__("d_09d836d0");
+extern const CHBTraceInfo traceScanAdditionalData __asm__("d_09d836e8");
+extern const char sInvalidAdditionalData[] __asm__("s_099f029c");
 extern const CHBTraceInfo traceCreateMaskStream __asm__("d_09d836f4");
 extern const CHBTraceInfo traceCreateColorStream __asm__("d_09d8370c");
 extern const char sNoMaskStreamDriverFound[] __asm__("s_099f02c4");
@@ -146,6 +148,28 @@ int CHBXimBitmapImplementation::alphaStreamType() const
             type = lookUp(3, alpha4Ids, alpha4Types, m_alphaCompression);
     }
     return type;
+}
+
+void CHBXimBitmapImplementation::scanAdditionalData()
+{
+    CHBTrace trace(&traceScanAdditionalData);
+    const unsigned *data = m_additionalData;
+    if (data) {
+        unsigned rest = *data;
+        data++;
+        const unsigned *entry = data;
+        while (rest) {
+            unsigned id = entry[0];
+            unsigned size = entry[1];
+            if (((id == 0) | (size <= 3)) != 0) {
+                trace.warning(sInvalidAdditionalData);
+                break;
+            }
+            processAdditionalData(id, size - 4, entry + 2);
+            entry += size / 4;
+            rest -= size;
+        }
+    }
 }
 
 CHBXimBitmapImplementation *CHBXimBitmapImplementation::create(const void *data)
