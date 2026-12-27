@@ -1903,6 +1903,7 @@
 081e0280 src/io-media-nvidia/nv_h264_dpb_output.cc
 081e0340 src/io-media-nvidia/nv_h264_dpb_teardown.cc
 081e0560 src/io-media-nvidia/nv_h264_ctx_pic.cc
+081e0780 src/io-media-nvidia/nv_h264_ctx_set_pic.cc
 081e08e0 src/io-media-nvidia/nv_h264_ctx_mb.cc
 081e0a00 src/io-media-nvidia/nv_h264_intra4x4_mode.cc
 081e0e80 src/io-media-nvidia/nv_h264_intra4x4_mode_mbaff.cc

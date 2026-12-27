@@ -1954,7 +1954,7 @@ they wait for a separate agent with a fresh approach.
   hp12: without the field-path `__builtin_expect`, 262 to 246 ld.py lines.
   neon5: draft at 177/384; ruled out local `cur` pointer, member `d->cur` sub-struct at `+0x15fc`, and moving
   `d->cur` loads around the full/bump loop (all >= 177/384).
-  **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m12. `nv_h264_ctx_set_pic.cc` (`FUN_081e0780`). The top-right test 0x81e1e20 (`nv_h264_ctx_nbr_cr.cc`) needed the availability test written
+- The top-right test 0x81e1e20 (`nv_h264_ctx_nbr_cr.cc`) needed the availability test written
   out per branch with its own locals, so cross-jumping merges only the `sts macl` tail; so did its luma twin
   0x81e1620 (`nv_h264_ctx_nbr_tr.cc`, with the `blk <= 4` sibcall expected true). Seven untried functions are left in asm.
 - `nv_h264_ctx_skip_mv.cc` (0x81e2880, P-skip motion): `nb_a` is `void`, an `int r = 0` is stored through `*ref`
