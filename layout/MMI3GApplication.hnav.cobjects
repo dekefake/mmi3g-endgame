@@ -10283,6 +10283,7 @@ split src/MMI3GApplication/terrain/CSoarTerrain.cc
 split src/MMI3GApplication/terrain/CSoarTerrainAccessor.cc
 split src/MMI3GApplication/terrain/CSoarTerrain_loading.cc
 split src/MMI3GApplication/terrain/CSoarTerrainContainer.cc
+split src/MMI3GApplication/terrain/CSoarTerrainHeader_ctor.cc
 split src/MMI3GApplication/terrain/CSoarTerrain_initialize.cc
 split src/MMI3GApplication/orion/CBitBitDecompression.cc
 split src/MMI3GApplication/orion/CBitPlainDecompression.cc

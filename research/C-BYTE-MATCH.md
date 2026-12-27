@@ -13592,3 +13592,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - The same goes for constructors: a store that the firmware puts ahead of its neighbours in scheduling order, with a store of the same struct
   after it, is a member of a base class or a member with its own constructor. `-fsched-verbose=6` in the cflags with `-da` lists the
   dependences in `*.sched2`.
+- **`mov rT,r2; add #64,r2; ... mov.l rN,@(0,r2)` for the zeroes of a member struct past offset 60, next to a double store**: the fields are
+  assigned one by one through `this` (no reference, no inline helper), and the double is assigned between them. The place of the double among
+  the assignments decides whether its address register is reused (`CSoarTerrainHeader` constructor).
