@@ -3239,16 +3239,6 @@ Parked:
     `mov.l @(16,r14),r13`), and `-fno-cse-follow-jumps` leaves 3 lines (`mov #0,r13` vs `mov.l @(16,r14),r13`). Also ruled
     out: `for (i = result; ...)`, `while`/`do-while`, `signed char`/`char` result, separate `unsigned i` per loop,
     `-fno-cse-skip-blocks`, `-fweb`, `-fno-cprop-registers`, `-frerun-cse-after-loop`.
-  - `08521f3e` (`dataSetChecksum(data, size)`): sum of the bytes, every second one times 13; the toggled flag and the next
-    pointer are computed at the top and copied at the bottom, with the sum in `r7`; ours updates them in place with the
-    sum in `r0`. Ruled out: old/new flag locals, `for` steps, `bool`/`int` flag, conditional expression, `switch`.
-    Retry: the firmware carries the old flag (`r1`) and the read pointer (`r2`, post-increment) over the back edge and keeps
-    the new flag (`r6`) and the new pointer (`r3`, a copy of `r2`) only inside one iteration. `const char *cur = p++; int was
-    = even; even = 1 ^ even; if (was) sum += *cur; else ...` is nearest (sum in `r7`, 13 in `r4`, both arms and the bottom
-    copy right) but keeps `even` and `p` as the carried pair, three instructions longer. Ruled out: `value = *p++` with a
-    `was` copy in every statement order, `next`/`nextEven` locals assigned at the bottom (while, do-while on `next`, for),
-    the copies inside the loop condition or the for step, `!`, `^= 1`, `1 -`, `== 0` flips, `unsigned char` flag,
-    `sum = sum + value` and `value * 13 + sum` operand orders.
 
 ## HDD manager, wave player, time and map view (0x08530000-0x0855ffff, `hdd/CHddMgr*`, `waveplayer/`, `ndr/`, `tmc/`, `mapviewer/`, `iconrenderer/`)
 

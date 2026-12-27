@@ -13623,3 +13623,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   spoils the reuse in a destructor's `this`. `grep GCSE: x.ii.08.gcse` shows which insns were shared (`CRemoteAccessDevImpl_logDevInfoEvent.cc`).
 - **`mov #0,r1` after the address add of a far store** (`mov r8,r2; add #64,r2; mov #0,r1; mov.l r1,@(20,r2)`): the store goes through a
   cast lvalue (`reinterpret_cast<int &>(m_pending) = 0`); a plain member store loads the zero first.
+- **New values computed at the top of a loop and copied over the old ones at the bottom** (`mov.b @r2+,r0; mov r2,r3; xor r1,r6 ... mov r6,r1`), or a load
+  ahead of a test that both arms use: 3.4 `-Os` runs code hoisting instead of PRE and moves an expression both arms compute ahead of the branch.
+  Write the load and the step in each arm (`if (even) { sum += *p; p++; } else sum += *p++ * 13;`), not locals ahead of the `if`
+  (`persistence/dataSetChecksum.cc`).
