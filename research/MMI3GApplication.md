@@ -4766,7 +4766,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   - `08efa114` (`CLim` constructor): the address of the sender is formed before the size argument is loaded in the firmware. Ruled out: casts,
     inline function for the size, assignments in the body. With the size read through an inline that returns the configuration's address and
     an `int` parameter the order is right, but the `extu.w` is gone.
-  - `08efa6c4` (`CLim::work`): everything matches except one swapped pair in the ready message: the firmware loads `=navQueue_commit` before the store of the queue pointer `mov.l r8,@(4,r9)`, ours after it. Ruled out: every order of the three stores, inline fill/constructor/commit helpers, reference and named-pointer forms, struct assignment, `__builtin_expect`.
   - `08ef5340` (`mostReadTexts` of mmi_most_strlist), 392 against 390: reload registers rotate. `!iterator->m_current` through an inline
     helper with an `if` for the first use gives the right size and the separate zero of the first stores, with that zero in r2 for r0. Ruled out:
     2600 orders of the first statements, 0 or the length for the two sizes.

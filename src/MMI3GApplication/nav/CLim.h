@@ -648,6 +648,8 @@ public:
     void cancelJob(SLwtStatus *status) __asm__("FUN_08efa4bc");
     void handleLwtStatus() __asm__("FUN_08efa508");
     int work() __asm__("FUN_08efa6c4");
+    const int &isWaiting() const { return m_isWaiting; }
+    const int &isMediumNeeded() const { return m_isMediumNeeded; }
     void cancelRequest(unsigned number, int type) __asm__("FUN_08efa7a4");
     void emptyLwtRequestQueue(int isCanceling) __asm__("FUN_08efa83c");
     void emptyRequestQueue(int isCanceling) __asm__("FUN_08efa90c");
@@ -690,7 +692,7 @@ private:
 
 int sendLimRequest(const SLimRequest *request) __asm__("FUN_09393f04");
 extern SLimTrace limTrace __asm__("d_09d46a54");
-extern SLaneConfig laneConfig __asm__("d_098749e8");
+extern const SLaneConfig laneConfig __asm__("d_098749e8");
 
 void navTrace(SLimTrace *trace, int level, const char *format, ...) __asm__("FUN_08f060a4");
 int navQueue_count(const SNavDataQueue *queue) __asm__("FUN_081fb74a");
