@@ -20,7 +20,7 @@ def drop_bound_literals(text, syms):
     def drop(m):
         free = [n for n in re.findall(r"^(\.LC\d+):", m.group(0), re.M) if n not in syms]
         return m.group(0) if free else ""
-    return re.sub(r"^\t\.section\t\.rodata\n(?:(?!\t\.section\t).*\n)*", drop, text, flags=re.M)
+    return re.sub(r"^\t\.section\t\.rodata\b[^\n]*\n(?:(?!\t\.section\t).*\n)*", drop, text, flags=re.M)
 
 
 def main():
