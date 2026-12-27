@@ -15245,3 +15245,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   the members.
 - **`first || second` on two `int` locals tested with two branches instead of `or`**: `fold` merges the two tests when both are plain operands;
   an inline helper (`static inline int isEither(const int &first, const int &second)`) keeps them apart.
+- **A big `switch` with many empty cases that each have their own compare**: `return 0;` in every empty case, the assertion in `default`
+  without a `return`, and one `return 0;` behind the switch. To get the case list, simulate the compare tree of the listing for every value.

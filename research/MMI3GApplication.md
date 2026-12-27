@@ -2693,11 +2693,13 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     too: an inline returning the value as `int` or `unsigned char`, a `const int` narrowing helper, a value local read
     through `const int &` (keeps the `mov #0`, copies the byte from a register), a wrapper struct, a `volatile` byte,
     an inline `set` wrapper, and the arguments written in the call (8 bytes shorter).
-  - `087e0eb4` (constructor): the base constructors, vtables, initialiser list and the calls match; the original keeps
-    the `0x4fc` member base in `r11` from the initialiser list to the timers and loads `0x47c` again at the fourth
-    assert, ours loads `0x4fc` again at the fifth. Needs `-fcheck-new`; `if (!x) if (!x) assert` on the second or third
-    assert ends the cse path there. Ruled out: doubled tests on every assert and timer, `-fno-gcse`, branches in the
-    initialisers.
+  - `087e0eb4` (constructor): written out completely with the header's names, all statements agree (570 of 578 words, 18 differ
+    without register names, `-fcheck-new`). Only cse's sharing of `this + N` differs: the firmware computes `0x47c` again at the
+    fourth assert and the client bases again after the asserts, but keeps `0x43c` and `0x4fc` from the initialiser list, the latter up
+    to the fourth `new` (ten branches after the first assert, the cse path limit). Plain asserts share everything. A doubled
+    test on the fifth or sixth assert (`if (!x) if (!x)`) gives all of it but the fresh `0x47c`; on the second or third it gives
+    `0x47c` and a fresh `0x4fc` too. Ruled out: six assert forms on every one and every pair of asserts, eleven forms of the
+    fourth, the flags, `-fno-gcse`, branches in the initialisers.
   - `087e31e4` (waveband info, 10 of 218): only `isEnabled` and the list append address swap `r12`/`r13`. Both have five
     uses; ours gives the append address the shorter life by one instruction (the `1000` load between the two sets).
     Ruled out: field orders, `stub` or the list bound earlier, per-band references.
@@ -3252,7 +3254,8 @@ Parked:
   exit labels) with a string class as `YYSTYPE`, `YYFLAG` 32768 and `yysetstate`; 47 lines left in two places. The jump to `yysetstate`
   takes its delay slot from the target (ours from the block before), and in the stack growth the firmware leaves `r8` free, so
   `memcpy`'s address gets no register. Ruled out: `yyfree_stacks`, `yynerrs`, loop notes, `__builtin_memcpy`, forms of `alloca`,
-  declaration orders, 38 flags.
+  declaration orders, 38 flags, the `alloca` size held in
+  `yyn`, `yylen`, `yychar1` or `yystate`, the test of `alloca` turned round.
 
 ## Round mmi-hmi902 (0x9020000-0x904ffff: infotainment recorder client, resource manager, sync sources; `irc/`, `most/`)
 
@@ -3827,9 +3830,6 @@ Differences are the number of instructions of the best draft that differ.
   - `08d8da38` (`CGNavDevRTGetChildsCommand::processMessage`): 257 of 257, only the block order differs. The firmware puts the
     `return 1` of the path without a machine between the notify return and the follow-up request, ours puts it last. Ruled
     out: early return, both `else` positions, nested ifs, `goto`, `switch`, `do`, `while` and `for` with `break` or returns.
-  - `08d89134` (`CGNavDevFunctionTable::find`, 1394 instructions): best 0.729 with a result local and `function = 0; break;` in every empty
-    case. Empty cases that fall through or only `break` are merged into ranges and change the tree; `return 0;` in each gives the
-    right tree, but the zero is loaded ahead of the switch and spilled.
 
 ## Orion database (0x8ce0000-0x8cf0000, `orion/`)
 
