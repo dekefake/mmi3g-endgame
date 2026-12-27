@@ -11618,6 +11618,7 @@ split src/MMI3GApplication/nav/CRGManeuver_ctor.cc
 split src/MMI3GApplication/nav/CWhereAmI_ahead.cc
 split src/MMI3GApplication/nav/scoutMatchLinks.cc
 split src/MMI3GApplication/nav/CGtmHardDestination.cc
+split src/MMI3GApplication/nav/CRGManeuverCalc_exits.cc
 split src/MMI3GApplication/dtcp/CGDSPSinkDTCPExchange_constructor.cc
 split src/MMI3GApplication/most/CHBFunctionMethodUnclassified_startAck.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_resolve.cc
