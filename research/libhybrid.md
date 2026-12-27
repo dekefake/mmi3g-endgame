@@ -375,7 +375,7 @@ Thirteenth pass (last sweep; each entry one compiled draft plus at most two shap
 
 Fourteenth pass (the twelve entries without a draft; drafts in out/wip/hyb14/d):
 
-- 0x34f14 (`vgiRadialSpan`): 8 of 1378 instructions, same length and same stack slots; draft `out/drafts/vgradialspan-best.c` (worktree t3-9ab1453c). Left:
+- 0x34f14 (`vgiRadialSpan`): 8 of 1378 instructions, same length and same stack slots; draft `vgradialspan-best.c` (not committed). Left:
   - `s = 188 - (bits >> 23)` in both halves: the original loads the slot address into r0 before the constant, ours after the `sub`. The output address is
     a RELOAD_FOR_OUTPUT_ADDRESS here and must be a RELOAD_FOR_OTHER_ADDRESS. Ruled out: the constant as a literal, as one variable for both halves,
     `s = 188; s -= p;`, `s = -p; s += 188;`, `p` unbound.
