@@ -2,8 +2,8 @@
 #include <sys/syspage.h>
 #include "uptime.h"
 
-extern _Uint64t startCycles __asm__("d_0804b610");
-extern _Uint64t cyclesPerSec __asm__("d_0804b618");
+_Uint64t cyclesPerSec = 0;
+_Uint64t startCycles = 0;
 
 void uptimeStart(void)
 {
