@@ -1,8 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
-/* asmtree-syms: strcpy=0x08048cd0 */
+/* asmtree-syms: strcpy=0x08048cd0 memcpy=0x08049910 _ZN10CLimStatusC1Ev=0x08efa060 */
 #include "CLim.h"
 
 extern "C" char *strcpy(char *target, const char *source);
+
+class CLimStatus : public SLwtStatus {
+public:
+    CLimStatus();
+};
 
 struct SLimHeader {
     unsigned m_number;
@@ -15,6 +20,12 @@ extern const char s_received[] __asm__("s_0991b0b0");
 extern const char s_unknownJob[] __asm__("s_0991b0fc");
 extern const char s_noJobData[] __asm__("s_0991b154");
 extern const char s_noMessage[] __asm__("s_0991b18c");
+extern const char s_lwtReady[] __asm__("s_0991b1d0");
+extern const char s_noLitDatabase[] __asm__("s_0991b1f4");
+extern const char s_mediumNeeded[] __asm__("s_0991b230");
+extern const char s_mediumCanceled[] __asm__("s_0991b258");
+extern const char s_mediumInserted[] __asm__("s_0991b294");
+extern const char s_unknownStatus[] __asm__("s_0991b2c4");
 extern const char s_cancelText[] __asm__("s_0991b320");
 extern const char s_canceled[] __asm__("s_0991b34c");
 extern const char s_notCanceled[] __asm__("s_0991b380");
@@ -25,6 +36,7 @@ extern const char s_losing[] __asm__("s_0991bacc");
 
 void fixResult(SLimResult *result) __asm__("FUN_08efbb20");
 int isMostType(int type) __asm__("FUN_08efba60");
+void setSlow(int isSlow) __asm__("FUN_08efa0fc");
 unsigned convertDescription(SLimMostRequest *most, const SLimRequest *request) __asm__("FUN_08efbc18");
 
 CLimFunction *CLim::getFunction(unsigned type)
@@ -142,6 +154,59 @@ int CLim::handleLwtMessage()
         result = 1;
     }
     return result;
+}
+
+static inline int getStatusJob(const SLwtStatus &status)
+{
+    return static_cast<unsigned short>(status.m_job);
+}
+
+void CLim::handleLwtStatus()
+{
+    CLimStatus last;
+    unsigned size;
+    while (navQueue_count(&m_statusRing)) {
+        SLwtStatus *status = (SLwtStatus *)navQueue_peek(&m_statusRing, &size);
+        if (!status)
+            continue;
+        switch (status->m_kind) {
+        case 0:
+            m_isConnected = status->m_data;
+            m_isReady = status->m_isReady;
+            setSlow(status->m_isSlow);
+            navTrace(&limTrace, 1, s_lwtReady);
+            if (m_isConnected && m_isReady) {
+                m_sender.connect(m_reader, &m_resultRing, m_writer, &m_statusRing);
+                m_sender.setVersion(status->m_version);
+            } else {
+                navTrace(&limTrace, 0, s_noLitDatabase);
+            }
+            break;
+        case 2:
+            navTrace(&limTrace, 1, s_mediumNeeded);
+            m_isMediumNeeded = 1;
+            break;
+        case 1:
+            navTrace(&limTrace, 1, s_mediumCanceled);
+            m_isMediumNeeded = 0;
+            break;
+        case 3:
+            navTrace(&limTrace, 1, s_mediumInserted);
+            m_isMediumNeeded = 0;
+            break;
+        case 5:
+            if (getStatusJob(*status) != getStatusJob(last) && getStatusJob(last))
+                cancelJob(&last);
+            memcpy(&last, status, sizeof(last));
+            break;
+        default:
+            navTrace(&limTrace, 0, s_unknownStatus, status->m_kind);
+            break;
+        }
+        navQueue_release(&m_statusRing);
+    }
+    if (last.m_job)
+        cancelJob(&last);
 }
 
 void CLim::cancelRequest(unsigned number, int type)

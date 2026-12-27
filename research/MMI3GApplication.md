@@ -4797,7 +4797,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   - `08efa114` (`CLim` constructor): the address of the sender is formed before the size argument is loaded in the firmware. Ruled out: casts,
     inline function for the size, assignments in the body. With the size read through an inline that returns the configuration's address and
     an `int` parameter the order is right, but the `extu.w` is gone.
-  - `08efa508` (`CLim::handleLwtStatus`): `extu.w` of the job number placement. Ruled out: signed and unsigned members, inline getter.
   - `08efa6c4` (`CLim::work`): the flags at 0x13888 and 0x13890 are addressed one by one in the firmware, through one base here; `m_4 = 0` is stored after
     the address of the commit function is loaded. Ruled out: orders of the stores, `&&`, `? :`, early returns.
   - `08efb394` (`CLim::handleRequest`): the address of the offline flag stays in `r12` here and is loaded twice in the firmware; the second null check of the
