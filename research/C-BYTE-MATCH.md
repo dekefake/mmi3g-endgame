@@ -14254,3 +14254,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   local set at the top of the function; the extra pseudo shifts the allocation order (`CGFileResource::create`).
 - **A field loaded once and used as `unsigned short` in some tests and zero-extended in others**: the getter returns, the local is and the inline takes
   `const unsigned short &` (`tmcSetEventFlags`). A flag stored into a bit field as `x ? 1 : 0` keeps the shift count's load early.
+- **`pure` without an attribute**: GCC 3.4 marks a small getter it has already compiled in the same file as `pure`. A caller further down then
+  sets up the getter's `this` before pending loads, where an extern getter gives the load first. Define the getters above
+  the caller, in address order, before trying attributes (`CTmcMessageData::toString` and `dump`; `id()` alone was enough). When the
+  getter's body has to stay in another file, `__attribute__((pure))` on its declaration does the same (`CTmcEvent::dump`).
