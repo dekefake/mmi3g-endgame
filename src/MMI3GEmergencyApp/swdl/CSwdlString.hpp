@@ -46,6 +46,7 @@ public:
     Int32 indexOf(CSwdlString const& string, Int32 from = 0) const;
     Int32 lastIndexOf(CSwdlString const& string) const;
     Int32 lastIndexOf(CSwdlString const& string, Int32 from) const;
+    Int32 getPosition(CHBString::const_iterator iterator, CHBString const& string) const;
     bool startsWith(CSwdlString const& string, Int32 from = 0) const;
     bool endsWith(CSwdlString const& string) const;
     Int32 compare(CSwdlString const& string, bool ignoreCase) const;

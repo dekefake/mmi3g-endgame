@@ -28,3 +28,12 @@ char const* CSwdlMount::getTypeName() const
     }
     return pName;
 }
+
+CSwdlMount::CSwdlMount(CSwdlMount const& mount)
+    : mSource(mount.mSource),
+      mMountPoint(mount.mMountPoint),
+      mFlags(mount.mFlags),
+      mType(mount.mType),
+      mOptions(mount.mOptions)
+{
+}

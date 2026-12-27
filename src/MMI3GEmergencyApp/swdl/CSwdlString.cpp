@@ -107,3 +107,8 @@ CSwdlString::CSwdlString(char character)
       mWidth(0)
 {
 }
+
+Int32 CSwdlString::lastIndexOf(CSwdlString const& string) const
+{
+    return getPosition(mString.findRev(string.mString), mString);
+}

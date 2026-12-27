@@ -23,6 +23,7 @@ struct SMetaInfoImage
     Int32 mType;
 
     SMetaInfoImage();
+    SMetaInfoImage& operator=(SMetaInfoImage const& rhs);
 };
 
 class CEmergencyImageManager

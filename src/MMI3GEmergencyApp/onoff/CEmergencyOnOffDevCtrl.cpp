@@ -338,12 +338,16 @@ void CEmergencyOnOffDevCtrl::sendCommand()
     {
         mIpc.open("/dev/ipc/ch2", 2);
     }
-    if (mCommand.mRequest != sLastStatus)
+    if (mCommand.mDisplayStatus != sLastStatus)
     {
-        sLastStatus = mCommand.mRequest;
-        printf("Set DisplayStatus to %d\n", mCommand.mRequest);
+        sLastStatus = mCommand.mDisplayStatus;
+        printf("Set DisplayStatus to %d\n", mCommand.mDisplayStatus);
     }
-    mIpc.write(&mCommand, sizeof(mCommand), 2000);
+    Int32 written = mIpc.write(&mCommand, sizeof(mCommand), 2000);
+    if (written < 0)
+    {
+        return;
+    }
 }
 
 bool CEmergencyOnOffDevCtrl::isDeveloperMode()
