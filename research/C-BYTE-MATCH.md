@@ -15213,3 +15213,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   `alloc order` and preferences are in the `-dg` dump; `regs_someone_prefers` explains why a free `r4` is skipped.
 - When a priority tie is down to "N insns are missing in the live range", insert `__asm__("");` N times at each statement by script (9 seconds for 140 compiles). It shows
   whether the count is right and is the fallback if no source form gives it (`xacParseHouse`, two of them behind the label, 12 to 0).
+- **A member's address kept in one spill slot over the whole function, ours forms it again in a later loop**: declare the reference once and use it from there on, in
+  every statement; a script that tries the declaration ahead of each top-level statement finds the place in 5 seconds (`CGProvider::overviewBoxAndScale`, 111 to 11).
+  A maximum of two doubles with the compare the other way round is `!(b > a) ? a : b`. A scorer must also resolve `mova` constants: this one hid `-1.0`
+  behind a `0.0` until `clscheck.py` looked at the bytes.
