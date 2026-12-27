@@ -11042,6 +11042,7 @@ split src/MMI3GApplication/mapviewer/CGGRTemporaryLine.cc
 split src/MMI3GApplication/mapviewer/CGGRLine.cc
 split src/MMI3GApplication/mapviewer/CGGRLineWalker.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_dummyDrawArrays.cc
+split src/MMI3GApplication/mapviewer/CG3DRenderer_heightScale.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_grid.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_projection.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_visible.cc
