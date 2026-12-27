@@ -13,7 +13,7 @@ public:
 
 void traceLevel(int module, int level) __asm__("FUN_0806eed0");
 void traceOut(int module, int kind, const char *fmt, ...) __asm__("FUN_0806ee38");
-void hfsLog(int module, int kind, const char *fmt, ...) __asm__("FUN_0808ac00");
+int hfsLog(int module, int kind, const char *fmt, ...) __asm__("FUN_0808ac00");
 void registerCommand(const char *name, void (*fn)(), const char *desc) __asm__("FUN_0806d4a4");
 void hfsDump() __asm__("FUN_0808451c");
 int hfsOpenNameText() __asm__("FUN_08084b8c");
@@ -46,194 +46,207 @@ typedef int (*CloseFn)(resmgr_context_t *, void *, RESMGR_OCB_T *);
 typedef int (*NotifyFn)(resmgr_context_t *, io_notify_t *, RESMGR_OCB_T *);
 typedef int (*UnblockFn)(resmgr_context_t *, io_pulse_t *, RESMGR_OCB_T *);
 
+static inline int isPath(const char *q)
+{
+    while (((unsigned char)(*q - 'a') < 26 || (unsigned char)(*q - 'A') < 26) != 0) {
+        while (((unsigned char)(*q - 'a') < 26 || (unsigned char)(*q - 'A') < 26) != 0 || (unsigned char)(*q - '0') < 10 || *q == '_' || *q == '$')
+            q++;
+        q += *q == '/';
+    }
+    return *q == 0;
+}
+
+static inline int addId(const char *name, int id, int flags, int a, int type)
+{
+    if (*name == 0)
+        return 0;
+    if (!isPath(name))
+        return 0;
+    if (id <= 1)
+        return 0;
+
+    NodeInfo info;
+    info.b = a ^ 1; info.flags = flags; info.a = 0;
+    int ok = hfsTree.insert(id, name, info, type);
+    if (ok == 0)
+        hfsLog(20001, 3, "hfs configure : Can not add ID %8.8ld %s\n", id, name);
+    else
+        traceOut(75, 2, "Add ID 0x%8.8lx %s\n", id, name);
+    return ok;
+}
+
 void parseConfig(dispatch_t *dpp, const char *file)
 {
     char line[1000];
-    NodeInfo info;
     char *p;
-    NodeInfo opt;
     traceLevel(75, 1);
     if (file != 0) {
         FILE *fp = fopen(file, "r");
-        if (fp != 0) {
-            while (!feof(fp)) {
-                if (fgets(line, 1000, fp) == 0)
-                    break;
+        if (fp == 0) {
+            hfsLog(20001, 1, "hfs configure : Couldn't open %s for read\n", file);
+        } else {
+            while (!feof(fp) && fgets(line, 1000, fp) != 0) {
                 int type = 9;
-                opt.flags = 0;
-                opt.a = 0;
+                int flags = 0; int a = 0;
                 p = line;
-                while (*p != 0 && *p != '\n' && *p != '\r') {
+                while ((*p != 0 && *p != '\n') != 0 && *p != '\r') {
                     if (*p == '\t')
                         *p = ' ';
                     p++;
                 }
-                if (*p == '\n' || *p == '\r')
+                if ((*p == '\n' || *p == '\r') != 0)
                     *p = 0;
                 p = line;
                 while (*p == ' ')
                     p++;
-                if (*p == '#' || *p == 0)
+                if ((*p == '#' || *p == 0) != 0)
                     continue;
                 int base = 10;
                 if (*p == '0') {
                     p++;
-                    if (*p == 'X' || *p == 'x') {
+                    switch (*p) {
+                    case 'X':
+                    case 'x':
                         base = 16;
                         p++;
-                    } else if (*p == 'O' || *p == 'o') {
-                        base = 8;
+                        break;
+                    case 'O':
+                    case 'o':
                         p++;
+                        base = 8;
+                        break;
+
                     }
                 }
                 long id = strtol(p, &p, base);
                 while (*p == ' ')
                     p++;
                 char *name = p;
-                while (*p != 0 && *p != ' ' && *p != '#')
+                while ((*p != 0 && *p != ' ') != 0 && *p != '#')
                     p++;
                 if (*p != 0) {
                     *p++ = 0;
                     while (*p == ' ')
                         p++;
                     switch (*p) {
-                    case 'A':
-                        type = 8;
-                        p++;
-                        break;
                     case 'B':
                         p++;
                         type = 2;
                         break;
+
+
                     case 'C':
-                        p++;
-                        type = 0;
+                        p++;type = 0;
                         if (*p == 'U') {
+                            p++;
                             type = 1;
-                            p++;
                         }
                         break;
+
+
                     case 'F':
+                        p++;
                         type = 7;
-                        p++;
                         break;
+
+
                     case 'L':
-                        p++;
-                        type = 5;
+                        p++;type = 5;
                         if (*p == 'U') {
+                            p++;
                             type = 6;
-                            p++;
                         }
                         break;
+
+
                     case 'S':
-                        p++;
-                        type = 3;
+                        p++;type = 3;
                         if (*p == 'U') {
+                            p++;
                             type = 4;
-                            p++;
                         }
                         break;
+
+
                     case 'x':
+                        p++;
                         type = 9;
+                        break;
+
+                    case 'A':
+                        type = 8;
                         p++;
                         break;
+
+
                     }
                     while (*p == ' ')
                         p++;
-                    for (;;) {
-                        while (*p == '+') {
+                    unsigned char done = 0;
+                    while (!done) {
+                        done = 1;
+                        switch (*p) {
+                        case '+':
                             p++;
-                            opt.a = 1;
-                        }
-                        if (*p != 'W')
+                            a = 1;
+                            done = 0;
                             break;
-                        p++;
-                        opt.flags = 1;
+                        case 'W':
+                            p++;
+                            flags = 1;
+                            done = 0;
+                            break;
+
+                        }
                     }
                     while (*p == ' ')
                         p++;
-                    if (*p != 0 && *p != '#') {
+                    if ((*p != 0 && *p != '#') != 0) {
                         hfsLog(20001, 3, "hfs configure : Can not add ID %8.8ld %s : unexpected extra data %s\n", id, name, p);
                         continue;
                     }
                 }
-                opt.b = opt.a;
-                int ok = 0;
-                int fail;
-                if (*name != 0) {
-                    char *q = name;
-                    if ((unsigned char)(*q - 'a') < 26 || (unsigned char)(*q - 'A') < 26) {
-                        do {
-                            for (;;) {
-                                char c = *q;
-                                if ((unsigned char)(c - 'a') > 25 && (unsigned char)(c - 'A') > 25
-                                    && (unsigned char)(c - '0') > 9 && c != '_' && c != '$')
-                                    break;
-                                q++;
-                            }
-                            q += *q == '/';
-                        } while ((unsigned char)(*q - 'a') < 26 || (unsigned char)(*q - 'A') < 26);
-                    }
-                    ok = 0;
-                    if (*q == 0) {
-                        fail = 1;
-                        if (id < 2)
-                            goto failed;
-                        info.flags = opt.flags;
-                        info.b = opt.b ^ 1;
-                        info.a = 0;
-                        ok = hfsTree.insert(id, name, info, type);
-                        if (ok == 0)
-                            hfsLog(20001, 3, "hfs configure : Can not add ID %8.8ld %s\n", id, name);
-                        else
-                            traceOut(75, 2, "Add ID 0x%8.8lx %s\n", id, name);
-                    }
-                }
-                fail = ok == 0;
-            failed:
-                if (fail)
+                if (addId(name, id, flags, a, type) == 0)
                     traceOut(75, 1, "Add Failed ID %8.8ld %s\n", id, name);
             }
             fclose(fp);
             if (hfsDumpEnabled != 0)
                 hfsTree.dump();
-        } else {
-            hfsLog(20001, 1, "hfs configure : Couldn't open %s for read\n", file);
         }
     }
     memset(&hfsAttr, 0, sizeof(hfsAttr));
     hfsAttr.msg_max_size = 0x4000;
     iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &hfsNameConnect, _RESMGR_IO_NFUNCS, &hfsNameIo);
-    hfsNameIo.close_ocb = (CloseFn)hfsCloseOcb;
     hfsNameConnect.open = (OpenFn)hfsOpenNameRaw;
     hfsNameIo.read = (ReadFn)hfsReadName;
     hfsNameIo.write = (WriteFn)hfsWrite;
     hfsNameIo.notify = (NotifyFn)hfsNotify;
+    hfsNameIo.close_ocb = (CloseFn)hfsCloseOcb;
     hfsNameIo.unblock = (UnblockFn)hfsUnblock;
     resmgr_attach(dpp, &hfsAttr, "/dev/ndr/name", _FTYPE_ANY, _RESMGR_FLAG_DIR, &hfsNameConnect, &hfsNameIo, (RESMGR_HANDLE_T *)&hfsTree);
     iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &hfsIdConnect, _RESMGR_IO_NFUNCS, &hfsIdIo);
-    hfsIdIo.write = (WriteFn)hfsWrite;
-    hfsIdIo.notify = (NotifyFn)hfsNotify;
     hfsIdConnect.open = (OpenFn)hfsOpenIdRaw;
     hfsIdIo.read = (ReadFn)hfsReadId;
+    hfsIdIo.write = (WriteFn)hfsWrite;
+    hfsIdIo.notify = (NotifyFn)hfsNotify;
     hfsIdIo.close_ocb = (CloseFn)hfsCloseOcb;
     hfsIdIo.unblock = (UnblockFn)hfsUnblock;
     resmgr_attach(dpp, &hfsAttr, "/dev/ndr/id", _FTYPE_ANY, _RESMGR_FLAG_DIR, &hfsIdConnect, &hfsIdIo, (RESMGR_HANDLE_T *)&hfsTree);
     iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &hfsDebugNameConnect, _RESMGR_IO_NFUNCS, &hfsDebugNameIo);
     hfsDebugNameConnect.open = (OpenFn)hfsOpenNameText;
-    hfsDebugNameIo.unblock = (UnblockFn)hfsUnblock;
-    hfsDebugNameIo.close_ocb = (CloseFn)hfsCloseOcb;
     hfsDebugNameIo.read = (ReadFn)hfsReadName;
     hfsDebugNameIo.write = (WriteFn)hfsWriteDebug;
     hfsDebugNameIo.notify = (NotifyFn)hfsNotify;
+    hfsDebugNameIo.close_ocb = (CloseFn)hfsCloseOcb;
+    hfsDebugNameIo.unblock = (UnblockFn)hfsUnblock;
     resmgr_attach(dpp, &hfsAttr, "/dev/ndr/debug/name", _FTYPE_ANY, _RESMGR_FLAG_DIR, &hfsDebugNameConnect, &hfsDebugNameIo, (RESMGR_HANDLE_T *)&hfsTree);
     iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &hfsDebugIdConnect, _RESMGR_IO_NFUNCS, &hfsDebugIdIo);
     hfsDebugIdConnect.open = (OpenFn)hfsOpenIdText;
     hfsDebugIdIo.read = (ReadFn)hfsReadId;
+    hfsDebugIdIo.write = (WriteFn)hfsWriteDebug;
     hfsDebugIdIo.notify = (NotifyFn)hfsNotify;
     hfsDebugIdIo.close_ocb = (CloseFn)hfsCloseOcb;
     hfsDebugIdIo.unblock = (UnblockFn)hfsUnblock;
-    hfsDebugIdIo.write = (WriteFn)hfsWriteDebug;
     resmgr_attach(dpp, &hfsAttr, "/dev/ndr/debug/id", _FTYPE_ANY, _RESMGR_FLAG_DIR, &hfsDebugIdConnect, &hfsDebugIdIo, (RESMGR_HANDLE_T *)&hfsTree);
     registerCommand("hfs-dump", hfsDump, "Dump the HFS name tree");
 }
