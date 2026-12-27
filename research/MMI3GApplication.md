@@ -5006,9 +5006,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0929aedc` (`CGMapNameIconWithText::textRect`): the loop index is set up before the prologue ends and lives in `r6`,
   the union rectangle's origin is built below its size on the stack. Ruled out: `left`/`top`/`width`/`height` locals
   with named or temporary rectangles in both arms, a `while` loop.
-- `0929c68c` (`CGMapNameIconContainer::release`): the original forms `&m_target` again for the face test, two
-  instructions more. With `-fno-cse-follow-jumps -fno-cse-skip-blocks -fno-gcse -fno-optimize-sibling-calls` (which
-  match the other `release` functions) 12 differ. Ruled out: `switch`, `do`/`while (0)`, an inline for the face.
 - `0929496c` (`CGMapNameLine::releaseImages`): the letter index and the address of the centre point swap `r11` and
   `r12`, and the test of the target fills its delay slot in the original. Ruled out: index types and scopes, a named
   target or rectangle, the centre built by `set()`, assignment or locals, `goto` and `continue` exits.
