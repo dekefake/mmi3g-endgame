@@ -888,14 +888,14 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   `K` includes the base pseudo's number, so moving the base's regno rotates every bucket by the same amount without
   touching the code: a parameter copied into a local (`T *p = p0;`) declared after the other register locals at the
   top of the function (C89 style) takes a regno past theirs (159 to 170, 4 slots in the original's order, 234 to
-  197 halfwords in io-media-nvidia `atapi_send_cmd.c`); declared inside a loop body cse folds it back into the
+  197 halfwords in io-media-nvidia `cd_send_passthru.c`); declared inside a loop body cse folds it back into the
   parameter. The `Index N (hash value H)` lines of the same dump give each expression's bucket.
   The insn count is the number of `insn`/`call_insn`/`jump_insn` lines in the `-dF` (addressof) dump. To find
   the size the original had, pad with a dead cycle that survives cse (`za = zb + 1; zb = za + 1;` in a loop,
   flow deletes it later) or push the base's regno with dummy `int z = 0;` locals (diagnosis only), then reach that
   count with spellings that leave the code alone: an assignment inside the test (`if ((ok = r == 0) & good)`),
   `do { } while (f)` for a loop whose first test is known true, `for (;;) { if (!c) break; ... }` for a `while (c)`
-  (io-media-nvidia `atapi_send_cmd.c`, 325 to 319 insns, 110 to 97 halfwords).
+  (io-media-nvidia `cd_send_passthru.c`, 325 to 319 insns, 110 to 97 halfwords).
   Check first that the order matters at all: a diagnostic cc1 whose `alloc_hash_table` takes the expression
   table's size from an environment variable shows it without padding. Over 60 io-media-nvidia q3.3 drafts the PRE
   pseudos came out permuted across sizes 11-99 and not one count moved; it only pays where a
@@ -906,7 +906,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   C++ tree inliner adds none). For `(plus (reg R) (const_int K))` the hash value is a constant plus `R + K`
   (`17619 + (R - 170) + (K - 80)` under q3.3), so for the original's order you can list, per bucket count, the
   base regnos that give it, and pick the pair (count, regno) the source can reach: the parameter itself (regno
-  159) at 83 buckets instead of a `self0` copy (170) at 79 (`atapi_send_cmd.c`, 96 to 86 halfwords).
+  159) at 83 buckets instead of a `self0` copy (170) at 79 (`cd_send_passthru.c`, 96 to 86 halfwords).
   GCSE does not run at all in a function that calls setjmp (`gcse_main`), which includes every SjLj C++ function
   with a landing pad: no `Expression hash table` line in its `-dG` dump, so neither the count nor the base regno
   steers anything there.
@@ -914,7 +914,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   call and stores r9 for several later `= 1` stores; ours reused a register that a jump equivalence says holds 1
   (the loaded `result` after `if (result != 1) return ...;`). An assignment of the constant to a variable right
   after the test (`ok = 1;`) makes cse substitute that variable for the later 1s (io-media-nvidia
-  `atapi_send_cmd.c`).
+  `cd_send_passthru.c`).
 - **A large offset reloaded from the pool where ours keeps it in a callee-saved register across a call**: the
   later use is not a plain constant index. `rx[n - 1]` under `n == 1 && ...` folds to `rx + 0x8ee8` only in cse,
   after the lookup that would reuse the earlier `rx + n` constant, so each use loads its own (GRemoteCtrl_Process:
@@ -1370,7 +1370,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   had approximated it were dropped: with the pins it stayed at 16).
 - **`negc` then `and #1`**: `mov #-1,rK; cmp/eq #1,r0; negc rK,r0; and #1,r0; tst r0,r0` is a `!=` value masked
   in a separate statement, `g = st != 1; g &= 1; if (!g) ...`; `(st != 1) & 1` in one expression folds the `and`
-  (io-media-nvidia `atapi_send_cmd.c`).
+  (io-media-nvidia `cd_send_passthru.c`).
 - **Volatile globals**: a byte the original stores early and whose `bra` delay slot gets the next block's load instead (dbr skips a volatile store) is a `volatile` object: obex_connected's `*(volatile unsigned char *)&obex_btState = ev;`. A dead store the original keeps (`o->mapped = 0;` before `o->mapped = 1;`) with the other field stores between them in source order is a struct of `volatile` fields (`nvma_rm_heap_create.cc`).
 - **Byte stores sunk below independent insns**: a header byte store (`f[1] = len + 2`) the original issues late,
   after the next field's address and the following test, where ours issues it right away, is a store through a
@@ -1638,7 +1638,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   itself decremented, or the copy at the loop, the parameter and the counter share a register (Base64Encode). A
   value's register reused for the next one (`r2` for the first and third characters) is one variable assigned
   twice (`a`/`b` for the four characters of Base64Decode).
-- **Constant loop test, `mov #1,rX; tst rX,rX; bf top`**: a back edge testing a rematerialised 1, with the loop's success path jumping straight to the exit, is `int failed = 1; while (failed) { ...; if (ok) { ...; failed = 0; } else ...; }`. Jump threading sends the `failed = 0` path to the exit, flow deletes that store, and the one set left gives `failed` a REG_EQUIV 1 that reload loads at the test. A flag set only to 1 (before or in the loop), `while (1)` and `break` forms get folded by gcse cprop or cse to a plain `bra` (`atapi_send_cmd.c`).
+- **Constant loop test, `mov #1,rX; tst rX,rX; bf top`**: a back edge testing a rematerialised 1, with the loop's success path jumping straight to the exit, is `int failed = 1; while (failed) { ...; if (ok) { ...; failed = 0; } else ...; }`. Jump threading sends the `failed = 0` path to the exit, flow deletes that store, and the one set left gives `failed` a REG_EQUIV 1 that reload loads at the test. A flag set only to 1 (before or in the loop), `while (1)` and `break` forms get folded by gcse cprop or cse to a plain `bra` (`cd_send_passthru.c`).
 - **Variable reuse for register conflicts**: a value in a later callee-saved register than ours conflicts in the original with the pseudo that holds ours. Reusing that pseudo's variable for an earlier result (`if (id != 0 && (c = lookup(id, l)) != 0) return;`) creates the conflict; two values the original keeps in one register back to back (`id`, then a length `n`) can be one variable, whose summed refs raise its global priority (bt_l2sigReq). The reverse holds too: reusing a loop variable after the loop makes it conflict with everything live there, so two values that share a register in the original (`q` and `n` in r8) end up apart; a fresh variable or one the original already shares (the tail's string in `name`'s register) fixes it. The `-dl` `.lreg` dump gives each pseudo's uses and live length (priority is `log2(uses) * uses / length`), the `-dg` `.greg` dump the conflicts and allocation order (io-media-nvidia `mpa_genre.c`, 2.95 `-O2`). Loop counters that sit in one register across several loops of one function are a guide to which loops share a counter variable: in a hot loop a counter of its own outranks a loop-hoisted invariant that the original gives the lower register, while one shared with a sibling branch's loop is long enough to lose (`nv_h264p_pps.cc`, two counters for four loops). The same holds for a temporary: a byte the original keeps in one register through three loops of a row is one variable declared at the row's top, and per-loop declarations let the head loop's counter outrank it (`nv_spu_blit2_16.cc`).
 - **A hand-hoisted constant cse folds into an earlier register (2.95)**: cse's block runs through the fall-through of
   conditional jumps up to the next label, so `lk = &ttyctrl.lock;` after an inline lock of the same address becomes
@@ -14574,3 +14574,39 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`for (i = n - 1; i >= 0; i--) { ...; return; }`, `scoutJoinTrees`). No `add #4,r15` after a last variadic call: `return` stands right behind the call.
 - **Trace arguments read before `add #-4,r15`**: name each argument first (`int count = events.size(); ... trace.debug(..., count, ...)`, `onMessages`).
 - **`*(keys + i)` walks a pointer** (`mov.l @r2+`) where `keys[i]` keeps an offset (`tmcAddLinkDelay`).
+- **Runs of byte stores `x; x >> 8; x >> 16; ...` to one buffer** can be a single store to an unaligned member of a packed struct
+  (`cdb->lba = be;`, `unsigned count : 24`): GCC writes it bytewise. Such members don't alias like `char` stores, and a pointer to the
+  struct set before the values are computed holds a register over the block, which a byte array with indices cannot reproduce
+  (`cd_readcd.c`). Look for command blocks, on-disc headers and bitstreams.
+- The register picks give the statement order: list the original's picks per chain from the end of the block backwards, each must be
+  the least recently used free register. A pick that fails means a register was still live there, so the insn that kills it is later.
+- **regrename's tick runs through the whole function**, block after block in RTL order (before bbro): one wrong pick changes later blocks.
+  Fix the first differing block in that order and ignore the rest. If a block matches but the next pick doesn't, the order of the blocks
+  differs: `for (;;) { if (ok) break; ... }` keeps the test above the body, `while (!ok)` puts it below (`cd_send_passthru.c`, 30 to 0).
+- **A load or store that waits for unrelated stores, with the spill slot loads still free to move**, is a union member (alias set 0), not
+  `-fno-strict-aliasing`: that flag ties the spill slots too. Wrap the field in an anonymous `union { }` (the CAM block of
+  `cd_send_passthru.c`).
+- **`add #n,r15; cmp/pl rX` after a call, on an earlier 0/1 value**, is the original compare written again (`ok = r == 0; ...; if (r != 0)`),
+  replaced by cse; `if (ok <= 0)` gives the two insns the other way round.
+- When one pseudo has a wrong register over the whole function, compute its rank (floor_log2(refs) * freq / life, block
+  frequencies from `-dl`) and that of the pseudo holding its register: the gap tells which branch probability to change.
+- **Replay regrename to find the original's insn order.** The rule (`regrename.c`): per block, chains by last use from the end backwards; each
+  takes the lowest register among those with the oldest tick, never its own old one (it counts as live) nor any register live over the
+  chain, with chains still waiting counted at their reload register. Reload registers rotate through a small spill set, one per
+  reload. A page of Python with the block's chains, checked first against our own `-dn` dump, then run over chain positions, spill sets
+  and rotations, gave the one arrangement with all 18 picks of `cd_read10.c`: `lba << 24` computed after the addresses, which is
+  `((x) & 0xff) << 24` in the swap macro (134 to 0). 260 blind spellings had not found it.
+- **A phantom call argument shifts the rename ticks**: a value that happens to sit in r5-r7 at a call may be a rename pick, not an argument.
+  As an argument its chain ends in the call and is never renamed, so its register keeps an old tick, and a later free pick takes that
+  register where the original avoids it. Drop the argument (`set(6, busy != 0)`, not `set(6, busy != 0, busy)`), then try the return type
+  of the calls next to the picks still wrong (`nv_ipc_switch_source.cc`, 20 to 5 to 0 after eight parked rounds).
+- **Which of `t` and `p` keeps the load after `p = t`**: cse makes the copy canonical when its last use lies past the block and after `t`'s last
+  use in insn order; otherwise `t` stays. A loop head that loads into r0 and copies to the body's register wants the body before the test in
+  the source (`goto check; pad: ...; check: if (...) goto pad;`), with `__builtin_expect` putting the blocks back in the original's order. A
+  load that PRE moves into a jump arm goes away when the field is a union member, since the loop's store then kills it (`nvma_ring_term.cc`,
+  17 to 0 after twelve parked rounds).
+- **Sweep the branch expectations of a draft whose flow already matches**: `__builtin_expect` 0 and 1 on every `if`, then again on the best.
+  Two block frequencies can reverse a global-allocation swap that no extra reference explains (`nvdsp_call_free.cc`: `err` unlikely after the
+  first switch, `err == 0` likely after the ioctl, 99 to 58 to 0).
+- **A hard-register preference can come from an address**: `d0 = *(&p)` makes `d0` prefer the register that local allocation gave `&p`, and
+  every conflicting pseudo avoids it. `;; N preferences:` in `-dg` lists them.

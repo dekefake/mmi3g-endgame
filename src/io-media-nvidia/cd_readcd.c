@@ -59,6 +59,14 @@ struct cd_drive_vt {
     int (*reset_cache)(struct cd_drive *d);
 };
 
+struct cd_cdb {
+    unsigned char op;
+    unsigned char flags;
+    unsigned int lba;
+    unsigned int count : 24;
+    unsigned char mode;
+} __attribute__((packed));
+
 struct cd_pt {
     unsigned int flags;
     char x4[17];
@@ -121,28 +129,23 @@ int cd_readcd(struct cd_drive *const d, unsigned int lba, unsigned int n, char *
     unsigned int l, be, c;
     int r;
     int res;
-    unsigned char *cdb;
+    struct cd_cdb *cdb;
 
     __builtin_memset(&d->pt, 0, sizeof(d->pt));
+    cdb = (struct cd_cdb *)d->pt.cdb;
     l = lba - 150;
-    cdb = d->pt.cdb;
     be = SWAP32(l);
     c = SWAP24(n);
     d->pt.cdb_len = 12;
     d->pt.dlen = n * 2352;
-    d->pt.cdb[2] = be;
-    d->pt.cdb[3] = be >> 8;
     d->pt.flags = 0x200040;
-    d->pt.cdb[9] = 0xf0;
-    d->pt.cdb[1] = 4;
-    cdb[0] = 0xbe;
-    d->pt.cdb[4] = be >> 16;
-    d->pt.cdb[5] = be >> 24;
-    d->pt.cdb[6] = c;
-    d->pt.cdb[7] = c >> 8;
-    d->pt.cdb[8] = c >> 16;
+    cdb->op = 0xbe;
+    cdb->flags = 4;
+    cdb->mode = 0xf0;
+    cdb->lba = be;
+    cdb->count = c;
     r = cd_send_passthru(d);
-    if (__builtin_expect((unsigned int)~r >> 31, 0)) {
+    if ((unsigned int)~r >> 31) {
         memcpy(buf, d->pt_data, n * 2352);
     } else if (d->err_cb->cb != 0) {
         d->err_cb->cb->vt->on_err(d->err_cb->cb, 0, d->sense[2] & 15, d->sense[12], d->sense[13], &res);
