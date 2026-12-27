@@ -13939,3 +13939,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **The first pass of a loop stands copied in front of it (the loop head's block twice), ours jumps into the loop instead**: bb-reorder copies the
   head only if the back edge carries at most 80% of its frequency. A `continue` with its own step (`while (count--) { if (out) { p++; continue; } f();
   p++; }`) keeps the loop heuristics off the exit test and gives that; `for (; count--; p++)` does not (devg-fpga `fpga_3d_draw_points`).
+- **A small circular list walk (`if (!first) { if (node == head) break; } else { first = 0; }`)**: the first test of the loop may leave no code at all, but it
+  lowers the loop's estimated frequency, and with it the block order and the spilled variables. If the second loop over the list has such a test, give it to the first too.
+- **A field load is repeated in the firmware and reused in ours, or the other way round, depending on stores in between**: check the struct's unions. Every
+  field of an (anonymous) union has alias set 0, so any store kills it; a field outside the union survives float stores (devg-fpga `vertex_t`).
+- **An address of a stack array (`sp+120`) sits in a register shared with a later loop (`head + 120`)**: gcse replaced the frame pointer with the oldest pseudo that
+  holds `&array[0]`. A second variable that gets the address first (`head = added = &nodes[0];`) breaks the link (devg-fpga `fpga_3d_draw_triangle`).
