@@ -15320,3 +15320,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   accessor taking the class pointer (`listenerOf(CPNavUpdateCtrl *ctrl) { return ctrl; }`) converts to the second base with a
   null test that folds away later and ends the path. To find the place, put `cut(p, v) { if (p) return v; return v; }`
   around one initialiser after the other and score each (`CPNavUpdateCtrl::CPNavUpdateCtrl`, 55 lines to 0).
+  The same holds for a member read before a branch whose arms recompute a base (`CCarServicePresCtrl::CCarServicePresCtrl`):
+  a static accessor `persistenceOf(ctrl) { if (ctrl) return ctrl->m_persistence; return 0; }`.
