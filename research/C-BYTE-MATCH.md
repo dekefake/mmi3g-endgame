@@ -13555,3 +13555,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   behind the branch) is `flag = false; flag |= a && b;`: an `if` or a plain assignment is jump-threaded and loses the tests.
 - A chain of tests the compiler folds into `movt; and` keeps its branches as nested `if`s: `if (a == c) if (b) if (d)`.
 - A function whose `strlen` result dies differently from the draft may need `-fno-builtin`.
+- Draft a method as a real member (a struct derived from the class, with an `__asm__` label), not as a function taking the object: `this` is
+  constant and is allocated differently.
+- `mov #0,rX` ahead of a call, `mov #1,rX` behind its test and `rX` copied to the result is an inline `int` helper
+  (`int isRead = 0; if (tag.read(stream)) isRead = 1; return isRead;`); the same statements in the body give swapped registers.

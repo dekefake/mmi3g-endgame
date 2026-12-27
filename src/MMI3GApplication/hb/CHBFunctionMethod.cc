@@ -19,6 +19,7 @@ void *operator new(unsigned size);
 
 enum {
     OPTYPE_STARTRESULTACK = 6,
+    OPTYPE_ABORTACK = 7,
     OPTYPE_STARTACK = 8,
     OPTYPE_RESULTACK = 13
 };
@@ -694,4 +695,104 @@ void CHBFunctionMethod::readSTARTRESULTACKMessage(CHBMessageStream *stream, int 
             removeSession(id);
         }
     }
+}
+
+static inline int isEither(MessageStatus status, int first, int second)
+{
+    return status == first || status == second;
+}
+
+static inline int isNeither(MessageStatus status, int first, int second)
+{
+    return status != first && status != second;
+}
+
+static inline int readHandle(CHBParaTag &tag, CHBMessageStream *stream)
+{
+    int isRead = 0;
+    if (tag.read(stream, 0))
+        isRead = 1;
+    return isRead;
+}
+
+static inline void reportStatus(CHBFunctionMethod *method, MessageStatus status, const int &receiver)
+{
+    CHBFunctionEvent event(23);
+    unsigned short device = method->block()->address();
+    int target = receiver;
+    event.m_device = device;
+    event.m_functionId = method->m_functionId;
+    event.m_8 = -1;
+    event.m_12 = -1;
+    event.m_receiver = target;
+    event.m_requestId = 0;
+    method->notifyClients(&event);
+    if (isNeither(status, 18, 1) && isNeither(status, 16, 33) && isNeither(status, 35, 36)
+        && isNeither(status, 40, 41)) {
+        method->m_errorCode = 0xf0;
+        method->sendStoredError(OPTYPE_ERROR, target);
+    }
+}
+
+int CHBFunctionMethod::vf0c(CHBLogFuncMessage *message, int receiver)
+{
+    int result = 0;
+    m_136 = block()->m_state;
+    MessageStatus status = message->m_status;
+    m_100[1] = message->m_36;
+    m_100[0] = status;
+    if (isEither(status, 1, 18) || isEither(status, 19, 2) || isEither(status, 4, 3) || isEither(status, 17, 16)
+        || isEither(status, 33, 34) || isEither(status, 35, 36) || isEither(status, 39, 40) || status == 41) {
+        reportStatus(this, status, receiver);
+        return 1;
+    }
+    unsigned char opType = message->m_opType;
+    switch (opType) {
+    case OPTYPE_SET:
+        readSTARTMessage(&message->m_stream, receiver);
+        result = 1;
+        break;
+    case OPTYPE_STARTACK:
+        readSTARTACKMessage(&message->m_stream, receiver);
+        result = 1;
+        break;
+    case OPTYPE_SETGET:
+        readSTARTRESULTMessage(&message->m_stream, receiver);
+        if (m_292 && m_processingTimeout && !m_timer.isActive())
+            m_timer.start(m_processingTimeout, 1);
+        result = 1;
+        break;
+    case OPTYPE_STARTRESULTACK: {
+        readSTARTRESULTACKMessage(&message->m_stream, receiver);
+        CHBMessageStream stream(message->m_stream);
+        stream.m_position = 0;
+        CHBParaTag tag(0);
+        result = readHandle(tag, &stream);
+        CHBMethodSession *methodSession = session(sessionId(tag.currentValue(), receiver));
+        if (methodSession && m_292 && m_processingTimeout && !methodSession->m_timer.isActive())
+            methodSession->m_timer.start(m_processingTimeout, 1);
+        break;
+    }
+    case OPTYPE_GET:
+        readABORTMessage(&message->m_stream, receiver);
+        if (m_timer.isActive())
+            m_timer.stop();
+        result = 1;
+        break;
+    case OPTYPE_ABORTACK: {
+        readABORTACKMessage(&message->m_stream, receiver);
+        CHBMessageStream stream(message->m_stream);
+        stream.m_position = 0;
+        CHBParaTag tag(0);
+        result = readHandle(tag, &stream);
+        CHBMethodSession *methodSession = session(sessionId(tag.currentValue(), receiver));
+        if (methodSession && methodSession->m_timer.isActive())
+            methodSession->m_timer.stop();
+        break;
+    }
+    default:
+        sendOpTypeError(ERROR_OPTYPE_NOT_AVAILABLE, opType, receiver);
+        break;
+    }
+    return result;
 }

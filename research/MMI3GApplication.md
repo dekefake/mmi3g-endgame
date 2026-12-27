@@ -3793,8 +3793,6 @@ Parked functions, with the best attempt and what was ruled out:
   `state() != Reassigning` branch, and stores it as the argument of `setPower(1)`. A flag set to 1 there, as `int` or
   `bool`, with three forms of the branch, gives no second load.
 - `080a82e4` (array of records): the branch for size 0 reuses the loaded size as the constant 0.
-- `080ad7cc` (method message dispatcher): the same slot problem, and the result in `r13`; 48 lines. The conditions need the `isEither` and
-  `isNeither` helpers of `CHBFunctionProperty.cc`. A `reportStatus(status, const int &)` member changes nothing here.
 - `080adb30` (session processing reply, 13 as a member): the flag test survives when an inline `int` helper returns it
   (`int set = 0; if (tag.setCurrentValue(handle)) set = 1; return set;`); left are the thread and queue address locals in swapped
   `r9`/`r8` and the stream address of its destructor in a register. `080aded8` (session error, 65): chain `ok = ok && ...` for the flags, whose
