@@ -14352,3 +14352,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Zero stores into a local struct scheduled ahead of the other fields**: their priority comes from later loads they may alias. An
   `enum` field has its own alias set, a member reached through a union conflicts with everything. Sweep the field types with many
   small functions in one file (`sPhone_ProcessResponse`, the DTMF command).
+- **Reload registers rotate differently through a whole function (`r5` against `r6`)**: the spill set comes from single insns. List
+  `Using reg N` under `Spilling for insn` in the `-dg` dump; the one insn that asks for the odd register names the block to fix
+  (`sseInitialize`: one division near the end set the registers of 400 lines ahead of it).
+- **A block-local value in the callee-saved register of the loop counters** is the counter variable used again (`i = h->n; q = i / k;`):
+  a local of its own is allocated by local-alloc and takes a call-clobbered register.
+- **An error arm that ends in a direct jump past the shared `tst ret`**: `if (ret != 0) report(); if (ret == 0) { ... }`; with `else` the
+  arm runs into the test. An inlined helper has its own `ret`; a call result that goes straight into the outer `ret` is code of the
+  outer body.
