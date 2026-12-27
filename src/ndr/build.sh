@@ -89,7 +89,7 @@ whole_unit() {
     "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore "${qnxdefs[@]}" -I"$(dirname "$path")" "${cflags[@]}" \
         -ffunction-sections -S -o "cs/$base.s" "$path"
     unit_syms "$path" > "cs/$base.syms"
-    python3 -I "$root/tools/wholeunit.py" "cs/$base.s" "c/$base.s" exports.txt "$link" "cs/$base.syms" $sections
+    python3 -I "$root/tools/wholeunit.py" "cs/$base.s" "c/$base.s" exports.txt "$link" "cs/$base.syms"
     "${as[@]}" --isa=sh4 -o "c/$base.o" "c/$base.s"
 }
 while read -r addr src rest; do

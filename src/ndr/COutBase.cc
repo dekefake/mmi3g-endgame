@@ -34,7 +34,6 @@ struct OutMsg {
 
 unsigned short sensorMsgSize(const void *msg, int n) __asm__("FUN_0807cd34");
 
-extern const char coldMsg[] __asm__("d_0808fb94");
 extern int gOldGyrCalc __asm__("d_08099558");
 unsigned short gGyrLastCount __asm__("d_080997ae") = 0;
 unsigned short gGyrLastDt __asm__("d_080997ac") = 0;
@@ -212,7 +211,7 @@ unsigned short COutBase::toTemp(int t)
     if (t >= -400)
         r = t + 400;
     else
-        debugStd(coldMsg, t);
+        debugStd("to cold for msq (under -40\260C!) %i)\n", t);
     return r;
 }
 

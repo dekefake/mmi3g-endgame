@@ -145,6 +145,11 @@ int CGpsCheck::CheckHeight()
     return r;
 }
 
+void CGpsCheck::TraceHeight()
+{
+    senTrace(senTracer(), 1, "SOP GPS LMHGT %ld", mGps.m_x38);
+}
+
 void CGpsCheck::CheckRanges()
 {
     if (mValid == 0 || mGps.m_x8 == 0)

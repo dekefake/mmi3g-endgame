@@ -304,4 +304,3 @@ CDiagnosis::~CDiagnosis()
 }
 
 
-template class TList<CIOSObject *>;

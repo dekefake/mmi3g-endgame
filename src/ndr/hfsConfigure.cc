@@ -55,6 +55,8 @@ typedef int (*UnblockFn)(resmgr_context_t *, io_pulse_t *, RESMGR_OCB_T *);
 
 void parseConfig(dispatch_t *dpp, const char *file) __asm__("FUN_08083dd8");
 
+extern const char dumpCommand[] __asm__("d_08096934") = "hfs-dump";
+
 static inline int isPath(const char *q)
 {
     while (((unsigned char)(*q - 'a') < 26 || (unsigned char)(*q - 'A') < 26) != 0) {
@@ -252,5 +254,5 @@ void parseConfig(dispatch_t *dpp, const char *file)
     hfsDebugIdIo.close_ocb = (CloseFn)hfsCloseOcb;
     hfsDebugIdIo.unblock = (UnblockFn)hfsUnblock;
     resmgr_attach(dpp, &hfsAttr, "/dev/ndr/debug/id", _FTYPE_ANY, _RESMGR_FLAG_DIR, &hfsDebugIdConnect, &hfsDebugIdIo, (RESMGR_HANDLE_T *)&hfsTree);
-    registerCommand("hfs-dump", hfsDump, "Dump the HFS name tree");
+    registerCommand(dumpCommand, hfsDump, "Dump the HFS name tree");
 }

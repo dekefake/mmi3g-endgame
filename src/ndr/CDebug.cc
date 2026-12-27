@@ -34,6 +34,11 @@ const char *CDebug::className()
     return n;
 }
 
+CThread *CDebug::thread()
+{
+    return &mThread;
+}
+
 CDebug::CDebug(int id, const char *name, const char *b, int prio, int policy)
     : CContainer(id, name, b), mThread(prio, policy)
 {
@@ -59,11 +64,6 @@ CIOSObject *CDebug::cast(const CClassInfo *info)
     return CContainer::cast(info);
 }
 
-int CDebug::threadInit()
-{
-    return mThread.start((IRunnable *)(CThreadOwner *)this);
-}
-
 int CDebug::threadRun()
 {
     if (multicoreReady == 0) {
@@ -77,12 +77,12 @@ int CDebug::threadRun()
     return 1;
 }
 
+int CDebug::threadInit()
+{
+    return mThread.start((IRunnable *)(CThreadOwner *)this);
+}
+
 void CDebug::threadExit(int timeout)
 {
     mThread.stop(-1);
-}
-
-CThread *CDebug::thread()
-{
-    return &mThread;
 }

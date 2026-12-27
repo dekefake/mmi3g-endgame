@@ -2,8 +2,7 @@
 """Turn the -ffunction-sections assembly of a whole source into one object's assembly: the functions that have a
 FUN_xxxxxxxx address follow each other in .text, each aligned and padded like a section of its own, the others (constructor clones the link dropped as unused) go; this-adjusting
 thunks stay.
-Names map as in splitfuncs.py. A .gnu.linkonce.r section stays when the map gives its symbol an address and the
-unit's sections name it. Usage: wholeunit.py <in.s> <out.s> <exports> <link> <syms> [section=address ...]"""
+Names map as in splitfuncs.py. A vtable stays, in .rodata, when the map gives it an address. Usage: wholeunit.py <in.s> <out.s> <exports> <link> <syms>"""
 import re
 import sys
 
@@ -19,7 +18,6 @@ def text_after(text, line):
 
 def main():
     src, out, exports, link, symfile = sys.argv[1:6]
-    given = {a.split("=")[0] for a in sys.argv[6:]}
     syms = {}
     for line in open(symfile):
         k, a = line.split()
@@ -61,8 +59,11 @@ def main():
                 lines += ["\t.text"] + ends + ["\t.align %d,0" % align]
                 ends = ["\t.align %d" % align]
             continue
+        elif line.startswith("\t.section\t.gnu.linkonce.r."):
+            keep = bool(re.match(r"d_[0-9a-f]{8}$", line.split("\t")[2].split(",")[0][16:]))
+            line = "\t.section\t.rodata"
         elif line.startswith("\t.section\t.gnu.linkonce."):
-            keep = line.split("\t")[2].split(",")[0] in given
+            keep = False
         elif re.match(r"^\t\.(section\t|text|data|bss\b)", line):
             keep = True
         if keep and not line.startswith(("\t.ident", "\t.weak")):
