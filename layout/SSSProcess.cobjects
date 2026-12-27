@@ -802,6 +802,7 @@
 080a11c0 src/SSSProcess/starrec/DecoderAns_Thread.c
 080a1704 src/SSSProcess/starrec/DecoderAns_Create.c
 080a18c8 src/SSSProcess/starrec/DecoderAns_Start.c
+080a1954 src/SSSProcess/starrec/DecoderAns_Decode.c
 080a1b30 src/SSSProcess/starrec/DecoderAns_ReadHeader.c
 080a1b8c src/SSSProcess/starrec/DecoderAns_SetOutput.c
 080a1c34 src/SSSProcess/starrec/DecoderAns_Abort.c
