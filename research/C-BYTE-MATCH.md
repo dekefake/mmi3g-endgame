@@ -14514,3 +14514,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   share a block in the firmware may be separate cases with the same text that were merged later (`case Int:`, `case Long:` and `case ULong:` each with
   its own `memcpy`, `CValue::updateValue`; 720 case orders had failed). A jump table that starts at 0 or runs past the last useful value shows
   explicit cases with a body equal to `default`'s: GCC drops a case that shares the `default` label.
+- **A struct copy where the source's address is computed into its own register but only the second word uses it**: the struct has an
+  `operator=` with `if (this != &other)`. In `a[i] = a[i + 1]` the test folds away and leaves the pointer behind (`CNdrTelegramList::removeAt`).

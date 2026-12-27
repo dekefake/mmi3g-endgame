@@ -7,6 +7,15 @@
 #include "CNdrTelegram.h"
 
 struct CNdrTelegramEntry {
+    CNdrTelegramEntry &operator=(const CNdrTelegramEntry &other)
+    {
+        if (this != &other) {
+            key = other.key;
+            telegram = other.telegram;
+        }
+        return *this;
+    }
+
     int key;
     CNdrTelegram *telegram;
 };
