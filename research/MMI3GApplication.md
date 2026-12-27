@@ -4598,9 +4598,6 @@ Parked:
   (length check as two flags), `08e958a4` buildNavDbFileName 4 (`switch` over 0 and `.` and a shared
   exit; `return -1` after the recursion is `bt; bra` there, `bf` here), `08e96bf0` searchDbInfo 12, `08e92208` getIsoStatus (second
   `cmp/pz r0` after the stores), `08e9b398` CCdmAttachJob::execute 37.
-- `08ea3bcc` lockDatabase 8, `08ea3cac` lockNdl 7: all registers match with `-fno-loop-optimize`, a lock pointer passed to an inlined function and
-  `for (;;)` loops that return on the right count; the load of the lock address is scheduled before the `pr` push here. Before that: Pointer,
-  reference, `const` pointer and volatile subsets ruled out; best 7 with a non-volatile `m_writers`, which breaks `08ea3abc`.
 - `08ea4b34` getExternalPoiData 8: data pointer in r7, then copied to r0; result variable and early returns ruled out.
 - `08ea9380` getChunkListText, `08ea9644` getNodeListText about 60: the inner loop stands before the outer test.
 - `08eaa03c` getPreviousTable 2: `mov #-1,r0` in a delay slot where ours has `nop`.
