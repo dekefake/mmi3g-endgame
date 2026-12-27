@@ -1023,7 +1023,7 @@ public:
     void stopScrolling(int reason) __asm__("FUN_08d34b78");
     void setMarkerPosition(const int &id, int position) __asm__("FUN_08d340d0");
 
-    void setTarget(const CGMapPosition &target, int route, const CGMapTileId &tile, int isUserMotion) __asm__("FUN_08d344e4");
+    void setTarget(const CGMapPosition &target, int route, const CGMapTileId *tile, int isUserMotion) __asm__("FUN_08d344e4");
     void dragCenter(const CGMapPosition &center) __asm__("FUN_08d345b4");
     int takeChanges() __asm__("FUN_08d34164");
     void updateMarkers(int id) __asm__("FUN_08d340b0");

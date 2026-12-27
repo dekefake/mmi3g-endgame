@@ -4288,8 +4288,6 @@ Differences are the number of instructions of the best draft that differ.
 - `08d30f1c` (path block `>>`): the firmware loads the bit-field word at +20 before the value read into the frame, ours
   after it. Ruled out: signed and unsigned fields, the value `int`, `unsigned`, an array or a bit-field struct, a pointer or
   reference to the block, the mask written out on an `int` (gives the load order, but the `or` lands in the other register).
-- `08d344e4` (`CGMapView::setTarget`): only `r9`/`r10` (tile and `this`) are swapped, which makes the byte copy of the tile's layer one
-  `mov` longer. Ruled out: inline setters, a tile reference, `const` locals.
 - `08d345b4` (`CGMapView::dragCenter`): storing the scaled x and y in the member through a reference before the stack copy gives the head. Left:
   the address of the camera control is loaded after the step in the firmware, before it in ours, and the target is cleared later. Ruled
   out: 90 forms of the scaling, the step and the tail.
@@ -4428,15 +4426,15 @@ Parked functions, each complete in logic; the number is the differing lines.
 
 - Constructors: `08defd28` (`CMostHandle`: masks with `0xffff` and copies `this` to `r0`; no GCC 2.95, 3.3 or 3.4 level and no parameter type
   gives it), `08dd7688` (`CHBMOSTDiagnostics`, 9: the first timer's listener is computed in `r0`).
-- Net block and registry: `08dd7c00` (`findRequest`, 40), `08dd7f44` (`requestNetBlockInformation`, 54), `08dd8144`
-  (`processDeviceInfoResult`, 28: only `r10`/`r11` swapped), `08dd9260` (`onConfigInvalidMsg`, 51).
-- Device scanner: `08ddbe98` (`checkForConflict`, 73), `08ddc308` (`sendConfiguration`, 17: counter and text pointer swap `r10`/`r11`),
-  `08ddcdbc` (`onAnswerFromIgnoredDevice`, 18).
-- Net service wrapper: `08ddf650` (service status event, 15), `08ddf898` (`onSyncInitResourceCompleted`, 6: `r8`/`r9`).
-- Packetizer, monitor and routing: `08de073c` (`checkForPacketizerActions`, 10: `r8`/`r9`), `08de1d14` (`onInicMsg`, 30),
-  `08de419c` (`addSession`, 28).
-- MOST message transport: `08df2d68` (`sendMOSTMessageToClient`, 34), `08df2ee0` (`changeInstanceId`, 36), `08df30ac`
-  (`processMOSTMessage`, 35), `08df321c` (`sendMOSTMessageToClients`, 62), `08df3630` (`sendMostMessage`, 22), `08df38a0` (`sendDeviceId`, 2: with `int length = sizeof(packet)` and
+- Net block and registry: `08dd7f44` (`requestNetBlockInformation`, 6: the information pointer is in `r0` with the offset in `r1`, ours in
+  `r2` with the offset in `r0`; draft shape: `unsigned position`, a local `unsigned short size` before `sendMessage`).
+- Device scanner: `08ddbe98` (`checkForConflict`, 56: the firmware loads the list access function anew after the loop), `08ddc308` (`sendConfiguration`, 17: counter and text pointer swap `r10`/`r11`).
+- Net service wrapper: `08ddf898` (`onSyncInitResourceCompleted`, 5: `r8`/`r9` of the information pointer and the
+  constant 240; pointer parameters, inline wrappers for the token and the response, references and flags ruled out).
+- Packetizer, monitor and routing: `08de1d14` (`onInicMsg`, 3: the guard of the loop compares the count with a zero loaded into
+  `r1`, the counter gets its own zero; 25 loop headers ruled out).
+- MOST message transport: `08df30ac` (`processMOSTMessage`, 6:
+  only the two byte loads of the function id differ, the firmware steps one pointer back; 16 forms ruled out), `08df3630` (`sendMostMessage`, 22), `08df38a0` (`sendDeviceId`, 2: with `int length = sizeof(packet)` and
   the fields written one by one, `deviceHigh` before `lengthHigh`, only those two stores are swapped).
   The header words are built in another order; value, const reference and word helpers, `-fno-regmove`, `-fno-gcse`, `-O2` and
   `-fforce-addr` were tried.
@@ -4810,7 +4808,8 @@ Differences are the number of instructions of the best draft that differ. The fl
 - Registers swapped: `08e823ac` initializeNobss (r9/r10; the settings value is read from
   0x987496c with `mov #188,r0; mov.l @(r0,r1)` in both branches) 62.
 - `08e83ad4` createChannelLock 14 (right size, `r9`-`r11` rotated: result, task, table), `08e8d96c`
-  checkHeader 13, `08e8401c` splitSeconds 32
+  checkHeader 13 (one `int i` for the driver, disc and count loops, a `goto failed` tail; only the count loop's registers r5-r7 are left,
+  right with `-fno-if-conversion` but then `count++` keeps its branch; 40 forms of the count ruled out), `08e8401c` splitSeconds 32
   (the year lives in the frame after the leap year test, one store and two loads).
 - `08e8a2e0` watchDebugLevel 35 with `-fno-gcse` and the wait in an inline function that returns the "still open" flag in a `for` over all
   opened files: all that is left is that the firmware keeps the addresses of three functions and of `g_isEnabled` in registers, which gcse does.

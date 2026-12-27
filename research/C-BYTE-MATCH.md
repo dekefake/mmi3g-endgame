@@ -14011,3 +14011,13 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - Two long-lived pseudos swapped where one is the register of a known zero: `m_errors = CDBErrorBits(); m_errors.m_bits = 0;`
   (an extra dead struct copy ahead of the store) plus `const T &x = list.at(0);` before the assignment
   (`CPNavUpdateCtrl::adjustPathToCheck`, 8 to 0; both were needed).
+- Two register parameters swapped, one of them used through `add #n` in place at its last use: make that one a pointer parameter instead of a
+  reference (`const T *tile`, `= *tile`). A reference is a constant register and ranks differently.
+- Stack slots of `short` and `char` locals passed by address come before those of `int` locals, whatever the declaration order. When the
+  firmware has them behind the `int`s, they are one-member structs (`struct { unsigned short value; }`).
+- A tail call that the firmware makes and ours does not, in a function with a class parameter: a member called on that parameter takes its
+  address, which rules out the tail call. Make the parameter a plain word and test it with a static function.
+- A register such as `r6` picked for an address while `r3` is free: the address is the third argument of the next call. The callee takes two
+  references where the draft passes one struct.
+- Header bytes or keys that come out with other registers or in another load order (`hi << 8 | lo`, zero and one stored in turns): try setters
+  and key builders that take `const unsigned char &`, and build the two sides of a comparison with `or` operands in opposite order.

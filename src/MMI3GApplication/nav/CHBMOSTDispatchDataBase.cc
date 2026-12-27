@@ -294,7 +294,8 @@ int CHBMOSTDispatchDataBase::processInternalMessage(const CHBMostChipMessage &me
     if (functionId == FUNCTION_NOTIFICATION && message.opType == OP_SET)
         isForwarded = processNotificationCommand(message, contextId);
     else if (isSessionStart[message.opType])
-        addSession(CHBDispatchKey(message.fblockKey(), message.functionId()), 0, contextId, messageHandle(message));
+        addSession(CHBDispatchKey(message.fblockKey(), message.functionId()).m_value, 0, contextId,
+                   messageHandle(message));
     return isForwarded;
 }
 
@@ -500,4 +501,26 @@ void CHBMOSTDispatchDataBase::processReport(const CHBMostChipMessage &message, C
                   arrayWindow->m_contextId, arrayWindow->m_handle);
         delete arrayWindow;
     }
+}
+
+void CHBMOSTDispatchDataBase::addSession(unsigned key, int isExternal, int contextId, unsigned short handle)
+{
+    int isNeeded = 0;
+    unsigned value = key;
+    switch (CHBDispatchKey::instanceOf(value)) {
+    case 0:
+        if (!hbKeepsFixedInstance())
+            addWildcardSession(reinterpret_cast<const CHBDispatchKey &>(key), isExternal, contextId, handle);
+        else
+            isNeeded = 1;
+        break;
+    case LAST_INSTANCE:
+        addBroadcastSession(reinterpret_cast<const CHBDispatchKey &>(key), isExternal, contextId, handle);
+        break;
+    default:
+        isNeeded = 1;
+        break;
+    }
+    if (isNeeded && isExternal == 0)
+        addTarget(CHBDispatchTarget::SESSION, value, contextId, handle);
 }
