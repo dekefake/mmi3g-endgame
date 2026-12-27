@@ -7820,6 +7820,7 @@ split src/MMI3GApplication/gcf/Ctemicbluetoothdiagnoseapi.cc
 split src/MMI3GApplication/gcf/Ctemicbluetoothdiagnoseapi_integrityVersion.cc
 split src/MMI3GApplication/gcf/Ctemicbluetoothdiagnoseapi_dtor.cc
 split src/MMI3GApplication/gcf/Ctemicphoneapi_responses.cc
+split src/MMI3GApplication/gcf/Ctemicphoneapi_callWaiting.cc
 split src/MMI3GApplication/gcf/Ctemicphoneapi_networkOperator.cc
 split src/MMI3GApplication/gcf/Ctemicphoneapi_callList.cc
 split src/MMI3GApplication/gcf/Ctemicphonebookapi_requests.cc

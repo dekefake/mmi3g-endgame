@@ -2586,9 +2586,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     five more insns or `gcf` one more reference). With the address of `ok` taken all registers are right and only the last `ok = 0` is
     `mov r0,r12`. Ruled out: every subset of calls through `rc`, forms of the null test, the send test and the return, declaration orders, `if (!gcf)` first, `i` and `count` spellings.
     The last `ok = 0` is `mov r0,r12` in ours. 970 more mixes of the test forms, types and the status reference are ruled out.
-  - `09239ce4` (`Ctemicphoneapi::onCallWaiting`): `onCLIR` with a list value. With both zeroes from an `r0` local,
-    declared before `cmd` and an empty `asm` on it between them, only the trace argument's load lands one line late.
-    `actionName` needs a live length over 153 insns to lose `r13` to the string destructor's address.
   - `085669b8` (`MapPresCtrl::requestViewFreeze`, class in `nav/MapPresCtrl.h`): all matches but the slot of the
     `view == m_viewIndices[0]` branch: the original fills it with the else arm's `mov #0,r6` (a needless last
     argument of the warning), ours with `mov r14,r4` of the first arm. Ruled out: named and by-reference operands,
