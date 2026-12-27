@@ -4241,14 +4241,9 @@ Parked functions, each complete in logic; the number is the differing lines.
 
 - Constructors: `08defd28` (`CMostHandle`: masks with `0xffff` and copies `this` to `r0`; no GCC 2.95, 3.3 or 3.4 level and no parameter type
   gives it), `08dd7688` (`CHBMOSTDiagnostics`, 9: the first timer's listener is computed in `r0`).
-- Net block and registry: `08dd7f44` (`requestNetBlockInformation`, 6: the information pointer is in `r0` with the offset in `r1`, ours in
-  `r2` with the offset in `r0`; draft shape: `unsigned position`, a local `unsigned short size` before `sendMessage`).
 - Device scanner: `08ddbe98` (`checkForConflict`, 56: the firmware loads the list access function anew after the loop).
 
   gives it).
-- Net block and registry: `08dd7f44` (`requestNetBlockInformation`, 5: the information pointer is in `r0` with the offsets 576 and 756 in
-  `r1`, ours in `r2` with the offsets in `r0`; the last trace takes the position too; draft shape: `int position`, the maximum read as
-  `signed char` and cast, a local `unsigned short size` before `sendMessage`. The pointer as an `int` turns the second access only).
 - Device scanner: `08ddbe98` (`checkForConflict`, 56: the firmware loads the list access function anew after the loop), `08ddc308` (`sendConfiguration`, 17: counter and text pointer swap `r10`/`r11`).
 - Net service wrapper: `08ddf898` (`onSyncInitResourceCompleted`, 5: `r8`/`r9` of the information pointer and the
   constant 240; pointer parameters, inline wrappers for the token and the response, references and flags ruled out).
