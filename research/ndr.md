@@ -385,6 +385,9 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   inline helpers tried. Also ruled out: `goto` forms of the arms and copies of the parameters. In a rename replay r3 is either
   taken by a chain of the entry block that later vanishes, or the second flag has it before renaming. Dead statements at every position
   (1278 variants) and 6000 mixes of `case 0`, flag test and `c` forms give nothing either.
+  Nor do 86 single compiler flags, 2100 `isBlank` helper forms and 12,900 mixes over the whole function. A repeated term (`(c == ' ') | (c == '\b') | (c == ' ')`)
+  gives 2 of 222, but the result then sits in r3 instead of r5. The rename dump needs the `'\b'` flag in r3 before renaming: something takes r2 across that
+  block and vanishes later.
 - `CDrCore` (0x8081658-0x8081b04, C++): a table of 256 channel pointers (`prev`
   buffer, length, counter, period); `run` delta-codes each log stream (`LogStream` from `logstream.c`) against the previous one.
 - `COperator` (`CDiagState.cc`, vtable 0x8097af8, a `CComponent`) evaluates an operator list: operands and

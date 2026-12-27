@@ -15196,3 +15196,58 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   gives a window for the count of each pass. Then print the counts per source variant instead of the mismatch: instructions that combine removes
   later (`unsigned char` accessors that go through a nested inline byte reader, a `short` return) count here and leave no trace in the code
   (ndr's `navSvinfo`, 218/205 to 236/223). A repeated store in several arms also fits the window, but raises the references of its address and swaps registers.
+- **A function address loaded again into a second call-saved register, or shared in ours and not in the firmware**: sweep the flags on a draft before the source,
+  above all `-fno-cse-skip-blocks` and `-fno-cse-follow-jumps`, each a few seconds (`CGNavAppRISM::processNavEvent`, 92 to 15 lines by the flag alone).
+- **A call result passed on as a reference**: `const X &r = f(); object.g(r);` and `object.g(f())` differ in when the object and its vtable are loaded. Bound first,
+  the call comes before the load (`prepareNextPoint`, 20 to 0). An argument built after the constructor of its neighbour is a call in an inline member.
+- **A value loaded before the stack arguments of a call are popped**: its test is a statement of its own, `int isFirst = bestIndex < 0; if (isEither(isFirst, a < b))`.
+  Two comparisons joined with `|` through an `int` inline have no `extu.b` (`checkRoutePart`, 40 to 23; the order of the assignments gave the rest).
+- **Many independent stores in an unknown order**: hill climb by script, moving one statement at a time and keeping what lowers the difference.
+- **An outer flag that shares its register with another variable in the firmware** is one variable reused (`scanArguments`, 589 to 296). The other way round, an inner
+  loop's counter with a register of its own is its own variable, `for (int j = i + 1; ...)`.
+- **Extra extensions around a digit loop**: `while ((digit = *format - '0') <= 9)` with an unsigned `digit`. Tests that must stay two branches:
+  `if ((amount = precision) || flag)` and `while (--index > exponent && precision)`.
+- **Bit test shapes from an inline**: `(t[c] & 4) != 0` gives `(x >> 2) & 1`, `!(t[c] & 4)` gives `extu; shlr2; xor #1; and #1`, and `(a == b) ^ 1` in an `operator!=` returning
+  `int` gives `mov #1,r1; xor r1,rN`. `int` or `void` for a call whose result is ignored changes the scheduling at the call.
+- **Reload registers one step off for a long stretch**: they rotate, so the cause is one more or one less reload before the first difference.
+- **A variable in a stack slot in the firmware and in a register in ours, though it conflicts with r8-r13**: global alloc evicts a register that only local alloc
+  uses when `refs / live length`, summed over those pseudos, is below the variable's own. Look at which short lived values hold that register in the firmware
+  (`CDiagDVDTestExecuteJob::readBlocks`, not finished).
+- **Sweep hygiene**: a text replacement must not reach the helper it introduces. One made its helper call itself; the call it left lowered the difference from
+  178 to 126 lines and looked like progress. Read the masked diff of a new best before building on it. A masked diff also hides branch targets and
+  swapped compare operands: compare the bytes at the end.
+- **Two hoisted addresses in each other's register, all else equal**: the arm's predicted probability is wrong. A dead `if (hr) hr = 0;` at the
+  head of the arm splits its first block, so the call heuristic of branch prediction no longer applies to it. Afterwards retry the return types
+  (`int` or `void`) of callees and virtuals and the place of flag stores: what was ruled out before the split decides the rest now
+  (io-media-nvidia `nv_spy_run.cc`).
+- **Script only changes that keep the meaning** (swaps of independent stores, dead writes, types): free mutation finds lower scores that are wrong code.
+- **Two callee-saved registers saved, never holding anything visible**: a 64-bit variable lived there. `hi = x64 >> 32` on a zero-extended
+  value becomes 0 only after global allocation, and the later passes drop the pair. Find the kind of value first with a placeholder
+  (`__asm__ volatile ("" : : "r" (q))`), then look for the C that needs it (io-media-nvidia `FUN_081505c0`, 57 to 12).
+- **`x & mask` with the mask in `.rodata` between the strings of the neighbouring functions**: look at 8 bytes there. A zero word behind it makes it a
+  spilled `long long` literal (`inode & 0xff000000`), not a `const` variable; written as a variable no form gives the firmware's registers.
+- **Block order nearly right, frequencies a few units off in `.bbro`**: bbro rotates a loop only when its back edge has more than 4/5 of the header's
+  frequency and sorts traces by frequency, all in integers scaled to the hottest loop. A different form of an unrelated loop then moves blocks elsewhere.
+  Compare the `Trace` lists of the two closest variants and sweep equal forms of the hottest loop: `if (busy) { ...; continue; } waited = 0; break;` instead of
+  `else { waited = 0; break; }`, and `if (n != 0) do { } while (n != 0);` for `while` (multicored's `io_write`, 34 to 0).
+- **The wrong variable is spilled to the stack**: global-alloc ranks by `log2(refs) * frequency / live length` (`.lreg` lists them). `return ret;` instead of
+  `return -1;` in an error arm emits the same `mov #-1` but drops the negative-return prediction, which shifts all frequencies in front of it.
+- **An arm that leaves a loop sits at about 50% in the firmware (inline, or first in the out-of-line blocks) and ours at 1-2%**: predict.c skips the
+  loop-exit heuristic for a branch whose arm holds a C `continue`. Write the other arm as `if (!x) { ...; continue; } y; break;` in a `while (count < 3)`
+  loop, though the `continue` at the end of the body looks redundant (multicored's `send_loop`, 187 to 0 with the wrap step below).
+- **One scratch register rotates (`r1` for `r2`) at call addresses in the arms**: reload hands out spill registers in the fixed cycle r0, r1, r2, r3 along
+  the insn chain, so the register tells the order of the arms when reload runs. loop.c moves the arms that leave a loop out in source order; reorder
+  the exits (`if (n < 0) {...} if (n != 0) {...} else {...}`) instead of working on the registers.
+- **A long loop step in a `for` increment**: an inline helper that returns the new index gives other registers than the statements written out. Put them
+  behind a `next:` label at the end of the body when an inner loop already jumps there.
+- An argument copied at entry to its own stack slot although it is never changed: the parameter is `T *const p` and the
+  function works on `T *q = p;`. Without the `const` the copy is propagated away and the argument's own slot is used.
+- One global's address held in a callee-saved register for some uses and loaded again for others: the function has a local pointer
+  (`order = &scoutBreak`, set in the middle of the first test) and uses it only at the former. Try pointer or global at each use, 2^n forms
+  (`zfsc_look4scout`, 30 to 0).
+- **Call addresses in r1/r2 and one in r0**: the same address is shared by the calls and rebuilt at each, which needs `gcse`; a draft
+  that is closer with `-fno-gcse` is a wrong turn. The odd one in r0 is not shared: a label stands in front of it, from an inline helper that
+  returns 0 or 1 (`if (!skipNext(...)) break;`, `setTmcStart`, 40 to 0). A count and the array behind it as one struct moved the last registers.
+- **An address loaded again in a loop where ours shares it across iterations**: the loop has a second path to its head. `int isDone = 0;
+  if (match) { ...; isDone = 1; } if (isDone) break;` gives it, where a direct `break` lets `gcse` share the address (`findTouchPoint`, 40 to 3).
+- `cmp/ge` in a loop test where ours has `cmp/gt`: the bound comes from an inline accessor (`i < databaseCount(manager)`).
