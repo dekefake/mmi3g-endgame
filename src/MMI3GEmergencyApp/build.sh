@@ -2,13 +2,13 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 . "$root/tools/fw.sh" "${2:?usage: build.sh <outdir> <firmware>}"
+. "$root/tools/qnxlink.sh"
 case $fw_id in
     hnav) paddr=0x08724000 ;;
     bnav) paddr=0x084f6000 ;;
 esac
 ifs=$root/firmware/${FW_TREE}ifs-emg_41
 original=$ifs/usr/apps/MMI3GEmergencyApp
-sdk=$("$root/tools/qnxsdk.sh")
 out=${1:?usage: build.sh <outdir> <firmware>}
 gen=$out/gen
 image=$out/image
@@ -16,21 +16,11 @@ layout=$root/layout/MMI3GEmergencyApp
 link=$layout.link
 cobjects=$layout.cobjects
 rodata=0x0808f28c
-bu=$BINUTILS_2_16_1
-as=("$bu/gas/as-new" -little)
-ld=$bu/ld/ld-new
 
-zdir=$root/.cache/zlib-1.2.3
-if [ ! -d "$zdir" ]; then
-    "$root/tools/fetch_src.sh" "$root/.cache/src/zlib-1.2.3.tar.gz" \
-        1795c7d067a43174113fdf03447532f373e1c6c57c08d61d9e4e9be5e244b05e \
-        https://zlib.net/fossils/zlib-1.2.3.tar.gz \
-        https://downloads.sourceforge.net/project/libpng/zlib/1.2.3/zlib-1.2.3.tar.gz
-    ztmp=$(mktemp -d "$root/.cache/zlib.XXXXXX")
-    tar -C "$ztmp" -xzf "$root/.cache/src/zlib-1.2.3.tar.gz"
-    mv "$ztmp/zlib-1.2.3" "$zdir"
-    rmdir "$ztmp"
-fi
+ztar=$root/.cache/src/zlib-1.2.3.tar.gz
+"$root/tools/fetch_src.sh" "$ztar" 1795c7d067a43174113fdf03447532f373e1c6c57c08d61d9e4e9be5e244b05e \
+    https://zlib.net/fossils/zlib-1.2.3.tar.gz \
+    https://downloads.sourceforge.net/project/libpng/zlib/1.2.3/zlib-1.2.3.tar.gz
 
 rm -rf "$out"
 mkdir -p "$out/units" "$out/c" "$out/cs" "$out/objs"
@@ -59,7 +49,7 @@ inc=$QNX_INCLUDE
 awk '$1=="export" {print $2}' "$link" | sort -u > exports.txt
 
 mkdir zlib
-cp -r "$zdir" zlib-1.2.3
+tar -xzf "$ztar"
 patch -s -d zlib-1.2.3 -p1 < "$root/src/MMI3GApplication/zlib-1.2.3.patch"
 zlib=(inflate inffast deflate crc32 adler32 zutil trees inftrees)
 for name in "${zlib[@]}"; do
@@ -176,10 +166,7 @@ for f in names@*.s; do
     "${as[@]}" --isa=sh4 -o "${f%.s}.o" "$f"
 done
 
-libs=(usr/lib/libgf.so.1 lib/libFF-T2K.so.2 proc/boot/libsocket.so.2 proc/boot/libecpp-ne.so.4 proc/boot/libc.so.2)
-for l in "${libs[@]}"; do
-    python3 "$root/tools/soshdr.py" --sizes-from "$original" "$ifs/$l" "$(basename "$l")"
-done
+qnx_stub sdk12.sizes libgf.so.1 libFF-T2K.so.2 libsocket.so.2 libecpp-ne.so.4 libc.so.2
 
 inputs=()
 for x in $order; do
