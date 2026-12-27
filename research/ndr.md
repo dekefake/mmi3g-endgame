@@ -555,17 +555,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   117 halfwords longer than the original's 527: the keyword values live in stack slots and fr12-fr15 in another
   assignment (`factor` in fr12 in the original), and the polarity goes through a `CWheelPolarity` pointer
   (+0x4cc).
-- `CSensorPhalanx` (drafts in `src/ndr/park/SensorPhalanx.cc`; its fields are read through inline accessors of the member
-  objects: `mState.Speed()`, `mKalman.ScaleSum()`, `mKalman.Heading()`):
-  `Gyro` (0x8070cd4, the gyro sample with the GPS virtual wheel when `mNoWheel` is set): 904 bytes to the original's
-  892, the calls and blocks of the wheel arm match with `Age() <= 19999` as the first arm, `run` assigned in each arm and
-  the speed trend set in an inline method of the block at +0x10bc. Left is block layout: the original copies the
-  `mKalman.Gyro(g); Step(1, run)` tail and the epilogue into the short paths and lays the speed-trend update out after
-  the main line (early `return`s, `mNoWheel == 0` first and a whole-update method tried).
-  0x806fe28 (the `mNoWheel == 3` GPS-message path of `Data`, three ranges) has no draft: it repeats `Gyro`'s
-  virtual-wheel block (speed from `CGpsCheck` +0x24c, the 0x10bc-0x10c4 fields, the 2000/19999 age tests) with the
-  heading update from the GPS course (+0x290, `* 0.1f`, the +-180 wrap) in front; match `Gyro` first, and see
-  `SetGpsMsg` for the speed and course locals.
 - `GyroKalman::Step` (0x80778dc, draft `src/ndr/park/GyroKalman.cc`): 262 of 926, same size and blocks; the
   `e->a < 2 || dt == 0` flag gets an `extu.b` (C++ `bool`) where the original tests the `or` in `int`, and the
   register rotation after it follows. Every `int` spelling (`|`, `(int)` casts, a flag local, an inline

@@ -114,6 +114,16 @@ static inline GpsAge *gpsAge(CGpsCheck *c)
     return (GpsAge *)&c->m23c;
 }
 
+static inline unsigned short fixTick(CGpsCheck *c)
+{
+    return c->m1c4;
+}
+
+static inline long fixSpeed(CGpsCheck *c)
+{
+    return c->m24c;
+}
+
 class CfgParser {
 public:
     void set(const char *buf, unsigned pos, int x) __asm__("FUN_08080e84");
@@ -1710,4 +1720,72 @@ void CSensorPhalanx::LoadState()
         mCalib = 5;
         m14 = 1;
     }
+}
+
+void CSensorPhalanx::Gyro(const GyroIn *g)
+{
+    if (gSenCfg.mOdo != 0)
+        return;
+    mTicks += (unsigned short)(g->time - mTick);
+    mTick = g->time;
+    int run = 0;
+    int on = 1;
+    if (gSenCfg.mNoWheel != 0) {
+        mOdoCount++;
+        mGpsWheel.in.time = g->time;
+        if (gpsAge(&mGpsCheck)->Age() <= 19999) {
+            unsigned short t = fixTick(&mGpsCheck);
+            long d = fixSpeed(&mGpsCheck);
+            unsigned int dt = t - mGpsTime;
+            if (dt != 0) {
+                if (dt <= 149) {
+                    mGpsSpeed = (d - mGpsDist) * 100 / (int)dt;
+                    if (mGpsSpeed > 1800)
+                        mGpsSpeed = 1800;
+                    if (mGpsSpeed < -3600)
+                        mGpsSpeed = -3600;
+                } else
+                    mGpsSpeed = 0;
+                mGpsDist = fixSpeed(&mGpsCheck);
+                mGpsTime = t;
+            }
+            dt = (unsigned short)g->time - t;
+            if (dt <= 149) {
+                d += mGpsSpeed * (int)dt / 100;
+                if (d < 0)
+                    d = 0;
+            }
+            if (d > 199)
+                mGpsWheel.in.ct[0] += d / 36;
+        } else if (mGpsLost == 0) {
+            mGpsLost = 1;
+            Trace(2, "GPS virtual wheel stopped");
+            e27();
+        }
+        if (mGpsLost == 0) {
+            if (gpsAge(&mGpsCheck)->Age() > 2000) {
+                mGpsAge = gpsAge(&mGpsCheck)->Age() / 10;
+                e26((unsigned short)mGpsAge);
+            } else if (mGpsAge != 0) {
+                mGpsAge = 0;
+                e26(0);
+            }
+        }
+        wheelProcess(&mWheel, &mGpsWheel.in, &mState.mData);
+        mPol.Apply(&mState.mData);
+        mStill.Update(&mState.mData);
+        if (gpsAge(&mGpsCheck)->Age() > 10000)
+            mKalman.RequestReset();
+        GyroKalman *k = &mKalman;
+        float a = mState.mData.Dist();
+        float b = mState.mData.Turn();
+        k->mDistAcc += a;
+        k->mTurnAcc += b;
+        k->mWheelMoves = 0;
+        run = on;
+        if (mGpsLost != 0)
+            run = 0;
+    }
+    mKalman.Gyro(g);
+    Step(1, run);
 }
