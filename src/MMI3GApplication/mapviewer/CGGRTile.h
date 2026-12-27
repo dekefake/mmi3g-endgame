@@ -42,6 +42,7 @@ public:
     void setData(const CGGRTileData &data) __asm__("FUN_092f3044");
     void highlight(int color, const CGGRTransform &transform, CGGROpenGL *renderer) __asm__("FUN_092f2100");
     void add(CGGRArea *area) __asm__("FUN_092f307c");
+    void clearStrips() __asm__("FUN_092f30d4");
     void touch(const SGGRPosition &position, int vector, const CGGRTransform &transform, int mode) __asm__("FUN_092f1f18");
     virtual ~CGGRTileJob();
     virtual void unused2();
@@ -415,9 +416,19 @@ public:
     CGGRStripList();
     ~CGGRStripList();
     void add(CGGRStrip *strip) __asm__("FUN_092f319c");
+    void split() __asm__("FUN_092f3618");
+    void collect(const class CGGRQuad *quad, unsigned char edges, float scale) const __asm__("FUN_092f3640");
+    int isEmpty() const { return m_count == 0; }
+    void draw(const class CGGRQuad *quad, float scale) const
+    {
+        if (m_count)
+            collect(quad, 15, scale);
+    }
 
 private:
-    int m_0[11];
+    int m_0[2];
+    int m_count;
+    int m_12[8];
 };
 
 struct SGGRColorComponents {
@@ -567,6 +578,7 @@ public:
     void addLineStrip(const void *vertices, unsigned count, const CGGRLineStyle *style, const SGGRLimits *limits, const SGGRColor *color, unsigned priority) __asm__("FUN_092d03c4");
     void addPolygon(int type, const CGGRPolygon *polygon, unsigned color, unsigned priority) __asm__("FUN_092d0bb0");
     void addArea(const CHBList<TGeometryPoint> &points, const CGGRAreaStyle *style, unsigned priority) __asm__("FUN_092d1620");
+    void prepare(SGGRDrawContext *context, const SGGRPoint *corners) __asm__("FUN_092d1880");
     void loadElements() __asm__("FUN_092d08fc");
     void prepare() __asm__("FUN_092d0b0c");
     void setTransform(const CGGRTransform &transform, const SGGRLimits &limits) __asm__("FUN_092d0cec");

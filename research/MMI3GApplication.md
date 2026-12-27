@@ -4320,10 +4320,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   before the level. `do {} while (0)` around the array's uses and assignments to the parameter do not swap them.
 - `092dacf0` (`CGBrunnelRouteSegment::updateHeights`): 72 of 263 lines. The original keeps `0.0f` for the zeroed point in
   `fr12` and the address of `m_start` in `r9` through the distance; a `height` started at zero gives only the first part.
-- `092d1880` (`CGGRTile::prepare(SGGRDrawContext *, const SGGRPoint *)`: model view, view and screen transform, the two scales, the
-  quad of the visible corners and the strips inside it): same instructions, 42 of 358 lines are order and two registers. The firmware
-  has the quad address in r10 and the constant 1 in r11, ours the other way round, and it loads the spilled context earlier. Ruled
-  out: accessors, const context or members, an early visible flag, the `if` and loop forms, inline helpers, aliasing flags.
 - `092dbed0` (`CGBrunnelRouteSegment::createCorners`: for each point of the left strip the normalized direction to the next one,
   its cross product with (0, 0, 1) times 0.5 is appended to the right strip, point plus and minus normal go to all six layers;
   then `setTextureCoords(layer, 31)` and the size of `m_corners`): same instructions, 67 of 384 lines are registers. The firmware

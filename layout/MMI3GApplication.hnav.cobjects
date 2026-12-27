@@ -11469,6 +11469,7 @@ split src/MMI3GApplication/mapviewer/CGGROpenGL_buildTiles.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGL_render.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGL_ctor.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGL_deleteTile.cc
+split src/MMI3GApplication/mapviewer/CGGRTile_prepare.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_render.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_setCamera.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_drawTerrain.cc

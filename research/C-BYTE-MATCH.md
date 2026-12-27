@@ -14980,3 +14980,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **The address of a member used by two calls sits in a higher callee-saved register than `this`**: the source names it
   (`const CGGRTransform &transform = tile->m_transform;`). Writing `tile->m_transform` twice gives the same instructions, but the
   shared address is then allocated ahead of `this` and every later register shifts. (`CGGROpenGL::deleteTile`)
+- **The address of a local object is set up only after a call whose result is its constructor's argument** (and may take that call's
+  freed register): the argument is a named local (`CGGRTransform inverse = m.inverse(); CGGRQuad quad(corners, inverse);`).
+  With the call written inside the constructor's arguments the address comes first. (`CGGRTile::prepare`)
+- **A member is loaded for an argument ahead of the inlined helper's own test**: the helper takes it by value, not as `const T &`.
