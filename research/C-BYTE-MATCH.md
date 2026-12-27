@@ -13866,3 +13866,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - A quotient copied to a second register before use (`mov r2,r3; add #-1,r2`) next to a remainder test: the source divides
   twice, with the remainder in a variable: `rem = rest % 7; if (rem == 0) set(rest / 7);`. `if (rest % 7 == 0)` and
   `q * 7 == rest` both lose the copy.
+- An inlined helper keeps copies of both its parameters when its checks go through the result, `int ret = 1; if (a == 0 || b == 0) ret = 5;
+  if (ret == 1) {...}`, with the locals assigned after the guard. The order of those assignments, a dead `err = 0` among them,
+  decides which zero register each store uses (`saip/SAIPConfData_GetModeType.c`).

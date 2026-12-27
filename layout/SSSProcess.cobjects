@@ -691,6 +691,7 @@
 08099714 src/SSSProcess/saip/SAIPConfData_GetChannelCtrlParam0.c
 080997b4 src/SSSProcess/saip/SAIPConfData_GetChannelCtrlParam1.c
 08099854 src/SSSProcess/saip/SAIPConfData_GetChannelCtrlParam2.c
+080998f4 src/SSSProcess/saip/SAIPConfData_GetModeType.c
 08099a64 src/SSSProcess/saip/SAIPConfData_GetThreadPrio.c
 08099b00 src/SSSProcess/saip/SAIPConfData_GetAmxDataInputName.c
 08099b98 src/SSSProcess/saip/SAIPConfData_GetAmxRefInputName.c
