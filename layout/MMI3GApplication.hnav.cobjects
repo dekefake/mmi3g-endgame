@@ -10435,6 +10435,7 @@ split src/MMI3GApplication/mapviewer/CGPRFEngine_path.cc
 split src/MMI3GApplication/mapviewer/CScreenRect_union.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngine_registry.cc
 split src/MMI3GApplication/iconrenderer/CIconrendererDevice.cc
+split src/MMI3GApplication/iconrenderer/CStyleArchive_instance.cc
 split src/MMI3GApplication/iconrenderer/CIconrendererImpl.cc
 split src/MMI3GApplication/multicore/console.c
 split src/MMI3GApplication/moip/CHBMOSTOverIPManager.cc

@@ -3345,11 +3345,6 @@ Parked:
     floor_log2(refs) * refs / live length: the state (4 refs over 18 insns, 0.44) loses r8 to info (26 refs over 165,
     0.63); the state needs 6 refs or a life under 13 insns, and its life already holds the three calls of the else
     branch.
-  - `08557254` (`getStyleArchive`): matches with `const char archivePath[] = "/database/MMI3G_MapArchive.xar"` and the like as
-    locals (`usrPath` passed to `CHBString` folds to the literal, and GCC adds a clobber of the `const` object to the
-    `memcpy`, which keeps the address register `r1`). `split` sources cannot bind `.LC` literals, so it needs
-    `splitfuncs.py` and `clscheck.py` to map them. `extern` strings copied with `memcpy` or as structs leave 8 lines. The
-    archive is a function-local static (object `09ce0198`, guard `09ce0190`, `__tcf_0` `08557238`).
   - `0855fde4` (creates the "map2D" and "mapJV" views): only `r10` (the `MapRect` constructor's address) and `r12` (the
     0) are swapped. Ruled out: separate zeros of every type and place, statement orders, setters, default constructors,
     and on retry the zero and the heading declared later (worse) and the six cse/regmove/jump flags.
