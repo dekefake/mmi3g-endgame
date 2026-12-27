@@ -15265,3 +15265,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   that is exactly one step more urgent has another store depending on it, so both fields are `volatile` (`nv_dmx_open`, 24 to 5).
 - `a = b = 1.0` keeps both addresses alive at once and so allocates other registers than two statements. For a long initialiser, search the statement order
   by single moves and score registers and masked instructions separately; the last swap went away with one more move.
+- Instructions of two source parts that never mix although the scheduler could mix them: a loop note stands between them. A loop that runs once and
+  ends in `break` leaves one.
+- The renamer never gives a register its own number back and skips those live across the chain, so the first renamed register of a block tells the raw one.
+  Reload hands out its registers in rotation over all spill registers of the function: one reload into r0 anywhere shifts the ones at the top (`FUN_080fd3e0`).
