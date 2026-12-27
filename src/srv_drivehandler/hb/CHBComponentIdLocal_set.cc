@@ -9,8 +9,8 @@ const char *const &hbComponentName(const int &id) __asm__("FUN_0804d5c0");
 const char *const *hbLoaderProcessName() __asm__("FUN_0804caf0");
 
 extern const CHBTraceInfo traceComponentId __asm__("d_080805f4");
-extern const char textComponentChanged[] __asm__("s_080768dc");
-extern const char textComponentRejected[] __asm__("s_08076900");
+extern const char textComponentChanged[] __asm__("s_080768dc") = "Component name is %s , id 0x%.8x";
+extern const char textComponentRejected[] __asm__("s_08076900") = "Component running in wrong thread. Component name is %s";
 
 class CHBComponentIdLocal {
 public:

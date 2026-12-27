@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms:  */
+
 class CHBTraceInfo;
 
 void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080507d4");
@@ -7,9 +7,9 @@ void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08050870");
 extern const CHBTraceInfo traceThreadTerminated __asm__("d_08080ccc");
 extern const CHBTraceInfo traceComponentLoaded __asm__("d_08080cc0");
 extern const CHBTraceInfo traceWatchdogWarning __asm__("d_08080cb4");
-extern const char threadTerminatedName[] __asm__("s_0807d8f4");
-extern const char componentLoadedName[] __asm__("s_0807d938");
-extern const char watchdogWarningName[] __asm__("s_0807d97c");
+extern const char threadTerminatedName[] __asm__("s_0807d8f4") = "framework_appbase_application_CHBRootServiceStub_threadTerminated";
+extern const char componentLoadedName[] __asm__("s_0807d938") = "framework_appbase_application_CHBRootServiceStub_componentLoaded";
+extern const char watchdogWarningName[] __asm__("s_0807d97c") = "framework_appbase_application_CHBRootServiceStub_watchdogWarning";
 void rootServiceTraces(int initialize, int priority) __asm__("FUN_0806e534");
 
 void rootServiceTraces(int initialize, int priority)

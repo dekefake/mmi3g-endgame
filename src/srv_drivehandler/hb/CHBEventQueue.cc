@@ -2,7 +2,7 @@
 #include "CHBEventQueue.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
-extern const char eventQueueFile[] __asm__("s_08077fa0");
+extern const char eventQueueFile[] __asm__("s_08077fa0") = "CHBEventQueue.cpp";
 
 int CHBEventQueue::append(CHBQueuedEvent *const event)
 {

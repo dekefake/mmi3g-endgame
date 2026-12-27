@@ -80,3 +80,5 @@ bool HBColorTable::set(unsigned i, unsigned char r, unsigned char g, unsigned ch
     }
     return found;
 }
+
+extern HBColor *const hbNoColorPointer __asm__("d_08077fd4") = &hbNoColor;

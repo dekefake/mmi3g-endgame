@@ -32,7 +32,7 @@ public:
 };
 
 extern const CHBTraceVersion requiredVersion __asm__("d_08080630");
-extern const char sVersionMismatch[] __asm__("s_08076cb4");
+extern const char sVersionMismatch[] __asm__("s_08076cb4") = "Cannot use trace server: version is '%d.%d.%d', app requires '%d.%d.%d'. Please update!";
 
 void CHBTracer::connect(const char *name)
 {

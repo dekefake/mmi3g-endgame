@@ -12,8 +12,8 @@ struct CHBAddressValue {
     int m_thread;
 };
 
-extern const CHBAddressValue unknownProcess __asm__("d_08076764");
-extern const CHBAddressValue unknownChannel __asm__("d_080767fc");
+extern const CHBAddressValue unknownProcess __asm__("d_08076764") = { -1, 0x7fff };
+extern const CHBAddressValue unknownChannel __asm__("d_080767fc") = { -1, 0x7fff };
 
 class CHBProcess : public CHBAddressValue {
 public:

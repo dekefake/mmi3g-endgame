@@ -13,14 +13,14 @@ void hbSetCurrentComponent(const int &id) __asm__("FUN_0804dbc4");
 void hbRunComponentHook(const int &id) __asm__("FUN_0805bf90");
 const char *&hbApplicationName() __asm__("FUN_08043804");
 
-extern const char componentMuxFile[] __asm__("s_08077dd0");
-extern const char interfaceMissing[] __asm__("s_08077de4");
-extern const char noText[] __asm__("d_08077e14");
-extern const char requestedInterfaceMissing[] __asm__("s_08077e18");
-extern const char legacyComponent[] __asm__("s_08077e5c");
-extern const char unknownEvent[] __asm__("s_08077e64");
-extern const char componentLoaded[] __asm__("s_08077e68");
-extern const char invalidDestination[] __asm__("s_08077e90");
+extern const char componentMuxFile[] __asm__("s_08077dd0") = "CHBComponentMux.cpp";
+extern const char interfaceMissing[] __asm__("s_08077de4") = "Component %s did not install its interface %s ";
+extern const char noText[4] __asm__("d_08077e14") = { 0 };
+extern const char requestedInterfaceMissing[] __asm__("s_08077e18") = "Component %s did not install the actually requested interface %s ";
+extern const char legacyComponent[] __asm__("s_08077e5c") = "MoCCAV2";
+extern const char unknownEvent[] __asm__("s_08077e64") = "?\??";
+extern const char componentLoaded[] __asm__("s_08077e68") = "Component %s loaded by Event %s from %s";
+extern const char invalidDestination[] __asm__("s_08077e90") = "Got %s with invalid destination address from %s";
 extern const CHBTraceInfo receiveTrace __asm__("d_08080774");
 extern const CHBTraceInfo loadTrace __asm__("d_08080780");
 
@@ -164,7 +164,7 @@ public:
     void remove(CHBThreadAgent *agent) __asm__("FUN_0804ec74");
 };
 
-extern CHBAgentList agents __asm__("d_08080500");
+CHBAgentList agents __asm__("d_08080500");
 
 class CHBComponentMux;
 
@@ -182,7 +182,7 @@ private:
 };
 
 int operator!=(const CHBComponentMux *mux, const CHBComponentMuxLocal &local) __asm__("FUN_0805c130");
-extern CHBComponentMuxLocal componentMux __asm__("d_08080764");
+CHBComponentMuxLocal componentMux __asm__("d_08080764");
 
 class CHBComponentMux : public CHBThreadAgent {
 public:

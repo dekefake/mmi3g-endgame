@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms:  */
+
 
 extern const char id0804e1fc[] __asm__("d_08080600");
 void *baseCast0804e1fc(void *self, const void *id) __asm__("FUN_0804ecc4");

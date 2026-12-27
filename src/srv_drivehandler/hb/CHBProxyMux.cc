@@ -8,11 +8,11 @@ int hbThreadId() __asm__("FUN_08059818");
 void **hbThreadSlot(int key) __asm__("FUN_080577b0");
 int hbCurrentThreadSlots() __asm__("FUN_0805781c");
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
-int hbLength(const char *text) __asm__("FUN_08043558");
-int hbCompare(const char *a, const char *b, unsigned size) __asm__("FUN_08042e90");
+int hbLength(const char *text) __asm__("strlen");
+int hbCompare(const char *a, const char *b, unsigned size) __asm__("strncmp");
 
 extern const char proxyMuxFile[] __asm__("s_0807664c");
-extern const char unknownComponent[] __asm__("s_080766a0");
+extern const char unknownComponent[] __asm__("s_080766a0") = "Proxy requested for unknown component '%s'";
 extern const CHBTraceInfo proxyMuxTrace __asm__("d_080804e8");
 
 struct CHBThreadAddress {
@@ -111,7 +111,7 @@ private:
     int m_key;
 };
 
-extern CHBProxyMuxLocal proxyMux __asm__("d_080804d8");
+CHBProxyMuxLocal proxyMux __asm__("d_080804d8");
 
 class CHBProxyMux : public CHBProxyBase {
 public:

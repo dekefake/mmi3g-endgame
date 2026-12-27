@@ -1,11 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN12CHBSemaphoreC1ERVijii=0x08056560 _ZN12CHBSemaphoreD1Ev=0x080565cc */
 extern "C" void *memset(void *to, int value, unsigned size);
-int pthread_mutex_init(int *mutex, const void *attributes) __asm__("FUN_0804353c");
-int pthread_mutex_destroy(int *mutex) __asm__("FUN_080433d0");
+int pthread_mutex_init(int *mutex, const void *attributes) __asm__("pthread_mutex_init");
+int pthread_mutex_destroy(int *mutex) __asm__("pthread_mutex_destroy");
 void hbReportSystemError(int thread, int level, int error, const char *text) __asm__("FUN_080564c0");
-extern const char cannotInitialize[] __asm__("s_0807755c");
-extern const char cannotDestroy[] __asm__("s_08077574");
+extern const char cannotInitialize[] __asm__("s_0807755c") = "cannot initialize mutex";
+extern const char cannotDestroy[] __asm__("s_08077574") = "cannot destroy mutex";
 
 class CHBSemaphore {
 public:

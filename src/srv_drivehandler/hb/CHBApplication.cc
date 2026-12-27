@@ -4,8 +4,8 @@ typedef __SIZE_TYPE__ size_t;
 extern "C" void *memset(void *to, int value, size_t size);
 void *operator new[](size_t size) throw() __asm__("FUN_080550a0");
 
-extern const char *const applicationName __asm__("d_0807760c");
-extern const int nameSeparator __asm__("d_08077614");
+extern const int defaultStackSize __asm__("d_0807760c");
+extern const int defaultPriority __asm__("d_08077614");
 
 int hbProcess() __asm__("FUN_08043b14");
 const int *hbThreadProcesses(unsigned *count) __asm__("FUN_08043b50");
@@ -26,8 +26,8 @@ private:
     int m_information;
     int m_process;
     int m_ownThreads;
-    const char *m_name;
-    char m_separator;
+    int m_stackSize;
+    char m_priority;
     unsigned m_processCount;
     const char **m_processNames;
     unsigned m_threadCount;
@@ -45,8 +45,8 @@ CHBApplication::CHBApplication(int information)
     memset(this, 0, sizeof(*this));
     m_information = information;
     m_process = hbProcess();
-    m_name = applicationName;
-    m_separator = nameSeparator;
+    m_stackSize = defaultStackSize;
+    m_priority = defaultPriority;
     const char *const *processNames = hbProcessNames(&m_processCount);
     const char **names = new const char *[m_processCount];
     memset(names, 0, m_processCount * sizeof(*names));

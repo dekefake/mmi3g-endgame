@@ -21,12 +21,12 @@ struct TerminationHandler {
 };
 
 extern const CHBTraceInfo assertionTrace __asm__("d_080806e4");
-extern AssertionLimit s_assertionLimit __asm__("d_0807fac0");
-extern HBFile hbStderr __asm__("d_0807ffb0");
-extern const char traceConditionFailed[] __asm__("s_0807783c");
-extern const char printConditionFailed[] __asm__("s_0807785c");
-extern const char traceFailed[] __asm__("s_0807787c");
-extern const char printFailed[] __asm__("s_08077894");
+AssertionLimit s_assertionLimit __asm__("d_0807fac0") = { 0 };
+extern HBFile hbStderr __asm__("_Stderr");
+extern const char traceConditionFailed[] __asm__("s_0807783c") = "%s:%u: ASSERTION \"%s\" failed";
+extern const char printConditionFailed[] __asm__("s_0807785c") = "\n%s:%u: ASSERTION \"%s\" failed\n";
+extern const char traceFailed[] __asm__("s_0807787c") = "%s:%u: ASSERTION failed";
+extern const char printFailed[] __asm__("s_08077894") = "\n%s:%u: ASSERTION failed\n";
 extern TerminationHandler s_terminationHandler __asm__("d_0807fac8");
 extern const TerminationHandler defaultTerminationHandler __asm__("d_08077990");
 extern const char terminatingExit[] __asm__("s_080779a0");
@@ -57,3 +57,8 @@ void hbTerminateByExit()
     hbLog(0, 5, terminatingExit);
     exit(1);
 }
+
+void terminateByExit(void *argument) __asm__("FUN_08058bd8");
+TerminationHandler s_terminationHandler __asm__("d_0807fac8") = { terminateByExit, 0 };
+void terminateByAbort(void *argument) __asm__("FUN_08058c10");
+extern const TerminationHandler defaultTerminationHandler __asm__("d_08077990") = { terminateByAbort, 0 };

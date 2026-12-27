@@ -15,7 +15,7 @@ void hbLog(int channel, int level, const char *format, ...) __asm__("FUN_0805966
 const char *hbTraceLevelName(int level) __asm__("FUN_080519c8");
 void hbTraceToSystemLog(CHBTraceRecord *record) __asm__("FUN_08051a80");
 
-extern const char sRecord[] __asm__("s_08076d50");
+extern const char sRecord[] __asm__("s_08076d50") = "[%s]@%d (%d.%d): %s";
 
 void hbTraceToSystemLog(CHBTraceRecord *record)
 {

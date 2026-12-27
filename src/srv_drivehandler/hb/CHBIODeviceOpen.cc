@@ -1,11 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 const char *hbDevicePath(const char *path) __asm__("FUN_080595fc");
-int openFile(const char *path, int flags, ...) __asm__("FUN_08043574");
+int openFile(const char *path, int flags, ...) __asm__("open");
 int hbLastError() __asm__("FUN_08058394");
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 
-extern const char deviceFile[] __asm__("s_080775bc");
-extern const int openFlags[] __asm__("d_080775ac");
+extern const char deviceFile[] __asm__("s_080775bc") = "CHBIODeviceQNX.cpp";
+extern const int openFlags[4] __asm__("d_080775ac") = { 0, 0x2000, 0x2001, 0x2002 };
 
 class CHBDeviceConnection {
 public:

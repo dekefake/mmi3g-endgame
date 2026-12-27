@@ -4,8 +4,8 @@
 
 extern "C" int fprintf(void *file, const char *format, ...);
 
-extern const char unknownCommandFormat[] __asm__("s_08076d84");
-extern char standardError[] __asm__("d_0807ffb0");
+extern const char unknownCommandFormat[] __asm__("s_08076d84") = "Unknown command %d:%d\n";
+extern char standardError[] __asm__("_Stderr");
 
 class CHBTraceRequest {
 public:

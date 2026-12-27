@@ -41,11 +41,11 @@ enum { CLOCK_MONOTONIC = 2, GET_IMAGE = 0x40100803, GET_THREAD_STATUS = 0xc0e008
 
 void hbSleep(unsigned milliseconds) __asm__("FUN_0805710c");
 int hbCompareLoad(const void *a, const void *b) __asm__("FUN_0805a8dc");
-extern const char addressSpacePath[] __asm__("s_08077738");
-extern const char processDead[] __asm__("s_08077744");
-extern const char priorityFormat[] __asm__("s_0807774c");
-extern const char processDirectory[] __asm__("s_08077754");
-extern const char threadNameFormat[] __asm__("s_08077b68");
+extern const char addressSpacePath[] __asm__("s_08077738") = "/proc/%d/as";
+extern const char processDead[] __asm__("s_08077744") = "DEAD";
+extern const char priorityFormat[] __asm__("s_0807774c") = "%3hi%c";
+extern const char processDirectory[] __asm__("s_08077754") = "/proc";
+extern const char threadNameFormat[] __asm__("s_08077b68") = "TID %u";
 
 void CHBCpuLoad::measureTotal(float *load, int restart)
 {

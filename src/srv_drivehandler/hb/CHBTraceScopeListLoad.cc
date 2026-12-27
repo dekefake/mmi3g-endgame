@@ -20,10 +20,10 @@ int hbReadLine(char *line, int size, FILE *file) __asm__("FUN_0805d5c8");
 void hbFinishReadLine() __asm__("FUN_0805d58c");
 
 extern const CHBTraceInfo s_tracePersistence __asm__("d_080807b0");
-extern const char textLineFormat[] __asm__("s_08078148");
-extern const char textNewline[] __asm__("s_08078160");
-extern const char textInvalidLine[] __asm__("s_08078164");
-extern const char textNoMatch[] __asm__("s_08078198");
+extern const char textLineFormat[] __asm__("s_08078148") = "%%%3ds %%2x %%2x %%2x";
+extern const char textNewline[] __asm__("s_08078160") = "\n";
+extern const char textInvalidLine[] __asm__("s_08078164") = "%s:%d: Skipping invalid text persistence line '%s'";
+extern const char textNoMatch[] __asm__("s_08078198") = "%s:%d: No scope matches '%s'";
 
 enum { NAME_SIZE = 400, FORMAT_SIZE = 18, LINE_SIZE = 4096 };
 

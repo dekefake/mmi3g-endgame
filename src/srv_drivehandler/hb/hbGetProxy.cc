@@ -28,8 +28,8 @@ CHBProxy *hbGetProxy(const char *interface, const char *name, CHBProxyCreate cre
 
 extern const CHBTraceInfo traceGetProxy __asm__("d_08080d24");
 extern const CHBProcess noProcess __asm__("d_08080504");
-extern const char sourceFileProxy[] __asm__("s_0807dc1c");
-extern const char msgNoServer[] __asm__("s_0807dc90");
+extern const char sourceFileProxy[] __asm__("s_0807dc1c") = "CHBProxyBase.cpp";
+extern const char msgNoServer[] __asm__("s_0807dc90") = "service with rolename %s doesn't exist!";
 
 CHBProxy *hbGetProxy(const char *interface, const char *name, CHBProxyCreate create, int fatal, int persistent)
 {

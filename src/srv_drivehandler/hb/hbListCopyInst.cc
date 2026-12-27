@@ -1,22 +1,22 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
-/* asmtree-syms: __movstrSI12_i4=0x08074460 */
+
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
-extern const char file_0807526c[] __asm__("s_0807526c");
-extern const char file_08076420[] __asm__("s_08076420");
-extern const char file_0807664c[] __asm__("s_0807664c");
-extern const char file_08076804[] __asm__("s_08076804");
-extern const char file_08076a8c[] __asm__("s_08076a8c");
-extern const char file_08076e68[] __asm__("s_08076e68");
-extern const char file_08076f9c[] __asm__("s_08076f9c");
-extern const char file_08077720[] __asm__("s_08077720");
-extern const char file_08077b54[] __asm__("s_08077b54");
-extern const char file_0807948c[] __asm__("s_0807948c");
-extern const char file_0807b3c0[] __asm__("s_0807b3c0");
+extern const char file_0807526c[] __asm__("s_0807526c") = "srv_drivehandlerMain.cpp";
+extern const char file_08076420[] __asm__("s_08076420") = "HBServices.cpp";
+extern const char file_0807664c[] __asm__("s_0807664c") = "CHBProxyMux.cpp";
+extern const char file_08076804[] __asm__("s_08076804") = "CHBComponentInfo.cpp";
+extern const char file_08076a8c[] __asm__("s_08076a8c") = "CHBConsumerReg.cpp";
+extern const char file_08076e68[] __asm__("s_08076e68") = "CHBTraceCallbackParam.cpp";
+extern const char file_08076f9c[] __asm__("s_08076f9c") = "CHBDeserializer.cpp";
+extern const char file_08077720[] __asm__("s_08077720") = "CHBSystemLoadQNX.cpp";
+extern const char file_08077b54[] __asm__("s_08077b54") = "CHBSystemLoad.cpp";
+extern const char file_0807948c[] __asm__("s_0807948c") = "CSPLoaderControlStub.cpp";
+extern const char file_0807b3c0[] __asm__("s_0807b3c0") = "CGPosixDeviceHandler.cpp";
 extern const char file_0807dc1c[] __asm__("s_0807dc1c");
-extern const char file_08075dbc[] __asm__("s_08075dbc");
-extern const char file_08075df0[] __asm__("s_08075df0");
-extern const char file_080762c8[] __asm__("s_080762c8");
+extern const char file_08075dbc[] __asm__("s_08075dbc") = "CHBThreadController.cpp";
+extern const char file_08075df0[] __asm__("s_08075df0") = "CHBErrorHandlerThread.cpp";
+extern const char file_080762c8[] __asm__("s_080762c8") = "CHBComponentRegistry2.cpp";
 extern "C" void *memcpy(void *dst, const void *src, unsigned int n);
 
 struct E08044168 {

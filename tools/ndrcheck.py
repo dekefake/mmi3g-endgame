@@ -20,8 +20,6 @@ BIN = None
 RODATA = None
 FLAGS = ("-O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing "
          "-fno-zero-initialized-in-bss").split()
-HBFLAGS = "-Os -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop".split()
-BINFLAGS = {"srv_drivehandler": HBFLAGS}
 QNXDEFS = "-D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__".split()
 ADDR = re.compile(r"^(?:FUN|d|s)_([0-9a-f]{8})$")
 
@@ -75,7 +73,7 @@ def symmap(text):
 def compile_src(src, tmp, extra=()):
     text = open(src).read()
     m = re.search(r"^/\* cflags: (.*) \*/$", text, re.M)
-    flags = [f for f in m.group(1).split() if f != "-gcc=3.4"] if m else BINFLAGS.get(NAME, FLAGS) + (["-fno-exceptions", "-fno-rtti", "-fno-builtin"] if src.endswith(".cc") else [])
+    flags = [f for f in m.group(1).split() if f != "-gcc=3.4"] if m else FLAGS + (["-fno-exceptions", "-fno-rtti", "-fno-builtin"] if src.endswith(".cc") else [])
     inc = os.environ["QNX_INCLUDE"]
     if src.endswith(".cc"):
         incs = ["-nostdinc", "-nostdinc++", "-I" + inc + "/cpp/c", "-I" + inc + "/cpp", "-I" + inc]

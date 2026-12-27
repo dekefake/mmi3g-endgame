@@ -38,7 +38,7 @@ CHBTracer *hbTracer() __asm__("FUN_08051204");
 CHBTracer *hbTracerIfRunning() __asm__("FUN_08051218");
 int hbVsnprintf(char *buf, unsigned size, const char *fmt, va_list ap) __asm__("FUN_0805b1b0");
 CHBTraceInfoRegistry *hbTraceRegistry() __asm__("FUN_0805d8f0");
-extern CHBTraceInfoRegistry *s_traceRegistry __asm__("d_0807faec");
+CHBTraceInfoRegistry *s_traceRegistry __asm__("d_0807faec") = 0;
 extern CHBTraceInfo s_nullTraceInfo __asm__("d_080807a4");
 
 struct CHBTraceInfo {

@@ -30,7 +30,7 @@ union CHBWatchdogMethod {
     } m_parts;
 };
 
-extern const CHBSystemPage *const g_systemPage __asm__("d_0807ffa4");
+extern const CHBSystemPage *const g_systemPage __asm__("_syspage_ptr");
 extern const CHBWatchdogAction expireAction __asm__("d_080783b8");
 extern const CHBWatchdogAction warnAction __asm__("d_080783c0");
 void hbWatchdogExpiredHook() __asm__("FUN_080563dc");

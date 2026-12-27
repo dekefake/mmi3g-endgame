@@ -4,11 +4,11 @@
 #include "CHBString.h"
 
 extern "C" void *memcpy(void *dst, const void *src, unsigned n);
-int hbCompareMemory(const void *a, const void *b, unsigned n) __asm__("FUN_08042f70");
+int hbCompareMemory(const void *a, const void *b, unsigned n) __asm__("memcmp");
 void hbCheckFailed(int line, const char *file, const char *text) __asm__("FUN_08055810");
 extern const unsigned char hbUtf8Length[] __asm__("d_0807f508");
 extern const char sourceFileString[] __asm__("s_08076aa0");
-extern const char badConstructorCapacity[] __asm__("s_08076b78");
+extern const char badConstructorCapacity[] __asm__("s_08076b78") = "CHBString::ctor: Capacity %d not valid!";
 
 CHBString::CHBString(unsigned capacity) : m_p(hbEmptyString)
 {

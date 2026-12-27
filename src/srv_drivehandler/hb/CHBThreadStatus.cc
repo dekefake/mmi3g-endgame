@@ -22,8 +22,8 @@ void hbErrorLog(int code, int level, const char *format, ...) __asm__("FUN_08059
 void hbLogSystemError(int code, int level, int error, const char *text) __asm__("FUN_080564c0");
 CHBThreadRegistry *hbThreadRegistry() __asm__("FUN_08045708");
 extern CHBTraceInfo systemErrorTrace __asm__("d_080802f8");
-extern const char errorFormat[] __asm__("s_08075d64");
-extern const char unknownComponent[] __asm__("d_08075d7c");
+extern const char errorFormat[] __asm__("s_08075d64") = "%s (OS error code %d)";
+extern const char unknownComponent[4] __asm__("d_08075d7c") = { 0 };
 int hbSystemError(const char *text, bool quiet, int error) __asm__("FUN_080467e0");
 const char *hbComponentName(unsigned threadId) __asm__("FUN_08046900");
 const char *hbThreadName(unsigned threadId, const char *fallback) __asm__("FUN_08046960");

@@ -62,9 +62,9 @@ private:
     int m_20;
 };
 
-extern CHBTraceCommandRegistry *s_registry __asm__("d_0807f620");
+CHBTraceCommandRegistry *s_registry __asm__("d_0807f620") = 0;
 extern CHBTraceCommand s_nullCommand __asm__("d_0808068c");
-extern unsigned short s_resultSequence __asm__("d_0807f624");
+unsigned short s_resultSequence __asm__("d_0807f624") = 0;
 
 CHBTraceCommandRegistry *hbTraceCommandRegistry() __asm__("FUN_08052c08");
 
@@ -99,7 +99,7 @@ private:
     short m_24;
 };
 
-extern const char msgResultTooLong[] __asm__("s_08076ec0");
+extern const char msgResultTooLong[] __asm__("s_08076ec0") = "Callback string retval truncated";
 
 CHBTraceArg::CHBTraceArg(CHBTraceCommand *cmd, const char *name, int type) : m_name(name), m_type(type)
 {

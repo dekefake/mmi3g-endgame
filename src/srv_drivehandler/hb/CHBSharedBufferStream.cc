@@ -8,7 +8,7 @@ extern "C" void *memcpy(void *to, const void *from, unsigned size);
 extern "C" void *memset(void *to, int value, unsigned size);
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 
-extern const char byteStreamFile[] __asm__("s_08077024");
+extern const char byteStreamFile[] __asm__("s_08077024") = "CHBByteStream.cpp";
 
 class CHBBuffer {
 public:

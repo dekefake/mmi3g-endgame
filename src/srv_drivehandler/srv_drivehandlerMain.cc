@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08050968 _ZN8CHBTraceD1Ev=0x0805091c _Znwj=0x080550a0 _ZdlPv=0x08054dcc _ZN17CHBThreadSettingsC1Esihitt=0x0804375c _ZN12CHBComponentC1EPKc=0x0804cf58 _ZN12CHBComponentD1Ev=0x08043fdc _ZN15CHBComponentMapC1Ev=0x08043ce8 _ZN15CHBComponentMapD1Ev=0x08043c90 _ZZ19threadConfigurationPKcE8settings=0x0808006c _ZGVZ19threadConfigurationPKcE8settings=0x08080004 main=0x0804467c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08050968 _ZN8CHBTraceD1Ev=0x0805091c _Znwj=0x080550a0 _ZdlPv=0x08054dcc _ZN17CHBThreadSettingsC1Esihitt=0x0804375c _ZN12CHBComponentC1EPKc=0x0804cf58 _ZN12CHBComponentD1Ev=0x08043fdc _ZN15CHBComponentMapC1Ev=0x08043ce8 _ZN15CHBComponentMapD1Ev=0x08043c90 _ZZ19threadConfigurationPKcE8settings=0x0808006c _ZGVZ19threadConfigurationPKcE8settings=0x08080004 */
 #include "CHBTrace.h"
 #include "HBSingleProcess.h"
 

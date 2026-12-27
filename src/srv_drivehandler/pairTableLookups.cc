@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms:  */
+
 extern "C" void *memcpy(void *d, const void *s, unsigned n);
 
 struct P0806d160 {
@@ -61,7 +61,7 @@ struct P0806d3e8 {
     int value;
 };
 
-extern const P0806d3e8 table0806d3e8[4] __asm__("d_0807d6b8");
+extern const P0806d3e8 table0806d3e8[4] __asm__("d_0807d6b8") = { { 0, 0 }, { 1, 1 }, { 2, 2 }, { 3, 3 } };
 int lookup0806d3e8(int key) __asm__("FUN_0806d3e8");
 
 int lookup0806d3e8(int key)
@@ -79,7 +79,7 @@ struct P0806d1f0 {
     int value;
 };
 
-extern const P0806d1f0 table0806d1f0[3] __asm__("d_0807d6d8");
+extern const P0806d1f0 table0806d1f0[3] __asm__("d_0807d6d8") = { { 0, 0 }, { 1, 1 }, { 2, 2 } };
 int lookup0806d1f0(int key) __asm__("FUN_0806d1f0");
 
 int lookup0806d1f0(int key)
@@ -97,7 +97,7 @@ struct P0806d280 {
     int value;
 };
 
-extern const P0806d280 table0806d280[6] __asm__("d_0807d6f0");
+extern const P0806d280 table0806d280[6] __asm__("d_0807d6f0") = { { 0, 1 }, { 1, 2 }, { 2, 3 }, { 3, 4 }, { 4, 5 }, { 5, 2 } };
 int lookup0806d280(int key) __asm__("FUN_0806d280");
 
 int lookup0806d280(int key)
@@ -115,7 +115,7 @@ struct P0806d2c8 {
     int value;
 };
 
-extern const P0806d2c8 table0806d2c8[5] __asm__("d_0807d720");
+extern const P0806d2c8 table0806d2c8[5] __asm__("d_0807d720") = { { 0, 0 }, { 1, 1 }, { 2, 2 }, { 3, 2 }, { 4, 2 } };
 int lookup0806d2c8(int key) __asm__("FUN_0806d2c8");
 
 int lookup0806d2c8(int key)
@@ -133,7 +133,7 @@ struct P0806d310 {
     int value;
 };
 
-extern const P0806d310 table0806d310[7] __asm__("d_0807d748");
+extern const P0806d310 table0806d310[7] __asm__("d_0807d748") = { { 0, 0 }, { 1, 1 }, { 2, 2 }, { 3, 5 }, { 4, 4 }, { 5, 3 }, { 6, 6 } };
 int lookup0806d310(int key) __asm__("FUN_0806d310");
 
 int lookup0806d310(int key)
@@ -151,7 +151,7 @@ struct P0806d358 {
     int value;
 };
 
-extern const P0806d358 table0806d358[7] __asm__("d_0807d780");
+extern const P0806d358 table0806d358[7] __asm__("d_0807d780") = { { 0, 0 }, { 1, 1 }, { 2, 3 }, { 3, 2 }, { 4, 4 }, { 6, 5 }, { 5, 6 } };
 int lookup0806d358(int key) __asm__("FUN_0806d358");
 
 int lookup0806d358(int key)
@@ -169,7 +169,7 @@ struct P0806d3a0 {
     int value;
 };
 
-extern const P0806d3a0 table0806d3a0[2] __asm__("d_0807d7b8");
+extern const P0806d3a0 table0806d3a0[2] __asm__("d_0807d7b8") = { { 0, 0 }, { 1, 1 } };
 int lookup0806d3a0(int key) __asm__("FUN_0806d3a0");
 
 int lookup0806d3a0(int key)

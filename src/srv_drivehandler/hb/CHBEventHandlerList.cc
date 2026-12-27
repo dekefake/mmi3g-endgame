@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
-/* asmtree-syms: _ZN15CHBEventHandlerC1EjiPv=0x08071a54 _ZN7CHBListI15CHBEventHandlerEixEi=0x080724a4 _ZNK7CHBListI15CHBEventHandlerEixEi=0x08072334 _ZN7CHBListI15CHBEventHandlerE6insertEiiPKS0_=0x0807293c _Z10hbListCopyI15CHBEventHandlerEvPT_PKS1_i=0x080728cc _Znaj=0x080550c8 _ZdaPv=0x08055104 __movstrSI12_i4=0x08074460 */
+/* asmtree-syms: _ZN15CHBEventHandlerC1EjiPv=0x08071a54 _ZN7CHBListI15CHBEventHandlerEixEi=0x080724a4 _ZNK7CHBListI15CHBEventHandlerEixEi=0x08072334 _ZN7CHBListI15CHBEventHandlerE6insertEiiPKS0_=0x0807293c _Z10hbListCopyI15CHBEventHandlerEvPT_PKS1_i=0x080728cc _Znaj=0x080550c8 _ZdaPv=0x08055104 */
 #include "CHBList.h"
 
 struct CHBEventHandler {

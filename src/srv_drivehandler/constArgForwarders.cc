@@ -1,7 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms:  */
 
-extern char obj08047a54[] __asm__("d_08080310");
+
+char obj08047a54[4] __asm__("d_08080310");
 int target08047a54(void *obj, int x) __asm__("FUN_0804ec24");
 int call08047a54(int x) __asm__("FUN_08047a54");
 
@@ -10,7 +10,7 @@ int call08047a54(int x)
     return target08047a54(obj08047a54, x);
 }
 
-extern char obj0805b930[] __asm__("d_08080750");
+char obj0805b930[4] __asm__("d_08080750");
 int target0805b930(void *obj, int x) __asm__("FUN_0804ec24");
 int call0805b930(int x) __asm__("FUN_0805b930");
 
@@ -19,7 +19,7 @@ int call0805b930(int x)
     return target0805b930(obj0805b930, x);
 }
 
-extern char obj0805bd28[] __asm__("d_08080760");
+char obj0805bd28[4] __asm__("d_08080760");
 int target0805bd28(void *obj, int x) __asm__("FUN_0804ec24");
 int call0805bd28(int x) __asm__("FUN_0805bd28");
 
@@ -28,7 +28,7 @@ int call0805bd28(int x)
     return target0805bd28(obj0805bd28, x);
 }
 
-extern char obj0805efc4[] __asm__("d_080807e8");
+char obj0805efc4[4] __asm__("d_080807e8");
 int target0805efc4(void *obj, int x) __asm__("FUN_0804ec24");
 int call0805efc4(int x) __asm__("FUN_0805efc4");
 
@@ -37,7 +37,7 @@ int call0805efc4(int x)
     return target0805efc4(obj0805efc4, x);
 }
 
-extern char obj08060cb4[] __asm__("d_08080a68");
+char obj08060cb4[4] __asm__("d_08080a68");
 int target08060cb4(void *obj, int x) __asm__("FUN_0804ec24");
 int call08060cb4(int x) __asm__("FUN_08060cb4");
 
@@ -46,7 +46,7 @@ int call08060cb4(int x)
     return target08060cb4(obj08060cb4, x);
 }
 
-extern char obj08060cd0[] __asm__("d_08080a5c");
+char obj08060cd0[4] __asm__("d_08080a5c");
 int target08060cd0(void *obj, int x) __asm__("FUN_0804ec24");
 int call08060cd0(int x) __asm__("FUN_08060cd0");
 
@@ -55,7 +55,7 @@ int call08060cd0(int x)
     return target08060cd0(obj08060cd0, x);
 }
 
-extern char obj08060cec[] __asm__("d_08080a64");
+char obj08060cec[4] __asm__("d_08080a64");
 int target08060cec(void *obj, int x) __asm__("FUN_0804ec24");
 int call08060cec(int x) __asm__("FUN_08060cec");
 
@@ -64,7 +64,7 @@ int call08060cec(int x)
     return target08060cec(obj08060cec, x);
 }
 
-extern char obj08060d08[] __asm__("d_08080a60");
+char obj08060d08[4] __asm__("d_08080a60");
 int target08060d08(void *obj, int x) __asm__("FUN_0804ec24");
 int call08060d08(int x) __asm__("FUN_08060d08");
 
@@ -73,7 +73,7 @@ int call08060d08(int x)
     return target08060d08(obj08060d08, x);
 }
 
-extern char obj08060d24[] __asm__("d_08080a50");
+char obj08060d24[4] __asm__("d_08080a50");
 int target08060d24(void *obj, int x) __asm__("FUN_0804ec24");
 int call08060d24(int x) __asm__("FUN_08060d24");
 
@@ -82,7 +82,7 @@ int call08060d24(int x)
     return target08060d24(obj08060d24, x);
 }
 
-extern char obj08060d40[] __asm__("d_08080a4c");
+char obj08060d40[4] __asm__("d_08080a4c");
 int target08060d40(void *obj, int x) __asm__("FUN_0804ec24");
 int call08060d40(int x) __asm__("FUN_08060d40");
 
@@ -91,7 +91,7 @@ int call08060d40(int x)
     return target08060d40(obj08060d40, x);
 }
 
-extern char obj08060d5c[] __asm__("d_08080a54");
+char obj08060d5c[4] __asm__("d_08080a54");
 int target08060d5c(void *obj, int x) __asm__("FUN_0804ec24");
 int call08060d5c(int x) __asm__("FUN_08060d5c");
 
@@ -100,7 +100,7 @@ int call08060d5c(int x)
     return target08060d5c(obj08060d5c, x);
 }
 
-extern char obj08060d78[] __asm__("d_08080a58");
+char obj08060d78[4] __asm__("d_08080a58");
 int target08060d78(void *obj, int x) __asm__("FUN_0804ec24");
 int call08060d78(int x) __asm__("FUN_08060d78");
 
@@ -109,7 +109,7 @@ int call08060d78(int x)
     return target08060d78(obj08060d78, x);
 }
 
-extern char obj08060d94[] __asm__("d_08080a48");
+char obj08060d94[4] __asm__("d_08080a48");
 int target08060d94(void *obj, int x) __asm__("FUN_0804ec24");
 int call08060d94(int x) __asm__("FUN_08060d94");
 
@@ -118,7 +118,7 @@ int call08060d94(int x)
     return target08060d94(obj08060d94, x);
 }
 
-extern char obj080733f4[] __asm__("d_08080d4c");
+char obj080733f4[4] __asm__("d_08080d4c");
 int target080733f4(void *obj, int x) __asm__("FUN_0804ec24");
 int call080733f4(int x) __asm__("FUN_080733f4");
 
@@ -127,7 +127,7 @@ int call080733f4(int x)
     return target080733f4(obj080733f4, x);
 }
 
-extern char obj0805f634[] __asm__("d_080807ec");
+char obj0805f634[4] __asm__("d_080807ec");
 void *target0805f634(void *p, void *q) __asm__("FUN_0804e1fc");
 void *call0805f634(void *p, void *q) __asm__("FUN_0805f634");
 
@@ -375,7 +375,7 @@ void *call08047aa8(void *p, void *q)
     return target08047aa8(p, q);
 }
 
-extern char obj0804c148[] __asm__("d_080804f4");
+char obj0804c148[4] __asm__("d_080804f4");
 void *target0804c148(void *p, void *q) __asm__("FUN_0804e740");
 void *call0804c148(void *p, void *q) __asm__("FUN_0804c148");
 

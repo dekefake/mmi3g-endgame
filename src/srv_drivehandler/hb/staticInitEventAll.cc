@@ -4,7 +4,7 @@ void eventInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_0805
 void eventInfoFini(const CHBTraceInfo *info) __asm__("FUN_0805b40c");
 
 extern const CHBTraceInfo trace08075bfc __asm__("d_08080600");
-extern const char name08075bfc[] __asm__("s_080769c4");
+extern const char name08075bfc[] __asm__("s_080769c4") = "CHBInternalEvent";
 void staticInit08075bfc(int initialize, int priority) __asm__("FUN_0804e224");
 
 void staticInit08075bfc(int initialize, int priority)

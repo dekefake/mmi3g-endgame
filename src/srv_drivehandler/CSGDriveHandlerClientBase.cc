@@ -50,7 +50,7 @@ private:
     int m_24;
 };
 
-extern const char sourceFile[] __asm__("s_0807b1bc");
+extern const char sourceFile[] __asm__("s_0807b1bc") = "CSGDriveHandlerClientBase.cpp";
 
 CSGDriveHandlerClientBase::CSGDriveHandlerClientBase(void *context)
 {

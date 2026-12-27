@@ -3,7 +3,7 @@
 #include "CHBString.h"
 #include "CHBList.h"
 
-extern const char sourceFileDeviceRegistry[] __asm__("s_08075f84");
+extern const char sourceFileDeviceRegistry[] __asm__("s_08075f84") = "CHBBootParameter.cpp";
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 
 template <class T> void hbListCopy(T *dst, const T *src, int n)

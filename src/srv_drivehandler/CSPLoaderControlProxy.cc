@@ -73,7 +73,7 @@ void send08073c54(CHBProxy *self, const LoaderPair *p1)
 }
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
-extern const char proxyFile[] __asm__("s_0807df3c");
+extern const char proxyFile[] __asm__("s_0807df3c") = "CSPLoaderControlProxy.cpp";
 
 struct CHBProxyInfo {
     int m_0;
@@ -86,24 +86,26 @@ struct CHBProxyInfo {
     const void *m_28;
 };
 
-extern int proxyInfoInit __asm__("d_0807fca4");
-extern int proxyInfoVersion __asm__("d_0807fca8");
-extern const void *proxyInfoName __asm__("d_0807fcac");
-extern const char proxyInfoText[] __asm__("d_0807df58");
-extern CHBProxyInfo proxyInfo __asm__("d_08080d58");
+int proxyInfoInit __asm__("d_0807fca4") = 0;
+int proxyInfoVersion __asm__("d_0807fca8") = 0;
+extern const void *proxyInfoTimeouts __asm__("d_0807fcac") = 0;
+extern const float proxyTimeouts[10] __asm__("d_0807df58") = {
+    -2.0f, -2.0f, -2.0f, -2.0f, -2.0f, -2.0f, -2.0f, -2.0f, -2.0f, -2.0f
+};
+CHBProxyInfo proxyInfo __asm__("d_08080d58");
 
 const CHBProxyInfo *loaderControlProxyInfo() __asm__("FUN_08073c90");
 
 const CHBProxyInfo *loaderControlProxyInfo()
 {
     if (!proxyInfoInit) {
-        proxyInfoName = proxyInfoText;
+        proxyInfoTimeouts = proxyTimeouts;
         proxyInfo.m_0 = 10;
         proxyInfo.m_8 = 3;
         proxyInfo.m_4 = 0;
         proxyInfo.m_12 = 0;
         proxyInfo.m_24 = proxyInfoVersion;
-        proxyInfo.m_28 = proxyInfoText;
+        proxyInfo.m_28 = proxyTimeouts;
         proxyInfo.m_16 = 0;
         proxyInfo.m_20 = 0;
         proxyInfoInit = 1;

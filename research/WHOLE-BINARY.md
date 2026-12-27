@@ -2634,6 +2634,10 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
 - **this-adjusting thunks** come from classes with a second base (`thunks.cc`); GCC 3.4.4 crashes on one unless an ordinary function
   precedes it in the file. `.ctors`/`.dtors` lines replace `__attribute__((constructor))`, for which C++ builds a `_GLOBAL__I_` wrapper.
 - **`.dynstr` order of a few imports at the end** (`fwrite` behind `free`) is the place of libsupc++'s `pure.o` in the link line.
+- **Constants in a source of their own**: GCC also folds `extern const int x = 63` into the functions of its file, which changes
+  their code. Compare each function's assembly before and after its data moved in; put such constants in a separate file.
+- **A class declared without its members** compiles, but its object gets 1 byte. The distance to the next variable is the real
+  size; a sized struct for it goes into one file (`hb/frameworkObjects.cc`). A gap nothing refers to is an unused object.
 - **Vtables no class in the sources emits in full** are typed constants in `vtables.cc`; a strong definition wins over the
   weak shorter one of a class.
 - **Zero in `.data`**: HB binaries were built with `-fno-zero-initialized-in-bss`; a variable there has `= 0`, one in `.bss` has no

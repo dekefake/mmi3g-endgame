@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
-/* asmtree-syms:  */
+
 #include "CHBList.h"
 
 struct CHBListHeader {
@@ -10,13 +10,13 @@ struct CHBListHeader {
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 void hbCheckFailed(int line, const char *file, const char *text) __asm__("FUN_08055810");
-extern const char sourceFileVector[] __asm__("s_08077be4");
-extern const char msgCheckResize[] __asm__("s_08077c50");
-extern const char msgCheckGet[] __asm__("s_08077c68");
+extern const char sourceFileVector[] __asm__("s_08077be4") = "THBVector.hpp";
+extern const char msgCheckResize[] __asm__("s_08077c50") = "checkResize newSize<0";
+extern const char msgCheckGet[] __asm__("s_08077c68") = "checkGet pos(%d) mSize(%d)";
 extern const char msgCheckInsertPos[] __asm__("s_08077bc1");
-extern const char msgCheckInsertNull[] __asm__("s_08077bf4");
-extern const char msgCheckRemoveRange[] __asm__("s_08077c08");
-extern const char msgCheckRemoveOrder[] __asm__("s_08077c30");
+extern const char msgCheckInsertNull[] __asm__("s_08077bf4") = "checkInsert p==0";
+extern const char msgCheckRemoveRange[] __asm__("s_08077c08") = "checkErase first(%d) last(%d) mSize(%d)";
+extern const char msgCheckRemoveOrder[] __asm__("s_08077c30") = "checkErase first(%d) > last(%d)";
 
 
 void hbListInit(void *list, int capacity)

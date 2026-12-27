@@ -7,8 +7,8 @@ void **hbThreadSlot(int key) __asm__("FUN_080577b0");
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 
 extern const char proxyMuxFile[] __asm__("s_0807664c");
-extern const char statusHead[] __asm__("s_0807665c");
-extern const char statusLine[] __asm__("s_0807668c");
+extern const char statusHead[] __asm__("s_0807665c") = "Component Name: |     Reference | ComonentID\n";
+extern const char statusLine[] __asm__("s_0807668c") = " %s    %x    %x \n";
 
 struct CHBThreadAddress {
     unsigned short thread() const { return m_thread; }

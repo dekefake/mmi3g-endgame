@@ -4,7 +4,7 @@ extern "C" void *memset(void *to, int value, unsigned size);
 extern "C" void qsort(void *base, unsigned count, unsigned size, int (*compare)(const void *, const void *));
 extern "C" int sprintf(char *to, const char *format, ...);
 
-extern const char timerServerName[] __asm__("s_08075fe4");
+extern const char timerServerName[] __asm__("s_08075fe4") = "[timerServer]";
 
 struct CHBThreadRawInfo {
     unsigned short m_id;

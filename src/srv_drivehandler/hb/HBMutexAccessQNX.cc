@@ -21,7 +21,7 @@ enum { PROCESS_PRIVATE, PROCESS_SHARED };
 enum { RECURSIVE_DISABLE = 2, CLOCK_MONOTONIC = 2, TIMEOUT_MUTEX = 0x2000, WAIT_FOREVER = -1 };
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
-extern const char mutexAccessFile[] __asm__("s_08078314");
+extern const char mutexAccessFile[] __asm__("s_08078314") = "HBMutexAccessQNX.cpp";
 
 void hbMutexInit(CHBMutexHandle *mutex, int unlocked, int shared) __asm__("FUN_0805e558");
 

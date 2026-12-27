@@ -2,18 +2,18 @@
 
 extern "C" void *memset(void *to, int value, unsigned size);
 extern "C" int abs(int value);
-int MsgSend_r(int connection, const void *message, int size, void *reply, int replySize) __asm__("FUN_0804296c");
-int pthread_join(int thread, void **result) __asm__("FUN_0804361c");
-int ConnectDetach(int connection) __asm__("FUN_08042c44");
-int ChannelDestroy(int channel) __asm__("FUN_08043018");
-int TimerDestroy(int timer) __asm__("FUN_08042988");
-int *errnoLocation() __asm__("FUN_08042d78");
+int MsgSend_r(int connection, const void *message, int size, void *reply, int replySize) __asm__("MsgSend_r");
+int pthread_join(int thread, void **result) __asm__("pthread_join");
+int ConnectDetach(int connection) __asm__("ConnectDetach");
+int ChannelDestroy(int channel) __asm__("ChannelDestroy");
+int TimerDestroy(int timer) __asm__("TimerDestroy");
+int *errnoLocation() __asm__("__get_errno_ptr");
 void hbFree(void *data) __asm__("FUN_08054d7c");
 void hbSystemError(int thread, int error, const char *text) __asm__("FUN_08056514") __attribute__((noreturn));
-int hbClockId(int process, int thread) __asm__("FUN_080434cc");
+int hbClockId(int process, int thread) __asm__("ClockId");
 long long hbClockTime(int clock) __asm__("FUN_080570b8");
 
-extern const char cannotStop[] __asm__("s_08077450");
+extern const char cannotStop[] __asm__("s_08077450") = "HBTimer: cannot stop timer server thread";
 
 struct HBTimerCommand {
     enum { Stop, Create, Destroy, Start, StartAt };

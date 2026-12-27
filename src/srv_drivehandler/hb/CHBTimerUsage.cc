@@ -11,10 +11,10 @@ private:
     int m_0[2];
 };
 
-extern CHBMutex timerCountMutex __asm__("d_080807f0");
+CHBMutex timerCountMutex __asm__("d_080807f0");
 extern const CHBTraceInfo traceTimerUsage __asm__("d_08080814");
-extern unsigned timerCount __asm__("d_0807fafc");
-extern unsigned timerCountMaximum __asm__("d_0807fb00");
+unsigned timerCount __asm__("d_0807fafc") = 0;
+unsigned timerCountMaximum __asm__("d_0807fb00") = 0;
 
 int hbReportTimerUsage() __asm__("FUN_0805f768");
 
