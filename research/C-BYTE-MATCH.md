@@ -15267,3 +15267,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - One differing line that shows no difference: a branch target. Compare the raw bytes; a statement is on the wrong side of an `if`.
 - Skip loops in decoders: `int next = i + count; if (next > index) break; i = next; reader.skip(count);`.
 - `extu.b` missing in `(code ^ 1) & 1`: an inline helper that returns `int` and keeps the value in a `const unsigned long long`.
+- One field loaded as `@(r0,this)` with `add #n,r0` where its neighbours use a shared base: it was read through an inline getter that returns
+  `const int &` (a getter that returns `int` gives the shared base; `CISLitIterator::restart`).

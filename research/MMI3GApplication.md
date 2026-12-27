@@ -3755,7 +3755,7 @@ Parked functions, each complete in logic; the differences are what is left after
 Differences are the number of instructions of the best draft that differ.
 
 - Order or scheduling only: `08cb03a4` 2, `08cb8a7c` route matcher constructor (one store) 1, `08cb1600` read 3, `08cbead4` 3, `08cb54d8` init_nach_laden 4, `08cd1eac` setValue (copy of
-  `this` later) 4 (`const` on parameters tried), `08cc7830` restart 4, `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
+  `this` later) 4 (`const` on parameters tried), `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
   getDistance 5, `08cc4b38` reAlloc 9, `08cc11d4` converted route constructor 12, `08cba878`
   knot killer constructor (argument loads earlier) 14. Statement orders were searched.
 - `08cdf848`, `08cdf968` (`load` of `COrionIndexLoader` and `COrionContainerLoader`): one pair swapped, the firmware stores the context of the

@@ -15,6 +15,8 @@ extern "C" int strcmp(const char *left, const char *right);
 unsigned getTextLength(const char *text) __asm__("strlen");
 extern "C" void *memcpy(void *target, const void *source, unsigned size);
 
+static inline const int &getBlock(const CISLitLocation &location) { return location.m_block; }
+
 static inline int isPresent(const void *data) { return data != 0; }
 
 static inline int isMissing(const void *data) { return data == 0; }
@@ -64,6 +66,16 @@ void CISLitIterator::startFromPage()
     m_index.m_isFirst = 1;
     m_recordNumber = -1;
     m_recordType = 0;
+}
+
+void CISLitIterator::restart()
+{
+    if (m_cursor.isValid())
+        start();
+    else if (openBlock(m_blockHeader.m_data, m_blockHeader.m_text, m_blockHeader.m_size, getBlock(m_blockPosition)) <= -3)
+        m_isRestored = 0;
+    else
+        startFromPage();
 }
 
 void CISLitIterator::open(const char *text, unsigned blockSize, int block, void *tree, const char *data, const CISLitCursor *cursor)
