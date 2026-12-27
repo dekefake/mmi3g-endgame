@@ -13570,3 +13570,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - A few instructions gone in an inlined open or check function: give it a `short` result (`static inline short xacOpen...`).
 - One delay slot filled from the other side of a branch (or left empty) is a branch prediction: `continue` at the end of an arm, instead of
   `else`, changes it. Try each arm of the loop body with `continue`.
+- `movt r2; movt r1; tst r1,r2` where ours has `and; tst`: one of the two flags was set by a branch (`if (a) x = 0; else x = 1;`, then
+  `x && !b`). `extu.b` behind such an `and` is C++ `bool`: the function was C. Two zero tests folded into one `or` need arguments of different types.

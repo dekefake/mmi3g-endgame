@@ -4065,9 +4065,9 @@ Parked functions, with the best attempt and what was ruled out:
   the firmware the other way round. The speed needs `unsigned long long scaled` set before the size test.
 - `08266e70` (TMC road expansion, move to a position): 335 of 339; the firmware walks the road keys with a spilled pointer in
   either loop. Ruled out: one or two key pointers, indexing.
-- `08264e30` (`CTmcTrackLocationTables`, select tables by country): the firmware leaves the slots of the two regional tests empty,
-  ours fills them with the first instruction of the target; 0-4 more instructions follow. Ruled out: `continue`, inline helper, `?:`,
-  the iterator record used directly, negated `isEmpty`, single compiler passes switched off.
+- `08264e30` (`CTmcTrackLocationTables`, select tables by country): only four branches differ: the firmware leaves the slots of the two
+  regional tests of each loop empty, ours fills them with the first instruction of the target. The loop body starts with a reference to the
+  iterator's record. Ruled out: `continue`, accept flags, `?:`, inline helpers, negated `isEmpty`, single compiler passes switched off.
 - `08267d30` (TMC car position, read link, heading and position): 160 of 166; the firmware keeps the "is matched" flag on the stack and
   tests the shared-state bit as a `short` (`negc; exts.w; tst`). Ruled out: inline helpers by pointer, `bool`/`?:` for the bit.
 - `08268764` (`CTmcTextDecoder`, write a location name): 149 of 151; the firmware copies the request argument to a local stack slot.
@@ -4116,8 +4116,11 @@ Parked:
 
 Lines that differ in the best draft are in brackets.
 
-- Schedule or operand order only: `0828b9c8` and `0828bb38` (2 each, constructor twins), `0828bca8` (3), 
-  `08289e3c` (4).
+- Schedule or operand order only: `0828bca8` (3).
+- `0828b9c8` and `0828bb38` (complete and base object constructor of the maneuver, 2 each): only the zero of the byte at 0x292 is stored two
+  instructions earlier. An inlined base class holds everything up to 0x29a and sets the short at 0x294 in its body, behind an inlined pair of
+  shorts at 0x296; the pair at 0x710 is one `long long` or a value-initialised struct; the arrays are value-initialised. Ruled out: ten forms
+  of the pair, the byte as a class or in the body.
 - `0828fa38` (8): the original loads the limit before it saves `pr`. A `const` extern gives that order, but then swaps `r9` and `r10` (24).
   Pointer, reference and accessor forms and no local at all give one or the other.
 - `0828266c`, `082826f0` (10): `r9` and `r10` swapped.
