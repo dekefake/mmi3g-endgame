@@ -4225,11 +4225,7 @@ Parked functions, each complete in logic; the differences are what is left after
   - `08caec3c` `CGdbCluster` ctor (-24 +23): the entry pointer and `this + 64` swap `r9`/`r10`, and the firmware copies the entry
     before adding 8 for the block count. Ruled out: if and conditional forms of the capacity, a count local, member order,
     loop forms, inline accessors. It needs a `CGTraceMark` local and `next += size` after the layer pointer.
-  - `08caef1c` `CGdbCluster::requestHeader` with outputs (29 lines): the firmware keeps `level` in `r6` and copies it for each field,
-    ours advances `r6`. Ruled out: inline accessors, separate shift local.
   - `08cafa8c` `CGdbCluster::tileAt` (6 lines): `sts fpul` of the first quotient belongs in the second call's delay slot.
-  - `08cafb88` `CGdbCluster::tileId` (-24 +23, registers): level in `r3`, id in `r8`. Ruled out: shift locals, combined conditions,
-    a split id expression.
 
 ## Hydra client and controllers (0x8c8-0x8c9, `hydra/`)
 
@@ -5023,8 +5019,7 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 - `08cdcc68` tree match 4: only the spill of the `characters` parameter, which the firmware puts in the first branch's delay slot.
   Parameter copies, typed copies and the order of the checks were tried. `08cc6af8` directory load 6: loader and its vtable are loaded
-  after `getOffset`. `08cc5c70` main directory load 11: delay slot of the last assert. `08cbf82c` distance of a point to a segment
-  130: the address of `abs` is shared in r9 and x/y are spilled.
+  after `getOffset`. `08cc5c70` main directory load 11: delay slot of the last assert. : the address of `abs` is shared in r9 and x/y are spilled.
 - `08cbcd20` route tree way 10, register names only: the address of the bit reader's bit amount is in r7 in the firmware and in r1 in
   ours. Constructor, reset, setter, base class, reference and separate variables were tried.
 - `08ccd420` search pool range collection 7: the copy of `this` that fills the delay slot of the cancel test, and one `cmp/eq` operand
