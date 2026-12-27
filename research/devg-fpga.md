@@ -15,8 +15,15 @@ with firmware asm for what is not in C yet.
 
 `park <function>` in the layout splices the firmware body over the C one; a static function also gets its address and size.
 
-- `fpga_3d_span_complex_x555` (span_x555.c): 6028 for 6142 bytes; `fpga_3d_span_complex_x888` (span_x888.c): 5756 for 5820.
-  Same steps, prologue and most registers agree; about 300 instructions of each differ: the order and sharing of the case blocks
-  and the copies between the three source factors (x888 has `srcRed` in r4 instead of r6). Tried: about 1500 mixes of the case orders of
-  all ten switches and of the chained, separate and copied factor assignments per span, both arm orders of the `constant` tests.
-  Both came from one source, so forms that suit only one of them are wrong: the best factor forms still differ between the two.
+- `fpga_3d_span_complex_x888` (span_x888.c): exact size, 363 of 2910 halfwords differ; `fpga_3d_span_complex_x555` (span_x555.c):
+  6110 for 6142 bytes, 165 instructions differ. Both came from one source, and what is left is the same in both:
+  - The stencil blocks for `GREATER` and `EQUAL`, and those for `LEQUAL` and `LESS`, stand in swapped places. No order of the cases
+    (all pairs of swaps) nor form of the two arms gives it.
+  - The factors: the firmware computes a case's value into `r1` and copies it to all three (`r2`, `r7`, `r0`), also for `a` alone, which
+    CSE folds unless the temporary is one variable of the function (`factor`). `ONE` in `default` is copied blue, green, red, the others red, green, blue.
+  - x888 has `srcRed` in `r4` and `factorRed` in `r6`, the firmware `r6` and `r2`. `srcRed` is allocated too late: the live length of a variable
+    doubles for each equal constant at the head of its assignments, here the two zeros of `ONE_MINUS_DST_ALPHA` and `ZERO`. x555 has one
+    and the right registers, but any other place for the two cases changes what is spilled (1287 instructions differ).
+  - x555 is 32 bytes short; the missing instructions were not located.
+  Ruled out: one form of assignment for all cases of a switch, a block-scoped temporary per case (one more spill), other forms of the
+  `constant` tests. Judge a change with the registers masked first; the exact count jumps by 1500 when a spill changes.

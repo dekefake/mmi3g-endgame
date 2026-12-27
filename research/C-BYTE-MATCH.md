@@ -14743,3 +14743,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   the inlined function's parameters in their order, then its locals. A loop counter with a slot behind the inline's locals is a local, not the
   parameter. Copies made after a call mean the call stands before the inlined function, not in it.
 - With slots right, split declaration from assignment to order the loads alone. (devg-fpga `fpga_dmac_transfer`, 302 to 0 halfwords.)
+- **A guard around a whole branch**: `if (mask) { ... }` against `if (!mask) goto next;` moves the arms inside it (251 to 116 instructions in devg-fpga
+  `fpga_3d_span_complex_x888`). Try it when an inner `if` has the wrong arm in line although neither arm order helps.
+- **Large functions with many `switch` blocks**: compare with registers and stack slots masked (weight 2) plus the exact lines, and climb over
+  case orders and assignment forms with one to three changes at a time. Afterwards replace each form by the plainest one with the same score.
+- **A variable with several assignments is allocated too late**: `update_equiv_regs` doubles its live length for every constant assignment at the
+  head of the function's insns, as long as they are equal. Another case first keeps the priority.
