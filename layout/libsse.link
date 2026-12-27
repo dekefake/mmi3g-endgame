@@ -179,6 +179,7 @@ object field_ptr_64 .text 0001affc 0001b028
 object filter_free .text 0001b028 0001b16c
 object clear_buf60 .text 0001b16c 0001b1b8
 object band_filter_new .text 0001b1b8 0001b56c
+object high_step .text 0001b56c 0001b95c
 object set_level_param .text 0001b95c 0001bb20
 object get_level_param .text 0001bb20 0001bbf8
 object follow_range .text 0001bbf8 0001bcb8

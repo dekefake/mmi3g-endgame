@@ -38,83 +38,13 @@ firmware file plus the C objects in `layout/SSSProcess.cobjects`.
   Harman's spell matcher library (`Spellm_*`, `StarRecSML_*`): the callers' error strings give the real names. The `Tts*`
   file names there are guesses. `080fe304`-`0810f96c` is Harman's StarRec recognizer. None of it is third-party.
 
-## Parked
+## Left in asm
 
-About 250 functions outside this list are still in asm and untried (`out/build-hnav/SSSProcess/asm`): most of the
-recognition service handlers (`080e963c`-`080f1aa4`), speech output (`080dab34`-`080e442c`), the StarRec session and
-lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`080d19f8`-`080d9d70`).
+Only the third-party speech codec; every other function is in C.
 
-- `GcfGdmData_Create` (`0804dd7c`, malloc 80, mutex, params, timer, pending list): ahead of its own failure
-  blocks the original keeps `*out` (known zero), `d` and the `MutexInit` result in r10, r9 and r8 and loads the
-  `malloc` address afresh for each call. Early returns per failure give a different allocation; nesting the success
-  path inside the tests (one shared cleanup tail) gets the registers (104 of 156, exact size `0804deb4`) but `cse` keeps
-  `malloc` in r13 and the tail moves. A `goto` cleanup ladder also fails to match (114 of 152).
-  Nesting from the timer on gets r8/r9/r10 right too, with the blocks moved. The original stores its zeros after `TimerInit` from
-  the `MutexInit` result, ours from the `TimerInit` one; not the cse path length, a named result or an inlined timer helper.
-  Early returns with one `err` assigned by all three init calls are closest (23 aligned lines, exact size): only the zeros after
-  `TimerInit` (ours `r0`, copied to r8) and the placement of the last cleanup differ. No help there: `err` for some of the calls only,
-  an inlined list or timer helper, the success path nested, a shared `fail` label, `err |=`.
-  Best now 7 lines. Ruled out on top of it: folded `d == 0`/`out == 0` guards in every place with and without
-  `-fno-rerun-cse-after-loop` (792 forms), early return, flag and `else` styles with one `err` (2592), a result variable per call (375).
-  Around `TimerInit` the original reuses the `MutexInit` zero in r8 and loads a fresh 0 in the failure block; ours takes the `TimerInit` result.
-  3,900 forms (helpers returning 0 or 1, late `err`, a separate `rc`, folded guards) do not change that.
-- `SSDsrEnroll_StorePattern` (`080655f4`): 5 lines at exact size. `path == 0 || strcpy || strcat || strcat` in one test, `path` tested before its
-  free, the prompt removal written three times (after `lastPattern == 0`, a failed compare, `rulename == 0`) and two folded guards
-  after `GetFileName4Rule` (they end the cse path, so `enroll + 64` is computed again). `path` must have a doubled life to be spilled:
-  with `path = 0` in the `len == 0` arm and the free after both arms everything fits except that store itself (and the arm's jump),
-  and `strcpy` takes `path` from `r0` where the original reads the slot, as if a label stood before the call. No help: `&path` helpers for
-  the allocation or the free, a copy for the free, `path = 0` at the top, the removals merged with `goto`.
-  The empty-name arm jumps past the free, so the free belongs to the arm that allocates and there is no `path = 0`; written that way `path`
-  keeps a register (priority .159, it has to fall below .117) and 30 lines differ. 725 forms of helper, free and guard and 12 flags do not lower it.
-
-
-### Near misses
-
-Drafts with the right calls and blocks, by differing lines of the disassembly. For most of them only declaration
-orders and split conditions were tried; "swap" is two callee-saved registers exchanged throughout.
-
-- `Wbd11Stream_Create` `080dab34` (17 lines by plain diff, size right, only sched2 order). Two `calloc`s, then a run of constant stores into a
-  3540 byte state: `int` at 3404, four 28 byte band records from 3408 (`short mode[5], low, high, shift; int step; short f16, f18,
-  f20, f22`), three table pointers at 3520, two `int`s, the stream's `in`, `out` and `state`. The order of the `short` stores is
-  settled (per band f16, f20, f18, f22, low, high, shift; then all modes, each band's after its table pointer). Left: the places
-  of the word stores among them. Tried: 4600 random placements, the two `0x590b2` stores adjacent, the stream stores ahead of the
-  last band's modes. Climbing over the word store positions gives 13: `stream->f0` among the modes of band 2, `tables[2]`, `f3532`, `f4`, `state`,
-  `f3536` at the end. Left: the two `0x590b2` stores come out apart (the original has them around the `=252` load), the load of
-  `tables[0]` and `tables[2]`. `long` or pointer types for the word members make no difference.
-  The original stores `bands[3].f20` early through r2, `tables[0]` after band 1's first modes, `tables[1]` near band 2, `tables[2]` last.
-  The plain source order (each band's `step` first, tail `f3532, f0, f4, state, f3536`) is at 23: the constant loads come one cycle early throughout.
-  No help: 504 band and mode helper forms, 29 flags, 11,000 annealed placements.
-
-### Drafts with the right structure
-
-Every call and block is in place; what is left is register allocation. Priorities are greg's `floor_log2(refs) * refs /
-live length` from a `-dl -dg` dump.
-
-- `DSR_TextEnroll` (`08067f50`, 4 KB): a first draft has the calls in order and nothing aligned (2030 instructions against
-  1995, a larger frame). GCC does not inline the tail helpers of that draft at `-Os` (they compile only with `always_inline`), so
-  the original has the tail written out at each site, and its failure paths share exits (`SS_FreePath` and `DSR_ERROR`)
-  where the draft returns early. Frame 124. Outer part: null checks, error
-  message reset, type check, response header, `te_descript_ref`, then one inlined worker whose result string (`DSR_OK` or
-  `DSR_ERROR`, slot 108) goes out as `te_error`. The worker resolves the path (`SS_GetCatFilePath`, then `SS_GetMemoPath`),
-  sets the phonetic code (parameter 527, `SAMPA`), opens the file (`StarRec_IoFileCRCInit`, `StarRecTEF_OpenUniversal`), reads
-  the header (a helper that builds the key `Recognizer_LocaleTEFCharsToIgnore_<language>[_<territory>]` and copies its value
-  into a `malloc` string, slot 104) and loops over `StarRecTEF_GetTEF33Data` and `StarRecTEF_GetTEFExtraData("Ortho4G2P")`.
-  Per entry it picks the code (`UTF8PseudoSAMPA`, `SAMPA`, or `Ortho4G2P` with parameter 530 for the ignore string) and runs
-  one of three copies of an add-pattern helper (the call at `080afb14`, on failure a `dynstring` message
-  `%s. Line %d: %d` and `SSDsrEnroll_EvaluateTEError`). Every failure site carries its own copy of the tail (code back to
-  `SAMPA`, `SSDsr_SetErrorMsg("DSR ", ...)`, TEF and file close, free, parameter 530 reset), with different messages.
 - `081119aa`-`08112fe4`, `08114cbc`, `08114d70` and `081160b0`-`08117a20` (with its pulse search `08115bf0`, called only from there) are an LPC/LSP speech codec, not Harman's: skip.
   `080dad38` (unpacks one coded frame into 29 `unsigned short` parameters with `080dad0c`) and its caller `080daef0`
   (decodes the frame through `081119e4`, `08112208`, `08111d1c` into 240 samples) sit outside those ranges but are
   the same decoder's entry: skip.
 - `08114e14`, `08114f90`, `0811511c`, `08115390` and `081144a0` call each other and the codec (`08114cbc`, `081164e8`)
   and do its LPC arithmetic: part of it, skip.
-- `Phonetizer_Start` (`0810a508`): 1 halfword, size right: `0810a9c6` is `mov r5,r9` where ours has `mov #0,r9`: the
-  index of the lookup helper starts as a copy of its `err` (r5), set to 0 just before. cse folds any copy written in
-  the same block (`index = err`, chained assignments, a zero pinned to r5); `err` itself pinned to r5 keeps the copy
-  but swaps `index` and `last` (r8/r9, 167 off). postreload leaves a register copy alone, so the copy must reach
-  reload. Doubling the two loads of `count` and `phases` in both arms of `if (whole != 0)` between `err = 0` and `index = err`
-  keeps the copy and its register r5, but swaps `index` and `last` (r8/r9, 36 lines): `index` then has priority 0.46 against 0.40,
-  and in the plain form 0.23, because a set known to be zero doubles its life. So the original's copy still carries the zero as a
-  note. Ruled out: about 50 forms of the zeroes around it, null checks of `self` and `net` as breaks (the tests stay),
-  declaration, statement and helper parameter orders.

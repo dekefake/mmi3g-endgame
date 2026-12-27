@@ -288,7 +288,7 @@ int call_17b60(Complex *a, void *s, float *c);
 int spectrum_levels(const Complex *spectrum, SseFrame *f, void *t, Levels *out);
 int suppress_run(int count, Stage *s, void *o, Levels *out);
 int mixer_step(Complex **spec, Stage *s, SseFrame *f, void *o, MixOut *out);
-int high_step(Complex *in, Complex *spec, SseFrame *f, Stage *s, void *o, HighOut *out) __asm__("FUN_0001b56c");
+int high_step(Complex *in, Complex *spec, SseFrame *f, Stage *s, void *o, HighOut *out);
 void copy_bufs(SseHandle *h, SseFrame *d, Stage *s, Complex *x);
 int level_detect(SseFrame *f, void *s, DetectOut *o);
 int pitch_step(Complex *spec, SseFrame *f, void *o, PitchOut *out, char a, char b);

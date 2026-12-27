@@ -43,6 +43,7 @@
 0804db28 src/SSSProcess/GcfGdm_ReadFile.c
 0804dc84 src/SSSProcess/GcfGdm_Hash.c
 0804dcb4 src/SSSProcess/GcfGdm_Dispatch.c
+0804dd7c src/SSSProcess/GcfGdmData_Create.c
 0804deb4 src/SSSProcess/GcfGdmData_Free.c
 0804e030 src/SSSProcess/GcfGdmData_SetEntries.c
 0804e07c src/SSSProcess/GcfGdmData_GetEntries.c
@@ -271,6 +272,7 @@
 08065170 src/SSSProcess/prompter/playerAmxBufferCb.c
 080652c0 src/SSSProcess/prompter/playerSetMarkerEvent.c
 080654d0 src/SSSProcess/Prompt_723.c
+080655f4 src/SSSProcess/dsrenroll/SSDsrEnroll_StorePattern.c
 0806582c src/SSSProcess/dsrenroll/SSDsrEnroll_Destroy.c
 080659d4 src/SSSProcess/dsrenroll/SSDsrEnroll_EvaluateTEError.c
 08065be0 src/SSSProcess/dsrenroll/DSR_GetFreePatternNr.c
@@ -285,6 +287,7 @@
 08066fd8 src/SSSProcess/dsrenroll/DSR_DeletePatterns.c
 08067128 src/SSSProcess/dsrenroll/DSR_CheckConsistency.c
 08067bc4 src/SSSProcess/dsrenroll/DSR_StartEnroll.c
+08067f50 src/SSSProcess/dsrenroll/DSR_TextEnroll.c
 0806920c src/SSSProcess/dsrenroll/DsrEnrollCallback.c
 08069598 src/SSSProcess/dsrenroll/SSDsrEnroll_HandleTimeout.c
 08069868 src/SSSProcess/dsrenroll/DSR_Finish.c
@@ -1252,6 +1255,7 @@
 080d9d3c src/SSSProcess/TtsUtil_1866.c
 080d9d70 src/SSSProcess/spellm/Spellm_TwoListMatch_Step2.c
 080da518 src/SSSProcess/spellm/Spellm_TwoListMatch_Step4.c
+080dab34 src/SSSProcess/stts/Wbd11Stream_Create.c
 080dacb4 src/SSSProcess/TtsUtil_1870.c
 080dad0c src/SSSProcess/starrec/Tts_ReadBigEndian.c
 080db1d0 src/SSSProcess/TtsUtil_1875.c
@@ -1860,6 +1864,7 @@
 0810a218 src/SSSProcess/starrec/Udp_FreeNames.c
 0810a234 src/SSSProcess/starrec/Phonetizer_SetError.c
 0810a3f4 src/SSSProcess/starrec/Phonetizer_Next.c
+0810a508 src/SSSProcess/starrec/Phonetizer_Start.c .rodata=0817a9f0
 0810b13c src/SSSProcess/DsrPhase_2513.c
 0810b150 src/SSSProcess/DsrPhase_2514.c
 0810b19c src/SSSProcess/starrec/PartModel_Create.c
