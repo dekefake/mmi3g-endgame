@@ -15755,3 +15755,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   ends in `break` leaves one.
 - The renamer never gives a register its own number back and skips those live across the chain, so the first renamed register of a block tells the raw one.
   Reload hands out its registers in rotation over all spill registers of the function: one reload into r0 anywhere shifts the ones at the top (`FUN_080fd3e0`).
+- **A pointer or counter one reference short in global allocation** (`23.lreg`: 7 uses, 8 would change its rank): the source has a test behind the loop
+  that is always false and folds after allocation, `for (i = 0; i < o->count; i++) {...} if (i < o->count) return r;`. Find the place first
+  with one `__asm__ volatile ("" : : "r" (&o->count))` per position. If the picks of the renamer are then still off by a few ticks, let the
+  failures inside the loops `goto` one shared exit instead of returning there (`FUN_0811be40`, 52 to 0).

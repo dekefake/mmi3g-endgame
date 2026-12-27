@@ -106,6 +106,8 @@ struct CNvAsfParser {
 
 int CNvAsfParser::ExtStream(NvAsfExtStream *o)
 {
+    NvAsfStreamFlags fl;
+    unsigned sz, rem;
     int r = Read(o->start);
     if (NV_FAILED(r) || r == 1)
         return r;
@@ -137,7 +139,7 @@ int CNvAsfParser::ExtStream(NvAsfExtStream *o)
     r = Read(f);
     if (NV_FAILED(r) || r == 1)
         return r;
-    NvAsfStreamFlags fl = o->flags;
+    fl = o->flags;
     fl.reliable = f & 1;
     fl.seekable = (f >> 1) & 1;
     fl.no_cleanpoints = (f >> 2) & 1;
@@ -159,39 +161,41 @@ int CNvAsfParser::ExtStream(NvAsfExtStream *o)
     r = Read(o->ext_count);
     if (NV_FAILED(r) || r == 1)
         return r;
-    unsigned sz = o->name_count * sizeof(NvAsfStreamName);
+    sz = o->name_count * sizeof(NvAsfStreamName);
     r = Alloc(sz + o->ext_count * sizeof(NvAsfPayloadExt));
     if (NV_FAILED(r) || r == 1)
         return r;
     o->names = (NvAsfStreamName *)alloc;
     o->exts = (NvAsfPayloadExt *)((char *)alloc + sz);
-    unsigned i;
-    for (i = 0; i < o->name_count; i++) {
+    for (unsigned i = 0; i < o->name_count; i++) {
         r = Read(o->names[i].lang);
         if (NV_FAILED(r) || r == 1)
-            return r;
+            goto out;
         r = Read(o->names[i].len);
         if (NV_FAILED(r) || r == 1)
-            return r;
+            goto out;
         r = ReadWStr(o->names[i].len, &o->names[i].name);
         if (NV_FAILED(r) || r == 1)
-            return r;
+            goto out;
     }
+    unsigned i;
     for (i = 0; i < o->ext_count; i++) {
         r = ReadGuid(&o->exts[i].guid);
         if (NV_FAILED(r) || r == 1)
-            return r;
+            goto out;
         r = Read(o->exts[i].size);
         if (NV_FAILED(r) || r == 1)
-            return r;
+            goto out;
         r = Read(o->exts[i].info_len);
         if (NV_FAILED(r) || r == 1)
-            return r;
+            goto out;
         r = ReadBytes(o->exts[i].info_len, &o->exts[i].info);
         if (NV_FAILED(r) || r == 1)
-            return r;
+            goto out;
     }
-    unsigned rem = (unsigned)o->h.size - obj_pos;
+    if (i < o->ext_count)
+        return r;
+    rem = (unsigned)o->h.size - obj_pos;
     if (rem > 77) {
         r = ReadObject(&o->props.h);
         if (NV_FAILED(r) || r == 1)
@@ -209,5 +213,7 @@ int CNvAsfParser::ExtStream(NvAsfExtStream *o)
         if (NV_FAILED(r) || r == 1)
             return r;
     }
-    return 0;
+    r = 0;
+out:
+    return r;
 }
