@@ -1379,6 +1379,7 @@ public:
 class CMostRegistryClient {
 public:
     CMostRegistry registry() const { return m_registry; }
+    CMostRegistry registry(int &status) const { status = m_status; return m_registry; }
     const int &status() const { return m_status; }
 
     int m_0[83];
@@ -1407,6 +1408,7 @@ class CMostAllocationClient {
 public:
     const int &status() const { return m_status; }
     CMostAllocationTable table() const { return m_table; }
+    CMostAllocationTable table(int &status) const { status = m_status; return m_table; }
     const CMostAllocationTable &tableWith(int &status) const { status = m_status; return m_table; }
     int requestAllocationTable(CMostAllocationListener *listener, int first, int second) __asm__("FUN_08de7d90");
 
