@@ -2639,9 +2639,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - `0922e288`, `09232e5c`: lock, optional out, read, unlock; the original rematerialises `self + 0x94` for the
     unlock, ours keeps it (or the constant) in a register. With `-fno-cse-skip-blocks` only `09232e5c`'s `bt.s`
     slot differs. `0922fc18`, the same getter with an early return, matches as written.
-  - `0923e6a0` (array window text search over `m_records[row].parameters()[column - 1]`): matches but the address of
-    the window's tag (`entry + 8`): ours computes it once and spills it (frame 36), the original computes it at both uses.
-    Ruled out: accessors, inline helpers, a second pointer or reference, a nested struct.
   - `0922d204` (`Ctemicbluetoothdiagnoseapi::onExecute`, class in `gcf/Ctemicbluetoothdiagnoseapi.h`): `onOpen` with a
     string-list loop and the send after the append `if`/`else`. The list's zero is an `int rc = 0` that also takes
     call results; all matches but `gcf` and `ok` swapped in r11/r12 (5 references in 80 insns against 10 in 236; `ok` needs

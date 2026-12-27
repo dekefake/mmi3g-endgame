@@ -3850,6 +3850,7 @@ split src/MMI3GApplication/most/CNetworkMasterDevice.cc
 split src/MMI3GApplication/most/CFollowingMasterDevice.cc
 split src/MMI3GApplication/most/CFollowingMasterFMQuality.cc
 split src/MMI3GApplication/most/CArrayWindowProperty.cc
+split src/MMI3GApplication/most/CHBFunctionPropMotherArrayMap_search.cc
 split src/MMI3GApplication/most/CHBFunctionPropMotherArrayMap_move.cc
 split src/MMI3GApplication/most/CHBFunctionPropMotherArrayMap_changes.cc
 split src/MMI3GApplication/most/CHBFunctionPropMotherArrayMap_status.cc
