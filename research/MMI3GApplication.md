@@ -4435,10 +4435,6 @@ Differences are the number of instructions of the best draft that differ.
 - `CGMapLaneRecommendation::laneImage` (08d05088), registers only: the lane type and the image swap r3/r7. The image id is an int that also counts
   the type loop, the lane is a `* const` parameter, the types 128 and 129 give the two line images. Tried: the type as int, byte,
   const, before the switch, read again from the lane, a `do` loop.
-- `operator-(CGPixel, CGPixel)` (08d0ba98) and `operator+(CGVector, CGVector)` (08d0f2f0), registers: the return slot in r2 is copied
-  to r0 first and `b` is loaded before `a`. Tried: locals, members, a named result, the sums in the constructor body, const
-  references, a destructor, a copy constructor, swapped operands. Best 7 with a class
-  that has an empty destructor and `return P(a.x - b.x, a.y - b.y)`; the difference of `x` is in `r3` for `r2`.
 - `CG3DRectangleSet::edgeCollapse` (08d0c410), loop structure: two index loops around `adjacentEdge((*this)[i], (*this)[j])` with
   `(*this)[j]` evaluated first; a collapse jumps back to the first loop, and the end keeps `mov #1,r1; tst r1,r1` of the outer
   `do while`. The four cases match (cases in the order top, bottom, left, right; two pixels, the merged rectangle, remove i, remove
@@ -4659,11 +4655,14 @@ Parked:
 - Registers only: `08e93cf4` addPath (`this`/`result`), `08e9a4c4` lockCdm (r8/r9), `08e9c54c` getState 21 (r12/r13), `08ea0694`
   traceName, `08e93ab8` readIniFile about 40, `08e97d84` loadNavDb 4 (file size read into r0, not r8).
 - Order of two instructions: `08e919ac` CCdmMultiDatabaseAccess::init (last two stores; volatile, local, ternary ruled out),
-  `08e9041c` getDatabaseNameKind, `08e992c4` compareFilename 3 (parameter copies), `08e94b0c` SCdmTraceValue::set, `08ea1758`
+  `08e9041c` getDatabaseNameKind, `08e992c4` compareFilename 2 (null test
+  through an inline `either(int, int)`, name stepped only where the letters are equal; the name copied before the pattern gives the order,
+  but swaps r10 and r11), `08e94b0c` SCdmTraceValue::set, `08ea1758`
   createRing 13 (first `movt` before the zero stores), `08e91e04` read (untried: `long long` offset with `const` parameters).
 - Block layout: `08e91c78` getNext (`m_count == 0` return stays separate), `08e936c4` matchIniLine 17, `08e93f6c` checkConsistency 10,
   `08e94368` openFiles 63, `08e948e0` CCdmDatabaseFiles::read (stack slots of file and retries swapped), `08e9a60c` iterator init 17
-  (length check as two flags), `08e958a4` buildNavDbFileName 7, `08e96bf0` searchDbInfo 12, `08e92208` getIsoStatus (second
+  (length check as two flags), `08e958a4` buildNavDbFileName 4 (`switch` over 0 and `.` and a shared
+  exit; `return -1` after the recursion is `bt; bra` there, `bf` here), `08e96bf0` searchDbInfo 12, `08e92208` getIsoStatus (second
   `cmp/pz r0` after the stores), `08e9b398` CCdmAttachJob::execute 37.
 - `08ea3bcc` lockDatabase 8, `08ea3cac` lockNdl 7: all registers match with `-fno-loop-optimize`, a lock pointer passed to an inlined function and
   `for (;;)` loops that return on the right count; the load of the lock address is scheduled before the `pr` push here. Before that: Pointer,

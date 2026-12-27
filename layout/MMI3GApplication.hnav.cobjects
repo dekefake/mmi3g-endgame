@@ -10408,6 +10408,7 @@ split src/MMI3GApplication/mapviewer/GMapGeometryTools_areas.cc
 split src/MMI3GApplication/mapviewer/GMapGeometryTools_points.cc
 split src/MMI3GApplication/mapviewer/GMapGeometryTools_rounding.cc
 split src/MMI3GApplication/mapviewer/TGeometryPoint.cc
+split src/MMI3GApplication/mapviewer/TGeometryPoint_difference.cc
 split src/MMI3GApplication/mapviewer/GMapGeometryTools_collect.cc
 split src/MMI3GApplication/mapviewer/GScenerySegmentRegions.cc
 split src/MMI3GApplication/mapviewer/CGSceneryArea_intersection.cc
@@ -11399,6 +11400,7 @@ split src/MMI3GApplication/mapviewer/CGLineIterator.cc
 split src/MMI3GApplication/mapviewer/CGVBOManager.cc
 split src/MMI3GApplication/mapviewer/CGGRPainter.cc
 split src/MMI3GApplication/mapviewer/CGAngles.cc
+split src/MMI3GApplication/mapviewer/SGPolygonVector.cc
 split src/MMI3GApplication/mapviewer/SGPolygonVertex.cc
 split src/MMI3GApplication/mapviewer/CG3DMatrix.cc
 split src/MMI3GApplication/mapviewer/CG3DVector3D.cc
