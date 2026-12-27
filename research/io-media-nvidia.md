@@ -688,14 +688,7 @@ they wait for a separate agent with a fresh approach.
   give the class layout.
 - CNvAsfParser (`nv_asf_parser*.cc`, `nv_asf_type_data.cc`): stream +0, state +4, pos +8, callback +16/+20, buf/size
   +24/+28, cur +36, data start +64, packet flags/min/max 0x108-0x110. GUIDs are `d_082b1ea3 + 1 + 16 * i`; two compares
-  against neighbouring GUIDs need separate `.set` symbols or GCC shares one base. Parked in
-  `src/io-media-nvidia/park/`: **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `FUN_081176c0` (Seek, `nv_asf_parser_seek.cc`, 83): `max_packet != sz`
-  (98 to 86) and no `if (r < 0) return r` in the end-of-data arm (the original threads that arm's test into the
-  shared one). Left: registers of the hoisted 64-bit pairs and the modulo's scheduling (`sz` copied twice from
-  r3 in the original); a 64-bit `off` local, `base + 50`, a `const` base, `st` before the seek and other
-  `min`/`max` test spellings don't help. Removing `base = data_start` produces the original's `subc #50` (not `addc #-50`),
-  and per-arm `if (r < 0) return r` matches `cmp/pz; bf` in the end-of-data arm; crossjump still merges `p < data_start + 50`
-  (84 of 192; passing `p -= ...` inside `Seek(...)` keeps 208 halfwords but spills `io`, 139 of 208).
+  against neighbouring GUIDs need separate `.set` symbols or GCC shares one base.
   The LE field reader `Get(p, v, n)` needs `n` as a parameter (`cmp/hs`) and `__attribute__((always_inline))` on a
   separate declaration once used three or more times. libgcc helpers are called by their own names.
   Object parsers whose original copies the object pointer before the last field `add` take it as `T *const o`
