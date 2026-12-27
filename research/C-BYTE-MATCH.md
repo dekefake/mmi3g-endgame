@@ -15254,3 +15254,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   entry stays in `r4`, an index reused for each offset stays in `r0`. If a new local gets a wrong register, try an existing one.
 - A lone `add #8,r15` after a call with stack arguments, directly before the clean-up and a `return` (ours leaves it out), is
   `-fno-defer-pop`.
+- **The same call address in two call-saved registers, copied before the first call** (`mov.l =f,r8`, `mov r8,r9`, `jsr @r8`): cse ended between
+  the two calls, but gcse saw one block. Loop notes (`while (0) ;`) end cse too, but hold the scheduler back, so the copy lands behind the call.
+  A condition that cse folds and that has code in both arms leaves nothing behind: `m_error = error ? error : -1;` after `if (!error) break;`.
+- A constant that is reloaded in the loop body although it is used only once (reload registers one step ahead from there on) is a
+  spilled loop invariant: a local that is not `const` (`int time = RETRY_TIME;` before the loop).
+- The first load of a function scheduled between the register saves reads an object declared `const` (`extern CLog *const log`).

@@ -4057,13 +4057,6 @@ Parked:
 - `08eb454c` unloadDestinations 12: loops are right, the address of the unload function goes through r2, ours r1; return types and
   the count getter ruled out.
 - `08eb4a54` createFreeMemory 5: `cmp/ge; bt.s; mov #1; mov #0` at the end, ours `movt`; `if`, ternary, inline getter ruled out.
-- `08eb280c` updateSystem 44 of about 900 (belongs in `dbmInstall.cc`): in the retry part the firmware keeps the address of the trace object in a second
-  register, which pushes `start` to the stack (frame 68, ours 64). Ruled out: nested or inlined conditions, all loop forms, declaration orders.
-  The copy (`mov r8,r9`) is one that gcse makes only if the register of the first `navTrace` address is set twice in the function.
-  Now 96 for the whole function, no register names ignored (draft `out/s/upd3.cc` of the t3/mmi-opus10 worktree, 797 of 803): it needs
-  `-fno-cse-skip-blocks`, one `int status = 0;` ahead of `isAgain` for all cases, and `error = 0; flags = 0; installProgress.m_2 = 0;` in that order.
-  Left: the copied `navTrace` address (made after the "update failed" trace, used by the invalidate, timeout and cancel traces) and one zero shared by
-  `m_done`, `m_count` and `m_2`. Ruled out: 105 combinations of the status, count and zero orders, 78 flag variants.
 
 CSISAdaptor (`08ea1f38`-`08ea2ac8`) is untried but read: `d_09a5bd8c` isCreated, `d_09a5bd88` isConnected, `d_09a5bd84` last error,
 `d_09a5bd90` channel, `d_09874976` isDisabled, mutex `d_09d22248`. The writers `08ea25e0` (float), `08ea26c4` (int), `08ea27a4`
