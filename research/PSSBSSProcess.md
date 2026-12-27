@@ -629,20 +629,6 @@ it scored nothing; it was not started this round.
 - **Hard-parked.** Rounds a6, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sSimService_ResponseCallbck (08156f60, 2084 bytes, first draft out/wip/unpark-pss-a6/sSimService_ResponseCallbck.c, 1000 vs 1042
   halfwords, 402 aligned lines): a strcmp chain over the eight call names at 0x2c-0x48 with the HnWr/HnRd
   SIMSrvr/SIMClnt and HnStrt/StopSimAP handlers inlined.
-- **Hard-parked.** Rounds a6, a7, a8, a9, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sNetAccess_ProcessThread (08151344, 1768 bytes, draft out/wip/unpark-pss-a9/sNetAccess_ProcessThread.c, 222
-  aligned lines, 654 of 886 halfwords): the loop is the house `while (running != 0 && err == 0)`, the rx check
-  calls GetTickCount before `if (rx->used > 15 || now - rx->tick > 99)`, the locals are declared without
-  initialisers and zeroed as `err = 0; nread = 0; msg = 0; n = 0; running = 0; enc = 0; encLen = 0;` (`encLen`
-  last gives the index-form store at 0x88), the memcpy goes through a block-local `b = n->rx`, and `k = 0` sits
-  before `len = nread + pos`. Returns `arg`; the read length is `115 - pos` with an `int pos = 0` never changed
-  (its REG_EQUIV constant is rematerialised as `mov #0; neg; add #115` and `add #0`). The ring log is a `goto`
-  loop over a `{ pos; buf[256]; } *rg` reading `buf[k + pos]` (the address is reloaded as a sum, `mov r6,r1; add
-  r14,r1`, like the original); the received data goes `if (running != 0) { Sermux or memcpy } else Info`, and
-  Sermux_Receive is `void` here. Left: the original's reload registers rotate over r0-r3 (`err = 1` stores `mov
-  #1,r3` through `@(r0,r14)`, `i++` uses base r3 and value r0), ours never spills into r3 (`-dg`: only `Using reg
-  0/1/2`), so every round-robin choice after the first differs, and the crossjumped error tails follow. 600 random
-  declaration and zero-statement orders, ring-body temporaries and multi-output asms on dead spilled locals don't
-  add r3.
 - **Hard-parked.** Rounds a6, a7, a12, a16, a17, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. NetAccess_Init (0814f688, 2478 halfwords, sNetAccess_CheckDefValues and sNetAccess_RegistrCallbacks inlined;
   draft 2414) and sNetAccess_NADPowerThread (08151cb4, 5200 halfwords, RunIOPort, writeCustomerID,
   CheckNADRecovery and StartSermux inlined; draft 5984): Ghidra-derived drafts in out/wip/unpark-pss-a7, annotated

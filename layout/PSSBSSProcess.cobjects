@@ -58,6 +58,7 @@
 0804e000 src/PSSBSSProcess/VCard_GcfMsgMgr_Call_RecvAcceptCB.c
 0804e1c8 src/PSSBSSProcess/VCard_DASetEventDestination_Call.c
 0804e30c src/PSSBSSProcess/sVCard_DASetEventDest_callDataCompFunc.c
+08151344 src/PSSBSSProcess/sNetAccess_ProcessThread.c
 0804e368 src/PSSBSSProcess/sVCard_DASetEventDest_respDataDecompFunc.c
 0804e3ec src/PSSBSSProcess/VCard_BssOppOpen_Call.c
 0804e588 src/PSSBSSProcess/VCard_DAOpen_Call.c

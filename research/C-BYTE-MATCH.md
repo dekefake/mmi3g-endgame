@@ -13541,3 +13541,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   cross-jump away but add references (PSSBSSProcess `sChat_Run`).
 - **A block that loop.c moves out of a loop lands elsewhere**: it goes to the last barrier before the exit label at the target depth. An early
   `if (size <= 0) return 0;` before the loop provides one.
+- **Every reload register differs after the first few, and the original uses one spill register more** (PSSBSSProcess `sNetAccess_ProcessThread`,
+  156 aligned lines to 1): one insn stores a spilled variable while local pseudos hold r1 or r2, so `find_reg` takes r3 there. `n = a ? b : c;`
+  on a spilled `n` does it, because the jump pass puts `n = c` between the test's operands and the branch; `n = c; if (a) n = b;` does not.
+- **A zero store comes from the wrong one of two zeroed registers**: cse uses the variable whose last mention is latest. A dead assignment near the end
+  (`err = SemaWait(..);` before `return handle;`) moves that choice and leaves no code.
