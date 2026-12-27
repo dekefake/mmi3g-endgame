@@ -58,7 +58,7 @@ typedef struct module_info {
 typedef struct aperture {
     unsigned long long base;
     unsigned size;
-    char *vaddr;
+    void *vaddr;
     int flags;
     int reserved14[5];
 } aperture_t;
@@ -189,8 +189,8 @@ typedef struct dmac_regs {
 
 struct disp_adapter {
     int reserved0;
-    struct fpga_ctx *ctx;
-    struct fpga *fpga;
+    void *ctx;
+    void *fpga;
     void *pool;
     char pad010[0x4];
     struct fpga *vcapExt;
@@ -216,7 +216,7 @@ struct fpga_ctx {
     struct fpga *fpga;
     int external;
     regptrs_t regs;
-    volatile struct dmac_regs *dmac;
+    void *dmac;
     void *dmaBuffer;
     unsigned fallback;
     unsigned planeFlags;
@@ -226,7 +226,7 @@ struct fpga_ctx {
 struct draw_ctx {
     int size;
     disp_adapter_t *adapter;
-    fpga_ctx_t *ctx;
+    void *ctx;
     void *funcs;
     unsigned flags;
     unsigned fgColor;
