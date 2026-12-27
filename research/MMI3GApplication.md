@@ -2458,27 +2458,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   read through inline `const int &` accessors (`mov.w #K,r0; mov.l @(r0,rN)` per field, where plain members share an
   `add` base); a `CVMValue` returned by value bound to a `const CVMValue &` keeps the virtual call; byte compares of
   several fields merge into one masked word compare when written as `a.x != b.x || ...` in the `if` itself.
-- Parked: `08874414` (`CCarServicePresCtrl` constructor; bases at 0, 20, 0x1a0 (named "OnOffPresCtrl", second vptr
-  at 0x1b0), 0x1bc, 0x1cc, 0x1dc, 0x1ec, 0x1fc as in `car/CCarServicePresCtrl_dtor.cc`; models at 0x20c/0x210/0x214
-  from 087ea540/08874308/0884d544 with the `+0x1cc` listener, nine zero words, zero 0x23c/0x240, persistence and key
-  panel handles from 0871951c/0870814c, zero timers, two zero bytes at 0x258; trace d_09cff054; eleven listeners as
-  the destructor removes them; `if (!p) trace.error("mSPHPersistenceProxyPtr is NULL") else p->087195f0(0x80000001,
-  +0x1bc)`; speed 087081d8(0xc0000000/0xc0000001, +0x1ec); two `new` 16-byte timers (08094968, `+0x1dc`);
-  08872a14(this, 500); 0871d9ac(+0x1a0, 0xc0000003, 1)). The persistence handle read into a local first gives the
-  `r4` test. With `-fno-cse-skip-blocks -fno-cse-follow-jumps` everything but the second timer store matches (ours
-  recomputes `this + 0x23c` for it, the firmware keeps r10 from the speed calls); without them cse carries
-  `this + 0x1bc` from the vptr store into the `else` arm and the allocation differs from the first instruction.
-  Pointer-copy conversions in the arm, the speed calls, the timers or `notify` and a second `if (p)` test don't
-  cut it.
-  Retry 881 (written again: base constructors in class order with `CCarServiceTwo(name)`, the three models, nine
-  zero members, the handles and timers in the initialiser list; `-fcheck-new` for the two timers; same result,
-  136 lines with the normal flags, the second timer store with both flags off). What the firmware needs: the
-  handle load on the constructor's own cse path (it uses the spilled `this + 0x23c` of the initialiser list), the
-  `else` arm not followed (a taken branch is followed when its label has one use and a barrier before it, a
-  skipped block otherwise), and the timers' skipped-block paths kept (the second store shares `r10`). Ruled out
-  too: the arm wrapped in `for (;;) { ...; break; }` or `switch`, the member instead of a local, `self` declared
-  before the `if`, `&& this != 0`, and a null-checked conversion to the speed listener in front of the `if`
-  (leaves `tst r13,r13`).
 - `0887a1d4`, `0887a200`, `0887b710`, `0887d1cc`, `0887d1f4`, `0887d62c`, `0887ec60`, `0887ed24`, `0887f08c` are
   `CAddressbookPresCtrl` code (0x8879d18 up), in `bt/CAddressbookPresCtrl_dtor.cc` and `bt/addressbook*.cc`.
 

@@ -11746,3 +11746,4 @@ split src/MMI3GApplication/nav/CPNavDBChecker_initLvm.cc
 split src/MMI3GApplication/nav/CPNavDBChecker_finishFinalize.cc
 split src/MMI3GApplication/nav/CPNavUpdateCtrl_ctor.cc
 split src/MMI3GApplication/nav/MapPresCtrl_ctor.cc
+split src/MMI3GApplication/car/CCarServicePresCtrl_ctor.cc
