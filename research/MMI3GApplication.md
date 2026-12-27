@@ -2664,11 +2664,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - `0922e288`, `09232e5c`: lock, optional out, read, unlock; the original rematerialises `self + 0x94` for the
     unlock, ours keeps it (or the constant) in a register. With `-fno-cse-skip-blocks` only `09232e5c`'s `bt.s`
     slot differs. `0922fc18`, the same getter with an early return, matches as written.
-  - `09234a94`: `top_sctor` with two more stores and no `info`; GCC loads the trace argument above the zero stores
-    (7 store orders).
-  - `09211a04` (`CPDeviceAudiNetworkMasterImpl::onFBlockKeys`, class in `most/`): copies up to 40 `m_key`s of a copied
-    `CFBlockKeyList` into a local array. All matches but the loop index scaled in r2 (ours r0) and the list address
-    kept in r10 for the destructor. Ruled out: reference, pointer and struct-copy locals, `keys` in the outer block.
   - `09210f30` (`CNetworkMasterDevice::init`, class in `most/CNetworkMasterDevice.cc`): all matches but the registers
     of the constants in the last seven stores (`+175 = 2, +168 = 1, +176 = 4, +177 = 0, +172 = 2, +173 = 4, +174 = 0`;
     the original has 2, 1, 4, 0 in r7, r1, r2, r3). Ruled out: 330 store orders, inline setters, named constants.
@@ -5070,9 +5065,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   parameters, `setMode()`, all flag sets.
 - `092a2290` (`CGMapNamePainter::boundingRect`): only the order after the loop differs, the original subtracts the
   height and stores the top first. Ruled out: `set()`, rectangle helpers by corners or sizes, `width`/`height` locals.
-- `09295b14` (`CGMapNameLine` scale from the font height): the original loads `m_length` a second time for the
-  vertical offset; ours reuses the first load. Ruled out: `m_length` as `int` or `unsigned short` local, accessors,
-  `fabsf` helpers, `-fno-gcse`, `-fno-cse-skip-blocks`.
 - `092ae0c8` (`CGFaceRenderer::drawShadow`): the original keeps the address of the rotation matrix in a register and reloads the address of
   the matrix product function at each call, ours does it the other way round, which costs four bytes of frame. Ruled out: rotation as member or
   reference, named or temporary corners, assigned or constructed window positions, all single flags.
@@ -5080,8 +5072,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   rotate differently (r3/r2 for our r2/r1) and the incoming arguments are stored in another order. With `-freorder-blocks
   -fno-guess-branch-probability` the bodies match, but the early exits and one delay slot move, so the original has another block order before
   register allocation. Ruled out: early return or nested tests, const parameters, index and element types, `goto` out of the loop, every single flag.
-- `09292df8` (`CGMapNameStreetSign` slot 22, `show`): one swap, the original loads the context argument before the
-  reference to the source. Ruled out: a named offset, late or `const` references, all flag sets.
 - `092aa284` (`CG3DGLModel::updateOutlines`): everything matches except the two copies of an edge's end points: ours keep their frame
   addresses in `r8`/`r9` across both branches, the firmware keeps `removeOutline` there and forms the addresses at each use. Ruled out:
   a struct, an array, references, by-value helpers, temporaries, scopes, all cse flags.
