@@ -1328,7 +1328,7 @@ they wait for a separate agent with a fresh approach.
 
 ## NV graphics pushbuffer emits (0x81520c0 on)
 
-- q3.3 C++ with `-fno-strict-aliasing`. Left in asm: `FUN_081520c0`, `FUN_08153920`, `FUN_08154060` (large).
+- q3.3 C++ with `-fno-strict-aliasing`. Left in asm: `FUN_081520c0`, `FUN_08154060` (large).
 - `nvma_cct_xy` (colour temperature to CIE xy in double) needs each branch's four constants assigned in polynomial
   order; another order adds FP register copies before the multiplies.
 - `FUN_08153560` (`nv_gr_init.cc`): matched cleanly with no asms or pins by keeping `surf` as a real member of `nv_gr`, writing `g->ops.*`, `g->surf.*`, `g->sync.*`, `g->ready`, `g->ops.flags |= 1` directly through `g` (so `nonoverlapping_memrefs_p` knows they don't alias under `-fno-strict-aliasing`), with `g->sync.set_dst` and `g->sync.release` together after `g->surf`.
@@ -1874,8 +1874,7 @@ they wait for a separate agent with a fresh approach.
   Ruled out: member functions, local `fy_ctx *c` (either spills `c` or hoists `c+64`), `while` for `ref_l1` (hoists `0x7cfc`),
   own counters for mvd loops, `unsigned char n`, `int t`, `__builtin_expect`, early returns, single `-fno-*` flags.
   neon5: ruled out splitting `if (t != 0 && part_pred != 5)` with nested `if`s, `switch` on `part_pred`, and
-  `for`/`do-while` loop restructurings (all >= 105/496). Large context derivations,
-  the slice header `FUN_081cfbe0` are left in asm. The CAVLC macroblock_layer `nv_h264p_mb_cavlc.cc` stores
+  `for`/`do-while` loop restructurings (all >= 105/496). Large context derivations are left in asm. The CAVLC macroblock_layer `nv_h264p_mb_cavlc.cc` stores
   `cbp % 16` before `cbp / 16`, its CABAC twin the other way round. **Hard-parked.** Rounds h2, h4, h12, hp12. `nv_h264p_residual.cc` (`FUN_081d2b00`,
   CAVLC residual; the draft uses getters for every nested member, hw 362, norm 126): the 4x4/8x8 arms, `cdc` ternary and OR loop are laid out like the original, but the
   outer `i8` loop hoists `c+64` and `c+0x4ebc` out of the inner loops' preheaders (the original recomputes them

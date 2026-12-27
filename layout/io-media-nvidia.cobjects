@@ -1335,6 +1335,7 @@
 08153320 src/io-media-nvidia/nv_pb_image.cc
 08153560 src/io-media-nvidia/nv_gr_init.cc
 081537a0 src/io-media-nvidia/nv_pb_scaler.cc
+08153920 src/io-media-nvidia/nv_gr_fill_quad.cc
 08154a80 src/io-media-nvidia/nv_gr_upload.cc
 08154e00 src/io-media-nvidia/nv_gr_bind.cc
 081561a0 src/io-media-nvidia/nvma_vip_create.cc
@@ -1814,6 +1815,7 @@
 081cf3e0 src/io-media-nvidia/nv_h264p_scaling.cc
 081cf4a0 src/io-media-nvidia/nv_h264p_pps.cc
 081cf820 src/io-media-nvidia/nv_h264p_nal.cc
+081cfbe0 src/io-media-nvidia/nv_h264p_slice_header.cc
 081d03c0 src/io-media-nvidia/nv_h264p_reorder.cc
 081d0540 src/io-media-nvidia/nv_h264p_pwt.cc
 081d0800 src/io-media-nvidia/nv_h264p_marking.cc
