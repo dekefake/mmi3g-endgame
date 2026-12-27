@@ -2,7 +2,9 @@
 #define DEVICE_H
 
 #include <sys/io-net.h>
+#define nic_flags_t
 #include <hw/nicinfo.h>
+#undef nic_flags_t
 #include "mutex.h"
 #include "thread.h"
 

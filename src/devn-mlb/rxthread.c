@@ -1,6 +1,7 @@
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
+#include <hw/nicinfo.h>
 #include <sys/iomsg.h>
 #include <sys/neutrino.h>
 #include <sys/slog.h>

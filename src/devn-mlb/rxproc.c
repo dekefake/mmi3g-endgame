@@ -6,7 +6,7 @@
 #include "trace.h"
 #include "device.h"
 
-extern io_net_registrant_t mlb_registrant __asm__("d_0000d0c8") __attribute__((visibility("hidden")));
+extern io_net_registrant_t mlb_registrant __attribute__((visibility("hidden")));
 
 __asm__(".hidden mlb_rx_process");
 
