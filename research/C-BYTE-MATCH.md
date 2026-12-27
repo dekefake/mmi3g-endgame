@@ -13587,3 +13587,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   bytes[position] = a; write(bytes + position + 1, b)`. With `items[i].m_a = a` the address is computed once and cse shares it.
 - A loop test that the firmware repeats although the branch before it proves it: write the two comparisons in opposite order
   (`if (!(count > written)) return 1; ... while (written < count)`), then cse does not see that they agree.
+- A vtable load that stays behind a store to a member right before the virtual call: the vtable pointer belongs to a base class. In a class
+  that declares all virtuals itself both are fields of one record, GCC knows that they do not overlap and moves the load up.

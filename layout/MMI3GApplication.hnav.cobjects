@@ -10539,6 +10539,8 @@ split src/MMI3GApplication/nav/CGNavDevRTSM_events.cc
 split src/MMI3GApplication/nav/CGNavDevRTSM_clearLevels.cc
 split src/MMI3GApplication/nav/CGNavDevRTSM_onRouteSections.cc
 split src/MMI3GApplication/nav/CGNavDevRTSM_onStatus.cc
+split src/MMI3GApplication/nav/CGNavDevRTSM_onError.cc
+split src/MMI3GApplication/nav/CGNavDevRTSM_updateNextNode.cc
 split src/MMI3GApplication/nav/CGNavDevRTSM_receiveLevel1.cc
 split src/MMI3GApplication/nav/CGNavDevRTSM_receiveLevel3.cc
 split src/MMI3GApplication/nav/CGNavDevRTSM_receiveLevel4.cc
