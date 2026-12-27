@@ -1641,6 +1641,10 @@ they wait for a separate agent with a fresh approach.
   hp12 (ld.py 282/162 to 251/117 by three `__builtin_expect`s): a walking `int *lp = level` for the trailing ones
   (stepped in the `for` header or at the end of the body) gives the same object; loop.c folds it into the `level[i]`
   giv. `15 > prefix ?` for the clamp is the same code.
+  The run_before clamp is `zeros > 6 ? 6 : zeros - 1` in the original (same instructions and order; the draft has `min(zeros, 7) - 1`), but it
+  scores 254 against 185 because `zeros` then gets r14 and `p` loses it; the original keeps `zeros` at @140. Ruled out with that clamp: an
+  inline run_before helper (pointer, reference or returned run), `last` against `total - 1`, declaration orders. `pure` on `FUN_081dad20` scores 143 but
+  drops the pointer recompute the original has in the `run[i]++` loop.
   neon4 (378/512 -> 185/528, zero `__builtin_expect`s, exact 164B frame and all 9 stack slots `@0x80..@0xa0`):
   inline `fr_min(prefix, 15)` matches the entire `level` loop body instruction-for-instruction (100+ halfwords),
   `if (a > (3 << (sl - 1))) { if (sl < 6) sl++; }` matches the branch + if-converted increment, natural `if ((code & 1) == 0)`
