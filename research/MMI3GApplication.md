@@ -2439,8 +2439,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     `while` and `do` forms, signed types, reference parameters.
   - `082eee94` (looks for another way at the node, `nav/navLaneSearch.cc`): 6 off, the count and the kept address of
     `082947d2` swap r9 and r10. Ruled out: declaration orders, `count++` under an `&&`, one return, `-fno-regmove`.
-  - `082c360c` (`describeSignPost`): about 35 off, only registers: r12 and r13 swapped, and the item address is
-    `r12+r14` in the original.
   - `082c5e7c` (`removeCombined`): one register off, the zero for `m_removeKind` after the second `FUN_082c482c` call is in r2,
     ours r1. The zero is a pseudo of local-alloc, not a reload; 549 more forms of flag, condition and store do not move it. A plain test reuses r0; a `bool` set in an `if` and tested after it (`bool z = false; if (y.is()) z = true;
     if (!z) ...`) gives the constant. The rest matches with one `switch` on `m_removeKind`, `next` set after both pointers.
@@ -2461,14 +2459,13 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   sequential `if`s for `from` and the flag test written out as `(m_flags & 7168) == 5120`. Reader and position are one reference
   apart in the allocator. Left: the value of `start` in `r0` against `r1`, slot address forms, the argument order of the counter
   way read, the way id as a direct member and the first `to` kind test, which the original branches on.
-- `082c0418` (what the cluster shows as speed display): about 19 instructions left. At the entry the original computes the index
-  address, the flags address and the mask before the mask test; in the totals switch cases 1 and 2 go through a second pointer
-  register (`r11`) beside `r10`. Closest with an inline `isPendingAt(&s_flags, &status->m_index)`, a `data` pointer for the
-  function and an inline `setTotal`.
-- `082c124c` (speed collection of a way): only the conversion of the byte angle differs. The original keeps the angle in `r4` and
-  copies it to `r1` before the shift, ours has it in `r1`; one store goes through `r14` against `r8`. Helper forms change nothing.
-- `082c09dc` (arrows of a lane): the original keeps `flags` in `r13` and spills `arrows`, ours the reverse, and
-  `(kind == 2) & (turning != 0)` has an extra `extu.b`.
+- `082c0418` (`notifyManeuver`, belongs in `navLoggerHooks.cc`): same length, 20 lines, all of them at the entry. Settled: `return 0` for no
+  maneuver, `isChanged` for the first half and `int result = isChanged` for the second, `SDisplay *display = &s_display` after the
+  `setManeuver(&s_display, ...)` call, `default` and `case 3` ahead of `case 2`, `if (left <= 0)` first, an `out` pointer for units 1 and 2,
+  `int total = remaining; if (total < 80) total = 80;`. Left: the addresses of `s_loggerRequest` (`r3`) and of the maneuver index (`r2`) are
+  live before the test of `m_enabled & kinds`, which pushes its reloads to `r7` and `r0`. A helper that takes both and does the test
+  (120 forms) has that order, but gcse then keeps the index address in `r13` for the later `display->m_index == maneuver->m_index`, where
+  the firmware computes it again: that needs a second computation of the address ahead of it.
 - `082d3398` (rest areas along the route): the original keeps id and direction in `r12`/`r13` and spills the entry and exit
   fields; ours the reverse, with one more spill slot.
 - `082ca098` (entrance way of a cross): blocks and calls agree; reloads take `r0`/`r7` where the original takes `r1`-`r3`, and the
@@ -3629,10 +3626,6 @@ Parked functions, with the best attempt and what was ruled out:
   reset, r9 for `isOk`). What is left is `&length`: the original builds it once for the read block and by itself for the first store and the last
   load, ours hoists it in gcse and spends a register on it; `-fno-gcse` gets the registers and loses the rest (76 lines). Not: length
   as an array, struct member, reference or `volatile`, a pointer local, two levels of helpers.
-- `CSNCNavPositioningImpl::readGpsRawdata` (081e6f44), order of six loads at the first field: the latitude is loaded
-  before `this` is set up for the first range check. Tried: array and struct raw data, latitude from the message before and
-  after the raw pointer, the counter increment moved. The year is masked in a second statement, the accuracy locals are
-  declared before the satellites.
 - `CSNCNavLocationInputImpl::readLI_Error` (081e1b54), branch lengths only: with an "unhandled" flag set in the default
   case the code is the same, but GCC takes the branch to case 51 as too far. A flag that starts at 1 has the right
   lengths and shares the 1 with the range checks. Tried: flag types, an inline lookup function, a zero request,
@@ -3640,6 +3633,7 @@ Parked functions, with the best attempt and what was ruled out:
   flag that starts at 1 still takes the branch to case 51 as too far (34 lines). Two decisions differ and both span the
   first four case bodies: the branch to case 51 and the default branch of the 54/55 range check, which ours sends
   through the nearer jump the earlier range checks use.
+  Best natural form 9 lines (233 of 231 instructions); 200 variants of the flag's name, type and scope and of the `send` arguments change nothing.
 - `CRouteManager::checkRouteAfterInterDestination` (081fef64), registers: `this` and the done flag swap r11/r13, and the stop test
   keeps `^ 1` in r0 behind the flag test where GCC makes `movt`. `-fno-cse-follow-jumps -fno-cse-skip-blocks -fcrossjumping` gives
   the accessor address its r8 before and inside the loop. Inline helpers for the stop test and for the scout job keep both flag
@@ -3647,30 +3641,27 @@ Parked functions, with the best attempt and what was ruled out:
   Retested, now with the same slots and all code equal but two allocations: the settings are not `const` (reloaded per use), the done
   flag is set in the success and in the failure arm, the start flag is tested through `isSet(const int &)`, and `-fno-gcse` keeps the
   accessor address in r8. Then `isIdle` is loaded twice (r9 in the original) and `&to` takes r9 from the done flag.
-- `CSNCNavRoute_NewTrip::writeRoute_NewTrip` (081ea9d0), registers and about 10 words: the address of the order (r14 + 4) is
-  built again for each use, GCC keeps it in r9 and moves `this` to r10; the first type loop is tested against the status
-  register. A 1280-byte local follows the order. Tried: the order as reference and at function scope, a loop around it,
-  the failure path as `else`, the message size in one and two steps (`size = length; size += 156` is right).
-  The form `mov #4,r4; add r14,r4` at each of the three uses is what reload emits for a pseudo that got no register, so
-  the address is one pseudo there too and all of r8-r13 were taken at that point; in ours the register of the data
-  buffer address (`this + 0x918`) is free by then and takes it. `this` and that buffer address also swap r9/r10, which
-  fits a buffer address that lives longer than ours. Ruled out: empty `while (0)` loops between the constructor, the
-  append and the trace (cse ends its path at a loop end, gcse shares the address again).
+- `CSNCNavRoute_NewTrip::writeRoute_NewTrip` (081ea9d0), one spot: the address of the order (r14 + 4) is built again for each of its three
+  uses (reload's form for a pseudo without a register), ours keeps it in r9, which swaps `this` and the data buffer. All blocks agree with
+  one `int result` that is 0, the location's `statFlag()`, 0 again and 1 once the data is stored, and a last `if (result > 0) { order }
+  else { sendError }`; `{ SRouteOptionsRequest unused; }` ahead of `count`, `detail`, `request`, `int code = 32`; the length written through
+  `int *data = &payload->m_length`, read behind it with `data + 1`. Also open: `size = 156 + length` gives `add r2,r0` for `add r0,r2`.
+  Ruled out: order as reference, copy, array, placement new or member; flags; loops around it.
 
 ## Navigation core, 0x8200000-0x8220000
 
 - These files need `-fno-cse-skip-blocks`: every function that takes `CNavSemaphore` recomputes its address after a join.
   `acquire()` returns `int` (compared with 1), `release()` returns `bool` and its result is stored, which stops the tail call.
-- Parked `0821f6ac` (`CManeuverListCalculator::updateSegment`): same length, only the scratch registers (r0/r1/r2) of reloads differ from the
-  first `addLink` on; flag sets, order of link, index and distance, and forms of the reverse bit (flag evaluated before the link) tried. The
-  functions in front of it, separate or `const` locals and `const` parameters change nothing.
-- Parked `082028e8` (`CGrmRouteGuidance::check`): with `-fno-gcse` and "start requested and already running" as an `if` before the
-  `switch`, only a second `request == 1` test is left over; the firmware jumps past it. With gcse `this + 24` is shared and the
-  registers change. The plain `switch` has the right length and the arms in the wrong order.
+- Parked `0821f6ac` (`CManeuverListCalculator::updateSegment`): 21 lines, same length, all scratch registers of reloads (`r0`/`r1`/`r2`).
+  Settled: `list->addLink(..., CRouteText(), ...)` with the temporary built in the argument list, both branches with their own
+  `CRouteText text`, the end link as `bool isReverse` before the link, the end length through `list->m_maneuver`, `index` between link and
+  distance. The registers follow from the spill set of the whole function; inline helpers with `const int &` for link or distance fix the
+  address forms but change that set (98 lines). The functions in front of it, `const` locals and `const` parameters change nothing.
 - `CRouteManager::getHRSectionsLevel1FromLevel0` (08200dac), only the order of argument moves at five calls: the firmware sets
   `r4` first and the constant in the delay slot, ours the other way round (`setOption(0)`, the two list getters, `execute`). The
   message, options and map display parameters are `const`. Tried: every mix of `const`, 26 single flags, the visitor through a
-  pointer; without the job destructor it gets worse. 4 lines now, all at `send()`: the firmware pops with `add #4,r15` where ours has `mov r12,r4`.
+  pointer; without the job destructor it gets worse. 4 lines now, all at `send()`: the firmware pops with `add #4,r15` where ours has `mov r12,r4`. 110 forms of an
+  inline `send`, of the list getters and of loops around them give the same 4 lines.
 
 ## NavCore TMC decoder and scout (0x08240000-0x0825ffff, `navcore/`)
 
@@ -3682,8 +3673,6 @@ Parked functions, with the best attempt and what was ruled out:
   loop, as if they were an inner loop's exit block. `int n = first(); while ((result < 0) & (n > 0)) { while (a && b) { if (...) result = 1;
   break; } n = next(); }` gives the rest. An early return next to it gives 18, `do ... while` 22. Only the entry branch is left: the firmware
   reaches the comparisons with a long jump.
-- Parked: `08252178` (selects the data messages, 145 of 286): the firmware puts two error exits in front of the inner loop and keeps `found` in
-  `r10`. Manual inlining, `return` against `break` and ternaries ruled out.
 - Parked: `0824b354` (adds a scout job, 1 of 88): `mov #1,r1; cmp/ge r1,r4` where ours has `cmp/pl r4`. Everything else matches with:
   `int result; if (s_freeJobs) { switch (type) { case 1: case 2: case 3: if (!message) { result = -1; goto done; } fill; break; case 4: ...;
   default: result = -1; goto done; } next; s_freeJobs--; if (s_fewestFree > s_freeJobs) {...} result = -(s_freeJobs > 1); result += 1; }
@@ -3717,8 +3706,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 - `08266d38` (TMC road expansion, close one road as a route segment): 2, the zero high word of the divisor is loaded before `dmulu.l` instead of after it. In-place 64-bit statements (`scaled *= 2899; scaled /= d; ...`) and direct field reads settle the rest. Ruled out: inline helpers, declaration order, signedness, divisor locals, single flags.
   the firmware the other way round. The speed needs `unsigned long long scaled` set before the size test.
-- `08266e70` (TMC road expansion, move to a position): 335 of 339; the firmware walks the road keys with a spilled pointer in
-  either loop. Ruled out: one or two key pointers, indexing.
 - `08264e30` (`CTmcTrackLocationTables`, select tables by country): only four branches differ: the firmware leaves the slots of the two
   regional tests of each loop empty, ours fills them with the first instruction of the target. The loop body starts with a reference to the
   iterator's record. Ruled out: `continue`, accept flags, `?:`, inline helpers, negated `isEmpty`, single compiler passes switched off.
@@ -3754,8 +3741,10 @@ Parked:
 
 Lines that differ in the best draft are in brackets.
 
-- `0828fa38` (8): the original loads the limit before it saves `pr`. A `const` extern gives that order, but then swaps `r9` and `r10` (24).
-  Pointer, reference and accessor forms and no local at all give one or the other.
+- `0828fa38` (4, `isSmallRoundabout`, the limit is 6.28 times the exit limit): the first call takes `this` and the maneuver. A plain extern, a
+  pointer to it or an array of `const int` give the right registers but load the limit after `pr` is saved; `s_limits.m_limit` on a
+  `const` extern gives the order and swaps `r9` and `r10`. `const int *source = &s_limits.m_limit` on a plain extern gives both, with
+  the address folded to `d_09874a40`. Ruled out: C against C++, `-fstrict-aliasing`, `volatile`, accessors, a second set of the limit.
 - `082785b0` (90): the variadic trace; the original builds the argument list after the first trace call and keeps the pointers to the saved
   float registers unmerged. `va_start` first, an inner scope and `-fno-optimize-sibling-calls` tried.
 - Drafted without finding the cause: `0827e810` (7, with a `const` chunk parameter; only the load of the second stack argument, `mov.l; exts.w` where the firmware has
@@ -4046,10 +4035,6 @@ Differences are the number of instructions of the best draft that differ.
   - `08e5fa80` `CConstituentTraversor::resume` (-15 +15): the pending flag is in `r9` and `this + 64` in `r10`, ours swapped; tried a list
     reference and pointer, the flag as counter, late assignment, the depth declared first or counted in the state.
 
-- `0828c878` (38, `CRGManeuverCalc::setDestination`): the two checker objects need their own frame slots and the branch for the 200 limit
-  stands before `/ 10`. Wrapper struct, inline helpers, temporaries and limit forms ruled out.
-- `0828a114` (57, `addRoadIcon`; 35 with `-fno-cse-skip-blocks`): macros against inline ctype helpers, parameter types, skip helpers, loop
-  forms and the cse, gcse and regmove flags ruled out.
 - `082748e0` (90, `get_names_of_vector`): register choice only. Declaration and assignment orders ruled out.
 
 ## Speech dialogue and map viewer 08da0000..08dcffff (`nav/CGSNav*`, `mapviewer/`)

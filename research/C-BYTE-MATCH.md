@@ -14971,3 +14971,34 @@ source indexes with the variable although its value is known there (`if (i == 2)
   case orders and assignment forms with one to three changes at a time. Afterwards replace each form by the plainest one with the same score.
 - **A variable with several assignments is allocated too late**: `update_equiv_regs` doubles its live length for every constant assignment at the
   head of the function's insns, as long as they are equal. Another case first keeps the priority.
+
+Bit-field comparisons of two records field by field: a direct `a.m_x == b.m_x` on neighbouring fields is folded into one masked
+compare, inline accessors on both sides keep them apart, and `a.x() == b.m_x` loads the second word after the first field is
+extracted. Accessors hand out `this`, which stops strength reduction of the array index, so the first field may need the direct
+form. A pointer parameter that is reloaded once for two struct assignments is `T *const p`. (`CTmcRoadExpansion::move`)
+- The stack pop after a call (`add #4,r15`) in front of the copy of the result, instead of behind it, marks an inlined helper: inside one the
+  pop is not deferred to the next jump. A loop written straight into its caller pops later.
+- Spilled variables get their stack slots in declaration order, inlined parameters in parameter order. A slot order that contradicts the
+  order in which the variables are set means locals of the helper, not parameters: let the helper take the raw arguments and compute them.
+- One register holding `-1` for `negc` over several blocks needs nested `if (visible) { if (option) visible = ...; }`; with
+  `if (visible && option)` the constant is loaded per block.
+- A spilled `*const` parameter or local is unchanging: the scheduler moves its reload across stores, also with `-fno-strict-aliasing`.
+  Code that is equal except that the reload of a pointer comes earlier than a store wants `const` on the variable itself (`T *const p`),
+  on the parameter and on a cast copy of it.
+- `value & 0xffff` as `and` with a register instead of `extu.w` had the mask in `const int &mask = 0xffff;`.
+- A `switch` that starts at its second comparison, behind an `if (request == A && ...) { ... }` block: the block sets `isDone = 1` and the
+  `switch` stands in `if (!isDone)`. gcse then threads every way into the `switch`; an `else` keeps the first comparison a second time.
+- One value in the same unusual register (`r4`) in two distant places, copied to a lower one before each use: one variable for both. Its
+  long life lowers its priority, so the local constants take `r1`-`r3` first. (`collectGuidance`: bar length and all three angles)
+- `add #-N,r15` ahead of a constructor call while arguments are pushed: a temporary (`CRouteText()`) in the argument list of a call with stack arguments.
+- A load in the delay slot of a branch whose fall-through is the only user (`bt.s L; mov.b @(r0,r14),r8`): the variable is assigned in front of
+  the `if`. Inside a block, `x = a; if (b > 0) x += b;` loads `a` the same way. Such an assignment also moves the argument copies of the call before it.
+- Two objects that never live together but have separate frame slots: both are declared at the top of the enclosing block. In inner blocks they share one slot.
+- `mov.w @(stack argument)` and `extu.w` for a 16-bit parameter, where `unsigned short` gives `mov.l`: a struct with one `unsigned short`, passed by value and
+  copied to an `unsigned short` local. `xor #1; and #1; tst` on it is `(flags & 1) ^ 1`.
+- `cmp/gt #79` with 80 stored otherwise: `if (total < 80) total = 80;` on a local; `?:` and maximum helpers compare with 80.
+- `a->x = a->y = f() + g();` forms both addresses before the calls; two statements form them behind.
+- `cmp/eq #38,r0; bf; tst r0,r0; bt`: the zero test right after `*p == '&'` is folded away when both read the same type. A test through `const unsigned char *` keeps it.
+- Pointers computed again (`mov r14,r7; add r8,r7`) where ours keeps the one from the condition before: `-fno-cse-skip-blocks`. An address that is still shared
+  is then a pointer variable (`signed char *last = &road.m_end`). (`addRoadIcon`)
+- One `int result` carried through all stages instead of early `return`s when the function has an object with a destructor: each `return` gets its own copy of the destructor.

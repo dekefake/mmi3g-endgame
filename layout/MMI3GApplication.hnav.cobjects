@@ -4697,6 +4697,7 @@ split src/MMI3GApplication/nav/CWhereAmINodes.cc
 split src/MMI3GApplication/nav/CVidSearch.cc
 split src/MMI3GApplication/nav/CNTMTrail_info.cc
 split src/MMI3GApplication/nav/CWhereAmIFilter.cc
+split src/MMI3GApplication/nav/roadIcon.c
 split src/MMI3GApplication/nav/CWhereAmISignPost.cc
 split src/MMI3GApplication/nav/CWhereAmISearch.cc
 split src/MMI3GApplication/nav/CWhereAmICandidates.cc
@@ -4709,6 +4710,7 @@ split src/MMI3GApplication/nav/CGrmJobPool.cc
 split src/MMI3GApplication/nav/CGrmDbmJobCorridor.cc
 split src/MMI3GApplication/nav/CGrmUtilities.cc
 split src/MMI3GApplication/nav/CGrmRouteGuidance.cc
+split src/MMI3GApplication/nav/CGrmRouteGuidance_check.cc
 split src/MMI3GApplication/nav/CNavCoordinate.cc
 split src/MMI3GApplication/nav/CNavCommandQueue.cc
 split src/MMI3GApplication/nav/grmOrderTypeName.cc
@@ -6460,6 +6462,7 @@ split src/MMI3GApplication/nav/zfArmSlots.cc
 split src/MMI3GApplication/nav/zfArmSectors.cc
 split src/MMI3GApplication/nav/zfSignPostTexts.cc
 split src/MMI3GApplication/nav/zfLaneConnections.cc
+split src/MMI3GApplication/nav/turnArrows.c
 split src/MMI3GApplication/nav/navSpdSender.cc
 split src/MMI3GApplication/nav/navSpdWay.cc
 split src/MMI3GApplication/nav/zfInterval.cc
@@ -6514,6 +6517,7 @@ split src/MMI3GApplication/nav/navManeuverConfig.cc
 split src/MMI3GApplication/nav/navLaneSearch.cc
 split src/MMI3GApplication/nav/navGuidancePoint.cc
 split src/MMI3GApplication/nav/CRGSignPostCalculator.cc
+split src/MMI3GApplication/nav/describeSignPost.cc
 split src/MMI3GApplication/nav/CRGRoundaboutPoints.cc
 split src/MMI3GApplication/nav/CRGMultipleManeuverCalc_init.cc
 split src/MMI3GApplication/nav/CRGManeuverCalc_init.cc
@@ -11651,6 +11655,7 @@ split src/MMI3GApplication/nav/CWhereAmI_ahead.cc
 split src/MMI3GApplication/nav/scoutMatchLinks.cc
 split src/MMI3GApplication/nav/CGtmHardDestination.cc
 split src/MMI3GApplication/nav/CRGManeuverCalc_exits.cc
+split src/MMI3GApplication/nav/CRGManeuverCalc_destination.cc
 split src/MMI3GApplication/dtcp/CGDSPSinkDTCPExchange_constructor.cc
 split src/MMI3GApplication/most/CHBFunctionMethodUnclassified_startAck.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_resolve.cc
