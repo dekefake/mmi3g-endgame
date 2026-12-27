@@ -936,50 +936,6 @@ they wait for a separate agent with a fresh approach.
   Its 63 buckets (248-255 insns) are the best table size: dead-cycle padding from 251 to 297 insns gives 196
   halfwords at every larger size. The single-line move sweep's halfword gains (185/127, 188/99) all keep 249
   insns, so they are not bucket shifts; 188 moves `d->single = 0` into the success arm (wrong code).
-- `FUN_080aac40` (CD CAM READ CD, `src/io-media-nvidia/park/cd_readcd.c`, 30 halfwords, all in the first block;
-  on_err as an `int` slot took it from 95, the error arms as `else if (cb != 0) on_err; else trace` from 88: the
-  trace init then stores `x4` from the guard byte as the original does): the byte stores go in the original's order with the CDB in index order but `cdb[9]` third
-  (as in READ(10)). Left: the original copies `p` to r8 early and builds every `p + N` from r8 (`p + 96` into r4 itself),
-  ours from the incoming r4; and the sense key's `& 15` goes through a register (`mov #15,r6; and r6,r0`). memset
-  sizes, struct-copy zeroing, casts, sense-key spellings (an `unsigned char` local, `unsigned char` callee
-  parameters, `char sense[]`), a `cb` local, a `pt` or `cdb` pointer local and the memset after the swaps don't help.
-  Why ours uses r4: no pseudo gets r4 in greg, so postreload deletes the call's `mov r8,r4` (r4 still holds `p`),
-  insn 3 (`r8 = r4`) gets no REG_DEAD, r4 stays live over the whole block, regrename can't pick it and cprop then
-  turns every `r8` use into `r4`. The original kept that `mov r8,r4`, so some block-0 pseudo had r4 in greg.
-  Pinning `l`, `be` or `c` to r4 and a `d = d0` copy of the parameter make it worse. A copy with only
-  `cdb[0]` stored through the parameter, and the call argument rebuilt from `&d->pt.cdb[0]`, give the same code.
-  Direct returns per arm, r0 pins on `r` or the sense key, the error callback as a `goto` tail (100), a
-  non-`const` `d` (121), `cdb[0]` through a pointer local (111-122), SWAP24/SWAP32 or `dlen` computed after the
-  first CDB stores (114-131) and a `memset` call (88) do not give a block-0 pseudo r4; nor do a `d0` parameter
-  with `d = d0` and `cdb[0]` stored through `d0` or a `d0->pt.cdb` local (121-135), `cdb[0]` through a
-  `(char *)d + 96` cast (111) or stored right after the `memset` (120).
-  `cdb[0]` through an r4-pinned pointer (with or without an asm launder, 111-112) or an r4-pinned copy of `d` (88)
-  don't either.
-  Empty-asm dummy chains in r0-r7 over every statement pair up to 8 apart give 85 at best (all inside the
-  no-callback trace arm), the source as C++ stays at 88, and the sense bytes read into locals in any order
-  (`int`, `unsigned`, `unsigned char`) give 88-90.
-  On the 58 draft: an `asm volatile` with an input operand before the call (it clears postreload's cselib table)
-  keeps `mov r8,r4` and gives the original's r8 bases (diagnosis only, 173 overall); an `ASM_INPUT` `asm volatile("")`
-  doesn't. Unpinned and r0-r4-pinned dummy chains, the source as C++, `d0` copies, a `dlen` local, `lba -= 150`,
-  the call inside the test and expects on either test stay at 58 or worse. So does a 40-flag sweep. The CDB
-  build as an inline helper shared with READ(10) (`cd_cdb12(d, op, b1, lba - 150, n, len)`, with or without the
-  send call inside) gives 97, and the same helper taking `&d->pt` gives 143.
-  Call forms that hide `d` all fold back to the same code (58): `(char *)&d->pt - 60`, `&d->pt.cdb[0] - 96`,
-  `&d->vt`, an `unsigned long` cast, a `void *` parameter, a one-pointer struct passed by value (set early or
-  right before the call), a `const` function-pointer local, a varargs or unprototyped declaration. Every single
-  statement moved to every slot of the body stays at 56 or worse (`cdb[0]`/`cdb[1]` after `cdb[5]`, 56, still
-  without the `mov r8,r4`). The call written into both arms of an `if (n)`/`if (buf)` (so that a label clears
-  cselib before it) is merged by crossjumping but leaves the test and gives 169. The original's postreload must
-  have seen a write to r4 between insn 3 and the call; local-alloc hands r4 out only after r1, r2, r3, r7, r6 and
-  r5 (`REG_ALLOC_ORDER`), so a block-0 pseudo would need six live neighbours there.
-  q3.3's `reload_cse_noop_set_p` has no `cselib_reg_set_mode` check (3.4 has it, which would keep any move back
-  into a never-set argument register), and the binary has ~26 other blocks where q3.3's deletion shows, so the
-  compiler is right. The block's only reload is the `#24` shift count of SWAP32 (`Using reg 1`); with r1-r3 and
-  r5-r7 busy there it would land in r4 and clobber it. No single or two-line move (991 variants, checked by
-  `-dg -dl` for a reload or local-alloc pick of r4) puts one there in the first block, two-line moves and
-  swaps scored on both measures stay at 57-58, and 1-40 dummy locals at every slot (pseudo-number shifts) and 20
-  single flags change nothing. GCSE's PRE makes one pseudo here, for bb 5/6 (not block 0), so its table size has
-  no say in block 0.
 - `FUN_080aae40` (CNvAtapiQnx command send/retry, `src/io-media-nvidia/park/atapi_send_cmd.c`, 86 of 544 halfwords,
   17 normalized lines, with `clock_gettime(retry, &t0)` standing in for the original's knowledge that `ok == 0`
   there; `if (!ok)` gives 271): the four spill slots follow GCSE's expression-table order of `self + 60/67/80/112`

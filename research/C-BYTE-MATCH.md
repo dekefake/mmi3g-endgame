@@ -14277,3 +14277,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   A DImode reload needs a register pair, which changes the spill register rotation for the whole function, so even earlier insns
   move. The word types then steer the schedule: the word stored late must not share an alias set with the loads after it
   (`unsigned long lo; int hi;`, `nv_dev_fwd28.cc`; 95 to 0, and its twins with it).
+- **Runs of byte stores `x; x >> 8; x >> 16; ...` to one buffer** can be a single store to an unaligned member of a packed struct
+  (`cdb->lba = be;`, `unsigned count : 24`): GCC writes it bytewise. Such members don't alias like `char` stores, and a pointer to the
+  struct set before the values are computed holds a register over the block, which a byte array with indices cannot reproduce
+  (`cd_readcd.c`). Look for command blocks, on-disc headers and bitstreams.
+- The register picks give the statement order: list the original's picks per chain from the end of the block backwards, each must be
+  the least recently used free register. A pick that fails means a register was still live there, so the insn that kills it is later.
