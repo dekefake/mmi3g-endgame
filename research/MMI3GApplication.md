@@ -4149,10 +4149,6 @@ Differences are the number of instructions of the best draft that differ.
   that assigns the layer first, `const unsigned short segment`, a `findObjects` that returns a value and both tests written `(a || b) != 0` give
   the rest. Ruled out: all orders of the copies, x to offset in a base class (four splits, with setters), x through a local, a reference or a
   pointer, the flag sweep.
-- `08d30138` (`CGManeuverDescriptions::read` of a payload, with a hex dump): only `r8` and `r10` are swapped, the firmware has the end pointer
-  in `r8` and the index in `r10`. A plain buffer, `unsigned i = 0; int bytes = 0;` and `buffer[0] = 0; char *end = buffer;` give the rest;
-  `*end = 0` gives the registers but clears through `end`. Ruled out: 36 forms of the start with a line pointer or a double store, four
-  loop forms, the flag sweep.
 - `08d3cdc8` (`CGMapViewImpl::requestShowLimits`): two spots are left. The firmware compares the from and to positions through one saved
   pointer to `m_to`, ours computes the address of `m_to.m_y` anew; and it loads the rect's width before the middle and the lower edge.
   `scale` rounded up by an inline function returning `float`, and the differences taken by an inline function of two `const double &`, give
