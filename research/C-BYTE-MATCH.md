@@ -13610,3 +13610,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A prologue load scheduled among the register pushes (firmware: `sts.l pr,@-r15` first)**: with equal priority the insn with more
   dependents goes first. A loop note is a scheduling barrier and hides the later uses, so a loop starting right after the call
   (`for (;;) { take(&lock); break; }`) lowers the load's count (`lockDatabase`, `lockNdl`, with `-fno-loop-optimize` for the registers).
+- A virtual call through a second base whose adjusted `this` is computed before an argument's own call, with the vtable loaded after it:
+  an inline member of that base wraps the call (`stream->writeAll(bytes(), size)`). Converting to a pointer or reference to the base
+  adds a null check instead.

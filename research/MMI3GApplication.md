@@ -4540,9 +4540,7 @@ Parked functions, each complete in logic; the number is the differing lines.
 - Packetizer, monitor and routing: `08de1d14` (`onInicMsg`, 3: the guard of the loop compares the count with a zero loaded into
   `r1`, the counter gets its own zero; 25 loop headers ruled out).
 - MOST message transport: `08df30ac` (`processMOSTMessage`, 6:
-  only the two byte loads of the function id differ, the firmware steps one pointer back; 16 forms ruled out), `08df3630` (`sendMostMessage`, 22).
-  The header words are built in another order; value, const reference and word helpers, `-fno-regmove`, `-fno-gcse`, `-O2` and
-  `-fforce-addr` were tried.
+  only the two byte loads of the function id differ, the firmware steps one pointer back; 16 forms ruled out).
 
 - Parked: `080bf854` (`CGMapSymbolicJVStyleDB::updateCache`: the store of 0 to `m_178` goes before the one to `m_ec`, ours after it, which
   also moves the next address load). Found: single exit with nested `if`s, `08d1db38` takes `&m_ec` as a third argument, and the zero in a
