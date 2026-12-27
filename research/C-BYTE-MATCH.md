@@ -15064,3 +15064,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
   that call out (`parts & 1`, `xacFillPoiTables`, 11 to 0).
 - An argument copied at entry to its own stack slot although it is never changed: the parameter is `T *const p` and the
   function works on `T *q = p;`. Without the `const` the copy is propagated away and the argument's own slot is used.
+- One global's address held in a callee-saved register for some uses and loaded again for others: the function has a local pointer
+  (`order = &scoutBreak`, set in the middle of the first test) and uses it only at the former. Try pointer or global at each use, 2^n forms
+  (`zfsc_look4scout`, 30 to 0).
