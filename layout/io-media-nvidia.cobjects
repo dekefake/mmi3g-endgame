@@ -1394,6 +1394,7 @@
 0815fe00 src/io-media-nvidia/nv_pb_overlay_frame.cc
 08160e80 src/io-media-nvidia/nv_gr_draw_video.cc
 081609e0 src/io-media-nvidia/nvma_ring_pack.cc
+08161a20 src/io-media-nvidia/nv_gr_blend_image.cc
 08162ea0 src/io-media-nvidia/nv_render_signal.cc
 08162ec0 src/io-media-nvidia/nv_threading_get.cc
 08162f40 src/io-media-nvidia/nv_threading_ctor.cc .gcc_except_table=0837c4f6
