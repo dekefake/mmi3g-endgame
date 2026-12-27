@@ -13521,3 +13521,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A call address, or the argument moves around a call, pick other registers than the original**: flip the callee's return type between `void`
   and `int`; an unused result still sets r0 for regrename. It alone matched ndr's `processOperation` (`addOperand` returns `int`), so sweep
   every callee of a near miss.
+- **`mov index,r8; add base,r8` where ours adds the index to the base**: the table is a reference to an array
+  (`SCounterWay (&ways)[50]`), not a pointer (`nav/zfTurnCross.cc`).
+- **`mov.w; exts.w; cmp/ge n,i; bt` at a loop entry and `cmp/ge; bf` at its end instead of `cmp/pl` and `cmp/gt`**: the loop condition is the
+  negation of an inline `bool` test, `!isBehind(i, count)` with `index >= count` in it (`nav/remainingLength.cc`).
+- **Two stores through different base registers that will not swap in the schedule**: name the elements as separate struct members instead
+  of indexing an array of them (`xaclib/xacInitLists.c`).
+- **A field loaded again in every arm of an `else if` chain**: `-fno-cse-follow-jumps -fno-cse-skip-blocks` (`nav/SotMovePoint.cc`).
