@@ -459,10 +459,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   kinds 4, 6 and 7 as an inline `return 0` encoder; regrename puts the `streamReset` address in `r1` (original
   `r8`) and the `instance` address of the empty encoders in `r9`, so `mov #0,r8` fills the delay slot one
   halfword early. Store orders, `int r` placement and the kind-7 branch shape tried.
-- `CServerSocketTask::threadRun` (0x8057914, the `select` loop): 387 of 448; the original keeps `this` in r11 and
-  a frame of 56 bytes (ours r10 and 60: one more spill in the client loop), tests the first loop's bound through
-  `@(r0,this)` before hoisting `this + 0x40fc`, and stores `tv_usec` through `&tv`. One `fd()` call for the accept
-  test (a local for `FD_ISSET`) is right; `tv` store orders and an initializer tried.
 - `CDiagnosis::CDiagnosis` (0x8067c7c, 1964 bytes, builds and registers the dynamic `CDiagState`s) is not written.
 - `CValue` (`CValue.cc`, 0x80469d0-0x80489c4): `doSet(type, sub, size, data)` (0x80470fc) stores a value through a
   realloc of the header and calls the virtual `update`, `touch` stamps `sub` with the time; every setter is
