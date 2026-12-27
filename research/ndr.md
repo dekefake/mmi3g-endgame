@@ -110,9 +110,11 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   buffer and the client count and limit (+0x4130). `CIOSSocket` (`CIOSSocket.cc`, a `COutNotify`, 308 bytes)
   holds its client `CSocketBase` (+168), a receive buffer pointer (+0xd0) and a message queue (+0xd8, the
   0x8064xxx unit). `iosWrite` (0x8060074, set/remove notification 0x2000/0x2001 on a root member or the
-  startup object 0x201ed, else `CIOS::iosWrite`): 209 of 316 as a `switch` with `ret = -1` returned once and the
+  startup object 0x201ed, else `CIOS::iosWrite`): 99 of 316 (209 with the types of the headers) with
+  `addClient` as `void` and `removeListener(l, arg)` and `removeNotification` as `int`, as a `switch` with `ret = -1` returned once and the
   error-object test as `cast(...) != 0` first; the startup object's slots 31/32 are its own
-  (`setNotification(id, obj)`), not `CContainer::addMember`. Left is scheduling of the call arguments. `receive`
+  (`setNotification(id, obj)`), not `CContainer::addMember`. Left are
+  register picks, from r2/r3 in the default case on. `receive`
   (0x80602f0, the `CMsgQueue` loop over `CIOSMsg` telegrams, a copy of the socket task's dispatch): 309 of 350;
   the message comes back by reference (`CIOSMsg &t = mQueue.next(&key)`, then `t = mQueue.next(&key)`), kind 1
   calls `iosWrite`, 0 `CIOS::iosRead`, 3 the connect call; left are the registers holding the cached getter
@@ -175,10 +177,11 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   between them): 61 of 304. With the wrong-format error before the "not a buffer" error (nested `else` arms) everything
   up to `snprintf` matches; left is `if (sendCommand(mdc) == 0) ret = 0;`, which ours if-converts (`subc`/`not`/`and`)
   and the original branches around (loop and `switch` forms, a second assignment, `-fno-if-conversion` tried).
-  `processInput` (0x80555c8, `CInLVM_processInput.cc`, needs `<sys/select.h>`): 623 of
-  640 on a first draft with the `fgets` result kept for the `mFile = 0` store and the codes as one `switch`
-  (200-206, 210, 300, 301); the original places the `fgets` failure block out of line and keeps `this`, the 1 and
-  the 0 in r12/r11/r13.
+  `processInput` (0x80555c8, `CInLVM_processInput.cc`, needs `<sys/select.h>`): 492 of
+  638, every block and instruction there, mostly registers left. The `*` before the line end is stripped through a pointer
+  (`char *e = &m15c[len - 4]`), the `fgets` result is stored as the null `mFile`, case 205 needs a dead assignment to get its own
+  test, and the frame puts a case with a `CValue` temporary before 206 and 206 before 202. The case order that gives the original's
+  registers is open (a hill climb over the ten cases stops here).
 - The HFS side starts with `CHfsDevice.cc` (unit 0x808451c): `CArray` (count, element size, capacity, data,
   `CMutex` +16), the resmgr OCB (`CHfsOcb`, `iofunc_ocb_t` plus read handle, reply id, blocked flag and a
   `CMutex` at +40), `CHfsDevice` (a `CValueQueue` at +0x80, index +0x220, name +0x224 and its length) and the
@@ -585,9 +588,14 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   inline `setLevel`/`getLevel` every instruction matches; only the block order differs. The original predicts the
   switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
   orders, `default`, returns, gotos and loops around the switch tried).
+- `CSensorPhalanx::SetGpsMsg3` (0x806fe28, draft `src/ndr/park/SensorPhalanx_SetGpsMsg3.cc`): 308 of 667, a first structure only.
+- Tried again without a gain: `processConfig` 12 (loop forms, accessors), `navTimeutc` 9, `CIDNode::read`, `release` and the six
+  `TList::removeObj` copies, `setdbglvl` (all with `-funswitch-loops` and callee types toggled as well).
 - `CTextParser` (draft `src/ndr/park/CTextParser.cc`): The binary writer 0x806c81c: 644 of 683.
   The original places the 0x34 case before the shared `return 1` block, which pushes the size-error and range-check
-  branches out of `bt` range (`bf; bra`); ours lays 0x34 out among the others, wherever the case is in the source.
+  branches out of `bt` range (`bf; bra`): `if (strlen(s) <= 0x3fff) { switch ... } else debugErr(...); return 1;` with 0x34 as the
+  first case and `-fweb -funswitch-loops` gives that. Left are `this`/`t` in r12/r11 and the `strncpy` target, which the original
+  forms again after `strlen`.
   The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 205 of 217. The original lays the quoted and hex states
   out of line behind `tst`/`cmp/eq #1` with the start state inline, and keeps `high` in r9 next to the `sscanf`
   address in r10; `if` chains and a `switch` were tried.
@@ -638,5 +646,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   leaving `&mQ[0..2]` CSE'd into `r6/r7/r3` instead of `@(r0,r4)`. Ruled out: ternary/`if`/`else`, `mQ[4]=mQ[5]=1.0f`,
   `*=`, CSE/web/unswitch/if-conversion/crossjumping flags.
 - `CResMgr::devctl` (0x8082d3c): flag sweeps (`-fweb`, `-fno-rerun-cse-after-loop`,
-  `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close its gap.
+  `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, C vs C++) and minor structural variants did not close its gap; `void setPayload`
+  brings it to 51 of 438, with the frame slots 16 and 20 swapped.
 
