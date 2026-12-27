@@ -134,6 +134,7 @@ struct CGGRPerspectiveTable {
     }
     int resize(unsigned size) __asm__("FUN_0932ace0");
     unsigned size() const { return m_size; }
+    CGGRPerspectiveRow &operator[](unsigned index) { return m_rows[index]; }
     const CGGRPerspectiveRow &operator[](unsigned index) const { return m_rows[index]; }
 
     CGGRPerspectiveRow *m_rows;

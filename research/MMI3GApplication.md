@@ -4704,12 +4704,6 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
   registers but leaves it in `r8` instead of `r2` and turns the two argument moves around. With the 16-bit cut in an own local the
   registers are right but the limit stays in `r5` and the first `mov` goes. Ruled out: about 100 combinations of the comparison (helpers,
   references, conditional, flag), the cut, the division, the test and the stores; an early return, a pair or array for the counts.
-- `0932ad2c` (`CGGR25DFramebufferBackendFixed`, fills the perspective table from the inverse projection): all of it matches up to the
-  table loop. The local `CGGRPerspectiveVertex` for the horizon is the open part: the firmware stores `m_point` at the frame address,
-  reads it back through the pointer the constructor used and never forwards the values, ours forwards the 0 and the table entry. Only
-  `volatile` accesses gave that. In the loop the index and the first row have `r2` and `r6` swapped. Ruled out: a copied, returned or
-  initialized `CGGRPoint`, an array of one, references, `do while (0)`, types and order of the loop's locals. Also a separate point next to the
-  vertex, `set`, `setGround` and tests of the codes the constructor cleared. Draft `out/drafts/0932ad2c.cc` with its header beside it.
 - `0929b394` (`CGMapNameIconWithText::placeText`): length and block layout match; the zeros of the default places and the spill
   registers after them are allocated differently (107 instructions out of place, most of them only by register). The set of
   places is `count` entries of the style or the twelve defaults; GCSE merges `&m_position` of the first block into the label loop
