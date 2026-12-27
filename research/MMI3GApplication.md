@@ -3584,7 +3584,7 @@ Differences are the number of instructions of the best draft that differ.
 - Same code, registers swapped: `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48. Declaration
   order, extra locals and `*const` were tried.
 - `08cd72e0` enter 80: `index` is spilled in the firmware and stays in a register in ours.
-- `08cd162c` search constructor 3: order of the last member stores.
+- `08cd162c` search constructor 3: order of the last member stores (5,500 orders of the assignments tried: one zero store stays too early).
 - `08cb3e70` tile element iterator 5: the zero of the `short` at 12 is a separate constant.
 - `08cdb82c` 12: loop over array constructors tested at the bottom. `08cdbf04` 6: zero kept in r8.
 - `08cd1d74` loadTree 16: the first type and tile test stands before the `do` loop. The flags word loaded again for each bit is a getter that
