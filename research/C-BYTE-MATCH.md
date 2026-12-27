@@ -13589,3 +13589,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`if (!(count > written)) return 1; ... while (written < count)`), then cse does not see that they agree.
 - A vtable load that stays behind a store to a member right before the virtual call: the vtable pointer belongs to a base class. In a class
   that declares all virtuals itself both are fields of one record, GCC knows that they do not overlap and moves the load up.
+- The same goes for constructors: a store that the firmware puts ahead of its neighbours in scheduling order, with a store of the same struct
+  after it, is a member of a base class or a member with its own constructor. `-fsched-verbose=6` in the cflags with `-da` lists the
+  dependences in `*.sched2`.

@@ -10368,6 +10368,7 @@ split src/MMI3GApplication/mapviewer/CGMap2DStub_ctor.cc
 split src/MMI3GApplication/mapviewer/CGMap2DStub_responses.cc
 split src/MMI3GApplication/mapviewer/CGMapView_routes.cc
 split src/MMI3GApplication/mapviewer/CGCarPositionData.cc
+split src/MMI3GApplication/mapviewer/CGCarPosition.cc
 split src/MMI3GApplication/mapviewer/CGMapSubject.cc
 split src/MMI3GApplication/mapviewer/CGNameImageTable.cc
 split src/MMI3GApplication/mapviewer/CGISZoomProxy_requests.cc
