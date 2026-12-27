@@ -13540,3 +13540,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Loads and stores in another order that no statement order gives**: sched2 follows the alias sets. Try `long` against `int` fields, a
   virtual base or `-fno-strict-aliasing`.
 - **An exception table that starts unaligned** follows its predecessor from the same source file: put both functions in one file.
+- **The callee-saved registers rotate, or a spilled parameter is reloaded elsewhere**: the draft may have a local the source never had. Write
+  `buf + size` out at each use instead of `char *end`; cse merges the copies, but only at the first use, which moves the reload and the
+  priorities. Remove any empty `asm` from an old draft first (io-media-nvidia's `dsp_ring_read`, parked for four rounds).

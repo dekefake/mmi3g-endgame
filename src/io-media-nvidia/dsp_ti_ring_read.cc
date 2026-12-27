@@ -97,34 +97,6 @@ struct DspCodec {
     DspMemMap *map;
 };
 
-struct DspCb {
-    int (*fn)(void *arg, int ev, int v);
-    void *arg;
-    int h;
-    int x12;
-};
-
-struct DspWatch {
-    int x0;
-    int client;
-    int dev;
-    int ctx;
-    int mem;
-    DspMemMap *map;
-    void *shm;
-    int sem[2];
-    int x36;
-    unsigned int pending;
-    int busy;
-    DspCb cb[17];
-    int slot[17];
-    int thread;
-};
-
-struct DspWait {
-    int d[2];
-};
-
 extern const char s_chaninfo[] __asm__("s_082b3f2c");
 extern const char s_context[] __asm__("s_082b3f58");
 extern const char s_wrong_id[] __asm__("s_082b3f84");
@@ -135,50 +107,30 @@ extern const char s_memmap[] __asm__("s_082b402c");
 extern const char s_config_failed[] __asm__("s_082b4054");
 extern const char s_block[] __asm__("s_082b4078");
 
-int dsp_codec_cmd(DspWatch *w, DspCodec *c, unsigned short cmd, unsigned short flags, int a, int b) __asm__("FUN_081469a0");
-void dsp_codec_reset(DspCodec *c) __asm__("FUN_08146a00");
-int dsp_codec_info(const char *name, unsigned short *type, DspChanInfo *ci) __asm__("FUN_08146a40");
-int dsp_mem_alloc(int id, int client) __asm__("FUN_08159000");
-void dsp_ctx_alloc(DspWatch *w, int mem) __asm__("FUN_081598a0");
-void dsp_mem_free(int id, int client, int mem) __asm__("FUN_08159600");
-void dsp_ctx_free(DspWatch *w, int id) __asm__("FUN_08159920");
-int dsp_ring_attach(DspRing *r, int x, DspChanInfo *ci) __asm__("FUN_08159060");
-void dsp_mem_map(int id, int client, int a, int addr, int size, DspMemMap *m) __asm__("FUN_08159300");
-void dsp_cache_flush(void *p, unsigned int n) __asm__("FUN_08159840");
 void dsp_cache_inval(void *p, unsigned int n) __asm__("FUN_08159860");
-void dsp_wait_init(DspWait *t, int a, unsigned int n) __asm__("FUN_08159880");
-int dsp_ring_write(DspWatch *w, DspCodec *c, unsigned int *pos, const char *src, unsigned int len) __asm__("FUN_081461e0");
-int dsp_msg_wait(DspWatch *w, int id, int ctx, DspWait *t) __asm__("FUN_08159640");
-void dsp_sum(const void *p, unsigned int n, char *sum) __asm__("FUN_08159ba0");
 
-void dsp_ring_read(DspCodec *c, char *dst, unsigned int n) __asm__("FUN_081464a0");
 void dsp_ring_read(DspCodec *c, char *dst, unsigned int n) __asm__("FUN_081464a0");
 void dsp_ring_read(DspCodec *c, char *dst, unsigned int n)
 {
-    unsigned int size = c->size;
     DspStream *s = &c->s;
     char *buf = s->buf;
+    unsigned int size = c->size;
     unsigned int rd = *s->rdp;
     char *src = buf + rd;
-    __asm__ volatile ("" : : "r" (buf));
-    char *end = buf + size;
-    if (src + n <= end) {
+    if (src + n <= buf + size) {
         dsp_cache_inval(src, n);
-        rd += n;
         memcpy(dst, src, n);
-        __asm__ volatile ("" : : "r" (end));
+        rd += n;
     } else {
-        rd = end - src;
-        dsp_cache_inval(src, rd);
-        n -= rd;
-        memcpy(dst, src, rd);
-        rd = n;
-        { int z_; __asm__ volatile ("" : "=z" (z_)); }
-        dsp_cache_inval(buf, n);
-        __asm__ __volatile__("" : "+r"(dst));
-        memcpy((char *)((int)dst + (int)end - (int)src), buf, n);
+        unsigned int first = buf + size - src;
+        dsp_cache_inval(src, first);
+        memcpy(dst, src, first);
+        unsigned int rest = n - first;
+        dsp_cache_inval(buf, rest);
+        memcpy((char *)((int)dst + (int)(buf + size) - (int)src), buf, rest);
+        rd = rest;
     }
     if (rd >= size)
-        { rd = 0; }
+        rd = 0;
     *s->rdp = rd;
 }

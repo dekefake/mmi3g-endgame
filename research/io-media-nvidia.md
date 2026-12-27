@@ -1247,14 +1247,6 @@ they wait for a separate agent with a fresh approach.
 - `dsp_ti_codec_read.cc` (`FUN_08146580`): matched cleanly with `int dsp_wait_init`, `if (avail > 64) avail -= 64; else avail = 0;`,
   reading `s->remain == 0` with `state`/`remain` set in both `if`/`else` arms, `s->xa0 = hdr[1]; s->remain = 0;` in
   `state == 2`, and `*plen = got; c->s.x9c = 1;` in `state == 9`.
-- Parked in `park/`:
-  **Hard-parked.** Rounds b27, b31, m9, m10. `FUN_081464a0` (`dsp_ti_read.cc`, 107 lines: the wrap path reuses `rd` as the first length, then
-  `rd = n`, a volatile `"+r"(dst)` asm and `memcpy((char *)((int)dst + (int)end - (int)src), buf, n)` give the size
-  and block shape; left: the callee-saved order, rd r8, s r9, n r10, src r11, end r12, buf r13, dst r14 in the
-  original; load orders, `end = size + buf` and a non-volatile asm did not change it;
-  b27: Ghidra's shape (wrap arm first, `rd = *rdp + n` reloaded in the other) without the asm uses is 90;
-  b31: `FUN_081464a0` at 36; forms without the asm are 54-84, `-fno-function-cse` doesn't help and r0-r14 pins
-  (call results included) stay at 36).
 
 ## NVIDIA DSP API and IPC (0x8146d40 on)
 
