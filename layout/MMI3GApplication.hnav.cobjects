@@ -5218,6 +5218,7 @@ split src/MMI3GApplication/hydra/CGLitPoiGetContainerTask.cc
 split src/MMI3GApplication/hydra/GTerrainServer.cc
 split src/MMI3GApplication/hydra/CGTerrainServerController.cc
 split src/MMI3GApplication/hydra/CGGdbRouteConversionTask.cc
+split src/MMI3GApplication/hydra/CGGdbRouteConversionTask_execute.cc
 split src/MMI3GApplication/hydra/CGGdbRoutePosition.cc
 split src/MMI3GApplication/hydra/CGLitElementClasses.cc
 split src/MMI3GApplication/hydra/CGLitPoiExtendedElementInformationTask.cc
