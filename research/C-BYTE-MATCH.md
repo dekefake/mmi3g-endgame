@@ -14516,3 +14516,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   explicit cases with a body equal to `default`'s: GCC drops a case that shares the `default` label.
 - **A struct copy where the source's address is computed into its own register but only the second word uses it**: the struct has an
   `operator=` with `if (this != &other)`. In `a[i] = a[i + 1]` the test folds away and leaves the pointer behind (`CNdrTelegramList::removeAt`).
+- **Two call-saved registers swapped, one of them the address of a local object**: an inlined constructor (or method)
+  takes the object's address before its arguments are evaluated, so `CGRotationMatrix rotation(tilt(view) / 180)`
+  gives the address a longer life than `CGMatrix rotation; rotation.rotate(tilt(view) / 180)`. local-alloc ranks by
+  references over life, so the longer life passes the better register to the other value. Compute the angle first in a
+  local and the swap is back.
