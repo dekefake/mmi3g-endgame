@@ -4219,10 +4219,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   declaration orders, `-fno-gcse`, `-fno-cse-*`, `-O2`,
   bitfields, `short`, unions and nested structures for the item, path breaks by helper predicates.
   A `while` loop with its own `i++` is nearer than the `for` loop.
-- `09283aa0` (`CGMapNameCollection::nextPoi`): 48 of 1011 lines with `-fno-defer-pop`, same control flow. From the test `tile < 150` in the last
-  block the scratch registers rotate differently, and in the block of the created POI the state is stored before the address of the type is
-  computed. Ruled out: store orders, element and tile locals, loop and index types, references, literal zeros in the inline
-  `classify`, about 200 variants in all.
 - `0928ff1c` (`CGMapNameManager::beginPositions`): 82 of 1740 lines, size and frame equal. Registers and load order in the drag case (the
   firmware keeps `&m_offset` in `r8`), the arguments of three traces, the end test of the scale loop, and `&view->m_displayRect`, which the
   firmware computes before the call of `geoRect`. `isBoth(!(height > 50), distance < 32000)` as an inline gives the merged loop test.

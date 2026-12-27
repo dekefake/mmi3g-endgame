@@ -15222,3 +15222,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   into a local, in the firmware's load order, and let a hill climb move whole statements.
 - Two swapped argument moves at a single call can mean another parameter order in the declaration: a `float` takes the same
   register at any position, so `set(value, row, column)` and `set(row, column, value)` differ only in the order of the moves.
+- Scratch registers that are the right ones but shifted from some point on ("rotated") come from reload: it hands out its spill
+  registers in turn, so the first shifted load tells how many reloads the code before it made. In the `greg` dump list the
+  `reload_reg_rtx` of the instructions ahead of it and look for the one whose choice was blocked in the firmware. Usually another
+  value was live there, as when two assignments in the preceding loop are swapped.
+- A spilled index with `mulu.w` and no `extu.w` is an `unsigned short` variable: it is kept widened, so nothing is extended.
