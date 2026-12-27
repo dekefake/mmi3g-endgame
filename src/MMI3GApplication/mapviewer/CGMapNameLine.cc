@@ -29,6 +29,7 @@ extern const char textRemoved[] __asm__("s_09a00148");
 extern const char textCentrePixel[] __asm__("s_09a00154");
 extern const char textCentreGeo[] __asm__("s_09a0016c");
 extern char lineNameBuffer[] __asm__("d_09d85c74");
+extern const CHBTraceInfo traceLineUpdate __asm__("d_09d85c68");
 
 int distanceToRect(const SGMapNamePoint &point, const SGMapNamePoint &origin, int width, int height) __asm__("FUN_0929fbaa");
 const char *lineNameText(const unsigned *name) __asm__("FUN_09294698");
@@ -335,6 +336,33 @@ int CGMapNameLine::isShown(const SGMapStreetClass *const street, const CGMapName
 static inline void assign(float &target, const float &value)
 {
     target = value;
+}
+
+int CGMapNameLine::update(CGMapNameContext *view, CGMapNameTileSource *tiles, SGMapNameLineSource *source, CGMapNameLineFilter *filter, int mode)
+{
+    CHBTrace trace(&traceLineUpdate);
+    if (trace.isEnabled(8))
+        trace.info(textLineName, lineNameText(m_text->name()));
+    m_mode = mode;
+    clearCandidates();
+    m_candidates = source->m_candidates;
+    source->m_candidates = 0;
+    m_id = source->m_id;
+    if (m_style && m_style->m_font && m_style->m_font->isTextured()) {
+        updateTextured(view, tiles);
+    } else {
+        if (mode == 0) {
+            if (m_textSize.width() > 0 && m_textSize.height() > 0)
+                placeElement(view, tiles, filter);
+            if (!m_elements)
+                clearCandidates();
+            else
+                updateBounds();
+        } else if (mode == 1)
+            updateFaces(view, tiles);
+    }
+    m_72 = view->m_zoom;
+    return m_elements != 0;
 }
 
 void CGMapNameLine::updateScale(CGMapNameContext *const view)
