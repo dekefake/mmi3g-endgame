@@ -38,7 +38,7 @@ void CGMapJVRenderer::clear(const CGMapSurface &surface)
     selectConfiguration(0);
     m_context.setSurface(m_size, surface);
     m_context.activate();
-    m_frameBuffer.begin();
+    m_size.m_frameBuffer.begin();
     m_context.prepare(m_size);
     CScreenRect rect(CScreenPoint(0, 0), m_size);
     m_context.setViewport(m_size, rect);
@@ -47,7 +47,7 @@ void CGMapJVRenderer::clear(const CGMapSurface &surface)
     glFlush();
     m_context.deactivate();
     m_context.swap(m_size);
-    m_frameBuffer.end();
+    m_size.m_frameBuffer.end();
 }
 
 void CGMapJVRenderer::drawManeuverId(const CGMapSurface &surface)
@@ -55,7 +55,7 @@ void CGMapJVRenderer::drawManeuverId(const CGMapSurface &surface)
     selectConfiguration(0);
     m_context.setSurface(m_size, surface);
     m_context.activate();
-    m_frameBuffer.begin();
+    m_size.m_frameBuffer.begin();
     m_context.prepare(m_size);
     m_context.clear(CScreenRect(CScreenPoint(0, 0), m_size), 255, m_size);
     glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
@@ -75,5 +75,5 @@ void CGMapJVRenderer::drawManeuverId(const CGMapSurface &surface)
     glFlush();
     m_context.deactivate();
     m_context.swap(m_size);
-    m_frameBuffer.end();
+    m_size.m_frameBuffer.end();
 }
