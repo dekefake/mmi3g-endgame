@@ -67,7 +67,7 @@ private:
 public:
     CASWDLMetaInfoParser(UInt8 const* pData, UInt32 size);
     ~CASWDLMetaInfoParser();
-    bool parse(CMetaInfoSections* pSections);
+    Int32 parse(CMetaInfoSections* pSections);
     void addSection(char const* pText);
     void addLine(char const* pKey, char const* pValue);
 };
@@ -87,7 +87,7 @@ private:
 public:
     CASWDLMetaInfo(CSwdlMutex& mutex);
     virtual ~CASWDLMetaInfo();
-    bool parse(UInt8 const* pData, UInt32 size, Int32& line);
+    Int32 parse(UInt8 const* pData, UInt32 size, Int32& line);
     void clear();
     void resetImageIndex() { mImageIndex = 0; }
     Int32 findNextImage(CSwdlString const& device);

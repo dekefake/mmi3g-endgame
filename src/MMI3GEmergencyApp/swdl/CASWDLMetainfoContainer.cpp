@@ -83,12 +83,12 @@ void CASWDLMetaInfo::clear()
     mSections.shrink();
 }
 
-bool CASWDLMetaInfo::parse(UInt8 const* pData, UInt32 size, Int32& line)
+Int32 CASWDLMetaInfo::parse(UInt8 const* pData, UInt32 size, Int32& line)
 {
     CSwdlLock lock(mMutex);
     clear();
     CASWDLMetaInfoParser parser(pData, size);
-    bool result = parser.parse(&mSections);
+    Int32 result = parser.parse(&mSections);
     line = metaInfoLine;
     return result;
 }

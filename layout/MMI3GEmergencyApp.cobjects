@@ -333,6 +333,7 @@ split src/MMI3GEmergencyApp/swdl/CASWDLFileSystemAdapter.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLFlashAccess.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLFlashFileSystemAdapterTarget.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLFpgaPersistenceInfo.cpp
+split src/MMI3GEmergencyApp/swdl/CASWDLMetaInfoParser.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLMetainfoContainer.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLMountWorker.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLScriptManager.cpp
@@ -365,4 +366,5 @@ split src/MMI3GEmergencyApp/swdl/ISwdlMountListener.cpp
 split src/MMI3GEmergencyApp/swdl/SMetaInfoImage.cpp
 split src/MMI3GEmergencyApp/swdl/SWDLMountHelper.cpp
 split src/MMI3GEmergencyApp/swdl/SwdlRetry.cpp
+split src/MMI3GEmergencyApp/swdl/metaInfoScanner.cpp
 split src/MMI3GEmergencyApp/systemconfig/HBEmergencySystemConfig.cpp
