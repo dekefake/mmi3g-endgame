@@ -11188,6 +11188,7 @@ split src/MMI3GApplication/mapviewer/CG25DRenderer_sky.cc
 split src/MMI3GApplication/mapviewer/CGRenderer_icons.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_options.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_coverage.cc
+split src/MMI3GApplication/mapviewer/CG3DRenderer_checkDilation.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_mesh.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_background.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_memory.cc

@@ -15707,3 +15707,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   The copy survives until register allocation and lengthens the pointer's life by one insn. (`CGMapNameIconWithText::move`)
 - **Load order and base registers wrong in a block that ends in a small helper call plus one more store**: try the store after the helper (`restart(1); m_ring *= 2;`). Score independent
   blocks of one function in separate searches and combine the best of each. (`CLwtSDSDataCollectorStrTiles::turn`)
+- **A spilled flag set by `||` and tested right after** (`mov #1,r1; mov.l r1,@(r0,r14); mov.l @(r0,r14),r2; tst r2,r2`): the value goes into an `int` local that already had another use,
+  assigned inside the condition (`if ((shift = a || b || c || d))`). A new local is threaded away, `(...) & 1` differs by a reload register. (`CG3DRenderer::checkDilation`)
