@@ -15276,3 +15276,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   moved the registers of the whole function, although the visible difference was elsewhere. Fix the small shape differences first.
 - Two loops whose index sits in the same register although other registers are free share one variable declared before the first.
 - A parameter stored to its stack slot before `mov r14,r4` of the first call instead of in the delay slot is declared `const` (`T *const scene`).
+- **An inline accessor in one of several equal traces matters**: `tile->maneuver(0)` instead of `tile->m_maneuvers[0]` as an argument moved a
+  tile address out of a saved register, which then went to the trace function. Try it per call site, not for all of them at once.
+- Member loads as `@(r0,Rn)` with the offset in `Rn` and the object loaded again each time: every address has a single use when combine runs.
+  Uses in different blocks do that, and so does the loop optimizer when it reduces an indexed object. The `-dL` dump lists `giv at N reduced to`.

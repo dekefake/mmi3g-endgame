@@ -2700,6 +2700,9 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     test on the fifth or sixth assert (`if (!x) if (!x)`) gives all of it but the fresh `0x47c`; on the second or third it gives
     `0x47c` and a fresh `0x4fc` too. Ruled out: six assert forms on every one and every pair of asserts, eleven forms of the
     fourth, the flags, `-fno-gcse`, branches in the initialisers.
+    With the doubled test on the second assert 14 differ without registers (574 of 578): the structure is right, only `this + 0x47c` stays in `r12`
+    instead of being spilled and `0x4fc` is formed at the fifth assert instead of after the fourth `new`. Also ruled out: 540 pairs, 90 forms
+    of the fourth assert, a folded `m_engineering ? 0 : 310`. Drafts `out/w/tuner/pc.cc` and `d.cc` of the t3/mmi-opus13 worktree.
   - `087e31e4` (waveband info, 10 of 218): only `isEnabled` and the list append address swap `r12`/`r13`. Both have five
     uses; ours gives the append address the shorter life by one instruction (the `1000` load between the two sets).
     Ruled out: field orders, `stub` or the list bound earlier, per-band references.
@@ -3096,6 +3099,9 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   `bootloader` in all uses, one version variable for both halves, `result` as the zero, dead conditionals and repeated assignments at every statement,
   78 flag variants,
   the names and the index of both `find` and `notify` calls bound to references or copies first (1128).
+  With a single computation reaching the second `find` every address is formed again as in the firmware; the second one is the
+  `device.name()` notify of the first half. `bootloader` for one use (the compare) gives 8 lines, 1 without registers, 583 of 584 (draft
+  `out/w/us/bmb.cc` of the t3/mmi-opus13 worktree). Also ruled out: 96 combinations of `module.m_bootloader`, `bootloader` and folded conditions.
 
 ## Software download logs and containers (`swdl/`), 0x8680000-0x86cffff
 
@@ -3244,6 +3250,7 @@ Parked:
   `memcpy`'s address gets no register. Ruled out: `yyfree_stacks`, `yynerrs`, loop notes, `__builtin_memcpy`, forms of `alloca`,
   declaration orders, 38 flags, the `alloca` size held in
   `yyn`, `yylen`, `yychar1` or `yystate`, the test of `alloca` turned round.
+  Draft `out/w/yy/a.cc` of the t3/mmi-opus13 worktree: 46 lines, 10 without registers. Every `const` ruled out as well.
 
 ## Round mmi-hmi902 (0x9020000-0x904ffff: infotainment recorder client, resource manager, sync sources; `irc/`, `most/`)
 
@@ -3423,6 +3430,8 @@ Parked functions, with the best attempt and what was ruled out:
     t3/mmi-opus8 worktree.
     Fourth round (draft `out/s/fade.cc` of the t3/mmi-opus10 worktree, 12 halfwords), also ruled out: a dead `x = y ? 0 : -1;` at every place with and
     without the dead `if`, `while (0)` pairs at the `getContext()` tests (193), repeated assignments (460), 78 flag variants.
+    A flag (`int isKnown = 0; if (contains(...) == 1) isKnown = 1; if (!isKnown)`) does the same as the dead `if (duration) change = 0;`:
+    12 halfwords left. 70 more flag and helper combinations change nothing.
   - `085facac` (`requestKeyInputAvailable`): only the call-saved registers of the code, `this` and the key differ. Ruled out: key
     types and order, a reference helper, a 16-bit mask.
   - `085d8ef8` (file attributes request): the reload of the entry is in `r7`, ours in `r6`, and the last argument of the
@@ -3532,18 +3541,22 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Junction view (0x80ba-0x80cf, `mapviewer/CGMapJV*`)
 
-- Parked in `CGMapJVView`: `080c1884` (`createJunctions`: 747 of 747 instructions, 191 lines, 52 without registers). Shape: `(m_tiles + i)->`
-  for every tile access, the scene's maneuver in a local before the search for its tile, the search loops with `break` and an index test
-  behind them, `(m_tiles + tile)->isTunnel()`/`isHighway()` for both maneuvers, and `CGManeuverPart` built by its constructor. In the second
-  loop the firmware keeps a pointer to the scene (slot behind the six flags, so probably made by the loop optimizer) and adds 852 or 854 at each
-  use. A pointer that walks beside the index, declared after the flags, matches up to `isHighway`; cse then shares the address of
-  `m_nextManeuver`. In the first loop the tile's address is computed ahead of the `calculate` trace and the trace address is not kept in `r13`.
-  Ruled out: a scene reference, pointer or accessor inside the loop, 2^7 mixes of tile reference and index, single flags.
+- Parked in `CGMapJVView`: `080c1884` (`createJunctions`: 742 of 747 instructions, 50 lines, 19 without registers; draft `out/w/createJunctions_l.cc`
+  of the t3/mmi-opus13 worktree, with all 747 in `createJunctions_i.cc`, 79 lines). The first loop and the second up to `isNextHighway` match but for two
+  registers in the search for the tile. What settled them: `maneuver(0)`/`maneuver(1)` (the accessor) in the `calculate` trace but the plain members in the
+  first trace, `unsigned i = 0;` ahead of the first trace, an `isHighway` that sets `int isHighway = 0;` behind the index and tests `index <= 1`, a
+  pointer that walks beside the index, declared after the flags. Left: the `insert` trace and the constructor of `CGManeuverPart`. The firmware
+  loads `m_nextManeuver` three times as `@(r0,Rn)`, each with the scene pointer and 854 loaded again, ours shares the address `junction + 854`,
+  because cse sees one block. With a single use the address folds into the load as in the firmware (draft l). The same form appears where the loop
+  optimizer reduces an indexed object and the offsets are in registers (first loop, second loop pass); in the second loop an index makes it take
+  the address of `m_maneuver` as base, not the scene. Ruled out: 430 mixes of index, pointer and member access, 720 combinations of loop
+  order, locals for the two ids and accessor forms, empty loops, `switch` and dead tests between trace and constructor, 32 single flags.
 - Parked in the 3D segments: `080c5704` (`CG3dPolyline::draw`, 3 of 21: inline accessors for the
   vertices, amount, colour and length give the walk over `this`; left: the stack store of `this` and `fmov fr5,fr4` ahead of the load
   of the length), `080c6aa0` (`CG3dJVSymbolicDoubleExit` constructor, 4 of 262: `m_tunnel(0)` in the
   initialiser list and `m_tunnel`, `m_ba0`, `m_isCalculated` cleared again behind the corners, which come in the order 0, 2, 3, 4, 5, 1,
-  before the curves; left: the store to corner 1 one instruction later and the offset 3032 loaded ahead of the three). Ruled out:
+  before the curves; left: the store to corner 1 one instruction later and the offset 3032 loaded ahead of the three) (`drawPolyline`, which `080c5704`
+  calls, now takes the width right behind the amount: retry it with that signature). Ruled out:
   argument and member orders, local copies, helpers. `CG3dJVSymbolicTurn::calculate` needed strict aliasing.
 - Parked: `0905afd8` (TMC stream writer `CSPHTmcSAStream`: the destructor and string-writer addresses stay in different callee-saved
   registers; nested tests, scopes, list references, loop forms and flags tried, best 581 differing diff lines).
@@ -3562,6 +3575,7 @@ Parked functions, with the best attempt and what was ruled out:
   stack slot. With the buffer read first `bytes` is spilled and all code behind the clock block matches, but the block itself is wrong. Ruled out:
   declaration orders, 10 forms of the clock read, helpers for the rate and the division, dead conditionals and `while (0)` at every statement and in
   pairs, 78 flag variants.
+  Also ruled out: 84 combinations of clock reads and read helpers (best 594 of 587, 29 without registers).
 
 ## Navigation application state machines (0x814-0x817)
 
@@ -3744,7 +3758,8 @@ Parked functions, each complete in logic; the differences are what is left after
   `m_elementIndex`, which the test and `case 3` share, and builds the container's address at each use. In global-alloc the container's address
   has 3 references and a doubled live length, 4 references would win. Shapes that hold: `(tile == 0) & (element <= 0)`, `while (index && (isOutside(..) ||
   getTile(index) > tile)) index--;`, an inline `int isOutside(unsigned index, const SGLitContainerData *data)`, `if (!read(..)) isOk = false;`. Ruled
-  out: aliases by reference or pointer, inline forms of the test and of the data access, forms of `case 3`, single flags), `08c9fef4` (terrain
+  out: aliases by reference or pointer, inline forms of the test and of the data access, forms of `case 3`, single flags; the address of `m_elementIndex` would also lose if a second
+  computation of it reached `case 3`; every `const`; draft `out/w/litExtended_f.cc` of the t3/mmi-opus13 worktree), `08c9fef4` (terrain
   header: the 64-bit size 4 is loaded at each use, ours once at the start; `if` nesting, `&&` chains, inline readers ruled out).
 
 ## IsDb library: route objects and lit search (0x8cb0000-0x8cdffff, `isdb/`)
@@ -3799,6 +3814,7 @@ Differences are the number of instructions of the best draft that differ.
   Draft `out/s/ls.cc` of the t3/mmi-opus10 worktree (69 with register names). The firmware has `mov r2,r0` at each return. Ruled out: return types, an
   always-inline wrapper, a result variable, `goto done` and `do while` forms (105), a destructor that clobbers `r0`, asm, `while (0)` and dead `if`s
   at every place (925), 78 flag variants.
+  The result pseudo has to be kept out of `r0`; no source form found that does it.
 
 ## Navigation device controller (0x8d70000-0x8d9ffff, `nav/CGNavDev*`)
 
@@ -3881,6 +3897,8 @@ Differences are the number of instructions of the best draft that differ.
   length, the third middle point adds `points[i + 1]` first, and the sums for `points[0]` go through an int (`pointX += y.truncated()`).
   Tried: the coordinates as a struct, an array, copies and references, by-value helpers, the sums reversed, `const` parameters, a shared
   loop counter, `truncated()` with a local, all the scaling orders, twenty single flags.
+  Draft `out/w/setPath_f.cc` of the t3/mmi-opus13 worktree: 13 lines, 0 without registers, 657 of 657. Also ruled out: 5 inline helpers,
+  16 loop forms, 180 forms of the group for the middle points, all pairs of flags, the source of `m_points`, every `const`.
 - `CG3DRectangleSet::edgeCollapse` (08d0c410): everything matches except the flag of the inner loop, which is in r13 for the guard of
   the loop (ours r1), and the `mov #1,r1; tst r1,r1` of the outer `do while` (ours folded). Shape: `isDone` tested by
   `do while (!isDone)`, per `i` an `int found = 0`, the inner loop `!found && j < m_count`, `i != j` around `const CG3DRectangle &other =
@@ -4427,6 +4445,7 @@ Differences are the number of instructions of the best draft that differ. The fl
   Fourth round (draft `out/s/vs.cc` of the t3/mmi-opus10 worktree, 30 lines, same size): a `while (0) ;` between the copy `SLargeFeList others = fes;`
   and the search loop settles the walk; the spill registers are left. Ruled out: 745 forms of the first loop, 544 places of a `list = &fes`, dead
   conditionals and repeated assignments at every statement, by-value helpers, 78 flag variants.
+  Three hidden reloads are missing, two ahead of the first `addVirtualLayer` loop and one in the second; 30 more variants and every `const` ruled out.
 - `08eaaa74` (`loadLocationTables`: loads the `.tlt` files of the database, uses the declarations of `nav/dbmTableLoading.cc`): 15 lines left, registers
   only. The file loop is a `for` with `getNextFile` twice, the name parser zeroes its results behind null checks (`clrt; movt`). The reload
   registers for the spilled callee address, that zero and the pass counter are `r0` in the original and `r1`, `r2`, `r2` in ours. Ruled out: loop
@@ -4629,6 +4648,9 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
   helper and reloads through frame offsets, ours keeps other values in registers. Settled: inline helpers per location
   class, two `switch` on the state in one loop, tables defined after the function with `-fno-unit-at-a-time`, an inline
   `!((done >> state) & 1)`. Draft: `out/drafts/tmcFormatMessage.c`.
+  Draft in C++ form `out/w/fm/a.c` of the t3/mmi-opus13 worktree: 961 of 966, 333 lines, 73 without registers. In the area helper the firmware
+  has `result` in `r9`, `first` in `r10` and `separator` in `r11`, ours rotates the three. Ruled out: the `switch` directly in the function,
+  `const` parameters, 165 forms of the location helper (a `?:` for case 3 gives 314 lines, 82 without registers).
 
 ## Large navigation functions (0x9250000-0x93ab000, second pass)
 
@@ -4677,3 +4699,6 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
   `short` for the two flags; `<= 0`, `< 1`, `!` and an inline `>` helper for the tests; five orders for the reset of
   `isNearestLeft`. What helped: `flags & bit` in an inline helper, all scalars declared at the top in slot order, a
   `const SRoadPart *` in the loop only for the direction and the copy of the attributes.
+  Draft `out/w/rc/a.cc` of the t3/mmi-opus13 worktree: 174 lines, 61 without registers (`!isNearestLeft`: 170, 66). Combine knows a variable as
+  0 or 1 unless it is set from a register or live at the start. Also ruled out: 180 chained assignments for the resets, 180 forms of
+  the conditions with `bool` and by-reference helpers, 15 forms of the `m_angle` load.
