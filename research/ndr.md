@@ -566,8 +566,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   assignment (`factor` in fr12 in the original), and the polarity goes through a `CWheelPolarity` pointer
   (+0x4cc).
 - `CSensorPhalanx` (draft `src/ndr/park/SensorPhalanx.cc`): `SetGpsMsg` (0x806fca4) 0.66 alike: lat/lon read through a base at +0x274 (`GpsPos`), the
-  rest is register choice and the early load of `m_x48`. `PrintCalib` (0x807038c): `double w` gives the dr14/dr12
-  split, left is one callee-saved register (r12) the original uses more. `LoadState` (0x807062c, a
+  rest is register choice and the early load of `m_x48`. `LoadState` (0x807062c, a
   `GyroKalman *` local, `mCalib`/`m14` stored last): the two `__fpscr_values` loads are scheduled ahead of the
   `mRec.pos` stores (all store orders and heading forms tried), nothing else differs.
   `v2` (0x80713b8, the

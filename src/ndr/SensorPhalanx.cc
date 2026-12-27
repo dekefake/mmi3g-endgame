@@ -751,6 +751,14 @@ void CSensorPhalanx::Record(short time)
     e15(&mRec);
 }
 
+void CSensorPhalanx::PrintCalib()
+{
+    double w = mWheel.Scale() * 16384.0f;
+    Trace(2, "Calib %d: Wheel%d=%.1f (%d) Q=%dp @=%.2f", mCalib, 0, w, mPol.Quality(), mPol.Quality(), 0.0);
+    Trace(2, "Calib %d: Gyro=%e/%e (Q%d)", mCalib, mKalman.Factor(), mKalman.Bias(), mKalman.Accuracy());
+    Trace(2, "WScale: %e", mKalman.WScale());
+}
+
 int CSensorPhalanx::Decode(int ffs, void *buf, unsigned long size)
 {
     CCalibDecoder dec(buf, size);

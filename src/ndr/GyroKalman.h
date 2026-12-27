@@ -166,6 +166,22 @@ public:
     {
         return mP[3][3] > 39.4784203f ? 360.0f : sqrtf(mP[3][3]) * 57.2957764f;
     }
+    float Heading()
+    {
+        return mHeading;
+    }
+    float Factor()
+    {
+        return m39c;
+    }
+    float Bias()
+    {
+        return mBias;
+    }
+    float WScale()
+    {
+        return mWScale;
+    }
     float ScaleSum()
     {
         return mScaleSum;
