@@ -3981,8 +3981,6 @@ Differences are the number of instructions of the best draft that differ.
   - `08ca85c4` `convertPosition` (-160 +176, mostly shifted pool offsets): `switch` on the source unit, inside it on the target unit, cases in the order
     2, 1, 3, 4, 5, `goto done`, scale factors as `double` locals. The converted longitude is always in `r1` and the latitude in `r0`; from unit 3
     the latitude comes first and each constant is loaded just before its use. Ruled out: temporaries per case or shared by all, literal factors, helpers.
-  - `08cac2b8` `CGdbTile::string` (-1 +1): in `text[size - 1] = 0` the firmware loads the zero before `add #-1`, ours after. Ruled out: pointer,
-    index and reference forms, zero variables, `memset`, inline helpers and values, branch order, ternary.
   - `08e31b34` `CNavTripSegment::setValues` (-1 +2): our copy loop counts down from `count + 0` (`mov r2,r7; add #0,r7`), the firmware's
     from `count`. Ruled out: one or two index variables, unsigned index, `!=` and `<=` bounds, pointers, copy helpers, `do` loops.
   - `08e5a528` `CNavGrammarBuilder::addNumber` (-8 +8): only the registers of `number` (`r8`) and the quotient (`r10`) differ;
