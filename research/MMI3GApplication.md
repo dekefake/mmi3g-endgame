@@ -4215,10 +4215,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   declaration orders, `-fno-gcse`, `-fno-cse-*`, `-O2`,
   bitfields, `short`, unions and nested structures for the item, path breaks by helper predicates.
   A `while` loop with its own `i++` is nearer than the `for` loop.
-- `092d5a30` (`CGGROpenGL::knownTiles`): 38 of 176 lines, 404 bytes instead of 408. With `result[found++]` in the last loop all loops
-  match; the original keeps the tile array in `r13` and `this` on the stack, ours the other way round, and reads the tile's data
-  before the level. `do {} while (0)` around the array's uses and assignments to the parameter do not swap them.
-  A shared loop counter, declarations at the top and a shared known/found variable are worse.
 - `0930027c` (`CG3DRenderer::checkDilation`: loads the tiles of the given cells whose corners the frustum shows): 2 of 522 lines, the
   register of the flag test (r2, ours r1). Four corner tests in one `||` inside the `if`, cells as `SG3DPoint` by copy constructor and
   a local column count give the frame. The firmware tests the spilled integer flag itself; ours needs `(...) & 1` to keep it an
