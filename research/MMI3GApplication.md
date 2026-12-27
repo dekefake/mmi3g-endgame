@@ -2603,10 +2603,13 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     call results; all matches but `gcf` and `ok` swapped in r11/r12 (5 references in 80 insns against 10 in 236; `ok` needs
     five more insns or `gcf` one more reference). With the address of `ok` taken all registers are right and only the last `ok = 0` is
     `mov r0,r12`. Ruled out: every subset of calls through `rc`, forms of the null test, the send test and the return, declaration orders, `if (!gcf)` first, `i` and `count` spellings.
+    The last `ok = 0` is `mov r0,r12` in ours. 970 more mixes of the test forms, types and the status reference are ruled out.
   - `0923764c`, `092378b4` (`Ctemicphoneapi::respNetworkOperator`, `respVoiceMailNumber`): all matches but the
     scheduling of the trace constructor's `mov r10,r4` against the last zero store (4 lines). Ruled out: `char[1]`
     and `char[2]` empties, declaration orders, barriers, a pinned trace pointer, a second `r0` local. The other
     replies of `gcf/Ctemicphoneapi_responses.cc` match with the zero in an `r0` local.
+    Drafts `out/drafts/0923764c.cc`, `out/drafts/092378b4.cc`, 6 points each: `mov r10,r4` sits between the byte stores in ours and in the delay slot in the
+    firmware. Ruled out besides: barriers, volatile, the store orders, single flags, random mutations.
   - `09239ce4` (`Ctemicphoneapi::onCallWaiting`): `onCLIR` with a list value. With both zeroes from an `r0` local,
     declared before `cmd` and an empty `asm` on it between them, only the trace argument's load lands one line late.
     `actionName` needs a live length over 153 insns to lose `r13` to the string destructor's address.
@@ -3201,6 +3204,9 @@ Parked:
   early returns, the count set before the split. The count has 3 references over 120 instructions, the address 4 over 88, so
   the count only wins with 6 or more references.
   Dead branches change nothing.
+  Draft `out/drafts/08f77930.cc`: an early `return used` for `size < 7` gives every register, but adds two lines on that path (the rest is
+  identical), so the count needs one more reference that vanishes. Ruled out besides: `used` counted per octet (61 points with a struct),
+  `goto`, `do while (0)`, repeated `used = 0`, `used` as the index, `used += 7`, all places for `used = 7`.
 - `08f6be34` (`CSGBrowserPayload(CValueStream &)`) runs to `08f6bebc`; its `R` range in `layout/MMI3GApplication.hnav.bodies` stops at
   `08f6be7c`. The source covers the whole function.
 - `0935fc08` (`CGMapSoftScrollingCurveProfile::setSpeed`): 3 instructions: before `m_offset = m_fullOffset` the firmware reads the `y` it has just
@@ -4100,6 +4106,7 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 - `08f22e18` (`CLwtSDSFileHeader` constructor), 46 instructions against 48: `m_version`, `m_language` and `m_text` are cleared through address
   registers and one zero serves the byte and int stores; ours clears the first two through `@(r0,r8)`. Ruled out: statement orders (hill
   climb), inline `clear`, `strcpy`/`memset`, member text classes, double or volatile stores.
+  64 mixes of member setters and orders do not help.
 - `08f18210` (`CLwtSDSPrepareList::handleResult`): the firmware frame is 200 bytes larger, because the search and collector objects of the
   four result blocks have their own stack slots; ours share them. Ruled out: a request reference, an inline helper for the blocks.
 - `08f19cb8` (`CLwtSDSGetListInfo::handleRequest`): the firmware reads the search type once for the index and the comparison but loads a new 1
@@ -4161,8 +4168,9 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
   Draft `out/drafts/09286a5c.cc`. Also ruled out: the result assigned from `m_isStateChanged` or `m_isSelectionChanged` behind the stores, both in one
   chained assignment, returning the member.
-- `09285854` (`CGMapNameCollection::setTargets`): 42 of 361 lines. The firmware tests the old `m_areTargetsChanged` and the new flag
-  separately, ours merges them with `or`, which also shifts the registers. Ruled out: `||`, `?:`, `if` forms, `bool`, inline helpers.
+- `09285854` (`CGMapNameCollection::setTargets`): 93 points, registers and one stack slot (draft `out/drafts/09285854.cc`). Settled: the assert's test is an
+  inline `!(types >> type & 1)`, the list is filled through a named reference and passed on by its own name, `isChanged` is declared at the top. Left:
+  `x()` of the first trace loop is spilled in ours and in `r12` in the firmware. Ruled out: one counter for both trace loops, direct members in the traces, the usual flags.
 - `09278a4c` (`CGMapStyleTMCMarker::appearance`, 9 of 260, registers only): `CGFloatValue(1.0f) + CGFloatValue(length) / CGFloatValue(width)`. The
   firmware adds the ratio to the register that holds 1.0, ours adds 1.0 to the ratio. Ruled out: swapped operands, `+=`, by-value and
   free operators, one conditional expression, a named factor, single compiler flags. The class is in `CGMapStyleTMCMarker.h`. Read from the dumps: the source order is `one + ratio`, and cse1 swaps it because the first operand is a known constant; the firmware keeps `one` first. cse1 and gcse both know the constant, so a label between the two operands does not help. Ruled out: 24 more bodies of `operator+`, the subtraction of a negated ratio.
@@ -4176,6 +4184,8 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   declaration orders, `-fno-gcse`, `-fno-cse-*`, `-O2`,
   bitfields, `short`, unions and nested structures for the item, path breaks by helper predicates.
   A `while` loop with its own `i++` is nearer than the `for` loop.
+  Now 11 points (draft `out/drafts/0928135c.cc`): outer `while` with `i++` inside, inline `lineOf` returning `unsigned short`, a reference to the found
+  item in the inner `for (;;)`. Left: the count is read as `r14 + 24` in the firmware and `r11 + 20` in ours. About 250 more forms ruled out.
 - `0930027c` (`CG3DRenderer::checkDilation`: loads the tiles of the given cells whose corners the frustum shows): 2 of 522 lines, the
   register of the flag test (r2, ours r1). Four corner tests in one `||` inside the `if`, cells as `SG3DPoint` by copy constructor and
   a local column count give the frame. The firmware tests the spilled integer flag itself; ours needs `(...) & 1` to keep it an
@@ -4286,6 +4296,7 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 - `09259d64` (`dumpGraphicState`): about 95 of 333 lines, registers of the `CHBTrace::error` pointer and the loops' zero; the
   physical address minus `0xd0000000` is a `sub` in the firmware.
+  The firmware loads the address of `trace.error` at the use, ours hoists it into `r13`; `base` is an unsigned local outside the loop and `count` is reused.
 - `08f21308` (`CLwtSDSDataCollectorStrTiles`, the ring's turn direction): 6 of 208, load order of corner and ring in the first and
   the last block.
   Draft `out/drafts/08f21308.cc`; it needs an inline member `restart(int isTurning)` (corner and step 0, then the flag) in the class, a helper taking
@@ -4316,10 +4327,11 @@ Differences are the number of instructions of the best draft that differ. The fl
   references, pointer forms, loop forms, all flag sets.
   Draft `out/drafts/08ed96dc.cc`. Ours is reload's displacement split (`0xfc + 40`), chosen because the loaded name is in `r0`; the original loads it
   into `r1` and has `r0` free for the index. Also ruled out: a volatile name local, the name local used in the tests or in the assignment.
-- `08f46bd8` (`SotTimeReducer`: tracer, five points, first and last index; replaces a run of way points by one
-  corner): the code is complete.
-  - `08f46bd8`: products through an inline `long long` multiply, the difference of the cross products passed to it twice. The original spills the
-    first product to the stack before it adds the second. Ruled out: named parts, `+=`, argument orders.
+- `08f46bd8` (`SotTimeReducer::findCorner`): same size, 6 lines (draft `out/drafts/08f46bd8.cc`): the addresses of `toPoint` and `fromStart` swap `r11` and
+  `r12`. `divisor` is one variable for `lastX - endX`, its product and the sum, the cross product is written out twice. A few more instructions
+  between the two `fromStart` calls (gone in the final code) decide the order of the three function addresses: two `int *` locals bring 56 lines to 6, a
+  named result of the second null check gives the right order but keeps its test. Ruled out: a range object for `m_first` and `m_last`, 1260 mixes of
+  copies of the point, the tracer, the list and the index.
 - `08f477fc` (`xacCheckVia`): a via point is accepted when the detour through the place stays inside the limit, distances shifted left by 10, all
   comparisons unsigned. The original spills the radius, the end point and both distances and keeps the last sum in `r11`/`r12`. Ruled out: orders of
   the sum, inline helpers, min/max forms, all flag sets.
@@ -4490,6 +4502,7 @@ MOST IPC decoder (`src/MMI3GApplication/most/CHBIpcDecoder.cc`), two members lef
 - `093c7d7c` `send`: 44 lines. The firmware loads both address bytes ahead of forming the field pointers, and 5 field pointers
   swap registers. The allocation is not a `malloc` the compiler knows (byte 1 is loaded again after the store of byte 0).
   Ruled out: the address as a local of any type, both comparison orders, order of the locals.
+  864 mixes of the type and order of the `deviceId` helper, field accessors and setters are ruled out too.
 
 IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 
