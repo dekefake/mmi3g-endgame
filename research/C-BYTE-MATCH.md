@@ -13707,3 +13707,52 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   inherits its conflicts. Give each loop its own index.
 - **A load through a pointer in the delay slot of a conditional exit** was in front of the branch in the source: reorg does not move a load that
   may trap from behind it. `buf = buf->next; if (++n >= max) break;` instead of advancing in the `for` header.
+- **`mov index,r8; add base,r8` where ours adds the index to the base**: the table is a reference to an array
+  (`SCounterWay (&ways)[50]`), not a pointer (`nav/zfTurnCross.cc`).
+- **`mov.w; exts.w; cmp/ge n,i; bt` at a loop entry and `cmp/ge; bf` at its end instead of `cmp/pl` and `cmp/gt`**: the loop condition is the
+  negation of an inline `bool` test, `!isBehind(i, count)` with `index >= count` in it (`nav/remainingLength.cc`).
+- **Two stores through different base registers that will not swap in the schedule**: name the elements as separate struct members instead
+  of indexing an array of them (`xaclib/xacInitLists.c`).
+- **A field loaded again in every arm of an `else if` chain**: `-fno-cse-follow-jumps -fno-cse-skip-blocks` (`nav/SotMovePoint.cc`).
+- **A `swap.b` halfword read whose value stays in one register (`mov.w @p,r5; swap.b r5,r5; extu.w r5,r5`)** where ours loads into `r1` first:
+  the asm works on an `int`, `int v = *p; asm("swap.b %0, %0;" : "=r"(v) : "0"(v)); v = (unsigned short)v;` (`xaclib/xacIndexedEnd.c`).
+- **An early `return` with its own block (`bf ok; bra end; mov #0,r1`) that ours merges into another return's delay slot**: the test is an
+  inline predicate returning `int` with one `if (...) return 1;` per condition (`xaclib/xacIndexedOffset.c`).
+- **Two byte fields merged into one word compare (`mov.l @(28,r5); and #0xffff00; cmp/eq #0x10100`)**: fold merges
+  adjacent byte fields only when the struct is word aligned, so give it an `int` member (`nav/CRGManeuverCalc_narrowTurn.cc`).
+- **`mov.w @p,r2; ...; mov r2,r1; add #1,r1; mov.w r1,@p` before the call, `p` in its own register**: a `short &count` local, the element
+  address taken first, then `count++`, then the call (`nav/CRGManeuverCalc_sign.cc`).
+- **Two big-endian bytes read into the same two registers twice**: one `char` variable per byte, with `chunk++` steps, and `-fno-regmove` when
+  the output pointer is copied instead of stepped (`xaclib/xacReadStructureHeader.c`).
+- **A last `mov #-1,r0` block of its own that ours loads in the delay slot of the test (`bt.s end; mov #-1,r0`)**: the block has more than one
+  predecessor, or if-conversion moves it. Give the function one shared `return -1` at its end that several tests fall through to
+  (`if (!a) trace(); else if (!b) trace(); else { ... return 0; } return -1;`, or `if (!f() && g()) return h(); return -1;`). An earlier
+  `bra end; mov #-1,r0` is no proof of an own `return`: reorg takes it from the shared block (`xaclib/xacReadNameInfo.c`, `xacSearchAreaName.c`).
+- Two arms that load the same constant (`bt end; mov #0,r1` with another `mov #0,r1` behind it) are separate results that
+  if-conversion merges: `if (a == b) r = 0; else r = 0;` with `-fno-if-conversion` keeps both.
+- `x < 0 ? 0 : x` in one variable becomes a mask (`movt; neg; and`). The branch with `mov r0,r8` stays when the source and
+  the result are two variables: `const short &g = global; short m; if (g >= 0) m = g; else m = 0;`.
+- A callee address that stays in one register across a join, where ours loads it again after the join: try
+  `-fno-cse-skip-blocks`.
+- A first call that sets no argument registers may pass the function's own first parameters. Written as a call without
+  arguments, the parameter has one use less and gets a different register.
+- `T x; const C &c = C(value);` gives the later object the second stack slot when `x` has its address taken first.
+- A flag that is cleared after a call, tested, and set to 1 behind a second test (`mov #0,r8` in the slot of the call, `tst r8,r8`
+  behind the branch) is `flag = false; flag |= a && b;`: an `if` or a plain assignment is jump-threaded and loses the tests.
+- A chain of tests the compiler folds into `movt; and` keeps its branches as nested `if`s: `if (a == c) if (b) if (d)`.
+- A function whose `strlen` result dies differently from the draft may need `-fno-builtin`.
+- Draft a method as a real member (a struct derived from the class, with an `__asm__` label), not as a function taking the object: `this` is
+  constant and is allocated differently.
+- `mov #0,rX` ahead of a call, `mov #1,rX` behind its test and `rX` copied to the result is an inline `int` helper
+  (`int isRead = 0; if (tag.read(stream)) isRead = 1; return isRead;`); the same statements in the body give swapped registers.
+- A stack argument that is loaded into a register ahead of the other argument stores comes from an inline getter
+  (`info.id()` instead of `info.m_id`): arguments with calls, even inlined ones, are evaluated first.
+- A loop index copied from an argument that is known to be 0 (`mov r11,r8`, and `cmp/ge` rather than `cmp/pl` on entry) is
+  `int i = 0; for (i = position; ...)`: only the second set of the index keeps the copy, a single one is folded to 0.
+- Separate constants 0 and 1 per branch where ours shares or if-converts them: try `-fno-if-conversion`.
+- 64-bit arguments split by small inline helpers (`(unsigned)(x >> 32)`, `(unsigned)x`) are loaded into registers before the call's other stores.
+- `tst r1,r1; subc r1,r1; add #1,r1` (ours `mov #-1; negc`) is a flag chosen by a branch between two set values, not by a comparison:
+  `char c; if (x) c = 1; else c = 0;`, or inside a call `x ? yes : no` with `int yes = 1; int no = 0;`.
+- A few instructions gone in an inlined open or check function: give it a `short` result (`static inline short xacOpen...`).
+- One delay slot filled from the other side of a branch (or left empty) is a branch prediction: `continue` at the end of an arm, instead of
+  `else`, changes it. Try each arm of the loop body with `continue`.

@@ -10600,6 +10600,7 @@ split src/MMI3GApplication/mapviewer/CGMapViewImpl_ctor.cc
 split src/MMI3GApplication/mapviewer/appendStreetBlock.cc
 split src/MMI3GApplication/mapviewer/composeSignText.cc
 split src/MMI3GApplication/tmc/CGTmcTimedBuffer_ctor.cc
+split src/MMI3GApplication/tmc/tmcNearestArea.cc
 split src/MMI3GApplication/hb/CSGTmcWndCmdProxyMessage.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_select.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_findNext.cc
@@ -10727,6 +10728,26 @@ split src/MMI3GApplication/navcore/cdm/cdmDiscs.c
 split src/MMI3GApplication/navcore/cdm/cdmFileHandle.c
 split src/MMI3GApplication/navcore/dbm/dbmFileScan.cc
 split src/MMI3GApplication/xaclib/xacMixSteps.c
+split src/MMI3GApplication/xaclib/xacGetNameKind.c
+split src/MMI3GApplication/xaclib/xacInitLists.c
+split src/MMI3GApplication/xaclib/xacCheckBlock.c
+split src/MMI3GApplication/xaclib/xacGetVectorKind.c
+split src/MMI3GApplication/xaclib/xacGetVectorSize.c
+split src/MMI3GApplication/xaclib/xacIndexedEnd.c
+split src/MMI3GApplication/xaclib/xacIndexedOffset.c
+split src/MMI3GApplication/xaclib/xacFillAreaTables.c
+split src/MMI3GApplication/xaclib/xacTypeOf.c
+split src/MMI3GApplication/xaclib/xacSkipPoiDetails.c
+split src/MMI3GApplication/xaclib/xacGetLayerTable.c
+split src/MMI3GApplication/xaclib/xacReadStructureHeader.c
+split src/MMI3GApplication/xaclib/xacDecodeCharacter.c
+split src/MMI3GApplication/xaclib/xacSearchAreaName.c
+split src/MMI3GApplication/xaclib/xacSearchTownAreaName.c
+split src/MMI3GApplication/xaclib/xacGetChunkTables.c
+split src/MMI3GApplication/xaclib/xacReadNameInfo.c
+split src/MMI3GApplication/xaclib/xacLimitParts.c
+split src/MMI3GApplication/xaclib/xacFirstVectorInArea.cc
+split src/MMI3GApplication/xaclib/xacFirstIniEntry.c
 split src/MMI3GApplication/mapviewer/CGMapStyleTrail.cc
 split src/MMI3GApplication/mapviewer/CGNamingTexturedInitializer.cc
 split src/MMI3GApplication/mapviewer/CGNamingText.cc
@@ -11247,6 +11268,7 @@ split src/MMI3GApplication/nav/CGMap2DClientBaseMessage.cc
 split src/MMI3GApplication/nav/CDeadReckoningStatistics.cc
 split src/MMI3GApplication/mapviewer/SGTmcMessageEntry.cc
 split src/MMI3GApplication/hb/CSGNetworkMasterDiagnosticsProxyMessage.cc
+split src/MMI3GApplication/hb/CHBFunctionPropDynamicArrayOfRecord_write.cc
 split src/MMI3GApplication/nav/CGyroKalman_temperature.cc
 split src/MMI3GApplication/mapviewer/CGSceneryImageTextureSearches.cc
 split src/MMI3GApplication/mapviewer/CGCityVisibleSpots_reserve.cc
@@ -11403,6 +11425,7 @@ split src/MMI3GApplication/most/CHBIpcDecoder.cc
 split src/MMI3GApplication/most/CHBIpcProtocol.cc
 split src/MMI3GApplication/nav/StaticVarDeque.cc
 split src/MMI3GApplication/most/ns_cb_mh.cc
+split src/MMI3GApplication/most/forwardEvent.cc
 split src/MMI3GApplication/mapviewer/CGGR25DFramebufferBackendFixed_triangle.cc
 split src/MMI3GApplication/mapviewer/CGRouteData_layers.cc
 split src/MMI3GApplication/mapviewer/CGRouteData_log.cc
@@ -11440,6 +11463,7 @@ split src/MMI3GApplication/nav/blockJam.c
 split src/MMI3GApplication/navcore/scout/scoutReadLeads.cc
 split src/MMI3GApplication/navcore/scout/scoutInitBlocks.c
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_ctor.cc
+split src/MMI3GApplication/mapviewer/initInvalidExtent.cc
 split src/MMI3GApplication/nav/announceNow.cc
 split src/MMI3GApplication/nav/offroadGuidance.cc
 split src/MMI3GApplication/nav/runMainLoop.cc
@@ -11447,6 +11471,28 @@ split src/MMI3GApplication/nav/CScoutWayList_readRules.cc
 split src/MMI3GApplication/nav/CRouteSegmentSender_result.cc
 split src/MMI3GApplication/navcore/tmc/tmcLocationNames.c
 split src/MMI3GApplication/nav/announceEarly.cc
+split src/MMI3GApplication/nav/SotMovePoint.cc
+split src/MMI3GApplication/nav/isSamePoint.cc
+split src/MMI3GApplication/nav/remainingLength.cc
+split src/MMI3GApplication/nav/zfClearSignPosts.cc
+split src/MMI3GApplication/nav/zfManeuverDistance.cc
+split src/MMI3GApplication/nav/zfTurnCross.cc
+split src/MMI3GApplication/nav/CRGManeuverCalc_narrowTurn.cc
+split src/MMI3GApplication/nav/CRGManeuverCalc_sign.cc
+split src/MMI3GApplication/nav/CTtiFormatter_variant.cc
+split src/MMI3GApplication/nav/CRGMultipleManeuverFind.cc
+split src/MMI3GApplication/nav/CRGMultipleManeuverRemove.cc
+split src/MMI3GApplication/nav/crossingRoads.cc
+split src/MMI3GApplication/nav/streetChange.cc
+split src/MMI3GApplication/nav/addSegmentFlags.cc
+split src/MMI3GApplication/nav/signPostFieldText.cc
+split src/MMI3GApplication/nav/mostGuidedMode.cc
+split src/MMI3GApplication/nav/SManPointChoice_clear.cc
+split src/MMI3GApplication/nav/updateSolution.cc
+split src/MMI3GApplication/nav/publishPosition.cc
+split src/MMI3GApplication/nav/isNewStreet.cc
+split src/MMI3GApplication/nav/sendReroute.cc
+split src/MMI3GApplication/nav/CRGSignPostCalculator_maskPosition.cc
 093caae0 $GCC_3_4_4_SRC/gcc/libgcc2.c -libgcc -redefine-sym=__lshrdi3=FUN_093caae0 -DL_lshrdi3 -O2 -fno-delayed-branch
 093cab40 $GCC_3_4_4_SRC/gcc/libgcc2.c .rodata=09a29cb0 -libgcc -redefine-sym=__lshrdi3=FUN_093caae0 -redefine-sym=__floatdisf=FUN_093cab40 -DL_floatdisf -O2 -fno-delayed-branch
 093cac20 $OPENQNX/trunk/lib/c/1a/popen.c .rodata=09a29cc0 .data=09a6064c .bss=09da9e74 -gcc=2.95 -qnx -redefine-sym=popen=FUN_093cac20 -redefine-sym=pclose=FUN_093caea0 -O2 -fno-delayed-branch -msmallpools
