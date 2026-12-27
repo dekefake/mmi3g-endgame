@@ -51,16 +51,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   `malloc` in r13 and the tail moves. A `goto` cleanup ladder also fails to match (114 of 152).
   Nesting from the timer on gets r8/r9/r10 right too, with the blocks moved. The original stores its zeros after `TimerInit` from
   the `MutexInit` result, ours from the `TimerInit` one; not the cse path length, a named result or an inlined timer helper.
-- `GDM_BuildEvent` (`08052048`, `GCFStruct_Init`, `GdmDb_GetCommandName`, an inlined header fill, then by command
-  name an inlined prompt, recog or recog_ex builder or the field builder, `GCFCreator_Create`): 111 of 1098
-  halfwords. The header's `from == 0` test reuses the flag the entry test stored at frame 48: the original tests it
-  with `tst`/`bt`, the draft with `cmp/pl`/`bf`. In the field builder the original coalesces its `ret` with the
-  outer `ret` (r9) and its value c‍ursor with `target` (r12); the draft keeps `ret` in r13 with a copy out and copies
-  `target` to r10. The draft (local branch `t3/sss-gdm-buildevent-draft`) needs `const int id` on the outer and on
-  the field builder and `r = header; if (r != 0) ret = r; else if ...`. Not moved by: header test orders, `id == 0`,
-  `!from`, a `const` `from` or `slot`, helper parameter orders, field builder declaration orders, an early-return or
-  single-exit field builder, the field builder written inline in the outer (170 and 285 off), a `void` helper with
-  `int *pret` (640).
 - Channel thread (`0804ce84`, 2.6 KB: receive loop, an `INTERNAL_` handler with a call timeout scan, the message
   handler with the response and event checks, then the command step loop): 166 structural differences (opd) out of
   about 1300 halfwords; the draft is `GcfGdm_ChanThread.c` on `t3/sss-gdm-buildevent-draft`. The frame layout and

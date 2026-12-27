@@ -119,6 +119,7 @@
 08051b9c src/SSSProcess/GDM_AppendValues.c
 08051d98 src/SSSProcess/GDM_AppendField.c
 08051f5c src/SSSProcess/GDM_BuildRequest.c
+08052048 src/SSSProcess/GDM_BuildEvent.c
 080528d8 src/SSSProcess/GDM_BuildErrorReply.c
 08052970 src/SSSProcess/GDM_BuildStatusReply.c
 08052a08 src/SSSProcess/GDM_BuildScopeReply.c
