@@ -15254,3 +15254,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   ahead of the index, such as a result the loop body assigns: cse takes the older zero for the test.
 - A loop exit with the increment in its delay slot (`tst; bt.s end; add #1`) had the increment ahead of the test in the source:
   `while (i < n) { ... i++; if (!ok) break; }`. With `for` and `break` the slot stays empty.
+- A loop that keeps the byte offset `i * size` in a stack slot and adds the base at each use has `list->m_entries[i].m_name`
+  written out every time. An accessor, an entry reference or a named pointer makes the loop pass step pointers instead.
