@@ -42,7 +42,6 @@ int fpga_layer_query(disp_adapter_t *adapter, int display, int layer, int format
 {
     fpga_t *fpga = adapter->fpga;
     layer_info_t info;
-    int requested;
     int size;
 
     if (!out)
@@ -51,14 +50,12 @@ int fpga_layer_query(disp_adapter_t *adapter, int display, int layer, int format
         return -1;
     if (formatIndex > 0)
         return -1;
-    requested = sizeof(info);
-    memset(&info, 0, requested);
-    requested = out->size;
-    if (requested > 0)
-        size = requested;
+    memset(&info, 0, sizeof(info));
+    if (out->size > 0)
+        info.size = out->size;
     else
-        size = sizeof(info);
-    info.size = size;
+        info.size = sizeof(info);
+    size = info.size;
     info.maxScaleX = 1;
     info.minScaleX = 1;
     info.maxScaleY = 1;
