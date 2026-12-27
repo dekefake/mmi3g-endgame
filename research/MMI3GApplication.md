@@ -4368,8 +4368,6 @@ Differences are the number of instructions of the best draft that differ.
   - `08cfef10` (`CGPRFont::areCrossing`): only float registers differ in the two rotations. Plain `float`s, not `CGPRFFloat`; the four
     test vectors keep their own stack slots. Ruled out: coordinates as `int`, reused variables, factor and term orders, products as locals,
     `-=`/`+=` on the first product.
-  - `08ee4ae0` (`CISPosFalt::load`): the firmware forms `this + 24` and `this + 40` once and reuses them. Ruled out: reference locals, order of the
-    reads.
   - `08eebd00` (`CISPosParkingPossibility::update`): the address of `getPath` is loaded again in the first case instead of staying in `r12`.
   - `08ee7364` (`CISPosDemoRoute::read`): the firmware forms the address of the stack twid again in every round of the link loop. With
     `m_links[i] & 1 ? 0 : 1` 18 lines differ, with `~m_links[i] & 1` only registers. Ruled out: helper functions, declaration orders.

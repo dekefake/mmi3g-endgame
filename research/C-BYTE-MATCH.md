@@ -13561,3 +13561,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   or `(test, 1)` on that condition or on the loop test moves it without touching the rest.
 - `and; tst` in ours where the firmware has one `tst`, in the first of several equal tests that share a `mov #-1`: the constant is created in an
   earlier block there. Name the result of the test before it (`int isSame = !(a != b); if (!isSame) continue;`).
+- Ours keeps `&member` in a register for the reads after a call that took it, the firmware reads through `this` again: the reads go through the
+  base class of the member. Read through a cast pointer (`reinterpret_cast<const Point *>(&m_position)->m_x`).
