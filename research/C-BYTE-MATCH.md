@@ -14614,3 +14614,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **`r0`/`r1` of a table lookup and the reload registers after it rotated** (`tmcDataWork`): count the pseudos that hold the table address in the
   `lreg` dump. One used twice gets no register and is reloaded at each use; one used once is loaded next to its use. Which lookups share it is
   decided by the source: a non-const local `known = table;` ahead of two loops shares it between them and not with the lookup before.
+- **An address shared up to one test and loaded again behind it, while a constant of the next statement is not shared** (`checkGpsTime`): the cse path ended
+  at the join behind an `if` block. It walks around a block only if no label lies in it and its end label has one use. A conditional whose result is dead
+  at the end of the block (`if (difference < 0) difference = -difference;` ahead of a new `difference`) ends the path and leaves no code.
+- **Reload registers one step ahead of ours from a narrow value on**: a byte value that is widened (`int fix = (unsigned char)(data.m_fix & 15);`) needs
+  one more hidden reload than the plain `& 15`.

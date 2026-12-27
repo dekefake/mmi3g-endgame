@@ -9881,6 +9881,7 @@ split src/MMI3GApplication/navcore/sop/CSopTaskRun.cc
 split src/MMI3GApplication/navcore/sop/dbgPrintf.cc
 split src/MMI3GApplication/navcore/sop/CISPosKernelCarpark.cc
 split src/MMI3GApplication/navcore/icb/icbGpsLine.cc
+split src/MMI3GApplication/navcore/icb/icbGpsTime.cc
 split src/MMI3GApplication/navcore/icb/icbMain.cc
 split src/MMI3GApplication/navcore/icb/icbPower.cc
 split src/MMI3GApplication/navcore/icb/icbSend.cc
