@@ -80,10 +80,11 @@ struct CGSceneryScreenPoint {
     float m_y;
 };
 
+template <> CHBList<CGSceneryScreenPoint>::CHBList();
 template <> const CGSceneryScreenPoint &CHBList<CGSceneryScreenPoint>::operator[](int index) const;
 
 struct CGSceneryOutline {
-    CGSceneryOutline();
+    CGSceneryOutline() {}
     ~CGSceneryOutline() {}
 
     CHBList<CGSceneryScreenPoint> m_points;

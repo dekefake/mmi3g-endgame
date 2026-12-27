@@ -15698,3 +15698,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`getData(pointer)`) and the offset in a named local gives `add offset,data`; the other way round gives `add data,offset`.
 - **An address `add #n,r1` ahead of an unrelated byte store**: the two stores go to members of one named object (`material.m_specular[3] = ...; material.m_shininess = 0;`).
   Behind a pointer or reference parameter of an inline helper they may overlap, and the store goes first.
+- **`mov #0,r1` in two delay slots around `p ? new T[n] : 0`, one shared zero in ours**: with `-fcheck-new` the raw pointer of `new[]` and the result are one pseudo
+  when the array construction is a plain call, two when it holds a statement expression (`safe_from_p` in `expand_expr`). So `T`'s constructor is inline and the
+  function called in the loop is the constructor of its first member or base, not `T`'s. (`CHBList<CGSceneryOutline>`'s copy constructor)
