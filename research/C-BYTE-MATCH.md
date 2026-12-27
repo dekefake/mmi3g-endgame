@@ -13602,3 +13602,30 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `nvma_ring_pack`).
 - **A frame area no instruction touches, with spill slots above it**: a local array used only with constant indices. Cse forwards every read and
   flow deletes the dead stores, so it looks like scalars. Write `double t[9]`, not nine variables (io-media-nvidia's `nv_mat3_invert`).
+## Per-file flags that show in small functions (GCC 3.4 `-Os`, SSSProcess)
+
+- **A narrow value copied before it is changed in place** (`mov r4,r1; add #-40,r1`, or the result constant already in `r0` with
+  the parameter in `r3` and a copy of it in `r0`) where ours modifies the original register: try `-fno-regmove` in the file's
+  flags before other source shapes (`starrec/StarRecPhone_IsClass.c`).
+- **`return 0` after an early `return err`, where ours hoists `ret = err` over the test**: `-fno-if-conversion`
+  (`starrec/PNet_AddNode.c`).
+- **Only two registers swapped**: raise the reference count of one variable without adding code. The same statement in both arms of a test
+  the compiler folds (cross-jumping merges them), a call result tested through an existing local (`size = fclose(fp); if (size != 0)`), or one
+  function-level pointer shared by several loops each add references (`uniaudioreader/uar_stop.c`, `starrec/Decoder_Transform.c`).
+- **`clrt; movt rN` for a stored zero**: the comparison is tested again inside a merged condition,
+  `if (a == b || c == 0) { if (a == b) .. else x = 0; }` (`saip/SAIPConfData_GetListElem.c`).
+- `mov.b @p,r1; tst r1,r1; bt.s ...; extu.b r1,r1` is a plain `char c = *p` tested against 0 and compared later as
+  `(unsigned char)c`.
+- **Guards on parameters are separate `else if` arms with the same body** (`if (a == 0 || b == 0) ret = 1; else if (*a == 0) ret = 1;`), not
+  one `||` chain: the tests fold differently, which moves the cse path and register references (`starrec/DecoderTts_SetOption.c`).
+- **An arm reads a value again, or uses the inlined copy of a parameter, where ours still uses the older register**: cse's path
+  is at most 10 branches long and counts branches it folds. The original had a guard there that is always false after inlining, such as
+  `else if (version == 0) err = 3;` with `&version` passed. Its place decides from which arm on the older register is
+  forgotten (`dsrservice/DSR_CheckDSR.c`).
+- **A search loop entered with a `bra` to its bottom test, with a pointer stepped next to the index**: `while (infos[i].name != 0 && !found)` with
+  `infos` a local pointer to the table; with the array itself the address is added at each use, and with a
+  pointer stepped by hand the test is duplicated before the loop (`dsrservice/DSR_GetRecogInfo.c`).
+- **A stored zero reloaded into a fresh register although an older one holds 0**: a join stood before it. The same live assignment in both arms
+  of a test (`if (uar != 0) ret = 0; else ret = 0;`) before the loop gives it (`uniaudioreader/uar_local.c`).
+- **Only the callee-saved registers rotate**: drop the `= 0` of a pointer local that is always set before use (its life then starts at the
+  assignment), and pass inlined helpers their parameters in the order the asm loads them (`starrec/Srec_ComputeFeatures.c`).
