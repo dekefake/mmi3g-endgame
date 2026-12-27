@@ -13951,3 +13951,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   twice where ours shares a register (devg-fpga `fpga_snapshot`). `.09.loop` lists what each pass moved (threshold * savings * life against the insn count).
 - **The same instructions, but the scratch registers rotate from one block on**: reload walks the blocks in source order, so the order of the arms can be read off the
   rotation (`r2`, then `r3 r0` in the far arm, then `r2` again: the far arm comes first in the source).
+- **A call after some tests does not reload arguments that are still in place from the entry**: no label stands between the entry and that call, so a shared
+  `fail:` block that ours has inside one of the tests belongs at the end of the function (devg-fpga `fpga_ctx_blit`).
+- **One delay slot is filled from the branch target instead of the fall-through**: the branch is predicted taken. The last test of an `a || b` is, a test of its own
+  with `goto` is not: try which neighbouring tests are joined.

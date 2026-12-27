@@ -21,9 +21,6 @@ with firmware asm for what is not in C yet.
 - `fpga_read_pnp_config` (config.c): 868/868 bytes, 123 halfwords: same instructions, but `pnp`, the constant -1, `major` and
   `minor` get other registers and the blocks that fill missing options come in another order. Condition forms, block
   order and initial values were tried.
-- `fpga_ctx_blit` (context.c): 1044 for 1040 bytes. Same blocks; the original loads `map->stride` only after the division and
-  spills it, and other registers rotate from there. Nested, combined and separate conditions, `goto` placements and the
-  position of the `stride` copy were tried.
 - `fpga_2dengine_draw_aa_line` (engine2d.c): 752/752 bytes, 8 halfwords in the steep branch: place of the 0x8000 load before
   the direction test. Statement orders and separate variables for the offset were tried.
   Closest: `value = fy1 - start; start = value + 0x8000;` and then the direction test that sets `offset` to `start` or `-start`; the
