@@ -13,6 +13,8 @@ extern char* yy_c_buf_p;
 extern char yy_hold_char;
 extern yy_buffer_state* yy_current_buffer;
 
+CSwdlString metaInfoToken;
+
 void yy_load_buffer_state();
 void yy_delete_buffer(yy_buffer_state* pBuffer);
 yy_buffer_state* yy_create_buffer(FILE* pFile, Int32 size);

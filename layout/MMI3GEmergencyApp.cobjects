@@ -286,8 +286,6 @@ split src/MMI3GApplication/swdl/CSwdlProcessList_find.cc
 split src/MMI3GApplication/swdl/appendNumber.cc
 split src/MMI3GApplication/swdl/findMark.cc
 split src/MMI3GApplication/swdl/imageHeaders.cc
-split src/MMI3GApplication/swdl/initIniText.cc
-split src/MMI3GApplication/swdl/initSwdlMutexes.cc
 split src/MMI3GApplication/swdl/matchesPattern.cc
 split src/MMI3GApplication/swdl/positionIn.cc
 split src/MMI3GApplication/swdl/swdlConstructors.cc
@@ -311,6 +309,7 @@ split src/MMI3GEmergencyApp/MMI3GEmergencyAppMain.cpp
 split src/MMI3GEmergencyApp/framework/core/containers/private/vectorInstances.cpp
 split src/MMI3GEmergencyApp/framework/core/itc/CHBTimer.cpp
 split src/MMI3GEmergencyApp/framework/core/itc/private/CHBComponentLoadNotificationEvent.cpp
+split src/MMI3GEmergencyApp/framework/core/itc/private/CHBEventQueuePair.cpp
 split src/MMI3GEmergencyApp/framework/core/itc/private/CHBTimerEvent.cpp
 split src/MMI3GEmergencyApp/framework/core/oswrapper/private/IHBThreadConfigurator.cpp
 split src/MMI3GEmergencyApp/framework/core/stream/private/CHBIODeviceStream.cpp
@@ -333,6 +332,7 @@ split src/MMI3GEmergencyApp/swdl/CASWDLFileSystemAdapter.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLFlashAccess.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLFlashFileSystemAdapterTarget.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLFpgaPersistenceInfo.cpp
+split src/MMI3GEmergencyApp/swdl/CASWDLMainUVersions.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLMetaInfoParser.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLMetainfoContainer.cpp
 split src/MMI3GEmergencyApp/swdl/CASWDLMountWorker.cpp
@@ -364,6 +364,7 @@ split src/MMI3GEmergencyApp/swdl/CSwdlString.cpp
 split src/MMI3GEmergencyApp/swdl/CSwdlTimer.cpp
 split src/MMI3GEmergencyApp/swdl/ISwdlMountListener.cpp
 split src/MMI3GEmergencyApp/swdl/SMetaInfoImage.cpp
+split src/MMI3GEmergencyApp/swdl/SSwdlProgressState.cpp
 split src/MMI3GEmergencyApp/swdl/SWDLMountHelper.cpp
 split src/MMI3GEmergencyApp/swdl/SwdlRetry.cpp
 split src/MMI3GEmergencyApp/swdl/metaInfoScanner.cpp

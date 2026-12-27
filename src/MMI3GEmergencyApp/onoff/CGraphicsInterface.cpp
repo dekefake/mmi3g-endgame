@@ -37,6 +37,7 @@ void CGraphicsInterface::drawProgressBar(Int32 x, Int32 y, Int32 width, Int32 he
     UInt8 blue)
 {
     TRACE_SCOPE(project_devctrl_swdl_CGraphicsInterface_info);
+    gf_color_t color = red << 16 + green << 8 + blue;
     if (mProgress < 0)
     {
         mProgress = 0;
@@ -45,7 +46,6 @@ void CGraphicsInterface::drawProgressBar(Int32 x, Int32 y, Int32 width, Int32 he
     {
         mProgress = 100;
     }
-    gf_color_t color = red << 16 + green << 8 + blue;
     Int32 barWidth = width * mProgress / 100;
     if (gf_context_set_surface(mContext, mSurface) == -1)
     {

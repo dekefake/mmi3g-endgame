@@ -77,6 +77,11 @@ struct SEmergencySwdlDevCtrlRequest
     UInt8 mHwVariant;
 
     SEmergencySwdlDevCtrlRequest() {}
+    SEmergencySwdlDevCtrlRequest(UInt8 hwIndex, UInt8 hwVariant)
+        : mHwIndex(hwIndex),
+          mHwVariant(hwVariant)
+    {
+    }
     SEmergencySwdlDevCtrlRequest(IHBIStream const& stream);
     void setHwIndex(UInt8 const& hwIndex) { mHwIndex = hwIndex; }
     void setHwVariant(UInt8 const& hwVariant) { mHwVariant = hwVariant; }
