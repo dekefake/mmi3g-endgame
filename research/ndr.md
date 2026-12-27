@@ -465,9 +465,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
 - `CDirNode::insert` (0x8086170, adds a path below a directory, creating subdirectories): 79 of 164; the original
   moves the new node into the register of the dead `id` argument (r10) where ours uses r11, and its pool is one
   halfword further on.
-- `CIFFDataBlock` (draft `src/ndr/park/CIFFDataBlock.cc`): `Next` (0x807a2b0) 82 of 120: the original loads `mCur`'s zero into r0, the return value, and stores
-  `mDecValid = 0` from a fresh zero after the alignment join; `-fno-cse-skip-blocks` gives that, in the source an
-  `else mCur = e;` arm comes closest.
 - `CWheelSensor` (draft `src/ndr/park/WheelSensor.cc`): `Accept` (0x807b24c, the dt/kmh/acceleration
   plausibility check) 535 of 558 on a first draft: same blocks, but ours shares one `return 0` epilogue where the
   original has three, has three more `fpscr` switches and keeps `c0` in r9 instead of r10.
@@ -554,11 +551,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   `CIOSErrorObject::value(-1)` on `default:`.
 
 ### Parked retry notes (neon3)
-- `CIFFDataBlock::Next` (0x807a2b0): down to 70 of 112 (exact size 112, `out/CIFFDataBlock_Next.cc`) with
-  `GetSize()` as `unsigned short s = 4; if (mCur != 0) s += mCur->len; return s;` (88/112 with 3 early `if`s
-  and single `mCur = e;` after `if (a != 0)`). Ruled out: inline `isValid`/`hasNext`, `bool ok`, `-fno-web`,
-  `-fno-cse-skip-blocks`, `-fno-cse-follow-jumps`; remaining gap is why the original does not keep a callee-saved
-  zero (`r11`) and reloads `mDecBuf` after `mIndex >= mDecHdr->count`.
 - `CInLVM::initializeLVM` (0x8055ac8, draft `CInLVM_initializeLVM.cc`): exact size with `do`/`while` under an `if` for the
   wait. 41 of 304 with `-fno-if-conversion -fno-cse-skip-blocks`, registers only; without those flags GCC turns
   `if (sendCommand(mdc) == 0) ret = 0;` into `subc`/`and` unless it is a `while` with a `break` (60 of 304). Ruled out:
