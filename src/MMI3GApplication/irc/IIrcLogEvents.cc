@@ -18,6 +18,8 @@ void logDestination(const char *text, int time, int flags) __asm__("FUN_09027bd4
 void logMessage(const char *module, char id, const char *text, int time, int flags) __asm__("FUN_09027c40");
 void logTelHfpActivation(const char *address, const char *imei, const char *manufacturer, const char *model,
                          const char *revision, const char *provider, int time, int flags) __asm__("FUN_09027e34");
+void logTelHfpCallDrop(const char *provider, const char *cause, const char *text, int time, int flags)
+    __asm__("FUN_09027d74");
 void logTelCallIncoming(int time, int flags) __asm__("FUN_09027f24");
 void logTelCallStart(int time, int flags) __asm__("FUN_09027f5c");
 void logTelCallEnd(int seconds, int time, int flags) __asm__("FUN_09027f94");
@@ -48,6 +50,7 @@ enum {
     IRC_MESSAGE = 0x409,
     IRC_TELEPHONE_CALL = 0x410,
     IRC_TELEPHONE_DROP = 0x411,
+    IRC_TELEPHONE_EVENT = 0x412,
     IRC_TRANSFER = 0x418,
     IRC_ENVIRONMENT = 0x41a,
     IRC_SPEECH = 0x41c,
@@ -172,6 +175,24 @@ void logTelHfpActivation(const char *address, const char *imei, const char *manu
     strncpy(&entry.data[99], ircTextOrEmpty(provider), 16);
     entry.data[114] = 0;
     ircWriteEntry(&entry, 115, time, flags);
+}
+
+void logTelHfpCallDrop(const char *provider, const char *cause, const char *text, int time, int flags)
+{
+    IrcLogEntry entry;
+    int length = 0;
+    entry.id = IRC_TELEPHONE_HFP;
+    entry.data[length] = 0;
+    strncpy(&entry.data[1], ircTextOrEmpty(provider), 16);
+    entry.data[16] = 0;
+    strncpy(&entry.data[17], ircTextOrEmpty(cause), 8);
+    entry.data[24] = 0;
+    strncpy(&entry.data[25], ircTextOrEmpty(text), 30);
+    entry.data[54] = 0;
+    ircWriteEntry(&entry, 55, time, flags);
+    entry.id = IRC_TELEPHONE_EVENT;
+    entry.data[0] = 4;
+    ircWriteEntry(&entry, 1, time, flags);
 }
 
 void logTelCallIncoming(int time, int flags)

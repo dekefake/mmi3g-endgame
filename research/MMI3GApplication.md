@@ -3453,7 +3453,6 @@ Parked:
     parameter between the zone store and the sign extension; 25 forms of the block and of the parameter types.
   - `09027d74` (`logTelHfpCallDrop`): one instruction left, the first `data[0] = 0` has its own `mov #0,r1`, ours shares the
     zero of the later terminators; pointers, `unsigned char` and locals for it tried.
-  - `090284e4` (`logSmsError`): `r8`, `r9` and `r12` rotate and ours spills one more parameter; 36 forms of the text pointer.
   - `09028df8` (`CGIrcFileContents` constructor): only the registers of the descriptor, size and count rotate.
   - `0902909c` (`CGIrcFileIOStream::open`): the exits of the first `creat` retry loop.
   - `0903b628` (`CGAllocLogDevCtrl::processExtAllocateResult`): `r8` and `r11` swap, the original takes the address of the
