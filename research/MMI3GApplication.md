@@ -4391,7 +4391,6 @@ Differences are the number of instructions of the best draft that differ.
   assignment orders, an inline inner search and reference forms ruled out.
 - `0828a114` (57, `addRoadIcon`; 35 with `-fno-cse-skip-blocks`): macros against inline ctype helpers, parameter types, skip helpers, loop
   forms and the cse, gcse and regmove flags ruled out.
-- `0828d4dc` (8, `setStreetTurn`): `mov.w` then `exts.w r1,r2`. Integer types of the count, direct field use, casts and inline helpers ruled out.
 - `082748e0` (90, `get_names_of_vector`): register choice only. Declaration and assignment orders ruled out.
 
 ## Speech dialogue and map viewer 08da0000..08dcffff (`nav/CGSNav*`, `mapviewer/`)

@@ -8754,6 +8754,7 @@ split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/maneuverChoice.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/findTurn.cc
+split src/MMI3GApplication/nav/findJunctionTurn.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/maneuverEvaluation.cc
 split research/C-BYTE-MATCH.md
