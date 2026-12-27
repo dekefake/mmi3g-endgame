@@ -3486,6 +3486,10 @@ Parked functions, with the best attempt and what was ruled out:
     forms of that trace call.
     Retry: the firmware uses `r0` as a reload register at the `getID` call of the debug block, ours never does; 44
     spellings of the `isEnabled`, `contains` and `sameOpacity` tests change nothing.
+    Third round: a dead `if (duration) change = 0;` ahead of the "not in context" trace (`change` is the opacity difference used for `m_step`) gives the
+    right size and leaves 6 register pairs (12 halfwords): `getID` then has its own register in that block instead of the "already has opacity" one.
+    Dead `if`s at every other statement and in pairs around both blocks do not move it. Draft: `out/drafts/085eb11c_requestFadeToOpacity.cc` of the
+    t3/mmi-opus8 worktree.
   - `085facac` (`requestKeyInputAvailable`): only the call-saved registers of the code, `this` and the key differ. Ruled out: key
     types and order, a reference helper, a 16-bit mask.
   - `085d8ef8` (file attributes request): the reload of the entry is in `r7`, ours in `r6`, and the last argument of the
@@ -4206,6 +4210,8 @@ Where only the count of differing lines is given, the function has the right str
 - `SPosResult::collect` (08ee1700), 38 of 681, all in the candidate loop: the firmware makes the address of `m_next` (`base + 108`) in the common part and
   spills it (frame 32, ours 28), and loads `getPath` again in the `m_amount == 0` block. Ruled out: references and pointers to `m_next.m_vid`
   with four ways of storing (83-112), a base pointer to the slot (42-44).
+  `assign(candidate.m_next.m_vid, 0)` makes the address in the common part, but it gets r11 and `getPath` is reloaded; it has to lose r11 to `getPath`.
+  Dead conditionals at six places of the candidate loop make it worse. The draft needs `nav/CISPos.h` patched (`out/drafts/navlarge/CISPos.h.patch`).
 - `CNavVersionTelegram::encode` (08f34ac4), 50 lines: the string length stays in r13 and the prefix length is spilled.
 - `SotHistory::restore` (08f37450), 2 lines.
 - `SotWayPointExtractor::extractRange` (08f39c44), 19 lines: point and index swap r12 and r13. `int index = first` at the top gives
@@ -4836,7 +4842,7 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
   `update_equiv_regs` lengthens a result set to -1 several times and it is allocated after the offset; in the packed half
   the variables of the binary search are permuted and the table pointer is copied before the first test. Settled: two
   inline readers returning `short`, versions up to 5 and 16-31. Ruled out: C++ (168 lines), return types, a single failure
-  label, a separate group variable. The
+  label, a separate group variable, `goto failed` to an exit at the end (which matched `xacGetPoiLinks`), two offset variables. The
   draft also needs `-fno-optimize-sibling-calls` and the middle as `(high + low) / 2`. Ruled out too: a single failure block or a
   status variable with a shared exit in the plain half (its -1 loses the sign extension), the search over `blocks[middle]`. Draft: `out/drafts/xacReadTmcInfo.c`.
 - `080c3f04` (`CG3dJVDrawList::draw`), 884 of 885 instructions, about 100 lines differ: the pointer to the shadow colour is
