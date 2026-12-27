@@ -3327,12 +3327,6 @@ Parked functions, with the best attempt and what was ruled out:
 ## Display, key panel, audio and diagnosis device controllers (0x85d0000-0x85fffff)
 
 - Parked:
-  - `085d8ef8` (`requestAttributes`): the original keeps the entry in `r7` and reloads the folder from its stack slot for
-    the folder trace, ours loads it to `r6` and passes that; the `memset` size lands in the delay slot in the original.
-    Follow-jumps is on in the original (the zero type store reuses the tested `r1`). Ruled out: inverted test, test on
-    the folder or the stored attribute, an inline constructor for the `memset`, declaration order,
-    `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`.
-    Earlier rounds: the real `memset`, `-fno-builtin`, by-reference mask helpers.
   - `085eb11c` (`requestFadeToOpacity`, 49, same size): the reload registers rotate from the "already has opacity" block on.
     The comparison is `static inline bool sameOpacity(const int &a, const int &b) { if (a == b) return true; return false; }`
     tested as `if (sameOpacity(displayable.getRestoredOpacity(screen.getID()), opacity) != 0)`: that gives the firmware's
@@ -3349,8 +3343,6 @@ Parked functions, with the best attempt and what was ruled out:
     t3/mmi-opus8 worktree.
     Fourth round (draft `out/s/fade.cc` of the t3/mmi-opus10 worktree, 12 halfwords), also ruled out: a dead `x = y ? 0 : -1;` at every place with and
     without the dead `if`, `while (0)` pairs at the `getContext()` tests (193), repeated assignments (460), 78 flag variants.
-  - `085d8ef8` (file attributes request): the reload of the entry is in `r7`, ours in `r6`, and the last argument of the
-    `memset` is set later. Ruled out: an inline clear, the real `memset`, `-fno-builtin`, by-reference mask helpers.
 
 ## Bluetooth controller and media services (0x89b0000-0x89cffff)
 
