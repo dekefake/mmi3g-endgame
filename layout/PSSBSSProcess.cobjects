@@ -2701,6 +2701,7 @@
 08162978 src/PSSBSSProcess/GPhoneLoader_Step.c
 08162ab8 src/PSSBSSProcess/GPhoneLoader_AtHandlers.c
 08162bc0 src/PSSBSSProcess/GPhoneLoader_Identify.c
+08162d2c src/PSSBSSProcess/GPhoneLoader_Poll.c
 081631a8 src/PSSBSSProcess/GPhoneLoader_Map.c
 0816332c src/PSSBSSProcess/GPhoneTask_Reset.c
 0816334e src/PSSBSSProcess/GPhoneTask_Clear.c

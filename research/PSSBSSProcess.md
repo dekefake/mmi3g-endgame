@@ -685,11 +685,6 @@ it scored nothing; it was not started this round.
   Flag/expect sweep: `-fno-crossjumping` gives 211 aligned lines, raw no better.
   Round a27 (out/wip/unpark-pss-a27): an inline query helper gives 250 of 251 halfwords off; the `free` address is
   cse'd into r12 where the original rematerialises it.
-- **Hard-parked.** Rounds a20, a28, a29, a30, a31, a35, a36, a37, a38, a39, a40, a43. GPhoneLoader_Poll (08162d2c, 1148 bytes, C in out/wip): first drafts; the original frame (0x128) holds two
-  128-byte trace buffers and address-taken `line`/`code` from an inlined ReadLine. Flat C gives 0x118, static inline
-  helpers 0x144 with extra spills.
-  Round a20: out/wip/unpark-pss-a20/GPhoneLoader_Poll.c, ReadLine inlined after the matched GPhoneSrv_ReadLine, a
-  bitfield flag struct and the handler table at `d_083a0907+70061`: raw 498 of 554, aligned 117.
 - **Hard-parked.** Rounds a16, a17, a19, a28, a29, a30, a31, a38, a39, a40, a43. sppch_sdpParse (081e88c8): the 0x111e/0x111f retry reproduces the stack copy of the first result, but the original
   keeps `ret = 1` live in r13 and loads the stack copy into r2, so both paths cross-jump at the length compare; ours
   loads it into r0 and merges only after the first store.
