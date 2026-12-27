@@ -3009,14 +3009,6 @@ Parked:
 ## HDD manager, wave player, time and map view (0x08530000-0x0855ffff, `hdd/CHddMgr*`, `waveplayer/`, `ndr/`, `tmc/`, `mapviewer/`, `iconrenderer/`)
 
 - Parked:
-  - `0854e22c` (`CHBGWavePlayer` play loop, 78 lines): the original loads the retry function's address at each call and
-    computes the job base before the `isEnabled` test; ours keeps the address in `r13`. Ruled out: loop forms, gcse and
-    loop flags. Retry: the original is 4 bytes longer. Its base `this + 0x1fc` for the buffer and its size sits in `r11`,
-    a call-saved register, so it is computed before the `isEnabled` call and only used in the silence scan; the scan is
-    strength-reduced there (size / 4 in `r7`, a walking pointer `add #4,r2; mov.l @r2,r1`), ours reloads the buffer and
-    indexes it in every pass. So something ahead of the trace test already addresses the buffer. Ruled out for the scan:
-    a words pointer local (80), a separate index (77, right length, but the retry counter then goes to the stack and
-    `setUp` to `r13`), a `break` body (97 and 118), `while`, an empty block, a count local (101), `sizeof(int)`.
   - `085490b4` (`CGWavePlayerDevImpl::buildMOSTStopMsg`, 30 lines): the original keeps the data length and the request's
     timeout 0 in `r2` and builds the fblock address in `r3`; ours has them the other way round and loads the 0 late. Ruled
     out: locals for length, timeout and address, their types, inline wrappers and derived request/header classes, and on
