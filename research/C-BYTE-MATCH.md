@@ -13529,5 +13529,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   flags before other source shapes (`starrec/StarRecPhone_IsClass.c`).
 - **`return 0` after an early `return err`, where ours hoists `ret = err` over the test**: `-fno-if-conversion`
   (`starrec/PNet_AddNode.c`).
+- **Only two registers swapped**: raise the reference count of one variable without adding code. The same statement in both arms of a test
+  the compiler folds (cross-jumping merges them), a call result tested through an existing local (`size = fclose(fp); if (size != 0)`), or one
+  function-level pointer shared by several loops each add references (`uniaudioreader/uar_stop.c`, `starrec/Decoder_Transform.c`).
+- **`clrt; movt rN` for a stored zero**: the comparison is tested again inside a merged condition,
+  `if (a == b || c == 0) { if (a == b) .. else x = 0; }` (`saip/SAIPConfData_GetListElem.c`).
 - `mov.b @p,r1; tst r1,r1; bt.s ...; extu.b r1,r1` is a plain `char c = *p` tested against 0 and compared later as
   `(unsigned char)c`.

@@ -192,6 +192,7 @@
 08057d80 src/SSSProcess/prompter/prompterReceiveCtrlMsg.c
 080584cc src/SSSProcess/prompter/prompterInitConceptPrompting.c
 080587d8 src/SSSProcess/prompter/prompterSetPromptInstancesInComp.c
+0805a150 src/SSSProcess/prompter/OTD_ReadTypeValue.c
 0805b004 src/SSSProcess/prompter/prompterSetErrorAndSendResp.c
 0805b098 src/SSSProcess/prompterSendPlayTTSWaitDomainResp.c
 0805b104 src/SSSProcess/prompter/prompterPlayTTSWaitDomain.c
@@ -654,6 +655,7 @@
 08098c74 src/SSSProcess/saip/SAIPConfData_GetSSEFrameSize.c
 08098ccc src/SSSProcess/saip/SAIPConfData_GetSSESampleRate.c
 08098d28 src/SSSProcess/saip/SAIPConfData_GetSSEOperationMode.c
+08098dbc src/SSSProcess/saip/SAIPConfData_GetListElem.c
 08098e3c src/SSSProcess/saip/SAIPConfData_GetSSEBSDFile.c
 08098f60 src/SSSProcess/saip/SAIPConfData_GetSSEBSDFileCount.c
 08098ff8 src/SSSProcess/saip/SAIPConfData_GetSSEPostCfgFile.c
@@ -1841,6 +1843,7 @@
 0810d674 src/SSSProcess/DsrPhase_2558.c
 0810d688 src/SSSProcess/starrec/MemBlock_FreePair.c
 0810d6dc src/SSSProcess/starrec/MeanBlock_Create.c
+0810d7b0 src/SSSProcess/starrec/Decoder_Transform.c
 0810d93c src/SSSProcess/DsrPhase_GetF8.c
 0810d94c src/SSSProcess/starrec/Frames_Shift.c
 0810d9a4 src/SSSProcess/starrec/Decoder_Free.c
@@ -1899,6 +1902,7 @@
 08110344 src/SSSProcess/starrec/GrammarList_GetActiveNames.c
 081103f4 src/SSSProcess/DsrPhase_2619.c
 0811041c src/SSSProcess/starrec/Grammar_Enable.c
+08110470 src/SSSProcess/starrec/Grammar_SelectBest.c
 08110528 src/SSSProcess/DsrPhase_2622.c
 08110540 src/SSSProcess/DsrPhase_2623.c
 08110578 src/SSSProcess/starrec/GrammarList_Select.c
