@@ -7,6 +7,9 @@ enum { MaximumTextLength = 255 };
 
 extern const char traceIndentation[16][16] __asm__("d_093de5c0");
 extern const char s_contextFormat[] __asm__("s_093de6c8");
+extern const char s_messageFormat[] __asm__("s_093de710");
+extern const char s_assertFormat[] __asm__("s_093de6e8");
+extern const char s_assertContextFormat[] __asm__("s_093de700");
 extern const char s_logTraceAdministration[] __asm__("s_093de74c");
 extern const char s_created[] __asm__("s_093de768");
 
@@ -77,4 +80,86 @@ CGnLogTraceAdministration::CGnLogTraceAdministration() : m_mutex(s_logTraceAdmin
         length = MaximumTextLength;
     text[length] = '\n';
     write(text, length + 1);
+}
+
+void CGnLogTraceAdministration::trace(double time, const CGnTraceMessage &, const CGnThreadInfo *thread,
+                                      const char *format, __builtin_va_list arguments)
+{
+    char text[256];
+    CGnTimeText timeText;
+    int available = MaximumTextLength;
+    int length = formatText(text, available, s_messageFormat, formatTime(time, timeText), thread->m_processId,
+                            thread->m_threadId);
+    bool isComplete = (length >= 0) & (length <= available);
+    if (isComplete) {
+        available -= length;
+        int added = formatText(text + length, available, format, arguments);
+        isComplete = (added >= 0) & (added <= available);
+        if (isComplete)
+            length += added;
+    }
+    if (!isComplete)
+        length = MaximumTextLength;
+    text[length] = '\n';
+    write(text, length + 1);
+}
+
+inline const char *getCondition(const CGnTraceAssert &assertion)
+{
+    return assertion.m_condition;
+}
+
+inline int getLine(const CGnTraceAssert &assertion)
+{
+    return assertion.m_line;
+}
+
+inline int hasLevel(unsigned level, int bit)
+{
+    return (level >> bit) & 1;
+}
+
+void CGnLogTraceAdministration::traceAssert(double time, const CGnTraceAssert &assertion, const CGnThreadInfo *thread,
+                                            const char *format, __builtin_va_list arguments)
+{
+    char text[256];
+    text[0] = 'I';
+    text[1] = 'S';
+    text[2] = 'D';
+    text[3] = 'B';
+    text[4] = '$';
+    if (hasLevel(assertion.m_level, 0))
+        text[5] = 'F';
+    else if (hasLevel(assertion.m_level, 1))
+        text[5] = 'E';
+    else if (hasLevel(assertion.m_level, 2))
+        text[5] = 'W';
+    else
+        text[5] = 'A';
+    text[6] = '+';
+    CGnTimeText timeText;
+    int available = MaximumTextLength - 7;
+    int length = formatText(text + 7, available, s_assertFormat, formatTime(time, timeText), thread->m_processId,
+                            thread->m_threadId, getCondition(assertion));
+    bool isComplete = (length >= 0) & (length <= available);
+    if (isComplete) {
+        length += 7;
+        available = MaximumTextLength - length;
+        int added = formatText(text + length, available, format, arguments);
+        isComplete = (added >= 0) & (added <= available);
+        if (isComplete) {
+            length += added;
+            available = MaximumTextLength - length;
+            added = formatText(text + length, available, s_assertContextFormat, assertion.m_context->m_name,
+                               assertion.m_context->m_file, getLine(assertion));
+            isComplete = (added >= 0) & (added <= available);
+            if (isComplete)
+                length += added;
+        }
+    }
+    if (!isComplete)
+        length = MaximumTextLength;
+    text[length] = '\n';
+    write(text, length + 1);
+    flushLog();
 }

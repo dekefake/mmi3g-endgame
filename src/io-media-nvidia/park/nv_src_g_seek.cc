@@ -47,7 +47,7 @@ struct NvG {
     int x344;
     int x348;
     int x34c;
-    unsigned x350;
+    union { unsigned x350; char u_x350_; };
     char pad354[8];
     unsigned long long x35c;
     char pad364[0x214];

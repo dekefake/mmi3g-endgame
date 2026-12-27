@@ -2445,9 +2445,10 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - `082d0370` (number to text: `joinedText(hundredsText(), tensText(), onesText())`, texts returned by value): only
     the frame differs, the original leaves an unused 152-byte slot between the tens and ones temporaries. Ruled out:
     by-value parameters, copy constructors and destructors on the text, casts and conditionals around each argument.
-  - `082c1fb0` (counts distinct ids, `& 0xffff7ffe`, stops above 8): 23 off; the original walks `targets` with two
-    pointers and masks the outer id once. Ruled out: `while`/`for`/`do` forms, an inline compare, loop flags.
-  - `082c2ca4` (twin of `082c2bd0` in `nav/navVectorLists.cc`, no directions): 14 off; the original keeps the `0` for
+  - `082c1fb0` (counts distinct ids, `& 0xffff7ffe`, stops above 8): 20 off, only registers (pointer r4, `i` r5, mask r6, count r8). Shape:
+    `for (short i = 0; i < n; i++) { short j; for (j = 0; j < i; j++) if ((p[i] & M) == (p[j] & M)) break; if (j == i) { count++;
+    if (count > 8) break; } }` with a `const` copy of the pointer. Ruled out: 1,760 orders, types and flags.
+  - `082c2ca4` (twin of `082c2bd0` in `nav/navVectorLists.cc`, no directions): 13 off with `-fno-loop-optimize`; the original keeps the `0` for
     the last stack argument in r8 and compares the count with it. Ruled out: pointer walk, a null local.
   - `082d1e20` (fill the maneuver copy, structs in `nav/navManeuverCopy.cc`): 9 off, the data pointer and the kept
     `memcpy` address swap r9 and r10. Ruled out: each store through `self` or through the data reference.
@@ -2461,7 +2462,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     - `082c544c` (`nextToCalculate`): about 20 off; the original holds the address of `s_maneuvers[2]` in r8 as a
     literal and 1468 in r10, ours reaches it through the array base.
   - `082c5e7c` (`removeCombined`): one register off, the zero for `m_removeKind` after the second `FUN_082c482c` call is in r2,
-    ours r1. A plain test reuses r0; a `bool` set in an `if` and tested after it (`bool z = false; if (y.is()) z = true;
+    ours r1. The zero is a pseudo of local-alloc, not a reload; 549 more forms of flag, condition and store do not move it. A plain test reuses r0; a `bool` set in an `if` and tested after it (`bool z = false; if (y.is()) z = true;
     if (!z) ...`) gives the constant. The rest matches with one `switch` on `m_removeKind`, `next` set after both pointers.
   - `0832c45c` family (3): the original keeps `p` in `r8` and `p + 8` in `r9` with a branchy return (6 variants).
   - `08106068` family (5): CHBTrace builder with a field at `m + 56 + 120`; a laundered `d = m + 56` and an `r8`
@@ -3309,8 +3310,6 @@ Parked:
 ## Round mmi-hmi902 (0x9020000-0x904ffff: infotainment recorder client, resource manager, sync sources; `irc/`, `most/`)
 
 - Parked:
-  - `09027a74` (`errorMemoryUpdate`): the original evaluates `connected == 0` first and the zero extension of the first
-    parameter between the zone store and the sign extension; 25 forms of the block and of the parameter types.
   - `09028df8` (`CGIrcFileContents` constructor): only the registers of the descriptor, size and count rotate.
   - `0903b628` (`CGAllocLogDevCtrl::processExtAllocateResult`): `r8` and `r11` swap, the original takes the address of the
     channel list before `allocateDone`; aliases of list and payload, inline values and 24 local types tried. Its siblings are
@@ -3440,8 +3439,6 @@ Parked functions, with the best attempt and what was ruled out:
 - `0857e754` CPNavDBChecker::initLvm, 97 lines: the timer's zero is reused for `fdMap[0]` only and a second zero register serves
   the other stores; `sigaction`'s address is reloaded per call. Not: a named or `bool` timer state, `== 1`, a loop or counter
   over `fdMap`, reordered stores.
-- `08131f68`, `081320e0`, 25 lines: the first `isEnabled` stays in `r8`. Not: counter placement, `while`, a shared or shadowed
-  index, line reference, count local, inline helper, swapped arms, `continue`.
 - `0813dacc` CGNavAppRISM::processNavEvent, 66 lines, the RT2 ways loop. Not: `const &way`, shared index, `while`, pointer or state
   local, call order.
 - `081110d8` setViewportToPositions, 21 lines, `r0`-`r2` in the `type == 1` arm. Not: a copy, a named value, mode outside.
@@ -3449,9 +3446,10 @@ Parked functions, with the best attempt and what was ruled out:
   difference is the address of the first `readPosition` call (`r1`, ours `r0`), which shifts the turn of every reload up to the
   end of the arm. Not: mode inside the block, `type` declared before the position, an `int` copy of the type, a `switch`
   (54 lines), `operator>>` for the mode (24). The draft needs `CHBMemoryStream &` to compile against the header.
-- `0811a7e4`, `0811a8c4` CGMapCommandQueue run/processEvent, 52 lines: the member pointer test is GCC 3.3's.
-- `081176e4` appendRanges 91 lines, `08117870` appendCards 28, `08117df4` updateRouteZoomability 63
-  lines. Not: flag position, set order, helpers, named features, references.
+- `08117df4` updateRouteZoomability, 16 lines, same length: `this` is in `r10` and the address of `route` in `r9`, ours the other way round.
+  Shape: `int type = m_routeVisibilities[i].m_type; route = m_position->route(type);`, the test `hid(m_isRouteHidden) == 0 && isZoomable == 1`
+  through an inline getter, then `showFeatures(features, 0, 1, 1)`. Not: flag position, set order, helpers, named features, references,
+  680 orders of declarations and statements, 12 flags.
 - `0811d1c8` handleDCNavEvents, 41 lines, `r9`/`r10` swap in case 4. Not: `operator!=`, inline comparison, `switch`, a shared flag.
 - `08116ac4` handleEventViewInterface, 134 lines, only a `this`/temporary `r9`/`r10` swap. Not: reference or outer flags, char
   count, view local, outer index, `switch`.
@@ -3525,9 +3523,6 @@ Parked functions, with the best attempt and what was ruled out:
   count, width and height (the constant is then loaded last), an inline `capCount()`. Open: a second use or set of the
   count that leaves no code.
 
-- `08071a84` (`CHBProxyMux::proxy(name, known)`): the format string of the failed check and the index searched for in the other
-  arm have separate stack slots (268 byte frame), ours share one (256); `known` is tested without `extu.b`, which only
-  `(address == noThread) ^ 1` gives. 30 forms tried (temporaries, early return, inline report and lookup helpers).
 
 
   The slot at fp + 16 holds three temporaries in turn (the thread address before the loop, the one behind it, the
@@ -3564,14 +3559,9 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## HB framework 08080000..080affff
 
-- `080a82e4` (`CHBFunctionPropArrayOfRecord::canCreateSTATUSMessage`), 23 lines, all in the arm `m_size == 0`: the zeros for
-  the two positions come from the loaded size, ours from `result`, which is 0 there as well; without the initialiser of `result`
-  the arm is right. The rest matches with one `count`, `isInterrupted` and `i` for both loops and `unsigned char column`.
-  Ruled out: `volatile`, a struct or reference for `result`, inline setters, `switch`, helpers around both tests, cse flags.
-- `080adb30` (session processing reply, 13 as a member): the flag test survives when an inline `int` helper returns it
-  (`int set = 0; if (tag.setCurrentValue(handle)) set = 1; return set;`); left are the thread and queue address locals in swapped
-  `r9`/`r8` and the stream address of its destructor in a register. `080aded8` (session error, 65): chain `ok = ok && ...` for the flags, whose
-  registers are swapped, and the pending flag is cleared at `188 + 4`.
+- `080adb30` (session processing reply, 3): written like `sendSessionError`, `if (isSet && tag.write(&stream))`; left is the stream address of its
+  destructor (`mov r14,r4; add #4,r4`), which needs a second computation of that address in another block. A helper that also does the write gives it but
+  tests its result once more. Ruled out: cse flags, wrappers for the stream, `do`/`while` around the reply.
 - `080a6864` (its `vf30`, sending after insertions and deletions): code and branches agree, the registers do not: the original spills
   `this + 64` and keeps the session object in `r9`, ours the reverse.
 
@@ -3616,15 +3606,6 @@ Parked functions, with the best attempt and what was ruled out:
   for `10000000000ULL`): 26 lines, order only: the two halves of the 64-bit position are stored on the stack in front of the
   loads of the other arguments, the original stores them behind (`pread64` and the trace). It needs strict aliasing, a second
   variable for the position, `bool status = TimerTimeout_r(...) >= 0` and a second timeout variable set to 0.
-- Parked in `CGnLogTraceAdministration`: `080b5d7c`
-  (`traceAssert`) and `080b5f08` (`trace`: the two halves of the `length >= 0 & length <= available` test swap r1 and r2).
-  Ruled out: operand order, `bool`/`int` helpers, locals, macros, minimum helpers, loop forms.
-- Parked in the heap classes (`CHeapManagement`, `CHeapJobQueue`, `CHeapObjectBasePointer`, `CHeapMemoryHeap`), all with the right
-  structure: `080b7830` (`allocate`: the block that takes the found object sits inside the trace test of the failure assertion),
-  `080b8240` (`insertJob`: with a `const` parameter only
-  the early return differs, its zero comes from the null job array); `080b9a40` (`find`: `const` pointer parameters bring it
-  near), `080b9da8` (`allocate`: the store of
-  the type comes before the load of the next object). No optimisation flag changes these.
 - The Hydra server and heap sources need `-fno-rerun-cse-after-loop`: without it constants and addresses are kept in
   callee-saved registers where the original loads them again.
 
@@ -3650,11 +3631,6 @@ Parked functions, with the best attempt and what was ruled out:
 ## TMC device controllers and data handling (0x80d2000-0x80fffff, `tmc/`)
 
 - Parked:
-  - `080de2bc` (`CGTmcDataHandler::requestTmcData_Details`): same shape and the same separate zero in the inner line loop; the `else`
-    branch also forms the address of the trace object again, ours keeps it in `r13`. All but 11 lines match. Ruled out: counter
-    scope and type, do-while wrappers, inline helpers, references to the trace, `max-cse-path-length`, single flags.
-  - `080d79e8` (TMC details setter of `CGTmcShm2SGTmcDevCtrl`): the same separate zero, the registers around the first trace call, and the
-    address of the country name, taken after `countryCode()` in the firmware.
   - `080d7df8` (its `requestGetMessages`): only the `CTmcMessageData` construction differs: the firmware loads the addresses of the
     event part and reception temporaries after the third and fourth `directory[i]` call, ours before. Ruled out: references to
     the entries, local or inline-made temporaries, casts, copy initialisation, appending the temporary directly, single flags.
@@ -3724,27 +3700,20 @@ Parked functions, with the best attempt and what was ruled out:
 - `CRouteManager::getHRSectionsLevel1FromLevel0` (08200dac), only the order of argument moves at five calls: the firmware sets
   `r4` first and the constant in the delay slot, ours the other way round (`setOption(0)`, the two list getters, `execute`). The
   message, options and map display parameters are `const`. Tried: every mix of `const`, 26 single flags, the visitor through a
-  pointer; without the job destructor it gets worse.
+  pointer; without the job destructor it gets worse. 4 lines now, all at `send()`: the firmware pops with `add #4,r15` where ours has `mov r12,r4`.
 
 ## NavCore TMC decoder and scout (0x08240000-0x0825ffff, `navcore/`)
 
-- Parked: `0825bce8` (`CTmcEventDecoder::sendEvent`, 22 of 183): the firmware reads `text[1]` straight from the frame and early, and keeps the
-  event code in `r10`, ours in `r8`. Two separate tests on the character (inline helpers or `goto`) are needed, `||` and `switch` fold to
-  a range test. A struct with a leading marker character is worse.
-- Parked: `0825d778` (parses the `PI`, `SEK` and `MGS` parameters of a source update, 28 of 176): the firmware has three zero registers before the
-  loop and keeps the index only in `r0`. The loop reads `parameters[i]` everywhere; initialisation orders and an extra zero variable tried.
 - Parked: `0825deb0` (`CTmcLocationDecoder::getLocation`, 12 of 111): complete with `volatile long messageId`, the request filled by an
   inline with a by-value id, and `int kind = 5258` at the top; only the two stack loads for the last `sendError` share a base register.
   Without `volatile` the id takes `r13` ahead of the constant 5258. Ruled out: reference and temporary forms of the call, branch weights.
-- Parked: `0824fd84` (checks the message tables, 39 of 312): the firmware keeps the table size and the message limit in one register (`r8`).
-  Separate and stepwise size expressions ruled out.
-- Parked: `082505c8` (channel selection, 15 of 123): the comparisons stand behind the barrier of the early `return result`, ahead of the
+- Parked: `0824fd84` (checks the message tables, about 20-25 of 312): C with the flags of `tmcDataChannels.c`. Closest shape: `size = (limit + 7) / 8`, `bits` an `unsigned char *` from `calloc`, the last loop reusing the variable `byte` as its index, `const unsigned wrong = (uchar)bits[byte] ^ expected`, separate `code` and `result`. Left: the channel pointer (`r5 = data + 40`, step 124), the byte value loaded into `r1` and extended to `r7` in the last loop, and the order of the error blocks (-11, -5, -20, -6, -7, -21, -8). Separate and stepwise size expressions and an entry pointer declared inside the outer loop ruled out.
+- Parked: `082505c8` (channel selection, 4 of 123): the comparisons stand behind the barrier of the early `return result`, ahead of the
   loop, as if they were an inner loop's exit block. `int n = first(); while ((result < 0) & (n > 0)) { while (a && b) { if (...) result = 1;
-  break; } n = next(); }` gives the rest. An early return next to it gives 18, `do ... while` 22.
+  break; } n = next(); }` gives the rest. An early return next to it gives 18, `do ... while` 22. Only the entry branch is left: the firmware
+  reaches the comparisons with a long jump.
 - Parked: `08252178` (selects the data messages, 145 of 286): the firmware puts two error exits in front of the inner loop and keeps `found` in
   `r10`. Manual inlining, `return` against `break` and ternaries ruled out.
-- Parked: `082511e8` (combines events, 16 of 158): registers of the count, target and offset. Pointer target, `int` count, `memcpy`, `do ... while`
-  and an extra index ruled out.
 - Parked: `0824b354` (adds a scout job, 1 of 88): `mov #1,r1; cmp/ge r1,r4` where ours has `cmp/pl r4`. Everything else matches with:
   `int result; if (s_freeJobs) { switch (type) { case 1: case 2: case 3: if (!message) { result = -1; goto done; } fill; break; case 4: ...;
   default: result = -1; goto done; } next; s_freeJobs--; if (s_fewestFree > s_freeJobs) {...} result = -(s_freeJobs > 1); result += 1; }
@@ -3752,18 +3721,19 @@ Parked functions, with the best attempt and what was ruled out:
   into `cmp/pl` when the register holding 1 has no second use. `int result = 1;` at the top gives that second use (and the firmware's
   compare) but keeps the 1 in `r8` across the calls. Ruled out besides: range helper, `if` chain, case ranges, case order, an explicit
   case 0, `result = 1` at the head of the arm, a `for (;;) { ... break; }` around the switch or the arm.
+  About 4,000 more forms of the switch, the result and the counter leave the same one line.
   The 1 has to stay live behind the range test without crossing a call; the call-free paths (default, null message, case 4) have no use for it.
-- Parked: `0824cecc` (adds a link's delay, 29 of 162): the firmware spills the key pointer and keeps the pace in `r13`. Key list as a struct or as
-  array and count, index or pointer loop and inline key helpers ruled out.
 - Parked: `082408fc` (rates a label, 12 of 103): one inline rating function called for near and far labels gives the shape; the remaining length
   is in `r9`, ours `r11`, and the length weight is loaded before the multiply. 56 parameter orders, separate helpers, locals before the `if`, C++ and
   `-fno-gcse` ruled out.
 - Parked: `082492dc` (attaches a label to its parent, 11 of 196 with `-fno-if-conversion` and no `-fno-gcse`): each test sets a short 0 or 1 of its own (`bt.s; mov #1,r2; mov #0,r2; extu.w`).
-  `unsigned short` variables, nested `if`s, ternaries, inline helpers, C++ and `-fno-gcse` ruled out.
-- Parked: `082498e8` (moves a label to another parent, 54 of 127, C++): the firmware keeps the parent in `r3` and reloads `label->m_parent` for the
-  priority test. An inline function for the traffic entry, C and `-fno-gcse` ruled out.
-- Parked: `08249178` (joins the two trees, 56 of 98): the block for a common link stands in front of the outer loop. `do ... while` with `return` or
-  `break`, `for (;;)`, assignment in the condition, an inline search, a found flag and `while (findTarget()) { ...; break; }` ruled out.
+  `unsigned short` variables, nested `if`s, ternaries, inline helpers, C++ and `-fno-gcse` ruled out, and 1,800 combinations of them.
+- Parked: `082498e8` (moves a label to another parent, 32 of 127, C with the flags of `scoutMeetings.c`): `scoutAllocateTraffic(label->m_target,
+  label->m_segment, label->m_roadClass, label->m_cost + label->m_costOffset, label->m_costOffset, label->m_startCost, label->m_context,
+  s_isBackward, parent->m_priority < (state == 0xe00 || state == 0x1000 ? parent->m_limit : 0))` with the last argument written out (an
+  inline function is evaluated ahead of the other arguments, 80), then `scoutReplaceBranch` and `scoutFreeLabel(freed, 1)`. The firmware
+  reloads `label->m_parent` for that argument and narrows it with `exts.w`; ours keeps the parent in a register. Ruled out: casts, macros
+  and inline functions for the test, a local for the parent, C++, the gcse and cse flags.
 - Parked: `082475bc` (skips the way between two crossings, 95 of 207): the frame is 0x2f8 bytes with 12 way ends. The link is masked with
   0xffff7ffe in both branches; the option bit 31 is compared as `unsigned short`, bit 15 as `unsigned`. Open: the spilled end count (`@0x2f4`)
   and the word at `@0x2f0`, which ours keeps in registers.
@@ -3777,8 +3747,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 - `082613e8` (TMC main loop): everything but the allocation matches; the firmware keeps the round counter in r13 and spills the
   idle counter, ours the other way round. Ruled out: scopes and declaration order, `volatile`, sharing the zero.
-- `08264928` (TMC: format one event into a text): 151 of 152 instructions. The firmware keeps `size -= prefix length` in r9 and
-  loads the unit before the first `mov #-1,r0`. Ruled out: early return, order of the target and length locals.
 - `082664bc` (`CTmcRouteList::copyMessages`): equal instructions; the lost messages and the bit of the first loop get each
   other's register pair. Ruled out: shared and separate locals, order of declaration, `continue`.
 - `08266d38` (TMC road expansion, close one road as a route segment): 2, the zero high word of the divisor is loaded before `dmulu.l` instead of after it. In-place 64-bit statements (`scaled *= 2899; scaled /= d; ...`) and direct field reads settle the rest. Ruled out: inline helpers, declaration order, signedness, divisor locals, single flags.
@@ -3794,9 +3762,6 @@ Parked functions, with the best attempt and what was ruled out:
   Ruled out: a second pointer local, single and early returns.
 - `08269450` (`CTmcSiriusDriver`, decode an SDTP stream): 259 of 257, the logic is known; the firmware keeps the header bytes in r3 and
   tests the size bit in r5, ours uses r0 and r6, and it walks to the market with a pointer. The coded size needs its own variable.
-- `0826e56c` (`CTmcServiceTable`, verify the chains): 3 off, 27 as C; with `bool isBad`, one shared `unsigned i` and three
-  `for (...; !isBad && i <= n; i++)` loops only an `extu.b` follows each negated call result, an `int` flag merges the loop
-  conditions. Ruled out: inline negation helpers, `^ 1`, `& 1`, do-while, helpers that return `bool`.
 - `0826f300` (`xacBuildVectorTree`, collect the vectors at a node, then the null vectors, with two inline helpers): 1502 of 1506, frame equal,
   everything before the null-vector helper equal except delay slots. Shapes that hold: `short level` as the sixth parameter, option bits 0-4
   through an inline `int` helper, `swap16` reading a `short` into an `unsigned` that is swapped in place and cast to `unsigned short`,
@@ -3818,15 +3783,8 @@ Parked functions, with the best attempt and what was ruled out:
 Parked:
 
 - `_init` (`08048b50`) and `_start` (`0804d300`) are the C runtime's (`crti`/`crtn`, `crt1`), not functions to convert.
-- `0x0823a090` (match scout links): 7 lines, all one thing. In the branch that starts from the next way, the firmware forms `&wayCount`
-  afresh to limit the count for the result, ours reuses the pointer that the reads were given (`r13`). Settled: the reads and the cache go
-  through a `short *` set behind `result->m_count = 2`, everything after the branches names the variables. Ruled out for the last read:
-  by reference, by pointer, through an inline helper, counters in an array or a struct, a pointer set again. Draft `0823a090.cc`.
 
-- `080ac830` (`CHBFunctionMethod::readABORTACKMessage`): written like `readSTARTRESULTACKMessage` everything matches except the frame: the
-  session id is at 104 behind the byte temporary at 100, ours has the id first. Inline helpers around `indexOf`, `register`, `const_cast` and
-  references ruled out.
-- `080af6bc` (6), `080976a0` (137): drafted, cause not found. `08090970` (`CHBDeviceBase` read notification) is the base twin of `CHBDeviceSWDownloadExReadNotification.cc` with a second
+- `080976a0` (137): drafted, cause not found. `08090970` (`CHBDeviceBase` read notification) is the base twin of `CHBDeviceSWDownloadExReadNotification.cc` with a second
   reply path for wrong functions.
 - `080ab7ac` has no `F` entry in `layout/MMI3GApplication.hnav.bodies`.
 
@@ -3836,30 +3794,24 @@ Lines that differ in the best draft are in brackets.
 
 - `0828fa38` (8): the original loads the limit before it saves `pr`. A `const` extern gives that order, but then swaps `r9` and `r10` (24).
   Pointer, reference and accessor forms and no local at all give one or the other.
-- `0828266c`, `082826f0` (10): `r9` and `r10` swapped.
 - `082785b0` (90): the variadic trace; the original builds the argument list after the first trace call and keeps the pointers to the saved
   float registers unmerged. `va_start` first, an inner scope and `-fno-optimize-sibling-calls` tried.
 - Drafted without finding the cause: `0827e810` (7, with a `const` chunk parameter; only the load of the second stack argument, `mov.l; exts.w` where the firmware has
-  `mov r14,r1; add #52,r1; mov.w @r1`; parameter types, `const`, structs of one `short` and copies ruled out), `082721cc` (17).
-- Further off: `08278004` (36), `082725ec` (2, `xacOppositeNode`: complete with `__builtin_expect(kind != 0xc000, 0)` on the error branch, a separate variable for the 14-bit target and `twice = target * 2` ahead of the block lookup; the test of `next` is scheduled in front of the load of the flag byte; statement orders, types, inline readers and the flags ruled out), `0827be2c` (71, `xacNextLayerVector`: complete in C, position and index swap r10 and r11 and the inner loop takes other registers; a separate loop counter gives r10 but loses r11; declaration order and flags change nothing).
+  `mov r14,r1; add #52,r1; mov.w @r1`; parameter types, `const`, structs of one `short` and copies ruled out).
+- Further off: `08278004` (2: `mov r12,r1` stands in front of `mov r11,r3; add r3,r3` at the top of the outer loop, ours behind; reader helpers, pointer copies, loop notes and ignored boolean helpers ruled out), `0827be2c` (71, `xacNextLayerVector`: complete in C, position and index swap r10 and r11 and the inner loop takes other registers; a separate loop counter gives r10 but loses r11; declaration order and flags change nothing).
 
 ## Navigation functions 0x829-0x82b (`nav/`)
 
 Parked functions, each complete in logic; the differences are what is left after the tries named.
 
-- `0829df80`: which of two globals sits in `r13`. 32 flag combinations.
-- `082b3f74`: register allocation only.
-- `082a1c28`: 46 lines, the address of the route list getter.
-- `08295fec`: member-pointer test. Written out on a `{function, delta}` pair 4 are left (`mov r2,r0; and #1,r0` against `mov #1,r1; and r2,r1`); a real
-  member pointer gives `xor #1`, GCC 3.3 swaps registers (12).
-- `082afc48` (12, 121 of 123 instructions): the `!result` return is not merged: its
-  test jumps over a `bra` to the epilogue with `add #12,r14` in its slot, ours shares the label of the other returns; the length
-  reader and the y coordinate then swap `r10` and `r11`. One result variable, combined conditions and nested forms change nothing.
+- `082b3f74`: register allocation only, 49 lines with `-fno-gcse -fno-guess-branch-probability`.
+- `082a1c28`: 28 lines with `-fno-gcse`, call addresses in r2 and r1 at the route list getter. 448 inline getter forms ruled out.
 - `08296fc0` (find junction): frame 4 bytes too large.
 - `082a570c` (announce next): the tail only; the original keeps `add #-4,r15` in the slot, ours `mov #0,r0`. Ternary, `else`, result variable and
   `-fno-if-conversion` do not change it.
 - `082a5db0` (announce next street): the original adds 64 to the position pointer and takes the part address from the frame; 78 lines.
-- `082a3464` (`zfsc_look4scout`): `r11`/`r12` swapped around `scoutBreak` and the caller string.
+- `082a3464` (`zfsc_look4scout`): `r11`/`r12` swapped around `scoutBreak` and the caller string, 29 lines; the `else` branch loads `&scoutBreak` again. 256 forms of the
+  condition helper and the cse flags ruled out.
 - `0829e6d4` (`trystart_newweg`): the detour test is `length > 1999 && !isTurnPossible(...)` (the draft had it without the
   `!`); with that 127 lines differ, all from one allocation: the original keeps the kind in `r13` for the whole function, ours
   gives `r13` to the address of `08298b58` (4 references over 152 insns, priority 0.053 against the kind's 0.041) and to
@@ -4102,7 +4054,7 @@ Differences are the number of instructions of the best draft that differ.
   firmware keeps the position in `r13`/`r11` and both fixed y values in `r12`/`r8`, and spills the entry pointer and both bit
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
-- Swept without a match over `08c7c970`, `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `08f21308`, `08f32d2c`, `08f40cb0`, `08f41128`, `09287888`, `092b0fe4`,
+- Swept without a match over `08c7c970`, `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `08f21308`, `08f32d2c`, `08f40cb0`, `09287888`, `092b0fe4`,
   `092b38f0`, `09372aa0`, `09378f90` and `09387980`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
 - `08d57f54` (plots a `CGManeuverTile`): 7 lines, one thing. For the slip roads the firmware loads `m_streets` and `m_nodes` for the end
@@ -4138,8 +4090,6 @@ Differences are the number of instructions of the best draft that differ.
 
 - `0828c878` (38, `CRGManeuverCalc::setDestination`): the two checker objects need their own frame slots and the branch for the 200 limit
   stands before `/ 10`. Wrapper struct, inline helpers, temporaries and limit forms ruled out.
-- `0828e488` (18, `countExits`): where 0 is stored to sharpness and exits, and the reload of the inner loop's limit. Declaration and
-  assignment orders, an inline inner search and reference forms ruled out.
 - `0828a114` (57, `addRoadIcon`; 35 with `-fno-cse-skip-blocks`): macros against inline ctype helpers, parameter types, skip helpers, loop
   forms and the cse, gcse and regmove flags ruled out.
 - `082748e0` (90, `get_names_of_vector`): register choice only. Declaration and assignment orders ruled out.
@@ -4248,7 +4198,6 @@ CSISAdaptor (`08ea1f38`-`08ea2ac8`) is untried but read: `d_09a5bd8c` isCreated,
 
 Where only the count of differing lines is given, the function has the right structure and length unless stated.
 
-- `CGraIZArea::intersect` (08f31a44), 2 lines.
 - `CGraIZRouteExpander::expand` (08f32b34), 47 lines, one draft.
 - `CGraIZCollector::insertVector` (08f30c8c), 50 of about 970: whole structure and registers right. The first `find` result is in r2, ours r12; a
   variable of its own for it gives r2 but takes `vector` out of the frame into a register (155). The new point number is stored to its slot
@@ -4278,9 +4227,6 @@ Where only the count of differing lines is given, the function has the right str
   out: a predicate with two constant returns (threaded before cse1), an empty `else`, a doubled test, `do { if (!isChanged) break; ... } while (0)`,
   `do ... while (0)` around the call, a `goto` to a label behind the call.
   Calling the second `notify` through a second name gives every instruction, but it adds a literal to the pool, so the original has one symbol.
-- `SotWayPointTracer::addExamples` (08f41128), 6 lines: the coordinate pointer and the time swap r9 and r11. Copies up to 601 points
-  from d_09926bbc, times from 100000. Tried: declaration order, an array of pairs of ints, `do while`, `coordinate[0]` and
-  `[1]` with `+= 2`, indexing by `2 * i`, the time as `0x100000 + i` or stepped in the `for` header, a `while` with both tests.
 - `SotMostCommand::notifyUpdate` (08f41470), 18 lines: the first search loop stands before its entry (the step `at(++index)` first,
   then `first()`), and the registers follow. Tried: `for`, `while`, `for (;;)` and an outer `if`.
 - `SotWayPointTracer::removeBetween` (08f3f7e8), 4 lines: the difference is formed in r8 and copied to r11 before `dt`. Closest is a
@@ -4297,23 +4243,8 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 -fno-strict-aliasing -fno-gcse -fno-rerun-cse-after-loop`, most of them with `-fno-builtin` too (copy the `cflags` line of `ndr/CSocketBase.cc`).
 `CLibSocket` (vtable `0992e9a0`) and `CLibResMgr` (`0992eca0`) implement `Ndr::CNdrConnection` of `ndr/CNdrConnection.h`.
 
-- Parked `08f52558` (`CValue::updateValue`): only the order of the switch blocks differs; the firmware has zero, Int/Long/ULong, UShort, Float,
-  SByte, UByte, Short. 720 case orders and forms of guard and break ruled out.
-- Parked `08f58660` (`CNdrTelegramList::removeAt`): the second word of the next entry is read through its own pointer (`mov r6,r0; add #8,r0`).
-  Struct copies, `memcpy` and inline copy helpers ruled out.
-- Parked `08f5574c` (`CClientSocket::waitForData`): the firmware loads the shift count -5 twice, ours keeps it in `r13`.
-- Parked `08f53b68` (`CLibNdr::open`): the result variable is in `r12` and set to -1 after the shared error trace, the block order differs. 30
-  variants ruled out.
-- Parked `08f518dc`, `08f51998` (write and read a `CValue` through the InfoX stream): only scratch registers and one more copy of the data
-  pointer (`mov r0,r2; mov r2,r5`). Inline wrappers and pointer types ruled out.
-- Parked `08f54434` (`CLibSocket::command`) and `08f55a04` (`CLibResMgr::command`): the layout is right with the cases in the order 41 to 27
-  (odd), 17, 25, 23, 21, 19, 7, 5, 3, 1, 13, 9, 15, default. Only the registers of the reloaded addresses differ (`setType` in `r1`, `setId`
-  in `r13`, the destructor in `r9`), and `08f55a04` spills the id where the firmware does not. Default first, const locals, one shared
-  `setId` and early returns ruled out.
-- Parked `08f54b60`, `08f54d5c` (`CLibSocket::readNotification`, `readReply`): scratch registers rotated from the first `message.value()`
-  on. Arm orders and places of the result ruled out (500 variants).
-- Parked `08f5636c` (`CLibResMgr::wait`): ours keeps 16100 and the address of the set in registers and spills the result.
-- Parked `08f565b0` (`CLibResMgr::receive`): the firmware has the `errno` block before the loop test. Loop forms and case orders ruled out.
+- Parked `08f565b0` (`CLibResMgr::receive`): a `goto` loop gives the right size (144) with the trace addresses loaded at each call; the firmware also keeps `read`
+  in `r12` and has the `errno` block before the loop body. With a real loop `-O3` also hoists the trace address. Loop forms and case orders ruled out.
 
 ## Telephone and phonebook function blocks (0x9001ab8-0x901e000, `most/`)
 
@@ -4530,10 +4461,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 ## Map name classes (0x929-0x92a, `mapviewer/`)
 
 - `0929e3ac` (`isSame`): registers of the position compare; case 4 is `isSame(position) ? 1 : id() == source.m_id`.
-- `09299d94` (`CGMapNameTopTargetTMC::collect`): one store: the firmware writes `from.y` before it loads the size, we after. Ruled out:
-  temporaries, `set`, compound operators, an inline helper, all cse flags.
-- `09292d3c` (`CGMapNameStreetSign::updateBounds`): the loop pointer and the loaded coordinate swap registers.
-  Ruled out: loop forms, accessors, references, negated comparisons, declaration orders.
 - `0929ad4c` (`CGMapNameIconWithText::move`): `r1` and `r2` are swapped in the offset index. Ruled out: references,
   local sums, `operator+`, member stores.
 - `0929aedc` (`CGMapNameIconWithText::textRect`): the loop index is set up before the prologue ends and lives in `r6`,
@@ -4579,9 +4506,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## Map tiles (0x9254000-0x926ffff, `mapviewer/`)
 
-- `0926a54c` (`CGMapStyleStreet::nameOffset`: anchor `if` chain, 16 the
-  text's bottom, 24 half the line width, 40 offset plus half the line width, 32 the offset): in the third case the halved width is
-  computed in `r0` instead of `r1`. Ruled out: named widths and offsets, a shared local, inline helpers.
 - `092695e0` (`CGMapStyleStreetRules::add`): same instructions and size; for each `mask` bit `first = 0; last = maximum; if (bit)
   first = last = field`, then eight nested loops, the outer one on `firstClass` itself; the single rule call (`mask & 63 == 63`) is the
   `else` branch. The firmware stores `m_count - 1` at once, ours keeps it in `r9`, which shifts the constants from `r1`/`r2`. Ruled
@@ -4722,7 +4646,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0930e688` (CG25DRenderer::drawGroups, draft: view offset, area of (0, 0) and the device size, `draw` per group): 24
   lines. The firmware's (0, 0) is one `clrt; movt` value stored twice, apart from `i = 0`, and `&area` is recomputed in
   the loop. Ruled out: a named origin, `CScreenPoint()`, compares of the offset's address, the cse/gcse/loop flags.
-- `092e3c98` (`CGGlobeRenderer::updateVisibleArea`): reduced from 89 to 11 of 306 lines (`out/gva_a7_margin_double.cc`, exact 612 bytes): `const float` on `distance`/`bottom`/`far` prevents `combine` from reusing `far` for `far - distance` (keeping `0.0f` in `fr13`, `far` on stack, and `lowerWidth` in `fr13`), and `double margin` (or inline `offset`) fixes the bottom `offset` math; only `r9` (`&rotation`, 6 refs / 70 insns) and `r10` (`&operator*`, 4 refs / 62 insns) remain swapped in `local-alloc`. Also ruled out: `rotationX` helper, `m_values[16]`, `m_v[3]`, empty dtors, `-fno-regmove`, `-fschedule-insns`, `-fno-gcse`.
 
 ## Diagnosis blocks (0x93a5000-0x93affff, `diag/CRBDiag*`)
 
@@ -4782,10 +4705,6 @@ The drafts named `out/parked/` are not in the repository; the notes say what the
 - 09383164 CSensorQueue readQueue: 30 of 192 bytes; the firmware saves r11 without using it (an unused register shifts the others) and compares 436 >= size with the constant on the left. Tried: limit as local, as inline argument, as caller's local. Draft out/parked/CSensorQueue.cc
 - `CNavTelegramWriter` 09387980, 9 of 300: the first character of the loop is loaded to r1 and copied, the one at its end to r3; the source gives the reverse `char character`, a comma test or a `short` give the direct load at both places (5 lines: the entry lacks the copy). Draft `out/drafts/09387980.cc`.
 - `readTwids` 0938e450, 31 of 448: the `return 0` block of the outer loop stands before the error blocks at the end
-- `0935d85c` (`CGMapRouteScroller::distanceBetween`): one line: the type compare is `cmp/eq r3,r1` in the firmware, `r1,r3` in
-  ours. The body: `INT_MAX` for different keys, the difference of the offsets, else the difference of the squared
-  distances to `m_route->point(first.m_key, first.m_offset)` in integers. Ruled out: `operator==` and `!=` with either
-  operand order, inline type getters and compare helpers by value and by reference.
 - `09378f90` (`CSensorPhalanx::CSensorPhalanx`): 32 lines differ. The member initialiser list in declaration order gives everything except the
   three heading fields at 3360, 3364 and 3368. The firmware stores the two ints relative to `this + 3324` and the short through that base
   plus 40, early in the block; ours stores the short through `@(r0,r8)`. Ruled out: a class with an inline constructor, a POD member with `()`
@@ -4808,21 +4727,15 @@ and in the trace call the firmware has the outgoing stack pointer in `r2` and `t
 centre coordinates are locals and the first argument is `int isActive; if (m_isAnimating) isActive = 1; else isActive = 0;`
 (the only form with `subc; add #1`). Ruled out: rotation, scale and time as locals, their order, forms of `changes`.
 - `CGCityModelRendererBase::getBuildings` (`09365ce8`, virtual slot 14 of the city model renderer): 77 lines, size equal (1356). Overlap tests, hit and the three float traces match; the firmware reloads the area parameter from the stack for its width in the first trace, ours copies it from r3, and every later reload register is one step off. Ruled out: all argument orders and by-value or by-reference helpers for the first trace, the area's members instead of its getters, a separate buffers reference. Coordinates reach the trace as (west value, east reference, north value, south reference).
-- `08232200` (hard destinations, next viewpoint): 3 instructions; `m_type <= 1` has the 1 in r0 and the type in r1, ours r1 and
-  r2. The nested form with one `return point` gives the rest. Ruled out: `switch`, `== 0 || == 1`, enum, getters.
 - `082320a8` (hard destinations, fill the viewpoint buffer): `size = 0` after the read error gives the loop; the firmware
   computes `this + 64` again after the count, ours keeps it.
 - `0823bee0` (scout way search, recursive; uses `scoutWaySearch.cc`'s types): 7 instructions; the `return 0` for a way that is
   already on the path stays inside the loop (`bf.s; add #1; add #-1`), ours moves it behind the loop, and the entry test of the
   next loop has no slot stolen. Nearest: `return none()` with a helper of `for (;;) return 0;`. Ruled out: inline helper with a
   flag, `goto`, nesting the rest, `do {} while (0)`. The draft `scoutWaySearch_searchWay.cc` (hmileft) needs `CSearchWay::isForward` and other members that `scoutWaySearch.cc` in the tree does not have yet.
-- `08226c30` (`CWayFlagReader::append`): 3; the original tests `isNew` again after the name loop, ours knows that it is 1. A second flag `bool isFound = 0` set in front of `if (isNew)` gives the shared zero and the kept test (`isFound = 1; break;` in both loops, `if (isFound) return;` behind them), and `isNew = 0` belongs outside the `!isHidden` test. Ruled out: loop forms, `isNew` cleared in the loops, returns in place of the flag, all types, single flags.
+- `08226c30` (`CWayFlagReader::append`): 3; the original tests `isNew` again after the name loop, ours knows that it is 1 (loops that clear `isNew`, conditions, helpers and seven flag sets, 7,500 forms, do not change that). A second flag `bool isFound = 0` set in front of `if (isNew)` gives the shared zero and the kept test (`isFound = 1; break;` in both loops, `if (isFound) return;` behind them), and `isNew = 0` belongs outside the `!isHidden` test. Ruled out: loop forms, `isNew` cleared in the loops, returns in place of the flag, all types, single flags.
   Ruled out: types and copies of the flag, `-fno-gcse`, `-fno-thread-jumps`, an inline append.
 - `0822fec0` (delete tours): 97 lines; the firmware keeps the target name (`@(3188) + 4`) in r11 and loads the trace function per call.
-- `08236158` (`CNdlLoader::openDatabases`): 6 instructions; `error = 0` takes r0 ahead of the loader thread's address. Ruled out:
-  both orders of the locals, a getter, the database as a local.
-- `08236550` (`CNdlLoader::useSharedHeap`): 23 lines; recovery as an inline helper with one result, whose last value the firmware
-  tests in r10 and copies to r8.
 - `08239474` (`applyTrouble`): 37 instructions, all in the second branch loop; its index has its own zero, ours takes `isFailed`'s, and
   the type test addresses the frame while the rest goes through a branch pointer. Settled: `(isForward != 0) & (next != way)` in an
   `if (... != 0)`, `limit > type`, an `int` best level, a branch pointer in the first loop. Ruled out: a joined read test (then the whole

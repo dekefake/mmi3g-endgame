@@ -638,7 +638,10 @@ they wait for a separate agent with a fresh approach.
   hp27: strict aliasing is 588 (from 559); a virtual base on `NvRenderCb` under `-fno-strict-aliasing` is 556, on `CNvmRenderManagerBase` 559.
   neon4: down to 8/800 (`first at +0x11e`) with default flags (`-O2 -fomit-frame-pointer -frename-registers`, no asm/volatile). Left: the original stores
   `r.size` before `rect.pos`, with width and height in r11/r13. Ruled out: every order of the five rect statements, set/point/size helpers and
-  constructors, field types of `NvPoint` and `direct`, callee return types.
+  constructors, field types of `NvPoint` and `direct`, callee return types. Also 1,000 forms with `rp`/`this->rect` per access, the copy as
+  `operator=` or a setter, union rect; assigning `r.size` before `rp->pos` gives r11/r13 (45) but `rp->pos` is then stored after the reload.
+  Also ruled out: the point and size as separate `NvPoint`/`NvSize` locals or constructor temporaries, with by-value, reference or copy-constructor
+  setters (188 at best), and 2,880 mixes of statement order, copy form, `w`/`h` source, point type and rect access (8 at best).
   Matched 792/800 halfwords (lines 1..144 and 159..800 byte-identical): four separate `if (__builtin_expect(..., 0)) return 0x8000000f;`,
   plain `if (nv_trace_guard == 0)`, `if / else if` chains for both `c->monitor` blocks, `CNvmRenderManager::SetOutput` with virtual
   `NvRenderIf::create(..., c->direct ? this : 0, c->direct == 0, rp->size.w, rp->size.h, &info)` (cast after ternary gives the null-safe
@@ -675,11 +678,7 @@ they wait for a separate agent with a fresh approach.
   `&ps.handle[j]` in r13 in the second loop, 28-byte frame), `st.h1`/`h2` as `int` assigned before `ps.id`, and
   `c.x = 1` assigned last.
   Parked in `src/io-media-nvidia/park/`:
-  **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `FUN_08111f20` (SwitchSource, `park/nv_ipc_switch_source.cc`): the original reloads `busy` (0xe0) after the
-  `c.pal` block and keeps a dead `c.x0` store. Clean `virtual` `NvDev::set`, `NvRect` sub-structs with inline
-  `Set()`, `long busy`, `c.x0`/`c.x16`/`c.x24` in `if/else`, and `c.x20 = st.busy` drop it to 20 of 336 (zero
-  `__asm__`, normalized 0; all remaining diffs are one `rnreg` tick shift at `c.pal` `movt r0` vs `r7`: twelve ways
-  to write `pal`, the store orders and chained assignments, `const` parameters don't move it). The unit's linkonce tail (0x81126c0-0x8112d80: render manager tcf, inline dtors, `-4` thunks, the
+  The unit's linkonce tail (0x81126c0-0x8112d80: render manager tcf, inline dtors, `-4` thunks, the
   `CNvQueue<NvVideoIpcPacket>` ctor/dtor and `CNvWorkerThread<NvVideoIpcPacket, 32>` D1/D0) matches as plain C
   functions plus templates (`nv_render_mgr_thunks.cc`, `nv_video_ipc_queue.cc`, `nv_video_ipc_dtors.cc`).
   `nv_video_ipc_thread_ctor.cc` (`CNvVideoIpcThread` C2/C1 0x810f420/0x810fa40) matched with `NvVideoIpcCfg::Copy(o)`
@@ -890,7 +889,7 @@ they wait for a separate agent with a fresh approach.
   (`nv_ac3_hdr_parse.cc`) stores its last bitfield, `lfeon`, as a mask through an `unsigned *` cast of the word.
 - NV source G (vtable 0x82b02ac, `nv_src_g*.cc`, `nv_dmx_src_c.cc`): a `__attribute__((may_alias))` int field keeps a
   load outside a split 64-bit store where file-wide `-fno-strict-aliasing` breaks the NvPtr releases. **Hard-parked.** Rounds h2, h4, h6, h7, h8, h10. `FUN_080fd3e0`
-  (seek to time, `src/io-media-nvidia/park/nv_src_g_seek.cc`, asm-free, 83 halfwords, 18 normalized): the NvPtr
+  (seek to time, `src/io-media-nvidia/park/nv_src_g_seek.cc`, asm-free, 83 halfwords, 14 normalized with `x350` as a union member): the NvPtr
   conversion operator in the wait loops and an inline `ms * 10000` helper give the original frame, spills and pairs.
   Left: the reload registers of `this + 0x33c` (r6 and r7 in the two arms, ours r1 twice, which also overwrites the
   copy of `t2`'s high word the original still adds from r1) and a second reload of that slot before the `x35c` load.
@@ -907,144 +906,6 @@ they wait for a separate agent with a fresh approach.
   element a user-declared empty destructor to keep the `_Destroy` loop; the iterator `operator+` takes `const int &`
   (the extra `secondChild` copy); a virtual whose result is ignored returns `void`. Export through a free function
   with an `__asm__` label that calls the inline member.
-- `FUN_080aa8c0` (CD CAM READ(10), `src/io-media-nvidia/park/cd_read10.c`, 191 of 448 halfwords, 122
-  register-normalized lines with `be = SWAP32(lba)` after the `cdb[0]`/`cdb[1]` stores (from 285/142; 142 from 154 with `if (r == 0 || !d->retry_once) continue;`): the block layout and the twelve address spill slots now match. The sense
-  switch has an explicit `case 0` (the original's 4-entry jump table), the error callback test is
-  `__builtin_expect(cb != 0, 0)` (no-callback trace falls through), and that brought GCSE's hash table to 63 buckets,
-  which orders the `p + 64`..`p + 105` slots like the original (C-BYTE-MATCH.md). Left: the preheader schedule (the
-  original computes `p + 124` into r13 and `p + 60` into r10 last, keeps `p` in r14, and shifts `lba << 24` through r0),
-  and the on_err arguments (the original builds `p + 125` and `p + 114` from `p` each; ours derives one from the
-  other, also with the bytes read into locals first). Natural CDB order, `dlen` before `cdb_len`, `goto` to a shared
-  `return`, the expect on `r == 0` or the trace guard and dropping `-fno-thread-jumps` don't help; nor does an
-  `int` on_err slot. Copies of `d`, `lba` or both after the locals (`atapi_send_cmd.c`'s rotation) give the same
-  code: the slots already match and cse folds the copies.
-  The two success returns reached through labels at the loop end or after the loop (288-295) do not help, nor
-  do the `break`s as `goto out;` (287), the retry exit as `if (r != 0 && d->retry_once) { ...; break; }` (285),
-  an `else` arm for the no-callback trace (287) or dropping `case 0` (343, shorter).
-  READ CD's error arms (`if (cb != 0) on_err; else trace`, reading `d->err_cb->cb` again for `this`), with the
-  `r == 0` return jumping to a label at the trace arm's `return 0x8000000a`, give the original's tail. That
-  includes the shared constant load and the `err_cb`/`cb` loads in r4/r3. They also move the spill slots
-  (281 halfwords, 156 normalized instructions against 115). `be` computed before the loop (301),
-  `do { } while (1)` (285), the two swaps in the other order (288) and `if (single) *count = 1;` (228 halfwords
-  but 172 normalized; the original stores `*count` unconditionally) don't help.
-  A single-line move sweep found the `be` move; on it `cdb[6] = c` right after `cdb_len` gives 185 halfwords
-  but 142 lines (then `flags` after `cdb[1]`, 184/146), not kept. The rest of the sweep (moves of `continue`
-  or `break` aside, which change the code) and a frame-done sweep moved nothing. Two-line moves and statement swaps
-  scored on halfwords and normalized lines together give 189-190 only with 101-116 lines. The GCSE table size isn't
-  behind the preheader schedule: dead-cycle padding (other table sizes) gets 184 at best (96 lines), and
-  pseudo-number shifts change nothing.
-  Its 63 buckets (248-255 insns) are the best table size: dead-cycle padding from 251 to 297 insns gives 196
-  halfwords at every larger size. The single-line move sweep's halfword gains (185/127, 188/99) all keep 249
-  insns, so they are not bucket shifts; 188 moves `d->single = 0` into the success arm (wrong code).
-- `FUN_080aac40` (CD CAM READ CD, `src/io-media-nvidia/park/cd_readcd.c`, 30 halfwords, all in the first block;
-  on_err as an `int` slot took it from 95, the error arms as `else if (cb != 0) on_err; else trace` from 88: the
-  trace init then stores `x4` from the guard byte as the original does): the byte stores go in the original's order with the CDB in index order but `cdb[9]` third
-  (as in READ(10)). Left: the original copies `p` to r8 early and builds every `p + N` from r8 (`p + 96` into r4 itself),
-  ours from the incoming r4; and the sense key's `& 15` goes through a register (`mov #15,r6; and r6,r0`). memset
-  sizes, struct-copy zeroing, casts, sense-key spellings (an `unsigned char` local, `unsigned char` callee
-  parameters, `char sense[]`), a `cb` local, a `pt` or `cdb` pointer local and the memset after the swaps don't help.
-  Why ours uses r4: no pseudo gets r4 in greg, so postreload deletes the call's `mov r8,r4` (r4 still holds `p`),
-  insn 3 (`r8 = r4`) gets no REG_DEAD, r4 stays live over the whole block, regrename can't pick it and cprop then
-  turns every `r8` use into `r4`. The original kept that `mov r8,r4`, so some block-0 pseudo had r4 in greg.
-  Pinning `l`, `be` or `c` to r4 and a `d = d0` copy of the parameter make it worse. A copy with only
-  `cdb[0]` stored through the parameter, and the call argument rebuilt from `&d->pt.cdb[0]`, give the same code.
-  Direct returns per arm, r0 pins on `r` or the sense key, the error callback as a `goto` tail (100), a
-  non-`const` `d` (121), `cdb[0]` through a pointer local (111-122), SWAP24/SWAP32 or `dlen` computed after the
-  first CDB stores (114-131) and a `memset` call (88) do not give a block-0 pseudo r4; nor do a `d0` parameter
-  with `d = d0` and `cdb[0]` stored through `d0` or a `d0->pt.cdb` local (121-135), `cdb[0]` through a
-  `(char *)d + 96` cast (111) or stored right after the `memset` (120).
-  `cdb[0]` through an r4-pinned pointer (with or without an asm launder, 111-112) or an r4-pinned copy of `d` (88)
-  don't either.
-  Empty-asm dummy chains in r0-r7 over every statement pair up to 8 apart give 85 at best (all inside the
-  no-callback trace arm), the source as C++ stays at 88, and the sense bytes read into locals in any order
-  (`int`, `unsigned`, `unsigned char`) give 88-90.
-  On the 58 draft: an `asm volatile` with an input operand before the call (it clears postreload's cselib table)
-  keeps `mov r8,r4` and gives the original's r8 bases (diagnosis only, 173 overall); an `ASM_INPUT` `asm volatile("")`
-  doesn't. Unpinned and r0-r4-pinned dummy chains, the source as C++, `d0` copies, a `dlen` local, `lba -= 150`,
-  the call inside the test and expects on either test stay at 58 or worse. So does a 40-flag sweep. The CDB
-  build as an inline helper shared with READ(10) (`cd_cdb12(d, op, b1, lba - 150, n, len)`, with or without the
-  send call inside) gives 97, and the same helper taking `&d->pt` gives 143.
-  Call forms that hide `d` all fold back to the same code (58): `(char *)&d->pt - 60`, `&d->pt.cdb[0] - 96`,
-  `&d->vt`, an `unsigned long` cast, a `void *` parameter, a one-pointer struct passed by value (set early or
-  right before the call), a `const` function-pointer local, a varargs or unprototyped declaration. Every single
-  statement moved to every slot of the body stays at 56 or worse (`cdb[0]`/`cdb[1]` after `cdb[5]`, 56, still
-  without the `mov r8,r4`). The call written into both arms of an `if (n)`/`if (buf)` (so that a label clears
-  cselib before it) is merged by crossjumping but leaves the test and gives 169. The original's postreload must
-  have seen a write to r4 between insn 3 and the call; local-alloc hands r4 out only after r1, r2, r3, r7, r6 and
-  r5 (`REG_ALLOC_ORDER`), so a block-0 pseudo would need six live neighbours there.
-  q3.3's `reload_cse_noop_set_p` has no `cselib_reg_set_mode` check (3.4 has it, which would keep any move back
-  into a never-set argument register), and the binary has ~26 other blocks where q3.3's deletion shows, so the
-  compiler is right. The block's only reload is the `#24` shift count of SWAP32 (`Using reg 1`); with r1-r3 and
-  r5-r7 busy there it would land in r4 and clobber it. No single or two-line move (991 variants, checked by
-  `-dg -dl` for a reload or local-alloc pick of r4) puts one there in the first block, two-line moves and
-  swaps scored on both measures stay at 57-58, and 1-40 dummy locals at every slot (pseudo-number shifts) and 20
-  single flags change nothing. GCSE's PRE makes one pseudo here, for bb 5/6 (not block 0), so its table size has
-  no say in block 0.
-- `FUN_080aae40` (CNvAtapiQnx command send/retry, `src/io-media-nvidia/park/atapi_send_cmd.c`, 86 of 544 halfwords,
-  17 normalized lines, with `clock_gettime(retry, &t0)` standing in for the original's knowledge that `ok == 0`
-  there; `if (!ok)` gives 271): the four spill slots follow GCSE's expression-table order of `self + 60/67/80/112`
-  (hash `(17619 + regno - 170 + offset - 80) % buckets` for `self + offset`; the original's order needs `self + 80`
-  in bucket 0-12). The original's `mov #1,r9` before the `now` clock call, the 1 that the trace init and
-  `timed_out` stores use, is `ok = 1;` after the `result != 1` return (ours otherwise reuses the loaded `result`
-  for every later 1). With it the draft takes `self` as the parameter itself (regno 159, no `self0` copy), which
-  needs 83 buckets (328-335 insns); the natural spellings get there: `good = self->status != 1; good &= 1; if
-  (!good)`, `while (failed) { ... }` and `while (NV_FAILED(load(...))) { ... }` (325), plus a `clk(id, &t, msg)`
-  inline for the first four `if (clock_gettime(...) == -1) puts(...)` (+1 insn each, code unchanged; through it the
-  `t1` and `now` calls keep `&t1`/`&now` in a register over the call, so those two stay written out). Left: the
-  `iov` base and the 52 constant in r12/r6 against the original's r11/r9, `cmp/pl` before `add #8,r15`, the
-  guard and the first trace init's `level` store, and the second trace init's store order. Previous draft (96/25,
-  79 buckets with a `self0` copy): `if (!((good = self->status != 1) & 1))`, `if ((ok = r == 0) & good)`, the
-  `do`/`for (;;)` loops. Single and two-line move sweeps of that draft found nothing. Older (110 halfwords,
-  from 147/40 register-normalized lines and 181/~46): the open-retry loop is `int failed = 1; while (failed) { ...; if (fd
-  != -1) { t1 and timeout check; failed = 0; } else trace; }`, which gives the original's never-threaded `mov #1,r2;
-  tst; bf` back edge and its exit straight to the status test (C-BYTE-MATCH.md). With it `retry` is declared in the
-  outer loop body before `if (ok <= 0)` (168), `n = 3` goes before the `iov[2]` stores (159), and `-fno-force-mem`
-  puts the four spill slots back in the original's order (150, `-fno-strict-aliasing` 147). Left: the status test
-  after the retry block (the `negc`/`and #1` value test, below), the retry counter (the original starts it from
-  ok's register, `mov r9,r4` for clock id 0; ours zeroes r11; `ok` as the counter gives 164), the final `mov
-  #1,r9` for `timed_out` and the trace-init store order. `ok = 1` in the success arm with the status test as `ok &
-  good`, `!((st != 1) & ok)` or `!failed & ...` (293-436) and moves of every statement don't help.
-  Now 110 halfwords (50 normalized lines): the status test after the retry block as `good = self->status != 1;
-  good &= 1; if (!good) return 0;` gives the original's `negc`/`and #1`/`tst` (one statement `(... != 1) & 1`
-  folds the `and`, 122), and `int retry = ok;` starts the counter from ok's register and gives the final `mov
-  #1,r9` (alone on the 147 draft: 140 halfwords, 38 lines). Left: the extra `good` statement swaps the four
-  spill slots again (`r0` offsets 88/80/92/84 against 80/88/84/92), `result` held in r9 for `cmp/eq #1` (the
-  original loads it into r0, so cse doesn't reuse it for `timed_out = 1`), the clock id `mov r9,r4`
-  (`clock_gettime(retry, ...)` gives it, 109, not kept) and the trace-init store order. `!(result == 1)`,
-  `result - 1`, `unsigned result`, an empty then-arm and an expect on that test stay at 110; `ok`/`good` order,
-  `retry = ok` inside the `if`, `if (!ok)`/`ok == 0` (250-282) and a single-line move sweep of the 110 and 122
-  drafts don't help.
-  Older notes (181 draft): the hoisted `this + 60/67/80/112` spill slots now match.
-  The parameter is `self0`, copied to `self` after `int n, ok, good, r;` at the top, which moves `self`'s pseudo
-  from 159 to 170 and rotates the GCSE buckets (C-BYTE-MATCH.md). Also `int` for `FUN_080ab280` (`cd_sense.c`
-  returns `int`), `r = devctlv(...); good = ...; ok = r == 0;`, `abort()` before `timed_out = 1` and the bail-out
-  trace before its `timed_out = 1`. Left: the status test after the retry block (below), the original's
-  `mov #1,r9` for the final `timed_out` (ours reuses `result`'s register) and the p+64/p+60 r11/r12 pair.
-  Older notes: the original keeps `clock_gettime` in r14 throughout, spills other `this` fields (frame 96
-  vs 92), builds `ok && status == 1` branch-free with movt/and, tests `load()` with `shld -31` and leaves a constant
-  test on the retry back-edge. `ok = ... == 0`, `if (ok <= 0)`, a do/while retry and a `good` local got it from 374
-  lines; `&` and other status tests don't help. A `_Bool NV_FAILED` inline on `load()` in the retry loop gives the
-  `mov #-31,r9` / `shld` test and the 96-byte frame, and `__builtin_expect(..., 1)` on the timeout test brings it to
-  217 halfwords; left: the original keeps `clock_gettime` in r14 for the whole function where ours keeps `usleep`.
-  Now `if (ok & good)` (234 halfwords but 70 register-normalized instructions, from 77): the original's
-  `movt`/`movt`/`and` on the first test. Read off the original since: the status test after the retry block is
-  `negc; and #1; tst`, which q3.3 gives for `if (st != 1 && ok > 0) return 3;` right after an `ok <= 0` branch that
-  returns (cse folds the known `ok > 0` to 1), yet here the retry block rejoins that test (`bra` back); and the retry
-  counter starts from ok's register (`mov r9,r4` for clock id 0, `add #1,r9`), so the original knows `ok == 0` there.
-  `status != 1 && ok > 0` (with and without `ok = 1` after the retry), `while (ok <= 0)`, `if (!ok)`, `_Bool`/`unsigned
-  char` flags and `!`/`& 1`/`^ 1` spellings of the status test don't give it. On the new draft `good = ...; if
-  (good)`, `(status == 1) & 1`, `!(status != 1)`, an expect on it and `&&`/`||` forms with `ok`, with and without `ok =
-  1` in the retry loop, don't either.
-  The `and #1` means one operand of a bitwise `&` with the `!=` value was a known constant 1 by cse: `good =
-  status != 1; if (!(ok & good))` gives the `negc` but tests `ok` in r10 (265); `!(ok & (status != 1))` (367),
-  the same with `ok = 1` after the retry block (324) and `((status != 1) & 1) == 0` (181, folded) don't.
-  Exits reached through labels at the loop end (`continue; tmo1: ...` for the reopen timeout 180, the other
-  exits 181) and shared tails after the loop (181-307) leave the register cascade from +0x3a as is. The status
-  test written into both arms of `ok <= 0` (`if (status == 1) return 0;` after the retry block and `else if
-  (status == 1)`/`else if (good)`, or an `ok > 0` arm first) gives 213-322.
-  Empty-asm dummies pinned to r8-r14 over every statement pair up to the `devctlv` call (for the r11/r12 pair)
-  stay at 181 or worse.
-  Dummies pinned to r0-r7 over the whole body (pairs up to 8 statements apart) stay at 181 too.
 - Format table (`nv_tab.h`, the object at 0x08380fc0: 32 28-byte slots from +8, lock at 0x39c, `T12` list at 0x388
   with its lock at 0x394).
 - 0x80b63a0-0x80ba1c0 are Harman's `nv_uni` constructors (C2/C1 pairs over `basic_string<unsigned short>`, SjLj,
@@ -1290,7 +1151,7 @@ they wait for a separate agent with a fresh approach.
   failure block, gives the original's frame, m@0, n@32, f@68, at 76; left, the original saves r8-r14 where ours
   saves r8-r12: two more pseudos live across the first send, and regrename then uses r8/r9 for the second
   block's `client`/`handle` loads; m8: `n` or `f` as an initializer list, 108 and 91). `park/nvma_rm_sys_alloc.cc` is a
-  clean rewrite at 63: `size` is unsigned, both failures share `ret = 0` and the offset and size are 32-bit pairs; that gives the
+  clean rewrite at 57 (a `volatile` limit, no expect on the second failure): `size` is unsigned, both failures share `ret = 0` and the offset and size are 32-bit pairs; that gives the
   original's blocks and sizes. A 64-bit local that lives across the first send (there a zero) gives the r8-r14 save set; what
   it holds in the original is open. In `FUN_081504e0`
   `m.size` stored through `p = &m` gives the `@(24,r11)` stores and `if (!(d->flags & 2)) { second send }` the
@@ -1307,8 +1168,9 @@ they wait for a separate agent with a fresh approach.
   written as inline asm with `.short 0x0163`/`.short 0x0173` because build.sh assembles for plain SH-4. Ops pointers
   whose result is ignored return `void`; `b | (a << 16)` operand order matters.
 - Parked in `park/`:
-  **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9, m10, m11. `FUN_0814c980` (`nvma_layer_create.cc`: `fmt` vs `h` spill; m4: plain stores for the two
-  `__typeof__` pointer stores 58-60).
+  **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9, m10, m11. `FUN_0814c980` (`nvma_layer_create.cc`, 57, normalized 29, now without
+  asm: only registers and store order from the `cfg` fill to `layer_open`. A search over all three store groups with union fields and
+  callee types stops there, with strict aliasing too).
 
 ## NVMA vmix, decoder RPC and RM memory (0x814db60 on)
 
@@ -1334,12 +1196,6 @@ they wait for a separate agent with a fresh approach.
   `d_082c53a3` (+0x18b/+0x1b5 query/program param tables, +0x1c9 lock, +0x1d9 closed flag). 64-bit zero pairs come
   from a `long long` field or union; `{0}` plus an explicit field store; struct copies to load both words before
   storing.
-- `FUN_08157640` (`park/nvdsp_call_free.cc`, 99 of 592, normalized 15, block structure exact): the 87 before had the unlock
-  of the first `case 13` in the wrong arm. One more reference to `cmd` (8, an asm placeholder) gives 48 and the right registers for
-  `cmd` and the client; op copies, casts and an inline store of `q.cmd` add none. Left is one swap, `cmd` in r8 and the client in r9
-  (ours the other way), and what follows from it. The client variable is shared by all four lookups and the last loop, or the
-  copies of the lookup result go away; that gives it priority 716 against `cmd`'s 399 (7 references). Ruled out: every other sharing
-  of the client and handle variables, the lookup in the condition or tested before the copy, helpers per case, `int cmd`, extra or split cases.
 - `FUN_081596e0`'s reply check keeps `ev | low` in a
   variable and ORs `0x80`/`0x40` at each use; `0x80 | ev | low` in a variable sets r12 before the `m->id` load. The map
   entry's start/end are `char *` (as `unsigned` the stores schedule differently); a `const` length parameter keeps regmove from adding into it.
@@ -1367,21 +1223,20 @@ they wait for a separate agent with a fresh approach.
 - q3.3 C++; ring and pushbuffer files add `-fno-strict-aliasing`. Callee return types change register choice
   (`FUN_0815c860`, `FUN_0815d4e0` matched only with the right `int`/`void` callees). Overlay coefficients are written
   inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store.
-- `FUN_0815e100` (`park/nvma_obj8_pulldown.cc`, 3:2 pulldown detection): 13, normalized 0. Only registers of the first
-  "back to video" loop and of the zero before it differ: the original has zero r7, pointer r4, index r3, value r7,
-  bound r2 (the second loop's registers), ours r5, r7, r6, r2, r4. Lever: function-scope `z` (zero before the first loop,
-  the stored 1 in the second), separate function-scope indexes, the run flag cleared next to `phase` (gives its reload).
-  Ruled out: one index for both loops (drops the second
-  loop's `mov #0,r3`), the 1 through `z` in the first loop too (17), a shared element pointer or bound, a 64-bit,
-  `unsigned` or `bool` zero, `while`/`do`, `<= 1`, `short`/`long` indexes, inline helpers and their parameter types,
-  callee return types, `unsigned long` fields, a `bool` state, strict aliasing.
+- `FUN_0815e100` (`park/nvma_obj8_pulldown.cc`, 3:2 pulldown detection): 23, normalized 0. `phase` is `volatile`; all
+  general registers match. Only `d` differs: the quotient (fr6) and its copy (fr0) both live, and gcse replaces every use
+  with the quotient. cse2 then puts the copy back along its paths from the division: in the original only in the first arm,
+  ours also in the film-off arm. So the original's path stops before `d < 0.01` there (a second use of the label after the
+  `low == 0.0` fix or of the `else` label, gone by the end). With the switch before the film-off arm (expect 0) `d` is
+  right but the regrename order of the rest is not. Ruled out: loop forms and `do/while (0)` wraps of both arms,
+  helpers for the zero fix and the reset, a second copy of `d` at each place, every single `-fno-` flag.
 - `FUN_0815d020` (`park/nvma_obj8_create.cc`, object 8 create, 186 of 512, right size): the tail copies the parameters,
   not the fields, the caps test is a `switch` whose `default` returns. Left are the two layout arms (store order and
   registers of the rectangle and plane sizes). `mb_size` is `pitch * w` in the original too.
-- Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`, 38, normalized 21: only the first block differs. The
-  original loads the offset's high word (r11) after the length sum and copies it to r7 and r9; ours loads both words together. Passing
-  `off` instead of `base` gives 24 but the wrong value; 3000 spellings and orders of the mask, difference and rounding none; the rename order says the high word is copied after
-  the length is complete, while the masked low word is already in r8), `FUN_0815cac0`
+- Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`, 14, normalized 4: `nv_mmap` is `pure`, which gives the stack
+  pointer its own copy. The original computes the mask, difference and sum first and only then copies the high word to r7 and r9; ours copies
+  it before the difference. Ruled out in over 1,000 forms: the length from the low word first, a saved low word, struct or union words,
+  separate word parameters, two 64-bit variables, inline align helpers, `end - base`), `FUN_0815cac0`
   (`nv_rm_mmap.cc`, 47, normalized 7: one more callee-saved register, so `sprintf` and `shm_open` get separate ones; own result or name
   variables, the fifth register is a value live from the entry to the last call, which with an asm placeholder gives 21; `prot` and `sfd` placement, `switch` or `if` on the flags and helpers none; `nv_rm_map_add.cc` took `long`
   `start`/`end` fields for its store interleave).
@@ -1396,7 +1251,9 @@ they wait for a separate agent with a fresh approach.
   inline as the last argument, so `&order` and `n - 4` are computed before that call. Parked:
   `FUN_0816c220` (`park/nv_spy_run.cc`, `-fno-strict-aliasing`, 35 of 288, normalized 0): only registers differ. The
   original gives the `recv` address r14 and `memcpy` r13, ours the reverse, and the later picks follow. The two message copies are inline
-  helpers over the buffer. Ruled out (about 10000 variants): forms of the command call, the helpers, the sign test, the loop and the arms, return types.
+  helpers over the buffer. Ruled out (about 11000 variants): forms of the command call, the helpers, the sign test, the loop and the arms, return types.
+  The `memcpy` address (rank 31) would pass `recv` (50) if the success arm had probability 0.16 or more, ours has 0.10; no expect,
+  `static` getter, loop or exit form gives it.
   `CNvSpyServerThread` (`nv_spy_server_thread.cc`): the serializer member derives virtually from its
   interface, which takes the alias set from every `this->` access, and the interface's inline destructor is virtual.
   The SjLj thread and diag-info handlers (`nv_spy_thread_info.cc`, `nv_spy_diag_info.cc`) need the reply behind a
@@ -1431,27 +1288,7 @@ they wait for a separate agent with a fresh approach.
   (`-fno-loop-optimize` hoists the lock's instead), and the seconds are an `unsigned long` local, `ts.tv_sec = sec;
   ts.tv_nsec = (next - sec * 1000) * 1000000;`.
 - `nv_spy_listener_ctor.cc` (`FUN_08168ba0`/`FUN_08168de0`, LSDA `0x0837c57e`): `m_targetA`, `m_targetB`, `unsigned char m_addr[5]`, and `unsigned long m_port` are direct members initialized in the ctor body (`m_targetA = 0; m_targetB = 0; m_port = 0; memset(m_addr, 0, 5);`, matching `nv_spy_params.cc`), not an `NvSpyStats` sub-object; `NvSpyRect::h` and `NvSpyMode::on`/`paused` are `long` (strict aliasing separates them from the `int` fields).
-- Parked: **Hard-parked.** Rounds m7, m8, m9, m10, m11, m12, hp2, hp6, hp10, hp20, hp29, hp33. `FUN_081608c0` (`park/nvma_ring_term.cc`, 17 of 144: 2000 combinations of `put`/`n` reads in the reserve arm, at the head and in the test stay at 17; m12: the busy wait as `goto test; body: wait(); test: if
-  (busy) goto body;` puts its block before the test's, which fits every regrename pick (rnsim); left only the
-  reserve arm's own `put` load and the 4-byte pool shift it causes. Before m12: the first wait loop calls through `nvma_ops_obj.wait`
-  (`@(0,rN)`), the second through `nvma_ring_ops_obj.wait`; left: the busy loop's registers and the reserve arm reloading `put` into r3 and jumping past the loop head's load; Ghidra's
-  `if (!(put & 15)) goto load; reserve; put = r->put; while (put & 15) {...; load: put = r->put; }`, `while`,
-  `for` with a `put` local, and `% 16` forms give 26-109; the goto form makes the first wait loop multiple-entry, so loop.c skips it, and Ghidra's single-entry `if (get != put) do {...} while (get != put)` hoists both 0x1fc and the ops address (32) where the original hoists only 0x1fc with its back edge on that load; busy-loop forms, a volatile pointer and a function-pointer local give 23 or worse. m7: in ours the busy loop is
-  "ignored due to multiple entry points" (`-dL`), and all its registers are r1 before regrename, so its r9/r6/r0/r10
-  in the original are regrename's tick order, set by the insns renamed before it: the reserve arm's extra
-  `mov.l @(20,r8),r3; mov r3,r0` is the likely cause, so the busy loop should follow once that arm matches. A
-  `goto test` into the loop with the arm's own `p = r->put` (local `p`, 23) crossjumps the arm's load into the
-  head's, since both get r3 then r0; the original's head loads r0 then copies to r3. `goto retry` around the busy
-  loop, nested `for`/`do while (0)` forms and a pointer local for `dev`, `busy`, `ops` or the handle all stay 23; m8: rotated `while` forms 88, a `p = r->put` local per iteration 23-50, and the
-  reserve arm with its own copy of the test jumping into the body 82-99; the generic sweep stays at 23; m9: the busy
-  and fifo addresses from a hard-register `0x1fc`/`0x200`/`0x2fc` constant 23-46, the plateau sweep with `nothrow`,
-  hard-register copies and member offsets stays 23; m10: each `if` arm behind a label after the body, 23; m12, with
-  the new busy loop: `while`/`for` pad loops 40-107, a `put`/`p` local loaded in the arm with `goto` into the test or
-  body 83-107, and `void` reserve 64 (frame slot); hp2: the original's loop head loads `put` into r0 and copies it
-  to r3, the arm loads r3 and copies to r0, so the two test copies were different RTL before crossjumping kept only
-  `and`/`tst`/`bt` shared; an arm with its own test jumping to the body or to `done`, a `p` local per copy, a
-  `t`/`p` pair in the head and a duplicated `while` are 53-103, `out/wip/unpark-hp2/ring_term_variants.txt`). hp10: in the head the loaded pseudo dies in the `and` and a copy carries `put` into the body (load r0, copy r3), so the original's RTL had two pseudos where cse leaves ours one; an arm with its own `p = r->put` and `goto` into the test, with `__builtin_expect(p & 15, 1)` or a `!(p & 15)` goto, keeps the layout (17) but both copies load r3 and crossjump whole; `t = r->put; p = t` and `while`/`for` forms 17-107. hp20: a `for` with a `p = r->put` test local, a body-local `p`, `if (...) do ... while`, `% 16`, the pad loop inside the reserve arm and a `put` local reloaded per iteration are 87-107. hp29: the matched `nvma_ring_reserve.cc` pad loop (`put` reloaded after the store) 44, `while ((put = r->put) & 15)`, `for (;;)` with a `t` local, `r->put % 16`, `while`/`do` inside the reserve arm 38-107; `volatile` hw fields and a `void` reserve (as the matched siblings), every single `-f` flag and virtual bases on `nvma_dev`/`nvma_hw` stay 17. No form loads the head's `put` into the `and` register first. hp33: `rno.py` reproduces all 23 regrename picks and none differs from the original, so only the pre-rename head (load into r0, copy to r3) and the arm's extra load are left; `(put = r->put) & 15` as the loop test with and without the arm's own load and `goto` into the test, and a separate test temporary `t` set in both the head and the arm are 88-107.
-  `nv_spy_listener_run.cc` (CNvSpyRequestListenerThread ThreadProc
+- `nv_spy_listener_run.cc` (CNvSpyRequestListenerThread ThreadProc
   0x8169800, LSDA 0x837c5c0) needed `erase` behind an inline helper (compiled before ThreadProc, so nothrow: no
   call-site store), the client test as `if (client) {...} else`, `void *t = new ...` before `push_back`, an enum
   `type` with an `int` thread field for the packet's zero-store order, and the trace object built by placement-new
@@ -1806,6 +1643,10 @@ they wait for a separate agent with a fresh approach.
   hp12 (ld.py 282/162 to 251/117 by three `__builtin_expect`s): a walking `int *lp = level` for the trailing ones
   (stepped in the `for` header or at the end of the body) gives the same object; loop.c folds it into the `level[i]`
   giv. `15 > prefix ?` for the clamp is the same code.
+  The run_before clamp is `zeros > 6 ? 6 : zeros - 1` in the original (same instructions and order; the draft has `min(zeros, 7) - 1`), but it
+  scores 254 against 185 because `zeros` then gets r14 and `p` loses it; the original keeps `zeros` at @140. Ruled out with that clamp: an
+  inline run_before helper (pointer, reference or returned run), `last` against `total - 1`, declaration orders. `pure` on `FUN_081dad20` scores 143 but
+  drops the pointer recompute the original has in the `run[i]++` loop.
   neon4 (378/512 -> 185/528, zero `__builtin_expect`s, exact 164B frame and all 9 stack slots `@0x80..@0xa0`):
   inline `fr_min(prefix, 15)` matches the entire `level` loop body instruction-for-instruction (100+ halfwords),
   `if (a > (3 << (sl - 1))) { if (sl < 6) sl++; }` matches the branch + if-converted increment, natural `if ((code & 1) == 0)`
@@ -1961,7 +1802,8 @@ they wait for a separate agent with a fresh approach.
   combinations of loop variable scopes and `blk` store orders. `px = ...; blk->x = px;` in the last loop and `h` before `y` in the
   direct 8x8 arm only move reload's register rotation and may stand for something else.
 - Parked **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `park/nv_h264_decode_c_start.cc` (`FUN_081e6360`, picture start: PPS copy with the slice-group ids,
-  slice header copy, field geometry, the free-picture wait, plane pointers and structure): 45 of 416 halfwords,
+  slice header copy, field geometry, the free-picture wait, plane pointers and structure): 40 of 416 halfwords (one
+  union field among the plane pointers),
   size, flow and pool match. What placed it: `b0` read back from the info struct (`info.c`, the original reloads it
   from sp+8), `int` returns for `SetSlice`, `SetPic` and `Mode` (`Reset` now `void`: 48 to 45), `h << 4`/`h << 3` in their own locals,
   `int pw = d->w * h; int ws = d->w << 4; d->pwh = pw;` (the `pwh` store after the shift orders the rename chains
@@ -1977,8 +1819,9 @@ they wait for a separate agent with a fresh approach.
 - Parked: `park/nv_h264_implicit_wp.cc` (`FUN_081e5800`, implicit weighted-prediction weights), clean C++ in the shapes of the
   matched `nv_h264_direct_temporal.cc`: hw 107, norm 5, flow and size equal. Only a register rotation is left: the original has
   `cur` r10, `par` r11, `ref` r12; ours allocates `ref` first (priority 60000/58 against 122304/128 and 120108/143). A
-  `__builtin_expect` on the scaled arm flips it, so the original predicts that arm at about 0.6 (ours 0.08). Predicates,
-  early-return helpers and `bool IsLong` don't reach it.
+  `__builtin_expect` on the scaled arm puts `ref` last but swaps `cur` and `par`, so the original predicts that arm below 0.9 and above
+  ours. Predicates, early-return helpers, `bool IsLong` and an expect on each of the three tests don't reach it; a `short tx` is 65
+  but adds an `exts.w`, `-fno-rerun-cse-after-loop` 58.
 - `nv_h264_pred_mv.cc` (motion-vector prediction with the 16x8/8x16 rules): separate neighbour locals (a `{n, x,
   y, mv, ref}` struct per neighbour lets cse address `C.ref` and `C.mv` from `&B.ref`), element-wise `out` copies,
   and the `w == h` call first as its own then-arm, the four rules and the shared call in the `else`.
@@ -2238,12 +2081,14 @@ they wait for a separate agent with a fresh approach.
   `<< 3` count swap r1 and r2 (the count's reload register would have to be the temporary's), which also moves its last
   shift; in the chroma loop `i` and the `dc` giv swap r11 and r12 (priorities 657 against 699). Ruled out: every order and
   split of `x`, `y` and the header bytes, `x`/`y`/`k` shared by both loops, forms of the chroma index expressions,
-  orders of `q` and `bx`, a function-scope or unsigned `i` (23), `j = c * 4`, a `dc` pointer, `!= 4`.
+  orders of `q` and `bx`, a function-scope or unsigned `i` (23), `j = c * 4`, a `dc` pointer, `!= 4`, pairs of expects.
 - Parked `park/nv_vp1_dec_x.cc` (`dec_x`, 0x82517a0, packs the 28/36-byte luma and chroma descriptors and the residual
   blocks; 81 of 1360 halfwords, no asm). Levers: `int w`, `h` and `f92` (their loads must not conflict with the `short`
   stores), `dec_b`'s flat `dc[8]`, `qp[3]` and its `if (mb->dc[i])` arm order, `put4` offsets as their own local, `q->fl = 3`
   between the two steps of `e`. Left: the start of the second descriptor loop (the `e` loads against the `fl` store), and
-  in the 4x4 loop the registers of `j`, `y` and the `j * 32` giv: `d0` prefers r8, which keeps `y` and `j` off it.
+  in the 4x4 loop the registers of `j`, `y` and the `j * 32` giv: `d0` prefers r8, which keeps `y` and `j` off it
+  (the preference comes from its load through `&p`, which local allocation puts in r8; `d` first, a later copy and an inline wrapper for
+  `get` don't move it).
   Ruled out: `d0`/`d`/`q0`/`q` declarations and types, load and mask orders of `x` and `y`, loop bounds, a `slot` member.
 - `nv_vp1_dxva2_open.cc` (`FUN_0824e180`, fills packed `DXVA_PicParams_H264`): matched by keeping the `r0` `"=z"` tie
   on a fresh `hp_src *s_ = src;` copy *after* the `r2`-pinned `vt_ = *(void ***)src;` load inside the non-field
@@ -2407,6 +2252,7 @@ they wait for a separate agent with a fresh approach.
   `CNvNetDirectoryFindEntry &` per iteration, `(&entries[0] + i)`, `(i + &entries[0])` and a byte-offset cast give the
   same RTL (373); an `attr` local is 924 and a memory clobber before the test 374.
   hp12: dropping the `r` launder, 434 to 422 ld.py lines (raw, not the -n count).
+  Greedy sweep: `bool fileCount` in `NvEnumRequest` gives 363 against 402 of 1664; probably a scheduling hint only, the real type is not shown.
 - `nv_netdir_enum_recursive.cc` (0x8238200, the recursive `EnumDirectory`): `char_traits<unsigned short>` inline
   specializations, `path != e.name`, and the first call's test as `if (__builtin_expect(r >= 0, 0)) i = 0; else
   return r;`. Regrename takes chains in reverse closing order, and `i = 0; if (r < 0) return r;` puts the reload of

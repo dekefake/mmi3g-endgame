@@ -20,18 +20,16 @@ struct nvma_ring {
     int max;
     int end;
     int put;
-    unsigned int *buf;
+    union {
+        unsigned int *buf;
+        unsigned int buf_addr;
+    };
     unsigned char flush;
     char pad1d[32 - 29];
     int mem;
     unsigned long long fence_cur;
     unsigned long long fence;
 };
-
-struct nvma_ring_ops {
-    void (*wait)(int handle);
-};
-extern nvma_ring_ops nvma_ring_ops_obj __asm__("d_082c5438");
 
 struct nvma_ops {
     void *pad0[16];
@@ -49,19 +47,25 @@ void nvma_ring_term(nvma_ring *r)
     int put = r->put;
     r->buf[put] = 0x70000000;
     r->put = ++put;
-    if (put & 15)
+    if (__builtin_expect((put & 15) != 0, 0)) {
         nvma_ring_reserve(r, 16 - (put & 15));
-again:
-    if (r->put & 15) {
-        r->buf[r->put++] = 0x10000000;
-        goto again;
+        if (r->put & 15)
+            goto pad;
+        goto done;
     }
+    goto check;
+pad:
+    r->buf[r->put++] = 0x10000000;
+check:
+    if (__builtin_expect((r->put & 15) != 0, 1))
+        goto pad;
+done:
     nvma_ring_kick(r);
     while (r->dev->hw.get != r->dev->hw.put)
         nvma_ops_obj.wait(r->handle);
     goto test;
 body:
-    nvma_ring_ops_obj.wait(r->handle);
+    nvma_ops_obj.wait(r->handle);
 test:
     if (r->dev->busy)
         goto body;

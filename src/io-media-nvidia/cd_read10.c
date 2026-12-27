@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-thread-jumps */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c close=0x08045e10 devctl=0x08045690 memcpy=0x0804524c */
-#define SWAP32(x) ((((x) >> 24) & 0xff) | (((x) >> 8) & 0xff00) | (((x) & 0xff00) << 8) | ((x) << 24))
+#define SWAP32(x) ((((x) >> 24) & 0xff) | (((x) >> 8) & 0xff00) | (((x) & 0xff00) << 8) | (((x) & 0xff) << 24))
 #define SWAP24(x) ((((x) >> 16) & 0xff) | ((x) & 0xff00) | (((x) & 0xff) << 16))
 struct nv_trace {
     int x0;
@@ -44,7 +44,7 @@ static __inline__ struct nv_trace *nv_trace_get(void)
 
 struct drive_err_cb;
 struct drive_err_cb_vt {
-    void (*on_err)(struct drive_err_cb *cb, int read, int key, int asc, int ascq, int *res);
+    int (*on_err)(struct drive_err_cb *cb, int read, int key, int asc, int ascq, int *res);
 };
 struct drive_err_cb {
     struct drive_err_cb_vt *vt;
@@ -59,12 +59,24 @@ struct cd_drive_vt {
     int (*reset_cache)(struct cd_drive *d);
 };
 
+struct cd_cdb {
+    unsigned char op;
+    unsigned char flags;
+    unsigned int lba;
+    unsigned int count : 24;
+    unsigned char mode;
+} __attribute__((packed));
+
 struct cd_pt {
-    unsigned int flags;
+    union {
+        unsigned int flags;
+    };
     char x4[17];
     unsigned char cdb_len;
     char x16[10];
-    unsigned int dlen;
+    union {
+        unsigned int dlen;
+    };
     unsigned char cdb[12];
     int x48;
 };
@@ -118,32 +130,27 @@ int cd_send_passthru(struct cd_drive *d) __asm__("FUN_080aae40");
 
 int cd_read10(struct cd_drive *const d, unsigned int lba, unsigned int *count, char *buf)
 {
-    
+    unsigned int be, c;
+    struct cd_cdb *cdb;
     int r;
     int res;
 
     for (;;) {
-        unsigned int c;
         *count = d->single ? 1 : *count;
         __builtin_memset(&d->pt, 0, sizeof(d->pt));
+        cdb = (struct cd_cdb *)d->pt.cdb;
+        be = SWAP32(lba);
         c = SWAP24(*count);
         d->pt.cdb_len = 12;
         d->pt.dlen = *count << 11;
         d->pt.flags = 0x200040;
-        d->pt.cdb[0] = 0x28;
-        d->pt.cdb[1] = 0;
-        unsigned int be = SWAP32(lba);
-        
-        d->pt.cdb[9] = 0xf0;
-        d->pt.cdb[2] = be;
-        d->pt.cdb[3] = be >> 8;
-        d->pt.cdb[4] = be >> 16;
-        d->pt.cdb[5] = be >> 24;
-        d->pt.cdb[6] = c;
-        d->pt.cdb[7] = c >> 8;
-        d->pt.cdb[8] = c >> 16;
+        cdb->op = 0x28;
+        cdb->flags = 0;
+        cdb->mode = 0xf0;
+        cdb->lba = be;
+        cdb->count = c;
         r = cd_send_passthru(d);
-        { int ok = r >= 0;
+        int ok = (unsigned int)~r >> 31;
         if (ok && !d->single) {
             memcpy(buf, d->pt_data, *count << 11);
             d->retries = 32;
@@ -154,7 +161,7 @@ int cd_read10(struct cd_drive *const d, unsigned int lba, unsigned int *count, c
             if (--d->retries == 0)
                 d->single = 0;
             return 0;
-        } }
+        }
         if (d->single)
             break;
         d->single = 1;
@@ -163,13 +170,13 @@ int cd_read10(struct cd_drive *const d, unsigned int lba, unsigned int *count, c
         d->retry_once = 0;
         break;
     }
-    d->single = 0;
     d->retries = 32;
+    d->single = 0;
     nv_trace_print(nv_trace_get(), 1, s_passthru_failed, r, lba);
     if (r == 0)
-        return 0x8000000a;
+        goto fail;
     d->vt->reset_cache(d);
-    if (__builtin_expect(d->err_cb->cb != 0, 0)) {
+    if (d->err_cb->cb != 0) {
         d->err_cb->cb->vt->on_err(d->err_cb->cb, 1, d->sense[2] & 15, d->sense[12], d->sense[13], &res);
         switch (res) {
         case 0:
@@ -184,5 +191,6 @@ int cd_read10(struct cd_drive *const d, unsigned int lba, unsigned int *count, c
         return 0x8000000a;
     }
     nv_trace_print(nv_trace_get(), 1, s_no_drive_err_cb);
+fail:
     return 0x8000000a;
 }
