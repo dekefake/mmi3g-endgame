@@ -14436,3 +14436,28 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   A DImode reload needs a register pair, which changes the spill register rotation for the whole function, so even earlier insns
   move. The word types then steer the schedule: the word stored late must not share an alias set with the loads after it
   (`unsigned long lo; int hi;`, `nv_dev_fwd28.cc`; 95 to 0, and its twins with it).
+- **A spilled value stored to its slot and never read, although nothing in the source uses it later**: a compare used it and lost its branch only after register
+  allocation. `if (test(x)) k = 188;` with `k` a spilled constant set once: reload drops the set (`k` is loaded as a constant at its use), the empty arm goes and
+  `flow2` deletes the compare with its loads, while the stores stay. An arm that is dead or folds earlier takes the compare along before allocation. This replaced
+  byte views and clobbering asm statements, which also shift the constant pool (`vgiRadialSpan`).
+- **`mov #92,r0` ahead of the constant in `mov.w K,r1; sub r2,r1; mov.l r1,@(r0,r14)`**: the subtrahend is the spilled result variable itself
+  (`s = bits >> 23; s = 188 - s;`); its address is an input reload. With a separate variable the address comes after the `sub` (`vgiRadialSpan`).
+- **`mul.l` for the element address in a long loop, ours strength-reduced**: loop.c reduces `i * size` only when lifetime times benefit
+  outweighs the loop's length. One wrong use of the element near the end of the body (`e[i].flag` for a field of another
+  struct) stretches the lifetime and also spills the other locals (`sPhone_ProcessResponse`).
+- **Failure blocks count themselves**: `ret = 1` into a spilled `ret` takes its reload registers in rotation (`r2` with `add`, `r2`, `r1`),
+  so in a chain of equal failure arms the arms three apart are cross-jumped and the others stay. A chain where only some arms merge is
+  plain `else if`, not `||`.
+- **A string that goes through a callee-saved register in some `switch` cases and straight into its argument register in others** is two
+  variables, each shared by its group of cases; one variable per case gets neither (`sPhone_ProcessResponse`).
+- **Zero stores into a local struct scheduled ahead of the other fields**: their priority comes from later loads they may alias. An
+  `enum` field has its own alias set, a member reached through a union conflicts with everything. Sweep the field types with many
+  small functions in one file (`sPhone_ProcessResponse`, the DTMF command).
+- **Reload registers rotate differently through a whole function (`r5` against `r6`)**: the spill set comes from single insns. List
+  `Using reg N` under `Spilling for insn` in the `-dg` dump; the one insn that asks for the odd register names the block to fix
+  (`sseInitialize`: one division near the end set the registers of 400 lines ahead of it).
+- **A block-local value in the callee-saved register of the loop counters** is the counter variable used again (`i = h->n; q = i / k;`):
+  a local of its own is allocated by local-alloc and takes a call-clobbered register.
+- **An error arm that ends in a direct jump past the shared `tst ret`**: `if (ret != 0) report(); if (ret == 0) { ... }`; with `else` the
+  arm runs into the test. An inlined helper has its own `ret`; a call result that goes straight into the outer `ret` is code of the
+  outer body.
