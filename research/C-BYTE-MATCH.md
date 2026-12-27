@@ -13627,3 +13627,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   ahead of a test that both arms use: 3.4 `-Os` runs code hoisting instead of PRE and moves an expression both arms compute ahead of the branch.
   Write the load and the step in each arm (`if (even) { sum += *p; p++; } else sum += *p++ * 13;`), not locals ahead of the `if`
   (`persistence/dataSetChecksum.cc`).
+- **64-bit square built from `dmulu.l` and two `mul.l` with a sign word made by `shll; subc`**: not `(long long)x * x` (that is one `dmuls.l`) but
+  an inline `long long square(int v) { long long r = v; r *= v; return r; }` (`nav/vectorLength.cc`).
