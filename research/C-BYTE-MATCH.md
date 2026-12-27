@@ -14574,3 +14574,15 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`for (i = n - 1; i >= 0; i--) { ...; return; }`, `scoutJoinTrees`). No `add #4,r15` after a last variadic call: `return` stands right behind the call.
 - **Trace arguments read before `add #-4,r15`**: name each argument first (`int count = events.size(); ... trace.debug(..., count, ...)`, `onMessages`).
 - **`*(keys + i)` walks a pointer** (`mov.l @r2+`) where `keys[i]` keeps an offset (`tmcAddLinkDelay`).
+- **Large functions: fix them from the top.** Reload registers rotate, so one wrong spill or one pseudo with a different lifetime renames everything
+  after it. Compare with register names masked to find the structural spots, fix the first one, look again (`scoutExpandLabel`: 1700 lines to 0 this way).
+- **An odd argument register is still live at a call** (a limit kept in r6 up to `jsr`): the callee takes it as a parameter the prototype lacks.
+- **`&object` reloaded in the loop test and copied for the body** (`mov.w =off,r2; add r14,r2; mov r2,r1; add #68,r1; ... mov r2,r3`): the pointer is
+  assigned in the test, `for (k = 0; c = &crossing, k < c->m_count; k++)`; set twice, it is not moved out of the loop.
+- **A member of a large local addressed from its own base** (`mov.w =6900,r1; ... @(16,r1)`) instead of from the object: a macro on a pointer,
+  `(&crossing.m_road)->m_options`. C folds `&crossing.m_road` passed to an inline function into `&crossing + 12`.
+- **A field update after which another field of the same struct is read again**: the update is a bit-field store (`label->m_state = 4`), not `& ~mask | value`.
+- **`mov #-1` loaded blocks before the only `negc` that uses it**: an unused `const int isSet = value != 0;` in front of the test left its constant behind.
+- **Same register for short-lived values far apart, where the obvious one is free** (`turn` in r2, not r0): one variable declared outside both blocks.
+- **Two constants or loads swapped right after a call** can be a scheduling tie: a struct copy read through `&copy` in an inline function conflicts with
+  spill stores, the same member read directly does not. The copy needs its own nested block to share its stack slot.
