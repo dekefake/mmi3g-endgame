@@ -173,5 +173,3 @@ live length` from a `-dl -dg` dump.
   and in the plain form 0.23, because a set known to be zero doubles its life. So the original's copy still carries the zero as a
   note. Ruled out: about 50 forms of the zeroes around it, null checks of `self` and `net` as breaks (the tests stay),
   declaration, statement and helper parameter orders.
-- `SpeakerStats_Adapt` (`0810bd30`): size right, registers differ (554 aligned). The original has the offset pointer in
-  r11, `score`, `ret` and the line pointer in r12, the shift in r7 (ours r5) and the line in r6.

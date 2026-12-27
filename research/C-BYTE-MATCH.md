@@ -14390,3 +14390,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
     a few written alternatives per statement, scored by differing lines plus differing lines with registers masked. A minute (4000 compiles)
     per round, reading the aligned difference between rounds for the next structural fix. Two uses that hold the same register in the
     original start as one variable. Do not forbid sharing across `sum = scores[i] += sum << n`.
+- `SpeakerStats_Adapt` (2004 bytes) added:
+  - Spill slots follow register creation order: a value whose slot lies after those of hoisted loop invariants is a local declared
+    in the inner block, not at the top of the function.
+  - Temporaries of several loops in one odd register (r4 while r1 is free) are one function-level variable; look for the use that
+    forces it, here the dividend of a division (first library argument).
+  - A comparison against the wrong one of two variables just set to 0: cse compares with the one that lives longer, so the
+    other is a separate, shorter-lived variable.
+  - Last loop off only in reload registers: write the constant in two steps (`term = n * 7 + 512; n = (term + 4) >> 3;`), combine folds it.
