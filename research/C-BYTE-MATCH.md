@@ -13543,3 +13543,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **The callee-saved registers rotate, or a spilled parameter is reloaded elsewhere**: the draft may have a local the source never had. Write
   `buf + size` out at each use instead of `char *end`; cse merges the copies, but only at the first use, which moves the reload and the
   priorities. Remove any empty `asm` from an old draft first (io-media-nvidia's `dsp_ring_read`, parked for four rounds).
+- **A wrap-around counter stored once**: `p = p + 1 >= n ? 0 : p + 1;` branches over the `mov #0`, where a local with `if (x >= n) x = 0;`
+  if-converts to `movt; neg; and`. It needs no `-fno-if-conversion` (io-media-nvidia's `nv_h264_mb_nbrs`).
+- **`@(0,rN)` in the original, `@rN` in ours**: the member is reached through the outer struct (`c->nb.cur`), whose large offset is split into a
+  base and a zero displacement; a pointer to the inner struct gives `@rN`.
