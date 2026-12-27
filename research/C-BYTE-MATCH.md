@@ -14390,3 +14390,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (`c.i = 26`) and the rest through the pointer, then permute the order.
 - A `for (;;) { switch (...) { case 'x': ...; goto typed; } break; } typed:` run once moves a case next to the join; a
   wrong `__builtin_expect` in a draft spoils the layout the same way.
+- **`mov delim,d` below another store in the first of two equal loops, above it in the second**: cse reads through
+  `delim` instead of its copy `d` wherever `delim` is used later than `d`. One `d` declared for both loops is used last
+  and wins in both (ndr's `cfgTrim`).
+- A scorer that masks addresses hides a wrong overload: check that the called constructors are the intended ones
+  (`CValue(signed char)` is only declared with `CVALUE_IMPL`, else `(signed char)1` calls the `int` one).

@@ -482,10 +482,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 205 of 217. The original lays the quoted and hex states
   out of line behind `tst`/`cmp/eq #1` with the start state inline, and keeps `high` in r9 next to the `sscanf`
   address in r10; `if` chains and a `switch` were tried.
-- The trim helper 0x806d2c4 (`cfgTrim`, C, `src/ndr/park/cfgtoken.c`: strips the delimiter characters from both
-  ends of a string): 6 of 102 with `-fno-builtin` (rest of the file's flags as in `cfgtoken.c`). Left is the first
-  search loop: life analysis moves our `d = delim` below `found = 0`, which swaps r1 and r2 of the pointer and the
-  character; the second, identical loop matches. Loop forms, compare order and single flags tried.
 - `CDrCore` (0x8081658-0x8081b04, C++; draft `src/ndr/park/drcore.cc`): a table of 256 channel pointers (`prev`
   buffer, length, counter, period) that delta-codes each log stream against the previous one. `drCoreRun`
   (0x8081658, `LogStream` from `logstream.c`) 168 of 256: the header length is set as `n = 2; if (nbits == 7) n =
