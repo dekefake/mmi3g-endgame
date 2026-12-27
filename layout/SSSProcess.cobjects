@@ -505,6 +505,7 @@
 0808373c src/SSSProcess/spm/SCLFile_GetDBIDSize.c
 080837d4 src/SSSProcess/spm/SCLFile_GetEntries.c
 08083898 src/SSSProcess/spm/SCLFile_GetWordCount.c
+08083934 src/SSSProcess/spm/SCLFile_GetCollation.c
 08083a48 src/SSSProcess/spm/SCLFile_GetHeaderInfo.c
 08083c8c src/SSSProcess/spm/SCLFile_GetMaxLength.c
 08083d44 src/SSSProcess/spm/SCL_GetInfo.c
