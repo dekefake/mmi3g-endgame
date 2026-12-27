@@ -15905,4 +15905,4 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`CISLitIterator::CISLitIterator`, 20 to 0).
 - **A zero-extended 32-bit factor and a 64-bit constant swap register pairs in a product**: the 32-bit factor is a `const unsigned &` parameter of an inline
   helper (`multiply(const unsigned &count, const unsigned long long &factor)`). By value, or widened to 64 bits first, gives the other order
-  (`CHBDateAndTime::set`).
+  (`CHBDateAndTime::set`). A 64-bit literal is loaded ahead of the count when it is the first parameter (`multiply(3600000000ULL, -zone)`, `splitTime`).
