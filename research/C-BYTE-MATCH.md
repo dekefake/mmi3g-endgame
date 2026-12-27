@@ -15738,3 +15738,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   pointer was made by the loop optimizer from an index. For diagnosis `pointer++; pointer--;` between the uses gives the same code.
 - Two spill slots whose store and load the firmware leaves in order while ours swaps them: only the slots of declared variables are known not to
   overlap. One of the two is a register the compiler made (loop optimizer, gcse), not a variable of the source.
+- **A value loaded from a `const` object loses its register to a call address**, although four uses should win: gcse's constant propagation puts a `REG_EQUAL`
+  note on the load, and local-alloc doubles the live length of a register with such a note. Without `const` the registers are right and the load comes
+  late. `-fno-gcse` keeps `const` and drops the note (`CRGManeuverCalc::isSmallRoundabout`).
+- A `float` argument read through an accessor (`stipple->length()`) goes through a register of its own before the call; the plain member
+  (`stipple->m_length`) is loaded straight into the argument register, behind the integer arguments (`CG3dPolyline::draw`).
