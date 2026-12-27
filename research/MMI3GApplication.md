@@ -4785,8 +4785,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 - `08f11150` (`CLwtTryBestMatchPlus::splitHouseNumber`), 220 instructions against 221: the firmware sign-extends the saved separator (`exts.b r8,r8`) before the second copy and gives it r8. Ruled out: `unsigned char`, `int` and `short` separator, loop over a character local.
 - `08f141e8` (`CLwtTBMRankingList::containsLocation`), 118 instructions against 117: the default case of the switch jumps to the test of the result in the firmware, straight to the return in ours. Ruled out: `do`/`while` loops, result in the loop condition, explicit default.
 
-  - `08ef5b7c` (copy of a `SMostGuidance` out of a `SMostTarget`): the amount is stored right after its load in the firmware, after the loop
-    test here. Ruled out: `while`, outer index, test on the source amount, a source pointer.
   - `08ef7970` (`mostSendSpeakers` of mmi_most_lang): the pointer into the 16 spoken languages lives in r8 and the language code in r9 in the firmware, the
     other way round here. Ruled out: `if (amount > 0)` guard, pointer loop, forms of the language code.
   - `08ef7e5c` (language, database language and speaker selection, three `static` functions called once from a `switch` on the order type, which gives the
@@ -4804,8 +4802,10 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
     the address of the commit function is loaded. Ruled out: orders of the stores, `&&`, `? :`, early returns.
   - `08efb394` (`CLim::handleRequest`): the address of the offline flag stays in `r12` here and is loaded twice in the firmware; the second null check of the
     function survives only with the first one in an inline function. Ruled out: `goto`, nested `if`s.
-  - `08efddb4` (`CLimFilter::setEntries`): the firmware loads the next kind with `@(r0,r1)` and puts `mov #1,r2` into a delay slot. Ruled out:
-    `break`, assignment in the condition, orders of the stores.
+  - `08efddb4` (`CLimFilter::setEntries`): one pair swapped, the store of `type` stands before the `add` for `this + 3196` here, after it in the
+    firmware. Shape: `int isFirst = 1`, `m_isStart`, `m_isForward = isFirst`, `m_state`, `m_number`, `m_type`, `m_isSorted`, `m_isList`, `m_amount`, then
+    `for (i = 0; i < 8 && (kind = *&entries[i].m_kind) != 0; i++, m_amount++)`; the kind as in `next`, the start test as
+    `((k == 2) | (k == 6)) != 0`. Ruled out: about 3000 orders of the first stores, references and pointers to the flags, all flag sets.
   - `08ef5340` (`mostReadTexts` of mmi_most_strlist), 392 against 390: reload registers rotate. `!iterator->m_current` through an inline
     helper with an `if` for the first use gives the right size and the separate zero of the first stores, with that zero in r2 for r0. Ruled out:
     2600 orders of the first statements, 0 or the length for the two sizes.

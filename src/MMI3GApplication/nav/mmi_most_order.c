@@ -48,6 +48,22 @@ void mostSendTripInfo(SMostOwner *owner, int first, int second, int third, int f
 void mostSendStart(SMostOwner *owner) __asm__("FUN_08ef5f90");
 void mostSendDiskState(SMostOwner *owner, int disk, int value) __asm__("FUN_08ef61d8");
 void mostSendAnswer(SMostOwner *owner, int first, int second) __asm__("FUN_08ef6298");
+int mostReadGuidance(const SMostTarget *target, SMostGuidance *guidance) __asm__("FUN_08ef5b7c");
+
+int mostReadGuidance(const SMostTarget *target, SMostGuidance *guidance)
+{
+    if (!target || !guidance) {
+        navTrace(&mostError, s_file, 359, -1);
+        return -2;
+    }
+    guidance->m_136 = target->m_guidance.m_136;
+    guidance->m_type = target->m_guidance.m_type;
+    guidance->m_amount = target->m_guidance.m_amount;
+    guidance->m_serial = *&target->m_guidance.m_serial;
+    for (int i = 0; i < guidance->m_amount; i++)
+        guidance->m_values[i] = target->m_guidance.m_values[i];
+    return 0;
+}
 
 int mostSendResult(SMostOwner *owner)
 {
