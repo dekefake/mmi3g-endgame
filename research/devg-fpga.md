@@ -15,9 +15,6 @@ with firmware asm for what is not in C yet.
 
 `park <function>` in the layout splices the firmware body over the C one; a static function also gets its address and size.
 
-- `fpga_vcap_program` (vcap.c): 772 for 760 bytes. The C version gets `props->srcHeight` for the interlace test from
-  global CSE (a pseudo live over the clamps), the original loads it again, which frees a register for `maxX` and `endY`.
-  Declaration order, packing order, test forms and separate register values were tried.
 - `fpga_read_pnp_config` (config.c): 868/868 bytes, 123 halfwords: same instructions, but `pnp`, the constant -1, `major` and
   `minor` get other registers and the blocks that fill missing options come in another order. Condition forms, block
   order and initial values were tried.

@@ -14720,3 +14720,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   register shows what was live or reloaded just before. An assignment ahead of the test (`offset = start; if (a != b) offset = -start;`) holds `r1`
   over the compare; an empty `asm ("" : "+r" (half))` keeps a constant a value of its own and, unlike an `asm` with inputs only, is no scheduling
   barrier (devg-fpga `fpga_2dengine_draw_aa_line`, 8 to 0).
+
+- `fpga_vcap_program` (devg-fpga), a value read again after a long branch: an empty `__asm__ ("" : "+m" (p->field))` ahead of the read
+  invalidates that field only. Global CSE then can't keep it in a register over the calls, which frees one for the allocator.
+- Locals of one block that sit on the stack: local-alloc gave them call-saved registers and global-alloc evicted them again
+  (`find_reg` takes the register with the lowest priority). The order of the global pseudos ("regs to allocate" in `-dg`)
+  decides who is evicted. References in rarely executed blocks move a pseudo by one place, in hot ones by many.
+- Packed values that are all computed before the first of several volatile stores: give each a variable of its own.

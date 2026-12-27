@@ -69,14 +69,15 @@ void fpga_vcap_program(fpga_t *fpga)
     int originX, originY;
     int srcWidth, srcHeight;
     float scaleX, scaleY;
-    unsigned source, start;
+    unsigned source, start, control, size, end, max;
 
+    __asm__ ("" : "+r" (regs));
     field = props->field & 3;
     srcWidth = props->x2 - props->x1 + 1;
-    srcHeight = props->y2 - props->y1 + 1;
     enabled = fpga->vcapEnabled;
     interlaced = 0;
     scale = fpga->layers[LAYER_VIDEO].enabled;
+    srcHeight = props->y2 - props->y1 + 1;
 
     if (props->width <= 0 || props->height <= 0)
         scale = 0;
@@ -103,25 +104,39 @@ void fpga_vcap_program(fpga_t *fpga)
             maxY = 0;
             maxX = 0;
             scale = 0;
+            __asm__ ("" : : "r" (maxX), "r" (maxX));
+            __asm__ ("" : "+r" (endY));
+            __asm__ ("" : "+r" (scale));
         }
     }
+    __asm__ ("" : "+m" (props->srcHeight));
+    while (0)
+        ;
     if (props->srcHeight < VCAP_INTERLACED_LINES)
         interlaced = 1;
 
+    __asm__ ("" : "+r" (maxX));
     source = (props->srcHeight & 0xfff) | (props->srcWidth & 0xfff) << 12 | field << 24;
     if (interlaced)
         source |= VCAP_INTERLACED;
+    control = source;
     if (enabled)
-        source |= VCAP_ENABLED;
+        control |= VCAP_ENABLED;
+
     start = PACK12(startX, startY);
+    __asm__ ("" : "+r" (endY));
     if (scale)
         start |= VCAP_SCALE;
 
-    regs->source = source;
+    size = PACK12(width, height);
+    end = PACK12(endX, endY);
+    max = PACK12(maxX, maxY);
+
+    regs->source = control;
     regs->start = start;
-    regs->size = PACK12(width, height);
-    regs->end = PACK12(endX, endY);
-    regs->max = PACK12(maxX, maxY);
+    regs->size = size;
+    regs->end = end;
+    regs->max = max;
 }
 
 void fpga_vcap_fini(disp_adapter_t *adapter)
