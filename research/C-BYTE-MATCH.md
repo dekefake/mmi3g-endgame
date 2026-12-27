@@ -15269,3 +15269,11 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   afterwards: the parameter is `const` in the definition. Its pseudo is unchanging, and regmove (`fixup_match_1`) then
   leaves the operation in a register of its own. Ours without `const` works in the parameter's register, which gives it
   two more references and another call-saved register (`CKeyPanelDevCtrl::requestKeyInputAvailable`).
+- **A "dead" register copy ahead of a run of stores** (`mov r9,r4` well before the next call): check whether the next call, however
+  far, takes that register as its argument. The scheduler moves the copy up over the stores, and a getter such as
+  `FUN_085d2264` that returns its argument is easily drafted without one. (`CGAudioManagementDevCtrl` constructor)
+- **Struct or plain integer for a small value**: a local of a one-word struct whose field is read or written by name is memory until
+  `addressof`, so its first store takes the zero from any register known to be 0 and the loop test after it compares with
+  another zero. A plain `unsigned` that is only stored to the struct at the end lets that test reuse the variable itself.
+  The other way round, a result kept in a frame slot and read after the destructors is the struct.
+  (`CPNavDBChecker::errorBits`, 34 to 0)

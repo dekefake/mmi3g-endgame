@@ -2611,12 +2611,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     local for the copy's current index and `critical` for the wrong index. Ruled out too: a `const` local, `count()`,
     a reference to the index, a chained assignment, a `this` alias, the inverted compare, a `while` loop and
     `__builtin_expect` on the three conditions (18 combinations).
-  - `085802a8` (`CPNavDBChecker::errorBits`): the original spills the result and keeps `isFound` in `r13`, ours the reverse.
-    With a reference bound to the result only its return differs (loaded before the trace destructor). Ruled out: flag
-    types, scopes and tests, `?:`, `volatile`, casts, a union. Retry: with
-    the reference the two differences are the packet's bits copied through `r1` (original `r0`) and the result loaded
-    to `r8` before the destructor; the original reads its slot after it, so the slot is not address-taken there (the
-    load is a reload of an equivalent memory). Declaration order of `bits`/`isFound` and a late `bits = 32` are worse.
   - `085814b4` (`CPNavDBChecker::finishFinalize`): the search for the previous packet tests `0 >= count` with its own zero and
     ends in `mov #-1` on the index itself; ours goes through the return register. Ruled out: an inline function by value and
     by reference, `goto`, a loop with the index tested after it.

@@ -11729,3 +11729,4 @@ split src/MMI3GApplication/dsi/CDSIShellSA_notifications.cc
 split src/MMI3GApplication/media/CPIPodRefList_remove.cc
 split src/MMI3GApplication/keypanel/CKeyPanelDevCtrl_keyInput.cc
 split src/MMI3GApplication/audio/CGAudioManagementDevCtrl_ctor.cc
+split src/MMI3GApplication/nav/CPNavDBChecker_errorBits.cc
