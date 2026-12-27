@@ -14327,3 +14327,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   helper of the other methods, not from its constructor (`sendSessionError`, `sendSessionProcessing`).
 - **A known zero stored from the register of a null pointer behind an assertion** (`mov.l r10,@(4,r15)` for `m_check = 0`): the original tests the pointer
   twice, `if (!jobs) GN_ASSERT(...); if (!jobs) return 0;`. The jumps are threaded, only the reused zero is left of the second test (`insertJob`).
+- **A frame 4 bytes larger with an unused word between two objects**: an empty class, `GN_DEBUG();` or `CGnTraceNull trace;`, at that place
+  (`CHeapManagement::allocate`). The block of a `return` out of a loop can end up inside the last assertion of the function; it needs nothing special.
