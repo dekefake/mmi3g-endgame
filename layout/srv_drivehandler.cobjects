@@ -163,6 +163,7 @@ split src/srv_drivehandler/hb/CHBTraceScopeListLoad.cc
 split src/srv_drivehandler/hb/CHBTraceScopeManager.cc
 split src/srv_drivehandler/hb/CHBTraceThread.cc
 split src/srv_drivehandler/hb/CHBTracer_connect.cc
+split src/srv_drivehandler/hb/CHBTracerControl.cc
 split src/srv_drivehandler/hb/CHBWDog.cc
 split src/srv_drivehandler/hb/CLocalDevice.cc
 split src/srv_drivehandler/hb/HBKernelTrace.cc

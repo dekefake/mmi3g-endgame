@@ -85,3 +85,6 @@
 - `ircCtrl`: infotainment recorder command line client
 - `MMI3GEmergencyApp`: emergency software update application
 - `dev-adjmanager`: adjust data resource manager
+- `srv_drivehandler`: CAM disc drive handler
+- `dev-irc`: InfotainmentRecorder slog filter
+- `dev-mv2trace`: MV2 trace resource manager
