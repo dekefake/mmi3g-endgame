@@ -3270,14 +3270,10 @@ Parked:
   - `08fd1080` (`CtemicBthsCtrlApi::sendStringArray`, 29 lines): a zero register set before the command string is stored to the
     list pointer after the trace; ours has the same instructions with r8, r9 and r10 swapped. Ruled out: an error flag, an index
     variable, `break` and flag loops, flag before or after the messages.
-  - `08fd54ac` (the performance table of `diag/diagLog.cc`, 43 lines): the original reloads with r3 as well as r1 and r2, ours
-    only with r1 and r2, and loads the record index before the table. Ruled out: counter types, a record copy, named quotients
-    and times, `%` against a subtraction.
   - `08fe84c8` (`CGDSPSinkDTCPExchange` constructor, 16 lines): after the open check the original computes `this + 64` again for
     `m_config` and `m_source`, ours keeps the register of the timer listener base. Ruled out: inline helpers, a local copy of
     `this`, a reference to `m_config`, inverted condition, `-fno-gcse`, `-frerun-cse-after-loop`, the `-fno-cse-*` flags.
-  - A sweep of 29 optimisation flags improved none of `08fd1080` and
-    `08fe3d38`; `08fd54ac` only went from 43 to 41 lines with `-fforce-addr`.
+  - A sweep of 29 optimisation flags improved none of `08fd1080` and `08fe3d38`.
 
 - `08c7c6b8` (time of day with a zone from microseconds): 28 instructions. Needs the literal `zone * 3600000000ULL`
   (a constant at `09808108`, so its own file with `.rodata=09808108`), a separate u64 `local`, and

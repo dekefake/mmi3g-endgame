@@ -15242,3 +15242,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - Stack arguments that the firmware computes and stores one by one, where ours computes them all first and then stores, are
   plain expressions in the call. Inline accessors as arguments are evaluated ahead of the first store, which takes more
   registers; one such call can add a reload register and shift the scratch registers of the whole function.
+- `table[i]` on a global pointer: with the table in a local inside the loop (`const T *table = records; ... table[i].m_x`) the
+  index is loaded first and the product is added to it. `T *record = &records[i]` or `table + i` adds the other way round and
+  needs one scratch register less, which shifts all the others.
