@@ -15674,3 +15674,19 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   gets one of its own. Try it whenever a "new value" sits in another register than the variable (`res_filedef_check_integrity`, 1194 to 456). The reverse for a
   clamp: `chunk = MAX; if (left < chunk) chunk = left;` with an `int` chunk is not the `min` macro, which becomes a `MIN_EXPR` (446 to 0).
 - A draft with a test the firmware does not have hides the other gains: score every variant with and without it.
+- **Very long functions of repeated blocks** (ndr's startup, 26 KB, `CStartup.cc`): the few wrong registers at the first
+  difference need not come from there. gdb on the unmodified `cc1plus` (its symbols are there) tells which pass to look at: raise
+  `last_spill_reg` by one after the n-th `set_reload_reg`, or set `reg_renumber[p] = -1` at `build_insn_chain` for each pseudo
+  `p` of the blocks ahead. One such change took 1575 differing lines to 0, so a pseudo that ours keeps in a register was
+  spilled in the original. Look up each candidate in the cse dump: here a zero that cse shared with an earlier typed
+  local (`{ unsigned char f = 0; x.assign(f); }`); with `x.assign((unsigned char)0)` it lives longer and is spilled.
+- Which form a constant argument has decides what later zeros and ones share: a variable (`int f = 0; x.assign(f);`) is a pseudo
+  ahead of the call that cse reuses for buffers cleared later, a plain constant is not. In a run of like statements try it per
+  statement, not for all at once.
+- A `const` local array filled by stores (`const unsigned char b[9] = {10, 0, 0, 0, 1};`) gives its stores a read-only
+  `MEM_EXPR`; sched2 then keeps the byte stores behind the clearing stores in another order than for a non-const array.
+- **A search that scores only the whole function hides the cause**: `cfgEscape` (ndr `cfgtoken.c`) stayed at two swapped registers through
+  21,000 forms. Logging every variant that had the right register pair in the wrong block, however bad the rest, showed the one
+  thing they shared (`case 1` ahead of `default`) within a minute; a second change (a `char c` per case instead of one for the
+  function) was needed at the same time, so no single change to the draft showed anything. Try the plain source order (cases in
+  numeric order, `default` last, locals in their block) before the order of the firmware's blocks: bb-reorder moved them.
