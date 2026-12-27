@@ -5494,7 +5494,9 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
   `update_equiv_regs` lengthens a result set to -1 several times and it is allocated after the offset; in the packed half
   the variables of the binary search are permuted and the table pointer is copied before the first test. Settled: two
   inline readers returning `short`, versions up to 5 and 16-31. Ruled out: C++ (168 lines), return types, a single failure
-  label, a separate group variable. Draft: `out/drafts/xacReadTmcInfo.c`.
+  label, a separate group variable. The
+  draft also needs `-fno-optimize-sibling-calls` and the middle as `(high + low) / 2`. Ruled out too: a single failure block or a
+  status variable with a shared exit in the plain half (its -1 loses the sign extension), the search over `blocks[middle]`. Draft: `out/drafts/xacReadTmcInfo.c`.
 - `080c3f04` (`CG3dJVDrawList::draw`), 884 of 885 instructions, about 100 lines differ: the pointer to the shadow colour is
   hoisted out of the entry loop and gets the last spill slot (564) in the firmware, ours the one after the drawn colour,
   which shifts the slots after it; `r9`/`r10` (the constant 12 and the pointer to the entry's amount) are swapped, and a few
