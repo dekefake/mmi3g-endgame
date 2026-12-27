@@ -179,6 +179,7 @@
 08054970 src/SSSProcess/prompter/prompterGetAMXMode4DomainName.c
 08054a6c src/SSSProcess/prompter/prompterSetResetAMXMode.c
 08054c9c src/SSSProcess/prompter/prompterInitPromptInst.c
+08054ee0 src/SSSProcess/prompter/prompterRegisterCallbacks.c
 08055c9c src/SSSProcess/prompter/prompterCreatePreProcDataDomainArrayElem.c
 08055ef8 src/SSSProcess/prompter/prompterRegisterPrompterInstance.c
 080560bc src/SSSProcess/prompter/prompterWaitForMessage.c
@@ -196,6 +197,7 @@
 08057d80 src/SSSProcess/prompter/prompterReceiveCtrlMsg.c
 080584cc src/SSSProcess/prompter/prompterInitConceptPrompting.c
 080587d8 src/SSSProcess/prompter/prompterSetPromptInstancesInComp.c
+0805963c src/SSSProcess/prompter/prompterInit.c
 0805a150 src/SSSProcess/prompter/OTD_ReadTypeValue.c
 0805b004 src/SSSProcess/prompter/prompterSetErrorAndSendResp.c
 0805b098 src/SSSProcess/prompterSendPlayTTSWaitDomainResp.c
@@ -331,6 +333,7 @@
 08070048 src/SSSProcess/verulelist/CreateVERulePatternListElement.c
 0807015c src/SSSProcess/verulelist/SSVERulePatternList_SetVERulePatternInList.c
 0807030c src/SSSProcess/verulelist/SSVERulePatternList_FindVERuleInList.c
+080703f0 src/SSSProcess/verulelist/SSVERulePatternList_GetFileName4Rule.c
 080706d4 src/SSSProcess/verulelist/SSVERulePatternList_LookUp4IncompleteEncodedVEPrompt.c
 08070994 src/SSSProcess/verulelist/SSVERulePatternList_SetIncompleteEncodedVEPrompt.c
 08070b3c src/SSSProcess/verulelist/SSVERulePatternList_DeInit.c
@@ -801,6 +804,7 @@
 080a11c0 src/SSSProcess/starrec/DecoderAns_Thread.c
 080a1704 src/SSSProcess/starrec/DecoderAns_Create.c
 080a18c8 src/SSSProcess/starrec/DecoderAns_Start.c
+080a1954 src/SSSProcess/starrec/DecoderAns_Decode.c
 080a1b30 src/SSSProcess/starrec/DecoderAns_ReadHeader.c
 080a1b8c src/SSSProcess/starrec/DecoderAns_SetOutput.c
 080a1c34 src/SSSProcess/starrec/DecoderAns_Abort.c
@@ -951,6 +955,7 @@
 080aa388 src/SSSProcess/starrec/DsrParam_ParseContinuous.c
 080aa3c4 src/SSSProcess/starrec/DsrParam_ParseSwitch.c
 080aa430 src/SSSProcess/starrec/Text_Join.c
+080aa4e4 src/SSSProcess/starrec/DsrParam_ScanValuesV.c
 080aacb0 src/SSSProcess/starrec/DsrF_GetParam.c
 080aadb8 src/SSSProcess/starrec/DsrParam_ScanValues.c
 080aae2c src/SSSProcess/EncoderWbe11_1528.c
@@ -963,6 +968,7 @@
 080abb38 src/SSSProcess/starrec/DsrLists_Free.c
 080abcd4 src/SSSProcess/starrec/DsrLists_Create.c
 080abf04 src/SSSProcess/starrec/DsrF_FreeBuffers.c
+080ac104 src/SSSProcess/starrec/DsrF_Initialize.c
 080ad090 src/SSSProcess/starrec/DsrF_StartRecog.c
 080ad894 src/SSSProcess/starrec/DsrF_AbortRecog.c
 080ad950 src/SSSProcess/starrec/DsrF_SetData.c
@@ -1005,6 +1011,7 @@
 080b21d8 src/SSSProcess/starrec/Search_TakeError.c
 080b2224 src/SSSProcess/starrec/SearchTask_Create.c
 080b2328 src/SSSProcess/starrec/SearchTask_MarkRecords.c
+080b239c src/SSSProcess/starrec/Search_Run.c
 080b2478 src/SSSProcess/starrec/seg_RingNext.c
 080b24b0 src/SSSProcess/starrec/seg_RingPrev.c
 080b24dc src/SSSProcess/EncoderWbe11_1586.c
@@ -1364,6 +1371,7 @@
 080e1938 src/SSSProcess/stts/Player_Find.c
 080e1a20 src/SSSProcess/stts/Player_FreeItem.c
 080e1af0 src/SSSProcess/stts/SttsWave_SkipToEnd.c
+080e1b48 src/SSSProcess/stts/Svox_LoadLingware.c
 080e22e0 src/SSSProcess/stts/Player_Release.c
 080e2374 src/SSSProcess/stts/Svox_Close.c
 080e2530 src/SSSProcess/stts/Svox_Open.c
@@ -1380,6 +1388,7 @@
 080e2fe0 src/SSSProcess/stts/Svox_SynthToFile.c
 080e30f4 src/SSSProcess/stts/Svox_AddDecoder.c
 080e3208 src/SSSProcess/stts/Svox_OutputCallback.c
+080e322c src/SSSProcess/stts/STTS_PlayFile.c
 080e35f8 src/SSSProcess/stts/Player_GetVoiceState.c
 080e3754 src/SSSProcess/ExportChannel_ReadF24.c
 080e377c src/SSSProcess/stts/Tag_AppendPhoneme.c
@@ -1474,6 +1483,7 @@
 080ed298 src/SSSProcess/dsrservice/DSR_GetTrainingParams.c
 080ed6d0 src/SSSProcess/dsrservice/DSR_SetTrainingParams.c
 080edc90 src/SSSProcess/dsrservice/SSDsr_SetVersionListsInRespGCFStruct.c
+080ee0cc src/SSSProcess/dsrservice/DSR_GetVersion.c
 080ee3b8 src/SSSProcess/dsrservice/SSDsr_SetCheckDSRStrListsInRespGCFStruct.c
 080ee68c src/SSSProcess/dsrservice/DSR_CheckDSR.c
 080eeacc src/SSSProcess/dsrservice/DSR_SetInfoMessage.c

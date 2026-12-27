@@ -2459,8 +2459,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     `082947d2` swap r9 and r10. Ruled out: declaration orders, `count++` under an `&&`, one return, `-fno-regmove`.
   - `082c360c` (`describeSignPost`): about 35 off, only registers: r12 and r13 swapped, and the item address is
     `r12+r14` in the original.
-    - `082c544c` (`nextToCalculate`): about 20 off; the original holds the address of `s_maneuvers[2]` in r8 as a
-    literal and 1468 in r10, ours reaches it through the array base.
   - `082c5e7c` (`removeCombined`): one register off, the zero for `m_removeKind` after the second `FUN_082c482c` call is in r2,
     ours r1. The zero is a pseudo of local-alloc, not a reload; 549 more forms of flag, condition and store do not move it. A plain test reuses r0; a `bool` set in an `if` and tested after it (`bool z = false; if (y.is()) z = true;
     if (!z) ...`) gives the constant. The rest matches with one `switch` on `m_removeKind`, `next` set after both pointers.
@@ -3638,9 +3636,10 @@ Parked functions, with the best attempt and what was ruled out:
 - `CSNCNavTrailMgtImpl::requestTrailStore` (081f4bc8), about 30 words: `this`, the data object and one shared zero hold
   r12/r13/r11, GCC keeps the length address in a register and rotates the rest. Tried: every order of the three locals,
   the buffer handling as an inline helper (pointer and reference), a named zero.
-- `CNavSpeakerListRingSp::readNavCoreMessage` (081f1a10), about 12 words: speaker id built in r1 (GCC r2) and the spilled
-  loop counter starts in r11 (GCC r1). The language word is read before the name is copied and split with
-  `code >>= 16`, `code >>= 8`. Tried: all statement and declaration orders of the loop body, three loop forms.
+  With `int length = 0;` ahead of `int isOk = 0;` cse shares the zero as the original does (r11 for `length`, the offset argument and the
+  reset, r9 for `isOk`). What is left is `&length`: the original builds it once for the read block and by itself for the first store and the last
+  load, ours hoists it in gcse and spends a register on it; `-fno-gcse` gets the registers and loses the rest (76 lines). Not: length
+  as an array, struct member, reference or `volatile`, a pointer local, two levels of helpers.
 - `CSNCNavPositioningImpl::readGpsRawdata` (081e6f44), order of six loads at the first field: the latitude is loaded
   before `this` is set up for the first range check. Tried: array and struct raw data, latitude from the message before and
   after the raw pointer, the counter increment moved. The year is masked in a second statement, the accuracy locals are
@@ -3652,17 +3651,13 @@ Parked functions, with the best attempt and what was ruled out:
   flag that starts at 1 still takes the branch to case 51 as too far (34 lines). Two decisions differ and both span the
   first four case bodies: the branch to case 51 and the default branch of the 54/55 range check, which ours sends
   through the nearer jump the earlier range checks use.
-- `CSNCNavLocationInputImpl::requestSDS_TranslateList` (081e291c), about 20 words: a 1 is stored in the slot of the result
-  flag before the text loop and never read, and each entry's offset from the texts is added back. Tried: the flag set in
-  the count check, the offset as a local. The flag's slot lies behind the spilled parameters, so it is a pseudo reload
-  spilled (all of r8-r13 are taken over the loop) and the 1 was still live at allocation; ours deletes the set as dead and
-  the flag gets r8 behind the loop. Ruled out: the 1 set inside the loop (first or last statement), the flag preset to
-  zero, declared first; the offset in two steps, `unsigned`, integer casts, an index into `m_entries`, the text bound to
-  a reference first (83 lines). `volatile` stores the 1 but puts the slot elsewhere.
 - `CRouteManager::checkRouteAfterInterDestination` (081fef64), registers: `this` and the done flag swap r11/r13, and the stop test
   keeps `^ 1` in r0 behind the flag test where GCC makes `movt`. `-fno-cse-follow-jumps -fno-cse-skip-blocks -fcrossjumping` gives
   the accessor address its r8 before and inside the loop. Inline helpers for the stop test and for the scout job keep both flag
   tests as in the original. Tried: int and bool helpers, ternary and `||`, loops with break, a settings struct.
+  Retested, now with the same slots and all code equal but two allocations: the settings are not `const` (reloaded per use), the done
+  flag is set in the success and in the failure arm, the start flag is tested through `isSet(const int &)`, and `-fno-gcse` keeps the
+  accessor address in r8. Then `isIdle` is loaded twice (r9 in the original) and `&to` takes r9 from the done flag.
 - `CSNCNavRoute_NewTrip::writeRoute_NewTrip` (081ea9d0), registers and about 10 words: the address of the order (r14 + 4) is
   built again for each use, GCC keeps it in r9 and moves `this` to r10; the first type loop is tested against the status
   register. A 1280-byte local follows the order. Tried: the order as reference and at function scope, a loop around it,
@@ -3731,10 +3726,6 @@ Parked functions, with the best attempt and what was ruled out:
   queue calls (`-fno-gcse` gets 72), the region mode and the cost are tested with one `negc; movt; tst`, and the search for the next branch
   leaves a 0/1 value before the choice.
 
-- `082613e8` (TMC main loop): everything but the allocation matches; the firmware keeps the round counter in r13 and spills the
-  idle counter, ours the other way round. Ruled out: scopes and declaration order, `volatile`, sharing the zero.
-- `082664bc` (`CTmcRouteList::copyMessages`): equal instructions; the lost messages and the bit of the first loop get each
-  other's register pair. Ruled out: shared and separate locals, order of declaration, `continue`.
 - `08266d38` (TMC road expansion, close one road as a route segment): 2, the zero high word of the divisor is loaded before `dmulu.l` instead of after it. In-place 64-bit statements (`scaled *= 2899; scaled /= d; ...`) and direct field reads settle the rest. Ruled out: inline helpers, declaration order, signedness, divisor locals, single flags.
   the firmware the other way round. The speed needs `unsigned long long scaled` set before the size test.
 - `08266e70` (TMC road expansion, move to a position): 335 of 339; the firmware walks the road keys with a spilled pointer in
@@ -3742,12 +3733,8 @@ Parked functions, with the best attempt and what was ruled out:
 - `08264e30` (`CTmcTrackLocationTables`, select tables by country): only four branches differ: the firmware leaves the slots of the two
   regional tests of each loop empty, ours fills them with the first instruction of the target. The loop body starts with a reference to the
   iterator's record. Ruled out: `continue`, accept flags, `?:`, inline helpers, negated `isEmpty`, single compiler passes switched off.
-- `08267d30` (TMC car position, read link, heading and position): 160 of 166; the firmware keeps the "is matched" flag on the stack and
-  tests the shared-state bit as a `short` (`negc; exts.w; tst`). Ruled out: inline helpers by pointer, `bool`/`?:` for the bit.
 - `08268764` (`CTmcTextDecoder`, write a location name): 149 of 151, 45 lines (test `left <= 1 || tmcLocationName(...)` with the failure first, one `status` returned at the end and stored as the first text byte); the firmware copies the request argument to a local stack slot, a changed parameter does not do it.
   Ruled out: a second pointer local, single and early returns.
-- `08269450` (`CTmcSiriusDriver`, decode an SDTP stream): 259 of 257, the logic is known; the firmware keeps the header bytes in r3 and
-  tests the size bit in r5, ours uses r0 and r6, and it walks to the market with a pointer. The coded size needs its own variable.
 - `0826f300` (`xacBuildVectorTree`, collect the vectors at a node, then the null vectors, with two inline helpers): 1502 of 1506, frame equal,
   everything before the null-vector helper equal except delay slots. Shapes that hold: `short level` as the sixth parameter, option bits 0-4
   through an inline `int` helper, `swap16` reading a `short` into an `unsigned` that is swapped in place and cast to `unsigned short`,

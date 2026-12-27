@@ -14852,3 +14852,68 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   pass moves the block ahead of the return to the function's end if it is the return's only predecessor, which shifts the
   rotation. `if (p) __asm__ (""); else __asm__ ("");` before the return keeps it in place; crossjump merges the arms after reload and
   the compare goes with them. Arms with operands merge only from the same source line.
+- **A parameter that comes on the stack ranks too low in global allocation**: it has a `REG_EQUIV` memory note, so local-alloc doubles its live
+  length. A local copy (`struct Stts *stts = handle;`) is not doubled and passes the variables of the inlined helpers (`STTS_PlayFile`,
+  `r9`/`r10`/`r11` rotated for six rounds, 36 lines to 2).
+- **A zero built in `r0` (stored to an address-taken local, or compared in a loop guard) where ours has `r1` or reuses another zero**: a variable that
+  later takes a call result was set to 0 just before it (`int n = 0; int value = 0; n = strlen(file);`, `r = 0; fill(...); r = parse(...);`). It ranks before
+  the other zeros for cse because it is used last (`Svox_LoadLingware`, `Search_Run`, both to 0 at once).
+- Three zero stores with the zero in the wrong scratch register: look at the member types. A pointer member next to two `int` ones changes the schedule
+  and the register (`STTS_PlayFile`).
+- **All entry zeros of an inlined helper stored from a scratch register while a callee-saved register is zeroed among them**: reload takes any register
+  that already holds the constant, so the callee-saved variable's `= 0` stands after all the spilled ones in the source. If that register then goes into
+  a later call as a `0` argument, it is a result variable that is set to 0 at the top and assigned from calls (`res = 0; ... res = getNext(...)`); keep the
+  other error code uninitialised. A `void *` for one of the address-taken locals moved the last store (`prompterInit`, 48 to 0).
+- An empty string that is loaded at each call although a callee-saved register is free: `const char *empty = "";` next to the other constants at the top
+  of the block, used for all of them (`DsrF_Initialize`, 17 to 0 after five parked rounds).
+- **cse's path ends one or more jumps earlier in the firmware (an address or a copy known in ours is loaded again)**: a null check on a helper's parameter that
+  the caller already proved (`else if (info == 0) ret = 3;`) uses up one of the ten path entries and folds in the first cse pass. It only helps with
+  `-fno-rerun-cse-after-loop`, since the second pass no longer sees it. The arms tell the place: which arm's join still knows the copy gives the
+  guard it belongs to (`DSR_GetVersion`, 242 to 0; the arms with the check first gave 1). Also check the prototypes: a call with `nop` in its slot
+  has no argument.
+- A spill slot or second pointer that no arrangement of locals gives: the switch arms each call an inlined setter
+  (`SetRate(codec, rates, old, 8000, &ret)`) and `-Os` cross-jumps the copies into one. Before that merge every copy counts, so
+  `old` and the helper's `codec` have three to four times the references the asm shows and are allocated first.
+- A callee-saved register that is skipped (r9, then r10) belonged to a copy that `reload_cse_regs` replaced by its source: the
+  copy (`owner = list`) must survive cse and be allocated before the next one. Lengths decide it: guards between two copies
+  lengthen only the first, an equal priority goes to the variable declared first.
+- When an old draft's masked score hides a wrong jump target, check every guard's target: labels are masked in the compare.
+- Reload's scratch registers take turns (`r2, r6, r0, r2, ...`), so equal `switch` arms differ in their registers and only arms
+  that are a whole turn apart merge completely. An arm that differs by one turn from ours says that another, separately
+  written case stood in between and was merged without a trace (`case 8: *va_arg(args, int *) = *(int *)value;` beside `case 2:`).
+- `bra; mov #0,rX` at the end of some arms, `mov.l; bra; nop` in ours: `sh_reorg` puts a label in front of a near `bra` and sends
+  a far conditional branch over it. Look where that far branch goes: to a shared `ret = 0` at the very end means that all
+  successful cases `break` and only the failures `goto done`.
+- **0/1 flags tested as ORed pairs (`or; tst; bf`) or as `negc; and`**: the source says `flag == 1`. combine turns `x == 1` of a value it knows to be 0 or 1
+  into `x`, after the branches are laid out: `a == 1 || b == 1 || c == 1` gives pairs, `a || b || c` merges all of them, and `*p != 0 && search == 1` gives
+  `negc; and`.
+- A loop test that is kept on entry although the variable was set to 0 just before (`err = 0; while (err == 0)`): folded guards in front of the loop used
+  up the cse path. The same guards make the error calls between them load a member again (`prompterRegisterCallbacks`, 28 lines to 0).
+- An `else if` chain whose errors differ in order (`ret = 9; Err();` in single tests, `Err(); ret = 9;` in chained ones) keeps them apart from cross-jumping:
+  when one block is 4-8 bytes short, look for two blocks with the same end and swap the two statements in one of them.
+- **A constant stored in a variable's stack slot and never read**: the variable was live when liveness ran and combine removed its use later. combine knows from
+  `nonzero_bits` that a variable only ever set to 0 and 1 is not negative, so `if (flag >= 0) offset += 4; else flag = 0;` folds there, not in cse. The set
+  in the dead arm is what keeps gcse from putting the 1 in. The basic block border that was there also explains arithmetic nobody
+  combined (`x - base`, `+ 4`, `+ base`) (`requestSDS_TranslateList`, 53 lines to 4). To see whether it is such a case, compile once with `-fno-gcse`.
+- **A parameter's spill store or load is out of order against a store through a pointer, everything else matches**: declare the parameter itself `const`
+  (`int *const heading`). Its stack slot is then unchanging and the scheduler sees no dependence (`CTmcCarPosition::read`, last 2 lines). `-fstrict-aliasing`
+  does the same, so try it once to see whether it is this.
+- `movt; exts.w; tst` or `negc; exts.w; tst` on a flag test: an inline function that returns `short` (`inline short isSystemState(int flag)`).
+- A zero shared between two address-taken variables and an argument, with a flag that has a zero of its own: the flag's `= 0` stands after the
+  others in the source. In a `while` loop of a list reader, language, region and the like are set to 0 before the loop (`readNavCoreMessage`).
+
+`if (a) ... else if (b) ... else ...` as the last statement of a loop: a `continue` at the end of one arm changes nothing but the
+branch prediction, and with it which side fills the delay slot. A conditional range test written as `if (done) break;` at the top
+of `for (;;)` keeps the test at the top, `for (; !done;)` moves it to the end. A comparison of a 0/1 value that comes out as
+`cmp/pl` is written `flag > 0`. (`tmcMain`)
+
+Two loops that use the same stack slot or register pair for `i` and `bit` share one function-scope variable. (`CTmcRouteList::copyMessages`)
+
+Several values in a row that all use the same scratch register (`r3`) although a lower one is free: one variable is reused for them
+(`byte = stream[1]; ... byte = stream[2]; ... byte = stream[5];`). Two flags in swapped registers: one of them shares its variable with
+a later flag, which lengthens its life and lowers its priority. `if (a || b)` on two `int` flags is folded to `(a | b) != 0`; `bool`
+flags keep both tests. (`CTmcSiriusDriver::decode`)
+
+An array element reached through its own address literal (`mov.l =s_maneuvers+8`) while a neighbour goes through the array base: the
+source indexes with the variable although its value is known there (`if (i == 2) ... s_maneuvers[i]`), the neighbour with a constant.
+(`firstManeuver`)

@@ -6135,6 +6135,7 @@ split src/MMI3GApplication/nav/CNavRGManeuverElementList_stream.cc
 split src/MMI3GApplication/nav/CNavRISegmentDescriptionList_stream.cc
 split src/MMI3GApplication/nav/CNavSignPostList_stream.cc
 split src/MMI3GApplication/nav/CNavSpeakerList_stream.cc
+split src/MMI3GApplication/nav/CNavSpeakerListRingSp.cc
 split src/MMI3GApplication/nav/CNavTrackpointList.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfoList.cc
 split src/MMI3GApplication/nav/CNavRISegmentInfoList_elements.cc
@@ -9681,6 +9682,7 @@ split src/MMI3GApplication/tmc/CTmcTextDecoder.cc
 split src/MMI3GApplication/tmc/CTmcSiriusDriver.cc
 split src/MMI3GApplication/tmc/CTmcSiriusDriver_states.cc
 split src/MMI3GApplication/tmc/CTmcSiriusDriver_data.cc
+split src/MMI3GApplication/tmc/CTmcSiriusDriver_decode.cc
 split src/MMI3GApplication/tmc/CTmcRdsDriver.cc
 split src/MMI3GApplication/tmc/tmcRdsMessages.cc
 split src/MMI3GApplication/tmc/tmcStationSelection.cc
