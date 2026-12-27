@@ -133,6 +133,40 @@ static inline int isLast(int shift) { return shift <= 31; }
 
 static inline int isAbove(unsigned index, unsigned last) { return index > last; }
 
+static inline int isNonZero(char c) { return c != 0; }
+
+static inline int isNonNeg(int value) { return value >= 0; }
+
+void CISLitDecodeTree::addCode(const char *bytes, const char *value, unsigned amount, int flags)
+{
+    if (isMissing(bytes) | isMissing(value))
+        return;
+    unsigned int word = 0;
+    int shift = 24;
+    while (isNonZero(*value) & isNonNeg(shift)) {
+        word |= (unsigned int)(unsigned char)*value++ << shift;
+        shift -= 8;
+    }
+    unsigned long long code = (unsigned long long)(unsigned int)(flags | 1) | ((unsigned long long)word << 32);
+    if (flags & 16)
+        code |= (unsigned int)(unsigned char)amount << 16;
+    else
+        code |= (unsigned int)(unsigned char)amount << 8;
+    CISLitTreeNode *table = m_table.m_nodes;
+    while (*bytes) {
+        unsigned char ch = *bytes++;
+        if (*bytes) {
+            CISLitTreeNode *node = &table[ch];
+            unsigned long long next = (node->code ^ 1) & 1;
+            if (!(int)next || !node->next)
+                node->next = (new CISLitTreeTable())->m_nodes;
+            table = table[ch].next;
+        } else {
+            table[ch].code = code;
+        }
+    }
+}
+
 CISLitDecodeTree *CISLitTreeCache::getTree(unsigned encoding, unsigned type, int size, int isCreated)
 {
     if (isAbove(encoding, TreeAmount - 1) | isAbove(type, EntryAmount - 1)) {
