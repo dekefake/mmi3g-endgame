@@ -382,9 +382,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   (frame 0x16c). The counter as `&&` tests (folds to `movt`/`and`), other field types and cse flags were tried.
 - `CInCh5::fileSimu` (0x8060f70): the static `last` initialiser calls `getTimeMs` through its own register and
   returns ahead of the main path's address load; ours shares one callee-saved register for both calls.
-- `CProcessCh5_hfs`:
-  `processGyro` (0x805b52c): 184 of 228; the original stores `+4` and `+5` through their own `this + 0xf8`/`0xf9`
-  pointers (ours `r0`-relative), all 24 orders of the three header stores and typed zero locals tried.
 - `CProcessCh5::processRIZ` (0x805cabc, the four wheel counters with jitter checks): 352 of 382; the branch shapes
   match, the original keeps `this` in `r11` and the counter in the zero register of the `v` local (`r9`); counter
   placement, the `msg` copy and loop forms tried.
