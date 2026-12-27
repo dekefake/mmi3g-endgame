@@ -15690,3 +15690,17 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   thing they shared (`case 1` ahead of `default`) within a minute; a second change (a `char c` per case instead of one for the
   function) was needed at the same time, so no single change to the draft showed anything. Try the plain source order (cases in
   numeric order, `default` last, locals in their block) before the order of the firmware's blocks: bb-reorder moved them.
+
+## What joining single-function files into the original unit settles (GCC 3.4, vdev-flexgps)
+
+- Strings shared between functions, inlined helpers and `__func__` names come out right without externs. A function that matched
+  alone and differs in the unit usually depended on a declaration that was too loose there.
+- **Symbol names change register choice**: cse hashes the characters of a `SYMBOL_REF`, so the order in which it tries equal values
+  depends on the name. When a last register swap resists every source shape, try the variable's likely real name.
+- **An `enum` variable has its own alias set**: stores to it may move across `int` stores, and the reverse. A state variable whose store
+  sits at another place than ours is probably an enum.
+- **A structure of `char` members has alignment 1**: assigning a `static const` one to a local gives a `memcpy` from an unaligned address.
+- **Constants handed to an inlined constructor become pseudos** that later zeros are taken from. If the original loads its zeros
+  afresh, the constants stand in the constructor's own base call: `Tokenizer(const char *s) : Parser(s, 0, 0) {}`.
+- **Stack slots follow the declaration order**, also between a class object with a constructor and plain arrays: a buffer above the
+  object is declared after it.

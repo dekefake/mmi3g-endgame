@@ -1,0 +1,455 @@
+src/vdev-flexgps/DbgLvl.c
+src/vdev-flexgps/FlexGPS.c
+src/vdev-flexgps/FlexGps_NavLibUpdaterAdapt.cpp
+src/vdev-flexgps/GpsNavLibAdapter_drvd.cpp
+src/vdev-flexgps/FlexGPS_TelegrammQueue.c
+src/vdev-flexgps/FlexGPS_version.c
+src/vdev-flexgps/FlexGPS_HexDump.c
+src/vdev-flexgps/FlexGPS_FwUpdate.c
+src/vdev-flexgps/flexgps_io_devctl.c
+src/vdev-flexgps/gps_sio.c
+src/vdev-flexgps/flexgps_io.c
+src/vdev-flexgps/gps_hw.c
+src/vdev-flexgps/FlexGPS_ParseOptions.c
+src/vdev-flexgps/main.c
+src/vdev-flexgps/reopenDebugDevice.c
+src/libcpp/delop.cpp -libcpp
+src/libcpp/newop.cpp -libcpp
+src/libcpp/throw.cpp -libcpp
+src/libcpp/gccex.cpp -libcpp
+src/vdev-flexgps/libcpp/newhand.cpp -libcpp
+src/libcpp/raisehan.cpp -libcpp
+src/vdev-flexgps/Sensors/GpsConfigurator.cpp -fno-unit-at-a-time
+src/vdev-flexgps/Sensors/GpsNormalizer.cpp -fno-builtin
+src/vdev-flexgps/Sensors/GpsUpdate.cpp
+src/vdev-flexgps/Sensors/nmeaChecksumOk.cpp
+src/vdev-flexgps/Sensors/ubxFrame.cpp -fno-unit-at-a-time
+src/vdev-flexgps/Sensors/GpsStreamDecoder.cpp
+src/vdev-flexgps/Sensors/GpsUBloxConfig.cpp
+src/vdev-flexgps/Sensors/GpsUblox.cpp
+src/vdev-flexgps/Sensors/AtmelGpsUpdate.cpp -m4 -drop=.gnu.linkonce.r._ZTVN7Sensors9GpsUpdateE
+src/vdev-flexgps/Sensors/version.cpp
+src/vdev-flexgps/navlibs-util/parser.cpp -fno-builtin
+src/vdev-flexgps/navlibs-util/bitreader.cpp
+src/vdev-flexgps/navlibs-util/endian.cpp
+src/vdev-flexgps/navlibs-util/bitstream.cpp
+src/vdev-flexgps/navlibs-util/rle.cpp
+src/vdev-flexgps/navlibs-util/stricmp.cpp
+src/vdev-flexgps/navlibs-util/version.cpp
+src/vdev-flexgps/navlibs-util/navassert.cpp
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/eh_personality.cc -supcxx
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/eh_terminate.cc -supcxx -drop=.text._ZSt13set_terminatePFvvE -drop=.text._ZSt14set_unexpectedPFvvE
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/eh_unex_handler.cc -supcxx
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/eh_throw.cc -supcxx
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/pure.cc -supcxx
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/tinfo.cc -supcxx -drop=.text._ZNSt8bad_castD2Ev -drop=.text._ZNSt8bad_castD1Ev -drop=.text._ZNSt8bad_castD0Ev -drop=.text._ZNSt10bad_typeidD2Ev -drop=.text._ZNSt10bad_typeidD1Ev -drop=.text._ZNSt10bad_typeidD0Ev -drop=.text._ZN10__cxxabiv120__si_class_type_infoD2Ev -drop=.text._ZN10__cxxabiv121__vmi_class_type_infoD2Ev -drop=.text._ZN10__cxxabiv121__vmi_class_type_infoD1Ev -drop=.text._ZN10__cxxabiv121__vmi_class_type_infoD0Ev -drop=.text._ZNK10__cxxabiv121__vmi_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_ -drop=.text._ZNK10__cxxabiv121__vmi_class_type_info12__do_dyncastEiNS_17__class_type_info10__sub_kindEPKS1_PKvS4_S6_RNS1_16__dyncast_resultE -drop=.text._ZNK10__cxxabiv121__vmi_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE -drop=.text.__dynamic_cast -drop=.gnu.linkonce.d._ZTVN10__cxxabiv121__vmi_class_type_infoE -drop=.gnu.linkonce.d._ZTIN10__cxxabiv121__vmi_class_type_infoE -drop=.gnu.linkonce.r._ZTSN10__cxxabiv121__vmi_class_type_infoE -drop=.gnu.linkonce.d._ZTVSt10bad_typeid -drop=.gnu.linkonce.d._ZTISt10bad_typeid -drop=.gnu.linkonce.r._ZTSSt10bad_typeid -drop=.gnu.linkonce.d._ZTVSt8bad_cast -drop=.gnu.linkonce.d._ZTISt8bad_cast -drop=.gnu.linkonce.r._ZTSSt8bad_cast
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/eh_alloc.cc -supcxx -drop=.data._ZZ18__gthread_active_pvE20__gthread_active_ptr
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/eh_catch.cc -supcxx -drop=.text._ZSt18uncaught_exceptionv
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/eh_exception.cc -supcxx -drop=.text._ZNSt9exceptionD2Ev -drop=.text._ZNSt9exceptionD1Ev -drop=.text._ZNSt9exceptionD0Ev -drop=.text._ZNSt13bad_exceptionD2Ev -drop=.text._ZNKSt9exception4whatEv -drop=.gnu.linkonce.d._ZTVSt9exception -drop=.gnu.linkonce.d._ZTISt9exception
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/eh_globals.cc -supcxx -drop=.data._ZZ18__gthread_active_pvE20__gthread_active_ptr
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/eh_term_handler.cc -supcxx
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/vterminate.cc -supcxx
+$GCC_3_4_4_SRC/libiberty/cp-demangle.c -supcxx
+$GCC_3_4_4_SRC/libstdc++-v3/libsupc++/eh_type.cc -supcxx
+lib1funcs:L_movstr_i4
+lib1funcs:L_sdivsi3_i4
+lib1funcs:L_set_fpscr
+$GCC_3_3_QNX_SRC/gcc/config/sh/divdi.c -divdi
+$GCC_3_4_4_SRC/gcc/unwind-sjlj.c -gccrt
+libgcc2:udivmoddi4
+libgcc2:clz
+lib1funcs:L_udivsi3_i4
+$OPENQNX/trunk/lib/c/1/access.c -libc
+$OPENQNX/trunk/lib/c/1/cfgetispeed.c -libc
+$OPENQNX/trunk/lib/c/1/cfgetospeed.c -libc
+$OPENQNX/trunk/lib/c/1/cfsetispeed.c -libc
+$OPENQNX/trunk/lib/c/1/cfsetospeed.c -libc
+$OPENQNX/trunk/lib/c/1/close.c -libc
+$OPENQNX/trunk/lib/c/1/getpid.c -libc -patch=getpid
+$OPENQNX/trunk/lib/c/1/isatty.c -libc
+$OPENQNX/trunk/lib/c/1/lseek.c -libc
+$OPENQNX/trunk/lib/c/1/open.c -libc
+$OPENQNX/trunk/lib/c/1/read.c -libc
+$OPENQNX/trunk/lib/c/1/signal.c -libc -patch=signal
+$OPENQNX/trunk/lib/c/1/tcflush.c -libc
+$OPENQNX/trunk/lib/c/1/tcgetattr.c -libc
+$OPENQNX/trunk/lib/c/1/tcsetattr.c -libc
+$OPENQNX/trunk/lib/c/1/write.c -libc
+$OPENQNX/trunk/lib/c/1a/getopt.c -libc
+$OPENQNX/trunk/lib/c/1b/nanosleep.c -libc -patch=nanosleep
+$OPENQNX/trunk/lib/c/1c/pthread_attr_init.c -libc -patch=pthread_attr_init
+$OPENQNX/trunk/lib/c/1c/pthread_attr_setdetachstate.c -libc -patch=pthread_attr_setdetachstate
+$OPENQNX/trunk/lib/c/1c/pthread_attr_setinheritsched.c -libc -patch=pthread_attr_setinheritsched
+$OPENQNX/trunk/lib/c/1c/pthread_create.c -libc -patch=pthread_create
+$OPENQNX/trunk/lib/c/1c/pthread_getschedparam.c -libc
+$OPENQNX/trunk/lib/c/1c/pthread_getspecific.c -libc -patch=pthread_getspecific
+$OPENQNX/trunk/lib/c/1c/pthread_key_create.c -libc
+$OPENQNX/trunk/lib/c/1c/pthread_key_data.c -libc
+$OPENQNX/trunk/lib/c/1c/pthread_mutex_lock.c -libc -patch=pthread_mutex_lock
+$OPENQNX/trunk/lib/c/1c/pthread_mutex_unlock.c -libc -patch=pthread_mutex_unlock
+$OPENQNX/trunk/lib/c/1c/pthread_once.c -libc -patch=pthread_once
+$OPENQNX/trunk/lib/c/1c/pthread_self.c -libc -patch=pthread_self
+$OPENQNX/trunk/lib/c/1c/pthread_setspecific.c -libc -patch=pthread_setspecific
+$OPENQNX/trunk/lib/c/1g/tohn.c -libc
+$OPENQNX/trunk/lib/c/alloc/_calloc.c -libc
+$OPENQNX/trunk/lib/c/alloc/_free.c -libc
+$OPENQNX/trunk/lib/c/alloc/_malloc.c -libc
+$OPENQNX/trunk/lib/c/alloc/_realloc.c -libc
+$OPENQNX/trunk/lib/c/alloc/malloc.c -libc -DNDEBUG -patch=malloc
+$OPENQNX/trunk/lib/c/alloc/util.c -libc
+$OPENQNX/trunk/lib/c/ansi/_exit.c -libc
+$OPENQNX/trunk/lib/c/ansi/abort.c -libc
+$OPENQNX/trunk/lib/c/ansi/assert.c -libc -patch=assert
+$OPENQNX/trunk/lib/c/ansi/atexit.c -libc
+$OPENQNX/trunk/lib/c/ansi/exit.c -libc
+$OPENQNX/trunk/lib/c/ansi/abs.c -libc
+$OPENQNX/trunk/lib/c/ansi/qsort.c -libc
+$OPENQNX/trunk/lib/c/ansi/raise.c -libc
+$OPENQNX/trunk/lib/c/dispatch/dispatch.c -libc -patch=dispatch
+$OPENQNX/trunk/lib/c/dispatch/dispatch_sigwait.c -libc
+$OPENQNX/trunk/lib/c/dispatch/message.c -libc -patch=message
+$OPENQNX/trunk/lib/c/dispatch/resmgr.c -libc -patch=resmgr
+$OPENQNX/trunk/lib/c/dispatch/thread_pool.c -libc -patch=thread_pool
+$OPENQNX/trunk/lib/c/dispatch/vec_util.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_attr_init.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_attr_lock.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_attr_unlock.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_close_ocb_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_devctl_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_func_init.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_lock_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_lock_ocb_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_lseek_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_mmap_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_open_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_openfd_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_pathconf_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_power_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_read_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_read_verify.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_sleepon.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_stat_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_sync_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_sync_verify.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_time_update.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_unblock_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_unlock_ocb_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_utime_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_write_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_write_verify.c -libc
+kercall:ChannelCreate
+kercall:ChannelDestroy
+kercall:ClockTime_r
+kercall:ConnectAttach
+kercall:ConnectClientInfo
+kercall:ConnectDetach
+kercall:ConnectDetach_r
+kercall:MsgError
+kercall:MsgRead_r
+kercall:MsgReceive
+kercall:MsgReceivePulse
+kercall:MsgSend
+kercall:MsgSendPulse
+kercall:MsgSendv
+kercall:SchedGet
+kercall:SchedGet_r
+kercall:SignalKill
+kercall:SignalWaitinfo
+kercall:SyncMutexLock_r
+kercall:SyncMutexUnlock_r
+kercall:ThreadCreate_r
+$OPENQNX/trunk/lib/c/kercalls/__ker_err.c -libc
+$OPENQNX/trunk/lib/c/kercover/timertimeout.c -libc
+$OPENQNX/trunk/lib/c/kercover/traceevent.c -libc
+$OPENQNX/trunk/lib/c/qnx/devctl.c -libc
+$OPENQNX/trunk/lib/c/qnx/gettid.c -libc -patch=gettid
+$OPENQNX/trunk/lib/c/qnx/nsec2timespec.c -libc
+$OPENQNX/trunk/lib/c/qnx/sleepon.c -libc -DNDEBUG -patch=sleepon
+$OPENQNX/trunk/lib/c/qnx/tcischars.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_handler.c -libc -patch=_resmgr_handler
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_io_func.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_io_handler.c -libc -patch=_resmgr_io_handler
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_link_alloc.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_link_free.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_mmap_handler.c -libc -patch=_resmgr_mmap_handler
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_notify_handler.c -libc -patch=_resmgr_notify_handler
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_openfd_handler.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_unblock_handler.c -libc
+$OPENQNX/trunk/lib/c/resmgr/resmgr_data.c -libc
+$OPENQNX/trunk/lib/c/resmgr/resmgr_msgread.c -libc
+$OPENQNX/trunk/lib/c/resmgr/resmgr_msgwrite.c -libc
+$OPENQNX/trunk/lib/c/services/pathmgr_link.c -libc
+$OPENQNX/trunk/lib/c/services/slog.c -libc
+$OPENQNX/trunk/lib/c/services/slogdata.c -libc
+$OPENQNX/trunk/lib/c/stdio/fclose.c -libc -D_HAS_POSIX_C_LIB=1 -patch=fclose
+$OPENQNX/trunk/lib/c/stdio/feof.c -libc
+$OPENQNX/trunk/lib/c/stdio/fflush.c -libc
+$OPENQNX/trunk/lib/c/stdio/fgetc.c -libc
+$OPENQNX/trunk/lib/c/stdio/fileno.c -libc
+$OPENQNX/trunk/lib/c/stdio/flockfile.c -libc
+$OPENQNX/trunk/lib/c/stdio/fopen.c -libc
+$OPENQNX/trunk/lib/c/stdio/fprintf.c -libc -patch=fprintf
+$OPENQNX/trunk/lib/c/stdio/fputs.c -libc
+$OPENQNX/trunk/lib/c/stdio/fread.c -libc
+$OPENQNX/trunk/lib/c/stdio/fseek.c -libc
+$OPENQNX/trunk/lib/c/stdio/ftell.c -libc
+$OPENQNX/trunk/lib/c/stdio/perror.c -libc
+$OPENQNX/trunk/lib/c/stdio/printf.c -libc
+$OPENQNX/trunk/lib/c/stdio/puts.c -libc
+$OPENQNX/trunk/lib/c/stdio/sprintf.c -libc
+$OPENQNX/trunk/lib/c/stdio/sscanf.c -libc -patch=sscanf
+$OPENQNX/trunk/lib/c/stdio/strerror.c -libc
+$OPENQNX/trunk/lib/c/stdio/vprintf.c -libc
+$OPENQNX/trunk/lib/c/stdio/vsnprint.c -libc
+$OPENQNX/trunk/lib/c/stdio/vsprintf.c -libc
+$OPENQNX/trunk/lib/c/stdio/xfgpos.c -libc -patch=xfgpos
+$OPENQNX/trunk/lib/c/stdio/xfiles.c -libc -D_HAS_POSIX_C_LIB=1 -patch=xfiles
+$OPENQNX/trunk/lib/c/stdio/xfprout.c -libc
+$OPENQNX/trunk/lib/c/stdio/xfrprep.c -libc -patch=xfrprep
+$OPENQNX/trunk/lib/c/stdio/xfspos.c -libc -patch=xfspos
+$OPENQNX/trunk/lib/c/stdio/xfwprep.c -libc -patch=xfwprep
+$OPENQNX/trunk/lib/c/stdio/xprintf.c -libc -patch=xprintf
+$OPENQNX/trunk/lib/c/stdio/xputfld.c -libc -patch=xputfld
+$OPENQNX/trunk/lib/c/stdio/xputstr.c -libc -patch=xputstr
+$OPENQNX/trunk/lib/c/stdio/xputtxt.c -libc
+$OPENQNX/trunk/lib/c/stdio/xscanf.c -libc -patch=xscanf
+$OPENQNX/trunk/lib/c/stdio/xsprout.c -libc
+$OPENQNX/trunk/lib/c/stdio/xsyslock.c -libc -D_HAS_POSIX_C_LIB=1 -patch=xsyslock
+$OPENQNX/trunk/lib/c/string/atoi.c -libc
+$OPENQNX/trunk/lib/c/string/memchr.c -libc
+$OPENQNX/trunk/lib/c/string/memcmp.c -libc
+src/vdev-flexgps/libc/memcpy.s -libc
+$OPENQNX/trunk/lib/c/string/memmove.c -libc
+$OPENQNX/trunk/lib/c/string/sh/memset.s -libc
+$OPENQNX/trunk/lib/c/string/strcat.c -libc
+$OPENQNX/trunk/lib/c/string/strchr.c -libc
+$OPENQNX/trunk/lib/c/string/sh/strcmp.s -libc
+$OPENQNX/trunk/lib/c/string/sh/strcpy.s -libc
+$OPENQNX/trunk/lib/c/string/strlen.c -libc
+$OPENQNX/trunk/lib/c/string/strncat.c -libc
+$OPENQNX/trunk/lib/c/string/strncmp.c -libc
+$OPENQNX/trunk/lib/c/string/strncpy.c -libc
+$OPENQNX/trunk/lib/c/string/strnicmp.c -libc
+$OPENQNX/trunk/lib/c/string/strrchr.c -libc
+$OPENQNX/trunk/lib/c/string/strstr.c -libc
+$OPENQNX/trunk/lib/c/string/xstol.c -libc
+$OPENQNX/trunk/lib/c/string/strtol.c -libc -patch=strtol
+$OPENQNX/trunk/lib/c/string/xstoul.c -libc -patch=xstoul
+$OPENQNX/trunk/lib/c/support/__get_errno_ptr.c -libc -patch=__get_errno_ptr
+$OPENQNX/trunk/lib/c/support/sh/__stackavail.c -libc -patch=__stackavail
+$OPENQNX/trunk/lib/c/support/__tls.c -libc
+$OPENQNX/trunk/lib/c/support/_connect.c -libc
+$OPENQNX/trunk/lib/c/support/_connect_entry.c -libc -patch=_connect_entry
+$OPENQNX/trunk/lib/c/support/_devctl.c -libc
+$OPENQNX/trunk/lib/c/support/_init_libc.c -libc -patch=_init_libc
+$OPENQNX/trunk/lib/c/support/_math_emu_stub.c -libc
+$OPENQNX/trunk/lib/c/support/_vopen.c -libc
+$OPENQNX/trunk/lib/c/time/time.c -libc
+$OPENQNX/trunk/lib/c/unix/sys_err.c -libc -patch=sys_err
+$OPENQNX/trunk/lib/c/xopen/ioctl.c -libc -O1 -patch=ioctl
+$OPENQNX/trunk/lib/c/xopen/poll.c -libc -patch=poll
+$OPENQNX/trunk/lib/c/xopen/syslog.c -libc
+$OPENQNX/trunk/lib/c/xopen/writev.c -libc
+$OPENQNX/trunk/lib/c/1/fcntl.c -libc -patch=fcntl
+$OPENQNX/trunk/lib/c/1/getgid.c -libc
+$OPENQNX/trunk/lib/c/1/getuid.c -libc
+$OPENQNX/trunk/lib/c/1/sigaction.c -libc
+$OPENQNX/trunk/lib/c/1/sigaddset.c -libc -patch=sigaddset
+$OPENQNX/trunk/lib/c/1/sigdelset.c -libc -patch=sigdelset
+$OPENQNX/trunk/lib/c/1/sigempset.c -libc -patch=sigempset
+$OPENQNX/trunk/lib/c/1/sigfillset.c -libc -patch=sigfillset
+$OPENQNX/trunk/lib/c/1/sh/sigstub.S -libc -patch=sigstub
+$OPENQNX/trunk/lib/c/1/sysconf.c -libc -patch=sysconf
+$OPENQNX/trunk/lib/c/1/tcsendbreak.c -libc
+$OPENQNX/trunk/lib/c/1a/basename.c -libc
+$OPENQNX/trunk/lib/c/1b/sched_yield.c -libc
+$OPENQNX/trunk/lib/c/1c/sh/__my_thread_exit.s -libc
+$OPENQNX/trunk/lib/c/1c/pthread_attr_default.c -libc
+$OPENQNX/trunk/lib/c/1c/pthread_cond_broadcast.c -libc
+$OPENQNX/trunk/lib/c/1c/pthread_cond_destroy.c -libc
+$OPENQNX/trunk/lib/c/1c/pthread_cond_init.c -libc -patch=pthread_cond_init
+$OPENQNX/trunk/lib/c/1c/pthread_cond_signal.c -libc
+$OPENQNX/trunk/lib/c/1c/pthread_cond_timedwait.c -libc -patch=pthread_cond_timedwait
+$OPENQNX/trunk/lib/c/1c/pthread_cond_wait.c -libc -patch=pthread_cond_wait
+$OPENQNX/trunk/lib/c/1c/pthread_condattr_destroy.c -libc
+$OPENQNX/trunk/lib/c/1c/pthread_condattr_init.c -libc -patch=pthread_condattr_init
+$OPENQNX/trunk/lib/c/1c/pthread_detach.c -libc
+$OPENQNX/trunk/lib/c/1c/pthread_equal.c -libc
+$OPENQNX/trunk/lib/c/1c/pthread_exit.c -libc -D_HAS_POSIX_C_LIB=1 -patch=pthread_exit
+$OPENQNX/trunk/lib/c/1c/pthread_mutex_destroy.c -libc
+$OPENQNX/trunk/lib/c/1c/pthread_mutex_init.c -libc
+$OPENQNX/trunk/lib/c/1c/pthread_mutex_trylock.c -libc -patch=pthread_mutex_trylock
+$OPENQNX/trunk/lib/c/1c/pthread_sigmask.c -libc
+$OPENQNX/trunk/lib/c/1j/pthread_condattr_setclock.c -libc -patch=pthread_condattr_setclock
+$OPENQNX/trunk/lib/c/alloc/amblksiz.c -libc
+$OPENQNX/trunk/lib/c/alloc/band.c -libc -DNDEBUG -patch=band
+$OPENQNX/trunk/lib/c/alloc/barena.c -libc -patch=barena
+$OPENQNX/trunk/lib/c/alloc/compat.c -libc
+$OPENQNX/trunk/lib/c/alloc/dlist.c -libc -DNDEBUG -patch=dlist
+$OPENQNX/trunk/lib/c/alloc/flist.c -libc -patch=flist
+$OPENQNX/trunk/lib/c/alloc/malloc-config.c -libc -D__static_Bands=__Bands -D__static_nband=__nband
+$OPENQNX/trunk/lib/c/ansi/__exit.c -libc
+$OPENQNX/trunk/lib/c/ansi/_atexit.c -libc
+$OPENQNX/trunk/lib/c/ansi/_cleanup.c -libc -patch=_cleanup
+$OPENQNX/trunk/lib/c/ansi/getenv.c -libc
+$OPENQNX/trunk/lib/c/ansi/xctype.c -libc -D_HAS_POSIX_C_LIB=1 -patch=xctype -drop=._Getpctype
+$OPENQNX/trunk/lib/c/ansi/xmbtowc.c -libc -D_HAS_POSIX_C_LIB=1 -patch=xmbtowc
+$OPENQNX/trunk/lib/c/ansi/xmtx.c -libc -D_HAS_POSIX_C_LIB=1 -D__INLINE_FUNCTIONS__
+$OPENQNX/trunk/lib/c/ansi/xstate.c -libc -D_HAS_POSIX_C_LIB=1 -drop=._Getmbcurmax -drop=._Getpmbstate
+$OPENQNX/trunk/lib/c/ansi/xstoint.c -libc
+$OPENQNX/trunk/lib/c/ansi/xtolotab.c -libc -D_HAS_POSIX_C_LIB=1 -patch=xtolotab -drop=._Getptolower
+$OPENQNX/trunk/lib/c/ansi/xwctob.c -libc
+$OPENQNX/trunk/lib/c/ansi/xwctomb.c -libc -D_HAS_POSIX_C_LIB=1
+$OPENQNX/trunk/lib/c/atomic/sh/atomic_add.s -libc -patch=atomic_add
+$OPENQNX/trunk/lib/c/atomic/sh/atomic_clr.s -libc -patch=atomic_clr
+$OPENQNX/trunk/lib/c/atomic/sh/atomic_set.s -libc -patch=atomic_set
+$OPENQNX/trunk/lib/c/atomic/sh/atomic_sub.s -libc -patch=atomic_sub
+$OPENQNX/trunk/lib/c/dispatch/_thread_pool_thread.c -libc -patch=_thread_pool_thread
+$OPENQNX/trunk/lib/c/iofunc/_iofunc_misc.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_check_access.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_chmod_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_chown_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_client_info.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_close_dup_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_close_ocb.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_devctl.c -libc -patch=iofunc_devctl
+$OPENQNX/trunk/lib/c/iofunc/iofunc_fdinfo_default.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_lock.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_lseek.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_mmap.c -libc -patch=iofunc_mmap
+$OPENQNX/trunk/lib/c/iofunc/iofunc_ocb_attach.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_ocb_calloc.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_ocb_detach.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_open.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_openfd.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_pathconf.c -libc -patch=iofunc_pathconf
+$OPENQNX/trunk/lib/c/iofunc/iofunc_power.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_stat.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_unblock.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_utime.c -libc
+kercall:ConnectClientInfo_r
+kercall:ConnectFlags
+kercall:ConnectFlags_r
+kercall:ConnectServerInfo
+kercall:MsgInfo
+kercall:MsgInfo_r
+kercall:MsgRead
+kercall:MsgReadv
+kercall:MsgReplyv
+kercall:MsgSendnc
+kercall:MsgSendnc_r
+kercall:MsgSendv_r
+kercall:MsgSendvnc
+kercall:MsgWrite
+kercall:SchedYield
+kercall:SignalAction
+kercall:SignalFault
+kercall:SignalProcmask_r
+kercall:SignalReturn
+kercall:SyncCondvarSignal_r
+kercall:SyncCondvarWait_r
+kercall:SyncDestroy_r
+kercall:SyncTypeCreate_r
+kercall:ThreadDestroy
+kercall:ThreadDestroy_r
+kercall:ThreadDetach_r
+kercall:TimerTimeout
+kercall:TimerTimeout_r
+kercall:__SysCpupageGet
+kercall:__SysCpupageSet
+kercall:__traceevent
+$OPENQNX/trunk/lib/c/qnx/tcinject.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_access.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_close_handler.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_connect_handler.c -libc -patch=_resmgr_connect_handler
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_disconnect_handler.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_dup_handler.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_handle.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_iofuncs.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_link_handler.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_link_query.c -libc
+$OPENQNX/trunk/lib/c/resmgr/_resmgr_mount_handler.c -libc
+$OPENQNX/trunk/lib/c/resmgr/resmgr_devino.c -libc
+$OPENQNX/trunk/lib/c/resmgr/resmgr_open_bind.c -libc
+$OPENQNX/trunk/lib/c/resmgr/resmgr_pathname.c -libc
+$OPENQNX/trunk/lib/c/services/netmgr_remote_nd.c -libc
+$OPENQNX/trunk/lib/c/services/pmd_power.c -libc
+$OPENQNX/trunk/lib/c/stdio/_fsopen.c -libc
+$OPENQNX/trunk/lib/c/stdio/fdopen.c -libc -patch=fdopen
+$OPENQNX/trunk/lib/c/stdio/fputc.c -libc
+$OPENQNX/trunk/lib/c/stdio/fwrite.c -libc
+$OPENQNX/trunk/lib/c/stdio/snprintf.c -libc
+$OPENQNX/trunk/lib/c/stdio/xfbuf.c -libc
+$OPENQNX/trunk/lib/c/stdio/xgetfld.c -libc -patch=xgetfld
+$OPENQNX/trunk/lib/c/stdio/xgetfloa.c -libc -patch=xgetfloa
+$OPENQNX/trunk/lib/c/stdio/xgetint.c -libc -patch=xgetint
+$OPENQNX/trunk/lib/c/stdio/xgetstr.c -libc -patch=xgetstr
+$OPENQNX/trunk/lib/c/stdio/xldtob.c -libc -patch=xldtob
+$OPENQNX/trunk/lib/c/stdio/xlitob.c -libc
+$OPENQNX/trunk/lib/c/string/xstoll.c -libc
+$OPENQNX/trunk/lib/c/string/xstoull.c -libc -patch=xstoull
+$OPENQNX/trunk/lib/c/support/_conf_get.c -libc
+$OPENQNX/trunk/lib/c/support/_connect_ctrl.c -libc -patch=_connect_ctrl
+$OPENQNX/trunk/lib/c/support/_math_emu_callout.c -libc
+$OPENQNX/trunk/lib/c/support/_math_emu_load.c -libc
+$OPENQNX/trunk/lib/c/support/_syspage_time.c -libc -patch=_syspage_time
+$OPENQNX/trunk/lib/c/time/localtim.c -libc -D_HAS_POSIX_C_LIB=1
+$OPENQNX/trunk/lib/c/time/strftime.c -libc -D_HAS_POSIX_C_LIB=1
+$OPENQNX/trunk/lib/c/time/xgettime.c -libc
+$OPENQNX/trunk/lib/c/time/xgetzone.c -libc -D_HAS_POSIX_C_LIB=1
+$OPENQNX/trunk/lib/c/time/xstrftim.c -libc
+$OPENQNX/trunk/lib/c/time/xttotm.c -libc -D_HAS_POSIX_C_LIB=1
+$OPENQNX/trunk/lib/c/time/xtzset.c -libc -patch=xtzset
+$OPENQNX/trunk/lib/c/unix/tcsetsid.c -libc
+$OPENQNX/trunk/lib/c/xopen/fstat64.c -libc
+$OPENQNX/trunk/lib/c/1a/confstr.c -libc -patch=confstr
+$OPENQNX/trunk/lib/c/1b/mmap.c -libc -patch=mmap
+$OPENQNX/trunk/lib/c/1b/munmap.c -libc -patch=munmap
+src/vdev-flexgps/libc/pthread_fork.c -libc
+$OPENQNX/trunk/lib/c/alloc/core.c -libc -patch=core
+$OPENQNX/trunk/lib/c/ansi/_findenv.c -libc
+$OPENQNX/trunk/lib/c/ansi/ldiv.c -libc -patch=ldiv
+$OPENQNX/trunk/lib/c/ansi/localeco.c -libc -D_HAS_POSIX_C_LIB=1 -patch=localeco -drop=.localeconv
+$OPENQNX/trunk/lib/c/ansi/xldscale.c -libc
+$OPENQNX/trunk/lib/c/ansi/xldunsca.c -libc
+$OPENQNX/trunk/lib/c/ansi/xstold.c -libc -patch=xstold
+$OPENQNX/trunk/lib/c/ansi/xstopfx.c -libc -patch=xstopfx
+$OPENQNX/trunk/lib/c/ansi/xstoxflt.c -libc -patch=xstoxflt
+$OPENQNX/trunk/lib/c/ansi/xwcstate.c -libc -D_HAS_POSIX_C_LIB=1 -drop=._Getpwcstate
+$OPENQNX/trunk/lib/c/iofunc/_iofunc_lock.c -libc -patch=_iofunc_lock
+$OPENQNX/trunk/lib/c/iofunc/_iofunc_open.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_chmod.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_chown.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_close_dup.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_fdinfo.c -libc
+$OPENQNX/trunk/lib/c/iofunc/iofunc_llist_lock.c -libc
+kercall:ClockTime
+kercall:MsgKeyData_r
+kercall:MsgSendvnc_r
+$OPENQNX/trunk/lib/c/qnx/iofdinfo.c -libc
+$OPENQNX/trunk/lib/c/qnx/sopen.c -libc
+$OPENQNX/trunk/lib/c/services/__netmgr_send.c -libc -patch=__netmgr_send
+$OPENQNX/trunk/lib/c/services/_netmgr_connect.c -libc
+$OPENQNX/trunk/lib/c/services/procmgr_session.c -libc
+$OPENQNX/trunk/lib/c/services/sysmgr_confstr_set.c -libc
+$OPENQNX/trunk/lib/c/stdio/__fpinit.c -libc
+$OPENQNX/trunk/lib/c/stdio/__parse_oflag.c -libc
+$OPENQNX/trunk/lib/c/stdio/xgenld.c -libc
+$OPENQNX/trunk/lib/c/time/asctime.c -libc -D_HAS_POSIX_C_LIB=1 -patch=asctime -drop=._Getptimes -drop=.asctime_r
+$OPENQNX/trunk/lib/c/time/xgentime.c -libc -patch=xgentime
+$OPENQNX/trunk/lib/c/time/xgetdst.c -libc
+$OPENQNX/trunk/lib/c/time/xgetrules.c -libc
+$OPENQNX/trunk/lib/c/time/xisdst.c -libc -D_HAS_POSIX_C_LIB=1
+$OPENQNX/trunk/lib/c/ansi/div.c -libc -patch=div
+$OPENQNX/trunk/lib/c/ansi/xdscale.c -libc -patch=xdscale
+$OPENQNX/trunk/lib/c/ansi/xdunscal.c -libc
+$OPENQNX/trunk/lib/c/ansi/xldtento.c -libc -patch=xldtento
+$OPENQNX/trunk/lib/c/ansi/xlvalues.c -libc -D_HAS_POSIX_C_LIB=1
+$OPENQNX/trunk/lib/c/ansi/xstoflt.c -libc -patch=xstoflt
+$OPENQNX/trunk/lib/c/ansi/xvalues.c -libc -D_HAS_POSIX_C_LIB=1
+$OPENQNX/trunk/lib/c/iofunc/_iofunc_create.c -libc
+kercall:MsgSendsvnc
+kercall:MsgSendvs
+$OPENQNX/trunk/lib/c/stdio/__fpbufinit.c -libc -patch=__fpbufinit
+$OPENQNX/trunk/lib/c/stdio/setvbuf.c -libc -patch=setvbuf
+$OPENQNX/trunk/lib/c/ansi/xdnorm.c -libc

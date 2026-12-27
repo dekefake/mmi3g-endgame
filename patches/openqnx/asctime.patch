@@ -1,0 +1,19 @@
+--- a/time/asctime.c
++++ b/time/asctime.c
+@@ -82,16 +82,6 @@
+ 
+ #define TBUF_SIZE	sizeof("Day Mon dd hh:mm:ss yyyy\n")
+ 
+-_TLS_ARR_DEF(static, char, tbuf, TBUF_SIZE);
+-
+-char *(asctime)(const struct tm *t)
+-	{	/* format time as "Day Mon dd hh:mm:ss yyyy\n" */
+-	char *ptr = _TLS_ARR(tbuf);
+-
+-	(void)_CStrftime(ptr, TBUF_SIZE, "%c\n", t, &_CTinfo);
+-	return (ptr);
+-	}
+-
+ #if _ADD_POSIX	/* __QNX__ */
+ char *(asctime_r)(const struct tm *t, char *tbufp)
+ 	{	/* format time as "Day Mon dd hh:mm:ss yyyy\n" */

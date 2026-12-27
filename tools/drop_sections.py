@@ -12,7 +12,7 @@ def main():
     args = ap.parse_args()
     drop = set(args.drop)
     seen = set()
-    out, skip = [], False
+    out, weak, skip = [], [], False
     for line in open(args.asm):
         m = re.match(r"\s*\.section\s+([^,\s]+)", line)
         if m or re.match(r"\s*\.(text|data|bss)\s*$", line):
@@ -23,9 +23,13 @@ def main():
                 continue
         if not skip:
             out.append(line)
+        elif line.split()[:1] == [".weak"]:
+            weak.append(line)
     missing = drop - seen
     if missing:
         raise SystemExit("%s: no section %s" % (args.asm, " ".join(sorted(missing))))
+    defined = {line.split(":")[0] for line in out if re.match(r"[^\s:]+:", line)}
+    out += [line for line in weak if line.split()[1] in defined]
     open(args.asm, "w").writelines(out)
 
 

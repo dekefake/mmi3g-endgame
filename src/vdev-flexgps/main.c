@@ -1,91 +1,238 @@
 #define THREAD_POOL_PARAM_T dispatch_context_t
+
 #include <errno.h>
-#include <stdarg.h>
+#include <fcntl.h>
+#include <pthread.h>
 #include <signal.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <fcntl.h>
 #include <unistd.h>
-#include <pthread.h>
-#include <sys/neutrino.h>
-#include <sys/trace.h>
-#include <sys/iofunc.h>
 #include <sys/dispatch.h>
+#include <sys/iofunc.h>
+#include <sys/neutrino.h>
 #include <sys/slog.h>
+#include <sys/trace.h>
 #include "flexgps.h"
+#include "flexgps_resmgr.h"
+#include "hblog.h"
 
-#define HB_SLOG_CODE(minor) ((minor) << 20 | 20001)
+const char _QNX_info[256] =
+    "NAME=vdev-flexgps\0"
+    "DATE=2010/07/02_08-41-27_UTC\0"
+    "HOST=OEHHOBRUEGGMANN\0"
+    "USER=OBrueggmann\0"
+    "PLABEL=PL_qnx_vdev-flexgps_10265A\0"
+    "QNX_LABEL=RL_qnx_632_PSP3_09452A\0"
+    "QNX_VERSION=632\0"
+    "GCC_VERSION=3.4.4";
 
-void hb_slogf(int code, int severity, const char *fmt, ...);
-void hb_error(const char *fmt, ...);
-void hb_info(const char *fmt, ...);
+extern iofunc_funcs_t FlexGPS_OcbFuncs;
 
-struct FlexGPS_SioCfg {
-    int debugOn;
-    int waitMs;
-    int resetMode;
-};
+static char *FlexGPS_DevNames[] = { "/dev/flexgps", "/dev/flexgps_update" };
+iofunc_mount_t FlexGPS_Mount = { 0, 0, 0, 0, &FlexGPS_OcbFuncs };
+iofunc_funcs_t FlexGPS_OcbFuncs = { _IOFUNC_NFUNCS, flexgps_ocb_calloc, flexgps_ocb_free };
 
-extern const char _QNX_info[256] __asm__("s_08085458");
-extern const char s_ProcessStarted[] __asm__("s_080855a0");
-extern const char s_ProcessTerminated[] __asm__("s_080855bc");
-extern const char s_Version[] __asm__("s_080855dc");
-extern const char s_rb[] __asm__("s_08085610");
+char *FlexGPS_ConfigFile = NULL;
+int FlexGPS_AttachId = 0;
+static resmgr_connect_funcs_t FlexGPS_ConnectFuncs = { 0 };
+static resmgr_io_funcs_t FlexGPS_IoFuncs = { 0 };
 
-extern int signals[] __asm__("d_0808d724");
-extern char *FlexGPS_DevPath __asm__("d_0808d720");
-extern char *FlexGPS_DevNames[] __asm__("d_0808d6e4");
-extern char *FlexGPS_SioName __asm__("d_08092c80");
-extern char *FlexGPS_DbgName __asm__("d_08092c84");
-extern char *FlexGPS_CfgName __asm__("d_08092d38");
-extern char *FlexGPS_ConfigFile __asm__("d_0808e634");
-extern int DbgLvl __asm__("d_08092c78");
-extern struct FlexGPS_SioCfg FlexGPS_SioCfg __asm__("d_08092c58");
-extern resmgr_connect_funcs_t FlexGPS_ConnectFuncs __asm__("d_0808e63c");
-extern resmgr_io_funcs_t FlexGPS_IoFuncs __asm__("d_0808e660");
-extern iofunc_attr_t FlexGPS_Attr[2] __asm__("d_08092c88");
+int DbgLvl;
+int FlexGPS_DbgFd;
+char *SioDevName;
+char *DbgDevice;
+char *CfgFile;
+iofunc_attr_t IoAttr[2];
 
-void hb_signal_handler(int sig);
-int FlexGPS_ParseOptions(int argc, char *argv[]) __asm__("FUN_0804c720");
-int initFlexGPS(int fd, int (*bootMode)(int), int (*resetPin)(int), int resetMode, FILE *cfg) __asm__("FUN_08047ae0");
-int GPS_SetGPSBootMode(int mode);
-int GPS_ResetPinActivate(int on);
-int gpsSioOpen(const char *name);
-int gpsDevCreate(int fd, int dbgfd);
-int ldc(const char *name);
-const char **FlexGPS_getVersionInfo(void);
-void FlexGPS_setTimestampCallback(int (*cb)(void));
-int TimeAccess_ms(void) __asm__("FUN_0804c220");
-int TimeAccess_Info(int fd, const char *who);
-void *FlexGPS_DbgReopen(void *arg) __asm__("FUN_0804e260");
-int flexgps_io_open(resmgr_context_t *ctp, io_open_t *msg, iofunc_attr_t *attr, void *extra);
-int flexgps_io_read(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_0804baa0");
-int flexgps_io_write(resmgr_context_t *ctp, io_write_t *msg, iofunc_ocb_t *ocb);
-int flexgps_io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, iofunc_ocb_t *ocb) __asm__("FUN_0804a9e0");
-int flexgps_io_close_ocb(resmgr_context_t *ctp, void *reserved, iofunc_ocb_t *ocb);
+unsigned char hb_slog_level = _SLOG_INFO;
 
-static void hb_process_started(void)
+void hb_slogi(int code, int severity, int nargs, ...)
 {
-    hb_slogf(HB_SLOG_CODE(1), _SLOG_INFO, s_ProcessStarted, getpid());
+    int ret = 0;
+    va_list ap;
+
+    if (severity <= hb_slog_level) {
+        va_start(ap, nargs);
+        ret = slogi(code, severity, nargs, ap);
+        if (ret == -1)
+            perror("Fatal: Could not write slog event");
+    }
     return;
 }
 
-static void hb_process_terminated(void)
+void hb_slogb(int code, int severity, void *data, int size)
 {
-    hb_slogf(HB_SLOG_CODE(2), _SLOG_INFO, s_ProcessTerminated, getpid());
+    int ret = 0;
+
+    if (severity <= hb_slog_level) {
+        ret = slogb(code, severity, data, size);
+        if (ret == -1)
+            perror("Fatal: Could not write slog event");
+    }
     return;
 }
 
-static const char *hb_version(void)
+void hb_slogf(int code, int severity, const char *fmt, ...)
 {
-    return s_Version;
+    int ret = 0;
+    va_list ap;
+    char *buf;
+    int prefixlen;
+
+    prefixlen = strlen(__progname);
+    if (severity <= hb_slog_level) {
+        if ((buf = malloc(prefixlen + strlen(fmt) + 3)) != NULL) {
+            strcpy(buf, __progname);
+            buf[prefixlen] = ':';
+            buf[prefixlen + 1] = ' ';
+            strcpy(&buf[prefixlen + 2], fmt);
+            va_start(ap, fmt);
+            ret = vslogf(code, severity, buf, ap);
+            free(buf);
+            if (ret == -1)
+                perror("Fatal: Could not write slog event");
+        }
+    }
+    return;
 }
 
-static void hb_exit(int status)
+void hb_vslogf(int code, int severity, const char *fmt, va_list ap)
+{
+    int ret = 0;
+    char *buf;
+    int prefixlen;
+
+    prefixlen = strlen(__progname);
+    if (severity <= hb_slog_level) {
+        if ((buf = malloc(prefixlen + strlen(fmt) + 3)) != NULL) {
+            strcpy(buf, __progname);
+            buf[prefixlen] = ':';
+            buf[prefixlen + 1] = ' ';
+            strcpy(&buf[prefixlen + 2], fmt);
+            ret = vslogf(code, severity, buf, ap);
+            free(buf);
+            if (ret == -1)
+                perror("Fatal: Could not write slog event");
+        }
+    }
+    return;
+}
+
+void hb_error(const char *fmt, ...)
+{
+    va_list ap;
+
+    va_start(ap, fmt);
+    hb_vslogf(HB_SLOG_CODE(0), _SLOG_ERROR, fmt, ap);
+    return;
+}
+
+void hb_warning(const char *fmt, ...)
+{
+    va_list ap;
+
+    va_start(ap, fmt);
+    hb_vslogf(HB_SLOG_CODE(0), _SLOG_WARNING, fmt, ap);
+    return;
+}
+
+void hb_info(const char *fmt, ...)
+{
+    va_list ap;
+
+    va_start(ap, fmt);
+    hb_vslogf(HB_SLOG_CODE(0), _SLOG_INFO, fmt, ap);
+    return;
+}
+
+void hb_process_started(void)
+{
+    hb_slogf(HB_SLOG_CODE(1), _SLOG_INFO, "process started PID=0x%08X", getpid());
+    return;
+}
+
+void hb_process_terminated(void)
+{
+    hb_slogf(HB_SLOG_CODE(2), _SLOG_INFO, "process terminated PID=0x%08X", getpid());
+    return;
+}
+
+const char *hb_version(void)
+{
+    return "V8.16a";
+}
+
+void hb_exit(int status)
 {
     hb_process_terminated();
     exit(status);
+}
+
+void hb_signal_handler(int sig)
+{
+    hb_slogf(HB_SLOG_CODE(8), _SLOG_INFO, "Got Signal (%d)", sig);
+    hb_process_terminated();
+    exit(0);
+}
+
+static char *FlexGPS_DevPath = "/dev/flexgps";
+static int signals[] = { SIGTERM, SIGINT, SIGHUP, SIGALRM, SIGQUIT, SIGABRT, 0 };
+
+int ldc(const char *name)
+{
+    FILE *f;
+    int ret;
+    int n;
+    long size;
+    char *buf = NULL;
+
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "ldc: attempting to open %s\n", name);
+    f = fopen(FlexGPS_ConfigFile, "rb");
+    if (f == NULL) {
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "ldc: could not open %sn\n", name);
+        ret = -1;
+    } else {
+        ret = fseek(f, 0, SEEK_END);
+        if (ret != 0) {
+            DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "ldc: could not seek to end of %s\n", name);
+        } else {
+            size = ftell(f);
+            if (size == -1) {
+                DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "ldc: could not get file size.\n", name);
+                ret = -1;
+            } else {
+                DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "ldc: will load %d bytes from file %s.\n", size, name);
+            }
+            fseek(f, 0, SEEK_SET);
+            if (ret == 0) {
+                buf = calloc(size + 1, 1);
+                if (buf == NULL) {
+                    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "ldc: could not allocate %d byte for config buffer.\n", size);
+                    ret = -1;
+                } else {
+                    n = fread(buf, 1, size, f);
+                    if (n != size) {
+                        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3,
+                                  "ldc: could not read dynamic configuration from %s, errno %d, ret %d\n", name,
+                                  errno, n);
+                        ret = -1;
+                    } else {
+                        ret = FlexGPS_SetConfigBuffer(buf, size);
+                    }
+                    if (ret != 0) {
+                        if (buf != NULL)
+                            free(buf);
+                    }
+                }
+            }
+        }
+        if (f != NULL)
+            fclose(f);
+    }
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "ldc: completed dynamic configuration with status %d\n", ret);
+    return ret;
 }
 
 static const char *hb_get_info(const char *key)
@@ -131,15 +278,15 @@ int main(int argc, char *argv[])
         if (signal(signals[i], hb_signal_handler) == SIG_ERR)
             hb_error(" Could not attach signal %d (entry %d) errno %d <%s>", signals[i], i, errno, strerror(errno));
     }
-    if ((FlexGPS_SioName = calloc(128, 1)) == NULL) {
+    if ((SioDevName = calloc(128, 1)) == NULL) {
         hb_error("Cannot allocate memory for GPS sio devicename");
         hb_exit(1);
     }
-    if ((FlexGPS_DbgName = malloc(128)) == NULL) {
+    if ((DbgDevice = malloc(128)) == NULL) {
         hb_error("Cannot allocate memory for debug channel devicename");
         hb_exit(1);
     }
-    if ((FlexGPS_CfgName = calloc(128, 1)) == NULL) {
+    if ((CfgFile = calloc(128, 1)) == NULL) {
         hb_error("Cannot allocate memory for gps config file devicename");
         hb_exit(1);
     }
@@ -151,16 +298,16 @@ int main(int argc, char *argv[])
         hb_error("Error in command line options");
         hb_exit(1);
     }
-    if (*FlexGPS_CfgName == 0) {
+    if (*CfgFile == 0) {
         hb_error("No GPS config file specified");
     } else {
         TraceEvent(_NTO_TRACE_INSERTUSRSTREVENT, 0, "vdev-flexgps open GPS config file");
-        cfg = fopen(FlexGPS_CfgName, s_rb);
+        cfg = fopen(CfgFile, "rb");
         if (cfg != NULL) {
-            hb_error("vdev-flexgps GPS config file %s opened handel = %d ", FlexGPS_CfgName, cfg);
+            hb_error("vdev-flexgps GPS config file %s opened handel = %d ", CfgFile, cfg);
             TraceEvent(_NTO_TRACE_INSERTUSRSTREVENT, 0, "vdev-flexgps GPS config file opened");
         } else {
-            hb_error("Cannot open gps configuration file <%s> reason <%s>", FlexGPS_CfgName, strerror(errno));
+            hb_error("Cannot open gps configuration file <%s> reason <%s>", CfgFile, strerror(errno));
             hb_exit(1);
         }
     }
@@ -172,83 +319,83 @@ int main(int argc, char *argv[])
         printf("vdev-flexpgs: unable to start Gps driver - drivers pathname %s still exist\n", FlexGPS_DevPath);
         hb_exit(1);
     }
-    if ((DbgFd = open(FlexGPS_DbgName, O_RDWR, 0)) == -1) {
-        DbgFd = stdout->_Handle;
-        DbgLvlOut(DbgFd, DbgLvlInfo + 3, "$ERR open debug device %s errno (%d)", FlexGPS_DbgName, errno);
-        hb_error("ERROR open specified debug device %s - DEBUG MESSAGES WERE DISABLED", FlexGPS_DbgName);
+    if ((FlexGPS_DbgFd = open(DbgDevice, O_RDWR, 0)) == -1) {
+        FlexGPS_DbgFd = stdout->_Handle;
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "$ERR open debug device %s errno (%d)", DbgDevice, errno);
+        hb_error("ERROR open specified debug device %s - DEBUG MESSAGES WERE DISABLED", DbgDevice);
         dbgLvl = DbgLvl;
         DbgLvl = DbgLvlInfo + 99;
         if (pthread_attr_init(&attr) != 0) {
-            DbgLvlOut(DbgFd, DbgLvlInfo + 3,
+            DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3,
                       "FlexGPS $ERR on pthread_attr_init attr_Connect_Debug_Device errno=- %d - %s\n", errno,
                       strerror(errno));
             return 1;
         }
         if (pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED) != 0) {
-            DbgLvlOut(DbgFd, DbgLvlInfo + 3,
+            DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3,
                       "FlexGPS $ERR on pthread_attr_setdetachstate attr_Connect_Debug_Device errno=- %d - %s\n",
                       errno, strerror(errno));
             return 1;
         }
-        if (pthread_create(NULL, &attr, FlexGPS_DbgReopen, &dbgLvl) != 0) {
-            DbgLvlOut(DbgFd, DbgLvlInfo + 1, "vdev-flexpgs: $ERR on pthread_create - %d - %s\n", errno,
+        if (pthread_create(NULL, &attr, reopenDebugDevice, &dbgLvl) != 0) {
+            DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "vdev-flexpgs: $ERR on pthread_create - %d - %s\n", errno,
                       strerror(errno));
             return 1;
         }
     } else {
-        DbgLvlOut(DbgFd, DbgLvlInfo + 1, "\nFlexGPS opened debug device '%s' as %d\n", FlexGPS_DbgName, DbgFd);
-        DbgLvlOut(DbgFd, DbgLvlInfo + 3, "Debuglevel verbose %d (default is %d)\n", DbgLvl, 1);
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "\nFlexGPS opened debug device '%s' as %d\n", DbgDevice, FlexGPS_DbgFd);
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "Debuglevel verbose %d (default is %d)\n", DbgLvl, 1);
     }
-    if (strcmp(FlexGPS_DbgName, "/dev/null") == 0) {
+    if (strcmp(DbgDevice, "/dev/null") == 0) {
         DbgLvl = DbgLvlInfo + 99;
         hb_info("No debug channel specified - DEBUG MESSAGES WERE DISABLED");
     } else {
-        printf("Debug filehandle = %X\n", DbgFd);
-        printf("For further debug messages have a look at multicore output consoles '%s'\n", FlexGPS_DbgName);
+        printf("Debug filehandle = %X\n", FlexGPS_DbgFd);
+        printf("For further debug messages have a look at multicore output consoles '%s'\n", DbgDevice);
     }
-    DbgLvlOut(DbgFd, DbgLvlInfo + 3, "Debuglevel LVL_ERR\n");
-    DbgLvlOut(DbgFd, DbgLvlInfo + 2, "Debuglevel LVL_ERR_LOW\n");
-    DbgLvlOut(DbgFd, DbgLvlInfo + 2, "Debuglevel LVL_WARN\n");
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "Debuglevel LVL_WARN_LOW\n");
-    DbgLvlOut(DbgFd, DbgLvlInfo + 3, "Debuglevel LVL_INFO_HIGH\n");
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "Debuglevel LVL_INFO\n");
-    DbgLvlOut(DbgFd, DbgLvlInfo, "Debuglevel LVL_INFO_LOW\n");
-    v = FlexGPS_getVersionInfo();
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "FlexGPS_Drv Version = ");
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "Debuglevel LVL_ERR\n");
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 2, "Debuglevel LVL_ERR_LOW\n");
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 2, "Debuglevel LVL_WARN\n");
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "Debuglevel LVL_WARN_LOW\n");
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "Debuglevel LVL_INFO_HIGH\n");
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "Debuglevel LVL_INFO\n");
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo, "Debuglevel LVL_INFO_LOW\n");
+    v = (const char **)FlexGPS_getVersionInfo();
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "FlexGPS_Drv Version = ");
     if (v != NULL) {
-        DbgLvlOut(DbgFd, DbgLvlInfo + 1, "%s  FlexGPS built @ %s, %s\n", v[0], v[1], v[2]);
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "%s  FlexGPS built @ %s, %s\n", v[0], v[1], v[2]);
         hb_info("%s  FlexGPS built @ %s, %s", v[0], v[1], v[2]);
-        DbgLvlOut(DbgFd, DbgLvlInfo + 1, "  Additional: \n");
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "  Additional: \n");
         for (i = 3; i < 11; i += 2) {
             if (v[i] != NULL && v[i + 1] != NULL) {
-                DbgLvlOut(DbgFd, DbgLvlInfo + 1, "%s %s\n", v[i], v[i + 1]);
+                DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "%s %s\n", v[i], v[i + 1]);
                 hb_info("Driver uses %s %s", v[i], v[i + 1]);
             }
         }
         for (; v[i] != NULL; i++)
-            DbgLvlOut(DbgFd, DbgLvlInfo + 1, "%s\n", v[i]);
-        DbgLvlOut(DbgFd, DbgLvlInfo + 1, " |Ende\n");
+            DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "%s\n", v[i]);
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, " |Ende\n");
     } else {
-        DbgLvlOut(DbgFd, DbgLvlInfo + 3, "$E unbekannt (errno = %d, Strings = %p)", errno, v);
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "$E unbekannt (errno = %d, Strings = %p)", errno, v);
         hb_info("$E unbekannt (errno = %d, Strings = %p)", errno, NULL);
     }
     if (*FlexGPS_ConfigFile != 0 && ldc(FlexGPS_ConfigFile) != 0)
         hb_error("Dynamic configuration specified but couldn't be loaded; proceeding anyway.\n");
-    fd = gpsSioOpen(FlexGPS_SioName);
+    fd = gpsSioOpen(SioDevName);
     if (fd == -1 || fd == 0) {
-        hb_error(" Error Unable to open Gps serial port %s", FlexGPS_SioName);
+        hb_error(" Error Unable to open Gps serial port %s", SioDevName);
         hb_exit(1);
     }
-    if (gpsDevCreate(fd, DbgFd) != 0) {
+    if (gpsDevCreate(fd, FlexGPS_DbgFd) != 0) {
         hb_error(" Error unable to configure Gps serail port");
         hb_exit(1);
     }
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "vdev-flexpgs: Gps sio configured - OK\n");
-    if (initFlexGPS(fd, GPS_SetGPSBootMode, GPS_ResetPinActivate, FlexGPS_SioCfg.resetMode, cfg) != 0) {
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "vdev-flexpgs: Gps sio configured - OK\n");
+    if (initFlexGPS(fd, GPS_SetGPSBootMode, GPS_ResetPinActivate, FlexGPS_Settings.resetMode, cfg) != 0) {
         hb_error("Error on initFlexGPS - %d - %s", errno, strerror(errno));
         hb_exit(1);
     }
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "vdev-flexpgs: initFlexGPS - OK\n");
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "vdev-flexpgs: initFlexGPS - OK\n");
     if ((dpp = dispatch_create()) == NULL) {
         hb_error(" Error unable to allocate dispatch handle");
         hb_process_terminated();
@@ -261,19 +408,19 @@ int main(int argc, char *argv[])
     FlexGPS_ConnectFuncs.open = flexgps_io_open;
     FlexGPS_IoFuncs.devctl = flexgps_io_devctl;
     FlexGPS_IoFuncs.close_ocb = flexgps_io_close_ocb;
-    FlexGPS_IoFuncs.read = flexgps_io_read;
+    FlexGPS_IoFuncs.read = io_read;
     FlexGPS_IoFuncs.write = flexgps_io_write;
     for (i = 0, names = FlexGPS_DevNames; i < 2; i++, names++) {
-        iofunc_attr_init(&FlexGPS_Attr[i], S_IFCHR | 0666, NULL, NULL);
+        iofunc_attr_init(&IoAttr[i], S_IFCHR | 0666, NULL, NULL);
         id = resmgr_attach(dpp, &resmgr_attr, *names, _FTYPE_ANY, 0, &FlexGPS_ConnectFuncs, &FlexGPS_IoFuncs,
-                           &FlexGPS_Attr[i]);
+                           &IoAttr[i]);
     }
     if (id == -1) {
         hb_error(" Error unable to attach device name");
         hb_process_terminated();
         return 1;
     }
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "vdev-flexpgs: Attached device Path =%s\n", FlexGPS_DevPath);
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "vdev-flexpgs: Attached device Path =%s\n", FlexGPS_DevPath);
     memset(&pool_attr, 0, sizeof(pool_attr));
     pool_attr.handle = dpp;
     pool_attr.context_alloc = dispatch_context_alloc;
@@ -286,22 +433,22 @@ int main(int argc, char *argv[])
     pool_attr.increment = 1;
     pool_attr.maximum = 50;
     if ((tpp = thread_pool_create(&pool_attr, POOL_FLAG_EXIT_SELF)) == NULL) {
-        DbgLvlOut(DbgFd, DbgLvlInfo + 3, "%s: Unable to initialize thread pool.", argv[0]);
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "%s: Unable to initialize thread pool.", argv[0]);
         return 1;
     }
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "initialize thread pool - OK");
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "initialize thread pool - OK");
     tpp->flags &= ~POOL_FLAG_EXIT_SELF;
     if (thread_pool_start(tpp) == -1) {
-        DbgLvlOut(DbgFd, DbgLvlInfo + 3, "%s: thread_pool_start: ", argv[0]);
+        DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 3, "%s: thread_pool_start: ", argv[0]);
         return 1;
     }
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "threas pool start - OK");
-    DbgLvlOut(DbgFd, DbgLvlInfo + 1, "vdev-flexpgs: now running...\n");
-    FlexGPS_setTimestampCallback(TimeAccess_ms);
-    TimeAccess_Info(DbgFd, "FlexGPS main()");
-    free(FlexGPS_SioName);
-    free(FlexGPS_DbgName);
-    free(FlexGPS_CfgName);
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "threas pool start - OK");
+    DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "vdev-flexpgs: now running...\n");
+    FlexGPS_setTimestampCallback(TimeAccess_GetTime10ms);
+    TimeAccess_Info(FlexGPS_DbgFd, "FlexGPS main()");
+    free(SioDevName);
+    free(DbgDevice);
+    free(CfgFile);
     ctp = dispatch_context_alloc(dpp);
     for (;;) {
         if ((ctp = dispatch_block(ctp)) == NULL)

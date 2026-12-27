@@ -214,7 +214,7 @@ const char *ubxDefaultConfig =
     "InitialMinSV 4\n"
     "FixedAltitude 50000\n";
 
-const char *getUbxConfig(int version)
+const char *GpsGetUbxConfigVersion(int version)
 {
     switch (version) {
     case 300:
@@ -232,52 +232,50 @@ const char *getDefaultConfig()
     return ubxDefaultConfig;
 }
 
-short getUbxConfigId(const char *config)
+short GpsGetUbxCyclicCount(const char *config)
 {
-    Util::Tokenizer t;
 
     if (config == 0)
         return -1;
     if (*config != '#')
         return -1;
-    t.init(config, 0, 0);
-    t.setDelimiters(ubxConfigDelimiters);
-    t.skip();
-    t.skip();
-    if (!t.find(ubxConfigTag))
+    Util::Tokenizer t(config);
+    t.setDelims(ubxConfigDelimiters);
+    t.skipToken();
+    t.skipToken();
+    if (!t.expect(ubxConfigTag))
         return -1;
-    t.skip();
-    t.skip();
-    t.skip();
-    t.skip();
-    short id = t.getInt();
-    if (t.m_cur == 0)
+    t.skipToken();
+    t.skipToken();
+    t.skipToken();
+    t.skipToken();
+    short id = t.longValue();
+    if (!t.ok())
         id = -1;
     return id;
 }
 
-short getUbxConfigInfo(const char *config, UbxConfigInfo *info)
+short GpsGetUbxConfig(const char *config, UbxConfigInfo *info)
 {
     char version[50];
-    Util::Tokenizer t;
     int major, minor, patch;
 
     if (config == 0)
         return -1;
     if (*config != '#')
         return -1;
-    t.init(config, 0, 0);
-    t.setDelimiters(ubxConfigDelimiters);
-    t.skip();
-    t.skip();
-    if (!t.find(ubxConfigTag))
+    Util::Tokenizer t(config);
+    t.setDelims(ubxConfigDelimiters);
+    t.skipToken();
+    t.skipToken();
+    if (!t.expect(ubxConfigTag))
         return -1;
-    if (t.getToken(version, 50) == 0)
+    if (t.token(version, 50) == 0)
         return -1;
-    short id = t.getInt();
-    t.skip();
-    t.skip();
-    if (t.m_cur == 0)
+    short id = t.longValue();
+    t.skipToken();
+    t.skipToken();
+    if (!t.ok())
         return -1;
     if (sscanf(version, "%d.%d.%d", &major, &minor, &patch) != 3)
         return -1;

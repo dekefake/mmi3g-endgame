@@ -2533,17 +2533,9 @@ an object against the firmware from an address, skipping removed functions, `too
 function is, and `tools/objplace.py` reads where an object's data sections went from the literal words of its matched
 functions (SH gas stores the addend in place).
 
-A static executable without section headers (vdev-flexgps, ifs-root) takes the same fwasm/linkasm route: the link
-description's `section` lines give every output section from the layout (`.init`/`.fini` from the crt code,
-`.gcc_except_table`, `.ctors`, `.dtors`, `.jcr`, `.data`, `.got` and `.bss` in the data segment, the GOT start from
-the `.init`'s GOTPC word), linkasm writes `.init`/`.fini` units as code, and ld 2.17 `-static -e <entry>` links the
-units with `units/align.o` first (an `align .bss 3` empty section linked last would grow `.bss`). libc functions the C
-objects call by name get `export <name> <address> function 0` lines. `qnx_info.py --load-paddr --fill-bss --size`
-gives the ifs-root form; its `--usage` takes the usage text as a `#ifdef __USAGE` file (alignment 1, as these
-`QNX_usage` sections have). C objects that cut one original unit into functions need `--no-pad-data-sections`: the
-unit's literals continue at 2-aligned addresses after a function's strings. A literal one C object emitted and another reaches as `s_<address>` (an
-inlined copy of a function in the first object) is not in a unit: `tools/cobjsym.py placement.txt need.txt c`
-defines such names in the owning object and drops them from `need.txt`.
+A static executable without section headers (vdev-flexgps, ifs-root) links with ld 2.17 `-static -e <entry>`: `crt1`, `crti`, `crtBEGIN`, the
+objects of `objects.txt` in text order, `crtEND`, `crtn`. `qnx_info.py --load-paddr --fill-bss --size` gives the ifs-root form; its
+`--usage` takes the usage text as a `#ifdef __USAGE` file (alignment 1, as these `QNX_usage` sections have).
 
 HB binaries (srv_drivehandler, dev-irc, dev-mv2trace) share most of their framework code with MMI3GApplication.
 Compare each asm function's code with the other binaries' `bodies` ranges, masking `mov.l`/`mov.w` pool
@@ -2613,6 +2605,16 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
 - **Tables from public data**: check large tables against public sources before typing them out. libtools' 230 KB of Unicode tables come
   from UnicodeData 4.0.1 through `src/libtools/norm_gen.py`; dates and version differences between releases show up as a few wrong
   records.
+- **Common variables**: ld places them per object, each at the first object in link order that has the symbol, and inside one object in
+  the order of `bfd_hash_hash % 4051`. A variable between two commons of another object belongs to that object: libc's `_Multi_threaded`
+  sits among `_init_libc.o`'s. The gaps and the order also narrow down a lost name.
+- **What `--gc-sections` left behind**: data and strings of functions that are not in the binary (libc's `asctime.o`, a base class's vtable
+  that only a dead store used). Build the object with `-ffunction-sections` and drop the function's section with `tools/drop_sections.py`;
+  cutting the function from the source loses its strings and static data. GCC 2.95 names the sections `.<function>`, not `.text.<function>`.
+- **Closing in on the last shifts**: compare the symbol addresses of the new link with the reference and look only at where the difference
+  changes; each step is one missing or surplus object. `--defsym <name>=<address>` for names not yet defined lets the link run before
+  all of it is in source.
+- **lib1funcs members** come padded in some binaries and unpadded in others: `lib1funcs_asflags` in `tools/qnxlink.sh`.
 - **Library stubs**: `layout/so/<library>` lists names, sizes and versions in the library's order; `sdkN.sizes` holds sizes that an older
   SDK had. Imports get their size in `.dynsym` from there.
 - **Proof**: point `firmware` at a copy of the tree made of links, without the binary, build from an empty output folder for each firmware,

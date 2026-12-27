@@ -1,0 +1,16 @@
+--- a/ansi/xctype.c
++++ b/ansi/xctype.c
+@@ -37,11 +37,11 @@
+  _LO, _LO, _LO, _PU, _PU, _PU, _PU, _BB,
+  };	/* rest all match nothing */
+ 
+-_TLS_DATA_DEF(_IMPLICIT_EXTERN, _Ctype_t, _Ctype, &ctyp_tab[1]);
++_Ctype_t _Ctype = &ctyp_tab[1];
+ 
+ _Ctype_t (_Getpctype)(void)
+ 	{	/* get _Ctype table pointer */
+-	return (*_TLS_DATA_PTR(_Ctype));
++	return (_Ctype);
+ 	}
+ _STD_END
+ 

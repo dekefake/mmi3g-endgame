@@ -1,0 +1,28 @@
+--- a/ansi/localeco.c
++++ b/ansi/localeco.c
+@@ -34,7 +34,7 @@
+ 		/* static data */
+ static const char null[] = "";
+ 
+-_TLS_DEFINE_INIT(_IMPLICIT_EXTERN, struct lconv, _Locale) = {
++struct lconv _Locale = {
+ 		/* LC_MONETARY */
+ 	(char *)null,			/* currency_symbol */
+ 	(char *)null,			/* int_curr_symbol */
+@@ -94,7 +94,6 @@
+ 	(char *)null,			/* _Yes */
+ #endif
+ 	};
+-_TLS_DEFINE_NO_INIT(_IMPLICIT_EXTERN, struct lconv, _Locale);
+ 
+  #if !_MULTI_THREAD || _COMPILER_TLS && !_GLOBAL_LOCALE
+ 
+@@ -110,7 +109,7 @@
+  #else /* !_MULTI_THREAD || _COMPILER_TLS && !_GLOBAL_LOCALE */
+ struct lconv *(localeconv)(void)
+ 	{	/* get pointer to current locale */
+-	return (_TLS_DATA_PTR(_Locale));
++	return (&_Locale);
+ 	}
+  #endif /* !_MULTI_THREAD || _COMPILER_TLS && !_GLOBAL_LOCALE */
+ 
