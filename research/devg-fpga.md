@@ -15,9 +15,6 @@ with firmware asm for what is not in C yet.
 
 `park <function>` in the layout splices the firmware body over the C one; a static function also gets its address and size.
 
-- `fpga_dmac_transfer` (dmac.c): 1268 for 1344 bytes. The original places the copy after the final return and keeps the
-  misalignment in a saved register. The copy as inline function with early returns or nested tests, the order of the offset
-  terms, of the tests for the one-block transfer and the forms of the idle test were tried.
 - `fpga_3d_span_complex_x555` (span_x555.c): 6028 for 6142 bytes; `fpga_3d_span_complex_x888` (span_x888.c): 5756 for 5820.
   Same steps, prologue and most registers agree; about 300 instructions of each differ: the order and sharing of the case blocks
   and the copies between the three source factors (x888 has `srcRed` in r4 instead of r6). Tried: about 1500 mixes of the case orders of

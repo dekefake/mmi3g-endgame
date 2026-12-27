@@ -14737,3 +14737,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   pass moves the block ahead of the return to the function's end if it is the return's only predecessor, which shifts the
   rotation. `if (p) __asm__ (""); else __asm__ ("");` before the return keeps it in place; crossjump merges the arms after reload and
   the compare goes with them. Arms with operands merge only from the same source line.
+- **Two constants stored one after the other sit in different registers, one of them a rotating spill register** (`r0` here, `r2` there), where
+  ours adds 1 to the first: the first is one long-lived variable used at several places, which got no register and is rebuilt from its constant.
+- **Stack slots in another order**: a slot follows the pseudo's creation, so the slot list is the declaration list: locals first, then
+  the inlined function's parameters in their order, then its locals. A loop counter with a slot behind the inline's locals is a local, not the
+  parameter. Copies made after a call mean the call stands before the inlined function, not in it.
+- With slots right, split declaration from assignment to order the loads alone. (devg-fpga `fpga_dmac_transfer`, 302 to 0 halfwords.)
