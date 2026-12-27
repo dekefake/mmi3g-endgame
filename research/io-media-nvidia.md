@@ -1638,8 +1638,7 @@ they wait for a separate agent with a fresh approach.
   stores (41), every placement of the two `SETIOV`s and `x11c = 0` among them (990, 41-46), direct `iov[n].x` or
   struct-member iov stores (they take an `sp+72` base, 152), `memset`, a `cdb` pointer, a `p->` pointer, cdb bytes
   from a local array (167-234), `x11c`/`len` types, the bytes as `-fshort-enums` enums (no conflicts: they drop
-  behind the iov stores, 42; its 40320 orders 42) and single `-f` flags stay 41 or worse.) `FUN_0817d440` (sense
-  analysis, 818 lines) is untried.
+  behind the iov stores, 42; its 40320 orders 42) and single `-f` flags stay 41 or worse.)
   Wakeup, hp27 (41 to 19, the draft): a virtual base on `NvtiAtapiQnx` (strict; `x11c` and the other fields in alias set 0)
   is 33, and with it the `cdb_len`, `cdb` and `sense_len` bytes as `-fshort-enums` enums (one `nb` enum type) 19:
   alone the enums are 42 and the virtual base 33, so the bytes must conflict with the `x11c` store but not with the
