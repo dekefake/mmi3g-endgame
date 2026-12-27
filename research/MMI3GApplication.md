@@ -2234,8 +2234,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   setters (`(*self & m) != 0`, `|=`/`&=~` on char, short and int fields), float and `long long` stores, null-checked
   field reads, pair-array lookups, local statics through an extern guard, `char t[N]` temporaries, CHBList copy
   constructors and destructors with non-virtual elements, `g(a, 2147483647.0)`-style double literal calls (`-fno-delayed-branch`).
-- Parked from that pass: `08baf69c` (base register order), `080bbd00` (registers for the zero stores),
-  `08a56368` (add operand order), `08e46ea8` (scheduling), `08cbde4c` (unmatched
+- Parked from that pass: `08baf69c` (base register order), `08a56368` (add operand order), `08e46ea8` (scheduling), `08cbde4c` (unmatched
   `add #-4,r15`), `08daf050`/`08182ac0` (constructor zero registers),
   `080d6c14` (CHBList insert, not tried).
 
@@ -4150,9 +4149,8 @@ Lines that differ in the best draft are in brackets.
 Parked functions, each complete in logic; the differences are what is left after the tries named.
 
 - `0829df80`: which of two globals sits in `r13`. 32 flag combinations.
-- `082b044c` and `082b063c` (`r8`/`r9`), `082b3f74`: register allocation only.
-- `0829dd64`: the third `isScoutRunning` call does not
-  share `r9`. `082a1c28`: 46 lines, the address of the route list getter.
+- `082b3f74`: register allocation only.
+- `082a1c28`: 46 lines, the address of the route list getter.
 - `08295fec`: `xor #1` on a member-pointer test.
 - `082bba4c`: `subc; add` against `mov #-1; negc`. `082afc48` (12, 121 of 123 instructions): the `!result` return is not merged: its
   test jumps over a `bra` to the epilogue with `add #12,r14` in its slot, ours shares the label of the other returns; the length
