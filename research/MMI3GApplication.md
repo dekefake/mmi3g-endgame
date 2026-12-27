@@ -3862,8 +3862,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Junction view (0x80ba-0x80cf, `mapviewer/CGMapJV*`)
 
-- Parked in `CGMapJVRenderer`: `080bd944` (`updateViewport`: the point made for `setPosition` takes the stack slot of the
-  size made for the default viewport, ours gets a new one). Ruled out: named locals, block scopes, constructors and inline helpers.
 - Parked in `CGMapJVView`: `080c1884` (`createJunctions`: same structure; the tile and scene addresses are spilled differently,
   `(m_tiles + i)->` comes nearest).
 - Parked in the 3D segments: `080c5704` (`CG3dPolyline::draw`, 3 of 21: inline accessors for the
