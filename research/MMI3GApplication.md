@@ -4860,10 +4860,6 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
   function scope; the zero angle is a `const float` ahead of `glClearColor`. Ruled out: `*const` parameters, helpers for the
   tunnel test and the maneuvers, vertices as struct, flat array or stores after `memset`, `-fno-builtin`, rerun cse.
   Draft: `out/drafts/080bc854_drawTile.cc`.
-- `08255454` (`tmcDataWork`), same 766 instructions, 21 lines differ: the reload registers of the table comparison for the
-  channel's own key, of the store block after it and of the comparison in the loop over list 11 are rotated by one
-  (`r0`/`r1` swapped). Ruled out: operand orders, helper signatures and types, statement orders in the change blocks,
-  C instead of C++. Draft: `out/drafts/tmcDataWork.cc` (C++; needs the flags of `tmcDataDecode.cc`).
 
 ## Large navigation functions (0x9250000-0x93ab000, second pass)
 

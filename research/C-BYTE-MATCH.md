@@ -14610,3 +14610,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **`tst r0,r0; subc r4,r4; not r4,r4; add #3,r4`** (`checkArrival`): `(isSilent == 0) + 2`. The ternary `isSilent ? 2 : 3` gives `movt; add #2`.
 - **A call-crossing register skips one that looks free** (a function address in r11 while r8 is only used later): the later value shares its variable
   with an earlier short-lived one (`length = endDistance(); if (...) return; length = lengthFrom();`), whose copy is optimised out but still conflicts.
+- **`r0`/`r1` of a table lookup and the reload registers after it rotated** (`tmcDataWork`): count the pseudos that hold the table address in the
+  `lreg` dump. One used twice gets no register and is reloaded at each use; one used once is loaded next to its use. Which lookups share it is
+  decided by the source: a non-const local `known = table;` ahead of two loops shares it between them and not with the lookup before.

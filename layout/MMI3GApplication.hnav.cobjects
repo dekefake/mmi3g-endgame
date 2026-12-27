@@ -4899,6 +4899,7 @@ split src/MMI3GApplication/xaclib/xacCorrectionTable.c
 split src/MMI3GApplication/nav/scoutPathCopy.cc
 split src/MMI3GApplication/nav/CCdmLoaderThread.cc
 split src/MMI3GApplication/nav/CRouteListCalculator_highLevel.cc
+split src/MMI3GApplication/navcore/tmc/tmcDataWork.cc
 split src/MMI3GApplication/navcore/tmc/tmcDetailNames.c
 split src/MMI3GApplication/navcore/tmc/tmcScoutWork.cc
 split src/MMI3GApplication/nav/routeAdvice.cc
