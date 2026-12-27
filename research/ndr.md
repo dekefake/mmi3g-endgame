@@ -532,13 +532,12 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   ends of a string): 6 of 102 with `-fno-builtin` (rest of the file's flags as in `cfgtoken.c`). Left is the first
   search loop: life analysis moves our `d = delim` below `found = 0`, which swaps r1 and r2 of the pointer and the
   character; the second, identical loop matches. Loop forms, compare order and single flags tried.
-- `COutDeadReckoning::notify` (0x8063944, draft
-  `src/ndr/park/COutDeadReckoning_notify.cc`): 383 of 608 (the original is 592; 207 when aligned). It needs
-  `-fno-rerun-cse-after-loop`, each `CDrCmd` built by its constructor inside its case, and the default first in both
-  inner `switch`es. Left: both `unknown` `debugErr` calls reload `m.value` from the frame and share one block in the
-  original, ours pass the switch register (`volatile` reloads but stops the cross-jump; casts, `int debugErr`, extra
-  labels on the default and single flags tried); 0x20289 forms `&c.len` on its own before the call; the block order of
-  the 0x70000003 type cases (original: char, int, ushort, short, uchar, isTrue) and OFF_ROAD ahead of them.
+- `COutDeadReckoning::notify` (0x8063944, draft `src/ndr/park/COutDeadReckoning_notify.cc`; `SetMapFeedback` is 0x8065cec,
+  `Close` 0x8065b68): 12 lines off with `-fno-rerun-cse-after-loop -fweb -funswitch-loops`, all in the map-match case
+  0x20289; every other case matches. `default` must come last in the inner `switch`es. Left: the stores of `d->a` (+40)
+  and `d->b` (+44) come later in the original. The field order `len, a, c, d, e, f, b` gives that schedule, but then
+  `&c.len` is formed from `&c.id` with `add #2` where the original keeps it in r8. All field orders, references and
+  pointers to `len`, helpers and three-argument constructors tried.
 - `CDrCore` (0x8081658-0x8081b04, C++; draft `src/ndr/park/drcore.cc`): a table of 256 channel pointers (`prev`
   buffer, length, counter, period) that delta-codes each log stream against the previous one. `drCoreRun`
   (0x8081658, `LogStream` from `logstream.c`) 168 of 256: the header length is set as `n = 2; if (nbits == 7) n =

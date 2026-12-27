@@ -29,9 +29,6 @@ void COutDeadReckoning::notify(CIOSObject *src, int id)
             CDrState m;
             src->value(-1).get(8, (void *)&m);
             switch (m.value) {
-            default:
-                debugErr("COutDeadReckoning: unknown command %08X\n", m.value);
-                break;
                 case 0: {
                     multicoreLog(50, 2, "DEAD_RECKONING_CMD : DR_CMD_RESET_KALMAN\n");
                     CDrCmd c(2, m.id);
@@ -45,6 +42,9 @@ void COutDeadReckoning::notify(CIOSObject *src, int id)
                     mAdapter.dispatch(&c);
                     break;
                 }
+            default:
+                debugErr("COutDeadReckoning: unknown command %08X\n", m.value);
+                break;
             }
             break;
         }
@@ -52,9 +52,6 @@ void COutDeadReckoning::notify(CIOSObject *src, int id)
             CDrState m;
             src->value(-1).get(8, (void *)&m);
             switch (m.value) {
-            default:
-                debugErr("COutDeadReckoning: unknown operationMode %08X\n", m.value);
-                break;
                 case 0: {
                     multicoreLog(50, 2, "DEAD_RECKONING_OPERATION_MODE : DR_MODE_NORMAL\n");
                     CDrCmd c(4, m.id);
@@ -85,23 +82,24 @@ void COutDeadReckoning::notify(CIOSObject *src, int id)
                     mAdapter.dispatch(&c2);
                     break;
                 }
+            default:
+                debugErr("COutDeadReckoning: unknown operationMode %08X\n", m.value);
+                break;
             }
-            break;
-        }
-        case 0x2066a: {
-            char buf[0x1b4];
-            v.get(0x1b4, buf);
-            send(buf, 0x1b4);
             break;
         }
         case 0x20289: {
             CDrMapMatch mm;
             src->value(-1).get(32, &mm);
-            CDrCmd c(1);
-            c.id = mm.v[4];
-
+            CDrCmd c(1, mm.v[4]);
             CDrMapData *d = (CDrMapData *)c.data;
-            c.len = 20; d->a = 26; d->d = mm.v[0]; d->c = mm.v[1]; d->e = mm.v[2] / 100; d->f = mm.v[3] == 1; d->b = mm.v[4];
+            d->a = 26;
+            c.len = 20;
+            d->b = mm.v[4];
+            d->c = mm.v[1];
+            d->d = mm.v[0];
+            d->e = mm.v[2] / 100;
+            d->f = mm.v[3] == 1;
             if (mm.v[3] != 0 && drNoMapMatch == 0) {
                 multicoreLog(50, 2, "MAP MATCH (%lu %lu) %lu (%lu) DR %lu (%lu %lu) %lu", mm.v[0], mm.v[1], mm.v[2],
                     mm.v[3], mm.v[4], mm.v[5], mm.v[6], mm.v[7]);
@@ -118,14 +116,20 @@ void COutDeadReckoning::notify(CIOSObject *src, int id)
             mAdapter.SetMapFeedback(x);
             break;
         }
+        case 0x2066a: {
+            char buf[0x1b4];
+            v.get(0x1b4, buf);
+            send(buf, 0x1b4);
+            break;
+        }
         case 0x70000003: {
             int r = 0;
             switch (v.type()) {
-            case 6:
-                r = v.intValue();
-                break;
             case 1:
                 r = v.charValue();
+                break;
+            case 6:
+                r = v.intValue();
                 break;
             case 7:
                 r = v.isTrue();
