@@ -3680,9 +3680,6 @@ Parked functions, with the best attempt and what was ruled out:
   `short`, which then loads it with `mov.w`; the current entry, the cursor and the vector number take r8, r9, r10, ours r9, r10, r8.
   Ruled out: a `goto` loop, do-while, inline copy helpers, `memcpy` against assignment, an index copy, a `short` count, every order of the
   four initial assignments.
-- `08268a6c` (`CTmcTextDecoder`, write a message's location): 729 of 749, all blocks and the frame equal; the firmware keeps the element
-  count in r0 and the return value in r1 (`mov r0,r1; bt.s; bra end`), ours swaps them, which shifts every early return. Ruled out: one exit
-  with `goto`, one variable for both, call results in locals, the count set in an `else`.
 
 - `083c79d6` starts 2 bytes earlier (`083c79d4`: the load of the vtable address belongs to it).
 - `083ad57a` and `083ad596` start 2 bytes earlier (`083ad578`, `083ad594`: the `mov.w #352,r1` belongs to them).

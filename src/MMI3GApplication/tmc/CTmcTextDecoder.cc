@@ -24,6 +24,8 @@ public:
     int writeString(STmcTextOutput *output, STmcTextRequest *request, int *remaining, const char *string, int kind) __asm__("FUN_08268948");
     int writeLocationType(STmcTextOutput *output, STmcTextRequest *request, int *remaining, char type, unsigned code, int kind)
         __asm__("FUN_08268a04");
+    unsigned distanceTo(int location) __asm__("FUN_082689c8");
+    int writeMessage(const STmcMessageData *const message, STmcTextOutput *output, int remaining) __asm__("FUN_08268a6c");
 
     char *languageText() { return m_language; }
 
@@ -291,4 +293,175 @@ int CTmcTextDecoder::writeText(STmcTextOutput *output, STmcTextRequest *request,
         }
     }
     return output->m_sink->write(request, remaining, output->m_size, result, kind);
+}
+
+struct STmcTextEntry {
+    int m_0;
+    unsigned short m_code;
+    int m_8[2];
+    int m_locations[4];
+    int m_32[2];
+    signed char m_state;
+    signed char m_flags;
+    short m_type;
+    short m_count;
+};
+
+struct STmcTextSettings {
+    int m_0[2];
+    int m_mode;
+};
+
+extern const STmcTextSettings *const tmcTextSettings __asm__("d_09874968");
+extern CTmcTraceLevel tmcLocationProblem __asm__("d_09c90960");
+extern const char textEmpty[] __asm__("d_09430234");
+extern const char textArraySize[] __asm__("s_09430238");
+
+int tmcReadEntries(const STmcMessageData *message, STmcTextEntry *entries, int count) __asm__("FUN_0824e504");
+int tmcTextSize(int id) __asm__("FUN_08264030");
+
+static inline int locationKind(const STmcTextEntry *entry)
+{
+    int kind = 0;
+    switch (entry->m_flags & 3) {
+    case 0:
+        kind = 0;
+        break;
+    case 2:
+        kind = 1;
+        break;
+    case 1:
+    case 3:
+        kind = 2;
+        break;
+    }
+    return kind;
+}
+
+static inline int isRegular(int location)
+{
+    return location != 0xfffd && location != 0xfffe;
+}
+
+#define TMC_WRITE(call) \
+    do { \
+        result = call; \
+        if (result < 0) \
+            return result; \
+    } while (0)
+
+int CTmcTextDecoder::writeMessage(const STmcMessageData *const message, STmcTextOutput *output, int remaining)
+{
+    STmcTextRequest request;
+    STmcTextEntry entries[16];
+    int isUnlimited = remaining < 0;
+    int isPlain;
+    unsigned code;
+    unsigned nearest;
+    int i;
+    int number;
+    int result;
+    int count = 0;
+    if (isRegular(message->m_location)) {
+        result = tmcReadEntries(message, entries, 16);
+        if (result <= 0)
+            return result - 100;
+        count = result;
+    }
+    code = 0;
+    isPlain = 1;
+    i = count - 1;
+    nearest = 0xffffffff;
+    for (; isBoth(isPlain, i >= 0); i--) {
+        STmcTextEntry *entry = &entries[i];
+        if (entry->m_state) {
+            if (entry->m_state == -1 || entry->m_state == -2)
+                return -3;
+            switch (entry->m_type) {
+            case 1:
+                isPlain = 0;
+                break;
+            case 2:
+                if (!(entry->m_flags & 3)) {
+                    unsigned distance = distanceTo(entry->m_code);
+                    if (!code) {
+                        code = entry->m_code;
+                        nearest = distance;
+                    } else if (distance < nearest) {
+                        code = entry->m_code;
+                        nearest = distance;
+                    }
+                }
+                isPlain = 0;
+                break;
+            }
+        }
+    }
+    memset(&request, 0, sizeof(request));
+    request.m_0[0] = output->m_request[0];
+    request.m_0[1] = output->m_request[1];
+    request.m_12 = output->m_request[2];
+    request.m_16 = output->m_request[3];
+    switch (message->m_location) {
+    case 0xfffd:
+        if (tmcTextSize(2299) > 0) {
+            request.m_kind = 3;
+            TMC_WRITE(writeText(output, &request, &remaining, 2299, 4));
+            break;
+        }
+    case 0xfffe:
+        request.m_kind = 3;
+        TMC_WRITE(output->m_sink->write(&request, &remaining, output->m_size, textEmpty, 4));
+        break;
+    }
+    for (i = count - 1; i >= 0; i--) {
+        STmcTextEntry *entry = &entries[i];
+        if (entry->m_state) {
+            request.m_kind = locationKind(entry);
+            number = -1;
+            if (message->m_isNumbered)
+                number = entry->m_code;
+            switch (entry->m_type) {
+            case 1:
+                TMC_WRITE(writeLocation(output, message->m_country, message->m_table, &request, &remaining, entry->m_locations[0], 1, -1));
+                TMC_WRITE(writeLocation(output, message->m_country, message->m_table, &request, &remaining, entry->m_locations[1], 2, -1));
+                TMC_WRITE(writeLocation(output, message->m_country, message->m_table, &request, &remaining, entry->m_locations[2], 3, number));
+                if (entry->m_flags & 8) {
+                    TMC_WRITE(writeLocation(output, message->m_country, message->m_table, &request, &remaining, entry->m_locations[3], 3, number));
+                }
+                break;
+            case 2:
+                TMC_WRITE(writeLocation(output, message->m_country, message->m_table, &request, &remaining, entry->m_locations[0], 1, -1));
+                TMC_WRITE(writeLocation(output, message->m_country, message->m_table, &request, &remaining, entry->m_locations[1], 2, -1));
+                if (message->m_negative) {
+                    if (tmcTextSettings->m_mode != 2 || entry->m_count != 1) {
+                        TMC_WRITE(writeLocation(output, message->m_country, message->m_table, &request, &remaining, entry->m_locations[2], 3, -1));
+                    }
+                    TMC_WRITE(writeLocation(output, message->m_country, message->m_table, &request, &remaining, entry->m_locations[3], 3, -1));
+                } else {
+                    if (tmcTextSettings->m_mode != 2 || entry->m_count != 1) {
+                        TMC_WRITE(writeLocation(output, message->m_country, message->m_table, &request, &remaining, entry->m_locations[3], 3, -1));
+                    }
+                    TMC_WRITE(writeLocation(output, message->m_country, message->m_table, &request, &remaining, entry->m_locations[2], 3, -1));
+                }
+                if (code) {
+                    TMC_WRITE(writeLocationType(output, &request, &remaining, 'L', nearest, 4));
+                    code = 0;
+                }
+                break;
+            case 3:
+                TMC_WRITE(writeLocation(output, message->m_country, message->m_table, &request, &remaining, entry->m_locations[2], 0, -1));
+                break;
+            }
+        }
+    }
+    if (!isPlain && message->m_isClosed && tmcTextSize(2298) > 0) {
+        request.m_kind = 3;
+        TMC_WRITE(writeText(output, &request, &remaining, 2298, 4));
+    }
+    if (!isUnlimited && remaining) {
+        navTrace(&tmcLocationProblem, textArraySize, remaining);
+        return -11;
+    }
+    return 0;
 }
