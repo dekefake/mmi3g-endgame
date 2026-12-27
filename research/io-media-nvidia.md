@@ -1225,14 +1225,13 @@ they wait for a separate agent with a fresh approach.
 - q3.3 C++; ring and pushbuffer files add `-fno-strict-aliasing`. Callee return types change register choice
   (`FUN_0815c860`, `FUN_0815d4e0` matched only with the right `int`/`void` callees). Overlay coefficients are written
   inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store.
-- `FUN_0815e100` (`park/nvma_obj8_pulldown.cc`, 3:2 pulldown detection): 13, normalized 0. Only registers of the first
-  "back to video" loop and of the zero before it differ: the original has zero r7, pointer r4, index r3, value r7,
-  bound r2 (the second loop's registers), ours r5, r7, r6, r2, r4. Lever: function-scope `z` (zero before the first loop,
-  the stored 1 in the second), separate function-scope indexes, the run flag cleared next to `phase` (gives its reload).
-  Ruled out: one index for both loops (drops the second
-  loop's `mov #0,r3`), the 1 through `z` in the first loop too (17), a shared element pointer or bound, a 64-bit,
-  `unsigned` or `bool` zero, `while`/`do`, `<= 1`, `short`/`long` indexes, inline helpers and their parameter types,
-  callee return types, `unsigned long` fields, a `bool` state, strict aliasing.
+- `FUN_0815e100` (`park/nvma_obj8_pulldown.cc`, 3:2 pulldown detection): 23, normalized 0. `phase` is `volatile`; all
+  general registers match. Only `d` differs: the quotient (fr6) and its copy (fr0) both live, and gcse replaces every use
+  with the quotient. cse2 then puts the copy back along its paths from the division: in the original only in the first arm,
+  ours also in the film-off arm. So the original's path stops before `d < 0.01` there (a second use of the label after the
+  `low == 0.0` fix or of the `else` label, gone by the end). With the switch before the film-off arm (expect 0) `d` is
+  right but the regrename order of the rest is not. Ruled out: loop forms and `do/while (0)` wraps of both arms,
+  helpers for the zero fix and the reset, a second copy of `d` at each place, every single `-fno-` flag.
 - `FUN_0815d020` (`park/nvma_obj8_create.cc`, object 8 create, 186 of 512, right size): the tail copies the parameters,
   not the fields, the caps test is a `switch` whose `default` returns. Left are the two layout arms (store order and
   registers of the rectangle and plane sizes). `mb_size` is `pitch * w` in the original too.
@@ -1289,27 +1288,7 @@ they wait for a separate agent with a fresh approach.
   (`-fno-loop-optimize` hoists the lock's instead), and the seconds are an `unsigned long` local, `ts.tv_sec = sec;
   ts.tv_nsec = (next - sec * 1000) * 1000000;`.
 - `nv_spy_listener_ctor.cc` (`FUN_08168ba0`/`FUN_08168de0`, LSDA `0x0837c57e`): `m_targetA`, `m_targetB`, `unsigned char m_addr[5]`, and `unsigned long m_port` are direct members initialized in the ctor body (`m_targetA = 0; m_targetB = 0; m_port = 0; memset(m_addr, 0, 5);`, matching `nv_spy_params.cc`), not an `NvSpyStats` sub-object; `NvSpyRect::h` and `NvSpyMode::on`/`paused` are `long` (strict aliasing separates them from the `int` fields).
-- Parked: **Hard-parked.** Rounds m7, m8, m9, m10, m11, m12, hp2, hp6, hp10, hp20, hp29, hp33. `FUN_081608c0` (`park/nvma_ring_term.cc`, 17 of 144: 2000 combinations of `put`/`n` reads in the reserve arm, at the head and in the test stay at 17; m12: the busy wait as `goto test; body: wait(); test: if
-  (busy) goto body;` puts its block before the test's, which fits every regrename pick (rnsim); left only the
-  reserve arm's own `put` load and the 4-byte pool shift it causes. Before m12: the first wait loop calls through `nvma_ops_obj.wait`
-  (`@(0,rN)`), the second through `nvma_ring_ops_obj.wait`; left: the busy loop's registers and the reserve arm reloading `put` into r3 and jumping past the loop head's load; Ghidra's
-  `if (!(put & 15)) goto load; reserve; put = r->put; while (put & 15) {...; load: put = r->put; }`, `while`,
-  `for` with a `put` local, and `% 16` forms give 26-109; the goto form makes the first wait loop multiple-entry, so loop.c skips it, and Ghidra's single-entry `if (get != put) do {...} while (get != put)` hoists both 0x1fc and the ops address (32) where the original hoists only 0x1fc with its back edge on that load; busy-loop forms, a volatile pointer and a function-pointer local give 23 or worse. m7: in ours the busy loop is
-  "ignored due to multiple entry points" (`-dL`), and all its registers are r1 before regrename, so its r9/r6/r0/r10
-  in the original are regrename's tick order, set by the insns renamed before it: the reserve arm's extra
-  `mov.l @(20,r8),r3; mov r3,r0` is the likely cause, so the busy loop should follow once that arm matches. A
-  `goto test` into the loop with the arm's own `p = r->put` (local `p`, 23) crossjumps the arm's load into the
-  head's, since both get r3 then r0; the original's head loads r0 then copies to r3. `goto retry` around the busy
-  loop, nested `for`/`do while (0)` forms and a pointer local for `dev`, `busy`, `ops` or the handle all stay 23; m8: rotated `while` forms 88, a `p = r->put` local per iteration 23-50, and the
-  reserve arm with its own copy of the test jumping into the body 82-99; the generic sweep stays at 23; m9: the busy
-  and fifo addresses from a hard-register `0x1fc`/`0x200`/`0x2fc` constant 23-46, the plateau sweep with `nothrow`,
-  hard-register copies and member offsets stays 23; m10: each `if` arm behind a label after the body, 23; m12, with
-  the new busy loop: `while`/`for` pad loops 40-107, a `put`/`p` local loaded in the arm with `goto` into the test or
-  body 83-107, and `void` reserve 64 (frame slot); hp2: the original's loop head loads `put` into r0 and copies it
-  to r3, the arm loads r3 and copies to r0, so the two test copies were different RTL before crossjumping kept only
-  `and`/`tst`/`bt` shared; an arm with its own test jumping to the body or to `done`, a `p` local per copy, a
-  `t`/`p` pair in the head and a duplicated `while` are 53-103, `out/wip/unpark-hp2/ring_term_variants.txt`). hp10: in the head the loaded pseudo dies in the `and` and a copy carries `put` into the body (load r0, copy r3), so the original's RTL had two pseudos where cse leaves ours one; an arm with its own `p = r->put` and `goto` into the test, with `__builtin_expect(p & 15, 1)` or a `!(p & 15)` goto, keeps the layout (17) but both copies load r3 and crossjump whole; `t = r->put; p = t` and `while`/`for` forms 17-107. hp20: a `for` with a `p = r->put` test local, a body-local `p`, `if (...) do ... while`, `% 16`, the pad loop inside the reserve arm and a `put` local reloaded per iteration are 87-107. hp29: the matched `nvma_ring_reserve.cc` pad loop (`put` reloaded after the store) 44, `while ((put = r->put) & 15)`, `for (;;)` with a `t` local, `r->put % 16`, `while`/`do` inside the reserve arm 38-107; `volatile` hw fields and a `void` reserve (as the matched siblings), every single `-f` flag and virtual bases on `nvma_dev`/`nvma_hw` stay 17. No form loads the head's `put` into the `and` register first. hp33: `rno.py` reproduces all 23 regrename picks and none differs from the original, so only the pre-rename head (load into r0, copy to r3) and the arm's extra load are left; `(put = r->put) & 15` as the loop test with and without the arm's own load and `goto` into the test, and a separate test temporary `t` set in both the head and the arm are 88-107.
-  `nv_spy_listener_run.cc` (CNvSpyRequestListenerThread ThreadProc
+- `nv_spy_listener_run.cc` (CNvSpyRequestListenerThread ThreadProc
   0x8169800, LSDA 0x837c5c0) needed `erase` behind an inline helper (compiled before ThreadProc, so nothrow: no
   call-site store), the client test as `if (client) {...} else`, `void *t = new ...` before `push_back`, an enum
   `type` with an `int` thread field for the packet's zero-store order, and the trace object built by placement-new

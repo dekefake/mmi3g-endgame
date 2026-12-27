@@ -14303,3 +14303,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   As an argument its chain ends in the call and is never renamed, so its register keeps an old tick, and a later free pick takes that
   register where the original avoids it. Drop the argument (`set(6, busy != 0)`, not `set(6, busy != 0, busy)`), then try the return type
   of the calls next to the picks still wrong (`nv_ipc_switch_source.cc`, 20 to 5 to 0 after eight parked rounds).
+- **Which of `t` and `p` keeps the load after `p = t`**: cse makes the copy canonical when its last use lies past the block and after `t`'s last
+  use in insn order; otherwise `t` stays. A loop head that loads into r0 and copies to the body's register wants the body before the test in
+  the source (`goto check; pad: ...; check: if (...) goto pad;`), with `__builtin_expect` putting the blocks back in the original's order. A
+  load that PRE moves into a jump arm goes away when the field is a union member, since the loop's store then kills it (`nvma_ring_term.cc`,
+  17 to 0 after twelve parked rounds).

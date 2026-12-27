@@ -1410,6 +1410,7 @@
 0815f620 src/io-media-nvidia/nv_pb_overlay_field.cc
 0815f900 src/io-media-nvidia/nv_pb_overlay_field2.cc
 0815fe00 src/io-media-nvidia/nv_pb_overlay_frame.cc
+081608c0 src/io-media-nvidia/nvma_ring_term.cc
 081609e0 src/io-media-nvidia/nvma_ring_pack.cc
 08160c80 src/io-media-nvidia/nvma_mode_gtf.cc
 08160e80 src/io-media-nvidia/nv_gr_draw_video.cc
