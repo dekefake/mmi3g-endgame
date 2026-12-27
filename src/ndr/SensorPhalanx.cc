@@ -114,6 +114,16 @@ static inline GpsAge *gpsAge(CGpsCheck *c)
     return (GpsAge *)&c->m23c;
 }
 
+static inline int fixType(CGpsCheck *c)
+{
+    return c->mGps.m_x8 & 3;
+}
+
+static inline float fixHeading(CGpsCheck *c)
+{
+    return c->mGps.m_x48 * 0.1f;
+}
+
 static inline unsigned short fixTick(CGpsCheck *c)
 {
     return c->m1c4;
@@ -1788,4 +1798,102 @@ void CSensorPhalanx::Gyro(const GyroIn *g)
     }
     mKalman.Gyro(g);
     Step(1, run);
+}
+
+void CSensorPhalanx::SetGpsMsg3(SenMsg *m)
+{
+    if (m->type != 23) {
+        mGpsCheck.Tick();
+        if (m->type != 2)
+            return;
+        const WheelIn *d = (const WheelIn *)m->data;
+        unsigned short t = d->time;
+        unsigned age = (unsigned short)(t - mGpsTime);
+        unsigned dt = (unsigned short)(t - mRec.time);
+        int step = (unsigned short)(t - mTick);
+        mTick = d->time;
+        if (age <= 499) {
+            m1094 += m1090 * step * 0.01f;
+            long v = fixSpeed(&mGpsCheck);
+            if (age != 0) {
+                if (age <= 149) {
+                    mGpsSpeed = (v - mGpsDist) * 100 / (int)age;
+                    if (mGpsSpeed > 1800)
+                        mGpsSpeed = 1800;
+                    if (mGpsSpeed < -3600)
+                        mGpsSpeed = -3600;
+                } else
+                    mGpsSpeed = 0;
+                mGpsDist = fixSpeed(&mGpsCheck);
+            }
+            if (age <= 149) {
+                v += mGpsSpeed * (int)age / 100;
+                if (v < 0)
+                    v = 0;
+            }
+            float dist = v * 2.77777763e-05f;
+            dist *= step;
+            mDist += dist;
+            if (mGpsLost != 0) {
+                mGpsLost = 0;
+                e28();
+            }
+        } else if (mGpsLost == 0) {
+            mGpsLost = 1;
+            Trace(2, "GPS virtual wheel stopped");
+            e27();
+        }
+        if (((mDist > 4.0f) | (dt > 100)) != 0) {
+            if (mGpsLost == 0) {
+                if (gpsAge(&mGpsCheck)->Age() > 2000) {
+                    mGpsAge = gpsAge(&mGpsCheck)->Age() / 10;
+                    e26((unsigned short)mGpsAge);
+                } else if (mGpsAge != 0) {
+                    mGpsAge = 0;
+                    e26(0);
+                }
+            }
+            float s = cosf(m109c * 0.0174532924f);
+            if (s != 0.0f) {
+                short whole = (short)mDist;
+                float n = whole;
+                float dy = cosf(m1094 * 0.0174532924f) * n;
+                float dx = sinf(m1094 * 0.0174532924f) * n;
+                m109c += dy * 1.570488876723175e-07f * 57.2957764f;
+                m1098 += dx * 1.570488876723175e-07f * 57.2957764f / s;
+            }
+            float speed = fixSpeed(&mGpsCheck) * 0.01f;
+            float course = m1094;
+            short &heading = mRec.heading;
+            mRec.speed = speed;
+            heading = 90 - (int)(course + 0.5f);
+            if (heading < 0)
+                heading += 360;
+            float y = m1098, x = m109c;
+            mRec.pos[1] = y;
+            mRec.pos[0] = x;
+            Record(d->time);
+        }
+        return;
+    }
+    mGpsCheck.Set2((GpsData *)m->data);
+    if (fixType(&mGpsCheck) <= 1)
+        return;
+    if (fixSpeed(&mGpsCheck) > 500) {
+        float course = fixHeading(&mGpsCheck);
+        float turn = course - m1094;
+        if (turn > 180.0f)
+            turn -= 360.0f;
+        else if (turn < -180.0f)
+            turn += 360.0f;
+        if (fabsf(turn) < 60.0f)
+            m1090 = (turn + m1090) * 0.5f;
+        m1094 = fixHeading(&mGpsCheck);
+    } else {
+        m1090 = 0.0f;
+    }
+    GpsPos *p = (GpsPos *)&mGpsCheck.mGps.m_x2c;
+    m1098 = p->lon / 10 * 1e-5f;
+    m109c = p->lat / 10 * 1e-5f;
+    mGpsTime = mTick;
 }

@@ -14711,3 +14711,28 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   - A comparison against the wrong one of two variables just set to 0: cse compares with the one that lives longer, so the
     other is a separate, shorter-lived variable.
   - Last loop off only in reload registers: write the constant in two steps (`term = n * 7 + 512; n = (term + 4) >> 3;`), combine folds it.
+- **Spilled parameters loaded ahead of stores that could alias them, or read from their argument register after such a store: the
+  parameters are `const`** (their stack slots count as unchanging). Seen in ndr's `CWheelSensor::Accept`.
+- Several arms returning the same constant: `return 0;` in each arm, one after a nested `if`/`else`, and `goto` give different code.
+  `goto` predicts its arm at 30%, identical block tails merge when they go to the same place, and the arm that falls into the shared
+  return keeps the merged tail. Count the FPU mode switches (`lds.l @rN+,fpscr`) before the returns to see which arms had their own.
+- No `add #4,r15` after a call with stack arguments: a `return` follows it directly. With code after the `if`/`else` the pop stays.
+- Regrename picks the least recently used free register over the whole function, so the original's picks can be replayed by hand:
+  list them per block (the `.rnreg` dump gives the order within a block) and look for the block order in which each pick is the oldest.
+- **`mov rG,r0` before `mov.w K,rI; mov.l @(r0,rI)` with the base in a callee-saved register** (GCC 3.4): the base is the pseudo of a call's
+  `&mMember` argument, which has no pointer flag, shared by cse. Read the fields through inline getters taking `&mMember`; with a
+  pointer variable of our own regclass knows the base and puts the offset into r0 (ndr's `CSensorPhalanx::SetGpsMsg3`).
+- `mov rThis,rA; add K,rA` formed ahead of the value stored through it: a reference to the member (`short &h = mRec.heading;`) declared
+  before the value's statements.
+- `switch` arms that differ only in the scratch register of their calls: the arms' order in the source, which regrename follows. With
+  five arms compile all 120 orders (`CSemaphore::wait`; found in 15 seconds).
+- A test repeated right after the loop that decided it (`mov r8,r0; cmp/eq #-1` after `while (r == -1 && errno == EINTR)`) and `errno`'s
+  function loaded per block: `-fno-rerun-cse-after-loop -fweb -funswitch-loops`.
+- **`if (f() == 0) x = 0;` kept as a branch where ours if-converts it (`subc`, `not`, `and`)**, inside a loop with `break` arms: the
+  statements after it follow the whole `if`/`else` chain, not the success arm. The loop pass then moves an error arm in between, which
+  if-conversion cannot cross. Replaying the regrename picks showed the arm's place (ndr's `CInLVM::initializeLVM`; `-fno-if-conversion`
+  only hid it).
+- **Callee-saved registers rotated over a whole function, and one call elsewhere whose argument is itself a call**: with
+  `trace(tracer(), 3, "..", p->token(buf))` an inlined `tracer()` is loaded before `token()` and needs a saved register across it. The
+  original loading it after the call is `const char *tok = p->token(buf); trace(tracer(), ...);` (ndr's `CSenGps::KalmanCommand`,
+  102 to 0). Look at the few structural lines before the many register ones.
