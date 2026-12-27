@@ -4511,6 +4511,7 @@ split src/MMI3GApplication/nav/SotWayPointTracer_reduce.cc
 split src/MMI3GApplication/nav/SotWayPointTracer_straight.cc
 split src/MMI3GApplication/nav/SotWayPointTracer_notify.cc
 split src/MMI3GApplication/nav/SotWayPointTracer_enter.cc
+split src/MMI3GApplication/nav/SotWayPointTracer_examples.cc
 split src/MMI3GApplication/nav/SotWayPointTracer_create.cc
 split src/MMI3GApplication/nav/SotWayPointTracer_command.cc
 split src/MMI3GApplication/nav/SotWayPoint_position.cc
@@ -9966,6 +9967,7 @@ split src/MMI3GApplication/mapviewer/CG3DGLModel_load.cc
 split src/MMI3GApplication/mapviewer/CGMapNameIconWithText_draw.cc
 split src/MMI3GApplication/mapviewer/CGMapNameTopTargetTMC_draw.cc
 split src/MMI3GApplication/mapviewer/CGMapNameTopTargetTMC_addHit.cc
+split src/MMI3GApplication/mapviewer/CGMapNameTopTargetTMC_collect.cc
 split src/MMI3GApplication/mapviewer/CGMapNameIconContainer_collectNames.cc
 split src/MMI3GApplication/mapviewer/CGMapNameLine_placeCentered.cc
 split src/MMI3GApplication/mapviewer/CGMapNameLine_placeElement.cc
@@ -11432,6 +11434,7 @@ split src/MMI3GApplication/mapviewer/CGGlobeRenderer_triangulation.cc
 split src/MMI3GApplication/mapviewer/CGGlobeRenderer_wakeup.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGL_transform.cc
 split src/MMI3GApplication/mapviewer/CGGlobeRenderer_visibleArea.cc
+split src/MMI3GApplication/mapviewer/CGGlobeRenderer_updateVisibleArea.cc
 split src/MMI3GApplication/mapviewer/CG2DRenderer_ctor.cc
 split src/MMI3GApplication/mapviewer/CGGlobeRenderer_ctor.cc
 split src/MMI3GApplication/mapviewer/CGGlobeGeometry_plane.cc

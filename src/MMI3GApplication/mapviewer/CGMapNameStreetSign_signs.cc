@@ -245,3 +245,38 @@ int CGMapNameStreetSign::isPlaceFree(CGMapNameContext *view, const SGMapNamePoin
     }
     return isFree;
 }
+
+void CGMapNameStreetSign::updateBounds()
+{
+    if (!m_style)
+        return;
+    const SGMapStreetSign *sign = m_signs;
+    int left = 0;
+    int right = 0;
+    int top = 0;
+    int bottom = 0;
+    for (; sign; sign = sign->m_next) {
+        int x = sign->m_position.m_x - m_anchor.m_x;
+        int y = sign->m_position.m_y - m_anchor.m_y;
+        int endX = x + m_size.m_width - 1;
+        int endY = y + m_size.m_height - 1;
+        if (sign == m_signs) {
+            left = x;
+            top = y;
+            right = endX;
+            bottom = endY;
+        } else {
+            if (left > x)
+                left = x;
+            if (top > y)
+                top = y;
+            if (right < endX)
+                right = endX;
+            if (bottom < endY)
+                bottom = endY;
+        }
+    }
+    m_bounds.setPosition(SGMapNamePoint(left, top));
+    m_bounds.setWidth(right - left + 1);
+    m_bounds.setHeight(bottom - top + 1);
+}

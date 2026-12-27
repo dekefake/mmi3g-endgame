@@ -14674,3 +14674,32 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   reorder pass has moved them: append the candidates one by one and keep the one whose arm comes out exact.
 - An index constant in the wrong register with `mov rN,r0` before the load: local-alloc gave r0 to a value tied to a later sum.
   Going through a shared variable once (`n = t[3]; rec.len = n;`, the sum still from `t[3]`) unties it.
+- **`-O3` code (regrename) shows each callee's return type in the register of its call address**: a value-returning call keeps the address in a
+  callee-saved register (or `r0`), a `void` one in a scratch register (`r1`-`r3`, `r6`, `r7`). Regrename starts from `r0` for the former, and that chain
+  never closes at the call because the call sets `r0`. Read the types off the firmware before trying statement orders
+  (`CLibSocket::readReply`: `add` returns `int`, `operator=` is `void`; 500 orders had failed with the wrong types).
+- With regrename the scratch registers also give the order of the arms in the source: the arm that continues the rotation of the block before it comes first.
+- **One load or store pair swapped inside a run of straight statements, any function**: put `while (0) ;` between the statements before trying anything
+  else. The loop note ends the scheduling region (`CGMapNameTopTargetTMC::collect`, `CGraIZArea::intersect`).
+- **Ours keeps a constant or stack address in a register across the whole function and spills something else**: suspect the nesting, not the flags.
+  One guard as an early return and the other as a nested `if … else` moves the labels at which cse's path ends (`CLibResMgr::wait`: 328 to 0 by
+  generating all mixes of early return and nesting).
+- **A large `switch` in `-O3` code with the right layout but rotated scratch registers**: the source order of the cases is wrong. bb-reorder hides
+  the order, but regrename walks the blocks in source order, so the order can be found one position at a time: put each remaining case next and keep
+  the one whose own block then has the firmware's registers. A block depends only on the blocks before it, so this takes about 200 compiles, not
+  a permutation search (`CLibResMgr::command`, `CLibSocket::command`: 5, 1, 19, 33, 35, 9, … 31, default last, the same in both).
+- **A constant is loaded twice in the firmware and kept in a callee-saved register by ours, with no merge label between**: cse's path also ends at a
+  loop note when `-fno-rerun-cse-after-loop` is given, so `while (0) ;` between the two uses reloads it (`CClientSocket::waitForData`). One
+  saved register less can also make the epilogue small enough for bb-reorder to copy it to every exit.
+- `time.tv_sec = x / 1000; time.tv_usec = … - time.tv_sec * …` reloads the member; the firmware's form is a local `seconds` stored and reused.
+- **Every register of a `switch` is right but the blocks are placed in another order**: the block order comes from the edge weights, so two cases that
+  share a block in the firmware may be separate cases with the same text that were merged later (`case Int:`, `case Long:` and `case ULong:` each with
+  its own `memcpy`, `CValue::updateValue`; 720 case orders had failed). A jump table that starts at 0 or runs past the last useful value shows
+  explicit cases with a body equal to `default`'s: GCC drops a case that shares the `default` label.
+- **A struct copy where the source's address is computed into its own register but only the second word uses it**: the struct has an
+  `operator=` with `if (this != &other)`. In `a[i] = a[i + 1]` the test folds away and leaves the pointer behind (`CNdrTelegramList::removeAt`).
+- **Two call-saved registers swapped, one of them the address of a local object**: an inlined constructor (or method)
+  takes the object's address before its arguments are evaluated, so `CGRotationMatrix rotation(tilt(view) / 180)`
+  gives the address a longer life than `CGMatrix rotation; rotation.rotate(tilt(view) / 180)`. local-alloc ranks by
+  references over life, so the longer life passes the better register to the other value. Compute the angle first in a
+  local and the swap is back.
