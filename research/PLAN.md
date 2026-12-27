@@ -141,17 +141,7 @@ pattern in the compiler patch that cse and combine leave alone (`research/dev-i2
 ## dev-adjmanager
 
 Harman's adjust data resource manager, GCC 3.4.4 `-m4` C, 24 functions behind the asm-first link (dev-ipc's
-layout). Open: `flashRawIo` (`research/dev-adjmanager.md`); the libgcc functions stay asm.
-
-## dev-sysregs
-
-Harman's FPGA register set resource manager, GCC 3.4.4 `-m4a` C, dev-ipc's layout plus devb-sdc-hbfpga's PIC DMA
-code. The configuration line parser and the open functions in `research/dev-sysregs.md` are left.
-
-## videotest
-
-Harman's dev-videoctrl test tool against libgf.so.1, GCC 3.4.4 C, 15 functions behind the asm-first link;
-functions go to C one file each (`research/videotest.md`).
+layout). Open: `flashRawIo` (`research/dev-adjmanager.md`).
 
 ## Out of scope
 

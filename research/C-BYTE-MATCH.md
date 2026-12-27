@@ -14818,3 +14818,37 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **`r0`/`r1` of a table lookup and the reload registers after it rotated** (`tmcDataWork`): count the pseudos that hold the table address in the
   `lreg` dump. One used twice gets no register and is reloaded at each use; one used once is loaded next to its use. Which lookups share it is
   decided by the source: a non-const local `known = table;` ahead of two loops shares it between them and not with the lookup before.
+- **`movua.l @rN+` where the original has `movua.l @rN`, on the low word of a packed 64-bit field**: flow turns the unused read of the high word into a
+  post-increment. A `uint64_t` variable that takes the field and is changed (`phys = info.base[0]; phys += offset;`), next to the truncated read in
+  the call, gives the plain form, even when nothing reads the variable (dev-sysregs `bcmu_attach`).
+- **`mov #64,r2; add r15,r2; mov.l @(32,r2),r2` for a stack slot where ours has `mov #96,r0; mov.l @(r0,r15),r2`**: `reload_combine` found `r0` free.
+  In the firmware an earlier result in `r0` is still read below the load, by a compare that flow2 deletes: `if (max > 0) failure = "...";` with
+  `failure` a local that gets no register and is set once to a constant (reload loads the constant at its use, the arm is empty). An empty `asm`
+  that reads the value gives the same code but moves the constant pools, a deleted compare has no length (dev-sysregs `parse_line`, 42 to 0).
+- **Two callee-saved registers swapped between a loop counter and the address of a global, the address a few references short**: `__asm__ ("" : "+m" (layer));`
+  in the loop counts as two references to the address and as one instruction, so loop.c still hoists the same call addresses; `"r" (&layer)` makes
+  a new pseudo, a dead compare costs three instructions (videotest `initGF`, 13 to 0).
+- **Two loads swapped right behind an empty `asm`**: a volatile `asm` is a barrier, so a load through a register depends on it more strongly than a
+  constant load and is issued after it. `while (0) ;` behind the `asm` ends the scheduling region and restores the source order; the `asm` still
+  keeps the block's first load out of the branch's delay slot (vdev-logvolmgr `res_comm_check_input`, 2 to 0).
+- **A spilled variable is reloaded into `r1` where the firmware takes `r2`, everything around it equal**: reload rotates through the free registers, so the
+  register shows what was live or reloaded just before. An assignment ahead of the test (`offset = start; if (a != b) offset = -start;`) holds `r1`
+  over the compare; an empty `asm ("" : "+r" (half))` keeps a constant a value of its own and, unlike an `asm` with inputs only, is no scheduling
+  barrier (devg-fpga `fpga_2dengine_draw_aa_line`, 8 to 0).
+
+- `fpga_vcap_program` (devg-fpga), a value read again after a long branch: an empty `__asm__ ("" : "+m" (p->field))` ahead of the read
+  invalidates that field only. Global CSE then can't keep it in a register over the calls, which frees one for the allocator.
+- Locals of one block that sit on the stack: local-alloc gave them call-saved registers and global-alloc evicted them again
+  (`find_reg` takes the register with the lowest priority). The order of the global pseudos ("regs to allocate" in `-dg`)
+  decides who is evicted. References in rarely executed blocks move a pseudo by one place, in hot ones by many.
+- Packed values that are all computed before the first of several volatile stores: give each a variable of its own.
+
+- **Out-of-line blocks in another order than the tests**: the order is what bb-reorder's heap gives for the block frequencies, so it
+  tells which branches the original wrote as `goto`. `-dB` prints the traces with frequencies: `if (x == C) {...}` is taken 29%, the
+  same with `goto` over the body 49%, a `goto` into the block 15%, `if (!flag) goto` 30%. A trace also ends when both successors
+  fall under the round's threshold (5% of the function's entry in round 3). (devg-fpga `fpga_read_pnp_config`: `if (id == X) goto found;` with
+  `found:` behind the return, and `if (vram != NOT_SET) goto known;`, 123 to 32 halfwords.)
+- **A call's address register is `r0` instead of `r1` in one printf**: reload hands out spill registers in rotation in insn order. The first jump
+  pass moves the block ahead of the return to the function's end if it is the return's only predecessor, which shifts the
+  rotation. `if (p) __asm__ (""); else __asm__ ("");` before the return keeps it in place; crossjump merges the arms after reload and
+  the compare goes with them. Arms with operands merge only from the same source line.

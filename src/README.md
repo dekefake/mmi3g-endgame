@@ -74,6 +74,8 @@
 - `vdev-medialaunch`: USB media device launcher
 - `srv-hddmgr`: hard disk resource manager
 - `dev-videoctrl`: video input resource manager
+- `dev-sysregs`: FPGA register set resource manager
+- `videotest`: `dev-videoctrl` test tool
 - `layermanager`: display layer manager
 - `devc-ser8250hb`: 8250 serial driver
 - `ftdendiag`: FTEN drive deck diagnostic
