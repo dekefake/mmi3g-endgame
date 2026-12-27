@@ -6,58 +6,52 @@ int CProcessCh5::processRev(unsigned char id, const unsigned char *msg, unsigned
         return -1;
     }
     unsigned short ts;
-    struct {
-        unsigned a, b, c, d;
-    } w;
-    w.a = 0;
-    w.b = 0;
-    w.c = 0;
-    w.d = 0;
+    unsigned rl = 0;
+    unsigned *q = &rl;
+    unsigned rr = 0;
+    unsigned fl = 0;
+    unsigned fr = 0;
     const unsigned char *p = msg;
     m138.assign(mTime10);
     member(0x200db)->update(m138, -1);
     unsigned char dir = 0;
     unsigned char f = flags;
-    unsigned i = w.d;
-    do {
+    for (unsigned char i = rl; i < 4; i++, f >>= 1, p++) {
         switch (i) {
         case 0:
-            w.a = 0;
+            rl = 0;
             if (f & 1) {
-                w.a = *p;
-                if (w.a == 2)
+                rl = *p;
+                if (rl == 2)
                     dir = 1;
             }
             break;
         case 1:
-            w.b = 0;
+            rr = 0;
             if (f & 1) {
-                w.b = *p;
-                if (w.b == 2)
+                rr = *p;
+                if (rr == 2)
                     dir = 1;
             }
             break;
         case 2:
-            w.c = 0;
+            fl = 0;
             if (f & 1) {
-                w.c = *p;
-                if (w.c == 2)
+                fl = *p;
+                if (fl == 2)
                     dir = 1;
             }
             break;
         case 3:
-            w.d = 0;
+            fr = 0;
             if (f & 1) {
-                w.d = *p;
-                if (w.d == 2)
+                fr = *p;
+                if (fr == 2)
                     dir = 1;
             }
             break;
         }
-        i = (unsigned char)(i + 1);
-        f >>= 1;
-        p++;
-    } while (i < 4);
+    }
     ts = 0;
     memcpy(&ts, msg + 4, 2);
     if (ch5StdTrace == 0)
@@ -66,13 +60,13 @@ int CProcessCh5::processRev(unsigned char id, const unsigned char *msg, unsigned
         debugStd("[%010lu]!%s %04X %02X\n", getTimeMs(), "RevW4", ts, dir);
     m138.assign(dir);
     member(0x200da)->update(m138, -1);
-    setByte(&m138, w.a);
+    setByte(&m138, rl);
     member(0x200e3)->update(m138, -1);
-    setByte(&m138, w.b);
+    setByte(&m138, rr);
     member(0x200e4)->update(m138, -1);
-    setByte(&m138, w.c);
+    setByte(&m138, fl);
     member(0x200e5)->update(m138, -1);
-    setByte(&m138, w.d);
+    setByte(&m138, fr);
     member(0x200e6)->update(m138, -1);
     return 0;
 }

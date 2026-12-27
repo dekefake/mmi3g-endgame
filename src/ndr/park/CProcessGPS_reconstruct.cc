@@ -1,3 +1,4 @@
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb */
 /* asmtree-syms: _ZTV11CProcessGPS=0x0808e980 _ZN11CProcessGPSC1EiPKcS1_=0x0805a06c _ZN11CProcessGPSD1Ev=0x0805a0dc _ZN11CProcessGPSD0Ev=0x0805a120 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _ZGVZN11CProcessGPS11reconstructERK6CValueE7lastSec=0x0809b4ec _ZZN11CProcessGPS11reconstructERK6CValueE7lastSec=0x0809b4f4 */
 #include <stdlib.h>
 #include <string.h>
@@ -27,7 +28,7 @@ struct NormGpsData {
     int f3c;
     int f40;
     char m44[4];
-    unsigned short f48;
+    short f48;
     char m4a[2];
     short f4c;
     short f4e;
@@ -158,8 +159,8 @@ int CProcessGPS::reconstruct(const CValue &cv)
         debugErr("CProcessGPS with invalid NormGpsData \n");
         return 0;
     }
+    GpsTime t;
     {
-        GpsTime t;
         t.fix = mData.fix;
         t.hour = mData.hour;
         t.min = mData.min;
@@ -246,7 +247,7 @@ done:
     member(0x200bc)->update(m890, -1);
     m890.assignInt(mData.f40);
     member(0x200bd)->update(m890, -1);
-    m890.assign(mData.f48);
+    m890.assign((unsigned short)mData.f48);
     member(0x200be)->update(m890, -1);
     m890.assign(mData.f50);
     member(0x200c0)->update(m890, -1);

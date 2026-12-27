@@ -1567,3 +1567,36 @@ void GyroKalman::GpsUpdate(CGpsCheck *g)
     m2b4 = 0.0f;
     m2b2 = 0;
 }
+
+static inline bool isModeOne()
+{
+    if (senPhalanx->mMode == 1)
+        return true;
+    return false;
+}
+
+void GyroKalman::InitNoise()
+{
+    if (senPhalanx == 0)
+        return;
+    if (gGyroExternal != 0)
+        mQ[0] = 1e-08f;
+    else
+        mQ[0] = 5e-07f;
+    mQ[1] = 2.5e-05f;
+    mQ[2] = 0.0001f;
+    mQ[3] = 0.00017453292f;
+    mQ[4] = 1.0f;
+    mQ[5] = 1.0f;
+    float &bias = mQBias;
+    bias = 1e-06f;
+    if (isModeOne()) {
+        mQ[0] = 1e-06f;
+        mQ[1] = bias;
+    }
+    if (gSenCfg.mNoWheel != 0)
+        bias = mQ[2];
+    for (int i = 0; i < 6; i++)
+        mQ[i] = mQ[i] * mQ[i];
+    mQBias = mQBias * mQBias;
+}

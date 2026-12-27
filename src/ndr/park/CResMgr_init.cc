@@ -1,9 +1,9 @@
 int CResMgr::init()
 {
-    dispatch_t *dp = dispatch_create();
-    mDpp = dp;
-    if (dp == 0)
-        return -1;
+    mDpp = dispatch_create();
+    int ret = -1;
+    if (mDpp == 0)
+        return ret;
     resmgr_attr_t rattr;
     CDevice *d = 0;
     memset(&rattr, 0, sizeof(rattr));
@@ -29,12 +29,12 @@ int CResMgr::init()
         mDevices.add(0, (CIOSObject *)d);
         iofunc_attr_init(&d->attr, S_IFNAM | 0666, 0, 0);
         d->attr.mount = &resmgrMount;
-        d->attr.nbytes = 0U;
         d->mClients = 0;
-        CArray *ar = new CArray(4, 10); d->mOcbs = ar;
+        d->attr.nbytes = 0U;
+        d->mOcbs = new CArray(4, 10);
         IOFUNC_NOTIFY_INIT(d->m88);
         d->mResId = resmgr_attach(mDpp, &rattr, devPaths[i], _FTYPE_ANY, 0, &mConnect, &mIo, &d->attr);
-        if (d->mResId == -1)
+        if (__builtin_expect(d->mResId == -1, 0))
             return -2;
         d->mPulseCode = pulse_attach(mDpp, MSG_FLAG_ALLOC_PULSE, 0, handleReceivePulse, d);
         d->m116 = pulse_attach(mDpp, MSG_FLAG_ALLOC_PULSE, 0, onPulse, d);
@@ -48,10 +48,10 @@ int CResMgr::init()
         debugErr("CResMgr::init() Unable to attach timer pulse.\n");
         return 1;
     }
-    mEvent.sigev_priority = -1;
     mEvent.sigev_notify = SIGEV_PULSE;
     mEvent.sigev_coid = mPulseCoid;
     mEvent.sigev_value.sival_int = 0;
+    mEvent.sigev_priority = -1;
     int t = TimerCreate(CLOCK_MONOTONIC, &mEvent);
     if (t == -1) {
         debugErr("CResMgr::init() Unable to attach channel and connection.\n");
@@ -62,4 +62,5 @@ int CResMgr::init()
     it.interval_nsec = 1000000000;
     TimerSettime(t, 0, &it, 0);
     return 1;
+
 }

@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <string.h>
 #include <unistd.h>
+#include <sys/select.h>
 #include <sys/socket.h>
 #include <arpa/inet.h>
 #include "CServerSocketTask.h"
@@ -17,6 +18,9 @@ extern const char *socketPath __asm__("d_08099794");
 extern CClassInfo iosObjectClass __asm__("d_0809abf8");
 extern CClassInfo componentClass __asm__("d_080a4118");
 extern CClassInfo seActClass __asm__("d_080a402c");
+void *operator new(unsigned) throw();
+void sleepMs(unsigned ms) __asm__("FUN_080822f8");
+CContainer *rootObject() __asm__("FUN_08048abc");
 
 const char *CServerSocketTask::className()
 {
@@ -146,6 +150,86 @@ int CServerSocketTask::accept(struct sockaddr *addr, int *len)
             debugErr("CServerSocketTask::Accept --- error (%s)\n", strerror(errno));
     }
     return fd;
+}
+
+int CServerSocketTask::threadRun()
+{
+    fd_set fds;
+    struct timeval tv;
+    int len = 16;
+    int n;
+    if (checkFD() == 0) {
+        FD_ZERO(&fds);
+        int fd = mSock.fd();
+        if (__builtin_expect(fd != -1, 1)) {
+            FD_SET(fd, &fds);
+            int max = mSock.fd();
+            for (int i = 0; i < mMaxClients; i++) {
+                int c = ((CIOSSocket *)mClients.objAt(i))->mSock.fd();
+                if (c < 0)
+                    break;
+                FD_SET(c, &fds);
+                if (c > max)
+                    max = c;
+            }
+            tv.tv_sec = 5;
+            tv.tv_usec = 0;
+            int r = select(max + 1, &fds, 0, 0, &tv);
+            if (r == -1) {
+                debugErr("CServerSocketTask: select error (%s)", strerror(errno));
+                sleepMs(5000);
+            } else if (r != 0) {
+                int l = mSock.fd();
+                if (__builtin_expect(FD_ISSET(l, &fds) != 0, 0)) {
+                    debugInfo("CServerSocketTask: connection request");
+                    if (mMaxClients > mClients.count()) {
+                        int c = accept((struct sockaddr *)&mAddr, &len);
+                        if (c != -1) {
+                            CIOSSocket *s;
+                            if (id() == 0x7c00000e) {
+                                s = new CIOSSocket(0x10b0001, c);
+                                rootObject()->addMember(0x10b0001, s, 0);
+                            } else {
+                                s = new CIOSSocket(0x10b0000, c);
+                            }
+                            int id = mCount;
+                            mCount = id + 1;
+                            mClients.add(id, s);
+                            s->mSock.setOption(1);
+                        }
+                    } else {
+                        debugErr("CServerSocketTask::runLoop() too many open connections\n");
+                        int c = accept((struct sockaddr *)&mAddr, &len);
+                        closeClient(c);
+                    }
+                }
+                for (int i = 0; i < mMaxClients; i++) {
+                    CIOSObject *s = mClients.objAt(i);
+                    CSocketBase *k = &((CIOSSocket *)s)->mSock;
+                    int c = k->fd();
+                    if (c < 0)
+                        break;
+                    if (FD_ISSET(c, &fds)) {
+                        n = 0x4000;
+                        int got = k->receive(mBuf, &n);
+                        if (got <= 0) {
+                            lock(id());
+                            k->close();
+                            mClients.removeObj(s);
+                            if (id() == 0x7c00000e)
+                                rootObject()->removeMember(s, 0);
+                            delete s;
+                            unlock();
+                        } else
+                            ((CIOSSocket *)s)->receive(got, mBuf);
+                    }
+                }
+            }
+            return 1;
+        }
+    }
+    sleepMs(5000);
+    return 1;
 }
 
 void CServerSocketTask::threadExit(int timeout)

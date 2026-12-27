@@ -14363,3 +14363,17 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - Parameters stored to the frame late, after the first loads through them (`mov.l @(16,r5),r12; ...; mov.l r5,@(4,r14)`), and
   frame slots in parameter order: the rest of the body is an inlined function with its own copies of the parameters. The loop label
   starts a new cse path, so the copies survive there and carry few references (`starrec/Scores_Accumulate.c`).
+- **Our cse shares a value the original forms or loads again after an early exit** (a zero, `this + K`, a member load), with no store or
+  call in between: the label behind the test had two users when cse1 ran, one of which cse then folded away. The source has a redundant
+  test, usually an inline accessor that checks what the caller already checked: `if (p == 0) return 0; if (isValid(this) == 0 || ...)
+  return 0;` with `isValid` testing `p` again (`CIFFDataBlock::Next`), `if (d == 0 || n < 3 || !checkVec(d, n))` (`mcAddWriteVector`).
+- An inline `bool` accessor with two returns (`if (x == 1) return true; return false;`) makes its true arm the likely one and also breaks
+  cse at the arm; `return x == 1;` does neither (`GyroKalman::InitNoise`, where only `__builtin_expect` had given the block layout).
+- `do { e = next(); if (e == 0) { ... } } while (e == 0);` differs from `while (next() == 0)` in which loop constants are hoisted first and
+  where a later load sits (`CConfig::processConfig`).
+- An inline helper that overwrites its parameter (`if (type) def = v.get(); return def;`) lets cse carry call addresses across its blocks;
+  an early `return` in the helper does not.
+- When the last registers of a block are off after everything else matches, swap independent statements that sched2 reorders anyway:
+  regrename walks the insns in source order (`mcVecBytes += n;` ahead of `mcVecCount++;`).
+- Find a binary's real flags by scoring every matched function under one candidate set: `-fno-rerun-cse-after-loop -fweb
+  -funswitch-loops` on top of ndr's base flags matches 1654 of 1671, so new ndr drafts start from there.
