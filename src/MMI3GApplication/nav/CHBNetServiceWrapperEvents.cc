@@ -234,6 +234,54 @@ void CHBNetServiceWrapper::processEvent(const CHBMOSTServiceEvent &event)
     }
 }
 
+enum {
+    EVENT_REGISTRY = 0x202,
+    REGISTRY_ANNOUNCED = 0xc0000005,
+    SERVICES_VALID = 2,
+    FBLOCK_NETWORK_MASTER = 2
+};
+
+void CHBNetServiceWrapper::processEvent(const CHBServiceStatusEvent &event)
+{
+    int isRemoved = 0;
+    int isAdded = 0;
+    if (event.type == EVENT_REGISTRY && event.status == REGISTRY_ANNOUNCED) {
+        int state = m_broker->announcedState();
+        CHBMOSTServiceAddressList &announced = m_broker->announced();
+        int i = 0;
+        if (state == SERVICES_VALID) {
+            for (; i < m_services.count(); i++) {
+                CHBMOSTServiceAddress &address = m_services.at(i);
+                if (announced.find(address) == -1) {
+                    if (hbThreadId() != address.contextId()) {
+                        if (removeFBlock(address.fblock(), address.instance()) == 1)
+                            isRemoved = 1;
+                    } else {
+                        isRemoved = 1;
+                    }
+                    if (isRemoved == 1) {
+                        m_services.remove(address);
+                        i--;
+                    }
+                }
+            }
+            for (int i = 0; i < announced.count(); i++) {
+                CHBMOSTServiceAddress &address = announced.at(i);
+                if (m_services.find(address) == -1) {
+                    if (hbThreadId() != address.contextId() || address.fblock() == FBLOCK_NETWORK_MASTER) {
+                        if (addFBlock(address.fblock(), address.instance()) == 1)
+                            isAdded = 1;
+                    } else {
+                        isAdded = 1;
+                    }
+                    if (isAdded == 1)
+                        m_services.insert(address);
+                }
+            }
+        }
+    }
+}
+
 void CHBNetServiceWrapper::onSyncDeinitResourceCompleted(const CHBString &handle, int result, const CHBMessageStream &details)
 {
     CHBTrace trace(&traceSync);
