@@ -2,75 +2,25 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 . "$root/tools/fw.sh" "${2:?usage: build.sh <outdir> <firmware>}"
+. "$root/tools/qnxlink.sh"
 fw_place mnt/ifs-root/usr/lib/libpdiparser.so
-ifs=$root/firmware/${FW_TREE}ifs-root_41
-original=$ifs/mnt/ifs-root/usr/lib/libpdiparser.so
-sdk=$("$root/tools/qnxsdk.sh")
-out=${1:?usage: build.sh <outdir> <firmware>}
 src=$root/src/libpdiparser
-gen=$out/gen
-image=$out/image
-bu=$BINUTILS_2_16_1
-ld=$bu/ld/ld-new
-as=("$bu/gas/as-new" -little)
-variant=(--defsym VARIANT_a=1 --defsym VARIANT_le=1 --defsym VARIANT_startup=1)
-pic=(--defsym __PIC__=1)
+out=${1:?usage: build.sh <outdir> <firmware>}
+
 rm -rf "$out"
 mkdir -p "$out"
 cd "$out"
-"$root/tools/fwasm.sh" "$original" libpdiparser - "$out"
 
-for name in crti crtn crtbegin crtend; do
-    "${as[@]}" "${pic[@]}" "${variant[@]}" --defsym SHARED=1 -o $name.o "$sdk/$name.s"
-done
-"${as[@]}" --isa=sh3e "${pic[@]}" --defsym L_set_fpscr=1 -o _set_fpscr.o "$sdk/lib1funcs-3.4.s"
+qnx_crt
+"${as[@]}" --isa=sh3e --defsym __PIC__=1 --defsym L_set_fpscr=1 -o _set_fpscr.o "$sdk/lib1funcs-3.4.s"
 "$bu/binutils/ar" rc libgcc.a _set_fpscr.o
+qnx_stub sdk2.sizes libpal_core.so libm.so.2 libasound.so.2 libsocket.so.2 libc.so.2
 
-stub() {
-    local lib=$1 soname
-    shift
-    soname=$("$root/tools/sostub.py" --sizes-from "$root/layout/so/sdk2.sizes" "$@" "$lib" stub.s)
-    "${as[@]}" -o stub.o stub.s
-    "$ld" -EL -m shlelf_nto -shared -soname "$soname" "${map[@]}" -o "$soname" stub.o
-}
-map=()
-stub "$root/layout/so/libm.so.2"
-stub "$root/layout/so/libasound.so.2"
-stub "$root/layout/so/libsocket.so.2"
-stub "$root/layout/so/libc.so.2"
-map=(--version-script pal_core.map)
-stub "$root/layout/so/libpal_core.so" --version-script pal_core.map
-
-objects=($(awk '$1=="object" {print $2}' "$root/layout/libpdiparser.link"))
-mkdir -p objs
-gcc=$GCC_3_4_4/gcc
-for name in "${objects[@]}"; do
-    case $name in libgcc) continue ;; esac
-    "$gcc/xgcc" -B"$gcc/" -m4 -ml -fno-leading-underscore -nostdinc -I"$QNX_INCLUDE" \
-        -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__LITTLEENDIAN__ -D__SH__ \
-        -fno-omit-frame-pointer -falign-functions=1 -falign-jumps=1 -falign-labels=1 -falign-loops=1 \
-        -Os -fPIC -ffunction-sections -fno-gcse -fno-unit-at-a-time -fno-zero-initialized-in-bss -I"$src" -S -o objs/$name.s "$src/$name.c"
-    sed -i 's/^\t\.section\t\.data\.rel.*/\t.data/' objs/$name.s
-    "${as[@]}" --isa=sh3e -o objs/$name.o objs/$name.s
-done
-
-python3 -I "$root/tools/linkso.py" --objects objs "$image" "$root/layout/libpdiparser.link" units
-for u in units/unit*.s; do
-    "${as[@]}" --isa=sh3e --no-pad-sections -o "${u%.s}.o" "$u"
-done
-inputs=(units/unit0.o)
-i=1
-for name in "${objects[@]}"; do
-    case $name in
-        libgcc) inputs+=(libpal_core.so libm.so.2 libasound.so.2 libsocket.so.2 libgcc.a libc.so.2) ;;
-        *)
-            [ ! -s units/redefine.txt ] || sh4-unknown-linux-gnu-objcopy $(cat units/redefine.txt) objs/$name.o
-            [ ! -s units/addsym-$name.txt ] || sh4-unknown-linux-gnu-objcopy $(cat units/addsym-$name.txt) objs/$name.o
-            inputs+=(objs/$name.o)
-            ;;
-    esac
-    inputs+=(units/unit$i.o)
-    i=$((i + 1))
+for name in pdiparser codec utf8; do
+    qnx_cc -m4 sh3e "$src/$name.c" -fno-omit-frame-pointer -falign-functions=1 -falign-jumps=1 -falign-labels=1 \
+        -falign-loops=1 -Os -fPIC -ffunction-sections -fno-gcse -fno-unit-at-a-time -fno-zero-initialized-in-bss
+    sed -i 's/^\t\.section\t\.data\.rel.*/\t.data/' $name.s
+    "${as[@]}" --isa=sh3e -o $name.o $name.s
 done
 
 cat > libpdiparser.map <<'MAP'
@@ -81,7 +31,7 @@ VERSION {
         *;
 };
 MAP
-"$ld" -EL -m shlelf_nto -shared -soname libpdiparser.so -z now -z nocombreloc \
-    --version-script libpdiparser.map -o libpdiparser.elf \
-    crti.o crtbegin.o "${inputs[@]}" crtend.o crtn.o
-"$root/tools/mkifs_strip.py" --paddr $fw_paddr --size "$(stat -c %s "$original")" libpdiparser.elf libpdiparser.so
+"$ld" -EL -m shlelf_nto -shared -soname libpdiparser.so -z now -z nocombreloc --version-script libpdiparser.map \
+    -o libpdiparser.elf crti.o crtbegin.o pdiparser.o codec.o utf8.o \
+    libpal_core.so libm.so.2 libasound.so.2 libsocket.so.2 libgcc.a libc.so.2 crtend.o crtn.o
+"$root/tools/mkifs_strip.py" --paddr $fw_paddr --size $fw_size libpdiparser.elf libpdiparser.so
