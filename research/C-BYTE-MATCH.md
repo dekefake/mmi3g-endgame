@@ -14959,3 +14959,15 @@ source indexes with the variable although its value is known there (`if (i == 2)
 - **A shared call or string address spilled and reloaded where the firmware keeps it in a register, or the other way round** (`requestSetActiveMedia`): the
   sharing chain of classic gcse has to break at one statement. Put a dead `if (x) i = 0;` (`i` used elsewhere) ahead of each statement in turn, one
   variant each: a scripted sweep finds the spot in under a minute, and any place in the same stretch gives the same code. Repeat the store order sweep afterwards.
+- **Two constants stored one after the other sit in different registers, one of them a rotating spill register** (`r0` here, `r2` there), where
+  ours adds 1 to the first: the first is one long-lived variable used at several places, which got no register and is rebuilt from its constant.
+- **Stack slots in another order**: a slot follows the pseudo's creation, so the slot list is the declaration list: locals first, then
+  the inlined function's parameters in their order, then its locals. A loop counter with a slot behind the inline's locals is a local, not the
+  parameter. Copies made after a call mean the call stands before the inlined function, not in it.
+- With slots right, split declaration from assignment to order the loads alone. (devg-fpga `fpga_dmac_transfer`, 302 to 0 halfwords.)
+- **A guard around a whole branch**: `if (mask) { ... }` against `if (!mask) goto next;` moves the arms inside it (251 to 116 instructions in devg-fpga
+  `fpga_3d_span_complex_x888`). Try it when an inner `if` has the wrong arm in line although neither arm order helps.
+- **Large functions with many `switch` blocks**: compare with registers and stack slots masked (weight 2) plus the exact lines, and climb over
+  case orders and assignment forms with one to three changes at a time. Afterwards replace each form by the plainest one with the same score.
+- **A variable with several assignments is allocated too late**: `update_equiv_regs` doubles its live length for every constant assignment at the
+  head of the function's insns, as long as they are equal. Another case first keeps the priority.
