@@ -141,7 +141,7 @@ pattern in the compiler patch that cse and combine leave alone (`research/dev-i2
 ## dev-adjmanager
 
 Harman's adjust data resource manager, GCC 3.4.4 `-m4` C, 24 functions behind the asm-first link (dev-ipc's
-layout). Open: `flashRawIo` (`research/dev-adjmanager.md`); the libgcc functions stay asm.
+layout). Open: `flashRawIo` (`research/dev-adjmanager.md`).
 
 ## dev-sysregs
 
