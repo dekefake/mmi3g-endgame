@@ -14959,3 +14959,6 @@ source indexes with the variable although its value is known there (`if (i == 2)
 - **A shared call or string address spilled and reloaded where the firmware keeps it in a register, or the other way round** (`requestSetActiveMedia`): the
   sharing chain of classic gcse has to break at one statement. Put a dead `if (x) i = 0;` (`i` used elsewhere) ahead of each statement in turn, one
   variant each: a scripted sweep finds the spot in under a minute, and any place in the same stretch gives the same code. Repeat the store order sweep afterwards.
+- **Two call-saved registers swapped by a near tie of `floor(log2(refs)) * refs / live length`**: print both lengths from the `lreg` dump for every variant, not only
+  the difference of the output. Most rewrites leave them alone, and the numbers show at once which place counts for one register and not for the other. A
+  value set twice with a constant start counts double, so one more instruction in the loop (an empty `__asm__ ("");`) tips it (`updateWayPoints`, 11 to 0).

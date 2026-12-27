@@ -4744,18 +4744,6 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 
-- `082b0e78` (`updateWayPoints`), same 2656 bytes, one swap left: in the look-ahead loop the firmware has the lot
-  distance `line` in r12 and `&m_ahead[i]` in r13, ours the other way round (12 lines). Global alloc ranks by refs and live
-  length: `line` 5 refs / 133 insns, the pointer 7 / 186 (with `point` declared in the block of the prints; 180 at the top of
-  the loop, since the inits of the strength-reduced pointers stand in reverse order of the code). One insn less for `line`
-  ahead of or behind the loop, one more in the loop, or the pointer's init ahead of that of `&m_ahead[i - 1]` settles it:
-  reading `m_ahead[i - 1].m_point.m_x` ahead of `if (i > 0)` does (8 lines, the load is then too early), so does dropping
-  the hoisted `result = 0` of the second `return 0` (which the firmware has). Ruled out: print helpers, `last` pointers,
-  other forms of the limit, of the early returns, of the offset and of the last test.
-  Dead conditionals in the loop that read any field of `m_ahead[i]` or `m_ahead[i - 1]`, at five places, change the reduced pointers but not the swap.
-  Two scripted sweeps: 128 dead conditionals (on `line`, `limit`, `closer`, `found`, `i`, a static) at every place from the measuring of `line` to
-  the end of the loop, and all single and paired spellings of the accesses to `m_ahead` (index, `part`, `point`, `point[-1]`), 471 forms: none under 11.
-  Draft: `out/drafts/082b0e78_wayPointUpdate.cc`.
 - `0827659c` (`xacReadTmcInfo`, the reading of a traffic location), 1073 of 1081 instructions, 62 lines differ: in the plain
   half the shared result sits in `r3` (firmware `r1`, which then fills the delay slots with `mov #-1,r1`), because
   `update_equiv_regs` lengthens a result set to -1 several times and it is allocated after the offset; in the packed half
