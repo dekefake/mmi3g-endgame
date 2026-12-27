@@ -13547,3 +13547,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   if-converts to `movt; neg; and`. It needs no `-fno-if-conversion` (io-media-nvidia's `nv_h264_mb_nbrs`).
 - **`@(0,rN)` in the original, `@rN` in ours**: the member is reached through the outer struct (`c->nb.cur`), whose large offset is split into a
   base and a zero displacement; a pointer to the inner struct gives `@rN`.
+- **Two sibling loops with the same body, one of them with two registers swapped**: the source declared the shared variables once, at the top of
+  the function (`unsigned p, v; T *w;`), and used them again after the loops too. One pseudo then covers every use (io-media-nvidia's
+  `nvma_ring_pack`).

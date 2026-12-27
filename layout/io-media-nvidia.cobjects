@@ -1381,6 +1381,7 @@
 0815f620 src/io-media-nvidia/nv_pb_overlay_field.cc
 0815f900 src/io-media-nvidia/nv_pb_overlay_field2.cc
 0815fe00 src/io-media-nvidia/nv_pb_overlay_frame.cc
+081609e0 src/io-media-nvidia/nvma_ring_pack.cc
 08162ea0 src/io-media-nvidia/nv_render_signal.cc
 08162ec0 src/io-media-nvidia/nv_threading_get.cc
 08162f40 src/io-media-nvidia/nv_threading_ctor.cc .gcc_except_table=0837c4f6
@@ -2595,6 +2596,7 @@
 0828a4a0 src/io-media-nvidia/nv_qpel_hv_down.cc
 0828a740 src/io-media-nvidia/nv_qpel_avg_v2.cc
 0828a7a0 src/io-media-nvidia/nv_qpel_hv_diag.cc
+0828ad60 src/io-media-nvidia/nv_qpel_hv.cc
 0828b060 src/io-media-nvidia/nv_weighted_pred16.cc
 0828b260 src/io-media-nvidia/nv_hmsf_bcd.cc
 0828b320 src/io-media-nvidia/nv_uop_video.cc
