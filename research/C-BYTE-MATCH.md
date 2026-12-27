@@ -13293,6 +13293,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **First load of a copied loop test in the wrong register** (`mov.l @r1,r1; mov r1,r3` against `mov.l @r1,r3; mov r3,r1`):
   `duplicate_loop_exit_test` renames registers used only in the test. `i < (p = global)->count` with `p` used in the body and
   set again in one arm of it keeps both copies in one register without moving the global's address out of the loop.
+  The second set can be dead, a `p = global;` after the call that may change it (`nav/dbmLoadingReduction.cc`).
 - **A switch tree root that no case list explains**: a case whose body is dead code (`case X: { int n = get(); break; }`) still
   counts as a node, while `case X: break;` is stripped, and an `enum` index balances by count, an `int` one by character cost.
   Work out from the original's root how many nodes each side lacks (`isdb/CISLitIteratorRecord.cc`).

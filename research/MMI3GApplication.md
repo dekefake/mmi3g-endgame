@@ -4168,8 +4168,6 @@ Parked:
 - `08eb454c` unloadDestinations 12: loops are right, the address of the unload function goes through r2, ours r1; return types and
   the count getter ruled out.
 - `08eb4a54` createFreeMemory 5: `cmp/ge; bt.s; mov #1; mov #0` at the end, ours `movt`; `if`, ternary, inline getter ruled out.
-- `08ea6da8` reduceLoadingCorridor 5: at the entry of the first two loops `mov.l @r1,r3; mov r3,r1`, ours `mov.l @r1,r1; mov r1,r3`. Ruled out:
-  `for`, `while` and `do` forms, index types, shared and local variables, list and database accessors, references.
 - `08eb7dbc` printMemoryStatus 5: only two frame slots differ (record at 148 and trace stream at 200; ours stream at 148, record at 160). Ruled out:
   temporaries, inline writers, nested scopes, one struct for info and buffer, stream sizes 4 and 8.
   The first scope takes exactly 200 bytes without any filler, and info (116), buffer (32) and record (52) fill them again, so the firmware allocates the
