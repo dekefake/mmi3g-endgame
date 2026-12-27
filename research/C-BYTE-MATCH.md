@@ -14286,3 +14286,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **`mov r14,r4; add #56,r4` for a call although a callee-saved register already holds that address** (needed again after the call): the local is a union
   passed as `&word`, and the later stores go through a pointer to its byte member. With a plain array the two addresses are one register
   (`xacCheckEndian`, 7 to none).
+- **Address of a local formed afresh in one place (`mov r14,r1; add #42,r1; mov.w @r1`) and taken from a callee-saved register in the others**: `-Os` runs
+  the classic GCSE, which reuses an address only when exactly one earlier computation of it reaches the spot. The shared register is a pointer
+  parameter of an inline helper called in both branches with different locals; the single uses name the variable. An `int *const p = array;`
+  passed to the helper keeps the array's address out of a register of its own (`matchScoutLinks`).
