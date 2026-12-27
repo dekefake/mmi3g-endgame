@@ -38,34 +38,9 @@ firmware file plus the C objects in `layout/SSSProcess.cobjects`.
   Harman's spell matcher library (`Spellm_*`, `StarRecSML_*`): the callers' error strings give the real names. The `Tts*`
   file names there are guesses. `080fe304`-`0810f96c` is Harman's StarRec recognizer. None of it is third-party.
 
-## Parked
+## Left in asm
 
-About 250 functions outside this list are still in asm and untried (`out/build-hnav/SSSProcess/asm`): most of the
-recognition service handlers (`080e963c`-`080f1aa4`), speech output (`080dab34`-`080e442c`), the StarRec session and
-lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`080d19f8`-`080d9d70`).
-
-
-### Near misses
-
-Drafts with the right calls and blocks, by differing lines of the disassembly. For most of them only declaration
-orders and split conditions were tried; "swap" is two callee-saved registers exchanged throughout.
-
-- `Wbd11Stream_Create` `080dab34` (17 lines by plain diff, size right, only sched2 order). Two `calloc`s, then a run of constant stores into a
-  3540 byte state: `int` at 3404, four 28 byte band records from 3408 (`short mode[5], low, high, shift; int step; short f16, f18,
-  f20, f22`), three table pointers at 3520, two `int`s, the stream's `in`, `out` and `state`. The order of the `short` stores is
-  settled (per band f16, f20, f18, f22, low, high, shift; then all modes, each band's after its table pointer). Left: the places
-  of the word stores among them. Tried: 4600 random placements, the two `0x590b2` stores adjacent, the stream stores ahead of the
-  last band's modes. Climbing over the word store positions gives 13: `stream->f0` among the modes of band 2, `tables[2]`, `f3532`, `f4`, `state`,
-  `f3536` at the end. Left: the two `0x590b2` stores come out apart (the original has them around the `=252` load), the load of
-  `tables[0]` and `tables[2]`. `long` or pointer types for the word members make no difference.
-  The original stores `bands[3].f20` early through r2, `tables[0]` after band 1's first modes, `tables[1]` near band 2, `tables[2]` last.
-  The plain source order (each band's `step` first, tail `f3532, f0, f4, state, f3536`) is at 23: the constant loads come one cycle early throughout.
-  No help: 504 band and mode helper forms, 29 flags, 11,000 annealed placements.
-
-### Drafts with the right structure
-
-Every call and block is in place; what is left is register allocation. Priorities are greg's `floor_log2(refs) * refs /
-live length` from a `-dl -dg` dump.
+Only the third-party speech codec; every other function is in C.
 
 - `081119aa`-`08112fe4`, `08114cbc`, `08114d70` and `081160b0`-`08117a20` (with its pulse search `08115bf0`, called only from there) are an LPC/LSP speech codec, not Harman's: skip.
   `080dad38` (unpacks one coded frame into 29 `unsigned short` parameters with `080dad0c`) and its caller `080daef0`
