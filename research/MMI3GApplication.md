@@ -3244,8 +3244,6 @@ calls of any other. Parked:
 
 Parked functions, with the best attempt and what was ruled out:
 
-- `08562fdc` MapPresCtrl constructor, 32 lines: `this+1296` is computed after the temporary thread name, ours before. Not: implicit
-  conversion, a thread object, a default argument, a wrapper class, `static_cast`.
 - `0813dacc` CGNavAppRISM::processNavEvent, 66 lines, the RT2 ways loop. Not: `const &way`, shared index, `while`, pointer or state
   local, call order.
 
