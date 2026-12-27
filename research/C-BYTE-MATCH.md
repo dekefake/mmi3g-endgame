@@ -13565,3 +13565,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `int i = 0; for (i = position; ...)`: only the second set of the index keeps the copy, a single one is folded to 0.
 - Separate constants 0 and 1 per branch where ours shares or if-converts them: try `-fno-if-conversion`.
 - 64-bit arguments split by small inline helpers (`(unsigned)(x >> 32)`, `(unsigned)x`) are loaded into registers before the call's other stores.
+- `tst r1,r1; subc r1,r1; add #1,r1` (ours `mov #-1; negc`) is a flag chosen by a branch between two set values, not by a comparison:
+  `char c; if (x) c = 1; else c = 0;`, or inside a call `x ? yes : no` with `int yes = 1; int no = 0;`.
+- A few instructions gone in an inlined open or check function: give it a `short` result (`static inline short xacOpen...`).

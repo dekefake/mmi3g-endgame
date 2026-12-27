@@ -4119,12 +4119,11 @@ Parked:
 Lines that differ in the best draft are in brackets.
 
 - Schedule or operand order only: `0828b9c8` and `0828bb38` (2 each, constructor twins), `0828bca8` (3), 
-  `08289e3c` (4), `08271eb4` (4 as C++, 11 as C).
+  `08289e3c` (4).
 - `0828fa38` (8): the original loads the limit before it saves `pr`. A `const` extern gives that order, but then swaps `r9` and `r10` (24).
   Pointer, reference and accessor forms and no local at all give one or the other.
 - `0828266c`, `082826f0` (10): `r9` and `r10` swapped.
 - `08283580` (15): the chunk version is read again before its `> 8` compare. A `volatile` field and a pointer to the version ruled out.
-- `08282170` (37): 9 with `-fno-gcse`, so an accessor or another variable split is missing.
 - `082731ec` (50): the original keeps the element pointer in `r8` for the traces and the walk, and adds 28 to the table before it indexes.
   Integer types, byte offsets, a `switch` on the kind and a pointer to the entries ruled out.
 - `082785b0` (90): the variadic trace; the original builds the argument list after the first trace call and keeps the pointers to the saved
@@ -4144,7 +4143,7 @@ Parked functions, each complete in logic; the differences are what is left after
 - `082b3f74`: register allocation only.
 - `082a1c28`: 46 lines, the address of the route list getter.
 - `08295fec`: `xor #1` on a member-pointer test.
-- `082bba4c`: `subc; add` against `mov #-1; negc`. `082afc48` (12, 121 of 123 instructions): the `!result` return is not merged: its
+- `082afc48` (12, 121 of 123 instructions): the `!result` return is not merged: its
   test jumps over a `bra` to the epilogue with `add #12,r14` in its slot, ours shares the label of the other returns; the length
   reader and the y coordinate then swap `r10` and `r11`. One result variable, combined conditions and nested forms change nothing.
 - `08296fc0` (find junction): frame 4 bytes too large.
