@@ -29,6 +29,44 @@ int CGraIZRouteExpander::findWay(CGraIZRoute *route, int way)
     return found != 0;
 }
 
+int CGraIZRouteExpander::expand(CGraIZRoute *const route, unsigned int from, unsigned int to)
+{
+    int result = 0;
+    int isStarted = 0;
+    m_isFailed = 0;
+    m_length = 0;
+    m_count = 0;
+    m_hasTunnel = 0;
+    m_hasFerry = 0;
+    if (!m_vectors)
+        result = 1;
+    else if (!findWay(route, from))
+        result = 7;
+    else {
+        while (from && m_count < m_capacity) {
+            if (readVectInfo(from & 0xffff7ffe, from & 1, &m_info))
+                return 6;
+            m_points[m_count].m_x = m_info.m_x;
+            m_points[m_count].m_y = m_info.m_y;
+            m_points[m_count].m_layer = m_info.m_layer;
+            m_count++;
+            m_length += lengthOf(&m_info, &m_info.m_end);
+            m_hasTunnel = m_hasTunnel | m_info.m_isTunnel ? 1 : 0;
+            if (from == to) {
+                m_points[m_count].m_x = m_info.m_end.m_x;
+                m_points[m_count].m_y = m_info.m_end.m_y;
+                m_points[m_count].m_layer = m_info.m_layer;
+                return 0;
+            }
+            m_hasFerry = m_hasFerry | (isStarted && (m_info.m_flags1 & SGraIZVectInfo::Ferry)) ? 1 : 0;
+            from = route->next();
+            isStarted = 1;
+        }
+        return m_count == m_capacity ? 1 : 8;
+    }
+    return result;
+}
+
 int CGraIZRouteExpander::isInside(const CGraIZArea *area, unsigned int way, int isStart)
 {
     if (readVectInfo(way & 0xffff7ffe, way & 1, &m_info)) {

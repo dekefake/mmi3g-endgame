@@ -14531,3 +14531,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A call-saved register is pushed but never used**: a pseudo that equals the frame pointer (`int *length = size;` with `size` the
   address of the first local) got the register, then reload replaced its uses by `r14` and the copy was deleted. Give the inlined helper a
   second pointer to the local.
+- **A spilled parameter is reloaded above a store through another pointer, or not reloaded while its entry register still holds it**
+  (`jsr` with a `nop` slot): the parameter is const (`CGraIZRoute *const route`), so its stack slot conflicts with no store. It looks
+  like strict aliasing, but members are still read again after each store (`CGraIZRouteExpander::expand`).
+- The zero shared by the first member stores sits in `r0` and `mov #1,r0` fills the branch slot: it is `int result = 0;` of a function
+  whose early exits assign `result` and share one `return result;`.

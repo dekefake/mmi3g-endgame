@@ -3246,8 +3246,9 @@ Parked:
   the count only wins with 6 or more references.
 - `08f6be34` (`CSGBrowserPayload(CValueStream &)`) runs to `08f6bebc`; its `R` range in `layout/MMI3GApplication.hnav.bodies` stops at
   `08f6be7c`. The source covers the whole function.
-- `0935fc08` (clamp a point to a radius with sine and cosine): the firmware reads the clamped point back from memory for the copy, ours keeps
-  it in registers. Ruled out: struct assignment, inverted test, early return, setters by value and reference.
+- `0935fc08` (`CGMapSoftScrollingCurveProfile::setSpeed`): 3 instructions: before `m_offset = m_fullOffset` the firmware reads the `y` it has just
+  stored back from memory, ours still has it in `fr0`/`fr1`. Ruled out: copies by member, setter, reference and pointer, reference locals for
+  either offset, every form of the speed test, `do … while (0)`.
 - `08f8a608` (`dumpAttributes(int role)`, Bluetooth DevCtrl test): two pairs differ, both before a call to `08f8893c`: for the
   connections count and the passkey device the firmware sets `r4` (state) first and loads `r8` in the delay slot, ours
   the other way round. Everything else matches with one shared `int state` read before each `const T &` attribute.
@@ -4232,7 +4233,6 @@ CSISAdaptor (`08ea1f38`-`08ea2ac8`) is untried but read: `d_09a5bd8c` isCreated,
 
 Where only the count of differing lines is given, the function has the right structure and length unless stated.
 
-- `CGraIZRouteExpander::expand` (08f32b34), 47 lines, one draft.
 - `CGraIZCollector::insertVector` (08f30c8c), 50 of about 970: whole structure and registers right. The first `find` result is in r2, ours r12; a
   variable of its own for it gives r2 but takes `vector` out of the frame into a register (155). The new point number is stored to its slot
   before the `isEnd` test and read back as a short; `m_isReverse` is loaded before `m_flags` in `setDirection`. `*const vector`, an `int` accessor for
@@ -4304,8 +4304,9 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   pointer to the stack and derives the end of the text from the former. Ruled out: index and pointer loops, a separate end pointer.
 - `08f22cb8` (`CLwtSDSRowData` constructor): 105 against 99. The firmware has the zero of the first loop test in its own register and so keeps
   the created flag on the stack. Ruled out: `bool`, a guard before the loop, `do`, unsigned index.
-- `08f22e18` (`CLwtSDSFileHeader` constructor): only the store order and address registers differ (31 lines after permuting the statements);
-  the firmware stores the last member first.
+- `08f22e18` (`CLwtSDSFileHeader` constructor), 46 instructions against 48: `m_version`, `m_language` and `m_text` are cleared through address
+  registers and one zero serves the byte and int stores; ours clears the first two through `@(r0,r8)`. Ruled out: statement orders (hill
+  climb), inline `clear`, `strcpy`/`memset`, member text classes, double or volatile stores.
 - `08f18210` (`CLwtSDSPrepareList::handleResult`): the firmware frame is 200 bytes larger, because the search and collector objects of the
   four result blocks have their own stack slots; ours share them. Ruled out: a request reference, an inline helper for the blocks.
 - `08f19cb8` (`CLwtSDSGetListInfo::handleRequest`): the firmware reads the search type once for the index and the comparison but loads a new 1

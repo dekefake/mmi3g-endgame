@@ -4,6 +4,8 @@
 #include "CGraIZRouteExpander.h"
 
 struct SGraIZVectInfo {
+    enum { Ferry = 0x300 };
+
     int m_x;
     int m_y;
     signed char m_8;
@@ -12,7 +14,8 @@ struct SGraIZVectInfo {
     SGraIZPosition m_end;
     int m_flags0;
     int m_flags1;
-    int m_flags2;
+    unsigned int m_unused : 22;
+    unsigned int m_isTunnel : 1;
     int m_36[4];
 };
 
