@@ -2752,6 +2752,7 @@
 0816557c src/PSSBSSProcess/sModem_Modem_SysCallCB.c
 081655c4 src/PSSBSSProcess/sModem_PutItem.c
 08165788 src/PSSBSSProcess/sChat_GetToken.c
+0816584c src/PSSBSSProcess/sChat_Run.c
 08165cb0 src/PSSBSSProcess/sModem_StrDup.c
 08165d00 src/PSSBSSProcess/sModem_ChatThread.c
 08165de4 src/PSSBSSProcess/sModem_ChatStart.c
