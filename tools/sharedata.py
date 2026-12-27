@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Keep the data that shared sources define: one assembly file (data_xxxxxxxx.s) per object whose name has an address in
 the map of sharesyms.py. References into an object by address (d_xxxxxxxx) become labels of it. Objects with a
-string literal, or with a name the map has no address for, are left out. A data object links after the last function
+string literal, or with a name the map has no address for, are left out. The literals that litplace.py placed (its .lits
+files) are kept too, labelled s_xxxxxxxx. A data object links after the last function
 below the pivot address if it lies below the pivot's data, else after the last function. Prints cplace.py lines and
 writes 'name text-address' lines to the order file.
 
-usage: sharedata.py <map> <link> <cplace lines> <pivot object> <outdir> <order file> <source>=<in.s>..."""
+usage: sharedata.py <map> <link> <cplace lines> <pivot object> <outdir> <order file> <source>=<in.s>|<x.lits>..."""
 import os
 import re
 import sys
@@ -51,8 +52,14 @@ def main():
     before = max(a for a in funcs if a < pivots[".text"])
     low = secs[".rodata"][0]
 
-    found = {}
+    found, literals = {}, {}
     for arg in sys.argv[7:]:
+        if arg.endswith(".lits"):
+            for line in open(arg):
+                a, data = line.split()
+                if literals.setdefault(int(a, 16), data) != data:
+                    sys.exit("%s: another literal is at %s" % (arg, a))
+            continue
         source, src = arg.split("=", 1)
         names, _ = load(path, source)
 
@@ -80,6 +87,10 @@ def main():
 
             found[int(a, 16)] = (size, re.sub(r"(^\t\.long\t)([A-Za-z_$][\w$]*)", target, body, flags=re.M))
 
+    for a, data in literals.items():
+        data = bytes.fromhex(data)
+        found.setdefault(a, (len(data), "\t.byte\t%s\n" % ", ".join(map(str, data))))
+
     used = set()
     for f in os.listdir(outdir):
         if f.startswith("c_") and f.endswith(".s"):
@@ -98,9 +109,13 @@ def main():
             with open(file + ".s", "w") as f:
                 f.write('\t.section\t%s.d_%08x,"%s",@progbits\n' % (sec, a, "a" if sec == ".rodata" else "aw"))
                 f.write("\t.align %d\n" % (0 if a & 1 else 1 if a & 2 else 2))
-                for u in sorted({a} | {u for u in used if a < u < end}):
-                    f.write("\t.global\td_%08x\n\t.hidden\td_%08x\n" % (u, u))
-                    f.write("d_%08x:\n" % u if u == a else "\t.set\td_%08x, d_%08x+%d\n" % (u, a, u - a))
+                labels = {("d", a)} | {("d", u) for u in used if a < u < end}
+                labels |= {("s", u) for u in literals if a <= u < end}
+                f.write("d_%08x:\n" % a)
+                for k, u in sorted(labels):
+                    f.write("\t.global\t%s_%08x\n\t.hidden\t%s_%08x\n" % (k, u, k, u))
+                    if (k, u) != ("d", a):
+                        f.write("\t.set\t%s_%08x, d_%08x+%d\n" % (k, u, a, u - a))
                 f.write(body)
             print("data_%08x %s.o %08x %s.d_%08x=%08x" % (a, file, before, sec, a, a))
             order.write("data_%08x %08x\n" % (a, before if a < pivots[sec] else funcs[-1]))

@@ -113,7 +113,8 @@ split_source() {
     while read -r n o a; do
         "${as[@]}" --isa=sh4 -o "$o" "${o%.o}.s"
     done < "cs/$base.split"
-    python3 -I "$root/tools/litresolve.py" "$original" "cs/$base.lits.o" $(awk '{print $2}' "cs/$base.split") > "cs/$base.bind"
+    python3 -I "$root/tools/litplace.py" "$layout.literals" "cs/$base.lits" "cs/$base.lits.o" \
+        $(awk '{print $2}' "cs/$base.split") > "cs/$base.bind"
     while read -r o args; do
         sh4-unknown-linux-gnu-objcopy $args "$o"
     done < "cs/$base.bind"
@@ -146,7 +147,8 @@ for src in "${splits[@]}"; do
     base=$(echo "${src%.*}" | tr / _)
     shared+=("$src=cs/$base.shared.s")
 done
-python3 -I "$root/tools/sharedata.py" "$layout.shared" "$link" cplace.txt zlib cs data_order.txt "${shared[@]}" > data.txt
+python3 -I "$root/tools/sharedata.py" "$layout.shared" "$link" cplace.txt zlib cs data_order.txt "${shared[@]}" \
+    cs/*.lits > data.txt
 while read -r name o rest; do
     "${as[@]}" --isa=sh4 --no-pad-sections -o "$o" "${o%.o}.s"
 done < data.txt
