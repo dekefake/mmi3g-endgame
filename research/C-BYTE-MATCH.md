@@ -14772,3 +14772,7 @@ Several values in a row that all use the same scratch register (`r3`) although a
 (`byte = stream[1]; ... byte = stream[2]; ... byte = stream[5];`). Two flags in swapped registers: one of them shares its variable with
 a later flag, which lengthens its life and lowers its priority. `if (a || b)` on two `int` flags is folded to `(a | b) != 0`; `bool`
 flags keep both tests. (`CTmcSiriusDriver::decode`)
+
+An array element reached through its own address literal (`mov.l =s_maneuvers+8`) while a neighbour goes through the array base: the
+source indexes with the variable although its value is known there (`if (i == 2) ... s_maneuvers[i]`), the neighbour with a constant.
+(`firstManeuver`)
