@@ -14977,3 +14977,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   first callee-saved register to a rival with fewer uses. If the original gives it that register, the check sits in two
   variables: `isPlausible = 1; if (bad) isPlausible = 0; x = call(); int isValid = isPlausible;`. Both end in one register.
 - `t = a; t -= b;` and `t = a - b` give the same instructions but swap the two load registers.
+- **The address of a member used by two calls sits in a higher callee-saved register than `this`**: the source names it
+  (`const CGGRTransform &transform = tile->m_transform;`). Writing `tile->m_transform` twice gives the same instructions, but the
+  shared address is then allocated ahead of `this` and every later register shifts. (`CGGROpenGL::deleteTile`)

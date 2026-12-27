@@ -550,6 +550,7 @@ public:
     virtual void unused1();
     virtual void unused2();
     virtual ~CGGRTile();
+    void release() __asm__("FUN_092cf360");
     void releaseJobs() __asm__("FUN_092cf440");
     int addVertex(int, unsigned short x, unsigned short y, unsigned short flags) __asm__("FUN_092cf9d2");
     void addJob(CGGRTileJob *job) __asm__("FUN_092cfa10");
