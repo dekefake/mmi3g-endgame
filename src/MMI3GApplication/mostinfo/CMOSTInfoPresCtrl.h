@@ -225,6 +225,12 @@ public:
     void readData(int nameSpace, long long key) __asm__("FUN_08719718");
     void readString(int nameSpace, long long key) __asm__("FUN_087197bc");
 
+    const CPersistenceData &getData(int &validity) const
+    {
+        validity = m_dataValidity;
+        return m_data;
+    }
+
     int m_0[28];
     int m_dataValidity;
     int m_stringValidity;

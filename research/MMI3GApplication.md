@@ -2834,7 +2834,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 
 - Parked:
   - `CMOSTInfoPresCtrl` (`mostinfo/`), the rest of the class is in C++:
-    - `088d6518` (`processDeviceInfo`, 18 lines) and `088d6e58` (`processReadBuffer`, 48 lines): the last validity is
+    - `088d6518` (`processDeviceInfo`, 18 lines): the last validity is
       tested in `r1` and copied to a saved register that later stands for the literal 2; ours keeps one register.
       Validities are read as `int` locals before the reference to the value, tested by nested `if`s. Ruled out: inline
       tests, a shared validity variable, a success local, cse and gcse flags.
