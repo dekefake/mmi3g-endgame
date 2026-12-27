@@ -456,6 +456,8 @@ it scored nothing; it was not started this round.
   (threshold * savings * life < insn count) and move in the second, after the udiv address. That needs 64 to 70 real
   insns in the loop at the first pass (`-dL`), ours has 52; duplicated arms that crossjump again give 55 to 62, but the
   62 one changes the registers. A literal 25 is not hoisted (its register is shared across blocks).
+  Also ruled out: a mask local with or without an empty `+r` asm (it takes a callee-saved register and spills `endptr`),
+  the mask bound to r3 (right size, `c` and `d` swap r6/r7, 28 to 37 lines), r3 clobbered before the mask, a `goto` loop.
 - **Hard-parked.** Rounds a6, a7, a8, a16, a17, a31, a35, a36, a37, a38, a39, a40, a43. sPhone_ProcessResponseOK (0812c620, 6562 halfwords): this entry is really sPhone_ProcessResponse (its own
   `sPhone_ProcessResponse(): ...` strings: NULL checks, ResponseMgr_GetRespStruct/Remove, NOK call when
   `resp->reason != 0`) with sPhone_ProcessResponseOK inlined (`sPhone_ProcessResponseOK(): ...` strings and its
@@ -469,19 +471,6 @@ it scored nothing; it was not started this round.
   (priorities .213 and .227: `contexts` needs a longer life), and the relocation loop's registers (offset r2 copied
   from r1, i r6, count r5, ptr r7). Ruled out: seven other forms of `to`, offset types and an offset local, `const`
   parameters, passing `pCount` or both pointers, the loop written out, `p +=` forms.
-- bt_hciEventIn (081ea838, C and its `btstack.h` in out/drafts/bt_hciEventIn, 13 of 374 aligned lines): the HCI event
-  dispatch. The core's state, timer and MTU words are fields of `struct bt_glob` (state 0x241c, credits 0x241e, `aclMtu`
-  0x21ee): reading the state through `bt_glob` gives the original's base + offset addresses. Left is the 0x1005 (Read
-  Buffer Size) arm: the original forgets everything known before the `aclMtu > 0x104` clamp (re-reads `aclMtu`, reloads
-  `le16_get` and 0xc33), so cse starts a new block there. A helper that stores both MTUs and returns a status gives
-  that and every register, but leaves its `mov #0/#1; tst r1,r1; bt`. Ruled out: `do {} while (0)`, `for (;;)` with
-  `break`, a second test of `*r` or of a status local (any type), an unused branch before the clamp, early returns.
-- bt_lnkReqDrop (081eed44, C in out/drafts/bt_lnkReqDrop.c, 5 of 136 aligned lines): a 38-case switch. `int ret = 1` with
-  `return ret` on every hit and `return 0` at the end gives the whole body and the `r9` save, but keeps `mov #1,r9` and
-  three `mov r9,r0` where the original has `mov #1,r0` and no set of r9. That is what reload leaves when global puts a
-  constant pseudo in r9 and reload spills it again; what makes it spill is open. Literal returns give the body without
-  the r9 save (7 lines). Ruled out: `ret` in single cases or in all but one, `ret` set per case, copies of `l` and `c`,
-  `nothrow` callees, the flag sweep, same-file callees.
 - **Hard-parked.** Rounds b20, b23, b24, hp4. SieHfp_UrcCpin (08189f54, C in out/wip/unpark-pss-b20/SieHfp_UrcCpin.c): the `add #-8,r15` of the SMS-type-1 call sits at the branch site in the
   original (`bf L; add #-8,r15; bra X`), ours schedules it into the call block. `==`/`!=` swaps, a goto to a shared
   call and a `cmds` variable don't move it.

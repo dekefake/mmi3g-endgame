@@ -5205,6 +5205,7 @@
 081ea76c src/PSSBSSProcess/bt_stackStopped.c
 081ea7a8 src/PSSBSSProcess/bt_coreOpDone.c
 081ea7c8 src/PSSBSSProcess/bt_coreCmdDone.c
+081ea838 src/PSSBSSProcess/bt_hciEventIn.c
 081eab98 src/PSSBSSProcess/bt_coreKickLater.c
 081eabb8 src/PSSBSSProcess/bt_coreTxDone.c
 081eac08 src/PSSBSSProcess/bt_coreRxQueue.c
@@ -5287,6 +5288,7 @@
 081eeb18 src/PSSBSSProcess/bt_lnkConnected.c
 081eebd4 src/PSSBSSProcess/bt_lnkFlushRegs.c
 081eec28 src/PSSBSSProcess/bt_lnkConnDone.c
+081eed44 src/PSSBSSProcess/bt_lnkReqDrop.c
 081eeecc src/PSSBSSProcess/bt_hciAcceptStep.c
 081eef48 src/PSSBSSProcess/bt_hciAcceptConnStep.c
 081eefe4 src/PSSBSSProcess/bt_hciCreateConnStep.c

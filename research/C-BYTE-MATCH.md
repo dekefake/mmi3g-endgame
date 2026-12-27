@@ -13987,3 +13987,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   there; `buf[i]`, `i[buf]` and `*(buf + i)` all put the frame pointer there (`sNetAccess_NADPowerThread`).
 - **Aligned diff 0 but the size or raw bytes differ**: the lister does not follow far `braf` arms. Disassemble both sides linearly over the first
   raw difference (`sNetAccess_NADPowerThread`: a swapped `if`/`else` and a whole loop were hidden there).
+- **A callee-saved register saved but never set or read**: literal returns, plus an empty `__asm__` clobbering that register in an arm
+  where the other saved variable is live (`bt_lnkReqDrop`).
+- **Fields re-read and callee addresses reloaded in the middle of straight code**: cse forgot everything there. A volatile asm with an operand,
+  `__asm__ ("" : : "X" (0));`, empties its table; without operands it does not, and `"memory"` also costs registers. It is a scheduling
+  barrier too, so place it by which insns cross it in the original: split an address sum (`v = q; asm; v += 6;`) when its copy and its
+  add lie on different sides (`bt_hciEventIn`).
+- **A char store that a later field load should pass**: both must be fields of one struct type, one through a pointer to it, for the alias pass
+  to tell them apart; a cast `unsigned char *` blocks the load (`bt_hciEventIn`).
