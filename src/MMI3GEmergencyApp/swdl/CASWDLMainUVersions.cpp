@@ -21,10 +21,10 @@ UInt32 getFpgaVersion(UInt32 address)
     }
     if (header[0] != '.' || header[1] != 'H' || header[2] != 'D' || header[3] != 'G')
     {
-        printf("Fpga header is not 0x4744482e (0x%x%x%x%x%x)!\n", header[3], header[2], header[1], header[0]);
+        printf("Fpga header is not 0x4744482e (0x%x%x%x%x)!\n", header[3], header[2], header[1], header[0]);
         do
         {
-            localTraceServerScope.sendFormattedMessage("Fpga header is not 0x4744482e (0x%x%x%x%x%x)!\n", header[3],
+            localTraceServerScope.sendFormattedMessage("Fpga header is not 0x4744482e (0x%x%x%x%x)!\n", header[3],
                 header[2], header[1], header[0]);
         } while (0);
         return 0;
