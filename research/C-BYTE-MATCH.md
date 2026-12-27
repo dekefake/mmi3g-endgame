@@ -13956,3 +13956,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - A bound recomputed at the bottom of a loop is one insn too cheap to hoist: `(len & ~3u) / 4`. `if (i < n) { again: ...; i++; if (i < n) goto again; }`
   keeps `i * size` from being strength-reduced.
 - Check the argument registers on every path into a call that crossjumping merged: a near-miss draft can pass the wrong value there.
+- **`mov r9,r12` in the slot of a null test, then the copy used as zero (`mov.w r12,@r1`, `mov r12,r4` for a loop index)**: the tested
+  value is the result of an inline lookup (`char *n = 0; ...; return n;`), and the zero an `int` parameter of the inline helper called
+  in the null arm. The index takes that parameter (`int first`), which keeps the register busy and spills the next pointer (`bt_onStackEvent`).

@@ -624,36 +624,6 @@ it scored nothing; it was not started this round.
   r12 zero, 58-214). Permutations of the six post-barrier statements, chained `in.len = in.size = n` /
   `in.pos = out.len = 0` forms, a second non-volatile `"+r" (p)` asm anywhere in the block (5040), the barrier
   between out.size and out.pos, and `volatile struct sml_buf out` (19-204) stay at 15 or more.
-- **Hard-parked.** Rounds b17, b23, b24, b25, b27, b37, hp26. bt_onStackEvent (081d7044, C in out/wip/unpark-pss-b23/bt_onStackEvent.c): the stack event dispatcher that fills the step
-  table and notifies the handlers. Case order is 1, 2-4, 5-6, 7, 15, 16, 17, 8, 11-12, 9-10, 13-14, 18-20; case
-  17's reason switch stores its own constant per case (one `cmp/eq` each, root 20), the 1/2/0 mode is a `switch` into
-  a local, and case 7's name request is an inline taking the event by value (two 24-byte frame copies) around
-  `bt_setReq(&bt_nameReq, ...)` and the slot loop, returning `bt_nameRequest(...) == 2 ? 0 : -1`. Its dead
-  `tst #0,r0` test is `if (ret & pin)` with `int pin;` set to 0 only inside `if (idx < bt_devGetCount())`. 534 vs
-  524 halfwords; left is allocation: the original keeps the inlined name lookup's result (r9) and the outer `name`
-  (r12, copied at the join) apart, uses that r12 for `clkoff` and the slot loop's `i = 0`, keeps `ev` in r13, cse's
-  malloc into r12 and spills the slot pointer (frame 76); ours has one `name` pseudo, `ev` in r12, the slot pointer
-  in r13 and malloc reloaded per call (frame 72). The lookup inline (with and without an out parameter), direct code
-  and `i` seeded from `name` tried.
-  Retry (unpark-pss-b17): the file-flag sweep with `-fno-thread-jumps` (alone and with the cse flags) is 90 aligned
-  lines at best (`max-cse-path-length=4`, 94 plain).
-  Retry (unpark-pss-b23, out/wip/unpark-pss-b23/bt_onStackEvent.c, 59 aligned lines with `-fno-strict-aliasing
-  --param max-cse-path-length=4`): `register char *name __asm__("r12")` (67) and case 7's lookup into a block-local
-  `register char *nm __asm__("r9")` copied to `name` after the `if` (59) give the original's two names. Left: the
-  frame (72 against 76, the slot pointer not spilled) and the malloc address cse'd into r12.
-  Retry (unpark-pss-b24): the original keeps the cse'd malloc address in r12, which the `register char *name
-  __asm__("r12")` pin takes away (cse1 does share it, reload rematerializes the unallocated pseudo); without the pin
-  (60) the slot pointer takes r12 instead of being spilled. `bt_getSlots()` called before `bt_setReq` or passed
-  into `bt_addConn` (63-95) and block-local results for bt_findNamed, bt_releaseNamed, bt_notifyHandlers,
-  bt_nameRequest and the slot malloc (32 combinations, 59-60) do not spill it.
-  Retry (unpark-pss-b25): a malloc function-pointer local in the slot inline (declared before or after the slot
-  pointer, with or without the `name` pin) and `s = bt_getSlots()` in the loop header stay at 59-60.
-  Retry (unpark-pss-b27): asm-use sweep, a use of `pin` after line 256 gets 59 to 55 aligned lines.
-  Retry (unpark-pss-b37): greedy asm uses, adjacent non-call swaps, asm-use drops and label-after-return find the
-  same `pin` use and nothing below 55.
-  Round hp26: without the pins, the `pin` asm and the file flags the b37 draft is 318-375 raw halfwords (264 with
-  them). The dead `cmp/eq #2; subc; not; mov r1,r0; tst #0,r0; bt` is not `> 0`, `>= 1`, `== 1`, `== 2`, `& 1` or
-  `& 0x100` on the inline's `0`/`-1` result (`cmp/pl` or a branch on the call).
 - MtagPlugin_Exec (080a7354, C in out/drafts/MtagPlugin_Exec.c, 5 of 939 aligned lines, all in one place): case 8 starts
   its loop with `mov r7,r8` (`i` copied from the register just stored to `pbId`) and compares `i`, so the entry and
   latch compares merge; ours loads 0 and compares the `values` register. With `i = pbId` cse1 leaves the load alone as
