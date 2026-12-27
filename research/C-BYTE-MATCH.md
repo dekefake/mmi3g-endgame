@@ -15240,3 +15240,14 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   the exits (`if (n < 0) {...} if (n != 0) {...} else {...}`) instead of working on the registers.
 - **A long loop step in a `for` increment**: an inline helper that returns the new index gives other registers than the statements written out. Put them
   behind a `next:` label at the end of the body when an inner loop already jumps there.
+- An argument copied at entry to its own stack slot although it is never changed: the parameter is `T *const p` and the
+  function works on `T *q = p;`. Without the `const` the copy is propagated away and the argument's own slot is used.
+- One global's address held in a callee-saved register for some uses and loaded again for others: the function has a local pointer
+  (`order = &scoutBreak`, set in the middle of the first test) and uses it only at the former. Try pointer or global at each use, 2^n forms
+  (`zfsc_look4scout`, 30 to 0).
+- **Call addresses in r1/r2 and one in r0**: the same address is shared by the calls and rebuilt at each, which needs `gcse`; a draft
+  that is closer with `-fno-gcse` is a wrong turn. The odd one in r0 is not shared: a label stands in front of it, from an inline helper that
+  returns 0 or 1 (`if (!skipNext(...)) break;`, `setTmcStart`, 40 to 0). A count and the array behind it as one struct moved the last registers.
+- **An address loaded again in a loop where ours shares it across iterations**: the loop has a second path to its head. `int isDone = 0;
+  if (match) { ...; isDone = 1; } if (isDone) break;` gives it, where a direct `break` lets `gcse` share the address (`findTouchPoint`, 40 to 3).
+- `cmp/ge` in a loop test where ours has `cmp/gt`: the bound comes from an inline accessor (`i < databaseCount(manager)`).

@@ -3669,8 +3669,9 @@ Parked functions, with the best attempt and what was ruled out:
 - `08264e30` (`CTmcTrackLocationTables`, select tables by country): only four branches differ: the firmware leaves the slots of the two
   regional tests of each loop empty, ours fills them with the first instruction of the target. The loop body starts with a reference to the
   iterator's record. Ruled out: `continue`, accept flags, `?:`, inline helpers, negated `isEmpty`, single compiler passes switched off.
-- `08268764` (`CTmcTextDecoder`, write a location name): 149 of 151, 45 lines (test `left <= 1 || tmcLocationName(...)` with the failure first, one `status` returned at the end and stored as the first text byte); the firmware copies the request argument to a local stack slot, a changed parameter does not do it.
   Ruled out: a second pointer local, single and early returns.
+  Storing the near and all counts before the return gives 32 lines (2 too long). In the end block the original clamps a negative near count
+  with `neg`/`and` and returns `!isEmpty` through `tst; movt; xor`; the record pointer is in another register.
 - `0826f300` (`xacBuildVectorTree`, collect the vectors at a node, then the null vectors, with two inline helpers): 1502 of 1506, frame equal,
   everything before the null-vector helper equal except delay slots. Shapes that hold: `short level` as the sixth parameter, option bits 0-4
   through an inline `int` helper, `swap16` reading a `short` into an `unsigned` that is swapped in place and cast to `unsigned short`,
@@ -3711,18 +3712,20 @@ Lines that differ in the best draft are in brackets.
 
 Parked functions, each complete in logic; the differences are what is left after the tries named.
 
-- `082b3f74`: register allocation only, 49 lines with `-fno-gcse -fno-guess-branch-probability`.
-- `082a1c28`: 28 lines with `-fno-gcse`, call addresses in r2 and r1 at the route list getter. 448 inline getter forms ruled out.
+- `082b3f74` (`findTouchPoint`): 3 lines, exact length, with `gcse` and branch guessing on: the `readPosition` address sits in r12, the original has
+  r13. The database loop tests an inline count accessor (`i < databaseCount(manager)`) and leaves through an `isDone` flag tested at its end.
+  Ruled out: 312 forms of the database loop, 1,620 of the flag and the result, `const` or `short` parameters, two flags at a time.
 - `08296fc0` (find junction): frame 4 bytes too large.
-- `082a570c` (announce next): the tail only; the original keeps `add #-4,r15` in the slot, ours `mov #0,r0`. Ternary, `else`, result variable and
-  `-fno-if-conversion` do not change it.
+- `082a570c` (announce next, returns `int` as its callers declare it): 8 lines, all in the tail, registers right. `case 0` traces and `default` does nothing;
+  `if (isComplete) return result | speakPhraseVariant(...); return 0;` with `short result`. The original leaves the slot of the last `bt` empty, does
+  `or r0,r12; exts.w r12,r0` and has `mov #0,r0` in its own block; ours puts that `mov` in the slot and ors into r0. With `result |=` the `or` is
+  right but `result` (5 refs) then outranks `job` (3 refs) and r11/r12 swap. The tail occurs once in the binary. Ruled out: `int`, `short` and
+  unsigned types of function, call and `result` with nine tails, inline helpers for the tail or the `|`, `do`/`for`/`switch` around it, 15 flags.
 - `082a5db0` (41 of 267, `announceNextStreet`, twin of the first half of `announceEarly.cc`): complete and typed with `ISpeechOutput`, `SAnnouncement`
   and `SSegmentPosition`. The addresses of both headings are formed right after their `readPosition` call (named pointers do that), and a
   `while (0) ;` between the reads and the heading loads puts `maneuver` and `other` into r12/r13 as in the firmware. Left: the firmware keeps the
   address of `0821e91c` in r8 over the first three calls and forms `&first.m_part` from the frame; ours reloads the one and adds to `&first`.
   Ruled out: part and heading pointers at every position, references, both positions at function scope, single flags.
-- `082a3464` (`zfsc_look4scout`): `r11`/`r12` swapped around `scoutBreak` and the caller string, 29 lines; the `else` branch loads `&scoutBreak` again. 256 forms of the
-  condition helper and the cse flags ruled out.
 - `0829e6d4` (`trystart_newweg`): the detour test is `length > 1999 && !isTurnPossible(...)` (the draft had it without the
   `!`); with that 127 lines differ, all from one allocation: the original keeps the kind in `r13` for the whole function, ours
   gives `r13` to the address of `08298b58` (4 references over 152 insns, priority 0.053 against the kind's 0.041) and to
