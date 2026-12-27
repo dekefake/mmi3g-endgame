@@ -3748,10 +3748,9 @@ Parked functions, with the best attempt and what was ruled out:
   a range test. A struct with a leading marker character is worse.
 - Parked: `0825d778` (parses the `PI`, `SEK` and `MGS` parameters of a source update, 28 of 176): the firmware has three zero registers before the
   loop and keeps the index only in `r0`. The loop reads `parameters[i]` everywhere; initialisation orders and an extra zero variable tried.
-- Parked: `0825deb0` (`CTmcLocationDecoder::getLocation`, 33 of 112) and `0825e360` (`getAffectedLocations`, 2 of 135): both read the
-  message id, a stack argument, from its slot at every use, before the job type constant. `long long`, struct, reference and pointer forms
-  and all store orders ruled out. In `0825e360` the job is filled and sent by inline functions taking a pointer.
-  A `volatile` message id with the `memset` ahead of the fill gives its order in `0825e360`; only the loaded id is in `r2`, not `r0`.
+- Parked: `0825deb0` (`CTmcLocationDecoder::getLocation`, 12 of 111): complete with `volatile long messageId`, the request filled by an
+  inline with a by-value id, and `int kind = 5258` at the top; only the two stack loads for the last `sendError` share a base register.
+  Without `volatile` the id takes `r13` ahead of the constant 5258. Ruled out: reference and temporary forms of the call, branch weights.
 - Parked: `0824fd84` (checks the message tables, 39 of 312): the firmware keeps the table size and the message limit in one register (`r8`).
   Separate and stepwise size expressions ruled out.
 - Parked: `082505c8` (channel selection, 15 of 123): the comparisons stand behind the barrier of the early `return result`, ahead of the
@@ -3791,8 +3790,6 @@ Parked functions, with the best attempt and what was ruled out:
   queue calls (`-fno-gcse` gets 72), the region mode and the cost are tested with one `negc; movt; tst`, and the search for the next branch
   leaves a 0/1 value before the choice.
 
-- `08261064` (TMC trace levels, seven `08e833b0` calls with five stack arguments): the firmware sets r4-r7 before the stack
-  stores of every call, ours stores first. Ruled out: member function, default arguments, variadic, inline wrappers, locals.
 - `082613e8` (TMC main loop): everything but the allocation matches; the firmware keeps the round counter in r13 and spills the
   idle counter, ours the other way round. Ruled out: scopes and declaration order, `volatile`, sharing the zero.
 - `08264928` (TMC: format one event into a text): 151 of 152 instructions. The firmware keeps `size -= prefix length` in r9 and

@@ -14261,3 +14261,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Register arguments set before the stack stores at every call of a row, and no `add #N,r15` before the epilogue**: the function returns early
   (`if (a || b) return;`) and the calls stand at its top level. Inside `if (!a && !b) { ... }` the pop at the closing brace is kept, and the
   scheduler puts the stores first at all calls (`tmcInitTrace`, 64 differences to none).
+- **A stack argument loaded ahead of stores through a pointer**: strict aliasing with a `long` argument next to `int` fields. `int` and `long` are
+  separate alias sets, so check trace formats for `%ld` and `%lx` (`getAffectedLocations`).
+- **Argument registers set in reverse, `r4` last**: the next calls stand in the same scheduling region. A loop note ends the region, so the firmware
+  has one there: `while (0) { }` or a `for (;;) { ...; break; }` macro after the call (`08200dac`, 31 to 4).
