@@ -2618,9 +2618,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - `0922e288`, `09232e5c`: lock, optional out, read, unlock; the original rematerialises `self + 0x94` for the
     unlock, ours keeps it (or the constant) in a register. With `-fno-cse-skip-blocks` only `09232e5c`'s `bt.s`
     slot differs. `0922fc18`, the same getter with an early return, matches as written.
-  - `0923e6a0` (array window text search over `m_records[row].parameters()[column - 1]`): matches but the address of
-    the window's tag (`entry + 8`): ours computes it once and spills it (frame 36), the original computes it at both uses.
-    Ruled out: accessors, inline helpers, a second pointer or reference, a nested struct.
   - `0922d204` (`Ctemicbluetoothdiagnoseapi::onExecute`, class in `gcf/Ctemicbluetoothdiagnoseapi.h`): `onOpen` with a
     string-list loop and the send after the append `if`/`else`. The list's zero is an `int rc = 0` that also takes
     call results; all matches but `gcf` and `ok` swapped in r11/r12 (5 references in 80 insns against 10 in 236; `ok` needs
@@ -4573,17 +4570,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0931e3c8` (`CGGRRectangleInstance::drawShadow`): the firmware keeps the address of the image rectangle and the image in registers (frame 56), ours recomputes the address, keeps a zero in a register and spills the image (frame 60). Ruled out: const reference corners, named origins, one image rectangle for all blocks, no gcse, the cse follow/skip flags.
 - `092f9278` (`CG3DRenderer::updateTextureArea`): the firmware keeps the constant 0 in fr13 and the near and top parameters on the stack; ours gives near a register, because regmove negates it in place. Setting the angle twice brings it into fr12 as in the firmware; `0 - near` puts the zero right but subtracts. Ruled out: named zero, negated locals, an inline mirrored vector, the usual flags.
 - `092f9d74` (`CG3DRenderer::beginProjection`): everything matches except the last two `CGDrawMatrix::set` calls of the near plane change, where the firmware loads the value (fr12, fr15) into fr5 ahead of the row and ours puts it into the delay slot. Ruled out: every order of the computed values, values changed in place, const parameters, the usual flags.
-- `0930e688` (CG25DRenderer::drawGroups, draft: view offset, area of (0, 0) and the device size, `draw` per group): 24
-  lines. The firmware's (0, 0) is one `clrt; movt` value stored twice, apart from `i = 0`, and `&area` is recomputed in
-  the loop. Ruled out: a named origin, `CScreenPoint()`, compares of the offset's address, the cse/gcse/loop flags.
-
-## Diagnosis blocks (0x93a5000-0x93affff, `diag/CRBDiag*`)
-
-- `093adc30` (`CRBDiagTable::mapNext`): 11 lines: the firmware loads the zero of two locals into r1 and r2, ours shares one.
-  Ruled out: declaration order, separate assignments, a local for the page.
-  Draft `out/drafts/093adc30.cc` (the whole file, needs `-Isrc/MMI3GApplication/diag`). Ours has one pseudo for both zeros after cse1; the firmware's
-  second zero is set in the prologue. Also ruled out: chained assignments in both orders, one local initialised from the other, `0u`, `false`.
-- `093a0b68`: 10 lines (`out/ms4_x3_v_eq_0.c`, `out/ms2_v1_eq_0.c`): the 0 of the last entry is made with `clrt; movt` and stored through a pointer (`r2 = r0 + 12`, `@(8,r2)`). Writing `result->m_values[0] = 4; result->m_values[1] = 3;` before `int *v = result->m_values;` matches `@(4..16,r0)`, and `result->m_values[1] == 0` emits `clrt; movt r1` but `combine` folds `v[2]` to `@(20,r0)`. Also ruled out: `!result`, `v == 0`, `result->m_values[0] == 0`, `m_amount`/`m_type` compares, sub-struct, cast `(char *)result + 12`.
 
 ## MOST modules (0x9392000-0x93a4800, `nav/mmi_most_*`)
 
@@ -4613,8 +4599,6 @@ The drafts named `out/parked/` are not in the repository; the notes say what the
 
 - `CGTmcData::checkDirectoryQueue` (`0934ff88`), 38 of 240: the firmware loads the list's offset 324 in the loop twice,
   ours keeps the list's address; `count()`, a named list and the loop flags do not change it.
-- `CGCityModelRendererVbo::newTile` (`0936204c`): 20 lines. The firmware makes the zero value of the lookup entry with
-  `clrt; movt`, ours with `mov #0`; the rest is scheduling. Ruled out: null compares held in locals or passed as the value.
 - `CGCityModelRendererBase::render` (`093670a4`): same length, 10 lines. The firmware passes the result of
   `activateTexture` on through r1 (`mov r0,r1; mov r1,r6`), and it clears the vertex count and tile index of the closing
   statistics after the `memset` of the specular colour, ours before. Ruled out: a variable for the result (local or shared),
@@ -4687,11 +4671,10 @@ MOST IPC decoder (`src/MMI3GApplication/most/CHBIpcDecoder.cc`), two members lef
 
 IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 
-- `093ca680` `transmitThread`: the code is the same but for registers. The firmware has `&telegram->m_size` in `r13` and forms the
-  address of the frame at each use, ours the other way round. Ruled out: `goto` or a flag for leaving the inner loop, wider types,
-  helpers for appending to the frame, order of the locals.
-  Read only: the firmware keeps `telegram` in a frame slot and loads it into `r13` for a post-increment read (`mov.l @r13+,r12; mov.w @r13,r1`), and
-  has the position in `r11`, ours in `r13`.
+- `093ca680` `transmitThread`: 6 halfwords (2 instructions) with a function-level `unsigned char *out = frame;` for the byte writes (the calls take
+  `frame`), `telegram` declared ahead of `count`, and `position = 2` last in each reset. Left: in the reset of the `available <= 1` branch the
+  firmware stores `count` ahead of `extu.b r1,r8`, ours behind it, as if that block had no jump at its end when sched2 ran. Ruled out: every order
+  of the three resets, flags, `continue`, `goto`, `while (available > 1)` with the reset behind the loop, helpers for the reset.
 
 MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmware's `ns_cb_mh.cpp`), one function left:
 

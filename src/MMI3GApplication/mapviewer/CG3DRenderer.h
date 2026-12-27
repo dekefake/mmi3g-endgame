@@ -29,6 +29,8 @@ struct SG3DPoint {
     SG3DPoint(int x, int y) : m_x(x), m_y(y) {}
     SG3DPoint(const SG3DPoint &other) : m_x(other.m_x), m_y(other.m_y) {}
     SG3DPoint(const SG3DCell &cell) : m_x(cell.m_x), m_y(cell.m_y) {}
+    int x() const { return m_x; }
+    int y() const { return m_y; }
     int operator==(const SG3DPoint &other) const { return m_x == other.m_x && m_y == other.m_y; }
     SG3DPoint &operator=(const SG3DPoint &other)
     {
