@@ -13593,3 +13593,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **`-fno-gcse` in the xaclib**: a byte that is extended twice (`extu.b r2,r4` in a loop, `extu.b r2,r8` behind it) where
   ours extends it once, and a local read again through its pointer in an inline function, mean the file was built without
   gcse. Try the flag on every xaclib draft that shares such a value.
+- Failing exits written as `goto failedX` blocks behind all cases of a `switch` keep `if (!f()) return -1; return 0;` as
+  `tst; mov r1,r0; subc r1,r0` in the cases. The `switch` default then leaves through `goto end; ... end: return status;`
+  with `status = -1` set ahead of the `switch`: a plain `return -1` there skips the sign extension of the shared exit.
+- An index loop that jumps to its bottom test is `goto test; do { ...; skip--; test:; } while (skip);`.

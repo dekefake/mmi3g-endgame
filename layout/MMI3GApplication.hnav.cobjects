@@ -21518,6 +21518,7 @@ split src/MMI3GApplication/xaclib/xacEncodeUtf8.c
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/xaclib/xacIsLand.cc
 split src/MMI3GApplication/xaclib/xacReadTmcService.c
+split src/MMI3GApplication/xaclib/xacReadTmcLocationName.c
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/mapviewer/CGMapStyleTrail.cc
 split research/C-BYTE-MATCH.md
