@@ -15059,3 +15059,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - **Registers shifted by one in a call-free function, everything else equal**: a parameter register stays busy longer than ours. A cast in the
   loop test (`i < (short)size`) extends the parameter after `i = 0` instead of in front of it, and `i` can no longer take that register
   (`countWays`, 22 to 0).
+- **A zero kept in a callee-saved register that the firmware reloads at each store, `-fno-gcse` no help**: it is the 0 passed to an
+  inline helper's `int` parameter (`xacHasPart(parts, 0)`), and later zeros reuse it. Look up the register's setter in `.lreg`, then write
+  that call out (`parts & 1`, `xacFillPoiTables`, 11 to 0).
