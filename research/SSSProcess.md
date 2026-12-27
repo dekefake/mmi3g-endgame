@@ -96,12 +96,3 @@ live length` from a `-dl -dg` dump.
   the same decoder's entry: skip.
 - `08114e14`, `08114f90`, `0811511c`, `08115390` and `081144a0` call each other and the codec (`08114cbc`, `081164e8`)
   and do its LPC arithmetic: part of it, skip.
-- `Phonetizer_Start` (`0810a508`): 1 halfword, size right: `0810a9c6` is `mov r5,r9` where ours has `mov #0,r9`: the
-  index of the lookup helper starts as a copy of its `err` (r5), set to 0 just before. cse folds any copy written in
-  the same block (`index = err`, chained assignments, a zero pinned to r5); `err` itself pinned to r5 keeps the copy
-  but swaps `index` and `last` (r8/r9, 167 off). postreload leaves a register copy alone, so the copy must reach
-  reload. Doubling the two loads of `count` and `phases` in both arms of `if (whole != 0)` between `err = 0` and `index = err`
-  keeps the copy and its register r5, but swaps `index` and `last` (r8/r9, 36 lines): `index` then has priority 0.46 against 0.40,
-  and in the plain form 0.23, because a set known to be zero doubles its life. So the original's copy still carries the zero as a
-  note. Ruled out: about 50 forms of the zeroes around it, null checks of `self` and `net` as breaks (the tests stay),
-  declaration, statement and helper parameter orders.
