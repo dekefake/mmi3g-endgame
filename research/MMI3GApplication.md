@@ -4593,8 +4593,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 ## SQL client (0x8f5a000-0x8f5fe72, `hb/CHBDms*`)
 
-- Parked `08f5e1f8` (`CHBDmsViewClient::update` of `hb/CHBDmsSqlClientView.h`): only the entry of the loop over the tables differs. The firmware
-  compares with a zero of its own (`mov #0,r2; cmp/ge r1,r2`) before it clears the counter in `r10`. 20 loop forms ruled out.
 
 ## Literature application, SDS lists (0x8f16000-0x8f24000, `lwt/`)
 
@@ -4705,13 +4703,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   with label accessors (`left()`, `bottom()`), bit-fields for the panel byte and the height flag, and an `int` copy of the
   label count. Left: `100` hoisted out of the layout loop (r12), the order of the outer rectangle's point and size, and the
   reload registers that follow. A named point and size, a rectangle helper and the operand orders of the sums were tried.
-- `09287888` (`CGMapNameManager::placeStreetSign`): 22 of 237 lines, 12 (registers) with `-fno-gcse`. gcse bypasses the test of `isPlaced`
-  after `update`, the firmware keeps it. Untried beyond a first go: the `isSet(const int &)`
-  helper that solved the same thing in `CG3DBrunnel::addRoute`; inside `&&` it leaves the flag materialised. Ruled out: `&&` with `addName`, `bool`, `?:`, an inner variable, inline helpers.
-- `09287f20` (`CGMapNameManager::placeLine`): 88 of 312 lines, 15 with `-fno-gcse`: as `placeStreetSign`; `isPlaced` is on the stack in
-  the firmware.
-- `09288344` (`CGMapNameManager::placePresorted`): 20 of 301 lines: the null test of the cast before `placeCity`, and name and count of the
-  list search swap `r8` and `r9`.
 - `0928135c` (`CGMapNameCollection::writeStreet`): 41 of 264 lines, 27 with an `int` store to the item's last field and a pointer local for the
   points. The firmware computes the address `r14 + 24` of the item's name count into a register at each use, ours stores through `@(r0,r14)`;
   the order around the address of the points before `readPoints` differs too. Ruled out: `volatile`, helpers, references,
@@ -4784,10 +4775,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   name and an element's name count; the printed handle is the low half of the tile's 64-bit id. In level 1 the firmware keeps the element
   counter in r13 and spills the 16-bit tile index, ours does the reverse. Ruled out: counter before or after the
   trace, accessors against direct calls, signed counts, 30 flag sets. `0927ed2c` in `leaf/goto.cc` calls it.
-- `092871a4` (`CGMapNameManager::redraw`): 106 of 309 lines after a few tries, 68 with `-fno-expensive-optimizations`. Two passes over the
-  icons for the POI category while a selection is pending, otherwise one loop with a `next(name)` helper that restarts at the first name
-  for a null pointer. The firmware spills `category` and keeps the address of the POI mode in r13, ours keeps `category` in r13. Ruled out:
-  forms of the hidden flag, order of the selection compare, locals for the draw arguments. Loop shapes are not all tried.
 
 - `08cdcc68` tree match 4: only the spill of the `characters` parameter, which the firmware puts in the first branch's delay slot.
   Parameter copies, typed copies and the order of the checks were tried. `08cc6af8` directory load 6: loader and its vtable are loaded
