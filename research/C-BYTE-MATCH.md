@@ -13549,3 +13549,12 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   of a test (`if (uar != 0) ret = 0; else ret = 0;`) before the loop gives it (`uniaudioreader/uar_local.c`).
 - **Only the callee-saved registers rotate**: drop the `= 0` of a pointer local that is always set before use (its life then starts at the
   assignment), and pass inlined helpers their parameters in the order the asm loads them (`starrec/Srec_ComputeFeatures.c`).
+- **Loads that wait behind parameter spills in the prologue** (GCC 3.4: the original loads `@(4,r4)` before `mov.l r7,@(36,r14)`, ours
+  after): a spill slot has its own alias set, so only a load with alias set 0 waits for it. A field read through a `union` has
+  set 0; give the function a plain struct with just the fields it uses (`Agenda_Push`).
+- **A store that stays in a one-statement `do { x->f = 1; } while (retry)` loop**: `load_mems` moves such a store behind the loop unless
+  the loop has a second exit, so the statement went through the same `call; if (error) return 0;` macro as its neighbours. The
+  test leaves no code after the loop pass (`Chart_Parse`).
+- **One of two pseudos of equal weight gets the other's register** (GCC 3.4 global alloc goes by refs / life): splitting a loop variable that
+  counts two different things (`start`, `end` for one `i`), or setting `low = 0` in both arms instead of ahead of the test, moves
+  its life enough to flip the order (`Chart_Parse`, `Agenda_Push`).

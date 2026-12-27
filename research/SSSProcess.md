@@ -231,7 +231,7 @@ live length` from a `-dl -dg` dump.
   it. What got it there: `int vqv` declared first but zeroed last, and in the byte swap of `dataSize` the two middle masks read into locals.
   Ruled out: all 720 orders of the zeros, single compiler flags, an `err` test around `DsrF_StartRecog`.
 - Drafts with the calls in place but registers or loop shapes far off, by aligned lines: `DecoderAns_Decode` `080a1954`
-  (134), `StarRecNet_Activate` `081023b4` (183), `Agenda_Push` `081131f8` (49, size right).
+  (134), `StarRecNet_Activate` `081023b4` (183).
 - `08114e14`, `08114f90`, `0811511c`, `08115390` and `081144a0` call each other and the codec (`08114cbc`, `081164e8`)
   and do its LPC arithmetic: part of it, skip.
 - `PNet_AddPhases` (`08109a2c`): 1336 for 1328 bytes, frame and flow match. The original spills through r0-r3 and r7, ours
