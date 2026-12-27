@@ -907,100 +907,14 @@ they wait for a separate agent with a fresh approach.
   element a user-declared empty destructor to keep the `_Destroy` loop; the iterator `operator+` takes `const int &`
   (the extra `secondChild` copy); a virtual whose result is ignored returns `void`. Export through a free function
   with an `__asm__` label that calls the inline member.
-- `FUN_080aa8c0` (CD CAM READ(10), `src/io-media-nvidia/park/cd_read10.c`, 191 of 448 halfwords, 122
-  register-normalized lines with `be = SWAP32(lba)` after the `cdb[0]`/`cdb[1]` stores (from 285/142; 142 from 154 with `if (r == 0 || !d->retry_once) continue;`): the block layout and the twelve address spill slots now match. The sense
-  switch has an explicit `case 0` (the original's 4-entry jump table), the error callback test is
-  `__builtin_expect(cb != 0, 0)` (no-callback trace falls through), and that brought GCSE's hash table to 63 buckets,
-  which orders the `p + 64`..`p + 105` slots like the original (C-BYTE-MATCH.md). Left: the preheader schedule (the
-  original computes `p + 124` into r13 and `p + 60` into r10 last, keeps `p` in r14, and shifts `lba << 24` through r0),
-  and the on_err arguments (the original builds `p + 125` and `p + 114` from `p` each; ours derives one from the
-  other, also with the bytes read into locals first). Natural CDB order, `dlen` before `cdb_len`, `goto` to a shared
-  `return`, the expect on `r == 0` or the trace guard and dropping `-fno-thread-jumps` don't help; nor does an
-  `int` on_err slot. Copies of `d`, `lba` or both after the locals (`atapi_send_cmd.c`'s rotation) give the same
-  code: the slots already match and cse folds the copies.
-  The two success returns reached through labels at the loop end or after the loop (288-295) do not help, nor
-  do the `break`s as `goto out;` (287), the retry exit as `if (r != 0 && d->retry_once) { ...; break; }` (285),
-  an `else` arm for the no-callback trace (287) or dropping `case 0` (343, shorter).
-  READ CD's error arms (`if (cb != 0) on_err; else trace`, reading `d->err_cb->cb` again for `this`), with the
-  `r == 0` return jumping to a label at the trace arm's `return 0x8000000a`, give the original's tail. That
-  includes the shared constant load and the `err_cb`/`cb` loads in r4/r3. They also move the spill slots
-  (281 halfwords, 156 normalized instructions against 115). `be` computed before the loop (301),
-  `do { } while (1)` (285), the two swaps in the other order (288) and `if (single) *count = 1;` (228 halfwords
-  but 172 normalized; the original stores `*count` unconditionally) don't help.
-  A single-line move sweep found the `be` move; on it `cdb[6] = c` right after `cdb_len` gives 185 halfwords
-  but 142 lines (then `flags` after `cdb[1]`, 184/146), not kept. The rest of the sweep (moves of `continue`
-  or `break` aside, which change the code) and a frame-done sweep moved nothing. Two-line moves and statement swaps
-  scored on halfwords and normalized lines together give 189-190 only with 101-116 lines. The GCSE table size isn't
-  behind the preheader schedule: dead-cycle padding (other table sizes) gets 184 at best (96 lines), and
-  pseudo-number shifts change nothing.
-  Its 63 buckets (248-255 insns) are the best table size: dead-cycle padding from 251 to 297 insns gives 196
-  halfwords at every larger size. The single-line move sweep's halfword gains (185/127, 188/99) all keep 249
-  insns, so they are not bucket shifts; 188 moves `d->single = 0` into the success arm (wrong code).
-- `FUN_080aae40` (CNvAtapiQnx command send/retry, `src/io-media-nvidia/park/atapi_send_cmd.c`, 86 of 544 halfwords,
-  17 normalized lines, with `clock_gettime(retry, &t0)` standing in for the original's knowledge that `ok == 0`
-  there; `if (!ok)` gives 271): the four spill slots follow GCSE's expression-table order of `self + 60/67/80/112`
-  (hash `(17619 + regno - 170 + offset - 80) % buckets` for `self + offset`; the original's order needs `self + 80`
-  in bucket 0-12). The original's `mov #1,r9` before the `now` clock call, the 1 that the trace init and
-  `timed_out` stores use, is `ok = 1;` after the `result != 1` return (ours otherwise reuses the loaded `result`
-  for every later 1). With it the draft takes `self` as the parameter itself (regno 159, no `self0` copy), which
-  needs 83 buckets (328-335 insns); the natural spellings get there: `good = self->status != 1; good &= 1; if
-  (!good)`, `while (failed) { ... }` and `while (NV_FAILED(load(...))) { ... }` (325), plus a `clk(id, &t, msg)`
-  inline for the first four `if (clock_gettime(...) == -1) puts(...)` (+1 insn each, code unchanged; through it the
-  `t1` and `now` calls keep `&t1`/`&now` in a register over the call, so those two stay written out). Left: the
-  `iov` base and the 52 constant in r12/r6 against the original's r11/r9, `cmp/pl` before `add #8,r15`, the
-  guard and the first trace init's `level` store, and the second trace init's store order. Previous draft (96/25,
-  79 buckets with a `self0` copy): `if (!((good = self->status != 1) & 1))`, `if ((ok = r == 0) & good)`, the
-  `do`/`for (;;)` loops. Single and two-line move sweeps of that draft found nothing. Older (110 halfwords,
-  from 147/40 register-normalized lines and 181/~46): the open-retry loop is `int failed = 1; while (failed) { ...; if (fd
-  != -1) { t1 and timeout check; failed = 0; } else trace; }`, which gives the original's never-threaded `mov #1,r2;
-  tst; bf` back edge and its exit straight to the status test (C-BYTE-MATCH.md). With it `retry` is declared in the
-  outer loop body before `if (ok <= 0)` (168), `n = 3` goes before the `iov[2]` stores (159), and `-fno-force-mem`
-  puts the four spill slots back in the original's order (150, `-fno-strict-aliasing` 147). Left: the status test
-  after the retry block (the `negc`/`and #1` value test, below), the retry counter (the original starts it from
-  ok's register, `mov r9,r4` for clock id 0; ours zeroes r11; `ok` as the counter gives 164), the final `mov
-  #1,r9` for `timed_out` and the trace-init store order. `ok = 1` in the success arm with the status test as `ok &
-  good`, `!((st != 1) & ok)` or `!failed & ...` (293-436) and moves of every statement don't help.
-  Now 110 halfwords (50 normalized lines): the status test after the retry block as `good = self->status != 1;
-  good &= 1; if (!good) return 0;` gives the original's `negc`/`and #1`/`tst` (one statement `(... != 1) & 1`
-  folds the `and`, 122), and `int retry = ok;` starts the counter from ok's register and gives the final `mov
-  #1,r9` (alone on the 147 draft: 140 halfwords, 38 lines). Left: the extra `good` statement swaps the four
-  spill slots again (`r0` offsets 88/80/92/84 against 80/88/84/92), `result` held in r9 for `cmp/eq #1` (the
-  original loads it into r0, so cse doesn't reuse it for `timed_out = 1`), the clock id `mov r9,r4`
-  (`clock_gettime(retry, ...)` gives it, 109, not kept) and the trace-init store order. `!(result == 1)`,
-  `result - 1`, `unsigned result`, an empty then-arm and an expect on that test stay at 110; `ok`/`good` order,
-  `retry = ok` inside the `if`, `if (!ok)`/`ok == 0` (250-282) and a single-line move sweep of the 110 and 122
-  drafts don't help.
-  Older notes (181 draft): the hoisted `this + 60/67/80/112` spill slots now match.
-  The parameter is `self0`, copied to `self` after `int n, ok, good, r;` at the top, which moves `self`'s pseudo
-  from 159 to 170 and rotates the GCSE buckets (C-BYTE-MATCH.md). Also `int` for `FUN_080ab280` (`cd_sense.c`
-  returns `int`), `r = devctlv(...); good = ...; ok = r == 0;`, `abort()` before `timed_out = 1` and the bail-out
-  trace before its `timed_out = 1`. Left: the status test after the retry block (below), the original's
-  `mov #1,r9` for the final `timed_out` (ours reuses `result`'s register) and the p+64/p+60 r11/r12 pair.
-  Older notes: the original keeps `clock_gettime` in r14 throughout, spills other `this` fields (frame 96
-  vs 92), builds `ok && status == 1` branch-free with movt/and, tests `load()` with `shld -31` and leaves a constant
-  test on the retry back-edge. `ok = ... == 0`, `if (ok <= 0)`, a do/while retry and a `good` local got it from 374
-  lines; `&` and other status tests don't help. A `_Bool NV_FAILED` inline on `load()` in the retry loop gives the
-  `mov #-31,r9` / `shld` test and the 96-byte frame, and `__builtin_expect(..., 1)` on the timeout test brings it to
-  217 halfwords; left: the original keeps `clock_gettime` in r14 for the whole function where ours keeps `usleep`.
-  Now `if (ok & good)` (234 halfwords but 70 register-normalized instructions, from 77): the original's
-  `movt`/`movt`/`and` on the first test. Read off the original since: the status test after the retry block is
-  `negc; and #1; tst`, which q3.3 gives for `if (st != 1 && ok > 0) return 3;` right after an `ok <= 0` branch that
-  returns (cse folds the known `ok > 0` to 1), yet here the retry block rejoins that test (`bra` back); and the retry
-  counter starts from ok's register (`mov r9,r4` for clock id 0, `add #1,r9`), so the original knows `ok == 0` there.
-  `status != 1 && ok > 0` (with and without `ok = 1` after the retry), `while (ok <= 0)`, `if (!ok)`, `_Bool`/`unsigned
-  char` flags and `!`/`& 1`/`^ 1` spellings of the status test don't give it. On the new draft `good = ...; if
-  (good)`, `(status == 1) & 1`, `!(status != 1)`, an expect on it and `&&`/`||` forms with `ok`, with and without `ok =
-  1` in the retry loop, don't either.
-  The `and #1` means one operand of a bitwise `&` with the `!=` value was a known constant 1 by cse: `good =
-  status != 1; if (!(ok & good))` gives the `negc` but tests `ok` in r10 (265); `!(ok & (status != 1))` (367),
-  the same with `ok = 1` after the retry block (324) and `((status != 1) & 1) == 0` (181, folded) don't.
-  Exits reached through labels at the loop end (`continue; tmo1: ...` for the reopen timeout 180, the other
-  exits 181) and shared tails after the loop (181-307) leave the register cascade from +0x3a as is. The status
-  test written into both arms of `ok <= 0` (`if (status == 1) return 0;` after the retry block and `else if
-  (status == 1)`/`else if (good)`, or an `ok > 0` arm first) gives 213-322.
-  Empty-asm dummies pinned to r8-r14 over every statement pair up to the `devctlv` call (for the r11/r12 pair)
-  stay at 181 or worse.
-  Dummies pinned to r0-r7 over the whole body (pairs up to 8 statements apart) stay at 181 too.
+- `FUN_080aa8c0` (CD CAM READ(10), `src/io-media-nvidia/park/cd_read10.c`, 137 of 448 halfwords, 77 normalized lines;
+  `-fno-thread-jumps`, 334 without): written like the matched READ CD (`cd_readcd.c`: packed command struct, `~r >> 31`
+  success test, `int` on_err) it has the original's block layout, twelve spill slots (63 GCSE buckets) and tail. Left:
+  the preheader schedule (the original computes `p + 124` into r13 and `p + 60` into r10 last and shifts `lba << 24` by
+  r0), the rename picks that follow from it, and `mov r14,r4` before `reset_cache`: the original loads the vtable through
+  r4 and sets `this` after it. Ruled out: C++ virtual calls (same code), function pointer temporaries, 112
+  control-flow spellings of the loop and its exits, statement order climbs over the loop body, argument types, and
+  every single flag.
 - Format table (`nv_tab.h`, the object at 0x08380fc0: 32 28-byte slots from +8, lock at 0x39c, `T12` list at 0x388
   with its lock at 0x394).
 - 0x80b63a0-0x80ba1c0 are Harman's `nv_uni` constructors (C2/C1 pairs over `basic_string<unsigned short>`, SjLj,
