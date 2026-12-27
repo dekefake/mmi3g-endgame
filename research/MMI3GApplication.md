@@ -2664,9 +2664,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - `0922e288`, `09232e5c`: lock, optional out, read, unlock; the original rematerialises `self + 0x94` for the
     unlock, ours keeps it (or the constant) in a register. With `-fno-cse-skip-blocks` only `09232e5c`'s `bt.s`
     slot differs. `0922fc18`, the same getter with an early return, matches as written.
-  - `09210f30` (`CNetworkMasterDevice::init`, class in `most/CNetworkMasterDevice.cc`): all matches but the registers
-    of the constants in the last seven stores (`+175 = 2, +168 = 1, +176 = 4, +177 = 0, +172 = 2, +173 = 4, +174 = 0`;
-    the original has 2, 1, 4, 0 in r7, r1, r2, r3). Ruled out: 330 store orders, inline setters, named constants.
   - `0923e6a0` (array window text search over `m_records[row].parameters()[column - 1]`): matches but the address of
     the window's tag (`entry + 8`): ours computes it once and spills it (frame 36), the original computes it at both uses.
     Ruled out: accessors, inline helpers, a second pointer or reference, a nested struct.
@@ -5042,7 +5039,7 @@ Differences are the number of instructions of the best draft that differ. The fl
   temporaries, `set`, compound operators, an inline helper, all cse flags.
 - `0929d1a4` (`CGMapNameIconContainer::addIcon`): instructions and order agree, but the spilled `view`, position and count pointers are
   reloaded into other registers. Ruled out: `const` parameters, copy forms of the position, all cse flags.
-- `092928f0`, `09292d3c` (street sign position search): the loop pointer and the loaded coordinate swap registers.
+- `09292d3c` (`CGMapNameStreetSign::updateBounds`): the loop pointer and the loaded coordinate swap registers.
   Ruled out: loop forms, accessors, references, negated comparisons, declaration orders.
 - `0929ad4c` (`CGMapNameIconWithText::move`): `r1` and `r2` are swapped in the offset index. Ruled out: references,
   local sums, `operator+`, member stores.

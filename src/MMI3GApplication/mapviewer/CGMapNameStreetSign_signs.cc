@@ -178,3 +178,19 @@ int CGMapNameStreetSign::overlaps(CGMapNameContext *, const CGMapNameRect &rect)
     }
     return isOverlapping;
 }
+
+int CGMapNameStreetSign::indexOf(const SGMapNamePoint &from, const SGMapNamePoint &to)
+{
+    int found = -1;
+    int index = 0;
+    for (SGMapStreetSign *sign = m_signs; sign; sign = sign->m_next) {
+        const SGMapNamePoint &position = sign->m_position;
+        int isInside = position.m_x >= from.m_x && position.m_x <= to.m_x && position.m_y >= from.m_y;
+        if (isInside && position.m_y <= to.m_y) {
+            found = index;
+            break;
+        }
+        index++;
+    }
+    return found;
+}
