@@ -135,6 +135,28 @@ int CGpsCheck::Accuracy()
     return a;
 }
 
+void CGpsCheck::Reset()
+{
+    if (mGps.m_x8 > 1)
+        mGps.m_x8 = 1;
+    mGps.m_x40 = 0;
+    mGps.m_x34 = 0;
+    mGps.m_x30 = 0;
+    mGps.m_x48 = 0;
+    mGps.m_gstValid = 0;
+    mGps.m_x50 = 99;
+    mGps.m_x4c = 99;
+    mGps.m_x38 = 0;
+    mGps.m_x4e = 99;
+    mGps.m_x2e = 0;
+    mGps.m_x2a = 0;
+    mGps.m_x3c = 0;
+    mGps.m_resValid = 0;
+    mGps.m_x2c = 0;
+    mGps.m_satValid = 0;
+    senPhalanx->SetGps(&mGps);
+}
+
 void CGpsCheck::Tick()
 {
     if (mValid != 0 && senPhalanx->Time() - m1f8 > 500) {

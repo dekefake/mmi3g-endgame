@@ -400,6 +400,53 @@ unsigned short CDrLog::crc16(const unsigned char *p, int n)
     return crc;
 }
 
+template <class T> static inline void putField(BitWriter *w, const T &v, int n)
+{
+    bitPut(w, v, n);
+}
+
+int CDrLog::Encode(const SenRec *r, char *buf, int size)
+{
+    if (size <= 7)
+        return 0;
+    CDrLogCodec *c = &mCodec;
+    char *out = buf + 5;
+    c->Begin(90, out, size - 6);
+    BitWriter *w = &c->mBits;
+    bitPut(w, 0, 7);
+    putField(w, r->a0, 14);
+    putField(w, r->a4, 14);
+    putField(w, r->a8, 14);
+    putField(w, r->aa, 7);
+    putField(w, r->ac, 28);
+    putField(w, r->b0, 14);
+    putField(w, r->b4, 32);
+    putField(w, r->d38, 32);
+    putField(w, r->d3c, 32);
+    putField(w, r->c[0], 32);
+    putField(w, r->c[1], 32);
+    putField(w, r->c[2], 32);
+    putField(w, r->c[3], 32);
+    putField(w, r->c[4], 32);
+    putField(w, r->c[5], 32);
+    putField(w, r->c[6], 32);
+    putField(w, r->c[7], 32);
+    putField(w, r->d40, 32);
+    putField(w, r->d44, 32);
+    if (c->Finish() == 0)
+        return 0;
+    int n = strlen(out);
+    unsigned short crc = crc16((const unsigned char *)out, n);
+    buf[0] = 0xa7;
+    buf[1] = 0x27;
+    buf[2] = 9;
+    buf[3] = (crc & 0x3f) + 0x30;
+    buf[4] = ((crc >> 6) & 0x3f) + 0x30;
+    buf[n + 5] = 10;
+    buf[n + 6] = 0;
+    return 1;
+}
+
 unsigned getTimeMs() __asm__("FUN_0804379c");
 
 class CDrAdapter : public CSenProxy {

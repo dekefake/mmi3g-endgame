@@ -13959,3 +13959,20 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **`mov r9,r12` in the slot of a null test, then the copy used as zero (`mov.w r12,@r1`, `mov r12,r4` for a loop index)**: the tested
   value is the result of an inline lookup (`char *n = 0; ...; return n;`), and the zero an `int` parameter of the inline helper called
   in the null arm. The index takes that parameter (`int first`), which keeps the register busy and spills the next pointer (`bt_onStackEvent`).
+- **A wrong return type on a callee** (`int` against `void`, also for unused results) changes the scheduling around the call, the register of
+  the call address (`r0` for a value-returning call) and cross-jumping. Toggle the types of all callees, header methods included,
+  before calling a function "registers only" (ndr's `CValueQueue::write`: `CValue::setBytes` returns `int`).
+- **Error blocks at the end of the function, in reverse nesting order:** write nested `if (ok) { ... } else { error }`, not early `continue`,
+  `break` or `return`. The innermost `else` comes first in the RTL (ndr's `checkVersion`, `addFiledefs`: 259 and 420 halfwords gone).
+- A shared tail that keeps a call address from only one of its paths was written once per path (`return r` in each arm); cross-jumping
+  merges the copies (ndr's `hfsOpenId`).
+- `a == b` and `c != d` as `movt`/`negc`/`and` without `extu.b` is `(a == b) & (c != d)`; `&&` adds the `bool` extension.
+- A quantity computed, tested and computed again (`n = w - r; if (r > w) n + 20`) is an inlined helper with two `return`s.
+- `n = m; n += f();` loads `m` before the add, `n = m + f()` after the call.
+- `-funswitch-loops` changes the block order of functions without any loop to unswitch: try it when only block order differs.
+- The same `return` value from many exits: `int r = -1; ... return r;`, not constants, or the constant takes a call-saved register.
+- Constants a loop does not hoist come from a variable (`int count = 18; for (; i < count; )`).
+- `extu.b; cmp/gt` on an `unsigned char` against a constant: the byte goes through an `int` local, a direct compare becomes `cmp/hi`.
+- Stack slots of block-scope arrays and class temporaries follow the order of the `switch` cases in the source: a freed 16-byte
+  temporary in front of an array shows which case came first.
+- A jump-table or compare-tree test for a case that does nothing: its body held a dead assignment.
