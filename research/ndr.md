@@ -486,10 +486,10 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   zero in the second call. `-fno-if-conversion2` leaves 2 of 72 (the load order), `-fno-crossjumping` only the merged
   epilogue: the epilogue has to be in both division blocks when sched2 runs. Division, result and inline-helper
   forms tried.
-- Tokenizer (`src/ndr/park/tokStrings.c`): `tokQuoted` (0x8081258): 163 of 184; the original reloads
-  `mPos` at the top of the quote scan where ours keeps it in a register. `for`/`do` loops, a static delimiter helper and the vdev-flexgps
-  shape tried.
-
+- Tokenizer (`src/ndr/park/tokStrings.c`): `tokQuoted` (0x8081258): 86 lines off, 162 halfwords for 184. An early return for the
+  empty buffer gives the first quote scan as in the original (`mPos` reloaded at the top, the tested zero stored to
+  `mValid`). Left is the main loop: the original loads `mBuf` again for the quote test, ours reuses the loop test's load
+  and moves `esc` to r7. Nested tests, an accessor, `break` on overflow and per-case step forms tried.
 - `GpsNormalizer::navTimeutc` (0x807fa38, draft `src/ndr/park/GpsNormalizer_navTimeutc.cc`): 9 of 268, registers only, in
   the leap-year test (the year's address is in r8, ours r4); inline `isLeap` helpers, bitfields and `goto` tried. `navSvinfo` (0x807fd74, draft `src/ndr/park/GpsNormalizer_navSvinfo.cc`; 4.2.0
   keeps the largest residual instead of vdev-flexgps' median and counts `m_satCount` per channel): block order

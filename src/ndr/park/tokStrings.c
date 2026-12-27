@@ -9,7 +9,10 @@ char *tokQuoted(CTokenizer *t, char *dst, int size)
     memset(dst, 0, size);
     if (!t->mValid)
         return 0;
-    if (t->mBuf[t->mPos]) {
+    if (!t->mBuf[t->mPos]) {
+        t->mValid = 0;
+        return 0;
+    }
         while (t->mBuf[t->mPos]) {
             if (t->mBuf[t->mPos] == '"') {
                 t->mPos++;
@@ -17,8 +20,8 @@ char *tokQuoted(CTokenizer *t, char *dst, int size)
             }
             t->mPos++;
         }
-        n = 0;
-        esc = 0;
+    n = 0;
+    esc = 0;
         while (t->mBuf[t->mPos]) {
             if (!esc && t->mBuf[t->mPos] == '"') {
                 tokSkip(t);
@@ -56,7 +59,6 @@ char *tokQuoted(CTokenizer *t, char *dst, int size)
                 t->mPos++;
             }
         }
-    }
     t->mValid = 0;
     return 0;
 }
