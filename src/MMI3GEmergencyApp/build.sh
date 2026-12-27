@@ -89,7 +89,7 @@ compile() {
             *) cflags+=("$f") ;;
         esac
     done
-    case $path in "$root"/src/MMI3GEmergencyApp/*) incs+=(-I"$root/src/MMI3GEmergencyApp") ;; esac
+    case $path in "$root"/src/MMI3GEmergencyApp/*) incs+=(-I"$root/src/MMI3GEmergencyApp" -I"$out") ;; esac
     case $path in
         *.cpp) incs+=(-DHB_SOURCE_FILE="\"${path##*/}\"" -I"$root/src/ircCtrl") ;;&
         *.cc|*.cpp) cflags=(-nostdinc -nostdinc++ "${incs[@]}" -I"$inc/cpp/c" -I"$inc/cpp" -I"$inc" "${cflags[@]}") ;;
@@ -131,6 +131,7 @@ split_source() {
     done < "cs/$base.bind"
     rm "cs/$base.lits.o"
 }
+python3 -I "$root/src/MMI3GEmergencyApp/framework/core/base/private/crcTables_gen.py" > crcTables.inc
 splits=($(awk '$1=="split" {print $2}' "$cobjects"))
 jobs=${BUILD_JOBS:-$(nproc)}
 for ((j = 0; j < jobs; j++)); do

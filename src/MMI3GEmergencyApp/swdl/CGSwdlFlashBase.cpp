@@ -1,6 +1,10 @@
 #include "swdl/CSwdlFlash.hpp"
 #include "swdl/SwdlAssert.hpp"
 
+Int16 CSwdlFlash::sNumFlashes = 0;
+UInt32 CSwdlFlash::sFlashSize = 0;
+UInt32 CSwdlFlash::sSectorSize = 0;
+
 CSwdlFlash::~CSwdlFlash()
 {
     if (sNumFlashes > 0)
