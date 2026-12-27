@@ -250,6 +250,7 @@
 08062438 src/SSSProcess/prompter/playerDecoderCb.c
 08062640 src/SSSProcess/prompter/playerRemoveLastSetMarkerLL.c
 0806275c src/SSSProcess/prompter/playerStartDecode.c
+080628f4 src/SSSProcess/prompter/playerStartVoiceMemo.c
 08062d7c src/SSSProcess/prompter/playerStartPlayPreProcTTS.c
 0806314c src/SSSProcess/prompter/playerPlayTTS.c
 08063464 src/SSSProcess/prompter/playerStartDirectTTS.c

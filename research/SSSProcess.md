@@ -83,8 +83,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   the maximum of `count` and `pause` as an `if`/`else`, `rec->segBlockSize * 500` for `blockMs`, states 0, 3, 5 and 7
   as an explicit empty case. Ruled out: `rec` as the parameter, `const`/`register`, `for (;;)`, other types or
   splits of `blocks` and `pause`.
-- `playerStartVoiceMemo` (`080628f4`): 424 of 588 halfwords; the instance takes r9 instead of r10 and the decoder name
-  is not kept in r9. Tried argument orders and a struct by value.
 - `SSVERulePatternList_GetFileName4Rule` (`080703f0`): written like its sibling below, with `list` not initialised: all registers and the
   code after the prefix match, 16 bytes short. The original spills `dot` (slot 24) where ours gives it r8, and keeps
   a second copy of the rule name in r10 while it builds the "@voice:" name. A later use of `dot` spills it; the copy is folded
