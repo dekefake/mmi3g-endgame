@@ -13552,3 +13552,14 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `nvma_ring_pack`).
 - **A frame area no instruction touches, with spill slots above it**: a local array used only with constant indices. Cse forwards every read and
   flow deletes the dead stores, so it looks like scalars. Write `double t[9]`, not nine variables (io-media-nvidia's `nv_mat3_invert`).
+- A separate `mov #0` stored next to a pointer, with an unwritten word before the pair, is a 64-bit pointer field aligned to 8
+  (`unsigned long long name __attribute__((aligned(8)))`).
+- In a long run of calls each block between two calls can be scored on its own: permute the statements of all blocks in one
+  compile and keep the best order per block, front to back (register renaming carries state forward, so an early block comes first).
+- `mov rA,rB` after a lookup's null test, with `rB` used across the next call, is a variable shared with a later loop or block;
+  with its own variable per block the copy is propagated away.
+- Registers off by a few picks in every block of a `switch`, code otherwise equal: the cases are in another order in the source. Renaming runs
+  in source order, so permute the cases (and split `case a: case b:` when the original repeats the body) before trying anything else.
+- `mov #16,rX; add r15,rX` and an unfolded `(r15+16) - r15` in a length: the buffer address is a variable (`char *d = q.data`) set after the `switch`,
+  and the length is summed as `extra + size + (d - (char *)&q)`; folded or reordered sums give other registers.
+- Two compares of `errno` after one `__get_errno_ptr` call: declare it `__attribute__((const))`.
