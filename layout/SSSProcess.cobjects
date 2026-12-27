@@ -711,6 +711,7 @@
 0809ac8c src/SSSProcess/saip/SaipEventLists_AddParams.c
 0809ad50 src/SSSProcess/SAIPSrc_1268.c
 0809adc0 src/SSSProcess/saip/SaipEvent_DeInit.c
+0809ae5c src/SSSProcess/saip/SaipEventLists_Remove.c
 0809af28 src/SSSProcess/saip/SaipEventLists_Clear.c
 0809af90 src/SSSProcess/saip/SaipEventLists_SetSSEEventParams.c
 0809b088 src/SSSProcess/saip/SaipEventLists_SendSSEParamEvents.c
@@ -1206,6 +1207,7 @@
 080d4b3c src/SSSProcess/TtsUtil_1851.c
 080d4f70 src/SSSProcess/spellm/Spellm_AddMatch.c
 080d5214 src/SSSProcess/spellm/Spellm_MatchWord.c
+080d90fc src/SSSProcess/spellm/Spellm_LoadData.c
 080d93fc src/SSSProcess/spellm/Spellm_SetSpellings.c
 080d9574 src/SSSProcess/spellm/Spellm_GetSpelling.c
 080d9790 src/SSSProcess/TtsUtil_1860.c
