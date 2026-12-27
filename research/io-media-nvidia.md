@@ -640,6 +640,9 @@ they wait for a separate agent with a fresh approach.
   `bt`), spills `&c->aspect`/`&c->refresh` (frame 104 against 100) and keeps `this`/`c` in r14/r10 (ours r10/r9);
   ours duplicates the epilogue for the first return. One combined `if` for the four checks is no closer. The
   mode struct is zeroed from +12 and then assigned (`= {1, w, h}`), the monitor maps 0-3 to 1, 2, 3, 0.
+  Now 8 of 800, only the rect copy. `long` point fields, `r.size.w = c->width`, a `__builtin_memcpy` of the point and
+  `rp->size = r.size` give its exact order but rotate the registers (37). Ruled out: every valid order of the seven
+  statements, `operator=`/constructor forms, forms of the failure checks, declaration orders.
   hp27: strict aliasing is 588 (from 559); a virtual base on `NvRenderCb` under `-fno-strict-aliasing` is 556, on `CNvmRenderManagerBase` 559.
   neon4: down to 8/800 (`first at +0x11e`) with default flags (`-O2 -fomit-frame-pointer -frename-registers`, no asm/volatile). Left: the original stores
   `r.size` before `rect.pos`, with width and height in r11/r13. Ruled out: every order of the five rect statements, set/point/size helpers and
@@ -669,9 +672,6 @@ they wait for a separate agent with a fresh approach.
   need inline (`nv_dmx_parse_hdr.cc`) tests `r == 1` after the `if (c)` call, outside it.
   `nv_dmx_idx_merge.cc` (`FUN_081144a0`): matched with shared `unsigned k;`, `i[0] < d->cnt[0]`, and chained
   `first[k] = last[k] = -1;` (which hoists the 64-bit `-1` pair into `r5:r6` ahead of `0` in `r0`, freeing `r11` for `j`).
-  `FUN_081148e0` (6848 bytes, still no draft): the AVI header parser, chunk by chunk through `RIFF`, `LIST`, `avih`,
-  `strh` (`vids`/`auds`), `strf`, `dmlh`, `JUNK`, `movi`, `idx1`, `indx` and `ix00`/`ix01`, reading through
-  `nv_dmx_read32` (56 calls), `read16`, `read8` and `read`, with `0x8000000a` for malformed input.
 - NEDL IPC capture server (`NvIpcCap`, `nv_ipc_capture*.cc`): plain `if (nv_trace_guard == 0)` (no expect) on the
   trace guard; `long` fields where the original hoists their loads above `int` stores. Init and Close
   (`nv_ipc_capture_init.cc`) set the 0x1e4 handlers through an `NvIpcNtf *` local (all of them land before the
@@ -1396,7 +1396,8 @@ they wait for a separate agent with a fresh approach.
   loops differ: the original has the bound in r2, the index in r3 and the value in r7 in both, ours the index first. Ruled out: a shared
   index, the index set before `film`, `while`/`do`, pointers, a variable bound. The run flag cleared next to `phase` gives the reload of `phase`.
   A 64-bit zero for `n`, `phase` and `film` keeps the index's own `mov #0` in the first loop; it still takes r2 there, the bound r3.
-  Callee return types and other types for that zero are no closer.
+  Callee return types and other types for that zero are no closer, nor are a pointer local, `continue`, `<= 1`, a `short`/`long`
+  index, a `bool`/`int` or `n = 2` parameter, a queue reference, or a helper taking `o`.
 - Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`: offset high word in r11; the size as
   one 64-bit expression gives 76, operand orders, a split size and a 32-bit difference none), **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9. `FUN_0815cac0`
   (`nv_rm_mmap.cc`: one more callee-saved register and preloaded call addresses; `nv_rm_map_add.cc` took `long`
@@ -2359,14 +2360,15 @@ they wait for a separate agent with a fresh approach.
   used2x2`: regrename's picks follow the store order. `nv_gdc_mem.cc` (`0x8255400`) matches cleanly with zero asms/pins once `he_slot::buf`/`buf2` are `unsigned char *` (matching `out`/`out2` TBAA) while `he_mem_req::buf`/`buf2` stay `void *` (separate alias set so `req.buf = s->buf` schedules right), with `req` stored in `idx, buf, buf2, used2, handle, used, handle2, used2x2` order and `size = 0` before `Free2`. Five
   large decode functions are left in asm.
 - Parked **Hard-parked.** Rounds h2, h4, h8, hp12. `park/nv_gdc_frame_i8.cc` (`hd_frame_i8`,
-  0x8253c40, first draft, 596 of 704). The clamp needs `int m = 255` inside the inline (the constant is loaded
+  0x8253c40). The clamp needs `int m = 255` inside the inline (the constant is loaded
   before the `>= 0` test), and the i4 add is an inline helper taking `d`, `stride`, `p`, `b` with sixteen explicit
   stores (written in the loop body, `&b[1]` is hoisted into r14). The i4 mode call is
   `(g->*g->ops[16 + mode])(...)`; `pred8` gets `(top == 0) & (y == 0)` and `(left == 0) & (x == 0)`. The
   declaration order of the counters sets the spill slots.
-  i8 is the shape only: `k` lands one slot low.
-  Swap and flip sweeps: `nv_gdc_frame_i8.cc` 594 to 509.
-  hp12: i8 without the `y` launder 367 to 362.
+  Now 294 of 704, normalized 116, size right, with `virtual int idct8`, function-scope `x`/`y` and
+  `(ystride * (y + r) + (x + i))`. Left: the original reloads the spilled `&g->q` twice into r3, ours keeps it in r8
+  across `scan8`. Ruled out: strict aliasing (70, but 16 bytes short), block-scope `x`/`y`, a reference to `g->q`,
+  `(k >> 1) * 8`, a chained `z[]` clear, operand swaps, other virtuals returning `int`.
 - The asm at 0x8288860..0x828b320 is the `ddsp_c` decoder's own code: `ops` members the constructor stores and
   helpers called from its decode functions. The `ops[16..29]` members before it are the 4x4 intra prediction,
   `nv_pred4.cc`, `nv_pred4_vertical_left4.cc` and `nv_pred4_horizontal_up.cc` (free functions taking the context first). The top row is read
