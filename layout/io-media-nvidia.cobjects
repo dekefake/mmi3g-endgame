@@ -1305,6 +1305,7 @@
 0814dde0 src/io-media-nvidia/nvma_vmix_ops.cc
 0814dfa0 src/io-media-nvidia/nvma_chan_request.cc
 0814e020 src/io-media-nvidia/nvma_return_true.cc
+0814e040 src/io-media-nvidia/nvma_dev_open.cc
 0814e540 src/io-media-nvidia/nvma_dev_close.cc
 0814e580 src/io-media-nvidia/nvma_layer_open.cc
 0814ea00 src/io-media-nvidia/nvma_dec_rpc.cc
