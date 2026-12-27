@@ -1608,6 +1608,9 @@
 0818a000 src/io-media-nvidia/nv_dev_fwd23.cc .gcc_except_table=0837cde8
 0818a3e0 src/io-media-nvidia/nv_dev_fwd25.cc .gcc_except_table=0837cdf4
 0818a620 src/io-media-nvidia/nv_dev_fwd27.cc .gcc_except_table=0837ce00
+0818a7c0 src/io-media-nvidia/nv_dev_fwd28.cc .gcc_except_table=0837ce06
+0818a9e0 src/io-media-nvidia/nv_dev_fwd29.cc .gcc_except_table=0837ce0c
+0818abc0 src/io-media-nvidia/nv_dev_fwd30.cc .gcc_except_table=0837ce12
 0818adc0 src/io-media-nvidia/nv_dev_fwd31.cc .gcc_except_table=0837ce18
 0818b060 src/io-media-nvidia/nv_sub214.cc
 0818b0a0 src/io-media-nvidia/nv_dev_fwd33.cc .gcc_except_table=0837ce24
@@ -1977,6 +1980,7 @@
 081e6700 src/io-media-nvidia/nv_h264_decode_c_mbs.cc
 081e6800 src/io-media-nvidia/nv_h264_decode_c_endpic.cc
 081e6a00 src/io-media-nvidia/nv_h264_decode_c_pics.cc
+081e6ac0 src/io-media-nvidia/nv_h264_decode_c_alloc.cc
 081e6bc0 src/io-media-nvidia/nv_h264_decode_c_refs.cc
 081e79e0 src/io-media-nvidia/nv_h264_mb_pos3.cc
 081e7bc0 src/io-media-nvidia/nv_h264_mb_pos.cc
@@ -2488,6 +2492,7 @@
 08265ce0 src/io-media-nvidia/nv_sprm_proxy_gprm_op.cc .gcc_except_table=0837f370
 08266100 src/io-media-nvidia/nv_sprm_proxy_cmp.cc
 082667a0 src/io-media-nvidia/nv_sprm_proxy_gprm.cc
+08266840 src/io-media-nvidia/nv_pgc_cmds_load.cc .gcc_except_table=0837f3ac
 08266940 src/io-media-nvidia/nv_sprm_proxy_run.cc .gcc_except_table=0837f3be
 08266d00 src/io-media-nvidia/nv_sprm_proxy_dtor.cc
 08266d40 src/io-media-nvidia/nv_gprm_regs.cc

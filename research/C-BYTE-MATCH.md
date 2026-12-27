@@ -14363,3 +14363,105 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - Parameters stored to the frame late, after the first loads through them (`mov.l @(16,r5),r12; ...; mov.l r5,@(4,r14)`), and
   frame slots in parameter order: the rest of the body is an inlined function with its own copies of the parameters. The loop label
   starts a new cse path, so the copies survive there and carry few references (`starrec/Scores_Accumulate.c`).
+- **Our cse shares a value the original forms or loads again after an early exit** (a zero, `this + K`, a member load), with no store or
+  call in between: the label behind the test had two users when cse1 ran, one of which cse then folded away. The source has a redundant
+  test, usually an inline accessor that checks what the caller already checked: `if (p == 0) return 0; if (isValid(this) == 0 || ...)
+  return 0;` with `isValid` testing `p` again (`CIFFDataBlock::Next`), `if (d == 0 || n < 3 || !checkVec(d, n))` (`mcAddWriteVector`).
+- An inline `bool` accessor with two returns (`if (x == 1) return true; return false;`) makes its true arm the likely one and also breaks
+  cse at the arm; `return x == 1;` does neither (`GyroKalman::InitNoise`, where only `__builtin_expect` had given the block layout).
+- `do { e = next(); if (e == 0) { ... } } while (e == 0);` differs from `while (next() == 0)` in which loop constants are hoisted first and
+  where a later load sits (`CConfig::processConfig`).
+- An inline helper that overwrites its parameter (`if (type) def = v.get(); return def;`) lets cse carry call addresses across its blocks;
+  an early `return` in the helper does not.
+- When the last registers of a block are off after everything else matches, swap independent statements that sched2 reorders anyway:
+  regrename walks the insns in source order (`mcVecBytes += n;` ahead of `mcVecCount++;`).
+- Find a binary's real flags by scoring every matched function under one candidate set: `-fno-rerun-cse-after-loop -fweb
+  -funswitch-loops` on top of ndr's base flags matches 1654 of 1671, so new ndr drafts start from there.
+- **A byte store one or two instructions too early next to a cleared pair of shorts**: the pair is a plain struct cleared by its value initialisation
+  (`m_arrow()` on a struct without a constructor), not by an inline constructor. GCC then knows the pair as a member of the same class and lets the
+  other store wait. The same goes for a whole run of zero stores in an odd order: put the leading fields in a base struct
+  (`CRGManeuver` constructors, `clearTurn`).
+- **Two scratch registers swapped after `mov #50,r1; mul.l`**: the factor comes from a local set at the top of the function (`int middle = 50;`), while
+  the same constant elsewhere is written out (`CRGManeuverCalc::setEntryLanes`).
+- **A converted pointer (`self() ? self() + 20 : 0`) adjusted in `r0` and moved to its argument register afterwards**: the callee that returns it is
+  `const` (`__attribute__((const))`). It solved a constructor and two destructors after some twenty source forms had failed
+  (`CGTmcMsgQueueManager`).
+- **Check the return type of every callee declared in a header, not only in the draft**: `jsr @r0` on a call whose result is dropped means the callee
+  returns a value (`CTmcDetailsQueue::send`: `requestDetails` returned the result of its own `send`).
+- **A register that a condition proved zero is stored where the source would say `= 0`**: the source used that variable itself (`(int)data` in the
+  `else` of `if (data)`); a plain zero takes the constant's register (`xacFillCenterTables`).
+- **A frame pointer copy (or another free instruction) that fills the delay slot of a call where ours has an argument load**: try `const` on the callee
+  (`CWhereAmI::describeAhead`).
+- **Two parameters or a parameter and a trace context swap callee-saved registers**: name the assertion's line (or another late literal) in a
+  local set at the top of the function; the extra pseudo shifts the allocation order (`CGFileResource::create`).
+- **A field loaded once and used as `unsigned short` in some tests and zero-extended in others**: the getter returns, the local is and the inline takes
+  `const unsigned short &` (`tmcSetEventFlags`). A flag stored into a bit field as `x ? 1 : 0` keeps the shift count's load early.
+- **`pure` without an attribute**: GCC 3.4 marks a small getter it has already compiled in the same file as `pure`. A caller further down then
+  sets up the getter's `this` before pending loads, where an extern getter gives the load first. Define the getters above
+  the caller, in address order, before trying attributes (`CTmcMessageData::toString` and `dump`; `id()` alone was enough). When the
+  getter's body has to stay in another file, `__attribute__((pure))` on its declaration does the same (`CTmcEvent::dump`).
+- **Register arguments set before the stack stores at every call of a row, and no `add #N,r15` before the epilogue**: the function returns early
+  (`if (a || b) return;`) and the calls stand at its top level. Inside `if (!a && !b) { ... }` the pop at the closing brace is kept, and the
+  scheduler puts the stores first at all calls (`tmcInitTrace`, 64 differences to none).
+- **A stack argument loaded ahead of stores through a pointer**: strict aliasing with a `long` argument next to `int` fields. `int` and `long` are
+  separate alias sets, so check trace formats for `%ld` and `%lx` (`getAffectedLocations`).
+- **Argument registers set in reverse, `r4` last**: the next calls stand in the same scheduling region. A loop note ends the region, so the firmware
+  has one there: `while (0) { }` or a `for (;;) { ...; break; }` macro after the call (`08200dac`, 31 to 4).
+- **A value copied to a second register around its store** (`add #1,r1; mov r1,r2; mov.l r1,@(4,r8)`, then a test of `r2`): a reload that
+  the first CSE pass could not see through: something ended its path between the store and the test and was gone before
+  scheduling. An inline helper whose boolean result the caller ignores does that (`advance()` returning "at the end" through a
+  `&&`): its dead branches split the block and are deleted later. Loop notes split it too, but they also pin the store
+  (`xacFirstText`).
+- **Two callee-saved registers swapped between `this` and a call result that is tested against 0** (a tie in global-alloc, 4 uses each): the getter returns
+  `unsigned short` and an inline helper compares it through a `const unsigned short &`. That adds an insn that is gone after the allocation
+  (`CGrmMostMsgReorder::begin`: `isEmpty()` through `isZero(size())`).
+- **`add #28,r0; shll2 r9; mov.l @(r0,r9)` where a struct member gives `@(28,rN)`**: the address was built in steps on the variables
+  themselves (`entry += 28; index <<= 2; entry += index;`), and `*p++` on a variable changed in place gives `@r8+` (`xacGetVectorClass`).
+- **`mov r1,r6; mov.w r1,@r3` and an `extu.w r6,r1` only at the later use**: the value sits in a HImode register. A local of type `int` is extended at
+  the definition and one of type `short` gives `exts.w`; a struct with a single `unsigned short` member keeps the plain copy. Together with a byte
+  swap helper that returns the raw `int`, and the body in an inline function whose result comes in `r1` (`xacInitBlockScan`, 27 to none).
+- **A result store written to `@(4,r14)` in one path and through a pointer register in the other**: the inline helper takes pointers to the members
+  first (`unsigned *count = &index->m_count;`), uses them in one path and the members themselves in the other (`xacNextOffset`).
+  `add #8,r14` in the slot of the branch to the epilogue, with no `add #4,r15`, asks for `return a < b ? call(...) : 0;`.
+- xaclib files with that code match with `-fno-rerun-cse-after-loop -fno-cse-follow-jumps -fno-cse-skip-blocks` and strict aliasing left on.
+  Try that set first there (`xacFirstText`, `xacNextOffset`).
+- **A regrename pick that only fits if the SjLj landing pads come before a later block** (the landing pad's `-1` takes the older register):
+  the pads are emitted where their region ends, so the `throw()` specification or `try` sits on an inlined callee, not on the function.
+  `for (...) cmd[i].load(s);` with `void load(T *s) throw(int) { s->read(b, sizeof(b)); }` also kept `i * 8` from being strength-reduced
+  (`nv_pgc_cmds_load.cc`, parked for eight rounds with a hand-made `goto` loop).
+- **A chain regrename leaves alone in the original but renames in ours** is live out of its block there. If it sits in an argument
+  register (r5-r7) of the next call, that call takes it: `SetStride(d->stride, d->cstride)`, not `Reset()` (`nv_h264_decode_c_alloc.cc`).
+  Registers the later picks avoid, although free in ours, are the hint. Check virtual calls first, their arguments are guesses.
+- **A 64-bit copy whose schedule and later picks fit no statement order may be two word members**, `cur.lo = start.lo; cur.hi = start.hi;`.
+  A DImode reload needs a register pair, which changes the spill register rotation for the whole function, so even earlier insns
+  move. The word types then steer the schedule: the word stored late must not share an alias set with the loads after it
+  (`unsigned long lo; int hi;`, `nv_dev_fwd28.cc`; 95 to 0, and its twins with it).
+- **A spilled value stored to its slot and never read, although nothing in the source uses it later**: a compare used it and lost its branch only after register
+  allocation. `if (test(x)) k = 188;` with `k` a spilled constant set once: reload drops the set (`k` is loaded as a constant at its use), the empty arm goes and
+  `flow2` deletes the compare with its loads, while the stores stay. An arm that is dead or folds earlier takes the compare along before allocation. This replaced
+  byte views and clobbering asm statements, which also shift the constant pool (`vgiRadialSpan`).
+- **`mov #92,r0` ahead of the constant in `mov.w K,r1; sub r2,r1; mov.l r1,@(r0,r14)`**: the subtrahend is the spilled result variable itself
+  (`s = bits >> 23; s = 188 - s;`); its address is an input reload. With a separate variable the address comes after the `sub` (`vgiRadialSpan`).
+- **`mul.l` for the element address in a long loop, ours strength-reduced**: loop.c reduces `i * size` only when lifetime times benefit
+  outweighs the loop's length. One wrong use of the element near the end of the body (`e[i].flag` for a field of another
+  struct) stretches the lifetime and also spills the other locals (`sPhone_ProcessResponse`).
+- **Failure blocks count themselves**: `ret = 1` into a spilled `ret` takes its reload registers in rotation (`r2` with `add`, `r2`, `r1`),
+  so in a chain of equal failure arms the arms three apart are cross-jumped and the others stay. A chain where only some arms merge is
+  plain `else if`, not `||`.
+- **A string that goes through a callee-saved register in some `switch` cases and straight into its argument register in others** is two
+  variables, each shared by its group of cases; one variable per case gets neither (`sPhone_ProcessResponse`).
+- **Zero stores into a local struct scheduled ahead of the other fields**: their priority comes from later loads they may alias. An
+  `enum` field has its own alias set, a member reached through a union conflicts with everything. Sweep the field types with many
+  small functions in one file (`sPhone_ProcessResponse`, the DTMF command).
+- **Reload registers rotate differently through a whole function (`r5` against `r6`)**: the spill set comes from single insns. List
+  `Using reg N` under `Spilling for insn` in the `-dg` dump; the one insn that asks for the odd register names the block to fix
+  (`sseInitialize`: one division near the end set the registers of 400 lines ahead of it).
+- **A block-local value in the callee-saved register of the loop counters** is the counter variable used again (`i = h->n; q = i / k;`):
+  a local of its own is allocated by local-alloc and takes a call-clobbered register.
+- **An error arm that ends in a direct jump past the shared `tst ret`**: `if (ret != 0) report(); if (ret == 0) { ... }`; with `else` the
+  arm runs into the test. An inlined helper has its own `ret`; a call result that goes straight into the outer `ret` is code of the
+  outer body.
+- **A counter that starts as a copy of another variable's zero (`mov r12,r10`, or loaded from the stack slot of a spilled zero) where ours has
+  `mov #0`**: the counter is set to 0 twice, `int i = 0; int n = 0; ... for (i = 0; ...)`. cse prefers the constant for a first assignment, but
+  turns an assignment of the value the variable already holds into a copy of the longest living register of that class. The other zeros must be
+  declared after the counter's first one (ndr's `TList::removeObj`, `CTimerList::release`, `CProcessCh5::processRev`).

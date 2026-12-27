@@ -2,7 +2,7 @@
 
 Hybrid Graphics' Java binding library (`lsd/libhybrid.so`): the `fi.hybrid.a2dg` and `fi.hybrid.hwg` natives and
 the 2D/OpenGL ES engine behind them. `make libhybrid hnav` and `make libhybrid bnav` are byte
-identical. Everything is C except `vgiRadialSpan` on both, and the engine's
+identical. Everything is C except the engine's
 constant tables, which come as asm from the firmware file.
 
 ## The Basic's build
@@ -17,7 +17,7 @@ same sources with another graphics backend. Files both compile are in `src/libhy
 | only on the Basic | 175 | 34344 |
 | only on the High | 20 | 0 (6112 on the High) |
 
-- The Basic has 1369 functions (1368 in C), the High 1214 (1213). 7 of the 51 changed functions differ only in `.bss`
+- The Basic has 1369 functions, the High 1214, all in C. 7 of the 51 changed functions differ only in `.bss`
   offsets and share their source.
 - `name <symbol> <address>` lines in a link description give the addresses of symbols still in asm, so a shared source
   needs no `__asm__("FUN_...")` label with one firmware's address. A name also exported by a linked library must not be
@@ -373,18 +373,6 @@ Twelfth pass: matched vguAppend (`0x3df40`). Retried and parked (draft compiled;
 Thirteenth pass (last sweep; each entry one compiled draft plus at most two shape changes, no match):
 
 
-Fourteenth pass (the twelve entries without a draft; drafts in out/wip/hyb14/d):
-
-- 0x34f14 (`vgiRadialSpan`): 8 of 1378 instructions, same length and same stack slots; draft `vgradialspan-best.c` (not committed). Left:
-  - `s = 188 - (bits >> 23)` in both halves: the original loads the slot address into r0 before the constant, ours after the `sub`. The output address is
-    a RELOAD_FOR_OUTPUT_ADDRESS here and must be a RELOAD_FOR_OTHER_ADDRESS. Ruled out: the constant as a literal, as one variable for both halves,
-    `s = 188; s -= p;`, `s = -p; s += 188;`, `p` unbound.
-  - the constant pool jump at 0x7c4 of the function comes two instructions early: the two empty asm statements between 0x5c6 and there count two bytes each.
-    They keep `x0 = radius * nx` and `x2 = x0 + x0` out of the general registers, so that both are stored to slots 144 and 148 and never read. Ruled out: one
-    asm for both (loses one store), `& 15` for `& 0xff` (back in fr1), an `"X"` operand after the calls (loads the slot address), a `long long` union
-    (zeroed at entry), a struct initializer (goes through a temporary).
-  - The parameter order is `ramp, radius, m`; `src/libhybrid/vgfillspans.c` declares `ramp, m, radius` (same registers, same code).
-
 Fifteenth pass (stroker, soft-float, VGU, keyed cache; drafts in out/drafts):
 - Stroker (`VGIStroker`, context block at `0xfc`..`0x224`), one file per function: `vgstrokestart.c` (`0x3a2a8`), `vgstrokeend.c`,
   `vgstrokecap.c`, `vgstrokeline.c`, `vgstrokebegin.c`, `vgstrokecubic.c`, `vgstrokequad.c`, `vgstrokeround.c`, `vgstrokemove.c`
@@ -409,5 +397,3 @@ Fifteenth pass (stroker, soft-float, VGU, keyed cache; drafts in out/drafts):
 - `vgpointmid.c` (`0x2d2f0`, bisector of two directions with a flip flag) is value helpers throughout: `vgiDot(ax, ay, bx, by)`,
   `hgAverage(p, q)` written `p = hgMul(p, 0.5f); p += hgMul(q, 0.5f);`, a setter `vgiSet(&t, x, y = ...)` whose second value is
   also kept in a local, the first output component kept in a local and the second read back, `hgNotEqual` for the zero test.
-
-Every function still in asm has a draft and an entry above.

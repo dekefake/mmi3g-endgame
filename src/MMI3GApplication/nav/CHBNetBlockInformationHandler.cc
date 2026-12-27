@@ -3,6 +3,7 @@
 #include "CHBNetBlockInformationHandler.h"
 
 extern const CHBTraceInfo traceReset __asm__("d_09d0fcb4");
+extern const CHBTraceInfo traceRequest __asm__("d_09d0fcc0");
 extern const CHBTraceInfo traceDeviceInfo __asm__("d_09d0fccc");
 extern const CHBTraceInfo traceGetDeviceInfo __asm__("d_09d0fcd8");
 extern const CHBTraceInfo traceNetBlockMessage __asm__("d_09d0fce4");
@@ -17,6 +18,9 @@ extern const char s_sbc[] __asm__("s_09853794");
 extern const char s_reset[] __asm__("s_098537ec");
 extern const char s_sendError[] __asm__("s_09853848");
 extern const char s_unknownFunction[] __asm__("s_09853898");
+extern const char s_requesting[] __asm__("s_098538e0");
+extern const char s_netNotReady[] __asm__("s_09853974");
+extern const char s_noSuchNode[] __asm__("s_098539d8");
 extern const char s_timeoutGivingUp[] __asm__("s_09853a38");
 extern const char s_timeoutRetrying[] __asm__("s_09853aac");
 extern const char s_noRequest[] __asm__("s_09853b14");
@@ -199,6 +203,36 @@ void CHBNetBlockInformationHandler::processNetBlockMessage(const CHBMostChipMess
             trace.info(s_ignoredMessage);
             break;
         }
+    }
+}
+
+void CHBNetBlockInformationHandler::requestNetBlockInformation(CHBNetBlockRequest &request)
+{
+    CHBTrace trace(&traceRequest);
+    int information = reinterpret_cast<int>(m_information);
+    unsigned position = request.key.position;
+    struct CHBMaxPositionView {
+        char m_pad[108];
+        unsigned char m_maxPosition;
+    };
+    const CHBMaxPositionView *stub = reinterpret_cast<const CHBMaxPositionView *>(information + 468);
+    if (position < stub->m_maxPosition) {
+        if (reinterpret_cast<CHBMOSTInformation *>(information)->netState() == 1 ||
+            m_netService->nodePosition() == request.key.position) {
+            unsigned short deviceId = request.key.position + NODE_ADDRESS_BASE;
+            request.timer->start(REQUEST_TIMEOUT, 1);
+            request.retries++;
+            trace.info(s_requesting, request.key.position, request.key.functionId, deviceId);
+            unsigned short size = request.data.m_size;
+            m_netService->sendMessage(deviceId, FBLOCK_NET_BLOCK, request.key.position, request.key.functionId,
+                                      OPTYPE_GET, size, streamBytes(&request.data));
+        } else {
+            trace.info(s_netNotReady);
+            sendErrorResponse(request);
+        }
+    } else {
+        trace.info(s_noSuchNode, request.key.position);
+        sendErrorResponse(request);
     }
 }
 

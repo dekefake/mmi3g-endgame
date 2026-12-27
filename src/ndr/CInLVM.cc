@@ -154,7 +154,6 @@ CInLVM::~CInLVM()
 }
 
 
-template <> int TList<CIOSObject *>::removeObj(CIOSObject *obj);
 template class TList<CIOSObject *>;
 
 extern CIOSObject inLVMInvalid __asm__("d_0809ac94");

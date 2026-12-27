@@ -931,3 +931,70 @@ int CDrLogCodec::Finish()
     rleEncode(mOut);
     return 1;
 }
+
+int setParam(int id, float v) __asm__("FUN_08071a0c");
+int setParam(int id, int v) __asm__("FUN_08071c04");
+
+static inline float cfgFloat(int id, float def)
+{
+    CValue v(rootObject()->member(id)->value(-1));
+    if (v.type() == 8)
+        def = v.floatValue();
+    return def;
+}
+
+static inline int cfgInt(int id, int def)
+{
+    CValue v(rootObject()->member(id)->value(-1));
+    if (v.type() == 6)
+        def = v.intValue();
+    return def;
+}
+
+void CDrAdapter::Init()
+{
+    float p100 = cfgFloat(0x205c6, 2.0f);
+    int p101 = cfgInt(0x205c7, 0);
+    int p200 = cfgInt(0x205c8, 2);
+    int p201 = cfgInt(0x205c9, 0);
+    int p202 = cfgInt(0x205ca, 90);
+    int p203 = cfgInt(0x205cb, 15);
+    int p204 = cfgInt(0x205cc, 0);
+    int p300 = cfgInt(0x205cd, 1);
+    int p301 = cfgInt(0x205ce, 0);
+    int p302 = cfgInt(0x205cf, 25);
+    int p303 = cfgInt(0x205d0, 20);
+    int p304 = cfgInt(0x205d1, 5);
+    int p400 = cfgInt(0x205d2, 5);
+    int p401 = cfgInt(0x205d3, 3);
+    float p305 = cfgFloat(0x205d4, 0.0f);
+    int p306 = cfgInt(0x205d5, 0);
+    float p307 = cfgFloat(0x205d6, 25.0f);
+    int p308 = cfgInt(0x205d7, 0);
+    int p309 = cfgInt(0x205d8, 0);
+    float p402 = cfgFloat(0x205d9, 0.0f);
+    float p403 = cfgFloat(0x205da, 1.0f);
+    float p404 = cfgFloat(0x205db, 1.0f);
+    setParam(100, p100);
+    setParam(101, p101);
+    setParam(200, p200);
+    setParam(201, p201);
+    setParam(202, p202);
+    setParam(203, p203);
+    setParam(204, p204);
+    setParam(300, p300);
+    setParam(301, p301);
+    setParam(302, p302);
+    setParam(303, p303);
+    setParam(304, p304);
+    setParam(305, p305);
+    setParam(306, p306);
+    setParam(307, p307);
+    setParam(308, p308);
+    setParam(309, p309);
+    setParam(400, p400);
+    setParam(401, p401);
+    setParam(402, p402);
+    setParam(403, p403);
+    setParam(404, p404);
+}
