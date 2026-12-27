@@ -15300,3 +15300,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   once for three loops crossed a call in the first, so it owned `r8` in the last too, where reload replaced its only use by `r0`.
 - Two values that sit in the same register pair at different times (`limit` and the right product in `r8`/`r9`) were one `long long` variable set
   twice; separate variables get separate pairs.
+- A `long long` local set twice in one block goes to the global allocator (local-alloc takes only registers that die once), after which reload may
+  leave only one half behind: a lone `mov #0,r8` before the call and `mov r8,r4` after it was `length = a + b; length = squareRoot(length * c);`.
+  Look which earlier value sits in the same register pair and give both one name (08f47438).
