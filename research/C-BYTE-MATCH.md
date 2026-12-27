@@ -15289,3 +15289,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   the branch was predicted the other way. A test of a pointer variable counts as "not null" (81%), a test of the member it is
   loaded from does not. Test the member and take the local or reference inside the block (`CGMapStylePOI::drawIcon`); `-dB`
   prints the heuristics.
+  The same reading backwards tells which tested value was a local pointer: compare the two `bt`/`bt.s` forms of a chain of
+  null tests one by one (`respIntegrityVersionRead`: the value, not the list entry).
