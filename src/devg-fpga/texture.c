@@ -65,7 +65,6 @@ void fpga_3d_set_tex_image(fpga_ctx_t *ctx, texture_t *texture, int width, int h
             free(texture->levels[level]);
         texture->levels[level] = malloc(stride * height);
     }
-
     if (palette) {
         if (texture->palette && texture->formats[0] != srcFormat) {
             free(texture->palette);
