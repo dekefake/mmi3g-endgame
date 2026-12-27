@@ -15236,3 +15236,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   the element type or a `float *` into it loses the name; a plain `float a[n][2][3]` keeps it.
 - A product computed twice in the firmware and once in ours: cse carries it along its path until a variable in it changes, also
   in a skipped block. The source had two variables, a count it increments under a condition and a copy it indexes with.
+- A spilled parameter or local that the firmware loads ahead of stores through pointers, where ours loads it after them, was
+  declared `const`: its spill slot is marked unchanging and conflicts with no store. `const` on the parameters of the
+  definition alone took a function from 48 differing lines to 11.
