@@ -14627,3 +14627,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `goto failed` to one exit behind the last `return`; machine reorg makes the shared far branch itself. An exit written there has a barrier and attracts the pool.
 - **A pointer lands in r4 with nothing asking for it**: `REG_DEAD` at a load merges the preference of the loaded value, here an argument of a later call.
   Reading on through a second pointer (`in = data`) drops the preference.
+- **A read through the object in a loop where ours goes through the strength-reduced pointer of an earlier read** (`CGMapJVView::onMessage`): a label that
+  still exists at the loop pass must lie behind the definition of the object. A dead `if` gives it only if its variable is used elsewhere in the function (else
+  it is gone before). What the dead `if` reads counts too: it takes part in the reduction and sets the order of the pointers' inits.

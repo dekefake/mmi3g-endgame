@@ -4456,6 +4456,7 @@ split src/MMI3GApplication/nav/CCISSotGpsMost_command.cc
 split src/MMI3GApplication/nav/CCISSotGpsMost_frequency.cc
 split src/MMI3GApplication/nav/SotWayPointExtractor_range.cc
 split src/MMI3GApplication/nav/CNavPositionTelegram.cc
+split src/MMI3GApplication/mapviewer/CGMapJVView_messages.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperLinear_label.cc
 split src/MMI3GApplication/nav/graIZWays_section.cc
 split src/MMI3GApplication/nav/graIZSlots.cc

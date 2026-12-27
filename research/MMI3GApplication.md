@@ -4817,16 +4817,6 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 
-- `080c1f04` (`CGMapJVView::onMessage`), 2 of 599 instructions differ: in the loop that clears the scenes, the first
-  `m_maneuver` of the obsolete test is read as `@(852,scene)` in the firmware and through the reduced pointer of
-  `hasManeuver` in ours (`mov.w @r10,r1`). The loop pass finds the read because it follows the definition of `scene`
-  without a branch between them. Ruled out: `scene` at the top of the loop, declared outside it or stepped as a pointer,
-  helpers and accessors by value, reference or index for either test, flags between the two tests.
-  Draft: `out/drafts/CGMapJVView_messages.cc`.
-  Also ruled out: 144 combinations of loop bodies (`continue`, `else`, flags, `do while (0)`) with inline tests of the obsolete scene, and 40 ways to
-  index the scene.
-  The loop pass misses the second read only if a label that still exists there lies between the definition of `scene` and the read, and `scene` is
-  set behind a branch. A flag for the first test keeps its code (606 instructions), and a dead `if` in between is gone before the loop pass.
 - `082b0e78` (`updateWayPoints`), same 2656 bytes, one swap left: in the look-ahead loop the firmware has the lot
   distance `line` in r12 and `&m_ahead[i]` in r13, ours the other way round (12 lines). Global alloc ranks by refs and live
   length: `line` 5 refs / 133 insns, the pointer 7 / 186 (with `point` declared in the block of the prints; 180 at the top of
