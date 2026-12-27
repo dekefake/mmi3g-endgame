@@ -1,8 +1,18 @@
 # Changelog
 
-## Unreleased
+## 2004
 
-- Volume pop-up from the 3G+
+- Volume pop-up from the 3G+, with a switch in SETUP MMI
+- GPS time with time zone and automatic summer time
+- Android Auto connects while the MMI starts
+- Android Auto fades in and out
+- NAV and MEDIA keys light up in Android Auto
+- Android Auto's "Audi" tile returns to the MMI
+- Control menu for Bluetooth audio
+- Version and build on the project page (3G High)
+- Android Auto video back at full brightness
+- AUX text no longer `<ERROR>` after starting on AUX
+- Android Auto and Bluetooth audio stability fixes
 
 ## 2003
 
