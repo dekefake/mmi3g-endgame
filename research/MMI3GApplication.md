@@ -3401,11 +3401,6 @@ Parked functions, with the best attempt and what was ruled out:
   over `fdMap`, reordered stores.
 - `0813dacc` CGNavAppRISM::processNavEvent, 66 lines, the RT2 ways loop. Not: `const &way`, shared index, `while`, pointer or state
   local, call order.
-- `081110d8` setViewportToPositions, 21 lines, `r0`-`r2` in the `type == 1` arm. Not: a copy, a named value, mode outside.
-  The registers are reload's: the call addresses and frame addresses have no hard register of their own, and the first
-  difference is the address of the first `readPosition` call (`r1`, ours `r0`), which shifts the turn of every reload up to the
-  end of the arm. Not: mode inside the block, `type` declared before the position, an `int` copy of the type, a `switch`
-  (54 lines), `operator>>` for the mode (24). The draft needs `CHBMemoryStream &` to compile against the header.
 - `08117df4` updateRouteZoomability, 16 lines, same length: `this` is in `r10` and the address of `route` in `r9`, ours the other way round.
   Shape: `int type = m_routeVisibilities[i].m_type; route = m_position->route(type);`, the test `hid(m_isRouteHidden) == 0 && isZoomable == 1`
   through an inline getter, then `showFeatures(features, 0, 1, 1)`. Not: flag position, set order, helpers, named features, references,

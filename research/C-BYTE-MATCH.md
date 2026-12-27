@@ -15008,3 +15008,6 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - **Two call-saved registers swapped by a near tie of `floor(log2(refs)) * refs / live length`**: print both lengths from the `lreg` dump for every variant, not only
   the difference of the output. Most rewrites leave them alone, and the numbers show at once which place counts for one register and not for the other. A
   value set twice with a constant start counts double, so one more instruction in the loop (an empty `__asm__ ("");`) tips it (`updateWayPoints`, 11 to 0).
+- **Reload registers one step off from a call on in `-Os` code**: reload never puts a call's address in `r0` when the callee returns a value (the call sets
+  `r0`), a `void` callee may get it. So `jsr @r0` proves a `void` declaration, and a skipped `r0` in the rotation asks for a result nobody uses. Toggle every
+  callee between `void` and `int` before anything else (`CGMapViewerApp::setViewportToPositions`: `readPosition` returns the stream, 27 to 0).
