@@ -14097,3 +14097,27 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (or read it through an inline getter). Hoisting then merges only the addresses, the loads through them stay in the arms.
 - A `switch` default that the firmware sends to the test of a flag set just before (`result = 1; switch ... ; if (result)`) needs the flag in the loop
   condition, `for (i = 0; !result && i < amount; i++)`.
+- **A counter and a text pointer that swap registers in one of two similar `switch` arms**: the arms share the variable. Declare the counter
+  (and the loop index) once at the top of the function; a local per arm is allocated for each arm alone (MMI3GApplication `sendConfiguration`).
+- **A pointer loaded through r5-r7 although the call shown has no argument (`mov.l @(20,r9),r5; mov.l @(r0,r5),r4`)**: it is passed, in that
+  position. The virtual function takes the object the receiver was read from.
+- **An address step ahead of the first of several clears that no store order gives**: the clear is an inline member of a struct without a
+  base class. The same statements in a derived struct, or written out, schedule differently (MMI3GApplication `CGDrawJob::generateRoute`).
+- **A call's arguments load in the other order (`mov.l @r11,r5` ahead of `mov r8,r4`) although everything else matches**: the callee is
+  `const`. GCC finds that by itself for a helper (code to name, state to string) that the original file defined further up; from another
+  source declare it `__attribute__((const))` (`pure` if it reads memory). MMI3GApplication `CSGExternalMediaPlayerDevCtrl::devctl`.
+- **A loop's entry test loads its limit early (ahead of the first condition, into the next register, often in the delay slot), but not in the
+  first of several like loops**: something behind the previous loop read the same variable and was then dropped as dead, and cse kept the
+  load. A comparison with an unused result (`complete = i == count;`, or an empty `if (i != count)`) gives it; a plain copy does not.
+  MMI3GApplication `Ctemicphoneapi::getCallList`.
+- **Two flags cleared together use two separate zeros (`mov #0,r1; mov #0,r2`), or the second store takes a register that is only known to be
+  zero, while ours shares the first flag's zero**: the first flag is cleared through an inline function with a reference parameter
+  (`clearFlags(first, second)`); the reference hides it from cse. Statement order and types do not matter (MMI3GApplication
+  `repeatAnnouncement`).
+- **`a || b` stays two branches instead of `or`**: the right-hand variable's address was taken earlier in the source (reference argument).
+- **`shlr2 r0; and #1,r0` for a flag test (`xor #1` in between when negated) instead of `tst #4,r0`**: one inline function per flag that
+  returns `(flags & 4) != 0`; a common `hasFlag(flags, flag)` gives `negc`, a bit field `and #4`.
+- A flag that is polled through a pointer may be `volatile int *`: the load is then no candidate for the delay slot of the null
+  test before it, which takes the first instruction of the target instead. All other code stays the same.
+- Struct copies by value of a two-word location (`DImode`) shift the scratch registers after them; mix a by-value and an `int`
+  version of the same small inline when only some places match.
