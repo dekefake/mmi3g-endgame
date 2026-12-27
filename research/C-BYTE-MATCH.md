@@ -14325,3 +14325,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   itself and `combine` joins it again. A named value, `int isPending = 0; session->m_errorPending = isPending;`, keeps the split (`sendSessionError`).
 - **Thread and queue address locals of `event->post(...)` in swapped registers**: the queue address comes from the inline `queueAddress(id >> 16)`
   helper of the other methods, not from its constructor (`sendSessionError`, `sendSessionProcessing`).
+- **A known zero stored from the register of a null pointer behind an assertion** (`mov.l r10,@(4,r15)` for `m_check = 0`): the original tests the pointer
+  twice, `if (!jobs) GN_ASSERT(...); if (!jobs) return 0;`. The jumps are threaded, only the reused zero is left of the second test (`insertJob`).
