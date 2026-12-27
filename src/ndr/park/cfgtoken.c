@@ -66,18 +66,7 @@ int cfgEscape(struct CfgTokenizer *t, char *dst, char *src)
                     src++;
                     continue;
                 }
-                if (!high) {
-                    int v;
-                    if (*src < '0' || *src > 'f')
-                        return n;
-                    v = hexValue(*src++);
-                    if (v < 0)
-                        return n;
-                    *dst += v;
-                    dst++;
-                    high = 1 - high;
-                    n++;
-                } else {
+                if (high) {
                     int v;
                     v = hexValue(*src++);
                     if (v < 0)
@@ -87,6 +76,17 @@ int cfgEscape(struct CfgTokenizer *t, char *dst, char *src)
                         return n + 1;
                     }
                     *dst = v << 4;
+                    high = 1 - high;
+                } else {
+                    int v;
+                    if (*src < '0' || *src > 'f')
+                        return n;
+                    v = hexValue(*src++);
+                    if (v < 0)
+                        return n;
+                    n++;
+                    *dst += v;
+                    dst++;
                     high = 1 - high;
                 }
                 break;

@@ -65,7 +65,7 @@ code behind the `sse*` API. Built with `tools/linkso.py` from the firmware asm, 
 ## libtools
 
 StarRec support library (`usr/lib/libtools.so`), about 800 functions, linked by `tools/linkso.py` (ld 2.16.1).
-zlib 1.2.2 is built from its source; Harman's code is GCC 3.4.4 `-Os -fPIC -ffunction-sections -fno-gcse`
+zlib 1.2.2 is built from its source. Only `PDI_ParseLines` (`layout/libtools.park`, the same function as in libpdiparser) and data tables are left. Harman's code is GCC 3.4.4 `-Os -fPIC -ffunction-sections -fno-gcse`
 with the frame pointer, as libpal_core (`research/libtools.md`).
 
 ## ndr
@@ -141,17 +141,7 @@ pattern in the compiler patch that cse and combine leave alone (`research/dev-i2
 ## dev-adjmanager
 
 Harman's adjust data resource manager, GCC 3.4.4 `-m4` C, 24 functions behind the asm-first link (dev-ipc's
-layout). Open: `flashRawIo` (`research/dev-adjmanager.md`); the libgcc functions stay asm.
-
-## dev-sysregs
-
-Harman's FPGA register set resource manager, GCC 3.4.4 `-m4a` C, dev-ipc's layout plus devb-sdc-hbfpga's PIC DMA
-code. The configuration line parser and the open functions in `research/dev-sysregs.md` are left.
-
-## videotest
-
-Harman's dev-videoctrl test tool against libgf.so.1, GCC 3.4.4 C, 15 functions behind the asm-first link;
-functions go to C one file each (`research/videotest.md`).
+layout). Open: `flashRawIo` (`research/dev-adjmanager.md`).
 
 ## Out of scope
 
