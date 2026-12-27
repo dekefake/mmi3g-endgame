@@ -4129,9 +4129,6 @@ Differences are the number of instructions of the best draft that differ.
   `if ((a || b || c || d) != 0) isInside = 0;`. Ruled out: forms of `end()` and `operator+`, accessors, the flag sweep.
   sched2 needs the store of the copied height to conflict with the load of the origin's x (priority 11 instead of 7) and the load of the width
   to conflict with the store of the sum's y. A size of a class of its own or `m_x` in a base class gives the first, but then the width comes second.
-- `08d33728` (`CSortedMap<int, int>::lowerBound`): the `rest` shape of `most/CHBLogDevSearch.cc` with the inlined three-way compare gives
-  all but one branch: the firmware leaves the second `bf` without a delay slot, ours fills it with the `cmp/pl` of the loop test. Ruled
-  out: other compare bodies, loop forms and flag sets.
 - `08d37b18` (`CGMapView::findObject`): only the copy of the tile key is scheduled differently (three instructions): the firmware loads the
   tile's x before the layer byte, ours after it. An unsigned layer, a key class with an empty destructor and a copy constructor from another class
   that assigns the layer first, `const unsigned short segment`, a `findObjects` that returns a value and both tests written `(a || b) != 0` give
