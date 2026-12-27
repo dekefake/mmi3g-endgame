@@ -76,19 +76,19 @@ static int formatAdjData(adj_vars_t *vars)
     i = 0;
     if (size != 0) {
         if (before != 0) {
-            if (flashRawIo(0, FLASH_READ, firstSector, before, buf) != 0) {
+            if (flashRawIo(0, FLASH_READ, firstSector, before, (unsigned)buf) != 0) {
                 free(buf);
                 return ADJ_FLASH_ERROR;
             }
         }
         if (sectors == 1 && behind != 0) {
-            if (flashRawIo(0, FLASH_READ, firstSector + sectorSize - behind, behind, buf + before) != 0) {
+            if (flashRawIo(0, FLASH_READ, firstSector + sectorSize - behind, behind, (unsigned)(buf + before)) != 0) {
                 free(buf);
                 return ADJ_FLASH_ERROR;
             }
         }
     }
-    if (flashRawIo(0, FLASH_ERASE, firstSector / sectorSize, 1, NULL) != 0) {
+    if (flashRawIo(0, FLASH_ERASE, firstSector / sectorSize, 1, 0) != 0) {
         if (size != 0)
             free(buf);
         if (verbose > 1)
@@ -97,7 +97,7 @@ static int formatAdjData(adj_vars_t *vars)
     }
     if (size != 0) {
         if (before != 0) {
-            if (flashRawIo(0, FLASH_WRITE, firstSector, before, buf) != 0) {
+            if (flashRawIo(0, FLASH_WRITE, firstSector, before, (unsigned)buf) != 0) {
                 if (verbose > 1)
                     printf("** FormatAdjData: error with flashio write \n");
                 free(buf);
@@ -105,7 +105,7 @@ static int formatAdjData(adj_vars_t *vars)
             }
         }
         if (sectors == 1 && behind != 0) {
-            if (flashRawIo(0, FLASH_WRITE, firstSector + sectorSize - behind, behind, buf + before) != 0) {
+            if (flashRawIo(0, FLASH_WRITE, firstSector + sectorSize - behind, behind, (unsigned)(buf + before)) != 0) {
                 if (verbose > 1)
                     printf("** FormatAdjData: error with flashio write \n");
                 free(buf);
@@ -121,7 +121,7 @@ static int formatAdjData(adj_vars_t *vars)
         for (i = sector; i < sectors - 1; i++) {
             sector++;
             start += sectorSize;
-            if (flashRawIo(0, FLASH_ERASE, start / sectorSize, 1, NULL) != 0) {
+            if (flashRawIo(0, FLASH_ERASE, start / sectorSize, 1, 0) != 0) {
                 if (size != 0)
                     free(buf);
                 if (verbose > 1)
@@ -139,12 +139,12 @@ static int formatAdjData(adj_vars_t *vars)
     if (sector == sectors) {
         if (sector != 1) {
             if (behind != 0) {
-                if (flashRawIo(0, FLASH_READ, start + sectorSize - behind, behind, buf) != 0) {
+                if (flashRawIo(0, FLASH_READ, start + sectorSize - behind, behind, (unsigned)buf) != 0) {
                     free(buf);
                     return ADJ_FLASH_ERROR;
                 }
             }
-            if (flashRawIo(0, FLASH_ERASE, start / sectorSize, 1, NULL) != 0) {
+            if (flashRawIo(0, FLASH_ERASE, start / sectorSize, 1, 0) != 0) {
                 if (verbose > 1)
                     printf("** FormatAdjData: error with flashio sec erase \n");
                 if (size != 0)
@@ -153,7 +153,7 @@ static int formatAdjData(adj_vars_t *vars)
             }
         }
         if (behind != 0) {
-            if (flashRawIo(0, FLASH_WRITE, start + sectorSize - behind, behind, buf) != 0) {
+            if (flashRawIo(0, FLASH_WRITE, start + sectorSize - behind, behind, (unsigned)buf) != 0) {
                 if (verbose > 1)
                     printf("** FormatAdjData: error with flashio write \n");
                 free(buf);
@@ -216,7 +216,7 @@ int bcRestoreAdjustData(unsigned char *data, unsigned size, int fromRam)
                 *dst++ = 0xff;
         }
     } else {
-        if (flashRawIo(0, FLASH_READ, (unsigned)data, adjVars.workSize, buf + sizeof(adjHeader)) != 0) {
+        if (flashRawIo(0, FLASH_READ, (unsigned)data, adjVars.workSize, (unsigned)(buf + sizeof(adjHeader))) != 0) {
             free(buf);
             return ADJ_FLASH_ERROR;
         }
@@ -231,7 +231,7 @@ int bcRestoreAdjustData(unsigned char *data, unsigned size, int fromRam)
         printf("** bcRestoreAdjustData: work size for new block %08X \n", adjVars.workSize);
     if (verbose > 1)
         printf("** bcRestoreAdjustData: programming new adj data block now \n");
-    if (flashRawIo(0, FLASH_WRITE, adjVars.headerAct, adjVars.workSize + sizeof(adjHeader), buf) != 0) {
+    if (flashRawIo(0, FLASH_WRITE, adjVars.headerAct, adjVars.workSize + sizeof(adjHeader), (unsigned)buf) != 0) {
         if (verbose > 1)
             printf("** bcRestoreAdjustData: error with flashio write \n");
         free(buf);

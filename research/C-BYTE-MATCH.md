@@ -15224,3 +15224,13 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Two callee-saved registers saved, never holding anything visible**: a 64-bit variable lived there. `hi = x64 >> 32` on a zero-extended
   value becomes 0 only after global allocation, and the later passes drop the pair. Find the kind of value first with a placeholder
   (`__asm__ volatile ("" : : "r" (q))`), then look for the C that needs it (io-media-nvidia `FUN_081505c0`, 57 to 12).
+- **A loop's exit test copied to its entry, but its addresses not shared through new pseudos** (ours has a second register for each address, the firmware one
+  for the whole function): cse1's `cse_around_loop` ran. It is skipped when cse folds a jump in the block that ends the loop: `while (*p != v && retries < 3)`
+  whose body returns on `retries > 2`. The second test leaves no code (dev-adjmanager's `flashRawIo`, 2117 to 160).
+- **One variable for a loop counter in some loops, another in the rest**: list per loop which register holds the counter and which the timeout, and give the
+  same register the same variable, even where the names then swap (`flashRawIo`, 160 to 6).
+- **Two call addresses of equal priority in each other's register**: global alloc truncates the priority to an integer and breaks the tie by pseudo number, which gcse
+  gives in bucket order. Hash of a `symbol_ref` in GCC 3.4: `h = 0; h += (h << 7) + c` per character, plus `81 << 7`, modulo the table size (insns / 4, odd). Compute
+  the sizes that give the wanted order, then reach one with what survives until gcse without leaving code: `= 0` initialisers and result variables (`int status = fclose(fp)`).
+- **Copies of a string or address loaded twice, call-saved registers local to one arm, dead tests**: an inline helper with constant arguments (`handler`, `offset`, `signal`
+  all 0) whose arms fold after gcse. Look for the caller's fuller version in another binary (`hbTraceFile`, MMI3GApplication) before inventing dead arms.

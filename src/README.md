@@ -84,3 +84,4 @@
 - `PrintTime`: boot-time stamp logger
 - `ircCtrl`: infotainment recorder command line client
 - `MMI3GEmergencyApp`: emergency software update application
+- `dev-adjmanager`: adjust data resource manager

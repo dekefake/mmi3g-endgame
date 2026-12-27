@@ -5,6 +5,7 @@ split src/dev-adjmanager/byteorder.c
 split src/dev-adjmanager/crc.c
 split src/dev-adjmanager/devctl.c
 split src/dev-adjmanager/getadjustinfo.c
+split src/dev-adjmanager/flash.c
 split src/dev-adjmanager/header.c
 split src/dev-adjmanager/main.c
 split src/dev-adjmanager/packetinfo.c

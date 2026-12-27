@@ -21,6 +21,6 @@ extern int flashError __asm__("d_0804b600");
 extern unsigned flashSize __asm__("d_0804b608");
 extern int verbose __asm__("d_0804b620");
 
-int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, void *arg2) __asm__("FUN_08042ca0");
+int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg2) __asm__("FUN_08042ca0");
 
 #endif
