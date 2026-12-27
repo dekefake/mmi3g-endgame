@@ -269,7 +269,7 @@ each has a file of its own for build facts and parked functions (`PSSBSSProcess.
   come from `crtstuff.c` with small shim headers (`src/srv-drvflsh/crtstuff`), `-O2 -fPIC -fno-delayed-branch
   -DCRTSTUFFS_O` plus libgcc's crtstuff flags and `-D_Bool=int`: QNX's compiler has a pointer-sized `bool`
   (`completed` is a `mov.l`).
-- PSP3's C++ runtime builds from the same tree (`layout/srv-drvflsh.runtime`, shim headers in
+- PSP3's C++ runtime builds from the same tree (`src/srv-drvflsh/build.sh`, shim headers in
   `src/srv-drvflsh/runtime`). libsupc++ and `cp-demangle.c` (`-DIN_GLIBCPP_V3`) are `-O2 -fPIC -fno-delayed-branch`
   with `_GLIBCXX_SJLJ_EXCEPTIONS` and weak gthreads (`SUPPORTS_WEAK`, `GTHREAD_USE_WEAK`: `__gthread_active_p` is a
   GOT load of `pthread_create`). Their LSDAs have the `.uleb128` format byte, unlike the Harman code
@@ -2346,8 +2346,8 @@ start of the next asm unit, after the C object (dev-mv2trace `pthread_attr_getsc
 kept only when the cobjects line gives their section an address (`.gnu.linkonce.r._ZTV...=ADDR`), the rest become
 weak references (`drop_linkonce.py`). A unit that calls another unit's copy of a template (no copy of its own between
 its functions) declares `extern template class T<...>;` so the compiler emits none, and maps the members it calls
-to the other copy's addresses. Each object of the original has its `.comment` entry, so the build writes the
-units' share of the original's `.comment` with `tools/comment_unit.py` minus the real objects' own entries.
+to the other copy's addresses. Each object of the original has its `.comment` entry, so an asm unit
+carries the entries of the objects it stands for.
 `qnx_usemsg.py --psp3` is that release's usemsg: only `PT_PHDR` loses its `p_paddr`, the non-alloc sections start
 right at the end of the loaded data, the QNX sections are 1-aligned and the section headers 4-aligned.
 
@@ -2574,6 +2574,40 @@ An executable with `.symtab` and debug info whose objects were built with `-ffun
 file (`ircCtrl`): `layout/<name>.units` lists the objects in link order with their section starts, `tools/symunit.py` writes
 each object's assembly from GCC's output plus the functions and literals the source lacks, and ld links with
 `--gc-sections` as the original did. `tools/elftail.py` appends the non-loaded sections.
+
+### From the asm-first link to a normal one
+
+Once every function of a binary is in source, drop the firmware file from its build: `build.sh` compiles the sources, links them in
+the original's object order and reads only `layout/<fw>.place`. `tools/qnxlink.sh` has the steps (`qnx_crt`, `qnx_libgcc`, `qnx_stub`,
+`qnx_cc`, `qnx_link`, `qnx_slog`); `src/libscp_core/build.sh` is the template for a library, `src/dev-mlb/build.sh` for a program.
+Object order goes into `src/<name>/objects.txt` when it is long, a library's exports into `<name>.map`. Keep the last asm-first
+`<name>.elf` as the reference: its section headers, symbols and GOT show where the new link differs.
+
+- **Objects**: a string or constant used by functions of several files once, and again by others, shows the original files: GCC keeps one
+  copy per file, ld merges none of them. Join sources until each string occurs once per file. Pieces split off a file only for
+  matching go back together, with one struct and one set of declarations.
+- **Order inside an object**: `-fno-unit-at-a-time` writes variables and strings in source order (a function's strings with the
+  function), unit-at-a-time writes variables in reverse order. `= 0` goes to `.bss` (`.data` with `-fno-zero-initialized-in-bss`); a
+  global without initializer is COMMON and ends up behind all `.bss`.
+- **`-fdata-sections`**: a constant with addresses in it (an array initializer copied onto the stack) stays in plain `.data` and comes
+  ahead of the file's own variables, which have a section each. Relocations of `.data` and `.data.rel*` are then in separate groups.
+- **Padding**: gas pads every section to its alignment. A table of 2-byte entries that ends on a halfword and has no gap behind it is
+  either in the same section as the next one or needs `--no-pad-sections`. GCC 3.4 aligns every array to 4, `aligned(2)` does not lower
+  that; an array inside a struct keeps the alignment of its elements.
+- **Visibility**: GCC 3.4 takes `visibility("hidden")` on an `extern` declaration and ignores it on a definition. Declare first, define
+  after it, and the file itself uses GOTOFF as well. Without it a global goes through the GOT, one slot more.
+- **GOT order**: ld writes the slots in the order of its hash table (`bfd_hash_hash` of the name modulo 4051, versioned imports as
+  `name@@VERSION`), hidden globals included. The slots between two known names give the range a lost name must hash into. Try the real
+  names first: strings, exports of sibling libraries and public sources (zlib) often fit as they are. Only then choose a name in the range.
+- **Unreferenced data**: bytes no code reads (a version string, a statistics array) are variables with `used`. They
+  are real data of the file next to them, so look there for the type.
+- **Tables from public data**: check large tables against public sources before typing them out. libtools' 230 KB of Unicode tables come
+  from UnicodeData 4.0.1 through `src/libtools/norm_gen.py`; dates and version differences between releases show up as a few wrong
+  records.
+- **Library stubs**: `layout/so/<library>` lists names, sizes and versions in the library's order; `sdkN.sizes` holds sizes that an older
+  SDK had. Imports get their size in `.dynsym` from there.
+- **Proof**: point `firmware` at a copy of the tree made of links, without the binary, build from an empty output folder for each firmware,
+  put the link back and run `<name>-verify`.
 
 ## 7. Stock QNX binaries from openQNX source
 

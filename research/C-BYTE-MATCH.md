@@ -2112,7 +2112,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   `PanaYGFD13290::updateWithNewMechanism`, 9 halfwords to 0).
 - **Size gap**: count mnemonics, `mov #imm` values and `jsr`/`bsrf` sites on both sides before looking for missing
   source. Extra `mov #104,r0`-style immediates are `@(r0,r14)` frame accesses past 60 (allocation); fewer call
-  sites with the same callees are crossjumped tails (libpdiparser.md, `PDI_ParseLines`).
+  sites with the same callees are crossjumped tails (libpdiparser `PDI_ParseLines`).
 - **Frame 4 bytes short**: list every r15-relative offset each side touches (resolve `mov #n,rX; add r15,rX` bases)
   and diff the lists; the first offset where they part is the missing pseudo's slot, and the instruction using it
   names the value (`nv_conn_req_file_copy.cc`: a call's result reused `r` where the original has a second `int`).
