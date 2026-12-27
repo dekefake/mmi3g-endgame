@@ -13550,3 +13550,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   so choose `continue` or `break`/fall-through separately per arm. Case order matters too when the tails of cases are merged.
 - **Both operands of a range test are extended once more in front of the subtractions**: the test is an inlined helper with an `unsigned char`
   parameter, not a macro.
+- **A constant or address load stands ahead of a branch although only one arm uses it, and ours has it on the edge (with a copied loop test)**:
+  if-conversion (`find_if_case_1`) lifts a one-insn block over the branch only when that block is the fall-through arm. Put the arm with the
+  load first (`if (x == 'M') { loop } else ...` instead of `if (x != 'M') ... else { loop }`) (videotest `enterViewport`).
+- **An endless loop in the output can have a condition in the source**: `selection = ' '; } while (selection);` folds to an unconditional jump, but
+  the loop is laid out as a `do` loop with an exit, unlike `for (;;)` and `while (1)` (videotest `enterViewport`).
+- `v >= 0` on a local that is in a register is merged with a neighbouring `ret == 0 &&` into one shift and test; on an address-taken variable
+  it stays its own `cmp/pz` and branch.
