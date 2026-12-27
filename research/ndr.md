@@ -595,10 +595,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   inline `setLevel`/`getLevel` every instruction matches; only the block order differs. The original predicts the
   switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
   orders, `default`, returns, gotos and loops around the switch tried).
-- `CTextParser` (draft `src/ndr/park/CTextParser.cc`): the parameter switch 0x806c48c: 432 of 456. The original lays the
-  0x16 case out right after the jump table, puts
-  the size-error block after the epilogue, and reaches it with `bf; bra`. Ours puts 0x60 first; the source order of
-  the cases does not move bb-reorder's layout. The binary writer 0x806c81c: 644 of 683.
+- `CTextParser` (draft `src/ndr/park/CTextParser.cc`): The binary writer 0x806c81c: 644 of 683.
   The original places the 0x34 case before the shared `return 1` block, which pushes the size-error and range-check
   branches out of `bt` range (`bf; bra`); ours lays 0x34 out among the others, wherever the case is in the source.
   The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 205 of 217. The original lays the quoted and hex states

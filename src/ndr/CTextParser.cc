@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb */
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb -funswitch-loops */
 /* asmtree-syms: _ZTV7CParser=0x080934dc _ZN7CParserC2Ev=0x0806ced8 _ZN7CParserD2Ev=0x0806cef0 _ZN7CParserD1Ev=0x0806cf08 _ZN7CParserD0Ev=0x0806cf20 _ZTV10CPreParser=0x080934f4 _ZN10CPreParserC1Ev=0x0806cf3c _ZN10CPreParserD1Ev=0x0806cf5c _ZN10CPreParserD0Ev=0x0806cf74 _ZTV11CTextParser=0x08092eb0 _ZN11CTextParserC1EiiPKcS1_=0x0806b814 _ZN11CTextParserD1Ev=0x0806b8b4 _ZN11CTextParserD0Ev=0x0806b92c */
 #include <stdio.h>
 #include <stdlib.h>
@@ -502,5 +502,96 @@ int CTextParser::includeConfig(const char *file, char **out)
         r = mPre.process(buf, buf);
         *out = buf;
     }
+    return r;
+}
+
+int CTextParser::readParams(int *t, char *s)
+{
+    int r = -1;
+    char path[256];
+    char *end;
+    char *end2;
+    char *save;
+    char *buf;
+    if (s == 0)
+        return r;
+    if (strlen(s) <= 0x3fff) {
+        switch (t[0]) {
+        case 0x16:
+        case 0x17:
+        case 0x1c: {
+            char *p = mPre.quoted(s, " \t\"");
+            if (p == 0)
+                return r;
+            strncpy((char *)&t[1], p, 0x3fff);
+            break;
+        }
+        case 0x10:
+        case 0x11:
+        case 0x1d:
+            *(float *)&t[1] = atof(s);
+            break;
+        case 0x53:
+            t[1] = strtol(s, &end2, 0);
+            break;
+        case 0x30:
+            parseCreate(t, s);
+            CConfigLogger::print("Id=0x%08x, %3d Bytes, Flags=%d, Prio=%2d, Sched=%d, Timeout=%5ld ms | ", t[1],
+                                 ((short *)t)[13], ((short *)t)[8], ((short *)t)[9], ((short *)t)[10], t[3]);
+            break;
+        case 0x32:
+            parseIdList(t, s);
+            CConfigLogger::print("Id=0x%lx, %d elements | ", t[1], t[2]);
+            break;
+        case 0x31:
+            parsePair2(t, s);
+            CConfigLogger::print("Id=0x%lx, Ln=0x%lx | ", t[1], t[2]);
+            break;
+        case 0x33:
+            parsePair(t, s);
+            CConfigLogger::print("Id=0x%lx, Alias=0x%lx\n", t[1], t[2]);
+            break;
+        case 0x52:
+            parse2(t, s);
+            break;
+        case 0x50:
+            t[1] = strtol(s, &end, 0);
+            CConfigLogger::print("Id=0x%lx | ", t[1]);
+            break;
+        case 0x34:
+            parseMonitor(t, s);
+            break;
+        case 0x60: {
+            buf = 0;
+            save = 0;
+            char *name = strtok_r(s, " \t=", &save);
+            strcpy(path, mFile);
+            char *q = strrchr(path, '/');
+            if (q == 0 && (q = strrchr(path, '\\')) == 0) {
+                debugErr("CTextParser::processToken: inclusion of config file(%s) failed because of invalid config path\n", s);
+                return r;
+            }
+            q[1] = 0;
+            strcat(path, name);
+            int n = includeConfig(path, &buf);
+            if (n > 0) {
+                if (insertIncludedConfig(n, buf) == -1) {
+                    debugErr("CTextParser::processToken: inclusion of config file(%s) failed \n", s);
+                    CConfigLogger::print("   ERROR: CTextParser::processToken: inclusion of config file(%s) failed \n", s);
+                }
+                free(buf);
+            }
+            break;
+        }
+        case 0x37:
+            parse7(t, s);
+            CConfigLogger::print("Id=0x%lx, %s | ", t[1], t[7] != 0 ? "internal" : "external");
+            break;
+        case 0x35:
+            parseList(t, s);
+            break;
+        }
+    } else
+        debugErr("CTextParser::processToken: parameter size exceeds max. size of %d bytes\n", 0x100);
     return r;
 }
