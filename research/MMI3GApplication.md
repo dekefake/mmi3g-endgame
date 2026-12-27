@@ -5044,8 +5044,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   reloaded into other registers. Ruled out: `const` parameters, copy forms of the position, all cse flags.
 - `092928f0`, `09292d3c` (street sign position search): the loop pointer and the loaded coordinate swap registers.
   Ruled out: loop forms, accessors, references, negated comparisons, declaration orders.
-- `0929a91c` (`CGMapNameIconWithText::addCollisions`): only `r12` and `r13` are swapped (label offset and address of
-  `addRect`). Ruled out: declaration orders, loop forms, return types.
 - `0929ad4c` (`CGMapNameIconWithText::move`): `r1` and `r2` are swapped in the offset index. Ruled out: references,
   local sums, `operator+`, member stores.
 - `0929aedc` (`CGMapNameIconWithText::textRect`): the loop index is set up before the prologue ends and lives in `r6`,
