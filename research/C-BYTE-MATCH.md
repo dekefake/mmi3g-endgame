@@ -13575,3 +13575,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   (or read it through an inline getter). Hoisting then merges only the addresses, the loads through them stay in the arms.
 - A `switch` default that the firmware sends to the test of a flag set just before (`result = 1; switch ... ; if (result)`) needs the flag in the loop
   condition, `for (i = 0; !result && i < amount; i++)`.
+- A cast of `a ? b : c` is folded into both arms. Bind the conditional to a reference to keep one conversion behind the join:
+  `static_cast<UInt16>(static_cast<const int &>(isWide ? text.charAt(i) : data[i]))`.
