@@ -3405,7 +3405,6 @@ Parked functions, with the best attempt and what was ruled out:
   Shape: `int type = m_routeVisibilities[i].m_type; route = m_position->route(type);`, the test `hid(m_isRouteHidden) == 0 && isZoomable == 1`
   through an inline getter, then `showFeatures(features, 0, 1, 1)`. Not: flag position, set order, helpers, named features, references,
   680 orders of declarations and statements, 12 flags.
-- `0811d1c8` handleDCNavEvents, 41 lines, `r9`/`r10` swap in case 4. Not: `operator!=`, inline comparison, `switch`, a shared flag.
 - `08116ac4` handleEventViewInterface, 134 lines, only a `this`/temporary `r9`/`r10` swap. Not: reference or outer flags, char
   count, view local, outer index, `switch`.
 
