@@ -1672,9 +1672,6 @@ they wait for a separate agent with a fresh approach.
 - `nv_dvd_vattr.cc` (0x818bac0, DVD video attributes): the size-3 height else-branch is a `goto` to the second
   switch's `default`, whose `return 0` holds an asm use of `mode` (its refs keep `mode` in r11 and the `v_format`
   address in r12), and an empty volatile asm heads the `h == 1` arm so ce3 doesn't hoist its 288.
-- Parked: **Hard-parked.** Rounds m3, m5, m6, m8, m9. `FUN_0818bce0` (`park/nv_dvd_vinfo.cc`, DVD menu attributes, 95; m3: 145 to 117 calling `m_12` through a
-  local function pointer; `-fno-if-conversion -fno-rename-registers` give 112). The hidden a_coding switch at
-  0x818bee0 (labelled `FUN_0818bee4`) is `fo_acoding` in that file and needs a matched 0x818bce0.
 
 ## SPU, decoder base and audio format (0x818bfc0 on)
 
@@ -2639,11 +2636,6 @@ they wait for a separate agent with a fresh approach.
 - Write virtual calls inside the argument list (puts the push `add #-4,r15` first), `__builtin_expect` on error
   returns, and `if (x == 0) return false; return true;` for `movt`/`xor #1` (`!= 0` gives `negc`). `NvHmsf` members bind
   with `.set` to the `nv_hmsf_time.cc` functions.
-- Parked in `park/`: **Hard-parked.** Rounds m3, m5, m6, m8, m9. `nv_seg_load.cc` (`FUN_081fe3e0`, segment load: `malloc` outside the `try` by an asm name so
-  it gets the `-1` call-site store, the entry getter `throw()`, the file's `void seek(long long)`; the original
-  keeps a second copy of `&seg` in its own slot (B+32) for the clear and the `malloc` store, which a local, an
-  inline `clear()` or `seg.` accesses don't give). 22 SjLj
-  functions are left in asm.
 - The IFO/BUP loaders 0x81fee40..0x81ffb20 load a file named by `FUN_0825ac00`/`FUN_0825acc0` (28-byte name object,
   `str()` is `FUN_0825ad80`) in `try`/`catch (int e) { ret = e; }`; `nv_navctx_sappt_load.cc` (0x81ff9c0) retries
   `CSappt::load(name, i)` eight times. `nv_navctx_load.cc` and `nv_navctx_vmg_load.cc` need `str()` and `retry`
