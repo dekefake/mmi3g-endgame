@@ -4382,10 +4382,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 ## Literature application, SDS lists (0x8f16000-0x8f24000, `lwt/`)
 
-- `08f20fe0` (`CLwtSDSDataCollectorStrTiles::readTileSize`): right size, only the header pointer and the row amount swap `r3` and `r7`.
-  Ruled out: a header reference, a separate index or offset, the other term orders.
-
-  Ruled out: a header reference, a separate index or offset, the other term orders, `const` parameters, range helpers by value and reference.
 - `08f21044` (`readTileHeaderFromBinary` of the same class): 115 instructions against 121. The firmware keeps the header pointer in `r10` and
   builds the address of the second corner again for each call, ours keeps that address and spills the header. Ruled out: ternary, `if` and
   inline helper for the larger extent.
