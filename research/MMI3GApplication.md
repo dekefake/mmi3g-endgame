@@ -4094,7 +4094,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 ## Telephone and phonebook function blocks (0x9001ab8-0x901e000, `most/`)
 
-- Parked `09011fc0` (function 0x491): the store of `m_e0` is scheduled one place early. All places in the constructor body ruled out.
 - Parked `0900c728` (`CPhonebookDeviceBlock::registerProperties`): the calls are right, but the firmware keeps the map at `+92` in `r13` and spills
   `&m_function091`, ours the other way round. References to the maps taken at every statement ruled out. Functions 0x080 to 0x094 are attached to the
   block, put into the map at `+32` in the order 080, 081, 090, 091, 092, 093 list, 094, then 093 to 0xd00 are registered, and the seven entry lists go

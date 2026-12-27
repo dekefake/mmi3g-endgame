@@ -15276,3 +15276,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - Arguments of a long call computed in the wrong order, with different reload registers all over the function: read byte
   members through inline accessors that return `int`. The value is then a pseudo of its own, set before the pushes. A key
   packed from two bytes returned as `unsigned short` also turns the order of the two loads (`netServiceSendMessage`).
+- One store scheduled too early into the wait for a spilled address: sched2 may pass a store over another when both are
+  named members of the same object. Written through a reference or pointer (`unsigned char &count = m_count; count = 4;`)
+  the stores may overlap for the compiler and keep their order. `-fsched-verbose=6 -dR` lists the dependences.
