@@ -143,11 +143,6 @@ pattern in the compiler patch that cse and combine leave alone (`research/dev-i2
 Harman's adjust data resource manager, GCC 3.4.4 `-m4` C, 24 functions behind the asm-first link (dev-ipc's
 layout). Open: `flashRawIo` (`research/dev-adjmanager.md`).
 
-## videotest
-
-Harman's dev-videoctrl test tool against libgf.so.1, GCC 3.4.4 C, 15 functions behind the asm-first link;
-functions go to C one file each (`research/videotest.md`).
-
 ## Out of scope
 
 NVIDIA's driver and GL builds (`devg-NVMiniRM`, `devg-NVMEM`, `devg-NVTS`, `NvElfLoader`, `GPIOSet`,

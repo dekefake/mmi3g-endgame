@@ -14710,3 +14710,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   In the firmware an earlier result in `r0` is still read below the load, by a compare that flow2 deletes: `if (max > 0) failure = "...";` with
   `failure` a local that gets no register and is set once to a constant (reload loads the constant at its use, the arm is empty). An empty `asm`
   that reads the value gives the same code but moves the constant pools, a deleted compare has no length (dev-sysregs `parse_line`, 42 to 0).
+- **Two callee-saved registers swapped between a loop counter and the address of a global, the address a few references short**: `__asm__ ("" : "+m" (layer));`
+  in the loop counts as two references to the address and as one instruction, so loop.c still hoists the same call addresses; `"r" (&layer)` makes
+  a new pseudo, a dead compare costs three instructions (videotest `initGF`, 13 to 0).
