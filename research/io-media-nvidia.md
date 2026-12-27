@@ -1337,8 +1337,7 @@ they wait for a separate agent with a fresh approach.
 - `FUN_08154e00` (nv_gr_bind) needs its floats set as v[4], v[0], v[1], v[5], v[2], v[3]. `FUN_081565e0`
   (`nvma_vip_alloc.cc`) reads `v->w`/`v->h` in the expressions, `v->pitch * v->h`, and frees and returns in the
   failed-allocation arm (no `goto`). Left in asm: `FUN_08155400`
-  (copy_rect, large). Parked: **Hard-parked.** Rounds m3, m5, m6, m8, m9. `FUN_08154c80` (`park/nv_gr_copy_field.cc`: `src`/`w`/`x` kept in stack slots, frame 12
-  vs 8); VIP capture object (type 9, struct size 144): `FUN_081567c0` (`nvma_vip_next.cc`) matched cleanly with `volatile nvma_vip_ent *ents;` and `*ts = v->ents[i].x4; *ts <<= 32; *ts |= v->ents[i].x0;` (no asms).
+  (copy_rect, large). VIP capture object (type 9, struct size 144): `FUN_081567c0` (`nvma_vip_next.cc`) matched cleanly with `volatile nvma_vip_ent *ents;` and `*ts = v->ents[i].x4; *ts <<= 32; *ts |= v->ents[i].x0;` (no asms).
 
 ## nvDsp resource-manager client (0x8156da0 on)
 

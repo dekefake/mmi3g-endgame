@@ -1333,6 +1333,7 @@
 08153560 src/io-media-nvidia/nv_gr_init.cc
 081537a0 src/io-media-nvidia/nv_pb_scaler.cc
 08154a80 src/io-media-nvidia/nv_gr_upload.cc
+08154c80 src/io-media-nvidia/nv_gr_copy_field.cc
 08154e00 src/io-media-nvidia/nv_gr_bind.cc
 081561a0 src/io-media-nvidia/nvma_vip_create.cc
 08156340 src/io-media-nvidia/nvma_vip_ops.cc
