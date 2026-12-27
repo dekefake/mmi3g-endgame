@@ -14005,3 +14005,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   and set it through `__asm__ ("" : "=r" (mask) : "0" (~0x40), "r" (max));` after the first call, then empty cse's table (`"X" (0)`), so that the first
   call's address dies at that call and the loop's own is reloaded. `__asm__ ("" : "+r" (c)); return c & mask;` keeps `c` as the `and`'s
   first operand (`AT_strtoul`).
+- **Two or three stores in the wrong sched2 order, everything else right**: dump with `-fsched-verbose=5` and compare priorities and dependents (the last
+  column). Equal priorities go to the insn with more dependents, then to source order, so one alias dependency more or less moves a store.
+  Add one by storing through a cast pointer (`*(unsigned short *)&in.len`; field accesses of one variable never conflict with each other) or by a
+  `typedef ... __attribute__((may_alias))` field; written inline in a cast the attribute is dropped. Remove one with a packed enum that needs
+  two bytes, `enum sml_count { SML_COUNT_MAX = 0x7fff } __attribute__((packed))`: each such enum is an alias set of its own (`sml_SetCredData`).
+- **An insn issued a cycle early behind an empty `__asm__` barrier**: the barrier belongs between an address computation and its store. Bind the pointer
+  (`register sml_u16a *pos __asm__ ("r1") = &out.pos; __asm__ (""); *pos = 0;`) (`sml_SetCredData`).

@@ -515,44 +515,5 @@ it scored nothing; it was not started this round.
   only); the `sms == 1` call first is 15.
   Retry (unpark-pss-b23, b24): see SieHfp_UrcCpin's notes (a crossjump stub like BssGap_CallServiceListGetCB's).
   Round hp4: see SieHfp_UrcCpin's.
-- **Hard-parked.** Rounds pss-mid16, b8, b9, b10, hp16, hp21. sml_SetCredData (080d84d8, C in out/wip/unpark-hp16/sml_SetCredData.c, the whole
-  `sml_auth.c` with it appended, 7 of 268 aligned lines; compare with `cc.sh <file> 080d785c/080d84d8`): hp16
-  has the allocation and control flow. The third in-group stores in the order len, pos, size, data (local-alloc's
-  priority for the three field addresses against the encode address, which global then kicks out of r11); the md5
-  arm a `static __inline__` taking `(c, data, len)` with ctx/digest/buf as its own locals (the `c` copy in r10 and
-  `len` in r12), MD5Init and the first MD5Update written in both arms with `buf`/`c->data` directly (crossjumped,
-  so the first call's address stays out of the cse'd one); the data arm `short dl; char *d;` assigned in the test;
-  the basic arm ending in its own `return ret;`. Left: sched2 in the first store group. The original issues out.size
-  and out.pos (`add #-2,r1`, postreload's move2add, so out.pos follows out.size in the source) before any of the
-  in-field address setups, as if a barrier or block boundary sat after out.pos; `out.size, out.data, out.pos, ...`
-  (out/wip/unpark-hp16/sml_SetCredData_movetoadd.c, 11) gets the `add #-2` but interleaves the setups. Store-order
-  sweeps of all three groups (out.size first), an inline for the in-buffer stores (21) and an empty volatile asm
-  after out.pos (9-11) do not reach it; out.pos before out.data gives the malloc result's r0 to `ret`.
-  Earlier: the basic-auth arm returns
-  through r1 (`ret` copied to r0 at one exit) while the md5 and plain arms set r0 directly, and keeps the malloc
-  result in r0 for `out.data`. A `ret` variable, a static (inline) helper for the basic arm and store orders tried.
-  Rescored (unpark-pss-b8): appended to the current sml_auth.c it is 63 of 268 aligned lines.
-  Retry (unpark-pss-b9, out/wip/unpark-pss-b9/scd_d.c, 59): the arms as `if (basic) {...} else if (md5 || mac)
-  {...} else {...}` with one `return ret;` at the end (the md5 and data arms keep their own `return`s) gives the
-  original's `ret` in r1 and the shared exit. Left: the original keeps `&in.len` (r14+8) and `&in.size` (r14+12) in
-  r9/r10 and sml_b64Encode in r11 (n's register) across the three encode calls; ours stores `in.len` through
-  `mov #8,r0; @(r0,r14)`. Inline helpers for either arm are worse (105-114).
-  Retry (unpark-pss-b10): every HImode field store gets its own address pseudo at expand and cse shares them, so
-  `&in.len` is a pseudo (4 refs over 56 insns) that loses global allocation: ours gives sml_b64Encode's address r10
-  and `n` r11 apart, the original shares r11 between `n` (dead after the first stores) and the encode address and so
-  has a register left for `&in.len`. A function-pointer local for the encode calls (set at each point before the
-  first call), an asm use of `&in.len`, `in.len = in.size = n` chains and a pair-move sweep of the arm's 22
-  statements (window 4) don't give it.
-  Round hp21 (out/wip/unpark-hp21/sml_SetCredData_barrier.c, 15 halfwords; the movetoadd draft is 14): the
-  original's `mov r14,r1; add #32; mov.w; add #-2; mov.w` runs with nothing paired, so a sched2 barrier sits after
-  out.pos. `out.size, out.pos, __asm__ volatile ("" : "+r" (p)), out.data = p, ...` (`c->out = p = malloc`) gives
-  that whole run, the late out.data store, `ret` in r1 and r12 as the zero: the in-out operand gives the malloc
-  pseudo the extra ref it needs to outrank `ret` for r0 (plain `asm volatile ("")` there is 137; an input-only
-  operand flushes cse, 131). Left: the post-barrier block issues the `c->user` load with `add #12,r10` where the
-  original issues it a cycle later with `add #8,r9`. The asm owns its whole cycle, so the original's barrier was
-  probably a note barrier on a real insn (loop notes: `for (;;) { ...; break; }` or `while (0) {}` there drop cse's
-  r12 zero, 58-214). Permutations of the six post-barrier statements, chained `in.len = in.size = n` /
-  `in.pos = out.len = 0` forms, a second non-volatile `"+r" (p)` asm anywhere in the block (5040), the barrier
-  between out.size and out.pos, and `volatile struct sml_buf out` (19-204) stay at 15 or more.
 
 - 08048b0c is a PLT-style jump stub, not C.
