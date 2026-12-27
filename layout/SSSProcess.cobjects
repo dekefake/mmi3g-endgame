@@ -228,6 +228,7 @@
 08060b8c src/SSSProcess/prompter/prompt_GetVersion.c
 08060de0 src/SSSProcess/prompter/cbprompter_PreAMXModeSwitch.c
 08060ef4 src/SSSProcess/prompter/prompter_StartPrompt.c
+08061094 src/SSSProcess/prompter/prompter_GetAction.c
 080615f0 src/SSSProcess/prompter/prompter_GetDisplayText.c
 08061880 src/SSSProcess/prompter/playerSendErrorMsg2Router.c
 08061940 src/SSSProcess/prompter/playerPlayerDecoderInit.c
@@ -330,6 +331,7 @@
 08070c50 src/SSSProcess/verulelist/SSVERulePatternList_RemoveVEPrompt.c
 08070ce8 src/SSSProcess/verulelist/VERulePatternList_SetVERulePatternInList.c
 08070e2c src/SSSProcess/verulelist/SSVERulePatternList_Clear.c
+08070e54 src/SSSProcess/spm/ReadConfMatrix.c
 08070f58 src/SSSProcess/spm/BuildAndSendGetRecResultResp.c
 08071190 src/SSSProcess/spm/BuildAndSendSimpleResp.c
 0807134c src/SSSProcess/spm/CreateConfigMessage.c
@@ -1202,6 +1204,7 @@
 080d4924 src/SSSProcess/spellm/Spellm_Deinit.c
 080d4994 src/SSSProcess/spellm/Spellm_Init.c
 080d4b3c src/SSSProcess/TtsUtil_1851.c
+080d4f70 src/SSSProcess/spellm/Spellm_AddMatch.c
 080d5214 src/SSSProcess/spellm/Spellm_MatchWord.c
 080d93fc src/SSSProcess/spellm/Spellm_SetSpellings.c
 080d9574 src/SSSProcess/spellm/Spellm_GetSpelling.c
