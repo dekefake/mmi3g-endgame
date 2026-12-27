@@ -3398,9 +3398,6 @@ Parked:
   in `r13` and the count on the stack. Ruled out: separate locals, getters, pointer parameters, condition nesting, inheritance. Also ruled out: `used++` per octet,
   early returns, the count set before the split. The count has 3 references over 120 instructions, the address 4 over 88, so
   the count only wins with 6 or more references.
-- Parked: `08f77810` (`smsDecodeSemiOctet`: `low = *octet & 0xf0` valid up to `0xa0`, `high = *octet & 0xf` valid up to 10, value
-  `(low >> 4) + high * 10`): one instruction, the firmware loads the 10 of the multiplication again after the comparison with 10;
-  ruled out: types of all three variables, `else if`, early return, `>= 11`, ternary.
 - `08f6be34` (`CSGBrowserPayload(CValueStream &)`) runs to `08f6bebc`; its `R` range in `layout/MMI3GApplication.hnav.bodies` stops at
   `08f6be7c`. The source covers the whole function.
 - `0935fc08` (clamp a point to a radius with sine and cosine): the firmware reads the clamped point back from memory for the copy, ours keeps
@@ -3465,9 +3462,6 @@ Parked:
   - `0904454c` (`CJobTable::checkForRevoc`): the instructions agree but `r8` (`this`) and `r9` (the quantity total, later the job
     index) swap. Shared and separate indices, the order of the locals, 9 forms of the increment by `isWaitable` and the loop
     conditions of the first loop tried. Its siblings are in `most/CJobTableCheck.cc`.
-  - `09047dbc` (`CHBCentralResourceManager::handleWaitingJob`): only `r8` (the job table) and `r9` (the walked parent) swap, as
-    in `0904454c`. Loop forms, locals for the state, the manager and the parent, inline lookups and an enum switch tried. Its
-    siblings are in `most/CHBCentralResourceManager.cc`.
 
 ## Bluetooth handset, diagnosis and MOST device APIs (0x08fc0000-0x08feffff)
 
@@ -5010,8 +5004,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 ## Map name classes (0x929-0x92a, `mapviewer/`)
 
 - `0929e3ac` (`isSame`): registers of the position compare; case 4 is `isSame(position) ? 1 : id() == source.m_id`.
-- `092917f0` (`CGMapNameStreetSign`, is a place free): everything matches except the two `isFree = 0` exits of the sign loops, which the
-  firmware moves behind the first loop and we leave inside. `break`, `goto`, `return` and condition variants and all cse flags give the same.
 - `09299d94` (`CGMapNameTopTargetTMC::collect`): one store: the firmware writes `from.y` before it loads the size, we after. Ruled out:
   temporaries, `set`, compound operators, an inline helper, all cse flags.
 - `0929d1a4` (`CGMapNameIconContainer::addIcon`): instructions and order agree, but the spilled `view`, position and count pointers are

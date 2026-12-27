@@ -3,6 +3,8 @@
 #define MAPNAME_FILE "s_099ffe4c"
 #include "CGMapNameStreetSign.h"
 
+extern SGMapNamePoint *linePositions __asm__("d_09a5f2f8");
+
 CGMapNameStreetSign::CGMapNameStreetSign(SGMapStreetSignSource &source)
     : m_shape(source.m_shape), m_signs(0), m_signCount(0), m_variant(-1), m_mode(ModeNone), m_texture(0),
       m_faceScale(1), m_faceAnchor(1, 1), m_rotation(0), m_style(0)
@@ -193,4 +195,53 @@ int CGMapNameStreetSign::indexOf(const SGMapNamePoint &from, const SGMapNamePoin
         index++;
     }
     return found;
+}
+
+int CGMapNameStreetSign::isPlaceFree(CGMapNameContext *view, const SGMapNamePoint &position, const SGMapNamePoint &screenPosition,
+                                     const SGMapNamePoint &distance)
+{
+    int isFree = 1;
+    SGMapStreetSign *sign = m_signs;
+    if (m_mode == ModeFace) {
+        SGMapNamePoint buffer(&position);
+        view->toBuffer(buffer);
+        while (sign) {
+            if (sign->m_tile) {
+                SGMapNamePoint other(&sign->m_geoPosition);
+                view->toBuffer(other);
+                const SGMapNamePoint &place = sign->m_bufferPosition;
+                if (buffer.x() > place.x() - distance.x() && buffer.x() < place.x() + distance.x() && buffer.y() > place.y() - distance.y()
+                    && buffer.y() < place.y() + distance.y()) {
+                    isFree = 0;
+                    break;
+                }
+            }
+            sign = sign->m_next;
+        }
+    } else {
+        while (sign) {
+            if (sign->m_tile) {
+                const SGMapNamePoint &place = sign->m_position;
+                if (screenPosition.x() > place.x() - distance.x() && screenPosition.x() < place.x() + distance.x()
+                    && screenPosition.y() > place.y() - distance.y() && screenPosition.y() < place.y() + distance.y()) {
+                    isFree = 0;
+                    break;
+                }
+            }
+            sign = sign->m_next;
+        }
+    }
+    if (isFree && (m_mode || !view->isPerspective())) {
+        int i = 1;
+        do {
+            const SGMapNamePoint &line = linePositions[i];
+            if (screenPosition.x() > line.x() - m_anchor.x() && screenPosition.x() < line.x() + m_size.width() - m_anchor.y()
+                && screenPosition.y() > line.y() - m_anchor.y() && screenPosition.y() < line.y() + m_size.height() - m_anchor.y())
+                isFree = 0;
+            i--;
+            if (i < 0)
+                break;
+        } while (isFree);
+    }
+    return isFree;
 }
