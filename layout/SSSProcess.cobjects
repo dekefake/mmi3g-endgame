@@ -1479,6 +1479,7 @@
 080ed298 src/SSSProcess/dsrservice/DSR_GetTrainingParams.c
 080ed6d0 src/SSSProcess/dsrservice/DSR_SetTrainingParams.c
 080edc90 src/SSSProcess/dsrservice/SSDsr_SetVersionListsInRespGCFStruct.c
+080ee0cc src/SSSProcess/dsrservice/DSR_GetVersion.c
 080ee3b8 src/SSSProcess/dsrservice/SSDsr_SetCheckDSRStrListsInRespGCFStruct.c
 080ee68c src/SSSProcess/dsrservice/DSR_CheckDSR.c
 080eeacc src/SSSProcess/dsrservice/DSR_SetInfoMessage.c

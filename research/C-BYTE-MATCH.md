@@ -14725,3 +14725,8 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   other error code uninitialised. A `void *` for one of the address-taken locals moved the last store (`prompterInit`, 48 to 0).
 - An empty string that is loaded at each call although a callee-saved register is free: `const char *empty = "";` next to the other constants at the top
   of the block, used for all of them (`DsrF_Initialize`, 17 to 0 after five parked rounds).
+- **cse's path ends one or more jumps earlier in the firmware (an address or a copy known in ours is loaded again)**: a null check on a helper's parameter that
+  the caller already proved (`else if (info == 0) ret = 3;`) uses up one of the ten path entries and folds in the first cse pass. It only helps with
+  `-fno-rerun-cse-after-loop`, since the second pass no longer sees it. The arms tell the place: which arm's join still knows the copy gives the
+  guard it belongs to (`DSR_GetVersion`, 242 to 0; the arms with the check first gave 1). Also check the prototypes: a call with `nop` in its slot
+  has no argument.
