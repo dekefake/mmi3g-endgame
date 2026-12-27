@@ -13597,3 +13597,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `tst; mov r1,r0; subc r1,r0` in the cases. The `switch` default then leaves through `goto end; ... end: return status;`
   with `status = -1` set ahead of the `switch`: a plain `return -1` there skips the sign extension of the shared exit.
 - An index loop that jumps to its bottom test is `goto test; do { ...; skip--; test:; } while (skip);`.
+- A function whose instructions match but whose prologue or stores are scheduled differently may be built with strict aliasing: drop
+  `-fno-strict-aliasing` for its file (float stores no longer hold back the saves of `pr` and the frame pointer).

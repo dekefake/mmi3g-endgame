@@ -3871,10 +3871,9 @@ Parked functions, with the best attempt and what was ruled out:
 - Parked in `CGMapJVView`: `080c1884` (`createJunctions`: same structure; the tile and scene addresses are spilled differently,
   `(m_tiles + i)->` comes nearest).
 - Parked in the 3D segments: `080c5704` (`CG3dPolyline::draw`: the original walks `this` with `@r1+` over the vertices and the
-  amount and passes a second copy of it), `080c3c08` (`CG3dJVSymbolicTurn::calculate`: only the prologue is scheduled
-  differently), `080c6aa0` (`CG3dJVSymbolicDoubleExit` constructor: the base address of the members behind `m_tunnel` is in r2,
+  amount and passes a second copy of it), `080c6aa0` (`CG3dJVSymbolicDoubleExit` constructor: the base address of the members behind `m_tunnel` is in r2,
   ours in r1) and `080cbd7c` (`CG3dJVSymbolicFork::drawBorder`: colour and amount addresses swap r9 and r10). Ruled out:
-  argument and member orders, local copies, helpers.
+  argument and member orders, local copies, helpers. `CG3dJVSymbolicTurn::calculate` needed strict aliasing.
 - Parked: `0905afd8` (TMC stream writer `CSPHTmcSAStream`: the destructor and string-writer addresses stay in different callee-saved
   registers; nested tests, scopes, list references, loop forms and flags tried, best 581 differing diff lines).
 - `090f0014` in the bodies layout is not a function start: it is the second part of `090efe5c` (`090efe5c-090effac` and
