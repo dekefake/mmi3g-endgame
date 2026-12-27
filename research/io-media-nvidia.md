@@ -1743,8 +1743,6 @@ they wait for a separate agent with a fresh approach.
 - The inlined NvTrace getter matches without `__builtin_expect` on its guard; error checks then want
   `__builtin_expect(r < 0, 1)`. `if ((unsigned)r >> 31) return r;` gives `cmp/pz` first and `shld #-31` later. A
   `std::vector` member explains a ctor's `add #-4,r15`; `FUN_0819dc00` needs its 64-bit offset as two ints.
-- Large SjLj left in asm: `FUN_08199120`,
-  `FUN_0819a440`, `FUN_0819b8e0`, `FUN_0819be60`, `FUN_0819cda0`, `FUN_0819de60`, `FUN_0819fc40`/`FUN_0819ffa0`.
 
 ## Transport stream parser and descriptor parser (0x81a5960 on)
 

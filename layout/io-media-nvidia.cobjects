@@ -1640,11 +1640,15 @@
 0819a880 src/io-media-nvidia/nv_file_dir_dtor.cc .gcc_except_table=0837d1e8
 0819b8e0 src/io-media-nvidia/nv_file_dir_set_root.cc .gcc_except_table=0837d23f
 0819bba0 src/io-media-nvidia/nv_file_dir_ops.cc
+0819be60 src/io-media-nvidia/nv_file_dir_info.cc .gcc_except_table=0837d248
 0819cb20 src/io-media-nvidia/nv_file_dir_read.cc
+0819cda0 src/io-media-nvidia/nv_file_dir_open.cc .gcc_except_table=0837d27c
 0819d680 src/io-media-nvidia/nv_file_dir_tcf.cc
 0819d760 src/io-media-nvidia/nv_sector_file_dtor.cc .gcc_except_table=0837d2b0
 0819dba0 src/io-media-nvidia/nv_sector_file.cc
+0819de60 src/io-media-nvidia/nv_sector_file_prepare.cc .gcc_except_table=0837d2d0
 0819fc00 src/io-media-nvidia/nv_sector_list.cc
+0819fc40 src/io-media-nvidia/nv_cdisc_ctor.cc .gcc_except_table=0837d340
 081a0300 src/io-media-nvidia/nv_dsp_thread_dtor.cc .gcc_except_table=0837d358
 081a0900 src/io-media-nvidia/nv_msg_cmds.cc
 081a09e0 src/io-media-nvidia/nv_cmdq_post.cc .gcc_except_table=0837d382
