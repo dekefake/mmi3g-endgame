@@ -3407,17 +3407,10 @@ Parked:
 - Parked:
   - `09027a74` (`errorMemoryUpdate`): the original evaluates `connected == 0` first and the zero extension of the first
     parameter between the zone store and the sign extension; 25 forms of the block and of the parameter types.
-  - `09027d74` (`logTelHfpCallDrop`): one instruction left, the first `data[0] = 0` has its own `mov #0,r1`, ours shares the
-    zero of the later terminators; pointers, `unsigned char` and locals for it tried.
-  - `090284e4` (`logSmsError`): `r8`, `r9` and `r12` rotate and ours spills one more parameter; 36 forms of the text pointer.
   - `09028df8` (`CGIrcFileContents` constructor): only the registers of the descriptor, size and count rotate.
-  - `0902909c` (`CGIrcFileIOStream::open`): the exits of the first `creat` retry loop.
   - `0903b628` (`CGAllocLogDevCtrl::processExtAllocateResult`): `r8` and `r11` swap, the original takes the address of the
     channel list before `allocateDone`; aliases of list and payload, inline values and 24 local types tried. Its siblings are
     in `most/CGAllocLogDevCtrlResult.cc`.
-  - `0904454c` (`CJobTable::checkForRevoc`): the instructions agree but `r8` (`this`) and `r9` (the quantity total, later the job
-    index) swap. Shared and separate indices, the order of the locals, 9 forms of the increment by `isWaitable` and the loop
-    conditions of the first loop tried. Its siblings are in `most/CJobTableCheck.cc`.
 
 ## Bluetooth handset, diagnosis and MOST device APIs (0x08fc0000-0x08feffff)
 
@@ -4889,8 +4882,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0929e3ac` (`isSame`): registers of the position compare; case 4 is `isSame(position) ? 1 : id() == source.m_id`.
 - `09299d94` (`CGMapNameTopTargetTMC::collect`): one store: the firmware writes `from.y` before it loads the size, we after. Ruled out:
   temporaries, `set`, compound operators, an inline helper, all cse flags.
-- `0929d1a4` (`CGMapNameIconContainer::addIcon`): instructions and order agree, but the spilled `view`, position and count pointers are
-  reloaded into other registers. Ruled out: `const` parameters, copy forms of the position, all cse flags.
 - `09292d3c` (`CGMapNameStreetSign::updateBounds`): the loop pointer and the loaded coordinate swap registers.
   Ruled out: loop forms, accessors, references, negated comparisons, declaration orders.
 - `0929ad4c` (`CGMapNameIconWithText::move`): `r1` and `r2` are swapped in the offset index. Ruled out: references,
@@ -4898,12 +4889,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0929aedc` (`CGMapNameIconWithText::textRect`): the loop index is set up before the prologue ends and lives in `r6`,
   the union rectangle's origin is built below its size on the stack. Ruled out: `left`/`top`/`width`/`height` locals
   with named or temporary rectangles in both arms, a `while` loop.
-- `0929c68c` (`CGMapNameIconContainer::release`): the original forms `&m_target` again for the face test, two
-  instructions more. With `-fno-cse-follow-jumps -fno-cse-skip-blocks -fno-gcse -fno-optimize-sibling-calls` (which
-  match the other `release` functions) 12 differ. Ruled out: `switch`, `do`/`while (0)`, an inline for the face.
-- `0929bf7c` (`CGMapNameIconContainer::createIcon`): the null check of `new` and the one before the initialisation are
-  one test in the original, and `m_state` is 0 by `clrt; movt`. Ruled out: early returns, assignment in the condition,
-  a second local.
 - `0929496c` (`CGMapNameLine::releaseImages`): the letter index and the address of the centre point swap `r11` and
   `r12`, and the test of the target fills its delay slot in the original. Ruled out: index types and scopes, a named
   target or rectangle, the centre built by `set()`, assignment or locals, `goto` and `continue` exits.
@@ -4912,10 +4897,10 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `092ae0c8` (`CGFaceRenderer::drawShadow`): the original keeps the address of the rotation matrix in a register and reloads the address of
   the matrix product function at each call, ours does it the other way round, which costs four bytes of frame. Ruled out: rotation as member or
   reference, named or temporary corners, assigned or constructed window positions, all single flags.
-- `0929194c`, `09291c98`, `09292ee0` (`CGMapNameStreetSign`: `placeSign`, `placeOnElement`, `placeFirst`): the code is complete, the reload registers
-  rotate differently (r3/r2 for our r2/r1) and the incoming arguments are stored in another order. With `-freorder-blocks
-  -fno-guess-branch-probability` the bodies match, but the early exits and one delay slot move, so the original has another block order before
-  register allocation. Ruled out: early return or nested tests, const parameters, index and element types, `goto` out of the loop, every single flag.
+- `0929194c`, `09291c98` (`CGMapNameStreetSign`: `placeSign`, `placeOnElement`): the instructions agree (362 and 450), the reload registers
+  rotate from the parameter stores on: the firmware never reloads through `r5`/`r6` in `placeOnElement`. Its sibling `placeFirst` matches in
+  `CGMapNameStreetSign_place.cc`. Shapes that are right: inline `isOnScreen` with `-right < 0 && -bottom < 0`, an inline collision check with the
+  anchor and size as references, `isPlaced` declared before the tile. Ruled out: `const` on every parameter.
 - `092aa284` (`CG3DGLModel::updateOutlines`): everything matches except the two copies of an edge's end points: ours keep their frame
   addresses in `r8`/`r9` across both branches, the firmware keeps `removeOutline` there and forms the addresses at each use. Ruled out:
   a struct, an array, references, by-value helpers, temporaries, scopes, all cse flags.
@@ -4928,8 +4913,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## POI texts and intersection zoom (0x8f28000-0x8f2ffff, `lwt/`, `nav/CGraIZ*`)
 
-- `08f28c30` (`CLocationItemReader::read`): the registers of the kind and the description swap (`r7`/`r3`) and `m_kind` is
-  stored with the offset in `r1`. Ruled out: int, short, const and reference kinds, setter helpers, a pointer local.
 - `08f28b38` (`LocationDescriptionTransformer::calcRefineByInclusion`): the firmware keeps the byte offset of the entry on the
   stack and adds the list base at each use, ours reduces to pointers. Ruled out: accessor, index, entry reference, 14 flag sets.
 - `08f2dfb4` (`CGraIZManDescGenerator::buildPointChunk`): only the loop index (`r12`) and the address of `putShort` (`r13`) swap.
