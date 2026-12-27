@@ -14549,3 +14549,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **A float constant is loaded from the pool again although a register still holds it**, while addresses around it stay shared: the
   source converts a 64-bit integer (`long long unit = 1; … (float)unit - ratio * ratio`). Cse folds the conversion to the constant but
   does not look for a register with that value; `int`, `double` and `float` constants are folded earlier and shared (`CG25DRenderer::setCamera`).
+- An address (`this + K`, `sp + K`) computed again after a short `if (x) call();` where ours keeps it: cse followed the path
+  around the block. `-fno-cse-skip-blocks` as a trial shows it. A second jump to the label after the block ends the path:
+  a second test of the same value (`if (x) a(); else if (!x) ...;`) that is folded away later. What is still shared
+  after the block was in a variable (a reference) before it.
+- Two locals with swapped stack slots of which the first is the argument of the second's constructor: declare the second first and
+  fill it by a call.

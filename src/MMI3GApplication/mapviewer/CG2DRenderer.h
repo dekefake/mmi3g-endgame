@@ -126,6 +126,7 @@ public:
     void renderGroups(const CScreenRect &area, const CGGRCancelFlag &cancelFlag);
     void renderGroupsWithoutRedraw(const CG3DRectangleSet &areas, const CHBList<CGGRImageInstanceGroup *> &groups);
     int renderOverlapped(CGGRImageInstanceGroup *group, int kind, const CScreenRect &area, CG3DRectangleSet &areas);
+    void prepareNamingTiles(const CGGRTileList &tiles, const CScreenRect &area, int &visibleCount);
     void doNaming(const CGGRTileList &tiles, SGGRRenderOptions &options, const CScreenRect &area) __asm__("FUN_09316e78");
     unsigned checkCoverage(const SGPolygonTile *const *tiles, unsigned count) __asm__("FUN_093147e8");
     void includeTile(CGGRTile *tile, CG3DRectangle &area) const;
