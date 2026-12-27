@@ -640,6 +640,8 @@ they wait for a separate agent with a fresh approach.
   `r.size` before `rect.pos`, with width and height in r11/r13. Ruled out: every order of the five rect statements, set/point/size helpers and
   constructors, field types of `NvPoint` and `direct`, callee return types. Also 1,000 forms with `rp`/`this->rect` per access, the copy as
   `operator=` or a setter, union rect; assigning `r.size` before `rp->pos` gives r11/r13 (45) but `rp->pos` is then stored after the reload.
+  Also ruled out: the point and size as separate `NvPoint`/`NvSize` locals or constructor temporaries, with by-value, reference or copy-constructor
+  setters (188 at best), and 2,880 mixes of statement order, copy form, `w`/`h` source, point type and rect access (8 at best).
   Matched 792/800 halfwords (lines 1..144 and 159..800 byte-identical): four separate `if (__builtin_expect(..., 0)) return 0x8000000f;`,
   plain `if (nv_trace_guard == 0)`, `if / else if` chains for both `c->monitor` blocks, `CNvmRenderManager::SetOutput` with virtual
   `NvRenderIf::create(..., c->direct ? this : 0, c->direct == 0, rp->size.w, rp->size.h, &info)` (cast after ternary gives the null-safe
