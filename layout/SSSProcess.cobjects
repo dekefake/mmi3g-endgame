@@ -1005,6 +1005,7 @@
 080b21d8 src/SSSProcess/starrec/Search_TakeError.c
 080b2224 src/SSSProcess/starrec/SearchTask_Create.c
 080b2328 src/SSSProcess/starrec/SearchTask_MarkRecords.c
+080b239c src/SSSProcess/starrec/Search_Run.c
 080b2478 src/SSSProcess/starrec/seg_RingNext.c
 080b24b0 src/SSSProcess/starrec/seg_RingPrev.c
 080b24dc src/SSSProcess/EncoderWbe11_1586.c
@@ -1364,6 +1365,7 @@
 080e1938 src/SSSProcess/stts/Player_Find.c
 080e1a20 src/SSSProcess/stts/Player_FreeItem.c
 080e1af0 src/SSSProcess/stts/SttsWave_SkipToEnd.c
+080e1b48 src/SSSProcess/stts/Svox_LoadLingware.c
 080e22e0 src/SSSProcess/stts/Player_Release.c
 080e2374 src/SSSProcess/stts/Svox_Close.c
 080e2530 src/SSSProcess/stts/Svox_Open.c
@@ -1380,6 +1382,7 @@
 080e2fe0 src/SSSProcess/stts/Svox_SynthToFile.c
 080e30f4 src/SSSProcess/stts/Svox_AddDecoder.c
 080e3208 src/SSSProcess/stts/Svox_OutputCallback.c
+080e322c src/SSSProcess/stts/STTS_PlayFile.c
 080e35f8 src/SSSProcess/stts/Player_GetVoiceState.c
 080e3754 src/SSSProcess/ExportChannel_ReadF24.c
 080e377c src/SSSProcess/stts/Tag_AppendPhoneme.c

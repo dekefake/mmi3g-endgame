@@ -14711,3 +14711,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   - A comparison against the wrong one of two variables just set to 0: cse compares with the one that lives longer, so the
     other is a separate, shorter-lived variable.
   - Last loop off only in reload registers: write the constant in two steps (`term = n * 7 + 512; n = (term + 4) >> 3;`), combine folds it.
+- **A parameter that comes on the stack ranks too low in global allocation**: it has a `REG_EQUIV` memory note, so local-alloc doubles its live
+  length. A local copy (`struct Stts *stts = handle;`) is not doubled and passes the variables of the inlined helpers (`STTS_PlayFile`,
+  `r9`/`r10`/`r11` rotated for six rounds, 36 lines to 2).
+- **A zero built in `r0` (stored to an address-taken local, or compared in a loop guard) where ours has `r1` or reuses another zero**: a variable that
+  later takes a call result was set to 0 just before it (`int n = 0; int value = 0; n = strlen(file);`, `r = 0; fill(...); r = parse(...);`). It ranks before
+  the other zeros for cse because it is used last (`Svox_LoadLingware`, `Search_Run`, both to 0 at once).
+- Three zero stores with the zero in the wrong scratch register: look at the member types. A pointer member next to two `int` ones changes the schedule
+  and the register (`STTS_PlayFile`).
