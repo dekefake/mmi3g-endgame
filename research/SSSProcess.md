@@ -42,7 +42,7 @@ firmware file plus the C objects in `layout/SSSProcess.cobjects`.
 
 About 250 functions outside this list are still in asm and untried (`out/build-hnav/SSSProcess/asm`): most of the
 recognition service handlers (`080e963c`-`080f1aa4`), speech output (`080dab34`-`080e442c`), the StarRec session and
-lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`080cbd60`-`080cca24`, `080d19f8`-`080d9d70`).
+lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`080d19f8`-`080d9d70`).
 
 - `GcfGdmData_Create` (`0804dd7c`, malloc 80, mutex, params, timer, pending list): ahead of its own failure
   blocks the original keeps `*out` (known zero), `d` and the `MutexInit` result in r10, r9 and r8 and loads the
@@ -54,9 +54,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   Early returns with one `err` assigned by all three init calls are closest (23 aligned lines, exact size): only the zeros after
   `TimerInit` (ours `r0`, copied to r8) and the placement of the last cleanup differ. No help there: `err` for some of the calls only,
   an inlined list or timer helper, the success path nested, a shared `fail` label, `err |=`.
-- `Voices_Score` (`080cca24`): first draft only, 2168 of 2200 bytes, 533 aligned lines differ. It inlines the scoring of all voices
-  (diagonal, wide and matrix dot products, rounding shifts) and of a single voice, the latter in a `do`/`while` over the voice list
-  that keeps the best one. No register work was done.
 - `sRecorder_Thread` (08087ccc): the code shape matches, register allocation does not. The original keeps the main
   `rec` in a stack slot (`@(28,r14)`) and gives r12/r13 to `pause`/`blocks` of the inlined `sRecorder_SegInit`; ours
   gives r12 to `rec` (65 refs, live over the whole function) and spills `blocks`. Settled: `if (param == 0)` passes

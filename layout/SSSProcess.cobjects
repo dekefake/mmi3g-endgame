@@ -1167,6 +1167,7 @@
 080cc6a4 src/SSSProcess/starrec/Matrix_Distance.c
 080cc8ae src/SSSProcess/starrec/Candidates_GetBest.c
 080cc964 src/SSSProcess/starrec/LogProbs_Normalize.c
+080cca24 src/SSSProcess/starrec/Voices_Score.c
 080cd2bc src/SSSProcess/starrec/Tts_GetMemSize.c
 080cd2d4 src/SSSProcess/starrec/Tts_GetHeapSize.c
 080cd2ec src/SSSProcess/starrec/Tts_GetHandle.c

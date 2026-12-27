@@ -14384,3 +14384,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
     `lo + 1 < hi` for `hi - lo > 1` and `max = lo * 2;` ahead of `limit = (hi + lo) / 2` give the same code with one reload more or less.
   - `x = c; if (x) x = a[i];` leaves `movt` in the slot where `c ? a[i] : 0` leaves a `mov #0` or a second copy of the tail.
   - Frame slots follow declaration order: a slot on the wrong side of a macro's temporary means the variable is declared after the macro.
+- `Voices_Score` (2200 bytes, 600 differing lines to none in an hour), a loop-heavy function with a complete but unmatched draft:
+  - Pointers loaded after the loop guard are reduced `ids[i]` / `ids[count]`; a pointer variable is loaded ahead of the guard. Settle that first.
+  - Then name every use of a scratch variable separately and hill-climb over which uses share one variable, the declaration order and
+    a few written alternatives per statement, scored by differing lines plus differing lines with registers masked. A minute (4000 compiles)
+    per round, reading the aligned difference between rounds for the next structural fix. Two uses that hold the same register in the
+    original start as one variable. Do not forbid sharing across `sum = scores[i] += sum << n`.
