@@ -2,8 +2,8 @@
 
 StarRec support library (`usr/lib/libtools.so`): linked lists, strings and character set conversion, the uio
 reader/writer, SML/SCF/TEF stream formats, the ANS decoder and zlib 1.2.2. `make libtools hnav` is byte identical; zlib
-is built from its source, the rest from C except the functions listed under Parked, which are asm generated from the
-firmware file.
+is built from its source, the rest from C except `PDI_ParseLines` (`layout/libtools.park`); the data no C object owns is asm generated
+from the firmware file.
 
 - Link: `crti crtbegin <units/objects> libpal_core.so libm.so.2 libasound.so.2 libsocket.so.2 libgcc.a libc.so.2
   crtend crtn`, ld 2.16.1 `-z now -z nocombreloc`, version script exporting the 513 functions as `VERSION`,
