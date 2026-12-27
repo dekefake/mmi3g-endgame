@@ -3581,9 +3581,6 @@ Parked functions, with the best attempt and what was ruled out:
   `getETC_CountryAbbreviation` a plain `int` read of the state. Ruled out: getter forms (value, reference, pointer first,
   copied state, 38), dead conditionals and `while (0)` at each statement and inside the getter, the shared proxy with every
   other call and with 30 getter forms.
-- Parked: `08147a8c` (`CGNavAppLISM::onMultiCriteriaData`, 1520 bytes): the original spills `this + 188` and keeps the address
-  of the second unique characters in r13, its frame is 4 bytes larger. The statements agree. Ruled out: an inline function for
-  the loop condition, `const` locals, the ways to combine the two full match flags.
 
 ## Navigation core services (0x81e0000-0x81fffff, `nav/CSNC*Impl*`, `nav/CNav*From*`)
 
@@ -3762,8 +3759,12 @@ Parked functions, each complete in logic; the differences are what is left after
   and exit forms ruled out).
 - Parked: `08c949d4` (`CGGdbController::close`: same instructions, the index and the database's address swap r9 and r10; index types,
   references, pointers, loop forms and an expanded reset ruled out).
-- Parked in the Lit classes: `08c9e8ec` (extended element information task: the container reference's address is shared between the test
-  and the destructor, ours shares the address behind it; aliases, inline checks and cse/gcse flags ruled out), `08c9fef4` (terrain
+- Parked in the Lit classes: `08c9e8ec` (extended element information task: 663 of 664 instructions, 26 lines left, all from one register: the
+  container's address, set in the block that tests it, gets r13 in the firmware up to the destructor; ours gives r13 to the address of
+  `m_elementIndex`, which the test and `case 3` share, and builds the container's address at each use. In global-alloc the container's address
+  has 3 references and a doubled live length, 4 references would win. Shapes that hold: `(tile == 0) & (element <= 0)`, `while (index && (isOutside(..) ||
+  getTile(index) > tile)) index--;`, an inline `int isOutside(unsigned index, const SGLitContainerData *data)`, `if (!read(..)) isOk = false;`. Ruled
+  out: aliases by reference or pointer, inline forms of the test and of the data access, forms of `case 3`, single flags), `08c9fef4` (terrain
   header: the 64-bit size 4 is loaded at each use, ours once at the start; `if` nesting, `&&` chains, inline readers ruled out).
 
 ## IsDb library: route objects and lit search (0x8cb0000-0x8cdffff, `isdb/`)

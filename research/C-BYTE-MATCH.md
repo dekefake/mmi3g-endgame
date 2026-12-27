@@ -15233,6 +15233,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A default value chosen by a flag**: `flag ? values[4] / n : 0.0f` as an argument recomputes the address of `values` in each arm and after it;
   a local set to the default and overwritten under `if` lets gcse share the base over the join.
 - **`&&` of two comparisons in a loop condition** converts to `bool` and leaves an `extu.b`; `(a < n) & (b <= m)` has the same branch without it.
+  With temporaries that have destructors, `while ((a != s.end() && *a == *b) != 0)` gives the bare `tst`.
 - **`movt`, `movt`, `or`/`and` and a bare `tst` without `extu.b`** in a condition: the test sits in an inline helper that returns `int`
   (`static inline int isOutside(int sum) { return sum >= -150 || sum <= -230; }`). Written in the `if` itself, the result is a `bool` and
   gets the `extu.b`.
@@ -15242,3 +15243,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Results stored to a struct and also kept in spill slots for a later call** (a division's `long long` in 8 bytes): the helper writes through
   an out parameter (`toPrecise(from, precise)`) member by member. A helper that returns the struct copies it whole, and cse no longer knows
   the members.
+- **`first || second` on two `int` locals tested with two branches instead of `or`**: `fold` merges the two tests when both are plain operands;
+  an inline helper (`static inline int isEither(const int &first, const int &second)`) keeps them apart.
