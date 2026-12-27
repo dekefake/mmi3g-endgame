@@ -15008,3 +15008,15 @@ form. A pointer parameter that is reloaded once for two struct assignments is `T
 - **Two call-saved registers swapped by a near tie of `floor(log2(refs)) * refs / live length`**: print both lengths from the `lreg` dump for every variant, not only
   the difference of the output. Most rewrites leave them alone, and the numbers show at once which place counts for one register and not for the other. A
   value set twice with a constant start counts double, so one more instruction in the loop (an empty `__asm__ ("");`) tips it (`updateWayPoints`, 11 to 0).
+- **A `bra` over a block that only a later branch reaches** (a loop's `return -2` placed near the function entry): loop.c moved the
+  block behind the last barrier before the loop, and that barrier belongs to a jump that would normally be deleted. A label in the
+  arm of a check that folds away (`if (stop != 0) { fail: return -2; }`, later `goto fail`) keeps both (`PDI_ParseLines`).
+- **An early exit reached by several short branches that loads the return value and does `braf`** can be the stub of an out-of-range
+  branch: the source then nests the body or jumps to the end, and has no `return` there (`PDI_ParseLines`).
+- **A variable that must lose its register although all its references are right**: look for a path on which it is still live, not for
+  fewer references. An `else if` where the draft has `else` leaves a path that skips the assignment, so the variable is live over the
+  whole loop top and its global priority drops (`ret` in `PDI_ParseLines`, 2367 to 896).
+- **An inline helper's result variable in the wrong call-saved register**: each exit written `ret = x; break;` adds a reference, each
+  `return x;` adds none. Mix the two per exit until the priority falls between its neighbours' (`PDI_NextParam`).
+- **Count the references a register needs**: a shortfall can mean the source repeats statements in each arm, which crossjumping merges
+  later. Fix those first, then sweep the parameter orders of the inline helpers again; the natural order usually wins once the body is right.

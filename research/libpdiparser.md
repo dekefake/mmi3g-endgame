@@ -58,6 +58,35 @@
 
 ## Parked
 
+- `PDI_ParseLines`, state of 2026-12-27: 4813 of 4848 instruction lines agree (constants of branch distances and jump
+  tables included), 4849 lines in ours, natural code without a register variable or `asm`. The older notes below lead
+  up to it; where they disagree with the draft (parameter orders of the helpers, the `r13` pin), the draft is right.
+  What the last step needed:
+  - All three `room` blocks are `room = 0x200; rawlen = PDI_DataLen(ctx->name, room); room -= rawlen;`. They fit only
+    when `ret` is live across the scan at the top of the loop: its priority then falls from 2367 to about 900, it
+    spills to slot 40 and `r13` goes to `dst` and the short-lived values.
+  - The inline helpers take `(p, n, ...)` or `(buf, fill, ...)` first and `pos, len` late, each `text` before its `textlen`.
+  - The body is nested in the argument checks. The exit at `0x24f6` is the stub of an out-of-range branch, not a source
+    `return`. The `return -2` after `PDI_NewNode` sits behind the `bra` at `0x24fe` because its label is inside a check
+    on `stop` that folds away (`buf = bf; if (stop != 0) { fail: return -2; }`, the later test is `goto fail`). The
+    label keeps the block, so the jump over it survives.
+  Open, by size:
+  - The test behind `ret`'s long life. The draft has `else if (stop == 0)` after the `r < 0` arm, which costs a
+    `tst`/`bf` at `0x3eae` that the original lacks. The original's test must exist at the first life analysis and be
+    gone afterwards. No effect on `ret` (cse folds it first): `r >= 0`, `!(r < 0)`, `r >= 0 || r < 0`, `(r | 1) != 0`,
+    `ret` set through `?:`, `switch` or a third `else if`, and every loop form tried. Keeps `ret` live but leaves
+    code: `(r >> 31) == 0`, `r <= 2`, `*tok != NULL`, `ctx != NULL`, a second `if (r >= 0)` after a dead assignment.
+  - `0x4020`-`0x4036`: `first = 1`, `grouplen` and `ret` are scheduled differently; the order of the three statements
+    and comparing with `ret`, `first` or `add` instead of 1 change nothing.
+  - `0x3d56`-`0x3d76`: `ScanQpFold` returns 1 and 0 through `r1` (so `0x3b58` has its own `mov #0,r0`); a local `r` with
+    `return r`, with a shared `out:` label or set in both end arms gives the same code as `return 1`.
+  - `0x3904`, `0x3998`: `NextParam` has one direct `return 0` and two `break`s; with all three as `break`, `ret` has too many
+    references and leaves `r8`.
+  - One moved instruction each: `0x302c`, `0x3758` (all orders of the five stores tried), `0x3b7a`, `0x3d00`, `0x421e`,
+    `0x4570`, `0x45be`, `0x45ca` (`count = 0`), `0x45f6`, `0x4d74`.
+
+  Older notes:
+
 - `PDI_ParseLines` (4792 of 5322 halfwords): ours is 10128 bytes against 10644, with every callee called as often
   as in the original; register allocation and frame layout differ throughout, so nothing lines up. As flags for this
   function alone none of 20 tried (`-O2`, `-fomit-frame-pointer`, `-fno-*` for cse, crossjumping, scheduling,
