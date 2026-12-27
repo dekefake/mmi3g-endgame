@@ -4285,8 +4285,6 @@ Parked:
 - `08ea4b34` getExternalPoiData 8: data pointer in r7, then copied to r0; result variable and early returns ruled out.
 - `08ea9380` getChunkListText, `08ea9644` getNodeListText about 60: the inner loop stands before the outer test.
 - `08eaa03c` getPreviousTable 2: `mov #-1,r0` in a delay slot where ours has `nop`.
-- `08eaf658` loadLayerLibrary 13: inlined xac scan is right; the firmware reloads getLoadError each time and keeps
-  `&navDatabase` in r13, ours the other way round.
 - `08eb454c` unloadDestinations 12: loops are right, the address of the unload function goes through r2, ours r1; return types and
   the count getter ruled out.
 - `08eb4a54` createFreeMemory 5: `cmp/ge; bt.s; mov #1; mov #0` at the end, ours `movt`; `if`, ternary, inline getter ruled out.
