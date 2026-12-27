@@ -2692,15 +2692,6 @@ they wait for a separate agent with a fresh approach.
   (1537 instructions). `slice = -1; while (mode == 2) { ..; break; }` gives both, with 2 instructions too many elsewhere. (3) One
   more reload of `&d->sub` for `field`, from which the reload registers rotate. About 900 combinations of arm order, `?:`, test order and
   store order were compared.
-- Parked **Hard-parked.** Rounds h2, h4, h8, hp17. `park/nv_spu_render_rle.cc` (0x81f0260, 2-bit SPU RLE decoder into the interlaced bitmap): 298 of 432
-  halfwords, flow, frame and slot order match (`pos` is `int`, the rest of the counters `unsigned short`). Left: the
-  original gives the colour `c` r11 and keeps the byte index `o` in r7 with a caller-save around the `memset`; ours
-  gives `o` r14 and spills `c`, which shifts every register after. Ruled out: `c` as `int`/`unsigned char`,
-  declaration order and placement, statement order in the code split, `&&` operand order, a `run >> 2` local.
-  Swap and flip sweeps: `nv_spu_render_rle.cc` 262 to 258. hp17: the original holds `n` in r14 and `x` in r10
-  from the entry (ours r11/r14); without the `bits` launder and the expect it is 295 (253 with them). Swap and
-  move sweeps from there (declarations `x`, `w`, `row` moved down) reach 239, the draft now; the launder or the
-  expect on top of it are 243-282.
 - Parked `park/nv_h264_dblk_filter_mbaff.cc` (0x81ed680, the MBAFF twin of `nv_h264_dblk_filter_mb.cc`): six
   sections like 0x81ecee0, each with a mixed-edge part first (left edge: `e[(k & mask) == 0]` per row with
   alpha/beta from two 4-entry `int` arrays at sp0/sp16, swapped for chroma; top edge: `n` over both fields with
