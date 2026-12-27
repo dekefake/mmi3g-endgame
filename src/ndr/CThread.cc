@@ -71,6 +71,11 @@ int CThread::detach()
     return pthread_detach(mTid);
 }
 
+CThread::~CThread()
+{
+    stop(1000);
+}
+
 void CThread::stop(int timeoutMs)
 {
     if (mTid == 0)
@@ -88,11 +93,6 @@ void CThread::stop(int timeoutMs)
         ;
     mTid = 0;
     mRunnable = 0;
-}
-
-CThread::~CThread()
-{
-    stop(1000);
 }
 
 CThreadOwner::CThreadOwner()

@@ -35,13 +35,13 @@ CTrace *CTrace::instance()
     return &traceInstance;
 }
 
-CTrace::~CTrace()
-{
-}
-
 static void traceDestroy()
 {
     traceInstance.~CTrace();
+}
+
+CTrace::~CTrace()
+{
 }
 
 int CTrace::write(int id, int level, const char *fmt, va_list ap)
@@ -119,6 +119,7 @@ void traceInit()
 }
 
 void multicoreCritOutput(const char *fmt, va_list ap) __asm__("FUN_08044700");
+
 void multicoreCritOutput(const char *fmt, va_list ap)
 {
     unsigned start = getTimeMs();
@@ -127,6 +128,7 @@ void multicoreCritOutput(const char *fmt, va_list ap)
 }
 
 void multicoreErrOutput(const char *fmt, va_list ap) __asm__("FUN_08044758");
+
 void multicoreErrOutput(const char *fmt, va_list ap)
 {
     unsigned start = getTimeMs();
@@ -135,6 +137,7 @@ void multicoreErrOutput(const char *fmt, va_list ap)
 }
 
 void multicoreStdOutput(const char *fmt, va_list ap) __asm__("FUN_080447b0");
+
 void multicoreStdOutput(const char *fmt, va_list ap)
 {
     unsigned start = getTimeMs();
@@ -143,6 +146,7 @@ void multicoreStdOutput(const char *fmt, va_list ap)
 }
 
 void multicoreInfoOutput(const char *fmt, va_list ap) __asm__("FUN_08044808");
+
 void multicoreInfoOutput(const char *fmt, va_list ap)
 {
     unsigned start = getTimeMs();

@@ -58,6 +58,10 @@ inline void *operator new(unsigned, void *p) { return p; }
 
 extern template class TList<CIOSObject *>;
 
+CIOSRoot::~CIOSRoot()
+{
+    shutdown();
+}
 
 const char *CIOSRoot::className()
 {
@@ -142,17 +146,13 @@ void CIOSRoot::shutdown()
     }
 }
 
-CIOSRoot::~CIOSRoot()
-{
-    shutdown();
-}
-
 static void iosRootDestroy()
 {
     iosRoot.~CIOSRoot();
 }
 
 SortEntry &SortEntry::operator=(const SortEntry &o)
+
 {
     if (this != &o)
         memcpy(this, &o, sizeof(*this));
@@ -178,6 +178,7 @@ int sortList(TList<CIOSObject *> *l)
 }
 
 SortEntry2 &SortEntry2::operator=(const SortEntry2 &o)
+
 {
     if (this != &o)
         memcpy(this, &o, sizeof(*this));

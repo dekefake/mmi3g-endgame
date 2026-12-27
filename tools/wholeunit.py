@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Turn the -ffunction-sections assembly of a whole source into one object's assembly: the functions that have a
-FUN_xxxxxxxx address follow each other in .text, the others (constructor clones the link dropped as unused) go.
+FUN_xxxxxxxx address follow each other in .text, each aligned and padded like a section of its own, the others (constructor clones the link dropped as unused) go; this-adjusting
+thunks stay.
 Names map as in splitfuncs.py. A .gnu.linkonce.r section stays when the map gives its symbol an address and the
 unit's sections name it. Usage: wholeunit.py <in.s> <out.s> <exports> <link> <syms> [section=address ...]"""
 import re
@@ -8,6 +9,12 @@ import sys
 
 FUNC = re.compile(r"^\t?\.section\t\.(?:text|gnu\.linkonce\.t)\.([^,]+),|^\.section\t\.(FUN_[0-9a-f]{8}),")
 DATA = 0x0808AD0C
+
+
+def text_after(text, line):
+    start = text.index(line + "\n") + len(line) + 1
+    end = text.find("\n\t.section\t", start)
+    return text[start:end if end >= 0 else len(text)] + "\n"
 
 
 def main():
@@ -36,22 +43,29 @@ def main():
     text = re.sub(r"\bd_([0-9a-f]{8})\b", lambda r: imported.get(r.group(1), r.group(0)), text)
     lines = []
     funcs = []
+    ends = []
     keep = True
     for line in text.splitlines():
         m = FUNC.match(line)
         if m:
             name = m.group(1) or m.group(2)
-            keep = bool(re.match(r"FUN_[0-9a-f]{8}$", name)) or name in named.values()
+            thunk = name.startswith("_ZThn")
+            keep = thunk or bool(re.match(r"FUN_[0-9a-f]{8}$", name)) or name in named.values()
             if keep:
-                funcs.append(name)
-            line = "\t.text"
+                if not thunk:
+                    funcs.append(name)
+                body = text_after(text, line)
+                align = "\t.align 2,0" if "\t.align 2\n" in body else "\t.align 1"
+                lines += ["\t.text"] + ends + [align]
+                ends = [align]
+            continue
         elif line.startswith("\t.section\t.gnu.linkonce."):
             keep = line.split("\t")[2].split(",")[0] in given
         elif re.match(r"^\t\.(section\t|text|data|bss\b)", line):
             keep = True
         if keep and not line.startswith(("\t.ident", "\t.weak")):
             lines.append(line)
-    text = "\n".join(lines) + "\n"
+    text = "\n".join(lines + ["\t.text"] + ends) + "\n"
     defined = set(re.findall(r"^((?:FUN|d)_[0-9a-f]{8}):", text, re.M)) | set(funcs)
     with open(out, "w") as f:
         f.write(text)

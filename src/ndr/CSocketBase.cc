@@ -41,6 +41,12 @@ int CSocketBase::create()
     return ok;
 }
 
+CSocketBase::~CSocketBase()
+{
+    if (mState == 2)
+        close();
+}
+
 int CSocketBase::send(const void *buf, int len)
 {
     if ((mState != 2 || buf == 0) != 0)
@@ -68,12 +74,6 @@ void CSocketBase::close()
         mState = 3;
     }
     mMutex.unlock();
-}
-
-CSocketBase::~CSocketBase()
-{
-    if (mState == 2)
-        close();
 }
 
 int CSocketBase::receive(void *buf, int *len)
