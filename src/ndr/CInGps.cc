@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV6CInGps=0x08090218 _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1Ei=0x080484b4 _ZN6CInGpsC1EiPKcS1_ii=0x080613dc _ZN6CInGpsD1Ev=0x0806153c _ZN6CInGpsD0Ev=0x080615d0 _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActC1EiPKcS1_S1_=0x08088114 _ZN6CSeActD2Ev=0x08088148 _ZN6CSeActD1Ev=0x08088168 _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN9CGpsStateC1Ev=0x0807d570 _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 */
+/* asmtree-syms: _ZTV6CInGps=0x08090218 _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1Ei=0x080484b4 _ZN6CInGpsC1EiPKcS1_ii=0x080613dc _ZN6CInGpsD1Ev=0x0806153c _ZN6CInGpsD0Ev=0x080615d0 _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActC1EiPKcS1_S1_=0x08088114 _ZN6CSeActD2Ev=0x08088148 _ZN6CSeActD1Ev=0x08088168 _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN9CGpsStateC1Ev=0x0807d570 _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _Z41__static_initialization_and_destruction_0ii=0x08062440 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_080997bc=0x080624d8 _GLOBAL__I_d_080997bc=0x080624bc */
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -14,10 +14,10 @@
 const char *gpsDevice __asm__("d_080997bc") = "/dev/flexgps";
 CContainer *rootObject() __asm__("FUN_08048abc");
 
-extern CClassInfo inGpsClass __asm__("d_0809b524");
+int inGpsType __asm__("d_0809b528") = newType();
+CClassInfo inGpsClass __asm__("d_0809b524")("CInGPS");
 extern CClassInfo inGpsCastClass __asm__("d_0809abac");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
-extern int inGpsType __asm__("d_0809b528");
 int readErrors __asm__("d_080997c0") = 0;
 
 void sleepMs(int ms) __asm__("FUN_080822f8");
@@ -45,9 +45,6 @@ struct GpsVersion {
 
 
 
-void staticInit(int init, int prio) __asm__("FUN_08062440");
-void globalInit() __asm__("FUN_080624bc");
-void globalExit() __asm__("FUN_080624d8");
 
 const char *CInGps::className()
 {
@@ -374,24 +371,4 @@ int CInGps::update(const CValue &v, int id)
         return 1;
     }
     return CSeAct::update(v, id);
-}
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        inGpsType = newType();
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&inGpsClass, "CInGPS");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&inGpsClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

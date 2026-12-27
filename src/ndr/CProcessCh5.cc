@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops */
-/* asmtree-syms: _ZN6CValueC1Et=0x08048534 _ZTV11CProcessCh5=0x0808ef90 _ZN11CProcessCh5C1EiPKcS1_=0x0805c56c _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN6CValueC1Ev=0x08048910 _ZN11CProcessCh5D1Ev=0x0805c690 _ZN11CProcessCh5D0Ev=0x0805c6c4 _ZN10CContainerD2Ev=0x0804621c _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EjPKvi=0x08048894 _ZN6CValueC1Es=0x080485b4 */
+/* asmtree-syms: _ZN6CValueC1Et=0x08048534 _ZTV11CProcessCh5=0x0808ef90 _ZN11CProcessCh5C1EiPKcS1_=0x0805c56c _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN6CValueC1Ev=0x08048910 _ZN11CProcessCh5D1Ev=0x0805c690 _ZN11CProcessCh5D0Ev=0x0805c6c4 _ZN10CContainerD2Ev=0x0804621c _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EjPKvi=0x08048894 _ZN6CValueC1Es=0x080485b4 _Z41__static_initialization_and_destruction_0ii=0x0805ed20 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b500=0x0805eda4 _GLOBAL__I_d_0809b500=0x0805ed88 */
 #define CVALUE_IMPL
 #include <string.h>
 #include "CContainer.h"
@@ -107,7 +107,7 @@ public:
     CValue m138;
 };
 
-extern CClassInfo processCh5Class __asm__("d_0809b500");
+CClassInfo processCh5Class __asm__("d_0809b500")("CProcessCh5");
 static inline long bitSet(unsigned char v, int mask)
 {
     return (v & mask) != 0;
@@ -148,9 +148,6 @@ struct Ch5Gear {
     unsigned char gear;
 };
 
-void staticInit(int init, int prio) __asm__("FUN_0805ed20");
-void globalInit() __asm__("FUN_0805ed88");
-void globalExit() __asm__("FUN_0805eda4");
 
 const char *CProcessCh5::className()
 {
@@ -891,22 +888,4 @@ void CProcessCh5::notify(CIOSObject *src, int arg)
         m135 = src->value(-1).ucharValue();
         break;
     }
-}
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&processCh5Class, "CProcessCh5");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&processCh5Class);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb */
-/* asmtree-syms: _ZTV11CProcessGPS=0x0808e980 _ZN11CProcessGPSC1EiPKcS1_=0x0805a06c _ZN11CProcessGPSD1Ev=0x0805a0dc _ZN11CProcessGPSD0Ev=0x0805a120 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _ZGVZN11CProcessGPS11reconstructERK6CValueE7lastSec=0x0809b4ec _ZZN11CProcessGPS11reconstructERK6CValueE7lastSec=0x0809b4f4 */
+/* asmtree-syms: _ZTV11CProcessGPS=0x0808e980 _ZN11CProcessGPSC1EiPKcS1_=0x0805a06c _ZN11CProcessGPSD1Ev=0x0805a0dc _ZN11CProcessGPSD0Ev=0x0805a120 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _ZGVZN11CProcessGPS11reconstructERK6CValueE7lastSec=0x0809b4ec _ZZN11CProcessGPS11reconstructERK6CValueE7lastSec=0x0809b4f4 _Z41__static_initialization_and_destruction_0ii=0x0805abf4 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b4e8=0x0805ac78 _GLOBAL__I_d_0809b4e8=0x0805ac5c */
 #include <stdlib.h>
 #include <string.h>
 #include "CContainer.h"
@@ -106,7 +106,7 @@ public:
     NormGpsData mData;
 };
 
-extern CClassInfo processGpsClass __asm__("d_0809b4e8");
+CClassInfo processGpsClass __asm__("d_0809b4e8")("CProcessGPS");
 int gpsFixCount __asm__("d_080997a0") = 0;
 CContainer *rootObject() __asm__("FUN_08048abc");
 void checkTimeDbg(int start, int max, const char *name) __asm__("FUN_08043840");
@@ -299,26 +299,4 @@ void CProcessGPS::notify(CIOSObject *src, int arg)
     update(src->value(-1), -1);
     notifyListeners();
     clearMembers();
-}
-
-void staticInit(int init, int prio) __asm__("FUN_0805abf4");
-void globalInit() __asm__("FUN_0805ac5c");
-void globalExit() __asm__("FUN_0805ac78");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&processGpsClass, "CProcessGPS");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&processGpsClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

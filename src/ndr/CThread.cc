@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV7CThread=0x0808afc0 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN7CThreadD0Ev=0x0804416c _ZTV12CThreadOwner=0x0808afdc _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN12CThreadOwnerD1Ev=0x080441f0 _ZN12CThreadOwnerD0Ev=0x08044208 */
+/* asmtree-syms: _ZTV7CThread=0x0808afc0 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN7CThreadD0Ev=0x0804416c _ZTV12CThreadOwner=0x0808afdc _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN12CThreadOwnerD1Ev=0x080441f0 _ZN12CThreadOwnerD0Ev=0x08044208 _Z41__static_initialization_and_destruction_0ii=0x08044254 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809abe8=0x080442d8 _GLOBAL__I_d_0809abe8=0x080442bc */
 #include <errno.h>
 #include <string.h>
 #include <time.h>
@@ -7,7 +7,7 @@
 #include "CThread.h"
 #include "CIOSObject.h"
 
-extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
+CClassInfo threadOwnerClass __asm__("d_0809abe8")("CIOSObject");
 
 CThread::CThread(int prio, int policy)
 {
@@ -111,26 +111,4 @@ int CThreadOwner::threadLoops()
 pthread_t CThreadOwner::threadId()
 {
     return thread()->mTid;
-}
-
-void staticInit(int init, int prio) __asm__("FUN_08044254");
-void globalInit() __asm__("FUN_080442bc");
-void globalExit() __asm__("FUN_080442d8");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&threadOwnerClass, "CIOSObject");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&threadOwnerClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

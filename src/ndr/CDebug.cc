@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV6CDebug=0x08097c70 _ZN6CDebugC1EiPKcS1_ii=0x08089364 _ZN6CDebugD1Ev=0x0808943c _ZN6CDebugD0Ev=0x080894bc _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZZN6CDebug8instanceEvE5debug=0x080a4040 _ZGVZN6CDebug8instanceEvE5debug=0x080a4038 __tcf_0=0x08089490 */
+/* asmtree-syms: _ZTV6CDebug=0x08097c70 _ZN6CDebugC1EiPKcS1_ii=0x08089364 _ZN6CDebugD1Ev=0x0808943c _ZN6CDebugD0Ev=0x080894bc _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZZN6CDebug8instanceEvE5debug=0x080a4040 _ZGVZN6CDebug8instanceEvE5debug=0x080a4038 __tcf_0=0x08089490 _Z41__static_initialization_and_destruction_0ii=0x08089634 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_080a4034=0x080896b8 _GLOBAL__I_d_080a4034=0x0808969c */
 #include "CContainer.h"
 #include "CThread.h"
 
@@ -19,7 +19,7 @@ public:
     int mStop;
 };
 
-extern CClassInfo debugClass __asm__("d_080a4034");
+CClassInfo debugClass __asm__("d_080a4034")("CDebug");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 extern int multicoreReady __asm__("d_0809a914");
 void multicoreInit(const char *name) __asm__("FUN_0806eb68");
@@ -85,26 +85,4 @@ void CDebug::threadExit(int timeout)
 CThread *CDebug::thread()
 {
     return &mThread;
-}
-
-void staticInit(int init, int prio) __asm__("FUN_08089634");
-void globalInit() __asm__("FUN_0808969c");
-void globalExit() __asm__("FUN_080896b8");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&debugClass, "CDebug");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&debugClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

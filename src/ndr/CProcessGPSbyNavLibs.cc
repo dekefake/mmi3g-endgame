@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV20CProcessGPSbyNavLibs=0x0808e6d0 _ZN20CProcessGPSbyNavLibsC1EiPKcS1_=0x08058154 _ZN20CProcessGPSbyNavLibsD1Ev=0x0805820c _ZN20CProcessGPSbyNavLibsD0Ev=0x08058250 _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActD2Ev=0x08088148 _ZN9CGpsStateC1Ev=0x0807d570 _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 */
+/* asmtree-syms: _ZTV20CProcessGPSbyNavLibs=0x0808e6d0 _ZN20CProcessGPSbyNavLibsC1EiPKcS1_=0x08058154 _ZN20CProcessGPSbyNavLibsD1Ev=0x0805820c _ZN20CProcessGPSbyNavLibsD0Ev=0x08058250 _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActD2Ev=0x08088148 _ZN9CGpsStateC1Ev=0x0807d570 _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _Z41__static_initialization_and_destruction_0ii=0x08058560 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b4e0=0x080585e4 _GLOBAL__I_d_0809b4e0=0x080585c8 */
 #include <string.h>
 #include "CComponent.h"
 #include "CContainer.h"
@@ -32,7 +32,7 @@ public:
     CValue mValue2;
 };
 
-extern CClassInfo navLibsClass __asm__("d_0809b4e0");
+CClassInfo navLibsClass __asm__("d_0809b4e0")("CProcessGPSbyNavLibs");
 
 const char *CProcessGPSbyNavLibs::className()
 {
@@ -139,26 +139,4 @@ void CProcessGPSbyNavLibs::notify(CIOSObject *src, int arg)
         debugErr("unknown FlexGpsDrvBody.TelegrammTyp %i\n", b->type);
         break;
     }
-}
-
-void staticInit(int init, int prio) __asm__("FUN_08058560");
-void globalInit() __asm__("FUN_080585c8");
-void globalExit() __asm__("FUN_080585e4");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&navLibsClass, "CProcessGPSbyNavLibs");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&navLibsClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

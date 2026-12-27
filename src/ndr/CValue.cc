@@ -631,7 +631,8 @@ CValue::CValue(unsigned char v)
 
 int CValue::putBool(bool v)
 {
-    int r = doSet(1, 0, 1, &v);
+    char c = v;
+    int r = doSet(1, 0, 1, &c);
     touch();
     return r;
 }

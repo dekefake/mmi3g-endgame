@@ -1,12 +1,12 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
-/* asmtree-syms: _ZTV15CProcessGPS_hfs=0x0808e890 _ZN15CProcessGPS_hfsC1EiPKcS1_=0x08058650 _ZN15CProcessGPS_hfsD1Ev=0x08058804 _ZN15CProcessGPS_hfsD0Ev=0x08058824 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c */
+/* asmtree-syms: _ZTV15CProcessGPS_hfs=0x0808e890 _ZN15CProcessGPS_hfsC1EiPKcS1_=0x08058650 _ZN15CProcessGPS_hfsD1Ev=0x08058804 _ZN15CProcessGPS_hfsD0Ev=0x08058824 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _Z41__static_initialization_and_destruction_0ii=0x08059f7c _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b4e4=0x0805a000 _GLOBAL__I_d_0809b4e4=0x08059fe4 */
 #define CVALUE_IMPL
 #include <string.h>
 #include "CProcessGPS_hfs.h"
 #include "CGpsLog.h"
 #include "CTrace.h"
 
-extern CClassInfo processGpsHfsClass __asm__("d_0809b4e4");
+CClassInfo processGpsHfsClass __asm__("d_0809b4e4")("CProcessGPS_hfs");
 int dataCount __asm__("d_08099798") = 0;
 int lastSecond __asm__("d_0809979c") = 0;
 
@@ -25,9 +25,6 @@ void CProcessGPS_hfs::fn(const CGpsData &d) \
     notifyListeners(this, nid); \
 }
 
-void staticInit(int init, int prio) __asm__("FUN_08059f7c");
-void globalInit() __asm__("FUN_08059fe4");
-void globalExit() __asm__("FUN_0805a000");
 
 const char *CProcessGPS_hfs::className()
 {
@@ -439,22 +436,4 @@ CValue &CProcessGPS_hfs::value(int id)
         return v;
     }
     return v;
-}
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&processGpsHfsClass, "CProcessGPS_hfs");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&processGpsHfsClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

@@ -1,14 +1,11 @@
-/* asmtree-syms: _ZTV6CSeAct=0x08097a20 _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActC1EiPKcS1_S1_=0x08088114 _ZN6CSeActD2Ev=0x08088148 _ZN6CSeActD1Ev=0x08088168 _ZN6CSeActD0Ev=0x08088188 _ZN10CComponentC2EiPKcS1_S1_=0x080896d4 _ZN10CComponentD2Ev=0x08089700 */
+/* asmtree-syms: _ZTV6CSeAct=0x08097a20 _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActC1EiPKcS1_S1_=0x08088114 _ZN6CSeActD2Ev=0x08088148 _ZN6CSeActD1Ev=0x08088168 _ZN6CSeActD0Ev=0x08088188 _ZN10CComponentC2EiPKcS1_S1_=0x080896d4 _ZN10CComponentD2Ev=0x08089700 _Z41__static_initialization_and_destruction_0ii=0x0808830c _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_080a4030=0x080883a4 _GLOBAL__I_d_080a4030=0x08088388 */
 #include <string.h>
 #include "CComponent.h"
 #include "CTrace.h"
 
-extern CClassInfo seActClass __asm__("d_080a402c");
-extern int seActType __asm__("d_080a4030");
+int seActType __asm__("d_080a4030") = newType();
+CClassInfo seActClass __asm__("d_080a402c")("CSeAct");
 
-void staticInit(int init, int prio) __asm__("FUN_0808830c");
-void globalInit() __asm__("FUN_08088388");
-void globalExit() __asm__("FUN_080883a4");
 
 const char *CSeAct::className()
 {
@@ -69,24 +66,4 @@ int CSeAct::update(const CValue &v, int id)
         return 0;
     }
     return CIOSObject::update(v, -1);
-}
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        seActType = newType();
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&seActClass, "CSeAct");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&seActClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

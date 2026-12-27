@@ -81,7 +81,7 @@ while read -r addr src rest; do
         flags="${ndrflags[*]}"
         case $path in *.cc) flags+=" -fno-exceptions -fno-rtti -fno-builtin" ;; esac
     fi
-    cc=$GCC_3_4_4/gcc
+    cc=$GCC_3_4_4_SJLJ/gcc
     cflags=()
     incs=()
     asflags=()
@@ -108,7 +108,7 @@ while read -r addr src rest; do
             -ffunction-sections -fdata-sections -S -o "cs/$base.s" "$path"
         sed -n 's|^/\* asmtree-syms: \(.*\) \*/$|\1|p' "$path" | tr ' ' '\n' | tr '=' ' ' |
             awk 'NF == 2 {printf "%s %08x\n", $1, strtonum($2)}' > "cs/$base.syms"
-        python3 -I "$root/tools/splitfuncs.py" --data=0x0808ad0c --lits="cs/$base.lits.s" "cs/$base.s" cs exports.txt \
+        python3 -I "$root/tools/splitfuncs.py" --data=0x0808ad0c --sections="$sections" --lits="cs/$base.lits.s" "cs/$base.s" cs exports.txt \
             "$link" "cs/$base.syms" > "cs/$base.split"
         "${as[@]}" --isa=sh4 -o "cs/$base.lits.o" "cs/$base.lits.s"
         while read -r n o a; do

@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV15CProcessCh5_hfs=0x0808eb48 _ZN15CProcessCh5_hfsC1EiPKcS1_=0x0805ace4 _ZN15CProcessCh5_hfsD1Ev=0x0805aeac _ZN15CProcessCh5_hfsD0Ev=0x0805aee0 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EjPKvi=0x08048894 */
+/* asmtree-syms: _ZTV15CProcessCh5_hfs=0x0808eb48 _ZN15CProcessCh5_hfsC1EiPKcS1_=0x0805ace4 _ZN15CProcessCh5_hfsD1Ev=0x0805aeac _ZN15CProcessCh5_hfsD0Ev=0x0805aee0 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EjPKvi=0x08048894 _Z41__static_initialization_and_destruction_0ii=0x0805c4a4 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b4f8=0x0805c528 _GLOBAL__I_d_0809b4f8=0x0805c50c */
 #define CVALUE_IMPL
 #include <string.h>
 #include "CContainer.h"
@@ -153,13 +153,10 @@ public:
 
 typedef char check_size[sizeof(CProcessCh5_hfs) == 0x1a8 ? 1 : -1];
 
-extern CClassInfo processCh5HfsClass __asm__("d_0809b4f8");
+CClassInfo processCh5HfsClass __asm__("d_0809b4f8")("CProcessCh5_hfs");
 extern int temperatureErrors __asm__("d_0809b4fc");
 CContainer *rootObject() __asm__("FUN_08048abc");
 
-void staticInit(int init, int prio) __asm__("FUN_0805c4a4");
-void globalInit() __asm__("FUN_0805c50c");
-void globalExit() __asm__("FUN_0805c528");
 
 const char *CProcessCh5_hfs::className()
 {
@@ -647,22 +644,4 @@ CValue &CProcessCh5_hfs::value(int id)
         return v;
     }
     return v;
-}
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&processCh5HfsClass, "CProcessCh5_hfs");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&processCh5HfsClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

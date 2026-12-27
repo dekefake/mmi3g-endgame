@@ -81,7 +81,7 @@ def compile_src(src, tmp, extra=()):
         incs = ["-nostdinc", "-nostdinc++", "-I" + inc + "/cpp/c", "-I" + inc + "/cpp", "-I" + inc]
     else:
         incs = ["-nostdinc", "-I" + inc, "-D__LANGUAGE_C", "-D_LANGUAGE_C"]
-    g = os.environ["GCC_3_4_4"] + "/gcc"
+    g = os.environ["GCC_3_4_4_SJLJ" if NAME == "ndr" else "GCC_3_4_4"] + "/gcc"
     res = subprocess.run([g + "/xgcc", "-B" + g + "/", "-m4", "-ml", "-fno-leading-underscore"] + QNXDEFS +
                          ["-I" + os.path.dirname(os.path.abspath(src))] + incs + flags + list(extra) +
                          ["-ffunction-sections", "-S", "-o", tmp + "/c.s", src], capture_output=True, text=True)

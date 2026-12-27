@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV13CStorageQueue=0x0808de28 _ZN13CStorageQueueC1EiPKcS1_ii=0x08056828 _ZN13CStorageQueueD1Ev=0x08056720 _ZN13CStorageQueueD0Ev=0x08056684 _ZTV8CStorage=0x0808df64 _ZN8CStorageD1Ev=0x08056a14 _ZN8CStorageD0Ev=0x08056a34 _ZN8CStorageC1EiPKcS1_S1_=0x08056978 */
+/* asmtree-syms: _ZTV13CStorageQueue=0x0808de28 _ZN13CStorageQueueC1EiPKcS1_ii=0x08056828 _ZN13CStorageQueueD1Ev=0x08056720 _ZN13CStorageQueueD0Ev=0x08056684 _ZTV8CStorage=0x0808df64 _ZN8CStorageD1Ev=0x08056a14 _ZN8CStorageD0Ev=0x08056a34 _ZN8CStorageC1EiPKcS1_S1_=0x08056978 _Z41__static_initialization_and_destruction_0ii=0x080568d8 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809afa4=0x0805695c _GLOBAL__I_d_0809afa4=0x08056940 */
 /* asmtree-syms: _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN10CSemaphoreC1Ev=0x08081b94 _ZN10CSemaphoreD1Ev=0x08081bf0 _ZN6CMutexC1EPKc=0x08081f10 _ZN6CMutexD1Ev=0x08081ffc */
 /* asmtree-syms: _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x0804643c _ZN5TListIP10CIOSObjectED1Ev=0x08046194 _ZN5TListIP10CIOSObjectE3addEiS1_=0x08046334 _ZN5TListIP10CIOSObjectE5countEv=0x08045b0c _ZN5TListIP10CIOSObjectE5objAtEi=0x08045b1c _ZN5TListIP10CIOSObjectE9removeObjES1_=0x080465fc */
 #include <dirent.h>
@@ -58,13 +58,10 @@ CContainer *rootObject() __asm__("FUN_08048abc");
 extern char storagePath[1024] __asm__("d_0809afa8");
 int loadValue(const char *name, CValue &v) __asm__("FUN_08056bb0");
 
-extern CClassInfo storageQueueClass __asm__("d_0809afa4");
+CClassInfo storageQueueClass __asm__("d_0809afa4")("CStorageQueue");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 extern CIOSErrorObject errorObject __asm__("d_0809ac10");
 
-void staticInit(int init, int prio) __asm__("FUN_080568d8");
-void globalInit() __asm__("FUN_08056940");
-void globalExit() __asm__("FUN_0805695c");
 
 const char *CStorageQueue::className()
 {
@@ -136,24 +133,6 @@ CStorageQueue::CStorageQueue(int id, const char *name, const char *b, int prio, 
     : CContainer(id, name, b), mThread(prio, policy), mQueue(&errorObject, 10, 5), mStopped(0),
       mMutex(name)
 {
-}
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&storageQueueClass, "CStorageQueue");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&storageQueueClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }
 
 CStorage::CStorage(int id, const char *name, const char *b, const char *dir)

@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV8CIOSRoot=0x0808b6c8 _ZN8CIOSRootC1Ev=0x08048a30 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerC1EiPKcS1_=0x08046460 _ZN18CThreadSupervisionC1EiPKcS1_ii=0x08049a08 _ZN8CIOSRootD1Ev=0x08048d8c _ZN8CIOSRootD0Ev=0x08048d34 _ZN18CThreadSupervisionD1Ev=0x08049684 _ZN10CContainerD1Ev=0x080461ec _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ei=0x080484b4 _ZN6CValueD1Ev=0x08046a20 */
+/* asmtree-syms: _ZTV8CIOSRoot=0x0808b6c8 _ZN8CIOSRootC1Ev=0x08048a30 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerC1EiPKcS1_=0x08046460 _ZN18CThreadSupervisionC1EiPKcS1_ii=0x08049a08 _ZN8CIOSRootD1Ev=0x08048d8c _ZN8CIOSRootD0Ev=0x08048d34 _ZN18CThreadSupervisionD1Ev=0x08049684 _ZN10CContainerD1Ev=0x080461ec _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ei=0x080484b4 _ZN6CValueD1Ev=0x08046a20 _Z41__static_initialization_and_destruction_0ii=0x08049280 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809aca8=0x08049304 _GLOBAL__I_d_0809aca8=0x080492e8 */
 #include <string.h>
 #include "CContainer.h"
 #include "CThreadSupervision.h"
@@ -30,7 +30,7 @@ public:
     int mStarted;
 };
 
-extern CClassInfo iosRootClass __asm__("d_0809aca8");
+CClassInfo iosRootClass __asm__("d_0809aca8")("CIOSRoot");
 extern char iosRootGuard __asm__("d_0809acac");
 extern CIOSRoot iosRoot __asm__("d_0809acb4");
 static void iosRootDestroy() __asm__("FUN_08048ddc");
@@ -58,9 +58,6 @@ inline void *operator new(unsigned, void *p) { return p; }
 
 extern template class TList<CIOSObject *>;
 
-void staticInit(int init, int prio) __asm__("FUN_08049280");
-void globalInit() __asm__("FUN_080492e8");
-void globalExit() __asm__("FUN_08049304");
 
 const char *CIOSRoot::className()
 {
@@ -205,22 +202,4 @@ int sortList(TList2 *l)
         }
     }
     return 0;
-}
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&iosRootClass, "CIOSRoot");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&iosRootClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -funswitch-loops -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN6CValueC1Ef=0x08048334 _ZN6CValueC1Ej=0x08048434 _ZN6CValueC1Et=0x08048534 _ZN6CValueC1Es=0x080485b4 _ZN6CValueC1Eh=0x08048634 _ZN6CValueC1Ea=0x080486b4 _ZN6CValueC1El=0x080483b4 _ZN6CValueC1Ei=0x080484b4 */
+/* asmtree-syms: _ZN6CValueC1Ef=0x08048334 _ZN6CValueC1Ej=0x08048434 _ZN6CValueC1Et=0x08048534 _ZN6CValueC1Es=0x080485b4 _ZN6CValueC1Eh=0x08048634 _ZN6CValueC1Ea=0x080486b4 _ZN6CValueC1El=0x080483b4 _ZN6CValueC1Ei=0x080484b4 _Z41__static_initialization_and_destruction_0ii=0x0804b988 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809af9c=0x0804ba0c _GLOBAL__I_d_0809af9c=0x0804b9f0 */
 /* asmtree-syms: _ZN6CValueC1Ev=0x08048910 _ZN10CValueIterC1ERK6CValue=0x08046884 */
 /* asmtree-syms: _ZTV10CNdrSystem=0x0808bbc8 _ZN10CNdrSystemC1Ev=0x08049e08 _ZN10CNdrSystemD1Ev=0x08049e40 _ZN10CNdrSystemD0Ev=0x08049e60 _ZN6CValueC1EjPKvi=0x08048894 _ZN6CValueD1Ev=0x08046a20 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c */
 /* asmtree-syms: _ZTV8CCmdLine=0x0808c150 _ZN8CCmdLineD1Ev=0x0804afa4 _ZN8CCmdLineD0Ev=0x0804afbc */
@@ -116,7 +116,7 @@ extern char ndrSystemGuard __asm__("d_0809aef8");
 extern CNdrSystem ndrSystem __asm__("d_0809af00");
 extern char cmdLineGuard __asm__("d_0809af8c");
 extern CCmdLine cmdLine __asm__("d_0809af94");
-extern CClassInfo startupClass __asm__("d_0809af9c");
+CClassInfo startupClass __asm__("d_0809af9c")("CStartup");
 extern CClassInfo iosObjectClass __asm__("d_0809abf8");
 extern CClassInfo storageQueueClass __asm__("d_0809afa4");
 extern CIOSErrorObject errorObject __asm__("d_0809ac10");
@@ -332,9 +332,6 @@ extern char gConfig[] __asm__("d_080996f8");
 int gExtSignal __asm__("d_08099778") = 0;
 int gShowSensors __asm__("d_0809977c") = 0;
 
-void staticInit(int init, int prio) __asm__("FUN_0804b988");
-void globalInit() __asm__("FUN_0804b9f0");
-void globalExit() __asm__("FUN_0804ba0c");
 
 CNdrSystem::CNdrSystem()
     : CContainer(0x7c000000, "NDR system entry", "")
@@ -965,24 +962,6 @@ int CStartup::add(int key, CIOSObject *o)
 CStartup::CStartup(int id, const char *name, const char *b, int period)
     : CIOSObject(id, name, b, ""), mList((CIOSObject *)&errorObject, 20, 20), mTimer(-1), mPeriod(period)
 {
-}
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&startupClass, "CStartup");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&startupClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }
 
 void startup()
