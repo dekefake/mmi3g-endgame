@@ -3444,7 +3444,6 @@ Parked functions, with the best attempt and what was ruled out:
   difference is the address of the first `readPosition` call (`r1`, ours `r0`), which shifts the turn of every reload up to the
   end of the arm. Not: mode inside the block, `type` declared before the position, an `int` copy of the type, a `switch`
   (54 lines), `operator>>` for the mode (24). The draft needs `CHBMemoryStream &` to compile against the header.
-- `0811a7e4`, `0811a8c4` CGMapCommandQueue run/processEvent, 52 lines: the member pointer test is GCC 3.3's.
 - `081176e4` appendRanges 91 lines, `08117870` appendCards 28, `08117df4` updateRouteZoomability 63
   lines. Not: flag position, set order, helpers, named features, references.
 - `0811d1c8` handleDCNavEvents, 41 lines, `r9`/`r10` swap in case 4. Not: `operator!=`, inline comparison, `switch`, a shared flag.

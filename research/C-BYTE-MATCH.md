@@ -14292,3 +14292,11 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   passed to the helper keeps the array's address out of a register of its own (`matchScoutLinks`).
 - **Address of global A loaded before that of B, values read in the order A, B, and B's value kept to the end of the block**: read B into a local
   and A through a pointer taken first (`const int *current = &a; int traced = b; int state = *current;`) (`traceOptimizerState`).
+- **Member pointer call with `mov #1,r1; and rN,r1; tst r1,r1`** in a GCC 3.4 file: GCC 3.4.4 folds the test of a real member pointer to
+  `xor #1` and GCC 3.3 gives other registers. Write it out on a `{function, delta}` pair copied as a whole
+  (`((pair.function & 1) ? *(F *)(*(int *)((char *)object + pair.delta) + pair.function - 1) : (F)pair.function)(...)`). When the firmware loads the object ahead of the
+  arguments, adds the delta after them and loads the object again for the table, take the object into a local first, then the arguments, then
+  `local += delta` (`CGMapCommandQueue::run`).
+- **Two callee-saved registers swapped by a near tie of `refs * log2(refs) / live length`** (`Register N used .. times across .. insns` in `.lreg`): an 8-byte
+  struct filled by an initialiser list (`{a, b}`) emits a clobber that counts as one instruction in the live ranges around it and is
+  gone in the output; a whole copy does not (`CGMapCommandQueue::run`, 17 to none).
