@@ -234,6 +234,45 @@ int CISPosDemo::getTarget(CISPosGeo *target)
     return !isNoPosition(target);
 }
 
+static inline int isForward(int isReverse)
+{
+    if (isReverse)
+        return 0;
+    return 1;
+}
+
+void CISPosDemo::match(const CISPosGeo *position, int direction)
+{
+    m_summary.m_state = SPosSummary::State_OffRoad;
+    m_summary.m_link = 0;
+    m_result.m_kind = 8;
+    m_result.m_amount = 0;
+    m_result.m_roadAmount = 0;
+    if (xacCheckMark() == m_mark)
+        return;
+    CISPosPathSearch search;
+    int isReverse;
+    float offset;
+    float weight;
+    IPath *path = search.find(*position, direction, 100, 90, &weight, &offset, &isReverse);
+    int isFound = (weight >= 0.0f) & (path != 0);
+    if (isFound) {
+        m_summary.m_state = SPosSummary::State_OnRoad;
+        m_summary.m_link = !isReverse ? path->getTwid().getVid() | 1 : path->getTwid().getVid();
+        m_result.m_kind = 6;
+        m_result.m_amount = 1;
+        m_result.m_roadAmount = 1;
+        m_result.m_candidates[0].m_vid = path->getTwid().getVid();
+        m_result.m_candidates[0].m_isForward = isForward(isReverse);
+        m_result.m_candidates[0].m_kind = 1;
+        m_result.m_candidates[0].m_heading = direction;
+        m_result.m_candidates[0].m_offset = static_cast<int>(offset + 0.5f);
+    }
+    if (path)
+        delete path;
+    m_mark = xacCheckMark();
+}
+
 void CISPosDemo::setPosition(const CISPosGeo *position, int direction)
 {
     if (!position)

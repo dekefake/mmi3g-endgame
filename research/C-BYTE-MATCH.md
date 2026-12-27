@@ -13563,3 +13563,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   earlier block there. Name the result of the test before it (`int isSame = !(a != b); if (!isSame) continue;`).
 - Ours keeps `&member` in a register for the reads after a call that took it, the firmware reads through `this` again: the reads go through the
   base class of the member. Read through a cast pointer (`reinterpret_cast<const Point *>(&m_position)->m_x`).
+- Ours computes the addresses of byte and short members (`this + 89`) before a branch and spills them, the firmware after it: that is gcse's code
+  hoisting. Put a block boundary in front of the stores: the value of the first one comes from an inline function with two returns
+  (`if (isReverse) return 0; return 1;`) instead of `!isReverse`.
+- `~x & 1` written as `~x & 1 ? 1 : 0` keeps a block boundary for cse, so that a stack address formed before it is formed again after it.
