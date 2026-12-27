@@ -13543,3 +13543,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   less in the body shifts every later one. The `.rnreg` dump (`-dR`, "renamed as") shows the first pick that differs. An index
   step written `i++; i %= n;` instead of `i = (i + 1) % n`, and a 16-bit difference kept as `int d = (a - b) & 0xffff` instead of
   `unsigned short`, were such shifts (`GyroKalman::StillGal` of ndr).
+- A `cast()` tested in place and one kept in a local (`CIOSObject *c = o->cast(...); if (c != 0)`) are predicted differently: in
+  place the body moves out of line, from the local it stays inline.

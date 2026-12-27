@@ -144,7 +144,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `CThreadOwner`) and its thread supervision (+0x118); the started flag is +0x210. `CThreadSupervision`
   (`CThreadSupervision.cc`, its own unit with its `TList` copy, class info named "CThreadInfo") is a `CContainer` plus
   `CThreadOwner` (+0x8c), its `CThread` (+0x90), a list of `CThreadInfo` (id, object, 32-byte name, loop count;
-  +0xd4) and the main thread's id and loop count (+0xf0). The id dump (0x8048f8c) sorts lists with two local
+  +0xd4) and the main thread's id and loop count (+0xf0). The id dump (`dumpIds.cc`, 0x8048f8c) sorts lists with two local
   insertion sorts over the 8- and 12-byte entries (0x8048e1c, 0x8048ef8).
 - `CStartup.cc` is the unit at 0x8049e08: the "NDR system entry" container (`CNdrSystem`, id 0x7c000000, a
   singleton; `main` calls its `instance` and `stop`), the command-line parser singleton `CCmdLine` (`parse`
@@ -501,9 +501,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   realloc of the header and calls the virtual `update`, `touch` stamps `sub` with the time; every setter is
   `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
-- The id dump (0x8048f8c): 115 of 378, the first loop matches with `objAt` in a local before `add` and the
-  container sort behind `if (... == 0) goto skip;`; the container and listener loops keep `o`/`key` in r9/r11
-  where the original shares r8 between `o` and the member list.
 - The timer list's `release` (0x8043d30): 1 of 31 with `CTimeAccess.cc` built `-fno-rerun-cse-after-loop` (the rest of
   the unit matches with and without it; without it 25): `int ret = 0; int unique = 1; for (...) unique &= -(*handle !=
   *mData[i].handle); if (unique) { *handle = -1; ret = 1; } return ret;`. Left is the counter start, `mov r0,r2` from
