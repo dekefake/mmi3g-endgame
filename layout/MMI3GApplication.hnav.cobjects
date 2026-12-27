@@ -6258,6 +6258,7 @@ split src/MMI3GApplication/lwt/CLwtPoiRequest.cc
 split src/MMI3GApplication/lwt/CLwtPoiSearchManager.cc
 split src/MMI3GApplication/lwt/CLwtPoiSearchManager_handleRequest.cc
 split src/MMI3GApplication/lwt/CLwtNameList.cc
+split src/MMI3GApplication/lwt/CLwtNameList_searchAll.cc
 split src/MMI3GApplication/lwt/CLwtListRequest.cc
 split src/MMI3GApplication/lwt/CLwtPoiResultEntry.cc
 split src/MMI3GApplication/lwt/CLwtHNRRange.cc
@@ -8458,6 +8459,7 @@ split src/MMI3GApplication/fuf/CFeatureCountTable.cc
 split src/MMI3GApplication/fuf/CExtGrammar.cc
 split src/MMI3GApplication/gps/savedSolution.cc
 split src/MMI3GApplication/gps/gpsUbxFrames.cc
+split src/MMI3GApplication/gps/ubxChecksum.cc
 split src/MMI3GApplication/gps/gpsUbxMessages.cc
 split src/MMI3GApplication/gps/gpsSentences.cc
 split src/MMI3GApplication/fuf/arcDescriptions.cc
@@ -10231,6 +10233,7 @@ split src/MMI3GApplication/mapviewer/CGMapViewerApp_pois.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_maneuverViews.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_mapEvents.cc
 split src/MMI3GApplication/mapviewer/CGMapPoiInfo.cc
+split src/MMI3GApplication/mapviewer/CGMapPoiInfo_compare.cc
 split src/MMI3GApplication/mapviewer/CGMap2DCtrl_layers.cc
 split src/MMI3GApplication/mapviewer/CGMapRouteRangeList.cc
 split src/MMI3GApplication/mapviewer/CGMapTransformedObjectList.cc
@@ -10612,6 +10615,7 @@ split src/MMI3GApplication/tmc/tmcNearestArea.cc
 split src/MMI3GApplication/hb/CSGTmcWndCmdProxyMessage.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_select.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_findNext.cc
+split src/MMI3GApplication/mapviewer/CGIZTextBuffer_ctor.cc
 split src/MMI3GApplication/mapviewer/CGIZTextBuffer_read.cc
 split src/MMI3GApplication/mapviewer/CGMapViewImpl_regionAround.cc
 split src/MMI3GApplication/mapviewer/breakLines.cc

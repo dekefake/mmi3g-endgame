@@ -13909,3 +13909,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   references and `volatile` leave it in registers or load it too late.
 - Return types of a group of getters need not agree. Four values passed to an inline by-value setter took r8/r9 swapped
   until exactly one of the getters returned `unsigned short` and the others `int`: sweep the types per getter, not all together.
+- `flag ? x : x + -1` as an argument stays a branch, `x - 1` becomes `movt`/`sub`.
+- `cmp/eq` with the first loaded value as source (`cmp/eq r3,r1`) for two shorts: `int x = *a; return *b == x;` in an inline that takes pointers.
+- **An 8-byte struct loaded high word first into a register pair, tested, and only then stored to the stack**: two variables. The first
+  (`T next = source;`) never has its address taken and stays in registers; the second (`T copy = next;` inside the tested block) is the one
+  passed by address (MMI3GApplication `CLwtPhonemeReader::read`).
+- **Every instruction equal but one `bf` skips the reload at its target that ours still jumps to**: write the test as `x > -1` instead of
+  `x >= 0`; both give `cmp/pz`, but the delay slot pass redirects only the former.
