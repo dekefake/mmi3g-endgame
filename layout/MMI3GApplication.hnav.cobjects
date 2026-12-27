@@ -13278,6 +13278,7 @@ split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/CGDeviceNetworkMasterController.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/CGDeviceScanner.cc
+split src/MMI3GApplication/nav/CGDeviceScanner_sendConfiguration.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/CGApplicationMonitor.cc
 split research/C-BYTE-MATCH.md

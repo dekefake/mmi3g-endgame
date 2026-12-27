@@ -14021,3 +14021,9 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   references where the draft passes one struct.
 - Header bytes or keys that come out with other registers or in another load order (`hi << 8 | lo`, zero and one stored in turns): try setters
   and key builders that take `const unsigned char &`, and build the two sides of a comparison with `or` operands in opposite order.
+- **A counter and a text pointer that swap registers in one of two similar `switch` arms**: the arms share the variable. Declare the counter
+  (and the loop index) once at the top of the function; a local per arm is allocated for each arm alone (MMI3GApplication `sendConfiguration`).
+- **A pointer loaded through r5-r7 although the call shown has no argument (`mov.l @(20,r9),r5; mov.l @(r0,r5),r4`)**: it is passed, in that
+  position. The virtual function takes the object the receiver was read from.
+- **An address step ahead of the first of several clears that no store order gives**: the clear is an inline member of a struct without a
+  base class. The same statements in a derived struct, or written out, schedule differently (MMI3GApplication `CGDrawJob::generateRoute`).
