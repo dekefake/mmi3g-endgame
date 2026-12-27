@@ -13921,3 +13921,18 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - **Two zero stores side by side, one from a register known to be zero and one from a fresh `mov #0`**: the second goes through a
   variable that is assigned again later (`err = 0; m.b = err; ...; err = call(...)`), so cse takes that variable as the
   canonical zero. Its later assignment ends the life of that zero: later stores then use the new call result.
+- **A constant or address load stands ahead of a branch although only one arm uses it, and ours has it on the edge (with a copied loop test)**:
+  if-conversion (`find_if_case_1`) lifts a one-insn block over the branch only when that block is the fall-through arm. Put the arm with the
+  load first (`if (x == 'M') { loop } else ...` instead of `if (x != 'M') ... else { loop }`) (videotest `enterViewport`).
+- **An endless loop in the output can have a condition in the source**: `selection = ' '; } while (selection);` folds to an unconditional jump, but
+  the loop is laid out as a `do` loop with an exit, unlike `for (;;)` and `while (1)` (videotest `enterViewport`).
+- `v >= 0` on a local that is in a register is merged with a neighbouring `ret == 0 &&` into one shift and test; on an address-taken variable
+  it stays its own `cmp/pz` and branch.
+- **Stores to a small struct are scheduled apart in the firmware and in order in ours**: a `float *` or array parameter makes them depend on each
+  other; a struct with named fields does not (devg-fpga `fpga_2dengine_init`).
+- `movt` followed by `and` for a flag test comes from `if (bit && !failed)` inside an `if (!failed)`.
+- **Two copies of one address, one in a stack slot and one in a register**: an inlined helper computes `&log->sync[i]` itself from its `log`
+  parameter while the caller computes it too (multicored `log_loop`).
+- **Which probability a block needs** can be read off the `Trace` lists and block frequencies in `.31.bbro` once the firmware's block order is known.
+  A `goto` arm is predicted at 30%, an arm that starts with a call at 30%, `continue` at 56%, loop exits at a few percent; `== 0`, `!= 0`
+  and `== 1` on integers get no prediction. The frequencies also enter the allocation priorities, so an arm's form can move registers.
