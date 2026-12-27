@@ -49,7 +49,6 @@ CIOSObject *CServerSocketTask::cast(const CClassInfo *info)
     return CContainer::cast(info);
 }
 
-template <> int TList<CIOSObject *>::removeObj(CIOSObject *obj);
 
 int CServerSocketTask::setPort(const char *s)
 {

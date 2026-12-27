@@ -222,7 +222,6 @@ CResMgr *CResMgr::instance()
     return &resmgr;
 }
 
-template <> int TList<CIOSObject *>::removeObj(CIOSObject *obj);
 template class TList<CIOSObject *>;
 
 int onPulse(message_context_t *ctp, int code, unsigned flags, void *handle)

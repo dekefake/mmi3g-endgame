@@ -14377,3 +14377,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   regrename walks the insns in source order (`mcVecBytes += n;` ahead of `mcVecCount++;`).
 - Find a binary's real flags by scoring every matched function under one candidate set: `-fno-rerun-cse-after-loop -fweb
   -funswitch-loops` on top of ndr's base flags matches 1654 of 1671, so new ndr drafts start from there.
+- **A counter that starts as a copy of another variable's zero (`mov r12,r10`, or loaded from the stack slot of a spilled zero) where ours has
+  `mov #0`**: the counter is set to 0 twice, `int i = 0; int n = 0; ... for (i = 0; ...)`. cse prefers the constant for a first assignment, but
+  turns an assignment of the value the variable already holds into a copy of the longest living register of that class. The other zeros must be
+  declared after the counter's first one (ndr's `TList::removeObj`, `CTimerList::release`, `CProcessCh5::processRev`).

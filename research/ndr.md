@@ -361,10 +361,6 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
 A draft named here as `src/ndr/park/<file>` is the function as it scored, to paste into its unit (the
 `asmtree-syms` line goes into the unit's own); entries without one keep only the note.
 
-- `TList::removeObj` (0x80465fc, 0x8049b2c, 0x8056198, 0x8057142, 0x8068580, 0x8083afc, an explicit specialization in each unit):
-  6 of 47, the counter is a copy of the zero count (`mov r12,r10`, ours `mov #0,r10`). Ruled out: `n = i = 0`, `i = n`, an early
-  `return n`, `while` and `do` forms, `i` or `n` behind a reference or in a struct, `n` pinned to r12, other counter
-  types, 45 single flags on top of the unit's (`-funswitch-loops`, `-fweb`, `-O3` too).
 
 - `CProcessGPS::reconstruct` (0x805a16c, draft `src/ndr/park/CProcessGPS_reconstruct.cc`, not built): all but the four
   halfwords of the fix counter's reset arm at the end match with `-fweb`, `f48` signed and the date struct at function
@@ -415,13 +411,6 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   realloc of the header and calls the virtual `update`, `touch` stamps `sub` with the time; every setter is
   `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
-- The timer list's `release` (0x8043d30): 1 of 31 with `CTimeAccess.cc` built `-fno-rerun-cse-after-loop` (the rest of
-  the unit matches with and without it; without it 25): `int ret = 0; int unique = 1; for (...) unique &= -(*handle !=
-  *mData[i].handle); if (unique) { *handle = -1; ret = 1; } return ret;`. Left is the counter start, `mov r0,r2` from
-  the zero in `ret` where ours has `mov #0,r2`, the same as in `TList::removeObj`: cse1 always prefers the constant to a
-  pseudo, and later passes do not go back. 695 forms (types, initialisers from `ret`, inline helpers, walking pointer)
-  and all pairs of 60 flags give no copy; an address-taken counter gives it but then the loop is not reduced, and a label
-  between the two zeros (`while (n != 0) n--;`) gives it but loses the folded `mCapacity > 0` entry test.
 - `CMutex::init` (0x80822e8, empty) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
 - `CSemaphore::wait` (0x8081c94, draft `src/ndr/park/CSemaphore_wait.cc`, `sem_trywait` with an errno `switch`, then a 5 s
   `TimerTimeout` and `sem_wait` loop): `unsigned long long ns = 5000000000ULL` in the loop gives the 12-byte frame. The
@@ -504,8 +493,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   switch's default path, so the jump table, the `mcDefaultLevel` load and the cases come after the epilogue (case
   orders, `default`, returns, gotos and loops around the switch tried).
 - `CSensorPhalanx::SetGpsMsg3` (0x806fe28, draft `src/ndr/park/SensorPhalanx_SetGpsMsg3.cc`): 308 of 667, a first structure only.
-- Tried again without a gain: `navTimeutc` 9, `CIDNode::read`, `release` and the six
-  `TList::removeObj` copies, `setdbglvl` (all with `-funswitch-loops` and callee types toggled as well).
+- Tried again without a gain: `navTimeutc` 9, `CIDNode::read`, `setdbglvl` (all with `-funswitch-loops` and callee types toggled as well).
 - `CTextParser` (draft `src/ndr/park/CTextParser.cc`): The binary writer 0x806c81c: 644 of 683.
   The original places the 0x34 case before the shared `return 1` block, which pushes the size-error and range-check
   branches out of `bt` range (`bf; bra`): `if (strlen(s) <= 0x3fff) { switch ... } else debugErr(...); return 1;` with 0x34 as the
