@@ -2,11 +2,6 @@
 /* asmtree-syms: __movstr_i4_even=0x0804506c __fpscr_values=0x0837a6b4 */
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 
-struct nv_u64 {
-    unsigned int lo;
-    unsigned int hi;
-};
-
 struct nvma_obj8;
 
 struct nvma_surf {
@@ -19,10 +14,6 @@ struct nvma_field {
     unsigned char state;
     int slot;
     nvma_surf *surf;
-};
-
-struct nvma_five {
-    nvma_field e[5];
 };
 
 struct nvma_queue {
@@ -63,17 +54,12 @@ struct nvma_obj8 {
 
 void nvma_surf_flush(nvma_surf *s, int mask) __asm__("FUN_0814dde0");
 void nvma_surf_release(nvma_surf *s, int mask) __asm__("FUN_0814b140");
-int nv_fifo_wait_fence(void *f, unsigned long long seq) __asm__("FUN_0814b0c0");
-
-static inline void nvma_dev_wait(nvma_dev *d, unsigned long long *f)
-{
-    nv_fifo_wait_fence(d->fifo, *f);
-}
+void nv_fifo_wait_fence(void *f, unsigned long long seq) __asm__("FUN_0814b0c0");
 
 static inline float nvma_field_diff(nvma_obj8 *o, int slot)
 {
     unsigned int sum = 0;
-    nvma_dev_wait(o->dev, &o->fence[slot]);
+    nv_fifo_wait_fence(o->dev->fifo, o->fence[slot]);
     int n = o->stat_w * o->stat_h;
     unsigned char *p = o->stat + slot * n;
     while (n--)
@@ -109,7 +95,14 @@ void nvma_obj8_step_a(nvma_obj8 *o, nvma_surf *s)
     } else {
         a->state = 0;
     }
-    if (c->state && c->slot >= 0) {
+    if (!c->state || c->slot < 0) {
+        if (o->film == 1) {
+            o->film = 0;
+            q->n = 0;
+            q->phase = 0;
+            q->score = 0;
+        }
+    } else {
         q->n++;
         q->diff[q->n & 1] = nvma_field_diff(o, c->slot);
         if (q->n > 1) {
@@ -172,11 +165,6 @@ void nvma_obj8_step_a(nvma_obj8 *o, nvma_surf *s)
                     c->state = 3;
             }
         }
-    } else if (o->film == 1) {
-        o->film = 0;
-        q->n = 0;
-        q->phase = 0;
-        q->score = 0;
     }
     if (o->film == 1)
         o->count = 0;
