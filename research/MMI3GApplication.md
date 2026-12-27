@@ -4394,8 +4394,6 @@ Differences are the number of instructions of the best draft that differ.
   `find(const Entry &)`, `(areas - i) << 1` as the distance and the image bounds taken from the map entry. Tried: the shift in
   its own variable (moves registers), const variables, an inline colour helper, `margin - 1`.
 
-- `copyRgba4444` (08d1e708) of the map style images, 66 lines: the firmware keeps `(color >> 8) & 240` where GCC narrows the mask to -16,
-  and builds `out + 1` before the value.
 - `CGPathStepperSpline::moveSideways` (08d009b4), one `extu.b` on the test `index == 0 && distance < 0` of the backward loop. The rest
   is the same with `operator+=`, `while ((index <= count) & (distance != 0))` forward, an inline int `isBoth(a, b)` backward and
   `__builtin_abs` for the slopes. Tried: int and bool helpers, nested tests, int variables (all give `tst r0,r2`), the operands
