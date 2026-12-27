@@ -14341,3 +14341,14 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   byte views and clobbering asm statements, which also shift the constant pool (`vgiRadialSpan`).
 - **`mov #92,r0` ahead of the constant in `mov.w K,r1; sub r2,r1; mov.l r1,@(r0,r14)`**: the subtrahend is the spilled result variable itself
   (`s = bits >> 23; s = 188 - s;`); its address is an input reload. With a separate variable the address comes after the `sub` (`vgiRadialSpan`).
+- **`mul.l` for the element address in a long loop, ours strength-reduced**: loop.c reduces `i * size` only when lifetime times benefit
+  outweighs the loop's length. One wrong use of the element near the end of the body (`e[i].flag` for a field of another
+  struct) stretches the lifetime and also spills the other locals (`sPhone_ProcessResponse`).
+- **Failure blocks count themselves**: `ret = 1` into a spilled `ret` takes its reload registers in rotation (`r2` with `add`, `r2`, `r1`),
+  so in a chain of equal failure arms the arms three apart are cross-jumped and the others stay. A chain where only some arms merge is
+  plain `else if`, not `||`.
+- **A string that goes through a callee-saved register in some `switch` cases and straight into its argument register in others** is two
+  variables, each shared by its group of cases; one variable per case gets neither (`sPhone_ProcessResponse`).
+- **Zero stores into a local struct scheduled ahead of the other fields**: their priority comes from later loads they may alias. An
+  `enum` field has its own alias set, a member reached through a union conflicts with everything. Sweep the field types with many
+  small functions in one file (`sPhone_ProcessResponse`, the DTMF command).
