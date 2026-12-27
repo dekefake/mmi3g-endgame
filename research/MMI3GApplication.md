@@ -4371,8 +4371,6 @@ Differences are the number of instructions of the best draft that differ.
   - `08ee4ae0` (`CISPosFalt::load`): the firmware forms `this + 24` and `this + 40` once and reuses them. Ruled out: reference locals, order of the
     reads.
   - `08eebd00` (`CISPosParkingPossibility::update`): the address of `getPath` is loaded again in the first case instead of staying in `r12`.
-  - `08eeec74` (`CISPosFaltDoubleCleanup::cleanup`): the first pair of comparisons gives `and; tst r1,r1` instead of `tst r1,r7`. Ruled out: `&` and
-    `&&` in `int`, `bool`, `short` and unsigned locals, one variable for both pairs.
   - `08ee7364` (`CISPosDemoRoute::read`): the firmware forms the address of the stack twid again in every round of the link loop. With
     `m_links[i] & 1 ? 0 : 1` 18 lines differ, with `~m_links[i] & 1` only registers. Ruled out: helper functions, declaration orders.
   - `08ee78e0` (`CISPosDemo::match`): the firmware forms `this + 89` and `this + 90` after the branch and uses 8 bytes less stack; the weight

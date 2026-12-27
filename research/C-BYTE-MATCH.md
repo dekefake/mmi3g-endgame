@@ -13559,3 +13559,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   then gives `mulu.w` for the subscript.
 - Only a delay slot differs (filled on one side, or filled from the other arm): the branch probability is near 50 %. `__builtin_expect(test, 0)`
   or `(test, 1)` on that condition or on the loop test moves it without touching the rest.
+- `and; tst` in ours where the firmware has one `tst`, in the first of several equal tests that share a `mov #-1`: the constant is created in an
+  earlier block there. Name the result of the test before it (`int isSame = !(a != b); if (!isSame) continue;`).
