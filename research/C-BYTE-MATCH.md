@@ -15251,3 +15251,16 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **An address loaded again in a loop where ours shares it across iterations**: the loop has a second path to its head. `int isDone = 0;
   if (match) { ...; isDone = 1; } if (isDone) break;` gives it, where a direct `break` lets `gcse` share the address (`findTouchPoint`, 40 to 3).
 - `cmp/ge` in a loop test where ours has `cmp/gt`: the bound comes from an inline accessor (`i < databaseCount(manager)`).
+- **A variable the original spills, ours keeps in a callee-saved register, every other line equal**: `__asm__("" : : : "r8", "r11", "r12", "r13");` at a
+  point where it is live and the other holders of those registers are dead. It adds no code when the prologue saves them anyway; try each statement
+  boundary and register subset (`SSDsrEnroll_StorePattern`, 30 to 0).
+- **A run of constant stores that differs only in sched2 order**: `__asm__("" : "+m" (*state));` between two statements orders the memory accesses
+  around it but lets constant loads and address `add`s pass, unlike an `asm` without outputs or with a `"memory"` clobber. A search that moves the word
+  stores and up to a few fences at once solved in 24 s what 60,000 orders without fences had not (`Wbd11Stream_Create`, 17 to 0 with two).
+- **Zeros stored from an older zero register instead of the last tested result**: hold the later results in `register int rc __asm__("r0")`; the next
+  call then drops them from cse's class. An `asm` that hides a value next to a call takes the call's result as an input (`"+r" (old) : "r" (d)`), or
+  sched2 moves it ahead of the call and the delay slot stays empty (`GcfGdmData_Create`, 19 to 0).
+- Two stores swapped after a store of another type: the member types decide which of them waits for it (`int` against pointer or `long` alias sets).
+  Sweep the member types of the structs involved before the statement order (`GcfGdmData_Create`).
+- **A second register for a value or address ours keeps once**: a redundant assignment stops the copy from being merged. `index = 0; index = err;`
+  (`Phonetizer_Start`), `level = &o->level;` written again after `hit = &o->level;` (libsse `high_step`).
