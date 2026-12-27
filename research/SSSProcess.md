@@ -58,13 +58,6 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   `-fno-rerun-cse-after-loop` (792 forms), early return, flag and `else` styles with one `err` (2592), a result variable per call (375).
   Around `TimerInit` the original reuses the `MutexInit` zero in r8 and loads a fresh 0 in the failure block; ours takes the `TimerInit` result.
   3,900 forms (helpers returning 0 or 1, late `err`, a separate `rc`, folded guards) do not change that.
-- `sRecorder_Thread` (08087ccc): the code shape matches, register allocation does not. The original keeps the main
-  `rec` in a stack slot (`@(28,r14)`) and gives r12/r13 to `pause`/`blocks` of the inlined `sRecorder_SegInit`; ours
-  gives r12 to `rec` (65 refs, live over the whole function) and spills `blocks`. Settled: `if (param == 0)` passes
-  `param` to the error call, `rec = param` after it, `type`/`msg`/`size`/`start`/`stop` with `ret` before `msg`,
-  the maximum of `count` and `pause` as an `if`/`else`, `rec->segBlockSize * 500` for `blockMs`, states 0, 3, 5 and 7
-  as an explicit empty case. Ruled out: `rec` as the parameter, `const`/`register`, `for (;;)`, other types or
-  splits of `blocks` and `pause`.
 - `SSDsrEnroll_StorePattern` (`080655f4`): 5 lines at exact size. `path == 0 || strcpy || strcat || strcat` in one test, `path` tested before its
   free, the prompt removal written three times (after `lastPattern == 0`, a failed compare, `rulename == 0`) and two folded guards
   after `GetFileName4Rule` (they end the cse path, so `enroll + 64` is computed again). `path` must have a doubled life to be spilled:
