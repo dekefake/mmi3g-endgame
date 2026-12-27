@@ -3699,7 +3699,7 @@ Differences are the number of instructions of the best draft that differ.
   `08cc7440` 26, `08cd14a0` 28, `08cb0964` loadDirectory 19,
   `08cbbc40` Reset 15, `08cbeb68` 10, `08cbdf60` 25, `08cbc0a0` copyFrom 39,
   `08cbc5c8` 110.
-- `08cdc57c` addCode 22: the first four value bytes stay in r8 next to the 64-bit code in r9/r10; ours reuses r8. `08cdc840` findJoined
+- `08cdc840` findCombinedNode
   119: `text` is spilled in the firmware and stays in r14 in ours.
 - `08cd6ac8` nextText 59 (register names ignored): result in r2 where ours uses r0/r3, with the return branches that follow; gcse shares the addresses of
   getLocation and position, which the firmware loads again. Tried: `while`, `break` and `return` loops, a start variable, isLast inlines.
@@ -3846,8 +3846,8 @@ Differences are the number of instructions of the best draft that differ.
   - `08ca85c4` `convertPosition` (-160 +176, mostly shifted pool offsets): `switch` on the source unit, inside it on the target unit, cases in the order
     2, 1, 3, 4, 5, `goto done`, scale factors as `double` locals. The converted longitude is always in `r1` and the latitude in `r0`; from unit 3
     the latitude comes first and each constant is loaded just before its use. Ruled out: temporaries per case or shared by all, literal factors, helpers.
-  - `08e31b34` `CNavTripSegment::setValues` (-1 +2): our copy loop counts down from `count + 0` (`mov r2,r7; add #0,r7`), the firmware's
-    from `count`. Ruled out: one or two index variables, unsigned index, `!=` and `<=` bounds, pointers, copy helpers, `do` loops.
+  - `08cac2b8` `CGdbTile::string` (-1 +1): in `text[size - 1] = 0` the firmware loads the zero before `add #-1`, ours after. Ruled out: pointer,
+    index and reference forms, zero variables, `memset`, inline helpers and values, branch order, ternary.
   - `08e5a528` `CNavGrammarBuilder::addNumber` (-8 +8): only the registers of `number` (`r8`) and the quotient (`r10`) differ;
     tried digit locals, a stepping slot pointer, quotient by hand and signed/long types.
   - `08e5fa80` `CConstituentTraversor::resume` (-15 +15): the pending flag is in `r9` and `this + 64` in `r10`, ours swapped; tried a list
@@ -3919,7 +3919,7 @@ Parked functions, each complete in logic; the number is the differing lines.
   result reference's address is cached, `isUnified` in r12, ours r10). `const` and `*const` parameters ruled out for
   `08e675f4`.
 - Parked in the text functions: `08e7e500` (`readCharacter`, right size, 34 lines, registers only: an `unsigned` bit test helper for bit 7, one
-  `char` for the function that holds the last byte, two more in the four byte arm; the firmware has them in r1, r2, r3, ours in r3, r1, r2), `08e7f224` (`latinCompareExpanded`: place of the early exit block), `08e7bff0` (GPS checksum loop shape).
+  `char` for the function that holds the last byte, two more in the four byte arm; the firmware has them in r1, r2, r3, ours in r3, r1, r2), `08e7f224` (`latinCompareExpanded`: place of the early exit block).
 - Parked: `08e787bc` (`reportError`: `code` and the old flag swap r9 and r10; `const` parameters ruled out), `08e7c660` (`getDay`: one
   extra `mov r0,r1` before the compare of the month's length, and `bf.s`/`bra` at the early return; loop forms, helpers and `year--` ruled out).
 
@@ -3942,8 +3942,6 @@ Parked:
 - `08ea4b34` getExternalPoiData 8: data pointer in r7, then copied to r0; result variable and early returns ruled out.
 - `08ea9380` getChunkListText, `08ea9644` getNodeListText about 60: the inner loop stands before the outer test.
 - `08eaa03c` getPreviousTable 2: `mov #-1,r0` in a delay slot where ours has `nop`.
-- `08eaf658` loadLayerLibrary 13: inlined xac scan is right; the firmware reloads getLoadError each time and keeps
-  `&navDatabase` in r13, ours the other way round.
 - `08eb454c` unloadDestinations 12: loops are right, the address of the unload function goes through r2, ours r1; return types and
   the count getter ruled out.
 - `08eb4a54` createFreeMemory 5: `cmp/ge; bt.s; mov #1; mov #0` at the end, ours `movt`; `if`, ternary, inline getter ruled out.
@@ -3993,10 +3991,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 ## Literature application, SDS lists (0x8f16000-0x8f24000, `lwt/`)
 
-- `08f20fe0` (`CLwtSDSDataCollectorStrTiles::readTileSize`): right size, only the header pointer and the row amount swap `r3` and `r7`.
-  Ruled out: a header reference, a separate index or offset, the other term orders.
-
-  Ruled out: a header reference, a separate index or offset, the other term orders, `const` parameters, range helpers by value and reference.
 - `08f21044` (`readTileHeaderFromBinary` of the same class): 115 instructions against 121. The firmware keeps the header pointer in `r10` and
   builds the address of the second corner again for each call, ours keeps that address and spills the header. Ruled out: ternary, `if` and
   inline helper for the larger extent.
@@ -4025,7 +4019,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   Draft `out/drafts/08f1e9bc.cc` (the body sits in `if (pool)`). Also ruled out: a zero-extended 32-bit `and` (folds to one `tst`), in-place masking of
   a 64-bit local, inline helpers taking the low word or returning the widened mask, a shift pair for the low word, six associations of the three-way
   `and`.
-- `08f11150` (`CLwtTryBestMatchPlus::splitHouseNumber`), 220 instructions against 221: the firmware sign-extends the saved separator (`exts.b r8,r8`) before the second copy and gives it r8. Ruled out: `unsigned char`, `int` and `short` separator, loop over a character local.
 
   - `08ef7970` (`mostSendSpeakers` of mmi_most_lang): the pointer into the 16 spoken languages lives in r8 and the language code in r9 in the firmware, the
     other way round here. Ruled out: `if (amount > 0)` guard, pointer loop, forms of the language code.
@@ -4125,9 +4118,7 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 - Registers swapped: `08e823ac` initializeNobss (r9/r10; the settings value is read from
   0x987496c with `mov #188,r0; mov.l @(r0,r1)` in both branches) 62.
-- `08e83ad4` createChannelLock 14 (right size, `r9`-`r11` rotated: result, task, table), `08e8d96c`
-  checkHeader 13 (one `int i` for the driver, disc and count loops, a `goto failed` tail; only the count loop's registers r5-r7 are left,
-  right with `-fno-if-conversion` but then `count++` keeps its branch; 40 forms of the count ruled out), `08e8401c` splitSeconds 32
+- `08e8401c` splitSeconds 32
   (the year lives in the frame after the leap year test, one store and two loads).
 - `08e8a2e0` watchDebugLevel 35 with `-fno-gcse` and the wait in an inline function that returns the "still open" flag in a `for` over all
   opened files: all that is left is that the firmware keeps the addresses of three functions and of `g_isEnabled` in registers, which gcse does.

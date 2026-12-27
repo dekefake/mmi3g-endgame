@@ -61,6 +61,11 @@ static inline int isDigit(int character)
     return *(character + characterTypes) >> 2 & 1;
 }
 
+static inline int isAlphanumeric(int character)
+{
+    return *(character + characterTypes) & CharacterAlphanumeric;
+}
+
 int CLwtTryBestMatchPlus::isList(const char *text)
 {
     if (text) {
@@ -106,6 +111,60 @@ void CLwtTryBestMatchPlus::splitCountryCode(char *text, char **country, char **n
         first++;
     *name = first;
     *country = second;
+}
+
+void CLwtTryBestMatchPlus::splitHouseNumber(CISLitColumns *columns)
+{
+    if (columns->m_columns[ColumnHouseNumber].m_text[0])
+        return;
+    char *start = columns->m_columns[ColumnStreet].m_text;
+    char *p = start;
+    while (*p)
+        p++;
+    p--;
+    int hasDigit = 0;
+    while (p >= start && isAlphanumeric((unsigned char)*p)) {
+        if (isDigit((unsigned char)*p))
+            hasDigit = 1;
+        p--;
+    }
+    p++;
+    if (hasDigit) {
+        if (p > start) {
+            copyLitText(columns->m_columns[ColumnHouseNumber].m_text, p, TextSize);
+            p--;
+            while (p >= start && *p == ' ')
+                *p-- = 0;
+        }
+        return;
+    }
+    p = start;
+    while (isAlphanumeric((unsigned char)*p)) {
+        if (isDigit((unsigned char)*p))
+            hasDigit = 1;
+        p++;
+    }
+    if (!hasDigit)
+        return;
+    if (!*p)
+        return;
+    char first = p >= start + 2 ? p[-2] : 0;
+    char second = p >= start + 1 ? p[-1] : 0;
+    if (!(isDifferent(first, 'S') | isDifferent(second, 'T')))
+        return;
+    if (!(isDifferent(first, 'N') | isDifferent(second, 'D')))
+        return;
+    if (!(isDifferent(first, 'R') | isDifferent(second, 'D')))
+        return;
+    if (!(isDifferent(first, 'T') | isDifferent(second, 'H')))
+        return;
+    char separator = *p;
+    *p = 0;
+    copyLitText(columns->m_columns[ColumnHouseNumber].m_text, start, TextSize);
+    *p = separator;
+    while (isEqual(*p, ' ') | isEqual(*p, ','))
+        p++;
+    copyLitText(columns->m_columns[ColumnStreet].m_text, p, TextSize);
 }
 
 void CLwtTryBestMatchPlus::normalizeDialCode(char *text)
