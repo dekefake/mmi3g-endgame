@@ -13877,3 +13877,16 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   so choose `continue` or `break`/fall-through separately per arm. Case order matters too when the tails of cases are merged.
 - **Both operands of a range test are extended once more in front of the subtractions**: the test is an inlined helper with an `unsigned char`
   parameter, not a macro.
+- `movt r2; movt r1; tst r1,r2` where ours has `and; tst`: one of the two flags was set by a branch (`if (a) x = 0; else x = 1;`, then
+  `x && !b`). `extu.b` behind such an `and` is C++ `bool`: the function was C. Two zero tests folded into one `or` need arguments of different types.
+- An inline function's result that is tested again behind the inlined body (`mov #0,r1; mov #-1,r1; tst r1,r1`) instead of
+  jumping straight on: the inline function returns `short`, not `int`.
+- One failing path that fills its delay slot with its own store and branches to a separate `mov #-1`, while the others carry
+  `mov #-1` in the slot: every path is `goto failed` to one `return -1` at the end. Delayed branches copy the first
+  instruction of the target into empty slots.
+- A flag tested again although it is known (`mov #0,r12; ... tst r12,r12`) and a zero register shared by two loop
+  headers: a second variable set to 0 in front of the test (`int isFound = 0; if (isNew)`) keeps the jump from being
+  threaded and supplies the zero.
+- In a C library with a few C++ files, the C++ files may have been built without `-fno-rerun-cse-after-loop`: the last 12
+  lines of `xacGetLayerNames.cc` (which pointer register holds which local) needed only that. Stack arguments of type
+  `short` read with `mov.w` mark a C++ file; C reads them with `mov.l` and narrows.
