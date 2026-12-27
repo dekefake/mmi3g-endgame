@@ -189,7 +189,7 @@ void CGMapNameIcon::displayBounds(SGMapNamePoint *from, SGMapNamePoint *to)
 
 void CGMapNameIcon::set(CGMapNameContext *view, const SGMapNameSource &source)
 {
-    init(view, source.m_position, source.m_globalLow, source.m_globalHigh, source.m_element, source.m_priority, source.m_tile,
+    init(view, source.m_position, source.m_globalLow, source.m_globalHigh, source.m_element, source.priority(), source.tile(),
          source.m_style);
     m_layer = source.m_layer;
     m_state = source.m_state;
