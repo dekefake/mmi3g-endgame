@@ -3980,8 +3980,6 @@ Differences are the number of instructions of the best draft that differ.
 - Raw route (`CGdbRawRouteContent*.cc`):
   - `08cafe50` `CGdbCluster::loadTile` (-32 +34): `this` and the tile entry swap `r9`/`r10`; `size = 50000` is stored ahead of the kind
     test, yet the kind is read again for the next one. Ruled out: ternary, `switch`, inline size helpers, a separate null test after the check.
-  - `08ca1870` `CGTrailController::addUpdateBounds` (-6 +6): only the register that holds `last` before it goes to the stack differs (`r8`,
-    later reused for the start index, against `r13`). Ruled out: min/max helpers, ternaries, a reused parameter, a volatile end, cse and gcse flags.
   - `08ca2634` `CGTrailController::findRange` (-5 +5): the zero of the two flags is loaded into `r0` ahead of the trace scope's stores, ours
     into `r1` after them. Ruled out: order, type and position of the flags, a shared zero, clearing helpers, an info pointer.
   - `08ca85c4` `convertPosition` (-160 +176, mostly shifted pool offsets): `switch` on the source unit, inside it on the target unit, cases in the order
