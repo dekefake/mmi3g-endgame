@@ -51,12 +51,12 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   `malloc` in r13 and the tail moves. A `goto` cleanup ladder also fails to match (114 of 152).
   Nesting from the timer on gets r8/r9/r10 right too, with the blocks moved. The original stores its zeros after `TimerInit` from
   the `MutexInit` result, ours from the `TimerInit` one; not the cse path length, a named result or an inlined timer helper.
-- `SAIPDevCBData_AMXPacketCapturedCB` (`080f88ec`, AMX capture callback: switch on the message type, case 0 dumps,
-  demultiplexes and stores samples, cases 4/5 walk the source list, case 2/3 set the capture state): the structure
-  matches (the PAL twin `SAIPDevCBData_PALPacketCapturedCB` shows the shape); only `ret`, `size` and `msg` sit in
-  r12/r10/r11 where the original has r10/r11/r12 (24 of 438 halfwords). Not moved by: declaration order of `ret`
-  and `c`, setting `ret = 1` before `c = 0`, a local copy of `size`, `return ret` in the null tests (an `||` of the
-  null tests breaks the structure).
+  Early returns with one `err` assigned by all three init calls are closest (23 aligned lines, exact size): only the zeros after
+  `TimerInit` (ours `r0`, copied to r8) and the placement of the last cleanup differ. No help there: `err` for some of the calls only,
+  an inlined list or timer helper, the success path nested, a shared `fail` label, `err |=`.
+- `Voices_Score` (`080cca24`): first draft only, 2168 of 2200 bytes, 533 aligned lines differ. It inlines the scoring of all voices
+  (diagonal, wide and matrix dot products, rounding shifts) and of a single voice, the latter in a `do`/`while` over the voice list
+  that keeps the best one. No register work was done.
 - `sRecorder_Thread` (08087ccc): the code shape matches, register allocation does not. The original keeps the main
   `rec` in a stack slot (`@(28,r14)`) and gives r12/r13 to `pause`/`blocks` of the inlined `sRecorder_SegInit`; ours
   gives r12 to `rec` (65 refs, live over the whole function) and spills `blocks`. Settled: `if (param == 0)` passes
@@ -64,63 +64,47 @@ lists (`0809f110`-`080b2e38`, `080fe7d4`-`08110d28`), and the spell matcher (`08
   the maximum of `count` and `pause` as an `if`/`else`, `rec->segBlockSize * 500` for `blockMs`, states 0, 3, 5 and 7
   as an explicit empty case. Ruled out: `rec` as the parameter, `const`/`register`, `for (;;)`, other types or
   splits of `blocks` and `pause`.
-- `SSVERulePatternList_GetFileName4Rule` (`080703f0`): written like its sibling below, with `list` not initialised: all registers and the
-  code after the prefix match, 16 bytes short. The original spills `dot` (slot 24) where ours gives it r8, and keeps
-  a second copy of the rule name in r10 while it builds the "@voice:" name. A later use of `dot` spills it; the copy is folded
-  by cse in every form tried (local, inline helper by value or address). `080706d4`
-  (`LookUp4IncompleteEncodedVEPrompt`): 3 of 352 halfwords, the "@voice:" text is in r8 instead of r11 (greg allocates it
-  after the 3 higher-priority pseudos with no conflict on r8/r9). Ruled out: non-mutated `baseLen`, top-level
-  decls/inits, `addPrefix` inline helper, `strlen` arg order, signed `int` lens, string literal `"@voice:"`, `pfx`
-  local, split `strcat`, separate `buf = malloc`.
-- `SSDsrEnroll_StorePattern` (`080655f4`): 3 of 284 halfwords, exact size, with a chain of single `else if` guards, `len += 2; len += strlen(extension);`
-  and `char *path = 0;` between `strlen(fileName)` and the `len == 0` test. Left: that `path = 0` store, and the `len == 0` arm
-  runs through the `path != 0` test. Freeing `path` inside the `else` gives the original's branches, but `path` then takes r11 and
-  `number` goes to the frame (global-alloc priority 1538 against 1176; the original spills `path`). No help: `const` parameters, `len` forms.
-- SAIP and SAOP: `080998f4` (77: the
-  original spills `type` and has two copies of the configuration).
-- StarRec lists and scores (`starrec/`): `0810d5ac` (44; setting `skip = 1` before `LogAdd` gets the exact 24-byte frame, `table/base` vs `data/skip` swap in r12/r13), `080b239c` (everything but the loop guard, 216 of 220 bytes, with an inlined `Search_Fill` that indexes `cur[k]` and does `idx--` as its own statement: the original compares `n` with a fresh `mov #0,r0`, ours reuses `k`'s r2; run-once loops, joins and a separate zero `ret` do not split them).
+- `SSVERulePatternList_GetFileName4Rule` (`080703f0`): written like `080706d4`, with `list` not initialised: exact size, 11 lines, only
+  the block that builds the "@voice:" name. The original keeps a second copy of the rule name in r10, leaves r8 free (a `list` copy that is
+  gone, as in `080706d4`) and has the text in r11; ours has the text in r8 and reads the name from its slot. The null checks on
+  copies that match `080706d4` fold here in the first cse pass, whatever their number, order or kind: nothing ends the path between
+  the `rulename == 0` guard and the block, where `080706d4` has the join after its mutex wait.
+- `SSDsrEnroll_StorePattern` (`080655f4`): exact flow with single `else if` guards, `len += 2; len += strlen(extension);`, `path` freed inside
+  the `else`, and both prompt lookups written `if (LookUp(...) != 0) ret = 0; else ...`, which keeps `enroll + 64` in one register. Left:
+  the original spills `path` and `rulename` and has `number` in r13, ours `path` in r11 and `number` in the frame. `path` (10 references
+  over 195 insns, 0.154) must fall below `number` (0.118); a doubled life, as from a first set to a constant, would do it, but a
+  `path = 0` anywhere stays as a store or is dropped before allocation. No help: `const` parameters, `len` forms, doubled calls.
+- StarRec lists and scores (`starrec/`): `080b239c` (everything but the loop guard, 216 of 220 bytes, with an inlined `Search_Fill` that indexes `cur[k]` and does `idx--` as its own statement: the original compares `n` with a fresh `mov #0,r0`, ours reuses `k`'s r2; run-once loops, joins, a separate zero `ret`, null checks on the helper's parameters and one `i` shared with the call result do not split them).
 
 - `DsrF_Initialize` (`080ac104`, starrec: takes a free slot of `DSR_handles`, fills the config defaults, declares 73 recognizer parameters, then `Srec_Create`, `DsrLists_Create`, `SearchTask_Create`): size right but for 4 bytes, one difference. The original loads the type `0x10000001` from the pool at each of its six uses, ours keeps it in r13. The declarations are `while (error == 0) { error = Declare(...); if (error != 0) break; ...; break; }` after `error = Rps_Alloc(param)`: that puts the point where cse clears its table (1000 insns) in the right place for everything else; `if (error == 0)` chains and `do {} while (0)` move it and copy the address of `Rps_DeclareParameter`. Needs `param = &dsr->param` and `config` in that order, `int error = 0` before the defaults, pointers for `computePitch` and `volumeScale`, an `unsigned` `ret`, `id = k + 0x2001` ahead of `int2dezstr`. The type as a local (`unsigned int type = 0x10000001;`, anywhere from the function top to the head of the `while`) gives those six loads and the right size (1982); left are the six late `StarRec_PAL_strcpy` calls, `jsr @r13` in ours where the original loads the address for each call (r1, r2). How it comes about: cse sees the chain twice, once as its own block from the loop label (flush after 1000 insns, at the first late `strcpy`) and once behind the defaults through the followed loop-entry jump (flush near the 42nd declaration), so the late `strcpy` address and the `""` string are new pseudos there; cse2 has one block from the config test and turns each into a copy of the pseudo of the defaults, but its flush one declaration later leaves the calls after it on the copy, which finds r13 free. With the copy taken away (function pointer) the `""` string takes r13 instead: the original gives r13 to nothing between the `0x30000002` pair and the `id` loop, so either all its late uses are on the pseudos of the defaults (cse2 flush at least 110 insns later) or r13 is held by something that leaves no code. Ruled out: a real loop (nothing is hoisted), a run-once flag, `continue` for `break`, locals for the other types, the copy through a function pointer, at the block or inside the `while` (the calls match, 8 bytes more for the string; `out/drafts/fable8/DsrF_Initialize.copy-pointer.c`), 1 to 39 empty `__asm__("")` insns at the head of the `while` to move the flush earlier (worse at every step; they also lengthen the live ranges, so a later flush cannot be tested that way), `error = Rps_Alloc(param)` outside `while`, `do {} while (0)` inside `if`, splitting `while` at mid-chain params, `goto done_decl`, `switch (0)`, `static inline` `DsrF_DeclareParams`/`DsrF_InitDefaults` helpers. Draft `out/drafts/fable8/DsrF_Initialize.c`
 - `Spellm_TwoListMatch_Step2` (`080d9d70`, spellm): exact size (1960, down to 154 of 980 halfwords). Chaining `tlm->positions = tlm->rows = tlm->bitPositions = 0;`, `row = -1; bitpos = 0; value = -1; first = 1; scores = tlm->scores;`, `if (tlm->nrows == tlm->maxRows)`, and splitting `bitpos += bits[code];` before `skipLow2` fixes `row` (r13) and `bitpos` (r12) at exact size; remaining are `code`/grown-list bases r8/r9 swap (`code` has 26 refs vs 32 needed), `Step1` `spellm` r8->r11 copy, store order at `0x48a`, and row compare at `0x59c`. Ruled out: duplicating `add` tail or whole `add` block, `for (;;)` skip/outer loops, `Step1` local `sp` copy/`void *` arg, `u32`/`u8` `code`, duplicating `readHigh`/`readLow`. Draft in the handoff as `Spellm_TwoListMatch_Step2.c`
-- `DSR_GetVersion` (`080ee0cc`, dsrservice: the `ret` chain of `DSR_StartTraining` around an inlined `SSDsr_GetVersion(dsr, &version, &info)`: guards on the router, `*version`, `*info` and `handle >= 0`, `DsrF_Initialize` (`080ac104`), `DsrI_Info` into `*info` with version `1.5.6`, `DsrF_Abort`, `handle = -1`, both freed on failure; then `080edc90(dsr, response, version, info)` and `getversion_error` `SSS_ERROR`/`SSS_OK` in two arms): 242 of 370, all of it one cse difference. The original's cse path ends after the second guard arm, so from the third on it reloads the `SSDsr_SetErrorMsg` address and uses the helper's own `dsr` (r8) and `info` pointer (r13); ours keeps the outer `dsr` and r12 to the end of the guards, which also swaps r8 and r10. cse follows at most 9 jumps and ours reaches `*info` as the ninth, so the original has one more jump before it that is still there in cse2 and gone at the end (or its third guard is no single-use label after a barrier). Ruled out: early returns in the guard arms, `dsr == 0 ||`, null checks of `dsr`/`version`/`info` in either function as own arms (all folded before cse2), a dead assignment behind a test, `if (ret == 0)` between the guards (right registers, but 16 bytes longer: the tests stay); extra foldable `handle == 0`/`dsr == 0` arms ahead of the helper (744, any number of them). As a diagnosis `--param max-cse-path-length=6` gives the size (748) with 65 left, registers only (`msg` r9 for r8, `dsr` r8 for r10, `ret` r12 for r11), so four path entries are missing in ours; the firmware also stores the helper's `value = 0` from `ret` (r11) where ours uses r0, the `GCFStruct_CreateRespHeader` result, so its path does not know that result as zero. A `self = dsr` copy in the helper for the guards before or after the split, with and without `-fno-rerun-cse-after-loop`, `-fno-cse-follow-jumps` or `-fno-cse-skip-blocks`, changes nothing (242 to 255). Draft in the handoff as `DSR_GetVersion.c`
+- `DSR_GetVersion` (`080ee0cc`, dsrservice: the `ret` chain of `DSR_StartTraining` around an inlined `SSDsr_GetVersion(dsr, &version, &info)`: guards on the router, `*version`, `*info` and `handle >= 0`, `DsrF_Initialize` (`080ac104`), `DsrI_Info` into `*info` with version `1.5.6`, `DsrF_Abort`, `handle = -1`, both freed on failure; then `080edc90(dsr, response, version, info)` and `getversion_error` `SSS_ERROR`/`SSS_OK` in two arms): 242 of 370, all of it one cse difference. The original's cse path ends after the second guard arm, so from the third on it reloads the `SSDsr_SetErrorMsg` address and uses the helper's own `dsr` (r8) and `info` pointer (r13); ours keeps the outer `dsr` and r12 to the end of the guards, which also swaps r8 and r10. cse follows at most 9 jumps and ours reaches `*info` as the ninth, so the original has one more jump before it that is still there in cse2 and gone at the end (or its third guard is no single-use label after a barrier). Ruled out: early returns in the guard arms, `dsr == 0 ||`, null checks of `dsr`/`version`/`info` in either function as own arms (all folded before cse2), a dead assignment behind a test, `if (ret == 0)` between the guards (right registers, but 16 bytes longer: the tests stay); extra foldable `handle == 0`/`dsr == 0` arms ahead of the helper (744, any number of them). As a diagnosis `--param max-cse-path-length=6` gives the size (748) with 65 left, registers only (`msg` r9 for r8, `dsr` r8 for r10, `ret` r12 for r11), so four path entries are missing in ours; the firmware also stores the helper's `value = 0` from `ret` (r11) where ours uses r0, the `GCFStruct_CreateRespHeader` result, so its path does not know that result as zero. A `self = dsr` copy in the helper for the guards before or after the split, with and without `-fno-rerun-cse-after-loop`, `-fno-cse-follow-jumps` or `-fno-cse-skip-blocks`, changes nothing (242 to 255). Null checks and an `int ret = 0; if (dsr == 0) ret = 1; if (ret == 0)` guard in front of the arms or before `handle >= 0` fold in the first cse pass. Draft in the handoff as `DSR_GetVersion.c`
 
 ### Near misses
 
 Drafts with the right calls and blocks, by differing lines of the disassembly. For most of them only declaration
 orders and split conditions were tried; "swap" is two callee-saved registers exchanged throughout.
 
-- `Wbd11Stream_Create` `080dab34` (26 aligned, size right, only sched2 order). Two `calloc`s, then a run of constant stores into a
+- `Wbd11Stream_Create` `080dab34` (13 aligned, size right, only sched2 order). Two `calloc`s, then a run of constant stores into a
   3540 byte state: `int` at 3404, four 28 byte band records from 3408 (`short mode[5], low, high, shift; int step; short f16, f18,
   f20, f22`), three table pointers at 3520, two `int`s, the stream's `in`, `out` and `state`. The order of the `short` stores is
   settled (per band f16, f20, f18, f22, low, high, shift; then all modes, each band's after its table pointer). Left: the places
   of the word stores among them. Tried: 4600 random placements, the two `0x590b2` stores adjacent, the stream stores ahead of the
-  last band's modes.
-- Recognizer lists, lexicon and signal code (`starrec/`): `0810c910` (`MelBank_Free`: the original saves r8 without using it and has `bank` in r9 and `handle` in r10, the plain form has them in r8 and r9; an `int` result returned uninitialised is two insns longer; draft `out/drafts/MelBank_Free.c`), `0810c950` (`MelBank_Create`, 45 halfwords, one insn short, all in the `(size - 6) / 7` block: the original has `rest` in r3, the quotient temporaries in r6 and r7, `bands` in r2 by `mov r6,r2; sub r7,r2`, and for the range test copies it (`mov r2,r3; add #-1,r2`, r3 stored); ours has `rest` in r2 and the quotient in r3 in place. `rest % 7 == 0`, the divisor in a local (a real division, shorter), a second variable for the stored count and all declaration orders give the same code; draft `out/drafts/MelBank_Create.c`).
-- SPM and DSR: `08083934` (`SCLFile_GetCollation`, 10 lines: the original zeroes a register of its own after the null tests (`mov #0,r12` in the `bf.s` slot) and stores it as `str = 0` after the failed ReadString8, and copies `collation` early; ours takes the zero from the StrLen result (`mov r0,r11`). An extra zeroed local assigned there is folded back to the result register by cse; `if (ret != 1)` after StrLen moves it to the FindTag result; sequential `if (ret == 1)` blocks are further off; a local zeroed at its declaration or at the head of the else arm and stored as `str = (char *)zero` is folded the same way (cse takes the register tested last on the path); draft `out/drafts/SCLFile_GetCollation.c`).
+  last band's modes. Climbing over the word store positions gives 13: `stream->f0` among the modes of band 2, `tables[2]`, `f3532`, `f4`, `state`,
+  `f3536` at the end. Left: the two `0x590b2` stores come out apart (the original has them around the `=252` load), the load of
+  `tables[0]` and `tables[2]`. `long` or pointer types for the word members make no difference.
 - Speech output (`stts/`): `STTS_PlayFile` `080e322c`
   (size right: `stts` r9, the inlined helpers' error code r10, `ret` r11, ours r11, r9, r10. One `else if (...) ret =
   STTS_ERROR;` arm per call gives the second helper its own `mov #0`, as the firmware has; left are the order of
   those three (`stts` 21 references across 750 insns, the error code 7 across 92, `ret` 24 across 800) and the zero of
-  `status`, which the firmware loads on its own and ours shares with the `playing` flag).
+  `status`, which the firmware loads on its own and ours shares with the `playing` flag). No help: `status` and `err` as copies
+  of each other, the declaration order, an uninitialised `ret`.
 
 ### Drafts with the right structure
 
 Every call and block is in place; what is left is register allocation. Priorities are greg's `floor_log2(refs) * refs /
 live length` from a `-dl -dg` dump.
 
-- `SAIP_InitDevice` (`080962d8`, the channel source creation inlined): 74. The original keeps a zero for `config.f12` and
-  `config.parent` in r11 across the calls and spills `channels` to `@(144,r14)`; ours gives r11 to `channels` (4 refs over
-  140 insns). An outer `int zero = 0;` passed to the helper has the right priority and the frame only when a test
-  `if (ret == 1)` after `StarRec_CC_ChannelConfig_Normal` ends cse's block, which adds a `cmp/eq #1` the original does not
-  have. Tried: zero locals and parameters, repeated stores, flat and nested `ret == 1` chains, foldable null checks,
-  `max-cse-path-length` 1 to 13, and a hill-climb over statement and declaration orders (95 to 74, r11 stays with `channels`).
-- `GdmResHeap_Alloc` (`080fe080`, a best fit search, block link and new block, all inlined): 26 of 215. It needs
-  `if (found == 0) return 0;` in the search, `entry` advanced only in the arm below the end, `best = cur + 16` before the
-  other fields of a new block and `size` set before `owner`. Left: the search result and its copy sit in r1 and r7 and the
-  new block's data pointer and `best` in r2 and r4, where ours merges each pair: the original tests r1, uses r1 in the first
-  `if` and r7 in the second. Tried: a separate result variable, assignment orders, a 55 s permuter run, a `result` variable
-  with one return in the search helper (37), a result variable for the final `best` only, copies of the helper's result in
-  the caller in four forms, a hill-climb (all 28 or worse).
 - `prompterRegisterCallbacks` (`08054ee0`, `prompterCheckSystemcallConfiguration` inlined): 52; `err` r13, `ret` r12, the
   helper's result r11, configuration manager and name r10, component copy r9. Tried: declaration orders, `do while`, a
   permuter run, a hill-climb (no gain).
@@ -144,28 +128,6 @@ live length` from a `-dl -dg` dump.
   its `cpd` copy to `@(116,r14)` and keeps the addresses of `StarRec_BStrReadChar`, `itostr`, `strlen` and `strcat` in
   r13/r8/r9/r8; ours keeps `cpd` in r12 and reloads the first address, which moves every later frame offset by 4. The
   `\\` and `/` scan needs an `(unsigned char)` cast; the section length test is `if (n == 11) ... else if (n == 12)`.
-- `SaopChain_Create` (`0808fa64`): 363 of 1579. `if (bad argument) ret = 1; else { ... final block }`, the chain allocated
-  inside the `else`; seven helpers inlined in this order: format (`SaopChain_ParseFormat`, `SaopFormat_Set`), PaCo, devices
-  (name copy, `SaopDevice_Create`, end callback), channel binding (`found != 1` loop), converter (two `calloc`, a three
-  field parser with limits 50000, 2000 and 1, `StarRec_CC_Init`, a per channel input search and `StarRec_CC_ChannelAdd`),
-  latency (`double` maths, `chain->f16 = (unsigned int)(...) + 1`). The helper at `08091e38` creates the format, the one at
-  `08092624` returns a device's channel ids. Left: every helper's `err` is on the stack in ours and in a register in the
-  original, the zero inits read `ret` back from its slot in another order, and the first `ret = 7` arms are not shared.
-- `SAIP_SyncThread` (`08095158`): 746 of 1702, structure only. Helpers inlined: start message (data and reference
-  channel, four header setters each), recognition data, hands-free data (takes the 16 byte header the thread got from
-  `StarRec_CC_InputProcessing`), the `switch (saip->state)` over them, AMX packet reset and release, packet handling. The
-  inner loop is `do { ... } while (ret == 1 && more != 0 && last == 0)`. Left: the original has `saip`, `done` and the
-  overrun counter of the thread in stack slots 112 to 120 and gives every helper's `saip` copy a register; ours keeps the
-  thread's `saip` in r11 and spills the helpers' copies and results, eight bytes more frame. A parameter typed
-  `struct Saip *`, a `const` local, `while` and `for (;;)` loops change nothing.
-- `SAIP_InitMode` (`08096a64`): 199 of 1983, long runs identical. Inlined: SSE setup (BSD file loader into a 28 byte
-  table of up to three files, recognition and hands-free mode setters, the post configuration file loader with the SSE
-  message helper), converter setup (three channel control parameters with limits 50000 and 2000) and the result buffer.
-  It needs early `return ret;` with `ret = 6;` set once before the eight configuration reads (an `else if` chain with
-  `ret = 6` in each arm is 550), `(rec | ref)` for the echo switches, `size != fread(...)`, and
-  `saip->f148 = saip->f140 == 22050 ? (unsigned int)saip->f144 >> 1 : saip->f144;` (a temporary is 398). Left: the original
-  loads `ret = 5` and `ret = 4` into r9 and jumps to one exit, the zero inits of the SSE setup and the converter setup use
-  other registers and orders, `ret` and the file handle of the post file loader are r10/r11 against r11/r10.
 - `DSR_TextEnroll` (`08067f50`, 4 KB): a first draft has the calls in order and nothing aligned (2030 instructions against
   1995, a larger frame). GCC does not inline the tail helpers of that draft at `-Os` (they compile only with `always_inline`), so
   the original has the tail written out at each site, and its failure paths share exits (`SS_FreePath` and `DSR_ERROR`)
@@ -183,10 +145,6 @@ live length` from a `-dl -dg` dump.
   `080dad38` (unpacks one coded frame into 29 `unsigned short` parameters with `080dad0c`) and its caller `080daef0`
   (decodes the frame through `081119e4`, `08112208`, `08111d1c` into 240 samples) sit outside those ranges but are
   the same decoder's entry: skip.
-- `SSDsr_RecogFromFile` (`080ea6c0`): 3 of 1008 halfwords, size right: `isVqvFile = 0` is stored after the other zeros in
-  the original, before `msg = 0` in ours. Put last, `isVqvFile` gets r10 instead of slot 28: `err` (r10) must be live at least up to
-  it. What got it there: `int vqv` declared first but zeroed last, and in the byte swap of `dataSize` the two middle masks read into locals.
-  Ruled out: all 720 orders of the zeros, single compiler flags, an `err` test around `DsrF_StartRecog`.
 - Drafts with the calls in place but registers or loop shapes far off, by aligned lines: `DecoderAns_Decode` `080a1954`
   (134), `StarRecNet_Activate` `081023b4` (183).
 - `08114e14`, `08114f90`, `0811511c`, `08115390` and `081144a0` call each other and the codec (`08114cbc`, `081164e8`)
@@ -206,15 +164,6 @@ live length` from a `-dl -dg` dump.
   pointer's 0.143), and case 7 of the static switch keeps its own va_arg head at `080aabf4`. Ruled out: error variables
   per arm, `ret = 0` per case, order of the two stores, ident lookup as inline helper (any
   parameter order), `switch` or one result variable in the inlined helpers, a second `Text_Join` arm that cross-jumps.
-- `SPMConvertThread` (`08078398`): 98 halfwords, size and flow right. The languages case zeroes `resp` and the helper's
-  first four locals through two registers, cse shares one across the `== 1` branch in ours; `ret`/`state` of the two abort
-  cases are in r8/r9 and the reset helper's `msg`/`conv` copies in r9/r11, ours swapped (equal priority). Ruled out:
-  switch, inverted test, own flag, one variable per case, declaration order. The 98 is with a dead
-  `state = 1; while (state == 0) result = 0;` in front of the helper call, which must not stay: without it (268, 4
-  bytes long) cse1 gives the helper's first four zero stores the pseudo of the case's `resp = 0`, that zero then
-  lives over the call in r8 and the helper's `resp` copy is spilled. The original has a fresh zero in r0 there, so
-  the path from `resp = 0` into the helper was cut for cse1 and cse2 (a label with two uses in front of the helper,
-  gone later). The call result through a variable, two separate `if`s and a flag all keep the path.
 - `Svox_LoadLingware` (`080e1b48`): 31 aligned, 8 bytes short. `value = 0` of the numeric id is built in r0, ours r1 (load
   and reload case); in the reload arm the original reads `player->pool` through the outer `player` and keeps the
   `item == 0` test cse drops in ours. Ruled out: types of `value`, shared parse helpers, a zero passed as parameter,
@@ -229,8 +178,11 @@ live length` from a `-dl -dg` dump.
   index of the lookup helper starts as a copy of its `err` (r5), set to 0 just before. cse folds any copy written in
   the same block (`index = err`, chained assignments, a zero pinned to r5); `err` itself pinned to r5 keeps the copy
   but swaps `index` and `last` (r8/r9, 167 off). postreload leaves a register copy alone, so the copy must reach
-  reload: a label stood between the two assignments through cse and combine. Ruled out: about 50 forms of the zeroes
-  around it, declaration, statement and helper parameter orders.
+  reload. Doubling the two loads of `count` and `phases` in both arms of `if (whole != 0)` between `err = 0` and `index = err`
+  keeps the copy and its register r5, but swaps `index` and `last` (r8/r9, 36 lines): `index` then has priority 0.46 against 0.40,
+  and in the plain form 0.23, because a set known to be zero doubles its life. So the original's copy still carries the zero as a
+  note. Ruled out: about 50 forms of the zeroes around it, null checks of `self` and `net` as breaks (the tests stay),
+  declaration, statement and helper parameter orders.
 - `SpeakerStats_Adapt` (`0810bd30`): size right, registers differ (554 aligned). The original has the offset pointer in
   r11, `score`, `ret` and the line pointer in r12, the shift in r7 (ours r5) and the line in r6.
 - `080d5784` (14712 bytes, spell matcher): untried.

@@ -14335,3 +14335,31 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   moves the jump one instruction up. Put them before that `mov.w`.
 - **The right variables spilled but in other slots**: list every slot with its accesses for both sides. Slots follow the pseudo numbers, so the first slot that is
   off names the variable whose declaration or extra copy is misplaced (`vgiRadialSpan`).
+- **A zero in a callee-saved register of its own, stored after a call, where ours stores the call result just tested as zero**: the zero is the
+  initialiser of a variable that is assigned further on (`int calc = 0;` ... `(calc = Crc32Calc(str, len)) != crc`). cse keeps the pseudo of
+  the zero class whose last use lies behind the current path, so an extra zero local without a later set folds back to the call result; with
+  it a plain `str = 0;` uses the register (`spm/SCLFile_GetCollation.c`).
+- **A callee-saved register saved but never used, or skipped in the allocation order (r8, r9 free but a constant in r11)**: pseudos held it
+  through global alloc and copy propagation removed them. They are the copies of an inlined block's pointers
+  (`struct X *owner = list; const char *name = rulename;`) that outlive both cse passes because of null checks on the copies
+  (`if (owner == 0) ret = 1; else if (name == 0) ret = 1; else ...`), which leave no code
+  (`verulelist/SSVERulePatternList_LookUp4IncompleteEncodedVEPrompt.c`), or of a helper that starts `int ret = 0; if (p == 0) ret = 1; if
+  (ret == 0) {...}` (`starrec/MelBank_Free.c`). Mixing the copy and the outer variable in the uses then sets the reference counts.
+- **An inlined parameter in the frame although a register is free, right slot order**: it conflicts with the address its neighbour is loaded from. Make
+  both locals of the helper, declared in slot order and assigned the other way round (`void *cc; int *channels; channels = ids; cc = saip->cc;`)
+  (`saip/SAIP_InitDevice.c`).
+- **The registers of reloads rotate by one from some point on**: count the reloads since the last equal one. A value that a test takes from the
+  register it was just loaded into uses none, one read again through another variable uses one.
+- **A variable in the frame that ours keeps in a register, helper copies the other way round**: cse replaced the copies by the caller's variable.
+  `if (c) x = a + b; else x = a;` instead of `x = a; if (c) x += b;` ends its path (`saip/SAIP_SyncThread.c`).
+- **Two zero stores in swapped order**: give the locals their real types. Distinct pointer types, an `enum` and `long` against `int` have alias sets of
+  their own, and only stores of the same set keep their order in the scheduler.
+- A quotient copied to a second register before use (`mov r2,r3; add #-1,r2`) next to a remainder test: the source divides
+  twice, with the remainder in a variable: `rem = rest % 7; if (rem == 0) set(rest / 7);`. `if (rest % 7 == 0)` and
+  `q * 7 == rest` both lose the copy.
+- An inlined helper keeps copies of both its parameters when its checks go through the result, `int ret = 1; if (a == 0 || b == 0) ret = 5;
+  if (ret == 1) {...}`, with the locals assigned after the guard. The order of those assignments, a dead `err = 0` among them,
+  decides which zero register each store uses (`saip/SAIPConfData_GetModeType.c`).
+- Parameters stored to the frame late, after the first loads through them (`mov.l @(16,r5),r12; ...; mov.l r5,@(4,r14)`), and
+  frame slots in parameter order: the rest of the body is an inlined function with its own copies of the parameters. The loop label
+  starts a new cse path, so the copies survive there and carry few references (`starrec/Scores_Accumulate.c`).
