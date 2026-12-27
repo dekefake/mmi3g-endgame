@@ -972,6 +972,7 @@
 080af710 src/SSSProcess/starrec/DsrF_FinishModel.c
 080af980 src/SSSProcess/starrec/DsrF_AbortEnroll.c
 080afa84 src/SSSProcess/starrec/DsrF_Abort.c
+080afb14 src/SSSProcess/starrec/DsrF_AddPattern.c .rodata=0816073c
 080b018c src/SSSProcess/starrec/DsrF_GetUtterance.c
 080b026c src/SSSProcess/starrec/DsrF_RegisterCallbackEx.c
 080b03dc src/SSSProcess/starrec/DsrF_PutData.c .rodata=08160a2c
