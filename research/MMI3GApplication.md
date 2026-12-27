@@ -4868,8 +4868,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 - `09287888` (`CGMapNameManager::placeStreetSign`): 22 of 237 lines, 12 (registers) with `-fno-gcse`. gcse bypasses the test of `isPlaced`
   after `update`, the firmware keeps it. Untried beyond a first go: the `isSet(const int &)`
   helper that solved the same thing in `CG3DBrunnel::addRoute`; inside `&&` it leaves the flag materialised. Ruled out: `&&` with `addName`, `bool`, `?:`, an inner variable, inline helpers.
-- `09287f20` (`CGMapNameManager::placeLine`): 88 of 312 lines, 15 with `-fno-gcse`: as `placeStreetSign`; `isPlaced` is on the stack in
-  the firmware.
 - `0928135c` (`CGMapNameCollection::writeStreet`): 41 of 264 lines, 27 with an `int` store to the item's last field and a pointer local for the
   points. The firmware computes the address `r14 + 24` of the item's name count into a register at each use, ours stores through `@(r0,r14)`;
   the order around the address of the points before `readPoints` differs too. Ruled out: `volatile`, helpers, references,
