@@ -394,6 +394,7 @@
 080792e0 src/SSSProcess/spm/SPMMatch_FindConfig.c
 0807933c src/SSSProcess/SPMCheck_872.c
 08079358 src/SSSProcess/spm/SPMMatch_FreeConfig.c
+080793c4 src/SSSProcess/spm/MatcherReadSCT.c .rodata=081491ec
 080795f8 src/SSSProcess/spm/SPMMatch_ConvertString.c
 080796b4 src/SSSProcess/spm/SPMMatch_JoinStrings.c
 080797fc src/SSSProcess/spm/SPMMatch_AppendInfo.c
