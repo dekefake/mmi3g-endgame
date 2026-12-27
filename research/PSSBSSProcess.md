@@ -608,24 +608,9 @@ it scored nothing; it was not started this round.
   r12 zero, 58-214). Permutations of the six post-barrier statements, chained `in.len = in.size = n` /
   `in.pos = out.len = 0` forms, a second non-volatile `"+r" (p)` asm anywhere in the block (5040), the barrier
   between out.size and out.pos, and `volatile struct sml_buf out` (19-204) stay at 15 or more.
-- MtagPlugin_Exec (080a7354, C in out/drafts/MtagPlugin_Exec.c, 5 of 939 aligned lines, all in one place): case 8 starts
-  its loop with `mov r7,r8` (`i` copied from the register just stored to `pbId`) and compares `i`, so the entry and
-  latch compares merge; ours loads 0 and compares the `values` register. With `i = pbId` cse1 leaves the load alone as
-  in the original, but cse2 still knows `values == 0` from the case's argument check and folds it. The original's
-  cse2 path must start after that check. Ruled out: check order and nesting, checks inside the helper, `ret == 0`
-  steps instead of the `else if` chain, `for`/`while`/`do` forms, chained and cast zero assignments, pointer and struct
-  forms of `pbId`, the cse/loop/ifcvt flags and path lengths 4, 5 and 20.
 
 - 08048b0c is a PLT-style jump stub, not C.
-- dproto_DecodeStream (080b01cc, streaming dproto_Decode with inlined ParseNode scanners, C in out/wip/ns6/d01cc.c, 1556 insns both): 914 aligned lines differ; the original keeps the frame at 68 with `ret` in r8 and one shared zero in r10, ours (pinning ret to r8 is 918) lays the argument checks and the `data` null test out differently.
-- 080a9a54 (MergePlugin command switch, Ghidra flow with offset accessor macros and a `result` variable pinned to r8 for the
-  returns, C in out/wip/ns6/e9a54.c): 1747 aligned lines differ (1826 before the result variable); frame 0x1318 against the
-  original 0x1314, which keeps the shared zero for three counter slots in r8 and orders the case bodies differently.
-- 080ad28c (Mtag/Merge plugin command switch with a dozen 1 KiB buffers, same conversion, C in out/wip/ns6/e80ad28cr.c): 1739
-  aligned lines differ; frame 0x3558 against the original 0x3540 (the fifteen `piStack_*` pointer locals are probably one array).
 - 08082858 (Ghidra flow with offset accessor macros, C in out/wip/ns6/e8082858.c): 1802 aligned lines differ, same frame 0x9bc; a
   `result` variable did not move it, the case bodies are still in Ghidra order.
 - 08081380 (Ghidra flow with offset accessor macros, C in out/wip/ns6/d08081380.c): 1861 aligned lines differ; frame 0x2b8 against
   the original 0x2a8, a pinned `result` variable did not change it.
-- 0809c2c4 (VCardDyn export state machine, Ghidra flow, C in out/wip/ns6/p9c2c4b.c): 1474 aligned lines differ (1640 raw) with
-  `register int iVar6 __asm__("r11")` and `iVar5` in r9; frame 92 against the original's 96.

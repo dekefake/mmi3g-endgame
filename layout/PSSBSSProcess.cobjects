@@ -61,6 +61,9 @@
 0804e30c src/PSSBSSProcess/sVCard_DASetEventDest_callDataCompFunc.c
 08064738 src/PSSBSSProcess/sDataAccess_Common_RespCB.c
 08094920 src/PSSBSSProcess/SMS_GcfMsgMgr_Call_DeleteEntryCB.c
+0809c2c4 src/PSSBSSProcess/sVCardDyn_Send.c
+080a7354 src/PSSBSSProcess/MtagPlugin_Exec.c
+080a9a54 src/PSSBSSProcess/MergePlugin_Exec.c
 080ac2c0 src/PSSBSSProcess/DataBase_AddPhonebookEntries.c
 080b01cc src/PSSBSSProcess/dproto_DecodeStream.c
 080b0fac src/PSSBSSProcess/dproto_Decode.c

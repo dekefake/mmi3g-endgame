@@ -13932,3 +13932,23 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   in an arm that ends in a cross-jumped tail set the count without a code change (`dproto_Decode`).
 - **A spilled flag loaded through a base register kept for the next block, not through `@(r0,r14)`**: test a register copy of it
   (`seen = cr;` kept apart by an empty `"+r"` asm), so address and value need two registers (`dproto_Decode`).
+- **An inlined helper that uses the caller's register for a parameter, where ours keeps a second copy live**: declare the parameter `const` in the
+  helper and in the caller (`T *const m` in both); the inliner then substitutes the caller's variable (`sVCardDyn_Send`, 555 to 275 lines).
+- **Constants, addresses or register priorities off by a little in a long `else if` chain whose arms share one message**: write one arm per
+  call, not `a() || b()`. The arms are cross-jumped to the same code, but each adds a reference to the result variable, and jumps that end
+  cse's path (10 per path), so a later use of an address is computed again (`sVCardDyn_Send`).
+- **The same string loaded from the pool at each of several calls in a row where ours keeps it in a register**: a local initialised at the
+  top of the helper (`const char *empty = "";`); its long life leaves it without a register (`sVCardDyn_Send`).
+- **Zero stores to locals scheduled in another order**: two `int`-sized locals of one alias set stored through registers wait for each other;
+  an `enum` type on one of them removes the dependency (`sVCardDyn_Send`).
+- **A loop index copied from the register just stored to another local (`mov r9,r8`), with the entry test on the copy**: `i = pbId;` followed by
+  an empty `__asm__ ("" : "+r" (i));` before `for (; i < n; i++)`; without it cse compares the older register (`MtagPlugin_Exec`, `MergePlugin_Exec`).
+- **A scratch zero for one local in a register that a later call result uses**: that result's variable was declared at the top of the loop body
+  with `= 0` (`int m = 0;`), so its register supplies the zero (`MergePlugin_Exec`, 28 to 4 lines).
+- **`cnt = to - from + 1` computed from registers instead of reloaded locals**: place it before the first `char` store (`sql[0] = 0`), which
+  invalidates every remembered local (`MergePlugin_Exec`).
+- **Which cases of a switch share code by `goto` and which by cross-jumping**: reload hands out scratch registers in turn, in source order. A
+  shared tail that continues the rotation of only one case is a `goto` into that case; a cross-jumped tail has the same registers in each
+  (`dproto_DecodeStream`).
+- **`bt; mov #0,rN` where ours computes the zero with `movt`**: assign from a variable already holding zero (`cr = none;`), not a literal
+  (`dproto_DecodeStream`).
