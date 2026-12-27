@@ -62,6 +62,7 @@
 - `if-test`: conditional command runner
 - `mkprocsymlinks`: config-driven symlink creator
 - `srv-starter-ClientQNX`: srv-starter command and status client
+- `srv-starter-QNX`: process launch manager
 - `wrhex`: sysregs device value writer
 - `showtimes`: startup timestamp printer
 - `rdhex`: sysregs device value reader

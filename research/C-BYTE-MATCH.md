@@ -15241,3 +15241,10 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`res_package_if_ctl`: `WRITE_ENABLE` belonged behind the next `case`).
 - A local declared in a `case`'s own block gets another pseudo number than the function's, which decides ties in global
   allocation.
+- Registers regrename left alone (merged tails) show reload's rotation: write down the register of each spilled variable's stores in source order. A step
+  that is missing at the start of a `case` usually means an arm stands elsewhere: `if (ok) { ... } else status = EINVAL;` instead of the early `EINVAL`
+  (`io_devctl_starter`).
+- A loop's entry test against another variable that is also 0: cse1 keeps the register whose last mention in the function comes later. Declare the counter
+  for the whole function and use it in a later `case` too; web splits it again.
+- `i = 0` at the head of an outer loop's body instead of in the inner `for` lengthens its life and so lowers its allocation priority
+  (`io_devctl_starter`, 47 to 3). `p = dcp->list;` ahead of a loop puts the base load in front of the hoisted constants.

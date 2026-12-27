@@ -107,11 +107,6 @@ Harman's SD card block driver on io-blk/CAM (`usr/bin/devb-sdc-hbfpga`), GCC 3.4
 asm-first link (ld 2.16.1, `hashorder split`, `linkasm.py --pic`). `_pcidma_setup_fpga` is left
 (`movua.l`, `research/devb-sdc-hbfpga.md`).
 
-## srv-starter-QNX
-
-Harman's process launch manager, C (GCC 3.4.4 `-O2`, srv-starter-ClientQNX's flags), 93 functions behind the
-asm-first link; `io_devctl_starter` and its literals are left in asm (`research/srv-starter-QNX.md`).
-
 ## dev-i2c-hbfpga
 
 Harman's FPGA I2C resource manager, GCC 3.4.4 `-m4a` C. Four functions with unaligned loads wait for a `movua.l`
