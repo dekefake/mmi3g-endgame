@@ -14593,3 +14593,10 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   variable starts as the tested flag and is then overwritten in both arms (`int end = s_isBackward; if (end) end = 1 ^ (last & 1); else end = last & 1;`).
 - **A 4-byte struct argument built with `memcpy` into a local and loaded from the frame**: the callee is declared with an `int` parameter here and gets
   `*(int *)&copy`; passing the struct by value takes other registers for the whole function.
+- **A value starts at 0 and the same condition is tested again behind it** (`int detour = DETOUR_NONE; if (isLimited) ...` after two other
+  `if (isLimited)`, `scoutTurnCost`): the initialiser between the tests keeps the last one from being threaded into the one before. That moved the
+  allocation of a whole 2900-byte function; try the position of dead or early initialisers before the types.
+- **One result constant twice, once ahead of and once behind the only call of the other arm**: a negated conditional with the call first,
+  `if (a ? x < cost : cost > y) result = call(); else result = 1;`. The positive form, `&&`/`||` chains and early returns put both constants on one side.
+- **`add #-4,r15` for a stack argument in the delay slot of the branch of a clamp**: the clamp is a conditional expression inside the argument,
+  not a variable or an inline function in front of the call.

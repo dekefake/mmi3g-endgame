@@ -4832,11 +4832,6 @@ MOST high protocol callbacks (`src/MMI3GApplication/most/ns_cb_mh.cc`, the firmw
   the hoisted `result = 0` of the second `return 0` (which the firmware has). Ruled out: print helpers, `last` pointers,
   other forms of the limit, of the early returns, of the offset and of the last test.
   Draft: `out/drafts/082b0e78_wayPointUpdate.cc`.
-- `08240fd4` (`scoutTurnCost`, `_KOSTEN.cpp`), structure complete, about 2900 bytes, 412 lines differ through registers: the
-  firmware leaves the parameter `cost` in its frame slot (@52) and gives r8-r12 to both links, the region, the two flags, the
-  limit and `&s_rootLabel`; ours gives `cost` r11. Ruled out: a helper for `*cost +=`, `int *const`, variants of the two flags,
-  short or int region, C instead of C++, the two costs with a constructor. Drafts: `out/drafts/08240fd4_scoutTurnCost_noEnd.cc`
-  and `out/drafts/08240fd4_scoutTurnCost.cc` (end pointer in the loops, their registers right, 426 lines).
 - `082a8af8` (`announceMain`), structure and frame complete, 5484 bytes, 145 lines differ. In the target case (23) the firmware
   loads `spoken` and forms `flags & 6` again in the default arm and tests `isReached` after the three arms that set it; ours
   folds all three. Letting the default arm run into that test keeps it (122 lines), but the firmware jumps out there. Smaller:
