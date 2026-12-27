@@ -11325,6 +11325,8 @@ split src/MMI3GApplication/nav/CHouseSearch_area.cc
 split src/MMI3GApplication/nav/CLimDescriptions.cc
 split src/MMI3GApplication/nav/characterText.c
 split src/MMI3GApplication/nav/CNavVersionTelegram.cc
+split src/MMI3GApplication/nav/CNavTreeReader_selectQuadrant.cc
+split src/MMI3GApplication/nav/CNavTreeReader_selectPoint.cc
 split src/MMI3GApplication/navcore/acbs/sortSwap.c
 split src/MMI3GApplication/navcore/acbs/startConfiguration.c
 split src/MMI3GApplication/navcore/acbs/consoleKey.c

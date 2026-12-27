@@ -15203,3 +15203,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A flag that sits in `r0` where ours takes another scratch register**: it is also the function's return variable (`status = object->read(...); else status = false;
   return status;`). The missing `m_check = 0` of a trace object's destructor says the same thing: flow deletes that store only when the function has a single
   return point (`CGLoader::startLoadJob`, 43 to 7; the order of the initialisers gave the rest).
+- **A reader whose data pointer and bit buffer stay in registers although several inline `asm` steps change them**: the steps are macros on the locals, not inline
+  functions with reference parameters, which put both into the frame. `rotcl` right behind a `tst` is always such an `asm` (`CNavTreeReader::selectPoint`, 909 to 0).
+- `movt; negc; and; extu.b; tst` where the firmware has two branches to one label: nest the two tests (`if (a <= n) { if (b) { ... } }`) instead of `a <= n && b`
+  (`CNavTreeReader::selectQuadrant`).
