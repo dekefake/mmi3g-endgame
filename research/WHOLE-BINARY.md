@@ -2620,6 +2620,16 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
   changes; each step is one missing or surplus object. `--defsym <name>=<address>` for names not yet defined lets the link run before
   all of it is in source.
 - **lib1funcs members** come padded in some binaries and unpadded in others: `lib1funcs_asflags` in `tools/qnxlink.sh`.
+- **Sources grouped by topic** (dev-mv2trace: 619 functions from 63 files alternate in 400 runs): the files stay as they are.
+  `tools/regroup.py` cuts GCC's `-ffunction-sections` output into functions, strings and variables and writes them out again
+  in the order of `src/<name>/objects.txt`, as normal assembly for a normal link; `tools/hbsrc.sh` is the build part. Every
+  string and table is defined in a source, `extern const char x[] __asm__("d_<address>") = "..."` where it was only declared.
+  A new `object` starts where a string comes a second time or a byte-aligned variable is on a word boundary. `ref` lines are
+  for imports only dropped functions referred to, `+` for a thunk behind a function in the same section.
+- **Vtables no class in the sources emits in full** are typed constants in `vtables.cc`; a strong definition wins over the
+  weak shorter one of a class.
+- **Zero in `.data`**: HB binaries were built with `-fno-zero-initialized-in-bss`; a variable there has `= 0`, one in `.bss` has no
+  initializer. Scalars and structs of bytes lie unaligned next to each other, arrays only with `aligned(1)`.
 - **Library stubs**: `layout/so/<library>` lists names, sizes and versions in the library's order; `sdkN.sizes` holds sizes that an older
   SDK had. Imports get their size in `.dynsym` from there.
 - **Proof**: point `firmware` at a copy of the tree made of links, without the binary, build from an empty output folder for each firmware,

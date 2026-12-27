@@ -26,7 +26,7 @@ sources. The card does not build the ifs-emg image, so `make fw` does not pack t
   the addresses of the string literals (`tools/litplace.py`).
 - `swdl/metaInfoScanner.l` is the scanner; `flex` 2.6.4 generates the tables in `metaInfoScanner.cpp` from it. The scanner's
   functions come from MMI3GApplication's `swdlIniScanner.cc`.
-- `crcTables_gen.py` computes the CRC tables of `dev-mv2trace/smallFunctions4.cc` at build time.
+- `crcTables_gen.py` computes the CRC tables at build time, for dev-mv2trace too.
 - Compiler: MMI3GApplication's HB flags for `.cc`, ircCtrl's for `.cpp`.
 
 ## Shared sources

@@ -57,7 +57,7 @@ int ret0804790a()
     return 0;
 }
 
-extern char obj0804b3e4[] __asm__("d_08051940");
+char obj0804b3e4[204] __asm__("d_08051940");
 void *get0804b3e4() __asm__("FUN_0804b3e4");
 
 void *get0804b3e4()

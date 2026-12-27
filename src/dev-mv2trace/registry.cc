@@ -9,10 +9,10 @@ struct N080463dc {
     virtual ~N080463dc();
 };
 
-extern int disabled080463dc __asm__("d_080504b4");
-extern int counter080463dc __asm__("d_080504b8");
-extern N080463dc *head080463dc __asm__("d_080504bc");
-extern N080463dc *tail080463dc __asm__("d_080504c0");
+int disabled080463dc __asm__("d_080504b4") = 0;
+int counter080463dc __asm__("d_080504b8") = 0;
+N080463dc *head080463dc __asm__("d_080504bc") = 0;
+N080463dc *tail080463dc __asm__("d_080504c0") = 0;
 
 N080463dc::N080463dc()
 {

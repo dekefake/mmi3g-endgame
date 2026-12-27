@@ -87,7 +87,7 @@ void call08045f28()
     target08045f28(0, 0xffff);
 }
 
-void target08045f44(void *p, int x) __asm__("FUN_080429e4");
+void target08045f44(void *p, int x) __asm__("pthread_mutex_init");
 void call08045f44(void *p) __asm__("FUN_08045f44");
 
 void call08045f44(void *p)
@@ -95,7 +95,7 @@ void call08045f44(void *p)
     target08045f44(p, 0);
 }
 
-void target08045f5c(int a, int b, int c, int d) __asm__("FUN_080428e8");
+void target08045f5c(int a, int b, int c, int d) __asm__("pthread_mutex_destroy");
 void call08045f5c(int a, int b, int c, int d) __asm__("FUN_08045f5c");
 
 void call08045f5c(int a, int b, int c, int d)
@@ -126,7 +126,7 @@ void call080465b8(int a, int b, int c, int d)
     target080465b8(a, b, c, d);
 }
 
-void target08046b30(int a, int b, int c, int d) __asm__("FUN_08042204");
+void target08046b30(int a, int b, int c, int d) __asm__("getpid");
 void call08046b30(int a, int b, int c, int d) __asm__("FUN_08046b30");
 
 void call08046b30(int a, int b, int c, int d)
@@ -187,7 +187,7 @@ void call08048138(int a, int b, int c, int d)
     target08048138(a, b, c, d);
 }
 
-void target0804a390(int a, int b, int c, int d) __asm__("FUN_08042744");
+void target0804a390(int a, int b, int c, int d) __asm__("pthread_mutex_unlock");
 void call0804a390(int a, int b, int c, int d) __asm__("FUN_0804a390");
 
 void call0804a390(int a, int b, int c, int d)
@@ -267,7 +267,7 @@ void call0804bd80()
     target0804bd80(0, 0xffff);
 }
 
-void target0804cb78(int a, int b, int c, int d) __asm__("FUN_08042aa8");
+void target0804cb78(int a, int b, int c, int d) __asm__("close");
 void call0804cb78(int a, int b, int c, int d) __asm__("FUN_0804cb78");
 
 void call0804cb78(int a, int b, int c, int d)

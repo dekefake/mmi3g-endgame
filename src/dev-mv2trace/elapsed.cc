@@ -12,7 +12,7 @@ unsigned long long elapsed0804ce04(unsigned long long t)
 }
 
 struct M0804ba0c;
-extern M0804ba0c *map0804ba0c __asm__("d_080505e0");
+M0804ba0c *map0804ba0c __asm__("d_080505e0") = 0;
 int indexOfKey0804ba0c(M0804ba0c *map, const int &key) __asm__("FUN_0804b9c8");
 int *at0804ba0c(M0804ba0c *map, int i) __asm__("FUN_0804b5c8");
 int fallback0804ba0c() __asm__("FUN_0804b3e4");

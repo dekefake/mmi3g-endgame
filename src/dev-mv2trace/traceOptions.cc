@@ -13,7 +13,7 @@ struct TraceOptions {
 };
 
 extern TraceOptions *cur08045ff8 __asm__("d_080504a8");
-extern TraceOptions def08045ff8 __asm__("d_0805049c");
+TraceOptions def08045ff8 __asm__("d_0805049c") = { 1, 1, 0 };
 
 TraceOptions *traceOptions() __asm__("FUN_08045ff8");
 

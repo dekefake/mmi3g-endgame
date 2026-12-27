@@ -728,7 +728,7 @@ int write080440b8(const void *data, int n)
     return r;
 }
 
-extern char cfg08044018[] __asm__("d_0805188c");
+char cfg08044018[36] __asm__("d_0805188c");
 void setA08044018(void *c, int v) __asm__("FUN_08043ed0");
 void setB08044018(void *c, int v) __asm__("FUN_08043ef0");
 void setC08044018(void *c, int v) __asm__("FUN_08043ee0");
@@ -818,7 +818,7 @@ struct V08043f54 {
     V08043f54 &operator=(const V08043f54 &o) __asm__("_ZN9V0804bd04aSERKS_");
 };
 
-extern V08043f54 version08043f54 __asm__("d_08051934");
+V08043f54 version08043f54 __asm__("d_08051934");
 void post08043f54(D08048f70 *d, W08049a84 *w) __asm__("FUN_08048a6c");
 int devctl08043f54(int cmd, void *data, unsigned int len) __asm__("FUN_08043f54");
 
@@ -852,7 +852,7 @@ int devctl08043f54(int cmd, void *data, unsigned int len)
 void lock0804a200(Y08049f30 *m) __asm__("FUN_080459e4");
 void unlock0804a200(Y08049f30 *m) __asm__("FUN_08045a3c");
 int wait0804a200(C08049f30 *s, int ms) __asm__("FUN_080467f4");
-extern char none0804a200[] __asm__("d_08051920");
+char none0804a200[8] __asm__("d_08051920");
 
 struct G0804a200 {
     Y08049f30 *m;
@@ -900,8 +900,8 @@ int pthread_mutex_unlock(void *m);
 void *malloc(unsigned int n);
 }
 void *operator new(unsigned int n) throw();
-extern char mutex08045090[] __asm__("d_080518f0");
-extern char pending08045090[] __asm__("d_080518b0");
+char mutex08045090[8] __asm__("d_080518f0");
+char pending08045090[28] __asm__("d_080518b0");
 extern char clients08045090[] __asm__("d_080518cc");
 int pendingIndex08045090(void *map, const int *key) __asm__("FUN_08044844");
 int *pendingAt08045090(void *map, int i) __asm__("FUN_08044594");

@@ -26,6 +26,9 @@ class CHBMutex {
 public:
     void lock() __asm__("FUN_080459e4");
     void unlock() __asm__("FUN_08045a3c");
+
+private:
+    int m_mutex[2];
 };
 
 class CHBLock {
@@ -42,9 +45,10 @@ struct SSignal {
 };
 
 unsigned hbCrc32(const void *data, unsigned size) __asm__("FUN_08045a74");
-extern CHBMutex traceMutex __asm__("d_080518fc");
-extern int traceFile __asm__("d_0805008c");
-extern CHBString (*describeProcess)(CHBString &name) __asm__("d_08050090");
+CHBMutex traceMutex __asm__("d_080518fc");
+int traceFile __asm__("d_0805008c") = -1;
+CHBString processInfo(CHBString &name) __asm__("FUN_08045aac");
+CHBString (*describeProcess)(CHBString &name) __asm__("d_08050090") = processInfo;
 
 void hbTraceFile(const CHBString &reason, const CHBString &directory, const CHBString &extension) __asm__("FUN_08045b28");
 
