@@ -14409,3 +14409,12 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `CDrCore::run`), not `n = c ? 1 : 2`.
 - **Registers rotated from a call on: toggle that callee's return type between `void` and `int`.** An unused `int` result still sets
   r0, and the call address before it is then renamed differently (ndr's `CGpsLog::write`: `streamReset` and `append` both `int`).
+- **Stores of equal `switch` arms in another order than the arms that differ only in one constant**: arms that write through
+  different struct types lose their alias info when crossjump merges their tails, and the scheduler keeps the merged stores in
+  order. Give each record type its own struct (ndr's `CTextParser::processToken`).
+- A variable shared by several `switch` arms is a global pseudo without `-fweb` (`mov #3,rN; and rM,rN` into a saved register); with
+  `-fweb` it is split and looks like a local. One such function in a `-fweb` unit goes into a file of its own.
+- Regrename walks the insns in source order, so the registers of each arm give away the source order of the arms even when the block
+  reorder pass has moved them: append the candidates one by one and keep the one whose arm comes out exact.
+- An index constant in the wrong register with `mov rN,r0` before the load: local-alloc gave r0 to a value tied to a later sum.
+  Going through a shared variable once (`n = t[3]; rec.len = n;`, the sum still from `t[3]`) unties it.

@@ -464,12 +464,7 @@ A draft named here as `src/ndr/park/<file>` is the function as it scored, to pas
   address and loads it twice (inline helpers, forms of the division and the choice, single flags tried).
 - `CSensorPhalanx::SetGpsMsg3` (0x806fe28, draft `src/ndr/park/SensorPhalanx_SetGpsMsg3.cc`): 308 of 667, a first structure only.
 - Tried again without a gain: `CIDNode::read` (with `-funswitch-loops` and callee types toggled as well).
-- `CTextParser` (draft `src/ndr/park/CTextParser.cc`): The binary writer 0x806c81c: 644 of 683.
-  The original places the 0x34 case before the shared `return 1` block, which pushes the size-error and range-check
-  branches out of `bt` range (`bf; bra`): `if (strlen(s) <= 0x3fff) { switch ... } else debugErr(...); return 1;` with 0x34 as the
-  first case and `-fweb -funswitch-loops` gives that. Left are `this`/`t` in r12/r11 and the `strncpy` target, which the original
-  forms again after `strlen`.
-  The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 64 of 217 with the `switch` in the order 0, `default`, 1;
+- The escape reader 0x806d108 (`src/ndr/park/cfgtoken.c`): 64 of 217 with the `switch` in the order 0, `default`, 1;
   what differs is the high nibble arm (`mov #9,r1` in the slot of its branch, the shifted value stored through r5) and
   registers. Regrename's picks want 1 before `default`, but then the argument test and the arm come out worse.
 - `CDrCore` (0x8081658-0x8081b04, C++): a table of 256 channel pointers (`prev`
