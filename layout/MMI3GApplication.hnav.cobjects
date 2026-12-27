@@ -11479,6 +11479,7 @@ split src/MMI3GApplication/mapviewer/initInvalidExtent.cc
 split src/MMI3GApplication/mapviewer/CG3dJVSymbolicTurn_calculate.cc
 split src/MMI3GApplication/mapviewer/CG3dJVSymbolicFork_drawBorder.cc
 split src/MMI3GApplication/mapviewer/CGMapJVView_selectSign.cc
+split src/MMI3GApplication/mapviewer/CGMapJVRenderer_setManeuver.cc
 split src/MMI3GApplication/nav/announceNow.cc
 split src/MMI3GApplication/nav/offroadGuidance.cc
 split src/MMI3GApplication/nav/runMainLoop.cc
