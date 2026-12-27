@@ -23009,6 +23009,7 @@ split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/CRGSignPostCalculator_maskPosition.cc
 split research/C-BYTE-MATCH.md
 split src/MMI3GApplication/nav/ttiAppendDistance.c
+split src/MMI3GApplication/nav/updateManeuverDistance.cc
 split research/C-BYTE-MATCH.md
 093caae0 $GCC_3_4_4_SRC/gcc/libgcc2.c -libgcc -redefine-sym=__lshrdi3=FUN_093caae0 -DL_lshrdi3 -O2 -fno-delayed-branch
 split research/C-BYTE-MATCH.md

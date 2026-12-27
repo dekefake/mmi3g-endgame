@@ -13588,3 +13588,5 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   middle of a function differs, write the asm without the trailing separator or split it into single statements.
 - **A loop exit after a `return`**: `do { ... if (ok) goto found; } while (1);` followed by the failure path and then
   `found:` keeps `bt found; bra top`; `break` or a store in front of the `goto` turns it into `bf top`.
+- **A `short` counter read again after unrelated stores**: read it through `short *count = &p->m_count` for the first uses
+  and through an inline `readCount(&p->m_count)` in the loop condition. The plain member is read once for all of them.
