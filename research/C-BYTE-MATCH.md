@@ -15234,3 +15234,10 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   the sizes that give the wanted order, then reach one with what survives until gcse without leaving code: `= 0` initialisers and result variables (`int status = fclose(fp)`).
 - **Copies of a string or address loaded twice, call-saved registers local to one arm, dead tests**: an inline helper with constant arguments (`handler`, `offset`, `signal`
   all 0) whose arms fold after gcse. Look for the caller's fuller version in another binary (`hbTraceFile`, MMI3GApplication) before inventing dead arms.
+- A big `switch` under `-frename-registers`: regrename walks the blocks in source order and takes the least recently used
+  register, so replaying that against the firmware's registers gives the order of the `case` bodies. Score an order per
+  `case`, not as a whole, and extend it from the front. A `case` that only fits in one place may be standing in for its
+  reloads: reload picks spill registers in rotation, and two tails merge only when both picked the same one
+  (`res_package_if_ctl`: `WRITE_ENABLE` belonged behind the next `case`).
+- A local declared in a `case`'s own block gets another pseudo number than the function's, which decides ties in global
+  allocation.
