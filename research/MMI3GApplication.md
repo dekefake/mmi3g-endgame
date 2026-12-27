@@ -3398,9 +3398,6 @@ Parked functions, with the best attempt and what was ruled out:
 - `08332a0c` (`readRows` in `CHBSqlConvert.cc`): two reloads. The firmware stores the `offsets` parameter and reads it back before
   `count()`, and loads the zero for `left` before the pointer store. Ruled out: parameter as pointer, `const` or alias,
   every order of the pointer, `left` and the buffer, forms of the capacity, one-pass loops, asm uses.
-- SQL service (`dms/CHBDmsSqlServiceImpl.h`), registers only:
-  - `0830eb04` (`openTable`) and `0830b098` (`appendQuery`): `tables` and `index` swap `r12`/`r13`, in opposite directions. Both have
-    the same reference count. Ruled out: loop forms, inline helper for the add branches, gcse/regmove/cse flags.
 
 ## Navigation MOST devices and proxies (0x81b0000-0x81dffff)
 

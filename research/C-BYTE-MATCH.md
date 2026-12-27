@@ -15297,3 +15297,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Frame far larger than every slot used, all temporaries still at offset 0**: an unused local array. Declared after the
   statements whose temporaries sit at offset 0 it takes the space behind them and leaves no other trace
   (`CMediaKeyEventDispatcher::dispatch`: `char text[140]` in the middle of the function, 168 instead of 28 bytes).
+- **A load both arms of a branch start with sits before the branch** (`bf.s` with `mov.l @r12,r5` in the slot, neither arm
+  reloading it): `-Os` code hoisting, which only sees loads into pseudos. `list[index]` with `int &index` loads straight
+  into `r5` and is not hoisted; read it through an inline helper with a by-value `int` in both arms. It also takes one
+  reference off `index`, which can flip its register with a neighbour (`CHBDmsSqlServiceImpl::appendQuery`, 35 to 0).
