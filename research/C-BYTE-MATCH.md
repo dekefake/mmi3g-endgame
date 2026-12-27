@@ -13863,3 +13863,6 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
   `if (c) x = a + b; else x = a;` instead of `x = a; if (c) x += b;` ends its path (`saip/SAIP_SyncThread.c`).
 - **Two zero stores in swapped order**: give the locals their real types. Distinct pointer types, an `enum` and `long` against `int` have alias sets of
   their own, and only stores of the same set keep their order in the scheduler.
+- A quotient copied to a second register before use (`mov r2,r3; add #-1,r2`) next to a remainder test: the source divides
+  twice, with the remainder in a variable: `rem = rest % 7; if (rem == 0) set(rest / 7);`. `if (rest % 7 == 0)` and
+  `q * 7 == rest` both lose the copy.
