@@ -12066,3 +12066,7 @@ split src/MMI3GApplication/netfront/slimencode.c
 split src/MMI3GApplication/netfront/slimmemory.c
 split src/MMI3GApplication/netfront/slimnumber.c
 split src/MMI3GApplication/netfront/slimtokenizer.c
+split src/MMI3GApplication/netfront/cacheentry.c
+split src/MMI3GApplication/netfront/elementtree.c
+split src/MMI3GApplication/netfront/pagedstore.c
+split src/MMI3GApplication/netfront/storecursor.c
