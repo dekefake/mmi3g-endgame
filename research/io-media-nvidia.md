@@ -61,7 +61,7 @@ a time where a draft has more than six; `out/wip/unpark-iom-b38/expsweep.py`) mo
 h6 rescored the high-range drafts over the original's whole span (function start to the last `.bodies` range
 before the next function): eleven objects are shorter than the original's code, so objmatch never scored its tail
 (`nv_h264_dblk_filter_mbaff.cc` by 208 bytes, `nvma_surface_blit.cc` 76, `nv_h264_dblk_frame.cc` 60,
-`nvma_dma_upload.cc` 46 and 257 to 280, `nv_spu_colcon.cc` 44, `nv_mc_chroma.cc` 30, `nv_h264p_residual_block.cc`
+`nvma_dma_upload.cc` 46 and 257 to 280, `nv_spu_colcon.cc` 44, `nv_h264p_residual_block.cc`
 28, `nv_cmdq_open.cc` 16, `nv_h264_implicit_wp.cc` 12, `nv_sprm_proxy_gprm_set.cc` 10, `nv_render_mgr_output.cc`
 10). It then ran b33's sweep plus struct-field and local type swaps (int/long/unsigned/`char *`, char and short
 signedness), a `"=z"` dummy after each statement and before each return, `else v = K` for an initialiser, a
@@ -111,7 +111,7 @@ drafts): `nv_mpa_src_process.cc` 126, `nvma_rgb_surf_io.cc` 117,
 142, `nv_fs_file_seek.cc` 138, `nvti_atapi_command.cc` 119; the other twenty did not move.
 An exhaustive store sweep after it (`stfull.py`: every order within same-base groups times every per-store cast
 type, for runs of three to five stores, up to 3000 variants a run) moved seventeen drafts (plain locals took
-`volatile` casts too): `nv_h264_dblk_frame.cc` 667, `nv_mc_chroma.cc` 824, `nv_ps_stream_parse_buffered.cc` 486,
+`volatile` casts too): `nv_h264_dblk_frame.cc` 667, `nv_ps_stream_parse_buffered.cc` 486,
 `nv_h264_dblk_filter_mbaff.cc` 2283, `nv_ts_parser_input.cc` 555, `nv_ipc_layer_acquire.cc` 414,
 `nv_cdda_configure.cc` 241, `nvma_surface_blit.cc` 328, and 1-9 fewer in nine others.
 h9 matched `nv_ts_put_audio.cc` (an r11 pin held over the assert call, C-BYTE-MATCH.md) and built a regrename
@@ -1945,14 +1945,6 @@ they wait for a separate agent with a fresh approach.
   `nv_qpel_hv_right.cc`, `_down`, `_diag`) clamp each sum into its own variable and share the common pel.
 - `nv_mc_luma.cc` (`FUN_08289180`, luma MC: full-pel 4/8 blocks tail-call `nv_mc_copy.cc`, the rest call the
   `ops[16]` pointer-to-member table at +0xb4 per pel) reads `iy` before `fx` and declares `int i, j;` first.
-- Parked **Hard-parked.** Rounds h2, h4, h8. `park/nv_mc_chroma.cc` (`FUN_08288860`, chroma MC of both planes into 8-byte rows, the `luma` arguments
-  with `su`, `sv`, `du`, `dv`): four in-bounds paths (bilinear, horizontal, vertical, copy) and two clamped ones,
-  the zero-coefficient paths folded (`(s * 64 + 32) >> 6`). Shape found: `i, j, ix, iy, fx, fy` declared first
-  (frame slots 4..20), `row = stride * iy` before the fx/fy tests and `row += stride` per row, `o = row + ix` per
-  row with `o++` in the `j` loop's step (gives the `dt` loops). Left: 84-byte frame against 104 (the original keeps
-  the four coefficients and `o` in slots, and computes `i << 3` per row where ours strength-reduces it), so
-  registers and spills differ throughout. Untried: the coefficient terms' orders per path.
-  neon5: draft at 824/912; ruled out separate coeff arrays, unrolled `i << 3`, and `unsigned char *` row pointers.
 - `nv_pred_chroma_plane.cc` (chroma plane, 0x8286fc0) also runs its gradient loop on `x`.
 - `nv_weighted_pred16.cc` (0x828b060) is `nv_weighted_pred.cc` with 16-byte rows; `nv_hmsf_bcd.cc` (0x828b260, a BCD time word to
   `NvHmsf::Set`) keeps `v` live past the frame-rate shift with an asm use, so the shift result gets its own

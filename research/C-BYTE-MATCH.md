@@ -16425,3 +16425,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   same type, so one of them is `unsigned` (`nv_gdc_frame_i8.cc`: `unsigned left, top;`, 220 to 0). Swapping the operands also stops the merge, but gives the loads the wrong order.
 - **Compare every jump target of the original with the draft before trying forms**: here the `memset` arm rejoined ahead of `dequant8`, not behind it, so the draft had a call in the
   wrong arm and four rounds went into the registers of a function that did something else.
+- **A sample loop with all its loads ahead of the first store reads the samples into locals**, and which locals two loops or arms share decides the registers of all of them
+  (`nv_mc_chroma.cc`, 824 to 0). Write a generator with a switch per variable (function scope, arm, loop body), score per arm, and once most arms match, sweep only the
+  sharing between the arms that are left. There the last 33 were one variable used by both clamped arms and by nothing else.
+- **`i * 8` for a start index is strength-reduced across the outer loop, `i << 3` is computed again in every pass**: the shift in the source is visible in the listing.
