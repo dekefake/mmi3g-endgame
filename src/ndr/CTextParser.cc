@@ -2,6 +2,32 @@
 /* asmtree-syms: _ZN7CParserC2Ev=0x0806ced8 _ZN7CParserD2Ev=0x0806cef0 _ZN10CPreParserC1Ev=0x0806cf3c _ZN10CPreParserD1Ev=0x0806cf5c _ZTV11CTextParser=0x08092eb0 _ZN11CTextParserC1EiiPKcS1_=0x0806b814 _ZN11CTextParserD1Ev=0x0806b8b4 _ZN11CTextParserD0Ev=0x0806b92c */
 #include "CParser.h"
 
+inline const CTokenName *tokenTable()
+{
+    static const CTokenName tokenNames[] = {
+        {"Create", 0x30},
+        {"AddListener", 0x31},
+        {"Group", 0x32},
+        {"DtcConfig", 0x37},
+        {"MonitorConfig", 0x34},
+        {"ConfigVersion", 0x10},
+        {"RequiredSisVersion", 0x11},
+        {"Author", 0x16},
+        {"Project", 0x1c},
+        {"ProjectVersion", 0x1d},
+        {"BuildDate", 0x17},
+        {"Alias", 0x33},
+        {"Start", 0x50},
+        {"Stop", 0x51},
+        {"Debug", 0x53},
+        {"WaitForId", 0x52},
+        {"Include", 0x60},
+        {"AddOperation", 0x35},
+        {"Invalid", -1},
+    };
+    return tokenNames;
+}
+
 extern const char statementEnd[] __asm__("d_08092ee8") = ";";
 extern const char valueStart[] __asm__("d_08092ee4") = " \t=";
 extern const char assignSeparators[] __asm__("d_08092ee0") = "=;";
@@ -439,7 +465,7 @@ int CTextParser::next(int *t)
             return r;
         int i = 0;
         int count = 18;
-        const CTokenName *n = tokenNames;
+        const CTokenName *n = tokenTable();
         CConfigLogger::print("%s: ", name);
         memset(t, 0, 0x411c);
         t[0] = -1;

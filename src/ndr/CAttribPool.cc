@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
-/* asmtree-syms: _ZTV11CAttribPool=0x08097034 _ZN11CAttribPoolC1Ei=0x08085bf4 _ZN11CAttribPoolD1Ev=0x08085c54 _ZN11CAttribPoolD0Ev=0x08085c98 */
+/* asmtree-syms: __tcf_0=0x08085ce8 _ZTV11CAttribPool=0x08097034 _ZN11CAttribPoolC1Ei=0x08085bf4 _ZN11CAttribPoolD1Ev=0x08085c54 _ZN11CAttribPoolD0Ev=0x08085c98 */
 #include "CHfsNodes.h"
 
 CAttribPool::CAttribPool(int n)
@@ -20,18 +20,10 @@ CAttribPool::~CAttribPool()
     mAttrs = 0;
 }
 
-static void attribPoolDestroy()
-{
-    attribPool.~CAttribPool();
-}
-
 CAttribPool *CAttribPool::instance()
 {
-    if (!attribPoolGuard) {
-        new (&attribPool) CAttribPool(30);
-        attribPoolGuard = 1;
-        atexit(attribPoolDestroy);
-    }
+    static CAttribPool attribPool(30);
+
     return &attribPool;
 }
 

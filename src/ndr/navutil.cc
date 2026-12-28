@@ -1,3 +1,4 @@
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb */
 /* asmtree-syms: _ZN6ParserC2EPKcji=0x08080ed8 _ZN6ParserC1EPKcji=0x08080f00 */
 #include <string.h>
 #include "navutil.h"
@@ -30,7 +31,9 @@ struct BitWriter {
 
 void bitWriterInit(BitWriter *w, char *buf, int size) __asm__("FUN_08080b18");
 
-extern const unsigned short bitMask[17] __asm__("d_08095dc0");
+static const unsigned short bitMask[17] = {
+    0, 1, 3, 7, 0xf, 0x1f, 0x3f, 0x7f, 0xff, 0x1ff, 0x3ff, 0x7ff, 0xfff, 0x1fff, 0x3fff, 0x7fff, 0xffff
+};
 
 void bitPut(BitWriter *w, int v, int n) __asm__("FUN_08080b4c");
 

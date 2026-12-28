@@ -88,33 +88,29 @@ struct SenConfig {
     int mNoWheel;
     short mOdo;
     short mGpsOnlyCfg;
-    char m08[0x0c - 0x08];
+    float mMinDist;
     short mMinTicks;
     unsigned short mJitter;
-    char m10[0x12 - 0x10];
+    short mWheelLimit;
     unsigned short mWheelFlags;
     short mWheelStart;
-    char m16[0x18 - 0x16];
+    short mReverseTicks;
     unsigned short mGalTol;
     unsigned short mGalRange;
     short m1c;
-    char m1e[0x20 - 0x1e];
+    short mUseTempCalib;
     unsigned short mHistSize;
     unsigned short mHistMin;
-    char m24[0x2c - 0x24];
+    unsigned short mStillTicks;
+    float mBias;
     short mGpsOnly;
-    char m2e[0x36 - 0x2e];
+    float mWheelDist;
+    short mGyroExternal;
     unsigned short mResetOnStart;
+    int m38;
 };
 
 extern SenConfig gSenCfg __asm__("d_0809a870");
-extern short gGyroExternal __asm__("d_0809a8a4");
-extern short gUseTempCalib __asm__("d_0809a88e");
-extern float gWheelDist __asm__("d_0809a8a0");
-extern float gCfg898 __asm__("d_0809a898");
-extern unsigned short gHistSize __asm__("d_0809a890");
-extern unsigned short gStillTicks __asm__("d_0809a894");
-extern short gResetOnStart __asm__("d_0809a8a6");
 
 class GyroKalman : public CKalman<6>, public CPersistent {
 public:

@@ -1,18 +1,23 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb */
-/* asmtree-syms: _ZTV11CValueQueue=0x0809764c _ZN11CValueQueueC1EiPKcS1_i=0x08087b6c _ZN11CValueQueueD1Ev=0x08087aec _ZN11CValueQueueD0Ev=0x08087a64 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 _ZN6CMutexC1EPKc=0x08081f10 _ZN6CMutexD1Ev=0x08081ffc _ZN6CValueC1Ev=0x08048910 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x08055f98 _ZN5TListIP10CIOSObjectED1Ev=0x08054f70 _ZN5TListIP10CIOSObjectE3addEiS1_=0x080552e8 _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x08056322 _ZN5TListIP10CIOSObjectE5objAtEi=0x08054448 */
+/* asmtree-syms: _ZTV11CValueQueue=0x0809764c _ZN11CValueQueueC1EiPKcS1_i=0x08087b6c _ZN11CValueQueueD1Ev=0x08087aec _ZN11CValueQueueD0Ev=0x08087a64 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 _ZN6CMutexC1EPKc=0x08081f10 _ZN6CMutexD1Ev=0x08081ffc _ZN6CValueC1Ev=0x08048910 _ZN5TListIP6CValueEC1ES1_RKiS4_=0x08055f98 _ZN5TListIP6CValueED1Ev=0x08054f70 _ZN5TListIP6CValueE3addEiS1_=0x080552e8 _ZN5TListIP6CValueE8objOfKeyEi=0x08056322 _ZN5TListIP6CValueE5objAtEi=0x08054448 */
 #include <string.h>
 #include "CValueQueue.h"
 #include "CTrace.h"
 
 void *operator new(unsigned n) throw();
 
-extern CIOSObject valueQueueInvalid __asm__("d_0809ac94");
+extern CValue valueQueueInvalid __asm__("d_0809ac94");
 
 static inline void moved(CValueQueue *q, int n)
 {
     for (int i = 0; i < 10; i++)
         if (q->mRead[i] != -1)
             q->mPos[i] += n;
+}
+
+const char *CValueQueue::className(const CClassInfo &info)
+{
+    return info.text();
 }
 
 int CValueQueue::empty(int handle)
@@ -46,7 +51,7 @@ int CValueQueue::calcQueueSize(int handle)
     if (n >= mSize)
         n = 0;
     for (int i = 0; i < n; i++)
-        sum += ((CValue *)mValues.objAt(i))->totalSize();
+        sum += mValues.objAt(i)->totalSize();
     debugErr("CValueQueue::calcQueueSize: %ld\n", sum);
     return sum;
 }
@@ -76,7 +81,7 @@ int CValueQueue::createReadHandle()
     return h;
 }
 
-CIOSObject *CValueQueue::readValue(int handle)
+CValue *CValueQueue::readValue(int handle)
 {
     if (mRead[handle] < 0)
         return &valueQueueInvalid;
@@ -94,7 +99,7 @@ int CValueQueue::advance()
             if (mRead[i] != -1)
                 n = mPos[i];
             if (n > 0) {
-                CValue *v = (CValue *)readValue(i);
+                CValue *v = readValue(i);
                 int id;
                 memcpy(&id, v->payload(), 4);
                 if (strnicmp((const char *)name().payload(), "ENG", 3) != 0) {
@@ -145,7 +150,7 @@ int CValueQueue::advance()
 int CValueQueue::put(const void *buf, unsigned n)
 {
     advance();
-    ((CValue *)mValues.objAt(mWrite))->setRaw(n, buf);
+    mValues.objAt(mWrite)->setRaw(n, buf);
     return 0;
 }
 
@@ -165,7 +170,7 @@ int CValueQueue::write(const void *buf, unsigned n)
 
 int CValueQueue::read(int handle, void **buf)
 {
-    CValue *v = (CValue *)readValue(handle);
+    CValue *v = readValue(handle);
     int n;
     if (v->scalar() != 0 || v->type() != 0) {
         n = v->totalSize();
@@ -194,12 +199,12 @@ int CValueQueue::read(int handle, void **buf)
     return n;
 }
 
-void CValueQueue::lock()
+void CValueQueue::lockQueue()
 {
     mMutex.lock(-1);
 }
 
-void CValueQueue::unlock()
+void CValueQueue::unlockQueue()
 {
     mMutex.unlock();
 }
@@ -207,7 +212,7 @@ void CValueQueue::unlock()
 CValueQueue::~CValueQueue()
 {
     for (int i = 0; i < mSize; i++)
-        delete (CValue *)mValues.objOfKey(i);
+        delete mValues.objOfKey(i);
 }
 
 CValueQueue::CValueQueue(int id, const char *name, const char *b, int size)
@@ -220,7 +225,7 @@ CValueQueue::CValueQueue(int id, const char *name, const char *b, int size)
     }
     for (int i = 0; i < size; i++) {
         CValue *v = new CValue;
-        mValues.add(i, (CIOSObject *)v);
+        mValues.add(i, v);
     }
     memset(mF8, 0, sizeof(mF8));
     memset(m14c, 0, sizeof(m14c));

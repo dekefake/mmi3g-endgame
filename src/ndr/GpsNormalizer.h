@@ -140,6 +140,7 @@ public:
     void parseSatCount(Parser *p) __asm__("FUN_0807f0bc");
     void parseAntenna(Parser *p) __asm__("FUN_0807ebd8");
     bool parseGpsb(Parser *p, GpsbData *d) __asm__("FUN_0807e09c");
+    bool parseGpsc(Parser *p, char *text, int size);
     void sendFormat() __asm__("FUN_0807ece8");
     void parseSatellite(Parser *p) __asm__("FUN_0807f140");
     void parseSatellites(Parser *p) __asm__("FUN_0807f23c");

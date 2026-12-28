@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
-/* asmtree-syms: _ZTV14CSensorPhalanx=0x080940a8 _ZN14CSensorPhalanxD2Ev=0x0806f518 _ZN14CSensorPhalanxD1Ev=0x0806f53c _ZN14CSensorPhalanxD0Ev=0x0806f560 _ZN9CGpsCheckD1Ev=0x08079284 _ZTV7CSenLog=0x08094128 _ZN7CSenLogC1Ev=0x0806f500 _ZN7CSenGpsC1Ev=0x0807bae8 _ZN13CCalibDecoderC1EPvm=0x0806f33c _ZN13CCalibDecoderD1Ev=0x08070490 _ZN13CCalibEncoderC1EPvm=0x0806f2ac _ZN13CCalibEncoderD1Ev=0x08070764 _ZN8CSenNameC1Ev=0x08071d48 _ZN14CSensorPhalanxC2Ev=0x08071dbc _ZN9CGpsCheckC1EP12CWheelSensor=0x080791c0 _ZN12CWheelSensorC1Ev=0x0807ae3c _ZN9CWheelPolC1Ev=0x0807a9b8 _ZN9WheelDataC1Ev=0x0807a4ec _ZN6CStillC1Ev=0x0807a44c _ZN10GyroKalmanC1Ev=0x080744e0 _ZN13CIFFDataBlockC2Ev=0x08079ecc _ZN13CIFFDataBlockD2Ev=0x0807a03c _ZTV11CIFFEncoder=0x08094144 _ZN11CIFFEncoderC2EPvm=0x0806f1ac _ZN11CIFFEncoderD2Ev=0x0806f240 _ZN11CIFFEncoderD1Ev=0x0806f260 _ZN11CIFFEncoderD0Ev=0x0806f280 _ZTV11CIFFDecoder=0x08094164 _ZN11CIFFDecoderC2EPvm=0x0806f200 _ZN11CIFFDecoderD2Ev=0x0806f2d0 _ZN11CIFFDecoderD1Ev=0x0806f2f0 _ZN11CIFFDecoderD0Ev=0x0806f310 _ZTV13CCalibEncoder=0x08094134 _ZN13CCalibEncoderD0Ev=0x08070784 _ZTV13CCalibDecoder=0x08094154 _ZN13CCalibDecoderD0Ev=0x08070738 */
+/* asmtree-syms: _ZN14CSensorPhalanx9SaveStateEP13CIFFDataBlock=0x08064e2c _ZTV14CSensorPhalanx=0x080940a8 _ZN14CSensorPhalanxD2Ev=0x0806f518 _ZN14CSensorPhalanxD1Ev=0x0806f53c _ZN14CSensorPhalanxD0Ev=0x0806f560 _ZN9CGpsCheckD1Ev=0x08079284 _ZTV7CSenLog=0x08094128 _ZN7CSenLogC1Ev=0x0806f500 _ZN7CSenGpsC1Ev=0x0807bae8 _ZN13CCalibDecoderC1EPvm=0x0806f33c _ZN13CCalibDecoderD1Ev=0x08070490 _ZN13CCalibEncoderC1EPvm=0x0806f2ac _ZN13CCalibEncoderD1Ev=0x08070764 _ZN8CSenNameC1Ev=0x08071d48 _ZN14CSensorPhalanxC2Ev=0x08071dbc _ZN9CGpsCheckC1EP12CWheelSensor=0x080791c0 _ZN12CWheelSensorC1Ev=0x0807ae3c _ZN9CWheelPolC1Ev=0x0807a9b8 _ZN9WheelDataC1Ev=0x0807a4ec _ZN6CStillC1Ev=0x0807a44c _ZN10GyroKalmanC1Ev=0x080744e0 _ZN13CIFFDataBlockC2Ev=0x08079ecc _ZN13CIFFDataBlockD2Ev=0x0807a03c _ZTV11CIFFEncoder=0x08094144 _ZN11CIFFEncoderC2EPvm=0x0806f1ac _ZN11CIFFEncoderD2Ev=0x0806f240 _ZN11CIFFEncoderD1Ev=0x0806f260 _ZN11CIFFEncoderD0Ev=0x0806f280 _ZTV11CIFFDecoder=0x08094164 _ZN11CIFFDecoderC2EPvm=0x0806f200 _ZN11CIFFDecoderD2Ev=0x0806f2d0 _ZN11CIFFDecoderD1Ev=0x0806f2f0 _ZN11CIFFDecoderD0Ev=0x0806f310 _ZTV13CCalibEncoder=0x08094134 _ZN13CCalibEncoderD0Ev=0x08070784 _ZTV13CCalibDecoder=0x08094154 _ZN13CCalibDecoderD0Ev=0x08070738 */
 #include "GpsCheck.h"
 #include <math.h>
 #include <stdarg.h>
@@ -22,6 +22,9 @@ struct GpsMsg {
     GpsData data;
 };
 
+SenConfig gSenCfg = {0, 0, 0, 2.0f, 2, 0, 90, 15, 0, 0, 10, 5, 1, 1, 5, 2, 5, 0.0f, 0, 25.0f, 0, 0, 0};
+CSenPhalanx *senPhalanx = 0;
+
 struct GpsPos {
     short a;
     short b;
@@ -29,15 +32,6 @@ struct GpsPos {
     long lon;
 };
 
-extern short gCfg876 __asm__("d_0809a876");
-extern float gCfg878 __asm__("d_0809a878");
-extern short gCfg87c __asm__("d_0809a87c");
-extern short gCfg880 __asm__("d_0809a880");
-extern short gCfg886 __asm__("d_0809a886");
-extern short gCfg888 __asm__("d_0809a888");
-extern short gCfg88a __asm__("d_0809a88a");
-extern short gCfg892 __asm__("d_0809a892");
-extern float gCfg898 __asm__("d_0809a898");
 
 class CSenGps {
 public:
@@ -305,7 +299,7 @@ float WheelScaleOf(CWheelSensor *w) __asm__("FUN_0807ae18");
 class CSensorPhalanx {
 public:
     CSensorPhalanx();
-    virtual int Command(int c) __asm__("FUN_08064e2c");
+    virtual void SaveState(CIFFDataBlock *b) __asm__("FUN_08064e2c") { Save(b, 0); }
     virtual void Clear() __asm__("FUN_080707b0");
     virtual int v2(CIFFDataBlock *b) __asm__("FUN_080713b8");
     virtual ~CSensorPhalanx();
@@ -613,7 +607,7 @@ void CSensorPhalanx::Finish()
 {
     int m = senPhalanx->mMode == 1;
     if (m)
-        gUseTempCalib = 0;
+        gSenCfg.mUseTempCalib = 0;
     if (gSenCfg.mMinTicks >= 0 && gSenCfg.mMinTicks <= 5 && gSenCfg.mNoWheel != 0)
         gSenCfg.mMinTicks = 6;
     if (gSenCfg.mNoWheel != 0 || senPhalanx->mMode == 1)
@@ -1414,19 +1408,19 @@ int CSensorPhalanx::SetParam(int id, float v)
         p->Trace(2, "Feature(%d %f)", id, v);
     switch (id) {
     case 100:
-        gCfg878 = v;
+        gSenCfg.mMinDist = v;
         break;
     case 101:
-        gCfg876 = s;
+        gSenCfg.mGpsOnlyCfg = s;
         break;
     case 200:
-        gCfg87c = s;
+        gSenCfg.mMinTicks = s;
         break;
     case 201:
         gSenCfg.mJitter = s;
         break;
     case 202:
-        gCfg880 = s;
+        gSenCfg.mWheelLimit = s;
         break;
     case 203:
         gSenCfg.mWheelFlags = s;
@@ -1435,43 +1429,43 @@ int CSensorPhalanx::SetParam(int id, float v)
         gSenCfg.mWheelStart = s;
         break;
     case 205:
-        gCfg886 = s;
+        gSenCfg.mReverseTicks = s;
         break;
     case 300:
         gSenCfg.m1c = s;
         break;
     case 301:
-        gUseTempCalib = s;
+        gSenCfg.mUseTempCalib = s;
         break;
     case 302:
-        gHistSize = s;
+        gSenCfg.mHistSize = s;
         break;
     case 303:
-        gCfg892 = s;
+        gSenCfg.mHistMin = s;
         break;
     case 304:
-        gStillTicks = s;
+        gSenCfg.mStillTicks = s;
         break;
     case 305:
-        gCfg898 = v;
+        gSenCfg.mBias = v;
         break;
     case 306:
         gSenCfg.mGpsOnly = s;
         break;
     case 307:
-        gWheelDist = v;
+        gSenCfg.mWheelDist = v;
         break;
     case 308:
-        gGyroExternal = s;
+        gSenCfg.mGyroExternal = s;
         break;
     case 309:
-        gResetOnStart = s;
+        gSenCfg.mResetOnStart = s;
         break;
     case 400:
-        gCfg888 = s;
+        gSenCfg.mGalTol = s;
         break;
     case 401:
-        gCfg88a = s;
+        gSenCfg.mGalRange = s;
         break;
     default:
         CSenPhalanx *q = senPhalanx;
@@ -1633,7 +1627,7 @@ void CSensorPhalanx::ApplyCalib()
 void CSensorPhalanx::Tick(int force)
 {
     mRec.count2++;
-    if (!(fabsf(mDist) > gCfg878)) {
+    if (!(fabsf(mDist) > gSenCfg.mMinDist)) {
         if (fabsf(mTurnSum) < 10.0f && !mPol.BackChanged()) {
             if ((unsigned short)(mTick - mRec.time) <= 200) {
                 if (force == 0)

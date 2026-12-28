@@ -1,8 +1,6 @@
 #ifndef NDR_CIOSOBJECT_H
 #define NDR_CIOSOBJECT_H
 
-#pragma interface
-
 #include "CValue.h"
 
 class CIOSObject;
@@ -49,10 +47,17 @@ public:
     int m24;
 };
 
+template <class T> struct TypeTag {
+    static const char tag[];
+};
+
+template <class T> const char TypeTag<T>::tag[] = "";
+
 class CClassInfo {
 public:
     CClassInfo(const char *name) __asm__("FUN_080467e8");
     ~CClassInfo() __asm__("FUN_080467f8");
+    const char *text() const { return mName != 0 ? mName : "unknown"; }
     const char *mName;
 };
 

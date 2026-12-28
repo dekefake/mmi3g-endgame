@@ -12,6 +12,11 @@ extern CIOSErrorObject errorObject __asm__("d_0809ac10");
 unsigned getTimeMs() __asm__("FUN_0804379c");
 void checkTimeDbg(int start, int max, const char *name) __asm__("FUN_08043840");
 
+const char *COutNotify::className(const CClassInfo &info)
+{
+    return info.text();
+}
+
 int COutNotify::acceptListener(CIOSObject *o)
 {
     return 1;

@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb -funswitch-loops */
-/* asmtree-syms: _ZTV7CConfig=0x08091b04 _ZN7CConfigC1EiPKcS1_ii=0x0806908c _ZN7CConfigD1Ev=0x08069224 _ZN7CConfigD0Ev=0x08069328 _ZN17CCommandProcessorC1Ei=0x080699b4 _ZN17CCommandProcessorD1Ev=0x08069a08 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN14CParserFactoryC1Ev=0x0806b124 _ZN14CParserFactoryD1Ev=0x0806b144 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1Ei=0x080484b4 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1Ej=0x08048434 */
+/* asmtree-syms: _ZN7CConfig6threadEv=0x08069074 _ZTV7CConfig=0x08091b04 _ZN7CConfigC1EiPKcS1_ii=0x0806908c _ZN7CConfigD1Ev=0x08069224 _ZN7CConfigD0Ev=0x08069328 _ZN17CCommandProcessorC1Ei=0x080699b4 _ZN17CCommandProcessorD1Ev=0x08069a08 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN14CParserFactoryC1Ev=0x0806b124 _ZN14CParserFactoryD1Ev=0x0806b144 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1Ei=0x080484b4 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1Ej=0x08048434 */
 #include "CConfig.h"
 
 extern CClassInfo containerClass __asm__("d_0809ac90");
@@ -10,11 +10,6 @@ const char *CConfig::typeName()
     if (n == 0)
         n = "unknown";
     return n;
-}
-
-CThread *CConfig::thread()
-{
-    return &mThread;
 }
 
 CConfig::CConfig(int id, const char *file, const char *bin, int prio, int policy)

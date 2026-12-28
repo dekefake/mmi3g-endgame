@@ -4,6 +4,11 @@
 int componentType __asm__("d_080a411c") = newType();
 CClassInfo componentClass __asm__("d_080a4118")("CComponent");
 
+const char *CComponent::className(const CClassInfo &info)
+{
+    return info.text();
+}
+
 CComponent::CComponent(int id, const char *name, const char *b, const char *c)
     : CIOSObject(id, name, b, c)
 {

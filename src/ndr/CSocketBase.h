@@ -1,8 +1,6 @@
 #ifndef NDR_CSOCKETBASE_H
 #define NDR_CSOCKETBASE_H
 
-#pragma interface
-
 #include "CIOSObject.h"
 
 class CSocketBase {
@@ -16,6 +14,7 @@ public:
     int send(const void *buf, int len) __asm__("FUN_08087dd0");
     int receive(void *buf, int *len) __asm__("FUN_08087f6c");
     void setAddress(struct sockaddr_in *a, unsigned addr, int port);
+    static char *addressText(char *buf, unsigned addr);
     int fd() __asm__("FUN_08088048");
     int setOption(char on) __asm__("FUN_08088058");
     int state() __asm__("FUN_08088098");

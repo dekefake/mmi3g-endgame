@@ -14,17 +14,25 @@
 #include "CSemaphore.h"
 #include "CTrace.h"
 
+extern CClassInfo storageQueueClass __asm__("d_0809afa4");
+
 class CStorageQueue : public CContainer, public CThreadOwner {
 public:
     CStorageQueue(int id, const char *name, const char *b, int prio, int policy);
     virtual ~CStorageQueue();
     virtual CIOSObject *cast(const CClassInfo *info) __asm__("FUN_080564c4");
-    virtual const char *className() __asm__("FUN_08056474");
+    virtual const char *className()
+    {
+        const char *n = storageQueueClass.mName;
+        if (n == 0)
+            n = "unknown";
+        return n;
+    }
     virtual void notify(CIOSObject *src, int arg) __asm__("FUN_080567a4");
     virtual int threadInit() __asm__("FUN_0805650c");
     virtual int threadRun() __asm__("FUN_0805653c");
     virtual void threadExit(int timeout) __asm__("FUN_08056618");
-    virtual CThread *thread() __asm__("FUN_080564ac");
+    virtual CThread *thread() { return &mThread; }
 
     CThread mThread;
     TList<CIOSObject *> mQueue;
@@ -57,8 +65,6 @@ public:
 int storeValue(const char *name, CValue &v) __asm__("FUN_08056abc");
 
 CContainer *rootObject() __asm__("FUN_08048abc");
-
-extern char storagePath[1024] __asm__("d_0809afa8");
 
 int loadValue(const char *name, CValue &v) __asm__("FUN_08056bb0");
 

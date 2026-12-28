@@ -152,19 +152,7 @@ public:
 
 CContainer *rootObject() __asm__("FUN_08048abc");
 
-extern char idNodeListGuard __asm__("d_080a3f90");
-
-extern CIDNodeList idNodeList __asm__("d_080a3f98");
-
-static void idNodeListDestroy() __asm__("FUN_08085a20");
-
 inline void *operator new(unsigned, void *p) { return p; }
-
-extern char attribPoolGuard __asm__("d_080a3fa4");
-
-extern CAttribPool attribPool __asm__("d_080a3fac");
-
-static void attribPoolDestroy() __asm__("FUN_08085ce8");
 
 void hfsIndent(int level, char *buf, unsigned size) __asm__("FUN_08086e04");
 
@@ -180,12 +168,6 @@ public:
     int listen(CIOSObject *o, int arg) __asm__("FUN_08086fd0");
     void unlisten(CIOSObject *o, int arg) __asm__("FUN_08086fea");
 };
-
-extern char hfsObjectGuard __asm__("d_080a3fb8");
-
-extern CHfsObject hfsObject __asm__("d_080a3fc0");
-
-static void hfsObjectDestroy() __asm__("FUN_08086f64");
 
 int hfsOpenName(resmgr_context_t *ctp, io_open_t *msg, void *attr, void *extra, int text) __asm__("FUN_08084a78");
 

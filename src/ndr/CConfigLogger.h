@@ -53,6 +53,4 @@ public:
     int mFd;
 };
 
-extern char logName[256] __asm__("d_0809bd48");
-
 #endif

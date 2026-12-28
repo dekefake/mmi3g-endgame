@@ -154,7 +154,7 @@ public:
 typedef char check_size[sizeof(CProcessCh5_hfs) == 0x1a8 ? 1 : -1];
 
 CClassInfo processCh5HfsClass __asm__("d_0809b4f8")("CProcessCh5_hfs");
-extern int temperatureErrors __asm__("d_0809b4fc");
+static int temperatureErrors;
 CContainer *rootObject() __asm__("FUN_08048abc");
 
 

@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV6CInGps=0x08090218 _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1Ei=0x080484b4 _ZN6CInGpsC1EiPKcS1_ii=0x080613dc _ZN6CInGpsD1Ev=0x0806153c _ZN6CInGpsD0Ev=0x080615d0 _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActC1EiPKcS1_S1_=0x08088114 _ZN6CSeActD2Ev=0x08088148 _ZN6CSeActD1Ev=0x08088168 _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN9CGpsStateC1Ev=0x0807d570 _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _Z41__static_initialization_and_destruction_0ii=0x08062440 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b528=0x080624d8 _GLOBAL__I_d_0809b528=0x080624bc */
+/* asmtree-syms: _ZN6CInGps6threadEv=0x080613c8 _ZN6CInGps9classNameEv=0x08061394 _ZTV6CInGps=0x08090218 _ZN6CValueC1EPKc=0x08048254 _ZN6CValueC1Ei=0x080484b4 _ZN6CInGpsC1EiPKcS1_ii=0x080613dc _ZN6CInGpsD1Ev=0x0806153c _ZN6CInGpsD0Ev=0x080615d0 _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActC1EiPKcS1_S1_=0x08088114 _ZN6CSeActD2Ev=0x08088148 _ZN6CSeActD1Ev=0x08088168 _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN9CGpsStateC1Ev=0x0807d570 _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _Z41__static_initialization_and_destruction_0ii=0x08062440 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b528=0x080624d8 _GLOBAL__I_d_0809b528=0x080624bc */
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -45,19 +45,6 @@ struct GpsVersion {
 
 
 
-
-const char *CInGps::className()
-{
-    const char *n = inGpsClass.mName;
-    if (n == 0)
-        n = "unknown";
-    return n;
-}
-
-CThread *CInGps::thread()
-{
-    return &mThread;
-}
 
 CInGps::CInGps(int id, const char *name, const char *b, int prio, int policy)
     : CSeAct(id, name, b, ""), CThreadOwner(), mThread(prio, policy), mFd(-1),

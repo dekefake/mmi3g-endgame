@@ -1,7 +1,8 @@
 # ndr
 
 Navigation dead reckoning (`usr/bin/ndr`), the only client of `/dev/flexgps`; it serves `/dev/ndr`. C++ against
-libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the C objects of `layout/ndr.cobjects`.
+libecpp-ne (no exceptions, no RTTI). `src/ndr/build.sh` builds it from source
+without the stock file: every source is one object of the original, in the original link order.
 
 ## Build facts
 
@@ -28,21 +29,21 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `movt`/`or`/`tst` without the `extu.b` a C++ `bool` adds.
 - `.ctors` (32 entries) and `.dtors` (30) are link sections: every static constructor and destructor is in the
   Harman objects.
-- The original is one object per file, unit-at-a-time (`mcdebug.c`: `-fno-unit-at-a-time`), `-ffunction-sections`, linked with `--gc-sections`. Every function is in source.
-  A `unit` line in `layout/ndr.cobjects` links a source as one object (`tools/wholeunit.py`: function order, vtables, strings, static
-  constructors and variables all come from the source); a `split` line still links each `FUN_` as its own object
-  (`splitfuncs.py --lits`, strings bound to the firmware copy by `tools/litresolve.py`). Constructors, destructors, vtables and
-  template members go by address in the `asmtree-syms:` comment.
-- Dropped functions leave their strings and undefined symbols behind (an "unknown" right behind a vtable is an unused `typeName()`):
-  such functions are in the sources, `wholeunit.py` leaves out their code.
+- The original is one object per file, unit-at-a-time (`mcdebug.c`: `-fno-unit-at-a-time`), `-ffunction-sections`, linked with
+  `--gc-sections`. `names` in `src/ndr/build.sh` is the link order.
+- The sources name functions and variables by address (`__asm__("FUN_x")`, the `asmtree-syms:` comment for constructors, vtables
+  and template members). `tools/symnames.py` puts these names into the assembly of every source; the lines of all sources count for the copies
+  of inline functions, so `ld` sees them as one function.
+- Dropped functions leave their strings, undefined symbols and imports behind: `CComponent::className(info)`, `CSocketBase::addressText`,
+  `logDetachError`, `buildLabel` are such functions. One that calls a libc function the original does not import adds a PLT entry.
+- The imports' sizes are `layout/so/sdk15.sizes`.
 - C++ is built with `-fno-builtin` on top of the C flags: `memset`/`memcpy` of a few bytes stay calls
   (`CThread`'s `memset(&mTid, 0, 4)`, the 12- and 8-byte list entry copies). The C objects (tokenizer) are not.
 - The list units (`CIOSObject.cc` and every `TList<T>` copy) are built without the second cse pass
-  (`-fno-rerun-cse-after-loop`), `CIOSObject.cc` with `-funswitch-loops` too; try both on a parked loop. The
-  build reads flags from the unit's `layout/ndr.cobjects` line, `ndrcheck.py` from its `cflags` comment: change both. List entries have constructors:
+  (`-fno-rerun-cse-after-loop`), `CIOSObject.cc` with `-funswitch-loops` too. The
+  build and `ndrcheck.py` read a unit's flags from its `cflags` comment. List entries have constructors:
   `Entry e(key, obj)` and `Entry e(mData[n])` give the store order that separate member assignments do not.
-- `-fno-rerun-cse-after-loop` is the whole project's flag: every unit matches with it except
-  `dumpIds.cc` (0x8048e1c). An address loaded again in or behind a loop is its sign.
+- `-fno-rerun-cse-after-loop` is the whole project's flag: every unit matches with it. An address loaded again in or behind a loop is its sign.
 - `tools/ndrcheck.py <source>` compiles a source as the build does and compares every `FUN_` with the firmware,
   pool words and string literals included (`--dis FUN_x`: ours left, firmware right).
 
@@ -140,7 +141,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `CThreadOwner`) and its thread supervision (+0x118); the started flag is +0x210. `CThreadSupervision`
   (`CThreadSupervision.cc`, its own unit with its `TList` copy, class info named "CThreadInfo") is a `CContainer` plus
   `CThreadOwner` (+0x8c), its `CThread` (+0x90), a list of `CThreadInfo` (id, object, 32-byte name, loop count;
-  +0xd4) and the main thread's id and loop count (+0xf0). The id dump (`dumpIds.cc`, 0x8048f8c) sorts lists with two local
+  +0xd4) and the main thread's id and loop count (+0xf0). The id dump (`CIOSRoot.cc`, 0x8048f8c) sorts lists with two local
   insertion sorts over the 8- and 12-byte entries (0x8048e1c, 0x8048ef8).
 - `CStartup.cc` is the unit at 0x8049e08: the "NDR system entry" container (`CNdrSystem`, id 0x7c000000, a
   singleton; `main` calls its `instance` and `stop`), the command-line parser singleton `CCmdLine` and `CStartup`, a
@@ -173,7 +174,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `CMutex` +16), the resmgr OCB (`CHfsOcb`, `iofunc_ocb_t` plus read handle, reply id, blocked flag and a
   `CMutex` at +40), `CHfsDevice` (a `CValueQueue` at +0x80, index +0x220, name +0x224 and its length) and the
   name-tree root `CHfsTree` (0x80a3d10, its directory node at +4).
-- HFS nodes (`CHfsNodes.cc`): `CNode` (vptr, id, three info words) is the abstract name-tree node; its
+- HFS nodes (`CHfsNodes.h`): `CNode` (vptr, id, three info words) is the abstract name-tree node; its
   `openAttr` takes an attribute from `CAttribPool` (singleton 0x80a3fac, 30 entries of 0x98: an `iofunc_attr_t`
   whose `inode` is the node id and marks the entry used, the node info at +112, the node at +124). `CIDNode`
   (40 bytes) links through +20 into the `CIDNodeList` singleton (0x80a3f98) and holds its object (+24) and the
@@ -213,10 +214,10 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   non-ASCII byte and is used as `d_0808fb94`.
 - The NavLibs dead-reckoning block (0x806f760-0x807c62c) is built like `GpsNormalizer.cc` but with inlining on:
   `-fno-rerun-cse-after-loop -funswitch-loops -fweb` on top of the ndr flags (the `cflags` comment and the
-  `layout/ndr.cobjects` line of each of its sources), which with `-frename-registers` is GCC 3.4's `-O3` without
+  `cflags` comment of each of its sources), which with `-frename-registers` is GCC 3.4's `-O3` without
   `-finline-functions`. `-fweb` splits a variable's independent live ranges (the `va_start` walker of `CSenGps::Log`,
   `CheckHeading`'s range copy); `iffChecksum`'s `swap` test sits before two loops (unswitching). Harman's units
-  are not built with them (`-fweb` breaks one function each in `CResMgr.cc` and `CHfsNodes.cc`). Single floats under `-m4` switch `fpscr` through `__fpscr_values` (0x809a92c); float
+  are not built with them (`-fweb` breaks functions in `CResMgr.cc` and `CIOSRoot.cc`). Single floats under `-m4` switch `fpscr` through `__fpscr_values` (0x809a92c); float
   arguments arrive in fr5, fr4, fr7, fr6 order. Its persistent classes derive from a three-slot interface
   (`Save`, `Clear`, `Load`; `GyroBiasKalman.cc`'s `CPersistent`), which a Kalman class carries as a second base:
   GCC's `this`-adjusting thunks come with the unit.
@@ -352,7 +353,6 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `doSet` plus `touch`. The constructors that only `CValue.cc` uses and `setBytes`'s `int` return are behind
   `CVALUE_IMPL`: callers elsewhere resolve `CValue(int)` and the `void` `setBytes` as before.
 - `CMutex::init` (0x80822e8, empty) has a file of its own: in `CMutex.cc` GCC marks it const and drops its calls.
-- `GpsNormalizer::navTimeutc` is in its own file because `handleNav` picks r7 for one tail call with it in the unit.
 - `CDrCore` (0x8081658-0x8081b04, C++): a table of 256 channel pointers (`prev`
   buffer, length, counter, period); `run` delta-codes each log stream (`LogStream` from `logstream.c`) against the previous one.
 - `COperator` (`COperator.cc`, vtable 0x8097af8, a `CComponent`) evaluates an operator list: operands and
@@ -367,21 +367,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   listed as 0x80883fc in `ndr.bodies`) matches in `COperator.cc` with devirtualised
   `CIOSErrorObject::value(-1)` on `default:`.
 
-## From the asm-first link to a normal one
+## Check tool
 
-9 of the 104 sources are still `split`; the rest link as whole objects. A normal link needs those 9, then the objects in the
-original's order with `--gc-sections` in place of `ndr.link`'s addresses.
-
-- `CIOSRoot.cc` and `dumpIds.cc` are one file (strings, order), but `sortList` (0x8048ef8) matches only with the second cse pass and
-  `dumpIds` only without it. 72 shapes of `sortList` tried.
-- `CResMgr.cc` and `CResMgr_sendReadReply.cc` are one file: `sendReadReply` has three registers rotated (count, ocb, result) under the
-  file's flags. About 1000 shapes tried.
-- `CIFFDataBlock.cc`: only `~CIFFDataBlock` (0x807a03c) is not where GCC puts it; 2340 function orders tried.
-- `GyroKalman.cc`: functions and strings are in the right order once `UpdateBias` calls `MeasureBias` itself (now a pinned pointer, so
-  the call graph lacks the edge); the direct call takes another register than r6 (7 halfwords, 320 shapes tried). The gap behind `Save`
-  is zeros where `wholeunit.py` writes a `nop` (it pads a function behind a thunk, which Harman's own units need).
-- `GyroBiasKalman.cc`: every function matches, the order is not found. `CKalman<5>::Measure` has to come out before `Check`, so a
-  call is missing in the source; `cc1plus -dU` crashes on this file.
-- `UbxMessage.cc`, `GpsNormalizer.cc`, `GpsNormalizer_navTimeutc.cc`: the inline message classes (`Ubx*`) are emitted in more than one
-  object, so their classes have to go into a header first.
-- `CDrAdapter.cc`: its strings and vtables do not form one block of `.rodata`, so the file boundaries are likely wrong; not looked into.
+`tools/ndrcheck.py` reports `hfsConfigure.cc`'s 0x808453c (it counts the static initializer behind it) and cannot compile `multicore.cc`
+(`crcTable.inc` is written by the build).

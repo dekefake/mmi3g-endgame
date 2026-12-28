@@ -1,11 +1,39 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -finline-limit=50 -funswitch-loops */
-/* asmtree-syms: _ZN13GpsNormalizerC1Ev=0x0807d570 _ZN6UbxMsgD2Ev=0x0807d040 _ZN12UbxNavPOSLLHC1EPKhi=0x0807d098 _ZN9UbxNavDOPC1EPKhi=0x0807d1fc _ZN9UbxNavSOLC1EPKhi=0x0807d2b4 _ZN8UbxMonHWC1EPKhi=0x0807d4fc _ZN12UbxNavPOSLLHD1Ev=0x0807f7f4 _ZN9UbxNavDOPD1Ev=0x0807f8d0 _ZN9UbxNavSOLD1Ev=0x0807f97c _ZN8UbxMonHWD1Ev=0x0807f6e0 _ZN12UbxNavVELNEDC1EPKhi=0x0807d368 _ZN12UbxNavVELNEDD1Ev=0x0807fc50 _ZTV12UbxNavPOSLLH=0x08095b78 _ZTV9UbxNavDOP=0x08095b98 _ZTV9UbxNavSOL=0x08095bb8 _ZTV12UbxNavVELNED=0x08095bf8 _ZTV8UbxMonHW=0x08095c38 _GLOBAL__I_d_080a3a00=0x08080300 */
+/* asmtree-syms: _ZN6UbxMsgD2Ev=0x0807d040 _ZN6UbxMsgD1Ev=0x0807d058 _ZN6UbxMsgD0Ev=0x0807d070 _ZTV6UbxMsg=0x080959a4 _ZN12UbxNavPOSLLHC1EPKhi=0x0807d098 _ZN9UbxNavDOPC1EPKhi=0x0807d1fc _ZN9UbxNavSOLC1EPKhi=0x0807d2b4 _ZN13UbxNavTIMEUTCC1EPKhi=0x0807d34c _ZN12UbxNavVELNEDC1EPKhi=0x0807d368 _ZN12UbxNavSVINFOC1EPKhi=0x0807d49c _ZN12UbxNavSVINFOD1Ev=0x0807fd54 _ZN8UbxMonHWC1EPKhi=0x0807d4fc _ZN13GpsNormalizerC1Ev=0x0807d570 _ZN12UbxNavPOSLLHD1Ev=0x0807f7f4 _ZN9UbxNavDOPD1Ev=0x0807f8d0 _ZN9UbxNavSOLD1Ev=0x0807f97c _ZN8UbxMonHWD1Ev=0x0807f6e0 _ZN12UbxNavVELNEDD1Ev=0x0807fc50 _GLOBAL__I_d_0809a8b8=0x08080300 _ZN13UbxNavTIMEUTCD1Ev=0x0807fa18 _ZN6UbxMsg5checkEv=0x0807d088 _ZN12UbxNavPOSLLH3lonEv=0x0807d0b4 _ZN12UbxNavPOSLLH3latEv=0x0807d0ec _ZN12UbxNavPOSLLH6heightEv=0x0807d124 _ZN12UbxNavPOSLLH4hMSLEv=0x0807d160 _ZN12UbxNavPOSLLH4hAccEv=0x0807d19c _ZN12UbxNavPOSLLH4vAccEv=0x0807d1cc _ZN9UbxNavDOP4pDOPEv=0x0807d218 _ZN9UbxNavDOP4vDOPEv=0x0807d24c _ZN9UbxNavDOP4hDOPEv=0x0807d280 _ZN9UbxNavSOL4pDOPEv=0x0807d2d0 _ZN9UbxNavSOL7fixTypeEv=0x0807d304 _ZN12UbxNavVELNED5speedEv=0x0807d384 _ZN12UbxNavVELNED6gSpeedEv=0x0807d3bc _ZN12UbxNavVELNED7headingEv=0x0807d3f4 _ZN12UbxNavVELNED4cAccEv=0x0807d448 _ZN12UbxNavSVINFO5prResEi=0x0807d4b8 _ZTV12UbxNavPOSLLH=0x08095b78 _ZTV9UbxNavDOP=0x08095b98 _ZTV9UbxNavSOL=0x08095bb8 _ZTV13UbxNavTIMEUTC=0x08095bd8 _ZTV12UbxNavVELNED=0x08095bf8 _ZTV12UbxNavSVINFO=0x08095c18 _ZTV8UbxMonHW=0x08095c38 */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "GpsNormalizer.h"
 #include "UbxMessage.h"
 #include "navutil.h"
+
+inline int antennaStatus(int i)
+{
+    static const int antStatus[5] = {0, 0, 1, 3, 2};
+    return antStatus[i];
+}
+
+void (*gpsTx)(const char *buf, int len) __asm__("d_0809a8b8") = 0;
+void (*gpsReset)(const char *s) __asm__("d_0809a8b4") = 0;
+
+void setGpsTx(void (*f)(const char *buf, int len)) __asm__("FUN_0807d518");
+void setGpsTx(void (*f)(const char *buf, int len))
+{
+    gpsTx = f;
+}
+
+void setGpsReset(void (*f)(const char *s)) __asm__("FUN_0807d530");
+void setGpsReset(void (*f)(const char *s))
+{
+    gpsReset = f;
+}
+
+void callGpsReset(const char *s) __asm__("FUN_0807d548");
+void callGpsReset(const char *s)
+{
+    if (gpsReset)
+        gpsReset(s);
+}
 
 class Parser {
 public:
@@ -31,13 +59,9 @@ public:
 };
 
 unsigned char nmeaChecksum(const char *s, int type, int ver) __asm__("FUN_08080580");
-extern void (*gpsTx)(const char *buf, int len) __asm__("d_0809a8b8");
 
 int ubxFrameOk(const UbxFrame *f) __asm__("FUN_080806c0");
-extern const int antStatus[5] __asm__("d_08095b64");
-
 int nmeaChecksumOk(const char *p) __asm__("FUN_0808060c");
-extern void (*gpsReset)(const char *s) __asm__("d_0809a8b4");
 
 struct GpsDataV1 {
     short m_version;
@@ -347,6 +371,18 @@ bool GpsNormalizer::parseGpsb(Parser *p, GpsbData *d)
     if (p->m_ok == 0)
         return false;
     return true;
+}
+
+bool GpsNormalizer::parseGpsc(Parser *p, char *text, int size)
+{
+    if (!p->expect("GPSC "))
+        return false;
+    p->setDelims(" \t\r\n");
+    int n = 0;
+    while (n < size - 1 && p->peekChar() != 0)
+        text[n++] = p->getChar();
+    text[n] = 0;
+    return p->m_ok != 0;
 }
 
 void GpsNormalizer::parseTxt(Parser *p)
@@ -853,7 +889,7 @@ void GpsNormalizer::handleMonHw(const UbxFrame *f)
     case 1:
     case 2:
         if (msg.m_data[20] <= 4)
-            m_data.m_status = antStatus[msg.m_data[20]];
+            m_data.m_status = antennaStatus(msg.m_data[20]);
         break;
     }
     m_data.m_x1aa = getU16(msg.m_data + 16);
@@ -905,6 +941,53 @@ void GpsNormalizer::navSol(const UbxFrame *f)
     m_flags |= 8;
 }
 
+void GpsNormalizer::navTimeutc(const UbxFrame *f0)
+{
+    UbxNavTIMEUTC m(f0->payload, f0->len);
+    setTime(19, getLong(m.m_data));
+    m_data.m_x1c = getU16(m.m_data + 12);
+    m_data.m_x1e = m.m_data[14];
+    m_data.m_x20 = m.m_data[15];
+    m_data.m_hour = m.m_data[16];
+    m_data.m_minute = m.m_data[17];
+    m_data.m_second = m.m_data[18];
+    if (m_data.m_x8 == 0) {
+        if ((m.m_data[19] >> 1 & 1) && (m.m_data[19] & 1))
+            m_data.m_x8 = 1;
+    }
+    if (m_data.m_x8 != 0) {
+        bool utc = m.m_data[19] >> 2 & 1;
+        if (!utc) {
+            m_data.m_second -= 14;
+            if (m_data.m_second < 0) {
+                m_data.m_second += 60;
+                m_data.m_minute -= 1;
+                if (m_data.m_minute < 0) {
+                    m_data.m_minute += 60;
+                    m_data.m_hour -= 1;
+                    if (m_data.m_hour < 0) {
+                        m_data.m_hour += 24;
+                        m_data.m_x20--;
+                        if (m_data.m_x20 <= 0) {
+                            const char days[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+                            m_data.m_x20 += days[(m_data.m_x1e + 10) % 12];
+                            m_data.m_x1e--;
+                            if (m_data.m_x1e == 2 && m_data.m_x1c % 4 == 0 &&
+                                ((short)(m_data.m_x1c % 100) != 0 || (short)(m_data.m_x1c % 400) == 0))
+                                m_data.m_x20++;
+                            if (m_data.m_x1e <= 0) {
+                                m_data.m_x1e += 12;
+                                m_data.m_x1c--;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    m_flags |= 1;
+}
+
 void GpsNormalizer::navVelned(const UbxFrame *f)
 {
     UbxNavVELNED msg(f->payload, f->len);
@@ -919,6 +1002,58 @@ void GpsNormalizer::navVelned(const UbxFrame *f)
     m_data.m_x44 = msg.gSpeed();
     m_data.m_x4a = msg.cAcc();
     m_flags |= 16;
+}
+
+void GpsNormalizer::navSvinfo(const UbxFrame *f)
+{
+    short ok = 1;
+    UbxNavSVINFO msg(f->payload, f->len);
+    setTime(21, getLong(msg.m_data));
+    m_data.m_satValid = ok;
+    m_data.m_resValid = ok;
+    m_data.m_resMax = 0;
+    m_data.m_resMode = 0;
+    m_data.m_satCount = 0;
+    m_data.m_x2a = 0;
+    m_data.m_x2c = 0;
+    m_data.m_satQ3 = 0;
+    m_data.m_satQ4 = 0;
+    m_data.m_satQ5 = 0;
+    m_data.m_satQ7 = 0;
+    for (int i = 0; i < msg.numCh(); i++) {
+        if (i > 15)
+            break;
+        m_data.m_x8a[i] = msg.elev(i);
+        m_data.m_xaa[i] = msg.azim(i);
+        m_data.m_elevation[i] = msg.cno(i);
+        m_data.m_used[i] = msg.flags(i);
+        m_data.m_prn[i] = msg.svid(i);
+        m_data.m_residual[i] = msg.prRes(i);
+        if (m_data.m_x8a[i] > 90 || m_data.m_x8a[i] < 0 || m_data.m_xaa[i] > 359 || m_data.m_xaa[i] < 0)
+            m_data.m_used[i] |= 0x80;
+        if (msg.quality(i) > 0)
+            m_data.m_x2a++;
+        if (msg.quality(i) > 2)
+            m_data.m_satQ3++;
+        if (msg.quality(i) > 3)
+            m_data.m_satQ4++;
+        if (msg.quality(i) > 4)
+            m_data.m_satQ5++;
+        if (msg.quality(i) == 7)
+            m_data.m_satQ7++;
+        if (m_data.m_used[i] & 1) {
+            if (m_data.m_used[i] & 8) {
+                if (labs(m_data.m_residual[i]) > m_data.m_resMax)
+                    m_data.m_resMax = labs(m_data.m_residual[i]);
+                m_data.m_resMode += labs(m_data.m_residual[i]);
+            }
+            m_data.m_x2c++;
+        }
+        m_data.m_satCount++;
+    }
+    if (m_data.m_x2c != 0)
+        m_data.m_resMode /= m_data.m_x2c;
+    m_flags |= 32;
 }
 
 void GpsNormalizer::handleNav(const UbxFrame *f)

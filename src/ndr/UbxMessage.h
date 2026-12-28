@@ -11,18 +11,163 @@ public:
     virtual int getClass() = 0;
     virtual int getId() = 0;
     virtual int check() __asm__("FUN_0807d088");
+    void print();
     void operator delete(void *) {}
 
     const unsigned char *m_data;
     int m_len;
 };
 
+class UbxAckACK : public UbxMsg {
+public:
+    UbxAckACK(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxAckNAK : public UbxMsg {
+public:
+    UbxAckNAK(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgNAV : public UbxMsg {
+public:
+    UbxCfgNAV(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgNAV2 : public UbxMsg {
+public:
+    UbxCfgNAV2(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgSBAS : public UbxMsg {
+public:
+    UbxCfgSBAS(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgINF : public UbxMsg {
+public:
+    UbxCfgINF(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgMSG : public UbxMsg {
+public:
+    UbxCfgMSG(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgANT : public UbxMsg {
+public:
+    UbxCfgANT(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgDAT : public UbxMsg {
+public:
+    UbxCfgDAT(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgFXN : public UbxMsg {
+public:
+    UbxCfgFXN(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgNMEA : public UbxMsg {
+public:
+    UbxCfgNMEA(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgPRT : public UbxMsg {
+public:
+    UbxCfgPRT(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgRATE : public UbxMsg {
+public:
+    UbxCfgRATE(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgRXMOSC : public UbxMsg {
+public:
+    UbxCfgRXMOSC(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgRXM : public UbxMsg {
+public:
+    UbxCfgRXM(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgTP : public UbxMsg {
+public:
+    UbxCfgTP(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxCfgTM : public UbxMsg {
+public:
+    UbxCfgTM(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
+class UbxMonVER : public UbxMsg {
+public:
+    UbxMonVER(const unsigned char *data, int len);
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
+};
+
 class UbxNavPOSLLH : public UbxMsg {
 public:
     UbxNavPOSLLH(const unsigned char *data, int len);
-    virtual const char *getName() { return "NAV-POSLLH"; }
-    virtual int getClass() { return 1; }
-    virtual int getId() { return 2; }
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
     int lon() __asm__("FUN_0807d0b4");
     int lat() __asm__("FUN_0807d0ec");
     int height() __asm__("FUN_0807d124");
@@ -34,9 +179,9 @@ public:
 class UbxNavDOP : public UbxMsg {
 public:
     UbxNavDOP(const unsigned char *data, int len);
-    virtual const char *getName() { return "NAV-DOP"; }
-    virtual int getClass() { return 1; }
-    virtual int getId() { return 4; }
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
     short pDOP() __asm__("FUN_0807d218");
     short vDOP() __asm__("FUN_0807d24c");
     short hDOP() __asm__("FUN_0807d280");
@@ -45,9 +190,9 @@ public:
 class UbxNavSOL : public UbxMsg {
 public:
     UbxNavSOL(const unsigned char *data, int len);
-    virtual const char *getName() { return "NAV-SOL"; }
-    virtual int getClass() { return 1; }
-    virtual int getId() { return 6; }
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
     short pDOP() __asm__("FUN_0807d2d0");
     int fixType() __asm__("FUN_0807d304");
 };
@@ -55,17 +200,17 @@ public:
 class UbxNavTIMEUTC : public UbxMsg {
 public:
     UbxNavTIMEUTC(const unsigned char *data, int len);
-    virtual const char *getName() { return "NAV-TIMEUTC"; }
-    virtual int getClass() { return 1; }
-    virtual int getId() { return 33; }
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
 };
 
 class UbxNavVELNED : public UbxMsg {
 public:
     UbxNavVELNED(const unsigned char *data, int len);
-    virtual const char *getName() { return "NAV-VELNED"; }
-    virtual int getClass() { return 1; }
-    virtual int getId() { return 18; }
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
     unsigned speed() __asm__("FUN_0807d384");
     unsigned gSpeed() __asm__("FUN_0807d3bc");
     short heading() __asm__("FUN_0807d3f4");
@@ -75,10 +220,9 @@ public:
 class UbxNavSVINFO : public UbxMsg {
 public:
     UbxNavSVINFO(const unsigned char *data, int len);
-    virtual ~UbxNavSVINFO();
-    virtual const char *getName() { return "NAV-SVINFO"; }
-    virtual int getClass() { return 1; }
-    virtual int getId() { return 48; }
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
     int prRes(int i) __asm__("FUN_0807d4b8");
     short numCh() { return getU8(m_data + 4); }
     unsigned char svid(int i) { return getU8(m_data + 12 * i + 9); }
@@ -92,9 +236,9 @@ public:
 class UbxMonHW : public UbxMsg {
 public:
     UbxMonHW(const unsigned char *data, int len);
-    virtual const char *getName() { return "MON-HW"; }
-    virtual int getClass() { return 10; }
-    virtual int getId() { return 9; }
+    virtual const char *getName();
+    virtual int getClass();
+    virtual int getId();
 };
 
 #endif

@@ -21,6 +21,4 @@ struct CTokenName {
     int type;
 };
 
-extern const CTokenName tokenNames[18] __asm__("d_08093444");
-
 #endif

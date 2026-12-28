@@ -1,8 +1,6 @@
 #ifndef NDR_CTRACE_H
 #define NDR_CTRACE_H
 
-#pragma interface
-
 #include <stdarg.h>
 
 class CTrace {

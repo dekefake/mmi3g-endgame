@@ -1,8 +1,6 @@
 #ifndef NDR_CCOMPONENT_H
 #define NDR_CCOMPONENT_H
 
-#pragma interface
-
 #include "CIOSObject.h"
 
 class CComponent : public CIOSObject {
@@ -13,6 +11,7 @@ public:
     virtual CIOSObject *cast(const CClassInfo *info) __asm__("FUN_080580b4");
     virtual const char *className() __asm__("FUN_080883c0");
     virtual void notify(CIOSObject *src, int arg) __asm__("FUN_0808976c");
+    static const char *className(const CClassInfo &info);
 };
 
 class CSeAct : public CComponent {

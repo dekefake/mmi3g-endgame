@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb */
-/* asmtree-syms: _ZTV6CTrace=0x0808b010 _ZN6CTraceD1Ev=0x0804433c _ZN6CTraceD0Ev=0x08044370 */
+/* asmtree-syms: __tcf_0=0x08044354 _ZTV6CTrace=0x0808b010 _ZN6CTraceD1Ev=0x0804433c _ZN6CTraceD0Ev=0x08044370 */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -7,18 +7,16 @@
 #include <sys/slogcodes.h>
 #include "CTrace.h"
 
-extern char traceGuard __asm__("d_0809abec");
-extern CTrace traceInstance __asm__("d_0809abf4");
+void multicoreCritOutput(const char *fmt, va_list ap) __asm__("FUN_08044700");
+void multicoreErrOutput(const char *fmt, va_list ap) __asm__("FUN_08044758");
+void multicoreStdOutput(const char *fmt, va_list ap) __asm__("FUN_080447b0");
+void multicoreInfoOutput(const char *fmt, va_list ap) __asm__("FUN_08044808");
+TraceOut traceOut3 __asm__("d_080994c0") = multicoreInfoOutput;
+TraceOut traceOut2 __asm__("d_080994bc") = multicoreStdOutput;
+TraceOut traceOut1 __asm__("d_080994b8") = multicoreErrOutput;
+TraceOut traceOut0 __asm__("d_080994b4") = multicoreCritOutput;
 short tracePoint __asm__("d_080994b0") = 0;
-extern TraceOut traceOut0 __asm__("d_080994b4");
-extern TraceOut traceOut1 __asm__("d_080994b8");
-extern TraceOut traceOut2 __asm__("d_080994bc");
-extern TraceOut traceOut3 __asm__("d_080994c0");
 extern char *__progname;
-
-inline void *operator new(unsigned, void *p) { return p; }
-
-static void traceDestroy() __asm__("FUN_08044354");
 
 static void consoleOutput0(const char *fmt, va_list ap) __asm__("FUN_08044860");
 static void consoleOutput1(const char *fmt, va_list ap) __asm__("FUN_080448c4");
@@ -27,17 +25,9 @@ static void consoleOutput3(const char *fmt, va_list ap) __asm__("FUN_080449c4");
 
 CTrace *CTrace::instance()
 {
-    if (!traceGuard) {
-        new (&traceInstance) CTrace;
-        traceGuard = 1;
-        atexit(traceDestroy);
-    }
-    return &traceInstance;
-}
+    static CTrace traceInstance;
 
-static void traceDestroy()
-{
-    traceInstance.~CTrace();
+    return &traceInstance;
 }
 
 CTrace::~CTrace()
@@ -118,16 +108,12 @@ void traceInit()
     traceOut3 = consoleOutput3;
 }
 
-void multicoreCritOutput(const char *fmt, va_list ap) __asm__("FUN_08044700");
-
 void multicoreCritOutput(const char *fmt, va_list ap)
 {
     unsigned start = getTimeMs();
     multicoreOutput(114, 0, fmt, ap);
     checkTime(start, 2, "Ndr::multicoreCritOutput");
 }
-
-void multicoreErrOutput(const char *fmt, va_list ap) __asm__("FUN_08044758");
 
 void multicoreErrOutput(const char *fmt, va_list ap)
 {
@@ -136,16 +122,12 @@ void multicoreErrOutput(const char *fmt, va_list ap)
     checkTime(start, 2, "Ndr::multicoreErrOutput");
 }
 
-void multicoreStdOutput(const char *fmt, va_list ap) __asm__("FUN_080447b0");
-
 void multicoreStdOutput(const char *fmt, va_list ap)
 {
     unsigned start = getTimeMs();
     multicoreOutput(114, 2, fmt, ap);
     checkTime(start, 2, "Ndr::multicoreStdOutput");
 }
-
-void multicoreInfoOutput(const char *fmt, va_list ap) __asm__("FUN_08044808");
 
 void multicoreInfoOutput(const char *fmt, va_list ap)
 {
