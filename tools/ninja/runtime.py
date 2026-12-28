@@ -65,8 +65,9 @@ class Runtime:
                               "qnx/libgcc/lib1funcs-3.4.s")
             return self.assemble(source, output + ".o", " ".join(["--isa=" + isa, asflags]).strip(), objcopy)
         if name == "floatdisf":
-            return self.assemble("qnx/libgcc/_floatdisf.s", output + ".o", "--isa=" + isa, objcopy)
-        return self.libgcc2(name, isa, output=output, objcopy=objcopy)
+            return self.assemble("qnx/libgcc/_floatdisf.s", output + ".o", " ".join(["--isa=" + isa, asflags]).strip(),
+                                 objcopy)
+        return self.libgcc2(name, isa, asflags, output=output, objcopy=objcopy)
 
     def archive(self, output, *objects):
         return self.edge("ar", output, objects)
