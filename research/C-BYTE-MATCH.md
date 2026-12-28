@@ -16646,3 +16646,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 
 GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a compare with -1
 (`cmp/eq #-1`). `while (n-- > 0)` copies `n`, decrements, and tests the copy (`mov`, `add #-1`, `tst`).
+- **A parameter used as a walking pointer, copied to its register after the loop's entry test** (`tst; bt.s end; mov r5,r12`) and the
+  test repeated at the bottom, where ours copies it in the prologue and jumps back to one test: index it, `f(text[n])`, not
+  `f(*text++)`. An output parameter that keeps its own argument register is `out[i] = v` for the same reason (SSSProcess `LexiconEntry_*`).
