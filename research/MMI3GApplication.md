@@ -3083,12 +3083,6 @@ Parked:
     post-increment) and the size; 29 lines are left. local-alloc gives the bytes 3 and 4 of the length `r1` and `r2`
     before the pointer, which then takes `r3` and leaves `r0` for the first byte; the firmware places the pointer before
     them. Extra references to the pointer and read helpers do not change that; no `-fno-gcse`.
-  - `086ed3e8` (`CASWDLMountWorker` run): one scratch register left, the last `trace.info` goes through `r1` in the original
-    and `r3` in ours. A `const` member in the packed-file class gives the three objects their own stack slots, an inline
-    `setServer()` the string assignment; 30 forms of the tail, the event and the count do not move the register.
-    Retry: the `trace.info` address is one gcse pseudo with 15 uses across 45 calls and no hard register, so each use is a
-    reload, and reload hands out its spill registers round-robin: an earlier reload more or less in the function moves the
-    last one from `r3` to `r1`. 38 flags and 30 branch weights do not.
 - `086d2864` (`saveIgnoredImages`): a `const` member in both file classes gives all stack slots. Left: in the loop the
   original works out `&checksum` after the argument, ours keeps it in `r8` across it, which rotates `r8`, `r9` and `r10`.
   Ruled out: inline wrappers, references and pointers to the checksum, loop forms, pure string getters.

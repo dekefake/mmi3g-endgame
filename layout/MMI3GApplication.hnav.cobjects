@@ -11751,3 +11751,4 @@ split src/MMI3GApplication/mme/CPMMEPlayerPresCtrl_fileNotFound.cc
 split src/MMI3GApplication/mme/CDSyncListHandling_ctor.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_playLoop.cc
 split src/MMI3GApplication/nav/appendPortugueseNumber.cc
+split src/MMI3GApplication/swdl/CASWDLMountWorker_run.cc
