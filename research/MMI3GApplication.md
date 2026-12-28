@@ -1464,39 +1464,6 @@ Parked:
 ## Round mmi-med29 (media 0x8770000-0x87a0000, untried)
 
 - Matched (`media/CMed29A.cc`, `CMed29C.cc`): `08785644` (`else { error; return; }` before the shared `vf16` tail; `int t; f(.., t = 2)` gives the receiver load before the temp store; a `struct { char pad[0x198]; int pm; }` cast gives `@(r0,r1)` with the base in r1), `0877d520` (`switch` with the `0x80000001` case first; `int *p = store + 124` and `char *b = store + 64` through an empty `+r` asm keep the `add #124`/`add #64`; `char *vp = *(char **)o` before `int z = 0` fixes the vcall setup).
-- Parked: `08785260` (`CPIPodPlayerPresCtrl::onPositionUpdate`, matches except `this` and the played track position swap `r10`/`r9`; the playlist request takes the entry count as its argument; one more read of the played position gives the firmware's registers, but local references and pointers for its fields did not); 38 flags and 30 branch weights change nothing).
-- `08775c34` retry (see the note with `0878097c` above; 17 of 290 halfwords): a member predicate
-  `inline bool isHddMediaStore()` with the state by value, the id through a reference local and two negative early
-  returns (`if (state != 2) return false; if (id != hddMediaID()) return false; return true;`) keeps the
-  `tst r1,r1; bt` test without a handle object, but sets the flag with `mov #0,r1` on the invalid path and `movt r1`
-  after the compare where the firmware branches to the end and loads `mov #1,r1`. The positive form
-  (`if (..) return true; return false;`) gives `bt.s; mov #1,r1; mov #0,r1`. A compare-only helper for the ids and a
-  `do`/`while (0)` or `while (..) { ..; break; }` around the flag fold the test away. An `int` predicate folds it away too;
-  a `bool` local for the predicate's result, `== true` and an inverted call test change nothing for the better.
-- `08775c34` second retry: the original is `cmp/eq r1,r9; bf; cmp/eq r0,r8; bf.s end; mov #1,r1; tst r1,r1; bt end`, with
-  the state test also branching straight to the end: both zero paths are threaded and only the 1 keeps its test. The
-  closest without a handle object (27 lines, right length and loads) is the plain `&&` passed to
-  `static inline bool isTrue(const bool value) { if (value) return true; return false; }`; it keeps `mov #0,r1` on the
-  zero paths and jumps over the `mov #1,r1`. Its other bodies (`!value` first, ternary, result local, `else`) and
-  `bool`/`int`/reference parameters give the same or worse; `!= false`, `== true` and `(first & 1)` under the state
-  test fold the test away (59 to 89).
-  Later retry: 2 lines: `bf.s; mov #1` where ours has `bt.s; mov #0`. Return types and folded null tests change
-  nothing.
-- Parked: `08785260` (`CPIPodPlayerPresCtrl::onPositionUpdate`, 32 of 354 halfwords): the body matches (status at
-  `m_player->m_118`, `m_entryCount = position.m_count` passed on to `requestPlaylistUpdate`, the file change trace as
-  `info(fmt, m_entryID, entryID)` under `entryID != m_entryID`, `playPosition.m_id` set before `m_time`) but `this`
-  and the `m_player->m_trackPosition` reference swap `r9`/`r10`. `r8` is taken by a block-local pseudo, so the first of
-  the two that global allocates gets `r9`. With `-Os` every reference weighs the same and the priorities are
-  3*13000/114 = 342 for `this` against 3*10000/88 = 340 for the reference: one pseudo instruction more where only
-  `this` is live (before the reference is set, or behind its last use), or one reference to `this` less, flips it.
-  Ruled out: no early return, a local for the event id, the player, the skip state, the time, the index or the
-  `getTitleInfo` result, the reference declared behind `entryID`, `m_player->m_trackPosition` spelled out in the
-  call or in the traces (reloads `m_player`), split conditions (duplicate the trace destructor), `isActive() == 0`.
-  Later retry: 3 lines, only the playlist request's count read twice. The count from `m_entryCount` gives the right
-  length and leaves `this` and the position in swapped registers. A one byte local for the `isActive()` result then
-  fixes all registers and leaves one `extu.b r0,r0` too many (1 line): the original has one more instruction there
-  that goes away after register allocation. Ruled out: `bool`, `char` and `short` results of `isActive()`, other local
-  types, inline wrappers.
 - Left in asm and untried (about 70): larger ones (iPod player-state bodies with `FUN_0878c498` guards and unknown callee structs, `CPMMEPlayerPresCtrl` handlers around 0x877c000-0x877f000).
 ## Round mmi-med30 (media 0x87a0000-0x87d4000, remaining untried list)
 
@@ -2417,11 +2384,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - `082d1e20` (fill the maneuver copy, structs in `nav/navManeuverCopy.cc`): 9 off, the data pointer and the kept
     `memcpy` address swap r9 and r10. Ruled out: each store through `self` or through the data reference.
     Later retry: 6 lines. Mutations, return types and folded null tests change nothing.
-  - `082eee94` (looks for another way at the node, `nav/navLaneSearch.cc`): 6 off, the count and the kept address of
-    `082947d2` swap r9 and r10. Ruled out: declaration orders, `count++` under an `&&`, one return, `-fno-regmove`.
-
-
-    Later retry: 3 lines with a `bool` count. Mutations, return types and folded null tests change nothing.
   - `082c5e7c` (`removeCombined`): one register off, the zero for `m_removeKind` after the second `FUN_082c482c` call is in r2,
     ours r1. The zero is a pseudo of local-alloc, not a reload; about 1,700 more forms of flag, condition and store do not move it. A plain test reuses r0; a `bool` set in an `if` and tested after it (`bool z = false; if (y.is()) z = true;
     if (!z) ...`) gives the constant. The rest matches with one `switch` on `m_removeKind`, `next` set after both pointers.
@@ -2580,13 +2542,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     `__builtin_expect`, `switch`, argument types, eleven flags.
     Retry: an `int error = 0;` local as the warning argument, declared before the test, before the trace object or before
     `trace.info`, leaves the slot as it is; 38 flags and 30 branch weights too.
-  - `08577e4c` (`CSPHNavAudiNG3Impl::checkRouteData`): only r8/r9 swapped (`this` and `this + 2492`). Ruled out: loop forms,
-    local order, a zero local, 14 flag variants.
-    Retry from a fresh draft: needs `unsigned char i = 0` before the trace (its zero is stored as the reset index), a
-    local for the copy's current index and `critical` for the wrong index. Ruled out too: a `const` local, `count()`,
-    a reference to the index, a chained assignment, a `this` alias, the inverted compare, a `while` loop and
-    `__builtin_expect` on the three conditions (18 combinations).
-    Later retry: 5 lines. Mutations, return types and folded null tests change nothing.
   - `09255f98`: float member copies; GCC moves the first load above the `r14`/`pr` pushes.
   - Skipped: mid-function entries (`0925641a` family of 12, `09256232` family of 6, `09375fc8`,
     `093c6994`, `093c76b0`), unmatched `add #-4,r15` (`0922cae4`),
@@ -2610,18 +2565,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   (`m_services` load and the zero belong to it), so it has no source of its own.
 - `089abde8`: static-initialiser glue of the audio handler source, skipped.
 - AM/FM tuner presentation control (`tuner/CAMFMTunerPresCtrl.h`), parked:
-  - `087deb98` (device station to station, 6 of 92 halfwords): matches with an HD state object (`isOn()`,
-    `isScrolling()`), the name as `isTrafficName(..) == 1 ? hbNoString : device.name`, all arguments as locals and
-    `int value = isOn() ? subChannel : 0; const unsigned char subChannel = value;`, except that the value takes `r5` (the
-    register of the narrowed copy) instead of `r1`. A `short` value gives `r1` but adds one `exts.w`. Ruled out: getters,
-    `if`/`else`, a reused variable, enum, struct and 64-bit values.
-    Retry: the original also loads the HD state byte again after the value's join (`mov.b @r10,r0`) and keeps
-    `mov #0,r1` although `r1` is zero on that path, so its cse block ends at the join; ours reads the byte once in
-    every form. `int value = state.isOn(); if (value) value = device.subChannel; else value = 0;` (or the same through
-    an `int &` out parameter of an inline) gives `r1` and `extu.b r1,r5` but drops the `mov #0` (24 lines). Ruled out
-    too: an inline returning the value as `int` or `unsigned char`, a `const int` narrowing helper, a value local read
-    through `const int &` (keeps the `mov #0`, copies the byte from a register), a wrapper struct, a `volatile` byte,
-    an inline `set` wrapper, and the arguments written in the call (8 bytes shorter).
   - `087e0eb4` (constructor): written out completely with the header's names, all statements agree (570 of 578 words, 18 differ
     without register names, `-fcheck-new`). Only cse's sharing of `this + N` differs: the firmware computes `0x47c` again at the
     fourth assert and the client bases again after the asserts, but keeps `0x43c` and `0x4fc` from the initialiser list, the latter up
@@ -2906,33 +2849,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 ## Speech diagnosis, software download controllers (0x08600000-0x0862ffff)
 
 - Parked:
-  - `08616bc8` (`CSWDLDevCtrlSelection::beginDownload`, 31): the frame and the slots of the two name temporaries. A named
-    `int` result fixes both but swaps r9/r10 (65). Ruled out: `bool`, ternary, statement and `return` forms, inline
-    helpers returning the file, loops as cse breaks.
-    Retry: Rewritten from the disassembly (the old draft is gone). What it needs: `int failed =
-    savePersistentInfo(m_75c ? userUpdateFile() : updateFile(), m_75c) ^ 1; if (failed)` (the firmware has `xor`, `!`
-    gives `tst`/`movt` and lets cse reuse the zero result as the two null arguments), no early `return` in the error
-    arm (the firmware has one trace destructor: `do { ... break; ... } while (0)` or a `goto` to the end), `(m_phase
-    == 1 || m_phase == 4) != 0`, timers `m_startTimer` then `m_popupTimer`. Left (about 25 lines, registers only): the
-    firmware has `this` in r10, the member base (`this + 0x73c`) in r9, then the file address (frame + 4) in r9,
-    copied to r11 at the start of the error arm for the last destructor while r9 becomes frame + 8 (`add #4,r9`). Ours
-    keeps one pseudo for frame + 4 through the whole error arm, so it is long-lived, ranks below `this` and gets r11,
-    with `this` r9 and the base r10. An unnamed test (`if (save(...) ^ 1)`) has the right registers but keeps the file
-    slot alive (frame 68) and folds the xor into `cmp/eq #1`. Ruled out: inline phase predicates (lose `movt`/`or`),
-    plain `||`, a flag over the whole function (r12/r13), separate calls per branch, a named `CSwdlString`. Later: in
-    the firmware the address of the file temporary (r14+4) is a pseudo of its own block and takes r9 from local-alloc,
-    which pushes `this` to r10; the first text of the error block has its own pseudo for the same slot (`mov r9,r11`),
-    the second is `add #4,r9` and the event data takes r10. Ours shares one pseudo for the slot (6 refs over 106
-    insns, global), so `this` gets r9. Not: the two texts as an array, `do/while (0)` around the error trace, a
-    two-return predicate on the flag.
-    Neon retry: Declaring `int failed = 0;` BEFORE `if ((m_phase == 1 || m_phase == 4) != 0)` and testing `if (failed)`
-    after the join breaks dominance at `06.cse`/`08.gcse`, splitting `r14+4` into two local pseudos and matching the
-    entire function (frame 60, `r10=this`, `r9=0x73c`, `r9=r14+4`, `mov r9,r11`, `add #4,r9`) down to 2 instructions:
-    `mov.l @(36,r2),r1; tst r1,r1` against `r3` on `m_760`. Also ruled out for `r1` vs `r3`: `-fno-defer-pop`,
-    `-fcheck-new`, `-fno-gcse`, `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`, `-fno-regmove`, `-fno-if-conversion(2)`,
-    duplicated `!m_760` branches, `switch (m_760)`, `m_760` local/pointer/const-ref getter, inverted `!m_75c || m_phase != 1`.
-    Later retry: 2 lines: the member at 760 is loaded into `r3`, ours `r1`. Return types and folded null tests change
-    nothing.
 - Skipped: `0860064c`, `08608b68`, `08608eb4`, `08622dec` (static-initialiser glue, the layout entry starts too late).
 
 ## DSI channel and shell adapter (0x8700000-0x8706000, `dsi/`)
@@ -3189,16 +3105,6 @@ Parked functions, with the best attempt and what was ruled out:
 ## Navigation and TMC controllers (0x8590000-0x85c0000, `nav/`)
 
 - Parked:
-  - `085ab8f4` (`CWndClient::requestWindowPane`): only the registers of `this` and `m_busy` are swapped (`r9`/`r8`). Ruled out:
-    a named or temporary empty list, both branch orders, an early return, zero constants or `m_busy` as arguments, all flags.
-    Retry: `this` and `m_busy` both have five references over 20 insns, so global-alloc's priorities tie and the lower
-    pseudo (`this`) takes `r8`; under `-Os` branch weights do not enter. Named `int` locals for the three zeros make `this`
-    live longer and give the firmware's registers but store the zeros before the reply base's vtable load (15 lines).
-    Ruled out: one or two named zeros, the locals before the list, `switch`, base pointer locals for either call, a
-    `const` copy of `m_busy` or of the window id, swapped member stores, `__builtin_expect` both ways.
-    Later retry: 8 lines, `this` and the address of `m_busy` swap `r8`/`r9`. Shape: `m_windowSize = windowSize;
-    m_windowId = windowId; if (m_busy) updateBusy(); else { CTmcEventList events; responseWindowPane(events, 0, 0,
-    windowId, 0); }`. Folded null tests change nothing.
   - `085cbd70` (`CVoiceNameWriter::write`): only `r1`/`r2` are rotated in the reloads from the first `buildLine` call on. Needs
     `isWritten = true` at the start and `int result = written; if (!isWritten) result = -1;`. Ruled out: const pointers, a
     static or `bool` `buildLine`, the declaration order of the voice tag ID, pointer parameters. Retry: at the first
@@ -3248,20 +3154,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Browser integration (0x839-0x83c, `browser/CHBEZWorkerThread_*.cc`)
 
-- Parked: `083c17e0` (`CHBEZPlusWave::getCaps`, only the register of the first store's constant 1: `r3` in the firmware, `r1` in ours.
-  Statement orders, locals before and after the null test, `const` and an `else` arm ruled out).
-  Retry 881e: `r3` means the constant is alive while `this + 64` (r2) and the bar width (r1) are set, so its store came
-  later before scheduling. Ruled out: all 5040 orders of the seven stores, 528 forms with `width`/`height` locals (types,
-  orders, the trace reading locals or fields, the count stored last), a count local set before the test, a validity flag.
-  A never-running loop after any of the stores or before the first does not move the constant either.
-  Retry 881ex: `r3` is what global-alloc gives a count pseudo that lives from before the null test, once local-alloc
-  has put the bar width in `r1` and `this + 64` in `r2`. A `count = 1` local set before the test does not stay there:
-  it has one set and one use, so `update_equiv_regs` moves the load down to the store and local-alloc gives it `r1`
-  again. Ruled out: that local with and without `barWidth`/`barHeight`/`width` locals, an inline setter taking
-  count, width and height (the constant is then loaded last), an inline `capCount()`. Open: a second use or set of the
-  count that leaves no code.
-  Later retry: 6 lines: the constant 1 sits in `r3`, ours in `r1`. Mutations, return types and folded null tests
-  change nothing.
 
 
 
