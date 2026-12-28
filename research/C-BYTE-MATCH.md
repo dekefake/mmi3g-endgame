@@ -16374,3 +16374,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   address it cannot tell apart, so the loads come first in the source and the constant is a local declared before them: `index = vertex.index(); float height = 0; accessors = ...; Point point(height, 0);`
   (`CGInterleavedSoarTerrain::setHeight`). Get all registers right first, whatever the line score says (24 was nearer than 20), then order the statements.
 - **An empty destructor or a user-written copy constructor moves stack slots** even if it never runs: keep both when a cleaned-up draft suddenly uses other offsets.
+- **A store that the firmware leaves behind a load of another member, ours keeps it ahead**: the two are independent only as members of one struct. A block of members addressed through
+  its own pointer (`info->m_wayId = ...`) is a nested struct, and this one store goes through the outer object (`cross->m_info.m_wayId = ...`) (`zfCrossRead.cc`, 7 to 0).
+- **A frame slot of a spilled parameter that is loaded before a store ours waits for**: the parameter is `const` in the definition (`void *const route`), its slot counts as unchanging.
+  Try all subsets of `const` parameters: 256 forms take 40 seconds (`zfCrossRead.cc`, 13 to 7).
+- **An object pointer one reference short of its register**: look for a member address that the firmware forms again behind a loop and ours takes from a slot. A second
+  computation in the loop, an inline accessor taking `&self->m_way` that later folds into the load, stops gcse from sharing it (`zfCrossRead.cc`, 568 to 32).

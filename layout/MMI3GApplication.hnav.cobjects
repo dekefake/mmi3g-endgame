@@ -6569,6 +6569,7 @@ split src/MMI3GApplication/nav/zfCounterWays_drop.cc
 split src/MMI3GApplication/nav/nextRestArea.c
 split src/MMI3GApplication/nav/zfCounterWaySearch.cc
 split src/MMI3GApplication/nav/zfCounterWayRead.cc
+split src/MMI3GApplication/nav/zfCrossRead.cc
 split src/MMI3GApplication/nav/navSimulationStart.cc
 split src/MMI3GApplication/nav/CRGLaneSignSend.cc
 split src/MMI3GApplication/nav/CRGLaneInfoCalc.cc
