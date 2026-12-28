@@ -297,7 +297,7 @@ static int do_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *o)
 		pthread_mutex_unlock(&d.lock);
 		break;
 	default:
-		return ENOTTY;
+		return iofunc_devctl_default(ctp, msg, &o->o);
 	}
 	if (cmd) {
 		if (!on)

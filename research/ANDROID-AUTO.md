@@ -1800,6 +1800,9 @@ The pieces:
   `0x4004051e`, media state `0x4004051f` (1 playing, 2 paused), stream format `0x400c0520` (48000), event mask
   `0x400405c8`, title, artist, album `0x40010564`-`66`, position and duration `0x4008056e`. A read returns the
   phone's PCM. The stream format names PCM (mode 0), which MediaRm reports when the stack decodes SBC itself.
+  Any other devctl goes to `iofunc_devctl_default`: MME's `mss_nosync` probe calls `opendir` on the player, which sends
+  `DCMD_ALL_SETFLAGS` with the open, and when that fails the library never closes the handle. MME's next open on the
+  same fd number is then refused with `EINVAL` (`player: opened by pid <mme> (22)`) and the title stays empty.
 - MME: `msstable` has no room for a twelfth plugin, so `mss_androidauto.c` carries a copy of the table with
   `androidauto` appended and the three literal pools that hold the table's address point at the copy
   (`layout/mme-becker.pinned`). The plugin rates only slot type 10 and borrows the Bluetooth plugin's sync (one
