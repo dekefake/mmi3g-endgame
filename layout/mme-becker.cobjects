@@ -514,14 +514,17 @@ v_08227bd8 src/mme-becker/mpega_tables.c .rodata=081f62b8 .data=08227bd8 -gcc=2.
 0814e7a0 src/gracenote/part2/gn_gcsp_validate_request.c .rodata=081fc470 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
 0814ec00 src/gracenote/part2/gn_gcsp_validation.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_GCSP_validate_validation
 08158100 src/gracenote/part2/db/dbi_free_list.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_08158140,FUN_08158740,_dbi_get_free_space,FUN_08158c20,FUN_08158d60,FUN_08158d80
+0815eea0 src/gracenote/part2/gn_crypt2_decrypt.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
 0815f2a0 src/gracenote/part2/gn_crypt2_decrypt_size.c .rodata=081fc894 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0815f340 src/gracenote/part2/gn_crypt2_encrypt.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
 0815f620 src/gracenote/part2/gn_crypt2_encrypt_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt2_encrypt_size
 0815f9c0 src/gracenote/part2/gn_crypt2_key_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt2_private_key_size,gn_crypt2_public_key_size
-08160020 src/gracenote/part2/gn_crypt3_decrypt_size.c .rodata=081fc8d8 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
-08160480 src/gracenote/part2/gn_crypt3_encrypt_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt3_encrypt_size
+0815fa00 src/gracenote/part2/gn_crypt2_test.c .rodata=081fc8c4 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -extstr=s_081fc894
+0815fbe0 src/gracenote/part2/gn_crypt3.c .rodata=081fc8d8 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt3_encrypt_size
 081604e0 src/gracenote/part2/gn_crypt3_key_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt3_private_key_size,gn_crypt3_public_key_size
 08160700 src/gracenote/part2/gn_crypt4_decrypt_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt4_decrypt_size
 081608a0 src/gracenote/part2/gn_crypt4_encrypt_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt4_encrypt_size
+08160b20 src/gracenote/part2/gn_crypt.c .rodata=081fc950 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
 0814cc40 src/gracenote/part2/gn_gcsp_headers.c .rodata=081fc320 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
 0814e220 src/gracenote/part2/gn_gcsp_failure.c .rodata=081fc44c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
 081210e0 src/gracenote/edb.c .data=082282e8 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnedb_shutdown,gnedb_get_upd_handle,gnedb_set_upd_handle,_edb_check_status_handle,_edb_check_status_cookie,gnedb_get_selector,_edb_search_open_dbs
