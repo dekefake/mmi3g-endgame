@@ -10,10 +10,13 @@ struct Download;
 struct Element;
 struct Frame;
 struct History;
+struct Connection;
 struct Resource;
+struct Transfer;
 struct ShellBlock;
 
 struct TextRef;
+struct UrlRequest;
 struct Pool;
 struct TextRef *TextRef_retain(struct TextRef *text) __asm__("FUN_08b8f718");
 void TextRef_release(struct TextRef *text) __asm__("FUN_08b03ec4");
@@ -71,26 +74,34 @@ struct ShellPage {
 
 struct ShellRequest {
     struct ShellRequest *m_next;
-    char m_pad4[8];
+    int m_id;
+    char m_pad8[4];
     struct NetRequest *m_net;
+    int m_isCancelled;
+    char m_pad14[4];
+    int m_offset;
+    int m_isLocked;
+    int m_received;
+    char m_pad24[4];
+    int m_isWhole;
 };
 
 struct ShellOps {
-    void *m_op0;
+    void (*m_op0)(struct Shell *shell);
     int (*m_pageAdded)(struct ShellPage *page);
     int (*m_pageRemoved)(struct ShellPage *page);
     void (*m_openUrl)(struct Shell *shell, int a, int b, void *url, int target, int mode);
     void *m_op4;
     void *m_op5;
     int (*m_queryProgress)(struct Shell *shell, struct Frame *frame, int *progress);
-    char m_pad1c[4];
+    void (*m_linkOpened)(struct Shell *shell, int id);
     void (*m_dialogDone)(struct Shell *shell, void *second);
     int (*m_isErrorStatus)(struct Shell *shell, const char *status);
     int (*m_runTimers)(struct Shell *shell);
     void *m_op11;
     void *m_op12;
     void (*m_showDialog)(struct Shell *shell, int title, int text, int type, int flag, int value);
-    void *m_op14;
+    int (*m_chooseTarget)(struct Shell *shell, int id, void *request);
     void (*m_hooksChanged)(struct Shell *shell, struct ShellHooks *hooks);
     void *m_op16;
     void *m_op17;
@@ -123,7 +134,9 @@ struct DialogReply {
     int m_isAccepted;
     void *m_text;
     void *m_name;
-    char m_padc[16];
+    char m_padc[8];
+    struct UrlRequest *m_request;
+    char m_pad18[4];
 };
 
 struct DialogData {
@@ -133,13 +146,21 @@ struct DialogData {
 };
 
 struct DialogOps {
-    char m_pad0[16];
+    void (*m_dialog0)(struct Shell *shell, void *info);
+    void (*m_dialog4)(struct Shell *shell, void *info);
+    void (*m_dialog8)(struct Shell *shell, void *info);
+    char m_padc[4];
     void (*m_prompt)(struct Shell *shell, void *info);
-    char m_pad14[36];
+    void (*m_dialog14)(struct Shell *shell, void *info);
+    void (*m_dialog18)(struct Shell *shell, void *info);
+    char m_pad1c[16];
+    void (*m_dialog2c)(struct Shell *shell, void *info);
+    void (*m_dialog30)(struct Shell *shell, void *info);
+    char m_pad34[4];
     void (*m_dialog38)(struct Shell *shell, void *info);
     void (*m_dialog3c)(struct Shell *shell, void *info);
     void (*m_dialog40)(struct Shell *shell, void *info);
-    char m_pad44[4];
+    void (*m_dialog44)(struct Shell *shell, void *info);
     void (*m_dialog48)(struct Shell *shell, void *info);
     char m_pad4c[4];
     void (*m_dialog50)(struct Shell *shell, void *info);
@@ -261,6 +282,47 @@ struct Frame {
 
 struct Element {
     char m_pad0[128];
+    struct Connection **m_resource;
+};
+
+struct Engine {
+    char m_pad0[8];
+    struct Pool m_pool;
+    char m_pad1c[50912];
+    void *m_onStream;
+    char m_padc700[24548];
+    void *m_onObject;
+    char m_pad126e8[116];
+    int m_connections;
+    char m_pad12760[1468];
+    int m_pluginType;
+};
+
+struct Body {
+    char m_pad0[20];
+    struct TextRef *m_status;
+    char m_pad18[4];
+    int m_size;
+};
+
+struct Resource {
+    char m_pad0[8];
+    unsigned int m_flags;
+    char m_padc[12];
+    int m_kind;
+    char m_pad1c[28];
+    struct Transfer **m_transfer;
+    char m_pad3c[24];
+    int m_error;
+    struct Body **m_body;
+};
+
+struct Transfer {
+    char m_pad0[76];
+    int m_total;
+};
+
+struct Connection {
     struct Resource **m_resource;
 };
 
