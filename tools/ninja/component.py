@@ -129,7 +129,9 @@ class Component(Runtime, Harman, Placed):
 
     def fetch(self, folder, sources, tarball, sha256, *urls):
         paths = ["%s/%s" % (folder, source) for source in sources]
-        self.ninja.build("fetch", paths, dir=folder, tarball=tarball, sha256=sha256, urls=" ".join(urls))
+        new = [path for path in paths if path not in self.ninja.outputs]
+        if new:
+            self.ninja.build("fetch", new, dir=folder, tarball=tarball, sha256=sha256, urls=" ".join(urls))
         return paths
 
     def assemble(self, source, output, flags="", objcopy="", program="$objcopy", needs=()):
