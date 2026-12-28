@@ -3483,7 +3483,7 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   counter in r13 and spills the 16-bit tile index, ours does the reverse. Ruled out: counter before or after the
   trace, accessors against direct calls, signed counts, 30 flag sets. `0927ed2c` in `leaf/goto.cc` calls it.
 
-- `08cdcc68` tree match 3 (231/231 insns): only the `r4->r13` copy and the `r7->@(20,r15)` spill of `characters` swap into the first branch's delay slot (`-fno-delayed-branch` shows both in place before `dbr_schedule`, which cannot move the store past `*characters = 0` / `@(8,r15)`). Needs `FUN_08cdc4fc`, `hasMask(code, 3)`, `matched = 1` before `storeCode`, `char ch = *cursor`, `ch == pc`, `byteAt(skip, 56)`, `savedPrefix == prefix && savedText == text`. Ruled out: parameter/typed/reference/`__restrict__` copies, `const unsigned char *text`, `pure` callees, `-fstrict-aliasing`, `-fno-cse-skip-blocks`, `-fno-gcse`, `-fschedule-insns`. `08cc6af8` directory load 6: loader and its vtable are loaded
+- `08cc6af8` directory load 6: loader and its vtable are loaded
   after `getOffset`. `08cc5c70` main directory load 11: delay slot of the last assert.
 - `08cbcd20` route tree way 10, register names only: the address of the bit reader's bit amount is in r7 in the firmware and in r1 in
   ours. Constructor, reset, setter, base class, reference and separate variables were tried.

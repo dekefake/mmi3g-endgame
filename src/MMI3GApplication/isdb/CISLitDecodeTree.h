@@ -48,6 +48,7 @@ public:
     int isTerminal(int character) const __asm__("FUN_08cdcfbc");
     int compare(const unsigned char *first, const unsigned char *second, int size) const __asm__("FUN_08cdc964");
     const unsigned char *match(const char *prefix, const char *text, short *characters, int size) const __asm__("FUN_08cdcc68");
+    int getCharacterLength(const char *text) const __asm__("FUN_08cdc4fc");
     int getUtf8Length(const char *text) const __asm__("FUN_08cdc4c8");
 
     int m_encoding;
