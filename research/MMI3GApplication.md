@@ -3529,9 +3529,6 @@ Lines that differ in the best draft are in brackets.
 
 Parked functions, each complete in logic; the differences are what is left after the tries named.
 
-- `082b3f74` (`findTouchPoint`): 3 lines, exact length, with `gcse` and branch guessing on: the `readPosition` address sits in r12, the original has
-  r13. The database loop tests an inline count accessor (`i < databaseCount(manager)`) and leaves through an `isDone` flag tested at its end.
-  Ruled out: 312 forms of the database loop, 1,620 of the flag and the result, `const` or `short` parameters, two flags at a time.
 - `08296fc0` (find junction): frame 4 bytes too large.
 - `082a5db0` (41 of 267, `announceNextStreet`, twin of the first half of `announceEarly.cc`): complete and typed with `ISpeechOutput`, `SAnnouncement`
   and `SSegmentPosition`. The addresses of both headings are formed right after their `readPosition` call (named pointers do that), and a

@@ -15799,3 +15799,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   `int unused = next & 2; int isFailed = unused >> 2;`. combine turns it into a plain load of 0 in the same place and nothing else is left; an asm there would move the
   scheduler's order. Check the branch targets too: the original left the loop's zero-count entry past the flag's test, so the test stood inside
   `if (i < count) { do ... while; if (isFailed) return; }` (`applyTrouble`, 6 to 0).
+- **One value in the next higher call-saved register (`r13` for `r12`) with everything else equal**: something else held the lower one there. `register int unused __asm__("r12")` as output of an
+  empty asm before the first use and input of one after it blocks it. A pinned register counts as used, and the allocator tries used registers before new ones, so earlier values then move into
+  it: name the lower ones the same way (`r8`, `r9`, `r10`) in one asm where they are dead, best just before the final `return` (`findTouchPoint`, 3 to 0).
