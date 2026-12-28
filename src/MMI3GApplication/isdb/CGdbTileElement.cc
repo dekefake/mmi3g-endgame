@@ -69,6 +69,31 @@ CGdbTileElementIterator::CGdbTileElementIterator(const CGdbElementBagPointer &ba
     initialize();
 }
 
+void CGdbTileElementIterator::initialize()
+{
+    int none = 0;
+    m_scale = -1;
+    m_minimum = none; m_maximum = none;
+    m_lastForm = none;
+    m_attribute = 0;
+    m_lastName = 0x3ffff;
+    m_type = 0xffff;
+    m_lastType = none;
+    m_remaining = none;
+    m_index = -1;
+    m_elementStart = 0;
+    m_pointStart = 0;
+    m_name = 0x3ffff;
+    if (m_bag.isValid()) {
+        const CGdbTileElementData &data = ((CGdbTileElementBag *)m_bag.m_object)->m_data;
+        m_data = (const unsigned char *)data.getElements();
+        if (data.getElements() && data.getTexts() && data.getNames())
+            m_remaining = readUInt16();
+        else
+            m_remaining = 0;
+    }
+}
+
 int CGdbTileElementIterator::isValid() const
 {
     return m_index >= 0 && m_remaining >= 0;
