@@ -151,8 +151,7 @@ rewrites from the regrename dump moved `nv_seg_range.cc` 40 to 19, `nv_ats_speed
 after the copy keeps allocation only as `goto alloc` and reschedules the copy, 65; moved arms 118-120),
 `nvma_ring_term.cc` 23 (goto, expect and next forms 99), `mp4_stream_info.cc` 27 (case orders 50-84),
 `nv_gdc_mem.cc` 29 (a `size` local for the zero stores 32-38; the original keeps size 0 in r10 through cse),
-`nvma_rm_sync.cc` 37 (the original holds `d` in r10 and 2 in r8 and rematerialises 1; cse follow-jumps keeps 1 in
-ours) and `nv_crc_init.cc` 38 (the original copies the mask r9 to r8 and loads 0xff into r9; local mask forms
+and `nv_crc_init.cc` 38 (the original copies the mask r9 to r8 and loads 0xff into r9; local mask forms
 47-50) did not move.
 
 b39 replayed regrename exactly (`out/wip/unpark-iom-b39/rnsim.py` over the `-da` `.flow2` RTL, C-BYTE-MATCH.md)
@@ -1082,21 +1081,7 @@ they wait for a separate agent with a fresh approach.
   from the regrename dump: the heads failure arm is renamed before the copy block, its `free` chain takes r0
   (tick 0 from the first block) and `close` r3 where the original has r3/r11, which needs r0-r7 picked once before
   it, as if the arm came after the copy block in insn order; that arm behind a `goto` after the function body
-  changes global allocation (117), the label-arm sweep gives 17-119; hp6: the heads failure arm after the copy block (a `goto nomem` inside the init arm, both failure arms after the success return, or the count test and the allocation in one `||`) keeps one more callee-saved register (117-119), and without `-fno-strict-aliasing` the int/long field sweep stays at 97; hp20: one- and two-statement moves of the copy block stay 17-23; hp29: `close` returning `int` as in `nvma_destroy.cc` 58, the heads allocation and copy block as a `static inline` helper (not inlined at -O2; `always_inline` 104-107), and strict aliasing with a virtual base on `nvma_dev` or `nvma_rec` 17 (strict alone 97); hp33: `rno.py` reproduces every pick; seven chains differ by tick only, starting with the heads failure arm (the original's `close` address in r11 and `free` in r3, ours r3/r0), and no block order of `rno.py --orders 2` fixes any of them), **Hard-parked.** Rounds m3, m5, m8, m9, m10, m11, m12, hp6, hp15, hp20, hp23, hp29. `FUN_081504e0` (`nvma_rm_sync.c`, 39: `send` through a local function pointer, `-fno-cprop-registers`, plain
-  strict aliasing and the `n[]` stores reordered by a sweep; the 54 notes below are from before) and `FUN_081505c0`
-  (`nvma_rm_sys_alloc.cc`, 12 of 112 halfwords, plain C, everything after the first send identical but one register): the r8/r9 pair the original
-  saves without a visible use is the 64-bit limit; `n.hi = limit64 >> 32` is folded to 0 only after register allocation. Left: the original has two
-  zeros in the first block, `offset` low in r3 and both high words in r1, and `n.hi` stored from the send's result (r0). With `m.offlo`, `m.offhi` as a
-  literal 0 or from a 64-bit offset 18 at best, store orders by climbing (about 90000 forms) none below 12; `u64` fields for the offset and limit are 63 and up; chained stores with `volatile` fields and 64-bit zero locals 11 (22000 forms). In `FUN_081504e0`
-  `m.size` stored through `p = &m` gives the `@(24,r11)` stores and `if (!(d->flags & 2)) { second send }` the
-  tail; left, ours keeps the `1` of `d->flags = 1` in r13 for `n[2] = 1` where the original rematerialises it and
-  holds `0x85` and the send address instead (r14, r13). `-fno-gcse`, `-fno-thread-jumps`, `-fno-cse-skip-blocks`,
-  `-fno-rerun-cse-after-loop` don't help; `-fno-regmove`/`-fno-cse-follow-jumps` give 67-70 with other registers.
-  m9 (the sync draft is 37 over the whole span): hard-register locals for each `1`, `2` and `0x85` and the plateau
-  sweep with every m9 mutation stay 37. hp15: the `m` zeros' high half takes r0 because the `client` load's r1 sits
-  inside its range before regrename (the original's is r1); every one- and two-statement move of the `m` stores stays 37. A 64-bit variable for the zeros, `0x85`,
-  the flag or the limit, as in `FUN_081505c0` (19000 forms), stays 37. hp20: the original rematerialises the `1` for `n[2]` where ours keeps `d->flags = 1`'s register live across the first send; `p->size = m.offset`, a `long long` zero local for both, `m.handle = 0` next to the flags store, `n[2] = n[3] - 1` and a `volatile` `flags` stay 37, `n[2] = d->flags` 78, a byte `flags` 100. hp23: appended to `nvma_recs_init.c` (its neighbour) 50, 43 with `-fno-cprop-registers`. hp29: `unsigned int` flags as `nvma_mem_alloc.cc`'s `caps` 39, the draft as C++ 37-39, without `-fno-cprop-registers` 50. Typed messages with a 64-bit `limit` at +28 as in `nvma_rm_sys_alloc.cc` 61, a `0x85` local, loop wraps of the
-  sends and two-branch dead conditionals behind the first send 37-40: none keeps the second `1` from the first one's register.
+  changes global allocation (117), the label-arm sweep gives 17-119; hp6: the heads failure arm after the copy block (a `goto nomem` inside the init arm, both failure arms after the success return, or the count test and the allocation in one `||`) keeps one more callee-saved register (117-119), and without `-fno-strict-aliasing` the int/long field sweep stays at 97; hp20: one- and two-statement moves of the copy block stay 17-23; hp29: `close` returning `int` as in `nvma_destroy.cc` 58, the heads allocation and copy block as a `static inline` helper (not inlined at -O2; `always_inline` 104-107), and strict aliasing with a virtual base on `nvma_dev` or `nvma_rec` 17 (strict alone 97); hp33: `rno.py` reproduces every pick; seven chains differ by tick only, starting with the heads failure arm (the original's `close` address in r11 and `free` in r3, ours r3/r0), and no block order of `rno.py --orders 2` fixes any of them).
 
 ## NVMA fifo, RGB surfaces and display layers (0x814b960 on)
 

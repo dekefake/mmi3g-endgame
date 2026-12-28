@@ -1340,6 +1340,8 @@
 0814fde0 src/io-media-nvidia/nvma_disp_init.cc
 08150160 src/io-media-nvidia/nvma_hw.c
 08150340 src/io-media-nvidia/nvma_recs_init.c
+081504e0 src/io-media-nvidia/nvma_rm_vid_init.c
+081505c0 src/io-media-nvidia/nvma_rm_sys_alloc.cc
 081506a0 src/io-media-nvidia/nvma_error.cc
 08150b80 src/io-media-nvidia/nvma_edid_parse.cc
 081514a0 src/io-media-nvidia/nvma_mode_fit.cc

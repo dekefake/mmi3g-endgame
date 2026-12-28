@@ -16418,3 +16418,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   the two differences, but its store now ends its life behind the result (`nv_bits_get.cc`, 13 to 0 after 250,000 forms with the update first).
 - **A bound the firmware copies from another register (`mov r12,r6`) and ours loads twice or shares**: cse2 merges a constant gcse put back if its first load is in the same extended block. Set the
   bound in a local ahead of an earlier join (`int lo = -1024;` before the clip above); only constants that need a load are concerned.
+- **Zeros stored from two registers in turn (`r3`,`r1`,`r3`,`r1`) into gaps of a stack message, or `r8`/`r9` saved without a visible use**: the message is cleared by
+  `memset(&m, 0, sizeof(m))`. It is expanded into 8-byte stores of one 64-bit zero, split after reload; the halves that a field overwrites are then deleted. A second cleared message keeps the
+  pair alive across the first call. The draft with the zeros written out field by field sat at 12 and 37 for 100,000 forms (`nvma_rm_sys_alloc.cc`, `nvma_rm_vid_init.c`).
+- **A constant takes a parameter's register (`mov #12,r4`) and the first load through that parameter uses the copy (`@(36,r11)`)**: the constant's expression stands ahead of the load in the
+  source, whatever the schedule shows. Compute it in a local before the fields are filled in.
