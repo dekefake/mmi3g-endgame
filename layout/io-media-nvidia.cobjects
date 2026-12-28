@@ -2025,6 +2025,7 @@
 081e9ca0 src/io-media-nvidia/nv_h264_dblk_bs.cc
 081eaae0 src/io-media-nvidia/nv_h264_dblk_mv_left.cc
 081eae40 src/io-media-nvidia/nv_h264_dblk_mv_top.cc
+081eb1a0 src/io-media-nvidia/nv_h264_dblk_bs_mbaff.cc
 081ecee0 src/io-media-nvidia/nv_h264_dblk_filter_mb.cc
 081eeae0 src/io-media-nvidia/nv_h264_dblk_luma.cc
 081eee00 src/io-media-nvidia/nv_h264_dblk_chroma.cc

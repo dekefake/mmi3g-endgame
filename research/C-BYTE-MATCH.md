@@ -16418,3 +16418,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   ours ahead of a call was a constant argument in a variable (`int xlim = 4;` in the loop body, hoisted and without a register) instead of a literal
   (`nv_h264_dblk_bs.cc`, 104 to 0).
 - A draft that got close by a sweep can hold wrong forms that make up for each other: write twin code (left and top edge) the same way first, even if the count rises.
+- **Two globals whose registers are swapped and whose live lengths are nearly equal**: global allocation cuts the priority to a small integer, so 80 and 83 insns can tie, and a tie goes
+  to the variable declared first. Move the declaration ahead of the other one (`int ya, yu, yv, xa, xu, xv;`) before reordering code (`nv_h264_dblk_bs_mbaff.cc`, 205 to 0).
+- `if (c) x; else if (mix) y; else if (moved(...)) y;` with the same body written twice is not `mix || moved(...)`: the arms are merged after reload, which up to then inherits nothing between them.
