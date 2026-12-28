@@ -16664,3 +16664,4 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **An `extu.w` of an argument shared by two calls**: both calls sit in a `static inline` whose parameter is `unsigned short`.
 - **`out[2 * i]`, `out[2 * i + 1]` with a loop test `cmp/pz` on the counter**: `2 * i` is a local of its own; written twice, the counter is eliminated and compared against an address.
 - **A long run of field initialisations in the wrong order**: list the store offsets of the original (follow the base registers), sort the assignments by them and compile; that matched a 139-statement constructor in one step where moving single statements had stalled.
+- **A field store through `@(r0,rn)` where ours forms a base register shared with the next store**: a pointer to the field, `int *mode = &s->sub.mode; *mode = 0;`; the two offsets then no longer share a base.
