@@ -3539,11 +3539,6 @@ Score 60. The swap of `r11` and `r12` is almost a tie: `changes` has 8 reference
 instruction in the life of `changes` outside that of the address flips it. Ruled out for it: about 10,700 mixes of locals for the camera, the points, the
 rotations, scales and every trace argument, of inline helpers for the tests and of the forms of `isActive`. Draft `out/keep/0935c650.cc`.
 
-- `08275ac8` (`xacFindRegion`, C++ in the xaclib): 261 of 466 instructions differ, almost all by register. The first
-  corner is in r3 where the firmware has r4, and the bitmap pointer holds a register where the firmware spills it
-  at 52. Tried without effect: declaration order, conditional expressions for the clipping, a separate header pointer,
-  the order of the rounded ends.
-
 MOST IPC decoder (`src/MMI3GApplication/most/CHBIpcDecoder.cc`), two members left:
 
 - `093c7d7c` `send`: 44 lines. The firmware loads both address bytes ahead of forming the field pointers, and 5 field pointers
