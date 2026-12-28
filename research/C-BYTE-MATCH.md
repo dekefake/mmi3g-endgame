@@ -16434,3 +16434,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   short script that replays them reproduces every pick, then try other pre-rename registers until the picks are the original's. The answer names the register pressure to look
   for: in `nvma_obj8_create.cc` the only solution had the address of `s->x1` alive before the store to `s->x0` (`s->x1 = (s->x0 = left >> 2, ...)`), after 40,000 statement orders.
 - **`mov rA,rB; shar rB` where `rA` dies in the copy: the variable is shared by both arms of an `if`** (declared before it). A block-local variable is shifted in place.
+- **A register the renamer skipped although it should be the next pick is live out of its block**: usually a value just tested that is also an argument of the next call. The
+  callee takes one more parameter than the draft declares (`nv_ustr_lookup_vec.cc`: `gx_prepare(this, found)`, 167 to 106); check how other files declare it.
+- **A `for` whose test was not copied in front of the loop** (`i` starts at 0 and is still compared at once): the test was too long or had a label when the loop was read. With a
+  home-made `size()` GCC copies it, with the real `std::vector<T>::size()` it does not (106 to 0, after 1,700 loop forms).

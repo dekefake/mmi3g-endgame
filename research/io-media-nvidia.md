@@ -74,7 +74,7 @@ results): `nv_vplay_span.cc` 44, `nv_h264_cabac_cbf_cac.cc` 116, `nv_h264p_slice
 `nv_h264_cabac_cbf_luma.cc` 177 (without `-fno-force-mem`), `nvrm_control.cc` 243/165, `nv_nav_spu.cc` 90,
 `nvma_subpic_upload.cc` 97, `nvma_rgb_surf_io.cc` 64/62, `nv_dev_fwd3.cc` 131 (without `-fno-strict-aliasing`),
 and 1-3 fewer in four others. `nv_mpa_src_start.cc`, `nv_ts_put_audio.cc` (2), `nv_ps_stream_parse.cc` (18),
-`nv_ps_stream_mpeg1_header.cc`, `nv_h264_mb_motion.cc`, `nv_ustr_lookup_vec.cc`, `nv_src_g_seek.cc`,
+`nv_ps_stream_mpeg1_header.cc`, `nv_h264_mb_motion.cc`, `nv_src_g_seek.cc`,
 `nv_mpa_hdr_parse.cc` and `nv_dmx_src_process.cc` did not move. Most gains are `"=z"` dummies, asm uses and arm
 swaps; of the new shapes only `nv_cmdq_open.cc`'s took any (a `__typeof__` copy of `n` in the scope ctor's arm, 201
 to 195, and `long x100`, 171 to 169), and no `else` initialiser, `||` merge or `case` merge lowered a count.
@@ -2011,15 +2011,7 @@ they wait for a separate agent with a fresh approach.
 - `nv_conn_link_call.cc` inlines `static inline` copies of attach and send; its send tests
   `gw_failed(wait_write(...))` where the out-of-line send in `nv_conn_link.cc` needs `< 0` (each form puts the
   other's failure block on the wrong side), and the first send's result is only tested, not kept in `err`.
-- Parked in `park/`: **Hard-parked.** Rounds h2, h4, h6, h7, h8, h10, hp17. `nv_ustr_lookup_vec.cc` (0x8238aa0, 167 of 752:
-  all three parameters `T *const` fix the prologue store order; left, the inlined string destructor after the
-  `gx_fallback` return renames one step up from its first chain on (the `__gthread_active_p` flag in r6/r7/r11
-  where the original has r5/r6/r7), every earlier pick matching, and `void`/`int` callee returns don't help). hp17: the first difference is the `gx_fallback` result's frame
-  store, which the original schedules after the string pointer load (`mov.l @r8+,r12`) and ours right after the
-  call, so `&s` goes through r0 in ours; the header's real `__gthread_active_p` and a `void *const` local
-  stand-in are the same 167, and dropping the `*const` and expects is worse. Declaration order, result locals, arm nesting, all expects and
-  the loop forms (1700) stay at 167: the renamer is one pick off from the block after `gx_fallback` on.
-  Virtual-base ctors/dtors and ~1100-line methods are left in asm.
+- Virtual-base ctors/dtors and ~1100-line methods are left in asm.
 - **Hard-parked.** Rounds h2, h4, h12, h13, hp12. Parked `park/nv_netdir_enum.cc` (0x8237500, the network `EnumDirectory(path, NvEnumRequest &, vector<NvEnumResult>
   &)` batch loop that recursive 0x8238200 calls; 402 of 1664 halfwords, same size). Found: `NV_SUCCEEDED` as an
   `int` inline function (`not; cmp/pz`), and the hidden-entry skip as `type == 2 && __builtin_expect(!req.hidden &&
