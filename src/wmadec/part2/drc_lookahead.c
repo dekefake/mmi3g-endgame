@@ -4,9 +4,13 @@
 extern const float g_drcIndexToSF[];
 double floor(double value);
 double _Log(double value, int base);
+double drcGetScaleFactor(struct Drc *drc, double level);
 
 #define ABS(value) ((value) < 0 ? -(value) : (value))
 #define ROUND(value) ((value) < 0.0f ? (int)((value) - 0.5f) : (int)((value) + 0.5f))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define SILENCE (-200.0)
+#define FULL_SCALE 8388608.0
 #define SAMPLE_MAX 0x7fffff
 #define SAMPLE_MIN (-0x7fffff - 1)
 
@@ -41,9 +45,14 @@ static inline float smoothGain(struct Drc *drc, float gain, int peak, float limi
     return drc->gain;
 }
 
+static inline unsigned char *nextFrame(struct Drc *drc, unsigned char *data)
+{
+    return data + drc->containerBytes * drc->channels;
+}
+
 static inline void advance(struct Drc *drc, unsigned char **data)
 {
-    *data += drc->containerBytes * drc->channels;
+    *data = nextFrame(drc, *data);
 }
 
 static inline int maximum(int a, int b)
@@ -145,6 +154,34 @@ static inline void writeSamples(struct Drc *drc, unsigned char *data, int *sampl
         drc->setSample(samples[i], data, drc->decoder, 0);
         data += drc->containerBytes;
     }
+}
+
+static inline void readFrame(struct Drc *drc, int *samples, unsigned char *data)
+{
+    int i;
+
+    for (i = 0; i < drc->channels; i++) {
+        samples[i] = drc->getSample(data, drc->containerBytes, drc->validBits, 0);
+        samples[i] <<= drc->shift;
+        data += drc->containerBytes;
+    }
+}
+
+static inline void writeFrame(struct Drc *drc, unsigned char *output, int *samples)
+{
+    unsigned char *data;
+    int i;
+
+    for (i = 0, data = output; i < drc->channels; i++) {
+        samples[i] >>= drc->shift;
+        drc->setSample(samples[i], data, drc->decoder, 0);
+        data += drc->containerBytes;
+    }
+}
+
+static inline double decibels(double level)
+{
+    return level <= 0.0 ? SILENCE : MAX(-20.0 * _Log(FULL_SCALE / level, 1), SILENCE);
 }
 
 static inline void scaleSamples(struct Drc *drc, float gain)
@@ -285,4 +322,65 @@ int drcDecode(struct Drc *drc, unsigned char index, unsigned char *data, int fra
     }
 exit:
     return result;
+}
+
+int drcProcess(struct Drc *drc, unsigned char *data, int frames, int *processed)
+{
+    int count;
+    int i;
+    int samples;
+    unsigned char *ahead;
+    int peak;
+    float gain;
+
+    if (drc->lookahead && drc->lookaheadPosition != drc->lookaheadLength)
+        return WMA_E_FAIL;
+    if (frames < drc->lookaheadLength + 1)
+        count = frames;
+    else
+        count = frames - drc->lookaheadLength;
+    *processed = count;
+    samples = drc->channels * drc->lookaheadLength;
+    ahead = data + drc->containerBytes * samples;
+    if (frames < drc->lookaheadLength + 1) {
+        for (i = 0; i < count; i++) {
+            readFrame(drc, drc->samples, data);
+            peak = samplePeak(drc->samples, drc->channels);
+            gain = smoothGain(drc, 1.0f, peak, drc->limits[0]);
+            scaleSamples(drc, gain);
+            writeFrame(drc, data, drc->samples);
+            advance(drc, &data);
+        }
+    } else if (drc->useTables) {
+        for (i = 0; i < count; i++) {
+            int value;
+
+            readFrame(drc, drc->samples, data);
+            readFrame(drc, drc->output, ahead);
+            value = clampSample(roundSample(smoothLevel(drc, sampleLevel(drc, drc->output))));
+            peak = samplePeak(drc->samples, drc->channels);
+            gain = lookupScale(drc, 0, value);
+            gain = smoothGain(drc, gain, peak, drc->limits[0]);
+            scaleSamples(drc, gain);
+            writeFrame(drc, data, drc->samples);
+            advance(drc, &ahead);
+            advance(drc, &data);
+        }
+    } else {
+        for (i = 0; i < count; i++) {
+            double level;
+
+            readFrame(drc, drc->samples, data);
+            readFrame(drc, drc->output, ahead);
+            level = smoothLevel(drc, sampleLevel(drc, drc->output));
+            peak = samplePeak(drc->samples, drc->channels);
+            gain = (float)drcGetScaleFactor(drc, decibels(level));
+            gain = smoothGain(drc, gain, peak, drc->limits[0]);
+            scaleSamples(drc, gain);
+            writeFrame(drc, data, drc->samples);
+            advance(drc, &ahead);
+            advance(drc, &data);
+        }
+    }
+    return 0;
 }

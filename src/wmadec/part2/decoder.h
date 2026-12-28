@@ -445,7 +445,9 @@ struct Drc {
     int smoothLevel;
     unsigned char reserved_58[16];
     int lookahead;
-    unsigned char reserved_6c[28];
+    unsigned char reserved_6c[20];
+    int useTables;
+    unsigned char reserved_84[4];
     int channels;
     int shift;
     unsigned char reserved_90[16];
