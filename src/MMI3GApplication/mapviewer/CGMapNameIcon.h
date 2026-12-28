@@ -153,7 +153,12 @@ protected:
     friend class CGMapNameCollection;
     friend class CGMapNameManager;
 
-    int isSameElement(const SGMapNameSource &source) const { return m_element == source.m_element && m_tile == source.m_tile; }
+    int isSameElement(const SGMapNameSource &source) const
+    {
+        const short element = m_element;
+        const short other = source.m_element;
+        return other == element && m_tile == source.m_tile;
+    }
     void init(CGMapNameContext *view, const SGMapNamePoint &position, int globalLow, int globalHigh, unsigned short element, const int &priority,
               const unsigned long long &tile, CGMapStylePOI *style)
     {

@@ -16302,3 +16302,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   insn. `placed.m_target.m_x` through a local reference is `mem(p + 16)` and gets the copy; an accessor that returns `const int &` is `mem(reg)` and is read right at the call.
 - **A flag a draft carries is a guess like any other**: compare the cflags with those of the class's matched files first. `-fno-gcse` on the draft of `setTargets` had hidden the
   structure; with the flags of its siblings, a counter per loop and `const T &target = targets[i];` ahead of the temporary it went from 52 to 0.
+- **Two halfword members compared, only the registers of the loads swapped**: read both into `short` locals first, then write the compare in either order (`other == element`). The locals fix the
+  order of the loads, and the operand order of the compare decides which of them gets `r1`; without them the two cannot be set apart.

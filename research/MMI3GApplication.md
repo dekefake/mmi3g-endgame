@@ -3170,10 +3170,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## Map name classes (0x929-0x92a, `mapviewer/`)
 
-- `0929e3ac` (`isSame`): registers of the position compare; case 4 is `isSame(position) ? 1 : id() == source.m_id`.
-  `(short)a == (short)b` with the count first leaves 4 lines.
-  Score 5. Also ruled out: about 420 forms with one or two reference, pointer or value locals for the element and the tile, one local reused for both, in both orders. Draft
-  `out/keep/0929e3ac.cc`.
 - `092ae0c8` (`CGFaceRenderer::drawShadow`): the original keeps the address of the rotation matrix in a register and reloads the address of
   the matrix product function at each call, ours does it the other way round, which costs four bytes of frame. Ruled out: rotation as member or
   reference, named or temporary corners, assigned or constructed window positions, all single flags.
