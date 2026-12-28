@@ -3,113 +3,92 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 . "$root/tools/fw.sh" "${2:?usage: build.sh <outdir> <firmware>}"
 fw_place mnt/ifs-root/usr/bin/PrintTime
-ifs=$root/firmware/${FW_TREE}ifs-root_41
-original=$ifs/mnt/ifs-root/usr/bin/PrintTime
-sdk=$("$root/tools/qnxsdk.sh")
+src=$root/src/PrintTime
 out=${1:?usage: build.sh <outdir> <firmware>}
-gen=$out/gen
-image=$out/image
-link=$root/layout/PrintTime.link
-cobjects=$root/layout/PrintTime.cobjects
 bu=$BINUTILS_2_16_1
 as=("$bu/gas/as-new" -little)
 ld=$BINUTILS_2_15/ld/ld-new
+gcc=$GCC_3_4_4/gcc
+gcc295=$GCC_2_95_3/gcc
+inc=$QNX_INCLUDE
+libc=$OPENQNX/trunk/lib/c
+sdk=$("$root/tools/qnxsdk.sh")
+. "$root/tools/libgcc34.sh"
+qnxdefs=(-D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__)
+mainflags=(-m4 -ml -fno-leading-underscore -O0 -fno-builtin -nostdinc -I"$inc" "${qnxdefs[@]}")
+libcflags=(-m4 -ml -fno-leading-underscore -O2 -fdelayed-branch -msmallpools -nostdinc -I"$libc/inc")
+libcinc=(-I"$inc" -I"$OPENQNX/trunk/services/system/public" -I"$OPENQNX/trunk/lib/m/public" -I"$OPENQNX/trunk/lib/m/inc"
+         -I"$OPENQNX/trunk/lib/pm/public" -idirafter "$libc/public" -D__LANGUAGE_C -D_LANGUAGE_C "${qnxdefs[@]}")
 
 rm -rf "$out"
-mkdir -p "$out/units" "$out/c" "$out/objs"
+mkdir -p "$out"
 cd "$out"
 
-variant=(--defsym VARIANT_a=1 --defsym VARIANT_le=1 --defsym VARIANT_startup=1)
-pic=(--defsym __PIC__=1)
-sdk_obj() {
-    local name=$1 abs=$2 note=$3
-    shift 3
-    if [ "$note" = nonote ]; then
-        sed '/^\t\.section \.note,/{N;d}' "$sdk/$name.s" > "$name.s"
-    else
-        cp "$sdk/$name.s" "$name.s"
-    fi
-    "${as[@]}" "$@" -o "$name.o" "$name.s"
-    if [ "$abs" = abs ]; then
-        sh4-unknown-linux-gnu-objcopy --add-symbol '*ABS*=0,local' "$name.o"
-    fi
-}
-sdk_obj crti - note "${pic[@]}" "${variant[@]}"
-sdk_obj crtn - note "${pic[@]}" "${variant[@]}"
-sdk_obj crtbegin abs note "${pic[@]}" "${variant[@]}"
-sdk_obj crtend abs note "${pic[@]}" "${variant[@]}"
-
-: > members.txt
-: > cobjects.txt
-: > extern.txt
-: > placement.txt
-: > cplace.txt
-qnxdefs=(-D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__)
-inc=$QNX_INCLUDE
-while read -r addr src rest; do
-    case $addr in ''|'#'*) continue ;; esac
-    name=c_$addr
-    sections=
-    flags=
-    for f in $rest; do
-        case $f in
-            .*=*) sections+=" $f" ;;
-            *) flags+=" $f" ;;
-        esac
-    done
-    src=${src//\$OPENQNX/$OPENQNX}
-    case $src in /*) path=$src ;; *) path=$root/$src ;; esac
-    [ -n "$flags" ] || flags=$(sed -n 's|^/\* cflags: \(.*\) \*/$|\1|p' "$path" | head -1)
-    cc=$GCC_3_4_4/gcc
-    cflags=()
-    asflags=()
-    for f in $flags; do
-        case $f in
-            -gcc=2.95) cc=$GCC_2_95_3/gcc ;;
-            -nopad) asflags=(--no-pad-sections) ;;
-            *) cflags+=("$f") ;;
-        esac
-    done
-    case $path in
-        *.cc) cflags=(-nostdinc -nostdinc++ -I"$inc/cpp/c" -I"$inc/cpp" -I"$inc" "${cflags[@]}") ;;
-        *) cflags=(-nostdinc -I"$inc" -D__LANGUAGE_C -D_LANGUAGE_C "${cflags[@]}") ;;
-    esac
-    "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore "${qnxdefs[@]}" -I"$(dirname "$path")" "${cflags[@]}" \
-        -S -o "c/$name.s" "$path"
-    "${as[@]}" --isa=sh4 "${asflags[@]}" -o "c/$name.o" "c/$name.s"
-    sh4-unknown-linux-gnu-objcopy -R .comment -R .ident "c/$name.o"
-    echo "$name c/$name.o $addr$sections" >> cplace.txt
-done < <(cat "$cobjects" 2>/dev/null || true)
-if [ -s cplace.txt ]; then
-    python3 -I "$root/tools/cplace.py" "$link" cplace.txt c
-    while read -r name obj rest; do
-        grep '^object ' "c/$name.place" >> cobjects.txt
-        awk '$1=="place" {print $2, $3, $4}' "c/$name.place" >> placement.txt
-        echo "$name $obj" >> members.txt
-        awk '$1=="extern" {print $2, $3}' "c/$name.place" >> extern.txt
-        ln -sf "$out/$obj" objs/
-    done < cplace.txt
-fi
-order=$(python3 -I "$root/tools/link_order.py" "$link" cobjects.txt members.txt link.txt)
-"$root/tools/fwasm.sh" "$original" PrintTime link.txt "$out"
-shopt -s nullglob
-objs=(c/*.o)
-: > defined.txt
-: > undefined.txt
-if [ ${#objs[@]} -gt 0 ]; then
-    python3 -I "$root/tools/pss_alias.py" placement.txt extern.txt "${objs[@]}" | while read -r o args; do
-        sh4-unknown-linux-gnu-objcopy $args "$o"
-    done
-    sh4-unknown-linux-gnu-nm --defined-only "${objs[@]}" | awk 'NF==3 {print $3}' | sort -u > defined.txt
-    sh4-unknown-linux-gnu-nm -u "${objs[@]}" | awk 'NF==2 {print $2}' | sort -u > undefined.txt
-fi
-sort -u extern.txt | awk 'NR==FNR {def[$1]=1; next} FILENAME=="undefined.txt" {und[$1]=1; next} ($1 in und) && !($1 in def)' \
-    defined.txt undefined.txt - > need.txt
-python3 "$root/tools/linkasm.py" --objects objs --placement placement.txt --need-file need.txt \
-    "$image" "$gen" link.txt units
-for u in units/unit*.s; do
-    "${as[@]}" --isa=sh4 --no-pad-sections -o "${u%.s}.o" "$u"
+for obj in crt1 crti crtn crtbegin crtend; do
+    args=(--defsym VARIANT_a=1 --defsym VARIANT_le=1 --defsym VARIANT_startup=1)
+    [ $obj = crt1 ] || args+=(--defsym __PIC__=1)
+    cp "$sdk/$obj.s" $obj.s
+    "${as[@]}" "${args[@]}" -o $obj.o $obj.s
 done
 
-"$ld" -EL -m shlelf_nto -static -e 0x08040120 -o PrintTime.elf crti.o crtbegin.o $order crtend.o crtn.o
+cp "$libc/asmoff.c" asmoff.c
+chmod u+w asmoff.c
+patch -s asmoff.c < "$root/patches/openqnx/asmoff.patch"
+"$gcc295/xgcc" -B"$gcc295/" "${libcflags[@]}" -I"$libc" "${libcinc[@]}" -I"$OPENQNX/trunk/utils/m/mkasmoff/public" \
+    -S -o asmoff.s asmoff.c
+python3 -I "$root/tools/mkasmoff.py" asmoff.s asmoff.def
+
+objs=()
+mkdir -p kercalls
+while read -r file rest; do
+    name=${file##*[/:]}
+    name=${name%.*}
+    flags=()
+    patchname=
+    leaf=
+    pad=--no-pad-sections
+    for f in $rest; do
+        case $f in
+            -leaf) flags+=(-fcall-used-pr) ;;
+            -leaf=*) leaf=${f#-leaf=} ;;
+            -patch=*) patchname=${f#-patch=} ;;
+            *) flags+=("$f") ;;
+        esac
+    done
+    objs+=("$name.o")
+    file=${file//\$OPENQNX/$OPENQNX}
+    case $file in /*) path=$file ;; *) path=$root/$file ;; esac
+    case $file in
+        libgcc:*)
+            libgcc34 "$name" "$name" sh4
+            pad= ;;
+        kercall:*)
+            mksh "$libc/kercalls/mkkercalls" -s "${name%_r}" "$OPENQNX/trunk/services/system/public/sys/kercalls.h" sh kercalls
+            cp "kercalls/$name.s" "$name.s" ;;
+        src/PrintTime/*)
+            "$gcc/xgcc" -B"$gcc/" "${mainflags[@]}" -S -o "$name.s" "$path" ;;
+        *)
+            in=$path
+            if [ -n "$patchname" ]; then
+                in=src-$name.${path##*.}
+                cp "$path" "$in"
+                chmod u+w "$in"
+                patch -s "$in" < "$root/patches/openqnx/$patchname.patch"
+            fi
+            cc=("$gcc295/xgcc" -B"$gcc295/" "${libcflags[@]}" -I"$(dirname "$path")" "${libcinc[@]}" "${flags[@]}")
+            case $in in
+                *.s) cp "$in" "$name.s"; chmod u+w "$name.s" ;;
+                *.S) "${cc[@]}" -E -o "$name.s" "$in" ;;
+                *) "${cc[@]}" -S -o "$name.s" "$in" ;;
+            esac
+            if [ -n "$leaf" ]; then
+                "${cc[@]}" -fcall-used-pr -S -o "$name.leaf.s" "$in"
+                python3 -I "$root/tools/ccsplice.py" "$name.s" "$name.leaf.s" "$leaf"
+            fi ;;
+    esac
+    "${as[@]}" --isa=sh4 $pad -o "$name.o" "$name.s"
+done < "$src/objects.txt"
+
+"$ld" -EL -m shlelf_nto -static -e _start -Map PrintTime.map -o PrintTime.elf \
+    crt1.o crti.o crtbegin.o "${objs[@]}" crtend.o crtn.o
 python3 "$root/tools/mkifs_strip.py" --paddr $fw_paddr --size $fw_size --zero-rw-paddr --note-size 0x34 PrintTime.elf PrintTime

@@ -1,0 +1,123 @@
+--- a/xsyslock.c
++++ b/xsyslock.c
+@@ -87,55 +87,18 @@
+ 	}
+ }
+ 
+-static void _Lockfilealloc(FILE *str) {
+-	struct _file_list *fptr;
+-	_Rmtx *_Mtx;
+-
+-	_Mtxlock(&_Flist_mtx);
+-	// somebody might have jumped in and grabbed a lock for us before 
+-	// we locked, so test str->_Flock again.  Note I'm being
+-	// paranoid here since the lock should be allocated before fdopen
+-	// returns and so it should only be possible for one thread to be
+-	// doing this (since fdopen must return before another thread can
+-	// get hold of the str pointer).  But paranoia is good...
+-	if ( str->_Flock == NULL ) {
+-		if (_Flist_head->_Fnext == NULL) // make lock
+-		{
+-			_Mtxinit(&_Mtx);
+-			str->_Flock = _Mtx;
+-			_Mtxunlock(&_Flist_mtx);
+-		}
+-		else // just take one
+-		{
+-			fptr = _Flist_head->_Fnext;
+-			_Flist_head->_Fnext = fptr->_Fnext;
+-			fptr->_Fnext = NULL;
+-			str->_Flock = fptr->_Flock;
+-			_file_list_count--;
+-			_Mtxunlock(&_Flist_mtx);
+-			free(fptr);
+-		}
+-	} else {
+-		_Mtxunlock(&_Flist_mtx);
+-	}
+-}
+-
+ int _Ftrylockfile(FILE *fp) {
+ 	int       ret = EOK;
+ 	pthread_t tid = pthread_self();
+ 	_Rmtx **_Mtx;
+ 
+-	if (fp != 0)
++	if (fp != 0 && fp->_Flock != NULL)
+ 	{
+-		if (fp->_Flock == NULL)	// need to acquire lock
+-		{
+-			_Lockfilealloc(fp);
+-		}
+-		_Mtx = (_Rmtx **)&fp->_Flock;
++		_Mtx = (_Rmtx **)fp->_Flock;
+ 
+ 		if (MTXP(_Mtx)->cnt && pthread_equal(MTX_OWNER(_Mtx), tid)) {
+ 			++MTXP(_Mtx)->cnt;
+-		} else if ((ret = pthread_mutex_trylock(&MTXP(_Mtx)->mtx)) == EOK) {
++		} else if ((ret = pthread_mutex_trylock(&MTXP(_Mtx)->mtx) == EOK)) {
+ 			++MTXP(_Mtx)->cnt;
+ 		}
+ 	}
+@@ -183,7 +146,6 @@
+ 
+ void _Initlocks(void)
+ 	{	/* initialize all locks on first call to _Locksyslock */
+-	int count;
+ 
+ #ifdef __QNX__
+ 
+@@ -224,9 +186,6 @@
+  #endif /* _HAS_DINKUM_CLIB */
+ #endif /* __QNX__ */
+ 
+-	for (count = 0; count < _MAX_LOCK; ++count)
+-		_Mtxinit(&mtx[count]);
+-	max_lock = _MAX_LOCK;
+ 
+ 	TIDY;
+ 	}
+@@ -241,9 +200,9 @@
+ 
+ 	if (str != 0)
+ 	{
+-		_Mtxlock(&_Flist_mtx);
+ 		if (_file_list_count < _MAX_FLOCK)
+ 		{
++			_Mtxlock(&_Flist_mtx);
+ 			fptr = _Flist_head;
+ 			tmpptr = fptr->_Fnext;
+ 
+@@ -256,7 +215,6 @@
+ 		}
+ 		else
+ 		{
+-			_Mtxunlock(&_Flist_mtx);
+ 			_Mtxdst(str->_Flock);
+ 		}
+ 	}
+@@ -279,7 +237,23 @@
+ 	{
+ 		if (str->_Flock == NULL) // need to acquire lock
+ 		{
+-			_Lockfilealloc(str);
++			struct _file_list *fptr;
++
++			if (_Flist_head->_Fnext == NULL)
++			{
++				_Mtxinit(&str->_Flock);
++			}
++			else
++			{
++				_Mtxlock(&_Flist_mtx);
++				fptr = _Flist_head->_Fnext;
++				_Flist_head->_Fnext = fptr->_Fnext;
++				fptr->_Fnext = NULL;
++				_Mtxunlock(&_Flist_mtx);
++				str->_Flock = fptr->_Flock;
++				free(fptr);
++				_file_list_count--;
++			}
+ 		}
+ 		_Mtxlock(&str->_Flock);
+ 	}

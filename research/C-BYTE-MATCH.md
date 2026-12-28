@@ -10136,6 +10136,9 @@ from the final code.
 - **A virtual call through the found pointer inside the search loop**, where ours calls through the loop's candidate:
   gcse's copy propagation replaced `found` by the candidate. Assigning it right before its use, after the trace call that
   stood between the two (`if (match) { trace(...); found = candidate; name = found->name(); }`), keeps `found`.
+- **`__builtin_return_address(0)` in FSF 2.95** reads the saved `pr` through its own address (`mov r14,r1; add #4,r1;
+  mov.l @r1,r8`); QNX's branch folds it. `({ int *p = (int *)__builtin_frame_address(0) + 1; __asm__("" : "+r"(p));
+  *p; })` as the call argument gives it; a named local for the value swaps the callee-saved registers.
 - **`__builtin_return_address(0)`** is the entry copy of `pr` plus an unspec copy at the statement, which no pass merges:
   a variable that shares the saved `pr`'s register, or does not, is a matter of what conflicts with it.
 - A run-once loop (`for (;;) { ...; break; }`) ends a cse block like `while (0) { }`, but the loop pass calls it phony and

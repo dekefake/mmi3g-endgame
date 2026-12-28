@@ -543,6 +543,14 @@ headers gives it byte for byte; `__udivmoddi4` and `__clz_tab` are GCC 3.4.4's o
 `tools/libgcc34.sh` compiles any member of that libgcc: `<address> libgcc34:<member>` in the cobjects list (`movstr_i4`,
 `sdivsi3_i4`, `udivsi3_i4`, `set_fpscr .data=<__fpscr_values>`, `divdi`, `udivmoddi4`, `clz .rodata=<__clz_tab>`). The block at
 the end of the small GCC 3.4.4 binaries is these members; `movstr_i4` starts 8 bytes ahead of `__movstr_i4_even`.
+
+QNX 6.3's static libc.a (`src/PrintTime/objects.txt`) is openQNX's libc at 2.95.3 `-O2 -fdelayed-branch -msmallpools`,
+assembled with `--no-pad-sections` (the libgcc members without it). Its leaf functions do not save `pr`
+(`-fcall-used-pr`, for the whole object or spliced per function), and kernel calls come from `mkkercalls`. Older than
+openQNX, it needs the `patches/openqnx/*-6.3.patch` differences; most patches made for vdev-flexgps's libc fit too,
+but not all (`xctype`, `localeco`, `div` and `ldiv` match unpatched). Objects lie in the order the linker pulled them from the archive: alphabetical by directory, one pass per
+round of references. When `.rodata` is a word short although every function matches, look for a `static const` a
+patch dropped: 2.95 folds its value but still emits it (`fixneg` in `div`, `vpsize` in `xputfld`).
 Its libsupc++.a is PIC and lost the functions and variables nothing references in that link (`set_terminate`,
 `uncaught_exception`, the unused `__gthread_active_ptr` words in `.data`): the `.cc` files are built with
 `-ffunction-sections -fdata-sections` (libstdc++'s `SECTION_FLAGS`) and linked with `--gc-sections`, while

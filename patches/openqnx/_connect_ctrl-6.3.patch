@@ -1,0 +1,154 @@
+--- a/_connect_ctrl.c
++++ b/_connect_ctrl.c
+@@ -30,7 +30,38 @@
+ #include <sys/pathmsg.h>
+ #include <sys/procmgr.h>
+ #include <sys/netmgr.h>
++#define _connect_ctrl _connect_ctrl_64
+ #include "connect.h"
++#undef _connect_ctrl
++
++struct _connect_ctrl {
++	int									base;
++	struct _io_connect					*msg;
++
++	union {
++		struct _io_connect_link_reply		link;
++		struct _io_connect_ftype_reply		ftype;
++	}									*reply;
++
++	struct _io_connect_entry			*entry;
++	const void							*extra;
++	int									status;
++	void								*response;
++	int (*send)(int coid, const iov_t *smsg, int sparts, const iov_t *rmsg, int rparts);
++	int									flags;
++	char								*path;
++	int									pathsize;
++	int									pathlen;
++	int									prefix_len;
++
++	uint16_t							fds_len;
++	uint16_t							fds_index;
++	int									*fds;
++	int									response_len;
++	uint32_t							nd;
++};
++
++int _connect_ctrl(struct _connect_ctrl *ctrl, const char *path, unsigned response_len, void *response);
+ 
+ #include "stkchk.h"
+ 
+@@ -179,7 +210,7 @@
+ 			if (ctrl->flags & FLAG_ERR_COLLISION) {
+ 				errno = EEXIST;
+ 			} else {
+-				errno = (ctrl->flags & FLAG_TEST_ENTRY) ? ENXIO : saved_errno;
++				errno = ENXIO;
+ 			}
+ 			ret = -1;
+ 		}
+@@ -254,7 +285,7 @@
+ 				errno = ELOOP;
+ 				return -1;
+ 			}
+-			if (sizeof(*reply) + reply->nentries * sizeof(*entry) + reply->path_len >= msg->reply_max) {
++			if (reply->nentries * sizeof(*entry) + reply->path_len >= msg->reply_max) {
+ 				errno = ENAMETOOLONG;
+ 				return -1;
+ 			}
+@@ -263,7 +294,6 @@
+ 			//in turn to see if that connection can give us the services we desire
+ 			if(reply->nentries) {
+ 				char							*save;
+-				const struct _io_connect_entry				*save_entry;
+ 				void							*buff;
+ 				unsigned						path_len;
+ 				uint8_t							cnt, num; /* 256 entries returned max */
+@@ -272,8 +302,6 @@
+ 				cnt = num = reply->nentries;
+ 				chrootlen += reply->chroot_len;
+ 
+-				ctrl->chroot_len = reply->chroot_len;
+-
+ 				buff = ((struct _io_connect_entry *)buffer + num);
+ 				if (path_skip > 1 && path[path_skip-1] == '/') {
+ 					path_skip--;
+@@ -288,10 +316,9 @@
+ 				if (ctrl->flags & FLAG_REUSE_BUFFER) {
+ 					msg->reply_max -= num * sizeof *entry;
+ 					entry = buffer;
+-					save_entry = NULL;
+ 				}
+ 				else {
+-					if (!(save_entry = entry = CTRL_ALLOC(ctrl->flags, num * sizeof(*entry)))) {
++					if (!(entry = CTRL_ALLOC(ctrl->flags, num * sizeof(*entry)))) {
+ 						CTRL_FREE(ctrl->flags, save); 
+ 						errno = ENOMEM;
+ 						return -1;
+@@ -368,7 +395,6 @@
+ 							case ENOENT:
+ 							case ENXIO:
+ 							case ESRCH:
+-							case EBADFSYS:
+ 								if(save_errno != EOK && save_errno != ENOSYS) {
+ 									errno = save_errno;
+ 								}
+@@ -385,7 +411,7 @@
+ 					msg->reply_max += num * sizeof *entry;
+ 				}
+ 				else {
+-					CTRL_FREE(ctrl->flags, (void *)save_entry);
++					CTRL_FREE(ctrl->flags, (void *)entry);
+ 				}
+ 				CTRL_FREE(ctrl->flags, save);
+ 
+@@ -577,7 +603,7 @@
+ 	int								fd;
+ 	int								save_errno;
+ 	int								save_ftype, save_ioflag;
+-#define MIN_FILLER_SIZE (sizeof(struct _io_connect_entry) * 3 * SYMLOOP_MAX + PATH_MAX + 1)
++#define MIN_FILLER_SIZE (sizeof(struct _io_connect_entry) * 32 + PATH_MAX + 1)
+ 	struct {
+ 		struct _io_connect_link_reply	reply;	
+ 		char							filler[MIN_FILLER_SIZE];
+@@ -585,21 +611,11 @@
+ 	int								oflag, freebuffer;
+ 	extern int						__posixly_correct;
+ 
+-	ctrl->chroot_len = 0;
+-
+ 	if(*path == '\0') {
+ 		errno = ENOENT;
+ 		return -1;
+ 	}
+ 
+-	/*
+-	 * Check if path exceeds PATH_MAX bytes (including terminating NULL)
+-	 */
+-	if (__posixly_correct && strlen(path) >= PATH_MAX) {
+-		errno = ENAMETOOLONG;
+-		return -1;
+-	}
+-
+ 	/* If we have a valid entry, do we want to test ourselves against it? */
+ 	if(msg->file_type == (unsigned)_FTYPE_MATCHED) {
+ 		msg->file_type = _FTYPE_ANY;
+@@ -673,7 +689,7 @@
+ 	 configurable buffer, set the entry_max accordingly.
+ 	*/
+ 	msg->type = _IO_CONNECT;
+-	msg->entry_max = SYMLOOP_MAX;
++	msg->entry_max = 32;
+ 	msg->path_len = strlen(path) + 1;
+ 	oflag = msg->ioflag;
+ 	msg->ioflag = (oflag & ~(O_ACCMODE | O_CLOEXEC)) | ((oflag + 1) & msg->access & O_ACCMODE);
+@@ -696,7 +712,7 @@
+ 
+ 		//Unfortunately path = "" is both a valid return (internally) but an 
+ 		//error condition (externally) so we resort to munging the path here
+-		if (ctrl->path && ctrl->pathsize > 1 && ctrl->path[0] == '\0') {
++		if (ctrl->pathsize > 1 && ctrl->path[0] == '\0') {
+ 			ctrl->path[0] = '/';
+ 			ctrl->path[1] = '\0';
+ 		}

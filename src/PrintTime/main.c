@@ -11,7 +11,7 @@ int main(int argc, char **argv)
     uint64_t start, end;
 
     ClockTime(CLOCK_MONOTONIC, NULL, &start);
-    if (argc > 2 && strncmp(argv[1], "-d", 2) == 0) {
+    if (argc > 2 && memcmp(argv[1], "-d", 2) == 0) {
         slogf(10000, _SLOG_DEBUG1, "PT\t%30.30s\t%10.10lld\n", argv[2], start / 1000000);
     } else {
         system(argv[1]);
