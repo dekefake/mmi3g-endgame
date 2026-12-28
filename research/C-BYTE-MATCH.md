@@ -16311,3 +16311,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   address it cannot tell apart, so the loads come first in the source and the constant is a local declared before them: `index = vertex.index(); float height = 0; accessors = ...; Point point(height, 0);`
   (`CGInterleavedSoarTerrain::setHeight`). Get all registers right first, whatever the line score says (24 was nearer than 20), then order the statements.
 - **An empty destructor or a user-written copy constructor moves stack slots** even if it never runs: keep both when a cleaned-up draft suddenly uses other offsets.
+- **`m_pair()` that clears a float with an integer zero and the short behind it with `mov.w` through a built address** (`mov.l r10,@(36,r1); mov r1,r2; add #40,r2; ...; mov.w r10,@r2`): the member is
+  a class of its own, `{ float; unsigned short; }` with **private** fields. Such a class is no POD, its size without the tail padding is 6, and zero-initialising it clears 4 + 2 bytes. A struct or
+  public fields clear 8. The int stored next to it is not part of the class, whatever the accessors suggest (`CSensorPhalanx::CSensorPhalanx`, 0 after 2,000 forms with one class for all three).

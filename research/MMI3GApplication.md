@@ -3001,7 +3001,7 @@ Differences are the number of instructions of the best draft that differ.
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
 - Swept without a match over `08ca1bf8`, `08d57f54`, `09287888`, `092b0fe4`,
-  `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
+  `09372aa0`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
 
 - Parked `08d5d734` (`CGXvpParser::parsePaths`, the path decoder of the vector pictures, operations 0 to 6: end, move, line, quad,
@@ -3262,22 +3262,6 @@ The drafts named `out/parked/` are not in the repository; the notes say what the
   address of the pending flag and both shift counts, ours `r2`, `r1`, `r2`. 20 flag changes do not alter it. Draft
   `out/drafts/09372aa0.cc`.
   Also ruled out: about 1,400 mixes. Draft `out/keep/09372aa0.cc`.
-- `09378f90` (`CSensorPhalanx::CSensorPhalanx`): score 9, right instructions and registers, two stores out of place. The member initialiser list in declaration
-  order gives everything except the fields of `m_headings` at 3360, 3364 and 3368. The firmware clears them early, two ints relative to `this + 3324` and the
-  short through that base plus 40, an address made for a 4-byte access. It comes out when the three are cleared ahead of `m_gpsDistance` with the short written
-  through a cast of a 4-byte object (`((P *)&m_3364)->a = 0`); the draft does this inside the initialiser of `m_gpsDistance`, which is no real source. The store
-  of the short belongs between `m_signalCount` and `m_signalTime`, that of 3368 ahead of it. Ruled out: about 1,700 forms: classes, unions, bit-fields and
-  structs with and without constructors, value initialisation (one 4 or 8 byte store), chains with every other member. The header of the draft is older than the
-  one in the tree. Draft `out/keep/09378f90.cc`.
-
-`.rodata=0x09a14d4c` for the container key): size equal, 29 lines differ, all scheduling at the start (the firmware loads the
-proxy and the address of `find` ahead of the key's shifts) and `r2`/`r3` swapped in the two attribute reads. The stack slots
-need the read result to be a plain struct without a constructor. Ruled out: key as a class, a function or built in steps, order of the
-key and the accessor, the proxy or the map as parameter, `dataOf`/`tableOf` helpers in either order, the index read ahead of the point (worse), the point's constructor forms, orders of the two attribute sums. `09354c80` `getHeight`
-uses the same `findPoint` (line 274) and waits for it.
-Score 29. The attribute reads are right with `tableOffset` read first into a local, the table argument spelled `(const char *)m_container + attribute.m_table`
-and a `const CGAccessorMap &` parameter. Left: the scheduling at the start (vertex index loads, `&loaded` and the address of `find` ahead of the stores of the
-point). Ruled out: about 5,000 forms. Draft `out/keep/0935411c.cc`.
 
 `0935c650` `CGMapViewportHandler::update`: size equal, 43 lines differ. `changes` and the address of `center()` swap `r11`/`r12`,
 and in the trace call the firmware has the outgoing stack pointer in `r2` and `this + 64` in `r3` (ours `r1` and `r2`). The four
