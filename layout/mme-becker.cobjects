@@ -513,9 +513,17 @@
 08139cc0 src/gracenote/get_build_date.c .rodata=081fb5ac -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_get_build_date,gn_get_build_time
 08139d40 src/gracenote/build.c .rodata=081fb5c4 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_get_eCDDB_version,gnsys_self_check,gnsys_recover,gnsys_reset
 08139dc0 src/gracenote/gntlu.c -gcc=2.95 -qnx -O -fno-delayed-branch
+0813a6a0 src/gracenote/results.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnllu_result_rank,gnllu_result_source,gnllu_result_recog_info,gnllu_result_recog_id
 0813d0a0 src/gracenote/db.c .rodata=081fb780 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=db_configure,db_get_cfg,db_initialize,db_shutdown,db_get_params,db_get_userdata_offset,db_get_user_info,db_set_user_info,db_get_free_allocation,db_compact,db_release,db_set_buffer,db_system_endianness,db_endianness
 0813e880 src/gracenote/db_delete_record.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=db_validate_record,db_compare_records,db_record_data_length,db_record_data,db_record_key_length,db_record_key,db_swap32,db_swap16
 0813f280 src/gracenote/dbio.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=_dbio_nuke_cache,_db2fs_mode,_fs2db_error
 0813f740 src/gracenote/dbi.c .rodata=081fb788 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08140d40
 08140f20 src/gracenote/cachex_db_error.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08140f20,gncachex_query_availability
 08141620 src/gracenote/cachex.c .rodata=081fb834 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_081417a0
+08142fa0 src/gracenote/gnsys_check_index_crc.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=check_index_crc_db,reset_index_crc,crc32_file
+08143100 src/gracenote/gnedb_lookup_fuzzy.c -gcc=2.95 -qnx -O -fno-delayed-branch
+08143420 src/gracenote/gnedb_lookup_toc_id.c -gcc=2.95 -qnx -O -fno-delayed-branch
+08143c40 src/gracenote/edblookup.c .rodata=081fb9ac -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=fvals2fval,fval2fvals
+081442e0 src/gracenote/cdcache.c -gcc=2.95 -qnx -O -fno-delayed-branch
+081446e0 src/gracenote/comm.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_081446e0,FUN_08144740,gncomm_get_connect_timeout,gncomm_get_transfer_timeout,gncomm_set_connect_timeout,gncomm_set_transfer_timeout,gncomm_query_availability
+08144e40 src/gracenote/conf.c .rodata=081fb9c4 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnconf_query_availability,gnconf_initialize,gnconf_get_str_element

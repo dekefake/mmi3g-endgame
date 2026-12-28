@@ -176,12 +176,18 @@ typedef struct gn_revision_level {
     gn_uint16 packages[200];
 } gn_revision_level;
 
+typedef struct gn_recog_info {
+    int count;
+    int *offsets;
+} gn_recog_info;
+
 typedef struct gn_result {
     gn_uint32 rank;
-    int matches;
-    int spare;
+    int source;
+    gn_recog_info *recog;
     gn_uint32 id;
-    int spare2[2];
+    void *info;
+    gn_uint32 info_size;
     struct gn_edb_cookie *cookie;
     gn_uint32 track_number;
     double distance;
@@ -196,6 +202,9 @@ typedef struct gn_result_mgr {
     gn_uint32 sort_spec;
 } gn_result_mgr;
 
+struct gn_edb_cookie;
+typedef int (*gnedb_lookup_fn)(void *data, const void *stored, gn_uint32 id, struct gn_edb_cookie *cookie, gn_uint32 selector);
+
 typedef struct gn_edb {
     struct gn_edb *next;
     gn_uint32 mode;
@@ -208,7 +217,8 @@ typedef struct gn_edb {
     gn_handle dvd_fd;
     db_t dvd_db;
     db_t dvd_fuzzy_db;
-    int spare[2];
+    gnedb_lookup_fn callback;
+    void *callback_data;
     void *update_handle;
     int match_index;
     struct db_record *last_record;
@@ -219,6 +229,9 @@ typedef struct gn_edb {
 
 typedef struct gn_edb_cookie {
     gn_edb *edb;
+    struct db_record *record;
+    int spare;
+    gn_handle fd;
 } gn_edb_cookie;
 
 gn_edb *_edb_search_open_dbs(gn_uint32 selector);
@@ -876,9 +889,9 @@ gn_error gnllu_create_cd_track_album_map(void *handle, const gn_char *path);
 gn_error gnllu_create_dvd_index(void *handle, const gn_char *path);
 gn_error gnllu_get_match_count(void *handle, gn_uint32 *count);
 gn_error gnllu_lookup(void *handle, void *toc, gn_uint32 track_id, gn_uint32 flags, gn_uint32 *found, gn_result ***results, gn_uint32 *count);
-gn_error gnllu_clone_result(gn_result *result, gn_result **clone, void *handle);
+gn_error gnllu_clone_result(gn_result *result, gn_result **clone, gn_edb *edb);
 gn_error gnllu_release_static_results(void);
-gn_error gnllu_result_info_alloc(gn_result *result, gn_char **data, gn_uint32 *size);
+gn_error gnllu_result_info_alloc(gn_result *result, void **data, gn_uint32 *size);
 void release_result(gn_result *result);
 gn_error gnedb_lookup_track_id(void *handle, gn_uint32 track_id, gn_uint32 *album_id, gn_uint32 *track_number);
 gn_error gnsys_manipulate_db(gn_uint32 selector, gn_edb_cfg *cfg, gn_uint16 action);
@@ -1149,7 +1162,7 @@ void *gnmem_memmove(void *dst, const void *src, gn_size n);
 int convert_toc_from_storage(const void *stored, gn_toc *toc);
 int fuzzy_cmp(const int *a, const int *b, int count, gn_toc_deviation *deviation);
 gn_result *alloc_result(int count);
-void gnllu_release(gn_result **results, gn_uint32 count);
+gn_error gnllu_release(gn_result **results, gn_uint32 count);
 int gnedb_cookies_match(gn_edb_cookie *a, gn_edb_cookie *b);
 gn_error gnedb_release_data(gn_edb_cookie *cookie);
 
@@ -1567,5 +1580,133 @@ gn_error gncachex_add_entry_data(void *handle, gn_uint32 gnid, gn_uint32 xid, co
                                  const void *data, gn_uint32 data_size);
 gn_error gncachex_update(void *handle, gn_uint32 gnid, gn_uint32 xid, const void *data, gn_uint32 size);
 gn_error gncachex_delete_record(void *handle, db_record *known, gn_uint32 gnid, gn_uint32 xid, const void *toc, gn_uint32 toc_size);
+
+typedef struct edb_index_entry {
+    gn_uint32 flags;
+    gn_uint32 id;
+    int offset;
+    gn_uint32 size;
+    gn_uint32 crc;
+    gn_uint32 spare[2];
+    gn_uint32 toc[1];
+} edb_index_entry;
+
+typedef struct edb_track_entry {
+    gn_uint32 type;
+    gn_uint32 album_id;
+    gn_uint32 count;
+    gn_uint32 tracks[1];
+} edb_track_entry;
+
+typedef struct edb_data_header {
+    gn_uint32 flags;
+    gn_uint32 spare;
+    gn_uint32 size;
+} edb_data_header;
+
+typedef struct gn_fuzzy_value {
+    int count;
+    int values[3];
+} gn_fuzzy_value;
+
+typedef struct gn_fuzzy_key {
+    gn_int16 count;
+    gn_int16 values[3];
+} gn_fuzzy_key;
+
+extern int avg_track_diff_dev;
+
+int OurCallBackFunc(void *handle, const void *stored, gn_uint32 id, gn_edb_cookie *cookie, gn_uint32 selector);
+gn_error gn_dvd_video_data_release_dvd(void **dvd);
+gn_error gnedb_data_size(gn_edb_cookie *cookie, gn_uint32 *size);
+gn_error gnedb_retrieve_data(gn_edb_cookie *cookie, void *data, gn_uint32 size);
+gn_error gnedb_retrieve_data_alloc(gn_edb_cookie *cookie, void **data, gn_uint32 *size);
+void fuzzy_val(const int *offsets, int track_count, int expand, gn_fuzzy_value *out, int *out_count);
+gn_error gnedb_lookup_fuzzy(void *handle, const gn_fuzzy_value *value, void *data, gnedb_lookup_fn callback);
+gn_error lookup_fuzzy(void *handle) __asm__("FUN_0813a8e0");
+gn_error _edb_check_status_handle(gn_edb *edb, gn_edb **out, gn_uint32 mode);
+gn_error _edb_check_status_cookie(gn_edb_cookie *cookie, gn_edb_cookie **out, gn_uint32 mode);
+gn_error check_index_crc_db(gn_uint32 selector);
+gn_uint32 gnencode_crc32_buf(const void *buf, gn_uint32 size);
+gn_error crypt_decrypt_record(const void *data, gn_uint32 size, void *plain, gn_uint32 *plain_size);
+gn_error zip_uncompress(const void *data, gn_uint32 size, void **out, gn_uint32 *out_size);
+int edb_fetch_callback(db_t db, db_record *record, void *cookie) __asm__("FUN_08143820");
+gn_error edb_load_data(gn_edb_cookie *cookie, void **data, gn_uint32 *size) __asm__("FUN_08143960");
+void fuzzy_expand(int level, gn_fuzzy_value *value, int *adjustments, int *current, gn_fuzzy_value *out, int *count) __asm__("FUN_08143f00");
+int fuzzy_adjustment(int count, int total, int deviation) __asm__("FUN_08143fe0");
+void asc2fval(const gn_char *text, gn_fuzzy_value *value);
+void fval2fvals(const gn_fuzzy_value *value, gn_fuzzy_key *key);
+
+typedef int (*gncomm_callback)(int id, int event, int value, int total, void *data);
+
+typedef struct gncomm_socket {
+    int id;
+    int fd;
+    int used;
+    gncomm_callback callback;
+    void *callback_data;
+} gncomm_socket;
+
+typedef struct gncomm_state {
+    int count;
+    int spare;
+    gncomm_socket *sockets;
+    int connect_timeout;
+    int transfer_timeout;
+} gncomm_state;
+
+#define GNPKG_COMM 8
+#define COMMERR(code) GN_ERROR(GNPKG_COMM, code)
+#define COMMERR_NOSOCKET 0x123
+#define COMMERR_BADHOST 0x124
+#define COMMERR_BADSOCKET 0x125
+#define COMM_MAX_SOCKETS 0x40
+#define COMM_BLOCK_SIZE 0x400
+
+extern gncomm_state comm __asm__("d_082296a0");
+extern gn_bool comm_initialized __asm__("d_082296b4");
+
+void comm_reset(gncomm_socket *sock) __asm__("FUN_081446e0");
+void comm_release(gncomm_socket *sock) __asm__("FUN_08144700");
+gncomm_socket *comm_find(int id) __asm__("FUN_08144740");
+gncomm_socket *comm_alloc(void) __asm__("FUN_08144780");
+int comm_notify(gncomm_socket *sock, int event, int value, int total) __asm__("FUN_08144800");
+gn_error gncomm_native_initialize(void);
+gn_error gncomm_native_shutdown(void);
+gn_error gncomm_native_connect(const gn_char *host, int port, gncomm_socket *sock);
+gn_error gncomm_native_disconnect(gncomm_socket *sock);
+gn_error gncomm_native_send(const gn_char *data, int size, int *sent, gncomm_socket *sock);
+gn_error gncomm_native_receive(gn_char *data, int size, int *received, gncomm_socket *sock);
+
+#define GNPKG_CONF 1
+#define GNPKG_MEM 16
+#define CONFERR(code) GN_ERROR(GNPKG_CONF, code)
+#define CONFERR_NOVALUE 0x51
+
+enum {
+    GNCONF_STRING = 1,
+    GNCONF_BOOL = 2,
+    GNCONF_UINT16 = 3,
+    GNCONF_UINT32 = 4,
+    GNCONF_HEX = 5
+};
+
+typedef struct gnconf_param {
+    gn_char name[64];
+    gn_uint16 type;
+    gn_bool set;
+    gn_uint32 value;
+    gn_char *text;
+    gn_bool owned;
+} gnconf_param;
+
+extern gn_bool gnconf_initialized __asm__("d_082296b8");
+extern gn_bool gnconf_loaded __asm__("d_082296b9");
+extern gn_bool gnconf_modified __asm__("d_082296ba");
+extern gn_bool gnconf_loading __asm__("d_082296bb");
+extern gnconf_param gnconf_params[] __asm__("d_082296bc");
+
+gn_error gnconf_set_str(const gn_char *name, const gn_char *value);
+gn_char *gnfs_readln(gn_handle fd, gn_char *buf, int size);
 
 #endif
