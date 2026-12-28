@@ -2,7 +2,7 @@
 /* asmtree-syms: memset=0x08045954 */
 extern "C" void *memset(void *d, int c, unsigned int n);
 
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_rm_dev {
     char pad0[36];
@@ -21,7 +21,16 @@ struct nvma_heap {
     char pad2[2];
     int type;
 };
-extern nvma_heap nvma_heaps[] __asm__("d_082c53b8");
+nvma_heap nvma_heaps[8] = {
+    {1, 1, {3, 2}, 2},
+    {1, 1, {6, 6}, 2},
+    {1, 1, {14, 14}, 2},
+    {1, 1, {2, 2}, 2},
+    {1, 1, {6, 6}, 2},
+    {1, 1, {3, 2}, 11},
+    {1, 1, {10, 10}, 5},
+    {1, 1, {3, 2}, 2}
+};
 
 struct nvma_mem {
     unsigned char id;

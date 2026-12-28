@@ -6,8 +6,7 @@ struct dbg {
 
 #define DBG ((volatile struct dbg *)0x08380734)
 #define DBG_TIME ((long *)0x083807c4)
-#define S_SBC ((const char *)0x08298198)
-#define S_MP3 ((const char *)0x08298820)
+extern const char S_SBC[] __asm__("nvaudio_set_file_sbc");
 
 #define TRACE(fmt, ...)                                                                            \
     do {                                                                                           \
@@ -51,18 +50,19 @@ struct graph {
     unsigned flags;
 };
 
-extern const char msg_nvaudio_set_file_to_s_mime_s[] __asm__("s_082987d0");
-extern const char str_copy[] __asm__("s_08298804");
-extern const char fmt_trace[] __asm__("s_0829819c");
-extern const char msg_sbc_mime_specified[] __asm__("s_0829880c");
-extern const char msg_mp3_mime_specified[] __asm__("s_08298824");
-extern const char msg_encode_to_s_not_supported[] __asm__("s_08298838");
-extern const char msg_attaching_output_to_mixer_dspout_pci[] __asm__("s_08298854");
-extern const char DSPOUT_PCI1_RIPPER[] __asm__("s_08298894");
-extern const char msg_auto_acquiring_input_channel[] __asm__("s_082988a8");
-extern const char msg_input_channel_id_d_set_file_successf[] __asm__("s_082988c8");
-extern const char msg_end_nvaudio_set_file_out[] __asm__("s_08298908");
-extern const char msg_set_file_failed[] __asm__("s_08298920");
+extern const char fmt_trace[] __asm__("nvaudio_id3_fmt_s");
+const char msg_nvaudio_set_file_to_s_mime_s[] = "%.8s  (( %d )) nVAudio_set_file: to |%s| mime |%s|\n";
+const char str_copy[] = "copy";
+const char msg_sbc_mime_specified[] = "SBC Mime specified";
+const char mime_mp3[] = "MP3";
+const char msg_mp3_mime_specified[] = "MP3 Mime specified";
+const char msg_encode_to_s_not_supported[] = "encode to %s not supported.";
+const char msg_attaching_output_to_mixer_dspout_pci[] = "%.8s  (( %d )) \tattaching output to mixer:DSPOUT_PCI1_RIPPER\n";
+const char DSPOUT_PCI1_RIPPER[] = "DSPOUT_PCI1_RIPPER";
+const char msg_auto_acquiring_input_channel[] = "auto acquiring input channel...";
+const char msg_input_channel_id_d_set_file_successf[] = "%.8s  (( %d )) input channel id == %d\n Set_file() successful\n";
+const char msg_end_nvaudio_set_file_out[] = "/nVAudio_set_file: OUT";
+const char msg_set_file_failed[] = "set_file failed.";
 
 typedef unsigned int size_t;
 long time(long *t);
@@ -100,7 +100,7 @@ int nVAudio_set_file(struct graph *c, const char *file, const char *mime)
             if (!stricmp(mime, S_SBC)) {
                 c->flags |= 0x40;
                 TRACE(fmt_trace, msg_sbc_mime_specified);
-            } else if (!stricmp(mime, S_MP3)) {
+            } else if (!stricmp(mime, mime_mp3)) {
                 c->flags |= 0x20;
                 TRACE(fmt_trace, msg_mp3_mime_specified);
             } else {

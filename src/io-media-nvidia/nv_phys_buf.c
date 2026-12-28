@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-common */
 /* asmtree-syms: _ZdaPv=0x08045984 atexit=0x08045b1c mmap=0x08045438 mphys=0x08044f94 munmap=0x08045108 */
 struct nv_trace {
     int x0;
@@ -17,12 +17,12 @@ struct nv_counter {
     int n;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_mutex_obj __asm__("d_08380ee0");
-extern struct nv_phys_buf nv_phys_buf_obj __asm__("d_08380f7c");
-extern char nv_phys_buf_guard __asm__("d_08380f6c");
-extern struct nv_counter nv_counter_obj __asm__("d_08380f84");
-extern char nv_counter_guard __asm__("d_08380f74");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
+char nv_phys_buf_guard[8];
+char nv_counter_guard[8];
+struct nv_phys_buf nv_phys_buf_obj;
+struct nv_counter nv_counter_obj;
 
 void _ZdaPv(void *p);
 int atexit(void (*fn)(void));
@@ -52,9 +52,9 @@ void nv_counter_tcf(void) __asm__("FUN_080ac2c0");
 
 struct nv_phys_buf *nv_phys_buf_get(void)
 {
-    if (__builtin_expect(nv_phys_buf_guard == 0, 0)) {
+    if (__builtin_expect(nv_phys_buf_guard[0] == 0, 0)) {
         nv_phys_buf_ctor2(&nv_phys_buf_obj);
-        nv_phys_buf_guard = 1;
+        nv_phys_buf_guard[0] = 1;
         atexit(nv_phys_buf_tcf);
     }
     return &nv_phys_buf_obj;
@@ -124,9 +124,9 @@ void nv_counter_dtor2(struct nv_counter *c)
 
 struct nv_counter *nv_counter_get(void)
 {
-    if (__builtin_expect(nv_counter_guard == 0, 0)) {
+    if (__builtin_expect(nv_counter_guard[0] == 0, 0)) {
         nv_counter_obj.n = 0;
-        nv_counter_guard = 1;
+        nv_counter_guard[0] = 1;
         atexit(nv_counter_tcf);
     }
     return &nv_counter_obj;

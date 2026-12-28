@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fpcc-struct-return -linkonce=_ZN9CDemuxAsf10OnMetadataILi0EEEiP13NvAsfMetadata=FUN_08100240 -lsda=FUN_08100240=d_0837c09b -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fpcc-struct-return -linkonce=_ZN9CDemuxAsf10OnMetadataILi0EEEiP13NvAsfMetadata=FUN_08100240 -lsda=FUN_08100240=0837c09b -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: _ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj=0x08045ac8 _ZdaPv=0x08045984 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include <map>
 #include <list>
@@ -81,12 +81,6 @@ struct NvAsfMetadata {
     NvAsfMetaRec *recs;
 };
 
-extern const char s_aspect_x[] __asm__("s_082b0598");
-extern const char s_aspect_y[] __asm__("s_082b05a8");
-extern const char s_peak_ref[] __asm__("s_082b05b8");
-extern const char s_avg_ref[] __asm__("s_082b05d0");
-extern const char s_peak_target[] __asm__("s_082b05ec");
-extern const char s_avg_target[] __asm__("s_082b0600");
 
 struct INvVBase {
     virtual void v0();
@@ -105,17 +99,17 @@ template <int N> int CDemuxAsf::OnMetadata(NvAsfMetadata *m)
     for (unsigned i = 0; i < m->count; i++) {
         unsigned id = m->recs[i].stream;
         NvAvConf &c = m_map[id];
-        if (m->recs[i].name == s_aspect_x)
+        if (m->recs[i].name == "AspectRatioX")
             c.aspect_x = m->recs[i].value;
-        else if (m->recs[i].name == s_aspect_y)
+        else if (m->recs[i].name == "AspectRatioY")
             c.aspect_y = m->recs[i].value;
-        else if (m->recs[i].name == s_peak_ref)
+        else if (m->recs[i].name == "WM/WMADRCPeakReference")
             c.audio.peak_ref = m->recs[i].value;
-        else if (m->recs[i].name == s_avg_ref)
+        else if (m->recs[i].name == "WM/WMADRCAverageReference")
             c.audio.avg_ref = m->recs[i].value;
-        else if (m->recs[i].name == s_peak_target)
+        else if (m->recs[i].name == "WM/WMADRCPeakTarget")
             c.audio.peak_target = m->recs[i].value;
-        else if (m->recs[i].name == s_avg_target)
+        else if (m->recs[i].name == "WM/WMADRCAverageTarget")
             c.audio.avg_target = m->recs[i].value;
     }
     return 0;

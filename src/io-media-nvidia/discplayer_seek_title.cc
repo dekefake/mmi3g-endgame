@@ -112,13 +112,11 @@ struct iom_graph {
     int pml_wait;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_pml_wait[] __asm__("s_0829e894");
-extern const char msg_seek_title[] __asm__("s_0829eee8");
-extern const char msg_stop_mutex[] __asm__("s_0829eef4");
-extern const char fmt_ttp_failed[] __asm__("s_0829ef08");
-extern const char msg_seek_title_end[] __asm__("s_0829ef30");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_pml_wait[] __asm__("discplayer_command_pml_wait");
+extern const char discplayer_seek_title_seek_title[] = "SeekTitle";
+extern const char discplayer_seek_title_stop_mutex[] = "&graph->stop_mutex";
 
 extern "C" {
 namespace std {
@@ -151,12 +149,12 @@ int dp_seek_title(struct iom_graph *g, int title, unsigned long long pos)
     struct graph_err err;
     nv_sync sync;
 
-    TRACE(fmt_line, msg_seek_title);
-    dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 2451);
+    TRACE(fmt_line, discplayer_seek_title_seek_title);
+    dp_mutex_lock(g->stop_mutex, discplayer_seek_title_stop_mutex, src_file, 2451);
     if (g->pml_wait) {
         err.code = 0x30003;
         graph_error(g->err_handle, &err, msg_pml_wait);
-        dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
+        dp_mutex_unlock(g->stop_mutex, discplayer_seek_title_stop_mutex);
         return -1;
     }
     if (nvptr_get(g->clock) && title) {
@@ -166,11 +164,11 @@ int dp_seek_title(struct iom_graph *g, int title, unsigned long long pos)
         if (nv_failed(hr)) {
             memset(&err, 0, 16);
             err.code = dp_map_error(hr);
-            graph_error(g->err_handle, &err, fmt_ttp_failed, nv_error_string(hr));
+            graph_error(g->err_handle, &err, "SeekTitle (TitleTimePlay) failed: %s", nv_error_string(hr));
             r = -1;
         }
     }
-    dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
-    TRACE(fmt_line, msg_seek_title_end);
+    dp_mutex_unlock(g->stop_mutex, discplayer_seek_title_stop_mutex);
+    TRACE(fmt_line, "/SeekTitle");
     return r;
 }

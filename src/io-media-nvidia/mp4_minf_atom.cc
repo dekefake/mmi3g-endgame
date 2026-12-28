@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: memcpy=0x0804524c s_082bc248=0x082bc248 s_0837a48c=0x0837a48c */
+/* asmtree-syms: memcpy=0x0804524c "media information"=0x082bc248 mp4_stsd_formats=0x0837a48c */
 typedef unsigned u32;
 typedef unsigned char u8;
 typedef unsigned long long u64;
@@ -96,8 +96,7 @@ struct Mp4MinfAtom : Mp4Atom {
 
 extern "C" void *memcpy(void *d, const void *s, unsigned n);
 
-extern const char s_082bc248[] __asm__("s_082bc248");
-extern u32 s_0837a48c[] __asm__("s_0837a48c");
+extern u32 mp4_stsd_formats[] __asm__("mp4_stsd_formats");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -155,7 +154,7 @@ int gr_create_minf_atom(Mp4MinfAtom **outAtom)
         goto bail;
     }
     self->type = 0x6d696e66;
-    self->name = s_082bc248;
+    self->name = "media information";
     self->create_from = gr_minf_read;
     self->destroy = gr_minf_destroy;
     self->close_data_handler = gr_minf_close_data_handler;

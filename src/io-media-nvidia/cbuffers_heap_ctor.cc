@@ -24,7 +24,6 @@ __asm__(".set _ZN8CNvMutexC1Ev, FUN_08165320");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 __asm__(".set _ZN8CBuffersC2Ej, FUN_08105d00");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
-__asm__(".set _ZTV12CBuffersHeap, 0x082b0af0");
 __asm__(".global FUN_08106cc0\n.set FUN_08106cc0, _ZN12CBuffersHeapC2Eiji");
 __asm__(".global FUN_08106dc0\n.set FUN_08106dc0, _ZN12CBuffersHeapC1Eiji");
 

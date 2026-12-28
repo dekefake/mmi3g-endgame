@@ -12,8 +12,8 @@ struct gv_trace {
     char *buf;
 };
 
-extern gv_trace gv_trace_obj __asm__("d_083807ac");
-extern char gv_trace_guard __asm__("d_0838079c");
+extern gv_trace gv_trace_obj __asm__("nv_trace_obj");
+extern char gv_trace_guard __asm__("nv_trace_guard");
 
 void gv_trace_nop(gv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void gv_trace_tcf(void) __asm__("FUN_082313c0");
@@ -33,9 +33,8 @@ static inline gv_trace *gv_trace_get(void)
     return &gv_trace_obj;
 }
 
-extern const char gv_s_bad_part[] __asm__("s_082bcb30");
-extern const unsigned short gv_iso_tab[] __asm__("d_082bcbac");
-extern const unsigned gv_mask[] __asm__("d_082bec08");
+extern const unsigned short gv_iso_tab[] __asm__("iso8859_to_ucs2");
+extern const unsigned gv_mask[] __asm__("bit_masks");
 
 struct gv_item;
 struct gv_entry;
@@ -86,7 +85,7 @@ int gv_iso8859_to_ucs2(int part, const unsigned char *s, unsigned n, gv_wstr *ou
 {
     unsigned idx = part - 1;
     if (__builtin_expect(idx > 15 || part == 12, 0)) {
-        gv_trace_nop(gv_trace_get(), 3, gv_s_bad_part);
+        gv_trace_nop(gv_trace_get(), 3, "Invalid ISO part supplied for conversion\n");
         return 0x8000000a;
     }
     out->resize(n, 0);

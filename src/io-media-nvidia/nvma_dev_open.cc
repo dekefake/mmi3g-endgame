@@ -4,10 +4,7 @@ extern "C" char *strdup(const char *s);
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 extern "C" void *memset(void *p, int c, unsigned int n);
 
-extern const char s_bus_fmt[] __asm__("s_082b43c0");
-extern const char s_arch_fmt[] __asm__("s_082b43c8");
-extern const char s_bios_fmt[] __asm__("s_082b43d0");
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_dev {
     char pad0[36];
@@ -39,7 +36,7 @@ struct nvma_ops {
     void *pad0;
     int (*close)(nvma_dev *dev);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 struct nvma_open_msg {
     int size;
@@ -155,7 +152,7 @@ int nvma_dev_open(nvma_dev *dev)
         nvma_error = 3;
         return 0;
     }
-    sprintf(buf, s_bus_fmt, card.bus, card.slot);
+    sprintf(buf, "%d:%d", card.bus, card.slot);
     m.client = dev->client;
     m.handle = dev->handle;
     m.cls = 0xff;
@@ -180,11 +177,11 @@ int nvma_dev_open(nvma_dev *dev)
         return 0;
     }
     dev->arch = info.arch | info.impl;
-    sprintf(buf, s_arch_fmt, dev->arch);
+    sprintf(buf, "NV%x", dev->arch);
     dev->arch_name = strdup(buf);
     dev->x768 = 0;
     unsigned int bios = info.bios;
-    sprintf(buf, s_bios_fmt, bios >> 24, (bios >> 16) & 0xff, (bios >> 8) & 0xff, bios & 0xff,
+    sprintf(buf, "%02lx.%02lx.%02lx.%02lx.%02lx", bios >> 24, (bios >> 16) & 0xff, (bios >> 8) & 0xff, bios & 0xff,
             info.bios_oem & 0xff);
     buf[14] = 0;
     dev->bios = strdup(buf);

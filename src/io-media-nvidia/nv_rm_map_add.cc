@@ -25,7 +25,6 @@ extern const char s_dev_fmt[] __asm__("s_082b51f8");
 extern const char s_perm[] __asm__("s_082b5208");
 extern const char s_reg_fail[] __asm__("s_082b5250");
 extern const char s_fb_fail[] __asm__("s_082b528c");
-extern const char s_dup_handle[] __asm__("s_082b52c8");
 extern const char s_shm_fmt[] __asm__("s_082b52fc");
 
 struct nv_map {
@@ -72,10 +71,10 @@ struct nv_version {
     int minor;
 };
 
-extern nv_version nv_rm_version __asm__("d_08382300");
-extern char nv_map_mutex[] __asm__("d_08374fb8");
+extern nv_version nv_rm_version __asm__("nv_rm_version");
+extern char nv_map_mutex[] __asm__("nv_map_mutex");
 
-extern nv_clidev *nv_clidevs __asm__("d_08382248");
+extern nv_clidev *nv_clidevs __asm__("nv_clidevs");
 
 void nv_map_unmap(nv_map *m) __asm__("FUN_0815cc60");
 int nv_rm_free_client(nv_clidev *c, int id) __asm__("FUN_0815ccc0");
@@ -94,7 +93,7 @@ nv_map *nv_map_add(nv_clidev *c, nv_map **list, int region, void *p, unsigned in
             if (m->handle == handle)
                 break;
         if (m)
-            fprintf(_Stderr, s_dup_handle, handle);
+            fprintf(_Stderr, "Error: handle x%08x is already in clidev table!\n", handle);
     }
     nv_map *n = (nv_map *)malloc(sizeof(nv_map));
     if (n) {

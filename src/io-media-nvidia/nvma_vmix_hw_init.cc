@@ -3,7 +3,7 @@
 extern "C" void free(void *p);
 extern "C" void *calloc(unsigned int n, unsigned int size);
 
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_hw {
     char pad0[44];
@@ -51,7 +51,7 @@ struct nvma_ring_ops {
     int (*alloc)(nvma_obj *o, int size, int *mem, nvma_dev **dev, unsigned char *flush, unsigned int **buf);
     int (*release)(nvma_obj *o, int mem, nvma_dev *dev, unsigned int *buf);
 };
-extern nvma_ring_ops nvma_ring_ops_obj __asm__("d_082c5438");
+extern nvma_ring_ops nvma_ring_ops_obj __asm__("nv_fifo_ops_obj");
 
 void nvma_ring_reserve(nvma_ring *r, unsigned int n) __asm__("FUN_0815e880");
 void nvma_ring_kick(nvma_ring *r) __asm__("FUN_0815e980");

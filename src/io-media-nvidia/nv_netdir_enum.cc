@@ -63,7 +63,6 @@ __asm__(".set _ZN10CNvUnicodeC1ERKS_j, FUN_080b7040\n"
         ".set _ZNSt6vectorI24CNvNetDirectoryFindEntrySaIS0_EE5eraseEN9__gnu_cxx17__normal_iteratorIPS0_S2_EES6_, FUN_08244dc0\n"
         ".set _ZNSt6vectorI12NvEnumResultSaIS0_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS0_S2_EERKS0_, FUN_0822fba0");
 
-extern const char ne_slash[] __asm__("s_082beeac");
 
 static inline int NV_SUCCEEDED(int r) { return r >= 0; }
 
@@ -119,7 +118,7 @@ int CNvNetDirectory::EnumDirectory(const CNvUnicode &path, NvEnumRequest &req, s
                 continue;
             if (req.fullPath) {
                 item.name = path;
-                item.name.AppendLatin1(ne_slash);
+                item.name.AppendLatin1("/");
                 item.name.append(entries[i].m_name);
             } else {
                 item.name = entries[i].m_name;

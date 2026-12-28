@@ -1,12 +1,12 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znwj=0x08045c60 _Znaj=0x08044fdc atexit=0x08045b1c */
-extern const char nv_rc_expr[] __asm__("s_082bee14");
-extern const char nv_rc_fmt[] __asm__("s_082bee38");
-extern const char nv_rc_file[] __asm__("s_082bee58");
+extern const char nv_netdir_ctor_nv_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
+extern const char nv_netdir_ctor_nv_rc_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_netdir_ctor_nv_rc_file[] = "common/include/NvRefCountImpl.h";
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 
-#define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, nv_rc_fmt, nv_rc_file, l, s) && --*(volatile int *)0))
+#define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, nv_netdir_ctor_nv_rc_fmt, nv_netdir_ctor_nv_rc_file, l, s) && --*(volatile int *)0))
 
 struct INvRefCount {
     virtual unsigned long AddRef() = 0;
@@ -17,7 +17,7 @@ struct INvRefCount {
 struct INvRefCountImpl : virtual INvRefCount {
     unsigned long m_ulRefCount;
     INvRefCountImpl() : m_ulRefCount(1) {}
-    ~INvRefCountImpl() { NV_ASSERT(m_ulRefCount == 0, nv_rc_expr, 134); }
+    ~INvRefCountImpl() { NV_ASSERT(m_ulRefCount == 0, nv_netdir_ctor_nv_rc_expr, 134); }
 };
 
 struct INvDirectory : INvRefCount {
@@ -83,12 +83,11 @@ struct hv_trace {
     int size;
     char *buf;
 };
-extern hv_trace hv_trace_obj __asm__("d_083807ac");
-extern char hv_trace_guard __asm__("d_0838079c");
+extern hv_trace hv_trace_obj __asm__("nv_trace_obj");
+extern char hv_trace_guard __asm__("nv_trace_guard");
 void hv_trace_print(hv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void hv_trace_tcf(void) __asm__("FUN_082449e0");
 extern "C" int atexit(void (*f)(void));
-extern const char nd_s_cache[] __asm__("s_082bee78");
 
 static inline hv_trace *hv_trace_get(void)
 {
@@ -141,10 +140,7 @@ struct CNvNetDirectory : virtual INvDirectory, INvRefCountImpl {
     INvRefCount *owner;
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV13INvSerializer, 0x082b5f44 - 8");
-__asm__(".set _ZTV6nd_ser, 0x082b7f4c - 8");
-__asm__(".set _ZTV12INvDirectory, 0x082bef78 - 8");
+__asm__(".set _ZTV6nd_ser, _ZTV19CNvBinarySerializer + 88");
 __asm__(".set _ZTV15CNvNetDirectory, 0x082bec8c");
 __asm__(".set _ZTT15CNvNetDirectory, 0x082bedd8");
 __asm__(".global FUN_08231e80\n.set FUN_08231e80, _ZN15CNvNetDirectoryC2Ev");
@@ -159,5 +155,5 @@ CNvNetDirectory::CNvNetDirectory()
     x18[3] = 1;
     conn = new nd_conn(0x10000, 0);
     if (__builtin_expect(nd_cache_get(0x9c42, 3000, &owner) < 0, 1))
-        hv_trace_print(hv_trace_get(), 1, nd_s_cache);
+        hv_trace_print(hv_trace_get(), 1, "ERROR: *** Failed to get connnection cache!\n");
 }

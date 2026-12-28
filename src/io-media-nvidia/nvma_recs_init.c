@@ -35,8 +35,8 @@ struct nvma_rec_tmpl {
     unsigned char b;
     const void *data;
 };
-extern const struct nvma_rec_tmpl nvma_rec_tmpls[2] __asm__("d_082c53a4");
-extern const unsigned char nvma_rec_types[] __asm__("d_082c53b4");
+extern const struct nvma_rec_tmpl nvma_rec_tmpls[2] __asm__("nvma_rec_tmpls");
+extern const unsigned char nvma_rec_types[] __asm__("nvma_rec_types");
 
 void nvma_rec_update(struct nvma_rec *r) __asm__("FUN_08150b80");
 int nvma_rec_probe(int cls, int *out) __asm__("FUN_0815d000");

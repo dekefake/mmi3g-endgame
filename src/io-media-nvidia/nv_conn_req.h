@@ -1,3 +1,6 @@
+__asm__(".set vt_CNvNetDirectoryBasicCommand, _ZTV27CNvNetDirectoryBasicCommand + 8");
+__asm__(".set vt_INvNetDirectoryPacket, _ZTV21INvNetDirectoryPacket + 8");
+__asm__(".set vt_INvSerializer, _ZTV13INvSerializer + 8");
 #ifndef CR_GTHR
 #include <pthread.h>
 #pragma weak pthread_create
@@ -6,9 +9,9 @@ static inline int cr_gthr_() { return &pthread_create != 0; }
 #endif
 #include <string>
 
-extern char cr_iface_vt[] __asm__("d_082bef5c");
-extern char cr_sub_vt[] __asm__("d_082b5f44");
-extern char cr_base_vt[] __asm__("d_082c1930");
+extern char cr_iface_vt[] __asm__("vt_INvNetDirectoryPacket");
+extern char cr_sub_vt[] __asm__("vt_INvSerializer");
+extern char cr_base_vt[] __asm__("vt_CNvNetDirectoryBasicCommand");
 
 struct cr_link {
     void *vt;

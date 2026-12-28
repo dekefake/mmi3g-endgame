@@ -141,33 +141,9 @@ struct iom_graph {
     int busy;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_event_mutex[] __asm__("s_0829cb8c");
-extern const char msg_play_in[] __asm__("s_0829e06c");
-extern const char str_api_called[] __asm__("s_0829e090");
-extern const char str_internally_called[] __asm__("s_0829e0a4");
-extern const char msg_already_playing[] __asm__("s_0829e0b8");
-extern const char msg_new_player[] __asm__("s_0829e0dc");
-extern const char msg_give_up_navcheck[] __asm__("s_0829e0fc");
-extern const char msg_give_up_firstplay[] __asm__("s_0829e114");
-extern const char msg_set_video_conf[] __asm__("s_0829e12c");
-extern const char msg_video_conf_failed[] __asm__("s_0829e150");
-extern const char msg_video_conf_abort[] __asm__("s_0829e170");
-extern const char msg_aborting[] __asm__("s_0829e1b0");
-extern const char msg_get_uop[] __asm__("s_0829e1dc");
-extern const char msg_set_speed[] __asm__("s_0829e1f0");
-extern const char msg_pre_ptt[] __asm__("s_0829e21c");
-extern const char msg_post_ptt[] __asm__("s_0829e244");
-extern const char msg_disable_routes[] __asm__("s_0829e254");
-extern const char msg_new_ripper[] __asm__("s_0829e268");
-extern const char msg_encode[] __asm__("s_0829e2a0");
-extern const char msg_no_encoder[] __asm__("s_0829e2dc");
-extern const char msg_leaving[] __asm__("s_0829e2f8");
-extern const char msg_play_out[] __asm__("s_0829e314");
-extern const char msg_play_result[] __asm__("s_0829e32c");
-extern const char str_failed[] __asm__("s_0829e354");
-extern const char str_success[] __asm__("s_0829e35c");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_event_mutex[] __asm__("discplayer_async_play_event_mutex");
 
 extern "C" {
 namespace std {
@@ -217,14 +193,14 @@ int dp_play(struct iom_graph *gr, int x)
     int arg;
 
     memset(&ev, 0, 16);
-    TRACE0(msg_play_in);
-    TRACE(fmt_line, x ? str_api_called : str_internally_called);
+    TRACE0("%.8s  (( %d )) discplayer_play IN:");
+    TRACE(fmt_line, x ? "API CALLED (async)" : "INTERNALLY CALLED");
     if (gr->play_state > 1) {
-        TRACE(fmt_line, msg_already_playing);
+        TRACE(fmt_line, "discplayer::play(): already playing");
         return r;
     }
     gr->state &= ~0x300;
-    TRACE(fmt_line, msg_new_player);
+    TRACE(fmt_line, "gr->player = new DPlayer(gr);");
     nv_add_drive();
     nvptr_assign(&gr->player, new DPlayer(gr));
     pthread_create(&gr->x34, 0, dp_stopit, gr);
@@ -251,7 +227,7 @@ int dp_play(struct iom_graph *gr, int x)
                 pthread_mutex_unlock(gr->gr_mutex);
                 if ((r = dp_navcheck(gr)) != 0) {
                     ev.code = r;
-                    printf(msg_give_up_navcheck, ev.code);
+                    printf("give up navcheck %d\n", ev.code);
                     dp_send_error(gr, &ev, 1);
                     return r;
                 }
@@ -277,7 +253,7 @@ int dp_play(struct iom_graph *gr, int x)
             hr = sync.wait(n->first_play(&sync));
             if (nv_failed(hr)) {
                 ev.code = dp_map_error(hr);
-                printf(msg_give_up_firstplay, ev.code);
+                printf("give up firstplay %d\n", ev.code);
                 dp_send_error(gr, &ev, 1);
                 return ev.code;
             }
@@ -287,7 +263,7 @@ int dp_play(struct iom_graph *gr, int x)
         nv_pair conf;
         nv_pair_init(&conf);
         conf.a = 0;
-        TRACE(fmt_line, msg_set_video_conf);
+        TRACE(fmt_line, "spDvdNav->SetVideoConf(oVideoConf);");
         hr = nvptr_deref(&dp_player(&gr->player)->m_nav)->set_video_conf(conf);
         if (nv_failed(hr)) {
             for (;;) {
@@ -300,35 +276,35 @@ int dp_play(struct iom_graph *gr, int x)
             nvptr_assign(&gr->player, 0);
             ev.code = dp_map_error(hr);
             if (x)
-                graph_error(gr->err_handle, &ev, msg_video_conf_failed, nv_strerror(hr));
-            TRACE(fmt_line, msg_video_conf_abort);
-            TRACE(msg_aborting, ev.code);
+                graph_error(gr->err_handle, &ev, "DVD: SetVideoConf failed: %s", nv_strerror(hr));
+            TRACE(fmt_line, "spDvdNav->SetVideoConf(oVideoConf); failed!! play returning -1");
+            TRACE("%.8s  (( %d )) aborting attempt 2 with %d\n", ev.code);
             return ev.code;
         }
-        TRACE(fmt_line, msg_get_uop);
+        TRACE(fmt_line, "spDvdNav->GetUop();");
         if (gr->speed != 1000) {
             arg = (gr->speed / 1000 << 16) + ((gr->speed % 1000 << 16) / 1000 & 0xffff);
-            TRACE(msg_set_speed, arg);
+            TRACE("%.8s  (( %d )) pUop->SetSpeed ((S32) %0x);", arg);
             sync.wait(n->set_speed(arg, &sync));
         }
         if (!(gr->state & 0x100))
             gr->play_state = 4;
         nv_emit(gr->owner, 4, gr->status, 24);
         if ((gr->cl->flags & 2) && gr->title && gr->chapter) {
-            TRACE(msg_pre_ptt, gr->title, gr->chapter);
+            TRACE("%.8s  (( %d )) Pre-Ptt play for %d, %d\n", gr->title, gr->chapter);
             sync.wait(n->ptt_play(gr->title, gr->chapter, &sync));
             gr->ptt_title = gr->title;
             gr->ptt_chapter = gr->chapter;
             gr->state |= 4;
-            TRACE(fmt_line, msg_post_ptt);
+            TRACE(fmt_line, "post ptt play");
         }
         if (gr->state & 0xc0000000) {
-            TRACE(fmt_line, msg_disable_routes);
+            TRACE(fmt_line, "disable routes...");
             nv_io_disable(gr->io, 1);
-            TRACE(fmt_line, msg_new_ripper);
+            TRACE(fmt_line, "\t    gr->player->m_ripper = new DAudioEncoder( gr );");
             dp_player(&gr->player)->m_ripper = new DAudioEncoder((graph_ref *)gr);
             if (dp_player(&gr->player)->m_ripper->ok) {
-                TRACE(msg_encode, gr->rip_path);
+                TRACE("%.8s  (( %d )) \t\ter = gr->player->m_ripper->Encode(\"%s\");\n", gr->rip_path);
                 hr = dp_encode_start(dp_player(&gr->player)->m_ripper, gr->rip_path);
             } else {
                 delete dp_player(&gr->player)->m_ripper;
@@ -339,13 +315,13 @@ int dp_play(struct iom_graph *gr, int x)
                 nv_emit(gr->owner, 5, &gr->track, 8);
                 ev.code = 0x80002;
                 if (x)
-                    graph_error(gr->err_handle, &ev, msg_no_encoder);
+                    graph_error(gr->err_handle, &ev, "DVD: couldn't start encoder");
                 dp_mutex_unlock(gr->event_mutex, msg_event_mutex);
-                TRACE(fmt_line, msg_leaving);
+                TRACE(fmt_line, "discplayer_play : leaving");
                 n->stop(0);
                 nvptr_reset(&gr->player);
                 nvptr_assign(&gr->player, 0);
-                TRACE(fmt_line, msg_play_out);
+                TRACE(fmt_line, "discplayer_play OUT:");
                 return ev.code;
             }
         }
@@ -353,7 +329,7 @@ int dp_play(struct iom_graph *gr, int x)
         nvptr_reset(&gr->player);
         nvptr_assign(&gr->player, 0);
     }
-    TRACE(msg_play_result, r ? str_failed : str_success);
-    TRACE(fmt_line, msg_play_out);
+    TRACE("%.8s  (( %d )) discplayer_play : %s\n", r ? "FAILED" : "SUCCESS");
+    TRACE(fmt_line, "discplayer_play OUT:");
     return r;
 }

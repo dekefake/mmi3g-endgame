@@ -2,8 +2,8 @@
 /* asmtree-syms: memset=0x08045954 */
 void *hd_memset(void *d, int c, unsigned n) __asm__("memset");
 
-extern const int hd_blk_x[16] __asm__("d_0837a544");
-extern const int hd_blk_y[16] __asm__("d_0837a584");
+extern const int hd_blk_x[16] __asm__("hd_blk_x");
+extern const int hd_blk_y[16] __asm__("hd_blk_y");
 
 struct hd_mb {
     unsigned short f0;

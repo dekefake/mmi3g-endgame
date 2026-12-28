@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing -fno-force-mem */
-/* asmtree-syms: __movstr_i4_even=0x0804506c s_082b2ed4=0x082b2ed4 */
+/* asmtree-syms: __movstr_i4_even=0x0804506c mp4_track_audio_info_s_082b2ed4=0x082b2ed4 */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -78,7 +78,12 @@ struct Mp4Track {
     Mp4TrakAtom *trak;
 };
 
-extern const Mp4RateTable s_082b2ed4 __asm__("s_082b2ed4");
+extern const Mp4RateTable mp4_track_audio_info_s_082b2ed4 __asm__("mp4_track_audio_info_s_082b2ed4") = {
+    {
+        96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350,
+        -1, -1, 0
+    }
+};
 
 int mp4_track_audio_info(Mp4Track *track, u32 *bitrate, u32 *frameSize, u32 *codec, u32 *sampleRate,
                          u32 *channels) __asm__("FUN_0812e1a0");
@@ -86,7 +91,7 @@ int mp4_track_audio_info(Mp4Track *track, u32 *bitrate, u32 *frameSize, u32 *cod
                          u32 *channels)
 {
     u32 mode = 0;
-    Mp4RateTable rates = s_082b2ed4;
+    Mp4RateTable rates = mp4_track_audio_info_s_082b2ed4;
     int err = 0;
     Mp4Mdia *mdia;
     Mp4Minf *minf;

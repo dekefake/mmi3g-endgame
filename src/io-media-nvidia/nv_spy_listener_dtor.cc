@@ -3,7 +3,6 @@
 #include <vector>
 
 extern const char s_thread_name[] __asm__("s_082b5b5c");
-extern const char s_localhost[] __asm__("s_082b5b78");
 
 struct INvRefCount {
     virtual int AddRef() = 0;
@@ -147,8 +146,7 @@ __asm__(".set _ZN9CNvThreadC2EPKcii, FUN_08166c80");
 __asm__(".set _ZN8hc_QueueI26NvSpyRequestListenerPacketEC1Ej, FUN_0816cbc0");
 __asm__(".set _ZN9CNvThreadD2Ev, FUN_08167780");
 __asm__(".set _ZN8hc_QueueI26NvSpyRequestListenerPacketED1Ev, FUN_0816cd40");
-__asm__(".set _ZTV15CNvWorkerThreadI26NvSpyRequestListenerPacketLi32EE, 0x082b5eb0");
-__asm__(".set _ZTV27CNvSpyRequestListenerThread, 0x082b5adc");
+__asm__(".set _ZTV15CNvWorkerThreadI26NvSpyRequestListenerPacketLi32EE, _ZTV15CNvWorkerThreadI26NvSpyRequestListenerPacketLj32EE");
 __asm__(".global FUN_08169020\n.set FUN_08169020, _ZN27CNvSpyRequestListenerThreadD2Ev");
 __asm__(".global FUN_081692c0\n.set FUN_081692c0, _ZN27CNvSpyRequestListenerThreadD1Ev");
 __asm__(".global FUN_08169560\n.set FUN_08169560, _ZN27CNvSpyRequestListenerThreadD0Ev");
@@ -162,7 +160,7 @@ CNvSpyRequestListenerThread::~CNvSpyRequestListenerThread()
         s->Create(1, 2, 0);
         s->SetNoDelay(1);
         unsigned addr = 0;
-        nv_socket_inet_addr(&addr, s_localhost);
+        nv_socket_inet_addr(&addr, "127.0.0.1");
         s->Connect(0x8110, addr, 2);
         s->Close();
         s->Release();

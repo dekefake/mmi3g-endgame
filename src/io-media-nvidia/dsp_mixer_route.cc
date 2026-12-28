@@ -12,14 +12,14 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void dsp_mixer_trace_tcf(void) __asm__("FUN_08145660");
 void nv_mutex_destroy(void *m) __asm__("FUN_08165400");
-extern char nv_mutex_obj __asm__("d_08380ee0");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
 
 static inline nv_trace *nv_trace_get(void)
 {
@@ -44,8 +44,6 @@ extern const char s_dtcp[] __asm__("s_082b3d04");
 extern const char s_dtcp_failed[] __asm__("s_082b3d20");
 extern const char s_sad[] __asm__("s_082b3d34");
 extern const char s_sad_failed[] __asm__("s_082b3d54");
-extern const char s_route[] __asm__("s_082b3d70");
-extern const char s_route_failed[] __asm__("s_082b3d8c");
 
 int nv_mixer_delay(int a, int b, int c, int d) __asm__("FUN_08147160");
 int nv_mixer_outconf(int a, int b, int c, int d) __asm__("FUN_081471e0");
@@ -64,11 +62,11 @@ struct DspMixer {
 int dsp_mixer_route(DspMixer *m, int a, int b) __asm__("FUN_08145540");
 int dsp_mixer_route(DspMixer *m, int a, int b)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_route);
+    nv_trace_nop(nv_trace_get(), 3, "DSP Audio Mixer Route()\n");
     if (__builtin_expect(m->ready == 0, 0))
         return 0x8000000a;
     if (__builtin_expect(nv_mixer_route(m->dev, m->client, a, b), 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_route_failed);
+        nv_trace_print(nv_trace_get(), 1, "FAILED to route\n");
         return 0x8000000a;
     }
     return 0;

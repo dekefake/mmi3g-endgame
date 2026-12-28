@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=_ZN7gu_path10audio_discEv=d_0837aabc -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=_ZN7gu_path10audio_discEv=0837aabc -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 pthread_mutex_lock=0x08045c48 pthread_mutex_unlock=0x08045a5c _ZN9__gnu_cxx17_Atomic_add_mutexE=0x083806c8 pthread_create=0x08045090 open=0x08045d38 devctl=0x08045690 close=0x08045e10 _Znaj=0x08044fdc atexit=0x08045b1c _ZNSs4_Rep10_M_destroyERKSaIcE=0x08045da4 _ZNSs20_S_empty_rep_storageE=0x083805e8 _ZNSs4_Rep11_S_terminalE=0x08380540 */
 #include <pthread.h>
 #pragma weak pthread_create
@@ -19,13 +19,13 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_readtoc_failed[] __asm__("s_082a6274");
+extern const char nv_path_audio_disc_readtoc_failed[] = "QNX DCMD_CAM_CDROMREADTOC devctl failed %d\n";
 
 static inline nv_trace *nv_trace_get()
 {
@@ -64,7 +64,7 @@ int gu_path::audio_disc()
         int r = devctl(fd, DCMD_CAM_CDROMREADTOC, &toc, sizeof(toc), 0);
         close(fd);
         if (r != 0) {
-            nv_trace_print(nv_trace_get(), 1, s_readtoc_failed, r);
+            nv_trace_print(nv_trace_get(), 1, nv_path_audio_disc_readtoc_failed, r);
             return 0;
         }
         if (toc.toc_entry[0].control_adr & CDROM_CTRL_DATA_TRACK)

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CDemuxAsfD1Ev,_ZTv0_n20_N9CDemuxAsfD1Ev,_ZThn136_N9CDemuxAsfD1Ev,_ZThn132_N9CDemuxAsfD1Ev,_ZThn128_N9CDemuxAsfD1Ev,_ZThn8_N9CDemuxAsfD1Ev,_ZN9CDemuxAsfD0Ev,_ZTv0_n20_N9CDemuxAsfD0Ev,_ZThn136_N9CDemuxAsfD0Ev,_ZThn132_N9CDemuxAsfD0Ev,_ZThn128_N9CDemuxAsfD0Ev,_ZThn8_N9CDemuxAsfD0Ev,_ZThn128_N9CDemuxAsf2m0Ev,_ZThn128_N9CDemuxAsf2m1Ev,_ZThn128_N9CDemuxAsf2m3Ev,_ZThn128_N9CDemuxAsf2m4Ev,_ZThn128_N9CDemuxAsf3m13Ev,_ZThn128_N9CDemuxAsf3m19Ev,_ZThn128_N9CDemuxAsf3m25Ev,_ZThn128_N9CDemuxAsf3m31Ev,_ZThn128_N9CDemuxAsf3m32Ev,_ZThn128_N9CDemuxAsf3m33Ev,_ZThn128_N9CDemuxAsf3m36Ev,_ZThn128_N9CDemuxAsf3m37Ev,_ZThn128_N9CDemuxAsf3m38Ev,_ZThn136_N9CDemuxAsf6NotifyEv,_ZThn132_N9CDemuxAsf6NotifyEv -lsda=_ZN9CDemuxAsfD1Ev=d_0837bf64,_ZN9CDemuxAsfD0Ev=d_0837bf88 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CDemuxAsfD1Ev,_ZTv0_n20_N9CDemuxAsfD1Ev,_ZThn136_N9CDemuxAsfD1Ev,_ZThn132_N9CDemuxAsfD1Ev,_ZThn128_N9CDemuxAsfD1Ev,_ZThn8_N9CDemuxAsfD1Ev,_ZN9CDemuxAsfD0Ev,_ZTv0_n20_N9CDemuxAsfD0Ev,_ZThn136_N9CDemuxAsfD0Ev,_ZThn132_N9CDemuxAsfD0Ev,_ZThn128_N9CDemuxAsfD0Ev,_ZThn8_N9CDemuxAsfD0Ev,_ZThn128_N9CDemuxAsf2m0Ev,_ZThn128_N9CDemuxAsf2m1Ev,_ZThn128_N9CDemuxAsf2m3Ev,_ZThn128_N9CDemuxAsf2m4Ev,_ZThn128_N9CDemuxAsf3m13Ev,_ZThn128_N9CDemuxAsf3m19Ev,_ZThn128_N9CDemuxAsf3m25Ev,_ZThn128_N9CDemuxAsf3m31Ev,_ZThn128_N9CDemuxAsf3m32Ev,_ZThn128_N9CDemuxAsf3m33Ev,_ZThn128_N9CDemuxAsf3m36Ev,_ZThn128_N9CDemuxAsf3m37Ev,_ZThn128_N9CDemuxAsf3m38Ev,_ZThn136_N9CDemuxAsf6NotifyEv,_ZThn132_N9CDemuxAsf6NotifyEv -lsda=_ZN9CDemuxAsfD1Ev=0837bf64,_ZN9CDemuxAsfD0Ev=0837bf88 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include <pthread.h>
 #pragma weak pthread_create
@@ -8,9 +8,9 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #include <map>
 #include <stdio.h>
 
-extern const char nv_rc_expr[] __asm__("s_082afae0");
-extern const char nv_rc_fmt[] __asm__("s_082afb04");
-extern const char nv_rc_file[] __asm__("s_082afb24");
+extern const char nv_rc_expr[] __asm__("nv_bt_src_parse_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_bt_src_read_assert");
+extern const char nv_rc_file[] __asm__("nv_bt_src_parse_rc_file");
 #include "nv_demux_base.h"
 
 struct NvBuf : INvRefCount {
@@ -175,12 +175,6 @@ struct CDemuxAsf : CDemuxBase, CNvAsfParser::ICallback, CBuffersHeap::ICallback,
     inline int Notify();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN12CNvAsfParser9ICallbackE, 0x082b229c - 8");
-__asm__(".set _ZTVN17CBuffersReference9ICallbackE, 0x082ae8b8 - 8");
-__asm__(".set _ZTVN12CBuffersHeap9ICallbackE, 0x082aec18 - 8");
-__asm__(".set _ZTV9CDemuxAsf, 0x082b02ac - 24");
-__asm__(".set _ZTT9CDemuxAsf, 0x082b0460");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN12CNvAsfParserC1Ev, FUN_08117420");
@@ -205,7 +199,6 @@ __asm__(".set _ZN9CDemuxAsf3m36Ev, FUN_08101220");
 __asm__(".set _ZN9CDemuxAsf3m37Ev, FUN_081015e0");
 __asm__(".set _ZN9CDemuxAsf3m38Ev, FUN_08101640");
 __asm__(".set _ZNSt8_Rb_treeIiSt4pairIKi9NvAsfBlobESt10_Select1stIS3_ESt4lessIiESaIS3_EE8_M_eraseEPSt13_Rb_tree_nodeIS3_E, FUN_08103620");
-__asm__(".set _ZTV12CBuffersHeap, 0x082b0af0");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 

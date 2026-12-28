@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: s_082b306c=0x082b306c */
+/* asmtree-syms: "JPEG 2000 signature atom"=0x082b306c */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -31,7 +31,6 @@ struct Mp4J2kSig : Mp4Atom {
     u32 signature;
 };
 
-extern const char s_082b306c[] __asm__("s_082b306c");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -58,7 +57,7 @@ int mp4_create_j2k_sig_atom(Mp4J2kSig **outAtom)
         goto bail;
     }
     self->type = 0x6a502020;
-    self->name = s_082b306c;
+    self->name = "JPEG 2000 signature atom";
     self->destroy = j2k_sig_destroy;
     self->create_from = j2k_sig_read;
     self->calc_size = j2k_sig_calc_size;

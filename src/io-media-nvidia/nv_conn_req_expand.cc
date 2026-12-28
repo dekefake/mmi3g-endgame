@@ -113,7 +113,4 @@ CR_SETS
 __asm__(".set _ZNSaIcED1Ev, FUN_08063a36\n"
         ".set _ZN19CNvBinarySerializerC1Ev, FUN_08245f40\n"
         ".set _ZN19CNvBinarySerializerD1Ev, FUN_0817e680\n"
-        ".set _ZTV13INvSerializer, 0x082b5f44 - 8\n"
-        ".set _ZTV21INvNetDirectoryPacket, 0x082bef5c - 8\n"
-        ".set _ZTV32CNvNetDirectoryExpandPathRequest, 0x082c16ac - 8\n"
-        ".set _ZTV33CNvNetDirectoryExpandPathResponse, 0x082c1690 - 8");
+        "");

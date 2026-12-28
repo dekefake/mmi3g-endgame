@@ -1,6 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
 /* asmtree-syms: _Znwj=0x08045c60 _ZdlPv=0x08045420 _ZdaPv=0x08045984 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char s_cnvh264dec[] __asm__("s_082b2a7c");
 
 struct CNvThread {
     CNvThread(const char *name, int prio, int stack);
@@ -126,9 +125,7 @@ __asm__(".set _ZN8hc_QueueIPcE3GetEPS0_i, FUN_0812b1c0");
 __asm__(".set _ZN8hc_QueueI8h264_msgEC1Ej, FUN_0812b4e0");
 __asm__(".set _ZN8hc_QueueI8h264_msgED1Ev, FUN_0812b660");
 __asm__(".set _ZN8hc_QueueI8h264_msgE3GetEPS0_i, FUN_0812b380");
-__asm__(".set _ZTV10INvH264dec, 0x082b2ae0");
-__asm__(".set _ZTV12hc_QListener, 0x082b2ac8");
-__asm__(".set _ZTV10CNvH264dec, 0x082b29cc");
+__asm__(".set _ZTV12hc_QListener, _ZTVN8CNvQueueIPhLj1EE9ICallbackE");
 __asm__(".global FUN_08129d80\n.set FUN_08129d80, _Z14nv_h264dec_newv");
 __asm__(".global FUN_0812a020\n.set FUN_0812a020, _ZN10CNvH264decC1Ev");
 __asm__(".global FUN_0812a1e0\n.set FUN_0812a1e0, _ZN10CNvH264decD2Ev");
@@ -140,7 +137,7 @@ INvH264dec *nv_h264dec_new()
     return new CNvH264dec;
 }
 
-CNvH264dec::CNvH264dec() : CNvThread(s_cnvh264dec, 0, 0), owner(0), dec(0), event(0, 0), msgq(5)
+CNvH264dec::CNvH264dec() : CNvThread("CNvH264dec", 0, 0), owner(0), dec(0), event(0, 0), msgq(5)
 {
     flushing = 0;
     freeq = new hc_Queue<char *>(this, 4);

@@ -1,23 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 */
-__asm__(".set _ZTV5CMain, 0x082bb4e0");
-__asm__(".set _ZTV5IMain, 0x082bb73c");
-__asm__(".set _ZTV5CBase, 0x082bb724");
-__asm__(".set _ZTVN12CNvParseFile9ICallbackE, 0x082a8c24");
-__asm__(".set _ZTV11CControlCmd, 0x082bb684");
-__asm__(".set _ZTV7INavCmd, 0x082bb69c");
-__asm__(".set _ZTV18CControlCmdDecoder, 0x082bb684");
-__asm__(".set _ZTV14CNavCmdDecoder, 0x082bb69c");
-__asm__(".set _ZTV8CControl, 0x082bbc3c");
-__asm__(".set _ZTVN12INvDvdNavHal9ICallbackE, 0x082bb7a0");
-__asm__(".set _ZTV16CHalEventDecoder, 0x082bb990");
-__asm__(".set _ZTV16CHalEventEncoder, 0x082bb9cc");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9c8");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b08");
-__asm__(".set _ZTV5CPres, 0x082bb924");
-__asm__(".set _ZTV5CSprm, 0x082c0aac");
-__asm__(".set _ZTV5CGprm, 0x082bb66c");
-__asm__(".set _ZTV6CState, 0x082bb654");
+__asm__(".set _ZTV18CControlCmdDecoder, _ZTV11CControlCmd");
+__asm__(".set _ZTV14CNavCmdDecoder, _ZTV7INavCmd");
 __asm__(".set _ZN9CNvThreadD2Ev, FUN_08167780");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 __asm__(".set _ZN8CNvTimerD1Ev, FUN_081661c0");
@@ -47,13 +31,6 @@ __asm__(".set _ZN8gh_QueueI6gh_E90EC1Ej, FUN_081fc340");
 __asm__(".global FUN_081f81a0\n.set FUN_081f81a0, _ZN5CMainC2EPvii\n"
         ".global FUN_081f8940\n.set FUN_081f8940, _ZN5CMainC1EPvii");
 
-extern const char s_main[] __asm__("s_082bb5a8");
-extern const char s_thread[] __asm__("s_082bb5b4");
-extern const char s_hal[] __asm__("s_082bb5c8");
-extern const char s_nav[] __asm__("s_082bb5d8");
-extern const char s_control[] __asm__("s_082bb5e8");
-extern const char s_uop[] __asm__("s_082bb5fc");
-extern const char s_wait[] __asm__("s_082bb60c");
 
 int NvThreadPriority(int p) throw();
 
@@ -261,19 +238,19 @@ struct CMain : IMain, CNvThread, CNvParseFile::ICallback {
 };
 
 CMain::CMain(void *const o, int b, int c)
-    : CNvThread(s_main, NvThreadPriority(5), 0), q16(8), q8(8), q40(0x208), q90(8), x108(b), x10c(c), control(o),
+    : CNvThread("DvdNavCMain", NvThreadPriority(5), 0), q16(8), q8(8), q40(0x208), q90(8), x108(b), x10c(c), control(o),
       data(o), pres(o), state(o), uop(o), stream(0, this, 0x800)
 {
     m_prof = nv_profiler();
     m_ctx = -1;
     if (m_prof) {
-        if (NV_SUCCEEDED(m_prof->Create(s_thread, &m_ctx))) {
+        if (NV_SUCCEEDED(m_prof->Create("DvdNavMainThread", &m_ctx))) {
             m_prof->SetCount(m_ctx, 5);
-            m_prof->SetName(m_ctx, 0, s_hal);
-            m_prof->SetName(m_ctx, 1, s_nav);
-            m_prof->SetName(m_ctx, 2, s_control);
-            m_prof->SetName(m_ctx, 3, s_uop);
-            m_prof->SetName(m_ctx, 4, s_wait);
+            m_prof->SetName(m_ctx, 0, "ProcessHalCmd");
+            m_prof->SetName(m_ctx, 1, "ProcessNavCmd");
+            m_prof->SetName(m_ctx, 2, "ProcessControlCmd");
+            m_prof->SetName(m_ctx, 3, "ProcessUopCmd");
+            m_prof->SetName(m_ctx, 4, "WaitForCommand");
             m_prof->Enable(m_ctx, 4);
         }
     }

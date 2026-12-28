@@ -96,19 +96,9 @@ struct dp_nav {
     struct iom_graph *graph;
 };
 
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_on_time[] __asm__("s_0829d2dc");
-extern const char msg_time_event[] __asm__("s_0829d318");
-extern const char msg_on_time_end[] __asm__("s_0829d34c");
-extern const char src_file[] __asm__("s_0829c444");
-extern const char msg_gr_mutex[] __asm__("s_0829c9c0");
-extern const char msg_on_sub_picture[] __asm__("s_0829d354");
-extern const char msg_on_sub_picture_end[] __asm__("s_0829d364");
-extern const char msg_on_button[] __asm__("s_0829d39c");
-extern const char msg_menu_activate[] __asm__("s_0829d428");
-extern const char msg_menu_suppressed[] __asm__("s_0829d47c");
-extern const char msg_on_terminate[] __asm__("s_0829d4e8");
-extern const char msg_on_terminate_end[] __asm__("s_0829d52c");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char msg_gr_mutex[] __asm__("discplayer_dvd_attr_gr_mutex");
 
 extern "C" {
 long time(long *t);
@@ -144,17 +134,17 @@ void dp_on_time(struct dp_nav *n, void *t)
         ev.track = n->graph->track;
         ev.pos = n->graph->pos;
         ev.length = n->graph->info.length;
-        TRACEL(5, msg_on_time, n->graph->track, n->graph->pos, n->graph->info.length);
+        TRACEL(5, "%.8s  (( %d )) OnTime: current track id %llu, %lld/%lld\n", n->graph->track, n->graph->pos, n->graph->info.length);
         n->graph->last_pos = now;
-        TRACEL(4, fmt_line, msg_time_event);
+        TRACEL(4, fmt_line, "iom_event(iom_graph->instance_attr, IOM_EV_TIME,...");
         nv_emit(n->graph->owner, 2, &ev, 32);
-        TRACEL(4, fmt_line, msg_on_time_end);
+        TRACEL(4, fmt_line, "/OnTime");
     }
 }
 
 void dp_on_sub_picture(struct dp_nav *n, int sp, int total, int on)
 {
-    TRACE(fmt_line, msg_on_sub_picture);
+    TRACE(fmt_line, "OnSubPicture");
     dp_mutex_lock(n->graph->gr_mutex, msg_gr_mutex, src_file, 1056);
     n->sp = sp;
     n->graph->ev.sp = on ? (signed char)sp : -1;
@@ -163,25 +153,25 @@ void dp_on_sub_picture(struct dp_nav *n, int sp, int total, int on)
     n->graph->ev.x50 = 32;
     nv_emit(n->graph->owner, 11, &n->graph->ev, 88);
     dp_mutex_unlock(n->graph->gr_mutex, msg_gr_mutex);
-    TRACE(msg_on_sub_picture_end, total, sp);
+    TRACE("%.8s  (( %d )) /OnSubPicture: total:%d, current = %d\n", total, sp);
 }
 
 void dp_on_button(struct dp_nav *n, int button, int buttons, int selectable, int start)
 {
-    TRACE(msg_on_button, button, buttons, selectable, start);
+    TRACE("%.8s  (( %d )) OnButton  button == %d, bottons = %d, selectable = %d, start = %d, ********************************************************\n", button, buttons, selectable, start);
     if (n->graph->ev.domain <= 4) {
-        TRACE(fmt_line, msg_menu_activate);
+        TRACE(fmt_line, "OnButton MENU_ACTIVATE notification .=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=");
         n->graph->ev.x50 = 128;
         nv_emit(n->graph->owner, 11, &n->graph->ev, 88);
     } else {
-        TRACE(fmt_line, msg_menu_suppressed);
+        TRACE(fmt_line, "No active notifiation supressed due to buttons or domain... .*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*");
     }
 }
 
 void dp_on_terminate(struct dp_nav *n)
 {
-    TRACE(fmt_line, msg_on_terminate);
+    TRACE(fmt_line, "OnTerminate() **************************************************");
     n->graph->status.mode = 1;
     dp_stop(n->graph);
-    TRACE(fmt_line, msg_on_terminate_end);
+    TRACE(fmt_line, "/OnTerminate() **************************************************");
 }

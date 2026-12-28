@@ -10,8 +10,8 @@ struct fr_trace {
     char *buf;
 };
 
-extern fr_trace fr_trace_obj __asm__("d_083807ac");
-extern char fr_trace_guard __asm__("d_0838079c");
+extern fr_trace fr_trace_obj __asm__("nv_trace_obj");
+extern char fr_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void fr_trace_print(fr_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
@@ -33,12 +33,12 @@ static inline fr_trace *fr_trace_get(void)
     return &fr_trace_obj;
 }
 
-extern const char fr_s_set_offset[] __asm__("s_082b9654");
-extern const char fr_s_where[] __asm__("s_082b9660");
-extern const char fr_s_file[] __asm__("s_082b966c");
-extern const char fr_s_pct_s[] __asm__("s_082b969c");
-extern const char fr_s_seek_failed[] __asm__("s_082b96a0");
-extern const char fr_s_err[] __asm__("s_082b96b8");
+extern const char nv_file_dir_ops_fr_s_set_offset[] = "SetOffset";
+extern const char nv_file_dir_ops_fr_s_where[] = "%s:%d:%s ";
+extern const char nv_file_dir_ops_fr_s_file[] = "codecs/NvMedia/Nvidia/Common/FileDirectory.cpp";
+extern const char nv_file_dir_ops_fr_s_pct_s[] = "%s";
+extern const char nv_file_dir_ops_fr_s_seek_failed[] = "ERROR: Seek() failed";
+extern const char nv_file_dir_ops_fr_s_err[] = ": %s\n";
 
 struct FrFile {
     virtual int AddRef();
@@ -103,9 +103,9 @@ int fr_dir_set_offset(FrDir *d, long long off)
     if (__builtin_expect(d->pos != off, 1)) {
         int r = d->file->Seek(off, 0);
         if (__builtin_expect(r < 0, 1)) {
-            fr_trace_print(fr_trace_get(), 1, fr_s_where, fr_s_file, 105, fr_s_set_offset);
-            fr_trace_print(fr_trace_get(), 1, fr_s_pct_s, fr_s_seek_failed);
-            fr_trace_print(fr_trace_get(), 1, fr_s_err, fr_error_string(r));
+            fr_trace_print(fr_trace_get(), 1, nv_file_dir_ops_fr_s_where, nv_file_dir_ops_fr_s_file, 105, nv_file_dir_ops_fr_s_set_offset);
+            fr_trace_print(fr_trace_get(), 1, nv_file_dir_ops_fr_s_pct_s, nv_file_dir_ops_fr_s_seek_failed);
+            fr_trace_print(fr_trace_get(), 1, nv_file_dir_ops_fr_s_err, fr_error_string(r));
             return r;
         }
         d->pos = off;

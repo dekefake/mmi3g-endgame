@@ -23,8 +23,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nvti_atapi_trace_tcf(void) __asm__("FUN_0817e080");
@@ -50,7 +50,6 @@ extern const char s_atapi_decrypt_disable_failed[] __asm__("s_082b7a50");
 extern const char s_atapi_clk_stop[] __asm__("s_082b7a88");
 extern const char s_atapi_open_retry[] __asm__("s_082b7aa0");
 extern const char s_atapi_clk_start[] __asm__("s_082b7ad8");
-extern const char s_atapi_reopen_failed[] __asm__("s_082b7af0");
 
 struct NvtiAtapiKey {
     int len;
@@ -81,7 +80,7 @@ int NvtiAtapiQnx::Reset()
     usleep(250000);
     fd = open(path, 0);
     if (__builtin_expect(fd == -1, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_atapi_reopen_failed, path);
+        nv_trace_print(nv_trace_get(), 1, "CNvAtapiQnx::Open (%s) failed\n", path);
         return 0x8000000a;
     }
     return 0;

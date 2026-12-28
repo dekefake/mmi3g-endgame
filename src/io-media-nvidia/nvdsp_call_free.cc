@@ -4,7 +4,6 @@ extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" int devctl(int fd, int cmd, void *p, unsigned int n, int *info);
 extern "C" int pthread_mutex_lock(void *m);
 extern "C" int pthread_mutex_unlock(void *m);
-extern const char s_free[] __asm__("s_082b4a8c");
 
 struct nvdsp_map {
     char *start;
@@ -43,11 +42,10 @@ struct nvdsp_free_arg {
     int handle;
 };
 
-extern nvdsp_client *nvdsp_clients __asm__("d_08382160");
-extern int nvdsp_rm_fd __asm__("d_082c5574");
-extern const unsigned short nvdsp_free_params[] __asm__("d_082c551c");
+extern nvdsp_client *nvdsp_clients __asm__("nvdsp_call_nvdsp_clients");
+extern int nvdsp_rm_fd __asm__("nvdsp_rm_fd");
+extern const unsigned short nvdsp_free_params[] __asm__("nvdsp_free_params");
 extern char nvdsp_lock[] __asm__("nvdsp_lock");
-__asm__(".set nvdsp_lock, d_082c53a3 + 0x1c9");
 
 int nvdsp_extra_param_size(const char *name, unsigned int sub, const unsigned short *t, int *extra) __asm__("FUN_08158280");
 void nvdsp_map_remove(nvdsp_map **list, nvdsp_map *m) __asm__("FUN_081585e0");
@@ -90,7 +88,7 @@ int nvdsp_call_free(unsigned int cmd, void *p)
 
     int fd = nvdsp_rm_fd;
     int err = 0;
-    unsigned int n = nvdsp_extra_param_size(s_free, cmd, nvdsp_free_params, &extra);
+    unsigned int n = nvdsp_extra_param_size("FREE", cmd, nvdsp_free_params, &extra);
     nvdsp_free_arg *a = (nvdsp_free_arg *)p;
     if (n > sizeof q.data)
         return 5;

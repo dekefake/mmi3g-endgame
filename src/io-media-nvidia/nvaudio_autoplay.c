@@ -24,10 +24,7 @@ struct graph {
     unsigned flags;
 };
 
-extern const char fmt_trace[] __asm__("s_0829819c");
-extern const char msg_auto_play_near_gapless_transition[] __asm__("s_082984f0");
-extern const char msg_autoplay_cancelled_due_to_explicit_s[] __asm__("s_08298518");
-extern const char msg_end_auto_play[] __asm__("s_08298548");
+extern const char fmt_trace[] __asm__("nvaudio_id3_fmt_s");
 
 long time(long *t);
 char *ctime(const long *t);
@@ -44,15 +41,15 @@ void *nvaudio_autoplay_thread(void *arg)
 {
     struct graph *g = arg;
 
-    TRACE(fmt_trace, msg_auto_play_near_gapless_transition);
+    TRACE(fmt_trace, "Auto play... near gapless transition");
     g->flags |= 8;
     pthread_mutex_lock(g->stop_mutex);
     if (g->state > 1)
         nv_track_open(g, 0);
     else
-        TRACE(fmt_trace, msg_autoplay_cancelled_due_to_explicit_s);
+        TRACE(fmt_trace, "Autoplay cancelled due to explicit stop command");
     pthread_mutex_unlock(g->stop_mutex);
-    TRACE(fmt_trace, msg_end_auto_play);
+    TRACE(fmt_trace, "/Auto play");
     g->autoplay = -1;
     pthread_detach(pthread_self());
     return 0;

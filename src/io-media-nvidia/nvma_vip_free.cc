@@ -28,19 +28,19 @@ struct nvma_vip_ops {
     void *pad0[7];
     int (*teardown)(nvma_vip *v);
 };
-extern nvma_vip_ops nvma_vip_ops_obj __asm__("d_082c5474");
+extern nvma_vip_ops nvma_vip_ops_obj __asm__("nvma_disp_ops_obj");
 
 struct nvma_mem_ops {
     void *pad0[8];
     int (*release)(nvma_dev *dev, nvma_vip_buf *b);
 };
-extern nvma_mem_ops nvma_mem_ops_obj __asm__("d_082c53f8");
+extern nvma_mem_ops nvma_mem_ops_obj __asm__("nvma_ops_obj");
 
 struct nv_fifo_ops {
     void *pad0[6];
     int (*close)(nv_fifo *f);
 };
-extern nv_fifo_ops nv_fifo_ops_obj __asm__("d_082c5438");
+extern nv_fifo_ops nv_fifo_ops_obj __asm__("nv_fifo_ops_obj");
 
 int nvma_vip_free(nvma_vip *v) __asm__("FUN_08156500");
 int nvma_vip_free(nvma_vip *v)

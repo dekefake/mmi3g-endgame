@@ -13,9 +13,9 @@ ts_fs *ts_fs_get(void) __asm__("FUN_08170040");
 int ts_file_attach(void *f, ts_handle *h)  __asm__("FUN_0819bbe0");
 
 extern "C" int fprintf(void *f, const char *fmt, ...);
-extern const char s_m_pt[] __asm__("s_082b1738");
-extern const char s_assert[] __asm__("s_082b163c");
-extern const char s_nvptr_h[] __asm__("s_082b165c");
+extern const char s_m_pt[] __asm__("nv_ipc_capture_acquire_m_pt");
+extern const char s_assert[] __asm__("nv_video_ipc_thread_ctor_ptr_fmt");
+extern const char s_nvptr_h[] __asm__("nv_video_ipc_thread_ctor_ptr_file");
 #define NV_STDERR ((void *)0x08380678)
 template <class T> struct NvPtr {
     T *m_pT;

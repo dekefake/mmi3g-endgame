@@ -40,10 +40,9 @@ struct Mp4FullAtom {
     u32 flags;
 };
 
-extern const char s_full[] __asm__("s_082b305c");
 
-extern Mp4FullAtom *full_class __asm__("d_08381fd0");
-extern Mp4FullAtom full_atom __asm__("d_08382018");
+extern Mp4FullAtom *full_class __asm__("full_class");
+extern Mp4FullAtom full_atom __asm__("full_atom");
 
 void mp4_full_destroy(Mp4Atom *a) __asm__("FUN_081375c0");
 int mp4_full_read(Mp4Atom *a, Mp4Atom *proto, Mp4Stream *s) __asm__("FUN_081375e0");
@@ -64,7 +63,7 @@ int mp4_create_full_atom(Mp4Atom *s)
         full_class->create = mp4_full_read;
         full_class->destroy = mp4_full_destroy;
         full_class->super = (Mp4Atom *)full_class;
-        full_class->name = s_full;
+        full_class->name = "full";
         full_class->version = 0;
         full_class->flags = 0;
     }

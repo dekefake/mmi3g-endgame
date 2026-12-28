@@ -10,8 +10,8 @@ struct fq_trace {
     char *buf;
 };
 
-extern fq_trace fq_trace_obj __asm__("d_083807ac");
-extern char fq_trace_guard __asm__("d_0838079c");
+extern fq_trace fq_trace_obj __asm__("nv_trace_obj");
+extern char fq_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 void *_Znaj(unsigned int n);
@@ -38,15 +38,15 @@ static inline fq_trace *fq_trace_get(void)
 
 static inline bool FQ_FAILED(int r) { return r < 0; }
 
-extern const char fq_s_m_pt[] __asm__("s_082b939c");
-extern const char fq_s_assert[] __asm__("s_082b93a4");
-extern const char fq_s_nvptr_h[] __asm__("s_082b93c4");
-extern const char fq_s_get_data[] __asm__("s_082b93f4");
-extern const char fq_s_where[] __asm__("s_082b93fc");
-extern const char fq_s_file[] __asm__("s_082b9408");
-extern const char fq_s_pct_s[] __asm__("s_082b9438");
-extern const char fq_s_cd_failed[] __asm__("s_082b943c");
-extern const char fq_s_err[] __asm__("s_082b945c");
+extern const char fq_s_m_pt[] __asm__("nv_file_dvd_auth_open_fq_s_m_pt");
+extern const char fq_s_assert[] __asm__("nv_file_dvd_auth_open_fq_s_assert");
+extern const char fq_s_nvptr_h[] __asm__("nv_file_dvd_auth_open_fq_s_nvptr_h");
+extern const char fq_s_get_data[] __asm__("nv_dvd_file_get_data_fq_s_get_data");
+extern const char fq_s_where[] __asm__("nv_dvd_file_get_data_fq_s_where");
+extern const char fq_s_file[] __asm__("nv_dvd_file_get_data_fq_s_file");
+extern const char fq_s_pct_s[] __asm__("nv_dvd_file_get_data_fq_s_pct_s");
+extern const char fq_s_cd_failed[] __asm__("nv_dvd_file_get_data_fq_s_cd_failed");
+extern const char fq_s_err[] __asm__("nv_dvd_file_get_data_fq_s_err");
 extern const char fq_s_read_sector[] __asm__("s_082b9464");
 extern const char fq_s_file_failed[] __asm__("s_082b9470");
 

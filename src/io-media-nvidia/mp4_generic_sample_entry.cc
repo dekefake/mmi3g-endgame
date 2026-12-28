@@ -41,7 +41,6 @@ struct Mp4GenericSampleEntry : Mp4Atom {
     unsigned long data_size;
 };
 
-extern const char s_generic_name[] __asm__("s_082b322c");
 
 extern "C" void *memcpy(void *d, const void *s, u32 n);
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
@@ -71,7 +70,7 @@ int mp4_create_generic_sample_entry(Mp4GenericSampleEntry **out)
         goto bail;
     }
     self->type = 0x21676e72;
-    self->name = s_generic_name;
+    self->name = "generic sample entry";
     self->create_from = mp4_generic_read;
     self->destroy = mp4_generic_destroy;
     self->calc_size = mp4_generic_calc_size;

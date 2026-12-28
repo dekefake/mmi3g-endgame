@@ -37,9 +37,9 @@ struct rm_Player {
     int SetRegionMaskIfo(unsigned char mask) __asm__("FUN_08205f20");
 };
 
-extern const char s_drive_region[] __asm__("s_082bb908");
-extern const char s_disc_region[] __asm__("s_082bb8ec");
-extern const char s_set_region_mask[] __asm__("s_082bb8d8");
+extern const char nv_region_mask_ifo_set_region_mask[] = "SetRegionMaskIfo";
+extern const char nv_region_mask_ifo_disc_region[] = "%s: Disc Region Failure\n";
+extern const char nv_region_mask_ifo_drive_region[] = "%s: Drive Region Failure\n";
 
 int rm_Player::SetRegionMaskIfo(unsigned char mask)
 {
@@ -49,7 +49,7 @@ int rm_Player::SetRegionMaskIfo(unsigned char mask)
         if (!mask)
             mask = ~(1 << (n - 1));
         else if (mask >> (n - 1) & 1) {
-            fprintf(NV_STDERR, s_drive_region, s_set_region_mask);
+            fprintf(NV_STDERR, nv_region_mask_ifo_drive_region, nv_region_mask_ifo_set_region_mask);
             return 0x8000003e;
         }
     }
@@ -57,7 +57,7 @@ int rm_Player::SetRegionMaskIfo(unsigned char mask)
     unsigned i = 0;
     if (r) {
         if (__builtin_expect(mask >> (r - 1) & 1, 0)) {
-            fprintf(NV_STDERR, s_disc_region, s_set_region_mask);
+            fprintf(NV_STDERR, nv_region_mask_ifo_disc_region, nv_region_mask_ifo_set_region_mask);
             return 0x8000003e;
         }
         regs.set_region(r);

@@ -23,9 +23,8 @@ struct mixer_io {
 
 struct graph_funcs;
 
-extern const char fmt_s[] __asm__("s_08296e94");
-extern const char msg_no_input[] __asm__("s_08297ebc");
-extern const struct graph_funcs nvaudio_graph_funcs __asm__("d_082980d4");
+extern const char fmt_s[] __asm__("mixer_dsp_gate_fmt_s");
+extern const struct graph_funcs nvaudio_graph_funcs __asm__("mixer_class");
 
 extern "C" {
 long time(long *t);
@@ -43,7 +42,7 @@ void nv_io_release_input(struct mixer_io *io)
 {
     if (io->in == 0) {
         if (DBG->verbose > 0)
-            printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_no_input);
+            printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "No phys_input_entry to release!");
         else
             DBG->verbose = DBG->verbose;
     } else {

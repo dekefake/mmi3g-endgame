@@ -7,9 +7,9 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #include <string>
 #include <stdio.h>
 
-extern const char nv_rc_expr[] __asm__("s_082afae0");
-extern const char nv_rc_fmt[] __asm__("s_082afb04");
-extern const char nv_rc_file[] __asm__("s_082afb24");
+extern const char nv_rc_expr[] __asm__("nv_bt_src_parse_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_bt_src_read_assert");
+extern const char nv_rc_file[] __asm__("nv_bt_src_parse_rc_file");
 #include "nv_demux_base.h"
 
 struct NvBuf : INvRefCount {
@@ -100,11 +100,6 @@ struct CDemuxMpgPs : CDemuxBase, CNvMpegPsParser::ICallback, CBuffersHeap::ICall
     void m11();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN15CNvMpegPsParser9ICallbackE, 0x082aebd8 - 8");
-__asm__(".set _ZTVN12CBuffersHeap9ICallbackE, 0x082aec18 - 8");
-__asm__(".set _ZTV11CDemuxMpgPs, 0x082ae92c - 24");
-__asm__(".set _ZTT11CDemuxMpgPs, 0x082aea50");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN15CNvMpegPsParserC1Ev, FUN_081223c0");

@@ -3,10 +3,13 @@
 #include <list>
 #include <algorithm>
 #include <vector>
-extern const char nv_rc_expr[] __asm__("s_082a6a20");
-extern const char nv_rc_fmt[] __asm__("s_082a6a44");
-extern const char nv_rc_file[] __asm__("s_082a6a64");
+extern const char nv_rc_expr[] __asm__("au_clock_ctor_nv_rc_expr");
+extern const char nv_rc_fmt[] __asm__("au_clock_ctor_nv_rc_fmt");
+extern const char nv_rc_file[] __asm__("au_clock_ctor_nv_rc_file");
 #include "au_clock_class.h"
+extern const char nv_avsync_nvti_ctor_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
+extern const char nv_avsync_nvti_ctor_assert_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_avsync_nvti_ctor_rc_file[] = "common/include/NvRefCountImpl.h";
 
 struct INvProfiler {
     virtual int Create(const char *name, int *id);
@@ -37,20 +40,7 @@ struct CNvAvSyncNVTI : CNvAvSyncBase {
 
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 
-extern const char s_avsync[] __asm__("s_082b75d4");
-extern const char s_wait[] __asm__("s_082b75dc");
-extern const char s_attach[] __asm__("s_082b75ec");
-extern const char s_detach[] __asm__("s_082b75f4");
-extern const char s_start[] __asm__("s_082b75fc");
-extern const char s_set_speed[] __asm__("s_082b7604");
-extern const char s_get_speed[] __asm__("s_082b7610");
-extern const char s_set_clock[] __asm__("s_082b761c");
-extern const char s_get_clock[] __asm__("s_082b7628");
-extern const char s_abort[] __asm__("s_082b7634");
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV13CNvAvSyncNVTI, 0x082b7308");
-__asm__(".set _ZTT13CNvAvSyncNVTI, 0x082b743c");
 __asm__(".set _ZN13CNvAvSyncBaseC2Ev, FUN_080b0ac0");
 __asm__(".set _ZN13CNvAvSyncBaseD2Ev, FUN_080b1840");
 __asm__(".global FUN_08178a40\n.set FUN_08178a40, _ZN13CNvAvSyncNVTIC2Ev");
@@ -60,17 +50,17 @@ CNvAvSyncNVTI::CNvAvSyncNVTI()
     : m_res(0), m_sync(0), m_prof(nv_profiler()), m_id(-1), m_x100(0), m_x104(0), m_x10c(0), m_x114(0), m_x11c(0)
 {
     if (m_prof) {
-        if (NV_SUCCEEDED(m_prof->Create(s_avsync, &m_id))) {
+        if (NV_SUCCEEDED(m_prof->Create("AvSync", &m_id))) {
             m_prof->SetCount(m_id, 9);
-            m_prof->SetName(m_id, 0, s_wait);
-            m_prof->SetName(m_id, 1, s_attach);
-            m_prof->SetName(m_id, 2, s_detach);
-            m_prof->SetName(m_id, 3, s_start);
-            m_prof->SetName(m_id, 4, s_set_speed);
-            m_prof->SetName(m_id, 5, s_get_speed);
-            m_prof->SetName(m_id, 6, s_set_clock);
-            m_prof->SetName(m_id, 7, s_get_clock);
-            m_prof->SetName(m_id, 8, s_abort);
+            m_prof->SetName(m_id, 0, "WaitForCommand");
+            m_prof->SetName(m_id, 1, "Attach");
+            m_prof->SetName(m_id, 2, "Detach");
+            m_prof->SetName(m_id, 3, "Start");
+            m_prof->SetName(m_id, 4, "SetSpeed");
+            m_prof->SetName(m_id, 5, "GetSpeed");
+            m_prof->SetName(m_id, 6, "SetClock");
+            m_prof->SetName(m_id, 7, "GetClock");
+            m_prof->SetName(m_id, 8, "Abort");
             m_prof->Enable(m_id, 0);
         }
     }

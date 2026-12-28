@@ -1,19 +1,15 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN13CNvAvSyncBaseD2Ev=d_0837ad14,_ZN13CNvAvSyncBaseD1Ev=d_0837ad2c,_ZN13CNvAvSyncBaseD0Ev=d_0837ad44 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN13CNvAvSyncBaseD2Ev=0837ad14,_ZN13CNvAvSyncBaseD1Ev=0837ad2c,_ZN13CNvAvSyncBaseD0Ev=0837ad44 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZNSt24__default_alloc_templateILb1ELi0EE8allocateEj=0x08044fa0 _ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj=0x08045ac8 _ZTT13CNvAvSyncBase=0x082a6bdc */
 #include <list>
 #include <algorithm>
 #include <vector>
-extern const char nv_rc_expr[] __asm__("s_082a6a20");
-extern const char nv_rc_fmt[] __asm__("s_082a6a44");
-extern const char nv_rc_file[] __asm__("s_082a6a64");
-extern const char avsync_base_name[] __asm__("s_082a6a84");
+extern const char nv_rc_expr[] __asm__("au_clock_ctor_nv_rc_expr");
+extern const char nv_rc_fmt[] __asm__("au_clock_ctor_nv_rc_fmt");
+extern const char nv_rc_file[] __asm__("au_clock_ctor_nv_rc_file");
+extern const char avsync_base_name[] __asm__("avsync_base_name");
 #include "au_clock_class.h"
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV9INvAvSync, 0x082a6cc4 - 8");
-__asm__(".set _ZTV11CNvSysClock, 0x082a6c20 - 8");
-__asm__(".set _ZTV13CNvAvSyncBase, 0x082a6ab8 - 12");
-__asm__(".set _ZTT13CNvAvSyncBase, 0x082a6be0 - 4");
+__asm__(".set _ZTV11CNvSysClock, _ZTVN13CNvAvSyncBase15CReferenceClockE");
 __asm__(".set _ZN11CNvSysClockD1Ev, FUN_080b4540");
 __asm__(".set _Z16NvThreadPriorityi, FUN_080a2900");
 __asm__(".set _Z14NvThreadingGetv, FUN_08162ee0");

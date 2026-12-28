@@ -23,15 +23,55 @@ struct nvma_tv_dev {
     nvma_tv_head heads[2];
 };
 
-extern nvma_res nvma_res_c001_a[] __asm__("d_08374fdc");
-extern nvma_res nvma_res_c001_b[] __asm__("d_08374fcc");
-extern nvma_res nvma_res_c002_a[] __asm__("d_0837500c");
-extern nvma_res nvma_res_c002_b[] __asm__("d_08374fec");
-extern nvma_res nvma_res_c002_c[] __asm__("d_08375030");
-extern nvma_res nvma_res_c002_d[] __asm__("d_08375048");
-extern nvma_res nvma_res_c002_e[] __asm__("d_08375064");
-extern nvma_res nvma_res_c002_f[] __asm__("d_08375088");
-extern nvma_res nvma_res_default[] __asm__("d_083750b0");
+nvma_res nvma_res_c001_b[4] = {{640, 480}, {720, 480}, {800, 600}, {1024, 768}};
+nvma_res nvma_res_c001_a[4] = {{640, 480}, {720, 576}, {800, 600}, {1024, 768}};
+nvma_res nvma_res_c002_b[8] = {
+    {320, 240},
+    {400, 300},
+    {512, 384},
+    {640, 400},
+    {640, 480},
+    {720, 480},
+    {800, 600},
+    {1024, 768}
+};
+nvma_res nvma_res_c002_a[9] = {
+    {320, 200},
+    {320, 240},
+    {400, 300},
+    {512, 384},
+    {640, 400},
+    {640, 480},
+    {720, 576},
+    {800, 600},
+    {1024, 768}
+};
+nvma_res nvma_res_c002_c[6] = {{320, 240}, {400, 300}, {512, 384}, {640, 400}, {640, 480}, {720, 480}};
+nvma_res nvma_res_c002_d[7] = {{320, 200}, {320, 240}, {400, 300}, {512, 384}, {640, 400}, {640, 480}, {720, 576}};
+nvma_res nvma_res_c002_e[9] = {
+    {320, 200},
+    {320, 240},
+    {400, 300},
+    {512, 384},
+    {640, 400},
+    {640, 480},
+    {720, 480},
+    {800, 600},
+    {1280, 720}
+};
+nvma_res nvma_res_c002_f[10] = {
+    {320, 240},
+    {400, 300},
+    {512, 384},
+    {640, 400},
+    {640, 480},
+    {720, 480},
+    {800, 600},
+    {1024, 768},
+    {1280, 720},
+    {1920, 1080}
+};
+nvma_res nvma_res_default[2] = {{640, 480}, {800, 600}};
 
 int nvma_mode_gtf(nvma_mode *m) __asm__("FUN_08160c80");
 void nvma_tv_mode_fit(nvma_tv_dev *dev, unsigned char head, nvma_mode *m) __asm__("FUN_0815cdc0");

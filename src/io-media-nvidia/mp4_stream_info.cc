@@ -71,7 +71,12 @@ struct Mp4Rates {
     int v[16];
 };
 
-extern const Mp4Rates mp4_aac_rates __asm__("d_082b2f14");
+extern const Mp4Rates mp4_aac_rates = {
+    {
+        96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350,
+        -1, -1, 0
+    }
+};
 
 int mp4_rd_entry(void *r, Mp4Entry **e) __asm__("FUN_0812e8a0");
 

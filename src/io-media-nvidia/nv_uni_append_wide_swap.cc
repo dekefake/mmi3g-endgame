@@ -34,7 +34,7 @@ nv_uni &nv_uni::append_wide_swap(const unsigned short *c)
     return *this;
 }
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
         ".set _ZNSbItSt11char_traitsItESaItEE6appendERKS2_, FUN_080b9a20\n"
         ".global FUN_080b82e0\n.set FUN_080b82e0, _ZN6nv_uni16append_wide_swapEPKt");

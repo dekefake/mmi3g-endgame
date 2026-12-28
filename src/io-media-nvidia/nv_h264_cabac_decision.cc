@@ -68,7 +68,6 @@ struct ga_parser {
 };
 
 extern const unsigned char ga_lps[64][8] __asm__("ga_lps");
-__asm__(".set ga_lps, 0x082bad2c");
 
 int ga_parser::DecodeDecision(int ctx)
 {

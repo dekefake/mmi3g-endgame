@@ -19,9 +19,9 @@ struct iom_graph {
     int pml_wait;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char msg_stop_mutex[] __asm__("s_0829cae4");
-extern const char msg_pml_wait[] __asm__("s_0829e894");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
+extern const char discplayer_command_pml_wait[] = "DVD waiting for Tmp PML response.";
 
 int dp_mutex_lock(void *m, const char *name, const char *file, int line) __asm__("FUN_08077228");
 int dp_mutex_unlock(void *m, const char *name) __asm__("FUN_08077348");
@@ -38,7 +38,7 @@ int discplayer_command(struct iom_graph *g, void *cmd)
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 2087);
     if (g->pml_wait) {
         err.code = 0x30003;
-        graph_error(g->err_handle, &err, msg_pml_wait);
+        graph_error(g->err_handle, &err, discplayer_command_pml_wait);
         dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
         return -1;
     }

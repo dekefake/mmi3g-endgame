@@ -45,9 +45,9 @@ struct nedl {
     nedl_notifier ntf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
 #define NV_TRACE (&nv_trace_obj)
-extern char nv_trace_guard __asm__("d_0838079c");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 #define NV_TRACE_GUARD (&nv_trace_guard)
 
 extern "C" int atexit(void (*fn)(void));
@@ -56,7 +56,6 @@ void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_0
 int nv_surf_set(void *s, int a, int b, int c) __asm__("FUN_0814c720");
 void nv_surf_flush(void *s) __asm__("FUN_0814c820");
 
-extern const char s_sem_failed[] __asm__("s_082a5808");
 
 int nedl_cmd_surf_set(nedl *self, nedl_msg *m) __asm__("FUN_0809c860");
 int nedl_cmd_surf_flush(nedl *self, nedl_msg *m) __asm__("FUN_0809c940");
@@ -86,7 +85,7 @@ int nedl_cmd_surf_set(nedl *self, nedl_msg *m)
     self->cfg.b = m->arg[2];
     self->cfg.c = m->arg[3];
     if (nv_surf_set(self->surf[idx], self->cfg.a, self->cfg.b, self->cfg.c) == 0)
-        nv_trace_print(nv_trace_get(), 1, s_sem_failed, 0);
+        nv_trace_print(nv_trace_get(), 1, "*** Failed to create Binary Semaphore, ST = %d\n", 0);
     return 0;
 }
 

@@ -13,7 +13,7 @@ template<> void ct_ustr::_M_leak_hard();
 template<> void ct_ustr::resize(ct_ustr::size_type n, unsigned short c);
 template<> ct_ustr::size_type ct_ustr::rfind(unsigned short c, ct_ustr::size_type pos) const throw();
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
         ".set _ZNSbItSt11char_traitsItESaItEE12_M_leak_hardEv, FUN_080afe00\n"
         ".set _ZNSbItSt11char_traitsItESaItEE6resizeEjt, FUN_080ba9a0\n"

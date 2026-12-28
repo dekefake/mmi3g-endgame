@@ -32,7 +32,7 @@ struct NvTimeReq {
     long long time;
 };
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 

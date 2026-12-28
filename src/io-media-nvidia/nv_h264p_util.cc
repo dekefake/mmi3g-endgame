@@ -164,7 +164,7 @@ struct fy_nparser {
     fy_nctx ctx;
 };
 
-extern const int fy_nbr_a_tab[] __asm__("d_083779f0");
+int fy_nbr_a_tab[8] = {0, 0, 1, 0, 0, 0, 0, 1};
 
 void fy_mb_neighbours(fy_nparser *p, int *a, int *b) __asm__("FUN_081d34c0");
 

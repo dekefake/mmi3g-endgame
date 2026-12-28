@@ -11,8 +11,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void go_trace_tcf(void) __asm__("FUN_08216b00");
@@ -33,9 +33,9 @@ static inline nv_trace *nv_trace_get(void)
 }
 
 extern const char s_go_continue[] __asm__("s_082bbe98");
-extern const char s_go_start[] __asm__("s_082bbe18");
-extern const char s_go_play[] __asm__("s_082bbe3c");
-extern const char s_go_pause[] __asm__("s_082bbe64");
+extern const char s_go_start[] __asm__("nv_nav_play_program_go_start");
+extern const char s_go_play[] __asm__("nv_nav_play_program_go_play");
+extern const char s_go_pause[] __asm__("nv_nav_play_program_go_pause");
 
 struct go_pgc;
 

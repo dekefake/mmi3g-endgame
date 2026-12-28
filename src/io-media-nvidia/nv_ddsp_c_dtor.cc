@@ -27,9 +27,7 @@ ddsp_c::~ddsp_c()
     delete conv;
 }
 
-__asm__(".set _ZTV6ddsp_i, d_082bf962 + 2\n\t"
-        ".set _ZTV6ddsp_c, d_082bfa01 + 3\n\t"
-        ".global FUN_08252a00\n\t"
+__asm__(        ".global FUN_08252a00\n\t"
         ".global FUN_08252ae0\n\t"
         ".global FUN_08252bc0\n\t"
         ".set FUN_08252a00, _ZN6ddsp_cD2Ev\n\t"

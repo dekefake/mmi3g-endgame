@@ -11,8 +11,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void go_trace_tcf(void) __asm__("FUN_08216b00");
@@ -32,7 +32,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_go_jumptk[] __asm__("s_082bbdd4");
 
 struct go_track {
     char pad0[40];
@@ -107,7 +106,7 @@ struct go_ats : go_b0, go_base {
 
 int go_ats::JumpTk(unsigned int attgrn, unsigned int utkn)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_go_jumptk, attgrn, utkn);
+    nv_trace_nop(nv_trace_get(), 3, "CControl::JumpTk (AttGrn = %d, uTkn = %d)\n", attgrn, utkn);
     if (go_disc_attgrn(dvd()->disc())) {
         go_tinfo *t = go_tinfo_get(dvd()->info());
         int r = t->Select(attgrn, utkn);

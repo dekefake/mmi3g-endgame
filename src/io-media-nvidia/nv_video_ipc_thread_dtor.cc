@@ -1,12 +1,11 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN17CNvVideoIpcThreadD2Ev=d_0837c2da,_ZN17CNvVideoIpcThreadD1Ev=d_0837c2ec,_ZN17CNvVideoIpcThreadD0Ev=d_0837c2fe */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN17CNvVideoIpcThreadD2Ev=0837c2da,_ZN17CNvVideoIpcThreadD1Ev=0837c2ec,_ZN17CNvVideoIpcThreadD0Ev=0837c2fe */
 /* asmtree-syms: _ZdlPv=0x08045420 _ZdaPv=0x08045984 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 __asm__(".set _ZN9CNvThreadD2Ev, FUN_08167780");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 __asm__(".set _ZN8CNvEventD1Ev, FUN_081659a0");
 __asm__(".set _ZN8CNvQueueI16NvVideoIpcPacketED1Ev, FUN_081129a0");
-__asm__(".set _ZTV15CNvWorkerThreadI16NvVideoIpcPacketLi32EE, 0x082b1c50");
-__asm__(".set _ZTV14NvVideoIpcBase, 0x082b1c94");
-__asm__(".set _ZTV17CNvVideoIpcThread, 0x082b138c");
+__asm__(".set _ZTV15CNvWorkerThreadI16NvVideoIpcPacketLi32EE, _ZTV15CNvWorkerThreadI16NvVideoIpcPacketLj32EE");
+__asm__(".set _ZTV14NvVideoIpcBase, _ZTVN15INvLayerControl16INvBufferControlE");
 __asm__(".global FUN_08110060\n.set FUN_08110060, _ZN17CNvVideoIpcThreadD2Ev\n"
         ".global FUN_08110380\n.set FUN_08110380, _ZN17CNvVideoIpcThreadD1Ev\n"
         ".global FUN_081106a0\n.set FUN_081106a0, _ZN17CNvVideoIpcThreadD0Ev");

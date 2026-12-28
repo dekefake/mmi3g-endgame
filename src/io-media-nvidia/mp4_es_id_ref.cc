@@ -17,7 +17,6 @@ struct gs_EsIdRef {
     void (*destroy)(gs_EsIdRef *s);
     u32 ref_index;
 };
-extern const char s_082bc300[] __asm__("s_082bc300");
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
 int mp4_encode_base_descriptor(gs_EsIdRef *s, char *buffer) __asm__("FUN_0813e660");
@@ -38,7 +37,7 @@ int mp4_create_es_id_ref(u32 tag, u32 size, u32 bytes_read, gs_EsIdRef **out)
     }
     self->tag = tag;
     self->size = size;
-    self->name = s_082bc300;
+    self->name = "MP4ES_ID_RefDescriptor";
     self->bytes_read = bytes_read;
     self->create_from = gs_ref_create_from;
     self->calculate_size = gs_ref_calculate_size;

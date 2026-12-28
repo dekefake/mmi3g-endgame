@@ -1,6 +1,6 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN5FsMemC2EiPhjj=d_0837cbc8,_ZN5FsMemC1EiPhjj=d_0837cbdc,_ZN5FsMemC2EiPhS0_S0_=d_0837cbf0,_ZN5FsMemC1EiPhS0_S0_=d_0837cc04,_ZN5FsMem3SetEPhjj=d_0837cc18,_ZN5FsMem3SetEPhS0_S0_=d_0837cc2c,_ZN5FsMem4SeekEx=d_0837cc40,_ZN5FsMem7AdvanceEv=d_0837cc54 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN5FsMemC2EiPhjj=0837cbc8,_ZN5FsMemC1EiPhjj=0837cbdc,_ZN5FsMemC2EiPhS0_S0_=0837cbf0,_ZN5FsMemC1EiPhS0_S0_=0837cc04,_ZN5FsMem3SetEPhjj=0837cc18,_ZN5FsMem3SetEPhS0_S0_=0837cc2c,_ZN5FsMem4SeekEx=0837cc40,_ZN5FsMem7AdvanceEv=0837cc54 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_allocate_exception=0x08045c00 __cxa_throw=0x080458e8 __cxa_call_unexpected=0x08045228 _ZTV5FsVal=0x082b8364 _ZTV5FsMem=0x082b8308 */
-__asm__(".set _ZTIi, d_082a9f28\n\t.set _ZTV5FsVal, 0x082b8364\n\t.set _ZTV5FsMem, 0x082b8308");
+__asm__(".set _ZTIi, _ZTI8NvResult\n\t.set _ZTV5FsVal, 0x082b8364\n\t.set _ZTV5FsMem, 0x082b8308");
 
 struct FsVal {
     virtual ~FsVal() {}

@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
 /* asmtree-syms: memset=0x08045954 __udivsi3_i4=0x0804548c */
 extern "C" void *memset(void *l, int c, unsigned int n);
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_dev;
 struct nvma_layer;
@@ -22,7 +22,7 @@ struct nvma_ops {
     void *pad24[2];
     void (*gamma_update)(nvma_layer *l);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 struct nv_fifo {
     void *dev;

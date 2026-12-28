@@ -13,7 +13,7 @@ template<> inline unsigned short *char_traits<unsigned short>::copy(unsigned sho
 }
 }
 typedef std::basic_string<unsigned short> ustr;
-extern const char s_null[] __asm__("s_082a6e04");
+extern const char ustr_construct_null[] = "attempt to create string with null pointer";
 
 template<> ustr::size_type ustr::_S_empty_rep_storage[4];
 template<> ustr::_Rep *ustr::_Rep::_S_create(size_type n, const std::allocator<unsigned short> &a);
@@ -25,7 +25,7 @@ unsigned short *ustr::_S_construct(ustr::iterator b, ustr::iterator e, const std
     if (b == e && a == std::allocator<unsigned short>())
         return _S_empty_rep()._M_refcopy();
     if (__builtin_expect(b == ustr::iterator(), 0))
-        std::__throw_logic_error(s_null);
+        std::__throw_logic_error(ustr_construct_null);
     size_type dnew = static_cast<size_type>(std::distance(b, e));
     _Rep *r = _Rep::_S_create(dnew, a);
     try {
@@ -39,5 +39,5 @@ unsigned short *ustr::_S_construct(ustr::iterator b, ustr::iterator e, const std
     return r->_M_refdata();
 }
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".global FUN_080bb560\n.set FUN_080bb560, _ZNSbItSt11char_traitsItESaItEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPtS2_EEEES6_T_S8_RKS1_St20forward_iterator_tag");

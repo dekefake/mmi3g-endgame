@@ -19,8 +19,7 @@ struct nv_uni {
     nv_uni &operator=(const nv_uni &o) __asm__("FUN_080ba480");
 };
 
-extern const char s_unc[] __asm__("s_082c1248");
-extern const char s_slash[] __asm__("s_082c122c");
+extern const char s_slash[] __asm__("unc_path_resolve_slash");
 
 int nv_socket_inet_ntoa(char *out, unsigned addr) __asm__("FUN_0816e900");
 
@@ -35,7 +34,7 @@ int unc_path_prefix_host(nv_uni *path, unsigned *addr)
         char buf[16];
         nv_socket_inet_ntoa(buf, *addr);
         nv_uni u;
-        u = s_unc;
+        u = "//";
         u += buf;
         u += s_slash;
         u.s.append(path->s);
@@ -51,7 +50,7 @@ int unc_path_check(const nv_uni *path)
     return 0x8000000a;
 }
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
         ".set _ZNSbItSt11char_traitsItESaItEE12_M_leak_hardEv, FUN_080afe00\n"
         ".set _ZNSbItSt11char_traitsItESaItEE6appendERKS2_, FUN_080b9a20");

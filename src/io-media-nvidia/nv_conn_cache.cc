@@ -6,8 +6,6 @@ static inline int cd_gthr_() { return &pthread_create != 0; }
 #define __gthread_active_p(x) cd_gthr_##x()
 #include <vector>
 
-__asm__(".set _ZTV18INvConnectionCache, 0x082c14b8 - 8");
-__asm__(".set _ZTVN25INvConnectionCacheFactory18CNvConnectionCacheE, 0x082c13ec - 44");
 __asm__(".set _ZN7CNvLockD1Ev, FUN_08165400");
 __asm__(".global FUN_08273f20\n.set FUN_08273f20, _ZN25INvConnectionCacheFactory18CNvConnectionCacheC2Eti");
 __asm__(".global FUN_08274060\n.set FUN_08274060, _ZN25INvConnectionCacheFactory18CNvConnectionCacheC1Eti");

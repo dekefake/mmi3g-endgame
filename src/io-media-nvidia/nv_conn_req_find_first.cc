@@ -214,7 +214,7 @@ int CNvNetDirectory::FindFirst(const CNvUnicode &path, unsigned &handle, std::ve
 }
 
 __asm__(".global FUN_08240660\n.set FUN_08240660, _ZN15CNvNetDirectory9FindFirstERK10CNvUnicodeRjRSt6vectorI24CNvNetDirectoryFindEntrySaIS5_EE\n"
-        ".set _ZNSs20_S_empty_rep_storageE, d_083807e8\n"
+        ".set _ZNSs20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSs4_Rep10_M_destroyERKSaIcE, FUN_08063618\n"
         ".set _ZNSs6assignERKSs, FUN_080ba480\n"
         ".set _ZNSaIcED1Ev, FUN_08063a36\n"

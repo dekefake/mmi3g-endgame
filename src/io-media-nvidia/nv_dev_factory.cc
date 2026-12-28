@@ -38,7 +38,7 @@ struct nv_dev_tree : nv_dev_tree_base {
     }
 };
 
-extern nv_dev_tree nv_dev_types __asm__("d_08381b9c");
+extern nv_dev_tree nv_dev_types __asm__("nv_dev_types");
 
 int nv_dev_register(const nv_dev_entry *e, unsigned n) __asm__("FUN_0810e0a0");
 int nv_dev_register(const nv_dev_entry *e, unsigned n)
@@ -132,3 +132,6 @@ nv_dev_tree::iterator nv_dev_tree::find_(const unsigned &__k)
     iterator __j = iterator(__y);
     return (__j == end() || _M_key_compare(__k, _S_key(__j._M_node))) ? end() : __j;
 }
+
+void (*nv_dev_global_init_entry)(void) __attribute__((section(".ctors"))) = nv_dev_global_init;
+void (*nv_dev_global_fini_entry)(void) __attribute__((section(".dtors"))) = nv_dev_global_fini;

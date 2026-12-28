@@ -41,7 +41,7 @@ nv_uni::nv_uni(const char *c, int n)
     }
 }
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
         ".set _ZNSbItSt11char_traitsItESaItEE6resizeEjt, FUN_080ba9a0\n"
         ".set _ZNSbItSt11char_traitsItESaItEE5clearEv, FUN_080ba520\n"

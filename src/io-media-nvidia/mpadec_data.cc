@@ -10,8 +10,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void mpadec_trace_tcf(void) __asm__("FUN_080d7bc0");
@@ -32,8 +32,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_css_failed[] __asm__("s_082abd40");
-extern const char s_invalid[] __asm__("s_082abd64");
 
 struct NvNotify;
 struct NvNotifyVt {
@@ -82,7 +80,7 @@ struct NvCss {
     int Decrypt(unsigned char *buf) { return vt->decrypt(this, buf); }
 };
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
@@ -108,11 +106,11 @@ int mpadec_data(NvMedia *m, NvDataReq *r)
         return 0;
     if (media_c_stream_info(m)->type == 1) {
         if (NV_FAILED(nv_css_get()->Decrypt(r->buf)))
-            nv_trace_print(nv_trace_get(), 1, s_css_failed);
+            nv_trace_print(nv_trace_get(), 1, "***Failed to do CSS for MPG audio\n");
         if (NV_SUCCEEDED(nv_mpa_parse(m->priv.sub, r->buf, r->len, &off, &valid, &t))) {
             sink_time(m->priv.sink, r->buf + off, r->len - off, valid, t);
         } else {
-            nv_trace_print(nv_trace_get(), 1, s_invalid);
+            nv_trace_print(nv_trace_get(), 1, "** Invalid MPA data\n");
             return 0;
         }
     } else {

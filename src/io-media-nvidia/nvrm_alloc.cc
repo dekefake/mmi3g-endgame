@@ -81,13 +81,13 @@ struct nvrm_dma_msg {
     int other;
 };
 
-extern nv_clidev *nv_clidevs __asm__("d_08382248");
-extern char nv_map_mutex[] __asm__("d_08374fb8");
-extern nv_dev nv_devs[] __asm__("d_0838224c");
-extern nv_card nv_cards[] __asm__("d_08382300");
-extern int nvrm_ctl_value __asm__("d_08382338");
-extern int nvrm_need_open __asm__("d_08374fc8");
-extern int nvrm_ctl_fd __asm__("d_08374fc0");
+extern nv_clidev *nv_clidevs __asm__("nv_clidevs");
+extern char nv_map_mutex[] __asm__("nv_map_mutex");
+extern nv_dev nv_devs[] __asm__("nv_devs");
+extern nv_card nv_cards[] __asm__("nv_rm_version");
+extern int nvrm_ctl_value __asm__("nvrm_ctl_value");
+extern int nvrm_need_open __asm__("nvrm_need_open");
+extern int nvrm_ctl_fd __asm__("nvrm_ctl_fd");
 
 void nv_clidev_destroy(nv_clidev *c) __asm__("FUN_0815c860");
 int nvrm_open(void) __asm__("FUN_0815bda0");

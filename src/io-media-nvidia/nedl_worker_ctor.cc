@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN10NedlWorkerC2EPvS0_ii=d_0837a934,_ZN10NedlWorkerC1EPvS0_ii=d_0837a942 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN10NedlWorkerC2EPvS0_ii=0837a934,_ZN10NedlWorkerC1EPvS0_ii=0837a942 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 __asm__(".set _ZN9CNvThreadC2EPKcii, FUN_08166c80");
 __asm__(".set _ZN9CNvThreadD2Ev, FUN_08167780");
@@ -6,7 +6,7 @@ __asm__(".set _ZN8CNvMutexC1Ev, FUN_08165320");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 __asm__(".set _ZN9NedlQueueC1Ej, FUN_080a2780");
 __asm__(".set _ZN9NedlQueueD1Ev, FUN_080a2220");
-__asm__(".set _ZTV15CNvWorkerThreadI9NedlQueueE, 0x082a5b90");
+__asm__(".set _ZTV15CNvWorkerThreadI9NedlQueueE, _ZTV15CNvWorkerThreadI16NvVipCaptureTaskLj32EE");
 __asm__(".set _ZTV10NedlWorker, 0x082a4b2c");
 __asm__(".set _Z16NvThreadPriorityi, FUN_080a2900");
 __asm__(".set _ZN10NedlWorker5StartEPv, FUN_080a01c0");
@@ -16,14 +16,7 @@ __asm__(".set _ZN10NedlWorker7SetRateEPv, 0x080a03c0");
 __asm__(".global FUN_0809e9a0\n.set FUN_0809e9a0, _ZN10NedlWorkerC2EPvS0_ii");
 __asm__(".global FUN_0809ed20\n.set FUN_0809ed20, _ZN10NedlWorkerC1EPvS0_ii");
 
-extern const char s_thread_name[] __asm__("s_082a5968");
-extern const char s_prof_name[] __asm__("s_082a597c");
-extern const char s_wait_cmd[] __asm__("s_082a4e68");
-extern const char s_blk_capture[] __asm__("s_082a598c");
-extern const char s_blk_buffer[] __asm__("s_082a59a0");
-extern const char s_blk_display[] __asm__("s_082a59b4");
-extern const char s_start_capture[] __asm__("s_082a59c8");
-extern const char s_stop_capture[] __asm__("s_082a59d8");
+extern const char s_wait_cmd[] __asm__("nedl_ctor_nedl_s_p0");
 
 int NvThreadPriority(int p) throw();
 
@@ -103,19 +96,19 @@ struct NedlWorker : CNvWorkerThread<NedlQueue> {
 };
 
 NedlWorker::NedlWorker(void *a, void *b, int c, int d)
-    : CNvWorkerThread<NedlQueue>(s_thread_name, NvThreadPriority(36), 32), x70(a), x74(0), x78(0), x7c(0), rate(30.0f),
+    : CNvWorkerThread<NedlQueue>("VipCaptureThread", NvThreadPriority(36), 32), x70(a), x74(0), x78(0), x7c(0), rate(30.0f),
       xb8(b), xbc(c), xc0(d), xec(-1), xf0(0), x104(0), x108(0), x10c(0), x110(0), m_prof(nv_profiler()),
       m_prof_id(-1), x11c(0), m_disp(nv_display_get()), x124(0)
 {
     if (m_prof) {
-        if (NV_SUCCEEDED(m_prof->Create(s_prof_name, &m_prof_id))) {
+        if (NV_SUCCEEDED(m_prof->Create("CaptureManager", &m_prof_id))) {
             m_prof->SetCount(m_prof_id, 6);
             m_prof->SetName(m_prof_id, 0, s_wait_cmd);
-            m_prof->SetName(m_prof_id, 1, s_blk_capture);
-            m_prof->SetName(m_prof_id, 2, s_blk_buffer);
-            m_prof->SetName(m_prof_id, 3, s_blk_display);
-            m_prof->SetName(m_prof_id, 4, s_start_capture);
-            m_prof->SetName(m_prof_id, 5, s_stop_capture);
+            m_prof->SetName(m_prof_id, 1, "Blocked On Capture");
+            m_prof->SetName(m_prof_id, 2, "Blocked On Buffer");
+            m_prof->SetName(m_prof_id, 3, "Blocked On Display");
+            m_prof->SetName(m_prof_id, 4, "Start Capture");
+            m_prof->SetName(m_prof_id, 5, "Stop Capture");
             m_prof->Enable(m_prof_id, 0);
         }
     }

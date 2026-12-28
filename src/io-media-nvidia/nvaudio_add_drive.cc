@@ -24,13 +24,11 @@ struct nv_uni {
 
 struct sv_vec;
 
-extern char nvidia_mutex[] __asm__("d_082c41ec");
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_nvidia_mutex[] __asm__("s_082994ac");
-extern const char str_cd0[] __asm__("s_082994bc");
-extern const char msg_add_drive[] __asm__("s_082994c8");
-extern const char msg_add_failed[] __asm__("s_08299518");
+extern char nvidia_mutex[] __asm__("nvidia_mutex");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern const char nvaudio_add_drive_nvidia_mutex[] = "&nvidia_mutex";
+extern const char nvaudio_add_drive_cd0[] = "/dev/cd0";
 
 extern "C" {
 long time(long *t);
@@ -51,21 +49,21 @@ int nv_add_drive(void)
 {
     int rc;
 
-    nv_lock(nvidia_mutex, msg_nvidia_mutex, src_file, 1463);
+    nv_lock(nvidia_mutex, nvaudio_add_drive_nvidia_mutex, src_file, 1463);
     if (CD_CHANGED == 0) {
         nv_uni dev;
         sv_vec *v;
 
         sv_get(&v);
         cd_dev_name(v, &dev);
-        rc = sv_add(v, nv_uni() = str_cd0, dev);
-        TRACE(0, fmt_s, msg_add_drive);
+        rc = sv_add(v, nv_uni() = nvaudio_add_drive_cd0, dev);
+        TRACE(0, fmt_s, "pNvCdDvdManager->AddDrive(CNvUnicode().AssignLatin1(\"/dev/cd0\"), uniDevice);");
         if (nv_failed(rc))
-            TRACE(0, fmt_s, msg_add_failed);
+            TRACE(0, fmt_s, "AddDrive failed, can not play cdda or dvd.");
         else
             CD_CHANGED = 1;
     }
-    nv_unlock(nvidia_mutex, msg_nvidia_mutex);
+    nv_unlock(nvidia_mutex, nvaudio_add_drive_nvidia_mutex);
     return 0;
 }
 

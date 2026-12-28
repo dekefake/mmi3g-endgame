@@ -48,7 +48,6 @@ typedef struct Mp4Unknown {
     u32 data_size;
 } Mp4Unknown;
 
-extern const char s_082bc0c8[] __asm__("s_082bc0c8");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -70,7 +69,7 @@ int mp4_unknown_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
         err = -3;
         goto bail;
     }
-    err = is->read_data(is, bytes_to_read, self->data, s_082bc0c8);
+    err = is->read_data(is, bytes_to_read, self->data, "unknown atom data");
     if (err)
         goto bail;
     self->bytes_read += bytes_to_read;

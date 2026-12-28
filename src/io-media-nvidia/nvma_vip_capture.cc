@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_surf;
 
@@ -33,7 +33,7 @@ struct nvma_vip_ops {
     void *pad0[8];
     int (*enable)(nvma_vip *v, int on);
 };
-extern nvma_vip_ops nvma_vip_ops_obj __asm__("d_082c5474");
+extern nvma_vip_ops nvma_vip_ops_obj __asm__("nvma_disp_ops_obj");
 
 int nvma_poll(int fd, unsigned long long ns) __asm__("FUN_08151e60");
 int nvma_vip_next(nvma_vip *v, unsigned long long *ts) __asm__("FUN_081567c0");

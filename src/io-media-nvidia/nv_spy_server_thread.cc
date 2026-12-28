@@ -2,7 +2,6 @@
 /* asmtree-syms: memset=0x08045954 _Znwj=0x08045c60 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern "C" void *memset(void *, int, unsigned) throw();
 
-extern const char s_thread_name[] __asm__("s_082b5bc4");
 
 int NvThreadPriority(int id) throw();
 __asm__(".set _Z16NvThreadPriorityi, FUN_080a2900");
@@ -131,7 +130,7 @@ __asm__(".global FUN_0816a160\n.set FUN_0816a160, _ZN18CNvSpyServerThreadC2Eiii\
         ".global FUN_0816aa20\n.set FUN_0816aa20, _ZN18CNvSpyServerThreadD0Ev");
 
 CNvSpyServerThread::CNvSpyServerThread(int a, int b, int c)
-    : CNvWorkerThread<pv_ent, 32>(s_thread_name, NvThreadPriority(44)), m_a(a), m_b(b), m_c(c)
+    : CNvWorkerThread<pv_ent, 32>("CNvSpyServerThread", NvThreadPriority(44)), m_a(a), m_b(b), m_c(c)
 {
     m_h[0] = &CNvSpyServerThread::h0;
     m_h[1] = &CNvSpyServerThread::h1;

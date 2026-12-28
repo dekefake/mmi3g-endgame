@@ -10,8 +10,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void media_trace_tcf(void) __asm__("FUN_080d1000");
@@ -32,7 +32,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_configuring[] __asm__("s_082aa284");
 
 struct NvMediaInfo {
     int width;
@@ -113,7 +112,7 @@ int media_configure(NvMedia *m, NvFmtReq *r)
         pi->width = s->u.video.width;
         pi->height = s->u.video.height;
         pi->format = media_format(m, r->fmt);
-        media_trace_nop(nv_trace_get(), 3, s_configuring, p->name.c_str(), pi->width, pi->height);
+        media_trace_nop(nv_trace_get(), 3, "Configuring %s, Width = %d, Height = %d\n", p->name.c_str(), pi->width, pi->height);
         err = p->sink->Info(pi, sizeof(info));
     }
     return err;

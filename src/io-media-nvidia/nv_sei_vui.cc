@@ -142,6 +142,5 @@ CSeiVuiI *hf_sei_vui_create()
     return new CImplSeiVui;
 }
 
-__asm__(".set _ZTV11CImplSeiVui, d_082bfa50\n\t.set _ZTV8CSeiVuiI, d_082bface + 2");
 extern "C" void FUN_082580a0(void) __attribute__((alias("_ZN11CImplSeiVui3vuiEv")));
 extern "C" void FUN_08258360(void) __attribute__((alias("_ZN11CImplSeiVui3hrdEv")));

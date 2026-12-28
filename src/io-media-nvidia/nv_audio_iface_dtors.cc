@@ -14,8 +14,6 @@ struct CBuffersFixed {
     };
 };
 
-__asm__(".set _ZTVN8INvAudio9ICallbackE, 0x082ab9e4 - 8");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
 
 template <class T> void make(void *p)
 {

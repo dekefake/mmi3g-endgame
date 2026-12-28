@@ -26,8 +26,7 @@ int uv_nav_ede0(ub_media *n, int a) __asm__("FUN_0820ede0");
 int uv_nav_ee60(ub_media *n, int a) __asm__("FUN_0820ee60");
 int uv_nav_ee80(ub_media *n, int a) __asm__("FUN_0820ee80");
 int uv_nav_efa0(ub_media *n, int a) __asm__("FUN_0820efa0");
-extern const char uv_video_ts[] __asm__("s_082c2aec");
-extern const char uv_empty[] __asm__("s_082c2af8");
+extern const char uv_empty[] __asm__("uop_video_empty");
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 
@@ -153,7 +152,7 @@ CUopVideo::CUopVideo(ub_title *o) : CUopBase(o)
 int CUopVideo::u0(ub_conf *const a, int b)
 {
     int n;
-    const char *dir = uv_video_ts;
+    const char *dir = "VIDEO_TS/";
     int r = title()->media()->v40(uv_name(dir, 0).str(), &n);
     if (NV_FAILED(r)) {
         dir = uv_empty;

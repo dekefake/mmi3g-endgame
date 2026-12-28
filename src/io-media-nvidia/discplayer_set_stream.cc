@@ -97,27 +97,10 @@ struct iom_graph {
     int pml_wait;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_pml_wait[] __asm__("s_0829e894");
-extern const char msg_stop_mutex[] __asm__("s_0829eef4");
-extern const char msg_set_angle[] __asm__("s_0829f29c");
-extern const char msg_angle_range[] __asm__("s_0829f2c8");
-extern const char fmt_angle_error[] __asm__("s_0829f2dc");
-extern const char msg_set_audio_in[] __asm__("s_0829f2f4");
-extern const char msg_audio_wait[] __asm__("s_0829f304");
-extern const char fmt_set_audio_failed[] __asm__("s_0829f340");
-extern const char msg_audio_range[] __asm__("s_0829f354");
-extern const char msg_audio_not_playing[] __asm__("s_0829f378");
-extern const char fmt_set_audio_out[] __asm__("s_0829f39c");
-extern const char msg_set_subtitle_in[] __asm__("s_0829f3c8");
-extern const char msg_dvd_not_playing[] __asm__("s_0829f3e0");
-extern const char msg_subtitles_off[] __asm__("s_0829f3f4");
-extern const char fmt_sp_change[] __asm__("s_0829f40c");
-extern const char fmt_sp_failed[] __asm__("s_0829f47c");
-extern const char msg_einval[] __asm__("s_0829f4e4");
-extern const char msg_sp_wrong_title[] __asm__("s_0829f4f8");
-extern const char msg_set_subtitle_out[] __asm__("s_0829f518");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_pml_wait[] __asm__("discplayer_command_pml_wait");
+extern const char msg_stop_mutex[] __asm__("discplayer_seek_title_stop_mutex");
 
 extern "C" {
 long time(long *t);
@@ -147,7 +130,7 @@ int discplayer_set_angle(struct iom_graph *g, int title, int angle)
     int r;
 
     r = 1;
-    TRACEL(0, fmt_line, msg_set_angle);
+    TRACEL(0, fmt_line, "In set angle, no failure path currently...");
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 2669);
     if (g->pml_wait) {
         err.code = 0x30003;
@@ -159,7 +142,7 @@ int discplayer_set_angle(struct iom_graph *g, int title, int angle)
         err.code = 0x20001;
         err.a = 2;
         err.b = angle;
-        graph_error(g->err_handle, &err, msg_angle_range);
+        graph_error(g->err_handle, &err, "Angle out of range");
         r = -1;
     } else {
         nv_sync s;
@@ -168,7 +151,7 @@ int discplayer_set_angle(struct iom_graph *g, int title, int angle)
         if ((err.code = dp_map_error(hr)) != 0) {
             err.a = 0;
             err.b = 0;
-            graph_error(g->err_handle, &err, fmt_angle_error, nv_error_string(hr));
+            graph_error(g->err_handle, &err, "Angle change error: %s", nv_error_string(hr));
         }
     }
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
@@ -183,7 +166,7 @@ int discplayer_set_audio(struct iom_graph *g, int title, int index)
     r = 0;
     err.a = 0;
     err.b = 0;
-    TRACEL(0, fmt_line, msg_set_audio_in);
+    TRACEL(0, fmt_line, "set audio IN");
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 2706);
     if (g->pml_wait) {
         err.code = 0x30003;
@@ -196,22 +179,22 @@ int discplayer_set_audio(struct iom_graph *g, int title, int index)
             nv_sync s;
             int hr;
             dp_uop *uop = nvptr_deref(&dp_nav(g->clock)->player)->uop();
-            TRACEL(1, fmt_line, msg_audio_wait);
+            TRACEL(1, fmt_line, "uop_async.Wait (pUop->AudioStreamChange(index, &uop_async)");
             hr = dp_block_wait(&s, uop->audio_change(index, &s));
             if ((err.code = dp_map_error(hr)) != 0) {
-                graph_error(g->err_handle, &err, fmt_set_audio_failed, nv_error_string(hr));
+                graph_error(g->err_handle, &err, "SetAudio failed: %s", nv_error_string(hr));
                 r = -1;
             }
         } else {
             err.code = r = 0x80002;
-            graph_error(g->err_handle, &err, msg_audio_range);
+            graph_error(g->err_handle, &err, "setaudio failed: index out of range");
         }
     } else {
         err.code = r = 0x20002;
-        graph_error(g->err_handle, &err, msg_audio_not_playing);
+        graph_error(g->err_handle, &err, "setaudio failed: dvd not playing");
     }
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
-    TRACEL(0, fmt_set_audio_out, r);
+    TRACEL(0, "%.8s  (( %d )) set audio out returning %d\n", r);
     return r;
 }
 
@@ -225,11 +208,11 @@ int discplayer_set_subtitle(struct iom_graph *g, int title, int index)
     display = 1;
     err.a = 0;
     err.b = 0;
-    TRACEL(0, fmt_line, msg_set_subtitle_in);
+    TRACEL(0, fmt_line, "discplayer_set_subtitle");
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 2750);
     if (!nvptr_get(g->clock)) {
         err.code = 0x20002;
-        graph_error(g->err_handle, &err, msg_dvd_not_playing);
+        graph_error(g->err_handle, &err, "DVD not playing.");
         dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
     }
     if (g->pml_wait) {
@@ -244,19 +227,19 @@ int discplayer_set_subtitle(struct iom_graph *g, int title, int index)
         if (index == -1 || index == 32) {
             index = 0;
             display = 0;
-            TRACEL(0, fmt_line, msg_subtitles_off);
+            TRACEL(0, fmt_line, "Turning subtitles off");
         }
-        TRACEL(0, fmt_sp_change, index, display);
+        TRACEL(0, "%.8s  (( %d )) Attempting subpicturestreamchange to index %d  -- Display == %d ------------------------<<<<<<\n", index, display);
         dp_block_wait(&s, uop->sp_change(index, display, &s));
     } else {
-        TRACEL(0, fmt_sp_failed, g->title, title, index, g->sp_max);
-        TRACEL(0, fmt_line, msg_einval);
+        TRACEL(0, "%.8s  (( %d )) set subtitle failed -- looking for title %d, got %d -- tried index %d, max index is %d\n", g->title, title, index, g->sp_max);
+        TRACEL(0, fmt_line, "returning einval");
         err.code = 0x20001;
-        graph_error(g->err_handle, &err, msg_sp_wrong_title);
+        graph_error(g->err_handle, &err, "Set subtitle for wrong title");
         r = 22;
     }
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
-    TRACEL(0, fmt_line, msg_set_subtitle_out);
+    TRACEL(0, fmt_line, "/discplayer_set_subtitle");
     return r;
 }
 

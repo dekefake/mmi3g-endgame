@@ -1,6 +1,9 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_begin_catch=0x08045bb8 __cxa_end_catch=0x08045480 strcmp=0x08045a50 */
-__asm__(".set _ZTIi, d_082a9f28");
+extern const char nv_mpa_src_id3_ptr_expr[] = "m_pT";
+extern const char nv_mpa_src_id3_ptr_file[] = "common/include/NvPtr.h";
+extern const char nv_mpa_src_id3_ptr_null_expr[] = "!m_pT";
+__asm__(".set _ZTIi, _ZTI8NvResult");
 
 extern "C" int strcmp(const char *a, const char *b);
 
@@ -12,7 +15,6 @@ void fs_rd_bytes2(NvRd *s, char *buf, int n) throw(int) __asm__("FUN_08181200");
 unsigned char fs_rd_u8(NvRd *s) throw(int) __asm__("FUN_08181600");
 void fs_bits_skip(NvRd *b, unsigned n) throw(int) __asm__("FUN_08181c40");
 
-extern const char nv_id3_tag[] __asm__("s_082af21c");
 
 struct NvMpaSrc {
     char pad[136];
@@ -28,7 +30,7 @@ int nv_mpa_id3_size(NvMpaSrc *s, unsigned long long *size)
     try {
         char tag[4];
         fs_rd_bytes2(&s->rd, tag, 3);
-        if (strcmp(tag, nv_id3_tag))
+        if (strcmp(tag, "ID3"))
             return 1;
         unsigned char v = fs_rd_u8(&s->rd);
         if (v < 2 || v > 4)

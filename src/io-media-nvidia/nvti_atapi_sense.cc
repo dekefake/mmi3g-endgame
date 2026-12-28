@@ -13,8 +13,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nvti_atapi_trace_tcf(void) __asm__("FUN_0817e080");
@@ -34,31 +34,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_sense_no_sense[] __asm__("s_082b7b3c");
-extern const char s_sense_recovered[] __asm__("s_082b7b58");
-extern const char s_sense_not_present[] __asm__("s_082b7b84");
-extern const char s_sense_becoming_ready[] __asm__("s_082b7ba8");
-extern const char s_sense_manual[] __asm__("s_082b7bcc");
-extern const char s_sense_format[] __asm__("s_082b7bfc");
-extern const char s_sense_init_required[] __asm__("s_082b7c2c");
-extern const char s_sense_medium[] __asm__("s_082b7c54");
-extern const char s_sense_hardware[] __asm__("s_082b7c7c");
-extern const char s_sense_command[] __asm__("s_082b7ca4");
-extern const char s_sense_data[] __asm__("s_082b7cac");
-extern const char s_sense_illegal[] __asm__("s_082b7cb4");
-extern const char s_sense_field_pointer[] __asm__("s_082b7ce4");
-extern const char s_sense_medium_changed[] __asm__("s_082b7d08");
-extern const char s_sense_insufficient_time[] __asm__("s_082b7d28");
-extern const char s_sense_bus_reset[] __asm__("s_082b7d5c");
-extern const char s_sense_data_prot[] __asm__("s_082b7d78");
-extern const char s_sense_blank_check[] __asm__("s_082b7d94");
-extern const char s_sense_vendor[] __asm__("s_082b7db0");
-extern const char s_sense_copy_abort[] __asm__("s_082b7dc8");
-extern const char s_sense_cmd_abort[] __asm__("s_082b7de4");
-extern const char s_sense_equal[] __asm__("s_082b7e00");
-extern const char s_sense_vol_overflow[] __asm__("s_082b7e18");
-extern const char s_sense_miscompare[] __asm__("s_082b7e30");
-extern const char s_sense_reserved[] __asm__("s_082b7e48");
 
 struct NvtiCamPassThru {
     unsigned char cam_func;
@@ -91,10 +66,10 @@ int NvtiAtapiQnx::Check(NvtiCamPassThru *cpt, NvtiSense *sense, int *err, int *r
     if (cpt->cam_status & 0x80) {
         switch (sense->key & 15) {
         case 0:
-            nv_trace_print(nv_trace_get(), 3, s_sense_no_sense);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_NO_SENSE\n");
             break;
         case 1:
-            nv_trace_print(nv_trace_get(), 3, s_sense_recovered, (sense->sks[0] & 0x80) ? sense->sks[1] : 0);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_RECOVERED Retry Count %d\n", (sense->sks[0] & 0x80) ? sense->sks[1] : 0);
             *retry = 0;
             *err = 0;
             break;
@@ -104,15 +79,15 @@ int NvtiAtapiQnx::Check(NvtiCamPassThru *cpt, NvtiSense *sense, int *err, int *r
             case 4:
                 switch (sense->ascq) {
                 case 1:
-                    nv_trace_print(nv_trace_get(), 3, s_sense_becoming_ready);
+                    nv_trace_print(nv_trace_get(), 3, "cpt_sense:  ASCQ_BECOMING_READY\n");
                     *retry = 1;
                     break;
                 case 3:
-                    nv_trace_print(nv_trace_get(), 3, s_sense_manual);
+                    nv_trace_print(nv_trace_get(), 3, "cpt_sense:  ASCQ_MANUAL_INTERVENTION_REQUIRED\n");
                     *retry = 0;
                     break;
                 case 4:
-                    nv_trace_print(nv_trace_get(), 3, s_sense_format, (sense->sks[0] & 0x80) ? sense->sks[1] : 0);
+                    nv_trace_print(nv_trace_get(), 3, "cpt_sense:  ASCQ_FORMAT_IN_PROGRESS %d/65536\n", (sense->sks[0] & 0x80) ? sense->sks[1] : 0);
                     *retry = 0;
                     break;
                 case 0:
@@ -120,32 +95,32 @@ int NvtiAtapiQnx::Check(NvtiCamPassThru *cpt, NvtiSense *sense, int *err, int *r
                     *retry = 0;
                     break;
                 default:
-                    nv_trace_print(nv_trace_get(), 3, s_sense_init_required);
+                    nv_trace_print(nv_trace_get(), 3, "cpt_sense:  ASCQ_INIT_COMMAND_REQUIRED\n");
                     break;
                 }
                 break;
             case 58:
-                nv_trace_print(nv_trace_get(), 3, s_sense_not_present);
+                nv_trace_print(nv_trace_get(), 3, "cpt_sense:  ASC_MEDIA_NOT_PRESENT\n");
                 *err = 6;
                 *retry = 0;
                 break;
             }
             break;
         case 3:
-            nv_trace_print(nv_trace_get(), 3, s_sense_medium, (sense->sks[0] & 0x80) ? sense->sks[1] : 0);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_MEDIUM Retry Count %d\n", (sense->sks[0] & 0x80) ? sense->sks[1] : 0);
             *retry = 0;
             *err = 5;
             break;
         case 4:
-            nv_trace_print(nv_trace_get(), 3, s_sense_hardware, (sense->sks[0] & 0x80) ? sense->sks[1] : 0);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_HARDWARE Retry Count %d\n", (sense->sks[0] & 0x80) ? sense->sks[1] : 0);
             if (sense->asc == 0 && sense->ascq == 0)
                 *retry = 1;
             *err = 5;
             break;
         case 5:
-            nv_trace_print(nv_trace_get(), 3, s_sense_illegal, cpt->cam_cdb[0], (sense->sks[0] & 0x40) ? s_sense_command : s_sense_data);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_ILLEGAL command %x in %sbyte\n", cpt->cam_cdb[0], (sense->sks[0] & 0x40) ? "command" : "data");
             if ((sense->sks[0] & 7) != 0)
-                nv_trace_print(nv_trace_get(), 3, s_sense_field_pointer, sense->sks[1], sense->sks[0] & 7);
+                nv_trace_print(nv_trace_get(), 3, " field pointer %x bit pointer %x\n", sense->sks[1], sense->sks[0] & 7);
             *retry = 0;
             if (sense->asc == 0x6f && sense->ascq == 3) {
                 *retry = 1;
@@ -156,7 +131,7 @@ int NvtiAtapiQnx::Check(NvtiCamPassThru *cpt, NvtiSense *sense, int *err, int *r
         case 6:
             switch (sense->asc) {
             case 40:
-                nv_trace_print(nv_trace_get(), 3, s_sense_medium_changed);
+                nv_trace_print(nv_trace_get(), 3, "cpt_sense:  ASC_MEDIUM_CHANGED\n");
                 if (sense->ascq == 0xff)
                     *err = 89;
                 else
@@ -165,49 +140,49 @@ int NvtiAtapiQnx::Check(NvtiCamPassThru *cpt, NvtiSense *sense, int *err, int *r
                     *retry = 1;
                 break;
             case 41:
-                nv_trace_print(nv_trace_get(), 3, s_sense_bus_reset);
+                nv_trace_print(nv_trace_get(), 3, "cpt_sense:  ASC_BUS_RESET\n");
                 if (sense->ascq == 0 || sense->ascq == 2 || sense->ascq == 4)
                     *retry = 1;
                 break;
             case 46:
-                nv_trace_print(nv_trace_get(), 3, s_sense_insufficient_time);
+                nv_trace_print(nv_trace_get(), 3, "cpt_sense:  ASC_INSUFFICIENT_TIME_FOR_OPERATION\n");
                 *retry = 1;
                 *err = 5;
                 break;
             }
             break;
         case 7:
-            nv_trace_print(nv_trace_get(), 3, s_sense_data_prot);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_DATA_PROT\n");
             *retry = 0;
             *err = 30;
             break;
         case 8:
-            nv_trace_print(nv_trace_get(), 3, s_sense_blank_check);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_BLNK_CHK\n");
             *retry = 0;
             if (sense->asc == 98 && sense->ascq == 0)
                 *retry = 1;
             *err = 5;
             break;
         case 9:
-            nv_trace_print(nv_trace_get(), 3, s_sense_vendor);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_VENDOR\n");
             break;
         case 10:
-            nv_trace_print(nv_trace_get(), 3, s_sense_copy_abort);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_CPY_ABORT\n");
             break;
         case 11:
-            nv_trace_print(nv_trace_get(), 3, s_sense_cmd_abort);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_CMD_ABORT\n");
             break;
         case 12:
-            nv_trace_print(nv_trace_get(), 3, s_sense_equal);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_EQUAL\n");
             break;
         case 13:
-            nv_trace_print(nv_trace_get(), 3, s_sense_vol_overflow);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_VOL_OFL\n");
             break;
         case 14:
-            nv_trace_print(nv_trace_get(), 3, s_sense_miscompare);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_MISCMP\n");
             break;
         case 15:
-            nv_trace_print(nv_trace_get(), 3, s_sense_reserved);
+            nv_trace_print(nv_trace_get(), 3, "cpt_sense:  SK_RESERVED\n");
             break;
         }
     } else

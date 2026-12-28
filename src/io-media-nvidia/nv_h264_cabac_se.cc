@@ -63,7 +63,7 @@ struct ga_parser {
 };
 
 extern const unsigned char ga_sub_types[] __asm__("ga_sub_types");
-__asm__(".set ga_sub_types, 0x08379450");
+
 
 int ga_decision(ga_parser *p, int ctx) __asm__("FUN_081d99c0");
 int ga_terminate(ga_parser *p) __asm__("FUN_081d9b00");

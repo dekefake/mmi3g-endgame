@@ -1,4 +1,5 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+__asm__(".set vt_DspMon, _ZTV6DspMon + 8");
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -113,33 +114,21 @@ struct nv_player {
     long long pos2;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_8052418[] __asm__("s_0829893c");
-extern const char msg_mkdir[] __asm__("s_08298964");
-extern const char msg_mkdir_failed[] __asm__("s_08298990");
-extern const char msg_mkdir_end[] __asm__("s_082989a4");
-extern const char msg_start[] __asm__("s_082989bc");
-extern const char NV_FILE_FORMAT_SBC[] __asm__("s_082989e4");
-extern const char NV_FILE_FORMAT_MP3[] __asm__("s_082989f8");
-extern const char msg_configure_failed[] __asm__("s_08298a0c");
-extern const char msg_open_failed[] __asm__("s_08298a3c");
-extern const char msg_starting[] __asm__("s_08298a68");
-extern const char msg_start_failed[] __asm__("s_08298a78");
-extern const char msg_writing[] __asm__("s_08298aa4");
-extern const char msg_track_mutex[] __asm__("s_08298ad0");
-extern const char msg_encode_stop[] __asm__("s_08298ae8");
-extern const char msg_encode_stopped[] __asm__("s_08298afc");
-extern const char msg_file_mutex[] __asm__("s_08298b10");
-extern const char msg_on_file_begin[] __asm__("s_08298b28");
-extern const char msg_on_file_end[] __asm__("s_08298b54");
-extern const char msg_attach_failed[] __asm__("s_08298b7c");
-extern const char msg_suspend[] __asm__("s_08298b94");
-extern const char msg_suspend_end[] __asm__("s_08298ba4");
-extern const char msg_resume[] __asm__("s_08298bb8");
-extern const char msg_resume_init[] __asm__("s_08298bcc");
-extern const char msg_resume_end[] __asm__("s_08298bdc");
-extern char nv_device_vtable[] __asm__("d_0829bc64");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern const char nvaudio_encoder_8052418[] = "%.8s  (( %d )) OnError called with %d\n";
+extern const char nvaudio_encoder_mkdir[] = "%.8s  (( %d )) creating path for %s (%s)\n";
+extern const char nvaudio_encoder_mkdir_failed[] = "path create failed";
+extern const char nvaudio_encoder_mkdir_end[] = "path create succeeded";
+extern const char nvaudio_encoder_start[] = "%.8s  (( %d )) eFileFormat set to %s\n";
+extern const char nvaudio_encoder_nv_file_format_sbc[] = "NV_FILE_FORMAT_SBC";
+extern const char nvaudio_encoder_nv_file_format_mp3[] = "NV_FILE_FORMAT_MP3";
+extern const char nvaudio_encoder_configure_failed[] = "%.8s  (( %d )) *** Failed to configure encoder\n";
+extern const char nvaudio_encoder_open_failed[] = "%.8s  (( %d )) couldn't open output file %s";
+extern const char nvaudio_encoder_starting[] = "Endcode Start";
+extern const char nvaudio_encoder_start_failed[] = "%.8s  (( %d )) error returned is %X, %s\n";
+extern const char nvaudio_encoder_writing[] = "%.8s  (( %d )) Writing %d bytes to file\n";
+extern char nv_device_vtable[] __asm__("vt_DspMon");
 
 extern "C" {
 long time(long *t);
@@ -190,7 +179,7 @@ long long nv_player_position(struct nv_player *p) __asm__("FUN_080531ac");
 
 void nv_encoder_on_error(struct nv_encoder *e, int err)
 {
-    TRACE(0, msg_8052418, err);
+    TRACE(0, nvaudio_encoder_8052418, err);
 }
 
 int nv_mkdir_p(const char *path)
@@ -200,18 +189,18 @@ int nv_mkdir_p(const char *path)
 
     dup = strdup(path);
     p = dup + 1;
-    TRACE(0, msg_mkdir, dup, p);
+    TRACE(0, nvaudio_encoder_mkdir, dup, p);
     while ((p = nv_strchr(p, '/')) != 0) {
         *p = 0;
         if (access(dup, 0) != 0 && mkdir(dup, 0777) != 0) {
             free(dup);
-            TRACE(0, fmt_s, msg_mkdir_failed);
+            TRACE(0, fmt_s, nvaudio_encoder_mkdir_failed);
             return -1;
         }
         *p++ = '/';
     }
     free(dup);
-    TRACE(0, fmt_s, msg_mkdir_end);
+    TRACE(0, fmt_s, nvaudio_encoder_mkdir_end);
     return 0;
 }
 
@@ -222,25 +211,25 @@ int nv_encoder_start(struct nv_encoder *e, const char *path)
 
     enc_cfg_init(&c);
     c.format = e->tr->a.flags & 0x40 ? 36 : 1;
-    TRACE(0, msg_start, e->tr->a.flags & 0x40 ? NV_FILE_FORMAT_SBC : NV_FILE_FORMAT_MP3);
+    TRACE(0, nvaudio_encoder_start, e->tr->a.flags & 0x40 ? nvaudio_encoder_nv_file_format_sbc : nvaudio_encoder_nv_file_format_mp3);
     c.bitrate = 128000;
     c.channels = 4;
     c.x0c = 4;
     r = codec_get(e->ref)->configure(&c);
     if (nv_failed(r)) {
-        TRACE0(0, msg_configure_failed);
+        TRACE0(0, nvaudio_encoder_configure_failed);
         return r;
     }
     if (nv_mkdir_p(path) != 0 || (e->fd = open(path, 0x301, 0666)) < 0) {
-        TRACE(0, msg_open_failed, path);
+        TRACE(0, nvaudio_encoder_open_failed, path);
         return *__get_errno_ptr();
     }
     if (e->tr->a.flags & 0x4000)
         id3_write(e->fd, e->tr->tags);
-    TRACE(0, fmt_s, msg_starting);
+    TRACE(0, fmt_s, nvaudio_encoder_starting);
     r = codec_get(e->ref)->start();
     if (nv_failed(r)) {
-        TRACE(0, msg_start_failed, r, nv_strerror(r));
+        TRACE(0, nvaudio_encoder_start_failed, r, nv_strerror(r));
     }
     return r;
 }
@@ -250,16 +239,16 @@ void nv_encoder_on_buffer(struct nv_encoder *e, struct buffer *b)
     int n;
     int off = 0;
 
-    TRACE(0, msg_writing, b->len);
+    TRACE(0, nvaudio_encoder_writing, b->len);
     do {
         n = write(e->fd, b->data + off, b->len - off);
         if (n > 0)
             off += n;
         else if (n == 0 || (n == -1 && *__get_errno_ptr() != 11)) {
-            nv_lock(e->tr->mutex, msg_track_mutex, src_file, 883);
+            nv_lock(e->tr->mutex, "&iom_graph->event_mutex", src_file, 883);
             e->tr->a.flags |= 0x2000;
             iom_emit_event(e->tr->owner, 8, 0, 0);
-            nv_unlock(e->tr->mutex, msg_track_mutex);
+            nv_unlock(e->tr->mutex, "&iom_graph->event_mutex");
             break;
         }
     } while (b->len != off);
@@ -269,28 +258,28 @@ void nv_encoder_on_buffer(struct nv_encoder *e, struct buffer *b)
 
 void nv_encoder_stop(struct nv_encoder *e)
 {
-    TRACE(0, fmt_s, msg_encode_stop);
+    TRACE(0, fmt_s, "EncodeStopping()");
     codec_get(e->ref)->stop();
-    TRACE(0, fmt_s, msg_encode_stopped);
+    TRACE(0, fmt_s, "EncodeStopped...");
     close(e->fd);
     if (e->tr->a.flags & 0x800) {
         unlink(e->tr->a.path);
         e->tr->a.flags &= ~0x800;
     } else {
-        nv_lock(e->tr->file_mutex, msg_file_mutex, src_file, 904);
+        nv_lock(e->tr->file_mutex, "&iom_graph->gr_mutex", src_file, 904);
         e->tr->a.flags |= 0x8000;
-        nv_unlock(e->tr->file_mutex, msg_file_mutex);
+        nv_unlock(e->tr->file_mutex, "&iom_graph->gr_mutex");
     }
 }
 
 void nv_encoder_on_file_begin(struct nv_encoder *e)
 {
-    TRACE0(0, msg_on_file_begin);
+    TRACE0(0, "%.8s  (( %d )) CAudioEncoder::OnFileEnd\n");
 }
 
 void nv_encoder_on_file_end(struct nv_encoder *e)
 {
-    TRACE0(0, msg_on_file_end);
+    TRACE0(0, "%.8s  (( %d )) CAudioEncoder::OnEnd\n");
     nv_track_close(e->tr);
 }
 
@@ -304,7 +293,7 @@ void nv_device_init(struct nv_device *d)
     if (d->sink) {
         r = d->sink->attach(d);
         if (nv_failed(r)) {
-            TRACE(0, fmt_s, msg_attach_failed);
+            TRACE(0, fmt_s, "heal cb register failed");
         }
     }
 }
@@ -319,7 +308,7 @@ void nv_device_init2(struct nv_device *d)
     if (d->sink) {
         r = d->sink->attach(d);
         if (nv_failed(r)) {
-            TRACE(0, fmt_s, msg_attach_failed);
+            TRACE(0, fmt_s, "heal cb register failed");
         }
     }
 }
@@ -328,12 +317,12 @@ int nv_suspend(void *x)
 {
     nv_engine *e;
 
-    TRACE(0, fmt_s, msg_suspend);
+    TRACE(0, fmt_s, "OnHeartbeatStop");
     nv_dsp_set_busy();
     nv_players_stop();
     e = nv_engine_get();
     e->shutdown();
-    TRACE(0, fmt_s, msg_suspend_end);
+    TRACE(0, fmt_s, "/OnHeartbeatStop");
     return 0;
 }
 
@@ -341,11 +330,11 @@ int nv_resume(void *x)
 {
     nv_engine *e = nv_engine_get();
 
-    TRACE(0, fmt_s, msg_resume);
-    TRACE(0, fmt_s, msg_resume_init);
+    TRACE(0, fmt_s, "OnHeartbeatStart");
+    TRACE(0, fmt_s, "mixer->init()");
     e->init();
     nv_dsp_clear_busy();
-    TRACE(0, fmt_s, msg_resume_end);
+    TRACE(0, fmt_s, "/OnHeartbeatStart");
     return 0;
 }
 

@@ -13,10 +13,8 @@ template<> void ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) t
 template<> ustr::size_type ustr::_S_empty_rep_storage[4];
 
 int ustr_to_latin1(const ustr *u, std::string *s) __asm__("FUN_080b86c0");
-extern const char s_fmt_u[] __asm__("s_082a6d78");
-extern const char s_fmt_d[] __asm__("s_082a6d7c");
-extern const char s_fmt_f[] __asm__("s_082a6d80");
-extern const char s_fmt_lf[] __asm__("s_082a6d84");
+extern const char s_fmt_u[] __asm__("ustr_from_num_fmt_u");
+extern const char s_fmt_d[] __asm__("ustr_from_num_fmt_d");
 
 static inline bool nv_ok(int r) { return r >= 0; }
 
@@ -54,7 +52,7 @@ long nv_uni::to_float(float &v) const
 {
     std::string t;
     if (__builtin_expect(nv_ok(ustr_to_latin1(&s, &t)), 1)) {
-        if (sscanf(t.c_str(), s_fmt_f, &v) != 1)
+        if (sscanf(t.c_str(), "%f", &v) != 1)
             v = 0;
         return 0;
     }
@@ -65,7 +63,7 @@ long nv_uni::to_double(double &v) const
 {
     std::string t;
     if (__builtin_expect(nv_ok(ustr_to_latin1(&s, &t)), 1)) {
-        if (sscanf(t.c_str(), s_fmt_lf, &v) != 1)
+        if (sscanf(t.c_str(), "%lf", &v) != 1)
             v = 0;
         return 0;
     }

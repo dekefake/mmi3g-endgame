@@ -1,5 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZdaPv=0x08045984 _ZdlPv=0x08045420 */
+__asm__(".set vt_INvCss, _ZTV6INvCss + 8");
+__asm__(".set vt_CNvParseFileICallback, _ZTVN12CNvParseFile9ICallbackE + 8");
+__asm__(".set vt_CNvUdfICallback, _ZTVN6CNvUdf9ICallbackE + 8");
 struct nv_trace {
     int x0;
     int x4;
@@ -8,12 +11,12 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_mutex_obj __asm__("d_08380ee0");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
 extern char dvd_static_obj __asm__("FUN_0838136c");
-extern char vt_8c40 __asm__("d_082a8c40");
-extern char vt_8c2c __asm__("d_082a8c2c");
-extern char vt_8c18 __asm__("d_082a8c18");
+extern char vt_8c40 __asm__("vt_INvCss");
+extern char vt_8c2c __asm__("vt_CNvParseFileICallback");
+extern char vt_8c18 __asm__("vt_CNvUdfICallback");
 
 void _ZdaPv(void *p);
 void _ZdlPv(void *p);

@@ -66,7 +66,7 @@ struct NvTimeReq {
     long long time;
 };
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 int media_c_base_data(NvMedia *m, NvTimeReq *r) __asm__("FUN_0818f560");
 int sink_time(NvSink *s, int a, int b, int valid, int t) __asm__("FUN_08143a60");

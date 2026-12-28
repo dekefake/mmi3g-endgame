@@ -21,7 +21,7 @@ struct nvma_ops {
     void *pad0[8];
     int (*release)(void *dev, void *mem);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 struct nvma_rpc_dev {
     char pad0[36];

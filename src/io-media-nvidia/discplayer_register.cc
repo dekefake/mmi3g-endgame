@@ -2,9 +2,9 @@
 struct graph_funcs;
 struct ctrl_funcs;
 
-extern const struct graph_funcs discplayer_graph_funcs __asm__("d_082a0178");
-extern const struct graph_funcs dvdnav_graph_funcs __asm__("d_082a01b4");
-extern const struct ctrl_funcs dvdnav_ctrl_funcs __asm__("d_082a01e4");
+extern const struct graph_funcs discplayer_graph_funcs __asm__("dvdtrackplayer_class");
+extern const struct graph_funcs dvdnav_graph_funcs __asm__("dvdnavigator_class");
+extern const struct ctrl_funcs dvdnav_ctrl_funcs __asm__("dvd_ctrl_class");
 
 int graph_register(void *dll, const struct graph_funcs *funcs, void *cfg) __asm__("FUN_08078b00");
 int ctrl_register(void *dll, const struct ctrl_funcs *funcs, void *cfg) __asm__("FUN_08078800");

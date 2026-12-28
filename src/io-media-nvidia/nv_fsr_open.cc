@@ -7,19 +7,20 @@ static inline int gx_gthr_() { return &pthread_create != 0; }
 #include <string>
 #include <vector>
 #include <stdio.h>
+extern const char nv_fsr_open_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
 
 typedef std::basic_string<unsigned short> gx_ustr;
 template<> void gx_ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
 template<> gx_ustr::size_type gx_ustr::_S_empty_rep_storage[4];
 
 gx_ustr *gx_from_utf8(gx_ustr *s, const char *c) __asm__("FUN_080b7640");
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618");
 
-extern const char s_assert[] __asm__("s_082b9ac4");
-extern const char s_cdx_range[] __asm__("s_082b9b08");
-extern const char s_m_pt[] __asm__("s_082b9b28");
-extern const char s_nvptr_h[] __asm__("s_082b9b30");
+extern const char nv_fsr_open_assert[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char s_cdx_range[] __asm__("nv_cdda_demux_cont_vector_access_out_of");
+extern const char s_m_pt[] __asm__("nv_cdda_demux_cont_ptr_expr");
+extern const char s_nvptr_h[] __asm__("nv_cdda_demux_cont_ptr_file");
 #define NV_STDERR ((FILE *)0x08380678)
 
 struct cd_track {
@@ -68,7 +69,7 @@ template <class T> struct NvPtr {
     T *m_pT;
     T *operator->()
     {
-        (m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(NV_STDERR, nv_fsr_open_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
         return m_pT;
     }
     void Release()

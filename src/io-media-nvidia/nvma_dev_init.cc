@@ -47,7 +47,7 @@ struct nv_fifo_ops {
     void *pad28[4];
     int (*bind)(nvma_dev *d, int chid, int ctx);
 };
-extern nv_fifo_ops nv_fifo_ops_obj __asm__("d_082c5438");
+extern nv_fifo_ops nv_fifo_ops_obj __asm__("nv_fifo_ops_obj");
 
 void nv_fifo_wait(nv_fifo *f, int n) __asm__("FUN_081518e0");
 nv_fifo *nv_fifo_open(nvma_dev *dev, int size) __asm__("FUN_0814b2c0");

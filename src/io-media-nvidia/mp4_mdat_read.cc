@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: s_082bc280=0x082bc280 */
+/* asmtree-syms: "data"=0x082bc280 */
 typedef unsigned u32;
 typedef unsigned char u8;
 typedef unsigned long long u64;
@@ -39,7 +39,6 @@ struct Mp4MdatAtom : Mp4Atom {
 
 
 
-extern const char s_082bc280[] __asm__("s_082bc280");
 
 void *mp4_malloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -62,7 +61,7 @@ int gr_mdat_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
         err = -3;
         goto bail;
     }
-    err = is->read_data(is, bytes_to_read, self->data, s_082bc280);
+    err = is->read_data(is, bytes_to_read, self->data, "data");
     if (err)
         goto bail;
     self->bytes_read += bytes_to_read;

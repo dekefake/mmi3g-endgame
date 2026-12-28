@@ -11,8 +11,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void ipc_trace_tcf(void) __asm__("FUN_08112540");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
@@ -33,8 +33,7 @@ static inline nv_trace *nv_trace_get(void)
 }
 
 extern const char s_ipc_name[] __asm__("s_082b1708");
-extern const char s_fmt_s[] __asm__("s_082b1714");
-extern const char s_source_count[] __asm__("s_082b19e8");
+extern const char s_fmt_s[] __asm__("nv_ipc_capture_fmt_s");
 
 struct NvObj;
 struct NvObjVt {
@@ -181,15 +180,6 @@ struct NvIpcCap {
     int LayerRelease(void *in, int *res) __asm__("FUN_08111640");
     int SetParams(NvIpcIn *p) __asm__("FUN_08111e40");
 };
-extern const char s_releasing_layer[] __asm__("s_082b1950");
-extern const char s_layer_release_fmt[] __asm__("s_082b1968");
-extern const char s_layer_disconnect[] __asm__("s_082b19a4");
-extern const char s_releasing_unit[] __asm__("s_082b19c8");
-extern const char s_enabling[] __asm__("s_082b1a0c");
-extern const char s_enable_fmt[] __asm__("s_082b1a24");
-extern const char s_err_no_unit[] __asm__("s_082b1a3c");
-extern const char s_err_no_layer[] __asm__("s_082b1a8c");
-extern const char s_disabling[] __asm__("s_082b1ac8");
 
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 int ipc_layer_release(long h1, long h2, int id) __asm__("FUN_08147760");
@@ -206,8 +196,8 @@ int NvIpcCap:: LayerRelease(void *in, int *res)
     NvIpcLayerReq *req = (NvIpcLayerReq *)in;
     Notify(10);
     *res = 0;
-    nv_trace_print(nv_trace_get(), 3, s_fmt_s, s_releasing_layer);
-    nv_trace_nop(nv_trace_get(), 3, s_layer_release_fmt, req->dev, req->disp, req->layer);
+    nv_trace_print(nv_trace_get(), 3, s_fmt_s, "NEDL: Releasing Layer\n");
+    nv_trace_nop(nv_trace_get(), 3, "OnIpcLayerRelease : Device = %d, Display = %d, Layer = %d\n", req->dev, req->disp, req->layer);
     NvIpcBlk *b = &blk;
     if (b->has_b) {
         b->b->vt->stop(b->b);
@@ -216,7 +206,7 @@ int NvIpcCap:: LayerRelease(void *in, int *res)
     NvIpcSt *s = &st;
     if (s->layer_on) {
         s->layer_on = 0;
-        nv_trace_nop(nv_trace_get(), 3, s_layer_disconnect);
+        nv_trace_nop(nv_trace_get(), 3, "Releasing and disconnecting Layer\n");
         b->layer->vt->lock(b->layer);
         *res = ipc_layer_release(s->h1, s->h2, ps.id);
         *res = ipc_layer_disconnect(s->h1, s->h2);
@@ -232,7 +222,7 @@ int NvIpcCap:: ReleaseCaptureUnit(void *in, int *res)
 {
     Notify(4);
     *res = 0;
-    nv_trace_print(nv_trace_get(), 3, s_fmt_s, s_releasing_unit);
+    nv_trace_print(nv_trace_get(), 3, s_fmt_s, "NEDL: Releasing Capture Unit\n");
     NvIpcBlk *b = &blk;
     if (b->has_b) {
         b->b->vt->stop(b->b);
@@ -245,7 +235,7 @@ int NvIpcCap:: ReleaseCaptureUnit(void *in, int *res)
     NvIpcSt *s = &st;
     if (s->layer_on) {
         s->layer_on = 0;
-        nv_trace_nop(nv_trace_get(), 3, s_layer_disconnect);
+        nv_trace_nop(nv_trace_get(), 3, "Releasing and disconnecting Layer\n");
         b->layer->vt->lock(b->layer);
         *res = ipc_layer_release(s->h1, s->h2, ps.id);
         *res = ipc_layer_disconnect(s->h1, s->h2);
@@ -261,7 +251,7 @@ int NvIpcCap:: GetSourceCount(void *in, int *res)
 {
 
     res[0] = 0;
-    nv_trace_nop(nv_trace_get(), 3, s_source_count);
+    nv_trace_nop(nv_trace_get(), 3, "OnIpcGetCaptureUnitSourceCount \n");
     res[1] = 2;
     return 0;
 }
@@ -270,15 +260,15 @@ int NvIpcCap:: CaptureEnable(void *in, int *res)
 {
     Notify(5);
     *res = 0;
-    nv_trace_print(nv_trace_get(), 3, s_fmt_s, s_enabling);
-    nv_trace_nop(nv_trace_get(), 3, s_enable_fmt);
+    nv_trace_print(nv_trace_get(), 3, s_fmt_s, "NEDL: Enabling Capture\n");
+    nv_trace_nop(nv_trace_get(), 3, "OnIpcCaptureEnable \n");
     NvIpcBlk *b = &blk;
     if (!b->has_a) {
-        nv_trace_print(nv_trace_get(), 1, s_err_no_unit);
+        nv_trace_print(nv_trace_get(), 1, "***ERROR: CaptureUnitAcquire must have been called before enabling capture!\n");
         return 0;
     }
     if (!st.layer_on) {
-        nv_trace_print(nv_trace_get(), 1, s_err_no_layer);
+        nv_trace_print(nv_trace_get(), 1, "***ERROR: Layer must be connected before enabling capture!\n");
         return 0;
     }
     if (!b->has_b) {
@@ -294,7 +284,7 @@ int NvIpcCap:: CaptureDisable(void *in, int *res)
 {
     Notify(6);
     *res = 0;
-    nv_trace_print(nv_trace_get(), 3, s_fmt_s, s_disabling);
+    nv_trace_print(nv_trace_get(), 3, s_fmt_s, "NEDL: Disabling Capture\n");
     NvIpcBlk *b = &blk;
     if (b->has_b) {
         b->b->vt->stop(b->b);

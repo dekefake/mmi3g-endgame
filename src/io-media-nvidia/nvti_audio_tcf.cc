@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-extern char nvti_audio_static __asm__("d_083823b0");
+extern char nvti_audio_static __asm__("fk_static_obj_inst");
 extern "C" void nvti_audio_static_dtor_fn(void *p);
 
 void nvti_audio_tcf(void) __asm__("FUN_0817b600");

@@ -1,6 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZdlPv=0x08045420 */
-extern void *gg_vt_iface[] __asm__("d_082b2d90");
+__asm__(".set vt_NvmDvdIUop, _ZTVN6NvmDvd4IUopE + 8");
+extern void *gg_vt_iface[] __asm__("vt_NvmDvdIUop");
 
 struct gg_hmsf {
     unsigned char h;

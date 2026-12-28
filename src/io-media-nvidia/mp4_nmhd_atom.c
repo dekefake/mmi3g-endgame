@@ -41,7 +41,6 @@ typedef struct gs_Nmhd {
     u32 flags;
 } gs_Nmhd;
 
-extern const char s_082bc2b0[] __asm__("s_082bc2b0");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(gs_Atom *a) __asm__("FUN_081365c0");
@@ -65,7 +64,7 @@ int mp4_create_nmhd_atom(gs_Nmhd **outAtom)
     if (err)
         goto bail;
     self->type = 0x6e6d6864;
-    self->name = s_082bc2b0;
+    self->name = "mpeg media header";
     self->create_from = gs_nmhd_read;
     self->destroy = gs_nmhd_destroy;
     self->calc_size = gs_nmhd_calc_size;

@@ -11,8 +11,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void hc_trace_tcf(void) __asm__("FUN_0824ae00");
@@ -32,7 +32,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_exiting[] __asm__("s_082bf480");
 
 struct NvNetFileCacheCmdBlock {
     int cmd;
@@ -73,6 +72,6 @@ int CNvFileReadCacheAsync::ThreadFunc()
         if (r)
             break;
     }
-    nv_trace_nop(nv_trace_get(), 3, s_exiting);
+    nv_trace_nop(nv_trace_get(), 3, "CNvFileReadCacheAsync::ThreadFunc Exiting\n");
     return 0;
 }

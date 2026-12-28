@@ -8,8 +8,8 @@ struct fp2_trace {
     char *buf;
 };
 
-extern fp2_trace fp2_trace_obj __asm__("d_083807ac");
-extern char fp2_mutex_obj __asm__("d_08380ee0");
+extern fp2_trace fp2_trace_obj __asm__("nv_trace_obj");
+extern char fp2_mutex_obj __asm__("nv_mutex_obj");
 
 extern "C" void _ZdaPv(void *p);
 void fp2_mutex_destroy(void *m) __asm__("FUN_08165400");

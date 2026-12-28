@@ -48,7 +48,7 @@ struct Route {
     int val;
 };
 
-extern Route amixer_routes[5] __asm__("d_082c52e8");
+extern Route amixer_routes[5] __asm__("amixer_routes");
 
 extern const char s_no_ctx[] __asm__("s_082b4234");
 extern const char s_init_failed[] __asm__("s_082b4254");
@@ -61,7 +61,6 @@ extern const char s_delay_failed[] __asm__("s_082b42ec");
 extern const char s_dtcp_failed[] __asm__("s_082b4308");
 extern const char s_chconf_failed[] __asm__("s_082b4320");
 extern const char s_sad_failed[] __asm__("s_082b4348");
-extern const char s_unload_failed[] __asm__("s_082b4368");
 
 int dsp_mem_alloc(int h, int ch) __asm__("FUN_08159000");
 void dsp_mem_attach(Dsp *d, int mem) __asm__("FUN_081598a0");
@@ -77,7 +76,7 @@ int amixer_unload(Dsp *d, AMixer **pm) __asm__("FUN_08147260");
 int amixer_unload(Dsp *d, AMixer **pm)
 {
     if (__builtin_expect(amixer_msg(d, *pm, 0x4000, 1, 0, 0) < 0, 0)) {
-        puts(s_unload_failed);
+        puts(" AMixerUnload Failed. ");
         return -1;
     }
     dsp_mem_unmap(d->h, d->ch, (*pm)->ctx);

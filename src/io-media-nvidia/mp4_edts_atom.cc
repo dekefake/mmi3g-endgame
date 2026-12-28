@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: s_082b3278=0x082b3278 */
+/* asmtree-syms: "edit"=0x082b3278 */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -35,7 +35,6 @@ struct Mp4EditAtom : Mp4Atom {
     Mp4Atom *edit_list;
 };
 
-extern const char s_082b3278[] __asm__("s_082b3278");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -71,7 +70,7 @@ int mp4_create_edts_atom(Mp4EditAtom **outAtom)
         goto bail;
     }
     self->type = 0x65647473;
-    self->name = s_082b3278;
+    self->name = "edit";
     self->create_from = edts_read;
     self->destroy = edts_destroy;
     self->add_atom = edts_add_atom;

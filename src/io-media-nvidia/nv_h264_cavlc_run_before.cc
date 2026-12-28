@@ -65,7 +65,7 @@ struct fz_cctx {
     }
 };
 
-extern const char *const fz_rb_codes[7][7] __asm__("d_08378240");
+extern const char *const fz_rb_codes[7][7] __asm__("fz_rb_codes");
 
 struct fz_cparser {
     char pad0[68];

@@ -23,8 +23,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nvti_atapi_trace_tcf(void) __asm__("FUN_0817e080");
@@ -44,8 +44,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_atapi_decrypt_method_failed[] __asm__("s_082b79e4");
-extern const char s_atapi_decrypt_key_failed[] __asm__("s_082b7a1c");
 extern const char s_atapi_decrypt_disable_failed[] __asm__("s_082b7a50");
 extern const char s_atapi_clk_stop[] __asm__("s_082b7a88");
 extern const char s_atapi_open_retry[] __asm__("s_082b7aa0");
@@ -85,13 +83,13 @@ int NvtiAtapiQnx::SetKey(const unsigned char *key)
     k.data[4] = key[0];
     int r = devctl(fd, 0x81040ffe, &k, sizeof k, 0);
     if (__builtin_expect(r != 0, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_atapi_decrypt_key_failed, r);
+        nv_trace_print(nv_trace_get(), 1, "QNX DCMD_HB_DECRYPT_KEY devctl failed error = %d\n", r);
         return 0x8000000b;
     }
     int method = 1;
     r = devctl(fd, 0x80040ffd, &method, sizeof method, 0);
     if (r != 0) {
-        nv_trace_print(nv_trace_get(), 1, s_atapi_decrypt_method_failed, r);
+        nv_trace_print(nv_trace_get(), 1, "QNX DCMD_HB_DECRYPT_METHOD devctl failed error = %d\n", r);
         Reset();
         return 0x8000000b;
     }

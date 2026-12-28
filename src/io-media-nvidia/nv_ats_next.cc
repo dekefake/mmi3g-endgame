@@ -11,8 +11,8 @@ struct gp_trace {
     char *buf;
 };
 
-extern gp_trace gp_trace_obj __asm__("d_083807ac");
-extern char gp_trace_guard __asm__("d_0838079c");
+extern gp_trace gp_trace_obj __asm__("nv_trace_obj");
+extern char gp_trace_guard __asm__("nv_trace_guard");
 
 void gp_trace_nop(gp_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void gp_trace_tcf(void) __asm__("FUN_08216b00");
@@ -32,7 +32,6 @@ static inline gp_trace *gp_trace_get(void)
     return &gp_trace_obj;
 }
 
-extern const char s_gp_sched[] __asm__("s_082bbf24");
 
 struct gp_pgc;
 
@@ -97,6 +96,6 @@ int gp_ats::Next()
     if (prog < gp_pgc_nprogs(pgc))
         return Continue(prog + 1);
     unsigned int t = gp_pgc_start(pgc, prog) + gp_pgc_play(pgc, prog) - gp_pgc_pause(pgc, prog);
-    gp_trace_nop(gp_trace_get(), 3, s_gp_sched, t, t / 5400000, t % 5400000 / 90000);
+    gp_trace_nop(gp_trace_get(), 3, "Scheduling next ATT at Ptm = 0x%8.8X (%d:%2.2d)\n", t, t / 5400000, t % 5400000 / 90000);
     return gp_stream_sched(dvd()->stream(), 0, t);
 }

@@ -1,0 +1,16 @@
+#ifndef DECODE_C_CLASS_H
+#define DECODE_C_CLASS_H
+#pragma interface
+
+#include "class_scopes.h"
+#include "h264dec_deblock_callbacks_class.h"
+
+struct decode_c : INvH264decDeblockCallbacks {
+    virtual void CbNop() __asm__("FUN_081e8200");
+    virtual void ReleaseRef() __asm__("FUN_081e81c0");
+    virtual void CDtor1() __asm__("FUN_081e84c0");
+    virtual void CDtor0() __asm__("FUN_081e84e0");
+    virtual void DecNref() __asm__("FUN_081e8220");
+};
+
+#endif

@@ -1,9 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -linkonce=_ZN22CNvNetFileCloseCommandD1Ev,_ZN22CNvNetFileCloseCommandD0Ev,_ZN22CNvNetFileFlushCommandD1Ev,_ZN22CNvNetFileFlushCommandD0Ev,_ZN16INvNetFilePacketD1Ev,_ZN16INvNetFilePacketD0Ev */
 /* asmtree-syms: _ZdlPv=0x08045420 */
-__asm__(".set _ZTV16INvNetFilePacket, 0x082c2358 - 8");
-__asm__(".set _ZTV22CNvNetFileBasicCommand, 0x082c210c - 8");
-__asm__(".set _ZTV22CNvNetFileCloseCommand, 0x082c2128 - 8");
-__asm__(".set _ZTV22CNvNetFileFlushCommand, 0x082c202c - 8");
 __asm__(".global FUN_08284ec0\n.set FUN_08284ec0, _ZN22CNvNetFileCloseCommandD1Ev");
 __asm__(".global FUN_08284ee0\n.set FUN_08284ee0, _ZN22CNvNetFileCloseCommandD0Ev");
 __asm__(".global FUN_08284f20\n.set FUN_08284f20, _ZN22CNvNetFileFlushCommandD1Ev");

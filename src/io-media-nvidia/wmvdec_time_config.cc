@@ -8,8 +8,8 @@ struct nv_trace {
     union { char *buf; int buf_raw; };
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);
@@ -18,7 +18,6 @@ extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 void wmvdec_trace_tcf(void) __asm__("FUN_080d4920");
 int nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_packet_too_large[] __asm__("s_082aad5c");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -107,7 +106,7 @@ struct NvFmtReq {
     NvFmtSize size;
 };
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 
@@ -155,7 +154,7 @@ int wmvdec_set_time(NvMedia *m, NvTimeReq *r)
                 memcpy(p->buf + p->len, r->data, r->size);
                 sink_time(p->sink, p->buf, p->len + r->size, valid, t);
             } else {
-                nv_trace_print(nv_trace_get(), 1, s_packet_too_large);
+                nv_trace_print(nv_trace_get(), 1, "*** WMV packet too large (needs fixing)!\n");
             }
             wmvdec_free_buf(m);
         } else {

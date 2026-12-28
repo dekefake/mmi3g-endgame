@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: memset=0x08045954 _ZdlPv=0x08045420 */
+__asm__(".set vt_CNvTransportSectionFilter, _ZTV25CNvTransportSectionFilter + 8");
 extern "C" void *memset(void *, int, unsigned) throw();
 void operator delete(void *p) throw();
 
@@ -25,7 +26,7 @@ CNvTransportSectionFilter::CNvTransportSectionFilter(void *cb)
     memset(buf, 0, sizeof(buf));
 }
 
-extern char ft_tsf_vt __asm__("d_082b9e48");
+extern char ft_tsf_vt __asm__("vt_CNvTransportSectionFilter");
 
 struct ft_tsf {
     void *vt;
@@ -51,6 +52,5 @@ void ft_tsf_dtor0(ft_tsf *p)
 }
 
 __asm__(".set _ZN6CNvCrcC1Eijjiii, FUN_0824b700\n"
-        ".set _ZTV25CNvTransportSectionFilter, d_082b9e40\n"
         ".global FUN_081a5ec0\n.set FUN_081a5ec0, _ZN25CNvTransportSectionFilterC2EPv\n"
         ".global FUN_081a5f40\n.set FUN_081a5f40, _ZN25CNvTransportSectionFilterC1EPv");

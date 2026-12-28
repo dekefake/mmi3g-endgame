@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueIP9nedl_qcmdEC1Ej=FUN_080a16e0,_ZN8hc_QueueIP9nedl_qcmdED1Ev=FUN_080a1840,_ZN8hc_QueueI9nedl_qmsgEC1Ej=FUN_080a1980,_ZN8hc_QueueI9nedl_qmsgED1Ev=FUN_080a1b00,_ZN8hc_QueueI8nedl_qevED1Ev=FUN_080a1c40 -lsda=FUN_080a16e0=d_0837a9b0,FUN_080a1840=d_0837a9ba,FUN_080a1980=d_0837a9c2,FUN_080a1b00=d_0837a9cc,FUN_080a1c40=d_0837a9d4 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueIP9nedl_qcmdEC1Ej=FUN_080a16e0,_ZN8hc_QueueIP9nedl_qcmdED1Ev=FUN_080a1840,_ZN8hc_QueueI9nedl_qmsgEC1Ej=FUN_080a1980,_ZN8hc_QueueI9nedl_qmsgED1Ev=FUN_080a1b00,_ZN8hc_QueueI8nedl_qevED1Ev=FUN_080a1c40 -lsda=FUN_080a16e0=0837a9b0,FUN_080a1840=0837a9ba,FUN_080a1980=0837a9c2,FUN_080a1b00=0837a9cc,FUN_080a1c40=0837a9d4 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc _ZdaPv=0x08045984 */
 
 struct hc_Mutex {

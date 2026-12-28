@@ -1,20 +1,11 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 */
-__asm__("_ZTV6gs_Spu = 0x082b9198");
+__asm__(".set _ZTV6gs_Spu, _ZTV16CMediaSubPicture");
 __asm__(".set _ZN6CMediaC2EiPKci, FUN_080e0740");
 __asm__(".set _ZN6CMediaD2Ev, FUN_080e0c80");
 __asm__(".set _ZN8gs_MutexC1Ev, FUN_08165320");
 __asm__(".set _ZN8gs_MutexD1Ev, FUN_08165400");
 
-extern const char s_cmedia_sp[] __asm__("s_082b9260");
-extern const char s_spdec[] __asm__("s_082b9274");
-extern const char s_open[] __asm__("s_082b927c");
-extern const char s_close[] __asm__("s_082b9284");
-extern const char s_abort[] __asm__("s_082b928c");
-#define s_end ((const char *)0x082b9294)
-extern const char s_decode[] __asm__("s_082b9298");
-extern const char s_configure[] __asm__("s_082b92a0");
-extern const char s_waitcmd[] __asm__("s_082b92ac");
 
 int NvThreadPriority(int p) throw();
 __asm__(".set _Z16NvThreadPriorityi, FUN_080a2900");
@@ -145,21 +136,21 @@ __asm__(".global FUN_081925c0\n.set FUN_081925c0, _ZN6gs_SpuC2Ev\n"
         ".global FUN_081928e0\n.set FUN_081928e0, _ZN6gs_SpuC1Ev");
 
 gs_Spu::gs_Spu()
-    : CMedia(0x100, s_cmedia_sp, NvThreadPriority(3)), bc4(0), sink(gs_sink_get()), x4f8(0), x500(-1), x51c(0),
+    : CMedia(0x100, "CMediaSubPicture", NvThreadPriority(3)), bc4(0), sink(gs_sink_get()), x4f8(0), x500(-1), x51c(0),
       x524(0), x528(0), x52c(0)
 {
     trc.t = nv_profiler();
     trc.ctx = -1;
     if (trc.t) {
-        if (NV_SUCCEEDED(trc.t->Create(s_spdec, &trc.ctx))) {
+        if (NV_SUCCEEDED(trc.t->Create("SPDec", &trc.ctx))) {
             trc.t->SetCount(trc.ctx, 7);
-            trc.t->SetName(trc.ctx, 0, s_open);
-            trc.t->SetName(trc.ctx, 1, s_close);
-            trc.t->SetName(trc.ctx, 2, s_abort);
-            trc.t->SetName(trc.ctx, 3, s_end);
-            trc.t->SetName(trc.ctx, 4, s_decode);
-            trc.t->SetName(trc.ctx, 5, s_configure);
-            trc.t->SetName(trc.ctx, 6, s_waitcmd);
+            trc.t->SetName(trc.ctx, 0, "Open");
+            trc.t->SetName(trc.ctx, 1, "Close");
+            trc.t->SetName(trc.ctx, 2, "Abort");
+            trc.t->SetName(trc.ctx, 3, "End");
+            trc.t->SetName(trc.ctx, 4, "Decode");
+            trc.t->SetName(trc.ctx, 5, "Configure");
+            trc.t->SetName(trc.ctx, 6, "WaitForCommand");
             trc.t->Enable(trc.ctx, 6);
         }
     }

@@ -27,7 +27,6 @@ CImplSeiVui::~CImplSeiVui()
     }
 }
 
-__asm__(".set _ZTV11CImplSeiVui, d_082bfa50\n\t.set _ZTV8CSeiVuiI, d_082bface + 2");
 extern "C" void FUN_08256a00(void) __attribute__((alias("_ZN11CImplSeiVuiD2Ev")));
 extern "C" void FUN_08256a80(void) __attribute__((alias("_ZN11CImplSeiVuiD1Ev")));
 extern "C" void FUN_08256b00(void) __attribute__((alias("_ZN11CImplSeiVuiD0Ev")));

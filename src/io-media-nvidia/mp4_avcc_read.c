@@ -59,8 +59,6 @@ typedef struct Mp4AvcCAtom {
     u8 **pps;
 } Mp4AvcCAtom;
 
-extern const char s_082b33f0[] __asm__("s_082b33f0");
-extern const char s_082b3408[] __asm__("s_082b3408");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 
@@ -125,7 +123,7 @@ int avcc_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
                 err = -3;
                 goto bail;
             }
-            err = is->read_data(is, self->sps_len[i], (char *)self->sps[i], s_082b3408);
+            err = is->read_data(is, self->sps_len[i], (char *)self->sps[i], "AvcConfig seq NAL unit");
             if (err)
                 goto bail;
             self->bytes_read += self->sps_len[i];
@@ -150,7 +148,7 @@ int avcc_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
                 err = -3;
                 goto bail;
             }
-            err = is->read_data(is, self->pps_len[i], (char *)self->pps[i], s_082b33f0);
+            err = is->read_data(is, self->pps_len[i], (char *)self->pps[i], "AvcConfig pic NAL unit");
             if (err)
                 goto bail;
             self->bytes_read += self->pps_len[i];

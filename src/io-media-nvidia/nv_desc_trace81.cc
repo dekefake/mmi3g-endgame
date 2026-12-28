@@ -1,5 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c */
+extern "C" int pthread_create(...);
+extern int (*const nv_desc_trace81_gthread_ptr)(...) = pthread_create;
 extern "C" int atexit(void (*f)(void));
 extern "C" void *_Znaj(unsigned int n);
 
@@ -11,8 +13,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void ft_ts_trace_tcf(void) __asm__("FUN_081c0220");
@@ -32,7 +34,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_fu_tag81[] __asm__("s_082ba080");
 
 class CNvDescriptor;
 
@@ -42,6 +43,6 @@ struct CNvDescriptorParser {
 
 int CNvDescriptorParser::OnTag81(CNvDescriptor *d)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_fu_tag81);
+    nv_trace_nop(nv_trace_get(), 3, "Attention! unimplemented mosaic descriptor found\n");
     return 0;
 }

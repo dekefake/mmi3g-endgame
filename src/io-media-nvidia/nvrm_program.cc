@@ -2,7 +2,6 @@
 /* asmtree-syms: devctl=0x08045690 memcpy=0x0804524c */
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" int devctl(int fd, int cmd, void *data, int n, int *info);
-extern const char s_program[] __asm__("s_082b4e54");
 
 struct nvrm_client {
     int id;
@@ -32,8 +31,12 @@ struct nvrm_mode_args {
     unsigned int clock;
 };
 
-extern nvrm_client *nvrm_clients __asm__("d_08382248");
-extern const unsigned short nvrm_program_params[] __asm__("d_08374f32");
+extern nvrm_client *nvrm_clients __asm__("nv_clidevs");
+unsigned short nvrm_program_params[67] = {
+    2, 16, 0, 3, 40, 0, 17, 124, 0, 5, 12, 0, 9, 104, 0, 4, 28, 0, 6, 8, 0, 7, 28, 0, 208, 8, 0,
+    209, 8, 0, 210, 8, 0, 211, 8, 0, 8, 24, 88, 10, 20, 0, 11, 36, 0, 1, 112, 0, 16, 116, 0, 12,
+    24, 0, 13, 28, 0, 14, 4104, 0, 15, 12, 0, 0, 0, 0, 0
+};
 
 int getExtraParamSize(const char *name, unsigned int sub, const unsigned short *t, int *extra) __asm__("FUN_0815bd00");
 
@@ -68,7 +71,7 @@ int nvrm_program(int id, int dev, unsigned int cmd, void *p)
     q.id = id;
     q.dev = dev;
     q.cmd = cmd;
-    unsigned int size = getExtraParamSize(s_program, cmd, nvrm_program_params, &extra);
+    unsigned int size = getExtraParamSize("PROGRAM", cmd, nvrm_program_params, &extra);
     if (size > sizeof q.data)
         return 5;
     nvrm_client *c = nvrm_find(id, dev);

@@ -2,6 +2,7 @@
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c _ZNSs4_Rep11_S_terminalE=0x08380540 _ZnwjRKSt9nothrow_t=0x08045d08 _ZdlPvRKSt9nothrow_t=0x08045c9c _ZSt7nothrow=0x083806d0 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZN21CNvDspDecoderInstanceC1EPv=0x08143a00 */
 #include <string>
 #include <new>
+extern const char nvvid_base_open_empty[] = "";
 
 struct fp_trace {
     int x0;
@@ -11,8 +12,8 @@ struct fp_trace {
     char *buf;
 };
 
-extern fp_trace fp_trace_obj __asm__("d_083807ac");
-extern char fp_trace_guard __asm__("d_0838079c");
+extern fp_trace fp_trace_obj __asm__("nv_trace_obj");
+extern char fp_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void fp_dec_trace_tcf(void) __asm__("FUN_080d3d00");
@@ -42,10 +43,6 @@ static inline fp_trace *fp_trace_get(void)
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 
-extern const char fp_s_boot[] __asm__("s_082aa92c");
-extern const char fp_s_reopen[] __asm__("s_082aa944");
-extern const char fp_s_load[] __asm__("s_082aa970");
-extern const char fp_s_inst[] __asm__("s_082aa98c");
 
 struct FpNotify;
 struct FpNotifyVt {
@@ -106,11 +103,11 @@ int fp_dec_open(FpMedia *const m, int cfg)
     m->priv.dsp = fp_dsp_get();
     err = fp_dsp_boot(m->priv.dsp);
     if (NV_FAILED(err)) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_boot);
+        fp_trace_print(fp_trace_get(), 1, "*** Unable to boot DSP\n");
         return err;
     }
     if (m->priv.sink) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_reopen);
+        fp_trace_print(fp_trace_get(), 1, "*** Trying to open codec without closing!\n");
         m->priv.sink->Stop();
         m->priv.sink->Close();
         delete m->priv.sink;
@@ -118,12 +115,12 @@ int fp_dec_open(FpMedia *const m, int cfg)
     }
     m->priv.sink = new (std::nothrow) FpSink(m->priv.dsp);
     if (__builtin_expect(!m->priv.sink, 0)) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_inst);
+        fp_trace_print(fp_trace_get(), 1, "*** Unable to instantiate decoder instance\n");
         return 0x80000010;
     }
     err = m->priv.sink->Load(m->priv.open_name.c_str(), 0, cfg);
     if (NV_FAILED(err)) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_load);
+        fp_trace_print(fp_trace_get(), 1, "*** Unable to load codec\n");
         return err;
     }
     return 0;

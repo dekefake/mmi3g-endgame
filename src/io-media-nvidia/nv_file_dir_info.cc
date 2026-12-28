@@ -9,9 +9,9 @@ static inline int gx_gthr_() { return &pthread_create != 0; }
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
 #define fr_stderr ((void *)0x08380678)
-extern const char fr_s_assert[] __asm__("s_082b9604");
-extern const char fr_s_nvptr[] __asm__("s_082b9624");
-extern const char fr_s_pt[] __asm__("s_082b95fc");
+extern const char fr_s_assert[] __asm__("nv_file_dir_set_root_fr_s_assert");
+extern const char fr_s_nvptr[] __asm__("nv_file_dir_set_root_fr_s_nvptr");
+extern const char fr_s_pt[] __asm__("nv_file_dir_set_root_fr_s_pt");
 
 static inline bool nv_failed(int r) { return r < 0; }
 
@@ -43,7 +43,7 @@ template<class T> struct NvPtr {
 typedef std::basic_string<unsigned short> FrWString;
 template<> void FrWString::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
 template<> FrWString::size_type FrWString::_S_empty_rep_storage[4];
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618");
 
 struct FrFileInfo {

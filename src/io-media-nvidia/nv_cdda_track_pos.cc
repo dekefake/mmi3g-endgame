@@ -8,8 +8,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 int atexit(void (*fn)(void));
@@ -19,10 +19,7 @@ void *_Znaj(unsigned int n);
 void nv_cdda_trace_tcf(void) __asm__("FUN_0810d980");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_not_cfg[] __asm__("s_082b113c");
-extern const char s_bad_pos[] __asm__("s_082b1224");
-extern const char s_range[] __asm__("s_082b1248");
-extern const char s_pos_fail[] __asm__("s_082b1268");
+extern const char s_not_cfg[] __asm__("nv_cdda_get_toc_not_cfg");
 
 namespace std {
 void __throw_out_of_range(const char *s);
@@ -102,7 +99,7 @@ struct NvTocVec {
     void range_check(unsigned n) const
     {
         if (n >= size())
-            std::__throw_out_of_range(s_range);
+            std::__throw_out_of_range("vector [] access out of range");
     }
     long long &at(unsigned n)
     {
@@ -137,12 +134,12 @@ int NvCdda:: seek_pos(long long t)
         return 0x8000000a;
     }
     if (t < 0 || t >= lens.at(cur)) {
-        nv_trace_print(nv_trace_get(), 1, s_bad_pos);
+        nv_trace_print(nv_trace_get(), 1, "*** Cdda: Invalid track position!\n");
         return 0x8000000f;
     }
     int hr = seek(t + starts.at(cur), 0);
     if (__builtin_expect(hr < 0, 1)) {
-        nv_trace_print(nv_trace_get(), 1, s_pos_fail);
+        nv_trace_print(nv_trace_get(), 1, "*** Cdda: Failed to set track position!\n");
         return hr;
     }
     return 0;

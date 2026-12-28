@@ -16,7 +16,7 @@ struct dbg {
     else \
         DBG->verbose = DBG->verbose
 
-#define NV_ASSERT(c, s, l) if (c) {} else (void)(fprintf(_Stderr, nv_assert_fmt, src_file, l, s) && --*(volatile int *)0)
+#define NV_ASSERT(c, s, l) if (c) {} else (void)(fprintf(_Stderr, "%s:%d: NV_ASSERT failed: %s\n", src_file, l, s) && --*(volatile int *)0)
 
 struct nv_props {
     int x0;
@@ -42,17 +42,10 @@ struct render_mgr {
     virtual int Start();
 };
 
-extern const char fmt_str[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_init_in[] __asm__("s_082998b0");
-extern const char msg_get_mgr[] __asm__("s_082998d0");
-extern const char nv_assert_fmt[] __asm__("s_0829990c");
-extern const char expr_succeeded[] __asm__("s_0829992c");
-extern const char msg_mgr_init[] __asm__("s_0829993c");
-extern const char msg_mgr_open[] __asm__("s_08299960");
-extern const char msg_init_out[] __asm__("s_08299978");
-extern struct render_mgr *render_mgr __asm__("d_083806f4");
-extern int render_users __asm__("d_083807c8");
+extern const char fmt_str[] __asm__("nvaudio_id3_fmt_s");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern struct render_mgr *render_mgr __asm__("render_mgr");
+extern int render_users __asm__("render_users");
 
 extern "C" {
 namespace std {
@@ -74,11 +67,11 @@ void nv_global_init(void)
 {
     int er;
 
-    TRACE(fmt_str, msg_init_in);
+    TRACE(fmt_str, "nvidia_render_manager_init: IN");
     if (++render_users == 1) {
-        TRACE(fmt_str, msg_get_mgr);
+        TRACE(fmt_str, "INvmRenderManager::GetNvmRenderManager (&pRenderManager);");
         er = render_mgr_get(&render_mgr);
-        NV_ASSERT(nv_succeeded(er), expr_succeeded, 1740);
+        NV_ASSERT(nv_succeeded(er), "IsSucceeded(er)", 1740);
         nv_props cfg;
         cfg.x0 = 800;
         cfg.x4 = 480;
@@ -87,14 +80,14 @@ void nv_global_init(void)
         cfg.x10 = 1;
         cfg.x14 = 0;
         cfg.x20 = 1;
-        TRACE(fmt_str, msg_mgr_init);
+        TRACE(fmt_str, "er = pRenderManager->Init(oConfig);");
         er = render_mgr->Init(cfg);
-        NV_ASSERT(nv_succeeded(er), expr_succeeded, 1752);
-        TRACE(fmt_str, msg_mgr_open);
+        NV_ASSERT(nv_succeeded(er), "IsSucceeded(er)", 1752);
+        TRACE(fmt_str, "pRenderManager->Open()");
         er = render_mgr->Open();
-        NV_ASSERT(nv_succeeded(er), expr_succeeded, 1755);
+        NV_ASSERT(nv_succeeded(er), "IsSucceeded(er)", 1755);
         er = render_mgr->Start();
-        NV_ASSERT(nv_succeeded(er), expr_succeeded, 1757);
+        NV_ASSERT(nv_succeeded(er), "IsSucceeded(er)", 1757);
     }
-    TRACE(fmt_str, msg_init_out);
+    TRACE(fmt_str, "nvidia_render_manager_init: OUT");
 }

@@ -11,8 +11,8 @@ struct srep {
     unsigned size, cap;
     int ref;
 };
-extern const char s_fmt_u[] __asm__("s_082a6d78");
-extern const char s_fmt_d[] __asm__("s_082a6d7c");
+const char ustr_from_num_fmt_u[] = "%u";
+const char ustr_from_num_fmt_d[] = "%d";
 int sprintf(char *buf, const char *fmt, ...);
 void str_assign(struct ustr *s, const char *c) __asm__("FUN_080b72e0");
 void str_assign_b(struct ustr *s, const char *c) __asm__("FUN_080b7360");
@@ -29,7 +29,7 @@ struct ustr *ustr_from_int_b(struct ustr *s, int v) __asm__("FUN_080b8680");
 struct ustr *ustr_from_uint(struct ustr *s, unsigned v)
 {
     char buf[32];
-    sprintf(buf, s_fmt_u, v);
+    sprintf(buf, ustr_from_num_fmt_u, v);
     str_assign(s, buf);
     return s;
 }
@@ -37,7 +37,7 @@ struct ustr *ustr_from_uint(struct ustr *s, unsigned v)
 struct ustr *ustr_from_uint_b(struct ustr *s, unsigned v)
 {
     char buf[32];
-    sprintf(buf, s_fmt_u, v);
+    sprintf(buf, ustr_from_num_fmt_u, v);
     str_assign_b(s, buf);
     return s;
 }
@@ -45,7 +45,7 @@ struct ustr *ustr_from_uint_b(struct ustr *s, unsigned v)
 struct ustr *ustr_from_int(struct ustr *s, int v)
 {
     char buf[32];
-    sprintf(buf, s_fmt_d, v);
+    sprintf(buf, ustr_from_num_fmt_d, v);
     str_assign(s, buf);
     return s;
 }
@@ -53,7 +53,7 @@ struct ustr *ustr_from_int(struct ustr *s, int v)
 struct ustr *ustr_from_int_b(struct ustr *s, int v)
 {
     char buf[32];
-    sprintf(buf, s_fmt_d, v);
+    sprintf(buf, ustr_from_num_fmt_d, v);
     str_assign_b(s, buf);
     return s;
 }

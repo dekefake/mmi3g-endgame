@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 */
-__asm__("_ZTV7gx_Base = 0x082ba48c");
+__asm__(".set _ZTV7gx_Base, _ZTV16INvH264decParser");
 __asm__("_ZTV6gx_Bsp = 0x082bafac");
 
 struct gx_dev {

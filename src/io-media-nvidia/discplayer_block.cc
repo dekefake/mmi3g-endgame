@@ -20,12 +20,7 @@ struct dp_block {
     char cond[8];
 };
 
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_kicking[] __asm__("s_0829ffd0");
-extern const char msg_mutex[] __asm__("s_0829ffe4");
-extern const char graphs_header[] __asm__("s_0829ffec");
-extern const char msg_kicked[] __asm__("s_082a0058");
-extern const char msg_waiting_kick[] __asm__("s_082a0064");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
 
 extern "C" {
 long time(long *t);
@@ -43,18 +38,18 @@ int dp_block_wait(struct dp_block *b, int v) __asm__("FUN_08077a20");
 
 void dp_block_kick(struct dp_block *b, int v)
 {
-    TRACEL(6, fmt_line, msg_kicking);
-    dp_mutex_lock(b->mutex, msg_mutex, graphs_header, 357);
+    TRACEL(6, fmt_line, "block kicking...");
+    dp_mutex_lock(b->mutex, "&mutex", "/home/builder/cruisecontrol-bin/projects/mediaware_12.7/svn/services/io-media/graph/nvaudio/nvidia_graphs.h", 357);
     b->value = v;
     pthread_cond_signal(b->cond);
-    TRACEL(6, fmt_line, msg_kicked);
-    dp_mutex_unlock(b->mutex, msg_mutex);
+    TRACEL(6, fmt_line, "...kicked!");
+    dp_mutex_unlock(b->mutex, "&mutex");
 }
 
 int dp_block_wait(struct dp_block *b, int v)
 {
     if (v == 2) {
-        TRACEL(6, fmt_line, msg_waiting_kick);
+        TRACEL(6, fmt_line, "uop_async.Wait() waiting on kick");
         pthread_cond_wait(b->cond, b->mutex);
         return b->value;
     }

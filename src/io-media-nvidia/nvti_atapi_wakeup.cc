@@ -26,8 +26,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nvti_atapi_trace_tcf(void) __asm__("FUN_0817e080");
@@ -47,8 +47,7 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_atapi_wakeup_failed[] __asm__("s_082b7b10");
-extern const char s_atapi_sense[] __asm__("s_082b79cc");
+extern const char s_atapi_sense[] __asm__("nvti_atapi_open_atapi_sense");
 
 typedef unsigned char nb;
 
@@ -127,7 +126,7 @@ int NvtiAtapiQnx::Wakeup()
     if (res != 0 || cpt.cam_status != 1) {
         int r;
         Check(&cpt, sense, &r, &x11c, 0);
-        nv_trace_print(nv_trace_get(), 1, s_atapi_wakeup_failed, res, cpt.cam_status);
+        nv_trace_print(nv_trace_get(), 1, "QNX Wakeup failed error = %d, status = %d\n", res, cpt.cam_status);
         nv_trace_print(nv_trace_get(), 1, s_atapi_sense, sense[2] & 15, sense[12], sense[13]);
         if (__builtin_expect(res != 0, 1)) {
             if (Reset() < 0)

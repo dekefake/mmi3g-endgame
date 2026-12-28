@@ -59,26 +59,12 @@ struct iom_graph {
     struct dp_block block;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_stop_mutex[] __asm__("s_0829cae4");
-extern const char msg_dsp_mutex[] __asm__("s_0829c42c");
-extern const char msg_dsp_cond[] __asm__("s_0829e5a8");
-extern const char msg_added[] __asm__("s_0829e548");
-extern const char msg_sleeping[] __asm__("s_0829e57c");
-extern const char msg_wokeup[] __asm__("s_0829e5bc");
-extern const char msg_dspabort[] __asm__("s_0829e5ec");
-extern const char msg_kicking[] __asm__("s_0829e60c");
-extern const char msg_detaching[] __asm__("s_0829e64c");
-extern const char msg_stopit[] __asm__("s_0829e684");
-extern const char msg_async_stop[] __asm__("s_0829e68c");
-extern const char msg_really[] __asm__("s_0829e6b0");
-extern const char msg_pre_lock[] __asm__("s_0829e6c4");
-extern const char msg_stopping[] __asm__("s_0829e6f8");
-extern const char msg_post_stop[] __asm__("s_0829e704");
-extern const char msg_in_abort[] __asm__("s_0829e718");
-extern char dsp_mutex[] __asm__("d_08380778");
-extern char dsp_cond[] __asm__("d_08380780");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
+extern const char msg_dsp_mutex[] __asm__("discplayer_map_error_dsp_mutex");
+extern char dsp_mutex[] __asm__("dsp_mutex");
+extern char dsp_cond[] __asm__("dsp_cond");
 
 extern "C" {
 long time(long *t);
@@ -108,12 +94,12 @@ void *dp_stopit(void *arg)
     struct dp_event ev;
 
     gr = (struct iom_graph *)arg;
-    TRACE(msg_added, arg);
+    TRACE("%.8s  (( %d )) \nSTOPIT THREAD ADDED to graph %p\n", arg);
     dp_mutex_lock(dsp_mutex, msg_dsp_mutex, src_file, 1910);
     while ((gr->flags & 26) == 0) {
-        TRACE(msg_sleeping, arg);
-        dp_cond_wait(dsp_cond, msg_dsp_cond, dsp_mutex, msg_dsp_mutex);
-        TRACE(msg_wokeup, arg);
+        TRACE("%.8s  (( %d )) \ngraph %p Stopper sleeping\n", arg);
+        dp_cond_wait(dsp_cond, "&nv_global.dsp_cond", dsp_mutex, msg_dsp_mutex);
+        TRACE("%.8s  (( %d )) \nWokeup Stopper for graph %p\n", arg);
     }
     f = gr->flags;
     if ((f & 2) && gr->block.pending > 0 && (f & 24) == 0) {
@@ -122,7 +108,7 @@ void *dp_stopit(void *arg)
         dp_shutdown(gr, 0);
         pthread_create(&gr->stop_thread, 0, dp_stop_thread, gr);
         gr->flags &= ~2;
-        TRACE(msg_dspabort, gr->flags & 26);
+        TRACE("%.8s  (( %d )) DSPABORT = %x\n", gr->flags & 26);
         if (--NV->dsp_users == 0)
             pthread_cond_broadcast(dsp_cond);
         dp_mutex_unlock(gr->stop_mutex, msg_stop_mutex);
@@ -144,15 +130,15 @@ void *dp_stopit(void *arg)
             gr->err.set = 1;
             dp_send_error(gr, &ev, 0);
             if (NV->dsp_users > 0 && --NV->dsp_users == 0) {
-                TRACE(msg_kicking, DBG->dsp_users, DBG);
+                TRACE("%.8s  (( %d )) terming player count at 0 kicking... %d (%p)\n", DBG->dsp_users, DBG);
                 pthread_cond_broadcast(dsp_cond);
             }
         }
         dp_mutex_unlock(dsp_mutex, msg_dsp_mutex);
-        TRACE(msg_detaching, arg);
+        TRACE("%.8s  (( %d )) \nSTOPIT THREAD DETACHING from graph %p\n", arg);
         gr->stopit_thread = -1;
         pthread_detach(pthread_self());
-        TRACE(fmt_line, msg_stopit);
+        TRACE(fmt_line, "/stopit");
         return 0;
     }
     if (gr->flags & 2) {
@@ -161,32 +147,32 @@ void *dp_stopit(void *arg)
         gr->err.set = 1;
         dp_send_error(gr, &ev, 0);
     }
-    TRACE(msg_async_stop, gr->flags & 26);
-    TRACE(fmt_line, msg_really);
+    TRACE("%.8s  (( %d )) ASYNC_STOP = 0x%x\n", gr->flags & 26);
+    TRACE(fmt_line, "... really stopping");
     dp_mutex_unlock(dsp_mutex, msg_dsp_mutex);
-    TRACE(msg_pre_lock, arg);
+    TRACE("%.8s  (( %d )) stopit: graph %p pre stop mutex lock", arg);
     if (pthread_mutex_lock(gr->stop_mutex) == 0) {
         if (dp_nav_busy(gr->nav)) {
-            TRACE(fmt_line, msg_stopping);
+            TRACE(fmt_line, "stopping");
             dp_shutdown(gr, 0);
         }
         dp_mutex_unlock(gr->stop_mutex, msg_stop_mutex);
-        TRACE(fmt_line, msg_post_stop);
+        TRACE(fmt_line, "stopit: post stop");
         gr->flags &= ~8;
         if (gr->flags & 2) {
-            TRACE(fmt_line, msg_in_abort);
+            TRACE(fmt_line, "in DSP_ABORT");
             dp_mutex_lock(dsp_mutex, msg_dsp_mutex, src_file, 1983);
             if (NV->dsp_users > 0 && --NV->dsp_users == 0) {
-                TRACE(msg_kicking, DBG->dsp_users, DBG);
+                TRACE("%.8s  (( %d )) terming player count at 0 kicking... %d (%p)\n", DBG->dsp_users, DBG);
                 pthread_cond_broadcast(dsp_cond);
             }
             gr->flags &= ~2;
             dp_mutex_unlock(dsp_mutex, msg_dsp_mutex);
         }
     }
-    TRACE(msg_detaching, arg);
+    TRACE("%.8s  (( %d )) \nSTOPIT THREAD DETACHING from graph %p\n", arg);
     gr->stopit_thread = -1;
     pthread_detach(pthread_self());
-    TRACE(fmt_line, msg_stopit);
+    TRACE(fmt_line, "/stopit");
     return 0;
 }

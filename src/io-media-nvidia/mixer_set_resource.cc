@@ -71,41 +71,22 @@ struct nv_engine {
 
 struct nv_trace;
 
-extern const char fmt_s[] __asm__("s_08296e94");
-extern const char src_file[] __asm__("s_08296ed4");
-extern const char s_nvidia_mutex[] __asm__("s_0829728c");
-extern const char str_outputs[] __asm__("s_082972b0");
-extern const char str_inputs[] __asm__("s_082972cc");
-extern const char str_gain[] __asm__("s_082972e8");
-extern const char str_delay[] __asm__("s_082972f4");
-extern const char str_max_delay[] __asm__("s_08297300");
-extern const char str_tracelevel[] __asm__("s_08297310");
-extern const char msg_set_resource[] __asm__("s_08297320");
-extern const char msg_delay[] __asm__("s_08297334");
-extern const char str_verbose[] __asm__("s_08297370");
-extern const char msg_verbose[] __asm__("s_08297378");
-extern const char msg_gain[] __asm__("s_0829738c");
-extern const char str_ake_key[] __asm__("s_082973c4");
-extern const char str_cke_key[] __asm__("s_082973e0");
-extern const char str_audio_info[] __asm__("s_082973fc");
-extern const char str_video_info[] __asm__("s_08297410");
-extern const char str_disc_info[] __asm__("s_08297424");
-extern const char str_level_none[] __asm__("s_08297434");
-extern const char str_level_critical[] __asm__("s_08297440");
-extern const char str_level_error[] __asm__("s_08297450");
-extern const char str_level_info[] __asm__("s_0829745c");
-extern const char str_level_verbose[] __asm__("s_08297468");
-extern const char str_level_spew[] __asm__("s_08297478");
-extern const char str_level_all[] __asm__("s_08297484");
-extern const char msg_tracelevel[] __asm__("s_08297490");
-extern const char msg_tracelevel_bad[] __asm__("s_082974c8");
-extern const char msg_unknown[] __asm__("s_08297514");
-extern const char msg_available[] __asm__("s_08297554");
-extern const char msg_set_resource_end[] __asm__("s_08297594");
-extern struct mixer_channel mixer_channels[] __asm__("d_082c41f4");
-extern struct mixer_channel input_channels[] __asm__("d_082c42d0");
-extern const char *mixer_resources[] __asm__("d_082c435c");
-extern char nvidia_mutex[] __asm__("d_082c41ec");
+extern const char fmt_s[] __asm__("mixer_dsp_gate_fmt_s");
+extern const char src_file[] __asm__("mixer_dsp_gate_src_file");
+extern const char s_nvidia_mutex[] __asm__("maudio_encoder_nvidia_mutex");
+extern const char mixer_set_resource_outputs[] = "mixer:Config_Audio_Outputs";
+extern const char mixer_set_resource_inputs[] = "mixer:Config_Audio_Inputs";
+extern const char mixer_set_resource_gain[] = "mixer:Gain";
+extern const char mixer_set_resource_delay[] = "mixer:Delay";
+extern const char mixer_set_resource_max_delay[] = "mixer:MaxDelay";
+extern const char mixer_set_resource_tracelevel[] = "NVTRACELEVEL";
+extern const char mixer_set_resource_set_resource[] = "mixer_set_resource";
+extern const char mixer_set_resource_delay2[] = "%.8s  (( %d )) DELAY: setting delay of %d for channel %d\n";
+extern const char mixer_set_resource_verbose[] = "verbose";
+extern struct mixer_channel mixer_channels[] __asm__("mixer_channels");
+extern struct mixer_channel input_channels[] __asm__("input_channels");
+extern const char *mixer_resources[] __asm__("mixer_resources");
+extern char nvidia_mutex[] __asm__("nvidia_mutex");
 
 extern "C" {
 long time(long *t);
@@ -138,10 +119,10 @@ int mixer_set_resource(struct mixer_res *r, const char *name, void *data, unsign
     int changed = 0;
     nv_engine *eng = nv_engine_get();
 
-    TRACE(fmt_s, msg_set_resource);
+    TRACE(fmt_s, mixer_set_resource_set_resource);
     mutex_lock_dbg(nvidia_mutex, s_nvidia_mutex, src_file, 310);
     mixer_dsp_gate_open();
-    if (__builtin_strcmp(name, str_outputs) == 0) {
+    if (__builtin_strcmp(name, mixer_set_resource_outputs) == 0) {
         struct chan_cfg *p = (struct chan_cfg *)data;
         struct mixer_channel *ch;
         unsigned short diff;
@@ -163,17 +144,17 @@ int mixer_set_resource(struct mixer_res *r, const char *name, void *data, unsign
                     nv_io_disable(&r->io, 1);
                     nv_mixer_update();
                 }
-                TRACE(msg_delay, ch->delay, ch->id);
+                TRACE(mixer_set_resource_delay2, ch->delay, ch->id);
                 eng->set_delay(ch->id, ch->delay);
             }
         }
         if (changed)
             nv_io_enable(&r->io, 1);
-    } else if (__builtin_strcmp(name, str_verbose) == 0) {
+    } else if (__builtin_strcmp(name, mixer_set_resource_verbose) == 0) {
         NV->verbose = atoi((const char *)data);
-        printf(msg_verbose, NV->verbose);
+        printf("Verbose set to %d\n", NV->verbose);
         nv_trace_set_level(nv_trace_get(), 6);
-    } else if (__builtin_strcmp(name, str_inputs) == 0) {
+    } else if (__builtin_strcmp(name, mixer_set_resource_inputs) == 0) {
         struct chan_cfg *p = (struct chan_cfg *)data;
         struct mixer_channel *ch;
 
@@ -182,14 +163,14 @@ int mixer_set_resource(struct mixer_res *r, const char *name, void *data, unsign
             ch->st.x0 = p[i].x8;
             ch->st.flags = (ch->st.flags & ~38) | (p[i].flags & 38);
         }
-    } else if (__builtin_strcmp(name, str_gain) == 0) {
+    } else if (__builtin_strcmp(name, mixer_set_resource_gain) == 0) {
         struct chan_val *p = (struct chan_val *)data;
 
         for (i = len / 8; i-- != 0;) {
-            TRACE(msg_gain, p[i].val, p[i].ch);
+            TRACE("%.8s  (( %d )) GAIN: seting gain to %d for channel %d", p[i].val, p[i].ch);
             eng->set_gain(p[i].ch, p[i].val);
         }
-    } else if (__builtin_strcmp(name, str_delay) == 0) {
+    } else if (__builtin_strcmp(name, mixer_set_resource_delay) == 0) {
         struct chan_val *p = (struct chan_val *)data;
 
         if (r->state == 4) {
@@ -198,36 +179,36 @@ int mixer_set_resource(struct mixer_res *r, const char *name, void *data, unsign
             changed = 1;
         }
         for (i = len / 8; i-- != 0;) {
-            TRACE(msg_delay, p[i].val, p[i].ch);
+            TRACE(mixer_set_resource_delay2, p[i].val, p[i].ch);
             eng->set_delay(p[i].ch, p[i].val);
         }
         if (changed)
             nv_io_enable(&r->io, 1);
-    } else if (__builtin_strcmp(name, str_max_delay) == 0) {
+    } else if (__builtin_strcmp(name, mixer_set_resource_max_delay) == 0) {
         eng->set_max_delay(*(int *)data);
-    } else if (__builtin_strcmp(name, str_ake_key) == 0) {
-    } else if (__builtin_strcmp(name, str_cke_key) == 0) {
-    } else if (__builtin_strcmp(name, str_audio_info) == 0) {
-    } else if (__builtin_strcmp(name, str_video_info) == 0) {
-    } else if (__builtin_strcmp(name, str_disc_info) == 0) {
-    } else if (__builtin_strcmp(name, str_tracelevel) == 0) {
+    } else if (__builtin_strcmp(name, "authenticate:set_ake_key") == 0) {
+    } else if (__builtin_strcmp(name, "authenticate:set_cke_key") == 0) {
+    } else if (__builtin_strcmp(name, "dsp:AudioFileInfo") == 0) {
+    } else if (__builtin_strcmp(name, "dsp:VideoFileInfo") == 0) {
+    } else if (__builtin_strcmp(name, "dsp:DiscInfo") == 0) {
+    } else if (__builtin_strcmp(name, mixer_set_resource_tracelevel) == 0) {
         int level = atoi((const char *)data);
-        const char *names[] = {str_level_none, str_level_critical, str_level_error, str_level_info, str_level_verbose, str_level_spew, str_level_all};
+        const char *names[] = {"Level None", "Level Critical", "Level Error", "Level Info", "Level Verbose", "Level Spew", "Level All"};
 
         if (level <= 6) {
-            TRACE(msg_tracelevel, level, names[level]);
+            TRACE("%.8s  (( %d )) setting nMSDK tracelevel to %d --> %s\n", level, names[level]);
             nv_trace_set_level(nv_trace_get(), level);
         } else {
-            TRACE(msg_tracelevel_bad, level);
+            TRACE("%.8s  (( %d )) valid nMSDK tracelevels: 0 - 6 inclusive. Set to %d failed.\n", level);
             ret = 34;
         }
     } else {
         int k;
 
         ret = 22;
-        TRACE(msg_unknown, name);
+        TRACE("%.8s  (( %d )) mixer: Setting of unknown resource \"%s\" failed.\n", name);
         if (DBG->verbose > 0)
-            printf(msg_available, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self());
+            printf("%.8s  (( %d )) Available resources for the \"mixer\" graph are:\n", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self());
         else
             DBG->verbose = DBG->verbose;
         for (k = 0; mixer_resources[k]; k++)
@@ -235,6 +216,6 @@ int mixer_set_resource(struct mixer_res *r, const char *name, void *data, unsign
     }
     mixer_dsp_gate_close();
     mutex_unlock_dbg(nvidia_mutex, s_nvidia_mutex);
-    TRACE(fmt_s, msg_set_resource_end);
+    TRACE(fmt_s, "/mixer_set_resource");
     return ret;
 }

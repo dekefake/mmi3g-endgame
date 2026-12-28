@@ -13,7 +13,6 @@ typedef std::basic_string<unsigned short> ustr;
 template<> void ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
 template<> const unsigned short ustr::_Rep::_S_terminal;
 template<> ustr::basic_string(const ustr &str, size_type pos, size_type n);
-extern const char s_substr[] __asm__("s_082a6db8");
 
 struct nv_uni {
     ustr s;
@@ -24,12 +23,12 @@ struct nv_uni {
 nv_uni nv_uni::Mid(unsigned pos, unsigned n) const
 {
     if (pos > s.size())
-        std::__throw_out_of_range(s_substr);
+        std::__throw_out_of_range("basic_string::substr");
     return nv_uni(ustr(s, pos, n).c_str(), -1);
 }
 
 __asm__(".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
-        ".set _ZNSbItSt11char_traitsItESaItEE4_Rep11_S_terminalE, 0x082a6f60\n"
+        ".set _ZNSbItSt11char_traitsItESaItEE4_Rep11_S_terminalE, ustr_term\n"
         ".set _ZNSbItSt11char_traitsItESaItEEC1ERKS2_jj, FUN_080bb1c0\n"
         ".set _ZN6nv_uniC1EPKti, FUN_080b6640\n"
         ".global FUN_080ba5c0\n.set FUN_080ba5c0, _ZNK6nv_uni3MidEjj");

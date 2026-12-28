@@ -12,8 +12,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) throw() __asm__("FUN_080acae0");
 void ft_ts_trace_tcf(void) __asm__("FUN_081c0220");
@@ -41,11 +41,6 @@ static inline nv_trace *nv_trace_get2(void)
     return &nv_trace_obj;
 }
 
-extern const char s_pmt_video[] __asm__("s_082b9f70");
-extern const char s_pmt_mpa[] __asm__("s_082b9f54");
-extern const char s_pmt_ac3[] __asm__("s_082b9f38");
-extern const char s_pmt_pcr[] __asm__("s_082b9f88");
-extern const char s_pmt_novideo[] __asm__("s_082b9fa0");
 
 struct CNvBitReader {
     CNvBitReader(const unsigned char *p, unsigned len);
@@ -235,7 +230,7 @@ int CNvTransportParser::OnPMTSection(CNvTransportSectionFilter *f)
         for (i = 0; i < m_pmt.es.size(); i++) {
             if (m_pmt.es[i].a == 1 || m_pmt.es[i].a == 2) {
                 m_videoPid = m_pmt.es[i].b;
-                nv_trace_nop(nv_trace_get2(), 3, s_pmt_video, m_videoPid);
+                nv_trace_nop(nv_trace_get2(), 3, "PMT:: Video PID = %X\n", m_videoPid);
                 video = 1;
             } else if (m_pmt.es[i].a == 16 || m_pmt.es[i].a == 27) {
                 m_videoPid = m_pmt.es[i].b;
@@ -245,14 +240,14 @@ int CNvTransportParser::OnPMTSection(CNvTransportSectionFilter *f)
                 if (!audio) {
                     m_audioPid = m_pmt.es[i].b;
                     m_audioId = 0xc0;
-                    nv_trace_nop(nv_trace_get2(), 3, s_pmt_mpa, m_audioPid);
+                    nv_trace_nop(nv_trace_get2(), 3, "PMT:: MPG Audio PID = %X\n", m_audioPid);
                     audio = 1;
                 }
             } else if (m_pmt.es[i].a == 0x81) {
                 if (!audio) {
                     m_audioPid = m_pmt.es[i].b;
                     m_audioId = 0xbd;
-                    nv_trace_nop(nv_trace_get2(), 3, s_pmt_ac3, m_audioPid);
+                    nv_trace_nop(nv_trace_get2(), 3, "PMT:: AC3 Audio PID = %X\n", m_audioPid);
                     audio = 1;
                 }
             }
@@ -262,7 +257,7 @@ int CNvTransportParser::OnPMTSection(CNvTransportSectionFilter *f)
             m_program = number;
             m_pcrPid = pcr;
             m_pcrSet = 1;
-            nv_trace_nop(nv_trace_get2(), 3, s_pmt_pcr, m_pcrPid);
+            nv_trace_nop(nv_trace_get2(), 3, "Setting PCRPID = %X\n", m_pcrPid);
         }
     }
     if (m_pcrSet == 0) {
@@ -271,6 +266,6 @@ int CNvTransportParser::OnPMTSection(CNvTransportSectionFilter *f)
         m_xec = 1;
     }
     if (m_hasVideo == 0)
-        nv_trace_nop(nv_trace_get2(), 3, s_pmt_novideo);
+        nv_trace_nop(nv_trace_get2(), 3, "*** Unable to select program with this PMT\n");
     return 0;
 }

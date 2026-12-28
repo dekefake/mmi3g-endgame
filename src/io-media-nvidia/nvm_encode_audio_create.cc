@@ -8,7 +8,7 @@ extern const nothrow_t nothrow;
 void *operator new(unsigned int n, const std::nothrow_t &) throw();
 void operator delete(void *p, const std::nothrow_t &) throw();
 
-__asm__(".set _ZTIi, d_082a9f28");
+__asm__(".set _ZTIi, _ZTI8NvResult");
 __asm__(".set _ZN15CNvmEncodeAudioC1Ev, FUN_080cffa0");
 
 struct INvmSink;

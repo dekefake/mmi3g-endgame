@@ -10,7 +10,7 @@ struct fz_bctx {
     fz_bmb *mbs;
 };
 
-extern const int fz_blk_tbl[] __asm__("d_082baf6c");
+extern const int fz_blk_tbl[16] = {0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 2, 3};
 
 int fz_blk_index(fz_bctx *p, int mb, int x, int y) __asm__("FUN_081d7140");
 

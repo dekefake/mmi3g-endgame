@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c */
+extern const double aspect_ratios[3] = {1.77777779f, 1.6f, 1.85f};
 struct nv_trace {
     int x0;
     int x4;
@@ -10,8 +11,8 @@ struct nv_trace {
 
 struct nv_surface;
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);
@@ -21,7 +22,6 @@ int nvma_surface_clear(nv_surface *s, int a, unsigned b, unsigned c, unsigned d,
 
 void nedl_render_black_bar(void *self, nv_surface *s, int a) __asm__("FUN_0809e8e0");
 
-extern const char s_black_bar_failed[] __asm__("s_082a5948");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -41,5 +41,5 @@ static inline nv_trace *nv_trace_get()
 void nedl_render_black_bar(void *self, nv_surface *s, int a)
 {
     if (nvma_surface_clear(s, a, 0xff000000, 0xff000000, 0xff000000, 0xff000000) == 0)
-        nv_trace_print(nv_trace_get(), 1, s_black_bar_failed);
+        nv_trace_print(nv_trace_get(), 1, "ERROR: RenderBlackBar failed");
 }

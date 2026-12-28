@@ -36,7 +36,7 @@ struct nvma_disp {
     nvma_head heads[4];
 };
 
-extern const nvma_mode nvma_mode_vga __asm__("d_082c54a4");
+nvma_mode nvma_mode_vga = {640, 480, 31.5f, 6e+01f, 0x1e00280, 6292112, 131564, 0x20d0320, 2520, 3, 0, 0};
 
 void nvma_mode_update(nvma_mode *m) __asm__("FUN_08160c80");
 void nvma_tv_mode_fit(nvma_disp *d, unsigned char head, nvma_mode *m) __asm__("FUN_0815cdc0");

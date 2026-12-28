@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: s_082b30a4=0x082b306c */
+/* asmtree-syms: "JPEG 2000 header atom"=0x082b306c */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -36,7 +36,6 @@ struct Mp4J2kHdr : Mp4Atom {
     void *atom_list;
 };
 
-extern const char s_082b30a4[] __asm__("s_082b30a4");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -65,7 +64,7 @@ int mp4_create_j2k_hdr_atom(Mp4J2kHdr **outAtom)
         goto bail;
     }
     self->type = 0x6a703268;
-    self->name = s_082b30a4;
+    self->name = "JPEG 2000 header atom";
     self->destroy = j2k_hdr_destroy;
     self->create_from = j2k_hdr_read;
     err = mp4_list_create(&self->atom_list);

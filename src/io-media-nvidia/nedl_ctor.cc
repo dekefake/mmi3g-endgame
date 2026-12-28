@@ -2,12 +2,12 @@
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #pragma interface
 __asm__(".set _ZTV4Nedl, 0x082a4b78 - 8");
-__asm__(".set _ZTV7nedl_i0, 0x082a5d08 - 8");
-__asm__(".set _ZTV7nedl_i1, 0x082a5c48 - 8");
-__asm__(".set _ZTV7nedl_i2, 0x082a5c20 - 8");
-__asm__(".set _ZTV7nedl_i3, 0x082a5bf4 - 8");
-__asm__(".set _ZTV7nedl_i4, 0x082a5bdc - 8");
-__asm__(".set _ZTV14nedl_ev_thread, 0x082a5b4c");
+__asm__(".set _ZTV7nedl_i0, _ZTV8INvVideo");
+__asm__(".set _ZTV7nedl_i1, _ZTV9INvRender");
+__asm__(".set _ZTV7nedl_i2, _ZTV15INvLayerControl");
+__asm__(".set _ZTV7nedl_i3, _ZTV20INvVipCaptureControl");
+__asm__(".set _ZTV7nedl_i4, _ZTV18INvDvdMenuNotifier");
+__asm__(".set _ZTV14nedl_ev_thread, _ZTV15CNvWorkerThreadI12NvRenderTaskLj32EE");
 __asm__(".set _ZN9hc_ThreadC2EPKcii, FUN_08166c80");
 __asm__(".set _ZN9hc_ThreadD2Ev, FUN_08167780");
 __asm__(".set _ZN8hc_QueueI8nedl_qevEC1Ej, FUN_080a2600");
@@ -67,17 +67,9 @@ __asm__(".global FUN_08096800\n.set FUN_08096800, _ZN4NedlC2Ev\n"
 #define V4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 #define V16(p) V4(p##a) V4(p##b) V4(p##c) V4(p##d)
 
-extern const char nedl_s_thread[] __asm__("s_082a4e44");
-extern const char nedl_s_prof[] __asm__("s_082a4e58");
-extern const char nedl_s_p0[] __asm__("s_082a4e68");
-extern const char nedl_s_p1[] __asm__("s_082a4e78");
-extern const char nedl_s_p2[] __asm__("s_082a4e90");
-extern const char nedl_s_p3[] __asm__("s_082a4ea8");
-extern const char nedl_s_p4[] __asm__("s_082a4eb8");
-extern const char nedl_s_p5[] __asm__("s_082a4ed0");
-extern const char nedl_s_p6[] __asm__("s_082a4ee8");
-extern const char nedl_s_p7[] __asm__("s_082a4f00");
-extern const char nedl_s_p8[] __asm__("s_082a4f18");
+extern const char nedl_ctor_nedl_s_thread[] = "NEDLDisplayThread";
+extern const char nedl_ctor_nedl_s_prof[] = "DisplayManager";
+extern const char nedl_ctor_nedl_s_p0[] = "WaitForCommand";
 
 int NvThreadPriority(int p) throw() __asm__("FUN_080a2900");
 
@@ -121,7 +113,7 @@ struct hc_Thread {
 };
 
 struct nedl_ev_thread : hc_Thread {
-    nedl_ev_thread() : hc_Thread(nedl_s_thread, NvThreadPriority(37), 1), queue(32) {}
+    nedl_ev_thread() : hc_Thread(nedl_ctor_nedl_s_thread, NvThreadPriority(37), 1), queue(32) {}
     hc_Queue<nedl_qev> queue;
     void StartThread() { Create(0); }
 };
@@ -265,17 +257,17 @@ Nedl::Nedl()
       m534(1), m538(0), m53c(0), m540(0)
 {
     if (m_prof) {
-        if (NV_SUCCEEDED(m_prof->Create(nedl_s_prof, &m_id))) {
+        if (NV_SUCCEEDED(m_prof->Create(nedl_ctor_nedl_s_prof, &m_id))) {
             m_prof->SetCount(m_id, 9);
-            m_prof->SetName(m_id, 0, nedl_s_p0);
-            m_prof->SetName(m_id, 1, nedl_s_p1);
-            m_prof->SetName(m_id, 2, nedl_s_p2);
-            m_prof->SetName(m_id, 3, nedl_s_p3);
-            m_prof->SetName(m_id, 4, nedl_s_p4);
-            m_prof->SetName(m_id, 5, nedl_s_p5);
-            m_prof->SetName(m_id, 6, nedl_s_p6);
-            m_prof->SetName(m_id, 7, nedl_s_p7);
-            m_prof->SetName(m_id, 8, nedl_s_p8);
+            m_prof->SetName(m_id, 0, nedl_ctor_nedl_s_p0);
+            m_prof->SetName(m_id, 1, "Display Manager Init");
+            m_prof->SetName(m_id, 2, "Display Manager Fini");
+            m_prof->SetName(m_id, 3, "Display Frame");
+            m_prof->SetName(m_id, 4, "Set Binary Semaphore");
+            m_prof->SetName(m_id, 5, "Reset Binary Semaphore");
+            m_prof->SetName(m_id, 6, "Start Capture Manager");
+            m_prof->SetName(m_id, 7, "Stop Capture Manager");
+            m_prof->SetName(m_id, 8, "Wait for NEDL compositor");
             m_prof->Enable(m_id, 0);
         }
     }

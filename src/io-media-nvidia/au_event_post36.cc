@@ -2,7 +2,7 @@
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include "au_event_post32.h"
 
-extern const unsigned long long au_time_invalid __asm__("d_082a6a18");
+extern const unsigned long long au_time_invalid __asm__("nv_time_invalid");
 
 int au_obj::post36(int a, int b, unsigned long long t)
 {

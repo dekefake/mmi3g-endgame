@@ -56,12 +56,8 @@ struct nv_track {
     struct track_info b;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char msg_disable[] __asm__("s_08299bb0");
-extern const char msg_new_ripper[] __asm__("s_08299bc4");
-extern const char msg_encode[] __asm__("s_08299bfc");
-extern const char msg_no_file[] __asm__("s_08299c38");
-extern const char msg_stop_mutex[] __asm__("s_082985e8");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
+extern const char msg_stop_mutex[] __asm__("a2dp_status_thread_gr_stop_mutex");
 
 extern "C" {
 long time(long *t);
@@ -84,11 +80,11 @@ int nv_track_rip(struct nv_track *gr, int x)
     int er;
 
     if (gr->b.flags & 96) {
-        TRACE(0, fmt_s, msg_disable);
+        TRACE(0, fmt_s, "disable routes...");
         nv_io_disable(&gr->io, 1);
-        TRACE(0, fmt_s, msg_new_ripper);
+        TRACE(0, fmt_s, "\t    gr->player->m_ripper = new CAudioEncoder( gr );");
         gr->player->m_ripper = new CAudioEncoder(gr);
-        TRACE(0, msg_encode, gr->a.x28);
+        TRACE(0, "%.8s  (( %d )) \t\ter = gr->player->m_ripper->Encode(\"%s\");\n", gr->a.x28);
         er = gr->player->m_ripper->Encode(gr->a.x28);
         if (nv_failed(er)) {
             gr->count = 4;
@@ -96,7 +92,7 @@ int nv_track_rip(struct nv_track *gr, int x)
             gr->a.next_path = 0;
             nv_track_flush(gr, x);
             if (x)
-                graph_set_error(gr, *__get_errno_ptr(), msg_no_file);
+                graph_set_error(gr, *__get_errno_ptr(), "Unable to create path/file");
             nv_unlock(gr->stop_mutex, msg_stop_mutex);
             return -1;
         }

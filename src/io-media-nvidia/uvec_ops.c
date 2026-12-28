@@ -16,7 +16,7 @@ void node_free(void *p, unsigned n) __asm__("_ZNSt24__default_alloc_templateILb1
 void f_080ba480(void *a, void *b) __asm__("FUN_080ba480");
 void sv_dtor(void *v) __asm__("FUN_080ad0a0");
 void str_mutate(char **s, unsigned pos, unsigned len1, unsigned len2) __asm__("FUN_080afe40");
-extern char sv_obj[] __asm__("d_08380f90");
+extern char sv_obj[] __asm__("sv_obj");
 
 int sv_reg0(void *a, void *b) __asm__("FUN_080afbc0");
 int sv_reg0(void *a, void *b)

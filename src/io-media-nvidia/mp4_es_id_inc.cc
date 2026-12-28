@@ -20,7 +20,6 @@ struct Mp4EsIdInc {
     u32 track_id;
 };
 
-extern const char s_esidinc_name[] __asm__("s_082b2f7c");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -44,7 +43,7 @@ int mp4_create_es_id_inc(u32 tag, u32 size, u32 bytes_read, Mp4EsIdInc **out)
     }
     self->tag = tag;
     self->size = size;
-    self->name = s_esidinc_name;
+    self->name = "MP4ES_ID_IncDescriptor";
     self->bytes_read = bytes_read;
     self->create_from = create_from;
     self->calculate_size = calculate_size;

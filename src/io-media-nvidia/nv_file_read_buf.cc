@@ -17,8 +17,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_file_trace_tcf(void) __asm__("FUN_081716e0");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
@@ -38,7 +38,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_read_err[] __asm__("s_082b6aa0");
 
 struct NvFileBuf {
     unsigned count;
@@ -76,7 +75,7 @@ int nv_file_read_buf(NvFile *f, char *dst, unsigned *len)
                 *len = 0;
                 f->b.count = 0;
                 int e = *__get_errno_ptr();
-                nv_trace_print(nv_trace_get(), 1, s_read_err, f->fd, e, strerror(e));
+                nv_trace_print(nv_trace_get(), 1, "*** Error reading file (fd = %d), errno = %d, error = %s\n", f->fd, e, strerror(e));
                 return 0x8000000a;
             }
             f->b.count = r;

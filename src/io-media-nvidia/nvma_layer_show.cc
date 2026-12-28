@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_disp {
     char pad0[88];
@@ -70,7 +70,7 @@ struct nvma_ops {
     void *pad38[17];
     int (*lut_update)(nvma_layer *l, int f);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 extern "C" void free(void *p);
 void nvma_object_term(void *o) __asm__("FUN_08151fe0");

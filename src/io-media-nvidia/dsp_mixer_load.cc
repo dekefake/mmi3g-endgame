@@ -11,8 +11,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
@@ -33,10 +33,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_load[] __asm__("s_082b3ba4");
-extern const char s_load_failed[] __asm__("s_082b3bc0");
-extern const char s_unload[] __asm__("s_082b3bdc");
-extern const char s_unload_failed[] __asm__("s_082b3bf8");
 
 struct CNvMutex {
     ~CNvMutex();
@@ -60,11 +56,11 @@ int dsp_usage_release(void *u, int id) __asm__("FUN_080b07a0");
 int dsp_mixer_load(DspMixer *m) __asm__("FUN_08144c00");
 int dsp_mixer_load(DspMixer *m)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_load);
+    nv_trace_nop(nv_trace_get(), 3, "Loading DSP Audio Mixer\n");
     if (__builtin_expect(m->ready != 0, 0))
         return 0x8000000a;
     if (__builtin_expect(nv_mixer_load(m->dev, &m->client), 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_load_failed);
+        nv_trace_print(nv_trace_get(), 1, "FAILED to load audio mixer\n");
         return 0x8000000a;
     }
     m->ready = 1;
@@ -77,12 +73,12 @@ int dsp_mixer_load(DspMixer *m)
 int dsp_mixer_unload(DspMixer *m) __asm__("FUN_08144d40");
 int dsp_mixer_unload(DspMixer *const m)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_unload);
+    nv_trace_nop(nv_trace_get(), 3, "Unloading DSP Audio Mixer\n");
     if (__builtin_expect(m->ready == 0, 0))
         return 0x8000000a;
     m->ready = 0;
     if (__builtin_expect(nv_mixer_unload(m->dev, &m->client), 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_unload_failed);
+        nv_trace_print(nv_trace_get(), 1, "FAILED to unload audio mixer\n");
         return 0x8000000a;
     }
     void *u = dsp_usage_get0();

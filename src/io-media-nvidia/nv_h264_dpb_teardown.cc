@@ -4,7 +4,7 @@
 
 extern "C" void _ZdlPv(void *p);
 
-extern char gc_dpb_base_vt[] __asm__("d_082bb0f4");
+extern char gc_dpb_base_vt[] __asm__("_ZTV13INvH264decDPB");
 
 struct gc_fs {
     int flags;

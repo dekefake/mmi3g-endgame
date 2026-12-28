@@ -47,18 +47,14 @@ struct dp_nav {
     struct iom_graph *graph;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_pml_request[] __asm__("s_0829c82c");
-extern const char msg_pml_continue[] __asm__("s_0829c86c");
-extern const char msg_stop_mutex[] __asm__("s_0829c8c4");
-extern const char msg_pml_mutex[] __asm__("s_0829c8dc");
-extern const char msg_pml_cond[] __asm__("s_0829c8f4");
-extern const char msg_pml_accepted[] __asm__("s_0829c908");
-extern const char msg_pml_mismatch[] __asm__("s_0829c938");
-extern const char msg_pml_result[] __asm__("s_0829c980");
-extern char pml_mutex[] __asm__("d_08380788");
-extern char pml_cond[] __asm__("d_08380790");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char discplayer_parental_pml_request[] = "%.8s  (( %d )) PARENTAL CONROL ::requesting parental level %d\n";
+extern const char discplayer_parental_pml_continue[] = "%.8s  (( %d )) parental level requested is %d, currently at %d, continuing playback.";
+extern const char discplayer_parental_stop_mutex[] = "&iom_graph->stop_mutex";
+extern const char discplayer_parental_pml_mutex[] = "&nv_global.pml_mutex";
+extern char pml_mutex[] __asm__("pml_mutex");
+extern char pml_cond[] __asm__("pml_cond");
 
 extern "C" {
 long time(long *t);
@@ -80,30 +76,30 @@ int dp_parental_check(struct dp_nav *n, unsigned char level)
     struct nv_settings saved;
 
     saved = NV->settings;
-    TRACE(msg_pml_request, level);
+    TRACE(discplayer_parental_pml_request, level);
     if (NV->settings.parental_level == 0 || DBG->settings.parental_level >= level) {
-        TRACE(msg_pml_continue, level, NV->settings.parental_level);
+        TRACE(discplayer_parental_pml_continue, level, NV->settings.parental_level);
         hr = 0;
-    } else if (dp_mutex_trylock(n->graph->stop_mutex, msg_stop_mutex, src_file, 539) == 0) {
-        dp_mutex_lock(pml_mutex, msg_pml_mutex, src_file, 542);
+    } else if (dp_mutex_trylock(n->graph->stop_mutex, discplayer_parental_stop_mutex, src_file, 539) == 0) {
+        dp_mutex_lock(pml_mutex, discplayer_parental_pml_mutex, src_file, 542);
         n->graph->pml.level = level;
-        dp_mutex_unlock(n->graph->stop_mutex, msg_stop_mutex);
+        dp_mutex_unlock(n->graph->stop_mutex, discplayer_parental_stop_mutex);
         n->graph->pml.x50 = 0x100;
         nv_emit(n->graph->owner, 11, &n->graph->pml, 88);
-        dp_cond_wait(pml_cond, msg_pml_cond, pml_mutex, msg_pml_mutex);
-        dp_mutex_unlock(pml_mutex, msg_pml_mutex);
+        dp_cond_wait(pml_cond, "&nv_global.pml_cond", pml_mutex, discplayer_parental_pml_mutex);
+        dp_mutex_unlock(pml_mutex, discplayer_parental_pml_mutex);
         if (DBG->settings.parental_level >= level) {
-            TRACE(fmt_line, msg_pml_accepted);
+            TRACE(fmt_line, "Parental level accepted... continuing playback");
             NV->settings = saved;
             hr = 0;
         } else {
-            TRACE(fmt_line, msg_pml_mismatch);
+            TRACE(fmt_line, "Parental management level mismatch... requesting nav to fail playback");
         }
         NV->settings = saved;
         n->graph->pml.level = 0;
         n->graph->pml.x50 = 0x100;
         nv_emit(n->graph->owner, 11, &n->graph->pml, 88);
     }
-    TRACE(msg_pml_result, hr);
+    TRACE("%.8s  (( %d )) Parental management returning %0X to navigator\n", hr);
     return hr;
 }

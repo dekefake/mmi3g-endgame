@@ -79,8 +79,6 @@ void *memcpy(void *d, const void *s, unsigned n);
     is->available -= 2; \
     self->bytes_read += 2
 
-extern const char s_082bc290[] __asm__("s_082bc290");
-extern const char s_082bc2a4[] __asm__("s_082bc2a4");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -110,7 +108,7 @@ int mp4_create_mpeg_sample_entry(gs_Mp4s **out)
         goto bail;
     }
     self->type = 0x6d703473;
-    self->name = s_082bc290;
+    self->name = "MPEG sample entry";
     self->create_from = gs_mp4s_read;
     self->destroy = gs_mp4s_destroy;
     self->calc_size = gs_mp4s_calc_size;
@@ -189,7 +187,7 @@ int gs_mp4s_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
     err = self->super->create_from(s, proto, is);
     if (err)
         goto bail;
-    err = is->read_data(is, 6, self->reserved, s_082bc2a4);
+    err = is->read_data(is, 6, self->reserved, "reserved");
     if (err)
         goto bail;
     self->bytes_read += 6;

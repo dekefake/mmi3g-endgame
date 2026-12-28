@@ -25,6 +25,14 @@ def layout(o, text, given):
             placed[s[0]] = cur
             cur += s[6]
     placed.update(given)
+    if ".gnu.linkonce.r" in placed:
+        cur = placed.pop(".gnu.linkonce.r")
+        for s in secs:
+            if s[0].startswith(".gnu.linkonce.r.") and s[0] not in given:
+                align = max(s[9], 1)
+                cur = (cur + align - 1) // align * align
+                placed[s[0]] = cur
+                cur += s[6]
     return secs, placed
 
 

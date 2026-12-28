@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: s_082b2f54=0x082b2f54 */
+/* asmtree-syms: "MP4InitialObjectDescriptor"=0x082b2f54 */
 typedef unsigned u32;
 
 struct Mp4Desc {
@@ -27,7 +27,6 @@ struct Mp4Iod : Mp4Desc {
     void *ext;
 };
 
-extern const char s_082b2f54[] __asm__("s_082b2f54");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_list_add(void *item, void *list) __asm__("FUN_08133780");
@@ -55,7 +54,7 @@ int mp4_create_iod(u32 tag, u32 size, u32 bytes_read, Mp4Desc **out)
     }
     self->tag = tag;
     self->size = size;
-    self->name = s_082b2f54;
+    self->name = "MP4InitialObjectDescriptor";
     self->bytes_read = bytes_read;
     self->create = mp4_iod_create_from;
     self->calc_size = mp4_iod_calc_size;

@@ -50,13 +50,11 @@ struct iom_graph {
     struct dp_status status;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char msg_dsp_mutex[] __asm__("s_0829c42c");
-extern const char msg_cl_mutex[] __asm__("s_0829dc2c");
-extern const char msg_get_time[] __asm__("s_0829e728");
-extern const char msg_get_status[] __asm__("s_0829e770");
-extern char dsp_mutex[] __asm__("d_08380778");
-extern char dsp_cond[] __asm__("d_08380780");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char msg_dsp_mutex[] __asm__("discplayer_map_error_dsp_mutex");
+extern const char msg_cl_mutex[] __asm__("discplayer_create_cl_mutex");
+extern char dsp_mutex[] __asm__("dsp_mutex");
+extern char dsp_cond[] __asm__("dsp_cond");
 
 extern "C" {
 long time(long *t);
@@ -97,7 +95,7 @@ int discplayer_get_time(struct iom_graph *g, struct dp_time *t)
     dp_mutex_lock(cl->mutex, msg_cl_mutex, src_file, 2016);
     t->track = g->track;
     t->pos = g->pos;
-    TRACEL(5, msg_get_time, t->pos);
+    TRACEL(5, "%.8s  (( %d )) discplayer_get_time called :: returning time of %lld\n", t->pos);
     dp_mutex_unlock(cl->mutex, msg_cl_mutex);
     return 0;
 }
@@ -110,7 +108,7 @@ int discplayer_get_status(struct iom_graph *g, struct dp_status *st)
     dp_mutex_lock(cl->mutex, msg_cl_mutex, src_file, 2026);
     g->status.pos = g->start;
     *st = g->status;
-    TRACEL(5, msg_get_status, st->mode);
+    TRACEL(5, "%.8s  (( %d )) discplayer_get_status ( %d )\n", st->mode);
     dp_mutex_unlock(cl->mutex, msg_cl_mutex);
     return 0;
 }

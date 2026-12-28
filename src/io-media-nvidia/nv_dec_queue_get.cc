@@ -161,10 +161,10 @@ struct gh_VtObj {
     void *vt;
 };
 
-__asm__(".set gh_vt_b7a8, 0x082bb7a8");
-__asm__(".set gh_vt_b744, 0x082bb744");
-__asm__(".set gh_vt_b72c, 0x082bb72c");
-__asm__(".set gh_vt_b6a4, 0x082bb6a4");
+__asm__(".set gh_vt_b7a8, _ZTVN12INvDvdNavHal9ICallbackE + 8");
+__asm__(".set gh_vt_b744, _ZTV5IMain + 8");
+__asm__(".set gh_vt_b72c, _ZTV5CBase + 8");
+__asm__(".set gh_vt_b6a4, _ZTV7INavCmd + 8");
 extern char gh_vt_b7a8[];
 extern char gh_vt_b744[];
 extern char gh_vt_b72c[];

@@ -7,9 +7,9 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #include <string>
 #include <stdio.h>
 
-extern const char nv_rc_expr[] __asm__("s_082afae0");
-extern const char nv_rc_fmt[] __asm__("s_082afb04");
-extern const char nv_rc_file[] __asm__("s_082afb24");
+extern const char nv_rc_expr[] __asm__("nv_bt_src_parse_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_bt_src_read_assert");
+extern const char nv_rc_file[] __asm__("nv_bt_src_parse_rc_file");
 #include "nv_demux_base.h"
 
 struct NvBuf : INvRefCount {
@@ -60,10 +60,8 @@ struct CDemuxSbc : CDemuxBase, CBuffersFixed::ICallback {
     int Notify();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV9CDemuxSbc, 0x082add30 - 24");
-__asm__(".set _ZTT9CDemuxSbc, 0x082adde4");
+__asm__(".set _ZTV9CDemuxSbc, _ZTV8DemuxSbc");
+__asm__(".set _ZTT9CDemuxSbc, _ZTT8DemuxSbc");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN13CBuffersFixedC1EPNS_9ICallbackEi, FUN_08106b40");

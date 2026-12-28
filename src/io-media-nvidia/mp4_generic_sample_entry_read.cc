@@ -40,8 +40,6 @@ struct Mp4GenericSampleEntry : Mp4Atom {
     u32 data_size;
 };
 
-extern const char s_reserved[] __asm__("s_082b3244");
-extern const char s_data[] __asm__("s_082b3250");
 
 void *mp4_malloc(u32 n) __asm__("FUN_0816fec0");
 
@@ -64,7 +62,7 @@ int mp4_generic_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
     err = self->super->create_from(s, proto, is);
     if (err)
         goto bail;
-    GETBYTES(self->reserved, 6, s_reserved)
+    GETBYTES(self->reserved, 6, "reserved")
     {
         u8 *d_ = (u8 *)&self->data_ref_index;
         d_[0] = is->ptr[1];
@@ -83,7 +81,7 @@ int mp4_generic_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
         err = -3;
         goto bail;
     }
-    GETBYTES(self->data, self->data_size, s_data)
+    GETBYTES(self->data, self->data_size, "data")
 bail:
     return err;
 }

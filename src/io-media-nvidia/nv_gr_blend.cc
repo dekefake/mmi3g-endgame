@@ -35,8 +35,8 @@ struct nv_blend {
     nv_gr *gr;
 };
 
-extern const unsigned int nv_blend_factor[] __asm__("d_082c54cc");
-extern const unsigned int nv_blend_eq[] __asm__("d_082c5508");
+unsigned int nv_blend_factor[15] = {0, 1, 768, 769, 770, 771, 772, 773, 774, 775, 776, 32769, 32770, 32771, 32772};
+unsigned int nv_blend_eq[5] = {32778, 32779, 32774, 32775, 32776};
 
 void nv_fifo_wait(nv_fifo *f, int n) __asm__("FUN_081518e0");
 

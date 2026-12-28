@@ -30,13 +30,13 @@ struct mpega_id3 {
     int count;
 };
 
-extern char *id3_genres[] __asm__("d_082c4b08");
-extern const char s_name[] __asm__("s_082a4740");
-extern const char s_artist[] __asm__("s_082a4734");
-extern const char s_year[] __asm__("s_082a471c");
-extern const char s_track[] __asm__("s_082a478c");
-extern const char s_comment[] __asm__("s_082a46d8");
-extern const char s_genre[] __asm__("s_082a4710");
+extern char *id3_genres[] __asm__("id3_genres");
+extern const char s_name[] __asm__("id3_name");
+extern const char s_artist[] __asm__("id3_artist");
+extern const char s_year[] __asm__("id3_year");
+extern const char s_track[] __asm__("id3_track");
+extern const char s_comment[] __asm__("id3_comment");
+extern const char s_genre[] __asm__("id3_genre");
 #define S_TAG ((const char *)0x082a47b0)
 #define S_ALBUM ((const char *)0x082a4728)
 #define S_EMPTY ((const char *)0x082a42c4)

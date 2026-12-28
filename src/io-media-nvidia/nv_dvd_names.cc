@@ -24,58 +24,41 @@ void hg_render_fini(hg_render *r)
     r->slots.n = 0;
 }
 
-extern const char hg_vts_ifo[] __asm__("s_082bfd84");
-extern const char hg_vmg_ifo[] __asm__("s_082bfd98");
-extern const char hg_vts_bup[] __asm__("s_082bfda8");
-extern const char hg_vmg_bup[] __asm__("s_082bfdbc");
-extern const char hg_vmg_vob[] __asm__("s_082bfdcc");
-extern const char hg_vts_menu_vob[] __asm__("s_082bfddc");
-extern const char hg_vts_vob[] __asm__("s_082bfdf0");
-extern const char hg_amg_vob[] __asm__("s_082bfe04");
-extern const char hg_sv_vob[] __asm__("s_082bfe14");
-extern const char hg_sv_ifo[] __asm__("s_082bfe24");
-extern const char hg_pp_ifo[] __asm__("s_082bfe34");
-extern const char hg_ats_ifo[] __asm__("s_082bfe44");
-extern const char hg_amg_ifo[] __asm__("s_082bfe58");
-extern const char hg_sv_bup[] __asm__("s_082bfe68");
-extern const char hg_ats_bup[] __asm__("s_082bfe78");
-extern const char hg_amg_bup[] __asm__("s_082bfe8c");
-extern const char hg_ats_aob[] __asm__("s_082bfe9c");
 
 void hg_ifo_name0(char *buf, const char *dir, int vts) __asm__("FUN_0825a8c0");
 void hg_ifo_name0(char *buf, const char *dir, int vts)
 {
     if (vts)
-        sprintf(buf, hg_vts_ifo, dir, vts);
+        sprintf(buf, "%sVTS_%02d_0.IFO", dir, vts);
     else
-        sprintf(buf, hg_vmg_ifo, dir);
+        sprintf(buf, "%sVIDEO_TS.IFO", dir);
 }
 
 void hg_ifo_name(char *buf, const char *dir, int vts) __asm__("FUN_0825a900");
 void hg_ifo_name(char *buf, const char *dir, int vts)
 {
     if (vts)
-        sprintf(buf, hg_vts_ifo, dir, vts);
+        sprintf(buf, "%sVTS_%02d_0.IFO", dir, vts);
     else
-        sprintf(buf, hg_vmg_ifo, dir);
+        sprintf(buf, "%sVIDEO_TS.IFO", dir);
 }
 
 void hg_bup_name0(char *buf, const char *dir, int vts) __asm__("FUN_0825a940");
 void hg_bup_name0(char *buf, const char *dir, int vts)
 {
     if (vts)
-        sprintf(buf, hg_vts_bup, dir, vts);
+        sprintf(buf, "%sVTS_%02d_0.BUP", dir, vts);
     else
-        sprintf(buf, hg_vmg_bup, dir);
+        sprintf(buf, "%sVIDEO_TS.BUP", dir);
 }
 
 void hg_bup_name(char *buf, const char *dir, int vts) __asm__("FUN_0825a980");
 void hg_bup_name(char *buf, const char *dir, int vts)
 {
     if (vts)
-        sprintf(buf, hg_vts_bup, dir, vts);
+        sprintf(buf, "%sVTS_%02d_0.BUP", dir, vts);
     else
-        sprintf(buf, hg_vmg_bup, dir);
+        sprintf(buf, "%sVIDEO_TS.BUP", dir);
 }
 
 void hg_vob_name(char *buf, const char *dir, int type, int vts, int part) __asm__("FUN_0825a9c0");
@@ -83,22 +66,22 @@ void hg_vob_name(char *buf, const char *dir, int type, int vts, int part)
 {
     switch (type) {
     case 3:
-        sprintf(buf, hg_vmg_vob, dir);
+        sprintf(buf, "%sVIDEO_TS.VOB", dir);
         break;
     case 4:
-        sprintf(buf, hg_vts_menu_vob, dir, vts);
+        sprintf(buf, "%sVTS_%02d_0.VOB", dir, vts);
         break;
     case 5:
-        sprintf(buf, hg_vts_vob, dir, vts, part);
+        sprintf(buf, "%sVTS_%02d_%01d.VOB", dir, vts, part);
         break;
     case 6:
-        sprintf(buf, hg_amg_vob, dir);
+        sprintf(buf, "%sAUDIO_TS.VOB", dir);
         break;
     case 7:
         if (vts != 0)
-            sprintf(buf, hg_vts_vob, dir, vts, part);
+            sprintf(buf, "%sVTS_%02d_%01d.VOB", dir, vts, part);
         else
-            sprintf(buf, hg_sv_vob, dir);
+            sprintf(buf, "%sAUDIO_SV.VOB", dir);
         break;
     default:
         buf[0] = 0;
@@ -111,22 +94,22 @@ void hg_vob_name2(char *buf, const char *dir, int type, int vts, int part)
 {
     switch (type) {
     case 3:
-        sprintf(buf, hg_vmg_vob, dir);
+        sprintf(buf, "%sVIDEO_TS.VOB", dir);
         break;
     case 4:
-        sprintf(buf, hg_vts_menu_vob, dir, vts);
+        sprintf(buf, "%sVTS_%02d_0.VOB", dir, vts);
         break;
     case 5:
-        sprintf(buf, hg_vts_vob, dir, vts, part);
+        sprintf(buf, "%sVTS_%02d_%01d.VOB", dir, vts, part);
         break;
     case 6:
-        sprintf(buf, hg_amg_vob, dir);
+        sprintf(buf, "%sAUDIO_TS.VOB", dir);
         break;
     case 7:
         if (vts != 0)
-            sprintf(buf, hg_vts_vob, dir, vts, part);
+            sprintf(buf, "%sVTS_%02d_%01d.VOB", dir, vts, part);
         else
-            sprintf(buf, hg_sv_vob, dir);
+            sprintf(buf, "%sAUDIO_SV.VOB", dir);
         break;
     default:
         buf[0] = 0;
@@ -138,55 +121,55 @@ void hg_aifo_name(char *buf, const char *dir, int ats) __asm__("FUN_0825ab80");
 void hg_aifo_name(char *buf, const char *dir, int ats)
 {
     if (ats == 0x5356)
-        sprintf(buf, hg_sv_ifo, dir);
+        sprintf(buf, "%sAUDIO_SV.IFO", dir);
     else if (ats == 0x5050)
-        sprintf(buf, hg_pp_ifo, dir);
+        sprintf(buf, "%sAUDIO_PP.IFO", dir);
     else if (ats)
-        sprintf(buf, hg_ats_ifo, dir, ats);
+        sprintf(buf, "%sATS_%02d_0.IFO", dir, ats);
     else
-        sprintf(buf, hg_amg_ifo, dir);
+        sprintf(buf, "%sAUDIO_TS.IFO", dir);
 }
 
 void hg_aifo_name2(char *buf, const char *dir, int ats) __asm__("FUN_0825ac00");
 void hg_aifo_name2(char *buf, const char *dir, int ats)
 {
     if (ats == 0x5356)
-        sprintf(buf, hg_sv_ifo, dir);
+        sprintf(buf, "%sAUDIO_SV.IFO", dir);
     else if (ats == 0x5050)
-        sprintf(buf, hg_pp_ifo, dir);
+        sprintf(buf, "%sAUDIO_PP.IFO", dir);
     else if (ats)
-        sprintf(buf, hg_ats_ifo, dir, ats);
+        sprintf(buf, "%sATS_%02d_0.IFO", dir, ats);
     else
-        sprintf(buf, hg_amg_ifo, dir);
+        sprintf(buf, "%sAUDIO_TS.IFO", dir);
 }
 
 void hg_abup_name(char *buf, const char *dir, int ats) __asm__("FUN_0825ac80");
 void hg_abup_name(char *buf, const char *dir, int ats)
 {
     if (ats == 0x5356)
-        sprintf(buf, hg_sv_bup, dir);
+        sprintf(buf, "%sAUDIO_SV.BUP", dir);
     else if (ats)
-        sprintf(buf, hg_ats_bup, dir, ats);
+        sprintf(buf, "%sATS_%02d_0.BUP", dir, ats);
     else
-        sprintf(buf, hg_amg_bup, dir);
+        sprintf(buf, "%sAUDIO_TS.BUP", dir);
 }
 
 void hg_abup_name2(char *buf, const char *dir, int ats) __asm__("FUN_0825acc0");
 void hg_abup_name2(char *buf, const char *dir, int ats)
 {
     if (ats == 0x5356)
-        sprintf(buf, hg_sv_bup, dir);
+        sprintf(buf, "%sAUDIO_SV.BUP", dir);
     else if (ats)
-        sprintf(buf, hg_ats_bup, dir, ats);
+        sprintf(buf, "%sATS_%02d_0.BUP", dir, ats);
     else
-        sprintf(buf, hg_amg_bup, dir);
+        sprintf(buf, "%sAUDIO_TS.BUP", dir);
 }
 
 void hg_aob_name(char *buf, const char *dir, int type, int ats, int part) __asm__("FUN_0825ad00");
 void hg_aob_name(char *buf, const char *dir, int type, int ats, int part)
 {
     if (type == 7)
-        sprintf(buf, hg_ats_aob, dir, ats, part);
+        sprintf(buf, "%sATS_%02d_%01d.AOB", dir, ats, part);
     else
         buf[0] = 0;
 }
@@ -195,7 +178,7 @@ void hg_aob_name2(char *buf, const char *dir, int type, int ats, int part) __asm
 void hg_aob_name2(char *buf, const char *dir, int type, int ats, int part)
 {
     if (type == 7)
-        sprintf(buf, hg_ats_aob, dir, ats, part);
+        sprintf(buf, "%sATS_%02d_%01d.AOB", dir, ats, part);
     else
         buf[0] = 0;
 }

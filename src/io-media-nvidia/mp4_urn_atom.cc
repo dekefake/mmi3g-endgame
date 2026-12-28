@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: strlen=0x08045d20 memcpy=0x0804524c s_082b32ec=0x082b32ec */
+/* asmtree-syms: strlen=0x08045d20 memcpy=0x0804524c "data entry URN"=0x082b32ec */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -39,7 +39,6 @@ struct Mp4Urn : Mp4Atom {
     char *data;
 };
 
-extern const char s_082b32ec[] __asm__("s_082b32ec");
 
 extern "C" u32 strlen(const char *s);
 extern "C" void *memcpy(void *d, const void *s, u32 n);
@@ -71,7 +70,7 @@ int mp4_create_urn_atom(Mp4Urn **outAtom)
     if (err)
         goto bail;
     self->type = 0x75726e20;
-    self->name = s_082b32ec;
+    self->name = "data entry URN";
     self->create_from = urn_read;
     self->destroy = urn_destroy;
     self->calc_size = urn_calc_size;

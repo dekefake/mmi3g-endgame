@@ -60,7 +60,6 @@ struct Mp4UrnEntry {
     char *name_urn;
 };
 
-extern const char s_name_urn[] __asm__("s_082b32fc");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -84,7 +83,7 @@ int urn_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *inputStream)
     if (bytesToRead) {
         char *cp = self->name_urn;
         self->location = 0;
-        err = inputStream->read_data(inputStream, bytesToRead, self->name_urn, s_name_urn);
+        err = inputStream->read_data(inputStream, bytesToRead, self->name_urn, "nameURN");
         if (err) goto bail;
         self->bytes_read += bytesToRead;
         self->location_length = bytesToRead;

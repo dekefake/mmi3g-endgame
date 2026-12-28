@@ -2,8 +2,6 @@
 /* asmtree-syms: _ZdlPv=0x08045420 */
 inline void *operator new(unsigned int, void *p) throw() { return p; }
 
-__asm__(".set _ZTVN6NvmDvd4IUopE, 0x082b2d88");
-__asm__(".set _ZTV5CBase, 0x082bb72c - 8");
 __asm__(".global FUN_0828e6a0\n.set FUN_0828e6a0, _ZN8CUopBaseD1Ev");
 __asm__(".global FUN_0828e6c0\n.set FUN_0828e6c0, _ZThn4_N8CUopBaseD1Ev");
 __asm__(".global FUN_0828e6e0\n.set FUN_0828e6e0, _ZN8CUopBaseD0Ev");

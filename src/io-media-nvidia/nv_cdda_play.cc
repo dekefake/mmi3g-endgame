@@ -2,9 +2,9 @@
 /* asmtree-syms: atexit=0x08045b1c _Znaj=0x08044fdc fprintf=0x0804557c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
-extern const char s_m_pt[] __asm__("s_082b0fc4");
-extern const char s_assert[] __asm__("s_082b0ec4");
-extern const char s_nvptr_h[] __asm__("s_082b0f14");
+extern const char s_m_pt[] __asm__("nv_cdda_open_m_pt");
+extern const char s_assert[] __asm__("nv_cdda_open_assert_fmt");
+extern const char s_nvptr_h[] __asm__("nv_cdda_open_ptr_file");
 
 #define NV_STDERR ((void *)0x08380678)
 
@@ -67,13 +67,13 @@ struct fp_trace {
     char *buf;
 };
 
-extern fp_trace cd_trace_obj __asm__("d_083807ac");
-extern char cd_trace_guard __asm__("d_0838079c");
+extern fp_trace cd_trace_obj __asm__("nv_trace_obj");
+extern char cd_trace_guard __asm__("nv_trace_guard");
 extern "C" int atexit(void (*f)(void));
 void cd_trace_tcf(void) __asm__("FUN_0810d980");
 void cd_trace_print(fp_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
-extern const char s_not_opened[] __asm__("s_082b1158");
-extern const char s_start_failed[] __asm__("s_082b1170");
+extern const char nv_cdda_play_not_opened[] = "*** Cdda: Not opened!\n";
+extern const char nv_cdda_play_start_failed[] = "*** Cdda: Failed to start demux!\n";
 
 struct nv_place {
 };
@@ -133,14 +133,14 @@ int NvCdda::play()
 {
     cd_scope s(tracer, ctx, 5);
     if (__builtin_expect(!demux.m_pT, 1)) {
-        cd_trace_print(cd_trace_get(), 1, s_not_opened);
+        cd_trace_print(cd_trace_get(), 1, nv_cdda_play_not_opened);
         return 0x8000000a;
     }
     Close();
     sink->Seek(start, 0);
     int r = demux->Start();
     if (__builtin_expect(r < 0, 1)) {
-        cd_trace_print(cd_trace_get(), 1, s_start_failed);
+        cd_trace_print(cd_trace_get(), 1, nv_cdda_play_start_failed);
         return r;
     }
     open = 1;

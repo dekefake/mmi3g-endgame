@@ -56,7 +56,6 @@ int mp4_calc_base_size(Mp4Atom *self) __asm__("FUN_08137500");
     buffer += n; \
     self->bytes_written += n;
 
-extern const char s_082bc0b8[] __asm__("s_082bc0b8");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -82,7 +81,7 @@ int mp4_create_unknown_atom(Mp4Unknown **out)
         mp4_free(self);
         goto bail;
     }
-    self->name = s_082bc0b8;
+    self->name = "unknown atom";
     self->destroy = mp4_unknown_destroy;
     self->create_from = mp4_unknown_read;
     self->data = 0;

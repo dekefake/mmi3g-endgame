@@ -18,17 +18,15 @@ void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) throw() __asm__(
 int dsp_watch_destroy(DspWatch **pw) __asm__("FUN_08145ca0");
 dsp_usage *dsp_usage_get0(void) __asm__("FUN_080b0900");
 int dsp_usage_release(void *u, int id) __asm__("FUN_080b07a0");
-extern const char s_deinit[] __asm__("s_082b38c4");
-extern const char s_watch_failed[] __asm__("s_082b38dc");
 
 int CDspBoot::Deinit()
 {
     CNvLock lock(&m_mutex);
     int r = 0;
     if (m_running && --m_running == 0) {
-        nv_trace_nop(nv_trace_get_new(), 3, s_deinit);
+        nv_trace_nop(nv_trace_get_new(), 3, "Shutting down DSP....\n");
         if (dsp_watch_destroy((DspWatch **)&m_state) != 0) {
-            nv_trace_print(nv_trace_get(), 1, s_watch_failed);
+            nv_trace_print(nv_trace_get(), 1, "** nvTiShutdown Failed\n");
             r = 0x8000000a;
         }
         dsp_usage *u = dsp_usage_get0();

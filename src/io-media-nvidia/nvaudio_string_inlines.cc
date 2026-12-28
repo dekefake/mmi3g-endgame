@@ -1,4 +1,5 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer -nopad */
+__asm__(".set vt_INvHealthMonitorINvHealthCallback, _ZTVN16INvHealthMonitor17INvHealthCallbackE + 8");
 struct alloc {
     char c;
 };
@@ -20,7 +21,7 @@ struct quad {
     int d;
 };
 
-extern char vt_a[] __asm__("d_0829bda8");
+extern char vt_a[] __asm__("vt_INvHealthMonitorINvHealthCallback");
 
 int exchange_and_add(volatile int *mem, int val) __asm__("FUN_080629e8");
 void str_rep_destroy(struct str_rep *r, const alloc &a) __asm__("FUN_08063618");

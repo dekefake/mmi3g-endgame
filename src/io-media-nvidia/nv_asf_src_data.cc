@@ -34,7 +34,7 @@ struct NvGuid {
     bool operator==(const NvGuid &o) const __asm__("FUN_08117200");
 };
 
-extern const NvGuid g_asf_video_guid __asm__("d_082b20f4");
+extern const NvGuid asf_guids[];
 
 struct NvAvConf {
     int x0;
@@ -105,7 +105,7 @@ template <int N> int CDemuxAsf::OnData(NvAsfDataObj *p)
                 ((float)it->second.video.height / (float)it->second.aspect_y);
         else
             it->second.video.aspect = (float)it->second.video.width / (float)it->second.video.height;
-        if (it->second.type == g_asf_video_guid && it->second.pos > max)
+        if (it->second.type == asf_guids[37] && it->second.pos > max)
             m_video = it->first;
     }
     m_done = 1;

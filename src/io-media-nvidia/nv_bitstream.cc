@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-extern const unsigned gv_mask[] __asm__("d_082bec08");
+extern const unsigned gv_mask[] __asm__("bit_masks");
 
 struct gv_bits {
     const unsigned char *start;

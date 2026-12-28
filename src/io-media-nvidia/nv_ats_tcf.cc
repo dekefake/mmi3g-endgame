@@ -8,7 +8,7 @@ struct gp_trace {
     char *buf;
 };
 
-extern gp_trace gp_trace_obj __asm__("d_083807ac");
+extern gp_trace gp_trace_obj __asm__("nv_trace_obj");
 
 extern "C" void _ZdaPv(void *p);
 extern "C" void _ZdlPv(void *p);
@@ -24,7 +24,7 @@ struct gp_obj {
     void *vt;
 };
 
-__asm__(".set gp_vt_b68c, 0x082bb68c");
+__asm__(".set gp_vt_b68c, _ZTV11CControlCmd + 8");
 extern char gp_vt_b68c[];
 
 void gp_a_d1(gp_obj *p) __asm__("FUN_08216b40");

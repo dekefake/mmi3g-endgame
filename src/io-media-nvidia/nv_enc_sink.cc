@@ -59,8 +59,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 int atexit(void (*fn)(void));
@@ -96,8 +96,8 @@ int nvcap_time(char *p)
 static inline bool NV_FAILED(int r) { return r < 0; }
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 
-extern const char s_open_failed[] __asm__("s_082a997c");
-extern const char s_start_failed[] __asm__("s_082a99a8");
+extern const char s_open_failed[] __asm__("nv_file_audio_configure_fa_conf_failed");
+extern const char s_start_failed[] __asm__("nv_file_audio_configure_fa_audio_failed");
 
 struct NvSink {
     virtual int F0() = 0;

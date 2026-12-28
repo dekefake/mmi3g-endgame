@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN8CFileDvd4OpenEPKchi=d_0837d0c4 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN8CFileDvd4OpenEPKchi=0837d0c4 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 pthread_mutex_lock=0x08045c48 pthread_mutex_unlock=0x08045a5c _ZN9__gnu_cxx17_Atomic_add_mutexE=0x083806c8 pthread_create=0x08045090 getenv=0x08045198 atoi=0x08045ca8 clock_gettime=0x08044fac puts=0x080452ac fprintf=0x0804557c _Znaj=0x08044fdc atexit=0x08045b1c _ZNSs6assignEPKcj=0x08044fe8 strlen=0x08045d20 _ZNSs4_Rep11_S_terminalE=0x08380540 */
 #include <pthread.h>
 #pragma weak pthread_create
@@ -15,7 +15,7 @@ template<> void gx_ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &
 template<> gx_ustr::size_type gx_ustr::_S_empty_rep_storage[4];
 
 gx_ustr *gx_from_utf8(gx_ustr *s, const char *c) __asm__("FUN_080b7640");
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618");
 
 struct fq_trace {
@@ -26,8 +26,8 @@ struct fq_trace {
     char *buf;
 };
 
-extern fq_trace fq_trace_obj __asm__("d_083807ac");
-extern char fq_trace_guard __asm__("d_0838079c");
+extern fq_trace fq_trace_obj __asm__("nv_trace_obj");
+extern char fq_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void fq_trace_print(fq_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
@@ -58,13 +58,12 @@ static inline fq_trace *fq_trace_get(void)
 
 static inline bool FQ_FAILED(int r) { return r < 0; }
 
-extern const char fq_s_m_pt[] __asm__("s_082b939c");
-extern const char fq_s_assert[] __asm__("s_082b93a4");
-extern const char fq_s_nvptr_h[] __asm__("s_082b93c4");
-extern const char s_retry_timeout[] __asm__("s_082b934c");
-extern const char s_retrying[] __asm__("s_082b9364");
-extern const char s_clk_stop[] __asm__("s_082b9384");
-extern const char s_clk_start[] __asm__("s_082b93dc");
+extern const char nv_file_dvd_auth_open_retry_timeout[] = "NVMEDIA_RETRY_TIMEOUT";
+extern const char nv_file_dvd_auth_open_retrying[] = "Open retrying Authentication\n";
+extern const char nv_file_dvd_auth_open_clk_stop[] = "Err clk gettime stop";
+extern const char nv_file_dvd_auth_open_fq_s_m_pt[] = "m_pT";
+extern const char nv_file_dvd_auth_open_fq_s_assert[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_file_dvd_auth_open_fq_s_nvptr_h[] = "common/include/NvPtr.h";
 
 #define FQ_STDERR ((FILE *)0x08380678)
 
@@ -113,7 +112,7 @@ template <class T> struct NvPtr {
     T *m_pT;
     T *operator->()
     {
-        (m_pT) || (fprintf(FQ_STDERR, fq_s_assert, fq_s_nvptr_h, 0x85, fq_s_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(FQ_STDERR, nv_file_dvd_auth_open_fq_s_assert, nv_file_dvd_auth_open_fq_s_nvptr_h, 0x85, nv_file_dvd_auth_open_fq_s_m_pt) && --*(volatile int *)0);
         return m_pT;
     }
     void Release()
@@ -178,7 +177,7 @@ __asm__(".global FUN_081961c0\n.set FUN_081961c0, _ZN8CFileDvd4OpenEPKchi");
 int CFileDvd::Open(const char *path, unsigned char layer, int x)
 {
     int r;
-    const char *e = getenv(s_retry_timeout);
+    const char *e = getenv(nv_file_dvd_auth_open_retry_timeout);
     unsigned timeout = 30;
     if (e)
         timeout = atoi(e);
@@ -207,7 +206,7 @@ int CFileDvd::Open(const char *path, unsigned char layer, int x)
     m_x1c = 0;
     struct timespec t0, t1;
     if (clock_gettime(CLOCK_REALTIME, &t0) == -1)
-        puts(s_clk_start);
+        puts("Err clk gettime start");
     for (;;) {
         r = m_css->Open(0, m_path.c_str());
         if (FQ_FAILED(r))
@@ -233,10 +232,10 @@ int CFileDvd::Open(const char *path, unsigned char layer, int x)
         }
         m_css->Close();
         if (clock_gettime(CLOCK_REALTIME, &t1) == -1)
-            puts(s_clk_stop);
+            puts(nv_file_dvd_auth_open_clk_stop);
         if ((unsigned)(t1.tv_sec - t0.tv_sec) > timeout)
             return 0x8000000a;
-        fq_trace_print(fq_trace_get(), 1, s_retrying);
+        fq_trace_print(fq_trace_get(), 1, nv_file_dvd_auth_open_retrying);
     }
     m_x1c = 1;
 out:

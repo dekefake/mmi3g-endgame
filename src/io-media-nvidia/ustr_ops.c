@@ -8,7 +8,7 @@ struct ustr_rep {
     unsigned cap;
     int ref;
 };
-extern const uchar16 ustr_term __asm__("d_082a6f60");
+extern const uchar16 ustr_term __asm__("ustr_term");
 void ustr_replace_aux(struct ustr *s, uchar16 *b, uchar16 *e, unsigned n, uchar16 c) __asm__("FUN_080bad60");
 void ustr_append_aux(struct ustr *s, unsigned n, uchar16 c) __asm__("FUN_080bae00");
 void ustr_assign_buf(struct ustr *s, const uchar16 *p, unsigned n) __asm__("FUN_080baa60");

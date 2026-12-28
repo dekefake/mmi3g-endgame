@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CVtsi_MatD1Ev,_ZN9CVtsi_MatD0Ev */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_call_unexpected=0x08045228 _ZdlPv=0x08045420 */
-__asm__(".set _ZTIi, d_082a9f28");
-__asm__(".set _ZTV5CBase, 0x082bb72c - 8");
-__asm__(".set _ZTV9CVtsi_Mat, 0x082c0da8 - 8");
+__asm__(".set _ZTIi, _ZTI8NvResult");
 
 struct sr_title;
 
@@ -50,7 +48,6 @@ struct vt_mcext {
     void load(sr_stream *p) __asm__("FUN_0825fea0");
 };
 
-extern const char vt_vts_id[] __asm__("d_082c0d90");
 
 struct CVtsi_Mat : CBase {
     unsigned cat;
@@ -82,7 +79,7 @@ CVtsi_Mat::CVtsi_Mat(sr_title *o) : CBase(o)
 
 void CVtsi_Mat::load(sr_stream *p) throw(int)
 {
-    p->check(vt_vts_id, 12);
+    p->check("DVDVIDEO-VTS", 12);
     p->skip(22);
     cat = p->u32();
     p->skip(0x9a);

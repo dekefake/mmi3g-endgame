@@ -9,8 +9,8 @@ hc_conv *hc_conv_new_b() __asm__("FUN_08286280");
 
 extern void *const hc_pred_vt[] __asm__("hc_vp1_pred_vt");
 extern void *const hc_pred_base_vt[] __asm__("hc_vp1_pred_base_vt");
-__asm__(".set hc_vp1_pred_vt, d_082bf5f7 + 0x319\n"
-        ".set hc_vp1_pred_base_vt, d_082bf962 + 0xa");
+__asm__(".set hc_vp1_pred_vt, _ZTV19CNvH264PredVP1DXVA2 + 8\n"
+        ".set hc_vp1_pred_base_vt, _ZTV6ddsp_i + 8");
 
 struct hc_conv_slot {
     int pad;

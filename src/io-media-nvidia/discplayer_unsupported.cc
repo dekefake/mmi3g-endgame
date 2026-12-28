@@ -28,10 +28,6 @@ struct iom_graph {
     struct dp_transition transition;
 };
 
-extern const char msg_get_resources[] __asm__("s_0829f6b4");
-extern const char msg_set_resources[] __asm__("s_0829f6d4");
-extern const char msg_set_transition[] __asm__("s_0829f6f0");
-extern const char msg_get_transition[] __asm__("s_0829f728");
 
 void graph_error(void *h, struct graph_err *e, const char *msg, ...) __asm__("FUN_0807c5e0");
 
@@ -47,7 +43,7 @@ int discplayer_get_resources(struct iom_graph *g, int a, int b, int c)
     err.code = 0x10003;
     err.a = 0;
     err.b = 0;
-    graph_error(g->err_handle, &err, msg_get_resources);
+    graph_error(g->err_handle, &err, "get_resources: not supported");
     return -1;
 }
 
@@ -58,7 +54,7 @@ int discplayer_set_resources(struct iom_graph *g, int a, int b, int c)
     err.code = 0x10003;
     err.a = 0;
     err.b = 0;
-    graph_error(g->err_handle, &err, msg_set_resources);
+    graph_error(g->err_handle, &err, "set_resoures: not supported");
     return -1;
 }
 
@@ -73,7 +69,7 @@ int discplayer_set_transition(struct iom_graph *g, struct dp_transition *t)
     err.code = 0x10003;
     err.a = 0;
     err.b = 0;
-    graph_error(g->err_handle, &err, msg_set_transition);
+    graph_error(g->err_handle, &err, "Set_transition failed: DVD does not support transitions");
     return -1;
 }
 
@@ -88,6 +84,6 @@ int discplayer_get_transition(struct iom_graph *g, struct dp_transition *t)
     err.code = 0x10003;
     err.a = 0;
     err.b = 0;
-    graph_error(g->err_handle, &err, msg_get_transition);
+    graph_error(g->err_handle, &err, "Get transition failed: not supported");
     return -1;
 }

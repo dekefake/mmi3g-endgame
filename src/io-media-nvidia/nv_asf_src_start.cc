@@ -2,14 +2,15 @@
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include <map>
 #include <vector>
+extern const char nv_asf_src_start_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
 
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
-extern const char nv_ptr_expr[] __asm__("s_082b0578");
-extern const char nv_ptr_fmt[] __asm__("s_082b0534");
-extern const char nv_ptr_file[] __asm__("s_082b0580");
+extern const char nv_ptr_expr[] __asm__("nv_asf_src_metadata_ptr_expr");
+extern const char nv_asf_src_start_nv_ptr_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_ptr_file[] __asm__("nv_asf_src_metadata_ptr_file");
 
-#define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, nv_ptr_fmt, nv_ptr_file, l, s) && --*(volatile int *)0))
+#define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, nv_asf_src_start_nv_ptr_fmt, nv_ptr_file, l, s) && --*(volatile int *)0))
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
@@ -67,7 +68,7 @@ struct NvGuid {
 __asm__(".set _ZN6NvGuidC1ERKS_, FUN_08183d40");
 __asm__(".set _ZNK6NvGuideqES_, FUN_08183d60");
 
-extern const NvGuid nv_asf_drm_guid __asm__("d_082c52d8");
+extern const NvGuid nv_asf_drm_guid __asm__("nv_asf_drm_guid");
 
 struct NvDrmItem {
     NvGuid id;

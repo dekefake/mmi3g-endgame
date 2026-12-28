@@ -118,11 +118,6 @@ struct DspWait {
     int d[2];
 };
 
-extern const char s_chaninfo[] __asm__("s_082b3f2c");
-extern const char s_context[] __asm__("s_082b3f58");
-extern const char s_wrong_id[] __asm__("s_082b3f84");
-extern const char s_load_failed[] __asm__("s_082b3fb8");
-extern const char s_get_info[] __asm__("s_082b3fdc");
 extern const char s_init_failed[] __asm__("s_082b400c");
 extern const char s_memmap[] __asm__("s_082b402c");
 extern const char s_config_failed[] __asm__("s_082b4054");
@@ -149,17 +144,17 @@ int dsp_codec_load(DspWatch *w, const char *name, DspCodec **pc, int (*cb)(void 
     unsigned short type;
     DspChanInfo *ci = (DspChanInfo *)malloc(sizeof(DspChanInfo));
     if (ci == 0) {
-        puts(s_chaninfo);
+        puts("*** ERROR: could not create channelInfo ");
         return -1;
     }
     int r = dsp_codec_info(name, &type, ci);
     if (r < 0) {
-        puts(s_get_info);
+        puts("*** ERROR: could not get channel/codec Info ");
         return r;
     }
     *pc = (DspCodec *)malloc(sizeof(DspCodec));
     if (*pc == 0) {
-        puts(s_context);
+        puts("*** ERROR: could not create codecContext ");
         return -1;
     }
     (*pc)->type = type;
@@ -171,7 +166,7 @@ int dsp_codec_load(DspWatch *w, const char *name, DspCodec **pc, int (*cb)(void 
         dsp_mem_free(w->client, w->dev, (*pc)->mem);
         dsp_ctx_free(w, (*pc)->id);
         free(*pc);
-        puts(s_load_failed);
+        puts("*** ERROR: nvTiCodecLoad() failed ");
         return -1;
     }
     DspCodec *c = *pc;
@@ -181,7 +176,7 @@ int dsp_codec_load(DspWatch *w, const char *name, DspCodec **pc, int (*cb)(void 
     c->x20 = m->b;
     c->map = (DspMemMap *)z;
     if (c->id > 16 || c->ch > 16) {
-        puts(s_wrong_id);
+        puts("*** ERROR: nvTiCodecLoad(): Wrong context/codec Id ");
         return -1;
     }
     w->slot[c->ch] = c->id;

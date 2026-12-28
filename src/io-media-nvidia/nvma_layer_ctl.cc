@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_layer;
 
@@ -9,19 +9,19 @@ struct nvma_ops {
     void *pad18[7];
     int (*plane)(nvma_layer *l, int n);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 struct nvma_fifo_ops {
     void *pad0[15];
     int (*sync)(nvma_layer *l, int on);
 };
-extern nvma_fifo_ops nvma_fifo_ops_obj __asm__("d_082c5438");
+extern nvma_fifo_ops nvma_fifo_ops_obj __asm__("nv_fifo_ops_obj");
 
 struct nvma_vip_ops {
     void *pad0[2];
     int (*select)(nvma_layer *l, int n);
 };
-extern nvma_vip_ops nvma_vip_ops_obj __asm__("d_082c5474");
+extern nvma_vip_ops nvma_vip_ops_obj __asm__("nvma_disp_ops_obj");
 
 struct nvma_layer {
     char pad0[32];

@@ -24,10 +24,10 @@ struct nv_pair {
 #define NV_ASSERT(x, line, s) \
     (x) || (fprintf(NV_STDERR, msg_assert, nvptr_file, line, s) && --*(volatile int *)0)
 
-extern const char msg_assert[] __asm__("s_082970f4");
-extern const char nvptr_file[] __asm__("s_08297ee4");
-extern const char str_m_pt[] __asm__("s_08297f4c");
-extern const char str_not_m_pt[] __asm__("s_08297f54");
+extern const char msg_assert[] __asm__("maudio_encoder_ctor_assert");
+extern const char nvptr_file[] __asm__("mixer_runtime_nvptr_file");
+extern const char str_m_pt[] __asm__("mixer_runtime_m_pt");
+extern const char str_not_m_pt[] __asm__("mixer_runtime_not_m_pt");
 
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);
@@ -126,3 +126,6 @@ void nv_trace_set_level(struct nv_trace *t, int level)
 {
     t->level = level;
 }
+
+void (*nv_global_init_entry)(void) __attribute__((section(".ctors"))) = nv_global_init;
+void (*nv_global_fini_entry)(void) __attribute__((section(".dtors"))) = nv_global_fini;

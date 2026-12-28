@@ -1,9 +1,9 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=FUN_082620c0=d_0837f17c,_ZN8sp_proxyC2EP8sr_title=d_0837f190,_ZN8sp_proxyC1EP8sr_title=d_0837f1a4 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=FUN_082620c0=0837f17c,_ZN8sp_proxyC2EP8sr_title=0837f190,_ZN8sp_proxyC1EP8sr_title=0837f1a4 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_call_unexpected=0x08045228 */
-__asm__(".set _ZTIi, d_082a9f28");
-__asm__(".set _ZTV8sr_owner, 0x082bb72c - 8");
-__asm__(".set _ZTV5sp_ix, 0x082bb6a4 - 8");
-__asm__(".set _ZTV8sp_proxy, 0x082c0b18 - 8");
+__asm__(".set _ZTIi, _ZTI8NvResult");
+__asm__(".set _ZTV8sr_owner, _ZTV5CBase");
+__asm__(".set _ZTV5sp_ix, _ZTV7INavCmd");
+__asm__(".set _ZTV8sp_proxy, _ZTV10CNavCmdIns");
 union sp_args {
     int i[3];
 };

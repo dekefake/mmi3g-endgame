@@ -13,8 +13,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) throw() __asm__("FUN_080acae0");
 void ft_ts_trace_tcf(void) __asm__("FUN_081c0220");
@@ -52,8 +52,6 @@ static inline nv_trace *nv_trace_get2(void)
     return &nv_trace_obj;
 }
 
-extern const char s_pat_version[] __asm__("s_082b9ec0");
-extern const char s_pat_pmt[] __asm__("s_082b9f04");
 
 struct CNvBitReader {
     CNvBitReader(const unsigned char *p, unsigned len);
@@ -137,7 +135,6 @@ struct CNvTransportParser {
 __asm__(".set _ZN12CNvBitReaderC1EPKhj, FUN_08231840\n"
         ".set _ZN12CNvBitReaderD1Ev, FUN_08231880\n"
         ".set _ZN6CNvCrcC1Eijjiii, FUN_0824b700\n"
-        ".set _ZTV25CNvTransportSectionFilter, d_082b9e40\n"
         ".set _ZNSt6vectorI9TsProgramSaIS0_EE5eraseEN9__gnu_cxx17__normal_iteratorIPS0_S2_EES6_, FUN_081c05a0\n"
         ".set _ZNSt6vectorI9TsProgramSaIS0_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS0_S2_EERKS0_, FUN_081c0620\n"
         ".global FUN_081ac760\n"
@@ -151,7 +148,7 @@ int CNvTransportParser::OnPATSection(CNvTransportSectionFilter *f)
     if (!f->current || f->version == m_patVersion)
         return 0;
     if (m_patVersion != 0xff && f->version != ((m_patVersion + 1) & 31))
-        nv_trace_nop(nv_trace_get(), 3, s_pat_version, m_patVersion, f->version);
+        nv_trace_nop(nv_trace_get(), 3, "Found non-sequencial PAT version numbers (Current = %d, Next = %d)\n", m_patVersion, f->version);
     m_patVersion = f->version;
     CNvBitReader br(f->buf + 8, f->fill);
     unsigned n = (len - 9) >> 2;
@@ -179,7 +176,7 @@ int CNvTransportParser::OnPATSection(CNvTransportSectionFilter *f)
         unsigned pid = m_progs[j].pid;
         if (m_pids[pid] == 0)
             m_pids[pid] = new CNvTransportSectionFilter(this);
-        nv_trace_nop(nv_trace_get2(), 3, s_pat_pmt, m_progs[j].pid, j, m_progs[j].number);
+        nv_trace_nop(nv_trace_get2(), 3, "PAT:: PMT PID = %X, Program Number = %d, ID = %X\n", m_progs[j].pid, j, m_progs[j].number);
     }
     return 0;
 }

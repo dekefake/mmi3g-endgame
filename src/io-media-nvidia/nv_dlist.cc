@@ -12,8 +12,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void gm_trace_tcf(void) __asm__("FUN_0820b8a0");
@@ -33,9 +33,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char gm_s_next[] __asm__("s_082bba1c");
-extern const char gm_s_prev[] __asm__("s_082bba44");
-extern const char gm_s_link[] __asm__("s_082bba68");
 
 struct gm_pgc;
 
@@ -127,7 +124,7 @@ int gm_nav::NextDlist()
         return 0;
     dl.n = n + 1;
     int asvn = gm_dl_get(pgc, dl.id, n + 1);
-    nv_trace_nop(nv_trace_get(), 3, gm_s_next, dl.n, count, asvn);
+    nv_trace_nop(nv_trace_get(), 3, "NextDlist (DLISTN = %d of %d, ASVN %d)\n", dl.n, count, asvn);
     return Play(0, asvn);
 }
 
@@ -138,7 +135,7 @@ int gm_nav::PrevDlist()
     dl.n--;
     gm_pgc *pgc = gm_get_pgc(bp()->dvd()->info());
     int asvn = gm_dl_get(pgc, dl.id, dl.n);
-    nv_trace_nop(nv_trace_get(), 3, gm_s_prev, dl.n, asvn);
+    nv_trace_nop(nv_trace_get(), 3, "PrevDlist (DLISTN = %d, ASVN %d)\n", dl.n, asvn);
     return Play(0, asvn);
 }
 
@@ -149,7 +146,7 @@ int gm_nav::LinkDlist(unsigned int n)
     gm_pgc *pgc = gm_get_pgc(bp()->dvd()->info());
     dl.n = n;
     int asvn = gm_dl_get(pgc, dl.id, n);
-    nv_trace_nop(nv_trace_get(), 3, gm_s_link, dl.n, asvn);
+    nv_trace_nop(nv_trace_get(), 3, "LinkDlist (DLISTN = %d, ASVN %d)\n", dl.n, asvn);
     return Play(0, asvn);
 }
 

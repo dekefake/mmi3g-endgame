@@ -45,9 +45,10 @@ typedef struct gs_Movie {
 
 typedef struct gs_FILE gs_FILE;
 
-extern const char s_082bc2e4[] __asm__("s_082bc2e4");
-extern const char s_082bc2e8[] __asm__("s_082bc2e8");
-extern const char gs_ftyp_header[] __asm__("d_0837a4ac");
+char gs_ftyp_header[24] = {
+    0, 0, 0, 24, 102, 116, 121, 112, 51, 103, 112, 53, 0, 0, 2, 0, 51, 103, 112, 53, 51, 103, 112,
+    52
+};
 
 int mp4_movie_create_descriptors(gs_Movie *m) __asm__("FUN_08130300");
 int mp4_mdat_finish(gs_Atom *mdat) __asm__("FUN_08221900");
@@ -106,7 +107,7 @@ int gs_movie_write_file(gs_Movie *movie, const char *filename)
     fd = 0;
     if (movie == 0 || filename == 0)
         goto bail;
-    fd = gs_fopen(filename, s_082bc2e4);
+    fd = gs_fopen(filename, "wb");
     if (fd == 0) {
         err = -4;
         goto bail;
@@ -178,7 +179,7 @@ int gs_movie_append_file(gs_Movie *movie, const char *filename)
     err = mdat->calc_size(mdat);
     if (err)
         goto bail;
-    fd = gs_fopen(filename, s_082bc2e8);
+    fd = gs_fopen(filename, "a+b");
     if (fd == 0) {
         err = -4;
         goto bail;

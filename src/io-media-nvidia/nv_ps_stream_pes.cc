@@ -8,8 +8,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 int atexit(void (*fn)(void));
@@ -22,7 +22,7 @@ __asm__(".set __udivdi3, FUN_08045bac");
 void nv_ps_trace_tcf(void) __asm__("FUN_08128520");
 void nv_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 
-extern const char s_scr[] __asm__("s_082b294c");
+extern const char s_scr[] = "NvMpegPsStreamParser: fileoff %8lu  scr %8ld (%6ld.%03u ms) %s %8ld %s %8ld      scr base %ld scr corr %ld  time at ref %ld ms\n";
 
 static inline struct nv_trace *nv_trace_get(void)
 {

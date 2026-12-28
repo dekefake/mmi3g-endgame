@@ -11,7 +11,7 @@ typedef std::basic_string<unsigned short> ho_ustr;
 template<> void ho_ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
 template<> ho_ustr::size_type ho_ustr::_S_empty_rep_storage[4];
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
         ".set _ZN10CNvUnicode10AssignUTF8EPKc, FUN_080b7640");
 
@@ -87,13 +87,11 @@ struct hv_trace {
     int size;
     char *buf;
 };
-extern hv_trace hv_trace_obj __asm__("d_083807ac");
-extern char hv_trace_guard __asm__("d_0838079c");
+extern hv_trace hv_trace_obj __asm__("nv_trace_obj");
+extern char hv_trace_guard __asm__("nv_trace_guard");
 void hv_trace_debug(hv_trace *t, int level, const char *fmt, ...) throw() __asm__("FUN_080acae0");
 void hv_trace_release(hv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void hv_trace_tcf(void) __asm__("FUN_0824ae00");
-extern const char hv_s_connect[] __asm__("s_082bf420");
-extern const char hv_s_failed[] __asm__("s_082bf440");
 
 static inline hv_trace *hv_trace_get(void)
 {
@@ -177,10 +175,10 @@ int ho_conn_validate(ho_conn *const c)
     unsigned port;
     if (__builtin_expect(!INvNetFile::ParseRemotePath(c->path.c_str(), port, host), 0))
         return 0x8000000a;
-    hv_trace_debug(hv_trace_get(), 3, hv_s_connect, c->path.c_str(), port);
+    hv_trace_debug(hv_trace_get(), 3, "Reopening file %s, on host %X\n", c->path.c_str(), port);
     bool f = c->Connect(port, (unsigned)-1) < 0;
     if (__builtin_expect(f, 1)) {
-        hv_trace_release(hv_trace_get(), 1, hv_s_failed, port);
+        hv_trace_release(hv_trace_get(), 1, "*** Failed to connect to host %X\n", port);
         ho_conn_invalidate(c);
         return 0x8000000a;
     }

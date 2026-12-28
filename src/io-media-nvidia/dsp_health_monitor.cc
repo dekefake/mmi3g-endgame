@@ -12,8 +12,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 void dsp_iface_trace_tcf(void) __asm__("FUN_08142720");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
@@ -40,9 +40,6 @@ inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_thread_name[] __asm__("s_082b34bc");
-extern const char s_no_context[] __asm__("s_082b34d8");
-extern const char s_not_stopped[] __asm__("s_082b3520");
 
 int NvThreadPriority(int id) throw();
 struct CDspBoot;
@@ -154,9 +151,7 @@ __asm__(".set _ZN25CNvDspHealthMonitorThread6OnCmd2Ev, FUN_081422a0");
 __asm__(".set _ZN25CNvDspHealthMonitorThread7OnCrashEv, FUN_081422c0");
 __asm__(".set _ZN25CNvDspHealthMonitorThread7OnQueryEv, FUN_081423c0");
 __asm__(".set _ZN25CNvDspHealthMonitorThread4QuitEv, FUN_081424e0");
-__asm__(".set _ZTV15CNvWorkerThreadI22NvDspHealthMonitorTaskLi32EE, 0x082b3718");
-__asm__(".set _ZTV19INvDspHealthMonitor, 0x082b375c");
-__asm__(".set _ZTV25CNvDspHealthMonitorThread, 0x082b3420");
+__asm__(".set _ZTV15CNvWorkerThreadI22NvDspHealthMonitorTaskLi32EE, _ZTV15CNvWorkerThreadI22NvDspHealthMonitorTaskLj32EE");
 __asm__(".global FUN_08140d60\n.set FUN_08140d60, _ZN25CNvDspHealthMonitorThreadC1Ev");
 __asm__(".global FUN_081410e0\n.set FUN_081410e0, _ZN25CNvDspHealthMonitorThreadD2Ev");
 __asm__(".global FUN_081413a0\n.set FUN_081413a0, _ZN25CNvDspHealthMonitorThreadD1Ev");
@@ -165,7 +160,7 @@ __asm__(".global FUN_08141940\n.set FUN_08141940, _ZN25CNvDspHealthMonitorThread
 __asm__(".global FUN_08141a40\n.set FUN_08141a40, _ZN25CNvDspHealthMonitorThread4StopEv");
 
 CNvDspHealthMonitorThread::CNvDspHealthMonitorThread()
-    : CNvWorkerThread<NvDspHealthMonitorTask, 32>(s_thread_name, NvThreadPriority(46))
+    : CNvWorkerThread<NvDspHealthMonitorTask, 32>("CNvDspHealthMonitorThread", NvThreadPriority(46))
 {
     running = 0;
     enabled = 1;
@@ -178,7 +173,7 @@ CNvDspHealthMonitorThread::CNvDspHealthMonitorThread()
     handlers[4] = &CNvDspHealthMonitorThread::OnQuery;
     CDspBoot *b = dsp_boot_instance();
     if (!b)
-        nv_trace_print(nv_trace_get(), 1, s_no_context);
+        nv_trace_print(nv_trace_get(), 1, "### Unable to get DSP context, system may have run out of memory ####\n");
     else
         dsp = dsp_boot_state(b);
 
@@ -187,7 +182,7 @@ CNvDspHealthMonitorThread::CNvDspHealthMonitorThread()
 CNvDspHealthMonitorThread::~CNvDspHealthMonitorThread()
 {
     if (running)
-        nv_trace_print(nv_trace_get(), 1, s_not_stopped);
+        nv_trace_print(nv_trace_get(), 1, "*** Heart Beat Monitoring module is not stopped properly!!!\n");
 }
 
 int CNvDspHealthMonitorThread::Start()

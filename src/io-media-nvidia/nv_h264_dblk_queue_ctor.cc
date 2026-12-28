@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI8ge_qitemEC1Ej=FUN_081e97c0,_ZN8hc_QueueI8ge_qitemED1Ev=FUN_081e9940 -lsda=FUN_081e97c0=d_0837de82,FUN_081e9940=d_0837de8c */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI8ge_qitemEC1Ej=FUN_081e97c0,_ZN8hc_QueueI8ge_qitemED1Ev=FUN_081e9940 -lsda=FUN_081e97c0=0837de82,FUN_081e9940=0837de8c */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc _ZdaPv=0x08045984 */
 
 struct hc_Mutex {
@@ -50,7 +50,7 @@ template <class T> hc_Queue<T>::~hc_Queue()
         delete[] buf;
 }
 
-extern int ge_q_tag __asm__("d_082b5314");
+extern int ge_q_tag __asm__("nv_thread_prio_default");
 
 struct ge_qitem {
     int a;

@@ -4,9 +4,9 @@ extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 }
 
-extern const char fr_sf_s_m_pt[] __asm__("s_082b9768");
-extern const char fr_sf_s_assert[] __asm__("s_082b9770");
-extern const char fr_sf_s_nvptr_h[] __asm__("s_082b9790");
+extern const char nv_sector_file_fr_sf_s_m_pt[] = "m_pT";
+extern const char nv_sector_file_fr_sf_s_assert[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_sector_file_fr_sf_s_nvptr_h[] = "common/include/NvPtr.h";
 
 #define FR_SF_STDERR ((void *)0x08380678)
 
@@ -14,7 +14,7 @@ template <class T> struct FrSfPtr {
     T *m_pT;
     T *operator->()
     {
-        (m_pT) || (fprintf(FR_SF_STDERR, fr_sf_s_assert, fr_sf_s_nvptr_h, 0x85, fr_sf_s_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(FR_SF_STDERR, nv_sector_file_fr_sf_s_assert, nv_sector_file_fr_sf_s_nvptr_h, 0x85, nv_sector_file_fr_sf_s_m_pt) && --*(volatile int *)0);
         return m_pT;
     }
 };

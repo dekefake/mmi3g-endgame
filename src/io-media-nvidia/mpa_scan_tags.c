@@ -42,10 +42,7 @@ struct mpega_scan {
 };
 
 void AoLog(int level, const char *fmt, ...);
-extern const char s_id3[] __asm__("d_082a45ec");
-extern const char s_082a47f4[] __asm__("s_082a47f4");
-extern const char s_082a4828[] __asm__("s_082a4828");
-extern const char s_082a4868[] __asm__("s_082a4868");
+extern const char s_id3[] __asm__("mpa_probe_id3");
 int mpega_find_header(unsigned char *buf, int len, unsigned int *offset, unsigned char *ref) __asm__("FUN_08090600");
 int mpega_parse_id3v22(struct mpega_id3 *t) __asm__("FUN_080918a0");
 int mpega_parse_id3v2(struct mpega_id3 *t, int v4) __asm__("FUN_08090d60");
@@ -102,7 +99,7 @@ int FUN_08092d00(struct mpega_src *s, struct mpega_scan *sc, int size, int flags
                         break;
                     }
                 } else
-                    AoLog(2, s_082a47f4);
+                    AoLog(2, "mpega_parser: skipping parsing of corrupted ID3 Tag");
             }
             if (sc->filesize != 0)
                 remain = sc->filesize - sc->len;
@@ -123,12 +120,12 @@ int FUN_08092d00(struct mpega_src *s, struct mpega_scan *sc, int size, int flags
                         if (mpega_parse_id3v1(t, s) > 0)
                             t->v1pos = sc->pos;
                         else
-                            AoLog(3, s_082a4828, hdr[3],
+                            AoLog(3, "ID3Tag V2.%d size %dbytes max = %d checking id3v1 failed for %s", hdr[3],
                                   sc->len, 0x8000, s->path);
                     }
                 }
                 if ((flags & 1) && s->io->seek(s->handle, sc->len, 0) < 0) {
-                    AoLog(2, s_082a4868);
+                    AoLog(2, "mpega_parser->ParseID3() couldn't seek back to first mp3 sync word");
                     return -1;
                 }
                 sc->pos = sc->len;

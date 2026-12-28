@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 strlen=0x08045d20 strcpy=0x08044fb8 _Znaj=0x08044fdc _ZdaPv=0x08045984 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char nv_rc_expr[] __asm__("s_082b71b8");
-extern const char nv_rc_fmt[] __asm__("s_082b71dc");
-extern const char nv_rc_file[] __asm__("s_082b71fc");
+extern const char nv_rc_expr[] __asm__("nv_file_handle_common_nv_rc_expr") = "__INvRefCountIMPL_m_ulRefCount == 0";
+extern const char nv_rc_fmt[] __asm__("nv_file_handle_common_nv_rc_fmt") = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_rc_file[] __asm__("nv_file_handle_common_nv_rc_file") = "common/include/NvRefCountImpl.h";
 extern "C" {
 namespace std {
 unsigned strlen(const char *s);
@@ -13,9 +13,7 @@ using std::strlen;
 using std::strcpy;
 #include "nv_file_handle.h"
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894\n"
-        ".set _ZTVN7INvFile7IHandleE, 0x082b6b30\n"
-        ".set _ZTV19CNvFileHandleCommon, 0x082b701c\n"
+__asm__(        ".set _ZTV19CNvFileHandleCommon, 0x082b701c\n"
         ".set _ZTT19CNvFileHandleCommon, 0x082b7178\n"
         ".global FUN_08172b40\n.set FUN_08172b40, _ZN19CNvFileHandleCommonC2EPKc\n"
         ".global FUN_08172ca0\n.set FUN_08172ca0, _ZN19CNvFileHandleCommonC1EPKc\n"

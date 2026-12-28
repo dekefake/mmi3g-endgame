@@ -49,7 +49,6 @@ struct CBuffers {
     CNvQueueCallback *client;
 };
 
-__asm__(".set _ZTV8CBuffers, 0x082b0b70 - 8");
 __asm__(".set _ZN8CBuffers7DestroyEv, FUN_081064e0");
 __asm__(".set _ZN16CNvQueueCallbackC1EP8CBuffers, FUN_081068e0");
 __asm__(".set _ZN16CNvQueueCallbackD1Ev, FUN_081073a0");

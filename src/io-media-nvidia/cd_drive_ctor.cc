@@ -1,8 +1,8 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN10CNvCdDriveC2Ei=d_0837ab71,_ZN10CNvCdDriveC1Ei=d_0837ab79 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN10CNvCdDriveC2Ei=0837ab71,_ZN10CNvCdDriveC1Ei=0837ab79 */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 getenv=0x08045198 atoi=0x08045ca8 devctl=0x08045690 _Znaj=0x08044fdc atexit=0x08045b1c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char rc_expr[] __asm__("s_082a61cc");
-extern const char rc_fmt[] __asm__("s_082a61f0");
-extern const char rc_file[] __asm__("s_082a6210");
+extern const char rc_expr[] __asm__("cd_drive_ctor_rc_expr");
+extern const char rc_fmt[] __asm__("cd_drive_ctor_rc_fmt");
+extern const char rc_file[] __asm__("cd_drive_ctor_rc_file");
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern "C" char *getenv(const char *name);
 extern "C" int atoi(const char *s);
@@ -33,8 +33,8 @@ struct NvTraceInit {
     NvTraceInit() : x0(1), x4(0), level(3), size(0x2000), buf(new char[0x2000]) {}
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 void nv_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
@@ -48,12 +48,12 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_drive_env[] __asm__("s_082a62dc");
-extern const char s_drive_fmt[] __asm__("s_082a62f0");
-extern const char s_media_env[] __asm__("s_082a6310");
-extern const char s_media_fmt[] __asm__("s_082a6328");
-extern const char s_media_def_fmt[] __asm__("s_082a6348");
-extern const char s_drive_def_fmt[] __asm__("s_082a6370");
+extern const char s_drive_env[] = "CDDVD_DRIVE_TIMEOUT";
+extern const char s_drive_fmt[] = "Using Drive Timeout %d secs!\n";
+extern const char s_media_env[] = "NVMEDIA_RETRY_TIMEOUT";
+extern const char s_media_fmt[] = "Using Media Timeout %d secs!\n";
+extern const char s_media_def_fmt[] = "Using Default Media Timeout %d secs!\n";
+extern const char s_drive_def_fmt[] = "Using Default Drive Timeout %d secs!\n";
 
 struct NvCss;
 NvCss *nv_css_get(void) __asm__("FUN_080c6f60");
@@ -137,10 +137,9 @@ struct CNvCdDrive : ICdDrive, INvRefCountImpl {
 };
 
 __asm__(".set _ZN21CNvDriveReadErrNotify11GetInstanceEv, FUN_080ac180");
-__asm__(".set _ZTV11INvRefCount, 0x082a689c - 8");
-__asm__(".set _ZTV8ICdDrive, 0x082a6864 - 8");
-__asm__(".set _ZTV10CNvCdDrive, 0x082a612c");
-__asm__(".set _ZTT10CNvCdDrive, 0x082a6190");
+__asm__(".set _ZTV8ICdDrive, _ZTV14INvCdDvdHandle");
+__asm__(".set _ZTV10CNvCdDrive, _ZTV17CNvCdDvdHandleQnx");
+__asm__(".set _ZTT10CNvCdDrive, _ZTT17CNvCdDvdHandleQnx");
 __asm__(".global FUN_080a9580\n.set FUN_080a9580, _ZN10CNvCdDriveC2Ei\n"
         ".global FUN_080a9a00\n.set FUN_080a9a00, _ZN10CNvCdDriveC1Ei");
 

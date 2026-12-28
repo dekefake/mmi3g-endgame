@@ -128,20 +128,16 @@ struct nv_cap {
     int x538;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);
 void nv_trace_tcf(void) __asm__("FUN_080a0d20");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_pal[] __asm__("d_082a5838");
-extern const char s_ntsc[] __asm__("s_082a583c");
-extern const char s_reconfigure[] __asm__("s_082a5844");
-extern const char s_start_capture[] __asm__("s_082a586c");
 extern const char s_start_failed[] __asm__("s_082a5894");
-extern const char s_stop_failed[] __asm__("s_082a57ec");
+extern const char s_stop_failed[] __asm__("nedl_capture_stop_stop_capture_failed");
 
 int nv_port_stop(nv_cap *self) __asm__("FUN_0809b820");
 int nv_port_free(void *p) __asm__("FUN_08151fa0");
@@ -192,7 +188,7 @@ int nv_vip_reconfigure(nv_cap *self)
 {
     if (self->vip == 0)
         return 0x8000000a;
-    nv_trace_print(nv_trace_get(), 1, s_reconfigure, self->std->x4 == 1 ? s_pal : s_ntsc);
+    nv_trace_print(nv_trace_get(), 1, "NvRender: Reconfigure Video Port to %s\n", self->std->x4 == 1 ? "PAL" : "NTSC");
     nv_port_stop(self);
     if (self->port_buf) {
         nv_port_free(self->port_buf);
@@ -205,7 +201,7 @@ int nv_vip_reconfigure(nv_cap *self)
         m.sync = 0;
         m.result = 0;
         m.cmd = 0;
-        nv_trace_print(nv_trace_get(), 1, s_start_capture);
+        nv_trace_print(nv_trace_get(), 1, "NvRender: Starting VIP Video Capture\n");
         nv_capture_start(self, &m);
     }
     return 0;

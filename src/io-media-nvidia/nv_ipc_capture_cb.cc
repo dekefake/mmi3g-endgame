@@ -12,9 +12,9 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
-extern char nv_mutex_obj __asm__("d_08380ee0");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
 
 void ipc_trace_tcf(void) __asm__("FUN_08112540");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
@@ -35,8 +35,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_bad_index[] __asm__("s_082b1b58");
-extern const char s_bad_msg[] __asm__("s_082b1b90");
 
 struct NvObj;
 struct NvObjVt {
@@ -134,7 +132,7 @@ int NvIpcCap:: WaitBuffer(unsigned idx)
         nv_buf_wait(&bufs.buf[idx]);
         return 0;
     }
-    nv_trace_print(nv_trace_get(), 1, s_bad_index);
+    nv_trace_print(nv_trace_get(), 1, "*** Invalid index, it exceeds max number of buffers\n");
     return 0x8000000a;
 }
 
@@ -144,8 +142,8 @@ struct CNvmRenderManagerIpc {
     int x8;
 };
 
-extern CNvmRenderManagerIpc ipc_inst __asm__("d_08381be4");
-extern char ipc_inst_guard __asm__("d_08381ba8");
+extern CNvmRenderManagerIpc ipc_inst __asm__("ipc_inst");
+extern char ipc_inst_guard __asm__("ipc_inst_guard");
 void ipc_ctor1(CNvmRenderManagerIpc *p) __asm__("FUN_0810ef20");
 void ipc_inst_tcf(void) __asm__("FUN_081126c0");
 
@@ -187,6 +185,6 @@ int ipc_cb(int id, void *in, int len, int *res, int rlen, NvIpcCap *self)
             n->obj->vt->notify(n->obj, n->id, 0);
         return r;
     }
-    nv_trace_print(nv_trace_get(), 1, s_bad_msg);
+    nv_trace_print(nv_trace_get(), 1, "OnServerCallback: Invalid Message\n");
     return 0;
 }

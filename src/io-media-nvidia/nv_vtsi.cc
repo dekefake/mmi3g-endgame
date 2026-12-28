@@ -1,13 +1,12 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN5CVtsiD1Ev,_ZN5CVtsiD0Ev -lsda=_ZN5CVtsiC2EP8sr_title=d_0837f418,_ZN5CVtsiC1EP8sr_title=d_0837f426,FUN_08267ba0=d_0837f434,FUN_08267d20=d_0837f448,FUN_08267e20=d_0837f45c */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN5CVtsiD1Ev,_ZN5CVtsiD0Ev -lsda=_ZN5CVtsiC2EP8sr_title=0837f418,_ZN5CVtsiC1EP8sr_title=0837f426,FUN_08267ba0=0837f434,FUN_08267d20=0837f448,FUN_08267e20=0837f45c */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_call_unexpected=0x08045228 */
-__asm__(".set _ZTIi, d_082a9f28");
-__asm__(".set _ZTV8sr_owner, 0x082bb72c - 8");
-__asm__(".set _ZTV5CVtsi, 0x082c0dd8 - 8");
-__asm__(".set _ZTV5vt_m0, 0x082c0da8 - 8");
-__asm__(".set _ZTV5vt_m1, 0x082c0e38 - 8");
-__asm__(".set _ZTV5vt_m2, 0x082c0e6c - 8");
-__asm__(".set _ZTV5vt_m3, 0x082c0d4c - 8");
-__asm__(".set _ZTV5vt_m4, 0x082c0e04 - 8");
+__asm__(".set _ZTIi, _ZTI8NvResult");
+__asm__(".set _ZTV8sr_owner, _ZTV5CBase");
+__asm__(".set _ZTV5vt_m0, _ZTV9CVtsi_Mat");
+__asm__(".set _ZTV5vt_m1, _ZTV13CVts_Ptt_Srpt");
+__asm__(".set _ZTV5vt_m2, _ZTV10CVts_Pgcit");
+__asm__(".set _ZTV5vt_m3, _ZTV13CVtsm_Pgci_Ut");
+__asm__(".set _ZTV5vt_m4, _ZTV10CVts_Tmapt");
 __asm__(".set _ZN5vt_m0C1EP8sr_title, FUN_082675a0");
 __asm__(".set _ZN5vt_m1C1EP8sr_title, FUN_08268300");
 __asm__(".set _ZN5vt_m2C1EP8sr_title, FUN_082686c0");

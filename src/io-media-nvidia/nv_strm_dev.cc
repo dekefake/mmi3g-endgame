@@ -14,7 +14,8 @@ struct FqDevice {
     FqSrc *src;
 };
 
-extern char fq_dev_vtbl __asm__("d_082b94e4");
+__asm__(".set fq_dev_vtbl, _ZTV7CParser + 8");
+extern char fq_dev_vtbl;
 
 void fq_base_ctor(FqDevice *d) __asm__("FUN_081810c0");
 int fq_dev_rewind(FqDevice *d, int a, int b) __asm__("FUN_08198740");

@@ -4,8 +4,8 @@ struct nv_id_ent {
     int val;
 };
 
-extern unsigned d_08375198;
-extern struct nv_id_ent d_0837519c[];
+extern unsigned nv_id_count;
+extern struct nv_id_ent nv_id_entries[];
 
 struct nv_trace;
 
@@ -19,9 +19,9 @@ int nv_id_map(int id)
     int r = 0;
 
     if (id < 48)
-        for (i = 0; i < d_08375198; i++)
-            if (d_0837519c[i].key == id) {
-                r = d_0837519c[i].val;
+        for (i = 0; i < nv_id_count; i++)
+            if (nv_id_entries[i].key == id) {
+                r = nv_id_entries[i].val;
                 break;
             }
     return r;

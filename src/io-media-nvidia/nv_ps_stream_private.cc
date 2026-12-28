@@ -8,8 +8,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 int atexit(void (*fn)(void));
@@ -21,11 +21,9 @@ __asm__(".set __divdi3, FUN_08045630");
 void nv_ps_trace_tcf(void) __asm__("FUN_08128520");
 void nv_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 
-extern const char s_ac3[] __asm__("s_082b271c");
-extern const char s_private[] __asm__("s_082b2720");
-extern const char s_dts[] __asm__("s_082b2774");
-extern const char s_sdds[] __asm__("s_082b2778");
-extern const char s_lpcm[] __asm__("s_082b2780");
+extern const char nv_ps_stream_private_ac3[] = "ac3";
+extern const char nv_ps_stream_private_private[] = "PES private 1 audio packet (%s:%lx) sample %lu (%ld bytes): pos %lu time %ld ms\n";
+extern const char nv_ps_stream_private_dts[] = "dts";
 
 static inline struct nv_trace *nv_trace_get(void)
 {
@@ -214,24 +212,24 @@ int NvMpegPsStreamParser:: Private()
         __builtin_memset(&info, 0, sizeof info);
     switch (sub & 0xf8) {
     case 0x80:
-        name = s_ac3;
+        name = nv_ps_stream_private_ac3;
         kind = 0;
         hsz = 4;
         break;
     case 0x88:
-        name = s_dts;
+        name = nv_ps_stream_private_dts;
         kind = 3;
         hsz = 4;
         break;
     case 0x90:
-        name = s_sdds;
+        name = "sdds";
         kind = 4;
         hsz = 4;
         break;
     case 0xa0:
         kind = 1;
         hsz = 7;
-        name = s_lpcm;
+        name = "lpcm";
         if (x0f0[1]) {
             r = LpcmInfo(&info);
             if (__builtin_expect(r < 0, 1)) { rc = r; goto out; }
@@ -280,7 +278,7 @@ int NvMpegPsStreamParser:: Private()
         if (NV_FAILED(r))
             { rc = 0x8000000a; goto out; }
     } else {
-        nv_trace_nop(nv_trace_get(), 4, s_private, name, x140, x52, len - hdrlen - hsz, x56,
+        nv_trace_nop(nv_trace_get(), 4, nv_ps_stream_private_private, name, x140, x52, len - hdrlen - hsz, x56,
                      x128 ? (int)(Time() / 1000) : 0);
         r = PayloadPkt(1, hdrlen + hsz, 0);
     }

@@ -143,13 +143,11 @@ struct CNvDirectory {
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 
-extern const char nd_assert_msg[] __asm__("s_082beeb0");
-extern const char nd_file[] __asm__("s_082beecc");
 void nd_assert_fail(const char *msg, const char *file, int line) __asm__("FUN_08275ce0");
 
 #define NV_ASSERT_SUCCEEDED(x, line)                           \
     if (NV_FAILED(x)) {                                        \
-        nd_assert_fail(nd_assert_msg, nd_file, line);          \
+        nd_assert_fail("AssertSucceeded failed in", "common/NvNetDirectory/NvNetDirectory.cpp", line);          \
         volatile int nd_crash = *(volatile int *)0;            \
         nd_crash;                                              \
     }
@@ -201,7 +199,7 @@ int CNvNetDirectory::FindNext(unsigned &handle, std::vector<CNvNetDirectoryFindE
 
 
 __asm__(".global FUN_082414e0\n.set FUN_082414e0, _ZN15CNvNetDirectory8FindNextERjRSt6vectorI24CNvNetDirectoryFindEntrySaIS2_EE\n"
-        ".set _ZNSs20_S_empty_rep_storageE, d_083807e8\n"
+        ".set _ZNSs20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSs4_Rep10_M_destroyERKSaIcE, FUN_08063618\n"
         ".set _ZNSt6vectorI24CNvNetDirectoryFindEntrySaIS0_EEaSERKS2_, FUN_08244fc0\n"
         ".set _ZN12CNvDirectory8FindNextERjRSt6vectorI24CNvNetDirectoryFindEntrySaIS2_EE, FUN_0822ea60\n"

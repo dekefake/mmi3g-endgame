@@ -26,12 +26,7 @@ struct fd_stat {
 
 extern const short *_Ctype;
 extern const short *_Tolotab;
-extern const char str_file[] __asm__("s_082a2e88");
-extern const char str_rb[] __asm__("s_082a2e90");
-extern const char str_wb[] __asm__("s_082a2e94");
-extern const char str_open_fail[] __asm__("s_082a2e98");
-extern const char str_fdopen[] __asm__("s_082a2ec0");
-extern const char fd_ops[] __asm__("d_082c4890");
+extern const char fd_ops[] __asm__("fildes_streamer");
 
 void *mem_set(void *p, int c, unsigned n) __asm__("memset");
 char *strncpy(char *d, const char *s, unsigned n);
@@ -65,7 +60,7 @@ struct stream *FUN_0808a3e0(const char *path, const char *mode)
     fd = -1;
     cookie = 0;
     p = path;
-    q = str_file;
+    q = "file";
     c = (unsigned char)*p++;
     while (c != 0 && _Tolotab[c] == *q) {
         c = (unsigned char)*p++;
@@ -82,15 +77,15 @@ doit:
     strncpy(m, mode, 3);
     if (m[2] == ',')
         m[2] = 0;
-    if (strcmp(m, str_rb) == 0)
+    if (strcmp(m, "rb") == 0)
         fd = open(p, 0);
-    else if (strcmp(m, str_wb) == 0)
+    else if (strcmp(m, "wb") == 0)
         fd = open(p, 0x301, 0666);
     if (fd < 0) {
-        AoLog(2, str_open_fail, p, m);
+        AoLog(2, "filedes Couldn't open '%s' for '%s'.\n", p, m);
         goto fail;
     }
-    while ((ctrl = AoIterateHoldGet(str_fdopen, 100, &cookie, &s)) != 0) {
+    while ((ctrl = AoIterateHoldGet("AOStreamerFdOpen", 100, &cookie, &s)) != 0) {
         st = s->open(p, mode, fd);
         if (st) {
             if (st->ctrl == 0)

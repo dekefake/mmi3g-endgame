@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: memcpy=0x0804524c s_082bc224=0x082bc224 s_082bc234=0x082bc234 */
+/* asmtree-syms: memcpy=0x0804524c "movie header"=0x082bc224 s_082bc234=0x082bc234 */
 typedef unsigned u32;
 typedef unsigned char u8;
 typedef unsigned long long u64;
@@ -60,7 +60,6 @@ struct Mp4MvhdAtom : Mp4Atom {
 
 extern "C" void *memcpy(void *d, const void *s, unsigned n);
 
-extern const char s_082bc224[] __asm__("s_082bc224");
 extern const char s_082bc234[] __asm__("s_082bc234");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
@@ -87,7 +86,7 @@ int gr_create_mvhd_atom(Mp4MvhdAtom **outAtom)
     if (err)
         goto bail;
     self->type = 0x6d766864;
-    self->name = s_082bc224;
+    self->name = "movie header";
     self->create_from = gr_mvhd_read;
     self->destroy = gr_mvhd_destroy;
     self->calc_size = gr_mvhd_calc_size;

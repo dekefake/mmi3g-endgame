@@ -20,8 +20,6 @@ struct iom_graph {
     void *err_handle;
 };
 
-extern const char msg_region_mismatch[] __asm__("s_0829f534");
-extern const char msg_no_ifo[] __asm__("s_0829f55c");
 
 void graph_error(void *h, struct graph_err *e, const char *msg, ...) __asm__("FUN_0807c5e0");
 int get_region(const char *dev, int *region) __asm__("FUN_08069cdc");
@@ -41,12 +39,12 @@ int discplayer_check_region(struct iom_graph *g, const char *dev)
         if (get_region(dev, &region) == 0) {
             if (region && !(region & (unsigned)(1 << (DBG->region - 1)))) {
                 err.code = 0x30001;
-                graph_error(g->err_handle, &err, msg_region_mismatch);
+                graph_error(g->err_handle, &err, "DVD disc not playable, region mismatch");
                 r = -1;
             }
         } else {
             err.code = 0x50001;
-            graph_error(g->err_handle, &err, msg_no_ifo);
+            graph_error(g->err_handle, &err, "DVD disc not playable, No IFO files found");
             r = -1;
         }
     }

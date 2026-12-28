@@ -75,23 +75,9 @@ struct dp_encode {
     struct nv_encoder *enc;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_event_mutex[] __asm__("s_0829c614");
-extern const char msg_format[] __asm__("s_0829c62c");
-extern const char str_sbc[] __asm__("s_0829c654");
-extern const char str_mp3[] __asm__("s_0829c668");
-extern const char msg_config_failed[] __asm__("s_0829c67c");
-extern const char msg_open_failed[] __asm__("s_0829c6ac");
-extern const char msg_open_fd[] __asm__("s_0829c6d8");
-extern const char msg_encode_start[] __asm__("s_0829c700");
-extern const char msg_error[] __asm__("s_0829c710");
-extern const char msg_writing[] __asm__("s_0829c73c");
-extern const char msg_write_error[] __asm__("s_0829c768");
-extern const char msg_encode_stop[] __asm__("s_0829c79c");
-extern const char msg_close_fd[] __asm__("s_0829c7ac");
-extern const char msg_on_file_end[] __asm__("s_0829c7d8");
-extern const char msg_on_end[] __asm__("s_0829c804");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_event_mutex[] __asm__("discplayer_send_error_event_mutex");
 
 extern "C" {
 long time(long *t);
@@ -129,24 +115,24 @@ int dp_encode_start(struct dp_encode *e, const char *path)
 
     enc_cfg_init(&cfg);
     cfg.format = e->player->state < 0 ? 36 : 1;
-    TRACE(msg_format, e->player->state < 0 ? str_sbc : str_mp3);
+    TRACE("%.8s  (( %d )) eFileFormat set to %s\n", e->player->state < 0 ? "NV_FILE_FORMAT_SBC" : "NV_FILE_FORMAT_MP3");
     cfg.bitrate = 128000;
     cfg.channels = 2;
     cfg.x0c = 4;
     hr = nvptr_deref(&e->enc)->configure(&cfg);
     if (nv_failed(hr)) {
-        TRACE0(msg_config_failed);
+        TRACE0("%.8s  (( %d )) *** Failed to configure encoder\n");
         return hr;
     }
     if (dp_mkdirs(path) != 0 || (e->fd = open(path, 0x301, 0666)) < 0) {
-        TRACE(msg_open_failed, path);
+        TRACE("%.8s  (( %d )) couldn't open output file %s", path);
         return *__get_errno_ptr();
     }
-    TRACE(msg_open_fd, e->fd);
-    TRACE(fmt_line, msg_encode_start);
+    TRACE("%.8s  (( %d )) OPEN :: Encode : fd %d\n", e->fd);
+    TRACE(fmt_line, "Encode Start");
     hr = nvptr_deref(&e->enc)->start();
     if (nv_failed(hr)) {
-        TRACE(msg_error, hr, nv_error_string(hr));
+        TRACE("%.8s  (( %d )) error returned is %X, %s\n", hr, nv_error_string(hr));
     }
     return hr;
 }
@@ -157,7 +143,7 @@ void dp_encode_write(struct dp_encode *e, struct nv_buffer *b)
     int done = 0;
     struct dp_event ev;
 
-    TRACE(msg_writing, b->len);
+    TRACE("%.8s  (( %d )) Writing %d bytes to file\n", b->len);
     do {
         n = write(e->fd, b->data + done, b->len - done);
         if (n > 0)
@@ -167,7 +153,7 @@ void dp_encode_write(struct dp_encode *e, struct nv_buffer *b)
             memset(&ev, 0, 16);
             ev.code = 0x50002;
             dp_send_error(e->player, &ev, 1);
-            TRACE0(msg_write_error);
+            TRACE0("%.8s  (( %d )) sent write error event from encoder\n");
             dp_mutex_unlock(e->player->event_mutex, msg_event_mutex);
             break;
         }
@@ -177,10 +163,10 @@ void dp_encode_write(struct dp_encode *e, struct nv_buffer *b)
 
 void dp_encode_stop(struct dp_encode *e)
 {
-    TRACE(fmt_line, msg_encode_stop);
+    TRACE(fmt_line, "EncodeStop()");
     nvptr_deref(&e->enc)->stop();
     close(e->fd);
-    TRACE(msg_close_fd, e->fd);
+    TRACE("%.8s  (( %d )) CLOSE:: EncodeStop: fd %d\n", e->fd);
     dp_mutex_lock(e->player->event_mutex, msg_event_mutex, src_file, 423);
     if (e->player->state & 16) {
         unlink(e->player->dump_path);
@@ -192,11 +178,11 @@ void dp_encode_stop(struct dp_encode *e)
 
 void dp_encoder_on_file_end(struct dp_encode *e)
 {
-    TRACE0(msg_on_file_end);
+    TRACE0("%.8s  (( %d )) DAudioEncoder::OnFileEnd\n");
 }
 
 void dp_encoder_on_end(struct dp_encode *e)
 {
-    TRACE0(msg_on_end);
+    TRACE0("%.8s  (( %d )) DAudioEncoder::OnEnd\n");
     dp_stop(e->player);
 }

@@ -68,7 +68,9 @@ struct go_b0 {
     int x4;
 };
 
-extern const int go_skip_tab[] __asm__("d_082bbefc");
+extern const int go_skip_steps[9] __asm__("go_skip_steps") = {1, 2, 4, 8, 15, 20, 60, 120, 240};
+extern const int go_skip_tab[] __asm__("go_skip_tab");
+__asm__(".set go_skip_tab, go_skip_steps - 4");
 
 int go_stream_abort(void *s) __asm__("FUN_08208600");
 void *go_cell_list(void *info) __asm__("FUN_08202d80");

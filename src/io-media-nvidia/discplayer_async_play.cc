@@ -48,15 +48,12 @@ struct iom_graph {
     struct dp_block block;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_stop_mutex[] __asm__("s_0829cae4");
-extern const char msg_async_play[] __asm__("s_0829cb2c");
-extern const char msg_event_mutex[] __asm__("s_0829cb8c");
-extern const char msg_gr_mutex[] __asm__("s_0829cba0");
-extern const char msg_play_result[] __asm__("s_0829cbb0");
-extern const char msg_play_errno[] __asm__("s_0829cc0c");
-extern const char msg_async_play_end[] __asm__("s_0829cc38");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
+extern const char discplayer_async_play_async_play[] = "async_play - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -";
+extern const char discplayer_async_play_event_mutex[] = "&gr->event_mutex";
+extern const char discplayer_async_play_gr_mutex[] = "&gr->gr_mutex";
 
 extern "C" {
 long time(long *t);
@@ -81,25 +78,25 @@ void *dp_async_play(void *arg)
     struct dp_event ev;
 
     gr = (struct iom_graph *)arg;
-    TRACE(fmt_line, msg_async_play);
-    dp_mutex_lock(gr->event_mutex, msg_event_mutex, src_file, 767);
+    TRACE(fmt_line, discplayer_async_play_async_play);
+    dp_mutex_lock(gr->event_mutex, discplayer_async_play_event_mutex, src_file, 767);
     gr->play_thread = pthread_self();
-    dp_mutex_unlock(gr->event_mutex, msg_event_mutex);
+    dp_mutex_unlock(gr->event_mutex, discplayer_async_play_event_mutex);
     pthread_cond_broadcast(gr->cond);
     dp_mutex_lock(gr->stop_mutex, msg_stop_mutex, src_file, 772);
     ret = dp_play(gr, 0);
-    dp_mutex_lock(gr->gr_mutex, msg_gr_mutex, src_file, 774);
-    TRACE(msg_play_result, ret, gr->block.error, gr->state & 0x80, gr->block.err);
+    dp_mutex_lock(gr->gr_mutex, discplayer_async_play_gr_mutex, src_file, 774);
+    TRACE("%.8s  (( %d )) ASYNC_play  result: ret %0x, block_error %d, blocked %d, blocked err %0x\n", ret, gr->block.error, gr->state & 0x80, gr->block.err);
     if (gr->block.error == 0 && (ret != 0 || (gr->state & 0x80)) && !(gr->state & 0x100)) {
         memset(&ev, 0, 16);
         ev.code = ret == 0 ? gr->block.err : ret;
-        TRACE(msg_play_errno, ev.code);
+        TRACE("%.8s  (( %d )) async play iom_errno == %0x\n", ev.code);
         dp_send_error(gr, &ev, 1);
     }
-    dp_mutex_unlock(gr->gr_mutex, msg_gr_mutex);
+    dp_mutex_unlock(gr->gr_mutex, discplayer_async_play_gr_mutex);
     gr->play_thread = -1;
     pthread_detach(pthread_self());
     dp_mutex_unlock(gr->stop_mutex, msg_stop_mutex);
-    TRACE(fmt_line, msg_async_play_end);
+    TRACE(fmt_line, "/async_play");
     return 0;
 }

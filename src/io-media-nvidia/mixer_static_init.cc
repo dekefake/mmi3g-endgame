@@ -7,7 +7,7 @@ struct route {
 
 #define DBG ((void *)0x08380734)
 
-extern struct route nv_routes[5] __asm__("d_083806f8");
+extern struct route nv_routes[5] __asm__("nv_routes");
 
 void route_init(struct route *r) __asm__("FUN_0804f802");
 void nv_dbg_ctor(void *d) __asm__("FUN_0804f90c");

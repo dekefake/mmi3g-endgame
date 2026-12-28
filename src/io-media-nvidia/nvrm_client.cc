@@ -4,8 +4,8 @@ extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" int devctl(int fd, int cmd, void *data, int n, int *info);
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
-extern const char s_no_subcmd[] __asm__("s_082b4e5c");
-extern const char s_getExtraParamSize[] __asm__("s_082b4e30");
+extern const char s_no_subcmd[] __asm__("nvrm_client_s_no_subcmd") = "NVRM: %s: no matching _%s subcmd for %d\n";
+extern const char s_getExtraParamSize[] __asm__("nvrm_client_getextraparamsize");
 
 struct nvrm_client {
     int id;
@@ -39,8 +39,8 @@ struct nvrm_query {
     char pad10[0x3c4 - 16];
 };
 
-extern nvrm_client *nvrm_clients __asm__("d_08382248");
-extern nvrm_card nvrm_cards[] __asm__("d_08382300");
+extern nvrm_client *nvrm_clients __asm__("nv_clidevs");
+extern nvrm_card nvrm_cards[] __asm__("nv_rm_version");
 
 static inline int nvrm_ioctl(int fd, int cmd, void *p, int n, void *out, int extra)
 {

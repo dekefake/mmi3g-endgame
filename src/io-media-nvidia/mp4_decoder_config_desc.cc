@@ -42,9 +42,6 @@ struct Mp4DecoderConfigDesc {
     Mp4Desc *specific_info;
 };
 
-extern const char s_name[] __asm__("s_082b2ff4");
-extern const char s_bogus[] __asm__("s_082b3010");
-extern const char s_no_info[] __asm__("s_082b3038");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -69,7 +66,7 @@ int mp4_decoder_config_desc_create(u32 tag, u32 size, u32 bytes_read, Mp4Decoder
     }
     self->tag = tag;
     self->size = size;
-    self->name = (char *)s_name;
+    self->name = (char *)"MP4DecoderConfigDescriptor";
     self->bytes_read = bytes_read;
     self->create = mp4_dcd_read;
     self->calc_size = mp4_dcd_calc_size;
@@ -197,9 +194,9 @@ int mp4_dcd_read(Mp4DecoderConfigDesc *self, Mp4Stream *in)
             self->specific_info = desc;
             self->bytes_read += desc->size;
         } else
-            in->msg(in, s_bogus);
+            in->msg(in, "note: got bogus decoderspecific info");
     } else
-        in->msg(in, s_no_info);
+        in->msg(in, "(no decoder specific info)");
 bail:
     return err;
 }

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: s_082b3128=0x082b3128 */
+/* asmtree-syms: "hint media header"=0x082b3128 */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -37,7 +37,6 @@ struct Mp4HmhdAtom : Mp4Atom {
     u32 sliding_avg_bitrate;
 };
 
-extern const char s_082b3128[] __asm__("s_082b3128");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(Mp4Atom *a) __asm__("FUN_081365c0");
@@ -63,7 +62,7 @@ int mp4_create_hmhd_atom(Mp4HmhdAtom **outAtom)
     if (err)
         goto bail;
     self->type = 0x686d6864;
-    self->name = s_082b3128;
+    self->name = "hint media header";
     self->create_from = hmhd_read;
     self->destroy = hmhd_destroy;
     self->calc_size = hmhd_calc_size;

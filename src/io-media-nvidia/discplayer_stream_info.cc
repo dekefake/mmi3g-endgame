@@ -86,19 +86,9 @@ struct iom_graph {
     struct dp_event ev;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_stop_mutex[] __asm__("s_0829eef4");
-extern const char msg_audio_info_in[] __asm__("s_0829f0f0");
-extern const char msg_audio_info_ready[] __asm__("s_0829f10c");
-extern const char fmt_audio_current[] __asm__("s_0829f128");
-extern const char fmt_audio_stream[] __asm__("s_0829f158");
-extern const char msg_audio_title_mismatch[] __asm__("s_0829f184");
-extern const char msg_audio_info_out[] __asm__("s_0829f1bc");
-extern const char msg_sp_info_in[] __asm__("s_0829f1d8");
-extern const char fmt_sp_info_title[] __asm__("s_0829f1fc");
-extern const char msg_sp_title_mismatch[] __asm__("s_0829f23c");
-extern const char msg_sp_info_out[] __asm__("s_0829f278");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_stop_mutex[] __asm__("discplayer_seek_title_stop_mutex");
 
 extern "C" {
 long time(long *t);
@@ -132,16 +122,16 @@ int discplayer_get_audio_info(struct iom_graph *g, int title, struct dp_audio_in
     struct graph_err err;
 
     r = 0;
-    TRACEL(2, fmt_line, msg_audio_info_in);
+    TRACEL(2, fmt_line, "discplayer_get_audio_info");
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 2583);
     if (nv_io_busy(g->clock) && dp_nav(g->clock)->audio_count <= 7) {
         if (title == 0 || g->chapter.title == title) {
-            TRACEL(2, fmt_line, msg_audio_info_ready);
+            TRACEL(2, fmt_line, "\tready to run audio info");
             ai->count = dp_nav(g->clock)->audio_count;
-            TRACEL(2, fmt_audio_current, g->ev.audio_stream, g->ev.audio_stream);
+            TRACEL(2, "%.8s  (( %d )) \tfilling current with %d vs %d\n", g->ev.audio_stream, g->ev.audio_stream);
             ai->current = g->ev.audio_stream;
             for (i = 0; i < dp_nav(g->clock)->audio_count; i++) {
-                TRACEL(2, fmt_audio_stream, i, dp_nav(g->clock)->audio_count);
+                TRACEL(2, "%.8s  (( %d )) \tgetting audio (%d of %d)\n", i, dp_nav(g->clock)->audio_count);
                 attr = dvd_audio_attr(dp_nav(g->clock)->vts, i);
                 if (attr) {
                     lang = audio_attr_lang(attr);
@@ -159,12 +149,12 @@ int discplayer_get_audio_info(struct iom_graph *g, int title, struct dp_audio_in
         } else {
             memset(&err, 0, 16);
             err.code = r = 0x30005;
-            graph_error(g->err_handle, &err, msg_audio_title_mismatch, title, g->chapter.title);
+            graph_error(g->err_handle, &err, "GetAudioInfo: title %d does not match current title %d", title, g->chapter.title);
             r = -1;
         }
     }
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
-    TRACEL(2, fmt_line, msg_audio_info_out);
+    TRACEL(2, fmt_line, "/discplayer_get_audio_info");
     return r;
 }
 
@@ -177,9 +167,9 @@ int discplayer_get_subtitle_info(struct iom_graph *g, int title, struct dp_sp_in
     struct graph_err err;
 
     r = 0;
-    TRACEL(2, fmt_line, msg_sp_info_in);
+    TRACEL(2, fmt_line, "discplayer_get_subtitle_info : IN");
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 2628);
-    TRACEL(2, fmt_sp_info_title, title);
+    TRACEL(2, "%.8s  (( %d )) discplayer: in get_subtitle_info for title %d\n", title);
     if (nv_io_busy(g->clock) && dp_nav(g->clock)->sp_count <= 31) {
         if (title == 0 || g->chapter.title == title) {
             si->title = g->ev.title;
@@ -200,11 +190,11 @@ int discplayer_get_subtitle_info(struct iom_graph *g, int title, struct dp_sp_in
         } else {
             memset(&err, 0, 16);
             err.code = r = 0x30005;
-            graph_error(g->err_handle, &err, msg_sp_title_mismatch, title, g->chapter.title);
+            graph_error(g->err_handle, &err, "GetSubTitleInfo: title %d does not match current title %d", title, g->chapter.title);
             r = -1;
         }
     }
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
-    TRACEL(2, fmt_line, msg_sp_info_out);
+    TRACEL(2, fmt_line, "discplayer_get_subtitle_info : OUT");
     return r;
 }

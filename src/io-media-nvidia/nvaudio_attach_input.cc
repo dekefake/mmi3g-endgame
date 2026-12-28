@@ -79,40 +79,18 @@ using std::malloc;
 using std::free;
 using std::atoi;
 
-extern const char fmt_trace[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char str_stop_mutex[] __asm__("s_082985e8");
-extern const char str_gr_mutex[] __asm__("s_08298f58");
-extern const char str_wms[] __asm__("s_0829862c");
-extern const char msg_attach_input[] __asm__("s_0829a738");
-extern const char fmt_attaching[] __asm__("s_0829a748");
-extern const char str_file[] __asm__("s_0829a788");
-extern const char str_cdda[] __asm__("s_0829a790");
-extern const char str_sbc[] __asm__("s_0829a798");
-extern const char fmt_target_url[] __asm__("s_0829a7a0");
-extern const char msg_format_cdda[] __asm__("s_0829a7e0");
-extern const char fmt_no_memory[] __asm__("s_0829a804");
-extern const char fmt_cda_track[] __asm__("s_0829a828");
-extern const char fmt_refactored_cdda[] __asm__("s_0829a840");
-extern const char fmt_bluetooth_url[] __asm__("s_0829a87c");
-extern const char fmt_no_bluetooth[] __asm__("s_0829a8a4");
-extern const char msg_format_sbc[] __asm__("s_0829a8cc");
-extern const char fmt_does_not_exist[] __asm__("s_0829a8f0");
-extern const char fmt_no_read[] __asm__("s_0829a914");
-extern const char fmt_uni_filename[] __asm__("s_0829a934");
-extern const char fmt_media_type[] __asm__("s_0829a958");
-extern const char fmt_unknown_media[] __asm__("s_0829a98c");
-extern const char msg_pre_gapless[] __asm__("s_0829a9b8");
-extern const char msg_pre_cdda[] __asm__("s_0829a9d8");
-extern const char msg_about_to_ref[] __asm__("s_0829a9f4");
-extern const char fmt_gr_is[] __asm__("s_0829aa1c");
-extern const char fmt_input_url_p[] __asm__("s_0829aa38");
-extern const char fmt_current_flags[] __asm__("s_0829aa70");
-extern const char fmt_input_url_s[] __asm__("s_0829aad0");
-extern const char str_empty[] __asm__("s_0829ab04");
-extern const char msg_set_gapless[] __asm__("s_0829ab08");
-extern const char msg_clear_gapless[] __asm__("s_0829ab20");
-extern const char fmt_speed[] __asm__("s_0829ab38");
+extern const char fmt_trace[] __asm__("nvaudio_id3_fmt_s");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern const char str_stop_mutex[] __asm__("a2dp_status_thread_gr_stop_mutex");
+extern const char str_gr_mutex[] __asm__("nvaudio_on_ptm_gr_gr_mutex");
+extern const char str_wms[] __asm__("a2dp_set_device_wms");
+extern const char nvaudio_attach_input_attach_input[] = "<attach_input>";
+extern const char nvaudio_attach_input_fmt_attaching[] = "%.8s  (( %d )) IO-MEDIA-NVIDIA nvaudio attaching %lld to %s\n";
+extern const char nvaudio_attach_input_file[] = "file:";
+extern const char str_empty[] __asm__("wms_bt_rate_empty");
+extern const char msg_set_gapless[] __asm__("wms_bt_rate_setting_gapless_mode");
+extern const char msg_clear_gapless[] __asm__("wms_bt_rate_clearing_gapless_mode");
+extern const char fmt_speed[] __asm__("wms_bt_rate_graph_speed_set_to");
 
 int nv_lock(void *m, const char *name, const char *file, int line) __asm__("FUN_08062710");
 int nv_unlock(void *m, const char *name) __asm__("FUN_08062830");
@@ -139,7 +117,7 @@ int attach_input(struct nv_graph *gr, const char *name, long long input)
     char *p;
     int n;
 
-    TRACE(0, fmt_trace, msg_attach_input);
+    TRACE(0, fmt_trace, nvaudio_attach_input_attach_input);
     memset(err, 0, sizeof err);
     err[0] = 0x80002;
     nv_lock(gr->stop_mutex, str_stop_mutex, src_file, 0x9f0);
@@ -147,74 +125,74 @@ int attach_input(struct nv_graph *gr, const char *name, long long input)
     gr->flags &= ~4;
     url = strdup(name);
     nv_path_squash(url);
-    TRACE(0, fmt_attaching, input, url);
-    if (strncmp(url, str_file, 5) == 0 || (cdda = !strnicmp(url, str_cdda, 5)) ||
-        (sbc = !strnicmp(url, str_sbc, 4)) || (wms = !strnicmp(url, str_wms, 4))) {
+    TRACE(0, nvaudio_attach_input_fmt_attaching, input, url);
+    if (strncmp(url, nvaudio_attach_input_file, 5) == 0 || (cdda = !strnicmp(url, "cdda:", 5)) ||
+        (sbc = !strnicmp(url, "sbc:", 4)) || (wms = !strnicmp(url, str_wms, 4))) {
         strcpy(url, nv_strchr(url, ':') + 1);
-        TRACE(0, fmt_target_url, cdda, wms, sbc, url);
+        TRACE(0, "%.8s  (( %d )) cdda = %d, wms = %d, sbc = %d, target url = %s\n", cdda, wms, sbc, url);
     }
     if (cdda) {
-        TRACE(0, fmt_trace, msg_format_cdda);
+        TRACE(0, fmt_trace, "eFileFormat = NV_FILE_FORMAT_CDDA;");
         type = 4;
         gr->flags |= 4;
         p = nv_strrchr(url, '/');
         if (p) {
             buf = (char *)malloc(50);
             if (buf == 0) {
-                nv_dev_event(gr, 0x40001, fmt_no_memory, url);
+                nv_dev_event(gr, 0x40001, "Not enough memory to attach to %s.\n", url);
                 nv_unlock(gr->gr_mutex, str_gr_mutex);
                 nv_unlock(gr->stop_mutex, str_stop_mutex);
                 return -1;
             }
-            snprintf(buf, 50, fmt_cda_track, n = atoi(p + 1) - 1);
+            snprintf(buf, 50, "/fs/cd0/Track%02d.cda", n = atoi(p + 1) - 1);
             free(url);
             url = buf;
-            TRACE(0, fmt_refactored_cdda, url, input);
+            TRACE(0, "%.8s  (( %d )) refactored cdda: url == %s for input %lld\n", url, input);
         }
     } else if (wms) {
         type = 40;
-        TRACE(0, fmt_bluetooth_url, url);
+        TRACE(0, "%.8s  (( %d )) BLUETOOTH:: url = %s\n", url);
         if (wms_bt_rate(url, 0) < 0) {
-            nv_dev_event(gr, 0x40001, fmt_no_bluetooth, url);
+            nv_dev_event(gr, 0x40001, "No bluetooth device available at %s.\n", url);
             nv_unlock(gr->gr_mutex, str_gr_mutex);
             nv_unlock(gr->stop_mutex, str_stop_mutex);
             return -1;
         }
     } else if (sbc) {
-        TRACE(0, fmt_trace, msg_format_sbc);
+        TRACE(0, fmt_trace, "eFileFormat = NV_FILE_FORMAT_SBC");
         type = 36;
     } else {
         if (access(url, 4) != 0) {
             if (*__get_errno_ptr() == 2)
-                nv_dev_event(gr, 0x40001, fmt_does_not_exist, url);
+                nv_dev_event(gr, 0x40001, "Unable to open \"%s\" does not exist\n", url);
             else
-                nv_dev_event(gr, 0x50001, fmt_no_read, url);
+                nv_dev_event(gr, 0x50001, "Unable to open \"%s\" for read.\n", url);
             free(url);
             nv_unlock(gr->gr_mutex, str_gr_mutex);
             nv_unlock(gr->stop_mutex, str_stop_mutex);
             return -1;
         }
-        TRACE(0, fmt_uni_filename, url);
+        TRACE(0, "%.8s  (( %d )) uniFilename on %s\n", url);
         nv_uni f(url, -1);
-        TRACE(0, fmt_media_type);
+        TRACE(0, "%.8s  (( %d )) Getting mediatype from extension\n");
         hr = nv_uni_media_type(&f, &type);
         if (nv_failed(hr)) {
-            nv_dev_event(gr, 0x10004, fmt_unknown_media, url);
+            nv_dev_event(gr, 0x10004, "Unable to determine media type of \"%s\".\n", url);
             nv_unlock(gr->gr_mutex, str_gr_mutex);
             nv_unlock(gr->stop_mutex, str_stop_mutex);
             return -1;
         }
     }
-    TRACE(3, fmt_trace, msg_pre_gapless);
+    TRACE(3, fmt_trace, "input pre gapless flag setup");
     gr->flags &= ~0x20000;
-    TRACE(3, fmt_trace, msg_pre_cdda);
+    TRACE(3, fmt_trace, "input pre cdda player check");
     if (gr->player->active) {
-        TRACE(3, fmt_trace, msg_about_to_ref);
-        TRACE(3, fmt_gr_is, gr);
-        TRACE(3, fmt_input_url_p, url, gr->current);
-        TRACE(3, fmt_current_flags, gr->current_flags & 4, cdda, atoi(nv_strrchr(gr->current, 'k') + 1) + 1,
+        TRACE(3, fmt_trace, "about to ref input_url and gr->current");
+        TRACE(3, "%.8s  (( %d )) gr is %p\n", gr);
+        TRACE(3, "%.8s  (( %d )) input_url is %p and gr->current is %p\n", url, gr->current);
+        TRACE(3, "%.8s  (( %d )) current_flags & IS_CDDA == %d\ncdda = %d\nurl current %d\nurl new %d\ncurrent = %p\n", gr->current_flags & 4, cdda, atoi(nv_strrchr(gr->current, 'k') + 1) + 1,
               atoi(nv_strrchr(url, 'k') + 1), gr->current);
-        TRACE(3, fmt_input_url_s, url ? url : str_empty, gr->current ? gr->current : str_empty);
+        TRACE(3, "%.8s  (( %d )) input_url is %s \ngr->current is %s\n", url ? url : str_empty, gr->current ? gr->current : str_empty);
         if (gr->current && (gr->current_flags & 4) &&
             ((gr->speed >= 0 && cdda &&
               atoi(nv_strrchr(url, 'k') + 1) == atoi(nv_strrchr(gr->current, 'k') + 1) + 1) ||

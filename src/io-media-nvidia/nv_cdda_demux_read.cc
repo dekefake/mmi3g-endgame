@@ -8,8 +8,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 int atexit(void (*fn)(void));
@@ -20,13 +20,13 @@ int fprintf(void *f, const char *fmt, ...);
 void cdx_trace_tcf(void) __asm__("FUN_081a46e0");
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 
-extern const char s_assert[] __asm__("s_082b9ac4");
-extern const char s_m_pt[] __asm__("s_082b9b28");
-extern const char s_nvptr_h[] __asm__("s_082b9b30");
-extern const char s_not_m_pt[] __asm__("s_082b9c78");
-extern const char s_func[] __asm__("s_082b9c20");
-extern const char s_cdx_reading[] __asm__("s_082b9c34");
-extern const char s_cdx_no_bytes[] __asm__("s_082b9c50");
+extern const char s_assert[] __asm__("nv_fsr_open_assert");
+extern const char s_m_pt[] __asm__("nv_cdda_demux_cont_ptr_expr");
+extern const char s_nvptr_h[] __asm__("nv_cdda_demux_cont_ptr_file");
+extern const char nv_cdda_demux_read_func[] = "ProcessPlayState";
+extern const char nv_cdda_demux_read_cdx_reading[] = "%s: Reading data from %u\n";
+extern const char nv_cdda_demux_read_cdx_no_bytes[] = "%s: No playable bytes at %u, ending!\n";
+extern const char nv_cdda_demux_read_not_m_pt[] = "!m_pT";
 #define NV_STDERR ((void *)0x08380678)
 
 static inline nv_trace *nv_trace_get()
@@ -70,7 +70,7 @@ template <class T> struct NvPtr {
     }
     T **operator&()
     {
-        (!m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x6a, s_not_m_pt) && --*(volatile int *)0);
+        (!m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x6a, nv_cdda_demux_read_not_m_pt) && --*(volatile int *)0);
         return &m_pT;
     }
     T *get() { return m_pT; }
@@ -195,13 +195,13 @@ bool cdx_demux_read(cdx_demux *s)
     if (n > 0x930) {
         n = 0x930;
     } else if (n == 0) {
-        nv_trace_nop(nv_trace_get(), 3, s_cdx_no_bytes, s_func, s->play.pos);
+        nv_trace_nop(nv_trace_get(), 3, nv_cdda_demux_read_cdx_no_bytes, nv_cdda_demux_read_func, s->play.pos);
         s->sink->vt->done(s->sink);
         nv_src_notify(s, 0);
         s->ptr.release();
         return true;
     }
-    nv_trace_nop(nv_trace_get(), 5, s_cdx_reading, s_func, s->play.pos);
+    nv_trace_nop(nv_trace_get(), 5, nv_cdda_demux_read_cdx_reading, nv_cdda_demux_read_func, s->play.pos);
     lba = (s->play.pos + s->base) / 0x930;
     cnt = n / 0x930;
     if (n % 0x930)

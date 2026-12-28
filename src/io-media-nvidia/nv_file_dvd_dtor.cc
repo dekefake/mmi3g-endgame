@@ -102,13 +102,9 @@ private:
     CNvUdf m_udf;
 };
 
-__asm__(".set _ZTV8CFileDvd, 0x082b92dc");
-__asm__(".set _ZTV5IFile, 0x082b8984");
-__asm__(".set _ZTVN6CNvUdf9ICallbackE, 0x082a8c18 - 8");
 __asm__(".set _ZNSt8_Rb_treeIiSt4pairIKi8DvdEntryESt10_Select1stIS3_ESt4lessIiESaIS3_EE8_M_eraseEPSt13_Rb_tree_nodeIS3_E, FUN_08197da0");
 
-__asm__(".set _ZTV10CNvUdfBase, 0x082a8c2c - 8");
-__asm__(".set _ZTV6CNvUdf, 0x082b827c - 8");
+__asm__(".set _ZTV10CNvUdfBase, _ZTVN12CNvParseFile9ICallbackE");
 __asm__(".set _ZN7StrmBufD1Ev, FUN_08182a40");
 __asm__(".global FUN_08194fe0\n.set FUN_08194fe0, _ZN8CFileDvdD2Ev");
 __asm__(".global FUN_08195440\n.set FUN_08195440, _ZN8CFileDvdD1Ev");

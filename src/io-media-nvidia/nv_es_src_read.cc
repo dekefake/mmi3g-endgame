@@ -1,16 +1,13 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c fprintf=0x0804557c __divdi3=0x08045630 __divdi3_i4=0x08045630 __fpscr_values=0x0837a6b4 _ZN7NvEsPktC1Ev=0x08120bc0 */
+extern const char nv_es_src_read_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 int atexit(void (*fn)(void));
 }
 
-extern const char s_assert[] __asm__("s_082aee5c");
-extern const char s_m_pt[] __asm__("s_082aeecc");
-extern const char s_nvptr_h[] __asm__("s_082aeed4");
-extern const char s_not_m_pt[] __asm__("s_082aef1c");
-extern const char s_abump[] __asm__("s_082aee9c");
-extern const char s_vbump[] __asm__("s_082aeeec");
+extern const char nv_es_src_read_assert[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_es_src_read_common_include_nvrefcountimpl_h[] = "common/include/NvRefCountImpl.h";
 #define NV_STDERR ((void *)0x08380678)
 
 struct nv_trace {
@@ -21,8 +18,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_es_src_trace_tcf(void) __asm__("FUN_080ee840");
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
@@ -72,12 +69,12 @@ template <class T> struct NvPtr {
     T *m_pT;
     T *operator->()
     {
-        (m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(NV_STDERR, nv_es_src_read_assert, "common/include/NvPtr.h", 0x85, "m_pT") && --*(volatile int *)0);
         return m_pT;
     }
     T **operator&()
     {
-        (!m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x6a, s_not_m_pt) && --*(volatile int *)0);
+        (!m_pT) || (fprintf(NV_STDERR, nv_es_src_read_assert, "common/include/NvPtr.h", 0x6a, "!m_pT") && --*(volatile int *)0);
         return &m_pT;
     }
     T *get() { return m_pT; }
@@ -209,13 +206,13 @@ bool nv_es_src_read(NvEs *s)
         if (audio) {
             if (pkt.cap > s->st.abuf) {
                 unsigned n = pkt.cap * 125 / 100 & ~1;
-                nv_trace_nop(nv_trace_get(), 3, s_abump, n, s->st.abuf);
+                nv_trace_nop(nv_trace_get(), 3, "%s - Bumping audio buffer size to %u from %u\n", n, s->st.abuf);
                 s->st.abuf = n;
             }
         } else {
             if (pkt.cap > s->st.vbuf) {
                 unsigned n = pkt.cap * 125 / 100 & ~1;
-                nv_trace_nop(nv_trace_get(), 3, s_vbump, n, s->st.vbuf);
+                nv_trace_nop(nv_trace_get(), 3, "%s - Bumping video buffer size to %u from %u\n", n, s->st.vbuf);
                 s->st.vbuf = pkt.cap * 125 / 100;
             }
         }

@@ -3,12 +3,11 @@
 #include <string>
 
 typedef std::basic_string<unsigned short> ustr;
-extern const char s_check[] __asm__("s_082c124c");
 
 template<> inline ustr::iterator ustr::_M_check(size_type pos) const
 {
     if (pos > this->size())
-        std::__throw_out_of_range(s_check);
+        std::__throw_out_of_range("basic_string::_M_check");
     return _M_ibegin() + pos;
 }
 template<> void ustr::_M_leak_hard();

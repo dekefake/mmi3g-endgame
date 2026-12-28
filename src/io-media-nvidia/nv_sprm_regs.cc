@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN5CSprmD1Ev,_ZThn4_N5CSprmD1Ev,_ZN5CSprmD0Ev,_ZThn4_N5CSprmD0Ev -lsda=_ZN5CSprmD1Ev=d_0837f144,_ZN5CSprmD0Ev=d_0837f14c,_ZN5CSprmC2EP8sr_title=d_0837f154,_ZN5CSprmC1EP8sr_title=d_0837f15e,FUN_082611e0=d_0837f168,FUN_08261360=d_0837f16e,FUN_08261440=d_0837f174 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN5CSprmD1Ev,_ZThn4_N5CSprmD1Ev,_ZN5CSprmD0Ev,_ZThn4_N5CSprmD0Ev -lsda=_ZN5CSprmD1Ev=0837f144,_ZN5CSprmD0Ev=0837f14c,_ZN5CSprmC2EP8sr_title=0837f154,_ZN5CSprmC1EP8sr_title=0837f15e,FUN_082611e0=0837f168,FUN_08261360=0837f16e,FUN_08261440=0837f174 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 struct sr_lock {
     int d[2];
@@ -7,9 +7,8 @@ struct sr_lock {
 };
 __asm__(".set _ZN7sr_lockC1EPv, FUN_08165640");
 __asm__(".set _ZN7sr_lockD1Ev, FUN_08165740");
-__asm__(".set _ZTV7sr_base, 0x082bb68c - 8");
-__asm__(".set _ZTV8sr_owner, 0x082bb72c - 8");
-__asm__(".set _ZTV5CSprm, 0x082c0ab4 - 8");
+__asm__(".set _ZTV7sr_base, _ZTV11CControlCmd");
+__asm__(".set _ZTV8sr_owner, _ZTV5CBase");
 
 struct sr_mutex {
     int d[2];

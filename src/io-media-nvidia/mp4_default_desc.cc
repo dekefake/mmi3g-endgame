@@ -23,8 +23,6 @@ struct Mp4DefaultDesc {
     char *data;
 };
 
-extern const char s_name[] __asm__("s_082b2fd4");
-extern const char s_data[] __asm__("s_082b2fec");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -49,7 +47,7 @@ int mp4_default_desc_create(u32 tag, u32 size, u32 bytes_read, Mp4DefaultDesc **
     self->tag = tag;
     self->size = size;
     self->bytes_read = bytes_read;
-    self->name = (char *)s_name;
+    self->name = (char *)"MP4DefaultDescriptor";
     self->create = mp4_default_read;
     self->calc_size = mp4_default_calc_size;
     self->serialize = mp4_default_serialize;
@@ -106,7 +104,7 @@ int mp4_default_read(Mp4DefaultDesc *d, Mp4Stream *s)
     d->data = (char *)mp4_calloc(d->data_length);
     if (d->data == 0)
         return -3;
-    err = s->read_data(s, d->data_length, d->data, s_data);
+    err = s->read_data(s, d->data_length, d->data, "data");
     if (err)
         goto bail;
     d->bytes_read += d->data_length;

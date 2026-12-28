@@ -3,9 +3,6 @@
 extern "C" int fprintf(void *f, const char *fmt, ...);
 __asm__(".set fprintf, 0x0804557c");
 
-extern const char s_cb_assert[] __asm__("s_082b7704");
-extern const char s_cb_nvptr_h[] __asm__("s_082b76ec");
-extern const char s_cb_m_pt[] __asm__("s_082b76e4");
 
 #define NV_STDERR ((void *)0x08380678)
 
@@ -30,12 +27,12 @@ template <class T> struct NvPtr {
     }
     T **operator&()
     {
-        (m_pT == 0) || (fprintf(NV_STDERR, s_cb_assert, s_cb_nvptr_h, 0x86, s_cb_m_pt) && --*(volatile int *)0);
+        (m_pT == 0) || (fprintf(NV_STDERR, "%s:%d: NV_ASSERT failed: %s\n", "common/include/NvPtr.h", 0x86, "m_pT") && --*(volatile int *)0);
         return &m_pT;
     }
     T *operator->()
     {
-        (m_pT) || (fprintf(NV_STDERR, s_cb_assert, s_cb_nvptr_h, 0x85, s_cb_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(NV_STDERR, "%s:%d: NV_ASSERT failed: %s\n", "common/include/NvPtr.h", 0x85, "m_pT") && --*(volatile int *)0);
         return m_pT;
     }
 };

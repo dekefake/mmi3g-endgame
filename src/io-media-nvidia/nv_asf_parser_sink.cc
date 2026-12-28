@@ -317,4 +317,4 @@ void nv_es_info_copy(NvEsInfo *i, const NvEsInfo *o)
     nv_es_info_assign(i, o);
 }
 
-__asm__(".set nv_asf_sink_vt, d_082b1ea3 + 0x3f9");
+__asm__(".set nv_asf_sink_vt, _ZTVN12CNvAsfParser9ICallbackE + 8");

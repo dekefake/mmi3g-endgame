@@ -127,11 +127,7 @@ int mpega_frame_bytes(unsigned char *h) __asm__("FUN_0808f780");
 int mpega_frame_bitrate(unsigned char *h, int *rate) __asm__("FUN_0808f6a0");
 int mpega_scan_frames(struct mpega_src *s, unsigned int segs, int frames, unsigned int start, long long size,
                       int *framelen, int *bitrate, int *rate) __asm__("FUN_08090040");
-extern const char s_id3[] __asm__("d_082a45ec");
-extern const char s_082a48c0[] __asm__("s_082a48c0");
-extern const char s_082a48f0[] __asm__("s_082a48f0");
-extern const char s_082a4930[] __asm__("s_082a4930");
-extern const char s_082a4940[] __asm__("s_082a4940");
+extern const char s_id3[] __asm__("mpa_probe_id3");
 
 int FUN_08093660(struct mp_pad *p, struct mp_info *in, struct mp_info *out, int *done)
 {
@@ -176,11 +172,11 @@ int FUN_08093660(struct mp_pad *p, struct mp_info *in, struct mp_info *out, int 
         sc.filesize = 0;
     o = p->filter;
     if (mpega_quick_scan(o)) {
-        AoLog(5, s_082a48c0);
+        AoLog(5, "mpega_parser: QuickMetadataScan option detected");
         flags = 3;
     }
     if (MmfGetGraphParams(o->graph, &params) != 0) {
-        AoLog(3, s_082a48f0);
+        AoLog(3, "MmfGetGraphParams() failed defaulting to no metadata extraction");
         params = found;
     }
     if (params & 1) {
@@ -298,8 +294,8 @@ int FUN_08093660(struct mp_pad *p, struct mp_info *in, struct mp_info *out, int 
             n -= got;
         }
     }
-    if (src->io->headers(src->handle, &hdrs, &len) == 0 && (q = strstr(hdrs, s_082a4930)) != NULL) {
-        sscanf(q + 12, s_082a4940, &o->priv->metaint);
+    if (src->io->headers(src->handle, &hdrs, &len) == 0 && (q = strstr(hdrs, "icy-metaint:")) != NULL) {
+        sscanf(q + 12, "%d", &o->priv->metaint);
         if (o->priv->metaint > 0) {
             o->priv->meta_end = o->priv->metaint - o->priv->offset;
             if ((o->priv->metabuf = calloc(1, 0xff0)) == NULL) {

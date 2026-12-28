@@ -89,7 +89,6 @@ void gm_vts_set(void *p, int x) __asm__("FUN_08267120");
 void gm_vmg_set(void *p, int x) __asm__("FUN_08261340");
 int gm_play_pg(void *p, int x) __asm__("FUN_08208560");
 extern "C" int puts(const char *s);
-extern const char gm_s_wake[] __asm__("s_082bbdc4");
 
 struct gm_nc4;
 int gm_err(gm_nc4 *p, int code) __asm__("FUN_082117a0");
@@ -261,13 +260,13 @@ int gm_nc4::ExecCur()
 void gm_nc4::Wake()
 {
     if (sub()->get()->obj()->f92() < 0)
-        puts(gm_s_wake);
+        puts("WakeUp Failed");
 }
 
 int gm_nc4::Exec(int st)
 {
     if (sub()->get()->obj()->f92() < 0)
-        puts(gm_s_wake);
+        puts("WakeUp Failed");
     if (gm_dom(sub()->get()->f40()) == 3)
         return gm_err(this, 0x8000002b);
     if (gm_state(this) == 0x10000) {

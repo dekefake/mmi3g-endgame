@@ -18,8 +18,6 @@ struct CNvUdf : CNvParseFile::ICallback {
 };
 
 __asm__(".set _ZN12CNvParseFileC1EiPNS_9ICallbackEj, FUN_081828c0");
-__asm__(".set _ZTVN12CNvParseFile9ICallbackE, 0x082a8c24");
-__asm__(".set _ZTV6CNvUdf, 0x082b8274");
 __asm__(".global FUN_0817fce0\n.set FUN_0817fce0, _ZN6CNvUdfC2Ei");
 __asm__(".global FUN_0817fda0\n.set FUN_0817fda0, _ZN6CNvUdfC1Ei");
 

@@ -50,11 +50,10 @@ struct hv_trace {
     int size;
     char *buf;
 };
-extern hv_trace hv_trace_obj __asm__("d_083807ac");
-extern char hv_trace_guard __asm__("d_0838079c");
+extern hv_trace hv_trace_obj __asm__("nv_trace_obj");
+extern char hv_trace_guard __asm__("nv_trace_guard");
 void hv_trace_print(hv_trace *t, int level, const char *fmt, ...) throw() __asm__("FUN_080acae0");
 void hv_trace_tcf(void) __asm__("FUN_0824ae00");
-extern const char hv_s_version[] __asm__("s_082bf408");
 
 static inline hv_trace *hv_trace_get(void)
 {
@@ -89,7 +88,7 @@ int hv_conn_version(hv_conn *const c)
     if (__builtin_expect(e < 0, 1))
         return e;
     resp.Deserialize(c->buf);
-    hv_trace_print(hv_trace_get(), 3, hv_s_version, req.m_version, resp.m_version);
+    hv_trace_print(hv_trace_get(), 3, "Requested : %X, Got %X\n", req.m_version, resp.m_version);
     int s = resp.m_result;
     return s;
 }

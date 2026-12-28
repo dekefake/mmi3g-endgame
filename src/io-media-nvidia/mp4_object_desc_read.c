@@ -47,7 +47,6 @@ typedef struct gs_Od {
 } gs_Od;
 
 extern const char s_082bc2c4[] __asm__("s_082bc2c4");
-extern const char s_082bc2d8[] __asm__("s_082bc2d8");
 
 void *memcpy(void *d, const void *s, unsigned n);
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
@@ -93,7 +92,7 @@ int gs_od_read(gs_Desc *s, gs_Stream *is)
             err = -3;
             goto bail;
         }
-        err = is->read_data(is, self->url_len, self->url, s_082bc2d8);
+        err = is->read_data(is, self->url_len, self->url, "URLString");
         if (err)
             goto bail;
         self->bytes_read += self->url_len;

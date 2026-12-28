@@ -3,9 +3,9 @@
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 }
-extern const char s_assert[] __asm__("s_082b0534");
-extern const char s_m_pt[] __asm__("s_082b0578");
-extern const char s_nvptr_h[] __asm__("s_082b0580");
+extern const char s_assert[] __asm__("nv_asf_src_start_nv_ptr_fmt");
+extern const char s_m_pt[] __asm__("nv_asf_src_metadata_ptr_expr");
+extern const char s_nvptr_h[] __asm__("nv_asf_src_metadata_ptr_file");
 #define NV_STDERR ((void *)0x08380678)
 static inline bool NV_FAILED(int r) { return r < 0; }
 

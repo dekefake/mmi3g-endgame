@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: s_082bc210=0x082bc210 */
+/* asmtree-syms: "object descriptor"=0x082bc210 */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -41,7 +41,6 @@ struct Mp4IodsAtom : Mp4Atom {
     Mp4Desc *descriptor;
 };
 
-extern const char s_082bc210[] __asm__("s_082bc210");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(Mp4Atom *a) __asm__("FUN_081365c0");
@@ -69,7 +68,7 @@ int gr_create_iods_atom(Mp4IodsAtom **outAtom)
     if (err)
         goto bail;
     self->type = 0x696f6473;
-    self->name = s_082bc210;
+    self->name = "object descriptor";
     self->create_from = gr_iods_read;
     self->destroy = gr_iods_destroy;
     self->calc_size = gr_iods_calc_size;

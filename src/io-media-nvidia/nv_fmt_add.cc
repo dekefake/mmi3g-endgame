@@ -25,11 +25,10 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nv_fmt_trace_tcf(void) __asm__("FUN_080c2320");
-extern const char s_dup_format[] __asm__("s_082a882c");
 
 struct nv_place {
 };
@@ -74,7 +73,7 @@ int nv_fmt_obj::Add(const char *name, int id, int b)
     fpm_lock l(mutex);
     for (unsigned i = 0; i < list.size(); i++) {
         if (list[i].a == id) {
-            nv_trace_print(nv_trace_get(), 1, s_dup_format, id);
+            nv_trace_print(nv_trace_get(), 1, "*** CNvDiagnostics::AddThread %u is already in the list\n", id);
             return 0x8000000a;
         }
     }

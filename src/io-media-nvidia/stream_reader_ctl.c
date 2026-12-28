@@ -79,7 +79,6 @@ struct sr_obj {
     struct sr_chan *ch;
 };
 
-extern const char s_badev[] __asm__("s_082a3bf0");
 
 int AoLog(int level, const char *fmt, ...);
 int pthread_mutex_lock(void *m);
@@ -222,7 +221,7 @@ int FUN_0808f480(struct sr_obj *o, int ev)
         p->f120 = p->f104;
         break;
     default:
-        AoLog(3, s_badev, ev);
+        AoLog(3, "stream_reader a client is trying to register an unsupported event 0x%x", ev);
         return -1;
     }
     return 0;

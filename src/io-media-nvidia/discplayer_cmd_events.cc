@@ -39,17 +39,17 @@ struct dp_nav {
 
 struct dp_cmd_cb;
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char fmt_where[] __asm__("s_0829cd64");
-extern const char msg_on_cmd_start[] __asm__("s_0829cd58");
-extern const char msg_on_cmd_end_name[] __asm__("s_0829cd84");
-extern const char msg_on_cmd_end_in[] __asm__("s_0829cd90");
-extern const char msg_error_emitted[] __asm__("s_0829cd9c");
-extern const char msg_error_blocked[] __asm__("s_0829cdc4");
-extern const char fmt_where_err[] __asm__("s_0829cdd4");
-extern const char msg_on_cmd_end_out[] __asm__("s_0829cdf8");
-extern const char *cmd_names[] __asm__("d_082c45b0");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char discplayer_cmd_events_on_cmd_start[] = "OnCmdStart";
+extern const char discplayer_cmd_events_fmt_where[] = "%.8s  (( %d )) %s:%d:%s: %s\n";
+extern const char discplayer_cmd_events_on_cmd_end_name[] = "OnCmdEnd";
+extern const char discplayer_cmd_events_on_cmd_end_in[] = "OnCmdEnd IN";
+extern const char discplayer_cmd_events_error_emitted[] = "%.8s  (( %d )) emitted error event %0X\n";
+extern const char discplayer_cmd_events_error_blocked[] = "Error blocked";
+extern const char discplayer_cmd_events_fmt_where_err[] = "%.8s  (( %d )) %s:%d:%s: %s: %s\n";
+extern const char discplayer_cmd_events_on_cmd_end_out[] = "OnCmdEnd OUT";
+extern const char *cmd_names[] __asm__("cmd_names");
 
 extern "C" {
 long time(long *t);
@@ -70,7 +70,7 @@ void dp_on_ignored(struct dp_nav *n, int x) __asm__("FUN_08066c88");
 
 void dp_on_cmd_start(struct dp_nav *n, struct dp_cmd_cb *cb, int cmd)
 {
-    TRACE(fmt_where, src_file, 821, msg_on_cmd_start, cmd_names[cmd]);
+    TRACE(discplayer_cmd_events_fmt_where, src_file, 821, discplayer_cmd_events_on_cmd_start, cmd_names[cmd]);
 }
 
 void dp_on_cmd_end(struct dp_nav *n, struct dp_cmd_cb *cb, unsigned cmd, unsigned hr)
@@ -78,7 +78,7 @@ void dp_on_cmd_end(struct dp_nav *n, struct dp_cmd_cb *cb, unsigned cmd, unsigne
     struct dp_event ev;
 
     memset(&ev, 0, 16);
-    TRACE(fmt_line, msg_on_cmd_end_in);
+    TRACE(fmt_line, discplayer_cmd_events_on_cmd_end_in);
     if (nv_failed(hr)) {
         ev.code = dp_map_error(hr);
         ev.x4 = 0;
@@ -87,20 +87,20 @@ void dp_on_cmd_end(struct dp_nav *n, struct dp_cmd_cb *cb, unsigned cmd, unsigne
         } else {
             if (n->graph->block.error == 0) {
                 dp_send_error(n->graph, &ev, 0);
-                TRACE(msg_error_emitted, ev.code);
+                TRACE(discplayer_cmd_events_error_emitted, ev.code);
             } else {
-                TRACE(fmt_line, msg_error_blocked);
+                TRACE(fmt_line, discplayer_cmd_events_error_blocked);
             }
         }
     }
-    TRACE(fmt_where_err, src_file, 850, msg_on_cmd_end_name, cmd_names[cmd], nv_error_string(hr));
+    TRACE(discplayer_cmd_events_fmt_where_err, src_file, 850, discplayer_cmd_events_on_cmd_end_name, cmd_names[cmd], nv_error_string(hr));
     if (cb) {
         struct dp_cmd_cb *c = cb;
         dp_cmd_done(c, hr);
     }
     if (n->graph->block.error == 0 && (cmd == 0 || cmd == 3))
         nv_failed(hr);
-    TRACE(fmt_line, msg_on_cmd_end_out);
+    TRACE(fmt_line, discplayer_cmd_events_on_cmd_end_out);
 }
 
 void dp_on_ignored(struct dp_nav *n, int x)

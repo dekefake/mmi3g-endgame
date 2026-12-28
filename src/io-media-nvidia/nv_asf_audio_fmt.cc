@@ -7,7 +7,7 @@ struct NvGuid {
     bool operator!=(const NvGuid &o) const { return memcmp(this, &o, 16) != 0; }
 };
 
-extern const unsigned char asf_guids[] __asm__("d_082b1ea3");
+extern const NvGuid asf_guids[];
 
 struct NvAsfStreamObj {
     NvGuid guid;
@@ -59,7 +59,7 @@ template <class T> static inline void Get(unsigned char *&p, T *v, unsigned n)
 
 bool NvAsfStreamObj:: AudioFormat(NvWaveFormat *w) const
 {
-    if (type != *(const NvGuid *)(asf_guids + 0x241))
+    if (type != asf_guids[36])
         return false;
     unsigned char *p = tsd;
     Get(p, &w->tag, 2);

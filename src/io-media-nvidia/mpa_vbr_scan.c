@@ -18,7 +18,7 @@ struct strm {
 int FUN_0808f6a0(const char *, int *) __asm__("FUN_0808f6a0");
 int FUN_0808f780(const char *) __asm__("FUN_0808f780");
 int FUN_08090600(const char *, int, int *, const char *) __asm__("FUN_08090600");
-extern const int mpa_rates[4] __asm__("d_082a4554");
+extern const int mpa_rates[4] __asm__("mpega_samplerates");
 
 int FUN_08090040(struct strm *s, unsigned a, int b, unsigned c, long long size, int *flen, int *br,
                  int *rate)

@@ -7,11 +7,11 @@ section .gcc_except_table 0837a6d4 0837ff08
 section .ctors 0838000c 0838001c
 section .dtors 08380024 08380030
 section .bss 083806f0 08383470
-object @ASOUND .text 0804a978 0804a978 .rodata 08296098 08296098 .data 082c41ec 082c41ec .gcc_except_table 0837a6d4 0837a6d4 .ctors 0838000c 0838000c .dtors 08380024 08380024 .bss 083806f0 083806f0
-object @SOCKET .text 0808d1e0 0808d1e0 .rodata 082a3788 082a3788 .data 082c49ac 082c49ac .gcc_except_table 0837a6d4 0837a6d4 .ctors 0838001c 0838001c .dtors 08380030 08380030 .bss 0838345c 0838345c
-object @LIBS1 .text 080f5d20 080f5d20 .rodata 082c31d8 082c31d8 .data 0837a6b4 0837a6b4 .gcc_except_table 0837a6d4 0837a6d4 .ctors 0838001c 0838001c .dtors 08380030 08380030 .bss 0838345c 0838345c
-object @LIBS2 .text 08294fa0 08294fa0 .rodata 082c31d8 082c31d8 .data 0837a6b4 0837a6b4 .gcc_except_table 0837a6d4 0837a6d4 .ctors 0838001c 0838001c .dtors 08380030 08380030 .bss 0838345c 0838345c
-object @LIBC .text 08295c20 08295c20 .rodata 082c31d8 082c31d8 .data 0837a6cc 0837a6cc .gcc_except_table 0837a6d4 0837a6d4 .ctors 0838001c 0838001c .dtors 08380030 08380030 .bss 08383464 08383464
+object @ASOUND .text 0804a978 0804a978
+object @SOCKET .text 0808d1e0 0808d1e0
+object @LIBS1 .text 080f5d20 080f5d20
+object @LIBS2 .text 08294fa0 08294fa0
+object @LIBC .text 08295c20 08295c20
 hashorder split
 import _ZNSs6appendEPKcj 08045e70
 import free 08045e64

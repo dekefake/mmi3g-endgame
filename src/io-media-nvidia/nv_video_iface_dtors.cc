@@ -20,10 +20,6 @@ struct INvLayerControl {
     virtual ~INvLayerControl() {}
 };
 
-__asm__(".set _ZTVN9INvAvSync15IReferenceClockE, 0x082a5d7c - 8");
-__asm__(".set _ZTV8INvVideo, 0x082a5d08 - 8");
-__asm__(".set _ZTV9INvRender, 0x082a5c48 - 8");
-__asm__(".set _ZTV15INvLayerControl, 0x082a5c20 - 8");
 
 template <class T> void make(void *p)
 {

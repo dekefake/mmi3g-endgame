@@ -1,12 +1,11 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: fprintf=0x0804557c */
+extern const char nv_src_d_process_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 }
-extern const char s_m_pt[] __asm__("s_082ae138");
-extern const char s_not_m_pt[] __asm__("s_082ae158");
-extern const char s_assert[] __asm__("s_082ae0f8");
-extern const char s_nvptr_h[] __asm__("s_082ae140");
+extern const char nv_src_d_process_assert[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_src_d_process_common_include_nvrefcountimpl_h[] = "common/include/NvRefCountImpl.h";
 #define NV_STDERR ((void *)0x08380678)
 static inline bool NV_FAILED(int r) { return r < 0; }
 struct NvBuf;
@@ -26,12 +25,12 @@ template <class T> struct NvPtr {
     T *m_pT;
     T *operator->()
     {
-        (m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(NV_STDERR, nv_src_d_process_assert, "common/include/NvPtr.h", 0x85, "m_pT") && --*(volatile int *)0);
         return m_pT;
     }
     T **operator&()
     {
-        (!m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x6a, s_not_m_pt) && --*(volatile int *)0);
+        (!m_pT) || (fprintf(NV_STDERR, nv_src_d_process_assert, "common/include/NvPtr.h", 0x6a, "!m_pT") && --*(volatile int *)0);
         return &m_pT;
     }
     T *get() { return m_pT; }

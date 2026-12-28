@@ -38,8 +38,7 @@ struct gq_Stsd : gq_Atom {
     void *atomList;
 };
 
-extern const char s_082bc1b4[] __asm__("s_082bc1b4");
-extern u32 s_0837a48c[] __asm__("s_0837a48c");
+u32 mp4_stsd_formats[8] __asm__("mp4_stsd_formats") = {0x6d703473, 0x6d703476, 0x6d703461, 0x73616d72, 0x61766331, 0x73323633, 0x73617762, 0};
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(gq_Atom *a) __asm__("FUN_081365c0");
@@ -75,7 +74,7 @@ int mp4_create_stsd_atom(gq_Stsd **outAtom)
     if (err)
         goto bail;
     self->type = 0x73747364;
-    self->name = s_082bc1b4;
+    self->name = "sample description";
     self->create_from = gq_stsd_read;
     self->destroy = gq_stsd_destroy;
     self->calc_size = gq_stsd_calc_size;
