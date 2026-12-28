@@ -48,3 +48,12 @@ byte *bufferPush(Buffer *buffer, word size)
     buffer->dataLength += size;
     return buffer->data -= size;
 }
+
+void bufferReset(Buffer *buffer, word headroom)
+{
+    buffer->data = buffer->memory + headroom;
+    buffer->dataLength = 0;
+    buffer->message.data = buffer->data;
+    buffer->tail = buffer->data;
+    buffer->tailLength = 0;
+}
