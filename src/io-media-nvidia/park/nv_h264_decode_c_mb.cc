@@ -48,7 +48,7 @@ struct gd_mbinfo {
 };
 
 struct gd_mbpos {
-    short flags;
+    unsigned short flags;
     char x2[8];
 };
 
@@ -199,7 +199,6 @@ void gd_decode_mb(gd_dec *const d)
     int a, b;
     gd_blk *blk;
     gd_cqp c;
-    gd_sub *sub;
     int px, py;
 
     d->ci = &d->info[d->mb];
@@ -231,8 +230,8 @@ void gd_decode_mb(gd_dec *const d)
     d->ci->cqp.cr = c.cr;
     hf_scl *scl = &d->scl;
     unsigned char *l4 = d->cm->scl4;
-    unsigned char *l8 = d->cm->scl8;
     d->ci->cqp.cb = c.cb;
+    unsigned char *l8 = d->cm->scl8;
     scl->get_lists(l4, l8, ga_is_inter(d->ci->type));
     gq_mb_pos(d, d->mb, d->ci->field, d->cm->dst, &d->cm->ls, &d->cm->cs, &d->cm->top, &d->cm->x,
               &d->cm->yy, &d->cm->w, &d->cm->f);
@@ -267,10 +266,9 @@ void gd_decode_mb(gd_dec *const d)
         if (t == -2 || t == 64) {
             k = 0;
             for (j = 0; j < 4; j++) {
-                gd_mbinfo *mi = &d->info[d->mb];
-                sub = mi->subs[j];
-                px = mi->part->px[j];
-                py = mi->part->py[j];
+                px = d->info[d->mb].part->px[j];
+                py = d->info[d->mb].part->py[j];
+                gd_sub *sub = d->info[d->mb].subs[j];
                 if (!d->seq->direct8x8) {
                     for (int i = 0; i < 4; i++) {
                         blk = &d->cm->blk[k];
@@ -305,11 +303,11 @@ void gd_decode_mb(gd_dec *const d)
                     gd_mbinfo *mi = &d->info[d->mb];
                     gd_seq *seq = d->seq;
                     px = mi->part->px[j];
-                    sub = d->ci->subs[j];
+                    gd_sub *sub = d->ci->subs[j];
                     py = mi->part->py[j];
                     if (seq->direct8x8 && d->ci->subt[j] == 4) {
                         blk = &d->cm->blk[k];
-                        for (int i = 0; i < sub->n; i++)
+                        for (i = 0; i < sub->n; i++)
                             gm_mb_motion(&d->m, j, i, blk->mv, blk->mvo, blk->ref, pred);
                         blk->pred = pred[1] * 2 | pred[0];
                         blk->x = px;
@@ -319,7 +317,7 @@ void gd_decode_mb(gd_dec *const d)
                         gr_sel_ref(d, blk);
                         k++;
                     } else {
-                        for (i = 0; i < sub->n; i++) {
+                        for (int i = 0; i < sub->n; i++) {
                             blk = &d->cm->blk[k];
                             gm_mb_motion(&d->m, j, i, blk->mv, blk->mvo, blk->ref, pred);
                             blk->pred = pred[1] * 2 | pred[0];
@@ -354,7 +352,7 @@ refs:
         return;
     d->cm->refmask = 0;
     if (d->ci->field) {
-        for (int i = 0; i <= d->pc->n0 * 2 + 1; i++) {
+        for (i = 0; i <= d->pc->n0 * 2 + 1; i++) {
             gd_ref_get(&d->m, 0, i / 2, &a, &b);
             d->cm->refmask |= 1 << a;
             d->cm->y[0][i] = d->refs[a].y;
@@ -405,7 +403,7 @@ refs:
             }
         }
     } else {
-        for (int i = 0; i <= d->pc->n1; i++) {
+        for (i = 0; i <= d->pc->n1; i++) {
             gd_ref_get(&d->m, 1, i, &a, &b);
             d->cm->refmask |= 1 << a;
             d->cm->y[1][i] = d->refs[a].y;

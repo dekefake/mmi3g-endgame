@@ -74,7 +74,7 @@ results): `nv_vplay_span.cc` 44, `nv_h264_cabac_cbf_cac.cc` 116, `nv_h264p_slice
 `nv_h264_cabac_cbf_luma.cc` 177 (without `-fno-force-mem`), `nvrm_control.cc` 243/165, `nv_nav_spu.cc` 90,
 `nvma_subpic_upload.cc` 97, `nvma_rgb_surf_io.cc` 64/62, `nv_dev_fwd3.cc` 131 (without `-fno-strict-aliasing`),
 and 1-3 fewer in four others. `nv_mpa_src_start.cc`, `nv_ts_put_audio.cc` (2), `nv_ps_stream_parse.cc` (18),
-`nv_ps_stream_mpeg1_header.cc`, `nv_h264_mb_motion.cc`, `nv_ustr_lookup_vec.cc`, `nv_src_g_seek.cc`,
+`nv_ps_stream_mpeg1_header.cc`, `nv_h264_mb_motion.cc`, `nv_src_g_seek.cc`,
 `nv_mpa_hdr_parse.cc` and `nv_dmx_src_process.cc` did not move. Most gains are `"=z"` dummies, asm uses and arm
 swaps; of the new shapes only `nv_cmdq_open.cc`'s took any (a `__typeof__` copy of `n` in the scope ctor's arm, 201
 to 195, and `long x100`, 171 to 169), and no `else` initialiser, `||` merge or `case` merge lowered a count.
@@ -321,76 +321,6 @@ they wait for a separate agent with a fresh approach.
 - The `int`-callee idiom isn't universal: `FUN_0809bf00` needs `void` callees and `FUN_0809c040` a mix, so try both.
   `-fno-regmove` in the cflags fixed `FUN_0809c7a0` (`nedl_surf_info.cc`); one shared loop counter for two loops
   fixed `FUN_0809d420`.
-- `FUN_0809fba0` (NEDL worker capture step, `src/io-media-nvidia/park/nedl_worker_idle.cc`, SjLj, LSDA 0x837a986,
-  to 0x80a01c0): full draft, same size and block layout, 176 of 784 halfwords off, 106 normalized lines (185
-  before the message stores went `arg[2]`, `result`, `arg[1]`, `arg[0]`, `sync`, `arg[3]`, `cmd`, found by move
-  and swap sweeps; the sweeps' other gains, 168, put a store or `sent++` after `nedl_send_wait`, which the
-  original does after the call). Two-line moves, swaps and 1-40 dummy locals (pseudo-number shifts) find nothing
-  else. The frame needs the second lock
-  as a separate class with the same `.set` ctor/dtor, one `return r;` at the end, `int ok;` declared before `r`.
-  The main path is the fall-through of `if (nv_sem_get(...)) { ... } else { trace }` (no call-site store before the
-  `set(1)` mark, as in the original; the `else`-label form adds one), the `vip_lock` constructor throws, and the
-  default `-fdefer-pop` (the original addresses frame slots off the unpopped `sp` after `nvma_vip_read`); that gives
-  the double `self` read and the r10/r9 zeroing. The zeroing block matches with five value-initialised 8-byte
-  structs holding a `nedl_clock *` (`z[k] = nv_zq()` through a cast of `self->id`): their stores keep the `clk`
-  load and the `dst`/`len` stack stores behind them but not the `self` reload (`memset` and union or `may_alias`
-  stores have alias set 0 and hold the reload too; structs without the `nedl_clock *` member let the `clk` load
-  pass, 242; `id` declared as `nv_zq[5]` gives 449). Left: the `&a`/`&b` spill slots in the
-  `nv_parse_id` failure block reloaded r0-indexed (the original off an `sp + 0xbc` base, so its pool has no
-  0xd8/0xdc words), and in the `!ok` arm's trace init the `0x2000` load and `size` store scheduled first (any
-  order of the four init stores, 192). The trace-block registers match with the error test as an empty
-  then-arm, `if (err == 1002) ; else { print; r = ...; }` (220 to 192); after it the `a`/`b`/`c` declaration
-  places, orders and separate declarations, an empty then-arm on any other test and `int`/`void`/`throw()` on
-  each callee stay at 191-200. In the original the trailing `nv_sem_count` in the trace arm
-  throws (a store before it); dropping `throw()` there gives that store but 267 overall.
-  Tried before the zeroing fix (at 234): `memset` against `dst`/`len`/`s` orders, `&self` taken or escaped
-  (507-677), the marks as inline helpers (no change), `a`/`b`/`c` declaration places and orders, `ok` at nine
-  places, the 33-flag sweep, the prototypes other units use (`unsigned` ids for `nv_parse_id`, an `unsigned`
-  `nv_sem_count`, an `int` `nedl_signal`), `__builtin_expect` on any one or two of the 11 conditions, and
-  `int`/`void` on every callee and vtable slot (at best 233, `void nv_queue_put`).
-  The spill-slot words: at greg both `&a`/`&b` reloads use an `sp + 0xbc` base (in r0 and r2), and postreload
-  folds them into `mov.w 0xd8/0xdc,r0; @(r0,r15)`; the original's first base reload is in r13, which that fold
-  can't use, so the difference is reload's register choice there (its extra pool words shift every later
-  literal). `a = b = -1` and the other orders of the two `-1` stores change nothing; adding or dropping `throw()`
-  or `int`/`void` on any one callee gives 219 at best (`void nv_sem_unget`).
-  Reload picks spill registers round-robin (`allocate_reload_reg` starts after `last_spill_reg`), so the r13 base
-  depends on every earlier reload in insn order; the arms flipped to `if (ok) { ... } else { ... }` give 407.
-  neon5: ruled out stripping `nv_zq` / `nv_lock2` / trace-arm `throw()`, and moving `ok`/`r`/`m` declarations (176/784).
-  `self` as a copy of a `self0` parameter after the locals (with `s` set after it or not) gives 542.
-  Unget per arm with direct returns (608), reference locals for the three `sched` notify blocks and for `sent`
-  (192-193) and the flipped `nv_sem_get` test (614) do not help. `nv_sem_unget` written into both arms of the
-  `err == 1002` test (231), an empty then-arm on the `nv_parse_id` test (192) and the `nv_sem_count` test
-  duplicated into the parse-failure arm (343) don't either.
-  The trace init's `_Znaj` result held in r0 with an asm use (`register char *b __asm__("r0")`, the capture start fix)
-  in any order of the four init stores stays at 192 (other pins r1-r7 too). The `NvTraceInit` placement-new init
-  (`nv_file_dvd_auth_open.cc`'s) matches the trace block (185); left are the `&a`/`&b` spill words and, before
-  `nv_parse_id`, the original's `sp + 64` base for the `-1` call-site store where ours folds it to `@(r0,r15)`.
-  Both unfolded bases mean r0 was busy there: `reload_combine` folds `rX = K; rX += sp; @(d,rX)` into
-  `@(r0,r15)` only while r0 is free. An r0-pinned `-1` for the failure stores (`register int m __asm__("r0") = -1;
-  b = m; a = m;`) gives the original's failure block exactly (`0xbc` bases in r13 and r0, `-1` in r12) but 212
-  overall: the message block still reads `a` through the spilled `&a` (0xd8) where the original loads it from its
-  home at `sp + 0x9c` (and `b` through 0xdc). Orders of the `m` stores stay at 211+. Empty-asm dummies (r0-r3,
-  r13, r14, spans up to 25 statements) give 183 at best with a real shape; a dummy in r14 defined at the start of
-  the `nv_sem_count` then-arm and used in the else arm after `m.arg[1]` (live uninitialized over the else arm)
-  gives 165 with the pool in place, so a value the original keeps in r14 there is missing.
-  In that arm the original's r14 holds the `0x90` offset for `&v` and then `b`'s value for `m.arg[3]`, both
-  short rename picks, so the dummy only shifts regrename ticks. The original also stores call site -1 right
-  before the ok arm's `nv_sem_count` (`mov.l r9,@(r0,r15)` with r0 = 104), so that callee throws at both calls.
-  GCSE does not run here (SjLj calls setjmp, `gcse_main` returns at once), so the spill slots and reloads are not
-  a hash-table-size effect and the bucket-count method has nothing to steer.
-  The draft without its `throw()` is 227: 225 with `-fno-rerun-cse-after-loop` (the best of 40 single flags), 222
-  with the r0-pinned failure stores. On the 185 draft, an opaque offset on the message's read of `a` so that it
-  doesn't go through `&a` (diagnosis only) gives 187, and a 40-flag sweep stays at 185.
-  Without `throw()` on `nv_sem_count` (both calls then store their call site as the original does; 227, 104
-  normalized lines against 132 for the 185 draft), the differences are the two reload folds above (the -1 store
-  before `nv_parse_id` and the `&a`/`&b` reloads) and the message block. On that base: the result held in an
-  `int e`, `< 0` for `NV_FAILED`, separate `a`/`b`/`c` assignments, `a = b = -1`/`b = a = -1`, `a`, `b`, `c` at
-  the function top (227-242), `r` taking the `nv_parse_id` result (255), every statement moved to every slot
-  (the only gains move `a`/`b = -1` into another arm, which changes the code) and 40 single flags (225 with
-  `-fno-rerun-cse-after-loop`) don't get below 225.
-  `nv_sem_count` is not `throw()`: without it its call-site store and the missing one ahead of `nv_sem_unget` are right (register-blind
-  distance 134 to 130, but 214 raw). `nedl_cmd36(self->nedl, v, a, 0, b)` as an inline sender gives the separate zero of `arg[2]` (116). Left then:
-  the original reads `a` straight from its frame slot, not through the saved `&a`, and two call-site stores take the `sp + 64` form.
 - `nedl_ctor.cc` (`Nedl::Nedl` C2/C1, 0x8096800/0x80970a0): matched with `m498 = 720` before `m49c = 480` (keeps `720`
   out of `r7`, restoring `order_regs_for_reload` for `0x3bc`), `long long m4fc` (0x4fc..0x504), a shared `unsigned i`
   across the three init loops, seven individual `long long` fields `m3b0..m3e0`, and a `nedl_ev_thread::StartThread()`
@@ -1121,11 +1051,6 @@ they wait for a separate agent with a fresh approach.
 - q3.3 C++; ring and pushbuffer files add `-fno-strict-aliasing`. Callee return types change register choice
   (`FUN_0815c860`, `FUN_0815d4e0` matched only with the right `int`/`void` callees). Overlay coefficients are written
   inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store.
-- `FUN_0815d020` (`park/nvma_obj8_create.cc`, object 8 create, 176 of 512, 209 lines, right size): the tail copies the
-  parameters, not the fields, the caps test is a `switch` whose `default` returns. Left are the two layout arms (store
-  order and registers of the rectangle and plane sizes). In mode 0 the original stores `x1`, `y0`, `y1`, `luma.w`, `x0`,
-  `luma.h`, `luma.pitch`, `mb.w`, `mb.pitch`, `mb.h` and halves `luma.h + 1` with a signed shift. About 40,000 valid
-  statement orders and `int`/`unsigned`/`short` locals tried; forms at 180 or less with worse lines read a field before it is set.
 - `nv_rm_map_add.cc` took `long`
   `start`/`end` fields for its store interleave.
   `nvma_ring_wait_fence.cc` returns
@@ -1614,15 +1539,16 @@ they wait for a separate agent with a fresh approach.
   computes the mask inside the inline (`busy(idx)` shifting after the two loads), which gives it r1,
   hp27: strict aliasing alone is 15; a virtual base on `gd_dec` 31.
   The 21 large decode functions are left in asm.
-- Parked: `park/nv_h264_decode_c_mb.cc` (`FUN_081e6c40`, per-macroblock setup called from `nv_h264_decode_c_mbs.cc`): every block has the
-  original's instructions (1472 of 1472) and the first 211 are exact; left are 113 structural and 437 register lines from the rename
-  order and the schedule it causes. The first one is the intra 8x8 arm: the original loads 3192 (`rem8`) into r4, ours into r10.
-  With that arm last, `-frename-registers` hands r5, r11, r8 to the two 4x4 arms as in the original and wants r4 (tick 50) one
-  step before r10 (tick 49). Storing `cqp.cb` ahead of `l4`/`l8` gives r4 and the original's size (3488), but moves the
-  store block (24 lines): there the address of `cqp` gets r6, which the original gives to the `d` reload of `scl`. Ruled out: `goto`
-  placement of the arm, `switch`, inline helpers with returns, locals for each argument, 600 spellings of the store block, 540
-  combinations of loop variable scopes and `blk` store orders. `px = ...; blk->x = px;` in the last loop and `h` before `y` in the
-  direct 8x8 arm only move reload's register rotation and may stand for something else.
+- Parked: `park/nv_h264_decode_c_mb.cc` (`FUN_081e6c40`, per-macroblock setup called from `nv_h264_decode_c_mbs.cc`): 433 of 1740
+  halfwords, size matches, the first 0xd8 bytes are exact. Left is one cause, reload's register rotation in the block
+  that stores `qp`/`cqp` and calls `get_lists` (0xd8-0x180): in the original it is one register further on (`d` reloaded into r2,
+  the `ga_is_inter` symbol into r3, the next `d` into r7), which the natural order `qp, cr, cb, get_lists(...)` then turns
+  into the right rename order. The draft's order `cr, scl, l4, cb, l8` only imitates that for the code behind it. The extra
+  reload lies between the read for `xed0` and `&d->scl`; an address `&d->ci->cqp` as for a struct copy would do, but every
+  copy form (local, aggregate, constructor, returned struct) puts `c` on the stack and breaks the first block. Same cause in
+  the direct 8x8 arm, whose stores are `x, y, w, h` in the original. Open besides: the `k * 104` start value comes ahead of
+  the hoisted `d + 0x1c3c` in the 4x4 loop (0x316). Settled: `flags` unsigned, whole `d->info[d->mb]` paths with `sub` last in
+  the direct loop but an `mi` pointer in the 8x8 loop, the `y, u, v` order of the reference loops.
 - Parked **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `park/nv_h264_decode_c_start.cc` (`FUN_081e6360`, picture start: PPS copy with the slice-group ids,
   slice header copy, field geometry, the free-picture wait, plane pointers and structure): 40 of 416 halfwords (one
   union field among the plane pointers),
@@ -1995,15 +1921,7 @@ they wait for a separate agent with a fresh approach.
 - `nv_conn_link_call.cc` inlines `static inline` copies of attach and send; its send tests
   `gw_failed(wait_write(...))` where the out-of-line send in `nv_conn_link.cc` needs `< 0` (each form puts the
   other's failure block on the wrong side), and the first send's result is only tested, not kept in `err`.
-- Parked in `park/`: **Hard-parked.** Rounds h2, h4, h6, h7, h8, h10, hp17. `nv_ustr_lookup_vec.cc` (0x8238aa0, 167 of 752:
-  all three parameters `T *const` fix the prologue store order; left, the inlined string destructor after the
-  `gx_fallback` return renames one step up from its first chain on (the `__gthread_active_p` flag in r6/r7/r11
-  where the original has r5/r6/r7), every earlier pick matching, and `void`/`int` callee returns don't help). hp17: the first difference is the `gx_fallback` result's frame
-  store, which the original schedules after the string pointer load (`mov.l @r8+,r12`) and ours right after the
-  call, so `&s` goes through r0 in ours; the header's real `__gthread_active_p` and a `void *const` local
-  stand-in are the same 167, and dropping the `*const` and expects is worse. Declaration order, result locals, arm nesting, all expects and
-  the loop forms (1700) stay at 167: the renamer is one pick off from the block after `gx_fallback` on.
-  Virtual-base ctors/dtors and ~1100-line methods are left in asm.
+- Virtual-base ctors/dtors and ~1100-line methods are left in asm.
 - **Hard-parked.** Rounds h2, h4, h12, h13, hp12. Parked `park/nv_netdir_enum.cc` (0x8237500, the network `EnumDirectory(path, NvEnumRequest &, vector<NvEnumResult>
   &)` batch loop that recursive 0x8238200 calls; 402 of 1664 halfwords, same size). Found: `NV_SUCCEEDED` as an
   `int` inline function (`not; cmp/pz`), and the hidden-entry skip as `type == 2 && __builtin_expect(!req.hidden &&
@@ -2240,15 +2158,17 @@ they wait for a separate agent with a fresh approach.
   alpha/beta from two 4-entry `int` arrays at sp0/sp16, swapped for chroma; top edge: `n` over both fields with
   doubled stride). The edge structs are 48 bytes (luma, `e[5]` plus `a1`/`b1`) and 52 bytes (chroma, `f[3][4]` and
   20-byte planes); the flag word is an `unsigned short` bitfield (mask bits 2-3, top 0x10, field 0x20, on bits 6-7).
-  Stock flags, 5216 of 5216 bytes, 1960 of 1988 instructions, 2143 halfwords differ. Earlier counts came from a draft
-  whose last `else` arm wrote alpha, beta and `e` through `volatile` casts, which kept all three in memory and
-  misled every sweep; what they ruled out (`-fno-gcse`, types, per-section locals) has to be tried again.
+  Stock flags, 5216 of 5216 bytes, 2169 halfwords differ; the loops have the original's instructions. The row flag
+  is a local of each loop body (`int fl = ...` gives the six spilled `and #1`) and the flag-row pointer a local of
+  each `on` arm.
   Left is global allocation only: the original gives r8 k, r9 off, r10/r11 the hoisted tc pointer and `stride * 2`,
-  r11 i, r12 beta, r13 alpha, r14 the callee, and has d, y, u, v, n, j, stride, half in slots sp32-sp60 (frame 232). Ours
-  ranks d (830239) and j (692600) above `stride * 2` (361904), so both get registers and the frame is 272. The
-  hoisted pair must outrank beta (1493839). With `-fno-gcse` d is spilled but the hoisted `tc` pointers go.
-  No change from `stride << 1`, `stride + stride`, `*const` parameters, `int` stride, `unsigned char fl`. A generic search reached
-  1981 only with dead stores of `alpha`, `beta` and `off`.
+  r11 i, r12 beta, r13 alpha, r14 the callee or the flag row, and has d, y, u, v, n, j, stride, half in slots
+  sp32-sp60 (frame 232). Ours ranks the left edge's tc pointer above off, and d and j above `stride * 2`, so d and j
+  get r13 and r14 and the frame is 272. The ranks are block frequencies: with `__builtin_expect` on the `mask`, `top`
+  and `on` tests (diagnosis only, it moves blocks) off, mask, beta and alpha land in r9, r10, r12 and r13. No
+  natural form found that shifts the frequencies and keeps the layout: `!= 0`, `> 0`, inverted arms, `<=`, `w & 0xc0`
+  (2075, but not the original's shift), `!=` loop tests, `stride * 2` in a local at any level, `l + 1` pointers
+  (frame 232, 100 bytes short), per-section locals.
 
 ## Net file and directory packets (0x8276560 on)
 

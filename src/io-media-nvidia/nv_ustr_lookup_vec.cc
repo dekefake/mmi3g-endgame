@@ -5,6 +5,7 @@
 static inline int gx_gthr_() { return &pthread_create != 0; }
 #define __gthread_active_p(x) gx_gthr_##x()
 #include <string>
+#include <vector>
 
 typedef std::basic_string<unsigned short> gx_ustr;
 template<> void gx_ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
@@ -15,12 +16,7 @@ struct gx_elem {
     int b;
 };
 
-struct gx_vec {
-    gx_elem *first;
-    gx_elem *last;
-    unsigned size() const { return last - first; }
-    gx_elem &operator[](unsigned i) { return first[i]; }
-};
+typedef std::vector<gx_elem> gx_vec;
 
 struct gx_opts {
     int pad[4];
@@ -35,7 +31,7 @@ struct gx_obj {
 
 int gx_resolve(gx_src *b, gx_ustr *s, int *found) __asm__("FUN_08270ec0");
 int gx_fallback(gx_src *b, gx_opts *c, gx_vec *d) __asm__("FUN_08229360");
-int gx_prepare(gx_obj *a) __asm__("FUN_08232fa0");
+int gx_prepare(gx_obj *a, int found) __asm__("FUN_08232fa0");
 int gx_collect(gx_obj *a, gx_ustr *s, gx_opts *c, gx_vec *d) __asm__("FUN_08238200");
 void gx_sort(gx_vec *d) __asm__("FUN_08173f00");
 void gx_elem_fix(gx_elem *e, int *found) __asm__("FUN_08271740");
@@ -47,7 +43,7 @@ int gx_obj::lookup(gx_src *const b, gx_opts *const c, gx_vec *const d)
     gx_resolve(b, &s, &found);
     if (!found)
         return gx_fallback(b, c, d);
-    int r = gx_prepare(this);
+    int r = gx_prepare(this, found);
     if (__builtin_expect(r < 0, 1))
         return r;
     unsigned n = d->size();
@@ -55,12 +51,9 @@ int gx_obj::lookup(gx_src *const b, gx_opts *const c, gx_vec *const d)
     if (c->sort)
         gx_sort(d);
     if (c->fixup)
-        for (unsigned i = 0;; i++) {
-            if (i >= d->size())
-                break;
+        for (unsigned i = 0; i < d->size(); i++)
             if (i >= n)
                 gx_elem_fix(&(*d)[i], &found);
-        }
     return r2;
 }
 
