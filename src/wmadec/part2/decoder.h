@@ -95,7 +95,9 @@ struct Channel {
     float *output;
     float *spectrum;
     float weightMax;
-    unsigned char reserved_a4[20];
+    unsigned char reserved_a4[12];
+    int trackBands;
+    int *usedBands;
     unsigned char quantModifier;
     unsigned char reserved_b9[3];
     float quantStepModifier;
@@ -239,6 +241,12 @@ struct DecodeState {
     unsigned char reserved_214[16];
     int splitPacket;
     unsigned char reserved_228[120];
+};
+
+struct SizeScale {
+    int half;
+    int shift;
+    int whole;
 };
 
 struct Decoder {
@@ -430,22 +438,56 @@ struct Decoder {
     unsigned char reserved_2ec[8];
 };
 
-struct Drc {
-    unsigned char reserved_0[8];
+union DrcLevel {
+    double decibels;
+    int sample;
+};
+
+struct DrcOptions {
+    unsigned int peakType;
+    unsigned int rmsType;
     int enabled;
-    unsigned char reserved_c[24];
+    union DrcLevel rms;
+    union DrcLevel peak;
+    double limit;
     int quantised;
-    unsigned char reserved_28[16];
+    int useCurve;
+    int useGains;
+    double *points;
+    int pointCount;
     int smooth;
-    unsigned char reserved_3c[8];
-    int smoothPeak;
-    unsigned char reserved_48[4];
+    double gainFallTime;
+    double gainRiseTime;
     int mixLevel;
     int smoothPower;
     int smoothLevel;
-    unsigned char reserved_58[16];
+    double levelRiseTime;
+    double levelFallTime;
     int lookahead;
-    unsigned char reserved_6c[28];
+    double lookaheadTime;
+    int useWindow;
+    int splitWindow;
+    int variable;
+    int useTables;
+    int broadcast;
+};
+
+struct DrcData {
+    unsigned int peakType;
+    unsigned int rmsType;
+    union DrcLevel peak;
+    union DrcLevel rms;
+    int valid;
+    int sampleRate;
+    unsigned int channels;
+    unsigned int containerBytes;
+    unsigned int validBits;
+    struct Decoder *decoder;
+    int integerOnly;
+};
+
+struct Drc {
+    struct DrcOptions options;
     int channels;
     int shift;
     unsigned char reserved_90[16];
@@ -461,14 +503,24 @@ struct Drc {
     float gainRiseKeep;
     float *gains;
     int *variable;
-    unsigned char reserved_d0[24];
+    double normalizeGain;
+    double kneeSlope;
+    double knee;
     int lookaheadLength;
     int lookaheadPosition;
-    unsigned char reserved_f0[36];
+    int windowPosition;
+    int windowLength;
+    int halfWindowLength;
+    float windowSum;
+    float windowPeak;
+    float windowScale[2];
+    float windowState[2];
     int states;
     float **scaleBase;
     float **scaleSlope;
-    unsigned char reserved_120[12];
+    float **scaleMemory;
+    float **slopeMemory;
+    float scaleLimit;
     float *limits;
     int (*getSample)(unsigned char *samples, int bytes, int bits, int index);
     void (*setSample)(int value, unsigned char *samples, struct Decoder *decoder, int index);
@@ -513,6 +565,11 @@ void freeAligned(void *memory);
 void *auMalloc(int size);
 void auFree(void *memory);
 void drcFree(void *drc);
+void drcSetDefaultOptions(struct DrcOptions *options);
+double drcBoostPeakChop(double rms, double desiredRms, double peak, double desiredPeak);
+double drcGetScaleFactor(struct Drc *drc, double level);
+int drcCreateScaleTables(struct Drc *drc, int state);
+int drcCreateUnquantTables(struct Drc *drc);
 
 int prvInitMCLMSPredictor(struct Decoder *decoder, struct McLms *lms, short order);
 void prvMCLMSPredictorReset(struct Decoder *decoder, struct McLms *lms);
@@ -530,6 +587,9 @@ void prvLMSPredictorUpdate_I16_C(struct Decoder *decoder, struct Lms *lms, int v
 void prvLMSPredictorUpdate_I32_C(struct Decoder *decoder, struct Lms *lms, int value, int predicted);
 void prvLMSPredictorUpdateSpeedChange(struct Decoder *decoder, struct Lms *lms, int fast);
 
+void prvInitGetSetFn(int (**getSample)(unsigned char *samples, int bytes, int bits, int index),
+                     void (**setSample)(int value, unsigned char *samples, struct Decoder *decoder, int index),
+                     unsigned int format);
 int prvGetSample(unsigned char *samples, int bytes, int bits, int index);
 int prvGetSample16(unsigned char *samples, int bytes, int bits, int index);
 int prvGetSample24(unsigned char *samples, int bytes, int bits, int index);
@@ -539,7 +599,9 @@ void prvSetSample16(int value, unsigned char *samples, struct Decoder *decoder, 
 void prvSetSample24(int value, unsigned char *samples, struct Decoder *decoder, int index);
 void prvSetSample2024(int value, unsigned char *samples, struct Decoder *decoder, int index);
 int auReconSample(struct Decoder *decoder, short *out, unsigned short count);
-void prvInverseQuantizeMidRate();
+int prvInverseQuantizeMidRate(struct Decoder *decoder, struct Channel *channel);
+void prvGetBandWeightMidRate(struct Decoder *decoder, struct Channel *channel, int *limits, int *barks,
+                             struct SizeScale scale);
 int prvInverseQuantizeLowRate(struct Decoder *decoder, struct Channel *channel, float *weights);
 int auDctIV(float *data, int *shift, int size, void (*transform)(float *data, int order, int inverse), float scale);
 void prvFFT4DCT(float *data, int order, int inverse);
