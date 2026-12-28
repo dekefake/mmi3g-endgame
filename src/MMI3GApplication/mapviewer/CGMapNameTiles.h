@@ -59,7 +59,7 @@ public:
     virtual void geometry11();
     virtual void geometry12();
     virtual void geometry13();
-    virtual void geometry14();
+    virtual unsigned elementCount() const;
     virtual void geometry15();
     virtual unsigned firstElement(int kind) const;
     virtual unsigned lastElement(int kind) const;
@@ -68,9 +68,9 @@ public:
     virtual void geometry20();
     virtual unsigned nameCount() const;
     virtual int name(unsigned index, int language, int size, char *text, SGMapNamingItem *item) const;
-    virtual void geometry23();
-    virtual void geometry24();
-    virtual void geometry25();
+    virtual unsigned presortedCount() const;
+    virtual int presorted(unsigned index, unsigned short *element, unsigned short *name, int kind) const;
+    virtual int elementNameCount(int element) const;
     virtual int classify(int element, int, int, int, int, unsigned short *subClass, int) const;
     virtual void geometry27();
     virtual void describe(int shape, SGMapNameShapeInfo &info) const;

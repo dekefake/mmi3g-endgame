@@ -68,9 +68,12 @@ struct SLwtStateMessage {
     char m_separator;
 };
 
+class CLwtManager;
+
 class CLwtDatabaseMonitor {
 public:
-    CLwtDatabaseMonitor(CNavDataQueue *queue, int amount);
+    inline CLwtDatabaseMonitor(CLwtManager *manager);
+    void open(CNavDataQueue *queue, int amount) __asm__("FUN_08f092c8");
     ~CLwtDatabaseMonitor();
 
 private:
@@ -139,6 +142,7 @@ public:
     virtual int waitSignal(int job);
     virtual ~CLwtManager();
 
+    void openMonitor(CNavDataQueue *queue) { m_monitor.open(queue, 2); }
     CNavDataQueue *getQueue() __asm__("FUN_08f07214");
     void init(SLwtQueue *requests, SLwtQueue *statuses) __asm__("FUN_08f07808");
     void createJobs() __asm__("FUN_08f07548");
@@ -190,5 +194,10 @@ private:
     SLwtQueue *m_replies;
     CLwtJobBase *m_job;
 };
+
+inline CLwtDatabaseMonitor::CLwtDatabaseMonitor(CLwtManager *manager)
+{
+    manager->openMonitor(manager->getQueue());
+}
 
 #endif

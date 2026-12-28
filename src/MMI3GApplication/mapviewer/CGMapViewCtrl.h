@@ -18,6 +18,9 @@ struct CGMapPoint {
 
     CGMapPoint() : m_x(0), m_y(0) {}
     CGMapPoint(int x, int y) : m_x(x), m_y(y) {}
+#ifdef CGMAPPOINT_MEMBER_COPY
+    CGMapPoint(const CGMapPoint &other) : m_x(other.m_x), m_y(other.m_y) {}
+#endif
     CGMapPoint &operator=(const CGMapPoint &other)
     {
         m_x = other.m_x;

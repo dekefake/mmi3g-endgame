@@ -19,7 +19,6 @@ struct NvBuf {
 template <class T> struct NvPtr {
     T *m_pT;
     operator T *() const { return m_pT; }
-    T *poll() const { return *(T *volatile const *)&m_pT; }
     void release()
     {
         T *p = m_pT;
@@ -30,8 +29,6 @@ template <class T> struct NvPtr {
     }
 };
 
-typedef unsigned ua __attribute__((may_alias));
-typedef unsigned long long ull_a __attribute__((may_alias));
 struct NvG {
     void *vt;
     char pad4[0x8c];
@@ -91,16 +88,16 @@ int nv_src_g_seek_time(NvG *s, long long t, long long *out)
             r = nv_g_process(s->demux);
             if (NV_FAILED(r))
                 return r;
-        } while (s->x348 || !s->p2.poll());
-        b = s->p2;
+        } while (s->x348 || !(b = s->p2.m_pT));
+        s->p2.m_pT = b;
     } else if (s->x344) {
         s->x34c = 1;
         do {
             r = nv_g_process(s->demux);
             if (NV_FAILED(r))
                 return r;
-        } while (s->x34c || !s->p3.poll());
-        b = s->p3;
+        } while (s->x34c || !(b = s->p3.m_pT));
+        s->p3.m_pT = b;
     } else {
         return 0x8000000a;
     }

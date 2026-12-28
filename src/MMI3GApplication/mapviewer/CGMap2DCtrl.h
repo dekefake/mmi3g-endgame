@@ -53,6 +53,7 @@ struct CGMapGeoPosition {
     CGMapGeoPosition(const CGMapPosition &position);
     CGMapGeoPosition(const CGMapGeoPosition &other);
     CGMapGeoPosition(const CNavPosition &position);
+    CGMapGeoPosition(int longitude, int latitude);
     CGMapGeoPosition &assign(const CGMapGeoPosition &other) __asm__("FUN_08d66640");
     void set(const int &longitude, const int &latitude)
     {
@@ -384,13 +385,16 @@ struct CGMap2DSettings {
     CGMapViewport m_viewport;
     char p32[4];
     int m_isActive;
-    char p40[4];
+    int m_isShown;
     int m_isDayView;
     CGMapCameraSettings m_camera;
     CGMapPosition m_center;
-    char p88[16];
+    char p88[8];
+    short m_rotation;
+    float m_scale;
     int m_viewMode;
-    char p108[8];
+    int m_zoomState;
+    char p112[4];
     int m_language;
     char p120[32];
     int m_scaleIndex;

@@ -84,3 +84,35 @@ void CGSNavLimitInserter::insert(CNavLocation &location, const CHBString &limit)
             location.insert(0, 198, limit);
     }
 }
+
+void CGSNavPoiPositionInserter::insert(CNavLocation &location, const CNavGeoPos &position)
+{
+    int index;
+    for (index = 0; index < location.size(); index++) {
+        if (location.entry(index).getCriterion() != 198 && location.entry(index).getCriterion() != NAV_LD_RADIUS)
+            goto found;
+    }
+    goto missing;
+found:
+    location.insert(index, NAV_LD_POI_GEO_POS, position);
+    __asm__("");
+    return;
+missing:
+    location.set(NAV_LD_POI_GEO_POS, position);
+}
+
+void CGSNavPositionInserter::insert(CNavLocation &location, const CNavGeoPos &position)
+{
+    int index;
+    for (index = 0; index < location.size(); index++) {
+        if (location.entry(index).getCriterion() != 198 && location.entry(index).getCriterion() != NAV_LD_RADIUS)
+            goto found;
+    }
+    goto missing;
+found:
+    location.insert(index, NAV_LD_GEO_POS, position);
+    __asm__("");
+    return;
+missing:
+    location.set(NAV_LD_GEO_POS, position);
+}

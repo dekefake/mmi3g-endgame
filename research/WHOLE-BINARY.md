@@ -3,7 +3,7 @@
 The procedure for turning a firmware binary into C sources that rebuild the file byte for byte (`make <name>`, checked by
 `make <name>-verify`). A finished binary's recipe is its `src/<dir>/build.sh` and its sources, and `src/README.md` says what each
 one does; this file holds only what helps with the next binary. The binaries still partly in asm are in `PLAN.md`;
-each has a file of its own for build facts and parked functions (`PSSBSSProcess.md`, `mme-becker.md`).
+each has a file of its own for build facts and parked functions (`SSSProcess.md`, `mme-becker.md`).
 
 ## 1. Pick a binary
 
@@ -2653,6 +2653,18 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
 - **Functions with the same code** (`start` and `stop` of a small class) cannot be told apart by their bytes; the
   vtable slot shows which is which. When a vtable differs from the file, correct the map or the class (a function that is not virtual, or
   not pure) before anything else.
+- **Thousands of one-function files** (PSSBSSProcess): generate `objects.txt`. The asm-first sources give the address of every string and
+  table a function uses, so `.rodata` is a list of pieces with owners. A border is needed between two addresses of the same string and
+  allowed only where no function or table uses strings from both sides; one border can serve many strings. Where several fit, any links the same.
+  Pieces no source owns are the strings of dropped functions.
+- **Is it `-ffunction-sections`?** Then every function with a literal pool is 4-aligned and the ones without a pool also start at 2 mod 4.
+  The gap before the next one is `ld`'s zeros and says nothing about object borders; use `regroup.py --function-sections`.
+- **`char x[N] = ""`** of any N share one constant per file, with the size of the first user; N of 2, 4 and 8 have a machine mode and stay apart.
+  `regroup.py` does the same.
+- **A constant at an odd address** is a local array's initializer list (`char esc[3] = { '+', '+', '+' }`): GCC aligns strings and
+  global arrays to 4. Two variables back to back at an odd address are one array.
+- **A symbol plus a large offset** (`d_083a0907 + 0x1028d`) is another table's address. Name that table, or `--gc-sections` drops
+  it as unreferenced.
 - `again` in `objects.txt` is for a string that is in one object twice, `file` for an object that is built separately (zlib).
 - **Strings a header declares** go in a source of their own (`strings.cc`): defined where they are used, GCC folds
   `extern const char x[]` into a literal. Strings of dropped functions are in `droppedStrings.cc`.

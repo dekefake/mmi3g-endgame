@@ -111,4 +111,4 @@ nv_map *nv_map_add(nv_clidev *c, nv_map **list, int region, void *p, unsigned in
     return n;
 }
 
-void *nv_mmap(int fd, unsigned int region, unsigned long long off, unsigned int len, int x, unsigned int flags, int id) __asm__("FUN_0815cac0");
+void *nv_mmap(int fd, unsigned int region, unsigned long long off, unsigned long long len, unsigned int flags, int id) __asm__("FUN_0815cac0");

@@ -285,12 +285,18 @@ struct CGMapTurnToSymbol {
     unsigned m_flags;
 };
 
+struct CGMapSignOverlay : CGMapJVOverlay {
+    int m_48;
+};
+
 struct CGMapJVManeuverStyle {
     int isShown() const { return m_isShown; }
 
     int m_0[5];
     int m_isShown;
-    int m_18[5];
+    int m_18[3];
+    const CGMapSignOverlay *m_overlays;
+    unsigned m_overlayAmount;
     const CGMapTurnToSymbol *m_symbols;
     unsigned m_symbolAmount;
     int m_34[3];
@@ -503,7 +509,7 @@ public:
                       const CScreenPoint &position, const CScreenRect &rect) __asm__("FUN_08d521c4");
     void layout(CGLContext &context, const CGMapIconContext &icons, const CScreenSize &size, const CScreenRect &viewport,
                 const CGMapManeuverState &state, int flags, int *icon, int *distance) __asm__("FUN_08d53a90");
-    void drawOverlay(const CGMapStyleDB &styles, CGLContext &context, const CScreenSize &size, int flags)
+    void drawOverlay(const CGMapStyleDB &styles, CGLContext &context, const CScreenSize &size, CScreenRect *area)
         __asm__("FUN_08d53724");
 
 protected:

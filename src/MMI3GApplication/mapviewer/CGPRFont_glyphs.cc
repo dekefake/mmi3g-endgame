@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 */
+/* asmtree-syms: _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 __fpscr_values=0x09a61230 __sdivsi3_i4=0x08048e3c */
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #include "CGPRFont.h"
 
@@ -84,6 +84,34 @@ bool CGPRFont::loadGlyph(CGPRFGlyph &glyph) const
     glyph.m_advanceX = *data++;
     glyph.m_advanceY = *data++;
     return true;
+}
+
+int CGPRFont::createGlyph(unsigned code, CGPRFGlyph &glyph, int angle, int isDirectionWanted, int *advance, int isExact) const
+{
+    if (angle < 0)
+        hbAssertFailed(716, s_file);
+    int isChanged = 0;
+    if (angle >= 0) {
+        int value = m_rotations[angle];
+        int rotation = value & 63;
+        if (m_isRotated) {
+            UInt8 &quadrant = glyph.m_quadrant;
+            quadrant = (value & 192) >> 6;
+            if (isExact) {
+                glyph.m_angle = angle;
+                angle = 0;
+            } else {
+                glyph.m_angle = rotation * m_rotationStep + glyph.m_quadrant * QuarterCircle;
+            }
+        } else {
+            int rest = angle % QuarterCircle;
+            glyph.m_quadrant = angle / QuarterCircle;
+            rotation = rest / m_angleStep.round();
+            glyph.m_angle = m_angleStep.round() * rotation + glyph.m_quadrant * QuarterCircle;
+        }
+        isChanged = rotateGlyph(code, glyph, angle, rotation, isDirectionWanted && (0, !isExact), advance);
+    }
+    return isChanged;
 }
 
 void CGPRFGlyph::getExtent(int &left, int &top, int &right, int &bottom) const

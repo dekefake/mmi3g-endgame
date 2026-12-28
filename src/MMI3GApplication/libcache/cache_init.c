@@ -1,4 +1,5 @@
 /* asmtree-cflags: -gcc=2.95 -qnx -O1 -fdelayed-branch -nopad */
+/* asmtree-syms: cache_init=0x093c2a80 */
 #include "cache.h"
 
 int cache_init(int flags, struct cache_ctrl *cinfo, const char *dllname)

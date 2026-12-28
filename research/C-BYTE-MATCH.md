@@ -16201,3 +16201,55 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`bool ok = a() && b(); if (ok) ... else ...` blocks CSE base propagation and shifts zero reload from `r1` to `r2`**: materializing a short-circuit `&&` into a `bool` local creates a join block before `if (ok)` so `06.cse` does not propagate an earlier large-offset base (`this + 0x29bc`) into the `if (ok)` body (reloading `this + 0x29e4` directly), while the `bool` pseudo claims `r1` across `b()` and `else`, shifting zero constants to `r2` (`MMI3GApplication` `CLwtTBMRankingList::goToItem` `08f14404`).
 - **`((char *)&s->arr[i])[0]` flips `R0_REGS` vs `GENERAL_REGS` in SH-4 indexed byte loads/stores, and `if (a && b) ... else if (c && d)` blocks CSE across the `else if`**: casting `&s->arr[i]` to `char *` drops `REG_POINTER` on the base in `regclass`'s `PLUS` classification so the base can take `r0` (`mov.b @(r0,r6),r1` and `mov.b r1,@(r0,r9)` without an extra `mov r1,r0`); writing `if (a == 1 && !b) ... else if (a == 0 && b == 1)` gives the `else if` two incoming edges during `06.cse` so the text pointer is recomputed there before `08.gcse` threads the `!b` failure edge (`MMI3GApplication` `CLwtTryBestMatchPlus::goToItem` `08f11cd8`).
 - **Storing a struct pointer in an `unsigned` local drops `REG_POINTER` for `regclass` `PLUS` base/index selection**: when a large-offset indexed store (`data->m_flags = 0`) needs the offset in `r1` and the base reloaded into `r0` (making `r0` a reload register for the function), keeping `unsigned dataAddress = (unsigned)job->m_data;` and dereferencing via an inline helper drops `REG_POINTER` on `dataAddress` so the offset takes `GENERAL_REGS` (`r1`) instead of `R0_REGS` (`MMI3GApplication` `CLimDetailGet::handleRequest` `08f02818`).
+- **A load the original does before some stores and uses after them, ours has it next to its use** (and one call-saved or argument register is off):
+  a register loaded once from memory and used once is moved to its use before allocation (`update_equiv_regs`), unless the memory is `volatile`. Every access to the
+  local in strict source order is the sign; `long long pos = *(volatile long long *)&r.pos;` copies an 8-byte struct that way (`nv_render_mgr_output.cc`, 8 to 0 after 15 rounds).
+- **One call-saved register too many in the original, next to a parameter that is never read**: two stack words of which the second is always 0 at the callers are one
+  64-bit parameter; its upper half takes the register (`nv_rm_mmap.cc`, 47 to 0, `unsigned int len, int x` was `unsigned long long len`).
+- **An offset loaded into `r0` inside a loop and shared with nothing visible behind it, ours hoists the address or reads the member twice**: the address is used once more after the
+  loop by an insn that postreload deletes. A store of the value just read does it: `while (s->busy || !(b = s->p2)); s->p2 = b;` (`nv_src_g_seek.cc`, 104 to 0).
+- **Two long-lived registers swapped and one of them has 15 or 17 references by count**: the priority uses `floor_log2(references)`, so 16 is a step (also 4 and 8). Add one reference to the
+  value that should go first with an unrelated output, `__asm__("" : "+r"(res) : "r"(g));`; if everything falls into place the count was the cause (`nv_sprm_proxy_gprm_set.cc`, 119 to 0).
+- **The same constant loaded again ahead of the second of two failing tests**: hide it in the first one, `int error = K; __asm__("" : "+r"(error)); return error;`.
+- A block that leaves a loop (`return` or `break` inside the condition) but still sits inside it: GCC's loop pass moves such blocks out, so the
+  file was built with `-fno-loop-optimize`, or the loop is a `goto`.
+- A 32 bit value kept in a register pair whose upper half is `mov #0`: it was a named `unsigned long long` variable. Dividing by the 32 bit
+  value directly widens it at the call and changes the priorities of all other registers.
+- Registers of values that are hoisted above a branch (`PRE/HOIST` in the `-dG` dump) follow the order in which their expressions first
+  appear. When `index + 4` is updated in place instead of in a register of its own, permute the statements at the end of the loop
+  (`index += 4; source += isLow; isLow ^= 1;`) and write the last store through the index (`image[index + 3]`) instead of the pointer.
+- The same local in the same register in two `case` blocks: declare it once before the `switch`.
+- A `while` entered by a jump to a simple test at its bottom, with no copy of the test in front, has a label inside the test: an inline
+  comparison helper with a result variable. `int isOver = 1; if (width <= maximum) isOver = 0; return isOver;` also keeps the first block
+  of the body in place; `if (width > maximum) return 1; return 0;` moves it behind the test.
+- An address or constant that our build hoists above a branch and the firmware loads in both branches: code hoisting only looks at blocks
+  directly below the branch. An inline flag test written as `if (flags & 1) return 1; return 0;` splits the block (later it becomes a plain
+  `and #1`) and stops the hoisting.
+- `a | (b != 0)` is turned into a short-circuit test; with both sides as named `const int` values the `negc`/`or` stays.
+- At `-Os` GCC 3.4 runs the classic global cse (`GCSE: Replacing the source` in the `-dG` dump): a second load of an address is replaced only
+  when exactly one earlier computation reaches it. Two uses that the firmware does not share have a further computation in between.
+- A zero that is loaded long before its first use and lives over calls is a pointer or counter initialised to 0 at its declaration (`const char
+  *position = 0;`); the constant zeros in between use its register, a `short` store only through an inline helper with an `int` parameter.
+- `if (*p == '|') p++;` ends the block before the next statement, `p += *p == '|';` gives the same instructions but lets the scheduler mix them.
+- A register that starts as a copy of another variable and is used only in the later cases of a chain: write the cases as separate `if`s
+  (`if (a == 0) x += m; if (a == 2) x = w + left - m;`), not as `else if`. The compiler joins them into the same branches after global copy
+  propagation, which then could not replace `left` with `x`.
+- `while (a > b && !isDone)` that ours turns into `movt`/`and` and the firmware into two branches: put the comparison in an inline helper.
+- A stack argument that the firmware copies to a frame slot first is a reference parameter, one read in place is a pointer.
+- **Defining a pure/const callee earlier in the same TU changes `sched2` `dep_list_size` tie-breaking**: when GCC 3.4 sees the body of an earlier function in the same TU (like `scale` before `updateCache`), `mark_constant_function()` marks it `const`/`pure`, dropping the memory anti-dependence from preceding loads to the `call_insn` and letting the next call-address load (`mov.l =fn, r2/r3`) win `rank_for_schedule`'s `dep_list_size` tie-breaker (`MMI3GApplication` `updateCache` `08ecee14`).
+- **Reading the renamer's choices as block order**: `-frename-registers` hands out the longest unused register and keeps its count across blocks, in RTL block
+  order. Two registers used in one block and reused right behind it mean that the block between them lies elsewhere before `bbro`. In `nvma_render_surface.cc` the
+  loop's exit test had to sit at the bottom: `goto check; for (;;) { ... next: mb++; check: if (num-- == 0) break; }`.
+- **A cold copy of the first two or three insns of a test that then branches into the middle of the hot copy** is a test written twice, merged from the end by
+  crossjumping up to the first insn whose register differs. Write it out: `s.x = 1; if (num-- == 0) goto out; goto block;`, or a second `if (r->put & 15)` behind a refill.
+- **All reload registers off from the prologue on, allocation of the call-saved registers right**: compare the `Using reg N for reload` sets and `Register dispositions`
+  of two variants. One pseudo placed differently far down (a near-tie in priority, here two pseudos with 3 references) changes the spill set for the whole
+  function. `__builtin_expect` on the `if` around one of the two settles it (520 to 0).
+- `buf[r->put++] = v` as `unsigned int *b = r->buf; b[r->put++] = v;` gives `r0` to the index. A loop that is entered by a `goto` into its middle has no invariants hoisted.
+- Static initialiser of arrays whose elements have constructors: write what g++ generates, per array a guard `if (int isDue = priority == 0xffff &&
+  initialize == 1)` with `T *base = array; T *entry = base; int remaining = N - 1;` and after every element `++entry; --remaining;`. The dead
+  counter and the second pointer decide the registers and the guard. The destructor is `for (;;) { if (p == array) break; --p; p->~T(); }`.
+- Class temporaries of 8 bytes that take a frame slot per use while the firmware reuses one: the class has a destructor or copy constructor
+  (`~Point() {}`). Without one GCC first keeps them in registers and gives each its own slot when the address is taken.
+- One variable set in every case of a `switch` and spilled to one slot: assign it directly (`fixedX = x << 12;`); an inline conversion function
+  gives every case its own temporary and slot.

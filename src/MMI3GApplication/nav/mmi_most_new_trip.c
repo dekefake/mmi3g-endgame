@@ -129,7 +129,7 @@ int mostAddSegment(SMostOwner *owner, SMostEvent *event)
         navTrace(&mostError, s_file, 345, -1);
         return -1;
     }
-    if (mostSetRouteOptions(trip->m_options, trip->m_selection)) {
+    if (mostSetRouteOptions(&trip->m_guidance, trip->m_selection)) {
         navTrace(&mostError, s_file, 348, -2);
         return -2;
     }
@@ -388,9 +388,9 @@ int mostOnTripStartLoaded(SMostOwner *owner, SMostEvent *event, SMostEvent *answ
         }
     }
     mostClearDestination(&owner->m_context->m_destination);
-    mostAddEntry(&owner->m_context->m_destination, trip->m_832 + 8, 0, 272);
+    mostAddEntry(&owner->m_context->m_destination, trip->m_840, 0, 272);
     int number = (mostGlobals.m_memory->m_434636 & 0xff) - 1;
-    if (storeStart(owner, trip->m_options + 144)) {
+    if (storeStart(owner, &trip->m_areas)) {
         navTrace(&mostError, s_file, 1519, -1);
         return -1;
     }

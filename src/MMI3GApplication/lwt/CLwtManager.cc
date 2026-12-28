@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN13CLwtJobWaiterC2Ev=0x08235e20 _ZTV11CLwtManager=0x0991dbe4 _ZN11CLwtManagerC1Ev=0x08f0930c _ZN11CLwtManagerD1Ev=0x08f073f0 _ZN11CLwtManagerD0Ev=0x08f07498 _ZN11CLwtManager10waitSignalEi=0x08f086bc _ZN19CLwtDatabaseMonitorC1EP13CNavDataQueuei=0x08f092c8 _ZN19CLwtDatabaseMonitorD1Ev=0x08f07374 _ZN22CLwtLocationInputCacheC1Ev=0x08f06a80 _ZN22CLwtLocationInputCacheD1Ev=0x08f06afc _ZN20CLwtPoiSearchManagerC1EP13CNavDataQueue=0x08f1cae0 _ZN20CLwtPoiSearchManagerD1Ev=0x08f1c720 _ZN11CLwtColumnsC1Ev=0x08ccdc4c _ZN23CLwtPoiCategorieSpellerC1EP13CNavDataQueue=0x08f1adf4 _ZN23CLwtPoiCategorieSpellerD1Ev=0x08f1ac3c _ZN16CLwtTryBestMatchC1EP13CNavDataQueue=0x08f147ac _ZN16CLwtTryBestMatchD1Ev=0x08f147da _ZN15CLwtTripStarterC1Ev=0x08f09d8a _ZdlPv=0x0807e414 _Znwj=0x0807e738 _ZN17CLwtNameListQueryC1Ev=0x08f1e754 _ZN15CLwtListRequestC1Ev=0x08f1ed6c _ZN18CLwtCountryDetailsC1Ev=0x08f14e84 _ZN14CLwtSpellCharsC1Ev=0x08f1a1dc _ZN16CLwtHouseNumbersC1Ev=0x08f162c4 _ZN20CLwtTryBestMatchPlusC1Ev=0x08f10130 _ZN18CLwtSDSGetListInfoC1EP23CLwtPoiCategorieSpeller=0x08f18c8c _ZN18CLwtSDSPrepareListC1EP20CLwtPoiSearchManagerP23CLwtPoiCategorieSpeller=0x08f170c8 _ZN18CLwtSDSReleaseListC1Ev=0x08f166e4 _ZN20CLwtSDSTranslateListC1Ev=0x08f16578 _ZN15CLwtZIPCityListC1Ev=0x08f0dd88 _ZN20CLwtLocDescTransformC1Ev=0x08f071d0 _ZN14CLwtSpellerJobC1Ev=0x08f0724c _ZN14CLwtGetDetailsC1EP13CISLitColumns=0x08f07270 _ZN17CLwtGetPoiDetailsC1EP13CISLitColumns=0x08f0729c strncpy=0x0804b1ac atexit=0x0804bfac __tcf_0=0x08f06814 _ZGVZ6runLwtvE7manager=0x09d5101c _ZZ6runLwtvE7manager=0x09d51024 */
+/* asmtree-syms: _ZN13CLwtJobWaiterC2Ev=0x08235e20 _ZTV11CLwtManager=0x0991dbe4 _ZN11CLwtManagerC1Ev=0x08f0930c _ZN11CLwtManagerD1Ev=0x08f073f0 _ZN11CLwtManagerD0Ev=0x08f07498 _ZN11CLwtManager10waitSignalEi=0x08f086bc _ZN19CLwtDatabaseMonitorC1EP13CNavDataQueuei=0x08f092c8 _ZN19CLwtDatabaseMonitorD1Ev=0x08f07374 _ZN22CLwtLocationInputCacheC1Ev=0x08f06a80 _ZN22CLwtLocationInputCacheD1Ev=0x08f06afc _ZN20CLwtPoiSearchManagerC1EP13CNavDataQueue=0x08f1cae0 _ZN20CLwtPoiSearchManagerD1Ev=0x08f1c720 _ZN11CLwtColumnsC1Ev=0x08ccdc4c _ZN23CLwtPoiCategorieSpellerC1EP13CNavDataQueue=0x08f1adf4 _ZN23CLwtPoiCategorieSpellerD1Ev=0x08f1ac3c _ZN16CLwtTryBestMatchC1EP13CNavDataQueue=0x08f147ac _ZN16CLwtTryBestMatchD1Ev=0x08f147da _ZN15CLwtTripStarterC1Ev=0x08f09d8a _ZdlPv=0x0807e414 _Znwj=0x0807e738 _ZN17CLwtNameListQueryC1Ev=0x08f1e754 _ZN15CLwtListRequestC1Ev=0x08f1ed6c _ZN18CLwtCountryDetailsC1Ev=0x08f14e84 _ZN14CLwtSpellCharsC1Ev=0x08f1a1dc _ZN16CLwtHouseNumbersC1Ev=0x08f162c4 _ZN20CLwtTryBestMatchPlusC1Ev=0x08f10130 _ZN18CLwtSDSGetListInfoC1EP23CLwtPoiCategorieSpeller=0x08f18c8c _ZN18CLwtSDSPrepareListC1EP20CLwtPoiSearchManagerP23CLwtPoiCategorieSpeller=0x08f170c8 _ZN18CLwtSDSReleaseListC1Ev=0x08f166e4 _ZN20CLwtSDSTranslateListC1Ev=0x08f16578 _ZN15CLwtZIPCityListC1Ev=0x08f0dd88 _ZN20CLwtLocDescTransformC1Ev=0x08f071d0 _ZN14CLwtSpellerJobC1Ev=0x08f0724c _ZN14CLwtGetDetailsC1EP13CISLitColumns=0x08f07270 _ZN17CLwtGetPoiDetailsC1EP13CISLitColumns=0x08f0729c strncpy=0x0804b1ac atexit=0x0804bfac __tcf_0=0x08f06814 _ZGVZ6runLwtvE7manager=0x09d5101c _ZZ6runLwtvE7manager=0x09d51024 _ZN13CISLitColumnsC1Ev=0x08ccdc4c */
 #include "CLwtManager.h"
 #include "CLwtCountryDetails.h"
 #include "CLwtGetDetails.h"
@@ -541,4 +541,19 @@ void runLwt()
     lwtQueue_initialize(&lwtStatusQueue, lwtStatusStorage, StatusSize, 0, 0, 0);
     manager.init(&lwtRequestQueue, &lwtStatusQueue);
     manager.run();
+}
+
+CLwtManager::CLwtManager()
+    : m_source(0), m_pool(0), m_iterator(0), m_monitor(this), m_searchManager(getQueue()), m_speller(getQueue()),
+      m_bestMatch(getQueue()), m_request(0), m_isCacheEnabled(0), m_isCacheUsable(0), m_isCaching(0), m_isCanceled(0), m_ticks(0),
+      m_requests(0), m_job(0)
+{
+    if (isLwtCacheConfigured) {
+        m_isCacheEnabled = lwtCacheState;
+        if (lwtCacheState)
+            setSavedCache(&m_cache, getSavedCache());
+    } else {
+        m_isCacheEnabled = 0;
+    }
+    createJobs();
 }
