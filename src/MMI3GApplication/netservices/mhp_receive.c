@@ -495,3 +495,157 @@ word mhpReceivePrepare(MhpReceive *receive)
     }
     return 0xffff;
 }
+
+void mhpHandleData(void)
+{
+    MhpReceive *receive = mhpFrameReceive();
+    const byte *input;
+    byte *output;
+    byte frame;
+    byte last;
+    word size;
+    int frameSize;
+    byte state;
+    int frames;
+
+    if (receive == 0)
+        return;
+    receive->status &= ~0x20;
+    size = mhpReceiveFrame.size;
+    frameSize = receive->frameSize;
+    input = &mhpReceiveFrame.data[1];
+    if (mhpReceiveFrame.type == 2) {
+        frame = mhpReceiveFrame.data[0];
+        last = mhpReceiveFrame.data[1];
+        input = &mhpReceiveFrame.data[2];
+        size -= 2;
+    } else {
+        frame = mhpReceiveFrame.data[0] >> 4;
+        last = mhpReceiveFrame.data[0] & 15;
+        size -= 1;
+    }
+    if (frame == 0) {
+        if (receive->state == 3)
+            return;
+        if (mhpReceiveOwner != 0) {
+            if (receive != mhpReceiveOwner) {
+                receive->heldState = 12;
+                receive->killRetries = 23;
+                receive->killReason = 0x81;
+                receive->state = 10;
+                mhpSetEvent(4);
+                return;
+            }
+            if (receive->state == 5 && (receive->flowControl & 2))
+                receive->state = 4;
+        } else if (receive->data == 0) {
+            receive->heldState = 12;
+            receive->killRetries = 23;
+            receive->killReason = 0x82;
+            receive->state = 10;
+            mhpSetEvent(4);
+            return;
+        } else if (mhpReceiveHighest() == receive) {
+            mhpReceiveOwner = receive;
+            mhpReceiveTrace(4, receive);
+        } else {
+            receive->heldState = 12;
+            receive->killRetries = 23;
+            receive->killReason = 0x81;
+            receive->state = 10;
+            mhpSetEvent(4);
+            return;
+        }
+    } else if (receive->state == 4) {
+        if (timerAccess(&mhpBusTimer, 0) == 0) {
+            mhpAcknowledge++;
+            if (mhpAcknowledge != 0) {
+                mhpAcknowledge = 0;
+                receive->retries++;
+                timerStop(&receive->timer);
+                mhpSetEvent(8);
+                timerAccess(&mhpBusTimer, 50);
+            }
+        }
+        return;
+    } else if (receive != mhpReceiveOwner) {
+        return;
+    }
+    timerAccess(&receive->timer, 200);
+    state = receive->state;
+    if (frame == 0) {
+        if (state != 4)
+            return;
+        receive->segment = *input++;
+        receive->flowControl = *input++;
+        frames = *input++;
+        if (receive->frames != frames)
+            return;
+        mhpReceiveBitsInit(last);
+        mhpFramesLeft = last;
+        mhpFramesUntilRepeat = 3;
+        mhpLastFrameSent = 1;
+        timerAccess(&mhpBusTimer, 50);
+        mhpRepeatRounds = 5;
+        mhpFramesExpected = frame;
+        mhpHighestFrame = frame;
+        if (receive->acknowledgeMode != 0) {
+            if (receive->segment <= 1) {
+                receive->blocks = 0;
+                if (receive->blocksWanted == 0xffff)
+                    receive->blocksWanted = 0;
+                else
+                    receive->blocksWanted++;
+            } else {
+                receive->blocks++;
+            }
+        }
+        receive->state = 5;
+    } else {
+        if (state != 5)
+            return;
+        if (frame == last) {
+            receive->length = (last - 1) * frameSize + size;
+            timerStop(&mhpBusTimer);
+            mhpSetEvent(4);
+        }
+        output = receive->data + (word)((frame - 1) * frameSize);
+        while (size--)
+            *output++ = *input++;
+        if (receive->flowControl == 1) {
+            if (!mhpReceiveBitTest(frame - 1)) {
+                if (mhpFramesUntilRepeat != 0) {
+                    mhpFramesUntilRepeat--;
+                } else if (mhpLastFrameSent != 0) {
+                    timerStop(&mhpBusTimer);
+                    mhpSetEvent(4);
+                }
+            }
+        }
+        if (!mhpReceiveBitTest(frame)) {
+            if (mhpFramesLeft != 0)
+                mhpFramesLeft--;
+            if (mhpFramesLeft == 0)
+                mhpSetEvent(4);
+            if (mhpFramesUntilRepeat != 0 && frame != last)
+                timerAccess(&mhpBusTimer, 50);
+        }
+        if (mhpHighestFrame < frame)
+            mhpHighestFrame = frame;
+    }
+    mhpReceiveBitClear(frame);
+    if (mhpReceiveFirstMissing() != 0) {
+        if (receive->flowControl & 2) {
+            if (mhpReceivePrepare(receive)) {
+                mhpReceiveBuildReady(receive, frame, last);
+                mhpFrameService();
+            }
+        }
+    } else {
+        mhpBlockCount = last;
+        if (receive->flowControl & 2)
+            mhpBlockFrame = frame;
+        else
+            mhpBlockFrame = last;
+    }
+}
