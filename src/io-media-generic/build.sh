@@ -11,9 +11,21 @@ gen=$out/gen
 image=$out/image
 link=$root/layout/io-media-generic.link
 cobjects=$root/layout/io-media-generic.cobjects
+map=$root/layout/io-media-generic.map
 bu=$BINUTILS_2_16_1
 as=("$bu/gas/as-new" -little)
 ld=$BINUTILS_2_15/ld/ld-new
+
+gsm_tgz=$root/.cache/src/libgsm_1.0.10.orig.tar.gz
+gsm=$root/.cache/libgsm-1.0.10
+if [ ! -d "$gsm" ]; then
+    "$root/tools/fetch_src.sh" "$gsm_tgz" 677589d49b7fe505d59ea346a3dd5165991ae3e18ebcc5a582d76f3f146e61c7 \
+        https://snapshot.debian.org/file/47dd71b946e0705d74b728c85ef1b5d0a10eabed
+    tmp=$(mktemp -d "$gsm.XXXXXX")
+    tar xzf "$gsm_tgz" -C "$tmp" --strip-components=1
+    chmod 755 "$tmp"
+    mv -T "$tmp" "$gsm" 2>/dev/null || rm -rf "$tmp"
+fi
 
 rm -rf "$out"
 mkdir -p "$out/units" "$out/c" "$out/objs"
@@ -44,24 +56,69 @@ sdk_obj crtend abs note "${pic[@]}" "${variant[@]}"
 : > cobjects.txt
 : > extern.txt
 : > placement.txt
-: > cplace.txt
+: > names.txt
 qnxdefs=(-D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__
          -D__LITTLEENDIAN__)
 cc=$GCC_2_95_3/gcc
 awk '$1=="export" {print $2}' "$link" | sort -u > exports.txt
-while read -r addr src rest; do
-    case $addr in ''|'#'*) continue ;; esac
-    name=c_$addr
-    path=$root/$src
-    "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore -nostdinc -I"$(dirname "$path")" -I"$QNX_INCLUDE" \
-        "${qnxdefs[@]}" -O1 -fno-function-cse -fno-delayed-branch -S -o "c/$name.s" "$path"
-    "${as[@]}" --isa=sh4 -o "c/$name.tmp.o" "c/$name.s"
+compile() {
+    local addr=$1 src=$2 rest=$3
+    local name=c_$addr sections= flags= path f
+    local cflags=() asflags=() redef=()
+    for f in $rest; do
+        case $f in
+            .*=*) sections+=" $f" ;;
+            -redefine-sym=*) redef+=("--redefine-sym=${f#-redefine-sym=}") ;;
+            *) flags+=" $f" ;;
+        esac
+    done
+    src=${src//\$GCC_2_95_QNX_SRC/$GCC_2_95_QNX_SRC} flags=${flags//\$GCC_2_95_QNX_SRC/$GCC_2_95_QNX_SRC}
+    src=${src//\$QNX_SLOG/$QNX_SLOG}
+    case $src in /*) path=$src ;; *) path=$root/$src ;; esac
+    [ -n "$flags" ] || flags=$(sed -n 's|^/\* \(asmtree-\)\{0,1\}cflags: \(.*\) \*/$|-fno-delayed-branch \2|p' "$path" | head -1)
+    [ -n "$flags" ] || flags="-qnx -O1 -fno-function-cse -fno-delayed-branch"
+    for f in $flags; do
+        case $f in
+            -gcc=2.95) ;;
+            -gcc=*) echo "$path: $f is not a compiler of this binary" >&2; return 1 ;;
+            -nopad) asflags=(--no-pad-sections) ;;
+            -qnx) cflags+=(-nostdinc -I"$QNX_INCLUDE" "${qnxdefs[@]}") ;;
+            -I/*) cflags+=("$f") ;;
+            -I*) cflags+=(-I"$root/${f#-I}") ;;
+            *) cflags+=("$f") ;;
+        esac
+    done
+    case $path in
+        *.asm) "$cc/xgcc" -B"$cc/" -m4 -ml -I"$(dirname "$path")" "${cflags[@]}" -x assembler-with-cpp -E \
+                   -o "c/$name.s" "$path" ;;
+        *) "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore -I"$(dirname "$path")" "${cflags[@]}" -S \
+               -o "c/$name.s" "$path" ;;
+    esac
+    case $src in src/io-media-generic/*) ;; *) python3 -I "$root/tools/relabel.py" "$map" "c/$name.s" ;; esac
+    "${as[@]}" --isa=sh4 "${asflags[@]}" -o "c/$name.tmp.o" "c/$name.s"
     sh4-unknown-linux-gnu-nm -g --defined-only "c/$name.tmp.o" | awk '{print $3}' | sort -u |
         comm -23 - exports.txt | sed 's/^/\t.hidden /' >> "c/$name.s"
     rm "c/$name.tmp.o"
-    "${as[@]}" --isa=sh4 -o "c/$name.o" "c/$name.s"
-    echo "$name c/$name.o $addr $rest" >> cplace.txt
-done < <(cat "$cobjects" 2>/dev/null || true)
+    "${as[@]}" --isa=sh4 "${asflags[@]}" -o "c/$name.o" "c/$name.s"
+    [ ${#redef[@]} -eq 0 ] || sh4-unknown-linux-gnu-objcopy "${redef[@]}" "c/$name.o"
+    echo "$name c/$name.o $addr$sections" > "c/$name.cplace"
+}
+jobs=0
+while read -r addr src rest; do
+    case $addr in ''|'#'*) continue ;; esac
+    if [ "$jobs" -ge "${BUILD_JOBS:-4}" ]; then
+        wait -n
+        jobs=$((jobs - 1))
+    fi
+    echo "c/c_$addr.cplace" >> names.txt
+    compile "$addr" "$src" "$rest" < /dev/null &
+    jobs=$((jobs + 1))
+done < "$cobjects"
+while [ "$jobs" -gt 0 ]; do
+    wait -n
+    jobs=$((jobs - 1))
+done
+xargs cat < names.txt > cplace.txt
 if [ -s cplace.txt ]; then
     python3 -I "$root/tools/cplace.py" "$link" cplace.txt c
     while read -r name obj rest; do

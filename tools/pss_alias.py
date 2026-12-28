@@ -16,7 +16,7 @@ def main():
         base = o.rsplit("/", 1)[-1]
         out = subprocess.run(["sh4-unknown-linux-gnu-objdump", "-t", o], capture_output=True, text=True).stdout
         for line in out.splitlines():
-            p = line.split()
+            p = line.replace(" .hidden ", " ").split()
             if len(p) >= 6 and p[1] == "g" and (base, p[-3]) in placed:
                 at[placed[(base, p[-3])] + int(p[0], 16)] = p[-1]
     want = {}
