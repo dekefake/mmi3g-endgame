@@ -16087,3 +16087,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`~Point() {}`). Without one GCC first keeps them in registers and gives each its own slot when the address is taken.
 - One variable set in every case of a `switch` and spilled to one slot: assign it directly (`fixedX = x << 12;`); an inline conversion function
   gives every case its own temporary and slot.
+- A small struct always accessed at its frame slot while ours keeps its address in a register: a local of a class with an empty destructor, used in
+  the function itself. A reference or pointer parameter of an inline helper makes an address pseudo.
+- A register that nothing seems to use inside a loop, but that stays blocked there: the variable set at the loop's exits is live around the loop.
+  The loop ends through a flag (`while (!isFound)`) and the result is tested as `if (isFound && next)`. The flag, its tests and the variable's initial value
+  disappear after register allocation, only the registers show them. An initial constant doubles the life (lower priority), a computed one does not. To test
+  such a guess put a volatile `asm("" : "+r"(next))` into a scratch copy.
+- The same test also explains a zero that is loaded again in the `else` branch although the tested variable is zero there.
+- Two variables initialised with the same constant that load it twice have different types (`int lower`, `short upper` or the other way round).
+- In `x = (a - b) * (c - d)` the order of the loads follows the order of named differences, not that of the factors.

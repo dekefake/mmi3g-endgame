@@ -9889,6 +9889,7 @@ split src/MMI3GApplication/navcore/dbm/dbmVirtualScout.cc
 split src/MMI3GApplication/navcore/dbm/dbmTmcTable.cc
 split src/MMI3GApplication/navcore/dbm/dbmRelocation.cc
 split src/MMI3GApplication/navcore/dbm/dbmPowerDown.cc
+split src/MMI3GApplication/navcore/dbm/dbmBlockSearch.cc
 split src/MMI3GApplication/navcore/dbm/dbmBlockIterator.cc
 split src/MMI3GApplication/navcore/dbm/dbmCollection.cc
 split src/MMI3GApplication/navcore/dbm/dbmLoadFe.cc
