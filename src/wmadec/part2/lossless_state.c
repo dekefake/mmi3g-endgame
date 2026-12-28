@@ -54,17 +54,14 @@ int prvLLMVerBResetAllCom(struct Decoder *decoder, struct Channel *channels)
     prvMCLMSPredictorReset(decoder, &decoder->mclms);
     for (i = 0; i < decoder->tileChannels; i++) {
         struct Channel *channel = &channels[decoder->tileChannel[i]];
-        long long *averages;
         short j;
 
-        memset(channel->golomb, 0, sizeof(channel->golomb));
-        averages = channel->averages;
-        averages[0] = 0;
-        averages[1] = 0;
+        memset(channel->lpcHistory, 0, sizeof(channel->lpcHistory));
+        memset(channel->dcHistory, 0, sizeof(channel->dcHistory));
         for (j = 0; j < channel->lmsCount; j++)
             prvResetLMSPredictor(decoder, &channel->lms[j]);
         prvResetColombKinLLMB(decoder, channel);
-        channel->transient = 0;
+        channel->fastRemaining = 0;
         channel->transientStart = -1;
         channel->transientEnd = 0;
         channel->transientCount = 0;

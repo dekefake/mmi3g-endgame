@@ -461,6 +461,18 @@
 08147160 src/gnencode/crc_32.c .data=082298f0 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=updateCRC32
 08147360 src/gnencode/md5.c .data=08229cf0 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=MD5Init,Transform
 08160fa0 src/gnencode/tea.c -gcc=2.95 -qnx -O -fno-delayed-branch -redefine-sym=tea_code=FUN_08160fa0 -leaf=tea_swap
+08097360 src/wmadec/part2/frame_header_init.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+08099160 src/wmadec/part2/transform_type.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+08099720 src/wmadec/part2/quant_modifiers.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809a0e0 src/wmadec/part2/mask_header.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809a400 src/wmadec/part2/escape_run.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809a600 src/wmadec/part2/vector_run.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809b100 src/wmadec/part2/mask_run_level.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809b8e0 src/wmadec/part2/quant_step.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809bde0 src/wmadec/part2/run_level.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809c660 src/wmadec/part2/huffman_get.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809e7c0 src/wmadec/part2/lossless_predict.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809f040 src/wmadec/part2/lossless_window.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a0920 src/wmadec/part2/weights.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a1640 src/wmadec/part2/mclms_reset.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a18e0 src/wmadec/part2/mclms_predict.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
@@ -470,6 +482,7 @@
 080a23e0 src/wmadec/part2/lms_update_32.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a2740 src/wmadec/part2/lpc.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a2a40 src/wmadec/part2/lsp.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a3be0 src/wmadec/part2/release.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a3da0 src/wmadec/part2/channel_delete.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a3e40 src/wmadec/part2/parameters.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a45a0 src/wmadec/part2/channel_alloc.c -gcc=2.95 -qnx -O2 -fno-delayed-branch

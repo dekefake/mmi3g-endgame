@@ -2,7 +2,7 @@
 
 void auResampleWeightFactorLPC(struct Decoder *decoder, struct Channel *channel)
 {
-    int *weights = channel->weights;
+    int *weights = (int *)channel->weights;
     short *sizes = channel->layout->sizes;
     int previous = sizes[channel->subFrame - 1];
     int current = sizes[channel->subFrame];

@@ -9,7 +9,7 @@ int prvResetPcInfoCommon(struct Decoder *decoder, struct Channel *channels)
         channels[i].quantStepModifier = qstCalcQuantStepModifier(0, 0);
     }
     for (i = 0; i < decoder->channels; i++) {
-        channels[i].silent = 0;
+        channels[i].maskPrevious = NULL;
         channels[i].maskSent = 0;
         channels[i].newMask = 1;
     }

@@ -53,19 +53,26 @@ struct SubFrameLayout {
     unsigned char reserved_2[2];
     short *starts;
     short *sizes;
+    short *offsets;
+    unsigned char *lpcPresent;
+    unsigned char reserved_14[4];
 };
 
 struct Channel {
-    unsigned char reserved_0[8];
-    int silent;
+    int *coefs;
+    int *mask;
+    int *maskPrevious;
     unsigned char *bandCoded;
     float *bandWeight;
-    unsigned char reserved_14[16];
+    int *noisePower;
+    const unsigned short *codes;
+    const unsigned short *runs;
+    const unsigned short *levels;
     int coefCount;
     int coded;
     unsigned char reserved_2c[8];
     int nonZero;
-    int *weights;
+    float *weights;
     int *lossless;
     float *samples;
     unsigned char reserved_44[8];
@@ -84,18 +91,20 @@ struct Channel {
     short quarter4;
     unsigned char reserved_8e[6];
     int sizeWindow;
-    unsigned char reserved_98[4];
+    float *output;
     float *spectrum;
-    unsigned char reserved_a0[24];
-    char quantModifier;
+    float weightMax;
+    unsigned char reserved_a4[20];
+    unsigned char quantModifier;
     unsigned char reserved_b9[3];
     float quantStepModifier;
     struct SubFrameLayout *layout;
     unsigned char reserved_c4[8];
     int newMask;
     int maskSent;
-    unsigned char reserved_d4[1284];
-    unsigned char golomb[160];
+    unsigned char reserved_d4[1124];
+    int lpcCoefs[40];
+    int lpcHistory[40];
     unsigned char reserved_678[720];
     short lmsCount;
     unsigned char reserved_94a[2];
@@ -104,18 +113,108 @@ struct Channel {
     int golombState;
     unsigned char reserved_a54[8];
     int fastUpdate;
-    int transient;
+    int fastRemaining;
     int transientStart;
     int transientEnd;
     int transientCount;
-    long long averages[2];
-    unsigned char reserved_a80[4];
+    int dcHistory[4];
+    int codedVectors;
     int samplesReady;
     unsigned char reserved_a88[4];
 };
 
+struct BitStream {
+    unsigned char reserved_0[40];
+    int cachedBits;
+    unsigned char reserved_2c[28];
+    int (*look)(struct BitStream *stream, unsigned int count, unsigned int *value);
+    int (*need)(struct BitStream *stream, unsigned int count);
+};
+
+struct VectorState {
+    int mode;
+    int escapeState;
+    int index;
+    int run;
+    int useRunLevel;
+    int values[4];
+    int signs[4];
+    unsigned int high;
+    int count;
+};
+
+struct ChannelState {
+    int assigned;
+    int maskDone;
+};
+
+struct ChannelGroup {
+    int count;
+    int *channels;
+    int overlapType;
+    int transform;
+    int kind;
+    int allBands;
+    int bands[28];
+    signed char *angles;
+    signed char *signs;
+    unsigned char reserved_90[4];
+    float *matrix;
+};
+
+struct PostTransform {
+    int state;
+    int present;
+    int custom;
+    float *matrix;
+    int index;
+    unsigned char reserved_14[4];
+    int previousPresent;
+    float *previousMatrix;
+};
+
 struct DecodeState {
     struct Decoder *decoder;
+    unsigned char reserved_4[4];
+    struct ChannelState *channelState;
+    unsigned char reserved_c[4];
+    short trailer;
+    unsigned char reserved_12[2];
+    int losslessReady;
+    unsigned char reserved_18[16];
+    int headerState;
+    unsigned char reserved_2c[12];
+    int runState;
+    unsigned char reserved_3c[16];
+    unsigned int residueState;
+    unsigned char reserved_50[12];
+    int transformState;
+    int channelsLeft;
+    int overlapType;
+    int angleCount;
+    int signCount;
+    int angleIndex;
+    int signIndex;
+    int groupIndex;
+    struct ChannelGroup *groups;
+    int maskState;
+    int tileShared;
+    int modifierBits;
+    int quantSign;
+    int quantMore;
+    short channelIndex;
+    short bandIndex;
+    unsigned char reserved_98[64];
+    void (*lmsFilter)(struct Decoder *decoder, struct Lms *lms, int *data, int count);
+    unsigned char reserved_dc[8];
+    struct BitStream stream;
+    short runBits;
+    short levelEscape;
+    unsigned char reserved_138[80];
+    struct PostTransform post;
+    unsigned char reserved_1a8[48];
+    struct VectorState vector;
+    unsigned char reserved_214[140];
 };
 
 struct Decoder {
@@ -123,19 +222,19 @@ struct Decoder {
     int decodeState;
     int packetBits;
     int blockBits;
-    int packetCount;
-    int packetOffset;
-    int packetHeaderBits;
-    short superframes;
-    short superframeIndex;
-    unsigned char reserved_20[4];
-    short nextSamples;
+    int run;
+    int level;
+    int sign;
+    short maskRun;
+    short maskLevel;
+    int maskSign;
+    short maskIndex;
     unsigned char reserved_26[2];
     int noiseSub;
     float bitsPerSample;
     float effectiveBitsPerSample;
-    int recipBits;
-    int recipMask;
+    int levelBits;
+    int levelMask;
     int version;
     int options;
     int playerMode;
@@ -162,22 +261,27 @@ struct Decoder {
     int discardEnd;
     int discarded;
     int discardedFrames;
-    unsigned char reserved_98[16];
+    unsigned char reserved_98[4];
+    int lpcEnabled;
+    short lpcOrder;
+    short lpcShift;
+    unsigned char reserved_a4[2];
+    short noiseShift;
     int lossless;
     unsigned char reserved_ac[4];
     int seekable;
     unsigned char reserved_b4[4];
     int waveFormat;
     unsigned char reserved_bc[4];
-    unsigned char transformKind;
+    signed char quantBits;
     unsigned char reserved_c1[3];
     int transformSent;
-    unsigned char reserved_c8[2];
+    short quantScale;
     short outputStart;
     int bitReservoir;
     int variableSubFrames;
     int superframeBits;
-    short silentLimit;
+    short coefIndex;
     unsigned char reserved_da[2];
     int subFrameIndex;
     int maxSubFrames;
@@ -197,7 +301,7 @@ struct Decoder {
     int tableSet;
     int tableIndex;
     float weightFloor;
-    int lowRateWeight;
+    int quantStep;
     float dctScale;
     int barkCount;
     int *barkLimits;
@@ -241,7 +345,7 @@ struct Decoder {
     int adjustedHalf;
     void (*inverseQuantize)();
     int inverseState;
-    void (*nextRun)();
+    int (*nextRun)(struct DecodeState *state, struct Channel *channel, int *bits);
     int (*reconSample)();
     void (*dctIV)();
     void (*mclmsPredict)();
@@ -253,14 +357,14 @@ struct Decoder {
     int (*getSample)(unsigned char *samples, int bytes, int bits, int index);
     int channelGroups;
     int channelGroup;
-    int channelTransform;
+    float ***rotations;
     void *transformIn;
     void *transformOut;
     void *transformMatrix;
     void *transformFlags;
     int drcEnabled;
     void *drc;
-    int drcReference;
+    int groupCount;
     int drcTarget;
     short tileChannels;
     unsigned char reserved_22a[2];
@@ -274,7 +378,11 @@ struct Decoder {
     int blockSizeBits;
     int blockAlign;
     int drcPresent;
-    unsigned char reserved_254[32];
+    unsigned char reserved_254[4];
+    int dcCoefs[4];
+    int dcOrder;
+    short dcShift;
+    unsigned char reserved_26e[6];
     int extraState;
     int restoreMcLms;
     struct McLms mclms;
@@ -377,7 +485,31 @@ void prvConvolve_odd(struct Decoder *decoder, float *a, int aCount, float *b, in
 void prvConvolve(struct Decoder *decoder, float *a, int aCount, float *b, int bCount, float *out, int *outCount);
 
 struct DecodeState;
+struct BitStream;
 
+int ibstrmGetBits(struct BitStream *stream, unsigned int count, unsigned int *value);
+int ibstrmFlushBits(struct BitStream *stream, unsigned int count);
+int huffDecGet(const unsigned short *codes, struct BitStream *stream, unsigned int *length, unsigned int *symbol,
+               unsigned int *rest);
+void prvSetDecTable(struct DecodeState *state, struct Channel *channel, short first);
+int prvEscapeDecodeRunV3(unsigned int *run, int length, struct BitStream *stream, int *bits);
+int prvGetNextRunDECVecTableIndex(struct DecodeState *state, struct Channel *channel, int *bits);
+int prvGetNextRunDECVecNonRL(struct DecodeState *state, struct Channel *channel, int *bits);
+int prvGetNextRunDECVecRL(struct DecodeState *state, struct Channel *channel, int *bits);
+int prvGetNextRunDEC(struct DecodeState *state, struct Channel *channel, int *bits);
+int prvGetNextMaskRunDEC(struct DecodeState *state, struct Channel *channel, int *bits);
+int prvDecodeRunLevel(struct DecodeState *state, struct Channel *channel, int start, int count, int *bits);
+int prvDecodeCoefficientMono(struct DecodeState *state, struct Channel *channel, int *bits);
+void prvNoiseFeedbackFilterDecode(int *data, int count, short shift);
+void prvLPCFilteringInv(struct Decoder *decoder, int *out, int *history, int *in, int *coefs, int count, short order);
+int prvDecodeSubFrameReconWindowedFrameMono_Unified_PLLM(struct DecodeState *state, struct Channel *channel, int *out,
+                                                         int *in, int count);
+int prvDecodeSubFrameReconWindowedFrameMono_Unified_MLLM_LPC(struct Decoder *decoder, struct Channel *channel, int *out,
+                                                             int *in, int count);
+int prvDecodeSubFrameReconWindowedFrameMono_Unified_MLLM_POLY(struct Decoder *decoder, struct Channel *channel,
+                                                              int *out, int *in, int count);
+void prvResetRunLevelState(struct DecodeState *state);
+int prvLpcToSpectrum(struct Decoder *decoder, float *lpc, struct Channel *channel);
 void prvGetBandWeightLowRate(struct DecodeState *state);
 struct Decoder *auNew(void);
 void auResampleWeightFactorLPC(struct Decoder *decoder, struct Channel *channel);
