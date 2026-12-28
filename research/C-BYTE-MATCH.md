@@ -16447,3 +16447,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   spot, take the first block in RTL order whose rename picks differ, then permute the arms from there on, one `switch` at a time. A diagnosis-only `cc1plus` that forces one insn's
   reload register shows how far the rotation is off.
 - **A store that is merged into another arm's identical store before renaming** (both use the same two registers in the original) fixes the reload register of that value.
+- **Two `return r ? X : 0;` that end up as one block still count twice in the allocator**: cross-jumping runs after global alloc, so a copy adds references to `r` that the listing does not
+  show. If a variable sits just under a power of two of references (31 against 32), one more reference reorders the call-saved registers. The merged copy can leave the `tst` in a
+  block without its branch and so swap it with the next load; then keep one `return` and find the reference elsewhere (`nv_es_probe.cc`, 321 to 0).
+- **An empty `__asm__` counts as one instruction in the length estimate**: ahead of a literal pool it moves the pool by a slot. Put it in a block that is laid out behind the pool.
+- **A `__builtin_expect` on an error check inside a loop changes the frequency of every later block of the loop**, and with it the allocation priorities. When only the call-saved registers
+  are permuted, try the function without it.

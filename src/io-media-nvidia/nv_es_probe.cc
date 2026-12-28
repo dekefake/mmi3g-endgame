@@ -149,7 +149,7 @@ int nv_es_probe(NvEsDmx *d)
     n = d->ntracks;
     for (i = 0; i < d->ntracks; i++) {
         r = mp4_get_track(d->file, d->ids[i], &trk);
-        if (__builtin_expect(r != 0, 0))
+        if (r)
             goto fail;
         r = mp4_track_media(trk, &media);
         if (r)
@@ -157,11 +157,20 @@ int nv_es_probe(NvEsDmx *d)
         r = mp4_track_reader(trk, &rd);
         if (r)
             goto fail;
-        if (mp4_rd_sample_entry(rd, &h, &fourcc) != 0) {
+        r = mp4_rd_sample_entry(rd, &h, &fourcc);
+        if (r) {
             n--;
             continue;
         }
         switch (fourcc) {
+        case 0x6d703461:
+            d->type[1] = 4;
+            slot = 1;
+            break;
+        case 0x73616d72:
+            d->type[1] = 3;
+            slot = 1;
+            break;
         case 0x6d703476:
             d->type[0] = 0;
             slot = 0;
@@ -171,34 +180,26 @@ int nv_es_probe(NvEsDmx *d)
             slot = 0;
             break;
         case 0x61766331:
-            slot = 0;
             d->type[0] = 2;
+            slot = 0;
             break;
         default:
             n--;
             continue;
-        case 0x6d703461:
-            d->type[1] = 4;
-            slot = 1;
-            break;
-        case 0x73616d72:
-            d->type[1] = 3;
-            slot = 1;
-            break;
         }
         d->obj[slot] = rd;
         r = mp4_media_time_scale(media, &scale);
         if (r)
             goto fail;
         d->scale[slot] = scale;
-        mp4_media_sample_count(media, &count);
+        r = mp4_media_sample_count(media, &count);
         mp4_media_dts(media, count, &dts, &cts, &dur);
         d->dur[slot] = (dts + dur) * 1000000 / scale;
         nsamp = 0;
         mp4_media_sample_count(media, &nsamp);
         u32 *bufp = &bufsize;
         u32 *otp = &otype;
-        d->rate[slot] = (float)(scale * nsamp) / (float)(dur + dts);
+        d->rate[slot] = (float)(scale * nsamp) / (float)(dts + dur);
         mp4_media_decoder_info(media, 1, otp, &stype, bufp, 0, &d->max_bitrate, &d->avg_bitrate, 0);
     }
     d->ntracks = n;
@@ -214,18 +215,19 @@ int nv_es_probe(NvEsDmx *d)
     d->info.bits = 16;
     d->info.atype = d->type[1];
     d->info.vtype = d->type[0];
-    if (d->type[1] == 5) {
-        if (d->type[0] == 5)
-            d->info.rate = (u32)d->rate[0];
-    } else if (d->type[1] == 4) {
-        r = mp4_rd_audio_info(d->obj[1], &ainfo);
-        if (r)
-            goto fail;
-        d->info.channels = ainfo.channels;
-        d->info.rate = ainfo.rate;
-    } else {
-        d->info.channels = 2;
-        d->info.rate = d->scale[1];
+    if (d->type[1] != 5) {
+        if (d->type[1] != 4) {
+            d->info.channels = 2;
+            d->info.rate = d->scale[1];
+        } else {
+            r = mp4_rd_audio_info(d->obj[1], &ainfo);
+            if (r)
+                goto fail;
+            d->info.channels = ainfo.channels;
+            d->info.rate = ainfo.rate;
+        }
+    } else if (d->type[0] == 5) {
+        d->info.rate = (u32)d->rate[0];
     }
     if (d->type[0] != 5) {
         r = mp4_rd_video_info(d->obj[0], &vinfo);
@@ -246,7 +248,14 @@ int nv_es_probe(NvEsDmx *d)
             unsigned char *p = hdr->data;
             unsigned char *end = p + hdr_len;
             while (p + 4 < end) {
-                u32 len = (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
+                register int hold __asm__("r6");
+                __asm__("" : "=r"(hold) : "r"(p));
+                const unsigned char *q = p;
+                u32 len = *q++ << 24;
+                __asm__("" : "=r"(q), "=r"(hold) : "0"(q), "1"(hold));
+                len |= *q << 16;
+                len |= p[2] << 8;
+                len |= p[3];
                 p += 4;
                 if (len) {
                     if ((*p & 0x1f) == 7)
@@ -255,6 +264,7 @@ int nv_es_probe(NvEsDmx *d)
                 }
             }
             r = 1;
+            __asm__("" : : "r"(r));
             mp4_dispose_handle(hdr);
             goto fail;
         found:

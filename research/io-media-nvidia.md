@@ -598,17 +598,6 @@ they wait for a separate agent with a fresh approach.
   `this + 64` swap r8/r9.
   Seek (`nv_es_seek.cc`) takes `NvEsDemux *const d`; MP4 track select (`mp4_select_tracks.cc`) has
   `__builtin_expect(mp4_track_count(f, &n) != 0, 0)`.
-  **Hard-parked.** Rounds h2, h4, h8, hp12. `FUN_081212c0` (probe: open, per-track type/scale/duration/fps, `NvEsInfo` fill, SPS flags,
-  `park/nv_es_probe.cc`): block layout and the case order match, 321 of 880 halfwords (no asm, default flags; `d->ntracks = 0` before `trk = 0`, `d->info` store order `fps`, `bitrate`, `bits`, `atype`, `vtype`, `case 0x6d703476` `d->type[0] = 0` before `slot = 0`; entire second half from SPS scan/video/audio/epilogue is byte-identical).
-  The original keeps `&dts` in r8 across `__udivdi3_i4` and the second sample count and spills `&rate[slot]`
-  (frame 124); ours leaves `&dts` (pseudo 605: 3 refs, `floor_log2(3)=1`, length 92) unallocated and gives r8 to `&rate[slot]` (pseudo 365: 4 refs because `21.regmove` merges `0xa0` into it, `floor_log2(4)=2`, length 92), frame 120. Also `r = mp4_media_sample_count(media, &count)` breaks CSE's `nsamp = r` reuse so `r` no longer conflicts with `&dts` (matching original's `mov #0` for `nsamp = 0`), but `365` still beats `605` (226 vs 84 priority). Ruled out: `(dts+dur)` order, `s64 dts`, `u32 dur`, `uchar n`, `uint i`, `for (int i)`, `NvEsDmx::probe()`, `const d`, `if/else` instead of `switch`, all 32 `type`/`slot` case-order combos, `-fno-regmove` (613/864), `u64` casts, `expect` on loop `r`, `float *rp = &d->rate[slot]` before `nsamp` (gives frame 124 & 339/880 but spills `rp` before `mp4_media_sample_count` instead of after). No `__asm__ volatile ("")` position changes the frame; a
-  `u64[1]`/`u64[2]` for the timestamps, a `float *` for the rate slot and a temp for the sum don't help. Also
-  open: the fail path's `bt` to the `r ? 0x8000000a : 0` test where ours has `bf` to the return (every `if`/`goto`
-  form and `__builtin_expect` tried). Typed `Mp4Track *`/`Mp4Media *` locals let the `d->file` load schedule above
-  the zero stores; `__builtin_expect` on both `ntracks == 0` returns shares the epilogue; `dur + dts` in both
-  sums and `(p[2] & 0x80) != 0` for the first SPS flag. Swap and flip sweeps: `nv_es_probe.cc` 394 to 357.
-  hp12: `"+r"` launders of `trk` and `slot`, 276 to 257 ld.py lines. A template search over the per-track locals and arms reaches 296 with frame 120
-  and 337 with the original's 124, never both.
 - CNvMpegPsParser (vtable 0x82b2378, `nv_mpeg_ps_parser_*.cc`, `nv_ps_parser_*.cc`): sink at 0x190, state 0x198, input
   buffer 0x1a0 (0x800), 64-bit times 0x9bc-0xa04, video streams 0xae8 (8 x 32), audio 0xbe8 (28 each), all in C.
 - NvMpegPsStreamParser (inner parser at +4 of CNvMpegPsParser, `nv_ps_stream_*.cc`): Feed (`nv_ps_stream_feed.cc`)
