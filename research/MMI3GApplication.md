@@ -3238,7 +3238,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## Map tiles (0x9254000-0x926ffff, `mapviewer/`)
 
-
 - `08f21308` (`CLwtSDSDataCollectorStrTiles`, the ring's turn direction): 6 of 208, load order of corner and ring in the first and
   the last block.
   Draft `out/drafts/08f21308.cc`; it needs an inline member `restart(int isTurning)` (corner and step 0, then the flag) in the class, a helper taking
