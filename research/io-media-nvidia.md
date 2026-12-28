@@ -766,13 +766,6 @@ they wait for a separate agent with a fresh approach.
   `nv_ps_stream_parse.cc` (Parse loop, 0x81263e0): a `while (NV_SUCCEEDED(r = Sync()) && (code = p->code) != 0x1ba
   && code != 0x1b9)` loop, which `expand_end_loop` rotates so the switch and its arms come ahead of the Sync block
   in regrename's walk, and an `int` Skip (its `r0` call address can't be renamed).
-  **Parked.** `FUN_08126560` (ParseBuffered state machine, `park/nv_ps_stream_parse_buffered.cc`): 72 of 1264 halfwords,
-  77 lines, 14 with registers masked, exact size. The start-code loop comes after the switch on `state` and every case
-  leaves with `break`; with the loop inside `case 1` the spill slots of `case 8..10` and `case 0xb9` swapped. Left: the
-  original has two registers holding 1: `r9`, set right after `cmp/pz r12`, is `x0` and the guard byte of the first `nv_trace_get()` and the guard byte of the second,
-  `r14`, set for the range test of `r`, is `x0` of the second. An empty asm keeps the first apart (this draft, with the guard byte of the first still from the other
-  register); with the right assignment the second `x0` loads its 1 again (122). Ruled out: about 2,700 forms of the failure test, 950 of the two constants, the resync block as a
-  loop, `else if`, `r = Sync()`, all case orders of both switches.
 - CNvH264dec (`nv_h264dec_*.cc`, vtable d_082b29cc; bases at 0, thread +4, interface +68): owner 72, decoder 76,
   event 80, free queue 88, message queue 92, params[11] 0x8c, flushing 184. `__builtin_memset` on params gives the
   alternating zero stores; queue instances want `q->buf[q->wr] = *v; q->wr++;`. `nv_h264dec_set_param.cc`

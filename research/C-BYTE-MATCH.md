@@ -16426,3 +16426,16 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Only two renamer picks differ around a 64-bit stack parameter**: check the parameter order. On SH-4 a `long long` that does not fit in the free argument registers goes to the stack and leaves them to
   the next parameter, so `f(a, b, c, u64 off, unsigned len)` passes `len` in r7 like `f(a, b, c, len, off)`; only the order of the parameter loads tells them apart. Callers match both ways
   (`nv_rm_map_region.cc`, parked for 18,000 forms).
+
+- **A second register holding `1`, set between the compare and the branch of an `if`**: two inlined getters behind the
+  branch store it, one of their stores using an older `1` instead, and nothing else reads it. It is a flag set to
+  `true` before the `if` and tested after it (`bool ok = true; if (failed) { ... return 0; } if (!ok) return 0;`): cse
+  puts the flag in place of every later `1`, gcse folds the test away and leaves `REG_EQUAL` notes, and with those cse2
+  moves only some stores to the older register. The flag also takes a call-saved register, so a print address shared
+  by both getters is loaded twice (io-media-nvidia `nv_ps_stream_parse_buffered.cc`, 72 to 56).
+- **Registers rotated from one call on, everything else equal**: regrename's clock runs through the whole function, so
+  the first swapped pair in RTL order (source order, not address order) is the only real difference. If the pair is a
+  virtual call's vtable and target, the callee returns a value the caller drops: `r0` set by the call keeps the
+  target's chain out of the usual pick (`virtual int base(...)`, `virtual int eos()` for `void`, 52 to 13 in the same
+  function). A swap that starts at an `if`/`else` pair can be the arms in the other order: read the arm visited first
+  off the clock.
