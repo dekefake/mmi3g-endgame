@@ -24,7 +24,7 @@ source. Links with ld 2.16.1. Harman's code is GCC 3.4.4 `-Os -fdelayed-branch -
 ## mme-becker
 
 All MME code is built from source, and so are Gracenote's library (`src/gracenote`) and the first half of the WMA decoder and ASF
-parser (`src/wmadec`). Open: the WMA decoder's second half (08094280-080a7da0) and the parked functions of the first. Code that loads,
+parser (`src/wmadec`). Open: the WMA decoder's second half (08094280-080a7da0). Code that loads,
 builds or holds keys, client IDs or licences stays in asm for good (`research/mme-becker.md`). Links with ld 2.15 `-E`. MME code is QNX
 GCC 2.95 `-O1 -fno-function-cse -fno-delayed-branch`; each cobjects line carries its data section addresses.
 
