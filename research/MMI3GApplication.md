@@ -3242,13 +3242,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 ## MOST modules (0x9392000-0x93a4800, `nav/mmi_most_*`)
 
 - `09396264` (`mostSearchPosition`): reduced to 142 lines (`out/sp_q1_if_rc.c`, `out/sp7_cnt_a.c` + `out/mmi_most_hdr/mmiMostOrder.h`, where `m_9300[16]` is `STmcPosition m_searchPosition; int m_searchDistance;`): `if (*step == 0) { distance = 0; heading = 0; } else { ... }` with `heading` before `distance` matches `distance` in `r5`, `heading` in `r6`, and the 236-byte frame, and `int count = list->m_amount;` before the `i` loop stops hoisting `15`. Remaining: `r9`/`r13` (`&owner->m_context`/`step` vs `0x6a1bc`), `add #38,r0`, `mov #0,r8` ahead of `initJob`, and `r13`/`r4`/`r8` in the station loop. Also ruled out: `short count`, `limit`, `ctx` local, `job.m_84`/`m_88` swap, `in = &stations`, `-fno-gcse`, `-fno-loop-optimize`.
-- `093914b4` (`CLwtSpellSearch::open`): the zeros are settled, one register pair is left. `int isDone = 0;` declared first and `m_isFinished = isDone;` ahead of
-  `m_amount = 0; m_text[0] = 0; m_characters[1] = 0; position = 0;` give the zero of the shorts and of `m_isFinished` in `r3` and that of the text in `r2`
-  (draft `out/keep/093914b4.cc`, score 107 because the pair moves everything). Left: `position` belongs in `r13` and the separator on the stack. `position` has
-  7 references over 336, the separator 5 over 208; local-alloc doubles the length of a register whose first set is a constant, so `position` needs an 8th
-  reference or a first set that is no constant. Ruled out for it: 608 loop and end forms, 240 dead uses, 3,600 orders with `position` read from a cleared field,
-  180 parameter and copy forms of the separator, 6,480 orders of the zeros. `add(isUtf8 ? decodeUtf8(&current) : *current)` is settled. The older form with
-  `m_isFinished = 0` behind `position = 0` scores 20 (`out/keep/093914b4.a.cc`).
 
 ## Navigation, sensors and the literature search (0x9350000-0x938ffff, `mapviewer/`, `nav/`, `lwt/`)
 

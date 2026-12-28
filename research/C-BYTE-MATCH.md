@@ -16317,3 +16317,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A spilled variable is stored ahead of the last register computation of a block, the computation sits in the jump's delay slot** (`mov.l r3,@(r0,r14); bra L; extu.b r1,r8`): the jump gives the register
   set the higher priority, so ours comes out the other way round. `int left = size - 2; __asm__("" : "+r"(left) : : "memory"); available = left;` between the store and the extension makes the
   extension wait for the store. `"g"(count)` does not do it (cse puts the constant in), nor does an operand that needs its own extension.
+- **The spill of a parameter read from the stack is scheduled behind a store that comes after it in our order**: declare the parameter `const` (`const char separator`). Its spill slot is then
+  unchanging, which removes the order between it and the first stores of the body. Worth trying on every parked function whose last difference is a parameter's spill.
