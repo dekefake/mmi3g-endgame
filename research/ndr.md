@@ -2,7 +2,7 @@
 
 Navigation dead reckoning (`usr/bin/ndr`), the only client of `/dev/flexgps`; it serves `/dev/ndr`. C++ against
 libecpp-ne (no exceptions, no RTTI). `src/ndr/build.sh` builds it from source
-without the stock file; what is open are the sources that need an order list (last section).
+without the stock file: every source is one object of the original, in the original link order.
 
 ## Build facts
 
@@ -30,8 +30,7 @@ without the stock file; what is open are the sources that need an order list (la
 - `.ctors` (32 entries) and `.dtors` (30) are link sections: every static constructor and destructor is in the
   Harman objects.
 - The original is one object per file, unit-at-a-time (`mcdebug.c`: `-fno-unit-at-a-time`), `-ffunction-sections`, linked with
-  `--gc-sections`. `src/ndr/objects.txt` has the link order (`file` lines) and the functions, strings and variables of the parked
-  sources in the original's order (`object` blocks, `tools/regroup.py`).
+  `--gc-sections`. `names` in `src/ndr/build.sh` is the link order.
 - The sources name functions and variables by address (`__asm__("FUN_x")`, the `asmtree-syms:` comment for constructors, vtables
   and template members). `tools/symnames.py` puts these names into the assembly of every source; the lines of all sources count for the copies
   of inline functions, so `ld` sees them as one function.
@@ -41,11 +40,10 @@ without the stock file; what is open are the sources that need an order list (la
 - C++ is built with `-fno-builtin` on top of the C flags: `memset`/`memcpy` of a few bytes stay calls
   (`CThread`'s `memset(&mTid, 0, 4)`, the 12- and 8-byte list entry copies). The C objects (tokenizer) are not.
 - The list units (`CIOSObject.cc` and every `TList<T>` copy) are built without the second cse pass
-  (`-fno-rerun-cse-after-loop`), `CIOSObject.cc` with `-funswitch-loops` too; try both on a parked loop. The
+  (`-fno-rerun-cse-after-loop`), `CIOSObject.cc` with `-funswitch-loops` too. The
   build and `ndrcheck.py` read a unit's flags from its `cflags` comment. List entries have constructors:
   `Entry e(key, obj)` and `Entry e(mData[n])` give the store order that separate member assignments do not.
-- `-fno-rerun-cse-after-loop` is the whole project's flag: every unit matches with it except
-  `dumpIds.cc` (0x8048e1c). An address loaded again in or behind a loop is its sign.
+- `-fno-rerun-cse-after-loop` is the whole project's flag: every unit matches with it. An address loaded again in or behind a loop is its sign.
 - `tools/ndrcheck.py <source>` compiles a source as the build does and compares every `FUN_` with the firmware,
   pool words and string literals included (`--dis FUN_x`: ours left, firmware right).
 
@@ -143,7 +141,7 @@ without the stock file; what is open are the sources that need an order list (la
   `CThreadOwner`) and its thread supervision (+0x118); the started flag is +0x210. `CThreadSupervision`
   (`CThreadSupervision.cc`, its own unit with its `TList` copy, class info named "CThreadInfo") is a `CContainer` plus
   `CThreadOwner` (+0x8c), its `CThread` (+0x90), a list of `CThreadInfo` (id, object, 32-byte name, loop count;
-  +0xd4) and the main thread's id and loop count (+0xf0). The id dump (`dumpIds.cc`, 0x8048f8c) sorts lists with two local
+  +0xd4) and the main thread's id and loop count (+0xf0). The id dump (`CIOSRoot.cc`, 0x8048f8c) sorts lists with two local
   insertion sorts over the 8- and 12-byte entries (0x8048e1c, 0x8048ef8).
 - `CStartup.cc` is the unit at 0x8049e08: the "NDR system entry" container (`CNdrSystem`, id 0x7c000000, a
   singleton; `main` calls its `instance` and `stop`), the command-line parser singleton `CCmdLine` and `CStartup`, a
@@ -219,7 +217,7 @@ without the stock file; what is open are the sources that need an order list (la
   `cflags` comment of each of its sources), which with `-frename-registers` is GCC 3.4's `-O3` without
   `-finline-functions`. `-fweb` splits a variable's independent live ranges (the `va_start` walker of `CSenGps::Log`,
   `CheckHeading`'s range copy); `iffChecksum`'s `swap` test sits before two loops (unswitching). Harman's units
-  are not built with them (`-fweb` breaks one function each in `CResMgr.cc` and `CHfsNodes.cc`). Single floats under `-m4` switch `fpscr` through `__fpscr_values` (0x809a92c); float
+  are not built with them (`-fweb` breaks functions in `CResMgr.cc` and `CIOSRoot.cc`). Single floats under `-m4` switch `fpscr` through `__fpscr_values` (0x809a92c); float
   arguments arrive in fr5, fr4, fr7, fr6 order. Its persistent classes derive from a three-slot interface
   (`Save`, `Clear`, `Load`; `GyroBiasKalman.cc`'s `CPersistent`), which a Kalman class carries as a second base:
   GCC's `this`-adjusting thunks come with the unit.
@@ -369,13 +367,7 @@ without the stock file; what is open are the sources that need an order list (la
   listed as 0x80883fc in `ndr.bodies`) matches in `COperator.cc` with devirtualised
   `CIOSErrorObject::value(-1)` on `default:`.
 
-## Order lists
-
-Every function matches and the link is the normal one, but these sources do not come out in the original's order by themselves. They go
-through `tools/regroup.py` with the `object` blocks of `src/ndr/objects.txt`:
-
-- `CIOSRoot.cc` and `dumpIds.cc` are one file (strings, order), but `sortList` (0x8048ef8) matches only with the second cse pass and
-  `dumpIds` only without it. 72 shapes of `sortList` tried.
+## Not built
 
 `CHfsNodes.cc` is not built: all its functions are in the other `CHfs*`, `CIDNode*` and `CNode` sources.
 `tools/ndrcheck.py` reports `hfsConfigure.cc`'s 0x808453c (it counts the static initializer behind it) and cannot compile `multicore.cc`

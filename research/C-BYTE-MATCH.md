@@ -15956,3 +15956,10 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   `GyroBiasKalman.cc` (the first call of an external function counts too).
 - A symbol whose address enters cse through `*&s.field` is not related to the struct's other fields, as if it were a variable of its
   own (ndr `GyroKalman::StillGal`).
+- When one function of a file seems to need its own flags, look at which function differs under the flags of the rest before varying
+  shapes: the parked one often matches there and a "matched" neighbour is wrong. A source that matches only with `-fweb` shares a variable
+  the original declares per loop, one per loop matches without it (ndr `dumpIds`, `CResMgr::sendReadReply`).
+- A small local struct filled member by member is a pseudo until the addressof pass, so cse1 does not forward its fields; a constructor
+  and a copy constructor (`Entry e(data[i])`) make it memory from the start (ndr `sortList`).
+- An inline function's static gets a `.gnu.linkonce.b` section of its own, without the padding of the file's `.bss`. When all callers
+  are in other files, a dropped function that returns its address makes GCC write it out (ndr `CResMgr::instance`).

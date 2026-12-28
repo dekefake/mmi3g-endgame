@@ -9,7 +9,7 @@ out=${1:?usage: build.sh <outdir> <firmware>}
 src=$root/src/ndr
 
 rm -rf "$out"
-mkdir -p "$out/cs" "$out/objs"
+mkdir -p "$out/cs"
 cd "$out"
 
 qnx_crt nonote
@@ -20,8 +20,22 @@ qnx_stub sdk15.sizes libsocket.so.2 libm.so.2 libecpp-ne.so.4 libc.so.2
 python3 -I "$src/crcTable_gen.py" > crcTable.inc
 ndrflags="-O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing
     -fno-zero-initialized-in-bss"
-parked=(CIOSRoot dumpIds)
-mapfile -t names < <(printf '%s\n' "${parked[@]}"; awk '$1 == "file" { for (i = 2; i <= NF; i++) print $i }' "$src/objects.txt")
+names=(
+    main CIOSObject_inline CTimeAccess CThread CTrace CIOSObject CIOSErrorObject CContainer
+    CValueIter CValue CIOSRoot
+    CThreadSupervision CNdrSystem CCmdLine CStartup startup CSensorReplay CInLVM buildStamp CStorageQueue
+    CStorage CServerSocketTask CProcessGPSbyNavLibs CProcessGPS_hfs CProcessGPS CProcessCh5_hfs CProcessCh5
+    COutNotify COutBase CIOSSocket CDummyCh5 CInCh5 CInGps CGpsLog CDrEngine COutDeadReckoning CDrFrame
+    CTransTelBuffer CTransTel CDrAdapter CDrLogCodec CDiagnosis CGyroDiagBD315 CGpsDiagBD320 CConfig
+    CCommandProcessor CConfigLogger CParserFactory CBinaryParser CTextParser CParser CPreParser cfgtoken mcdebug
+    SensorPhalanx SensorVersion GyroBiasKalman GyroKalman GpsCheck CIFFDataBlock
+    WheelData WheelPolarity WheelSensor SenGps SensorMsg UbxMessage GpsNormalizer UbxMessageId navsensors
+    navsensors_ubx navutil tokStrings tokenizer encodeId CDrCore logstream CSemaphore CMutex CMutex_init
+    CResMgr
+    hfsConfigure CHfsDevice CHfsTree hfsIo CIDNodeList CAttribPool CDirNode CIDNode CNode hfsIndent CHfsObject
+    CDirEntry CValueQueue CSocketBase CSeAct COperator CDiagState CDebug CComponent multicore_open multicore_wait
+    multicore
+)
 jobs=${BUILD_JOBS:-$(nproc)}
 pids=()
 for ((j = 0; j < jobs; j++)); do
@@ -42,16 +56,8 @@ done
 for i in "${pids[@]}"; do
     wait "$i"
 done
-args=()
-for name in "${parked[@]}"; do
-    args+=("$src/$name.cc=cs/$name.s")
-done
-python3 -I "$root/tools/regroup.py" --function-sections "$src/objects.txt" objs "${args[@]}"
-for s in objs/*.s; do
-    "${as[@]}" --isa=sh4 -o "${s%.s}.o" "$s"
-done
 hb_pure
-mapfile -t objs < <(tr ' ' '\n' < objs/order.txt | sed 's/^[^/]*$/&.o/')
+objs=("${names[@]/%/.o}")
 
 qnx_link ndr.elf --gc-sections "${objs[0]}" "${objs[1]}" libsocket.so.2 libm.so.2 "${objs[@]:2}" pure.o \
     libecpp-ne.so.4 libgcc.a libc.so.2 slog.o
