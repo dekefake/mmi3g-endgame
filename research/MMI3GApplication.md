@@ -3201,13 +3201,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## POI texts and intersection zoom (0x8f28000-0x8f2ffff, `lwt/`, `nav/CGraIZ*`)
 
-- `08f2e620` (`CGraIZManDescGenerator::buildLaneChunk`): right code, only `isBuilt` (`r11`) and the chunk size (`r10`) swap: global-alloc
-  ranks `isBuilt` (11 references over 250 insns) above `size` (10 over 278). The loop is `for (i = 0; isBuilt && i < sentCount; i++)` with
-  `if (!isSimulated && readLanes(…)) continue; if (isSimulated) simulateLanes(…);`. Ruled out: declaration orders, forms of the
-  `isBuilt` and `size` updates, returns.
-  The last statement is `isBuilt = (isBuilt & putShortAt(...)) != 0;`. `isBuilt` (12 references over 274) outranks the size
-  (10 over 278). Also ruled out: separate variables, `continue`, `goto`, `else`, return forms.
-  Also ruled out: about 3,000 mixes. `i` and `start` declared ahead of `isBuilt` and `size` give the right stack. Draft `out/keep/08f2e620.cc`.
 - `08f2f5e4` (`CGraIZServer::measureArms`): same instructions and size, but `xx`, `yy` and the first eigenvalue sum use `r10`, `r11`,
   `r9` in the firmware and `r9`, `r10`, `r12` in ours. The variables are reused through the function (the coordinate offsets are
   `xx`/`yy`, the axis is the last loop's difference). Ruled out: separate variables, declaration orders.

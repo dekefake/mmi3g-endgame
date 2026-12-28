@@ -16282,3 +16282,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Two call-saved registers swapped although the one that comes second has far more references**: it did not lose on priority, the lower register was taken in one block it lives through and
   the other does not. Look there for the unused second half of an 8-byte value: `const SQueueLimits limits = *(const SQueueLimits *)&queue.m_size;` with only `limits.m_size` used. An
   `__asm__("" : : : "r9")` in that block tells whether the guess is right (`readQueue`, 17 to 0 after 2,600 mixes).
+- **Two long-lived variables swapped, both set to a constant at their declaration**: a constant first value counts the live length twice, so each instruction weighs double. Move the initialisation
+  of one down to its first use (`size = 2;` right ahead of the loop). The scheduler puts the load back at the top, so the firmware does not show it (`buildLaneChunk`, 17 to 0 after 3,000 mixes).
