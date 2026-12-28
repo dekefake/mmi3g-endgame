@@ -57,6 +57,7 @@ enum {
 };
 
 #define NOTIFY_SET_FUNCTION 1
+#define GW_CONNECTED_HUC_BTHS 0x32d
 #define FBLOCK_DATA_MAX 0x40
 #define SW_NAME_LEN 10
 
@@ -256,6 +257,9 @@ static bool fblock_status(MMI3GIOCVehicle *v, uint16_t fkt, const uint8_t *p,
         }
         memcpy(r, p, 2);
         *n = 2;
+        if (fkt == FKT_GW_READ && lduw_be_p(p) == GW_CONNECTED_HUC_BTHS) {
+            r[(*n)++] = 0;
+        }
         return true;
     case FKT_VOLTAGE:
         r[(*n)++] = MIN(lround(v->voltage * 10), 255);
