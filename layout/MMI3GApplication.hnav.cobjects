@@ -11712,6 +11712,7 @@ split src/MMI3GApplication/mapviewer/CG2DRenderer_highlight.cc
 split src/MMI3GApplication/mapviewer/CG2DRenderer_finishRender.cc
 split src/MMI3GApplication/mapviewer/CG2DRenderer_draw.cc
 split src/MMI3GApplication/mapviewer/CG2DRenderer_renderBuffered.cc
+split src/MMI3GApplication/mapviewer/CG2DRenderer_renderChanges.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_doNaming.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_finishRender.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer_ctor.cc

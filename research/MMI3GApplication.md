@@ -3463,15 +3463,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   Down to 71 lines with the size read before the offset and `info.h * info.stride`; left are the `paddr` copy (`mov r1,r7`)
   and `&info` in `r8`.
   Down to 57 lines (50 without registers).
-- `093187d8` `CG2DRenderer::renderChanges` (draft `CG2DRenderer_renderChanges.cc` with its header patch): one instruction short of 2956,
-  three places. With `extendedArea(const CG2DTransform &view, low, high)` like `bufferedArea` in `CG2DRenderer_computeExtension.cc` the first
-  call matches. Left: the firmware reads `margin.m_y` again from the stack (`mov.l @(4,r8),r7`) while `margin.m_x` stays in its
-  register, and one `mov r9,r4` before the constant pool. Ruled out: 15 ways to build `margin`, 11 bodies of `extendedArea`, 22 forms of the
-  test of `kept`.
-  `const double &` and point parameters (the point gives the size), offsets in locals.
-  Down to 17 lines (11 without registers): `extendedArea2(view, low, high)` with the margin as `offset`, then `subtract(origin, offset, low)`. Left: the
-  margin's x in `r6` (ours `r7`), its y read again from the stack, `mov r9,r4` ahead of the pool. 20 forms of the margin and 7 bodies ruled out. Draft
-  `out/best/093187d8.cc`.
 - `08291f00` `SRoadChange::readCrossing` (draft `out/drafts/08291f00_readCrossing.cc` in the worktree of
   `t3/match-mmi3g-application-batch-b`): blocks, calls, frame size (1128) and spill slots agree, 7012 against 7020 bytes and
   161 changed lines, all in five places. (1) `m_angle` is loaded as a short, stored to `m_offset` and sign-extended into
