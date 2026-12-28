@@ -1559,9 +1559,7 @@ Parked:
 - Parked (near-misses, not in cobjects): vptr-pair destructors `087592b8 0875946c 0875a400` and their deleting twins `087592f4 087594a8 0875a43c`, `0875964c 0875969c 0875f844` (the second store is `mov.w k,r0; mov.l r1,@(r0,r4)` with k hoisted above the first store: a pinned `register int k __asm__("r0")`, struct casts and store swaps all schedule the `mov.w` later), `08741520` (deleting destructor: the two sub-calls load their address before the vptr), guarded constant tables `08705ae8 08706a0c 08712734 08732160 0871df44 087211b8 087082b4` (match but the guard pointer is `r4` in the firmware and `r2` in ours; pinning r4 changes the delay slot), the 14-member `08768a7c` family (already parked as the `08705c38` shape), `08705250` (vptr-pair destructor with three bases, not tried).
 - Third lifter pass (`leaf/ns3/`): GCC 3.3/3.4 `-O2`, `-fno-rerun-cse-after-loop` and 3.3 `-fno-strict-aliasing` straight lifts match nothing new; the 63 new matches are no-delay and the `liftstraight.py` pad-tolerant compare (a function ending in a 2-byte-aligned literal pool). Goto lifts of the same families ran to the 3.3/3.4 `-O2` miss lists only. Near misses (store order swapped: `0807d9d4`, `08e7f11c`; `08d340b0` wants `@(0,rN)`) not matched by any flag set tried.
 
-
 - Hand-matched leaf near misses (`leaf/hand/`, 931 functions): the lifters spell memory as `*(int *)(a + K)`; the same body with a struct pointer (`struct { char p[K]; int fK; } *a`, globals as `extern S g __asm__("d_...")`) fixes register and schedule differences of one to three halfwords. A trailing literal pad of four zero bytes after a short leaf is only alignment (`same()` ignored it for one halfword). `asm volatile("" :: "r"(x))` after a call keeps a parameter live in its callee-saved register (`FUN_08062c44`: `B(a,b,c,d); a->f16 = b; asm(..a..)` swaps the r8/r9 copies). Left: about 440 candidates within three halfwords, mostly `mov.l @r4,r0` against `r1` call-address choices (`int` against `void` callee), `r14` push order before a first load, and `mov #0` constant hoisting in zero-store runs.
-
 
 ## Audio parked and skipped retries (`audio/valueCtorsNosib.cc`, `fsmClearIdle.cc`, `hb/staticTabInfo.cc`)
 
@@ -1788,7 +1786,6 @@ Parked:
   setters get literals (`setHandDrive(2)`, `setAmpParam(12, ...)`) and the variant is `(data.at(1) << 8 & 0xff00) |
   (unsigned char)data.at(2)`. Its frame has one slot per trace because `CHBTrace::m_info` is a `const` member
   (`hb/CHBTrace.h`).
-
 
 ## Round mmi-audpres (proxy factories, audio presentation control 0x87e4000-0x87f4000, `mme/`)
 
@@ -2055,7 +2052,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 - `FUN_088c79e4` after the unit's `_GLOBAL__I/D` is `CDiagHMIImpl`'s constructor (assert file "CDiagHMIImpl.cpp").
 - Thunk `_ZThn20_` of requestSetPhoneFieldStrength at 0x88c07ec-0x88c07f8 and the 2-byte padding `d_09172cba` stay in
   asm.
-
 
 ## Round mmi-fam14 (0x8040000-0x8400000: HB framework and navigation, `fam14/`)
 
@@ -2342,7 +2338,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - `082d43b8` family (8): range-checked table lookup; the original keeps `k` in `r3` across both arms and loads
     `mov #0,r0` outside the `bra` slot (8 variants: `short`/`int` `k`, nested `if`s, a ternary, a local table).
 
-
   - `0839556c` family (4): the original assigns the first argument `r9` among the callee-saved registers (store
     orders, references, a local base and two arguments as one `long long` tried).
 
@@ -2526,32 +2521,12 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 
 ## Address book, profile manager and DTC collectors (0x08880000-0x0889ffff)
 
-- Parked:
-  - `08886d8c` (`CADBView` constructor): only the last seven of the eight middle `m_lastEntryQueries.insert` calls
-    differ, the original has `mov r8,r5` before the `jsr` and the map load in the slot, ours the reverse (33 lines).
-    Ruled out: other initialiser orders and sets, `int` keys, named strings, a map reference, inner blocks, strict
-    aliasing, `-fno-gcse`, `-fno-regmove`, `-frename-registers` and the cse flags.
-    In sched2 the move and the load have the same priority; ours picks the load for its dependents (7 against 5) and
-    its earlier position. Best draft: `out/drafts/CADBView_ctor.cc`.
-    Later retry: 32 lines. Folded null tests change nothing; not rewritten from the listing.
-
-  - `0888edb0` (`CSPHNetworkMasterDtcCollector` constructor): the original keeps `this + 252` in `r13` throughout and
-    recomputes `this + 256` and `this + 272` for the attach calls; ours recomputes `this + 252` after the first join
-    (23 lines, first null check nested, the other two not). Ruled out: every nesting of the three asserts, ternary
-    and `||` asserts, value and reference accessors, a listener local, body assignments, gcse and cse flags. Retried with the class in
-    `dtccollector/CSPHNetworkMasterDtcCollector.cc` (attach statics, `registerClient(dtcs, name)`, 0xc0000001
-    attaches): all three checks nested gives the firmware's size (552) with the base recomputed after every join;
-    cse only skips a block whose end label has one use, and the nested assert uses the outer label too. The
-    sequential form (`if (!p) trace.error(..); if (!p) hbAssertFailed(..);`) keeps the base but also keeps
-    `this + 256` and `this + 272` alive for the attach calls (532 bytes, other registers). Inline, `static_cast`
-    and reference spellings of the attach arguments change nothing.
 - Skipped: `088832e4`, `08884d58`, `0888a18c`, `08890630` (static-initialiser glue).
 
 - Not functions of their own, skipped: `088a1638` starts inside the thunk before it;
   `088a8df8` is the static initialiser already in `hb/staticInitEventAll.cc`.
 
 ## Satellite tuner (`tuner/CSDARSTunerPresCtrl*`, 0x8956000-0x895c000)
-
 
 ## Messages (`sms/`, 0x895c000-0x8970000)
 
@@ -2815,7 +2790,6 @@ Parked:
 
 ## MME ripper and folder jobs (`mme/`), 0x83d0000-0x83effff
 
-
 ## Bluetooth call handler
 
 - Not functions of their own: `08c74f84` and `08c77fd4` are static-init glue.
@@ -2831,7 +2805,6 @@ calls of any other. Parked:
   differ. Ruled out: all store orders, base pointers and references, placement `new`, a running element pointer, `-fno-gcse`.
 
 ## Device data and recorder events (0x08480000-0x084fffff)
-
 
   `0853d9cc 0853ede8 08552be4 08557178 08557690 085577c4 08558510`.
 - AM/FM tuner devctrl and audio management, 0x835-0x838:
@@ -2892,14 +2865,12 @@ Parked functions, with the best attempt and what was ruled out:
     Fourth round (draft `out/s/fade.cc` of the t3/mmi-opus10 worktree, 12 halfwords), also ruled out: a dead `x = y ? 0 : -1;` at every place with and
     without the dead `if`, `while (0)` pairs at the `getContext()` tests (193), repeated assignments (460), 78 flag variants.
 
-
     A flag (`int isKnown = 0; if (contains(...) == 1) isKnown = 1; if (!isKnown)`) does the same as the dead `if (duration) change = 0;`:
     12 halfwords left. 70 more flag and helper combinations change nothing.
   - `085facac` (`requestKeyInputAvailable`): only the call-saved registers of the code, `this` and the key differ. Ruled out: key
     types and order, a reference helper, a 16-bit mask.
   - `085d8ef8` (file attributes request): the reload of the entry is in `r7`, ours in `r6`, and the last argument of the
     `memset` is set later. Ruled out: an inline clear, the real `memset`, `-fno-builtin`, by-reference mask helpers.
-
 
 ## Bluetooth controller and media services (0x89b0000-0x89cffff)
 
@@ -2909,9 +2880,6 @@ Parked functions, with the best attempt and what was ruled out:
     the inline source helper (`int`, reference, `unsigned short`, own local, `>>=`), open code with one reused variable.
 
 ## Browser integration (0x839-0x83c, `browser/CHBEZWorkerThread_*.cc`)
-
-
-
 
   The slot at fp + 16 holds three temporaries in turn (the thread address before the loop, the one behind it, the
   component link) and gcse makes one pseudo of its address: 8 references across 256 insns, which in ours outranks the
@@ -2951,10 +2919,7 @@ Parked functions, with the best attempt and what was ruled out:
     the `find` result in a local, `< 0`, a `const` key, copy-initialised key, a reference to the key, the key's halves
     in locals, `highByte`/`lowByte` on the key, the reversed loop test, an `unsigned` counter.
 
-
 ## Navigation MOST devices and proxies (0x81b0000-0x81dffff)
-
-
 
 ## Hydra server (0x80b)
 
@@ -3118,7 +3083,6 @@ Parked functions, each complete in logic; the differences are what is left after
   of the detour body before the first inner call, so its three calls do not share one pseudo there. `-fno-gcse` gives the
   matching prologue and 150 lines. Ruled out: the two `break` tests joined with `&&`/`||`.
 
-
   Now 84, 554 of 555 (draft `out/s/rb.cc` of the t3/mmi-opus10 worktree): `copyCosts` and `resetCosts` take one argument, flags `-fno-cse-skip-blocks
   -fno-cse-follow-jumps` (97 without). Left: the kind belongs in `r13` and the scout in `r12`; the shared address of `08298d18` gets no register in
   the firmware, and the `08298b58` of the detour body is a pseudo of its own in `r8`.
@@ -3129,7 +3093,6 @@ Parked functions, each complete in logic; the differences are what is left after
   pointer), 30 lines. Loop forms, `goto`, reference parameters and nine flags do not change it.
 
 ## Speech driver for the navigation (`nav/CSecDriver*`, 0x82f0000-0x830ffff)
-
 
 ## Navigation atlas, trail, terrain and gdb (`nav/`, 0x8ca0000-0x8caffff)
 
@@ -3216,8 +3179,6 @@ Differences are the number of instructions of the best draft that differ.
 
 ## XAC database (0x8cf0e00-0x8cf6100, `xac/`)
 
-- Parked:
-
 ## Map graphics (0x8cf6300-0x8cfff00, `mapviewer/`)
 
 - Parked:
@@ -3259,7 +3220,6 @@ Differences are the number of instructions of the best draft that differ.
   (frame 44). Copy-initialised payloads, inline helpers by value and by reference, a split helper, a ternary and reference-bound temporaries
   were tried.
 
-
 - `CGPathStepperBase::setPath` (08d03dac), registers only. With standard flags the address of the second normal coordinate (8(r14)) stays
   in r4 for the whole function where the original forms it at each use; `-fno-caller-saves` fixes that and leaves r2/r3 and r4/r7 swapped
   in the point sums and the plain loop, plus the order of two stores after the scaling. The third parameter is the `CGPathBuffer` with
@@ -3268,7 +3228,6 @@ Differences are the number of instructions of the best draft that differ.
   length, the third middle point adds `points[i + 1]` first, and the sums for `points[0]` go through an int (`pointX += y.truncated()`).
   Tried: the coordinates as a struct, an array, copies and references, by-value helpers, the sums reversed, `const` parameters, a shared
   loop counter, `truncated()` with a local, all the scaling orders, twenty single flags.
-
 
   Draft `out/w/setPath_f.cc` of the t3/mmi-opus13 worktree: 13 lines, 0 without registers, 657 of 657. Also ruled out: 5 inline helpers,
   16 loop forms, 180 forms of the group for the middle points, all pairs of flags, the source of `m_points`, every `const`.
@@ -3355,7 +3314,6 @@ Differences are the number of instructions of the best draft that differ.
 - The bodies layout is wrong for `08da15dc` (event handler of the navigation device listener): the `case` blocks `08da168c..08da1748` are in
   no range.
 
-
 ## MOST subsystem (0x8dd0000-0x8dfffff, `nav/CGMOST*`, `nav/CHBMOST*`, `nav/CGDevice*`)
 
 Parked functions, each complete in logic; the number is the differing lines.
@@ -3382,7 +3340,6 @@ Parked functions, each complete in logic; the number is the differing lines.
   Closest shape since: a dead `if`/`else` on a variable used further down (`size`) between the two stores, and one `int zero` for all 32-bit stores. The
   16-bit zero then has its own register, but `add r10,r6` is a slot late and the second `m_viewport = 0` loads a zero of its own (7 lines). With `zero`
   there too, its range is 120 insns, 112 or less would keep r8. Not enough: 12 cheaper conditions, ternaries.
-
 
   Fourth round (draft `out/s/uc.cc` of the t3/mmi-opus10 worktree, 4 lines): in sched2 `add r10,r6` and the `m_178` store tie at priority 22; ours
   orders them through an output dependence on the `m_ec` store that the firmware does not have. Ruled out: an empty asm or `while (0)` at every place,
@@ -3455,9 +3412,7 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 -fno-strict-aliasing -fno-gcse -fno-rerun-cse-after-loop`, most of them with `-fno-builtin` too (copy the `cflags` line of `ndr/CSocketBase.cc`).
 `CLibSocket` (vtable `0992e9a0`) and `CLibResMgr` (`0992eca0`) implement `Ndr::CNdrConnection` of `ndr/CNdrConnection.h`.
 
-
 ## SQL client (0x8f5a000-0x8f5fe72, `hb/CHBDms*`)
-
 
 ## Literature application, SDS lists (0x8f16000-0x8f24000, `lwt/`)
 
@@ -3622,7 +3577,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## Tile geometry (0x9250000-0x9253fff, `isdb/`, `hydra/`)
 
-
 ## Map tiles (0x9254000-0x926ffff, `mapviewer/`)
 
 - `09259d64` (`dumpGraphicState`): about 95 of 333 lines, registers of the `CHBTrace::error` pointer and the loops' zero; the
@@ -3706,7 +3660,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   `first` as two ints, one `m_signs` reload before the three loops. Ruled out: strict aliasing and seven other flags.
 - Map viewer 0932....-0934.... (`mapviewer/`, `-Os` flags of the neighbouring files):
 
-
 ## Map renderers (0x92f0000-0x931ffff, `mapviewer/CGGR*`, `mapviewer/CG3DRenderer*`)
 
 - `CG2DRenderer::render` (`0931aa40`, draft `CG2DRenderer_render.cc`): 16 of 140 lines, only the order of the last call:
@@ -3744,7 +3697,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   way and direction on the stack (`cse_follow_jumps` + `gcse` CSE `i * 4` across `readWay`, spilling `state`). Also ruled out: `routeWays[i]` without `entry`, `i >= 0 && state != 2`, `do-while`, `-fno-strength-reduce`, `-fno-gcse`, `-fno-cse-follow-jumps`, `-frerun-cse-after-loop`, function-scope `way`/`direction`/`state`.
 - `093a23bc` (`findRoundabout`): about 237 lines (`out/gra_plot_all.c`): the address of the extreme points and the order of the max and min
   copies (`info.m_start.m_x > bottom` is confirmed in the firmware). Also ruled out: `right`/`bottom` before `left`/`top`, `>` instead of `<`, reordering `west`/`east`/`north`/`south` declarations.
-
 
 ## Navigation, sensors and the literature search (0x9350000-0x938ffff, `mapviewer/`, `nav/`, `lwt/`)
 
@@ -3818,7 +3770,6 @@ rotations, scales and every trace argument, of inline helpers for the tests and 
   corner is in r3 where the firmware has r4, and the bitmap pointer holds a register where the firmware spills it
   at 52. Tried without effect: declaration order, conditional expressions for the clipping, a separate header pointer,
   the order of the rounded ends.
-
 
 MOST IPC decoder (`src/MMI3GApplication/most/CHBIpcDecoder.cc`), two members left:
 
