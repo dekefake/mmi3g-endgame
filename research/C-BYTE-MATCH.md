@@ -16732,3 +16732,21 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
   range twice and the file grows by its size, although every function compares identical.
 - **A function at an address 2 mod 4 with a literal pool** cannot be an object of its own (its `.text` is aligned to 4): put it in
   one source with the functions before it, from a start that is 0 mod 4. A zero halfword instead of a `nop` ends that source.
+
+### GCC 2.95 `-O` without `-fcse-follow-jumps` (Gracenote, `src/gracenote`)
+
+Most near misses came from what one cse block can see. It ends at a label and at the end of a loop note.
+
+- **A member or a function address reloaded although its register still holds it**: a label stood between the two. Write the error exit as a guard
+  with a body (`if (bad) { error = X; break; }`) or as `if (ok) pos++; else return X;`, not as nested positive tests.
+- **The second parameter copied to its register before the first**: the first goes through a typed local set in a one-pass block
+  (`do { state = handle; } while (0);`, a handle macro).
+- **A zero (or 1) stored from a variable's register**: among registers with the same constant cse takes the variable whose last mention in the source is latest,
+  dead ones included, so `str = NULL;` after the loop makes `str` the one. In `r0` it is a variable that later lives in `r0` (a length returned by a call).
+- **An address loaded for its first uses and again into a callee-saved register ahead of the loop**: a pointer declared outside the loop
+  (`char *path = NULL;`). `combine_movables` merges equal addresses unless the register is also mentioned outside.
+- **Two variables with swapped registers**: read `used N times across M insns` in the `.lreg` dump; the priority is `log2(N) * N / M`. Writing a shared tail out in every arm,
+  `return error;` in one arm, or two variables for two uses of one name moves `N` without changing the code.
+- **An argument register preference (`r5` where ours takes `r4`)**: the variable is a different one from the one a later loop passes in `r4`.
+- **Two equal tails that ours merges**: one arm leaves with `break` to a `return 0;` of its own block, the other falls to the `return 0;` at the end of the function.
+- **A loop with its test at the top where the original repeats it at the bottom**: declare the loop's temporary inside the body.
