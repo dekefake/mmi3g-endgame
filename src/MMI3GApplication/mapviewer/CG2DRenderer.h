@@ -136,8 +136,15 @@ public:
     void finishRender() __asm__("FUN_093141d8");
     int render(CGGRTile *const *tiles, unsigned count, const CGGlobeCamera &camera, unsigned changes, int isForced, SGGlobeStyles *styles) __asm__("FUN_09319364");
     void renderChanges() __asm__("FUN_093187d8");
+    void scroll(const CScreenPoint &offset) __asm__("FUN_0931598c");
 
 private:
+    void scrollLeft(int step);
+    void scrollRight(int step);
+    void scrollUp(int step);
+    void scrollDown(int step);
+    void copyScrolled(const CScreenRect &area);
+    void waitForScrolling();
     void renderWithBuffer(const CG2DTransform &view, unsigned changes);
     void recreateBuffer();
     void collectTiles();
