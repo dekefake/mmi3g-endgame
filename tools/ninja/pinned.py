@@ -2,6 +2,8 @@ import os
 
 
 def unit_name(address, source):
+    if address.startswith("v_"):
+        return address
     return "c_new_" + os.path.splitext(os.path.basename(source))[0] if address == "00000000" else "c_" + address
 
 
