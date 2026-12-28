@@ -4548,6 +4548,7 @@ split src/MMI3GApplication/xaclib/xacParseHouse.c
 split src/MMI3GApplication/xaclib/xacMixSearch.c
 split src/MMI3GApplication/xaclib/xacViaLimit.c
 split src/MMI3GApplication/xaclib/xacVia.c
+split src/MMI3GApplication/xaclib/xacCheckVia.cc
 split src/MMI3GApplication/xaclib/xacAreaCodes.c
 split src/MMI3GApplication/xaclib/xacMixSelect.c
 split src/MMI3GApplication/xaclib/xacMix.c
@@ -11679,6 +11680,7 @@ split src/MMI3GApplication/mapviewer/CGDrawJob_execute.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnelSegment_isOnRoad.cc
 split src/MMI3GApplication/mapviewer/CG2DRenderer_newTilesArea.cc
 split src/MMI3GApplication/mapviewer/CG2DRenderer_renderTiles.cc
+split src/MMI3GApplication/mapviewer/CG2DRenderer_scroll.cc
 split src/MMI3GApplication/mapviewer/CG2DRenderer_render.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnel_addSegment.cc
 split src/MMI3GApplication/mapviewer/CG3DBrunnel_addStrips.cc
@@ -11732,6 +11734,8 @@ split src/MMI3GApplication/mapviewer/CGMapProjection_update.cc
 split src/MMI3GApplication/mapviewer/CGCityModelRendererBase_update.cc
 split src/MMI3GApplication/nav/gra_iz_intersection.cc
 split src/MMI3GApplication/nav/gra_plot_sides.c
+split src/MMI3GApplication/nav/gra_plot_collectWays.c
+split src/MMI3GApplication/nav/gra_plot_findRoundabout.c
 split src/MMI3GApplication/nav/gra_plot_extendWay.c
 split src/MMI3GApplication/nav/gra_plot_iz.c
 split src/MMI3GApplication/mapviewer/CG3DRenderer_texturedFaces.cc
