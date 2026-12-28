@@ -16063,3 +16063,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   appear. When `index + 4` is updated in place instead of in a register of its own, permute the statements at the end of the loop
   (`index += 4; source += isLow; isLow ^= 1;`) and write the last store through the index (`image[index + 3]`) instead of the pointer.
 - The same local in the same register in two `case` blocks: declare it once before the `switch`.
+- A `while` entered by a jump to a simple test at its bottom, with no copy of the test in front, has a label inside the test: an inline
+  comparison helper with a result variable. `int isOver = 1; if (width <= maximum) isOver = 0; return isOver;` also keeps the first block
+  of the body in place; `if (width > maximum) return 1; return 0;` moves it behind the test.

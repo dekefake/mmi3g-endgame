@@ -11840,3 +11840,4 @@ split src/MMI3GApplication/nav/CISPosResult_collect.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_stopMessage.cc
 split src/MMI3GApplication/navcore/acbs/directReads.c
 split src/MMI3GApplication/mapviewer/CGLetterImageCreator_blend.cc
+split src/MMI3GApplication/mapviewer/CGMapSignLabel_drawOverlay.cc
