@@ -9,13 +9,14 @@ typedef struct SMostTripText {
     char m_4[8];
     char m_text[32];
     int m_value;
+    int m_48[4];
 } SMostTripText;
 
 typedef struct SMostNewTrip {
     int m_0;
-    char m_options[692];
+    SMostGuidance m_guidance;
+    SMostAreas m_areas;
     SMostTripText m_text;
-    char m_744[16];
     int m_kind;
     int m_source;
     const char *m_name;
@@ -28,7 +29,11 @@ typedef struct SMostNewTrip {
     int m_target;
     int m_via;
     int m_selection;
-    char m_832[140];
+    int m_832;
+    int m_836;
+    char m_840[116];
+    int m_956[3];
+    int m_isLoaded;
 } SMostNewTrip;
 
 typedef struct SMostChunks {

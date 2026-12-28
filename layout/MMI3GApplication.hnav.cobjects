@@ -11055,6 +11055,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameManager_targets.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_tmc.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection_steps.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection_poi.cc
+split src/MMI3GApplication/mapviewer/CGMapNameCollection_dump.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_response.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_event.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_lookup.cc
@@ -11356,6 +11357,7 @@ split src/MMI3GApplication/nav/mostCountryChange.c
 split src/MMI3GApplication/nav/mmi_most_triggercmd.c
 split src/MMI3GApplication/nav/mmi_most_route_capabilities.c
 split src/MMI3GApplication/nav/mmi_most_new_trip.c
+split src/MMI3GApplication/nav/mmi_most_add_next_destination.cc
 split src/MMI3GApplication/nav/mostClearStations.c
 split src/MMI3GApplication/lwt/CLwtSpellSearch_add.cc
 split src/MMI3GApplication/nav/mmi_most_setposition.c
