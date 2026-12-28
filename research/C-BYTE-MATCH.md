@@ -16413,3 +16413,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   copy and test share a block. One caller variable for the argument (`inner`) of two far apart cases adds up its references.
 - **A zero in `r0` for a store at the top of the function, where ours takes `r2`**: a result code set to 0 ahead of it lends its register (`int error = 0; unsigned pending = 0;`), and its other
   assignments and the final `return error` give it `r0`. The early exits are folded and show nothing.
+- **A value copied into the result's register before it is shifted (`mov r3,r6; ...; shld r0,r6`), where ours shifts in place**: the result overlaps another value of the block. A member that is
+  changed and used in one go (`bits -= n; val = cur >> bits;`) may be used first and changed after: `r = (cur >> (bits - n + 32) | val) & mask[n]; bits = bits - n + 32;`. cse makes one value of
+  the two differences, but its store now ends its life behind the result (`nv_bits_get.cc`, 13 to 0 after 250,000 forms with the update first).
+- **A bound the firmware copies from another register (`mov r12,r6`) and ours loads twice or shares**: cse2 merges a constant gcse put back if its first load is in the same extended block. Set the
+  bound in a local ahead of an earlier join (`int lo = -1024;` before the clip above); only constants that need a load are concerned.
