@@ -1,5 +1,5 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove */
-#include "dom_host.h"
+/* asmtree-cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
+#include "dom_object.h"
 
 typedef struct ViewNode {
     int unknown_0[4];
@@ -88,7 +88,7 @@ int dom_find_object(DomDocument *document, void *key)
     int object = 0;
     int node = nf_hash_find(document->index, key, 0);
     if (node)
-        object = NF_NODE(DomNode, &document->nodes, node)->next;
+        object = NF_NODE(DomNode, &document->nodes, node)->object;
     return object;
 }
 
@@ -211,7 +211,7 @@ int dom_is_option_factory(JsHeap *heap, int object)
     if (kind == 0x111 && !(host->flags & 1)) {
         if (owner_live(NF_NODE(DomOwner, &host->owners, owner)->flags)) {
             DomNode *node = NF_NODE(DomNode, &document->nodes, id);
-            if (node->type == 10 && node->extra == (int)d_09785ec8 && !node->unknown_20)
+            if (node->type == 10 && node->extra == (int)&nf_atoms[4] && !node->handler)
                 result = 1;
         }
     }

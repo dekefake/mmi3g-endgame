@@ -12062,3 +12062,8 @@ split src/MMI3GApplication/thunks/video.cc
 split src/MMI3GApplication/thunks/view.cc
 split src/MMI3GApplication/thunks/xac.cc
 split src/MMI3GApplication/netfront/dom_host.c
+split src/MMI3GApplication/netfront/dom_constructor.c
+split src/MMI3GApplication/netfront/dom_object.c
+split src/MMI3GApplication/netfront/dom_owner.c
+split src/MMI3GApplication/netfront/dom_task.c
+split src/MMI3GApplication/netfront/dom_timer.c
