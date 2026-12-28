@@ -1923,16 +1923,6 @@ they wait for a separate agent with a fresh approach.
   (37..63 fall through to `default: break;`, matching the jump table and placing `default:` after `case 34:`);
   writing `c->p.ref` before `register unsigned m __asm__("r11") = 0xffff0000; unsigned v = sp->shape & m; __asm__("" : "+r" (v));`
   matches `v` in `r2`, the `mov #1,r1` crossjump hoist, and `r10..r14` (`#3`, `0xffff0000`, `0x08080000`, `104`, `0x5c0`) without `__builtin_expect`.
-- Parked `park/nv_vp1_dec_b8.cc` (`CNvH264PredVP1::dec_b8`, 0x8250fe0, the 8x8 form of `dec_b`; 22 of 608 halfwords, no asm).
-  Levers: the chroma header reuses `c` instead of a second pointer, `fl` and the first header byte go through a struct
-  (their stores then don't order each other). Left: in the 8x8 loop the `k >> 1` temporary and the
-  `<< 3` count swap r1 and r2 (the count's reload register would have to be the temporary's), which also moves its last
-  shift; in the chroma loop `i` and the `dc` giv swap r11 and r12 (priorities 657 against 699). Ruled out: every order and
-  split of `x`, `y` and the header bytes, `x`/`y`/`k` shared by both loops, forms of the chroma index expressions,
-  orders of `q` and `bx`, a function-scope or unsigned `i` (23), `j = c * 4`, a `dc` pointer, `!= 4`, pairs of expects.
-  `i` has the low priority because `update_equiv_regs` doubles the live length of a variable whose first set is a constant (93 to 186 insns). `i`
-  shared with `x`, `bx` or `z` of the first loop leaves only constant sets after combine (22), with `(k & 1) * 8` kept in it 101. Swapped arms and
-  a search over the header statements and the counter's variable (4000) stay at 22.
 - Parked `park/nv_vp1_dec_x.cc` (`dec_x`, 0x82517a0, packs the 28/36-byte luma and chroma descriptors and the residual
   blocks; 81 of 1360 halfwords, no asm). Levers: `int w`, `h` and `f92` (their loads must not conflict with the `short`
   stores), `dec_b`'s flat `dc[8]`, `qp[3]` and its `if (mb->dc[i])` arm order, `put4` offsets as their own local, `q->fl = 3`

@@ -16220,3 +16220,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   of two variants. One pseudo placed differently far down (a near-tie in priority, here two pseudos with 3 references) changes the spill set for the whole
   function. `__builtin_expect` on the `if` around one of the two settles it (520 to 0).
 - `buf[r->put++] = v` as `unsigned int *b = r->buf; b[r->put++] = v;` gives `r0` to the index. A loop that is entered by a `goto` into its middle has no invariants hoisted.
+- **The counter of a second loop swapped with a strength-reduced pointer**: the original reuses one function-level counter for both loops, which doubles its
+  references (`nv_vp1_dec_b8.cc`, 10 to 0 with `int k` for both).
+- **Two shift counts swapped, everything else equal**: the renamer serves the last computed one first, so the shifts were computed in the other order. Move one into the
+  store that uses it (`hdr->a = ((3 - k) << 4) | 3;` behind the other shift) and let `sched2` move it back up.
