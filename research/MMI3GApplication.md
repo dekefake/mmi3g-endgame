@@ -2888,13 +2888,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Navigation application state machines (0x814-0x817)
 
-- Parked: `08149938` (`CGNavAppLISM::processEvent`, 4630 bytes): four lines, all in the load of `IsExtendableByTown` and its
-  state: the firmware keeps the proxy in r2, offset 5116 in r0 and 5480 in r1. A proxy variable shared with the
-  `getLI_ValidCharacters` or `getLI_Data` branch makes the proxy global: right size, r2 and r0 right, but 5480 lands in r0.
-  The house number loop needs `first = last = 0`, the header an `operator!=` as `(*this == other) ^ 1` and
-  `getETC_CountryAbbreviation` a plain `int` read of the state. Ruled out: getter forms (value, reference, pointer first,
-  copied state, 38), dead conditionals and `while (0)` at each statement and inside the getter, the shared proxy with every
-  other call and with 30 getter forms.
 
 ## Navigation core services (0x81e0000-0x81fffff, `nav/CSNC*Impl*`, `nav/CNav*From*`)
 
