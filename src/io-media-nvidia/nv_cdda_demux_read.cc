@@ -21,8 +21,8 @@ void cdx_trace_tcf(void) __asm__("FUN_081a46e0");
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 
 extern const char s_assert[] __asm__("nv_fsr_open_assert");
-extern const char s_m_pt[] __asm__("s_082b9b28");
-extern const char s_nvptr_h[] __asm__("s_082b9b30");
+extern const char s_m_pt[] __asm__("nv_cdda_demux_cont_ptr_expr");
+extern const char s_nvptr_h[] __asm__("nv_cdda_demux_cont_ptr_file");
 extern const char nv_cdda_demux_read_func[] = "ProcessPlayState";
 extern const char nv_cdda_demux_read_cdx_reading[] = "%s: Reading data from %u\n";
 extern const char nv_cdda_demux_read_cdx_no_bytes[] = "%s: No playable bytes at %u, ending!\n";

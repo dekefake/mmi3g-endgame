@@ -6,9 +6,9 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #define __gthread_active_p(x) fr_gthr_##x()
 #include <string>
 
-extern const char nv_rc_expr[] __asm__("s_082b8d34");
-extern const char nv_rc_fmt[] __asm__("s_082b8d58");
-extern const char nv_rc_file[] __asm__("s_082b8d78");
+extern const char nv_rc_expr[] __asm__("nvdec_base_open_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nvdec_base_open_assert_fmt");
+extern const char nv_rc_file[] __asm__("nvdec_base_open_rc_file");
 
 #include "dsp_media_audio_base.h"
 

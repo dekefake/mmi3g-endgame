@@ -2,7 +2,7 @@
 /* asmtree-syms: __fpscr_values=0x0837a6b4 __fixsfdi=0x08045804 __udivsi3_i4=0x0804548c __divdi3_i4=0x08045630 */
 static inline bool NV_FAILED(int r) { return r < 0; }
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 struct NvBuf;
 struct NvBufVt {

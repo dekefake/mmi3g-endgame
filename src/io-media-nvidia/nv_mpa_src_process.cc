@@ -6,9 +6,9 @@ void *memcpy(void *d, const void *s, unsigned n);
 }
 
 extern const char s_assert[] __asm__("nv_mpa_src_process_assert");
-extern const char s_m_pt[] __asm__("s_082af1f4");
-extern const char s_nvptr_h[] __asm__("s_082af1fc");
-extern const char s_not_m_pt[] __asm__("s_082af214");
+extern const char s_m_pt[] __asm__("nv_mpa_src_id3_ptr_expr");
+extern const char s_nvptr_h[] __asm__("nv_mpa_src_id3_ptr_file");
+extern const char s_not_m_pt[] __asm__("nv_mpa_src_id3_ptr_null_expr");
 #define NV_STDERR ((void *)0x08380678)
 
 static inline bool NV_FAILED(int r) { return r < 0; }

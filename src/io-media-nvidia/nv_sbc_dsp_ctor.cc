@@ -1,5 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 #include "media_audio_base.h"
+extern const char nv_sbc_dsp_ctor_rc_expr_[] = "__INvRefCountIMPL_m_ulRefCount == 0";
+extern const char nv_sbc_dsp_ctor_assert_fmt_[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_sbc_dsp_ctor_rc_file_[] = "common/include/NvRefCountImpl.h";
 
 struct CMediaAudioSbcDsp : CDspMediaAudioBase {
     CMediaAudioSbcDsp();

@@ -19,7 +19,7 @@ extern char nv_trace_guard __asm__("nv_trace_guard");
 void nv_trace_tcf(void) __asm__("FUN_080a0d20");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 struct nv_place {
 };

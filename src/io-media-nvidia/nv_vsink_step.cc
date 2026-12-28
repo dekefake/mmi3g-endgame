@@ -95,7 +95,7 @@ struct NvVsMedia {
     int step() __asm__("FUN_080e1300");
 };
 
-extern const unsigned nv_no_done __asm__("d_082b5314");
+extern const unsigned nv_no_done __asm__("nv_thread_prio_default");
 
 int nv_vs_cmd_get(void *q, NvVsMsg *m, int timeout) __asm__("FUN_080e2300");
 int nv_vs_in_peek(void *q, NvVsBuf **b) __asm__("FUN_080e2400");

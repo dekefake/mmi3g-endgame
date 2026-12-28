@@ -45,7 +45,7 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const unsigned long dsp_usage_sizes[] __asm__("d_082a6974");
+extern const unsigned long dsp_usage_sizes[] __asm__("dsp_usage_sizes");
 
 struct dsp_usage {
     int x0;

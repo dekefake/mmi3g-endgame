@@ -1,5 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
 /* asmtree-syms: _ZNSs6assignEPKcj=0x08044fe8 _ZNSs4_Rep11_S_terminalE=0x08380540 strlen=0x08045d20 _Znaj=0x08044fdc atexit=0x08045b1c */
+extern "C" int pthread_create(...);
+extern const char nv_vqueue_reconfigure_rc_file[] = "common/include/NvRefCountImpl.h";
+extern int (*const nv_vqueue_reconfigure_gthread_ptr)(...) = pthread_create;
 extern "C" unsigned strlen(const char *s);
 extern "C" int atexit(void (*f)(void));
 

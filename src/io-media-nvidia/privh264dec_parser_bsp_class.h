@@ -5,6 +5,7 @@
 #include "class_scopes.h"
 
 struct CPrivh264decParserBSP {
+    int state[1];
 };
 
 #endif

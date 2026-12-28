@@ -87,10 +87,10 @@ extern const char str_wms[] __asm__("a2dp_set_device_wms");
 extern const char nvaudio_attach_input_attach_input[] = "<attach_input>";
 extern const char nvaudio_attach_input_fmt_attaching[] = "%.8s  (( %d )) IO-MEDIA-NVIDIA nvaudio attaching %lld to %s\n";
 extern const char nvaudio_attach_input_file[] = "file:";
-extern const char str_empty[] __asm__("s_0829ab04");
-extern const char msg_set_gapless[] __asm__("s_0829ab08");
-extern const char msg_clear_gapless[] __asm__("s_0829ab20");
-extern const char fmt_speed[] __asm__("s_0829ab38");
+extern const char str_empty[] __asm__("wms_bt_rate_empty");
+extern const char msg_set_gapless[] __asm__("wms_bt_rate_setting_gapless_mode");
+extern const char msg_clear_gapless[] __asm__("wms_bt_rate_clearing_gapless_mode");
+extern const char fmt_speed[] __asm__("wms_bt_rate_graph_speed_set_to");
 
 int nv_lock(void *m, const char *name, const char *file, int line) __asm__("FUN_08062710");
 int nv_unlock(void *m, const char *name) __asm__("FUN_08062830");

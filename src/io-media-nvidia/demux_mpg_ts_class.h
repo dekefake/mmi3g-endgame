@@ -16,7 +16,7 @@ struct CDemuxMpgTs : CDemuxBase, private INvTransportParserCallback, private CBu
     virtual void Seek() __asm__("FUN_080e95c0");
     virtual void SrcOne() __asm__("FUN_080e9760");
     virtual void GetInfo() __asm__("FUN_080e9780");
-    virtual void Process() __asm__("FUN_080e97e0");
+    virtual void SrcStep() __asm__("FUN_080e97e0");
     virtual void SrcZero() __asm__("FUN_080e99e0");
     virtual void SrcRelease() __asm__("FUN_080e9a20");
     virtual void AdecPost() __asm__("FUN_080e9a60");

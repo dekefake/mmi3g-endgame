@@ -6,20 +6,20 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #define __gthread_active_p(x) fr_gthr_##x()
 #include <string>
 
-extern const char nv_rc_expr[] __asm__("s_082b8fec");
-extern const char nv_rc_fmt[] __asm__("s_082b9010");
-extern const char nv_rc_file[] __asm__("s_082b9030");
+extern const char nv_rc_expr[] __asm__("nv_dsp_enc_audio_base_open_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_dsp_enc_audio_base_open_assert_fmt");
+extern const char nv_rc_file[] __asm__("nv_dsp_enc_audio_base_open_rc_file");
 
 #include "dsp_encode_audio_base.h"
 
-extern const char s_wait[] __asm__("s_082b9054");
-extern const char s_open[] __asm__("s_082b9064");
-extern const char s_close[] __asm__("s_082b906c");
-extern const char s_abort[] __asm__("s_082b9074");
+extern const char s_wait[] __asm__("nv_dsp_enc_audio_base_open_waitforcommand");
+extern const char s_open[] __asm__("nv_dsp_enc_audio_base_open_open");
+extern const char s_close[] __asm__("nv_dsp_enc_audio_base_open_close");
+extern const char s_abort[] __asm__("nv_dsp_enc_audio_base_open_abort");
 #define s_end ((const char *)0x082b907c)
-extern const char s_configure[] __asm__("s_082b9080");
-extern const char s_decode[] __asm__("s_082b908c");
-#define s_empty ((const char *)0x082b9094)
+extern const char s_configure[] __asm__("nv_dsp_enc_audio_base_open_configure");
+extern const char s_decode[] __asm__("nv_dsp_enc_audio_base_open_encode");
+extern const char s_empty[] __asm__("nv_dsp_enc_audio_base_open_empty");
 
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 

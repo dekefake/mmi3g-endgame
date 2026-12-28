@@ -16,7 +16,7 @@ struct CDemuxMpgPs : CDemuxBase, private CNvMpegPsParser::ICallback, private CBu
     virtual void SetSpeed() __asm__("FUN_080ebe40");
     virtual void SrcOne() __asm__("FUN_080eb960");
     virtual void GetInfo() __asm__("FUN_080eb9c0");
-    virtual void Process() __asm__("FUN_080ebb60");
+    virtual void SrcStep() __asm__("FUN_080ebb60");
     virtual void SrcZero() __asm__("FUN_080ebd80");
     virtual void SrcRelease() __asm__("FUN_080ebda0");
     virtual void AdecPost() __asm__("FUN_080ebde0");

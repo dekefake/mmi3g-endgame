@@ -18,7 +18,7 @@ struct CDemuxAsf : CDemuxBase, private CNvAsfParser::ICallback, private CBuffers
     virtual void SetSpeed() __asm__("FUN_080fd680");
     virtual void SrcOne() __asm__("FUN_080fb440");
     virtual void GetInfo() __asm__("FUN_080fb980");
-    virtual void Process() __asm__("FUN_080fddc0");
+    virtual void SrcStep() __asm__("FUN_080fddc0");
     virtual void SrcZero() __asm__("FUN_080feac0");
     virtual void SrcRelease() __asm__("FUN_080feae0");
     virtual void GRead() __asm__("FUN_080feb60");

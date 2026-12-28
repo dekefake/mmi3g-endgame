@@ -24,7 +24,7 @@ struct CDemuxBase : INvRefCountImpl, private CNvThread {
     virtual void SrcOne() = 0;
     virtual void GetInfo() = 0;
     virtual void ThreadWake() __asm__("FUN_080f7720");
-    virtual void Process() = 0;
+    virtual void SrcStep() = 0;
     virtual void SrcZero() __asm__("FUN_080f7740");
     virtual void SrcRelease() __asm__("FUN_080f7760");
     virtual void SrcProcess() __asm__("FUN_080f77c0");

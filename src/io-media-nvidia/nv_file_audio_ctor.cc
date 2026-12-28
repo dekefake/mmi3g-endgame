@@ -7,23 +7,23 @@ static inline int fa_gthr_() { return &pthread_create != 0; }
 #include <string>
 #include <stdio.h>
 
-extern const char nv_rc_expr[] __asm__("s_082a97b8");
-extern const char nv_rc_fmt[] __asm__("s_082a97dc");
-extern const char nv_rc_file[] __asm__("s_082a97fc");
+extern const char nv_rc_expr[] __asm__("nv_file_audio_open_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_file_audio_open_assert_fmt");
+extern const char nv_rc_file[] __asm__("nv_file_audio_open_rc_file");
 #include "nv_demux_base.h"
 #include "nv_file_audio_class.h"
 
-extern const char s_fa_name[] __asm__("s_082a9820");
-extern const char s_fa_open[] __asm__("s_082a9850");
-extern const char s_fa_close[] __asm__("s_082a9858");
-extern const char s_fa_set_audio_conf[] __asm__("s_082a9860");
-extern const char s_fa_configure[] __asm__("s_082a9870");
-extern const char s_fa_get_info[] __asm__("s_082a987c");
-extern const char s_fa_play_start[] __asm__("s_082a9884");
-extern const char s_fa_play_stop[] __asm__("s_082a9890");
-extern const char s_fa_set_speed[] __asm__("s_082a989c");
-extern const char s_fa_set_position[] __asm__("s_082a98a8");
-extern const char s_fa_wait[] __asm__("s_082a98b4");
+extern const char s_fa_name[] __asm__("nv_file_audio_open_fileaudio");
+extern const char s_fa_open[] __asm__("nv_file_audio_open_open");
+extern const char s_fa_close[] __asm__("nv_file_audio_open_close");
+extern const char s_fa_set_audio_conf[] __asm__("nv_file_audio_open_setaudioconf");
+extern const char s_fa_configure[] __asm__("nv_file_audio_open_configure");
+extern const char s_fa_get_info[] __asm__("nv_file_audio_open_getinfo");
+extern const char s_fa_play_start[] __asm__("nv_file_audio_open_playstart");
+extern const char s_fa_play_stop[] __asm__("nv_file_audio_open_playstop");
+extern const char s_fa_set_speed[] __asm__("nv_file_audio_open_setspeed");
+extern const char s_fa_set_position[] __asm__("nv_file_audio_open_setposition");
+extern const char s_fa_wait[] __asm__("nv_file_audio_open_waitforcommand");
 
 INvProfiler *nv_profiler() __asm__("FUN_080bde80");
 int NvAvSyncCreate(INvAvSync **p) __asm__("FUN_08179f40");

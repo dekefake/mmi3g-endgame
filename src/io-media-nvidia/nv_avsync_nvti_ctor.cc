@@ -7,6 +7,9 @@ extern const char nv_rc_expr[] __asm__("au_clock_ctor_nv_rc_expr");
 extern const char nv_rc_fmt[] __asm__("au_clock_ctor_nv_rc_fmt");
 extern const char nv_rc_file[] __asm__("au_clock_ctor_nv_rc_file");
 #include "au_clock_class.h"
+extern const char nv_avsync_nvti_ctor_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
+extern const char nv_avsync_nvti_ctor_assert_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_avsync_nvti_ctor_rc_file[] = "common/include/NvRefCountImpl.h";
 
 struct INvProfiler {
     virtual int Create(const char *name, int *id);

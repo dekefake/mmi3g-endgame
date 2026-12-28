@@ -21,8 +21,8 @@ void nv_cdda_trace_tcf(void) __asm__("FUN_0810d980");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
 extern const char s_m_pt[] __asm__("nv_cdda_open_m_pt");
-extern const char s_assert[] __asm__("s_082b0ec4");
-extern const char s_nvptr_h[] __asm__("s_082b0f14");
+extern const char s_assert[] __asm__("nv_cdda_open_assert_fmt");
+extern const char s_nvptr_h[] __asm__("nv_cdda_open_ptr_file");
 extern const char s_not_open[] __asm__("nv_cdda_play_not_opened");
 
 #define NV_STDERR ((void *)0x08380678)

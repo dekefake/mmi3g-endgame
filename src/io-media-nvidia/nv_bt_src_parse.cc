@@ -1,5 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c strlen=0x08045d20 strncmp=0x0804572c strchr=0x08045d50 strncpy=0x0804575c atoi=0x08045ca8 strcmp=0x08045a50 _ZNSs6assignEPKcj=0x08044fe8 */
+extern "C" int pthread_create(...);
+extern const char nv_bt_src_parse_rc_file[] = "common/include/NvRefCountImpl.h";
+extern int (*const nv_bt_src_parse_gthread_ptr)(...) = pthread_create;
 struct nv_trace {
     int x0;
     int x4;

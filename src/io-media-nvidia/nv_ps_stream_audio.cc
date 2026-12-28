@@ -1,5 +1,11 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c */
+extern const char nv_ps_stream_audio_empty[] = "";
+extern const char nv_ps_stream_audio_none[] = "-none- ";
+extern const char nv_ps_stream_audio_pes_end_of_stream[] = "PES end of stream (%lx) sample %lu (%ld bytes): pos %lu, pts %s%ld\n";
+extern const char nv_ps_stream_audio_es_sample_bytes_pos[] = "ES %d sample %lu (%ld bytes): pos %lu, time %ld ms\n";
+extern const char nv_ps_stream_audio_es_sample_bytes_pos_[] = "ES %d sample %lu (%ld bytes): pos %lu\n";
+extern const char nv_ps_stream_audio_nvmpegpsstreamparser_invalid_state[] = "NvMpegPsStreamParser: invalid state!\n";
 struct nv_trace {
     int x0;
     int x4;

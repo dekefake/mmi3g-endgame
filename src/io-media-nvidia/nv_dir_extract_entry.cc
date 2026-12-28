@@ -7,6 +7,9 @@ static inline int ge_gthr_() { return &pthread_create != 0; }
 #include <string>
 #include <dirent.h>
 #include <sys/stat.h>
+extern const char nv_dir_extract_entry_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
+extern const char nv_dir_extract_entry_assert_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_dir_extract_entry_rc_file[] = "common/include/NvRefCountImpl.h";
 
 typedef std::basic_string<unsigned short> ge_ustr;
 template<> void ge_ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();

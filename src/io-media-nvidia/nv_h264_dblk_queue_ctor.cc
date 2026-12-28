@@ -50,7 +50,7 @@ template <class T> hc_Queue<T>::~hc_Queue()
         delete[] buf;
 }
 
-extern int ge_q_tag __asm__("d_082b5314");
+extern int ge_q_tag __asm__("nv_thread_prio_default");
 
 struct ge_qitem {
     int a;

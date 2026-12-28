@@ -32,12 +32,12 @@ struct cam_pass {
 };
 
 extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
-extern const char fmt_path[] __asm__("s_0829d8b8");
-extern const char msg_ifo_open[] __asm__("s_0829d8c0");
-extern const char msg_ifo_region[] __asm__("s_0829d8ec");
-extern const char msg_ifo_close[] __asm__("s_0829d924");
-extern const char msg_ifo_no_region[] __asm__("s_0829d950");
-extern const char msg_ifo_missing[] __asm__("s_0829d970");
+extern const char fmt_path[] __asm__("discplayer_nav_check_text");
+extern const char msg_ifo_open[] __asm__("discplayer_nav_check_open_get_region_fd");
+extern const char msg_ifo_region[] __asm__("discplayer_nav_check_region_detected_ifo_source");
+extern const char msg_ifo_close[] __asm__("discplayer_nav_check_close_get_region_fd");
+extern const char msg_ifo_no_region[] __asm__("discplayer_nav_check_could_not_detect_region");
+extern const char msg_ifo_missing[] __asm__("discplayer_nav_check_get_region_unable_to");
 extern const char *ifo_files[] __asm__("ifo_files");
 
 extern "C" {

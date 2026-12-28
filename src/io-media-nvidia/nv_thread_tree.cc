@@ -8,7 +8,8 @@ struct INvThreading {
     const void *vt;
 };
 
-extern char d_082b5456[];
+__asm__(".set nv_threading_vtable, _ZTV12INvThreading + 8");
+extern char nv_threading_vtable[];
 
 typedef std::pair<const int, NvThreadInfo *> nv_thread_pair;
 typedef std::_Rb_tree<int, nv_thread_pair, std::_Select1st<nv_thread_pair>, std::less<int>, std::allocator<nv_thread_pair> > nv_thread_tree_base;
@@ -153,13 +154,13 @@ std::pair<nv_thread_tree::iterator, bool> nv_thread_tree::insert_one(const value
 void inv_threading_dtor(INvThreading *t) __asm__("FUN_08164c20");
 void inv_threading_dtor(INvThreading *t)
 {
-    t->vt = d_082b5456 + 10;
+    t->vt = nv_threading_vtable;
 }
 
 void inv_threading_delete(INvThreading *t) __asm__("FUN_08164c40");
 void inv_threading_delete(INvThreading *t)
 {
-    t->vt = d_082b5456 + 10;
+    t->vt = nv_threading_vtable;
     operator delete(t);
 }
 

@@ -4,7 +4,7 @@ extern "C" int fprintf(void *f, const char *fmt, ...);
 
 extern const char s_fmt[] __asm__("nv_threading_classes_fmt");
 extern const char s_file[] __asm__("nv_threading_classes_file");
-extern unsigned nv_invalid_handle __asm__("d_082b5314");
+extern unsigned nv_invalid_handle __asm__("nv_thread_prio_default");
 
 #define NV_STDERR ((void *)0x08380678)
 #define NV_ASSERT(c, s, l) ((c) || (fprintf(NV_STDERR, s_fmt, s_file, l, s) && --*(volatile int *)0))

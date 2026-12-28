@@ -17,7 +17,7 @@ struct CDemuxAvi : CDemuxBase, private CNvAviParser::ICallback, private CBuffers
     virtual void SetSpeed() __asm__("FUN_080f8ba0");
     virtual void SrcOne() __asm__("FUN_080f88e0");
     virtual void GetInfo() __asm__("FUN_080f89c0");
-    virtual void Process() __asm__("FUN_080f8d20");
+    virtual void SrcStep() __asm__("FUN_080f8d20");
     virtual void SrcZero() __asm__("FUN_080f9160");
     virtual void SrcRelease() __asm__("FUN_080f9180");
     virtual void AdecPost() __asm__("FUN_080f91c0");

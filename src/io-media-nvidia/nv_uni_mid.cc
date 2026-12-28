@@ -28,7 +28,7 @@ nv_uni nv_uni::Mid(unsigned pos, unsigned n) const
 }
 
 __asm__(".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
-        ".set _ZNSbItSt11char_traitsItESaItEE4_Rep11_S_terminalE, 0x082a6f60\n"
+        ".set _ZNSbItSt11char_traitsItESaItEE4_Rep11_S_terminalE, ustr_term\n"
         ".set _ZNSbItSt11char_traitsItESaItEEC1ERKS2_jj, FUN_080bb1c0\n"
         ".set _ZN6nv_uniC1EPKti, FUN_080b6640\n"
         ".global FUN_080ba5c0\n.set FUN_080ba5c0, _ZNK6nv_uni3MidEjj");

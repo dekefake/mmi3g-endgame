@@ -4,7 +4,7 @@
 
 int fo_c_d40(char *p) __asm__("FUN_08193d40");
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 struct fo_rd {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();

@@ -73,8 +73,8 @@ struct NvBuf {
 
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern const char s_assert[] __asm__("nv_asf_src_start_nv_ptr_fmt");
-extern const char s_m_pt[] __asm__("s_082b0578");
-extern const char s_nvptr_h[] __asm__("s_082b0580");
+extern const char s_m_pt[] __asm__("nv_asf_src_metadata_ptr_expr");
+extern const char s_nvptr_h[] __asm__("nv_asf_src_metadata_ptr_file");
 template <class T> struct NvPtr {
     T *m_pT;
     T *get() { return m_pT; }
@@ -110,7 +110,7 @@ struct CNvAsfParser {
     int Process() __asm__("FUN_08117580");
 };
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 static inline float nv_abs(float f) { return f < 0.0 ? -f : f; }
 

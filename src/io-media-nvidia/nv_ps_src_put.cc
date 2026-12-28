@@ -4,8 +4,8 @@ extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 }
 extern const char s_assert[] __asm__("nv_ps_src_get_assert");
-extern const char s_nvptr_h[] __asm__("s_082aeb70");
-extern const char s_m_pt[] __asm__("s_082aeb88");
+extern const char s_nvptr_h[] __asm__("nv_es_src_read_ptr_file");
+extern const char s_m_pt[] __asm__("nv_es_src_read_ptr_expr");
 #define NV_STDERR ((void *)0x08380678)
 
 static inline bool NV_FAILED(int r) { return r < 0; }

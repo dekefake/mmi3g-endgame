@@ -7,7 +7,7 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #include <string>
 #include "dsp_media_video_base.h"
 
-#define s_empty ((const char *)0x082aa928)
+extern const char s_empty[] __asm__("nvvid_base_open_empty");
 
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 

@@ -39,7 +39,7 @@ extern const char nv_cdda_demux_cont_cdx_setcont[] = "SetContinuousPlay";
 extern const char nv_cdda_demux_cont_cdx_clearing[] = "%s: Clearing track boundaries\n";
 extern const char nv_cdda_demux_cont_cdx_setting[] = "%s: Setting track %u boundaries to %u, %u\n";
 extern const char nv_cdda_demux_cont_cdx_notconf[] = "*** CddaDemux: Not configured!\n";
-extern const char s_cdx_range[] __asm__("s_082b9b08");
+extern const char s_cdx_range[] __asm__("nv_cdda_demux_cont_vector_access_out_of");
 
 typedef std::vector<unsigned int> cdx_vec4;
 

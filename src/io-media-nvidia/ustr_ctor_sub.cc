@@ -5,6 +5,7 @@
 static inline int nv_gthr_() { return &pthread_create != 0; }
 #define __gthread_active_p(x) nv_gthr_##x()
 #include <string>
+extern const char ustr_ctor_sub_basic_string_m_replace[] = "basic_string::_M_replace";
 
 typedef std::basic_string<unsigned short> ustr;
 extern const char ustr_ctor_sub_check[] = "basic_string::_M_check";

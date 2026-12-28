@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <pthread.h>
+extern const int nv_thread_prio_default = 0;
 
 
 #define NV_ASSERT(c, s, l) ((c) || (fprintf(stderr, "%s:%d: NV_ASSERT failed: %s\n", "platform/NvThreading/Qnx/NvThreadingQnx.cpp", l, s) && --*(volatile int *)0))

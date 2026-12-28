@@ -133,7 +133,7 @@ int pq_get(PtrQueue *q, void **v, int timeout) __asm__("FUN_0812b1c0");
 int fq_put(FrameQueue *q, const HdMsg *v, int timeout) __asm__("FUN_0812b2a0");
 int fq_get(FrameQueue *q, HdMsg *v, int timeout) __asm__("FUN_0812b380");
 NvSignal *nv_signal_get(void) __asm__("FUN_08162ee0");
-extern int nv_no_done __asm__("d_082b5314");
+extern int nv_no_done __asm__("nv_thread_prio_default");
 void h264dec_dtor(char *p) __asm__("FUN_0812a460");
 void h264dec_ddtor(char *p) __asm__("FUN_0812a6e0");
 

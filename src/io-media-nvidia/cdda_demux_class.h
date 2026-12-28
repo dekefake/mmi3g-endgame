@@ -16,7 +16,7 @@ struct CCddaDemux : CDemuxBase, private CBuffersFixed::ICallback {
     virtual void SetSpeed() __asm__("FUN_081a3d20");
     virtual void SrcOne() __asm__("FUN_081a54c0");
     virtual void GetInfo() __asm__("FUN_081a3e80");
-    virtual void Process() __asm__("FUN_081a3f80");
+    virtual void SrcStep() __asm__("FUN_081a3f80");
     virtual void SrcZero() __asm__("FUN_081a4640");
     virtual void SrcRelease() __asm__("FUN_081a4680");
     virtual void Virtual22() __asm__("FUN_081a2f20");

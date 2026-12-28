@@ -1,0 +1,47 @@
+/* asmtree-cflags: -gcc=q3.3 -O2 */
+__asm__(".set _ZTv0_n100_N9CUopAudio3M22Ev, FUN_0828fea0");
+__asm__(".set _ZTv0_n104_N9CUopAudio3M23Ev, FUN_0828fec0");
+__asm__(".set _ZTv0_n108_N9CUopAudio3M24Ev, FUN_0828fee0");
+__asm__(".set _ZTv0_n112_N9CUopAudio3M25Ev, FUN_0828ff00");
+__asm__(".set _ZTv0_n116_N9CUopAudio3M26Ev, FUN_0828ff20");
+__asm__(".set _ZTv0_n120_N9CUopAudio3M27Ev, FUN_0828ff40");
+__asm__(".set _ZTv0_n124_N9CUopAudio3M28Ev, FUN_0828ff60");
+__asm__(".set _ZTv0_n128_N9CUopAudio3M29Ev, FUN_0828ff80");
+__asm__(".set _ZTv0_n12_N9CUopAudio2M0Ev, FUN_0828fc40");
+__asm__(".set _ZTv0_n16_N9CUopAudio2M1Ev, FUN_0828fc60");
+__asm__(".set _ZTv0_n20_N9CUopAudio2M2Ev, FUN_0828fc80");
+__asm__(".set _ZTv0_n212_N9CUopAudio3M50Ev, FUN_0828ffa0");
+__asm__(".set _ZTv0_n216_N9CUopAudio3M51Ev, FUN_0828ffc0");
+__asm__(".set _ZTv0_n220_N9CUopAudio3M52Ev, FUN_0828ffe0");
+__asm__(".set _ZTv0_n224_N9CUopAudio3M53Ev, FUN_08290000");
+__asm__(".set _ZTv0_n228_N9CUopAudio3M54Ev, FUN_08290020");
+__asm__(".set _ZTv0_n232_N9CUopAudio3M55Ev, FUN_08290040");
+__asm__(".set _ZTv0_n236_N9CUopAudio3M56Ev, FUN_08290060");
+__asm__(".set _ZTv0_n240_N9CUopAudio3M57Ev, FUN_08290080");
+__asm__(".set _ZTv0_n244_N9CUopAudio3M58Ev, FUN_082900a0");
+__asm__(".set _ZTv0_n248_N9CUopAudio3M59Ev, FUN_082900c0");
+__asm__(".set _ZTv0_n24_N9CUopAudio2M3Ev, FUN_0828fca0");
+__asm__(".set _ZTv0_n252_N9CUopAudio3M60Ev, FUN_082900e0");
+__asm__(".set _ZTv0_n256_N9CUopAudio3M61Ev, FUN_08290100");
+__asm__(".set _ZTv0_n260_N9CUopAudio3M62Ev, FUN_08290120");
+__asm__(".set _ZTv0_n264_N9CUopAudio3M63Ev, FUN_08290140");
+__asm__(".set _ZTv0_n268_N9CUopAudio3M64Ev, FUN_08290160");
+__asm__(".set _ZTv0_n272_N9CUopAudio3M65Ev, FUN_08290180");
+__asm__(".set _ZTv0_n40_N9CUopAudio2M7Ev, FUN_0828fcc0");
+__asm__(".set _ZTv0_n44_N9CUopAudio2M8Ev, FUN_0828fce0");
+__asm__(".set _ZTv0_n48_N9CUopAudio2M9Ev, FUN_0828fd00");
+__asm__(".set _ZTv0_n52_N9CUopAudio3M10Ev, FUN_0828fd20");
+__asm__(".set _ZTv0_n56_N9CUopAudio3M11Ev, FUN_0828fd40");
+__asm__(".set _ZTv0_n60_N9CUopAudio3M12Ev, FUN_0828fd60");
+__asm__(".set _ZTv0_n64_N9CUopAudio3M13Ev, FUN_0828fd80");
+__asm__(".set _ZTv0_n68_N9CUopAudio3M14Ev, FUN_0828fda0");
+__asm__(".set _ZTv0_n72_N9CUopAudio3M15Ev, FUN_0828fdc0");
+__asm__(".set _ZTv0_n76_N9CUopAudio3M16Ev, FUN_0828fde0");
+__asm__(".set _ZTv0_n80_N9CUopAudio3M17Ev, FUN_0828fe00");
+__asm__(".set _ZTv0_n84_N9CUopAudio3M18Ev, FUN_0828fe20");
+__asm__(".set _ZTv0_n88_N9CUopAudio3M19Ev, FUN_0828fe40");
+__asm__(".set _ZTv0_n92_N9CUopAudio3M20Ev, FUN_0828fe60");
+__asm__(".set _ZTv0_n96_N9CUopAudio3M21Ev, FUN_0828fe80");
+
+#pragma implementation "uop_audio_class.h"
+#include "uop_audio_class.h"

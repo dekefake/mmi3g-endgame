@@ -17,7 +17,7 @@ struct CDemuxMp4 : CDemuxBase, private CNv3gpParser::ICallback, private CBuffers
     virtual void SetSpeed() __asm__("FUN_080edca0");
     virtual void SrcOne() __asm__("FUN_080eda40");
     virtual void GetInfo() __asm__("FUN_080edb60");
-    virtual void Process() __asm__("FUN_080edde0");
+    virtual void SrcStep() __asm__("FUN_080edde0");
     virtual void SrcZero() __asm__("FUN_080ee620");
     virtual void SrcRelease() __asm__("FUN_080ee640");
     virtual void SrcReset() __asm__("FUN_080ee680");

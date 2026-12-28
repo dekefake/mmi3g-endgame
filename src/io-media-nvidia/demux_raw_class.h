@@ -20,7 +20,7 @@ struct CDemuxRaw : CDemuxBase, private CDisc::ICallback, private INvH264decCallb
     virtual void Seek() __asm__("FUN_080e6c40");
     virtual void SrcOne() __asm__("FUN_080e6ce0");
     virtual void GetInfo() __asm__("FUN_080e6d80");
-    virtual void Process() __asm__("FUN_080e6dc0");
+    virtual void SrcStep() __asm__("FUN_080e6dc0");
     virtual void Put() __asm__("FUN_080e6de0");
     virtual void VqStop() __asm__("FUN_080e6f00");
     virtual void VqFlush() __asm__("FUN_080e6f20");

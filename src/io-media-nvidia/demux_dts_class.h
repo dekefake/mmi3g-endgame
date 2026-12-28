@@ -15,7 +15,7 @@ struct CDemuxDts : CDemuxBase, private CBuffersHeap::ICallback {
     virtual void Seek() __asm__("FUN_080f2b80");
     virtual void SrcOne() __asm__("FUN_080f2b40");
     virtual void GetInfo() __asm__("FUN_080f2b60");
-    virtual void Process() __asm__("FUN_080f2c40");
+    virtual void SrcStep() __asm__("FUN_080f2c40");
     virtual void SrcZero() __asm__("FUN_080f30a0");
     virtual void SrcRelease() __asm__("FUN_080f30c0");
     virtual void AdecPost() __asm__("FUN_080f3100");

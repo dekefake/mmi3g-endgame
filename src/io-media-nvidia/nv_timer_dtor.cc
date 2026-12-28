@@ -7,7 +7,7 @@ extern const char s_fmt[] __asm__("nv_threading_classes_fmt");
 extern const char s_file[] __asm__("nv_threading_classes_file");
 extern const char s_mutex_destroy[] __asm__("nv_threading_classes_mutex_destroy");
 extern const char nv_timer_dtor_timer_destroy[] = "m_pThreading->TimerDestroy(&m_uHandle) == RESULT_OK";
-extern unsigned nv_invalid_handle __asm__("d_082b5314");
+extern unsigned nv_invalid_handle __asm__("nv_thread_prio_default");
 
 #define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, s_fmt, s_file, l, s) && --*(volatile int *)0))
 

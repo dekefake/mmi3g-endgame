@@ -1,10 +1,11 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: fprintf=0x0804557c __divdi3_i4=0x08045630 __movstr_i4_even=0x0804506c */
+extern const char nv_dmx_src_c_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 }
-extern const char s_m_pt[] __asm__("s_082b0238");
-extern const char s_nvptr_h[] __asm__("s_082b0240");
+extern const char s_m_pt[] __asm__("nv_asf_src_start_ptr_expr");
+extern const char s_nvptr_h[] __asm__("nv_asf_src_start_ptr_file");
 #define NV_STDERR ((void *)0x08380678)
 static inline bool NV_FAILED(int r) { return r < 0; }
 

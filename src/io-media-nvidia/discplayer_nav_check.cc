@@ -1,5 +1,12 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
 /* asmtree-syms: pthread_mutex_lock=0x08045c48 pthread_mutex_unlock=0x08045a5c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Resume=0x082958a0 _Unwind_SjLj_Unregister=0x082952a0 */
+extern const char discplayer_nav_check_hash[] = "#";
+extern const char discplayer_nav_check_text[] = "%s%s";
+extern const char discplayer_nav_check_open_get_region_fd[] = "%.8s  (( %d )) OPEN :: get_region fd %d\n";
+extern const char discplayer_nav_check_region_detected_ifo_source[] = "%.8s  (( %d )) region detected (IFO source)== %d (%0X)\n";
+extern const char discplayer_nav_check_close_get_region_fd[] = "%.8s  (( %d )) CLOSE :: get_region: fd %d\n";
+extern const char discplayer_nav_check_could_not_detect_region[] = "Could not detect region code";
+extern const char discplayer_nav_check_get_region_unable_to[] = "get_region: unable to find IFO or BUP files... failing";
 __asm__(".set _ZN7nv_syncC1Ev, FUN_080634b0\n.set _ZN7nv_syncD1Ev, FUN_08063508\n.set _ZN7nv_sync4waitEi, FUN_08077a20");
 __asm__(".set _ZN7NvQuad4C1Ev, FUN_08063008\n.set _ZN8OpenConfC1Ev, FUN_08113500");
 

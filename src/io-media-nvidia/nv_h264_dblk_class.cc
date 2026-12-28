@@ -10,7 +10,7 @@ __asm__(".set _ZN9CNvThread4StopEv, FUN_081680e0");
 __asm__(".set _ZN8CNvEventD1Ev, FUN_081659a0");
 __asm__(".set _ZN8ge_QueueD1Ev, FUN_081e9940");
 
-extern const char ge_name[] __asm__("s_082bb22c");
+extern const char ge_name[] __asm__("nv_navmain_ctor_ch264deblock");
 
 struct CNvThread {
     CNvThread(const char *name, int prio, int x);

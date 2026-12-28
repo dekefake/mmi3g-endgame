@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: fprintf=0x0804557c */
+extern const char nv_src_d_process_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 }

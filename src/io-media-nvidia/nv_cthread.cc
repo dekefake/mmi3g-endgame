@@ -8,7 +8,7 @@ extern const char s_mutex_acquire[] __asm__("nv_threading_classes_mutex_acquire"
 extern const char s_mutex_release[] __asm__("nv_threading_classes_mutex_release");
 extern const char s_false[] __asm__("nv_threading_classes_false");
 extern const char s_event_set[] __asm__("nv_threading_classes_event_set");
-extern unsigned nv_invalid_handle __asm__("d_082b5314");
+extern unsigned nv_invalid_handle __asm__("nv_thread_prio_default");
 
 #define NV_STDERR ((void *)0x08380678)
 #define NV_ASSERT(c, s, l) ((c) || (fprintf(NV_STDERR, s_fmt, s_file, l, s) && --*(volatile int *)0))

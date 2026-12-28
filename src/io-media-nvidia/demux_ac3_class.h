@@ -16,7 +16,7 @@ struct CDemuxAc3 : CDemuxBase, private CBuffersHeap::ICallback {
     virtual void SetSpeed() __asm__("FUN_08104580");
     virtual void SrcOne() __asm__("FUN_08104480");
     virtual void GetInfo() __asm__("FUN_081044a0");
-    virtual void Process() __asm__("FUN_081046e0");
+    virtual void SrcStep() __asm__("FUN_081046e0");
     virtual void SrcZero() __asm__("FUN_08104cc0");
     virtual void SrcRelease() __asm__("FUN_08104ce0");
     virtual void AdecPost() __asm__("FUN_08104d20");

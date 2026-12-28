@@ -1,5 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c */
+extern "C" int pthread_create(...);
+extern int (*const nv_desc_trace81_gthread_ptr)(...) = pthread_create;
 extern "C" int atexit(void (*f)(void));
 extern "C" void *_Znaj(unsigned int n);
 

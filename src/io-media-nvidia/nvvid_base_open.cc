@@ -2,6 +2,7 @@
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c _ZNSs4_Rep11_S_terminalE=0x08380540 _ZnwjRKSt9nothrow_t=0x08045d08 _ZdlPvRKSt9nothrow_t=0x08045c9c _ZSt7nothrow=0x083806d0 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZN21CNvDspDecoderInstanceC1EPv=0x08143a00 */
 #include <string>
 #include <new>
+extern const char nvvid_base_open_empty[] = "";
 
 struct fp_trace {
     int x0;

@@ -14,7 +14,7 @@ struct ge_sync_event {
     bool wait(int ms);
 };
 
-extern int ge_no_tag __asm__("d_082b5314");
+extern int ge_no_tag __asm__("nv_thread_prio_default");
 
 struct ge_item {
     long cmd;

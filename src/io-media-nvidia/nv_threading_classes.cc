@@ -15,7 +15,7 @@ extern const char nv_threading_classes_event_destroy[] = "m_pThreading->EventDes
 extern const char nv_threading_classes_false[] = "false";
 extern const char nv_threading_classes_event_set[] = "m_pThreading->EventSet(m_uHandle) == RESULT_OK";
 extern char vt_timer[] __asm__("_ZTV8CNvTimer");
-extern int nv_thread_prio __asm__("d_082b5314");
+extern int nv_thread_prio __asm__("nv_thread_prio_default");
 
 #define NV_STDERR ((void *)0x08380678)
 #define NV_ASSERT(c, s, l) ((c) || (fprintf(NV_STDERR, nv_threading_classes_fmt, nv_threading_classes_file, l, s) && --*(volatile int *)0))

@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CDemuxAc3D1Ev,_ZTv0_n20_N9CDemuxAc3D1Ev,_ZThn128_N9CDemuxAc3D1Ev,_ZThn8_N9CDemuxAc3D1Ev,_ZN9CDemuxAc3D0Ev,_ZTv0_n20_N9CDemuxAc3D0Ev,_ZThn128_N9CDemuxAc3D0Ev,_ZThn8_N9CDemuxAc3D0Ev,_ZThn128_N9CDemuxAc36NotifyEv -lsda=_ZN9CDemuxAc3D1Ev=d_0837c10c,_ZN9CDemuxAc3D0Ev=d_0837c11a */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char nv_rc_expr[] __asm__("s_082afae0");
+extern const char nv_rc_expr[] __asm__("nv_bt_src_parse_rc_expr");
 extern const char nv_rc_fmt[] __asm__("nv_bt_src_read_assert");
-extern const char nv_rc_file[] __asm__("s_082afb24");
+extern const char nv_rc_file[] __asm__("nv_bt_src_parse_rc_file");
 #include "nv_demux_base.h"
 
 struct NvBuf : INvRefCount {

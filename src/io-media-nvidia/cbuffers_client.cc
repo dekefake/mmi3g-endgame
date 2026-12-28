@@ -63,7 +63,7 @@ struct CBuffersFixed : CBuffers {
 };
 
 extern CNvQueueCallbackVt cnvqueuecallback_vt __asm__("vt_CBuffersCNvQueueCallback");
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 int cbuffers_init(CBuffers *p, unsigned esize) __asm__("FUN_08106380");
 int cbuffers_destroy(CBuffers *p) __asm__("FUN_081064e0");

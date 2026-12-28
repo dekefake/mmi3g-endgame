@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c fprintf=0x0804557c __divdi3=0x08045630 __divdi3_i4=0x08045630 __fpscr_values=0x0837a6b4 _ZN7NvEsPktC1Ev=0x08120bc0 */
+extern const char nv_es_src_read_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 int atexit(void (*fn)(void));

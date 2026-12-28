@@ -9,7 +9,7 @@ extern const char s_mutex_create[] __asm__("nv_threading_classes_mutex_create");
 extern const char s_mutex_destroy[] __asm__("nv_threading_classes_mutex_destroy");
 extern const char s_event_create[] __asm__("nv_threading_classes_event_create");
 extern const char s_event_destroy[] __asm__("nv_threading_classes_event_destroy");
-extern unsigned nv_invalid_handle __asm__("d_082b5314");
+extern unsigned nv_invalid_handle __asm__("nv_thread_prio_default");
 
 #define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, s_fmt, s_file, l, s) && --*(volatile int *)0))
 

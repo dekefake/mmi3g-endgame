@@ -17,15 +17,17 @@ struct INvH264decParser {
     virtual void F9() = 0;
     virtual void F10() = 0;
     virtual void GetInfo() = 0;
-    virtual ~INvH264decParser() = 0;
+    virtual void DemuxOpen() = 0;
+    virtual void DemuxClose() = 0;
+    virtual ~INvH264decParser();
 };
 
 struct CBtsReaderC {
-    int data[2];
+    int data[3];
 };
 
 struct CPrivParserC {
-    int data[8049];
+    int data[8050];
 };
 
 #endif

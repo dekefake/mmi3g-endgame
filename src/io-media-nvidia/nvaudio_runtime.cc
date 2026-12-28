@@ -1,4 +1,7 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+extern const char nvaudio_runtime_home_builder_cruisecontrol_bin[] = "/home/builder/cruisecontrol-bin/projects/mediaware_12.7/svn/lib/3rdparty/nmsdk/common/include/NvPtr.h";
+extern const char nvaudio_runtime_ptr_expr[] = "m_pT";
+extern const char nvaudio_runtime_ptr_null_expr[] = "!m_pT";
 struct dbg {
     char pad[0x38];
     int verbose;

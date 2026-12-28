@@ -47,7 +47,7 @@ struct fd_threading {
 };
 
 fd_threading *fd_threading_get(void) __asm__("FUN_08162ee0");
-extern unsigned fd_no_event __asm__("d_082b5314");
+extern unsigned fd_no_event __asm__("nv_thread_prio_default");
 
 struct fd_ctx {
     char pad0[0x4f04];

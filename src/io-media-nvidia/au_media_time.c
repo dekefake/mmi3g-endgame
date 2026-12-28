@@ -19,7 +19,7 @@ struct au_guard {
     int b;
 };
 
-extern const long long d_082a6a18 __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 void f_08165640(struct au_guard *g, void *lock) __asm__("FUN_08165640");
 void f_08165740(struct au_guard *g) __asm__("FUN_08165740");
 
@@ -31,7 +31,7 @@ long long f_080b2820(struct au_obj *const self, long long t)
     double rate;
 
     f_08165640(&g, self->lock);
-    if (t == d_082a6a18) {
+    if (t == nv_time_invalid) {
         f_08165740(&g);
         return 0;
     }

@@ -33,7 +33,7 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_cdx_range[] __asm__("s_082b9b08");
+extern const char s_cdx_range[] __asm__("nv_cdda_demux_cont_vector_access_out_of");
 extern const char s_cdx_notconf[] __asm__("nv_cdda_demux_cont_cdx_notconf");
 
 struct cdx_track {

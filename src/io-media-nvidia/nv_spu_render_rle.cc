@@ -14,7 +14,7 @@ unsigned char gr_len[256] = {
     4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
     4, 4, 4, 4, 4, 4
 };
-extern const unsigned char gr_fill[4] __asm__("d_082bb26c");
+extern const unsigned char gr_fill[4] __asm__("spu_fill_levels");
 
 struct gr_slots {
     char pad0[16];

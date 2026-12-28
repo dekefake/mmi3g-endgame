@@ -7,9 +7,9 @@ static inline int fa_gthr_() { return &pthread_create != 0; }
 #include <string>
 #include <stdio.h>
 
-extern const char nv_rc_expr[] __asm__("s_082a97b8");
-extern const char nv_rc_fmt[] __asm__("s_082a97dc");
-extern const char nv_rc_file[] __asm__("s_082a97fc");
+extern const char nv_rc_expr[] __asm__("nv_file_audio_open_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_file_audio_open_assert_fmt");
+extern const char nv_rc_file[] __asm__("nv_file_audio_open_rc_file");
 #include "nv_demux_base.h"
 #include "nv_file_audio_class.h"
 

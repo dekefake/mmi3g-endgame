@@ -141,7 +141,7 @@ struct NvCss {
     int Decrypt(unsigned char *buf) { return vt->decrypt(this, buf); }
 };
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 int nvdec_base_data(NvMedia *m, NvDataReq *r) __asm__("FUN_0818f560");
 NvStreamInfo *nvdec_stream_info(NvMedia *m) __asm__("FUN_080dfac0");

@@ -1,5 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 #include "media_video_dsp.h"
+extern const char nv_h264_vdsp_ctor_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
+extern const char nv_h264_vdsp_ctor_assert_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_h264_vdsp_ctor_rc_file[] = "common/include/NvRefCountImpl.h";
 
 struct CMediaVideoH264Dsp : CDspMediaVideoBase {
     CMediaVideoH264Dsp();

@@ -32,7 +32,8 @@ struct VtObj {
 };
 
 extern char vt_689c __asm__("vt_INvRefCount");
-extern char vt_0d10 __asm__("d_082b0d10");
+__asm__(".set nv_queue_callback_vtable, _ZTVN8CNvQueueIPN8CBuffers7CBufferELj1EE9ICallbackE + 8");
+extern char vt_0d10 __asm__("nv_queue_callback_vtable");
 extern char cbuffers_client_vt __asm__("vt_CBuffersClient");
 extern char cbuffers_fixed_vt __asm__("vt_CBuffersFixed");
 

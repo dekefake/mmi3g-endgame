@@ -69,7 +69,7 @@ struct CBuffers {
 };
 
 extern CBufferVt cbuffer_vt __asm__("vt_CBuffersCBuffer");
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 int q_init(CNvQueue *q) __asm__("FUN_08107940");
 int q_put(CNvQueue *q, CBuffer **b, int t) __asm__("FUN_081079e0");

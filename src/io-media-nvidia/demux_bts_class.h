@@ -15,7 +15,7 @@ struct CDemuxBts : CDemuxBase, private CBuffersFixed::ICallback {
     virtual void Seek() __asm__("FUN_080f5d00");
     virtual void SrcOne() __asm__("FUN_080f5cc0");
     virtual void GetInfo() __asm__("FUN_080f5ce0");
-    virtual void Process() __asm__("FUN_080f5d20");
+    virtual void SrcStep() __asm__("FUN_080f5d20");
     virtual void SrcZero() __asm__("FUN_080f6220");
     virtual void SrcRelease() __asm__("FUN_080f6240");
     virtual void AdecPost() __asm__("FUN_080f6280");

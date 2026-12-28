@@ -23,12 +23,12 @@ __asm__(".set __divdi3, FUN_08045630");
 void nv_ps_trace_tcf(void) __asm__("FUN_08128520");
 void nv_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 
-extern const char s_empty[] __asm__("s_082b25b4");
-extern const char s_none[] __asm__("s_082b25b8");
-extern const char s_pes_end[] __asm__("s_082b25c0");
-extern const char s_es_time[] __asm__("s_082b2604");
-extern const char s_es[] __asm__("s_082b2638");
-extern const char s_bad_state[] __asm__("s_082b2660");
+extern const char s_empty[] __asm__("nv_ps_stream_audio_empty");
+extern const char s_none[] __asm__("nv_ps_stream_audio_none");
+extern const char s_pes_end[] __asm__("nv_ps_stream_audio_pes_end_of_stream");
+extern const char s_es_time[] __asm__("nv_ps_stream_audio_es_sample_bytes_pos");
+extern const char s_es[] __asm__("nv_ps_stream_audio_es_sample_bytes_pos_");
+extern const char s_bad_state[] __asm__("nv_ps_stream_audio_nvmpegpsstreamparser_invalid_state");
 
 static inline struct nv_trace *nv_trace_get(void)
 {

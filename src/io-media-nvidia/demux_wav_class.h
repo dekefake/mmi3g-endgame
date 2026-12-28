@@ -16,7 +16,7 @@ struct CDemuxWav : CDemuxBase, private CBuffersFixed::ICallback {
     virtual void SetSpeed() __asm__("FUN_080e5160");
     virtual void SrcOne() __asm__("FUN_080e5040");
     virtual void GetInfo() __asm__("FUN_080e5060");
-    virtual void Process() __asm__("FUN_080e52e0");
+    virtual void SrcStep() __asm__("FUN_080e52e0");
     virtual void SrcZero() __asm__("FUN_080e5840");
     virtual void SrcRelease() __asm__("FUN_080e5860");
     virtual void AdecPost() __asm__("FUN_080e58a0");

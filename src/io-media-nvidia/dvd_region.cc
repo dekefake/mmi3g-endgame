@@ -1,5 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c memcpy=0x0804524c getenv=0x08045198 strcmp=0x08045a50 fprintf=0x0804557c */
+extern "C" int pthread_create(...);
+extern int (*const dvd_region_gthread_ptr)(...) = pthread_create;
 struct nv_trace {
     int x0;
     int x4;

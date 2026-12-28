@@ -27,7 +27,7 @@ struct CNvParse {
 
 struct CNvParseBuffer : CNvParse {
     virtual ~CNvParseBuffer();
-    virtual void Throw() __asm__("FUN_081824c0");
+    virtual void Throw14() __asm__("FUN_081824c0");
     virtual void Skip() __asm__("FUN_081824e0");
     virtual void FileWord() __asm__("FUN_08182640");
     virtual void Virtual17() __asm__("FUN_08182680");
@@ -38,7 +38,7 @@ struct CNvParseBuffer : CNvParse {
 struct CNvParseFile : CNvParse {
     struct ICallback;
     virtual ~CNvParseFile();
-    virtual void Throw() __asm__("FUN_08182bc0");
+    virtual void Throw14() __asm__("FUN_08182bc0");
     virtual void Skip() __asm__("FUN_08182c00");
     virtual void FileWord() __asm__("FUN_08182e60");
     virtual void Virtual17() __asm__("FUN_08182ea0");

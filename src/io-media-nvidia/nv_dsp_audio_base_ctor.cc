@@ -6,20 +6,20 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #define __gthread_active_p(x) fr_gthr_##x()
 #include <string>
 
-extern const char nv_rc_expr[] __asm__("s_082b8d34");
-extern const char nv_rc_fmt[] __asm__("s_082b8d58");
-extern const char nv_rc_file[] __asm__("s_082b8d78");
+extern const char nv_rc_expr[] __asm__("nvdec_base_open_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nvdec_base_open_assert_fmt");
+extern const char nv_rc_file[] __asm__("nvdec_base_open_rc_file");
 #include "dsp_media_audio_base.h"
 
-extern const char s_wait[] __asm__("s_082b8d9c");
-extern const char s_open[] __asm__("s_082b8dac");
-extern const char s_close[] __asm__("s_082b8db4");
-extern const char s_abort[] __asm__("s_082b8dbc");
+extern const char s_wait[] __asm__("nvdec_base_open_waitforcommand");
+extern const char s_open[] __asm__("nvdec_base_open_open");
+extern const char s_close[] __asm__("nvdec_base_open_close");
+extern const char s_abort[] __asm__("nvdec_base_open_abort");
 #define s_end ((const char *)0x082b8dc4)
-extern const char s_configure[] __asm__("s_082b8dc8");
-extern const char s_decode[] __asm__("s_082b8dd4");
-extern const char s_set_conf[] __asm__("s_082b8ddc");
-#define s_empty ((const char *)0x082b8dec)
+extern const char s_configure[] __asm__("nvdec_base_open_configure");
+extern const char s_decode[] __asm__("nvdec_base_open_decode");
+extern const char s_set_conf[] __asm__("nvdec_base_open_setaudioconf");
+extern const char s_empty[] __asm__("nvdec_base_open_empty");
 
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 

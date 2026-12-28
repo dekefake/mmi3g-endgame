@@ -1,9 +1,10 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -linkonce= */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 getenv=0x08045198 atoi=0x08045ca8 _ZdaPv=0x08045984 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char nv_rc_expr[] __asm__("s_082afae0");
+extern const char nv_rc_expr[] __asm__("nv_bt_src_parse_rc_expr");
 extern const char nv_rc_fmt[] __asm__("nv_bt_src_read_assert");
-extern const char nv_rc_file[] __asm__("s_082afb24");
+extern const char nv_rc_file[] __asm__("nv_bt_src_parse_rc_file");
 #include "nv_demux_base.h"
+extern const char demux_mp3_ctor_rc_file[] = "common/include/NvRefCountImpl.h";
 extern "C" char *getenv(const char *name);
 extern "C" int atoi(const char *s);
 void operator delete[](void *p) throw();
