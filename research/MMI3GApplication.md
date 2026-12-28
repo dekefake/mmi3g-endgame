@@ -3512,6 +3512,7 @@ Differences are the number of instructions of the best draft that differ.
   always-inline wrapper, a result variable, `goto done` and `do while` forms (105), a destructor that clobbers `r0`, asm, `while (0)` and dead `if`s
   at every place (925), 78 flag variants.
   The result pseudo has to be kept out of `r0`; no source form found that does it.
+  Also ruled out: the result pinned to `r2` (set at each return, or from an always-inline body), a zero only combine sees added to it. Draft `out/keep/08cd6ac8.cc` of t3/mmi-opus17.
 
 ## Navigation device controller (0x8d70000-0x8d9ffff, `nav/CGNavDev*`)
 
