@@ -3134,11 +3134,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   column `m_type` (not `m_type - 1`) is cleared. The firmware gives the index r11, the text r12 and the count r13 and spills the statistics
   address and the character pointer; ours spills the index, whose priority is halved by its constant first value. Ruled out: index and
   pointer loops, other index types, order of the initialisations.
-- `08f22e18` (`CLwtSDSFileHeader` constructor): score 15, right instructions and registers, five stores in another order. The clears are chained assignments:
-  `m_columnAmount = m_version[0] = m_language[0] = m_reserved[0] = 0;` and `m_amount = ... = 0;`, which keeps `r0` busy so that `m_version` and `m_language` go
-  through address registers. Left: the firmware stores `m_isUtf8` ahead of `m_amount` and `m_encoding` last of the ints, ours the other way round, and the
-  vtable pointer goes ahead of `m_reserved[0]`. Swapping the two in the source moves the zero to `r3`. Ruled out: about 100,000 orders and chainings by search.
-  Draft `out/keep/08f22e18.cc`.
 - `08f18210` (`CLwtSDSPrepareList::handleResult`): the firmware frame is 200 bytes larger, because the search and collector objects of the
   four result blocks have their own stack slots; ours share them. Ruled out: a request reference, an inline helper for the blocks.
 - `08f19cb8` (`CLwtSDSGetListInfo::handleRequest`): the firmware reads the search type once for the index and the comparison but loads a new 1

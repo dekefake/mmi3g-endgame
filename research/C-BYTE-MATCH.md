@@ -16275,3 +16275,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   jump gcse folds runs cse once more over the whole function. The second computation belongs to a value only the life pass deletes: a counter that is summed and never read
   (`int names = 0; ... names += item.m_nameCount;` in the loop). It is a set of its own during gcse and leaves neither code nor a changed jump. The same dead sum
   gives any variable an extra reference until flow (`CGMapNameCollection::writeStreet`, 2 to 0 after 4,000 other forms).
+- **Field stores of a constructor in another order with all registers right**: read the `-fsched-verbose=6` dependences in the sched2 dump. Two field stores are independent only if both are
+  members of the same class; a store to a base class member depends on all others, so a member that moves freely past them belongs to the derived class. A late barrier (addresses formed
+  much earlier than ours) is a store without member information, such as a text cleared through `clear(char *)`. For the registers compute the local priority
+  `floor_log2(references) * references / (2 * insns)`: moving one store by a statement flips it (`CLwtSDSFileHeader`, 100,000 orders had failed).

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
-/* asmtree-syms: strcmp=0x0804bcd4 strlen=0x0804cc08 memset=0x0804b7cc */
+/* asmtree-syms: strcmp=0x0804bcd4 strlen=0x0804cc08 memset=0x0804b7cc _ZN15CLwtSDSFilePartC2Ev=0x08f22c54 _ZN17CLwtSDSFileHeaderC1Ev=0x08f22e18 _ZTV17CLwtSDSFileHeader=0x099220c4 */
 #include "CLwtSDSFileHeader.h"
 #include "CISLitText.h"
 #include "lwtTracing.h"
@@ -32,6 +32,28 @@ extern const char separatorFormat[] __asm__("s_09922264");
 extern const char parameterFormat[] __asm__("s_099221b8");
 extern const char columnTag[] __asm__("s_099221c4");
 extern const char columnFormat[] __asm__("s_099221cc");
+
+static inline void clear(char *text)
+{
+    *text = 0;
+}
+
+CLwtSDSFileHeader::CLwtSDSFileHeader()
+{
+    m_isUtf8 = 0;
+    m_amount = 0;
+    m_columnAmount = m_version[0] = m_language[0] = m_reserved[0] = 0;
+    m_columns[0] = -1;
+    m_isParameter[0] = 0;
+    m_order = m_content = -1;
+    m_sortColumn = -1;
+    m_text[0] = 0;
+    m_format = -1;
+    m_encoding = 0;
+    m_separator = ';';
+    clear(m_selection);
+    m_hasSelection = 0;
+}
 
 const char *CLwtSDSFileHeader::getColumnTitle(unsigned column)
 {
