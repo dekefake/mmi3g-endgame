@@ -2996,10 +2996,6 @@ Parked:
 ## HDD manager, wave player, time and map view (0x08530000-0x0855ffff, `hdd/CHddMgr*`, `waveplayer/`, `ndr/`, `tmc/`, `mapviewer/`, `iconrenderer/`)
 
 - Parked:
-  - `085490b4` (`CGWavePlayerDevImpl::buildMOSTStopMsg`, 30 lines): the original keeps the data length and the request's
-    timeout 0 in `r2` and builds the fblock address in `r3`; ours has them the other way round and loads the 0 late. Ruled
-    out: locals for length, timeout and address, their types, inline wrappers and derived request/header classes, and on
-    retry seven more places and shapes for the length and the address (declared first or last, `int result` style).
   - `0854d1f8` (`CHBGWavePlayer::initDevice`, 217 lines, needs `-Iqnx/include -D__QNX__ -D__QNXNTO__ -D__SH__
     -D__LITTLEENDIAN__` for `sys/asound.h`): the logic is complete, but the original recomputes `&info` at each use and
     keeps the samplerate argument in `r13`; ours keeps `&info` in `r9` and spills the argument. Ruled out: declaration

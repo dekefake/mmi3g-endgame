@@ -353,7 +353,7 @@ class CMOSTRequestEvent;
 
 class CMOSTRequest {
 public:
-    CMOSTRequest(int transport, unsigned short fblock, unsigned short functionId, int receiver, int mask, int timeout);
+    CMOSTRequest(int transport, unsigned short fblock, unsigned short functionId, int receiver, long long mask);
     ~CMOSTRequest();
     CMOSTRequestEvent *createEvent() __asm__("FUN_0808f764");
 
