@@ -3758,8 +3758,11 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 - `08f21044` (`readTileHeaderFromBinary` of the same class): 115 instructions against 121. The firmware keeps the header pointer in `r10` and
   builds the address of the second corner again for each call, ours keeps that address and spills the header. Ruled out: ternary, `if` and
   inline helper for the larger extent.
-- `08f209a4` (`CLwtSDSDataCollectorSpellchars::moveToFirst`): 144 against 136. The firmware spills the statistics address and the character
-  pointer to the stack and derives the end of the text from the former. Ruled out: index and pointer loops, a separate end pointer.
+- `08f209a4` (`CLwtSDSDataCollectorSpellchars::moveToFirst`): 141 against 144, only registers differ. `count` and the index are both
+  initialised before the first call, the end is a variable `end = m_characters + TextSize` tested as `text < end - 7`, and the text of
+  column `m_type` (not `m_type - 1`) is cleared. The firmware gives the index r11, the text r12 and the count r13 and spills the statistics
+  address and the character pointer; ours spills the index, whose priority is halved by its constant first value. Ruled out: index and
+  pointer loops, other index types, order of the initialisations.
 - `08f22e18` (`CLwtSDSFileHeader` constructor): score 15, right instructions and registers, five stores in another order. The clears are chained assignments:
   `m_columnAmount = m_version[0] = m_language[0] = m_reserved[0] = 0;` and `m_amount = ... = 0;`, which keeps `r0` busy so that `m_version` and `m_language` go
   through address registers. Left: the firmware stores `m_isUtf8` ahead of `m_amount` and `m_encoding` last of the ints, ours the other way round, and the
