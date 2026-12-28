@@ -175,9 +175,6 @@
 0806fec0 src/mme-becker/stream_reader_connect.c .rodata=0808c8f8 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806ffa0 src/mme-becker/stream_reader_ops.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08070120 src/mme-becker/stream_reader_state.c .rodata=0808c910 -qnx -O2 -fno-function-cse -fno-delayed-branch
-08070800 src/io-media-generic/cdda_parser_convert.c -qnx -O2 -fno-function-cse -fno-delayed-branch
-08070dc0 src/io-media-generic/cdda_parser_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch
-08071440 src/io-media-generic/cdda_parser_time.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08071dc0 src/mme-becker/wav_parser_create.c .rodata=0808ccf8 -qnx -O2 -fno-function-cse -fno-delayed-branch
 08071fa0 src/mme-becker/wav_parser.c .rodata=0808cd1c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08072760 src/mme-becker/wav_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch
@@ -253,3 +250,4 @@ v_08090600 .cache/libgsm-1.0.10/src/table.c .data=08090600 -qnx -O2 -fno-delayed
 08083400 $QNX_SLOG/slog.c .bss=080913ac .data=08090d54 .rodata=0808ebbc -nopad -qnx -O2 -fdelayed-branch -msmallpools
 080455e0 src/io-media-generic/cdda_trackplayer.c .rodata=08084ca0
 080584c0 src/io-media-generic/trackplayer.c .rodata=08088f30 .data=0808fbf4
+08070580 src/io-media-generic/cdda_parser.c .rodata=0808c9e0 .data=0809015c -qnx -O2 -fno-function-cse -fno-delayed-branch
