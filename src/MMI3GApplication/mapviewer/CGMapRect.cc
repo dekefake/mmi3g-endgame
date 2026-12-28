@@ -15,13 +15,13 @@ CGMapAxisParallelRect &CGMapAxisParallelRect::normalize()
 {
     int shiftX = 0;
     int shiftY = 0;
-    if (m_size.x() < 0) {
-        m_size.setX(-m_size.x());
-        shiftX = m_size.x();
+    if (m_size.width() < 0) {
+        m_size.setWidth(-m_size.width());
+        shiftX = m_size.width();
     }
-    if (m_size.y() < 0) {
-        m_size.setY(-m_size.y());
-        shiftY = m_size.y();
+    if (m_size.height() < 0) {
+        m_size.setHeight(-m_size.height());
+        shiftY = m_size.height();
     }
     m_origin -= CGMapRectPoint(shiftX, shiftY);
     return *this;
@@ -43,17 +43,26 @@ int CGMapAxisParallelRect::contains(const CGMapRectPoint &point) const
     return 0;
 }
 
+int CGMapAxisParallelRect::intersects(const CGMapAxisParallelRect &other) const
+{
+    int isInside = 1;
+    CGMapRectPoint last = end();
+    if ((other.m_origin.x() > last.x() || other.m_origin.y() > last.y() || other.end().x() < m_origin.x() || other.end().y() < m_origin.y()) != 0)
+        isInside = 0;
+    return isInside;
+}
+
 CGMapRectPoint CGMapAxisParallelRect::corner(unsigned index) const
 {
     switch (index) {
     case 0:
         return m_origin;
     case 1:
-        return CGMapRectPoint(m_origin.x(), m_origin.y() + m_size.y());
+        return CGMapRectPoint(m_origin.x(), m_origin.y() + m_size.height());
     case 2:
-        return CGMapRectPoint(m_origin.x() + m_size.x(), m_origin.y() + m_size.y());
+        return CGMapRectPoint(m_origin.x() + m_size.width(), m_origin.y() + m_size.height());
     case 3:
-        return CGMapRectPoint(m_origin.x() + m_size.x(), m_origin.y());
+        return CGMapRectPoint(m_origin.x() + m_size.width(), m_origin.y());
     default:
         hbAssertFailed(431, mapViewFile);
         return CGMapRectPoint(0, 0);
@@ -62,7 +71,7 @@ CGMapRectPoint CGMapAxisParallelRect::corner(unsigned index) const
 
 CGMapRectPoint CGMapAxisParallelRect::center() const
 {
-    CGMapRectPoint half(m_size.m_x / 2, m_size.m_y / 2);
+    CGMapRectPoint half(m_size.m_width / 2, m_size.m_height / 2);
     return CGMapRectPoint(m_origin.m_x + half.m_x, m_origin.m_y + half.m_y);
 }
 

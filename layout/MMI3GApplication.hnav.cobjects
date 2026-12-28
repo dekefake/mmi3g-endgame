@@ -1424,6 +1424,7 @@ split src/MMI3GApplication/tuner/CSPHDABTunerStub.cc
 split src/MMI3GApplication/tuner/CSPHSDARSTunerStub.cc
 split src/MMI3GApplication/tuner/CTIMTunerPresCtrl.cc
 split src/MMI3GApplication/tuner/CTVTunerPresCtrl.cc
+split src/MMI3GApplication/tuner/CAMFMTunerPresCtrl_ctor.cc
 split src/MMI3GApplication/tuner/CAMFMTunerPresCtrlObjSet.cc
 split src/MMI3GApplication/tuner/CAMFMTunerPresCtrlSet.cc
 split src/MMI3GApplication/tuner/CSPHDABTunerEngineeringStubSet.cc
@@ -6031,6 +6032,7 @@ split src/MMI3GApplication/isdb/CISLitCharacter.cc
 split src/MMI3GApplication/isdb/CISLitDatabaseIterator.cc
 split src/MMI3GApplication/isdb/CISLitDatabaseIterator_seek.cc
 split src/MMI3GApplication/isdb/CISLitSearch.cc
+split src/MMI3GApplication/isdb/CISLitSearch_enter.cc
 split src/MMI3GApplication/isdb/CISLitSearchPool.cc
 split src/MMI3GApplication/isdb/CISLitIndexBuffer.cc
 split src/MMI3GApplication/isdb/CISLitNumberBuffer.cc
@@ -10530,6 +10532,7 @@ split src/MMI3GApplication/mapviewer/CGMapFeature_write.cc
 split src/MMI3GApplication/mapviewer/CGMapView_pendingJob.cc
 split src/MMI3GApplication/mapviewer/CGMapView_projection.cc
 split src/MMI3GApplication/mapviewer/CGMapView_followCar.cc
+split src/MMI3GApplication/mapviewer/CGMapView_findObject.cc
 split src/MMI3GApplication/mapviewer/CGMapDistanceFormat.cc
 split src/MMI3GApplication/mapviewer/CGMapView_visibleRect.cc
 split src/MMI3GApplication/mapviewer/IGMapConfigurator.cc
@@ -10564,6 +10567,7 @@ split src/MMI3GApplication/mapviewer/CGMapViewImpl_requests.cc
 split src/MMI3GApplication/mapviewer/CGMapViewImpl_test.cc
 split src/MMI3GApplication/mapviewer/CGMapViewImpl_testFeature.cc
 split src/MMI3GApplication/mapviewer/CGMapView_camera.cc
+split src/MMI3GApplication/mapviewer/CGMapView_dragCenter.cc
 split src/MMI3GApplication/mapviewer/CGMapView_changes.cc
 split src/MMI3GApplication/mapviewer/CGMapView_drawing.cc
 split src/MMI3GApplication/mapviewer/CGMapDisplayOptions.cc
@@ -11888,3 +11892,6 @@ split src/MMI3GApplication/swdl/saveIgnoredImages.cc
 split src/MMI3GApplication/nav/CISPosResult_collect.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_stopMessage.cc
 split src/MMI3GApplication/mapviewer/CGMapSymbolicJVStyleDB_updateCache.cc
+split src/MMI3GApplication/mapviewer/CGManeuverTile_plot.cc
+split src/MMI3GApplication/lwt/CLwtTBMRankingList_goToItem.cc
+split src/MMI3GApplication/lwt/CLwtTryBestMatchPlus_goToItem.cc

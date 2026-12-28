@@ -13,6 +13,7 @@ extern const char verificationMode[] __asm__("s_099215a4");
 extern const char noFormat[] __asm__("d_099215e8");
 extern const char tableFormat[] __asm__("s_099215ec");
 extern const char noPosition[] __asm__("d_0943586c");
+extern const unsigned finalTypes __asm__("d_099215e0");
 
 struct SLwtNameListRequest {
     CNavDataQueue *m_queue;
@@ -109,4 +110,31 @@ int CLwtNameListRequest::handleRequest(CNavDataQueue *queue)
         releaseResultMessage(request, reply->getSize());
     }
     return 1;
+}
+
+void CLwtNameListRequest::verify(CISLitColumns *columns, const char *text, int *isSelectable, int *isFinal)
+{
+    unsigned long long types;
+    CISLitSearchPool *pool = getLwtLitAccess()->getNamePool();
+    if (pool) {
+        copyLitText(columns->m_columns[columns->m_type].m_text, text, 120);
+        *isSelectable = 0;
+        *isFinal = 0;
+        if (pool->prepare(columns, 0)) {
+            if (pool->openResult(0, columns, &types, 1, 0)) {
+                if (columns->m_type == 34)
+                    *isSelectable = 1;
+                unsigned long long next = types;
+                if (next) {
+                    unsigned low = next;
+                    __asm__("" : "+r"(low));
+                    low &= finalTypes;
+                    unsigned long long remaining = low;
+                    if (remaining)
+                        *isFinal = 1;
+                    __asm__("" : : "r"(next));
+                }
+            }
+        }
+    }
 }

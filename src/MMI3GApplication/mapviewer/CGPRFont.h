@@ -49,7 +49,7 @@ struct CGPRFGlyph {
     void getExtent(int &left, int &top, int &right, int &bottom) const __asm__("FUN_08cfeed4");
 
     CScreenPoint m_position;
-    CScreenSize m_size;
+    CScreenPoint m_size;
     CScreenPoint m_origin;
     short m_width;
     short m_height;

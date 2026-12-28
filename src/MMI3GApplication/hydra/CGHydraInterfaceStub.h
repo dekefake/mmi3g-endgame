@@ -49,6 +49,7 @@ public:
     void responseText(const int &a, const CHBString &text, const int &b) __asm__("FUN_08c88994");
     void rejectRequest(unsigned id) __asm__("FUN_08c88194");
     void updateMatchedPosition(const SGMatchedPosition &position) __asm__("FUN_08c891b8");
+    void updatePreferredScale(int scale) __asm__("FUN_08c890d4");
     void updateErrorPending(const SGErrorPending &error) __asm__("FUN_08c890fc");
 
 private:

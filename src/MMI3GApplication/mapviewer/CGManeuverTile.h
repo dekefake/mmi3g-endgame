@@ -56,7 +56,8 @@ struct CGManeuverStreet {
             unsigned m_connection : 3;
             unsigned m_17 : 4;
             unsigned m_isTunnel : 1;
-            unsigned m_16 : 2;
+            unsigned m_isBridge : 1;
+            unsigned m_23 : 1;
             unsigned m_isDivided : 1;
             unsigned m_25 : 2;
             unsigned m_isManeuverStart : 1;
@@ -68,6 +69,8 @@ struct CGManeuverStreet {
 };
 
 struct CGManeuverNode {
+    enum { SlipRoad = 9, NoStreet = 0xffff };
+
     CGManeuverNode() : m_x(0), m_y(0), m_z(0), m_kind(0), m_5(0), m_6(0)
     {
         m_c = 0xffff;
@@ -77,8 +80,13 @@ struct CGManeuverNode {
     int m_x;
     int m_y;
     int m_z;
-    unsigned short m_c;
-    unsigned short m_e;
+    union {
+        struct {
+            unsigned short m_c;
+            unsigned short m_e;
+        };
+        unsigned short m_streets[2];
+    };
     unsigned m_kind : 5;
     unsigned m_5 : 1;
     unsigned m_6 : 1;

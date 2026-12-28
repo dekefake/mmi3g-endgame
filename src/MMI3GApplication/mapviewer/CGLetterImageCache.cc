@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _Znwj=0x0807e738 _Znaj=0x0807e760 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN13CGLetterBlockC1Ev=0x08cfac48 _ZN12CGLetterPageD1Ev=0x08cfa800 _ZN12CGLetterPageC1Ev=0x08cfa2a8 pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 */
+/* asmtree-syms: _Znwj=0x0807e738 _Znaj=0x0807e760 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN13CGLetterBlockC1Ev=0x08cfac48 _ZN12CGLetterPageD1Ev=0x08cfa800 _ZN12CGLetterPageC1Ev=0x08cfa2a8 _ZN7CGColorC1Ej=0x08cf939e _ZN7CGColorC1Ei=0x08cf939e pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 __fpscr_values=0x09a61230 */
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #include "CGLetterImageCreator.h"
 
@@ -182,6 +182,45 @@ bool CGLetterImageCache::drawLetter(unsigned code, const CGPRFont *font, UInt16 
         if (clip)
             device->clearClip(screen);
         result = true;
+    }
+    pthread_mutex_unlock(&letterMutex);
+    return result;
+}
+
+bool CGLetterImageCache::drawLetter(unsigned code, const CGPRFont *font, int angle, const CScreenPoint &position, CGLetterDrawContext *const context, const unsigned &color, int isRotated)
+{
+    setLetterFormat(context->pixelFormat());
+    CGPRFGlyph glyph;
+    CScreenPoint baseline(0, 0);
+    if (isRotated)
+        font->getBaseline(code, baseline);
+    bool result = false;
+    pthread_mutex_lock(&letterMutex);
+    CScreenRect rect;
+    CGLetterImage *image = getImage(font, code, isRotated ? result : angle, rect, context);
+    if (image) {
+        const CScreenSize &size = rect.m_size;
+        if (size.m_width && size.m_height) {
+            if (isRotated) {
+                CGColor c(color & 0xffffff);
+                CScreenPoint center(0, 0);
+                int left = rect.m_position.m_x - 1;
+                int top = rect.m_position.m_y - 1;
+                int width = size.m_width + 2;
+                int height = size.m_height + 2;
+                CScreenPoint offset = baseline + CScreenPoint(1, 1);
+                context->drawImage(image, c, position, static_cast<float>(angle), center, CGColor(0), left, top, width, height, offset);
+            } else {
+                CGColor c(color & 0xffffff);
+                CScreenPoint center(0, 0);
+                int left = rect.m_position.m_x;
+                int top = rect.m_position.m_y;
+                int width = size.m_width;
+                int height = size.m_height;
+                context->drawImage(image, c, position, 0.0f, center, CGColor(0), left, top, width, height, baseline);
+            }
+            result = true;
+        }
     }
     pthread_mutex_unlock(&letterMutex);
     return result;

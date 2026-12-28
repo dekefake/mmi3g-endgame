@@ -42,6 +42,20 @@ unsigned CGdbMrdObject::GetObjects(unsigned type, CGdbMrdObjectPointer *objects,
     return 0;
 }
 
+void CGdbMrdObject::AddChange(const TIsGdbMrdChange &change)
+{
+    CGnTraceNull trace;
+    if (change.m_flags & 72) {
+        if (m_change.m_flags & 72) {
+            if (change.m_offset < m_change.m_offset)
+                m_change.m_offset = change.m_offset;
+        } else {
+            m_change.m_offset = change.m_offset;
+        }
+    }
+    m_change.m_flags |= change.m_flags;
+}
+
 unsigned CGdbMrdObject::GetChangedObject(CGdbMrdObjectPointer &object)
 {
     CGnTraceNull trace;

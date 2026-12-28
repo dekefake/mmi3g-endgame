@@ -80,6 +80,65 @@ void CLwtPoiSearchManager::release()
     m_iterator = 0;
 }
 
+void CLwtPoiSearchManager::getAttributeTypes(const SLwtPoiRequest &request)
+{
+    CLwtPoiResultEntry entries[TypeAmount];
+    unsigned amount = 0;
+    switch (request.getCategoryKind()) {
+    case 0:
+        if (m_hasPositions) {
+            entries[0].setType(1, TypePosition, 0);
+            amount = 1;
+        }
+        entries[amount].setType(amount + 1, 2, 0);
+        amount++;
+        break;
+    case 1:
+        if (m_hasPositions) {
+            entries[0].setType(1, 2, 0);
+            amount = 1;
+        }
+        break;
+    case 2: {
+        CLwtPoiAttributeSearcher searcher(m_source, m_pool, m_texts);
+        if (searcher.open(request.getTypeX())) {
+            entries[0].setType(1, 1, 0);
+            amount = 1;
+            if (!((unsigned)request.getFlags() >> 4 & 1)) {
+                int type = request.getTypeX();
+                int width = request.m_width;
+                int country = request.m_country;
+                searcher.setPosition(type, request.getX(), request.getY(), width, country);
+                m_search.reset();
+                if (!m_search.run(&searcher, 0, 0)) {
+                    entries[1].setIndex(2);
+                    entries[1].setType(searcher.getType(), 0);
+                    amount = 2;
+                }
+            }
+        }
+        break;
+    }
+    case 3:
+        entries[0].setType(1, 1, 0);
+        amount = 1;
+        break;
+    }
+    if (amount) {
+        char name[TextSize];
+        getLwtText(name, TextSize, SchemaCategory, request.m_country, 0, entries[0].getType());
+        entries[0].setName(name);
+        if (amount > 1) {
+            getLwtText(name, TextSize, SchemaCategory, request.m_country, 0, entries[1].getType());
+            entries[1].setName(name);
+        }
+    }
+    CLwtPoiResultEntry *sorted[TypeAmount];
+    CLwtPoiResultList list(entries, sorted, TypeAmount, amount);
+    list.sort();
+    getLwtPoiResultHandlers()->finish(request, &list);
+}
+
 void CLwtPoiSearchManager::startRouteSearch(const SLwtPoiRequest &request)
 {
     CRouteWay way;
