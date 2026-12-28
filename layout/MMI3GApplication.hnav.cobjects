@@ -11363,6 +11363,7 @@ split src/MMI3GApplication/nav/mmi_most_route_capabilities.c
 split src/MMI3GApplication/nav/mmi_most_new_trip.c
 split src/MMI3GApplication/nav/mmi_most_add_next_destination.cc
 split src/MMI3GApplication/nav/mostClearStations.c
+split src/MMI3GApplication/nav/mostAddTrip.c
 split src/MMI3GApplication/lwt/CLwtSpellSearch_add.cc
 split src/MMI3GApplication/nav/mmi_most_setposition.c
 09398b3c src/MMI3GApplication/nav/mostVersionText.c .rodata=09a21318
