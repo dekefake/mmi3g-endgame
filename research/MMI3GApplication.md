@@ -2924,11 +2924,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 - These files need `-fno-cse-skip-blocks`: every function that takes `CNavSemaphore` recomputes its address after a join.
   `acquire()` returns `int` (compared with 1), `release()` returns `bool` and its result is stored, which stops the tail call.
-- Parked `0821f6ac` (`CManeuverListCalculator::updateSegment`): 21 lines, same length, all scratch registers of reloads (`r0`/`r1`/`r2`).
-  Settled: `list->addLink(..., CRouteText(), ...)` with the temporary built in the argument list, both branches with their own
-  `CRouteText text`, the end link as `bool isReverse` before the link, the end length through `list->m_maneuver`, `index` between link and
-  distance. The registers follow from the spill set of the whole function; inline helpers with `const int &` for link or distance fix the
-  address forms but change that set (98 lines). The functions in front of it, `const` locals and `const` parameters change nothing.
 
 ## NavCore TMC decoder and scout (0x08240000-0x0825ffff, `navcore/`)
 
