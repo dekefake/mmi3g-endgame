@@ -3507,7 +3507,6 @@ Lines that differ in the best draft are in brackets.
 
 Parked functions, each complete in logic; the differences are what is left after the tries named.
 
-- `08296fc0` (find junction): frame 4 bytes too large.
 - `082a5db0` (41 of 267, `announceNextStreet`, twin of the first half of `announceEarly.cc`): complete and typed with `ISpeechOutput`, `SAnnouncement`
   and `SSegmentPosition`. The addresses of both headings are formed right after their `readPosition` call (named pointers do that), and a
   `while (0) ;` between the reads and the heading loads puts `maneuver` and `other` into r12/r13 as in the firmware. Left: the firmware keeps the

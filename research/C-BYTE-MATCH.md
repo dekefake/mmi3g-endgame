@@ -15825,3 +15825,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **The address of a local kept in a stack slot instead of formed again** (`mov r14,r1; add #4,r1; mov.l r1,@(40,r14)`): form it with a zero only combine sees and give it a second definition where
   it costs nothing, `__asm__("" : "+g"(nameBits));` later in the loop; a variable set once is formed anew from the frame.
 - **All instructions equal but the literal pool one arm earlier**: every empty asm counts as an instruction in the length estimate. Drop some, or move them behind the pool (`xacGetAreaNames`, all four, 50 to 0).
+- **Frame 4 bytes too large around a small struct passed by value**: the copy gets its own slot. Declare the parameter as `int` and pass `*(int *)&attributes`; the original loads the word from the
+  struct itself. The `memcpy` source through the loop's own part pointer (`&part->m_attributes`) then settled every register (`findJunction`, 62 to 0).
