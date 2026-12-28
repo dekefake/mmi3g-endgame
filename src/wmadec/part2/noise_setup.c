@@ -1,5 +1,7 @@
 #include "decoder.h"
 
+extern const int g_rgiBarkFreqV2[];
+
 int prvInitNoiseSubSecondaryFixed(struct Decoder *decoder)
 {
     decoder->noiseSub = 1;
@@ -88,4 +90,59 @@ int prvInitNoiseSubSecondaryFixed(struct Decoder *decoder)
         }
     }
     return 0;
+}
+
+int prvInitNoiseSubSecondaryAllocated(struct Decoder *decoder)
+{
+    int j;
+    int result = 0;
+    int i;
+    float period;
+    int *limits;
+
+    if (decoder->noiseSub == 0)
+        return 0;
+    period = 1.0f / (float)decoder->sampleRate;
+    limits = decoder->barkTable;
+    if (decoder->version == 1) {
+        decoder->noiseStart[0] = decoder->barkCounts[0] - 1;
+        for (i = 0; i < decoder->barkCounts[0]; i++) {
+            if (g_rgiBarkFreqV2[i] > (unsigned int)decoder->noiseCutoff) {
+                decoder->noiseStart[0] = i;
+                break;
+            }
+        }
+        if (i == decoder->barkCounts[0])
+            decoder->noiseSub = 0;
+        if (decoder->noiseStart[0] <= 0) {
+            result = 0x80040000;
+            goto exit;
+        }
+    } else {
+        int i;
+
+        for (i = 0; i < decoder->sizeCount; i++) {
+            int limit;
+            float size;
+
+            decoder->noiseStart[i] = decoder->barkCounts[i] - 1;
+            size = decoder->windowSamples / (1 << i);
+            j = 1;
+            limit = (int)(decoder->noiseCutoff * size * period + 0.5f);
+            for (; j < decoder->barkCounts[i]; j++) {
+                if (limits[j] > limit) {
+                    decoder->noiseStart[i] = j - 1;
+                    break;
+                }
+            }
+            if (decoder->noiseStart[i] <= 0) {
+                result = 0x80040000;
+                goto exit;
+            }
+            limits += 29;
+        }
+    }
+    decoder->noiseFirst = decoder->noiseStart[0];
+exit:
+    return result;
 }

@@ -468,6 +468,7 @@
 08099160 src/wmadec/part2/transform_type.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080995a0 src/wmadec/part2/channel_group.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 08099720 src/wmadec/part2/quant_modifiers.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+08099dc0 src/wmadec/part2/post_transform.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809a0e0 src/wmadec/part2/mask_header.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809a400 src/wmadec/part2/escape_run.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809a600 src/wmadec/part2/vector_run.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
@@ -504,6 +505,7 @@
 080a4c40 src/wmadec/part2/sample_access.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a5020 src/wmadec/part2/pcm.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a5800 src/wmadec/part2/adjusted_sizes.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a59e0 src/wmadec/part2/subframe_config.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a5ce0 src/wmadec/part2/actual_power.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a5da0 src/wmadec/part2/sample.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a5fe0 src/wmadec/part2/sample_formats.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
