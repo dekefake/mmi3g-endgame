@@ -1,7 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssNode {
     struct RcssNode *next;
@@ -35,39 +38,17 @@ struct RcssAbEntry {
 };
 
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name) __asm__("FUN_08107b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 int RcssMsg_GetInteger(void *gcf, const char *key, int *out) __asm__("FUN_08107bd8");
 int RcssMsg_ParseIdentList(int *out, struct RcssNode *gcf, int max) __asm__("FUN_08107c90");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("FUN_080492d0");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int RcssMsgReceive_AbEntry(struct RcssSrv *s, struct RcssMsgIn *msg, struct RcssAbEntry *e) __asm__("FUN_0810d5d8");
 
 extern const struct RcssEnum Rcss_pbTypeEnum[] __asm__("d_08304050");
-extern const char id_abEntryId[] __asm__("s_082faef4");
-extern const char id_abeHash[] __asm__("s_082fd1f8");
-extern const char id_abeBook[] __asm__("s_082fa83c");
-extern const char id_abeGeneralInfo[] __asm__("s_082fd24c");
-extern const char id_abeFirstName[] __asm__("s_082fd25c");
-extern const char id_abeLastName[] __asm__("s_082fd268");
-extern const char id_abePosValid[] __asm__("s_082fd274");
-extern const char id_abePosition[] __asm__("s_082fd284");
-extern const char id_abeNumberList[] __asm__("s_082f6b90");
-extern const char id_abeTypeList[] __asm__("s_082f9b20");
-extern const char id_abeCategoryList[] __asm__("s_082fb1ec");
-extern const char msg_abeInvalid[] __asm__("s_082fd194");
-extern const char msg_abeEntryId[] __asm__("s_082fd1c0");
-extern const char msg_abeBook[] __asm__("s_082fd200");
-extern const char msg_abeTypeGet[] __asm__("s_082fd290");
-extern const char msg_abeCategoryGet[] __asm__("s_082fd2d8");
-extern const char msg_abeNumberCount[] __asm__("s_082fd324");
-extern const char msg_abeTypeCount[] __asm__("s_082fd370");
-extern const char msg_abeTypeSize[] __asm__("s_082fd3bc");
-extern const char msg_abeCategoryCount[] __asm__("s_082fd400");
-extern const char msg_abeCategorySize[] __asm__("s_082fd450");
-extern const char msg_abeAlloc[] __asm__("s_082fd498");
 
 int RcssMsgReceive_AbEntry(struct RcssSrv *s, struct RcssMsgIn *msg, struct RcssAbEntry *e)
 {
@@ -82,65 +63,74 @@ int RcssMsgReceive_AbEntry(struct RcssSrv *s, struct RcssMsgIn *msg, struct Rcss
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_abeInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_AbEntry: Invalid message.");
         ok = 0;
     } else {
         StarRec_PAL_memset(e, 0, sizeof(*e));
-        if (RcssMsg_GetInteger(msg, id_abEntryId, &e->entryId) != 0)
-            CDispatcher_SendInfo2Router(s->owner, msg_abeEntryId);
-        RcssMsg_GetInteger(msg, id_abeHash, &e->hash);
-        if (GCFStruct_GetIdentifier(msg, id_abeBook, &str) != 0)
-            CDispatcher_SendInfo2Router(s->owner, msg_abeBook);
+        if (RcssMsg_GetInteger(msg, "entry_id", &e->entryId) != 0)
+            CDispatcher_SendInfo2Router(s->owner, "RcssMsgReceive_AbEntry: GetInteger(AB_ENTRY_ID) failed.");
+        RcssMsg_GetInteger(msg, "hash", &e->hash);
+        if (GCFStruct_GetIdentifier(msg, "phonebook", &str) != 0)
+            CDispatcher_SendInfo2Router(s->owner,
+                "RcssMsgReceive_AbEntry: GCFStruct_GetIdentifier (AB_TYPE (Storage)) failed.");
         else
             e->book = RcssEnum_ToValue(Rcss_pbTypeEnum, str);
         str = 0;
-        if (GCFStruct_GetString(msg, id_abeGeneralInfo, &str) == 0)
+        if (GCFStruct_GetString(msg, "general_info", &str) == 0)
             StarRec_PAL_strncpy(e->generalInfo, str, 81);
         str = 0;
-        if (GCFStruct_GetString(msg, id_abeFirstName, &str) == 0)
+        if (GCFStruct_GetString(msg, "first_name", &str) == 0)
             StarRec_PAL_strncpy(e->firstName, str, 40);
         str = 0;
-        if (GCFStruct_GetString(msg, id_abeLastName, &str) == 0)
+        if (GCFStruct_GetString(msg, "last_name", &str) == 0)
             StarRec_PAL_strncpy(e->lastName, str, 40);
-        if (RcssMsg_GetInteger(msg, id_abePosValid, &e->posValid) != 0)
+        if (RcssMsg_GetInteger(msg, "position_valid", &e->posValid) != 0)
             e->posValid = 0;
-        RcssMsg_GetInteger(msg, id_abePosition, &e->position);
-        if (ok != 0 && GCFStruct_GetNextFV4Name(msg->root, id_abeNumberList, &numberL) == 0) {
-            if (GCFStruct_GetNextFV4Name(msg->root, id_abeTypeList, &typeL) != 0) {
+        RcssMsg_GetInteger(msg, "position", &e->position);
+        if (ok != 0 && GCFStruct_GetNextFV4Name(msg->root, "number_list", &numberL) == 0) {
+            if (GCFStruct_GetNextFV4Name(msg->root, "type_list", &typeL) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_abeTypeGet);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_AbEntry: GCFStruct_GetNextFV4Name (AB_TYPE_LIST) failed.");
                 ok = 0;
-            } else if (GCFStruct_GetNextFV4Name(msg->root, id_abeCategoryList, &categoryL) != 0) {
+            } else if (GCFStruct_GetNextFV4Name(msg->root, "category_list", &categoryL) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_abeCategoryGet);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_AbEntry: GCFStruct_GetNextFV4Name (AB_CATEGORY_LIST) failed.");
                 ok = 0;
             } else if (GCFStruct_CountListElements(numberL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_abeNumberCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_AbEntry: GCFStruct_CountListElements (pFVNumberList) failed.");
                 ok = 0;
             } else {
                 e->count = n;
                 if (GCFStruct_CountListElements(typeL, &n) != 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_abeTypeCount);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgReceive_AbEntry: GCFStruct_CountListElements (pFVTypeList) failed.");
                     ok = 0;
                 } else if (n != e->count) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_abeTypeSize);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgReceive_AbEntry: pFVTypeList list sizes are not identical.");
                     ok = 0;
                 } else if (GCFStruct_CountListElements(categoryL, &n) != 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_abeCategoryCount);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgReceive_AbEntry: GCFStruct_CountListElements (pFVCategoryList) failed.");
                     ok = 0;
                 } else if (n != e->count) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_abeCategorySize);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgReceive_AbEntry: pFVCategoryList list sizes are not identical.");
                     ok = 0;
                 } else if (n != 0) {
                     e->numbers = internStarRec_PAL_calloc(n, sizeof(*e->numbers));
                     if (e->numbers == 0) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_abeAlloc);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_AbEntry: Can not allocate pNumberList");
                         ok = 0;
                     } else {
                         StarRec_PAL_memset(e->numbers, 0, e->count * sizeof(*e->numbers));

@@ -13,9 +13,9 @@ struct Psc {
     unsigned int deadline;
 };
 
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int GPhoneSrv_WriteData(struct GPhoneSrv *d, const char *buf, unsigned int len, int ch) __asm__("FUN_0815ca70");
-unsigned int StarRec_PAL_GetTickCount(void) __asm__("FUN_080490bc");
+unsigned int StarRec_PAL_GetTickCount(void) __asm__("StarRec_PAL_getCurrentTime");
 unsigned short Psc_FrameWord5(unsigned char *f) __asm__("FUN_08185c28");
 unsigned short Psc_FrameType(unsigned char *f) __asm__("FUN_08185ea8");
 unsigned char Psc_FrameChecksum(struct Psc *d, unsigned char *f) __asm__("FUN_081867cc");

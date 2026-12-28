@@ -12,8 +12,6 @@ struct AC75 {
     char f118c[4];
 };
 
-extern char *ac75_post_cmds[] __asm__("d_083a0907+74261");
-
 int FUN_081a414c(void *p) __asm__("FUN_081a414c");
 int GPhoneSrv_SetParam17(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815aee0");
 int FUN_08167850(void *p) __asm__("FUN_08167850");
@@ -21,6 +19,10 @@ int FUN_081672e4(void *t, char *cmd, int a, int b, int c, void (*cb)(struct AC75
 void AC75_PostInitStep(struct AC75 *d) __asm__("FUN_081688d8");
 
 void AC75_StartPostInit(struct AC75 *d) __asm__("FUN_0816828c");
+
+char *ac75_post_cmds[] __asm__("d_083b2b1c") = {
+    "AT+CPMS=\"SM\",\"SM\",\"SM\"\r", "AT+CSMS=1\r", "AT+CNMI=2,1,0,2\r", "AT^SMGO=1;^SMGO?\r", 0
+};
 
 void AC75_StartPostInit(struct AC75 *d)
 {

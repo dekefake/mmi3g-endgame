@@ -12,9 +12,7 @@ struct GPhoneCbc {
     unsigned int period;
 };
 
-extern char s_at_cbc[] __asm__("s_0835ab80");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_Init(void *j, void *list) __asm__("FUN_081672c0");
 unsigned char GPhoneJob_DeInit(void *j) __asm__("FUN_081672d2");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
@@ -57,7 +55,7 @@ int GPhoneCbc_Poll(struct GPhoneCbc *c)
     if (c->pending) {
         c->hold = 0;
         if (GPhoneJob_GetState(c->job) == 0)
-            ret = GPhoneJob_Start(c->job, s_at_cbc, c->arg, 0, c->timeout, GPhoneCbc_Done, c);
+            ret = GPhoneJob_Start(c->job, "AT+CBC\r", c->arg, 0, c->timeout, GPhoneCbc_Done, c);
         else
             ret = GPhoneJob_Trigger(c->job);
     }

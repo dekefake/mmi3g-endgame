@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int DataAccess_SmlCheckArgs(void *id, void *user) __asm__("FUN_080d7358");
 int DataAccess_SmlNop(void) __asm__("FUN_080d7376");
 

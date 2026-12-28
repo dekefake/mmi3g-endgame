@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
 int MergePlugin_SplitNumber(const char *s, char *a, int na, char *b, int nb) __asm__("FUN_080a88d0");
 int MergePlugin_StripNumber(const char *s, char *d, int n) __asm__("FUN_080a8814");
 

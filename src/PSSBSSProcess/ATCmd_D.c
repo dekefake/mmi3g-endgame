@@ -6,8 +6,8 @@ struct ATCtx {
     struct GRemoteCtrl *grc;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int AT_ParamString(void *args, int idx, char *buf, int len, unsigned int *outlen) __asm__("FUN_08158330");
 int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len) __asm__("FUN_081074e4");
 void AT_Error(struct ATCtx *at, unsigned int code) __asm__("FUN_08114bf8");

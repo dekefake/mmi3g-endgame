@@ -43,8 +43,8 @@ struct btcli_uev {
     int b;
 };
 
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 void btcli_event(struct btcli_ev *ev) __asm__("FUN_0820c83c");
 int btcli_notify(struct btcli *c, struct btcli_uev *ev, void *ctx) __asm__("FUN_0820c810");
 int btcli_disconnect(struct btcli *c) __asm__("FUN_0820cb7c");

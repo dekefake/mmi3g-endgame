@@ -30,7 +30,7 @@ struct GPhonePb {
 
 int GPhoneSrv_GetSignal(void *s) __asm__("FUN_0815b3de");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneSrv_Dispatch(void *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhonePb_CpbsTest(struct GPhonePb *p, void *cb) __asm__("FUN_081a4010");
 void GPhonePb_SelectDone(void) __asm__("FUN_081a4ee4");

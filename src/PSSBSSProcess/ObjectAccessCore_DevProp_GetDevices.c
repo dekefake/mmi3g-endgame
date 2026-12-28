@@ -16,22 +16,16 @@ int dynstring_init(dynstring_t **pds);
 int dynstring_deInit(dynstring_t **pds);
 int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...);
 int dynstring_append(dynstring_t *ds, const char *fmt, ...);
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("FUN_08047334");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("GCFStrArray_Get");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 int Unidb_GetTable(void *db, const char *sql, char ***res, int *rows, int *cols, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeTable(char **res) __asm__("FUN_080b4ef8");
 char *Unidb_Quote(const char *s) __asm__("FUN_080b4e64");
 void Unidb_Free(char *p) __asm__("FUN_080b455c");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
-
-extern const char oa_sqlDevicesByProp[] __asm__("s_0828243c");
-extern const char oa_sqlDevPropTable[] __asm__("s_0828246c");
-extern const char oa_sqlWhereDevGroup[] __asm__("s_08282488");
-extern const char oa_sqlDevPropMatch[] __asm__("s_082824a4");
-extern const char oa_sqlOrderByDevice[] __asm__("s_0828250c");
 
 int ObjectAccessCore_DevProp_GetDevices(struct ObjectAccessCore *core, int group, void *names, void *values, void *ids)
     __asm__("FUN_08075420");
@@ -87,16 +81,16 @@ int ObjectAccessCore_DevProp_GetDevices(struct ObjectAccessCore *core, int group
         ret = 7;
     else {
         i = 0;
-        if (dynstring_sprintf(sql, oa_sqlDevicesByProp) != 0)
+        if (dynstring_sprintf(sql, "select distinct D.DEVICE_PID from DEVICE as D") != 0)
             ret = 7;
         else {
             for (i = 0; (i < nValues) & (ret == 1); i++) {
-                if (dynstring_append(sql, oa_sqlDevPropTable, i) != 0)
+                if (dynstring_append(sql, ", DEVICE_PROPERTY as P%d ", i) != 0)
                     ret = 7;
             }
         }
         if (ret == 1) {
-            if (dynstring_append(sql, oa_sqlWhereDevGroup, group) != 0)
+            if (dynstring_append(sql, " where D.DEVGROUP_SID=%d ", group) != 0)
                 ret = 7;
         }
         for (i = 0; (i < nNames) & (ret == 1); i++) {
@@ -106,14 +100,16 @@ int ObjectAccessCore_DevProp_GetDevices(struct ObjectAccessCore *core, int group
             } else {
                 q = Unidb_Quote(name);
                 v = Unidb_Quote(value);
-                if (dynstring_append(sql, oa_sqlDevPropMatch, i, i, q, i, v) != 0)
+                if (dynstring_append(sql,
+                    "and D.DEVICE_PID=P%d.DEVICE_SID and P%d.DEVICE_PROPERTY_NAME='%s' and P%d.DEVICE_PROPERTY_VALUE='%s' ",
+                    i, i, q, i, v) != 0)
                     ret = 7;
                 Unidb_Free(q);
                 Unidb_Free(v);
             }
         }
         if (ret == 1) {
-            if (dynstring_append(sql, oa_sqlOrderByDevice) != 0)
+            if (dynstring_append(sql, " ORDER BY D.DEVICE_PID;") != 0)
                 ret = 7;
         }
         if (ret == 1) {

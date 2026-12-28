@@ -1,14 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppclient.h"
 
-extern const char BSS_OPPCLIENT_Read[] __asm__("s_0837a414");
-extern const char BSS_OPPCLIENT_Write[] __asm__("s_0837a144");
-extern const char key_error[] __asm__("s_0837a428");
-extern const char READ_ERROR_DEFAULT[] __asm__("s_0837a430");
-extern const char WRITE_ERROR_DEFAULT[] __asm__("s_0837a444");
-extern const char key_result[] __asm__("s_0837a458");
-extern const char BSS_OPPCLIENT_ERROR_DEFAULT[] __asm__("s_0837a460");
-
 int OPPCLIENT_DeInit(struct oppclient_module **pm);
 
 static inline void oppclient_freeInstance(struct oppclient *inst)
@@ -26,15 +18,15 @@ static inline void oppclient_freeInstance(struct oppclient *inst)
             ident = 0;
             value = 0;
             if (resp->src_addr != 0 && *resp->src_addr != 0) {
-                if (StarRec_PAL_strcmp(*resp->src_addr, BSS_OPPCLIENT_Read) == 0) {
-                    ident = key_error;
-                    value = READ_ERROR_DEFAULT;
-                } else if (StarRec_PAL_strcmp(*resp->src_addr, BSS_OPPCLIENT_Write) == 0) {
-                    ident = key_error;
-                    value = WRITE_ERROR_DEFAULT;
+                if (StarRec_PAL_strcmp(*resp->src_addr, "BSS_OPPCLIENT_Read") == 0) {
+                    ident = "error";
+                    value = "READ_ERROR_DEFAULT";
+                } else if (StarRec_PAL_strcmp(*resp->src_addr, "BSS_OPPCLIENT_Write") == 0) {
+                    ident = "error";
+                    value = "WRITE_ERROR_DEFAULT";
                 } else {
-                    ident = key_result;
-                    value = BSS_OPPCLIENT_ERROR_DEFAULT;
+                    ident = "result";
+                    value = "BSS_OPPCLIENT_ERROR_DEFAULT";
                 }
             }
             if (oppclient_sendGCFResp(inst->module, resp, ident, value) != 0)

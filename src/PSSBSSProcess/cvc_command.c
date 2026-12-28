@@ -1,10 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "cvc.h"
 
-extern struct cvc_req cvc_command_req __asm__("d_083c0b70");
-extern unsigned char cvc_command_buf[] __asm__("d_083b6ed0");
+struct cvc_req cvc_command_req __asm__("d_083c0b70");
 
 int cvc_command(struct cvc_dev *dev, unsigned int cmd) __asm__("FUN_08200874");
+
+unsigned char cvc_command_buf[12] __asm__("d_083b6ed0") = { 205, 4, 0, 0, 2, 6, 96, 15 };
 
 int cvc_command(struct cvc_dev *dev, unsigned int cmd)
 {

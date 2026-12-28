@@ -6,14 +6,11 @@ struct sPhone {
     void *sema;
 };
 
-int StarRec_PAL_SemaTryWait(void *sema) __asm__("FUN_08048524");
+int StarRec_PAL_SemaTryWait(void *sema) __asm__("StarRec_PAL_SemaTryWait");
 int GPhone_Process(void *phone) __asm__("FUN_0815925c");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sPhone_ProcessThread(void *handle) __asm__("FUN_0812124c");
-
-extern const char msg_processThreadProcess[] __asm__("s_083183b0");
-extern const char msg_processThreadTryWait[] __asm__("s_083183e4");
 
 int sPhone_ProcessThread(void *handle)
 {
@@ -31,12 +28,12 @@ int sPhone_ProcessThread(void *handle)
                 ;
             else if (r == 1) {
                 if (GPhone_Process(p->phone) < 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_processThreadProcess);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessThread(): GPhone_Process() failed.");
                     err = 1;
                 } else
                     StarRec_PAL_msleep(30);
             } else {
-                CDispatcher_SendError2Router(p->owner, msg_processThreadTryWait);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessThread(): StarRec_PAL_SemaTryWait() failed.");
                 err = 1;
             }
         } while (r != 0 && err == 0);

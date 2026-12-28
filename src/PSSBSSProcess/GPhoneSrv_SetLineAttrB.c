@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GPhoneSrvLine {
     char pad0[0x154];
     int attrA;

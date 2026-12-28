@@ -24,7 +24,7 @@ struct Psc {
     struct PscJob job;
 };
 
-extern const char psc_job_4200[] __asm__("d_083b2c05+0x15fb");
+extern const char psc_job_4200[] __asm__("d_083b4200");
 
 void Psc_SetParam3(struct Psc *d, int v) __asm__("FUN_08180bd0");
 void Psc_SetParam9(struct Psc *d, int v) __asm__("FUN_08180c00");

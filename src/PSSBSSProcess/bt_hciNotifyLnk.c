@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btstack.h"
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 void bt_hciNotifyRegs(unsigned short mask) __asm__("FUN_081ec180");
 
 void bt_hciNotifyLnk(void *l) __asm__("FUN_081ef6b0");

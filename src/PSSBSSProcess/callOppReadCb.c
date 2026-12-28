@@ -3,16 +3,11 @@
 
 struct opp_codec {
     const char *name;
-    int pad[2];
+    void (*encode)();
+    void (*decode)();
 };
 
 extern struct opp_codec opp_codecs[] __asm__("d_083b6028");
-extern const char key_codec[] __asm__("s_0837a04c");
-extern const char msg_parse_codec[] __asm__("s_0837a054");
-extern const char msg_resp_header_failed[] __asm__("s_0837a080");
-extern const char key_result[] __asm__("s_08378ff0");
-extern const char BSS_OPP_OK[] __asm__("s_08379180");
-extern const char msg_append_failed[] __asm__("s_0837a0b4");
 
 int opp_handleTx(struct bssopp_inst *inst) __asm__("FUN_081c5c74");
 
@@ -46,18 +41,18 @@ int callOppReadCb(struct bssopp *self, void *req)
         resp = 0;
         codec = 0;
         inst = &self->instances[*handle - 1];
-        if (GCFStruct_GetIdentifier(req, key_codec, (void **)&codec) != 0) {
-            CDispatcher_SendError2Router(self->owner, msg_parse_codec);
+        if (GCFStruct_GetIdentifier(req, "codec", (void **)&codec) != 0) {
+            CDispatcher_SendError2Router(self->owner, "callReadCb() : error when parsing codec.");
         } else if (GCFStruct_CreateRespHeader(req, &resp) != 0) {
-            CDispatcher_SendError2Router(self->owner, msg_resp_header_failed);
+            CDispatcher_SendError2Router(self->owner, "callReadCb(): GCFStruct_CreateRespHeader() failed.");
         } else {
             inst->codec = opp_getCodec(codec);
             inst->pending = 1;
             inst->calls[4] = resp;
             ret = opp_handleTx(inst);
         }
-        if (ret == 1 && GCFStruct_AppendIdentFV(resp, key_result, BSS_OPP_OK) != 0)
-            CDispatcher_SendError2Router(self->owner, msg_append_failed);
+        if (ret == 1 && GCFStruct_AppendIdentFV(resp, "result", "BSS_OPP_OK") != 0)
+            CDispatcher_SendError2Router(self->owner, "callReadCb(): GCFStruct_AppendIdentFV() failed.");
     }
     bss_unlock();
     return ret;

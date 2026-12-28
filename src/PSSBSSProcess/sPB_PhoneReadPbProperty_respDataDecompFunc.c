@@ -12,23 +12,10 @@ struct PB_propertyResp {
     int result;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int PhoneResult_fromStr(const char *s, int *out) __asm__("FUN_0805c538");
-
-extern const char msg_badGcf[] __asm__("s_08252680");
-extern const char key_result[] __asm__("s_082526d4");
-extern const char msg_result[] __asm__("s_082526dc");
-extern const char msg_resultId[] __asm__("s_08252740");
-extern const char key_used[] __asm__("s_08252798");
-extern const char msg_used[] __asm__("s_082527a0");
-extern const char key_total[] __asm__("s_08252800");
-extern const char msg_total[] __asm__("s_08252808");
-extern const char key_firstIndex[] __asm__("s_08252868");
-extern const char msg_firstIndex[] __asm__("s_08252874");
-extern const char key_lastIndex[] __asm__("s_082528dc");
-extern const char msg_lastIndex[] __asm__("s_082528e8");
 
 int sPB_PhoneReadPbProperty_respDataDecompFunc(void *pRespGCFStruct, struct PB_propertyResp *pResp) __asm__("FUN_08058aa4");
 
@@ -49,25 +36,32 @@ int sPB_PhoneReadPbProperty_respDataDecompFunc(void *pRespGCFStruct, struct PB_p
         ret = 2;
     else if (pRespGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pResp->owner, msg_badGcf);
-    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, key_result, &ident) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sPB_PhoneReadPbProperty_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, "result", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_result);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sPB_PhoneReadPbProperty_respDataDecompFunc(), function call GCFStruct_GetIdentifier(result) failed.");
     } else if (PhoneResult_fromStr(ident, &pResp->result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_resultId);
-    } else if (GCFStruct_GetInteger(pRespGCFStruct, key_used, &used) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sPB_PhoneReadPbProperty_respDataDecompFunc(), function call PB_PhoneResultID() failed.");
+    } else if (GCFStruct_GetInteger(pRespGCFStruct, "used", &used) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_used);
-    } else if (GCFStruct_GetInteger(pRespGCFStruct, key_total, &total) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sPB_PhoneReadPbProperty_respDataDecompFunc(), function call GCFStruct_GetInteger(used) failed.");
+    } else if (GCFStruct_GetInteger(pRespGCFStruct, "total", &total) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_total);
-    } else if (GCFStruct_GetInteger(pRespGCFStruct, key_firstIndex, &firstIndex) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sPB_PhoneReadPbProperty_respDataDecompFunc(), function call GCFStruct_GetInteger(total) failed.");
+    } else if (GCFStruct_GetInteger(pRespGCFStruct, "first_index", &firstIndex) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_firstIndex);
-    } else if (GCFStruct_GetInteger(pRespGCFStruct, key_lastIndex, &lastIndex) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sPB_PhoneReadPbProperty_respDataDecompFunc(), function call GCFStruct_GetInteger(first_index) failed.");
+    } else if (GCFStruct_GetInteger(pRespGCFStruct, "last_index", &lastIndex) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_lastIndex);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sPB_PhoneReadPbProperty_respDataDecompFunc(), function call GCFStruct_GetInteger(last_index) failed.");
     } else {
         pResp->pProperties->used = *used;
         pResp->pProperties->total = *total;

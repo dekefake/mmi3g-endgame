@@ -17,7 +17,7 @@ struct btvnd_bss {
     void *cfgGetString;
 };
 
-extern struct btvnd_bss btvnd_bss __asm__("d_083d5e40");
+struct btvnd_bss btvnd_bss __asm__("d_083d5e40");
 
 int hci_monitorPacket(void *p) __asm__("FUN_081e26bc");
 int hci_monitorEnable(void) __asm__("FUN_081e2528");

@@ -24,8 +24,8 @@ struct AC75 {
 };
 
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int GPhoneParse_String(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163f38");
 
 void AC75_UrcRevision(struct AC75 *d, char **line, int *status, int idx) __asm__("FUN_0816d214");

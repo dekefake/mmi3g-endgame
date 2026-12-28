@@ -9,12 +9,12 @@ struct SieHfp {
     char clcc[4];
 };
 
-extern const char empty[] __asm__("d_083581a5+3");
+extern const char empty[] __asm__("d_083581a8");
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 int GPhoneParse_UInt(char **p, int *status, unsigned int *out, char c) __asm__("FUN_08163a84");
 int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163b5c");
-int FUN_08046bc4(const char *in, int len, char *out, int max) __asm__("FUN_08046bc4");
+int CSet_UCS2hex_To_UTF8(const char *in, int len, char *out, int max);
 int GPhoneSrv_SetLineState(struct GPhoneSrv *s, unsigned int line, unsigned int state) __asm__("FUN_0815af64");
 int GPhoneSrv_SetLine(struct GPhoneSrv *d, int idx, const char *number, unsigned int type, const char *name) __asm__("FUN_0815c270");
 int GPhoneSrv_SetLineAttrA(struct GPhoneSrv *d, int idx, int v) __asm__("FUN_0815c406");
@@ -55,7 +55,7 @@ void SieHfp_UrcClcc(struct SieHfp *d, char **p, int *status)
         pnumber = number;
         if (GPhoneParse_UInt(p, status, &type, ',') != 0) {
             GPhoneParse_QuotedString(p, status, raw, sizeof rawName, 0);
-            if (FUN_08046bc4(raw, -1, name, sizeof name) != 0)
+            if (CSet_UCS2hex_To_UTF8(raw, -1, name, sizeof name) != 0)
                 *status = 2;
             pname = name;
         }

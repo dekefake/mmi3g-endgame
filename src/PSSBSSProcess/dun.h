@@ -43,7 +43,8 @@ int dun_AppendData(struct dun *self, int slot, const char *ident, const char *va
 
 struct dun_port {
     const char *codec;
-    int pad[2];
+    void (*encode)();
+    void (*decode)();
 };
 
 extern struct dun_port dun_ports[] __asm__("d_083b64d0");
@@ -60,14 +61,14 @@ struct dun_module {
 };
 
 void dun_FreeInstanceData(struct dun *self) __asm__("FUN_081d1060");
-int StarRec_PAL_TimerDeInit(void *timer) __asm__("FUN_08046dbc");
-int StarRec_PAL_TimerInit(void *timer, int ms) __asm__("FUN_08046c88");
+int StarRec_PAL_TimerDeInit(void *timer) __asm__("StarRec_PAL_TimerDeInit");
+int StarRec_PAL_TimerInit(void *timer, int ms) __asm__("StarRec_PAL_TimerInit");
 void dun_Reset(struct dun *self) __asm__("FUN_081d0c14");
 struct dun_callback {
-    int msg;
-    int a;
-    int b;
-    int c;
+    const char *msg;
+    const char *a;
+    const char *b;
+    void (*c)();
 };
 int dun_registerCallbacks(struct dun_module *self, struct dun_callback *cb) __asm__("FUN_081d1228");
 

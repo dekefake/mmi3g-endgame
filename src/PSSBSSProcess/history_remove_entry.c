@@ -3,6 +3,8 @@
 
 int history_remove_entry(const char *addr, const char *service) __asm__("FUN_081e10fc");
 
+struct hist_entry hist_entries[320] __asm__("d_083bcc74");
+
 int history_remove_entry(const char *addr, const char *service)
 {
     int ret = 5;

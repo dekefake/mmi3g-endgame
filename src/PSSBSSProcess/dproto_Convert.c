@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
-unsigned int strlen(const char *s) __asm__("FUN_080468d0");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
+unsigned int strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int StarRec_UTF8_strlen(const char *s);
 int shiftJIS_To_utf8(const char *src, int srcLen, char *dst, int dstSize);
 int iso8859_1_To_utf8(const char *src, int srcLen, char *dst, int dstSize);

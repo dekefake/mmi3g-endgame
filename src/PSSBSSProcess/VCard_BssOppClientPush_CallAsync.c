@@ -8,28 +8,13 @@ struct VCard {
     int pushCallId;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("FUN_08046fb4");
-int GCFStruct_CreateCallHeader(const char *router, const char *name, int callId, void **gcf) __asm__("FUN_0804752c");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-
-extern const char msg_badName[] __asm__("s_08249fec");
-extern const char msg_badType[] __asm__("s_0824a02c");
-extern const char msg_callIdFailed[] __asm__("s_0824a06c");
-extern const char str_sysCall[] __asm__("s_082499d4");
-extern const char msg_headerFailed[] __asm__("s_0824a0c4");
-extern const char key_handle[] __asm__("s_08248880");
-extern const char msg_handleFailed[] __asm__("s_0824a11c");
-extern const char key_name[] __asm__("s_082487c4");
-extern const char msg_nameFailed[] __asm__("s_0824a17c");
-extern const char key_length[] __asm__("s_08248820");
-extern const char msg_lengthFailed[] __asm__("s_0824a1e0");
-extern const char key_type[] __asm__("s_0824a240");
-extern const char msg_typeFailed[] __asm__("s_0824a248");
-extern const char msg_sendFailed[] __asm__("s_0824a2ac");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("SysCallMgr_GetNextCallId");
+int GCFStruct_CreateCallHeader(const char *router, const char *name, int callId, void **gcf) __asm__("SysCallMgr_CreateCallHeader");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 
 int VCard_BssOppClientPush_CallAsync(struct VCard *v, int handle, const char *pName, int length, const char *pType)
     __asm__("FUN_08051484");
@@ -42,28 +27,35 @@ int VCard_BssOppClientPush_CallAsync(struct VCard *v, int handle, const char *pN
 
     if (v != 0) {
         if (pName == 0)
-            CDispatcher_SendError2Router(v->owner, msg_badName);
+            CDispatcher_SendError2Router(v->owner, "VCard_BssOppClientPush_CallAsync(), invalid parameter \"pName\".");
         else if (pType == 0)
-            CDispatcher_SendError2Router(v->owner, msg_badType);
+            CDispatcher_SendError2Router(v->owner, "VCard_BssOppClientPush_CallAsync(), invalid parameter \"pType\".");
         else if (SysCallMgr_GetNextCallId(v->sysCallMgr, &callId) != 0)
-            CDispatcher_SendError2Router(v->owner, msg_callIdFailed);
-        else if (GCFStruct_CreateCallHeader(v->router, str_sysCall, callId, &gcf) != 0)
-            CDispatcher_SendError2Router(v->owner, msg_headerFailed);
-        else if (GCFStruct_AppendIntFV(gcf, key_handle, handle) != 0) {
+            CDispatcher_SendError2Router(v->owner,
+                "VCard_BssOppClientPush_CallAsync(), function call SysCallMgr_GetNextCallId() failed.");
+        else if (GCFStruct_CreateCallHeader(v->router, "BSS_OPPCLIENT_Push", callId, &gcf) != 0)
+            CDispatcher_SendError2Router(v->owner,
+                "VCard_BssOppClientPush_CallAsync(), function call GCFStruct_CreateCallHeader() failed.");
+        else if (GCFStruct_AppendIntFV(gcf, "handle", handle) != 0) {
             GCFStruct_FreeGCFStruct(gcf);
-            CDispatcher_SendError2Router(v->owner, msg_handleFailed);
-        } else if (GCFStruct_AppendStringFV(gcf, key_name, pName) != 0) {
+            CDispatcher_SendError2Router(v->owner,
+                "sVCard_BssOppClientPush_callDataCompFunc(), function call GCFStruct_AppendIntFV(handle) failed.");
+        } else if (GCFStruct_AppendStringFV(gcf, "name", pName) != 0) {
             GCFStruct_FreeGCFStruct(gcf);
-            CDispatcher_SendError2Router(v->owner, msg_nameFailed);
-        } else if (GCFStruct_AppendIntFV(gcf, key_length, length) != 0) {
+            CDispatcher_SendError2Router(v->owner,
+                "sVCard_BssOppClientPush_callDataCompFunc(), function call GCFStruct_AppendStringFV(name) failed.");
+        } else if (GCFStruct_AppendIntFV(gcf, "length", length) != 0) {
             GCFStruct_FreeGCFStruct(gcf);
-            CDispatcher_SendError2Router(v->owner, msg_lengthFailed);
-        } else if (GCFStruct_AppendStringFV(gcf, key_type, pType) != 0) {
+            CDispatcher_SendError2Router(v->owner,
+                "sVCard_BssOppClientPush_callDataCompFunc(), function call GCFStruct_AppendIntFV(length) failed.");
+        } else if (GCFStruct_AppendStringFV(gcf, "type", pType) != 0) {
             GCFStruct_FreeGCFStruct(gcf);
-            CDispatcher_SendError2Router(v->owner, msg_typeFailed);
+            CDispatcher_SendError2Router(v->owner,
+                "sVCard_BssOppClientPush_callDataCompFunc(), function call GCFStruct_AppendStringFV(type) failed.");
         } else if (CDispatcher_SendGCFStruct2Router(v->owner, gcf) != 0) {
             GCFStruct_FreeGCFStruct(gcf);
-            CDispatcher_SendError2Router(v->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(v->owner,
+                "sVCard_BssOppClientPush_callDataCompFunc(), send GCF message to router failed.");
         } else {
             v->pushCallId = callId;
             ret = 0;

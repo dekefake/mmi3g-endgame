@@ -33,12 +33,12 @@ struct VCardDyn_openCtx {
     char service[1];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int ObjectAccessCore_Begin(void *db, const char *name) __asm__("FUN_08079ec4");
 int ObjectAccessCore_Rollback(void *db, const char *name) __asm__("FUN_08079f9c");
 int VCardDyn_DASetEventDestination_Call(struct VCardDyn *m) __asm__("FUN_0809e7d8");
@@ -53,28 +53,6 @@ int VcardResult_toStr(int v, const char **out) __asm__("FUN_080a0784");
 int VCardDyn_Common_SysCallResp(struct VCardDyn *m, void *resp, const char *name, const char *value)
     __asm__("FUN_080a0cc8");
 
-extern const char str_systemError[] __asm__("s_082b468c");
-extern const char msg_version[] __asm__("s_082b46a8");
-extern const char msg_badAddress[] __asm__("s_082b46fc");
-extern const char msg_badService[] __asm__("s_082b472c");
-extern const char msg_dbNotOpened[] __asm__("s_082b475c");
-extern const char str_OPP[] __asm__("d_082b4794");
-extern const char str_BSS_OPP[] __asm__("s_082b4798");
-extern const char str_OPPCLIENT[] __asm__("s_082b47a0");
-extern const char str_BSS_OPPCLIENT[] __asm__("s_082b47ac");
-extern const char msg_unknownService[] __asm__("s_082b47bc");
-extern const char str_DA_BTSERVICE_OPP[] __asm__("s_082b47e4");
-extern const char str_importTransaction[] __asm__("s_082b47f8");
-extern const char msg_beginTransaction[] __asm__("s_082b4814");
-extern const char msg_rollbackTransaction[] __asm__("s_082b4844");
-extern const char msg_invalidState[] __asm__("s_082b4878");
-extern const char msg_resultStringFailed[] __asm__("s_082b489c");
-extern const char id_result[] __asm__("s_082b48f4");
-extern const char msg_sysCallRespFailed[] __asm__("s_082b48fc");
-extern const char str_aborted[] __asm__("s_082b4954");
-extern const char msg_aborted[] __asm__("s_082b496c");
-extern const char msg_discarded[] __asm__("s_082b49b4");
-
 void VCardDyn_GcfMsgMgr_Call_OpenCB(void *arg, int status) __asm__("FUN_0809b78c");
 
 static int sVCardDyn_Open(struct VCardDyn *m, const char *address, const char *pService)
@@ -87,9 +65,9 @@ static int sVCardDyn_Open(struct VCardDyn *m, const char *address, const char *p
     if (m == 0)
         ;
     else if (address == 0)
-        CDispatcher_SendError2Router(m->owner, msg_badAddress);
+        CDispatcher_SendError2Router(m->owner, "sVCardDyn_Open(), invalid parameter \"address\".");
     else if (pService == 0)
-        CDispatcher_SendError2Router(m->owner, msg_badService);
+        CDispatcher_SendError2Router(m->owner, "sVCardDyn_Open(), invalid parameter \"pService\".");
     else {
         do {
             switch (state) {
@@ -98,9 +76,9 @@ static int sVCardDyn_Open(struct VCardDyn *m, const char *address, const char *p
                     reopen = 1;
                     state = 7;
                 } else if (m->recv.dbOpened == 0) {
-                    CDispatcher_SendError2Router(m->owner, msg_dbNotOpened);
+                    CDispatcher_SendError2Router(m->owner, "sVCardDyn_Open(), Object Access database not opened.");
                     state = 0;
-                } else if (StarRec_PAL_strcmp(str_OPP, pService) == 0) {
+                } else if (StarRec_PAL_strcmp("OPP", pService) == 0) {
                     struct VCardDynRecv *r = &m->recv;
                     m->recv.isClient = 0;
                     m->recv.importA = 0;
@@ -122,16 +100,16 @@ static int sVCardDyn_Open(struct VCardDyn *m, const char *address, const char *p
                     r->objectId = 0;
                     r->f44 = 0;
                     r->f60 = 0;
-                    commInst = str_BSS_OPP;
+                    commInst = "BSS_OPP";
                     r->count = 0;
                     r->importB = 0;
-                } else if (StarRec_PAL_strcmp(str_OPPCLIENT, pService) == 0) {
+                } else if (StarRec_PAL_strcmp("OPPCLIENT", pService) == 0) {
                     m->recv.isClient = 1;
                     StarRec_PAL_strcpy(m->address, address);
                     state = 2;
-                    commInst = str_BSS_OPPCLIENT;
+                    commInst = "BSS_OPPCLIENT";
                 } else {
-                    CDispatcher_SendError2Router(m->owner, msg_unknownService);
+                    CDispatcher_SendError2Router(m->owner, "sVCardDyn_Open(), unknown service type.");
                     state = 0;
                 }
                 break;
@@ -150,7 +128,7 @@ static int sVCardDyn_Open(struct VCardDyn *m, const char *address, const char *p
                 break;
             case 4: {
                 struct VCardDynRecv *r = &m->recv;
-                if (VCardDyn_DAOpen_Call(m, commInst, r->handle, str_DA_BTSERVICE_OPP) == 0) {
+                if (VCardDyn_DAOpen_Call(m, commInst, r->handle, "DA_BTSERVICE_OPP") == 0) {
                     m->u.flags |= 2;
                     state = 6;
                     if (r->isClient != 0) {
@@ -163,8 +141,8 @@ static int sVCardDyn_Open(struct VCardDyn *m, const char *address, const char *p
                 break;
             }
             case 6:
-                if (ObjectAccessCore_Begin(m->oacore, str_importTransaction) == 1) {
-                    CDispatcher_SendInfo2Router(m->owner, msg_beginTransaction);
+                if (ObjectAccessCore_Begin(m->oacore, "_VCARD_IMPORT_TRANSACTION_") == 1) {
+                    CDispatcher_SendInfo2Router(m->owner, "sVCardDyn_Open(), begin database transaction.");
                     state = 5;
                     m->u.flags |= 0x20;
                     ret = 1;
@@ -187,8 +165,8 @@ static int sVCardDyn_Open(struct VCardDyn *m, const char *address, const char *p
                 unsigned int bit = 0x100;
 
                 if (m->u.flags & 0x20) {
-                    if (ObjectAccessCore_Rollback(m->oacore, str_importTransaction) == 1)
-                        CDispatcher_SendInfo2Router(m->owner, msg_rollbackTransaction);
+                    if (ObjectAccessCore_Rollback(m->oacore, "_VCARD_IMPORT_TRANSACTION_") == 1)
+                        CDispatcher_SendInfo2Router(m->owner, "sVCardDyn_Open(), rollback database transaction.");
                     m->u.flags &= ~0x20;
                 }
                 if (m->u.flags & bit) {
@@ -209,7 +187,7 @@ static int sVCardDyn_Open(struct VCardDyn *m, const char *address, const char *p
                 break;
             }
             default:
-                CDispatcher_SendError2Router(m->owner, msg_invalidState);
+                CDispatcher_SendError2Router(m->owner, "sVCardDyn_Open(), invalid state.");
                 state = 0;
                 break;
             }
@@ -221,27 +199,33 @@ static int sVCardDyn_Open(struct VCardDyn *m, const char *address, const char *p
 void VCardDyn_GcfMsgMgr_Call_OpenCB(void *arg, int status)
 {
     struct VCardDyn_openCtx *ctx = arg;
-    const char *result = str_systemError;
+    const char *result = "VCARD_RESULT_SYSTEM_ERROR";
 
     if (ctx == 0)
         return;
     if (ctx->m != 0) {
         if (status == 1) {
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_version);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "vCardDyn dynamic service component, //dss/Development, revision=15, date=2008-10-22");
             if (VcardResult_toStr(sVCardDyn_Open(ctx->m, ctx->address, ctx->service), &result) == 1)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_resultStringFailed);
-            if (VCardDyn_Common_SysCallResp(ctx->m, ctx->req, id_result, result) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_sysCallRespFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCardDyn_GcfMsgMgr_Call_OpenCB(), function call VCardDyn_VCardResultString() failed.");
+            if (VCardDyn_Common_SysCallResp(ctx->m, ctx->req, "result", result) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCardDyn_GcfMsgMgr_Call_OpenCB(), function call VCardDyn_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            if (VCardDyn_Common_SysCallResp(ctx->m, ctx->req, id_result, str_aborted) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_sysCallRespFailed);
+            if (VCardDyn_Common_SysCallResp(ctx->m, ctx->req, "result", "VCARD_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCardDyn_GcfMsgMgr_Call_OpenCB(), function call VCardDyn_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "VCardDyn_GcfMsgMgr_Call_OpenCB(), system call <vCardDyn>_Open aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "VCardDyn_GcfMsgMgr_Call_OpenCB(), system call <vCardDyn>_Open discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

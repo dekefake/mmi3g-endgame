@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btmgr.h"
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 
 int btmgr_moduleSetCtx(int ctx, const char *name) __asm__("FUN_08202a24");
 

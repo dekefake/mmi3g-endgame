@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btprof.h"
 
-
 int bt_diagStart(int diag, int arg) __asm__("FUN_081d77b4");
 
 int bt_diagStart(int diag, int arg)

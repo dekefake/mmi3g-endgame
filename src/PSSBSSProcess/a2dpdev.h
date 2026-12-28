@@ -32,9 +32,9 @@ extern void *a2dp_sinkItems __asm__("d_083b8b6c");
 extern struct a2dp_slot *a2dp_srcStreams __asm__("d_083b8b70");
 extern struct a2dp_slot *a2dp_sinkStreams __asm__("d_083b8b74");
 
-int StarRec_LL_getFirst(void *list, void *item) __asm__("FUN_080480fc");
-int StarRec_LL_getNext(void *list, void *item) __asm__("FUN_08047e5c");
-int StarRec_LL_deInit(void *list) __asm__("FUN_08046be0");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *internStarRec_PAL_calloc(int n, int size) __asm__("FUN_08046d14");
+int StarRec_LL_getFirst(void *list, void *item) __asm__("StarRec_LL_getFirst");
+int StarRec_LL_getNext(void *list, void *item) __asm__("StarRec_LL_getNext");
+int StarRec_LL_deInit(void *list) __asm__("StarRec_LL_deInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *internStarRec_PAL_calloc(int n, int size) __asm__("internStarRec_PAL_calloc");
 int a2dp_cmpSeid(const char *a, const char *b) __asm__("FUN_081d9348");

@@ -5,9 +5,6 @@ int GetPhonebookEntryFromGCF(struct GRemoteCtrl_Elem **out, struct RcssSrv *s, v
     __asm__("FUN_0810bb38");
 int RcssMsgReceive_PbkEditEntry(struct RcssSrv *s, void *msg) __asm__("FUN_0810c4d4");
 
-extern const char msg_pbkEditGet[] __asm__("s_082fba60");
-extern const char msg_pbkEditResp[] __asm__("s_082fbaa0");
-
 int RcssMsgReceive_PbkEditEntry(struct RcssSrv *s, void *msg)
 {
     int ok = 1;
@@ -18,11 +15,12 @@ int RcssMsgReceive_PbkEditEntry(struct RcssSrv *s, void *msg)
     else {
         e = 0;
         if (GetPhonebookEntryFromGCF(&e, s, msg, 0) != 3) {
-            CDispatcher_SendError2Router(s->owner, msg_pbkEditGet);
+            CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_PbkEditEntry(): GetPhonebookEntryFromGCF failed.");
             ok = 0;
         } else if (e != 0) {
             if (GRemote_onSendResp(s->grc, 129, e, 0) == 0) {
-                CDispatcher_SendError2Router(s->owner, msg_pbkEditResp);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PbkEditEntry(): GRemote_onSendResp (GREMOTE_CMD_PbkEntriesUpdate) failed.");
                 ok = 0;
             }
         }

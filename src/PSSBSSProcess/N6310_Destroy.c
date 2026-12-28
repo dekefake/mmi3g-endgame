@@ -36,10 +36,9 @@ struct N6310 {
     char f928[0x934 - 0x928];
 };
 
-extern char n6310_state[] __asm__("d_083b7075+0xdb3");
-extern char s_fmt[] __asm__("s_08356bd0");
+char n6310_state[20] __asm__("d_083b7e28");
 
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int FUN_081a5694(void *p) __asm__("FUN_081a5694");
 int FUN_081a5860(void *p) __asm__("FUN_081a5860");
@@ -61,7 +60,7 @@ static __inline__ char *N6310_StateStr(struct N6310 *h)
 {
     char *p = n6310_state + 9;
 
-    StarRec_PAL_sprintf(n6310_state, s_fmt, h);
+    StarRec_PAL_sprintf(n6310_state, "%08X ", h);
     *p++ = h->open ? 'I' : '-';
     *p++ = h->req.id ? 'p' : '-';
     *p++ = h->wait ? 'W' : '-';

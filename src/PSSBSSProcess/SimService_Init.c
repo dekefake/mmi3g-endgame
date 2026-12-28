@@ -57,58 +57,75 @@ struct SimService_Call {
     void (*cb)(void);
 };
 
-extern const char msg_calloc[] __asm__("s_0834d2a0");
-extern const char codec_hex[] __asm__("s_0834ce50");
-extern const char msg_cdParam[] __asm__("s_0834d2d4");
-extern const char key_stringListSize[] __asm__("s_0834d308");
-extern const char msg_cdGetInt[] __asm__("s_0834d318");
-extern const char key_name[] __asm__("s_0834d364");
-extern const char msg_cdGetString[] __asm__("s_0834d36c");
-extern const char msg_cdCalloc[] __asm__("s_0834d3b4");
-extern const char msg_cdStrcpy[] __asm__("s_0834d3f0");
-extern const char msg_checkDef[] __asm__("s_0834d42c");
-extern const char msg_eventMgr[] __asm__("s_0834d470");
-extern const char msg_codecMgr[] __asm__("s_0834d4a8");
-extern const char msg_mutexInit[] __asm__("s_0834d4ec");
-extern const char msg_semaInit[] __asm__("s_0834d52c");
-extern const char str_timerThread[] __asm__("s_0834d56c");
-extern const char str_procThread[] __asm__("s_0834d578");
-extern const char msg_threadInit[] __asm__("s_0834d590");
-extern const char msg_rcCallListener[] __asm__("s_0834d5d0");
-extern const char msg_rcCalloc[] __asm__("s_0834d618");
-extern const char str_separator[] __asm__("s_0834d654");
-extern const char msg_rcRespListener[] __asm__("s_0834d658");
-extern const char msg_rcEvntListener[] __asm__("s_0834d6a4");
-extern const char msg_regCallbacks[] __asm__("s_0834d6ec");
-extern const char msg_threadCreate[] __asm__("s_0834d734");
-extern const char str_dummyA[] __asm__("s_0834d0dc");
-extern const char str_dummyB[] __asm__("s_0834cf50");
-extern const void *simService_codecs[] __asm__("d_083b1910");
-extern const struct SimService_Call simService_calls[] __asm__("d_083b1934");
-
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int Config_GetInt(void *cfg, const char *sect, const char *key, int a, int min, int max, int def, int *out) __asm__("FUN_080484d0");
-int ConfigMgr_GetValueStringDef(void *cfg, const char *section, const char *key, const char *def, char **value, unsigned int *len) __asm__("FUN_08048000");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int EventMgr_Init(struct EventMgr **m, void *owner) __asm__("FUN_0804759c");
-int StarRec_StrCodecMgrInit(void **mgr, const void **codecs) __asm__("FUN_08047c48");
-int StarRec_PAL_MutexInit(struct SimService_Mutex *m) __asm__("FUN_08048380");
-int StarRec_PAL_SemaInit(void **s, int n) __asm__("FUN_08047120");
-int StarRec_PAL_ThreadInit(void **t, const char *name, int prio) __asm__("FUN_08048770");
-int StarRec_PAL_ThreadCreate(void *thread, void (*func)(void), void *arg) __asm__("FUN_08048984");
-int CDispatcher_AddCallMsgListener(void *owner, void *dispatcher, const char *msg, const char *a, const char *b, void (*cb)(void), void *ctx) __asm__("FUN_080481c0");
-int CDispatcher_AddRespMsgListenerSrc(void *owner, void *dispatcher, const char *src, void (*cb)(void), void *ctx) __asm__("FUN_08047270");
-int CDispatcher_AddEvntMsgListener(void *owner, void *dispatcher, const char *src, void (*cb)(void), void *ctx) __asm__("FUN_080473a4");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int Config_GetInt(void *cfg, const char *sect, const char *key, int a, int min, int max, int def, int *out) __asm__("ConfigMgr_GetValueIntegerElemDef");
+int ConfigMgr_GetValueStringDef(void *cfg, const char *section, const char *key, const char *def, char **value, unsigned int *len) __asm__("ConfigMgr_GetValueStringDef");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int EventMgr_Init(struct EventMgr **m, void *owner) __asm__("EventMgr_Init");
+int StarRec_StrCodecMgrInit(void **mgr, const void **codecs) __asm__("StarRec_StrCodecMgrInit");
+int StarRec_PAL_MutexInit(struct SimService_Mutex *m) __asm__("StarRec_PAL_MutexInit");
+int StarRec_PAL_SemaInit(void **s, int n) __asm__("StarRec_PAL_SemaInit");
+int StarRec_PAL_ThreadInit(void **t, const char *name, int prio) __asm__("StarRec_PAL_ThreadInit");
+int StarRec_PAL_ThreadCreate(void *thread, void (*func)(void), void *arg) __asm__("StarRec_PAL_ThreadCreate");
+int CDispatcher_AddCallMsgListener(void *owner, void *dispatcher, const char *msg, const char *a, const char *b, void (*cb)(void), void *ctx) __asm__("CDispatcher_AddCallMsgListener");
+int CDispatcher_AddRespMsgListenerSrc(void *owner, void *dispatcher, const char *src, void (*cb)(void), void *ctx) __asm__("CDispatcher_AddRespMsgListenerSrc");
+int CDispatcher_AddEvntMsgListener(void *owner, void *dispatcher, const char *src, void (*cb)(void), void *ctx) __asm__("CDispatcher_AddEvntMsgListener");
 void sSimService_DummyCallback(void) __asm__("FUN_081562ac");
 void sSimService_ResponseCallbck(void) __asm__("FUN_08156f60");
 void sSimService_EventCallback(void) __asm__("FUN_08156d80");
 void sSimService_TimerThread(void) __asm__("FUN_08154dc8");
 void sSimService_SIMClntProcThrd(void) __asm__("FUN_08154d20");
 int SimService_DeInit(struct SimService **pp) __asm__("FUN_08154634");
+
+void StarRec_NoneCodecEncode();
+void StarRec_NoneCodecDecode();
+void StarRec_HexCodecEncode();
+void StarRec_HexCodecDecode();
+
+const void *simService_codecs[] __asm__("d_083b1910") = {
+    "CODEC_NONE", StarRec_NoneCodecEncode, StarRec_NoneCodecDecode, "CODEC_HEX", StarRec_HexCodecEncode,
+    StarRec_HexCodecDecode, 0, 0, 0
+};
+
+void sSimService_OpenCallback() __asm__("FUN_08155aac");
+void sSimService_CloseCallback() __asm__("FUN_081557e4");
+void sSimService_ConnectCallback() __asm__("FUN_08156464");
+void sSimService_DisconCallback() __asm__("FUN_08154fe4");
+void sSimService_SetEvDstCallbck() __asm__("FUN_08155158");
+void sSimService_RegEvntCallback() __asm__("FUN_08155368");
+void sSimService_DeRegEvntCallbck() __asm__("FUN_081555f8");
+void sSimService_GetVersCallback() __asm__("FUN_08156104");
+
+struct SimService_Call simService_calls[] __asm__("d_083b1934") = {
+    { "Open",
+        "sap_handle:INT,                sap_read_name:STRING,                sap_write_name:STRING,                nad_handle:INT,                nad_phone_name:STRING,                nad_read_name:STRING,                nad_write_name:STRING",
+        "result:[SIMSERVICE_RESULT_OK,                                                            SIMSERVICE_RESULT_TIMEOUT,                                                            SIMSERVICE_RESULT_NOT_ALLOWED,                                                            SIMSERVICE_RESULT_PARAMETER_ERROR,                                                            SIMSERVICE_RESULT_NOT_OPEN]",
+        sSimService_OpenCallback },
+    { "Close", "",
+        "result:[SIMSERVICE_RESULT_OK,                                                            SIMSERVICE_RESULT_TIMEOUT,                                                            SIMSERVICE_RESULT_NOT_ALLOWED,                                                            SIMSERVICE_RESULT_PARAMETER_ERROR,                                                            SIMSERVICE_RESULT_NOT_OPEN]",
+        sSimService_CloseCallback },
+    { "Connect", "",
+        "result:[SIMSERVICE_RESULT_OK,                                                            SIMSERVICE_RESULT_TIMEOUT,                                                            SIMSERVICE_RESULT_NOT_ALLOWED,                                                            SIMSERVICE_RESULT_PARAMETER_ERROR,                                                            SIMSERVICE_RESULT_NOT_OPEN]",
+        sSimService_ConnectCallback },
+    { "Disconnect", "",
+        "result:[SIMSERVICE_RESULT_OK,                                                            SIMSERVICE_RESULT_TIMEOUT,                                                            SIMSERVICE_RESULT_NOT_ALLOWED,                                                            SIMSERVICE_RESULT_PARAMETER_ERROR,                                                            SIMSERVICE_RESULT_NOT_OPEN]",
+        sSimService_DisconCallback },
+    { "SetEventDestination", "destination:STRING",
+        "result:[SIMSERVICE_RESULT_OK,                                                            SIMSERVICE_RESULT_TIMEOUT,                                                            SIMSERVICE_RESULT_NOT_ALLOWED,                                                            SIMSERVICE_RESULT_PARAMETER_ERROR,                                                            SIMSERVICE_RESULT_NOT_OPEN]",
+        sSimService_SetEvDstCallbck },
+    { "RegisterEvents", "event_list: LIST (1) OF STRING",
+        "result:[SIMSERVICE_RESULT_OK, SIMSERVICE_RESULT_PARAMETER_ERROR]", sSimService_RegEvntCallback },
+    { "DeRegisterEvents", "event_list: LIST (1) OF STRING",
+        "result:[SIMSERVICE_RESULT_OK, SIMSERVICE_RESULT_PARAMETER_ERROR]", sSimService_DeRegEvntCallbck },
+    { "GetVersion", "",
+        "def_version_list:LIST (2) OF STRING, need_version_list:LIST (2) OF STRING, getversion_error:[SIMSERVICE_RESULT_OK, SIMSERVICE_RESULT_ERROR, SIMSERVICE_RESULT_TIMEOUT]",
+        sSimService_GetVersCallback },
+    { 0 },
+};
 
 static __inline__ int sSimService_CheckDefValues(struct SimService *const s, void *const cfg)
 {
@@ -118,19 +135,20 @@ static __inline__ int sSimService_CheckDefValues(struct SimService *const s, voi
     unsigned int len = 0;
 
     if (cfg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_cdParam);
+        CDispatcher_SendError2Router(s->owner, "sSimService_CheckDefValues() : invalid parameter.");
         ret = 1;
-    } else if (Config_GetInt(cfg, s->info->component, key_stringListSize, 0, 1, 1000, 30, &size) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_cdGetInt);
+    } else if (Config_GetInt(cfg, s->info->component, "StringListSize", 0, 1, 1000, 30, &size) != 0) {
+        CDispatcher_SendError2Router(s->owner,
+            "sSimService_CheckDefValues() : ConfigMgr_GetValueIntegerElemDef() failed.");
         ret = 1;
-    } else if (ConfigMgr_GetValueStringDef(cfg, s->info->component, key_name, s->info->component, &value, &len) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_cdGetString);
+    } else if (ConfigMgr_GetValueStringDef(cfg, s->info->component, "Name", s->info->component, &value, &len) != 0) {
+        CDispatcher_SendError2Router(s->owner, "sSimService_CheckDefValues() : ConfigMgr_GetValueStringDef() failed.");
         ret = 1;
     } else if ((s->name = internStarRec_PAL_calloc(len + 1, 1)) == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_cdCalloc);
+        CDispatcher_SendError2Router(s->owner, "sSimService_CheckDefValues() : StarRec_PAL_calloc() failed.");
         ret = 1;
     } else if (StarRec_PAL_strcpy(s->name, value) == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_cdStrcpy);
+        CDispatcher_SendError2Router(s->owner, "sSimService_CheckDefValues() : StarRec_PAL_strcpy() failed.");
         ret = 1;
     }
     return ret;
@@ -144,21 +162,25 @@ static __inline__ int sSimService_RegCallbacks(struct SimService *s)
 
     if (s == 0)
         ret = 1;
-    else if (CDispatcher_AddCallMsgListener(s->owner, s->info->service, s->name, str_dummyA, str_dummyB, sSimService_DummyCallback, s) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_rcCallListener);
+    else if (CDispatcher_AddCallMsgListener(s->owner, s->info->service, s->name, "",
+        "result:[SIMSERVICE_RESULT_OK,                                                            SIMSERVICE_RESULT_TIMEOUT,                                                            SIMSERVICE_RESULT_NOT_ALLOWED,                                                            SIMSERVICE_RESULT_PARAMETER_ERROR,                                                            SIMSERVICE_RESULT_NOT_OPEN]",
+        sSimService_DummyCallback, s) != 0) {
+        CDispatcher_SendError2Router(s->owner,
+            "sSimService_RegCallbacks()   : CDispatcher_AddCallMsgListener() failed.");
         ret = 1;
     } else {
         call = simService_calls;
         while ((call->name != 0) & (ret == 0)) {
             if ((name = internStarRec_PAL_calloc(StarRec_PAL_strlen(s->name) + StarRec_PAL_strlen(call->name) + 2, 1)) == 0) {
-                CDispatcher_SendError2Router(s->owner, msg_rcCalloc);
+                CDispatcher_SendError2Router(s->owner, "sSimService_RegCallbacks()   : StarRec_PAL_calloc() failed.");
                 ret = 1;
             } else {
                 StarRec_PAL_strcpy(name, s->name);
-                StarRec_PAL_strcat(name, str_separator);
+                StarRec_PAL_strcat(name, "_");
                 StarRec_PAL_strcat(name, call->name);
                 if (CDispatcher_AddCallMsgListener(s->owner, s->info->service, name, call->a, call->b, call->cb, s) != 0) {
-                    CDispatcher_SendError2Router(s->owner, msg_rcCallListener);
+                    CDispatcher_SendError2Router(s->owner,
+                        "sSimService_RegCallbacks()   : CDispatcher_AddCallMsgListener() failed.");
                     ret = 1;
                 }
                 internStarRec_PAL_free(name);
@@ -168,13 +190,15 @@ static __inline__ int sSimService_RegCallbacks(struct SimService *s)
     }
     if (ret == 0) {
         if (CDispatcher_AddRespMsgListenerSrc(s->owner, s->info->service, s->name, sSimService_ResponseCallbck, s) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_rcRespListener);
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_RegCallbacks()   : CDispatcher_AddRespMsgListenerSrc() failed.");
             ret = 1;
         }
     }
     if (ret == 0) {
         if (CDispatcher_AddEvntMsgListener(s->owner, s->info->service, s->name, sSimService_EventCallback, s) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_rcEvntListener);
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_RegCallbacks()   : CDispatcher_AddEvntMsgListener() failed.");
             ret = 1;
         }
     }
@@ -192,7 +216,7 @@ int SimService_Init(struct SimService **pp, void *owner, void *cfg, struct SimSe
     if (pp == 0 || owner == 0 || cfg == 0 || info == 0)
         ret = 1;
     else if ((s = internStarRec_PAL_calloc(1, sizeof(struct SimService)), m = s, s) == 0) {
-        CDispatcher_SendError2Router(owner, msg_calloc);
+        CDispatcher_SendError2Router(owner, "SimService_Init()            : no memory available.");
         ret = 1;
     } else {
         s->owner = owner;
@@ -226,51 +250,53 @@ int SimService_Init(struct SimService **pp, void *owner, void *cfg, struct SimSe
         s->buf78 = 0;
         s->buf7c = 0;
         s->codecMgr = 0;
-        s->codec = codec_hex;
+        s->codec = "CODEC_HEX";
         s->name = 0;
         s->f6fc = 0;
         s->f6f8 = 0;
         s->eventMgr = 0;
         if (sSimService_CheckDefValues(s, cfg) != 0) {
-            CDispatcher_SendError2Router(owner, msg_checkDef);
+            CDispatcher_SendError2Router(owner, "SimService_Init()            : sSimService_CheckDefValues() failed.");
             ret = 1;
         } else if (EventMgr_Init(&s->eventMgr, s->owner) != 0) {
-            CDispatcher_SendError2Router(owner, msg_eventMgr);
+            CDispatcher_SendError2Router(owner, "SimService_Init()            : EventMgr_Init() failed.");
             ret = 1;
         } else if (StarRec_StrCodecMgrInit(&s->codecMgr, simService_codecs) != 0) {
-            CDispatcher_SendError2Router(owner, msg_codecMgr);
+            CDispatcher_SendError2Router(owner, "SimService_Init()            : StarRec_StrCodecMgrInit() failed.");
             ret = 1;
         } else if (StarRec_PAL_MutexInit(&s->mutex58) != 0) {
-            CDispatcher_SendError2Router(owner, msg_mutexInit);
+            CDispatcher_SendError2Router(owner, "SimService_Init()            : StarRec_PAL_MutexInit() failed.");
             ret = 1;
         } else if (StarRec_PAL_MutexInit(&s->mutex64) != 0) {
-            CDispatcher_SendError2Router(owner, msg_mutexInit);
+            CDispatcher_SendError2Router(owner, "SimService_Init()            : StarRec_PAL_MutexInit() failed.");
             ret = 1;
         } else if (StarRec_PAL_SemaInit(&s->procSema, 0) != 0) {
-            CDispatcher_SendError2Router(owner, msg_semaInit);
+            CDispatcher_SendError2Router(owner, "SimService_Init()            : StarRec_PAL_SemaInit() failed.");
             ret = 1;
         } else if (StarRec_PAL_SemaInit(&s->procSema2, 0) != 0) {
-            CDispatcher_SendError2Router(owner, msg_semaInit);
+            CDispatcher_SendError2Router(owner, "SimService_Init()            : StarRec_PAL_SemaInit() failed.");
             ret = 1;
         } else if (StarRec_PAL_SemaInit(&s->timerSema, 0) != 0) {
-            CDispatcher_SendError2Router(owner, msg_semaInit);
+            CDispatcher_SendError2Router(owner, "SimService_Init()            : StarRec_PAL_SemaInit() failed.");
             ret = 1;
-        } else if (StarRec_PAL_ThreadInit(&s->timerThread, str_timerThread, 3) != 0) {
-            CDispatcher_SendError2Router(owner, msg_threadInit);
+        } else if (StarRec_PAL_ThreadInit(&s->timerThread, "TimerThread", 3) != 0) {
+            CDispatcher_SendError2Router(owner, "SimService_Init()            : StarRec_PAL_ThreadInit() failed.");
             ret = 1;
-        } else if (StarRec_PAL_ThreadInit(&s->procThread, str_procThread, 3) != 0) {
-            CDispatcher_SendError2Router(owner, msg_threadInit);
+        } else if (StarRec_PAL_ThreadInit(&s->procThread, "SIMClientProcessThread", 3) != 0) {
+            CDispatcher_SendError2Router(owner, "SimService_Init()            : StarRec_PAL_ThreadInit() failed.");
             ret = 1;
         } else if (sSimService_RegCallbacks(s) != 0) {
-            CDispatcher_SendError2Router(owner, msg_regCallbacks);
+            CDispatcher_SendError2Router(owner,
+                "SimService_Init()            : sSimService_RegisterCallbacks() failed.");
             ret = 1;
         } else if (StarRec_PAL_ThreadCreate(s->timerThread, sSimService_TimerThread, s) != 0) {
-            CDispatcher_SendError2Router(owner, msg_threadCreate);
+            CDispatcher_SendError2Router(owner, "SimService_Init()            : StarRec_PAL_ThreadCreate() failed.");
             ret = 1;
         } else {
             s->timerRunning = 1;
             if (StarRec_PAL_ThreadCreate(s->procThread, sSimService_SIMClntProcThrd, s) != 0) {
-                CDispatcher_SendError2Router(owner, msg_threadCreate);
+                CDispatcher_SendError2Router(owner,
+                    "SimService_Init()            : StarRec_PAL_ThreadCreate() failed.");
                 ret = 1;
             } else {
                 s->procRunning = 1;

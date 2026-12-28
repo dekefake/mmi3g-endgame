@@ -14,17 +14,17 @@ struct AC75 {
     char **smsCmd;
 };
 
-extern char s_08355780[] __asm__("s_08355780");
-extern char s_0835578c[] __asm__("s_0835578c");
-extern char s_083b2bd0[] __asm__("s_083b2bd0");
-extern char s_083b2be0[] __asm__("s_083b2be0");
-extern char s_083b2bf4[] __asm__("s_083b2bf4");
-
 struct GPhoneSrvType *GPhoneSrv_GetType(struct GPhoneSrv *d) __asm__("FUN_0815b37a");
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
 int FUN_081672e4(void *t, char *cmd, int a, int b, int c, void (*cb)(struct AC75 *), struct AC75 *d) __asm__("FUN_081672e4");
 
 void AC75_SmsSetupStep(struct AC75 *d) __asm__("FUN_081687f8");
+
+char s_083b2bd0[] __asm__("d_083b2bd0") = "AT+CNMI=2,0\r";
+
+char s_083b2be0[] __asm__("d_083b2be0") = "AT+CNMI=2,2,0,2\r";
+
+char s_083b2bf4[] __asm__("d_083b2bf4") = "AT+CNMI=2,3,0,2\r";
 
 void AC75_SmsSetupStep(struct AC75 *d)
 {
@@ -33,7 +33,7 @@ void AC75_SmsSetupStep(struct AC75 *d)
     if (*d->smsCmd != 0) {
         cmd = *d->smsCmd;
         if (GPhoneSrv_GetType(d->srv)->sms != 1) {
-            if (StarRec_PAL_strstr(cmd, s_08355780) != 0) {
+            if (StarRec_PAL_strstr(cmd, "AT+CNMI=2") != 0) {
                 switch (GPhoneSrv_GetType(d->srv)->sms) {
                 case 0:
                     cmd = s_083b2bd0;
@@ -46,7 +46,7 @@ void AC75_SmsSetupStep(struct AC75 *d)
                     break;
                 }
             }
-        } else if (StarRec_PAL_strstr(cmd, s_0835578c) != 0)
+        } else if (StarRec_PAL_strstr(cmd, "AT+CSMS=1") != 0)
             cmd = *++d->smsCmd;
         if (FUN_081672e4(d->smsAt, cmd, 1000, 0, 3000, AC75_SmsSetupStep, d) == 0)
             d->smsCmd++;

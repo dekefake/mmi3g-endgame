@@ -5,11 +5,11 @@ struct SieHfp {
 };
 
 int FUN_081a39f8(void *pb, char **line, int *status, int (*cb)(), int a, int b) __asm__("FUN_081a39f8");
-int FUN_08046bc4() __asm__("FUN_08046bc4");
+int CSet_UCS2hex_To_UTF8();
 
 void SieHfp_UrcCpbr(struct SieHfp *d, char **p, int *status) __asm__("FUN_08189ca0");
 
 void SieHfp_UrcCpbr(struct SieHfp *d, char **p, int *status)
 {
-    FUN_081a39f8(d->pb, p, status, FUN_08046bc4, 0, 0);
+    FUN_081a39f8(d->pb, p, status, CSet_UCS2hex_To_UTF8, 0, 0);
 }

@@ -4,9 +4,13 @@ struct smlp_entry {
     void *value;
 };
 
-extern struct smlp_entry smlp_table[] __asm__("d_0839fbf8");
-
 void *smlp_FindEntry(int key) __asm__("FUN_080b1e18");
+
+struct smlp_entry smlp_table[] __asm__("d_0839fbf8") = {
+    { 1, "telecom/devinfo.txt" },
+    { 2, "telecom/pb.vcf" },
+    { 0 },
+};
 
 void *smlp_FindEntry(int key)
 {

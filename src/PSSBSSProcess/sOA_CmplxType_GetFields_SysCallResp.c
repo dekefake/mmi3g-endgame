@@ -17,32 +17,20 @@ struct OA_sysCall {
     int count;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_InitListFV(void **list, const char *ident) __asm__("FUN_08048738");
-int GCFStruct_AppendStringListFV(void *list, const char *value) __asm__("FUN_08046a3c");
-int GCFStruct_AppendFV(void *gcf, void *fv) __asm__("FUN_080471ac");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_InitListFV(void **list, const char *ident) __asm__("GCFStruct_InitListFV");
+int GCFStruct_AppendStringListFV(void *list, const char *value) __asm__("GCFStruct_AppendStringListFV");
+int GCFStruct_AppendFV(void *gcf, void *fv) __asm__("GCFStruct_AppendFV");
 int OAResult_toStr(int v, const char **out) __asm__("FUN_080c0bc4");
-
-extern const char str_systemError[] __asm__("s_082736ec");
-extern const char msg_invalidOA[] __asm__("s_08273e08");
-extern const char msg_invalidResp[] __asm__("s_08273e50");
-extern const char msg_resultStr[] __asm__("s_08273ea4");
-extern const char key_fieldList[] __asm__("s_08273efc");
-extern const char msg_initList[] __asm__("s_08273f08");
-extern const char msg_appendStringList[] __asm__("s_08273f68");
-extern const char msg_appendList[] __asm__("s_08273fc4");
-extern const char str_result[] __asm__("s_082736e4");
-extern const char msg_appendResult[] __asm__("s_08274018");
-extern const char msg_send[] __asm__("s_08274078");
 
 int sOA_CmplxType_GetFields_SysCallResp(struct OA_sysCall *pData) __asm__("FUN_0806d2e4");
 
 int sOA_CmplxType_GetFields_SysCallResp(struct OA_sysCall *pData)
 {
     int ret = 0;
-    const char *resultStr = str_systemError;
+    const char *resultStr = "OA_RESULT_SYSTEM_ERROR";
     void *list = 0;
     int i = 0;
 
@@ -50,38 +38,46 @@ int sOA_CmplxType_GetFields_SysCallResp(struct OA_sysCall *pData)
         ret = 1;
     } else if (pData->pOA == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pData->pOA->owner, msg_invalidOA);
+        CDispatcher_SendError2Router(pData->pOA->owner,
+            "sOA_CmplxType_GetFields_SysCallResp(), invalid parameter \"pData->pOA\".");
     } else if (pData->pRespGCFStruct == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pData->pOA->owner, msg_invalidResp);
+        CDispatcher_SendError2Router(pData->pOA->owner,
+            "sOA_CmplxType_GetFields_SysCallResp(), invalid parameter \"pData->pRespGCFStruct\".");
     } else {
         if (OAResult_toStr(pData->result, &resultStr) != 0) {
             ret = 1;
-            resultStr = str_systemError;
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_resultStr);
+            resultStr = "OA_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_CmplxType_GetFields_SysCallResp(), function OA_ObjectAccessResultString() failed.");
         }
-        if (GCFStruct_InitListFV(&list, key_fieldList) != 0) {
-            resultStr = str_systemError;
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_initList);
+        if (GCFStruct_InitListFV(&list, "field_list") != 0) {
+            resultStr = "OA_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_CmplxType_GetFields_SysCallResp(), function call GCFStruct_InitListFV(field_list) failed.");
         } else {
             while (i < pData->count && ret != 1) {
                 if (GCFStruct_AppendStringListFV(list, pData->fields[i].name) != 0) {
                     ret = 1;
-                    resultStr = str_systemError;
-                    CDispatcher_SendError2Router(pData->pOA->owner, msg_appendStringList);
+                    resultStr = "OA_RESULT_SYSTEM_ERROR";
+                    CDispatcher_SendError2Router(pData->pOA->owner,
+                        "sOA_CmplxType_GetFields_SysCallResp(), function call GCFStruct_AppendStringListFV() failed.");
                 }
                 i++;
             }
         }
         if (list != 0 && GCFStruct_AppendFV(pData->pRespGCFStruct, list) != 0) {
-            resultStr = str_systemError;
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_appendList);
+            resultStr = "OA_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_CmplxType_GetFields_SysCallResp(), function call GCFStruct_AppendFV() failed");
         }
-        if (GCFStruct_AppendIdentFV(pData->pRespGCFStruct, str_result, resultStr) != 0)
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_appendResult);
+        if (GCFStruct_AppendIdentFV(pData->pRespGCFStruct, "result", resultStr) != 0)
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_CmplxType_GetFields_SysCallResp(), function call GCFStruct_AppendIdentFV(result) failed.");
         if (CDispatcher_SendGCFStruct2Router(pData->pOA->owner, pData->pRespGCFStruct) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_send);
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_CmplxType_GetFields_SysCallResp(), function call CDispatcher_SendGCFStruct2Router() failed.");
         } else {
             pData->pRespGCFStruct = 0;
             ret = 0;

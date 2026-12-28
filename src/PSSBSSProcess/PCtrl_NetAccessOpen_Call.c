@@ -27,34 +27,20 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("FUN_08048620");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int PCtrl_NetAccessResultToValue(const char *name, int *out) __asm__("FUN_08149780");
 int sPCtrl_NetAccessOpen_callDataComposeFunc(void *gcf, struct NetAccessOpen_req *req) __asm__("FUN_08147370");
 int sPCtrl_NetAccessOpen_respDataDecompFunc(void *gcf, struct NetAccessOpen_resp *resp) __asm__("FUN_081473ac");
 int PCtrl_NetAccessOpen_Call(struct PCtrl *m, char *pDevice, int *pSvcHandle, int *pDlci, int *pMaxRead,
                              int *pMaxWrite) __asm__("FUN_08147250");
-
-extern const char msg_badDevice[] __asm__("s_0833ec60");
-extern const char msg_badSvcHandle[] __asm__("s_0833ec9c");
-extern const char str_netAccessOpen[] __asm__("s_0833ecd8");
-extern const char msg_initFailed[] __asm__("s_0833ece8");
-extern const char msg_callFailed[] __asm__("s_0833ed3c");
-extern const char msg_timeout[] __asm__("s_0833ed7c");
-extern const char msg_sendFailed[] __asm__("s_0833edbc");
-extern const char id_device[] __asm__("s_0833ee00");
-extern const char id_result[] __asm__("s_0833b794");
-extern const char id_handle[] __asm__("s_0833aa74");
-extern const char id_dlci[] __asm__("s_0833d68c");
-extern const char id_maxRead[] __asm__("s_0833ee08");
-extern const char id_maxWrite[] __asm__("s_0833ee14");
 
 int PCtrl_NetAccessOpen_Call(struct PCtrl *m, char *pDevice, int *pSvcHandle, int *pDlci, int *pMaxRead,
                              int *pMaxWrite)
@@ -67,9 +53,9 @@ int PCtrl_NetAccessOpen_Call(struct PCtrl *m, char *pDevice, int *pSvcHandle, in
     memset(&sc, 0, sizeof(sc));
     if (m != 0) {
         if (pDevice == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badDevice);
+            CDispatcher_SendError2Router(m->owner, "PCtrl_NetAccessOpen_Call(), invalid parameter \"pDevice\".");
         else if (pSvcHandle == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badSvcHandle);
+            CDispatcher_SendError2Router(m->owner, "PCtrl_NetAccessOpen_Call(), invalid parameter \"pSvcHandle\".");
         else {
             resp.handle = -1;
             resp.dlci = 0;
@@ -77,10 +63,11 @@ int PCtrl_NetAccessOpen_Call(struct PCtrl *m, char *pDevice, int *pSvcHandle, in
             resp.maxWrite = -1;
             resp.result = 4;
             req.pDevice = pDevice;
-            if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, str_netAccessOpen, &req,
+            if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, "NetAccess_Open", &req,
                                                sPCtrl_NetAccessOpen_callDataComposeFunc, &resp,
                                                sPCtrl_NetAccessOpen_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(m->owner, msg_initFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "PCtrl_NetAccessOpen_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 switch (SysCallMgr_Send(m->sysCallMgr, &sc, 10)) {
                 case 0:
@@ -91,13 +78,16 @@ int PCtrl_NetAccessOpen_Call(struct PCtrl *m, char *pDevice, int *pSvcHandle, in
                         *pMaxWrite = resp.maxWrite;
                         ret = 0;
                     } else
-                        CDispatcher_SendInfo2Router(m->owner, msg_callFailed);
+                        CDispatcher_SendInfo2Router(m->owner,
+                            "PCtrl_NetAccessOpen_Call(), system call NetAccess_Open failed.");
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(m->owner, msg_timeout);
+                    CDispatcher_SendError2Router(m->owner,
+                        "PCtrl_NetAccessOpen_Call(), system call NetAccess_Open timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "PCtrl_NetAccessOpen_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }
@@ -113,7 +103,7 @@ int sPCtrl_NetAccessOpen_callDataComposeFunc(void *gcf, struct NetAccessOpen_req
         ret = 2;
     else if (req == 0)
         ret = 2;
-    else if (GCFStruct_AppendStringFV(gcf, id_device, req->pDevice) != 0)
+    else if (GCFStruct_AppendStringFV(gcf, "device", req->pDevice) != 0)
         ret = 1;
     return ret;
 }

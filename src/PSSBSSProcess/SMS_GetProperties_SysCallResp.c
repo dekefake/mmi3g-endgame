@@ -10,33 +10,15 @@ struct SMS_property {
     int accessType;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
 int SmsResult_toStr(int result, const char **out) __asm__("FUN_080979d8");
 int SmsAccess_toStr(int v, const char **out) __asm__("FUN_08097ad4");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int GCFStruct_AppendIdentListFV(void *list, const char *ident) __asm__("FUN_08047388");
-int GCFStruct_AppendIntListFV(void *list, int value) __asm__("FUN_08048d58");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-
-extern const char msg_badCall[] __asm__("s_082b0114");
-extern const char msg_resultFailed[] __asm__("s_082b015c");
-extern const char key_accessType[] __asm__("s_082b01a4");
-extern const char msg_initAccessFailed[] __asm__("s_082b01b0");
-extern const char key_totalSize[] __asm__("s_082b0208");
-extern const char msg_initTotalFailed[] __asm__("s_082b0214");
-extern const char key_usedSize[] __asm__("s_082b026c");
-extern const char msg_initUsedFailed[] __asm__("s_082b0278");
-extern const char msg_badProperties[] __asm__("s_082b02d0");
-extern const char msg_accessFailed[] __asm__("s_082b0314");
-extern const char msg_appendIdentFailed[] __asm__("s_082b0360");
-extern const char msg_appendIntFailed[] __asm__("s_082b03b4");
-extern const char msg_appendFailed[] __asm__("s_082b0408");
-extern const char str_systemError[] __asm__("s_082aec5c");
-extern const char key_result[] __asm__("s_082aed98");
-extern const char msg_appendResultFailed[] __asm__("s_082b0454");
-extern const char msg_sendFailed[] __asm__("s_082b04ac");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int GCFStruct_AppendIdentListFV(void *list, const char *ident) __asm__("GCFStruct_AppendIdentListFV");
+int GCFStruct_AppendIntListFV(void *list, int value) __asm__("GCFStruct_AppendIntListFV");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 
 int SMS_GetProperties_SysCallResp(struct SMS *m, void *pCallGCFStruct, int result,
                                   struct SMS_property *smsProperties, const unsigned int count)
@@ -57,40 +39,49 @@ int SMS_GetProperties_SysCallResp(struct SMS *m, void *pCallGCFStruct, int resul
         ret = 1;
     else if (pCallGCFStruct == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badCall);
+        CDispatcher_SendError2Router(m->owner,
+            "SMS_GetProperties_SysCallResp(), invalid parameter \"pCallGCFStruct\".");
     } else {
         if (SmsResult_toStr(result, &resultStr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_resultFailed);
-        } else if (GCFStruct_InitListFV(&access, key_accessType) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_GetProperties_SysCallResp(), function SMS_SMSResultString() failed.");
+        } else if (GCFStruct_InitListFV(&access, "access_type") != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_initAccessFailed);
-        } else if (GCFStruct_InitListFV(&total, key_totalSize) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_GetProperties_SysCallResp(), function call GCFStruct_InitListFV(access_type) failed");
+        } else if (GCFStruct_InitListFV(&total, "total_size") != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_initTotalFailed);
-        } else if (GCFStruct_InitListFV(&used, key_usedSize) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_GetProperties_SysCallResp(), function call GCFStruct_InitListFV(total_size) failed");
+        } else if (GCFStruct_InitListFV(&used, "used_size") != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_initUsedFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_GetProperties_SysCallResp(), function call GCFStruct_InitListFV(used_size) failed");
         } else {
             if (result == 1) {
                 if (smsProperties == 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_badProperties);
+                    CDispatcher_SendError2Router(m->owner,
+                        "SMS_GetProperties_SysCallResp(), invalid parameter \"smsProperties\".");
                 } else {
                     for (i = ret; i < count; i++) {
                         if (SmsAccess_toStr(smsProperties[i].accessType, &str) != 0) {
                             i = count;
                             ret = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_accessFailed);
+                            CDispatcher_SendError2Router(m->owner,
+                                "SMS_GetProperties_SysCallResp(), function SMS_AccessTypeString() failed.");
                         } else if (GCFStruct_AppendIdentListFV(access, str) != 0) {
                             i = count;
                             ret = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_appendIdentFailed);
+                            CDispatcher_SendError2Router(m->owner,
+                                "SMS_GetProperties_SysCallResp(), function call GCFStruct_AppendIdentListFV() failed");
                         } else if (GCFStruct_AppendIntListFV(total, smsProperties[i].totalSize) != 0
                                    || GCFStruct_AppendIntListFV(used, smsProperties[i].usedSize) != 0) {
                             i = count;
                             ret = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_appendIntFailed);
+                            CDispatcher_SendError2Router(m->owner,
+                                "SMS_GetProperties_SysCallResp(), function call GCFStruct_AppendIntListFV() failed");
                         }
                     }
                 }
@@ -98,19 +89,22 @@ int SMS_GetProperties_SysCallResp(struct SMS *m, void *pCallGCFStruct, int resul
             if (GCFStruct_AppendFV(pCallGCFStruct, access) != 0 || GCFStruct_AppendFV(pCallGCFStruct, total) != 0
                 || GCFStruct_AppendFV(pCallGCFStruct, used) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_appendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "SMS_GetProperties_SysCallResp(), function call GCFStruct_AppendFV() failed");
             }
         }
         if (ret == 1)
-            resultStr = str_systemError;
-        if (GCFStruct_AppendIdentFV(pCallGCFStruct, key_result, resultStr) != 0) {
+            resultStr = "SMS_RESULT_SYSTEM_ERROR";
+        if (GCFStruct_AppendIdentFV(pCallGCFStruct, "result", resultStr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_appendResultFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_GetProperties_SysCallResp(), function call GCFStruct_AppendIdentFV(result) failed");
         } else {
             ret = 0;
             if (CDispatcher_SendGCFStruct2Router(m->owner, pCallGCFStruct) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "SMS_GetProperties_SysCallResp(), function call CDispatcher_SendGCFStruct2Router() failed");
             }
         }
     }

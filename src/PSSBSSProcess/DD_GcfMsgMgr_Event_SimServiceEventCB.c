@@ -16,21 +16,13 @@ struct DD_simServiceData {
     unsigned int event;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int DeviceData_GetControlMode(struct DD *m) __asm__("FUN_0807ba30");
 int DD_PhonePhoneCtrlGetInstanceProperties_Call(struct DD *m, void *instance, char *address) __asm__("FUN_08088a48");
-
-extern const char s_zeroAddress[] __asm__("s_08288634");
-extern const char msg_ignored[] __asm__("s_0828b350");
-extern const char msg_notNad[] __asm__("s_0828b3a8");
-extern const char msg_propsFailed[] __asm__("s_0828b410");
-extern const char msg_badEvent[] __asm__("s_0828b470");
-extern const char msg_aborted[] __asm__("s_0828b4a4");
-extern const char msg_discarded[] __asm__("s_0828b4f4");
 
 static void sDeviceData_SimServiceEvent(struct DD *m, unsigned int event)
 {
@@ -39,13 +31,15 @@ static void sDeviceData_SimServiceEvent(struct DD *m, unsigned int event)
     if (m == 0)
         return;
     if (m->nad == 0) {
-        CDispatcher_SendInfo2Router(m->owner, msg_notNad);
+        CDispatcher_SendInfo2Router(m->owner,
+            "sDeviceData_SimServiceEvent(), ignore SIM service event, because connected device isn't a NAD device.");
         return;
     }
     switch (event) {
     case 0:
         if (DD_PhonePhoneCtrlGetInstanceProperties_Call(m, m->instance, address) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_propsFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_SimServiceEvent(), function call DD_PhoneCtrlGetInstanceProperties_Call() failed.");
         else {
             StarRec_PAL_memset(m->simData, 0, sizeof(m->simData));
             StarRec_PAL_memset(m->simAddress, 0, sizeof(m->simAddress));
@@ -55,10 +49,10 @@ static void sDeviceData_SimServiceEvent(struct DD *m, unsigned int event)
     case 1:
     case 2:
         StarRec_PAL_memset(m->simAddress, 0, sizeof(m->simAddress));
-        StarRec_PAL_strncpy(m->simAddress, s_zeroAddress, sizeof(m->simAddress) - 1);
+        StarRec_PAL_strncpy(m->simAddress, "00:00:00:00:00:00", sizeof(m->simAddress) - 1);
         break;
     default:
-        CDispatcher_SendError2Router(m->owner, msg_badEvent);
+        CDispatcher_SendError2Router(m->owner, "sDeviceData_SimServiceEvent(), invalid event type.");
     }
 }
 
@@ -73,13 +67,16 @@ void DD_GcfMsgMgr_Event_SimServiceEventCB(void *pCtx, int cmd)
     if (d->m != 0) {
         if (cmd == 1) {
             if (DeviceData_GetControlMode(d->m) != 2)
-                CDispatcher_SendInfo2Router(d->m->owner, msg_ignored);
+                CDispatcher_SendInfo2Router(d->m->owner,
+                    "DD_GcfMsgMgr_Event_SimServiceEventCB(), ignore received event SIMSERVICE_EV_<event>.");
             else
                 sDeviceData_SimServiceEvent(d->m, d->event);
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(d->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(d->m->owner,
+                "DD_GcfMsgMgr_Event_SimServiceEventCB(), event SIMSERVICE_EV_<event> aborted.");
         else
-            CDispatcher_SendInfo2Router(d->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(d->m->owner,
+                "DD_GcfMsgMgr_Event_SimServiceEventCB(), event SIMSERVICE_EV_<event> discarded.");
     }
     internStarRec_PAL_free(d);
 }

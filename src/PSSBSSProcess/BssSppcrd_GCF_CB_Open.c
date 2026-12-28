@@ -35,26 +35,16 @@ struct BssSppcrd {
     struct BssSppcrdInst *insts;
 };
 
-extern const char msg_invalid[] __asm__("s_083759dc");
-extern const char msg_type[] __asm__("s_08375a0c");
-extern const char msg_respHeader[] __asm__("s_08375a40");
-extern const char s_bthsOpen[] __asm__("s_083754f8");
-extern const char msg_queue[] __asm__("s_08375a84");
-extern const char msg_noFree[] __asm__("s_08375ac0");
-extern const char s_error[] __asm__("s_08375904");
-extern const char s_errorNoFree[] __asm__("s_08375b04");
-extern const char msg_send[] __asm__("s_08375b28");
-
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
 int BssSppcrd_SendGCFResp(struct BssSppcrd *self, void *gcf, const char *ident, const char *value) __asm__("FUN_081c0cdc");
 void BssBths_WT_CB_Open(void *arg) __asm__("FUN_081c3d8c");
 void BssSppcrd_WT_CB_Open(void *arg) __asm__("FUN_081c29a4");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
 
 int BssSppcrd_GCF_CB_Open(struct BssSppcrd *p, struct BssReq *req) __asm__("FUN_081c10f4");
 
@@ -68,10 +58,10 @@ int BssSppcrd_GCF_CB_Open(struct BssSppcrd *p, struct BssReq *req)
     if (p == 0)
         ret = 1;
     else if ((self = p, req == 0)) {
-        CDispatcher_SendError2Router(p->owner, msg_invalid);
+        CDispatcher_SendError2Router(p->owner, "BssBthsSppcrd__GCF_CB_Open(): invalid message.");
         ret = 1;
     } else if (req->type != 1) {
-        CDispatcher_SendError2Router(p->owner, msg_type);
+        CDispatcher_SendError2Router(p->owner, "BssBthsSppcrd__GCF_CB_Open(): invalid message type.");
         ret = 1;
     }
     if (ret == 0) {
@@ -81,18 +71,20 @@ int BssSppcrd_GCF_CB_Open(struct BssSppcrd *p, struct BssReq *req)
         if (self->insts[h - 1].used == 0) {
             self->insts[h - 1].used = 1;
             if (GCFStruct_CreateRespHeader(req, &self->insts[h - 1].resp) != 0) {
-                CDispatcher_SendError2Router(self->owner, msg_respHeader);
+                CDispatcher_SendError2Router(self->owner,
+                    "BssBthsSppcrd__GCF_CB_Open(): GCFStruct_CreateRespHeader() failed.");
                 ret = 1;
             } else {
                 struct BssMsg *msg = &self->insts[h - 1].msg;
 
-                if (StarRec_PAL_strncmp(s_bthsOpen, req->hdr->name, StarRec_PAL_strlen(s_bthsOpen)) == 0)
+                if (StarRec_PAL_strncmp("BSS_BTHS_Open", req->hdr->name, StarRec_PAL_strlen("BSS_BTHS_Open")) == 0)
                     msg->fn = BssBths_WT_CB_Open;
                 else
                     msg->fn = BssSppcrd_WT_CB_Open;
                 msg->arg = &self->insts[h - 1];
                 if (BSS_SendMsg(msg) == 0) {
-                    CDispatcher_SendError2Router(self->owner, msg_queue);
+                    CDispatcher_SendError2Router(self->owner,
+                        "BssBthsSppcrd__GCF_CB_Open(): BSS_SendMsg(): Queue Error.");
                     ret = 1;
                 }
             }
@@ -105,14 +97,17 @@ int BssSppcrd_GCF_CB_Open(struct BssSppcrd *p, struct BssReq *req)
             int rc;
 
             resp = 0;
-            CDispatcher_SendInfo2Router(self->owner, msg_noFree);
+            CDispatcher_SendInfo2Router(self->owner,
+                "WARNING BssBthsSppcrd__GCF_CB_Open() no free instance available.");
             if ((rc = GCFStruct_CreateRespHeader(req, &resp)) != 0) {
-                CDispatcher_SendError2Router(self->owner, msg_respHeader);
+                CDispatcher_SendError2Router(self->owner,
+                    "BssBthsSppcrd__GCF_CB_Open(): GCFStruct_CreateRespHeader() failed.");
                 ret = 1;
             } else {
-                if (BssSppcrd_SendGCFResp(self, resp, s_error, s_errorNoFree) != 0) {
+                if (BssSppcrd_SendGCFResp(self, resp, "error", "BSS_SPPCRD_ERROR_NO_FREE_INSTANCE") != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(self->owner, msg_send);
+                    CDispatcher_SendError2Router(self->owner,
+                        "BssBthsSppcrd__GCF_CB_Open(): BssSppcrd__SendGCFResp() failed.");
                 }
                 if (ret != 0)
                     GCFStruct_FreeGCFStruct(resp);

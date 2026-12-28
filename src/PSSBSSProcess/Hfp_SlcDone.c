@@ -11,8 +11,6 @@ struct Hfp {
     char f8b4[4];
 };
 
-extern char *Hfp_InitCmds[] __asm__("d_083b2c05+379");
-
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
 int FUN_081a588c(void *seq, char **cmds, void (*cb)(struct Hfp *h), struct Hfp *h, unsigned int delay, unsigned int timeout) __asm__("FUN_081a588c");
 void Hfp_InitSeqDone(struct Hfp *h) __asm__("FUN_0816f748");
@@ -21,6 +19,10 @@ int FUN_081a677c(void *t) __asm__("FUN_081a677c");
 int GPhoneSrv_SyncLines(struct GPhoneSrv *s) __asm__("FUN_0815bbd8");
 
 void Hfp_SlcDone(struct Hfp *h, int err) __asm__("FUN_0816f7e8");
+
+char *Hfp_InitCmds[] __asm__("d_083b2d80") = {
+    "AT+CSCS=\"GSM\"\r", "AT+CLIP=1\r", "AT+CCWA=1\r", "AT+NREC=0\r", 0
+};
 
 void Hfp_SlcDone(struct Hfp *h, int err)
 {

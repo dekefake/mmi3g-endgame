@@ -27,13 +27,13 @@ struct RcSlot {
     struct RcSwdl swdl;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_TimerStart(void *handle, int ms, int (*cb)(int id, struct RcSwdlTimer *t), struct RcSwdlTimer *t, int *id) __asm__("FUN_08046b00");
-int StarRec_PAL_TimerStop(void *handle, int id) __asm__("FUN_0804855c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_TimerStart(void *handle, int ms, int (*cb)(int id, struct RcSwdlTimer *t), struct RcSwdlTimer *t, int *id) __asm__("StarRec_PAL_TimerStart");
+int StarRec_PAL_TimerStop(void *handle, int id) __asm__("StarRec_PAL_TimerStop");
 int RcCtrl_SendGCFResp(struct RcCtrl *rc, void *gcf, const char *name, const char *value) __asm__("FUN_08102de0");
 int RcCtrl_RcSwdl_Evnt(struct RcCtrl *rc, struct RcSlot *slot, int mode) __asm__("FUN_0810455c");
 int RcCtrl_RcSwdl_DeviceDisconnect(struct RcCtrl *rc, void *device) __asm__("FUN_08104610");
@@ -41,28 +41,18 @@ int RcCtrl_RcSwdl_Connection(struct RcCtrl *rc, struct RcSlot *slot, int connect
 int sRcCtrl_SwDlTimerCallback(int id, struct RcSwdlTimer *t) __asm__("FUN_08104de4");
 int RcCtrl_RcSwdl_Call(struct RcCtrl *rc, struct RcSlot *slot, int mode) __asm__("FUN_0811d090");
 
-extern const char *const cmdNames[] __asm__("d_082f4280");
-extern const char *const stateNames[] __asm__("d_082f4268");
-extern const char msg_mutexWait[] __asm__("s_082f3f38");
-extern const char fmt_enter[] __asm__("s_082f3f70");
-extern const char msg_callFailed[] __asm__("s_082f3f9c");
-extern const char name_swdlReq[] __asm__("s_082f3fcc");
-extern const char s_ERROR[] __asm__("s_082f3fdc");
-extern const char msg_respFailed[] __asm__("s_082f3fec");
-extern const char msg_finished[] __asm__("s_082f401c");
-extern const char fmt_timerStart[] __asm__("s_082f4044");
-extern const char msg_timerStop[] __asm__("s_082f4078");
-extern const char msg_sppClosed[] __asm__("s_082f40a8");
-extern const char msg_ignored[] __asm__("s_082f4100");
-extern const char msg_disconnect[] __asm__("s_082f4114");
-extern const char msg_requestSpp[] __asm__("s_082f414c");
-extern const char msg_connFailed[] __asm__("s_082f417c");
-extern const char s_OK[] __asm__("s_082f41bc");
-extern const char fmt_unexpected[] __asm__("s_082f41c8");
-extern const char msg_mutexSignal[] __asm__("s_082f420c");
-extern const char fmt_leave[] __asm__("s_082f4244");
-
 int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd) __asm__("FUN_08104990");
+
+const char *const stateNames[] __asm__("d_082f4268") = {
+    "SWDL_STATE_IDLE", "SWDL_STATE_REQUEST", "SWDL_STATE_PREPARE", "SWDL_STATE_DISCONNECT", "SWDL_STATE_DOWNLOAD",
+    "Undefined SWDL state!"
+};
+
+const char *const cmdNames[] __asm__("d_082f4280") = {
+    "SWDL_CMD_IDLE", "SWDL_CMD_READY", "SWDL_CMD_REQUEST", "SWDL_CMD_SWITCH_CONNECTION", "SWDL_CMD_DISCONNECT",
+    "SWDL_CMD_REQ_CONNECTION", "SWDL_CMD_CONNECT", "SWDL_CMD_CONNECT_FAILED", "SWDL_CMD_TIMEOUT",
+    "Undefined SWDL command!"
+};
 
 int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
 {
@@ -76,24 +66,25 @@ int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
     if (rc == 0)
         return 1;
     if (StarRec_PAL_MutexWait(slot->swdl.mutex) != 0)
-        CDispatcher_SendError2Router(rc->owner, msg_mutexWait);
+        CDispatcher_SendError2Router(rc->owner, "RcCtrl_SwDlFsm: StarRec_PAL_MutexWait(pMutex) failed.");
     else {
         do {
             again = 0;
-            StarRec_PAL_sprintf(buf, fmt_enter, slot->name, cmdNames[cmd], stateNames[slot->swdl.state]);
+            StarRec_PAL_sprintf(buf, "RcCtrl_SwDlFsm: >> %s cmd %s in state %s", slot->name, cmdNames[cmd],
+                stateNames[slot->swdl.state]);
             CDispatcher_SendInfo2Router(rc->owner, buf);
             switch (cmd) {
             default:
                 if (slot->swdl.state != 0 && RcCtrl_RcSwdl_Call(rc, slot, 0) != 0)
-                    CDispatcher_SendError2Router(rc->owner, msg_callFailed);
+                    CDispatcher_SendError2Router(rc->owner, "RcCtrl_SwDlFsm: RcCtrl_RcSwdl_Call() failed.");
             case 1:
                 slot->swdl.state = 0;
                 if (slot->swdl.req != 0) {
-                    if (RcCtrl_SendGCFResp(rc, slot->swdl.req, name_swdlReq, s_ERROR) != 0)
-                        CDispatcher_SendError2Router(rc->owner, msg_respFailed);
+                    if (RcCtrl_SendGCFResp(rc, slot->swdl.req, "RcCtrl_SwdlReq", "RC_CTRL_ERROR") != 0)
+                        CDispatcher_SendError2Router(rc->owner, "RcCtrl_SwDlFsm: RcCtrl_SendGCFResp() failed.");
                     slot->swdl.req = 0;
                 }
-                CDispatcher_SendInfo2Router(rc->owner, msg_finished);
+                CDispatcher_SendInfo2Router(rc->owner, "RcCtrl_SwDlFsm: SW download finished.");
                 ret = 0;
                 break;
             case 2:
@@ -101,7 +92,7 @@ int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
                     slot->swdl.lastCmd = cmd;
                     slot->swdl.state = 1;
                     if (RcCtrl_RcSwdl_Call(rc, slot, 1) != 0) {
-                        CDispatcher_SendError2Router(rc->owner, msg_callFailed);
+                        CDispatcher_SendError2Router(rc->owner, "RcCtrl_SwDlFsm: RcCtrl_RcSwdl_Call() failed.");
                         cmd = 0;
                         again = 1;
                     } else {
@@ -110,7 +101,7 @@ int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
                         slot->swdl.timer.slot = slot;
                         if ((r = StarRec_PAL_TimerStart(slot->swdl.timer.handle, 60000, sRcCtrl_SwDlTimerCallback,
                                                         &slot->swdl.timer, &slot->swdl.timer.id)) != 0) {
-                            StarRec_PAL_sprintf(buf, fmt_timerStart, r);
+                            StarRec_PAL_sprintf(buf, "RcCtrl_SwDlFsm: StarRec_PAL_TimerStart returned %u.", r);
                             CDispatcher_SendError2Router(rc->owner, buf);
                             cmd = 0;
                             again = 1;
@@ -123,7 +114,8 @@ int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
                 if (slot->swdl.state == 0) {
                     slot->swdl.lastCmd = cmd;
                     if (RcCtrl_RcSwdl_Connection(rc, slot, 0) != 0) {
-                        CDispatcher_SendError2Router(rc->owner, msg_connFailed);
+                        CDispatcher_SendError2Router(rc->owner,
+                            "RcCtrl_SwDlFsm: RcCtrl_RcSwdl_Connection(StarRec_TRUE) failed.");
                         cmd = 0;
                         again = 1;
                     } else {
@@ -132,7 +124,7 @@ int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
                         slot->swdl.timer.slot = slot;
                         if ((r = StarRec_PAL_TimerStart(slot->swdl.timer.handle, 60000, sRcCtrl_SwDlTimerCallback,
                                                         &slot->swdl.timer, &slot->swdl.timer.id)) != 0) {
-                            StarRec_PAL_sprintf(buf, fmt_timerStart, r);
+                            StarRec_PAL_sprintf(buf, "RcCtrl_SwDlFsm: StarRec_PAL_TimerStart returned %u.", r);
                             CDispatcher_SendError2Router(rc->owner, buf);
                             cmd = 0;
                             again = 1;
@@ -148,29 +140,31 @@ int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
                     again = 1;
                     if (StarRec_PAL_TimerStop(slot->swdl.timer.handle, slot->swdl.timer.id) != 0) {
                         cmd = 0;
-                        CDispatcher_SendError2Router(rc->owner, msg_timerStop);
+                        CDispatcher_SendError2Router(rc->owner, "RcCtrl_SwDlFsm: StarRec_PAL_TimerStop() failed.");
                     }
                 } else if (slot->swdl.state == 4) {
-                    CDispatcher_SendInfo2Router(rc->owner, msg_sppClosed);
+                    CDispatcher_SendInfo2Router(rc->owner,
+                        "RcCtrl_SwDlFsm: SPP connection for SW download closed. Wait to go in SWDL_STATE_IDLE.");
                     slot->swdl.timer.rc = rc;
                     slot->swdl.timer.slot = slot;
                     if ((r = StarRec_PAL_TimerStart(slot->swdl.timer.handle, 60000, sRcCtrl_SwDlTimerCallback,
                                                     &slot->swdl.timer, &slot->swdl.timer.id)) != 0) {
-                        StarRec_PAL_sprintf(buf, fmt_timerStart, r);
+                        StarRec_PAL_sprintf(buf, "RcCtrl_SwDlFsm: StarRec_PAL_TimerStart returned %u.", r);
                         CDispatcher_SendError2Router(rc->owner, buf);
                         cmd = 0;
                         again = 1;
                     } else
                         ret = 0;
                 } else {
-                    CDispatcher_SendError2Router(rc->owner, msg_ignored);
+                    CDispatcher_SendError2Router(rc->owner, "Command is ignored!");
                     ret = 0;
                 }
                 break;
             case 8:
                 if (slot->swdl.state == 2) {
                     if (RcCtrl_RcSwdl_DeviceDisconnect(rc, rc->device) != 0) {
-                        CDispatcher_SendError2Router(rc->owner, msg_disconnect);
+                        CDispatcher_SendError2Router(rc->owner,
+                            "RcCtrl_SwDlFsm: RcCtrl_BssDeviceDisconnect_Call failed.");
                         cmd = 0;
                         again = 1;
                     } else
@@ -189,7 +183,7 @@ int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
                     slot->swdl.timer.slot = slot;
                     if ((r = StarRec_PAL_TimerStart(slot->swdl.timer.handle, 2500, sRcCtrl_SwDlTimerCallback,
                                                     &slot->swdl.timer, &slot->swdl.timer.id)) != 0) {
-                        StarRec_PAL_sprintf(buf, fmt_timerStart, r);
+                        StarRec_PAL_sprintf(buf, "RcCtrl_SwDlFsm: StarRec_PAL_TimerStart returned %u.", r);
                         CDispatcher_SendError2Router(rc->owner, buf);
                         cmd = 0;
                         again = 1;
@@ -199,14 +193,15 @@ int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
                 break;
             case 5:
                 if (slot->swdl.state == 0 || slot->swdl.state == 3) {
-                    CDispatcher_SendInfo2Router(rc->owner, msg_requestSpp);
+                    CDispatcher_SendInfo2Router(rc->owner, "RcCtrl_SwDlFsm: Request SPP for SW download.");
                     if (slot->swdl.retries++ > 99) {
                         cmd = 0;
                         again = 1;
                     } else {
                         slot->swdl.state = 3;
                         if (RcCtrl_RcSwdl_Connection(rc, slot, 1) != 0) {
-                            CDispatcher_SendError2Router(rc->owner, msg_connFailed);
+                            CDispatcher_SendError2Router(rc->owner,
+                                "RcCtrl_SwDlFsm: RcCtrl_RcSwdl_Connection(StarRec_TRUE) failed.");
                             cmd = 0;
                             again = 1;
                         } else {
@@ -219,7 +214,7 @@ int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
             case 6:
                 if (slot->swdl.state == 3) {
                     if (StarRec_PAL_TimerStop(slot->swdl.timer.handle, slot->swdl.timer.id) != 0) {
-                        CDispatcher_SendError2Router(rc->owner, msg_timerStop);
+                        CDispatcher_SendError2Router(rc->owner, "RcCtrl_SwDlFsm: StarRec_PAL_TimerStop() failed.");
                         cmd = 0;
                         again = 1;
                     } else {
@@ -228,8 +223,8 @@ int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
                             again = 1;
                         }
                         if (cmd != 0 && slot->swdl.req != 0) {
-                            if (RcCtrl_SendGCFResp(rc, slot->swdl.req, name_swdlReq, s_OK) != 0)
-                                CDispatcher_SendError2Router(rc->owner, msg_respFailed);
+                            if (RcCtrl_SendGCFResp(rc, slot->swdl.req, "RcCtrl_SwdlReq", "RC_CTRL_OK") != 0)
+                                CDispatcher_SendError2Router(rc->owner, "RcCtrl_SwDlFsm: RcCtrl_SendGCFResp() failed.");
                             slot->swdl.req = 0;
                             slot->swdl.state = 4;
                             ret = 0;
@@ -242,7 +237,8 @@ int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
                 if (slot->swdl.state == 0)
                     ret = 0;
                 else if (again == 0) {
-                    StarRec_PAL_sprintf(buf, fmt_unexpected, cmdNames[cmd], stateNames[slot->swdl.state]);
+                    StarRec_PAL_sprintf(buf, "RcCtrl_SwDlFsm: Unexpected command %s in state %s => Go to idle!",
+                        cmdNames[cmd], stateNames[slot->swdl.state]);
                     CDispatcher_SendError2Router(rc->owner, buf);
                     cmd = 0;
                     again = 1;
@@ -250,9 +246,9 @@ int RcCtrl_SwDlFsm(struct RcCtrl *rc, struct RcSlot *slot, int cmd)
             }
         } while (again);
         if (StarRec_PAL_MutexSignal(slot->swdl.mutex) != 0)
-            CDispatcher_SendError2Router(rc->owner, msg_mutexSignal);
+            CDispatcher_SendError2Router(rc->owner, "RcCtrl_SwDlFsm: StarRec_PAL_MutexSignal(pMutex) failed.");
     }
-    StarRec_PAL_sprintf(buf, fmt_leave, slot->name, stateNames[slot->swdl.state]);
+    StarRec_PAL_sprintf(buf, "RcCtrl_SwDlFsm: << %s in state %s", slot->name, stateNames[slot->swdl.state]);
     CDispatcher_SendInfo2Router(rc->owner, buf);
     return ret;
 }

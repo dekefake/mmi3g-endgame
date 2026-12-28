@@ -10,24 +10,15 @@ struct VCard_sysCall {
     void *resp;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("FUN_080472a8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertSysCall");
 int VCard_Common_SysCallResp(struct VCard *m, void *resp, const char *name, const char *value) __asm__("FUN_08050128");
 void sVCard_CloseDone(void) __asm__("FUN_0804d14c");
-
-extern const char msg_noCall[] __asm__("s_082482ec");
-extern const char msg_badType[] __asm__("s_0824832c");
-extern const char msg_respFailed[] __asm__("s_0824835c");
-extern const char msg_mallocFailed[] __asm__("s_082483a8");
-extern const char msg_insertFailed[] __asm__("s_082483e0");
-extern const char str_result[] __asm__("s_08248298");
-extern const char str_systemError[] __asm__("s_082481f0");
-extern const char msg_sendFailed[] __asm__("s_08248428");
 
 int sVCard_Close_SysCallCB(struct VCard *m, void *call) __asm__("FUN_08050350");
 
@@ -41,18 +32,19 @@ int sVCard_Close_SysCallCB(struct VCard *m, void *call)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner, "sVCard_Close_SysCallCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (*(int *)call != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sVCard_Close_SysCallCB(), invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sVCard_Close_SysCallCB(), function call GCFStruct_CreateRespHeader() failed");
     } else {
         sc = internStarRec_PAL_malloc(sizeof(*sc));
         if (sc == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_mallocFailed);
+            CDispatcher_SendError2Router(m->owner, "sVCard_Close_SysCallCB(), StarRec_PAL_malloc() failed.");
         } else {
             StarRec_PAL_memset(sc, 0, sizeof(*sc));
             sc->m = m;
@@ -60,18 +52,19 @@ int sVCard_Close_SysCallCB(struct VCard *m, void *call)
             if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, ((int *)call)[2], sc, sVCard_CloseDone) != 0) {
                 StarRec_PAL_MemFree(sc);
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_insertFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCard_Close_SysCallCB(), function call GCFMsgMgr_InsertEvent() failed.");
             }
         }
         if (ret == 1) {
-            if (VCard_Common_SysCallResp(m, resp, str_result, str_systemError) == 1) {
+            if (VCard_Common_SysCallResp(m, resp, "result", "VCARD_RESULT_SYSTEM_ERROR") == 1) {
                 GCFStruct_FreeGCFStruct(resp);
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCard_Close_SysCallCB(), function call VCard_Common_SysCallResp() failed.");
             } else
                 ret = 0;
         }
     }
     return ret;
 }
-
 

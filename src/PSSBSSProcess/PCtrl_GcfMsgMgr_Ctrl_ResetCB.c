@@ -36,14 +36,10 @@ struct PCtrl {
     struct PCtrl_Phone *phones;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
 void PCtrl_GcfMsgMgr_Ctrl_ResetCB(struct PCtrl *pc, unsigned int execType) __asm__("FUN_08141098");
-
-extern const char msg_rsExecType[] __asm__("s_08336e18");
-extern const char msg_rsWait[] __asm__("s_08336e58");
-extern const char msg_rsSignal[] __asm__("s_08336ea8");
 
 void PCtrl_GcfMsgMgr_Ctrl_ResetCB(struct PCtrl *pc, unsigned int execType)
 {
@@ -53,7 +49,7 @@ void PCtrl_GcfMsgMgr_Ctrl_ResetCB(struct PCtrl *pc, unsigned int execType)
     if (pc == 0)
         return;
     if (execType > 2) {
-        CDispatcher_SendError2Router(pc->owner, msg_rsExecType);
+        CDispatcher_SendError2Router(pc->owner, "PCtrl_GcfMsgMgr_Ctrl_ResetCB(): invalid parameter \"execType\".");
         return;
     }
     for (; i < pc->nPhones; i++) {
@@ -83,10 +79,12 @@ void PCtrl_GcfMsgMgr_Ctrl_ResetCB(struct PCtrl *pc, unsigned int execType)
         pc->phones[i].ff4 = 0;
     }
     if (StarRec_PAL_MutexWait(pc->mutex) != 0) {
-        CDispatcher_SendError2Router(pc->owner, msg_rsWait);
+        CDispatcher_SendError2Router(pc->owner,
+            "PCtrl_GcfMsgMgr_Ctrl_ResetCB(), function call StarRec_PAL_MutexWait() failed.");
         return;
     }
     pc->busy = 0;
     if (StarRec_PAL_MutexSignal(pc->mutex) != 0)
-        CDispatcher_SendError2Router(pc->owner, msg_rsSignal);
+        CDispatcher_SendError2Router(pc->owner,
+            "PCtrl_GcfMsgMgr_Ctrl_ResetCB(), function call StarRec_PAL_MutexSignal() failed.");
 }

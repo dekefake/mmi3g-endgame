@@ -16,10 +16,10 @@ struct SysCallResp {
 };
 
 void *memset(void *d, int c, unsigned n);
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 struct BssGapServiceDisconnected_req {
     int error;
     int handle;
@@ -29,12 +29,6 @@ struct BssGapServiceDisconnected_req {
 int sDCtrl_BssGapServiceDisconnected_callDataComposeFunc(void *gcf, void *req) __asm__("FUN_080b6970");
 int sDCtrl_BssGapServiceDisconnected_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_080b6a0c");
 int DCtrl_BssGapServiceDisconnected_Call(struct DCtrl *d, int handle, int service, int status) __asm__("FUN_080b6880");
-
-extern const char str_name[] __asm__("s_082d58b4");
-extern const char msg_initFailed[] __asm__("s_082d58d0");
-extern const char msg_callFailed[] __asm__("s_082d5930");
-extern const char msg_timeout[] __asm__("s_082d5988");
-extern const char msg_sendFailed[] __asm__("s_082d59e4");
 
 int DCtrl_BssGapServiceDisconnected_Call(struct DCtrl *d, int handle, int service, int status)
 {
@@ -49,23 +43,27 @@ int DCtrl_BssGapServiceDisconnected_Call(struct DCtrl *d, int handle, int servic
         req.handle = handle;
         req.error = (status != 1) * 2;
         resp = 1;
-        ret = SysCallMgr_InitSysCallRespData(&sc, d->svc->router, str_name, &req,
+        ret = SysCallMgr_InitSysCallRespData(&sc, d->svc->router, "BSS_GAP_ServiceDisconnected", &req,
                                              sDCtrl_BssGapServiceDisconnected_callDataComposeFunc, &resp,
                                              sDCtrl_BssGapServiceDisconnected_respDataDecompFunc);
         if (ret != 0)
-            CDispatcher_SendError2Router(d->owner, msg_initFailed);
+            CDispatcher_SendError2Router(d->owner,
+                "DCtrl_BssGapServiceDisconnected_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
         else {
             ret = SysCallMgr_Send(d->sysCallMgr, &sc, 10);
             switch (ret) {
             case 0:
                 if (resp != 0)
-                    CDispatcher_SendError2Router(d->owner, msg_callFailed);
+                    CDispatcher_SendError2Router(d->owner,
+                        "DCtrl_BssGapServiceDisconnected_Call(), system call BSS_GAP_ServiceDisconnected failed.");
                 break;
             case 4:
-                CDispatcher_SendError2Router(d->owner, msg_timeout);
+                CDispatcher_SendError2Router(d->owner,
+                    "DCtrl_BssGapServiceDisconnected_Call(), system call BSS_GAP_ServiceDisconnected timeout.");
                 break;
             default:
-                CDispatcher_SendError2Router(d->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(d->owner,
+                    "DCtrl_BssGapServiceDisconnected_Call(), function call SysCallMgr_Send() failed.");
             }
         }
     }

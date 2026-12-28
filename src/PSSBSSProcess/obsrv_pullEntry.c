@@ -38,9 +38,9 @@ struct obsrv_p {
     char timer[0x14];
 };
 
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-unsigned int StarRec_PAL_GetTickCount(void) __asm__("FUN_080490bc");
-void *obsrv_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+unsigned int StarRec_PAL_GetTickCount(void) __asm__("StarRec_PAL_getCurrentTime");
+void *obsrv_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
 void bt_timerStop(void *t, int f) __asm__("FUN_081e9984");
 int obex_srvConnectReq(struct obsrv_p *p, struct obsrv_req *r) __asm__("FUN_082250d8");
 void obsrv_close(struct obsrv_p *p) __asm__("FUN_0820ea38");

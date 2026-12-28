@@ -14,14 +14,8 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_handle[] __asm__("s_08364d9c");
-extern const char s_userdata[] __asm__("s_08364dcc");
-extern const char s_bdm[] __asm__("s_08364df4");
-extern const char s_update[] __asm__("s_08364e20");
-extern const char s_GAP_ERROR_NONE[] __asm__("s_0835f264");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int bt_devSetName(const char *addr, const char *name, int flag) __asm__("FUN_081e09b8");
 int BssGap_RespRemoteNameSet(const char *error) __asm__("FUN_081aad48");
 
@@ -32,20 +26,20 @@ void BssGap_ExecRemoteNameSet(struct BssMsg *m)
     struct BssGap *g;
 
     if (m == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_handle);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecRemoteNameSet(): invalid message handle.");
     else {
         g = m->arg;
         if (g != &bssgap)
-            CDispatcher_SendError2Router(bssgap.owner, s_userdata);
+            CDispatcher_SendError2Router(bssgap.owner, "ExecRemoteNameSet(): invalid userdata.");
         else if (g->bdm == 0) {
-            CDispatcher_SendError2Router(g->owner, s_bdm);
-            BssGap_RespRemoteNameSet(s_GAP_ERROR_DEFAULT);
+            CDispatcher_SendError2Router(g->owner, "ExecRemoteNameSet(): invalid BDM handle.");
+            BssGap_RespRemoteNameSet("BSS_GAP_ERROR_DEFAULT");
         }
     }
     if (bt_devSetName(bssgap.remoteAddr, bssgap.remoteNameBuf, 1) == 0)
-        BssGap_RespRemoteNameSet(s_GAP_ERROR_NONE);
+        BssGap_RespRemoteNameSet("BSS_GAP_ERROR_NONE");
     else {
-        CDispatcher_SendError2Router(bssgap.owner, s_update);
-        BssGap_RespRemoteNameSet(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecRemoteNameSet(): DL_updateName() failed.");
+        BssGap_RespRemoteNameSet("BSS_GAP_ERROR_DEFAULT");
     }
 }

@@ -1,11 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btlink.h"
 
-extern int btlink_sink __asm__("d_083b668c");
-
 int bt_register(void *sink) __asm__("FUN_081e81ac");
 
 int btlink_init(int arg) __asm__("FUN_081d53c8");
+
+void btlink_hciEvent() __asm__("FUN_081d5074");
+
+void (*btlink_sink)() __asm__("d_083b668c") = btlink_hciEvent;
 
 int btlink_init(int arg)
 {

@@ -45,8 +45,7 @@ struct bt_device_entry {
     int named;
 };
 
-extern const char bt_defaultPin[] __asm__("s_08385bf4");
-extern struct bt_name_req bt_nameReq __asm__("d_083b875c");
+struct bt_name_req bt_nameReq __asm__("d_083b875c");
 
 int bt_stepStatus(int id) __asm__("FUN_081d6268");
 int bt_stepRun(int id) __asm__("FUN_081d60a4");
@@ -65,9 +64,9 @@ void bt_onClose(void *ev) __asm__("FUN_081d5ed0");
 int bt_notifyHandlers(void *arg) __asm__("FUN_081d5e68");
 int bt_nameRequest(struct bt_name_req *r) __asm__("FUN_081f03f4");
 int btmgr_pinReply(void *l, const char *pin, unsigned char len) __asm__("FUN_082027e8");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 
 void bt_onStackEvent(struct bt_stack_event *ev) __asm__("FUN_081d7044");
 
@@ -83,7 +82,6 @@ static inline void bt_addNamed(char *name)
         }
     }
 }
-
 
 static inline void bt_setReq(struct bt_name_req *r, unsigned char *link, void (*cb)(void *ev), int clkoff)
 {
@@ -193,7 +191,7 @@ void bt_onStackEvent(struct bt_stack_event *ev)
             ret = bt_requestName(ev->link, out, (int)name);
             if (ret & pin)
                 if (bt_notifyHandlers(&out) == 5)
-                    btmgr_pinReply(ev->link, bt_defaultPin, 16);
+                    btmgr_pinReply(ev->link, "1234567890123456", 16);
         } else {
             out.name = name;
             out.nameLen = StarRec_PAL_strlen(name);

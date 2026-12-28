@@ -22,22 +22,15 @@ struct RcResp {
     const char **name;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int GapError_FromString(const char *s, int *value) __asm__("FUN_08102c20");
-int SysCallMgr_RecvResp(void *mgr, void *resp) __asm__("FUN_080480e0");
+int SysCallMgr_RecvResp(void *mgr, void *resp) __asm__("SysCallMgr_RecvResp");
 int sRcCtrl_SlotSetState(struct RcCtrl *rc, struct RcSlot *slot, int state) __asm__("FUN_08104990");
 int sRcCtrl_RespCommonCallback(struct RcCtrl *rc, struct RcResp *resp) __asm__("FUN_08103694");
-
-extern const char name_serviceConnect[] __asm__("s_082f22b8");
-extern const char key_error[] __asm__("s_082f22d0");
-extern const char msg_rccIdent[] __asm__("s_082f22d8");
-extern const char msg_rccResult[] __asm__("s_082f2318");
-extern const char fmt_rccTrace[] __asm__("s_082f2358");
-extern const char msg_rccRecv[] __asm__("s_082f23b0");
 
 int sRcCtrl_RespCommonCallback(struct RcCtrl *rc, struct RcResp *resp)
 {
@@ -52,16 +45,20 @@ int sRcCtrl_RespCommonCallback(struct RcCtrl *rc, struct RcResp *resp)
     if (rc == 0) {
         failed = 1;
     } else if (resp != 0 && resp->type == 2) {
-        if (StarRec_PAL_strcmp(*resp->name, name_serviceConnect) == 0) {
+        if (StarRec_PAL_strcmp(*resp->name, "BSS_GAP_ServiceConnect") == 0) {
             ident = 0;
-            if (GCFStruct_GetIdentifier(resp, key_error, &ident) != 0) {
-                CDispatcher_SendError2Router(rc->owner, msg_rccIdent);
+            if (GCFStruct_GetIdentifier(resp, "error", &ident) != 0) {
+                CDispatcher_SendError2Router(rc->owner,
+                    "sRcCtrl_RespCommonCallback: GCFStruct_GetIdentifier() failed.");
             } else if (GapError_FromString(ident, &result) != 0) {
-                CDispatcher_SendError2Router(rc->owner, msg_rccResult);
+                CDispatcher_SendError2Router(rc->owner,
+                    "sRcCtrl_RespCommonCallback: RcCtrl_GetBSSGAPResultID() failed.");
             } else if (result != 0) {
                 for (i = 0; i < self->slotCount; i++) {
                     slot = &self->slots[i];
-                    StarRec_PAL_sprintf(buf, fmt_rccTrace, i, resp->callId, slot->state);
+                    StarRec_PAL_sprintf(buf,
+                        "sRcCtrl_RespCommonCallback: sRemoteCtrl_ResponseCallback: %u callid=%u swDl.state=%u", i,
+                        resp->callId, slot->state);
                     CDispatcher_SendInfo2Router(self->owner, buf);
                     if (slot->state == 3 && slot->callId == resp->callId)
                         sRcCtrl_SlotSetState(self, slot, 7);
@@ -72,7 +69,8 @@ int sRcCtrl_RespCommonCallback(struct RcCtrl *rc, struct RcResp *resp)
             if (rv != 0) {
                 if (rv != 3) {
                     failed = 1;
-                    CDispatcher_SendError2Router(rc->owner, msg_rccRecv);
+                    CDispatcher_SendError2Router(rc->owner,
+                        "sRcCtrl_RespCommonCallback: Function call SysCallMgr_RecvResp() failed.");
                 }
             }
         }

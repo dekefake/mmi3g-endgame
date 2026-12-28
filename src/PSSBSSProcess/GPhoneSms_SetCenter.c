@@ -60,20 +60,13 @@ struct GPhoneSms {
     char pad2b0[0x2cc - 0x2b0];
 };
 
-extern char s_at_csca_q[] __asm__("s_0835ab88");
-extern const char sms_num_empty[] __asm__("d_0835ab92+2");
-extern char s_at_csca_e[] __asm__("s_0835abe8");
-extern char s_at_csca_st[] __asm__("s_0835abf4");
-extern char s_at_csca_s[] __asm__("s_0835ac08");
-extern char s_at_cpms_t[] __asm__("s_0835ac18");
-
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-int FUN_08048444(const char *in, char *out, int n) __asm__("FUN_08048444");
-int FUN_080479c4(const char *in, char *out, int n, int c) __asm__("FUN_080479c4");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+int CSet_UTF8_To_UCS2hex(const char *in, char *out, int n);
+int utf8_To_gsm(const char *in, char *out, int n, int c);
 int GPhoneJob_Init(void *j, void *list) __asm__("FUN_081672c0");
 int GPhoneJob_DeInit(void *j) __asm__("FUN_081672d2");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
@@ -93,32 +86,30 @@ void GPhoneSms_SetCenter(struct GPhoneSms *s, struct GPhoneReq *req)
 {
     struct GPhoneSmsCenter *c = (struct GPhoneSmsCenter *)req->buf.buf;
     int rc = 0;
-    char num[81];
-    num[0] = sms_num_empty[0];
-    memset(num + 1, 0, sizeof num - 1);
+    char num[81] = "";
     __asm__ ("" : "+r" (rc));
     if (GPhoneJob_GetState(s->job) == 0) {
         s->req = req;
         StarRec_PAL_memset(s->resp, 0, sizeof s->resp);
         s->err = rc;
         if (c == 0)
-            StarRec_PAL_strcpy(s->cmd, s_at_csca_e);
+            StarRec_PAL_strcpy(s->cmd, "AT+CSCA=\r");
         else {
             if (s->mode == 1) {
-                if (FUN_08048444(c->num, num, sizeof num) != 0) {
+                if (CSet_UTF8_To_UCS2hex(c->num, num, sizeof num) != 0) {
                     GPhoneSrv_Dispatch(s->srv, req, 4, 0);
                     return;
                 }
             } else if (s->mode == 2)
                 StarRec_PAL_strcpy(num, c->num);
-            else if (FUN_080479c4(c->num, num, sizeof num, '_') != 0) {
+            else if (utf8_To_gsm(c->num, num, sizeof num, '_') != 0) {
                 GPhoneSrv_Dispatch(s->srv, req, 4, 0);
                 return;
             }
             if (c->type != 0)
-                StarRec_PAL_sprintf(s->cmd, s_at_csca_st, num, c->type);
+                StarRec_PAL_sprintf(s->cmd, "AT+CSCA=\"%s\",%d\r", num, c->type);
             else
-                StarRec_PAL_sprintf(s->cmd, s_at_csca_s, num);
+                StarRec_PAL_sprintf(s->cmd, "AT+CSCA=\"%s\"\r", num);
         }
         if (GPhoneJob_Start(s->job, s->cmd, 100, 0, 5000, GPhoneSms_Done, s) != 0)
             GPhoneSrv_Dispatch(s->srv, req, 5, 0);

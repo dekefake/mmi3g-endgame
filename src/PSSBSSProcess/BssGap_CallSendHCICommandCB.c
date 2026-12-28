@@ -36,45 +36,17 @@ struct BssGap {
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
 extern struct BssGapCall hci_call __asm__("d_083b8548");
-extern const char s_empty[] __asm__("d_0835fa78");
-extern const char s_GAP_ERROR_NONE[] __asm__("s_0835f264");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_CODEC_HEX[] __asm__("s_0835b178");
-extern const char s_inval_comp[] __asm__("s_08367dbc");
-extern const char s_inval_call[] __asm__("s_08367df0");
-extern const char s_busy[] __asm__("s_08367e24");
-extern const char s_reset[] __asm__("s_08367e58");
-extern const char s_hci_command[] __asm__("s_08367ea0");
-extern const char s_getstring[] __asm__("s_08367eac");
-extern const char s_name_long[] __asm__("s_08367ee4");
-extern const char s_after_gap[] __asm__("s_08367f0c");
-extern const char s_create[] __asm__("s_08367f50");
-extern const char s_BSS_HCICommand[] __asm__("s_08367f84");
-extern const char s_undefined[] __asm__("s_08367f94");
-extern const char s_BSSOpen[] __asm__("s_08367fc8");
-extern const char s_open_hci[] __asm__("s_08367fd0");
-extern const char s_open[] __asm__("s_0836801c");
-extern const char s_BSSClose[] __asm__("s_0836804c");
-extern const char s_open_busy[] __asm__("s_08368058");
-extern const char s_close_busy[] __asm__("s_08368090");
-extern const char s_closed[] __asm__("s_083680c8");
-extern const char s_close_hci[] __asm__("s_083680f4");
-extern const char s_short[] __asm__("s_08368138");
-extern const char s_long[] __asm__("s_08368168");
-extern const char s_decode[] __asm__("s_08368198");
-extern const char s_sendmsg[] __asm__("s_083681d0");
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("FUN_08048268");
-int ConfigMgr_GetValueString(void *cfg, const char *section, const char *key, char **value, unsigned int *len) __asm__("FUN_08048054");
-int StarRec_StrCodecMgrDecode(void *mgr, const char *codec, const char *str, unsigned int len, void *out, int *outLen) __asm__("FUN_08047a34");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("GCFStruct_GetString");
+int ConfigMgr_GetValueString(void *cfg, const char *section, const char *key, char **value, unsigned int *len) __asm__("ConfigMgr_GetValueString");
+int StarRec_StrCodecMgrDecode(void *mgr, const char *codec, const char *str, unsigned int len, void *out, int *outLen) __asm__("StarRec_StrCodecMgrDecode");
 unsigned short le16_get(const unsigned char *p) __asm__("FUN_081ea06c");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
@@ -92,107 +64,109 @@ int BssGap_CallSendHCICommandCB(struct BssGap *g, void *req) __asm__("FUN_081b17
 
 int BssGap_CallSendHCICommandCB(struct BssGap *g, void *req)
 {
-    unsigned char buf[252];
+    unsigned char buf[252] = "";
     char *name;
     unsigned int valueLen;
     char *value;
     int len;
 
-    buf[0] = s_empty[0];
-    memset(buf + 1, 0, sizeof buf - 1);
     name = 0;
     value = 0;
     valueLen = 0;
     len = sizeof buf - 1;
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallSendHCICommandCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(g->owner, s_inval_call);
+        CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): invalid system call handle.");
     else if (g->hci.call != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallSendHCICommandCB(): system call already busy.");
         BssGap_BusySendHCICommand(req);
     } else if (g->resetOngoing != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_reset);
+        CDispatcher_SendInfo2Router(g->owner,
+            "CallSendHCICommandCB(): stack reset ongoing caused by HCI fatal error .");
         BssGap_BusySendHCICommand(req);
-    } else if (GCFStruct_GetString(req, s_hci_command, &name) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_getstring);
-        BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+    } else if (GCFStruct_GetString(req, "hci_command", &name) != 0) {
+        CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): GCFStruct_GetString() failed.");
+        BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
     } else if (StarRec_PAL_strlen(name) > 248) {
-        CDispatcher_SendError2Router(g->owner, s_name_long);
-        BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+        CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): name too long.");
+        BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
     } else if (g->gapUsed == 1) {
-        CDispatcher_SendError2Router(g->owner, s_after_gap);
+        CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): HCI command not allowed after GAP commands.");
         if (BSS_CreateResp(req, &bssgap.hci.call, BssGap_TimeoutSendHCICommand, g, 10, &bssgap.hci.timer) == 0)
-            CDispatcher_SendError2Router(g->owner, s_create);
-        BssGap_RespSendHCICommand(s_GAP_ERROR_STATE, 0);
-    } else if (ConfigMgr_GetValueString(g->cfg, s_BSS_HCICommand, name, &value, &valueLen) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_undefined);
+            CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): BSS_CreateResp() failed.");
+        BssGap_RespSendHCICommand("BSS_GAP_ERROR_STATE", 0);
+    } else if (ConfigMgr_GetValueString(g->cfg, "BSS_HCICommand", name, &value, &valueLen) != 0) {
+        CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): HCI command not defined.");
         if (BSS_CreateResp(req, &bssgap.hci.call, BssGap_TimeoutSendHCICommand, g, 10, &bssgap.hci.timer) == 0)
-            CDispatcher_SendError2Router(g->owner, s_create);
-        BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
-    } else if (StarRec_PAL_strcmp(name, s_BSSOpen) == 0) {
+            CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): BSS_CreateResp() failed.");
+        BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
+    } else if (StarRec_PAL_strcmp(name, "BSSOpen") == 0) {
         if (g->openReq != 0) {
-            CDispatcher_SendInfo2Router(g->owner, s_open_busy);
+            CDispatcher_SendInfo2Router(g->owner, "CallSendHCICommandCB(): system call opening BSS busy.");
             BssGap_BusySendHCICommand(req);
         } else if (g->closeReq != 0) {
-            CDispatcher_SendInfo2Router(g->owner, s_close_busy);
+            CDispatcher_SendInfo2Router(g->owner, "CallSendHCICommandCB(): system call closing BSS busy.");
             BssGap_BusySendHCICommand(req);
         } else if (BSS_CreateResp(req, &bssgap.hci.call, BssGap_TimeoutHCIOpen, g, 30, &bssgap.hci.timer) == 0)
-            CDispatcher_SendError2Router(g->owner, s_create);
+            CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): BSS_CreateResp() failed.");
         else if (g->opened != 0) {
             if (g->hciOpened == 1) {
-                CDispatcher_SendInfo2Router(g->owner, s_open_hci);
-                BssGap_RespSendHCICommand(s_GAP_ERROR_NONE, 0);
+                CDispatcher_SendInfo2Router(g->owner,
+                    "CallSendHCICommandCB(): BSS is already opened via BSS_GAP_SendHCICommand.");
+                BssGap_RespSendHCICommand("BSS_GAP_ERROR_NONE", 0);
             } else {
-                CDispatcher_SendError2Router(g->owner, s_open);
-                BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+                CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): BSS is already open.");
+                BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
             }
         } else {
             g->msg.fn = BssGap_ExecHCIOpen;
             g->msg.arg = g;
             if (BSS_SendMsg(&g->msg) == 0) {
-                CDispatcher_SendError2Router(g->owner, s_sendmsg);
-                BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+                CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): BSS_SendMsg() failed.");
+                BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
             }
         }
-    } else if (StarRec_PAL_strcmp(name, s_BSSClose) == 0) {
+    } else if (StarRec_PAL_strcmp(name, "BSSClose") == 0) {
         if (g->openReq != 0) {
-            CDispatcher_SendInfo2Router(g->owner, s_open_busy);
+            CDispatcher_SendInfo2Router(g->owner, "CallSendHCICommandCB(): system call opening BSS busy.");
             BssGap_BusySendHCICommand(req);
         } else if (g->closeReq != 0) {
-            CDispatcher_SendInfo2Router(g->owner, s_close_busy);
+            CDispatcher_SendInfo2Router(g->owner, "CallSendHCICommandCB(): system call closing BSS busy.");
             BssGap_BusySendHCICommand(req);
         } else if (BSS_CreateResp(req, &hci_call.call, BssGap_TimeoutHCIClose, g, 30, &hci_call.timer) == 0)
-            CDispatcher_SendError2Router(g->owner, s_create);
+            CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): BSS_CreateResp() failed.");
         else if (g->opened == 0) {
-            CDispatcher_SendError2Router(g->owner, s_closed);
-            BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+            CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): BSS already closed.");
+            BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
         } else if (g->hciOpened != 1) {
-            CDispatcher_SendError2Router(g->owner, s_close_hci);
-            BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+            CDispatcher_SendError2Router(g->owner,
+                "CallSendHCICommandCB(): BSS not openend via BSS_GAP_SendHCICommand.");
+            BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
         } else {
             g->closeMsg.fn = BssGap_ExecHCIClose;
             g->closeMsg.arg = g;
             if (BSS_SendMsg(&g->closeMsg) == 0) {
-                CDispatcher_SendError2Router(g->owner, s_sendmsg);
-                BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+                CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): BSS_SendMsg() failed.");
+                BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
             }
         }
     } else if (BSS_CreateResp(req, &bssgap.hci.call, BssGap_TimeoutSendHCICommand, g, 10, &bssgap.hci.timer) == 0)
-        CDispatcher_SendError2Router(g->owner, s_create);
+        CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): BSS_CreateResp() failed.");
     else {
         register unsigned int _off __asm__("r0") = sizeof buf + sizeof name;
         unsigned int _vl = *(unsigned int *)((char *)buf + _off);
         if (_vl <= 5) {
-            CDispatcher_SendError2Router(g->owner, s_short);
-            BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+            CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): HCI command too short.");
+            BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
         } else if (_vl > 502) {
-            CDispatcher_SendError2Router(g->owner, s_long);
-            BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
-        } else if (StarRec_StrCodecMgrDecode(g->codecMgr, s_CODEC_HEX, value, StarRec_PAL_strlen(value), buf, &len) != 0) {
-            CDispatcher_SendError2Router(g->owner, s_decode);
-            BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+            CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): HCI command too long.");
+            BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
+        } else if (StarRec_StrCodecMgrDecode(g->codecMgr, "CODEC_HEX", value, StarRec_PAL_strlen(value), buf,
+            &len) != 0) {
+            CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): could not decode HCI command.");
+            BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
         } else {
             bssgap.hciOpcode = le16_get(buf);
             bssgap.hciLen = buf[2];
@@ -201,8 +175,8 @@ int BssGap_CallSendHCICommandCB(struct BssGap *g, void *req)
             bssgap.hciMsg.arg = g;
             bssgap.hciMsg.fn = BssGap_ExecSendHCICommand;
             if (BSS_SendMsg(&bssgap.hciMsg) == 0) {
-                CDispatcher_SendError2Router(g->owner, s_sendmsg);
-                BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+                CDispatcher_SendError2Router(g->owner, "CallSendHCICommandCB(): BSS_SendMsg() failed.");
+                BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
             }
         }
     }

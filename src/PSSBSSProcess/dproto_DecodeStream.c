@@ -130,16 +130,13 @@ int dproto_SplitInfo(const char *s, int n, struct dproto_fields5 *a) __asm__("FU
 int dproto_ParseNode(char *data, int len, struct dproto_node **node, char **rest, int *restLen) __asm__("FUN_080af39c");
 int dproto_GetParams(struct dproto_node *list, struct dproto_params *out) __asm__("FUN_080afc34");
 void dproto_Convert(char *dst, int dstSize, const char *src, int srcLen, unsigned int enc, int charset, int target) __asm__("FUN_080b0060");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
-int strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08047db4");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
+int strncmp(const char *a, const char *b, unsigned int n) __asm__("strncmp");
 
 extern struct dproto_tag dproto_tags[] __asm__("d_0839f4d8");
-extern const char s_public[] __asm__("s_082d2de8");
-extern const char s_private[] __asm__("s_082d2df0");
-extern const char s_confidential[] __asm__("s_082d2df8");
 
 int dproto_DecodeStream(void *self, int mode, char *src, int srcLen, struct dproto_node **head,
                         struct dproto_streamResult *res, char **rest, int *restLen) __asm__("FUN_080b01cc");
@@ -604,11 +601,11 @@ fail:
                     char *value = res->text;
                     int valueLen = res->textLen;
 
-                    if (strncmp(value, s_public, valueLen) == 0)
+                    if (strncmp(value, "PUBLIC", valueLen) == 0)
                         res->cls = 1;
-                    else if (strncmp(value, s_private, valueLen) == 0)
+                    else if (strncmp(value, "PRIVATE", valueLen) == 0)
                         res->cls = 2;
-                    else if (strncmp(value, s_confidential, valueLen) == 0)
+                    else if (strncmp(value, "CONFIDENTIAL", valueLen) == 0)
                         res->cls = 3;
                     else
                         res->cls = 1;

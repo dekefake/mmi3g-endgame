@@ -1,8 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-
-extern const char msg_invalid_param[] __asm__("s_082af6e0");
-extern const char msg_invalid_type[] __asm__("s_082af71c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 struct SMS {
     void *owner;
@@ -18,10 +15,10 @@ int sSMS_SMS_SysCallCB(struct SMS *self, int *pCallGCFStruct)
         ret = 1;
     else if (pCallGCFStruct == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_param);
+        CDispatcher_SendError2Router(self->owner, "sSMS_SMS_SysCallCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (*pCallGCFStruct != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_type);
+        CDispatcher_SendError2Router(self->owner, "sSMS_SMS_SysCallCB(), invalid message type.");
     }
     return ret;
 }

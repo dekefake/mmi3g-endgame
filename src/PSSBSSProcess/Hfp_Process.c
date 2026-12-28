@@ -31,7 +31,7 @@ struct Hfp {
 
 struct HfpMap {
     int key;
-    int val;
+    void (*val)();
 };
 
 struct HfpUrc {
@@ -43,14 +43,10 @@ typedef void (*HfpReqFn)(struct Hfp *d, struct GPhoneReq *req);
 
 extern const struct HfpMap hfp_reqMap[] __asm__("d_083b2c98");
 extern const struct HfpMap hfp_cmdMap[] __asm__("d_083b2c08");
-extern const struct HfpUrc hfp_urcs[] __asm__("d_083b2cb8");
-extern const char s_hfp_ping[] __asm__("d_083560b0");
-extern const char s_hfp_wake[] __asm__("d_08355e5c");
-extern const char s_hfp_at[] __asm__("d_08355e60");
 
 int Hfp_MapLookup(int key, const struct HfpMap *m) __asm__("FUN_0816f3d0");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_ReadLine(struct GPhoneSrv *d, char **line, int *len, int ch) __asm__("FUN_0815b488");
@@ -72,6 +68,54 @@ const char *GPhoneJob_GetId(struct GPhoneJob *j) __asm__("FUN_081673e0");
 int GPhoneSrv_AddLine(struct GPhoneSrv *d, const char *text, int *out) __asm__("FUN_0815c1c0");
 
 int Hfp_Process(struct Hfp *d, struct GPhoneReq *req) __asm__("FUN_081711d4");
+
+void Hfp_UrcBrsf() __asm__("FUN_08170684");
+void Hfp_UrcBsir() __asm__("FUN_081706a0");
+void Hfp_UrcCcwa() __asm__("FUN_08170700");
+void Hfp_UrcInfo() __asm__("FUN_08170bf4");
+void Hfp_UrcChld() __asm__("FUN_081707dc");
+void Hfp_UrcCiev() __asm__("FUN_081707f8");
+void Hfp_UrcCind() __asm__("FUN_08170814");
+void Hfp_UrcClip() __asm__("FUN_08170830");
+void Hfp_UrcError() __asm__("FUN_08170a48");
+void Hfp_UrcCops() __asm__("FUN_081708d4");
+void Hfp_UrcCpbr() __asm__("FUN_08170920");
+void Hfp_UrcCpbs() __asm__("FUN_0817094c");
+void Hfp_UrcBusy() __asm__("FUN_081709e8");
+void Hfp_UrcNoAnswer() __asm__("FUN_08170ab8");
+void Hfp_UrcNoCarrier() __asm__("FUN_08170b18");
+void Hfp_UrcNoDialtone() __asm__("FUN_08170b94");
+void Hfp_UrcOk() __asm__("FUN_08170978");
+void Hfp_UrcPrompt() __asm__("FUN_08170c10");
+void Hfp_UrcRing() __asm__("FUN_08170c30");
+
+struct HfpUrc hfp_urcs[] __asm__("d_083b2cb8") = {
+    { "+BRSF:", Hfp_UrcBrsf },
+    { "+BSIR:", Hfp_UrcBsir },
+    { "+CCWA:", Hfp_UrcCcwa },
+    { "+CGMI:", Hfp_UrcInfo },
+    { "+CGMM:", Hfp_UrcInfo },
+    { "+CGMR:", Hfp_UrcInfo },
+    { "+CGSN:", Hfp_UrcInfo },
+    { "+CHLD:", Hfp_UrcChld },
+    { "+CIEV:", Hfp_UrcCiev },
+    { "+CIMI:", Hfp_UrcInfo },
+    { "+CIND:", Hfp_UrcCind },
+    { "+CLIP:", Hfp_UrcClip },
+    { "+CME ERROR", Hfp_UrcError },
+    { "+COPS:", Hfp_UrcCops },
+    { "+CPBR:", Hfp_UrcCpbr },
+    { "+CPBS:", Hfp_UrcCpbs },
+    { "BUSY", Hfp_UrcBusy },
+    { "ERROR", Hfp_UrcError },
+    { "NO ANSWER", Hfp_UrcNoAnswer },
+    { "NO CARRIER", Hfp_UrcNoCarrier },
+    { "NO DIALTONE", Hfp_UrcNoDialtone },
+    { "OK", Hfp_UrcOk },
+    { "> ", Hfp_UrcPrompt },
+    { "RING", Hfp_UrcRing },
+    { 0 },
+};
 
 static void Hfp_HandleReq(struct Hfp *d, struct GPhoneReq *req)
 {
@@ -186,15 +230,15 @@ static void Hfp_Poll(struct Hfp *d)
         const char *ping;
 
         d->retries++;
-        ping = s_hfp_ping;
+        ping = "[AT TIMEOUT]";
         GPhoneSrv_SendData(d->srv, 15, &ping, 14);
         if (GPhoneJob_GetState(d->job2) == 4)
-            GPhoneSrv_Write(d->srv, s_hfp_wake, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
         GPhoneJob_Finish(job, 2, 100);
         if (d->retries > 9)
             GPhoneSrv_SetSimState(d->srv, 6);
         else if (GPhoneJob_GetState(d->job2) == 0)
-            GPhoneJob_Start(d->job2, s_hfp_at, 5000, 0, 2000, 0, 0);
+            GPhoneJob_Start(d->job2, "AT+CIND?\r", 5000, 0, 2000, 0, 0);
         else
             GPhoneJob_Trigger(d->job2);
         GPhoneSrv_FlushChannel(d->srv, d->ch);

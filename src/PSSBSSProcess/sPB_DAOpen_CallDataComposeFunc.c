@@ -1,16 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-
-extern const char msg_badParam[] __asm__("s_08253adc");
-extern const char key_commInstName[] __asm__("s_08253b24");
-extern const char msg_appendNameFailed[] __asm__("s_08253b34");
-extern const char key_handle[] __asm__("s_08253630");
-extern const char msg_appendHandleFailed[] __asm__("s_08253b88");
-extern const char key_service[] __asm__("s_08253bd4");
-extern const char msg_appendServiceFailed[] __asm__("s_08253bdc");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 
 struct DAOpen_req {
     void *owner;
@@ -30,16 +22,20 @@ int sPB_DAOpen_CallDataComposeFunc(void *pCallGCFStruct, void *pData)
         ret = 2;
     else if (pCallGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pReq->owner, msg_badParam);
-    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, key_commInstName, pReq->commInstName) != 0) {
+        CDispatcher_SendError2Router(pReq->owner,
+            "sPB_DAOpen_CallDataComposeFunc(), invalid Parameter \"pCallGCFStruct\".");
+    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, "comm_inst_name", pReq->commInstName) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->owner, msg_appendNameFailed);
-    } else if (GCFStruct_AppendIntFV(pCallGCFStruct, key_handle, pReq->handle) != 0) {
+        CDispatcher_SendError2Router(pReq->owner,
+            "sPB_DAOpen_CallDataComposeFunc(), GCFStruct_AppendStringFV(comm_inst_name) failed.");
+    } else if (GCFStruct_AppendIntFV(pCallGCFStruct, "handle", pReq->handle) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->owner, msg_appendHandleFailed);
-    } else if (GCFStruct_AppendIdentFV(pCallGCFStruct, key_service, pReq->service) != 0) {
+        CDispatcher_SendError2Router(pReq->owner,
+            "sPB_DAOpen_CallDataComposeFunc(), GCFStruct_AppendStringFV(handle) failed.");
+    } else if (GCFStruct_AppendIdentFV(pCallGCFStruct, "service", pReq->service) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->owner, msg_appendServiceFailed);
+        CDispatcher_SendError2Router(pReq->owner,
+            "sPB_DAOpen_CallDataComposeFunc(), GCFStruct_AppendStringFV(service) failed.");
     }
     return ret;
 }

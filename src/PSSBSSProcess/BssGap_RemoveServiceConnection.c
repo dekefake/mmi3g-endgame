@@ -25,18 +25,19 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_remove_inval[] __asm__("s_0835cf38");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void BssGap_RemoveServiceConnection(int id) __asm__("FUN_081a9418");
+
+int bssgap_running __asm__("d_083b574c") = 0;
 
 void BssGap_RemoveServiceConnection(int id)
 {
     struct GapConn *c;
     if (id <= 0 || bssgap.numConns < id) {
-        CDispatcher_SendError2Router(bssgap.owner, s_remove_inval);
+        CDispatcher_SendError2Router(bssgap.owner, "RemoveServiceConnection(): invalid service connection handle.");
         return;
     }
     id--;
@@ -65,9 +66,8 @@ void BssGap_RemoveServiceConnection(int id)
 
 struct LL;
 extern struct LL bssgap_list __asm__("d_083b8134");
-extern int bssgap_running __asm__("d_083b574c");
-int StarRec_LL_deInit(void *list) __asm__("FUN_08046be0");
-int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("FUN_08048e1c");
+int StarRec_LL_deInit(void *list) __asm__("StarRec_LL_deInit");
+int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("StarRec_StrCodecMgrDeInit");
 int BSS_DeInit(void) __asm__("FUN_081a8b6c");
 
 int BssGap_DeInit(struct BssGap **h) __asm__("FUN_081a94e0");

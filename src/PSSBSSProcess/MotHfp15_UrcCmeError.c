@@ -12,12 +12,10 @@ struct MotHfp15 {
     int retries;
 };
 
-extern const char s_083592b0[] __asm__("s_083592b0");
-
 int GPhoneParse_UInt(char **p, int *status, int *out, char c) __asm__("FUN_08163a84");
 int GPhoneTask_GetCurrent(void *l, struct GPhoneJob **out) __asm__("FUN_08163820");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
 int GPhoneJob_Finish(struct GPhoneJob *j, int result, unsigned int delay) __asm__("FUN_08167340");
 
 void MotHfp15_UrcCmeError(struct MotHfp15 *d, char **line, int *status) __asm__("FUN_081957a0");
@@ -106,7 +104,7 @@ void MotHfp15_UrcCmeError(struct MotHfp15 *d, char **line, int *status)
         if (GPhoneJob_GetState(d->job2) == 3)
             delay = 3000;
         if (pb == 1)
-            if (StarRec_PAL_strncmp(cur->cmd, s_083592b0, 8) == 0)
+            if (StarRec_PAL_strncmp(cur->cmd, "AT+CPBR=", 8) == 0)
                 result = 0;
         GPhoneJob_Finish(cur, result, delay);
         d->retries = 0;

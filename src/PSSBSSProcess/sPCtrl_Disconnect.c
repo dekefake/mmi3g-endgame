@@ -40,10 +40,10 @@ struct PCtrl {
     const char *dunGWCompName;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int sPCtrl_GetInstBySvcType(struct PCtrl *pc, int type, struct PCtrl_Phone **pp) __asm__("FUN_0814032c");
 int PCtrl_BssHfpClose_Call(struct PCtrl *pc, int *id) __asm__("FUN_0814408c");
 int PCtrl_PhoneClose_Call(struct PCtrl *pc, struct PCtrl_Phone *inst) __asm__("FUN_08144900");
@@ -64,14 +64,6 @@ int PCtrl_DunGWClose_Call(struct PCtrl *pc, const char *name) __asm__("FUN_08148
 int PCtrl_GetServiceTypeString(int type, const char **s) __asm__("FUN_08149684");
 int sPCtrl_Disconnect(struct PCtrl *pc, struct PCtrl_Phone *inst, int svcType, int *pResult) __asm__("FUN_08140394");
 
-extern const char msg_dcInst[] __asm__("s_08336050");
-extern const char msg_dcWait[] __asm__("s_08336084");
-extern const char msg_dcSignal[] __asm__("s_083360c8");
-extern const char msg_dcGetInst[] __asm__("s_08336110");
-extern const char msg_dcSvcId[] __asm__("s_08336144");
-extern const char msg_dcSvcString[] __asm__("s_08336188");
-extern const char msg_dcState[] __asm__("s_083361e4");
-
 int sPCtrl_Disconnect(struct PCtrl *pc, struct PCtrl_Phone *inst, int svcType, int *pResult)
 {
     unsigned int state = 1;
@@ -86,13 +78,14 @@ int sPCtrl_Disconnect(struct PCtrl *pc, struct PCtrl_Phone *inst, int svcType, i
         err = 1;
     else if (inst == 0) {
         err = 1;
-        CDispatcher_SendError2Router(pc->owner, msg_dcInst);
+        CDispatcher_SendError2Router(pc->owner, "sPCtrl_Disconnect(), invalid parameter \"pInstData\".");
     } else {
         *pResult = 0;
         do {
             if (StarRec_PAL_MutexWait(pc->mutex) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(pc->owner, msg_dcWait);
+                CDispatcher_SendError2Router(pc->owner,
+                    "sPCtrl_Disconnect(), function call StarRec_PAL_MutexWait() failed.");
             } else {
                 if (pc->busy == 1)
                     state = 0;
@@ -100,7 +93,8 @@ int sPCtrl_Disconnect(struct PCtrl *pc, struct PCtrl_Phone *inst, int svcType, i
                     state = 0;
                 if (StarRec_PAL_MutexSignal(pc->mutex) != 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_dcSignal);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Disconnect(), function call StarRec_PAL_MutexSignal() failed.");
                 }
             }
             switch (state) {
@@ -131,7 +125,8 @@ int sPCtrl_Disconnect(struct PCtrl *pc, struct PCtrl_Phone *inst, int svcType, i
                     else {
                         modem = 0;
                         if (sPCtrl_GetInstBySvcType(pc, 4, &modem) != 0)
-                            CDispatcher_SendError2Router(pc->owner, msg_dcGetInst);
+                            CDispatcher_SendError2Router(pc->owner,
+                                "sPCtrl_Connect(), sPCtrl_GetInstBySvcType() failed.");
                         if (modem != 0 && modem->ffc == -1 && PCtrl_PhoneModemClose_Call(pc, modem) != 0)
                             err = 1;
                     }
@@ -164,7 +159,8 @@ int sPCtrl_Disconnect(struct PCtrl *pc, struct PCtrl_Phone *inst, int svcType, i
                     break;
                 default:
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_dcSvcId);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Disconnect(), internal failure, invalid service identifier.");
                     break;
                 }
                 break;
@@ -252,7 +248,8 @@ int sPCtrl_Disconnect(struct PCtrl *pc, struct PCtrl_Phone *inst, int svcType, i
             case 17:
                 if (PCtrl_GetServiceTypeString(svcType, &svcName) != 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_dcSvcString);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Disconnect(), internal failure, function call PCtrl_GetServiceTypeString() failed.");
                 } else
                     PCtrl_DmlMgrDeRegisterDmlService_Call(pc, inst->btAddr, svcName);
                 state = 0;
@@ -260,7 +257,7 @@ int sPCtrl_Disconnect(struct PCtrl *pc, struct PCtrl_Phone *inst, int svcType, i
             default:
                 err = 1;
                 state = 0;
-                CDispatcher_SendError2Router(pc->owner, msg_dcState);
+                CDispatcher_SendError2Router(pc->owner, "sPCtrl_Disconnect(), internal failure, invalid state.");
                 break;
             }
         } while (state != 0);

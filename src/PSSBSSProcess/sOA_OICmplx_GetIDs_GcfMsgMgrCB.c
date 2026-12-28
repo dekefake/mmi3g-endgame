@@ -15,17 +15,13 @@ struct OA_sysCall {
     int result;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int ObjectAccessCore_OICmplx_GetIDs(void *db, int objectId, int cmplxTypeId, int **ids, int *count) __asm__("FUN_0807766c");
 int sOA_OICmplx_GetIDs_SysCallResp(struct OA_sysCall *pData) __asm__("FUN_080726fc");
 void sOA_OICmplx_GetIDs_GcfMsgMgrCB(void *pCtx, int cmd) __asm__("FUN_08072864");
-
-extern const char msg_respFailed[] __asm__("s_0827f2f4");
-extern const char msg_aborted[] __asm__("s_0827f350");
-extern const char msg_discarded[] __asm__("s_0827f3a8");
 
 void sOA_OICmplx_GetIDs_GcfMsgMgrCB(void *pCtx, int cmd)
 {
@@ -37,14 +33,18 @@ void sOA_OICmplx_GetIDs_GcfMsgMgrCB(void *pCtx, int cmd)
         if (cmd == 1) {
             pData->result = ObjectAccessCore_OICmplx_GetIDs(pData->pOA->db, pData->objectId, pData->cmplxTypeId, &pData->pIDs, &pData->count);
             if (sOA_OICmplx_GetIDs_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_OICmplx_GetIDs_GcfMsgMgrCB(), function call sOA_OICmplx_GetIDs_SysCallResp() failed.");
         } else if (cmd == 2) {
             pData->result = 11;
             if (sOA_OICmplx_GetIDs_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_aborted);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_OICmplx_GetIDs_GcfMsgMgrCB(), function call sOA_OICmplx_GetIDs_SysCallResp() failed.");
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_OICmplx_GetIDs_GcfMsgMgrCB(), system call <object access>_OICmplx_GetIDs aborted.");
         } else
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_OICmplx_GetIDs_GcfMsgMgrCB(), system call <object access>_OICmplx_GetIDs discarded.");
     }
     if (pData->pRespGCFStruct != 0)
         GCFStruct_FreeGCFStruct(pData->pRespGCFStruct);

@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btdev.h"
 
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
 unsigned bt_devFindNew(unsigned state) __asm__("FUN_081e1920");
 
 int bt_devAdd(const char *addr, void *info, const char *name, unsigned state, struct bt_cod cls, int flag, int replace)

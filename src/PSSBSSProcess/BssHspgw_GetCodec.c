@@ -3,12 +3,20 @@
 
 struct BssHspgwCodec {
     const char *name;
-    int f4;
-    int f8;
+    void (*f4)();
+    void (*f8)();
 };
 
-extern const struct BssHspgwCodec bsshspgw_codecs[] __asm__("d_083b5b7c");
-extern const char key_codec[] __asm__("s_0836ed2c");
+void StarRec_NoneCodecEncode();
+void StarRec_NoneCodecDecode();
+void StarRec_HexCodecEncode();
+void StarRec_HexCodecDecode();
+
+struct BssHspgwCodec bsshspgw_codecs[] __asm__("d_083b5b7c") = {
+    { "CODEC_NONE", StarRec_NoneCodecEncode, StarRec_NoneCodecDecode },
+    { "CODEC_HEX", StarRec_HexCodecEncode, StarRec_HexCodecDecode },
+    { 0 },
+};
 
 static int codecIndex(const char *id)
 {
@@ -55,7 +63,7 @@ int BssHspgw_GetCodec(struct BssHspgwInst *inst, void *gcf, const char **out)
     int r = 0;
     const char *id = 0;
 
-    r = GCFStruct_GetIdentifier(gcf, key_codec, &id);
+    r = GCFStruct_GetIdentifier(gcf, "codec", &id);
     if (r != 0)
         return 1;
     if (codecIndex(id) < 0)

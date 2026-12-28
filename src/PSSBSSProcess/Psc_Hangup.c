@@ -33,9 +33,6 @@ struct Psc {
     char job4cc[4];
 };
 
-extern char s_chld0[] __asm__("s_08357b50");
-extern char s_chup[] __asm__("s_08357b5c");
-
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetCalls(struct GPhoneSrv *d, struct GPhoneSrvLine **out) __asm__("FUN_0815b9e2");
 void Psc_HangupDone(void *d, unsigned int status) __asm__("FUN_08181694");
@@ -56,9 +53,9 @@ void Psc_Hangup(struct Psc *d, struct GPhoneReq *req)
             GPhoneSrv_Dispatch(d->srv, req, 4, 0);
         } else {
             if (line != 0 && (GPhoneSrv_GetCalls(d->srv, &calls), calls[line - 1].state == 6))
-                cmd = s_chld0;
+                cmd = "AT+CHLD=0\r";
             else
-                cmd = s_chup;
+                cmd = "AT+CHUP\r";
             s->job.cmd = cmd;
             d->seq.job.cb = Psc_HangupDone;
             GPhoneTask_Add(d->tasks, &d->seq.job, 500, 0, 2000);

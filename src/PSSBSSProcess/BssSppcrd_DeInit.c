@@ -19,9 +19,9 @@ struct BssSppcrd {
     struct BssSppcrdInst *instances;
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("FUN_08048e1c");
-int MsgQueue_DeInit(void **queue) __asm__("FUN_08047900");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("StarRec_StrCodecMgrDeInit");
+int MsgQueue_DeInit(void **queue) __asm__("MsgQueue_DeInit");
 int io_close(void *io) __asm__("FUN_081d8098");
 void BssSppcrd_RespondAllCalls(struct BssSppcrdInst *inst, int status) __asm__("FUN_081c0d60");
 

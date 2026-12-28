@@ -24,9 +24,7 @@ struct N3230 {
     char ccwa[4];
 };
 
-extern const char empty[] __asm__("d_0835678c");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 struct N3230Clip *FUN_081a2536(void *c) __asm__("FUN_081a2536");
 struct N3230Ccwa *FUN_081a287e(void *c) __asm__("FUN_081a287e");
 int GPhoneParse_UInt(char **p, int *status, unsigned int *out, char c) __asm__("FUN_08163a84");
@@ -42,7 +40,6 @@ void N3230_UrcClcc(struct N3230 *h, char **line, int *status) __asm__("FUN_08175
 
 void N3230_UrcClcc(struct N3230 *h, char **line, int *status)
 {
-    char number[161];
     unsigned int id = 0;
     unsigned int dir = 0;
     unsigned int stat = 0;
@@ -55,8 +52,7 @@ void N3230_UrcClcc(struct N3230 *h, char **line, int *status)
     struct N3230Clip *clip;
     struct N3230Ccwa *ccwa;
 
-    number[0] = empty[0];
-    memset(number + 1, 0, sizeof number - 1);
+    char number[161] = "";
     pname = 0;
     clip = FUN_081a2536(h->clip);
     ccwa = FUN_081a287e(h->ccwa);

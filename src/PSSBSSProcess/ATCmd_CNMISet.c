@@ -13,7 +13,7 @@ struct ATCtx {
 };
 
 int AT_ParamInt(void *args, int idx, unsigned int *out) __asm__("FUN_0815852c");
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len) __asm__("FUN_081074e4");
 int AT_Result(struct ATCtx *at, int rc) __asm__("FUN_08114cec");
 

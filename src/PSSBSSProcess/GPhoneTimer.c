@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-unsigned int StarRec_PAL_GetTickCount(void) __asm__("FUN_080490bc");
+unsigned int StarRec_PAL_GetTickCount(void) __asm__("StarRec_PAL_getCurrentTime");
 
 unsigned int GPhoneTimer_Now(void) __asm__("FUN_0815cdd0");
 unsigned int GPhoneTimer_Deadline(unsigned int ms) __asm__("FUN_0815cde4");

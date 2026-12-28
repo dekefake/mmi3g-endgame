@@ -7,9 +7,9 @@ struct MediaRm_resMgr {
     int stop;
 };
 
-int StarRec_PAL_SemaSignal(void *s) __asm__("FUN_08047e24");
-void *dispatch_block(void *ctp) __asm__("FUN_08049308");
-int dispatch_handler(void *ctp) __asm__("FUN_0804680c");
+int StarRec_PAL_SemaSignal(void *s) __asm__("StarRec_PAL_SemaSignal");
+void *dispatch_block(void *ctp) __asm__("dispatch_block");
+int dispatch_handler(void *ctp) __asm__("dispatch_handler");
 
 void *MediaRm_ResMgrThread(struct MediaRm_resMgr *rm) __asm__("FUN_081fec1c");
 

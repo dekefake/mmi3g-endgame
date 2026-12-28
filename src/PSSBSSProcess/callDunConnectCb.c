@@ -1,15 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dun.h"
 
-extern const char msg_resp_header_failed[] __asm__("s_083830f8");
-extern const char key_address[] __asm__("s_08383120");
-extern const char msg_parsing_address[] __asm__("s_08383128");
-extern const char msg_no_server_waiting[] __asm__("s_08383140");
-extern const char msg_busy_connecting[] __asm__("s_083831a0");
-extern const char key_error[] __asm__("s_08382d0c");
-extern const char BSS_DUN_ERROR_DEFAULT[] __asm__("s_08382db0");
-extern const char msg_error_reply_failed[] __asm__("s_08383188");
-
 int callDunConnectCb(struct dun_module *self, struct dun_request *req) __asm__("FUN_081d1950");
 
 int callDunConnectCb(struct dun_module *self, struct dun_request *req)
@@ -21,21 +12,21 @@ int callDunConnectCb(struct dun_module *self, struct dun_request *req)
 
     bss_lock();
     if (GCFStruct_CreateRespHeader(req, &resp) != 0) {
-        dun_SendError(self->owner, msg_resp_header_failed);
+        dun_SendError(self->owner, "GCFStruct_CreateRespHeader() failed.");
     } else {
-        if (GCFStruct_GetString(req, key_address, &addr) != 0) {
-            dun_SendError(self->owner, msg_parsing_address);
+        if (GCFStruct_GetString(req, "address", &addr) != 0) {
+            dun_SendError(self->owner, "  parsing BT address.");
         } else if ((d = dun_Connect(self, 2, (char *)addr)) == 0) {
-            dun_SendError(self->owner, msg_no_server_waiting);
+            dun_SendError(self->owner, "  no server waiting.");
         } else if (dun_SetSlot(d, resp, 1) != 0) {
-            dun_SendError(self->owner, msg_busy_connecting);
+            dun_SendError(self->owner, "busy rejecting.");
         } else {
             fail = 0;
             d->state = 1;
         }
         if (fail == 1) {
-            if (dun_sendGCFResp((void **)self, resp, key_error, BSS_DUN_ERROR_DEFAULT) != 0) {
-                dun_SendError(*d->owner, msg_error_reply_failed);
+            if (dun_sendGCFResp((void **)self, resp, "error", "BSS_DUN_ERROR_DEFAULT") != 0) {
+                dun_SendError(*d->owner, "dun_errorReply failed.");
                 GCFStruct_FreeGCFStruct(resp);
             }
         }

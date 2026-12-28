@@ -46,9 +46,7 @@ struct Hfp {
     char f8b4[0x8c0 - 0x8b4];
 };
 
-extern char s_0835609c[] __asm__("s_0835609c");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_SetState() __asm__("FUN_08167426");
 int GPhoneJob_QueryState() __asm__("FUN_0816740c");
 int GPhoneTask_Init(void *l, void *tasks, int count, int (*getState)(), int (*notify)()) __asm__("FUN_0816337c");
@@ -88,7 +86,6 @@ int Hfp_Create(struct Hfp *d, struct GPhoneSrv *srv, struct HfpCfg *cfg)
     int ret = 0;
     int mask;
     int hf;
-
 
     if (h == 0)
         return -9999;
@@ -138,7 +135,7 @@ int Hfp_Create(struct Hfp *d, struct GPhoneSrv *srv, struct HfpCfg *cfg)
         GPhoneInd_SetCallback(h->ind, 7, Hfp_IndService);
         GPhoneInd_SetCallback(h->ind, 3, Hfp_IndSignal);
         GPhoneInd_SetCallback(h->ind, 10, Hfp_IndBattChg);
-        if (GPhoneSrv_SetNumber(h->srv, s_0835609c, 2, 3, 11) != 0)
+        if (GPhoneSrv_SetNumber(h->srv, "P001:BB7290", 2, 3, 11) != 0)
             ret = -525;
         h->open = 1;
         mask = GPhoneSrv_GetType(h->srv)->f10

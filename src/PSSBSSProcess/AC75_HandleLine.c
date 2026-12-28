@@ -64,12 +64,14 @@ struct AC75DbgMsg {
 
 typedef void (*AC75LineFn)(struct AC75 *d, char **p, int *status, int ch);
 
-extern const char ac75_urcMap[] __asm__("d_083b288c");
-extern const char ac75_urc2Map[] __asm__("d_083b2a64");
+struct GPhoneUrcMap {
+    const char *urc;
+    void (*fn)();
+};
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int GPhoneParse_Table(char **p, const char *tab, AC75LineFn *out) __asm__("FUN_081680a8");
 int GPhoneParse_Skip(char **p, int *status) __asm__("FUN_08163984");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
@@ -80,6 +82,155 @@ int SmsPdu_InitString(void *pdu, const char *str, int mt) __asm__("FUN_08159bcc"
 int GPhoneInd_AtStart(void *ind) __asm__("FUN_08167850");
 
 int AC75_HandleLine(struct AC75 *d, char *line, int ch) __asm__("FUN_0816e034");
+
+void AC75_UrcCcfc() __asm__("FUN_0816b904");
+void AC75_UrcCcwa() __asm__("FUN_0816ba08");
+void AC75_UrcCeer() __asm__("FUN_0816bab8");
+void AC75_UrcChld() __asm__("FUN_0816bd54");
+void AC75_UrcCiev() __asm__("FUN_0816bd70");
+void AC75_UrcCind() __asm__("FUN_0816bd8c");
+void AC75_UrcClck() __asm__("FUN_0816bda8");
+void AC75_UrcClip() __asm__("FUN_0816bde0");
+void AC75_UrcClir() __asm__("FUN_0816be74");
+void AC75_UrcCMEError() __asm__("FUN_0816ccb4");
+void AC75_UrcCMSError() __asm__("FUN_0816cf54");
+void AC75_UrcCmgl() __asm__("FUN_0816bf0c");
+void AC75_UrcCmgr() __asm__("FUN_0816bf28");
+void AC75_UrcCmgs() __asm__("FUN_0816bf44");
+void AC75_UrcCmgw() __asm__("FUN_0816bf60");
+void AC75_UrcCMSS() __asm__("FUN_0816bf7c");
+void AC75_UrcCMT() __asm__("FUN_0816bf98");
+void AC75_UrcCMTI() __asm__("FUN_0816bfb4");
+void AC75_UrcCOLP() __asm__("FUN_0816bfd0");
+void AC75_UrcCOLR() __asm__("FUN_0816c068");
+void AC75_UrcCOPS() __asm__("FUN_0816c0dc");
+void AC75_UrcCPAS() __asm__("FUN_0816c648");
+void AC75_UrcCPIN() __asm__("FUN_0816c71c");
+void AC75_UrcCPMS() __asm__("FUN_0816c870");
+void AC75_UrcCREG() __asm__("FUN_0816c88c");
+void AC75_UrcCSQ() __asm__("FUN_0816c9b0");
+void AC75_UrcCSCA() __asm__("FUN_0816c994");
+void AC75_UrcCUSD() __asm__("FUN_0816ca18");
+void AC75_UrcCSIM() __asm__("FUN_0816c3c0");
+void AC75_UrcCRSM() __asm__("FUN_0816c4ac");
+void AC75_UrcBusy() __asm__("FUN_0816b8a4");
+void AC75_UrcError() __asm__("FUN_0816cb74");
+void AC75_UrcNoCarrier() __asm__("FUN_0816cfb4");
+void AC75_UrcNoDialtone() __asm__("FUN_0816d078");
+void AC75_UrcOk() __asm__("FUN_0816d0d8");
+void AC75_UrcRevision() __asm__("FUN_0816d214");
+void AC75_UrcRing() __asm__("FUN_0816d2d0");
+void AC75_UrcSAD() __asm__("FUN_0816d2ec");
+void AC75_UrcSBC() __asm__("FUN_0816d390");
+void AC75_UrcSCCFC() __asm__("FUN_0816d3a0");
+void AC75_UrcSCID() __asm__("FUN_0816d67c");
+void AC75_UrcSCFG() __asm__("FUN_0816d488");
+void AC75_UrcSCKS() __asm__("FUN_0816d720");
+void AC75_UrcSCLCK() __asm__("FUN_0816d7f0");
+void AC75_UrcSCTM() __asm__("FUN_0816d838");
+void AC75_UrcSCTM_A() __asm__("FUN_0816d8fc");
+void AC75_UrcSCTM_B() __asm__("FUN_0816d924");
+void AC75_UrcShutdown() __asm__("FUN_0816d968");
+void AC75_UrcSLCC() __asm__("FUN_0816d980");
+void AC75_UrcSMGO() __asm__("FUN_0816dc28");
+void AC75_UrcSmso() __asm__("FUN_0816dcb4");
+void AC75_UrcSpic() __asm__("FUN_0816dccc");
+void AC75_UrcSsimReady() __asm__("FUN_0816ded4");
+void AC75_UrcSIND() __asm__("FUN_0816c304");
+void AC75_UrcSrtc() __asm__("FUN_0816df08");
+
+struct GPhoneUrcMap ac75_urcMap[] __asm__("d_083b288c") = {
+    { "+CCFC:", AC75_UrcCcfc },
+    { "+CCWA:", AC75_UrcCcwa },
+    { "+CEER:", AC75_UrcCeer },
+    { "+CHLD:", AC75_UrcChld },
+    { "+CIEV:", AC75_UrcCiev },
+    { "+CIND:", AC75_UrcCind },
+    { "+CLCK:", AC75_UrcClck },
+    { "+CLIP:", AC75_UrcClip },
+    { "+CLIR:", AC75_UrcClir },
+    { "+CME ERROR:", AC75_UrcCMEError },
+    { "+CMS ERROR:", AC75_UrcCMSError },
+    { "+CMGL:", AC75_UrcCmgl },
+    { "+CMGR:", AC75_UrcCmgr },
+    { "+CMGS:", AC75_UrcCmgs },
+    { "+CMGW:", AC75_UrcCmgw },
+    { "+CMSS:", AC75_UrcCMSS },
+    { "+CMT:", AC75_UrcCMT },
+    { "+CMTI:", AC75_UrcCMTI },
+    { "+CDSI:", AC75_UrcCMTI },
+    { "+COLP:", AC75_UrcCOLP },
+    { "+COLR:", AC75_UrcCOLR },
+    { "+COPS:", AC75_UrcCOPS },
+    { "+CPAS:", AC75_UrcCPAS },
+    { "+CPIN:", AC75_UrcCPIN },
+    { "+CPMS:", AC75_UrcCPMS },
+    { "+CREG:", AC75_UrcCREG },
+    { "+CSQ:", AC75_UrcCSQ },
+    { "+CSCA:", AC75_UrcCSCA },
+    { "+CUSD:", AC75_UrcCUSD },
+    { "+CSIM:", AC75_UrcCSIM },
+    { "+CRSM:", AC75_UrcCRSM },
+    { "BUSY", AC75_UrcBusy },
+    { "ERROR", AC75_UrcError },
+    { "NO CARRIER", AC75_UrcNoCarrier },
+    { "NO DIALTONE", AC75_UrcNoDialtone },
+    { "OK", AC75_UrcOk },
+    { "REVISION", AC75_UrcRevision },
+    { "RING", AC75_UrcRing },
+    { "^SAD:", AC75_UrcSAD },
+    { "^SBC:", AC75_UrcSBC },
+    { "^SCCFC:", AC75_UrcSCCFC },
+    { "^SCID:", AC75_UrcSCID },
+    { "^SCFG:", AC75_UrcSCFG },
+    { "^SCKS:", AC75_UrcSCKS },
+    { "^SCLCK:", AC75_UrcSCLCK },
+    { "^SCTM:", AC75_UrcSCTM },
+    { "^SCTM_A:", AC75_UrcSCTM_A },
+    { "^SCTM_B:", AC75_UrcSCTM_B },
+    { "^SHUTDOWN", AC75_UrcShutdown },
+    { "^SLCC:", AC75_UrcSLCC },
+    { "^SMGO:", AC75_UrcSMGO },
+    { "^SMGL:", AC75_UrcCmgl },
+    { "^SMGR:", AC75_UrcCmgr },
+    { "^SMSO:", AC75_UrcSmso },
+    { "^SPIC:", AC75_UrcSpic },
+    { "^SSIM READY", AC75_UrcSsimReady },
+    { "^SIND:", AC75_UrcSIND },
+    { "^SRTC:", AC75_UrcSrtc },
+    { 0 },
+};
+
+void AC75_UrcCPBR() __asm__("FUN_0816c6c4");
+void AC75_UrcCPBS() __asm__("FUN_0816c6f0");
+void AC75_UrcPrompt() __asm__("FUN_0816d1f8");
+void AC75_UrcSrsa() __asm__("FUN_0816dd64");
+
+struct GPhoneUrcMap ac75_urc2Map[] __asm__("d_083b2a64") = {
+    { "+CME ERROR:", AC75_UrcError },
+    { "+CMS ERROR:", AC75_UrcError },
+    { "ERROR", AC75_UrcError },
+    { "OK", AC75_UrcOk },
+    { "+CPBR:", AC75_UrcCPBR },
+    { "+CPBS:", AC75_UrcCPBS },
+    { "+CSCA:", AC75_UrcCSCA },
+    { "+CMGL:", AC75_UrcCmgl },
+    { "+CMGR:", AC75_UrcCmgr },
+    { "+CMGS:", AC75_UrcCmgs },
+    { "+CMGW:", AC75_UrcCmgw },
+    { "+CMSS:", AC75_UrcCMSS },
+    { "+CMT:", AC75_UrcCMT },
+    { "+CMTI:", AC75_UrcCMTI },
+    { "+CDSI:", AC75_UrcCMTI },
+    { "+CPMS:", AC75_UrcCPMS },
+    { "+CRSM:", AC75_UrcCRSM },
+    { "^SMGO:", AC75_UrcSMGO },
+    { "^SMGL:", AC75_UrcCmgl },
+    { "^SMGR:", AC75_UrcCmgr },
+    { "> ", AC75_UrcPrompt },
+    { "^SRSA:", AC75_UrcSrsa },
+    { 0 },
+};
 
 static __inline__ void AC75_Response(struct AC75 *d, int ch, char **cp, int *cs)
 {

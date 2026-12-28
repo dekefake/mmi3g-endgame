@@ -1,15 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int PB_BssFbusResultID(const char *s, int *out) __asm__("FUN_0805c688");
-
-extern const char msg_invalid_param[] __asm__("s_08254fdc");
-extern const char key_result[] __asm__("s_082526d4");
-extern const char msg_get_failed[] __asm__("s_08255028");
-extern const char msg_conv_failed[] __asm__("s_08255070");
-extern const char key_handle[] __asm__("s_08253630");
-extern const char msg_getInteger_failed[] __asm__("s_082550b4");
 
 struct PBResp {
     void *owner;
@@ -33,16 +26,21 @@ int sPB_BssFbusOpen_respDataDecompFunc(void *pRespGCFStruct, void *pData)
         ret = 2;
     else if (pRespGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pResp->owner, msg_invalid_param);
-    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, key_result, &result) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sPB_BssFbusOpen_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, "result", &result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_get_failed);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sPB_BssFbusOpen_respDataDecompFunc(), GCFStruct_GetIdentifier() failed.");
     } else if (PB_BssFbusResultID(result, &pResp->result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_conv_failed);
-    } else if (({ int r_ = GCFStruct_GetInteger(pRespGCFStruct, key_handle, &handle); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sPB_BssFbusOpen_respDataDecompFunc(), PB_BssFbusResultID() failed.");
+    } else if (({ int r_ = GCFStruct_GetInteger(pRespGCFStruct, "handle",
+        &handle); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_getInteger_failed);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sPB_BssFbusOpen_respDataDecompFunc(), GCFStruct_GetInteger() failed.");
     } else
         pResp->handle = *handle;
     return ret;

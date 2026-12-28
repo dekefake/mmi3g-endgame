@@ -46,9 +46,7 @@ struct Psc {
     struct PscTimer timer;
 };
 
-extern char s_P001_PSC[] __asm__("s_08357d40");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneVal_Set(void **p, void *v) __asm__("FUN_081a19dc");
 int GPhoneVal_Get(void **p, void **out) __asm__("FUN_081a19c2");
 int GPhoneTask_Init(void *l, void *tasks, int count, int (*getState)(), int (*notify)()) __asm__("FUN_0816337c");
@@ -56,7 +54,7 @@ int GPhoneIndTab_Init(void *t, void (*cb)(), void *ctx) __asm__("FUN_081a1a2c");
 void Psc_IndChanged() __asm__("FUN_08180c34");
 int GPhoneFlags_Init(unsigned char *f) __asm__("FUN_08167440");
 int GPhoneSrv_SetNumber(struct GPhoneSrv *d, const char *number, int a, int b, int c) __asm__("FUN_0815bb38");
-unsigned int StarRec_PAL_GetTickCount(void) __asm__("FUN_080490bc");
+unsigned int StarRec_PAL_GetTickCount(void) __asm__("StarRec_PAL_getCurrentTime");
 void Psc_ClearFrame(struct Psc *d) __asm__("FUN_08185c48");
 int GPhoneSrv_SetParam6(struct GPhoneSrv *s, int on) __asm__("FUN_0815ae14");
 
@@ -82,7 +80,7 @@ int Psc_Create(struct Psc *h, struct GPhoneSrv *srv, struct PscCfg *cfg)
         ret = GPhoneFlags_Init(d->flags);
         if (ret != 0)
             ret = -503;
-        if (GPhoneSrv_SetNumber(d->srv, s_P001_PSC, 3, 2, 6) != 0)
+        if (GPhoneSrv_SetNumber(d->srv, "P001:PSC", 3, 2, 6) != 0)
             ret = -525;
         d->open = 1;
         d->f1010 = 0;

@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enumtab.h"
 
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
 
 int DmlMgr_enumFromStr(const char *s, int *out, const struct enumtab *t) __asm__("FUN_0804b950");
 

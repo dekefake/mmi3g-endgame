@@ -6,7 +6,7 @@ struct OACore {
 int Unidb_GetTable(int id, const char *sql, char ***result, int *nrow, int *ncol, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeTable(char **result) __asm__("FUN_080b4ef8");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
 
 int ObjectAccessCore_Exists(struct OACore *db, const char *sql) __asm__("FUN_08079be4");
 

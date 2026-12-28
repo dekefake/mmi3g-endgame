@@ -33,7 +33,7 @@ struct AC75 {
     char clcc[4];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
 int GPhoneSrv_SendData(struct GPhoneSrv *d, int type, void *data, int len) __asm__("FUN_0815b2d0");
 int GPhoneJob_GetId(void *j) __asm__("FUN_081673e0");
 int FUN_081a240c(void *t) __asm__("FUN_081a240c");

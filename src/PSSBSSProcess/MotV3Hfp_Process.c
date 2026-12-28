@@ -32,7 +32,7 @@ struct MotV3Hfp {
 
 struct MotV3HfpMap {
     int key;
-    int val;
+    void (*val)();
 };
 
 struct MotV3HfpUrc {
@@ -44,14 +44,10 @@ typedef void (*MotV3HfpReqFn)(struct MotV3Hfp *d, struct GPhoneReq *req);
 
 extern const struct MotV3HfpMap motv3hfp_reqMap[] __asm__("d_083b4a70");
 extern const struct MotV3HfpMap motv3hfp_cmdMap[] __asm__("d_083b49d8");
-extern const struct MotV3HfpUrc motv3hfp_urcs[] __asm__("d_083b4a90");
-extern const char s_motv3hfp_ping[] __asm__("d_08358a8c");
-extern const char s_motv3hfp_wake[] __asm__("d_08358828");
-extern const char s_motv3hfp_at[] __asm__("d_08358a9c");
 
 int MotV3Hfp_MapLookup(int key, const struct MotV3HfpMap *m) __asm__("FUN_0818e00c");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_ReadLine(struct GPhoneSrv *d, char **line, int *len, int ch) __asm__("FUN_0815b488");
@@ -74,6 +70,64 @@ int GPhoneSrv_AddLine(struct GPhoneSrv *d, const char *text, int *out) __asm__("
 
 int GPhoneSrv_SetParam7(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815ae9c");
 int MotV3Hfp_Process(struct MotV3Hfp *d, struct GPhoneReq *req) __asm__("FUN_08190394");
+
+void MotV3Hfp_UrcBrsf() __asm__("FUN_0818f36c");
+void MotV3Hfp_UrcBsir() __asm__("FUN_0818f3bc");
+void MotV3Hfp_UrcCcwa() __asm__("FUN_0818f41c");
+void MotV3Hfp_UrcInfo() __asm__("FUN_0818fca0");
+void MotV3Hfp_UrcCgsn() __asm__("FUN_0818f4f8");
+void MotV3Hfp_UrcChld() __asm__("FUN_0818f53c");
+void MotV3Hfp_UrcCiev() __asm__("FUN_0818f558");
+void MotV3Hfp_UrcCind() __asm__("FUN_0818f584");
+void MotV3Hfp_UrcClip() __asm__("FUN_0818f5a0");
+void MotV3Hfp_UrcCmeError() __asm__("FUN_0818fa24");
+void MotV3Hfp_UrcError() __asm__("FUN_0818f988");
+void MotV3Hfp_UrcCops() __asm__("FUN_0818f644");
+void MotV3Hfp_UrcCpas() __asm__("FUN_0818f690");
+void MotV3Hfp_UrcCpbr() __asm__("FUN_0818f700");
+void MotV3Hfp_UrcCpbs() __asm__("FUN_0818f72c");
+void MotV3Hfp_UrcCpin() __asm__("FUN_0818f758");
+void MotV3Hfp_UrcCreg() __asm__("FUN_0818f7fc");
+void MotV3Hfp_UrcBusy() __asm__("FUN_0818f928");
+void MotV3Hfp_UrcNoAnswer() __asm__("FUN_0818fb64");
+void MotV3Hfp_UrcNoCarrier() __asm__("FUN_0818fbc4");
+void MotV3Hfp_UrcNoDialtone() __asm__("FUN_0818fc40");
+void MotV3Hfp_UrcOk() __asm__("FUN_0818f8b0");
+void MotV3Hfp_UrcPrompt() __asm__("FUN_0818fd28");
+void MotV3Hfp_UrcRing() __asm__("FUN_0818fd48");
+
+struct MotV3HfpUrc motv3hfp_urcs[] __asm__("d_083b4a90") = {
+    { "+BRSF:", MotV3Hfp_UrcBrsf },
+    { "+BSIR:", MotV3Hfp_UrcBsir },
+    { "+CCWA:", MotV3Hfp_UrcCcwa },
+    { "+CGMI:", MotV3Hfp_UrcInfo },
+    { "+CGMM:", MotV3Hfp_UrcInfo },
+    { "+GMM:", MotV3Hfp_UrcInfo },
+    { "+CGMR:", MotV3Hfp_UrcInfo },
+    { "+CGSN:", MotV3Hfp_UrcCgsn },
+    { "+CHLD:", MotV3Hfp_UrcChld },
+    { "+CIEV:", MotV3Hfp_UrcCiev },
+    { "+CIMI:", MotV3Hfp_UrcInfo },
+    { "+CIND:", MotV3Hfp_UrcCind },
+    { "+CLIP:", MotV3Hfp_UrcClip },
+    { "+CME ERROR:", MotV3Hfp_UrcCmeError },
+    { "+CMS ERROR:", MotV3Hfp_UrcError },
+    { "+COPS:", MotV3Hfp_UrcCops },
+    { "+CPAS:", MotV3Hfp_UrcCpas },
+    { "+CPBR:", MotV3Hfp_UrcCpbr },
+    { "+CPBS:", MotV3Hfp_UrcCpbs },
+    { "+CPIN:", MotV3Hfp_UrcCpin },
+    { "+CREG:", MotV3Hfp_UrcCreg },
+    { "BUSY", MotV3Hfp_UrcBusy },
+    { "ERROR", MotV3Hfp_UrcError },
+    { "NO ANSWER", MotV3Hfp_UrcNoAnswer },
+    { "NO CARRIER", MotV3Hfp_UrcNoCarrier },
+    { "NO DIALTONE", MotV3Hfp_UrcNoDialtone },
+    { "OK", MotV3Hfp_UrcOk },
+    { "> ", MotV3Hfp_UrcPrompt },
+    { "RING", MotV3Hfp_UrcRing },
+    { 0 },
+};
 
 static void MotV3Hfp_HandleReq(struct MotV3Hfp *d, struct GPhoneReq *req)
 {
@@ -188,15 +242,15 @@ static void MotV3Hfp_Poll(struct MotV3Hfp *d)
         const char *ping;
 
         d->retries++;
-        ping = s_motv3hfp_ping;
+        ping = "[AT TIMEOUT]";
         GPhoneSrv_SendData(d->srv, 15, &ping, 14);
         if (GPhoneJob_GetState(d->job2) == 4)
-            GPhoneSrv_Write(d->srv, s_motv3hfp_wake, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
         GPhoneJob_Finish(job, 2, 100);
         if (d->retries > 9)
             GPhoneSrv_SetSimState(d->srv, 6);
         else if (GPhoneJob_GetState(d->job2) == 0)
-            GPhoneJob_Start(d->job2, s_motv3hfp_at, 5000, 0, 2000, 0, 0);
+            GPhoneJob_Start(d->job2, "AT\r", 5000, 0, 2000, 0, 0);
         else
             GPhoneJob_Trigger(d->job2);
         GPhoneSrv_FlushChannel(d->srv, d->ch);

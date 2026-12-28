@@ -16,9 +16,7 @@ struct Mot {
     char clip[4];
 };
 
-extern const char empty[] __asm__("d_08358d91+3");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 struct MotClip *FUN_081a2536(void *c) __asm__("FUN_081a2536");
 int GPhoneParse_UInt(char **p, int *status, unsigned int *out, char c) __asm__("FUN_08163a84");
 unsigned int GPhoneParse_SkipTo(char **p, int *status, unsigned int max, char c) __asm__("FUN_08163a2a");
@@ -34,7 +32,6 @@ void Mot_UrcClcc(struct Mot *d, char **p, int *status) __asm__("FUN_08191ad4");
 
 void Mot_UrcClcc(struct Mot *d, char **p, int *status)
 {
-    char number[161];
     unsigned int id = 0;
     unsigned int stat = 0;
     unsigned int mode = 0;
@@ -45,8 +42,7 @@ void Mot_UrcClcc(struct Mot *d, char **p, int *status)
     char *pname;
     struct MotClip *clip;
 
-    number[0] = empty[0];
-    memset(number + 1, 0, sizeof number - 1);
+    char number[161] = "";
     pname = 0;
     clip = FUN_081a2536(d->clip);
     GPhoneParse_UInt(p, status, &id, ',');

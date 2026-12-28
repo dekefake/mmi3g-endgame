@@ -41,7 +41,7 @@ struct GPhone {
     struct GPhoneReq pending;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int MsgQ_Get(void *q, void *msg) __asm__("FUN_081595b4");
 int MsgQ_Peek(void *q, int idx, void *msg) __asm__("FUN_08159640");
 int MsgQ_Remove(void *q, void *msg, int idx) __asm__("FUN_081596cc");
@@ -51,7 +51,7 @@ GPhoneHandler GPhone_FindHandler(int code, struct GPhoneHandlerEntry *t) __asm__
 void GPhone_CompleteReq(struct GPhone *g, struct GPhoneReq *req, struct GPhoneParam *p) __asm__("FUN_081588d8");
 void GPhone_FailReq(struct GPhone *g, struct GPhoneReq *req, int status, int arg) __asm__("FUN_08158994");
 
-extern struct GPhoneHandlerEntry gphone_handlers[] __asm__("d_083a0907+69837");
+extern struct GPhoneHandlerEntry gphone_handlers[] __asm__("d_083b19d4");
 
 int GPhone_Process(struct GPhone *g) __asm__("FUN_0815925c");
 

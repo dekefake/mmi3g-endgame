@@ -1,17 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PhoneResult_fromStr(const char *s, int *out) __asm__("FUN_08097af0");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-
-extern const char key_error[] __asm__("s_082aa994");
-extern const char key_used[] __asm__("s_082aaee0");
-extern const char key_total[] __asm__("s_082aaf4c");
-extern const char msg_invalid[] __asm__("s_082aadd0");
-extern const char msg_getIdentifier[] __asm__("s_082aae24");
-extern const char msg_resultId[] __asm__("s_082aae84");
-extern const char msg_getUsed[] __asm__("s_082aaee8");
-extern const char msg_getTotal[] __asm__("s_082aaf54");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 struct SMSReadPropertyResp {
     void *owner;
@@ -34,20 +25,25 @@ int sSMS_PhoneSMSReadProperty_respDataDecompFunc(void *pRespGCFStruct, struct SM
         ret = 2;
     else if (pRespGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pResp->owner, msg_invalid);
-    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, key_error, &error) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sSMS_PhoneSMSReadProperty_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, "result", &error) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_getIdentifier);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sSMS_PhoneSMSReadProperty_respDataDecompFunc(), function call GCFStruct_GetIdentifier() failed.");
     } else if (PhoneResult_fromStr(error, &pResp->result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_resultId);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sSMS_PhoneSMSReadProperty_respDataDecompFunc(), function call SMS_PhoneResultID() failed.");
     } else if (pResp->result == 1) {
-        if (GCFStruct_GetInteger(pRespGCFStruct, key_used, &used) != 0) {
+        if (GCFStruct_GetInteger(pRespGCFStruct, "used", &used) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(pResp->owner, msg_getUsed);
-        } else if (GCFStruct_GetInteger(pRespGCFStruct, key_total, &total) != 0) {
+            CDispatcher_SendError2Router(pResp->owner,
+                "sSMS_PhoneSMSReadProperty_respDataDecompFunc(), function call GCFStruct_GetInteger(used) failed.");
+        } else if (GCFStruct_GetInteger(pRespGCFStruct, "total", &total) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(pResp->owner, msg_getTotal);
+            CDispatcher_SendError2Router(pResp->owner,
+                "sSMS_PhoneSMSReadProperty_respDataDecompFunc(), function call GCFStruct_GetInteger(total) failed.");
         } else {
             *pResp->used = *used;
             *pResp->total = *total;

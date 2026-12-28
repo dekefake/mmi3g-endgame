@@ -1,7 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssNode {
     struct RcssNode *next;
@@ -26,44 +29,24 @@ struct RcssSms {
 };
 
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name) __asm__("FUN_08107b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("FUN_080492d0");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int RcssMsgReceive_GetPduSmsFromGcf(struct RcssSrv *s, struct RcssMsgIn *msg, struct RcssSms **out) __asm__("FUN_08109b58");
 
 extern const struct RcssEnum Rcss_smsStorageEnum[] __asm__("d_08303ee8");
-extern const struct RcssEnum Rcss_smsStatusEnum[] __asm__("d_08303e98");
-extern const char id_psStorage[] __asm__("s_082f7b0c");
-extern const char id_psIndex[] __asm__("s_082f8230");
-extern const char id_psStatus[] __asm__("s_082f8290");
-extern const char id_psName[] __asm__("s_082f6c4c");
-extern const char id_psPdu[] __asm__("s_082f8344");
-extern const char id_psSmsId[] __asm__("s_082f83a4");
-extern const char id_psPart[] __asm__("s_082f83b0");
-extern const char id_psTotal[] __asm__("s_082f83c4");
-extern const char msg_psInvalid[] __asm__("s_082f8188");
-extern const char msg_psStorage[] __asm__("s_082f81bc");
-extern const char msg_psIndexGet[] __asm__("s_082f823c");
-extern const char msg_psStatusGet[] __asm__("s_082f829c");
-extern const char msg_psNameGet[] __asm__("s_082f82f0");
-extern const char msg_psPduGet[] __asm__("s_082f8350");
-extern const char msg_psIndexCount[] __asm__("s_082f83d8");
-extern const char msg_psPduCount[] __asm__("s_082f842c");
-extern const char msg_psPduSize[] __asm__("s_082f847c");
-extern const char msg_psStateCount[] __asm__("s_082f84c8");
-extern const char msg_psStateSize[] __asm__("s_082f851c");
-extern const char msg_psNameCount[] __asm__("s_082f856c");
-extern const char msg_psNameSize[] __asm__("s_082f85bc");
-extern const char msg_psSmsIdCount[] __asm__("s_082f860c");
-extern const char msg_psSmsIdSize[] __asm__("s_082f8660");
-extern const char msg_psPartCount[] __asm__("s_082f86b0");
-extern const char msg_psPartSize[] __asm__("s_082f8704");
-extern const char msg_psTotalCount[] __asm__("s_082f8754");
-extern const char msg_psTotalSize[] __asm__("s_082f87a8");
-extern const char msg_psAlloc[] __asm__("s_082f87fc");
+
+const struct RcssEnum Rcss_smsStatusEnum[] __asm__("d_08303e98") = {
+    { 0, "SMS_STATUS_RECEIVED_UNREAD" },
+    { 1, "SMS_STATUS_RECEIVED_READ" },
+    { 2, "SMS_STATUS_STORED_UNSENT" },
+    { 3, "SMS_STATUS_STORED_SENT" },
+    { 4, "SMS_STATUS_ALL" },
+    { 0 },
+};
 
 int RcssMsgReceive_GetPduSmsFromGcf(struct RcssSrv *s, struct RcssMsgIn *msg, struct RcssSms **out)
 {
@@ -86,104 +69,122 @@ int RcssMsgReceive_GetPduSmsFromGcf(struct RcssSrv *s, struct RcssMsgIn *msg, st
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_psInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_GetPduSmsFromGcf: Invalid message.");
         ok = 0;
     }
     if (ok != 0) {
-        if (GCFStruct_GetIdentifier(msg, id_psStorage, &storageId) != 0) {
+        if (GCFStruct_GetIdentifier(msg, "storage", &storageId) != 0) {
             if (s != 0)
-                CDispatcher_SendInfo2Router(s->owner, msg_psStorage);
+                CDispatcher_SendInfo2Router(s->owner,
+                    "RcssMsgReceive_GetPduSmsFromGcf: GCFStruct_GetIdentifier(SMS_STORAGE_TYPE) failed, assuming selected SMS storage!");
         } else
             storage = RcssEnum_ToValue(Rcss_smsStorageEnum, storageId);
-        if (GCFStruct_GetNextFV4Name(msg->root, id_psIndex, &indexL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "index_list", &indexL) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_psIndexGet);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_GetPduSmsFromGcf: GCFStruct_GetNextFV4Name (SMS_INDEX_LIST) failed.");
             ok = 0;
         }
-        if (GCFStruct_GetNextFV4Name(msg->root, id_psStatus, &statusL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "status_list", &statusL) != 0) {
             if (s != 0)
-                CDispatcher_SendInfo2Router(s->owner, msg_psStatusGet);
+                CDispatcher_SendInfo2Router(s->owner,
+                    "RcssMsgReceive_GetPduSmsFromGcf: GCFStruct_GetNextFV4Name (SMS_STATUS_LIST) failed.");
         }
-        if (GCFStruct_GetNextFV4Name(msg->root, id_psName, &nameL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "name_list", &nameL) != 0) {
             if (s != 0)
-                CDispatcher_SendInfo2Router(s->owner, msg_psNameGet);
+                CDispatcher_SendInfo2Router(s->owner,
+                    "RcssMsgReceive_GetPduSmsFromGcf: GCFStruct_GetNextFV4Name (SMS_NAME_LIST) failed.");
         }
-        if (GCFStruct_GetNextFV4Name(msg->root, id_psPdu, &pduL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "pdu_list", &pduL) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_psPduGet);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_GetPduSmsFromGcf: GCFStruct_GetNextFV4Name (SMS_PDU_LIST) failed.");
             ok = 0;
         }
-        GCFStruct_GetNextFV4Name(msg->root, id_psSmsId, &smsIdL);
-        GCFStruct_GetNextFV4Name(msg->root, id_psPart, &partL);
-        GCFStruct_GetNextFV4Name(msg->root, id_psTotal, &totalL);
+        GCFStruct_GetNextFV4Name(msg->root, "sms_id_list", &smsIdL);
+        GCFStruct_GetNextFV4Name(msg->root, "part_number_list", &partL);
+        GCFStruct_GetNextFV4Name(msg->root, "total_number_list", &totalL);
     }
     if (ok != 0) {
         if (GCFStruct_CountListElements(indexL, &nIndex) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_psIndexCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_GetPduSmsFromGcf: GCFStruct_CountListElements(pIndexList) failed.");
             ok = 0;
         }
         if (GCFStruct_CountListElements(pduL, &nPdu) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_psPduCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_GetPduSmsFromGcf: GCFStruct_CountListElements(pPduList) failed.");
             ok = 0;
         } else if (nPdu > nIndex) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_psPduSize);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_GetPduSmsFromGcf: List sizes are not identical --> pPduList.");
             ok = 0;
         }
         if (statusL != 0) {
             if (GCFStruct_CountListElements(statusL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_psStateCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_GetPduSmsFromGcf: GCFStruct_CountListElements(pStateList) failed.");
                 ok = 0;
             } else if (nPdu != n) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_psStateSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_GetPduSmsFromGcf: List sizes are not identical --> pStateList.");
                 ok = 0;
             }
         }
         if (nameL != 0) {
             if (GCFStruct_CountListElements(nameL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_psNameCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_GetPduSmsFromGcf: GCFStruct_CountListElements(pNameList) failed.");
                 ok = 0;
             } else if (nPdu != n) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_psNameSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_GetPduSmsFromGcf: List sizes are not identical --> pNameList.");
                 ok = 0;
             }
         }
         if (smsIdL != 0) {
             if (GCFStruct_CountListElements(smsIdL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_psSmsIdCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_GetPduSmsFromGcf: GCFStruct_CountListElements(pSMSIDList) failed.");
                 ok = 0;
             } else if (nPdu != n) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_psSmsIdSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_GetPduSmsFromGcf: List sizes are not identical --> pSMSIDList.");
                 ok = 0;
             }
         }
         if (partL != 0) {
             if (GCFStruct_CountListElements(partL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_psPartCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_GetPduSmsFromGcf: GCFStruct_CountListElements(pPartNbrList) failed.");
                 ok = 0;
             } else if (nPdu != n) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_psPartSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_GetPduSmsFromGcf: List sizes are not identical --> pPartNbrList.");
                 ok = 0;
             }
         }
         if (totalL != 0) {
             if (GCFStruct_CountListElements(totalL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_psTotalCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_GetPduSmsFromGcf: GCFStruct_CountListElements(pTotalNbrList) failed.");
                 ok = 0;
             } else if (nPdu != n) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_psTotalSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_GetPduSmsFromGcf: List sizes are not identical --> pTotalNbrList.");
                 ok = 0;
             }
         }
@@ -192,7 +193,7 @@ int RcssMsgReceive_GetPduSmsFromGcf(struct RcssSrv *s, struct RcssMsgIn *msg, st
         list = internStarRec_PAL_calloc(nIndex, sizeof(struct RcssSms));
         if (list == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_psAlloc);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_GetPduSmsFromGcf: Can not allocate pSmsList");
             ok = 0;
         } else {
             StarRec_PAL_memset(list, 0, nIndex * sizeof(struct RcssSms));

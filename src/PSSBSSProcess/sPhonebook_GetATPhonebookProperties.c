@@ -21,16 +21,11 @@ struct ATPhonebook {
     long total;
 };
 
-extern const char pb_empty[] __asm__("d_0825006e+2");
-extern const char msg_invalidPB[] __asm__("s_082504d8");
-extern const char msg_notOpened[] __asm__("s_08250518");
-extern const char msg_retry[] __asm__("s_0825055c");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 int Phonebook_GetControlMode(struct Phonebook *m) __asm__("FUN_08053858");
 int Phonebook_FromPhoneResult(int r) __asm__("FUN_0805c5e0");
 int PB_PhoneReadPhonebookProperty_Call(struct Phonebook *m, int type, struct PB_pbProperties *pProperties,
@@ -49,13 +44,12 @@ int sPhonebook_GetATPhonebookProperties(struct Phonebook *pb, const int type, st
     int result;
     unsigned int retries;
     unsigned int waits;
-    char msg[256];
 
     memset(&props, 0, sizeof(props));
     if (pb == 0)
         ;
     else if (pPB == 0)
-        CDispatcher_SendError2Router(pb->owner, msg_invalidPB);
+        CDispatcher_SendError2Router(pb->owner, "sPhonebook_GetATPhonebookProperties(), invalid parameter \"pPB\".");
     else if (pPB->valid == 0) {
         status = 1;
         result = 5;
@@ -66,7 +60,8 @@ int sPhonebook_GetATPhonebookProperties(struct Phonebook *pb, const int type, st
             if (Phonebook_GetControlMode(pb) != 2) {
                 state = 3;
                 status = 6;
-                CDispatcher_SendError2Router(pb->owner, msg_notOpened);
+                CDispatcher_SendError2Router(pb->owner,
+                    "sPhonebook_PhoneReadPhonebookProperty(), phonebook is not opened.");
             } else {
                 switch (state) {
                 case 0:
@@ -92,10 +87,11 @@ int sPhonebook_GetATPhonebookProperties(struct Phonebook *pb, const int type, st
                 case 1:
                     state = 3;
                     if (retries++ < maxRetries) {
-                        msg[0] = pb_empty[0];
-                        memset(msg + 1, 0, sizeof(msg) - 1);
+    char msg[256] = "";
                         state = 2;
-                        StarRec_PAL_sprintf(msg, msg_retry, pb->retryCount * 200);
+                        StarRec_PAL_sprintf(msg,
+                            "sPhonebook_PhoneReadPhonebookProperty(), retry system call after %d ms.",
+                            pb->retryCount * 200);
                         waits = 0;
                         CDispatcher_SendInfo2Router(pb->owner, msg);
                     }

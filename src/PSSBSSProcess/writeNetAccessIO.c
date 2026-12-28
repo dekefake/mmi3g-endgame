@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int StarRec_PAL_SerialPortWrite(void *io, const void *buf, int len, int *written) __asm__("FUN_08046908");
+int StarRec_PAL_SerialPortWrite(void *io, const void *buf, int len, int *written) __asm__("StarRec_PAL_SerialPortWrite");
 
 int writeNetAccessIO(void *io, const void *buf, int len, int *written) __asm__("FUN_08154600");
 

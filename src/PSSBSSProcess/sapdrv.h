@@ -97,8 +97,8 @@ int Timer_Running(void *timer) __asm__("FUN_08104e80");
 int Lock_Init(struct SapDrvLock *lock) __asm__("FUN_08104ea0");
 int Lock_Wait(struct SapDrvLock *lock) __asm__("FUN_08104f2c");
 int Lock_Signal(struct SapDrvLock *lock) __asm__("FUN_08104f5c");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 
 #endif

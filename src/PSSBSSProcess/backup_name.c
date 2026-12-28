@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btos.h"
 
-char *StarRec_PAL_strrchr(const char *s, int c) __asm__("FUN_080491d4");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
+char *StarRec_PAL_strrchr(const char *s, int c) __asm__("StarRec_PAL_strrchr");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
 
 void *backup_name(const char *src, char *dst, int max) __asm__("FUN_081e11e4");
 

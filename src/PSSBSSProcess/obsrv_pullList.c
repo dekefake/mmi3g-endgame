@@ -18,11 +18,9 @@ struct obsrv_listInfo {
     unsigned short offset;
 };
 
-extern const char s_vcardListing[] __asm__("s_08390450");
-
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 void bt_putBE16(unsigned char *p, unsigned short v) __asm__("FUN_081ea0d2");
 int obex_srvAddHeader(struct obsrv *p, unsigned char id, void *data, unsigned short len) __asm__("FUN_08223d24");
 int obex_srvSetPath(struct obsrv *p, struct obsrv_pathReq *r, int flags) __asm__("FUN_08224c74");
@@ -74,7 +72,7 @@ int obsrv_pullList(struct obsrv *p, const char *name, struct obsrv_listInfo *inf
     w = obsrv_wideName(name);
     if (w != 0) {
         req.name = w;
-        req.type = s_vcardListing;
+        req.type = "x-bt/vcard-listing";
         req.p = p;
         req.fc = 0;
         p->st = 2;

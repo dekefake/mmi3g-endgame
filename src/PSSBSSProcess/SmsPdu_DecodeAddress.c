@@ -3,10 +3,8 @@ int SmsPdu_DecodeAddress(const unsigned char *addr, char *out, int arg) __asm__(
 int SmsPdu_Unpack7bit(const unsigned char *src, unsigned int srcLen, unsigned int skip, unsigned char *dst,
                       unsigned int dstLen) __asm__("FUN_0815a468");
 int SmsPdu_SemiOctetToChar(unsigned int octet) __asm__("FUN_0815a520");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-
-extern const char str_reserved[] __asm__("s_08350900");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 
 int SmsPdu_DecodeAddress(const unsigned char *addr, char *out, int arg)
 {
@@ -20,7 +18,7 @@ int SmsPdu_DecodeAddress(const unsigned char *addr, char *out, int arg)
 
     switch ((signed char)addr[1] & 0xf0) {
     case 0xf0:
-        StarRec_PAL_strcpy(out, str_reserved);
+        StarRec_PAL_strcpy(out, "Reserved");
         idx = StarRec_PAL_strlen(out);
         break;
     case 0xd0:

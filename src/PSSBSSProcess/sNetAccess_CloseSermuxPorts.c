@@ -21,14 +21,12 @@ struct NetAccess {
     int nports;
 };
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 int Sermux_ClosePort(void *mux, int port) __asm__("FUN_0815e60c");
 int Sermux_GetPortState(void *mux, int port) __asm__("FUN_0815e630");
 unsigned char Sermux_CalcFCS(const unsigned char *p, int len) __asm__("FUN_0815d17c");
 int writeNetAccessIO(void *io, const void *buf, int len, int *written) __asm__("FUN_08154600");
-
-extern const unsigned char sermux_closeDown[8] __asm__("d_0834a8b6");
 
 void sNetAccess_CloseSermuxPorts(struct NetAccess *n, int wait) __asm__("FUN_0814f17c");
 
@@ -37,11 +35,10 @@ void sNetAccess_CloseSermuxPorts(struct NetAccess *n, int wait)
     register int zero asm ("r8") = 0;
     int written = zero;
     struct Sermux *sm = &n->sermux;
-    unsigned char frame[8];
+    unsigned char frame[8] = { 0xf9, 3, 0xef, 5, 0xc3, 1, 0, 0xf9 };
     int state;
     int count;
 
-    memcpy(frame, sermux_closeDown, 8);
     if (n->nports != 0) {
         if (wait == 1) {
             while (n->nports != 0) {

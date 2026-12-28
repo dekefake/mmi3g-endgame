@@ -8,17 +8,11 @@ struct PCtrl_phonePower {
     int state;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetIdentifier(void *req, const char *key, const char **ident) __asm__("FUN_08048620");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetIdentifier(void *req, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_GetPhonePowerStateID(const char *s, int *out) __asm__("FUN_08149898");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *p, int c, int n) __asm__("FUN_08047174");
-
-extern const char msg_noEvnt[] __asm__("s_08345020");
-extern const char str_powerState[] __asm__("s_08345060");
-extern const char msg_powerState[] __asm__("s_0834506c");
-extern const char msg_stateId[] __asm__("s_083450c0");
-extern const char msg_mallocFailed[] __asm__("s_0834510c");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *p, int c, int n) __asm__("StarRec_PAL_memset");
 
 int sPCtrl_EvntPhonePower(struct PCtrl *p, void *ev) __asm__("FUN_0814ac58");
 
@@ -33,18 +27,20 @@ int sPCtrl_EvntPhonePower(struct PCtrl *p, void *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(p->owner, msg_noEvnt);
-    } else if (GCFStruct_GetIdentifier(ev, str_powerState, &stateStr) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPCtrl_EvntPhonePower(), invalid parameter \"pEvntGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(ev, "power_state", &stateStr) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(p->owner, msg_powerState);
+        CDispatcher_SendError2Router(p->owner,
+            "sPCtrl_EvntPhonePower(), function call GCFStruct_GetIdentifier(power_state) failed.");
     } else if (PCtrl_GetPhonePowerStateID(stateStr, &state) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(p->owner, msg_stateId);
+        CDispatcher_SendError2Router(p->owner,
+            "sPCtrl_EvntPhonePower(), function call PCtrl_GetPhonePowerStateID() failed.");
     } else {
         pp = internStarRec_PAL_malloc(sizeof(*pp));
         if (pp == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(p->owner, msg_mallocFailed);
+            CDispatcher_SendError2Router(p->owner, "PCtrl_GetPhonePowerStateID(), StarRec_PAL_malloc() failed.");
         } else {
             StarRec_PAL_memset(pp, 0, sizeof(*pp));
             pp->p = p;

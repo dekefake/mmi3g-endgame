@@ -1,10 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PhoneResult_fromStr(const char *s, int *out) __asm__("FUN_08097af0");
 int PhoneSimstate_fromStr(const char *s, int *out) __asm__("FUN_08097b28");
-
-extern const char key_result[] __asm__("s_082aa994");
-extern const char key_simState[] __asm__("s_082ab818");
 
 struct SMS_simStateResp {
     int result;
@@ -27,12 +24,12 @@ int sSMS_PhoneGetSimState_respDataDecompFunc(void *gcf, void *pData)
         ret = 2;
     else if (pData == 0)
         ret = 2;
-    else if (GCFStruct_GetIdentifier(gcf, key_result, &result) != 0)
+    else if (GCFStruct_GetIdentifier(gcf, "result", &result) != 0)
         ret = 1;
     else if (PhoneResult_fromStr(result, &resp->result) != 0)
         ret = 1;
     else if (resp->result == 1) {
-        if (({ int r_ = GCFStruct_GetIdentifier(gcf, key_simState, &state); __asm__ ("" : : "r" (resp)); r_; }) != 0)
+        if (({ int r_ = GCFStruct_GetIdentifier(gcf, "sim_state", &state); __asm__ ("" : : "r" (resp)); r_; }) != 0)
             ret = 1;
         else if (PhoneSimstate_fromStr(state, &resp->state) != 0)
             ret = 1;

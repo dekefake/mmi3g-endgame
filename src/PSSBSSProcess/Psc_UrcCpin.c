@@ -20,11 +20,6 @@ struct Psc {
     int simState;
 };
 
-extern const char s_ready[] __asm__("s_08357c50");
-extern const char s_sim[] __asm__("s_08357c58");
-extern const char s_pin[] __asm__("d_08357c5d+3");
-extern const char s_puk[] __asm__("d_08357c5d+7");
-
 int GPhoneParse_Literal(char **p, int *status, const char *s) __asm__("FUN_081639d8");
 int GPhoneSrv_SetParam7(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815ae9c");
 int GPhoneTask_Trigger(void *l, void *job) __asm__("FUN_08163862");
@@ -35,18 +30,18 @@ void Psc_UrcCpin(struct Psc *d, char **p, int *status) __asm__("FUN_08184fb8");
 
 void Psc_UrcCpin(struct Psc *d, char **p, int *status)
 {
-    if (GPhoneParse_Literal(p, status, s_ready) != 0) {
+    if (GPhoneParse_Literal(p, status, "READY") != 0) {
         GPhoneSrv_SetParam7(d->srv, 2);
         GPhoneTask_Trigger(d->tasks, d->job4cc);
         if (d->simJob.state == 1)
             GPhoneTask_Trigger(d->tasks, &d->simJob);
-    } else if (GPhoneParse_Literal(p, status, s_sim) != 0) {
-        if (GPhoneParse_Literal(p, status, s_pin) != 0) {
+    } else if (GPhoneParse_Literal(p, status, "SIM ") != 0) {
+        if (GPhoneParse_Literal(p, status, "PIN") != 0) {
             if (**p == '2')
                 GPhoneSrv_SetParam7(d->srv, 4);
             else
                 GPhoneSrv_SetParam7(d->srv, 3);
-        } else if (GPhoneParse_Literal(p, status, s_puk) != 0) {
+        } else if (GPhoneParse_Literal(p, status, "PUK") != 0) {
             if (**p == '2')
                 GPhoneSrv_SetParam7(d->srv, 6);
             else

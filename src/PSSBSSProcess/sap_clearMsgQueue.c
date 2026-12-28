@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sap.h"
 
-extern const char msg_reset_failed[] __asm__("s_083838a0");
-
 void sap_clearMsgQueue(struct sap *self)
 {
     int status[3];
@@ -19,5 +17,5 @@ void sap_clearMsgQueue(struct sap *self)
         msg = 0;
     }
     if (MsgQueue_Reset(self->queue) != 0)
-        sap_trace(3, self->module, msg_reset_failed);
+        sap_trace(3, self->module, "sap_clearMsgQueue(): MsgQueue_Reset() failed.");
 }

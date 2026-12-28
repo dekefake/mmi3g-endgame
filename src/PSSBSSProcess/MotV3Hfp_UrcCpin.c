@@ -9,7 +9,7 @@ struct MotV3Hfp {
     char infoSeq[4];
 };
 
-extern char *motv3hfp_info_cmds[] __asm__("d_083b2c05+0x1f7b");
+extern char *motv3hfp_info_cmds[] __asm__("d_083b4b80");
 
 int FUN_081a31b0(void *pin, char **line, int *status, int *out) __asm__("FUN_081a31b0");
 int GPhoneSrv_GetState(struct GPhoneSrv *d) __asm__("FUN_0815b32c");

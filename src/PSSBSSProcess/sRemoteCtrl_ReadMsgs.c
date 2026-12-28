@@ -14,9 +14,9 @@ struct RcSrv {
     int more;
 };
 
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int MsgQ_Get(void *q, void *msg) __asm__("FUN_081595b4");
 unsigned int sRemoteCtrl_ReadMsgs(struct RcSrv *s, char *buf) __asm__("FUN_080fef88");
 

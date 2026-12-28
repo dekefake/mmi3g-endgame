@@ -74,32 +74,18 @@ struct DA_flowCtx {
     int flow;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int DataAccess_SendGCFResp(struct DataAccess *m, void *resp, const char *name, const char *value) __asm__("FUN_08065c18");
 int DataAccess_BssServiceRead_SendCall(struct DataAccess *da, int codec, const char *pSysCallName) __asm__("FUN_080bad5c");
 int smlc_SetCmdStatus(unsigned short status) __asm__("FUN_080c4bf0");
-
-extern const char s_OK[] __asm__("s_082d5e94");
-extern const char s_NOT_ALLOWED[] __asm__("s_082d5ea4");
-extern const char s_ABORTED[] __asm__("s_082d5fc0");
-extern const char key_result[] __asm__("s_082d5fd4");
-extern const char msg_respFailed[] __asm__("s_082d69d4");
-extern const char msg_fbusFailed[] __asm__("s_082d7634");
-extern const char msg_fbl2cFailed[] __asm__("s_082d7694");
-extern const char msg_irmcFailed[] __asm__("s_082d7700");
-extern const char msg_oppFailed[] __asm__("s_082d7760");
-extern const char msg_smlFailed[] __asm__("s_082d77b8");
-extern const char msg_discard[] __asm__("s_082d7800");
-extern const char msg_abort[] __asm__("s_082d7854");
-extern const char msg_abortRespFailed[] __asm__("s_082d78a4");
 
 void DataAccess_Call_FlowControlCB(void *arg, int status) __asm__("FUN_080b8b30");
 
 void DataAccess_Call_FlowControlCB(void *arg, int status)
 {
-    const char *str = s_OK;
+    const char *str = "DA_RESULT_OK";
     struct DA_flowCtx *ctx = arg;
     struct DataAccess *m;
 
@@ -109,12 +95,13 @@ void DataAccess_Call_FlowControlCB(void *arg, int status)
         if (status == 1) {
             m = ctx->m;
             if (m->svcOpen != 1 || m->state != 12)
-                str = s_NOT_ALLOWED;
+                str = "DA_RESULT_NOT_ALLOWED";
             else if (ctx->flow == 1) {
                 if (m->mode == 1) {
                     if (m->fbus->pending == 0 && m->fbus->aborted == 0) {
                         if (DataAccess_BssServiceRead_SendCall(m, m->fbusCodec, m->fbusSysCall) != 0)
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_fbusFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_SCResponse_BssServiceWriteCB(), DataAccess_BssServiceRead_SendCall(fbusRead) failed.");
                         else
                             ctx->m->fbus->pending = 1;
                     }
@@ -122,7 +109,8 @@ void DataAccess_Call_FlowControlCB(void *arg, int status)
                 } else if (m->mode == 2) {
                     if (m->fbl2c->pending == 0 && m->fbl2c->aborted == 0) {
                         if (DataAccess_BssServiceRead_SendCall(m, m->fbusCodec, m->fbl2cSysCall) != 0)
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_fbl2cFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_SCResponse_BssServiceWriteCB(), DataAccess_BssServiceRead_SendCall(fbl2cSysCall.Read) failed.");
                         else
                             ctx->m->fbl2c->pending = 1;
                     }
@@ -130,7 +118,8 @@ void DataAccess_Call_FlowControlCB(void *arg, int status)
                 } else if (m->mode == 0 || m->mode == 6) {
                     if (m->irmc->pending == 0 && m->irmc->aborted == 0 && m->irmc->ready == 1) {
                         if (DataAccess_BssServiceRead_SendCall(m, m->irmcCodec, m->irmcSysCall) != 0)
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_irmcFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_FlowControlCB(), DataAccess_BssServiceRead_SendCall(irmcSysCall.Read) failed.");
                         else
                             ctx->m->irmc->pending = 1;
                     }
@@ -138,7 +127,8 @@ void DataAccess_Call_FlowControlCB(void *arg, int status)
                 } else if (m->mode == 4) {
                     if (m->opp->pending == 0 && m->opp->aborted == 0 && m->opp->ready == 1) {
                         if (DataAccess_BssServiceRead_SendCall(m, m->oppCodec, m->oppSysCall) != 0)
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_oppFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_FlowControlCB(), DataAccess_BssServiceRead_SendCall(OppRead) failed.");
                         else
                             ctx->m->opp->pending = 1;
                     }
@@ -146,7 +136,8 @@ void DataAccess_Call_FlowControlCB(void *arg, int status)
                 } else if (m->mode == 3) {
                     if (m->pbap->aborted == 0 && m->pbap->pending == 0) {
                         if (DataAccess_BssServiceRead_SendCall(m, m->pbapCodec, m->pbapSysCall) != 0)
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_oppFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_FlowControlCB(), DataAccess_BssServiceRead_SendCall(OppRead) failed.");
                         else
                             ctx->m->pbap->pending = 1;
                     }
@@ -155,7 +146,8 @@ void DataAccess_Call_FlowControlCB(void *arg, int status)
                     ctx->m->sml->flow = 1;
                     if (ctx->m->sml->pending == 0) {
                         if (smlc_SetCmdStatus(200) != 0)
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_smlFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_FlowControlCB(), SML_DbOpComplete(SML_FAILED) failed.");
                         else
                             ctx->m->sml->pending = 1;
                     }
@@ -176,18 +168,22 @@ void DataAccess_Call_FlowControlCB(void *arg, int status)
                 if (ctx->m->mode == 5)
                     ctx->m->sml->flow = 0;
             }
-            if (DataAccess_SendGCFResp(ctx->m, ctx->req, key_result, str) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (DataAccess_SendGCFResp(ctx->m, ctx->req, "result", str) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DataAccess_Call_ReadPhoneBookCB(): function call DataAccess_SendGCFResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_abort);
-            if (DataAccess_SendGCFResp(ctx->m, ctx->req, key_result, s_ABORTED) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_abortRespFailed);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_Call_FlowControlCB(), system call <DataAccess>_FlowControl aborted.");
+            if (DataAccess_SendGCFResp(ctx->m, ctx->req, "result", "DA_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DataAccess_Call_FlowControlCB(): function call DataAccess_SendGCFResp() failed.");
             else
                 ctx->req = 0;
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discard);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_Call_FlowControlCB(), system call <DataAccess>_FlowControl discarded.");
     }
     internStarRec_PAL_free(ctx);
 }

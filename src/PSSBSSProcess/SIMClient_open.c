@@ -30,7 +30,7 @@ struct SIMClientType {
     void (*getOps)(struct SIMClientOps *ops);
 };
 
-extern char d_083a0907[] __asm__("d_083a0907");
+extern struct SIMClientType gphonedev_names[] __asm__("d_083b1a3c");
 
 void SIMClient_setState(struct SIMClient *c, int state) __asm__("FUN_0815e84a");
 void SIMClient_callback(void *ev, struct SIMClient *c) __asm__("FUN_0815ebe8");
@@ -59,9 +59,9 @@ int SIMClient_open(struct SIMClient *c, int type, void *f0c, void *arg, void *f1
         p = &c->ops;
         found = 0;
         i = 0;
-        while (((struct SIMClientType *)(d_083a0907 + 0x11135))[i].type != 1 && !found) {
-            if (t == ((struct SIMClientType *)(d_083a0907 + 0x11135))[i].type) {
-                ((struct SIMClientType *)(d_083a0907 + 0x11135))[i].getOps(&ops);
+        while (gphonedev_names[i].type != 1 && !found) {
+            if (t == gphonedev_names[i].type) {
+                gphonedev_names[i].getOps(&ops);
                 found = 1;
                 p->open = ops.open;
                 p->close = ops.close;

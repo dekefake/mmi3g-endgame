@@ -10,8 +10,8 @@ void *bt_ioOpen(const char *path, struct bt_io_config *config) __asm__("FUN_081d
 int bt_ioClose(void *io) __asm__("FUN_081d8098");
 int bt_profileDisable(struct bt_service *p) __asm__("FUN_081d7550");
 int bt_historyClose(struct bt_profile *h) __asm__("FUN_081d75fc");
-int StarRec_PAL_BT_Query_Diag(void) __asm__("FUN_080477e8");
-void StarRec_PAL_BT_Set_Diag_init(int v) __asm__("FUN_08047890");
+int StarRec_PAL_BT_Query_Diag(void) __asm__("StarRec_PAL_BT_Query_Diag");
+void StarRec_PAL_BT_Set_Diag_init(int v) __asm__("StarRec_PAL_BT_Set_Diag_init");
 int bt_profileEnable(struct bt_service *p, int force) __asm__("FUN_081d7500");
 int bt_historyOpen(struct bt_profile *h, int force) __asm__("FUN_081d7598");
 int bt_start(int arg) __asm__("FUN_081d7664");

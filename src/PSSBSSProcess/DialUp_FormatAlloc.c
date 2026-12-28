@@ -1,10 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include <stdarg.h>
 
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int vsnprintf(char *buf, unsigned int n, const char *fmt, va_list ap) __asm__("FUN_08046940");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int vsnprintf(char *buf, unsigned int n, const char *fmt, va_list ap) __asm__("StarRec_PAL_vsnprintf");
 char *DialUp_FormatAlloc(const char *fmt, int extra, ...) __asm__("FUN_0816180c");
 
 char *DialUp_FormatAlloc(const char *fmt, int extra, ...)

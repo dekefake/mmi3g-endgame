@@ -39,9 +39,9 @@ struct TTYdevDev {
     int mutex[2];
 };
 
-int pthread_mutex_lock(void *m) __asm__("FUN_08048bb4");
-int pthread_mutex_unlock(void *m) __asm__("FUN_08048540");
-void atomic_set(volatile unsigned int *p, unsigned int bits) __asm__("FUN_080492b4");
+int pthread_mutex_lock(void *m) __asm__("pthread_mutex_lock");
+int pthread_mutex_unlock(void *m) __asm__("pthread_mutex_unlock");
+void atomic_set(volatile unsigned int *p, unsigned int bits) __asm__("atomic_set");
 int TTYdev_Write(struct TTYdev *t, const char *callName, void *arg, void *cb, const void *data, int len, int handle)
     __asm__("FUN_0815fbbc");
 void sTTYdev_DevWriteCallback(int status, struct TTYdevDev *dev) __asm__("FUN_08160410");

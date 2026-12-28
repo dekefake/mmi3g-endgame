@@ -1,14 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "bsshspgw.h"
 
-extern const char BSS_HSPGW_Read[] __asm__("s_0836eb04");
-extern const char BSS_HSPGW_Write[] __asm__("s_0836eb14");
-extern const char key_error[] __asm__("s_0836ee3c");
-extern const char READ_ERROR_DEFAULT[] __asm__("s_0836ee44");
-extern const char WRITE_ERROR_DEFAULT[] __asm__("s_0836ee58");
-extern const char key_result[] __asm__("s_0836ee6c");
-extern const char BSS_HSPGW_ERROR_DEFAULT[] __asm__("s_0836ee74");
-
 static inline void hspgw_freeConn(struct BssHspgwConn *c)
 {
     unsigned k;
@@ -24,15 +16,15 @@ static inline void hspgw_freeConn(struct BssHspgwConn *c)
             ident = 0;
             value = 0;
             if (resp->name != 0 && *resp->name != 0) {
-                if (StarRec_PAL_strcmp(*resp->name, BSS_HSPGW_Read) == 0) {
-                    ident = key_error;
-                    value = READ_ERROR_DEFAULT;
-                } else if (StarRec_PAL_strcmp(*resp->name, BSS_HSPGW_Write) == 0) {
-                    ident = key_error;
-                    value = WRITE_ERROR_DEFAULT;
+                if (StarRec_PAL_strcmp(*resp->name, "BSS_HSPGW_Read") == 0) {
+                    ident = "error";
+                    value = "READ_ERROR_DEFAULT";
+                } else if (StarRec_PAL_strcmp(*resp->name, "BSS_HSPGW_Write") == 0) {
+                    ident = "error";
+                    value = "WRITE_ERROR_DEFAULT";
                 } else {
-                    ident = key_result;
-                    value = BSS_HSPGW_ERROR_DEFAULT;
+                    ident = "result";
+                    value = "BSS_HSPGW_ERROR_DEFAULT";
                 }
             }
             if (BssHspgw_SendGCFResp(c->module, resp, ident, value) != 0)

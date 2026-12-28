@@ -15,11 +15,11 @@ struct bths {
     struct bths_info *info;
 };
 
-unsigned int strlen(const char *s) __asm__("FUN_08048f34");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
-void *StarRec_PAL_memset(void *d, int c, int n) __asm__("FUN_08047174");
-int StarRec_PAL_isdigit(int c) __asm__("FUN_08048a2c");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
+unsigned int strlen(const char *s) __asm__("strlen");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
+void *StarRec_PAL_memset(void *d, int c, int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_isdigit(int c) __asm__("isdigit");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
 
 int bths_parseImage(struct bths *ctx, char *s) __asm__("FUN_081019e8");
 

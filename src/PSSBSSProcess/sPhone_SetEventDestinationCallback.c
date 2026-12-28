@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define PHONE_EVENTS ((const char *const *)0x083b1600)
 
 struct GcfMsg {
     int type;
@@ -13,37 +12,35 @@ struct sPhone {
     void *eventMgr;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int EventMgr_DeRegisterEvent(void *mgr, const char *ev, const char *dest) __asm__("FUN_08047e40");
-int EventMgr_RegisterEvent(void *mgr, const char *ev, const char *dest) __asm__("FUN_080476ec");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int EventMgr_DeRegisterEvent(void *mgr, const char *ev, const char *dest) __asm__("EventMgr_DeRegisterEvent");
+int EventMgr_RegisterEvent(void *mgr, const char *ev, const char *dest) __asm__("EventMgr_RegisterEvent");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPhone_SendGCFResp(void *p, void *gcf, const char *ident, const char *value) __asm__("FUN_081211c8");
 int sPhone_SetEventDestinationCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_08125b68");
 
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char res_paramError[] __asm__("s_08319054");
-extern const char id_result[] __asm__("s_08318674");
-extern const char id_destination[] __asm__("s_0831da58");
-extern const char msg_sedInvalid[] __asm__("s_0831d998");
-extern const char msg_sedType[] __asm__("s_0831d9d0");
-extern const char msg_sedRespHeader[] __asm__("s_0831da0c");
-extern const char msg_sedGetString[] __asm__("s_0831da64");
-extern const char msg_sedDeRegister[] __asm__("s_0831dab4");
-extern const char msg_sedRegister[] __asm__("s_0831db00");
-extern const char msg_sedCalloc[] __asm__("s_0831db48");
-extern const char msg_sedStrcpy[] __asm__("s_0831db8c");
-extern const char msg_sedResp[] __asm__("s_0831dbd0");
+const char *phone_events[] __asm__("d_083b1600") = {
+    "PHONE_EV_UNKNOWN", "PHONE_EV_MODEL", "PHONE_EV_LOCKSTATE", "PHONE_EV_CALLID", "PHONE_EV_CALLLIST",
+    "PHONE_EV_NETWORKOPERATOR", "PHONE_EV_SIGNALQUALITY", "PHONE_EV_BATTERYCHARGE", "PHONE_EV_REGISTERSTATE",
+    "PHONE_EV_TEMPSTATE", "PHONE_EV_SMS_RECEIVED", "PHONE_EV_SMS_MEMSTATE", "PHONE_EV_POWERSTATE",
+    "PHONE_EV_SIMSTATE", "PHONE_EV_LOCAL_SIMSTATE", "PHONE_EV_INBAND_RINGING", "PHONE_EV_ECHO_CANCELLATION",
+    "PHONE_EV_CRADLESTATE", "PHONE_EV_AUDIO", "PHONE_EV_HANDSFREE", "PHONE_EV_CLIR", "PHONE_EV_COLP",
+    "PHONE_EV_COLR", "PHONE_EV_CLIP", "PHONE_EV_CALLWAITING", "PHONE_EV_CALLFORWARD", "PHONE_EV_SUPPSERVICE",
+    "PHONE_EV_DRIVER_INFO", "PHONE_EV_FACILITY_LOCK", "PHONE_EV_USSD", "PHONE_EV_IMEI",
+    "PHONE_EV_SUPPORTED_FEATURES", "PHONE_EV_DEBUG_EER", "PHONE_EV_RELEASECAUSE_EXT", "PHONE_EV_MOBILESTANDARD",
+    "PHONE_EV_SMS_DELIVER", "PHONE_EV_PBCHANGED", "PHONE_EV_PRIVACYMODE", "PHONE_EV_RESET", 0
+};
 
 int sPhone_SetEventDestinationCallback(void *handle, struct GcfMsg *msg)
 {
     int err = 0;
-    const char *result = res_ok;
+    const char *result = "PHONE_RESULT_OK";
     const char *dest = 0;
     void *resp = 0;
     const char *const *ev;
@@ -55,33 +52,37 @@ int sPhone_SetEventDestinationCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_sedInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SetEventDestinationCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_sedType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SetEventDestinationCallback(): invalid message type.");
             err = 1;
         } else {
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_sedRespHeader);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_SetEventDestinationCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
-            } else if (GCFStruct_GetString(msg, id_destination, &dest) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_sedGetString);
-                result = res_paramError;
+            } else if (GCFStruct_GetString(msg, "destination", &dest) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_SetEventDestinationCallback(): GCFStruct_GetString(destination) failed.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             } else {
                 if (p->eventDest != 0) {
-                    for (ev = PHONE_EVENTS; *ev != 0 && err == 0; ev++) {
+                    for (ev = phone_events; *ev != 0 && err == 0; ev++) {
                         rc = EventMgr_DeRegisterEvent(p->eventMgr, *ev, p->eventDest);
                         if (rc != 0 && rc != 3 && rc != 4) {
                             err = 1;
-                            CDispatcher_SendError2Router(p->owner, msg_sedDeRegister);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_SetEventDestinationCallback(): EventMgr_DeRegisterEvent() failed.");
                         }
                     }
                 }
                 if (*dest != 0) {
-                    for (ev = PHONE_EVENTS; *ev != 0 && err == 0; ev++) {
+                    for (ev = phone_events; *ev != 0 && err == 0; ev++) {
                         if (EventMgr_RegisterEvent(p->eventMgr, *ev, dest) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(p->owner, msg_sedRegister);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_SetEventDestinationCallback(): EventMgr_RegisterEvent() failed.");
                         }
                     }
                 }
@@ -90,17 +91,20 @@ int sPhone_SetEventDestinationCallback(void *handle, struct GcfMsg *msg)
                 if (*dest != 0) {
                     p->eventDest = internStarRec_PAL_calloc(StarRec_PAL_strlen(dest) + 1, 1);
                     if (p->eventDest == 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_sedCalloc);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_SetEventDestinationCallback(): StarRec_PAL_calloc() failed.");
                         err = 1;
                     } else if (StarRec_PAL_strcpy(p->eventDest, dest) == 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_sedStrcpy);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_SetEventDestinationCallback(): StarRec_PAL_strcpy() failed.");
                         err = 1;
                     }
                 }
             }
             if (err == 0) {
-                if (sPhone_SendGCFResp(p, resp, id_result, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_sedResp);
+                if (sPhone_SendGCFResp(p, resp, "result", result) != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_SetEventDestinationCallback(): sPhone_SendGCFResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                     internStarRec_PAL_free(p->eventDest);
                     p->eventDest = 0;

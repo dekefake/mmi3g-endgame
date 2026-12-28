@@ -8,9 +8,7 @@ struct GPhoneCall {
     char cmd[16];
 };
 
-extern const char s_ATCHLD[] __asm__("s_0835a4bc");
-
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 
 int GPhoneCall_Init(struct GPhoneCall *c, struct GPhoneSrv *srv, void *job, unsigned char *flags) __asm__("FUN_081a1c74");
 
@@ -19,6 +17,6 @@ int GPhoneCall_Init(struct GPhoneCall *c, struct GPhoneSrv *srv, void *job, unsi
     c->srv = srv;
     c->job = job;
     c->flags = flags;
-    StarRec_PAL_strcpy(c->cmd, s_ATCHLD);
+    StarRec_PAL_strcpy(c->cmd, "AT+CHLD=xx\r");
     return 0;
 }

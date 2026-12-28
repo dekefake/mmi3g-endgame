@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "avdt.h"
 
 int bt_l2Connect(struct avdt_psm *p, int psm, void *addr, int a, struct avdt_lnk *l) __asm__("FUN_08227bec");

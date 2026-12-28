@@ -4,7 +4,7 @@
 int a2dp_semWait(void *sema, int *running) __asm__("FUN_08206d94");
 int a2dp_lock(void *mutex) __asm__("FUN_082038e0");
 int a2dp_unlock(void *mutex) __asm__("FUN_0820390c");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
 
 struct a2dp_buf *a2dp_q0Get(struct a2dp_conn *c, int wait) __asm__("FUN_0820899c");
 

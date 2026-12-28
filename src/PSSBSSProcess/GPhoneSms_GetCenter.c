@@ -55,10 +55,8 @@ struct GPhoneSms {
     char pad2b0[0x2cc - 0x2b0];
 };
 
-extern char s_at_csca_q[] __asm__("s_0835ab88");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 void GPhoneSms_Done(struct GPhoneSms *s, unsigned int status) __asm__("FUN_081a74d0");
@@ -80,7 +78,7 @@ void GPhoneSms_GetCenter(struct GPhoneSms *s, struct GPhoneReq *req)
         StarRec_PAL_memset(s->resp, 0, sizeof s->resp);
         s->err = st;
         StarRec_PAL_memset(data, 0, 88);
-        StarRec_PAL_sprintf(s->cmd, s_at_csca_q);
+        StarRec_PAL_sprintf(s->cmd, "AT+CSCA?\r");
         if (GPhoneJob_Start(s->job, s->cmd, 100, 0, 5000, GPhoneSms_Done, s) != 0)
             GPhoneSrv_Dispatch(s->srv, req, 5, 0);
     }

@@ -7,9 +7,10 @@ struct obex_sinkev;
 void obex_serverSinkEvent(const struct obex_sinkev *ev) __asm__("FUN_081e67e8");
 void obex_serverEvent(void) __asm__("FUN_081e66b8");
 int bt_chOpen(void *c, void *arg, unsigned char n) __asm__("FUN_081f389c");
-extern const char obex_serverDescData[] __asm__("d_08386d0c");
 
 int obex_serverRegister(struct obex_sreg *s) __asm__("FUN_081e651c");
+
+const char obex_serverDescData[20] __asm__("d_08386d0c") = { 53, 17, 53, 3, 25, 1, 0, 53, 5, 25, 0, 3, 8, -103, 53, 3, 25, 0, 8 };
 
 int obex_serverRegister(struct obex_sreg *s)
 {

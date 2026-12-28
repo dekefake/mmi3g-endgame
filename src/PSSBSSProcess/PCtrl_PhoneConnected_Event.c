@@ -24,14 +24,10 @@ struct PhoneConnected_evt {
     int service;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int EventMgr_Send(void *mgr, const char *name, void *data, void *composeFunc) __asm__("FUN_080483b8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int EventMgr_Send(void *mgr, const char *name, void *data, void *composeFunc) __asm__("EventMgr_Send");
 int sPCtrl_PhoneConnected_eventDataComposeFunc(void *gcf, struct PhoneConnected_evt *evt) __asm__("FUN_08146ae4");
 int PCtrl_PhoneConnected_Event(struct PCtrl *p, struct PCtrlInst *const pInstData) __asm__("FUN_08146a58");
-
-extern const char msg_badInst[] __asm__("s_0833e1cc");
-extern const char str_phoneConnected[] __asm__("s_0833e20c");
-extern const char msg_sendFailed[] __asm__("s_0833e228");
 
 int PCtrl_PhoneConnected_Event(struct PCtrl *p, struct PCtrlInst *const pInstData)
 {
@@ -43,16 +39,17 @@ int PCtrl_PhoneConnected_Event(struct PCtrl *p, struct PCtrlInst *const pInstDat
         ret = 1;
     else if (pInstData == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(p->owner, msg_badInst);
+        CDispatcher_SendError2Router(p->owner, "PCtrl_PhoneConnected_Event(), invalid parameter \"pInstData\".");
     } else {
         evt.p = p;
         evt.name = pInstData->name;
         evt.address = pInstData->address;
         evt.service = pInstData->pServiceCfg->type;
-        r = EventMgr_Send(p->eventMgr, str_phoneConnected, &evt, sPCtrl_PhoneConnected_eventDataComposeFunc);
+        r = EventMgr_Send(p->eventMgr, "PHONECTRL_PHONE_CONNECTED", &evt, sPCtrl_PhoneConnected_eventDataComposeFunc);
         if (r != 0 && r != 3) {
             ret = 1;
-            CDispatcher_SendError2Router(p->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(p->owner,
+                "PCtrl_PhoneConnected_Event(), function call EventMgr_Send() failed.");
         }
     }
     return ret;

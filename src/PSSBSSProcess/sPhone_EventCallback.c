@@ -19,32 +19,15 @@ struct sPhone {
     void *phone;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("FUN_08048620");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int sPhone_SetAudioMode(struct sPhone *p, const char *mode) __asm__("FUN_081291c4");
 int GPhone_Execute(void *phone, struct sPhoneHfCmd *cmd, int id) __asm__("FUN_081591c8");
 int sPhone_ProcessNADPower(void *handle, void *msg) __asm__("FUN_0813c9e4");
 int sPhone_ProcessNADModemState(void *handle, unsigned int state) __asm__("FUN_0812b254");
 int sPhone_EventCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_0813cc8c");
-
-extern const char msg_evInvalid[] __asm__("s_08332b80");
-extern const char msg_evType[] __asm__("s_08332bac");
-extern const char ev_handsfree[] __asm__("s_08332bdc");
-extern const char id_mode[] __asm__("s_0831c054");
-extern const char msg_evGetMode[] __asm__("s_08332bf0");
-extern const char hf_on[] __asm__("s_08321798");
-extern const char audio_on[] __asm__("s_08321788");
-extern const char audio_off[] __asm__("s_083179b0");
-extern const char msg_evExecute[] __asm__("s_08332c30");
-extern const char ev_phonePower[] __asm__("s_08317908");
-extern const char msg_evNadPower[] __asm__("s_08332c64");
-extern const char ev_modemStatus[] __asm__("s_08317924");
-extern const char id_status[] __asm__("s_08320578");
-extern const char msg_evGetStatus[] __asm__("s_08332ca0");
-extern const char msg_evModemState[] __asm__("s_08332cdc");
-extern const char msg_evUnknown[] __asm__("s_08332d1c");
 
 int sPhone_EventCallback(void *handle, struct GcfMsg *msg)
 {
@@ -59,46 +42,46 @@ int sPhone_EventCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_evInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_EventCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 4) {
-            CDispatcher_SendError2Router(p->owner, msg_evType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_EventCallback(): invalid message type.");
             err = 1;
-        } else if (StarRec_PAL_strcmp(msg->name, ev_handsfree) == 0) {
-            if (GCFStruct_GetIdentifier(msg, id_mode, &mode) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_evGetMode);
+        } else if (StarRec_PAL_strcmp(msg->name, "PHONECTRL_HANDSFREE") == 0) {
+            if (GCFStruct_GetIdentifier(msg, "mode", &mode) != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_EventCallback(): GCFStruct_GetIdentifier(mode) failed.");
                 err = 1;
             } else {
-                if (StarRec_PAL_strcmp(mode, hf_on) == 0) {
-                    sPhone_SetAudioMode(p, audio_on);
+                if (StarRec_PAL_strcmp(mode, "PHONE_HANDSFREE_ON") == 0) {
+                    sPhone_SetAudioMode(p, "PHONE_AUDIO_ON");
                     cmd.on = 1;
                 } else {
-                    sPhone_SetAudioMode(p, audio_off);
+                    sPhone_SetAudioMode(p, "PHONE_AUDIO_OFF");
                     cmd.on = 0;
                 }
                 cmd.type = 35;
                 cmd.id = 0;
                 cmd.flags = 1;
                 if (GPhone_Execute(p->phone, &cmd, 0) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_evExecute);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_EventCallback(): GPhone_Execute() failed.");
                     err = 1;
                 }
             }
-        } else if (StarRec_PAL_strcmp(msg->name, ev_phonePower) == 0) {
+        } else if (StarRec_PAL_strcmp(msg->name, "NET_ACCESS_EV_PHONE_POWER") == 0) {
             if (sPhone_ProcessNADPower(p, msg) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_evNadPower);
+                CDispatcher_SendError2Router(p->owner, "sPhone_EventCallback(): sPhone_ProcessNADPower() failed.");
                 err = 1;
             }
-        } else if (StarRec_PAL_strcmp(msg->name, ev_modemStatus) == 0) {
-            if (GCFStruct_GetInteger(msg, id_status, &status) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_evGetStatus);
+        } else if (StarRec_PAL_strcmp(msg->name, "NET_ACCESS_EV_MODEM_STATUS") == 0) {
+            if (GCFStruct_GetInteger(msg, "status", &status) != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_EventCallback(): GCFStruct_GetInteger(state) status.");
                 err = 1;
             } else if (sPhone_ProcessNADModemState(p, *status) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_evModemState);
+                CDispatcher_SendError2Router(p->owner, "sPhone_EventCallback(): sPhone_ProcessNADModemState() failed.");
                 err = 1;
             }
         } else {
-            CDispatcher_SendError2Router(p->owner, msg_evUnknown);
+            CDispatcher_SendError2Router(p->owner, "sPhone_EventCallback(): Invalid event received.");
             err = 1;
         }
     }

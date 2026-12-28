@@ -1,15 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-
-extern const char msg_invalid_param[] __asm__("s_08254570");
-extern const char key_vendor[] __asm__("s_082545c0");
-extern const char msg_vendor_failed[] __asm__("s_082545c8");
-extern const char key_model[] __asm__("s_08254334");
-extern const char msg_model_failed[] __asm__("s_0825461c");
-extern const char key_version[] __asm__("s_0825433c");
-extern const char msg_version_failed[] __asm__("s_0825466c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 
 struct PBPhonebookInfo {
     char vendor[32];
@@ -35,16 +27,21 @@ int sPB_DASelectModel_callDataComposeFunc(void *pCallGCFStruct, void *pData)
         ret = 2;
     else if (pCallGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pReq->owner, msg_invalid_param);
-    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, key_vendor, pReq->info->vendor) != 0) {
+        CDispatcher_SendError2Router(pReq->owner,
+            "sPB_DASelectModel_callDataComposeFunc(), invalid parameter \"pCallGCFStruct\".");
+    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, "vendor", pReq->info->vendor) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->owner, msg_vendor_failed);
-    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, key_model, pReq->info->model) != 0) {
+        CDispatcher_SendError2Router(pReq->owner,
+            "sPB_DASelectModel_callDataComposeFunc(), GCFStruct_AppendIdentFV(vendor) failed.");
+    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, "model", pReq->info->model) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->owner, msg_model_failed);
-    } else if (({ int r_ = GCFStruct_AppendIntFV(pCallGCFStruct, key_version, pReq->info->version); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
+        CDispatcher_SendError2Router(pReq->owner,
+            "sPB_DASelectModel_callDataComposeFunc(), GCFStruct_AppendIdentFV(model) failed.");
+    } else if (({ int r_ = GCFStruct_AppendIntFV(pCallGCFStruct, "version",
+        pReq->info->version); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->owner, msg_version_failed);
+        CDispatcher_SendError2Router(pReq->owner,
+            "sPB_DASelectModel_callDataComposeFunc(), GCFStruct_AppendIntFV(version) failed.");
     }
     return ret;
 }

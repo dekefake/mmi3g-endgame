@@ -1,7 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssNode {
     struct RcssNode *next;
@@ -15,33 +18,20 @@ struct RcssMsgIn {
 };
 
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name) __asm__("FUN_08107b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("FUN_080492d0");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int RcssMsgReceive_NetworkOperatorList(struct RcssSrv *s, struct RcssMsgIn *msg) __asm__("FUN_08109348");
 
-extern const struct RcssEnum Rcss_operStateEnum[] __asm__("d_08304198");
-extern const char id_olCount[] __asm__("s_082f75f4");
-extern const char id_olState[] __asm__("s_082f7648");
-extern const char id_olName[] __asm__("s_082f6c4c");
-extern const char id_olShortName[] __asm__("s_082f7850");
-extern const char id_olCode[] __asm__("s_082f796c");
-extern const char msg_olInvalid[] __asm__("s_082f75bc");
-extern const char msg_olCount[] __asm__("s_082f75fc");
-extern const char msg_olStateGet[] __asm__("s_082f7654");
-extern const char msg_olStateCount[] __asm__("s_082f76a8");
-extern const char msg_olStateSize[] __asm__("s_082f7700");
-extern const char msg_olNameGet[] __asm__("s_082f7754");
-extern const char msg_olNameCount[] __asm__("s_082f77a8");
-extern const char msg_olNameSize[] __asm__("s_082f7800");
-extern const char msg_olShortGet[] __asm__("s_082f7860");
-extern const char msg_olShortCount[] __asm__("s_082f78b8");
-extern const char msg_olShortSize[] __asm__("s_082f7914");
-extern const char msg_olCodeGet[] __asm__("s_082f7978");
-extern const char msg_olCodeCount[] __asm__("s_082f79cc");
-extern const char msg_olCodeSize[] __asm__("s_082f7a24");
-extern const char msg_olResp[] __asm__("s_082f7a74");
+const struct RcssEnum Rcss_operStateEnum[] __asm__("d_08304198") = {
+    { 1, "OPERATORSTATE_UNKNOWN" },
+    { 2, "OPERATORSTATE_AVAILABLE" },
+    { 3, "OPERATORSTATE_SELECTED" },
+    { 4, "OPERATORSTATE_FORBIDDEN" },
+    { 0, "" },
+    { 0 },
+};
 
 int RcssMsgReceive_NetworkOperatorList(struct RcssSrv *s, struct RcssMsgIn *msg)
 {
@@ -58,59 +48,72 @@ int RcssMsgReceive_NetworkOperatorList(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_olInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_NetworkOperatorList(): invalid message.");
         ok = 0;
     } else {
         StarRec_PAL_memset(list, 0, sizeof(list));
-        if (GCFStruct_GetInteger(msg, id_olCount, &count) != 0) {
+        if (GCFStruct_GetInteger(msg, "count", &count) != 0) {
             ok = 0;
-            CDispatcher_SendError2Router(s->owner, msg_olCount);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_NetworkOperatorList(): GCFStruct_GetInteger(count) failed.");
         } else if (*count != 0) {
-            if (GCFStruct_GetNextFV4Name(msg->root, id_olState, &state) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_olStateGet);
+            if (GCFStruct_GetNextFV4Name(msg->root, "state_list", &state) != 0) {
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_NetworkOperatorList(): GCFStruct_GetNextFV4Name (StateList) failed.");
                 ok = 0;
             } else if (GCFStruct_CountListElements(state, &n) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_olStateCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_NetworkOperatorList(): GCFStruct_CountListElements(pFVStateList) failed.");
                 ok = 0;
             } else if (n != *count) {
-                CDispatcher_SendError2Router(s->owner, msg_olStateSize);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_NetworkOperatorList(): pFVStateList list sizes are not identical.");
                 ok = 0;
             }
-            if (GCFStruct_GetNextFV4Name(msg->root, id_olName, &name) != 0) {
+            if (GCFStruct_GetNextFV4Name(msg->root, "name_list", &name) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_olNameGet);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_NetworkOperatorList(): GCFStruct_GetNextFV4Name (NameList) failed.");
                 ok = 0;
             } else if (GCFStruct_CountListElements(name, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_olNameCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_NetworkOperatorList(): GCFStruct_CountListElements(pFVNameList) failed.");
                 ok = 0;
             } else if (n != *count) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_olNameSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_NetworkOperatorList(): pFVNameList list sizes are not identical.");
                 ok = 0;
             }
-            if (GCFStruct_GetNextFV4Name(msg->root, id_olShortName, &shortName) != 0) {
+            if (GCFStruct_GetNextFV4Name(msg->root, "short_name_list", &shortName) != 0) {
                 if (s != 0)
-                    CDispatcher_SendInfo2Router(s->owner, msg_olShortGet);
+                    CDispatcher_SendInfo2Router(s->owner,
+                        "RcssMsgReceive_NetworkOperatorList(): GCFStruct_GetNextFV4Name (ShortNameList) failed.");
             } else if (GCFStruct_CountListElements(shortName, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_olShortCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_NetworkOperatorList(): GCFStruct_CountListElements(pFVShortNameList) failed.");
                 ok = 0;
             } else if (n != *count) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_olShortSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_NetworkOperatorList(): pFVShortNameList list sizes are not identical.");
                 ok = 0;
             }
-            if (GCFStruct_GetNextFV4Name(msg->root, id_olCode, &code) != 0) {
+            if (GCFStruct_GetNextFV4Name(msg->root, "code_list", &code) != 0) {
                 if (s != 0)
-                    CDispatcher_SendInfo2Router(s->owner, msg_olCodeGet);
+                    CDispatcher_SendInfo2Router(s->owner,
+                        "RcssMsgReceive_NetworkOperatorList(): GCFStruct_GetNextFV4Name (CodeList) failed.");
             } else if (GCFStruct_CountListElements(code, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_olCodeCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_NetworkOperatorList(): GCFStruct_CountListElements(pFVCodeList) failed.");
                 ok = 0;
             } else if (n != *count) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_olCodeSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_NetworkOperatorList(): pFVCodeList list sizes are not identical.");
                 ok = 0;
             }
             if (ok == 0)
@@ -142,7 +145,8 @@ int RcssMsgReceive_NetworkOperatorList(struct RcssSrv *s, struct RcssMsgIn *msg)
             goto out;
         if (GRemote_onSendResp(s->grc, 0x91, list, 0) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_olResp);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_NetworkOperatorList(): GRemote_onSendResp (GREMOTE_CMD_NetworkOperatorList) failed.");
             ok = 0;
         }
     }

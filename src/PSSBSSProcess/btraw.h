@@ -55,8 +55,8 @@ struct btraw_words {
     void *data;
 };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 void btraw_event(void *ev) __asm__("FUN_08210620");
 void btraw_notify(struct btraw *c, struct btraw_ev *ev) __asm__("FUN_082104fc");
 int btraw_disconnect(struct btraw *c) __asm__("FUN_08210518");

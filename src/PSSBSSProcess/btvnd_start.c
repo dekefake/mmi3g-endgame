@@ -3,6 +3,8 @@
 
 char bt_coreHciReset(void) __asm__("FUN_081ea590");
 
+struct btvnd_seq btvnd_seq __asm__("d_083b7468") = { 0 };
+
 int btvnd_start(void (*cb)())
 {
     int r;

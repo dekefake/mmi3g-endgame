@@ -3,7 +3,7 @@
 
 int StarRec_PAL_strlen(const char *s);
 
-extern const char utf8_digits[] __asm__("d_083a08f0");
+char utf8_digits[] __asm__("d_083a08f0") = "0123456789";
 
 static __inline__ char *sCopyText(char *buf, const unsigned char **fmt, int *size)
 {

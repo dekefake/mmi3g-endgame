@@ -24,8 +24,6 @@ struct AC75 {
     int err;
 };
 
-extern char empty[] __asm__("d_08355796+2");
-
 int GPhoneSrv_Complete(struct GPhoneSrv *d, struct GPhoneReq *req, struct GPhoneParam *p) __asm__("FUN_0815b8ec");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetState(struct GPhoneSrv *d) __asm__("FUN_0815b32c");
@@ -59,15 +57,15 @@ void AC75_SimInfoDone(struct AC75 *d, unsigned int status)
         switch (req->code) {
         case 46:
             if (GPhoneSrv_GetState(d->srv) == 2)
-                GPhoneSrv_SetImsi(d->srv, empty);
+                GPhoneSrv_SetImsi(d->srv, "");
             break;
         case 45:
             if (GPhoneSrv_GetState(d->srv) == 2)
-                GPhoneSrv_SetStrB(d->srv, empty);
+                GPhoneSrv_SetStrB(d->srv, "");
             break;
         case 50:
             if (GPhoneSrv_GetState(d->srv) == 2)
-                GPhoneSrv_SetStrC(d->srv, empty);
+                GPhoneSrv_SetStrC(d->srv, "");
             break;
         }
         GPhoneSrv_Dispatch(d->srv, req, 3, d->err);

@@ -1,7 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-cse-follow-jumps */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssNode {
     struct RcssNode *next;
@@ -16,55 +19,53 @@ struct RcssMsgIn {
 };
 
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name) __asm__("FUN_08107b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("FUN_080492d0");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int GRemoteCtrl_KeypadApply(struct GRemoteCtrl *grc) __asm__("FUN_08114a40");
 int RcssMsgReceive_CallList(struct RcssSrv *s, struct RcssMsgIn *msg) __asm__("FUN_08108b54");
 
-extern const struct RcssEnum Rcss_callStateEnum[] __asm__("d_08304220");
-extern const struct RcssEnum Rcss_callTypeEnum[] __asm__("d_083041c8");
-extern const struct RcssEnum Rcss_releaseCauseEnum[] __asm__("d_083041e8");
-extern const char msg_clInvalid[] __asm__("s_082f6a48");
-extern const char id_clCallId[] __asm__("s_082f6a74");
-extern const char msg_clCallIdGet[] __asm__("s_082f6a84");
-extern const char id_clState[] __asm__("s_082f6ad0");
-extern const char msg_clStateGet[] __asm__("s_082f6ae0");
-extern const char id_clType[] __asm__("s_082f6b30");
-extern const char msg_clTypeGet[] __asm__("s_082f6b40");
-extern const char id_clNumber[] __asm__("s_082f6b90");
-extern const char msg_clNumberGet[] __asm__("s_082f6b9c");
-extern const char id_clNumberType[] __asm__("s_082f6be8");
-extern const char msg_clNumberTypeGet[] __asm__("s_082f6bfc");
-extern const char id_clName[] __asm__("s_082f6c4c");
-extern const char msg_clNameGet[] __asm__("s_082f6c58");
-extern const char id_clConference[] __asm__("s_082f6ca0");
-extern const char msg_clConferenceGet[] __asm__("s_082f6cb0");
-extern const char id_clReleaseCause[] __asm__("s_082f6d00");
-extern const char id_clDuration[] __asm__("s_082f6d14");
-extern const char msg_clDurationGet[] __asm__("s_082f6d24");
-extern const char msg_clCallIdCount[] __asm__("s_082f6d70");
-extern const char msg_clStateCount[] __asm__("s_082f6dc0");
-extern const char msg_clStateSize[] __asm__("s_082f6e14");
-extern const char msg_clTypeCount[] __asm__("s_082f6e60");
-extern const char msg_clTypeSize[] __asm__("s_082f6eb0");
-extern const char msg_clNumberCount[] __asm__("s_082f6efc");
-extern const char msg_clNumberSize[] __asm__("s_082f6f4c");
-extern const char msg_clNumberTypeCount[] __asm__("s_082f6f94");
-extern const char msg_clNumberTypeSize[] __asm__("s_082f6fe8");
-extern const char msg_clNameCount[] __asm__("s_082f7034");
-extern const char msg_clNameSize[] __asm__("s_082f7080");
-extern const char msg_clConferenceCount[] __asm__("s_082f70c8");
-extern const char msg_clConferenceSize[] __asm__("s_082f711c");
-extern const char msg_clReleaseCauseCount[] __asm__("s_082f7168");
-extern const char msg_clReleaseCauseSize[] __asm__("s_082f71bc");
-extern const char msg_clDurationCount[] __asm__("s_082f720c");
-extern const char msg_clDurationSize[] __asm__("s_082f725c");
-extern const char msg_clCallIdRange[] __asm__("s_082f72a8");
-extern const char msg_clRing[] __asm__("s_082f72d8");
-extern const char msg_clCallList[] __asm__("s_082f7324");
-extern const char msg_clKeys[] __asm__("s_082f7370");
+const struct RcssEnum Rcss_callTypeEnum[] __asm__("d_083041c8") = {
+    { 0, "CALLTYPE_NORMAL" },
+    { 1, "CALLTYPE_EMERGENCY" },
+    { 2, "" },
+    { 0 },
+};
+
+const struct RcssEnum Rcss_releaseCauseEnum[] __asm__("d_083041e8") = {
+    { 0, "RELEASECAUSE_UNKNOWN" },
+    { 1, "RELEASECAUSE_BUSY" },
+    { 2, "RELEASECAUSE_NO_CARRIER" },
+    { 3, "RELEASECAUSE_NO_DIALTONE" },
+    { 4, "RELEASECAUSE_NO_ANSWER" },
+    { 8, "" },
+    { 0 },
+};
+
+const struct RcssEnum Rcss_callStateEnum[] __asm__("d_08304220") = {
+    { 0, "CALLSTATE_ACTIVE" },
+    { 1, "CALLSTATE_HELD" },
+    { 2, "CALLSTATE_DIALLING" },
+    { 3, "CALLSTATE_ALERTING" },
+    { 4, "CALLSTATE_INCOMING" },
+    { 5, "CALLSTATE_WAITING" },
+    { 9, "CALLSTATE_CALL_ENDED" },
+    { 10, "CALLSTATE_NO_LINE" },
+    { 11, "CALLSTATE_SYSTEM_BUSY" },
+    { 12, "CALLSTATE_LINE_BUSY" },
+    { 13, "CALLSTATE_NUMBER_NOT_ASSIGNED" },
+    { 14, "CALLSTATE_NUMBER_NOT_REACHABLE" },
+    { 15, "CALLSTATE_NETWORK_FAILURE" },
+    { 16, "CALLSTATE_CALL_BARRING_ACTIVE" },
+    { 17, "CALLSTATE_USER_NOT_RESPONDING" },
+    { 18, "CALLSTATE_CALL_REJECTED" },
+    { 19, "CALLSTATE_NUMBER_CHANGED" },
+    { 20, "CALLSTATE_NUMBER_INVALID_INCOMPLETE" },
+    { 21, "CALLSTATE_SERVICE_NOT_AVAILABLE" },
+    { 22, "CALLSTATE_NO_INFO_AVAILABLE" },
+    { 0 },
+};
 
 int RcssMsgReceive_CallList(struct RcssSrv *s, struct RcssMsgIn *msg)
 {
@@ -93,49 +94,60 @@ int RcssMsgReceive_CallList(struct RcssSrv *s, struct RcssMsgIn *msg)
             s->grc->data.fd40 = z;
         }
         if (msg == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_clInvalid);
+            CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_CallList(): invalid message.");
             ok = 0;
         } else {
-        if (GCFStruct_GetNextFV4Name(msg->root, id_clCallId, &idL) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_clCallIdGet);
+        if (GCFStruct_GetNextFV4Name(msg->root, "call_id_list", &idL) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_CallList(): GCFStruct_GetNextFV4Name (call_id_list) failed.");
             ok = 0;
-        } else if (GCFStruct_GetNextFV4Name(msg->root, id_clState, &stateL) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_clStateGet);
+        } else if (GCFStruct_GetNextFV4Name(msg->root, "call_state_list", &stateL) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_CallList(): GCFStruct_GetNextFV4Name (call_state_list) failed.");
             ok = 0;
         } else {
-            if (GCFStruct_GetNextFV4Name(msg->root, id_clType, &typeL) != 0)
-                CDispatcher_SendInfo2Router(s->owner, msg_clTypeGet);
-            if (GCFStruct_GetNextFV4Name(msg->root, id_clNumber, &numberL) != 0) {
+            if (GCFStruct_GetNextFV4Name(msg->root, "call_type_list", &typeL) != 0)
+                CDispatcher_SendInfo2Router(s->owner,
+                    "RcssMsgReceive_CallList(): GCFStruct_GetNextFV4Name (call_type_list) failed.");
+            if (GCFStruct_GetNextFV4Name(msg->root, "number_list", &numberL) != 0) {
                 void *owner = s->owner;
                 register int z __asm__("r6");
                 __asm__ volatile ("" : : "r" (z));
-                CDispatcher_SendError2Router(owner, msg_clNumberGet);
+                CDispatcher_SendError2Router(owner,
+                    "RcssMsgReceive_CallList(): GCFStruct_GetNextFV4Name (number_list) failed.");
                 ok = 0;
             } else {
-                if (GCFStruct_GetNextFV4Name(msg->root, id_clNumberType, &numTypeL) != 0)
-                    CDispatcher_SendInfo2Router(s->owner, msg_clNumberTypeGet);
-                if (GCFStruct_GetNextFV4Name(msg->root, id_clName, &nameL) != 0 && s != 0)
-                    CDispatcher_SendInfo2Router(s->owner, msg_clNameGet);
-                if (GCFStruct_GetNextFV4Name(msg->root, id_clConference, &confL) != 0 && s != 0)
-                    CDispatcher_SendInfo2Router(s->owner, msg_clConferenceGet);
-                GCFStruct_GetNextFV4Name(msg->root, id_clReleaseCause, &causeL);
-                if (GCFStruct_GetNextFV4Name(msg->root, id_clDuration, &durL) != 0 && s != 0)
-                    CDispatcher_SendInfo2Router(s->owner, msg_clDurationGet);
+                if (GCFStruct_GetNextFV4Name(msg->root, "number_type_list", &numTypeL) != 0)
+                    CDispatcher_SendInfo2Router(s->owner,
+                        "RcssMsgReceive_CallList(): GCFStruct_GetNextFV4Name (number_type_list) failed.");
+                if (GCFStruct_GetNextFV4Name(msg->root, "name_list", &nameL) != 0 && s != 0)
+                    CDispatcher_SendInfo2Router(s->owner,
+                        "RcssMsgReceive_CallList(): GCFStruct_GetNextFV4Name (name_list) failed.");
+                if (GCFStruct_GetNextFV4Name(msg->root, "conference_list", &confL) != 0 && s != 0)
+                    CDispatcher_SendInfo2Router(s->owner,
+                        "RcssMsgReceive_CallList(): GCFStruct_GetNextFV4Name (conference_list) failed.");
+                GCFStruct_GetNextFV4Name(msg->root, "release_cause_list", &causeL);
+                if (GCFStruct_GetNextFV4Name(msg->root, "duration_list", &durL) != 0 && s != 0)
+                    CDispatcher_SendInfo2Router(s->owner,
+                        "RcssMsgReceive_CallList(): GCFStruct_GetNextFV4Name (duration list) failed.");
                 if (idL != 0 && GCFStruct_CountListElements(idL, &n) != 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_clCallIdCount);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgReceive_CallList(): GCFStruct_CountListElements(pFVCallIDList) failed.");
                     ok = 0;
                     goto end;
                 }
                 if (stateL != 0) {
                     if (GCFStruct_CountListElements(stateL, &m) != 0) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clStateCount);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): GCFStruct_CountListElements(pFVCallStateList) failed.");
                         ok = 0;
                         goto end;
                     } else if (n != m) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clStateSize);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): pFVCallStateList list sizes are not identical.");
                         ok = 0;
                         goto end;
                     }
@@ -143,12 +155,14 @@ int RcssMsgReceive_CallList(struct RcssSrv *s, struct RcssMsgIn *msg)
                 if (typeL != 0) {
                     if (GCFStruct_CountListElements(typeL, &m) != 0) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clTypeCount);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): GCFStruct_CountListElements(pFVCallTypeList) failed.");
                         ok = 0;
                         goto end;
                     } else if (n != m) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clTypeSize);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): pFVCallTypeList list sizes are not identical.");
                         ok = 0;
                         goto end;
                     }
@@ -156,12 +170,14 @@ int RcssMsgReceive_CallList(struct RcssSrv *s, struct RcssMsgIn *msg)
                 if (numberL != 0) {
                     if (GCFStruct_CountListElements(numberL, &m) != 0) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clNumberCount);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): GCFStruct_CountListElements(pFVNumberList) failed.");
                         ok = 0;
                         goto end;
                     } else if (n != m) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clNumberSize);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): pFVNumberList list sizes are not identical.");
                         ok = 0;
                         goto end;
                     }
@@ -169,10 +185,12 @@ int RcssMsgReceive_CallList(struct RcssSrv *s, struct RcssMsgIn *msg)
                 if (numTypeL != 0) {
                     if (GCFStruct_CountListElements(numTypeL, &m) != 0) {
                         if (s != 0)
-                            CDispatcher_SendInfo2Router(s->owner, msg_clNumberTypeCount);
+                            CDispatcher_SendInfo2Router(s->owner,
+                                "RcssMsgReceive_CallList(): GCFStruct_CountListElements(pFVNumberTypeList) failed.");
                     } else if (n != m) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clNumberTypeSize);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): pFVNumberTypeList list sizes are not identical.");
                         ok = 0;
                         goto end;
                     }
@@ -180,10 +198,12 @@ int RcssMsgReceive_CallList(struct RcssSrv *s, struct RcssMsgIn *msg)
                 if (nameL != 0) {
                     if (GCFStruct_CountListElements(nameL, &m) != 0) {
                         if (s != 0)
-                            CDispatcher_SendInfo2Router(s->owner, msg_clNameCount);
+                            CDispatcher_SendInfo2Router(s->owner,
+                                "RcssMsgReceive_CallList(): GCFStruct_CountListElements(pFVNameList) failed.");
                     } else if (n != m) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clNameSize);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): pFVNameList list sizes are not identical.");
                         ok = 0;
                         goto end;
                     }
@@ -191,12 +211,14 @@ int RcssMsgReceive_CallList(struct RcssSrv *s, struct RcssMsgIn *msg)
                 if (confL != 0) {
                     if (GCFStruct_CountListElements(confL, &m) != 0) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clConferenceCount);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): GCFStruct_CountListElements(pFVConferenceList) failed.");
                         ok = 0;
                         goto end;
                     } else if (n != m) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clConferenceSize);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): pFVConferenceList list sizes are not identical.");
                         ok = 0;
                         goto end;
                     }
@@ -204,12 +226,14 @@ int RcssMsgReceive_CallList(struct RcssSrv *s, struct RcssMsgIn *msg)
                 if (causeL != 0) {
                     if (GCFStruct_CountListElements(causeL, &m) != 0) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clReleaseCauseCount);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): GCFStruct_CountListElements(pFVReleaseCauseList) failed.");
                         ok = 0;
                         goto end;
                     } else if (n != m) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clReleaseCauseSize);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): pFVReleaseCauseList list sizes are not identical.");
                         ok = 0;
                         goto end;
                     }
@@ -217,12 +241,14 @@ int RcssMsgReceive_CallList(struct RcssSrv *s, struct RcssMsgIn *msg)
                 if (durL != 0) {
                     if (GCFStruct_CountListElements(durL, &m) != 0) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clDurationCount);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): GCFStruct_CountListElements(pFVDurationList) failed.");
                         ok = 0;
                         goto end;
                     } else if (n != m) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_clDurationSize);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_CallList(): pFVDurationList list sizes are not identical.");
                         ok = 0;
                         goto end;
                     }
@@ -251,7 +277,8 @@ int RcssMsgReceive_CallList(struct RcssSrv *s, struct RcssMsgIn *msg)
                             i = (int)idL->value - 1;
                             if ((unsigned int)i > 6) {
                                 if (s != 0)
-                                    CDispatcher_SendError2Router(s->owner, msg_clCallIdRange);
+                                    CDispatcher_SendError2Router(s->owner,
+                                        "RcssMsgReceive_CallList(): CallId out of range!");
                                 ok = 0;
                                 break;
                             }
@@ -306,17 +333,19 @@ end:
         if ((s->grc->data.fd44 & 0x10) != 0 && (old & 0x10) == 0
             && GRemote_onSendResp(s->grc, 0x9b, 0, 0) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_clRing);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_CallList(): GRemote_onSendResp (GREMOTE_CMD_Ring) failed.");
             ok = 0;
         }
         if (GRemote_onSendResp(s->grc, 101, 0, 0) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_clCallList);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_CallList: GRemote_onSendResp (GREMOTE_CMD_CallList) failed.");
             ok = 0;
         }
         if (GRemoteCtrl_KeypadApply(s->grc) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_clKeys);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_CallList(): processHspKeys failed.");
             ok = 0;
         }
     }

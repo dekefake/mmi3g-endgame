@@ -19,5 +19,3 @@ void bt_muxTxRun(unsigned char m)
         bt_muxTxNext(m);
 }
 
-
-

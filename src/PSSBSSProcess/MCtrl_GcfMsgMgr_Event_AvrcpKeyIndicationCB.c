@@ -7,13 +7,11 @@ struct MCtrl_evData {
     struct MCtrl *m;
 };
 
-int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 void MCtrl_GcfMsgMgr_Event_AvrcpKeyIndicationCB(void *arg, int status) __asm__("FUN_0822a8e0");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
 int sMCtrl_HexToBin(const char *s, unsigned char *out, unsigned int len) __asm__("FUN_0822a928");
-
-extern const char msg_keyAborted[] __asm__("s_08391da8");
 
 void MCtrl_GcfMsgMgr_Event_AvrcpKeyIndicationCB(void *arg, int status)
 {
@@ -23,7 +21,8 @@ void MCtrl_GcfMsgMgr_Event_AvrcpKeyIndicationCB(void *arg, int status)
         return;
     if (d->m != 0) {
         if (status != 1)
-            CDispatcher_SendWarning2Router(d->m->owner, msg_keyAborted);
+            CDispatcher_SendWarning2Router(d->m->owner,
+                "MCtrl_GcfMsgMgr_Event_AvrcpKeyIndicationCB(), event BSS_EVENT_AVRCPKEYINDICATION aborted.");
     }
     internStarRec_PAL_free(d);
 }

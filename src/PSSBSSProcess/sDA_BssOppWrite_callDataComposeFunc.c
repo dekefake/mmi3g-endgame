@@ -22,35 +22,16 @@ struct OppWrite_req {
     int more;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n) __asm__("FUN_08048c40");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int Codec_toStr(int v, const char **out) __asm__("FUN_08062670");
 int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out,
-                              unsigned int *outLen) __asm__("FUN_08049244");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+                              unsigned int *outLen) __asm__("StarRec_StrCodecMgrEncode");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int sDA_BssOppWrite_callDataComposeFunc(void *pCallGCFStruct, struct OppWrite_req *req) __asm__("FUN_080bbde8");
-
-extern const char msg_badOppObject[] __asm__("s_082dc11c");
-extern const char msg_badParserObject[] __asm__("s_082dc160");
-extern const char msg_badGcf[] __asm__("s_082dc1a4");
-extern const char str_false[] __asm__("s_082dc1ec");
-extern const char str_true[] __asm__("s_082dc1f4");
-extern const char id_handle[] __asm__("s_082d9f10");
-extern const char msg_handleFailed[] __asm__("s_082dc1fc");
-extern const char msg_codecFailed[] __asm__("s_082dc24c");
-extern const char id_codec[] __asm__("s_082d9f64");
-extern const char msg_codecIdentFailed[] __asm__("s_082dc2a8");
-extern const char id_more[] __asm__("s_082dc2f8");
-extern const char msg_moreFailed[] __asm__("s_082dc300");
-extern const char msg_sizeEncodeFailed[] __asm__("s_082db140");
-extern const char msg_tooLong[] __asm__("s_082dc350");
-extern const char msg_encodeFailed[] __asm__("s_082dc39c");
-extern const char msg_strncpyFailed[] __asm__("s_082dc3f8");
-extern const char id_data[] __asm__("s_082da62c");
-extern const char msg_dataFailed[] __asm__("s_082dc448");
 
 int sDA_BssOppWrite_callDataComposeFunc(void *pCallGCFStruct, struct OppWrite_req *req)
 {
@@ -78,13 +59,13 @@ int sDA_BssOppWrite_callDataComposeFunc(void *pCallGCFStruct, struct OppWrite_re
         ret = 2;
     else if (opp == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(da->owner, msg_badOppObject);
+        CDispatcher_SendError2Router(da->owner, "sDA_BssOppWrite_callDataComposeFunc(): Invalid Ptr (pOppObject).");
     } else if (parser == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(da->owner, msg_badParserObject);
+        CDispatcher_SendError2Router(da->owner, "sDA_BssOppWrite_callDataComposeFunc(): Invalid Ptr (pParserObject).");
     } else if (pCallGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(da->owner, msg_badGcf);
+        CDispatcher_SendError2Router(da->owner, "sDA_BssOppWrite_callDataComposeFunc(): Invalid Ptr (pCallGCFStruct).");
     } else {
         {
             register struct DataAccess *dr __asm__("r1") = da;
@@ -95,40 +76,49 @@ int sDA_BssOppWrite_callDataComposeFunc(void *pCallGCFStruct, struct OppWrite_re
         srcLen = StarRec_PAL_strlen(parser->data);
         coded = parser->coded;
         len = 0;
-        more = str_false;
+        more = "FALSE";
         if (req->more != 0)
-            more = str_true;
-        if (GCFStruct_AppendIntFV(pCallGCFStruct, id_handle, handle) != 0) {
+            more = "TRUE";
+        if (GCFStruct_AppendIntFV(pCallGCFStruct, "handle", handle) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_handleFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "sDA_BssOppWrite_callDataComposeFunc(), GCFStruct_AppendIntFV(handle) failed.");
         } else if (Codec_toStr(codec, &codecStr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_codecFailed);
-        } else if (GCFStruct_AppendIdentFV(pCallGCFStruct, id_codec, codecStr) != 0) {
+            CDispatcher_SendError2Router(da->owner,
+                "sDA_BssOppWrite_callDataComposeFunc(): function call DataAccess_StrCodecString() failed.");
+        } else if (GCFStruct_AppendIdentFV(pCallGCFStruct, "codec", codecStr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_codecIdentFailed);
-        } else if (GCFStruct_AppendIdentFV(pCallGCFStruct, id_more, more) != 0) {
+            CDispatcher_SendError2Router(da->owner,
+                "sDA_BssOppWrite_callDataComposeFunc(), GCFStruct_AppendIdentFV(codec) failed.");
+        } else if (GCFStruct_AppendIdentFV(pCallGCFStruct, "more", more) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_moreFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "sDA_BssOppWrite_callDataComposeFunc(), GCFStruct_AppendIdentFV(more) failed.");
         } else if (StarRec_StrCodecMgrEncode(da->codecMgr, codecStr, parser->data, srcLen, 0, &len) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_sizeEncodeFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssOppWrite_SendCall(): function call StarRec_StrCodecMgrEncode() failed.");
         } else if (max < len) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_tooLong);
+            CDispatcher_SendError2Router(da->owner,
+                "sDA_BssOppWrite_callDataComposeFunc(), [vcCodeLen] exceeds [maxDataSize].");
         } else {
             if (codec == 0) {
                 if (StarRec_StrCodecMgrEncode(da->codecMgr, codecStr, parser->data, srcLen, coded, &len) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(da->owner, msg_encodeFailed);
+                    CDispatcher_SendError2Router(da->owner,
+                        "sDA_BssOppWrite_callDataComposeFunc(): function call StarRec_StrCodecMgrEncode() failed.");
                 }
             } else if (StarRec_PAL_strncpy(coded, parser->data, srcLen) == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(da->owner, msg_strncpyFailed);
+                CDispatcher_SendError2Router(da->owner,
+                    "sDA_BssOppWrite_callDataComposeFunc(), StarRec_PAL_strncpy(pVCCoded) failed .");
             }
-            if (GCFStruct_AppendStringFV(pCallGCFStruct, id_data, coded) != 0) {
+            if (GCFStruct_AppendStringFV(pCallGCFStruct, "data", coded) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(da->owner, msg_dataFailed);
+                CDispatcher_SendError2Router(da->owner,
+                    "sDA_BssOppWrite_callDataComposeFunc(), GCFStruct_AppendStringFV(pVCCoded) failed.");
             }
         }
     }

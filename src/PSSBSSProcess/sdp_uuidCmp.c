@@ -3,9 +3,10 @@ void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
 void sdp_putUuid32(unsigned char *src, unsigned short len, unsigned char *dst) __asm__("FUN_081fa888");
 
 int bt_os_memeq(const void *a, unsigned short alen, const void *b, unsigned short blen) __asm__("FUN_081d5c4c");
-extern const unsigned char sdp_baseUuid[16] __asm__("d_08386e04");
 
 int sdp_uuidCmp(unsigned char *a, unsigned short alen, unsigned char *b, unsigned short blen) __asm__("FUN_081fa8c8");
+
+const unsigned char sdp_baseUuid[16] __asm__("d_08386e04") = { 0, 0, 0, 0, 0, 0, 16, 0, 128, 0, 0, 128, 95, 155, 52, 251 };
 
 int sdp_uuidCmp(unsigned char *a, unsigned short alen, unsigned char *b, unsigned short blen)
 {

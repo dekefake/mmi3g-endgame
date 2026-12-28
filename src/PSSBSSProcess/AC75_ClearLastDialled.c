@@ -25,12 +25,9 @@ struct AC75 {
     char cmd[4];
 };
 
-extern char s_083557d4[] __asm__("s_083557d4");
-extern char s_083557f4[] __asm__("s_083557f4");
-
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(void *d, unsigned int status), void *d) __asm__("FUN_081672e4");
 void AC75_CallReqDone(void *d, unsigned int status) __asm__("FUN_08168cd0");
 
@@ -50,10 +47,10 @@ void AC75_ClearLastDialled(void *arg, unsigned int status)
     } else if (++d->recIdx <= d->recMax) {
         StarRec_PAL_memset(buf, 'F', n * 2);
         buf[*len * 2] = 0;
-        StarRec_PAL_sprintf(d->cmd, s_083557d4, *len, buf);
+        StarRec_PAL_sprintf(d->cmd, "AT+CRSM=220,28484,0,3,%d,%s\r", *len, buf);
         GPhoneJob_Start(d->job, d->cmd, 1000, 0, 40000, AC75_ClearLastDialled, d);
     } else {
-        StarRec_PAL_sprintf(d->cmd, s_083557f4);
+        StarRec_PAL_sprintf(d->cmd, "AT^SPBD=\"LD\"\r");
         GPhoneJob_Start(d->job, d->cmd, 1000, 0, 40000, AC75_CallReqDone, d);
     }
 }

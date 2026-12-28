@@ -2,9 +2,8 @@
 #include "gremotectrl.h"
 
 struct GRemoteCtrl_Elem *GRemoteCtrl_Elem(struct GRemoteCtrl *grc, unsigned int i) __asm__("FUN_081075b0");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GRemoteCtrl_ATSend(struct GRemoteCtrl *grc, const char *s, unsigned int len) __asm__("FUN_0810713c");
-extern const char str_cpbr[] __asm__("s_08307668");
 
 int ATResp_CPBRTest(struct GRemoteCtrl *grc) __asm__("FUN_08119acc");
 
@@ -15,5 +14,6 @@ int ATResp_CPBRTest(struct GRemoteCtrl *grc)
 
     if (used < 0)
         used = 0;
-    return GRemoteCtrl_ATSend(grc, buf, StarRec_PAL_sprintf(buf, str_cpbr, 1, used, 40, 50));
+    return GRemoteCtrl_ATSend(grc, buf, StarRec_PAL_sprintf(buf, "\r\n+CPBR: (%u-%u),%u,%u\r\nOK\r\n", 1, used, 40,
+        50));
 }

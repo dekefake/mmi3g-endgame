@@ -30,16 +30,16 @@ struct PbMsg {
     char entry[1];
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-int StarRec_PAL_MsgQueueReceive(void *q, struct PbMsg **msg) __asm__("FUN_08047adc");
-int MsgQueue_GetStatus(void *queue, struct MsgQueueStatus *st) __asm__("FUN_08048428");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_Contained(void *arr, const char *str) __asm__("FUN_08046fec");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+int StarRec_PAL_MsgQueueReceive(void *q, struct PbMsg **msg) __asm__("MsgQueue_ReceiveMsg");
+int MsgQueue_GetStatus(void *queue, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_Contained(void *arr, const char *str) __asm__("GCFStrArray_Contained");
 int Phonebook_GetControlMode(struct PB *m) __asm__("FUN_08053858");
 int sPhonebook_ClearMsgQueue(struct PB *m) __asm__("FUN_08053018");
 int sPhonebook_Insert(struct PB *pb, void *entry, struct PbData *pbData) __asm__("FUN_08054a4c");
@@ -55,21 +55,6 @@ int PbType_toStr(int type, const char **str) __asm__("FUN_0805c570");
 int Phonebook_FromPhoneResult(int r) __asm__("FUN_0805c5e0");
 int Phonebook_DASynchronize_Call(struct PB *m, int type, int *pCallId) __asm__("FUN_0805f8f4");
 int Phonebook_DASynchronize_Abort(struct PB *m, int callId) __asm__("FUN_0805fa9c");
-
-extern const char str_service[] __asm__("s_08250230");
-extern const char msg_strArrayInitFailed[] __asm__("s_08250678");
-extern const char msg_getPhonebookInfoFailed[] __asm__("s_082506c4");
-extern const char msg_typeStringFailed[] __asm__("s_08250718");
-extern const char msg_setEventDestFailed[] __asm__("s_08250768");
-extern const char str_bssSyncml[] __asm__("s_082507c0");
-extern const char msg_daOpenFailed[] __asm__("s_082507cc");
-extern const char msg_selectModelFailed[] __asm__("s_0825081c");
-extern const char msg_synchronizeFailed[] __asm__("s_0825086c");
-extern const char msg_getStatusFailed[] __asm__("s_082508c4");
-extern const char msg_retry[] __asm__("s_08250910");
-extern const char msg_timeout[] __asm__("s_08250950");
-extern const char msg_receiveFailed[] __asm__("s_08250984");
-extern const char msg_invalidEntry[] __asm__("s_082509d0");
 
 int sPhonebook_DownloadViaSyncML(struct PB *pb, int type, int phone) __asm__("FUN_080568c0");
 
@@ -143,18 +128,22 @@ int sPhonebook_DownloadViaSyncML(struct PB *pb, int type, int phone)
                 state = 2;
                 if (GCFStrArray_Init(&list) != 0) {
                     state = 0;
-                    CDispatcher_SendError2Router(pb->owner, msg_strArrayInitFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaSyncML(), function call GCFStrArray_Init() failed.");
                 }
                 break;
             case 2:
-                if (PB_DAGetPhonebookInfo_Call(pb, pb->phoneModelData, str_service, list, &dataAccessResult) != 0) {
+                if (PB_DAGetPhonebookInfo_Call(pb, pb->phoneModelData, "DA_BTSERVICE_SYNCML", list,
+                    &dataAccessResult) != 0) {
                     state = 0;
-                    CDispatcher_SendError2Router(pb->owner, msg_getPhonebookInfoFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaSyncML(), function call PB_DAGetPhonebookInfo_Call() failed.");
                 } else if (dataAccessResult == 1) {
                     if (PbType_toStr(type, &typeStr) == 1) {
                         ret = 3;
                         state = 0;
-                        CDispatcher_SendError2Router(pb->owner, msg_typeStringFailed);
+                        CDispatcher_SendError2Router(pb->owner,
+                            "sPhonebook_DownloadViaSyncML(), function call PB_PhoneBookTypeString() failed.");
                     } else {
                         state = 6;
                         if (GCFStrArray_Contained(list, typeStr) != 6) {
@@ -179,13 +168,15 @@ int sPhonebook_DownloadViaSyncML(struct PB *pb, int type, int phone)
                 state = 4;
                 if (PB_DASetEventDestination_Call(pb) != 0) {
                     state = 15;
-                    CDispatcher_SendError2Router(pb->owner, msg_setEventDestFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaSyncML(), function call PB_DASetEventDestination_Call() failed.");
                 }
                 break;
             case 4:
-                if (PB_DAOpen_Call(pb, str_bssSyncml, -1, str_service) != 0) {
+                if (PB_DAOpen_Call(pb, "BSS_SYNCML", -1, "DA_BTSERVICE_SYNCML") != 0) {
                     state = 15;
-                    CDispatcher_SendError2Router(pb->owner, msg_daOpenFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaSyncML(), function call PB_DataAccessOpen_Call() failed.");
                 } else {
                     opened = -1;
                     state = 5;
@@ -196,14 +187,16 @@ int sPhonebook_DownloadViaSyncML(struct PB *pb, int type, int phone)
                 if (PB_DASelectModel_Call(pb, pb->phoneModelData) != 0) {
                     ret = 3;
                     state = 15;
-                    CDispatcher_SendError2Router(pb->owner, msg_selectModelFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaSyncML(), function call PB_DASelectModel_Call() failed.");
                 }
                 break;
             case 7:
                 pb->flags |= 1;
                 if (Phonebook_DASynchronize_Call(pb, type, &callId) != 0) {
                     state = 15;
-                    CDispatcher_SendError2Router(pb->owner, msg_synchronizeFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaSyncML(), function call Phonebook_DASynchronize_Call() failed.");
                 } else {
                     syncing = -1;
                     state = 8;
@@ -216,7 +209,8 @@ int sPhonebook_DownloadViaSyncML(struct PB *pb, int type, int phone)
             case 10:
                 if (MsgQueue_GetStatus(pb->msgQueue, &st) != 0) {
                     state = 15;
-                    CDispatcher_SendError2Router(pb->owner, msg_getStatusFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaSyncML(), function call MsgQueue_GetStatus() failed.");
                 } else
                     state = st.count > 0 ? 12 : 11;
                 break;
@@ -227,10 +221,11 @@ int sPhonebook_DownloadViaSyncML(struct PB *pb, int type, int phone)
                     sysStatus = 0;
                     if (PB_DAGetSystemStatus_Call(pb, &sysStatus) != 1 && sysStatus == 2) {
                         state = 8;
-                        CDispatcher_SendInfo2Router(pb->owner, msg_retry);
+                        CDispatcher_SendInfo2Router(pb->owner,
+                            "sPhonebook_DownloadViaSyncML(), retry and start timer again.");
                     } else {
                         state = 15;
-                        CDispatcher_SendError2Router(pb->owner, msg_timeout);
+                        CDispatcher_SendError2Router(pb->owner, "sPhonebook_DownloadViaSyncML(), download timeout.");
                         ret = 6;
                     }
                 }
@@ -242,10 +237,12 @@ int sPhonebook_DownloadViaSyncML(struct PB *pb, int type, int phone)
                 }
                 if (StarRec_PAL_MsgQueueReceive(pb->msgQueue, &msg) != 0) {
                     state = 15;
-                    CDispatcher_SendError2Router(pb->owner, msg_receiveFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaSyncML(), function call MsgQueue_ReceiveMsg() failed.");
                 } else if (msg == 0) {
                     state = 15;
-                    CDispatcher_SendError2Router(pb->owner, msg_invalidEntry);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaSyncML(), invalid message queue entry.");
                 } else if (msg->type == 0)
                     state = 13;
                 else {
@@ -262,7 +259,8 @@ int sPhonebook_DownloadViaSyncML(struct PB *pb, int type, int phone)
             case 13:
                 if (msg == 0) {
                     state = 15;
-                    CDispatcher_SendError2Router(pb->owner, msg_invalidEntry);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaSyncML(), invalid message queue entry.");
                 } else {
                     switch (sPhonebook_Insert(pb, msg->entry, pbData)) {
                     case 1:

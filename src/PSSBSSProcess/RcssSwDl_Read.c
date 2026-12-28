@@ -28,13 +28,10 @@ struct RemoteCtrl {
     struct RcssSwDl swdl;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 void RcssSwDl_Read(struct RemoteCtrl *rc) __asm__("FUN_08100530");
-
-extern const char msg_readMutexWait[] __asm__("s_082ef348");
-extern const char msg_readMutexSignal[] __asm__("s_082ef380");
 
 void RcssSwDl_Read(struct RemoteCtrl *rc)
 {
@@ -59,7 +56,7 @@ void RcssSwDl_Read(struct RemoteCtrl *rc)
         line[399] = 0;
     if (StarRec_PAL_MutexWait(rc->swdl.mutex) != 0) {
         if (rc != 0)
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_readMutexWait);
+            CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwDl_Read: StarRec_PAL_MutexWait(pMutex) failed.");
     } else {
         {
             register struct RcssSwDl *s __asm__("r4");
@@ -80,7 +77,7 @@ void RcssSwDl_Read(struct RemoteCtrl *rc)
         }
         if (StarRec_PAL_MutexSignal(rc->swdl.mutex) != 0) {
             if (rc != 0)
-                CDispatcher_SendError2Router(rc->ctx->owner, msg_readMutexSignal);
+                CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwDl_Read: StarRec_PAL_MutexSignal(pMutex) failed.");
         }
     }
     rc->rxLen = 0;

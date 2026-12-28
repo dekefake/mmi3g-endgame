@@ -21,7 +21,7 @@ struct Psc {
     struct PscCeer cur;
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 int GPhoneParse_UInt(char **p, int *status, int *out, char c) __asm__("FUN_08163a84");
 void Psc_Notify(struct Psc *d, int ev) __asm__("FUN_08180b98");
 

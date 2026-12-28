@@ -12,9 +12,9 @@ struct OACore {
 };
 
 int Unidb_Close(int id) __asm__("FUN_080b4ba0");
-int StarRec_PAL_MutexDeInit(void **m) __asm__("FUN_08046924");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int ObjectAccessCore_FiniF20(void **p) __asm__("FUN_080fc518");
+int StarRec_PAL_MutexDeInit(void **m) __asm__("StarRec_PAL_MutexDeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int ObjectAccessCore_FiniF20(void **p) __asm__("dynstring_deInit");
 int dsdk_FreeList(void ***pp) __asm__("FUN_08090444");
 
 int ObjectAccessCore_Destroy(struct OACore **pp) __asm__("FUN_08079d80");

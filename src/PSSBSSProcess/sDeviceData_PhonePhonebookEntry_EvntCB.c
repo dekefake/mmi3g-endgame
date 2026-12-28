@@ -17,35 +17,18 @@ struct DD_pbEntryMsg {
     char pad8c[0xd4 - 0x8c];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
-int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("FUN_08048268");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("FUN_08048620");
-int MsgQueue_TrySendMsg(int q, void *msg, int flags) __asm__("FUN_08048c78");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
+int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetIdentifier");
+int MsgQueue_TrySendMsg(int q, void *msg, int flags) __asm__("MsgQueue_TrySendMsg");
 int DeviceData_GetControlMode(struct DD *m) __asm__("FUN_0807ba30");
 int DD_CategoryID(const char *s, int *out) __asm__("FUN_08089b1c");
-
-extern const char msg_badGcf[] __asm__("s_0829e25c");
-extern const char msg_ignore[] __asm__("s_0829e2ac");
-extern const char msg_notEnabled[] __asm__("s_0829e2f0");
-extern const char id_index[] __asm__("s_0829e348");
-extern const char msg_getIndex[] __asm__("s_0829e350");
-extern const char id_category[] __asm__("s_0829e3ac");
-extern const char msg_getCategory[] __asm__("s_0829e3b8");
-extern const char id_name[] __asm__("s_0829e41c");
-extern const char msg_getName[] __asm__("s_0829e424");
-extern const char id_number[] __asm__("s_0829e488");
-extern const char msg_getNumber[] __asm__("s_0829e490");
-extern const char id_numberType[] __asm__("s_0829e4ec");
-extern const char msg_getNumberType[] __asm__("s_0829e4f8");
-extern const char msg_malloc[] __asm__("s_0829e55c");
-extern const char msg_categoryId[] __asm__("s_0829e5b4");
-extern const char msg_sendMsg[] __asm__("s_0829e604");
 
 int sDeviceData_PhonePhonebookEntry_EvntCB(struct DD *m, void *pEvntGCFStruct) __asm__("FUN_0808b930");
 
@@ -63,34 +46,44 @@ int sDeviceData_PhonePhonebookEntry_EvntCB(struct DD *m, void *pEvntGCFStruct)
         ret = 1;
     else if (pEvntGCFStruct == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badGcf);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_PhonePhonebookEntry_EvntCB(), invalid parameter \"pEvntGCFStruct\".");
     } else if (DeviceData_GetControlMode(m) != 2)
-        CDispatcher_SendInfo2Router(m->owner, msg_ignore);
+        CDispatcher_SendInfo2Router(m->owner, "sDeviceData_PhonePhonebookEntry_EvntCB(), ignore phone book entry.");
     else if (m->entriesEnabled == 0)
-        CDispatcher_SendError2Router(m->owner, msg_notEnabled);
-    else if (GCFStruct_GetInteger(pEvntGCFStruct, id_index, &index) != 0)
-        CDispatcher_SendError2Router(m->owner, msg_getIndex);
-    else if (GCFStruct_GetIdentifier(pEvntGCFStruct, id_category, &category) != 0)
-        CDispatcher_SendError2Router(m->owner, msg_getCategory);
-    else if (GCFStruct_GetString(pEvntGCFStruct, id_name, &name) != 0)
-        CDispatcher_SendError2Router(m->owner, msg_getName);
-    else if (GCFStruct_GetString(pEvntGCFStruct, id_number, &number) != 0)
-        CDispatcher_SendError2Router(m->owner, msg_getNumber);
-    else if (GCFStruct_GetInteger(pEvntGCFStruct, id_numberType, &numberType) != 0)
-        CDispatcher_SendError2Router(m->owner, msg_getNumberType);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_PhonePhonebookEntry_EvntCB(), download of phone book entries not enabled.");
+    else if (GCFStruct_GetInteger(pEvntGCFStruct, "index", &index) != 0)
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_PhonePhonebookEntry_EvntCB(), function call GCFStruct_GetInteger(index) failed.");
+    else if (GCFStruct_GetIdentifier(pEvntGCFStruct, "category", &category) != 0)
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_PhonePhonebookEntry_EvntCB(), function call GCFStruct_GetIdentifier(category) failed.");
+    else if (GCFStruct_GetString(pEvntGCFStruct, "name", &name) != 0)
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_PhonePhonebookEntry_EvntCB(), function GCFStruct_GetString() failed for parameter name.");
+    else if (GCFStruct_GetString(pEvntGCFStruct, "number", &number) != 0)
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_PhonePhonebookEntry_EvntCB(), function call GCFStruct_GetString(number) failed.");
+    else if (GCFStruct_GetInteger(pEvntGCFStruct, "number_type", &numberType) != 0)
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_PhonePhonebookEntry_EvntCB(), function call GCFStruct_GetString(number_type) failed.");
     else if ((msg = internStarRec_PAL_malloc(sizeof(*msg))) == 0)
-        CDispatcher_SendError2Router(m->owner, msg_malloc);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_PhonePhonebookEntry_EvntCB(), function call StarRec_PAL_malloc() failed.");
     else {
         StarRec_PAL_memset(msg, 0, sizeof(*msg));
         msg->type = 0;
         if (DD_CategoryID(category, &msg->category) == 1)
-            CDispatcher_SendError2Router(m->owner, msg_categoryId);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_PhonePhonebookEntry_EvntCB(), function call DD_CategoryID() failed.");
         else {
             msg->index = *index;
             StarRec_PAL_strncpy(msg->name, name, 63);
             StarRec_PAL_strncpy(msg->number, number, 63);
             if (MsgQueue_TrySendMsg(m->msgQueue, msg, 0) != 0)
-                CDispatcher_SendError2Router(m->owner, msg_sendMsg);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_PhonePhonebookEntry_EvntCB(), function call MsgQueue_TrySendMsg(DD_MSGQ_TYPE_PN_PB_ENTRY) failed.");
             else
                 msg = 0;
         }

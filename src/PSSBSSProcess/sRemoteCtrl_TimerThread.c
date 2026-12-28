@@ -20,44 +20,22 @@ struct GcfSrv {
     const char *testAddr;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_SemaTryWait(void *sema) __asm__("FUN_08048524");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_SemaTryWait(void *sema) __asm__("StarRec_PAL_SemaTryWait");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int Timer_Running(void *timer) __asm__("FUN_08104e80");
 int Timer_Start(void *timer, unsigned short ms) __asm__("FUN_08104e08");
 int GRemoteCtrl_CallTimeout(void *grc, int a, int b) __asm__("FUN_0810742c");
 void *RemoteCtrl_GetGcfStruct(struct GcfSrv *c, const char *name) __asm__("FUN_080fd19c");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int RemoteCtrl_SendGcfMsg(struct GcfSrv *c, void *gcf) __asm__("FUN_080fd3e0");
 int sRemoteCtrl_SendGcfSrvMsg(struct GcfSrv *c) __asm__("FUN_080fd2bc");
 int sRemoteCtrl_TimerThread(struct GcfSrv *c) __asm__("FUN_080fe9f8");
-
-extern const char name_gapServiceConnect[] __asm__("s_082eb120");
-extern const char str_device[] __asm__("s_082ed750");
-extern const char str_RcCtrl[] __asm__("s_082ed758");
-extern const char str_instance[] __asm__("s_082ed760");
-extern const char str_REMOTE1[] __asm__("s_082ed76c");
-extern const char str_address[] __asm__("s_082ed7ac");
-extern const char str_service[] __asm__("s_082ed800");
-extern const char msg_ttSemaTryWait[] __asm__("s_082ed5b0");
-extern const char msg_cbMissing[] __asm__("s_082ed5f0");
-extern const char msg_cbBanner[] __asm__("s_082ed64c");
-extern const char msg_cbAutoStart[] __asm__("s_082ed690");
-extern const char msg_cbFailure[] __asm__("s_082ed6d4");
-extern const char msg_cbNoGcf[] __asm__("s_082ed718");
-extern const char msg_cbAppend[] __asm__("s_082ed774");
-extern const char msg_cbAppendAddr[] __asm__("s_082ed7b4");
-extern const char msg_cbAppendService[] __asm__("s_082ed808");
-extern const char msg_cbSend[] __asm__("s_082ed854");
-extern const char msg_ttMutexWait[] __asm__("s_082ed890");
-extern const char msg_ttTimeout[] __asm__("s_082ed8cc");
-extern const char msg_ttMutexSignal[] __asm__("s_082ed91c");
-extern const char msg_ttSemaSignal[] __asm__("s_082ed95c");
 
 static void sRemoteCtrl_ConnectBthsTestSuite(struct GcfSrv *c)
 {
@@ -66,25 +44,28 @@ static void sRemoteCtrl_ConnectBthsTestSuite(struct GcfSrv *c)
     if (c == 0)
         return;
     if (c->testService == 0 || c->testAddr == 0) {
-        CDispatcher_SendError2Router(c->owner, msg_cbMissing);
+        CDispatcher_SendError2Router(c->owner,
+            "sRemoteCtrl_ConnectBthsTestSuite: BT Service or BT Address is missing. Check config file!");
         return;
     }
-    CDispatcher_SendError2Router(c->owner, msg_cbBanner);
-    CDispatcher_SendError2Router(c->owner, msg_cbAutoStart);
-    CDispatcher_SendError2Router(c->owner, msg_cbFailure);
-    CDispatcher_SendError2Router(c->owner, msg_cbBanner);
-    gcf = RemoteCtrl_GetGcfStruct(c, name_gapServiceConnect);
+    CDispatcher_SendError2Router(c->owner, "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+    CDispatcher_SendError2Router(c->owner, "!!!    Automatic start connection to BTHS test suite on PC   !!!");
+    CDispatcher_SendError2Router(c->owner, "!!! THIS IS AN FAILURE IN PRODUCTIVE SW => CHECK CONFIG FILE !!!");
+    CDispatcher_SendError2Router(c->owner, "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+    gcf = RemoteCtrl_GetGcfStruct(c, "BSS_GAP_ServiceConnect");
     if (gcf == 0)
-        CDispatcher_SendError2Router(c->owner, msg_cbNoGcf);
-    else if (GCFStruct_AppendStringFV(gcf, str_device, str_RcCtrl) != 0
-             || GCFStruct_AppendStringFV(gcf, str_instance, str_REMOTE1) != 0)
-        CDispatcher_SendError2Router(c->owner, msg_cbAppend);
-    else if (GCFStruct_AppendStringFV(gcf, str_address, c->testAddr) != 0)
-        CDispatcher_SendError2Router(c->owner, msg_cbAppendAddr);
-    else if (GCFStruct_AppendStringFV(gcf, str_service, c->testService) != 0)
-        CDispatcher_SendError2Router(c->owner, msg_cbAppendService);
+        CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_ConnectBthsTestSuite: Don't got GCFStruct!");
+    else if (GCFStruct_AppendStringFV(gcf, "device", "RcCtrl") != 0
+             || GCFStruct_AppendStringFV(gcf, "instance", "REMOTE1") != 0)
+        CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_ConnectBthsTestSuite: Error appending data!");
+    else if (GCFStruct_AppendStringFV(gcf, "address", c->testAddr) != 0)
+        CDispatcher_SendError2Router(c->owner,
+            "sRemoteCtrl_ConnectBthsTestSuite: GCFStruct_AppendStringFV(address) failed.");
+    else if (GCFStruct_AppendStringFV(gcf, "service", c->testService) != 0)
+        CDispatcher_SendError2Router(c->owner,
+            "sRemoteCtrl_ConnectBthsTestSuite: GCFStruct_AppendStringFV(service) failed.");
     else if (RemoteCtrl_SendGcfMsg(c, gcf) == 0)
-        CDispatcher_SendError2Router(c->owner, msg_cbSend);
+        CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_ConnectBthsTestSuite: Unable to send message!");
 }
 
 int sRemoteCtrl_TimerThread(struct GcfSrv *c)
@@ -103,7 +84,8 @@ int sRemoteCtrl_TimerThread(struct GcfSrv *c)
                 continue;
             if (rc != 1) {
                 if (c != 0)
-                    CDispatcher_SendError2Router(c->owner, msg_ttSemaTryWait);
+                    CDispatcher_SendError2Router(c->owner,
+                        "sRemoteCtrl_TimerThread(): StarRec_PAL_SemaTryWait() failed.");
                 failed = 1;
                 continue;
             }
@@ -114,12 +96,14 @@ int sRemoteCtrl_TimerThread(struct GcfSrv *c)
             }
             if (StarRec_PAL_MutexWait(c->mutex) != 0) {
                 if (c != 0)
-                    CDispatcher_SendError2Router(c->owner, msg_ttMutexWait);
+                    CDispatcher_SendError2Router(c->owner,
+                        "sRemoteCtrl_TimerThread(): StarRec_PAL_MutexWait() failed.");
                 failed = 1;
             } else {
                 send = 0;
                 if (c->callPending != 0 && Timer_Running(c->callTimer) == 0) {
-                    StarRec_PAL_sprintf(buf, msg_ttTimeout, c->callId);
+                    StarRec_PAL_sprintf(buf,
+                        "sRemoteCtrl_TimerThread(): Handset server SysCall RESP timeout for callId=%d!", c->callId);
                     if (c != 0)
                         CDispatcher_SendWarning2Router(c->owner, buf);
                     Timer_Start(c->callTimer, 0);
@@ -129,7 +113,8 @@ int sRemoteCtrl_TimerThread(struct GcfSrv *c)
                 }
                 if (StarRec_PAL_MutexSignal(c->mutex) != 0) {
                     if (c != 0)
-                        CDispatcher_SendError2Router(c->owner, msg_ttMutexSignal);
+                        CDispatcher_SendError2Router(c->owner,
+                            "sRemoteCtrl_TimerThread(): StarRec_PAL_MutexSignal() failed.");
                     failed = 1;
                 }
                 if (send != 0)
@@ -137,7 +122,8 @@ int sRemoteCtrl_TimerThread(struct GcfSrv *c)
             }
             if (StarRec_PAL_SemaSignal(c->processSema) != 0) {
                 if (c != 0)
-                    CDispatcher_SendError2Router(c->owner, msg_ttSemaSignal);
+                    CDispatcher_SendError2Router(c->owner,
+                        "sRemoteCtrl_TimerThread(): StarRec_PAL_MutexSignal(pProcessSema) failed.");
                 failed = 1;
             } else {
                 StarRec_PAL_msleep(100);

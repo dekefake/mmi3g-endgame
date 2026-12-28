@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-/* asmtree-syms: __movstrSI12_i4=0x0804927c */
 struct GPhoneLoaderInfo {
     int manufacturer;
     int model;
@@ -40,8 +39,8 @@ struct GPhoneLoaderEntry {
 
 struct GPhoneJob;
 
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 char *GPhoneLoader_FlagString(struct GPhoneLoader *l) __asm__("FUN_08162874");
 void GPhoneLoader_OnIdent(struct GPhoneLoader *l, char **p, int *status) __asm__("FUN_08162cb0");
 int GPhoneParse_Literal(char **p, int *status, const char *s) __asm__("FUN_081639d8");
@@ -51,8 +50,6 @@ int GPhoneTask_GetNext(void *l, struct GPhoneJob **out) __asm__("FUN_0816364c");
 int GPhoneJob_GetState(struct GPhoneJob *j) __asm__("FUN_081673f6");
 int GPhoneJob_Finish(struct GPhoneJob *j, int result, unsigned int delay) __asm__("FUN_08167340");
 const char *GPhoneJob_GetId(struct GPhoneJob *j) __asm__("FUN_081673e0");
-
-extern struct GPhoneLoaderEntry loader_handlers[] __asm__("d_083a0907+70061");
 
 #define GPHONE_LOADER_TRACE(l, line) \
     { \
@@ -67,6 +64,32 @@ extern struct GPhoneLoaderEntry loader_handlers[] __asm__("d_083a0907+70061");
             *q++ = *s++; \
         *q = 0; \
     }
+
+void GPhoneLoader_OnBRSF() __asm__("FUN_08162ab8");
+void GPhoneLoader_OnCHLD() __asm__("FUN_08162ad0");
+void GPhoneLoader_OnCIEV() __asm__("FUN_08162ae8");
+void GPhoneLoader_OnCIND() __asm__("FUN_08162b00");
+void GPhoneLoader_OnCLCC() __asm__("FUN_08162b18");
+void GPhoneLoader_OnError() __asm__("FUN_08162b90");
+void GPhoneLoader_OnOK() __asm__("FUN_08162b34");
+
+struct GPhoneLoaderEntry loader_handlers[] __asm__("d_083b1ab4") = {
+    { "+BRSF:", GPhoneLoader_OnBRSF },
+    { "+CGMI:", GPhoneLoader_OnIdent },
+    { "+CGMM:", GPhoneLoader_OnIdent },
+    { "+CGMR:", GPhoneLoader_OnIdent },
+    { "+GMI:", GPhoneLoader_OnIdent },
+    { "+GMM:", GPhoneLoader_OnIdent },
+    { "+GMR:", GPhoneLoader_OnIdent },
+    { "+CHLD:", GPhoneLoader_OnCHLD },
+    { "+CIEV:", GPhoneLoader_OnCIEV },
+    { "+CIND:", GPhoneLoader_OnCIND },
+    { "+CLCC:", GPhoneLoader_OnCLCC },
+    { "+CME ERROR", GPhoneLoader_OnError },
+    { "ERROR", GPhoneLoader_OnError },
+    { "OK", GPhoneLoader_OnOK },
+    { 0 },
+};
 
 static __inline__ int sGPhoneLoader_ReadLine(struct GPhoneLoader *l, char **line, unsigned int *len)
 {

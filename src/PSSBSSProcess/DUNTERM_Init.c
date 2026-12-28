@@ -1,13 +1,24 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dun.h"
 
-extern const char msg_calloc_module[] __asm__("s_08382e8c");
-extern const char msg_calloc_instances[] __asm__("s_08382ecc");
-extern const char msg_codec_init[] __asm__("s_08382f0c");
-extern const char msg_register_callbacks[] __asm__("s_08382f44");
-extern struct dun_callback dunterm_callbacks[] __asm__("d_083b6480");
-
 int DUNTERM_Init(struct dun_module **out, void *owner, void *config, void **dispatcher) __asm__("FUN_081d12a4");
+
+void callDunOpenCb() __asm__("FUN_081d1f08");
+void callDunDisconnectCb() __asm__("FUN_081d1e28");
+void callDunReadCb() __asm__("FUN_081d20d0");
+void callDunWriteCb() __asm__("FUN_081d1d1c");
+
+struct dun_callback dunterm_callbacks[] __asm__("d_083b6480") = {
+    { "BSS_DUN_Connect", "address:STRING", "max_write:INT, max_read:INT, error:[BSS_DUN_OK,BSS_DUN_ERROR_DEFAULT]",
+        callDunOpenCb },
+    { "BSS_DUN_Disconnect", "handle:INT", "error:[BSS_DUN_OK,BSS_DUN_ERROR_DEFAULT]", callDunDisconnectCb },
+    { "BSS_DUN_Read", "handle:INT, codec:[CODEC_NONE,CODEC_HEX]",
+        "data:STRING, error:[READ_ERROR_NONE,READ_ERROR_DATA_LEAK,READ_ERROR_TIMEOUT,READ_ERROR_DEFAULT]",
+        callDunReadCb },
+    { "BSS_DUN_Write", "handle:INT, codec:[CODEC_NONE,CODEC_HEX], data:STRING",
+        "error:[WRITE_ERROR_NONE,WRITE_ERROR_TIMEOUT,WRITE_ERROR_DEFAULT]", callDunWriteCb },
+    { 0 },
+};
 
 int DUNTERM_Init(struct dun_module **out, void *owner, void *config, void **dispatcher)
 {
@@ -20,7 +31,7 @@ int DUNTERM_Init(struct dun_module **out, void *owner, void *config, void **disp
         return 1;
     m = internStarRec_PAL_calloc(1, sizeof *m);
     if (m == 0) {
-        dun_SendError(owner, msg_calloc_module);
+        dun_SendError(owner, "ERROR DUNTERM_Init(): StarRec_PAL_calloc( t_Component ) failed.");
         ret = 1;
     } else {
         m->owner = owner;
@@ -29,11 +40,11 @@ int DUNTERM_Init(struct dun_module **out, void *owner, void *config, void **disp
         m->count = 1;
         m->instances = internStarRec_PAL_calloc(1, sizeof *m->instances);
         if (m->instances == 0) {
-            dun_SendError(owner, msg_calloc_instances);
+            dun_SendError(owner, "ERROR DUNTERM_Init(): StarRec_PAL_calloc( t_Instance ) failed.");
             internStarRec_PAL_free(m);
             ret = 1;
         } else if (StarRec_StrCodecMgrInit(&m->codec, dun_ports) != 0) {
-            dun_SendError(owner, msg_codec_init);
+            dun_SendError(owner, "ERROR DUNTERM_Init(): StarRec_StrCodecMgrInit() failed.");
             internStarRec_PAL_free(m->instances);
             m->instances = 0;
             internStarRec_PAL_free(m);
@@ -53,7 +64,7 @@ int DUNTERM_Init(struct dun_module **out, void *owner, void *config, void **disp
                 m->instances = 0;
                 internStarRec_PAL_free(m);
             } else if (dun_registerCallbacks(m, dunterm_callbacks) != 0) {
-                CDispatcher_SendError2Router(owner, msg_register_callbacks);
+                CDispatcher_SendError2Router(owner, "DUNGW_Init(): registerCallbacks() failed.");
                 StarRec_StrCodecMgrDeInit(&m->codec);
                 internStarRec_PAL_free(m->instances);
                 m->instances = 0;

@@ -11,11 +11,8 @@ struct VCardEntryEvt {
     int state;
 };
 
-extern const char msg_aborted[] __asm__("s_08243104");
-extern const char msg_discarded[] __asm__("s_08243170");
-
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
 int VCard_NewPhonebookEntry_Event(struct VCard *vc, void *entry) __asm__("FUN_0804f188");
 int VCard_ServiceDisconnect_Event(struct VCard *vc, void *service) __asm__("FUN_0804f0cc");
 
@@ -33,9 +30,11 @@ void VCard_GcfMsgMgr_Event_RecvPhoneBookEntryCB(void *pCtx, int cmd)
             if (d->state == 2)
                 VCard_ServiceDisconnect_Event(d->vc, d->vc->service);
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(d->vc->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(d->vc->owner,
+                "VCard_GcfMsgMgr_Event_RecvPhoneBookEntryCB(), system call <vcard>DATA_ACCESS_EV_PHONEBOOK_ENTRY aborted.");
         else
-            CDispatcher_SendInfo2Router(d->vc->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(d->vc->owner,
+                "VCard_GcfMsgMgr_Event_RecvPhoneBookEntryCB(), system call <vcard>DATA_ACCESS_EV_PHONEBOOK_ENTRY discarded.");
     }
     StarRec_PAL_MemFree(d);
 }

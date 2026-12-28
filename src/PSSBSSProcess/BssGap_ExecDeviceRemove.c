@@ -21,13 +21,8 @@ struct BdmMsg {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_handle[] __asm__("s_083641dc");
-extern const char s_userdata[] __asm__("s_08364208");
-extern const char s_notOpen[] __asm__("s_08364230");
-extern const char s_write[] __asm__("s_08364260");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 void BssGap_BdmCallback(void) __asm__("FUN_081b3cb4");
 int BssGap_RespDeviceRemove(const char *error) __asm__("FUN_081aac3c");
@@ -41,18 +36,18 @@ void BssGap_ExecDeviceRemove(struct BssMsg *m)
     struct BdmMsg b;
 
     if (m == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_handle);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecDeviceRemove(): invalid message handle.");
         return;
     }
     g = m->arg;
     if (g != &bssgap) {
-        CDispatcher_SendError2Router(bssgap.owner, s_userdata);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecDeviceRemove(): invalid userdata.");
         return;
     }
     bdm = g->bdm;
     if (bdm == 0) {
-        CDispatcher_SendError2Router(g->owner, s_notOpen);
-        BssGap_RespDeviceRemove(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "ExecDeviceRemove(): GAP component is not open.");
+        BssGap_RespDeviceRemove("BSS_GAP_ERROR_DEFAULT");
         return;
     }
     b.type = 9;
@@ -60,7 +55,7 @@ void BssGap_ExecDeviceRemove(struct BssMsg *m)
     b.ctx = g;
     b.addr = bssgap.remAddr;
     if (io_write(bdm, &b, 0) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_write);
-        BssGap_RespDeviceRemove(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "ExecDeviceRemove(): _io_write() failed.");
+        BssGap_RespDeviceRemove("BSS_GAP_ERROR_DEFAULT");
     }
 }

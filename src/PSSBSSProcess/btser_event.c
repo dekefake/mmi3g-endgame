@@ -24,8 +24,7 @@ struct btser_sdpReq {
     void (*cb)(struct btport_ev *ev);
 };
 
-extern struct btser_sdpReq btser_sdpReq __asm__("d_083c15fc");
-extern unsigned char btser_uuids[] __asm__("d_08390150");
+struct btser_sdpReq btser_sdpReq __asm__("d_083c15fc");
 
 struct btser *btser_find(char *head) __asm__("FUN_0820c1b4");
 int btser_sdpSearch(struct btser_sdpReq *r, unsigned char a) __asm__("FUN_081f86f8");
@@ -34,6 +33,10 @@ int btport_connect(struct btport *p, void *addr, unsigned char srv) __asm__("FUN
 void btser_release(struct btser *s) __asm__("FUN_0820c370");
 
 #define Q ((struct btser_sdp *)ev->link)
+
+const unsigned char btser_uuids[28] __asm__("d_08390150") = {
+    53, 17, 28, 204, 199, 219, 128, 121, 226, 17, 217, 150, 105, 8, 0, 32, 12, 154, 102, 0, 100, 53, 3, 9, 0, 4
+};
 
 void btser_event(struct btport_ev *ev)
 {

@@ -39,10 +39,8 @@ struct NetAccess {
 };
 
 void *DPoolGet(void *pool) __asm__("FUN_0815d2dc");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int Sermux_Kick(void *mux) __asm__("FUN_0815e6a0");
-
-extern const char msg_dpoolGet[] __asm__("s_0834b464");
 
 void sNetAccess_XmitSermuxPort(struct NetAccess *n, int port, const void *data, int len) __asm__("FUN_08150b1c");
 
@@ -55,7 +53,7 @@ void sNetAccess_XmitSermuxPort(struct NetAccess *n, int port, const void *data, 
     void *m;
 
     if (x == 0) {
-        CDispatcher_SendError2Router(n->owner, msg_dpoolGet);
+        CDispatcher_SendError2Router(n->owner, "sNetAccess_XmitSermuxPort(): DPoolGet() failed.");
         return;
     }
     q = sm->port[port].queue;

@@ -21,39 +21,22 @@ struct DataBase_pluginCall {
     int pluginId;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int *DataBase_GetDb(void) __asm__("FUN_080a63b4");
 int Unidb_ErrCode(int id) __asm__("FUN_080b460c");
 int sDataBase_GetPlugin(struct DataBase *db, int id, struct DataBase_Plugin **out) __asm__("FUN_080c1094");
 void sDB_OutputUniDBError(struct DataBase *m, int err) __asm__("FUN_080c10cc");
 int DataBase_Common_SysCallResp(struct DataBase *m, void *resp, const char *name, const char *value) __asm__("FUN_080a59bc");
 
-extern const char str_ok[] __asm__("s_082e30a4");
-extern const char msg_notOpened[] __asm__("s_082e2c0c");
-extern const char str_paramError[] __asm__("s_082e30b4");
-extern const char msg_getPlugin[] __asm__("s_082e30d0");
-extern const char msg_deinitParam[] __asm__("s_082e3128");
-extern const char str_systemError[] __asm__("s_082e318c");
-extern const char msg_deinitSystem[] __asm__("s_082e31a4");
-extern const char msg_deinitDatabase[] __asm__("s_082e3204");
-extern const char msg_deinitPlugin[] __asm__("s_082e3264");
-extern const char str_aborted[] __asm__("s_082e32c4");
-extern const char msg_deinitAborted[] __asm__("s_082e32d8");
-extern const char msg_deinitUnknown[] __asm__("s_082e3338");
-extern const char str_result[] __asm__("s_082e2f98");
-extern const char msg_respFailed[] __asm__("s_082e33b0");
-extern const char msg_aborted[] __asm__("s_082e3410");
-extern const char msg_discarded[] __asm__("s_082e3468");
-
 void DB_GcfMsgMgr_Call_PluginDeInitCB(void *arg, int status) __asm__("FUN_080c1500");
 
 void DB_GcfMsgMgr_Call_PluginDeInitCB(void *arg, int status)
 {
     struct DataBase_pluginCall *ctx = arg;
-    const char *result = str_ok;
+    const char *result = "DB_RESULT_OK";
     struct DataBase_Plugin *plugin = 0;
     int err = 0;
 
@@ -62,59 +45,71 @@ void DB_GcfMsgMgr_Call_PluginDeInitCB(void *arg, int status)
     if (ctx->m != 0) {
         if (status == 1) {
             if (ctx->m->opened == 0) {
-                CDispatcher_SendError2Router(ctx->m->owner, msg_notOpened);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DataBase_GcfMsgMgr_Call_PluginDeInitCB(), database not opened.");
             } else {
                 if (sDataBase_GetPlugin(ctx->m, ctx->pluginId, &plugin) == 1) {
-                    result = str_paramError;
-                    CDispatcher_SendError2Router(ctx->m->owner, msg_getPlugin);
+                    result = "DB_RESULT_PARAMETER_ERROR";
+                    CDispatcher_SendError2Router(ctx->m->owner,
+                        "DataBase_GcfMsgMgr_Call_PluginDeInitCB(), function call sDataBase_GetPlugin() failed.");
                 } else {
                     switch (plugin->deinit()) {
                     case 0:
                         break;
                     case 1:
-                        result = str_paramError;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_deinitParam);
+                        result = "DB_RESULT_PARAMETER_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataBase_GcfMsgMgr_Call_PluginDeInitCB(), function call fpDeInitFunc() failed (parameter error).");
                         break;
                     case 2:
-                        result = str_systemError;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_deinitSystem);
+                        result = "DB_RESULT_SYSTEM_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataBase_GcfMsgMgr_Call_PluginDeInitCB(), function call fpDeInitFunc() failed (system error).");
                         err = Unidb_ErrCode(*DataBase_GetDb());
                         break;
                     case 3:
-                        result = str_systemError;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_deinitDatabase);
+                        result = "DB_RESULT_SYSTEM_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataBase_GcfMsgMgr_Call_PluginDeInitCB(), function call fpDeInitFunc() failed (database error).");
                         err = Unidb_ErrCode(*DataBase_GetDb());
                         break;
                     case 4:
-                        result = str_systemError;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_deinitPlugin);
+                        result = "DB_RESULT_SYSTEM_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataBase_GcfMsgMgr_Call_PluginDeInitCB(), function call fpDeInitFunc() failed (plugin error).");
                         err = Unidb_ErrCode(*DataBase_GetDb());
                         break;
                     case 5:
-                        result = str_aborted;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_deinitAborted);
+                        result = "DB_RESULT_ABORTED";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataBase_GcfMsgMgr_Call_PluginDeInitCB(), function call fpDeInitFunc() failed (plugin aborted).");
                         break;
                     default:
-                        result = str_systemError;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_deinitUnknown);
+                        result = "DB_RESULT_SYSTEM_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataBase_GcfMsgMgr_Call_PluginDeInitCB(), function call fpDeInitFunc() failed (unknown error result code from plugin).");
                         break;
                     }
                 }
                 if (err != 0)
                     sDB_OutputUniDBError(ctx->m, err);
-                if (DataBase_Common_SysCallResp(ctx->m, ctx->resp, str_result, result) == 1)
-                    CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                if (DataBase_Common_SysCallResp(ctx->m, ctx->resp, "result", result) == 1)
+                    CDispatcher_SendError2Router(ctx->m->owner,
+                        "DataBase_GcfMsgMgr_Call_PluginDeInitCB(), function call DataBase_Common_SysCallResp() failed.");
                 else
                     ctx->resp = 0;
             }
         } else if (status == 2) {
-            if (DataBase_Common_SysCallResp(ctx->m, ctx->resp, str_result, str_aborted) == 1)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (DataBase_Common_SysCallResp(ctx->m, ctx->resp, "result", "DB_RESULT_ABORTED") == 1)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DataBase_GcfMsgMgr_Call_PluginDeInitCB(), function call DataBase_Common_SysCallResp() failed.");
             else
                 ctx->resp = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataBase_GcfMsgMgr_Call_PluginDeInitCB(), system call DataBase_PluginDeInit aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataBase_GcfMsgMgr_Call_PluginDeInitCB(), system call DataBase_PluginDeInit discarded.");
     }
     if (ctx->resp != 0)
         GCFStruct_FreeGCFStruct(ctx->resp);

@@ -5,7 +5,7 @@ struct ATMap {
     const char *str;
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 
 int AT_MapFind(const struct ATMap *m, const char *str) __asm__("FUN_0811affc");
 

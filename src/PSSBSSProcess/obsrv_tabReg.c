@@ -13,7 +13,7 @@ struct obsrv_tent {
     struct obsrv_attr attrs[6];
 };
 
-extern struct {
+struct {
     int init;
     struct obsrv_tent e[1];
 } obsrv_tab __asm__("d_083d373c");
@@ -32,6 +32,16 @@ int obsrv_tabRegister(struct obapp_h *h) __asm__("FUN_08225714");
 int obsrv_tabUnregister(struct obapp_h *h) __asm__("FUN_0822580c");
 int obapp_srvRegister(struct obapp_h *h, void *cfg) __asm__("FUN_08225888");
 int obapp_srvUnregister(struct obapp_h *h) __asm__("FUN_08225950");
+
+void *obsrv_ctx __asm__("d_083d306c");
+
+struct obsrv_sdpRec obsrv_sdpRec __asm__("d_083d3070");
+
+struct obsrv_ops obsrv_ops __asm__("d_083d3094");
+
+struct obapp_pool2 obapp_pool2 __asm__("d_083d5f70");
+
+struct obapp_pool1 obapp_pool1 __asm__("d_083d664c");
 
 int obsrv_tabRegister(struct obapp_h *h)
 {

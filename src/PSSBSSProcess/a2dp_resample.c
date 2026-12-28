@@ -5,10 +5,10 @@ int a2dp_adaptBitrate(struct a2dp_conn *c) __asm__("FUN_082055b8");
 int a2dp_pcmSplit(struct a2dp_buf *src, struct a2dp_buf *left, struct a2dp_buf *right) __asm__("FUN_08203724");
 int a2dp_pcmJoin(struct a2dp_buf *left, struct a2dp_buf *right, struct a2dp_buf *dst) __asm__("FUN_082037ba");
 int a2dp_bufCopy(struct a2dp_buf *src, struct a2dp_buf *dst) __asm__("FUN_082036b0");
-int StarRec_SRC_Write_setParam(void *h, int id, unsigned int val) __asm__("FUN_08048364");
-int StarRec_SRC_Write_getParam(void *h, int id, unsigned int *val) __asm__("FUN_080470e8");
-int StarRec_SRC_Write_process(void *h, short *src, unsigned int n, unsigned int *out) __asm__("FUN_08047954");
-int StarRec_SRC_Write_getData(void *h, short *dst, unsigned int n, unsigned int *got) __asm__("FUN_08048594");
+int StarRec_SRC_Write_setParam(void *h, int id, unsigned int val) __asm__("StarRec_SRC_Write_setParam");
+int StarRec_SRC_Write_getParam(void *h, int id, unsigned int *val) __asm__("StarRec_SRC_Write_getParam");
+int StarRec_SRC_Write_process(void *h, short *src, unsigned int n, unsigned int *out) __asm__("StarRec_SRC_Write_process");
+int StarRec_SRC_Write_getData(void *h, short *dst, unsigned int n, unsigned int *got) __asm__("StarRec_SRC_Write_getData");
 
 int a2dp_resample(struct a2dp_conn *c, struct a2dp_buf *in, struct a2dp_buf *out) __asm__("FUN_082056fc");
 

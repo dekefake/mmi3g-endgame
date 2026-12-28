@@ -85,7 +85,7 @@ struct GPhoneSms {
 
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 void GPhoneSms_SendDone(struct GPhoneSms *s, unsigned int status) __asm__("FUN_081a7498");
 void GPhoneSms_Done(struct GPhoneSms *s, unsigned int status) __asm__("FUN_081a74d0");
 int GPhoneSms_Cmgs(struct GPhoneSms *s, void (*done)(struct GPhoneSms *, unsigned int), void *msg)

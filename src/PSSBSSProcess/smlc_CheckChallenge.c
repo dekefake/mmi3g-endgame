@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "smlc.h"
 
-extern const char smlc_authMac[] __asm__("s_082e3a98");
-
 unsigned char bt_os_strcmp(const char *a, const char *b) __asm__("FUN_081d5c94");
 int bt_os_memeq(const void *a, unsigned short alen, const void *b, unsigned short blen) __asm__("FUN_081d5c4c");
 int sml_SetCredData(struct smlc_chal *c, char *data, unsigned short len) __asm__("FUN_080d84d8");
@@ -21,7 +19,7 @@ int smlc_CheckChallenge(struct smlc_chal *c)
         ret = 1;
     } else if ((r = bt_os_strcmp(smlc.ev.str, c->type)) != 0) {
         ret = 18;
-    } else if (bt_os_strcmp(smlc.ev.str, smlc_authMac) != 0) {
+    } else if (bt_os_strcmp(smlc.ev.str, "syncml:auth-MAC") != 0) {
         ret = sml_SetCredData(c, c->out, c->outlen);
         if (ret == 0) {
             if (bt_os_memeq(smlc.ev.u.data, smlc.ev.len, c->nonce, c->noncelen) == 0)

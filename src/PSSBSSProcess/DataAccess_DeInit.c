@@ -58,27 +58,23 @@ struct DataAccess {
     void *buf2b4;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadDeInit(void **t) __asm__("FUN_08046a58");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadDeInit(void **t) __asm__("StarRec_PAL_ThreadDeInit");
 int ResponseMgr_DeInit(void **t) __asm__("FUN_0813ecf0");
-int EventMgr_DeInit(void **m) __asm__("FUN_080488a4");
-int SysCallMgr_AbortAll(void *m) __asm__("FUN_080490d8");
-int SysCallMgr_DeInit(void **m) __asm__("FUN_08047008");
-int GCFMsgMgr_DeInit(void **m) __asm__("FUN_08046d68");
-int StarRec_PAL_MutexDeInit(void **mutex) __asm__("FUN_08046924");
-int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("FUN_08048e1c");
-int Timer_DeInit(void **timer) __asm__("FUN_080472c4");
-int StarRec_PAL_SemaDeInit(void **s) __asm__("FUN_080480a8");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int EventMgr_DeInit(void **m) __asm__("EventMgr_DeInit");
+int SysCallMgr_AbortAll(void *m) __asm__("SysCallMgr_AbortAll");
+int SysCallMgr_DeInit(void **m) __asm__("SysCallMgr_DeInit");
+int GCFMsgMgr_DeInit(void **m) __asm__("GCFMsgMgr_DeInit");
+int StarRec_PAL_MutexDeInit(void **mutex) __asm__("StarRec_PAL_MutexDeInit");
+int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("StarRec_StrCodecMgrDeInit");
+int Timer_DeInit(void **timer) __asm__("StarRecUniConv_Deinit");
+int StarRec_PAL_SemaDeInit(void **s) __asm__("StarRec_PAL_SemaDeInit");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sDataAccess_ProtocolDeinit(struct DataAccess *self) __asm__("FUN_08062a18");
 int DataAccess_PDIParser_DeInit(struct DataAccess *m) __asm__("FUN_08069fd4");
-
-extern const char msg_eventMgr[] __asm__("s_08262c08");
-extern const char msg_gcfMsgMgr[] __asm__("s_08262c44");
-extern const char msg_protocol[] __asm__("s_08262c7c");
 
 int DataAccess_DeInit(struct DataAccess **pp) __asm__("FUN_08061a5c");
 
@@ -106,14 +102,14 @@ int DataAccess_DeInit(struct DataAccess **pp)
             ResponseMgr_DeInit(&m->respMgr);
         if (m->eventMgr != 0 && EventMgr_DeInit(&m->eventMgr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_eventMgr);
+            CDispatcher_SendError2Router(m->owner, "DataAccess_DeInit(), function call EventMgr_DeInit failed.");
         }
         if (m->sysCallMgr != 0) {
             SysCallMgr_AbortAll(m->sysCallMgr);
             SysCallMgr_DeInit(&m->sysCallMgr);
         }
         if (m->gcfMsgMgr != 0 && GCFMsgMgr_DeInit(&m->gcfMsgMgr) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_gcfMsgMgr);
+            CDispatcher_SendError2Router(m->owner, "ERROR DataAccess_DeInit(): GCFMsgMgr_DeInit() failed.");
         if (m->mutex3c != 0)
             StarRec_PAL_MutexDeInit(&m->mutex3c);
         if (m->mutex40 != 0)
@@ -124,7 +120,7 @@ int DataAccess_DeInit(struct DataAccess **pp)
             Timer_DeInit(&m->timer);
         if (sDataAccess_ProtocolDeinit(m) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_protocol);
+            CDispatcher_SendError2Router(m->owner, "DataAccess_Init(), function sDataAccess_ProtocolDeInit() failed.");
         }
         if (m->processSema != 0)
             StarRec_PAL_SemaDeInit(&m->processSema);

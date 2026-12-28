@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppserver.h"
 
-extern const char scp_msgAcceptCb[] __asm__("s_08386c04");
-extern const char scp_msgDisconnectCb[] __asm__("s_08386c44");
-
 typedef void (*oppserver_cb)();
 
 static inline int oppserver_listen(struct oppserver *self, const char *const address)
@@ -50,13 +47,14 @@ chk3:
         goto chk3;
 chk4:
     {
-        SCP_CHECK_PTR(connected, 168, scp_msgAcceptCb, return 2)
+        SCP_CHECK_PTR(connected, 168, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == acceptCb\".\n", return 2)
     }
     if (oppserver_busy)
         goto chk4;
 chk5:
     {
-        SCP_CHECK_PTR(disconnected, 169, scp_msgDisconnectCb, return 2)
+        SCP_CHECK_PTR(disconnected, 169, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == disconnectCb\".\n",
+            return 2)
     }
     if (oppserver_busy)
         goto chk5;

@@ -21,18 +21,11 @@ struct MCtrl_discData {
     int handle;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sMCtrl_Disconnect(struct MCtrl *m, struct MCtrl_inst *inst, int a) __asm__("FUN_08229da4");
 void MCtrl_GcfMsgMgr_Event_AvrcpDisconnectedCB(void *arg, int status) __asm__("FUN_0822a200");
-
-extern const char msg_noInst[] __asm__("s_08391254");
-extern const char msg_discFailed[] __asm__("s_083912ec");
-extern const char msg_aborted[] __asm__("s_08391344");
-extern const char msg_discarded[] __asm__("s_08391398");
-
-extern const char msg_badOut[] __asm__("s_08390f64");
 
 static int sMCtrl_GetInstByAvrcpHandle(struct MCtrl *m, int handle, struct MCtrl_inst **out)
 {
@@ -41,7 +34,7 @@ static int sMCtrl_GetInstByAvrcpHandle(struct MCtrl *m, int handle, struct MCtrl
 
     if (m != 0) {
         if (out == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badOut);
+            CDispatcher_SendError2Router(m->owner, "sMCtrl_GetInstBySvcHandle(), invalid parameter \"ppInstData\".");
         else {
             register int a __asm__("r1"), b __asm__("r2");
             __asm__ ("" : "=r" (a), "=r" (b));
@@ -69,7 +62,8 @@ void MCtrl_GcfMsgMgr_Event_AvrcpDisconnectedCB(void *arg, int status)
     if (d->m != 0) {
         if (status == 1) {
             if (sMCtrl_GetInstByAvrcpHandle(d->m, d->handle, &inst) != 0)
-                CDispatcher_SendError2Router(d->m->owner, msg_noInst);
+                CDispatcher_SendError2Router(d->m->owner,
+                    "MCtrl_GcfMsgMgr_Event_AvrcpDisconnectedCB(), function call sMCtrl_GetInstBySvcHandle() failed. Possible invalid service handle to identify instance.");
             else {
                 register int m1 __asm__("r1");
                 inst->f188 = 1;
@@ -77,12 +71,15 @@ void MCtrl_GcfMsgMgr_Event_AvrcpDisconnectedCB(void *arg, int status)
                 inst->f15c = 0;
                 inst->avrcpHandle = m1;
                 if (sMCtrl_Disconnect(d->m, inst, 1) != 0)
-                    CDispatcher_SendError2Router(d->m->owner, msg_discFailed);
+                    CDispatcher_SendError2Router(d->m->owner,
+                        "MCtrl_GcfMsgMgr_Event_AvrcpDisconnectedCB(), function call sMCtrl_Disconnect() failed.");
             }
         } else if (status == 2)
-            CDispatcher_SendWarning2Router(d->m->owner, msg_aborted);
+            CDispatcher_SendWarning2Router(d->m->owner,
+                "MCtrl_GcfMsgMgr_Event_AvrcpDisconnectedCB(), event BSS_AVRCP_DISCONNECTED aborted.");
         else
-            CDispatcher_SendWarning2Router(d->m->owner, msg_discarded);
+            CDispatcher_SendWarning2Router(d->m->owner,
+                "MCtrl_GcfMsgMgr_Event_AvrcpDisconnectedCB(), event BSS_AVRCP_DISCONNECTED discarded.");
     }
     internStarRec_PAL_free(d);
 }

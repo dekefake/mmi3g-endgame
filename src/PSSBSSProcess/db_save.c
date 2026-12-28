@@ -13,15 +13,21 @@ struct hist_entry {
 };
 
 extern struct hist_entry hist_entries[320] __asm__("d_083bcc74");
-extern unsigned hist_entryCount __asm__("d_083b6e84");
 
-extern const char db_magic[] __asm__("s_083866c0");
 extern unsigned char hist_table[20][32] __asm__("d_083bc9f4");
 extern unsigned hist_count __asm__("d_083b6e88");
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-unsigned int StarRec_Crc32Calc(const void *p, unsigned int len) __asm__("FUN_08046ba8");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+unsigned int StarRec_Crc32Calc(const void *p, unsigned int len) __asm__("StarRec_Crc32Calc");
 unsigned dynbuf_append(struct dynbuf *b, const void *src, unsigned n) __asm__("FUN_081e12f8");
+
+unsigned hist_entryCount __asm__("d_083b6e84") = 0;
+
+void *db_sema __asm__("d_083b6e98") = 0;
+
+struct dynbuf *db_buf __asm__("d_083b6e9c") = 0;
+
+void *db_mutex __asm__("d_083b6ea0") = 0;
 
 int db_save(void)
 {
@@ -38,10 +44,10 @@ int db_save(void)
     if (b == 0)
         ok = 0;
     else {
-        if (dynbuf_append(b, db_magic, StarRec_PAL_strlen(db_magic)) == 0)
+        if (dynbuf_append(b, "DDB v4.0", StarRec_PAL_strlen("DDB v4.0")) == 0)
             ok = 0;
         else {
-            crc += StarRec_Crc32Calc(db_magic, StarRec_PAL_strlen(db_magic));
+            crc += StarRec_Crc32Calc("DDB v4.0", StarRec_PAL_strlen("DDB v4.0"));
             if (dynbuf_append(b, &hist_count, 4) == 0)
                 ok = 0;
             else {

@@ -198,12 +198,12 @@ struct sPhone {
     void *savedResp;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
-int GCFStruct_FreeFV(void *list) __asm__("FUN_080484b4");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
+int GCFStruct_FreeFV(void *list) __asm__("GCFStruct_FreeFV");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPhone_SMS_SendReadPropertyResp(void *p, void *gcf, int used, int total, const char *result) __asm__("FUN_0812a830");
 int sPhone_SendCallHandlingResp(void *p, void *gcf, const char *reason, const char *result) __asm__("FUN_08126854");
 int sPhone_SendCradleSelfTestResp(void *p, void *gcf, const char *status, const char *audioConnection, const char *mobileConnection, const char *hwDefect, const char *result) __asm__("FUN_0812aca8");
@@ -254,16 +254,16 @@ int sPhone_SendSimAPResp(void *p, void *gcf, const char *simapResult, const char
 int sPhone_ProcessNADModemState(void *handle, unsigned int state) __asm__("FUN_0812b254");
 int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct GcfMsg *gcf) __asm__("FUN_0812b470");
 int sPhone_SwitchOffTimerExpired(void *timer, void *handle) __asm__("FUN_0813ebc8");
-int GCFStruct_AppendIdentListFV(void *list, const char *ident) __asm__("FUN_08047388");
-int GCFStruct_AppendIntListFV(void *list, int value) __asm__("FUN_08048d58");
-int GCFStruct_AppendStringListFV(void *list, const char *s) __asm__("FUN_08046a3c");
-int StarRec_PAL_TimerStart(void *timer, int ms, int (*cb)(void *timer, void *arg), void *arg, int *id) __asm__("FUN_08046b00");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out, int *outLen) __asm__("FUN_08049244");
+int GCFStruct_AppendIdentListFV(void *list, const char *ident) __asm__("GCFStruct_AppendIdentListFV");
+int GCFStruct_AppendIntListFV(void *list, int value) __asm__("GCFStruct_AppendIntListFV");
+int GCFStruct_AppendStringListFV(void *list, const char *s) __asm__("GCFStruct_AppendStringListFV");
+int StarRec_PAL_TimerStart(void *timer, int ms, int (*cb)(void *timer, void *arg), void *arg, int *id) __asm__("StarRec_PAL_TimerStart");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out, int *outLen) __asm__("StarRec_StrCodecMgrEncode");
 int SmsPdu_GetTimestamp(struct SmsPdu *pdu, struct SmsTime *t) __asm__("FUN_0815a280");
 int SmsPdu_GetAddress(struct SmsPdu *pdu, struct SmsAddress *addr) __asm__("FUN_0815a0b4");
 int SmsPdu_DecodeAddress(const struct SmsAddress *addr, char *out, int size) __asm__("FUN_0815a568");
@@ -275,437 +275,11 @@ int ResponseMgr_GetRespStruct(void *mgr, int id, struct GcfMsg **resp) __asm__("
 int ResponseMgr_Remove(void *mgr, void *resp) __asm__("FUN_0813efc4");
 int sPhone_ProcessResponse(struct sPhone *p, struct sPhoneResp *resp) __asm__("FUN_0812c620");
 
-extern const char fmt_hex1[] __asm__("s_08326028");
-extern const char fmt_hex2[] __asm__("s_08326030");
-extern const char fmt_hex3[] __asm__("s_0832603c");
-extern const char fmt_version[] __asm__("s_083257ac");
-extern const char msg_ResponseMgr_GetRespStruct[] __asm__("s_08324f5c");
-extern const char msg_ResponseMgr_Remove[] __asm__("s_08324f9c");
-extern const char msg_invalid_parameter[] __asm__("s_08324f2c");
-extern const char msg_ok_GCFStruct_AppendIdentListFV[] __asm__("s_083251e4");
-extern const char msg_ok_GCFStruct_AppendIntListFV[] __asm__("s_08325264");
-extern const char msg_ok_GCFStruct_AppendStringListFV[] __asm__("s_083252a4");
-extern const char msg_ok_GCFStruct_InitListFV[] __asm__("s_08325118");
-extern const char msg_ok_GPhone_Execute[] __asm__("s_08326d1c");
-extern const char msg_ok_StarRec_PAL_SemaSignal[] __asm__("s_08326138");
-extern const char msg_ok_StarRec_PAL_calloc[] __asm__("s_08326ca4");
-extern const char msg_ok_StarRec_PAL_strcpy[] __asm__("s_08326ce0");
-extern const char msg_ok_StarRec_StrCodecMgrEncode[] __asm__("s_08325d50");
-extern const char msg_ok_invalid_parameter[] __asm__("s_08324fe0");
-extern const char msg_ok_pdu_Convert_Address2String[] __asm__("s_08325e44");
-extern const char msg_ok_pdu_Convert_UD2String[] __asm__("s_08325ebc");
-extern const char msg_ok_pdu_Get_Address[] __asm__("s_08325e0c");
-extern const char msg_ok_pdu_Get_DCS[] __asm__("s_08325ef8");
-extern const char msg_ok_pdu_Get_SCTS[] __asm__("s_08325dd8");
-extern const char msg_ok_pdu_Get_UD[] __asm__("s_08325e88");
-extern const char msg_ok_sPhone_ProcessNADModemState[] __asm__("s_08326e04");
-extern const char msg_ok_sPhone_SMS_SendReadPropertyResp[] __asm__("s_08325c6c");
-extern const char msg_ok_sPhone_SendCallHandlingResp[] __asm__("s_08326d54");
-extern const char msg_ok_sPhone_SendCradleSelfTestResp[] __asm__("s_083260f4");
-extern const char msg_ok_sPhone_SendDiagAntennaResp[] __asm__("s_08325fd4");
-extern const char msg_ok_sPhone_SendDialResp[] __asm__("s_08325010");
-extern const char msg_ok_sPhone_SendGCFResp[] __asm__("s_08325228");
-extern const char msg_ok_sPhone_SendGetBatteryChargeResp[] __asm__("s_08326320");
-extern const char msg_ok_sPhone_SendGetCradleStateResp[] __asm__("s_08326794");
-extern const char msg_ok_sPhone_SendGetDebugEERResp[] __asm__("s_083269e0");
-extern const char msg_ok_sPhone_SendGetEchoCancellationResp[] __asm__("s_0832660c");
-extern const char msg_ok_sPhone_SendGetExtendedReleaseCauseResp[] __asm__("s_08326bd4");
-extern const char msg_ok_sPhone_SendGetInbandRingingResp[] __asm__("s_083265a8");
-extern const char msg_ok_sPhone_SendGetLocalSIMStateResp[] __asm__("s_083266f4");
-extern const char msg_ok_sPhone_SendGetLockStateResp[] __asm__("s_08326294");
-extern const char msg_ok_sPhone_SendGetMobileStandardResp[] __asm__("s_08326c5c");
-extern const char msg_ok_sPhone_SendGetMuteStateResp[] __asm__("s_083261a0");
-extern const char msg_ok_sPhone_SendGetPINCountResp[] __asm__("s_08325090");
-extern const char msg_ok_sPhone_SendGetRadioBandsResp[] __asm__("s_08325928");
-extern const char msg_ok_sPhone_SendGetRegisterStateResp[] __asm__("s_08326408");
-extern const char msg_ok_sPhone_SendGetSMSMemStateResp[] __asm__("s_08326520");
-extern const char msg_ok_sPhone_SendGetSignalQualityResp[] __asm__("s_083262d8");
-extern const char msg_ok_sPhone_SendGetSupportedFeaturesResp[] __asm__("s_08326994");
-extern const char msg_ok_sPhone_SendGetTempStateResp[] __asm__("s_08326864");
-extern const char msg_ok_sPhone_SendGetTemperatureResp[] __asm__("s_083250d4");
-extern const char msg_ok_sPhone_SendIdentifyCradleResp[] __asm__("s_0832604c");
-extern const char msg_ok_sPhone_SendIdentifyModelResp[] __asm__("s_0832504c");
-extern const char msg_ok_sPhone_SendReadEmergencyNumbersResp[] __asm__("s_08325b54");
-extern const char msg_ok_sPhone_SendReadOperatorListResp[] __asm__("s_08325b0c");
-extern const char msg_ok_sPhone_SendReadProductionDataResp[] __asm__("s_08326dbc");
-extern const char msg_ok_sPhone_SendReadRingtonePropertiesResp[] __asm__("s_083258dc");
-extern const char msg_ok_sPhone_SendReadStoragesResp[] __asm__("s_08325f2c");
-extern const char msg_ok_sPhone_SendReadStringResp[] __asm__("s_083242d8");
-extern const char msg_ok_sPhone_SendReadSubscriberNumberListResp[] __asm__("s_08325a40");
-extern const char msg_ok_sPhone_SendReadVoiceMailNumberResp[] __asm__("s_08325890");
-extern const char msg_ok_sPhone_SendSMSPeekDetailPDUResp[] __asm__("s_08325d90");
-extern const char msg_ok_sPhone_SendSMSReadSCAResp[] __asm__("s_08325cb4");
-extern const char msg_ok_sPhone_SendSMSReadStoragesResp[] __asm__("s_08325ba0");
-extern const char msg_ok_sPhone_SendSMSSendPDUResp[] __asm__("s_08325be8");
-extern const char msg_ok_sPhone_SendSMSWritePDUResp[] __asm__("s_08325c28");
-extern const char msg_sPhone_ProcessResponseNOK[] __asm__("s_08326e88");
-extern const char msg_sPhone_ProcessResponseOK[] __asm__("s_08326e48");
-extern const char str_category_list[] __asm__("s_08324278");
-extern const char str_cnum_service_async_modem[] __asm__("s_08325988");
-extern const char str_cnum_service_fax[] __asm__("s_08325a28");
-extern const char str_cnum_service_packet_access[] __asm__("s_083259e8");
-extern const char str_cnum_service_pad_access[] __asm__("s_083259c8");
-extern const char str_cnum_service_sync_modem[] __asm__("s_083259a8");
-extern const char str_cnum_service_unknown[] __asm__("s_0832596c");
-extern const char str_cnum_service_voice[] __asm__("s_08325a0c");
-extern const char str_code_list[] __asm__("s_0831e904");
-extern const char str_codec_hex[] __asm__("s_0830d680");
-extern const char str_cr_selftest_failed[] __asm__("s_083247a8");
-extern const char str_cr_selftest_idle[] __asm__("s_083260cc");
-extern const char str_cr_selftest_in_progress[] __asm__("s_08326090");
-extern const char str_cr_selftest_success[] __asm__("s_083260b0");
-extern const char str_cradlestate_attached[] __asm__("s_08326778");
-extern const char str_cradlestate_connected[] __asm__("s_0832673c");
-extern const char str_cradlestate_not_connected[] __asm__("s_08326758");
-extern const char str_cradlestate_undefined[] __asm__("s_08324bec");
-extern const char str_data[] __asm__("s_08319654");
-extern const char str_diag_antenna_normal[] __asm__("s_083246ec");
-extern const char str_diag_antenna_not_connected[] __asm__("s_08325fb0");
-extern const char str_diag_antenna_short_gnd[] __asm__("s_08325f70");
-extern const char str_diag_antenna_short_vcc[] __asm__("s_08325f90");
-extern const char str_diag_error[] __asm__("s_08324794");
-extern const char str_diag_ok[] __asm__("s_083260e4");
-extern const char str_diag_result_ok[] __asm__("s_08326018");
-extern const char str_echo_cancellation_off[] __asm__("s_08324abc");
-extern const char str_echo_cancellation_on[] __asm__("s_083265f0");
-extern const char str_error[] __asm__("s_08324eb0");
-extern const char str_feature_callstatus_enh[] __asm__("s_08326958");
-extern const char str_feature_calltransfer[] __asm__("s_0832693c");
-extern const char str_feature_conference[] __asm__("s_08326920");
-extern const char str_feature_hangup_enh[] __asm__("s_083268ec");
-extern const char str_feature_list[] __asm__("s_08324cfc");
-extern const char str_feature_reject[] __asm__("s_083268a8");
-extern const char str_feature_replace[] __asm__("s_083268c0");
-extern const char str_feature_resp_and_hold[] __asm__("s_08326978");
-extern const char str_feature_select[] __asm__("s_08326908");
-extern const char str_feature_swap[] __asm__("s_083268d8");
-extern const char str_imei[] __asm__("s_083200d4");
-extern const char str_imsi[] __asm__("s_0831fef4");
-extern const char str_inband_ringing_not_supported[] __asm__("s_08326584");
-extern const char str_inband_ringing_supported[] __asm__("s_08326564");
-extern const char str_index_list[] __asm__("s_0832426c");
-extern const char str_local_simstate_inserted[] __asm__("s_083266d4");
-extern const char str_local_simstate_no_sim[] __asm__("s_083266b8");
-extern const char str_local_simstate_undefined[] __asm__("s_08324b84");
-extern const char str_lockstate_pin[] __asm__("s_08326200");
-extern const char str_lockstate_pin2[] __asm__("s_08326214");
-extern const char str_lockstate_puk[] __asm__("s_0832622c");
-extern const char str_lockstate_puk2[] __asm__("s_08326240");
-extern const char str_lockstate_puk2_blocked[] __asm__("s_08326274");
-extern const char str_lockstate_puk_blocked[] __asm__("s_08326258");
-extern const char str_lockstate_undefined[] __asm__("s_0831b814");
-extern const char str_lockstate_unlocked[] __asm__("s_083261e4");
-extern const char str_mobilestandard_cdma[] __asm__("s_08326c40");
-extern const char str_mobilestandard_gsm[] __asm__("s_08326c24");
-extern const char str_mobilestandard_undefined[] __asm__("s_08324e04");
-extern const char str_model[] __asm__("s_08319bbc");
-extern const char str_model_apple_iphone[] __asm__("s_0831aaa0");
-extern const char str_model_hb_ecall[] __asm__("s_0831aabc");
-extern const char str_model_motorola_e1000[] __asm__("s_0831a24c");
-extern const char str_model_motorola_e1rokr[] __asm__("s_0831a268");
-extern const char str_model_motorola_e550[] __asm__("s_0831a214");
-extern const char str_model_motorola_e815[] __asm__("s_0831a230");
-extern const char str_model_motorola_k1m[] __asm__("s_0831a284");
-extern const char str_model_motorola_l6[] __asm__("s_0831a2a0");
-extern const char str_model_motorola_l7[] __asm__("s_0831a2b8");
-extern const char str_model_motorola_m702ig[] __asm__("s_0831a3f8");
-extern const char str_model_motorola_m702is[] __asm__("s_0831a3dc");
-extern const char str_model_motorola_q[] __asm__("s_0831a2e8");
-extern const char str_model_motorola_u6[] __asm__("s_0831a2d0");
-extern const char str_model_motorola_v3[] __asm__("s_0831a300");
-extern const char str_model_motorola_v360[] __asm__("s_0831a36c");
-extern const char str_model_motorola_v3c[] __asm__("s_0831a318");
-extern const char str_model_motorola_v3m[] __asm__("s_0831a334");
-extern const char str_model_motorola_v3x[] __asm__("s_0831a350");
-extern const char str_model_motorola_v500[] __asm__("s_0831a388");
-extern const char str_model_motorola_v525m[] __asm__("s_0831a1f8");
-extern const char str_model_motorola_v551[] __asm__("s_0831a3a4");
-extern const char str_model_motorola_v557[] __asm__("s_0831a3c0");
-extern const char str_model_motorola_v600[] __asm__("s_0831a1c0");
-extern const char str_model_motorola_v635[] __asm__("s_0831a1dc");
-extern const char str_model_nokia_3230[] __asm__("s_08319f80");
-extern const char str_model_nokia_3650[] __asm__("s_08319f98");
-extern const char str_model_nokia_6021[] __asm__("s_08319fb0");
-extern const char str_model_nokia_6230[] __asm__("s_08319fe0");
-extern const char str_model_nokia_6230i[] __asm__("s_08319fc8");
-extern const char str_model_nokia_6233[] __asm__("s_08319ff8");
-extern const char str_model_nokia_6260[] __asm__("s_0831a010");
-extern const char str_model_nokia_6265i[] __asm__("s_0831a028");
-extern const char str_model_nokia_6310[] __asm__("s_0831a058");
-extern const char str_model_nokia_6310i[] __asm__("s_0831a040");
-extern const char str_model_nokia_6600[] __asm__("s_0831a070");
-extern const char str_model_nokia_6630[] __asm__("s_0831a088");
-extern const char str_model_nokia_6650[] __asm__("s_0831a0a0");
-extern const char str_model_nokia_6680[] __asm__("s_0831a0b8");
-extern const char str_model_nokia_6682[] __asm__("s_0831a0d0");
-extern const char str_model_nokia_6810[] __asm__("s_0831a0e8");
-extern const char str_model_nokia_6820[] __asm__("s_0831a100");
-extern const char str_model_nokia_6822[] __asm__("s_0831a118");
-extern const char str_model_nokia_7600[] __asm__("s_0831a130");
-extern const char str_model_nokia_7610[] __asm__("s_0831a148");
-extern const char str_model_nokia_8801[] __asm__("s_0831a160");
-extern const char str_model_nokia_8910i[] __asm__("s_0831a178");
-extern const char str_model_nokia_9300[] __asm__("s_0831a190");
-extern const char str_model_nokia_9500[] __asm__("s_0831a1a8");
-extern const char str_model_peiker_psc[] __asm__("s_0831aa70");
-extern const char str_model_peiker_sia[] __asm__("s_0831aa88");
-extern const char str_model_rim_bb7100[] __asm__("s_0831a9cc");
-extern const char str_model_rim_bb7130e[] __asm__("s_0831a9b4");
-extern const char str_model_rim_bb7250[] __asm__("s_0831a99c");
-extern const char str_model_rim_bb7290[] __asm__("s_0831a984");
-extern const char str_model_rim_bb8100[] __asm__("s_0831a96c");
-extern const char str_model_rim_bb8700[] __asm__("s_0831a954");
-extern const char str_model_rim_bb8800[] __asm__("s_0831a9e4");
-extern const char str_model_rim_bbx[] __asm__("s_0831a9fc");
-extern const char str_model_samsung_u700[] __asm__("s_0831aad4");
-extern const char str_model_sharp_804sh[] __asm__("s_0831aa10");
-extern const char str_model_sharp_904sh[] __asm__("s_0831aa28");
-extern const char str_model_sharp_905sh[] __asm__("s_0831aa40");
-extern const char str_model_siemens_ac75[] __asm__("s_08319e10");
-extern const char str_model_siemens_cx75[] __asm__("s_08319edc");
-extern const char str_model_siemens_ef81[] __asm__("s_08319f30");
-extern const char str_model_siemens_el71[] __asm__("s_08319f4c");
-extern const char str_model_siemens_m75[] __asm__("s_08319e8c");
-extern const char str_model_siemens_s55[] __asm__("s_08319e2c");
-extern const char str_model_siemens_s56[] __asm__("s_08319e44");
-extern const char str_model_siemens_s65[] __asm__("s_08319e5c");
-extern const char str_model_siemens_s68[] __asm__("s_08319f68");
-extern const char str_model_siemens_s75[] __asm__("s_08319e74");
-extern const char str_model_siemens_sk65[] __asm__("s_08319ea4");
-extern const char str_model_siemens_sl75[] __asm__("s_08319ef8");
-extern const char str_model_siemens_sp65[] __asm__("s_08319ec0");
-extern const char str_model_siemens_sxg75[] __asm__("s_08319f14");
-extern const char str_model_sonyericsson_d750i[] __asm__("s_0831a5b4");
-extern const char str_model_sonyericsson_g700[] __asm__("s_0831a5d4");
-extern const char str_model_sonyericsson_g900[] __asm__("s_0831a5f4");
-extern const char str_model_sonyericsson_k510a[] __asm__("s_0831a494");
-extern const char str_model_sonyericsson_k510i[] __asm__("s_0831a614");
-extern const char str_model_sonyericsson_k550i[] __asm__("s_0831a634");
-extern const char str_model_sonyericsson_k600i[] __asm__("s_0831a654");
-extern const char str_model_sonyericsson_k610i[] __asm__("s_0831a674");
-extern const char str_model_sonyericsson_k660i[] __asm__("s_0831a694");
-extern const char str_model_sonyericsson_k700i[] __asm__("s_0831a474");
-extern const char str_model_sonyericsson_k750i[] __asm__("s_0831a454");
-extern const char str_model_sonyericsson_k800i[] __asm__("s_0831a6b4");
-extern const char str_model_sonyericsson_k810i[] __asm__("s_0831a6d4");
-extern const char str_model_sonyericsson_k850i[] __asm__("s_0831a6f4");
-extern const char str_model_sonyericsson_m600i[] __asm__("s_0831a574");
-extern const char str_model_sonyericsson_p1i[] __asm__("s_0831a714");
-extern const char str_model_sonyericsson_p990i[] __asm__("s_0831a734");
-extern const char str_model_sonyericsson_s500i[] __asm__("s_0831a754");
-extern const char str_model_sonyericsson_s700i[] __asm__("s_0831a4b4");
-extern const char str_model_sonyericsson_t610[] __asm__("s_0831a4d4");
-extern const char str_model_sonyericsson_t616[] __asm__("s_0831a774");
-extern const char str_model_sonyericsson_t628[] __asm__("s_0831a4f4");
-extern const char str_model_sonyericsson_t630[] __asm__("s_0831a514");
-extern const char str_model_sonyericsson_t637[] __asm__("s_0831a794");
-extern const char str_model_sonyericsson_v640i[] __asm__("s_0831a7b4");
-extern const char str_model_sonyericsson_w550[] __asm__("s_0831a7d4");
-extern const char str_model_sonyericsson_w610i[] __asm__("s_0831a7f4");
-extern const char str_model_sonyericsson_w710i[] __asm__("s_0831a814");
-extern const char str_model_sonyericsson_w800[] __asm__("s_0831a414");
-extern const char str_model_sonyericsson_w810i[] __asm__("s_0831a834");
-extern const char str_model_sonyericsson_w850i[] __asm__("s_0831a854");
-extern const char str_model_sonyericsson_w880i[] __asm__("s_0831a594");
-extern const char str_model_sonyericsson_w890i[] __asm__("s_0831a874");
-extern const char str_model_sonyericsson_w900i[] __asm__("s_0831a434");
-extern const char str_model_sonyericsson_w910i[] __asm__("s_0831a894");
-extern const char str_model_sonyericsson_w950i[] __asm__("s_0831a8b4");
-extern const char str_model_sonyericsson_w960i[] __asm__("s_0831a8d4");
-extern const char str_model_sonyericsson_z520a[] __asm__("s_0831a554");
-extern const char str_model_sonyericsson_z600[] __asm__("s_0831a534");
-extern const char str_model_sonyericsson_z610i[] __asm__("s_0831a8f4");
-extern const char str_model_sonyericsson_z710i[] __asm__("s_0831a914");
-extern const char str_model_sonyericsson_z800[] __asm__("s_0831a934");
-extern const char str_model_undefined[] __asm__("s_08319df8");
-extern const char str_model_wavecom_mds[] __asm__("s_0831aa58");
-extern const char str_mutestate_off[] __asm__("s_08326178");
-extern const char str_mutestate_on[] __asm__("s_0832618c");
-extern const char str_mutestate_undefined[] __asm__("s_0832480c");
-extern const char str_name_list[] __asm__("s_0831e910");
-extern const char str_number_list[] __asm__("s_08318768");
-extern const char str_number_type_list[] __asm__("s_08318774");
-extern const char str_operatormode_auto[] __asm__("s_0831ec6c");
-extern const char str_operatormode_deregister[] __asm__("s_0831ec9c");
-extern const char str_operatormode_manu[] __asm__("s_0831ec84");
-extern const char str_operatormode_manu_auto[] __asm__("s_0831ecbc");
-extern const char str_operatormode_undefined[] __asm__("s_083211b0");
-extern const char str_operatorstate_available[] __asm__("s_08325ab0");
-extern const char str_operatorstate_forbidden[] __asm__("s_08325ad0");
-extern const char str_operatorstate_selected[] __asm__("s_08325a90");
-extern const char str_operatorstate_unknown[] __asm__("s_08325af0");
-extern const char str_pb_cat_car[] __asm__("s_083252e8");
-extern const char str_pb_cat_car_pref[] __asm__("s_08325630");
-extern const char str_pb_cat_cell[] __asm__("s_08325730");
-extern const char str_pb_cat_cell_car[] __asm__("s_08325544");
-extern const char str_pb_cat_cell_car_pref[] __asm__("s_0832568c");
-extern const char str_pb_cat_cell_pref[] __asm__("s_083255f0");
-extern const char str_pb_cat_country[] __asm__("s_08325374");
-extern const char str_pb_cat_extended_address[] __asm__("s_08325748");
-extern const char str_pb_cat_fax[] __asm__("s_083255ac");
-extern const char str_pb_cat_fax_pref[] __asm__("s_08325708");
-extern const char str_pb_cat_home[] __asm__("s_08325490");
-extern const char str_pb_cat_home_car[] __asm__("s_08325534");
-extern const char str_pb_cat_home_car_pref[] __asm__("s_08325640");
-extern const char str_pb_cat_home_cell[] __asm__("s_083254b8");
-extern const char str_pb_cat_home_cell_car[] __asm__("s_0832550c");
-extern const char str_pb_cat_home_cell_car_pref[] __asm__("s_08325670");
-extern const char str_pb_cat_home_cell_pref[] __asm__("s_083254e0");
-extern const char str_pb_cat_home_country[] __asm__("s_08325444");
-extern const char str_pb_cat_home_extended_address[] __asm__("s_08325354");
-extern const char str_pb_cat_home_fax[] __asm__("s_0832559c");
-extern const char str_pb_cat_home_fax_pref[] __asm__("s_083256c0");
-extern const char str_pb_cat_home_locality[] __asm__("s_083253b4");
-extern const char str_pb_cat_home_pager[] __asm__("s_08325564");
-extern const char str_pb_cat_home_pager_pref[] __asm__("s_083256f0");
-extern const char str_pb_cat_home_post_office_box[] __asm__("s_08325398");
-extern const char str_pb_cat_home_postal_code[] __asm__("s_083252f4");
-extern const char str_pb_cat_home_pref[] __asm__("s_083255dc");
-extern const char str_pb_cat_home_region[] __asm__("s_083253cc");
-extern const char str_pb_cat_home_street[] __asm__("s_08325760");
-extern const char str_pb_cat_locality[] __asm__("s_08325344");
-extern const char str_pb_cat_none[] __asm__("s_0832578c");
-extern const char str_pb_cat_organisation_name[] __asm__("s_0832549c");
-extern const char str_pb_cat_pager[] __asm__("s_08325554");
-extern const char str_pb_cat_pager_pref[] __asm__("s_08325604");
-extern const char str_pb_cat_post_office_box[] __asm__("s_0832531c");
-extern const char str_pb_cat_postal_code[] __asm__("s_08325384");
-extern const char str_pb_cat_pref[] __asm__("s_08325590");
-extern const char str_pb_cat_region[] __asm__("s_0832530c");
-extern const char str_pb_cat_sim[] __asm__("s_0832573c");
-extern const char str_pb_cat_street[] __asm__("s_08325334");
-extern const char str_pb_cat_undefined[] __asm__("s_08325798");
-extern const char str_pb_cat_work[] __asm__("s_08325484");
-extern const char str_pb_cat_work_car[] __asm__("s_08325524");
-extern const char str_pb_cat_work_car_pref[] __asm__("s_08325618");
-extern const char str_pb_cat_work_cell[] __asm__("s_083254cc");
-extern const char str_pb_cat_work_cell_car[] __asm__("s_08325578");
-extern const char str_pb_cat_work_cell_car_pref[] __asm__("s_083256a4");
-extern const char str_pb_cat_work_cell_pref[] __asm__("s_08325658");
-extern const char str_pb_cat_work_country[] __asm__("s_083253e0");
-extern const char str_pb_cat_work_extended_address[] __asm__("s_08325424");
-extern const char str_pb_cat_work_fax[] __asm__("s_083255b8");
-extern const char str_pb_cat_work_fax_pref[] __asm__("s_08325718");
-extern const char str_pb_cat_work_locality[] __asm__("s_08325774");
-extern const char str_pb_cat_work_pager[] __asm__("s_083254f8");
-extern const char str_pb_cat_work_pager_pref[] __asm__("s_083256d8");
-extern const char str_pb_cat_work_post_office_box[] __asm__("s_08325408");
-extern const char str_pb_cat_work_postal_code[] __asm__("s_0832546c");
-extern const char str_pb_cat_work_pref[] __asm__("s_083255c8");
-extern const char str_pb_cat_work_region[] __asm__("s_08325458");
-extern const char str_pb_cat_work_street[] __asm__("s_083253f4");
-extern const char str_pb_type_ap[] __asm__("s_083251d8");
-extern const char str_pb_type_dc[] __asm__("s_08325178");
-extern const char str_pb_type_en[] __asm__("s_083251c0");
-extern const char str_pb_type_fd[] __asm__("s_083251b4");
-extern const char str_pb_type_ld[] __asm__("s_0832516c");
-extern const char str_pb_type_mc[] __asm__("s_08325184");
-extern const char str_pb_type_me[] __asm__("s_08325160");
-extern const char str_pb_type_mt[] __asm__("s_0832519c");
-extern const char str_pb_type_on[] __asm__("s_083251a8");
-extern const char str_pb_type_rc[] __asm__("s_08325190");
-extern const char str_pb_type_sm[] __asm__("s_08325154");
-extern const char str_pb_type_ta[] __asm__("s_083251cc");
-extern const char str_pdu[] __asm__("s_0832465c");
-extern const char str_phonebook_list[] __asm__("s_083241e4");
-extern const char str_powerstate_error[] __asm__("s_083264bc");
-extern const char str_powerstate_off[] __asm__("s_08326470");
-extern const char str_powerstate_on[] __asm__("s_083264a8");
-extern const char str_powerstate_switching_off[] __asm__("s_08326450");
-extern const char str_powerstate_switching_on[] __asm__("s_08326488");
-extern const char str_powerstate_undefined[] __asm__("s_0831ce64");
-extern const char str_read_error_none[] __asm__("s_08326d98");
-extern const char str_reason_unknown[] __asm__("s_08319278");
-extern const char str_regstate_denied[] __asm__("s_083263b8");
-extern const char str_regstate_home[] __asm__("s_08326388");
-extern const char str_regstate_not_registered[] __asm__("s_08326368");
-extern const char str_regstate_operator_denied[] __asm__("s_083263e8");
-extern const char str_regstate_roaming[] __asm__("s_083263d0");
-extern const char str_regstate_searching[] __asm__("s_0832639c");
-extern const char str_regstate_unknown[] __asm__("s_0831d940");
-extern const char str_relcs_ext_call_barring_active[] __asm__("s_08326af8");
-extern const char str_relcs_ext_call_rejected[] __asm__("s_08326b40");
-extern const char str_relcs_ext_network_failure[] __asm__("s_08326ad8");
-extern const char str_relcs_ext_no_line[] __asm__("s_08326a3c");
-extern const char str_relcs_ext_normal[] __asm__("s_08326a24");
-extern const char str_relcs_ext_number_busy[] __asm__("s_08326a70");
-extern const char str_relcs_ext_number_changed[] __asm__("s_08326b60");
-extern const char str_relcs_ext_number_invalid_incomplete[] __asm__("s_08326b80");
-extern const char str_relcs_ext_number_not_assigned[] __asm__("s_08326a8c");
-extern const char str_relcs_ext_number_not_reachable[] __asm__("s_08326ab0");
-extern const char str_relcs_ext_service_not_available[] __asm__("s_08326bac");
-extern const char str_relcs_ext_system_busy[] __asm__("s_08326a54");
-extern const char str_relcs_ext_unknown[] __asm__("s_08324d9c");
-extern const char str_relcs_ext_user_not_responding[] __asm__("s_08326b1c");
-extern const char str_result[] __asm__("s_08318674");
-extern const char str_result_ok[] __asm__("s_08318f6c");
-extern const char str_revision[] __asm__("s_083242cc");
-extern const char str_service_list[] __asm__("s_0831e4c0");
-extern const char str_short_name_list[] __asm__("s_0831e91c");
-extern const char str_sim_id[] __asm__("s_0831fd10");
-extern const char str_simap_result_err_active[] __asm__("s_0832584c");
-extern const char str_simap_result_err_busy[] __asm__("s_083257d0");
-extern const char str_simap_result_err_idbusy[] __asm__("s_0832582c");
-extern const char str_simap_result_err_nomux[] __asm__("s_083257ec");
-extern const char str_simap_result_err_parameter[] __asm__("s_0832586c");
-extern const char str_simap_result_err_unspecified[] __asm__("s_08324318");
-extern const char str_simap_result_err_wrongmux[] __asm__("s_0832580c");
-extern const char str_simap_result_ok[] __asm__("s_083257b8");
-extern const char str_simstate_error[] __asm__("s_08326688");
-extern const char str_simstate_inserted[] __asm__("s_08326670");
-extern const char str_simstate_no_sim[] __asm__("s_08326658");
-extern const char str_simstate_ready[] __asm__("s_083266a0");
-extern const char str_simstate_undefined[] __asm__("s_08324b24");
-extern const char str_sms_memstate_free[] __asm__("s_083264d4");
-extern const char str_sms_memstate_full[] __asm__("s_083264ec");
-extern const char str_sms_memstate_overflow[] __asm__("s_08326504");
-extern const char str_sms_memstate_undefined[] __asm__("s_0831d0f4");
-extern const char str_sms_storage_bm[] __asm__("s_0831f3ac");
-extern const char str_sms_storage_me[] __asm__("s_0831f37c");
-extern const char str_sms_storage_mt[] __asm__("s_0831f394");
-extern const char str_sms_storage_sm[] __asm__("s_0831f364");
-extern const char str_sms_storage_sr[] __asm__("s_0831f3dc");
-extern const char str_sms_storage_ta[] __asm__("s_0831f3c4");
-extern const char str_smsstatus_received_read[] __asm__("s_08325cf4");
-extern const char str_smsstatus_received_unread[] __asm__("s_083208ec");
-extern const char str_smsstatus_stored_sent[] __asm__("s_08325d14");
-extern const char str_smsstatus_stored_unsent[] __asm__("s_08325d30");
-extern const char str_state_list[] __asm__("s_0831e8f8");
-extern const char str_storage_list_rd[] __asm__("s_0831f0d4");
-extern const char str_storage_list_rx[] __asm__("s_0831f138");
-extern const char str_storage_list_wr[] __asm__("s_0831f128");
-extern const char str_tempstate_alert_high[] __asm__("s_08326848");
-extern const char str_tempstate_alert_low[] __asm__("s_0832682c");
-extern const char str_tempstate_normal[] __asm__("s_083267d8");
-extern const char str_tempstate_undefined[] __asm__("s_08324c9c");
-extern const char str_tempstate_warning_high[] __asm__("s_0832680c");
-extern const char str_tempstate_warning_low[] __asm__("s_083267f0");
-extern const char str_vendor[] __asm__("s_08319b6c");
-extern const char str_vendor_apple[] __asm__("s_08319d88");
-extern const char str_vendor_hb[] __asm__("s_08319d9c");
-extern const char str_vendor_motorola[] __asm__("s_08319d00");
-extern const char str_vendor_nokia[] __asm__("s_08319cec");
-extern const char str_vendor_peiker[] __asm__("s_08319d74");
-extern const char str_vendor_rim[] __asm__("s_08319d34");
-extern const char str_vendor_samsung[] __asm__("s_08319dac");
-extern const char str_vendor_sharp[] __asm__("s_08319d48");
-extern const char str_vendor_siemens[] __asm__("s_08319cd4");
-extern const char str_vendor_sonyericsson[] __asm__("s_08319d18");
-extern const char str_vendor_undefined[] __asm__("s_08319cbc");
-extern const char str_vendor_wavecom[] __asm__("s_08319d5c");
-extern const char str_version_1_1_3[] __asm__("s_0831ab78");
-extern const char str_version_ccap[] __asm__("s_0831ab50");
-extern const char str_version_clcc[] __asm__("s_0831ab3c");
-extern const char str_version_hfp15[] __asm__("s_0831ab64");
-extern const char str_version_undefined[] __asm__("s_0831ab24");
-extern const char str_write_error_none[] __asm__("s_08326da8");
-extern const char str_no_center[] __asm__("s_0830d8e4");
-
 static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *resp, struct GcfMsg *gcf)
 {
     int ret = 0;
     const char *mobileStandard = 0;
-    const char *result = str_result_ok;
+    const char *result = "PHONE_RESULT_OK";
     void *phonebookList = 0;
     void *indexList = 0;
     void *numberList = 0;
@@ -758,13 +332,13 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
     if (p == 0)
         ret = 1;
     else if (resp == 0) {
-        CDispatcher_SendError2Router(p->owner, msg_ok_invalid_parameter);
+        CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): invalid parameter.");
         ret = 1;
     } else {
         switch (resp->type) {
         case 10:
-            if (sPhone_SendDialResp(p, gcf, resp->u.value, str_reason_unknown, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendDialResp);
+            if (sPhone_SendDialResp(p, gcf, resp->u.value, "PHONE_REASON_UNKNOWN", result) != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendDialResp() failed.");
                 ret = 1;
             }
             if (p->dtmfActive != 0)
@@ -775,783 +349,792 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
         case 17:
             switch (resp->u.v[0]) {
             case 1:
-                name = str_vendor_siemens;
+                name = "PHONE_VENDOR_SIEMENS";
                 switch (resp->u.v[1]) {
                 case 2:
-                    model = str_model_siemens_ac75;
+                    model = "PHONE_MODEL_SIEMENS_AC75";
                     break;
                 case 3:
-                    model = str_model_siemens_s55;
+                    model = "PHONE_MODEL_SIEMENS_S55";
                     break;
                 case 4:
-                    model = str_model_siemens_s56;
+                    model = "PHONE_MODEL_SIEMENS_S56";
                     break;
                 case 5:
-                    model = str_model_siemens_s65;
+                    model = "PHONE_MODEL_SIEMENS_S65";
                     break;
                 case 7:
-                    model = str_model_siemens_sk65;
+                    model = "PHONE_MODEL_SIEMENS_SK65";
                     break;
                 case 8:
-                    model = str_model_siemens_sp65;
+                    model = "PHONE_MODEL_SIEMENS_SP65";
                     break;
                 case 6:
-                    model = str_model_siemens_s75;
+                    model = "PHONE_MODEL_SIEMENS_S75";
                     break;
                 case 11:
-                    model = str_model_siemens_m75;
+                    model = "PHONE_MODEL_SIEMENS_M75";
                     break;
                 case 9:
-                    model = str_model_siemens_cx75;
+                    model = "PHONE_MODEL_SIEMENS_CX75";
                     break;
                 case 10:
-                    model = str_model_siemens_sl75;
+                    model = "PHONE_MODEL_SIEMENS_SL75";
                     break;
                 case 12:
-                    model = str_model_siemens_sxg75;
+                    model = "PHONE_MODEL_SIEMENS_SXG75";
                     break;
                 case 13:
-                    model = str_model_siemens_ef81;
+                    model = "PHONE_MODEL_SIEMENS_EF81";
                     break;
                 case 14:
-                    model = str_model_siemens_el71;
+                    model = "PHONE_MODEL_SIEMENS_EL71";
                     break;
                 case 15:
-                    model = str_model_siemens_s68;
+                    model = "PHONE_MODEL_SIEMENS_S68";
                     break;
                 default:
-                    model = str_model_undefined;
+                    model = "PHONE_MODEL_UNDEFINED";
                     break;
                 }
                 break;
             case 2:
-                name = str_vendor_nokia;
+                name = "PHONE_VENDOR_NOKIA";
                 switch (resp->u.v[1]) {
                 case 1:
-                    model = str_model_nokia_3230;
+                    model = "PHONE_MODEL_NOKIA_3230";
                     break;
                 case 2:
-                    model = str_model_nokia_3650;
+                    model = "PHONE_MODEL_NOKIA_3650";
                     break;
                 case 3:
-                    model = str_model_nokia_6021;
+                    model = "PHONE_MODEL_NOKIA_6021";
                     break;
                 case 4:
-                    model = str_model_nokia_6230i;
+                    model = "PHONE_MODEL_NOKIA_6230i";
                     break;
                 case 5:
-                    model = str_model_nokia_6230;
+                    model = "PHONE_MODEL_NOKIA_6230";
                     break;
                 case 6:
-                    model = str_model_nokia_6233;
+                    model = "PHONE_MODEL_NOKIA_6233";
                     break;
                 case 7:
-                    model = str_model_nokia_6260;
+                    model = "PHONE_MODEL_NOKIA_6260";
                     break;
                 case 8:
-                    model = str_model_nokia_6265i;
+                    model = "PHONE_MODEL_NOKIA_6265i";
                     break;
                 case 9:
-                    model = str_model_nokia_6310i;
+                    model = "PHONE_MODEL_NOKIA_6310i";
                     break;
                 case 10:
-                    model = str_model_nokia_6310;
+                    model = "PHONE_MODEL_NOKIA_6310";
                     break;
                 case 11:
-                    model = str_model_nokia_6600;
+                    model = "PHONE_MODEL_NOKIA_6600";
                     break;
                 case 12:
-                    model = str_model_nokia_6630;
+                    model = "PHONE_MODEL_NOKIA_6630";
                     break;
                 case 13:
-                    model = str_model_nokia_6650;
+                    model = "PHONE_MODEL_NOKIA_6650";
                     break;
                 case 14:
-                    model = str_model_nokia_6680;
+                    model = "PHONE_MODEL_NOKIA_6680";
                     break;
                 case 15:
-                    model = str_model_nokia_6682;
+                    model = "PHONE_MODEL_NOKIA_6682";
                     break;
                 case 16:
-                    model = str_model_nokia_6810;
+                    model = "PHONE_MODEL_NOKIA_6810";
                     break;
                 case 17:
-                    model = str_model_nokia_6820;
+                    model = "PHONE_MODEL_NOKIA_6820";
                     break;
                 case 18:
-                    model = str_model_nokia_6822;
+                    model = "PHONE_MODEL_NOKIA_6822";
                     break;
                 case 19:
-                    model = str_model_nokia_7600;
+                    model = "PHONE_MODEL_NOKIA_7600";
                     break;
                 case 20:
-                    model = str_model_nokia_7610;
+                    model = "PHONE_MODEL_NOKIA_7610";
                     break;
                 case 21:
-                    model = str_model_nokia_8801;
+                    model = "PHONE_MODEL_NOKIA_8801";
                     break;
                 case 22:
-                    model = str_model_nokia_8910i;
+                    model = "PHONE_MODEL_NOKIA_8910i";
                     break;
                 case 23:
-                    model = str_model_nokia_9300;
+                    model = "PHONE_MODEL_NOKIA_9300";
                     break;
                 case 24:
-                    model = str_model_nokia_9500;
+                    model = "PHONE_MODEL_NOKIA_9500";
                     break;
                 default:
-                    model = str_model_undefined;
+                    model = "PHONE_MODEL_UNDEFINED";
                     break;
                 }
                 break;
             case 3:
-                name = str_vendor_motorola;
+                name = "PHONE_VENDOR_MOTOROLA";
                 switch (resp->u.v[1]) {
                 case 1:
-                    model = str_model_motorola_v600;
+                    model = "PHONE_MODEL_MOTOROLA_V600";
                     break;
                 case 2:
-                    model = str_model_motorola_v635;
+                    model = "PHONE_MODEL_MOTOROLA_V635";
                     break;
                 case 3:
-                    model = str_model_motorola_v525m;
+                    model = "PHONE_MODEL_MOTOROLA_V525M";
                     break;
                 case 4:
-                    model = str_model_motorola_e550;
+                    model = "PHONE_MODEL_MOTOROLA_E550";
                     break;
                 case 5:
-                    model = str_model_motorola_e815;
+                    model = "PHONE_MODEL_MOTOROLA_E815";
                     break;
                 case 6:
-                    model = str_model_motorola_e1000;
+                    model = "PHONE_MODEL_MOTOROLA_E1000";
                     break;
                 case 7:
-                    model = str_model_motorola_e1rokr;
+                    model = "PHONE_MODEL_MOTOROLA_E1ROKR";
                     break;
                 case 8:
-                    model = str_model_motorola_k1m;
+                    model = "PHONE_MODEL_MOTOROLA_K1M";
                     break;
                 case 9:
-                    model = str_model_motorola_l6;
+                    model = "PHONE_MODEL_MOTOROLA_L6";
                     break;
                 case 10:
-                    model = str_model_motorola_l7;
+                    model = "PHONE_MODEL_MOTOROLA_L7";
                     break;
                 case 12:
-                    model = str_model_motorola_q;
+                    model = "PHONE_MODEL_MOTOROLA_Q";
                     break;
                 case 11:
-                    model = str_model_motorola_u6;
+                    model = "PHONE_MODEL_MOTOROLA_U6";
                     break;
                 case 13:
-                    model = str_model_motorola_v3;
+                    model = "PHONE_MODEL_MOTOROLA_V3";
                     break;
                 case 14:
-                    model = str_model_motorola_v3c;
+                    model = "PHONE_MODEL_MOTOROLA_V3C";
                     break;
                 case 15:
-                    model = str_model_motorola_v3m;
+                    model = "PHONE_MODEL_MOTOROLA_V3M";
                     break;
                 case 16:
-                    model = str_model_motorola_v3x;
+                    model = "PHONE_MODEL_MOTOROLA_V3X";
                     break;
                 case 20:
-                    model = str_model_motorola_v360;
+                    model = "PHONE_MODEL_MOTOROLA_V360";
                     break;
                 case 17:
-                    model = str_model_motorola_v500;
+                    model = "PHONE_MODEL_MOTOROLA_V500";
                     break;
                 case 18:
-                    model = str_model_motorola_v551;
+                    model = "PHONE_MODEL_MOTOROLA_V551";
                     break;
                 case 19:
-                    model = str_model_motorola_v557;
+                    model = "PHONE_MODEL_MOTOROLA_V557";
                     break;
                 case 22:
-                    model = str_model_motorola_m702is;
+                    model = "PHONE_MODEL_MOTOROLA_M702IS";
                     break;
                 case 21:
-                    model = str_model_motorola_m702ig;
+                    model = "PHONE_MODEL_MOTOROLA_M702IG";
                     break;
                 default:
-                    model = str_model_undefined;
+                    model = "PHONE_MODEL_UNDEFINED";
                     break;
                 }
                 break;
             case 4:
-                name = str_vendor_sonyericsson;
+                name = "PHONE_VENDOR_SONYERICSSON";
                 switch (resp->u.v[1]) {
                 case 1:
-                    model = str_model_sonyericsson_w800;
+                    model = "PHONE_MODEL_SONYERICSSON_W800";
                     break;
                 case 2:
-                    model = str_model_sonyericsson_w900i;
+                    model = "PHONE_MODEL_SONYERICSSON_W900I";
                     break;
                 case 3:
-                    model = str_model_sonyericsson_k750i;
+                    model = "PHONE_MODEL_SONYERICSSON_K750I";
                     break;
                 case 4:
-                    model = str_model_sonyericsson_k700i;
+                    model = "PHONE_MODEL_SONYERICSSON_K700I";
                     break;
                 case 5:
-                    model = str_model_sonyericsson_k510a;
+                    model = "PHONE_MODEL_SONYERICSSON_K510A";
                     break;
                 case 6:
-                    model = str_model_sonyericsson_s700i;
+                    model = "PHONE_MODEL_SONYERICSSON_S700I";
                     break;
                 case 7:
-                    model = str_model_sonyericsson_t610;
+                    model = "PHONE_MODEL_SONYERICSSON_T610";
                     break;
                 case 8:
-                    model = str_model_sonyericsson_t628;
+                    model = "PHONE_MODEL_SONYERICSSON_T628";
                     break;
                 case 9:
-                    model = str_model_sonyericsson_t630;
+                    model = "PHONE_MODEL_SONYERICSSON_T630";
                     break;
                 case 10:
-                    model = str_model_sonyericsson_z600;
+                    model = "PHONE_MODEL_SONYERICSSON_Z600";
                     break;
                 case 11:
-                    model = str_model_sonyericsson_z520a;
+                    model = "PHONE_MODEL_SONYERICSSON_Z520A";
                     break;
                 case 12:
-                    model = str_model_sonyericsson_m600i;
+                    model = "PHONE_MODEL_SONYERICSSON_M600I";
                     break;
                 case 13:
-                    model = str_model_sonyericsson_w880i;
+                    model = "PHONE_MODEL_SONYERICSSON_W880I";
                     break;
                 case 14:
-                    model = str_model_sonyericsson_d750i;
+                    model = "PHONE_MODEL_SONYERICSSON_D750I";
                     break;
                 case 15:
-                    model = str_model_sonyericsson_g700;
+                    model = "PHONE_MODEL_SONYERICSSON_G700";
                     break;
                 case 16:
-                    model = str_model_sonyericsson_g900;
+                    model = "PHONE_MODEL_SONYERICSSON_G900";
                     break;
                 case 17:
-                    model = str_model_sonyericsson_k510i;
+                    model = "PHONE_MODEL_SONYERICSSON_K510I";
                     break;
                 case 18:
-                    model = str_model_sonyericsson_k550i;
+                    model = "PHONE_MODEL_SONYERICSSON_K550I";
                     break;
                 case 19:
-                    model = str_model_sonyericsson_k600i;
+                    model = "PHONE_MODEL_SONYERICSSON_K600I";
                     break;
                 case 20:
-                    model = str_model_sonyericsson_k610i;
+                    model = "PHONE_MODEL_SONYERICSSON_K610I";
                     break;
                 case 21:
-                    model = str_model_sonyericsson_k660i;
+                    model = "PHONE_MODEL_SONYERICSSON_K660I";
                     break;
                 case 22:
-                    model = str_model_sonyericsson_k800i;
+                    model = "PHONE_MODEL_SONYERICSSON_K800I";
                     break;
                 case 23:
-                    model = str_model_sonyericsson_k810i;
+                    model = "PHONE_MODEL_SONYERICSSON_K810I";
                     break;
                 case 24:
-                    model = str_model_sonyericsson_k850i;
+                    model = "PHONE_MODEL_SONYERICSSON_K850I";
                     break;
                 case 25:
-                    model = str_model_sonyericsson_p1i;
+                    model = "PHONE_MODEL_SONYERICSSON_P1I";
                     break;
                 case 26:
-                    model = str_model_sonyericsson_p990i;
+                    model = "PHONE_MODEL_SONYERICSSON_P990I";
                     break;
                 case 27:
-                    model = str_model_sonyericsson_s500i;
+                    model = "PHONE_MODEL_SONYERICSSON_S500I";
                     break;
                 case 28:
-                    model = str_model_sonyericsson_t616;
+                    model = "PHONE_MODEL_SONYERICSSON_T616";
                     break;
                 case 29:
-                    model = str_model_sonyericsson_t637;
+                    model = "PHONE_MODEL_SONYERICSSON_T637";
                     break;
                 case 30:
-                    model = str_model_sonyericsson_v640i;
+                    model = "PHONE_MODEL_SONYERICSSON_V640I";
                     break;
                 case 31:
-                    model = str_model_sonyericsson_w550;
+                    model = "PHONE_MODEL_SONYERICSSON_W550";
                     break;
                 case 32:
-                    model = str_model_sonyericsson_w610i;
+                    model = "PHONE_MODEL_SONYERICSSON_W610I";
                     break;
                 case 33:
-                    model = str_model_sonyericsson_w710i;
+                    model = "PHONE_MODEL_SONYERICSSON_W710I";
                     break;
                 case 34:
-                    model = str_model_sonyericsson_w810i;
+                    model = "PHONE_MODEL_SONYERICSSON_W810I";
                     break;
                 case 35:
-                    model = str_model_sonyericsson_w850i;
+                    model = "PHONE_MODEL_SONYERICSSON_W850I";
                     break;
                 case 36:
-                    model = str_model_sonyericsson_w890i;
+                    model = "PHONE_MODEL_SONYERICSSON_W890I";
                     break;
                 case 37:
-                    model = str_model_sonyericsson_w910i;
+                    model = "PHONE_MODEL_SONYERICSSON_W910I";
                     break;
                 case 38:
-                    model = str_model_sonyericsson_w950i;
+                    model = "PHONE_MODEL_SONYERICSSON_W950I";
                     break;
                 case 39:
-                    model = str_model_sonyericsson_w960i;
+                    model = "PHONE_MODEL_SONYERICSSON_W960I";
                     break;
                 case 40:
-                    model = str_model_sonyericsson_z610i;
+                    model = "PHONE_MODEL_SONYERICSSON_Z610I";
                     break;
                 case 41:
-                    model = str_model_sonyericsson_z710i;
+                    model = "PHONE_MODEL_SONYERICSSON_Z710I";
                     break;
                 case 42:
-                    model = str_model_sonyericsson_z800;
+                    model = "PHONE_MODEL_SONYERICSSON_Z800";
                     break;
                 default:
-                    model = str_model_undefined;
+                    model = "PHONE_MODEL_UNDEFINED";
                     break;
                 }
                 break;
             case 5:
-                name = str_vendor_rim;
+                name = "PHONE_VENDOR_RIM";
                 switch (resp->u.v[1]) {
                 case 1:
-                    model = str_model_rim_bb8700;
+                    model = "PHONE_MODEL_RIM_BB8700";
                     break;
                 case 2:
-                    model = str_model_rim_bb8100;
+                    model = "PHONE_MODEL_RIM_BB8100";
                     break;
                 case 3:
-                    model = str_model_rim_bb7290;
+                    model = "PHONE_MODEL_RIM_BB7290";
                     break;
                 case 4:
-                    model = str_model_rim_bb7250;
+                    model = "PHONE_MODEL_RIM_BB7250";
                     break;
                 case 5:
-                    model = str_model_rim_bb7130e;
+                    model = "PHONE_MODEL_RIM_BB7130E";
                     break;
                 case 6:
-                    model = str_model_rim_bb7100;
+                    model = "PHONE_MODEL_RIM_BB7100";
                     break;
                 case 7:
-                    model = str_model_rim_bb8800;
+                    model = "PHONE_MODEL_RIM_BB8800";
                     break;
                 case 8:
-                    model = str_model_rim_bbx;
+                    model = "PHONE_MODEL_RIM_BBx";
                     break;
                 default:
-                    model = str_model_undefined;
+                    model = "PHONE_MODEL_UNDEFINED";
                     break;
                 }
                 break;
             case 6:
-                name = str_vendor_sharp;
+                name = "PHONE_VENDOR_SHARP";
                 switch (resp->u.v[1]) {
                 case 1:
-                    model = str_model_sharp_804sh;
+                    model = "PHONE_MODEL_SHARP_804SH";
                     break;
                 case 2:
-                    model = str_model_sharp_904sh;
+                    model = "PHONE_MODEL_SHARP_904SH";
                     break;
                 case 3:
-                    model = str_model_sharp_905sh;
+                    model = "PHONE_MODEL_SHARP_905SH";
                     break;
                 default:
-                    model = str_model_undefined;
+                    model = "PHONE_MODEL_UNDEFINED";
                     break;
                 }
                 break;
             case 7:
-                name = str_vendor_wavecom;
+                name = "PHONE_VENDOR_WAVECOM";
                 switch (resp->u.v[1]) {
                 case 1:
-                    model = str_model_wavecom_mds;
+                    model = "PHONE_MODEL_WAVECOM_MDS";
                     break;
                 default:
-                    model = str_model_undefined;
+                    model = "PHONE_MODEL_UNDEFINED";
                     break;
                 }
                 break;
             case 8:
-                name = str_vendor_peiker;
+                name = "PHONE_VENDOR_PEIKER";
                 switch (resp->u.v[1]) {
                 case 1:
-                    model = str_model_peiker_psc;
+                    model = "PHONE_MODEL_PEIKER_PSC";
                     break;
                 case 2:
-                    model = str_model_peiker_sia;
+                    model = "PHONE_MODEL_PEIKER_SIA";
                     break;
                 default:
-                    model = str_model_undefined;
+                    model = "PHONE_MODEL_UNDEFINED";
                     break;
                 }
                 break;
             case 9:
-                name = str_vendor_apple;
+                name = "PHONE_VENDOR_APPLE";
                 switch (resp->u.v[1]) {
                 case 1:
-                    model = str_model_apple_iphone;
+                    model = "PHONE_MODEL_APPLE_IPHONE";
                     break;
                 default:
-                    model = str_model_undefined;
+                    model = "PHONE_MODEL_UNDEFINED";
                     break;
                 }
                 break;
             case 10:
-                name = str_vendor_hb;
+                name = "PHONE_VENDOR_HB";
                 switch (resp->u.v[1]) {
                 case 4:
-                    model = str_model_hb_ecall;
+                    model = "PHONE_MODEL_HB_ECALL";
                     break;
                 default:
-                    model = str_model_undefined;
+                    model = "PHONE_MODEL_UNDEFINED";
                     break;
                 }
                 break;
             case 11:
-                name = str_vendor_samsung;
+                name = "PHONE_VENDOR_SAMSUNG";
                 switch (resp->u.v[1]) {
                 case 1:
-                    model = str_model_samsung_u700;
+                    model = "PHONE_MODEL_SAMSUNG_U700";
                     break;
                 default:
-                    model = str_model_undefined;
+                    model = "PHONE_MODEL_UNDEFINED";
                     break;
                 }
                 break;
             default:
-                name = str_vendor_undefined;
-                model = str_model_undefined;
+                name = "PHONE_VENDOR_UNDEFINED";
+                model = "PHONE_MODEL_UNDEFINED";
                 break;
             }
             switch (resp->u.v[2]) {
             case 0:
-                modelVersion = str_version_undefined;
+                modelVersion = "PHONE_VERSION_UNDEFINED";
                 break;
             case 1:
-                modelVersion = str_version_clcc;
+                modelVersion = "PHONE_VERSION_CLCC";
                 break;
             case 2:
-                modelVersion = str_version_ccap;
+                modelVersion = "PHONE_VERSION_CCAP";
                 break;
             case 3:
-                modelVersion = str_version_hfp15;
+                modelVersion = "PHONE_VERSION_HFP15";
                 break;
             case 4:
-                modelVersion = str_version_1_1_3;
+                modelVersion = "PHONE_VERSION_1_1_3";
                 break;
             default:
-                modelVersion = str_version_undefined;
+                modelVersion = "PHONE_VERSION_UNDEFINED";
                 break;
             }
             if (sPhone_SendIdentifyModelResp(p, gcf, name, model, modelVersion, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendIdentifyModelResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendIdentifyModelResp() failed.");
                 ret = 1;
             }
             break;
         case 21:
             if (sPhone_SendGetPINCountResp(p, gcf, resp->u.count, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetPINCountResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendGetPINCountResp() failed.");
                 ret = 1;
             }
             break;
         case 20:
             if (sPhone_SendGetTemperatureResp(p, gcf, resp->u.temperature, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetTemperatureResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendGetTemperatureResp() failed.");
                 ret = 1;
             }
             break;
         case 43:
-            if (GCFStruct_InitListFV(&phonebookList, str_phonebook_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            if (GCFStruct_InitListFV(&phonebookList, "phonebook_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
             } else {
                 for (i = 0; i < 12; i++) {
                     if ((resp->u.count >> i) & 1) {
                         switch (i) {
                         case 0:
-                            name = str_pb_type_sm;
+                            name = "PB_TYPE_SM";
                             break;
                         case 1:
-                            name = str_pb_type_me;
+                            name = "PB_TYPE_ME";
                             break;
                         case 2:
-                            name = str_pb_type_ld;
+                            name = "PB_TYPE_LD";
                             break;
                         case 3:
-                            name = str_pb_type_dc;
+                            name = "PB_TYPE_DC";
                             break;
                         case 4:
-                            name = str_pb_type_mc;
+                            name = "PB_TYPE_MC";
                             break;
                         case 5:
-                            name = str_pb_type_rc;
+                            name = "PB_TYPE_RC";
                             break;
                         case 6:
-                            name = str_pb_type_mt;
+                            name = "PB_TYPE_MT";
                             break;
                         case 7:
-                            name = str_pb_type_on;
+                            name = "PB_TYPE_ON";
                             break;
                         case 8:
-                            name = str_pb_type_fd;
+                            name = "PB_TYPE_FD";
                             break;
                         case 9:
-                            name = str_pb_type_en;
+                            name = "PB_TYPE_EN";
                             break;
                         case 10:
-                            name = str_pb_type_ta;
+                            name = "PB_TYPE_TA";
                             break;
                         case 11:
-                            name = str_pb_type_ap;
+                            name = "PB_TYPE_AP";
                             break;
                         default:
-                            name = str_pb_type_sm;
+                            name = "PB_TYPE_SM";
                             break;
                         }
                         if (GCFStruct_AppendIdentListFV(phonebookList, name) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendIdentListFV);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ProcessResponseOK(): GCFStruct_AppendIdentListFV() failed.");
                             ret = 1;
                         }
                     }
                 }
                 if (sPhone_SendGetPhonebooksResp(p, gcf, phonebookList, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                     GCFStruct_FreeFV(phonebookList);
                     ret = 1;
                 }
             }
             break;
         case 41:
-            if (GCFStruct_InitListFV(&indexList, str_index_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            if (GCFStruct_InitListFV(&indexList, "index_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
-            } else if (GCFStruct_InitListFV(&numberList, str_number_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            } else if (GCFStruct_InitListFV(&numberList, "number_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
-            } else if (GCFStruct_InitListFV(&numberTypeList, str_number_type_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            } else if (GCFStruct_InitListFV(&numberTypeList, "number_type_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
-            } else if (GCFStruct_InitListFV(&categoryList, str_category_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            } else if (GCFStruct_InitListFV(&categoryList, "category_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
-            } else if (GCFStruct_InitListFV(&nameList, str_name_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            } else if (GCFStruct_InitListFV(&nameList, "name_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
             } else {
                 for (i = 0; (i < resp->u.count) & !ret; i++) {
                     if (GCFStruct_AppendIntListFV(indexList, resp->d.list.entries[i].index) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendIntListFV);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessResponseOK(): GCFStruct_AppendIntListFV() failed.");
                         ret = 1;
                     } else if (GCFStruct_AppendStringListFV(numberList, resp->d.list.entries[i].number) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendStringListFV);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessResponseOK(): GCFStruct_AppendStringListFV() failed.");
                         ret = 1;
                     } else if (GCFStruct_AppendIntListFV(numberTypeList, resp->d.list.entries[i].numberType) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendIntListFV);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessResponseOK(): GCFStruct_AppendIntListFV() failed.");
                         ret = 1;
                     } else if (GCFStruct_AppendStringListFV(nameList, resp->d.list.entries[i].name) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendStringListFV);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessResponseOK(): GCFStruct_AppendStringListFV() failed.");
                         ret = 1;
                     } else {
                         len = 0;
                         switch (resp->d.list.entries[i].category) {
                         case 0:
                             if (resp->d.data[0] == 0) {
-                                name = str_pb_cat_sim;
+                                name = "PB_CAT_SIM";
                                 break;
                             }
-                            name = str_pb_cat_undefined;
+                            name = "PB_CAT_UNDEFINED";
                             break;
                         case 8:
-                            name = str_pb_cat_sim;
+                            name = "PB_CAT_SIM";
                             break;
                         case 32:
-                            name = str_pb_cat_post_office_box;
+                            name = "PB_CAT_POST_OFFICE_BOX";
                             break;
                         case 33:
-                            name = str_pb_cat_extended_address;
+                            name = "PB_CAT_EXTENDED_ADDRESS";
                             break;
                         case 34:
-                            name = str_pb_cat_street;
+                            name = "PB_CAT_STREET";
                             break;
                         case 35:
-                            name = str_pb_cat_locality;
+                            name = "PB_CAT_LOCALITY";
                             break;
                         case 36:
-                            name = str_pb_cat_region;
+                            name = "PB_CAT_REGION";
                             break;
                         case 37:
-                            name = str_pb_cat_postal_code;
+                            name = "PB_CAT_POSTAL_CODE";
                             break;
                         case 38:
-                            name = str_pb_cat_country;
+                            name = "PB_CAT_COUNTRY";
                             break;
                         case 40:
-                            name = str_pb_cat_home_post_office_box;
+                            name = "PB_CAT_HOME_POST_OFFICE_BOX";
                             break;
                         case 41:
-                            name = str_pb_cat_home_extended_address;
+                            name = "PB_CAT_HOME_EXTENDED_ADDRESS";
                             break;
                         case 42:
-                            name = str_pb_cat_home_street;
+                            name = "PB_CAT_HOME_STREET";
                             break;
                         case 43:
-                            name = str_pb_cat_home_locality;
+                            name = "PB_CAT_HOME_LOCALITY";
                             break;
                         case 44:
-                            name = str_pb_cat_home_region;
+                            name = "PB_CAT_HOME_REGION";
                             break;
                         case 45:
-                            name = str_pb_cat_home_postal_code;
+                            name = "PB_CAT_HOME_POSTAL_CODE";
                             break;
                         case 46:
-                            name = str_pb_cat_home_country;
+                            name = "PB_CAT_HOME_COUNTRY";
                             break;
                         case 48:
-                            name = str_pb_cat_work_post_office_box;
+                            name = "PB_CAT_WORK_POST_OFFICE_BOX";
                             break;
                         case 49:
-                            name = str_pb_cat_work_extended_address;
+                            name = "PB_CAT_WORK_EXTENDED_ADDRESS";
                             break;
                         case 50:
-                            name = str_pb_cat_work_street;
+                            name = "PB_CAT_WORK_STREET";
                             break;
                         case 51:
-                            name = str_pb_cat_work_locality;
+                            name = "PB_CAT_WORK_LOCALITY";
                             break;
                         case 52:
-                            name = str_pb_cat_work_region;
+                            name = "PB_CAT_WORK_REGION";
                             break;
                         case 53:
-                            name = str_pb_cat_work_postal_code;
+                            name = "PB_CAT_WORK_POSTAL_CODE";
                             break;
                         case 54:
-                            name = str_pb_cat_work_country;
+                            name = "PB_CAT_WORK_COUNTRY";
                             break;
                         case 64:
-                            name = str_pb_cat_organisation_name;
+                            name = "PB_CAT_ORGANISATION_NAME";
                             break;
                         case 128:
                         case 228:
-                            name = str_pb_cat_none;
+                            name = "PB_CAT_NONE";
                             break;
                         case 129:
-                            name = str_pb_cat_home;
+                            name = "PB_CAT_HOME";
                             break;
                         case 130:
-                            name = str_pb_cat_work;
+                            name = "PB_CAT_WORK";
                             break;
                         case 132:
                         case 229:
-                            name = str_pb_cat_cell;
+                            name = "PB_CAT_CELL";
                             break;
                         case 133:
-                            name = str_pb_cat_home_cell;
+                            name = "PB_CAT_HOME_CELL";
                             break;
                         case 134:
-                            name = str_pb_cat_work_cell;
+                            name = "PB_CAT_WORK_CELL";
                             break;
                         case 136:
-                            name = str_pb_cat_car;
+                            name = "PB_CAT_CAR";
                             break;
                         case 137:
-                            name = str_pb_cat_home_car;
+                            name = "PB_CAT_HOME_CAR";
                             break;
                         case 138:
-                            name = str_pb_cat_work_car;
+                            name = "PB_CAT_WORK_CAR";
                             break;
                         case 140:
-                            name = str_pb_cat_cell_car;
+                            name = "PB_CAT_CELL_CAR";
                             break;
                         case 141:
-                            name = str_pb_cat_home_cell_car;
+                            name = "PB_CAT_HOME_CELL_CAR";
                             break;
                         case 142:
-                            name = str_pb_cat_work_cell_car;
+                            name = "PB_CAT_WORK_CELL_CAR";
                             break;
                         case 144:
-                            name = str_pb_cat_pager;
+                            name = "PB_CAT_PAGER";
                             break;
                         case 145:
-                            name = str_pb_cat_home_pager;
+                            name = "PB_CAT_HOME_PAGER";
                             break;
                         case 146:
-                            name = str_pb_cat_work_pager;
+                            name = "PB_CAT_WORK_PAGER";
                             break;
                         case 160:
-                            name = str_pb_cat_fax;
+                            name = "PB_CAT_FAX";
                             break;
                         case 161:
-                            name = str_pb_cat_home_fax;
+                            name = "PB_CAT_HOME_FAX";
                             break;
                         case 162:
-                            name = str_pb_cat_work_fax;
+                            name = "PB_CAT_WORK_FAX";
                             break;
                         case 192:
-                            name = str_pb_cat_pref;
+                            name = "PB_CAT_PREF";
                             break;
                         case 193:
-                            name = str_pb_cat_home_pref;
+                            name = "PB_CAT_HOME_PREF";
                             break;
                         case 194:
-                            name = str_pb_cat_work_pref;
+                            name = "PB_CAT_WORK_PREF";
                             break;
                         case 196:
-                            name = str_pb_cat_cell_pref;
+                            name = "PB_CAT_CELL_PREF";
                             break;
                         case 197:
-                            name = str_pb_cat_home_cell_pref;
+                            name = "PB_CAT_HOME_CELL_PREF";
                             break;
                         case 198:
-                            name = str_pb_cat_work_cell_pref;
+                            name = "PB_CAT_WORK_CELL_PREF";
                             break;
                         case 200:
-                            name = str_pb_cat_car_pref;
+                            name = "PB_CAT_CAR_PREF";
                             break;
                         case 201:
-                            name = str_pb_cat_home_car_pref;
+                            name = "PB_CAT_HOME_CAR_PREF";
                             break;
                         case 202:
-                            name = str_pb_cat_work_car_pref;
+                            name = "PB_CAT_WORK_CAR_PREF";
                             break;
                         case 204:
-                            name = str_pb_cat_cell_car_pref;
+                            name = "PB_CAT_CELL_CAR_PREF";
                             break;
                         case 205:
-                            name = str_pb_cat_home_cell_car_pref;
+                            name = "PB_CAT_HOME_CELL_CAR_PREF";
                             break;
                         case 206:
-                            name = str_pb_cat_work_cell_car_pref;
+                            name = "PB_CAT_WORK_CELL_CAR_PREF";
                             break;
                         case 208:
-                            name = str_pb_cat_pager_pref;
+                            name = "PB_CAT_PAGER_PREF";
                             break;
                         case 209:
-                            name = str_pb_cat_home_pager_pref;
+                            name = "PB_CAT_HOME_PAGER_PREF";
                             break;
                         case 210:
-                            name = str_pb_cat_work_pager_pref;
+                            name = "PB_CAT_WORK_PAGER_PREF";
                             break;
                         case 224:
-                            name = str_pb_cat_fax_pref;
+                            name = "PB_CAT_FAX_PREF";
                             break;
                         case 225:
-                            name = str_pb_cat_home_fax_pref;
+                            name = "PB_CAT_HOME_FAX_PREF";
                             break;
                         case 226:
-                            name = str_pb_cat_work_fax_pref;
+                            name = "PB_CAT_WORK_FAX_PREF";
                             break;
                         default:
-                            name = str_pb_cat_undefined;
+                            name = "PB_CAT_UNDEFINED";
                         }
                         if (GCFStruct_AppendIdentListFV(categoryList, name) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendIdentListFV);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ProcessResponseOK(): GCFStruct_AppendIdentListFV() failed.");
                             ret = 1;
                         }
                     }
                 }
                 if (ret == 0 && sPhone_SendReadPhonebookEntryResp(p, gcf, indexList, numberList, numberTypeList, categoryList, nameList, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                     GCFStruct_FreeFV(indexList);
                     GCFStruct_FreeFV(numberList);
                     GCFStruct_FreeFV(numberTypeList);
@@ -1564,56 +1147,64 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             break;
         case 42:
             if (sPhone_SendReadPhonebookPropertyResp(p, gcf, resp->u.v[1], resp->u.v[2], resp->u.v[3], resp->u.v[4], resp->u.v[5], resp->u.v[6], result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                 ret = 1;
             }
             break;
         case 45:
-            if (sPhone_SendReadStringResp(p, gcf, str_imei, resp->d.data[0], str_result, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadStringResp);
+            if (sPhone_SendReadStringResp(p, gcf, "imei", resp->d.data[0], "result", result) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 46:
-            if (sPhone_SendReadStringResp(p, gcf, str_imsi, resp->d.data[0], str_result, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadStringResp);
+            if (sPhone_SendReadStringResp(p, gcf, "imsi", resp->d.data[0], "result", result) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 50:
-            if (sPhone_SendReadStringResp(p, gcf, str_sim_id, resp->d.data[0], str_result, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadStringResp);
+            if (sPhone_SendReadStringResp(p, gcf, "sim_id", resp->d.data[0], "result", result) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 48:
-            if (sPhone_SendReadStringResp(p, gcf, str_vendor, resp->d.data[0], str_result, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadStringResp);
+            if (sPhone_SendReadStringResp(p, gcf, "vendor", resp->d.data[0], "result", result) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 49:
-            if (sPhone_SendReadStringResp(p, gcf, str_model, resp->d.data[0], str_result, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadStringResp);
+            if (sPhone_SendReadStringResp(p, gcf, "model", resp->d.data[0], "result", result) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 51:
-            if (sPhone_SendReadStringResp(p, gcf, str_revision, resp->d.data[0], str_result, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadStringResp);
+            if (sPhone_SendReadStringResp(p, gcf, "revision", resp->d.data[0], "result", result) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 18:
-            StarRec_PAL_sprintf(version, fmt_version, resp->d.driver->major, resp->d.driver->minor, resp->d.driver->build);
+            StarRec_PAL_sprintf(version, "%d.%d.%d", resp->d.driver->major, resp->d.driver->minor,
+                resp->d.driver->build);
             if (sPhone_SendGetDriverInfoResp(p, gcf, resp->d.data[0], version, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[0]);
@@ -1621,142 +1212,151 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
         case 22:
             switch (resp->u.value) {
             case 0:
-                name = str_simap_result_ok;
+                name = "PHONE_SIMAP_RESULT_OK";
                 break;
             case 1:
-                name = str_simap_result_err_unspecified;
+                name = "PHONE_SIMAP_RESULT_ERR_UNSPECIFIED";
                 break;
             case 2:
-                name = str_simap_result_err_busy;
+                name = "PHONE_SIMAP_RESULT_ERR_BUSY";
                 break;
             case 3:
-                name = str_simap_result_err_nomux;
+                name = "PHONE_SIMAP_RESULT_ERR_NOMUX";
                 break;
             case 4:
-                name = str_simap_result_err_wrongmux;
+                name = "PHONE_SIMAP_RESULT_ERR_WRONGMUX";
                 break;
             case 5:
-                name = str_simap_result_err_idbusy;
+                name = "PHONE_SIMAP_RESULT_ERR_IDBUSY";
                 break;
             case 6:
-                name = str_simap_result_err_active;
+                name = "PHONE_SIMAP_RESULT_ERR_ACTIVE";
                 break;
             case 7:
-                name = str_simap_result_err_parameter;
+                name = "PHONE_SIMAP_RESULT_ERR_PARAMETER";
                 break;
             default:
-                name = str_simap_result_err_unspecified;
+                name = "PHONE_SIMAP_RESULT_ERR_UNSPECIFIED";
                 break;
             }
             if (sPhone_SendSimAPResp(p, gcf, name, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
                 ret = 1;
             }
             break;
         case 23:
             switch (resp->u.value) {
             case 0:
-                name = str_simap_result_ok;
+                name = "PHONE_SIMAP_RESULT_OK";
                 break;
             case 1:
-                name = str_simap_result_err_unspecified;
+                name = "PHONE_SIMAP_RESULT_ERR_UNSPECIFIED";
                 break;
             case 2:
-                name = str_simap_result_err_busy;
+                name = "PHONE_SIMAP_RESULT_ERR_BUSY";
                 break;
             case 3:
-                name = str_simap_result_err_nomux;
+                name = "PHONE_SIMAP_RESULT_ERR_NOMUX";
                 break;
             case 4:
-                name = str_simap_result_err_wrongmux;
+                name = "PHONE_SIMAP_RESULT_ERR_WRONGMUX";
                 break;
             case 5:
-                name = str_simap_result_err_idbusy;
+                name = "PHONE_SIMAP_RESULT_ERR_IDBUSY";
                 break;
             case 6:
-                name = str_simap_result_err_active;
+                name = "PHONE_SIMAP_RESULT_ERR_ACTIVE";
                 break;
             case 7:
-                name = str_simap_result_err_parameter;
+                name = "PHONE_SIMAP_RESULT_ERR_PARAMETER";
                 break;
             default:
-                name = str_simap_result_err_unspecified;
+                name = "PHONE_SIMAP_RESULT_ERR_UNSPECIFIED";
                 break;
             }
             if (sPhone_SendSimAPResp(p, gcf, name, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
                 ret = 1;
             }
             break;
         case 70:
             if (sPhone_SendReadVoiceMailNumberResp(p, gcf, resp->d.number->number, resp->d.number->type, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadVoiceMailNumberResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadVoiceMailNumberResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 71:
             if (sPhone_SendReadRingtonePropertiesResp(p, gcf, resp->u.v[0], resp->u.v[1], resp->u.v[2], resp->u.v[3], result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadRingtonePropertiesResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadRingtonePropertiesResp() failed.");
                 ret = 1;
             }
             break;
         case 74:
             if (sPhone_SendGetRadioBandsResp(p, gcf, resp->u.value, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetRadioBandsResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendGetRadioBandsResp() failed.");
                 ret = 1;
             }
             break;
         case 47:
-            if (GCFStruct_InitListFV(&numberList2, str_number_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            if (GCFStruct_InitListFV(&numberList2, "number_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
-            } else if (GCFStruct_InitListFV(&numberTypeList2, str_number_type_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            } else if (GCFStruct_InitListFV(&numberTypeList2, "number_type_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
-            } else if (GCFStruct_InitListFV(&serviceList, str_service_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            } else if (GCFStruct_InitListFV(&serviceList, "service_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
             } else {
                 for (i = 0; i < resp->d.list.size && ((i < resp->u.count) & !ret); i++) {
                     if (GCFStruct_AppendStringListFV(numberList2, resp->d.subscribers[i].number) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendStringListFV);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessResponseOK(): GCFStruct_AppendStringListFV() failed.");
                         ret = 1;
                     } else if (GCFStruct_AppendIntListFV(numberTypeList2, resp->d.subscribers[i].type) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendStringListFV);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessResponseOK(): GCFStruct_AppendStringListFV() failed.");
                         ret = 1;
                     } else {
                         switch (resp->d.subscribers[i].service) {
                         case 0:
-                            name = str_cnum_service_async_modem;
+                            name = "PHONE_CNUM_SERVICE_ASYNC_MODEM";
                             break;
                         case 1:
-                            name = str_cnum_service_sync_modem;
+                            name = "PHONE_CNUM_SERVICE_SYNC_MODEM";
                             break;
                         case 2:
-                            name = str_cnum_service_pad_access;
+                            name = "PHONE_CNUM_SERVICE_PAD_ACCESS";
                             break;
                         case 3:
-                            name = str_cnum_service_packet_access;
+                            name = "PHONE_CNUM_SERVICE_PACKET_ACCESS";
                             break;
                         case 4:
-                            name = str_cnum_service_voice;
+                            name = "PHONE_CNUM_SERVICE_VOICE";
                             break;
                         case 5:
-                            name = str_cnum_service_fax;
+                            name = "PHONE_CNUM_SERVICE_FAX";
                             break;
                         default:
-                            name = str_cnum_service_unknown;
+                            name = "PHONE_CNUM_SERVICE_UNKNOWN";
                             break;
                         }
                         if (GCFStruct_AppendIdentListFV(serviceList, name) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendIdentListFV);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ProcessResponseOK(): GCFStruct_AppendIdentListFV() failed.");
                             ret = 1;
                         }
                     }
                 }
                 if (ret == 0 && sPhone_SendReadSubscriberNumberListResp(p, gcf, resp->u.count, numberList2, numberTypeList2, serviceList, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadSubscriberNumberListResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendReadSubscriberNumberListResp() failed.");
                     GCFStruct_FreeFV(numberList2);
                     GCFStruct_FreeFV(numberTypeList2);
                     GCFStruct_FreeFV(serviceList);
@@ -1766,53 +1366,62 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 36:
-            if (GCFStruct_InitListFV(&stateList, str_state_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            if (GCFStruct_InitListFV(&stateList, "state_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
             } else {
-                if (GCFStruct_InitListFV(&codeList, str_code_list) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+                if (GCFStruct_InitListFV(&codeList, "code_list") != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                     ret = 1;
-                } else if (GCFStruct_InitListFV(&nameList2, str_name_list) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+                } else if (GCFStruct_InitListFV(&nameList2, "name_list") != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                     ret = 1;
-                } else if (GCFStruct_InitListFV(&shortNameList, str_short_name_list) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+                } else if (GCFStruct_InitListFV(&shortNameList, "short_name_list") != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                     ret = 1;
                 } else {
                     for (i = 0; i < resp->d.list.size && ((i < resp->u.count) & !ret); i++) {
                         if (GCFStruct_AppendStringListFV(codeList, resp->d.operators[i].code) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendStringListFV);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ProcessResponseOK(): GCFStruct_AppendStringListFV() failed.");
                             ret = 1;
                         } else if (GCFStruct_AppendStringListFV(nameList2, resp->d.operators[i].name) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendStringListFV);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ProcessResponseOK(): GCFStruct_AppendStringListFV() failed.");
                             ret = 1;
                         } else if (GCFStruct_AppendStringListFV(shortNameList, resp->d.operators[i].shortName) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendStringListFV);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ProcessResponseOK(): GCFStruct_AppendStringListFV() failed.");
                             ret = 1;
                         } else {
                             switch (resp->d.operators[i].state) {
                             case 2:
-                                name = str_operatorstate_available;
+                                name = "PHONE_OPERATORSTATE_AVAILABLE";
                                 break;
                             case 3:
-                                name = str_operatorstate_selected;
+                                name = "PHONE_OPERATORSTATE_SELECTED";
                                 break;
                             case 4:
-                                name = str_operatorstate_forbidden;
+                                name = "PHONE_OPERATORSTATE_FORBIDDEN";
                                 break;
                             default:
-                                name = str_operatorstate_unknown;
+                                name = "PHONE_OPERATORSTATE_UNKNOWN";
                                 break;
                             }
                             if (GCFStruct_AppendIdentListFV(stateList, name) != 0) {
-                                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendIdentListFV);
+                                CDispatcher_SendError2Router(p->owner,
+                                    "sPhone_ProcessResponseOK(): GCFStruct_AppendIdentListFV() failed.");
                                 ret = 1;
                             }
                         }
                     }
-                    if (ret == 0 && sPhone_SendReadOperatorListResp(p, gcf, resp->u.count, stateList, codeList, nameList2, shortNameList, str_reason_unknown, result) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadOperatorListResp);
+                    if (ret == 0 && sPhone_SendReadOperatorListResp(p, gcf, resp->u.count, stateList, codeList,
+                        nameList2, shortNameList, "PHONE_REASON_UNKNOWN", result) != 0) {
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessResponseOK(): sPhone_SendReadOperatorListResp() failed.");
                         GCFStruct_FreeFV(stateList);
                         GCFStruct_FreeFV(codeList);
                         GCFStruct_FreeFV(nameList2);
@@ -1824,18 +1433,20 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 86:
-            if (GCFStruct_InitListFV(&numberList3, str_number_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            if (GCFStruct_InitListFV(&numberList3, "number_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
             } else {
                 for (i = 0; i < resp->d.list.size && ((i < resp->u.count) & !ret); i++) {
                     if (GCFStruct_AppendStringListFV(numberList3, resp->d.emergency[i]) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendStringListFV);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessResponseOK(): GCFStruct_AppendStringListFV() failed.");
                         ret = 1;
                     }
                 }
                 if (ret == 0 && sPhone_SendReadEmergencyNumbersResp(p, gcf, resp->u.count, numberList3, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadEmergencyNumbersResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendReadEmergencyNumbersResp() failed.");
                     GCFStruct_FreeFV(numberList3);
                     ret = 1;
                 }
@@ -1843,14 +1454,14 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 58:
-            if (GCFStruct_InitListFV(&storageListRd, str_storage_list_rd) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            if (GCFStruct_InitListFV(&storageListRd, "storage_list_rd") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
-            } else if (GCFStruct_InitListFV(&storageListWr, str_storage_list_wr) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            } else if (GCFStruct_InitListFV(&storageListWr, "storage_list_wr") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
-            } else if (GCFStruct_InitListFV(&storageListRx, str_storage_list_rx) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+            } else if (GCFStruct_InitListFV(&storageListRx, "storage_list_rx") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
             } else {
                 for (i = 0; (i < 3) & !ret; i++) {
@@ -1872,36 +1483,38 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
                         if (resp->u.v[i] & (1 << j)) {
                             switch (j) {
                             case 0:
-                                name = str_sms_storage_sm;
+                                name = "PHONE_SMS_STORAGE_SM";
                                 break;
                             case 1:
-                                name = str_sms_storage_me;
+                                name = "PHONE_SMS_STORAGE_ME";
                                 break;
                             case 2:
-                                name = str_sms_storage_mt;
+                                name = "PHONE_SMS_STORAGE_MT";
                                 break;
                             case 3:
-                                name = str_sms_storage_bm;
+                                name = "PHONE_SMS_STORAGE_BM";
                                 break;
                             case 4:
-                                name = str_sms_storage_ta;
+                                name = "PHONE_SMS_STORAGE_TA";
                                 break;
                             case 5:
-                                name = str_sms_storage_sr;
+                                name = "PHONE_SMS_STORAGE_SR";
                                 break;
                             default:
-                                name = str_sms_storage_sm;
+                                name = "PHONE_SMS_STORAGE_SM";
                                 break;
                             }
                             if (GCFStruct_AppendIdentListFV(list, name) != 0) {
-                                CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendIdentListFV);
+                                CDispatcher_SendError2Router(p->owner,
+                                    "sPhone_ProcessResponseOK(): GCFStruct_AppendIdentListFV() failed.");
                                 ret = 1;
                             }
                         }
                     }
                 }
                 if (sPhone_SendReadStoragesResp(p, gcf, storageListRd, storageListWr, storageListRx, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendSMSReadStoragesResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendSMSReadStoragesResp() failed.");
                     GCFStruct_FreeFV(storageListRd);
                     GCFStruct_FreeFV(storageListWr);
                     GCFStruct_FreeFV(storageListRx);
@@ -1911,33 +1524,38 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             break;
         case 61:
             if (sPhone_SendSendPDUResp(p, gcf, resp->u.value, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendSMSSendPDUResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendSMSSendPDUResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 62:
             if (sPhone_SendSendPDUResp(p, gcf, resp->u.value, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendSMSSendPDUResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendSMSSendPDUResp() failed.");
                 ret = 1;
             }
             break;
         case 63:
             if (sPhone_SendSMSWritePDUResp(p, gcf, resp->u.value, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendSMSWritePDUResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendSMSWritePDUResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[1]);
             break;
         case 59:
             if (sPhone_SMS_SendReadPropertyResp(p, gcf, resp->u.v[0], resp->u.v[1], result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SMS_SendReadPropertyResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SMS_SendReadPropertyResp() failed.");
                 ret = 1;
             }
             break;
         case 60:
             if (sPhone_SendSMSReadSCAResp(p, gcf, resp->d.number->number, resp->d.number->type, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendSMSReadSCAResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendSMSReadSCAResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[0]);
@@ -1947,56 +1565,62 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             sms = resp->d.list.sms;
             switch (sms->status) {
             case 1:
-                name = str_smsstatus_received_read;
+                name = "PHONE_SMSSTATUS_RECEIVED_READ";
                 break;
             case 0:
-                name = str_smsstatus_received_unread;
+                name = "PHONE_SMSSTATUS_RECEIVED_UNREAD";
                 break;
             case 3:
-                name = str_smsstatus_stored_sent;
+                name = "PHONE_SMSSTATUS_STORED_SENT";
                 break;
             case 2:
-                name = str_smsstatus_stored_unsent;
+                name = "PHONE_SMSSTATUS_STORED_UNSENT";
                 break;
             default:
-                name = str_smsstatus_received_unread;
+                name = "PHONE_SMSSTATUS_RECEIVED_UNREAD";
                 break;
             }
-            if (StarRec_PAL_strstr(*gcf->name, str_pdu) != 0) {
+            if (StarRec_PAL_strstr(*gcf->name, "PDU") != 0) {
                 len = sizeof(text);
-                if (StarRec_StrCodecMgrEncode(p->codecMgr, str_codec_hex, sms->pdu.buf, sms->pdu.len, text, &len) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_StarRec_StrCodecMgrEncode);
+                if (StarRec_StrCodecMgrEncode(p->codecMgr, "CODEC_HEX", sms->pdu.buf, sms->pdu.len, text, &len) != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): StarRec_StrCodecMgrEncode() failed.");
                     ret = 1;
                 } else if (sPhone_SendSMSPeekDetailPDUResp(p, gcf, sms->name, name, text, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendSMSPeekDetailPDUResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendSMSPeekDetailPDUResp() failed.");
                     ret = 1;
                 }
             } else {
                 pdu = &sms->pdu;
                 if (SmsPdu_GetTimestamp(pdu, &time) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_pdu_Get_SCTS);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): pdu_Get_SCTS() failed.");
                     ret = 1;
                 } else if (SmsPdu_GetAddress(pdu, &address) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_pdu_Get_Address);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): pdu_Get_Address() failed.");
                     ret = 1;
                 } else if (SmsPdu_DecodeAddress(&address, number, sizeof(number)) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_pdu_Convert_Address2String);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): pdu_Convert_Address2String() failed.");
                     ret = 1;
                 } else if (SmsPdu_GetUserData(pdu, &userData) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_pdu_Get_UD);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): pdu_Get_UD() failed.");
                     ret = 1;
                 } else {
                     if (userData.len != 0) {
                         if (SmsPdu_UserDataToUtf8(&userData, text, sizeof(text)) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_ok_pdu_Convert_UD2String);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ProcessResponseOK(): pdu_Convert_UD2String() failed.");
                             ret = 1;
                         } else if (SmsPdu_GetDcs(pdu, &dcs) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_ok_pdu_Get_DCS);
+                            CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): pdu_Get_DCS() failed.");
                             ret = 1;
                         }
                     }
-                    if (ret == 0 && sPhone_SendSMSPeekDetailResp(p, gcf, str_no_center, time.year, time.month, time.day, time.hour, time.min, time.sec, time.tz, sms->name, number, name, text, result) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadStoragesResp);
+                    if (ret == 0 && sPhone_SendSMSPeekDetailResp(p, gcf, "", time.year, time.month, time.day, time.hour,
+                        time.min, time.sec, time.tz, sms->name, number, name, text, result) != 0) {
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessResponseOK(): sPhone_SendReadStoragesResp() failed.");
                         ret = 1;
                     }
                 }
@@ -2006,87 +1630,91 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
         case 25:
             switch (resp->u.value) {
             case 0:
-                name = str_diag_antenna_normal;
+                name = "PHONE_DIAG_ANTENNA_NORMAL";
                 break;
             case 1:
-                name = str_diag_antenna_short_gnd;
+                name = "PHONE_DIAG_ANTENNA_SHORT_GND";
                 break;
             case 2:
-                name = str_diag_antenna_short_vcc;
+                name = "PHONE_DIAG_ANTENNA_SHORT_VCC";
                 break;
             case 3:
-                name = str_diag_antenna_not_connected;
+                name = "PHONE_DIAG_ANTENNA_NOT_CONNECTED";
                 break;
             default:
-                name = str_diag_antenna_normal;
+                name = "PHONE_DIAG_ANTENNA_NORMAL";
                 break;
             }
             if (sPhone_SendDiagAntennaResp(p, gcf, name, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendDiagAntennaResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendDiagAntennaResp() failed.");
                 ret = 1;
             }
             break;
         case 77:
-            result = str_diag_result_ok;
+            result = "DIAG_RESULT_OK";
             for (i = 0; i < 5; i++)
-                StarRec_PAL_sprintf(partNumber + i * 2, fmt_hex1, resp->u.cradle.partNumber[i]);
-            StarRec_PAL_sprintf(hwDate, fmt_hex2, resp->u.cradle.hwDate[0], resp->u.cradle.hwDate[1]);
-            StarRec_PAL_sprintf(swDate, fmt_hex2, resp->u.cradle.swDate[0], resp->u.cradle.swDate[1]);
-            StarRec_PAL_sprintf(manufacturingDate, fmt_hex3, resp->u.cradle.manufacturingDate[0], resp->u.cradle.manufacturingDate[1], resp->u.cradle.manufacturingDate[2]);
+                StarRec_PAL_sprintf(partNumber + i * 2, "%02x", resp->u.cradle.partNumber[i]);
+            StarRec_PAL_sprintf(hwDate, "%02x%02x", resp->u.cradle.hwDate[0], resp->u.cradle.hwDate[1]);
+            StarRec_PAL_sprintf(swDate, "%02x%02x", resp->u.cradle.swDate[0], resp->u.cradle.swDate[1]);
+            StarRec_PAL_sprintf(manufacturingDate, "%02x%02x%02x", resp->u.cradle.manufacturingDate[0],
+                resp->u.cradle.manufacturingDate[1], resp->u.cradle.manufacturingDate[2]);
             for (i = 0; i < 4; i++)
-                StarRec_PAL_sprintf(serialNumber + i * 2, fmt_hex1, resp->u.cradle.serialNumber[i]);
+                StarRec_PAL_sprintf(serialNumber + i * 2, "%02x", resp->u.cradle.serialNumber[i]);
             if (sPhone_SendIdentifyCradleResp(p, gcf, resp->u.cradle.serviceId, resp->u.cradle.recordLocalId, partNumber, hwDate, swDate, resp->u.cradle.supplierId, manufacturingDate, serialNumber, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendIdentifyCradleResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendIdentifyCradleResp() failed.");
                 ret = 1;
             }
             break;
         case 78:
-            result = str_diag_result_ok;
+            result = "DIAG_RESULT_OK";
             switch (resp->u.selftest.status) {
             case 1:
-                state = str_cr_selftest_in_progress;
+                state = "PHONE_CR_SELFTEST_IN_PROGRESS";
                 break;
             case 2:
-                state = str_cr_selftest_success;
+                state = "PHONE_CR_SELFTEST_SUCCESS";
                 break;
             case 3:
-                state = str_cr_selftest_failed;
+                state = "PHONE_CR_SELFTEST_FAILED";
                 break;
             case 4:
-                state = str_cr_selftest_idle;
+                state = "PHONE_CR_SELFTEST_IDLE";
                 break;
             default:
-                state = str_cr_selftest_failed;
+                state = "PHONE_CR_SELFTEST_FAILED";
                 break;
             }
             if (resp->u.selftest.audio == 0)
-                audio = str_diag_ok;
+                audio = "PHONE_DIAG_OK";
             else
-                audio = str_diag_error;
+                audio = "PHONE_DIAG_ERROR";
             if (resp->u.selftest.mobile == 0)
-                mobile = str_diag_ok;
+                mobile = "PHONE_DIAG_OK";
             else
-                mobile = str_diag_error;
+                mobile = "PHONE_DIAG_ERROR";
             if (resp->u.selftest.defect == 0)
-                defect = str_diag_ok;
+                defect = "PHONE_DIAG_OK";
             else
-                defect = str_diag_error;
+                defect = "PHONE_DIAG_ERROR";
             if (sPhone_SendCradleSelfTestResp(p, gcf, state, audio, mobile, defect, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendCradleSelfTestResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendCradleSelfTestResp() failed.");
                 ret = 1;
             }
             break;
         case 79:
             p->diagState = 1;
             if (StarRec_PAL_SemaSignal(p->diagSema) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_StarRec_PAL_SemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): StarRec_PAL_SemaSignal() failed.");
                 ret = 1;
             }
             break;
         case 83:
             p->diagState = 1;
             if (StarRec_PAL_SemaSignal(p->diagSema) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_StarRec_PAL_SemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): StarRec_PAL_SemaSignal() failed.");
                 ret = 1;
             }
             break;
@@ -2094,7 +1722,7 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             p->diagState = 1;
             StarRec_PAL_memcpy(p->diagData, &resp->u, sizeof(p->diagData));
             if (StarRec_PAL_SemaSignal(p->diagSema) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_StarRec_PAL_SemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): StarRec_PAL_SemaSignal() failed.");
                 ret = 1;
             }
             break;
@@ -2102,7 +1730,7 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             p->diagState = 1;
             StarRec_PAL_memcpy(p->diagCradle, &resp->u, sizeof(p->diagCradle));
             if (StarRec_PAL_SemaSignal(p->diagSema) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_StarRec_PAL_SemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): StarRec_PAL_SemaSignal() failed.");
                 ret = 1;
             }
             break;
@@ -2110,7 +1738,7 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             p->diagState = 1;
             p->diagPending = 0;
             if (StarRec_PAL_SemaSignal(p->diagSema) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_StarRec_PAL_SemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): StarRec_PAL_SemaSignal() failed.");
                 ret = 1;
             }
             break;
@@ -2118,24 +1746,25 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             p->diagState = 1;
             StarRec_PAL_memcpy(&p->diagResult, &resp->u, sizeof(p->diagResult));
             if (StarRec_PAL_SemaSignal(p->diagSema) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_StarRec_PAL_SemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): StarRec_PAL_SemaSignal() failed.");
                 ret = 1;
             }
             break;
         case 88:
             switch ((int)resp->d.data[0]) {
             case 0:
-                state = str_mutestate_off;
+                state = "PHONE_MUTESTATE_OFF";
                 break;
             case 1:
-                state = str_mutestate_on;
+                state = "PHONE_MUTESTATE_ON";
                 break;
             default:
-                state = str_mutestate_undefined;
+                state = "PHONE_MUTESTATE_UNDEFINED";
                 break;
             }
             if (sPhone_SendGetMuteStateResp(p, gcf, state, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetMuteStateResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendGetMuteStateResp() failed.");
                 ret = 1;
             }
             break;
@@ -2144,209 +1773,220 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             case 7:
                 switch (resp->u.v[1]) {
                 case 2:
-                    state = str_lockstate_unlocked;
+                    state = "PHONE_LOCKSTATE_UNLOCKED";
                     break;
                 case 3:
-                    state = str_lockstate_pin;
+                    state = "PHONE_LOCKSTATE_PIN";
                     break;
                 case 4:
-                    state = str_lockstate_pin2;
+                    state = "PHONE_LOCKSTATE_PIN2";
                     break;
                 case 5:
-                    state = str_lockstate_puk;
+                    state = "PHONE_LOCKSTATE_PUK";
                     break;
                 case 6:
-                    state = str_lockstate_puk2;
+                    state = "PHONE_LOCKSTATE_PUK2";
                     break;
                 case 7:
-                    state = str_lockstate_puk_blocked;
+                    state = "PHONE_LOCKSTATE_PUK_BLOCKED";
                     break;
                 case 8:
-                    state = str_lockstate_puk2_blocked;
+                    state = "PHONE_LOCKSTATE_PUK2_BLOCKED";
                     break;
                 case 1:
                 case 9:
-                    state = str_lockstate_undefined;
+                    state = "PHONE_LOCKSTATE_UNDEFINED";
                     break;
                 default:
-                    state = str_lockstate_undefined;
+                    state = "PHONE_LOCKSTATE_UNDEFINED";
                     break;
                 }
                 if (sPhone_SendGetLockstateResp(p, gcf, state, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetLockStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetLockStateResp() failed.");
                     ret = 1;
                 }
                 break;
             case 14:
                 if (sPhone_SendGetSignalQualityResp(p, gcf, resp->u.quality.rssi, resp->u.quality.ber, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetSignalQualityResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetSignalQualityResp() failed.");
                     ret = 1;
                 }
                 break;
             case 15:
                 if (sPhone_SendGetBatteryChargeResp(p, gcf, resp->u.v[1], result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetBatteryChargeResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetBatteryChargeResp() failed.");
                     ret = 1;
                 }
                 break;
             case 12:
                 switch (resp->u.v[1]) {
                 case 0:
-                    state = str_regstate_not_registered;
+                    state = "PHONE_REGSTATE_NOT_REGISTERED";
                     break;
                 case 1:
-                    state = str_regstate_home;
+                    state = "PHONE_REGSTATE_HOME";
                     break;
                 case 2:
-                    state = str_regstate_searching;
+                    state = "PHONE_REGSTATE_SEARCHING";
                     break;
                 case 3:
-                    state = str_regstate_denied;
+                    state = "PHONE_REGSTATE_DENIED";
                     break;
                 case 5:
-                    state = str_regstate_roaming;
+                    state = "PHONE_REGSTATE_ROAMING";
                     break;
                 case 6:
-                    state = str_regstate_operator_denied;
+                    state = "PHONE_REGSTATE_OPERATOR_DENIED";
                     break;
                 default:
-                    state = str_regstate_unknown;
+                    state = "PHONE_REGSTATE_UNKNOWN";
                     break;
                 }
                 if (sPhone_SendGetRegisterStateResp(p, gcf, state, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetRegisterStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetRegisterStateResp() failed.");
                     ret = 1;
                 }
                 break;
             case 11:
                 switch (resp->u.v[1]) {
                 case 2:
-                    state = str_powerstate_switching_off;
+                    state = "PHONE_POWERSTATE_SWITCHING_OFF";
                     break;
                 case 3:
-                    state = str_powerstate_off;
+                    state = "PHONE_POWERSTATE_OFF";
                     break;
                 case 4:
-                    state = str_powerstate_switching_on;
+                    state = "PHONE_POWERSTATE_SWITCHING_ON";
                     break;
                 case 5:
-                    state = str_powerstate_on;
+                    state = "PHONE_POWERSTATE_ON";
                     break;
                 case 6:
-                    state = str_powerstate_error;
+                    state = "PHONE_POWERSTATE_ERROR";
                     break;
                 default:
-                    state = str_powerstate_undefined;
+                    state = "PHONE_POWERSTATE_UNDEFINED";
                     break;
                 }
                 if (p->nadPresent == 1 && resp->u.v[1] == 0 && p->nadPower == 3)
-                    state = str_powerstate_off;
+                    state = "PHONE_POWERSTATE_OFF";
                 if (sPhone_SendGetPowerStateResp(p, gcf, state, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetRegisterStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetRegisterStateResp() failed.");
                     ret = 1;
                 }
                 break;
             case 19:
                 switch (resp->u.v[1]) {
                 case 0:
-                    state = str_sms_memstate_undefined;
+                    state = "PHONE_SMS_MEMSTATE_UNDEFINED";
                     break;
                 case 1:
-                    state = str_sms_memstate_free;
+                    state = "PHONE_SMS_MEMSTATE_FREE";
                     break;
                 case 2:
-                    state = str_sms_memstate_full;
+                    state = "PHONE_SMS_MEMSTATE_FULL";
                     break;
                 case 3:
-                    state = str_sms_memstate_overflow;
+                    state = "PHONE_SMS_MEMSTATE_OVERFLOW";
                     break;
                 default:
-                    state = str_sms_memstate_undefined;
+                    state = "PHONE_SMS_MEMSTATE_UNDEFINED";
                     break;
                 }
                 if (sPhone_SendGetSMSMemStateResp(p, gcf, state, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetSMSMemStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetSMSMemStateResp() failed.");
                     ret = 1;
                 }
                 break;
             case 6:
                 if (resp->u.v[1] != 0)
-                    state = str_inband_ringing_supported;
+                    state = "PHONE_INBAND_RINGING_SUPPORTED";
                 else
-                    state = str_inband_ringing_not_supported;
+                    state = "PHONE_INBAND_RINGING_NOT_SUPPORTED";
                 if (sPhone_SendGetInbandRingingResp(p, gcf, state, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetInbandRingingResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetInbandRingingResp() failed.");
                     ret = 1;
                 }
                 break;
             case 9:
                 if (resp->u.v[1] != 0)
-                    state = str_echo_cancellation_on;
+                    state = "PHONE_ECHO_CANCELLATION_ON";
                 else
-                    state = str_echo_cancellation_off;
+                    state = "PHONE_ECHO_CANCELLATION_OFF";
                 if (sPhone_SendGetEchoCancellationResp(p, gcf, state, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetEchoCancellationResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetEchoCancellationResp() failed.");
                     ret = 1;
                 }
                 break;
             case 17:
                 switch (resp->u.v[1]) {
                 case 1:
-                    state = str_simstate_no_sim;
+                    state = "PHONE_SIMSTATE_NO_SIM";
                     break;
                 case 2:
-                    state = str_simstate_inserted;
+                    state = "PHONE_SIMSTATE_INSERTED";
                     break;
                 case 4:
-                    state = str_simstate_error;
+                    state = "PHONE_SIMSTATE_ERROR";
                     break;
                 case 3:
                 case 5:
-                    state = str_simstate_ready;
+                    state = "PHONE_SIMSTATE_READY";
                     break;
                 default:
-                    state = str_simstate_undefined;
+                    state = "PHONE_SIMSTATE_UNDEFINED";
                     break;
                 }
                 if (sPhone_SendGetSIMStateResp(p, gcf, state, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetRegisterStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetRegisterStateResp() failed.");
                     ret = 1;
                 }
                 break;
             case 18:
                 switch (resp->u.v[1]) {
                 case 1:
-                    state = str_local_simstate_no_sim;
+                    state = "PHONE_LOCAL_SIMSTATE_NO_SIM";
                     break;
                 case 2:
-                    state = str_local_simstate_inserted;
+                    state = "PHONE_LOCAL_SIMSTATE_INSERTED";
                     break;
                 default:
-                    state = str_local_simstate_undefined;
+                    state = "PHONE_LOCAL_SIMSTATE_UNDEFINED";
                     break;
                 }
                 if (sPhone_SendGetLocalSIMStateResp(p, gcf, state, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetLocalSIMStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetLocalSIMStateResp() failed.");
                     ret = 1;
                 }
                 break;
             case 3:
                 switch (resp->u.v[1]) {
                 case 2:
-                    state = str_cradlestate_connected;
+                    state = "PHONE_CRADLESTATE_CONNECTED";
                     break;
                 case 1:
-                    state = str_cradlestate_not_connected;
+                    state = "PHONE_CRADLESTATE_NOT_CONNECTED";
                     break;
                 case 3:
-                    state = str_cradlestate_attached;
+                    state = "PHONE_CRADLESTATE_ATTACHED";
                     break;
                 default:
-                    state = str_cradlestate_undefined;
+                    state = "PHONE_CRADLESTATE_UNDEFINED";
                     break;
                 }
                 if (sPhone_SendGetCradleStateResp(p, gcf, state, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetCradleStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetCradleStateResp() failed.");
                     ret = 1;
                 }
                 break;
@@ -2354,61 +1994,64 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
                 op = resp->u.op.info;
                 switch (op->mode) {
                 case 0:
-                    state = str_operatormode_auto;
+                    state = "PHONE_OPERATORMODE_AUTO";
                     break;
                 case 1:
-                    state = str_operatormode_manu;
+                    state = "PHONE_OPERATORMODE_MANU";
                     break;
                 case 2:
-                    state = str_operatormode_deregister;
+                    state = "PHONE_OPERATORMODE_DEREGISTER";
                     break;
                 case 3:
-                    state = str_operatormode_manu_auto;
+                    state = "PHONE_OPERATORMODE_MANU_AUTO";
                     break;
                 case 4:
-                    state = str_operatormode_undefined;
+                    state = "PHONE_OPERATORMODE_UNDEFINED";
                     break;
                 default:
-                    state = str_operatormode_auto;
+                    state = "PHONE_OPERATORMODE_AUTO";
                     break;
                 }
                 if (sPhone_SendGetNetworkOperatorResp(p, gcf, op->code, op->name, op->shortName, state, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendIdentifyModelResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendIdentifyModelResp() failed.");
                     ret = 1;
                 }
                 break;
             case 22:
                 switch (resp->u.v[1]) {
                 case 0:
-                    state = str_tempstate_undefined;
+                    state = "PHONE_TEMPSTATE_UNDEFINED";
                     break;
                 case 1:
-                    state = str_tempstate_normal;
+                    state = "PHONE_TEMPSTATE_NORMAL";
                     break;
                 case 2:
-                    state = str_tempstate_warning_low;
+                    state = "PHONE_TEMPSTATE_WARNING_LOW";
                     break;
                 case 3:
-                    state = str_tempstate_warning_high;
+                    state = "PHONE_TEMPSTATE_WARNING_HIGH";
                     break;
                 case 4:
-                    state = str_tempstate_alert_low;
+                    state = "PHONE_TEMPSTATE_ALERT_LOW";
                     break;
                 case 5:
-                    state = str_tempstate_alert_high;
+                    state = "PHONE_TEMPSTATE_ALERT_HIGH";
                     break;
                 default:
-                    state = str_tempstate_undefined;
+                    state = "PHONE_TEMPSTATE_UNDEFINED";
                     break;
                 }
                 if (sPhone_SendGetTempStateResp(p, gcf, state, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetTempStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetTempStateResp() failed.");
                     ret = 1;
                 }
                 break;
             case 23:
-                if (GCFStruct_InitListFV(&featureList, str_feature_list) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_InitListFV);
+                if (GCFStruct_InitListFV(&featureList, "feature_list") != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): GCFStruct_InitListFV() failed.");
                     ret = 1;
                 } else {
                     features = resp->u.v[1];
@@ -2417,42 +2060,44 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
                         if (features & (1 << i)) {
                             switch (i) {
                             case 0:
-                                feature = str_feature_reject;
+                                feature = "PHONE_FEATURE_REJECT";
                                 break;
                             case 1:
-                                feature = str_feature_replace;
+                                feature = "PHONE_FEATURE_REPLACE";
                                 break;
                             case 2:
-                                feature = str_feature_swap;
+                                feature = "PHONE_FEATURE_SWAP";
                                 break;
                             case 3:
-                                feature = str_feature_hangup_enh;
+                                feature = "PHONE_FEATURE_HANGUP_ENH";
                                 break;
                             case 4:
-                                feature = str_feature_select;
+                                feature = "PHONE_FEATURE_SELECT";
                                 break;
                             case 5:
-                                feature = str_feature_conference;
+                                feature = "PHONE_FEATURE_CONFERENCE";
                                 break;
                             case 6:
-                                feature = str_feature_calltransfer;
+                                feature = "PHONE_FEATURE_CALLTRANSFER";
                                 break;
                             case 7:
-                                feature = str_feature_callstatus_enh;
+                                feature = "PHONE_FEATURE_CALLSTATUS_ENH";
                                 break;
                             case 8:
-                                feature = str_feature_resp_and_hold;
+                                feature = "PHONE_FEATURE_RESP_AND_HOLD";
                                 break;
                             }
                         }
                         if (feature != 0 && GCFStruct_AppendIdentListFV(featureList, feature) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_ok_GCFStruct_AppendIdentListFV);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ProcessResponseOK(): GCFStruct_AppendIdentListFV() failed.");
                             GCFStruct_FreeFV(featureList);
                             ret = 1;
                         }
                     }
                     if (ret == 0 && sPhone_SendGetSupportedFeaturesResp(p, gcf, featureList, result) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetSupportedFeaturesResp);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessResponseOK(): sPhone_SendGetSupportedFeaturesResp() failed.");
                         GCFStruct_FreeFV(featureList);
                         ret = 1;
                     }
@@ -2460,84 +2105,87 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
                 break;
             case 4:
                 if (sPhone_SendGetDebugEERResp(p, gcf, resp->u.v[1], resp->u.v[2], resp->u.v[3], result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetDebugEERResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetDebugEERResp() failed.");
                     ret = 1;
                 }
                 break;
             case 5:
                 switch (resp->u.v[1]) {
                 case 0:
-                    state = str_relcs_ext_unknown;
+                    state = "PHONE_RELCS_EXT_UNKNOWN";
                     break;
                 case 1:
-                    state = str_relcs_ext_normal;
+                    state = "PHONE_RELCS_EXT_NORMAL";
                     break;
                 case 2:
-                    state = str_relcs_ext_no_line;
+                    state = "PHONE_RELCS_EXT_NO_LINE";
                     break;
                 case 3:
-                    state = str_relcs_ext_system_busy;
+                    state = "PHONE_RELCS_EXT_SYSTEM_BUSY";
                     break;
                 case 4:
-                    state = str_relcs_ext_number_busy;
+                    state = "PHONE_RELCS_EXT_NUMBER_BUSY";
                     break;
                 case 5:
-                    state = str_relcs_ext_number_not_assigned;
+                    state = "PHONE_RELCS_EXT_NUMBER_NOT_ASSIGNED";
                     break;
                 case 6:
-                    state = str_relcs_ext_number_not_reachable;
+                    state = "PHONE_RELCS_EXT_NUMBER_NOT_REACHABLE";
                     break;
                 case 7:
-                    state = str_relcs_ext_network_failure;
+                    state = "PHONE_RELCS_EXT_NETWORK_FAILURE";
                     break;
                 case 8:
-                    state = str_relcs_ext_call_barring_active;
+                    state = "PHONE_RELCS_EXT_CALL_BARRING_ACTIVE";
                     break;
                 case 9:
-                    state = str_relcs_ext_user_not_responding;
+                    state = "PHONE_RELCS_EXT_USER_NOT_RESPONDING";
                     break;
                 case 10:
-                    state = str_relcs_ext_call_rejected;
+                    state = "PHONE_RELCS_EXT_CALL_REJECTED";
                     break;
                 case 11:
-                    state = str_relcs_ext_number_changed;
+                    state = "PHONE_RELCS_EXT_NUMBER_CHANGED";
                     break;
                 case 12:
-                    state = str_relcs_ext_number_invalid_incomplete;
+                    state = "PHONE_RELCS_EXT_NUMBER_INVALID_INCOMPLETE";
                     break;
                 case 13:
-                    state = str_relcs_ext_service_not_available;
+                    state = "PHONE_RELCS_EXT_SERVICE_NOT_AVAILABLE";
                     break;
                 default:
-                    state = str_relcs_ext_unknown;
+                    state = "PHONE_RELCS_EXT_UNKNOWN";
                     break;
                 }
                 if (sPhone_SendGetExtendedReleaseCauseResp(p, gcf, state, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetExtendedReleaseCauseResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetExtendedReleaseCauseResp() failed.");
                     ret = 1;
                 }
                 break;
             case 27:
                 switch (resp->u.v[1]) {
                 case 0:
-                    mobileStandard = str_mobilestandard_undefined;
+                    mobileStandard = "PHONE_MOBILESTANDARD_UNDEFINED";
                     break;
                 case 1:
-                    mobileStandard = str_mobilestandard_gsm;
+                    mobileStandard = "PHONE_MOBILESTANDARD_GSM";
                     break;
                 case 2:
-                    mobileStandard = str_mobilestandard_cdma;
+                    mobileStandard = "PHONE_MOBILESTANDARD_CDMA";
                     break;
                 }
                 if (sPhone_SendGetMobileStandardResp(p, gcf, mobileStandard, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGetMobileStandardResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendGetMobileStandardResp() failed.");
                     GCFStruct_FreeFV(featureList);
                     ret = 1;
                 }
                 break;
             default:
-                if (sPhone_SendGCFResp(p, gcf, str_result, str_result_ok) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+                if (sPhone_SendGCFResp(p, gcf, "result", "PHONE_RESULT_OK") != 0) {
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                     ret = 1;
                 }
                 break;
@@ -2545,15 +2193,15 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             break;
         case 9:
             internStarRec_PAL_free(resp->d.data[0]);
-            if (sPhone_SendGCFResp(p, gcf, str_result, str_result_ok) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+            if (sPhone_SendGCFResp(p, gcf, "result", "PHONE_RESULT_OK") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                 ret = 1;
             }
             break;
         case 66:
             internStarRec_PAL_free(resp->d.data[3]);
-            if (sPhone_SendGCFResp(p, gcf, str_result, str_result_ok) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+            if (sPhone_SendGCFResp(p, gcf, "result", "PHONE_RESULT_OK") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                 ret = 1;
             }
             break;
@@ -2569,13 +2217,16 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
                     if (p->dtmfPos < StarRec_PAL_strlen(p->dtmfSeq)) {
                         cmd.u.number = internStarRec_PAL_calloc(2, 1);
                         if (cmd.u.number == 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_ok_StarRec_PAL_calloc);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ProcessResponseOK(): StarRec_PAL_calloc() failed.");
                             ret = 1;
                         } else if (StarRec_PAL_strncpy(cmd.u.number, p->dtmfSeq + p->dtmfPos, 1) == 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_ok_StarRec_PAL_strcpy);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ProcessResponseOK(): StarRec_PAL_strcpy() failed.");
                             ret = 1;
                         } else if (GPhone_Execute(p->phone, &cmd, 0) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_ok_GPhone_Execute);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ProcessResponseOK(): GPhone_Execute() failed.");
                             ret = 1;
                         }
                         if (ret != 0) {
@@ -2591,40 +2242,44 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
                         p->dtmfSeq = 0;
                     }
                 }
-            } else if (sPhone_SendGCFResp(p, gcf, str_result, str_result_ok) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+            } else if (sPhone_SendGCFResp(p, gcf, "result", "PHONE_RESULT_OK") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                 ret = 1;
             }
             break;
         case 37:
             internStarRec_PAL_free(resp->d.data[1]);
-            if (sPhone_SendCallHandlingResp(p, gcf, str_reason_unknown, str_result_ok) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendCallHandlingResp);
+            if (sPhone_SendCallHandlingResp(p, gcf, "PHONE_REASON_UNKNOWN", "PHONE_RESULT_OK") != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendCallHandlingResp() failed.");
                 ret = 1;
             }
             break;
         case 40:
             internStarRec_PAL_free(resp->d.data[0]);
-            if (sPhone_SendGCFResp(p, gcf, str_result, str_result_ok) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+            if (sPhone_SendGCFResp(p, gcf, "result", "PHONE_RESULT_OK") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                 ret = 1;
             }
             break;
         case 100:
-            result = str_read_error_none;
+            result = "READ_ERROR_NONE";
             if (StarRec_StrCodecMgrEncode(p->codecMgr, p->codec, resp->d.data[2], resp->d.list.size, 0, &len) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_StarRec_StrCodecMgrEncode);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): StarRec_StrCodecMgrEncode() failed.");
                 ret = 1;
             } else {
                 data = internStarRec_PAL_calloc(len + 1, 1);
                 if (data == 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_StarRec_PAL_calloc);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): StarRec_PAL_calloc() failed.");
                     ret = 1;
                 } else if (StarRec_StrCodecMgrEncode(p->codecMgr, p->codec, resp->d.data[2], resp->d.list.size, data, &len) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_StarRec_StrCodecMgrEncode);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): StarRec_StrCodecMgrEncode() failed.");
                     ret = 1;
-                } else if (sPhone_SendReadStringResp(p, gcf, str_data, data, str_error, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadStringResp);
+                } else if (sPhone_SendReadStringResp(p, gcf, "data", data, "error", result) != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
                     ret = 1;
                 }
             }
@@ -2635,37 +2290,39 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
         case 67:
             if (resp->d.data[3] != 0)
                 internStarRec_PAL_free(resp->d.data[3]);
-            if (sPhone_SendGCFResp(p, gcf, str_result, str_result_ok) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+            if (sPhone_SendGCFResp(p, gcf, "result", "PHONE_RESULT_OK") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                 ret = 1;
             }
             break;
         case 99:
-            if (sPhone_SendGCFResp(p, gcf, str_result, str_write_error_none) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+            if (sPhone_SendGCFResp(p, gcf, "result", "WRITE_ERROR_NONE") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[2]);
             break;
         case 76:
-            if (sPhone_SendReadProductionDataResp(p, gcf, resp->d.data[0], str_write_error_none) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendReadProductionDataResp);
+            if (sPhone_SendReadProductionDataResp(p, gcf, resp->d.data[0], "WRITE_ERROR_NONE") != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadProductionDataResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 75:
-            if (sPhone_SendGCFResp(p, gcf, str_result, str_write_error_none) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+            if (sPhone_SendGCFResp(p, gcf, "result", "WRITE_ERROR_NONE") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->d.data[0]);
             break;
         case 6:
             if (p->nadPresent == 1 && sPhone_ProcessNADModemState(p, p->nadModemState) != 0)
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_ProcessNADModemState);
-            if (sPhone_SendGCFResp(p, gcf, str_result, str_result_ok) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_ProcessNADModemState() failed.");
+            if (sPhone_SendGCFResp(p, gcf, "result", "PHONE_RESULT_OK") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                 ret = 1;
             }
             break;
@@ -2673,8 +2330,8 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
             if (p->savedResp != 0) {
                 StarRec_PAL_TimerStart(p->offTimer, 30000, sPhone_SwitchOffTimerExpired, p, &p->offTimerId);
                 internStarRec_PAL_free(gcf);
-            } else if (sPhone_SendGCFResp(p, gcf, str_result, str_result_ok) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+            } else if (sPhone_SendGCFResp(p, gcf, "result", "PHONE_RESULT_OK") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                 ret = 1;
             }
             break;
@@ -2690,14 +2347,15 @@ static inline int sPhone_ProcessResponseOK(struct sPhone *p, struct sPhoneResp *
         case 32:
         case 33:
         case 34:
-            if (sPhone_SendCallHandlingResp(p, gcf, str_reason_unknown, str_result_ok) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendCallHandlingResp);
+            if (sPhone_SendCallHandlingResp(p, gcf, "PHONE_REASON_UNKNOWN", "PHONE_RESULT_OK") != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendCallHandlingResp() failed.");
                 ret = 1;
             }
             break;
         default:
-            if (sPhone_SendGCFResp(p, gcf, str_result, str_result_ok) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ok_sPhone_SendGCFResp);
+            if (sPhone_SendGCFResp(p, gcf, "result", "PHONE_RESULT_OK") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseOK(): sPhone_SendGCFResp() failed.");
                 ret = 1;
             }
             break;
@@ -2717,26 +2375,27 @@ int sPhone_ProcessResponse(struct sPhone *p, struct sPhoneResp *resp)
     if (p == 0)
         ret = 1;
     else if (resp == 0) {
-        CDispatcher_SendError2Router(p->owner, msg_invalid_parameter);
+        CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponse(): invalid parameter.");
         ret = 1;
     } else {
         if (resp->async == 0) {
             if (ResponseMgr_GetRespStruct(p->respMgr, resp->id, &gcf) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ResponseMgr_GetRespStruct);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponse(): ResponseMgr_GetRespStruct() failed.");
                 ret = 1;
             } else if (ResponseMgr_Remove(p->respMgr, gcf) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ResponseMgr_Remove);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponse(): ResponseMgr_Remove() failed.");
                 ret = 1;
             }
         }
         if (ret == 0) {
             if (resp->status == 0) {
                 if (sPhone_ProcessResponseOK(p, resp, gcf) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_sPhone_ProcessResponseOK);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponse(): sPhone_ProcessResponseOK() failed.");
                     ret = 1;
                 }
             } else if (sPhone_ProcessResponseNOK(p, resp, gcf) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_sPhone_ProcessResponseNOK);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponse(): sPhone_ProcessResponseNOK() failed.");
                 ret = 1;
             }
         }

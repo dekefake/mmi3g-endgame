@@ -100,7 +100,7 @@ struct sml {
     struct sml_cfg *cfg;
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
 void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
 unsigned char sml_UIntToStr(char *dst, unsigned int v) __asm__("FUN_080b2d94");
 void smlt_Dispatch(void *ev) __asm__("FUN_080b3ab4");
@@ -108,9 +108,6 @@ int smlc_Open(void *cb, int mode) __asm__("FUN_080c3fd0");
 int smlc_AddTarget(void *t) __asm__("FUN_080c4214");
 int smlc_AddItem(void *it) __asm__("FUN_080c4a70");
 int smlc_Suspend(void) __asm__("FUN_080c4da4");
-
-extern const char str_devinfUri[] __asm__("s_082d2f14");
-extern const char str_devinfType[] __asm__("s_082d2f20");
 
 int sml_Start(struct sml *s, struct sml_dbs *dbs, struct sml_blob *blob) __asm__("FUN_080b2df8");
 
@@ -185,8 +182,8 @@ int sml_Start(struct sml *s, struct sml_dbs *dbs, struct sml_blob *blob)
             bt_memset(d, 0, 64);
             d->cmd = 33;
             d->kind = mode;
-            d->uri = str_devinfUri;
-            d->type = str_devinfType;
+            d->uri = "./devinf11";
+            d->type = "application/vnd.syncml-devinf+wbxml";
             d->data = blob->data;
             d->len = blob->len;
             smlc_AddItem(d);

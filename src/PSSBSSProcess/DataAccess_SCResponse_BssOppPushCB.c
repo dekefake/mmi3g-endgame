@@ -19,14 +19,9 @@ struct DA_pushResp {
     void *data;
 };
 
-extern const char msg_notOpen[] __asm__("s_082d813c");
-extern const char msg_exportFailed[] __asm__("s_082d8178");
-extern const char msg_abort[] __asm__("s_082d81dc");
-extern const char msg_discard[] __asm__("s_082d8214");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int DataAccess_DeviceData_VCExportEvent(struct DataAccess *m, void *data) __asm__("FUN_080c0874");
 
 void DataAccess_SCResponse_BssOppPushCB(void *arg, int status) __asm__("FUN_080b94c0");
@@ -39,15 +34,16 @@ void DataAccess_SCResponse_BssOppPushCB(void *arg, int status)
         return;
     if (ctx->m != 0) {
         if (ctx->m->opened != 1 || ctx->m->type != 3)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_notOpen);
+            CDispatcher_SendError2Router(ctx->m->owner, "DataAccess_SCResponse_BssOppPushCB(): OPP-Service not open");
         else if (status == 1) {
             if (DataAccess_DeviceData_VCExportEvent(ctx->m, ctx->data) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_exportFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DataAccess_SCResponse_BssOppPushCB(): function call DataAccess_DeviceData_VCExportEvent() failed.");
             ctx->m->opp->pushing = 0;
         } else if (status == 2)
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_abort);
+            CDispatcher_SendInfo2Router(ctx->m->owner, "DataAccess_SCResponse_BssOppPushCB(), GCFMSGMGR_ABORT.");
         else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discard);
+            CDispatcher_SendInfo2Router(ctx->m->owner, "DataAccess_SCResponse_BssOppPushCB(), GCFMSGMGR_DISCARD.");
     }
     internStarRec_PAL_free(ctx);
 }

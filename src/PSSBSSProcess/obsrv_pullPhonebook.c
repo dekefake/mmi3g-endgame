@@ -8,8 +8,6 @@ struct obsrv_pathReq {
     int fc;
 };
 
-extern const char s_08390440[] __asm__("s_08390440");
-
 void bt_putBE16(unsigned char *p, unsigned short v) __asm__("FUN_081ea0d2");
 int obex_srvAddHeader(struct obsrv *p, unsigned char id, void *data, unsigned short len) __asm__("FUN_08223d24");
 int obex_srvSetPath(struct obsrv *p, struct obsrv_pathReq *r, int flags) __asm__("FUN_08224c74");
@@ -48,7 +46,7 @@ int obsrv_pullPhonebook(struct obsrv *p, const char *name, unsigned char *info)
     w = obsrv_wideName(name);
     if (w != 0) {
         req.name = w;
-        req.type = s_08390440;
+        req.type = "x-bt/phonebook";
         req.p = p;
         req.fc = 0;
         p->st = 2;

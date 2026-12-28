@@ -15,15 +15,9 @@ struct VCardParser {
     int f40d4;
 };
 
-extern const char msg_noParser[] __asm__("s_08267158");
-extern const char msg_noData[] __asm__("s_0826719c");
-extern const char msg_tooLong[] __asm__("s_082671e0");
-extern const char msg_strcpy[] __asm__("s_08267230");
-extern const char msg_exceeds[] __asm__("s_08267274");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
 
 int DataAccess_AppendVCardParserData(struct DataAccess *da, struct VCardParser *p, int unused, const char *data) __asm__("FUN_0806436c");
 
@@ -35,13 +29,14 @@ int DataAccess_AppendVCardParserData(struct DataAccess *da, struct VCardParser *
         ret = 1;
     else if (p == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_noParser);
+        CDispatcher_SendError2Router(da->owner, "DataAccess_AppendVCardParserData(): Invalid Ptr (pParserObject).");
     } else if (data == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_noData);
+        CDispatcher_SendError2Router(da->owner, "DataAccess_AppendVCardParserData(): Invalid Parameter (pDataBuf).");
     } else if (StarRec_PAL_strlen(data) > 0x800) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_tooLong);
+        CDispatcher_SendError2Router(da->owner,
+            "DataAccess_AppendVCardParserData(): GCF-String exceeds pParserObject.pDataBuf.");
     } else {
         if (p->f40d4 == 1)
             p->f2010 = p->buf805 + p->f200c;
@@ -49,10 +44,12 @@ int DataAccess_AppendVCardParserData(struct DataAccess *da, struct VCardParser *
             p->f2010 = p->buf805;
         if (StarRec_PAL_strcat(p->buf805, data) == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_strcpy);
+            CDispatcher_SendError2Router(da->owner,
+                "sDataAccess_Common_RespCB(), StarRec_PAL_strcpy(pDataBuf) failed .");
         } else if (StarRec_PAL_strlen(p->buf805) > sizeof(p->buf805)) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_exceeds);
+            CDispatcher_SendError2Router(da->owner,
+                "sDataAccess_Common_RespCB(): (RemainingStream + pData) exceeds pDataBuf.");
         } else
             p->f200c = StarRec_PAL_strlen(p->buf805);
     }

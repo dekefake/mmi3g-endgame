@@ -107,81 +107,51 @@ struct DataAccess {
     int f2b8;
 };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("FUN_08047174");
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int ConfigMgr_GetValueStringDef(void *cfg, const char *section, const char *key, const char *def, const char **value,
-                                unsigned long *len) __asm__("FUN_08048000");
-int ConfigMgr_GetArrayCount(void *cfg, const char *sec, const char *key, unsigned long *count) __asm__("FUN_080468ec");
+                                unsigned long *len) __asm__("ConfigMgr_GetValueStringDef");
+int ConfigMgr_GetArrayCount(void *cfg, const char *sec, const char *key, unsigned long *count) __asm__("ConfigMgr_GetNumValueElems");
 int ConfigMgr_GetValueStringElem(void *cfg, const char *section, const char *key, unsigned int i, const char **s,
-                                 unsigned long *len) __asm__("FUN_08048070");
+                                 unsigned long *len) __asm__("ConfigMgr_GetValueStringElem");
 int Config_GetInt(void *cfg, const char *sect, const char *key, int a, int min, int max, int def, int *out)
-    __asm__("FUN_080484d0");
+    __asm__("ConfigMgr_GetValueIntegerElemDef");
 int EntryType_fromStr(const char *s, int *out) __asm__("FUN_08062820");
 int VCardProperty_fromStr(const char *s, int *out) __asm__("FUN_080627e8");
-int StarRec_PAL_MutexInit(void **mutex) __asm__("FUN_08048380");
-int SysCallMgr_Init(void **mgr, void *owner, int n, int timeout, int flags) __asm__("FUN_08048d3c");
-int EventMgr_Init(void **m, void *owner) __asm__("FUN_0804759c");
+int StarRec_PAL_MutexInit(void **mutex) __asm__("StarRec_PAL_MutexInit");
+int SysCallMgr_Init(void **mgr, void *owner, int n, int timeout, int flags) __asm__("SysCallMgr_Init");
+int EventMgr_Init(void **m, void *owner) __asm__("EventMgr_Init");
 int ResponseMgr_Init(void **pp) __asm__("FUN_0813ed8c");
-int StarRec_StrCodecMgrInit(void **mgr, const void **codecs) __asm__("FUN_08047c48");
-int StarRecUniConv_Init(void **conv, const char *name, int a, int b, int c) __asm__("FUN_08047740");
-int StarRec_PAL_SemaInit(void **s, int n) __asm__("FUN_08047120");
+int StarRec_StrCodecMgrInit(void **mgr, const void **codecs) __asm__("StarRec_StrCodecMgrInit");
+int StarRecUniConv_Init(void **conv, const char *name, int a, int b, int c) __asm__("StarRecUniConv_Init");
+int StarRec_PAL_SemaInit(void **s, int n) __asm__("StarRec_PAL_SemaInit");
 int sDataAccess_ProtocolInit(struct DataAccess *self) __asm__("FUN_08062954");
-int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio) __asm__("FUN_08048770");
-int GCFMsgMgr_Init(void **m, int n, const char *name, int prio) __asm__("FUN_08047350");
+int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio) __asm__("StarRec_PAL_ThreadInit");
+int GCFMsgMgr_Init(void **m, int n, const char *name, int prio) __asm__("GCFMsgMgr_Init");
 int sDataAccess_RegisterCallbacks(struct DataAccess *m) __asm__("FUN_080644cc");
-int StarRec_PAL_ThreadCreate(void *thread, int (*func)(void *), void *arg) __asm__("FUN_08048984");
+int StarRec_PAL_ThreadCreate(void *thread, int (*func)(void *), void *arg) __asm__("StarRec_PAL_ThreadCreate");
 int sDataAccess_ProcessThread(void *arg) __asm__("FUN_0806253c");
 int DataAccess_DeInit(struct DataAccess **pp) __asm__("FUN_08061a5c");
 
-extern const void *dataAccess_codecs[] __asm__("d_0839ee78");
-
-extern const char msg_config[] __asm__("s_08262cc0");
-extern const char key_name[] __asm__("s_08262d00");
-extern const char msg_name[] __asm__("s_08262d08");
-extern const char msg_calloc[] __asm__("s_08262d58");
-extern const char msg_strcpy[] __asm__("s_08262d9c");
-extern const char key_listSize[] __asm__("s_08262de8");
-extern const char msg_listSize[] __asm__("s_08262df8");
-extern const char key_cycleTime[] __asm__("s_08262e4c");
-extern const char msg_cycleTime[] __asm__("s_08262e60");
-extern const char key_parserBehavior[] __asm__("s_08262ebc");
-extern const char str_deviceDataEntry[] __asm__("s_08262ecc");
-extern const char msg_parserBehavior[] __asm__("s_08262ee0");
-extern const char msg_parserBehaviorId[] __asm__("s_08262f38");
-extern const char key_parserMode[] __asm__("s_08262f8c");
-extern const char msg_parserMode[] __asm__("s_08262f98");
-extern const char str_empty[] __asm__("s_08262fec");
-extern const char key_propertyFilter[] __asm__("s_0826302c");
-extern const char msg_propertyFilter[] __asm__("s_0826303c");
-extern const char msg_propertyFilterElem[] __asm__("s_08263090");
-extern const char msg_propertyFilterEmpty[] __asm__("s_082630e8");
-extern const char msg_checkDef[] __asm__("s_08263130");
-extern const char msg_mutex[] __asm__("s_0826316c");
-extern const char msg_sysCallMgr[] __asm__("s_082631a8");
-extern const char msg_eventMgr[] __asm__("s_082631e0");
-extern const char msg_respMgr[] __asm__("s_08263214");
-extern const char msg_codec[] __asm__("s_0826324c");
-extern const char str_iso[] __asm__("s_0826328c");
-extern const char msg_uniConv[] __asm__("s_08263298");
-extern const char msg_sema[] __asm__("s_082632d4");
-extern const char msg_protocol[] __asm__("s_08263310");
-extern const char str_processThread[] __asm__("s_08263350");
-extern const char msg_threadInit[] __asm__("s_0826336c");
-extern const char str_msgMgrThread[] __asm__("s_082633ac");
-extern const char msg_gcfMsgMgr[] __asm__("s_082633c8");
-extern const char msg_regCb[] __asm__("s_08263404");
-extern const char msg_threadCreate[] __asm__("s_08263448");
-
 int DataAccess_Init(struct DataAccess **pp, void *owner, void *cfg, struct DataAccessInfo *info) __asm__("FUN_08061e24");
+
+void StarRec_NoneCodecEncode();
+void StarRec_NoneCodecDecode();
+void StarRec_HexCodecEncode();
+void StarRec_HexCodecDecode();
+
+const void *dataAccess_codecs[] __asm__("d_0839ee78") = {
+    "CODEC_NONE", StarRec_NoneCodecEncode, StarRec_NoneCodecDecode, "CODEC_HEX", StarRec_HexCodecEncode,
+    StarRec_HexCodecDecode, 0, 0, 0
+};
 
 static __inline__ int sDataAccess_CheckDefValues(struct DataAccess *const m, void *const cfg)
 {
     int err = 0;
-    char buf[64];
     const char *value;
     unsigned long len;
     int val;
@@ -202,40 +172,48 @@ static __inline__ int sDataAccess_CheckDefValues(struct DataAccess *const m, voi
         err = 1;
     else if (cfg == 0) {
         err = 1;
-        CDispatcher_SendError2Router(m->owner, msg_config);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_CheckDefValues(), invalid Parameter [pConfigMgr].");
     }
     if (err != 1) {
-        if (ConfigMgr_GetValueStringDef(cfg, m->info->component, key_name, m->info->component, &value, &len) != 0) {
+        if (ConfigMgr_GetValueStringDef(cfg, m->info->component, "Name", m->info->component, &value, &len) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_name);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_CheckDefValues(), function ConfigMgr_GetValueStringDef() failed.");
         } else if ((m->name = internStarRec_PAL_calloc(len + 1, 1)) == 0) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_calloc);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_CheckDefValues(), function StarRec_PAL_calloc() failed.");
         } else if (StarRec_PAL_strcpy(m->name, value) == 0) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_strcpy);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_CheckDefValues(), function gcf_strcpy(componentName) failed.");
         }
     }
     if (err != 1) {
-        if (Config_GetInt(cfg, m->info->component, key_listSize, 0, 1, 1000, 30, &val) != 0) {
+        if (Config_GetInt(cfg, m->info->component, "StringListSize", 0, 1, 1000, 30, &val) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_listSize);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_CheckDefValues(), function ConfigMgr_GetValueIntegerElemDef() failed.");
         }
     }
     if (err != 1) {
-        if (Config_GetInt(cfg, m->info->component, key_cycleTime, 0, 10, 100, 20, &m->secProcCycleTime) != 0) {
+        if (Config_GetInt(cfg, m->info->component, "SecProcCycleTime", 0, 10, 100, 20, &m->secProcCycleTime) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_cycleTime);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_CheckDefValues(), ConfigMgr_GetValueIntegerElemDef(SecProcCycleTime) failed.");
         }
     }
     if (err != 1) {
         type = 1;
-        if (ConfigMgr_GetValueStringDef(cfg, m->info->component, key_parserBehavior, str_deviceDataEntry, &str, &slen) != 0) {
+        if (ConfigMgr_GetValueStringDef(cfg, m->info->component, "ParserBehavior", "DeviceData.Entry", &str,
+            &slen) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_parserBehavior);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_CheckDefValues(), ConfigMgr_GetValueIntegerElemDef(ParserBehavior) failed.");
         } else if (EntryType_fromStr(str, &type) == 1) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_parserBehaviorId);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_CheckDefValues(), function call DataAccess_vcParserBehaviorID() failed.");
         } else {
             m->entryType = type;
             str = 0;
@@ -243,9 +221,10 @@ static __inline__ int sDataAccess_CheckDefValues(struct DataAccess *const m, voi
         }
     }
     if (err != 1) {
-        if (Config_GetInt(cfg, m->info->component, key_parserMode, 0, 0, 1, 1, &m->parserMode) != 0) {
+        if (Config_GetInt(cfg, m->info->component, "ParserMode", 0, 0, 1, 1, &m->parserMode) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_parserMode);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_CheckDefValues(), ConfigMgr_GetValueIntegerElemDef(ParserMode) failed.");
         } else {
             str = 0;
             slen = 0;
@@ -253,28 +232,30 @@ static __inline__ int sDataAccess_CheckDefValues(struct DataAccess *const m, voi
     }
     if (err != 1) {
         count = 0;
-        buf[0] = str_empty[0];
-        memset(buf + 1, 0, 63);
+    char buf[64] = "";
         i = 0;
         id = 0;
         filter = m->filter;
         StarRec_PAL_memset(filter, 0, sizeof(m->filter));
-        switch (ConfigMgr_GetArrayCount(cfg, m->info->component, key_propertyFilter, &count)) {
+        switch (ConfigMgr_GetArrayCount(cfg, m->info->component, "PropertyFilter", &count)) {
         case 9:
             StarRec_PAL_memset(filter, 1, sizeof(m->filter));
             break;
         default:
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_propertyFilter);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_CheckDefValues(), ConfigMgr_GetNumValueElems(PropertyFilter) failed.");
             break;
         case 0:
             for (; (err != 1) & (count > i); i++) {
-                if (ConfigMgr_GetValueStringElem(cfg, m->info->component, key_propertyFilter, i, &str, &slen) != 0) {
+                if (ConfigMgr_GetValueStringElem(cfg, m->info->component, "PropertyFilter", i, &str, &slen) != 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_propertyFilterElem);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_CheckDefValues(), ConfigMgr_GetValueIntegerElemDef(PropertyFilter) failed.");
                 } else if (slen == 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_propertyFilterEmpty);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_CheckDefValues(), entry must have at least one character.");
                 } else {
                     StarRec_PAL_memset(buf, 0, sizeof(buf));
                     StarRec_PAL_strncpy(buf, str, slen);
@@ -388,45 +369,48 @@ int DataAccess_Init(struct DataAccess **pp, void *owner, void *cfg, struct DataA
         m->buf2b4 = 0;
         if (sDataAccess_CheckDefValues(m, cfg) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_checkDef);
+            CDispatcher_SendError2Router(m->owner, "DataAccess_Init(), function sPhone_CheckDefValues() failed.");
         } else if (StarRec_PAL_MutexInit(&m->mutex3c) != 0 || StarRec_PAL_MutexInit(&m->mutex40) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_mutex);
+            CDispatcher_SendError2Router(m->owner, "DataAccess_Init(), function StarRec_PAL_MutexInit() failed.");
         } else if (SysCallMgr_Init(&m->sysCallMgr, owner, 4, 1000, 1) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_sysCallMgr);
+            CDispatcher_SendError2Router(m->owner, "DataAccess_Init(), function SysCallMgr_Init() failed.");
         } else if (EventMgr_Init(&m->eventMgr, owner) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_eventMgr);
+            CDispatcher_SendError2Router(owner, "DataAccess_Init(), function EventMgr_Init() failed.");
         } else if (ResponseMgr_Init(&m->respMgr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_respMgr);
+            CDispatcher_SendError2Router(m->owner, "DataAccess_Init(), function ResponseMgr_Init() failed.");
         } else if (StarRec_StrCodecMgrInit(&m->codecMgr, dataAccess_codecs) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_codec);
-        } else if (StarRecUniConv_Init(&m->uniConv, str_iso, 0, 0, 0) != 0) {
+            CDispatcher_SendError2Router(m->owner, "DataAccess_Init(), function StarRec_StrCodecMgrInit() failed.");
+        } else if (StarRecUniConv_Init(&m->uniConv, "ISO_8859-1", 0, 0, 0) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_uniConv);
+            CDispatcher_SendError2Router(m->owner, "DataAccess_Init(), function StarRecUniConv_Init() failed.");
         } else if (StarRec_PAL_SemaInit(&m->processSema, 0) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_sema);
+            CDispatcher_SendError2Router(m->owner, "DataAccess_Init(), function StarRec_PAL_SemaInit() failed.");
         } else {
             if (sDataAccess_ProtocolInit(m) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_protocol);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Init(), function sDataAccess_ProtocolInit() failed.");
             }
-            if (StarRec_PAL_ThreadInit(&m->thread, str_processThread, 1) != 0) {
+            if (StarRec_PAL_ThreadInit(&m->thread, "DataAccess_ProcessThread", 1) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_threadInit);
-            } else if (GCFMsgMgr_Init(&m->gcfMsgMgr, 16, str_msgMgrThread, 1) != 0) {
+                CDispatcher_SendError2Router(m->owner, "DataAccess_Init(), function StarRec_PAL_ThreadInit() failed.");
+            } else if (GCFMsgMgr_Init(&m->gcfMsgMgr, 16, "DataAccess_GCFMsgMgrThread", 1) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(owner, msg_gcfMsgMgr);
+                CDispatcher_SendError2Router(owner, "ERROR DataAccess_Init(): StarRec_PAL_ThreadInit() failed.");
             } else if (sDataAccess_RegisterCallbacks(m) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_regCb);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Init(), function DataAccess_RegisterCallbacks() failed.");
             } else if (StarRec_PAL_ThreadCreate(m->thread, sDataAccess_ProcessThread, m) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_threadCreate);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Init(), function StarRec_PAL_ThreadCreate() failed.");
             } else {
                 m->wakeup = 0;
                 m->quit = 0;

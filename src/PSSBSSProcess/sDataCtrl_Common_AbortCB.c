@@ -1,11 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFMsgMgr_AbortSysCall(void *mgr, int id) __asm__("FUN_08048d90");
-
-extern const char msg_invalid_param[] __asm__("s_0826202c");
-extern const char msg_invalid_type[] __asm__("s_0826206c");
-extern const char msg_not_found[] __asm__("s_082620a0");
-extern const char msg_abort_failed[] __asm__("s_082620e0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFMsgMgr_AbortSysCall(void *mgr, int id) __asm__("GCFMsgMgr_AbortSysCall");
 
 struct DataCtrl {
     void *owner;
@@ -25,18 +20,20 @@ int sDataCtrl_Common_AbortCB(struct DataCtrl *self, int *pCallGCFStruct)
         ret = 1;
     else if (pCallGCFStruct == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_param);
+        CDispatcher_SendError2Router(self->owner, "sDataCtrl_Common_AbortCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (pCallGCFStruct[0] != 3) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_type);
+        CDispatcher_SendError2Router(self->owner, "sDataCtrl_Common_AbortCB(), invalid message type.");
     } else {
         r = GCFMsgMgr_AbortSysCall(self->gcfMsgMgr, pCallGCFStruct[2]);
         if (r != 0) {
             if (r == 5)
-                CDispatcher_SendError2Router(self->owner, msg_not_found);
+                CDispatcher_SendError2Router(self->owner,
+                    "sDataCtrl_Common_AbortCB(), system call not found for aborting.");
             else {
                 ret = 1;
-                CDispatcher_SendError2Router(self->owner, msg_abort_failed);
+                CDispatcher_SendError2Router(self->owner,
+                    "sDataCtrl_Common_AbortCB(), function call GCFMsgMgr_AbortSysCall() failed.");
             }
         }
     }

@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "avrcpconn.h"
 
-extern const char fmt_register_ok[] __asm__("s_08390114");
-extern const char fmt_register_error[] __asm__("s_083900d4");
-
 struct bt_addr {
     unsigned char b[6];
 };
@@ -768,15 +765,17 @@ static void avrcp_onResponse(struct avrcp_conn *c, struct avrcp_ev *e)
         if ((unsigned char)ev >= 1 && (unsigned char)ev <= 7) {
             if (ev == 4) {
                 if (avrcp_connSetEvent(c, 5, 1) != 2)
-                    StarRec_PAL_sprintf(buf, fmt_register_error, 5, e->err);
+                    StarRec_PAL_sprintf(buf, "avrcpEventMdaResponse ERROR: Registration of 0x%X, status = %d", 5,
+                        e->err);
                 else
-                    StarRec_PAL_sprintf(buf, fmt_register_ok, 5, e->err);
+                    StarRec_PAL_sprintf(buf, "avrcpEventMdaResponse OK: Registration of 0x%X, status = %d", 5, e->err);
             } else {
                 unsigned char n = ev + 1;
                 if (avrcp_connSetEvent(c, n, 0) != 2)
-                    StarRec_PAL_sprintf(buf, fmt_register_error, n, e->err);
+                    StarRec_PAL_sprintf(buf, "avrcpEventMdaResponse ERROR: Registration of 0x%X, status = %d", n,
+                        e->err);
                 else
-                    StarRec_PAL_sprintf(buf, fmt_register_ok, n, e->err);
+                    StarRec_PAL_sprintf(buf, "avrcpEventMdaResponse OK: Registration of 0x%X, status = %d", n, e->err);
             }
         } else
             c->active = 0;

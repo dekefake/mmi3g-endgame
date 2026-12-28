@@ -32,14 +32,15 @@ struct btpc_ev {
     unsigned char status;
 };
 
-extern struct btpc_svc btpc_svc __asm__("d_083c17bc");
-extern const unsigned char btpc_uuids[] __asm__("d_083901c0");
+struct btpc_svc btpc_svc __asm__("d_083c17bc");
 
 struct btpc *btpc_find(char *h) __asm__("FUN_0820d88c");
 int btpc_svcSearch(struct btpc_svc *s, unsigned char a) __asm__("FUN_081f86f8");
 int sdp_parse(struct btpc_svc *s) __asm__("FUN_081f7f48");
 int btport_connect(struct btport *p, void *addr, unsigned char srv) __asm__("FUN_0820bbbc");
 void btpc_release(struct btpc *p) __asm__("FUN_0820dc24");
+
+const unsigned char btpc_uuids[20] __asm__("d_083901c0") = { 53, 9, 25, 17, 8, 25, 1, 0, 25, 0, 3, 0, 100, 53, 3, 9, 0, 4 };
 
 void btpc_event(struct btport_ev *e)
 {

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GPhoneReq {
     int id;
     unsigned int code;
@@ -18,7 +18,7 @@ struct GPhoneCnum {
     void (*cb)(void *ctx);
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 int GPhoneCnum_Init(struct GPhoneCnum *n, void *srv, void *job) __asm__("FUN_081a6044");
 int GPhoneCnum_DeInit(struct GPhoneCnum *n) __asm__("FUN_081a6090");

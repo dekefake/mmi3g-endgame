@@ -18,16 +18,10 @@ struct DA_abortCtx {
     struct DataAccess *m;
 };
 
-extern const char str_result[] __asm__("s_082d5fd4");
-extern const char str_resultOk[] __asm__("s_082d5e94");
-extern const char msg_sendFailed[] __asm__("s_082d8ae0");
-extern const char msg_abort[] __asm__("s_082d8b38");
-extern const char msg_discard[] __asm__("s_082d8b74");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int DataAccess_SendGCFResp(struct DataAccess *m, void *resp, const char *name, const char *value) __asm__("FUN_08065c18");
 
 void DataAccess_SCResponse_BssPBAPAbortCB(void *arg, int status) __asm__("FUN_080b9ea4");
@@ -48,8 +42,9 @@ void DataAccess_SCResponse_BssPBAPAbortCB(void *arg, int status)
         if (status == 1) {
             ctx->m->pbap->busy = 0;
             if (have == 1 && resp != 0) {
-                if (DataAccess_SendGCFResp(ctx->m, resp, str_result, str_resultOk) != 0) {
-                    CDispatcher_SendError2Router(ctx->m->owner, msg_sendFailed);
+                if (DataAccess_SendGCFResp(ctx->m, resp, "result", "DA_RESULT_OK") != 0) {
+                    CDispatcher_SendError2Router(ctx->m->owner,
+                        "DataAccess_SCResponse_BssPBAPAbortCB(): function call DataAccess_SendGCFResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                 }
                 ctx->m->state = 0xff;
@@ -57,9 +52,9 @@ void DataAccess_SCResponse_BssPBAPAbortCB(void *arg, int status)
                 ctx->m->count = 0;
             }
         } else if (status == 2)
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_abort);
+            CDispatcher_SendInfo2Router(ctx->m->owner, "DataAccess_SCResponse_BssPBAPAbortCB(), GCFMSGMGR_ABORT.");
         else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discard);
+            CDispatcher_SendInfo2Router(ctx->m->owner, "DataAccess_SCResponse_BssPBAPAbortCB(), GCFMSGMGR_DISCARD.");
     }
     internStarRec_PAL_free(ctx);
 }

@@ -19,17 +19,12 @@ struct sPhone {
     const char *codec;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out, int *outLen) __asm__("FUN_08049244");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out, int *outLen) __asm__("StarRec_StrCodecMgrEncode");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 int sPhone_Write_Call(struct sPhone *p, int handle, const char *codec, const char *data) __asm__("FUN_081312e8");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPhone_WriteFunc(void *handle, const void *buf, int size, int idx) __asm__("FUN_081313f0");
-
-extern const char msg_wrInvalid[] __asm__("s_0832822c");
-extern const char msg_wrCalloc[] __asm__("s_08328254");
-extern const char msg_wrEncode[] __asm__("s_08328288");
-extern const char msg_wrCall[] __asm__("s_083282c0");
 
 int sPhone_WriteFunc(void *handle, const void *buf, int size, int idx)
 {
@@ -43,22 +38,22 @@ int sPhone_WriteFunc(void *handle, const void *buf, int size, int idx)
     else {
         p = handle;
         if (buf == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_wrInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_WriteFunc(): invalid parameter.");
             ret = -1;
         } else if (p->closing != 0)
             ret = -1;
         else {
             if (StarRec_StrCodecMgrEncode(p->codecMgr, p->codec, buf, size, 0, &outLen) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_wrEncode);
+                CDispatcher_SendError2Router(p->owner, "sPhone_WriteFunc(): StarRec_StrCodecMgrEncode() failed.");
                 ret = -1;
             } else if ((out = internStarRec_PAL_calloc(outLen, 1)) == 0) {
-                CDispatcher_SendError2Router(p->owner, msg_wrCalloc);
+                CDispatcher_SendError2Router(p->owner, "sPhone_WriteFunc(): StarRec_PAL_calloc() failed.");
                 ret = -1;
             } else if (StarRec_StrCodecMgrEncode(p->codecMgr, p->codec, buf, size, out, &outLen) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_wrEncode);
+                CDispatcher_SendError2Router(p->owner, "sPhone_WriteFunc(): StarRec_StrCodecMgrEncode() failed.");
                 ret = -1;
             } else if (sPhone_Write_Call(p, p->chan[idx].handle, p->codec, out) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_wrCall);
+                CDispatcher_SendError2Router(p->owner, "sPhone_WriteFunc(): sPhone_Write_Call() failed.");
                 ret = -1;
             } else {
                 ret = size;

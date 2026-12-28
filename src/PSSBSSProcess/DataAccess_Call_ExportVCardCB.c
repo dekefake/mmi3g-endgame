@@ -36,13 +36,13 @@ struct DA_vcItem {
     void *values;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int SysCallMgr_CreateAbrtHeader(void *hdr, int id, int request, void **out) __asm__("FUN_08046f98");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int SysCallMgr_CreateAbrtHeader(void *hdr, int id, int request, void **out) __asm__("SysCallMgr_CreateAbrtHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int DataAccess_SendGCFResp(struct DA_Instance *m, void *resp, const char *name, const char *value) __asm__("FUN_08065c18");
 int DA_vcExport_Type_VCARD(struct DA_Instance *self, struct DA_vcItem *pData, struct DA_vcParser *pParserObject,
                            int *pSendRequest) __asm__("FUN_080c0a58");
@@ -54,26 +54,12 @@ int DA_vcExport_CheckSendVCardBuf(struct DA_Instance *self, struct DA_oppObj *pO
                                   struct DA_vcParser *pParserObject, const char *pSysCallName, int mode,
                                   int *pResponse) __asm__("FUN_080c0690");
 
-extern const char s_OK[] __asm__("s_082d5e94");
-extern const char s_NOT_ALLOWED[] __asm__("s_082d5ea4");
-extern const char s_SYSTEM_ERROR[] __asm__("s_082d5ebc");
-extern const char s_ABORTED[] __asm__("s_082d5fc0");
-extern const char s_TIMEOUT[] __asm__("s_082d7480");
-extern const char key_result[] __asm__("s_082d5fd4");
-extern const char msg_propertyFailed[] __asm__("s_082d73d0");
-extern const char msg_terminateFailed[] __asm__("s_082d7428");
-extern const char msg_abrtHeader[] __asm__("s_082d7494");
-extern const char msg_sendAbort[] __asm__("s_082d74e8");
-extern const char msg_discarded[] __asm__("s_082d7540");
-extern const char msg_aborted[] __asm__("s_082d7594");
-extern const char msg_respFailed[] __asm__("s_082d75e4");
-
 void DataAccess_Call_ExportVCardCB(void *arg, int status) __asm__("FUN_080b8900");
 
 void DataAccess_Call_ExportVCardCB(void *arg, int status)
 {
     struct DA_vcItem *ctx = arg;
-    const char *result = s_OK;
+    const char *result = "DA_RESULT_OK";
     int ret = 0;
     int send = 0;
     int response;
@@ -86,7 +72,7 @@ void DataAccess_Call_ExportVCardCB(void *arg, int status)
             parser = &ctx->inst->opp->parser;
             opp = ctx->inst->opp;
             if (ctx->inst->svcOpen != 1 || ctx->inst->svcType != 3)
-                result = s_NOT_ALLOWED;
+                result = "DA_RESULT_NOT_ALLOWED";
             else {
                 if (opp->open == 0)
                     opp->open = status;
@@ -97,19 +83,22 @@ void DataAccess_Call_ExportVCardCB(void *arg, int status)
                     ret = DA_vcExport_Type_VCARD(ctx->inst, ctx, parser, &send);
                     if (ret == 0)
                         goto check;
-                    CDispatcher_SendError2Router(ctx->inst->owner, msg_propertyFailed);
+                    CDispatcher_SendError2Router(ctx->inst->owner,
+                        "DataAccess_Call_ExportVCardCB(): function call DataAccess_vcExport_Property() failed.");
                     break;
                 case 1:
                     ret = DA_vcExport_Type_PROPERTY(ctx->inst, ctx, parser, &send);
                     if (ret == 0)
                         goto check;
-                    CDispatcher_SendError2Router(ctx->inst->owner, msg_propertyFailed);
+                    CDispatcher_SendError2Router(ctx->inst->owner,
+                        "DataAccess_Call_ExportVCardCB(): function call DataAccess_vcExport_Property() failed.");
                     break;
                 case 2:
                     ret = DA_vcExport_Type_TERMINATE(ctx->inst, ctx, parser, &send);
                     if (ret == 0)
                         goto check;
-                    CDispatcher_SendError2Router(ctx->inst->owner, msg_terminateFailed);
+                    CDispatcher_SendError2Router(ctx->inst->owner,
+                        "DataAccess_Call_ExportVCardCB(): function call DataAccess_vcExport_TERMINATE() failed.");
                     break;
                 }
                 if (ret == 0) {
@@ -122,7 +111,7 @@ check:
                         struct DA_oppObj *o;
 
                         response = zero;
-                        result = s_OK;
+                        result = "DA_RESULT_OK";
                         inst = ctx->inst;
                         o = *(struct DA_oppObj **)((char *)inst + ko);
                         DA_vcExport_CheckSendVCardBuf(inst, o, &o->parser, *(const char **)((char *)inst + ks), send,
@@ -131,34 +120,40 @@ check:
                     if (response == 0)
                         ;
                     else if (response == 1)
-                        result = s_TIMEOUT;
+                        result = "DA_RESULT_TIMEOUT";
                     else {
                         int ki = 0x12c;
                         abrt = 0;
-                        result = s_SYSTEM_ERROR;
+                        result = "DA_RESULT_SYSTEM_ERROR";
                         if (SysCallMgr_CreateAbrtHeader(ctx->inst->sysCallHdr, *(int *)((char *)ctx->inst + ki),
                                                         parser->request, &abrt) != 0)
-                            CDispatcher_SendError2Router(ctx->inst->owner, msg_abrtHeader);
+                            CDispatcher_SendError2Router(ctx->inst->owner,
+                                "DataAccess_Call_ExportVCardCB(), function call SysCallMgr_CreateAbrtHeader invalid.");
                         if (CDispatcher_SendGCFStruct2Router(ctx->inst->owner, abrt) != 0) {
                             GCFStruct_FreeGCFStruct(abrt);
-                            CDispatcher_SendError2Router(ctx->inst->owner, msg_sendAbort);
+                            CDispatcher_SendError2Router(ctx->inst->owner,
+                                "DataAccess_Call_ExportVCardCB(), send GCF ABORT [BSS_OPPCLIENT_Push] to router failed.");
                         }
                     }
                 }
             }
-            if (DataAccess_SendGCFResp(ctx->inst, ctx->resp, key_result, result) != 0)
-                CDispatcher_SendError2Router(ctx->inst->owner, msg_respFailed);
+            if (DataAccess_SendGCFResp(ctx->inst, ctx->resp, "result", result) != 0)
+                CDispatcher_SendError2Router(ctx->inst->owner,
+                    "DataAccess_Call_ExportVCardCB(): function call DataAccess_SendGCFResp() failed.");
             else
                 ctx->resp = 0;
             opp = 0;
         } else if (status == 2) {
-            CDispatcher_SendInfo2Router(ctx->inst->owner, msg_aborted);
-            if (DataAccess_SendGCFResp(ctx->inst, ctx->resp, key_result, s_ABORTED) != 0)
-                CDispatcher_SendError2Router(ctx->inst->owner, msg_respFailed);
+            CDispatcher_SendInfo2Router(ctx->inst->owner,
+                "DataAccess_Call_ExportVCardCB(), system call <DataAccess>_ExportVCard aborted.");
+            if (DataAccess_SendGCFResp(ctx->inst, ctx->resp, "result", "DA_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->inst->owner,
+                    "DataAccess_Call_ExportVCardCB(): function call DataAccess_SendGCFResp() failed.");
             else
                 ctx->resp = 0;
         } else
-            CDispatcher_SendInfo2Router(ctx->inst->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->inst->owner,
+                "DataAccess_Call_ExportVCardCB(), system call <DataAccess>_ExportVCard discarded.");
     }
     if (ctx->names != 0)
         GCFStrArray_DeInit(&ctx->names);

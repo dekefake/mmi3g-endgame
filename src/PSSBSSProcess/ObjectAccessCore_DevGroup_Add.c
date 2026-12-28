@@ -5,13 +5,13 @@ struct ObjectAccessCore {
     void *mutex;
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 void ObjectAccessCore_LogError(struct ObjectAccessCore *core, const char *err) __asm__("FUN_080794b0");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 int Unidb_GetTable(void *db, const char *sql, char ***res, int *rows, int *cols, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeTable(char **res) __asm__("FUN_080b4ef8");
 int Unidb_Exec(void *db, const char *sql, char **err) __asm__("FUN_080b46d4");
@@ -20,15 +20,10 @@ void Unidb_Free(char *p) __asm__("FUN_080b455c");
 int Unidb_LastInsertRowid(void *db) __asm__("FUN_080b4c08");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
 
-extern const char oa_emptySql[] __asm__("d_082815ab+1");
-extern const char oa_sqlInsertDevGroup[] __asm__("s_082817ac");
-extern const char oa_sqlDevGroupByRowid[] __asm__("s_082817dc");
-
 int ObjectAccessCore_DevGroup_Add(struct ObjectAccessCore *core, const char *name, int *id) __asm__("FUN_08073f64");
 
 int ObjectAccessCore_DevGroup_Add(struct ObjectAccessCore *core, const char *name, int *id)
 {
-    char sql[512];
     int ret = 1;
     char *err;
     int cols;
@@ -38,8 +33,7 @@ int ObjectAccessCore_DevGroup_Add(struct ObjectAccessCore *core, const char *nam
 
     err = 0;
     q = 0;
-    sql[0] = oa_emptySql[0];
-    memset(sql + 1, 0, sizeof(sql) - 1);
+    char sql[512] = "";
     res = 0;
     rows = 0;
     cols = 0;
@@ -57,13 +51,14 @@ int ObjectAccessCore_DevGroup_Add(struct ObjectAccessCore *core, const char *nam
         ret = 7;
     else {
         q = Unidb_Quote(name);
-        StarRec_PAL_sprintf(sql, oa_sqlInsertDevGroup, q);
+        StarRec_PAL_sprintf(sql, "insert into DEVGROUP(DEVGROUP) values('%s');", q);
         if (Unidb_Exec(core->db, sql, &err) != 0) {
             ObjectAccessCore_LogError(core, err);
             ret = 8;
             ObjectAccessCore_FreeResult(&err);
         } else {
-            StarRec_PAL_sprintf(sql, oa_sqlDevGroupByRowid, Unidb_LastInsertRowid(core ? core->db : 0));
+            StarRec_PAL_sprintf(sql, "select DEVGROUP_PID from DEVGROUP where rowid=%d;",
+                Unidb_LastInsertRowid(core ? core->db : 0));
             if (Unidb_GetTable(core ? core->db : 0, sql, &res, &rows, &cols, &err) != 0) {
                 ObjectAccessCore_LogError(core, err);
                 ret = 8;

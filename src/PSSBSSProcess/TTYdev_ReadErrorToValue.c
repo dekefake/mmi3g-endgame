@@ -1,18 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int TTYdev_ReadErrorToValue(const char *s) __asm__("FUN_0815fe7c");
-
-extern const char str_none[] __asm__("s_083516d8");
-extern const char str_timeout[] __asm__("s_083516e8");
-extern const char str_default[] __asm__("s_083516fc");
 
 int TTYdev_ReadErrorToValue(const char *s)
 {
-    if (StarRec_PAL_strcmp(s, str_none) == 0)
+    if (StarRec_PAL_strcmp(s, "READ_ERROR_NONE") == 0)
         return 0;
-    if (StarRec_PAL_strcmp(s, str_timeout) == 0)
+    if (StarRec_PAL_strcmp(s, "READ_ERROR_TIMEOUT") == 0)
         return 1;
-    if (StarRec_PAL_strcmp(s, str_default) == 0)
+    if (StarRec_PAL_strcmp(s, "READ_ERROR_DEFAULT") == 0)
         return 2;
     return 3;
 }

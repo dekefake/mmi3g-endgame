@@ -27,16 +27,12 @@ struct Mds {
     char cmd[4];
 };
 
-extern char s_08356f00[] __asm__("s_08356f00");
-extern char s_08356ed0[] __asm__("d_08356eca+6");
-extern char s_08356ee4[] __asm__("d_08356ee2+2");
-
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(struct Mds *d, unsigned int status), struct Mds *d) __asm__("FUN_081672e4");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 void Mds_CallWaitingDone(struct Mds *d, unsigned int status) __asm__("FUN_08178e20");
 
 void Mds_CallWaiting(struct Mds *d, struct GPhoneReq *req) __asm__("FUN_0817a11c");
@@ -53,14 +49,14 @@ void Mds_CallWaiting(struct Mds *d, struct GPhoneReq *req)
     }
     if (GPhoneJob_GetState(d->job) != 0)
         return;
-    sprintf(d->cmd, s_08356f00, req->a.mode);
+    sprintf(d->cmd, "AT+CCWA=1,%d", req->a.mode);
     if (a->cls != 0) {
-        sprintf(buf, s_08356ed0, a->cls);
+        sprintf(buf, ",%d", a->cls);
         StarRec_PAL_strcat(d->cmd, buf);
         cls = a->cls;
     } else
         cls = 7;
-    StarRec_PAL_strcat(d->cmd, s_08356ee4);
+    StarRec_PAL_strcat(d->cmd, "\r");
     StarRec_PAL_memset(d->cw, 0, sizeof d->cw);
     d->cw[0].active = cls & 1;
     d->cw[1].active = cls & 2;

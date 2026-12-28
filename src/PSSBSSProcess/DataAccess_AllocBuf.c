@@ -9,10 +9,10 @@ struct DataAccessBuf {
     struct DataAccessBufEntry *e;
 };
 
-extern struct DataAccessBuf da_buf __asm__("d_0839ee9c");
-
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 int DataAccess_AllocBuf(unsigned int n) __asm__("FUN_0806aeac");
+
+struct DataAccessBuf da_buf __asm__("d_0839ee9c") = { 0 };
 
 int DataAccess_AllocBuf(unsigned int n)
 {

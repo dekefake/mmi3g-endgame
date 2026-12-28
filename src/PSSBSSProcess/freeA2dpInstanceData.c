@@ -1,12 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "pss.h"
 
-extern const char key_result[] __asm__("s_0837d3b0");
-extern const char msg_append_failed[] __asm__("s_0837d3d0");
-extern const char msg_send_failed[] __asm__("s_0837d40c");
-
-int StarRec_LL_size(void *list, int *n) __asm__("FUN_080489bc");
-int StarRec_LL_getFirst(void *list, void *item) __asm__("FUN_080480fc");
+int StarRec_LL_size(void *list, int *n) __asm__("StarRec_LL_size");
+int StarRec_LL_getFirst(void *list, void *item) __asm__("StarRec_LL_getFirst");
 
 void freeA2dpInstanceData(struct a2dp_stream *s) __asm__("FUN_081cab98");
 
@@ -17,10 +13,11 @@ void freeA2dpInstanceData(struct a2dp_stream *s)
 
     for (StarRec_LL_size(s->pending, &n); n != 0; StarRec_LL_size(s->pending, &n)) {
         StarRec_LL_getFirst(s->pending, &resp);
-        if (GCFStruct_AppendIdentFV(resp, key_result, BSS_A2DP_REASON_DEFAULT) != 0)
-            CDispatcher_SendError2Router(*s->owner, msg_append_failed);
+        if (GCFStruct_AppendIdentFV(resp, "result", BSS_A2DP_REASON_DEFAULT) != 0)
+            CDispatcher_SendError2Router(*s->owner, "freeA2dpInstanceData(): GCFStruct_AppendIdentFV() failed.");
         if (CDispatcher_SendGCFStruct2Router(*s->owner, resp) != 0) {
-            CDispatcher_SendError2Router(*s->owner, msg_send_failed);
+            CDispatcher_SendError2Router(*s->owner,
+                "freeA2dpInstanceData(): CDispatcher_SendGCFStruct2Router() failed.");
             GCFStruct_FreeGCFStruct(resp);
             resp = 0;
         }

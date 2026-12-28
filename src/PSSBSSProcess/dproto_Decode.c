@@ -82,22 +82,14 @@ int dproto_SplitLine(char *data, int len, int *type, char **name, int *nameLen, 
 int dproto_SplitName(const char *s, int n, struct dproto_fields5 *a) __asm__("FUN_080aecb8");
 int dproto_GetParams(struct dproto_node *list, struct dproto_params *out) __asm__("FUN_080afc34");
 void dproto_Convert(char *dst, int dstSize, const char *src, int srcLen, unsigned int enc, int charset, int target) __asm__("FUN_080b0060");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-char *StarRec_PAL_strcat(char *d, const char *s) __asm__("FUN_080468b4");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08047db4");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+char *StarRec_PAL_strcat(char *d, const char *s) __asm__("StarRec_PAL_strcat");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("strncmp");
 int StarRec_UTF8_strlen(const char *s);
 char *StarRec_UTF8_strncpy(char *d, const char *s, int n);
 char *StarRec_UTF8_strncat(char *d, const char *s, int n);
 
 extern struct dproto_tag dproto_tags[] __asm__("d_0839f4d8");
-extern const char s_end[] __asm__("d_082d2a30");
-extern const char s_begin[] __asm__("s_082d2a28");
-extern const char s_quotedPrintable[] __asm__("s_082d2c1c");
-extern const char s_vcard[] __asm__("s_082d2ddc");
-extern const char s_public[] __asm__("s_082d2de8");
-extern const char s_private[] __asm__("s_082d2df0");
-extern const char s_confidential[] __asm__("s_082d2df8");
-extern const char s_space[] __asm__("d_082d2e08");
 
 static __inline__ int sDproto_ScanGroup(char *data, int len, char **out, int *outLen, char **rest, int *restLen)
 {
@@ -326,11 +318,11 @@ static __inline__ int sDproto_ParseNode(char *data, int len, struct dproto_node 
     }
     if (n->nameLen > 0 && n->nameLen < 24)
         dproto_ToUpper(n->name, n->nameLen);
-    if (n->nameLen > 2 && dproto_MemCompare(s_end, 3, n->name, 3) == 0) {
+    if (n->nameLen > 2 && dproto_MemCompare("END", 3, n->name, 3) == 0) {
         n->nameLen = dproto_TrimLen(n->name, n->nameLen);
         beginEnd = 2;
     }
-    if ((n->nameLen > 4) & (beginEnd == 0) && dproto_MemCompare(s_begin, 5, n->name, 5) == 0) {
+    if ((n->nameLen > 4) & (beginEnd == 0) && dproto_MemCompare("BEGIN", 5, n->name, 5) == 0) {
         n->nameLen = dproto_TrimLen(n->name, n->nameLen);
         beginEnd = 1;
     }
@@ -350,7 +342,7 @@ static __inline__ int sDproto_ParseNode(char *data, int len, struct dproto_node 
                                    &(*pp)->valueLen, rest, restLen);
             if (ret < 0)
                 return ret;
-            if ((*pp)->type == 1 && dproto_MemCompare((*pp)->value, (*pp)->valueLen, s_quotedPrintable, 16) == 0)
+            if ((*pp)->type == 1 && dproto_MemCompare((*pp)->value, (*pp)->valueLen, "QUOTED-PRINTABLE", 16) == 0)
                 qp = 1;
             if (len == *restLen)
                 break;
@@ -377,7 +369,7 @@ static __inline__ int sDproto_ParseNode(char *data, int len, struct dproto_node 
     if (beginEnd != 0 && dproto_SkipWs(n->value, n->valueLen, &n->value, &n->valueLen) < 0)
         return -2;
     if (ret == -1) {
-        if (beginEnd == 2 && dproto_MemCompare(s_vcard, 5, n->value, n->valueLen) == 0) {
+        if (beginEnd == 2 && dproto_MemCompare("VCARD", 5, n->value, n->valueLen) == 0) {
             *rest = 0;
             *restLen = 0;
             return 0;
@@ -490,7 +482,7 @@ int dproto_Decode(void *self, int mode, char *src, int srcLen, struct dproto_nod
                                    params.charset, res->charset);
                     if (StarRec_UTF8_strlen(res->fullName) <= 62) {
                         if (res->name.last.len > 0)
-                            StarRec_PAL_strcat(res->fullName, s_space);
+                            StarRec_PAL_strcat(res->fullName, " ");
                         StarRec_UTF8_strncat(res->fullName, first, 64 - StarRec_UTF8_strlen(res->fullName));
                     }
                 }
@@ -571,7 +563,7 @@ int dproto_Decode(void *self, int mode, char *src, int srcLen, struct dproto_nod
                                    params.charset, res->charset);
                     if (StarRec_UTF8_strlen(res->soundName) <= 62) {
                         if (res->sound.last.len > 0)
-                            StarRec_PAL_strcat(res->soundName, s_space);
+                            StarRec_PAL_strcat(res->soundName, " ");
                         StarRec_UTF8_strncat(res->soundName, first, 64 - StarRec_UTF8_strlen(res->soundName));
                     }
                 }
@@ -585,11 +577,11 @@ int dproto_Decode(void *self, int mode, char *src, int srcLen, struct dproto_nod
                 char *value = (*list)->value;
                 int valueLen = (*list)->valueLen;
 
-                if (StarRec_PAL_strncmp(value, s_public, valueLen) == 0)
+                if (StarRec_PAL_strncmp(value, "PUBLIC", valueLen) == 0)
                     res->cls = 1;
-                else if (StarRec_PAL_strncmp(value, s_private, valueLen) == 0)
+                else if (StarRec_PAL_strncmp(value, "PRIVATE", valueLen) == 0)
                     res->cls = 2;
-                else if (StarRec_PAL_strncmp(value, s_confidential, valueLen) == 0)
+                else if (StarRec_PAL_strncmp(value, "CONFIDENTIAL", valueLen) == 0)
                     res->cls = 3;
                 else
                     res->cls = 1;

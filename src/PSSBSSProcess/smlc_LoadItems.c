@@ -3,8 +3,8 @@
 
 void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
 unsigned short bt_os_strlen(const char *s) __asm__("FUN_081d5cac");
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int smlc_LoadItems(struct smlc_dev *d) __asm__("FUN_080d9ce8");
 

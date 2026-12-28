@@ -11,18 +11,9 @@ struct DD {
     char pbIrmc[4];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int DD_DAGetPhonebookInfo_Call(struct DD *m, void *pPhoneModelData, const char *pService, void *pPhonebooks,
                                unsigned *pDataAccessResult) __asm__("FUN_08086a30");
-
-extern const char s_irmc[] __asm__("s_08288978");
-extern const char s_fbus[] __asm__("s_0828898c");
-extern const char s_fbusl2c[] __asm__("s_082889a0");
-extern const char s_pbap[] __asm__("s_082889b8");
-extern const char s_syncml[] __asm__("s_082889cc");
-extern const char s_pbftp[] __asm__("s_082889e0");
-extern const char msg_badService[] __asm__("s_082889f4");
-extern const char msg_callFailed[] __asm__("s_08288a54");
 
 int sDeviceData_DataAccessGetPhonebooks(struct DD *m, int service) __asm__("FUN_0807bbc4");
 
@@ -38,38 +29,40 @@ int sDeviceData_DataAccessGetPhonebooks(struct DD *m, int service)
     else {
         switch (service) {
         case 3:
-            name = s_irmc;
+            name = "DA_BTSERVICE_IRMC";
             pb = m->pbIrmc;
             break;
         case 4:
-            name = s_fbus;
+            name = "DA_BTSERVICE_FBUS";
             pb = m->pbFbus;
             break;
         case 5:
-            name = s_fbusl2c;
+            name = "DA_BTSERVICE_FBUSL2C";
             pb = m->pbFbusl2c;
             break;
         case 6:
         case 7:
-            name = s_pbap;
+            name = "DA_BTSERVICE_PBAP";
             pb = m->pbPbap;
             break;
         case 8:
-            name = s_syncml;
+            name = "DA_BTSERVICE_SYNCML";
             pb = m->pbSyncml;
             break;
         case 9:
-            name = s_pbftp;
+            name = "DA_BTSERVICE_PBFTP";
             pb = m->pbPbftp;
             break;
         default:
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_badService);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_DataAccessGetPhonebooks(), invalid service type for data access service component.");
         }
         if (ret == 1) {
             if (DD_DAGetPhonebookInfo_Call(m, m->model, name, pb, &result) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_callFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_DataAccessGetPhonebooks(), function call DD_DAGetPhonebookInfo_Call() failed");
             } else {
                 switch (result) {
                 case 1:

@@ -4,12 +4,14 @@ struct DialUpPattern {
     int result;
 };
 
-extern struct DialUpPattern dialUpTerminatePatterns[1] __asm__("d_08351e4f+49");
-
-int kill(int pid, int sig) __asm__("FUN_08047938");
-int close(int fd) __asm__("FUN_08049228");
+int kill(int pid, int sig) __asm__("kill");
+int close(int fd) __asm__("close");
 int DialUp_Expect(int fd, int timeout, struct DialUpPattern *pat, unsigned int patSize, char **buf, unsigned int *len) __asm__("FUN_081618c4");
 int DialUp_Terminate(int pid, int fdIn, int fdOut, int wait) __asm__("FUN_08161ad0");
+
+const struct DialUpPattern dialUpTerminatePatterns[1] __asm__("d_08351e80") = {
+    { "PPPD Status: Connection Terminated" },
+};
 
 int DialUp_Terminate(int pid, int fdIn, int fdOut, int wait)
 {

@@ -7,12 +7,10 @@ struct KeyIndication_evt {
     struct MediaPlayer *mp;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sMediaPlayer_ProcessKey(struct MediaPlayer *mp, struct KeyIndication_evt *evt) __asm__("FUN_0822ebc4");
 void MediaPlayer_GcfMsgMgr_Event_AvrcpKeyIndicationCB(void *arg, int ok) __asm__("FUN_0822ed60");
-
-extern const char msg_aborted[] __asm__("s_083988e4");
 
 void MediaPlayer_GcfMsgMgr_Event_AvrcpKeyIndicationCB(void *arg, int ok)
 {
@@ -24,7 +22,8 @@ void MediaPlayer_GcfMsgMgr_Event_AvrcpKeyIndicationCB(void *arg, int ok)
         if (ok == 1)
             sMediaPlayer_ProcessKey(evt->mp, evt);
         else
-            CDispatcher_SendInfo2Router(evt->mp->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(evt->mp->owner,
+                "MediaPlayer_GcfMsgMgr_Event_AvrcpKeyIndicationCB(), event BSS_EVENT_AVRCPKEYINDICATION aborted.");
     }
     internStarRec_PAL_free(evt);
 }

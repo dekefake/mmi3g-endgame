@@ -12,10 +12,7 @@ struct VCardDyn {
     unsigned char propFilter[1];
 };
 
-extern const char msg_invalid[] __asm__("s_082bfc88");
-extern const char msg_getId[] __asm__("s_082bfcd8");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 int sVCardDyn_IsPropertyFilteredOutByCfgFile(struct VCardDyn *vc, const char *propertyName) __asm__("FUN_080a22f4");
 
@@ -26,9 +23,11 @@ int sVCardDyn_IsPropertyFilteredOutByCfgFile(struct VCardDyn *vc, const char *pr
 
     if (vc != 0 && vc->parser != 0) {
         if (propertyName == 0)
-            CDispatcher_SendError2Router(vc->owner, msg_invalid);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCardDyn_IsPropertyFilteredOutByCfgFile(), invalid parameter \"propertyName\".");
         else if (vc->parser->getPropertyId(propertyName, &id) != 0)
-            CDispatcher_SendError2Router(vc->owner, msg_getId);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCardDyn_IsPropertyFilteredOutByCfgFile(), PDIParser_GetPropertyID() failed");
         else if (vc->propFilter[id] != 1)
             ret = 1;
     }

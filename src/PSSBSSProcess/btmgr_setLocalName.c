@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btmgr.h"
 
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int bt_setName(const char *name, unsigned char len) __asm__("FUN_081f0488");
 
 int btmgr_setLocalName(const char *name) __asm__("FUN_082026ac");

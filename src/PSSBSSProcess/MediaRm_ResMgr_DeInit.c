@@ -1,18 +1,18 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "mediarm_io.h"
 
-void dispatch_unblock(void *ctp) __asm__("FUN_08046f7c");
-void dispatch_context_free(void *ctp) __asm__("FUN_08048460");
-int resmgr_detach(void *dpp, int id, unsigned int flags) __asm__("FUN_080487a8");
-int dispatch_destroy(void *dpp) __asm__("FUN_08047ba0");
-int StarRec_PAL_ThreadWait(void *t, int *status) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadDeInit(void **t) __asm__("FUN_08046a58");
-int StarRec_PAL_SemaDeInit(void **s) __asm__("FUN_080480a8");
-int StarRec_PAL_SemaSignal(void *s) __asm__("FUN_08047e24");
-int StarRec_PAL_MutexDeInit(void **m) __asm__("FUN_08046924");
+void dispatch_unblock(void *ctp) __asm__("dispatch_unblock");
+void dispatch_context_free(void *ctp) __asm__("dispatch_context_free");
+int resmgr_detach(void *dpp, int id, unsigned int flags) __asm__("resmgr_detach");
+int dispatch_destroy(void *dpp) __asm__("dispatch_destroy");
+int StarRec_PAL_ThreadWait(void *t, int *status) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadDeInit(void **t) __asm__("StarRec_PAL_ThreadDeInit");
+int StarRec_PAL_SemaDeInit(void **s) __asm__("StarRec_PAL_SemaDeInit");
+int StarRec_PAL_SemaSignal(void *s) __asm__("StarRec_PAL_SemaSignal");
+int StarRec_PAL_MutexDeInit(void **m) __asm__("StarRec_PAL_MutexDeInit");
 int MediaRm_RingDeInit(void **ring) __asm__("FUN_0822fbb4");
 int MediaRm_WRingDeInit(void **ring) __asm__("FUN_08230020");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int MediaRm_ResMgr_DeInit(struct MediaRm_buf *rm) __asm__("FUN_081ff8e8");
 

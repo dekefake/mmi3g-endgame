@@ -12,20 +12,12 @@ struct VCard_pushEvnt {
     int handle;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("FUN_08047d7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertEvent");
 void VCardDyn_GcfMsgMgr_Event_BssOppServerPushAbortedCB(void) __asm__("FUN_0809bcd0");
-
-extern const char msg_noEvnt[] __asm__("s_082be15c");
-extern const char msg_type[] __asm__("s_082be1ac");
-extern const char key_handle[] __asm__("s_082bdb1c");
-extern const char msg_handle[] __asm__("s_082be1f0");
-extern const char msg_ignored[] __asm__("s_082be250");
-extern const char msg_malloc[] __asm__("s_082be2c8");
-extern const char msg_insert[] __asm__("s_082be328");
 
 int sVCardDyn_BssOppServerPushAborted_EvntCB(struct VCard *vc, int *ev) __asm__("FUN_080a161c");
 
@@ -40,25 +32,30 @@ int sVCardDyn_BssOppServerPushAborted_EvntCB(struct VCard *vc, int *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(vc->owner, msg_noEvnt);
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCardDyn_BssOppServerPushAborted_EvntCB(), invalid parameter \"pEvntGCFStruct\".");
     } else if (ev[0] != 4) {
         ret = 1;
-        CDispatcher_SendError2Router(vc->owner, msg_type);
-    } else if (GCFStruct_GetInteger(ev, key_handle, &handle) != 0)
-        CDispatcher_SendError2Router(vc->owner, msg_handle);
+        CDispatcher_SendError2Router(vc->owner, "sVCardDyn_BssOppServerPushAborted_EvntCB(), invalid message type.");
+    } else if (GCFStruct_GetInteger(ev, "handle", &handle) != 0)
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCardDyn_BssOppServerPushAborted_EvntCB(), GCFStruct_GetInteger() failed for parameter handle.");
     else {
         vc->flags |= 0x4000;
         if (vc->flags & mask)
-            CDispatcher_SendInfo2Router(vc->owner, msg_ignored);
+            CDispatcher_SendInfo2Router(vc->owner,
+                "sVCardDyn_BssOppServerPushAborted_EvntCB(), the event is ignored because a disconnect due to fatal error is in progress");
         else {
             d = internStarRec_PAL_malloc(sizeof(*d));
             if (d == 0)
-                CDispatcher_SendError2Router(vc->owner, msg_malloc);
+                CDispatcher_SendError2Router(vc->owner,
+                    "sVCardDyn_BssOppServerPushAborted_EvntCB(), function call StarRec_PAL_malloc() failed for pData");
             else {
                 d->vc = vc;
                 d->handle = *handle;
                 if (GCFMsgMgr_InsertEvent(vc->gcfMsgMgr, d, VCardDyn_GcfMsgMgr_Event_BssOppServerPushAbortedCB) != 0)
-                    CDispatcher_SendError2Router(vc->owner, msg_insert);
+                    CDispatcher_SendError2Router(vc->owner,
+                        "sVCardDyn_BssOppServerPushAborted_EvntCB(), function call GCFMsgMgr_InsertEvent() failed.");
             }
         }
     }

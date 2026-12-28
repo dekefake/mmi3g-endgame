@@ -18,7 +18,7 @@ struct PscMuxHdr {
     unsigned char type;
 };
 
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int GPhoneTask_GetCurrent(void *l, struct PscJob **out) __asm__("FUN_08163820");
 int GPhoneTask_Remove(void *l, struct PscJob *job, unsigned int delay) __asm__("FUN_08163518");
 int Psc_FrameSend(struct Psc *d, unsigned char *f) __asm__("FUN_08186868");

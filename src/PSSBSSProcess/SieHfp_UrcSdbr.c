@@ -49,7 +49,7 @@ int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneParse_Char(char **p, int *status, char c) __asm__("FUN_081639ac");
 int GPhoneParse_UInt(char **p, int *status, unsigned int *out, char c) __asm__("FUN_08163a84");
 int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163b5c");
-int FUN_08046bc4(char *in, int len, char *out, int max) __asm__("FUN_08046bc4");
+int CSet_UCS2hex_To_UTF8(char *in, int len, char *out, int max);
 int GPhoneSrv_SendData(struct GPhoneSrv *d, int type, void **data, int len) __asm__("FUN_0815b2d0");
 int GPhoneJob_Restart(void *j) __asm__("FUN_081673c4");
 
@@ -127,7 +127,7 @@ void SieHfp_UrcSdbr(struct SieHfp *h, char **line, int *status)
         GPhoneParse_QuotedString(line, status, e.name, 41, ',');
         GPhoneParse_UInt(line, status, &e.f_d0, ',');
         GPhoneParse_QuotedString(line, status, buf, 161, 0);
-        if (FUN_08046bc4(buf, -1, e.number, 161) != 0)
+        if (CSet_UCS2hex_To_UTF8(buf, -1, e.number, 161) != 0)
             *status = 2;
         if (*status == 1) {
             par->count++;

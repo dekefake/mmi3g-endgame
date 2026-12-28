@@ -31,4 +31,3 @@ int bt_sdpWalk(unsigned char *p, void *ctx, unsigned short a, unsigned short dep
     return 0;
 }
 
-

@@ -16,33 +16,15 @@ struct DA_vcExport {
     int callId;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_CreateCallHeader(const char *router, const char *name, int callId, void **gcf) __asm__("FUN_0804752c");
-int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("FUN_08046fb4");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-
-extern const char d_underscore[] __asm__("d_082dc7c5");
-extern const char id_handle[] __asm__("s_082d9f10");
-extern const char id_name[] __asm__("s_082da92c");
-extern const char id_type[] __asm__("s_082dbbf4");
-extern const char id_length[] __asm__("s_082dbca4");
-extern const char msg_noOppObject[] __asm__("s_082dc680");
-extern const char msg_noParser[] __asm__("s_082dc6bc");
-extern const char msg_callId[] __asm__("s_082dc6fc");
-extern const char msg_callHeader[] __asm__("s_082dc750");
-extern const char str_vcf[] __asm__("s_082dc7a8");
-extern const char fmt_name[] __asm__("s_082dc7b0");
-extern const char str_vcExport[] __asm__("s_082dc7bc");
-extern const char str_mimeVCard[] __asm__("s_082dc7cc");
-extern const char msg_appendMime[] __asm__("s_082dc7dc");
-extern const char msg_appendName[] __asm__("s_082dc82c");
-extern const char msg_appendHandle[] __asm__("s_082dc878");
-extern const char msg_sendFailed[] __asm__("s_082dc8c0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_CreateCallHeader(const char *router, const char *name, int callId, void **gcf) __asm__("SysCallMgr_CreateCallHeader");
+int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("SysCallMgr_GetNextCallId");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 
 int DataAccess_BssOppPush_SendCall(struct DataAccess *m, void *opp, struct DA_vcExport *vce, const char *callName)
     __asm__("FUN_080bc080");
@@ -63,34 +45,41 @@ int DataAccess_BssOppPush_SendCall(struct DataAccess *m, void *opp, struct DA_vc
         ret = 1;
     else if (opp == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noOppObject);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_BssOppPush_SendCall(), Ptr [pOppObject] invalid.");
     } else if (vce == 0) {
-        CDispatcher_SendError2Router(m->owner, msg_noParser);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_BssOppPush_SendCall(), Ptr [pParserObject] invalid.");
         ret = 1;
     } else if (SysCallMgr_GetNextCallId(m->sysCallMgr, &callId) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_callId);
+        CDispatcher_SendError2Router(m->owner,
+            "DataAccess_BssOppPush_SendCall(), function call SysCallMgr_GetNextCallId invalid.");
     } else if (GCFStruct_CreateCallHeader(m->router, callName, callId, &gcf) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_callHeader);
+        CDispatcher_SendError2Router(m->owner,
+            "DataAccess_BssOppPush_SendCall(), function call SysCallMgr_CreateCallHeader invalid.");
     } else {
         vce->callId = callId;
         handle = m->handle;
         StarRec_PAL_memset(name, 0, sizeof(name));
-        StarRec_PAL_sprintf(name, fmt_name, str_vcExport, d_underscore + 3, vce->fileIndex, str_vcf);
-        if (GCFStruct_AppendIntFV(gcf, id_handle, handle) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_appendHandle);
-        else if (GCFStruct_AppendStringFV(gcf, id_type, str_mimeVCard) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_appendMime);
-        else if (GCFStruct_AppendStringFV(gcf, id_name, name) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_appendName);
-        else if (GCFStruct_AppendIntFV(gcf, id_length, -1) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_appendHandle);
+        StarRec_PAL_sprintf(name, "%s%s%03d%s", "vcExport", "_", vce->fileIndex, ".vcf");
+        if (GCFStruct_AppendIntFV(gcf, "handle", handle) != 0)
+            CDispatcher_SendError2Router(m->owner,
+                "DataAccess_BssOppPush_SendCall(), GCFStruct_AppendIntFV(handle) failed.");
+        else if (GCFStruct_AppendStringFV(gcf, "type", "text/x-vcard") != 0)
+            CDispatcher_SendError2Router(m->owner,
+                "DataAccess_BssOppPush_SendCall(), GCFStruct_AppendStringFV(mime_type) failed.");
+        else if (GCFStruct_AppendStringFV(gcf, "name", name) != 0)
+            CDispatcher_SendError2Router(m->owner,
+                "DataAccess_BssOppPush_SendCall(), GCFStruct_AppendStringFV(name) failed.");
+        else if (GCFStruct_AppendIntFV(gcf, "length", -1) != 0)
+            CDispatcher_SendError2Router(m->owner,
+                "DataAccess_BssOppPush_SendCall(), GCFStruct_AppendIntFV(handle) failed.");
         ret = 0;
         if (CDispatcher_SendGCFStruct2Router(m->owner, gcf) != 0) {
             ret = 1;
             GCFStruct_FreeGCFStruct(gcf);
-            CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "DataAccess_BssOppPush_SendCall(), send GCF message [BSS_OPPCLIENT_Push] to router failed.");
         }
     }
     return ret;

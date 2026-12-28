@@ -23,9 +23,6 @@ struct Hfp {
     char ind[4];
 };
 
-extern char s_empty[] __asm__("d_08355e53+1");
-extern char s_unknown[] __asm__("d_08355e53+5");
-
 int GPhoneSrv_GetCalls(struct GPhoneSrv *d, struct GPhoneSrvLine **out) __asm__("FUN_0815b9e2");
 int GPhoneInd_GetValue(void *ind, unsigned int n) __asm__("FUN_08167ae4");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
@@ -59,7 +56,7 @@ void Hfp_IndCallSetup(struct Hfp *h, unsigned int n, int a, int v)
             else if ((st == 3 || st == 1) && h->code == 15 && h->sub == 2)
                 ;
             else
-                { register const char *u __asm__ ("r6") = s_unknown; GPhoneSrv_SetLine(h->srv, 1, u, 0, s_empty); }
+                { register const char *u __asm__ ("r6") = "?"; GPhoneSrv_SetLine(h->srv, 1, u, 0, ""); }
             GPhoneSrv_SetLineState(h->srv, 2, 0);
         }
         break;

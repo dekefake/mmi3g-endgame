@@ -1,11 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "bsshspgw.h"
 
-extern const char key_handle[] __asm__("s_0836ed24");
-extern const char key_result[] __asm__("s_0836ee6c");
-extern const char ERROR_DEFAULT[] __asm__("s_0836ee74");
-
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int BssHspgw_IoWrite(struct BssHspgwConn *c) __asm__("FUN_081b7e6c");
 
 int BssHspgw_TimeoutConnect(struct BssHspgwInst *inst, void *gcf) __asm__("FUN_081b9260");
@@ -28,8 +24,8 @@ int BssHspgw_TimeoutConnect(struct BssHspgwInst *inst, void *gcf)
             written = 1;
     }
     if (e != 0 && !written && timeout == 1) {
-        GCFStruct_AppendIntFV(e, key_handle, 0);
-        ret = BssHspgw_RespondCall(c, 0, key_result, ERROR_DEFAULT);
+        GCFStruct_AppendIntFV(e, "handle", 0);
+        ret = BssHspgw_RespondCall(c, 0, "result", "BSS_HSPGW_ERROR_DEFAULT");
         e = 0;
         c->entry[0] = e;
         io_close(c->io);

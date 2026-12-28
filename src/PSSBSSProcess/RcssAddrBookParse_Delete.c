@@ -17,10 +17,6 @@ int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *d
 int AT_Result(struct ATCtx *at, int rc) __asm__("FUN_08114cec");
 int RcssAddrBookParse_Delete(struct ATCtx *at, void *args) __asm__("FUN_08118e44");
 
-extern const char msg_abdEntryId[] __asm__("s_08306b88");
-extern const char msg_abdHash[] __asm__("s_08306bcc");
-extern const char msg_abdCommand[] __asm__("s_08306c0c");
-
 int RcssAddrBookParse_Delete(struct ATCtx *at, void *args)
 {
     unsigned int count;
@@ -35,17 +31,20 @@ int RcssAddrBookParse_Delete(struct ATCtx *at, void *args)
     rc = AT_ParamInt(args, 0, &req.entryId);
     if (rc != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abdEntryId);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_Delete: ATCParserParam_GetUInt (EntryId) failed.");
         ok = 0;
     } else {
         req.hash = 0;
         if (count > 1 && (rc = AT_ParamInt(args, 1, &req.hash)) != 0) {
             if (grc != 0)
-                CDispatcher_SendError2Router(grc->owner->owner, msg_abdHash);
+                CDispatcher_SendError2Router(grc->owner->owner,
+                    "RcssAddrBookParse_Delete: ATCParserParam_GetUInt (Hash) failed.");
             ok = 0;
         } else if (GRemoteCtrl_SendCmd(grc, 83, &req, 0) == 0) {
             if (grc != 0)
-                CDispatcher_SendError2Router(grc->owner->owner, msg_abdCommand);
+                CDispatcher_SendError2Router(grc->owner->owner,
+                    "RcssAddrBookParse_Delete: GRemote_onParserCommand failed.");
             ok = 0;
         }
     }

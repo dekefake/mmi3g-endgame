@@ -46,45 +46,34 @@ struct Modem {
     int lineSize;
 };
 
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("FUN_08047334");
-int RcSwdl_TimerInit(void *timer, int ms) __asm__("FUN_08046c88");
-int StarRec_PAL_TimerDeInit(void *timer) __asm__("FUN_08046dbc");
-int StarRec_PAL_TimerStart(void *timer, int ms, int (*cb)(void *timer, struct Modem *m), struct Modem *m, int *id) __asm__("FUN_08046b00");
-int StarRec_PAL_TimerStop(void *timer, int id) __asm__("FUN_0804855c");
-int StarRec_PAL_SemaTryWait(void *sema) __asm__("FUN_08048524");
-int StarRec_PAL_SemaWait(void *sema) __asm__("FUN_08047dd0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
-void StarRec_PAL_Sleep(int ms) __asm__("FUN_08049180");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_Init(struct GCFStruct **gcf) __asm__("FUN_08046fd0");
-int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("FUN_08048e00");
-int GCFStruct_AppendIntFV(void *gcf, const char *name, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *fmt, ...) __asm__("FUN_08047b84");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("GCFStrArray_Get");
+int RcSwdl_TimerInit(void *timer, int ms) __asm__("StarRec_PAL_TimerInit");
+int StarRec_PAL_TimerDeInit(void *timer) __asm__("StarRec_PAL_TimerDeInit");
+int StarRec_PAL_TimerStart(void *timer, int ms, int (*cb)(void *timer, struct Modem *m), struct Modem *m, int *id) __asm__("StarRec_PAL_TimerStart");
+int StarRec_PAL_TimerStop(void *timer, int id) __asm__("StarRec_PAL_TimerStop");
+int StarRec_PAL_SemaTryWait(void *sema) __asm__("StarRec_PAL_SemaTryWait");
+int StarRec_PAL_SemaWait(void *sema) __asm__("StarRec_PAL_SemaWait");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
+void StarRec_PAL_Sleep(int ms) __asm__("StarRec_PAL_sleep");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_Init(struct GCFStruct **gcf) __asm__("GCFStruct_Init");
+int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("GCFStruct_AddGCFAddr");
+int GCFStruct_AppendIntFV(void *gcf, const char *name, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *fmt, ...) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 char *sChat_GetToken(struct ChatScript *c) __asm__("FUN_081657c8");
 int sModem_PutItem(struct Modem *m, char *item, int cr) __asm__("FUN_081655c4");
 int sModem_RxTimeoutCB(void *timer, struct Modem *m) __asm__("FUN_08166510");
 
-extern int modem_msgId __asm__("d_083b7075+3423");
-
-extern const char str_timeout[] __asm__("s_083537b0");
-extern const char str_abort[] __asm__("s_083537b8");
-extern const char str_wait[] __asm__("s_083537c0");
-extern const char str_escape[] __asm__("s_083537c8");
-extern const char msg_init[] __asm__("s_083537d0");
-extern const char msg_addSrc[] __asm__("s_083536c4");
-extern const char str_handle[] __asm__("s_08353050");
-extern const char str_codec[] __asm__("s_083536f4");
-extern const char msg_appendInt[] __asm__("s_083536fc");
-extern const char msg_send[] __asm__("s_08353768");
+extern int modem_msgId __asm__("d_083b7dd4");
 
 static __inline__ int send_driver_rx_request(struct Modem *m)
 {
@@ -92,25 +81,25 @@ static __inline__ int send_driver_rx_request(struct Modem *m)
     int ret = 0;
 
     if (GCFStruct_Init(&gcf) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_init);
+        CDispatcher_SendError2Router(m->owner, "send_driver_rx_request:GCFStruct_Init.");
         ret = -1;
     } else if (GCFStruct_AddGCFAddr(&gcf->dst, m->readName) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_addSrc);
+        CDispatcher_SendError2Router(m->owner, "send_driver_rx_request:GCFStruct_AddGCFAddr.");
         ret = -1;
     } else if (GCFStruct_AddGCFAddr(&gcf->src, m->name) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_addSrc);
+        CDispatcher_SendError2Router(m->owner, "send_driver_rx_request:GCFStruct_AddGCFAddr.");
         ret = -1;
     } else {
         gcf->id = modem_msgId++;
         gcf->type = GCF_MSG_CALL;
-        if (GCFStruct_AppendIntFV(gcf, str_handle, m->handle) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_appendInt);
+        if (GCFStruct_AppendIntFV(gcf, "handle", m->handle) != 0) {
+            CDispatcher_SendError2Router(m->owner, "send_driver_rx_request:GCFStruct_AppendIntFV.");
             ret = -1;
-        } else if (GCFStruct_AppendIdentFV(gcf, str_codec, m->codecName) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_appendInt);
+        } else if (GCFStruct_AppendIdentFV(gcf, "codec", m->codecName) != 0) {
+            CDispatcher_SendError2Router(m->owner, "send_driver_rx_request:GCFStruct_AppendIntFV.");
             ret = -1;
         } else if (CDispatcher_SendGCFStruct2Router(m->owner, gcf) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_send);
+            CDispatcher_SendError2Router(m->owner, "send_driver_rx_request:CDispatcher_SendGCFStruct2Router.");
             ret = -1;
         }
         if (ret < 0 && gcf != 0)
@@ -262,19 +251,19 @@ int sChat_Run(struct Modem *m)
             break;
         }
         if (*tok != 0) {
-            if (StarRec_PAL_strcmp(str_timeout, tok) == 0) {
+            if (StarRec_PAL_strcmp("TIMEOUT", tok) == 0) {
                 timeout = StarRec_PAL_atoi32(sChat_GetToken(c)) * 1000;
                 continue;
             }
-            if (StarRec_PAL_strcmp(str_abort, tok) == 0) {
+            if (StarRec_PAL_strcmp("ABORT", tok) == 0) {
                 sChat_AddAbort(c, abortList);
                 continue;
             }
-            if (StarRec_PAL_strcmp(str_wait, tok) == 0) {
+            if (StarRec_PAL_strcmp("WAIT", tok) == 0) {
                 StarRec_PAL_Sleep(StarRec_PAL_atoi32(sChat_GetToken(c)));
                 continue;
             }
-            if (StarRec_PAL_strcmp(str_escape, tok) == 0) {
+            if (StarRec_PAL_strcmp("ESCAPE", tok) == 0) {
                 sModem_PutItem(m, sChat_GetToken(c), 0);
                 continue;
             }

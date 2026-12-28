@@ -1,17 +1,40 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sap.h"
 
-extern const char msg_calloc_component[] __asm__("s_08383a14");
-extern const char msg_calloc_instance[] __asm__("s_08383a48");
-extern const char msg_codec_init[] __asm__("s_08383a7c");
-extern const char msg_queue_init[] __asm__("s_08383aac");
-extern const char msg_add_call_listener[] __asm__("s_08383ad0");
-extern const char msg_add_abort_listener[] __asm__("s_08383b14");
-extern const char msg_register_callbacks[] __asm__("s_08383b58");
-extern struct sap_callback sap_callbacks[] __asm__("d_083b65a0");
-extern struct sap_abort_callback sap_abort_callbacks[] __asm__("d_083b6578");
-
 int SAP_Init(struct sap_module **out, void *owner, void *config, void **dispatcher) __asm__("FUN_081d2670");
+
+void SAP_abortConnectCb() __asm__("FUN_081d3cb4");
+void SAP_abortDisconnectCb() __asm__("FUN_081d22b8");
+void SAP_abortReadCb() __asm__("FUN_081d3be0");
+void SAP_abortWriteCb() __asm__("FUN_081d22dc");
+
+struct sap_abort_callback sap_abort_callbacks[] __asm__("d_083b6578") = {
+    { "BSS_SAP_Connect", SAP_abortConnectCb },
+    { "BSS_SAP_Disconnect", SAP_abortDisconnectCb },
+    { "BSS_SAP_Read", SAP_abortReadCb },
+    { "BSS_SAP_Write", SAP_abortWriteCb },
+    { 0 },
+};
+
+void SAP_callConnectCb() __asm__("FUN_081d32ec");
+void SAP_callDisconnectCb() __asm__("FUN_081d3178");
+void SAP_callReadCb() __asm__("FUN_081d2fd0");
+void SAP_callWriteCb() __asm__("FUN_081d2ad8");
+
+struct sap_callback sap_callbacks[] __asm__("d_083b65a0") = {
+    { "BSS_SAP_Connect", "address:STRING",
+        "handle:INT, result:[BSS_SAP_OK,BSS_SAP_ERROR_DEFAULT,BSS_SAP_ERROR_RFCOMM,BSS_SAP_ERROR_LINKKEY,BSS_SAP_ERROR_NO_FREE_INSTANCE]",
+        SAP_callConnectCb },
+    { "BSS_SAP_Disconnect", "handle:INT",
+        "result:[BSS_SAP_OK,BSS_SAP_ERROR_DEFAULT,BSS_SAP_ERROR_RFCOMM,BSS_SAP_ERROR_LINKKEY,BSS_SAP_ERROR_NO_FREE_INSTANCE]",
+        SAP_callDisconnectCb },
+    { "BSS_SAP_Read", "handle:INT, codec:[CODEC_NONE,CODEC_HEX]",
+        "data:STRING, error:[READ_ERROR_NONE,READ_ERROR_DATA_LEAK,READ_ERROR_TIMEOUT,READ_ERROR_DEFAULT]",
+        SAP_callReadCb },
+    { "BSS_SAP_Write", "handle:INT, codec:[CODEC_NONE,CODEC_HEX], data:STRING",
+        "error:[WRITE_ERROR_NONE,WRITE_ERROR_TIMEOUT,WRITE_ERROR_DEFAULT]", SAP_callWriteCb },
+    { 0 },
+};
 
 static inline int sap_registerCallbacks(struct sap_module *self)
 {
@@ -21,14 +44,14 @@ static inline int sap_registerCallbacks(struct sap_module *self)
     for (i = 0; sap_callbacks[i].msg != 0 && !fail; i++) {
         if (CDispatcher_AddCallMsgListener(self->owner, *self->dispatcher, sap_callbacks[i].msg, sap_callbacks[i].a,
                                            sap_callbacks[i].b, sap_callbacks[i].c, self) != 0) {
-            sap_trace(3, self, msg_add_call_listener);
+            sap_trace(3, self, "sap_registerCallbacks(): CDispatcher_AddCallMsgListener() failed.");
             fail = 1;
         }
     }
     for (i = 0; sap_abort_callbacks[i].msg != 0 && !fail; i++) {
         if (CDispatcher_AddAbrtMsgListener(self->owner, *self->dispatcher, sap_abort_callbacks[i].msg,
                                            sap_abort_callbacks[i].a, self) != 0) {
-            sap_trace(3, self, msg_add_abort_listener);
+            sap_trace(3, self, "sap_registerCallbacks(): CDispatcher_AddAbrtMsgListener() failed.");
             fail = 1;
         }
     }
@@ -45,7 +68,7 @@ int SAP_Init(struct sap_module **out, void *owner, void *config, void **dispatch
         return 1;
     m = internStarRec_PAL_calloc(1, sizeof *m);
     if (m == 0) {
-        CDispatcher_SendError2Router(owner, msg_calloc_component);
+        CDispatcher_SendError2Router(owner, "SAP_Init(): StarRec_PAL_calloc(t_Component) failed.");
         ret = 1;
     } else {
         m->owner = owner;
@@ -55,11 +78,11 @@ int SAP_Init(struct sap_module **out, void *owner, void *config, void **dispatch
         m->qsize = 16;
         m->instances = internStarRec_PAL_calloc(1, sizeof *m->instances);
         if (m->instances == 0) {
-            CDispatcher_SendError2Router(owner, msg_calloc_instance);
+            CDispatcher_SendError2Router(owner, "SAP_Init(): StarRec_PAL_calloc(t_Instance) failed.");
             internStarRec_PAL_free(m);
             ret = 1;
         } else if (StarRec_StrCodecMgrInit(&m->codec, sap_codecs) != 0) {
-            CDispatcher_SendError2Router(owner, msg_codec_init);
+            CDispatcher_SendError2Router(owner, "SAP_Init(): StarRec_StrCodecMgrInit() failed.");
             internStarRec_PAL_free(m->instances);
             m->instances = 0;
             internStarRec_PAL_free(m);
@@ -73,7 +96,7 @@ int SAP_Init(struct sap_module **out, void *owner, void *config, void **dispatch
                 m->instances[i].io = 0;
                 m->instances[i].buf = 0;
                 if (MsgQueue_Init(&m->instances[i].queue, m->qsize) != 0) {
-                    CDispatcher_SendError2Router(owner, msg_queue_init);
+                    CDispatcher_SendError2Router(owner, "SAP_Init(): MsgQueue_Init() failed.");
                     ret = 1;
                 }
             }
@@ -86,7 +109,7 @@ int SAP_Init(struct sap_module **out, void *owner, void *config, void **dispatch
                 m->instances = 0;
                 internStarRec_PAL_free(m);
             } else if (sap_registerCallbacks(m) != 0) {
-                CDispatcher_SendError2Router(owner, msg_register_callbacks);
+                CDispatcher_SendError2Router(owner, "SAP_Init(): sap_registerCallbacks() failed.");
                 for (i = 0; i < m->count; i++)
                     if (m->instances[i].queue != 0)
                         MsgQueue_DeInit(&m->instances[i].queue);

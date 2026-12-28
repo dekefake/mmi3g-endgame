@@ -20,8 +20,8 @@ int GPhoneFlags_TestBit(const unsigned char *f, unsigned int n) __asm__("FUN_081
 void FUN_081a28c0(void *c, char **p, int *status, int (*conv)(), void **ccwa, int a, int b) __asm__("FUN_081a28c0");
 int FUN_081a240c(void *t) __asm__("FUN_081a240c");
 int GPhoneParse_UInt(char **p, int *status, unsigned int *out, char c) __asm__("FUN_08163a84");
-int FUN_08046bc4() __asm__("FUN_08046bc4");
-int FUN_08046e9c() __asm__("FUN_08046e9c");
+int CSet_UCS2hex_To_UTF8();
+int gsm0_To_utf8();
 
 void Mds_UrcCcwa(struct Mds *h, char **line, int *status) __asm__("FUN_0817a8c4");
 
@@ -36,11 +36,11 @@ void Mds_UrcCcwa(struct Mds *h, char **line, int *status)
         *status = 2;
     } else if (**line == '"') {
         if (GPhoneFlags_TestBit(h->flags, 25) != 0)
-            FUN_081a28c0(h->ccwa, line, status, FUN_08046bc4, &ccwa, 0, 0);
+            FUN_081a28c0(h->ccwa, line, status, CSet_UCS2hex_To_UTF8, &ccwa, 0, 0);
         else if (GPhoneFlags_TestBit(h->flags, 26) != 0)
             FUN_081a28c0(h->ccwa, line, status, 0, &ccwa, 0, 0);
         else
-            FUN_081a28c0(h->ccwa, line, status, FUN_08046e9c, &ccwa, 0, 0);
+            FUN_081a28c0(h->ccwa, line, status, gsm0_To_utf8, &ccwa, 0, 0);
         FUN_081a240c(h->clcc);
     } else {
         if (GPhoneParse_UInt(line, status, &mode, ',') != 0) {

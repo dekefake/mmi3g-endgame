@@ -33,15 +33,11 @@ struct BssPbapMsg {
     int pad[6];
 };
 
-extern const char s_result[] __asm__("s_0837139c");
-extern const char s_errorDefault[] __asm__("s_083713a4");
-extern const char msg_send[] __asm__("s_08372684");
-
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 int BssPbap_SendGCFResp(struct BssPbap *self, void *gcf, const char *ident, const char *value) __asm__("FUN_081bb844");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void BssPbap_WT_CB_Authenticate(struct BssPbapCtx *ctx) __asm__("FUN_081bd684");
 
@@ -65,9 +61,10 @@ void BssPbap_WT_CB_Authenticate(struct BssPbapCtx *ctx)
         slots = (struct BssPbapSlot *)self->slots;
         io = slots[id - 1].io;
         if (io_write(io, &msg, 0) != 1) {
-            if (BssPbap_SendGCFResp(self, inst->authResp, s_result, s_errorDefault) != 0) {
+            if (BssPbap_SendGCFResp(self, inst->authResp, "result", "BSS_PBAP_ERROR_DEFAULT") != 0) {
                 fail = 1;
-                CDispatcher_SendError2Router(self->owner, msg_send);
+                CDispatcher_SendError2Router(self->owner,
+                    "BssPbap__WT_CB_Authenticate(): BssPbap__SendGCFResp() failed.");
             }
             if (fail)
                 GCFStruct_FreeGCFStruct(inst->authResp);

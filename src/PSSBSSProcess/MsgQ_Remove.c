@@ -16,8 +16,8 @@ struct MsgQ {
     unsigned peak;
 };
 
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-void *StarRec_PAL_memmove(void *d, const void *s, int n) __asm__("FUN_08049340");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void *StarRec_PAL_memmove(void *d, const void *s, int n) __asm__("StarRec_PAL_memmove");
 int Lock_Wait(struct Lock *lock) __asm__("FUN_08104f2c");
 int Lock_Signal(struct Lock *lock) __asm__("FUN_08104f5c");
 

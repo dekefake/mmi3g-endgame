@@ -8,13 +8,13 @@ struct ATCmdEntry {
 
 int AT_Command(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len) __asm__("FUN_08118fbc");
 
-extern char d_083a0907[] __asm__("d_083a0907");
+extern struct ATCmdEntry AT_respHandlers[] __asm__("d_083b08a4");
 
 int AT_Command(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len)
 {
     struct ATCmdEntry *p;
 
-    for (p = (struct ATCmdEntry *)(d_083a0907 + 0xff9d); p->cmd != 0 || p->fn != 0; p++) {
+    for (p = AT_respHandlers; p->cmd != 0 || p->fn != 0; p++) {
         if (p->cmd == cmd) {
             if (p->fn != 0)
                 p->fn(grc, data, len);

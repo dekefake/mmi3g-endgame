@@ -8,14 +8,13 @@ struct bt_device {
     char name[17];
 };
 
-extern struct bt_device bt_devices[10] __asm__("d_083b89f0");
+struct bt_device bt_devices[10] __asm__("d_083b89f0");
 
 int bt_loadServices(void) __asm__("FUN_081d5cc4");
-void StarRec_PAL_srand(int seed) __asm__("FUN_08047804");
+void StarRec_PAL_srand(int seed) __asm__("StarRec_PAL_srand");
 int bt_stackStart(int arg) __asm__("FUN_08201c48");
 int bt_stackSetCallback(void (*cb)(void *ev), int arg) __asm__("FUN_08202270");
 void bt_stackEvent(void *ev) __asm__("FUN_081d7044");
-
 
 int bt_start(int arg)
 {

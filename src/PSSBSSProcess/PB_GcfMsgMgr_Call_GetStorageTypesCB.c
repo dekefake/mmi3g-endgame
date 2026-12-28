@@ -19,38 +19,19 @@ struct PB_getStorageTypesCtx {
     void *req;
 };
 
-extern const char pb_empty[] __asm__("d_0825006e+2");
-extern const char msg_notOpenMode[] __asm__("s_0824fff4");
-extern const char msg_phoneNotOpened[] __asm__("s_08250034");
-extern const char msg_retry[] __asm__("s_08250170");
-extern const char msg_listInitFailed[] __asm__("s_082501b0");
-extern const char s_irmc[] __asm__("s_08250208");
-extern const char s_fbus[] __asm__("s_0824f500");
-extern const char s_fbusl2c[] __asm__("s_0824f514");
-extern const char s_pbap[] __asm__("s_0825021c");
-extern const char s_syncml[] __asm__("s_08250230");
-extern const char msg_invalidService[] __asm__("s_08250244");
-extern const char msg_numFailed[] __asm__("s_0825029c");
-extern const char msg_callocFailed[] __asm__("s_082502ec");
-extern const char msg_getFailed[] __asm__("s_08250328");
-extern const char msg_typeFailed[] __asm__("s_08250370");
-extern const char msg_respFailed[] __asm__("s_082503bc");
-extern const char msg_aborted[] __asm__("s_08250424");
-extern const char msg_discarded[] __asm__("s_0825047c");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Get(void *a, unsigned int i, const char **s) __asm__("FUN_08047334");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Get(void *a, unsigned int i, const char **s) __asm__("GCFStrArray_Get");
 int PbType_fromStr(const char *s, int *out) __asm__("FUN_0805c554");
 int Phonebook_GetControlMode(struct Phonebook *m) __asm__("FUN_08053858");
 int Phonebook_FromPhoneResult(int r) __asm__("FUN_0805c5e0");
@@ -68,7 +49,6 @@ static int sPhonebook_PhoneGetPhonebooks(struct Phonebook *const pb, int **ppPho
     unsigned int retries = 0;
     unsigned int waits = 0;
     unsigned int state = 0;
-    char msg[256];
 
     if (pb == 0)
         status = 5;
@@ -77,7 +57,7 @@ static int sPhonebook_PhoneGetPhonebooks(struct Phonebook *const pb, int **ppPho
             if (Phonebook_GetControlMode(pb) != 2) {
                 state = 3;
                 status = 6;
-                CDispatcher_SendError2Router(pb->owner, msg_phoneNotOpened);
+                CDispatcher_SendError2Router(pb->owner, "sPhonebook_PhoneGetPhonebooks(), phonebook is not opened.");
             } else {
                 switch (state) {
                 case 0:
@@ -103,10 +83,10 @@ static int sPhonebook_PhoneGetPhonebooks(struct Phonebook *const pb, int **ppPho
                 case 1:
                     state = 3;
                     if (retries++ < pb->maxRetries) {
-                        msg[0] = pb_empty[0];
-                        memset(msg + 1, 0, sizeof(msg) - 1);
+    char msg[256] = "";
                         state = 2;
-                        StarRec_PAL_sprintf(msg, msg_retry, pb->retryCount * 200);
+                        StarRec_PAL_sprintf(msg, "sPhonebook_PhoneGetPhonebooks(), retry system call after %d ms.",
+                            pb->retryCount * 200);
                         waits = 0;
                         CDispatcher_SendInfo2Router(pb->owner, msg);
                     }
@@ -143,52 +123,59 @@ static int sPhonebook_DAGetPhoneBooks(struct Phonebook *const pb, int service, i
         ret = 1;
     else if (GCFStrArray_Init(&list) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pb->owner, msg_listInitFailed);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_DAGetPhoneBooks(), function call GCFStrArray_Init(pPhoneBookList) failed.");
     } else {
         switch (service) {
         case 3:
-            name = s_irmc;
+            name = "DA_BTSERVICE_IRMC";
             break;
         case 4:
-            name = s_fbus;
+            name = "DA_BTSERVICE_FBUS";
             break;
         case 5:
-            name = s_fbusl2c;
+            name = "DA_BTSERVICE_FBUSL2C";
             break;
         case 6:
-            name = s_pbap;
+            name = "DA_BTSERVICE_PBAP";
             break;
         case 7:
-            name = s_syncml;
+            name = "DA_BTSERVICE_SYNCML";
             break;
         default:
             ret = 1;
-            CDispatcher_SendError2Router(pb->owner, msg_invalidService);
+            CDispatcher_SendError2Router(pb->owner,
+                "sPhonebook_DAGetPhoneBooks(), invalid service type for data access service component.");
             break;
         }
         if (ret == 0) {
             if (PB_DAGetPhonebookInfo_Call(pb, pb->phoneModel, name, list, &daResult) == 1) {
                 ret = 1;
-                CDispatcher_SendError2Router(pb->owner, msg_invalidService);
+                CDispatcher_SendError2Router(pb->owner,
+                    "sPhonebook_DAGetPhoneBooks(), invalid service type for data access service component.");
             } else if (daResult == 1) {
                 if (GCFStrArray_GetNumOfItems(list, &num) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(pb->owner, msg_numFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DAGetPhoneBooks(), function call GCFStrArray_GetNumOfItems() failed.");
                 } else if (num != 0) {
                     *ppPhonebooks = internStarRec_PAL_calloc(num, 4);
                     if (*ppPhonebooks == 0) {
                         num = 0;
                         ret = 1;
-                        CDispatcher_SendError2Router(pb->owner, msg_callocFailed);
+                        CDispatcher_SendError2Router(pb->owner,
+                            "sPhonebook_DAGetPhoneBooks(), StarRec_PAL_calloc() failed.");
                     } else {
                         *pNum = num;
                         for (j = 0; j < num; j++) {
                             if (GCFStrArray_Get(list, j, &str) != 0) {
                                 ret = 1;
-                                CDispatcher_SendError2Router(pb->owner, msg_getFailed);
+                                CDispatcher_SendError2Router(pb->owner,
+                                    "sPhonebook_DAGetPhoneBooks(), function call GCFStrArray_Get() failed.");
                             } else if (PbType_fromStr(str, &type) == 1) {
                                 ret = 1;
-                                CDispatcher_SendError2Router(pb->owner, msg_typeFailed);
+                                CDispatcher_SendError2Router(pb->owner,
+                                    "sPhonebook_DAGetPhoneBooks(), function call PB_PhoneBookTypeID() failed.");
                             } else
                                 (*ppPhonebooks)[j] = type;
                         }
@@ -241,7 +228,7 @@ static int sPhonebook_GetStorageTypes(struct Phonebook *const pb, int *const pSt
                     ret = v;
                 }
                 i = pb->numStorages;
-                CDispatcher_SendError2Router(pb->owner, msg_notOpenMode);
+                CDispatcher_SendError2Router(pb->owner, "sPhonebook_GetStorageTypes(), phonebook is not in OPEN mode.");
             } else {
                 {
                     register int z __asm__ ("r1");
@@ -309,17 +296,21 @@ void PB_GcfMsgMgr_Call_GetStorageTypesCB(struct PB_getStorageTypesCtx *ctx, int 
             StarRec_PAL_memset(storageTypes, 0, sizeof(storageTypes));
             ret = sPhonebook_GetStorageTypes(ctx->m, storageTypes);
             if (Phonebook_GetStorageTypes_SysCallResp(ctx->m, ctx->req, ret, storageTypes) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "PB_GcfMsgMgr_Call_GetStorageTypesCB(), function call Phonebook_GetStorageTypes_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
             if (Phonebook_GetStorageTypes_SysCallResp(ctx->m, ctx->req, 6, 0) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "PB_GcfMsgMgr_Call_GetStorageTypesCB(), function call Phonebook_GetStorageTypes_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "PB_GcfMsgMgr_Call_GetStorageTypesCB(), system call <phonebook>_GetStorageTypes aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "PB_GcfMsgMgr_Call_GetStorageTypesCB(), system call <phonebook>_GetStorageTypes discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

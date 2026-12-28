@@ -32,7 +32,7 @@ struct N3230 {
 
 struct N3230Map {
     int key;
-    int val;
+    void (*val)();
 };
 
 struct N3230Urc {
@@ -44,14 +44,10 @@ typedef void (*N3230ReqFn)(struct N3230 *d, struct GPhoneReq *req);
 
 extern const struct N3230Map n3230_reqMap[] __asm__("d_083b2fec");
 extern const struct N3230Map n3230_cmdMap[] __asm__("d_083b2f44");
-extern const struct N3230Urc n3230_urcs[] __asm__("d_083b300c");
-extern const char s_n3230_ping[] __asm__("d_08356850");
-extern const char s_n3230_wake[] __asm__("d_083565fc");
-extern const char s_n3230_at[] __asm__("d_08356600");
 
 int N3230_MapLookup(int key, const struct N3230Map *m) __asm__("FUN_08174078");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_ReadLine(struct GPhoneSrv *d, char **line, int *len, int ch) __asm__("FUN_0815b488");
@@ -73,6 +69,64 @@ const char *GPhoneJob_GetId(struct GPhoneJob *j) __asm__("FUN_081673e0");
 int GPhoneSrv_AddLine(struct GPhoneSrv *d, const char *text, int *out) __asm__("FUN_0815c1c0");
 
 int N3230_Process(struct N3230 *d, struct GPhoneReq *req) __asm__("FUN_08176184");
+
+void N3230_UrcBrsf() __asm__("FUN_081750c8");
+void N3230_UrcBsir() __asm__("FUN_08175118");
+void N3230_UrcCcwa() __asm__("FUN_08175178");
+void N3230_UrcInfo() __asm__("FUN_08175b00");
+void N3230_UrcChld() __asm__("FUN_081751d4");
+void N3230_UrcCiev() __asm__("FUN_081751f0");
+void N3230_UrcCind() __asm__("FUN_0817520c");
+void N3230_UrcClcc() __asm__("FUN_08175228");
+void N3230_UrcClip() __asm__("FUN_08175504");
+void N3230_UrcCMEError() __asm__("FUN_081758a8");
+void N3230_UrcError() __asm__("FUN_0817582c");
+void N3230_UrcCops() __asm__("FUN_08175560");
+void N3230_UrcCpas() __asm__("FUN_081755ac");
+void N3230_UrcCpbr() __asm__("FUN_08175614");
+void N3230_UrcCpbs() __asm__("FUN_08175640");
+void N3230_UrcCreg() __asm__("FUN_0817566c");
+void N3230_UrcCsq() __asm__("FUN_081756e8");
+void N3230_UrcBusy() __asm__("FUN_081757cc");
+void N3230_UrcNoAnswer() __asm__("FUN_081759c4");
+void N3230_UrcNoCarrier() __asm__("FUN_08175a24");
+void N3230_UrcNoDialtone() __asm__("FUN_08175aa0");
+void N3230_UrcOk() __asm__("FUN_08175750");
+void N3230_UrcPrompt() __asm__("FUN_08175b1c");
+void N3230_UrcRing() __asm__("FUN_08175b3c");
+
+struct N3230Urc n3230_urcs[] __asm__("d_083b300c") = {
+    { "+BRSF:", N3230_UrcBrsf },
+    { "+BSIR:", N3230_UrcBsir },
+    { "+CCWA:", N3230_UrcCcwa },
+    { "+CGMI:", N3230_UrcInfo },
+    { "+CGMM:", N3230_UrcInfo },
+    { "+CGMR:", N3230_UrcInfo },
+    { "+CGSN:", N3230_UrcInfo },
+    { "+CHLD:", N3230_UrcChld },
+    { "+CIEV:", N3230_UrcCiev },
+    { "+CIMI:", N3230_UrcInfo },
+    { "+CIND:", N3230_UrcCind },
+    { "+CLCC:", N3230_UrcClcc },
+    { "+CLIP:", N3230_UrcClip },
+    { "+CME ERROR:", N3230_UrcCMEError },
+    { "+CMS ERROR:", N3230_UrcError },
+    { "+COPS:", N3230_UrcCops },
+    { "+CPAS:", N3230_UrcCpas },
+    { "+CPBR:", N3230_UrcCpbr },
+    { "+CPBS:", N3230_UrcCpbs },
+    { "+CREG:", N3230_UrcCreg },
+    { "+CSQ:", N3230_UrcCsq },
+    { "BUSY", N3230_UrcBusy },
+    { "ERROR", N3230_UrcError },
+    { "NO ANSWER", N3230_UrcNoAnswer },
+    { "NO CARRIER", N3230_UrcNoCarrier },
+    { "NO DIALTONE", N3230_UrcNoDialtone },
+    { "OK", N3230_UrcOk },
+    { "> ", N3230_UrcPrompt },
+    { "RING", N3230_UrcRing },
+    { 0 },
+};
 
 static void N3230_HandleReq(struct N3230 *d, struct GPhoneReq *req)
 {
@@ -187,15 +241,15 @@ static void N3230_Poll(struct N3230 *d)
         const char *ping;
 
         d->retries++;
-        ping = s_n3230_ping;
+        ping = "[AT TIMEOUT]";
         GPhoneSrv_SendData(d->srv, 15, &ping, 14);
         if (GPhoneJob_GetState(d->job2) == 4)
-            GPhoneSrv_Write(d->srv, s_n3230_wake, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
         GPhoneJob_Finish(job, 2, 100);
         if (d->retries > 9)
             GPhoneSrv_SetSimState(d->srv, 6);
         else if (GPhoneJob_GetState(d->job2) == 0)
-            GPhoneJob_Start(d->job2, s_n3230_at, 5000, 0, 2000, 0, 0);
+            GPhoneJob_Start(d->job2, "AT+CIND?\r", 5000, 0, 2000, 0, 0);
         else
             GPhoneJob_Trigger(d->job2);
         GPhoneSrv_FlushChannel(d->srv, d->ch);

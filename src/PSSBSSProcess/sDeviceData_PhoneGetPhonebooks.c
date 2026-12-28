@@ -8,18 +8,14 @@ struct DD {
     unsigned int retryDelay;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 int DeviceData_GetControlMode(struct DD *m) __asm__("FUN_0807ba30");
 int DD_PhoneGetPhonebooks_Call(struct DD *m, void *phonebooks, int *pResult) __asm__("FUN_0808410c");
 int DeviceData_FromPhoneResult(int r) __asm__("FUN_08089c34");
-
-extern const char empty_str[] __asm__("d_08288af3+1");
-extern const char msg_notOpen[] __asm__("s_08288ab0");
-extern const char msg_retry[] __asm__("s_08288bf4");
 
 int sDeviceData_PhoneGetPhonebooks(struct DD *m) __asm__("FUN_0807bcd0");
 
@@ -30,14 +26,14 @@ int sDeviceData_PhoneGetPhonebooks(struct DD *m)
     unsigned int retries = 0;
     int phoneResult = 5;
     unsigned int wait = 0;
-    char buf[256];
 
     if (m != 0) {
         do {
             if (DeviceData_GetControlMode(m) != 2) {
                 state = 3;
                 ret = 6;
-                CDispatcher_SendError2Router(m->owner, msg_notOpen);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_PhoneGetPhonebooks(), Device Data is not in OPEN mode.");
                 continue;
             }
             switch (state) {
@@ -64,10 +60,10 @@ int sDeviceData_PhoneGetPhonebooks(struct DD *m)
             case 1:
                 state = 3;
                 if (retries++ < m->maxRetries) {
-                    buf[0] = empty_str[0];
-                    memset(buf + 1, 0, sizeof(buf) - 1);
+    char buf[256] = "";
                     state = 2;
-                    StarRec_PAL_sprintf(buf, msg_retry, m->retryDelay * 200);
+                    StarRec_PAL_sprintf(buf, "sDeviceData_PhoneGetPhonebooks(), retry system call after %d ms.",
+                        m->retryDelay * 200);
                     wait = 0;
                     CDispatcher_SendInfo2Router(m->owner, buf);
                 }

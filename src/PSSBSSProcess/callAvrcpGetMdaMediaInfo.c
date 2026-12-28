@@ -1,20 +1,6 @@
 /* asmtree-cflags: -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
 #include "pss.h"
 
-extern const char msg_resp_header_failed[] __asm__("s_08380afc");
-extern const char msg_invalid_instance[] __asm__("s_08380b40");
-extern const char key_mediaAttribIdList[] __asm__("s_08380b70");
-extern const char msg_parse_failed[] __asm__("s_08380b84");
-extern const char msg_not_a_list[] __asm__("s_08380bc8");
-extern const char BSS_AVRCP_MEDIA_ATTR_TITLE[] __asm__("s_08380c10");
-extern const char BSS_AVRCP_MEDIA_ATTR_ARTIST[] __asm__("s_08380c2c");
-extern const char BSS_AVRCP_MEDIA_ATTR_ALBUM[] __asm__("s_08380c48");
-extern const char BSS_AVRCP_MEDIA_ATTR_TRACK[] __asm__("s_08380c64");
-extern const char BSS_AVRCP_MEDIA_ATTR_NUM_TRACKS[] __asm__("s_08380c80");
-extern const char BSS_AVRCP_MEDIA_ATTR_GENRE[] __asm__("s_08380ca0");
-extern const char BSS_AVRCP_MEDIA_ATTR_DURATION[] __asm__("s_08380cbc");
-extern const char msg_io_write_failed[] __asm__("s_08380cdc");
-
 struct msg {
     int type;
     void *resp;
@@ -48,7 +34,7 @@ int callAvrcpGetMdaMediaInfo(struct avrcp *self, struct gcf *req)
         ret = 1;
         fail = 0;
     } else if (GCFStruct_CreateRespHeader(req, &resp) != 0) {
-        avrcp_SendError(self, msg_resp_header_failed);
+        avrcp_SendError(self, "callAvrcpGetMdaMediaInfo(): GCFStruct_CreateRespHeader() failed.");
         ret = 1;
         fail = 0;
     } else if (bss_stack_state() != 2) {
@@ -58,15 +44,15 @@ int callAvrcpGetMdaMediaInfo(struct avrcp *self, struct gcf *req)
         error = BSS_AVRCP_ERROR;
         reason = BSS_AVRCP_REASON_INVALID_HANDLE;
     } else if (!(s = &self->streams[*handle - 1])->active) {
-        avrcp_SendError(self, msg_invalid_instance);
+        avrcp_SendError(self, "callAvrcpGetMdaMediaInfo(): invalid instance.");
         error = BSS_AVRCP_ERROR;
         reason = BSS_AVRCP_REASON_INSTANCE_NOT_USED;
-    } else if (GCFStruct_GetNextFV4Name(req->root, key_mediaAttribIdList, &node) != 0) {
-        avrcp_SendError(self, msg_parse_failed);
+    } else if (GCFStruct_GetNextFV4Name(req->root, "mediaAttribIdList", &node) != 0) {
+        avrcp_SendError(self, "callAvrcpGetMdaMediaInfo(): error when parsing mediaAttribIdList.");
         error = BSS_AVRCP_ERROR;
         reason = BSS_AVRCP_REASON_INVALID_PARAMETER;
     } else if (node->type != 5) {
-        avrcp_SendError(self, msg_not_a_list);
+        avrcp_SendError(self, "callAvrcpGetMdaMediaInfo(): mediaAttribIdList was not from type list.");
         error = BSS_AVRCP_ERROR;
         reason = BSS_AVRCP_REASON_INVALID_PARAMETER;
     } else {
@@ -84,25 +70,25 @@ int callAvrcpGetMdaMediaInfo(struct avrcp *self, struct gcf *req)
             if (e == 0)
                 break;
                 name = (const char *)e->value;
-                if (StarRec_PAL_strcmp(name, BSS_AVRCP_MEDIA_ATTR_TITLE) == 0)
+                if (StarRec_PAL_strcmp(name, "BSS_AVRCP_MEDIA_ATTR_TITLE") == 0)
                     msg.title = 1;
-                else if (StarRec_PAL_strcmp(name, BSS_AVRCP_MEDIA_ATTR_ARTIST) == 0)
+                else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_MEDIA_ATTR_ARTIST") == 0)
                     msg.artist = 1;
-                else if (StarRec_PAL_strcmp(name, BSS_AVRCP_MEDIA_ATTR_ALBUM) == 0)
+                else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_MEDIA_ATTR_ALBUM") == 0)
                     msg.album = 1;
-                else if (StarRec_PAL_strcmp(name, BSS_AVRCP_MEDIA_ATTR_TRACK) == 0)
+                else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_MEDIA_ATTR_TRACK") == 0)
                     msg.track = 1;
-                else if (StarRec_PAL_strcmp(name, BSS_AVRCP_MEDIA_ATTR_NUM_TRACKS) == 0)
+                else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_MEDIA_ATTR_NUM_TRACKS") == 0)
                     msg.num_tracks = 1;
-                else if (StarRec_PAL_strcmp(name, BSS_AVRCP_MEDIA_ATTR_GENRE) == 0)
+                else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_MEDIA_ATTR_GENRE") == 0)
                     msg.genre = 1;
-                else if (StarRec_PAL_strcmp(name, BSS_AVRCP_MEDIA_ATTR_DURATION) == 0)
+                else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_MEDIA_ATTR_DURATION") == 0)
                     msg.duration = 1;
             e = e->next;
         }
         StarRec_LL_addFirst(s->pending, resp);
         if (_io_write(s->io, &msg, 0) < 0) {
-            CDispatcher_SendInfo2Router(*s->owner, msg_io_write_failed);
+            CDispatcher_SendInfo2Router(*s->owner, "callAvrcpGetMdaMediaInfo(): _io_write() failed.");
             StarRec_LL_removeFirst(s->pending);
             error = BSS_AVRCP_ERROR;
             reason = BSS_AVRCP_REASON_INTERNAL_ERROR;

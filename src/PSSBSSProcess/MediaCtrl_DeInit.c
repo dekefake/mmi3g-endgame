@@ -13,23 +13,15 @@ struct MediaCtrl {
     void *buf2c;
 };
 
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
-int StarRec_PAL_MutexDeInit(void **m) __asm__("FUN_08046924");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int SysCallMgr_AbortAll(void *m) __asm__("FUN_080490d8");
-int SysCallMgr_DeInit(void **m) __asm__("FUN_08047008");
-int EventMgr_DeInit(void **m) __asm__("FUN_080488a4");
-int GCFMsgMgr_DeInit(void **m) __asm__("FUN_08046d68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-
-extern const char msg_mutexWait[] __asm__("s_08386f1c");
-extern const char msg_mutexSignal[] __asm__("s_08386f60");
-extern const char msg_abortAll[] __asm__("s_08386fa4");
-extern const char msg_sysCallDeInit[] __asm__("s_08386fe4");
-extern const char msg_eventDeInit[] __asm__("s_0838701c");
-extern const char msg_gcfDeInit[] __asm__("s_08387058");
-extern const char msg_mutexDeInit[] __asm__("s_08387098");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_MutexDeInit(void **m) __asm__("StarRec_PAL_MutexDeInit");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int SysCallMgr_AbortAll(void *m) __asm__("SysCallMgr_AbortAll");
+int SysCallMgr_DeInit(void **m) __asm__("SysCallMgr_DeInit");
+int EventMgr_DeInit(void **m) __asm__("EventMgr_DeInit");
+int GCFMsgMgr_DeInit(void **m) __asm__("GCFMsgMgr_DeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int MediaCtrl_DeInit(struct MediaCtrl **pp) __asm__("FUN_081faae4");
 
@@ -45,12 +37,13 @@ int MediaCtrl_DeInit(struct MediaCtrl **pp)
     if (m->mutex != 0) {
         if (StarRec_PAL_MutexWait(m->mutex) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_mutexWait);
+            CDispatcher_SendError2Router(m->owner, "MediaCtrl_DeInit(), function call StarRec_PAL_MutexWait() failed.");
         } else {
             m->closing = 1;
             if (StarRec_PAL_MutexSignal(m->mutex) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_mutexSignal);
+                CDispatcher_SendError2Router(m->owner,
+                    "MediaCtrl_DeInit(), function call StarRec_PAL_MutexSignal() failed.");
             }
         }
     } else
@@ -58,24 +51,24 @@ int MediaCtrl_DeInit(struct MediaCtrl **pp)
     if (m->sysCallMgr != 0) {
         if (SysCallMgr_AbortAll(m->sysCallMgr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_abortAll);
+            CDispatcher_SendError2Router(m->owner, "MediaCtrl_DeInit(), function call SysCallMgr_AbortAll() failed.");
         }
         if (SysCallMgr_DeInit(&m->sysCallMgr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_sysCallDeInit);
+            CDispatcher_SendError2Router(m->owner, "MediaCtrl_DeInit(), de-init system call manager failed");
         }
     }
     if (m->eventMgr != 0 && EventMgr_DeInit(&m->eventMgr) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_eventDeInit);
+        CDispatcher_SendError2Router(m->owner, "MediaCtrl_DeInit(), function call EventMgr_DeInit() failed.");
     }
     if (m->gcfMsgMgr != 0 && GCFMsgMgr_DeInit(&m->gcfMsgMgr) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_gcfDeInit);
+        CDispatcher_SendError2Router(m->owner, "MediaCtrl_DeInit(), function call GCFMsgMgr_DeInit() failed.");
     }
     if (m->mutex != 0 && StarRec_PAL_MutexDeInit(&m->mutex) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_mutexDeInit);
+        CDispatcher_SendError2Router(m->owner, "MediaCtrl_DeInit(), StarRec_PAL_MutexDeInit() failed.");
     }
     if (m->buf14 != 0) {
         internStarRec_PAL_free(m->buf14);

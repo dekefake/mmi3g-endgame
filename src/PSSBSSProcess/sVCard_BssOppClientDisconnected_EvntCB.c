@@ -6,17 +6,10 @@ struct VCard {
     unsigned int flags;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("FUN_08048620");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int VCard_ServiceDisconnect_Event(struct VCard *vc, void *service) __asm__("FUN_0804f0cc");
-
-extern const char msg_noEvnt[] __asm__("s_0824a7ec");
-extern const char msg_type[] __asm__("s_0824a83c");
-extern const char key_reason[] __asm__("s_0824984c");
-extern const char msg_reason[] __asm__("s_0824a87c");
-extern const char key_handle[] __asm__("s_08248880");
-extern const char msg_handle[] __asm__("s_0824a8e0");
 
 int sVCard_BssOppClientDisconnected_EvntCB(struct VCard *vc, int *ev) __asm__("FUN_0805193c");
 
@@ -30,16 +23,19 @@ int sVCard_BssOppClientDisconnected_EvntCB(struct VCard *vc, int *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(vc->owner, msg_noEvnt);
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCard_BssOppClientDisconnected_EvntCB(), invalid parameter \"pEvntGCFStruct\".");
     } else if (ev[0] != 4) {
         ret = 1;
-        CDispatcher_SendError2Router(vc->owner, msg_type);
-    } else if (GCFStruct_GetIdentifier(ev, key_reason, &reason) != 0) {
+        CDispatcher_SendError2Router(vc->owner, "sVCard_BssOppClientDisconnected_EvntCB(), invalid message type.");
+    } else if (GCFStruct_GetIdentifier(ev, "reason", &reason) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(vc->owner, msg_reason);
-    } else if (GCFStruct_GetInteger(ev, key_handle, &handle) != 0) {
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCard_BssOppClientDisconnected_EvntCB(), function call GCFStruct_GetIdentifier(reason) failed .");
+    } else if (GCFStruct_GetInteger(ev, "handle", &handle) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(vc->owner, msg_handle);
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCard_BssOppClientDisconnected_EvntCB(), function call GCFStruct_GetInteger(handle) failed.");
     } else {
         vc->flags &= ~16;
         VCard_ServiceDisconnect_Event(vc, vc->service);

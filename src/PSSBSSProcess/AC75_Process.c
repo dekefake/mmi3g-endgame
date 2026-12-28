@@ -55,15 +55,14 @@ typedef void (*AC75ReqFn)(struct AC75 *d, struct GPhoneReq *req);
 extern const char ac75_reqMap[] __asm__("d_083b286c");
 extern const char ac75_cmdMap[] __asm__("d_083b2744");
 extern const char ac75_cmd2Map[] __asm__("d_083b268c");
-extern const char ac75_cmd3Map[] __asm__("d_083b267c");
-extern const char ac75_cmd4Map[] __asm__("d_083b266c");
-extern const char s_ac75_ping[] __asm__("d_08355d48");
-extern const char s_ac75_wake[] __asm__("d_08355810");
-extern const char s_ac75_at[] __asm__("d_08355518");
+struct GPhoneHandlerMap {
+    int code;
+    void (*fn)();
+};
 
 int GPhoneTable_Lookup(int key, const char *tab) __asm__("FUN_08168110");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_ReadLine(struct GPhoneSrv *d, char **line, int *len, int ch) __asm__("FUN_0815b488");
@@ -86,6 +85,20 @@ int GPhoneSrv_AddLine(struct GPhoneSrv *d, const char *text, int *out) __asm__("
 int GPhoneSs_IsDial(const char *s) __asm__("FUN_081a5198");
 int GPhoneSrv_SetParam7(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815ae9c");
 int AC75_Process(struct AC75 *d, struct GPhoneReq *req) __asm__("FUN_0816ec04");
+
+void AC75_DataRead() __asm__("FUN_0816b66c");
+
+struct GPhoneHandlerMap ac75_cmd4Map[] __asm__("d_083b266c") = {
+    { 100, AC75_DataRead },
+    { 0 },
+};
+
+void AC75_DataWrite() __asm__("FUN_0816b5d4");
+
+struct GPhoneHandlerMap ac75_cmd3Map[] __asm__("d_083b267c") = {
+    { 99, AC75_DataWrite },
+    { 0 },
+};
 
 static void AC75_HandleReq(struct AC75 *d, struct GPhoneReq *req)
 {
@@ -264,9 +277,9 @@ static void AC75_Poll(struct AC75 *d)
     GPhoneTask_GetCurrent(d->task, &job);
     if (job != 0 && GPhoneJob_GetState(job) == 4) {
         d->retries++;
-        GPhoneSrv_SendData(d->srv, 15, (ping[0] = (void *)s_ac75_ping, ping), 14);
+        GPhoneSrv_SendData(d->srv, 15, (ping[0] = (void *)"[AT TIMEOUT]", ping), 14);
         if (GPhoneJob_GetState(d->job2) == 4)
-            GPhoneSrv_Write(d->srv, s_ac75_wake, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
         GPhoneJob_Finish(job, 2, 100);
         if (d->retries > 9)
             GPhoneSrv_SetSimState(d->srv, 6);
@@ -276,7 +289,7 @@ static void AC75_Poll(struct AC75 *d)
         } else if (GPhoneSrv_GetSimState(d->srv) == 3)
             d->retries = 3;
         else if (GPhoneJob_GetState(d->job2) == 0)
-            GPhoneJob_Start(d->job2, s_ac75_at, 5000, 0, 2000, 0, 0);
+            GPhoneJob_Start(d->job2, "AT\r", 5000, 0, 2000, 0, 0);
         else
             GPhoneJob_Trigger(d->job2);
         GPhoneSrv_FlushChannel(d->srv, d->ch);
@@ -311,10 +324,10 @@ static void AC75_Poll(struct AC75 *d)
     GPhoneTask_GetCurrent(d->task2, &job);
     if (job != 0 && GPhoneJob_GetState(job) == 4) {
         d->retries2++;
-        ping[0] = (void *)s_ac75_ping;
+        ping[0] = (void *)"[AT TIMEOUT]";
         GPhoneSrv_SendData(d->srv, 15, ping, 14);
         if (GPhoneJob_GetState(d->job3) == 4)
-            GPhoneSrv_Write(d->srv, s_ac75_wake, d->ch2);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch2);
         GPhoneJob_Finish(job, 2, 100);
         if (d->retries2 > 9)
             GPhoneSrv_SetSimState(d->srv, 6);
@@ -324,7 +337,7 @@ static void AC75_Poll(struct AC75 *d)
         } else if (GPhoneSrv_GetSimState(d->srv) == 3)
             d->retries2 = 3;
         else if (GPhoneJob_GetState(d->job3) == 0)
-            GPhoneJob_Start(d->job3, s_ac75_at, 5000, 0, 2000, 0, 0);
+            GPhoneJob_Start(d->job3, "AT\r", 5000, 0, 2000, 0, 0);
         else
             GPhoneJob_Trigger(d->job3);
         GPhoneSrv_FlushChannel(d->srv, d->ch2);

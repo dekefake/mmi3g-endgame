@@ -13,10 +13,8 @@ struct MCtrl {
     struct MCtrl_inst *inst;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sMCtrl_GetInstBySvcHandle(struct MCtrl *m, const char *name, int handle, struct MCtrl_inst **out) __asm__("FUN_08229fdc");
-
-extern const char msg_badOut[] __asm__("s_08390f64");
 
 int sMCtrl_GetInstBySvcHandle(struct MCtrl *m, const char *name, int handle, struct MCtrl_inst **out)
 {
@@ -25,7 +23,7 @@ int sMCtrl_GetInstBySvcHandle(struct MCtrl *m, const char *name, int handle, str
 
     if (m != 0) {
         if (out == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badOut);
+            CDispatcher_SendError2Router(m->owner, "sMCtrl_GetInstBySvcHandle(), invalid parameter \"ppInstData\".");
         else {
             *out = 0;
             for (; i < m->count; i++) {

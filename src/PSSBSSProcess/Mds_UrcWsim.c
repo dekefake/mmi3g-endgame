@@ -9,17 +9,8 @@ struct Mds {
     char smsseq[4];
 };
 
-extern char *Mds_SmsCmds[] __asm__("d_083b2c05+0x9cb");
-extern char *Mds_InfoCmds[] __asm__("d_083b2c05+0x9d7");
-extern const char s_08356fec[] __asm__("s_08356fec");
-extern const char s_08356ff8[] __asm__("s_08356ff8");
-extern const char s_08357004[] __asm__("s_08357004");
-extern const char s_08357010[] __asm__("s_08357010");
-extern const char s_0835701c[] __asm__("s_0835701c");
-extern const char s_08357030[] __asm__("s_08357030");
-extern const char s_0835703c[] __asm__("s_0835703c");
-extern const char s_08357050[] __asm__("s_08357050");
-extern const char s_08357060[] __asm__("s_08357060");
+extern char *Mds_SmsCmds[] __asm__("d_083b35d0");
+extern char *Mds_InfoCmds[] __asm__("d_083b35dc");
 
 int GPhoneSrv_GetSignal(struct GPhoneSrv *d) __asm__("FUN_0815b3de");
 int GPhoneSrv_GetState(struct GPhoneSrv *d) __asm__("FUN_0815b32c");
@@ -41,28 +32,28 @@ void Mds_UrcWsim(struct Mds *h, char **line, int *status)
 
     oldSim = GPhoneSrv_GetSignal(h->srv);
     oldReg = GPhoneSrv_GetState(h->srv);
-    if (GPhoneParse_Literal(line, status, s_08356fec) != 0)
+    if (GPhoneParse_Literal(line, status, "SIM_UNKNOWN") != 0)
         ;
-    else if (GPhoneParse_Literal(line, status, s_08356ff8) != 0)
+    else if (GPhoneParse_Literal(line, status, "SIM_ERROR") != 0)
         sim = 4;
-    else if (GPhoneParse_Literal(line, status, s_08357004) != 0)
+    else if (GPhoneParse_Literal(line, status, "SIM_MISSING") != 0)
         sim = 1;
-    else if (GPhoneParse_Literal(line, status, s_08357010) != 0) {
+    else if (GPhoneParse_Literal(line, status, "SIM_PRESENT") != 0) {
         sim = 2;
         reg = 0;
-    } else if (GPhoneParse_Literal(line, status, s_0835701c) != 0) {
+    } else if (GPhoneParse_Literal(line, status, "SIM_PUK_REQUIRED") != 0) {
         sim = 2;
         reg = 5;
-    } else if (GPhoneParse_Literal(line, status, s_08357030) != 0) {
+    } else if (GPhoneParse_Literal(line, status, "SIM_LOCKED") != 0) {
         sim = 2;
         reg = 7;
-    } else if (GPhoneParse_Literal(line, status, s_0835703c) != 0) {
+    } else if (GPhoneParse_Literal(line, status, "SIM_PIN_REQUIRED") != 0) {
         sim = 2;
         reg = 3;
-    } else if (GPhoneParse_Literal(line, status, s_08357050) != 0) {
+    } else if (GPhoneParse_Literal(line, status, "SIM_UNLOCKED") != 0) {
         sim = 2;
         reg = 2;
-    } else if (GPhoneParse_Literal(line, status, s_08357060) != 0) {
+    } else if (GPhoneParse_Literal(line, status, "SIM_ALL_READY") != 0) {
         sim = 3;
         reg = 2;
     }

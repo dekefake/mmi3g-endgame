@@ -21,8 +21,6 @@ struct GPhoneInfo {
     int len;
 };
 
-extern const char s_empty[] __asm__("d_0835aaf9+3");
-
 int GPhoneSrv_SetImsi(void *s, const char *str) __asm__("FUN_0815bab0");
 int GPhoneSrv_SetStrB(void *s, const char *str) __asm__("FUN_0815ba78");
 int GPhoneSrv_SetStrC(void *s, const char *str) __asm__("FUN_0815ba40");
@@ -59,15 +57,15 @@ void GPhoneInfo_Done(struct GPhoneInfo *i, unsigned int res)
         switch (i->req->code) {
         case 46:
             if (GPhoneSrv_GetSignal(i->srv) == 3 || GPhoneSrv_GetSignal(i->srv) == 5)
-                GPhoneSrv_SetImsi(i->srv, s_empty);
+                GPhoneSrv_SetImsi(i->srv, "");
             break;
         case 45:
             if (GPhoneSrv_GetSignal(i->srv) == 3 || GPhoneSrv_GetSignal(i->srv) == 5)
-                GPhoneSrv_SetStrB(i->srv, s_empty);
+                GPhoneSrv_SetStrB(i->srv, "");
             break;
         case 50:
             if (GPhoneSrv_GetSignal(i->srv) == 3 || GPhoneSrv_GetSignal(i->srv) == 5)
-                GPhoneSrv_SetStrC(i->srv, s_empty);
+                GPhoneSrv_SetStrC(i->srv, "");
             break;
         }
     default:

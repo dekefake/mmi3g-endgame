@@ -17,23 +17,12 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_address[] __asm__("s_0835eeb4");
-extern const char s_inval_comp[] __asm__("s_08364008");
-extern const char s_inval_call[] __asm__("s_08364038");
-extern const char s_busy[] __asm__("s_08364068");
-extern const char s_create[] __asm__("s_08364098");
-extern const char s_hci[] __asm__("s_083640c4");
-extern const char s_getstring[] __asm__("s_083640fc");
-extern const char s_toolong[] __asm__("s_0836414c");
-extern const char s_sendmsg[] __asm__("s_08364184");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
@@ -52,31 +41,32 @@ int BssGap_CallDeviceAddCB(struct BssGap *g, void *req)
 
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallDeviceAddCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(g->owner, s_inval_call);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceAddCB(): invalid system call handle.");
     else if (g->addReq != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallDeviceAddCB(): system call already busy.");
         BssGap_BusyCommon(req);
     } else if (BSS_CreateResp(req, &g->addReq, BssGap_TimeoutDeviceAdd, g, 10, &g->addTimer) == 0)
-        CDispatcher_SendError2Router(g->owner, s_create);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceAddCB(): BSS_CreateResp() failed.");
     else if (g->state == 1) {
-        CDispatcher_SendError2Router(g->owner, s_hci);
-        BssGap_RespDeviceAdd(s_GAP_ERROR_STATE);
-    } else if (GCFStruct_GetString(req, s_address, &addr) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_getstring);
-        BssGap_RespDeviceAdd(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceAddCB(): BSS openend to receive HCI commands.");
+        BssGap_RespDeviceAdd("BSS_GAP_ERROR_STATE");
+    } else if (GCFStruct_GetString(req, "address", &addr) != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallDeviceAddCB(): GCFStruct_GetString() for GCF parameter 'address' failed.");
+        BssGap_RespDeviceAdd("BSS_GAP_ERROR_DEFAULT");
     } else if (StarRec_PAL_strlen(addr) > 17) {
-        CDispatcher_SendError2Router(g->owner, s_toolong);
-        BssGap_RespDeviceAdd(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceAddCB(): GCF parameter 'address' too long.");
+        BssGap_RespDeviceAdd("BSS_GAP_ERROR_DEFAULT");
     } else {
         g->f20 = 1;
         StarRec_PAL_strcpy(g->addAddr, addr);
         g->addMsg.arg = g;
         g->addMsg.fn = BssGap_ExecDeviceAdd;
         if (BSS_SendMsg(&g->addMsg) == 0) {
-            CDispatcher_SendError2Router(g->owner, s_sendmsg);
-            BssGap_RespDeviceAdd(s_GAP_ERROR_DEFAULT);
+            CDispatcher_SendError2Router(g->owner, "CallDeviceAddCB(): BSS_SendMsg() failed.");
+            BssGap_RespDeviceAdd("BSS_GAP_ERROR_DEFAULT");
         }
     }
     BSS_Unlock();

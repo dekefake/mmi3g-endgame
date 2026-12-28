@@ -1,11 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int StarRec_PAL_printf(const char *fmt, ...) __asm__("FUN_080471c8");
+int StarRec_PAL_printf(const char *fmt, ...) __asm__("StarRec_PAL_printf");
 int Collation_JapanUtf8ToUcs4(const char *src, unsigned int len, unsigned int *dst, unsigned int *count,
                               unsigned int max) __asm__("FUN_080aaf8c");
 int Collation_JapanGroup(unsigned int c, unsigned int *out) __asm__("FUN_080ab120");
-
-extern const char msg_invalid1[] __asm__("s_082c7a4c");
-extern const char msg_invalid2[] __asm__("s_082c7a98");
 
 int UTF8CollationReadingEntryJapan(void *pArg, int nKey1, const void *pKey1, int nKey2, const void *pKey2)
     __asm__("FUN_080ab1fc");
@@ -40,9 +37,9 @@ int UTF8CollationReadingEntryJapan(void *pArg, int nKey1, const void *pKey1, int
         m2 = 0;
         done = 0;
         if (Collation_JapanUtf8ToUcs4(pKey1, nKey1, ucs1, &n1, 64) != 1)
-            StarRec_PAL_printf(msg_invalid1, pKey1);
+            StarRec_PAL_printf("UTF8CollationReadingEntryJapan() 1: ignoring invalid UTF8sequence in '%s' \n", pKey1);
         if (Collation_JapanUtf8ToUcs4(pKey2, nKey2, ucs2, &n2, 64) != 1)
-            StarRec_PAL_printf(msg_invalid2, pKey2);
+            StarRec_PAL_printf("UTF8CollationReadingEntryJapan() 2: ignoring invalid UTF8sequence in '%s' \n", pKey2);
         if (n1 > n2)
             min = n2;
         else

@@ -29,12 +29,12 @@ struct sPhone {
     void *savedResp;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
-int GCFStruct_FreeFV(void *list) __asm__("FUN_080484b4");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
+int GCFStruct_FreeFV(void *list) __asm__("GCFStruct_FreeFV");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 const char *sPhone_ReasonToString(int reason) __asm__("FUN_0812b338") __attribute__((pure));
 int sPhone_SMS_SendReadPropertyResp(void *p, void *gcf, int used, int total, const char *result) __asm__("FUN_0812a830");
 int sPhone_SendCallHandlingResp(void *p, void *gcf, const char *reason, const char *result) __asm__("FUN_08126854");
@@ -85,107 +85,6 @@ int sPhone_SendSendPDUResp(void *p, void *gcf, int msgReference, const char *res
 int sPhone_SendSimAPResp(void *p, void *gcf, const char *simapResult, const char *result) __asm__("FUN_08129030");
 int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct GcfMsg *gcf) __asm__("FUN_0812b470");
 
-extern const char msg_InitListFV[] __asm__("s_083241f4");
-extern const char msg_SemaSignal[] __asm__("s_0832486c");
-extern const char msg_SendCallHandlingResp[] __asm__("s_08324e6c");
-extern const char msg_SendCradleSelfTestResp[] __asm__("s_083247c4");
-extern const char msg_SendDiagAntennaResp[] __asm__("s_08324708");
-extern const char msg_SendDialResp[] __asm__("s_083240d8");
-extern const char msg_SendGCFResp[] __asm__("s_08324230");
-extern const char msg_SendGetBatteryChargeResp[] __asm__("s_08324938");
-extern const char msg_SendGetCradleStateResp[] __asm__("s_08324c08");
-extern const char msg_SendGetDebugEERResp[] __asm__("s_08324d58");
-extern const char msg_SendGetEchoCancellationResp[] __asm__("s_08324ad8");
-extern const char msg_SendGetExtendedReleaseCauseResp[] __asm__("s_08324db4");
-extern const char msg_SendGetInbandRingingResp[] __asm__("s_08324a74");
-extern const char msg_SendGetLocalSIMStateResp[] __asm__("s_08324ba4");
-extern const char msg_SendGetLockStateResp[] __asm__("s_083248ac");
-extern const char msg_SendGetMobileStandardResp[] __asm__("s_08324e24");
-extern const char msg_SendGetMuteStateResp[] __asm__("s_08324828");
-extern const char msg_SendGetNetworkOperatorResp[] __asm__("s_08324c50");
-extern const char msg_SendGetPINCountResp[] __asm__("s_08324158");
-extern const char msg_SendGetPowerStateResp[] __asm__("s_083249c8");
-extern const char msg_SendGetRadioBandsResp[] __asm__("s_083243d8");
-extern const char msg_SendGetRegisterStateResp[] __asm__("s_08324980");
-extern const char msg_SendGetSIMStateResp[] __asm__("s_08324b40");
-extern const char msg_SendGetSMSMemStateResp[] __asm__("s_08324a0c");
-extern const char msg_SendGetSignalQualityResp[] __asm__("s_083248f0");
-extern const char msg_SendGetSupportedFeaturesResp[] __asm__("s_08324d0c");
-extern const char msg_SendGetTempStateResp[] __asm__("s_08324cb8");
-extern const char msg_SendGetTemperatureResp[] __asm__("s_0832419c");
-extern const char msg_SendIdentifyCradleResp[] __asm__("s_0832474c");
-extern const char msg_SendIdentifyModelResp[] __asm__("s_08324114");
-extern const char msg_SendReadEmergencyNumbersResp[] __asm__("s_083244b4");
-extern const char msg_SendReadOperatorListResp[] __asm__("s_0832446c");
-extern const char msg_SendReadProductionDataResp[] __asm__("s_08324ee0");
-extern const char msg_SendReadPropertyResp[] __asm__("s_083245d0");
-extern const char msg_SendReadRingtonePropertiesResp[] __asm__("s_08324388");
-extern const char msg_SendReadStringResp[] __asm__("s_08324288");
-extern const char msg_SendReadSubscriberNumberListResp[] __asm__("s_0832441c");
-extern const char msg_SendReadVoiceMailNumberResp[] __asm__("s_0832433c");
-extern const char msg_SendSMSPeekDetailPDUResp[] __asm__("s_08324660");
-extern const char msg_SendSMSPeekDetailResp[] __asm__("s_083246a8");
-extern const char msg_SendSMSReadSCAResp[] __asm__("s_08324618");
-extern const char msg_SendSMSReadStoragesResp[] __asm__("s_08324500");
-extern const char msg_SendSMSSendPDUResp[] __asm__("s_08324548");
-extern const char msg_SendSMSWritePDUResp[] __asm__("s_0832458c");
-extern const char msg_invalid_parameter[] __asm__("s_08324074");
-extern const char res_aborted[] __asm__("s_083240c0");
-extern const char res_not_allowed[] __asm__("s_083190e0");
-extern const char res_not_supported[] __asm__("s_0831944c");
-extern const char res_parameter_error[] __asm__("s_08319054");
-extern const char res_system_error[] __asm__("s_083240a4");
-extern const char str_category_list[] __asm__("s_08324278");
-extern const char str_code_list[] __asm__("s_0831e904");
-extern const char str_cr_selftest_failed[] __asm__("s_083247a8");
-extern const char str_cradlestate_undefined[] __asm__("s_08324bec");
-extern const char str_data[] __asm__("s_08319654");
-extern const char str_diag_antenna_normal[] __asm__("s_083246ec");
-extern const char str_diag_error[] __asm__("s_08324794");
-extern const char str_echo_cancellation_off[] __asm__("s_08324abc");
-extern const char str_empty[] __asm__("s_0830d8e4");
-extern const char str_error[] __asm__("s_08324eb0");
-extern const char str_feature_list[] __asm__("s_08324cfc");
-extern const char str_imei[] __asm__("s_083200d4");
-extern const char str_imsi[] __asm__("s_0831fef4");
-extern const char str_inband_ringing_undefined[] __asm__("s_08324a54");
-extern const char str_index_list[] __asm__("s_0832426c");
-extern const char str_local_simstate_undefined[] __asm__("s_08324b84");
-extern const char str_lockstate_undefined[] __asm__("s_0831b814");
-extern const char str_mobilestandard_undefined[] __asm__("s_08324e04");
-extern const char str_model[] __asm__("s_08319bbc");
-extern const char str_model_undefined[] __asm__("s_08319df8");
-extern const char str_mutestate_undefined[] __asm__("s_0832480c");
-extern const char str_name_list[] __asm__("s_0831e910");
-extern const char str_number_list[] __asm__("s_08318768");
-extern const char str_number_type_list[] __asm__("s_08318774");
-extern const char str_operatormode_auto[] __asm__("s_0831ec6c");
-extern const char str_pdu[] __asm__("s_0832465c");
-extern const char str_phonebook_list[] __asm__("s_083241e4");
-extern const char str_powerstate_undefined[] __asm__("s_0831ce64");
-extern const char str_read_error_default[] __asm__("s_08324eb8");
-extern const char str_regstate_unknown[] __asm__("s_0831d940");
-extern const char str_relcs_ext_unknown[] __asm__("s_08324d9c");
-extern const char str_result[] __asm__("s_08318674");
-extern const char str_revision[] __asm__("s_083242cc");
-extern const char str_service_list[] __asm__("s_0831e4c0");
-extern const char str_short_name_list[] __asm__("s_0831e91c");
-extern const char str_sim_id[] __asm__("s_0831fd10");
-extern const char str_simap_result_err_unspecified[] __asm__("s_08324318");
-extern const char str_simstate_undefined[] __asm__("s_08324b24");
-extern const char str_sms_memstate_undefined[] __asm__("s_0831d0f4");
-extern const char str_smsstatus_received_unread[] __asm__("s_083208ec");
-extern const char msg_okSendReadStringResp[] __asm__("s_083242d8");
-extern const char str_state_list[] __asm__("s_0831e8f8");
-extern const char str_storage_list_rd[] __asm__("s_0831f0d4");
-extern const char str_storage_list_rx[] __asm__("s_0831f138");
-extern const char str_storage_list_wr[] __asm__("s_0831f128");
-extern const char str_tempstate_undefined[] __asm__("s_08324c9c");
-extern const char str_vendor[] __asm__("s_08319b6c");
-extern const char str_vendor_undefined[] __asm__("s_08319cbc");
-extern const char str_version_undefined[] __asm__("s_0831ab24");
-extern const char str_write_error_default[] __asm__("s_08324ecc");
-
 int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct GcfMsg *gcf)
 {
     const char *reason;
@@ -233,21 +132,21 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
         ret = 1;
     else if (resp == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(p->owner, msg_invalid_parameter);
+        CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): invalid parameter.");
     } else {
-        result = res_system_error;
+        result = "PHONE_RESULT_SYSTEM_ERROR";
         switch (resp->status) {
         case 2:
-            result = res_not_supported;
+            result = "PHONE_RESULT_NOT_SUPPORTED";
             break;
         case 3:
-            result = res_not_allowed;
+            result = "PHONE_RESULT_NOT_ALLOWED";
             break;
         case 4:
-            result = res_parameter_error;
+            result = "PHONE_RESULT_PARAMETER_ERROR";
             break;
         case 1:
-            result = res_aborted;
+            result = "PHONE_RESULT_ABORTED";
             break;
         }
         switch (resp->type) {
@@ -255,7 +154,7 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
             internStarRec_PAL_free(resp->data[0]);
             if (sPhone_SendDialResp(p, gcf, 0, sPhone_ReasonToString(resp->reason), result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendDialResp);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendDialResp() failed.");
             }
             if (p->dtmfActive != 0) {
                 p->dtmfActive = 0;
@@ -265,46 +164,50 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
             break;
         case 5:
         case 17:
-            if (sPhone_SendIdentifyModelResp(p, gcf, str_vendor_undefined, str_model_undefined, str_version_undefined, result) != 0) {
+            if (sPhone_SendIdentifyModelResp(p, gcf, "PHONE_VENDOR_UNDEFINED", "PHONE_MODEL_UNDEFINED",
+                "PHONE_VERSION_UNDEFINED", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendIdentifyModelResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendIdentifyModelResp() failed.");
             }
             break;
         case 21:
             if (sPhone_SendGetPINCountResp(p, gcf, 0, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGetPINCountResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendGetPINCountResp() failed.");
             }
             break;
         case 20:
             if (sPhone_SendGetTemperatureResp(p, gcf, 0, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGetTemperatureResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendGetTemperatureResp() failed.");
             }
             break;
         case 43:
-            if (GCFStruct_InitListFV(&phonebookList, str_phonebook_list) != 0) {
+            if (GCFStruct_InitListFV(&phonebookList, "phonebook_list") != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_InitListFV);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): GCFStruct_InitListFV() failed.");
             } else {
                 if (sPhone_SendGetPhonebooksResp(p, gcf, phonebookList, result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
                     GCFStruct_FreeFV(phonebookList);
                 }
             }
             break;
         case 41:
-            if (GCFStruct_InitListFV(&indexList, str_index_list) != 0 ||
-                GCFStruct_InitListFV(&numberList, str_number_list) != 0 ||
-                GCFStruct_InitListFV(&numberTypeList, str_number_type_list) != 0 ||
-                GCFStruct_InitListFV(&categoryList, str_category_list) != 0 ||
-                GCFStruct_InitListFV(&nameList, str_name_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_InitListFV);
+            if (GCFStruct_InitListFV(&indexList, "index_list") != 0 ||
+                GCFStruct_InitListFV(&numberList, "number_list") != 0 ||
+                GCFStruct_InitListFV(&numberTypeList, "number_type_list") != 0 ||
+                GCFStruct_InitListFV(&categoryList, "category_list") != 0 ||
+                GCFStruct_InitListFV(&nameList, "name_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
             } else {
                 if (sPhone_SendReadPhonebookEntryResp(p, gcf, indexList, numberList, numberTypeList, categoryList, nameList, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
                     GCFStruct_FreeFV(indexList);
                     GCFStruct_FreeFV(numberList);
                     GCFStruct_FreeFV(numberTypeList);
@@ -318,99 +221,112 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
         case 42:
             if (sPhone_SendReadPhonebookPropertyResp(p, gcf, 0, 0, 0, 0, 0, 0, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
                 GCFStruct_FreeFV(phonebookList);
             }
             break;
         case 45:
-            if (sPhone_SendReadStringResp(p, gcf, str_imei, str_empty, str_result, result) != 0) {
+            if (sPhone_SendReadStringResp(p, gcf, "imei", "", "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendReadStringResp() failed.");
             }
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 46:
-            if (sPhone_SendReadStringResp(p, gcf, str_imsi, str_empty, str_result, result) != 0) {
+            if (sPhone_SendReadStringResp(p, gcf, "imsi", "", "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendReadStringResp() failed.");
             }
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 50:
-            if (sPhone_SendReadStringResp(p, gcf, str_sim_id, str_empty, str_result, result) != 0) {
+            if (sPhone_SendReadStringResp(p, gcf, "sim_id", "", "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendReadStringResp() failed.");
             }
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 48:
-            if (sPhone_SendReadStringResp(p, gcf, str_vendor, str_empty, str_result, result) != 0) {
+            if (sPhone_SendReadStringResp(p, gcf, "vendor", "", "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendReadStringResp() failed.");
             }
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 49:
-            if (sPhone_SendReadStringResp(p, gcf, str_model, str_empty, str_result, result) != 0) {
+            if (sPhone_SendReadStringResp(p, gcf, "model", "", "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendReadStringResp() failed.");
             }
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 51:
-            if (sPhone_SendReadStringResp(p, gcf, str_revision, str_empty, str_result, result) != 0) {
+            if (sPhone_SendReadStringResp(p, gcf, "revision", "", "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendReadStringResp() failed.");
             }
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 18:
-            if (sPhone_SendGetDriverInfoResp(p, gcf, str_empty, str_empty, result) != 0) {
+            if (sPhone_SendGetDriverInfoResp(p, gcf, "", "", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_okSendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
             }
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 22:
-            if (sPhone_SendSimAPResp(p, gcf, str_simap_result_err_unspecified, result) != 0) {
+            if (sPhone_SendSimAPResp(p, gcf, "PHONE_SIMAP_RESULT_ERR_UNSPECIFIED", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_okSendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
             }
             break;
         case 23:
-            if (sPhone_SendSimAPResp(p, gcf, str_simap_result_err_unspecified, result) != 0) {
+            if (sPhone_SendSimAPResp(p, gcf, "PHONE_SIMAP_RESULT_ERR_UNSPECIFIED", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_okSendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseOK(): sPhone_SendReadStringResp() failed.");
             }
             break;
         case 70:
-            if (sPhone_SendReadVoiceMailNumberResp(p, gcf, str_empty, 0, result) != 0) {
+            if (sPhone_SendReadVoiceMailNumberResp(p, gcf, "", 0, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendReadVoiceMailNumberResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendReadVoiceMailNumberResp() failed.");
             }
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 71:
             if (sPhone_SendReadRingtonePropertiesResp(p, gcf, 0, 0, 0, 0, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendReadRingtonePropertiesResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendReadRingtonePropertiesResp() failed.");
             }
             break;
         case 74:
             if (sPhone_SendGetRadioBandsResp(p, gcf, resp->value, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGetRadioBandsResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendGetRadioBandsResp() failed.");
             }
             break;
         case 47:
-            if (GCFStruct_InitListFV(&numberList2, str_number_list) != 0 ||
-                GCFStruct_InitListFV(&numberTypeList2, str_number_type_list) != 0 ||
-                GCFStruct_InitListFV(&serviceList, str_service_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_InitListFV);
+            if (GCFStruct_InitListFV(&numberList2, "number_list") != 0 ||
+                GCFStruct_InitListFV(&numberTypeList2, "number_type_list") != 0 ||
+                GCFStruct_InitListFV(&serviceList, "service_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
             } else {
                 if (sPhone_SendReadSubscriberNumberListResp(p, gcf, 0, numberList2, numberTypeList2, serviceList, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_SendReadSubscriberNumberListResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendReadSubscriberNumberListResp() failed.");
                     GCFStruct_FreeFV(numberList2);
                     GCFStruct_FreeFV(numberTypeList2);
                     GCFStruct_FreeFV(serviceList);
@@ -420,15 +336,16 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 36:
-            if (GCFStruct_InitListFV(&stateList, str_state_list) != 0 ||
-                GCFStruct_InitListFV(&codeList, str_code_list) != 0 ||
-                GCFStruct_InitListFV(&nameList2, str_name_list) != 0 ||
-                GCFStruct_InitListFV(&shortNameList, str_short_name_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_InitListFV);
+            if (GCFStruct_InitListFV(&stateList, "state_list") != 0 ||
+                GCFStruct_InitListFV(&codeList, "code_list") != 0 ||
+                GCFStruct_InitListFV(&nameList2, "name_list") != 0 ||
+                GCFStruct_InitListFV(&shortNameList, "short_name_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
             } else {
                 if (sPhone_SendReadOperatorListResp(p, gcf, 0, stateList, codeList, nameList2, shortNameList, sPhone_ReasonToString(resp->reason), result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_SendReadOperatorListResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendReadOperatorListResp() failed.");
                     GCFStruct_FreeFV(stateList);
                     GCFStruct_FreeFV(codeList);
                     GCFStruct_FreeFV(nameList2);
@@ -439,12 +356,13 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 86:
-            if (GCFStruct_InitListFV(&numberList3, str_number_list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_InitListFV);
+            if (GCFStruct_InitListFV(&numberList3, "number_list") != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): GCFStruct_InitListFV() failed.");
                 ret = 1;
             } else {
                 if (sPhone_SendReadEmergencyNumbersResp(p, gcf, 0, numberList3, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_SendReadEmergencyNumbersResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendReadEmergencyNumbersResp() failed.");
                     GCFStruct_FreeFV(numberList3);
                     ret = 1;
                 }
@@ -452,21 +370,24 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 58:
-            if (GCFStruct_InitListFV(&storageListRd, str_storage_list_rd) != 0) {
+            if (GCFStruct_InitListFV(&storageListRd, "storage_list_rd") != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_InitListFV);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): GCFStruct_InitListFV() failed.");
             } else {
-                if (GCFStruct_InitListFV(&storageListWr, str_storage_list_wr) != 0) {
+                if (GCFStruct_InitListFV(&storageListWr, "storage_list_wr") != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_InitListFV);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): GCFStruct_InitListFV() failed.");
                 } else {
-                    if (GCFStruct_InitListFV(&storageListRx, str_storage_list_rx) != 0) {
+                    if (GCFStruct_InitListFV(&storageListRx, "storage_list_rx") != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(p->owner, msg_InitListFV);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessResponseNOK(): GCFStruct_InitListFV() failed.");
                     } else {
                         if (sPhone_SendReadStoragesResp(p, gcf, storageListRd, storageListWr, storageListRx, result) != 0) {
                             ret = 1;
-                            CDispatcher_SendError2Router(p->owner, msg_SendSMSReadStoragesResp);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ProcessResponseNOK(): sPhone_SendSMSReadStoragesResp() failed.");
                             GCFStruct_FreeFV(storageListRd);
                             GCFStruct_FreeFV(storageListWr);
                             GCFStruct_FreeFV(storageListRx);
@@ -478,203 +399,231 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
         case 61:
             if (sPhone_SendSendPDUResp(p, gcf, 0, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendSMSSendPDUResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendSMSSendPDUResp() failed.");
             }
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 62:
             if (sPhone_SendSendPDUResp(p, gcf, 0, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendSMSSendPDUResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendSMSSendPDUResp() failed.");
             }
             break;
         case 63:
             if (sPhone_SendSMSWritePDUResp(p, gcf, 0, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendSMSWritePDUResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendSMSWritePDUResp() failed.");
             }
             internStarRec_PAL_free(resp->data[1]);
             break;
         case 59:
             if (sPhone_SMS_SendReadPropertyResp(p, gcf, 0, 0, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendReadPropertyResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SMS_SendReadPropertyResp() failed.");
             }
             break;
         case 60:
-            if (sPhone_SendSMSReadSCAResp(p, gcf, str_empty, 0, result) != 0) {
+            if (sPhone_SendSMSReadSCAResp(p, gcf, "", 0, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendSMSReadSCAResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendSMSReadSCAResp() failed.");
             }
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 54:
         case 56:
-            if (StarRec_PAL_strstr(*gcf->name, str_pdu) != 0) {
-                if (sPhone_SendSMSPeekDetailPDUResp(p, gcf, str_empty, str_smsstatus_received_unread, str_empty, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_SendSMSPeekDetailPDUResp);
+            if (StarRec_PAL_strstr(*gcf->name, "PDU") != 0) {
+                if (sPhone_SendSMSPeekDetailPDUResp(p, gcf, "", "PHONE_SMSSTATUS_RECEIVED_UNREAD", "", result) != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendSMSPeekDetailPDUResp() failed.");
                     ret = 1;
                 }
-            } else if (sPhone_SendSMSPeekDetailResp(p, gcf, str_empty, 0, 0, 0, 0, 0, 0, 0, str_empty, str_empty, str_smsstatus_received_unread, str_empty, result) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_SendSMSPeekDetailResp);
+            } else if (sPhone_SendSMSPeekDetailResp(p, gcf, "", 0, 0, 0, 0, 0, 0, 0, "", "",
+                "PHONE_SMSSTATUS_RECEIVED_UNREAD", "", result) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendSMSPeekDetailResp() failed.");
                 ret = 1;
             }
             internStarRec_PAL_free(resp->data[2]);
             break;
         case 25:
-            if (sPhone_SendDiagAntennaResp(p, gcf, str_diag_antenna_normal, result) != 0) {
+            if (sPhone_SendDiagAntennaResp(p, gcf, "PHONE_DIAG_ANTENNA_NORMAL", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendDiagAntennaResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendDiagAntennaResp() failed.");
             }
             break;
         case 77:
-            if (sPhone_SendIdentifyCradleResp(p, gcf, 0, 0, str_empty, str_empty, str_empty, 0, str_empty, str_empty, result) != 0) {
+            if (sPhone_SendIdentifyCradleResp(p, gcf, 0, 0, "", "", "", 0, "", "", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendIdentifyCradleResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendIdentifyCradleResp() failed.");
             }
             break;
         case 78:
-            if (sPhone_SendCradleSelfTestResp(p, gcf, str_cr_selftest_failed, str_diag_error, str_diag_error, str_diag_error, result) != 0) {
+            if (sPhone_SendCradleSelfTestResp(p, gcf, "PHONE_CR_SELFTEST_FAILED", "PHONE_DIAG_ERROR",
+                "PHONE_DIAG_ERROR", "PHONE_DIAG_ERROR", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendCradleSelfTestResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendCradleSelfTestResp() failed.");
             }
             break;
         case 88:
-            if (sPhone_SendGetMuteStateResp(p, gcf, str_mutestate_undefined, result) != 0) {
+            if (sPhone_SendGetMuteStateResp(p, gcf, "PHONE_MUTESTATE_UNDEFINED", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGetMuteStateResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendGetMuteStateResp() failed.");
             }
             break;
         case 79:
             p->diagState = 2;
             if (StarRec_PAL_SemaSignal(p->diagSema) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): StarRec_PAL_SemaSignal() failed.");
             }
             break;
         case 83:
             p->diagState = 2;
             if (StarRec_PAL_SemaSignal(p->diagSema) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): StarRec_PAL_SemaSignal() failed.");
             }
             break;
         case 80:
             p->diagState = 2;
             if (StarRec_PAL_SemaSignal(p->diagSema) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): StarRec_PAL_SemaSignal() failed.");
             }
             break;
         case 81:
             p->diagState = 2;
             if (StarRec_PAL_SemaSignal(p->diagSema) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): StarRec_PAL_SemaSignal() failed.");
             }
             break;
         case 84:
             p->diagState = 2;
             if (StarRec_PAL_SemaSignal(p->diagSema) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): StarRec_PAL_SemaSignal() failed.");
             }
             break;
         case 82:
             p->diagState = 2;
             if (StarRec_PAL_SemaSignal(p->diagSema) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): StarRec_PAL_SemaSignal() failed.");
             }
             break;
         case 1:
             switch ((int)resp->data[0]) {
             case 7:
-                if (sPhone_SendGetLockstateResp(p, gcf, str_lockstate_undefined, result) != 0) {
+                if (sPhone_SendGetLockstateResp(p, gcf, "PHONE_LOCKSTATE_UNDEFINED", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetLockStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetLockStateResp() failed.");
                 }
                 break;
             case 14:
                 if (sPhone_SendGetSignalQualityResp(p, gcf, 0, 0, result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetSignalQualityResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetSignalQualityResp() failed.");
                 }
                 break;
             case 15:
                 if (sPhone_SendGetBatteryChargeResp(p, gcf, 0, result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetBatteryChargeResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetBatteryChargeResp() failed.");
                 }
                 break;
             case 12:
-                if (sPhone_SendGetRegisterStateResp(p, gcf, str_regstate_unknown, result) != 0) {
+                if (sPhone_SendGetRegisterStateResp(p, gcf, "PHONE_REGSTATE_UNKNOWN", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetRegisterStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetRegisterStateResp() failed.");
                 }
                 break;
             case 11:
-                if (sPhone_SendGetPowerStateResp(p, gcf, str_powerstate_undefined, result) != 0) {
+                if (sPhone_SendGetPowerStateResp(p, gcf, "PHONE_POWERSTATE_UNDEFINED", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetPowerStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetPowerStateResp() failed.");
                 }
                 break;
             case 19:
-                if (sPhone_SendGetSMSMemStateResp(p, gcf, str_sms_memstate_undefined, result) != 0) {
+                if (sPhone_SendGetSMSMemStateResp(p, gcf, "PHONE_SMS_MEMSTATE_UNDEFINED", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetSMSMemStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetSMSMemStateResp() failed.");
                 }
                 break;
             case 6:
-                if (sPhone_SendGetInbandRingingResp(p, gcf, str_inband_ringing_undefined, result) != 0) {
+                if (sPhone_SendGetInbandRingingResp(p, gcf, "PHONE_INBAND_RINGING_UNDEFINED", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetInbandRingingResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetInbandRingingResp() failed.");
                 }
                 break;
             case 9:
-                if (sPhone_SendGetEchoCancellationResp(p, gcf, str_echo_cancellation_off, result) != 0) {
+                if (sPhone_SendGetEchoCancellationResp(p, gcf, "PHONE_ECHO_CANCELLATION_OFF", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetEchoCancellationResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetEchoCancellationResp() failed.");
                 }
                 break;
             case 17:
-                if (sPhone_SendGetSIMStateResp(p, gcf, str_simstate_undefined, result) != 0) {
+                if (sPhone_SendGetSIMStateResp(p, gcf, "PHONE_SIMSTATE_UNDEFINED", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetSIMStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetSIMStateResp() failed.");
                 }
                 break;
             case 18:
-                if (sPhone_SendGetLocalSIMStateResp(p, gcf, str_local_simstate_undefined, result) != 0) {
+                if (sPhone_SendGetLocalSIMStateResp(p, gcf, "PHONE_LOCAL_SIMSTATE_UNDEFINED", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetLocalSIMStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetLocalSIMStateResp() failed.");
                 }
                 break;
             case 3:
-                if (sPhone_SendGetCradleStateResp(p, gcf, str_cradlestate_undefined, result) != 0) {
+                if (sPhone_SendGetCradleStateResp(p, gcf, "PHONE_CRADLESTATE_UNDEFINED", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetCradleStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetCradleStateResp() failed.");
                 }
                 break;
             case 10:
-                if (sPhone_SendGetNetworkOperatorResp(p, gcf, str_empty, str_empty, str_empty, str_operatormode_auto, result) != 0) {
+                if (sPhone_SendGetNetworkOperatorResp(p, gcf, "", "", "", "PHONE_OPERATORMODE_AUTO", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetNetworkOperatorResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetNetworkOperatorResp() failed.");
                 }
                 break;
             case 22:
-                if (sPhone_SendGetTempStateResp(p, gcf, str_tempstate_undefined, result) != 0) {
+                if (sPhone_SendGetTempStateResp(p, gcf, "PHONE_TEMPSTATE_UNDEFINED", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetTempStateResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetTempStateResp() failed.");
                 }
                 break;
             case 23:
-                if (GCFStruct_InitListFV(&featureList, str_feature_list) != 0) {
+                if (GCFStruct_InitListFV(&featureList, "feature_list") != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_InitListFV);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): GCFStruct_InitListFV() failed.");
                 } else {
                     if (sPhone_SendGetSupportedFeaturesResp(p, gcf, featureList, result) != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(p->owner, msg_SendGetSupportedFeaturesResp);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessResponseNOK(): sPhone_SendGetSupportedFeaturesResp() failed.");
                         GCFStruct_FreeFV(featureList);
                     }
                 }
@@ -682,42 +631,45 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
             case 4:
                 if (sPhone_SendGetDebugEERResp(p, gcf, 0, 0, 0, result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetDebugEERResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetDebugEERResp() failed.");
                 }
                 break;
             case 5:
-                if (sPhone_SendGetExtendedReleaseCauseResp(p, gcf, str_relcs_ext_unknown, result) != 0) {
+                if (sPhone_SendGetExtendedReleaseCauseResp(p, gcf, "PHONE_RELCS_EXT_UNKNOWN", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetExtendedReleaseCauseResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetExtendedReleaseCauseResp() failed.");
                 }
                 break;
             case 27:
-                if (sPhone_SendGetMobileStandardResp(p, gcf, str_mobilestandard_undefined, result) != 0) {
+                if (sPhone_SendGetMobileStandardResp(p, gcf, "PHONE_MOBILESTANDARD_UNDEFINED", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGetMobileStandardResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ProcessResponseNOK(): sPhone_SendGetMobileStandardResp() failed.");
                     GCFStruct_FreeFV(featureList);
                 }
                 break;
             default:
-                if (sPhone_SendGCFResp(p, gcf, str_result, result) != 0) {
+                if (sPhone_SendGCFResp(p, gcf, "result", result) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
                 }
                 break;
             }
             break;
         case 9:
             internStarRec_PAL_free(resp->data[0]);
-            if (sPhone_SendGCFResp(p, gcf, str_result, result) != 0) {
+            if (sPhone_SendGCFResp(p, gcf, "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
             }
             break;
         case 66:
             internStarRec_PAL_free(resp->data[3]);
-            if (sPhone_SendGCFResp(p, gcf, str_result, result) != 0) {
+            if (sPhone_SendGCFResp(p, gcf, "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
             }
             break;
         case 24:
@@ -728,9 +680,9 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
                     internStarRec_PAL_free(p->dtmfSeq);
                     p->dtmfSeq = 0;
                 }
-            } else if (sPhone_SendGCFResp(p, gcf, str_result, result) != 0) {
+            } else if (sPhone_SendGCFResp(p, gcf, "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
             }
             break;
         case 37:
@@ -738,21 +690,23 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
             reason = sPhone_ReasonToString(resp->reason);
             if (sPhone_SendCallHandlingResp(p, gcf, reason, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendCallHandlingResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendCallHandlingResp() failed.");
             }
             break;
         case 40:
             internStarRec_PAL_free(resp->data[0]);
-            if (sPhone_SendGCFResp(p, gcf, str_result, result) != 0) {
+            if (sPhone_SendGCFResp(p, gcf, "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
             }
             break;
         case 100:
-            result = str_read_error_default;
-            if (sPhone_SendReadStringResp(p, gcf, str_data, str_empty, str_error, result) != 0) {
+            result = "READ_ERROR_DEFAULT";
+            if (sPhone_SendReadStringResp(p, gcf, "data", "", "error", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendReadStringResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendReadStringResp() failed.");
             }
             internStarRec_PAL_free(resp->data[2]);
             break;
@@ -760,38 +714,39 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
             if (resp->data[3] != 0) {
                 internStarRec_PAL_free(resp->data[3]);
             }
-            if (sPhone_SendGCFResp(p, gcf, str_result, result) != 0) {
+            if (sPhone_SendGCFResp(p, gcf, "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
             }
             break;
         case 99:
-            if (sPhone_SendGCFResp(p, gcf, str_result, str_write_error_default) != 0) {
+            if (sPhone_SendGCFResp(p, gcf, "result", "WRITE_ERROR_DEFAULT") != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
             }
             internStarRec_PAL_free(resp->data[2]);
             break;
         case 76:
-            if (sPhone_SendReadProductionDataResp(p, gcf, str_empty, result) != 0) {
+            if (sPhone_SendReadProductionDataResp(p, gcf, "", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendReadProductionDataResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendReadProductionDataResp() failed.");
             }
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 75:
-            if (sPhone_SendGCFResp(p, gcf, str_result, result) != 0) {
+            if (sPhone_SendGCFResp(p, gcf, "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
             }
             internStarRec_PAL_free(resp->data[0]);
             break;
         case 44:
             internStarRec_PAL_free(p->savedResp);
             p->savedResp = 0;
-            if (sPhone_SendGCFResp(p, gcf, str_result, result) != 0) {
+            if (sPhone_SendGCFResp(p, gcf, "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
             }
             break;
         case 11:
@@ -809,7 +764,8 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
             reason = sPhone_ReasonToString(resp->reason);
             if (sPhone_SendCallHandlingResp(p, gcf, reason, result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendCallHandlingResp);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ProcessResponseNOK(): sPhone_SendCallHandlingResp() failed.");
             }
             break;
         default:
@@ -847,9 +803,9 @@ int sPhone_ProcessResponseNOK(struct sPhone *p, struct sPhoneResp *resp, struct 
         case 96:
         case 97:
         case 98:
-            if (sPhone_SendGCFResp(p, gcf, str_result, result) != 0) {
+            if (sPhone_SendGCFResp(p, gcf, "result", result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_SendGCFResp);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessResponseNOK(): sPhone_SendGCFResp() failed.");
             }
             break;
         case 35:

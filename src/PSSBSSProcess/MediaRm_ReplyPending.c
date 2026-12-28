@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "mediarm_io.h"
 
-int MsgReply(int rcvid, int status, const void *msg, int size) __asm__("FUN_08049110");
+int MsgReply(int rcvid, int status, const void *msg, int size) __asm__("MsgReply");
 
 void MediaRm_ReplyPending(struct MediaRm_dev *dev) __asm__("FUN_081fed0c");
 

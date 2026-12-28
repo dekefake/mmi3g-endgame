@@ -3,7 +3,7 @@ struct DeviceDataList {
     void *list;
 };
 
-int StarRec_LL_size(void *list, int *n) __asm__("FUN_080489bc");
+int StarRec_LL_size(void *list, int *n) __asm__("StarRec_LL_size");
 int DeviceData_ListSize(struct DeviceDataList *l, int *n) __asm__("FUN_08090298");
 
 int DeviceData_ListSize(struct DeviceDataList *l, int *n)

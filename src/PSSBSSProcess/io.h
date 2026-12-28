@@ -22,7 +22,7 @@ struct io_node {
 
 extern struct io_node io_root[] __asm__("d_083b69fc");
 
-int strcmp(const char *a, const char *b) __asm__("FUN_08048508");
-int printf(const char *fmt, ...) __asm__("FUN_080469cc");
+int strcmp(const char *a, const char *b) __asm__("strcmp");
+int printf(const char *fmt, ...) __asm__("printf");
 struct io_node *io_findNode(struct io_node *node, const char *name) __asm__("FUN_081d7fac");
 const char *io_nextComponent(char *buf, const char *path) __asm__("FUN_081d7fe4");

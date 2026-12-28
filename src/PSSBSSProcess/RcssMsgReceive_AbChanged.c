@@ -3,13 +3,6 @@
 
 int RcssMsgReceive_AbChanged(struct RcssSrv *s, void *msg) __asm__("FUN_0810d510");
 
-extern const char id_abcProfileId[] __asm__("s_082fd0b4");
-extern const char id_abcFlag[] __asm__("s_082fd0fc");
-extern const char msg_abcInvalid[] __asm__("s_082fd088");
-extern const char msg_abcProfileId[] __asm__("s_082fd0c0");
-extern const char msg_abcFlag[] __asm__("s_082fd104");
-extern const char msg_abcResp[] __asm__("s_082fd144");
-
 int RcssMsgReceive_AbChanged(struct RcssSrv *s, void *msg)
 {
     int *profileId = 0;
@@ -19,20 +12,21 @@ int RcssMsgReceive_AbChanged(struct RcssSrv *s, void *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_abcInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_AbChanged: Invalid message.");
         ok = 0;
     } else {
-        if (GCFStruct_GetInteger(msg, id_abcProfileId, &profileId) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_abcProfileId);
+        if (GCFStruct_GetInteger(msg, "profile_id", &profileId) != 0) {
+            CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_AbChanged: GetInteger(AB_PROFILE_ID) failed.");
             ok = 0;
-        } else if (GCFStruct_GetInteger(msg, id_abcFlag, &flag) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_abcFlag);
+        } else if (GCFStruct_GetInteger(msg, "flag", &flag) != 0) {
+            CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_AbChanged: GetInteger(AB_CHANGED_FLAG) failed.");
             ok = 0;
         }
         if (ok != 0) {
             if (GRemote_onSendResp(s->grc, 183, profileId, *flag) == 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_abcResp);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_AbChanged: GRemote_onSendResp (GREMOTE_CMD_AB_Changed) failed.");
                 ok = 0;
             }
         }

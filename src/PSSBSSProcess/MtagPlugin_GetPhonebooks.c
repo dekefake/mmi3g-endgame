@@ -1,24 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int *DataBase_GetDb(void) __asm__("FUN_080a63b4");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("FUN_08047334");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("GCFStrArray_Get");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int Unidb_GetTable(int id, const char *sql, char ***result, int *nrow, int *ncol, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeResult(int id, char **result) __asm__("FUN_080b4648");
 void DataBase_FreeResult(char **res) __asm__("FUN_080a6438");
-
-extern const char s_bkgrndDwnld[] __asm__("s_082c5c6c");
-extern const char s_basePhonebooks[] __asm__("s_082c5c58");
-extern const char s_id[] __asm__("s_082c5c54");
-extern const char s_pbTypeTable[] __asm__("s_082c5c7c");
-extern const char s_pbTypeId[] __asm__("s_082c5c94");
-extern const char s_phoneId[] __asm__("s_082c5ca0");
-extern const char s_basePhones[] __asm__("s_082c5cac");
-extern const char s_devId[] __asm__("s_082c5cbc");
-extern const char s_selectFmt[] __asm__("s_082c5cc4");
-extern const char s_simId[] __asm__("s_082c5d64");
-extern const char s_type[] __asm__("s_082c5d6c");
 
 int MtagPlugin_GetPhonebooks(void *params, void *list) __asm__("FUN_080a687c");
 
@@ -56,8 +44,10 @@ int MtagPlugin_GetPhonebooks(void *params, void *list)
         nrow = 0;
         ncol = 0;
         table = 0;
-        StarRec_PAL_sprintf(sql, s_selectFmt, s_id, s_type, s_bkgrndDwnld, s_basePhonebooks, s_pbTypeTable, s_pbTypeId,
-                            s_id, s_phoneId, s_id, s_basePhones, s_devId, devId, s_simId, simId);
+        StarRec_PAL_sprintf(sql,
+            "SELECT PBKS.%s, PBTYPE.%s, PBKS.%s FROM %s PBKS, %s PBTYPE WHERE PBKS.%s = PBTYPE.%s AND PBKS.%s = (SELECT %s FROM %s WHERE %s = '%s' AND %s = '%s' LIMIT 1);",
+            "ID", "TYPE", "BKGRND_DWNLD", "sys_base_phonebooks", "sys_base_phonebook_type", "PB_TYPE_ID",
+                            "ID", "PHONE_ID", "ID", "sys_base_phones", "DEV_ID", devId, "SIM_ID", simId);
         if (Unidb_GetTable(*db, sql, &table, &nrow, &ncol, &err) != 0) {
             ret = 3;
             DataBase_FreeResult(&err);

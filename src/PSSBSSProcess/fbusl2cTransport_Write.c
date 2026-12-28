@@ -18,7 +18,7 @@ struct fbusl2cTransport {
     int fd;
 };
 
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n) __asm__("StarRec_PAL_memcpy");
 int _dss_io_write(int dev, int fd, struct fbusCmd *cmd, int flags) __asm__("FUN_080bd1a8");
 
 int fbusl2cTransport_Write(const void *data, int len, void *ctx) __asm__("FUN_080c1ed4");

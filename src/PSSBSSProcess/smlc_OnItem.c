@@ -22,8 +22,7 @@ struct smlc_el *smlc_BuildSyncHdr(void) __asm__("FUN_080d893c");
 struct smlc_el *smlc_BuildChal(unsigned short code) __asm__("FUN_080d8b74");
 void smlc_ItemFree(void *item) __asm__("FUN_080d91e8");
 int smlc_ItemSend(void *item, int flush) __asm__("FUN_080d94b4");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 static unsigned short smlc_NextRef(struct smlc_cmdList *l)
 {

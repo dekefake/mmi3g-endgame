@@ -24,8 +24,6 @@ struct GPhoneCall {
     struct GPhoneCallReq req;
 };
 
-extern char s_ata[] __asm__("s_0835a4d4");
-
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(struct GPhoneCall *c, unsigned int status), struct GPhoneCall *c) __asm__("FUN_081672e4");
 void GPhoneCall_AnswerDone(struct GPhoneCall *c, unsigned int status) __asm__("FUN_081a20ac");
 
@@ -35,6 +33,6 @@ void GPhoneCall_Answer(struct GPhoneCall *c, unsigned int status)
 {
     if (status != 0)
         c->cb(c->ctx, status);
-    else if (GPhoneJob_Start(c->job, s_ata, c->delay, 0, c->timeout, GPhoneCall_AnswerDone, c) != 0)
+    else if (GPhoneJob_Start(c->job, "ATA\r", c->delay, 0, c->timeout, GPhoneCall_AnswerDone, c) != 0)
         c->cb(c->ctx, 0);
 }

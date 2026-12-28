@@ -270,8 +270,8 @@ struct a2dp_conn {
     int f314;
 };
 
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int avdtp_close(struct a2dp_conn *c) __asm__("FUN_08213e6c");
 unsigned int avdtp_signal(struct a2dp_conn *c, int cmd, int len) __asm__("FUN_08214184");
 unsigned char *avdtp_nextLabel(struct a2dp_conn *c) __asm__("FUN_08214414");
@@ -279,9 +279,9 @@ unsigned int avdtp_signalMsg(struct a2dp_conn *c, struct a2dp_connMsg *msg, int 
 unsigned int a2dp_mediaMsg(struct a2dp_media *m, struct a2dp_connMsg *msg, int a) __asm__("FUN_0821c6e0");
 unsigned int a2dp_mediaCmd(struct a2dp_media *m, int cmd, int len) __asm__("FUN_0821c784");
 unsigned int a2dp_mediaStart(struct a2dp_media *m) __asm__("FUN_0821c804");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int bt_parseAddr(const char *s, void *addr) __asm__("FUN_082022e4");
 unsigned int avdtp_connect(struct a2dp_conn *c, void *addr) __asm__("FUN_08213f3c");
 unsigned int a2dp_mediaStartRsp(struct a2dp_media *m, int a) __asm__("FUN_0821c87c");

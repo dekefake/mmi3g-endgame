@@ -18,7 +18,7 @@ struct FbusPhonetName {
     char pad1a[28 - 26];
 };
 
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08047e94");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("strncpy");
 int FbusPhonet_Error(struct FbusPhonet *p, unsigned char code) __asm__("FUN_080c3438");
 int FbusPhonet_Nop(struct FbusPhonet *p) __asm__("FUN_080c36e0");
 int FbusPhonet_TextDone(struct FbusPhonet *p) __asm__("FUN_080c36f0");

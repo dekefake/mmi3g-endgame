@@ -14,9 +14,10 @@ int btlink_addrcmp(const void *a, int alen, const void *b, int blen) __asm__("FU
 int obex_linkOpen(void *p, struct obex_peer *peer, int a, int *link) __asm__("FUN_081f0514");
 int obex_clientSetMode(struct obex_creg *c, unsigned char mode) __asm__("FUN_081e6848");
 int obex_clientRelease(struct obex_creg *c) __asm__("FUN_081e6870");
-extern const unsigned char obex_anyAddr[] __asm__("d_08386dec");
 
 int obex_clientConnect(struct obex_peer *peer, struct obex_creg *c, void **desc) __asm__("FUN_081e6cc0");
+
+const unsigned char obex_anyAddr[8] __asm__("d_08386dec") = { 0 };
 
 int obex_clientConnect(struct obex_peer *peer, struct obex_creg *c, void **desc)
 {

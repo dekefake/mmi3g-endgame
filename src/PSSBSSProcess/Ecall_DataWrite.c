@@ -23,9 +23,7 @@ struct Ecall {
     int dataMode;
 };
 
-extern const char s_escape[] __asm__("d_0835a12e+2");
-
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_Complete(struct GPhoneSrv *d, struct GPhoneReq *req, void *p) __asm__("FUN_0815b8ec");
 int GPhoneSrv_WriteData(struct GPhoneSrv *d, const char *buf, unsigned int len, int ch) __asm__("FUN_0815ca70");
@@ -61,7 +59,7 @@ void Ecall_DataWrite(struct Ecall *d, struct GPhoneReq *r)
         if (n > 0) {
             b.pos += n;
             if (b.pos <= b.len) {
-                if (n == 3 && b.pos == 3 && StarRec_PAL_strcmp(b.data, s_escape) == 0)
+                if (n == 3 && b.pos == 3 && StarRec_PAL_strcmp(b.data, "+++") == 0)
                     d->dataMode = 2;
                 GPhoneSrv_Complete(d->srv, r, 0);
             }

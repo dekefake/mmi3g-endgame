@@ -9,8 +9,8 @@ struct AppleIphone {
 
 void FUN_081a28c0(void *c, char **p, int *status, int (*conv)(), void **ccwa, int a, int b) __asm__("FUN_081a28c0");
 int FUN_081a240c(void *t) __asm__("FUN_081a240c");
-int FUN_08046bc4() __asm__("FUN_08046bc4");
-int gsm0_To_utf8() __asm__("FUN_08046e9c");
+int CSet_UCS2hex_To_UTF8();
+int gsm0_To_utf8() __asm__("gsm0_To_utf8");
 
 void AppleIphone_UrcCcwa(struct AppleIphone *h, char **line, int *status) __asm__("FUN_0819d718");
 
@@ -19,7 +19,7 @@ void AppleIphone_UrcCcwa(struct AppleIphone *h, char **line, int *status)
     void *ccwa = 0;
 
     if (h->charset == 4)
-        FUN_081a28c0(h->ccwa, line, status, FUN_08046bc4, &ccwa, 0, 0);
+        FUN_081a28c0(h->ccwa, line, status, CSet_UCS2hex_To_UTF8, &ccwa, 0, 0);
     else if (h->charset == 11)
         FUN_081a28c0(h->ccwa, line, status, 0, &ccwa, 0, 0);
     else

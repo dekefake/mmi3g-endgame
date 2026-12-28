@@ -14,9 +14,6 @@ struct N3230 {
     char atseq[4];
 };
 
-extern char s_cpas[] __asm__("s_083565f0");
-extern char *N3230_InfoCmds[] __asm__("d_083b2c05+0x503");
-
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
 int GPhoneSrv_SetParam7(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815ae9c");
@@ -33,6 +30,10 @@ void N3230_InfoSeqDone(struct N3230 *h) __asm__("FUN_08174110");
 
 void N3230_InitSeqDone(struct N3230 *h) __asm__("FUN_08174194");
 
+char *N3230_InfoCmds[] __asm__("d_083b3108") = {
+    "AT+CSCS=\"UCS2\"\r", "AT+CLIP=1\r", "AT+CCWA=1\r", 0
+};
+
 void N3230_InitSeqDone(struct N3230 *h)
 {
     struct N3230 *g = h;
@@ -44,7 +45,7 @@ void N3230_InitSeqDone(struct N3230 *h)
         GPhoneInd_QueryCIND(h->ind, 1, 400, 3000);
         FUN_081a23e0(h->clcc, 1, 300, 3000, 0);
         FUN_081a2c18(h->f7b8, 1);
-        GPhoneAtReq_Set(h->cpas, 1, 300, 3000, s_cpas);
+        GPhoneAtReq_Set(h->cpas, 1, 300, 3000, "AT+CPAS\r");
         FUN_081a3538(h->creg, 1);
         FUN_081a3800(h->f868, 1);
     }

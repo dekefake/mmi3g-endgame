@@ -3,8 +3,8 @@ struct OAStrArrays {
     void **items;
 };
 
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-void StarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+void StarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int ObjectAccessCore_FreeStrArrays(struct OAStrArrays *a, int n) __asm__("FUN_080791fc");
 

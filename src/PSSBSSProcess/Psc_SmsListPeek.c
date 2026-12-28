@@ -46,10 +46,8 @@ struct Psc {
     unsigned int storage;
 };
 
-extern const char s_smgl[] __asm__("s_08357bec");
-
-void *StarRec_PAL_memset(void *p, int c, int n) __asm__("FUN_08047174");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+void *StarRec_PAL_memset(void *p, int c, int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneTask_Add(void *l, void *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
 void Psc_SmsReqDone(struct Psc *d, unsigned int status) __asm__("FUN_08180f2c");
@@ -83,7 +81,7 @@ void Psc_SmsListPeek(struct Psc *d, struct GPhoneReq *req)
                 GPhoneSrv_Dispatch(d->srv, req, 5, 0);
         } else {
             cmd = d->cmd;
-            StarRec_PAL_sprintf(cmd, s_smgl, a->index);
+            StarRec_PAL_sprintf(cmd, "AT^SMGL=%d\r", a->index);
             d->seq.job.cmd = cmd;
             d->seq.job.cb = (void (*)(void *, unsigned int))Psc_SmsReqDone;
             GPhoneTask_Add(d->tasks, &d->seq.job, 10, 0, 5000);

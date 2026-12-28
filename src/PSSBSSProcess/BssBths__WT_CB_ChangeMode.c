@@ -36,10 +36,6 @@ struct bssbths_wt {
 
 int BssBths_SendGCFResp(struct bssbths *m, void *resp, const char *ident, const char *value) __asm__("FUN_081c0cdc");
 
-extern const char key_error[] __asm__("s_08375904");
-extern const char BSS_BTHS_ERROR_DEFAULT[] __asm__("s_083777c8");
-extern const char msg_send_failed[] __asm__("s_083777e0");
-
 void BssBths__WT_CB_ChangeMode(struct bssbths_wt *wt) __asm__("FUN_081c4574");
 
 void BssBths__WT_CB_ChangeMode(struct bssbths_wt *wt)
@@ -73,9 +69,9 @@ void BssBths__WT_CB_ChangeMode(struct bssbths_wt *wt)
         }
         io = arr[id - 1].io;
         if (fn(io, &msg, 0) != 1) {
-            if (BssBths_SendGCFResp(m, inst->modeResp, key_error, BSS_BTHS_ERROR_DEFAULT) != 0) {
+            if (BssBths_SendGCFResp(m, inst->modeResp, "error", "BSS_BTHS_ERROR_DEFAULT") != 0) {
                 fail = 1;
-                CDispatcher_SendError2Router(m->owner, msg_send_failed);
+                CDispatcher_SendError2Router(m->owner, "BssBths__WT_CB_ChangeMode(): BssBths__SendGCFResp() failed.");
             }
             if (fail)
                 GCFStruct_FreeGCFStruct(inst->modeResp);

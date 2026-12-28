@@ -9,29 +9,13 @@ struct VCard {
     void *infoResp;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("FUN_08048268");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("GCFStruct_GetString");
 int sVCard_SendInfo(struct VCard *m, void *opp, const char *name, int size, const char *type) __asm__("FUN_08051484");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int VCard_Common_SysCallResp(struct VCard *m, void *resp, const char *name, const char *value) __asm__("FUN_08050128");
-
-extern const char str_paramError[] __asm__("s_0824806c");
-extern const char msg_noCall[] __asm__("s_0824a2fc");
-extern const char msg_badType[] __asm__("s_0824a340");
-extern const char msg_respFailed[] __asm__("s_0824a374");
-extern const char str_name[] __asm__("s_082487c4");
-extern const char msg_getName[] __asm__("s_0824a3c4");
-extern const char str_size[] __asm__("s_0824a414");
-extern const char msg_getSize[] __asm__("s_0824a41c");
-extern const char str_empty[] __asm__("s_08247ac8");
-extern const char str_notAllowed[] __asm__("s_082499b8");
-extern const char msg_running[] __asm__("s_0824a46c");
-extern const char msg_notOpen[] __asm__("s_0824a4b0");
-extern const char str_systemError[] __asm__("s_082481f0");
-extern const char str_result[] __asm__("s_08248298");
-extern const char msg_sendFailed[] __asm__("s_0824a4f4");
 
 int sVCard_SendInfo_SysCallCB(struct VCard *m, int *call) __asm__("FUN_080515ec");
 
@@ -39,7 +23,7 @@ int sVCard_SendInfo_SysCallCB(struct VCard *m, int *call)
 {
     int ret = 0;
     void *resp = 0;
-    const char *result = str_paramError;
+    const char *result = "VCARD_RESULT_PARAMETER_ERROR";
     const char *name = 0;
     int *size = 0;
 
@@ -47,39 +31,44 @@ int sVCard_SendInfo_SysCallCB(struct VCard *m, int *call)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner, "sVCard_SendInfo_SysCallCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (call[0] != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sVCard_SendInfo_SysCallCB(), invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sVCard_SendInfo_SysCallCB(), function call GCFStruct_CreateRespHeader() failed.");
     } else {
-        if (GCFStruct_GetString(call, str_name, &name) != 0) {
+        if (GCFStruct_GetString(call, "name", &name) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_getName);
-        } else if (GCFStruct_GetInteger(call, str_size, &size) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sVCard_SendInfo_SysCallCB(), function call GCFStruct_GetString(name) failed.");
+        } else if (GCFStruct_GetInteger(call, "size", &size) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_getSize);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCard_SendInfo_SysCallCB(), function call GCFStruct_GetInteger(size) failed.");
         } else if (m->infoResp != 0) {
             ret = 1;
-            result = str_notAllowed;
-            CDispatcher_SendError2Router(m->owner, msg_running);
+            result = "VCARD_RESULT_NOT_ALLOWED";
+            CDispatcher_SendError2Router(m->owner, "sVCard_SendInfo_SysCallCB(), this system call is already running.");
         } else if (!(m->flags & 1)) {
-            result = str_notAllowed;
+            result = "VCARD_RESULT_NOT_ALLOWED";
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_notOpen);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCard_SendInfo_SysCallCB(), vCard service component is NOT opened.");
         } else {
-            ret = sVCard_SendInfo(m, m->opp, name, *size, str_empty);
+            ret = sVCard_SendInfo(m, m->opp, name, *size, "");
             if (ret == 1)
-                result = str_systemError;
+                result = "VCARD_RESULT_SYSTEM_ERROR";
             else
                 m->infoResp = resp;
         }
         if (ret == 1) {
-            if (VCard_Common_SysCallResp(m, resp, str_result, result) == 1) {
+            if (VCard_Common_SysCallResp(m, resp, "result", result) == 1) {
                 GCFStruct_FreeGCFStruct(resp);
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCard_SendInfo_SysCallCB(), function call VCard_Common_SysCallResp() failed.");
             } else
                 ret = 0;
         }

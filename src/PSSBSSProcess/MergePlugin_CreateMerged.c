@@ -1,33 +1,31 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-builtin */
 struct Entry {
     int id;
     char number[0x40];
     char name[0x40];
 };
 
-extern int merge_abort __asm__("d_0839eed0");
-
 int BasePlugin_PhonebookCheck(int id) __asm__("FUN_080a6774");
 void DataBase_FreeResult(char **r) __asm__("FUN_080a6438");
 int *DataBase_GetDb(void) __asm__("FUN_080a63b4");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("FUN_08047334");
-int GCFStrArray_GetAsInteger(void *a, int i, int *v) __asm__("FUN_08046df4");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_Remove(void *a, unsigned int i) __asm__("FUN_08048f6c");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("GCFStrArray_Get");
+int GCFStrArray_GetAsInteger(void *a, int i, int *v) __asm__("GCFStrArray_GetAsInteger");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_Remove(void *a, unsigned int i) __asm__("GCFStrArray_Remove");
 int MergePlugin_AddPhonebook(int type, int * const pb) __asm__("FUN_080a8764");
 const char *MergePlugin_NormalizeNumber(const char *s, char *buf, int n) __asm__("FUN_080a8aa0");
 int MergePlugin_SplitNumber(const char *s, char *a, int na, char *b, int nb) __asm__("FUN_080a88d0");
 int MergePlugin_SplitWords(const char *s, void *arr) __asm__("FUN_080a8b48");
 int MergePlugin_StripNumber(const char *s, char *buf, int n) __asm__("FUN_080a8814");
 int MergePlugin_TypeExists(int type) __asm__("FUN_080a84a8");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
-void *StarRec_PAL_memset(void *p, int c, int n) __asm__("FUN_08047174");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
+void *StarRec_PAL_memset(void *p, int c, int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
 int Unidb_BindInt(void *st, int i, int v) __asm__("FUN_080b4d24");
 int Unidb_BindText(void *st, int i, const char *s, int n) __asm__("FUN_080b4d50");
 int Unidb_Exec(int db, const char *sql, char **res) __asm__("FUN_080b46d4");
@@ -38,36 +36,13 @@ int Unidb_ObjectExists(int db, const char *name, int type) __asm__("FUN_080b47bc
 int Unidb_Prepare(int db, const char *sql, int n, void **st, const char **tail) __asm__("FUN_080b4c88");
 int Unidb_Reset(void *st) __asm__("FUN_080b4dd8");
 int Unidb_Step(void *st) __asm__("FUN_080b4d80");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-
-extern const char s_082c6818[] __asm__("d_082c6818");
-extern const char s_082c68f4[] __asm__("s_082c68f4");
-extern const char s_082c6910[] __asm__("s_082c6910");
-extern const char s_082c6a08[] __asm__("d_082c6a08");
-extern const char s_082c6a0c[] __asm__("s_082c6a0c");
-extern const char s_082c6a14[] __asm__("s_082c6a14");
-extern const char s_082c6a20[] __asm__("s_082c6a20");
-extern const char s_082c6b78[] __asm__("s_082c6b78");
-extern const char s_082c6dc8[] __asm__("s_082c6dc8");
-extern const char s_082c6dcc[] __asm__("s_082c6dcc");
-extern const char s_082c6dd4[] __asm__("s_082c6dd4");
-extern const char s_082c6de4[] __asm__("s_082c6de4");
-extern const char s_082c6e10[] __asm__("s_082c6e10");
-extern const char s_082c6e34[] __asm__("s_082c6e34");
-extern const char s_082c6e54[] __asm__("s_082c6e54");
-extern const char s_082c6e94[] __asm__("s_082c6e94");
-extern const char s_082c6e9c[] __asm__("s_082c6e9c");
-extern const char s_082c6f9c[] __asm__("s_082c6f9c");
-extern const char s_082c6fbc[] __asm__("s_082c6fbc");
-extern const char s_082c6ff0[] __asm__("s_082c6ff0");
-extern const char s_082c7004[] __asm__("s_082c7004");
-extern const char s_082c7030[] __asm__("s_082c7030");
-extern const char s_082c7058[] __asm__("s_082c7058");
-extern const char s_082c7078[] __asm__("s_082c7078");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 
 int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb) __asm__("FUN_080a8c98");
+
+int merge_abort __asm__("d_0839eed0") = 0;
 
 static __inline__ int sMergePlugin_CompareStripped(const char *const s1, const char *const s2)
 {
@@ -257,7 +232,7 @@ int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb)
                     ret = 1;
                 if (ret == 0) {
                     unsigned int k = (mode == 0xf) ? 1 : 0;
-                    sprintf(idlist, s_082c6dc8);
+                    sprintf(idlist, "");
                     while (k < nids) {
                         char *s = 0;
                         if (GCFStrArray_Get(ids, k, &s) != 0) {
@@ -269,9 +244,9 @@ int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb)
                                 ret = 1;
                                 k = nids;
                             }
-                            sprintf(idlist, s_082c6dcc, idlist, v);
+                            sprintf(idlist, "%s%d", idlist, v);
                             if (k < nids - 1)
-                                sprintf(idlist, s_082c6dd4, idlist, s_082c6910);
+                                sprintf(idlist, "%s OR pb.%s = ", idlist, "PB_ID");
                         }
                         k++;
                     }
@@ -280,15 +255,16 @@ int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb)
         }
     }
     if (ret == 0 && dbp != 0 && pb != 0) {
-        if (Unidb_Exec(*dbp, s_082c6de4, &err) != 0) {
+        if (Unidb_Exec(*dbp, "BEGIN TRANSACTION _CREATE_MERGED_PHONEBOOK", &err) != 0) {
             DataBase_FreeResult(&err);
             ret = 3;
         } else {
             began = 1;
             if (MergePlugin_AddPhonebook(type, pb) != 1) {
                 ret = 4;
-            } else if (Unidb_ObjectExists(*dbp, s_082c6e10, 2) != 0x67) {
-                sprintf(sql, s_082c6e34, s_082c6e10, s_082c6b78, s_082c6a20, s_082c6910);
+            } else if (Unidb_ObjectExists(*dbp, "sys_base_pb_entries_name_pbid_idx", 2) != 0x67) {
+                sprintf(sql, "CREATE INDEX %s ON %s(%s,%s);", "sys_base_pb_entries_name_pbid_idx",
+                    "sys_base_phonebook_entries", "NAME", "PB_ID");
                 if (Unidb_Exec(*dbp, sql, &err) != 0) {
                     DataBase_FreeResult(&err);
                     ret = 3;
@@ -296,7 +272,8 @@ int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb)
             }
         }
         if (ret == 0 && dbp != 0) {
-            sprintf(sql, s_082c6e54, s_082c6818, s_082c6e94, s_082c6a20, s_082c6b78, s_082c6910, idlist, s_082c6818);
+            sprintf(sql, "SELECT %s, %s, %s FROM %s pb WHERE (pb.%s = %s) ORDER BY pb.%s;", "ID", "NUMBER", "NAME",
+                "sys_base_phonebook_entries", "PB_ID", idlist, "ID");
             if (Unidb_GetTable(*dbp, sql, &tab, &ncol, &nrow, &err) != 0) {
                 ret = 3;
                 DataBase_FreeResult(&err);
@@ -350,11 +327,11 @@ int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb)
                             if (tab[row * nrow + 1] != 0)
                                 StarRec_PAL_strncpy(ent[cnt].number, tab[row * nrow + 1], 0x40);
                             else
-                                StarRec_PAL_strcpy(ent[cnt].number, s_082c6dc8);
+                                StarRec_PAL_strcpy(ent[cnt].number, "");
                             if (tab[row * nrow + 2] != 0)
                                 StarRec_PAL_strncpy(ent[cnt].name, tab[row * nrow + 2], 0x40);
                             else
-                                StarRec_PAL_strcpy(ent[cnt].name, s_082c6dc8);
+                                StarRec_PAL_strcpy(ent[cnt].name, "");
                             cnt++;
                         }
                     }
@@ -366,13 +343,17 @@ int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb)
         void *st = 0;
         const char *tail = 0;
 
-        sprintf(sql, s_082c6e9c, s_082c6f9c, s_082c68f4, s_082c68f4, s_082c6a0c, s_082c6a08, s_082c68f4,
-                s_082c6a20, s_082c6a20, s_082c68f4, s_082c6910, s_082c6910, s_082c68f4, s_082c6818);
+        sprintf(sql,
+            "CREATE TRIGGER %s AFTER INSERT ON %s BEGIN UPDATE %s SET %s = (SELECT %s FROM %s mpb WHERE mpb.%s = (SELECT %s FROM %s WHERE rowid = new.rowid) AND %s = (SELECT %s FROM %s WHERE rowid = new.rowid) ORDER BY mpb.%s ASC LIMIT 1) WHERE rowid = new.rowid; END;",
+            "sys_merge_insert_trigger_tag", "sys_merge_phonebook_entries", "sys_merge_phonebook_entries", "MTAG", "TAG",
+            "sys_merge_phonebook_entries",
+                "NAME", "NAME", "sys_merge_phonebook_entries", "PB_ID", "PB_ID", "sys_merge_phonebook_entries", "ID");
         if (Unidb_Exec(*dbp, sql, &err) != 0) {
             DataBase_FreeResult(&err);
             ret = 3;
         } else {
-            sprintf(sql, s_082c6fbc, s_082c68f4, s_082c6a14, s_082c6a20, s_082c6910, s_082c6a08);
+            sprintf(sql, "INSERT INTO %s (%s, %s, %s, %s) VALUES(?, ?, ?, ?);", "sys_merge_phonebook_entries",
+                "PB_ENTRY_ID", "NAME", "PB_ID", "TAG");
             if (Unidb_Prepare(*dbp, sql, StarRec_PAL_strlen(sql), &st, &tail) != 0) {
                 ret = 4;
             } else {
@@ -391,7 +372,7 @@ int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb)
                                 i = cnt;
                             }
                         } else {
-                            if (Unidb_BindText(st, 2, s_082c6dc8, StarRec_PAL_strlen(s_082c6dc8)) != 0) {
+                            if (Unidb_BindText(st, 2, "", StarRec_PAL_strlen("")) != 0) {
                                 ret = 4;
                                 i = cnt;
                             }
@@ -413,7 +394,7 @@ int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb)
             }
             if (Unidb_Finalize(st) != 0)
                 ret = 3;
-            sprintf(sql, s_082c6ff0, s_082c6f9c);
+            sprintf(sql, "DROP TRIGGER %s;", "sys_merge_insert_trigger_tag");
             if (Unidb_Exec(*dbp, sql, &err) != 0) {
                 DataBase_FreeResult(&err);
                 ret = 3;
@@ -422,7 +403,7 @@ int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb)
     }
     if (dbp != 0 && began == 1) {
         if (ret == 0) {
-            if (Unidb_Exec(*dbp, s_082c7004, &err) != 0) {
+            if (Unidb_Exec(*dbp, "COMMIT TRANSACTION _CREATE_MERGED_PHONEBOOK", &err) != 0) {
                 ret = 4;
                 DataBase_FreeResult(&err);
             } else if (mode == 0xf) {
@@ -439,7 +420,8 @@ int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb)
                 t2 = 0;
                 minid = 0;
 
-                sprintf(sql2, s_082c7030, s_082c6818, s_082c68f4, s_082c6910, *pb);
+                sprintf(sql2, "SELECT min(%s) FROM %s WHERE %s = %d;", "ID", "sys_merge_phonebook_entries", "PB_ID",
+                    *pb);
                 if (Unidb_GetTable(*dbp, sql2, &t2, &nr2, &nc2, &er2) == 0) {
                     if (nr2 == 1) {
                         minid = StarRec_PAL_atoi32(t2[nc2]);
@@ -452,7 +434,8 @@ int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb)
                     DataBase_FreeResult(&er2);
                 }
                 if (ret == 0) {
-                    sprintf(sql2, s_082c7058, s_082c68f4, s_082c6818, minid + first - 1);
+                    sprintf(sql2, "DELETE FROM %s WHERE %s > %d;", "sys_merge_phonebook_entries", "ID",
+                        minid + first - 1);
                     if (Unidb_Exec(*dbp, sql2, &er2) != 0) {
                         ret = 3;
                         DataBase_FreeResult(&er2);
@@ -460,7 +443,7 @@ int MergePlugin_CreateMerged(void *ids, int type, int mode, int * const pb)
                 }
             }
         } else {
-            if (Unidb_Exec(*dbp, s_082c7078, &err) != 0) {
+            if (Unidb_Exec(*dbp, "ROLLBACK TRANSACTION _CREATE_MERGED_PHONEBOOK", &err) != 0) {
                 ret = 4;
                 DataBase_FreeResult(&err);
             }

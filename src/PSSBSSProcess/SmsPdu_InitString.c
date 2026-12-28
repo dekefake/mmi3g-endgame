@@ -7,7 +7,7 @@ struct SmsPdu {
     unsigned int idx[13];
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int SmsPdu_HexDigit(char c) __asm__("FUN_08159b88");
 
 int SmsPdu_InitString(struct SmsPdu *pdu, const char *str, int mt) __asm__("FUN_08159bcc");

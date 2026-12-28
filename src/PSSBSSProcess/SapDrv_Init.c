@@ -1,11 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sapdrv.h"
-
-extern int sapdrv_inited __asm__("d_083a0907+73041");
-extern int sapdrv_nextId __asm__("d_083a0907+73045");
-extern struct SapDrvLock sapdrv_lock __asm__("d_083b7075+3411");
+struct SapDrvLock sapdrv_lock __asm__("d_083b7dc8");
 
 int SapDrv_Init(struct SapDrv *d) __asm__("FUN_08164718");
+
+int sapdrv_inited __asm__("d_083b2658") = 0;
+
+int sapdrv_nextId __asm__("d_083b265c") = 1;
 
 int SapDrv_Init(struct SapDrv *d)
 {

@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Remove(void *a, unsigned int i) __asm__("FUN_08048f6c");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Remove(void *a, unsigned int i) __asm__("GCFStrArray_Remove");
 int ObjectAccessCore_Object_SectionCalcOfHashcode(int *hashcode, int context, void *fields) __asm__("FUN_08076188");
 
 int ObjectAccessCore_Object_RowHashcode(int *hashcode, int context, unsigned int cols, void *row)

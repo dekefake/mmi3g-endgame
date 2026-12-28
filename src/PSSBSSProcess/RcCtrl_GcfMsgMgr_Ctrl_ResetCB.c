@@ -31,15 +31,11 @@ struct RcCtrl {
     struct RcData *rcData;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
 int sRcCtrl_Disconnect(struct RcCtrl *rc, struct RcData *pRcData, int service) __asm__("FUN_0811b848");
 int RcCtrl_DeInit(struct RcCtrl **handle) __asm__("FUN_08101e80");
-
-extern const char msg_rsBadCmd[] __asm__("s_083092e4");
-extern const char msg_rsMutexWait[] __asm__("s_08309324");
-extern const char msg_rsMutexSignal[] __asm__("s_08309374");
 
 void RcCtrl_GcfMsgMgr_Ctrl_ResetCB(struct RcCtrl *rc, unsigned int cmd) __asm__("FUN_0811c670");
 
@@ -51,7 +47,7 @@ void RcCtrl_GcfMsgMgr_Ctrl_ResetCB(struct RcCtrl *rc, unsigned int cmd)
     if (rc == 0)
         return;
     if (cmd > 2) {
-        CDispatcher_SendError2Router(rc->owner, msg_rsBadCmd);
+        CDispatcher_SendError2Router(rc->owner, "RcCtrl_GcfMsgMgr_Ctrl_ResetCB(): invalid parameter \"execType\".");
         return;
     }
     if (rc->closing == 2) {
@@ -74,12 +70,14 @@ void RcCtrl_GcfMsgMgr_Ctrl_ResetCB(struct RcCtrl *rc, unsigned int cmd)
             rc->rcData[i].f98.c = 0;
         }
         if (StarRec_PAL_MutexWait(rc->mutex) != 0) {
-            CDispatcher_SendError2Router(rc->owner, msg_rsMutexWait);
+            CDispatcher_SendError2Router(rc->owner,
+                "RcCtrl_GcfMsgMgr_Ctrl_ResetCB(), function call StarRec_PAL_MutexWait() failed.");
             return;
         }
         rc->closing = 0;
         if (StarRec_PAL_MutexSignal(rc->mutex) != 0)
-            CDispatcher_SendError2Router(rc->owner, msg_rsMutexSignal);
+            CDispatcher_SendError2Router(rc->owner,
+                "RcCtrl_GcfMsgMgr_Ctrl_ResetCB(), function call StarRec_PAL_MutexSignal() failed.");
     } else if (rc->closing == 1) {
         if (i < p->nRcData) do {
             if (rc->rcData[i].pServiceCfg != 0 && rc->rcData[i].f9c.a)

@@ -5,11 +5,11 @@ struct MotV3Hfp {
 };
 
 int FUN_081a39f8(void *pb, char **line, int *status, int (*cb)(), int a, int b) __asm__("FUN_081a39f8");
-int FUN_08046bc4() __asm__("FUN_08046bc4");
+int CSet_UCS2hex_To_UTF8();
 
 void MotV3Hfp_UrcCpbr(struct MotV3Hfp *h, char **line, int *status) __asm__("FUN_0818f700");
 
 void MotV3Hfp_UrcCpbr(struct MotV3Hfp *h, char **line, int *status)
 {
-    FUN_081a39f8(h->pb, line, status, FUN_08046bc4, 0, 0);
+    FUN_081a39f8(h->pb, line, status, CSet_UCS2hex_To_UTF8, 0, 0);
 }

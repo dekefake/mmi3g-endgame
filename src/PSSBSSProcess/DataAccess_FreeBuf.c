@@ -6,7 +6,7 @@ struct DataAccessBuf {
 
 extern struct DataAccessBuf da_buf __asm__("d_0839ee9c");
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int DataAccess_FreeBuf(void) __asm__("FUN_0806aef8");
 
 int DataAccess_FreeBuf(void)

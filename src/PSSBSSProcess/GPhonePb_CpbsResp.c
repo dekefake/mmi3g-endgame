@@ -28,11 +28,9 @@ struct GPhonePb {
     unsigned short mask;
 };
 
-extern const char s_ATCPBS_Q[] __asm__("s_0835a870");
-
 int GPhoneSrv_GetSignal(void *s) __asm__("FUN_0815b3de");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
 int GPhoneParse_Char(char **p, int *status, char c) __asm__("FUN_081639ac");
 int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163b5c");
 int GPhoneParse_String(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163f38");
@@ -51,7 +49,7 @@ int GPhonePb_CpbsResp(struct GPhonePb *p, char **line, int *status)
     int ret = GPhoneSrv_GetSignal(p->srv);
     if (GPhoneJob_GetState(&p->job) != 3)
         p->noJob = 1;
-    else if (StarRec_PAL_strstr(p->job.cmd, s_ATCPBS_Q) != 0) {
+    else if (StarRec_PAL_strstr(p->job.cmd, "AT+CPBS=?") != 0) {
         GPhoneParse_Char(line, status, '(');
         while (**line == '"' && *status == 1) {
             GPhoneParse_QuotedString(line, status, name, 10, ',');

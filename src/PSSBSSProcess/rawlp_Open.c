@@ -6,7 +6,7 @@ struct rawlp {
     void *ctx;
 };
 
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
 
 int rawlp_Open(struct rawlp *h, const char *name, void *cb, void *ctx) __asm__("FUN_080aeb34");
 

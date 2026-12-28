@@ -4,10 +4,7 @@ struct NetAccessModemStatus {
     int handle;
 };
 
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-
-extern const char str_handle[] __asm__("s_083480c0");
-extern const char str_status[] __asm__("s_08349a2c");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 
 int sNetAccess_ComposeModemStatus(void *gcf, struct NetAccessModemStatus *st) __asm__("FUN_08151a8c");
 
@@ -19,8 +16,8 @@ int sNetAccess_ComposeModemStatus(void *gcf, struct NetAccessModemStatus *st)
         ret = 2;
     else if (st == 0)
         ret = 2;
-    else if (GCFStruct_AppendIntFV(gcf, str_handle, st->handle) != 0
-             || GCFStruct_AppendIntFV(gcf, str_status, st->status) != 0)
+    else if (GCFStruct_AppendIntFV(gcf, "handle", st->handle) != 0
+             || GCFStruct_AppendIntFV(gcf, "status", st->status) != 0)
         ret = 1;
     return ret;
 }

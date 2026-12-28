@@ -1,10 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "cvc.h"
 
-extern struct cvc_req cvc_setMode_req __asm__("d_083c0bac");
-extern unsigned char cvc_setMode_buf[] __asm__("d_083b6ec4");
+struct cvc_req cvc_setMode_req __asm__("d_083c0bac");
 
 int cvc_setMode(struct cvc_dev *dev, unsigned int mode) __asm__("FUN_082008e0");
+
+struct cvc_dev *cvc_current __asm__("d_083d5e3c");
+
+unsigned char cvc_setMode_buf[12] __asm__("d_083b6ec4") = { 205, 4, 0, 0, 1, 8, 96, 4 };
 
 int cvc_setMode(struct cvc_dev *dev, unsigned int mode)
 {

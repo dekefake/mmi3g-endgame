@@ -6,15 +6,21 @@ struct obex_cbs {
     void *f4;
     void *f8;
     void (*f12)(struct obex *o, int ev);
+    void *f16;
 };
 
 int obex_serverValid(struct obex *o) __asm__("FUN_081e5eec");
 void obex_serverReset(struct obex *o) __asm__("FUN_081e4d4c");
 int obex_serverReply(struct obex *o, unsigned char op, unsigned char code) __asm__("FUN_081e4a20");
-extern struct obex_cbs obex_cbs __asm__("d_08386cdc");
 extern unsigned char obex_btState __asm__("d_083d5444");
 
 void obex_serverTick(struct obex *o) __asm__("FUN_081e5008");
+
+void obex_serverChEvent() __asm__("FUN_081e5b14");
+void obex_serverPutEvent() __asm__("FUN_081e59e4");
+void obex_serverGetEvent() __asm__("FUN_081e5868");
+
+const struct obex_cbs obex_cbs __asm__("d_08386cdc") = { 0, obex_serverChEvent, obex_serverPutEvent, obex_serverGetEvent };
 
 void obex_serverTick(struct obex *o)
 {

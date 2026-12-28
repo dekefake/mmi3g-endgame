@@ -3,15 +3,10 @@ struct RemoteCtrl_ctx {
     void *owner;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 void *RemoteCtrl_GetGcfStruct(struct RemoteCtrl_ctx **rc, const char *name) __asm__("FUN_080fd19c");
 int RemoteCtrl_SendGcfStruct(struct RemoteCtrl_ctx **rc, void *gcf) __asm__("FUN_080fd3e0");
 int RemoteCtrl_EvntTestDeviceListReq(void *handle, void *msg) __asm__("FUN_080fffd0");
-
-extern const char msg_tdlInvalid[] __asm__("s_082eecf0");
-extern const char name_gapDeviceListGet[] __asm__("s_082eb238");
-extern const char msg_tdlNoGcf[] __asm__("s_082eed28");
-extern const char msg_tdlSendFailed[] __asm__("s_082eed5c");
 
 int RemoteCtrl_EvntTestDeviceListReq(void *handle, void *msg)
 {
@@ -24,15 +19,15 @@ int RemoteCtrl_EvntTestDeviceListReq(void *handle, void *msg)
     } else {
         rc = handle;
         if (msg == 0) {
-        CDispatcher_SendError2Router(*rc, msg_tdlInvalid);
+        CDispatcher_SendError2Router(*rc, "RemoteCtrl_EvntTestDeviceListReq(): invalid message.");
         failed = 1;
     } else {
-        gcf = RemoteCtrl_GetGcfStruct(rc, name_gapDeviceListGet);
+        gcf = RemoteCtrl_GetGcfStruct(rc, "BSS_GAP_DeviceListGet");
         if (gcf == 0) {
-            CDispatcher_SendError2Router(*rc, msg_tdlNoGcf);
+            CDispatcher_SendError2Router(*rc, "RemoteCtrl_EvntTestDeviceListReq: Got no GCFStruct!");
             failed = 1;
         } else if (RemoteCtrl_SendGcfStruct(rc, gcf) == 0) {
-            CDispatcher_SendError2Router(*rc, msg_tdlSendFailed);
+            CDispatcher_SendError2Router(*rc, "RemoteCtrl_EvntTestDeviceListReq: Unable to send message!");
             failed = 1;
         }
     }

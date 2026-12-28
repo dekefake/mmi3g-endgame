@@ -18,21 +18,10 @@ struct RcssCallWaiting {
     int cls;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("FUN_080492d0");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int RcssMsgReceive_CallWaiting(struct RcssSrv *s, struct RcssMsgIn *msg) __asm__("FUN_0810b514");
-
-extern const char id_cwState[] __asm__("s_082f7648");
-extern const char id_cwClass[] __asm__("s_082f9ac0");
-extern const char msg_cwInvalid[] __asm__("s_082fa3f4");
-extern const char msg_cwStateGet[] __asm__("s_082fa424");
-extern const char msg_cwClassGet[] __asm__("s_082fa478");
-extern const char msg_cwStateCount[] __asm__("s_082fa4cc");
-extern const char msg_cwClassCount[] __asm__("s_082fa51c");
-extern const char msg_cwClassSize[] __asm__("s_082fa56c");
-extern const char msg_cwResponse[] __asm__("s_082fa5b8");
-extern const char msg_cwState[] __asm__("s_082fa614");
 
 int RcssMsgReceive_CallWaiting(struct RcssSrv *s, struct RcssMsgIn *msg)
 {
@@ -46,37 +35,42 @@ int RcssMsgReceive_CallWaiting(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_cwInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_CallWaiting(): invalid message.");
         ok = 0;
     }
     if (ok != 0) {
-        if (GCFStruct_GetNextFV4Name(msg->root, id_cwState, &stateL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "state_list", &stateL) != 0) {
             if (msg->type == 2)
                 return 3;
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_cwStateGet);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_CallWaiting(): GCFStruct_GetNextFV4Name(CALL_SS_STATE_LIST) failed.");
             ok = 0;
         }
-        if (GCFStruct_GetNextFV4Name(msg->root, id_cwClass, &classL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "class_list", &classL) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_cwClassGet);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_CallWaiting(): GCFStruct_GetNextFV4Name (CALL_SS_CLASS_LIST) failed.");
             ok = 0;
         }
         if (ok == 0)
             return 0;
         if (GCFStruct_CountListElements(stateL, &nState) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_cwStateCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_CallWaiting(): GCFStruct_CountListElements(pStateList) failed.");
             ok = 0;
         }
         if (classL != 0) {
             if (GCFStruct_CountListElements(classL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cwClassCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallWaiting(): GCFStruct_CountListElements(pClassList) failed.");
                 ok = 0;
             } else if (nState != n) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cwClassSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallWaiting(): List sizes are not identical --> pClassList.");
                 ok = 0;
             }
         }
@@ -97,12 +91,14 @@ int RcssMsgReceive_CallWaiting(struct RcssSrv *s, struct RcssMsgIn *msg)
             if (msg->type == 2) {
                 if (GRemote_onSendResp(s->grc, 0x89, &e, 0) == 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_cwResponse);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgReceive_CallWaiting(): GRemote_onSendResp (GREMOTE_CMD_CallWaitingResponse) failed.");
                     ok = 0;
                 }
             } else if (GRemote_onSendResp(s->grc, 0x88, &e, 0) == 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cwState);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallWaiting(): GRemote_onSendResp (GREMOTE_CMD_CallWaitingState) failed.");
                 ok = 0;
             }
         }

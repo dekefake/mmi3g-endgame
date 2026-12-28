@@ -25,7 +25,7 @@ struct SmsUd {
     unsigned int len;
 };
 
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int SmsPdu_PutOctet(unsigned char c, unsigned char *out) __asm__("FUN_081597f4");
 int SmsPdu_EncodeBcd(unsigned char v, unsigned char *out) __asm__("FUN_08159808");
 

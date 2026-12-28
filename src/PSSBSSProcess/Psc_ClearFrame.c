@@ -13,7 +13,7 @@ struct Psc {
     int f1030;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 void Psc_ClearFrame(struct Psc *d) __asm__("FUN_08185c48");
 
 void Psc_ClearFrame(struct Psc *d)

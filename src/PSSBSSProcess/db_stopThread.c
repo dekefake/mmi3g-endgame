@@ -1,6 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-optimize-sibling-calls */
 #include "db.h"
 
+void *db_thread __asm__("d_083b6eb4") = 0;
+
 void db_stopThread(void)
 {
     if (db_thread) {

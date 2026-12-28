@@ -1,7 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssNode {
     struct RcssNode *next;
@@ -16,19 +19,28 @@ struct RcssMsgIn {
 };
 
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name) __asm__("FUN_08107b68");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("FUN_080492d0");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int RcssMsgReceive_PhonebookGetBooks(struct RcssSrv *s, struct RcssMsgIn *msg) __asm__("FUN_0810b6e4");
 
-extern const struct RcssEnum Rcss_pbTypeEnum[] __asm__("d_08304050");
-extern const char id_pgList[] __asm__("s_082fa6a4");
-extern const char msg_pgInvalid[] __asm__("s_082fa66c");
-extern const char msg_pgGet[] __asm__("s_082fa6b4");
-extern const char msg_pgCount[] __asm__("s_082fa704");
-extern const char msg_pgAlloc[] __asm__("s_082fa758");
-extern const char msg_pgResp[] __asm__("s_082fa7a4");
+const struct RcssEnum Rcss_pbTypeEnum[] __asm__("d_08304050") = {
+    { 0, "PB_TYPE_LD" },
+    { 1, "PB_TYPE_RC" },
+    { 2, "PB_TYPE_MC" },
+    { 3, "PB_TYPE_MT" },
+    { 4, "PB_TYPE_SM" },
+    { 5, "PB_TYPE_ME" },
+    { 6, "PB_TYPE_DC" },
+    { 7, "PB_TYPE_AC" },
+    { 8, "PB_TYPE_VC" },
+    { 9, "PB_TYPE_LDME" },
+    { 10, "PB_TYPE_MCME" },
+    { 11, "PB_TYPE_RCME" },
+    { 12, "PB_TYPE_MU" },
+    { 0 },
+};
 
 int RcssMsgReceive_PhonebookGetBooks(struct RcssSrv *s, struct RcssMsgIn *msg)
 {
@@ -41,17 +53,20 @@ int RcssMsgReceive_PhonebookGetBooks(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_pgInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_PhonebookGetBooks(): invalid message.");
         ok = 0;
     } else {
-        if (GCFStruct_GetNextFV4Name(msg->root, id_pgList, &pb) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pgGet);
+        if (GCFStruct_GetNextFV4Name(msg->root, "phonebook_list", &pb) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_PhonebookGetBooks(): GCFStruct_GetNextFV4Name (PB_LIST) failed.");
             ok = 0;
         } else if (GCFStruct_CountListElements(pb, &count) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pgCount);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_PhonebookGetBooks(): GCFStruct_CountListElements(pFVPbList) failed.");
             ok = 0;
         } else if ((list = internStarRec_PAL_calloc(count, sizeof(int))) == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pgAlloc);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_PhonebookGetBooks(): StarRec_PAL_calloc (PbTypeList) failed.");
             ok = 0;
         } else {
             p = list;
@@ -61,7 +76,8 @@ int RcssMsgReceive_PhonebookGetBooks(struct RcssSrv *s, struct RcssMsgIn *msg)
         if (ok != 0) {
             if (GRemote_onSendResp(s->grc, 126, list, count) == 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_pgResp);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_PhonebookGetBooks(): GRemote_onSendResp (GREMOTE_CMD_PbkStorageSupport) failed.");
                 ok = 0;
             }
         }

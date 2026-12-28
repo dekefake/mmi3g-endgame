@@ -13,18 +13,14 @@ struct OA_sysCall {
     int f16;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
 int ObjectAccessCore_Device_GetCount(void *db, int a1, int *a2) __asm__("FUN_08074548");
 int sOA_Device_GetCount_SysCallResp(struct OA_sysCall *pData) __asm__("FUN_0806e960");
 void sOA_Device_GetCount_GcfMsgMgrCB(void *pCtx, int cmd) __asm__("FUN_0806ea50");
-
-extern const char msg_respFailed[] __asm__("s_08277390");
-extern const char msg_aborted[] __asm__("s_082773ec");
-extern const char msg_discarded[] __asm__("s_08277444");
 
 void sOA_Device_GetCount_GcfMsgMgrCB(void *pCtx, int cmd)
 {
@@ -36,16 +32,20 @@ void sOA_Device_GetCount_GcfMsgMgrCB(void *pCtx, int cmd)
         if (cmd == 1) {
             pData->f12 = ObjectAccessCore_Device_GetCount(pData->pOA->db, pData->f8, &pData->f16);
             if (sOA_Device_GetCount_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_Device_GetCount_GcfMsgMgrCB(), function call sOA_Device_GetCount_SysCallResp() failed.");
         } else if (cmd == 2) {
             pData->f16 = 0;
             pData->f12 = 11;
 
             if (sOA_Device_GetCount_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_aborted);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_Device_GetCount_GcfMsgMgrCB(), function call sOA_Device_GetCount_SysCallResp() failed.");
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_Device_GetCount_GcfMsgMgrCB(), system call <object access>_Device_GetCount aborted.");
         } else
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_Device_GetCount_GcfMsgMgrCB(), system call <object access>_Device_GetCount discarded.");
     }
     if (pData->pRespGCFStruct != 0)
         GCFStruct_FreeGCFStruct(pData->pRespGCFStruct);

@@ -8,15 +8,11 @@ struct GcfSrv {
     void *grc;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_SemaTryWait(void *sema) __asm__("FUN_08048524");
-int StarRec_PAL_SemaWait(void *sema) __asm__("FUN_08047dd0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_SemaTryWait(void *sema) __asm__("StarRec_PAL_SemaTryWait");
+int StarRec_PAL_SemaWait(void *sema) __asm__("StarRec_PAL_SemaWait");
 int GRemoteCtrl_Process(void *grc) __asm__("FUN_081079b4");
 int sRemoteCtrl_ProcessThread(struct GcfSrv *c) __asm__("FUN_080fdd44");
-
-extern const char msg_ptTryWait[] __asm__("s_082ec864");
-extern const char msg_ptSemaWait[] __asm__("s_082ec8b0");
-extern const char msg_ptProcess[] __asm__("s_082ec8f8");
 
 int sRemoteCtrl_ProcessThread(struct GcfSrv *c)
 {
@@ -31,15 +27,18 @@ int sRemoteCtrl_ProcessThread(struct GcfSrv *c)
             if (rc != 0) {
                 if (rc != 1) {
                     if (c != 0)
-                        CDispatcher_SendError2Router(c->owner, msg_ptTryWait);
+                        CDispatcher_SendError2Router(c->owner,
+                            "sRemoteCtrl_ProcessThread(): StarRec_PAL_SemaTryWait(pShutdownSema) failed.");
                     failed = 1;
                 } else if (StarRec_PAL_SemaWait(c->processSema) != 0) {
                     if (c != 0)
-                        CDispatcher_SendError2Router(c->owner, msg_ptSemaWait);
+                        CDispatcher_SendError2Router(c->owner,
+                            "sRemoteCtrl_ProcessThread(): StarRec_PAL_SemaWait(pProcessSema) failed.");
                     failed = 1;
                 } else if (GRemoteCtrl_Process(c->grc) < 0) {
                     if (c != 0)
-                        CDispatcher_SendError2Router(c->owner, msg_ptProcess);
+                        CDispatcher_SendError2Router(c->owner,
+                            "sRemoteCtrl_ProcessThread(): GRemoteCtrl_Process() failed.");
                     failed = 1;
                 }
             }

@@ -34,16 +34,16 @@ struct PbMsg {
     char entry[1];
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-int StarRec_PAL_MsgQueueReceive(void *q, struct PbMsg **msg) __asm__("FUN_08047adc");
-int MsgQueue_GetStatus(void *queue, struct MsgQueueStatus *st) __asm__("FUN_08048428");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_Contained(void *arr, const char *str) __asm__("FUN_08046fec");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+int StarRec_PAL_MsgQueueReceive(void *q, struct PbMsg **msg) __asm__("MsgQueue_ReceiveMsg");
+int MsgQueue_GetStatus(void *queue, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_Contained(void *arr, const char *str) __asm__("GCFStrArray_Contained");
 int Phonebook_GetControlMode(struct PB *m) __asm__("FUN_08053858");
 int sPhonebook_ClearMsgQueue(struct PB *m) __asm__("FUN_08053018");
 int sPhonebook_Insert(struct PB *pb, void *entry, struct PbData *pbData) __asm__("FUN_08054a4c");
@@ -65,27 +65,6 @@ int PB_DAGetSystemStatus_Call(struct PB *m, int *pStatus) __asm__("FUN_0805b97c"
 int PbType_toStr(int type, const char **str) __asm__("FUN_0805c570");
 int Phonebook_FromPhoneResult(int r) __asm__("FUN_0805c5e0");
 int Phonebook_DAReadPhoneBook_Call(struct PB *m, int type) __asm__("FUN_0805eb80");
-
-extern const char msg_notOpened[] __asm__("s_0824f4c0");
-extern const char str_serviceFbus[] __asm__("s_0824f500");
-extern const char str_serviceFbusL2c[] __asm__("s_0824f514");
-extern const char msg_strArrayInitFailed[] __asm__("s_0824f52c");
-extern const char msg_getPhonebookInfoFailed[] __asm__("s_0824f574");
-extern const char msg_typeStringFailed[] __asm__("s_0824f5c8");
-extern const char msg_fbusOpenFailed[] __asm__("s_0824f618");
-extern const char msg_fbusConnectFailed[] __asm__("s_0824f664");
-extern const char msg_setEventDestFailed[] __asm__("s_0824f6b4");
-extern const char str_bssFbus[] __asm__("s_0824f708");
-extern const char msg_daOpenFailed[] __asm__("s_0824f714");
-extern const char msg_selectModelFailed[] __asm__("s_0824f764");
-extern const char msg_daConnectFailed[] __asm__("s_0824f7b0");
-extern const char msg_readPhoneBookFailed[] __asm__("s_0824f800");
-extern const char msg_getStatusFailed[] __asm__("s_0824f850");
-extern const char msg_retry[] __asm__("s_0824f89c");
-extern const char msg_timeout[] __asm__("s_0824f8d8");
-extern const char msg_receiveFailed[] __asm__("s_0824f908");
-extern const char msg_invalidEntry[] __asm__("s_0824f954");
-extern const char msg_retryDownload[] __asm__("s_0824f990");
 
 int sPhonebook_DownloadViaFBUSMultiple(struct PB *pb, int mode, int type, int phone) __asm__("FUN_080551dc");
 
@@ -125,7 +104,7 @@ static int sPhonebook_DownloadViaFBUS(struct PB *const pb, const int mode, const
     list = 0;
     dataAccessResult = 1;
     typeStr = 0;
-    service = str_serviceFbus;
+    service = "DA_BTSERVICE_FBUS";
     pbData = 0;
     l2c = 0;
 
@@ -163,7 +142,7 @@ __asm__ ("" : "+r" (service) : "r" (service), "r" (service), "r" (service), "r" 
                 else
                     pbData = &pb->phonePbData[type];
                 if (mode == 5) {
-                    service = str_serviceFbusL2c;
+                    service = "DA_BTSERVICE_FBUSL2C";
                     l2c = 1;
                 }
                 state = 2;
@@ -171,15 +150,18 @@ __asm__ ("" : "+r" (service) : "r" (service), "r" (service), "r" (service), "r" 
             case 2:
                 if (GCFStrArray_Init(&list) != 0) {
                     state = 0;
-                    CDispatcher_SendError2Router(pb->owner, msg_strArrayInitFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaFBUS(), function call GCFStrArray_Init() failed.");
                 } else if (PB_DAGetPhonebookInfo_Call(pb, pb->phoneModelData, service, list, &dataAccessResult) != 0) {
                     state = 0;
-                    CDispatcher_SendError2Router(pb->owner, msg_getPhonebookInfoFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaFBUS(), function call PB_DAGetPhonebookInfo_Call() failed.");
                 } else if (dataAccessResult == 1) {
                     if (PbType_toStr(type, &typeStr) == 1) {
                         ret = 2;
                         state = 0;
-                        CDispatcher_SendError2Router(pb->owner, msg_typeStringFailed);
+                        CDispatcher_SendError2Router(pb->owner,
+                            "sPhonebook_DownloadViaFBUS(), function call PB_PhoneBookTypeString() failed.");
                     } else {
                         state = 9;
                         if (GCFStrArray_Contained(list, typeStr) != 6) {
@@ -202,7 +184,8 @@ __asm__ ("" : "+r" (service) : "r" (service), "r" (service), "r" (service), "r" 
             case 3:
                 if (PB_BssFbusOpen_Call(pb, l2c, &handle) != 0) {
                     state = 0;
-                    CDispatcher_SendError2Router(pb->owner, msg_fbusOpenFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaFBUS(), function call PB_BssFbusOpen_Call() failed.");
                 } else {
                     state = 4;
                     fbusOpened = -1;
@@ -212,7 +195,8 @@ __asm__ ("" : "+r" (service) : "r" (service), "r" (service), "r" (service), "r" 
                 if (PB_BssFbusConnect_Call(pb, handle, pb->address) != 0) {
                     state = 17;
                     ret = 3;
-                    CDispatcher_SendInfo2Router(pb->owner, msg_fbusConnectFailed);
+                    CDispatcher_SendInfo2Router(pb->owner,
+                        "sPhonebook_DownloadViaFBUS(), function call PB_BssFbusConnect_Call() failed.");
                 } else {
                     state = 5;
                     connected = -1;
@@ -222,13 +206,15 @@ __asm__ ("" : "+r" (service) : "r" (service), "r" (service), "r" (service), "r" 
                 state = 6;
                 if (PB_DASetEventDestination_Call(pb) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(pb->owner, msg_setEventDestFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaFBUS(), function call PB_DASetEventDestination_Call() failed.");
                 }
                 break;
             case 6:
-                if (PB_DAOpen_Call(pb, str_bssFbus, handle, service) != 0) {
+                if (PB_DAOpen_Call(pb, "BSS_FBUS", handle, service) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(pb->owner, msg_daOpenFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaFBUS(), function call PB_DataAccessOpen_Call() failed.");
                 } else {
                     daOpened = -1;
                     state = 7;
@@ -239,13 +225,15 @@ __asm__ ("" : "+r" (service) : "r" (service), "r" (service), "r" (service), "r" 
                 if (PB_DASelectModel_Call(pb, pb->phoneModelData) != 0) {
                     ret = 3;
                     state = 17;
-                    CDispatcher_SendError2Router(pb->owner, msg_selectModelFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaFBUS(), function call PB_DASelectModel_Call() failed.");
                 }
                 break;
             case 8:
                 if (PB_DAConnect_Call(pb) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(pb->owner, msg_daConnectFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaFBUS(), function call PB_DataAccessConnect_Call() failed.");
                 } else {
                     daConnected = -1;
                     state = 10;
@@ -255,7 +243,8 @@ __asm__ ("" : "+r" (service) : "r" (service), "r" (service), "r" (service), "r" 
                 pb->flags |= 1;
                 if (Phonebook_DAReadPhoneBook_Call(pb, type) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(pb->owner, msg_readPhoneBookFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaFBUS(), function call PB_DAReadPhoneBook_Call() failed.");
                 } else {
                     reading = -1;
                     state = 11;
@@ -268,7 +257,8 @@ __asm__ ("" : "+r" (service) : "r" (service), "r" (service), "r" (service), "r" 
             case 13:
                 if (MsgQueue_GetStatus(pb->msgQueue, &st) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(pb->owner, msg_getStatusFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaFBUS(), function call MsgQueue_GetStatus() failed.");
                 } else
                     state = st.count > 0 ? 15 : 14;
                 break;
@@ -279,10 +269,11 @@ __asm__ ("" : "+r" (service) : "r" (service), "r" (service), "r" (service), "r" 
                     sysStatus = 0;
                     if (PB_DAGetSystemStatus_Call(pb, &sysStatus) != 1 && sysStatus == 2) {
                         state = 11;
-                        CDispatcher_SendInfo2Router(pb->owner, msg_retry);
+                        CDispatcher_SendInfo2Router(pb->owner,
+                            "sPhonebook_DownloadViaFBUS(), retry and start timer again.");
                     } else {
                         state = 17;
-                        CDispatcher_SendError2Router(pb->owner, msg_timeout);
+                        CDispatcher_SendError2Router(pb->owner, "sPhonebook_DownloadViaFBUS(), download timeout.");
                         ret = 6;
                     }
                 }
@@ -294,10 +285,12 @@ __asm__ ("" : "+r" (service) : "r" (service), "r" (service), "r" (service), "r" 
                 }
                 if (StarRec_PAL_MsgQueueReceive(pb->msgQueue, &msg) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(pb->owner, msg_receiveFailed);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaFBUS(), function call MsgQueue_ReceiveMsg() failed.");
                 } else if (msg == 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(pb->owner, msg_invalidEntry);
+                    CDispatcher_SendError2Router(pb->owner,
+                        "sPhonebook_DownloadViaFBUS(), invalid message queue entry.");
                 } else {
                     switch ((unsigned int)msg->type) {
                     case 0:
@@ -391,7 +384,8 @@ int sPhonebook_DownloadViaFBUSMultiple(struct PB *const pb, const int mode, cons
             if (Phonebook_GetControlMode(pb) != 2) {
                 state = 3;
                 ret = 6;
-                CDispatcher_SendError2Router(pb->owner, msg_notOpened);
+                CDispatcher_SendError2Router(pb->owner,
+                    "sPhonebook_DownloadViaFBUSMultiple(), phonebook is not opened.");
             } else {
                 switch (state) {
                 case 0:
@@ -406,7 +400,8 @@ int sPhonebook_DownloadViaFBUSMultiple(struct PB *const pb, const int mode, cons
                     if (retries++ < pb->fbusRetries) {
                         state = 2;
                         waits = 0;
-                        CDispatcher_SendInfo2Router(pb->owner, msg_retryDownload);
+                        CDispatcher_SendInfo2Router(pb->owner,
+                            "sPhonebook_DownloadViaFBUSMultiple(), retry FBUS download.");
                     }
                     break;
                 case 2:

@@ -13,12 +13,8 @@ struct DataAccess {
     char f280[28];
 };
 
-extern const char msg_noParser[] __asm__("s_0826e564");
-extern const char msg_resetFailed[] __asm__("s_0826e51c");
-extern const char msg_deinitFailed[] __asm__("s_0826e5ac");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 int DataAccess_PDIParser_DeInit(struct DataAccess *m) __asm__("FUN_08069fd4");
 
@@ -30,15 +26,17 @@ int DataAccess_PDIParser_DeInit(struct DataAccess *m)
         ret = 1;
     else if (m->pdiParser == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noParser);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_PDIParser_DeInit(), invalid Parameter [pPDIParserObject].");
     } else {
         if (m->PDIParser_Reset(m->pdiParser) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_resetFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "DataAccess_PDIParser_DeInit(), function call PDIParser_Reset() failed.");
         }
         if (m->PDIParser_DeInit(&m->pdiParser) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_deinitFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "DataAccess_PDIParser_DeInit(), function call PDIParser_DeInit() failed.");
         }
         StarRec_PAL_memset(m->f1bc, 0, sizeof(m->f1bc));
         m->f278 = 0;

@@ -8,30 +8,15 @@ struct SMS_storageDevice {
     int deviceId;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
 int SmsResult_toStr(int result, const char **out) __asm__("FUN_080979d8");
 int SmsStorage_toStr(int v, const char **out) __asm__("FUN_08097a80");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int GCFStruct_AppendIdentListFV(void *list, const char *ident) __asm__("FUN_08047388");
-int GCFStruct_AppendIntListFV(void *list, int value) __asm__("FUN_08048d58");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-
-extern const char str_systemError[] __asm__("s_082aec5c");
-extern const char msg_badCall[] __asm__("s_082afa14");
-extern const char msg_resultFailed[] __asm__("s_082afa60");
-extern const char key_storageType[] __asm__("s_082aeb40");
-extern const char msg_initStorageFailed[] __asm__("s_082afab0");
-extern const char key_deviceId[] __asm__("s_082afb14");
-extern const char msg_initDeviceFailed[] __asm__("s_082afb20");
-extern const char msg_noDeviceIds[] __asm__("s_082afb80");
-extern const char msg_storageFailed[] __asm__("s_082afbcc");
-extern const char msg_appendListFailed[] __asm__("s_082afc20");
-extern const char msg_appendFailed[] __asm__("s_082afc7c");
-extern const char key_result[] __asm__("s_082aed98");
-extern const char msg_appendResultFailed[] __asm__("s_082afcd0");
-extern const char msg_sendFailed[] __asm__("s_082afd30");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int GCFStruct_AppendIdentListFV(void *list, const char *ident) __asm__("GCFStruct_AppendIdentListFV");
+int GCFStruct_AppendIntListFV(void *list, int value) __asm__("GCFStruct_AppendIntListFV");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 
 int SMS_GetAvailableStorages_SysCallResp(struct SMS *m, void *pCallGCFStruct,
                                          struct SMS_storageDevice *pStorageDeviceID, unsigned int count,
@@ -43,7 +28,7 @@ int SMS_GetAvailableStorages_SysCallResp(struct SMS *m, void *pCallGCFStruct,
 {
     int ret = 0;
     const char *str = 0;
-    const char *resultStr = str_systemError;
+    const char *resultStr = "SMS_RESULT_SYSTEM_ERROR";
     void *storages = 0;
     void *devices = 0;
     unsigned int i = 0;
@@ -52,67 +37,79 @@ int SMS_GetAvailableStorages_SysCallResp(struct SMS *m, void *pCallGCFStruct,
         ret = 1;
     else if (pCallGCFStruct == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badCall);
+        CDispatcher_SendError2Router(m->owner,
+            "SMS_GetAvailableStorages_SysCallResp(), invalid parameter \"pCallGCFStruct\".");
     } else {
         if (SmsResult_toStr(result, &resultStr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_resultFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_GetAvailableStorages_SysCallResp(), function SMS_SMSResultString() failed.");
         }
-        if (GCFStruct_InitListFV(&storages, key_storageType) != 0) {
+        if (GCFStruct_InitListFV(&storages, "storage_type") != 0) {
             ret = 1;
-            resultStr = str_systemError;
-            CDispatcher_SendError2Router(m->owner, msg_initStorageFailed);
+            resultStr = "SMS_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_GetAvailableStorages_SysCallResp(), function call GCFStruct_InitListFV(storage_type) failed.");
         }
-        if (GCFStruct_InitListFV(&devices, key_deviceId) != 0) {
+        if (GCFStruct_InitListFV(&devices, "device_id") != 0) {
             ret = 1;
-            resultStr = str_systemError;
-            CDispatcher_SendError2Router(m->owner, msg_initDeviceFailed);
+            resultStr = "SMS_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_GetAvailableStorages_SysCallResp(), function call GCFStruct_InitListFV(device_id) failed.");
         }
         if (result == 1 && ret == 0) {
             if (pStorageDeviceID == 0 && count != 0) {
                 ret = 1;
-                resultStr = str_systemError;
-                CDispatcher_SendError2Router(m->owner, msg_noDeviceIds);
+                resultStr = "SMS_RESULT_SYSTEM_ERROR";
+                CDispatcher_SendError2Router(m->owner,
+                    "SMS_GetAvailableStorages_SysCallResp(), \"pStorageDeviceID\" may not be zero.");
             } else {
                 for (;; i++) {
                     if (i >= count)
                         break;
                     if (SmsStorage_toStr(pStorageDeviceID[i].storage, &str) != 0) {
                         i = count;
-                        resultStr = str_systemError;
+                        resultStr = "SMS_RESULT_SYSTEM_ERROR";
                         ret = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_storageFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "SMS_GetAvailableStorages_SysCallResp(), function call SMS_StorageString() failed.");
                     } else if (GCFStruct_AppendIdentListFV(storages, str) != 0) {
-                        resultStr = str_systemError;
+                        resultStr = "SMS_RESULT_SYSTEM_ERROR";
                         i = count;
                         ret = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_appendListFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "SMS_GetAvailableStorages_SysCallResp(), function call GCFStruct_AppendIdentListFV() failed.");
                     } else if (GCFStruct_AppendIntListFV(devices, pStorageDeviceID[i].deviceId) != 0) {
                         i = 4;
-                        resultStr = str_systemError;
+                        resultStr = "SMS_RESULT_SYSTEM_ERROR";
                         ret = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_appendListFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "SMS_GetAvailableStorages_SysCallResp(), function call GCFStruct_AppendIdentListFV() failed.");
                     }
                 }
             }
         }
         if (storages != 0 && GCFStruct_AppendFV(pCallGCFStruct, storages) != 0) {
             ret = 1;
-            resultStr = str_systemError;
-            CDispatcher_SendError2Router(m->owner, msg_appendFailed);
+            resultStr = "SMS_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_GetAvailableStorages_SysCallResp(), function call GCFStruct_AppendFV() failed.");
         }
         if (devices != 0 && GCFStruct_AppendFV(pCallGCFStruct, devices) != 0) {
             ret = 1;
-            resultStr = str_systemError;
-            CDispatcher_SendError2Router(m->owner, msg_appendFailed);
+            resultStr = "SMS_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_GetAvailableStorages_SysCallResp(), function call GCFStruct_AppendFV() failed.");
         }
-        if (GCFStruct_AppendIdentFV(pCallGCFStruct, key_result, resultStr) != 0) {
+        if (GCFStruct_AppendIdentFV(pCallGCFStruct, "result", resultStr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_appendResultFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_GetAvailableStorages_SysCallResp(), function call GCFStruct_AppendIdentFV(result) failed.");
         }
         if (CDispatcher_SendGCFStruct2Router(m->owner, pCallGCFStruct) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_GetAvailableStorages_SysCallResp(), function call CDispatcher_SendGCFStruct2Router() failed.");
         }
     }
     return ret;

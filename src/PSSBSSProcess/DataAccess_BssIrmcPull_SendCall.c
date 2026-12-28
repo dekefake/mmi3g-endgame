@@ -29,29 +29,16 @@ struct DataAccess {
     struct DataAccess_state *state;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int Codec_toStr(int v, const char **out) __asm__("FUN_08062670");
-int GCFStruct_Init(struct GCFStruct **gcf) __asm__("FUN_08046fd0");
-int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("FUN_08048e00");
-int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("FUN_08046fb4");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_Init(struct GCFStruct **gcf) __asm__("GCFStruct_Init");
+int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("GCFStruct_AddGCFAddr");
+int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("SysCallMgr_GetNextCallId");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int DataAccess_BssIrmcPull_SendCall(struct DataAccess *da, const char *pObjectName) __asm__("FUN_080bb234");
-
-extern const char msg_badObjectName[] __asm__("s_082da6e0");
-extern const char msg_badSysCallName[] __asm__("s_082da724");
-extern const char msg_codecFailed[] __asm__("s_082da76c");
-extern const char msg_initFailed[] __asm__("s_082da7c4");
-extern const char msg_destFailed[] __asm__("s_082da800");
-extern const char msg_srcFailed[] __asm__("s_082da84c");
-extern const char msg_callIdFailed[] __asm__("s_082da898");
-extern const char id_handle[] __asm__("s_082d9f10");
-extern const char msg_handleFailed[] __asm__("s_082da8e0");
-extern const char id_name[] __asm__("s_082da92c");
-extern const char msg_nameFailed[] __asm__("s_082da934");
-extern const char msg_sendFailed[] __asm__("s_082da984");
 
 int DataAccess_BssIrmcPull_SendCall(struct DataAccess *da, const char *pObjectName)
 {
@@ -65,36 +52,43 @@ int DataAccess_BssIrmcPull_SendCall(struct DataAccess *da, const char *pObjectNa
         ret = 1;
     else if (pObjectName == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_badObjectName);
+        CDispatcher_SendError2Router(da->owner, "DataAccess_BssIrmcPull_SendCall(), invalid Parameter [pObjectName].");
     } else if (da->pSysCallName == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_badSysCallName);
+        CDispatcher_SendError2Router(da->owner, "DataAccess_BssIrmcPull_SendCall(), invalid Parameter [pSysCallName].");
     } else if (Codec_toStr(da->codec, &codec) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_codecFailed);
+        CDispatcher_SendError2Router(da->owner,
+            "DataAccess_BssIrmcPull_SendCall(): function call DataAccess_StrCodecString() failed.");
     } else if (GCFStruct_Init(&gcf) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_initFailed);
+        CDispatcher_SendError2Router(da->owner, "DataAccess_BssIrmcPull_SendCall(), GCFStruct_Init() failed.");
     } else {
         gcf->type = 1;
         if (GCFStruct_AddGCFAddr(&gcf->dst, da->pSysCallName) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_destFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssIrmcPull_SendCall(), GCFStruct_AddGCFAddr(dest_addr) failed.");
         } else if (GCFStruct_AddGCFAddr(&gcf->src, da->srcAddr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_srcFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssIrmcPull_SendCall(), GCFStruct_AddGCFAddr(src_addr) failed.");
         } else if (SysCallMgr_GetNextCallId(da->sysCallMgr, &gcf->seq) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_callIdFailed);
-        } else if (GCFStruct_AppendIntFV(gcf, id_handle, da->handle) != 0) {
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssIrmcPull_SendCall(), SysCallMgr_GetNextCallId() failed.");
+        } else if (GCFStruct_AppendIntFV(gcf, "handle", da->handle) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_handleFailed);
-        } else if (GCFStruct_AppendStringFV(gcf, id_name, pObjectName) != 0) {
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssIrmcPull_SendCall(), GCFStruct_AppendIntFV(handle) failed.");
+        } else if (GCFStruct_AppendStringFV(gcf, "name", pObjectName) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_nameFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssIrmcPull_SendCall(), GCFStruct_AppendIntFV(ObjectName) failed.");
         } else if (CDispatcher_SendGCFStruct2Router(da->owner, gcf) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssIrmcPull_SendCall(), CDispatcher_SendGCFStruct2Router() failed.");
         }
         da->state->pending = 1;
         if (ret != 0 && gcf != 0)

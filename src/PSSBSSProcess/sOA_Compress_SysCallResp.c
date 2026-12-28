@@ -9,43 +9,40 @@ struct OA_sysCall {
     int f8;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int OAResult_toStr(int v, const char **out) __asm__("FUN_080c0bc4");
 int sOA_Compress_SysCallResp(struct OA_sysCall *pData) __asm__("FUN_0806bbd0");
-
-extern const char str_systemError[] __asm__("s_08270730");
-extern const char msg_invalidOA[] __asm__("s_08271558");
-extern const char msg_invalidResp[] __asm__("s_08271594");
-extern const char msg_resultStr[] __asm__("s_082715dc");
-extern const char str_result[] __asm__("s_082708b4");
-extern const char msg_appendResult[] __asm__("s_08271628");
-extern const char msg_send[] __asm__("s_0827167c");
 
 int sOA_Compress_SysCallResp(struct OA_sysCall *pData)
 {
     int ret;
-    const char *resultStr = str_systemError;
+    const char *resultStr = "OA_RESULT_SYSTEM_ERROR";
 
     if (pData == 0) {
         ret = 1;
     } else if (pData->pOA == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pData->pOA->owner, msg_invalidOA);
+        CDispatcher_SendError2Router(pData->pOA->owner,
+            "sOA_Compress_SysCallResp(), invalid parameter \"pData->pOA\".");
     } else if (pData->pRespGCFStruct == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pData->pOA->owner, msg_invalidResp);
+        CDispatcher_SendError2Router(pData->pOA->owner,
+            "sOA_Compress_SysCallResp(), invalid parameter \"pData->pRespGCFStruct\".");
     } else {
         if (OAResult_toStr(pData->f8, &resultStr) != 0) {
-            resultStr = str_systemError;
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_resultStr);
+            resultStr = "OA_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_Compress_SysCallResp(), function OA_ObjectAccessResultString() failed.");
         }
-        if (GCFStruct_AppendIdentFV(pData->pRespGCFStruct, str_result, resultStr) != 0)
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_appendResult);
+        if (GCFStruct_AppendIdentFV(pData->pRespGCFStruct, "result", resultStr) != 0)
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_Compress_SysCallResp(), function call GCFStruct_AppendIdentFV(result) failed.");
         if (CDispatcher_SendGCFStruct2Router(pData->pOA->owner, pData->pRespGCFStruct) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_send);
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_Compress_SysCallResp(), function call CDispatcher_SendGCFStruct2Router() failed.");
         } else {
             pData->pRespGCFStruct = 0;
             ret = 0;

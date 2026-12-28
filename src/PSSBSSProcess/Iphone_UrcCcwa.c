@@ -26,13 +26,11 @@ struct Iphone {
     char ccwa[4];
 };
 
-extern char s_empty[] __asm__("d_08359863+1");
-
 void FUN_081a28c0(void *c, char **p, int *status, int (*conv)(), struct IphoneCcwa **ccwa, int a, int b) __asm__("FUN_081a28c0");
-int FUN_08046bc4() __asm__("FUN_08046bc4");
-int gsm0_To_utf8() __asm__("FUN_08046e9c");
+int CSet_UCS2hex_To_UTF8();
+int gsm0_To_utf8() __asm__("gsm0_To_utf8");
 int GPhoneSrv_GetCalls(struct GPhoneSrv *d, struct GPhoneSrvLine **out) __asm__("FUN_0815b9e2");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GPhoneSrv_SetLineState(struct GPhoneSrv *s, unsigned int line, unsigned int state) __asm__("FUN_0815af64");
 int GPhoneSrv_SetLine(struct GPhoneSrv *d, int idx, const char *number, unsigned int type, const char *name) __asm__("FUN_0815c270");
 int GPhoneSrv_SyncLines(struct GPhoneSrv *d) __asm__("FUN_0815bbd8");
@@ -48,7 +46,7 @@ void Iphone_UrcCcwa(struct Iphone *h, char **line, int *status)
     struct GPhoneSrvLine *lines;
 
     if (h->charset == 4)
-        FUN_081a28c0(h->ccwa, line, status, FUN_08046bc4, &ccwa, 0, 0);
+        FUN_081a28c0(h->ccwa, line, status, CSet_UCS2hex_To_UTF8, &ccwa, 0, 0);
     else if (h->charset == 11)
         FUN_081a28c0(h->ccwa, line, status, 0, &ccwa, 0, 0);
     else
@@ -57,7 +55,7 @@ void Iphone_UrcCcwa(struct Iphone *h, char **line, int *status)
         GPhoneSrv_GetCalls(h->srv, &lines);
         if (lines[1].state == 7 && StarRec_PAL_strcmp(lines[1].text, ccwa->number) != 0) {
             GPhoneSrv_SetLineState(h->srv, 2, 0);
-            GPhoneSrv_SetLine(h->srv, 2, s_empty, 0, s_empty);
+            GPhoneSrv_SetLine(h->srv, 2, "", 0, "");
             GPhoneSrv_SyncLines(h->srv);
         }
         GPhoneSrv_SetLineState(h->srv, 2, 7);

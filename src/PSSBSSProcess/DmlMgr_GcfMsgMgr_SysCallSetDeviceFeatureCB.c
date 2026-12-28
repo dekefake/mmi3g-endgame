@@ -14,21 +14,12 @@ struct DmlMgr_featureCtx {
     char feature[32];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("FUN_08048134");
-int GCFStruct_AppendIdentFV(void *resp, const char *ident, const char *fmt, ...) __asm__("FUN_08047b84");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_AppendIdentFV(void *resp, const char *ident, const char *fmt, ...) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int DmlMgr_Common_SysCallResp(struct DmlMgr *m, void *resp, const char *name, const char *value) __asm__("FUN_0804bb1c");
-
-extern const char dml_ok[] __asm__("s_0823f644");
-extern const char dml_error[] __asm__("s_0823f650");
-extern const char id_result[] __asm__("s_0823f660");
-extern const char msg_appendFailed[] __asm__("s_0823f668");
-extern const char msg_sendFailed[] __asm__("s_0823f6c8");
-extern const char msg_respFailed[] __asm__("s_0823f730");
-extern const char msg_aborted[] __asm__("s_0823f790");
-extern const char msg_discarded[] __asm__("s_0823f7ec");
 
 void DmlMgr_GcfMsgMgr_SysCallSetDeviceFeatureCB(void *arg, int status) __asm__("FUN_08049c84");
 
@@ -37,7 +28,7 @@ void DmlMgr_GcfMsgMgr_SysCallSetDeviceFeatureCB(void *arg, int status)
     struct DmlMgr_featureCtx *ctx = arg;
     int ret = 0;
     struct DmlMgrDevice *dev = 0;
-    const char *result = dml_ok;
+    const char *result = "DML_MGR_OK";
 
     if (ctx == 0)
         return;
@@ -45,24 +36,29 @@ void DmlMgr_GcfMsgMgr_SysCallSetDeviceFeatureCB(void *arg, int status)
         if (status == 1) {
             ret = DmlMgrDeviceList_Get(ctx->m->devList, ctx->addr, &dev);
             if (ret != 0)
-                result = dml_error;
+                result = "DML_MGR_ERROR";
             else if (DmlMgrDeviceList_AddService(dev, ctx->feature) != 0)
-                result = dml_error;
-            if (GCFStruct_AppendIdentFV(ctx->req, id_result, result) != 0) {
+                result = "DML_MGR_ERROR";
+            if (GCFStruct_AppendIdentFV(ctx->req, "result", result) != 0) {
                 GCFStruct_FreeGCFStruct(ctx->req);
-                CDispatcher_SendError2Router(ctx->m->owner, msg_appendFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DmlMgr_GcfMsgMgr_SysCallSetDeviceFeatureCB(), function call GCFStruct_AppendIdentFV() failed");
             } else if (CDispatcher_SendGCFStruct2Router(ctx->m->owner, ctx->req) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DmlMgr_GcfMsgMgr_SysCallSetDeviceFeatureCB(), function call CDispatcher_SendGCFStruct2Router() failed");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            if (DmlMgr_Common_SysCallResp(ctx->m, ctx->req, id_result, dml_error) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (DmlMgr_Common_SysCallResp(ctx->m, ctx->req, "result", "DML_MGR_ERROR") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DmlMgr_GcfMsgMgr_SysCallSetDeviceFeatureCB(), function call DmlMgr_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DmlMgr_GcfMsgMgr_SysCallSetDeviceFeatureCB(), system call DmlMgr_SetDeviceFeature aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DmlMgr_GcfMsgMgr_SysCallSetDeviceFeatureCB(), system call DmlMgr_SetDeviceFeature discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

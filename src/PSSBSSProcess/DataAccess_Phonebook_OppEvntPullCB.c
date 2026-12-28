@@ -40,24 +40,11 @@ struct PB_OppEvnt {
     const char *name;
 };
 
-extern const char msg_noName[] __asm__("s_082d9084");
-extern const char msg_noOpp[] __asm__("s_082d90c8");
-extern const char msg_noObjName[] __asm__("s_082d9110");
-extern const char msg_notOpen[] __asm__("s_082d9158");
-extern const char ev_pullStart[] __asm__("s_082d9194");
-extern const char msg_readFailed[] __asm__("s_082d91ac");
-extern const char msg_infoFailed[] __asm__("s_082d9208");
-extern const char ev_pullComplete[] __asm__("s_082d9264");
-extern const char msg_dataFailed[] __asm__("s_082d9280");
-extern const char msg_entryFailed[] __asm__("s_082d92dc");
-extern const char msg_aborted[] __asm__("s_082d9334");
-extern const char msg_discarded[] __asm__("s_082d9394");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int DataAccess_BssServiceRead_SendCall(struct Phonebook *da, int codec, const char *pSysCallName) __asm__("FUN_080bad5c");
 int DataAccess_SendEvnt_OppInfo(struct Phonebook *m, int handle, int objType, const char *objectName,
                                 int length, unsigned int index) __asm__("FUN_080bb9f4");
@@ -77,63 +64,76 @@ void DataAccess_Phonebook_OppEvntPullCB(struct PB_OppEvnt *ctx, int status)
         return;
     if (ctx->m != 0) {
         if (ctx->name == 0)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_noName);
+            CDispatcher_SendError2Router(ctx->m->owner,
+                "DataAccess_Phonebook_OppEvntPullCB(): invalid Parameter [pEvntName]");
         else if (ctx->opp == 0)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_noOpp);
+            CDispatcher_SendError2Router(ctx->m->owner,
+                "DataAccess_Phonebook_OppEvntPullCB(): invalid Parameter [pOppObject]");
         else if (ctx->opp->name == 0)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_noObjName);
+            CDispatcher_SendError2Router(ctx->m->owner,
+                "DataAccess_Phonebook_OppEvntPullCB(): invalid Parameter [objectName]");
         else if (ctx->m->oppOpen != 1 || ctx->m->oppState != 3)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_notOpen);
+            CDispatcher_SendError2Router(ctx->m->owner, "DataAccess_Phonebook_OppEvntPullCB(): OPP-Service not open");
         else if (status == 1) {
-            if ((r = StarRec_PAL_strcmp(ev_pullStart, ctx->name)) == 0) {
+            if ((r = StarRec_PAL_strcmp("VCARD_EV_OPP_PULLSTART", ctx->name)) == 0) {
                 ctx->opp->state = status;
                 ctx->m->rxCount = r;
                 ctx->m->rxSize = r;
                 ctx->opp->count = r;
                 if (ctx->opp->done == 1 && ctx->opp->pending == 0 && ctx->opp->busy == 0) {
                     if (DataAccess_BssServiceRead_SendCall(ctx->m, ctx->m->codec, ctx->m->readName) != 0)
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_readFailed);
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_Phonebook_OppEvntPullCB(), DataAccess_BssServiceRead_SendCall(OppRead) failed.");
                     else
                         ctx->opp->busy = status;
                 }
                 if (ctx->m->fbus == 0 && ctx->opp->name != 0) {
                     if (DataAccess_SendEvnt_OppInfo(ctx->m, ctx->m->handle, ctx->opp->objType, ctx->opp->name,
                                                     ctx->opp->length, ctx->m->rxCount) != 0)
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_infoFailed);
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_Phonebook_OppEvntPullCB(): function call DataAccess_SendEvnt_OppInfo() failed.");
                 }
                 ctx->m->phase = 12;
-            } else if ((r2 = StarRec_PAL_strcmp(ev_pullComplete, ctx->name)) == 0) {
+            } else if ((r2 = StarRec_PAL_strcmp("VCARD_EV_OPP_PULLCOMPLETE", ctx->name)) == 0) {
                 if (ctx->opp->state == 1) {
                     ctx->opp->state = r2;
                     if (ctx->opp->type == 0) {
                         if (ctx->m->fbus == 0) {
                             if (DataAccess_SendEvnt_OppData(ctx->m, 3, ctx->opp, ctx->opp->name,
                                                             StarRec_PAL_strlen(ctx->opp->name)) != 0)
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_dataFailed);
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DataAccess_Phonebook_OppEvntPullCB(): function call DataAccess_SendEvnt_OppData() failed.");
                         } else if (DataAccess_Handle_PBEntryEvent(ctx->m, 2, 0, ctx->m->rxCount, r2) != 0)
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_entryFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "sDataAccess_ProtocolCallback(), function call DataAccess_Handle_PBEntryEvent() failed");
                     } else if (ctx->opp->type == 1) {
                         if (ctx->m->fbus == 0) {
                             if (DataAccess_SendEvnt_OppData(ctx->m, 1, ctx->opp, ctx->opp->name,
                                                             StarRec_PAL_strlen(ctx->opp->name)) != 0)
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_dataFailed);
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DataAccess_Phonebook_OppEvntPullCB(): function call DataAccess_SendEvnt_OppData() failed.");
                         } else if (DataAccess_Handle_PBEntryEvent(ctx->m, 2, 0, ctx->m->rxCount, r2) != 0)
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_entryFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "sDataAccess_ProtocolCallback(), function call DataAccess_Handle_PBEntryEvent() failed");
                     } else {
                         if (ctx->m->fbus == 0) {
                             if (DataAccess_SendEvnt_OppData(ctx->m, 4, ctx->opp, ctx->opp->name,
                                                             StarRec_PAL_strlen(ctx->opp->name)) != 0)
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_dataFailed);
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DataAccess_Phonebook_OppEvntPullCB(): function call DataAccess_SendEvnt_OppData() failed.");
                         } else if (DataAccess_Handle_PBEntryEvent(ctx->m, 2, 0, ctx->m->rxCount, r2) != 0)
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_entryFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "sDataAccess_ProtocolCallback(), function call DataAccess_Handle_PBEntryEvent() failed");
                     }
                     ctx->m->phase = 11;
                 }
             }
         } else if (status == 2)
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_Phonebook_OppEvntPullCB(), event <DataAccess> DATA_ACCESS_EV_OPP_PUSHSTART  aborted.");
         else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_Phonebook_OppEvntPullCB(), event <DataAccess> DATA_ACCESS_EV_PULL_COMPLETE discarded.");
     }
     internStarRec_PAL_free(ctx);
 }

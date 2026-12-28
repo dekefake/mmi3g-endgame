@@ -3,6 +3,8 @@
 
 void *bt_os_getHandle(void) __asm__("FUN_081d5b58");
 
+void *bt_handle __asm__("d_083b6694") = 0;
+
 void *bt_os_getHandle(void)
 {
     if (bt_handle == 0 && StarRec_PAL_BT_Init() >= 0)

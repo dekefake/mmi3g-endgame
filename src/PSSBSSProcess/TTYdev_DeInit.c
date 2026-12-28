@@ -7,9 +7,9 @@ struct TTYdev {
 };
 
 int TTYdev_PhoneCtrlDeInit(void **p) __asm__("FUN_08160110");
-int SysCallMgr_DeInit(void **m) __asm__("FUN_08047008");
-int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("FUN_08048e1c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int SysCallMgr_DeInit(void **m) __asm__("SysCallMgr_DeInit");
+int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("StarRec_StrCodecMgrDeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int TTYdev_DeInit(struct TTYdev **pp) __asm__("FUN_0815f330");
 
 int TTYdev_DeInit(struct TTYdev **pp)

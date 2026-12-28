@@ -24,37 +24,19 @@ struct SysCallResp {
     char data[0x18];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
 int MPlayer_BssAvrcpResult_fromStr(const char *s, int *out) __asm__("FUN_081fd21c");
 int MPlayer_BssAvrcpReason_fromStr(const char *s, int *out) __asm__("FUN_081fd238");
 int sMediaPlayer_BssAvrcpSetEventDestination_callDataCompFunc(void *gcf, void *arg) __asm__("FUN_0822f12c");
 int sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(void *gcf, struct SetEventDestination_resp *resp) __asm__("FUN_0822f1b4");
 int MediaPlayer_BssAvrcpSetEventDestination_Call(struct MediaPlayer *mp) __asm__("FUN_0822f054");
-
-extern const char str_setEventDestination[] __asm__("s_08398f40");
-extern const char msg_initFailed[] __asm__("s_08398f60");
-extern const char msg_callFailed[] __asm__("s_08398fc8");
-extern const char msg_timeout[] __asm__("s_0839902c");
-extern const char msg_sendFailed[] __asm__("s_08399090");
-extern const char msg_composeBadGcf[] __asm__("s_083990e8");
-extern const char id_handle[] __asm__("s_08398b08");
-extern const char msg_handleFailed[] __asm__("s_0839914c");
-extern const char id_destination[] __asm__("s_083991b4");
-extern const char msg_destinationFailed[] __asm__("s_083991c0");
-extern const char msg_decompBadGcf[] __asm__("s_0839922c");
-extern const char id_result[] __asm__("s_08398d74");
-extern const char msg_resultFailed[] __asm__("s_08399290");
-extern const char msg_resultIdFailed[] __asm__("s_08399308");
-extern const char id_reason[] __asm__("s_08398e5c");
-extern const char msg_reasonFailed[] __asm__("s_08399384");
-extern const char msg_reasonIdFailed[] __asm__("s_083993f8");
 
 int MediaPlayer_BssAvrcpSetEventDestination_Call(struct MediaPlayer *mp)
 {
@@ -69,25 +51,29 @@ int MediaPlayer_BssAvrcpSetEventDestination_Call(struct MediaPlayer *mp)
         req.handle = mp->handle;
         resp.owner = mp->owner;
         resp.result = 1;
-        ret = SysCallMgr_InitSysCallRespData(&sc, mp->router, str_setEventDestination, &req,
+        ret = SysCallMgr_InitSysCallRespData(&sc, mp->router, "BSS_AVRCP_SetEventDestination", &req,
                                              sMediaPlayer_BssAvrcpSetEventDestination_callDataCompFunc, &resp,
                                              sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc);
         if (ret != 0)
-            CDispatcher_SendError2Router(mp->owner, msg_initFailed);
+            CDispatcher_SendError2Router(mp->owner,
+                "MediaPlayer_BssAvrcpSetEventDestination_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
         else {
             ret = SysCallMgr_Send(mp->sysCallMgr, &sc, 60);
             switch (ret) {
             case 0:
                 if (resp.result != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(mp->owner, msg_callFailed);
+                    CDispatcher_SendError2Router(mp->owner,
+                        "MediaPlayer_BssAvrcpSetEventDestination_Call(), system call BSS_AVRCP_SetEventDestination failed.");
                 }
                 break;
             case 4:
-                CDispatcher_SendError2Router(mp->owner, msg_timeout);
+                CDispatcher_SendError2Router(mp->owner,
+                    "MediaPlayer_BssAvrcpSetEventDestination_Call(), system call BSS_AVRCP_SetEventDestination timeout.");
                 break;
             default:
-                CDispatcher_SendError2Router(mp->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(mp->owner,
+                    "MediaPlayer_BssAvrcpSetEventDestination_Call(), function call SysCallMgr_Send() failed.");
             }
         }
     }
@@ -103,13 +89,16 @@ int sMediaPlayer_BssAvrcpSetEventDestination_callDataCompFunc(void *gcf, void *a
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(req->owner, msg_composeBadGcf);
-    } else if (GCFStruct_AppendIntFV(gcf, id_handle, req->handle) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaPlayer_BssAvrcpSetEventDestination_callDataCompFunc(), invalid Parameter \"pCallGCFStruct\".");
+    } else if (GCFStruct_AppendIntFV(gcf, "handle", req->handle) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_handleFailed);
-    } else if (GCFStruct_AppendStringFV(gcf, id_destination, req->destination) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaPlayer_BssAvrcpSetEventDestination_callDataCompFunc(), GCFStruct_AppendStringFV(handle) failed.");
+    } else if (GCFStruct_AppendStringFV(gcf, "destination", req->destination) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_destinationFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaPlayer_BssAvrcpSetEventDestination_callDataCompFunc(), GCFStruct_AppendStringFV(destination) failed.");
     }
     return ret;
 }
@@ -127,19 +116,24 @@ int sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(void *gcf, struc
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(resp->owner, msg_decompBadGcf);
-    } else if (GCFStruct_GetIdentifier(gcf, id_result, &ident) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(), function call GCFStruct_GetIdentifier(result) failed.");
     } else if (MPlayer_BssAvrcpResult_fromStr(ident, &resp->result) == 1) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultIdFailed);
-    } else if (GCFStruct_GetString(gcf, id_reason, &reason) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(), function call MediaPlayer_GetBssAvrcpResultString() failed.");
+    } else if (GCFStruct_GetString(gcf, "reason", &reason) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_reasonFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(), function call GCFStruct_GetString(reason) failed.");
     } else if (MPlayer_BssAvrcpReason_fromStr(reason, &resp->reason) == 1) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_reasonIdFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(), function call MediaPlayer_GetBssAvrcpReasonString() failed.");
     }
     asm volatile ("" : : "r" (busy));
     return ret;

@@ -13,7 +13,7 @@ struct SermuxLink {
     unsigned int txlen;
 };
 
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int Sermux_FlushCtrl(struct SermuxLink *l, void *dst, unsigned int *plen) __asm__("FUN_0815ddd8");
 int SermuxRing_ReadFrame(struct SermuxRing *r, unsigned char *buf, unsigned int *plen) __asm__("FUN_0815e350");
 

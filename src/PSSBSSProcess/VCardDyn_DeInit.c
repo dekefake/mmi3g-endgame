@@ -14,23 +14,16 @@ struct VCardDyn {
     void *buffer;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int SysCallMgr_AbortAll(void *m) __asm__("FUN_080490d8");
-int SysCallMgr_DeInit(void **m) __asm__("FUN_08047008");
-int EventMgr_DeInit(void **m) __asm__("FUN_080488a4");
-int GCFMsgMgr_DiscardAll(void *m) __asm__("FUN_08046ae4");
-int GCFMsgMgr_DeInit(void **m) __asm__("FUN_08046d68");
-int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("FUN_08048e1c");
-int MsgQueue_DeInit(void **queue) __asm__("FUN_08047900");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-
-extern const char msg_abortAll[] __asm__("s_082b39c4");
-extern const char msg_sysCallMgr[] __asm__("s_082b3a04");
-extern const char msg_eventMgr[] __asm__("s_082b3a3c");
-extern const char msg_gcfMsgMgr[] __asm__("s_082b3a78");
-extern const char msg_msgQueue[] __asm__("s_082b3ab4");
-extern const char msg_strArray[] __asm__("s_082b3af0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int SysCallMgr_AbortAll(void *m) __asm__("SysCallMgr_AbortAll");
+int SysCallMgr_DeInit(void **m) __asm__("SysCallMgr_DeInit");
+int EventMgr_DeInit(void **m) __asm__("EventMgr_DeInit");
+int GCFMsgMgr_DiscardAll(void *m) __asm__("GCFMsgMgr_DiscardAll");
+int GCFMsgMgr_DeInit(void **m) __asm__("GCFMsgMgr_DeInit");
+int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("StarRec_StrCodecMgrDeInit");
+int MsgQueue_DeInit(void **queue) __asm__("MsgQueue_DeInit");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int VCardDyn_DeInit(struct VCardDyn **pp) __asm__("FUN_0809adc4");
 
@@ -47,33 +40,34 @@ int VCardDyn_DeInit(struct VCardDyn **pp)
         if (c->sysCallMgr != 0) {
             if (SysCallMgr_AbortAll(c->sysCallMgr) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_abortAll);
+                CDispatcher_SendError2Router(c->owner,
+                    "VCardDyn_DeInit(), function call SysCallMgr_AbortAll() failed.");
             }
             if (SysCallMgr_DeInit(&c->sysCallMgr) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_sysCallMgr);
+                CDispatcher_SendError2Router(c->owner, "VCardDyn_DeInit(), de-init system call manager failed");
             }
         }
         if (c->eventMgr != 0 && EventMgr_DeInit(&c->eventMgr) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_eventMgr);
+            CDispatcher_SendError2Router(c->owner, "VCardDyn_DeInit(), function call EventMgr_DeInit() failed.");
         }
         if (c->gcfMsgMgr != 0) {
             GCFMsgMgr_DiscardAll(c->gcfMsgMgr);
             if (GCFMsgMgr_DeInit(&c->gcfMsgMgr) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_gcfMsgMgr);
+                CDispatcher_SendError2Router(c->owner, "VCardDyn_DeInit(), function call GCFMsgMgr_DeInit() failed.");
             }
         }
         if (c->strCodecMgr != 0)
             StarRec_StrCodecMgrDeInit(&c->strCodecMgr);
         if (c->msgQueue != 0 && MsgQueue_DeInit(&c->msgQueue) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_msgQueue);
+            CDispatcher_SendError2Router(c->owner, "VCardDyn_DeInit(), function call MsgQueue_DeInit() failed.");
         }
         if (c->strArray != 0 && GCFStrArray_DeInit(&c->strArray) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_strArray);
+            CDispatcher_SendError2Router(c->owner, "VCardDyn_DeInit(), function call GCFStrArray_DeInit() failed.");
         }
         if (c->buffer != 0)
             internStarRec_PAL_free(c->buffer);

@@ -1,12 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int VCardDyn_GetDAFlowControlString(int state, const char **out) __asm__("FUN_080a0ac4");
-
-extern const char msg_invalid_param[] __asm__("s_082bb280");
-extern const char msg_toStr_failed[] __asm__("s_082bb2d4");
-extern const char key_fc_state[] __asm__("s_082bb330");
-extern const char msg_append_failed[] __asm__("s_082bb33c");
 
 struct VCardDynReq {
     void *owner;
@@ -29,13 +24,17 @@ int sVCardDyn_DAFlowControl_CallDataComposeFunc(void *pCallGCFStruct0, void *pDa
         ret = 2;
     else if (pCallGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pReq->owner, msg_invalid_param);
+        CDispatcher_SendError2Router(pReq->owner,
+            "sVCardDyn_DAFlowControl_CallDataComposeFunc(), invalid Parameter \"pCallGCFStruct\".");
     } else if (VCardDyn_GetDAFlowControlString(pReq->state, &str) == 1) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->owner, msg_toStr_failed);
-    } else if (({ int r_ = GCFStruct_AppendStringFV(pCallGCFStruct, key_fc_state, str); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
+        CDispatcher_SendError2Router(pReq->owner,
+            "sVCardDyn_DAFlowControl_CallDataComposeFunc(), VCardDyn_GetDAFlowControlString() failed.");
+    } else if (({ int r_ = GCFStruct_AppendStringFV(pCallGCFStruct, "fc_state",
+        str); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->owner, msg_append_failed);
+        CDispatcher_SendError2Router(pReq->owner,
+            "sVCardDyn_DAFlowControl_CallDataComposeFunc(), GCFStruct_AppendIdentFV(fc_state) failed.");
     }
     return ret;
 }

@@ -57,7 +57,7 @@ void bt_devNotifyAll(void) __asm__("FUN_081e07d4");
 void btmgr_writeSupervisionTimeout(struct btmgr_ev *e) __asm__("FUN_08200fc4");
 void btmgr_scoDefaultPktType(struct btmgr_ev *e) __asm__("FUN_082012ac");
 int btmgr_evToState(unsigned char ev, const unsigned char *addr) __asm__("FUN_08201170");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 
 void btmgr_onEvent(struct btmgr_ev *e) __asm__("FUN_082012dc");
 

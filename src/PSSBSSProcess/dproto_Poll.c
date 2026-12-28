@@ -50,7 +50,7 @@ struct dproto_ev {
     int f10;
 };
 
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 void dproto_Dispatch(struct dproto *h, struct dproto_ev *ev) __asm__("FUN_080ae6c6");
 int dproto_Call16a0(struct dproto *h, struct dproto_ev *ev) __asm__("FUN_080ae6e2");
 

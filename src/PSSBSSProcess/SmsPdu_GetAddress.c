@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct SmsPdu {
     unsigned int len;
     unsigned char buf[0xb0];
@@ -13,8 +13,8 @@ struct SmsAddress {
     unsigned char digits[10];
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 
 int SmsPdu_GetAddress(struct SmsPdu *pdu, struct SmsAddress *addr) __asm__("FUN_0815a0b4");
 int SmsPdu_GetDcs(struct SmsPdu *pdu, int *value) __asm__("FUN_0815a134");

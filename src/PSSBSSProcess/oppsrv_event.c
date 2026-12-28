@@ -20,8 +20,8 @@ struct oppsrv_peer {
     unsigned char *link;
 };
 
-void *internStarRec_PAL_malloc(unsigned int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void *internStarRec_PAL_malloc(unsigned int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int bt_utf16ToUtf8Buf(const unsigned char *in, unsigned int inlen, char *out, unsigned int len) __asm__("FUN_08212a3c");
 int obapp_setTarget(struct oppsrv *p, void *target) __asm__("FUN_08223610");
 int obapp_ctl(struct oppsrv *p, struct oppsrv_peer *arg) __asm__("FUN_082236dc");

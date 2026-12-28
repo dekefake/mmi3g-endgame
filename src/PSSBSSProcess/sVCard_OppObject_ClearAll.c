@@ -17,16 +17,13 @@ struct VCard {
     struct OppQueue opp;
 };
 
-extern const char msg_wait[] __asm__("s_08242ed8");
-extern const char msg_signal[] __asm__("s_08242f24");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
-int StarRec_LL_getLast(void *list, void *item) __asm__("FUN_080488dc");
-int StarRec_LL_removeLast(void *list) __asm__("FUN_08047d98");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_LL_getLast(void *list, void *item) __asm__("StarRec_LL_getLast");
+int StarRec_LL_removeLast(void *list) __asm__("StarRec_LL_removeLast");
 int RingBuf_Destroy(struct RingBuf **pp) __asm__("FUN_08051a00");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
 
 int sVCard_OppObject_ClearAll(struct VCard *vc) __asm__("FUN_0804d084");
 
@@ -41,7 +38,8 @@ int sVCard_OppObject_ClearAll(struct VCard *vc)
         ret = 5;
     else if ((r = StarRec_PAL_MutexWait((q = &vc->opp)->mutex)) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(vc->owner, msg_wait);
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCard_OppObject_ClearAll(), function call StarRec_PAL_MutexWait() failed.");
     } else {
         __asm__ ("" : : "r" (q));
         for (;;) {
@@ -59,7 +57,8 @@ int sVCard_OppObject_ClearAll(struct VCard *vc)
         }
         if (StarRec_PAL_MutexSignal(vc->opp.mutex) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(vc->owner, msg_signal);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCard_OppObject_ClearAll(), function call StarRec_PAL_MutexSignal() failed.");
         }
     }
     return ret;

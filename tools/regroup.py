@@ -126,6 +126,11 @@ def parse(path, source, tag, known):
     return items
 
 
+def content(lines):
+    m = re.fullmatch(r'\t\.string\t""\n\t\.(?:zero|space)\t(\d+)', "\n".join(lines))
+    return "zeros" if m and int(m.group(1)) not in (1, 3, 7) else tuple(lines)
+
+
 class Object:
     def __init__(self, own):
         self.sections = {k: [] for k in ("text", "rodata", "data", "bss", "ctors", "dtors")}
@@ -134,7 +139,7 @@ class Object:
     def literals(self, names, items, perm, again=()):
         new = []
         for n in names:
-            body = tuple(items[n].lines)
+            body = content(items[n].lines)
             if body in self.strings and n not in again:
                 self.names[n] = self.strings[body]
             elif n not in self.names:
@@ -238,7 +243,7 @@ def main():
             it = items[p[0]]
             if "shared" in p:
                 p.remove("shared")
-                objects[-1].strings[tuple(it.lines)] = it.name
+                objects[-1].strings[content(it.lines)] = it.name
             again = set()
             for n in copies.get(it.name, ()):
                 old, it.literals[n] = it.literals[n], it.literals[n] + "_again"

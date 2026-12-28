@@ -13,10 +13,8 @@ struct AppleIphone {
     int retries;
 };
 
-extern const char s_08359c08[] __asm__("s_08359c08");
-
 int GPhoneTask_GetCurrent(void *l, struct GPhoneJob **out) __asm__("FUN_08163820");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GPhoneFlags_SetBit(unsigned char *f, unsigned int n, int v) __asm__("FUN_081674ac");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneJob_Finish(struct GPhoneJob *j, int result, unsigned int delay) __asm__("FUN_08167340");
@@ -31,7 +29,7 @@ void AppleIphone_UrcError(struct AppleIphone *d, char **line, int *status)
     d->f9c = 0;
     GPhoneTask_GetCurrent(d->task, &cur);
     if (cur != 0) {
-        if (StarRec_PAL_strcmp(cur->cmd, s_08359c08) == 0)
+        if (StarRec_PAL_strcmp(cur->cmd, "AT+BTRH?\r") == 0)
             GPhoneFlags_SetBit(d->flags, 23, 0);
         if (GPhoneJob_GetState(d->job2) == 3)
             delay = 3000;

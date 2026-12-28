@@ -4,15 +4,8 @@ struct PhoneEvent {
     int value;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int sPhone_AppendEvSimState(void *gcf, struct PhoneEvent *ev) __asm__("FUN_08137824");
-
-extern const char sim_undefined[] __asm__("s_08324b24");
-extern const char sim_noSim[] __asm__("s_08326658");
-extern const char sim_inserted[] __asm__("s_08326670");
-extern const char sim_error[] __asm__("s_08326688");
-extern const char sim_ready[] __asm__("s_083266a0");
-extern const char id_simState[] __asm__("s_08321600");
 
 int sPhone_AppendEvSimState(void *gcf, struct PhoneEvent *ev)
 {
@@ -26,24 +19,24 @@ int sPhone_AppendEvSimState(void *gcf, struct PhoneEvent *ev)
     else {
         switch (ev->value) {
         case 1:
-            v = sim_noSim;
+            v = "PHONE_SIMSTATE_NO_SIM";
             break;
         case 2:
-            v = sim_inserted;
+            v = "PHONE_SIMSTATE_INSERTED";
             break;
         case 4:
-            v = sim_error;
+            v = "PHONE_SIMSTATE_ERROR";
             break;
         case 3:
-            v = sim_ready;
+            v = "PHONE_SIMSTATE_READY";
             break;
         case 5:
-            v = sim_ready;
+            v = "PHONE_SIMSTATE_READY";
             break;
         default:
-            v = sim_undefined;
+            v = "PHONE_SIMSTATE_UNDEFINED";
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_simState, v) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "sim_state", v) != 0)
             ret = 1;
     }
     return ret;

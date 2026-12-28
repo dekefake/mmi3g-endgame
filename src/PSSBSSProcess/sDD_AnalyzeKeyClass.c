@@ -11,38 +11,20 @@ struct DD_recData {
     void *values;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("FUN_08047334");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-int GCFStrArray_AddByInteger(void *a, int v) __asm__("FUN_08048a48");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("GCFStrArray_Get");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
+int GCFStrArray_AddByInteger(void *a, int v) __asm__("GCFStrArray_AddByInteger");
 int VCardClass_fromStr(const char *s, int *out) __asm__("FUN_08089d68");
 int ObjectAccessCore_OICmplx_GetCount(void *db, int objectId, int cmplxTypeId, int *count) __asm__("FUN_08077100");
 int ObjectAccessCore_OICmplx_GetIDs(void *db, int objectId, int cmplxTypeId, int **ids, int *count)
     __asm__("FUN_0807766c");
 int ObjectAccessCore_OICmplx_Add(void *db, int id, int type, void *values, int *objectId) __asm__("FUN_08077254");
 int ObjectAccessCore_OICmplx_SetFields(void *db, int item, int type, void *names, void *values) __asm__("FUN_08077ecc");
-
-extern const char str_empty[] __asm__("d_082a2ab9+3");
-extern const char key_classEnum[] __asm__("s_082a409c");
-extern const char msg_badRecData[] __asm__("s_082a3d14");
-extern const char msg_badObjectID[] __asm__("s_082a3d4c");
-extern const char msg_numFailed[] __asm__("s_082a3d84");
-extern const char msg_badNum[] __asm__("s_082a3dd0");
-extern const char msg_getFailed[] __asm__("s_082a3e0c");
-extern const char msg_classFailed[] __asm__("s_082a3e4c");
-extern const char msg_initFailed[] __asm__("s_082a3e98");
-extern const char msg_countFailed[] __asm__("s_082a3ee4");
-extern const char msg_tooMany[] __asm__("s_082a3f38");
-extern const char msg_oiAddFailed[] __asm__("s_082a3f6c");
-extern const char msg_getIDsFailed[] __asm__("s_082a3fc4");
-extern const char msg_oneID[] __asm__("s_082a401c");
-extern const char msg_initNamesFailed[] __asm__("s_082a4050");
-extern const char msg_addValuesFailed[] __asm__("s_082a40a8");
-extern const char msg_setFieldsFailed[] __asm__("s_082a40f4");
 
 int sDD_AnalyzeKeyClass(struct DeviceData *m, struct DD_recData *pRecData, int *pObjectID) __asm__("FUN_0808eb9c");
 
@@ -63,57 +45,67 @@ int sDD_AnalyzeKeyClass(struct DeviceData *m, struct DD_recData *pRecData, int *
         ret = 5;
     else if (pRecData == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_badRecData);
+        CDispatcher_SendError2Router(m->owner, "sDD_AnalyzeKeyClass(), invalid parameter \"pRecData\".");
     } else if (pObjectID == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_badObjectID);
+        CDispatcher_SendError2Router(m->owner, "sDD_AnalyzeKeyName(), invalid parameter \"pObjectID\".");
     } else {
         if (GCFStrArray_GetNumOfItems(pRecData->values, &num) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_numFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyClass(), function call GCFStrArray_GetNumOfItems() failed.");
         } else if (num != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_badNum);
+            CDispatcher_SendError2Router(m->owner, "sDD_AnalyzeKeyClass(), invalid number of values (CLASS).");
         } else if (GCFStrArray_Get(pRecData->values, 0, &value) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_getFailed);
+            CDispatcher_SendError2Router(m->owner, "sDD_AnalyzeKeyClass(), function call GCFStrArray_Get() failed.");
         } else if (VCardClass_fromStr(value, &classId) == 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_classFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyClass(), function call DD_GetVCardAdrCategoriesID() failed.");
         } else if (GCFStrArray_Init(&list) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_initFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyClass(), function call GCFStrArray_Init(pValueList) failed.");
         } else if (ObjectAccessCore_OICmplx_GetCount(m->core, *pObjectID, 1, &count) != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_countFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyClass(), function call ObjectAccessCore_OICmplx_GetCount() failed.");
         } else if (count > 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_tooMany);
+            CDispatcher_SendError2Router(m->owner, "sDD_AnalyzeKeyClass(), too many NAME_ITEM records.");
         } else if (count == 0) {
-            if (GCFStrArray_Add(list, str_empty) != 0 || GCFStrArray_Add(list, str_empty) != 0
-                || GCFStrArray_Add(list, str_empty) != 0 || GCFStrArray_Add(list, str_empty) != 0
+            if (GCFStrArray_Add(list, "") != 0 || GCFStrArray_Add(list, "") != 0
+                || GCFStrArray_Add(list, "") != 0 || GCFStrArray_Add(list, "") != 0
                 || GCFStrArray_AddByInteger(list, classId) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addValuesFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDD_AnalyzeKeyClass(), function call GCFStrArray_Add(pValueList) failed.");
             } else if (ObjectAccessCore_OICmplx_Add(m->core, *pObjectID, 1, list, &itemId) != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_oiAddFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDD_AnalyzeKeyClass(), function call ObjectAccessCore_OICmplx_Add(NAME_ITEM) failed.");
             }
         } else if (ObjectAccessCore_OICmplx_GetIDs(m->core, *pObjectID, 1, &ids, &idCount) != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_getIDsFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyClass(), function call ObjectAccessCore_OICmplx_GetIDs(NAME_ITEM) failed.");
         } else if (idCount != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_oneID);
+            CDispatcher_SendError2Router(m->owner, "sDD_AnalyzeKeyClass(), one object item ID expected.");
         } else if (GCFStrArray_Init(&names) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_initNamesFailed);
-        } else if (GCFStrArray_Add(names, key_classEnum) != 0 || GCFStrArray_AddByInteger(list, classId) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyClass(), function call GCFStrArray_Init(pNameList) failed.");
+        } else if (GCFStrArray_Add(names, "CLASS_ENUM") != 0 || GCFStrArray_AddByInteger(list, classId) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_addValuesFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyClass(), function call GCFStrArray_Add(pValueList) failed.");
         } else if (ObjectAccessCore_OICmplx_SetFields(m->core, *ids, 1, names, list) != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_setFieldsFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyClass(), function call ObjectAccessCore_OICmplx_SetFields(NAME_ITEM) failed.");
         }
         if (list != 0)
             GCFStrArray_DeInit(&list);

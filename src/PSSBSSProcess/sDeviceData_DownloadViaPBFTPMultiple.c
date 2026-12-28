@@ -31,14 +31,14 @@ struct DdMsg {
     int result;
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-int StarRec_PAL_MsgQueueReceive(void *q, struct DdMsg **msg) __asm__("FUN_08047adc");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+int StarRec_PAL_MsgQueueReceive(void *q, struct DdMsg **msg) __asm__("MsgQueue_ReceiveMsg");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
 int DeviceData_GetControlMode(struct DD *m) __asm__("FUN_0807ba30");
 int sDeviceData_DeleteMsgQueueData(struct DD *m, struct DdMsg **pp) __asm__("FUN_0807b8e4");
 int sDeviceData_ClearMsgQueue(struct DD *m) __asm__("FUN_0807b964");
@@ -62,28 +62,6 @@ int DeviceData_FromPhoneResult(int r) __asm__("FUN_08089c34");
 int DeviceData_DAReadPhoneBook_AsyncCall(struct DD *m, int type) __asm__("FUN_0808bb08");
 int DeviceData_InsertExtendedData(struct DD *m, void *entry, int type, int phone, int *inserted)
     __asm__("FUN_0808fe34");
-
-extern const char str_servicePbftp[] __asm__("s_082889e0");
-extern const char str_formatNone[] __asm__("s_0828cc78");
-extern const char msg_notOpen[] __asm__("s_0828e280");
-extern const char msg_breakMultiple[] __asm__("s_0828e2cc");
-extern const char msg_break[] __asm__("s_0828e310");
-extern const char msg_try[] __asm__("s_0828e34c");
-extern const char msg_unsupported[] __asm__("s_0828e380");
-extern const char msg_pbftpOpenFailed[] __asm__("s_0828e3e0");
-extern const char msg_pbftpConnectFailed[] __asm__("s_0828e430");
-extern const char msg_setEventDestFailed[] __asm__("s_0828e480");
-extern const char str_bssPbftp[] __asm__("s_0828e4d8");
-extern const char msg_daOpenFailed[] __asm__("s_0828e4e4");
-extern const char msg_selectModelFailed[] __asm__("s_0828e534");
-extern const char msg_daConnectFailed[] __asm__("s_0828e584");
-extern const char msg_readPhoneBookFailed[] __asm__("s_0828e5d8");
-extern const char msg_getStatusFailed[] __asm__("s_0828e630");
-extern const char fmt_timeoutIn[] __asm__("s_0828e67c");
-extern const char msg_timeout[] __asm__("s_0828e6a0");
-extern const char msg_receiveFailed[] __asm__("s_0828e6d8");
-extern const char msg_invalidEntry[] __asm__("s_0828e724");
-extern const char msg_retryDownload[] __asm__("s_0828e764");
 
 int sDeviceData_DownloadViaPBFTPMultiple(struct DD *m, int type, int phone) __asm__("FUN_080807f8");
 
@@ -143,11 +121,11 @@ static int sDeviceData_DownloadViaPBFTP(struct DD *const m, const int type, cons
             if (DeviceData_GetBreakDownload(m) == 1) {
                 ret = 6;
                 state = 18;
-                CDispatcher_SendError2Router(m->owner, msg_break);
+                CDispatcher_SendError2Router(m->owner, "sDeviceData_DownloadViaPBFTP(), break download signaled.");
             }
             switch (state) {
             case 1:
-                CDispatcher_SendInfo2Router(m->owner, msg_try);
+                CDispatcher_SendInfo2Router(m->owner, "Device Data Download: try to download via PBFTP...");
                 state = 2;
                 break;
             case 2:
@@ -160,7 +138,8 @@ static int sDeviceData_DownloadViaPBFTP(struct DD *const m, const int type, cons
             case 3:
                 state = 4;
                 if (m->pbftp.storage[type] == 0) {
-                    CDispatcher_SendInfo2Router(m->owner, msg_unsupported);
+                    CDispatcher_SendInfo2Router(m->owner,
+                        "sDeviceData_DownloadViaPBFTP(), PBFTP download of current storage is unsupported/blacklisted");
                     state = 0;
                     ret = 2;
                 }
@@ -168,7 +147,8 @@ static int sDeviceData_DownloadViaPBFTP(struct DD *const m, const int type, cons
             case 4:
                 if (DD_BssPBFTPOpen_Call(m, &handle) != 0) {
                     state = 0;
-                    CDispatcher_SendError2Router(m->owner, msg_pbftpOpenFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaPBFTP(), function call DD_BssPBFTPOpen_Call() failed.");
                 } else {
                     pbftpOpened = -1;
                     state = 5;
@@ -178,7 +158,8 @@ static int sDeviceData_DownloadViaPBFTP(struct DD *const m, const int type, cons
                 if (DD_BssPBFTPConnect_Call(m, handle, m->address) != 0) {
                     ret = 3;
                     state = 18;
-                    CDispatcher_SendInfo2Router(m->owner, msg_pbftpConnectFailed);
+                    CDispatcher_SendInfo2Router(m->owner,
+                        "sDeviceData_DownloadViaPBFTP(), function call DD_BssPBFTPConnect_Call() failed.");
                 } else {
                     m->flags |= 1;
                     state = 6;
@@ -189,14 +170,16 @@ static int sDeviceData_DownloadViaPBFTP(struct DD *const m, const int type, cons
                 state = 7;
                 if (DD_DASetEventDestination_Call(m) != 0) {
                     state = 18;
-                    CDispatcher_SendError2Router(m->owner, msg_setEventDestFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaPBFTP(), function call DD_DASetEventDestination_Call() failed.");
                 }
                 break;
             case 7:
                 state = 8;
-                if (DD_DAOpen_Call(m, str_bssPbftp, handle, str_servicePbftp, str_formatNone) != 0) {
+                if (DD_DAOpen_Call(m, "BSS_PBFTP", handle, "DA_BTSERVICE_PBFTP", "PBAP_FORMAT_NONE") != 0) {
                     state = 18;
-                    CDispatcher_SendError2Router(m->owner, msg_daOpenFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaPBFTP(), function call DD_DataAccessOpen_Call() failed.");
                 }
                 break;
             case 8:
@@ -204,13 +187,15 @@ static int sDeviceData_DownloadViaPBFTP(struct DD *const m, const int type, cons
                 if (DD_DASelectModel_Call(m, m->phoneModelData) != 0) {
                     ret = 3;
                     state = 18;
-                    CDispatcher_SendError2Router(m->owner, msg_selectModelFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaPBFTP(), function call DD_DASelectModel_Call() failed.");
                 }
                 break;
             case 9:
                 if (DD_DAConnect_Call(m) != 0) {
                     state = 18;
-                    CDispatcher_SendError2Router(m->owner, msg_daConnectFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaPBFTP(), function call DD_DataAccessConnect_Call() failed.");
                 } else {
                     daConnected = -1;
                     state = 10;
@@ -219,7 +204,8 @@ static int sDeviceData_DownloadViaPBFTP(struct DD *const m, const int type, cons
             case 10:
                 if (DeviceData_DAReadPhoneBook_AsyncCall(m, type) != 0) {
                     state = 18;
-                    CDispatcher_SendError2Router(m->owner, msg_readPhoneBookFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaPBFTP(), function call DeviceData_DAReadPhoneBook_Call() failed.");
                 } else {
                     state = 11;
                     reading = -1;
@@ -232,7 +218,8 @@ static int sDeviceData_DownloadViaPBFTP(struct DD *const m, const int type, cons
             case 13:
                 if (MsgQueue_GetStatus(m->msgQueue, &st) != 0) {
                     state = 18;
-                    CDispatcher_SendError2Router(m->owner, msg_getStatusFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaPBFTP(), function call MsgQueue_GetStatus() failed.");
                 } else {
                     state = 14;
                     if (st.count > 0) {
@@ -246,12 +233,12 @@ static int sDeviceData_DownloadViaPBFTP(struct DD *const m, const int type, cons
                 StarRec_PAL_msleep(200);
                 if (--timeout != 0) {
                     if (timeout * 200 % 1000 == 0) {
-                        StarRec_PAL_sprintf(text, fmt_timeoutIn, timeout * 200 / 1000);
+                        StarRec_PAL_sprintf(text, "PBFTP download timeout in %u sec.", timeout * 200 / 1000);
                         CDispatcher_SendInfo2Router(m->owner, text);
                     }
                     state = 13;
                 } else {
-                    CDispatcher_SendError2Router(m->owner, msg_timeout);
+                    CDispatcher_SendError2Router(m->owner, "sDeviceData_DownloadViaPBFTP(), PBFTP download timeout.");
                     state = 18;
                     ret = 11;
                 }
@@ -261,11 +248,13 @@ static int sDeviceData_DownloadViaPBFTP(struct DD *const m, const int type, cons
                 if (StarRec_PAL_MsgQueueReceive(m->msgQueue, &msg) != 0) {
                     ret = 5;
                     state = 18;
-                    CDispatcher_SendError2Router(m->owner, msg_receiveFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaPBFTP(), function call MsgQueue_ReceiveMsg() failed.");
                 } else if (msg == 0) {
                     ret = 5;
                     state = 18;
-                    CDispatcher_SendError2Router(m->owner, msg_invalidEntry);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaPBFTP(), invalid message queue entry.");
                 } else {
                     switch (msg->type) {
                     case 1:
@@ -363,11 +352,13 @@ int sDeviceData_DownloadViaPBFTPMultiple(struct DD *const m, const int type, con
             if (DeviceData_GetControlMode(m) != 2) {
                 state = 3;
                 ret = 6;
-                CDispatcher_SendError2Router(m->owner, msg_notOpen);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_DownloadViaPBFTPMultiple(), Device Data is not in OPEN mode.");
             } else if (DeviceData_GetBreakDownload(m) == 1) {
                 ret = 6;
                 state = 3;
-                CDispatcher_SendError2Router(m->owner, msg_breakMultiple);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_DownloadViaPBFTPMultiple(), break download signaled.");
             } else {
                 switch (state) {
                 case 0:
@@ -382,7 +373,8 @@ int sDeviceData_DownloadViaPBFTPMultiple(struct DD *const m, const int type, con
                     if (retries++ < m->pbftpRetries) {
                         state = 2;
                         waits = 0;
-                        CDispatcher_SendInfo2Router(m->owner, msg_retryDownload);
+                        CDispatcher_SendInfo2Router(m->owner,
+                            "sDeviceData_DownloadViaPBFTPMultiple(), retry PBFTP download.");
                     }
                     break;
                 case 2:

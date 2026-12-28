@@ -25,15 +25,11 @@ struct BssBthsCtx {
     struct BssBthsInst *inst;
 };
 
-extern const char s_error[] __asm__("s_08375904");
-extern const char s_errorDefault[] __asm__("s_083777c8");
-extern const char msg_send[] __asm__("s_083777e0");
-
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 int BssBths_SendGCFResp(struct BssBths *self, void *gcf, const char *ident, const char *value) __asm__("FUN_081c0cdc");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void BssBths_WT_CB_ChangeMode(struct BssBthsCtx *ctx) __asm__("FUN_081c341c");
 
@@ -53,9 +49,10 @@ void BssBths_WT_CB_ChangeMode(struct BssBthsCtx *ctx)
         slots = self->slots;
         io = slots[id - 1].io;
         if (io_write(io, inst->modeBuf, 0) != 1) {
-            if (BssBths_SendGCFResp(self, inst->modeResp, s_error, s_errorDefault) != 0) {
+            if (BssBths_SendGCFResp(self, inst->modeResp, "error", "BSS_BTHS_ERROR_DEFAULT") != 0) {
                 fail = 1;
-                CDispatcher_SendError2Router(self->owner, msg_send);
+                CDispatcher_SendError2Router(self->owner,
+                    "BssBths__WT_CB_ChangeMode(): BssBths__SendGCFResp() failed.");
             }
             if (fail)
                 GCFStruct_FreeGCFStruct(inst->modeResp);

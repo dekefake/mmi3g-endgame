@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "obcli.h"
 
 void obcli_l2Event(struct obcli *c, unsigned char *ev) __asm__("FUN_08225ee8");

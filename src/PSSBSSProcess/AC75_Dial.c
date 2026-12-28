@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-strict-aliasing -fno-delete-null-pointer-checks */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-strict-aliasing -fno-delete-null-pointer-checks -fno-builtin */
 struct GPhoneSrvType {
     char pad0[0x8];
     int f8;
@@ -63,35 +63,9 @@ struct AC75DbgMsg {
     int f2e0;
 };
 
-extern char s_atd[] __asm__("s_083558ac");
-extern char s_atdl[] __asm__("s_08355aec");
-extern char s_cgsn[] __asm__("s_083558b4");
-extern char s_clirq[] __asm__("s_083558c0");
-extern char s_clir1[] __asm__("s_083558cc");
-extern char s_clir2[] __asm__("s_083558d8");
-extern char s_colpq[] __asm__("s_083558e4");
-extern char s_dbg0[] __asm__("s_083558f0");
-extern char s_dbg0Fmt[] __asm__("s_083558f4");
-extern char s_dbg00[] __asm__("s_08355928");
-extern char s_dbg00Fmt[] __asm__("s_0835592c");
-extern char s_dbg01[] __asm__("s_08355940");
-extern char s_dbg01Fmt[] __asm__("s_08355944");
-extern char s_dbg001[] __asm__("s_08355964");
-extern char s_dbg001Fmt[] __asm__("s_0835596c");
-extern char s_dbg002[] __asm__("s_083559a4");
-extern char s_dbg002Fmt[] __asm__("s_083559ac");
-extern char s_dbg1[] __asm__("s_083559d0");
-extern char s_dbg1Fmt[] __asm__("s_083559d4");
-extern char s_dbg2[] __asm__("s_08355a24");
-extern char s_dbg2Fmt[] __asm__("s_08355a28");
-extern char s_dbg3[] __asm__("s_08355a74");
-extern char s_dbg3Fmt[] __asm__("s_08355a78");
-extern char s_dbg4[] __asm__("s_08355aac");
-extern char s_dbg4Fmt[] __asm__("s_08355ab0");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GPhoneSrv_DetectSimType(struct GPhoneSrv *s) __asm__("FUN_0815c904");
 struct GPhoneSrvType *GPhoneSrv_GetType(struct GPhoneSrv *d) __asm__("FUN_0815b37a");
 int GPhoneSrv_SendData(struct GPhoneSrv *d, int type, void **data, int len) __asm__("FUN_0815b2d0");
@@ -114,23 +88,28 @@ static __inline__ void AC75_DbgCmd(struct AC75 *p, const char *code, unsigned in
         return;
     if (code == 0)
         return;
-    if (level != 0 && StarRec_PAL_strcmp(s_dbg0, code) == 0) {
+    if (level != 0 && StarRec_PAL_strcmp("0#", code) == 0) {
         p->swA[9] = 0;
         p->swB[9] = 0;
-        sprintf(text, s_dbg0Fmt, p->srv->name, p->srv->drvMajor, p->srv->drvMinor, p->srv->drvPatch,
+        sprintf(text, "%s\r\nDriver Version: (%d.%d.%d)\r\nSW Version: (%s.%s)", p->srv->name, p->srv->drvMajor,
+            p->srv->drvMinor, p->srv->drvPatch,
                 p->swA, p->swB);
-    } else if (level > 2 && StarRec_PAL_strcmp(s_dbg00, code) == 0) {
-        sprintf(text, s_dbg00Fmt, p->srv->name, p->temp);
-    } else if (level > 2 && StarRec_PAL_strcmp(s_dbg01, code) == 0) {
-        sprintf(text, s_dbg01Fmt, p->srv->name, p->srv->net == 1 ? '+' : '-', p->srv->net == 2 ? '+' : '-');
-    } else if (level > 3 && StarRec_PAL_strcmp(s_dbg001, code) == 0) {
-        sprintf(text, s_dbg001Fmt, p->srv->name, p->open ? '+' : '-', p->wait ? '+' : '-', p->vr ? '+' : '-',
+    } else if (level > 2 && StarRec_PAL_strcmp("00#", code) == 0) {
+        sprintf(text, "%s\r\nTemp.State(%d)", p->srv->name, p->temp);
+    } else if (level > 2 && StarRec_PAL_strcmp("01#", code) == 0) {
+        sprintf(text, "%s\r\nNetwork: GSM(%c) CDMA(%c)", p->srv->name, p->srv->net == 1 ? '+' : '-',
+            p->srv->net == 2 ? '+' : '-');
+    } else if (level > 3 && StarRec_PAL_strcmp("001#", code) == 0) {
+        sprintf(text, "%s\r\nStatus: I(%c) WCLCC(%c) WSSER(%c)\r\nT(%d,%d,%d,%d)", p->srv->name, p->open ? '+' : '-',
+            p->wait ? '+' : '-', p->vr ? '+' : '-',
                 p->t[0], p->t[1], p->t[2], p->t[3]);
-    } else if (level > 3 && StarRec_PAL_strcmp(s_dbg002, code) == 0) {
-        sprintf(text, s_dbg002Fmt, p->srv->name, p->req.id != 0 ? '+' : '-', p->req2.id != 0 ? '+' : '-',
+    } else if (level > 3 && StarRec_PAL_strcmp("002#", code) == 0) {
+        sprintf(text, "%s\r\nPendingCommand: (%c %c %c %c)", p->srv->name, p->req.id != 0 ? '+' : '-',
+            p->req2.id != 0 ? '+' : '-',
                 p->param != 0 ? '+' : '-', p->req3 != 0 ? '+' : '-');
-    } else if (level > 1 && StarRec_PAL_strcmp(s_dbg1, code) == 0) {
-        sprintf(text, s_dbg1Fmt, p->srv->name,
+    } else if (level > 1 && StarRec_PAL_strcmp("1#", code) == 0) {
+        sprintf(text, "%s\r\nBRSF:(%c)\r\n3W(%c) EC(%c) VR(%c) IB(%c)\r\nVT(%c) RJ(%c) CS(%c) CC(%c) ER(%c)",
+            p->srv->name,
                 GPhoneFlags_TestBit(p->features, 9) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 0) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 1) ? '+' : '-',
@@ -141,8 +120,8 @@ static __inline__ void AC75_DbgCmd(struct AC75 *p, const char *code, unsigned in
                 GPhoneFlags_TestBit(p->features, 6) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 7) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 8) ? '+' : '-');
-    } else if (level > 1 && StarRec_PAL_strcmp(s_dbg2, code) == 0) {
-        sprintf(text, s_dbg2Fmt, p->srv->name,
+    } else if (level > 1 && StarRec_PAL_strcmp("2#", code) == 0) {
+        sprintf(text, "%s\r\nCallControl: CLCC(%c) BTRH(%c) CIND(%c)\r\n(CHLD=%c,%c,%cX,%c,%cX,%c,%c)", p->srv->name,
                 GPhoneFlags_TestBit(p->features, 19) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 23) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 11) ? '+' : '-',
@@ -153,14 +132,14 @@ static __inline__ void AC75_DbgCmd(struct AC75 *p, const char *code, unsigned in
                 GPhoneFlags_TestBit(p->features, 18) ? '2' : '-',
                 GPhoneFlags_TestBit(p->features, 15) ? '3' : '-',
                 GPhoneFlags_TestBit(p->features, 16) ? '4' : '-');
-    } else if (level > 1 && StarRec_PAL_strcmp(s_dbg3, code) == 0) {
-        sprintf(text, s_dbg3Fmt, p->srv->name,
+    } else if (level > 1 && StarRec_PAL_strcmp("3#", code) == 0) {
+        sprintf(text, "%s\r\nATIndicators: CBC(%c) COPS(%c) CREG(%c) CSQ(%c)", p->srv->name,
                 GPhoneFlags_TestBit(p->features, 10) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 20) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 21) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 22) ? '+' : '-');
-    } else if (level > 1 && StarRec_PAL_strcmp(s_dbg4, code) == 0) {
-        sprintf(text, s_dbg4Fmt, p->srv->name,
+    } else if (level > 1 && StarRec_PAL_strcmp("4#", code) == 0) {
+        sprintf(text, "%s\r\nCharSet: GSM(%c) UCS2(%c) UTF8(%c) UTF_8(%c) 885915(%c)", p->srv->name,
                 GPhoneFlags_TestBit(p->features, 24) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 25) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 26) ? '+' : '-',
@@ -196,30 +175,30 @@ void AC75_Dial(struct AC75 *d, struct GPhoneReq *req)
         if (t->f8 != 0 && level == 0)
             d->ss.code = 0;
         else {
-            sprintf(d->cmd, s_atd, number);
+            sprintf(d->cmd, "ATD%s;\r", number);
             GPhoneSs_Parse(number, &d->ss);
             switch (d->ss.code) {
             case 3:
                 timeout = 120000;
                 break;
             case 2:
-                sprintf(d->cmd, s_cgsn);
+                sprintf(d->cmd, "AT+CGSN;\r");
                 break;
             case 10:
                 switch (d->ss.mode) {
                 case 2:
-                    sprintf(d->cmd, s_clirq);
+                    sprintf(d->cmd, "AT+CLIR?;\r");
                     break;
                 case 6:
-                    sprintf(d->cmd, s_clir1);
+                    sprintf(d->cmd, "AT+CLIR=1;\r");
                     break;
                 case 5:
-                    sprintf(d->cmd, s_clir2);
+                    sprintf(d->cmd, "AT+CLIR=2;\r");
                     break;
                 }
                 break;
             case 12:
-                sprintf(d->cmd, s_colpq);
+                sprintf(d->cmd, "AT+COLP?;\r");
                 break;
             case 28:
                 d->ss.code = 1;
@@ -232,9 +211,9 @@ void AC75_Dial(struct AC75 *d, struct GPhoneReq *req)
             st = 2;
         AC75_SendParam(d, 26);
     } else if (number == 0)
-        sprintf(d->cmd, s_atdl);
+        sprintf(d->cmd, "ATDL;\r");
     else
-        sprintf(d->cmd, s_atd, number);
+        sprintf(d->cmd, "ATD%s;\r", number);
     switch (st) {
     case 0:
         ret = GPhoneJob_Start(d->job, d->cmd, 500, 0, timeout, AC75_HangupDone, d);

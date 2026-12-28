@@ -5,14 +5,10 @@ struct DCtrl {
     void *compList;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_LL_search(void *list, void *item, const void *key, void *cmp) __asm__("FUN_08047fe4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_LL_search(void *list, void *item, const void *key, void *cmp) __asm__("StarRec_LL_search");
 int sDCtrl_CompareVCardName(void *comp, const char *vCardName) __asm__("FUN_080b5b14");
 int DCtrl_GetCompDataPtrByVCardName(struct DCtrl *d, const char *vCardName, void **ppCompData) __asm__("FUN_080b5794");
-
-extern const char msg_badKey[] __asm__("s_082d44f4");
-extern const char msg_badOut[] __asm__("s_082d4538");
-extern const char msg_unknown[] __asm__("s_082d457c");
 
 int DCtrl_GetCompDataPtrByVCardName(struct DCtrl *d, const char *vCardName, void **ppCompData)
 {
@@ -21,11 +17,14 @@ int DCtrl_GetCompDataPtrByVCardName(struct DCtrl *d, const char *vCardName, void
 
     if (d != 0) {
         if (vCardName == 0)
-            CDispatcher_SendError2Router(d->owner, msg_badKey);
+            CDispatcher_SendError2Router(d->owner,
+                "DCtrl_GetCompDataPtrByVCardName(), invalid parameter\"vCardName\".");
         else if (ppCompData == 0)
-            CDispatcher_SendError2Router(d->owner, msg_badOut);
+            CDispatcher_SendError2Router(d->owner,
+                "DCtrl_GetCompDataPtrByVCardName(), invalid parameter\"ppCompData\".");
         else if (StarRec_LL_search(d->compList, &comp, vCardName, sDCtrl_CompareVCardName) != 0)
-            CDispatcher_SendError2Router(d->owner, msg_unknown);
+            CDispatcher_SendError2Router(d->owner,
+                "DCtrl_GetCompDataPtrByVCardName(), vCard name unknown (please check configuration).");
         else {
             ret = 0;
             *ppCompData = comp;

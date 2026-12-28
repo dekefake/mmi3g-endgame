@@ -14,9 +14,6 @@ struct MotV3Hfp {
     char ind[4];
 };
 
-extern char d_08358814[] __asm__("d_08358814");
-extern char d_08358818[] __asm__("d_08358814+4");
-
 int GPhoneInd_GetValue(void *ind, unsigned int n) __asm__("FUN_08167ae4");
 int GPhoneSrv_SetLineState(struct GPhoneSrv *s, unsigned int line, unsigned int state) __asm__("FUN_0815af64");
 int GPhoneSrv_GetCalls(struct GPhoneSrv *d, struct GPhoneSrvLine **out) __asm__("FUN_0815b9e2");
@@ -24,6 +21,8 @@ int GPhoneSrv_SetLine(struct GPhoneSrv *d, int idx, const char *number, unsigned
 int Timer_Start(void *timer, unsigned short ms) __asm__("FUN_08104e08");
 
 void MotV3Hfp_IndCallSetup(struct MotV3Hfp *h, unsigned int n, int a, int v) __asm__("FUN_0818e074");
+
+const char d_08358814[] __asm__("d_08358814") = "";
 
 void MotV3Hfp_IndCallSetup(struct MotV3Hfp *h, unsigned int n, int a, int v)
 {
@@ -39,7 +38,7 @@ void MotV3Hfp_IndCallSetup(struct MotV3Hfp *h, unsigned int n, int a, int v)
             GPhoneSrv_SetLineState(h->srv, 1, 5);
         GPhoneSrv_GetCalls(h->srv, &lines);
         if (lines[1].state != 0) {
-            GPhoneSrv_SetLine(h->srv, 1, d_08358818, 0, d_08358814);
+            GPhoneSrv_SetLine(h->srv, 1, "?", 0, d_08358814);
             GPhoneSrv_SetLineState(h->srv, 2, 0);
         }
         break;

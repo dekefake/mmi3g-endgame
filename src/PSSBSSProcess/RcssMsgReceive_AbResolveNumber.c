@@ -18,23 +18,12 @@ struct RcssAbNumName {
     char name[41];
 };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("FUN_080492d0");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int RcssMsgReceive_AbResolveNumber(struct RcssSrv *s, struct RcssMsgIn *msg) __asm__("FUN_0810dca8");
-
-extern const char id_abrnNumberList[] __asm__("s_082f6b90");
-extern const char id_abrnNameList[] __asm__("s_082f6c4c");
-extern const char msg_abrnInvalid[] __asm__("s_082fd974");
-extern const char msg_abrnNumberGet[] __asm__("s_082fd9a8");
-extern const char msg_abrnNameGet[] __asm__("s_082fd9f8");
-extern const char msg_abrnNumberCount[] __asm__("s_082fda48");
-extern const char msg_abrnNameCount[] __asm__("s_082fda9c");
-extern const char msg_abrnSize[] __asm__("s_082fdaf0");
-extern const char msg_abrnAlloc[] __asm__("s_082fdb3c");
-extern const char msg_abrnResp[] __asm__("s_082fdb80");
 
 int RcssMsgReceive_AbResolveNumber(struct RcssSrv *s, struct RcssMsgIn *msg)
 {
@@ -49,28 +38,34 @@ int RcssMsgReceive_AbResolveNumber(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_abrnInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_AbResolveNumber: Invalid message.");
         ok = 0;
     } else {
-        if (GCFStruct_GetNextFV4Name(msg->root, id_abrnNumberList, &numberL) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_abrnNumberGet);
+        if (GCFStruct_GetNextFV4Name(msg->root, "number_list", &numberL) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_AbResolveNumber: GCFStruct_GetNextFV4Name (AB_NUM_LIST) failed.");
             ok = 0;
-        } else if (GCFStruct_GetNextFV4Name(msg->root, id_abrnNameList, &nameL) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_abrnNameGet);
+        } else if (GCFStruct_GetNextFV4Name(msg->root, "name_list", &nameL) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_AbResolveNumber: GCFStruct_GetNextFV4Name (AB_NAME_LIST) failed.");
             ok = 0;
         } else if (GCFStruct_CountListElements(numberL, &nNumber) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_abrnNumberCount);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_AbResolveNumber: GCFStruct_CountListElements (pFVNumberList) failed.");
             ok = 0;
         } else if (GCFStruct_CountListElements(nameL, &nName) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_abrnNameCount);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_AbResolveNumber: GCFStruct_CountListElements (pFVNameList) failed.");
             ok = 0;
         } else if (nNumber != nName) {
-            CDispatcher_SendError2Router(s->owner, msg_abrnSize);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_AbResolveNumber: pFVNameList list sizes are not identical.");
             ok = 0;
         } else if (nNumber != 0) {
             list = internStarRec_PAL_calloc(nNumber, sizeof(*list));
             if (list == 0) {
-                CDispatcher_SendError2Router(s->owner, msg_abrnAlloc);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_AbResolveNumber: Can not allocate pNumberNameList");
                 ok = 0;
             } else {
                 numberL = numberL->value;
@@ -90,7 +85,8 @@ int RcssMsgReceive_AbResolveNumber(struct RcssSrv *s, struct RcssMsgIn *msg)
         if (ok != 0) {
             if (GRemote_onSendResp(s->grc, 187, list, nNumber) == 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_abrnResp);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_AbResolveNumber: GRemote_onSendResp (GREMOTE_CMD_AB_ResolveNumber) failed.");
                 ok = 0;
             }
         }

@@ -23,7 +23,7 @@ struct bt_hciOp {
 
 void bt_timerStop(struct bt_timer *t, int lock) __asm__("FUN_081e9984");
 struct bt_hciOp *FUN_081f2b64(void);
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 void bt_hciKick(void) __asm__("FUN_081ebc34");
 
 int bt_lnkReqCancel(struct bt_lnkReq *r) __asm__("FUN_081f0bd8");

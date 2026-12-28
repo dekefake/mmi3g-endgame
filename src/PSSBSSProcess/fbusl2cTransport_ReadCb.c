@@ -19,7 +19,7 @@ struct fbusl2cTransport {
     char queue[4];
 };
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 int MsgQ_Put(void *q, const void *msg) __asm__("FUN_08159514");
 unsigned int GPhoneTimer_Deadline(unsigned int ms) __asm__("FUN_0815cde4");
 

@@ -5,13 +5,8 @@ struct PCtrl {
     void *gcfMsgMgr;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFMsgMgr_AbortSysCall(void *mgr, int id) __asm__("FUN_08048d90");
-
-extern const char msg_noCall[] __asm__("s_083462d0");
-extern const char msg_badType[] __asm__("s_0834631c");
-extern const char msg_notFound[] __asm__("s_08346358");
-extern const char msg_abortFailed[] __asm__("s_083463a4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFMsgMgr_AbortSysCall(void *mgr, int id) __asm__("GCFMsgMgr_AbortSysCall");
 
 int sPCtrl_AbortSysCallCommonCallback(struct PCtrl *m, int *call) __asm__("FUN_0814b638");
 
@@ -24,18 +19,21 @@ int sPCtrl_AbortSysCallCommonCallback(struct PCtrl *m, int *call)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner,
+            "sPCtrl_AbortSysCallCommonCallback(), invalid parameter \"pCallGCFStruct\".");
     } else if (call[0] != 3) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sPCtrl_AbortSysCallCommonCallback(), invalid message type.");
     } else {
         r = GCFMsgMgr_AbortSysCall(m->gcfMsgMgr, call[2]);
         if (r != 0) {
             if (r == 5)
-                CDispatcher_SendError2Router(m->owner, msg_notFound);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPCtrl_AbortSysCallCommonCallback(), system call not found for aborting.");
             else {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_abortFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPCtrl_AbortSysCallCommonCallback(), function call GCFMsgMgr_AbortSysCall() failed.");
             }
         }
     }

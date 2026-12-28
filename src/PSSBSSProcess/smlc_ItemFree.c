@@ -24,7 +24,7 @@ struct smlc_itemObj {
     void *slot50;
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
 int DataAccess_SmlUserCallback3(void *id, void *user) __asm__("FUN_080d7670");
 

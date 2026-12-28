@@ -1,6 +1,5 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "fbusphonet.h"
-
 
 int FbusPhonet_SetState(struct FbusPhonet *p, unsigned char state)
 {

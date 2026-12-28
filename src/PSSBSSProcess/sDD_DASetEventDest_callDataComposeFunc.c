@@ -1,10 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-
-extern const char msg_invalid_param[] __asm__("s_08293040");
-extern const char key_value[] __asm__("s_08293090");
-extern const char msg_append_failed[] __asm__("s_0829309c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 
 struct DDReq {
     void *owner;
@@ -22,10 +18,12 @@ int sDD_DASetEventDest_callDataComposeFunc(void *pCallGCFStruct, void *pData)
         ret = 2;
     else if (pCallGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pReq->owner, msg_invalid_param);
-    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, key_value, pReq->value) != 0) {
+        CDispatcher_SendError2Router(pReq->owner,
+            "sDD_DASetEventDest_callDataComposeFunc(), invalid Parameter \"pCallGCFStruct\".");
+    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, "destination", pReq->value) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->owner, msg_append_failed);
+        CDispatcher_SendError2Router(pReq->owner,
+            "sDD_DASetEventDest_callDataComposeFunc(), GCFStruct_AppendStringFV(destination) failed.");
     }
     return ret;
 }

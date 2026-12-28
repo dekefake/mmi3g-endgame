@@ -33,43 +33,30 @@ struct DSEvent {
     unsigned short code;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
 int DataAccess_DeviceData_PDIPropertyEvent(struct DataAccess *m, void *data, int a, int b) __asm__("FUN_080bc214");
 int DataAccess_Phonebook_PDIPropertyEvent(struct DataAccess *m, void *data, int a, int b) __asm__("FUN_080bc34c");
 int DataAccess_SendGCFResp(struct DataAccess *c, void *gcf, const char *ident, const char *value) __asm__("FUN_08065c18");
-
-extern const char s_OK[] __asm__("s_082d5e94");
-extern const char s_SYSTEM_ERROR[] __asm__("s_082d5ebc");
-extern const char s_ABORTED[] __asm__("s_082d5fc0");
-extern const char key_result[] __asm__("s_082d5fd4");
-extern const char s_NOT_SUPPORTED[] __asm__("s_082d6158");
-extern const char msg_noInstance[] __asm__("s_082d7040");
-extern const char msg_badService[] __asm__("s_082d7080");
-extern const char msg_noSyncObject[] __asm__("s_082d70a4");
-extern const char fmt_event[] __asm__("s_082d70d0");
-extern const char msg_devDataFailed[] __asm__("s_082d7108");
-extern const char msg_pbFailed[] __asm__("s_082d7154");
-extern const char msg_respFailed[] __asm__("s_082d71a4");
 
 void dsCallback(struct DSEvent *evt, struct DataAccess *m) __asm__("FUN_080b85a4");
 
 void dsCallback(struct DSEvent *evt, struct DataAccess *m)
 {
     register int ret __asm__("r10") = 0;
-    const char *str = s_OK;
+    const char *str = "DA_RESULT_OK";
     char buf[100];
     unsigned int code;
 
     if (m != 0 && m->owner != 0) {
         if (m->state.opened != 1)
-            CDispatcher_SendError2Router(m->owner, msg_noInstance);
+            CDispatcher_SendError2Router(m->owner, "dsCallback(), invalid Call, no DataAccess Instance available .");
         else if (m->state.mode != 5)
-            CDispatcher_SendError2Router(m->owner, msg_badService);
+            CDispatcher_SendError2Router(m->owner, "dsCallback(), invalid BT-Service.");
         else if (m->sync == 0)
-            CDispatcher_SendError2Router(m->owner, msg_noSyncObject);
+            CDispatcher_SendError2Router(m->owner, "dsCallback(), invalid Ptr, pSyncMlObject .");
         else {
             if (evt->type == 1)
                 code = evt->code;
@@ -77,32 +64,34 @@ void dsCallback(struct DSEvent *evt, struct DataAccess *m)
                 code = 200;
             __asm__ ("" : "+r"(code));
             ret = 1;
-            StarRec_PAL_sprintf(buf, fmt_event, evt->type, code);
+            StarRec_PAL_sprintf(buf, "dsCallback(), handle event: type=[%02d] StatusCode=[%d]", evt->type, code);
             CDispatcher_SendInfo2Router(m->owner, buf);
             __asm__ ("" : "+r"(ret));
-            str = s_NOT_SUPPORTED;
+            str = "DA_RESULT_NOT_SUPPORTED";
             switch (evt->type) {
             case 0:
                 if (m->target == 1) {
                     if (DataAccess_DeviceData_PDIPropertyEvent(m, m->devData, 2, 38) != 0)
-                        CDispatcher_SendError2Router(m->owner, msg_devDataFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "dsCallback(), function call DataAccess_DeviceData_PDIPropertyEvent() failed");
                 } else if (m->pbEntry != 0) {
                     *m->pbEntry = 2;
                     if (DataAccess_Phonebook_PDIPropertyEvent(m, m->pbEntry, 2, 38) != 0)
-                        CDispatcher_SendError2Router(m->owner, msg_pbFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "dsCallback(), function call DataAccess_Phonebook_PDIPropertyEvent(END) failed");
                     StarRec_PAL_memset(m->pbEntry, 0, 0x794);
                 }
-                str = s_OK;
+                str = "DA_RESULT_OK";
                 ret = 1;
                 break;
             case 1:
                 break;
             case 2:
-                str = s_ABORTED;
+                str = "DA_RESULT_ABORTED";
                 ret = 1;
                 break;
             default:
-                str = s_SYSTEM_ERROR;
+                str = "DA_RESULT_SYSTEM_ERROR";
                 ret = 1;
                 break;
             }
@@ -110,8 +99,8 @@ void dsCallback(struct DSEvent *evt, struct DataAccess *m)
         }
     }
     if (ret == 1 && m->sync->pendingReq != 0) {
-        if (DataAccess_SendGCFResp(m, m->sync->pendingReq, key_result, str) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        if (DataAccess_SendGCFResp(m, m->sync->pendingReq, "result", str) != 0)
+            CDispatcher_SendError2Router(m->owner, "dsCallback(): function call DataAccess_SendGCFResp() failed.");
         else
             m->sync->pendingReq = 0;
         m->sync->pendingCmd = 0xff;

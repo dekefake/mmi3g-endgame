@@ -51,15 +51,13 @@ struct Psc {
     unsigned char ucs2;
 };
 
-extern const char empty[] __asm__("d_08357c2a+2");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 int GPhoneParse_Char(char **p, int *status, char c) __asm__("FUN_081639ac");
 int GPhoneParse_UInt(char **p, int *status, unsigned int *out, char c) __asm__("FUN_08163a84");
 int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163b5c");
-int FUN_08046bc4(const char *src, int len, char *dst, int max) __asm__("FUN_08046bc4");
-int FUN_080485cc(const char *src, int len, char *dst, int max) __asm__("FUN_080485cc");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int CSet_UCS2hex_To_UTF8(const char *src, int len, char *dst, int max);
+int iso8859_15_To_utf8(const char *src, int len, char *dst, int max);
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneTask_Restart(void *l, void *job) __asm__("FUN_081635b0");
 
 void Psc_UrcMpbr(struct Psc *d, char **p, int *status) __asm__("FUN_08184cd4");
@@ -69,11 +67,9 @@ void Psc_UrcMpbr(struct Psc *d, char **p, int *status)
     struct GPhoneReq *req = &d->req;
     struct PbArray *a = &d->req.pb;
     union PscParam *r = &d->param;
-    char text[0xa1];
+    char text[0xa1] = "";
     struct PbEntry *e;
 
-    text[0] = empty[0];
-    memset(text + 1, 0, sizeof text - 1);
     if (GPhoneParse_Char(p, status, '(') != 0) {
         if (d->job.state == 3 && req->code == 42) {
             GPhoneParse_UInt(p, status, &d->first, '-');
@@ -94,10 +90,10 @@ void Psc_UrcMpbr(struct Psc *d, char **p, int *status)
             GPhoneParse_UInt(p, status, &e->type, ',');
             GPhoneParse_QuotedString(p, status, text, sizeof text, 0);
             if (d->ucs2 & 1) {
-                if (FUN_08046bc4(text, -1, e->name, sizeof e->name) != 0)
+                if (CSet_UCS2hex_To_UTF8(text, -1, e->name, sizeof e->name) != 0)
                     *status = 2;
             } else {
-                if (FUN_080485cc(text, -1, e->name, sizeof e->name) != 0)
+                if (iso8859_15_To_utf8(text, -1, e->name, sizeof e->name) != 0)
                     *status = 2;
             }
             e->fd4 = 0;

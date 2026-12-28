@@ -16,15 +16,12 @@ struct MediaPlayer {
     char f10c[0x80];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-int GCFMsgMgr_AbortAll(void *mgr) __asm__("FUN_08046b54");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+int GCFMsgMgr_AbortAll(void *mgr) __asm__("GCFMsgMgr_AbortAll");
 int sMediaPlayer_SendConnectionState(struct MediaPlayer *mp) __asm__("FUN_0822f284");
 int sMediaPlayer_SendMediaState(struct MediaPlayer *mp) __asm__("FUN_0822f404");
 int sMediaPlayer_Close(struct MediaPlayer *mp) __asm__("FUN_0822e70c");
-
-extern const char msg_notOpened[] __asm__("s_08398404");
-extern const char msg_invalidState[] __asm__("s_08398444");
 
 int sMediaPlayer_Close(struct MediaPlayer *mp)
 {
@@ -39,7 +36,8 @@ int sMediaPlayer_Close(struct MediaPlayer *mp)
             if (mp->connected != 1) {
                 ret = 3;
                 state = 0;
-                CDispatcher_SendError2Router(mp->owner, msg_notOpened);
+                CDispatcher_SendError2Router(mp->owner,
+                    "sMediaPlayer_Close(), mediaPlayer service component not opened.");
             }
             break;
         case 2:
@@ -55,7 +53,7 @@ int sMediaPlayer_Close(struct MediaPlayer *mp)
             state = 0;
             break;
         default:
-            CDispatcher_SendError2Router(mp->owner, msg_invalidState);
+            CDispatcher_SendError2Router(mp->owner, "sMediaPlayer_Close(), invalid state.");
             state = 0;
         }
         done = state == 0;

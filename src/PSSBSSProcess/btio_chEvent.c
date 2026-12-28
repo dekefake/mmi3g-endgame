@@ -17,8 +17,6 @@ struct btio_chEv {
 
 typedef int (*btio_chHandler)(struct btio_dev *d, struct btio_chEv *e);
 
-extern btio_chHandler const btio_chTable[][3][2] __asm__("d_08390d74");
-
 void btio_lock(int h) __asm__("FUN_0820e670");
 void btio_unlock(int h) __asm__("FUN_0820e67e");
 void btio_chIdle(int h) __asm__("FUN_0820e68c");
@@ -30,6 +28,24 @@ int bt_chSendTest(void *c, unsigned char n) __asm__("FUN_081f401c");
 int bt_chFlowSet(void *c, void *arg, int later) __asm__("FUN_081f40ac");
 
 void btio_chEvent(unsigned char *ch, struct btio_chEv *e) __asm__("FUN_08226f2c");
+
+void btio_cbAccept() __asm__("FUN_0822678c");
+void btio_cbCtl() __asm__("FUN_0822679c");
+void btio_cbEvent2() __asm__("FUN_082273c8");
+void btio_cbEvent() __asm__("FUN_08227338");
+void btio_cbResume() __asm__("FUN_082267c0");
+void btio_cbResume2() __asm__("FUN_082267e8");
+void btio_cbAccept2() __asm__("FUN_08226810");
+void btio_cbOpen() __asm__("FUN_08226820");
+void btio_cbConn2() __asm__("FUN_082275cc");
+void btio_cbConn() __asm__("FUN_08227504");
+void btio_cbDisc2() __asm__("FUN_082272c4");
+void btio_cbDisc() __asm__("FUN_08227254");
+
+btio_chHandler const btio_chTable[][3][2] __asm__("d_08390d74") = {
+    { { btio_cbAccept, btio_cbCtl }, { btio_cbEvent2, btio_cbEvent }, { btio_cbResume, btio_cbResume2 } },
+    { { btio_cbAccept2, btio_cbOpen }, { btio_cbConn2, btio_cbConn }, { btio_cbDisc2, btio_cbDisc } },
+};
 
 static void btio_chHandle(struct btio_dev *d, struct btio_chEv *e)
 {

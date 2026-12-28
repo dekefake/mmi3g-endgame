@@ -30,17 +30,14 @@ struct Hfp10 {
     char ccwa[4];
 };
 
-extern const char hfp10_empty[] __asm__("d_083561fa+2");
-extern char s_empty[] __asm__("d_083561e3+1");
-
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-int FUN_08046bc4(char *in, int len, char *out, int max) __asm__("FUN_08046bc4");
-int gsm0_To_utf8() __asm__("FUN_08046e9c");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+int CSet_UCS2hex_To_UTF8(char *in, int len, char *out, int max);
+int gsm0_To_utf8() __asm__("gsm0_To_utf8");
 void FUN_081a28c0(void *c, char **p, int *status, int (*conv)(), struct HfpCcwa **ccwa, int a, int b) __asm__("FUN_081a28c0");
 void FUN_081a289c(void *c) __asm__("FUN_081a289c");
 int Ucs2Hex_IsAsciiHex(const char *s) __asm__("FUN_08163fa0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GPhoneSrv_GetCalls(struct GPhoneSrv *d, struct GPhoneSrvLine **out) __asm__("FUN_0815b9e2");
 int GPhoneSrv_SetLineState(struct GPhoneSrv *s, unsigned int line, unsigned int state) __asm__("FUN_0815af64");
 int GPhoneSrv_SetLine(struct GPhoneSrv *d, int idx, const char *number, unsigned int type, const char *name) __asm__("FUN_0815c270");
@@ -52,27 +49,25 @@ void Hfp10_UrcCcwa(struct Hfp10 *h, char **line, int *status) __asm__("FUN_08172
 
 void Hfp10_UrcCcwa(struct Hfp10 *h, char **line, int *status)
 {
-    char buf[0xa1];
     struct HfpCcwa *ccwa;
     struct GPhoneSrvLine *lines;
 
     ccwa = 0;
-    buf[0] = hfp10_empty[0];
-    memset(buf + 1, 0, sizeof(buf) - 1);
+    char buf[0xa1] = "";
     if (h->charset == 4)
-        FUN_081a28c0(h->ccwa, line, status, (int (*)())FUN_08046bc4, &ccwa, 0, 0);
+        FUN_081a28c0(h->ccwa, line, status, (int (*)())CSet_UCS2hex_To_UTF8, &ccwa, 0, 0);
     else if (h->charset == 11)
         FUN_081a28c0(h->ccwa, line, status, 0, &ccwa, 0, 0);
     else
         FUN_081a28c0(h->ccwa, line, status, gsm0_To_utf8, &ccwa, 0, 0);
     if (ccwa != 0) {
         if (h->charset == 4 && Ucs2Hex_IsAsciiHex(ccwa->number) != 0
-            && FUN_08046bc4(ccwa->number, -1, buf, 0xa1) == 0)
+            && CSet_UCS2hex_To_UTF8(ccwa->number, -1, buf, 0xa1) == 0)
             StarRec_PAL_strcpy(ccwa->number, buf);
         GPhoneSrv_GetCalls(h->srv, &lines);
         if (lines[1].state == 7 && StarRec_PAL_strcmp(lines[1].text, ccwa->number) != 0) {
             GPhoneSrv_SetLineState(h->srv, 2, 0);
-            GPhoneSrv_SetLine(h->srv, 2, s_empty, 0, s_empty);
+            GPhoneSrv_SetLine(h->srv, 2, "", 0, "");
             GPhoneSrv_SyncLines(h->srv);
         }
         GPhoneSrv_SetLineState(h->srv, 2, 7);

@@ -4,8 +4,6 @@ struct BssHspgwIoConfig {
     void *ctx;
 };
 
-extern const char s_devPath[] __asm__("s_0836ed34");
-
 void *io_open(const char *path, void *config) __asm__("FUN_081d8018");
 void BssHspgw_Callback(void *ctx) __asm__("FUN_081b8e08");
 
@@ -17,5 +15,5 @@ void *BssHspgw_IoOpen(void *ctx)
 
     cfg.callback = BssHspgw_Callback;
     cfg.ctx = ctx;
-    return io_open(s_devPath, &cfg);
+    return io_open("/dev/bt/hspgw", &cfg);
 }

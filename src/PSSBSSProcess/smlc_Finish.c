@@ -16,7 +16,7 @@ struct smlc_pend {
     void *data;
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 void smlc_ItemFree(void *item) __asm__("FUN_080d91e8");
 void wbxml_FreePkt(void *t, void *m) __asm__("FUN_080c716c");
 void wbxml_Close(void *t) __asm__("FUN_080c7218");

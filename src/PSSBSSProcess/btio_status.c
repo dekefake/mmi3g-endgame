@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btio.h"
 #include "obsrv.h"
 
@@ -15,7 +15,6 @@ int btio_status(int r)
     }
     return -1;
 }
-
 
 int obsrv_notify(struct obsrv *p)
 {

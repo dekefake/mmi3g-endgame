@@ -41,18 +41,16 @@ struct RemoteCtrl {
     struct RcssSwDl swdl;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadDeInit(void **thread) __asm__("FUN_08046a58");
-int StarRec_PAL_SemaDeInit(void **sema) __asm__("FUN_080480a8");
-int StarRec_PAL_MutexDeInit(void **mutex) __asm__("FUN_08046924");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadDeInit(void **thread) __asm__("StarRec_PAL_ThreadDeInit");
+int StarRec_PAL_SemaDeInit(void **sema) __asm__("StarRec_PAL_SemaDeInit");
+int StarRec_PAL_MutexDeInit(void **mutex) __asm__("StarRec_PAL_MutexDeInit");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int MsgQ_DeInit(void *q) __asm__("FUN_081594e0");
 int bths_dld_deinit(struct RcssSwDl *s) __asm__("FUN_081010d4");
 int RcssSwDl_Done(struct RemoteCtrl *rc) __asm__("FUN_0810006c");
-
-extern const char msg_swdlUninitialized[] __asm__("s_082eef50");
 
 int RcssSwDl_Done(struct RemoteCtrl *rc)
 {
@@ -62,7 +60,7 @@ int RcssSwDl_Done(struct RemoteCtrl *rc)
     if (rc == 0)
         return 0;
     if (rc->swdl.state == 0) {
-        CDispatcher_SendError2Router(rc->ctx->owner, msg_swdlUninitialized);
+        CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwDl_Done: SW download uninitialized.");
         return 0;
     }
     if (rc->swdl.state > 1) {

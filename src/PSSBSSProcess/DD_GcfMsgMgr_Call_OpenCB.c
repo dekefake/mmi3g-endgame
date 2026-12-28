@@ -40,20 +40,20 @@ struct DD_openCtx {
     char address[1];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-char *StarRec_PAL_strncat(char *dst, const char *src, int n) __asm__("FUN_0804840c");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-int GCFStrArray_RemoveAll(void *a) __asm__("FUN_080473dc");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+char *StarRec_PAL_strncat(char *dst, const char *src, int n) __asm__("StarRec_PAL_strncat");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
+int GCFStrArray_RemoveAll(void *a) __asm__("GCFStrArray_RemoveAll");
 int DeviceData_GetControlMode(struct DD *m) __asm__("FUN_0807ba30");
 int DeviceData_SetControlMode(struct DD *m, int mode) __asm__("FUN_0807ba70");
 int sDeviceData_CheckAvailability(struct DD *m, int btAvail, int devAvail, int simReady, int phoneAvail)
@@ -68,43 +68,6 @@ int DdResult_toStr(int result, const char **out) __asm__("FUN_08089b00");
 int Protocol_toStr(int v, const char **out) __asm__("FUN_08089d14");
 int DeviceData_Common_SysCallResp(struct DD *m, void *req, const char *ident, const char *value)
     __asm__("FUN_0808a3b8");
-
-extern const char str_systemError[] __asm__("s_082887bc");
-extern const char id_result[] __asm__("s_08288824");
-extern const char str_aborted[] __asm__("s_08288880");
-extern const char msg_version[] __asm__("s_0828c198");
-extern const char msg_badAssignedDevice[] __asm__("s_0828c200");
-extern const char msg_badAddress[] __asm__("s_0828c23c");
-extern const char msg_badService[] __asm__("s_0828c270");
-extern const char msg_notIdle[] __asm__("s_0828c2a4");
-extern const char msg_serviceOrder[] __asm__("s_0828c2f4");
-extern const char str_arrow[] __asm__("s_0828c31c");
-extern const char msg_initEventsFailed[] __asm__("s_0828c324");
-extern const char str_PHONE_EV_PHONEBOOK_ENTRY[] __asm__("s_0828c364");
-extern const char msg_addEntryFailed[] __asm__("s_0828c380");
-extern const char str_PHONE_EV_SIMSTATE[] __asm__("s_0828c3d4");
-extern const char msg_addSimStateFailed[] __asm__("s_0828c3e8");
-extern const char str_PHONE_EV_LOCKSTATE[] __asm__("s_0828c438");
-extern const char msg_addLockStateFailed[] __asm__("s_0828c44c");
-extern const char str_PHONE_EV_CALLLIST[] __asm__("s_0828c49c");
-extern const char msg_addCallListFailed[] __asm__("s_0828c4b0");
-extern const char str_PHONE_EV_SUPPSERVICE[] __asm__("s_0828c500");
-extern const char msg_addSuppServiceFailed[] __asm__("s_0828c518");
-extern const char str_NAD[] __asm__("s_0828c56c");
-extern const char msg_nadWithoutSim[] __asm__("s_0828c570");
-extern const char msg_removeAllFailed[] __asm__("s_0828c5b0");
-extern const char str_SIMSERVICE_EV_CONNECTED[] __asm__("s_0828c5f4");
-extern const char msg_addConnectedFailed[] __asm__("s_0828c60c");
-extern const char str_SIMSERVICE_EV_DISCONNECTED[] __asm__("s_0828c660");
-extern const char msg_addDisconnectedFailed[] __asm__("s_0828c67c");
-extern const char str_SIMSERVICE_EV_ERROR[] __asm__("s_0828c6d4");
-extern const char msg_addErrorFailed[] __asm__("s_0828c6e8");
-extern const char msg_checkAvailFailed[] __asm__("s_0828c738");
-extern const char msg_setOpenFailed[] __asm__("s_0828c784");
-extern const char msg_resultStringFailed[] __asm__("s_0828c7c4");
-extern const char msg_sysCallRespFailed[] __asm__("s_0828c814");
-extern const char msg_aborted[] __asm__("s_0828c868");
-extern const char msg_discarded[] __asm__("s_0828c8ac");
 
 void DD_GcfMsgMgr_Call_OpenCB(void *arg, int status) __asm__("FUN_0807eb84");
 
@@ -127,19 +90,20 @@ static int sDeviceData_Open(struct DD *const m, const char *pAssignedDevice, con
         ret = 5;
     else if (pAssignedDevice == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_badAssignedDevice);
+        CDispatcher_SendError2Router(m->owner, "sDeviceData_Open(), invalid parameter \"pAssignedDevice\".");
     } else if (pAddress == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_badAddress);
+        CDispatcher_SendError2Router(m->owner, "sDeviceData_Open(), invalid parameter \"pAddress\".");
     } else if (pService == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_badService);
+        CDispatcher_SendError2Router(m->owner, "sDeviceData_Open(), invalid parameter \"pService\".");
     } else {
         do {
             if (DeviceData_GetControlMode(m) != 0) {
                 state = 0;
                 ret = 3;
-                CDispatcher_SendError2Router(m->owner, msg_notIdle);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_Open(), Device Data is not in IDLE mode, can't open Device Data.");
             }
             switch (state) {
             case 1:
@@ -160,12 +124,12 @@ static int sDeviceData_Open(struct DD *const m, const char *pAssignedDevice, con
                 i = 0;
                 protocol = 0;
                 if (m != 0) {
-                    StarRec_PAL_sprintf(buf, msg_serviceOrder);
+                    StarRec_PAL_sprintf(buf, "Device Data preferred service order:  ");
                     for (; i < m->numProtocols; i++) {
                         if (Protocol_toStr(m->protocols[i], &protocol) == 0) {
                             StarRec_PAL_strncat(buf, protocol, 0x1ff - StarRec_PAL_strlen(buf));
                             if (i < m->numProtocols - 1)
-                                StarRec_PAL_strncat(buf, str_arrow, 0x1ff - StarRec_PAL_strlen(buf));
+                                StarRec_PAL_strncat(buf, " --> ", 0x1ff - StarRec_PAL_strlen(buf));
                         }
                     }
                     CDispatcher_SendInfo2Router(m->owner, buf);
@@ -174,30 +138,36 @@ static int sDeviceData_Open(struct DD *const m, const char *pAssignedDevice, con
                 if (GCFStrArray_Init(&pEvents) != 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_initEventsFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_Open(), function call GCFStrArray_Init(1) failed.");
                 }
                 break;
             case 2:
-                if (GCFStrArray_Add(pEvents, str_PHONE_EV_PHONEBOOK_ENTRY) != 0) {
+                if (GCFStrArray_Add(pEvents, "PHONE_EV_PHONEBOOK_ENTRY") != 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_addEntryFailed);
-                } else if (GCFStrArray_Add(pEvents, str_PHONE_EV_SIMSTATE) != 0) {
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_Open(), function call GCFStrArray_Add(PHONE_EV_PHONEBOOK_ENTRY) failed.");
+                } else if (GCFStrArray_Add(pEvents, "PHONE_EV_SIMSTATE") != 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_addSimStateFailed);
-                } else if (GCFStrArray_Add(pEvents, str_PHONE_EV_LOCKSTATE) != 0) {
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_Open(), function call GCFStrArray_Add( PHONE_EV_SIMSTATE) failed.");
+                } else if (GCFStrArray_Add(pEvents, "PHONE_EV_LOCKSTATE") != 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_addLockStateFailed);
-                } else if (GCFStrArray_Add(pEvents, str_PHONE_EV_CALLLIST) != 0) {
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_Open(), function call GCFStrArray_Add( PHONE_EV_LOCKSTATE) failed.");
+                } else if (GCFStrArray_Add(pEvents, "PHONE_EV_CALLLIST") != 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_addCallListFailed);
-                } else if (GCFStrArray_Add(pEvents, str_PHONE_EV_SUPPSERVICE) != 0) {
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_Open(), function call GCFStrArray_Add( PHONE_EV_CALLLIST) failed.");
+                } else if (GCFStrArray_Add(pEvents, "PHONE_EV_SUPPSERVICE") != 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_addSuppServiceFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_Open(), function call GCFStrArray_Add( PHONE_EV_SUPPSERVICE) failed.");
                 } else {
                     if (DD_PhoneRegisterEvents_Call(m, pAssignedDevice, pEvents) != 0) {
                         ret = 5;
@@ -207,29 +177,34 @@ static int sDeviceData_Open(struct DD *const m, const char *pAssignedDevice, con
                 }
                 break;
             case 3:
-                if (StarRec_PAL_strcmp(str_NAD, pService) == 0)
+                if (StarRec_PAL_strcmp("NAD", pService) == 0)
                     m->isNAD = 1;
                 if (m->isNAD == 0)
                     state = 6;
                 else if (StarRec_PAL_strlen(m->simServiceDevice) == 0) {
-                    CDispatcher_SendInfo2Router(m->owner, msg_nadWithoutSim);
+                    CDispatcher_SendInfo2Router(m->owner,
+                        "sDeviceData_Open(), NAD device used without SIM service device.");
                     state = 5;
                 } else if (GCFStrArray_RemoveAll(pEvents) != 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_removeAllFailed);
-                } else if (GCFStrArray_Add(pEvents, str_SIMSERVICE_EV_CONNECTED) != 0) {
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_Open(), function call GCFStrArray_RemoveAll() failed.");
+                } else if (GCFStrArray_Add(pEvents, "SIMSERVICE_EV_CONNECTED") != 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_addConnectedFailed);
-                } else if (GCFStrArray_Add(pEvents, str_SIMSERVICE_EV_DISCONNECTED) != 0) {
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_Open(), function call GCFStrArray_Add(SIMSERVICE_EV_CONNECTED) failed.");
+                } else if (GCFStrArray_Add(pEvents, "SIMSERVICE_EV_DISCONNECTED") != 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_addDisconnectedFailed);
-                } else if (GCFStrArray_Add(pEvents, str_SIMSERVICE_EV_ERROR) != 0) {
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_Open(), function call GCFStrArray_Add( SIMSERVICE_EV_DISCONNECTED) failed.");
+                } else if (GCFStrArray_Add(pEvents, "SIMSERVICE_EV_ERROR") != 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_addErrorFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_Open(), function call GCFStrArray_Add( SIMSERVICE_EV_ERROR) failed.");
                 } else {
                     if (DD_PhoneSimServiceRegisterEvents_Call(m, pEvents) != 0) {
                         ret = 5;
@@ -249,7 +224,8 @@ static int sDeviceData_Open(struct DD *const m, const char *pAssignedDevice, con
                 if (DD_PhoneGetLockStateV2_Call(m, pAssignedDevice, &lockState) == 0) {
                     if (sDeviceData_CheckAvailability(m, m->btAvailable, m->devAvailable, m->simReady,
                             lockState == 1) != 1)
-                        CDispatcher_SendError2Router(m->owner, msg_checkAvailFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_Open(), function call sDeviceData_CheckAvailability() failed.");
                     state = 4;
                 } else {
                     ret = 5;
@@ -261,7 +237,8 @@ static int sDeviceData_Open(struct DD *const m, const char *pAssignedDevice, con
                     if (simState == 3) {
                         if (sDeviceData_CheckAvailability(m, m->btAvailable, m->devAvailable, 1, m->lockState)
                             != 1)
-                            CDispatcher_SendError2Router(m->owner, msg_checkAvailFailed);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sDeviceData_Open(), function call sDeviceData_CheckAvailability() failed.");
                     }
                     state = 7;
                 } else {
@@ -272,7 +249,8 @@ static int sDeviceData_Open(struct DD *const m, const char *pAssignedDevice, con
             case 7:
                 if (DeviceData_SetControlMode(m, 2) != 1) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_setOpenFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_Open(), can't set Device Data control mode to OPEN.");
                 }
                 state = 0;
                 break;
@@ -290,28 +268,34 @@ static int sDeviceData_Open(struct DD *const m, const char *pAssignedDevice, con
 void DD_GcfMsgMgr_Call_OpenCB(void *arg, int status)
 {
     struct DD_openCtx *ctx = arg;
-    const char *result = str_systemError;
+    const char *result = "DD_RESULT_SYSTEM_ERROR";
 
     if (ctx == 0)
         return;
     if (ctx->m != 0) {
         if (status == 1) {
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_version);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "Device Data service component, //AudiMMI3G/Development/P001_CW0945/sw/dss, revision=2 date=2011-06-10");
             if (DdResult_toStr(sDeviceData_Open(ctx->m, ctx->assignedDevice, ctx->address, ctx->service),
                     &result) == 1)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_resultStringFailed);
-            if (DeviceData_Common_SysCallResp(ctx->m, ctx->req, id_result, result) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_sysCallRespFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DD_GcfMsgMgr_Call_OpenCB(), function call DD_DeviceDataResultString() failed.");
+            if (DeviceData_Common_SysCallResp(ctx->m, ctx->req, "result", result) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DD_GcfMsgMgr_Call_OpenCB(), function call DeviceData_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            if (DeviceData_Common_SysCallResp(ctx->m, ctx->req, id_result, str_aborted) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_sysCallRespFailed);
+            if (DeviceData_Common_SysCallResp(ctx->m, ctx->req, "result", "DD_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DD_GcfMsgMgr_Call_OpenCB(), function call DeviceData_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DD_GcfMsgMgr_Call_OpenCB(), system call <DeviceData>_Open aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DD_GcfMsgMgr_Call_OpenCB(), system call <DeviceData>_Open discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

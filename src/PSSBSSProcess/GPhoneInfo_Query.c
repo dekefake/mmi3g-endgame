@@ -20,13 +20,7 @@ struct GPhoneInfo {
     int len;
 };
 
-extern char s_ATCGSN[] __asm__("s_0835aac0");
-extern char s_ATCIMI[] __asm__("s_0835aacc");
-extern char s_ATCGMI[] __asm__("s_0835aad8");
-extern char s_ATCGMM[] __asm__("s_0835aae4");
-extern char s_ATCGMR[] __asm__("s_0835aaf0");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneSrv_Dispatch(void *d, struct GPhoneInfoReq *req, int status, int arg) __asm__("FUN_0815b850");
 void GPhoneInfo_Done(struct GPhoneInfo *i, unsigned int res) __asm__("FUN_081a5f24");
@@ -50,19 +44,19 @@ void GPhoneInfo_Query(struct GPhoneInfo *i, struct GPhoneInfoReq *req, void *job
     else
         switch (req->code) {
         case 45:
-            c = s_ATCGSN;
+            c = "AT+CGSN\r";
             break;
         case 46:
-            c = s_ATCIMI;
+            c = "AT+CIMI\r";
             break;
         case 48:
-            c = s_ATCGMI;
+            c = "AT+CGMI\r";
             break;
         case 49:
-            c = s_ATCGMM;
+            c = "AT+CGMM\r";
             break;
         case 51:
-            c = s_ATCGMR;
+            c = "AT+CGMR\r";
             break;
         }
     if (c != 0) {

@@ -9,7 +9,7 @@ struct GPhoneSrv {
     int strCSet;
 };
 
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 
 int GPhoneSrv_SetStrC(struct GPhoneSrv *d, const char *s) __asm__("FUN_0815ba40");
 int GPhoneSrv_SetStrB(struct GPhoneSrv *d, const char *s) __asm__("FUN_0815ba78");

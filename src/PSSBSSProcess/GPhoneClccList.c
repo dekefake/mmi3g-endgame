@@ -6,7 +6,7 @@ struct GPhoneClccList {
     char data[0x150 - 0x04];
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 int GPhoneClccList_DeInit(struct GPhoneClccList *l) __asm__("FUN_081a2510");
 void *GPhoneClccList_Get(struct GPhoneClccList *l) __asm__("FUN_081a2536");

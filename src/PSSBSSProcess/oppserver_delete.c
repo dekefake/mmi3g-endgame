@@ -3,6 +3,8 @@
 
 void oppserver_delete(struct oppserver *self) __asm__("FUN_081e27bc");
 
+int oppserver_busy __asm__("d_083b6ec0") = 0;
+
 void oppserver_delete(struct oppserver *self)
 {
     do {

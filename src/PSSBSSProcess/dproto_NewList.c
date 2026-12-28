@@ -11,7 +11,7 @@ struct dproto_list {
     int f32;
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
 
 int dproto_NewList(struct dproto_list **out) __asm__("FUN_080af31c");
 

@@ -35,17 +35,11 @@ struct RcssTextSms {
     void *text;
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
 int RcssMsgReceive_GetPduSmsFromGcf(struct RcssSrv *s, struct RcssMsgIn *msg, struct RcssSms **out) __asm__("FUN_08109b58");
 int RcssMsgReceive_GetTextSmsFromGcf(struct RcssSrv *s, struct RcssMsgIn *msg, struct RcssTextSms **out) __asm__("FUN_08109fd8");
 int RcssMsgReceive_SmsReadDetails(struct RcssSrv *s, struct RcssMsgIn *msg) __asm__("FUN_0810a964");
-
-extern const char id_rdPdu[] __asm__("s_082f8344");
-extern const char msg_rdInvalid[] __asm__("s_082f94f0");
-extern const char msg_rdPdu[] __asm__("s_082f9520");
-extern const char msg_rdNoSms[] __asm__("s_082f9578");
-extern const char msg_rdText[] __asm__("s_082f95ac");
 
 int RcssMsgReceive_SmsReadDetails(struct RcssSrv *s, struct RcssMsgIn *msg)
 {
@@ -55,12 +49,12 @@ int RcssMsgReceive_SmsReadDetails(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_rdInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_SmsReadDetails: Invalid message.");
         ok = 0;
     }
     if (ok == 0)
         return 0;
-    if (GCFStruct_GetNextFV4Name(msg->root, id_rdPdu, &pdu) == 0) {
+    if (GCFStruct_GetNextFV4Name(msg->root, "pdu_list", &pdu) == 0) {
         struct RcssSms *list = 0;
         int n = RcssMsgReceive_GetPduSmsFromGcf(s, msg, &list);
         unsigned int i;
@@ -69,7 +63,8 @@ int RcssMsgReceive_SmsReadDetails(struct RcssSrv *s, struct RcssMsgIn *msg)
             for (i = 0; i < n; i++) {
                 if (GRemote_onSendResp(s->grc, 0xb4, &list[i], 0) == 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_rdPdu);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgReceive_SmsReadDetails: GRemote_onSendResp (GREMOTE_CMD_SmsReadNewPdu) failed!");
                     ok = 0;
                     break;
                 }
@@ -83,13 +78,14 @@ int RcssMsgReceive_SmsReadDetails(struct RcssSrv *s, struct RcssMsgIn *msg)
 
         if (n == 0 || list == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_rdNoSms);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_SmsReadDetails: Don't receive a SMS!");
             ok = 0;
         } else {
             for (i = 0; i < n; i++) {
                 if (GRemote_onSendResp(s->grc, 0xb0, &list[i], 0) == 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_rdText);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgReceive_SmsReadDetails: GRemote_onSendResp (GREMOTE_CMD_SmsReadNewText) failed!");
                     ok = 0;
                     break;
                 }

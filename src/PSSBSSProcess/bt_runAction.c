@@ -16,7 +16,7 @@ struct bt_action_event {
     int pad[4];
 };
 
-int StarRec_PAL_BT_get_next_action(struct bt_action **a) __asm__("FUN_080480c4");
+int StarRec_PAL_BT_get_next_action(struct bt_action **a) __asm__("StarRec_PAL_BT_get_next_action");
 
 int bt_runAction(int id) __asm__("FUN_081d6e24");
 

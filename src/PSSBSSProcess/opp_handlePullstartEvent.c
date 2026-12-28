@@ -1,15 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "bssopp.h"
 
-extern const char BSS_OPP_PULLSTART[] __asm__("s_083796f0");
-extern const char msg_create_failed[] __asm__("s_08379704");
-extern const char key_handle[] __asm__("s_0837918c");
-extern const char key_length[] __asm__("s_08379740");
-extern const char msg_append_int_failed[] __asm__("s_08379748");
-extern const char key_name[] __asm__("s_08379784");
-extern const char msg_append_string_failed[] __asm__("s_0837978c");
-extern const char msg_send_failed[] __asm__("s_083797cc");
-
 void opp_handlePullstartEvent(struct bssopp_inst *inst, struct bssopp_pull *pull) __asm__("FUN_081c59e0");
 
 static inline void opp_pullstart(struct bssopp_inst *inst, struct bssopp_pull *pull)
@@ -25,19 +16,20 @@ static inline void opp_pullstart(struct bssopp_inst *inst, struct bssopp_pull *p
     name = pull->name;
     len = pull->len;
     fail = 0;
-    if (GCFStruct_CreateEvnt(inst->dest, BSS_OPP_PULLSTART, &ev) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_create_failed);
+    if (GCFStruct_CreateEvnt(inst->dest, "BSS_OPP_PULLSTART", &ev) != 0) {
+        CDispatcher_SendError2Router(m->owner, "opp_handlePullstartEvent(): GCFStruct_CreateEvnt() failed.");
     } else {
-        if (GCFStruct_AppendIntFV(ev, key_handle, inst->id) != 0 || GCFStruct_AppendIntFV(ev, key_length, len) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_append_int_failed);
+        if (GCFStruct_AppendIntFV(ev, "handle", inst->id) != 0 || GCFStruct_AppendIntFV(ev, "length", len) != 0) {
+            CDispatcher_SendError2Router(m->owner, "opp_handlePullstartEvent(): GCFStruct_AppendIntFV() failed.");
             fail = 1;
-        } else if (GCFStruct_AppendStringFV(ev, key_name, name) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_append_string_failed);
+        } else if (GCFStruct_AppendStringFV(ev, "name", name) != 0) {
+            CDispatcher_SendError2Router(m->owner, "opp_handlePullstartEvent(): GCFStruct_AppendStringFV() failed.");
             fail = 1;
         } else {
             inst->order = 1;
             if (CDispatcher_SendGCFStruct2Router(m->owner, ev) != 0) {
-                CDispatcher_SendError2Router(m->owner, msg_send_failed);
+                CDispatcher_SendError2Router(m->owner,
+                    "opp_handlePullstartEvent(): CDispatcher_SendGCFStruct2Router() failed.");
                 fail = 1;
             }
         }

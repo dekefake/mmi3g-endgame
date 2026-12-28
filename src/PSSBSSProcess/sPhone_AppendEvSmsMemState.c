@@ -4,14 +4,8 @@ struct PhoneEvent {
     int value;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int sPhone_AppendEvSmsMemState(void *gcf, struct PhoneEvent *ev) __asm__("FUN_081374f0");
-
-extern const char mem_undefined[] __asm__("s_0831d0f4");
-extern const char mem_free[] __asm__("s_083264d4");
-extern const char mem_full[] __asm__("s_083264ec");
-extern const char mem_overflow[] __asm__("s_08326504");
-extern const char id_state[] __asm__("s_0831cefc");
 
 int sPhone_AppendEvSmsMemState(void *gcf, struct PhoneEvent *ev)
 {
@@ -25,21 +19,21 @@ int sPhone_AppendEvSmsMemState(void *gcf, struct PhoneEvent *ev)
     else {
         switch (ev->value) {
         case 0:
-            v = mem_undefined;
+            v = "PHONE_SMS_MEMSTATE_UNDEFINED";
             break;
         case 1:
-            v = mem_free;
+            v = "PHONE_SMS_MEMSTATE_FREE";
             break;
         case 2:
-            v = mem_full;
+            v = "PHONE_SMS_MEMSTATE_FULL";
             break;
         case 3:
-            v = mem_overflow;
+            v = "PHONE_SMS_MEMSTATE_OVERFLOW";
             break;
         default:
-            v = mem_undefined;
+            v = "PHONE_SMS_MEMSTATE_UNDEFINED";
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_state, v) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "state", v) != 0)
             ret = 1;
     }
     return ret;

@@ -3,19 +3,11 @@ struct sPhone {
     void *owner;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sPhone_SendIdentifyModelResp(struct sPhone *p, void *gcf, const char *vendor, const char *model,
                                  const char *version, const char *result) __asm__("FUN_08124954");
-
-extern const char msg_imParam[] __asm__("s_0831c3cc");
-extern const char id_vendor[] __asm__("s_08319b6c");
-extern const char id_model[] __asm__("s_08319bbc");
-extern const char id_version[] __asm__("s_08319c0c");
-extern const char id_result[] __asm__("s_08318674");
-extern const char msg_imAppend[] __asm__("s_0831c400");
-extern const char msg_imSend[] __asm__("s_0831c444");
 
 int sPhone_SendIdentifyModelResp(struct sPhone *p, void *gcf, const char *vendor, const char *model,
                                  const char *version, const char *result)
@@ -25,22 +17,23 @@ int sPhone_SendIdentifyModelResp(struct sPhone *p, void *gcf, const char *vendor
     if (p == 0)
         err = 1;
     else if (gcf == 0 || result == 0) {
-        CDispatcher_SendError2Router(p->owner, msg_imParam);
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendIdentifyModelResp(): invalid parameter.");
         err = 1;
-    } else if (GCFStruct_AppendIdentFV(gcf, id_vendor, vendor) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_imAppend);
+    } else if (GCFStruct_AppendIdentFV(gcf, "vendor", vendor) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendIdentifyModelResp(): GCFStruct_AppendIdentFV() failed.");
         err = 1;
-    } else if (GCFStruct_AppendIdentFV(gcf, id_model, model) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_imAppend);
+    } else if (GCFStruct_AppendIdentFV(gcf, "model", model) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendIdentifyModelResp(): GCFStruct_AppendIdentFV() failed.");
         err = 1;
-    } else if (GCFStruct_AppendIdentFV(gcf, id_version, version) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_imAppend);
+    } else if (GCFStruct_AppendIdentFV(gcf, "version", version) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendIdentifyModelResp(): GCFStruct_AppendIdentFV() failed.");
         err = 1;
-    } else if (GCFStruct_AppendIdentFV(gcf, id_result, result) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_imAppend);
+    } else if (GCFStruct_AppendIdentFV(gcf, "result", result) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendIdentifyModelResp(): GCFStruct_AppendIdentFV() failed.");
         err = 1;
     } else if (CDispatcher_SendGCFStruct2Router(p->owner, gcf) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_imSend);
+        CDispatcher_SendError2Router(p->owner,
+            "sPhone_SendIdentifyModelResp(): CDispatcher_SendGCFStruct2Router() failed.");
         err = 1;
     }
     return err;

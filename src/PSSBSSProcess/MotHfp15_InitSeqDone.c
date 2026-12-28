@@ -16,8 +16,6 @@ struct MotHfp15 {
     char fbf8[4];
 };
 
-extern char s_cpas[] __asm__("s_08358ffc");
-
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
 int GPhoneSrv_SetParam7(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815ae9c");
@@ -48,7 +46,7 @@ void MotHfp15_InitSeqDone(struct MotHfp15 *h)
         GPhoneInd_QueryCIND(h->ind, 0, 400, 3000);
         FUN_081a23e0(h->clcc, 0, 300, 3000, 0);
         FUN_081a2c18(h->cops, 0);
-        GPhoneAtReq_Set(h->cpas, 1, 300, 3000, s_cpas);
+        GPhoneAtReq_Set(h->cpas, 1, 300, 3000, "AT+CPAS\r");
         FUN_081a3538(h->creg, 0);
         if (*GPhoneSrv_GetModel(h->srv) != 6)
             FUN_081a3800(h->f948, 0);

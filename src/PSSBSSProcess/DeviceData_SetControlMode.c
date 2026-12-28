@@ -5,10 +5,8 @@ struct DD {
     void *shm;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SharedMemAccess_Set(void *shm, int *value) __asm__("FUN_0805c884");
-
-extern const char msg_setFailed[] __asm__("s_08288770");
 
 int DeviceData_SetControlMode(struct DD *m, int mode) __asm__("FUN_0807ba70");
 
@@ -18,7 +16,8 @@ int DeviceData_SetControlMode(struct DD *m, int mode)
 
     if (m != 0) {
         if (SharedMemAccess_Set(m->shm, &mode) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_setFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "DeviceData_SetControlMode(), function call SharedMemAccess_Set() failed.");
         else
             ret = 1;
     }

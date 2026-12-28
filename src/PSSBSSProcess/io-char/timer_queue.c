@@ -17,7 +17,6 @@ void timer_queue(TTYDEV *dev)
 	}
 }
 
-
 int timer_pending(TTYDEV *dev, unsigned flags)
 {
 	if (dev->un.tmrs

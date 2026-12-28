@@ -87,23 +87,23 @@ struct Phonebook {
     int x828;
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("FUN_08047174");
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int StarRec_PAL_memcmp(const void *a, const void *b, int n) __asm__("FUN_080492ec");
-int ConfigMgr_GetArrayCount(void *cfg, const char *sec, const char *key, unsigned int *count) __asm__("FUN_080468ec");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int StarRec_PAL_memcmp(const void *a, const void *b, int n) __asm__("StarRec_PAL_memcmp");
+int ConfigMgr_GetArrayCount(void *cfg, const char *sec, const char *key, unsigned int *count) __asm__("ConfigMgr_GetNumValueElems");
 int ConfigMgr_GetValueStringElem(void *cfg, const char *section, const char *key, unsigned int i, const char **s,
-                                 unsigned long *len) __asm__("FUN_08048070");
+                                 unsigned long *len) __asm__("ConfigMgr_GetValueStringElem");
 int ConfigMgr_GetValueStringDef(void *cfg, const char *section, const char *key, const char *def, const char **value,
-                                unsigned long *len) __asm__("FUN_08048000");
+                                unsigned long *len) __asm__("ConfigMgr_GetValueStringDef");
 int ConfigMgr_GetValueString(void *cfg, const char *section, const char *key, const char **value,
-                             unsigned long *len) __asm__("FUN_08048054");
-int Config_GetInt(void *cfg, const char *sect, const char *key, int a, int min, int max, int def, int *out) __asm__("FUN_080484d0");
+                             unsigned long *len) __asm__("ConfigMgr_GetValueString");
+int Config_GetInt(void *cfg, const char *sect, const char *key, int a, int min, int max, int def, int *out) __asm__("ConfigMgr_GetValueIntegerElemDef");
 int Protocol_fromStr(const char *s, int *out) __asm__("FUN_0805c6a4");
 int PbStorage_fromStr(const char *s, int *out) __asm__("FUN_0805c4e4");
 int PbType_fromStr(const char *s, int *out) __asm__("FUN_0805c554");
@@ -113,99 +113,22 @@ int AT_ArgsInit(struct ATArgs *a, char *buf, unsigned int size) __asm__("FUN_081
 int AT_Parse(struct ATCtx *at, const char *s, unsigned int len, int *cmd, struct ATArgs *args) __asm__("FUN_08157908");
 int AT_ParamCount(struct ATArgs *args, unsigned int *count) __asm__("FUN_08158618");
 int AT_ParamString(struct ATArgs *args, int idx, char *buf, int len, unsigned int *outlen) __asm__("FUN_08158330");
-int GCFMsgMgr_Init(void **m, int n, const char *name, int prio) __asm__("FUN_08047350");
+int GCFMsgMgr_Init(void **m, int n, const char *name, int prio) __asm__("GCFMsgMgr_Init");
 int SharedMemAccess_Create(void **pp, unsigned int size, const void *init) __asm__("FUN_0805c7cc");
-int SysCallMgr_Init(void **mgr, void *owner, int n, int timeout, int flags) __asm__("FUN_08048d3c");
-int EventMgr_Init(void **m, void *owner) __asm__("FUN_0804759c");
-int StarRec_PAL_MutexInit(void **mutex) __asm__("FUN_08048380");
-int MsgQueue_Init(void **queue, int size) __asm__("FUN_08047af8");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio) __asm__("FUN_08048770");
-int StarRec_PAL_ThreadCreate(void *thread, int (*func)(struct Phonebook *), void *arg) __asm__("FUN_08048984");
+int SysCallMgr_Init(void **mgr, void *owner, int n, int timeout, int flags) __asm__("SysCallMgr_Init");
+int EventMgr_Init(void **m, void *owner) __asm__("EventMgr_Init");
+int StarRec_PAL_MutexInit(void **mutex) __asm__("StarRec_PAL_MutexInit");
+int MsgQueue_Init(void **queue, int size) __asm__("MsgQueue_Init");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio) __asm__("StarRec_PAL_ThreadInit");
+int StarRec_PAL_ThreadCreate(void *thread, int (*func)(struct Phonebook *), void *arg) __asm__("StarRec_PAL_ThreadCreate");
 int Phonebook_RegisterCallbacks(struct Phonebook *m) __asm__("FUN_0805c94c");
 int Phonebook_BckGrndDwnldWorkerThread(struct Phonebook *pb) __asm__("FUN_080580a0");
 int Phonebook_DeInit(struct Phonebook **pp) __asm__("FUN_08051d80");
 
-extern const char msg_malloc[] __asm__("s_0824ade8");
-extern const char str_default[] __asm__("s_0824ae18");
-extern const char str_europe[] __asm__("s_0824ae20");
-extern const char msg_service[] __asm__("s_0824ae28");
-extern const char msg_component[] __asm__("s_0824ae50");
-extern const char str_zero[] __asm__("d_0824ae7a+2");
-extern const char msg_noConfig[] __asm__("s_0824aebc");
-extern const char key_name[] __asm__("s_0824aefc");
-extern const char msg_getName[] __asm__("s_0824af04");
-extern const char msg_nameLong[] __asm__("s_0824af5c");
-extern const char key_dataAccess[] __asm__("s_0824afa8");
-extern const char str_empty[] __asm__("d_0824a93d+251");
-extern const char msg_getDataAccess[] __asm__("s_0824afb4");
-extern const char key_svcOrder[] __asm__("s_0824b010");
-extern const char msg_calloc[] __asm__("s_0824b028");
-extern const char msg_getSvcOrder[] __asm__("s_0824b070");
-extern const char msg_svcOrderEmpty[] __asm__("s_0824b0d8");
-extern const char msg_svcType[] __asm__("s_0824b134");
-extern const char key_dlTimeout[] __asm__("s_0824b18c");
-extern const char msg_dlTimeout[] __asm__("s_0824b1a4");
-extern const char key_blockSize[] __asm__("s_0824b210");
-extern const char msg_blockSize[] __asm__("s_0824b224");
-extern const char key_gcfQueue[] __asm__("s_0824b290");
-extern const char msg_gcfQueue[] __asm__("s_0824b2a4");
-extern const char key_inQueue[] __asm__("s_0824b310");
-extern const char key_pbLimit[] __asm__("s_0824b32c");
-extern const char msg_pbLimit[] __asm__("s_0824b33c");
-extern const char key_pbLimitMult[] __asm__("s_0824b3a0");
-extern const char msg_pbLimitMult[] __asm__("s_0824b3c0");
-extern const char key_storages[] __asm__("s_0824b434");
-extern const char msg_getStorages[] __asm__("s_0824b440");
-extern const char msg_storageLong[] __asm__("s_0824b49c");
-extern const struct ATCmdSet storageCmds __asm__("d_0824b4df+1");
-extern const char msg_storageEntry[] __asm__("s_0824b4ec");
-extern const char msg_atInit[] __asm__("s_0824b564");
-extern const char msg_atArgsInit[] __asm__("s_0824b5ac");
-extern const char msg_atParse[] __asm__("s_0824b5f8");
-extern const char msg_atParamCount[] __asm__("s_0824b640");
-extern const char msg_atParamNum[] __asm__("s_0824b694");
-extern const char msg_atParam1[] __asm__("s_0824b6d8");
-extern const char msg_storageType[] __asm__("s_0824b72c");
-extern const char msg_atParam2[] __asm__("s_0824b774");
-extern const char msg_pbType[] __asm__("s_0824b7c8");
-extern const char key_caching[] __asm__("s_0824b814");
-extern const char msg_caching[] __asm__("s_0824b81c");
-extern const char key_classFilter[] __asm__("s_0824b87c");
-extern const char msg_getClassFilter[] __asm__("s_0824b890");
-extern const char msg_classFilterLong[] __asm__("s_0824b8f8");
-extern const char msg_vcardClass[] __asm__("s_0824b948");
-extern const char key_simuAddr[] __asm__("s_0824b990");
-extern const char msg_simuAddr[] __asm__("s_0824b9a0");
-extern const char key_cfgAt[] __asm__("s_0824ba04");
-extern const char msg_cfgAtCount[] __asm__("s_0824ba0c");
-extern const char msg_cfgAt[] __asm__("s_0824ba6c");
-extern const char key_cfgIrmc[] __asm__("s_0824bab8");
-extern const char msg_cfgIrmcCount[] __asm__("s_0824bac0");
-extern const char msg_cfgIrmc[] __asm__("s_0824bb20");
-extern const char key_cfgFbus[] __asm__("s_0824bb6c");
-extern const char msg_cfgFbusCount[] __asm__("s_0824bb74");
-extern const char msg_cfgFbus[] __asm__("s_0824bbd4");
-extern const char key_cfgAccAt[] __asm__("s_0824bc20");
-extern const char msg_cfgAccAtCount[] __asm__("s_0824bc2c");
-extern const char msg_cfgAccAt[] __asm__("s_0824bc90");
-extern const char sec_dss[] __asm__("d_0824bcdc");
-extern const char key_dlPrio[] __asm__("s_0824bce0");
-extern const struct PhonebookPrio prioTab[7] __asm__("d_0824c006+182");
-extern const char msg_checkDef[] __asm__("s_0824bcf4");
-extern const char str_msgMgrThread[] __asm__("s_0824bd2c");
-extern const char msg_gcfMsgMgr[] __asm__("s_0824bd48");
-extern const char msg_sharedMem[] __asm__("s_0824bd74");
-extern const char msg_sysCallMgr[] __asm__("s_0824bdb4");
-extern const char msg_eventMgr[] __asm__("s_0824bdf0");
-extern const char msg_mutex[] __asm__("s_0824be28");
-extern const char msg_msgQueue[] __asm__("s_0824be68");
-extern const char msg_strArray[] __asm__("s_0824bea0");
-extern const char msg_msgQueue2[] __asm__("s_0824bedc");
-extern const char str_bgDlThread[] __asm__("s_0824bf18");
-extern const char msg_threadInit[] __asm__("s_0824bf38");
-extern const char msg_threadCreate[] __asm__("s_0824bf7c");
-extern const char msg_regCb[] __asm__("s_0824bfc0");
+extern const char str_zero[] __asm__("d_0824ae7c");
+extern const struct ATCmdSet storageCmds __asm__("d_0824b4e0");
+extern const struct PhonebookPrio prioTab[7] __asm__("d_0824c0bc");
 
 int Phonebook_Init(struct Phonebook **pp, void *owner, void *cfg, struct PhonebookInfo *info) __asm__("FUN_08051f80");
 
@@ -233,36 +156,44 @@ static __inline__ int sPhonebook_SetStorageMatrix(struct Phonebook *const m, con
         err = 1;
     else if (StarRec_PAL_strlen(s) == 0) {
         err = 1;
-        CDispatcher_SendError2Router(m->owner, msg_storageEntry);
+        CDispatcher_SendError2Router(m->owner,
+            "sPhonebook_SetStorageMatrix(), invalid entry in <phonebook>.Storages configuration item, please check configuration.");
     } else if (AT_Init(&at, &cmds) != 0) {
         err = 1;
-        CDispatcher_SendError2Router(m->owner, msg_atInit);
+        CDispatcher_SendError2Router(m->owner, "sPhonebook_SetStorageMatrix(), function call ATCParser_Init() failed.");
     } else if (AT_ArgsInit(&args, argBuf, sizeof(argBuf)) != 0) {
         err = 1;
-        CDispatcher_SendError2Router(m->owner, msg_atArgsInit);
+        CDispatcher_SendError2Router(m->owner,
+            "sPhonebook_SetStorageMatrix(), function call ATCParserParam_Init() failed.");
     } else if (AT_Parse(&at, s, StarRec_PAL_strlen(s), &cmd, &args) != 0) {
         err = 1;
-        CDispatcher_SendError2Router(m->owner, msg_atParse);
+        CDispatcher_SendError2Router(m->owner,
+            "sPhonebook_SetStorageMatrix(), function call ATCParser_Parse() failed.");
     } else if (AT_ParamCount(&args, &n) != 0) {
         err = 1;
-        CDispatcher_SendError2Router(m->owner, msg_atParamCount);
+        CDispatcher_SendError2Router(m->owner,
+            "sPhonebook_SetStorageMatrix(), function call ATCParserParam_GetNumOfParam() failed.");
     } else if (n < 2) {
         err = 1;
-        CDispatcher_SendError2Router(m->owner, msg_atParamNum);
+        CDispatcher_SendError2Router(m->owner, "sPhonebook_SetStorageMatrix(), invalid numbers parser parameters.");
     } else if (AT_ParamString(&args, 0, str, sizeof(str), &outLen) != 0) {
         err = 1;
-        CDispatcher_SendError2Router(m->owner, msg_atParam1);
+        CDispatcher_SendError2Router(m->owner,
+            "sPhonebook_SetStorageMatrix(), function call ATCParserParam_GetString(1) failed.");
     } else if (PbStorage_fromStr(str, &storage) == 1) {
         err = 1;
-        CDispatcher_SendError2Router(m->owner, msg_storageType);
+        CDispatcher_SendError2Router(m->owner,
+            "sPhonebook_SetStorageMatrix(), function call PB_StorageTypeID() failed.");
     } else {
         for (i = 1; (i < n) & !err; i++) {
             if (AT_ParamString(&args, i, str, sizeof(str), &outLen) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_atParam2);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_SetStorageMatrix(), function call ATCParserParam_GetString(2) failed.");
             } else if (PbType_fromStr(str, &type) == 1) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_pbType);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_SetStorageMatrix(), function call PB_PhoneBookTypeID() failed.");
             } else
                 m->matrix[storage][type] = 1;
         }
@@ -295,52 +226,61 @@ static __inline__ int sPhonebook_CheckDefValues(struct Phonebook *const m, void 
     queueSize = 0;
     if (cfg == 0) {
         err = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noConfig);
+        CDispatcher_SendError2Router(m->owner, "sPhonebook_CheckDefValues(), invalid parameter \"pConfigMgr\".");
     } else {
-        if (ConfigMgr_GetValueStringDef(cfg, m->info->component, key_name, m->info->component, &value, &len) != 0) {
+        if (ConfigMgr_GetValueStringDef(cfg, m->info->component, "Name", m->info->component, &value, &len) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_getName);
+            CDispatcher_SendError2Router(m->owner,
+                "sPhonebook_CheckDefValues(), function call ConfigMgr_GetValueStringDef(Name) failed.");
         } else if (len > 63) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_nameLong);
+            CDispatcher_SendError2Router(m->owner,
+                "sPhonebook_CheckDefValues(), phonebook name too long (max. 63 characters).");
         } else
             StarRec_PAL_strncpy(m->name, value, len);
         if (err == 0) {
-            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, key_dataAccess, str_empty, &value, &len) != 0) {
+            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, "DataAccess", "", &value, &len) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_getDataAccess);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_CheckDefValues(), function call ConfigMgr_GetValueStringDef( DataAccess) failed.");
             } else
                 StarRec_PAL_strncpy(m->dataAccess, value, len);
         }
         if (err == 0) {
-            switch (ConfigMgr_GetArrayCount(cfg, m->info->component, key_svcOrder, &m->svcCount)) {
+            switch (ConfigMgr_GetArrayCount(cfg, m->info->component, "PreferredServiceOrder", &m->svcCount)) {
             case 9:
                 m->svcCount = 1;
                 if ((m->svcOrder = internStarRec_PAL_calloc(1, sizeof(int))) == 0) {
                     m->svcCount = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_calloc);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sPhonebook_CheckDefValues(), function call StarRec_PAL_calloc() failed.");
                 } else
                     m->svcOrder[0] = 1;
                 break;
             case 0:
                 if ((m->svcOrder = internStarRec_PAL_calloc(m->svcCount, sizeof(int))) == 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_calloc);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sPhonebook_CheckDefValues(), function call StarRec_PAL_calloc() failed.");
                 } else {
                     for (i = 0; (i < m->svcCount) & !err; i++) {
-                        if (ConfigMgr_GetValueStringElem(cfg, m->info->component, key_svcOrder, i, &value, &len) != 0) {
+                        if (ConfigMgr_GetValueStringElem(cfg, m->info->component, "PreferredServiceOrder", i, &value,
+                            &len) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_getSvcOrder);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sPhonebook_CheckDefValues(), function call ConfigMgr_GetValueStringElem(PreferredServiceOrder) failed.");
                         } else if (len == 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_svcOrderEmpty);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sPhonebook_CheckDefValues(), PreferredServiceOrder entry must have at least one character.");
                         } else {
                             StarRec_PAL_memset(key, 0, sizeof(key));
                             StarRec_PAL_strncpy(key, value, len);
                             if (Protocol_fromStr(key, &proto) == 1) {
                                 err = 1;
-                                CDispatcher_SendError2Router(m->owner, msg_svcType);
+                                CDispatcher_SendError2Router(m->owner,
+                                    "sPhonebook_CheckDefValues(), invalid service type (please check configuration file).");
                             } else
                                 m->svcOrder[i] = proto;
                         }
@@ -352,54 +292,65 @@ static __inline__ int sPhonebook_CheckDefValues(struct Phonebook *const m, void 
             }
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_dlTimeout, 0, 1, 0x7fffffff, 100, &dlTimeout) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "DownloadTimeoutCounter", 0, 1, 0x7fffffff, 100,
+                &dlTimeout) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_dlTimeout);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_CheckDefValues(), function call ConfigMgr_GetValueIntegerElemDef(DownloadTimeoutCounter) failed.");
             } else
                 m->dlTimeout = dlTimeout;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_blockSize, 0, 1, 0x400, 10, &m->blockSizeAT) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "DownloadBlocksizeAT", 0, 1, 0x400, 10, &m->blockSizeAT) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_blockSize);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_CheckDefValues(), functoin call ConfigMgr_GetValueIntegerElemDef(DownloadBlocksizeAT) failed.");
             }
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_gcfQueue, 0, 1, 0x1000, 64, &queueSize) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "GCFMessageQueueSize", 0, 1, 0x1000, 64, &queueSize) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_gcfQueue);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_CheckDefValues(), function call ConfigMgr_GetValueIntegerElemDef(GCFMessageQueueSize) failed.");
             } else
                 m->gcfQueueSize = queueSize;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_inQueue, 0, 1, 0x1000, 0x100, &queueSize) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "IncomingMessageQueueSize", 0, 1, 0x1000, 0x100,
+                &queueSize) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_gcfQueue);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_CheckDefValues(), function call ConfigMgr_GetValueIntegerElemDef(GCFMessageQueueSize) failed.");
             } else
                 m->inQueueSize = queueSize;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_pbLimit, 0, 1, 10000, 10000, &m->pbLimit) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "PhonebookLimit", 0, 1, 10000, 10000, &m->pbLimit) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_pbLimit);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_CheckDefValues(), function call ConfigMgr_GetValueIntegerElemDef(PhonebookLimit) failed.");
             }
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_pbLimitMult, 0, 1, 10, 4, &m->pbLimitMult) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "PhonebookLimitImportMultiplier", 0, 1, 10, 4,
+                &m->pbLimitMult) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_pbLimitMult);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_CheckDefValues(), function call ConfigMgr_GetValueIntegerElemDef(PhonebookLimitImportMultiplier) failed.");
             }
         }
         if (err == 0) {
             storageCount = 0;
-            if (ConfigMgr_GetArrayCount(cfg, m->info->component, key_storages, &storageCount) == 0) {
+            if (ConfigMgr_GetArrayCount(cfg, m->info->component, "Storages", &storageCount) == 0) {
                 for (i = 0; (i < storageCount) & !err; i++) {
-                    if (ConfigMgr_GetValueStringElem(cfg, m->info->component, key_storages, i, &value, &len) != 0) {
+                    if (ConfigMgr_GetValueStringElem(cfg, m->info->component, "Storages", i, &value, &len) != 0) {
                         err = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_getStorages);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sPhonebook_CheckDefValues(), function call ConfigMgr_GetValueStringElem(Storages) failed.");
                     } else if (len > 127) {
                         err = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_storageLong);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sPhonebook_CheckDefValues(), single entry of Storages is too long.");
                     } else {
                         StarRec_PAL_memset(buf, 0, sizeof(buf));
                         StarRec_PAL_strncpy(buf, value, len);
@@ -410,34 +361,39 @@ static __inline__ int sPhonebook_CheckDefValues(struct Phonebook *const m, void 
         }
         if (err == 0) {
             caching = 0;
-            if (Config_GetInt(cfg, m->info->component, key_caching, 0, 0, 1, 0, &caching) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "Caching", 0, 0, 1, 0, &caching) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_caching);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_CheckDefValues(), functoin call ConfigMgr_GetValueIntegerElemDef(Caching) failed.");
             } else
                 m->caching = caching == 1;
         }
         if (err == 0) {
             filterCount = 0;
             cls = 0;
-            switch (ConfigMgr_GetArrayCount(cfg, m->info->component, key_classFilter, &filterCount)) {
+            switch (ConfigMgr_GetArrayCount(cfg, m->info->component, "ClassIncomingFilter", &filterCount)) {
             case 9:
                 for (cls = 0; cls < 4; cls++)
                     m->filter[cls] = 1;
                 break;
             case 0:
                 for (i = 0; (i < filterCount) & !err; i++) {
-                    if (ConfigMgr_GetValueStringElem(cfg, m->info->component, key_classFilter, i, &value, &len) != 0) {
+                    if (ConfigMgr_GetValueStringElem(cfg, m->info->component, "ClassIncomingFilter", i, &value,
+                        &len) != 0) {
                         err = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_getClassFilter);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sPhonebook_CheckDefValues(), function call ConfigMgr_GetValueStringElem(ClassIncomingFilter) failed.");
                     } else if (len > 127) {
                         err = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_classFilterLong);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sPhonebook_CheckDefValues(), single entry of ClassIncomingFilter is too long.");
                     } else {
                         StarRec_PAL_memset(buf, 0, sizeof(buf));
                         StarRec_PAL_strncpy(buf, value, len);
                         if (VCardClass_fromStr(buf, &cls) == 1) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_vcardClass);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sPhonebook_CheckDefValues(), function call PB_vCardClassID() failed.");
                         } else
                             m->filter[cls] = 1;
                     }
@@ -446,9 +402,10 @@ static __inline__ int sPhonebook_CheckDefValues(struct Phonebook *const m, void 
             }
         }
         if (err == 0) {
-            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, key_simuAddr, str_empty, &value, &len) != 0) {
+            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, "PBAPSimuAddress", "", &value, &len) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_simuAddr);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_CheckDefValues(), function call ConfigMgr_GetValueStringDef( PBAPSimuAddress) failed.");
             } else
                 StarRec_PAL_strncpy(m->simuAddr, value, len);
         }
@@ -458,15 +415,17 @@ static __inline__ int sPhonebook_CheckDefValues(struct Phonebook *const m, void 
 
             n = 0;
             StarRec_PAL_memset(v, 0, sizeof(v));
-            if (ConfigMgr_GetArrayCount(cfg, m->info->component, key_cfgAt, &n) == 0) {
+            if (ConfigMgr_GetArrayCount(cfg, m->info->component, "CfgAT", &n) == 0) {
                 if (n != 6) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_cfgAtCount);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sPhonebook_CheckDefValues(), the number of items in configuration parameter CfgAT is invalid.");
                 } else {
                     for (i = 0; (i < n) & !err; i++)
-                        if (Config_GetInt(cfg, m->info->component, key_cfgAt, i, 0, 0x400, 0, &v[i]) != 0) {
+                        if (Config_GetInt(cfg, m->info->component, "CfgAT", i, 0, 0x400, 0, &v[i]) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_cfgAt);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sPhonebook_CheckDefValues(), ConfigMgr_GetValueStringElem(CfgAT) failed.");
                         }
                     if (err == 0) {
                         m->cfgAt[0] = v[0];
@@ -485,15 +444,17 @@ static __inline__ int sPhonebook_CheckDefValues(struct Phonebook *const m, void 
 
             n = 0;
             StarRec_PAL_memset(v, 0, sizeof(v));
-            if (ConfigMgr_GetArrayCount(cfg, m->info->component, key_cfgIrmc, &n) == 0) {
+            if (ConfigMgr_GetArrayCount(cfg, m->info->component, "CfgIRMC", &n) == 0) {
                 if (n != 2) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_cfgIrmcCount);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sPhonebook_CheckDefValues(), the number of items in configuration parameter CfgIRMC is invalid.");
                 } else {
                     for (i = 0; (i < n) & !err; i++)
-                        if (Config_GetInt(cfg, m->info->component, key_cfgIrmc, i, 0, 0x400, 0, &v[i]) != 0) {
+                        if (Config_GetInt(cfg, m->info->component, "CfgIRMC", i, 0, 0x400, 0, &v[i]) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_cfgIrmc);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sPhonebook_CheckDefValues(), ConfigMgr_GetValueStringElem(CfgIRMC) failed.");
                         }
                     if (err == 0) {
                         m->cfgIrmc[0] = v[0];
@@ -508,15 +469,17 @@ static __inline__ int sPhonebook_CheckDefValues(struct Phonebook *const m, void 
 
             n = 0;
             StarRec_PAL_memset(v, 0, sizeof(v));
-            if (ConfigMgr_GetArrayCount(cfg, m->info->component, key_cfgFbus, &n) == 0) {
+            if (ConfigMgr_GetArrayCount(cfg, m->info->component, "CfgFBUS", &n) == 0) {
                 if (n != 2) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_cfgFbusCount);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sPhonebook_CheckDefValues(), the number of items in configuration parameter CfgFBUS is invalid.");
                 } else {
                     for (i = 0; (i < n) & !err; i++)
-                        if (Config_GetInt(cfg, m->info->component, key_cfgFbus, i, 0, 0x400, 0, &v[i]) != 0) {
+                        if (Config_GetInt(cfg, m->info->component, "CfgFBUS", i, 0, 0x400, 0, &v[i]) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_cfgFbus);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sPhonebook_CheckDefValues(), ConfigMgr_GetValueStringElem(CfgFBUS) failed.");
                         }
                     if (err == 0) {
                         m->cfgFbus[0] = v[0];
@@ -531,15 +494,17 @@ static __inline__ int sPhonebook_CheckDefValues(struct Phonebook *const m, void 
 
             n = 0;
             StarRec_PAL_memset(v, 0, sizeof(v));
-            if (ConfigMgr_GetArrayCount(cfg, m->info->component, key_cfgAccAt, &n) == 0) {
+            if (ConfigMgr_GetArrayCount(cfg, m->info->component, "CfgAccAT", &n) == 0) {
                 if (n != 2) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_cfgAccAtCount);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sPhonebook_CheckDefValues(), the number of items in configuration parameter CfgAccAT is invalid.");
                 } else {
                     for (i = 0; (i < n) & !err; i++)
-                        if (Config_GetInt(cfg, m->info->component, key_cfgAccAt, i, 0, 0x400, 0, &v[i]) != 0) {
+                        if (Config_GetInt(cfg, m->info->component, "CfgAccAT", i, 0, 0x400, 0, &v[i]) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_cfgAccAt);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sPhonebook_CheckDefValues(), ConfigMgr_GetValueStringElem(CfgAccAT) failed.");
                         }
                     if (err == 0) {
                         m->cfgAccAt[0] = v[0];
@@ -552,7 +517,7 @@ static __inline__ int sPhonebook_CheckDefValues(struct Phonebook *const m, void 
             const char *prio;
             unsigned long prioLen;
 
-            if (ConfigMgr_GetValueString(cfg, sec_dss, key_dlPrio, &prio, &prioLen) == 0)
+            if (ConfigMgr_GetValueString(cfg, "DSS", "DownloadPriority", &prio, &prioLen) == 0)
                 for (i = 0; i < 7; i++)
                     if (prioLen == StarRec_PAL_strlen(prioTab[i].name)
                         && StarRec_PAL_memcmp(prio, prioTab[i].name, prioLen) == 0) {
@@ -574,17 +539,17 @@ int Phonebook_Init(struct Phonebook **pp, void *owner, void *cfg, struct Phonebo
         ret = 1;
     else if ((m = internStarRec_PAL_malloc(sizeof(struct Phonebook))) == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(owner, msg_malloc);
+        CDispatcher_SendError2Router(owner, "Phonebook_Init(), StarRec_PAL_malloc() failed.");
     } else {
         StarRec_PAL_memset(m, 0, sizeof(struct Phonebook));
         m->info = info;
         m->owner = owner;
-        StarRec_PAL_strcpy(m->profile, str_default);
+        StarRec_PAL_strcpy(m->profile, "default");
         m->state1 = 1;
         m->state2 = 2;
         m->prio = 3;
         m->state3 = 3;
-        StarRec_PAL_strcpy(m->region, str_europe);
+        StarRec_PAL_strcpy(m->region, "EUROPE");
         m->x828 = 0;
         for (i = 0; i < 7; i++) {
             m->storages[i].state = m->state3;
@@ -601,46 +566,47 @@ int Phonebook_Init(struct Phonebook **pp, void *owner, void *cfg, struct Phonebo
         m->slotA[6].valid = m->slotB[6].valid = 0;
         if (m->info->service == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_service);
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(), invalid service name.");
         } else if (m->info->component == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_component);
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(), invalid component name.");
         } else if (sPhonebook_CheckDefValues(m, cfg) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_checkDef);
-        } else if (GCFMsgMgr_Init(&m->gcfMsgMgr, m->gcfQueueSize, str_msgMgrThread, m->prio) != 0) {
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(),sPhoneCtrl_CheckDefValues() failed.");
+        } else if (GCFMsgMgr_Init(&m->gcfMsgMgr, m->gcfQueueSize, "Phonebook_GCFMsgMgrThread", m->prio) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_gcfMsgMgr);
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(), GCFMsgMgr_Init() failed.");
         } else if (SharedMemAccess_Create(&m->sharedMem, 4, 0) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_sharedMem);
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(), function call SharedMemAccess_Init() failed.");
         } else if (SysCallMgr_Init(&m->sysCallMgr, owner, 4, 1000, 1) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_sysCallMgr);
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(), sPhoneCtrl_RegisterCallbacks() failed.");
         } else if (EventMgr_Init(&m->eventMgr, owner) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_eventMgr);
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(), function call EventMgr_Init() failed.");
         } else if (StarRec_PAL_MutexInit(&m->mutex) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_mutex);
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(), function call StarRec_PAL_MutexInit() failed.");
         } else if (MsgQueue_Init(&m->mq.queue, m->inQueueSize) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_msgQueue);
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(), function call MsgQueue_Init() failed.");
         } else if (GCFStrArray_Init(&m->strArray) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_strArray);
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(), function call GCFStrArray_Init() failed.");
         } else if (MsgQueue_Init(&m->threadQueue, 4) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_msgQueue2);
-        } else if (StarRec_PAL_ThreadInit(&m->thread, str_bgDlThread, m->prio) != 0) {
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(), function call MsgQueue_Init(2) failed.");
+        } else if (StarRec_PAL_ThreadInit(&m->thread, "sPhonebook_ProcessBgDlThread", m->prio) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_threadInit);
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(), function call StarRec_PAL_ThreadInit() failed.");
         } else if (StarRec_PAL_ThreadCreate(m->thread, Phonebook_BckGrndDwnldWorkerThread, m) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_threadCreate);
+            CDispatcher_SendError2Router(owner, "Phonebook_Init(), function call StarRec_PAL_ThreadCreate() failed.");
         } else if (Phonebook_RegisterCallbacks(m) == 1) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_regCb);
+            CDispatcher_SendError2Router(owner,
+                "Phonebook_Init(), function call Phonebook_RegisterCallbacks() failed.");
         } else
             *pp = m;
         if (ret != 0)

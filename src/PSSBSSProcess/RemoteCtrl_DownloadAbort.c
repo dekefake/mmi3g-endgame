@@ -17,18 +17,13 @@ struct GcfSrv {
     char dnlQueue[0x5d4 - 0x348];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int MsgQ_Get(void *q, void *msg) __asm__("FUN_081595b4");
-
-extern const char msg_daMutexWait[] __asm__("s_082ec934");
-extern const char msg_daMutexSignal[] __asm__("s_082ec970");
-extern const char msg_sgsMutexWait[] __asm__("s_082ebbdc");
-extern const char msg_sgsMutexSignal[] __asm__("s_082ebca8");
 
 int RemoteCtrl_DownloadAbort(void *pv) __asm__("FUN_080fddec");
 
@@ -45,7 +40,7 @@ int RemoteCtrl_DownloadAbort(void *pv)
     } else {
         c = pv;
         if (StarRec_PAL_MutexWait(c->writeMutex) != 0) {
-            CDispatcher_SendError2Router(c->owner, msg_daMutexWait);
+            CDispatcher_SendError2Router(c->owner, "RemoteCtrl_DownloadAbort(): StarRec_PAL_MutexWait() failed.");
         } else {
             while (MsgQ_Get(c->dnlQueue, &item) != 0) {
                 failed = 0;
@@ -56,7 +51,8 @@ int RemoteCtrl_DownloadAbort(void *pv)
             }
             if (StarRec_PAL_MutexSignal(c->writeMutex) != 0) {
                 if (c != 0)
-                    CDispatcher_SendError2Router(c->owner, msg_daMutexSignal);
+                    CDispatcher_SendError2Router(c->owner,
+                        "RemoteCtrl_DownloadAbort(): StarRec_PAL_MutexSignal() failed.");
                 failed = 1;
             }
         }
@@ -64,7 +60,7 @@ int RemoteCtrl_DownloadAbort(void *pv)
             internStarRec_PAL_free(item.data);
         if (StarRec_PAL_MutexWait(c->mutex) != 0) {
             if (c != 0)
-                CDispatcher_SendError2Router(c->owner, msg_sgsMutexWait);
+                CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_SendGcfSrvMsg(): StarRec_PAL_MutexWait() failed.");
             failed = 1;
         } else {
             c->waiting = 0;
@@ -77,7 +73,8 @@ int RemoteCtrl_DownloadAbort(void *pv)
             }
             if (StarRec_PAL_MutexSignal(c->mutex) != 0) {
                 if (c != 0)
-                    CDispatcher_SendError2Router(c->owner, msg_sgsMutexSignal);
+                    CDispatcher_SendError2Router(c->owner,
+                        "sRemoteCtrl_SendGcfSrvMsg(): StarRec_PAL_MutexSignal() failed.");
                 failed = 1;
             }
         }

@@ -5,13 +5,10 @@ struct DCtrl {
     void *compList;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_LL_search(void *list, void *item, const void *key, void *cmp) __asm__("FUN_08047fe4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_LL_search(void *list, void *item, const void *key, void *cmp) __asm__("StarRec_LL_search");
 int sDCtrl_CompareGapHandle(void *comp, int *pHandle) __asm__("FUN_080b5b40");
 int DCtrl_GetCompDataByGapHandle(struct DCtrl *d, int gapHandle, void **ppCompData) __asm__("FUN_080b59c4");
-
-extern const char msg_badOut[] __asm__("s_082d4908");
-extern const char msg_searchFailed[] __asm__("s_082d4948");
 
 int DCtrl_GetCompDataByGapHandle(struct DCtrl *d, int gapHandle, void **ppCompData)
 {
@@ -19,9 +16,10 @@ int DCtrl_GetCompDataByGapHandle(struct DCtrl *d, int gapHandle, void **ppCompDa
 
     if (d != 0) {
         if (ppCompData == 0)
-            CDispatcher_SendError2Router(d->owner, msg_badOut);
+            CDispatcher_SendError2Router(d->owner, "DCtrl_GetCompDataByGapHandle(), invalid parameter\"ppCompData\".");
         else if (StarRec_LL_search(d->compList, ppCompData, &gapHandle, sDCtrl_CompareGapHandle) != 0)
-            CDispatcher_SendError2Router(d->owner, msg_searchFailed);
+            CDispatcher_SendError2Router(d->owner,
+                "DCtrl_GetCompDataByGapHandle(), function call StarRec_LL_search() failed for searching component.");
         else
             ret = 0;
     }

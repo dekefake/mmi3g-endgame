@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "audiopp.h"
 
-extern const char fmt_hex[] __asm__("s_083859d4");
-
 static inline unsigned audiopp_getValue(struct cvc_event *ev, struct audiopp_param *p)
 {
     unsigned value = 0;
@@ -75,7 +73,7 @@ void audiopp_cvc_callback(void *handle, struct cvc_event *ev)
             }
         } else if (audiopp_logic.busy == 3) {
             v = audiopp_getValue(ev, audiopp_logic.param);
-            if (StarRec_PAL_sprintf(buf, fmt_hex, v) <= 0)
+            if (StarRec_PAL_sprintf(buf, "0x%X", v) <= 0)
                 audiopp_logic_notify(11, handle, audiopp_logic.ctx, 0);
             else
                 audiopp_logic_notify(10, handle, audiopp_logic.ctx, buf);

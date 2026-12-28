@@ -13,7 +13,7 @@ struct bt_pinOp {
 };
 
 struct bt_pinOp *FUN_081f2b64(void);
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
 void bt_hciKick(void) __asm__("FUN_081ebc34");
 

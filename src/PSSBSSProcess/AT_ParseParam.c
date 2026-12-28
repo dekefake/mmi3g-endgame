@@ -13,7 +13,7 @@ struct ATNode {
     struct ATParam *param;
 };
 
-char *StarRec_PAL_strrchr(const char *s, int c) __asm__("FUN_080491d4");
+char *StarRec_PAL_strrchr(const char *s, int c) __asm__("StarRec_PAL_strrchr");
 int AT_SelectParser(struct ATNode *node, int len, AT_ParseFn *out) __asm__("FUN_08157874");
 int AT_ArgsAppendInt(void *a, unsigned int v) __asm__("FUN_08158454");
 int AT_ArgsAppendType(void *a, unsigned int v) __asm__("FUN_08158708");

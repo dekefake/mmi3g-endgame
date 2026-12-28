@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "avctp.h"
 
 int avct_remove(struct avct_chan *c) __asm__("FUN_0821b154");

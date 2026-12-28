@@ -40,7 +40,7 @@ struct Hfp15 {
 struct GPhoneModel *GPhoneSrv_GetModel(struct GPhoneSrv *d) __asm__("FUN_0815b360");
 int FUN_081a39f8(void *pb, char **line, int *status, int (*cb)(), int a, int b) __asm__("FUN_081a39f8");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 
 void Hfp15_UrcCpbr(struct Hfp15 *h, char **line, int *status) __asm__("FUN_0818cd60");
 

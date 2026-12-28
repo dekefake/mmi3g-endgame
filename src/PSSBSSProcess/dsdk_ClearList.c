@@ -4,10 +4,10 @@ struct dsdk_item {
     void *arg;
 };
 
-int StarRec_LL_isEmpty(void *list, int *empty) __asm__("FUN_08047628");
-int StarRec_LL_getFirst(void *list, void *item) __asm__("FUN_080480fc");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_LL_removeFirst(void *list) __asm__("FUN_08046d4c");
+int StarRec_LL_isEmpty(void *list, int *empty) __asm__("StarRec_LL_isEmpty");
+int StarRec_LL_getFirst(void *list, void *item) __asm__("StarRec_LL_getFirst");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_LL_removeFirst(void *list) __asm__("StarRec_LL_removeFirst");
 
 int dsdk_ClearList(void **list) __asm__("FUN_080903a4");
 

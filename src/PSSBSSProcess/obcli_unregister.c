@@ -3,6 +3,8 @@
 
 int obcli_unregister(struct obcli *c) __asm__("FUN_08225b38");
 
+struct obcli_tab obcli_tab __asm__("d_083d6d50");
+
 int obcli_unregister(struct obcli *c)
 {
     int ret = 0;

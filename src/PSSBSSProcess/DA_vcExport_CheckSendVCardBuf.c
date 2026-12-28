@@ -10,18 +10,12 @@ struct DA_vcBuf {
     char pend[1];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int DataAccess_OppWrite_Call(struct DA_Instance *da, void *pOppObject, void *pParserObject,
                              const char *pSysCallName, int handle, int *pResponse) __asm__("FUN_080bbce8");
-
-extern const char msg_badOppObject[] __asm__("s_082e1ac4");
-extern const char msg_badParserObject[] __asm__("s_082e1b00");
-extern const char msg_badSysCallName[] __asm__("s_082e1b40");
-extern const char msg_badResponse[] __asm__("s_082e1b80");
-extern const char msg_strncpyFailed[] __asm__("s_082e1bbc");
 
 int DA_vcExport_CheckSendVCardBuf(struct DA_Instance *self, void *pOppObject, struct DA_vcBuf *pParserObject,
                                   const char *pSysCallName, int mode, int *pResponse) __asm__("FUN_080c0690");
@@ -46,16 +40,16 @@ int DA_vcExport_CheckSendVCardBuf(struct DA_Instance *self, void *pOppObject, st
         ret = 1;
     else if (pOppObject == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_badOppObject);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_CheckSendVCardBuf(), invalid Ptr [pOppObject].");
     } else if (pParserObject == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_badParserObject);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_CheckSendVCardBuf(), invalid Ptr [pParserObject].");
     } else if (pSysCallName == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_badSysCallName);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_CheckSendVCardBuf(), invalid Ptr [pSysCallName].");
     } else if (pResponse == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_badResponse);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_CheckSendVCardBuf(), invalid Ptr [pResponse].");
     } else {
         __asm__ ("" : : "r" (pParserObject));
         prop = pParserObject->prop;
@@ -69,7 +63,8 @@ int DA_vcExport_CheckSendVCardBuf(struct DA_Instance *self, void *pOppObject, st
             last = 0;
         if (plen < avail && len < limit) {
             if (StarRec_PAL_strncpy(end, pend, plen) == 0) {
-                CDispatcher_SendError2Router(self->owner, msg_strncpyFailed);
+                CDispatcher_SendError2Router(self->owner,
+                    "DA_vcExport_CheckSendVCardBuf(), StarRec_PAL_strncpy(pPropBuf) failed .");
                 ret = 1;
             } else
                 StarRec_PAL_strlen(prop);
@@ -89,7 +84,8 @@ int DA_vcExport_CheckSendVCardBuf(struct DA_Instance *self, void *pOppObject, st
                 }
             }
             if (StarRec_PAL_strncpy(end, pend, plen) == 0) {
-                CDispatcher_SendError2Router(self->owner, msg_strncpyFailed);
+                CDispatcher_SendError2Router(self->owner,
+                    "DA_vcExport_CheckSendVCardBuf(), StarRec_PAL_strncpy(pPropBuf) failed .");
                 ret = 1;
             } else
                 StarRec_PAL_strlen(prop);

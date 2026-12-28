@@ -19,19 +19,12 @@ struct BgDownloadCtx {
     struct Phonebook *pb;
 };
 
-extern const char msg_initParamFailed[] __asm__("s_0824fe0c");
-extern const char msg_initResultFailed[] __asm__("s_0824fe68");
-extern const char msg_addIntFailed[] __asm__("s_0824fec8");
-extern const char msg_execFailed[] __asm__("s_0824ff24");
-extern const char msg_aborted[] __asm__("s_0824ffa4");
-extern const char msg_discarded[] __asm__("s_0824ffcc");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_AddByInteger(void *a, int v) __asm__("FUN_08048a48");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_AddByInteger(void *a, int v) __asm__("GCFStrArray_AddByInteger");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int PB_DataBasePluginExec_Call(struct Phonebook *m, int plugin, int function, int flags, void *paramList, void *resultList) __asm__("FUN_0805b2c4");
 int Phonebook_GetControlMode(struct Phonebook *m) __asm__("FUN_08053858");
 int PB_Availability_EventV2(struct Phonebook *m, int value) __asm__("FUN_080595a4");
@@ -46,17 +39,21 @@ static __inline__ int sPhonebook_BackgroundDownloadFinished(struct Phonebook *pb
         ret = 5;
     else if (GCFStrArray_Init(&paramList) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(pb->owner, msg_initParamFailed);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_BackgroundDownloadFinished(), function call GCFStrArray_Init(pParamList) failed.");
     } else if (GCFStrArray_Init(&resultList) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(pb->owner, msg_initResultFailed);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_BackgroundDownloadFinished(), function call GCFStrArray_Init(pResultList) failed.");
     } else if (GCFStrArray_AddByInteger(paramList, pb->b[i].id) != 0
                || GCFStrArray_AddByInteger(paramList, pb->a[i].id) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(pb->owner, msg_addIntFailed);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_BackgroundDownloadFinished(), function call GCFStrArray_AddByInteger() failed.");
     } else if (PB_DataBasePluginExec_Call(pb, pb->plugin, -1, 7, paramList, resultList) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(pb->owner, msg_execFailed);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_BackgroundDownloadFinished(), function call PB_DataBasePluginExec_Call(DB_BASE_PLUGIN_BACK_DWNLD_FINISHED) failed.");
     }
     if (paramList != 0)
         GCFStrArray_DeInit(&paramList);
@@ -92,9 +89,9 @@ void PB_GcfMsgMgr_FinishBgDlCB(struct BgDownloadCtx *ctx, int reason)
                 f(ctx->pb, 1);
             }
         } else if (reason == 2)
-            CDispatcher_SendInfo2Router(ctx->pb->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->pb->owner, "PB_GcfMsgMgr_FinishBgDlCB(), aborted.");
         else
-            CDispatcher_SendInfo2Router(ctx->pb->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->pb->owner, "PB_GcfMsgMgr_FinishBgDlCB(), discarded.");
     }
     internStarRec_PAL_free(ctx);
 }

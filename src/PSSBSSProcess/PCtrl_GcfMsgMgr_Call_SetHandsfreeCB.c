@@ -34,10 +34,10 @@ struct PCtrlSetHandsfreeData {
     int mode;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int PCtrl_BssHfpConnectSCO_Call(struct PCtrl *pc, struct PCtrl_Phone *inst, int *ids) __asm__("FUN_08145434");
 int PCtrl_BssHfpDisconnectSCO_Call(struct PCtrl *pc, struct PCtrl_Phone *inst, int *ids) __asm__("FUN_081455a4");
 int PCtrl_BssSppConnectSCO_Call(struct PCtrl *pc, struct PCtrl_Phone *inst, int *ids) __asm__("FUN_08145d04");
@@ -46,38 +46,27 @@ int PCtrl_SendGCFResp(struct PCtrl *pc, struct GCFStruct *gcf, const char *name,
 int PhoneCtrl_SendEvntHandsfree(struct PCtrl *pc, struct PCtrl_Phone *inst, int on) __asm__("FUN_0814a71c");
 void PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(void *pv, int cmd) __asm__("FUN_081408c8");
 
-extern const char str_pcError[] __asm__("s_0833625c");
-extern const char msg_shInst[] __asm__("s_08336270");
-extern const char msg_shSvcCfg[] __asm__("s_083362d0");
-extern const char msg_shLineState[] __asm__("s_0833633c");
-extern const char str_pcOk[] __asm__("s_0833638c");
-extern const char msg_shLineState2[] __asm__("s_0833639c");
-extern const char msg_shCtrlMode[] __asm__("s_083363ec");
-extern const char msg_shSvcType[] __asm__("s_08336434");
-extern const char str_result[] __asm__("s_08336490");
-extern const char msg_shSendResp[] __asm__("s_08336498");
-extern const char str_pcAborted[] __asm__("s_083364ec");
-extern const char msg_shAborted[] __asm__("s_08336500");
-extern const char msg_shDiscarded[] __asm__("s_08336554");
-
 void PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(void *pv, int cmd)
 {
     struct PCtrlSetHandsfreeData *pData = pv;
-    const char *result = str_pcError;
+    const char *result = "PHONE_CTRL_ERROR";
 
     if (pv == 0)
         return;
     if (pData->pc != 0) {
         if (cmd == 1) {
             if (pData->pInstData == 0)
-                CDispatcher_SendError2Router(pData->pc->owner, msg_shInst);
+                CDispatcher_SendError2Router(pData->pc->owner,
+                    "PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(), internal failure: invalid parameter \"pData->pInstData\".");
             else if (pData->pInstData->svc == 0)
-                CDispatcher_SendError2Router(pData->pc->owner, msg_shSvcCfg);
+                CDispatcher_SendError2Router(pData->pc->owner,
+                    "PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(), internal failure: invalid parameter \"pData->pInstData->pServiceCfg\".");
             else {
                 switch (pData->pInstData->svc->type) {
                 case 1:
                     if (pData->pInstData->ff8 != -1 || pData->pInstData->fc0 != -1 || pData->pInstData->fbc != -1)
-                        CDispatcher_SendError2Router(pData->pc->owner, msg_shCtrlMode);
+                        CDispatcher_SendError2Router(pData->pc->owner,
+                            "PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(), invalid control mode of phone.");
                     else
                         switch (pData->mode) {
                         case 0:
@@ -85,7 +74,7 @@ void PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(void *pv, int cmd)
                                 && PCtrl_BssHfpDisconnectSCO_Call(pData->pc, pData->pInstData, pData->pInstData->f108) == 0) {
                                 pData->pInstData->fc4 = 0;
                                 if (PhoneCtrl_SendEvntHandsfree(pData->pc, pData->pInstData, 0) == 0)
-                                    result = str_pcOk;
+                                    result = "PHONE_CTRL_OK";
                             }
                             break;
                         case 1:
@@ -93,17 +82,19 @@ void PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(void *pv, int cmd)
                                 && PCtrl_BssHfpConnectSCO_Call(pData->pc, pData->pInstData, pData->pInstData->f108) == 0) {
                                 pData->pInstData->fc4 = -1;
                                 if (PhoneCtrl_SendEvntHandsfree(pData->pc, pData->pInstData, 1) == 0)
-                                    result = str_pcOk;
+                                    result = "PHONE_CTRL_OK";
                             }
                             break;
                         default:
-                            CDispatcher_SendError2Router(pData->pc->owner, msg_shLineState);
+                            CDispatcher_SendError2Router(pData->pc->owner,
+                                "PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(), internal failure, invalid line state.");
                             break;
                         }
                     break;
                 case 2:
                     if (pData->pInstData->ff8 != -1 || pData->pInstData->fcc != -1 || pData->pInstData->fc8 != -1)
-                        CDispatcher_SendError2Router(pData->pc->owner, msg_shCtrlMode);
+                        CDispatcher_SendError2Router(pData->pc->owner,
+                            "PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(), invalid control mode of phone.");
                     else
                         switch (pData->mode) {
                         case 0:
@@ -111,7 +102,7 @@ void PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(void *pv, int cmd)
                                 && PCtrl_BssSppDisconnectSCO_Call(pData->pc, pData->pInstData, pData->pInstData->f108) == 0) {
                                 pData->pInstData->fd0 = 0;
                                 if (PhoneCtrl_SendEvntHandsfree(pData->pc, pData->pInstData, 0) == 0)
-                                    result = str_pcOk;
+                                    result = "PHONE_CTRL_OK";
                             }
                             break;
                         case 1:
@@ -119,35 +110,42 @@ void PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(void *pv, int cmd)
                                 && PCtrl_BssSppConnectSCO_Call(pData->pc, pData->pInstData, pData->pInstData->f108) == 0) {
                                 pData->pInstData->fd0 = -1;
                                 if (PhoneCtrl_SendEvntHandsfree(pData->pc, pData->pInstData, 1) == 0)
-                                    result = str_pcOk;
+                                    result = "PHONE_CTRL_OK";
                             }
                             break;
                         default:
-                            CDispatcher_SendError2Router(pData->pc->owner, msg_shLineState2);
+                            CDispatcher_SendError2Router(pData->pc->owner,
+                                "PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(), internal failure: invalid line state.");
                             break;
                         }
                     break;
                 case 4:
                     if (pData->pInstData->ff8 != -1 || pData->pInstData->fd8 != -1)
-                        CDispatcher_SendError2Router(pData->pc->owner, msg_shCtrlMode);
+                        CDispatcher_SendError2Router(pData->pc->owner,
+                            "PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(), invalid control mode of phone.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(pData->pc->owner, msg_shSvcType);
+                    CDispatcher_SendError2Router(pData->pc->owner,
+                        "PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(), internal failure, invalid parameter service type.");
                     break;
                 }
             }
-            if (PCtrl_SendGCFResp(pData->pc, pData->gcf, str_result, result) != 0)
-                CDispatcher_SendError2Router(pData->pc->owner, msg_shSendResp);
+            if (PCtrl_SendGCFResp(pData->pc, pData->gcf, "result", result) != 0)
+                CDispatcher_SendError2Router(pData->pc->owner,
+                    "PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(): function call PCtrl_SendGCFResp() failed.");
             else
                 pData->gcf = 0;
         } else if (cmd == 2) {
-            if (PCtrl_SendGCFResp(pData->pc, pData->gcf, str_result, str_pcAborted) != 0)
-                CDispatcher_SendError2Router(pData->pc->owner, msg_shSendResp);
+            if (PCtrl_SendGCFResp(pData->pc, pData->gcf, "result", "PHONE_CTRL_ABORTED") != 0)
+                CDispatcher_SendError2Router(pData->pc->owner,
+                    "PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(): function call PCtrl_SendGCFResp() failed.");
             else
                 pData->gcf = 0;
-            CDispatcher_SendInfo2Router(pData->pc->owner, msg_shAborted);
+            CDispatcher_SendInfo2Router(pData->pc->owner,
+                "PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(), system call PhoneCtrl_SetHandsfree aborted.");
         } else
-            CDispatcher_SendInfo2Router(pData->pc->owner, msg_shDiscarded);
+            CDispatcher_SendInfo2Router(pData->pc->owner,
+                "PCtrl_GcfMsgMgr_Call_SetHandsfreeCB(), system call PhoneCtrl_SetHandsfree discarded.");
     }
     if (pData->gcf != 0)
         GCFStruct_FreeGCFStruct(pData->gcf);

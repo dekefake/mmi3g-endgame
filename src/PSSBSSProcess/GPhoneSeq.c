@@ -10,7 +10,7 @@ struct GPhoneSeq {
     void *ctx;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_Init(void *j, void *list) __asm__("FUN_081672c0");
 int GPhoneJob_DeInit(void *j) __asm__("FUN_081672d2");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");

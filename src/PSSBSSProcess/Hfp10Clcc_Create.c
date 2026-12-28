@@ -72,9 +72,7 @@ struct Hfp10Clcc {
     char fbec[0xbf8 - 0xbec];
 };
 
-extern char s_model[] __asm__("s_08359708");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_QueryState(void *j, int *state) __asm__("FUN_0816740c");
 int GPhoneJob_SetState(void *j, int state) __asm__("FUN_08167426");
 int GPhoneTask_Init(struct GPhoneTaskList *l, struct GPhoneTask *tasks, int count,
@@ -189,7 +187,7 @@ int Hfp10Clcc_Create(struct Hfp10Clcc *d, struct GPhoneSrv *srv, struct Hfp10Clc
         GPhoneInd_SetCallback(h->ind, 7, Hfp10Clcc_IndService);
         GPhoneInd_SetCallback(h->ind, 3, Hfp10Clcc_IndSignal);
         GPhoneInd_SetCallback(h->ind, 10, Hfp10Clcc_IndBattChg);
-        if (GPhoneSrv_SetNumber(h->srv, s_model, 2, 4, 14) != 0)
+        if (GPhoneSrv_SetNumber(h->srv, "P001:FKT_CLCC", 2, 4, 14) != 0)
             ret = -525;
         h->open = 1;
         feat = GPhoneSrv_GetType(h->srv)->f10

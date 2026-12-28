@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int sSMS_MemStateFromPhone(unsigned int state) __asm__("FUN_08090f1c");
 int sSMS_StorageFromPhone(unsigned int storage) __asm__("FUN_08090f46");
 int sSMS_PropertyFromPhone(unsigned int prop) __asm__("FUN_08090f6c");

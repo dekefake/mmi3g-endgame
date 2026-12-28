@@ -3,18 +3,11 @@ struct sPhone {
     void *owner;
 };
 
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sPhone_SendGetPINCountResp(struct sPhone *p, void *gcf, int pinCount, const char *result) __asm__("FUN_08124eb8");
-
-extern const char msg_pcParam[] __asm__("s_0831c974");
-extern const char id_pinCount[] __asm__("s_0831c9a8");
-extern const char msg_pcInt[] __asm__("s_0831c9b4");
-extern const char id_result[] __asm__("s_08318674");
-extern const char msg_pcResult[] __asm__("s_0831c9f4");
-extern const char msg_pcSend[] __asm__("s_0831ca34");
 
 int sPhone_SendGetPINCountResp(struct sPhone *p, void *gcf, int pinCount, const char *result)
 {
@@ -23,16 +16,17 @@ int sPhone_SendGetPINCountResp(struct sPhone *p, void *gcf, int pinCount, const 
     if (p == 0)
         err = 1;
     else if (gcf == 0 || result == 0) {
-        CDispatcher_SendError2Router(p->owner, msg_pcParam);
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetPINCountResp(): invalid parameter.");
         err = 1;
-    } else if (GCFStruct_AppendIntFV(gcf, id_pinCount, pinCount) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_pcInt);
+    } else if (GCFStruct_AppendIntFV(gcf, "pin_count", pinCount) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetPINCountResp(): GCFStruct_AppendIntFV() failed.");
         err = 1;
-    } else if (GCFStruct_AppendIdentFV(gcf, id_result, result) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_pcResult);
+    } else if (GCFStruct_AppendIdentFV(gcf, "result", result) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetPINCountResp(): GCFStruct_AppendIdentFV() failed.");
         err = 1;
     } else if (CDispatcher_SendGCFStruct2Router(p->owner, gcf) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_pcSend);
+        CDispatcher_SendError2Router(p->owner,
+            "sPhone_SendGetPINCountResp(): CDispatcher_SendGCFStruct2Router() failed.");
         err = 1;
     }
     return err;

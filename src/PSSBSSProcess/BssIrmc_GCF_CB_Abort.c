@@ -31,22 +31,11 @@ struct BssIrmc {
     struct BssIrmcInst *insts;
 };
 
-extern const char msg_invalid[] __asm__("s_0836fe5c");
-extern const char msg_type[] __asm__("s_0836fe88");
-extern const char s_handle[] __asm__("s_0836f644");
-extern const char msg_getHandle[] __asm__("s_0836feb8");
-extern const char msg_range[] __asm__("s_0836fef8");
-extern const char msg_multiple[] __asm__("s_0836ff28");
-extern const char msg_notOpened[] __asm__("s_0836ff50");
-extern const char msg_notConnected[] __asm__("s_0836ff80");
-extern const char msg_respHeader[] __asm__("s_0836ffb4");
-extern const char msg_queue[] __asm__("s_0836fff4");
-
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
 void BssIrmc_WT_CB_Abort(void *arg) __asm__("FUN_081babe8");
 
@@ -61,30 +50,30 @@ int BssIrmc_GCF_CB_Abort(struct BssIrmc *p, int *req)
     if (p == 0)
         ret = 1;
     else if ((self = p, req == 0)) {
-        CDispatcher_SendError2Router(p->owner, msg_invalid);
+        CDispatcher_SendError2Router(p->owner, "BssIrmc__GCF_CB_Abort(): invalid message.");
         ret = 1;
     } else if (*req != 1) {
-        CDispatcher_SendError2Router(p->owner, msg_type);
+        CDispatcher_SendError2Router(p->owner, "BssIrmc__GCF_CB_Abort(): invalid message type.");
         ret = 1;
-    } else if (GCFStruct_GetInteger(req, s_handle, &handle) != 0) {
-        CDispatcher_SendError2Router(self->owner, msg_getHandle);
+    } else if (GCFStruct_GetInteger(req, "handle", &handle) != 0) {
+        CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Abort(): GCFStruct_GetInteger(handle) failed.");
         ret = 1;
     } else if (*handle < 1 || *handle > self->count) {
-        CDispatcher_SendError2Router(self->owner, msg_range);
+        CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Abort(): handle out of range.");
         ret = 1;
     } else if (self->insts[*handle - 1].abort.resp != 0) {
-        CDispatcher_SendError2Router(self->owner, msg_multiple);
+        CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Abort(): multiple call.");
         ret = 1;
     } else if (self->insts[*handle - 1].io == 0) {
-        CDispatcher_SendError2Router(self->owner, msg_notOpened);
+        CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Abort(): instance not opened.");
         ret = 1;
     } else if (self->insts[*handle - 1].connected == 0) {
-        CDispatcher_SendError2Router(self->owner, msg_notConnected);
+        CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Abort(): instance not connected.");
         ret = 1;
     }
     if (ret == 0) {
         if (GCFStruct_CreateRespHeader(req, &self->insts[*handle - 1].abort.resp) != 0) {
-            CDispatcher_SendError2Router(self->owner, msg_respHeader);
+            CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Abort(): GCFStruct_CreateRespHeader() failed.");
             ret = 1;
         } else {
             struct BssMsg *msg = &self->insts[*handle - 1].msg;
@@ -93,7 +82,7 @@ int BssIrmc_GCF_CB_Abort(struct BssIrmc *p, int *req)
             msg->fn = BssIrmc_WT_CB_Abort;
             msg->arg = &self->insts[*handle - 1];
             if (BSS_SendMsg(msg) == 0) {
-                CDispatcher_SendError2Router(self->owner, msg_queue);
+                CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Abort(): BSS_SendMsg(): Queue Error.");
                 internStarRec_PAL_free(a->buf);
                 a->buf = 0;
                 ret = 1;

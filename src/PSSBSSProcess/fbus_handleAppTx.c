@@ -1,21 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "bssfbus.h"
 
-extern const char msg_no_response[] __asm__("s_0837bbb0");
-extern const char msg_get_status[] __asm__("s_0837bbe4");
-extern const char key_data[] __asm__("s_0837bc18");
-extern const char empty[] __asm__("s_0837bc18+8");
-extern const char msg_append_data[] __asm__("s_0837bc24");
-extern const char READ_ERROR_NONE[] __asm__("s_0837bc60");
-extern const char msg_receive[] __asm__("s_0837bc70");
-extern const char msg_encode[] __asm__("s_0837bca4");
-extern const char msg_calloc[] __asm__("s_0837bcdc");
-extern const char READ_ERROR_DATA_LEAK[] __asm__("s_0837bd18");
-extern const char msg_invalid_data[] __asm__("s_0837bd30");
-extern const char READ_ERROR_DEFAULT[] __asm__("s_0837bb68");
-extern const char key_error[] __asm__("s_0837bb60");
-extern const char msg_resp_failed[] __asm__("s_0837bd5c");
-
 static inline const char *fbus_codecName(unsigned i)
 {
     register const char *name __asm__("r5") = 0;
@@ -39,19 +24,19 @@ int fbus_handleAppTx(struct bssfbus_inst *inst)
     char *buf;
 
     if (resp == 0) {
-        fbus_SendError(m, msg_no_response);
+        fbus_SendError(m, "fbus_handleAppTx(): no response message available.");
         ret = 1;
     } else if (MsgQueue_GetStatus(inst->queue, status) != 0) {
-        fbus_SendError(m, msg_get_status);
+        fbus_SendError(m, "fbus_handleAppTx(): MsgQueue_GetStatus() failed.");
     } else if (status[0] == 0) {
         if (inst->connected != 0)
             return 0;
-        if (GCFStruct_AppendStringFV(resp, key_data, empty) != 0)
-            fbus_SendError(m, msg_append_data);
+        if (GCFStruct_AppendStringFV(resp, "data", "") != 0)
+            fbus_SendError(m, "fbus_handleAppTx(): GCFStruct_AppendStringFV(data) failed.");
         else
-            value = READ_ERROR_NONE;
+            value = "READ_ERROR_NONE";
     } else if (MsgQueue_ReceiveMsg(inst->queue, &qmsg) != 0) {
-        fbus_SendError(m, msg_receive);
+        fbus_SendError(m, "fbus_handleAppTx(): MsgQueue_ReceiveMsg() failed.");
     } else {
         if (status[0] + 2 < status[2] && inst->more == 0 && inst->connected == 1) {
             msg.type = 3;
@@ -61,19 +46,19 @@ int fbus_handleAppTx(struct bssfbus_inst *inst)
         if (qmsg != 0) {
             codec = fbus_codecName(inst->codec);
             if (StarRec_StrCodecMgrEncode(m->codec, codec, qmsg->data, qmsg->len, 0, &len) != 0) {
-                fbus_SendError(m, msg_encode);
+                fbus_SendError(m, "fbus_handleAppTx(): StarRec_StrCodecMgrEncode() failed.");
             } else if ((buf = internStarRec_PAL_calloc(len, 1)) == 0) {
-                fbus_SendError(m, msg_calloc);
+                fbus_SendError(m, "fbus_handleAppTx(): StarRec_PAL_calloc(GCFString) failed.");
             } else {
                 if (StarRec_StrCodecMgrEncode(m->codec, codec, qmsg->data, qmsg->len, buf, &len) != 0) {
-                    fbus_SendError(m, msg_encode);
-                } else if (GCFStruct_AppendStringFV(resp, key_data, buf) != 0) {
-                    fbus_SendError(m, msg_append_data);
+                    fbus_SendError(m, "fbus_handleAppTx(): StarRec_StrCodecMgrEncode() failed.");
+                } else if (GCFStruct_AppendStringFV(resp, "data", buf) != 0) {
+                    fbus_SendError(m, "fbus_handleAppTx(): GCFStruct_AppendStringFV(data) failed.");
                 } else {
                     if (len - 1 != StarRec_PAL_strlen(buf))
-                        value = READ_ERROR_DATA_LEAK;
+                        value = "READ_ERROR_DATA_LEAK";
                     else
-                        value = READ_ERROR_NONE;
+                        value = "READ_ERROR_NONE";
                 }
                 internStarRec_PAL_free(buf);
             }
@@ -83,17 +68,17 @@ int fbus_handleAppTx(struct bssfbus_inst *inst)
             internStarRec_PAL_free(qmsg);
             qmsg = 0;
         } else {
-            fbus_SendError(m, msg_invalid_data);
+            fbus_SendError(m, "fbus_handleAppTx(): data in queue invalid.");
         }
     }
     if (resp != 0) {
         if (value == 0) {
-            value = READ_ERROR_DEFAULT;
-            if (GCFStruct_AppendStringFV(resp, key_data, empty) != 0)
-                fbus_SendError(m, msg_append_data);
+            value = "READ_ERROR_DEFAULT";
+            if (GCFStruct_AppendStringFV(resp, "data", "") != 0)
+                fbus_SendError(m, "fbus_handleAppTx(): GCFStruct_AppendStringFV(data) failed.");
         }
-        if (fbus_sendGCFResp(m, resp, key_error, value) != 0) {
-            fbus_SendError(m, msg_resp_failed);
+        if (fbus_sendGCFResp(m, resp, "error", value) != 0) {
+            fbus_SendError(m, "fbus_handleAppTx(): fbus_sendGCFResp() failed.");
             GCFStruct_FreeGCFStruct(resp);
             ret = 1;
         }

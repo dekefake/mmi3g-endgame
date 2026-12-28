@@ -1,14 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int RcssMsgReceive_LocateHandset(struct RcssSrv *s, void *msg) __asm__("FUN_0810ded0");
-
-extern const char id_lhLocate[] __asm__("s_082fdcc4");
-extern const char str_lhOn[] __asm__("s_082fdd14");
-extern const char msg_lhInvalid[] __asm__("s_082fdc90");
-extern const char msg_lhLocate[] __asm__("s_082fdccc");
-extern const char msg_lhResp[] __asm__("s_082fdd28");
 
 int RcssMsgReceive_LocateHandset(struct RcssSrv *s, void *msg)
 {
@@ -18,19 +12,21 @@ int RcssMsgReceive_LocateHandset(struct RcssSrv *s, void *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_lhInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_LocateHandset(): invalid message.");
         ok = 0;
     } else {
-        if (GCFStruct_GetIdentifier(msg, id_lhLocate, &locate) != 0) {
+        if (GCFStruct_GetIdentifier(msg, "locate", &locate) != 0) {
             ok = 0;
-            CDispatcher_SendError2Router(s->owner, msg_lhLocate);
-        } else if (StarRec_PAL_strcmp(str_lhOn, locate) == 0)
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_LocateHandset(): GCFStruct_GetIdentifier(locate) failed.");
+        } else if (StarRec_PAL_strcmp("LOCATEHANDSET_ON", locate) == 0)
             s->grc->data.locateHandset = 1;
         else
             s->grc->data.locateHandset = 0;
         if (GRemote_onSendResp(s->grc, 192, &s->grc->data.locateHandset, 0) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_lhResp);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_LocateHandset(): GRemote_onSendResp (GREMOTE_CMD_LocateHandset) failed.");
             ok = 0;
         }
     }

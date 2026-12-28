@@ -7,8 +7,8 @@ void FUN_08235b00(TTYDEV *dev, TTYWAIT **queue);
 int wait_remove(TTYWAIT **queue, int rcvid, int x);
 int io_chkpower(TTYDEV *dev, uint32_t drvflag) __asm__("iochar_pm_activate");
 void timer_queue(TTYDEV *dev);
-int pmd_lock_shared(pmd_attr_t *pmd) __asm__("FUN_0823b280");
-int pmd_unlock_shared(pmd_attr_t *pmd) __asm__("FUN_0823b320");
+int pmd_lock_shared(pmd_attr_t *pmd);
+int pmd_unlock_shared(pmd_attr_t *pmd);
 
 int devctl_wait_power(resmgr_context_t *ctp, TTYDEV *dev, int nonblock, uint32_t drvflag)
 {

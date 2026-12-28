@@ -3,6 +3,12 @@
 
 int btpc_sniff(struct btpc *p) __asm__("FUN_0820d7ec");
 
+void *btpc_ctx __asm__("d_083c1790");
+
+unsigned char btpc_flag __asm__("d_083c1794");
+
+struct btpc_sdpRec btpc_sdpRec __asm__("d_083c1798");
+
 int btpc_sniff(struct btpc *p)
 {
     int ret = 0;

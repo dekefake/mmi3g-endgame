@@ -15,36 +15,24 @@ struct DCtrl_callCtx {
     void *resp;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int GCFStruct_AppendStringListFV(void *list, const char *s) __asm__("FUN_08046a3c");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
-int GCFStruct_FreeFV(void *list) __asm__("FUN_080484b4");
-int StarRec_LL_getFirst(void *list, void *item) __asm__("FUN_080480fc");
-int StarRec_LL_getNext(void *list, void *item) __asm__("FUN_08047e5c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int GCFStruct_AppendStringListFV(void *list, const char *s) __asm__("GCFStruct_AppendStringListFV");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
+int GCFStruct_FreeFV(void *list) __asm__("GCFStruct_FreeFV");
+int StarRec_LL_getFirst(void *list, void *item) __asm__("StarRec_LL_getFirst");
+int StarRec_LL_getNext(void *list, void *item) __asm__("StarRec_LL_getNext");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int DataCtrl_Common_SysCallResp(struct DCtrl *m, void *resp, const char *name, const char *value) __asm__("FUN_08060dc8");
-
-extern const char str_ok[] __asm__("s_082d374c");
-extern const char id_vcardName[] __asm__("s_082d3d48");
-extern const char msg_initFailed[] __asm__("s_082d3d54");
-extern const char msg_appendListFailed[] __asm__("s_082d3dac");
-extern const char msg_appendFailed[] __asm__("s_082d3e10");
-extern const char str_error[] __asm__("s_082d3b68");
-extern const char id_result[] __asm__("s_082d3b78");
-extern const char msg_respFailed[] __asm__("s_082d3e68");
-extern const char msg_abortRespFailed[] __asm__("s_082d3ec0");
-extern const char msg_aborted[] __asm__("s_082d3f18");
-extern const char msg_discarded[] __asm__("s_082d3f64");
 
 void DCtrl_GcfMsgMgr_Call_GetVCardsCB(void *arg, int status) __asm__("FUN_080b52e0");
 
 void DCtrl_GcfMsgMgr_Call_GetVCardsCB(void *arg, int status)
 {
     struct DCtrl_callCtx *ctx = arg;
-    const char *result = str_ok;
+    const char *result = "DATA_CTRL_OK";
     int err = 0;
     void *fv = 0;
     struct DCtrl_comp *comp = 0;
@@ -54,9 +42,10 @@ void DCtrl_GcfMsgMgr_Call_GetVCardsCB(void *arg, int status)
         return;
     if (ctx->m != 0) {
         if (status == 1) {
-            if (GCFStruct_InitListFV(&fv, id_vcardName) != 0) {
+            if (GCFStruct_InitListFV(&fv, "vcard_name") != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_initFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DCtrl_GcfMsgMgr_Call_GetVCardsCB(), function call GCFStruct_InitFV(vcard_name) failed");
             } else {
                 if (StarRec_LL_getFirst(ctx->m->compList, &comp) == 0) {
                     while (comp != 0) {
@@ -64,7 +53,8 @@ void DCtrl_GcfMsgMgr_Call_GetVCardsCB(void *arg, int status)
                             if ((r = GCFStruct_AppendStringListFV(fv, comp->name)) != 0) {
                                 comp = 0;
                                 err = 1;
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_appendListFailed);
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DCtrl_GcfMsgMgr_Call_GetVCardsCB(), function call GCFStruct_AppendStringListFV(vcard_name) failed");
                             } else if (StarRec_LL_getNext(ctx->m->compList, &comp) != 0)
                                 comp = 0;
                         } else if (StarRec_LL_getNext(ctx->m->compList, &comp) != 0)
@@ -74,23 +64,28 @@ void DCtrl_GcfMsgMgr_Call_GetVCardsCB(void *arg, int status)
                 if (GCFStruct_AppendFV(ctx->resp, fv) != 0) {
                     GCFStruct_FreeFV(fv);
                     err = 1;
-                    CDispatcher_SendError2Router(ctx->m->owner, msg_appendFailed);
+                    CDispatcher_SendError2Router(ctx->m->owner,
+                        "DCtrl_GcfMsgMgr_Call_GetVCardsCB(), function call GCFStruct_AppendFV(vcard_name) failed");
                 }
             }
             if (err != 0)
-                result = str_error;
-            if (DataCtrl_Common_SysCallResp(ctx->m, ctx->resp, id_result, result) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                result = "DATA_CTRL_ERROR";
+            if (DataCtrl_Common_SysCallResp(ctx->m, ctx->resp, "result", result) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DCtrl_GcfMsgMgr_Call_GetVCardsCB(), function call DataCtrl_Common_SysCallResp() failed");
             else
                 ctx->resp = 0;
         } else if (status == 2) {
-            if (DataCtrl_Common_SysCallResp(ctx->m, ctx->resp, id_result, str_error) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_abortRespFailed);
+            if (DataCtrl_Common_SysCallResp(ctx->m, ctx->resp, "result", "DATA_CTRL_ERROR") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DCtrl_GcfMsgMgr_Call_GetVCardsCB(), function call DataCtrl_Common_SysCallResp() failed.");
             else
                 ctx->resp = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DCtrl_GcfMsgMgr_Call_GetVCardsCB(), system call DataCtrl_GetVCards aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DCtrl_GcfMsgMgr_Call_GetVCardsCB(), system call DataCtrl_GetVCards discarded.");
     }
     if (ctx->resp != 0)
         GCFStruct_FreeGCFStruct(ctx->resp);

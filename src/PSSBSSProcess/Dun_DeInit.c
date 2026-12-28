@@ -9,12 +9,10 @@ struct Dun {
     char pad54[0x140];
 };
 
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int Dun_DeInit(struct Dun **pp) __asm__("FUN_0815ef2c");
-
-extern const char msg_strArrayDeInit[] __asm__("s_08351204");
 
 int Dun_DeInit(struct Dun **pp)
 {
@@ -26,7 +24,7 @@ int Dun_DeInit(struct Dun **pp)
     else {
         if (m->strArray != 0 && GCFStrArray_DeInit(&m->strArray) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_strArrayDeInit);
+            CDispatcher_SendError2Router(m->owner, "Phonebook_DeInit(), function call GCFStrArray_DeInit() failed.");
         }
         internStarRec_PAL_free(m);
     }

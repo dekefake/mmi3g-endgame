@@ -11,37 +11,15 @@ struct DD_recData {
     void *values;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("FUN_08047334");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-int GCFStrArray_AddByInteger(void *a, int v) __asm__("FUN_08048a48");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("GCFStrArray_Get");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
+int GCFStrArray_AddByInteger(void *a, int v) __asm__("GCFStrArray_AddByInteger");
 int DeviceData_AdrTypeList_fromStr(void *list, int *out) __asm__("FUN_0808a04c");
 int ObjectAccessCore_OICmplx_Add(void *db, int id, int type, void *values, int *objectId) __asm__("FUN_08077254");
-
-extern const char msg_badRecData[] __asm__("s_082a3754");
-extern const char msg_badObjectID[] __asm__("s_082a3788");
-extern const char msg_numFailed[] __asm__("s_082a37bc");
-extern const char msg_badNum[] __asm__("s_082a3804");
-extern const char msg_getPostOfficeFailed[] __asm__("s_082a383c");
-extern const char msg_getExtendAdrFailed[] __asm__("s_082a3884");
-extern const char msg_getStreetFailed[] __asm__("s_082a38cc");
-extern const char msg_getLocalityFailed[] __asm__("s_082a3910");
-extern const char msg_getRegionFailed[] __asm__("s_082a3958");
-extern const char msg_getPostalCodeFailed[] __asm__("s_082a399c");
-extern const char msg_getCountryFailed[] __asm__("s_082a39e4");
-extern const char msg_categoryFailed[] __asm__("s_082a3a2c");
-extern const char msg_initFailed[] __asm__("s_082a3a7c");
-extern const char msg_addCategoryFailed[] __asm__("s_082a3ac4");
-extern const char msg_addCountryFailed[] __asm__("s_082a3b18");
-extern const char msg_addRegionFailed[] __asm__("s_082a3b60");
-extern const char msg_addLocalityFailed[] __asm__("s_082a3ba4");
-extern const char msg_addPostalCodeFailed[] __asm__("s_082a3bec");
-extern const char msg_addStreetFailed[] __asm__("s_082a3c34");
-extern const char msg_addPostOfficeFailed[] __asm__("s_082a3c78");
-extern const char msg_oiAddFailed[] __asm__("s_082a3cc0");
 
 int sDD_AnalyzeKeyAdr(struct DeviceData *m, struct DD_recData *pRecData, int *pObjectID) __asm__("FUN_0808e914");
 
@@ -64,68 +42,86 @@ int sDD_AnalyzeKeyAdr(struct DeviceData *m, struct DD_recData *pRecData, int *pO
         ret = 5;
     else if (pRecData == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_badRecData);
+        CDispatcher_SendError2Router(m->owner, "sDD_AnalyzeKeyAdr(), invalid parameter \"pRecData\".");
     } else if (pObjectID == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_badObjectID);
+        CDispatcher_SendError2Router(m->owner, "sDD_AnalyzeKeyAdr(), invalid parameter \"pObjectID\".");
     } else {
         if (GCFStrArray_GetNumOfItems(pRecData->values, &num) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_numFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_GetNumOfItems() failed.");
         } else if (num != 7) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_badNum);
+            CDispatcher_SendError2Router(m->owner, "sDD_AnalyzeKeyAdr(), invalid number of values (ADR).");
         } else if (GCFStrArray_Get(pRecData->values, 0, &pPostOffice) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_getPostOfficeFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Get(pPostOffice) failed.");
         } else if (GCFStrArray_Get(pRecData->values, 1, &pExtendAdr) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_getExtendAdrFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Get(pExtendAdr) failed.");
         } else if (GCFStrArray_Get(pRecData->values, 2, &pStreet) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_getStreetFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Get(pStreet) failed.");
         } else if (GCFStrArray_Get(pRecData->values, 3, &pLocality) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_getLocalityFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Get(pLocality) failed.");
         } else if (GCFStrArray_Get(pRecData->values, 4, &pRegion) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_getRegionFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Get(pRegion) failed.");
         } else if (GCFStrArray_Get(pRecData->values, 5, &pPostalCode) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_getPostalCodeFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Get(pPostalCode) failed.");
         } else if (GCFStrArray_Get(pRecData->values, 6, &pCountry) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_getCountryFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Get(pCountry) failed.");
         } else if (DeviceData_AdrTypeList_fromStr(pRecData->types, &category) == 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_categoryFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call DD_GetVCardAdrCategoriesComposedID() failed.");
         } else if (GCFStrArray_Init(&list) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_initFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Init(pValueList) failed.");
         } else if (GCFStrArray_AddByInteger(list, category) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_addCategoryFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_AddByInteger(adrCategory) failed.");
         } else if (GCFStrArray_Add(list, pCountry) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_addCountryFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Add(pCountry) failed.");
         } else if (GCFStrArray_Add(list, pRegion) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_addRegionFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Add(pRegion) failed.");
         } else if (GCFStrArray_Add(list, pLocality) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_addLocalityFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Add(pLocality) failed.");
         } else if (GCFStrArray_Add(list, pPostalCode) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_addPostalCodeFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Add(pPostalCode) failed.");
         } else if (GCFStrArray_Add(list, pStreet) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_addStreetFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Add(pStreet) failed.");
         } else if (GCFStrArray_Add(list, pPostOffice) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_addPostOfficeFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call GCFStrArray_Add(pPostOffice) failed.");
         } else if (ObjectAccessCore_OICmplx_Add(m->core, *pObjectID, 5, list, &itemId) != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_oiAddFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDD_AnalyzeKeyAdr(), function call ObjectAccessCore_OICmplx_Add(ADDR_ITEM) failed.");
         }
         if (list != 0)
             GCFStrArray_DeInit(&list);

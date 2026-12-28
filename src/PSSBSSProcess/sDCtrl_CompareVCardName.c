@@ -7,7 +7,7 @@ struct DCtrl_comp {
     char address[0x14];
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int sDCtrl_CompareVCardName(struct DCtrl_comp *comp, const char *vCardName) __asm__("FUN_080b5b14");
 
 int sDCtrl_CompareVCardName(struct DCtrl_comp *comp, const char *vCardName)

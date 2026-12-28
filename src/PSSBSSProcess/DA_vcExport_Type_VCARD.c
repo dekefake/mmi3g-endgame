@@ -16,14 +16,6 @@ int DA_vcExport_Key_END(struct DA_Instance *self, struct DA_vcItem *pData, struc
 int DA_vcExport_Key_ERROR(struct DA_Instance *self, struct DA_vcItem *pData, struct DA_vcParser *pParserObject)
     __asm__("FUN_080c094c");
 
-extern const char msg_vcInvalidData[] __asm__("s_082e1f78");
-extern const char msg_vcInvalidParser[] __asm__("s_082e1fa8");
-extern const char msg_vcInvalidRequest[] __asm__("s_082e1fe0");
-extern const char msg_vcSendCall[] __asm__("s_082e2018");
-extern const char msg_vcBegin[] __asm__("s_082e2068");
-extern const char msg_vcEnd[] __asm__("s_082e20b8");
-extern const char msg_vcError[] __asm__("s_082e2108");
-
 int DA_vcExport_Type_VCARD(struct DA_Instance *self, struct DA_vcItem *pData, struct DA_vcParser *pParserObject,
                            int *pSendRequest) __asm__("FUN_080c0a58");
 
@@ -36,35 +28,39 @@ int DA_vcExport_Type_VCARD(struct DA_Instance *self, struct DA_vcItem *pData, st
         ret = 1;
     } else if (pData == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_vcInvalidData);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Type_VCARD(), invalid Ptr [pData].");
     } else if (pParserObject == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_vcInvalidParser);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Type_VCARD(), invalid Ptr [pParserObject].");
     } else if (pSendRequest == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_vcInvalidRequest);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Type_VCARD(), invalid Ptr [pSendRequest].");
     } else {
         StarRec_PAL_memset(pParserObject->buf, 0, 0x801);
         switch (pData->type) {
         case 0:
             pParserObject->result++;
             if (DataAccess_BssOppPush_SendCall(self, self->parser, pParserObject, self->sysCallId) != 0)
-                CDispatcher_SendError2Router(self->owner, msg_vcSendCall);
+                CDispatcher_SendError2Router(self->owner,
+                    "DA_vcExport_Type_VCARD(), function call DataAccess_BssOppPush_SendCall invalid.");
             ret = DA_vcExport_Key_BEGIN(self, pData, pParserObject);
             if (ret != 0)
-                CDispatcher_SendError2Router(pData->inst->owner, msg_vcBegin);
+                CDispatcher_SendError2Router(pData->inst->owner,
+                    "DA_vcExport_Type_VCARD(): function call DataAccess_vcExport_Key_BEGIN() failed.");
             break;
         case 1:
             ret = DA_vcExport_Key_END(self, pData, pParserObject);
             if (ret != 0)
-                CDispatcher_SendError2Router(pData->inst->owner, msg_vcEnd);
+                CDispatcher_SendError2Router(pData->inst->owner,
+                    "DA_vcExport_Type_VCARD(): function call DataAccess_vcExport_Key_END() failed.");
             else
                 *pSendRequest = 3;
             break;
         case 39:
             ret = DA_vcExport_Key_ERROR(self, pData, pParserObject);
             if (ret != 0)
-                CDispatcher_SendError2Router(pData->inst->owner, msg_vcError);
+                CDispatcher_SendError2Router(pData->inst->owner,
+                    "DA_vcExport_Type_VCARD(): function call DataAccess_vcExport_Key_ERROR() failed.");
             break;
         }
     }

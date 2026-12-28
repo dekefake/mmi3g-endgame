@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btprof.h"
 
-
 int bt_historyOpen(struct bt_profile *h, int force)
 {
     struct bt_io_config config;

@@ -29,26 +29,23 @@ struct a2dp_avdtpCfg {
     int f12;
 };
 
-extern const char msg_packetsDropped[] __asm__("s_0839001c");
-
 int btaudio_encodeHex(const void *data, int len, char **out) __asm__("FUN_0820522c");
 void *avdt_connAddr(void *l) __asm__("FUN_0821c9f0");
 void bt_lnkGetAddr(void *l, struct bt_addr *addr) __asm__("FUN_081f121c");
 int bt_addrFormat(struct bt_addr addr, char *buf) __asm__("FUN_0820230c");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 struct a2dp_avdtpCfg *btp_info(struct a2dp_conn *c) __asm__("FUN_082143c8");
 void a2dp_connStarted(struct a2dp_conn *c, void *arg) __asm__("FUN_08203634");
 void a2dp_audioOpen(struct a2dp_conn *c, struct a2dp_avdtpEv *ev) __asm__("FUN_08205b5c");
 int a2dp_audioClose(struct a2dp_conn *c) __asm__("FUN_082075b8");
 unsigned short rtp_unpack(struct a2dp_rtp *h, unsigned char *b) __asm__("FUN_0821cb88");
-int StarRec_PAL_abs(int v) __asm__("FUN_08048ee0");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_abs(int v) __asm__("StarRec_PAL_abs");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 void a2dp_connData(struct a2dp_conn *c, void *arg) __asm__("FUN_08203680");
 struct a2dp_buf *a2dp_q0Get(struct a2dp_conn *c, int wait) __asm__("FUN_0820899c");
 void a2dp_q1Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_08208b04");
 struct a2dp_buf *a2dp_q3Get(struct a2dp_conn *c, int wait) __asm__("FUN_082073e0");
 void a2dp_q2Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_082072e8");
-
 
 static inline void a2dp_evConfigured(struct a2dp_conn *c, struct a2dp_avdtpEv *ev)
 {
@@ -473,7 +470,7 @@ static inline void a2dp_evMediaData(struct a2dp_conn *c, struct a2dp_avdtpEv *ev
     }
     if (c->encoder->seq != rtp.seq) {
         if (StarRec_PAL_abs(c->encoder->seq - rtp.seq) <= 9999) {
-            StarRec_PAL_sprintf(buf, msg_packetsDropped, rtp.seq - c->encoder->seq);
+            StarRec_PAL_sprintf(buf, "**** %d packets dropped ****", rtp.seq - c->encoder->seq);
             a2dp_connData(c, buf);
         }
         c->encoder->seq = rtp.seq + 1;

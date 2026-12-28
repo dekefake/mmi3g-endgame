@@ -7,12 +7,12 @@ struct RingBuf {
     unsigned count;
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-void *internStarRec_PAL_realloc(void *p, unsigned n) __asm__("FUN_080488f8");
-void *StarRec_PAL_memmove(void *d, const void *s, int n) __asm__("FUN_08049340");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void *internStarRec_PAL_realloc(void *p, unsigned n) __asm__("internStarRec_PAL_realloc");
+void *StarRec_PAL_memmove(void *d, const void *s, int n) __asm__("StarRec_PAL_memmove");
 
 int RingBuf_Destroy(struct RingBuf **pp) __asm__("FUN_08051a00");
 int RingBuf_Create(struct RingBuf **pp, unsigned size, unsigned grow) __asm__("FUN_08051a48");

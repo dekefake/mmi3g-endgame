@@ -4,12 +4,9 @@ struct BSSSPPDisconnect_req {
     int handle;
 };
 
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int sRcCtrl_BSSSPPDisconnect_callDataComposeFunc(void *gcf, struct BSSSPPDisconnect_req *req) __asm__("FUN_0811ef38");
-
-extern const char id_handle[] __asm__("s_0830a9f4");
-extern const char id_address[] __asm__("s_0830a854");
 
 int sRcCtrl_BSSSPPDisconnect_callDataComposeFunc(void *gcf, struct BSSSPPDisconnect_req *arg)
 {
@@ -20,8 +17,8 @@ int sRcCtrl_BSSSPPDisconnect_callDataComposeFunc(void *gcf, struct BSSSPPDisconn
         ret = 2;
     else if (req == 0)
         ret = 2;
-    else if (GCFStruct_AppendIntFV(gcf, id_handle, arg->handle) != 0
-             || GCFStruct_AppendStringFV(gcf, id_address, req->address) != 0)
+    else if (GCFStruct_AppendIntFV(gcf, "handle", arg->handle) != 0
+             || GCFStruct_AppendStringFV(gcf, "address", req->address) != 0)
         ret = 1;
     return ret;
 }

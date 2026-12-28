@@ -1,15 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppserver_gcf.h"
 
-extern const char msg_data[] __asm__("s_0837ac28");
-extern const char evt_name[] __asm__("s_0837ac64");
-extern const char ident_handle[] __asm__("s_0837abe4");
-extern const char msg_handleFailed[] __asm__("s_0837ac7c");
-extern const char ident_data[] __asm__("s_0837acac");
-extern const char msg_dataFailed[] __asm__("s_0837acb4");
-extern const char ident_length[] __asm__("s_0837ace4");
-extern const char msg_lengthFailed[] __asm__("s_0837acec");
-
 void oppserver_gcfPushData(struct oppgcf_handle *handle, const char *data, int length) __asm__("FUN_081c79f0");
 
 void oppserver_gcfPushData(struct oppgcf_handle *handle, const char *data, int length)
@@ -20,10 +11,10 @@ void oppserver_gcfPushData(struct oppgcf_handle *handle, const char *data, int l
         OPPGCF_CHECK_SELF(handle, 560, oppgcf_msgHandleNull, oppgcf_msgHandleFreed, oppgcf_msgHandleBad, return)
     } while (oppgcf_busy);
     do {
-        OPPGCF_CHECK_PTR(data, 561, msg_data, return)
+        OPPGCF_CHECK_PTR(data, 561, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == data\".\n", return)
     } while (oppgcf_busy);
     if (handle->server != 0 && handle->server->pSelf != 0 && handle->server == handle->server->pSelf
-        && GCFStruct_CreateEvnt(handle->dest, evt_name, &evt) == 0) {
+        && GCFStruct_CreateEvnt(handle->dest, "BSS_OPPSERVER_PUSH_DATA", &evt) == 0) {
         char *hex = 0;
         int hexLen = 0;
 
@@ -34,12 +25,12 @@ void oppserver_gcfPushData(struct oppgcf_handle *handle, const char *data, int l
                 hex = 0;
             }
         }
-        if (GCFStruct_AppendIntFV(evt, ident_handle, handle->id + 1) != 0)
-            CDispatcher_SendError2Router(handle->server->cdispatcher, msg_handleFailed);
-        if (GCFStruct_AppendStringFV(evt, ident_data, hex) != 0)
-            CDispatcher_SendError2Router(handle->server->cdispatcher, msg_dataFailed);
-        if (GCFStruct_AppendIntFV(evt, ident_length, length) != 0)
-            CDispatcher_SendError2Router(handle->server->cdispatcher, msg_lengthFailed);
+        if (GCFStruct_AppendIntFV(evt, "handle", handle->id + 1) != 0)
+            CDispatcher_SendError2Router(handle->server->cdispatcher, "GCFStruct_AppendIntFV() for 'handle' failed!");
+        if (GCFStruct_AppendStringFV(evt, "data", hex) != 0)
+            CDispatcher_SendError2Router(handle->server->cdispatcher, "GCFStruct_AppendStringFV() for 'data' failed!");
+        if (GCFStruct_AppendIntFV(evt, "length", length) != 0)
+            CDispatcher_SendError2Router(handle->server->cdispatcher, "GCFStruct_AppendIntFV() for 'length' failed!");
         oppserver_gcfSend(handle->server->cdispatcher, &evt);
         internStarRec_PAL_free(hex);
     }

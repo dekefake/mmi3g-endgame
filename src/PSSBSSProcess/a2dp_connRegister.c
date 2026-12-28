@@ -8,7 +8,7 @@ struct a2dp_ep {
     int f12;
 };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 int avdtp_register(struct a2dp_conn *c, struct a2dp_connBuf *buf, void (*cb)(void)) __asm__("FUN_08213c64");
 void a2dp_avdtpEvent(void) __asm__("FUN_08208ce0");
 int btaudio_encodeHex(const void *data, int len, char **out) __asm__("FUN_0820522c");

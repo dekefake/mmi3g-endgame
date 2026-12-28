@@ -20,19 +20,12 @@ struct MCtrl_evData {
     int handle;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 void MCtrlDump(struct MCtrl *m) __asm__("FUN_0822a9c8");
 int sMCtrl_Disconnect(struct MCtrl *m, struct MCtrl_inst *inst, int which) __asm__("FUN_08229da4");
 void MCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(void *arg, int status) __asm__("FUN_0822ab2c");
-
-extern const char msg_noInst[] __asm__("s_08392154");
-extern const char msg_discFailed[] __asm__("s_083921a8");
-extern const char msg_aborted[] __asm__("s_08392200");
-extern const char msg_discarded[] __asm__("s_08392258");
-
-extern const char msg_badOut[] __asm__("s_08390f64");
 
 static int sMCtrl_GetInstByGapHandle(struct MCtrl *m, int handle, struct MCtrl_inst **out, int *which)
 {
@@ -41,7 +34,7 @@ static int sMCtrl_GetInstByGapHandle(struct MCtrl *m, int handle, struct MCtrl_i
 
     if (m != 0) {
         if (out == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badOut);
+            CDispatcher_SendError2Router(m->owner, "sMCtrl_GetInstBySvcHandle(), invalid parameter \"ppInstData\".");
         else {
             register int b __asm__("r2"), c __asm__("r3");
             *out = 0;
@@ -77,17 +70,21 @@ void MCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(void *arg, int status)
             register int b __asm__("r2"), c __asm__("r3");
             __asm__ ("" : "=r" (b), "=r" (c));
             if (sMCtrl_GetInstByGapHandle(d->m, d->handle, &inst, &which) != 0) {
-                CDispatcher_SendError2Router(d->m->owner, msg_noInst);
+                CDispatcher_SendError2Router(d->m->owner,
+                    "MCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(), sMCtrl_GetInstByGapHandle() failed.");
                 MCtrlDump(d->m);
             } else {
                 inst->f188 = 0;
                 if (sMCtrl_Disconnect(d->m, inst, which) != 0)
-                    CDispatcher_SendError2Router(d->m->owner, msg_discFailed);
+                    CDispatcher_SendError2Router(d->m->owner,
+                        "MCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(), function call sMCtrl_Disconnect() failed.");
             }
         } else if (status == 2)
-            CDispatcher_SendWarning2Router(d->m->owner, msg_aborted);
+            CDispatcher_SendWarning2Router(d->m->owner,
+                "MCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(), event BSS_GAP_SERVICE_DISCONNECT aborted.");
         else
-            CDispatcher_SendWarning2Router(d->m->owner, msg_discarded);
+            CDispatcher_SendWarning2Router(d->m->owner,
+                "MCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(), event BSS_GAP_SERVICE_DISCONNECT discarded.");
     }
     internStarRec_PAL_free(arg);
 }

@@ -52,97 +52,22 @@ struct VCard_devDataEvt {
     void *values;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
 char *sVCardDyn_ToUpper(char *s, int n) __asm__("FUN_0809bdd4");
 int VCardDyn_InsertExtendedData(struct VCardDyn *vc, struct VCard_devDataEvt *evt) __asm__("FUN_080a4800");
 int VCardDyn_BssOppServerDisconnect_Call(struct VCardDyn *vc, int handle) __asm__("FUN_080a0538");
 int VCard_ServiceDisconnect_Event(struct VCardDyn *vc, void *service) __asm__("FUN_0809f150");
-extern const char s_082b5774[] __asm__("s_082b5774");
-extern const char s_082b577c[] __asm__("s_082b577c");
-extern const char s_082b5860[] __asm__("s_082b5860");
-extern const char s_082b586c[] __asm__("s_082b586c");
-extern const char s_082b59f0[] __asm__("s_082b59f0");
-extern const char s_082b59f4[] __asm__("s_082b59f4");
-extern const char s_082b5a40[] __asm__("s_082b5a40");
-extern const char s_082b5cb4[] __asm__("s_082b5cb4");
-extern const char s_082b5fc4[] __asm__("s_082b5fc4");
-extern const char s_082b6240[] __asm__("s_082b6240");
-extern const char s_082b6248[] __asm__("s_082b6248");
-extern const char s_082b6478[] __asm__("s_082b6478");
-extern const char s_082b6524[] __asm__("s_082b6524");
-extern const char s_082b6528[] __asm__("s_082b6528");
-extern const char s_082b7ad8[] __asm__("s_082b7ad8");
-extern const char s_082b7b2c[] __asm__("s_082b7b2c");
-extern const char s_082b7b40[] __asm__("s_082b7b40");
-extern const char s_082b7b44[] __asm__("s_082b7b44");
-extern const char s_082b7b48[] __asm__("s_082b7b48");
-extern const char s_082b7b4c[] __asm__("s_082b7b4c");
-extern const char s_082b7b50[] __asm__("s_082b7b50");
-extern const char s_082b7b5c[] __asm__("s_082b7b5c");
-extern const char s_082b7b64[] __asm__("s_082b7b64");
-extern const char s_082b7b6c[] __asm__("s_082b7b6c");
-extern const char s_082b7b80[] __asm__("s_082b7b80");
-extern const char s_082b7b88[] __asm__("s_082b7b88");
-extern const char s_082b7b90[] __asm__("s_082b7b90");
-extern const char s_082b7b9c[] __asm__("s_082b7b9c");
-extern const char s_082b7ba4[] __asm__("s_082b7ba4");
-extern const char s_082b7bac[] __asm__("s_082b7bac");
-extern const char s_082b7bb8[] __asm__("s_082b7bb8");
-extern const char s_082b7bc4[] __asm__("s_082b7bc4");
-extern const char s_082b7bd0[] __asm__("s_082b7bd0");
-extern const char s_082b7bdc[] __asm__("s_082b7bdc");
-extern const char s_082b7be8[] __asm__("s_082b7be8");
-extern const char s_082b7bf4[] __asm__("s_082b7bf4");
-extern const char s_082b7bf8[] __asm__("s_082b7bf8");
-extern const char s_082b7c24[] __asm__("s_082b7c24");
-extern const char s_082b7c28[] __asm__("s_082b7c28");
-extern const char s_082b7c48[] __asm__("s_082b7c48");
-extern const char s_082b7cb0[] __asm__("s_082b7cb0");
-extern const char s_082b7d18[] __asm__("s_082b7d18");
-extern const char s_082b7d20[] __asm__("s_082b7d20");
-extern const char s_082b7d28[] __asm__("s_082b7d28");
-extern const char s_082b7d2c[] __asm__("s_082b7d2c");
-extern const char s_082b7d30[] __asm__("s_082b7d30");
-extern const char s_082b7d3c[] __asm__("s_082b7d3c");
-extern const char s_082b7d40[] __asm__("s_082b7d40");
-extern const char s_082b7d48[] __asm__("s_082b7d48");
-extern const char s_082b7d50[] __asm__("s_082b7d50");
-extern const char s_082b7d58[] __asm__("s_082b7d58");
-extern const char s_082b7d60[] __asm__("s_082b7d60");
-extern const char s_082b7d64[] __asm__("s_082b7d64");
-extern const char s_082b7d70[] __asm__("s_082b7d70");
-extern const char s_082b7d7c[] __asm__("s_082b7d7c");
-extern const char s_082b7d84[] __asm__("s_082b7d84");
-extern const char s_082b7d8c[] __asm__("s_082b7d8c");
-extern const char s_082b7d94[] __asm__("s_082b7d94");
-extern const char s_082b7d9c[] __asm__("s_082b7d9c");
-extern const char s_082b7da0[] __asm__("s_082b7da0");
-extern const char s_082b7da4[] __asm__("s_082b7da4");
-extern const char s_082b7dac[] __asm__("s_082b7dac");
-extern const char s_082b7db4[] __asm__("s_082b7db4");
-extern const char s_082b7dbc[] __asm__("s_082b7dbc");
-extern const char s_082b7dc0[] __asm__("s_082b7dc0");
-extern const char s_082b7dc8[] __asm__("s_082b7dc8");
-extern const char s_082b7dd4[] __asm__("s_082b7dd4");
-extern const char s_082b7dec[] __asm__("s_082b7dec");
-extern const char s_082b7df0[] __asm__("s_082b7df0");
-extern const char s_082b7e58[] __asm__("s_082b7e58");
-extern const char s_082b7ec0[] __asm__("s_082b7ec0");
-extern const char s_082b7f1c[] __asm__("s_082b7f1c");
-extern const char s_082b7f78[] __asm__("s_082b7f78");
-extern const char s_082b7fe4[] __asm__("s_082b7fe4");
-extern const char s_082b804c[] __asm__("s_082b804c");
 
 int sVCardDyn_PDIParser_PropertyCallback(void *arg, struct PDIEvent *ev) __asm__("FUN_0809dde0");
 
@@ -177,7 +102,8 @@ int sVCardDyn_PDIParser_PropertyCallback(void *arg, struct PDIEvent *ev)
     }
     data = internStarRec_PAL_malloc(sizeof(*data));
     if (data == 0) {
-        CDispatcher_SendError2Router(vc->owner, s_082b7ad8);
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCardDyn_PDIParser_PropertyCallback(), function call StarRec_PAL_malloc() failed.");
         goto out;
     }
     i = 0;
@@ -188,88 +114,89 @@ int sVCardDyn_PDIParser_PropertyCallback(void *arg, struct PDIEvent *ev)
         buf1 = internStarRec_PAL_malloc(0x401);
         if (buf1 != 0 && StarRec_PAL_memset(buf1, 0, 0x401) != 0 && (buf2 = internStarRec_PAL_malloc(0x101)) != 0
             && StarRec_PAL_memset(buf2, 0, 0x101) != 0) {
-            StarRec_PAL_sprintf(buf1, s_082b7b2c, ev->f0, ev->id, ev->name);
-            StarRec_PAL_sprintf(buf2, s_082b7b40);
+            StarRec_PAL_sprintf(buf1, "-P-: %d, %02d, [%s]", ev->f0, ev->id, ev->name);
+            StarRec_PAL_sprintf(buf2, " [");
             while (ev->params[i] != -1) {
                 vc->pdi->GetPropParamName(ev->params[i], &dname);
                 if (dname != 0) {
                     if (i != 0)
-                        StarRec_PAL_strcat(buf2, s_082b7b44);
+                        StarRec_PAL_strcat(buf2, ", ");
                     StarRec_PAL_strcat(buf2, dname);
                 }
                 if (++i > 9)
                     break;
             }
-            StarRec_PAL_strcat(buf2, s_082b7b48);
+            StarRec_PAL_strcat(buf2, "]");
             StarRec_PAL_strcat(buf1, buf2);
-            StarRec_PAL_sprintf(buf2, s_082b7b4c);
+            StarRec_PAL_sprintf(buf2, " ");
             switch (ev->encoding) {
             case 0:
-                StarRec_PAL_strcat(buf2, s_082b7b50);
+                StarRec_PAL_strcat(buf2, "NOT ENOCDED");
                 break;
             case 1:
-                StarRec_PAL_strcat(buf2, s_082b7b5c);
+                StarRec_PAL_strcat(buf2, "7BIT");
                 break;
             case 2:
-                StarRec_PAL_strcat(buf2, s_082b7b64);
+                StarRec_PAL_strcat(buf2, "8BIT");
                 break;
             case 3:
-                StarRec_PAL_strcat(buf2, s_082b7b6c);
+                StarRec_PAL_strcat(buf2, "QUOTED-PRINTABLE");
                 break;
             case 4:
-                StarRec_PAL_strcat(buf2, s_082b7b80);
+                StarRec_PAL_strcat(buf2, "BASE64");
                 break;
             default:
-                StarRec_PAL_strcat(buf2, s_082b7b88);
+                StarRec_PAL_strcat(buf2, "UNKNOWN");
                 break;
             }
-            StarRec_PAL_strcat(buf2, s_082b59f0);
+            StarRec_PAL_strcat(buf2, "");
             StarRec_PAL_strcat(buf1, buf2);
-            StarRec_PAL_sprintf(buf2, s_082b7b4c);
+            StarRec_PAL_sprintf(buf2, " ");
             switch (ev->charset) {
             case 0:
-                StarRec_PAL_strcat(buf2, s_082b7b90);
+                StarRec_PAL_strcat(buf2, "US-ASCII");
                 break;
             case 1:
-                StarRec_PAL_strcat(buf2, s_082b7b9c);
+                StarRec_PAL_strcat(buf2, "UTF-8");
                 break;
             case 2:
-                StarRec_PAL_strcat(buf2, s_082b7ba4);
+                StarRec_PAL_strcat(buf2, "UTF-16");
                 break;
             case 3:
-                StarRec_PAL_strcat(buf2, s_082b7bac);
+                StarRec_PAL_strcat(buf2, "ISO-8859-1");
                 break;
             case 4:
-                StarRec_PAL_strcat(buf2, s_082b7bb8);
+                StarRec_PAL_strcat(buf2, "ISO-8859-5");
                 break;
             case 5:
-                StarRec_PAL_strcat(buf2, s_082b7bc4);
+                StarRec_PAL_strcat(buf2, "ISO-8859-7");
                 break;
             case 6:
-                StarRec_PAL_strcat(buf2, s_082b7bd0);
+                StarRec_PAL_strcat(buf2, "ISO-8859-9");
                 break;
             case 7:
-                StarRec_PAL_strcat(buf2, s_082b7bdc);
+                StarRec_PAL_strcat(buf2, "ISO-8859-15");
                 break;
             case 8:
-                StarRec_PAL_strcat(buf2, s_082b7be8);
+                StarRec_PAL_strcat(buf2, "SHIFT_JIS");
                 break;
             default:
-                StarRec_PAL_strcat(buf2, s_082b7b88);
+                StarRec_PAL_strcat(buf2, "UNKNOWN");
                 break;
             }
             i = 0;
-            StarRec_PAL_strcat(buf2, s_082b59f0);
+            StarRec_PAL_strcat(buf2, "");
             StarRec_PAL_strcat(buf1, buf2);
-            StarRec_PAL_sprintf(buf2, s_082b7bf4, ev->list->count);
+            StarRec_PAL_sprintf(buf2, " %d", ev->list->count);
             StarRec_PAL_strcat(buf1, buf2);
             CDispatcher_SendInfo2Router(vc->owner, buf1);
             for (; i < ev->list->count; i++) {
                     if (vc->pdi->IsParamPresent(0x12, ev->params) == 1)
-                        StarRec_PAL_sprintf(buf1, s_082b7bf8, s_082b7c24, i, ev->list->item[i].type,
+                        StarRec_PAL_sprintf(buf1, "%s: %d={ %02d, %d, %04d, \"not printable\" }", "---", i,
+                            ev->list->item[i].type,
                                             ev->list->item[i].x, ev->list->item[i].len);
                     else
-                        StarRec_PAL_sprintf(buf1, s_082b7c28, s_082b7c24, i, ev->list->item[i].type,
+                        StarRec_PAL_sprintf(buf1, "%s: %d={ %02d, %d, %04d, \"%s\" }", "---", i, ev->list->item[i].type,
                                             ev->list->item[i].x, ev->list->item[i].len, ev->list->item[i].value);
                     CDispatcher_SendInfo2Router(vc->owner, buf1);
                     if (i > 9)
@@ -283,213 +210,215 @@ int sVCardDyn_PDIParser_PropertyCallback(void *arg, struct PDIEvent *ev)
     }
     if (GCFStrArray_Init(&data->params) != 0) {
         ret = 2;
-        CDispatcher_SendError2Router(vc->owner, s_082b7c48);
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCardDyn_PDIParser_PropertyCallback(), function call GCFStrArray_Init( &pData->pParamList ) failed.");
         goto out;
     }
     if (GCFStrArray_Init(&data->values) != 0) {
         ret = 2;
-        CDispatcher_SendError2Router(vc->owner, s_082b7cb0);
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCardDyn_PDIParser_PropertyCallback(), function call GCFStrArray_Init( &pData->pValueList ) failed.");
         goto out;
     }
     data->vc = vc;
     switch (ev->id) {
     case 0:
-        StarRec_PAL_strcpy(data->type, s_082b5774);
-        StarRec_PAL_strcpy(data->key, s_082b577c);
+        StarRec_PAL_strcpy(data->type, "VCARD");
+        StarRec_PAL_strcpy(data->key, "BEGIN");
         data->complete = 1;
         break;
     case 1:
-        StarRec_PAL_strcpy(data->type, s_082b5774);
-        StarRec_PAL_strcpy(data->key, s_082b6528);
+        StarRec_PAL_strcpy(data->type, "VCARD");
+        StarRec_PAL_strcpy(data->key, "END");
         data->complete = 1;
         break;
     case 2:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b59f4);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "NAME");
         data->complete = 1;
         break;
     case 3:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d18);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "PROFILE");
         data->complete = 1;
         break;
     case 4:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d20);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "SOURCE");
         data->complete = 1;
         break;
     case 5:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b586c);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "VERSION");
         data->complete = 1;
         break;
     case 6:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d28);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "N");
         data->complete = 1;
         break;
     case 7:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d2c);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "FN");
         data->complete = 1;
         break;
     case 8:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d30);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "NICKNAME");
         data->complete = 1;
         break;
     case 9:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b5cb4);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "TEL");
         data->complete = 1;
         break;
     case 10:
         if (ev->list->item[0].value != 0 && ev->list->item[0].len > 0)
             sVCardDyn_ToUpper(ev->list->item[0].value, ev->list->item[0].len);
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b5a40);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "CLASS");
         data->complete = 1;
         break;
     case 11:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d3c);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "GEO");
         data->complete = 1;
         break;
     case 12:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d40);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "BDAY");
         data->complete = 1;
         break;
     case 13:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b6478);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "TITLE");
         data->complete = 1;
         break;
     case 14:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d48);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "ROLE");
         data->complete = 1;
         break;
     case 15:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b6524);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "ORG");
         data->complete = 1;
         break;
     case 16:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b5fc4);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "ADR");
         data->complete = 1;
         break;
     case 17:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d50);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "LABEL");
         data->complete = 1;
         break;
     case 18:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b6240);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "EMAIL");
         data->complete = 1;
         break;
     case 19:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d58);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "MAILER");
         data->complete = 1;
         break;
     case 20:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d60);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "TZ");
         data->complete = 1;
         break;
     case 21:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d64);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "SORT-STRING");
         data->complete = 1;
         break;
     case 22:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d70);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "CATEGORIES");
         data->complete = 1;
         break;
     case 23:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d7c);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "AGENT");
         data->complete = 1;
         break;
     case 24:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d84);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "COMMENT");
         data->complete = 1;
         break;
     case 25:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d8c);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "NOTE");
         data->complete = ev->list->item[0].x;
         break;
     case 26:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d94);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "PRODID");
         data->complete = 1;
         break;
     case 27:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b6248);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "URL");
         data->complete = 1;
         break;
     case 28:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7d9c);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "REV");
         data->complete = 1;
         break;
     case 29:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7da0);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "UID");
         data->complete = 1;
         break;
     case 30:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7da4);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "SOUND");
         data->complete = ev->list->item[0].x;
         break;
     case 31:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7dac);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "PHOTO");
         data->complete = ev->list->item[0].x;
         break;
     case 32:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7db4);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "LOGO");
         data->complete = ev->list->item[0].x;
         break;
     case 33:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7dbc);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "KEY");
         data->complete = ev->list->item[0].x;
         break;
     case 34:
         if (ev->list->item[0].value != 0 && ev->list->item[0].len > 0)
             sVCardDyn_ToUpper(ev->list->item[0].value, ev->list->item[0].len);
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7dc0);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "X-CLASS");
         data->complete = 1;
         break;
     case 35:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7dc8);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "X-IRMC-LUID");
         data->complete = 1;
         break;
     case 36:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7dd4);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "X-IRMC-CALL-DATETIME");
         data->complete = 1;
         break;
     case 37:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7dec);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "X-");
         data->complete = 1;
         break;
     default:
-        StarRec_PAL_strcpy(data->type, s_082b5860);
-        StarRec_PAL_strcpy(data->key, s_082b7b88);
+        StarRec_PAL_strcpy(data->type, "PROPERTY");
+        StarRec_PAL_strcpy(data->key, "UNKNOWN");
         data->complete = 1;
         break;
     }
@@ -497,11 +426,13 @@ int sVCardDyn_PDIParser_PropertyCallback(void *arg, struct PDIEvent *ev)
         if (vc->pdi->GetPropParamName(ev->params[j], &pname) == 0) {
             if (GCFStrArray_Add(data->params, pname) != 0) {
                 ret = 2;
-                CDispatcher_SendError2Router(vc->owner, s_082b7e58);
+                CDispatcher_SendError2Router(vc->owner,
+                    "sVCardDyn_PDIParser_PropertyCallback(), function call GCFStrArray_Add( pData->pParamList, ...) failed.");
                 break;
             }
         } else {
-            CDispatcher_SendError2Router(vc->owner, s_082b7ec0);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCardDyn_PDIParser_PropertyCallback(), function call PDIParser_GetPropParamName() failed.");
             break;
         }
         if (++j > 9)
@@ -511,7 +442,8 @@ int sVCardDyn_PDIParser_PropertyCallback(void *arg, struct PDIEvent *ev)
     for (j = 0; j < ev->list->count; j++)
         if (GCFStrArray_Add(data->values, ev->list->item[j].value) != 0) {
             ret = 2;
-            CDispatcher_SendError2Router(vc->owner, s_082b7df0);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCardDyn_PDIParser_PropertyCallback(), function call GCFStrArray_Add( pData->pValueList, ...) failed.");
             break;
         }
     switch (ev->id) {
@@ -534,20 +466,23 @@ int sVCardDyn_PDIParser_PropertyCallback(void *arg, struct PDIEvent *ev)
     }
     if (GCFStrArray_GetNumOfItems(data->values, &n) != 0) {
         ret = 2;
-        CDispatcher_SendError2Router(vc->owner, s_082b7f1c);
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCardDyn_PDIParser_PropertyCallback(), function call GCFStrArray_GetNumOfItems() - failed.");
     } else {
         pad = 0;
         if (min >= n)
             pad = min - n;
         for (j = 0; j < pad; j++)
-            if (GCFStrArray_Add(data->values, s_082b59f0) != 0) {
+            if (GCFStrArray_Add(data->values, "") != 0) {
                 ret = 2;
-                CDispatcher_SendError2Router(vc->owner, s_082b7f78);
+                CDispatcher_SendError2Router(vc->owner,
+                    "sVCardDyn_PDIParser_PropertyCallback(), function call GCFStrArray_Add( pData->pValueList, ...) - failed.");
                 break;
             }
     }
     if (ret != 0) {
-        CDispatcher_SendInfo2Router(vc->owner, s_082b7fe4);
+        CDispatcher_SendInfo2Router(vc->owner,
+            "sVCardDyn_PDIParser_PropertyCallback(),No data inserted in OADB because of precedent error. Disconnect.");
         VCardDyn_BssOppServerDisconnect_Call(vc, vc->handle);
         VCard_ServiceDisconnect_Event(vc, vc->service);
         vc->flags.all |= 0x800;
@@ -571,7 +506,8 @@ int sVCardDyn_PDIParser_PropertyCallback(void *arg, struct PDIEvent *ev)
     }
     goto out;
 skip:
-    CDispatcher_SendInfo2Router(data->vc->owner, s_082b804c);
+    CDispatcher_SendInfo2Router(data->vc->owner,
+        "sVCardDyn_PDIParser_PropertyCallback(), ignore callback because 'complete' flag is ON");
 out:
     if (data != 0) {
         if (data->values != 0)

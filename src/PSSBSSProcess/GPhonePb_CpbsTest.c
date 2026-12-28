@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-builtin */
 struct GPhoneReq {
     int id;
     unsigned int code;
@@ -28,10 +28,8 @@ struct GPhonePb {
     char list[0x164 - 0x128];
 };
 
-extern const char s_ATCPBS_T[] __asm__("s_0835a87c");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void *cb, struct GPhonePb *p) __asm__("FUN_081672e4");
 int GPhoneJob_Trigger(void *j) __asm__("FUN_08167388");
 
@@ -41,7 +39,7 @@ int GPhonePb_CpbsTest(struct GPhonePb *p, void *cb)
 {
     int ret = 0;
     if (GPhoneJob_GetState(p->job) == 0) {
-        sprintf(p->cmd, s_ATCPBS_T);
+        sprintf(p->cmd, "AT+CPBS=?\r");
         if (GPhoneJob_Start(p->job, p->cmd, p->timeout, 0, p->retry, cb, p) != 0)
             ret = -2;
     } else

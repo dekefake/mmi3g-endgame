@@ -12,17 +12,14 @@ struct SMS {
     char imsi[0x20];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int SMS_PhoneReadIMEI_Call(struct SMS *m, char *value) __asm__("FUN_080962e8");
 int SMS_PhoneReadIMSI_Call(struct SMS *m, char *value) __asm__("FUN_080964f8");
 int SMS_PhoneReadSIMID_Call(struct SMS *m, char *value) __asm__("FUN_08096708");
 int SMS_GetControlMode(struct SMS *m) __asm__("FUN_080918e8");
 int SMS_Availability_Event(struct SMS *m, int value) __asm__("FUN_080960e4");
-
-extern const char msg_notOpen[] __asm__("s_082a81d0");
-extern const char msg_availFailed[] __asm__("s_082a8200");
 
 int sSMS_CheckAvailability(struct SMS *m, int btAvail, int simReady, int phoneAvail)
     __asm__("FUN_0809298c");
@@ -47,7 +44,7 @@ int sSMS_CheckAvailability(struct SMS *m, int btAvail, int simReady, int phoneAv
                 do {
                     if (SMS_GetControlMode(m) != 2) {
                         state = 0;
-                        CDispatcher_SendError2Router(m->owner, msg_notOpen);
+                        CDispatcher_SendError2Router(m->owner, "sSMS_GetPhoneInfo(), SMS is not in OPEN mode.");
                     }
                     switch (state) {
                     case 1:
@@ -85,7 +82,7 @@ int sSMS_CheckAvailability(struct SMS *m, int btAvail, int simReady, int phoneAv
         if (avail != m->avail) {
             m->avail = avail;
             if (SMS_Availability_Event(m, avail) != 0)
-                CDispatcher_SendError2Router(m->owner, msg_availFailed);
+                CDispatcher_SendError2Router(m->owner, "sSMS_CheckAvailability(), SMS_Availability_Event() failed.");
         }
     }
     return ret;

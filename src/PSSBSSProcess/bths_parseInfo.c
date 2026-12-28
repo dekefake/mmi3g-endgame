@@ -20,8 +20,8 @@ struct bths {
 };
 
 char *bths_nextField(char *s) __asm__("FUN_08101880");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
 
 int bths_parseInfo(struct bths *ctx, char *s) __asm__("FUN_081018d4");
 

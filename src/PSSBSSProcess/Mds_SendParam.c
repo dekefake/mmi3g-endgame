@@ -29,7 +29,7 @@ struct Mds {
     int f58c;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneSrv_SendParam(struct GPhoneSrv *s, struct GPhoneParam *p) __asm__("FUN_0815b2b0");
 
 void Mds_SendParam(struct Mds *h, unsigned int type) __asm__("FUN_081787b4");

@@ -20,23 +20,12 @@ struct MediaConnected_evt {
     int service;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int EventMgr_Send(void *mgr, const char *name, void *data, void *composeFunc) __asm__("FUN_080483b8");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int EventMgr_Send(void *mgr, const char *name, void *data, void *composeFunc) __asm__("EventMgr_Send");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int MCtrl_GetServiceTypeString(int type, const char **out) __asm__("FUN_081fb9b0");
 int sMCtrl_MediaConnected_eventDataComposeFunc(void *gcf, struct MediaConnected_evt *evt) __asm__("FUN_0822e0f8");
 int MCtrl_MediaConnected_Event(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822e06c");
-
-extern const char msg_badInst[] __asm__("s_08397c3c");
-extern const char str_mediaConnected[] __asm__("s_08397c7c");
-extern const char msg_sendFailed[] __asm__("s_08397c98");
-extern const char id_media_name[] __asm__("s_08397cdc");
-extern const char msg_mediaNameFailed[] __asm__("s_08397ce8");
-extern const char id_address[] __asm__("s_08397d54");
-extern const char msg_addressFailed[] __asm__("s_08397d5c");
-extern const char msg_serviceTypeFailed[] __asm__("s_08397dc4");
-extern const char id_service[] __asm__("s_08397e18");
-extern const char msg_serviceFailed[] __asm__("s_08397e20");
 
 int MCtrl_MediaConnected_Event(struct MCtrl *m, struct MCtrl_inst *inst)
 {
@@ -48,16 +37,17 @@ int MCtrl_MediaConnected_Event(struct MCtrl *m, struct MCtrl_inst *inst)
         ret = 1;
     else if (inst == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badInst);
+        CDispatcher_SendError2Router(m->owner, "MCtrl_MediaConnected_Event(), invalid parameter \"pInstData\".");
     } else {
         evt.m = m;
         evt.mediaName = inst->mediaName;
         evt.address = inst->addr;
         evt.service = inst->service;
-        r = EventMgr_Send(m->eventMgr, str_mediaConnected, &evt, sMCtrl_MediaConnected_eventDataComposeFunc);
+        r = EventMgr_Send(m->eventMgr, "MEDIACTRL_MEDIA_CONNECTED", &evt, sMCtrl_MediaConnected_eventDataComposeFunc);
         if (r != 0 && r != 3) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "MCtrl_MediaConnected_Event(), function call EventMgr_Send() failed.");
         }
     }
     return ret;
@@ -72,17 +62,21 @@ int sMCtrl_MediaConnected_eventDataComposeFunc(void *gcf, struct MediaConnected_
         ret = 2;
     else if (evt == 0)
         ret = 2;
-    else if (GCFStruct_AppendStringFV(gcf, id_media_name, evt->mediaName) != 0) {
+    else if (GCFStruct_AppendStringFV(gcf, "media_name", evt->mediaName) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(evt->m->owner, msg_mediaNameFailed);
-    } else if (GCFStruct_AppendStringFV(gcf, id_address, evt->address) != 0) {
+        CDispatcher_SendError2Router(evt->m->owner,
+            "sMCtrl_MediaConnected_eventDataComposeFunc(), GCFStruct_AppendStringFV() failed for parameter media_name.");
+    } else if (GCFStruct_AppendStringFV(gcf, "address", evt->address) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(evt->m->owner, msg_addressFailed);
+        CDispatcher_SendError2Router(evt->m->owner,
+            "sMCtrl_MediaConnected_eventDataComposeFunc(), GCFStruct_AppendStringFV() failed for parameter address.");
     } else if (MCtrl_GetServiceTypeString(evt->service, &service) == 1)
-        CDispatcher_SendError2Router(evt->m->owner, msg_serviceTypeFailed);
-    else if (GCFStruct_AppendStringFV(gcf, id_service, service) != 0) {
+        CDispatcher_SendError2Router(evt->m->owner,
+            "sMCtrl_MediaConnected_eventDataComposeFunc(), MCtrl_GetServiceTypeString() failed.");
+    else if (GCFStruct_AppendStringFV(gcf, "service", service) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(evt->m->owner, msg_serviceFailed);
+        CDispatcher_SendError2Router(evt->m->owner,
+            "sMCtrl_MediaConnected_eventDataComposeFunc(), GCFStruct_AppendStringFV() failed for parameter service.");
     }
     return ret;
 }

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 
 int ObjectAccessCore_OICmplx_NormalizeNumber(const char *src, char *dst, unsigned int max) __asm__("FUN_08079264");
 

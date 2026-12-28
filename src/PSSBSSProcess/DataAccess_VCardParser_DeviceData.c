@@ -43,11 +43,11 @@ struct VCParser {
     int codec;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int dproto_FreeList(void *head) __asm__("FUN_080aec34");
 int DataAccess_AllocateParseBuffer(struct DataAccess *da, int codec, const char *data, unsigned int len,
                                    char **ppParseBuf, unsigned int *pParseLen) __asm__("FUN_080635d0");
@@ -56,13 +56,6 @@ int VCard_parseVCard(struct DataAccess *da, int mode, char *buf, unsigned int le
 int DataAccess_DeviceData_VCEntryEvent(struct DataAccess *da, int data, int type, int key, int complete, int count,
                                        struct VCParser *parser) __asm__("FUN_08068744");
 
-extern const char msg_badParser[] __asm__("s_0826d8c8");
-extern const char msg_allocFailed[] __asm__("s_0826d90c");
-extern const char msg_parseFailed[] __asm__("s_0826d968");
-extern const char msg_badProp[] __asm__("s_0826d9b8");
-extern const char msg_entryFailed[] __asm__("s_0826da08");
-extern const char msg_copyFailed[] __asm__("s_0826da68");
-
 int DataAccess_VCardParser_DeviceData(struct DataAccess *da, struct VCParser *parser, int mode) __asm__("FUN_08068cf4");
 
 #define EV(type, prop, count) \
@@ -70,7 +63,7 @@ int DataAccess_VCardParser_DeviceData(struct DataAccess *da, struct VCParser *pa
                                            parser); \
     if (r != 0) { \
         ret = 1; \
-        CDispatcher_SendError2Router(da->owner, msg_entryFailed); \
+        CDispatcher_SendError2Router(da->owner, "DataAccess_VCardParser_DeviceData(), function call DataAccess_DeviceData_VCEntryEvent() failed"); \
     }
 
 int DataAccess_VCardParser_DeviceData(struct DataAccess *da, struct VCParser *parser, int mode)
@@ -97,20 +90,22 @@ int DataAccess_VCardParser_DeviceData(struct DataAccess *da, struct VCParser *pa
         ret = 1;
     else if (parser == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_badParser);
+        CDispatcher_SendError2Router(da->owner, "DataAccess_VCardParser_DeviceData(): Invalid Ptr (pParserObject).");
     }
 
     if (mode == 0) {
         if (DataAccess_AllocateParseBuffer(da, parser->codec, parser->buf, parser->dataLen, &parseBuf, &parseLen)
             != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_allocFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_VCardParser_DeviceData(): function call DataAccess_AllocateParseBuffer() failed.");
         }
     } else {
         if (DataAccess_AllocateParseBuffer(da, parser->codec, parser->buf, parser->dataLen, &parseBuf, &parseLen)
             != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_allocFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_VCardParser_DeviceData(): function call DataAccess_AllocateParseBuffer() failed.");
         }
         parser->buffered = 0;
     }
@@ -147,12 +142,14 @@ int DataAccess_VCardParser_DeviceData(struct DataAccess *da, struct VCParser *pa
             } else {
                 done = 1;
                 ret = 1;
-                CDispatcher_SendError2Router(da->owner, msg_parseFailed);
+                CDispatcher_SendError2Router(da->owner,
+                    "DataAccess_VCardParser_DeviceData(): function call VCard_parseVCard() failed.");
             }
         } else {
             if (parser->result.pCurrentProp == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(da->owner, msg_badProp);
+                CDispatcher_SendError2Router(da->owner,
+                    "DataAccess_VCardParser_DeviceData(): Ptr [parseResult.pCurrentProp] invalid.");
             }
             switch (parser->result.pCurrentProp->key) {
             case 0: EV(0, 0, da->entryCount); break;
@@ -235,7 +232,8 @@ int DataAccess_VCardParser_DeviceData(struct DataAccess *da, struct VCParser *pa
             } else {
                 parser->readLen = 0;
                 ret = 1;
-                CDispatcher_SendError2Router(da->owner, msg_copyFailed);
+                CDispatcher_SendError2Router(da->owner,
+                    "DataAccess_VCardParser_DeviceData(): Error copy RemainingStream to [pSendBuf].");
             }
         }
     }

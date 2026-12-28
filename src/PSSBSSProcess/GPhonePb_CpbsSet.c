@@ -31,11 +31,9 @@ struct GPhonePb {
     char list[0x164 - 0x128];
 };
 
-extern const char s_ATCPBS_S[] __asm__("s_0835a888");
-
 char *GPhonePb_StorageName(unsigned int storage) __asm__("FUN_081a3cdc");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void *cb, struct GPhonePb *p) __asm__("FUN_081672e4");
 int GPhoneJob_Trigger(void *j) __asm__("FUN_08167388");
 
@@ -48,7 +46,7 @@ int GPhonePb_CpbsSet(struct GPhonePb *p, void *cb, unsigned int storage)
     if (*name == 0)
         ret = -1;
     else if (GPhoneJob_GetState(p->job) == 0) {
-        sprintf(p->cmd, s_ATCPBS_S, name);
+        sprintf(p->cmd, "AT+CPBS=\"%s\"\r", name);
         if (GPhoneJob_Start(p->job, p->cmd, p->timeout, 0, p->retry, cb, p) != 0)
             ret = -2;
         else {

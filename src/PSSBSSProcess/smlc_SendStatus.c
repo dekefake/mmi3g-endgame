@@ -12,7 +12,6 @@ struct smlc_out {
 };
 
 extern struct smlc_out smlc_out __asm__("d_083d46cc");
-extern const char str_zero[] __asm__("d_082e5f30");
 
 struct smlc_item *smlc_ItemStatus(void *cmd, unsigned short status) __asm__("FUN_080d92d0");
 unsigned char wbxml_StrCmp(struct wbxml_in *s, const char *b) __asm__("FUN_080da1f4");
@@ -27,7 +26,7 @@ int smlc_SendStatus(void *cmd, unsigned short status)
     smlc_out.item = smlc_ItemStatus(cmd, status);
     if (smlc_out.item == 0)
         return 12;
-    if (wbxml_StrCmp(&smlc_out.item->data, str_zero) == 0)
+    if (wbxml_StrCmp(&smlc_out.item->data, "0") == 0)
         return 0;
     ret = smlc_ItemSend(smlc_out.item, 0);
     if (ret == 0 || ret == 2)

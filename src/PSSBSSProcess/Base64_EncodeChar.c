@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 char Base64_EncodeChar(unsigned char c) __asm__("FUN_08104f7c");
 
 char Base64_EncodeChar(unsigned char c)

@@ -13,35 +13,20 @@ struct DD_authenticateCall {
     char userid[128];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-int GCFStruct_GetIdentifier(void *req, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("FUN_08048268");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_GetIdentifier(void *req, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("GCFStruct_GetString");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int Protocol_fromStr(const char *s, int *out) __asm__("FUN_08089cf8");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("FUN_080472a8");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertSysCall");
 int DeviceData_Authenticate_SysCallResp(struct DeviceData *m, void *resp, int service, int result)
     __asm__("FUN_0808dc68");
 void DD_GcfMsgMgr_Call_AuthenticateCB(void) __asm__("FUN_0807fa68");
-
-extern const char msg_noCall[] __asm__("s_082a2274");
-extern const char msg_badType[] __asm__("s_082a22c0");
-extern const char msg_respFailed[] __asm__("s_082a22fc");
-extern const char key_service[] __asm__("s_0829bc3c");
-extern const char msg_service[] __asm__("s_082a2354");
-extern const char msg_serviceType[] __asm__("s_082a23b4");
-extern const char key_pin[] __asm__("d_082a2403+1");
-extern const char msg_pin[] __asm__("s_082a2408");
-extern const char key_userid[] __asm__("s_082a2460");
-extern const char msg_userid[] __asm__("s_082a2468");
-extern const char msg_tooLong[] __asm__("s_082a24c0");
-extern const char msg_mallocFailed[] __asm__("s_082a2504");
-extern const char msg_insertFailed[] __asm__("s_082a2558");
-extern const char msg_sendFailed[] __asm__("s_082a25b0");
 
 int sDeviceData_Authenticate_SysCallCB(struct DeviceData *m, int *call) __asm__("FUN_0808dd58");
 
@@ -60,36 +45,43 @@ int sDeviceData_Authenticate_SysCallCB(struct DeviceData *m, int *call)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_Authenticate_SysCallCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (*call != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sDeviceData_Authenticate_SysCallCB(), invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_Authenticate_SysCallCB(), function call GCFStruct_CreateRespHeader() failed");
     } else {
-        if (GCFStruct_GetIdentifier(call, key_service, &serviceStr) != 0) {
+        if (GCFStruct_GetIdentifier(call, "service", &serviceStr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_service);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_Authenticate_SysCallCB(), function call GCFStruct_GetIdentifier(service) failed.");
         } else if (Protocol_fromStr(serviceStr, &service) == 1) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_serviceType);
-        } else if (GCFStruct_GetString(call, key_pin, &pin) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_Authenticate_SysCallCB(), function call DD_ServiceTypeID() failed.");
+        } else if (GCFStruct_GetString(call, "pin", &pin) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_pin);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_Authenticate_SysCallCB(), function call GCFStruct_GetString(pin) failed.");
         } else if (StarRec_PAL_strlen(pin) > 127) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_tooLong);
-        } else if (GCFStruct_GetString(call, key_userid, &userid) != 0) {
+            CDispatcher_SendError2Router(m->owner, "sDeviceData_Authenticate_SysCallCB(), parameter pin is too long.");
+        } else if (GCFStruct_GetString(call, "userid", &userid) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_userid);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_Authenticate_SysCallCB(), function call GCFStruct_GetString(userid) failed.");
         } else if (StarRec_PAL_strlen(userid) > 127) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_tooLong);
+            CDispatcher_SendError2Router(m->owner, "sDeviceData_Authenticate_SysCallCB(), parameter pin is too long.");
         } else if ((sc = internStarRec_PAL_calloc(1, sizeof(*sc))) == 0) {
             result = 5;
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_mallocFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_Authenticate_SysCallCB(), function call StarRec_PAL_malloc() failed.");
         } else {
             sc->m = m;
             sc->resp = resp;
@@ -100,13 +92,15 @@ int sDeviceData_Authenticate_SysCallCB(struct DeviceData *m, int *call)
                 internStarRec_PAL_free(sc);
                 ret = 1;
                 result = 5;
-                CDispatcher_SendError2Router(m->owner, msg_insertFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_Authenticate_SysCallCB(), function call GCFMsgMgr_InsertSysCall() failed.");
             }
         }
         if (ret == 1) {
             if (DeviceData_Authenticate_SysCallResp(m, resp, 0, result) != 0) {
                 GCFStruct_FreeGCFStruct(resp);
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_Authenticate_SysCallCB(), function call DeviceData_Authenticate_SysCallResp() failed.");
             } else
                 ret = 0;
         }

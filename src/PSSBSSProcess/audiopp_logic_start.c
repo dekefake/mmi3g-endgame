@@ -3,6 +3,8 @@
 
 int audiopp_logic_start(void) __asm__("FUN_081d4a04");
 
+struct audiopp_logic audiopp_logic __asm__("d_083b6630") = { 0 };
+
 int audiopp_logic_start(void)
 {
     int ret = 0;

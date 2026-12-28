@@ -11,9 +11,9 @@ struct DialUpProcList {
     struct DialUpProc proc[10];
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int DialUp_ProcListRemove(struct DialUpProcList *l, const char *name, int *pid, int *fdIn, int *fdOut) __asm__("FUN_08161600");
 
 int DialUp_ProcListRemove(struct DialUpProcList *l, const char *name, int *pid, int *fdIn, int *fdOut)

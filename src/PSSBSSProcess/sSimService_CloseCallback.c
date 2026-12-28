@@ -38,45 +38,21 @@ struct sSimService {
     void *eventMgr;
 };
 
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
 int SIMClient_close(void *client) __asm__("FUN_0815e984");
 int SIMClient_deInit(void *client) __asm__("FUN_0815e822");
-int GCFStruct_Init(struct GCFStruct **gcf) __asm__("FUN_08046fd0");
-int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("FUN_08048e00");
+int GCFStruct_Init(struct GCFStruct **gcf) __asm__("GCFStruct_Init");
+int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("GCFStruct_AddGCFAddr");
 int sSimService_GetNextCallId(struct sSimService *s, int *id) __asm__("FUN_08154e58");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int GCFStruct_AppendStringListFV(void *list, const char *s) __asm__("FUN_08046a3c");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("FUN_08048134");
-int EventMgr_DeRegisterEvent(void *mgr, const char *ev, const char *dest) __asm__("FUN_08047e40");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int GCFStruct_AppendStringListFV(void *list, const char *s) __asm__("GCFStruct_AppendStringListFV");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("CDispatcher_SendGCFStruct2Router");
+int EventMgr_DeRegisterEvent(void *mgr, const char *ev, const char *dest) __asm__("EventMgr_DeRegisterEvent");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sSimService_SendGCFResp(struct sSimService *s, void *resp, const char *name, const char *value) __asm__("FUN_08154c9c");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-
-extern const char str_resultOk[] __asm__("s_0834db38");
-extern const char msg_invalidMsg[] __asm__("s_0834e39c");
-extern const char msg_invalidType[] __asm__("s_0834e3cc");
-extern const char msg_createFailed[] __asm__("s_0834e404");
-extern const char msg_notOpened[] __asm__("s_0834e448");
-extern const char str_resultNotOpen[] __asm__("s_0834dc34");
-extern const char msg_closeFailed[] __asm__("s_0834e480");
-extern const char msg_deInitFailed[] __asm__("s_0834e4bc");
-extern const char msg_initFailed[] __asm__("s_0834e4f8");
-extern const char msg_addAddrFailed[] __asm__("s_0834e530");
-extern const char msg_callIdFailed[] __asm__("s_0834e570");
-extern const char id_eventList[] __asm__("s_0834df6c");
-extern const char msg_initListFailed[] __asm__("s_0834e5b4");
-extern const char str_evSimState[] __asm__("s_0834e5f4");
-extern const char msg_appendListFailed[] __asm__("s_0834e608");
-extern const char msg_appendFailed[] __asm__("s_0834e650");
-extern const char msg_sendFailed[] __asm__("s_0834e68c");
-extern const char msg_sendDeRegFailed[] __asm__("s_0834e6d8");
-extern const char str_evDiscRemote[] __asm__("s_0834e728");
-extern const char str_evError[] __asm__("s_0834d28c");
-extern const char msg_deRegFailed[] __asm__("s_0834e744");
-extern const char id_result[] __asm__("s_0834dc90");
-extern const char msg_sendRespFailed[] __asm__("s_0834e788");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 
 static __inline__ int sSimService_SendDeRegisterEventsCall(struct sSimService *s, int type)
 {
@@ -85,28 +61,30 @@ static __inline__ int sSimService_SendDeRegisterEventsCall(struct sSimService *s
     int err = 0;
 
     if (GCFStruct_Init(&gcf) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_initFailed);
+        CDispatcher_SendError2Router(s->owner, "sSimService_SendDeREvntCall(): GCFStruct_Init() failed.");
         err = 1;
     } else if (GCFStruct_AddGCFAddr(&gcf->dst, s->dstAddr) != 0
                || GCFStruct_AddGCFAddr(&gcf->src, s->srcAddr) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_addAddrFailed);
+        CDispatcher_SendError2Router(s->owner, "sSimService_SendDeREvntCall(): GCFStruct_AddGCFAddr() failed.");
         err = 1;
     } else if (sSimService_GetNextCallId(s, &gcf->seq) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_callIdFailed);
+        CDispatcher_SendError2Router(s->owner, "sSimService_SendDeREvntCall(): SysCallMgr_GetNextCallId() failed.");
         err = 1;
     } else {
         gcf->type = type;
-        if (GCFStruct_InitListFV(&list, id_eventList) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_initListFailed);
+        if (GCFStruct_InitListFV(&list, "event_list") != 0) {
+            CDispatcher_SendError2Router(s->owner, "sSimService_SendDeREvntCall(): GCFStruct_InitListFV() failed.");
             err = 1;
-        } else if (GCFStruct_AppendStringListFV(list, str_evSimState) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_appendListFailed);
+        } else if (GCFStruct_AppendStringListFV(list, "PHONE_EV_SIMSTATE") != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_SendDeREvntCall(): GCFStruct_AppendStringListFV() failed.");
             err = 1;
         } else if (GCFStruct_AppendFV(gcf, list) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_appendFailed);
+            CDispatcher_SendError2Router(s->owner, "sSimService_SendDeREvntCall(): GCFStruct_AppendFV() failed.");
             err = 1;
         } else if (CDispatcher_SendGCFStruct2Router(s->owner, gcf) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_SendDeREvntCall(): CDispatcher_SendGCFStruct2Router() failed.");
             err = 1;
         }
     }
@@ -122,37 +100,40 @@ int sSimService_CloseCallback(struct sSimService *handle, struct GcfMsg *msg)
     struct sSimService *s;
     int ok = 0;
     void *resp = 0;
-    const char *result = str_resultOk;
+    const char *result = "SIMSERVICE_RESULT_OK";
     int type;
 
     if (handle == 0)
         ok = 1;
     else if (s = handle, msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_invalidMsg);
+        CDispatcher_SendError2Router(s->owner, "sSimService_CloseCallback()  : invalid message.");
         ok = 1;
     } else if ((type = msg->type) != 1) {
-        CDispatcher_SendError2Router(s->owner, msg_invalidType);
+        CDispatcher_SendError2Router(s->owner, "sSimService_CloseCallback()  : invalid message type.");
         ok = 1;
     } else {
         if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
             ok = 1;
-            CDispatcher_SendError2Router(s->owner, msg_createFailed);
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_CloseCallback()  : GCFStruct_CreateRespHeader() failed.");
         } else if (s->state == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_notOpened);
-            result = str_resultNotOpen;
+            CDispatcher_SendError2Router(s->owner, "sSimService_CloseCallback()  : sim_service not opened.");
+            result = "SIMSERVICE_RESULT_NOT_OPEN";
         } else {
             if (SIMClient_close(s->client) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_closeFailed);
+                CDispatcher_SendError2Router(s->owner, "sSimService_CloseCallback()  : SIMClient_close() failed.");
                 ok = 1;
             } else if (SIMClient_deInit(s->client) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_deInitFailed);
+                CDispatcher_SendError2Router(s->owner, "sSimService_CloseCallback()  : SIMClient_deInit() failed.");
                 ok = 1;
             } else if (sSimService_SendDeRegisterEventsCall(s, type) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_sendDeRegFailed);
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_CloseCallback()  : sSimService_SendDeRegisterEventsCall() failed.");
                 ok = 1;
-            } else if (EventMgr_DeRegisterEvent(s->eventMgr, str_evDiscRemote, s->evDest) != 0
-                       || EventMgr_DeRegisterEvent(s->eventMgr, str_evError, s->evDest) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_deRegFailed);
+            } else if (EventMgr_DeRegisterEvent(s->eventMgr, "SIMSERVICE_EV_DISC_REMOTE", s->evDest) != 0
+                       || EventMgr_DeRegisterEvent(s->eventMgr, "SIMSERVICE_EV_ERROR", s->evDest) != 0) {
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_CloseCallback()  : EventMgr_DeRegisterEvent() failed.");
                 ok = 1;
             }
             internStarRec_PAL_free(s->evDest);
@@ -181,8 +162,9 @@ int sSimService_CloseCallback(struct sSimService *handle, struct GcfMsg *msg)
             s->state = 0;
         }
         if (ok == 0) {
-            if (sSimService_SendGCFResp(s, resp, id_result, result) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_sendRespFailed);
+            if (sSimService_SendGCFResp(s, resp, "result", result) != 0) {
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_CloseCallback()  : sSimService_SendGCFResp() failed.");
                 GCFStruct_FreeGCFStruct(resp);
                 ok = 1;
             }

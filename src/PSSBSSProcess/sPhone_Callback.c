@@ -91,15 +91,15 @@ struct sPhoneEvData {
 
 typedef int (*ComposeFunc)(void *gcf, void *data);
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int EventMgr_Send(void *mgr, const char *name, void *data, ComposeFunc compose) __asm__("FUN_080483b8");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int EventMgr_Send(void *mgr, const char *name, void *data, ComposeFunc compose) __asm__("EventMgr_Send");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
 int GPhone_Execute(void *phone, struct sPhoneCmd *cmd, int id) __asm__("FUN_081591c8");
 void sPhone_StripNumber(char *s) __asm__("FUN_08121c18");
 int sPhone_SetHandsfreeMode(struct sPhone *p, int mode) __asm__("FUN_081290d0");
@@ -146,63 +146,6 @@ int sPhone_MobileStandardCompose(void *gcf, void *data) __asm__("FUN_0813c4d0");
 int sPhone_PbChangedCompose(void *gcf, void *data) __asm__("FUN_0813c6e4");
 int sPhone_PrivacyModeCompose(void *gcf, void *data) __asm__("FUN_0813c7a8");
 
-extern const char msg_cbInvalid[] __asm__("s_08326ec8");
-extern const char ev_model[] __asm__("s_083175d8");
-extern const char ev_lockState[] __asm__("s_083175e8");
-extern const char ev_networkOperator[] __asm__("s_08317620");
-extern const char ev_simap[] __asm__("s_083219b0");
-extern const char ev_signalQuality[] __asm__("s_0831763c");
-extern const char ev_batteryCharge[] __asm__("s_08317654");
-extern const char ev_registerState[] __asm__("s_0831766c");
-extern const char ev_tempState[] __asm__("s_08317684");
-extern const char ev_smsReceived[] __asm__("s_08317698");
-extern const char ev_smsMemState[] __asm__("s_083176b0");
-extern const char ev_powerState[] __asm__("s_083176c8");
-extern const char ev_driverError[] __asm__("s_08321970");
-extern const char ev_simState[] __asm__("s_083176dc");
-extern const char ev_localSimState[] __asm__("s_083176f0");
-extern const char ev_inbandRinging[] __asm__("s_08317708");
-extern const char ev_supportedFeatures[] __asm__("s_08317850");
-extern const char ev_echoCancellation[] __asm__("s_08317720");
-extern const char ev_cradleState[] __asm__("s_0831773c");
-extern const char ev_debugEer[] __asm__("s_0831786c");
-extern const char ev_releaseCauseExt[] __asm__("s_08317880");
-extern const char ev_suppService[] __asm__("s_083177e8");
-extern const char ev_mobileStandard[] __asm__("s_0831789c");
-extern const char msg_peSetHandsfree[] __asm__("s_08326eec");
-extern const char ev_pbChanged[] __asm__("s_083178cc");
-extern const char ev_privacyMode[] __asm__("s_083178e0");
-extern const char ls_free[] __asm__("s_08317964");
-extern const char ls_connected[] __asm__("s_08326f28");
-extern const char ls_causeDevice[] __asm__("s_08326f44");
-extern const char ls_causeNormal[] __asm__("s_0831797c");
-extern const char ev_lineState[] __asm__("s_08321988");
-extern const char msg_peSend[] __asm__("s_08326f64");
-extern const char ev_unknown[] __asm__("s_083175c4");
-extern const char msg_cbEvent[] __asm__("s_08326f94");
-extern const char msg_ieInvalid[] __asm__("s_08326fc8");
-extern const char ev_callList[] __asm__("s_0831760c");
-extern const char msg_ieSend[] __asm__("s_08326ff8");
-extern const char msg_ieMemcpy[] __asm__("s_0832702c");
-extern const char msg_ieCalloc[] __asm__("s_08327064");
-extern const char msg_ieStrcpy[] __asm__("s_0832709c");
-extern const char msg_ieExecute[] __asm__("s_083270d4");
-extern const char ev_phonebookEntry[] __asm__("s_0831dd2c");
-extern const char ev_smsDeliver[] __asm__("s_083178b4");
-extern const char ev_facilityLock[] __asm__("s_08317818");
-extern const char ev_ussd[] __asm__("s_08317830");
-extern const char ev_imei[] __asm__("s_08317840");
-extern const char ev_clir[] __asm__("s_08317778");
-extern const char ev_colp[] __asm__("s_08317788");
-extern const char ev_colr[] __asm__("s_08317798");
-extern const char ev_clip[] __asm__("s_083177a8");
-extern const char ev_callWaiting[] __asm__("s_083177b8");
-extern const char ev_callForward[] __asm__("s_083177d0");
-extern const char ev_driverInfo[] __asm__("s_08317800");
-extern const char msg_ieSemaSignal[] __asm__("s_08327108");
-extern const char msg_cbInfo[] __asm__("s_08327144");
-extern const char msg_cbResponse[] __asm__("s_0832717c");
-
 static inline int sPhone_ProcessEvent(void *handle, struct sPhoneMsg *msg)
 {
     int err;
@@ -223,50 +166,50 @@ static inline int sPhone_ProcessEvent(void *handle, struct sPhoneMsg *msg)
 
     switch (msg->event) {
     case 0xd:
-        name = ev_model;
+        name = "PHONE_EV_MODEL";
         compose = sPhone_ModelCompose;
         break;
     case 7:
         if (msg->data != 1) {
-            name = ev_lockState;
+            name = "PHONE_EV_LOCKSTATE";
             compose = sPhone_LockStateCompose;
         }
         break;
     case 0xa:
-        name = ev_networkOperator;
+        name = "PHONE_EV_NETWORKOPERATOR";
         compose = sPhone_NetworkOperatorCompose;
         break;
     case 0x10:
-        name = ev_simap;
+        name = "PHONE_EV_SIMAP";
         compose = sPhone_SimapCompose;
         break;
     case 0xe:
-        name = ev_signalQuality;
+        name = "PHONE_EV_SIGNALQUALITY";
         compose = sPhone_SignalQualityCompose;
         break;
     case 0xf:
-        name = ev_batteryCharge;
+        name = "PHONE_EV_BATTERYCHARGE";
         compose = sPhone_BatteryChargeCompose;
         break;
     case 0xc:
-        name = ev_registerState;
+        name = "PHONE_EV_REGISTERSTATE";
         compose = sPhone_RegisterStateCompose;
         break;
     case 0x16:
-        name = ev_tempState;
+        name = "PHONE_EV_TEMPSTATE";
         compose = sPhone_TempStateCompose;
         p->tempState = msg->data;
         break;
     case 0x14:
-        name = ev_smsReceived;
+        name = "PHONE_EV_SMS_RECEIVED";
         compose = sPhone_SMSReceivedCompose;
         break;
     case 0x13:
-        name = ev_smsMemState;
+        name = "PHONE_EV_SMS_MEMSTATE";
         compose = sPhone_SMSMemStateCompose;
         break;
     case 0xb:
-        name = ev_powerState;
+        name = "PHONE_EV_POWERSTATE";
         compose = sPhone_PowerStateCompose;
         if (p->phoneType == 1) {
             if (msg->data == 0) {
@@ -287,57 +230,57 @@ static inline int sPhone_ProcessEvent(void *handle, struct sPhoneMsg *msg)
                 msg->data = 0;
         }
         if (msg->data == 6) {
-            name2 = ev_driverError;
+            name2 = "PHONE_EV_DRIVER_ERROR";
             compose2 = sPhone_DriverErrorCompose;
         }
         break;
     case 0x11:
-        name = ev_simState;
+        name = "PHONE_EV_SIMSTATE";
         compose = sPhone_SimStateCompose;
         break;
     case 0x12:
-        name = ev_localSimState;
+        name = "PHONE_EV_LOCAL_SIMSTATE";
         compose = sPhone_LocalSimStateCompose;
         break;
     case 6:
-        name = ev_inbandRinging;
+        name = "PHONE_EV_INBAND_RINGING";
         compose = sPhone_InbandRingingCompose;
         p->inbandRinging = msg->data;
         break;
     case 0x17:
-        name = ev_supportedFeatures;
+        name = "PHONE_EV_SUPPORTED_FEATURES";
         compose = sPhone_SupportedFeaturesCompose;
         break;
     case 9:
-        name = ev_echoCancellation;
+        name = "PHONE_EV_ECHO_CANCELLATION";
         compose = sPhone_EchoCancellationCompose;
         break;
     case 3:
-        name = ev_cradleState;
+        name = "PHONE_EV_CRADLESTATE";
         compose = sPhone_CradleStateCompose;
         if (msg->data == 1)
             p->cradleState = msg->data;
         break;
     case 4:
-        name = ev_debugEer;
+        name = "PHONE_EV_DEBUG_EER";
         compose = sPhone_DebugEerCompose;
         break;
     case 5:
-        name = ev_releaseCauseExt;
+        name = "PHONE_EV_RELEASECAUSE_EXT";
         compose = sPhone_ReleaseCauseExtCompose;
         break;
     case 0x1a:
-        name = ev_suppService;
+        name = "PHONE_EV_SUPPSERVICE";
         compose = sPhone_SuppServiceCompose;
         break;
     case 0x1b:
-        name = ev_mobileStandard;
+        name = "PHONE_EV_MOBILESTANDARD";
         compose = sPhone_MobileStandardCompose;
         break;
     case 0x1c:
         p->handsfreeReq = msg->data;
         if (sPhone_SetHandsfreeMode(p, p->flags.handsfree) != 0) {
-            CDispatcher_SendError2Router(p->owner, msg_peSetHandsfree);
+            CDispatcher_SendError2Router(p->owner, "sPhone_ProcessEvent(): sPhone_SetHandsfreeMode() failed.");
             err = 1;
         }
         break;
@@ -345,7 +288,7 @@ static inline int sPhone_ProcessEvent(void *handle, struct sPhoneMsg *msg)
         p->handsfreeSet = 1;
         p->handsfreeMode = msg->data;
         if (sPhone_SetHandsfreeMode(p, p->flags.handsfree) != 0) {
-            CDispatcher_SendError2Router(p->owner, msg_peSetHandsfree);
+            CDispatcher_SendError2Router(p->owner, "sPhone_ProcessEvent(): sPhone_SetHandsfreeMode() failed.");
             err = 1;
         }
         break;
@@ -354,29 +297,29 @@ static inline int sPhone_ProcessEvent(void *handle, struct sPhoneMsg *msg)
         p->pbCount = msg->data2;
         StarRec_PAL_strncpy(p->pbName, msg->pbName, sizeof(p->pbName));
         p->pbState = msg->pbState;
-        name = ev_pbChanged;
+        name = "PHONE_EV_PBCHANGED";
         compose = sPhone_PbChangedCompose;
         break;
     case 0x1f:
         p->privacyMode = msg->data;
-        name = ev_privacyMode;
+        name = "PHONE_EV_PRIVACYMODE";
         compose = sPhone_PrivacyModeCompose;
         break;
     case 2:
         hf = (msg->data >> 20) & 1;
         {
-            const char *ls = ls_free;
+            const char *ls = "PHONE_LINESTATE_FREE";
             if (msg->data & 0x2070)
-                ls = ls_connected;
+                ls = "PHONE_LINESTATE_CONNECTED";
             if (StarRec_PAL_strcmp(p->lineState, ls) != 0 || p->callActive != 0) {
                 p->lineState = ls;
-                p->lineCause = ls_causeDevice;
+                p->lineCause = "PHONE_LINESTATE_CAUSE_DEVICE";
                 if (p->callActive != 0 || p->callHeld != 0)
-                    p->lineCause = ls_causeNormal;
+                    p->lineCause = "PHONE_LINESTATE_CAUSE_NORMAL";
                 if (((msg->data >> 4) & 7) == 0 || (p->flags.handsfree) == 1) {
-                    r = EventMgr_Send(p->eventMgr, ev_lineState, p, sPhone_LineStateCompose);
+                    r = EventMgr_Send(p->eventMgr, "PHONE_EV_LINESTATE", p, sPhone_LineStateCompose);
                     if (r != 0 && r != 3) {
-                        CDispatcher_SendError2Router(p->owner, msg_peSend);
+                        CDispatcher_SendError2Router(p->owner, "sPhone_ProcessEvent(): EventMgr_Send() failed.");
                         err = 1;
                     }
                 }
@@ -384,7 +327,7 @@ static inline int sPhone_ProcessEvent(void *handle, struct sPhoneMsg *msg)
         }
         if ((p->flags.handsfree) != hf) {
             if (sPhone_SetHandsfreeMode(p, hf) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_peSetHandsfree);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessEvent(): sPhone_SetHandsfreeMode() failed.");
                 err = 1;
             }
         }
@@ -399,21 +342,21 @@ static inline int sPhone_ProcessEvent(void *handle, struct sPhoneMsg *msg)
         p->mobileStandard = msg->data;
         break;
     default:
-        name = ev_unknown;
+        name = "PHONE_EV_UNKNOWN";
         compose = sPhone_UnknownCompose;
         break;
     }
     if (name != 0) {
         r = EventMgr_Send(p->eventMgr, name, msg, compose);
         if (r != 0 && r != 3) {
-            CDispatcher_SendError2Router(p->owner, msg_peSend);
+            CDispatcher_SendError2Router(p->owner, "sPhone_ProcessEvent(): EventMgr_Send() failed.");
             err = 1;
         }
     }
     if (name2 != 0) {
         r = EventMgr_Send(p->eventMgr, name2, p, compose2);
         if (r != 0 && r != 3) {
-            CDispatcher_SendError2Router(p->owner, msg_peSend);
+            CDispatcher_SendError2Router(p->owner, "sPhone_ProcessEvent(): EventMgr_Send() failed.");
             err = 1;
         }
     }
@@ -438,7 +381,7 @@ static inline int sPhone_ProcessInfoEvent(struct sPhone *p, struct sPhoneMsg *ms
     if (p == 0)
         err = 1;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(p->owner, msg_ieInvalid);
+        CDispatcher_SendError2Router(p->owner, "sPhone_ProcessInfoEvent(): invalid parameter.");
         err = 1;
     } else {
         switch (msg->event) {
@@ -446,10 +389,10 @@ static inline int sPhone_ProcessInfoEvent(struct sPhone *p, struct sPhoneMsg *ms
             ev = (struct sPhoneCallEv *)msg->data;
             if (p->call[ev->idx].state - 1 <= 1 && ev->call.state == 4) {
                 StarRec_PAL_memset(&p->call[ev->idx], 0, sizeof(p->call[0]));
-                r = EventMgr_Send(p->eventMgr, ev_callList, p, sPhone_CallListCompose);
+                r = EventMgr_Send(p->eventMgr, "PHONE_EV_CALLLIST", p, sPhone_CallListCompose);
                 if (r != 0 && r != 3) {
                     err = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_ieSend);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessInfoEvent(): EventMgr_Send() failed.");
                 }
             } else if (p->call[ev->idx].state - 1 <= 1 && ev->call.state == 0 && p->dial.active != 0) {
                 p->dial.active = 0;
@@ -457,7 +400,7 @@ static inline int sPhone_ProcessInfoEvent(struct sPhone *p, struct sPhoneMsg *ms
                 p->dial.digits = 0;
             }
             if (StarRec_PAL_memcpy(&p->call[ev->idx], &ev->call, sizeof(p->call[0])) == 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ieMemcpy);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessInfoEvent(): StarRec_PAL_memcpy() failed.");
                 err = 1;
                 break;
             }
@@ -483,10 +426,10 @@ static inline int sPhone_ProcessInfoEvent(struct sPhone *p, struct sPhoneMsg *ms
                         if (p->call[i].state == 7)
                             p->call[i].state = 4;
                 }
-                r = EventMgr_Send(p->eventMgr, ev_callList, p, sPhone_CallListCompose);
+                r = EventMgr_Send(p->eventMgr, "PHONE_EV_CALLLIST", p, sPhone_CallListCompose);
                 if (r != 0 && r != 3) {
                     err = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_ieSend);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessInfoEvent(): EventMgr_Send() failed.");
                 }
             }
             if (p->dial.active != 0) {
@@ -502,13 +445,15 @@ static inline int sPhone_ProcessInfoEvent(struct sPhone *p, struct sPhoneMsg *ms
                     p->dial.pos = 0;
                     cmd.arg.str = internStarRec_PAL_calloc(2, 1);
                     if (cmd.arg.str == 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ieCalloc);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessInfoEvent(): StarRec_PAL_calloc() failed.");
                         err = 1;
                     } else if (StarRec_PAL_strncpy(cmd.arg.str, p->dial.digits + p->dial.pos, 1) == 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ieStrcpy);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessInfoEvent(): StarRec_PAL_strcpy() failed.");
                         err = 1;
                     } else if (GPhone_Execute(p->phone, &cmd, 0) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_ieExecute);
+                        CDispatcher_SendError2Router(p->owner, "sPhone_ProcessInfoEvent(): GPhone_Execute() failed.");
                         err = 1;
                     }
                     if (err != 0) {
@@ -522,39 +467,39 @@ static inline int sPhone_ProcessInfoEvent(struct sPhone *p, struct sPhoneMsg *ms
             }
             break;
         case 0xb:
-            name = ev_phonebookEntry;
+            name = "PHONE_EV_PHONEBOOK_ENTRY";
             compose = sPhone_PhonebookEntryCompose;
             break;
         case 0xc:
-            name2 = ev_smsDeliver;
+            name2 = "PHONE_EV_SMS_DELIVER";
             compose2 = sPhone_SMSDeliverCompose;
             break;
         case 1:
             compose = sPhone_FacilityLockCompose;
-            name = ev_facilityLock;
+            name = "PHONE_EV_FACILITY_LOCK";
             break;
         case 9:
-            name = ev_ussd;
+            name = "PHONE_EV_USSD";
             compose = sPhone_UssdCompose;
             break;
         case 0xa:
             compose = sPhone_ImeiCompose;
-            name = ev_imei;
+            name = "PHONE_EV_IMEI";
             break;
         case 5:
             compose = sPhone_ClirCompose;
-            name = ev_clir;
+            name = "PHONE_EV_CLIR";
             break;
         case 7:
-            name = ev_colp;
+            name = "PHONE_EV_COLP";
             compose = sPhone_ColpCompose;
             break;
         case 8:
-            name = ev_colr;
+            name = "PHONE_EV_COLR";
             compose = sPhone_ColrCompose;
             break;
         case 4:
-            name = ev_clip;
+            name = "PHONE_EV_CLIP";
             compose = sPhone_ClipCompose;
             break;
         case 3:
@@ -567,17 +512,17 @@ static inline int sPhone_ProcessInfoEvent(struct sPhone *p, struct sPhoneMsg *ms
             case 32:
             case 64:
             case 128:
-                name = ev_callWaiting;
+                name = "PHONE_EV_CALLWAITING";
                 compose = sPhone_CallWaitingCompose;
                 break;
             }
             break;
         case 2:
-            name = ev_callForward;
+            name = "PHONE_EV_CALLFORWARD";
             compose = sPhone_CallForwardCompose;
             break;
         case 0xd:
-            name = ev_driverInfo;
+            name = "PHONE_EV_DRIVER_INFO";
             compose = sPhone_DriverInfoCompose;
             break;
         case 0xe:
@@ -590,7 +535,7 @@ static inline int sPhone_ProcessInfoEvent(struct sPhone *p, struct sPhoneMsg *ms
         case 0x14:
             p->infoReady = 1;
             if (StarRec_PAL_SemaSignal(p->infoSema) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ieSemaSignal);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessInfoEvent(): StarRec_PAL_SemaSignal() failed.");
                 err = 1;
             }
             break;
@@ -599,7 +544,7 @@ static inline int sPhone_ProcessInfoEvent(struct sPhone *p, struct sPhoneMsg *ms
             r = EventMgr_Send(p->eventMgr, name, msg, compose);
             if (r != 0 && r != 3) {
                 err = 1;
-                CDispatcher_SendError2Router(p->owner, msg_peSend);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessEvent(): EventMgr_Send() failed.");
             }
         }
         if (name2 != 0) {
@@ -607,7 +552,7 @@ static inline int sPhone_ProcessInfoEvent(struct sPhone *p, struct sPhoneMsg *ms
             d.msg = msg;
             r = EventMgr_Send(p->eventMgr, name2, &d, compose2);
             if (r != 0 && r != 3) {
-                CDispatcher_SendError2Router(p->owner, msg_peSend);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessEvent(): EventMgr_Send() failed.");
                 err = 1;
             }
         }
@@ -623,15 +568,15 @@ void sPhone_Callback(void *handle, struct sPhoneMsg *msg)
         return;
     p = handle;
     if (msg == 0)
-        CDispatcher_SendError2Router(p->owner, msg_cbInvalid);
+        CDispatcher_SendError2Router(p->owner, "sPhone_Callback(): invalid message.");
     else if (msg->type == 1 && msg->sub == 6) {
         if (sPhone_ProcessEvent(p, msg) != 0)
-            CDispatcher_SendError2Router(p->owner, msg_cbEvent);
+            CDispatcher_SendError2Router(p->owner, "sPhone_Callback(): sPhone_ProcessEvent() failed.");
     } else if (msg->type == 3 && msg->sub == 6) {
         if (sPhone_ProcessInfoEvent(handle, msg) != 0)
-            CDispatcher_SendError2Router(p->owner, msg_cbInfo);
+            CDispatcher_SendError2Router(p->owner, "sPhone_Callback(): sPhone_ProcessInfoEvent() failed.");
     } else if (msg->type == 2 || msg->type == 4)
         ;
     else if (sPhone_ProcessResponse(handle, msg) != 0)
-        CDispatcher_SendError2Router(p->owner, msg_cbResponse);
+        CDispatcher_SendError2Router(p->owner, "sPhone_Callback(): sPhone_ProcessResponse() failed.");
 }

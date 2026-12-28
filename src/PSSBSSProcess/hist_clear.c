@@ -2,9 +2,10 @@
 #include "btos.h"
 
 extern char hist_table[0x280] __asm__("d_083bc9f4");
-extern int hist_count __asm__("d_083b6e88");
 
 void hist_clear(void) __asm__("FUN_081e0fa8");
+
+int hist_count __asm__("d_083b6e88") = 0;
 
 void hist_clear(void)
 {

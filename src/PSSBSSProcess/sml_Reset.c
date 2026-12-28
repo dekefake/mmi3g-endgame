@@ -77,10 +77,6 @@ struct sml {
     struct sml_cfg *cfg;
 };
 
-extern const char s_syncml_auth_basic[] __asm__("s_082d2ee0");
-extern const char s_syncml_auth_md5[] __asm__("s_082d2ef4");
-extern const char s_syncml_auth_MAC[] __asm__("s_082d2f04");
-
 void smlt_Dispatch(void) __asm__("FUN_080b3ab4");
 int smlc_Open(struct sml *s, int mode) __asm__("FUN_080c3fd0");
 unsigned char bt_os_strcmp(const char *a, const char *b) __asm__("FUN_081d5c94");
@@ -132,10 +128,10 @@ int sml_Reset(struct sml *s, struct sml_auth *cli, struct sml_auth *srv)
         }
         if (cli != 0 && cli->type != 0) {
             s->cli.type = cli->type;
-            if (sml_StrEq(cli->type, s_syncml_auth_basic)) {
+            if (sml_StrEq(cli->type, "syncml:auth-basic")) {
                 s->cli.data = cli->f8;
                 s->cli.format = cli->f12;
-            } else if (sml_StrEq(cli->type, s_syncml_auth_md5) || sml_StrEq(cli->type, s_syncml_auth_MAC)) {
+            } else if (sml_StrEq(cli->type, "syncml:auth-md5") || sml_StrEq(cli->type, "syncml:auth-MAC")) {
                 s->cli.data = cli->f8;
                 s->cli.format = cli->f12;
                 s->cli.f12 = cli->f16;
@@ -156,7 +152,7 @@ int sml_Reset(struct sml *s, struct sml_auth *cli, struct sml_auth *srv)
         }
         if (srv != 0 && srv->type != 0) {
             s->srv.type = srv->type;
-            if (sml_StrEq(srv->type, s_syncml_auth_md5) || sml_StrEq(srv->type, s_syncml_auth_MAC)) {
+            if (sml_StrEq(srv->type, "syncml:auth-md5") || sml_StrEq(srv->type, "syncml:auth-MAC")) {
                 s->srv.nonce = srv->u.n.nonce;
                 s->srv.len = srv->u.n.len;
             }

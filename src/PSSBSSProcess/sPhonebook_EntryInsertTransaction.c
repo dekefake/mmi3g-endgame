@@ -5,13 +5,10 @@ struct Phonebook {
     int dbHandle;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
 int PB_DataBasePluginExec_Call(struct Phonebook *m, int handle, int id, int cmd, void *params, void *results) __asm__("FUN_0805b2c4");
-
-extern const char msg_initFailed[] __asm__("s_0824cd20");
-extern const char msg_execFailed[] __asm__("s_0824cd70");
 
 int sPhonebook_EntryInsertTransaction(struct Phonebook *m, int cmd) __asm__("FUN_080537a4");
 
@@ -25,10 +22,12 @@ int sPhonebook_EntryInsertTransaction(struct Phonebook *m, int cmd)
         ret = 5;
     else if (GCFStrArray_Init(&params) != 0 || GCFStrArray_Init(&results) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_initFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sPhonebook_EntryInsertTransaction(), function call GCFStrArray_Init() failed.");
     } else if (PB_DataBasePluginExec_Call(m, m->dbHandle, -1, cmd, params, results) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_execFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sPhonebook_EntryInsertTransaction(), function call PB_DataBasePluginExec_Call() failed.");
     }
     if (params != 0)
         GCFStrArray_DeInit(&params);

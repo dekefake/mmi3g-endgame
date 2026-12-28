@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "wbxml.h"
 
-extern char wbxml_gt4228[] __asm__("s_082e4228");
+extern char wbxml_gt4228[] __asm__("d_082e4228");
 extern char wbxml_gt41c8[] __asm__("d_082e41c8");
 extern char wbxml_gt4168[] __asm__("d_082e4168");
 extern char wbxml_gt40fc[] __asm__("d_082e40fc");

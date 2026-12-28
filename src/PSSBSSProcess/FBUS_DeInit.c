@@ -1,14 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "bssfbus.h"
 
-extern const char BSS_FBUS_Read[] __asm__("s_0837b78c");
-extern const char key_error[] __asm__("s_0837bb60");
-extern const char READ_ERROR_DEFAULT[] __asm__("s_0837bb68");
-extern const char BSS_FBUS_Write[] __asm__("s_0837b828");
-extern const char WRITE_ERROR_DEFAULT[] __asm__("s_0837bb7c");
-extern const char key_result[] __asm__("s_0837bb90");
-extern const char BSS_FBUS_ERROR_DEFAULT[] __asm__("s_0837bb98");
-
 static inline void fbus_freeInstance(struct bssfbus_inst *inst)
 {
     unsigned k;
@@ -24,15 +16,15 @@ static inline void fbus_freeInstance(struct bssfbus_inst *inst)
             ident = 0;
             value = 0;
             if (resp->src_addr != 0 && *resp->src_addr != 0) {
-                if (StarRec_PAL_strcmp(*resp->src_addr, BSS_FBUS_Read) == 0) {
-                    ident = key_error;
-                    value = READ_ERROR_DEFAULT;
-                } else if (StarRec_PAL_strcmp(*resp->src_addr, BSS_FBUS_Write) == 0) {
-                    ident = key_error;
-                    value = WRITE_ERROR_DEFAULT;
+                if (StarRec_PAL_strcmp(*resp->src_addr, "BSS_FBUS_Read") == 0) {
+                    ident = "error";
+                    value = "READ_ERROR_DEFAULT";
+                } else if (StarRec_PAL_strcmp(*resp->src_addr, "BSS_FBUS_Write") == 0) {
+                    ident = "error";
+                    value = "WRITE_ERROR_DEFAULT";
                 } else {
-                    ident = key_result;
-                    value = BSS_FBUS_ERROR_DEFAULT;
+                    ident = "result";
+                    value = "BSS_FBUS_ERROR_DEFAULT";
                 }
             }
             if (fbus_sendGCFResp(inst->module, resp, ident, value) != 0)

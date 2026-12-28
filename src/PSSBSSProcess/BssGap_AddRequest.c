@@ -12,12 +12,12 @@ struct BssGap {
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void *internStarRec_PAL_realloc(void *p, unsigned int n) __asm__("FUN_080488f8");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_malloc(unsigned int n) __asm__("FUN_08047b68");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void *internStarRec_PAL_realloc(void *p, unsigned int n) __asm__("internStarRec_PAL_realloc");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_malloc(unsigned int n) __asm__("internStarRec_PAL_malloc");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int BssGap_FindName(const char *s) __asm__("FUN_081b1b78");
 
 int BssGap_AddRequest(const char *service, const char *name) __asm__("FUN_081b1c2c");

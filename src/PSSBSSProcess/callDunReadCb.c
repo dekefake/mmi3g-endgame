@@ -1,12 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dun.h"
 
-extern const char msg_resp_header_failed[] __asm__("s_083830f8");
-extern const char msg_read_failed[] __asm__("s_083834a0");
-extern const char key_error[] __asm__("s_08382d0c");
-extern const char BSS_DUN_ERROR_DEFAULT[] __asm__("s_08382db0");
-extern const char msg_error_reply_failed[] __asm__("s_083833c0");
-
 int callDunReadCb(struct dun_module *self, int *req) __asm__("FUN_081d20d0");
 
 int callDunReadCb(struct dun_module *self, int *req)
@@ -21,11 +15,11 @@ int callDunReadCb(struct dun_module *self, int *req)
     bss_lock();
     d = dun_GetInstance(2, self, req);
     if (GCFStruct_CreateRespHeader(req, &resp) != 0) {
-        dun_SendError(self->owner, msg_resp_header_failed);
+        dun_SendError(self->owner, "GCFStruct_CreateRespHeader() failed.");
     } else if (d == 0 || dun_SetSlot(d, resp, 5) != 0) {
-        dun_SendError(self->owner, msg_read_failed);
-        if (dun_sendGCFResp((void **)self, resp, key_error, BSS_DUN_ERROR_DEFAULT) != 0)
-            dun_SendError(self->owner, msg_error_reply_failed);
+        dun_SendError(self->owner, "callReadCb.");
+        if (dun_sendGCFResp((void **)self, resp, "error", "BSS_DUN_ERROR_DEFAULT") != 0)
+            dun_SendError(self->owner, "dun_sendGCFResp() failed.");
     } else {
         ch = &d->ch;
         codec = d->rcodec;

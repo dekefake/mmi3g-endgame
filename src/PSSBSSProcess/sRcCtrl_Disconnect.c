@@ -15,7 +15,7 @@ struct RcCtrl {
     void *owner;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int RcCtrl_RcClose_Call(struct RcCtrl *rc, struct RcData *pRcData) __asm__("FUN_0811d42c");
 int RcCtrl_BSSHSPDisconnect_Call(struct RcCtrl *rc, struct RcData *pRcData) __asm__("FUN_0811dbe4");
 int RcCtrl_BSSHFPDisconnect_Call(struct RcCtrl *rc, struct RcData *pRcData) __asm__("FUN_0811e508");
@@ -26,10 +26,6 @@ int RcCtrl_BSSSPPClose_Call(struct RcCtrl *rc, int handle) __asm__("FUN_0811eb4c
 int RcCtrl_BthsClose_Call(struct RcCtrl *rc, int handle) __asm__("FUN_0811f4a0");
 int sRcCtrl_Disconnect(struct RcCtrl *rc, struct RcData *pRcData, int service) __asm__("FUN_0811b848");
 
-extern const char msg_badRcData[] __asm__("s_08307f48");
-extern const char msg_badService[] __asm__("s_08307f7c");
-extern const char msg_badState[] __asm__("s_08307fc0");
-
 int sRcCtrl_Disconnect(struct RcCtrl *rc, struct RcData *pRcData, int service)
 {
     int state = 1;
@@ -39,7 +35,7 @@ int sRcCtrl_Disconnect(struct RcCtrl *rc, struct RcData *pRcData, int service)
         ret = 1;
     else if (pRcData == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_badRcData);
+        CDispatcher_SendError2Router(rc->owner, "sRcCtrl_Disconnect(), invalid parameter \"pRcData\".");
     } else while (state != 0) {
         switch (state) {
         case 0:
@@ -67,7 +63,8 @@ int sRcCtrl_Disconnect(struct RcCtrl *rc, struct RcData *pRcData, int service)
             default:
                 state = 0;
                 ret = 1;
-                CDispatcher_SendError2Router(rc->owner, msg_badService);
+                CDispatcher_SendError2Router(rc->owner,
+                    "sRcCtrl_Disconnect(), internal failure, invalid service identifier.");
                 break;
             }
             break;
@@ -146,7 +143,7 @@ int sRcCtrl_Disconnect(struct RcCtrl *rc, struct RcData *pRcData, int service)
         default:
             ret = 1;
             state = 0;
-            CDispatcher_SendError2Router(rc->owner, msg_badState);
+            CDispatcher_SendError2Router(rc->owner, "sRcCtrl_Disconnect(), internal failure, invalid state.");
             break;
         }
     }

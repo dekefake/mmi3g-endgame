@@ -22,12 +22,8 @@ struct BdmMsg {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_handle[] __asm__("s_083662a0");
-extern const char s_userdata[] __asm__("s_083662d0");
-extern const char s_bdm[] __asm__("s_083662f8");
-extern const char s_write[] __asm__("s_08366324");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 void BssGap_BdmCallback(void) __asm__("FUN_081b3cb4");
 
@@ -40,17 +36,17 @@ void BssGap_ExecRemoteNameGet(struct BssMsg *m)
     struct BdmMsg b;
 
     if (m == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_handle);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecRemoteNameGet(): invalid message handle.");
         return;
     }
     g = m->arg;
     if (g != &bssgap) {
-        CDispatcher_SendError2Router(bssgap.owner, s_userdata);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecRemoteNameGet(): invalid userdata.");
         return;
     }
     bdm = g->bdm;
     if (bdm == 0) {
-        CDispatcher_SendError2Router(g->owner, s_bdm);
+        CDispatcher_SendError2Router(g->owner, "ExecRemoteNameGet(): invalid BDM handle.");
         return;
     }
     b.type = 2;
@@ -59,5 +55,5 @@ void BssGap_ExecRemoteNameGet(struct BssMsg *m)
     b.addr = bssgap.remoteAddr;
     b.flag = 1;
     if (io_write(bdm, &b, 0) != 0)
-        CDispatcher_SendError2Router(g->owner, s_write);
+        CDispatcher_SendError2Router(g->owner, "ExecRemoteNameGet(): _io_write() failed.");
 }

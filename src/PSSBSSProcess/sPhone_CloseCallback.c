@@ -43,43 +43,24 @@ struct sPhone {
     void *eventMgr;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
 int GPhone_Close(void *dev) __asm__("FUN_081590e4");
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
-int MsgQueue_ReceiveMsg(void *mq, struct PhoneItem **item) __asm__("FUN_08047adc");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int EventMgr_DeRegisterEvent(void *mgr, const char *ev, const char *dest) __asm__("FUN_08047e40");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
+int MsgQueue_ReceiveMsg(void *mq, struct PhoneItem **item) __asm__("MsgQueue_ReceiveMsg");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int EventMgr_DeRegisterEvent(void *mgr, const char *ev, const char *dest) __asm__("EventMgr_DeRegisterEvent");
 int sPhone_SetAudioMode(struct sPhone *p, const char *mode) __asm__("FUN_081291c4");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int EventMgr_Send(void *mgr, const char *name, void *data, void *cb) __asm__("FUN_080483b8");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int EventMgr_Send(void *mgr, const char *name, void *data, void *cb) __asm__("EventMgr_Send");
 int sPhone_SendGCFResp(void *p, void *gcf, const char *ident, const char *value) __asm__("FUN_081211c8");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int sPhone_CloseCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_08129280");
-
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char msg_clInvalid[] __asm__("s_08321878");
-extern const char msg_clType[] __asm__("s_083218a4");
-extern const char msg_clRespHeader[] __asm__("s_083218d4");
-extern const char msg_clNotOpen[] __asm__("s_08321914");
-extern const char res_notOpen[] __asm__("s_083190a0");
-extern const char msg_clClose[] __asm__("s_08321940");
-extern const char ev_driverError[] __asm__("s_08321970");
-extern const char ev_lineState[] __asm__("s_08321988");
-extern const char ev_nadPower[] __asm__("s_0832199c");
-extern const char ev_simap[] __asm__("s_083219b0");
-extern const char dest_sim[] __asm__("s_083219c0");
-extern const char msg_clDeReg[] __asm__("s_083219cc");
-extern const char audio_off[] __asm__("s_083179b0");
-extern const char ev_diagClosed[] __asm__("s_08321a08");
-extern const char msg_clDiag[] __asm__("s_08321a20");
-extern const char id_result[] __asm__("s_08318674");
-extern const char msg_clResp[] __asm__("s_08321a50");
 
 int sPhone_CloseCallback(void *handle, struct GcfMsg *msg)
 {
     int err = 0;
-    const char *result = res_ok;
+    const char *result = "PHONE_RESULT_OK";
     void *resp = 0;
     struct PhoneItem *item = 0;
     struct MsgQueueStatus st;
@@ -92,22 +73,22 @@ int sPhone_CloseCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_clInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_CloseCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_clType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_CloseCallback(): invalid message type.");
             err = 1;
         } else {
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_clRespHeader);
+                CDispatcher_SendError2Router(p->owner, "sPhone_CloseCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
             } else if (p->notOpen != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_clNotOpen);
-                result = res_notOpen;
+                CDispatcher_SendError2Router(p->owner, "sPhone_CloseCallback(): phone not opened.");
+                result = "PHONE_RESULT_NOT_OPEN";
             } else {
                 p->notOpen = 1;
                 if (GPhone_Close(p->dev) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_clClose);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_CloseCallback(): GPhone_Close() failed.");
                     err = 1;
                 } else {
                     MsgQueue_GetStatus(p->mq, &st);
@@ -123,14 +104,15 @@ int sPhone_CloseCallback(void *handle, struct GcfMsg *msg)
                             item = 0;
                         }
                     }
-                    if (EventMgr_DeRegisterEvent(p->eventMgr, ev_driverError, p->bufF40) != 0
-                        || EventMgr_DeRegisterEvent(p->eventMgr, ev_lineState, p->bufF40) != 0
-                        || EventMgr_DeRegisterEvent(p->eventMgr, ev_nadPower, p->bufF40) != 0
-                        || (r = EventMgr_DeRegisterEvent(p->eventMgr, ev_simap, dest_sim)) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_clDeReg);
+                    if (EventMgr_DeRegisterEvent(p->eventMgr, "PHONE_EV_DRIVER_ERROR", p->bufF40) != 0
+                        || EventMgr_DeRegisterEvent(p->eventMgr, "PHONE_EV_LINESTATE", p->bufF40) != 0
+                        || EventMgr_DeRegisterEvent(p->eventMgr, "PHONE_EV_NADPOWER", p->bufF40) != 0
+                        || (r = EventMgr_DeRegisterEvent(p->eventMgr, "PHONE_EV_SIMAP", "SIMService")) != 0) {
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_CloseCallback(): EventMgr_DeRegisterEvent() failed.");
                         err = 1;
                     } else {
-                        sPhone_SetAudioMode(p, audio_off);
+                        sPhone_SetAudioMode(p, "PHONE_AUDIO_OFF");
                         internStarRec_PAL_free(p->buf18);
                         p->buf18 = 0;
                         internStarRec_PAL_free(p->addr);
@@ -146,10 +128,11 @@ int sPhone_CloseCallback(void *handle, struct GcfMsg *msg)
                         }
                         p->notOpen = 2;
                         if (p->diag != 0) {
-                            r = EventMgr_Send(p->eventMgr, ev_diagClosed, 0, 0);
+                            r = EventMgr_Send(p->eventMgr, "PHONE_EV_DIAG_CLOSED", 0, 0);
                             if (r != 0 && r != 3) {
                                 err = 1;
-                                CDispatcher_SendError2Router(p->owner, msg_clDiag);
+                                CDispatcher_SendError2Router(p->owner,
+                                    "sPhone_CloseCallback(): EventMgr_Send() failed.");
                             }
                             p->diag = 0;
                             p->diagArg = 0;
@@ -158,8 +141,8 @@ int sPhone_CloseCallback(void *handle, struct GcfMsg *msg)
                 }
             }
             if (err == 0) {
-                if (sPhone_SendGCFResp(p, resp, id_result, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_clResp);
+                if (sPhone_SendGCFResp(p, resp, "result", result) != 0) {
+                    CDispatcher_SendError2Router(p->owner, "sPhone_CloseCallback(): sPhone_SendGCFResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                     err = 1;
                 }

@@ -11,8 +11,8 @@ struct DataAccessBuf {
 
 extern struct DataAccessBuf da_buf __asm__("d_0839ee9c");
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int DataAccess_RemoveBuf(const char *name) __asm__("FUN_0806affc");
 
 int DataAccess_RemoveBuf(const char *name)

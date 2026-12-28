@@ -1,7 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-extern int MtagPlugin_state __asm__("d_0839eecc");
 
 int MtagPlugin_Stop(void) __asm__("FUN_080a6aa0");
+
+int MtagPlugin_state __asm__("d_0839eecc") = 0;
 
 int MtagPlugin_Stop(void)
 {

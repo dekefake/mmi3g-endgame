@@ -3,8 +3,6 @@
 
 extern const unsigned char btp_sdpAttrs0[84] __asm__("d_08390580");
 extern const unsigned char btp_sdpAttrs1[84] __asm__("d_083904d0");
-extern const unsigned char btp_uuid0[] __asm__("d_083904b8");
-extern const unsigned char btp_uuid1[] __asm__("d_083904a0");
 
 void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
 int sppch_sdpAdd(struct btp_sdpRec *r) __asm__("FUN_081fa20c");
@@ -15,6 +13,10 @@ void btp_svcEvent(struct btp_svcEv *e) __asm__("FUN_08214a58");
 int btp_sdpAdd(unsigned char w) __asm__("FUN_082146fc");
 int btp_sdpRemove(unsigned char w) __asm__("FUN_082147a4");
 int btp_svcStart(struct btp_dev *d, unsigned char w, unsigned char a) __asm__("FUN_082147ec");
+
+const unsigned char btp_uuid1[] __asm__("d_083904a0") = { 53, 9, 25, 17, 10, 25, 1, 0, 25, 0, 25, 0, 100, 53, 9, 9, 0, 4, 9, 0, 9, 9, 3, 17 };
+
+const unsigned char btp_uuid0[] __asm__("d_083904b8") = { 53, 9, 25, 17, 11, 25, 1, 0, 25, 0, 25, 0, 100, 53, 9, 9, 0, 4, 9, 0, 9, 9, 3, 17 };
 
 int btp_sdpAdd(unsigned char w)
 {

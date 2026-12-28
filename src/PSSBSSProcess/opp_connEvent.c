@@ -13,7 +13,7 @@ struct opp_ctrl_event {
     int pad[3];
 };
 
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 void oppctrl_notify(void *ev) __asm__("FUN_081de80c");
 int opp_connNotify(struct opp_conn *c, void *ev) __asm__("FUN_081de82c");
 

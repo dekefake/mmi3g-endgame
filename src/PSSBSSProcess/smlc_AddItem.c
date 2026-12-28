@@ -16,7 +16,7 @@ struct smlc_item {
 };
 
 unsigned short bt_os_strlen(const char *s) __asm__("FUN_081d5cac");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
 void bt_memcpy(void *d, const void *s, unsigned short n) __asm__("FUN_081d5c38");
 
 int smlc_AddItem(struct smlc_item *it) __asm__("FUN_080c4a70");

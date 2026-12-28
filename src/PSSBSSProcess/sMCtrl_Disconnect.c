@@ -23,9 +23,9 @@ struct MCtrl {
     void *mutex;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 int MCtrl_BssA2dpDisconnect_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822c7f0");
 int MCtrl_BssAvrcpDisconnect_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822d3fc");
 int MCtrl_MediaClose_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822d990");
@@ -33,12 +33,6 @@ int MCtrl_MediaOpen_Call(struct MCtrl *m, struct MCtrl_inst *inst, int reopen) _
 int MCtrl_BSSServiceDisconnected_Call(struct MCtrl *m, int handle, int reason, int connected) __asm__("FUN_0822de94");
 int MCtrl_MediaDisconnected_Event(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822e1b4");
 int sMCtrl_Disconnect(struct MCtrl *m, struct MCtrl_inst *inst, int which) __asm__("FUN_08229da4");
-
-extern const char msg_badInst[] __asm__("s_08390e14");
-extern const char msg_waitFailed[] __asm__("s_08390e48");
-extern const char msg_signalFailed[] __asm__("s_08390e8c");
-extern const char msg_mediaDiscFailed[] __asm__("s_08390ed4");
-extern const char msg_badState[] __asm__("s_08390f2c");
 
 int sMCtrl_Disconnect(struct MCtrl *m, struct MCtrl_inst *inst, int which)
 {
@@ -51,7 +45,7 @@ int sMCtrl_Disconnect(struct MCtrl *m, struct MCtrl_inst *inst, int which)
         ret = 1;
     else if (inst == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badInst);
+        CDispatcher_SendError2Router(m->owner, "sMCtrl_Disconnect(), invalid parameter \"pInstData\".");
     } else {
         switch (which) {
         case 0:
@@ -72,7 +66,8 @@ int sMCtrl_Disconnect(struct MCtrl *m, struct MCtrl_inst *inst, int which)
         while (state != 0) {
             if (StarRec_PAL_MutexWait(m->mutex) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_waitFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sMCtrl_Disconnect(), function call StarRec_PAL_MutexWait() failed.");
             } else {
                 if (m->closing == 1)
                     state = 0;
@@ -80,7 +75,8 @@ int sMCtrl_Disconnect(struct MCtrl *m, struct MCtrl_inst *inst, int which)
                     state = 0;
                 if (StarRec_PAL_MutexSignal(m->mutex) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_signalFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sMCtrl_Disconnect(), function call StarRec_PAL_MutexSignal() failed.");
                 }
             }
             switch (state) {
@@ -137,13 +133,14 @@ int sMCtrl_Disconnect(struct MCtrl *m, struct MCtrl_inst *inst, int which)
                 break;
             case 9:
                 if (MCtrl_MediaDisconnected_Event(m, inst) != 0)
-                    CDispatcher_SendError2Router(m->owner, msg_mediaDiscFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "MCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(), MCtrl_MediaDisconnected_Event() failed.");
                 state = 0;
                 break;
             default:
                 ret = 1;
                 state = 0;
-                CDispatcher_SendError2Router(m->owner, msg_badState);
+                CDispatcher_SendError2Router(m->owner, "sMCtrl_Disconnect(), internal failure, invalid state.");
                 break;
             }
         }

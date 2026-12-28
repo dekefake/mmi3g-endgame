@@ -11,7 +11,7 @@ struct DialUpProcList {
     struct DialUpProc proc[10];
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int DialUp_Terminate(int pid, int fdIn, int fdOut, int wait) __asm__("FUN_08161ad0");
 int DialUp_ProcListDestroy(struct DialUpProcList **pl) __asm__("FUN_08161ca8");
 

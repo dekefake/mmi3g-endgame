@@ -4,17 +4,8 @@ struct PhoneEvent {
     int value;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int sPhone_AppendEvRegisterState(void *gcf, struct PhoneEvent *ev) __asm__("FUN_08137314");
-
-extern const char reg_notRegistered[] __asm__("s_08326368");
-extern const char reg_home[] __asm__("s_08326388");
-extern const char reg_searching[] __asm__("s_0832639c");
-extern const char reg_denied[] __asm__("s_083263b8");
-extern const char reg_roaming[] __asm__("s_083263d0");
-extern const char reg_operatorDenied[] __asm__("s_083263e8");
-extern const char reg_unknown[] __asm__("s_0831d940");
-extern const char id_registerState[] __asm__("s_0831d72c");
 
 int sPhone_AppendEvRegisterState(void *gcf, struct PhoneEvent *ev)
 {
@@ -28,28 +19,28 @@ int sPhone_AppendEvRegisterState(void *gcf, struct PhoneEvent *ev)
     else {
         switch (ev->value) {
         case 0:
-            v = reg_notRegistered;
+            v = "PHONE_REGSTATE_NOT_REGISTERED";
             break;
         case 1:
-            v = reg_home;
+            v = "PHONE_REGSTATE_HOME";
             break;
         case 2:
-            v = reg_searching;
+            v = "PHONE_REGSTATE_SEARCHING";
             break;
         case 3:
-            v = reg_denied;
+            v = "PHONE_REGSTATE_DENIED";
             break;
         case 5:
-            v = reg_roaming;
+            v = "PHONE_REGSTATE_ROAMING";
             break;
         case 6:
-            v = reg_operatorDenied;
+            v = "PHONE_REGSTATE_OPERATOR_DENIED";
             break;
         case 4:
         default:
-            v = reg_unknown;
+            v = "PHONE_REGSTATE_UNKNOWN";
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_registerState, v) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "register_state", v) != 0)
             ret = 1;
     }
     return ret;

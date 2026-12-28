@@ -40,9 +40,7 @@ struct GPhonePb {
     unsigned short count;
 };
 
-extern const char s_empty[] __asm__("d_0835a79c");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 unsigned char GPhoneJob_Done(void *j) __asm__("FUN_081673c4");
 int GPhoneParse_Char(char **p, int *status, char c) __asm__("FUN_081639ac");
@@ -52,8 +50,8 @@ int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep
 int GPhoneParse_String(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163f38");
 int GPhoneParse_QuotedText(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163c4c");
 int StarRec_UTF8_check(const char *s) __asm__("StarRec_UTF8_check");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 struct PbEntry *GPhonePb_UrcCpbr(struct GPhonePb *p, char **line, int *status,
                                  int (*conv)(const char *in, int len, char *out, int max), int a, int b)
@@ -63,10 +61,8 @@ struct PbEntry *GPhonePb_UrcCpbr(struct GPhonePb *p, char **line, int *status,
                                  int (*conv)(const char *in, int len, char *out, int max), int a, int b)
 {
     struct PbEntry *e = 0;
-    char text[0xa1];
+    char text[0xa1] = "";
 
-    text[0] = s_empty[0];
-    memset(text + 1, 0, sizeof text - 1);
     if (GPhoneJob_GetState(p->job) != 3)
         goto fail;
     if (GPhoneParse_Char(line, status, '(') != 0) {

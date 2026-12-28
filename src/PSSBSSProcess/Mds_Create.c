@@ -65,10 +65,7 @@ struct Mds {
     char f10b8[0x1110 - 0x10b8];
 };
 
-extern char *mds_init_cmds[] __asm__("d_083b2c05+2571");
-extern char s_mds[] __asm__("s_083571f0");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneTask_Init(struct GPhoneTaskList *l, struct GPhoneTask *tasks, int count,
                     int (*getState)(int id, int *state), int (*notify)(int id, int event)) __asm__("FUN_0816337c");
 int GPhoneJob_QueryState(int id, int *state) __asm__("FUN_0816740c");
@@ -108,6 +105,10 @@ int GPhoneSrv_SyncLines(struct GPhoneSrv *s) __asm__("FUN_0815bbd8");
 int GPhoneSrv_SetNumber(struct GPhoneSrv *s, const char *number, int a, int b, int c) __asm__("FUN_0815bb38");
 
 int Mds_Create(struct Mds *h, struct GPhoneSrv *srv, struct MdsCfg *cfg) __asm__("FUN_0817c368");
+
+char *mds_init_cmds[] __asm__("d_083b3610") = {
+    "AT\r", "ATE0\r", "AT+CMEE=1\r", "AT+CIND=?\r", "AT+CIND?\r", "AT+CMER=3,0,0,1\r", "AT+CHLD=?\r", 0
+};
 
 int Mds_Create(struct Mds *d, struct GPhoneSrv *srv, struct MdsCfg *cfg)
 {
@@ -186,7 +187,7 @@ int Mds_Create(struct Mds *d, struct GPhoneSrv *srv, struct MdsCfg *cfg)
         GPhoneSrv_SetParam6(h->srv, 1);
         FUN_081a588c(h->seq, mds_init_cmds, Mds_InitSeqDone, h, 1000, 3000);
         GPhoneSrv_SyncLines(h->srv);
-        if (GPhoneSrv_SetNumber(h->srv, s_mds, 3, 4, 16) != 0)
+        if (GPhoneSrv_SetNumber(h->srv, "P001:MDS", 3, 4, 16) != 0)
             ret = -525;
         h->open = 1;
     }

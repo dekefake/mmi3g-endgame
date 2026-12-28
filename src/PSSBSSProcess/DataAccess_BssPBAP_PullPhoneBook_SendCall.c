@@ -33,39 +33,18 @@ struct PBAP_PullParam {
     int vcFormat;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int BssPbapFormat_toStr(int v, const char **out) __asm__("FUN_080626e0");
-int GCFStruct_Init(struct GCFStruct **gcf) __asm__("FUN_08046fd0");
-int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("FUN_08048e00");
-int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("FUN_08046fb4");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_Init(struct GCFStruct **gcf) __asm__("GCFStruct_Init");
+int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("GCFStruct_AddGCFAddr");
+int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("SysCallMgr_GetNextCallId");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int DataAccess_BssPBAP_PullPhoneBook_SendCall(struct DataAccess *da, const char *pSysCallName,
                                               struct PBAP_PullParam *pCallParam) __asm__("FUN_080bb3c4");
-
-extern const char msg_badSysCallName[] __asm__("s_082da9d4");
-extern const char msg_badCallParam[] __asm__("s_082daa24");
-extern const char msg_initFailed[] __asm__("s_082daa74");
-extern const char msg_destFailed[] __asm__("s_082daabc");
-extern const char msg_srcFailed[] __asm__("s_082dab14");
-extern const char msg_callIdFailed[] __asm__("s_082dab68");
-extern const char id_handle[] __asm__("s_082d9f10");
-extern const char msg_handleFailed[] __asm__("s_082dabb8");
-extern const char id_name[] __asm__("s_082da92c");
-extern const char msg_nameFailed[] __asm__("s_082dac10");
-extern const char id_maxCount[] __asm__("s_082dac68");
-extern const char msg_maxCountFailed[] __asm__("s_082dac74");
-extern const char id_startOffset[] __asm__("s_082daccc");
-extern const char msg_offsetFailed[] __asm__("s_082dacd8");
-extern const char id_filter[] __asm__("s_082dad30");
-extern const char msg_filterFailed[] __asm__("s_082dad38");
-extern const char msg_versionFailed[] __asm__("s_082dad90");
-extern const char id_format[] __asm__("s_082dadf4");
-extern const char msg_formatFailed[] __asm__("s_082dadfc");
-extern const char msg_sendFailed[] __asm__("s_082dae54");
 
 int DataAccess_BssPBAP_PullPhoneBook_SendCall(struct DataAccess *da, const char *pSysCallName,
                                               struct PBAP_PullParam *pCallParam)
@@ -80,48 +59,62 @@ int DataAccess_BssPBAP_PullPhoneBook_SendCall(struct DataAccess *da, const char 
         ret = 1;
     else if (pSysCallName == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_badSysCallName);
+        CDispatcher_SendError2Router(da->owner,
+            "DataAccess_BssPBAP_PullPhoneBook_SendCall(), invalid Parameter [pSysCallName].");
     } else if (pCallParam == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_badCallParam);
+        CDispatcher_SendError2Router(da->owner,
+            "DataAccess_BssPBAP_PullPhoneBook_SendCall(), invalid Parameter [pCallParam].");
     } else if (GCFStruct_Init(&gcf) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_initFailed);
+        CDispatcher_SendError2Router(da->owner,
+            "DataAccess_BssPBAP_PullPhoneBook_SendCall(), GCFStruct_Init() failed.");
     } else {
         gcf->type = 1;
         if (GCFStruct_AddGCFAddr(&gcf->dst, pSysCallName) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_destFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAP_PullPhoneBook_SendCall(), GCFStruct_AddGCFAddr(dest_addr) failed.");
         } else if (GCFStruct_AddGCFAddr(&gcf->src, da->srcAddr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_srcFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAP_PullPhoneBook_SendCall(), GCFStruct_AddGCFAddr(src_addr) failed.");
         } else if (SysCallMgr_GetNextCallId(da->sysCallMgr, &gcf->seq) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_callIdFailed);
-        } else if (GCFStruct_AppendIntFV(gcf, id_handle, pCallParam->btHandle) != 0) {
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAP_PullPhoneBook_SendCall(), SysCallMgr_GetNextCallId() failed.");
+        } else if (GCFStruct_AppendIntFV(gcf, "handle", pCallParam->btHandle) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_handleFailed);
-        } else if (GCFStruct_AppendStringFV(gcf, id_name, pCallParam->pObjectName) != 0) {
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAP_PullPhoneBook_SendCall(), GCFStruct_AppendIntFV(btHandle) failed.");
+        } else if (GCFStruct_AppendStringFV(gcf, "name", pCallParam->pObjectName) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_nameFailed);
-        } else if (GCFStruct_AppendIntFV(gcf, id_maxCount, pCallParam->maxCount) != 0) {
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAP_PullPhoneBook_SendCall(), GCFStruct_AppendIntFV(pObjectName) failed.");
+        } else if (GCFStruct_AppendIntFV(gcf, "maxCount", pCallParam->maxCount) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_maxCountFailed);
-        } else if (GCFStruct_AppendIntFV(gcf, id_startOffset, pCallParam->vcOffset) != 0) {
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAP_PullPhoneBook_SendCall(), GCFStruct_AppendIntFV(maxCount) failed.");
+        } else if (GCFStruct_AppendIntFV(gcf, "startOffset", pCallParam->vcOffset) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_offsetFailed);
-        } else if (GCFStruct_AppendStringFV(gcf, id_filter, pCallParam->vcFilter) != 0) {
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAP_PullPhoneBook_SendCall(), GCFStruct_AppendIntFV(vcOffset) failed.");
+        } else if (GCFStruct_AppendStringFV(gcf, "filter", pCallParam->vcFilter) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_filterFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAP_PullPhoneBook_SendCall(), GCFStruct_AppendIntFV(vcFilter) failed.");
         } else if (BssPbapFormat_toStr(pCallParam->vcFormat, &format) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_versionFailed);
-        } else if (GCFStruct_AppendIdentFV(gcf, id_format, format) != 0) {
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAP_PullPhoneBook_SendCall(): function call DataAccess_PBAP_VersionString() failed.");
+        } else if (GCFStruct_AppendIdentFV(gcf, "format", format) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_formatFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssFBusServiceWrite_SendCall(), GCFStruct_AppendIdentFV(vcFormat) failed.");
         } else if (CDispatcher_SendGCFStruct2Router(da->owner, gcf) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAP_PullPhoneBook_SendCall(), CDispatcher_SendGCFStruct2Router() failed.");
         }
         da->state->pending = 1;
         if (ret != 0 && gcf != 0)

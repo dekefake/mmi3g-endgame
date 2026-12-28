@@ -1,7 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-
-extern const char key_value[] __asm__("s_08254120");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 
 int sPB_DASetEventDestination_callDataComposeFunc(void *pCallGCFStruct, const char **pValue) __asm__("FUN_0805a320");
 
@@ -13,7 +11,7 @@ int sPB_DASetEventDestination_callDataComposeFunc(void *pCallGCFStruct, const ch
         ret = 2;
     else if (pValue == 0)
         ret = 2;
-    else if (GCFStruct_AppendStringFV(pCallGCFStruct, key_value, *pValue) != 0)
+    else if (GCFStruct_AppendStringFV(pCallGCFStruct, "destination", *pValue) != 0)
         ret = 1;
     return ret;
 }

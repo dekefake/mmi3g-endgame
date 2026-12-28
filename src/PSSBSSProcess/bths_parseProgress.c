@@ -4,11 +4,7 @@ struct bths {
     int progress;
 };
 
-extern const char bths_prompt[] __asm__("s_082efe18");
-extern const char bths_ok[] __asm__("d_082efe20");
-extern const char bths_error[] __asm__("s_082efe24");
-
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
 
 static __inline__ int bths_atoi(const char *s)
 {
@@ -34,11 +30,11 @@ int bths_parseProgress(struct bths *ctx, const char *s)
 {
     int n;
 
-    if (StarRec_PAL_strncmp(s, bths_prompt, 5) == 0)
+    if (StarRec_PAL_strncmp(s, "BTHS>", 5) == 0)
         return 0;
-    if (StarRec_PAL_strncmp(s, bths_ok, 2) == 0)
+    if (StarRec_PAL_strncmp(s, "OK", 2) == 0)
         return 1;
-    if (StarRec_PAL_strncmp(s, bths_error, 5) == 0)
+    if (StarRec_PAL_strncmp(s, "ERROR", 5) == 0)
         return 2;
     n = bths_atoi(s);
     __asm__ volatile ("" : : "r" (n));

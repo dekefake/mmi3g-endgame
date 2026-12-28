@@ -84,10 +84,7 @@ struct GPhoneSms {
     void *ctx;
 };
 
-extern char s_at_cmgd[] __asm__("s_0835ac2c");
-extern char s_at_smgr[] __asm__("s_0835ac38");
-
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_Complete(struct GPhoneSrv *d, struct GPhoneReq *req, void *p) __asm__("FUN_0815b8ec");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(struct GPhoneSms *s, unsigned int status), struct GPhoneSms *s) __asm__("FUN_081672e4");
@@ -104,7 +101,7 @@ void GPhoneSms_DeleteStep(struct GPhoneSms *s, unsigned int status)
         return;
     }
     if (s->f2b4 != 0) {
-        StarRec_PAL_sprintf(s->cmd2, s_at_cmgd, s->f2b4);
+        StarRec_PAL_sprintf(s->cmd2, "AT+CMGD=%d\r", s->f2b4);
         s->f2b4 = z;
         if (GPhoneJob_Start(s->job2, s->cmd2, 250, 0, 8000, GPhoneSms_DeleteStep, s) != 0) {
             GPhoneSrv_Dispatch(s->srv, req, 5, 0);
@@ -115,7 +112,7 @@ void GPhoneSms_DeleteStep(struct GPhoneSms *s, unsigned int status)
         s->req2 = 0;
     } else {
         s->f2b0++;
-        StarRec_PAL_sprintf(s->cmd2, s_at_smgr, s->f2b0);
+        StarRec_PAL_sprintf(s->cmd2, "AT^SMGR=%d\r", s->f2b0);
         if (GPhoneJob_Start(s->job2, s->cmd2, 250, 0, 5000, GPhoneSms_DeleteStep, s) != 0) {
             GPhoneSrv_Dispatch(s->srv, req, 5, 0);
             s->req2 = 0;

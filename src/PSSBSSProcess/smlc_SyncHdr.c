@@ -22,9 +22,6 @@ struct smlc_hdr {
     struct wbxml_in verProto;
 };
 
-extern const char s_ver10[] __asm__("s_082e5f78");
-extern const char s_ver11[] __asm__("s_082e5f7c");
-
 unsigned char wbxml_StrCmp(struct wbxml_in *s, const char *b) __asm__("FUN_080da1f4");
 char *wbxml_StrDup(struct wbxml_in *s, const char *src) __asm__("FUN_080da20c");
 int wbxml_StrToUInt(struct wbxml_in *s) __asm__("FUN_080da1ac");
@@ -51,9 +48,9 @@ int smlc_SyncHdr(struct smlc_hdr *h)
             internStarRec_PAL_free(smlc.tgtUri);
             smlc.tgtUri = 0;
         }
-        if (wbxml_StrCmp(&h->verDTD, s_ver10) == 0)
+        if (wbxml_StrCmp(&h->verDTD, "1.0") == 0)
             smlc.flags |= 0x8000;
-        else if (wbxml_StrCmp(&h->verDTD, s_ver11) == 0)
+        else if (wbxml_StrCmp(&h->verDTD, "1.1") == 0)
             smlc.flags |= 0x10000;
         if (smlc.seq == 0)
             bt_memcpy(smlc.sessId, h->sessId.data, h->sessId.len);

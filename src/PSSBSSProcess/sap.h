@@ -34,13 +34,14 @@ void sap_trace(int level, struct sap_module *m, const char *msg) __asm__("FUN_08
 int sap_getTransaction(struct sap_module *m, struct gcf_header *msg, int *transaction) __asm__("FUN_081d2380");
 void sap_clearMsgQueue(struct sap *self) __asm__("FUN_081d2300");
 
-int MsgQueue_GetStatus(void *queue, int *status) __asm__("FUN_08048428");
-int MsgQueue_ReceiveMsg(void *queue, struct sap_qmsg **msg) __asm__("FUN_08047adc");
-int MsgQueue_Reset(void *queue) __asm__("FUN_08046cc0");
+int MsgQueue_GetStatus(void *queue, int *status) __asm__("MsgQueue_GetStatus");
+int MsgQueue_ReceiveMsg(void *queue, struct sap_qmsg **msg) __asm__("MsgQueue_ReceiveMsg");
+int MsgQueue_Reset(void *queue) __asm__("MsgQueue_Reset");
 
 struct sap_codec {
     const char *codec;
-    int pad[2];
+    void (*encode)();
+    void (*decode)();
 };
 
 extern struct sap_codec sap_codecs[] __asm__("d_083b6554");
@@ -52,16 +53,20 @@ struct sap_msg {
 };
 
 struct sap_callback {
-    int msg, a, b, c;
+    const char *msg;
+    const char *a;
+    const char *b;
+    void (*c)();
 };
 
 struct sap_abort_callback {
-    int msg, a;
+    const char *msg;
+    void (*a)();
 };
 
-int CDispatcher_AddAbrtMsgListener(void *owner, void *dispatcher, int msg, int a, void *ctx) __asm__("FUN_08048e54");
-int MsgQueue_Init(void **queue, int size) __asm__("FUN_08047af8");
-int MsgQueue_DeInit(void **queue) __asm__("FUN_08047900");
+int CDispatcher_AddAbrtMsgListener(void *owner, void *dispatcher, int msg, int a, void *ctx) __asm__("CDispatcher_AddAbrtMsgListener");
+int MsgQueue_Init(void **queue, int size) __asm__("MsgQueue_Init");
+int MsgQueue_DeInit(void **queue) __asm__("MsgQueue_DeInit");
 
 int sap_sendGCFResp(struct sap_module *m, void *resp, const char *ident, const char *value) __asm__("FUN_081d28d4");
 int sap_checkParams(struct sap_module *m, void *message) __asm__("FUN_081d2230");
@@ -84,7 +89,7 @@ struct sap_event {
 };
 
 int sap_terminateCall(struct sap *inst, unsigned slot, const char *ident, const char *value) __asm__("FUN_081d3604");
-int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("FUN_08048c94");
-void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("FUN_08048e38");
+int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("MsgQueue_SendMsg");
+void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("StarRec_PAL_memcpy");
 int SAP_callback(struct sap_event *ev, struct sap *inst) __asm__("FUN_081d3740");
 int sap_findPendingCall(struct sap_module *self, struct gcf_header *msg, int slot, struct sap **out) __asm__("FUN_081d2398");

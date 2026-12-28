@@ -15,8 +15,6 @@ struct AC75 {
     int f11d0;
 };
 
-extern char s_0835587c[] __asm__("s_0835587c");
-
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 char *GPhonePb_StorageName(int storage) __asm__("FUN_081a3cdc");
 void GPhonePb_SetStorage(void *pb, struct GPhoneReq *req, void (*cb)(struct AC75 *d), struct AC75 *d, char *cmd) __asm__("FUN_081a4c38");
@@ -34,7 +32,7 @@ void AC75_PbSetStorage(struct AC75 *d, struct GPhoneReq *req)
     }
     if (d->f11d0 == 0) {
         if (storage == 2)
-            GPhonePb_SetStorage(d->pb, req, FUN_08169128, d, s_0835587c);
+            GPhonePb_SetStorage(d->pb, req, FUN_08169128, d, "AT+CRSM=192,28484,0,0,15\r");
         else
             GPhonePb_SetStorage(d->pb, req, 0, 0, 0);
     }

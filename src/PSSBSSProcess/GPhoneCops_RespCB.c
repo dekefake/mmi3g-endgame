@@ -13,8 +13,6 @@ struct GPhoneCops {
     int delay;
 };
 
-extern const char s_ATCOPS[] __asm__("s_0835a6b8");
-
 int GPhoneFlags_TestBit(const unsigned char *f, unsigned int n) __asm__("FUN_08167534");
 int GPhoneJob_Start(void *j, const char *cmd, int timeout, int a, int retry, void (*cb)(void *), struct GPhoneCops *c) __asm__("FUN_081672e4");
 
@@ -31,6 +29,6 @@ void GPhoneCops_RespCB(void *p)
     }
     if (!c->done) {
         if (GPhoneFlags_TestBit(c->flags, 20) != 0 || delay == 0)
-            GPhoneJob_Start(c->job, s_ATCOPS, c->timeout, delay, c->retry, GPhoneCops_RespCB, c);
+            GPhoneJob_Start(c->job, "AT+COPS?\r", c->timeout, delay, c->retry, GPhoneCops_RespCB, c);
     }
 }

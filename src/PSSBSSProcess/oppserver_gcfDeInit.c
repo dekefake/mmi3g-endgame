@@ -1,10 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppserver_gcf.h"
 
-extern const char msg_getSizeFailed[] __asm__("s_0837b320");
-extern const char msg_instance[] __asm__("s_0837b344");
-extern const char msg_getFailed[] __asm__("s_0837b388");
-
 int oppserver_gcfDeInit(struct oppgcf_server **pInstance) __asm__("FUN_081c81a8");
 
 int oppserver_gcfDeInit(struct oppgcf_server **pInstance)
@@ -14,7 +10,8 @@ int oppserver_gcfDeInit(struct oppgcf_server **pInstance)
     unsigned i;
 
     do {
-        OPPGCF_CHECK_PTR(pInstance, 296, msg_instance, return 1)
+        OPPGCF_CHECK_PTR(pInstance, 296, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == compHandle\".\n",
+            return 1)
     } while (oppgcf_busy);
     instance = *pInstance;
     do {
@@ -22,13 +19,13 @@ int oppserver_gcfDeInit(struct oppgcf_server **pInstance)
     } while (oppgcf_busy);
     i = 0;
     if (StarRec_DynArray_GetSize(instance->instances, &count) != 0)
-        CDispatcher_SendError2Router(instance->cdispatcher, msg_getSizeFailed);
+        CDispatcher_SendError2Router(instance->cdispatcher, "StarRec_DynArray_GetSize() failed!");
     else
         for (; i < count; i++) {
             struct oppgcf_handle *handle = 0;
 
             if (StarRec_DynArray_Get(instance->instances, i, &handle) != 0)
-                CDispatcher_SendError2Router(instance->cdispatcher, msg_getFailed);
+                CDispatcher_SendError2Router(instance->cdispatcher, "StarRec_DynArray_Get() failed!");
             else if (handle != 0)
                 oppserver_gcfHandleFree(handle);
         }

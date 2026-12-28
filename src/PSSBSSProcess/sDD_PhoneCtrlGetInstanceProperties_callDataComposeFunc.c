@@ -8,12 +8,8 @@ struct DDReq {
     const char *instance;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-
-extern const char msg_invalid_param[] __asm__("s_08297038");
-extern const char key_instance[] __asm__("s_08297098");
-extern const char msg_append_failed[] __asm__("s_082970a4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 
 int sDD_PhoneCtrlGetInstanceProperties_callDataComposeFunc(void *pCallGCFStruct, void *pData) __asm__("FUN_08088b38");
 
@@ -28,10 +24,12 @@ int sDD_PhoneCtrlGetInstanceProperties_callDataComposeFunc(void *pCallGCFStruct,
         ret = 2;
     else if (pCallGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pReq->dd->owner, msg_invalid_param);
-    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, key_instance, pReq->instance) != 0) {
+        CDispatcher_SendError2Router(pReq->dd->owner,
+            "sDD_PhoneCtrlGetInstanceProperties_callDataComposeFunc(), invalid parameter \"pCallGCFStruct\".");
+    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, "instance", pReq->instance) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->dd->owner, msg_append_failed);
+        CDispatcher_SendError2Router(pReq->dd->owner,
+            "sDD_PhoneCtrlGetInstanceProperties_callDataComposeFunc(), function call GCFStruct_AppendStringFV(instance) failed.");
     }
     return ret;
 }

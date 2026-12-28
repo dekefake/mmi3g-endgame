@@ -12,18 +12,16 @@ struct DialUpCallCtx {
 };
 
 const char *DialUp_ResultToString(int value) __asm__("FUN_08160c58");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 void sDialUp_SysCallRespCallback(int status, int result, struct DialUpCallCtx *ctx) __asm__("FUN_08160d20");
-
-extern const char str_result[] __asm__("s_08351afc");
 
 void sDialUp_SysCallRespCallback(int status, int result, struct DialUpCallCtx *ctx)
 {
     if (status == 1) {
-        GCFStruct_AppendIdentFV(ctx->resp, str_result, DialUp_ResultToString(result));
+        GCFStruct_AppendIdentFV(ctx->resp, "result", DialUp_ResultToString(result));
         if (CDispatcher_SendGCFStruct2Router(ctx->d->owner, ctx->resp) == 0)
             ctx->resp = 0;
     }

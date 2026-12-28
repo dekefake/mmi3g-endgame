@@ -2,15 +2,15 @@
 
 extern void *bt_handle __asm__("d_083b6694");
 
-int StarRec_PAL_BT_Init(void) __asm__("FUN_08046c34");
-void StarRec_PAL_BT_Deinit(void) __asm__("FUN_08047b14");
-int StarRec_PAL_getCurrentTime(void) __asm__("FUN_080490bc");
-int StarRec_PAL_rand(void) __asm__("FUN_0804798c");
-int StarRec_PAL_BT_StopHw(void) __asm__("FUN_08046828");
-int StarRec_PAL_BT_ResumeHw(void) __asm__("FUN_08049068");
-int StarRec_PAL_memcmp(const void *a, const void *b, int n) __asm__("FUN_080492ec");
-void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("FUN_08048e38");
-void *StarRec_PAL_memset(void *d, int c, int n) __asm__("FUN_08047174");
+int StarRec_PAL_BT_Init(void) __asm__("StarRec_PAL_BT_Init");
+void StarRec_PAL_BT_Deinit(void) __asm__("StarRec_PAL_BT_Deinit");
+int StarRec_PAL_getCurrentTime(void) __asm__("StarRec_PAL_getCurrentTime");
+int StarRec_PAL_rand(void) __asm__("StarRec_PAL_rand");
+int StarRec_PAL_BT_StopHw(void) __asm__("StarRec_PAL_BT_StopHw");
+int StarRec_PAL_BT_ResumeHw(void) __asm__("StarRec_PAL_BT_ResumeHw");
+int StarRec_PAL_memcmp(const void *a, const void *b, int n) __asm__("StarRec_PAL_memcmp");
+void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("StarRec_PAL_memcpy");
+void *StarRec_PAL_memset(void *d, int c, int n) __asm__("StarRec_PAL_memset");
 void *bt_stackOpen(void) __asm__("FUN_081e9920");
 void bt_stackClose(void) __asm__("FUN_081e9968");
 
@@ -19,7 +19,7 @@ struct bt_service {
     int (*disable)(void);
     void (*reset)(void);
     const char *name;
-    int f16;
+    const char *f16;
     int def;
     int value;
 };
@@ -36,8 +36,8 @@ extern void *bt_config __asm__("d_083b67b0");
 extern struct bt_service bt_services[18] __asm__("d_083b67b4");
 extern struct bt_profile bt_profiles[] __asm__("d_083b66ac");
 
-int ConfigMgr_GetNumValueElems(void *cfg, const char *section, const char *key, unsigned *n) __asm__("FUN_080468ec");
-int ConfigMgr_GetValueStringElem(void *cfg, const char *section, const char *key, unsigned i, const char **s, int *len) __asm__("FUN_08048070");
+int ConfigMgr_GetNumValueElems(void *cfg, const char *section, const char *key, unsigned *n) __asm__("ConfigMgr_GetNumValueElems");
+int ConfigMgr_GetValueStringElem(void *cfg, const char *section, const char *key, unsigned i, const char **s, int *len) __asm__("ConfigMgr_GetValueStringElem");
 
 struct bt_named {
     int used;
@@ -90,7 +90,7 @@ struct bt_entry {
 extern struct bt_entry bt_entries[] __asm__("d_083b8860");
 void bt_resetEntry(int id) __asm__("FUN_081d5fac");
 int bt_hciCommand(int opcode, unsigned char len, unsigned char *data, unsigned char b) __asm__("FUN_082029ac");
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
 void bt_itoa(unsigned short v, int base, char *buf) __asm__("FUN_081fa9c4");
 
 extern unsigned bt_step __asm__("d_083b69b0");

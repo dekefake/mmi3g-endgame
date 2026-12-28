@@ -1,8 +1,4 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-extern const char s_1X[] __asm__("d_08355208");
-extern const char s_1x[] __asm__("d_08355208+4");
-extern const char s_2X[] __asm__("d_08355208+8");
-extern const char s_2x[] __asm__("d_08355208+12");
 
 int GPhoneParse_SkipSpaces(char **p, int *status) __asm__("FUN_08163984");
 int GPhoneParse_Char(char **p, int *status, char c) __asm__("FUN_081639ac");
@@ -20,9 +16,9 @@ void GPhoneFlags_ParseCHLD(unsigned char *f, char **p, int *status)
 
     if (GPhoneParse_Char(p, status, '(') != 0) do {
         GPhoneParse_SkipSpaces(p, status);
-        if (GPhoneParse_Literal(p, status, s_1X) != 0 || GPhoneParse_Literal(p, status, s_1x) != 0)
+        if (GPhoneParse_Literal(p, status, "1X") != 0 || GPhoneParse_Literal(p, status, "1x") != 0)
             GPhoneFlags_SetBit(f, 17, 1);
-        else if (GPhoneParse_Literal(p, status, s_2X) != 0 || GPhoneParse_Literal(p, status, s_2x) != 0)
+        else if (GPhoneParse_Literal(p, status, "2X") != 0 || GPhoneParse_Literal(p, status, "2x") != 0)
             GPhoneFlags_SetBit(f, 18, 1);
         else {
             GPhoneParse_UInt(p, status, (int *)&lo, 0);

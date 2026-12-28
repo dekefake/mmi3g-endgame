@@ -9,8 +9,8 @@ struct GsmSia {
 int GPhoneFlags_TestBit(const unsigned char *f, unsigned int n) __asm__("FUN_08167534");
 void FUN_081a2578(void *c, char **p, int *status, int (*conv)(), void **clip, int a, int b) __asm__("FUN_081a2578");
 int FUN_081a240c(void *t) __asm__("FUN_081a240c");
-int FUN_08046bc4() __asm__("FUN_08046bc4");
-int FUN_08046e9c() __asm__("FUN_08046e9c");
+int CSet_UCS2hex_To_UTF8();
+int gsm0_To_utf8();
 
 void GsmSia_UrcClip(struct GsmSia *h, char **line, int *status) __asm__("FUN_0817ef20");
 
@@ -19,11 +19,11 @@ void GsmSia_UrcClip(struct GsmSia *h, char **line, int *status)
     void *clip = 0;
 
     if (GPhoneFlags_TestBit(h->flags, 25) != 0)
-        FUN_081a2578(h->clip, line, status, FUN_08046bc4, &clip, 0, 0);
+        FUN_081a2578(h->clip, line, status, CSet_UCS2hex_To_UTF8, &clip, 0, 0);
     else if (GPhoneFlags_TestBit(h->flags, 26) != 0)
         FUN_081a2578(h->clip, line, status, 0, &clip, 0, 0);
     else
-        FUN_081a2578(h->clip, line, status, FUN_08046e9c, &clip, 0, 0);
+        FUN_081a2578(h->clip, line, status, gsm0_To_utf8, &clip, 0, 0);
     if (clip != 0)
         FUN_081a240c(h->timer);
     else

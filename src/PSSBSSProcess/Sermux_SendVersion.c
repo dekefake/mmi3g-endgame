@@ -10,21 +10,17 @@ struct SermuxLink {
     struct SermuxRing ring;
 };
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 unsigned char Sermux_CalcFCS(const unsigned char *p, int len) __asm__("FUN_0815d17c");
 int SermuxRing_Write(struct SermuxRing *r, const void *p, int len) __asm__("FUN_081640ec");
 void Sermux_Process(void *m) __asm__("FUN_0815e768");
-
-extern const unsigned char sermux_version[24] __asm__("d_08350d90+279");
-extern const char sermux_teVersion[] __asm__("s_08350ec0");
-extern const char sermux_msVersion[] __asm__("s_08350ed0");
 
 int Sermux_SendVersion(struct SermuxLink *l, int process, unsigned char type, unsigned int ver) __asm__("FUN_0815dcd4");
 
 int Sermux_SendVersion(struct SermuxLink *l, int process, unsigned char type, unsigned int ver)
 {
-    unsigned char frame[24];
+    unsigned char frame[24] = { 0xf9, 3, 0xef, 0x25, 0x23, 0x21, 0, 'M', 'S', 'M', 'U', 'X', 'V', 'E', 'R', 'S', 'I', 'O', 'N', 0, 0, 0, 0, 0xf9 };
     int ret = 1;
     int again = 0;
     unsigned int div;
@@ -32,11 +28,10 @@ int Sermux_SendVersion(struct SermuxLink *l, int process, unsigned char type, un
     int n;
     struct SermuxRing *ring;
 
-    memcpy(frame, sermux_version, 24);
     if (type == 4)
-        StarRec_PAL_memcpy(frame + 7, sermux_teVersion, 12);
+        StarRec_PAL_memcpy(frame + 7, "TEMUXVERSION", 12);
     else
-        StarRec_PAL_memcpy(frame + 7, sermux_msVersion, 12);
+        StarRec_PAL_memcpy(frame + 7, "MSMUXVERSION", 12);
     div = 100;
     if (ver >= div * 10)
         return ret;

@@ -22,11 +22,6 @@ struct AC75 {
     char ceer2[4];
 };
 
-extern char *ac75_init_cmds[] __asm__("d_083a0907+74337");
-extern char s_0835575c[] __asm__("s_0835575c");
-extern char s_08355768[] __asm__("s_08355768");
-extern char s_08355774[] __asm__("s_08355774");
-
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
 int FUN_081672e4(void *t, char *cmd, int a, int b, int c, void (*cb)(struct AC75 *), struct AC75 *d) __asm__("FUN_081672e4");
@@ -38,6 +33,16 @@ int FUN_081a3538(void *t, int a) __asm__("FUN_081a3538");
 int FUN_081a3800(void *t, int a) __asm__("FUN_081a3800");
 
 void AC75_InitStep(struct AC75 *d) __asm__("FUN_081685cc");
+
+char *ac75_init_cmds[] __asm__("d_083b2b68") = {
+    "ATE0\r", "AT+GMR\r", "AT+CMEE=1\r", "AT^SCFG=\"URC/Ringline\",\"off\"\r", "AT^SIND=sounder,1\r",
+    "AT^SCKS=1;\r", "AT+CIND=?;+CIND?\r", "AT+CMER=2,0,0,2\r",
+    "AT^SCFG=\"MEopMode/FASTROAMING\",\"enabled\",40,2000\r", "AT^SCFG=\"Call/Blacklist\", \"0\"\r",
+    "AT^SCFG=\"MEopMode/FNR\",\"enabled\"\r", "AT^SCFG=\"Radio/CNS\",\"1\"\r", "AT+CSCS=\"UCS2\"\r",
+    "AT^SCTM=1,1;^SCTM?\r", "AT^SCKS?\r", "AT^SIND=simstatus,1\r", "AT^SIND=simlocal,1\r", "AT^SM20=0,0\r",
+    "AT^SNFS=5\r", "AT^SAIC=1,,,0,1,0\r", "AT^SNFO=0,16384,16384,16384,16384,16384,4,0\r", "AT^SNFI=0,32767\r",
+    "AT^SNFPT=0\r", "AT^SRTC=,0\r", "AT^SSYNC=1\r", 0
+};
 
 void AC75_InitStep(struct AC75 *d)
 {
@@ -53,14 +58,14 @@ void AC75_InitStep(struct AC75 *d)
         GPhoneSrv_SetSimState(d->srv, 5);
         FUN_0816782c(d->tmrD98, 0, 400, 3000);
         if (d->noCsim)
-            FUN_081a23e0(d->slcc, 1, 300, 7000, s_0835575c);
+            FUN_081a23e0(d->slcc, 1, 300, 7000, "AT^SLCC\r");
         else
-            FUN_081a23e0(d->slcc, 1, 300, 5000, s_0835575c);
-        FUN_08167ca0(d->cpas, 1, 300, 3000, s_08355768);
+            FUN_081a23e0(d->slcc, 1, 300, 5000, "AT^SLCC\r");
+        FUN_08167ca0(d->cpas, 1, 300, 3000, "AT+CPAS\r");
         FUN_081a3048(d->t10a0, 0, 150, 3000);
         FUN_081a3538(d->ring, 0);
         FUN_081a3800(d->r1154, 0);
-        FUN_08167ca0(d->ceer1, 1, 1, 3000, s_08355774);
-        FUN_08167ca0(d->ceer2, 1, 151, 3000, s_08355774);
+        FUN_08167ca0(d->ceer1, 1, 1, 3000, "AT+CEER\r");
+        FUN_08167ca0(d->ceer2, 1, 151, 3000, "AT+CEER\r");
     }
 }

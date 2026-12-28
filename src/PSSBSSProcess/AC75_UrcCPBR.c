@@ -5,11 +5,11 @@ struct AC75 {
 };
 
 int FUN_081a39f8(void *pb, char **line, int *status, int (*cb)(), int a, int b) __asm__("FUN_081a39f8");
-int FUN_08046bc4() __asm__("FUN_08046bc4");
+int CSet_UCS2hex_To_UTF8();
 
 void AC75_UrcCPBR(struct AC75 *d, char **line, int *status) __asm__("FUN_0816c6c4");
 
 void AC75_UrcCPBR(struct AC75 *d, char **line, int *status)
 {
-    FUN_081a39f8(d->pb, line, status, FUN_08046bc4, 0, 0);
+    FUN_081a39f8(d->pb, line, status, CSet_UCS2hex_To_UTF8, 0, 0);
 }

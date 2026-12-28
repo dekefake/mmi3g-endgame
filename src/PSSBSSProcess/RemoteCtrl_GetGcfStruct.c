@@ -14,9 +14,9 @@ struct RemoteCtrl {
     int seq;
 };
 
-int GCFStruct_Init(struct GCFStruct **gcf) __asm__("FUN_08046fd0");
-int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("FUN_08048e00");
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_Init(struct GCFStruct **gcf) __asm__("GCFStruct_Init");
+int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("GCFStruct_AddGCFAddr");
+int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf) __asm__("GCFStruct_FreeGCFStruct");
 struct GCFStruct *RemoteCtrl_GetGcfStruct(struct RemoteCtrl *rc, const char *dst) __asm__("FUN_080fd19c");
 
 struct GCFStruct *RemoteCtrl_GetGcfStruct(struct RemoteCtrl *rc, const char *dst)

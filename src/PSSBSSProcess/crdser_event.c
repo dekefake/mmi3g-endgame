@@ -24,8 +24,7 @@ struct crdser_sdpReq {
     void (*cb)(struct btport_ev *ev);
 };
 
-extern struct crdser_sdpReq crdser_sdpReq __asm__("d_083d359c");
-extern unsigned char crdser_uuids[] __asm__("d_08390478");
+struct crdser_sdpReq crdser_sdpReq __asm__("d_083d359c");
 
 struct crdser *crdser_find(struct dl *head) __asm__("FUN_082121c0");
 int crdser_sdpSearch(struct crdser_sdpReq *r, unsigned char a) __asm__("FUN_081f86f8");
@@ -34,6 +33,8 @@ int btport_connect(struct btport *p, void *addr, unsigned char srv) __asm__("FUN
 void crdser_release(struct crdser *s) __asm__("FUN_082125f4");
 
 #define Q ((struct crdser_sdp *)ev->link)
+
+const unsigned char crdser_uuids[] __asm__("d_08390478") = { 53, 3, 25, 17, 1, 0, 100, 53, 3, 9, 0, 4 };
 
 void crdser_event(struct btport_ev *ev)
 {

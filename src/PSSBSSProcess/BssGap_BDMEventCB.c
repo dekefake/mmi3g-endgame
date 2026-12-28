@@ -103,120 +103,25 @@ struct PasskeyReq {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_empty[] __asm__("s_0835b3c0");
-extern const char s_empty2[] __asm__("s_0835fa78");
-extern const char s_CODEC_HEX[] __asm__("s_0835b178");
-extern const char s_PASSKEY_REQUIRED[] __asm__("s_0835ca60");
-extern const char s_PAIRING_COMPLETE[] __asm__("s_0835ca7c");
-extern const char s_PAIRING_ERROR[] __asm__("s_0835ca98");
-extern const char s_SERVICE_REQUEST[] __asm__("s_0835cab0");
-extern const char s_SERVICE_REQUEST_COMPLETE[] __asm__("s_0835cac8");
-extern const char s_DEVICE_DISCONNECTED[] __asm__("s_0835cb64");
-extern const char s_DIAG_ERROR_SYSTEM[] __asm__("s_0835d454");
-extern const char s_DIAG_OK[] __asm__("s_0835d584");
-extern const char s_GAP_ERROR_BUSY[] __asm__("s_0835df20");
-extern const char s_reason[] __asm__("s_0835eb04");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_address[] __asm__("s_0835eeb4");
-extern const char s_GAP_ERROR_NONE[] __asm__("s_0835f264");
-extern const char s_name[] __asm__("s_08360610");
-extern const char s_REASON_OTHER[] __asm__("s_08365938");
-extern const char s_service[] __asm__("s_08366818");
-extern const char s_REASON_TIMEOUT[] __asm__("s_0836a774");
-extern const char s_ev_handle[] __asm__("s_0836aae8");
-extern const char s_ev_ud[] __asm__("s_0836ab0c");
-extern const char s_do_dlc[] __asm__("s_0836ab2c");
-extern const char s_do_rec[] __asm__("s_0836ab58");
-extern const char s_do_slc[] __asm__("s_0836ab80");
-extern const char s_ev_init_err[] __asm__("s_0836abb0");
-extern const char s_ev_addr_err[] __asm__("s_0836abe0");
-extern const char s_ev_name_err[] __asm__("s_0836ac18");
-extern const char s_ev_acc_err[] __asm__("s_0836ac4c");
-extern const char s_ev_acc_busy[] __asm__("s_0836ac88");
-extern const char s_s1_mode[] __asm__("s_0836acc4");
-extern const char s_s1_send[] __asm__("s_0836ace8");
-extern const char s_ev_inq_err[] __asm__("s_0836ad14");
-extern const char s_s2_mode[] __asm__("s_0836ad44");
-extern const char s_s2_send[] __asm__("s_0836ad68");
-extern const char s_ev_rnr_err[] __asm__("s_0836ad94");
-extern const char s_ev_arm_err[] __asm__("s_0836add0");
-extern const char s_dr_bdm[] __asm__("s_0836ae0c");
-extern const char s_dr_del[] __asm__("s_0836ae48");
-extern const char s_ev_sm3_err[] __asm__("s_0836ae78");
-extern const char s_pr_addr[] __asm__("s_0836aeac");
-extern const char s_pr_name[] __asm__("s_0836aef0");
-extern const char s_pr_dev[] __asm__("s_0836af34");
-extern const char s_pr_multi[] __asm__("s_0836af78");
-extern const char s_pr_mem[] __asm__("s_0836afb4");
-extern const char s_pr_timer[] __asm__("s_0836afd8");
-extern const char s_pr_insert[] __asm__("s_0836b008");
-extern const char s_pr_create[] __asm__("s_0836b03c");
-extern const char s_pr_append_addr[] __asm__("s_0836b074");
-extern const char s_pr_append_name[] __asm__("s_0836b0cc");
-extern const char s_pr_send[] __asm__("s_0836b120");
-extern const char s_pc_addr[] __asm__("s_0836b164");
-extern const char s_pc_match[] __asm__("s_0836b1a8");
-extern const char s_pc_timer[] __asm__("s_0836b208");
-extern const char s_pc_create[] __asm__("s_0836b238");
-extern const char s_pc_append_addr[] __asm__("s_0836b270");
-extern const char s_pc_send[] __asm__("s_0836b2c8");
-extern const char s_ev_pair_err[] __asm__("s_0836b30c");
-extern const char s_pe_addr[] __asm__("s_0836b33c");
-extern const char s_pe_match[] __asm__("s_0836b380");
-extern const char s_pe_timer[] __asm__("s_0836b3dc");
-extern const char s_pe_create[] __asm__("s_0836b408");
-extern const char s_pe_append_addr[] __asm__("s_0836b43c");
-extern const char s_REASON_USER[] __asm__("s_0836b490");
-extern const char s_REASON_UNKNOWN[] __asm__("s_0836b49c");
-extern const char s_pe_append_reason[] __asm__("s_0836b4ac");
-extern const char s_pe_send[] __asm__("s_0836b500");
-extern const char s_sr_addr[] __asm__("s_0836b540");
-extern const char s_sr_service[] __asm__("s_0836b584");
-extern const char s_sr_multi[] __asm__("s_0836b5c8");
-extern const char s_sr_create[] __asm__("s_0836b5fc");
-extern const char s_sr_append_name[] __asm__("s_0836b634");
-extern const char s_sr_append_addr[] __asm__("s_0836b688");
-extern const char s_sr_append_service[] __asm__("s_0836b6e0");
-extern const char s_sr_send[] __asm__("s_0836b738");
-extern const char s_sr_slc[] __asm__("s_0836b77c");
-extern const char s_sc_addr[] __asm__("s_0836b7b4");
-extern const char s_sc_service[] __asm__("s_0836b800");
-extern const char s_sc_match[] __asm__("s_0836b84c");
-extern const char s_sc_create[] __asm__("s_0836b8b4");
-extern const char s_sc_append_addr[] __asm__("s_0836b8f4");
-extern const char s_sc_append_service[] __asm__("s_0836b954");
-extern const char s_sc_send[] __asm__("s_0836b9b4");
-extern const char s_ev_radio_err[] __asm__("s_0836ba00");
-extern const char s_ev_diag_err[] __asm__("s_0836ba38");
-extern const char s_REASON_REMOTE[] __asm__("s_0836ba64");
-extern const char s_REASON_LINK_LOSS[] __asm__("s_0836ba90");
-extern const char s_REASON_LOCAL[] __asm__("s_0836bab0");
-extern const char s_REASON_ROLE[] __asm__("s_0836bad8");
-extern const char s_dd_create[] __asm__("s_0836bb08");
-extern const char s_dd_append_addr[] __asm__("s_0836bb44");
-extern const char s_dd_append_reason[] __asm__("s_0836bba0");
-extern const char s_dd_send[] __asm__("s_0836bbf8");
-extern const char s_hc_len[] __asm__("s_0836bc40");
-extern const char s_hc_encode[] __asm__("s_0836bc78");
 
-int StarRec_LL_remove(void *list, void *item) __asm__("FUN_08046710");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int StarRec_LL_addFirst(void *list, void *item) __asm__("FUN_080475f0");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int StarRec_LL_search(void *list, void *item, const void *key, void *cmp) __asm__("FUN_08047fe4");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-int GCFStruct_CreateEvnt(const char *dest, const char *name, void **evt) __asm__("FUN_08048ab8");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int StarRec_LL_remove(void *list, void *item) __asm__("StarRec_LL_remove");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int StarRec_LL_addFirst(void *list, void *item) __asm__("StarRec_LL_addFirst");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int StarRec_LL_search(void *list, void *item, const void *key, void *cmp) __asm__("StarRec_LL_search");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+int GCFStruct_CreateEvnt(const char *dest, const char *name, void **evt) __asm__("GCFStruct_CreateEvnt");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out,
-                              unsigned int *outLen) __asm__("FUN_08049244");
+                              unsigned int *outLen) __asm__("StarRec_StrCodecMgrEncode");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
 int BSS_StartTimer(void (*cb)(void *ctx), void *ctx, int sec, void **h) __asm__("FUN_081a8e84");
 int BSS_StopTimer(void *timer) __asm__("FUN_081a8f78");
@@ -262,15 +167,15 @@ static inline void DoneOpen(void)
     n = bt_devGetCount();
     if (n > 0) {
         if (BssGap_EvntDeviceListChanged() == 0)
-            CDispatcher_SendInfo2Router(bssgap.owner, s_do_dlc);
+            CDispatcher_SendInfo2Router(bssgap.owner, "DoneOpen(): EvntDeviceListChanged() failed.");
         for (i = 0; i < n; i++) {
             dev = bt_devGet(i);
             if (dev == 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_do_rec);
+                CDispatcher_SendError2Router(bssgap.owner, "DoneOpen(): DL_getRecordPtr() failed.");
             else if (dev->services != 0
                      && BssGap_EvntServiceListChanged(dev->addr, dev->services, dev->versions, dev->f138,
                                                       dev->f13c) == 0)
-                CDispatcher_SendInfo2Router(bssgap.owner, s_do_slc);
+                CDispatcher_SendInfo2Router(bssgap.owner, "DoneOpen(): EvntServiceListChanged() failed.");
         }
     }
 }
@@ -279,19 +184,19 @@ static inline void DoneDeviceSearchS1(int num)
 {
     bssgap.numDevices = num;
     if (bssgap.srchMode == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_s1_mode);
-        BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
+        CDispatcher_SendError2Router(bssgap.owner, "DoneDeviceSearchS1(): invalid mode.");
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
     } else if (bssgap.srchMode == 1)
-        BssGap_RespDeviceSearch(s_GAP_ERROR_NONE, 0);
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_NONE", 0);
     else if (bssgap.srchMode == 2)
-        BssGap_RespDeviceSearch(s_GAP_ERROR_NONE, bssgap.numDevices);
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_NONE", bssgap.numDevices);
     else {
         bssgap.srchActive = 2;
         bssgap.srchMsg.fn = BssGap_ExecDeviceSearchS2;
         bssgap.srchMsg.arg = &bssgap;
         if (BSS_SendMsg(&bssgap.srchMsg) == 0) {
-            CDispatcher_SendError2Router(bssgap.owner, s_s1_send);
-            BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
+            CDispatcher_SendError2Router(bssgap.owner, "DoneDeviceSearchS1(): BSS_SendMsg() failed.");
+            BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
         }
     }
 }
@@ -301,20 +206,20 @@ static inline void DoneDeviceSearchS2(void)
     if (bssgap.srchCall == 0)
         return;
     if (bssgap.srchMode == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_s2_mode);
-        BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
+        CDispatcher_SendError2Router(bssgap.owner, "DoneDeviceSearchS2(): invalid mode.");
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
     } else switch (bssgap.srchMode) {
     case 1:
     case 3:
-        BssGap_RespDeviceSearch(s_GAP_ERROR_NONE, bssgap.numDevices);
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_NONE", bssgap.numDevices);
         break;
     default:
         bssgap.srchActive = 3;
         bssgap.srchMsg.fn = BssGap_ExecDeviceSearchS3;
         bssgap.srchMsg.arg = &bssgap;
         if (BSS_SendMsg(&bssgap.srchMsg) == 0) {
-            CDispatcher_SendError2Router(bssgap.owner, s_s2_send);
-            BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
+            CDispatcher_SendError2Router(bssgap.owner, "DoneDeviceSearchS2(): BSS_SendMsg() failed.");
+            BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
         }
         break;
     }
@@ -331,14 +236,14 @@ static inline void DoneDeviceRemove(void)
     msg.a = 19;
     msg.b = 1;
     if (bssgap.bdm == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_dr_bdm);
+        CDispatcher_SendError2Router(bssgap.owner, "DoneDeviceRemove(): invalid BDM handle; must not be NULL.");
     else
         io_write(bssgap.bdm, &msg, 0);
     if (bt_devRemove(bssgap.removeAddr) != 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_dr_del);
-        BssGap_RespDeviceRemove(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(bssgap.owner, "DoneDeviceRemove(): DL_deleteRecord() failed.");
+        BssGap_RespDeviceRemove("BSS_GAP_ERROR_DEFAULT");
     }
-    BssGap_RespDeviceRemove(s_GAP_ERROR_NONE);
+    BssGap_RespDeviceRemove("BSS_GAP_ERROR_NONE");
 }
 
 static inline void EvntPasskeyRequired(const char *addr, const char *name, void *dev)
@@ -351,36 +256,41 @@ static inline void EvntPasskeyRequired(const char *addr, const char *name, void 
     const char *dest;
 
     if (addr == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_pr_addr);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "EvntPasskeyRequired(): invalid parameter: StarRec_NULL == pAddress.");
     else if (name == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_pr_name);
+        CDispatcher_SendError2Router(bssgap.owner, "EvntPasskeyRequired(): invalid parameter: StarRec_NULL == pName.");
     else if (dev == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_pr_dev);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "EvntPasskeyRequired(): invalid parameter: StarRec_NULL == pDevice.");
     else if (StarRec_LL_search(bssgap.passkeyList, &req, addr, BssGap_CompareName) == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_pr_multi);
+        CDispatcher_SendError2Router(bssgap.owner, "EvntPasskeyRequired(): multiple passkey required requests.");
     else if ((req = internStarRec_PAL_calloc(1, sizeof(struct PasskeyReq))) == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_pr_mem);
+        CDispatcher_SendError2Router(bssgap.owner, "EvntPasskeyRequired(): no memory.");
     else if (BSS_StartTimer(BssGap_TimeoutPasskeyRequired, req, 60, &req->timer) == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_pr_timer);
+        CDispatcher_SendError2Router(bssgap.owner, "EvntPasskeyRequired(): BSS_StartTimer() failed.");
     else {
         timer = 1;
         if (StarRec_LL_addFirst(bssgap.passkeyList, req) != 0)
-            CDispatcher_SendError2Router(bssgap.owner, s_pr_insert);
+            CDispatcher_SendError2Router(bssgap.owner, "EvntPasskeyRequired(): failed to insert element.");
         else {
             iter = 0;
             StarRec_PAL_strcpy(req->address, addr);
             req->device = dev;
-            while ((dest = BssGap_NextEvntDest(&iter, s_PASSKEY_REQUIRED)) != 0) {
+            while ((dest = BssGap_NextEvntDest(&iter, "BSS_GAP_PASSKEY_REQUIRED")) != 0) {
                 evnt = 0;
-                if (GCFStruct_CreateEvnt(dest, s_PASSKEY_REQUIRED, &evnt) != 0)
-                    CDispatcher_SendError2Router(bssgap.owner, s_pr_create);
-                else if (GCFStruct_AppendStringFV(evnt, s_address, addr) != 0)
-                    CDispatcher_SendError2Router(bssgap.owner, s_pr_append_addr);
-                else if (GCFStruct_AppendStringFV(evnt, s_name, name) != 0)
-                    CDispatcher_SendError2Router(bssgap.owner, s_pr_append_name);
+                if (GCFStruct_CreateEvnt(dest, "BSS_GAP_PASSKEY_REQUIRED", &evnt) != 0)
+                    CDispatcher_SendError2Router(bssgap.owner, "EvntPasskeyRequired(): GCFStruct_CreateEvnt() failed.");
+                else if (GCFStruct_AppendStringFV(evnt, "address", addr) != 0)
+                    CDispatcher_SendError2Router(bssgap.owner,
+                        "EvntPasskeyRequired(): GCFStruct_AppendStringFV() for GCF parameter 'address' failed.");
+                else if (GCFStruct_AppendStringFV(evnt, "name", name) != 0)
+                    CDispatcher_SendError2Router(bssgap.owner,
+                        "EvntPasskeyRequired(): GCFStruct_AppendStringFV() for GCF parameter 'name' failed.");
                 else if (CDispatcher_SendGCFStruct2Router(bssgap.owner, evnt) != 0) {
                     GCFStruct_FreeGCFStruct(evnt);
-                    CDispatcher_SendError2Router(bssgap.owner, s_pr_send);
+                    CDispatcher_SendError2Router(bssgap.owner,
+                        "EvntPasskeyRequired(): CDispatcher_SendGCFStruct2Router() failed.");
                 } else
                     sent++;
             }
@@ -406,26 +316,31 @@ static inline void EvntPairingComplete(const char *addr)
     const char *dest;
 
     if (addr == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_pc_addr);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "EvntPairingComplete(): invalid parameter: StarRec_NULL == pAddress.");
     else if (StarRec_LL_search(bssgap.passkeyList, &req, addr, BssGap_CompareName) != 0)
-        CDispatcher_SendInfo2Router(bssgap.owner, s_pc_match);
+        CDispatcher_SendInfo2Router(bssgap.owner,
+            "EvntPairingComplete(): bluetooth device address does not match with passkey required request.");
     else if (req == 0)
-        CDispatcher_SendInfo2Router(bssgap.owner, s_pc_match);
+        CDispatcher_SendInfo2Router(bssgap.owner,
+            "EvntPairingComplete(): bluetooth device address does not match with passkey required request.");
     else if (BSS_StopTimer(req->timer) == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_pc_timer);
+        CDispatcher_SendError2Router(bssgap.owner, "EvntPairingComplete(): BSS_StopTimer() failed.");
     else {
         iter = 0;
         ok = 1;
-        while ((dest = BssGap_NextEvntDest(&iter, s_PAIRING_COMPLETE)) != 0) {
+        while ((dest = BssGap_NextEvntDest(&iter, "BSS_GAP_PAIRING_COMPLETE")) != 0) {
             evnt = 0;
             sent = 0;
-            if (GCFStruct_CreateEvnt(dest, s_PAIRING_COMPLETE, &evnt) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_pc_create);
-            else if (GCFStruct_AppendStringFV(evnt, s_address, addr) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_pc_append_addr);
+            if (GCFStruct_CreateEvnt(dest, "BSS_GAP_PAIRING_COMPLETE", &evnt) != 0)
+                CDispatcher_SendError2Router(bssgap.owner, "EvntPairingComplete(): GCFStruct_CreateEvnt() failed.");
+            else if (GCFStruct_AppendStringFV(evnt, "address", addr) != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntPairingComplete(): GCFStruct_AppendStringFV() for GCF parameter 'address' failed.");
             else if (CDispatcher_SendGCFStruct2Router(bssgap.owner, evnt) != 0) {
                 GCFStruct_FreeGCFStruct(evnt);
-                CDispatcher_SendError2Router(bssgap.owner, s_pc_send);
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntPairingComplete(): CDispatcher_SendGCFStruct2Router() failed.");
             } else
                 sent = 1;
             ok = ok && sent;
@@ -448,35 +363,40 @@ static inline void EvntPairingError(const char *addr, int reason)
     const char *r;
 
     if (addr == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_pe_addr);
+        CDispatcher_SendError2Router(bssgap.owner, "EvntPairingError(): invalid parameter: StarRec_NULL == pAddress.");
     else if (StarRec_LL_search(bssgap.passkeyList, &req, addr, BssGap_CompareName) != 0)
-        CDispatcher_SendInfo2Router(bssgap.owner, s_pe_match);
+        CDispatcher_SendInfo2Router(bssgap.owner,
+            "EvntPairingError(): bluetooth device address does not match with passkey required request.");
     else if (req == 0)
-        CDispatcher_SendInfo2Router(bssgap.owner, s_pe_match);
+        CDispatcher_SendInfo2Router(bssgap.owner,
+            "EvntPairingError(): bluetooth device address does not match with passkey required request.");
     else if (BSS_StopTimer(req->timer) == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_pe_timer);
+        CDispatcher_SendError2Router(bssgap.owner, "EvntPairingError(): BSS_StopTimer() failed.");
     else {
         iter = 0;
         ok = 1;
-        while ((dest = BssGap_NextEvntDest(&iter, s_PAIRING_ERROR)) != 0) {
+        while ((dest = BssGap_NextEvntDest(&iter, "BSS_GAP_PAIRING_ERROR")) != 0) {
             evnt = 0;
             sent = 0;
-            if (GCFStruct_CreateEvnt(dest, s_PAIRING_ERROR, &evnt) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_pe_create);
-            else if (GCFStruct_AppendStringFV(evnt, s_address, addr) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_pe_append_addr);
+            if (GCFStruct_CreateEvnt(dest, "BSS_GAP_PAIRING_ERROR", &evnt) != 0)
+                CDispatcher_SendError2Router(bssgap.owner, "EvntPairingError(): GCFStruct_CreateEvnt() failed.");
+            else if (GCFStruct_AppendStringFV(evnt, "address", addr) != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntPairingError(): GCFStruct_AppendStringFV() for GCF parameter 'address' failed.");
             else {
                 if (reason == 1)
-                    r = s_REASON_USER;
+                    r = "REASON_USER";
                 else if (reason == 2)
-                    r = s_REASON_TIMEOUT;
+                    r = "REASON_TIMEOUT";
                 else
-                    r = s_REASON_UNKNOWN;
-                if (GCFStruct_AppendIdentFV(evnt, s_reason, r) != 0)
-                    CDispatcher_SendError2Router(bssgap.owner, s_pe_append_reason);
+                    r = "REASON_UNKNOWN";
+                if (GCFStruct_AppendIdentFV(evnt, "reason", r) != 0)
+                    CDispatcher_SendError2Router(bssgap.owner,
+                        "EvntPairingError(): GCFStruct_AppendIdentFV() for GCF parameter 'reason' failed.");
                 else if (CDispatcher_SendGCFStruct2Router(bssgap.owner, evnt) != 0) {
                     GCFStruct_FreeGCFStruct(evnt);
-                    CDispatcher_SendError2Router(bssgap.owner, s_pe_send);
+                    CDispatcher_SendError2Router(bssgap.owner,
+                        "EvntPairingError(): CDispatcher_SendGCFStruct2Router() failed.");
                 } else
                     sent = 1;
             }
@@ -501,26 +421,32 @@ static inline void EvntServiceRequest(const char *addr, const char *service)
     const char *dest;
 
     if (addr == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_sr_addr);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "EvntServiceRequest(): invalid parameter: StarRec_NULL == pAddress.");
     else if (service == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_sr_service);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "EvntServiceRequest(): invalid parameter: StarRec_NULL == pService.");
     else if (StarRec_PAL_strlen(bssgap.reqAddr) != 0)
-        CDispatcher_SendInfo2Router(bssgap.owner, s_sr_multi);
+        CDispatcher_SendInfo2Router(bssgap.owner, "EvntServiceRequest(): multiple service requests.");
     else {
         iter = 0;
-        while ((dest = BssGap_NextEvntDest(&iter, s_SERVICE_REQUEST)) != 0) {
+        while ((dest = BssGap_NextEvntDest(&iter, "BSS_GAP_SERVICE_REQUEST")) != 0) {
             evnt = 0;
-            if (GCFStruct_CreateEvnt(dest, s_SERVICE_REQUEST, &evnt) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_sr_create);
-            else if (GCFStruct_AppendStringFV(evnt, s_name, s_empty) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_sr_append_name);
-            else if (GCFStruct_AppendStringFV(evnt, s_address, addr) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_sr_append_addr);
-            else if (GCFStruct_AppendStringFV(evnt, s_service, service) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_sr_append_service);
+            if (GCFStruct_CreateEvnt(dest, "BSS_GAP_SERVICE_REQUEST", &evnt) != 0)
+                CDispatcher_SendError2Router(bssgap.owner, "EvntServiceRequest(): GCFStruct_CreateEvnt() failed.");
+            else if (GCFStruct_AppendStringFV(evnt, "name", "") != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceRequest(): GCFStruct_AppendStringFV() for GCF parameter 'name' failed.");
+            else if (GCFStruct_AppendStringFV(evnt, "address", addr) != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceRequest(): GCFStruct_AppendStringFV() for GCF parameter 'address' failed.");
+            else if (GCFStruct_AppendStringFV(evnt, "service", service) != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceRequest(): GCFStruct_AppendStringFV() for GCF parameter 'service' failed.");
             else if (CDispatcher_SendGCFStruct2Router(bssgap.owner, evnt) != 0) {
                 GCFStruct_FreeGCFStruct(evnt);
-                CDispatcher_SendError2Router(bssgap.owner, s_sr_send);
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceRequest(): CDispatcher_SendGCFStruct2Router() failed.");
             } else
                 sent++;
         }
@@ -536,7 +462,7 @@ static inline void EvntServiceRequest(const char *addr, const char *service)
                 added = 1;
             if (added == 1
                 && BssGap_EvntServiceListChanged(addr, dev->services, dev->versions, dev->f138, dev->f13c) != 1)
-                CDispatcher_SendError2Router(bssgap.owner, s_sr_slc);
+                CDispatcher_SendError2Router(bssgap.owner, "EvntServiceRequest(): EvntServiceListChanged() failed.");
         }
     }
 }
@@ -550,26 +476,33 @@ static inline void EvntServiceRequestComplete(const char *addr, const char *serv
     const char *dest;
 
     if (addr == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_sc_addr);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "EvntServiceRequestComplete(): invalid parameter: StarRec_NULL == pAddress.");
     else if (service == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_sc_service);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "EvntServiceRequestComplete(): invalid parameter: StarRec_NULL == pService.");
     else if (StarRec_PAL_strcmp(bssgap.reqAddr, addr) != 0 || StarRec_PAL_strcmp(bssgap.reqService, service) != 0)
-        CDispatcher_SendInfo2Router(bssgap.owner, s_sc_match);
+        CDispatcher_SendInfo2Router(bssgap.owner,
+            "EvntServiceRequestComplete(): bluetooth device address or service does not match with service request.");
     else {
         iter = 0;
         ok = 1;
-        while ((dest = BssGap_NextEvntDest(&iter, s_SERVICE_REQUEST_COMPLETE)) != 0) {
+        while ((dest = BssGap_NextEvntDest(&iter, "BSS_GAP_SERVICE_REQUEST_COMPLETE")) != 0) {
             evnt = 0;
             sent = 0;
-            if (GCFStruct_CreateEvnt(dest, s_SERVICE_REQUEST_COMPLETE, &evnt) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_sc_create);
-            else if (GCFStruct_AppendStringFV(evnt, s_address, addr) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_sc_append_addr);
-            else if (GCFStruct_AppendStringFV(evnt, s_service, service) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_sc_append_service);
+            if (GCFStruct_CreateEvnt(dest, "BSS_GAP_SERVICE_REQUEST_COMPLETE", &evnt) != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceRequestComplete(): GCFStruct_CreateEvnt() failed.");
+            else if (GCFStruct_AppendStringFV(evnt, "address", addr) != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceRequestComplete(): GCFStruct_AppendStringFV() for GCF parameter 'address' failed.");
+            else if (GCFStruct_AppendStringFV(evnt, "service", service) != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceRequestComplete(): GCFStruct_AppendStringFV() for GCF parameter 'service' failed.");
             else if (CDispatcher_SendGCFStruct2Router(bssgap.owner, evnt) != 0) {
                 GCFStruct_FreeGCFStruct(evnt);
-                CDispatcher_SendError2Router(bssgap.owner, s_sc_send);
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceRequestComplete(): CDispatcher_SendGCFStruct2Router() failed.");
             }
             else
                 sent = 1;
@@ -587,40 +520,41 @@ static inline void EvntDeviceDisconnected(const char *addr, const char *reason)
     const char *dest;
 
     iter = 0;
-    while ((dest = BssGap_NextEvntDest(&iter, s_DEVICE_DISCONNECTED)) != 0) {
+    while ((dest = BssGap_NextEvntDest(&iter, "BSS_GAP_DEVICE_DISCONNECTED")) != 0) {
         evnt = 0;
-        if (GCFStruct_CreateEvnt(dest, s_DEVICE_DISCONNECTED, &evnt) != 0)
-            CDispatcher_SendError2Router(bssgap.owner, s_dd_create);
-        else if (GCFStruct_AppendStringFV(evnt, s_address, addr) != 0)
-            CDispatcher_SendError2Router(bssgap.owner, s_dd_append_addr);
-        else if (GCFStruct_AppendIdentFV(evnt, s_reason, reason) != 0)
-            CDispatcher_SendError2Router(bssgap.owner, s_dd_append_reason);
+        if (GCFStruct_CreateEvnt(dest, "BSS_GAP_DEVICE_DISCONNECTED", &evnt) != 0)
+            CDispatcher_SendError2Router(bssgap.owner, "EvntDeviceDisconnected(): GCFStruct_CreateEvnt() failed.");
+        else if (GCFStruct_AppendStringFV(evnt, "address", addr) != 0)
+            CDispatcher_SendError2Router(bssgap.owner,
+                "EvntDeviceDisconnected(): GCFStruct_AppendStringFV() for GCF parameter 'address' failed.");
+        else if (GCFStruct_AppendIdentFV(evnt, "reason", reason) != 0)
+            CDispatcher_SendError2Router(bssgap.owner,
+                "EvntDeviceDisconnected(): GCFStruct_AppendIdentFV() for GCF parameter 'reason' failed.");
         else if (CDispatcher_SendGCFStruct2Router(bssgap.owner, evnt) != 0) {
             GCFStruct_FreeGCFStruct(evnt);
-            CDispatcher_SendError2Router(bssgap.owner, s_dd_send);
+            CDispatcher_SendError2Router(bssgap.owner,
+                "EvntDeviceDisconnected(): CDispatcher_SendGCFStruct2Router() failed.");
         }
     }
 }
 
 static inline void DoneSendHCICommand(const void *data, int n)
 {
-    char buf[41];
+    char buf[41] = "";
     unsigned int len;
 
-    buf[0] = s_empty2[0];
-    memset(buf + 1, 0, 40);
     len = 0;
-    if (StarRec_StrCodecMgrEncode(bssgap.codecMgr, s_CODEC_HEX, data, n, 0, &len) != 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_hc_encode);
+    if (StarRec_StrCodecMgrEncode(bssgap.codecMgr, "CODEC_HEX", data, n, 0, &len) != 0)
+        CDispatcher_SendError2Router(bssgap.owner, "DoneSendHCICommand(): StarRec_StrCodecMgrEncode() failed.");
     else if (len > 40)
-        CDispatcher_SendError2Router(bssgap.owner, s_hc_len);
-    else if (StarRec_StrCodecMgrEncode(bssgap.codecMgr, s_CODEC_HEX, data, n, buf, &len) != 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_hc_encode);
+        CDispatcher_SendError2Router(bssgap.owner, "DoneSendHCICommand(): HCI result exceeds max length.");
+    else if (StarRec_StrCodecMgrEncode(bssgap.codecMgr, "CODEC_HEX", data, n, buf, &len) != 0)
+        CDispatcher_SendError2Router(bssgap.owner, "DoneSendHCICommand(): StarRec_StrCodecMgrEncode() failed.");
     else {
-        BssGap_RespSendHCICommand(s_GAP_ERROR_NONE, buf);
+        BssGap_RespSendHCICommand("BSS_GAP_ERROR_NONE", buf);
         return;
     }
-    BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+    BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
 }
 
 void BssGap_BDMEventCB(struct BdmEvent *ev, void *ud)
@@ -628,9 +562,9 @@ void BssGap_BDMEventCB(struct BdmEvent *ev, void *ud)
     const char *r;
 
     if (ev == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_ev_handle);
+        CDispatcher_SendError2Router(bssgap.owner, "BDMEventCB(): invalid event handle.");
     else if (ud != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_ev_ud);
+        CDispatcher_SendError2Router(bssgap.owner, "BDMEventCB(): invalid userdata.");
     else switch (ev->type) {
     case 1:
         if (bssgap.fatalPending != 0) {
@@ -638,47 +572,47 @@ void BssGap_BDMEventCB(struct BdmEvent *ev, void *ud)
             BssGap_EvntHciFatalError();
             bssgap.fatalPending = 0;
         } else if (bssgap.openCall != 0) {
-            BssGap_RespOpen(s_GAP_ERROR_NONE);
+            BssGap_RespOpen("BSS_GAP_ERROR_NONE");
             bssgap.state = 0;
             DoneOpen();
         }
         break;
     case 2:
-        CDispatcher_SendInfo2Router(bssgap.owner, s_ev_init_err);
+        CDispatcher_SendInfo2Router(bssgap.owner, "BDMEventCB(): received BDM_ET_INITIALIZE_ERROR.");
         if (bssgap.openCall != 0)
-            BssGap_RespOpen(s_GAP_ERROR_DEFAULT);
+            BssGap_RespOpen("BSS_GAP_ERROR_DEFAULT");
         break;
     case 31:
         if (bssgap.localAddrCall != 0)
-            BssGap_RespLocalAddressGet(s_GAP_ERROR_NONE, ev->u.d.p1);
+            BssGap_RespLocalAddressGet("BSS_GAP_ERROR_NONE", ev->u.d.p1);
         break;
     case 32:
-        CDispatcher_SendInfo2Router(bssgap.owner, s_ev_addr_err);
+        CDispatcher_SendInfo2Router(bssgap.owner, "BDMEventCB(): received BDM_ET_LOCAL_BD_ADDR_READ_ERROR.");
         if (bssgap.localAddrCall != 0)
-            BssGap_RespLocalAddressGet(s_GAP_ERROR_DEFAULT, 0);
+            BssGap_RespLocalAddressGet("BSS_GAP_ERROR_DEFAULT", 0);
         break;
     case 26:
         if (bssgap.localNameCall != 0)
-            BssGap_RespLocalNameSet(s_GAP_ERROR_NONE);
+            BssGap_RespLocalNameSet("BSS_GAP_ERROR_NONE");
         break;
     case 27:
-        CDispatcher_SendInfo2Router(bssgap.owner, s_ev_name_err);
+        CDispatcher_SendInfo2Router(bssgap.owner, "BDMEventCB(): received BDM_ET_LOCAL_NAME_SET_ERROR.");
         if (bssgap.localNameCall != 0)
-            BssGap_RespLocalNameSet(s_GAP_ERROR_DEFAULT);
+            BssGap_RespLocalNameSet("BSS_GAP_ERROR_DEFAULT");
         break;
     case 28:
         if (bssgap.accessCall != 0)
-            BssGap_RespAccessibilitySet(s_GAP_ERROR_NONE);
+            BssGap_RespAccessibilitySet("BSS_GAP_ERROR_NONE");
         break;
     case 29:
-        CDispatcher_SendInfo2Router(bssgap.owner, s_ev_acc_err);
+        CDispatcher_SendInfo2Router(bssgap.owner, "BDMEventCB(): received BDM_ET_ACCESSIBILITY_CHANGE_ERROR.");
         if (bssgap.accessCall != 0)
-            BssGap_RespAccessibilitySet(s_GAP_ERROR_DEFAULT);
+            BssGap_RespAccessibilitySet("BSS_GAP_ERROR_DEFAULT");
         break;
     case 30:
-        CDispatcher_SendInfo2Router(bssgap.owner, s_ev_acc_busy);
+        CDispatcher_SendInfo2Router(bssgap.owner, "BDMEventCB(): received BDM_ET_ACCESSIBILITY_CHANGE_BUSY.");
         if (bssgap.accessCall != 0)
-            BssGap_RespAccessibilitySet(s_GAP_ERROR_BUSY);
+            BssGap_RespAccessibilitySet("BSS_GAP_ERROR_BUSY");
         break;
     case 3:
         if (bssgap.srchCall != 0)
@@ -686,43 +620,43 @@ void BssGap_BDMEventCB(struct BdmEvent *ev, void *ud)
         break;
     case 5:
         if (bssgap.srchCall != 0)
-            BssGap_RespDeviceSearch(s_GAP_ERROR_NONE, 0);
+            BssGap_RespDeviceSearch("BSS_GAP_ERROR_NONE", 0);
         break;
     case 4:
-        CDispatcher_SendInfo2Router(bssgap.owner, s_ev_inq_err);
+        CDispatcher_SendInfo2Router(bssgap.owner, "BDMEventCB(): received BDM_ET_INQUIRY_ERROR.");
         if (bssgap.srchCall != 0)
-            BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
+            BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
         break;
     case 6:
         DoneDeviceSearchS2();
         break;
     case 7:
-        CDispatcher_SendInfo2Router(bssgap.owner, s_ev_rnr_err);
+        CDispatcher_SendInfo2Router(bssgap.owner, "BDMEventCB(): received BDM_ET_REMOTE_NAME_REQUEST_ERROR.");
         if (bssgap.srchCall != 0)
-            BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
+            BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
         break;
     case 10:
-        CDispatcher_SendInfo2Router(bssgap.owner, s_ev_arm_err);
+        CDispatcher_SendInfo2Router(bssgap.owner, "BDMEventCB(): received BDM_ET_AUTHENTICATION_REMOVE_ERROR.");
     case 9:
         DoneDeviceRemove();
         break;
     case 15:
         if (bssgap.secModeCall != 0)
-            BssGap_RespSecurityModeSet(s_GAP_ERROR_NONE);
+            BssGap_RespSecurityModeSet("BSS_GAP_ERROR_NONE");
         break;
     case 16:
-        CDispatcher_SendInfo2Router(bssgap.owner, s_ev_sm3_err);
+        CDispatcher_SendInfo2Router(bssgap.owner, "BDMEventCB(): received BDM_ET_SECURITY_MODE3_ERROR.");
         if (bssgap.secModeCall != 0)
-            BssGap_RespSecurityModeSet(s_GAP_ERROR_DEFAULT);
+            BssGap_RespSecurityModeSet("BSS_GAP_ERROR_DEFAULT");
         break;
     case 8:
-        EvntPasskeyRequired(ev->u.d.p1, ev->u.d.p2 != 0 ? ev->u.d.p2 : s_empty, ev->u.d.p5);
+        EvntPasskeyRequired(ev->u.d.p1, ev->u.d.p2 != 0 ? ev->u.d.p2 : "", ev->u.d.p5);
         break;
     case 13:
         EvntPairingComplete(ev->u.d.p1);
         break;
     case 14:
-        CDispatcher_SendInfo2Router(bssgap.owner, s_ev_pair_err);
+        CDispatcher_SendInfo2Router(bssgap.owner, "BDMEventCB(): received BDM_ET_PAIRING_ERROR.");
         EvntPairingError(ev->u.d.p1, (int)ev->u.d.p2);
         break;
     case 34:
@@ -740,50 +674,50 @@ void BssGap_BDMEventCB(struct BdmEvent *ev, void *ud)
         break;
     case 17:
         if (bssgap.radioCall != 0)
-            BssGap_RespRadioStatusGet(s_GAP_ERROR_NONE, (int)ev->u.d.p1, ev->u.d.p2);
+            BssGap_RespRadioStatusGet("BSS_GAP_ERROR_NONE", (int)ev->u.d.p1, ev->u.d.p2);
         break;
     case 18:
-        CDispatcher_SendInfo2Router(bssgap.owner, s_ev_radio_err);
+        CDispatcher_SendInfo2Router(bssgap.owner, "BDMEventCB(): received BDM_ET_RADIO_STATUS_GET_ERROR.");
         if (bssgap.radioCall != 0)
-            BssGap_RespRadioStatusGet(s_GAP_ERROR_DEFAULT, 0, 0);
+            BssGap_RespRadioStatusGet("BSS_GAP_ERROR_DEFAULT", 0, 0);
         break;
     case 37:
         if (bssgap.diag.call != 0)
-            BssGap_DoneDiagExecute(&bssgap.diag, s_DIAG_OK, (unsigned int)ev->u.d.p1);
+            BssGap_DoneDiagExecute(&bssgap.diag, "BSS_DIAG_OK", (unsigned int)ev->u.d.p1);
         break;
     case 38:
-        CDispatcher_SendInfo2Router(bssgap.owner, s_ev_diag_err);
+        CDispatcher_SendInfo2Router(bssgap.owner, "BDMEventCB(): received BDM_ET_DIAG_ERROR.");
         if (bssgap.diag.call != 0)
-            BssGap_DoneDiagExecute(&bssgap.diag, s_DIAG_ERROR_SYSTEM, 0);
+            BssGap_DoneDiagExecute(&bssgap.diag, "BSS_DIAG_ERROR_SYSTEM", 0);
         break;
     case 24:
         if (bssgap.devConn.conn.call != 0)
-            BssGap_DoneDeviceConnect(&bssgap.devConn, s_GAP_ERROR_NONE);
+            BssGap_DoneDeviceConnect(&bssgap.devConn, "BSS_GAP_ERROR_NONE");
         break;
     case 25:
         switch ((unsigned int)ev->u.d.p1) {
         case 19:
-            r = s_REASON_REMOTE;
+            r = "BSS_DISCONNECT_REASON_REMOTE_TERMINATION";
             break;
         case 8:
-            r = s_REASON_LINK_LOSS;
+            r = "BSS_DISCONNECT_REASON_LINK_LOSS";
             break;
         case 22:
-            r = s_REASON_LOCAL;
+            r = "BSS_DISCONNECT_REASON_LOCAL_TERMINATION";
             break;
         case 33:
-            r = s_REASON_ROLE;
+            r = "BSS_DISCONNECT_REASON_ROLE_CHANGE_NOT_ALLOWED";
             break;
         default:
-            r = s_REASON_OTHER;
+            r = "BSS_DISCONNECT_REASON_OTHER";
             break;
         }
         if ((unsigned int)ev->u.d.p1 == 33 || (unsigned int)ev->u.d.p1 == 8)
             EvntDeviceDisconnected(ev->u.d.p2, r);
         if (bssgap.devConn.conn.call != 0)
-            BssGap_DoneDeviceConnect(&bssgap.devConn, s_GAP_ERROR_DEFAULT);
+            BssGap_DoneDeviceConnect(&bssgap.devConn, "BSS_GAP_ERROR_DEFAULT");
         if (bssgap.devDisc.conn.call != 0)
-            BssGap_DoneDeviceDisconnect(&bssgap.devDisc, s_GAP_ERROR_NONE);
+            BssGap_DoneDeviceDisconnect(&bssgap.devDisc, "BSS_GAP_ERROR_NONE");
         break;
     case 21:
         if (bssgap.hciCall != 0)
@@ -791,7 +725,7 @@ void BssGap_BDMEventCB(struct BdmEvent *ev, void *ud)
         break;
     case 22:
         if (bssgap.hciCall != 0)
-            BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+            BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
         break;
     case 39:
         bssgap.fatalPending = 1;

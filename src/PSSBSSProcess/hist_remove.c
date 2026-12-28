@@ -1,10 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btdev.h"
 
-extern unsigned char hist_table[20][32] __asm__("d_083bc9f4");
+unsigned char hist_table[20][32] __asm__("d_083bc9f4");
 extern unsigned hist_count __asm__("d_083b6e88");
 
-void *StarRec_PAL_memmove(void *d, const void *s, int n) __asm__("FUN_08049340");
+void *StarRec_PAL_memmove(void *d, const void *s, int n) __asm__("StarRec_PAL_memmove");
 int hist_find(const unsigned char *addr, unsigned *idx) __asm__("FUN_081e179c");
 const char *bt_addrToString(const unsigned char *addr, char *buf) __asm__("FUN_081e98cc");
 

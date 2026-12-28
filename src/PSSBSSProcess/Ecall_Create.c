@@ -58,12 +58,9 @@ struct Ecall {
     char f95c[0x968 - 0x95c];
 };
 
-extern char *Ecall_InitCmds[] __asm__("d_083b2c05+0x2ae7");
-extern char s_model[] __asm__("s_0835a1e0");
-
 typedef void (*GPhoneIndCb)(struct Ecall *h, unsigned int n, int a, int v);
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneTask_Init(struct GPhoneTaskList *l, struct GPhoneTask *tasks, int count,
                     int (*getState)(int id, int *state), int (*notify)(int id, int event)) __asm__("FUN_0816337c");
 int GPhoneJob_QueryState(int id, int *state) __asm__("FUN_0816740c");
@@ -87,6 +84,10 @@ void Ecall_CsqQuery(struct Ecall *h, unsigned int n, int a, int v) __asm__("FUN_
 int GPhoneSrv_SetNumber(struct GPhoneSrv *s, const char *number, int a, int b, int c) __asm__("FUN_0815bb38");
 
 int Ecall_Create(struct Ecall *h, struct GPhoneSrv *srv, struct EcallCfg *cfg) __asm__("FUN_081a0d58");
+
+char *Ecall_InitCmds[] __asm__("d_083b56ec") = {
+    "AT\r", "ATE0\r", "AT+GMR\r", "AT+CIND=?\r", "AT+CIND?\r", "AT+CHLD=?\r", 0
+};
 
 int Ecall_Create(struct Ecall *d, struct GPhoneSrv *srv, struct EcallCfg *cfg)
 {
@@ -144,7 +145,7 @@ int Ecall_Create(struct Ecall *d, struct GPhoneSrv *srv, struct EcallCfg *cfg)
         GPhoneInd_SetCallback(h->ind, 8, Ecall_Close);
         GPhoneInd_SetCallback(h->ind, 7, Ecall_Stop);
         GPhoneInd_SetCallback(h->ind, 3, Ecall_CsqQuery);
-        if (GPhoneSrv_SetNumber(h->srv, s_model, 1, 0, 12) != 0)
+        if (GPhoneSrv_SetNumber(h->srv, "P001:ECALL", 1, 0, 12) != 0)
             ret = -513;
         h->open = 1;
     }

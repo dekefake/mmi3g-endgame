@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sppcrd.h"
 
-#define EMPTY ((const char *)0x083866b4)
+#define EMPTY ""
 
 void sppcrdctrl_event(struct sppcrd_conn *conn, int *ev) __asm__("FUN_081e0538");
 int sppcrd_connNotify(struct sppcrd_conn *c, int *ev) __asm__("FUN_081e0514");

@@ -13,39 +13,20 @@ struct DataAccess_sysCall {
     int f16;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, int n) __asm__("FUN_08047174");
-int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("FUN_080472a8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, int n) __asm__("StarRec_PAL_memset");
+int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertSysCall");
 int DataAccess_SendGCFResp(struct DataAccess *c, void *gcf, const char *ident, const char *value) __asm__("FUN_08065c18");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int DataAccess_MapPhoneModel(struct DataAccess *m, const char *vendor, const char *model, int version, int *id)
     __asm__("FUN_0806561c");
 void DataAccess_Call_SelectModelCB(void) __asm__("FUN_080b7ab4");
-
-extern const char s_PARAMETER_ERROR[] __asm__("s_08269710");
-extern const char s_SYSTEM_ERROR[] __asm__("s_08269890");
-extern const char msg_badHandle[] __asm__("s_0826b148");
-extern const char msg_badType[] __asm__("s_0826b17c");
-extern const char msg_respFailed[] __asm__("s_0826b1b8");
-extern const char id_vendor[] __asm__("s_0826a824");
-extern const char msg_vendorFailed[] __asm__("s_0826b200");
-extern const char msg_vendorLong[] __asm__("s_0826b258");
-extern const char id_model[] __asm__("s_0826a8ec");
-extern const char msg_modelFailed[] __asm__("s_0826b2bc");
-extern const char msg_modelLong[] __asm__("s_0826b314");
-extern const char id_version[] __asm__("s_0826a9b8");
-extern const char msg_versionFailed[] __asm__("s_0826b378");
-extern const char msg_mapFailed[] __asm__("s_0826b3fc");
-extern const char msg_mallocFailed[] __asm__("s_0826b3bc");
-extern const char msg_insertFailed[] __asm__("s_0826b450");
-extern const char str_result[] __asm__("s_082683e4");
-extern const char msg_sendFailed[] __asm__("s_0826b498");
 
 int sDataAccess_SelectModelCallback(struct DataAccess *m, int *call) __asm__("FUN_08066c38");
 
@@ -53,7 +34,7 @@ int sDataAccess_SelectModelCallback(struct DataAccess *m, int *call)
 {
     int ret = 0;
     void *resp = 0;
-    const char *result = s_PARAMETER_ERROR;
+    const char *result = "DA_RESULT_PARAMETER_ERROR";
     const char *vendor = 0;
     const char *model = 0;
     int *version = 0;
@@ -63,53 +44,61 @@ int sDataAccess_SelectModelCallback(struct DataAccess *m, int *call)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badHandle);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_SelectModelCallback(): invalid handle.");
     } else if (call[0] != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_SelectModelCallback(): invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sDataAccess_SelectModelCallback(): GCFStruct_CreateRespHeader() failed.");
     } else {
-        if (GCFStruct_GetString(call, id_vendor, &vendor) != 0) {
+        if (GCFStruct_GetString(call, "vendor", &vendor) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_vendorFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_SelectModelCallback(), function GCFStruct_GetString(pVendorName) failed.");
         } else if (StarRec_PAL_strlen(vendor) > 128) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_vendorLong);
-        } else if (GCFStruct_GetString(call, id_model, &model) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_SelectModelCallback(), PhoneVendorString exeeds Buffer[DATA_ACCESS_MAX_GCF_NAMESIZE].");
+        } else if (GCFStruct_GetString(call, "model", &model) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_modelFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_SelectModelCallback(), function GCFStruct_GetString(pPhoneModel) failed.");
         } else if (StarRec_PAL_strlen(model) > 128) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_modelLong);
-        } else if (GCFStruct_GetInteger(call, id_version, &version) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_SelectModelCallback(), PhoneModelString exeeds Buffer[DATA_ACCESS_MAX_GCF_NAMESIZE].");
+        } else if (GCFStruct_GetInteger(call, "version", &version) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_versionFailed);
+            CDispatcher_SendError2Router(m->owner, "sDataAccess_SelectModelCallback(): GCFStruct_GetInteger() failed.");
         } else if ((sc = internStarRec_PAL_malloc(sizeof(*sc))) == 0) {
-            result = s_SYSTEM_ERROR;
+            result = "DA_RESULT_SYSTEM_ERROR";
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_mallocFailed);
+            CDispatcher_SendError2Router(m->owner, "sDataAccess_SelectModelCallback(): StarRec_PAL_malloc() failed.");
         } else {
             StarRec_PAL_memset(sc, 0, sizeof(*sc));
             sc->m = m;
             sc->resp = resp;
             if (DataAccess_MapPhoneModel(m, vendor, model, *version, &sc->model) != 0) {
-                result = s_SYSTEM_ERROR;
+                result = "DA_RESULT_SYSTEM_ERROR";
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_mapFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_SelectModelCallback(): function call DataAccess_MapPhoneModel() failed.");
             }
             if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, call[2], sc, DataAccess_Call_SelectModelCB) != 0) {
                 internStarRec_PAL_free(sc);
-                result = s_SYSTEM_ERROR;
+                result = "DA_RESULT_SYSTEM_ERROR";
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_insertFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_SelectModelCallback(), GCFMsgMgr_InsertSysCall() failed.");
             }
         }
         if (ret == 1) {
-            if (DataAccess_SendGCFResp(m, resp, str_result, result) != 0) {
+            if (DataAccess_SendGCFResp(m, resp, "result", result) != 0) {
                 GCFStruct_FreeGCFStruct(resp);
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_IdentifyModelCallback(): function call DataAccess_SendGCFResp() failed.");
             }
         }
     }

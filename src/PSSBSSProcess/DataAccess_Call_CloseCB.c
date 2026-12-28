@@ -81,39 +81,25 @@ struct DA_callCtx {
     long type;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, int n) __asm__("FUN_08047174");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int DataAccess_SendGCFResp(struct DataAccess *c, void *gcf, const char *ident, const char *value) __asm__("FUN_08065c18");
 int sDataAccess_ProtocolClose(struct DataAccess *self) __asm__("FUN_08062b4c");
 int DataAccess_VCardParserDeInit(struct DataAccess *da, struct VCardParser **p) __asm__("FUN_0806388c");
 int dsdk_Free(struct dsdk_thr **pp) __asm__("FUN_080905a0");
 int DataAccess_PDIParser_DeInit(struct DataAccess *m) __asm__("FUN_08069fd4");
 
-extern const char s_OK[] __asm__("s_082d5e94");
-extern const char s_NOT_ALLOWED[] __asm__("s_082d5ea4");
-extern const char s_SYSTEM_ERROR[] __asm__("s_082d5ebc");
-extern const char s_INVALID_DATA[] __asm__("s_082d5fa8");
-extern const char s_ABORTED[] __asm__("s_082d5fc0");
-extern const char key_result[] __asm__("s_082d5fd4");
-extern const char msg_protoClose[] __asm__("s_082d5ed4");
-extern const char msg_oppDeInit[] __asm__("s_082d5f24");
-extern const char msg_syncDeInit[] __asm__("s_082d5f6c");
-extern const char msg_respFailed[] __asm__("s_082d5fdc");
-extern const char msg_aborted[] __asm__("s_082d6028");
-extern const char msg_discarded[] __asm__("s_082d606c");
-extern const char msg_unlock[] __asm__("s_082d60b4");
-
 void DataAccess_Call_CloseCB(void *arg, int status) __asm__("FUN_080b7140");
 
 void DataAccess_Call_CloseCB(void *arg, int status)
 {
     int ret;
-    const char *str = s_OK;
+    const char *str = "DA_RESULT_OK";
     struct DA_callCtx *ctx = arg;
 
     if (ctx == 0)
@@ -121,7 +107,7 @@ void DataAccess_Call_CloseCB(void *arg, int status)
     if (ctx->m != 0 && StarRec_PAL_MutexWait(ctx->m->lockMutex) == 0) {
         if (status == 1) {
             if (ctx->m->state.opened != 1) {
-                str = s_NOT_ALLOWED;
+                str = "DA_RESULT_NOT_ALLOWED";
             } else {
                 ctx->m->state.opened = 3;
                 ctx->m->state.protocol = 7;
@@ -130,8 +116,9 @@ void DataAccess_Call_CloseCB(void *arg, int status)
                 if (ctx->type == 1 || ctx->type == 2) {
                     ret = sDataAccess_ProtocolClose(ctx->m);
                     if (ret != 0) {
-                        str = s_SYSTEM_ERROR;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_protoClose);
+                        str = "DA_RESULT_SYSTEM_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_Call_CloseCB(): function call sDataAccess_ProtocolClose() failed.");
                     } else {
                         ctx->m->ff8 = 0;
                         ctx->m->ffc = 0;
@@ -153,8 +140,9 @@ void DataAccess_Call_CloseCB(void *arg, int status)
                         DataAccess_PDIParser_DeInit(ctx->m);
                 } else if (ctx->type == 3) {
                     if (DataAccess_VCardParserDeInit(ctx->m, ctx->m->buf154->parser) != 0) {
-                        str = s_SYSTEM_ERROR;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_oppDeInit);
+                        str = "DA_RESULT_SYSTEM_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_Call_CloseCB(), DataAccess_VCardParserDeInit(OPP) failed.");
                     }
                     StarRec_PAL_memset(ctx->m->buf154, 0, 0x62d4);
                 } else if (ctx->type == 4) {
@@ -163,8 +151,9 @@ void DataAccess_Call_CloseCB(void *arg, int status)
                         DataAccess_PDIParser_DeInit(ctx->m);
                 } else if (ctx->type == 5) {
                     if (dsdk_Free(&ctx->m->buf15c->thr) != 1) {
-                        str = s_SYSTEM_ERROR;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_syncDeInit);
+                        str = "DA_RESULT_SYSTEM_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_Call_CloseCB(), DataSync_deInit(SYNCML) failed.");
                     }
                     StarRec_PAL_memset(ctx->m->buf15c, 0, 88);
                     if (ctx->m->pdiParser != 0)
@@ -175,9 +164,10 @@ void DataAccess_Call_CloseCB(void *arg, int status)
                     ctx->m->buf2b4 = 0;
                 }
                 if (ctx->m->pendingReq != 0) {
-                    if (DataAccess_SendGCFResp(ctx->m, ctx->m->pendingReq, key_result,
-                                               ctx->m->invalid != 0 ? s_INVALID_DATA : s_ABORTED) != 0) {
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                    if (DataAccess_SendGCFResp(ctx->m, ctx->m->pendingReq, "result",
+                                               ctx->m->invalid != 0 ? "DA_RESULT_INVALID_DATA" : "DA_RESULT_ABORTED") != 0) {
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_Call_CloseCB(): function call DataAccess_SendGCFResp() failed.");
                         GCFStruct_FreeGCFStruct(ctx->m->pendingReq);
                     }
                     ctx->m->pendingCmd = 0xff;
@@ -282,20 +272,25 @@ void DataAccess_Call_CloseCB(void *arg, int status)
                 }
                 StarRec_PAL_memset(ctx->m->f164, 0, 32);
             }
-            if (DataAccess_SendGCFResp(ctx->m, ctx->req, key_result, str) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (DataAccess_SendGCFResp(ctx->m, ctx->req, "result", str) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DataAccess_Call_CloseCB(): function call DataAccess_SendGCFResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
-            if (DataAccess_SendGCFResp(ctx->m, ctx->req, key_result, s_ABORTED) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_Call_CloseCB(), system call <DataAccess>_Close aborted.");
+            if (DataAccess_SendGCFResp(ctx->m, ctx->req, "result", "DA_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DataAccess_Call_CloseCB(): function call DataAccess_SendGCFResp() failed.");
             else
                 ctx->req = 0;
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_Call_CloseCB(), system call <DataAccess>_Close discarded.");
         if (StarRec_PAL_MutexSignal(ctx->m->lockMutex) != 0)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_unlock);
+            CDispatcher_SendError2Router(ctx->m->owner,
+                "DB_RecordOp(): StarRec_PAL_MutexSignal( pData->pDA->pLockMutex ) failed.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

@@ -38,33 +38,16 @@ struct BssIrmcMsg {
     int pad[7];
 };
 
-extern const char s_error[] __asm__("s_0836f3cc");
-extern const char s_ok[] __asm__("s_08370304");
-extern const char s_data[] __asm__("s_0836f428");
-extern const char d_0836f01a[] __asm__("d_0836f01a");
-extern const char s_result[] __asm__("s_08370468");
-extern const char s_readErrDefault[] __asm__("s_0836f470");
-extern const char s_readLeak[] __asm__("s_083705b4");
-extern const char s_readNone[] __asm__("s_083705cc");
-extern const char msg_appendString[] __asm__("s_08370488");
-extern const char msg_readSend[] __asm__("s_083704c4");
-extern const char msg_encode[] __asm__("s_083704f8");
-extern const char msg_calloc[] __asm__("s_08370534");
-extern const char msg_append[] __asm__("s_08370574");
-extern const char msg_send[] __asm__("s_083705dc");
-extern const char msg_resume[] __asm__("s_08370614");
-extern const char msg_pullSend[] __asm__("s_08370644");
-
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int BssIrmc_SendGCFResp(struct BssIrmc *self, void *gcf, const char *ident, const char *value) __asm__("FUN_081b97f8");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out, int *outLen)
-    __asm__("FUN_08049244");
+    __asm__("StarRec_StrCodecMgrEncode");
 
 void BssIrmc_WT_CB_Read(struct BssIrmcCtx *ctx) __asm__("FUN_081bad10");
 
@@ -84,11 +67,12 @@ void BssIrmc_WT_CB_Read(struct BssIrmcCtx *ctx)
     self = inst->self;
     if (inst->pullResp == 0) {
         if (inst->readResp != 0) {
-            if (GCFStruct_AppendStringFV(inst->readResp, s_data, d_0836f01a + 2) != 0) {
-                CDispatcher_SendError2Router(self->owner, msg_appendString);
+            if (GCFStruct_AppendStringFV(inst->readResp, "data", "") != 0) {
+                CDispatcher_SendError2Router(self->owner,
+                    "BssIrmc__Callback(): GCFStruct_AppendStringFV(data) failed.");
                 fail = 1;
-            } else if (BssIrmc_SendGCFResp(self, inst->readResp, s_error, s_readErrDefault) != 0) {
-                CDispatcher_SendError2Router(self->owner, msg_readSend);
+            } else if (BssIrmc_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_DEFAULT") != 0) {
+                CDispatcher_SendError2Router(self->owner, "BssIrmc__Callback(): BssIrmc__SendGCFResp() failed.");
                 fail = 1;
             }
         }
@@ -99,24 +83,25 @@ void BssIrmc_WT_CB_Read(struct BssIrmcCtx *ctx)
     }
     if (inst->rxLen != 0) {
         if (StarRec_StrCodecMgrEncode(self->codec, inst->readCodec, inst->rxBuf, inst->rxLen, 0, &len) != 0) {
-            CDispatcher_SendError2Router(self->owner, msg_encode);
+            CDispatcher_SendError2Router(self->owner, "BssIrmc__WT_CB_Read(): StarRec_StrCodecMgrEncode() failed.");
             fail = 1;
         } else if ((buf = internStarRec_PAL_calloc(len, 1)) == 0) {
-            CDispatcher_SendError2Router(self->owner, msg_calloc);
+            CDispatcher_SendError2Router(self->owner, "BssIrmc__WT_CB_Read(): StarRec_PAL_calloc(GCFString) failed.");
             fail = 1;
         } else if (StarRec_StrCodecMgrEncode(self->codec, inst->readCodec, inst->rxBuf, inst->rxLen, buf, &len) != 0) {
-            CDispatcher_SendError2Router(self->owner, msg_encode);
+            CDispatcher_SendError2Router(self->owner, "BssIrmc__WT_CB_Read(): StarRec_StrCodecMgrEncode() failed.");
             internStarRec_PAL_free(buf);
             fail = 1;
         } else {
-            if (GCFStruct_AppendStringFV(inst->readResp, s_data, buf) != 0) {
-                CDispatcher_SendError2Router(self->owner, msg_append);
+            if (GCFStruct_AppendStringFV(inst->readResp, "data", buf) != 0) {
+                CDispatcher_SendError2Router(self->owner,
+                    "BssIrmc__WT_CB_Read(): GCFStruct_AppendStringFV(data) failed.");
                 fail = 1;
             } else {
                 if ((len - 1 != StarRec_PAL_strlen(buf)
-                     ? BssIrmc_SendGCFResp(self, inst->readResp, s_error, s_readLeak)
-                     : BssIrmc_SendGCFResp(self, inst->readResp, s_error, s_readNone)) != 0) {
-                    CDispatcher_SendError2Router(self->owner, msg_send);
+                     ? BssIrmc_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_DATA_LEAK")
+                     : BssIrmc_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_NONE")) != 0) {
+                    CDispatcher_SendError2Router(self->owner, "BssIrmc__WT_CB_Read(): BssIrmc__SendGCFResp() failed.");
                     fail = 1;
                 }
             }
@@ -128,10 +113,11 @@ void BssIrmc_WT_CB_Read(struct BssIrmcCtx *ctx)
         inst->readResp = 0;
         msg.type = 3;
         if (io_write(inst->io, &msg, 0) != 1)
-            CDispatcher_SendError2Router(self->owner, msg_resume);
+            CDispatcher_SendError2Router(self->owner, "ERROR BssIrmc__WT_CB_Read(): Resuming failed.");
         if (inst->pending != 0 && inst->pullResp != 0) {
-            if (BssIrmc_SendGCFResp(self, inst->pullResp, s_result, s_ok) != 0) {
-                CDispatcher_SendError2Router(self->owner, msg_pullSend);
+            if (BssIrmc_SendGCFResp(self, inst->pullResp, "result", "BSS_IRMC_OK") != 0) {
+                CDispatcher_SendError2Router(self->owner,
+                    "BssIrmc__Callback(): ET_PULL_COMPLETE : BssIrmc__SendGCFResp() failed.");
                 fail = 1;
             }
             if (fail)

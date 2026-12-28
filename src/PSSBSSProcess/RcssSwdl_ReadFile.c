@@ -25,54 +25,49 @@ struct RemoteCtrl {
     struct RcssSwDl swdl;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int RcssSwdl_ReadFile(struct RemoteCtrl *rc, const void *data, unsigned int len) __asm__("FUN_08100df0");
-
-extern const char msg_rfMutexWait[] __asm__("s_082efb10");
-extern const char msg_rfStillAllocated[] __asm__("s_082efb4c");
-extern const char msg_rfNoData[] __asm__("s_082efb88");
-extern const char msg_rfCalloc[] __asm__("s_082efbb8");
-extern const char msg_rfMutexSignal[] __asm__("s_082efbe8");
-extern const char msg_rfSemaSignal[] __asm__("s_082efc24");
 
 int RcssSwdl_ReadFile(struct RemoteCtrl *rc, const void *data, unsigned int len)
 {
     if (rc == 0)
         return;
     if (StarRec_PAL_MutexWait(rc->swdl.mutex) != 0) {
-        CDispatcher_SendError2Router(rc->ctx->owner, msg_rfMutexWait);
+        CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwdl_ReadFile: StarRec_PAL_MutexWait(pMutex) failed.");
     } else {
         rc->swdl.noRequest = 0;
         if (rc->swdl.buf != 0) {
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_rfStillAllocated);
+            CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwdl_ReadFile: File buffer seems to be still allocated.");
             internStarRec_PAL_free(rc->swdl.buf);
             rc->swdl.buf = 0;
         }
         rc->swdl.len = 0;
         if (len == 0 || data == 0) {
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_rfNoData);
+            CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwdl_ReadFile: No date received from file.");
         } else {
             rc->swdl.remaining -= len;
             rc->swdl.len = len;
             rc->swdl.buf = internStarRec_PAL_calloc(len, 1);
             if (rc->swdl.buf == 0)
-                CDispatcher_SendError2Router(rc->ctx->owner, msg_rfCalloc);
+                CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwdl_ReadFile: StarRec_PAL_calloc() failed.");
             else
                 StarRec_PAL_memcpy(rc->swdl.buf, data, len);
         }
         if (StarRec_PAL_MutexSignal(rc->swdl.mutex) != 0) {
             if (rc != 0)
-                CDispatcher_SendError2Router(rc->ctx->owner, msg_rfMutexSignal);
+                CDispatcher_SendError2Router(rc->ctx->owner,
+                    "RcssSwdl_ReadFile: StarRec_PAL_MutexSignal(pMutex) failed.");
         }
     }
     if (StarRec_PAL_SemaSignal(rc->swdl.processSema) != 0) {
         if (rc != 0)
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_rfSemaSignal);
+            CDispatcher_SendError2Router(rc->ctx->owner,
+                "RcssSwdl_ReadFile: StarRec_PAL_SemaSignal(pProcessSema) failed!\n");
     }
 }

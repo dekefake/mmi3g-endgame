@@ -6,12 +6,12 @@ struct UnidbEntry {
     sqlite3 *db;
 };
 
-int StarRec_LL_getFirst(void *list, void *item) __asm__("FUN_080480fc");
-int StarRec_LL_getNext(void *list, void *item) __asm__("FUN_08047e5c");
-
-extern void *unidb_list __asm__("d_0839fc10");
+int StarRec_LL_getFirst(void *list, void *item) __asm__("StarRec_LL_getFirst");
+int StarRec_LL_getNext(void *list, void *item) __asm__("StarRec_LL_getNext");
 
 int Unidb_GetDb(int id, sqlite3 **db) __asm__("FUN_080b4570");
+
+void *unidb_list __asm__("d_0839fc10") = 0;
 
 int Unidb_GetDb(int id, sqlite3 **db)
 {

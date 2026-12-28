@@ -28,12 +28,13 @@ struct bssfbus_qmsg {
     int len;
 };
 
-int MsgQueue_ReceiveMsg(void *queue, struct bssfbus_qmsg **msg) __asm__("FUN_08047adc");
-int MsgQueue_DeInit(void **queue) __asm__("FUN_08047900");
+int MsgQueue_ReceiveMsg(void *queue, struct bssfbus_qmsg **msg) __asm__("MsgQueue_ReceiveMsg");
+int MsgQueue_DeInit(void **queue) __asm__("MsgQueue_DeInit");
 
 struct fbus_codec {
     const char *name;
-    int pad[2];
+    void (*encode)();
+    void (*decode)();
 };
 
 extern struct fbus_codec fbus_codecs[] __asm__("d_083b61bc");
@@ -53,9 +54,9 @@ int fbus_CheckInstance(struct bssfbus *self, void *req) __asm__("FUN_081c92a0");
 int fbus_getTransport(const char *s, int *out) __asm__("FUN_081c92b8");
 int fbus_checkGcfHeaderContent(int *req, struct bssfbus *self, int **handle) __asm__("FUN_081c9324");
 int fbus_sendGCFResp(struct bssfbus *self, void *resp, const char *ident, const char *value) __asm__("FUN_081c9394");
-int MsgQueue_GetStatus(void *queue, int *status) __asm__("FUN_08048428");
-int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("FUN_08048c94");
-void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("FUN_08048e38");
+int MsgQueue_GetStatus(void *queue, int *status) __asm__("MsgQueue_GetStatus");
+int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("MsgQueue_SendMsg");
+void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("StarRec_PAL_memcpy");
 int fbus_handleConnected(struct bssfbus_inst *c, int **ev) __asm__("FUN_081ca104");
 int fbus_handleDisconnected(struct bssfbus_inst *c, int **ev) __asm__("FUN_081ca194");
 int fbus_handleAppTx(struct bssfbus_inst *inst) __asm__("FUN_081c95bc");

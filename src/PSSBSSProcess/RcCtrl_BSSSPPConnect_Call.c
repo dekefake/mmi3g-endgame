@@ -27,21 +27,14 @@ struct BSSSPPConnect_req {
     int handle;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sRcCtrl_BSSSPPConnect_callDataComposeFunc(void *gcf, struct BSSSPPConnect_req *req) __asm__("FUN_0811eda0");
 int sRcCtrl_BSSSPPConnect_respDataDecompFunc(void *gcf, int *resp) __asm__("FUN_0811edfc");
 int RcCtrl_SwDlFsm(void *rc, void *slot, int cmd) __asm__("FUN_08104990");
 int RcCtrl_BSSSPPConnect_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData) __asm__("FUN_0811eca8");
-
-extern const char msg_badData[] __asm__("s_0830c0ec");
-extern const char str_sysCall[] __asm__("s_0830c128");
-extern const char msg_initFailed[] __asm__("s_0830c13c");
-extern const char msg_callFailed[] __asm__("s_0830c190");
-extern const char msg_timeout[] __asm__("s_0830c1d4");
-extern const char msg_sendFailed[] __asm__("s_0830c21c");
 
 int RcCtrl_BSSSPPConnect_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData)
 {
@@ -53,30 +46,34 @@ int RcCtrl_BSSSPPConnect_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData)
 
     if (rc != 0) {
         if (pRcData == 0)
-            CDispatcher_SendError2Router(rc->owner, msg_badData);
+            CDispatcher_SendError2Router(rc->owner, "RcCtrl_BSSSPPConnect_Call(), invalid parameter \"pRcData\".");
         else {
             req.handle = pRcData->handle;
             req.address = pRcData->address;
             resp = 3;
-            if (SysCallMgr_InitSysCallRespData(&sc, rc->svc->router, str_sysCall, &req,
+            if (SysCallMgr_InitSysCallRespData(&sc, rc->svc->router, "BSS_SPPCRD_Connect", &req,
                                                sRcCtrl_BSSSPPConnect_callDataComposeFunc, &resp,
                                                sRcCtrl_BSSSPPConnect_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(rc->owner, msg_initFailed);
+                CDispatcher_SendError2Router(rc->owner,
+                    "RcCtrl_BSSSPPConnect_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 r = SysCallMgr_Send(rc->sysCallMgr, &sc, 60);
                 switch (r) {
                 case 0:
                     if (resp != 0) {
-                        CDispatcher_SendError2Router(rc->owner, msg_callFailed);
+                        CDispatcher_SendError2Router(rc->owner,
+                            "RcCtrl_BSSSPPConnect_Call(), system call BSS_SPPCRD_Connect failed.");
                         RcCtrl_SwDlFsm(rc, pRcData, 7);
                     } else
                         ret = 0;
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(rc->owner, msg_timeout);
+                    CDispatcher_SendError2Router(rc->owner,
+                        "RcCtrl_BSSSPPConnect_Call(), system call BSS_SPPCRD_Connect timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(rc->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(rc->owner,
+                        "RcCtrl_BSSSPPConnect_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

@@ -40,7 +40,7 @@ struct smlt {
     struct smlt_ops *ops;
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
 void smlt_Notify(int ev, struct smlt *t, int r) __asm__("FUN_080b3b80");
 
 int smlt_Deliver(struct smlt *t) __asm__("FUN_080b3c04");

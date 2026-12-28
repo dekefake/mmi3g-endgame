@@ -53,8 +53,6 @@ struct sml {
     struct sml_cfg *cfg;
 };
 
-extern const char sml_wbxmlType[] __asm__("s_082d2f50");
-
 unsigned char bt_os_strcmp(const char *a, const char *b) __asm__("FUN_081d5c94");
 int smlc_Open(struct smlc_cb *cb, int mode) __asm__("FUN_080c3fd0");
 int smlc_ReleaseMsg(struct smlc_msg *m, int restart) __asm__("FUN_080c4e1c");
@@ -96,7 +94,7 @@ int sml_TransportEvent(void *p, struct sml_tevent *e)
                 s->cb.name = cfg->targets[s->tgt].name;
                 s->cb.uri = cfg->targets[s->tgt].uri;
                 if (cfg->kind == 5)
-                    if (bt_os_strcmp(sml_wbxmlType, e->msg->type) == 0)
+                    if (bt_os_strcmp("application/vnd.syncml+wbxml", e->msg->type) == 0)
                         s->cb.mode = 1;
                     else
                         s->cb.mode = 4;

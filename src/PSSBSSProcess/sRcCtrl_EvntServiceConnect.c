@@ -13,28 +13,16 @@ struct RcConnectEvnt {
     int handle;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("FUN_08048fc0");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n) __asm__("FUN_08048c40");
-int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("FUN_08047d7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertEvent");
 void sRcCtrl_ServiceConnectEvent(void) __asm__("FUN_0811c974");
 int sRcCtrl_EvntServiceConnect(struct RcCtrl *rc, void *gcf) __asm__("FUN_08103460");
-
-extern const char key_instance[] __asm__("s_082f1988");
-extern const char key_address[] __asm__("s_082f2004");
-extern const char key_service[] __asm__("s_082f2060");
-extern const char key_handle[] __asm__("s_082f20bc");
-extern const char msg_escInvalid[] __asm__("s_082f1f6c");
-extern const char msg_escInstance[] __asm__("s_082f1fb0");
-extern const char msg_escAddress[] __asm__("s_082f200c");
-extern const char msg_escService[] __asm__("s_082f2068");
-extern const char msg_escHandle[] __asm__("s_082f20c4");
-extern const char msg_escMalloc[] __asm__("s_082f2118");
-extern const char msg_escInsert[] __asm__("s_082f2154");
 
 int sRcCtrl_EvntServiceConnect(struct RcCtrl *rc, void *gcf)
 {
@@ -49,22 +37,26 @@ int sRcCtrl_EvntServiceConnect(struct RcCtrl *rc, void *gcf)
         failed = 1;
     } else if (gcf == 0) {
         failed = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_escInvalid);
-    } else if (GCFStruct_GetString(gcf, key_instance, &instance) != 0) {
+        CDispatcher_SendError2Router(rc->owner, "sRcCtrl_EvntServiceConnect(), invalid parameter \"pEvntGCFStruct\".");
+    } else if (GCFStruct_GetString(gcf, "instance", &instance) != 0) {
         failed = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_escInstance);
-    } else if (GCFStruct_GetString(gcf, key_address, &address) != 0) {
+        CDispatcher_SendError2Router(rc->owner,
+            "sRcCtrl_EvntServiceConnect(), GCFStruct_GetString() failed for parameter instance.");
+    } else if (GCFStruct_GetString(gcf, "address", &address) != 0) {
         failed = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_escAddress);
-    } else if (GCFStruct_GetString(gcf, key_service, &service) != 0) {
+        CDispatcher_SendError2Router(rc->owner,
+            "sRcCtrl_EvntServiceConnect(), GCFStruct_GetString() failed for parameter address.");
+    } else if (GCFStruct_GetString(gcf, "service", &service) != 0) {
         failed = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_escService);
-    } else if (GCFStruct_GetInteger(gcf, key_handle, &handle) != 0) {
+        CDispatcher_SendError2Router(rc->owner,
+            "sRcCtrl_EvntServiceConnect(), GCFStruct_GetString() failed for parameter service.");
+    } else if (GCFStruct_GetInteger(gcf, "handle", &handle) != 0) {
         failed = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_escHandle);
+        CDispatcher_SendError2Router(rc->owner,
+            "sRcCtrl_EvntServiceConnect(), GCFStruct_GetInteger() failed for parameter handle.");
     } else if ((ev = internStarRec_PAL_malloc(sizeof(*ev))) == 0) {
         failed = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_escMalloc);
+        CDispatcher_SendError2Router(rc->owner, "sRcCtrl_EvntServiceConnect(), StarRec_PAL_malloc() failed.");
     } else {
         ev->rc = rc;
         ev->handle = *handle;
@@ -77,7 +69,7 @@ int sRcCtrl_EvntServiceConnect(struct RcCtrl *rc, void *gcf)
         if (GCFMsgMgr_InsertEvent(rc->msgMgr, ev, sRcCtrl_ServiceConnectEvent) != 0) {
             internStarRec_PAL_free(ev);
             failed = 1;
-            CDispatcher_SendError2Router(rc->owner, msg_escInsert);
+            CDispatcher_SendError2Router(rc->owner, "sRcCtrl_EvntServiceConnect(), GCFMsgMgr_InsertEvent() failed.");
         }
     }
     return failed;

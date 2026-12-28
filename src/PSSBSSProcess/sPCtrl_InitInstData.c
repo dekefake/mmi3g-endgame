@@ -38,7 +38,7 @@ struct PCtrlInstData {
     int f134;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int sPCtrl_InitInstData(struct PCtrlInstData *d, int keep) __asm__("FUN_0813f2cc");
 
 int sPCtrl_InitInstData(struct PCtrlInstData *d, int keep)

@@ -4,25 +4,20 @@ struct ObjectAccessCore {
     void *db;
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int ObjectAccessCore_QueryCount(struct ObjectAccessCore *core, const char *sql) __asm__("FUN_08079be4");
-
-extern const char oa_emptySql[] __asm__("d_082815ab+1");
-extern const char oa_sqlDevGroupCount[] __asm__("s_0828184c");
 
 int ObjectAccessCore_DevGroup_IsExisting(struct ObjectAccessCore *core, int id) __asm__("FUN_08074244");
 
 int ObjectAccessCore_DevGroup_IsExisting(struct ObjectAccessCore *core, int id)
 {
-    char sql[512];
+    char sql[512] = "";
 
-    sql[0] = oa_emptySql[0];
-    memset(sql + 1, 0, sizeof(sql) - 1);
     if (core == 0)
         return 4;
     if (core->db == 0)
         return 13;
-    StarRec_PAL_sprintf(sql, oa_sqlDevGroupCount, id);
+    StarRec_PAL_sprintf(sql, "select count(*) from DEVGROUP where DEVGROUP_PID=%d;", id);
     return ObjectAccessCore_QueryCount(core, sql);
 }

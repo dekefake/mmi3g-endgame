@@ -1,58 +1,46 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-extern char s_pb_none[] __asm__("d_0835a79c+164");
-extern char s_pb_sm[] __asm__("d_0835a79c+168");
-extern char s_pb_me[] __asm__("d_0835a79c+172");
-extern char s_pb_ld[] __asm__("d_0835a79c+176");
-extern char s_pb_dc[] __asm__("d_0835a79c+180");
-extern char s_pb_mc[] __asm__("d_0835a79c+184");
-extern char s_pb_rc[] __asm__("d_0835a79c+188");
-extern char s_pb_on[] __asm__("d_0835a79c+192");
-extern char s_pb_fd[] __asm__("d_0835a79c+196");
-extern char s_pb_en[] __asm__("d_0835a79c+200");
-extern char s_pb_ta[] __asm__("d_0835a79c+204");
-extern char s_pb_ap[] __asm__("d_0835a79c+208");
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 
 char *GPhonePb_StorageName(unsigned int storage) __asm__("FUN_081a3cdc");
 int GPhonePb_StorageId(const char *name, int *storage) __asm__("FUN_081a3d78");
 
 char *GPhonePb_StorageName(unsigned int storage)
 {
-    char *s = s_pb_none;
+    char *s = "";
     switch (storage) {
     case 0:
-        s = s_pb_sm;
+        s = "SM";
         break;
     case 1:
-        s = s_pb_me;
+        s = "ME";
         break;
     case 2:
-        s = s_pb_ld;
+        s = "LD";
         break;
     case 3:
-        s = s_pb_dc;
+        s = "DC";
         break;
     case 4:
-        s = s_pb_mc;
+        s = "MC";
         break;
     case 5:
-        s = s_pb_rc;
+        s = "RC";
         break;
     case 7:
-        s = s_pb_on;
+        s = "ON";
         break;
     case 8:
-        s = s_pb_fd;
+        s = "FD";
         break;
     case 9:
-        s = s_pb_en;
+        s = "EN";
         break;
     case 10:
-        s = s_pb_ta;
+        s = "TA";
         break;
     case 11:
-        s = s_pb_ap;
+        s = "AP";
         break;
     }
     return s;
@@ -61,27 +49,27 @@ char *GPhonePb_StorageName(unsigned int storage)
 int GPhonePb_StorageId(const char *name, int *storage)
 {
     int ret = 0;
-    if (StarRec_PAL_strcmp(s_pb_sm, name) == 0)
+    if (StarRec_PAL_strcmp("SM", name) == 0)
         *storage = 0;
-    else if (StarRec_PAL_strcmp(s_pb_me, name) == 0)
+    else if (StarRec_PAL_strcmp("ME", name) == 0)
         *storage = 1;
-    else if (StarRec_PAL_strcmp(s_pb_ld, name) == 0)
+    else if (StarRec_PAL_strcmp("LD", name) == 0)
         *storage = 2;
-    else if (StarRec_PAL_strcmp(s_pb_dc, name) == 0)
+    else if (StarRec_PAL_strcmp("DC", name) == 0)
         *storage = 3;
-    else if (StarRec_PAL_strcmp(s_pb_mc, name) == 0)
+    else if (StarRec_PAL_strcmp("MC", name) == 0)
         *storage = 4;
-    else if (StarRec_PAL_strcmp(s_pb_rc, name) == 0)
+    else if (StarRec_PAL_strcmp("RC", name) == 0)
         *storage = 5;
-    else if (StarRec_PAL_strcmp(s_pb_on, name) == 0)
+    else if (StarRec_PAL_strcmp("ON", name) == 0)
         *storage = 7;
-    else if (StarRec_PAL_strcmp(s_pb_fd, name) == 0)
+    else if (StarRec_PAL_strcmp("FD", name) == 0)
         *storage = 8;
-    else if (StarRec_PAL_strcmp(s_pb_en, name) == 0)
+    else if (StarRec_PAL_strcmp("EN", name) == 0)
         *storage = 9;
-    else if (StarRec_PAL_strcmp(s_pb_ta, name) == 0)
+    else if (StarRec_PAL_strcmp("TA", name) == 0)
         *storage = 10;
-    else if (StarRec_PAL_strcmp(s_pb_ap, name) == 0)
+    else if (StarRec_PAL_strcmp("AP", name) == 0)
         *storage = 11;
     else {
         *storage = 12;

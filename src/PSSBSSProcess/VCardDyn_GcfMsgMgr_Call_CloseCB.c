@@ -37,10 +37,10 @@ struct VCard_callCtx {
     void *req;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int ObjectAccessCore_Object_Delete(void *db, int id) __asm__("FUN_080760c4");
 int ObjectAccessCore_Commit(void *db, const char *name) __asm__("FUN_08079f1c");
 int ObjectAccessCore_Rollback(void *db, const char *name) __asm__("FUN_08079f9c");
@@ -53,27 +53,6 @@ int VCardDyn_BssOppServerDisconnect_Call(struct VCard *vc, int handle) __asm__("
 int VcardResult_toStr(int v, const char **out) __asm__("FUN_080a0784");
 int VCardDyn_Common_SysCallResp(struct VCard *m, void *resp, const char *name, const char *value) __asm__("FUN_080a0cc8");
 
-extern const char str_systemError[] __asm__("s_082b468c");
-extern const char trans_import[] __asm__("s_082b47f8");
-extern const char id_result[] __asm__("s_082b48f4");
-extern const char str_aborted[] __asm__("s_082b4954");
-extern const char msg_lateDeinit[] __asm__("s_082b7684");
-extern const char msg_noParserInfo[] __asm__("s_082b76b8");
-extern const char msg_statistics[] __asm__("s_082b76f0");
-extern const char msg_serverDisconnect[] __asm__("s_082b7730");
-extern const char msg_deleteFailed[] __asm__("s_082b777c");
-extern const char msg_deleted[] __asm__("s_082b77d4");
-extern const char msg_nothingToDelete[] __asm__("s_082b7818");
-extern const char msg_committed[] __asm__("s_082b7860");
-extern const char msg_commitFailed[] __asm__("s_082b7894");
-extern const char msg_rollback[] __asm__("s_082b78e0");
-extern const char msg_badState[] __asm__("s_082b7914");
-extern const char msg_resultString[] __asm__("s_082b7938");
-extern const char msg_respFailed[] __asm__("s_082b7990");
-extern const char msg_abortRespFailed[] __asm__("s_082b79e8");
-extern const char msg_aborted[] __asm__("s_082b7a40");
-extern const char msg_discarded[] __asm__("s_082b7a8c");
-
 void VCardDyn_GcfMsgMgr_Call_CloseCB(void *arg, int status) __asm__("FUN_0809dae0");
 
 static void sVCardDyn_deleteCurrentObject(struct VCard *vc)
@@ -82,11 +61,13 @@ static void sVCardDyn_deleteCurrentObject(struct VCard *vc)
         return;
     if (vc->objectId != 0) {
         if (ObjectAccessCore_Object_Delete(vc->oacore, vc->objectId) != 1)
-            CDispatcher_SendError2Router(vc->owner, msg_deleteFailed);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCardDyn_deleteCurrentObject(), function call ObjectAccessCore_Object_Delete() failed.");
         else
-            CDispatcher_SendInfo2Router(vc->owner, msg_deleted);
+            CDispatcher_SendInfo2Router(vc->owner, "sVCardDyn_deleteCurrentObject(), incomplete vcard deleted from DB");
     } else
-        CDispatcher_SendInfo2Router(vc->owner, msg_nothingToDelete);
+        CDispatcher_SendInfo2Router(vc->owner,
+            "sVCardDyn_deleteCurrentObject(), no incomplete vcard need to be deleted");
 }
 
 static int sVCardDyn_Close(struct VCard *vc)
@@ -99,14 +80,15 @@ static int sVCardDyn_Close(struct VCard *vc)
         switch (state) {
         case 1:
             if ((vc->flags & (mask = 0x200)) != 0) {
-                CDispatcher_SendInfo2Router(vc->owner, msg_lateDeinit);
+                CDispatcher_SendInfo2Router(vc->owner, "sVCardDyn_Close(), late deinit of parser needed.");
                 if (vc->parserInfo == 0) {
-                    CDispatcher_SendError2Router(vc->owner, msg_noParserInfo);
+                    CDispatcher_SendError2Router(vc->owner, "sVCardDyn_Close(), pVCardDyn->pPdiParserInfo is NULL");
                     state = 2;
                     break;
                 }
                 if (vc->parserInfo->getStatistics(vc->parserInfo->parser, &stats) != 0)
-                    CDispatcher_SendError2Router(vc->owner, msg_statistics);
+                    CDispatcher_SendError2Router(vc->owner,
+                        "sVCardDyn_Close(), error returned by PDIParser_GetStatistics().");
                 else
                     vc->count += stats.count;
                 if (sVCardDyn_ParserDeInit(vc) == 1)
@@ -117,13 +99,14 @@ static int sVCardDyn_Close(struct VCard *vc)
         case 2:
             if ((vc->flags & 0x1900) == 0) {
                 if (VCardDyn_BssOppServerDisconnect_Call(vc, vc->handle) != 0)
-                    CDispatcher_SendError2Router(vc->owner, msg_serverDisconnect);
+                    CDispatcher_SendError2Router(vc->owner,
+                        "sVCardDyn_Close(), error returned by VCardDyn_BssOppServerDisconnect_Call.");
             }
             if ((vc->flags & 32) != 0) {
                 if ((vc->flags & 16) == 0) {
                     sVCardDyn_deleteCurrentObject(vc);
-                    if (ObjectAccessCore_Commit(vc->oacore, trans_import) == 1) {
-                        CDispatcher_SendInfo2Router(vc->owner, msg_committed);
+                    if (ObjectAccessCore_Commit(vc->oacore, "_VCARD_IMPORT_TRANSACTION_") == 1) {
+                        CDispatcher_SendInfo2Router(vc->owner, "sVCardDyn_Close(), commited database transaction.");
                         if ((vc->flags & 0x4800) != 0)
                             VCardDyn_ImportCompleted_Event(vc, 2, vc->importA, vc->importB);
                         else if ((vc->flags & 128) != 0)
@@ -131,12 +114,13 @@ static int sVCardDyn_Close(struct VCard *vc)
                         else
                             VCardDyn_ImportCompleted_Event(vc, 0, vc->importA, vc->importB);
                     } else {
-                        CDispatcher_SendError2Router(vc->owner, msg_commitFailed);
+                        CDispatcher_SendError2Router(vc->owner,
+                            "sVCardDyn_Close(), error returned by ObjectAccessCore_CommitTransaction.");
                         VCardDyn_ImportCompleted_Event(vc, 2, 0, 0);
                     }
                 } else {
-                    if (ObjectAccessCore_Rollback(vc->oacore, trans_import) == 1)
-                        CDispatcher_SendInfo2Router(vc->owner, msg_rollback);
+                    if (ObjectAccessCore_Rollback(vc->oacore, "_VCARD_IMPORT_TRANSACTION_") == 1)
+                        CDispatcher_SendInfo2Router(vc->owner, "sVCardDyn_Close(), rollback database transaction.");
                     VCardDyn_ImportCompleted_Event(vc, 2, 0, 0);
                 }
                 vc->flags &= ~32;
@@ -155,7 +139,7 @@ static int sVCardDyn_Close(struct VCard *vc)
             state = 0;
             break;
         default:
-            CDispatcher_SendError2Router(vc->owner, msg_badState);
+            CDispatcher_SendError2Router(vc->owner, "sVCardDyn_Close(), invalid state.");
             state = 0;
             break;
         }
@@ -166,26 +150,31 @@ static int sVCardDyn_Close(struct VCard *vc)
 void VCardDyn_GcfMsgMgr_Call_CloseCB(void *arg, int status)
 {
     struct VCard_callCtx *ctx = arg;
-    const char *result = str_systemError;
+    const char *result = "VCARD_RESULT_SYSTEM_ERROR";
 
     if (ctx == 0)
         return;
     if (ctx->m != 0) {
         if (status == 1) {
             if (VcardResult_toStr(sVCardDyn_Close(ctx->m), &result) == 1)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_resultString);
-            if (VCardDyn_Common_SysCallResp(ctx->m, ctx->req, id_result, result) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCardDyn_GcfMsgMgr_Call_CloseCB(), function call VCardDyn_VCardResultString() failed.");
+            if (VCardDyn_Common_SysCallResp(ctx->m, ctx->req, "result", result) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCardDyn_GcfMsgMgr_Call_CloseCB(), function call VCardDyn_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            if (VCardDyn_Common_SysCallResp(ctx->m, ctx->req, id_result, str_aborted) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_abortRespFailed);
+            if (VCardDyn_Common_SysCallResp(ctx->m, ctx->req, "result", "VCARD_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCardDyn_GcfMsgMgr_Call_CloseCB(): function call VCardDyn_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "VCardDyn_GcfMsgMgr_Call_CloseCB(), system call <vCardDyn>_Close aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "VCardDyn_GcfMsgMgr_Call_CloseCB(), system call <vCardDyn>_Close discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

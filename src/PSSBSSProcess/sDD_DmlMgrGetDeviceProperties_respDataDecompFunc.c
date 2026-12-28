@@ -12,18 +12,11 @@ struct DmlProps_resp {
     int result;
 };
 
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int DmlMgrResult_fromStr(const char *s, int *out) __asm__("FUN_08089ca4");
-int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("FUN_08048268");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-
-extern const char key_result[] __asm__("s_08291108");
-extern const char key_manufacturer[] __asm__("s_082933dc");
-extern const char key_model[] __asm__("s_082933ec");
-extern const char key_version[] __asm__("s_082933f4");
-extern const char str_vendorUndefined[] __asm__("s_082933fc");
-extern const char str_modelUndefined[] __asm__("s_08293414");
+int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("GCFStruct_GetString");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 
 int sDD_DmlMgrGetDeviceProperties_respDataDecompFunc(void *pRespGCFStruct, struct DmlProps_resp *pData) __asm__("FUN_08085c54");
 
@@ -40,16 +33,16 @@ int sDD_DmlMgrGetDeviceProperties_respDataDecompFunc(void *pRespGCFStruct, struc
         ret = 2;
     else if (pData == 0)
         ret = 2;
-    else if (GCFStruct_GetIdentifier(pRespGCFStruct, key_result, &result) != 0)
+    else if (GCFStruct_GetIdentifier(pRespGCFStruct, "result", &result) != 0)
         ret = 1;
     else if (DmlMgrResult_fromStr(result, &pData->result) != 0)
         ret = 1;
     else if (pData->result == 0) {
-        if (GCFStruct_GetString(pRespGCFStruct, key_manufacturer, &manufacturer) != 0
+        if (GCFStruct_GetString(pRespGCFStruct, "manufacturer", &manufacturer) != 0
             || StarRec_PAL_strlen(manufacturer) > 31
-            || GCFStruct_GetString(pRespGCFStruct, key_model, &model) != 0
+            || GCFStruct_GetString(pRespGCFStruct, "model", &model) != 0
             || StarRec_PAL_strlen(model) > 31
-            || GCFStruct_GetString(pRespGCFStruct, key_version, &version) != 0)
+            || GCFStruct_GetString(pRespGCFStruct, "version", &version) != 0)
             ret = 1;
         else {
             { register int k __asm__ ("r10"); __asm__ ("" : "=r" (k)); __asm__ ("" : : "r" (k)); }
@@ -58,8 +51,8 @@ int sDD_DmlMgrGetDeviceProperties_respDataDecompFunc(void *pRespGCFStruct, struc
             (*ppModel)->version = 0;
         }
     } else {
-        StarRec_PAL_strcpy((*ppModel)->vendor, str_vendorUndefined);
-        StarRec_PAL_strcpy((*ppModel)->model, str_modelUndefined);
+        StarRec_PAL_strcpy((*ppModel)->vendor, "PHONE_VENDOR_UNDEFINED");
+        StarRec_PAL_strcpy((*ppModel)->model, "PHONE_MODEL_UNDEFINED");
         (*ppModel)->version = ret;
     }
     return ret;

@@ -40,10 +40,6 @@ struct GPhonePb {
     char list[0x164 - 0x128];
 };
 
-extern const char s_empty[] __asm__("d_0835a79c");
-extern const char s_fmt_d[] __asm__("d_0835a79c+292");
-extern const char s_at_cpbw[] __asm__("d_0835a79c+296");
-
 int GPhoneSrv_GetSignal(void *s) __asm__("FUN_0815b3de");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneSrv_Dispatch(void *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
@@ -51,9 +47,9 @@ int GPhonePb_CpbsSet(struct GPhonePb *p, void *cb, unsigned int storage) __asm__
 int GPhonePb_CpbsRead(struct GPhonePb *p, void *cb) __asm__("FUN_081a4264");
 void GPhonePb_CpbsSetDone(struct GPhonePb *p, unsigned int res) __asm__("FUN_081a50ac");
 void GPhonePb_SelectDone(struct GPhonePb *p, unsigned int res) __asm__("FUN_081a4ee4");
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void *cb, struct GPhonePb *p) __asm__("FUN_081672e4");
 int GPhoneJob_Trigger(void *j) __asm__("FUN_08167388");
 
@@ -70,14 +66,14 @@ static int GPhonePb_Cpbw(struct GPhonePb *p, unsigned int index, const char *num
             StarRec_PAL_strncpy(p->cmd, cmd, sizeof(p->cmd) - 1);
         else {
             if (index != 0)
-                sprintf(idx, s_fmt_d, index);
+                sprintf(idx, "%d", index);
             else
                 idx[0] = 0;
             if (type != 0)
-                sprintf(typ, s_fmt_d, type);
+                sprintf(typ, "%d", type);
             else
                 typ[0] = 0;
-            sprintf(p->cmd, s_at_cpbw, idx, number, typ, text);
+            sprintf(p->cmd, "AT+CPBW=%s,\"%s\",%s,\"%s\"\r", idx, number, typ, text);
         }
         if (GPhoneJob_Start(p->job, p->cmd, p->timeout, 0, p->retry, GPhonePb_SelectDone, p) != 0)
             ret = -2;
@@ -88,13 +84,11 @@ static int GPhonePb_Cpbw(struct GPhonePb *p, unsigned int index, const char *num
 
 void GPhonePb_Write(struct GPhonePb *p, struct GPhoneReq *req, int a, int b, int (*conv)(const char *in, char *out, int n), const char *cmd)
 {
-    char text[0xa1];
     struct GPhonePbEntry *e;
     int s;
 
     e = req->entry;
-    text[0] = s_empty[0];
-    memset(text + 1, 0, sizeof text - 1);
+    char text[0xa1] = "";
     s = GPhoneSrv_GetSignal(p->srv);
     if (e == 0)
         GPhoneSrv_Dispatch(p->srv, req, 4, 0);

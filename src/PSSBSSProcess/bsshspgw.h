@@ -35,25 +35,25 @@ struct BssHspgwInst {
     void *codec;
 };
 
-int MsgQueue_GetStatus(void *queue, int *status) __asm__("FUN_08048428");
-int MsgQueue_ReceiveMsg(void *queue, struct BssHspgwQMsg **msg) __asm__("FUN_08047adc");
-int MsgQueue_Reset(void *queue) __asm__("FUN_08046cc0");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int MsgQueue_DeInit(void **queue) __asm__("FUN_08047900");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("FUN_08048e1c");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int MsgQueue_GetStatus(void *queue, int *status) __asm__("MsgQueue_GetStatus");
+int MsgQueue_ReceiveMsg(void *queue, struct BssHspgwQMsg **msg) __asm__("MsgQueue_ReceiveMsg");
+int MsgQueue_Reset(void *queue) __asm__("MsgQueue_Reset");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int MsgQueue_DeInit(void **queue) __asm__("MsgQueue_DeInit");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("StarRec_StrCodecMgrDeInit");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int io_close(void *io) __asm__("FUN_081d8098");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 
 int BssHspgw_CheckParams(struct BssHspgwInst *inst, void *gcf) __asm__("FUN_081b7a10");
 int BssHspgw_CheckInst(struct BssHspgwInst *inst, void *gcf, int id) __asm__("FUN_081b7a28");

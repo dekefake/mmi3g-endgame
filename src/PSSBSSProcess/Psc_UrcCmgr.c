@@ -52,14 +52,14 @@ struct PscUserData {
     unsigned int bytes;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163b5c");
 int GPhoneParse_String(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163f38");
 int SmsPdu_EncodeAddress(const char *number, unsigned char noType, struct PscSmsAddr *out) __asm__("FUN_0815a6ec");
 int Psc_ParseScts(const char *s, struct PscScts *ts) __asm__("FUN_081809b8");
-int FUN_080485cc(const char *src, int len, char *dst, int max) __asm__("FUN_080485cc");
-int FUN_080484ec(const char *src, char *dst, int max, int repl) __asm__("FUN_080484ec");
+int iso8859_15_To_utf8(const char *src, int len, char *dst, int max);
+int utf8_To_gsm0(const char *src, char *dst, int max, int repl);
 int FUN_0815a908(const char *src, unsigned int len, char *dst, int max) __asm__("FUN_0815a908");
 int Sms_HasPartPrefix(const char *s) __asm__("FUN_0815a998");
 int FUN_08159848(char *pdu, int a, int b, int c, int d, struct PscSmsAddr *addr, int e, struct PscScts *ts, struct PscUserData *ud) __asm__("FUN_08159848");
@@ -106,8 +106,8 @@ void Psc_UrcCmgr(struct Psc *d, char **p, int *status)
         SmsPdu_EncodeAddress(rec.oa, 0, &addr);
         Psc_ParseScts(rec.scts, &ts);
         ud.udhi = 0;
-        FUN_080485cc(rec.data, -1, utf, sizeof utf);
-        FUN_080484ec(utf, gsm, sizeof gsm, '_');
+        iso8859_15_To_utf8(rec.data, -1, utf, sizeof utf);
+        utf8_To_gsm0(utf, gsm, sizeof gsm, '_');
         FUN_0815a908(gsm, StarRec_PAL_strlen(gsm), ud.data, 0x9f);
         ud.len = StarRec_PAL_strlen(gsm);
         ud.part = Sms_HasPartPrefix(rec.data);

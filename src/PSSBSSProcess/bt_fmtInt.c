@@ -41,5 +41,3 @@ void bt_fmtInt(int v, int base, char *p)
     *p = 0;
 }
 
-
-

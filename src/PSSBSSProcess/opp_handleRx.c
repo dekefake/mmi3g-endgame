@@ -24,19 +24,11 @@ struct bssopp_rx {
     int type;
 };
 
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
-int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("FUN_08048c94");
-void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("FUN_08048e38");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
+int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("MsgQueue_SendMsg");
+void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("StarRec_PAL_memcpy");
 void opp_handlePullstartEvent(struct bssopp_inst *inst, struct bssopp_rx *rx) __asm__("FUN_081c59e0");
 int opp_handleTx(struct bssopp_inst *inst) __asm__("FUN_081c5c74");
-
-extern const char msg_getStatusFailed[] __asm__("s_08379be4");
-extern const char msg_rxCallocFailed[] __asm__("s_08379c14");
-extern const char msg_eventCallocFailed[] __asm__("s_08379c50");
-extern const char msg_dataCallocFailed[] __asm__("s_08379c94");
-extern const char msg_byteCallocFailed[] __asm__("s_08379cd8");
-extern const char msg_sendMsgError[] __asm__("s_08379d14");
-extern const char msg_queueFull[] __asm__("s_08379d40");
 
 int opp_handleRx(struct bssopp_inst *inst, struct bssopp_event *ev) __asm__("FUN_081c5f18");
 
@@ -44,7 +36,8 @@ static void opp_prepareStoreEvent(struct bssopp_inst *inst, struct bssopp_rx *rx
 {
     rx->data = internStarRec_PAL_calloc(StarRec_PAL_strlen(ev->data) + 1, 1);
     if (rx->data == 0) {
-        CDispatcher_SendError2Router(inst->module->owner, msg_eventCallocFailed);
+        CDispatcher_SendError2Router(inst->module->owner,
+            "opp_prepareStoreEvent(): StarRec_PAL_calloc(StarRec_Byte) failed.");
         return;
     }
     StarRec_PAL_memcpy(rx->data, ev->data, StarRec_PAL_strlen(ev->data) + 1);
@@ -59,7 +52,8 @@ static int opp_prepareStoreData(struct bssopp_inst *inst, struct bssopp_rx *rx, 
     rx->data = internStarRec_PAL_calloc(ev->len + 1, 1);
     if (rx->data == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(inst->module->owner, msg_dataCallocFailed);
+        CDispatcher_SendError2Router(inst->module->owner,
+            "opp_prepareStoreData(): StarRec_PAL_calloc(StarRec_Byte) failed.");
     } else {
         StarRec_PAL_memcpy(rx->data, ev->data, ev->len);
         rx->len = ev->len;
@@ -78,7 +72,7 @@ int opp_handleRx(struct bssopp_inst *inst, struct bssopp_event *ev)
     struct bssopp_evdata *d = &ev->u;
 
     if (MsgQueue_GetStatus(inst->queue, &st) != 0)
-        CDispatcher_SendError2Router(m->owner, msg_getStatusFailed);
+        CDispatcher_SendError2Router(m->owner, "opp_handleRx(): MsgQueue_GetStatus() failed.");
     else if (st.count < st.max) {
         if (st.count + 6 >= st.max)
             ret = 0;
@@ -86,7 +80,7 @@ int opp_handleRx(struct bssopp_inst *inst, struct bssopp_event *ev)
             kick = 1;
         rx = internStarRec_PAL_calloc(1, 12);
         if (rx == 0)
-            CDispatcher_SendError2Router(m->owner, msg_rxCallocFailed);
+            CDispatcher_SendError2Router(m->owner, "opp_handleRx():: StarRec_PAL_calloc(IrmcReadData) failed.");
         else {
             rx->type = ev->type;
             if (rx->type == 6) {
@@ -99,9 +93,10 @@ int opp_handleRx(struct bssopp_inst *inst, struct bssopp_event *ev)
             } else
                 err = opp_prepareStoreData(inst, rx, d);
             if (err)
-                CDispatcher_SendError2Router(inst->module->owner, msg_byteCallocFailed);
+                CDispatcher_SendError2Router(inst->module->owner,
+                    "opp_handleRx(): StarRec_PAL_calloc(StarRec_Byte) failed.");
             else if (MsgQueue_SendMsg(inst->queue, rx, 0) != 0) {
-                CDispatcher_SendError2Router(m->owner, msg_sendMsgError);
+                CDispatcher_SendError2Router(m->owner, "opp_handleRx(): MsgQueue_SendMsg(): Error.");
                 internStarRec_PAL_free(rx->data);
                 rx->data = 0;
                 rx->len = 0;
@@ -109,7 +104,7 @@ int opp_handleRx(struct bssopp_inst *inst, struct bssopp_event *ev)
             }
         }
     } else
-        CDispatcher_SendError2Router(m->owner, msg_queueFull);
+        CDispatcher_SendError2Router(m->owner, "opp_handleRx(): Message Queue full.");
     if (inst->pending == 1 && kick)
         opp_handleTx(inst);
     inst->rxRet = ret;

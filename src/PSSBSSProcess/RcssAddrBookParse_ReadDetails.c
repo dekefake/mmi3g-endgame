@@ -12,9 +12,6 @@ int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *d
 int AT_Result(struct ATCtx *at, int rc) __asm__("FUN_08114cec");
 int RcssAddrBookParse_ReadDetails(struct ATCtx *at, void *args) __asm__("FUN_081180ec");
 
-extern const char msg_abrdEntryId[] __asm__("s_083061c0");
-extern const char msg_abrdCommand[] __asm__("s_08306208");
-
 int RcssAddrBookParse_ReadDetails(struct ATCtx *at, void *args)
 {
     unsigned int count;
@@ -29,11 +26,13 @@ int RcssAddrBookParse_ReadDetails(struct ATCtx *at, void *args)
     rc = AT_ParamInt(args, 0, &entryId);
     if (rc != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abrdEntryId);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_ReadDetails: ATCParserParam_GetUInt (entryId) failed.");
         ok = 0;
     } else if (GRemoteCtrl_SendCmd(grc, 78, &entryId, 0) == 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abrdCommand);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_ReadDetails: GRemote_onParserCommand failed.");
         ok = 0;
     }
     if (rc == 0 && (ok ^ 1))

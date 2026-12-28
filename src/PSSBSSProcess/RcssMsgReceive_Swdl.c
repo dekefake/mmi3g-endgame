@@ -6,11 +6,6 @@ int GRemoteCtrl_SendMsg(struct GRemoteCtrl *grc, int id, const void *data, int l
 int RcssMsgSend_Swdl(struct RcssSrv *s, int *mode) __asm__("FUN_08114364");
 int RcssMsgReceive_Swdl(struct RcssSrv *s, void *msg) __asm__("FUN_0811448c");
 
-extern const char msg_rswInvalid[] __asm__("s_083037e0");
-extern const char id_rswMode[] __asm__("s_082f74f8");
-extern const char msg_rswMode[] __asm__("s_08303808");
-extern const char msg_rswSend[] __asm__("s_08303848");
-
 int RcssMsgReceive_Swdl(struct RcssSrv *s, void *msg)
 {
     int *mode = 0;
@@ -19,10 +14,10 @@ int RcssMsgReceive_Swdl(struct RcssSrv *s, void *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_rswInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_Swdl: Invalid message.");
         ok = 0;
-    } else if (GCFStruct_GetInteger(msg, id_rswMode, &mode) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_rswMode);
+    } else if (GCFStruct_GetInteger(msg, "mode", &mode) != 0) {
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_Swdl: GCFStruct_GetInteger (SWDL_MODE) failed.");
         ok = 0;
     } else if (*mode == 1 && s->grc->swdl == 1) {
         if (RcssSwDl_Init(s->grc, 2) == 0) {
@@ -31,7 +26,7 @@ int RcssMsgReceive_Swdl(struct RcssSrv *s, void *msg)
         }
     } else if (RcssMsgSend_Swdl(s, mode) == 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_rswSend);
+            CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_Swdl: RcssMsgSend_Swdl failed.");
         ok = 0;
     }
     return ok;

@@ -54,11 +54,6 @@ struct smlt {
     int final;
 };
 
-extern const char smlt_targetDm[] __asm__("d_082d2fbc");
-extern const char smlt_targetSync[] __asm__("d_082d2f98");
-extern const char s_SYNCML_SYNC[] __asm__("s_082d2fe0");
-extern const char s_SYNCML_DM[] __asm__("s_082d2fec");
-
 void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
 struct simap_addr simap_str2addr(const char *s) __asm__("FUN_081e981c");
 int obex_srvBind(void *sreg, void *o, struct obsrv_conn *c) __asm__("FUN_081e62d8");
@@ -70,6 +65,16 @@ unsigned short bt_os_strlen(const char *s) __asm__("FUN_081d5cac");
 int obex_srvSend(void *o, void *body, int final) __asm__("FUN_081e33e4");
 
 int smlt_Flush(void *p) __asm__("FUN_080b3e04");
+
+const char smlt_targetSync[36] __asm__("d_082d2f98") = {
+    53, 26, 28, 0, 0, 0, 1, 0, 0, 16, 0, -128, 0, 0, 2, -18, 0, 0, 2, 25, 0, 8, 25, 1, 0, 25, 0, 3, 0, 100, 53, 3, 9,
+        0, 4
+};
+
+const char smlt_targetDm[36] __asm__("d_082d2fbc") = {
+    53, 26, 28, 0, 0, 0, 2, 0, 0, 16, 0, -128, 0, 0, 2, -18, 0, 0, 2, 25, 0, 8, 25, 1, 0, 25, 0, 3, 0, 100, 53, 3, 9,
+        0, 4
+};
 
 int smlt_Flush(void *p)
 {
@@ -99,9 +104,9 @@ int smlt_Flush(void *p)
         r = obex_srvBind(o->sreg, o->obex, &o->conn);
         if (r == 0) {
             if ((o->cfg->mode & 3) != 0)
-                obex_putStr(o->obex, 0x46, s_SYNCML_SYNC, 11);
+                obex_putStr(o->obex, 0x46, "SYNCML-SYNC", 11);
             else
-                obex_putStr(o->obex, 0x46, s_SYNCML_DM, 9);
+                obex_putStr(o->obex, 0x46, "SYNCML-DM", 9);
             r = obex_srvRequest(o->obex, 0, 0, 0);
         } else if (r == 2)
             o->connected = 1;

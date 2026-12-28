@@ -47,11 +47,6 @@ struct sml_session {
         short d;
     } u;
 };
-
-extern const char sml_authBasic[] __asm__("s_082e5edc");
-extern const char sml_authMd5[] __asm__("s_082e5ef0");
-extern const char sml_authMac[] __asm__("s_082e5f00");
-extern const char sml_lit[] __asm__("d_082e5f10");
 extern int d_083d46cc[] __asm__("d_083d46cc");
 extern int d_083d470c[] __asm__("d_083d470c");
 extern short d_083d4718 __asm__("d_083d4718");
@@ -61,12 +56,14 @@ void bt_memcpy(void *d, const void *s, unsigned short n) __asm__("FUN_081d5c38")
 void bt_memset(void *p, int c, int n) __asm__("FUN_081d5c7c");
 unsigned short bt_os_strlen(const char *s) __asm__("FUN_081d5cac");
 unsigned char bt_os_strcmp(const char *a, const char *b) __asm__("FUN_081d5c94");
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
 void FUN_080c4350(int a, int b);
 
 int sml_b64Encode(struct sml_buf *out, struct sml_buf *in, struct sml_b64 *sv, int last) __asm__("FUN_080d76dc");
 
 void MD5Init(struct MD5Context *ctx) __asm__("FUN_080d785c");
+const char sml_lit[] __asm__("d_082e5f10") = "b64";
+
 void MD5Init(struct MD5Context *ctx)
 {
     ctx->buf[0] = 0x67452301;
@@ -114,12 +111,12 @@ int sml_EncodeCred(struct sml_cred *c)
 {
     int ret;
 
-    if (bt_os_strcmp(c->type, sml_authBasic) == 0) {
+    if (bt_os_strcmp(c->type, "syncml:auth-basic") == 0) {
         c->out = 0;
         return 0;
     }
-    if (bt_os_strcmp(c->type, sml_authMd5) == 0 ||
-        bt_os_strcmp(c->type, sml_authMac) == 0) {
+    if (bt_os_strcmp(c->type, "syncml:auth-md5") == 0 ||
+        bt_os_strcmp(c->type, "syncml:auth-MAC") == 0) {
         struct sml_buf in, out;
         struct sml_b64 sv;
         unsigned short n;
@@ -151,7 +148,6 @@ int sml_EncodeCred(struct sml_cred *c)
     }
     return 0;
 }
-
 
 void byteReverse(unsigned char *buf, unsigned short longs) __asm__("FUN_080d7a60");
 void byteReverse(unsigned char *buf, unsigned short longs)
@@ -328,13 +324,11 @@ void sml_MD5Auth(struct sml_auth *a, char *dest)
 
     MD5Init(&ctx);
     MD5Update(&ctx, (unsigned char *)a->user, bt_os_strlen(a->user));
-    MD5Update(&ctx, (unsigned char *)sml_lit + 4, 1);
+    MD5Update(&ctx, (unsigned char *)":", 1);
     MD5Update(&ctx, (unsigned char *)a->pwd, bt_os_strlen(a->pwd));
     MD5Final(digest, &ctx);
     sml_b64Digest(dest, digest);
 }
-
-extern const char sml_colon[] __asm__("s_082e5f14");
 
 struct sml_cred2 {
     char *type;
@@ -371,7 +365,7 @@ static __inline__ int sml_SetMd5Cred(struct sml_cred2 *c, char *nonce, unsigned 
         MD5Init(&ctx);
         MD5Update(&ctx, (unsigned char *)c->data, bt_os_strlen(c->data));
     }
-    MD5Update(&ctx, (unsigned char *)sml_colon, 1);
+    MD5Update(&ctx, (unsigned char *)":", 1);
     MD5Update(&ctx, (unsigned char *)nonce, nlen);
     MD5Final(digest, &ctx);
     c->outlen = sml_b64Digest(c->out, digest);
@@ -388,7 +382,7 @@ int sml_SetCredData(struct sml_cred2 *c, char *nonce, unsigned short nlen)
 {
     int ret;
 
-    if (bt_os_strcmp(c->type, sml_authBasic) == 0) {
+    if (bt_os_strcmp(c->type, "syncml:auth-basic") == 0) {
         c->format = 0;
         if (c->pwd == 0) {
             ret = 18;
@@ -434,7 +428,7 @@ int sml_SetCredData(struct sml_cred2 *c, char *nonce, unsigned short nlen)
                 *(short **)&in.data = (short *)c->user;
                 in.pos = 0;
                 sml_b64Encode((struct sml_buf *)&out, (struct sml_buf *)&in, &sv, 0);
-                in.data = (unsigned char *)sml_colon;
+                in.data = (unsigned char *)":";
                 in.len = 1;
                 in.size = 1;
                 in.pos = 0;
@@ -450,8 +444,8 @@ int sml_SetCredData(struct sml_cred2 *c, char *nonce, unsigned short nlen)
             }
         }
         return ret;
-    } else if (bt_os_strcmp(c->type, sml_authMd5) == 0 ||
-               bt_os_strcmp(c->type, sml_authMac) == 0) {
+    } else if (bt_os_strcmp(c->type, "syncml:auth-md5") == 0 ||
+               bt_os_strcmp(c->type, "syncml:auth-MAC") == 0) {
         return sml_SetMd5Cred(c, nonce, nlen);
     } else {
         short dl;

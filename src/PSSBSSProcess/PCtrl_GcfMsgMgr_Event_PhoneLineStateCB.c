@@ -33,30 +33,16 @@ struct PCtrl_LineStateEvent {
     int lineInfo;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_MsgQueueTrySend(void *q, void *msg, int prio) __asm__("FUN_08048c78");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_MsgQueueTrySend(void *q, void *msg, int prio) __asm__("MsgQueue_TrySendMsg");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int PCtrl_BssSppConnectSCO_Call(struct PCtrl *pc, struct PCtrl_Inst *inst, int *ids) __asm__("FUN_08145d04");
 int PCtrl_BssSppDisconnectSCO_Call(struct PCtrl *pc, struct PCtrl_Inst *inst, int *ids) __asm__("FUN_08145e74");
 int PhoneCtrl_SendEvntHandsfree(struct PCtrl *pc, struct PCtrl_Inst *inst, int connected) __asm__("FUN_0814a71c");
 void PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(void *pEvt, int cmd) __asm__("FUN_08143b5c");
-
-extern const char msg_plsInst[] __asm__("s_0833a264");
-extern const char msg_plsServiceCfg[] __asm__("s_0833a2b4");
-extern const char msg_cnsInst[] __asm__("s_0833a314");
-extern const char msg_cnsMalloc[] __asm__("s_0833a358");
-extern const char msg_cnsSend[] __asm__("s_0833a3a8");
-extern const char msg_plsSppDisconnect[] __asm__("s_0833a3f8");
-extern const char msg_plsSppConnect[] __asm__("s_0833a44c");
-extern const char msg_plsHandsfree[] __asm__("s_0833a49c");
-extern const char msg_plsNotOpened[] __asm__("s_0833a4e8");
-extern const char msg_plsLineState[] __asm__("s_0833a530");
-extern const char msg_plsServiceType[] __asm__("s_0833a570");
-extern const char msg_plsAborted[] __asm__("s_0833a5bc");
-extern const char msg_plsDiscarded[] __asm__("s_0833a608");
 
 static int sPCtrl_CreateNewSCOMsgQueueData(struct PCtrl *pc, struct PCtrl_Inst *pInstData, int cmd)
 {
@@ -65,12 +51,13 @@ static int sPCtrl_CreateNewSCOMsgQueueData(struct PCtrl *pc, struct PCtrl_Inst *
     if (pc == 0)
         return 1;
     if (pInstData == 0) {
-        CDispatcher_SendError2Router(pc->owner, msg_cnsInst);
+        CDispatcher_SendError2Router(pc->owner, "sPCtrl_CreateNewSCOMsgQueueData(), invalid parameter \"pInstData\".");
         return 1;
     }
     m = internStarRec_PAL_malloc(sizeof(*m));
     if (m == 0) {
-        CDispatcher_SendError2Router(pc->owner, msg_cnsMalloc);
+        CDispatcher_SendError2Router(pc->owner,
+            "sPCtrl_CreateNewSCOMsgQueueData(), function call StarRec_PAL_malloc() failed.");
         return 1;
     }
     StarRec_PAL_memset(m, 0, sizeof(*m));
@@ -79,7 +66,8 @@ static int sPCtrl_CreateNewSCOMsgQueueData(struct PCtrl *pc, struct PCtrl_Inst *
     m->retries = 0;
     if (StarRec_PAL_MsgQueueTrySend(pc->scoQueue, m, 0) != 0) {
         internStarRec_PAL_free(m);
-        CDispatcher_SendError2Router(pc->owner, msg_cnsSend);
+        CDispatcher_SendError2Router(pc->owner,
+            "sPCtrl_CreateNewSCOMsgQueueData(), function call MsgQueue_TrySendMsg() failed.");
         return 1;
     }
     return 0;
@@ -94,14 +82,17 @@ void PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(void *pEvt, int cmd)
     if (e->owner != 0) {
         if (cmd == 1) {
             if (e->pInstData == 0)
-                CDispatcher_SendError2Router(e->owner->owner, msg_plsInst);
+                CDispatcher_SendError2Router(e->owner->owner,
+                    "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), invalid parameter \"pData->pInstData\".");
             else if (e->pInstData->pServiceCfg == 0)
-                CDispatcher_SendError2Router(e->owner->owner, msg_plsServiceCfg);
+                CDispatcher_SendError2Router(e->owner->owner,
+                    "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), invalid parameter \"pData->pInstData->pServiceCfg\".");
             else {
                 switch (*e->pInstData->pServiceCfg) {
                 case 1:
                     if (e->pInstData->opened == 0)
-                        CDispatcher_SendError2Router(e->owner->owner, msg_plsNotOpened);
+                        CDispatcher_SendError2Router(e->owner->owner,
+                            "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), phone instance not opened.");
                     else {
                         switch (e->lineState) {
                         case 0:
@@ -115,59 +106,71 @@ void PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(void *pEvt, int cmd)
                                 sPCtrl_CreateNewSCOMsgQueueData(e->owner, e->pInstData, 0);
                             break;
                         default:
-                            CDispatcher_SendError2Router(e->owner->owner, msg_plsLineState);
+                            CDispatcher_SendError2Router(e->owner->owner,
+                                "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), invalid line state.");
                             break;
                         }
                     }
                     break;
                 case 2:
                     if (e->pInstData->opened == 0)
-                        CDispatcher_SendError2Router(e->owner->owner, msg_plsNotOpened);
+                        CDispatcher_SendError2Router(e->owner->owner,
+                            "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), phone instance not opened.");
                     else {
                         switch (e->lineState) {
                         case 0:
                             if (e->pInstData->sppSco == -1) {
                                 if (PCtrl_BssSppDisconnectSCO_Call(e->owner, e->pInstData, e->pInstData->ids) != 0)
-                                    CDispatcher_SendError2Router(e->owner->owner, msg_plsSppDisconnect);
+                                    CDispatcher_SendError2Router(e->owner->owner,
+                                        "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), PCtrl_BssSppDisconnectSCO_Call() failed.");
                                 else {
                                     e->pInstData->sppSco = 0;
                                     if (PhoneCtrl_SendEvntHandsfree(e->owner, e->pInstData, 0) != 0)
-                                        CDispatcher_SendError2Router(e->owner->owner, msg_plsHandsfree);
+                                        CDispatcher_SendError2Router(e->owner->owner,
+                                            "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), PCtrl_SendEvntHandsfree() failed.");
                                 }
                             }
                             break;
                         case 1:
                             if (e->pInstData->sppSco == 0) {
                                 if (PCtrl_BssSppConnectSCO_Call(e->owner, e->pInstData, e->pInstData->ids) != 0)
-                                    CDispatcher_SendError2Router(e->owner->owner, msg_plsSppConnect);
+                                    CDispatcher_SendError2Router(e->owner->owner,
+                                        "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), PCtrl_BssSppConnectSCO_Call() failed.");
                                 else {
                                     e->pInstData->sppSco = -1;
                                     if (PhoneCtrl_SendEvntHandsfree(e->owner, e->pInstData, 1) != 0)
-                                        CDispatcher_SendError2Router(e->owner->owner, msg_plsHandsfree);
+                                        CDispatcher_SendError2Router(e->owner->owner,
+                                            "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), PCtrl_SendEvntHandsfree() failed.");
                                 }
                             }
                             break;
                         default:
-                            CDispatcher_SendError2Router(e->owner->owner, msg_plsLineState);
+                            CDispatcher_SendError2Router(e->owner->owner,
+                                "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), invalid line state.");
                             break;
                         }
                     }
                     break;
                 case 4:
                     if (e->pInstData->opened == 0)
-                        CDispatcher_SendError2Router(e->owner->owner, msg_plsNotOpened);
+                        CDispatcher_SendError2Router(e->owner->owner,
+                            "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), phone instance not opened.");
                     else if (e->lineState > 1)
-                        CDispatcher_SendError2Router(e->owner->owner, msg_plsLineState);
+                        CDispatcher_SendError2Router(e->owner->owner,
+                            "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), invalid line state.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(e->owner->owner, msg_plsServiceType);
+                    CDispatcher_SendError2Router(e->owner->owner,
+                        "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), invalid parameter service type.");
                     break;
                 }
             }
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(e->owner->owner, msg_plsAborted);
+            CDispatcher_SendInfo2Router(e->owner->owner,
+                "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), event PHONE_EV_LINESTATE aborted.");
         else
-            CDispatcher_SendInfo2Router(e->owner->owner, msg_plsDiscarded);
+            CDispatcher_SendInfo2Router(e->owner->owner,
+                "PCtrl_GcfMsgMgr_Event_PhoneLineStateCB(), event PHONE_EV_LINESTATE discarded.");
     }
     internStarRec_PAL_free(e);
 }

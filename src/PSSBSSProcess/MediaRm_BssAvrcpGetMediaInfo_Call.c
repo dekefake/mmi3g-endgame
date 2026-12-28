@@ -54,62 +54,26 @@ struct SysCallResp {
     char data[0x18];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int GCFStruct_AppendIdentListFV(void *list, const char *ident) __asm__("FUN_08047388");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetNextFV4Name(void *fields, const char *name, struct GCFNode **node) __asm__("FUN_08047660");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_malloc(unsigned int n) __asm__("FUN_08047b68");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int GCFStruct_AppendIdentListFV(void *list, const char *ident) __asm__("GCFStruct_AppendIdentListFV");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetNextFV4Name(void *fields, const char *name, struct GCFNode **node) __asm__("GCFStruct_GetNextFV4Name");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_malloc(unsigned int n) __asm__("internStarRec_PAL_malloc");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
 int MediaRm_GetBssAvrcpResultID(const char *s, int *out) __asm__("FUN_08231114");
 int MediaRm_GetBssAvrcpMediaAttrID(const char *s, unsigned int *out) __asm__("FUN_0823114c");
 int MediaRm_BssAvrcpGetMediaInfo_Call(struct MediaRm *m) __asm__("FUN_08230664");
 int sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(void *gcf, struct GetMediaInfo_req *req) __asm__("FUN_082307b0");
 int sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(void *gcf, struct GetMediaInfo_resp *resp) __asm__("FUN_08230924");
-
-extern const char str_getMediaInfo[] __asm__("s_0839a730");
-extern const char msg_initFailed[] __asm__("s_0839a748");
-extern const char msg_callFailed[] __asm__("s_0839a7a4");
-extern const char msg_timeout[] __asm__("s_0839a7f4");
-extern const char msg_sendFailed[] __asm__("s_0839a848");
-extern const char msg_composeBadGcf[] __asm__("s_0839a898");
-extern const char id_handle[] __asm__("s_0839a8f0");
-extern const char msg_handleFailed[] __asm__("s_0839a8f8");
-extern const char id_mediaAttribIdList[] __asm__("s_0839a950");
-extern const char msg_initListFailed[] __asm__("s_0839a964");
-extern const char id_attrTitle[] __asm__("s_0839a9c4");
-extern const char msg_attrTitleFailed[] __asm__("s_0839a9e0");
-extern const char id_attrArtist[] __asm__("s_0839aa54");
-extern const char msg_attrArtistFailed[] __asm__("s_0839aa70");
-extern const char id_attrAlbum[] __asm__("s_0839aae4");
-extern const char msg_attrAlbumFailed[] __asm__("s_0839ab00");
-extern const char id_attrTrack[] __asm__("s_0839ab74");
-extern const char msg_attrTrackFailed[] __asm__("s_0839ab90");
-extern const char id_attrNumTracks[] __asm__("s_0839ac04");
-extern const char msg_attrNumTracksFailed[] __asm__("s_0839ac24");
-extern const char id_attrGenre[] __asm__("s_0839ac9c");
-extern const char msg_attrGenreFailed[] __asm__("s_0839acb8");
-extern const char id_attrDuration[] __asm__("s_0839ad2c");
-extern const char msg_attrDurationFailed[] __asm__("s_0839ad4c");
-extern const char msg_appendFailed[] __asm__("s_0839adc4");
-extern const char id_result[] __asm__("s_0839a2a8");
-extern const char msg_decompBadGcf[] __asm__("s_0839ae14");
-extern const char msg_resultFailed[] __asm__("s_0839ae6c");
-extern const char msg_resultIdFailed[] __asm__("s_0839aed8");
-extern const char msg_attribListFailed[] __asm__("s_0839af40");
-extern const char id_mediaValueList[] __asm__("s_0839afb8");
-extern const char msg_valueListFailed[] __asm__("s_0839afc8");
-extern const char msg_attrIdFailed[] __asm__("s_0839b03c");
-extern const char msg_mallocFailed[] __asm__("s_0839b0a8");
-extern const char msg_illegalAttr[] __asm__("s_0839b0ec");
 
 int MediaRm_BssAvrcpGetMediaInfo_Call(struct MediaRm *m)
 {
@@ -142,18 +106,20 @@ int MediaRm_BssAvrcpGetMediaInfo_Call(struct MediaRm *m)
         }
         resp.owner = m->owner;
         resp.result = 1;
-        ret = SysCallMgr_InitSysCallRespData(&sc, m->router, str_getMediaInfo, &req,
+        ret = SysCallMgr_InitSysCallRespData(&sc, m->router, "BSS_AVRCP_GetMediaInfo", &req,
                                              sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc, &resp,
                                              sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc);
         if (ret != 0)
-            CDispatcher_SendError2Router(m->owner, msg_initFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "MediaRm_BssAvrcpGetMediaInfo_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
         else {
             ret = SysCallMgr_Send(m->sysCallMgr, &sc, 60);
             switch (ret) {
             case 0:
                 if (resp.result != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_callFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "MediaRm_BssAvrcpGetMediaInfo_Call(), system call BSS_AVRCP_GetMediaInfo failed.");
                 } else {
                     info->title = resp.title;
                     info->artist = resp.artist;
@@ -166,10 +132,12 @@ int MediaRm_BssAvrcpGetMediaInfo_Call(struct MediaRm *m)
                 }
                 break;
             case 4:
-                CDispatcher_SendError2Router(m->owner, msg_timeout);
+                CDispatcher_SendError2Router(m->owner,
+                    "MediaRm_BssAvrcpGetMediaInfo_Call(), system call BSS_AVRCP_GetMediaInfo timeout.");
                 break;
             default:
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "MediaRm_BssAvrcpGetMediaInfo_Call(), function call SysCallMgr_Send() failed.");
             }
         }
     }
@@ -187,44 +155,55 @@ int sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(void *gcf, struct GetMediaInf
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(req->owner, msg_composeBadGcf);
-    } else if (GCFStruct_AppendIntFV(gcf, id_handle, req->handle) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(), invalid Parameter \"pCallGCFStruct\".");
+    } else if (GCFStruct_AppendIntFV(gcf, "handle", req->handle) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_handleFailed);
-    } else if (GCFStruct_InitListFV(&list, id_mediaAttribIdList) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(), GCFStruct_AppendIntFV(handle) failed.");
+    } else if (GCFStruct_InitListFV(&list, "mediaAttribIdList") != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_initListFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(), function call GCFStruct_InitListFV() failed.");
     }
-    if (GCFStruct_AppendIdentListFV(list, id_attrTitle) != 0) {
+    if (GCFStruct_AppendIdentListFV(list, "BSS_AVRCP_MEDIA_ATTR_TITLE") != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_attrTitleFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(), GCFStruct_AppendIdentListFV(BSS_AVRCP_MEDIA_ATTR_TITLE) failed.");
     }
-    if (GCFStruct_AppendIdentListFV(list, id_attrArtist) != 0) {
+    if (GCFStruct_AppendIdentListFV(list, "BSS_AVRCP_MEDIA_ATTR_ARTIST") != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_attrArtistFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(), GCFStruct_AppendIdentListFV(BSS_AVRCP_MEDIA_ATTR_ARTIST) failed.");
     }
-    if (GCFStruct_AppendIdentListFV(list, id_attrAlbum) != 0) {
+    if (GCFStruct_AppendIdentListFV(list, "BSS_AVRCP_MEDIA_ATTR_ALBUM") != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_attrAlbumFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(), GCFStruct_AppendIdentListFV(BSS_AVRCP_MEDIA_ATTR_ALBUM) failed.");
     }
-    if (GCFStruct_AppendIdentListFV(list, id_attrTrack) != 0) {
+    if (GCFStruct_AppendIdentListFV(list, "BSS_AVRCP_MEDIA_ATTR_TRACK") != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_attrTrackFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(), GCFStruct_AppendIdentListFV(BSS_AVRCP_MEDIA_ATTR_TRACK) failed.");
     }
-    if (GCFStruct_AppendIdentListFV(list, id_attrNumTracks) != 0) {
+    if (GCFStruct_AppendIdentListFV(list, "BSS_AVRCP_MEDIA_ATTR_NUM_TRACKS") != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_attrNumTracksFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(), GCFStruct_AppendIdentListFV(BSS_AVRCP_MEDIA_ATTR_NUM_TRACKS) failed.");
     }
-    if (GCFStruct_AppendIdentListFV(list, id_attrGenre) != 0) {
+    if (GCFStruct_AppendIdentListFV(list, "BSS_AVRCP_MEDIA_ATTR_GENRE") != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_attrGenreFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(), GCFStruct_AppendIdentListFV(BSS_AVRCP_MEDIA_ATTR_GENRE) failed.");
     }
-    if (GCFStruct_AppendIdentListFV(list, id_attrDuration) != 0) {
+    if (GCFStruct_AppendIdentListFV(list, "BSS_AVRCP_MEDIA_ATTR_DURATION") != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_attrDurationFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(), GCFStruct_AppendIdentListFV(BSS_AVRCP_MEDIA_ATTR_DURATION) failed.");
     } else if (GCFStruct_AppendFV(gcf, list) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_appendFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_callDataCompFunc(), GCFStruct_AppendFV() failed.");
     }
     return ret;
 }
@@ -243,19 +222,24 @@ int sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(void *gcf, struct GetMediaI
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(resp->owner, msg_decompBadGcf);
-    } else if (GCFStruct_GetIdentifier(gcf, id_result, &ident) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(), function call GCFStruct_GetIdentifier(result) failed.");
     } else if (MediaRm_GetBssAvrcpResultID(ident, &resp->result) == 1) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultIdFailed);
-    } else if (GCFStruct_GetNextFV4Name(((struct GCFStruct *)gcf)->fields, id_mediaAttribIdList, &ids) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(), function call MediaRm_GetBssAvrcpResultID() failed.");
+    } else if (GCFStruct_GetNextFV4Name(((struct GCFStruct *)gcf)->fields, "mediaAttribIdList", &ids) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_attribListFailed);
-    } else if (GCFStruct_GetNextFV4Name(((struct GCFStruct *)gcf)->fields, id_mediaValueList, &values) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(), function call GCFStruct_GetNextFV4Name(mediaAttribIdList) failed.");
+    } else if (GCFStruct_GetNextFV4Name(((struct GCFStruct *)gcf)->fields, "mediaValueList", &values) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_valueListFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(), function call GCFStruct_GetNextFV4Name(mediaValueList) failed.");
     } else {
         struct GCFNode *id = (struct GCFNode *)ids->value;
         struct GCFNode *val = (struct GCFNode *)values->value;
@@ -264,14 +248,16 @@ int sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(void *gcf, struct GetMediaI
             value = val->value;
             if (MediaRm_GetBssAvrcpMediaAttrID(id->value, &attr) == 1) {
                 ret = 1;
-                CDispatcher_SendError2Router(resp->owner, msg_attrIdFailed);
+                CDispatcher_SendError2Router(resp->owner,
+                    "sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(), function call MediaRm_GetBssAvrcpMediaAttrID() failed.");
             } else
                 switch (attr) {
                 case 0:
                     resp->title = s = internStarRec_PAL_malloc(StarRec_PAL_strlen(value) + 1);
                     if (s == 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(resp->owner, msg_mallocFailed);
+                        CDispatcher_SendError2Router(resp->owner,
+                            "sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(), malloc failed.");
                     } else
                         StarRec_PAL_strcpy(s, value);
                     break;
@@ -279,7 +265,8 @@ int sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(void *gcf, struct GetMediaI
                     resp->artist = s = internStarRec_PAL_malloc(StarRec_PAL_strlen(value) + 1);
                     if (s == 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(resp->owner, msg_mallocFailed);
+                        CDispatcher_SendError2Router(resp->owner,
+                            "sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(), malloc failed.");
                     } else
                         StarRec_PAL_strcpy(s, value);
                     break;
@@ -287,7 +274,8 @@ int sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(void *gcf, struct GetMediaI
                     resp->album = s = internStarRec_PAL_malloc(StarRec_PAL_strlen(value) + 1);
                     if (s == 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(resp->owner, msg_mallocFailed);
+                        CDispatcher_SendError2Router(resp->owner,
+                            "sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(), malloc failed.");
                     } else
                         StarRec_PAL_strcpy(s, value);
                     break;
@@ -295,7 +283,8 @@ int sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(void *gcf, struct GetMediaI
                     resp->genre = s = internStarRec_PAL_malloc(StarRec_PAL_strlen(value) + 1);
                     if (s == 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(resp->owner, msg_mallocFailed);
+                        CDispatcher_SendError2Router(resp->owner,
+                            "sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(), malloc failed.");
                     } else
                         StarRec_PAL_strcpy(s, value);
                     break;
@@ -310,7 +299,8 @@ int sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(void *gcf, struct GetMediaI
                     break;
                 default:
                     ret = 1;
-                    CDispatcher_SendError2Router(resp->owner, msg_illegalAttr);
+                    CDispatcher_SendError2Router(resp->owner,
+                        "sMediaRm_BssAvrcpGetMediaInfo_respDataDecompFunc(), illegal attribute.");
                 }
             id = id->next;
             val = val->next;

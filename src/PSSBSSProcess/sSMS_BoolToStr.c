@@ -1,7 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-extern const char sms_str0[] __asm__("d_082a6550");
 
 int sSMS_BoolToStr(unsigned int v, const char **out) __asm__("FUN_08090f94");
+
+const char sms_str0[] __asm__("d_082a6550") = "0";
 
 int sSMS_BoolToStr(unsigned int v, const char **out)
 {
@@ -12,7 +13,7 @@ int sSMS_BoolToStr(unsigned int v, const char **out)
         *out = sms_str0;
         break;
     case 1:
-        *out = sms_str0 + 4;
+        *out = "1";
         break;
     case 2:
         *out = 0;

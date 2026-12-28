@@ -8,60 +8,54 @@ struct DD {
     char router[1];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("FUN_08046fb4");
-int GCFStruct_CreateCallHeader(const char *router, const char *name, int callId, void **gcf) __asm__("FUN_0804752c");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("SysCallMgr_GetNextCallId");
+int GCFStruct_CreateCallHeader(const char *router, const char *name, int callId, void **gcf) __asm__("SysCallMgr_CreateCallHeader");
 int PbType_toStr(int storage, const char **out) __asm__("FUN_08089bc4");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-
-extern const char d_0829dfba[] __asm__("d_0829dfba");
-extern const char str_sysCall[] __asm__("s_0829e03c");
-extern const char msg_tooLong[] __asm__("s_0829e050");
-extern const char msg_callIdFailed[] __asm__("s_0829e0b0");
-extern const char msg_headerFailed[] __asm__("s_0829e104");
-extern const char msg_typeFailed[] __asm__("s_0829e15c");
-extern const char id_phonebook[] __asm__("s_0829e1a8");
-extern const char msg_appendFailed[] __asm__("s_0829e1b4");
-extern const char msg_sendFailed[] __asm__("s_0829e20c");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
 
 int DD_PhoneDownloadDeviceData_Call(struct DD *m, int storage) __asm__("FUN_0808b7a8");
 
 int DD_PhoneDownloadDeviceData_Call(struct DD *m, int storage)
 {
-    char name[128];
     void *gcf = 0;
     int callId = 0;
     const char *str;
     int ret = 1;
 
-    name[0] = d_0829dfba[2];
-    memset(name + 1, 0, sizeof(name) - 1);
+    char name[128] = "";
     str = 0;
     if (m != 0) {
-        if (StarRec_PAL_strlen(m->prefix) + StarRec_PAL_strlen(str_sysCall) > 127)
-            CDispatcher_SendError2Router(m->owner, msg_tooLong);
+        if (StarRec_PAL_strlen(m->prefix) + StarRec_PAL_strlen("_DownloadPhonebook") > 127)
+            CDispatcher_SendError2Router(m->owner,
+                "DD_PhoneDownloadDeviceData_Call(), system call name for <phone>__DownloadPhonebook too long.");
         else if (SysCallMgr_GetNextCallId(m->sysCallMgr, &callId) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_callIdFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "DD_PhoneDownloadDeviceData_Call(), function call SysCallMgr_GetNextCallId() failed.");
         else {
             StarRec_PAL_strcpy(name, m->prefix);
-            StarRec_PAL_strcat(name, str_sysCall);
+            StarRec_PAL_strcat(name, "_DownloadPhonebook");
             if (GCFStruct_CreateCallHeader(m->router, name, callId, &gcf) != 0)
-                CDispatcher_SendError2Router(m->owner, msg_headerFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_PhoneDownloadDeviceData_Call(), function call GCFStruct_CreateCallHeader() failed.");
             else if (PbType_toStr(storage, &str) != 0) {
                 GCFStruct_FreeGCFStruct(gcf);
-                CDispatcher_SendError2Router(m->owner, msg_typeFailed);
-            } else if (GCFStruct_AppendIdentFV(gcf, id_phonebook, *&str) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "DeviceData_PhoneDownloadPhonebook_Call(), DD_PhoneBookTypeString() failed.");
+            } else if (GCFStruct_AppendIdentFV(gcf, "phonebook", *&str) != 0) {
                 GCFStruct_FreeGCFStruct(gcf);
-                CDispatcher_SendError2Router(m->owner, msg_appendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "DeviceData_PhoneDownloadPhonebook_Call(), GCFStruct_AppendIdentFV(phonebook) failed.");
             } else if (CDispatcher_SendGCFStruct2Router(m->owner, gcf) != 0) {
                 GCFStruct_FreeGCFStruct(gcf);
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "DeviceData_PhoneDownloadPhonebook_Call(), send GCF message to router failed.");
             } else
                 ret = 0;
         }

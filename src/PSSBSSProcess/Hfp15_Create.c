@@ -70,10 +70,8 @@ struct Hfp15 {
 
 typedef void (*GPhoneIndCb)(void);
 
-extern char s_model[] __asm__("s_083586a8");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 int GPhoneJob_QueryState(void *j, int *state) __asm__("FUN_0816740c");
 int GPhoneJob_SetState(void *j, int state) __asm__("FUN_08167426");
 int GPhoneTask_Init(struct GPhoneTaskList *l, struct GPhoneTask *tasks, int count,
@@ -177,7 +175,7 @@ int Hfp15_Create(struct Hfp15 *d, struct GPhoneSrv *srv, struct Hfp15Cfg *cfg)
         GPhoneInd_SetCallback(h->ind, 3, FUN_0818b4a0);
         GPhoneInd_SetCallback(h->ind, 10, FUN_0818b528);
         GPhoneInd_SetCallback(h->ind, 1, FUN_0818b44c);
-        if (GPhoneSrv_SetNumber(h->srv, s_model, 3, 3, 14) != 0)
+        if (GPhoneSrv_SetNumber(h->srv, "P001:SEZ600", 3, 3, 14) != 0)
             ret = -517;
         h->open = 1;
         feat = GPhoneSrv_GetType(h->srv)->f10

@@ -2,7 +2,7 @@
 #include "btvnd.h"
 
 extern unsigned char btvnd_cmd[] __asm__("d_083d3628");
-extern unsigned char btvnd_baudSel __asm__("d_083d3633");
+unsigned char btvnd_baudSel __asm__("d_083d3633");
 
 int bt_coreQueue(unsigned short op, unsigned char f, void *m, int now) __asm__("FUN_081ea4c4");
 int btvnd_setBaud4(unsigned short baud) __asm__("FUN_082133f4");

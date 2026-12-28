@@ -25,11 +25,8 @@ struct dss_open {
     struct dss_drv *ctx;
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 
-extern const char dss_pathIrmc[] __asm__("s_082dda84");
-extern const char dss_pathFbus[] __asm__("s_082dda94");
-extern const char dss_pathFbusl2c[] __asm__("s_082ddaa8");
 extern char dss_io[] __asm__("d_083d4df8");
 
 void *_dss_io_open(const char *path, struct dss_open *o) __asm__("FUN_080bd0e0");
@@ -40,8 +37,8 @@ void *_dss_io_open(const char *path, struct dss_open *o)
 
     if (path != 0)
     if (o != 0)
-    if (StarRec_PAL_strcmp(path, dss_pathIrmc) != 0) {
-        if (StarRec_PAL_strcmp(path, dss_pathFbus) == 0) {
+    if (StarRec_PAL_strcmp(path, "/dev/bt/irmc") != 0) {
+        if (StarRec_PAL_strcmp(path, "/dev/bt/fbus/dev0") == 0) {
             if (o->drv != 0 && o->ctx != 0) {
                 if (o->ctx->owner != 0)
                     s = o->ctx->owner->srv;
@@ -52,7 +49,7 @@ void *_dss_io_open(const char *path, struct dss_open *o)
                     s->l2cCtx = 0;
                 }
             }
-        } else if (StarRec_PAL_strcmp(path, dss_pathFbusl2c) == 0) {
+        } else if (StarRec_PAL_strcmp(path, "/dev/bt/fbusl2c/dev0") == 0) {
             if (o->drv != 0 && o->ctx != 0) {
                 if (o->ctx->owner != 0)
                     s = o->ctx->owner->srv;

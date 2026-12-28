@@ -27,17 +27,10 @@ struct VCardDyn_evnt {
     struct VCardDyn *vc;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sVCardDyn_ParserDeInit(struct VCardDyn *vc) __asm__("FUN_0809bb4c");
-
-extern const char msg_notOpen[] __asm__("s_082b4cfc");
-extern const char msg_stats[] __asm__("s_082b4b54");
-extern const char msg_deinit[] __asm__("s_082b4bac");
-extern const char msg_state[] __asm__("s_082b4d6c");
-extern const char msg_aborted[] __asm__("s_082b4da8");
-extern const char msg_discarded[] __asm__("s_082b4e08");
 
 void VCardDyn_GcfMsgMgr_Event_BssOppServerPushAbortedCB(void *arg, int status) __asm__("FUN_0809bcd0");
 
@@ -55,7 +48,8 @@ static void sVCardDyn_BssOppServerPushAbortedEvent(struct VCardDyn *vc)
                 state = 0;
             else {
                 if (vc->parser->GetStatistics(vc->parser->obj, &st) != 0)
-                    CDispatcher_SendError2Router(vc->owner, msg_stats);
+                    CDispatcher_SendError2Router(vc->owner,
+                        "sVCardDyn_BssOppServerPushStartEvent(), error returned by PDIParser_GetStatistics().");
                 else
                     vc->received += st.count;
                 state = 2;
@@ -69,7 +63,8 @@ static void sVCardDyn_BssOppServerPushAbortedEvent(struct VCardDyn *vc)
                 state = 0;
             else {
                 if (sVCardDyn_ParserDeInit(vc) != 1)
-                    CDispatcher_SendError2Router(vc->owner, msg_deinit);
+                    CDispatcher_SendError2Router(vc->owner,
+                        "sVCardDyn_BssOppServerPushStartEvent(), error returned by sVCardDyn_ParserDeInit.");
                 else
                     vc->flags &= ~0x200;
                 state = 0;
@@ -77,7 +72,7 @@ static void sVCardDyn_BssOppServerPushAbortedEvent(struct VCardDyn *vc)
             break;
         }
         default:
-            CDispatcher_SendError2Router(vc->owner, msg_state);
+            CDispatcher_SendError2Router(vc->owner, "sVCardDyn_BssOppServerPushAbortedEvent(), invalid state.");
             state = 0;
             break;
         }
@@ -93,13 +88,16 @@ void VCardDyn_GcfMsgMgr_Event_BssOppServerPushAbortedCB(void *arg, int status)
     if (d->vc != 0) {
         if (status == 1) {
             if (!(d->vc->flags & 1))
-                CDispatcher_SendError2Router(d->vc->owner, msg_notOpen);
+                CDispatcher_SendError2Router(d->vc->owner,
+                    "VCardDyn_GcfMsgMgr_Event_BssOppServerPushAbortedCB(), vCardDyn service component is not opened, ignore event.");
             else
                 sVCardDyn_BssOppServerPushAbortedEvent(d->vc);
         } else if (status == 2)
-            CDispatcher_SendInfo2Router(d->vc->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(d->vc->owner,
+                "VCardDyn_GcfMsgMgr_Event_BssOppServerPushAbortedCB(), event BSS_OPPSERVER_PUSH_DATA aborted.");
         else
-            CDispatcher_SendInfo2Router(d->vc->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(d->vc->owner,
+                "VCardDyn_GcfMsgMgr_Event_BssOppServerPushAbortedCB(), event BSS_OPPSERVER_PUSH_DATA discarded.");
     }
     internStarRec_PAL_free(d);
 }

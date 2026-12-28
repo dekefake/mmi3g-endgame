@@ -12,18 +12,35 @@ struct DialUpCall {
     int (*cb)(struct DialUp *d, void *req);
 };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 int DialUp_ProcListCreate(void **list) __asm__("FUN_08161c7c");
-int GCFMsgMgr_Init(void **m, int n, const char *name, int prio) __asm__("FUN_08047350");
+int GCFMsgMgr_Init(void **m, int n, const char *name, int prio) __asm__("GCFMsgMgr_Init");
 int DialUp_ProcListDestroy(void **list) __asm__("FUN_08161ca8");
-int GCFMsgMgr_DeInit(void **m) __asm__("FUN_08046d68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFMsgMgr_DeInit(void **m) __asm__("GCFMsgMgr_DeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int CDispatcher_AddCallMsgListener(void *owner, void *dispatcher, const char *msg, const char *a, const char *b,
-                                   int (*cb)(struct DialUp *d, void *req), void *ctx) __asm__("FUN_080481c0");
+                                   int (*cb)(struct DialUp *d, void *req), void *ctx) __asm__("CDispatcher_AddCallMsgListener");
 int DialUp_Init(struct DialUp **pp, void *owner, void *cfg, void **dispatcher) __asm__("FUN_0816144c");
 
-extern const char str_msgMgrThread[] __asm__("s_08351b5c");
-extern const struct DialUpCall dialup_calls[] __asm__("d_08351b73+1");
+void sDialUp_OpenCSDConnection() __asm__("FUN_08160e34");
+void sDialUp_OpenGPRSConnection() __asm__("FUN_08160f8c");
+void sDialUp_CloseConnection() __asm__("FUN_081610e4");
+void sDialUp_GetGPRSContext() __asm__("FUN_081613a8");
+
+const struct DialUpCall dialup_calls[] __asm__("d_08351b74") = {
+    { "DialUp_OpenCSDConnection", "device:STRING, number:STRING, username:STRING, password:STRING",
+        "result:[DIALUP_RESULT_OK,DIALUP_RESULT_TIMEOUT,DIALUP_RESULT_CONNECTION_FAILED,DIALUP_RESULT_NO_CONNECTION,DIALUP_RESULT_CONNECTION_ALREADY_ACTIVE,DIALUP_RESULT_SYSTEM_ERROR]",
+        sDialUp_OpenCSDConnection },
+    { "DialUp_OpenGPRSConnection", "device:STRING, apn:STRING, username:STRING, password:STRING",
+        "result:[DIALUP_RESULT_OK,DIALUP_RESULT_TIMEOUT,DIALUP_RESULT_CONNECTION_FAILED,DIALUP_RESULT_NO_CONNECTION,DIALUP_RESULT_CONNECTION_ALREADY_ACTIVE,DIALUP_RESULT_SYSTEM_ERROR]",
+        sDialUp_OpenGPRSConnection },
+    { "DialUp_CloseConnection", "device:STRING",
+        "result:[DIALUP_RESULT_OK,DIALUP_RESULT_TIMEOUT,DIALUP_RESULT_CONNECTION_FAILED,DIALUP_RESULT_NO_CONNECTION,DIALUP_RESULT_CONNECTION_ALREADY_ACTIVE,DIALUP_RESULT_SYSTEM_ERROR]",
+        sDialUp_CloseConnection },
+    { "DialUp_GetGPRSContext", "device:STRING",
+        "cid:LIST (1) OF INT, pdp_type:LIST (1) OF STRING, apn:LIST (1) OF STRING, pdp_addr:LIST (1) OF STRING, d_comp:LIST (1) OF INT, h_comp:LIST (1) OF INT, result:[DIALUP_RESULT_OK,DIALUP_RESULT_TIMEOUT,DIALUP_RESULT_CONNECTION_FAILED,DIALUP_RESULT_NO_CONNECTION,DIALUP_RESULT_CONNECTION_ALREADY_ACTIVE,DIALUP_RESULT_SYSTEM_ERROR]",
+        sDialUp_GetGPRSContext },
+};
 
 int DialUp_Init(struct DialUp **pp, void *owner, void *cfg, void **dispatcher)
 {
@@ -42,7 +59,7 @@ int DialUp_Init(struct DialUp **pp, void *owner, void *cfg, void **dispatcher)
         internStarRec_PAL_free(d);
         return 1;
     }
-    if (GCFMsgMgr_Init(&d->msgMgr, 10, str_msgMgrThread, 3) != 0) {
+    if (GCFMsgMgr_Init(&d->msgMgr, 10, "DialUp_GCFMsgMgrThread", 3) != 0) {
         DialUp_ProcListDestroy(&d->procList);
         internStarRec_PAL_free(d);
         return 1;

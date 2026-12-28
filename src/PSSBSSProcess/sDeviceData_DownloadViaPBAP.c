@@ -32,14 +32,14 @@ struct DdMsg {
 };
 
 void *memset(void *d, int c, unsigned n);
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-int StarRec_PAL_MsgQueueReceive(void *q, struct DdMsg **msg) __asm__("FUN_08047adc");
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+int StarRec_PAL_MsgQueueReceive(void *q, struct DdMsg **msg) __asm__("MsgQueue_ReceiveMsg");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
 int DeviceData_GetControlMode(struct DD *m) __asm__("FUN_0807ba30");
 int sDeviceData_DeleteMsgQueueData(struct DD *m, struct DdMsg **pp) __asm__("FUN_0807b8e4");
 int sDeviceData_ClearMsgQueue(struct DD *m) __asm__("FUN_0807b964");
@@ -61,27 +61,6 @@ int DeviceData_FromPhoneResult(int r) __asm__("FUN_08089c34");
 int DeviceData_DAReadPhoneBook_AsyncCall(struct DD *m, int type) __asm__("FUN_0808bb08");
 int DeviceData_InsertExtendedData(struct DD *m, void *entry, int type, int phone, int *inserted)
     __asm__("FUN_0808fe34");
-
-extern const char str_servicePbap[] __asm__("s_082889b8");
-extern const char msg_break[] __asm__("s_0828e7a4");
-extern const char msg_try21[] __asm__("s_0828e7dc");
-extern const char msg_try[] __asm__("s_0828e814");
-extern const char msg_unsupported[] __asm__("s_0828e848");
-extern const char msg_pbapOpenFailed[] __asm__("s_0828e8a4");
-extern const char msg_authFailed[] __asm__("s_0828e8f0");
-extern const char msg_connectFailed[] __asm__("s_0828e958");
-extern const char msg_setEventDestFailed[] __asm__("s_0828e9b4");
-extern const char str_format21[] __asm__("s_0828ea0c");
-extern const char str_format30[] __asm__("s_0828ea1c");
-extern const char str_bssPbap[] __asm__("s_0828ea2c");
-extern const char msg_daOpenFailed[] __asm__("s_0828ea38");
-extern const char msg_selectModelFailed[] __asm__("s_0828ea88");
-extern const char msg_readPhoneBookFailed[] __asm__("s_0828ead8");
-extern const char msg_getStatusFailed[] __asm__("s_0828eb30");
-extern const char fmt_timeoutIn[] __asm__("s_0828eb7c");
-extern const char msg_timeout[] __asm__("s_0828eba0");
-extern const char msg_receiveFailed[] __asm__("s_0828ebd8");
-extern const char msg_invalidEntry[] __asm__("s_0828ec24");
 
 int sDeviceData_DownloadViaPBAP(struct DD *m, int version, int type, int phone) __asm__("FUN_08080e18");
 
@@ -138,14 +117,14 @@ int sDeviceData_DownloadViaPBAP(struct DD *const m, const int version, const int
                 if (DeviceData_GetBreakDownload(m) == 1) {
                     ret = 6;
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_break);
+                    CDispatcher_SendError2Router(m->owner, "sDeviceData_DownloadViaPBAP(), break download signaled.");
                 }
                 switch (state) {
                 case 1:
                     if (version == 7)
-                        CDispatcher_SendInfo2Router(m->owner, msg_try21);
+                        CDispatcher_SendInfo2Router(m->owner, "Device Data Download: try to download via PBAP_21...");
                     else
-                        CDispatcher_SendInfo2Router(m->owner, msg_try);
+                        CDispatcher_SendInfo2Router(m->owner, "Device Data Download: try to download via PBAP...");
                     state = 2;
                     m->pbapHandle = -1;
                     break;
@@ -159,7 +138,8 @@ int sDeviceData_DownloadViaPBAP(struct DD *const m, const int version, const int
                 case 3:
                     state = 4;
                     if (m->pbap.storage[type] == 0) {
-                        CDispatcher_SendInfo2Router(m->owner, msg_unsupported);
+                        CDispatcher_SendInfo2Router(m->owner,
+                            "sDeviceData_DownloadViaPBAP(), PBAP download of current storage is unsupported/blacklisted");
                         state = 0;
                         ret = 2;
                     }
@@ -167,7 +147,8 @@ int sDeviceData_DownloadViaPBAP(struct DD *const m, const int version, const int
                 case 4:
                     if (DD_BssPbapOpen_Call(m, &m->pbapHandle) != 0) {
                         state = 0;
-                        CDispatcher_SendError2Router(m->owner, msg_pbapOpenFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DownloadViaPBAP(), function call DD_BssPbapOpen_Call() failed.");
                     } else {
                         pbapOpened = -1;
                         state = 5;
@@ -187,12 +168,14 @@ int sDeviceData_DownloadViaPBAP(struct DD *const m, const int version, const int
                     case 9:
                         ret = 9;
                         state = 17;
-                        CDispatcher_SendInfo2Router(m->owner, msg_authFailed);
+                        CDispatcher_SendInfo2Router(m->owner,
+                            "sDeviceData_DownloadViaPBAP(), function call DD_BssPbapConnect_Call() failed: authentication failed.");
                         break;
                     default:
                         ret = 3;
                         state = 17;
-                        CDispatcher_SendInfo2Router(m->owner, msg_connectFailed);
+                        CDispatcher_SendInfo2Router(m->owner,
+                            "sDeviceData_DownloadViaPBAP(), function call DD_BssPbapConnect_Call() failed: any error.");
                         break;
                     }
                     break;
@@ -200,14 +183,16 @@ int sDeviceData_DownloadViaPBAP(struct DD *const m, const int version, const int
                     state = 7;
                     if (DD_DASetEventDestination_Call(m) != 0) {
                         state = 17;
-                        CDispatcher_SendError2Router(m->owner, msg_setEventDestFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DownloadViaPBAP(), function call DD_DASetEventDestination_Call() failed.");
                     }
                     break;
                 case 7:
-                    if (DD_DAOpen_Call(m, str_bssPbap, m->pbapHandle, str_servicePbap,
-                            version == 7 ? str_format21 : str_format30) != 0) {
+                    if (DD_DAOpen_Call(m, "BSS_PBAP", m->pbapHandle, "DA_BTSERVICE_PBAP",
+                            version == 7 ? "PBAP_FORMAT_21" : "PBAP_FORMAT_30") != 0) {
                         state = 17;
-                        CDispatcher_SendError2Router(m->owner, msg_daOpenFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DownloadViaPBAP(), function call DD_DataAccessOpen_Call() failed.");
                     } else
                         state = 8;
                     break;
@@ -216,13 +201,15 @@ int sDeviceData_DownloadViaPBAP(struct DD *const m, const int version, const int
                     if (DD_DASelectModel_Call(m, m->phoneModelData) != 0) {
                         ret = 3;
                         state = 17;
-                        CDispatcher_SendError2Router(m->owner, msg_selectModelFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DownloadViaPBAP(), function call DD_DASelectModel_Call() failed.");
                     }
                     break;
                 case 9:
                     if (DeviceData_DAReadPhoneBook_AsyncCall(m, type) != 0) {
                         state = 17;
-                        CDispatcher_SendError2Router(m->owner, msg_readPhoneBookFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DownloadViaPBAP(), function call DeviceData_DAReadPhoneBook_Call() failed.");
                     } else {
                         reading = -1;
                         state = 10;
@@ -235,7 +222,8 @@ int sDeviceData_DownloadViaPBAP(struct DD *const m, const int version, const int
                 case 12:
                     if (MsgQueue_GetStatus(m->msgQueue, &st) != 0) {
                         state = 17;
-                        CDispatcher_SendError2Router(m->owner, msg_getStatusFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DownloadViaPBAP(), function call MsgQueue_GetStatus() failed.");
                     } else {
                         state = 13;
                         if (st.count > 0) {
@@ -249,12 +237,12 @@ int sDeviceData_DownloadViaPBAP(struct DD *const m, const int version, const int
                     StarRec_PAL_msleep(200);
                     if (--timeout != 0) {
                         if (timeout * 200 % 1000 == 0) {
-                            StarRec_PAL_sprintf(text, fmt_timeoutIn, timeout * 200 / 1000);
+                            StarRec_PAL_sprintf(text, "PBAP download timeout in %u sec.", timeout * 200 / 1000);
                             CDispatcher_SendInfo2Router(m->owner, text);
                         }
                         state = 12;
                     } else {
-                        CDispatcher_SendError2Router(m->owner, msg_timeout);
+                        CDispatcher_SendError2Router(m->owner, "sDeviceData_DownloadViaPBAP(), PBAP download timeout.");
                         state = 17;
                         ret = 11;
                     }
@@ -263,10 +251,12 @@ int sDeviceData_DownloadViaPBAP(struct DD *const m, const int version, const int
                     sDeviceData_DeleteMsgQueueData(m, &msg);
                     if (StarRec_PAL_MsgQueueReceive(m->msgQueue, &msg) != 0) {
                         state = 17;
-                        CDispatcher_SendError2Router(m->owner, msg_receiveFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DownloadViaPBAP(), function call MsgQueue_ReceiveMsg() failed.");
                     } else if (msg == 0) {
                         state = 17;
-                        CDispatcher_SendError2Router(m->owner, msg_invalidEntry);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DownloadViaPBAP(), invalid message queue entry.");
                     } else {
                         switch (msg->type) {
                         case 1:
@@ -296,7 +286,8 @@ int sDeviceData_DownloadViaPBAP(struct DD *const m, const int version, const int
                 case 15:
                     if (msg == 0) {
                         state = 17;
-                        CDispatcher_SendError2Router(m->owner, msg_invalidEntry);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DownloadViaPBAP(), invalid message queue entry.");
                     } else {
                         switch ((unsigned int)DeviceData_InsertExtendedData(m, &msg->result, type, phone, &inserted)) {
                         case 1:

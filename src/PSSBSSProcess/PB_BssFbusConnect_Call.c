@@ -16,20 +16,14 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sPB_BssFbusConnect_callDataComposeFunc(void *gcf, void *req) __asm__("FUN_0805af10");
 int sPB_BssFbusConnect_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_0805af6c");
 int PB_BssFbusConnect_Call(struct PB *p, int handle, const char *address) __asm__("FUN_0805ae38");
-
-extern const char msg_badAddress[] __asm__("s_08255394");
-extern const char str_connect[] __asm__("s_082553cc");
-extern const char msg_initFailed[] __asm__("s_082553e0");
-extern const char msg_timeout[] __asm__("s_08255434");
-extern const char msg_sendFailed[] __asm__("s_08255474");
 
 int PB_BssFbusConnect_Call(struct PB *p, int handle, const char *address)
 {
@@ -40,15 +34,16 @@ int PB_BssFbusConnect_Call(struct PB *p, int handle, const char *address)
 
     if (p != 0) {
         if (address == 0)
-            CDispatcher_SendError2Router(p->owner, msg_badAddress);
+            CDispatcher_SendError2Router(p->owner, "PB_BssFbusConnect_Call(), invalid parameter \"pAddress\".");
         else {
             resp = 2;
             req.handle = handle;
             req.address = address;
-            if (SysCallMgr_InitSysCallRespData(&sc, p->router, str_connect, &req,
+            if (SysCallMgr_InitSysCallRespData(&sc, p->router, "BSS_FBUS_Connect", &req,
                                                sPB_BssFbusConnect_callDataComposeFunc, &resp,
                                                sPB_BssFbusConnect_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(p->owner, msg_initFailed);
+                CDispatcher_SendError2Router(p->owner,
+                    "PB_BssFbusConnect_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 switch (SysCallMgr_Send(p->sysCallMgr, &sc, 120)) {
                 case 0:
@@ -56,10 +51,12 @@ int PB_BssFbusConnect_Call(struct PB *p, int handle, const char *address)
                         ret = 0;
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(p->owner, msg_timeout);
+                    CDispatcher_SendError2Router(p->owner,
+                        "PB_BssFbusConnect_Call(), system call BSS_FBUS_Connect timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(p->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(p->owner,
+                        "PB_BssFbusConnect_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

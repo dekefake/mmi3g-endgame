@@ -7,6 +7,14 @@ char *bt_addr2str(const void *addr, char *buf) __asm__("FUN_081e98cc");
 
 int btmgr_readLocalAddr(char *buf) __asm__("FUN_08202658");
 
+int btlink_arg __asm__("d_083b8668");
+
+struct btlink_chan btlink_chans[2] __asm__("d_083b866c");
+
+struct btlink_entry btlink_entries[2] __asm__("d_083b86e4");
+
+struct btlink_listener btlink_listeners[2] __asm__("d_083b86fc");
+
 int btmgr_readLocalAddr(char *buf)
 {
     int ret = 0;

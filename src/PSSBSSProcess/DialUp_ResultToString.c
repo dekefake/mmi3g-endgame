@@ -6,7 +6,14 @@ struct DialUpEnum {
 
 const char *DialUp_ResultToString(int value) __asm__("FUN_08160c58");
 
-extern const struct DialUpEnum dialup_results[] __asm__("d_08351b73+65");
+const struct DialUpEnum dialup_results[] __asm__("d_08351bb4") = {
+    { "DIALUP_RESULT_OK" },
+    { "DIALUP_RESULT_TIMEOUT", 1 },
+    { "DIALUP_RESULT_CONNECTION_FAILED", 2 },
+    { "DIALUP_RESULT_NO_CONNECTION", 3 },
+    { "DIALUP_RESULT_CONNECTION_ALREADY_ACTIVE", 4 },
+    { "DIALUP_RESULT_SYSTEM_ERROR", 5 },
+};
 
 const char *DialUp_ResultToString(int value)
 {

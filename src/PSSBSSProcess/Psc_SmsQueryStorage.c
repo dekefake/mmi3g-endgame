@@ -19,9 +19,7 @@ struct Psc {
     char cmd[0x1108 - 0x3ac];
 };
 
-extern const char s_cpms_query[] __asm__("s_08357990");
-
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneTask_Add(void *l, void *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
 
 int Psc_SmsQueryStorage(struct Psc *d, void (*cb)(void *d, unsigned int status)) __asm__("FUN_081819dc");
@@ -33,7 +31,7 @@ int Psc_SmsQueryStorage(struct Psc *d, void (*cb)(void *d, unsigned int status))
 
     if (d->job.list == 0) {
         cmd = d->cmd;
-        StarRec_PAL_sprintf(cmd, s_cpms_query);
+        StarRec_PAL_sprintf(cmd, "AT+CPMS?\r");
         d->job.cmd = cmd;
         d->job.cb = cb;
         if (GPhoneTask_Add(d->tasks, &d->job, 10, 0, 5000) != 0)

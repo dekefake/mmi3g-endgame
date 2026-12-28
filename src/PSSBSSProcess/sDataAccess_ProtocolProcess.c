@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int Protocol_process(void *protocol) __asm__("FUN_080ae818");
-
-extern const char msg_processFailed[] __asm__("s_08265f0c");
 
 struct DA_readState {
     int open;
@@ -41,7 +39,8 @@ int sDataAccess_ProtocolProcess(struct DataAccess *self)
         if (r->done == 1) {
             if (Protocol_process(self->protocol) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(self->owner, msg_processFailed);
+                CDispatcher_SendError2Router(self->owner,
+                    "sDataAccess_ProtocolProcess(): function call Protocol_process() failed.");
             }
         }
     }

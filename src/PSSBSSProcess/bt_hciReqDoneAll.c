@@ -12,7 +12,7 @@ struct bt_hciReq {
 
 struct dl *bt_hciReqFind(struct bt_hciReq *r, struct dl *list) __asm__("FUN_081ec3c4");
 void bt_hciKick(void) __asm__("FUN_081ebc34");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 
 void bt_hciReqDoneAll(struct bt_hciReq *r) __asm__("FUN_081ec764");
 
