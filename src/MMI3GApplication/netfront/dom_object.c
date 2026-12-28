@@ -3,9 +3,9 @@
 
 extern const char s_097791b8[];
 extern char d_0978465c[];
-int dom_constructor_lookup(JsContext *js, int object, void *name, int *value) NF_FN(08a9712c);
-void dom_constructor_access(JsContext *js, int object, int *visible, int *own) NF_FN(08a9706c);
-int dom_instance_visible(JsHeap *heap, int object) NF_FN(08a9736c);
+int dom_constructor_lookup(JsContext *js, int object, void *name, int *value) __asm__("FUN_08a9712c");
+void dom_constructor_access(JsContext *js, int object, int *visible, int *own) __asm__("FUN_08a9706c");
+int dom_instance_visible(JsHeap *heap, int object) __asm__("FUN_08a9736c");
 
 int dom_constructor_get(JsContext *js, int object, void *name, JsValue *value)
 {

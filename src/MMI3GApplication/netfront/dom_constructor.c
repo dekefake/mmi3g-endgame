@@ -1,14 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
 #include "dom_host.h"
 
-int dom_instance_visible(JsHeap *heap, int object) NF_FN(08a9736c);
-void dom_constructor_access(JsContext *js, int object, int *visible, int *own) NF_FN(08a9706c);
-int dom_constructor_put(JsContext *js, int object, void *name, void *value, int flags) NF_FN(08a971a8);
-int dom_constructor_has(JsContext *js, int object, void *name, int flags) NF_FN(08a97244);
-void dom_instance_access(JsContext *js, int object, int *visible, int *own) NF_FN(08a973c4);
-int dom_instance_put(JsContext *js, int object, void *name, void *value, int flags) NF_FN(08a97504);
-int dom_instance_has(JsContext *js, int object, NfString **name, int flags) NF_FN(08a975a0);
-int dom_constructor_lookup(JsContext *js, int object, void *name, int *value) NF_FN(08a9712c);
+int dom_instance_visible(JsHeap *heap, int object) __asm__("FUN_08a9736c");
+void dom_constructor_access(JsContext *js, int object, int *visible, int *own) __asm__("FUN_08a9706c");
+int dom_constructor_put(JsContext *js, int object, void *name, void *value, int flags) __asm__("FUN_08a971a8");
+int dom_constructor_has(JsContext *js, int object, void *name, int flags) __asm__("FUN_08a97244");
+void dom_instance_access(JsContext *js, int object, int *visible, int *own) __asm__("FUN_08a973c4");
+int dom_instance_put(JsContext *js, int object, void *name, void *value, int flags) __asm__("FUN_08a97504");
+int dom_instance_has(JsContext *js, int object, NfString **name, int flags) __asm__("FUN_08a975a0");
+int dom_constructor_lookup(JsContext *js, int object, void *name, int *value) __asm__("FUN_08a9712c");
 
 extern const char s_097791b8[];
 

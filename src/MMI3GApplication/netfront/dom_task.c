@@ -7,10 +7,10 @@ typedef struct DomTask {
     void (*finish)(DomDocument *document, int task, struct DomTask *row, int result);
 } DomTask;
 
-int dom_task_add(DomDocument *document, void *step, void *finish, int size) NF_FN(08a99484);
-void dom_task_finish(DomDocument *document, int task, int result) NF_FN(08a99504);
-void dom_task_finish_all(DomDocument *document, int result) NF_FN(08a995b0);
-int dom_task_run(DomDocument *document, int budget) NF_FN(08a99634);
+int dom_task_add(DomDocument *document, void *step, void *finish, int size) __asm__("FUN_08a99484");
+void dom_task_finish(DomDocument *document, int task, int result) __asm__("FUN_08a99504");
+void dom_task_finish_all(DomDocument *document, int result) __asm__("FUN_08a995b0");
+int dom_task_run(DomDocument *document, int budget) __asm__("FUN_08a99634");
 
 int dom_task_add(DomDocument *document, void *step, void *finish, int size)
 {
