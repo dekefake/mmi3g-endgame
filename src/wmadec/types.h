@@ -9,6 +9,8 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
+typedef long long s64;
+typedef unsigned long long u64;
 
 #define E_INVALIDARG ((int)0x80070057)
 #define E_OUTOFMEMORY ((int)0x8007000e)

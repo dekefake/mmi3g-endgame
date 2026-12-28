@@ -488,3 +488,10 @@
 08093a80 src/wmadec/drc_options.c
 08093e80 src/wmadec/drc_scale.c
 08094200 src/wmadec/drc_unquant.c
+080883e0 src/wmadec/decoder_new.c
+08088aa0 src/wmadec/lms_select.c
+080893a0 src/wmadec/decoder_reset.c .rodata=081dd294
+08089a40 src/wmadec/decode.c
+0808a8e0 src/wmadec/resample.c
+0808af80 src/wmadec/get_pcm.c
+0808caa0 src/wmadec/reader_reset.c
