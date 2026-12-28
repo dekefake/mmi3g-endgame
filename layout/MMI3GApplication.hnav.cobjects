@@ -11968,3 +11968,4 @@ split src/MMI3GApplication/mapviewer/drawOverlayText.cc
 split src/MMI3GApplication/mapviewer/CGMapDistanceFormat_staticInit.cc
 split src/MMI3GApplication/nav/CMostHandle_assign.cc
 split src/MMI3GApplication/nav/CGSNavFile_responseGetListInfo.cc
+split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc

@@ -16483,3 +16483,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`this` and a call address swapped, the priorities a few percent apart** (`floor_log2(refs) * refs / length` from the `-dl` dump): the length of a register that holds a constant or symbol is
   counted twice, so one instruction less in its range is worth two. `int noPhonetics = 0;` ahead of the `if` with `int phonetics = noPhonetics;` in one arm moves the zero out of the range and leaves
   the same code. Compare `used N times across M insns` over the variants instead of the differing lines (`CGSNavFile::responseGetListInfo`, 23 to 0).
+- **`this` in `r9` and another value in `r8`, the rest equal**: a result variable reused for every step (`parent = findParent(index, 3); ... parent = findParent(index, 4);`) is one register with the
+  references of all steps and is allocated first. One local per step (`int street = ...; int category = ...;`) leaves `this` the first register (`CISLitSearch::restoreAddress`, 48 to 0). The other way
+  round to merging locals: check `used N times ... set N times` in the `-dl` dump.
