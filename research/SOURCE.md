@@ -117,6 +117,9 @@ Each component has its recipe in `src/<dir>/build.sh` and its target in `src/<di
 source dirs and `.orig`, the firmware file it rebuilds, which also places it in `make fw hnav`). A target reruns only when
 its sources, `layout/<name>.*`, the tools its script uses or the toolchain change.
 
+`tools/namecheck.py` checks MMI3GApplication's sources and layouts in seconds, without compiling: functions defined twice,
+wrong addresses, forms `tools/fwmap.py` would not translate, unlisted sources. Run it before a full build.
+
 ## Native binaries
 
 `research/WHOLE-BINARY.md` is the procedure: reading the object structure from the symbol table, finding the compiler and
