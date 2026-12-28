@@ -764,13 +764,13 @@ they wait for a separate agent with a fresh approach.
   `nv_ps_stream_parse.cc` (Parse loop, 0x81263e0): a `while (NV_SUCCEEDED(r = Sync()) && (code = p->code) != 0x1ba
   && code != 0x1b9)` loop, which `expand_end_loop` rotates so the switch and its arms come ahead of the Sync block
   in regrename's walk, and an `int` Skip (its `r0` call address can't be renamed).
-  **Parked.** `FUN_08126560` (ParseBuffered state machine, `park/nv_ps_stream_parse_buffered.cc`): 147 of 1264 halfwords,
-  84 lines, 19 with registers masked, exact size. The start-code loop comes after the switch on `state` and every case
+  **Parked.** `FUN_08126560` (ParseBuffered state machine, `park/nv_ps_stream_parse_buffered.cc`): 72 of 1264 halfwords,
+  77 lines, 14 with registers masked, exact size. The start-code loop comes after the switch on `state` and every case
   leaves with `break`; with the loop inside `case 1` the spill slots of `case 8..10` and `case 0xb9` swapped. Left: the
-  original has two registers holding 1 around the two `nv_trace_get()` of the failure block (`mov #1,r9` right after
-  `cmp/pz r12`), so the address of `nv_trace_nop` finds no register there; ours has one. `bool f = true; if (!NV_FAILED(r))
-  f = false; if (f == true)` gives that instruction (87 to 93 halfwords), but `17.cse2` then merges the two. Ruled out:
-  about 2,700 forms of that test, the resync block as a loop, `else if`, `r = Sync()`, all case orders of both switches.
+  original has two registers holding 1: `r9`, set right after `cmp/pz r12`, is `x0` and the guard byte of the first `nv_trace_get()` and the guard byte of the second,
+  `r14`, set for the range test of `r`, is `x0` of the second. An empty asm keeps the first apart (this draft, with the guard byte of the first still from the other
+  register); with the right assignment the second `x0` loads its 1 again (122). Ruled out: about 2,700 forms of the failure test, 950 of the two constants, the resync block as a
+  loop, `else if`, `r = Sync()`, all case orders of both switches.
 - CNvH264dec (`nv_h264dec_*.cc`, vtable d_082b29cc; bases at 0, thread +4, interface +68): owner 72, decoder 76,
   event 80, free queue 88, message queue 92, params[11] 0x8c, flushing 184. `__builtin_memset` on params gives the
   alternating zero stores; queue instances want `q->buf[q->wr] = *v; q->wr++;`. `nv_h264dec_set_param.cc`
@@ -1171,11 +1171,9 @@ they wait for a separate agent with a fresh approach.
   order and registers of the rectangle and plane sizes). In mode 0 the original stores `x1`, `y0`, `y1`, `luma.w`, `x0`,
   `luma.h`, `luma.pitch`, `mb.w`, `mb.pitch`, `mb.h` and halves `luma.h + 1` with a signed shift. About 40,000 valid
   statement orders and `int`/`unsigned`/`short` locals tried; forms at 180 or less with worse lines read a field before it is set.
-- Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`, 14, normalized 4: `nv_mmap` is `pure`, which gives the stack
-  pointer its own copy. The original computes the mask, difference and sum first and only then copies the high word to r7 and r9; ours copies
-  it before the difference. Ruled out in over 1,000 forms: the length from the low word first, a saved low word, struct or union words,
-  separate word parameters, two 64-bit variables, inline align helpers, `end - base`,
-  parameter types of the two callees, 3000 more; `nv_mmap` takes a 64-bit length). `nv_rm_map_add.cc` took `long`
+- Parked in `park/`: **Hard-parked.** `FUN_0815c120` (`nv_rm_map_region.cc`, 10, normalized 4; `nv_mmap` has a 64-bit length and is not
+  `pure`: only two renamer picks (low word r6, high word r11) and the place of the high word's copy after the add differ. Ruled out: over 1,000 forms of
+  length, words, helpers and parameter types, about 17,000 orders of the offset and address copies). `nv_rm_map_add.cc` took `long`
   `start`/`end` fields for its store interleave.
   `nvma_ring_wait_fence.cc` returns
   early under `__builtin_expect(..., 1)` and loops `while ((r->fence = r->dev->hw.fence + r->fence_base) < target)`:
@@ -1695,14 +1693,10 @@ they wait for a separate agent with a fresh approach.
   block walk order replays that, so the original's address load overlaps more of the block (computing `h`
   before the `mbaff` store or from `slice->field` breaks the rest, 225+). A search over accessor forms of the field and `mbaff` flags, the
   division, the wait loop and the store orders (4400) stays at 40; so does swapping the arms of either `if`.
-- Parked: `park/nv_h264_implicit_wp.cc` (`FUN_081e5800`, implicit weighted-prediction weights), clean C++ in the shapes of the
-  matched `nv_h264_direct_temporal.cc`: hw 107, norm 5, flow and size equal. Only a register rotation is left: the original has
-  `cur` r10, `par` r11, `ref` r12; ours allocates `ref` first (priority 60000/58 against 122304/128 and 120108/143). A
-  `__builtin_expect` on the scaled arm puts `ref` last but swaps `cur` and `par`, so the original predicts that arm below 0.9 and above
-  ours. Predicates, early-return helpers, `bool IsLong` and an expect on each of the three tests don't reach it; a `short tx` is 65
-  but adds an `exts.w`, `-fno-rerun-cse-after-loop` 58. `ref` would go last with a life of 72 insns, or with the scaled arm
-  taken 46-62% of the time (250 more shapes tried). Expects on every combination of the tests (5400) and statement orders of the
-  field arm (7700) stay at 107.
+- Parked: `park/nv_h264_implicit_wp.cc` (`FUN_081e5800`, implicit weighted-prediction weights), 28 of 368 halfwords. An empty asm on `cur` and `par` ahead of
+  `pc` gives the register allocation (107 to 62). Left is the last clip: the original loads -1024 into `r12` and copies it to the result ahead of the division, with -6 and 1023
+  loaded behind it. That is a second load of the constant which postreload turned into a copy, so the bound and the result were two constants before allocation; an asm on the bound (this draft)
+  keeps them apart but its register is then not renamed. A zero only combine sees (120 forms) is 52: postreload merges them the other way round.
 - `nv_h264_pred_mv.cc` (motion-vector prediction with the 16x8/8x16 rules): separate neighbour locals (a `{n, x,
   y, mv, ref}` struct per neighbour lets cse address `C.ref` and `C.mv` from `&B.ref`), element-wise `out` copies,
   and the `w == h` call first as its own then-arm, the four rules and the shared call in the `else`.

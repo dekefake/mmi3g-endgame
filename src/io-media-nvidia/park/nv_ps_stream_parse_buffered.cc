@@ -47,6 +47,21 @@ static inline struct nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
+static inline struct nv_trace *nv_trace_get1(int one, int two)
+{
+    if (__builtin_expect(nv_trace_guard == 0, 0)) {
+        struct nv_trace *t = &nv_trace_obj;
+        t->x0 = two;
+        t->x4 = 0;
+        t->level = 3;
+        t->size = 0x2000;
+        t->buf = (char *)_Znaj(0x2000);
+        nv_trace_guard = one;
+        atexit(nv_ps_trace_tcf);
+    }
+    return &nv_trace_obj;
+}
+
 static inline bool NV_FAILED(int r) { return r < 0; }
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 
@@ -304,7 +319,9 @@ int NvMpegPsStreamParser::ParseBuffered()
             break;
         }
         if (__builtin_expect(NV_FAILED(r), 1)) {
-            nv_trace_nop(nv_trace_get(), 1, s_bad_start, code, x52);
+            int one = 1;
+            __asm__("" : "+r"(one));
+            nv_trace_nop(nv_trace_get1(1, one), 1, s_bad_start, code, x52);
             cur++;
             if (cur >= end) {
                 state = 2;
@@ -313,7 +330,7 @@ int NvMpegPsStreamParser::ParseBuffered()
             int rs = Sync();
             if (NV_FAILED(rs)) {
                 if (rs != (int)0x80000013) {
-                    nv_trace_nop(nv_trace_get(), 1, s_bad_resync);
+                    nv_trace_nop(nv_trace_get1(one, 1), 1, s_bad_resync);
                     cur = end = start;
                 }
                 state = 2;

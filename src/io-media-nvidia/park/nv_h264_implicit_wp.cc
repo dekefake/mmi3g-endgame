@@ -105,6 +105,7 @@ void gw_implicit(gw_slice *s, const int *ref, int *logwd, int *w, int *off)
         r1 = s->ref[1][ref[1]];
     }
     int pc;
+    __asm__("" : "+r"(cur), "+r"(par));
     if (gw_is_frame(s)) {
         pc = s->dec->FramePoc(cur);
         par = s->dec->FramePoc(r0.pic);
@@ -118,11 +119,7 @@ void gw_implicit(gw_slice *s, const int *ref, int *logwd, int *w, int *off)
     int p1 = cur;
     int w0, w1;
     if (p1 != p0 && !s->dec->IsLong(r0.pic, r0.par != 0) && !s->dec->IsLong(r1.pic, r1.par != 0)) {
-        int td = gw_clip(-128, 127, p1 - p0);
-        int tb = gw_clip(-128, 127, pc - p0);
-        int tx = (16384 + gw_abs(td / 2)) / td;
-        int dsf = gw_clip(-1024, 1023, (tb * tx + 32) >> 6);
-        int x = dsf >> 2;
+        int td = gw_clip(-128, 127, p1 - p0); int tb = gw_clip(-128, 127, pc - p0); int lo = -1024; int tx = (16384 + gw_abs(td / 2)) / td; int dsf = gw_clip(lo, 1023, (tb * tx + 32) >> 6); __asm__("" : "+r"(dsf) : "r"(lo)); int x = dsf >> 2;
         if (x >= -64 && x <= 128) {
             w0 = 64 - x;
             w1 = x;
