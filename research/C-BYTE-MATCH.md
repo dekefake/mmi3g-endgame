@@ -16497,3 +16497,11 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   function means each loads its own address; ours shares one register that gcse made and spills it. A flag or pointer set to a constant ahead of an earlier join and tested before the first
   call (`const char *file = 0; ...; if (!file) file = getNextFile(&directory);`) keeps gcse from sharing and leaves no code (`loadLocationTables`, 14 to 0). An inline helper for the loop's only call
   shows first whether the sharing is the cause: the other differences vanish with it.
+- **Zeros stored from two registers in turn (`r3`,`r1`,`r3`,`r1`) into gaps of a stack message, or `r8`/`r9` saved without a visible use**: the message is cleared by
+  `memset(&m, 0, sizeof(m))`. It is expanded into 8-byte stores of one 64-bit zero, split after reload; the halves that a field overwrites are then deleted. A second cleared message keeps the
+  pair alive across the first call. The draft with the zeros written out field by field sat at 12 and 37 for 100,000 forms (`nvma_rm_sys_alloc.cc`, `nvma_rm_vid_init.c`).
+- **A constant takes a parameter's register (`mov #12,r4`) and the first load through that parameter uses the copy (`@(36,r11)`)**: the constant's expression stands ahead of the load in the
+  source, whatever the schedule shows. Compute it in a local before the fields are filled in.
+- **Only two renamer picks differ around a 64-bit stack parameter**: check the parameter order. On SH-4 a `long long` that does not fit in the free argument registers goes to the stack and leaves them to
+  the next parameter, so `f(a, b, c, u64 off, unsigned len)` passes `len` in r7 like `f(a, b, c, len, off)`; only the order of the parameter loads tells them apart. Callers match both ways
+  (`nv_rm_map_region.cc`, parked for 18,000 forms).

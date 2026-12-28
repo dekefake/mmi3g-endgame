@@ -1341,6 +1341,8 @@
 0814fde0 src/io-media-nvidia/nvma_disp_init.cc
 08150160 src/io-media-nvidia/nvma_hw.c
 08150340 src/io-media-nvidia/nvma_recs_init.c
+081504e0 src/io-media-nvidia/nvma_rm_vid_init.c
+081505c0 src/io-media-nvidia/nvma_rm_sys_alloc.cc
 081506a0 src/io-media-nvidia/nvma_error.cc
 08150b80 src/io-media-nvidia/nvma_edid_parse.cc
 081514a0 src/io-media-nvidia/nvma_mode_fit.cc
@@ -1400,6 +1402,7 @@
 0815bda0 src/io-media-nvidia/nvrm_open.cc
 0815bf80 src/io-media-nvidia/nvrm_client_list.cc
 0815c0a0 src/io-media-nvidia/nv_rm_clidev_map.cc
+0815c120 src/io-media-nvidia/nv_rm_map_region.cc
 0815c280 src/io-media-nvidia/nv_rm_clidev_mem.cc
 0815ca00 src/io-media-nvidia/nv_rm_map_add.cc
 0815cac0 src/io-media-nvidia/nv_rm_mmap.cc

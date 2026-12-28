@@ -80,7 +80,7 @@ extern nv_clidev *nv_clidevs __asm__("d_08382248");
 void nv_map_unmap(nv_map *m) __asm__("FUN_0815cc60");
 int nv_rm_free_client(nv_clidev *c, int id) __asm__("FUN_0815ccc0");
 nv_map *nv_map_add(nv_clidev *c, nv_map **l, int region, void *p, unsigned int len, int u, int h, int id) __asm__("FUN_0815ca00");
-nv_map *nv_map_region(nv_clidev *c, nv_map **l, int region, unsigned int len, unsigned long long off, int f, int h, int id) __asm__("FUN_0815c120");
+nv_map *nv_map_region(nv_clidev *c, nv_map **l, int region, unsigned long long off, unsigned int len, int f, int h, int id) __asm__("FUN_0815c120");
 
 void nv_clidev_close_fds(nv_clidev *c, int fd) __asm__("FUN_0815c7e0");
 void nv_clidev_destroy(nv_clidev *c) __asm__("FUN_0815c860");
