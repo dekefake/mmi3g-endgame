@@ -3355,21 +3355,6 @@ Parked functions, with the best attempt and what was ruled out:
   registry but cost frame (44 bytes against 32): the three temporaries have to stay unnamed in the one slot.
 - `080754ac` (thread-local component id, set): the firmware does `extu.w r1,r1` in place for the current id and extends the
   new id into r2 in the branch slot. Tried `unsigned short` and `int` locals, casts and an inline comparison.
-- `08068cb4` (`CHBDeviceAdmin::processMessage`): same size, all but one spot matches: where a simulated device gets
-  `m_isDefault = 1`, the firmware loads the constant before the address (`mov #1,r1; mov r4,r2`), ours after it, which
-  shifts `r1`/`r2` in the next reload. Setter shapes, flag types and assignment orders ruled out.
-  Retry 881e: the constant is the first instruction of the non-null arm there (it fills the `bf.s` slot), so it is set
-  before the address is formed. 612 sources (the twelve orders of setter, call, `handled = 1`, `found = 1`; the value as
-  `1`, `true`, `isDefault`, `isSimulated`, `instanceId == 0`, `handled`, `found`; setter, member store or a value local;
-  `int`, `bool`, `unsigned char` flags) keep the eleven lines.
-  Retry 881ex: every form ends as the same RTL before sched2 (copy of the device, `add #124`, the constant, the store):
-  a constant pseudo with one set and one use is moved down to its use by local-alloc whatever block it was set in, and
-  one that crosses the call is replaced by reload at each use. sched2 then takes the copy first because its chain is one
-  longer. Ruled out: `int`/`bool`/`unsigned char`/`const` value locals set before the null test or before `indexOf`,
-  with the setter or a direct member store; setters taking `const int &`, `const bool &`, a modified or copied
-  parameter; one value local for the flag, `handled` and `found`; `found = handled = 1`; a double assignment;
-  `handled`/`found` set before the call and passed to the setter (34 to 35 lines). Open: what gives the constant's
-  instruction the priority of the copy in sched2 (a longer chain behind it, or a load instead of a constant).
 
 ## HB framework 08080000..080affff
 

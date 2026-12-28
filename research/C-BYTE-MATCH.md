@@ -15806,3 +15806,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   only combine sees: `int unused = near & 2; int offset = ((unused >> 2) + 43) << 2;` ends as its own load of 172. `(unused >> 2) + 172` does not do, 172 is a pseudo of its
   own from expand on (`CTmcTrackLocationTables::selectByCountry`, 41 to 0).
 - `cmp/pz; movt; neg; and` is `if (near < 0) near = 0;`; `tst; movt; xor #1` is `isEmpty() ^ 1` with `isEmpty` returning `int` (`!isEmpty()` gives `negc`).
+- **A call's vtable load stands ahead of an `if`/`else` that only stores a flag**: read the table first (`const Handler *const handlers = *(const Handler *const *)device;`), store the flag, call `handlers[15](device, message)`.
+- **A message byte loaded at the entry and used again in the other arm without a call between**: `register unsigned char instance __asm__("r2") = header.instance();`; for the `or` that ends in the same
+  register put the new operand first, `register unsigned short value __asm__("r2") = header.fblock() << 8 | instance;` (`CHBDeviceAdmin::processMessage`, rewritten from the listing, 79 to 0).
