@@ -2615,26 +2615,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     pseudo tied to `r5`, so its instruction keeps the lower number). Combine links a use only to a set in the same basic block
     and refuses a set with a second use, so look for one of the two between the argument's evaluation and the call.
 - Not functions: `088f16f0` (static initialiser), `08926694` (tail of `08926644`).
-  - `0898b7ec` (`CTelephonyCallListsImpl::updateMELists`, the call list response, 1457 instructions): drafted, same
-    size and frame, about 200 lines differ once r0-r3 are ignored, nearly all of it which scratch register reload
-    takes. The firmware's reload registers go round r1, r2, r3; the draft never needs a third one, so its ring is
-    r0, r1, r2 and every later choice and schedule shifts. Shape: `int i; int updateSimu; int simMc; int simRc = 0;
-    int simLd; int meMc; int meRc; int meLd; int updateMe;` in that order (slots 112-140, all spilled but
-    `updateMe`), the mode switch written `case 3`, `2`, `1`, `0`, `4`, `default` with `updateMe = 0` first in each
-    arm, the mode read through an inline accessor returning the state struct by reference (`add #108; @(4)`),
-    `case 3` as `index = find(2); if (index == -1) index = find(15); if (index != -1)`, `case 2` three times
-    `if (index != -1) switch (protocol) { case 3..8; case 1: case 2; default } else flag = 0`, list switches in
-    the order `2/15`, `4`, `3`, `6`, `8`, `9`, `7`, an early `return` after the empty-response loop, the row loop
-    with `listId = 5; target = 0; sim = 0; bool update = false;` and an `else if` chain of `storage ==` against
-    the eight storage names, `insert = state == 1 ? current != 1 : current != 0`, and `0898b7a8` taking the queue
-    at `this + 0x1fc` as its argument. Left: the empty-response loop starts with `i = count` kept as a register
-    copy (the firmware stores r0 after the `tst r0,r0` branch and compares r0 with the list count), ours folds
-    it to 0 in cse whether written `i = 0` or `i = count`, as `if`, `switch`, `__builtin_expect` or a second
-    zero variable; a signed `< 1` test keeps the copy but changes the compare. The insert flag is computed into
-    the register of `current` in the firmware (`negc r1,r8` on both arms, one `tst` after the join), ours gets
-    its own scratch register and a `tst` per arm. Ruled out: initialising all flags at their declaration, the
-    lookup flags set before the `if`, `||` for the two `find` calls (makes a flag register), `update` declared
-    before `sim` (four bytes short).
 - The DAB engineering controller has one static `CHBString` (guard `09d04584`, object `09d045a8`, cleanup `0892c020`) that several of its members use; `requestReadBuffer` declares it as a function-local static, so another member that is matched needs it at class or file level and the cleanup moves with it.
 
 ## MOST framework, 0x8c55830-0x8c6ffff
