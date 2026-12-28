@@ -2142,7 +2142,7 @@ shared library), `src/dev-irc` or `src/srv-hddmgr` (a Harman program), `src/dev-
 when it reads them from there; nothing depends on environment variables. `b.qnx_info` and `b.mkifs_strip` take the
 placement of `orig` from `layout/<fw>.place`. Only a build that names a file under `firmware/` waits for
 `make firmware hnav`; the others build from the repo alone. A component without a `build.py` still has its steps
-in `build.py`.
+in `build.sh`.
 
 Shared libraries: `-shared -soname`, a version script for the exports (`local: *` hides everything else, including
 libgcc's symbols), and one stub per `DT_NEEDED` built from the firmware copy (`sostub.py --sizes-from layout/so/sdk<N>.sizes layout/so/<library>`;

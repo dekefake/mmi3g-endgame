@@ -34,8 +34,9 @@ def library(b, source):
 def build(b):
     start, end = b.crt("crt1", "crti", "crtbegin")
     slog = b.slog("sh3e")
-    libgcc = b.libgcc("movstr_i4", "udivsi3_i4", "set_fpscr", "divdi", "udivmoddi4", "clz", isa="sh4a",
-                      asflags="--no-pad-sections")
+    libgcc = b.archive("libgcc.a", *(b.lib1func(name, "sh4a", "--no-pad-sections")
+                                     for name in ("movstr_i4", "udivsi3_i4", "set_fpscr")),
+                       *(b.libgcc2(name, "sh4a") for name in ("divdi", "udivmoddi4", "clz")))
     libc, = b.stubs("libc.so.2")
     units = [b.cc(name + ".c", "-O2 -fomit-frame-pointer -fno-regmove -fno-crossjumping", "sh4a", cpu="-m4a",
                   objcopy="--redefine-syms=" + REDEFINE, names=[REDEFINE]) for name in UNITS]
