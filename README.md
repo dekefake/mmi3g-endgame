@@ -45,10 +45,25 @@ Android Auto, Bluetooth audio and more for the Audi MMI 3G.
 | **GPS time** | ✅ | ✅ | A third time source in SETUP > Time: the clock follows the GPS receiver, with a time zone and automatic summer time, as on the 3G+. |
 | **Volume pop-up** | ✅ | ✅ | The 3G+'s [volume pop-up](docs/images/volume-popup.png): turning the volume knob shows what is being adjusted and its level. A checkbox in SETUP MMI turns it off. |
 | **Latin letters in the cluster** | ✅ | ✅ | For clusters that leave out Russian or Greek letters: writes them, and typographic quotes and dashes, in plain Latin letters. Off by default, a checkbox in SETUP MMI turns it on. |
-| **MMI 3G endgame page** | ✅ | ✅ | In SETUP MMI: version, project page and the switches for the volume pop-up and Latin letters in the cluster. The High also has the switches for Android Auto, navigation maps and Bluetooth AAC. |
+| **MMI 3G endgame page** | ✅ | ✅ | In SETUP MMI: the [settings](#settings) of these features, the version and the project page. |
 | **Unattended update** | ✅ | ✅ | No more waiting around to press OK; the update runs through and restarts by itself. |
 
 ✅ included, ❌ not included. The 3G Basic build has only run in the emulator.
+
+### Settings
+
+On the MMI 3G endgame page in SETUP MMI:
+
+| Setting | 3G Basic (BNav) | 3G High (HNav) | Default | |
+| --- | :---: | :---: | :---: | --- |
+| **Android Auto** | ❌ | ✅ | on | Off: a phone on the USB no longer starts Android Auto. |
+| **Navigation maps** | ❌ | ✅ | on | Off: the stock navigation's map database does not start. Needs a restart. |
+| **Bluetooth AAC audio** | ❌ | ✅ | on | Off: Bluetooth audio uses SBC only. Needs a restart. |
+| **Volume pop-up** | ✅ | ✅ | on | Off: turning the volume knob shows nothing, as in the stock firmware. |
+| **Latin letters in cluster** | ✅ | ✅ | off | On: Russian and Greek text is written in Latin letters in the cluster. |
+
+"Restart MMI to apply" shows up on the page while a change waits for a restart. The project page has the link to this
+repository; the version and build are there on the High and on the endgame page itself on the Basic.
 
 If the phone shows no PIN confirmation when pairing it as a media player, pair it as a hands-free telephone first.
 Bluetooth audio then connects too, and the hands-free connection can be turned off again.
