@@ -16522,3 +16522,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - A branch slot and the block it jumps to both set the same constant (`bt.s L; mov #1,r11` ... `L: ... bt.s M; mov #1,r11`), while ours sets it
   only in the first: reorg's `try_merge_delay_insns` deletes the second copy when the branch is the only user of `L`. An `__asm__("")` as the first
   statement at `L` ends that search and leaves no code.
+- **Hoisted loads stand behind the start value of a reduced index (`mov.l r1,@(28,r0); mov.l @(16,r0),r7` for `glyphs`, only then the width and the fields of a local struct)**: the first
+  loop pass could not hoist them, the second did. The loop stores through a pointer that is set twice in the function (`glyph = &glyphs[i];` and any other value elsewhere, even a dead
+  `glyph = 0;`), so alias analysis knows no base for it and the store may hit the local. After strength reduction the address starts at the parameter and the loads are free. A pointer set
+  only once, or a plain `glyphs[i]`, hoists all in the first pass, ahead of the start value (`CGPRFEngine::arrange`, 9 to 0). In the `-dL` dump compare the pass that prints `Hoisted regno`.

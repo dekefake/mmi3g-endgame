@@ -134,6 +134,7 @@ public:
     virtual int getRotation(int angle, UInt8 &quadrant) const __asm__("FUN_08cfebf0");
 
     UInt16 findGlyph(unsigned code) const __asm__("FUN_08cfe03c");
+    int hasGlyph(unsigned code) const { return m_defaultGlyph != findGlyph(code); }
     bool overlaps(const CGPRFGlyph &first, const CGPRFGlyph &second, int isExact) const __asm__("FUN_08cfe374");
     bool placeGlyph(CGPRFGlyph &glyph) const __asm__("FUN_08cfe4f8");
     void getBaseline(unsigned code, CScreenPoint &baseline) const __asm__("FUN_08cfe670");
