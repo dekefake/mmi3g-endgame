@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __fpscr_values=0x09a61230 _ZTV30CGMapSoftScrollingCurveProfile=0x09a172c8 _ZN30CGMapSoftScrollingCurveProfileC2Ev=0x0935fa0c */
+/* asmtree-syms: _ZN30CGMapSoftScrollingCurveProfileD2Ev=0x0935faf0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __fpscr_values=0x09a61230 _ZTV30CGMapSoftScrollingCurveProfile=0x09a172c8 _ZN30CGMapSoftScrollingCurveProfileC2Ev=0x0935fa0c */
 #include "CGMapSoftScrollingCurveProfile.h"
 #include "CHBTrace.h"
 
@@ -82,4 +82,8 @@ const CGMapScrollOffset &CGMapSoftScrollingCurveProfileParabola::getOffset()
     trace.info(msgOffset, m_offset.m_x, m_offset.m_y);
     trace.info(msgSpeed, m_offset.length());
     return m_offset;
+}
+
+CGMapSoftScrollingCurveProfile::~CGMapSoftScrollingCurveProfile()
+{
 }

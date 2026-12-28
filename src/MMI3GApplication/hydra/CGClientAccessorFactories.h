@@ -22,8 +22,7 @@ enum {
     class name : public CGClientAccessorFactory { \
     public: \
         virtual CGClientAccessor *create(const SGSingleContainer &container, void *memory); \
-        virtual void slot1(); \
-        virtual void destroy(); \
+        virtual ~name(); \
     }
 
 CG_ACCESSOR_FACTORY(CGAtlasSceneryAccessorFactory);

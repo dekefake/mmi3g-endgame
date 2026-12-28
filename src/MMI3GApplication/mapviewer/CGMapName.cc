@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CGMapNameC2Ev=0x0929fafc _ZTV9CGMapName=0x09a00e84 _ZN13CGMapNameRectC1Ev=0x080bbd60 __fpscr_values=0x09a61230 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: atexit=0x0804bfac _ZN9CGMapNameC2Ev=0x0929fafc _ZTV9CGMapName=0x09a00e84 _ZN13CGMapNameRectC1Ev=0x080bbd60 __fpscr_values=0x09a61230 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #define MAPNAME_FILE "s_09a00dc4"
 #include "CGMapName.h"
 #include "CHBTrace.h"
@@ -25,6 +25,13 @@ struct SGMapNameCandidate {
 };
 
 void removeOtherNames(CGMapNameContext *view, CGMapNameDrawContext *context, CGMapNameFilter *filter, SGMapNameCandidate *candidates, int count) __asm__("FUN_0929fdd4");
+
+extern "C" int atexit(void (*function)());
+void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
+void destroyDefaultPosition() __asm__("FUN_0929fd78");
+extern const char positionFile[] __asm__("s_09a00ed4");
+extern char isDefaultPositionCreated __asm__("d_09d88e84");
+extern SGMapNamePoint defaultPosition __asm__("d_09d88e8c");
 
 CGMapName::CGMapName() : m_next(0), m_type(TypeUnknown), m_isRemoved(0), m_flag1(0), m_flag2(0), m_flag3(0), m_flag4(0)
 {
@@ -77,4 +84,20 @@ void CGMapName::projectScale(CGMapNameContext *view, float *scale, float *anchor
     *anchorX = x;
     *anchorY = -y;
     trace.info(textFaceScale, *scale, *anchorX, *anchorY);
+}
+
+const SGMapNamePoint &CGMapName::position()
+{
+    hbAssertFailed(306, positionFile);
+    if (!isDefaultPositionCreated) {
+        defaultPosition.m_x = 0;
+        defaultPosition.m_y = 0;
+        isDefaultPositionCreated = 1;
+        atexit(destroyDefaultPosition);
+    }
+    return defaultPosition;
+}
+
+void destroyDefaultPosition()
+{
 }

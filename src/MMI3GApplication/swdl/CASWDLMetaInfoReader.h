@@ -17,6 +17,8 @@ public:
     ~CASWDLMetaInfoReader();
     void setPath(const CSwdlString &path) __asm__("FUN_086a584c");
     int import(const CSwdlStringList &lines) __asm__("FUN_086a77a4");
+    void setCifsUser(const CHBString &user) __asm__("FUN_086a5be4");
+    void setCifsPassword(const CHBString &password) __asm__("FUN_086a5bc8");
     unsigned userSwdl() const __asm__("FUN_086a5ab0");
     int userSwdlId() const __asm__("FUN_086a5ac4");
     unsigned userSwdlMedium() const __asm__("FUN_086a5af0");

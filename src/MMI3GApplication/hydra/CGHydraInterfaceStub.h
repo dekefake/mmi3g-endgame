@@ -47,6 +47,8 @@ public:
     void responseGetContainersInArea(const int &requestId, const CHBList<SGContainerElement> &containers) __asm__("FUN_08c888ec");
     void responseGetExtendedElementInformation(const int &requestId, const CHBList<SGElementText> &texts) __asm__("FUN_08c88be8");
     void responseText(const int &a, const CHBString &text, const int &b) __asm__("FUN_08c88994");
+    virtual void onClientAdded(int client) __asm__("FUN_080aee84");
+    virtual void onClientRemoved(int client) __asm__("FUN_080aee88");
     void rejectRequest(unsigned id) __asm__("FUN_08c88194");
     void updateMatchedPosition(const SGMatchedPosition &position) __asm__("FUN_08c891b8");
     void updatePreferredScale(int scale) __asm__("FUN_08c890d4");

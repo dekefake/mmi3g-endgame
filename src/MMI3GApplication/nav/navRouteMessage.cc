@@ -79,3 +79,8 @@ void setStateFlags(SStateFlags *self, unsigned int flag)
     self->m_bits = 0;
     addStateFlag(self, flag);
 }
+
+void addStateFlag(SStateFlags *self, unsigned int flag)
+{
+    self->m_bits |= flag;
+}

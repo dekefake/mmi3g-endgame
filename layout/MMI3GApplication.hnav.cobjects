@@ -5185,6 +5185,7 @@ split src/MMI3GApplication/hydra/CGHydraLayerListCopy.cc
 split src/MMI3GApplication/hydra/CGHydraLayerListDestroy.cc
 split src/MMI3GApplication/hydra/CGWorkerThread.cc
 split src/MMI3GApplication/hydra/CGHydraControllers.cc
+split src/MMI3GApplication/hydra/CGClientAccessorFactory.cc
 split src/MMI3GApplication/hydra/CGAtlasController.cc
 split src/MMI3GApplication/hydra/CGAtlasControllerOpen.cc
 split src/MMI3GApplication/hydra/CGAtlasControllerLayers.cc
@@ -7495,6 +7496,7 @@ split src/MMI3GApplication/swdl/CHBSWDLModule.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_installation.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_metaInfo.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_phase.cc
+split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_shareAccess.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_beginDownload.cc
 split src/MMI3GApplication/hb/CSPSwdlConfigProxy.cc
 split src/MMI3GApplication/speech/CDiagnoseSpeechApi_parse.cc
@@ -9338,6 +9340,7 @@ split src/MMI3GApplication/telephony/CGTelNotificationsHandler_setLevel.cc
 split src/MMI3GApplication/telephony/CGTelStartupHandler_changeLockCode.cc
 split src/MMI3GApplication/telephony/CGTelStartupHandler_enablePhone.cc
 split src/MMI3GApplication/telephony/CGTelStartupHandler_lockState.cc
+split src/MMI3GApplication/telephony/CPNADTelStartupHandler.cc
 split src/MMI3GApplication/telephony/CGTelephonyDevCtrl_connect.cc
 split src/MMI3GApplication/telephony/CGTelephonyDevCtrl_dtor.cc
 split src/MMI3GApplication/telephony/CGTelephonyDevCtrl_dump.cc

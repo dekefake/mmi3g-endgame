@@ -380,6 +380,13 @@ public:
 class CPhoneEnableMethod;
 class CChangeLockCodeMethod;
 
+class CPhonePowerProperty {
+public:
+    int setPower(int isOn) __asm__("FUN_08423f94");
+    int canSet() __asm__("FUN_085084c0");
+    int sendSet() __asm__("FUN_08c6d43a");
+};
+
 class CTelephoneFblockAccess {
 public:
     CPhoneEnableMethod *phoneEnable() __asm__("FUN_08509dcc");
@@ -406,6 +413,7 @@ public:
     CCallWaitingMethod *callWaiting() __asm__("FUN_0850a13c");
     CTelPropertyAccess *callBarringStatus() __asm__("FUN_0850a154");
     CTelPropertyAccess *clirStatus() __asm__("FUN_0850a16c");
+    CPhonePowerProperty *phonePower() __asm__("FUN_0850a0c4");
 };
 
 class CTelSuppServiceState;

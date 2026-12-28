@@ -61,10 +61,10 @@ public:
     virtual void handlePhoneDetached() __asm__("FUN_08416518");
     virtual void vf48();
     virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
+    virtual void switchPhonePowerOn();
+    virtual void switchPhonePowerOff();
+    virtual void handlePhonePowerSwitched();
+    virtual void handlePhonePowerError();
     virtual void enablePhone(const int &typeOfLockCode, const CHBString &lockCode) __asm__("FUN_084165d0");
     virtual void handlePhoneEnabled(int result) __asm__("FUN_084167f4");
     virtual void vf68();
@@ -76,7 +76,7 @@ public:
     virtual void vf80();
     virtual void resetStates();
 
-private:
+protected:
     CTelephonyStubAccess *m_stub;
     CTelephoneFblockAccess *m_phone;
     int m_lockState;

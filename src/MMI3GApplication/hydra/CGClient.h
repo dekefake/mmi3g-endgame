@@ -89,9 +89,8 @@ public:
 
 class CGClientAccessorFactory {
 public:
-    virtual CGClientAccessor *create(const SGSingleContainer &container, void *memory);
-    virtual void slot1();
-    virtual void destroy();
+    virtual CGClientAccessor *create(const SGSingleContainer &container, void *memory) = 0;
+    virtual ~CGClientAccessorFactory();
 };
 
 class CGClient : public CGHydraInterfaceListener {

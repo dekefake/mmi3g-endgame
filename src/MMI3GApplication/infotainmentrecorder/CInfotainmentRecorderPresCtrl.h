@@ -296,7 +296,7 @@ public:
     virtual void requestLogState(const int &component, const int &state, const int &value) __asm__("FUN_088d1200");
     virtual void requestLogMessage(const int &component, const int &level, const int &code, const int &line,
                                    const int &count, const int &flags, const CHBString &text) __asm__("FUN_088d1230");
-    virtual void r12();
+    virtual void requestLogMemory(const unsigned &total, const unsigned &free) __asm__("FUN_088d127c");
     virtual void r13();
     virtual void r14();
     virtual void r15();

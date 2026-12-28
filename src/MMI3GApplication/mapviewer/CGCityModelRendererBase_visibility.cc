@@ -82,3 +82,8 @@ void CGCityModelRendererBase::updateVisibility(int index, const CGCityFrustum &f
         tile.setVisibility(0);
     }
 }
+
+CGCityTransparentBuilding::CGCityTransparentBuilding(int tile, int building, float distance)
+    : m_tile(tile), m_building(building), m_distance(distance)
+{
+}

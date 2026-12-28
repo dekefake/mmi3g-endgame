@@ -35,6 +35,7 @@ class CStorageJobOwner {
 public:
     void finishRead() __asm__("FUN_088a14bc");
     void finishWrite() __asm__("FUN_088a161c");
+    void onWritten() __asm__("FUN_088a1638");
 
 private:
     char m_owner[1416];
@@ -49,4 +50,9 @@ void CStorageJobOwner::finishRead()
 void CStorageJobOwner::finishWrite()
 {
     m_jobs.finish();
+}
+
+void CStorageJobOwner::onWritten()
+{
+    finishWrite();
 }

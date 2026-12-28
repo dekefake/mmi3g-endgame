@@ -428,7 +428,7 @@ public:
     virtual unsigned id();
     virtual void removeFrom(CGMapCollision *collision, void *names);
     virtual void trace();
-    virtual const SGMapNamePoint &position();
+    virtual const SGMapNamePoint &position() __asm__("FUN_0929fd88");
     virtual int name17();
 
     void projectScale(CGMapNameContext *view, float *scale, float *anchorX, float *anchorY, SGMapNamePoint *position) __asm__("FUN_0929fedc");

@@ -278,12 +278,12 @@ public:
     virtual void readFlash(char *data, int &length);
     virtual void writeFlash(char *data, int length);
     virtual void calibrationBuffer(char *&data, int &length);
-    virtual void dump(const char *name, const char *data, int length);
+    virtual void dump(const char *name, const char *data, int length) __asm__("FUN_08eef310");
     virtual void traceList(int level, const char *format, va_list arguments);
     virtual void v11();
     virtual void v12();
     virtual void manufacturerCalibration(int &data);
-    virtual void onCalibrationState(int state);
+    virtual void onCalibrationState(int state) __asm__("FUN_09376178");
     virtual void onData(const SSensorData &data);
     virtual void onPositionData(const CSensorGpsData &data);
     virtual void onDirection(short gear, short direction);

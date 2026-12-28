@@ -40,3 +40,11 @@ CGIZTextBuffer::CGIZTextBuffer(FILE *file)
         }
     }
 }
+
+void CGIZTextBuffer::convertLineEnds()
+{
+    for (char *text = m_text; text && *text; text++) {
+        if (*text == '\r')
+            *text = '\n';
+    }
+}

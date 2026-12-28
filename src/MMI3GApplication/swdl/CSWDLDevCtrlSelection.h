@@ -212,6 +212,9 @@ class CSPHSwdlSelectionStub {
 public:
     CSPHSwdlSelectionStub();
     virtual ~CSPHSwdlSelectionStub();
+    void requestStoreCifsUser(const CHBString &user) __asm__("FUN_08630794");
+    void requestStoreCifsPassword(const CHBString &password) __asm__("FUN_086307dc");
+    void requestUpdateSoftwareEnabling() __asm__("FUN_08630824");
     virtual void v2();
     virtual void v3();
     virtual void v4();
@@ -560,9 +563,9 @@ public:
     virtual void v30();
     virtual void v31();
     virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
+    virtual void requestStoreCifsUser(const CHBString &user) __asm__("FUN_0860aa18");
+    virtual void requestStoreCifsPassword(const CHBString &password) __asm__("FUN_0860aa58");
+    virtual void requestUpdateSoftwareEnabling() __asm__("FUN_0860aa98");
     virtual void v36();
     virtual void v37();
     virtual void v38();
