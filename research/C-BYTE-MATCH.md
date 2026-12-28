@@ -16194,3 +16194,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - `(a & b)` of two comparisons without the `extu.b`: in C++ write `if (((x == 0) & (y == 0)) != 0)`.
 - `short *place = &obj->field; offset = m; *place = m;` forms the address before the load.
 - An address shared by gcse with a later block: take the later use out of the nested `if` and test after the join; cse still threads the jump and the first computation no longer reaches it.
+- A load that stays apart from its mask, with `a | b` followed by a separate branch for `!kind`, comes from two inline calls:
+  `isMain(way) || !classOf(way)`. Written as `kind == 1024 || kind == 3072 || !kind` on one local, the tests fold into one.
+- A zero in its own register that is compared before the loop counter is set (`mov #0,r2; cmp/ge r9,r2; mov #0,r5`), with the found block placed
+  after the loop, is a result variable: `int other = 0;` before the loop, set with `break` inside, `if (other)` after it.

@@ -2353,14 +2353,15 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - Skipped: functions starting at `A-4` (`0805f8d4` family of 40, `0820dd66`), static initializers (`080b3b40`,
     `081820b8`, `083276fc`).
 
-- `082caf38` (reads a crossing from the route): all blocks and calls are known, frame and stack slots agree. The original keeps the
-  reader object in `r13` and the route position on the stack; ours does the reverse as soon as the address of the tree's own way gets
-  its slot, without that slot 228 lines differ. Separate counters for the tree and the way loops and `short` helpers are needed.
-  A later draft gets the reader into `r13` with the frame intact, about 360 lines left: one `position` for all three loops, a
-  pointer walk in the first fork loop, a `lanesOf(&m_tree.m_way)` helper in both switches, a `bool isRoad` in the two arm loops,
-  sequential `if`s for `from` and the flag test written out as `(m_flags & 7168) == 5120`. Reader and position are one reference
-  apart in the allocator. Left: the value of `start` in `r0` against `r1`, slot address forms, the argument order of the counter
-  way read, the way id as a direct member and the first `to` kind test, which the original branches on.
+- `082caf38` (reads a crossing from the route): 36 lines differ, blocks, frame and nearly all registers agree. Draft `out/keep/082caf38.cc` of the
+  t3/mmi-opus23 worktree. Shapes that hold: kind tests as `isMain(way) || !classOf(way)` through inline helpers, the way id from separate
+  `m_id` and `m_isForward` values, the share data from `m_isDouble` (188) on through its own struct pointer in the tail, `setReadModes` returning
+  `int`, the other way looked up in `int other = 0;` before the loop with `if (other)` after it.
+  Left: the second fork loop keeps the way flags in `r2` over the mode test. `int flags = m_tree.m_way.m_flags` in the `else` block
+  (`082caf38_flags.cc`) gives that code, but takes a reference from the reader, which then loses `r13` to the route position (0.1821 against
+  0.1832). `headingAt(route, cross->m_index)` gives `r13` back but changes the heading start (65 lines).
+  Also left: `start` in `r0` against `r1` at its first test, the operand registers of the last way id, `r1`/`r2` of the place compare, and
+  two instruction orders (`wayAt` after the first loop, first counter way read).
 
 - `082ca098` (entrance way of a cross): blocks and calls agree; reloads take `r0`/`r7` where the original takes `r1`-`r3`, and the
   members at 52 and 54 of the best way are addressed in other steps. The walk object needs 48 unused bytes for the frame size.
@@ -2866,7 +2867,7 @@ Parked functions, with the best attempt and what was ruled out:
   Open there: the firmware multiplies the vector count by 56 at every store, ours strength-reduces it unless the index is cast to
   `short`, which then loads it with `mov.w`; the current entry, the cursor and the vector number take r8, r9, r10, ours r9, r10, r8.
   Ruled out: a `goto` loop, do-while, inline copy helpers, `memcpy` against assignment, an index copy, a `short` count, every order of the
-  four initial assignments.
+  four initial assignments. The draft is lost and has to be written again from these shapes.
 
 - `083c79d6` starts 2 bytes earlier (`083c79d4`: the load of the vtable address belongs to it).
 - `083ad57a` and `083ad596` start 2 bytes earlier (`083ad578`, `083ad594`: the `mov.w #352,r1` belongs to them).
@@ -3539,14 +3540,14 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 
-- `0824f2d4` (`formatMessage`, the text of a traffic message), 950 of 957 instructions, about 120 lines differ without the
-  registers: the bodies, frame and rodata agree, but the firmware spills the inner separator and `isMissing` of the area
-  helper and reloads through frame offsets, ours keeps other values in registers. Settled: inline helpers per location
-  class, two `switch` on the state in one loop, tables defined after the function with `-fno-unit-at-a-time`, an inline
-  `!((done >> state) & 1)`. Draft: `out/drafts/tmcFormatMessage.c`.
-  Draft in C++ form `out/w/fm/a.c` of the t3/mmi-opus13 worktree: 961 of 966, 333 lines, 73 without registers. In the area helper the firmware
-  has `result` in `r9`, `first` in `r10` and `separator` in `r11`, ours rotates the three. Ruled out: the `switch` directly in the function,
-  `const` parameters, 165 forms of the location helper (a `?:` for case 3 gives 314 lines, 82 without registers).
+- `0824f2d4` (`formatMessage`, the text of a traffic message), 291 lines differ by random search and 315 in the clean form: bodies, frame
+  and rodata agree. Structure that holds: the line case written directly in the `switch` of `appendLocation` with its own `sum` and `head`
+  copies that share the caller's `inner`, case 3 with its own `head` copy, `s_inner[state]` passed directly, two `switch` on the state in one
+  loop, tables defined after the function with `-fno-unit-at-a-time`, an inline `!((done >> state) & 1)`.
+  Left is the allocation in the area helper: the firmware has `result` in `r9`, `first`/`inner` in `r10` and `separator` in `r11`; ours gives
+  `separator` `r9` (priority 0.2463 against 0.2404 for `result`), and `inner` needs one more reference (7 to 8) to pass the step.
+  Ruled out: the `switch` directly in the function, `const` parameters, 165 forms of the location helper.
+  Draft: `out/keep/0824f2d4.c` (315) of the t3/mmi-opus23 worktree, `0824f2d4_climb.c` (291) beside it.
 
 ## Large navigation functions (0x9250000-0x93ab000, second pass)
 
