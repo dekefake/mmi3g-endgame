@@ -1,14 +1,28 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-builtin-memset -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-defer-pop */
-/* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc _ZN16CKdvMetaArrayPosC1EP16CKdvSubArrayPoolP19SKdvMetaArrayHeaderP16SKdvMetaArrayPos=0x08ed69a6 _ZN16CKdvMetaArrayPosD1Ev=0x08ed6994 _ZN13CKdvMetaArrayC1EP16CKdvSubArrayPoolP19SKdvMetaArrayHeader=0x08ed7124 _ZN13CKdvMetaArrayC1EP16CKdvSubArrayPoolPK19SKdvMetaArrayHeader=0x08ed713a _ZN13CKdvMetaArrayD1Ev=0x08ed7150 _ZN21CKdvMetaArrayIteratorC1EP16CKdvSubArrayPoolP19SKdvMetaArrayHeaderi=0x08ed743c */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-builtin-memset -fno-builtin-strncmp -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-defer-pop */
+/* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc strncmp=0x0804b0cc _ZN16CKdvMetaArrayPosC1EP16CKdvSubArrayPoolP19SKdvMetaArrayHeaderP16SKdvMetaArrayPos=0x08ed69a6 _ZN16CKdvMetaArrayPosD1Ev=0x08ed6994 _ZN13CKdvMetaArrayC1EP16CKdvSubArrayPoolP19SKdvMetaArrayHeader=0x08ed7124 _ZN13CKdvMetaArrayC1EP16CKdvSubArrayPoolPK19SKdvMetaArrayHeader=0x08ed713a _ZN13CKdvMetaArrayD1Ev=0x08ed7150 _ZN21CKdvMetaArrayIteratorC1EP16CKdvSubArrayPoolP19SKdvMetaArrayHeaderi=0x08ed743c */
 #include "kdvWay.h"
 #include "kdvTrace.h"
 
+enum { MAXIMUM_WAY_NAMES = 32, VIA_KIND = 2 };
+
+struct SKdvWayName {
+    int m_unknown0[11];
+    char m_text[224];
+};
+
 extern STraceChannel traceKdvState __asm__("d_09a5bfb4");
+extern const char s_viaSc[] __asm__("s_0989f7b8");
+extern const char s_viaCs[] __asm__("s_0989f7c0");
+extern const char s_viaDf[] __asm__("s_0989f7c8");
 extern const char s_noAttributes[] __asm__("s_0989f7d0");
 
 extern "C" void *memcpy(void *to, const void *from, unsigned size);
 extern "C" void *memset(void *to, int value, unsigned size);
+extern "C" int strncmp(const char *first, const char *second, unsigned size);
 
+int travelDuration(int length, int category, int layer, int kind) __asm__("FUN_0827e410");
+int findWayNames(unsigned twid, int kind, int maximum, short *count, unsigned *names, int *kinds) __asm__("FUN_08274558");
+int readWayName(unsigned name, SKdvWayName *text) __asm__("FUN_082799ec");
 int headingDifference(int first, int second) __asm__("FUN_08e80cf8");
 int scaleTurn(int angle, int layer) __asm__("FUN_0827e49c");
 
@@ -20,6 +34,130 @@ static inline int toDuration(int value)
 static inline int isEither(int first, int second)
 {
     return first | second;
+}
+
+static inline int isOneWay(unsigned traffic)
+{
+    return traffic != 1;
+}
+
+static inline unsigned hasBits(unsigned value, unsigned bits)
+{
+    return value & bits;
+}
+
+void buildWayInfo(SKdvWayInfo *info, const SKdvAttributes *attributes)
+{
+    memset(info, 0, sizeof(*info));
+    info->m_length = attributes->m_length;
+    int duration = attributes->m_duration;
+    if (!duration)
+        duration = travelDuration(attributes->m_length, attributes->m_class >> 10 & 7, attributes->m_class & 7,
+                                  attributes->m_class >> 5 & 7);
+    info->m_duration = toDuration(duration);
+    info->m_first = *attributes;
+    info->m_last = *attributes;
+    info->m_count = 1;
+    if (!(attributes->m_class & 0x1c00)) {
+        info->m_motorwayCount = 1;
+        info->m_motorwayLength = info->m_length;
+    }
+    if (hasBits(attributes->m_class, 0x4000000)) {
+        info->m_class26Count = 1;
+        info->m_class26Length = info->m_length;
+    }
+    if (hasBits(attributes->m_class, 0x40000)) {
+        info->m_class18Count = 1;
+        info->m_class18Length = info->m_length;
+    }
+    if (hasBits(attributes->m_kind, 0x400)) {
+        info->m_kind10Count = 1;
+        info->m_kind10Length = info->m_length;
+    }
+    if (hasBits(attributes->m_kind, 0x200)) {
+        info->m_kind9Count = 1;
+        info->m_kind9Length = info->m_length;
+    }
+    if (hasBits(attributes->m_kind, 0x10000000)) {
+        unsigned names[MAXIMUM_WAY_NAMES];
+        int kinds[MAXIMUM_WAY_NAMES];
+        short count;
+        SKdvWayName name;
+        if (!findWayNames(attributes->m_twid, 2, MAXIMUM_WAY_NAMES, &count, names, kinds)) {
+            for (int i = 0; i < count; i++) {
+                if (kinds[i] != VIA_KIND || readWayName(names[i], &name))
+                    continue;
+                if (!strncmp(name.m_text, s_viaSc, 5)) {
+                    if (hasBits(attributes->m_kind, 0x10000000)) {
+                        info->m_viaScCount = 1;
+                        info->m_viaScLength = info->m_length;
+                    }
+                } else if (!strncmp(name.m_text, s_viaCs, 5)) {
+                    if (hasBits(attributes->m_kind, 0x10000000)) {
+                        info->m_viaScCount = 1;
+                        info->m_viaScLength = info->m_length;
+                    }
+                } else if (!strncmp(name.m_text, s_viaDf, 5)) {
+                    if (hasBits(attributes->m_kind, 0x10000000)) {
+                        info->m_viaDfCount = 1;
+                        info->m_viaDfLength = info->m_length;
+                    }
+                }
+            }
+        }
+    }
+    if (hasBits(attributes->m_kind, 0x8000000)) {
+        info->m_kind27Count = 1;
+        info->m_kind27Length = info->m_length;
+    }
+    if (hasBits(attributes->m_kind, 0x10000)) {
+        info->m_kind16Count = 1;
+        info->m_kind16Length = info->m_length;
+    }
+    if ((attributes->m_class & 0x18) == 0x18 || (attributes->m_class & 7) - 6 <= 1) {
+        info->m_rampCount = 1;
+        info->m_rampLength = info->m_length;
+    }
+    if (isOneWay(attributes->m_traffic >> 9 & 3)) {
+        info->m_oneWayCount = 1;
+        info->m_oneWayLength = info->m_length;
+    }
+    int restricted = 0;
+    switch ((int)(attributes->m_access & 3)) {
+    case 1:
+        restricted = 1;
+        break;
+    case 2:
+        restricted = attributes->m_direction == 1;
+        break;
+    case 3:
+        restricted = attributes->m_direction == 0;
+        break;
+    }
+    bool blocked = restricted;
+    if (blocked) {
+        info->m_timeBlockedCount = 1;
+        info->m_timeBlockedLength = info->m_length;
+    }
+    bool warn = !blocked && (({
+        restricted = 0;
+        switch ((int)(attributes->m_access >> 2 & 3)) {
+        case 1:
+            restricted = 1;
+            break;
+        case 2:
+            restricted = attributes->m_direction == 1;
+            break;
+        case 3:
+            restricted = attributes->m_direction == 0;
+            break;
+        }
+        restricted;
+    }) || (attributes->m_kind >> 8 & 1));
+    if (warn) {
+        info->m_timeWarningCount = 1;
+        info->m_timeWarningLength = info->m_length;
+    }
 }
 
 int readTwidInfo(CKdvMetaArrayPos *position, SKdvWayInfo *info)
