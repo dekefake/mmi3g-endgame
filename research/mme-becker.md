@@ -168,15 +168,8 @@ In C in `src/gracenote/part2` (`db/` is the local database), next to `src/gnenco
 ## WMA parser and decoder, first half
 
 08082c20-08094280, own-written C in `src/wmadec` (the ASF parser in `asf/`), all `-O2 -fno-delayed-branch -fno-function-cse`; `resample.c` also
-`-fno-builtin`. Constant tables stay in the firmware's data. Parked, with the share of matching code of the best draft:
+`-fno-builtin`, `drc_curve.c` also `-fno-gcse`. Constant tables stay in the firmware's data. Everything is C except `WMA_LoadEncryptionObject`.
 
-- `prvDecodeSubFrameHighRate` (0808c1c0, .982): r12/r13 of a hoisted zero and of a decoder field address are swapped in one case; the zero needs more
-  priority. Ruled out: dead zero stores, the order of the resets, declaration and zero-initialisation orders.
-- `prvMultiXIDCTInit` (0808e6c0, .851): the original keeps 0.5f in fr15 and reloads 0.125f in the loop, ours the reverse. Ruled out: `/ 8`, constants in variables.
-- `prvSetBarkIndex` (0808f400, .58): the frame is 52 bytes against 32, with the config pointer spilled.
-- `prvCalcQ3Q4` (0808fee0, .979): one extra `exts.w`. Ruled out: about 40 spellings of the end value, `s16` and `int` offsets.
-- `prvAdaptTrigToSubframeConfig` (0808ff80, .977): the constant 0xa8c is hoisted out of the loop, then rematerialised in r0.
-- `drcApplyDrcCurve` (08093e00, .734): the 24-byte step sits in a register that both element pointers add, and the count is copied to a second one.
 
 ## WMA decoder, second half (08094280-080a7da0)
 

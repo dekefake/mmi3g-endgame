@@ -16786,3 +16786,13 @@ Most near misses came from what one cse block can see. It ends at a label and at
   the field in place (`while (*next * ratio >> 12 >= edges[band + 1])`); a local in either of them splits the register and rotates all later ones (`auReconCoefficentsHighRate_Dec`, 88 to 35 differing lines).
 - **A loop that keeps `x` and a copy of it (`add #1,r3; mov r3,r6`), entered with `x = n - 1`**: the counter is `n` itself and the uses are `n - 1` (`while (n - 1 < count && v >= edges[n]) n++; f(n - 1);`).
 - **Stack slots of variables that got no register** follow the order of their declarations; read the original's slots and declare in that order before looking at anything else.
+- **A constant hoisted out of a loop although its uses don't reach the loop budget**: a dead second use. A pointer first set by an indexed lookup and then
+  set again for the same element leaves an unused `mul.l` until flow, which counts as a use of the element size (`prvAdaptTrigToSubframeConfig`).
+- **An unused stack slot and a loop counter in the last slot (GCC 2.95)**: strength reduction replaced `n - 1` of a counter that starts at 1. The reduced
+  counter gets the newest pseudo, hence the last slot, and the original counter's slot stays empty (`prvSetBarkIndex`).
+- **A zero's address formed ahead of the zero, and one more reference to the shared zero**: a chained assignment (`a->x = a->y = 0`) forms the address first;
+  a zero passed through an `s16` inline parameter adds the reference (`prvDecodeSubFrameHighRate`).
+- **Element pointers stepped by a register that holds the element size**: loop.c looks through a constant it moves itself and writes `add #24`. The size is
+  a variable set between the entry test and the loop, and the unit has `-fno-gcse` (`drcApplyDrcCurve`).
+- **`mov rP,rQ; add #16,rQ` in a loop where ours strength-reduces the field's address**: the pointer is set twice (`q = &p->level; q += 2;`), so it is no
+  induction variable (`drcApplyDrcCurve`).
