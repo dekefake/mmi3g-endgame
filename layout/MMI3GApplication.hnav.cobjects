@@ -6160,6 +6160,7 @@ split src/MMI3GApplication/nav/cdmNavCdDriver.cc
 split src/MMI3GApplication/nav/cdmNavDbDriver.cc
 split src/MMI3GApplication/nav/CCdmDatabaseFiles.cc
 split src/MMI3GApplication/nav/CCdmOSDirectoryIterator.cc
+split src/MMI3GApplication/nav/CCdmOSDirectoryIterator_init.cc
 split src/MMI3GApplication/nav/cdmAccessLock.cc
 split src/MMI3GApplication/nav/cdmFiles.cc
 split src/MMI3GApplication/nav/cdmLock.cc
