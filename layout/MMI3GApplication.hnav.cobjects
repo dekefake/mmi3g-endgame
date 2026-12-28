@@ -10636,6 +10636,7 @@ split src/MMI3GApplication/mapviewer/CGCollector_layers.cc
 split src/MMI3GApplication/mapviewer/CGCollector_updates.cc
 split src/MMI3GApplication/mapviewer/CGCollector_tiles.cc
 split src/MMI3GApplication/mapviewer/NG3D.cc
+split src/MMI3GApplication/mapviewer/dumpGraphicState.cc
 split src/MMI3GApplication/mapviewer/CGLetterImageCache.cc
 split src/MMI3GApplication/mapviewer/CGLetterImageCreator_pixels.cc
 split src/MMI3GApplication/mapviewer/CGPRFont.cc
