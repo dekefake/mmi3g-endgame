@@ -75,6 +75,20 @@ struct limits {
     int mode;
 };
 
+struct indentedMargins {
+    int indent;
+    int lengths[4];
+};
+
+struct blockLengths {
+    int x0[4];
+    int margins[4];
+    int lengths[4];
+    int x30[4];
+    int maximum;
+    int minimum;
+};
+
 extern const int declarationSizes[] __asm__("d_0977e484");
 
 int itemContent(struct itemHeap *heap, int item) __asm__("FUN_08acf7d0");
@@ -87,6 +101,10 @@ int readHeight(struct declarations *text, int *unit) __asm__("FUN_08b92b7c");
 void readColorValue(int *source, int *pool, struct declaration *color) __asm__("FUN_08b93b8c");
 void resolveLengths(struct itemHeap *heap, struct declarations *text, int a, int b, int *lengths, int c) __asm__("FUN_08ad7ce4");
 int scale(int value, int by, int divisor) __asm__("FUN_08ba0414");
+int readIndent(struct declarations *text) __asm__("FUN_08ad5e10");
+int readMinimum(struct declarations *text, int *unit) __asm__("FUN_08b929b0");
+int readMaximum(struct declarations *text, int *unit) __asm__("FUN_08b92900");
+void limitMargins(struct itemHeap *heap, struct indentedMargins *margins, int *minimum, int *maximum) __asm__("FUN_08ad7cb4");
 int previousItem(struct itemHeap *heap, int item) __asm__("FUN_08ab13ac");
 int findBreak(struct itemHeap *heap, struct lineSearch *search) __asm__("FUN_08ad5284");
 
@@ -284,4 +302,73 @@ void readFrameAttributes(struct itemHeap *heap, int item, struct frameAttributes
     readLengths(&text, attributes->lengths, 65);
     resolveLengths(heap, &text, 0, 0, attributes->lengths, 0);
     attributes->x34 = readAlignment(&text);
+}
+
+void readSpacing(struct declarations *text, int *lengths, int width, int *lastAutomatic, int *lastFlags, int *firstAutomatic, int *firstFlags) __asm__("FUN_08addbec");
+void readSpacing(struct declarations *text, int *lengths, int width, int *lastAutomatic, int *lastFlags, int *firstAutomatic, int *firstFlags)
+{
+    struct declaration *p;
+    int value;
+
+    lengths[0] = lengths[1] = lengths[2] = lengths[3] = 0;
+    *lastAutomatic = *firstAutomatic = 0;
+    *lastFlags = *firstFlags = 32;
+    if (!(text->present & 0xf0000))
+        return;
+    if (!text->first)
+        return;
+    p = text->first;
+    for (;;) {
+        if (!p->kind)
+            break;
+        if (p->property >= 48 && p->property <= 51) {
+            if (p->unit != 0xcf) {
+                value = 0;
+                if (p->unit == 14) {
+                    switch (p->property) {
+                    case 51:
+                        *lastAutomatic = 1;
+                        *lastFlags = p->flags;
+                        break;
+                    case 49:
+                        *firstAutomatic = 1;
+                        *firstFlags = p->flags;
+                    }
+                }
+            } else {
+                int size = p->value;
+
+                if ((p->flags & 7) == 4)
+                    value = scale(size, width, 100000);
+                else
+                    value = size;
+            }
+            lengths[p->property - 48] = value;
+        }
+        p = (struct declaration *)((char *)p + declarationSizes[p->kind]);
+    }
+}
+
+void readBlockLengths(struct itemHeap *heap, int item, struct indentedMargins *margins, struct blockLengths *lengths) __asm__("FUN_08ad924c");
+void readBlockLengths(struct itemHeap *heap, int item, struct indentedMargins *margins, struct blockLengths *lengths)
+{
+    int content = itemContent(heap, item);
+    struct sizedText *p = ITEM(heap, item);
+    char *box = ITEM(heap, content);
+    struct declarations text;
+    int unit;
+
+    openText(&text, &p->text, &heap->browser->strings);
+    margins->indent = readIndent(&text);
+    readMargins(&text, lengths->margins, ((int *)heap->view)[4]);
+    readLengths(&text, margins->lengths, 48);
+    readLengths(&text, lengths->lengths, 65);
+    resolveLengths(heap, &text, (int)box, (int)margins->lengths, lengths->lengths, 0);
+    lengths->minimum = readMinimum(&text, &unit);
+    if (unit == 4)
+        lengths->minimum = 0;
+    lengths->maximum = readMaximum(&text, &unit);
+    if (unit == 4)
+        lengths->maximum = 0x7fffffff;
+    limitMargins(heap, margins, &lengths->minimum, &lengths->maximum);
 }

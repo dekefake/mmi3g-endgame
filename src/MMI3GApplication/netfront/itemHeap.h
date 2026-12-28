@@ -12,6 +12,7 @@ struct itemType {
 struct theme;
 struct stylePool;
 struct regionList;
+struct document;
 
 struct browser {
     int x0[7];
@@ -85,6 +86,7 @@ struct editState {
 
 struct itemHeap;
 
+#define DOCUMENT_NODES(document) ((document) ? (struct itemHeap *)((char *)(document) + 0x398) : 0)
 #define VIEW_FRAMES(view) ((struct itemHeap *)((char *)(view) + 0xba0))
 
 struct itemHeap {
@@ -98,7 +100,7 @@ struct itemHeap {
     int root;
     struct stylePool *defaults;
     unsigned flags;
-    int x24;
+    struct document *document;
     struct view *view;
     int x2c[2];
     int composed;

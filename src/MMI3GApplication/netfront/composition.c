@@ -13,6 +13,14 @@ struct editItem {
     struct editState state;
 };
 
+struct laidOutPage {
+    const struct itemType *type;
+    int x4[4];
+    unsigned flags;
+    int text;
+    short offset;
+};
+
 struct changedCell {
     int x0[6];
     unsigned flags;
@@ -34,6 +42,15 @@ struct linkedItem {
 
 int createItem(struct itemHeap *heap, int near, int element, int mode, int flags, int *item) __asm__("FUN_08ab2968");
 int itemContent(struct itemHeap *heap, int item) __asm__("FUN_08acf7d0");
+int needsLayout(struct itemHeap *heap, int item, int a, int text, int offset) __asm__("FUN_08a6cc14");
+int enclosingLine(struct itemHeap *heap, int item) __asm__("FUN_08acd530");
+int isInsideMarker(struct itemHeap *heap, int near) __asm__("FUN_08ab7f84");
+int findLine(struct itemHeap *heap, int near, int *element, int *line, int *style, int *x, int *after) __asm__("FUN_08ab43e8");
+int splitBefore(struct itemHeap *heap, int style, int x) __asm__("FUN_08ab2350");
+int splitAfter(struct itemHeap *heap, int style, int x) __asm__("FUN_08ab20f0");
+void linkContent(struct itemHeap *heap, int item, int kind, int content) __asm__("FUN_08ab4744");
+int placeSplit(struct itemHeap *heap, int item, int line, int split, int *element) __asm__("FUN_08ab80bc");
+int applyContent(struct itemHeap *heap, int item) __asm__("FUN_08ae27fc");
 void freeBuffer(int buffer) __asm__("FUN_08b03e3c");
 void closeEditedLine(struct itemHeap *heap, int line, int flags) __asm__("FUN_08aca834");
 void noteTableChange(struct itemHeap *heap, int item, struct changedCell *cell) __asm__("FUN_08aca788");
@@ -370,4 +387,29 @@ void limitLayout(struct itemHeap *heap, int item, int limit)
         }
         item = ITEM_PARENT(heap, item);
     }
+}
+
+int isLaidOut(struct itemHeap *heap, int item) __asm__("FUN_08acd5d0");
+int placeMark(struct itemHeap *heap, int near, int *element, int item, int text, unsigned flags) __asm__("FUN_08acf06c");
+int placeMark(struct itemHeap *heap, int near, int *element, int item, int text, unsigned flags)
+{
+    int style, x, after, line;
+    int before, split;
+
+    if (isInsideMarker(heap, near))
+        return 1;
+    if (!findLine(heap, near, element, &line, &style, &x, &after))
+        return 0;
+    before = (flags & 12) == 4;
+    split = before ? splitBefore(heap, style, x) : splitAfter(heap, style, x);
+    if (!split)
+        return 0;
+    linkContent(heap, item, 33, split);
+    if (!insertMark(heap, line, after, split, text))
+        return 0;
+    if (before && !placeSplit(heap, item, line, split, element))
+        return 0;
+    if (!applyContent(heap, item))
+        return 0;
+    return 1;
 }

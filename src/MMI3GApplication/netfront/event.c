@@ -9,16 +9,37 @@ struct event {
     int x10[3];
     int time;
     int keys[4];
-    int x30[13];
+    int x;
+    int y;
+    int state;
+    int x3c[5];
+    int screenX;
+    int screenState;
+    int x58;
+    int screenY;
+    int movement;
+};
+
+struct handlers {
+    int x0[21];
+    int (*event)(struct itemHeap *heap, struct event *event, int a, int *result);
 };
 
 struct input {
     int kind;
-    int x4[11];
+    int x4;
+    int x;
+    int y;
+    int state;
+    int left;
+    int entered;
+    int x1c[5];
     int pressed;
     int button;
     int doubled;
-    int x3c[3];
+    int screenX;
+    int screenY;
+    int movement;
     int time;
 };
 
@@ -330,4 +351,74 @@ void updateElementState(struct itemHeap *heap, int item)
     if (state->flags >> 24 & 1)
         state->flags |= 2;
     state->flags &= ~0x1000000;
+}
+
+void handleInput(struct itemHeap *heap, struct input *input, int *result) __asm__("FUN_08ac74a8");
+void handleInput(struct itemHeap *heap, struct input *input, int *result)
+{
+    struct event event;
+    int (*handler)(struct itemHeap *, struct event *, int, int *);
+
+    if (input->kind == 1) {
+        if (input->left != 0x10000) {
+            initEvent(&event, input, 27);
+            event.x = input->left;
+            event.y = input->entered;
+            event.state = input->state;
+            handler = ((struct handlers *)heap->defaults)->event;
+            if (handler)
+                handler(heap, &event, 0, result);
+        }
+        if (input->entered == 0xffff)
+            return;
+        initEvent(&event, input, 26);
+        event.x = input->left;
+        event.y = input->entered;
+        event.state = input->state;
+    } else if (input->kind == 2) {
+        if (input->left == 0x10000)
+            return;
+        initEvent(&event, input, 28);
+        event.x = input->left;
+        event.y = input->entered;
+        event.state = input->state;
+    } else {
+        int kind;
+
+        switch (input->kind) {
+        case 3:
+            kind = 5;
+            break;
+        case 4:
+            kind = 6;
+            break;
+        case 7:
+            kind = 3;
+            break;
+        case 5:
+            kind = 8;
+            break;
+        case 6:
+            kind = 10;
+            break;
+        case 8:
+            kind = 4;
+            break;
+        case 9:
+            kind = 11;
+            break;
+        default:
+            return;
+        }
+        initEvent(&event, input, kind);
+        event.x = input->x;
+        event.y = input->y;
+        event.screenX = input->screenX;
+        event.screenY = input->screenY;
+        event.screenState = input->state;
+        event.movement = input->movement;
+    }
+    handler = ((struct handlers *)heap->defaults)->event;
+    if (handler)
+        handler(heap, &event, 0, result);
 }

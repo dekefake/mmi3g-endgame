@@ -12077,3 +12077,4 @@ split src/MMI3GApplication/netfront/itemLink.c
 split src/MMI3GApplication/netfront/itemText.c
 split src/MMI3GApplication/netfront/pageView.c
 split src/MMI3GApplication/netfront/styleHeap.c
+split src/MMI3GApplication/netfront/element.c
