@@ -139,7 +139,6 @@ Proprietary, no public source, not to be decompiled (about 444 KB of code):
 
 - `WMAFileDecodeClose` (080830c0, .942): metadata address in r0 instead of r1, and the registers of the end block.
 - `WMA_LoadAudioObject` (08085400, .867): allocation.
-- `audecCheckInitParams` (080888e0, .916): the original loads 44100 twice, ours shares it through cse. Ruled out: nested tests, `switch`, test order.
 - `audecInput` (080897e0, .905): the 64-bit time is loaded before the arguments are stored.
 - `prvDecodeInfo` (08089c20, .914): the version bits are spilled in ours.
 - `auReconCoefficentsHighRate_Dec` (0808bce0, .817): allocation.
