@@ -25,10 +25,12 @@ struct gd_sps {
     int mbaff;
 };
 
+struct gd_mbi;
+struct gd_blk;
+
 struct gd_info {
     int a;
     int b;
-    void *c;
 };
 
 struct gd_sink {
@@ -41,7 +43,7 @@ struct gd_sink {
     virtual void f6();
     virtual int SetSlice(gd_info *i);
     virtual void f8();
-    virtual int SetPic(gd_slice *s, int w);
+    virtual int SetPic(gd_slice *s, int w, int h);
     virtual void f10();
     virtual void f11();
     virtual void f12();
@@ -54,7 +56,7 @@ struct gd_ops {
     virtual void f1();
     virtual void f2();
     virtual void f3();
-    virtual void Reset();
+    virtual void SetStride(int ls, int cs);
     virtual void f5();
     virtual void f6();
     virtual void Range(void *a, void *b);
@@ -63,7 +65,7 @@ struct gd_ops {
 
 struct gd_frame {
     unsigned char *y;
-    union { unsigned char *cr; char u_cr_; };
+    unsigned char *cr;
     unsigned char *cb;
 };
 
@@ -119,23 +121,22 @@ struct gd_dec {
     int structure;
     gd_st st;
     char pad1c48[0x1c5c - 0x1c48];
-    void *b0;
-    void *b1;
+    void *bufs;
+    gd_mbi *mbs;
     int x1c64;
-    void *b2;
+    gd_blk *blks;
 };
 
-void gd_dec_slice(gd_dec *d, gd_pps *pps, gd_slice *slice, void *b0, void *b1, void *b2) __asm__("FUN_081e6360");
-void gd_set_pic(gd_member *m, int a, int field, int bottom, void *b0, void *b1, void *b2) __asm__("FUN_081e0780");
+void gd_dec_slice(gd_dec *d, gd_pps *pps, gd_slice *slice, void *bufs, gd_mbi *mbs, gd_blk *blks) __asm__("FUN_081e6360");
+void gd_set_pic(gd_member *m, int a, int field, int bottom, void *bufs, gd_mbi *mbs, gd_blk *blks) __asm__("FUN_081e0780");
 void gd_pps_lists(void *dst, void *src) __asm__("FUN_08259640");
 int gd_msleep(int ms) __asm__("FUN_0824ba40");
 
-void gd_dec_slice(gd_dec *d, gd_pps *pps, gd_slice *slice, void *b0, void *b1, void *b2)
+void gd_dec_slice(gd_dec *d, gd_pps *pps, gd_slice *slice, void *bufs, gd_mbi *mbs, gd_blk *blks)
 {
     gd_info info;
     info.a = pps->x88;
     info.b = pps->x8c;
-    info.c = b0;
     d->sink->SetSlice(&info);
     if (d->busy != 0)
         return;
@@ -152,36 +153,30 @@ void gd_dec_slice(gd_dec *d, gd_pps *pps, gd_slice *slice, void *b0, void *b1, v
     *d->sl = *slice;
     d->mbaff = d->sps->mbaff && !d->sl->field;
     int h = d->hc / (d->sl->field + 1);
-    int h16 = h << 4;
-    int h8 = h << 3;
     d->ph = h;
-    d->ph16 = h16;
-    d->ph8 = h8;
-    int pw = d->w * h;
-    int ws = d->w << 4;
-    d->pwh = pw;
-    d->sink->SetPic(d->sl, ws);
+    d->ph16 = h * 16;
+    d->ph8 = h * 8;
+    d->pwh = d->w * h;
+    d->sink->SetPic(d->sl, d->w * 16, d->ph16);
     int idx = d->sink->Index();
     while (d->st.busy(idx))
         gd_msleep(1);
-    d->b0 = info.c;
-    d->b2 = b2;
-    d->b1 = b1;
+    d->bufs = bufs;
+    d->mbs = mbs;
+    d->blks = blks;
     d->ls = d->sl->field ? d->lstride * 2 : d->lstride;
     d->cs = d->sl->field ? d->cstride * 2 : d->cstride;
-    d->ops->Reset();
+    d->ops->SetStride(d->ls, d->cs);
+    d->y = d->frames[idx].y;
     d->ystride = d->lstride;
-    unsigned char *y = d->frames[idx].y;
-    d->y = y;
-    int st = d->sl->field != 0;
-    d->structure = st;
+    d->structure = d->sl->field != 0;
     if (d->sl->bottom) {
-        d->structure = st + st;
-        d->cur.y = y + (d->ls >> 1);
+        d->structure *= 2;
+        d->cur.y = d->y + (d->ls >> 1);
         d->cur.cr = d->frames[idx].cr + (d->cs >> 1);
         d->cur.cb = d->frames[idx].cb + (d->cs >> 1);
     } else {
-        d->cur.y = y;
+        d->cur.y = d->y;
         d->cur.cr = d->frames[idx].cr;
         d->cur.cb = d->frames[idx].cb;
     }
@@ -192,6 +187,6 @@ void gd_dec_slice(gd_dec *d, gd_pps *pps, gd_slice *slice, void *b0, void *b1, v
         d->ops->Start(d->sink, d->sps, d->pps, d->sl);
         d->ops->Range(d->y, d->y + d->ph16 * d->ls);
     }
-    gd_set_pic(&d->m, d->pps->xa8, d->sl->field, d->sl->bottom, info.c, b1, b2);
+    gd_set_pic(&d->m, d->pps->xa8, d->sl->field, d->sl->bottom, bufs, mbs, blks);
     gd_pps_lists(d->scal, d->pps->scal);
 }

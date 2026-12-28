@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fshort-enums */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c open=0x08045d38 strcpy=0x08044fb8 mmap=0x08045438 mem_offset=0x08045a08 getenv=0x08045198 atoi=0x08045ca8 close=0x08045e10 munmap=0x08045108 memcpy=0x0804524c devctlv=0x08045b58 */
 extern "C" {
 int atexit(void (*f)(void));
@@ -15,10 +15,9 @@ void *memcpy(void *d, const void *s, unsigned n);
 int devctlv(int fd, int dcmd, int sparts, int rparts, const void *sv, const void *rv, int *info);
 }
 
-struct NvVB0 {
+struct NvRefBase {
 };
-struct NvVB : virtual NvVB0 {
-};
+
 struct nv_trace {
     int x0;
     int x4;
@@ -51,7 +50,7 @@ static inline nv_trace *nv_trace_get(void)
 extern const char s_atapi_wakeup_failed[] __asm__("s_082b7b10");
 extern const char s_atapi_sense[] __asm__("s_082b79cc");
 
-enum nb { nb_max = 255 };
+typedef unsigned char nb;
 
 struct NvtiCamPassThru {
     unsigned long cam_flags;
@@ -64,13 +63,13 @@ struct NvtiCamPassThru {
     unsigned char cam_sense_resid;
     unsigned long cam_resid;
     unsigned long cam_timeout;
-    nb cam_sense_len;
-    nb cam_cdb_len;
+    unsigned char cam_sense_len;
+    unsigned char cam_cdb_len;
     unsigned short cam_sglist_cnt;
     unsigned long cam_sense_ptr;
     unsigned long cam_data_ptr;
     unsigned long cam_dxfer_len;
-    nb cam_cdb[16];
+    unsigned char cam_cdb[16];
 };
 
 struct NvtiIov {
@@ -80,8 +79,8 @@ struct NvtiIov {
 
 #define SETIOV(_iov, _addr, _len) ((_iov)->base = (void *)(_addr), (_iov)->len = (_len))
 
-struct NvtiAtapiQnx : virtual NvVB0 {
-    virtual void vb0_();
+struct NvtiAtapiQnx : virtual NvRefBase {
+    virtual int QueryInterface();
     void *rvt;
     int ref;
     int fd;
@@ -97,21 +96,30 @@ struct NvtiAtapiQnx : virtual NvVB0 {
     int Check(NvtiCamPassThru *cpt, unsigned char *sense, int *a, int *b, int c) __asm__("FUN_0817d440");
 };
 
+struct NvtiStartStopCdb {
+    unsigned char opcode;
+    unsigned char immed;
+    unsigned char reserved[2];
+    unsigned char start;
+    unsigned char control;
+};
+
 int NvtiAtapiQnx::Wakeup()
 {
     NvtiCamPassThru cpt = { 0 };
     unsigned char sense[18];
     NvtiIov iov[3];
     int res;
+    NvtiStartStopCdb *cdb = (NvtiStartStopCdb *)cpt.cam_cdb;
 
+    cpt.cam_cdb_len = 12;
+    cpt.cam_flags = 0xc0;
+    cdb->opcode = 0x1b;
+    cdb->start = 1;
     cpt.cam_timeout = 0;
     cpt.cam_sense_ptr = sizeof(cpt);
+    cpt.cam_sense_len = sizeof(sense);
     cpt.cam_dxfer_len = 0;
-    cpt.cam_cdb_len = (nb)12;
-    cpt.cam_flags = 0xc0;
-    cpt.cam_cdb[0] = (nb)0x1b;
-    cpt.cam_cdb[4] = (nb)1;
-    cpt.cam_sense_len = (nb)sizeof(sense);
     SETIOV(&iov[0], &cpt, sizeof(cpt));
     SETIOV(&iov[1], sense, sizeof(sense));
     x11c = 0;

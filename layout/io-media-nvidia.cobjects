@@ -1577,6 +1577,7 @@
 0817cf20 src/io-media-nvidia/nvti_atapi_disable.cc
 0817d140 src/io-media-nvidia/nvti_atapi_clear_status.cc
 0817d160 src/io-media-nvidia/nvti_atapi_reset.cc
+0817d260 src/io-media-nvidia/nvti_atapi_wakeup.cc
 0817d440 src/io-media-nvidia/nvti_atapi_sense.cc
 0817e080 src/io-media-nvidia/nvti_atapi_thunks.cc
 0817e3e0 src/io-media-nvidia/nvti_put_ustr.cc
@@ -2012,6 +2013,7 @@
 081e5fa0 src/io-media-nvidia/nv_h264_decode_c_open.cc .gcc_except_table=0837de34
 081e6140 src/io-media-nvidia/nv_h264_decode_c_close.cc
 081e6240 src/io-media-nvidia/nv_h264_decode_c_sps.cc
+081e6360 src/io-media-nvidia/nv_h264_decode_c_start.cc
 081e66a0 src/io-media-nvidia/nv_h264_decode_c_slice.cc
 081e6700 src/io-media-nvidia/nv_h264_decode_c_mbs.cc
 081e6800 src/io-media-nvidia/nv_h264_decode_c_endpic.cc
@@ -2471,6 +2473,7 @@
 08250fe0 src/io-media-nvidia/nv_vp1_dec_b8.cc
 082514a0 src/io-media-nvidia/nv_vp1_flush.cc
 082515e0 src/io-media-nvidia/nv_vp1_get.cc
+082517a0 src/io-media-nvidia/nv_vp1_dec_x.cc
 08252240 src/io-media-nvidia/nv_vp1_set.cc
 082523e0 src/io-media-nvidia/nv_gdc_new.cc .gcc_except_table=0837efb8
 082524c0 src/io-media-nvidia/nv_ddsp_c_ctor.cc .gcc_except_table=0837efbe
