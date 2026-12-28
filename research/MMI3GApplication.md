@@ -3421,6 +3421,10 @@ Parked functions, with the best attempt and what was ruled out:
   reset, r9 for `isOk`). What is left is `&length`: the original builds it once for the read block and by itself for the first store and the last
   load, ours hoists it in gcse and spends a register on it; `-fno-gcse` gets the registers and loses the rest (76 lines). Not: length
   as an array, struct member, reference or `volatile`, a pointer local, two levels of helpers.
+  Later: with `int isOk = more >> 2` (a zero only combine sees) `isOk` is right (r9), 42 of 203 lines left. The original gives `&length` no
+  register: r8 to r13 go to the temporaries, `isOk`, `size`, the zero, `this` and `data`. Ours has seven references to `&length` over 150
+  instructions, which beats `this` and `data`. Also ruled out: `int *length = &copied` at the top of the function, the address made from `trace`
+  (the store is forgotten or the pointer gets its own slot), register pins for `this`, `data` and the zero.
 - `CSNCNavLocationInputImpl::readLI_Error` (081e1b54), branch lengths only: with an "unhandled" flag set in the default
   case the code is the same, but GCC takes the branch to case 51 as too far. A flag that starts at 1 has the right
   lengths and shares the 1 with the range checks. Tried: flag types, an inline lookup function, a zero request,
