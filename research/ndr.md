@@ -174,7 +174,7 @@ without the stock file: every source is one object of the original, in the origi
   `CMutex` +16), the resmgr OCB (`CHfsOcb`, `iofunc_ocb_t` plus read handle, reply id, blocked flag and a
   `CMutex` at +40), `CHfsDevice` (a `CValueQueue` at +0x80, index +0x220, name +0x224 and its length) and the
   name-tree root `CHfsTree` (0x80a3d10, its directory node at +4).
-- HFS nodes (`CHfsNodes.cc`): `CNode` (vptr, id, three info words) is the abstract name-tree node; its
+- HFS nodes (`CHfsNodes.h`): `CNode` (vptr, id, three info words) is the abstract name-tree node; its
   `openAttr` takes an attribute from `CAttribPool` (singleton 0x80a3fac, 30 entries of 0x98: an `iofunc_attr_t`
   whose `inode` is the node id and marks the entry used, the node info at +112, the node at +124). `CIDNode`
   (40 bytes) links through +20 into the `CIDNodeList` singleton (0x80a3f98) and holds its object (+24) and the
@@ -367,8 +367,7 @@ without the stock file: every source is one object of the original, in the origi
   listed as 0x80883fc in `ndr.bodies`) matches in `COperator.cc` with devirtualised
   `CIOSErrorObject::value(-1)` on `default:`.
 
-## Not built
+## Check tool
 
-`CHfsNodes.cc` is not built: all its functions are in the other `CHfs*`, `CIDNode*` and `CNode` sources.
 `tools/ndrcheck.py` reports `hfsConfigure.cc`'s 0x808453c (it counts the static initializer behind it) and cannot compile `multicore.cc`
 (`crcTable.inc` is written by the build).
