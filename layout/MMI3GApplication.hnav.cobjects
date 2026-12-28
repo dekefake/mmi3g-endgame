@@ -4524,6 +4524,7 @@ split src/MMI3GApplication/xaclib/xacParseHouse.c
 split src/MMI3GApplication/xaclib/xacMixSearch.c
 split src/MMI3GApplication/xaclib/xacViaLimit.c
 split src/MMI3GApplication/xaclib/xacVia.c
+split src/MMI3GApplication/xaclib/xacCheckVia.cc
 split src/MMI3GApplication/xaclib/xacAreaCodes.c
 split src/MMI3GApplication/xaclib/xacMixSelect.c
 split src/MMI3GApplication/xaclib/xacMix.c
