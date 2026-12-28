@@ -189,9 +189,8 @@ h12 counted rounds per entry of the high-range slice from the h-round job lists 
 (`targets.txt`) and h4 (the intro above) swept every draft, h6, h7, h8 and h10 the 30-41 closest, plus the rounds
 named in the entries and in the h1, h3 and h5 commits; 58 entries had 3 or more and are now hard-parked. Of the
 other thirteen, five more are hard-parked after h12's tries; `unc_path_resolve.cc`, `nv_ps_demux_ctor.cc`,
-`nv_netdir_enum.cc`, `nv_h264dec_pool_alloc.cc`, `nv_video_ipc_thread_ctor.cc`, `nv_h264_nbr_abc.cc`,
-`nv_ts_parser_eit.cc` (h2, h4 and h12's asm-line drop check only) are left for a regular
-round. Several drafts are shorter or longer than the original's whole span, so h12 scored with an alignment-robust
+`nv_netdir_enum.cc`, `nv_h264dec_pool_alloc.cc`, `nv_video_ipc_thread_ctor.cc`, `nv_h264_nbr_abc.cc`
+are left for a regular round. Several drafts are shorter or longer than the original's whole span, so h12 scored with an alignment-robust
 instruction diff (`out/wip/unpark-iom-h12/ld.py SRC FN [-n] [-s]`, difflib over the whole gap) next to `sc.py`.
 
 hp6 matched `nv_seg_range.cc` and `nv_crc_init.cc` (greg order from block frequency and from hoisted invariants,
@@ -1444,8 +1443,7 @@ they wait for a separate agent with a fresh approach.
   `if (m_program != m_progs[i].number) { ...; return 0; } return 0;` (the early-return form keeps an extra frame
   slot), and `operator[]` reads `b` into a local first (`TsProgram *p = b; return p[i];`), which swaps the `12`
   multiplier and the list offset into the original's r13/r4.
-  `CNvTransportParser` section handlers (0x81acd60..0x81af060, 300-1500 lines, SjLj) are left in asm; the
-  four 52-byte-entry section handlers (0x81af9a0..0x81b0480) are `nv_ts_desc_sections.cc`. The C2/C1 constructor is
+  The four 52-byte-entry section handlers (0x81af9a0..0x81b0480) are `nv_ts_desc_sections.cc`. The C2/C1 constructor is
   `nv_ts_parser_ctor.cc`: its member list (NIT/SDT/PAT/PMT infos, the two `new[]` tables as a `CNvArray<T>` whose
   `operator T *()` gives the `this + 0x5c` loads) is the full parser layout; an unused `char[4]` local supplies a
   frame word below the function context that the allocator temporaries alone don't. Roles: 0x81acd60 PMT, with
@@ -1456,16 +1454,6 @@ they wait for a separate agent with a fresh approach.
   read off the frame slots of its inlined copies (NIT `(v, p, len)`, SDT `(p, len, v)`). PAT is `nv_ts_parser_pat.cc`:
   one `if (!current || version == old) return 0`, the `new` arm last in its if/else (else no frame pointer), the
   init-path trace getter with `__builtin_expect` and the loop one without, `TsProgram` set field by field.
-  **Hard-parked.** Rounds h2, h4, h13, hp12, hp28. `park/nv_ts_parser_eit.cc` (`ParseEIT`, `FUN_081af060`, 815 of 1184 halfwords differ, first at +0x18; hp28: `NvTsSection *const s`, 800 to 794 over the whole span): frame,
-  literal pool and float code match. Left: the original stores `f` before `s` in the prologue, and reload and
-  rename registers differ throughout, the BCD time decode included. `*const` parameters, the order of the
-  `len`/`br` locals, `int` vs `unsigned` for `len` and `k`, a 16-flag sweep and a shift-based BCD decode (876) don't
-  help.
-  hp12: the generic move/type/expect/launder sweep found nothing (586 ld.py lines).
-  h13: the original's `s` spill comes after the function-context personality store, so in its RTL the parameter copy
-  sits after the SjLj setup. Moving the draft's `"+r"` launder from `f` to `s` is 801 (alignment-robust 579 against
-  586) and leaves the order; dropping either launder is 804-824, and a local copy of `s` or `f` taken at the top,
-  after `len` or after the bit reader still spills the parameter in the prologue (807-836).
 
 ## PTS tracking, DVD file, stream device, command queue and file-source reader (0x81942c0 on)
 

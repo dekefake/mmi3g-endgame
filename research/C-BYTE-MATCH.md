@@ -16428,3 +16428,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A register that rename leaves alone at a branch test, twice the same one**: it is live into the call behind the test, so the tested value is one more argument
   (`if (d->sig) x->Signal(0, d->sig);`). A `void` callee changes the reloads of the arguments.
 - `@(0,rN)` comes from an object member behind offset 60 (`d->sub.q`): write the whole path, a local pointer to the sub-object gives `@rN` and lets gcse share its members.
+- **Reload picks other registers all over a large function, code and size alike**: score per basic block with an alignment-robust diff and work on the first inexact block. One block's
+  variables decide the spills of the whole function: a BCD decode written as six digit variables, lowest digit first, instead of `(t >> 4 & 15) * 10 + (t & 15)` made everything ahead of
+  it exact (`nv_ts_parser_eit.cc`, 794 to 0).
+- A value in a register two places down the allocation order, live across a branch (so rename left it alone): one variable reused for several reads (`t = br.Read(16); ... t = br.Read(24);`).
+- **A constant loaded again right behind a use of it**: one register fewer was free, so something is already live there, such as the address of a local array passed to an inline helper
+  (`BcdTime(t, hms)`) that ours computes only at the stores.
+- **Loads and stores of a struct copy in another order** come from the alias sets of the members: a pair of loads ahead of a pair of stores is a nested struct of two or more words, a load
+  that passes an earlier store has another type (enum, `unsigned long`), and a one-word struct member conflicts with plain members but not with its neighbour struct. Zero stores in an
+  order other than the offsets are a nested struct's constructor body.
