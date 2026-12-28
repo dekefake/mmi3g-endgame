@@ -5,7 +5,7 @@ typedef struct {
 
 #define AUDIBLE(t) ((t) > 0.0f ? (t) > 1.0e-10f : (t) < -1.0e-10f)
 
-void biquad(const Biquad *const s, const float *const coef, float *const x, const int n)
+void iir_float(const Biquad *const s, const float *const coef, float *const x, const int n)
 {
     int i, j, stages;
     const float *c;

@@ -61,7 +61,7 @@ int track_level(unsigned mode, float *a, float *r, short n, float up, float down
 void follow_range(unsigned mode, float *x, short lo, short hi, float a, float b, float c, int flag, float *s);
 void band_extend(float *a, float *b, const Band *rows, short limit, short gain, int mirror, short k0, short k1,
                  short k2, float *g, int *flag);
-void copy_complex(Complex *d, const Complex *s, int n);
+void cvec_dup_array(Complex *d, const Complex *s, int n);
 void vec_log(const float *const src, float *const dst, const int n);
 
 static __inline__ void to_level(const float *x, float *y)
@@ -114,7 +114,7 @@ int high_step(const Complex *a, const Complex *b, Frame *f, Stage *s, HighStep *
         band_extend(mag, o->f60, o->f44, o->h28, o->h30, o->f0, o->h52, o->h54, o->h56, g, &out->f24);
     else
         out->f24 = 0;
-    copy_complex(out->f0, b, o->f8);
+    cvec_dup_array(out->f0, b, o->f8);
     StarRec_PAL_memcpy(out->f4, s->f12, o->f8 * 4);
     StarRec_PAL_memcpy(out->f8, s->f16, o->f8 * 4);
     StarRec_PAL_memcpy(out->f12, s->f20, o->f8 * 4);

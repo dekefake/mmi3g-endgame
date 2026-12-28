@@ -92,7 +92,7 @@ typedef struct {
 } Names;
 
 void free_all(SseMem *m, int n, void **arr);
-void pool_free(SseMem *m, void *p);
+void memory_free_area(SseMem *m, void *p);
 int mem_destroy(SseMem **pp);
 int filter_free(SseMem *mem, void **p, void **q);
 int filter_release(SseMem *mem, void **p, void **q);
@@ -123,17 +123,17 @@ static __inline__ void free_rows(SseHandle *h)
             for (i = 0; i < n; i++) {
                 Row *r = &h->rows[i];
 
-                pool_free(mem, r->f0);
-                pool_free(mem, r->f4);
-                pool_free(mem, r->f8);
-                pool_free(mem, r->fc);
-                pool_free(mem, r->f10);
-                pool_free(mem, r->f14);
-                pool_free(mem, r->f18);
-                pool_free(mem, r->f20);
-                pool_free(mem, r->f1c);
+                memory_free_area(mem, r->f0);
+                memory_free_area(mem, r->f4);
+                memory_free_area(mem, r->f8);
+                memory_free_area(mem, r->fc);
+                memory_free_area(mem, r->f10);
+                memory_free_area(mem, r->f14);
+                memory_free_area(mem, r->f18);
+                memory_free_area(mem, r->f20);
+                memory_free_area(mem, r->f1c);
             }
-        pool_free(mem, h->rows);
+        memory_free_area(mem, h->rows);
     }
 }
 
@@ -163,8 +163,8 @@ int sseDeInit(SseHandle **ph, Names **pn)
         if (h != 0) {
             free_all(mem, e->f0, e->f8);
             free_all(mem, e->f4, e->fc);
-            pool_free(mem, e->f10);
-            pool_free(mem, e);
+            memory_free_area(mem, e->f10);
+            memory_free_area(mem, e);
             *pn = 0;
         } else
             ret = 0x105;
@@ -172,19 +172,19 @@ int sseDeInit(SseHandle **ph, Names **pn)
     if (ret == 0 && h != 0 && ph != 0) {
         c = &h->cfg;
         StarRec_PAL_strncpy(h->f134, g_empty, 200);
-        pool_free(mem, c->fcc);
+        memory_free_area(mem, c->fcc);
         if (h->f21c != 0 && h->f224 != 0)
             for (i = 0; i < c->fe; i++)
                 if (release_obj10(mem, &h->f21c[i], &h->f224[i]) != 0)
                     ret = 0x106;
-        pool_free(mem, h->f21c);
-        pool_free(mem, h->f224);
+        memory_free_area(mem, h->f21c);
+        memory_free_area(mem, h->f224);
         if (h->f220 != 0 && h->f228 != 0)
             for (i = 0; i < c->fe4; i++)
                 if (release_obj10(mem, &h->f220[i], &h->f228[i]) != 0)
                     ret = 0x106;
-        pool_free(mem, h->f220);
-        pool_free(mem, h->f228);
+        memory_free_area(mem, h->f220);
+        memory_free_area(mem, h->f228);
         if (release_obj8(mem, &h->f254, &h->f258) != 0)
             ret = 0x106;
         if (filter_release(mem, &h->f25c, &h->f260) != 0)
@@ -205,14 +205,14 @@ int sseDeInit(SseHandle **ph, Names **pn)
             for (i = 0; i < c->fe8; i++)
                 if (release_obj13(mem, &h->f29c[i], &h->f2a0[i]) != 0)
                     ret = 0x106;
-        pool_free(mem, h->f29c);
-        pool_free(mem, h->f2a0);
-        pool_free(mem, h->f2a4);
+        memory_free_area(mem, h->f29c);
+        memory_free_area(mem, h->f2a0);
+        memory_free_area(mem, h->f2a4);
         if (h->f2a8 != 0)
             for (i = 0; i < c->fe8; i++)
                 if (release_obj(mem, &h->f2a8[i]) != 0)
                     ret = 0x106;
-        pool_free(mem, h->f2a8);
+        memory_free_area(mem, h->f2a8);
         if (h->f2ac != 0)
             if (release_obj11(mem, &h->f2ac, &h->f2b0) != 0)
                 ret = 0x106;
@@ -222,14 +222,14 @@ int sseDeInit(SseHandle **ph, Names **pn)
             for (i = 0; i < c->fec; i++)
                 if (release_obj2(mem, &h->f23c[i], &h->f240[i]) != 0)
                     ret = 0x106;
-        pool_free(mem, h->f23c);
-        pool_free(mem, h->f240);
+        memory_free_area(mem, h->f23c);
+        memory_free_area(mem, h->f240);
         if (h->f234 != 0 && h->f238 != 0)
             for (i = 0; i < c->fec; i++)
                 if (release_obj5(mem, &h->f234[i], &h->f238[i]) != 0)
                     ret = 0x106;
-        pool_free(mem, h->f234);
-        pool_free(mem, h->f238);
+        memory_free_area(mem, h->f234);
+        memory_free_area(mem, h->f238);
         if (release_slots(mem, &h->f244, &h->f248) != 0)
             ret = 0x106;
         if (release_obj7(mem, &h->f298, &h->f294) != 0)
@@ -240,11 +240,11 @@ int sseDeInit(SseHandle **ph, Names **pn)
         free_rows(h);
         if (h->f2bc != 0) {
             for (i = 0; i < 32; i++)
-                pool_free(mem, h->f2bc[i]);
-            pool_free(mem, h->f2bc);
+                memory_free_area(mem, h->f2bc[i]);
+            memory_free_area(mem, h->f2bc);
         }
         free_all(mem, 20, h->f2c4);
-        pool_free(mem, h);
+        memory_free_area(mem, h);
         *ph = 0;
         mem_destroy(&mem);
     }

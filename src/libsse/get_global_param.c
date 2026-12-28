@@ -1,13 +1,5 @@
 #include "sse.h"
-
-typedef struct {
-    char name[32];
-    int type;
-    int elem;
-    short count;
-    char mode;
-    signed char group;
-} ParamEntry;
+#include "param_table.h"
 
 typedef struct {
     short f0;
@@ -117,7 +109,6 @@ typedef struct {
     int pad[7];
 } SseInfo;
 
-extern const ParamEntry g_params[] __asm__("d_0003b2a0");
 extern int table_lookup(int i);
 extern char *StarRec_PAL_strcpy(char *dst, const char *src);
 extern int sseGetData(SSE *h, int id, int channel, unsigned int *size, void *buf);
@@ -138,17 +129,17 @@ int get_global_param(SseHandle *h, int idx, int channel, unsigned int *size, voi
     int ret = 0;
     SseConfig *cfg = &h->cfg;
     void *frame = 0;
-    const int type = g_params[idx].type;
+    const int type = g_parameter_table_all[idx].id;
     int count;
     const unsigned int have = *size;
 
     if (h->frames != 0)
         frame = history_frame(h, cfg->f1a);
-    count = g_params[idx].count;
+    count = g_parameter_table_all[idx].count;
     if (type == 1 && h->channels == 1)
         *size = count * sizeof(SseInfo);
     else
-        *size = count * table_lookup(g_params[idx].elem);
+        *size = count * table_lookup(g_parameter_table_all[idx].type);
     if (buf == 0)
         ret = 0x119a;
     else if (*size > have)

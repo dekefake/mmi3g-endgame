@@ -50,6 +50,10 @@ public:
     static CHBTraceHelper* getInstancePtr();
     static CHBTraceHelper& getInstance();
     static CHBTraceHelper* getHelperPtr();
+    void setProcessName(char const* pProcessName);
+    void requestRegister(char const* pTraceProxyName);
+    void initialize(Int32 argc, char const* const* argv, bool doStore);
+    void execute(CHBTraceCommand const& cmd);
     void loadPersistent();
     void storePersistent();
     void killPersistent();
@@ -75,7 +79,8 @@ private:
     static void sendToSysLog(tTraceMessageInfo const& msgInfo);
     static void sendToKernelTrace(tTraceMessageInfo const& msgInfo);
     static void sendToNowhere(tTraceMessageInfo const& msgInfo);
-    void handleCommand(UInt32 command, UInt32 value);
+    void executeCmd(UInt32 command, Int32 value);
+    bool const isServerCompatibleWith(CHBVersion const& requiredVersion);
     void callCallback(CHBTraceCommand const& command);
     void sendProcessInfo();
     void sendScopeList();

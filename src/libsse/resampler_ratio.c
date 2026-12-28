@@ -118,7 +118,7 @@ int resampler_ratio(SseMem *m, const RatioIn *in, Ratio **pp, int *out, short *u
             ret = 0x10f;
     }
     if (ret == 0)
-        ret = mem_alloc(m, bj * r->h14, 2, (void **)&r->f8);
+        ret = mem_get_elems(m, bj * r->h14, 2, (void **)&r->f8);
     if (ret == 0)
         ret = vec_new2(m, *r->f4, &r->f0);
     if (ret == 0) {

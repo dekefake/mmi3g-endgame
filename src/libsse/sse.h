@@ -51,7 +51,7 @@ typedef struct {
     int total;
 } SseMem;
 
-int mem_alloc(SseMem *m, int size, int count, void **out);
+int mem_get_elems(SseMem *m, int size, int count, void **out);
 int mem_bytes(SseMem *m, int n, void **out);
 
 #endif

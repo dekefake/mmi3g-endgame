@@ -50,7 +50,7 @@ int alloc_rows(SseHandle *h)
     int ret;
     Row *r;
 
-    ret = mem_alloc(mem, n, sizeof(Row), (void **)&h->rows);
+    ret = mem_get_elems(mem, n, sizeof(Row), (void **)&h->rows);
     if (ret == 0) {
         if (n > 1) {
             int i;
@@ -60,24 +60,24 @@ int alloc_rows(SseHandle *h)
             for (i = 0; i < n && ret == 0; i++) {
                 r = &h->rows[i];
                 if (ret == 0)
-                    ret = mem_alloc(mem, width, 8, &r->f0);
+                    ret = mem_get_elems(mem, width, 8, &r->f0);
                 if (ret == 0)
-                    ret = mem_alloc(mem, len, 4, &r->f4);
+                    ret = mem_get_elems(mem, len, 4, &r->f4);
                 if (ret == 0)
-                    ret = mem_alloc(mem, len, 4, &r->f8);
+                    ret = mem_get_elems(mem, len, 4, &r->f8);
                 if (ret == 0)
-                    ret = mem_alloc(mem, len, 4, &r->fc);
+                    ret = mem_get_elems(mem, len, 4, &r->fc);
                 if (ret == 0)
-                    ret = mem_alloc(mem, len, 4, &r->f10);
+                    ret = mem_get_elems(mem, len, 4, &r->f10);
                 if (ret == 0)
-                    ret = mem_alloc(mem, len, 4, &r->f14);
+                    ret = mem_get_elems(mem, len, 4, &r->f14);
                 if (ret == 0)
-                    ret = mem_alloc(mem, len, 4, &r->f18);
+                    ret = mem_get_elems(mem, len, 4, &r->f18);
                 if (ret == 0)
                     ret = mem_bytes(mem, 8, &r->f20);
                 if (c->f48 != 1)
                     if (ret == 0)
-                        ret = mem_alloc(mem, len, 4, &r->f1c);
+                        ret = mem_get_elems(mem, len, 4, &r->f1c);
             }
         } else {
             void **a;

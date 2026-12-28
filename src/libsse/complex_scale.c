@@ -1,4 +1,4 @@
-void complex_scale(float *dst, const float *src, int n, float k)
+void complex_scale_vec(float *dst, const float *src, int n, float k)
 {
     int i;
 

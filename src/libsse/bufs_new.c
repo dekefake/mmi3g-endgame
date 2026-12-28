@@ -107,20 +107,20 @@ int bufs_new(SseMem *m, const Cfg *c, Obj **pa, Out **pb)
                 ret = vec_new2(m, n, &o->f200);
             }
             if (ret == 0)
-                ret = mem_alloc(m, size, 2, &o->f56);
+                ret = mem_get_elems(m, size, 2, &o->f56);
             if (ret == 0)
-                ret = mem_alloc(m, o->f20, 8, &o->f64);
+                ret = mem_get_elems(m, o->f20, 8, &o->f64);
             if (ret == 0)
-                ret = mem_alloc(m, size, 4, &o->f60);
+                ret = mem_get_elems(m, size, 4, &o->f60);
             if (ret == 0)
-                ret = mem_alloc(m, c->f218, 2, &o->f48);
+                ret = mem_get_elems(m, c->f218, 2, &o->f48);
             if (ret == 0)
-                ret = mem_alloc(m, c->f218, 2, &o->f52);
+                ret = mem_get_elems(m, c->f218, 2, &o->f52);
             o->f116 = 0;
             if (ret == 0)
-                ret = mem_alloc(m, 9, 4, &o->f76);
+                ret = mem_get_elems(m, 9, 4, &o->f76);
             if (ret == 0)
-                ret = mem_alloc(m, 9, 4, &o->f80);
+                ret = mem_get_elems(m, 9, 4, &o->f80);
             if (ret == 0)
                 ret = mem_scratch(m, o->f20 * 2, 8, &o->f72);
             if (ret == 0) {

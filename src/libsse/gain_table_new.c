@@ -24,7 +24,7 @@ typedef struct {
 } Out;
 
 extern int mem_bytes(SseMem *m, int n, void **out);
-extern int mem_alloc(SseMem *m, int size, int count, void **out);
+extern int mem_get_elems(SseMem *m, int size, int count, void **out);
 extern float level_curve(short a, float b);
 extern int reset_table(Obj *o, Out *p);
 int gain_table_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
@@ -51,7 +51,7 @@ int gain_table_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
         }
     }
     if (ret == 0)
-        ret = mem_alloc(m, (unsigned short)c->h8, 4, &p->f4);
+        ret = mem_get_elems(m, (unsigned short)c->h8, 4, &p->f4);
     if (ret == 0) {
         o->h6 = c->h10 + 15;
         o->f0 = (unsigned short)c->h8;

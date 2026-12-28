@@ -17,8 +17,8 @@ typedef int (*ReadFn)(MStream *s, void *dst, int n);
 
 static int check_fields(Rd *c, int k, int m);
 static int check_size(Rd *c, int len);
-static int mem_alloc(SseMem *m, int size, int count, void **out);
-static void pool_free(SseMem *m, void *b);
+static int mem_get_elems(SseMem *m, int size, int count, void **out);
+static void memory_free_area(SseMem *m, void *b);
 extern int reader_check(Rd *c, void *p);
 
 int read_elems(SseMem *pool, Rd *c, void **pp, int size, int a, int b, ReadFn cb)
@@ -38,7 +38,7 @@ int read_elems(SseMem *pool, Rd *c, void **pp, int size, int a, int b, ReadFn cb
                     ret = 0x100;
                 if (ret == 0) {
                     n = c->f28;
-                    if (mem_alloc(pool, n, size, pp) == 0) {
+                    if (mem_get_elems(pool, n, size, pp) == 0) {
                         __asm__ volatile ("" : : "r"(size));
                         ret = 0x309;
                         if (cb(&c->s, *pp, n) == n) {
@@ -46,7 +46,7 @@ int read_elems(SseMem *pool, Rd *c, void **pp, int size, int a, int b, ReadFn cb
                             c->ff4 = 1;
                         }
                         if (ret != 0) {
-                            pool_free(pool, *pp);
+                            memory_free_area(pool, *pp);
                             *pp = 0;
                         } else
                             c->f80[c->cnt++] = *pp;

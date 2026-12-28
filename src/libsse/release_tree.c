@@ -9,7 +9,7 @@ typedef struct {
 } Tree;
 
 int release_box(void *a, void *pp);
-static void pool_free(void *a, void *b);
+static void memory_free_area(void *a, void *b);
 
 void release_tree(void *a, Tree **pp)
 {
@@ -19,10 +19,10 @@ void release_tree(void *a, Tree **pp)
         release_box(a, t->f32);
         release_box(a, t->f24);
         release_box(a, t->f16);
-        pool_free(a, t->f44);
-        pool_free(a, t->f36);
-        pool_free(a, t->f40);
-        pool_free(a, t);
+        memory_free_area(a, t->f44);
+        memory_free_area(a, t->f36);
+        memory_free_area(a, t->f40);
+        memory_free_area(a, t);
         *pp = 0;
     }
 }

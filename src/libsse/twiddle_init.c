@@ -1,6 +1,5 @@
 #include "sse.h"
-
-extern const float g_sin[] __asm__("d_0003d12c");
+#include "trig_tables.h"
 
 void twiddle_init(Complex *dst, const int bin, const int size, const int n)
 {
@@ -15,8 +14,8 @@ void twiddle_init(Complex *dst, const int bin, const int size, const int n)
     step *= bin;
     for (i = 0; i < n; i++) {
         idx = step * i;
-        dst[i].im = g_sin[idx & 255] * (float)(1 - ((idx & 256) >> 7));
+        dst[i].im = g_sin_table_256[idx & 255] * (float)(1 - ((idx & 256) >> 7));
         idx += 128;
-        dst[i].re = g_sin[idx & 255] * (float)(1 - ((idx & 256) >> 7));
+        dst[i].re = g_sin_table_256[idx & 255] * (float)(1 - ((idx & 256) >> 7));
     }
 }

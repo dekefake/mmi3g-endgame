@@ -7,6 +7,8 @@ int mask_range(int type);
 int write_nr4(int id, const void *p, int n);
 int write_ni2(int id, const void *p, int n);
 
+static const char function_name[] __attribute__((used)) = "SwRec_WriteDataStruct";
+
 int write_table(int id, SlotInfo *info, const void *data, const int *types, int n)
 {
     int err = 0;

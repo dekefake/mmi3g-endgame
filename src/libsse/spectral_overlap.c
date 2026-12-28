@@ -1,5 +1,5 @@
 #include "sse.h"
-extern void complex_scale(Complex *dst, const Complex *src, int n, float k);
+extern void complex_scale_vec(Complex *dst, const Complex *src, int n, float k);
 static __inline__ void overlap(Complex *out, Complex *b, Complex *a, int n, const Complex *d)
 {
     int i;
@@ -63,6 +63,6 @@ void spectral_overlap(const Complex *in, int unused, int n, float *p, const floa
     }
     *p++ = in[0].re * w1 - in[0].im * w2 + (w1 * in[1].re + w2 * in[1].im);
     *p = 0.0f;
-    complex_scale((Complex *)start, (Complex *)start, len, 1.334f);
+    complex_scale_vec((Complex *)start, (Complex *)start, len, 1.334f);
     overlap((Complex *)start, b, a, len, d);
 }

@@ -71,6 +71,20 @@ UInt32 const CHBByteStream::doRead(void* buffer, UInt32 const bufSize) const
     return bytesRead;
 }
 
+CHBString& CHBByteStream::dump(CHBString& dumpString) const
+{
+    if (mpData != 0)
+    {
+        CHBString tempString;
+        for (UInt32 idx = 0; idx < mWriteIdx; ++idx)
+        {
+            tempString.format("%.2X ", mpData->mBuffer[idx]);
+            dumpString.append(tempString);
+        }
+    }
+    return dumpString;
+}
+
 void CHBByteStream::reserve(UInt32 newCapacity, bool forceClone)
 {
     if (capacity() < newCapacity || forceClone)

@@ -11,7 +11,7 @@ typedef struct {
 } H;
 
 extern int release_callback(H *, unsigned short);
-extern void pool_free(void *, void *);
+extern void memory_free_area(void *, void *);
 
 int sseDeRegisterCallback(H *const h, const int id)
 {
@@ -25,13 +25,13 @@ int sseDeRegisterCallback(H *const h, const int id)
                 Node *const n = h->table[i];
 
                 if (n != 0 && id == n->id) {
-                    pool_free(h->mem, n);
+                    memory_free_area(h->mem, n);
                     h->table[i] = 0;
                     i = 20;
                 }
             }
         if (h->count == 0) {
-            pool_free(h->mem, h->table);
+            memory_free_area(h->mem, h->table);
             h->table = 0;
         }
     }

@@ -15,8 +15,8 @@ typedef struct {
 
 static int check_fields(Rd *c, int k, int m);
 static int check_size(Rd *c, int len);
-static int mem_alloc(SseMem *m, int size, int count, void **out);
-static void pool_free(SseMem *m, void *b);
+static int mem_get_elems(SseMem *m, int size, int count, void **out);
+static void memory_free_area(SseMem *m, void *b);
 extern int read_type_list(Rd *c, int k, int count, signed char *types, int *out);
 extern int reader_magic(Rd *c, int sum);
 static int read_typed(MStream *s, int count, signed char *types, int *vals, char *base, int *psum, int *psum2, int *rem);
@@ -49,7 +49,7 @@ int read_array(SseMem *pool, Rd *c, int count, signed char *types, int *vals, in
                 if (ret == 0) {
                     sum = 0;
                     n = c->f28;
-                    ret = mem_alloc(pool, n, size, pp);
+                    ret = mem_get_elems(pool, n, size, pp);
                     if (ret == 0) {
                         dst = *pp;
                         p = 0;
@@ -68,7 +68,7 @@ int read_array(SseMem *pool, Rd *c, int count, signed char *types, int *vals, in
                             }
                         }
                         if (ret != 0) {
-                            pool_free(pool, *pp);
+                            memory_free_area(pool, *pp);
                             *pp = 0;
                         }
                     }

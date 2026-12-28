@@ -1,13 +1,5 @@
 #include "sse.h"
-
-typedef struct {
-    char name[32];
-    int type;
-    int elem;
-    short count;
-    char mode;
-    signed char group;
-} ParamEntry;
+#include "param_table.h"
 
 typedef struct {
     int magic;
@@ -20,7 +12,6 @@ typedef struct {
     unsigned int scratch_size;
 } SseHandle;
 
-extern const ParamEntry g_params[] __asm__("d_0003b2a0");
 extern const char g_empty[] __attribute__((visibility("hidden")));
 extern unsigned int StarRec_PAL_strlen(const char *s);
 extern int parse_name(const char *name, int *idx, int *channel);
@@ -44,7 +35,7 @@ int sseSetDataString(SseHandle *h, const char *name, const char *text)
         StarRec_PAL_strncpy(h->msg, g_empty, 200);
         ret = parse_name(name, &idx, &channel);
         if (ret == 0) {
-            int mode = g_params[idx].group;
+            int mode = g_parameter_table_all[idx].group;
 
             if (mode == 0)
                 ret = 0x108;
@@ -56,7 +47,7 @@ int sseSetDataString(SseHandle *h, const char *name, const char *text)
                 int elem;
 
                 size = h->scratch_size;
-                elem = g_params[idx].elem;
+                elem = g_parameter_table_all[idx].type;
                 ret = read_value(text, elem, h->scratch, &size, 0);
                 if (ret == 0)
                     ret = set_param(h, idx, channel, size, h->scratch);

@@ -16,8 +16,8 @@ typedef struct {
 static int check_params(Rd *c, int a, int b);
 int mstream_read32(MStream *s, void *dst);
 int mstream_skip4(MStream *s, int n);
-int mstream_read32n(MStream *s, char *dst, int n);
-int mstream_read8(MStream *s, void *dst, int n);
+int mstream_fetch_n_ints(MStream *s, char *dst, int n);
+int mem_stream_load_n_byte(MStream *s, void *dst, int n);
 int mstream_getc(MStream *s, char *c);
 
 int read_header(Rd *c, int *hdr, char *buf, int size)
@@ -41,7 +41,7 @@ int read_header(Rd *c, int *hdr, char *buf, int size)
                 ret = 0x309;
             else if (mstream_skip4(s, 1) != 1)
                 ret = 0x309;
-            else if (mstream_read32n(s, (char *)(hdr + 2), 7) != 7)
+            else if (mstream_fetch_n_ints(s, (char *)(hdr + 2), 7) != 7)
                 ret = 0x309;
             else if (mstream_read32(s, &length) != 1)
                 ret = 0x309;
@@ -63,7 +63,7 @@ int read_header(Rd *c, int *hdr, char *buf, int size)
                     }
                 } else if (n >= size)
                     ret = 0x304;
-                else if (mstream_read8(s, buf, n) != n)
+                else if (mem_stream_load_n_byte(s, buf, n) != n)
                     ret = 0x309;
                 else {
                     buf[n] = 0;

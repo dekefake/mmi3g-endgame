@@ -1,5 +1,6 @@
 #include "sse.h"
 #include "config.h"
+#include "filters.h"
 
 typedef struct {
     int f0;
@@ -168,26 +169,6 @@ typedef struct {
 
 unsigned StarRec_PAL_strlen(const char *s);
 extern const char g_empty[] __attribute__((visibility("hidden")));
-
-extern const Filter g_synth_hf __asm__("d_0003a59c");
-extern const Filter g_synth_vr __asm__("d_00039964");
-extern const Filter g_echo_vr512 __asm__("d_00035c0c");
-extern const Filter g_synth_vr512 __asm__("d_00034fd4");
-extern const Filter g_echo_hf512 __asm__("d_0003809c");
-extern const Filter g_synth_hf512 __asm__("d_00037c64");
-extern const Filter g_synth_long __asm__("d_000388c8");
-extern const Filter g_echo_long512 __asm__("d_00037438");
-extern const Filter g_echo_long256 __asm__("d_00038d00");
-extern const Filter g_echo_96 __asm__("d_0003912c");
-extern int g_in_8000 __asm__("d_00034fb4");
-extern int g_in_12000 __asm__("d_00034f74");
-extern int g_in_16000 __asm__("d_00034f54");
-extern int g_in_22050 __asm__("d_00034f34");
-extern int g_in_11025 __asm__("d_00034f94");
-extern int g_out_8000 __asm__("d_00034f14");
-extern int g_out_11025 __asm__("d_00034ef4");
-extern int g_out_12000 __asm__("d_00034ed4");
-extern int g_out_16000 __asm__("d_00034eb4");
 
 extern void set_error(Handle *h, int code);
 extern int mem_isStatic(SseMem *m);
@@ -358,9 +339,9 @@ static __inline__ int set_defaults(Config *c)
     unsigned short length = 64;
     unsigned short band = 0;
     unsigned short first = 0;
-    const Filter *mic = &g_synth_hf;
-    const Filter *synth = &g_synth_hf;
-    const Filter *ref = &g_synth_hf;
+    const Filter *mic = (const Filter *)g_prototype_anal_synth_hf;
+    const Filter *synth = (const Filter *)g_prototype_anal_synth_hf;
+    const Filter *ref = (const Filter *)g_prototype_anal_synth_hf;
     int pitch = 1;
 
     DEFAULT(mode, 1);
@@ -368,7 +349,7 @@ static __inline__ int set_defaults(Config *c)
         length = 118;
         band = 128;
         first = 1;
-        mic = synth = ref = &g_synth_vr;
+        mic = synth = ref = (const Filter *)g_filter_vr_768;
         pitch = 2;
     }
     DEFAULT(rate, 11025);
@@ -394,23 +375,23 @@ static __inline__ int set_defaults(Config *c)
     c->bins = c->fft / 2 + 1;
     if (c->mode == 2) {
         if (c->fft == 512) {
-            mic = ref = &g_echo_vr512;
-            synth = &g_synth_vr512;
+            mic = ref = (const Filter *)g_proto_analysis_vr_1536_512;
+            synth = (const Filter *)proto_filter_synth_vr512_768;
         }
     } else if (c->fft == 512) {
-        mic = ref = &g_echo_hf512;
-        synth = &g_synth_hf512;
+        mic = ref = (const Filter *)g_prototype_hf_analysis;
+        synth = (const Filter *)g_proto_synth_hf;
         if (c->shift > 192) {
-            synth = &g_synth_long;
-            mic = ref = &g_echo_long512;
+            synth = (const Filter *)g_filterbank_synth_long_256;
+            mic = ref = (const Filter *)g_prototype_filter_anal;
         }
     } else {
         if (c->shift > 96) {
-            synth = &g_synth_long;
-            mic = ref = &g_echo_long256;
+            synth = (const Filter *)g_filterbank_synth_long_256;
+            mic = ref = (const Filter *)g_proto_anal_long_256_128;
         }
         if (c->shift >= 92 && c->shift <= 96)
-            ref = synth = mic = &g_echo_96;
+            ref = synth = mic = (const Filter *)filter_shift96_256;
     }
     DEFAULT(synthFilter, (Filter *)synth);
     DEFAULT(micFilter, (Filter *)mic);
@@ -517,36 +498,36 @@ static __inline__ int set_defaults(Config *c)
         if (c->inFilterData == 0)
             switch (c->rate) {
             case 8000:
-                c->inFilterData = &g_in_8000;
+                c->inFilterData = (void *)in_dc_blocker_fs8000;
                 break;
             case 12000:
-                c->inFilterData = &g_in_12000;
+                c->inFilterData = (void *)g_in_dc_block_12000;
                 break;
             case 16000:
-                c->inFilterData = &g_in_16000;
+                c->inFilterData = (void *)g_in_hp_16000;
                 break;
             case 22050:
-                c->inFilterData = &g_in_22050;
+                c->inFilterData = (void *)g_in_dc_filter_fs22k;
                 break;
             default:
-                c->inFilterData = &g_in_11025;
+                c->inFilterData = (void *)g_in_dc_filter_11k;
             }
         if (c->outFilterData == 0)
             switch (c->outRate) {
             case 8000:
-                c->outFilterData = &g_out_8000;
+                c->outFilterData = (void *)g_out_eq_8khz;
                 break;
             case 11025:
-                c->outFilterData = &g_out_11025;
+                c->outFilterData = (void *)out_eq_11025;
                 break;
             case 12000:
-                c->outFilterData = &g_out_12000;
+                c->outFilterData = (void *)g_out_shelf_at_12000;
                 break;
             case 16000:
-                c->outFilterData = &g_out_16000;
+                c->outFilterData = (void *)mic_out_eq_filter_16000_hz;
                 break;
             default:
-                c->outFilterData = &g_out_11025;
+                c->outFilterData = (void *)out_eq_11025;
             }
         ret = 0;
     }

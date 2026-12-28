@@ -1,3 +1,5 @@
+#include "param_table.h"
+
 typedef struct {
     char p[28];
     float f28, f32, f36;
@@ -21,13 +23,6 @@ typedef struct {
     short h40, h42;
 } State;
 
-typedef struct {
-    char p[32];
-    int type, f36;
-    short h40;
-} PEntry;
-
-extern const PEntry g_params[] __asm__("d_0003b2a0");
 extern unsigned table_lookup(int i);
 extern float level_log(float);
 
@@ -36,8 +31,8 @@ extern float level_log(float);
 int get_gain_param(const State *state, const int idx, unsigned *size, void *buf)
 {
     int ret = 0;
-    const int type = g_params[idx].type;
-    const int count = g_params[idx].h40;
+    const int type = g_parameter_table_all[idx].id;
+    const int count = g_parameter_table_all[idx].count;
     float x;
     const Gain *a;
     const Offset *b;
@@ -48,7 +43,7 @@ int get_gain_param(const State *state, const int idx, unsigned *size, void *buf)
         ret = 0x101;
     else {
         const unsigned have = *size;
-        const int unit = g_params[idx].f36;
+        const int unit = g_parameter_table_all[idx].type;
         const unsigned need = count * table_lookup(unit);
 
         *size = need;

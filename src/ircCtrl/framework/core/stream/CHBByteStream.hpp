@@ -4,6 +4,7 @@
 #include "framework/core/base/THBRefCountPointer.hpp"
 #include "framework/core/oswrapper/CHBThreadSafeRefCounter.hpp"
 #include "framework/core/stream/IHBIOStream.hpp"
+#include "framework/core/tscontainers/CHBString.hpp"
 
 class CHBByteStream : public IHBIOStream
 {
@@ -39,6 +40,7 @@ public:
     virtual bool waitToWrite(HBOSTypes::WaitTimeout const timeout);
     virtual bool waitToRead(HBOSTypes::WaitTimeout const timeout);
     virtual void ready();
+    CHBString& dump(CHBString& dumpString) const;
     void resetRead() const;
     void resetWrite();
     void reset();

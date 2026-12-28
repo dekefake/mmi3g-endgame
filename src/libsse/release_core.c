@@ -57,10 +57,10 @@ typedef struct {
     void *f4;
 } CoreWork;
 
-void pool_free(SseMem *m, void *p);
+void memory_free_area(SseMem *m, void *p);
 void free_all(SseMem *m, int n, void **arr);
 void free_all2(SseMem *m, int n, int k, void ***arr);
-void call_27180(SseMem *m, void *p);
+void free_if_pool(SseMem *m, void *p);
 
 int release_core(SseMem *m, Core **po, CoreWork **pw)
 {
@@ -70,8 +70,8 @@ int release_core(SseMem *m, Core **po, CoreWork **pw)
     if (pw != 0 && *pw != 0) {
         CoreWork *w = *pw;
 
-        pool_free(m, w->f4);
-        pool_free(m, w);
+        memory_free_area(m, w->f4);
+        memory_free_area(m, w);
         *pw = 0;
     }
     if (po == 0 || *po == 0)
@@ -79,8 +79,8 @@ int release_core(SseMem *m, Core **po, CoreWork **pw)
     o = *po;
     if (o->f218 != 0) {
         for (i = 0; i < 32; i++)
-            pool_free(m, o->f218[i]);
-        pool_free(m, o->f218);
+            memory_free_area(m, o->f218[i]);
+        memory_free_area(m, o->f218);
     }
     free_all(m, o->f30, o->f120);
     free_all2(m, o->f1c4, o->f30, o->f124);
@@ -99,29 +99,29 @@ int release_core(SseMem *m, Core **po, CoreWork **pw)
     free_all(m, o->f1c4, o->f188);
     free_all(m, o->f1c4, o->f180);
     free_all(m, o->f1c4, o->f19c);
-    pool_free(m, o->f1e8);
-    pool_free(m, o->f1f0);
-    pool_free(m, o->f158);
-    pool_free(m, o->f160);
-    pool_free(m, o->f164);
-    pool_free(m, o->f168);
-    pool_free(m, o->f14c);
+    memory_free_area(m, o->f1e8);
+    memory_free_area(m, o->f1f0);
+    memory_free_area(m, o->f158);
+    memory_free_area(m, o->f160);
+    memory_free_area(m, o->f164);
+    memory_free_area(m, o->f168);
+    memory_free_area(m, o->f14c);
     free_all(m, o->f1c4, o->f12c);
-    pool_free(m, o->f130);
-    pool_free(m, o->f138);
-    pool_free(m, o->f13c);
-    pool_free(m, o->f184);
-    pool_free(m, o->f1a0);
+    memory_free_area(m, o->f130);
+    memory_free_area(m, o->f138);
+    memory_free_area(m, o->f13c);
+    memory_free_area(m, o->f184);
+    memory_free_area(m, o->f1a0);
     free_all(m, o->f1c4, o->f1a4);
-    pool_free(m, o->f1a8);
-    pool_free(m, o->f18c);
-    pool_free(m, o->f190);
-    pool_free(m, o->f194);
-    pool_free(m, o->f198);
-    pool_free(m, o->f20c);
-    pool_free(m, o->f148);
-    call_27180(m, o->f214);
-    pool_free(m, o);
+    memory_free_area(m, o->f1a8);
+    memory_free_area(m, o->f18c);
+    memory_free_area(m, o->f190);
+    memory_free_area(m, o->f194);
+    memory_free_area(m, o->f198);
+    memory_free_area(m, o->f20c);
+    memory_free_area(m, o->f148);
+    free_if_pool(m, o->f214);
+    memory_free_area(m, o);
     *po = 0;
     return 0;
 }

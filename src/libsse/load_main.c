@@ -50,7 +50,7 @@ extern void reader_reset(void *r);
 extern int read_header(void *r, Header *hdr, char *buf, int size);
 extern int skip_data(void *r);
 extern void set_type(int i, int type, int val, char *types, int *vals);
-extern int call_1f750(void *out, int n, char *types, int *vals, Record *rec);
+extern int read_config_fields(void *out, int n, char *types, int *vals, Record *rec);
 extern int check_match(Config *tmp, Config *cfg, char *msg);
 extern int read_table(void **out, unsigned type, unsigned d, int check, Record *rec);
 
@@ -208,7 +208,7 @@ static __inline__ __attribute__((always_inline)) int load_config(Config *cfg, ch
             break;
         }
         if (ret == 0) {
-            ret = call_1f750(&tmp, n, types, vals, rec);
+            ret = read_config_fields(&tmp, n, types, vals, rec);
             if (ret == 0) {
                 ret = check_match(&tmp, cfg, msg);
                 if (tmp.f12 != 0) cfg->f12 = tmp.f12;

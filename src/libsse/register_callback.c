@@ -24,7 +24,7 @@ typedef struct {
 
 extern int mem_ptrs(SseMem *, int, void *);
 extern int cb_register(H *, unsigned short, void *, void *);
-extern void pool_free(void *, void *);
+extern void memory_free_area(void *, void *);
 extern const char cb_stub[] __attribute__((visibility("hidden")));
 
 int sseRegisterCallback(H *const h, int id, void *const func, void *const arg, void *user)
@@ -81,9 +81,9 @@ int sseRegisterCallback(H *const h, int id, void *const func, void *const arg, v
     }
     if (ret != 0)
         if (h != 0) {
-            pool_free(h->mem, node);
+            memory_free_area(h->mem, node);
             if (h->count == 0) {
-                pool_free(h->mem, h->table);
+                memory_free_area(h->mem, h->table);
                 h->table = 0;
             }
         }

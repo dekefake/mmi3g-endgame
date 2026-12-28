@@ -1,4 +1,5 @@
 #include "sse.h"
+#include "param_table.h"
 
 typedef struct {
     int magic;
@@ -6,16 +7,7 @@ typedef struct {
     char msg[200];
 } DataHandle;
 
-typedef struct {
-    char pad[32];
-    int type;
-    char pad2[7];
-    char mode;
-} ParamEntry;
-
 extern unsigned int StarRec_PAL_strlen(const char *s);
-extern int g_pcount __asm__("d_0003b29c");
-extern ParamEntry g_params[] __asm__("d_0003b2a0");
 extern const char g_empty[] __attribute__((visibility("hidden")));
 extern int set_param(SSE *h, int i, void *buf, int size, void *e);
 extern void set_error(SSE *h, int code);
@@ -31,9 +23,9 @@ int sseSetData(SSE *h, int id, void *buf, int size, void *e)
     else {
         int i;
         StarRec_PAL_strncpy(((DataHandle *)h)->msg, g_empty, 200);
-        for (i = 0; i < g_pcount; i++) {
-            if (g_params[i].type == id) {
-                int c = g_params[i].mode;
+        for (i = 0; i < num_parameter; i++) {
+            if (g_parameter_table_all[i].id == id) {
+                int c = g_parameter_table_all[i].group;
                 ret = 0x108;
                 if (c != 0) {
                     if (c == 2 || c == 4) {
@@ -49,7 +41,7 @@ int sseSetData(SSE *h, int id, void *buf, int size, void *e)
                     ret = set_param(h, i, buf, size, e);
                 }
             stop:
-                i = g_pcount;
+                i = num_parameter;
             }
         }
         if (StarRec_PAL_strlen(((DataHandle *)h)->msg) == 0)

@@ -157,12 +157,12 @@ int mstream_getc(MStream *s, char *c)
     return ret;
 }
 
-int mstream_read8(MStream *s, void *dst, int n)
+int mem_stream_load_n_byte(MStream *s, void *dst, int n)
 {
     return mstream_read(s, dst, 1, n);
 }
 
-void mstream_read16(MStream *s, short *dst, int n)
+void mstream_fetch_int16(MStream *s, short *dst, int n)
 {
     int i, cnt;
 
@@ -189,7 +189,7 @@ int mstream_read32(MStream *s, void *dst)
     return ret;
 }
 
-int mstream_read32n(MStream *s, char *dst, int n)
+int mstream_fetch_n_ints(MStream *s, char *dst, int n)
 {
     int i, cnt;
     char *p;
@@ -204,9 +204,9 @@ int mstream_read32n(MStream *s, char *dst, int n)
     return cnt;
 }
 
-int mstream_readFloats(MStream *s, float *dst, int n)
+int mstream_read_real32(MStream *s, float *dst, int n)
 {
-    return mstream_read32n(s, (char *)dst, n);
+    return mstream_fetch_n_ints(s, (char *)dst, n);
 }
 
 int mstream_readTag(MStream *s, unsigned *type, unsigned *size)

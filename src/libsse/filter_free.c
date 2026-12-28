@@ -1,5 +1,5 @@
-extern void pool_free(void *mem, void *p);
-extern void call_27180(void *mem, void *p);
+extern void memory_free_area(void *mem, void *p);
+extern void free_if_pool(void *mem, void *p);
 
 typedef struct {
     int f0, f4;
@@ -32,31 +32,31 @@ int filter_free(void *const mem, Filter **const filters, Buffers **const pools)
             int i;
 
             for (i = 0; i < 32; i++)
-                pool_free(mem, filter->rows[i]);
-            pool_free(mem, filter->rows);
+                memory_free_area(mem, filter->rows[i]);
+            memory_free_area(mem, filter->rows);
         }
         if (filter->stages) {
             const int n = filter->last - filter->first + 1;
             int i;
 
             for (i = 0; i < n; i++)
-                pool_free(mem, filter->stages[i].data);
-            pool_free(mem, filter->stages);
+                memory_free_area(mem, filter->stages[i].data);
+            memory_free_area(mem, filter->stages);
         }
-        pool_free(mem, filter->f60);
-        call_27180(mem, filter->f48);
-        pool_free(mem, filter);
+        memory_free_area(mem, filter->f60);
+        free_if_pool(mem, filter->f48);
+        memory_free_area(mem, filter);
         *filters = 0;
     }
     if (pools != 0 && *pools != 0) {
         Buffers *const buffers = *pools;
 
-        pool_free(mem, buffers->f0);
-        pool_free(mem, buffers->f4);
-        pool_free(mem, buffers->f8);
-        pool_free(mem, buffers->f12);
-        pool_free(mem, buffers->f20);
-        pool_free(mem, buffers);
+        memory_free_area(mem, buffers->f0);
+        memory_free_area(mem, buffers->f4);
+        memory_free_area(mem, buffers->f8);
+        memory_free_area(mem, buffers->f12);
+        memory_free_area(mem, buffers->f20);
+        memory_free_area(mem, buffers);
         *pools = 0;
     }
     return 0;

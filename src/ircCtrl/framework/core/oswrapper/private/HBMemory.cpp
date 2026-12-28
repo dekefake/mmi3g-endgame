@@ -3,12 +3,14 @@
 #include <pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include "framework/core/base/HBError.hpp"
 #include "framework/core/base/THBStartupCaller.hpp"
 #include "framework/core/oswrapper/HBAtomic.hpp"
 #include "framework/core/oswrapper/HBMemory.hpp"
 #include "framework/core/oswrapper/HBOSTypes.hpp"
 #include "framework/core/oswrapper/HBStartupOptions.hpp"
+#include "framework/core/oswrapper/HBSyslog.hpp"
 #include "framework/core/oswrapper/private/CHBMemoryTracer.hpp"
 #include "framework/core/oswrapper/private/HBBacktrace.hpp"
 
@@ -175,6 +177,43 @@ static void* cyclicBoundsCheckDeallocator(void* p, SHBMemTraceData& traceData)
         pthread_mutex_unlock(&traceData.cyclicBoundsCheckSync);
     }
     return p;
+}
+
+void* cyclicBoundsCheckThread(void* pArg)
+{
+    SHBMemTraceData& traceData = *static_cast<SHBMemTraceData*>(pArg);
+    UInt32 const iDelayTime = 10000;
+    pthread_setname_np(0, "[boundchecker]");
+    while (traceData.bRun)
+    {
+        HBSyslog::logMsg(0, HBSyslog::Info, "CyclicBoundsCheck: begin");
+        pthread_mutex_lock(&traceData.cyclicBoundsCheckSync);
+        for (SHBMallocLinker* run = traceData.cyclicBoundsCheckFirst; run != 0; run = run->pNext)
+        {
+            UInt32* ptr = reinterpret_cast<UInt32*>(run + 1);
+            UInt32 const blockSize = *ptr++;
+            UInt32 const startTag = *ptr++;
+            if (startTag != traceData.startTag)
+            {
+                HBSyslog::logMsg(0, HBSyslog::CriticalError, "CyclicBoundsCheck: starttag destroyed");
+                HBError::criticalError(0, "startTag destroyed tag: %08x (expected: %08x) for memory %p", startTag,
+                    traceData.startTag, ptr);
+            }
+            void* const endTag = reinterpret_cast<char*>(ptr) + blockSize;
+            if (memcmp(endTag, &traceData.endTag, sizeof(traceData.endTag)) != 0)
+            {
+                UInt32 v;
+                memcpy(&v, endTag, sizeof(v));
+                HBSyslog::logMsg(0, HBSyslog::CriticalError, "CyclicBoundsCheck: endtag destroyed");
+                HBError::criticalError(0, "endTag destroyed tag: %08x (expected: %08x) for memory %p", v,
+                    traceData.endTag, ptr);
+            }
+        }
+        pthread_mutex_unlock(&traceData.cyclicBoundsCheckSync);
+        HBSyslog::logMsg(0, HBSyslog::Info, "CyclicBoundsCheck: finish");
+        delay(iDelayTime);
+    }
+    return 0;
 }
 
 static SHBMemTraceData* initMemTraceData()

@@ -1,10 +1,5 @@
-typedef struct {
-    char p[32];
-    int type, f36;
-    short h40;
-} PEntry;
+#include "param_table.h"
 
-extern PEntry g_params[] __asm__("d_0003b2a0");
 extern unsigned table_lookup(int i);
 
 typedef struct {
@@ -23,18 +18,18 @@ extern int reset_state(void *);
 int set_delay_param(Delay *delay, const int idx, int count, const void *buf)
 {
     int ret = 0;
-    const PEntry *const entry = &g_params[idx];
-    const int size = entry->h40;
+    const ParamEntry *const entry = &g_parameter_table_all[idx];
+    const int size = entry->count;
     int value;
 
     if (delay == 0)
         ret = 0x102;
     else if (buf == 0)
         ret = 0x101;
-    else if (count != size * table_lookup(entry->f36))
+    else if (count != size * table_lookup(entry->type))
         ret = 0x10e;
     else
-        switch (entry->type) {
+        switch (entry->id) {
         case 0x800:
         case 0xc00:
             init_limits(delay->f48);

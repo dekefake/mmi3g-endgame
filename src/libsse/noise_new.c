@@ -138,13 +138,13 @@ int noise_new(SseMem *m, const NoiseConfig *cfg, Noise **out, void **mem)
             }
         }
         if (ret == 0)
-            ret = mem_alloc(m, o->f372 + 1, 8, &o->f416);
+            ret = mem_get_elems(m, o->f372 + 1, 8, &o->f416);
         if (ret == 0)
-            ret = mem_alloc(m, o->f372 + 1, 8, &o->f420);
+            ret = mem_get_elems(m, o->f372 + 1, 8, &o->f420);
         if (ret == 0)
-            ret = mem_alloc(m, o->f372 + 1, 8, &o->f424);
+            ret = mem_get_elems(m, o->f372 + 1, 8, &o->f424);
         if (ret == 0)
-            ret = mem_alloc(m, o->f372 + 1, 8, &o->twiddle);
+            ret = mem_get_elems(m, o->f372 + 1, 8, &o->twiddle);
         if (ret == 0) {
             unsigned a = ALIGN8(cfg->h8 * 8);
             unsigned b = ALIGN8(cfg->h18 * 4) + ALIGN8(cfg->h18 * 2) + ((cfg->h16 * 4 + 15) & ~7);

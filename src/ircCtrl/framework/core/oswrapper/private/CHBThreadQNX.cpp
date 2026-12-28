@@ -1,9 +1,25 @@
+#include <errno.h>
 #include <pthread.h>
+#include <signal.h>
+#include <stdio.h>
 #include "framework/core/base/HBError.hpp"
 #include "framework/core/oswrapper/CHBThread.hpp"
+#include "framework/core/oswrapper/HBOperatingSystem.hpp"
 
 static bool sTLSKeyInitialized = false;
 static pthread_key_t sKey;
+
+void* CHBThread::startThreadProc(void* p)
+{
+    Int32 const signalsToBlock[] = {SIGPWR, SIGTERM, SIGINT, SIGQUIT};
+    printf("\r");
+    if (HBOperatingSystem::setSignalMask(signalsToBlock, 4, 0, HBOSTypes::BlockSignals) == -1)
+    {
+        HBError::reportOSError(0, errno, "cannot set signal mask for thread");
+    }
+    runThreadProc(p);
+    return 0;
+}
 
 CHBThread* CHBThread::getCurrentThread()
 {

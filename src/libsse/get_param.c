@@ -1,12 +1,4 @@
-typedef struct {
-    char p[32];
-    int type, f36;
-    short h40;
-    char p1;
-    signed char b43;
-} PEntry;
-
-extern const PEntry g_params[] __asm__("d_0003b2a0");
+#include "param_table.h"
 
 typedef struct {
     char p[14];
@@ -54,10 +46,10 @@ int get_param(O *ctx, const int idx, int channel, void *size, void *buf)
 {
     int ret = 0;
     Cfg *cfg = &ctx->cfg;
-    const int type = g_params[idx].type;
+    const int type = g_parameter_table_all[idx].id;
     const int group = type & 0xfc00;
 
-    if (g_params[idx].b43 == 4)
+    if (g_parameter_table_all[idx].group == 4)
         ret = 0x10b;
     else if (ctx->magic == 0xa96709 && (group != 0x400 && group != 0) && type != 0xc03 && type != 0xc02)
         ret = 0x102;

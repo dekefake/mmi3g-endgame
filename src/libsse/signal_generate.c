@@ -1,3 +1,5 @@
+#include "trig_tables.h"
+
 typedef struct {
     unsigned state;
     int length, step, pos, on, count;
@@ -7,15 +9,14 @@ typedef struct {
     void *filter, *history;
 } Generator;
 
-extern const float g_cos[] __asm__("d_0003d530");
 extern void biquad_cascade(void *, void *, short *, int, int);
 #define NOISE() ((short)(((seed = seed * 0x7ff8a3edu + 0x2aa01d31u) >> 16) - 32768))
 static inline float sine(int phase)
 {
     phase &= 511;
     if (phase < 256)
-        return g_cos[phase];
-    return -g_cos[phase - 256];
+        return g_cos_half[phase];
+    return -g_cos_half[phase - 256];
 }
 
 int signal_generate(Generator *g, int n, int period, short *out)
@@ -211,7 +212,7 @@ int signal_generate(Generator *g, int n, int period, short *out)
                     phase = ((i + g->pos) * g->step) & 511;
                 else
                     phase = ((i + g->pos) * g->step + 256) & 511;
-                x = phase < 256 ? g_cos[phase] : -g_cos[phase - 256];
+                x = phase < 256 ? g_cos_half[phase] : -g_cos_half[phase - 256];
                 out[i] = x * g->level;
                 count++;
                 if (count >= 2 * g->on)

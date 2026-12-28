@@ -4,7 +4,7 @@ extern void blend_complex(Complex *, Complex *, Complex *, int, int, Complex *);
 extern void mix_rows(Complex *, Complex *const *, int, int, int);
 extern void complex_sub(Complex *, const Complex *, const Complex *, int);
 extern void fill_float(Complex *, float, int);
-extern void call_30dc0(Complex *, Complex *, Complex *, int, int);
+extern void mac_conj_bins(Complex *, Complex *, Complex *, int, int);
 
 void echo_update(Complex *const *const scratch, Complex *const echo, Complex *const *const diff,
     Complex *const *const weights, Complex *const *inputs, const float rate, const float share, const float floor,
@@ -37,7 +37,7 @@ void echo_update(Complex *const *const scratch, Complex *const echo, Complex *co
                     step[k].im = scale * err[k].im;
                 }
             }
-            call_30dc0(weights[i], step, inputs[i], start, len);
+            mac_conj_bins(weights[i], step, inputs[i], start, len);
         }
         mix_rows(total, weights, count, 0, len);
         for (i = 0; i < count; i++) {

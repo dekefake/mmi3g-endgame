@@ -1,4 +1,4 @@
-void copy_complex(float *dst, const float *src, int n)
+void cvec_dup_array(float *dst, const float *src, int n)
 {
     int i;
 

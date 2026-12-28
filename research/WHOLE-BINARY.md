@@ -2438,8 +2438,7 @@ object with lower text gets its bytes emitted twice and the build grows; keep th
 C object; those are the ones to rename. After a function moves to C, the next build's prune drops the regions
 now built from source; `<outdir>/asm` shows what is left.
 
-PIC shared objects (ifs-root `lib/dll`) take `tools/linkso.py <image> <link.txt> <outdir>` in place of linkasm; copy
-`src/libsse/build.sh`. Bodies without Ghidra ranges can be `F`/`R` pairs from each entry to the next. Everything
+PIC shared objects (ifs-root `lib/dll`) take `tools/linkso.py <image> <link.txt> <outdir>` in place of linkasm. Bodies without Ghidra ranges can be `F`/`R` pairs from each entry to the next. Everything
 links at its original address, so code stays raw halfwords and GOTOFF, GOTPC and `bsrf` offsets keep their values.
 Only the pool words ld needs to see are symbolic: `sym@PLT` calls (`mov.l L,rn; bsrf rn`, also hoisted out of a loop
 with the `bsrf` above the load; and `mova L,r0; mov.l L,rn; add r0,rn; jsr @rn` for libgcc's `__udivsi3_i4`) and
@@ -2566,10 +2565,12 @@ units call or `.dynsym` exports (with their size), and the unit's `.ident` bytes
 object's ISA: gas 2.16.1 without `--isa` guesses per object and the merge misses SH3E; showScreen assembles every
 object `--isa=sh3e`.
 
-An executable with `.symtab` and debug info whose objects were built with `-ffunction-sections` can go to source file by
-file (`ircCtrl`): `layout/<name>.units` lists the objects in link order with their section starts, `tools/symunit.py` writes
-each object's assembly from GCC's output plus the functions and literals the source lacks, and ld links with
-`--gc-sections` as the original did. `tools/elftail.py` appends the non-loaded sections.
+An executable with `.symtab` and debug info whose objects were built with `-ffunction-sections` links from GCC's output with
+`--gc-sections` as the original did (`ircCtrl`). The string constants of removed functions stay in `.rodata`: write those
+functions from the debug info (names, parameters, locals, emission order) around their strings. `tools/dedup_linkonce.py`
+drops repeated `.gnu.linkonce` sections, `tools/funcorder.py` moves functions whose place depended on removed callers, and
+the `.dynsym` names from last to first as `.global` lines in the first object give that table's order. `tools/elftail.py`
+appends the non-loaded sections.
 
 ### From the asm-first link to a normal one
 
@@ -2600,6 +2601,9 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
 - **GOT order**: ld writes the slots in the order of its hash table (`bfd_hash_hash` of the name modulo 4051, versioned imports as
   `name@@VERSION`), hidden globals included. The slots between two known names give the range a lost name must hash into. Try the real
   names first: strings, exports of sibling libraries and public sources (zlib) often fit as they are. Only then choose a name in the range.
+  Variables that hold strings are often named after them: apply one pattern (`SSE_` + upper case + `_STR`, camel humps to `_`) to all
+  the strings and count how many hash into their range; the right pattern stands far above the chance level (libsse: 31 of 35 against 18),
+  and its names narrow the ranges of the rest. Upper-case `SSE_*` stays local under an `sse*` export pattern, lower case does not.
 - **Unreferenced data**: bytes no code reads (a version string, a statistics array) are variables with `used`. They
   are real data of the file next to them, so look there for the type.
 - **Tables from public data**: check large tables against public sources before typing them out. libtools' 230 KB of Unicode tables come

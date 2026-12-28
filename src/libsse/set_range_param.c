@@ -1,10 +1,5 @@
-typedef struct {
-    char p[32];
-    int type, f36;
-    short h40;
-} PEntry;
+#include "param_table.h"
 
-extern PEntry g_params[] __asm__("d_0003b2a0");
 extern unsigned table_lookup(int i);
 
 typedef struct {
@@ -35,17 +30,17 @@ extern float level_exp(float);
 int set_range_param(H *o, const int idx, const int n, const short *const buf)
 {
     int ret = 0;
-    const PEntry *const e = &g_params[idx];
-    const int size = e->h40;
+    const ParamEntry *const e = &g_parameter_table_all[idx];
+    const int size = e->count;
 
     if (o == 0)
         ret = 0x102;
     else if (buf == 0)
         ret = 0x101;
-    else if (n != size * table_lookup(e->f36))
+    else if (n != size * table_lookup(e->type))
         ret = 0x10e;
     else
-        switch (e->type) {
+        switch (e->id) {
         case 0x1801:
             if (buf[0] >= 0 && buf[0] <= buf[1] && (float)buf[1] <= (float)(o->h.b.n - 1) * o->h.f512) {
                 o->h.b.f16 = float_to_short((float)buf[0] / o->h.f512);

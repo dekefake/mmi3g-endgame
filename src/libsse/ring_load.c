@@ -1,6 +1,6 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #include "sse.h"
-extern void biquad(void *, void *, float *, int);
+extern void iir_float(void *, void *, float *, int);
 static __inline__ void short_to_float(const short *in, float *out, int n)
 {
     int i;
@@ -30,7 +30,7 @@ void ring_load(const short *in, int pos, int n, int step, int size, int fill, vo
         else for (i = 0; i < r; i++)
                 ring[i] = (float)in[i];
         if (coef)
-            biquad(state, coef, ring, total);
+            iir_float(state, coef, ring, total);
     }
     m = total - pos;
     if (m > n)
@@ -43,7 +43,7 @@ void ring_load(const short *in, int pos, int n, int step, int size, int fill, vo
     for (; r < n; r++)
         *p++ = (float)*in++;
     if (coef) {
-        biquad(state, coef, ring + pos, m);
-        biquad(state, coef, ring, rest);
+        iir_float(state, coef, ring + pos, m);
+        iir_float(state, coef, ring, rest);
     }
 }
