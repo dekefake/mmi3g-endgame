@@ -32,6 +32,7 @@ import de.audi.atip.power.PowerEventListener;
 import de.audi.atip.sysapp.SysApp;
 import de.audi.atip.timer.Timer;
 import de.audi.atip.timer.TimerListener;
+import de.audi.tghu.combi.app.LatinText;
 import de.audi.tghu.fwhmi.AndroidAutoLink;
 import de.audi.tghu.settings.app.Activator;
 import de.audi.tghu.settings.app.CombiProcessor;
@@ -112,6 +113,8 @@ RangeListener {
         this.modelPool.restartPendingChoice.setValue(0);
         this.modelPool.volumePopupChoice.setChoiceListener(this);
         this.modelPool.volumePopupChoice.setValue(VolumePopup.isEnabled() ? 1 : 0);
+        this.modelPool.clusterLatinChoice.setChoiceListener(this);
+        this.modelPool.clusterLatinChoice.setValue(LatinText.isEnabled() ? 1 : 0);
         this.modelPool.settingsTimeMetrics.setMetricsListener(this);
         this.modelPool.settingsDateMetrics.setMetricsListener(this);
         this.modelPool.settingsTimeTimeSourceChoice.setChoiceListener(this);
@@ -369,6 +372,11 @@ RangeListener {
             case 110204: {
                 this.gpsClock.setSummer(n2 == 0);
                 this.modelPool.summerTimeChoice.setValue(n2);
+                break;
+            }
+            case 110207: {
+                LatinText.setEnabled(n2 == 1);
+                this.modelPool.clusterLatinChoice.setValue(n2);
                 break;
             }
             case 110206: {

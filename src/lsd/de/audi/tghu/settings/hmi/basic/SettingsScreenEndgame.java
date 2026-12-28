@@ -22,18 +22,21 @@ public class SettingsScreenEndgame {
         textSubmenuWidget.setEvent(110251);
         TextCheckBoxWidget textCheckBoxWidget = new TextCheckBoxWidget("Volume pop-up");
         textCheckBoxWidget.setModelID(110206);
+        TextCheckBoxWidget textCheckBoxWidget2 = new TextCheckBoxWidget("Latin letters in cluster");
+        textCheckBoxWidget2.setModelID(110207);
         CursorBarWidgetBasic cursorBarWidgetBasic = new CursorBarWidgetBasic(39, 60, 33, 147);
         cursorBarWidgetBasic.setBitmaps(new int[]{8129, 8130, 8517});
         MenuWidget menuWidget = new MenuWidget(40, 72, 303, 125);
         menuWidget.setToolTipTime(10000);
         menuWidget.add(cursorBarWidgetBasic);
         menuWidget.add(textCheckBoxWidget);
+        menuWidget.add(textCheckBoxWidget2);
         menuWidget.add(textSubmenuWidget);
         String[] stringArray = EndgameInfo.lines();
         for (int i = 0; i < stringArray.length; ++i) {
             menuWidget.add(new TextSubmenuWidget(stringArray[i]));
         }
-        return SettingsScreenEndgame.screen(settingsScreenFactory, 110107, SettingsScreenEndgame.subtitle(EndgameInfo.TITLE), new AbstractWidget[]{menuWidget}, new HMIView[]{textCheckBoxWidget});
+        return SettingsScreenEndgame.screen(settingsScreenFactory, 110107, SettingsScreenEndgame.subtitle(EndgameInfo.TITLE), new AbstractWidget[]{menuWidget}, new HMIView[]{textCheckBoxWidget, textCheckBoxWidget2});
     }
 
     public static Screen endgameProject(SettingsScreenFactory settingsScreenFactory) {

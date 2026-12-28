@@ -11,6 +11,7 @@ import de.audi.atip.timer.TimerListener;
 import de.audi.tghu.combi.app.CombiDisplayStatus;
 import de.audi.tghu.combi.app.CombiListener;
 import de.audi.tghu.combi.app.CombiStatusFrame;
+import de.audi.tghu.combi.app.LatinText;
 import de.audi.tghu.combi.app.Logger;
 import de.audi.tghu.combi.app.commandqueue.CombiCommandQueue;
 import de.audi.tghu.combi.app.commandqueue.CombiListScreenCommand;
@@ -198,7 +199,7 @@ implements TimerListener {
                     if (combiScreenCommand.getStatusFrameData().getCiElementTitle().text.length() > 0) {
                         this.logChan.log(10000000, "[CombiDriver#updateStatusFrame] First Special Unicode sign: %1", (Object)Integer.toHexString(combiScreenCommand.getStatusFrameData().getCiElementTitle().text.charAt(0)));
                     }
-                    this.dsiCombi.setStateLine(combiScreenCommand.getStatusFrameData().getCiElementTitle().text, 2);
+                    this.dsiCombi.setStateLine(LatinText.forCluster(combiScreenCommand.getStatusFrameData().getCiElementTitle().text), 2);
                 }
             }
             catch (Exception exception) {
@@ -212,7 +213,7 @@ implements TimerListener {
                     if (combiScreenCommand.getStatusFrameData().getCiElementTitleCenter().text.length() > 0) {
                         this.logChan.log(10000000, "[CombiDriver#updateStatusFrame] First Special Unicode sign: %1", (Object)Integer.toHexString(combiScreenCommand.getStatusFrameData().getCiElementTitleCenter().text.charAt(0)));
                     }
-                    this.dsiCombi.setStateLine(combiScreenCommand.getStatusFrameData().getCiElementTitleCenter().text, 1);
+                    this.dsiCombi.setStateLine(LatinText.forCluster(combiScreenCommand.getStatusFrameData().getCiElementTitleCenter().text), 1);
                 }
             }
             catch (Exception exception) {
@@ -233,7 +234,7 @@ implements TimerListener {
             if (combiScreenCommand.getStatusFrameData().getCiElementSubtitle().dirty) {
                 combiScreenCommand.getStatusFrameData().getCiElementSubtitle().dirty = false;
                 this.logChan.log(10000000, "[CombiDriver#updateStatusFrame] Writing Subtitle: %1", (Object)combiScreenCommand.getStatusFrameData().getCiElementSubtitle().text);
-                this.dsiCombi.setTitleLine(combiScreenCommand.getStatusFrameData().getCiElementSubtitle().text);
+                this.dsiCombi.setTitleLine(LatinText.forCluster(combiScreenCommand.getStatusFrameData().getCiElementSubtitle().text));
             }
         }
         catch (Exception exception) {
@@ -295,7 +296,7 @@ implements TimerListener {
             if (combiListScreenCommand.getListFrameData().getCiElementListLine1().dirty) {
                 combiListScreenCommand.getListFrameData().getCiElementListLine1().dirty = false;
                 this.logChan.log(10000000, "[CombiDriver#updateListFrame] Writing Line 1: %1", (Object)combiListScreenCommand.getListFrameData().getCiElementListLine1().text);
-                this.dsiCombi.setTextInList(combiListScreenCommand.getListFrameData().getCiElementListLine1().text, 1, combiListScreenCommand.getListFrameData().getCiElementListLine1().highlighted);
+                this.dsiCombi.setTextInList(LatinText.forCluster(combiListScreenCommand.getListFrameData().getCiElementListLine1().text), 1, combiListScreenCommand.getListFrameData().getCiElementListLine1().highlighted);
             }
         }
         catch (Exception exception) {
@@ -305,7 +306,7 @@ implements TimerListener {
             if (combiListScreenCommand.getListFrameData().getCiElementListLine2().dirty) {
                 combiListScreenCommand.getListFrameData().getCiElementListLine2().dirty = false;
                 this.logChan.log(10000000, "[CombiDriver#updateListFrame] Writing Line 2: %1", (Object)combiListScreenCommand.getListFrameData().getCiElementListLine2().text);
-                this.dsiCombi.setTextInList(combiListScreenCommand.getListFrameData().getCiElementListLine2().text, 2, combiListScreenCommand.getListFrameData().getCiElementListLine2().highlighted);
+                this.dsiCombi.setTextInList(LatinText.forCluster(combiListScreenCommand.getListFrameData().getCiElementListLine2().text), 2, combiListScreenCommand.getListFrameData().getCiElementListLine2().highlighted);
             }
         }
         catch (Exception exception) {
@@ -315,7 +316,7 @@ implements TimerListener {
             if (combiListScreenCommand.getListFrameData().getCiElementListLine3().dirty) {
                 combiListScreenCommand.getListFrameData().getCiElementListLine3().dirty = false;
                 this.logChan.log(10000000, "[CombiDriver#updateListFrame] Writing Line 3: %1", (Object)combiListScreenCommand.getListFrameData().getCiElementListLine3().text);
-                this.dsiCombi.setTextInList(combiListScreenCommand.getListFrameData().getCiElementListLine3().text, 3, combiListScreenCommand.getListFrameData().getCiElementListLine3().highlighted);
+                this.dsiCombi.setTextInList(LatinText.forCluster(combiListScreenCommand.getListFrameData().getCiElementListLine3().text), 3, combiListScreenCommand.getListFrameData().getCiElementListLine3().highlighted);
             }
         }
         catch (Exception exception) {
@@ -325,7 +326,7 @@ implements TimerListener {
             if (combiListScreenCommand.getListFrameData().getCiElementListLine4().dirty) {
                 combiListScreenCommand.getListFrameData().getCiElementListLine4().dirty = false;
                 this.logChan.log(10000000, "[CombiDriver#updateListFrame] Writing Line 4: %1", (Object)combiListScreenCommand.getListFrameData().getCiElementListLine4().text);
-                this.dsiCombi.setTextInList(combiListScreenCommand.getListFrameData().getCiElementListLine4().text, 4, combiListScreenCommand.getListFrameData().getCiElementListLine4().highlighted);
+                this.dsiCombi.setTextInList(LatinText.forCluster(combiListScreenCommand.getListFrameData().getCiElementListLine4().text), 4, combiListScreenCommand.getListFrameData().getCiElementListLine4().highlighted);
             }
         }
         catch (Exception exception) {
@@ -382,7 +383,7 @@ implements TimerListener {
             if (combiNaviScreenCommand.getNaviFrameData().getCiElementNaviDistToDest().dirty) {
                 combiNaviScreenCommand.getNaviFrameData().getCiElementNaviDistToDest().dirty = false;
                 this.logChan.log(10000000, "[CombiDriver#updateNaviFrame] Writing Distance to Destination: %1", (Object)combiNaviScreenCommand.getNaviFrameData().getCiElementNaviDistToDest().text);
-                this.dsiCombi.setDistanceToDestination(combiNaviScreenCommand.getNaviFrameData().getCiElementNaviDistToDest().text);
+                this.dsiCombi.setDistanceToDestination(LatinText.forCluster(combiNaviScreenCommand.getNaviFrameData().getCiElementNaviDistToDest().text));
             }
         }
         catch (Exception exception) {
@@ -392,7 +393,7 @@ implements TimerListener {
             if (combiNaviScreenCommand.getNaviFrameData().getCiElementNaviDistToMan().dirty) {
                 combiNaviScreenCommand.getNaviFrameData().getCiElementNaviDistToMan().dirty = false;
                 this.logChan.log(10000000, "[CombiDriver#updateNaviFrame] Writing Distance to Maneuver: %1", (Object)combiNaviScreenCommand.getNaviFrameData().getCiElementNaviDistToMan().text);
-                this.dsiCombi.setDistanceToManeuver(combiNaviScreenCommand.getNaviFrameData().getCiElementNaviDistToMan().text);
+                this.dsiCombi.setDistanceToManeuver(LatinText.forCluster(combiNaviScreenCommand.getNaviFrameData().getCiElementNaviDistToMan().text));
             }
         }
         catch (Exception exception) {
@@ -416,7 +417,7 @@ implements TimerListener {
             if (combiNaviScreenCommand.getNaviFrameData().getCiElementNaviStreetName().dirty) {
                 combiNaviScreenCommand.getNaviFrameData().getCiElementNaviStreetName().dirty = false;
                 this.logChan.log(10000000, "[CombiDriver#updateNaviFrame] Writing Streetname: %1", (Object)combiNaviScreenCommand.getNaviFrameData().getCiElementNaviStreetName().text);
-                this.dsiCombi.setStreetName(combiNaviScreenCommand.getNaviFrameData().getCiElementNaviStreetName().text);
+                this.dsiCombi.setStreetName(LatinText.forCluster(combiNaviScreenCommand.getNaviFrameData().getCiElementNaviStreetName().text));
             }
         }
         catch (Exception exception) {
