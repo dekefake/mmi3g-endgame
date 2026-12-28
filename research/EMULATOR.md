@@ -140,8 +140,6 @@ clock, so `-icount` needs no care), and the mic it receives saved as a 16 kHz WA
   -profile:v baseline -level 3.1 -b:v 600k -maxrate 800k -bufsize 400k -x264-params slices=1:keyint=600:ref=1
   -bsf:v filter_units=remove_types=6 -f h264 CLIP.264`. The pictures have to follow the first one at once: a gap of
   4 s there starves io-media's probe and `iom play` never comes (placeholder stays, 2026-12-22).
-- Open: `aad` stayed blocked on io-media's stop after aa-phone was killed 5 s into a second session (2026-12-22); a
-  restart of the unit clears it. Not seen with a real phone.
 - The probes of ANDROID-AUTO.md ("Probe tool") run the same way after `slay aad`, without aa-phone; `MIC.raw`
   with tones on voices 5 and 6 (1-based) is what `aaudio rec` and `aad`'s mic (channel index 5) hear.
 
