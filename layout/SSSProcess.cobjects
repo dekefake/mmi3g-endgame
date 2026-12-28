@@ -2046,9 +2046,11 @@
 0811511c src/SSSProcess/codec/Lsp_ToLpc12.c
 081160b0 src/SSSProcess/codec/Lattice_Holds.c
 08116464 src/SSSProcess/codec/Lsf_Spread.c
+081164e8 src/SSSProcess/codec/Lsf_Quantise.c .rodata=0817d4e0
 08116964 src/SSSProcess/codec/Pitch_SearchOpen.c
 08116f58 src/SSSProcess/codec/Gain_Quantise.c .rodata=0817d858
 08112754 src/SSSProcess/codec/Acelp_CreateEncoder.c
 081129a0 src/SSSProcess/codec/Acelp_ResetEncoder.c
 081176c4 src/SSSProcess/codec/Filter_Synthesis.c
 081177b8 src/SSSProcess/codec/Filter.c
+08115bf0 src/SSSProcess/codec/Lattice_Round.c
