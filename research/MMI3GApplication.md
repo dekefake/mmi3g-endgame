@@ -2727,7 +2727,6 @@ Parked:
 `tools/genstaticreg.py <address> <function> <trace prefix> <out.cc>` writes the registration kind; `-e <address>` lists the
 calls of any other. Parked:
 
-
 ## Device data and recorder events (0x08480000-0x084fffff)
 
   `0853d9cc 0853ede8 08552be4 08557178 08557690 085577c4 08558510`.
@@ -2987,10 +2986,6 @@ Differences are the number of instructions of the best draft that differ.
 
 ## Navigation MOST devices 0x8e0-0x8e2 (`nav/CNavExDevice*`, `nav/CNavExLogdev*`)
 
-- `08e21afc` (`responseNav_DiskInfo`): 122 instructions against 123, 23 lines. The original computes the text buffer's address again before
-  `setText` and before the destructor, and stores the state through its own address. The found flag before or after the trace, the state
-  and the buffer, `int` and `bool`, a separate state assignment and a struct around both were tried.
-
 - `CGPathStepperBase::setPath` (08d03dac), registers only. With standard flags the address of the second normal coordinate (8(r14)) stays
   in r4 for the whole function where the original forms it at each use; `-fno-caller-saves` fixes that and leaves r2/r3 and r4/r7 swapped
   in the point sums and the plain loop, plus the order of two stores after the scaling. The third parameter is the `CGPathBuffer` with
@@ -3030,6 +3025,8 @@ Differences are the number of instructions of the best draft that differ.
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
 - Swept without a match over `08ca1bf8`, `08d57f54`, `09287888`, `092b0fe4`,
+  `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
+  member or element read.
 
 - Parked `08d5d734` (`CGXvpParser::parsePaths`, the path decoder of the vector pictures, operations 0 to 6: end, move, line, quad,
   cubic, smooth quad, smooth cubic): 35 lines, all of them `r11` and `r12` swapped between `y` and the first fixed y value. Settled:
@@ -3037,14 +3034,8 @@ Differences are the number of instructions of the best draft that differ.
   as `int`s of the whole function with plain `<< 12` (an inline conversion splits them per case), block-local sums in move and line.
   `y` needs a higher allocation priority than the fixed value (0.542 against 0.561). Building the last point first gives the right
   registers but the wrong store order. Ruled out: order of the assignments in each case, `y += ...`, named points, `2 * y`.
-- Swept without a match over `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
-  `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
-  member or element read.
 - Parked `08d52a30` (adds a text part to a line of a sign, about 45 lines): the address of the zero position at frame offset 56 is kept in `r9`
   for the later rectangle, ours computes it again. The empty rectangle comes from an inline function; 144 bytes of the frame are unused.
-- Parked `08d53724` (draws the texts of a sign line by line, 50 lines): the two loops that shorten the text test the width at the bottom without a
-  copy at the top, and read it from the frame. A helper with two returns gives the loops, but then the address of the area stays in a register.
-  Ruled out: a size by value (adds a `memcpy`), members and helpers for the comparison.
 
 - Parked `08d52a30` (adds a text part to a line of a sign, 17 lines): the address of the zero position at frame offset 56 is kept in `r9`
   for the later rectangle, ours computes it again; `offset = 0` loads a new zero. In the branch that does not fit, an empty rectangle, a copy
@@ -3078,7 +3069,6 @@ Parked functions, each complete in logic; the number is the differing lines.
 
 - Constructors: `08defd28` (`CMostHandle`: masks with `0xffff` and copies `this` to `r0`; no GCC 2.95, 3.3 or 3.4 level and no parameter type
   gives it), `08dd7688` (`CHBMOSTDiagnostics`, 9: the first timer's listener is computed in `r0`).
-
 
 - Parked in the route classes: `08c933c8` (`onRouteChanged`: one stack slot, the tile cache reference in the removal case is at 72, ours
   at 116; numbers of empty trace objects ruled out).
