@@ -410,3 +410,32 @@ void CGTrailController::findRange(unsigned first, unsigned last, int &firstIndex
         lastIndex = firstIndex;
     CGTRACE(CGTRACE_CALL, &rangeInfo, (rangeText, firstIndex, first, lastIndex, last));
 }
+
+extern const CGTraceInfo singleInfo __asm__("d_098150c4");
+
+struct STrailAccessor {
+    int m_kind;
+    unsigned m_address;
+    unsigned m_points;
+    int m_id;
+    int m_count;
+};
+
+void CGTrailController::requestGetSingleContainer(int session, int context, int layer, long long container)
+{
+    CGTraceScope scope(&singleInfo);
+    if (!m_isOpen || !m_nextTile.isValid() || layer != 0xd000000
+        || m_nextTile->bounds().m_length < (int)container) {
+        m_server->errorGetSingleContainer(session);
+        return;
+    }
+    STrailAccessor accessor;
+    CTrailTile::retain(m_nextTile.operator->());
+    int kind = 13;
+    accessor.m_kind = kind;
+    accessor.m_count = m_nextTile->lastIndex() + 1;
+    accessor.m_id = container;
+    accessor.m_address = reinterpret_cast<int>(&m_nextTile->bounds()) - m_server->pool().base();
+    accessor.m_points = reinterpret_cast<int>(m_nextTile->points()) - m_server->pool().base();
+    m_server->responseSingleContainer(session, context, reinterpret_cast<const CHydraIdList &>(accessor));
+}

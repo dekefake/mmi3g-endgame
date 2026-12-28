@@ -438,3 +438,79 @@ int CGdbRouteMatcher::getFirstUnconvertedRoutePart(CGdbRoutePartDescription &par
         return getNextUnconvertedRoutePart(part);
     return 1;
 }
+
+static inline int isPassed(int id)
+{
+    return id == 1 || id == 3;
+}
+
+int CGdbRouteMatcher::getEndRoutePart(CGdbRoutePartDescription &part)
+{
+    for (;;) {
+        switch (++m_endState) {
+        case 1:
+            if (m_startPosition && m_rawRoute.isValid() && isPassed(m_startId)) {
+                part.m_firstRawRouteIndex = 0;
+                part.m_numberOfRawRouteVectors = 0;
+                part.m_bagElement = 0;
+                part.m_tile = CGdbElementBagPointer();
+                part.m_nodeStart = 0;
+                part.m_nodeEnd = 1;
+                part.m_x1 = m_rawRoute->m_data.getStartPosition().m_matched.m_x;
+                part.m_y1 = m_rawRoute->m_data.getStartPosition().m_matched.m_y;
+                const CGdbRoutePosition *start = m_startPosition;
+                part.m_x2 = start->m_matchedX;
+                part.m_y2 = start->m_matchedY;
+                if (!(m_rawRoute->m_data.getStartPosition().m_matched == m_rawRoute->m_data.getEntryPosition().m_matched)) {
+                    part.m_direction = 1;
+                    part.m_40 = 8;
+                    CGdbLineRef saved = m_iterator;
+                    m_iterator.moveBeforeStart();
+                    CGdbRoutePosition *position = m_startPosition;
+                    m_startPosition = 0;
+                    int isClipped = clipRoutePart(part);
+                    if (m_startId == 1)
+                        part.m_40 = 1;
+                    m_startPosition = position;
+                    (CGdbLineRef &)m_iterator = saved;
+                    if (isClipped)
+                        isClipped = isVisible(part.m_x1, part.m_y1, part.m_x2, part.m_y2, 1);
+                    if (isClipped)
+                        return 1;
+                }
+            }
+            break;
+        case 2:
+            if (m_endPosition && m_rawRoute.isValid() && isPassed(m_destinationId)) {
+                part.m_firstRawRouteIndex = m_rawRoute->m_data.getVectorAmount();
+                part.m_numberOfRawRouteVectors = 0;
+                part.m_bagElement = 0;
+                part.m_tile = CGdbElementBagPointer();
+                part.m_nodeStart = 0;
+                part.m_nodeEnd = 1;
+                const CGdbRoutePosition *end = m_endPosition;
+                part.m_x1 = end->m_matchedX;
+                part.m_y1 = end->m_matchedY;
+                part.m_x2 = m_rawRoute->m_data.getDestinationPosition().m_matched.m_x;
+                part.m_y2 = m_rawRoute->m_data.getDestinationPosition().m_matched.m_y;
+                part.m_direction = 1;
+                if (m_destinationId == 1)
+                    part.m_40 = 1;
+                else
+                    part.m_40 = 9;
+                CGdbLineRef saved = m_iterator;
+                m_iterator.moveBehindEnd();
+                CGdbRoutePosition *position = m_endPosition;
+                m_endPosition = 0;
+                int isClipped = clipRoutePart(part);
+                m_endPosition = position;
+                (CGdbLineRef &)m_iterator = saved;
+                if (isClipped && isVisible(part.m_x1, part.m_y1, part.m_x2, part.m_y2, 1))
+                    return 1;
+            }
+            break;
+        default:
+            return 0;
+        }
+    }
+}

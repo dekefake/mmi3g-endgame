@@ -143,7 +143,7 @@ struct NvMpegPsStreamParser {
     }
 };
 
-int NvMpegPsStreamParser:: ParseBuffered()
+int NvMpegPsStreamParser::ParseBuffered()
 {
     int r = 0;
     switch (state) {
@@ -151,130 +151,17 @@ int NvMpegPsStreamParser:: ParseBuffered()
         r = Sync();
         if (__builtin_expect(r < 0, 1)) {
             if (r != (int)0x80000013)
-                { state = 3; }
+                state = 3;
             return 0;
         }
         state = 1;
+        break;
     case 1:
-    parse:
-        if (cnt - 1 < 127) {
-            unsigned n = size;
-            if (n > 128 - cnt)
-                { n = 128 - cnt; }
-            memcpy(local + cnt, buf, n);
-            cur = local;
-            start = local;
-            end = local + cnt + n;
-        }
-        while (r != 3 && cur < end && !x0ec) {
-            r = Find();
-            if (!x0ec && NV_SUCCEEDED(r)) {
-                switch (code & 0xff) {
-                case 0xba:
-                    r = PackHeader();
-                    break;
-                case 0xb9:
-                    cnt = 0;
-                    x0ec = 1;
-                    len = 0;
-                    end = buf;
-                    start = buf;
-                    cur = buf;
-                    owner->eos();
-                    nv_trace_nop(nv_trace_get(), 4, s_pes_end, code, x52, len - hdrlen, (unsigned)x56,
-                                 x128 ? s_empty : s_none, x128 ? Time() : 0);
-                    break;
-                case 0xbb:
-                    r = SystemHeader();
-                    break;
-                case 0xbd:
-                    r = Private();
-                    break;
-                case 0xc0: case 0xc1: case 0xc2: case 0xc3: case 0xc4: case 0xc5: case 0xc6: case 0xc7:
-                case 0xd0: case 0xd1: case 0xd2: case 0xd3: case 0xd4: case 0xd5: case 0xd6: case 0xd7:
-                    x140 = code & 7;
-                    r = Audio();
-                    break;
-                case 0xe0:
-                    x140 = 0;
-                    r = Video();
-                    break;
-                default:
-                    r = 0x8000000a;
-                    break;
-                case 0xbc:
-                case 0xbe:
-                case 0xbf:
-                case 0xf0:
-                case 0xf1:
-                case 0xff:
-                    r = Pes(1);
-                    if (NV_SUCCEEDED(r))
-                        { Skip(); }
-                    break;
-                }
-            }
-            if (r == (int)0x80000013 || r == (int)0x80000012) {
-                if (!x0ec && !cnt && end != cur && (int)(end - cur) <= 127) {
-                    cnt = end - cur;
-                    memcpy(local, cur, cnt);
-                    cur = end;
-                } else if (!x0ec && cnt && cur == start && cnt + size <= 127) {
-                    cnt += size;
-                    start = buf;
-                    end = buf + size;
-                    cur = end;
-                } else if (cnt) {
-                    unsigned d = cur - start;
-                    if (d >= cnt) {
-                        d -= cnt;
-                        start = buf;
-                        end = buf + size;
-                        cur = buf + d;
-                        cnt = 0;
-                    }
-                }
-                break;
-            }
-            if (__builtin_expect(NV_FAILED(r), 1)) {
-                nv_trace_nop(nv_trace_get(), 1, s_bad_start, code, x52);
-                cur++;
-                if (end <= cur) {
-                    state = 2;
-                    return 0;
-                }
-                int rs = Sync();
-                if (NV_FAILED(rs)) {
-                    if (rs != (int)0x80000013) {
-                        nv_trace_nop(nv_trace_get(), 1, s_bad_resync);
-                        cur = start;
-                        end = start;
-                    }
-                    state = 2;
-                    return 0;
-                }
-            }
-            if (cnt) {
-                unsigned d = cur - start;
-                if (d >= cnt) {
-                    d -= cnt;
-                    start = buf;
-                    cnt = 0;
-                    end = buf + size;
-                    cur = buf + d;
-                } else {
-                    cnt -= d;
-                    memmove(local, local + d, cnt);
-                }
-            }
-        }
-        if (r != (int)0x80000013 && r != 3)
-            { return r; }
-        return 0;
+        break;
     case 3:
         r = ParseCur();
         if (r == (int)0x80000013)
-            { return 0; }
+            return 0;
         if (r < 0) {
             x118 += size;
             if (x118 > limit) {
@@ -284,52 +171,170 @@ int NvMpegPsStreamParser:: ParseBuffered()
             return 0;
         }
         state = 1;
-        goto parse;
+        break;
     case 4:
         r = Deliver(cur, remain);
         if (r != 3)
-            { state = 1; }
-        goto parse;
+        {
+            state = 1;
+        }
+        break;
+    case 8:
+    case 9:
+    case 10: {
+            if (x128)
+            {
+                SetPosition(NV_TIME_INVALID);
+            }
+            if (!x17c)
+            {
+                owner->base(&x17c);
+            }
+            unsigned char id = state - 8;
+            if (!x56) {
+                x128 = 0;
+                x12c = NV_TIME_INVALID;
+                x17c = 1000;
+            }
+            nv_trace_nop(nv_trace_get(), 4, x128 ? s_es_time : s_es, id, x52, end - cur, (unsigned)x56, (long)(Time() / 1000));
+            if (end == cur)
+            {
+                return 0;
+            }
+            r = Payload(id, cur, end - cur, 0, 0);
+            if (r != (int)0x80000013)
+                return r;
+            return 3;
+        }
     case 5:
     case 6:
     case 7:
         r = Payload(state - 5, cur, remain, 0, 0);
         if (NV_SUCCEEDED(r) && !remain)
-            { state = 1; }
+            state = 1;
         if (__builtin_expect(r < 0, 1) && r != (int)0x80000013)
-            { return r; }
+            return r;
         if (remain) {
             int ok;
             r = owner->begin(state - 5, remain, &ok);
-            if (r < 0 && r != (int)0x80000013)
-                { return r; }
+            if (__builtin_expect(r < 0, 1) && r != (int)0x80000013)
+                return r;
         }
         return 3;
-    case 8:
-    case 9:
-    case 10: {
-        if (x128)
-            { SetPosition(NV_TIME_INVALID); }
-        if (!x17c)
-            { owner->base(&x17c); }
-        unsigned char id = state - 8;
-        if (!x56) {
-            x128 = 0;
-            x12c = NV_TIME_INVALID;
-            x17c = 1000;
-        }
-        nv_trace_nop(nv_trace_get(), 4, x128 ? s_es_time : s_es, id, x52, end - cur, (unsigned)x56,
-                     (long)(Time() / 1000));
-        if (end == cur)
-            { return 0; }
-        int r8 = Payload(id, cur, end - cur, 0, 0);
-        if (r8 != (int)0x80000013)
-            { return r8; }
-        return 3;
-    }
     default:
         nv_trace_nop(nv_trace_get(), 1, s_bad_state);
         state = 1;
-        goto parse;
+        break;
     }
+    if (cnt - 1 < 127) {
+        unsigned n = size;
+        if (n > 128 - cnt)
+            n = 128 - cnt;
+        memcpy(local + cnt, buf, n);
+        cur = local;
+        start = local;
+        end = local + cnt + n;
+    }
+    while (r != 3 && cur < end && !x0ec) {
+        r = Find();
+        if (!x0ec && NV_SUCCEEDED(r)) {
+            switch (code & 0xff) {
+            case 0xba:
+                r = PackHeader();
+                break;
+            case 0xbb:
+                r = SystemHeader();
+                break;
+            case 0xbd:
+                r = Private();
+                break;
+            case 0xe0:
+                x140 = 0;
+                r = Video();
+                break;
+            default:
+                r = 0x8000000a;
+                break;
+            case 0xb9:
+                len = 0;
+                end = buf;
+                start = buf;
+                cur = buf;
+                cnt = 0;
+                x0ec = 1;
+                owner->eos();
+                nv_trace_nop(nv_trace_get(), 4, s_pes_end, code, x52, len - hdrlen, (unsigned)x56, x128 ? s_empty : s_none, x128 ? Time() : 0);
+                break;
+            case 0xc0: case 0xc1: case 0xc2: case 0xc3: case 0xc4: case 0xc5: case 0xc6: case 0xc7:
+            case 0xd0: case 0xd1: case 0xd2: case 0xd3: case 0xd4: case 0xd5: case 0xd6: case 0xd7:
+                x140 = code & 7;
+                r = Audio();
+                break;
+            case 0xbc:
+            case 0xbe:
+            case 0xbf:
+            case 0xf0:
+            case 0xf1:
+            case 0xff:
+                r = Pes(1);
+                if (NV_SUCCEEDED(r))
+                    Skip();
+                break;
+            }
+        }
+        if (r == (int)0x80000013 || r == (int)0x80000012) {
+            if (!x0ec && !cnt && end != cur && (int)(end - cur) <= 127) {
+                cnt = end - cur;
+                memcpy(local, cur, cnt);
+                cur = end;
+            } else if (!x0ec && cnt && cur == start && cnt + size <= 127) {
+                cnt += size;
+                start = buf;
+                end = buf + size;
+                cur = end;
+            } else if (cnt) {
+                unsigned d = cur - start;
+                if (d >= cnt) {
+                    start = buf;
+                    end = buf + size;
+                    cur = buf + (d - cnt);
+                    cnt = 0;
+                }
+            }
+            break;
+        }
+        if (__builtin_expect(NV_FAILED(r), 1)) {
+            nv_trace_nop(nv_trace_get(), 1, s_bad_start, code, x52);
+            cur++;
+            if (cur >= end) {
+                state = 2;
+                return 0;
+            }
+            int rs = Sync();
+            if (NV_FAILED(rs)) {
+                if (rs != (int)0x80000013) {
+                    nv_trace_nop(nv_trace_get(), 1, s_bad_resync);
+                    cur = end = start;
+                }
+                state = 2;
+                return 0;
+            }
+        }
+        if (cnt) {
+            unsigned d = cur - start;
+            if (d < cnt) {
+                cnt -= d;
+                memmove(local, local + d, cnt);
+            } else {
+                d -= cnt;
+                start = buf;
+                cnt = 0;
+                end = buf + size;
+                cur = buf + d;
+            }
+        }
+    }
+    if (r != (int)0x80000013 && r != 3)
+        return r;
+    return 0;
 }

@@ -45,6 +45,7 @@ split src/multicored/process_loop.c
 split src/multicored/io_read.c
 split src/multicored/log_disk.c
 split src/multicored/log_conn.c
+split src/multicored/log_loop.c
 split src/multicored/log_index.c
 split src/multicored/log_open.c
 split src/multicored/sloop_net.c

@@ -9,6 +9,16 @@ extern const char downloadPropertiesFailed[] __asm__("s_09724894");
 extern const char downloadError[] __asm__("s_097248f0");
 extern const char startEntriesFailed[] __asm__("s_0972493c");
 extern const char phonebooksEmpty[] __asm__("s_09724998");
+extern const char propertiesReceived[] __asm__("s_097249e0");
+extern const char getPropertiesFailed[] __asm__("s_09724a24");
+extern const char nothingToDownload[] __asm__("s_09724a68");
+
+static inline int isSet(int value)
+{
+    if (value)
+        return 1;
+    return 0;
+}
 
 void CtemicphonebookmostdeviceCtrl::clearEntries()
 {
@@ -185,6 +195,67 @@ int CtemicphonebookmostdeviceCtrl::RespDownloadTelephoneBooks(int result)
         property.setPayload(payload);
         property.setReceiver(m_receiver);
         property.send();
+    }
+    return 0;
+}
+
+int CtemicphonebookmostdeviceCtrl::RespGetProperties(int result, unsigned count, const CPhonebookProperties *properties)
+{
+    CPhonebookMemoryUsageProperty &property = m_fblock->memoryUsage;
+    CtemicphonebookPlatform *api = platform();
+    CMostPayload payload;
+    CHBTrace trace(&phonebookTrace);
+    trace.info(propertiesReceived);
+    int value;
+    int error = mapResult(result);
+    if (error) {
+        trace.error(getPropertiesFailed);
+        m_downloading = 0;
+        property.setOpType(error);
+        payload = getErrorInfo(result);
+        property.setPayload(payload);
+        property.send();
+    } else {
+        value = 0;
+        property.setPending(value);
+        if (isSet(count)) {
+            for (unsigned i = 0; ((i < count) & (properties != 0)) != 0; i++) {
+                int index;
+                value = properties[i].m_type;
+                switch (value) {
+                case 0:
+                    index = 1;
+                    break;
+                case 5:
+                    index = 0;
+                    break;
+                case 2:
+                    index = 2;
+                    break;
+                case 4:
+                    index = 4;
+                    break;
+                case 3:
+                    index = 3;
+                    break;
+                default:
+                    continue;
+                }
+                m_total[index] = properties[i].m_total;
+                m_used[index] = properties[i].m_used;
+            }
+            if (startDownload(api) == 0) {
+                trace.info(nothingToDownload);
+                m_downloading = 0;
+                for (unsigned char j = 0; j < 7; j++) {
+                    property.setTotal(j, 0);
+                    property.setUsed(j, 0);
+                }
+                property.setReceiver(m_receiver);
+                property.send();
+                setPhoneBookAvailabilty(0);
+            }
+        }
     }
     return 0;
 }

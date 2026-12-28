@@ -3542,6 +3542,7 @@
 0818830c src/PSSBSSProcess/SieHfp_IndSignal.c
 08188328 src/PSSBSSProcess/SieHfp_IndBattChg.c
 08188340 src/PSSBSSProcess/SieHfp_InfoSeqDone.c
+081883c8 src/PSSBSSProcess/SieHfp_InitSeqDone.c
 0818856c src/PSSBSSProcess/SieHfp_SlcDone.c
 081885f0 src/PSSBSSProcess/SieHfp_AtReqDone.c
 08188634 src/PSSBSSProcess/SieHfp_Poll.c
@@ -3587,6 +3588,7 @@
 08189ca0 src/PSSBSSProcess/SieHfp_UrcCpbr.c
 08189ccc src/PSSBSSProcess/SieHfp_UrcCpbs.c
 08189d14 src/PSSBSSProcess/SieHfp_UrcSdbr.c
+08189f54 src/PSSBSSProcess/SieHfp_UrcCpin.c
 0818a0d0 src/PSSBSSProcess/SieHfp_UrcCreg.c
 0818a194 src/PSSBSSProcess/SieHfp_UrcCsq.c
 0818a1fc src/PSSBSSProcess/SieHfp_UrcCmgl.c
@@ -3620,6 +3622,7 @@
 0818b4a0 src/PSSBSSProcess/Hfp15_IndSignal.c
 0818b528 src/PSSBSSProcess/Hfp15_IndBattChg.c
 0818b540 src/PSSBSSProcess/Hfp15_InfoSeqDone.c
+0818b5c4 src/PSSBSSProcess/Hfp15_InitSeqDone.c
 0818b780 src/PSSBSSProcess/Hfp15_SlcDone.c
 0818b804 src/PSSBSSProcess/Hfp15_AtReqDone.c
 0818b848 src/PSSBSSProcess/Hfp15_Poll.c

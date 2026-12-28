@@ -29,8 +29,8 @@ void *log_loop(void *arg)
 
     mc_time_ms();
     log_init(&log, 4);
-    log_running = 0;
     mc_config_flags |= 2;
+    log_running = 0;
     while (!mc_exiting) {
         if (log_check_open(&log) < 0) {
             delay(1000);
@@ -53,14 +53,8 @@ void *log_loop(void *arg)
                     log.sync[i] = 0;
                     goto next;
                 }
-                if (!log.sync[i]) {
-                    buf = log_first_buffer(conn, i);
-                    log.sync[i] = 1;
-                } else {
-                    buf = log_next_buffer(conn, i);
-                }
-                if (buf == NULL)
-                    goto again;
+                goto fetch;
+lock:
                 ret = pthread_mutex_lock(&buf->mutex);
                 if (ret != 0) {
                     mc_print(0, "pthread_mutex_lock() FAILED: %s\n", strerror(ret));
@@ -69,21 +63,35 @@ void *log_loop(void *arg)
                     log_close(&log);
                     return NULL;
                 }
-                if (buf->used > 0) {
-                    n = log_write(&log, i, buf->data, buf->used);
-                    if (n < 0) {
-                        i = 4;
-                        pthread_mutex_unlock(&buf->mutex);
-                        goto next;
-                    }
-                    buf->used = ret;
-                    pthread_mutex_unlock(&buf->mutex);
-                    MC_DEBUG(1, 0x20000, "LogfileLoop buff %03d, %04d bytes\n", buf->number, n);
-                    break;
+                if (buf->used > 0)
+                    goto write;
+                goto idle;
+fetch:
+                if (!log.sync[i]) {
+                    buf = log_first_buffer(conn, i);
+                    log.sync[i] = 1;
+                } else {
+                    buf = log_next_buffer(conn, i);
                 }
+                if (buf == NULL)
+                    goto again;
+                goto lock;
+write:
+                n = log_write(&log, i, buf->data, buf->used);
+                if (n < 0) {
+                    i = 4;
+                    pthread_mutex_unlock(&buf->mutex);
+                    goto next;
+                }
+                buf->used = ret;
+                pthread_mutex_unlock(&buf->mutex);
+                MC_DEBUG(1, 0x20000, "LogfileLoop buff %03d, %04d bytes\n", buf->number, n);
+                goto next;
+idle:
                 pthread_mutex_unlock(&buf->mutex);
                 delay(200);
 again:
+                __asm__("" : : "X"(n), "X"(n), "X"(ret));
                 tries--;
             } while (tries > 0);
 next:

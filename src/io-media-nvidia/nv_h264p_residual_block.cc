@@ -50,15 +50,16 @@ int fr_residual_block(fr_parser *p, short *coef, int max, int type, int blk, int
 {
     int level[16];
     int run[16];
-    int i, zeros;
-    for (int j = 0; j < max; j++)
-        coef[j] = 0;
+    int i, zeros, len;
+    unsigned int bits;
+    for (i = 0; i < max; i++)
+        coef[i] = 0;
     int token = fr_token(p, type, blk, comp);
     int total = fr_shr2(fr_bs(p), token);
     int last = total - 1;
     int t1s = fr_and3(fr_bs(p), token);
     if (total > 0) {
-        int sl = total > 10 && t1s < 3;
+        int sl = (total > 10 && t1s < 3) ? 1 : 0;
         for (i = 0; i < total; i++) {
             if (i < t1s) {
                 level[i] = 1 - 2 * fr_u1(fr_bs(p));
@@ -96,32 +97,40 @@ int fr_residual_block(fr_parser *p, short *coef, int max, int type, int blk, int
                 }
             }
         }
-        zeros = 0;
-        if (total < max) {
-            fr_vlc *v;
+        if (total >= max) {
+            zeros = 0;
+        } else {
             if (type == 3) {
-                unsigned int bits = fr_peek3(fr_bs(p));
-                v = &c->tzc[(last << 3) + bits];
+                bits = fr_peek3(fr_bs(p));
+                fr_ctx *t = c;
+                fr_vlc *v = (fr_vlc *)((((last << 3) + bits) << 1) + (int)t->tzc);
+                zeros = v->val;
+                len = v->len;
             } else {
-                unsigned int bits = fr_peek9(fr_bs(p));
-                v = &c->tz[(last << 9) + bits];
+                bits = fr_peek9(fr_bs(p));
+                fr_ctx *t = c;
+                fr_vlc *v = (fr_vlc *)((((last << 9) + bits) << 1) + (int)t->tz);
+                zeros = v->val;
+                len = v->len;
             }
-            zeros = v->val;
-            fr_skip(fr_bs(p), v->len);
+            fr_skip(fr_bs(p), len);
         }
         for (i = 0; i < last; i++) {
             if (zeros > 0) {
-                int k = fr_min(zeros, 7) - 1;
-                unsigned int bits = fr_peek3(fr_bs(p));
-                fr_vlc *v = &c->run[(k << 3) + bits];
-                run[i] = v->val;
-                if (v->len == 0) {
+                int k = zeros > 6 ? 6 : zeros - 1;
+                bits = fr_peek3(fr_bs(p));
+                fr_ctx *t = c;
+                int *rp = (int *)(i * 4 + (int)run);
+                fr_vlc *v = &t->run[(k << 3) + bits];
+                *rp = v->val;
+                len = v->len;
+                if (len == 0) {
                     fr_skip(fr_bs(p), 3);
-                    run[i] = 7;
+                    *rp = 7;
                     while (!fr_u1a(fr_bs(p)))
                         run[i]++;
                 } else
-                    fr_skip(fr_bs(p), v->len);
+                    fr_skip(fr_bs(p), len);
             } else
                 run[i] = 0;
             zeros -= run[i];
