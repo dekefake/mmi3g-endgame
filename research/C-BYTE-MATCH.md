@@ -16055,3 +16055,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   once by global (`r0`), which frees the spill register and puts every later reload back.
 - C++: `if (a < b || a > c)` leaves an `extu.b` after the `or` of the two `movt`; `if ((a < b || a > c) != 0)` tests the `int` and
   drops it.
+- A block that leaves a loop (`return` or `break` inside the condition) but still sits inside it: GCC's loop pass moves such blocks out, so the
+  file was built with `-fno-loop-optimize`, or the loop is a `goto`.
+- A 32 bit value kept in a register pair whose upper half is `mov #0`: it was a named `unsigned long long` variable. Dividing by the 32 bit
+  value directly widens it at the call and changes the priorities of all other registers.
