@@ -454,6 +454,7 @@ public:
     void deleteTile(CGGRTile *tile) __asm__("FUN_092d5df8");
     void setMapType(const unsigned &type) __asm__("FUN_092d2dc0");
     CGGRTextureImage *createTexture(int width, int height, int hasAlpha, const void *pixels) __asm__("FUN_092d8740");
+    void displayVRAMUsage() __asm__("FUN_092d8898");
     CGGRTile **knownTiles(CGGRTile **tiles, unsigned &count) __asm__("FUN_092d5a30");
     void drawShape(int, int, int, int, int, int, int, int, int) __asm__("FUN_092d460a");
     CGGRRenderer *renderer(int type) const __asm__("FUN_092d4300");

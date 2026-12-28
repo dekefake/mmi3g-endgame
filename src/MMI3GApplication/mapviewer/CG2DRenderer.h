@@ -47,6 +47,8 @@ public:
     void scroll(class CG2DRenderer *renderer, const CScreenPoint &offset) __asm__("FUN_093216f0");
     void update(class CG2DRenderer *renderer, const class CG2DTileList &tiles, const CScreenRect &area, const CScreenRect &shown,
         const struct SGGRRenderOptions &options) __asm__("FUN_09321738");
+    void updateArea(class CG2DRenderer *renderer, const class CG2DTileList &tiles, const CScreenRect &area,
+        const struct SGGRRenderOptions &options) __asm__("FUN_093217ac");
 
 private:
     void *m_mutex;
@@ -154,6 +156,9 @@ private:
     void clearValidBufferRect();
     void checkNewTiles();
     void updateRenderingNaming(const CScreenRect &area, const CScreenRect &shown, const SGGRRenderOptions &options);
+    void makeRectangleValid(const CScreenRect &area, int layers);
+    int renderedLayers(int isNamed) const;
+    CScreenRect extendedArea(const CG2DTransform &view, const CScreenPoint &low, const CScreenPoint &high) const;
     void handleSurfaceSize();
     void activateSurface();
     void clipGroups();

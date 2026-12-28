@@ -147,7 +147,7 @@ public:
     virtual int refreshFaces(CGMapNameContext *view, int changes, CGMapNameDrawContext *context, CGMapNameTileSource *tiles, int mode)
         __asm__("FUN_092931b4");
     int isPlaceFree(CGMapNameContext *view, const SGMapNamePoint &position, const SGMapNamePoint &screenPosition, const SGMapNamePoint &distance) __asm__("FUN_092917f0");
-    int placeSign(CGMapNameContext *view, SGMapStreetSign *sign, unsigned short index, unsigned long long tileId, unsigned short element,
+    int placeSign(CGMapNameContext *view, SGMapStreetSign *sign, unsigned long long tileId, unsigned short index, unsigned short element,
                   const CGMapNameRect &area, const CGMapNameRect &displayRect, const SGMapSignLimits &limits) __asm__("FUN_0929194c");
     void placeOnElement(CGMapNameContext *view, unsigned long long tileId, unsigned short index, unsigned short element, const SGMapSignLimits &limits,
                         int vertex) __asm__("FUN_09291c98");

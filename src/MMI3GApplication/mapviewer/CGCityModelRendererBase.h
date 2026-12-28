@@ -82,6 +82,8 @@ struct CGCityBuildingSize {
     float m_height;
 };
 
+struct CGMapObjectSelection;
+
 class CGCityModelRendererBase {
 public:
     CGCityModelRendererBase(int textureLimit, int flags);
@@ -102,7 +104,7 @@ public:
     virtual void renderPlane(const CScreenRect &area, const CScreenPoint &transition) __asm__("FUN_09366700");
     virtual void renderBuilding(unsigned long long id) __asm__("FUN_09367584");
     virtual void drawSides(const CGSceneryScreenPoint &direction) __asm__("FUN_0936434c");
-    virtual void v14();
+    virtual void getBuildings(const CScreenRect &area, CGMapObjectSelection &hits) __asm__("FUN_09365ce8");
     virtual int findBuilding(unsigned long long id, CGCityBuildingSize &size) __asm__("FUN_09363424");
     virtual int hasFreeMemory() const = 0;
     virtual void v17();

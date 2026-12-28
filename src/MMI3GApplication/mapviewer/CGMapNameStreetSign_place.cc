@@ -95,7 +95,7 @@ void CGMapNameStreetSign::placeFirst(CGMapNameContext *const view, const SGMapSi
                             isVisible = !rect.intersected(view->m_displayRect).m_size.isEmpty();
                         }
                         if (isVisible && isShapeShown(view->m_style, info)
-                            && placeSign(view, m_signs, index, tileId, element, area, displayRect(view), limits)) {
+                            && placeSign(view, m_signs, tileId, index, element, area, displayRect(view), limits)) {
                             updateBounds();
                             isPlaced = 1;
                             break;
