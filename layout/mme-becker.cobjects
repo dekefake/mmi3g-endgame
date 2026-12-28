@@ -509,6 +509,7 @@
 080a59e0 src/wmadec/part2/subframe_config.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a5ce0 src/wmadec/part2/actual_power.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a5da0 src/wmadec/part2/sample.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a5e00 src/wmadec/part2/recon_sample.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a5fe0 src/wmadec/part2/sample_formats.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a61c0 src/wmadec/part2/lossless_samples.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a6280 src/wmadec/part2/lossless_mono.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
