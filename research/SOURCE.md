@@ -172,6 +172,9 @@ path of what they build, to pass on to the next one. `b.gcc` and `b.ld` set the 
 | `b.harman`, `b.pure` | a Harman program from its sources' flags lines |
 | `b.soshdr`, `b.split`, `b.firmware_asm` | a binary still partly in asm (`src/multicored/build.py`) |
 | `b.header`, `b.fetch`, `b.write`, `b.changed` | a generated header, a downloaded source tree, a text file, a file kept when its content is the same |
+| `b.cobjects`, `b.defined` | the objects of a `.cobjects` list; the names some objects define |
+| `b.openqnx`, `b.kercall`, `b.link_static` | an openQNX libc source (patch, leaf functions, dropped sections); a kernel call stub; a static program with its map |
+| `b.crtstuff`, `b.cxx_runtime`, `b.libcpp`, `b.libcpp_asm` | GCC 3.4's crtbegin/crtend, its C++ runtime, QNX's libcpp |
 | `b.run(output, command, *inputs, needs=...)` | anything else |
 
 - `b.run` replaces `$in`, `$out` and `$outdir`. A shell `$` is written `$$`. Every `tools/` script in the command becomes an
