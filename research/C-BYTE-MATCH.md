@@ -16075,3 +16075,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - A zero that is loaded long before its first use and lives over calls is a pointer or counter initialised to 0 at its declaration (`const char
   *position = 0;`); the constant zeros in between use its register, a `short` store only through an inline helper with an `int` parameter.
 - `if (*p == '|') p++;` ends the block before the next statement, `p += *p == '|';` gives the same instructions but lets the scheduler mix them.
+- A register that starts as a copy of another variable and is used only in the later cases of a chain: write the cases as separate `if`s
+  (`if (a == 0) x += m; if (a == 2) x = w + left - m;`), not as `else if`. The compiler joins them into the same branches after global copy
+  propagation, which then could not replace `left` with `x`.
+- `while (a > b && !isDone)` that ours turns into `movt`/`and` and the firmware into two branches: put the comparison in an inline helper.
+- A stack argument that the firmware copies to a frame slot first is a reference parameter, one read in place is a pointer.
