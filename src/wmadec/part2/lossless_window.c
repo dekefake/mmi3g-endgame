@@ -18,7 +18,7 @@ int prvDecodeSubFrameReconWindowedFrameMono_Unified_PLLM(struct DecodeState *sta
         if (decoder->lpcEnabled == 1)
             prvLPCFilteringInv(decoder, out, history, out, coefs, count, order);
     } else {
-        if (decoder->waveFormat != 1)
+        if (decoder->seekPoint != 1)
             out[0] += (channel->dcHistory[0] * decoder->dcCoefs[0] + 32) >> 6;
         for (i = 1; i < count; i++)
             out[i] += (out[i - 1] * decoder->dcCoefs[0] + 32) >> 6;
