@@ -417,3 +417,23 @@ byte mhpReceiveMissing(byte *output, byte limit)
     }
     return count;
 }
+
+MhpReceive *mhpFrameReceive(void)
+{
+    MhpReceive *receive = mhpReceives;
+    int function;
+
+    do {
+        if (receive->status != 0
+            && (word)((mhpReceiveFrame.source[0] << 8) + mhpReceiveFrame.source[1]) == receive->header.address
+            && receive->header.fblock == mhpReceiveFrame.fblock) {
+            if (receive->header.instance == mhpReceiveFrame.instance) {
+                function = ((mhpReceiveFrame.function[0] << 4) + (mhpReceiveFrame.function[1] >> 4)) & 0xfff;
+                if (receive->header.function == function)
+                    return receive;
+            }
+        }
+        receive++;
+    } while (receive < &mhpReceives[MHP_CONNECTIONS]);
+    return 0;
+}

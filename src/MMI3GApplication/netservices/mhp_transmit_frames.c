@@ -232,3 +232,80 @@ void mhpFrameSend(void)
         mhpTransmitFrame.state = 0;
     }
 }
+
+MhpTransmit *mhpFrameTransmit(void)
+{
+    MhpTransmit *transmit = mhpTransmits;
+    int function;
+
+    do {
+        if (transmit->status != 0
+            && (word)((mhpReceiveFrame.source[0] << 8) + mhpReceiveFrame.source[1]) == transmit->header.address
+            && transmit->header.fblock == mhpReceiveFrame.fblock) {
+            if (transmit->header.instance == mhpReceiveFrame.instance) {
+                function = ((mhpReceiveFrame.function[0] << 4) + (mhpReceiveFrame.function[1] >> 4)) & 0xfff;
+                if (transmit->header.function == function)
+                    return transmit;
+            }
+        }
+        transmit++;
+    } while (transmit < &mhpTransmits[MHP_CONNECTIONS]);
+    return 0;
+}
+
+void mhpHandleReady(void)
+{
+    MhpTransmit *transmit = mhpFrameTransmit();
+
+    int error = 0;
+
+    if (transmit == 0 || (transmit->frames != 255 && transmit->frames != 0))
+        return;
+
+    transmit->m_36 = mhpReceiveFrame.data[2];
+    if (mhpReceiveFrame.data[3] > transmit->priority) {
+        error = 4;
+    } else if (mhpReceiveFrame.data[1] == 0) {
+        error = 5;
+    } else {
+        if (transmit->type == 2) {
+            transmit->frameSize = (word)(mhpReceiveFrame.data[4] << 8) + mhpReceiveFrame.data[5];
+            if (transmit->frameSize > mhpFrameSize - 8)
+                transmit->frameSize = mhpFrameSize - 8;
+        } else {
+            transmit->frameSize = 11;
+        }
+        if (transmit->frameSize == 0) {
+            error = 9;
+        } else {
+            transmit->blockSize = mhpReceiveFrame.data[1];
+            transmit->state = 3;
+            if (transmit->type == 2) {
+                word blocks = (word)(mhpReceiveFrame.data[6] << 8) + mhpReceiveFrame.data[7];
+                word wanted = blocks;
+
+                blocks = blocks / mhpBlockSize;
+                if (blocks != 0)
+                    blocks--;
+                wanted = mhpTransmitRate(mhpBlockSize, wanted, blocks, transmit);
+                if (wanted == 0xffff) {
+                    if (blocks < transmit->minimumRate)
+                        blocks = transmit->minimumRate;
+                    else if (blocks > transmit->maximumRate)
+                        blocks = transmit->maximumRate;
+                } else {
+                    blocks = wanted;
+                }
+                transmit->rate = blocks;
+            }
+            transmit->flags |= 1;
+            mhpTransmitTrace(17, transmit);
+            mhpSetEvent(1);
+        }
+    }
+    if (error != 0) {
+        mhpTransmitStatus(error, transmit);
+        mhpTransmitTrace(18, transmit);
+        mhpTransmitClear(transmit);
+    }
+}

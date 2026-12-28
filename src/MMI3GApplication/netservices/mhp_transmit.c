@@ -429,3 +429,31 @@ void mhpTransmitBitSet(byte frame, int set)
     else
         mhpTransmitBits[index] &= ~mask;
 }
+
+byte mhpTransmitSkipFrames(void)
+{
+    byte last = mhpTransmitCurrent->lastFrame;
+    byte frame;
+    byte found;
+
+    do {
+        byte bit;
+        byte index;
+        byte i;
+        word mask;
+
+        frame = mhpTransmitCurrent->frame;
+        index = frame >> 4;
+        bit = frame & 15;
+        mask = 1;
+        for (i = 0; i < bit; i++)
+            mask <<= 1;
+        if ((mhpTransmitBits[index] & mask) != 0) {
+            found = 1;
+        } else {
+            found = 0;
+            mhpTransmitCurrent->frame++;
+        }
+    } while (!found && frame < last);
+    return found;
+}
