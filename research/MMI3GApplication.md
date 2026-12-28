@@ -3348,8 +3348,6 @@ Parked functions, with the best attempt and what was ruled out:
   Ruled out: 430 mixes of index, pointer and member access, 1100 combinations of loop form, locals for the ids and accessors, 700 with a byte offset
   beside the index, 430 with an index and a copied pointer, 440 that set the pointer from the index again before its uses, 640 orders and separators of the decrements, 32 single flags.
 - `CG3dJVSymbolicTurn::calculate` needed strict aliasing.
-- Parked: `0905afd8` (TMC stream writer `CSPHTmcSAStream`: the destructor and string-writer addresses stay in different callee-saved
-  registers; nested tests, scopes, list references, loop forms and flags tried, best 581 differing diff lines).
 - `090f0014` in the bodies layout is not a function start: it is the second part of `090efe5c` (`090efe5c-090effac` and
   `090f0014-090f0160`).
 

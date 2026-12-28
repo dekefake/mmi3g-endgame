@@ -554,6 +554,7 @@ split src/MMI3GApplication/hb/CSPHMapViewerIdKinds.cc
 split src/MMI3GApplication/hb/CSPHMapViewerNames.cc
 split src/MMI3GApplication/hb/CSPHSDARSTunerSAEvent.cc
 split src/MMI3GApplication/hb/CSPHTmcOnRouteSAEvent.cc
+split src/MMI3GApplication/hb/CSPHTmcSAStream.cc
 split src/MMI3GApplication/hb/CSPHTmcSAEvent.cc
 split src/MMI3GApplication/hb/CSPHSwdlDeviceInfoIdConversion.cc
 split src/MMI3GApplication/hb/CSPHSwdlDeviceInfoNames.cc
