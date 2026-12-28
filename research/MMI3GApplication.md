@@ -1434,19 +1434,6 @@ Parked:
 
 - Matched (`media/CMed27A-E.cc`, 5): `087a8d84` (child-pointer match chain, one `found` flag, trace warning after the chain), `087aa92c` (`__asm__ volatile("")` after the early `return` stops jump threading of the repeated field tests; `clear(); return;` keeps the second trace destructor; a callee reached by `jsr @r0` returns `int`), `087b3478` (`Lst *l = &m_32` hoisted before the empty test, one loop compares `e->m_0 == *k`, the other `*k == e->m_0`), `087a8bac` (row handler: `rs->row(0, row)` status temp plus 8-byte `Variant` temps give the `@16`/`@20` slots, `const unsigned long long &` parameter makes the stack copy of a `long long`, `int *q = (int *)m_64; q[10] = ...` keeps `this + 64` in a register), `087b51a0` (nested row loops; `if (!ok) {error call} else {...}` order, `ok` passed as the zero arguments, an `int`-returning callee for `jsr @r0`).
 - Matched (`mme/CPMMEMediaRecorderDelete_updateAfterFolderSelection.cc`): `087a3d00` (`CPMMEMediaRecorderDelete::updateAfterFolderSelection`).
-- Parked: `087b1a18` (`CPMMEDriveErrorMonitor::onDriveStatus(device, status)`, one instruction pair off). Shape that gives the rest: `switch (status.m_4)` with the cases in the order 0, 10, 6, 5, 1, default, each error as `if (flag.reported == 0 || flag.active == 0) { trace.info(...); m_errorMemory.setStatus(code, 1, CHBErrorData()); flag.active = 1; flag.reported = 1; }` (reset: `active == 1`, status 0, `active = 0`), `const SLoaderStatus &loader = device->m_loader;` in case 10 for the two `@(4,r8)` reads. Off: in case 10 the firmware builds the flag base as `mov r12,r11; mov.w K,r1; add r1,r11` (0xbc constant in its own register, `this` copied), ours `mov.w K,r11; add r12,r11` as in every other case. Ruled out: range test as `switch`, `>= 2 && <= 4`, unsigned subtract, a state local, one combined condition, `default: break`, an inlined helper taking the monitor, direct `device->m_loader.state` for either read (both turn r0-indexed), a `SDriveErrorFlag &` local (0xc8 base). `087b1930` (loader status) has the same blocks and is untried.
-  Retry: `mov r12,r11; mov.w K,r1; add r1,r11` is the order reload emits for an add whose constant operand has no
-  register (copy of `this`, constant into a scratch, add), so the 0xbc constant is probably a pseudo set ahead of the
-  loader trace calls and live across them; not reproduced. A `SDriveErrorFlag &` or pointer local for `m_loadEject`
-  moves the base to 0xc8 with offsets 0 and 4.
-  Retry 2: regmove ties the base to the constant (`mov.w K,r11; add r12,r11`) unless the constant's pseudo is set in an
-  earlier basic block of the same cse path (`reg_is_remote_constant_p`) or the base pseudo is unchanging (a `const`
-  pointer or an inlined `this`). Case 10 is a direct jump table target, so the earlier use of 188 sits between the
-  case label and the range test's `bt`; `device->m_loader.state` is at device offset 188 too, but a direct read of it
-  legitimizes to `device + 188` in a register and the firmware reads `@(4,r8)` off `device + 184` both times.
-  Later retry: one instruction pair: the firmware has `mov r12,r11; mov.w =188,r1; add r1,r11` in case 10, ours `mov.w
-  =188,r11; add r12,r11`. The eject error is reported while the loader state is 2 to 4. About 60 forms, return types
-  and folded null tests ruled out.
 - Left in asm and untried in 0x87a0000-0x87b8000: 15 functions of 235-600 instructions (the list above); everything shorter was already matched or parked.
 
 ## Round mmi-med28 (media 0x87b8000-0x87d4000, row family and untried)
@@ -2381,9 +2368,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - `082d0370` (number to text: `joinedText(hundredsText(), tensText(), onesText())`, texts returned by value): only
     the frame differs, the original leaves an unused 152-byte slot between the tens and ones temporaries. Ruled out:
     by-value parameters, copy constructors and destructors on the text, casts and conditionals around each argument.
-  - `082d1e20` (fill the maneuver copy, structs in `nav/navManeuverCopy.cc`): 9 off, the data pointer and the kept
-    `memcpy` address swap r9 and r10. Ruled out: each store through `self` or through the data reference.
-    Later retry: 6 lines. Mutations, return types and folded null tests change nothing.
   - `082c5e7c` (`removeCombined`): one register off, the zero for `m_removeKind` after the second `FUN_082c482c` call is in r2,
     ours r1. The zero is a pseudo of local-alloc, not a reload; about 1,700 more forms of flag, condition and store do not move it. A plain test reuses r0; a `bool` set in an `if` and tested after it (`bool z = false; if (y.is()) z = true;
     if (!z) ...`) gives the constant. The rest matches with one `switch` on `m_removeKind`, `next` set after both pointers.
