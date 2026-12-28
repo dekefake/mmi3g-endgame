@@ -291,6 +291,14 @@ struct inlineItem {
     int x20;
 };
 
+struct mapArea {
+    short kind;
+    unsigned short flags;
+    int x4;
+    int x8;
+    int region;
+};
+
 struct itemStyle {
     int x0[5];
     int image;
@@ -313,7 +321,7 @@ struct item40 {
 struct item1 {
     const struct itemType *type;
     int x4;
-    char x8;
+    unsigned char display;
     char x9;
     short xa;
     int xc;

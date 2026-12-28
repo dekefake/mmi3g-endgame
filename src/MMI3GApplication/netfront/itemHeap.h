@@ -9,8 +9,12 @@ struct itemType {
     unsigned flags;
 };
 
+struct theme;
+
 struct browser {
-    int x0[294];
+    int x0[7];
+    struct theme *theme;
+    int x20[286];
     int strings;
 };
 
@@ -19,6 +23,35 @@ struct layoutPage {
     unsigned flags;
     int x8[141];
     int floatingCount;
+};
+
+struct caret {
+    int item;
+    int after;
+    int offset;
+};
+
+struct selection {
+    struct caret start;
+    struct caret end;
+};
+
+struct itemWalk {
+    int x0[2];
+};
+
+struct window {
+    int x0[59];
+    int hover;
+};
+
+struct view {
+    int x0[22];
+    int contrast;
+    int x5c[1461];
+    struct window *window;
+    int x1734[2];
+    int frame;
 };
 
 struct itemHeap {
@@ -32,10 +65,15 @@ struct itemHeap {
     int x18;
     int x1c;
     unsigned flags;
-    int x24[6];
+    int x24;
+    struct view *view;
+    int x2c[4];
     struct layoutPage *page;
     struct browser *browser;
-    int x44[13];
+    int x44;
+    int x48;
+    struct selection selection;
+    int x64[5];
     int fixedCount;
     int x7c[23];
     int **stylePages;
@@ -68,5 +106,10 @@ void insertItem(struct itemHeap *heap, int parent, int before, int item) __asm__
 void replaceItem(struct itemHeap *heap, int item, int before, int by) __asm__("FUN_08a6c4d4");
 int itemOwner(struct itemHeap *heap, int item) __asm__("FUN_08a6c70c");
 unsigned itemFlags(struct itemHeap *heap, int item) __asm__("FUN_08acf774");
+
+void startWalk(struct itemWalk *walk, int item, int deep) __asm__("FUN_08a6c898");
+int walkDone(struct itemWalk *walk, int item, int last) __asm__("FUN_08a6c8b6");
+int walkNext(struct itemWalk *walk, struct itemHeap *heap, int *item, int *entering) __asm__("FUN_08a6c8e4");
+void skipChildren(struct itemWalk *walk) __asm__("FUN_08a6d038");
 
 #endif

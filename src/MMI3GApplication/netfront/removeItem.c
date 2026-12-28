@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
 #include "items.h"
 
+void removeEmptyParents(struct itemHeap *heap, int item) __asm__("FUN_08ad2fec");
 void mergeItems(struct itemHeap *heap, int item, int next) __asm__("FUN_08ad2c14");
 void mergeLines(struct itemHeap *heap, int line, int next) __asm__("FUN_08ad2354");
 void moveLineItems(struct itemHeap *heap, int from, int item, int to) __asm__("FUN_08ad2200");
@@ -242,50 +243,6 @@ void freeTable(struct itemHeap *heap, int table)
 
 #define ANONYMOUS(heap, item) (itemFlags(heap, item) >> 30 & 1)
 
-void removeEmptyParents(struct itemHeap *heap, int item) __asm__("FUN_08ad2fec");
-void removeEmptyParents(struct itemHeap *heap, int item)
-{
-    int previous, next, box;
-    const struct itemType *type;
-
-    next = ITEM_FIRST(heap, item);
-    while (!next) {
-        type = *(const struct itemType **)ITEM(heap, item);
-        if (!(type->flags >> 30 & 1))
-            return;
-        switch (type->kind) {
-        case 13:
-            detachBox(heap, item);
-            item = removePageBox(heap, item, &previous, &next);
-            if (previous || next || !ANONYMOUS(heap, item))
-                return;
-        case 17:
-            item = removeRow(heap, item, &previous, &next);
-            if (previous || next || !ANONYMOUS(heap, item))
-                return;
-        case 16:
-            item = removeRow(heap, item, &previous, &next);
-            break;
-        case 14:
-            box = ITEM_PARENT(heap, item);
-            freeTable(heap, item);
-            detachBox(heap, box);
-            item = removeBox(heap, box, &previous, &next);
-            break;
-        case 20:
-            item = removeCell(heap, item, &previous, &next);
-            break;
-        default:
-            return;
-        }
-        if (previous) {
-            if (next)
-                mergeItems(heap, previous, next);
-            return;
-        }
-    }
-}
-
 void removeEmptyLine(struct itemHeap *heap, int line) __asm__("FUN_08ad3198");
 void removeEmptyLine(struct itemHeap *heap, int line)
 {
@@ -295,7 +252,7 @@ void removeEmptyLine(struct itemHeap *heap, int line)
     next = ITEM_FIRST(heap, line);
     if (next) {
         p = ITEM(heap, next);
-        if (p->type->kind != 38 || !p->x24 || ITEM_NEXT(heap, next))
+        if (p->type->kind != 38 || !p->x24 || (next = ITEM_NEXT(heap, next)))
             return;
     }
     parent = ITEM_PARENT(heap, line);
@@ -389,5 +346,61 @@ void removeFieldMarker(struct itemHeap *heap, int item)
         dropLineLayout(heap, line, 0);
         freeItem(heap, marker);
         removeEmptyLine(heap, line);
+    }
+}
+
+void removeInlineImage(struct itemHeap *heap, int item) __asm__("FUN_08ad35dc");
+void removeInlineImage(struct itemHeap *heap, int item)
+{
+    struct browser *browser = heap->browser;
+    struct inlineItem *p;
+    int anchor, line;
+
+    p = ITEM(heap, item);
+    if (p->style) {
+        struct itemStyle *style = lockLineStyle(heap, item);
+        if (style->image)
+            releaseImage(browser, style->image);
+        unlockLineStyle(heap, item);
+    }
+    anchor = p->anchor;
+    if (p->type->flags & 1)
+        freeItem(heap, p->x20);
+    line = ITEM_PARENT(heap, anchor);
+    dropLineLayout(heap, line, 0);
+    freeItem(heap, anchor);
+    freeItem(heap, item);
+    removeEmptyLine(heap, line);
+}
+
+void unmarkLine(struct itemHeap *heap, int element) __asm__("FUN_08ad3f38");
+void unmarkLine(struct itemHeap *heap, int element)
+{
+    struct item1 *p = ITEM(heap, element);
+    struct item21 *q;
+    int display = p->display;
+    int box = p->x4;
+    int line;
+
+    switch (display) {
+    case 6:
+        if (box)
+            removeFieldMarker(heap, box);
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 15:
+    case 18:
+    case 37:
+    case 38:
+    case 39:
+        line = itemOwner(heap, box);
+        if (line && itemKind(heap, line) == 21) {
+            q = ITEM(heap, line);
+            q->x4 &= ~2;
+        }
+        break;
     }
 }

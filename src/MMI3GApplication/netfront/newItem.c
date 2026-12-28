@@ -558,7 +558,7 @@ int newItem30(struct itemHeap *heap, struct text *first, struct text *second)
     if (item) {
         p = (struct item1 *)(lockItemBlock(heap, item, 0) + heap->headerSize);
         p->type = &d_0977ad7c;
-        p->x8 = 0;
+        p->display = 0;
         p->x9 = 14;
         p->xa = 0;
         initString(&p->first, &heap->browser->strings);
@@ -585,7 +585,7 @@ int newItem1(struct itemHeap *heap, struct text *first, struct text *second, int
     if (item) {
         p = (struct item1 *)(lockItemBlock(heap, item, 0) + heap->headerSize);
         p->type = element == 8 ? &d_0977ad74 : &d_0977ad6c;
-        p->x8 = 0;
+        p->display = 0;
         p->x9 = 14;
         p->xa = 0;
         initString(&p->first, &heap->browser->strings);

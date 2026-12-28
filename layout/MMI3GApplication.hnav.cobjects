@@ -12065,3 +12065,7 @@ split src/MMI3GApplication/netfront/itemMargins.c
 split src/MMI3GApplication/netfront/newItem.c
 split src/MMI3GApplication/netfront/itemStyleLock.c
 split src/MMI3GApplication/netfront/removeItem.c
+split src/MMI3GApplication/netfront/forgetItem.c
+split src/MMI3GApplication/netfront/selection.c
+split src/MMI3GApplication/netfront/drawBorder.c
+split src/MMI3GApplication/netfront/placeItem.c
