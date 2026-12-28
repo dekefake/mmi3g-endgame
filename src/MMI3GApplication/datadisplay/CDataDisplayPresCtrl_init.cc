@@ -325,7 +325,8 @@ void CDataDisplayPresCtrl::requestSetPhoneFieldStrength(const CHBString &symbol)
             CHBString empty(s_empty);
             if (symbol == empty || hbStringAt(&symbol, 0) == 0xe000 || hbStringAt(&symbol, 0) == 0xe001 ||
                 hbStringAt(&symbol, 0) == 0xe002 || hbStringAt(&symbol, 0) == 0xe003 ||
-                hbStringAt(&symbol, 0) == 0xe004 || hbStringAt(&symbol, 0) == 0xe005)
+                hbStringAt(&symbol, 0) == 0xe004 || hbStringAt(&symbol, 0) == 0xe005 ||
+                hbStringAt(&symbol, 0) == 0xe006 || hbStringAt(&symbol, 0) == 0xe007)
                 ok = 1;
         }
         if (ok) {

@@ -58,7 +58,7 @@ implements CombiWidget {
     private void updateValue() {
         if (this.model != null && this.model.getModelType() == 2) {
             int n = ((ChoiceModelGUI)this.model).getValue();
-            boolean bl = n > 0;
+            boolean bl = n > 0 && !CombiSignConverter.convertSign(CombiSign.FULL_FISHBONE).equals(CombiSignConverter.convertSign(CombiSign.EMPTY_FISHBONE));
             this.filled = Math.min(SEGMENTS, Math.max(0, n - 1));
             CombiUtil.getLogChannel().log(10000000, "CombiProgressBar#updateValue() - value: %1", (long)n);
             if (bl != this.bar) {

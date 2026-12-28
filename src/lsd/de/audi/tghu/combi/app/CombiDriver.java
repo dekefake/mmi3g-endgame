@@ -209,7 +209,7 @@ implements TimerListener {
                 if (combiScreenCommand.getStatusFrameData().getCiElementTitleCenter().dirty) {
                     combiScreenCommand.getStatusFrameData().getCiElementTitleCenter().dirty = false;
                     this.logChan.log(10000000, "[CombiDriver#updateStatusFrame] Writing TitleCenter: %1", (Object)combiScreenCommand.getStatusFrameData().getCiElementTitleCenter().text);
-                    if (combiScreenCommand.getStatusFrameData().getCiElementTitle().text.length() > 0) {
+                    if (combiScreenCommand.getStatusFrameData().getCiElementTitleCenter().text.length() > 0) {
                         this.logChan.log(10000000, "[CombiDriver#updateStatusFrame] First Special Unicode sign: %1", (Object)Integer.toHexString(combiScreenCommand.getStatusFrameData().getCiElementTitleCenter().text.charAt(0)));
                     }
                     this.dsiCombi.setStateLine(combiScreenCommand.getStatusFrameData().getCiElementTitleCenter().text, 1);

@@ -1018,7 +1018,7 @@ block 9.
    `avrcprsp` shows where the register chain ended). Pause on the phone: the MMI shows it
    after 1.5 s. A click at a Bluetooth start with SBC at 48 kHz points at the stack's 20-packet ring ("Transport
    and flush" in `A2DP.md`).
-8. Cluster. Audio page with Android Auto music: title, progress bar and artist; with Bluetooth: title only; with
+8. Cluster. Audio page with Android Auto music: title, progress bar and artist; with Bluetooth: title and progress bar; with
    SD: the stock lines. Wheel on the audio page: the list page with the track title on top (`cluster media list
    shown`), the phone's browser or previous/next; change the source with the list up: the stock list for SD,
    no empty page. Navigation page: the stock page with the media header.
@@ -2235,6 +2235,8 @@ whenever the TP memo status (`KOMBI_TPMEMO_STATUS_CHANGED`, model 23) or the mai
 frame (logical widget 3, style 0) sends its top line either as the full-width title (element 9) or, while
 `CombiElementBank.isReceptionBarElementAvailable()` (set by the phone page's `CombiReceptionStrength`), as the centre
 title (11) with the signal bars (12); `CombiProgressBar` sets that flag while it shows the progress bar in 12.
+`requestSetPhoneFieldStrength` (`FUN_088c07f8`) drops a text for 12 that does not start with U+E000-U+E005, so ours also
+takes U+E006 and U+E007, the bar's segments. Version 1 clusters have one symbol for both segments and get no bar.
 
 The navigation page with audio (`kombiNavMedia` 190020) and the stock audio pages take their top line from
 `SystemModelBank.combiMediaTitleChoice` (model 15); choice 13 (track name) pulls in the media app's

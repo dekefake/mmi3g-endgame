@@ -151,8 +151,7 @@ public class AudioStreamContent extends AbstractMultiMediaContent
             max = this.trackDuration / 1000;
             value = Math.min(this.trackPosition, this.trackDuration) / 1000;
         }
-        final boolean aa = super.source == ANDROID_AUTO;
-        super.modelBank.combiProgressChoice.setValue(aa && max > 0 ? 1 + Math.min(10, value * 10 / max) : 0);
+        super.modelBank.combiProgressChoice.setValue(max > 0 ? 1 + Math.min(10, value * 10 / max) : 0);
         if (max != this.progressMax) {
             this.progressMax = max;
             this.progressValue = value;
