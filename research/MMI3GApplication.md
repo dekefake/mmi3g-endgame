@@ -2401,9 +2401,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     `memcpy` address swap r9 and r10. Ruled out: each store through `self` or through the data reference.
   - `082eee94` (looks for another way at the node, `nav/navLaneSearch.cc`): 6 off, the count and the kept address of
     `082947d2` swap r9 and r10. Ruled out: declaration orders, `count++` under an `&&`, one return, `-fno-regmove`.
-  - `082c5e7c` (`removeCombined`): one register off, the zero for `m_removeKind` after the second `FUN_082c482c` call is in r2,
-    ours r1. The zero is a pseudo of local-alloc, not a reload; about 1,700 more forms of flag, condition and store do not move it. A plain test reuses r0; a `bool` set in an `if` and tested after it (`bool z = false; if (y.is()) z = true;
-    if (!z) ...`) gives the constant. The rest matches with one `switch` on `m_removeKind`, `next` set after both pointers.
   - `0832c45c` family (3): the original keeps `p` in `r8` and `p + 8` in `r9` with a branchy return (6 variants).
   - `08106068` family (5): CHBTrace builder with a field at `m + 56 + 120`; a laundered `d = m + 56` and an `r8`
     pin give everything but the order of the two copies of `r0` (`mov r0,r8` comes first in the original; 9
@@ -3255,18 +3252,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Navigation MOST devices and proxies (0x81b0000-0x81dffff)
 
-- Parked:
-  - `081bd544` (`CNavDeviceRouteGuidanceCtrl::updateTurnList`): copies the turn list at proxy + 376 and writes a 4-byte zero to an
-    empty payload before `setTurns`. With a zero local the vptr load of the write comes one insn late; with the size variable passed
-    itself only `bf` against `bf.s` is left. Ruled out: inline, reference and base class writes, const, unsigned and struct zeros.
-    The zero local is right (the store is in the fall-through block). In sched2 our vptr load has a memory dependence on
-    that store (cost 1, so `mov r9,r4` goes between); in the original the load follows the store in the same cycle, which
-    is the cost of the anti dependence on r1 alone, and the rest is then the order the size variable form gives. Ruled out:
-    stream references and pointers declared before and after the zero, a payload reference, the zero at function scope, a
-    data pointer local, an empty `while (0)` between store and write (3 lines, the function pointer load comes early),
-    strict aliasing, a `const` stream class for the write (other address code). The test file needs
-    `_ZN9CTurnListC1ERKS_=0x081cfe88 _ZN9CTurnListD1Ev=0x081cfe44` and the function ahead of the others in
-    `CNavDeviceRouteGuidanceCtrl_updates.cc`.
 
 
 ## Hydra server (0x80b)
@@ -3357,11 +3342,6 @@ Parked functions, with the best attempt and what was ruled out:
   `CRouteText text`, the end link as `bool isReverse` before the link, the end length through `list->m_maneuver`, `index` between link and
   distance. The registers follow from the spill set of the whole function; inline helpers with `const int &` for link or distance fix the
   address forms but change that set (98 lines). The functions in front of it, `const` locals and `const` parameters change nothing.
-- `CRouteManager::getHRSectionsLevel1FromLevel0` (08200dac), only the order of argument moves at five calls: the firmware sets
-  `r4` first and the constant in the delay slot, ours the other way round (`setOption(0)`, the two list getters, `execute`). The
-  message, options and map display parameters are `const`. Tried: every mix of `const`, 26 single flags, the visitor through a
-  pointer; without the job destructor it gets worse. 4 lines now, all at `send()`: the firmware pops with `add #4,r15` where ours has `mov r12,r4`. 110 forms of an
-  inline `send`, of the list getters and of loops around them give the same 4 lines.
 
 ## NavCore TMC decoder and scout (0x08240000-0x0825ffff, `navcore/`)
 
@@ -3370,15 +3350,6 @@ Parked functions, with the best attempt and what was ruled out:
   loop, as if they were an inner loop's exit block. `int n = first(); while ((result < 0) & (n > 0)) { while (a && b) { if (...) result = 1;
   break; } n = next(); }` gives the rest. An early return next to it gives 18, `do ... while` 22. Only the entry branch is left: the firmware
   reaches the comparisons with a long jump.
-- Parked: `0824b354` (adds a scout job, 1 of 88): `mov #1,r1; cmp/ge r1,r4` where ours has `cmp/pl r4`. Everything else matches with:
-  `int result; if (s_freeJobs) { switch (type) { case 1: case 2: case 3: if (!message) { result = -1; goto done; } fill; break; case 4: ...;
-  default: result = -1; goto done; } next; s_freeJobs--; if (s_fewestFree > s_freeJobs) {...} result = -(s_freeJobs > 1); result += 1; }
-  else { trace; s_jobsLost = 1; result = 1; } done: return result;`. The `cmp/ge` is the switch's own `type < 1` test, which combine turns
-  into `cmp/pl` when the register holding 1 has no second use. `int result = 1;` at the top gives that second use (and the firmware's
-  compare) but keeps the 1 in `r8` across the calls. Ruled out besides: range helper, `if` chain, case ranges, case order, an explicit
-  case 0, `result = 1` at the head of the arm, a `for (;;) { ... break; }` around the switch or the arm.
-  About 4,000 more forms of the switch, the result and the counter leave the same one line.
-  The 1 has to stay live behind the range test without crossing a call; the call-free paths (default, null message, case 4) have no use for it.
 - Parked: `082492dc` (attaches a label to its parent, 11 of 196 with `-fno-if-conversion` and no `-fno-gcse`): each test sets a short 0 or 1 of its own (`bt.s; mov #1,r2; mov #0,r2; extu.w`).
   `unsigned short` variables, nested `if`s, ternaries, inline helpers, C++ and `-fno-gcse` ruled out, and 1,800 combinations of them.
   An assignment used as a value (`l->m_isPenalised = (x = p->m_flags & 4 ? 1 : ...)`) gets 7 of 196, with an `extu.w` in each arm instead of one after the join.
@@ -3790,15 +3761,6 @@ Where only the count of differing lines is given, the function has the right str
 
 - `SotTimeReducer::findIndex` (08f46de4): blocks and frame shape right, 1604 of 1620 bytes. The firmware keeps the 64-bit sums in r9:r10 and r11:r12 and
   spills endX, cornerX and firstX, ours uses r3:r4. The products go through an inline `multiply(long long, long long)`; `(long long)x * y` gives `dmuls.l`.
-- `SPosResult::collect` (08ee1700), 38 of 681, all in the candidate loop: the firmware makes the address of `m_next` (`base + 108`) in the common part and
-  spills it (frame 32, ours 28), and loads `getPath` again in the `m_amount == 0` block. Ruled out: references and pointers to `m_next.m_vid`
-  with four ways of storing (83-112), a base pointer to the slot (42-44).
-  `assign(candidate.m_next.m_vid, 0)` makes the address in the common part, but it gets r11 and `getPath` is reloaded; it has to lose r11 to `getPath`.
-  With `SPosNext &next = candidate.m_next;` before `candidate.m_next.m_vid = 0` and only `next.m_offset` written through it the frame is
-  right (757 of 756 instructions, 17 structural lines): left are `findNext`'s third argument (firmware `r13 + 84`, ours the candidate slot), the
-  `m_vid` store of state 54 (through `next`) and the `getPath` reload. Ruled out on that form: 300 ways to write the element
-  address, a candidate pointer stepped with the index (145), one to nine dead conditionals or `while (0)` at each statement (900), each optimisation flag.
-  Dead conditionals at six places of the candidate loop make it worse. The draft needs `nav/CISPos.h` patched (`out/drafts/navlarge/CISPos.h.patch`).
 - `SotHistory::restore` (08f37450), 2 lines.
 - `SotWayPointExtractor::extractRange` (08f39c44), 19 lines: point and index swap r12 and r13. `int index = first` at the top gives
   the right registers but copies too early.
@@ -4144,8 +4106,6 @@ The centre locals go ahead of `isActive` and are `double`. Also ruled out: a sec
   ours keeps the first (gcse hoists it because the trace branch uses it too). Settled: `size = 0` after the read error, `isBuffered = 1` before
   the test of reader and count, a size helper that loads next, end and start first and then does `last = end; if (next) if (end > next) last =
   next;`. Ruled out: 5 getters for the count with 13 uses, 14 forms of the buffer test, the filling in inline members.
-- `08226c30` (`CWayFlagReader::append`): 3; the original tests `isNew` again after the name loop, ours knows that it is 1 (loops that clear `isNew`, conditions, helpers and seven flag sets, 7,500 forms, do not change that). A second flag `bool isFound = 0` set in front of `if (isNew)` gives the shared zero and the kept test (`isFound = 1; break;` in both loops, `if (isFound) return;` behind them), and `isNew = 0` belongs outside the `!isHidden` test. Ruled out: loop forms, `isNew` cleared in the loops, returns in place of the flag, all types, single flags.
-  Ruled out: types and copies of the flag, `-fno-gcse`, `-fno-thread-jumps`, an inline append.
 - `0822fec0` (delete tours): 97 lines; the firmware keeps the target name (`@(3188) + 4`) in r11 and loads the trace function per call.
 - `08239474` (`applyTrouble`): 6 lines (+2) with `-fno-rerun-cse-after-loop` as the only cse flag: the entry test of the second branch loop
   compares `isFailed` (0) instead of its index. Shape: first loop `if ((branches.m_branches + i)->m_type == 7) { short value =

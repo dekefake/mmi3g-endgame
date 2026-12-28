@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: memcpy=0x08049910 */
+/* asmtree-syms: memcpy=0x08049910 _ZN11CWayRequestC1EPK13CHRISegmentIdP17CRouteListRequesti=0x0821270c _ZN11CWayRequestD1Ev=0x08212664 */
 #pragma interface
 #include "CHRISegmentId.h"
 #include "navTrace.h"
@@ -21,6 +21,12 @@ extern const char s_noRequest[] __asm__("s_0941a588");
 extern const char s_noOutput[] __asm__("s_0941a5e0");
 extern const char s_start[] __asm__("s_0941a63c");
 extern const char s_end[] __asm__("s_0941a680");
+extern const char s_firstLevelNoRequest[] __asm__("s_0941a6c0");
+extern const char s_firstLevelNoWay[] __asm__("s_0941a718");
+extern const char s_empty[] __asm__("s_094193c0");
+extern const char s_firstLevelNoOutput[] __asm__("s_0941a768");
+extern const char s_firstLevelStart[] __asm__("s_0941a7bc");
+extern const char s_firstLevelEnd[] __asm__("s_0941a7f4");
 extern const char s_invalidParameters[] __asm__("s_0941a828");
 extern const char s_onlyFirstLevel[] __asm__("s_0941a89c");
 
@@ -77,7 +83,7 @@ public:
     virtual void pad1();
     virtual void release();
     virtual void pad3();
-    virtual void pad4();
+    virtual void setOption(int option);
     virtual void clear();
 
     void send() __asm__("FUN_08207488");
@@ -148,6 +154,17 @@ private:
     unsigned short m_options;
 };
 
+class CWayRequest {
+public:
+    CWayRequest(const CHRISegmentId *segment, CRouteListRequest *request, int maximum);
+    ~CWayRequest();
+
+    int isFound() const __asm__("FUN_082126c0");
+
+private:
+    int m_data[12];
+};
+
 class CRouteManager {
 public:
     int getSections(const CHRISegmentId *segment, const CHRISegmentId *scope, int count, int skip, int level,
@@ -161,7 +178,7 @@ public:
                                int isMapDisplay) __asm__("FUN_08201014");
 
 private:
-    enum ELevel { eStreets = 4, ePois, eLanes, eTrails, eGuidedTours, eTmc = 16, eSigns };
+    enum ELevel { eLevelRoutes = 3, eStreets, ePois, eLanes, eTrails, eGuidedTours, eTmc = 16, eSigns };
 
     static int isRouteLevel(int level) { return (level >= 1 && level <= 4) || level == eLanes; }
     static int isSectionLevel(int level)
@@ -171,6 +188,10 @@ private:
     static int isMissing(CNodeWithWay *node, CTrail *trail, CGuidedTour *tour) { return !node && !trail && !tour; }
     static int isRangeWrong(int count, int skip) { return count < -1 || skip < 0; }
 
+    void visit(CWayRequest *request) __asm__("FUN_08217fdc");
+    void getRoutes(const CSectionOptions *options, CSectionMessage *message) __asm__("FUN_082184a4");
+    void getTours(const CHRISegmentId *segment, const CSectionOptions *options, CSectionMessage *message)
+        __asm__("FUN_082184dc");
     void getTrails(const CSectionOptions *options, CSectionMessage *message, const CHRISegmentId *segment,
                    int isMapDisplay) __asm__("FUN_082184c0");
     CNodeWithWay *findNodeWithWay(const CHRISegmentId *segment) __asm__("FUN_082184f8");
@@ -334,6 +355,74 @@ int CRouteManager::getSections(const CHRISegmentId *segment, const CHRISegmentId
     } else if (level == eSigns) {
         signListEngine()->execute(request, output, 0);
     }
+    return 1;
+}
+
+int CRouteManager::getFirstLevelSections(const CHRISegmentId *segment, int count, int skip, int getOption,
+                                         const CSectionOptions *const options, CSectionMessage *const message,
+                                         const int isMapDisplay)
+{
+    if (segment->level() == eLevelRoutes) {
+        getRoutes(options, message);
+        message->setOption(0);
+        message->send();
+        while (0)
+            ;
+        message->release();
+        return 1;
+    }
+    if (segment->level() == eTrails) {
+        getTrails(options, message, segment, isMapDisplay == 1);
+        register CSectionMessage *reply __asm__("r4") = message;
+        reply->send();
+        while (0)
+            ;
+        message->release();
+        return 1;
+    }
+    if (segment->level() == eGuidedTours) {
+        getTours(segment, options, message);
+        message->send();
+        while (0)
+            ;
+        message->release();
+        return 1;
+    }
+    CRouteListRequest *request = requestPool()->acquire();
+    if (!request) {
+        navTrace(grmWarningTrace, s_firstLevelNoRequest);
+        message->release();
+        return 0;
+    }
+    CWayRequest way(segment, request, 20);
+    visit(&way);
+    if (!way.isFound()) {
+        requestPool()->release(request);
+        segment->trace(grmErrorTrace, s_firstLevelNoWay, s_empty);
+        message->release();
+        return 0;
+    }
+    request->m_selection.m_hasWay = way.isFound();
+    request->m_selection.m_kind = 1;
+    request->m_selection.m_count = count;
+    request->m_options = *options;
+    request->m_selection.m_first = skip;
+    request->m_maximum = 0;
+    CRouteListOutput *output = outputPool()->acquire();
+    if (!output) {
+        requestPool()->release(request);
+        navTrace(grmWarningTrace, s_firstLevelNoOutput);
+        message->release();
+        return 0;
+    }
+    message->clear();
+    output->setMessage(message);
+    output->setRequest(request);
+    traceTiming(engineTiming, s_firstLevelStart);
+    routeListEngine()->execute(request, output, 0);
+    traceTiming(engineTiming, s_firstLevelEnd);
+    while (0)
+        ;
     return 1;
 }
 

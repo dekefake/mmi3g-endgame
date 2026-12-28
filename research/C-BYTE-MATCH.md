@@ -15901,3 +15901,23 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Integer vs `void *` cookie parameter controls `REG_POINTER` in `sched2` alias analysis**: a `void *context` parameter gives its copied register `REG_POINTER` (`/f`), letting `init_alias_analysis` prove loads through it cannot alias stack stores (e.g. `CGnTraceScope` fields) and shifting `sched2` tie-breaks; typing the parameter as `unsigned` (as in Hydra's `UInt32` loader cookie) drops `REG_POINTER`, adds the memory dependence, and preserves store order (`MMI3GApplication` `COrionIndexLoader::load` `08cdf848`, `COrionContainerLoader::load` `08cdf968`).
   The same holds for a member read before a branch whose arms recompute a base (`CCarServicePresCtrl::CCarServicePresCtrl`):
   a static accessor `persistenceOf(ctrl) { if (ctrl) return ctrl->m_persistence; return 0; }`.
+- **A later block loads a function address or constant again that an earlier block already holds in a register**: with `-Os` gcse is the classic pass, and it
+  replaces an expression only if exactly one computing insn reaches it. The original had two when gcse ran, ours one because cse1 followed its path into the
+  branch between them. Give a branch that starts a new extended block its own computation: `while (0) ; __asm__("" : "+r"(live) : "r"(function));` at its
+  end costs no code. A second declaration without `__asm__("FUN_...")` (`extern "C" int FUN_x(...)`) is another symbol to gcse (`FUN_x` against
+  `*FUN_x`) and also keeps the load, but gets its own literal pool entry: fine only where the pools already differ. The registers of everything around follow
+  (`SPosResult::collect`, 64 to 0).
+- An asm operand counts twice in a register's use count; a use count that crosses 8 or 16 moves its priority by a step. `register T *x __asm__("r6")` in an
+  inline helper takes the value as a plain copy and counts once; setting `r4`, `r5` and `r6` this way in argument order also keeps the scheduler's tie order.
+- **`mov #1,r1; cmp/ge r1,rX` where ours has `cmp/pl rX`** (a switch's lower bound): combine folds the 1. Test the bound ahead of the switch against a variable that
+  combine cannot see through (`first = 1; __asm__("" : "+r"(first)); if (type < first) goto wrong;`) and give the first case an open lower end
+  (`case -0x7fffffff - 1 ... 3:`), which takes the bound out of the switch; `wrong:` stands in the `default` arm so both share its block (`tmcAddScoutJob`).
+- One constant in the wrong scratch register: a pin alone (`register int k __asm__("r2") = 0; p->m = k;`) is folded away by cse; with `__asm__("" : "+r"(k));` between it
+  and the store it holds, and the load still reaches the delay slot (`combineManeuvers`).
+- **A load or move one place too early inside a block, after a store it does not depend on**: `__asm__("");` between the two statements ends the scheduler's
+  group there and adds no code (`CNavDeviceRouteGuidanceCtrl::updateTurnList`, after 150 source forms had not moved it).
+- **The original tests a flag again after a loop although it is known there**: jump bypassing proves the value over the loop's back edge. `__asm__("" : "+r"(flag));` as the last
+  statement of the loop body hides it on that edge only, so the entry guard is still bypassed. The asm raises the flag's use count; name the register it
+  displaced as an input of the same asm (`"r"(&count)`, twice if needed) to restore the order (`CWayFlagReader::append`, 3 to 0).
+- **`mov rX,r4; jsr; add #4,r15` where ours pops first** (a call after one with a stack argument): the pop is emitted with the next call, before its arguments. An
+  argument that is already in its register comes ahead of it: `register T *object __asm__("r4") = message; object->send();` (`getFirstLevelSections`).

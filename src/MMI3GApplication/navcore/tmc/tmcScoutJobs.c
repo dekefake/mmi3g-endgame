@@ -1,9 +1,17 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
-/* asmtree-syms: memset=0x0804b7cc __udivsi3_i4=0x0804a33c __sdivsi3_i4=0x08048e3c */
+/* asmtree-syms: memset=0x0804b7cc __udivsi3_i4=0x0804a33c __sdivsi3_i4=0x08048e3c .LC0=0x09427d60 .LC1=0x09427d7c */
 #include "tmcData.h"
+#include "tmcJobs.h"
 #include "tmcScoutJobs.h"
 
 extern char s_usesRamps __asm__("d_0987498a");
+
+extern unsigned s_freeJobs __asm__("d_09c8c178");
+extern int s_nextJob __asm__("d_09c8c174");
+extern unsigned s_fewestFree __asm__("d_09c89290");
+extern char s_jobsLost __asm__("d_09c8928c");
+extern TmcScoutJob s_jobs[TMC_SCOUT_JOBS] __asm__("d_09c89294");
+int tmcNextScoutJob(int job) __asm__("FUN_0824b2dc");
 
 const TmcEventInfo *eventInfo(unsigned code) __asm__("FUN_08255cac");
 
@@ -36,6 +44,50 @@ void tmcFillScoutJob(int type, int handle, const TmcMessage *message, TmcScoutJo
         job->m_events[i].m_code = message->m_events[i].m_code;
         job->m_events[i].m_quantifier = message->m_events[i].m_quantifier;
     }
+}
+
+int tmcAddScoutJob(int type, int handle, const TmcMessage *message, int argument)
+{
+    int result;
+    int first;
+
+    if (s_freeJobs) {
+        first = TMC_SCOUT_ADD;
+        __asm__("" : "+r"(first));
+        if (type < first)
+            goto wrong;
+        switch (type) {
+        case -0x7fffffff - 1 ... TMC_SCOUT_CHANGE:
+            if (!message) {
+                result = -1;
+                goto done;
+            }
+            tmcFillScoutJob(type, handle, message, &s_jobs[s_nextJob]);
+            break;
+        case TMC_SCOUT_VALUE:
+            s_jobs[s_nextJob].m_type = type;
+            s_jobs[s_nextJob].m_argument = argument;
+            break;
+        default:
+        wrong:
+            result = -1;
+            goto done;
+        }
+        s_nextJob = tmcNextScoutJob(s_nextJob);
+        s_freeJobs--;
+        if (s_fewestFree > s_freeJobs) {
+            s_fewestFree = s_freeJobs;
+            tmcTrace(&tmcTraceInfo, "TMC/Scout job min free %d", s_freeJobs);
+        }
+        result = -(s_freeJobs > 1);
+        result += 1;
+    } else {
+        tmcTrace(&tmcTraceError, "Sct job list overflow, job %d", type);
+        s_jobsLost = 1;
+        result = 1;
+    }
+done:
+    return result;
 }
 
 static __inline__ int isSet(const int value)

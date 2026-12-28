@@ -810,6 +810,7 @@ struct SPosResult {
     enum { MaximumAmount = 10 };
 
     SPosResult() { memset(this, 0, sizeof(*this)); }
+    void collect() __asm__("FUN_08ee1700");
     int getLink() const { return m_candidates[0].m_vid | (m_candidates[0].m_isForward == 1); }
 
     char m_state;
@@ -940,6 +941,7 @@ public:
     int isDrivingLeft() __asm__("FUN_08ee0cd8");
     int isTurning() __asm__("FUN_08edf348");
     int isRestarting() __asm__("FUN_08edf35c");
+    short getMode() __asm__("FUN_08ee0cec");
     void setTunnelPosition(const CISPosGeo &position) __asm__("FUN_08ee3bdc");
     void setTunnelExit(const CISPosGeo &position, int isSafe, int heading) __asm__("FUN_08ef045c");
     int getSteering() const __asm__("FUN_08ee3bc8");
@@ -987,11 +989,12 @@ public:
     int m_way;
     int m_carparkMode;
     int m_restingArea;
-    char m_24[8];
+    int m_vid;
+    int m_28;
     int m_meterSinceOnRoad;
     int m_meterSinceOffRoad;
     int m_lastVid;
-    char m_44[12];
+    CISPosGeo m_lastPosition;
     int m_delay;
     CISPosPoint m_xStart;
     int m_68;
