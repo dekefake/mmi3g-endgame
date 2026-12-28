@@ -3083,17 +3083,6 @@ Parked:
     post-increment) and the size; 29 lines are left. local-alloc gives the bytes 3 and 4 of the length `r1` and `r2`
     before the pointer, which then takes `r3` and leaves `r0` for the first byte; the firmware places the pointer before
     them. Extra references to the pointer and read helpers do not change that; no `-fno-gcse`.
-- `086d2864` (`saveIgnoredImages`): a `const` member in both file classes gives all stack slots. Left: in the loop the
-  original works out `&checksum` after the argument, ours keeps it in `r8` across it, which rotates `r8`, `r9` and `r10`.
-  Ruled out: inline wrappers, references and pointers to the checksum, loop forms, pure string getters.
-  Retry: the original's `&checksum` has no register at all (reload rebuilds it at the call, `mov.w; mov r14,r4; add r1,r4`),
-  the first `operator[]` result has `r8` and the `~CHBString` address is loaded before the conversion. Ours gives the
-  address `r8` (4 references over 60 insns, all in the loop block) and the `operator[]` result `r12`. A named
-  `CASWDLString text(...)` or a `const` reference to it in a block gives the original's registers (23 lines) but
-  destroys the two `CHBString` temporaries before `add`; the original destroys them after `~CASWDLString`. Named locals
-  for the entry, the newline and the line move the slots (105 to 246). An inline `addText`, a by-value parameter,
-  `self().add` and `operator<<` change nothing. The draft depends on `-fno-cse-skip-blocks` (216 lines without it: ours
-  then shares the slot addresses the original rebuilds), so the real source has cse cuts the draft lacks.
 - `086ede64` (`yyparse` of the ini parser): the bison 1.3x skeleton (`bison.simple`, pure parser, `alloca` stacks, returns instead of
   exit labels) with a string class as `YYSTYPE`, `YYFLAG` 32768 and `yysetstate`; 47 lines left in two places. The jump to `yysetstate`
   takes its delay slot from the target (ours from the block before), and in the stack growth the firmware leaves `r8` free, so
