@@ -28,7 +28,8 @@ RULES = {
     "run_changed": ("$command", {"restat": "1"}),
     "regroup": ("$python -I tools/regroup.py $flags $order $objs @$objs.list",
                 {"rspfile": "$objs.list", "rspfile_content": "$sources", "restat": "1"}),
-    "fetch": ("tools/fetch_dir.sh $dir .cache/src/$tarball $sha256 $urls", {"generator": "1", "keep": True}),
+    "fetch": ("if [ -d $dir ]; then find $dir -type d -empty -delete; fi; "
+              "tools/fetch_dir.sh $dir .cache/src/$tarball $sha256 $urls", {"generator": "1", "keep": True}),
 }
 DEFINES = "-D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__"
 HEADERS = {
