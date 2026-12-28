@@ -1,3 +1,4 @@
+080433c0 src/io-media/main.c -qnx -O1 -fno-function-cse -fno-delayed-branch
 08048f00 src/io-media/mediafs/mediafs_tick.c
 08049200 src/io-media/mediafs/mediafs_2wire.c
 08049820 src/io-media/mediafs/mediafs_status_thread.c
@@ -92,7 +93,9 @@
 08060fc0 src/io-media/charconvert.c
 08061220 src/io-media/mm_text_convert.c
 080612c0 src/mmf/MmInitialize.c .rodata=0808a4a8 -qnx -O2 -fno-delayed-branch
+08061340 src/io-media/mm_set_graph_params.c
 08061380 src/io-media/mm_set_graph_string.c
+08061500 src/io-media/mm_get_graph_error.c -qnx -O2 -fno-delayed-branch
 08061520 src/io-media/graph_wait.c
 080615e0 src/io-media/intset.c
 080617a0 src/io-media/intset_merge.c
@@ -164,6 +167,7 @@
 08072be0 src/mme-becker/wav_ima_block.c -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin
 08072d80 src/mme-becker/wav_adpcm.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 080730c0 src/mme-becker/wav_parser_process.c .rodata=0808cd88 -qnx -O2 -fno-function-cse -fno-delayed-branch
+08073680 src/mme-becker/wav_parser_get_state.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 080736a0 src/mme-becker/wav_set_position.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08073720 src/mme-becker/wav_time.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08073980 src/mme-becker/wav_stream.c -qnx -O2 -fno-function-cse -fno-delayed-branch
@@ -219,6 +223,7 @@
 080817a0 src/io-media/wms_poller.c
 08081b60 src/mmf/mmf.c .rodata=0808ea90 -qnx -O2 -fno-delayed-branch
 080820c0 src/mmf/mmf_mra.c -qnx -O2 -fno-delayed-branch
+08082760 src/libmmfilter/mmc_passive.c .rodata=0808eab0 -qnx -O2 -fno-delayed-branch
 08082c00 src/mmf/mmf_single.c -qnx -O2 -fno-delayed-branch
 08082d80 $GCC_2_95_QNX_SRC/gcc/config/sh/lib1nto.asm -Isrc/mme-becker/libgcc -I$GCC_2_95_QNX_SRC/gcc -I$GCC_2_95_QNX_SRC/gcc/config -qnx -nopad -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -DL_movstr_i4
 08082dce $GCC_2_95_QNX_SRC/gcc/config/sh/lib1nto.asm -Isrc/mme-becker/libgcc -I$GCC_2_95_QNX_SRC/gcc -I$GCC_2_95_QNX_SRC/gcc/config -qnx -nopad -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -DL_sdivsi3_i4

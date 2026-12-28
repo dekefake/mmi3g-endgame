@@ -1,4 +1,4 @@
-08045fe0 src/io-media-nvidia/main.c
+08045fe0 src/io-media/main.c
 08046000 src/io-media/mediafs/mediafs_tick.c
 08046300 src/io-media/mediafs/mediafs_2wire.c
 08046920 src/io-media/mediafs/mediafs_status_thread.c
@@ -220,9 +220,9 @@
 08083440 src/io-media/charconvert.c
 080836a0 src/io-media/mm_text_convert.c
 08083740 src/io-media-nvidia/mm_initialize.c
-080837c0 src/io-media-nvidia/mm_set_graph_params.c
+080837c0 src/io-media/mm_set_graph_params.c
 08083800 src/io-media/mm_set_graph_string.c
-08083980 src/io-media-nvidia/mm_get_graph_error.c
+08083980 src/io-media/mm_get_graph_error.c
 080839a0 src/io-media/graph_wait.c
 08083a60 src/io-media/intset.c
 08083c20 src/io-media/intset_merge.c
