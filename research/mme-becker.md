@@ -116,6 +116,13 @@ differs and what was ruled out. The procedure and the general source shapes are 
   instead of `goto fail` to a shared tail (`plss_m3u_updateDevicePlaylists`). The playlist plugins open files with
   `fopen64`, not `fopen`.
 
+### Gracenote (`src/gracenote`, 0811f7c0 and 081210e0-08146060)
+
+- `$GCC_2_95_3 -O -fno-delayed-branch`; the 2.95 of `-gcc=nto2.95` gains nothing in this half. Functions are 32-byte aligned with `nop` padding.
+- `list.c` is one object from `gn_lists_query_availability` to 081302e0: its functions share one `""`.
+- The empty string of `gn_edbim_copy_file` belongs to 081221e0, which stays in asm. The function names it (`str_empty`) and clears the rest with
+  `memset` declared with an `unsigned long` size; the built-in's own prototype loads the arguments in another order.
+
 ## Left in asm
 
 Proprietary, no public source, not to be decompiled (about 444 KB of code):
@@ -125,9 +132,16 @@ Proprietary, no public source, not to be decompiled (about 444 KB of code):
 - The DVD-IFO metadata library, 08118280-0811dbc0 (23 KB): `dvdMetaData*`, `dvdA*`, `dvdV*` and the C++ classes `CAMG`, `CATS`,
   `CVMG`, `CVTS`, `CTableRead`. Its names, classes and debug texts ("Analyzing file: AUDIO_TS.IFO") are not libdvdread's
   and no published source with them was found.
-- Gracenote eCDDB 4.2.7.6, 0811f7c0 and 081210e0-0816c6a0 (269 KB): the lookup, cache, list, GCSP and XML code, `_dbi_*`/`db_*`,
-  `gnfs`, `gncomm`, the crypto wrappers (`gn_crypt*`, `gnmltc_*`, `gen_random`, `hash_data`) and the obfuscated key loaders.
-  `gnencode_base64_*` (tables `a2bmap`/`b2amap`) and `gnencode_write_UTF8` have no identified public original.
+- Gracenote eCDDB 4.2.7.6, 08146060-0816c6a0: `_dbi_*`, `gnfs`, `gncomm`, the crypto wrappers (`gnmltc_*`, `gen_random`, `hash_data`) and the
+  obfuscated key loaders. `gnencode_base64_*` (tables `a2bmap`/`b2amap`) and `gnencode_write_UTF8` have no identified public original.
+- Gracenote eCDDB, 0811f7c0 and 081210e0-08146060 (`src/gracenote`): only what loads, unscrambles or holds keys, client IDs or licences.
+  - Keys and ciphers: `gn_crypt_read_key_area_data`, `gn_crypt_init`/`_shutdown`, every `load_record_key_*` and `load_key_area_key_*`, 0813ae80,
+    0813b0a0, 0813b940, 0813ba00, 0813bbe0, 0813bc80, `crypt_get_record_sym_key`, `crypt_init_record_*`, `crypt_init_update_package_decrypt`,
+    `crypt_decrypt_*`, `crypt_sym_*`, `crypt_asym_*`.
+  - MID seeds: `gnsys_mid_seed*`, `gnsys_secondary_mid_seed*`, `gnllu_lookup`.
+  - Vendor, product and client identity: `gn_get_vendor`, `gn_get_product`, 081221e0 (database header check), 081306e0, 08141500 (index header),
+    `gnllu_initialize`, `gnsys_init_local_lookups`, `gnsys_init_online_lookups`, `gnolu_set_override`, `gnolu_get_override`.
+  - Client validation and scrambled `ext_data`: 08135f20, 08136ce0, 08138560, 08138800, 08127a80, 08127bc0.
 
 `_init`, `_start` and `_fini` come from `qnx/crt`, the PLT stubs from the linker.
 
