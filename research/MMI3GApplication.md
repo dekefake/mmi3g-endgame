@@ -3568,7 +3568,9 @@ Differences are the number of instructions of the best draft that differ.
   `same2(double, double)` for the compare, `m_iconId = m_nameMode` and `(int)camera.center().x()` in the trace. The firmware loads the
   rect's width through `limits` first and its upper edge through a pointer to the rect that has no other use left (`add #40,r1; mov.l @(4,r1),r9`);
   ours reads both through that pointer, or, with one use, folds it away. Ruled out: about 300 forms of the middle and the edge (locals
-  in all orders, `origin()`/`extent()` accessors, inline center helpers, a copied point or area).
+  in all orders, `origin()`/`extent()` accessors, inline center helpers, a copied point or area). The order fits a three-insn combine that
+  splits the address from the first read (`combine` keeps two independent sets only when it started from three insns), so the address or
+  the width probably went through one more copy; `const CGMapArea &area = rect` and values passed to inline helpers do not leave one.
 
 ## Map viewer and TMC classes, 0x8d40000-0x8d6ffff
 
@@ -3579,7 +3581,10 @@ Differences are the number of instructions of the best draft that differ.
   points as temporaries of a class with constructor and destructor (without a destructor their slots are not shared), fixed values
   as `int`s of the whole function with plain `<< 12` (an inline conversion splits them per case), block-local sums in move and line.
   `y` needs a higher allocation priority than the fixed value (0.542 against 0.561). Building the last point first gives the right
-  registers but the wrong store order. Ruled out: order of the assignments in each case, `y += ...`, named points, `2 * y`.
+  registers but the wrong store order. A shift after `y = ny` counts as a reference to `y`; one more (25) or a life shorter by 6 is enough.
+  `x = nx` behind the read of `ny` in move and line, with `cx = nx` last of the first point of the smooth quad, gives all registers
+  (10 lines), but then `x` is reloaded from `cx`. Ruled out: order of the assignments in each case, `y = ny` before the shift in move and
+  line (`ny` is merged into `y`), `y += ...`, named points, `2 * y`, other constructors of the point, forms of the loop and the switch.
 - Swept without a match over `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
   `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
@@ -3734,8 +3739,10 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 - `08f209a4` (`CLwtSDSDataCollectorSpellchars::moveToFirst`): 141 against 144, only registers differ. `count` and the index are both
   initialised before the first call, the end is a variable `end = m_characters + TextSize` tested as `text < end - 7`, and the text of
   column `m_type` (not `m_type - 1`) is cleared. The firmware gives the index r11, the text r12 and the count r13 and spills the statistics
-  address and the character pointer; ours spills the index, whose priority is halved by its constant first value. Ruled out: index and
-  pointer loops, other index types, order of the initialisations.
+  address and the character pointer; ours spills the index, whose priority is halved by its constant first value. With an opaque first
+  value (`asm`) the index gets its place after `m_characters` and before the text, so the source has to hide the constant or give the
+  index 8 references instead of 5 or 6. Ruled out: index and pointer loops, `for (;;)` with a separate `next` (34 lines, both pointers
+  spilled, but the loop is not rotated), other index types, order of the initialisations, conditions through a `bool`.
 - `08f22e18` (`CLwtSDSFileHeader` constructor): score 15, right instructions and registers, five stores in another order. The clears are chained assignments:
   `m_columnAmount = m_version[0] = m_language[0] = m_reserved[0] = 0;` and `m_amount = ... = 0;`, which keeps `r0` busy so that `m_version` and `m_language` go
   through address registers. Left: the firmware stores `m_isUtf8` ahead of `m_amount` and `m_encoding` last of the ints, ours the other way round, and the
