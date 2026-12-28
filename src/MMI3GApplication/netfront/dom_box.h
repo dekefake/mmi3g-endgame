@@ -212,6 +212,77 @@ int box_has_ancestor(BoxTree *tree, int top, int box, int type) NF_FN(08ab3730);
 
 void nf_iterate_leave(DomIterator *iterator) NF_FN(08a6d038);
 
+typedef struct BoxSides {
+    int top;
+    int right;
+    int bottom;
+    int left;
+} BoxSides;
+
+typedef struct BlockMetrics {
+    int unknown_0[4];
+    BoxSides border;
+    BoxSides padding;
+    int clear;
+    int unknown_52[2];
+    int height;
+    int unknown_64[2];
+    int spacing;
+    int minimum_height;
+} BlockMetrics;
+
+typedef struct RunMetrics {
+    int unknown_0[7];
+    int ascent;
+    int descent;
+    int unknown_36[3];
+    BoxSides margin;
+    BoxSides border;
+    BoxSides padding;
+    int unknown_96[3];
+    int width;
+    int height;
+    int offset_x;
+    int offset_y;
+} RunMetrics;
+
+typedef struct TextMetrics {
+    int unknown_0[11];
+    int font;
+} TextMetrics;
+
+BlockMetrics *block_metrics(BoxTree *tree, int block) NF_FN(08ad0d08);
+void block_metrics_release(BoxTree *tree, int block) NF_FN(08ad0d58);
+RunMetrics *run_metrics(BoxTree *tree, int element) NF_FN(08ad0ec8);
+void run_metrics_release(BoxTree *tree, int element) NF_FN(08ad0f14);
+TextMetrics *text_metrics(BoxTree *tree, int block) NF_FN(08ad0fdc);
+void text_metrics_release(BoxTree *tree, int block) NF_FN(08ad1028);
+void formatter_load_font(char *formatter, int font, TextMetrics *metrics) NF_FN(08b02ad8);
+void box_to_page(BoxTree *tree, int box, int *x, int *y) NF_FN(08acb4f4);
+int box_new_band(BoxTree *tree) NF_FN(08acfbfc);
+
+int block_has_last_marker(BoxTree *tree, int block) NF_FN(08ab5080);
+int inline_is_empty(BoxTree *tree, int box) NF_FN(08ab5110);
+int block_layout(BoxTree *tree, int block, int width, int left, int right, int fixed, int top, int bottom) NF_FN(08ab48a0);
+int block_layout_inside(BoxTree *tree, int block, int phase) NF_FN(08ab5168);
+int block_clearance(BoxTree *tree, int flow, int y, int clear) NF_FN(08ab58fc);
+int block_top(BoxTree *tree, int block, BoxBlock *row, int clear, int outer, BlockMetrics *outer_metrics, int *y) NF_FN(08ab59e0);
+int block_layout_flow(BoxTree *tree, int block) NF_FN(08ab5afc);
+void image_set_size(BoxTree *tree, int box) NF_FN(08ab5e60);
+void flow_band_at(BoxTree *tree, int flow, int y, int *left, int *right) NF_FN(08ab5f14);
+void block_band(BoxTree *tree, int block, int y, int *left, int *right) NF_FN(08ab5fb8);
+int block_layout_table(BoxTree *tree, int block) NF_FN(08ab60d0);
+void table_align(BoxTree *tree, int block) NF_FN(08ab6244);
+void caption_set_size(BoxTree *tree, int block) NF_FN(08ab6464);
+void cell_set_size(BoxTree *tree, int block) NF_FN(08ab6560);
+int line_start_parent(BoxTree *tree, int box) NF_FN(08ab69ec);
+int band_split(BoxTree *tree, int band, int y) NF_FN(08ab6cec);
+int element_is_inside(BoxTree *tree, int outer, int element) NF_FN(08ab74b8);
+int element_is_document(BoxTree *tree, int element) NF_FN(08ab78c8);
+void element_offset(BoxTree *tree, int element, int *x, int *y) NF_FN(08ab790c);
+int element_move_run(BoxTree *tree, int element, int inner) NF_FN(08ab9228);
+void inline_set_size(BoxTree *tree, int box) NF_FN(08ab92e0);
+
 typedef struct StyleCursor {
     int words[6];
 } StyleCursor;
