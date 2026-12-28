@@ -15322,3 +15322,18 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   around one initialiser after the other and score each (`CPNavUpdateCtrl::CPNavUpdateCtrl`, 55 lines to 0).
   The same holds for a member read before a branch whose arms recompute a base (`CCarServicePresCtrl::CCarServicePresCtrl`):
   a static accessor `persistenceOf(ctrl) { if (ctrl) return ctrl->m_persistence; return 0; }`.
+- **A stack argument pair of a constant and a 0 set in its own register (`mov #0,r2` early, the constant direct)**: one
+  `long long` argument, not two ints. Look the callee's address up in the `asmtree-syms` lines of matched files and take
+  its signature from the mangled name there (`Eittix`) before trying shapes (`CGWavePlayerDevImpl::buildMOSTStopMsg`).
+- **A redundant test that only later passes thread away** (`if (delay == -1) { tail }` after a switch whose other arms set it,
+  `if (!open) result = failed; if (result == 1) { ... }`) instead of `goto` or `else` stops gcse from hoisting the tail's
+  addresses and decides where the `break` and `return` blocks land (`CASWDLMountWorker::run`, `saveIgnoredImages`).
+- **A member's base address formed long before its use, with no load**: an inline null check used as a statement
+  (`checkBuffer(m_buffer)` with `if (buffer) return;`) folds away but leaves the address (`CHBGWavePlayer::playLoop`).
+- **gcse hoists an expression only when two blocks directly under the test compute it**, neither reached through the other. A
+  base formed early on a path that also returns without it is no hoist.
+- **Slot addresses rebuilt after an `if (cond) result |= ...`**: its body holds a folded test, which ends cse's path. This replaces
+  an odd `-fno-cse-skip-blocks`.
+- **A reference declared only after the first call** (`const Job &job` behind `updateConnectionInfo()`) changes the order in
+  which addresses are formed (`CSWDLDevCtrlProgress::onFlashEvent`).
+- **GCC 3.4 crashes on a multiple inheritance thunk of the first function in a file**: put another function ahead of it.
