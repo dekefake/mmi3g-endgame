@@ -5,6 +5,7 @@ import shutil
 from glob import glob
 
 from harman import Harman, cflags
+from placed import Placed
 from runtime import ABS, CRT, Runtime
 
 ENVIRONMENT = ["BINUTILS_2_13_2_1", "BINUTILS_2_15", "BINUTILS_2_16_1", "BINUTILS_2_17", "GCC_2_95_3",
@@ -22,7 +23,7 @@ RULES = {
     "as": ("$as $flags -o $out $in", {}),
     "as_objcopy": ("$as $flags -o $out $in && $objcopy $edit $out", {}),
     "ar": ("rm -f $out && $ar rc $out $in", {}),
-    "ld": ("$ld -EL -m shlelf_nto $flags -o $out $in", {}),
+    "ld": ("$ld -EL -m shlelf_nto $flags -o $out $order", {}),
     "run": ("$command", {}),
     "run_changed": ("$command", {"restat": "1"}),
     "regroup": ("$python -I tools/regroup.py $flags $order $objs @$objs.list",
@@ -49,6 +50,7 @@ def declare(ninja):
         ninja.variable(name, os.environ[name])
     for name, program in PROGRAMS.items():
         ninja.variable(name, shutil.which(program))
+    ninja.variable("cross", os.path.dirname(shutil.which(PROGRAMS["objcopy"])))
     for name, value in VARIABLES.items():
         ninja.variable(name, value)
     for name, (command, settings) in RULES.items():
@@ -66,7 +68,7 @@ def python_tool(path):
     return found
 
 
-class Component(Runtime, Harman):
+class Component(Runtime, Harman, Placed):
     gcc, ld = "3.4", "2.16.1"
     ABS, CRT = ABS, CRT
     cflags = staticmethod(cflags)
@@ -86,6 +88,12 @@ class Component(Runtime, Harman):
 
     def stem(self, path, folder=None):
         return os.path.splitext(os.path.relpath(path, folder or self.folder))[0]
+
+    def words(self, path):
+        return [line.split() for line in open(path) if line.strip() and not line.startswith("#")]
+
+    def tools(self, *names):
+        return [path for name in names for path in python_tool("tools/" + name)]
 
     def firmware(self, path):
         return "firmware/" + self.settings["FW_TREE"] + path
@@ -124,11 +132,13 @@ class Component(Runtime, Harman):
             return self.edge("as_objcopy", output, [source], flags=flags, edit=objcopy)
         return self.edge("as", output, [source], flags=flags)
 
-    def compile(self, source, output, flags, gcc=None, cpu="-m4", headers="c", includes=""):
+    def compile(self, source, output, flags, gcc=None, cpu="-m4", headers="c", includes="", extra=""):
         source = self.source(source)
         if headers == "c" and source.endswith((".cc", ".cpp")):
             headers = "c++"
         flags = "%s -ml -fno-leading-underscore %s %s" % (cpu, HEADERS[headers].format(includes), flags)
+        if extra:
+            flags += " " + extra
         return self.edge("cc", output, [source], order_only=self.headers, xgcc=xgcc(gcc or self.gcc), flags=flags)
 
     def cc(self, source, flags, isa="", output=None, asflags="", objcopy="", edit="", needs=(), **how):
@@ -147,14 +157,16 @@ class Component(Runtime, Harman):
         return [self.assemble(part, "objs/%03d.o" % i, "--isa=" + isa) for i, part in enumerate(parts)]
 
     def link(self, output, *inputs, options="-z now -z nocombreloc", needs=(), ld=None):
-        return self.edge("ld", output, inputs, needs, ld=self.linker(ld),
+        order = " ".join(inputs)
+        files = [path for path in inputs if not path.startswith("$$(")]
+        return self.edge("ld", output, files, needs, ld=self.linker(ld), order=order,
                          flags="-dynamic-linker /usr/lib/ldqnx.so.2 " + options)
 
     def link_shared(self, output, soname, *inputs, options="-z now -z nocombreloc", exports=None, needs=(), ld=None):
         flags = "-shared %s%s" % ("-soname %s " % soname if soname else "", options)
         if exports:
             flags, needs = "%s --version-script %s" % (flags, exports), [*needs, exports]
-        return self.edge("ld", output, inputs, needs, ld=self.linker(ld), flags=flags)
+        return self.edge("ld", output, inputs, needs, ld=self.linker(ld), flags=flags, order=" ".join(inputs))
 
     def linker(self, version):
         return "$BINUTILS_%s/ld/ld-new" % (version or self.ld).replace(".", "_")

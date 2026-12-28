@@ -39,26 +39,26 @@ class Runtime:
                              " ".join(["--isa=%s" % isa, asflags, "--defsym L_%s=1" % name]),
                              " ".join(edit + ([ABS] if abs else [])))
 
-    def libgcc2(self, name, isa, asflags=""):
+    def libgcc2(self, name, isa, asflags="", output=None, objcopy=""):
         source = "$GCC_3_3_QNX_SRC/gcc/config/sh/divdi.c" if name == "divdi" else "$GCC_3_4_4_SRC/gcc/libgcc2.c"
         flags = LIBGCC2 if name == "divdi" else "%s -DL_%s" % (LIBGCC2, name)
-        return self.cc(source, flags, isa, output="_" + name, asflags=asflags, gcc="3.4", headers="none")
+        return self.cc(source, flags, isa, output=output or "_" + name, asflags=asflags, objcopy=objcopy, gcc="3.4",
+                       headers="none")
+
+    def libgcc_member(self, name, output, isa, asflags="", objcopy=""):
+        if name in LIB1FUNCS:
+            source = self.run(output + ".s", r"printf '\t.set\tL_%s,1\n' | cat - $in > $out" % name,
+                              "qnx/libgcc/lib1funcs-3.4.s")
+            return self.assemble(source, output + ".o", " ".join(["--isa=" + isa, asflags]).strip(), objcopy)
+        if name == "floatdisf":
+            return self.assemble("qnx/libgcc/_floatdisf.s", output + ".o", "--isa=" + isa, objcopy)
+        return self.libgcc2(name, isa, output=output, objcopy=objcopy)
 
     def archive(self, output, *objects):
         return self.edge("ar", output, objects)
 
     def libgcc(self, *names, isa, asflags=""):
-        objects = []
-        for name in names:
-            if name in LIB1FUNCS:
-                source = self.run("_%s.s" % name, r"printf '\t.set\tL_%s,1\n' | cat - $in > $out" % name,
-                                  "qnx/libgcc/lib1funcs-3.4.s")
-                objects.append(self.assemble(source, "_%s.o" % name, " ".join(["--isa=" + isa, asflags]).strip()))
-            elif name == "floatdisf":
-                objects.append(self.assemble("qnx/libgcc/_floatdisf.s", "_floatdisf.o", "--isa=" + isa))
-            else:
-                objects.append(self.libgcc2(name, isa))
-        return self.archive("libgcc.a", *objects)
+        return self.archive("libgcc.a", *[self.libgcc_member(name, "_" + name, isa, asflags) for name in names])
 
     def slog(self, isa, source="qnx/slog/slog-1.17-nopic.s", asflags=""):
         return self.assemble(self.source(source), "slog.o", ("--isa=%s %s" % (isa, asflags)).strip())
