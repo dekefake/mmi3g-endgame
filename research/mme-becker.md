@@ -204,8 +204,6 @@ Parked, closest first (halfwords that differ, what differs, what was ruled out):
   the parameter forms of the inlines tried; `drcLookaheadInit` matches with the same inlines.
 - `prvGetNextMaskRunDEC` 77: in case 0 the 0xe4 of `&state->stream` sits in its own register and is added to a copy of
   `state`; ours loads it into the result register. Inline getters and local pointers ruled out.
-- `prvEntropyDecodeChannelXform` 75: in case 0 the first store is `state->groups[i].count = 0` through `@(r0,r2)`, then the group pointer is
-  formed from the same offset; every spelling tried gives the store its own induction variable. The rest is then an r12/r13 swap.
 - `prvInitInverseQuadRootTable` 112: loop 1 keeps 1.0, 0x800 and its limit inside the loop, ours hoists them. Inlines with
   a union, an `int` or a `float`, and explicit counters ruled out.
 - `auGetPCM` 188 (the 0 stored to `*count` reuses the tested register),
