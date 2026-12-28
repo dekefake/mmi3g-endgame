@@ -7,6 +7,12 @@ typedef unsigned CGnSignalSet[2];
 extern "C" int SchedYield() __asm__("FUN_08049f14");
 extern "C" int getpid() __asm__("FUN_0804968c");
 extern "C" int pthread_getcpuclockid(int thread, int *clock) __asm__("FUN_080496a8");
+struct CGnTime {
+    unsigned m_seconds;
+    int m_nanoseconds;
+};
+
+extern "C" int clock_gettime(int clock, CGnTime *time) __asm__("FUN_08048c28");
 extern "C" int sigemptyset(unsigned *set) __asm__("FUN_08049184");
 extern "C" int sigsuspend(const unsigned *set) __asm__("FUN_0804d298");
 extern "C" int vsnprintf(char *buffer, int size, const char *format, __builtin_va_list arguments);
@@ -80,6 +86,17 @@ int getThreadClock()
     int clock = 0;
     pthread_getcpuclockid(getThreadStorage()->m_threadId, &clock);
     return clock;
+}
+
+double getThreadSeconds()
+{
+    int clock;
+    CGnTime time;
+    if (pthread_getcpuclockid(getThreadStorage()->m_threadId, &clock) != 0)
+        return 0.0;
+    if (clock_gettime(clock, &time) != 0)
+        return 0.0;
+    return time.m_seconds + time.m_nanoseconds * 1e-9;
 }
 
 int getProcessId()

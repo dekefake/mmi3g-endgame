@@ -18,3 +18,10 @@ void CGdbBlob::getDescription(char *buffer)
     else
         sprintf(buffer, s_blobType, m_blobType, m_blobSubType);
 }
+
+void CGdbBlob::move(CHeapObject *target)
+{
+    if (target)
+        m_data = (char *)target + sizeof(CGdbBlob);
+    CHeapObject::move(target);
+}

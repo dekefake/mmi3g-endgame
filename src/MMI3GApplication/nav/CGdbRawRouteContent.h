@@ -8,6 +8,8 @@ struct SRoutePoint {
     int m_y;
 };
 
+enum { ExactPoint, MatchedPoint };
+
 struct SRouteVector {
     int m_0;
     int m_x;
@@ -64,8 +66,22 @@ public:
     void getBounds(unsigned iFromVectorIndex, unsigned iToVectorIndex, SRouteBox &box) const __asm__("FUN_08ca92fc");
     int findVectorInArea(int left, int bottom, int right, int top, int margin, int isWithEnds) __asm__("FUN_08ca9660");
     int findVector(int id, int x, int y, int isNear, int start) const __asm__("FUN_08ca9820");
-    int moveAlong(unsigned id, int isExact, int index, int x, int y, int distance, int isOnRoute, int *movedIndex, int *movedX, int *movedY) __asm__("FUN_08ca99b4");
+    int moveAlong(unsigned id, int isExact, int index, int x, int y, int distance, int isOnRoute, int *movedIndex, int *movedX, int *movedY) const __asm__("FUN_08ca99b4");
     void setBackwardEnd(const SRoutePoint &end) __asm__("FUN_08ca95fa");
+
+    int getVersion() const { return m_0; }
+    int getIdentifier() const { return m_id; }
+    unsigned getVectorCount() const { return m_vectorCount; }
+    const SRouteVector &getVector(int index) const { return vectors()[index]; }
+    int getMode() const { return m_mode; }
+    int getBackwardLimit() const { return m_backwardLimit; }
+    int getBackwardMode() const { return m_backwardMode; }
+    char getKind() const { return m_12; }
+    char getState() const { return m_13; }
+    const SRoutePoint *getStartPoints() const { return &m_start; }
+    const SRoutePoint *getEndPoints() const { return &m_end; }
+    const SRoutePoint *getBackwardStartPoints() const { return &m_backwardStart; }
+    const SRoutePoint *getBackwardEndPoints() const { return &m_backwardEnd; }
 
 private:
     const SRouteVector *vectors() const

@@ -1,0 +1,51 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fno-implicit-templates -Isrc/MMI3GApplication/hydra */
+/* asmtree-syms: __fpscr_values=0x09a61230 _Z8readZeroIaET_PKcjPKv=0x092550c4 _Z12readConstantIaET_PKcjPKv=0x092550c8 _Z8readBitsImLi1EaET1_PKcjPKv=0x09254e46 _Z8readBitsIjLi1EaET1_PKcjPKv=0x09254e62 _Z8readBitsIjLi2EaET1_PKcjPKv=0x09254e7e _Z8readBitsIjLi4EaET1_PKcjPKv=0x09254e9a _Z9readValueIhaET0_PKcjPKv=0x09254eb6 _Z9readValueItaET0_PKcjPKv=0x09254ebc _Z9readValueIjaET0_PKcjPKv=0x09254ec2 _Z9readValueIyaET0_PKcjPKv=0x09254ec8 _Z8readBitsIiLi1EaET1_PKcjPKv=0x09254ece _Z8readBitsIiLi2EaET1_PKcjPKv=0x09254eea _Z8readBitsIiLi4EaET1_PKcjPKv=0x09254f06 _Z9readValueIaaET0_PKcjPKv=0x09254f22 _Z9readValueIsaET0_PKcjPKv=0x09254f28 _Z9readValueIiaET0_PKcjPKv=0x09254f2e _Z9readValueIxaET0_PKcjPKv=0x09254f34 _Z9readValueIfaET0_PKcjPKv=0x09254f3c _Z9readValueIdaET0_PKcjPKv=0x09254f58 _Z8readFlagIhaEmPKcjPKv=0x09254f66 _Z10readLookupIhhaET1_PKcjPKv=0x09254f72 _Z10readLookupIhtaET1_PKcjPKv=0x09254f7c _Z10readLookupIhjaET1_PKcjPKv=0x09254f88 _Z10readLookupIhyaET1_PKcjPKv=0x09254f94 _Z10readLookupIhaaET1_PKcjPKv=0x09254fa2 _Z10readLookupIhsaET1_PKcjPKv=0x09254fac _Z10readLookupIhiaET1_PKcjPKv=0x09254fb8 _Z10readLookupIhxaET1_PKcjPKv=0x09254fc4 _Z10readLookupIhfaET1_PKcjPKv=0x09254fd4 _Z10readLookupIhdaET1_PKcjPKv=0x09254ff4 _Z8readFlagItaEmPKcjPKv=0x0925500c _Z10readLookupIthaET1_PKcjPKv=0x09255018 _Z10readLookupIttaET1_PKcjPKv=0x09255022 _Z10readLookupItjaET1_PKcjPKv=0x0925502e _Z10readLookupItyaET1_PKcjPKv=0x0925503a _Z10readLookupItaaET1_PKcjPKv=0x09255048 _Z10readLookupItsaET1_PKcjPKv=0x09255052 _Z10readLookupItiaET1_PKcjPKv=0x0925505e _Z10readLookupItxaET1_PKcjPKv=0x0925506a _Z10readLookupItfaET1_PKcjPKv=0x09255078 _Z10readLookupItdaET1_PKcjPKv=0x09255098 _Z14readNarrowZeroIaLi1EET_PKcjPKv=0x09254e3c _Z18readNarrowConstantIaLi1EET_PKcjPKv=0x09254e40 _Z14readNarrowZeroIaLi2EET_PKcjPKv=0x092550b0 _Z18readNarrowConstantIaLi2EET_PKcjPKv=0x092550b4 _Z14readNarrowZeroIaLi4EET_PKcjPKv=0x092550ba _Z18readNarrowConstantIaLi4EET_PKcjPKv=0x092550be */
+#include "atlasFieldReaders.h"
+
+template signed char readZero<signed char>(ATLAS_READER_PARAMETERS);
+template signed char readConstant<signed char>(ATLAS_READER_PARAMETERS);
+template signed char readBits<unsigned long, 1, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readBits<unsigned, 1, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readBits<unsigned, 2, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readBits<unsigned, 4, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readValue<unsigned char, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readValue<unsigned short, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readValue<unsigned, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readValue<unsigned long long, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readBits<int, 1, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readBits<int, 2, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readBits<int, 4, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readValue<signed char, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readValue<short, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readValue<int, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readValue<long long, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readValue<float, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readValue<double, signed char>(ATLAS_READER_PARAMETERS);
+template AtlasBool readFlag<unsigned char, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned char, unsigned char, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned char, unsigned short, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned char, unsigned, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned char, unsigned long long, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned char, signed char, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned char, short, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned char, int, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned char, long long, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned char, float, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned char, double, signed char>(ATLAS_READER_PARAMETERS);
+template AtlasBool readFlag<unsigned short, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned short, unsigned char, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned short, unsigned short, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned short, unsigned, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned short, unsigned long long, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned short, signed char, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned short, short, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned short, int, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned short, long long, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned short, float, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readLookup<unsigned short, double, signed char>(ATLAS_READER_PARAMETERS);
+template signed char readNarrowZero<signed char, 1>(ATLAS_READER_PARAMETERS);
+template signed char readNarrowConstant<signed char, 1>(ATLAS_READER_PARAMETERS);
+template signed char readNarrowZero<signed char, 2>(ATLAS_READER_PARAMETERS);
+template signed char readNarrowConstant<signed char, 2>(ATLAS_READER_PARAMETERS);
+template signed char readNarrowZero<signed char, 4>(ATLAS_READER_PARAMETERS);
+template signed char readNarrowConstant<signed char, 4>(ATLAS_READER_PARAMETERS);

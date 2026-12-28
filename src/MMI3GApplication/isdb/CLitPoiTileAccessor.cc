@@ -151,3 +151,114 @@ unsigned short CLitPoiTileAccessor::getPoints(unsigned short elementIndex, unsig
     GN_LIGHT_ASSERT(elementIndex < m_numberOfPoi, &traceGetPoints, GnError, 489, s_isIndexValid, (s_empty));
     return 0;
 }
+
+unsigned CLitPoiTileAccessor::getNumberOfElements() const
+{
+    return m_numberOfPoi;
+}
+
+unsigned CLitPoiTileAccessor::getFirstDrawnIndexOfForm(int) const
+{
+    return 0;
+}
+
+int CLitPoiTileAccessor::getLastDrawnIndexOfForm(int form) const
+{
+    return form == TElementAttributes::Kind_Poi ? m_numberOfPoi - 1 : -1;
+}
+
+unsigned CLitPoiTileAccessor::getNumberOfNamingItems() const
+{
+    return m_numberOfPoi;
+}
+
+int CLitPoiTileAccessor::getNamingItem(unsigned index, void *, unsigned size, char *name, SNamingItem &item) const
+{
+    item.m_element = index;
+    item.m_size = 0;
+    item.m_language[0] = 0;
+    item.m_count = 0;
+    if ((name && size) + 0)
+        *name = 0;
+    if (index < m_numberOfPoi) {
+        const SLitPoi &poi = m_content.getPoi(index);
+        item.m_nameKind = poi.m_16;
+        item.m_minimumScale = 0;
+        item.m_maximumScale = poi.m_18 * 1000;
+        return 1;
+    }
+    return 0;
+}
+
+unsigned CLitPoiTileAccessor::getNumberOfNamedElements() const
+{
+    return m_numberOfPoi;
+}
+
+bool CLitPoiTileAccessor::getNamedElement(unsigned index, unsigned short &element, unsigned short &name, unsigned short *count) const
+{
+    if (index < m_numberOfPoi) {
+        element = index;
+        name = 0;
+        if (count)
+            *count = 0;
+        return true;
+    }
+    return false;
+}
+
+unsigned CLitPoiTileAccessor::getNumberOfNames(unsigned) const
+{
+    return 1;
+}
+
+int CLitPoiTileAccessor::getDisplayName(unsigned elementIndex, unsigned, void *, unsigned size, char *name, unsigned short *type, bool *isLast) const
+{
+    if (elementIndex < m_numberOfPoi)
+        *type = m_content.getPoi(m_firstRecord + elementIndex).m_16;
+    else
+        *type = 0;
+    if (isLast)
+        *isLast = false;
+    if ((name && size) + 0) {
+        *name = 0;
+        return 1;
+    }
+    return 0;
+}
+
+ElementNameComparator CLitPoiTileAccessor::getNameComparator() const
+{
+    return comparePoiNames;
+}
+
+int CLitPoiTileAccessor::comparePoiNames(const SElementNameReference &first, const SElementNameReference &second)
+{
+    const CLitPoiTileAccessor *accessor = first.m_accessor;
+    const CLitPoiTileAccessor *otherAccessor = second.m_accessor;
+    const SLitPoi &poi = accessor->m_content.getPoi(first.m_element);
+    const SLitPoi &otherPoi = otherAccessor->m_content.getPoi(second.m_element);
+    int difference = otherPoi.m_18 - poi.m_18;
+    if (!difference)
+        difference = otherPoi.m_14 - poi.m_14;
+    if (!difference)
+        difference = static_cast<unsigned short>(otherPoi.m_8) - static_cast<unsigned short>(poi.m_8);
+    if (!difference)
+        difference = poi.m_recordIndex - otherPoi.m_recordIndex;
+    return difference;
+}
+
+unsigned CLitPoiTileAccessor::getNumberOfPoints(unsigned) const
+{
+    return 1;
+}
+
+void CLitPoiTileAccessor::getOrigin(SElementOrigin &origin, char &shift) const
+{
+    origin.m_x = 0;
+    origin.m_y = 0;
+    origin.m_height = 0;
+    origin.m_12 = 0;
+    origin.m_14 = 0;
+    shift = 0;
+}

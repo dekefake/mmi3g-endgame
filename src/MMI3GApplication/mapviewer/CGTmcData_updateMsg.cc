@@ -23,17 +23,6 @@ struct CGTmcNewChange : public CGTmcChange {
     CGTmcNewChange(int id, int storage, int kind);
 };
 
-struct CGTmcChangeQueue : public CGTmcChangeList {
-    CGTmcChangeQueue();
-    ~CGTmcChangeQueue();
-    void insert(int index, int n, const CGTmcChange *changes) __asm__("FUN_0934ad4c");
-    void append(const CGTmcChange &change) { insert(count(), 1, &change); }
-
-    int m_capacity;
-    CGTmcChange *m_data;
-    CGTmcChange m_default;
-};
-
 extern const CHBTraceInfo traceUpdateMsg __asm__("d_09d8ac98");
 extern const char textInsert[] __asm__("s_09a13e34");
 extern const char textUpdate[] __asm__("s_09a13e54");

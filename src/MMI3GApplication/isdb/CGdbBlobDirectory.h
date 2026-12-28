@@ -10,8 +10,9 @@ class CGdbBlobDirectory : public CHeapObject, public CHeapObjectLoader {
 public:
     CGdbBlobDirectory(int blobAmount, CGdb *gdb);
     virtual ~CGdbBlobDirectory();
+    virtual void getDescription(char *description) __asm__("FUN_08cb0e00");
     virtual int load(CHeapObjectBasePointer *pointer, void *blobIndex) __asm__("FUN_08cb0c4c");
-    virtual CHeapManagement *getManagement();
+    virtual CHeapManagement *getManagement() __asm__("FUN_08cb0920");
 
     static CGdbBlobDirectory *create(int blobAmount, CGdb *gdb) __asm__("FUN_08cb0828");
     void freeAll() __asm__("FUN_08cb092c");

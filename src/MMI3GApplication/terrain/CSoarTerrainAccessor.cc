@@ -41,3 +41,14 @@ CFileRange::~CFileRange()
     m_offset = 0;
     m_size = 0;
 }
+
+int CSoarTerrainAccessor::getType() const
+{
+    return 5;
+}
+
+const CSoarTerrainAccessor *CSoarTerrainAccessor::getSoarTerrainAccessor() const
+{
+    CGnTraceNull trace;
+    return this;
+}

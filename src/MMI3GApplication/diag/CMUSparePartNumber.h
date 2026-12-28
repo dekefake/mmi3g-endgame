@@ -117,6 +117,7 @@ template <class T> class CReferenceCounter {
 public:
     ~CReferenceCounter();
     void release();
+    T *get() const;
 
 private:
     int isShared() { return atomic_sub_value(&m_count, 1) != 1; }
@@ -131,7 +132,7 @@ public:
     CMUSparePartNumberFileReader *get() const __asm__("FUN_089545e4");
 
 private:
-    void *m_counter;
+    CReferenceCounter<CMUSparePartNumberFileReader> *m_counter;
 };
 
 class CDiagResponse {

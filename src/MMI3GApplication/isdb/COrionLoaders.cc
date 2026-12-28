@@ -35,19 +35,22 @@ public:
 class COrionIndexLoader : public COrionObjectLoader {
 public:
     virtual int load(CHeapObjectBasePointer *pointer, unsigned context) __asm__("FUN_08cdf848");
-    virtual CHeapManagement *getManagement();
+    virtual CHeapManagement *getManagement() __asm__("FUN_08cdf960");
 };
 
 class COrionContainerLoader : public COrionObjectLoader {
 public:
     virtual int load(CHeapObjectBasePointer *pointer, unsigned context) __asm__("FUN_08cdf968");
-    virtual CHeapManagement *getManagement();
+    virtual CHeapManagement *getManagement() __asm__("FUN_08cdfa84");
 };
 
 class COrionDatabase : public CHeapObject {
 public:
     COrionDatabase();
-    CHeapJobQueue *m_jobQueue;
+    union {
+        CHeapJobQueue *m_jobQueue;
+        CHeapManagement *m_heap;
+    };
 };
 
 int createOrionIndexJob(unsigned long long offset, unsigned size, COrionDatabase *database, COrionIndex *parent,
@@ -120,4 +123,14 @@ int COrionContainerLoader::load(CHeapObjectBasePointer *pointer, unsigned contex
         job->release();
     }
     return 0;
+}
+
+CHeapManagement *COrionIndexLoader::getManagement()
+{
+    return getDatabase(this)->m_heap;
+}
+
+CHeapManagement *COrionContainerLoader::getManagement()
+{
+    return getDatabase(this)->m_heap;
 }

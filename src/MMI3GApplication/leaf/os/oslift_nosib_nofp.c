@@ -8,7 +8,7 @@ extern char d_09a318d4[];
 extern char d_09a318e0[];
 extern char d_09a5a6e4[];
 extern char d_09d0b040[];
-extern char s_08caa088[];
+extern char FUN_08caa088[];
 int FUN_08048cd0();
 int FUN_08049814();
 int FUN_08049910();
@@ -317,7 +317,7 @@ int f_08caa838(int a0) __asm__("FUN_08caa838");
 int f_08caa838(int a0)
 {
     int t1, t2, t3, t4;
-    t1 = ((int (*)())(int)s_08caa088)();
+    t1 = ((int (*)())(int)FUN_08caa088)();
     F(a0, 44, int) = t1;
     t4 = t1;
     if ((t1 == 0))

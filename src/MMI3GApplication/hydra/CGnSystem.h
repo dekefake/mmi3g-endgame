@@ -18,6 +18,7 @@ unsigned getMilliseconds() __asm__("FUN_080b54bc");
 double getSeconds() __asm__("FUN_080b54ec");
 int getThreadId() __asm__("FUN_080b55c8");
 int getThreadClock() __asm__("FUN_080b55dc");
+double getThreadSeconds() __asm__("FUN_080b554c");
 int getProcessId() __asm__("FUN_080b5604");
 void suspendProcess(int status) __asm__("FUN_080b56ec");
 int formatText(char *buffer, int size, const char *format, __builtin_va_list arguments) __asm__("FUN_080b5610");

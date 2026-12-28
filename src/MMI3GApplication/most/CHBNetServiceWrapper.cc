@@ -4,10 +4,16 @@
 #include "CHBTrace.h"
 
 extern const CHBTraceInfo traceSetTxGain __asm__("d_09d0fe48");
+extern const CHBTraceInfo traceSendShutdownResult __asm__("d_09d0fe3c");
+extern const char s_suspend[] __asm__("s_09856074");
+extern const char s_temperature[] __asm__("s_098560b8");
+extern const char s_voltage[] __asm__("s_09856100");
+extern const char s_diagnosis[] __asm__("s_09856144");
 extern const char s_0985600c[];
 extern const char s_09856040[];
 extern const char s_098561f0[];
 
+int netServiceSetInstance(unsigned short deviceId, unsigned char instance) __asm__("FUN_093712fc");
 int mostSetTxGain(int isHigh) __asm__("FUN_093719a8");
 short startNetServiceThread(const char *name) __asm__("FUN_08ddf080");
 
@@ -48,12 +54,14 @@ private:
 
 class CHBNetServiceWrapper {
 public:
+    void sendShutdownResult(unsigned short deviceId, unsigned result) __asm__("FUN_08ddef00");
     void setTxGain(int gain) __asm__("FUN_08ddee90");
     void start(int mode) __asm__("FUN_08ddf0a0");
 
 private:
     enum { Low, High };
     enum { Master = 1 };
+    enum { Suspend = 1, Temperature = 3, Voltage, Diagnosis };
 
     char m_0[84];
     int m_isSlave;
@@ -73,6 +81,29 @@ void CHBNetServiceWrapper::setTxGain(int gain)
     case High:
         trace.info(s_09856040);
         mostSetTxGain(1);
+        break;
+    }
+}
+
+void CHBNetServiceWrapper::sendShutdownResult(unsigned short deviceId, unsigned result)
+{
+    CHBTrace trace(&traceSendShutdownResult);
+    switch (result) {
+    case Suspend:
+        trace.info(s_suspend);
+        netServiceSetInstance(deviceId, Suspend);
+        break;
+    case Temperature:
+        trace.info(s_temperature);
+        netServiceSetInstance(deviceId, Temperature);
+        break;
+    case Voltage:
+        trace.info(s_voltage);
+        netServiceSetInstance(deviceId, Voltage);
+        break;
+    case Diagnosis:
+        trace.info(s_diagnosis);
+        netServiceSetInstance(deviceId, Diagnosis);
         break;
     }
 }

@@ -14,7 +14,8 @@ struct SAtlasPackedFields {
 };
 
 struct SAtlasSceneryContainer {
-    int m_0[7];
+    int m_0[5];
+    unsigned long long m_handle;
     int m_elementTable;
     int m_32[69];
     SAtlasField m_x;
@@ -56,17 +57,22 @@ struct SAtlasSceneryContainer {
     SAtlasField m_modelKey;
     int m_1208[202];
     SAtlasField m_modelIndex;
-    int m_2028[55];
+    int m_2028[53];
+    unsigned m_placementCount;
+    int m_2244;
     int m_placementTable;
     int m_2252[1];
     SAtlasField m_placementFlags;
-    int m_2268[42];
+    int m_2268[40];
+    unsigned m_groupCount;
+    int m_2432;
     int m_groupTable;
     int m_2440[1];
-    SAtlasField m_groupCount;
+    SAtlasField m_groupSize;
     int m_2456[4];
     SAtlasIndexArray m_lookup;
-    int m_2500[2];
+    unsigned m_modelCount;
+    int m_2504;
     int m_modelTable;
     int m_2512[1];
     SAtlasField m_modelFormat;
@@ -121,6 +127,19 @@ class CSceneryIterator {
 public:
     CSceneryIterator();
     virtual ~CSceneryIterator();
+    virtual void destroy() __asm__("FUN_093c2e08");
+    virtual void getPosition(SAtlasPosition &position) const __asm__("FUN_093c2e1c");
+    virtual void getBounds(SAtlasBounds &bounds) const __asm__("FUN_093c2e20");
+    virtual bool nextObject(SAtlasObject &object) __asm__("FUN_093c2e24");
+    virtual unsigned readNormals(unsigned first, unsigned count, float (*normals)[3]) const __asm__("FUN_093c2e28");
+    virtual unsigned readTextures(unsigned first, unsigned count, float (*textures)[2]) const __asm__("FUN_093c2e2c");
+    virtual unsigned readVertices(unsigned first, unsigned count, float (*vertices)[3]) const __asm__("FUN_093c2e30");
+    virtual unsigned readColors(unsigned first, unsigned count, unsigned char (*colors)[4]) const
+        __asm__("FUN_093c2e34");
+    virtual bool nextPrimitive(SAtlasPrimitive &primitive) __asm__("FUN_093c2e38");
+    virtual bool nextMaterial(SAtlasMaterial &material) __asm__("FUN_093c2e3c");
+    virtual unsigned readPackedVertices(unsigned first, unsigned count, SAtlasPackedVertex *vertices) const
+        __asm__("FUN_093c2e40");
 };
 
 class CAtlasSceneryIterator : public CSceneryIterator {

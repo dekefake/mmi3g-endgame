@@ -220,3 +220,29 @@ void CGdbMrdWay::Destroy()
     m_new.m_exitX = 0;
     m_new.m_exitY = 0;
 }
+
+unsigned CGdbMrdWay::GetType()
+{
+    CGnTraceNull trace;
+    return ObjectTypeWay;
+}
+
+void CGdbMrdWay::AddChange(const TIsGdbMrdChange &change)
+{
+    CGnTraceNull trace;
+    if (change.m_flags & 72) {
+        unsigned offset = 0;
+        if (m_rawRoute.isValid()) {
+            offset = m_rawRoute->m_data.getVectorAmount();
+            if (change.m_offset < offset)
+                offset = change.m_offset;
+        }
+        if (m_change.m_flags & 72) {
+            if (offset < m_change.m_offset)
+                m_change.m_offset = offset;
+        } else {
+            m_change.m_offset = offset;
+        }
+    }
+    m_change.m_flags |= change.m_flags;
+}

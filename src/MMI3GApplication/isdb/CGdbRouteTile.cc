@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN13CGdbRouteTileD1Ev=0x08cb7620 _ZN13CGdbRouteTileD0Ev=0x08cb763c _ZTV13CGdbRouteTile=0x09820f54 */
+/* asmtree-syms: sprintf=0x0804bf58 _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN13CGdbRouteTileD1Ev=0x08cb7620 _ZN13CGdbRouteTileD0Ev=0x08cb763c _ZTV13CGdbRouteTile=0x09820f54 */
 #include "CGdbRouteTile.h"
 #include "CGnTrace.h"
 
@@ -34,4 +34,13 @@ int CGdbRouteTile::releaseUserLock()
         release();
     }
     return m_userLockCounter;
+}
+
+extern "C" int sprintf(char *text, const char *format, ...);
+extern const char s_routeTile[] __asm__("s_09821090");
+
+void CGdbRouteTile::getDescription(char *description)
+{
+    if (description)
+        sprintf(description, s_routeTile, m_tileId);
 }

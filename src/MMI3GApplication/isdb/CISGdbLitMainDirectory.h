@@ -25,15 +25,15 @@ public:
     virtual ~CISGdbLitMainDirectory();
     static CISGdbLitMainDirectory *openLit(CGdbLoader *loader, CHeapJobQueue *queue, int &error,
                                            unsigned long long fileSize) __asm__("FUN_08cc4f58");
-    virtual void getDescription(char *description);
+    virtual void getDescription(char *description) __asm__("FUN_08cc6144");
     virtual void destroy();
-    virtual CHeapManagement *getManagement();
+    virtual CHeapManagement *getManagement() __asm__("FUN_08cc4e44");
     virtual int lockBlock(int blockNumber, const char **data, int *size, CISLitCursorTable **cursors) __asm__("FUN_08cc5f94");
     virtual void unlockBlock(int lockId) __asm__("FUN_08cc60a4");
-    virtual int getAttributes();
-    virtual CHeapManagement *getLoaderManagement();
-    virtual int startAccess();
-    virtual int stopAccess();
+    virtual int isCancelled() __asm__("FUN_08cc4e54");
+    virtual CISGdbLitTables *getInfo() __asm__("FUN_08cc4e64");
+    virtual void enableBlockLocking(int isEnabled) __asm__("FUN_08cc6198");
+    virtual int getLockedBlocks(int maximumAmount, int *blocks) __asm__("FUN_08cc61bc");
     virtual int load(CHeapObjectBasePointer *pointer, void *directoryIndex) __asm__("FUN_08cc5c70");
 
     CGdbLoader *getLoader() const { return m_loader; }

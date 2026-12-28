@@ -118,3 +118,10 @@ CHeapJobBase *CXacFileJobPool::createFileJob()
 {
     return new CXacFileJob;
 }
+
+void CXacFileJob::invalidateDataBuffer()
+{
+    m_memory = 0;
+    m_size = 0;
+    m_loadedSize = 0;
+}

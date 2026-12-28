@@ -100,7 +100,7 @@ void CAtlasSceneryAccessor::getGroup(unsigned index, SAtlasGroupHeader &header) 
     CAtlasSceneryPointer group;
     group.assign(m_container, &SAtlasSceneryContainer::m_groupTable, index);
     header.m_type = 4;
-    header.m_count = group.readInt(&SAtlasSceneryContainer::m_groupCount);
+    header.m_count = group.readInt(&SAtlasSceneryContainer::m_groupSize);
 }
 
 bool CAtlasSceneryAccessor::createGroupIterator(unsigned index, int, CAtlasSceneryIterator *&iterator) const

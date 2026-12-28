@@ -43,3 +43,8 @@ int CAtlasSurfaceTile::create(SAtlasSurfaceData *data, unsigned long long key, i
     }
     return isCreated;
 }
+
+void CAtlasContainerJob::begin()
+{
+    CGHydraScope scope;
+}

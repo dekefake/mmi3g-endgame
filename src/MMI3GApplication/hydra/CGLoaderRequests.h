@@ -11,7 +11,11 @@
 
 class COrionLoader {
 public:
-    virtual void load();
+    virtual int startLoadJob(CHeapSingleFileJob *job);
+    virtual void acknowledgeLoadedJob();
+    virtual int isJobAcknowledged();
+    virtual int isAvailable();
+    virtual void freeLoader();
 };
 
 class CGLoader : public CHeapObject, public COrionLoader {
@@ -27,7 +31,7 @@ public:
     virtual int startLoadJob(CHeapSingleFileJob *job) __asm__("FUN_09246434");
     virtual void acknowledgeLoadedJob() __asm__("FUN_0924656c");
     virtual int isJobAcknowledged() __asm__("FUN_092465d4");
-    virtual int isAvailable();
+    virtual int isAvailable() __asm__("FUN_09246640");
     virtual void freeLoader() __asm__("FUN_09246678");
     void addLoaderReference() __asm__("FUN_09246648");
 

@@ -72,8 +72,8 @@ enum ECompression { Compression_Plain = 1, Compression_Bit, Compression_Huffman 
 
 class CDecompression {
 public:
-    virtual void init(void *&memory);
-    virtual void setNext(CDecompression *next);
+    virtual void init(void *&memory) __asm__("FUN_08cead24");
+    virtual void setNext(CDecompression *next) __asm__("FUN_08cead28");
     virtual void read(void *memory, unsigned iOffset) const = 0;
     virtual void read(void *memory, unsigned iOffset, unsigned iAmount, unsigned iDistance) const = 0;
 

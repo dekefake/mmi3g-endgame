@@ -256,7 +256,8 @@ CGdbRefTablePointer CGdb::getRefTable(int blockIndex, int loadAndWait, int *outL
 
 void CGdb::getDescription(char *description)
 {
-    sprintf(description, s_gDBMainRootOkLevelsId, m_isOpen, m_levelAmount, m_databaseId);
+    if (description)
+        sprintf(description, s_gDBMainRootOkLevelsId, m_isOpen, m_levelAmount, m_databaseId);
 }
 
 extern const CGnTraceContext traceRead __asm__("d_0981fb00");

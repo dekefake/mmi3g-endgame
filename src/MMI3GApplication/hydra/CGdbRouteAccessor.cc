@@ -22,3 +22,62 @@ void CGdbRouteAccessor::movePosition(int distance, int &index, SGPoint &position
         index = movedIndex;
     }
 }
+
+int CGdbRouteAccessor::getVersion() const
+{
+    return m_route->getVersion();
+}
+
+int CGdbRouteAccessor::getIdentifier() const
+{
+    return m_route->getIdentifier();
+}
+
+unsigned CGdbRouteAccessor::getSegmentCount() const
+{
+    unsigned count = m_route->getVectorCount();
+    return count > 1 ? count - 1 : 0;
+}
+
+void CGdbRouteAccessor::getVector(int index, SGPoint &position) const
+{
+    const SRouteVector &vector = m_route->getVector(index);
+    position.m_x = vector.m_x;
+    position.m_y = vector.m_y;
+}
+
+void CGdbRouteAccessor::getBounds(unsigned first, unsigned last, SGArea &bounds) const
+{
+    m_route->getBounds(first, last, reinterpret_cast<SRouteBox &>(bounds));
+}
+
+void CGdbRouteAccessor::getStart(int &mode, SGPoint &position) const
+{
+    const SRoutePoint *points = m_route->getStartPoints();
+    mode = m_route->getMode();
+    position.m_x = points[MatchedPoint].m_x;
+    position.m_y = points[MatchedPoint].m_y;
+}
+
+void CGdbRouteAccessor::getTarget(SGPoint &position) const
+{
+    const SRoutePoint *points = m_route->getEndPoints();
+    position.set(points[MatchedPoint].m_x, points[MatchedPoint].m_y);
+}
+
+void CGdbRouteAccessor::getBackwardTarget(SGPoint &position) const
+{
+    const SRoutePoint *points = m_route->getBackwardEndPoints();
+    position.set(points[MatchedPoint].m_x, points[MatchedPoint].m_y);
+}
+
+void CGdbRouteAccessor::getBackwardStart(int &limit, int &mode, SGPoint &position, char &kind, char &state) const
+{
+    const SRoutePoint *points = m_route->getBackwardStartPoints();
+    limit = m_route->getBackwardLimit();
+    mode = m_route->getBackwardMode();
+    position.m_x = points[MatchedPoint].m_x;
+    position.m_y = points[MatchedPoint].m_y;
+    kind = m_route->getKind();
+    state = m_route->getState();
+}

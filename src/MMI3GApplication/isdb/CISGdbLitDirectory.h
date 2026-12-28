@@ -9,16 +9,17 @@
 #pragma interface
 
 class CISGdbLitMainDirectory;
+class CISGdbLitTables;
 
 class CISGdbLitBlockUser {
 public:
     virtual int lockBlock(int blockNumber, const char **data, int *size, CISLitCursorTable **cursors) = 0;
     virtual void unlockBlock(int lockId) = 0;
-    virtual CHeapManagement *getManagement() = 0;
-    virtual int getAttributes() = 0;
-    virtual int getPriority();
-    virtual int startAccess() = 0;
-    virtual int stopAccess() = 0;
+    virtual int isCancelled() = 0;
+    virtual CISGdbLitTables *getInfo() = 0;
+    virtual int getPriority() __asm__("FUN_08cc4e32");
+    virtual void enableBlockLocking(int isEnabled) = 0;
+    virtual int getLockedBlocks(int maximumAmount, int *blocks) = 0;
 };
 
 class CISLitDecompressor {
@@ -32,6 +33,8 @@ class CISGdbLitBlock : public CHeapObject {
 public:
     CISGdbLitBlock(CHeapObjectBasePointer *pointer, int dataSize, unsigned compressedSize, unsigned char compression);
     virtual ~CISGdbLitBlock();
+    virtual void move(CHeapObject *target) __asm__("FUN_08cc730c");
+    virtual void getDescription(char *description) __asm__("FUN_08cc72f0");
     virtual void onLoaded(CHeapJobBase *job) __asm__("FUN_08cc7274");
     int recover(int addressDifference) __asm__("FUN_08cc7328");
 
@@ -79,6 +82,7 @@ public:
                        unsigned char flagsFormat, int packedEntries,
                        CISGdbLitMainDirectory *mainDirectory);
     virtual ~CISGdbLitDirectory();
+    virtual int isFree() __asm__("FUN_08cc6dac");
     virtual int isInUse() __asm__("FUN_08cc6e08");
     virtual void move(CHeapObject *target) __asm__("FUN_08cc6e58");
     virtual void onLoaded(CHeapJobBase *job) __asm__("FUN_08cc6274");

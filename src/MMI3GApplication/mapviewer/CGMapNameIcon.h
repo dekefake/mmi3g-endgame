@@ -72,7 +72,10 @@ public:
 };
 
 struct SGMapNameLocation {
-    unsigned long long m_tile;
+    union {
+        unsigned long long m_tile;
+        int m_id;
+    };
     unsigned short m_element;
     SGMapNamePoint m_position;
     int m_20;

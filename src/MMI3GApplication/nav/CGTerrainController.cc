@@ -151,3 +151,9 @@ void CGTerrainController::completeGetContainer(CGTerrainGetContainerTask &task)
             m_server->errorGetMultipleContainers(task.session());
     }
 }
+
+int CGTerrainController::close(CSoarResource *)
+{
+    CGTraceScope scope(0);
+    return 0;
+}

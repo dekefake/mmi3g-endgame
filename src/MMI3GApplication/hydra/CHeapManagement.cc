@@ -217,3 +217,8 @@ void CHeapManagement::report(int value)
         m_monitor->report(this, size, value);
     }
 }
+
+char *CHeapManagement::getSharedMemory() const
+{
+    return m_heaps ? m_heaps->getMemory() : 0;
+}

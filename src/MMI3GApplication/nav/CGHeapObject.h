@@ -18,10 +18,10 @@ public:
     virtual int isReleasable();
     virtual int lastAccess();
     virtual void object4();
-    virtual void object5(CGHeapObject *next);
+    virtual void object5(CGHeapObject *next) __asm__("FUN_080b7390");
     virtual void object6();
     virtual void object7(CGHeapRequest *request);
-    virtual void object8();
+    virtual void getDescription(char *description);
     virtual void object9();
     virtual void object10();
     static void *operator new(unsigned size, int owner, int flags) throw() __asm__("FUN_080b7314");

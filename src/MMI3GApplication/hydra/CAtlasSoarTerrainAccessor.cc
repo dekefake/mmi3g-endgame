@@ -40,3 +40,17 @@ CAtlasSoarTerrainAccessor::~CAtlasSoarTerrainAccessor()
 {
     CGnTraceScope trace(&traceDestructor);
 }
+
+EAccessorType CAtlasSoarTerrainAccessor::getType() const
+{
+    CGnTraceNull trace;
+    CGnTraceNull result;
+    return AccessorSoarTerrain;
+}
+
+const CAtlasSoarTerrainAccessor *CAtlasSoarTerrainAccessor::getAtlasSoarTerrainAccessor() const
+{
+    CGnTraceNull trace;
+    CGnTraceNull result;
+    return this;
+}

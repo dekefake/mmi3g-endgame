@@ -12,6 +12,7 @@ public:
     CLitPoiTileSubDirectory(CHeapObjectBasePointer *selfReference);
     virtual ~CLitPoiTileSubDirectory();
     virtual int isFree() __asm__("FUN_08cdf5dc");
+    virtual int getTimestamp() __asm__("FUN_08cdf624");
     virtual void move(CHeapObject *target) __asm__("FUN_08cdf630");
     virtual void getDescription(char *description) __asm__("FUN_08cdf5c0");
 

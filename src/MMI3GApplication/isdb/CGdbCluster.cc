@@ -30,8 +30,10 @@ extern const char s_invalidClusterIndex[] __asm__("s_0981ed34");
 
 void CGdbCluster::getDescription(char *description)
 {
-    const char *prefix = m_type == 8 ? s_xAC : s_empty;
-    sprintf(description, s_text, prefix, m_level, m_x, m_y);
+    if (description) {
+        const char *prefix = m_type == 8 ? s_xAC : s_empty;
+        sprintf(description, s_text, prefix, m_level, m_x, m_y);
+    }
 }
 
 void CGdbCluster::move(CHeapObject *target)
@@ -235,4 +237,14 @@ int CGdbCluster::load(CHeapObjectBasePointer *pointer, void *context)
     }
     GN_DEBUG();
     return ok;
+}
+
+int CGdbCluster::getTimestamp()
+{
+    return CHeapObject::getTimestamp();
+}
+
+CHeapManagement *CGdbCluster::getManagement()
+{
+    return m_gdb->getManagement();
 }

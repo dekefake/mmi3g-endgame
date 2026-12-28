@@ -42,3 +42,45 @@ void CAtlasSurfaceAccessor::getKey(void *key) const
     CGnTraceNull trace;
     memcpy(key, &m_container->m_key, sizeof m_container->m_key);
 }
+
+EAccessorType CAtlasSurfaceAccessor::getType() const
+{
+    CGnTraceNull trace;
+    return AccessorSurface;
+}
+
+const CSurfaceAccessor *CAtlasSurfaceAccessor::getSurfaceAccessor() const
+{
+    CGnTraceNull trace;
+    return this;
+}
+
+unsigned long long CAtlasSurfaceAccessor::getIdentifier() const
+{
+    CGnTraceNull trace;
+    return m_container->m_identifier;
+}
+
+void CAtlasSurfaceAccessor::getSize(SAtlasSurfaceSize &size) const
+{
+    CGnTraceNull trace;
+    size = m_container->m_size;
+}
+
+int CAtlasSurfaceAccessor::getFormat() const
+{
+    CGnTraceNull trace;
+    return m_container->m_format;
+}
+
+unsigned char CAtlasSurfaceAccessor::getChannelCount() const
+{
+    CGnTraceNull trace;
+    return m_container->m_channelCount;
+}
+
+const void *CAtlasSurfaceAccessor::getData() const
+{
+    CGnTraceNull trace;
+    return &m_container->m_data;
+}

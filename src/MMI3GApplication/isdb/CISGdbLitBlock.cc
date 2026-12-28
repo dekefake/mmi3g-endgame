@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN12CISLitCursorC1Ev=0x08cc71b4 _ZN14CISGdbLitBlockC1EP22CHeapObjectBasePointerijh=0x08cc71c0 _ZN14CISGdbLitBlockD1Ev=0x08cc7224 _ZN14CISGdbLitBlockD0Ev=0x08cc7248 _ZTV14CISGdbLitBlock=0x09827a0c memset=0x0804b7cc */
+/* asmtree-syms: sprintf=0x0804bf58 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN12CISLitCursorC1Ev=0x08cc71b4 _ZN14CISGdbLitBlockC1EP22CHeapObjectBasePointerijh=0x08cc71c0 _ZN14CISGdbLitBlockD1Ev=0x08cc7224 _ZN14CISGdbLitBlockD0Ev=0x08cc7248 _ZTV14CISGdbLitBlock=0x09827a0c memset=0x0804b7cc */
 #include "CISGdbLitDirectory.h"
 
 extern "C" void *memset(void *target, int value, unsigned size);
@@ -29,4 +29,20 @@ void CISGdbLitBlock::onLoaded(CHeapJobBase *job)
                 memset(m_data, 0, m_dataSize);
         }
     }
+}
+
+extern "C" int sprintf(char *text, const char *format, ...);
+extern const char s_litBlock[] __asm__("s_09827a40");
+
+void CISGdbLitBlock::getDescription(char *description)
+{
+    if (description)
+        sprintf(description, s_litBlock);
+}
+
+void CISGdbLitBlock::move(CHeapObject *target)
+{
+    if (target)
+        m_data = (char *)target + sizeof(CISGdbLitBlock);
+    CHeapObject::move(target);
 }

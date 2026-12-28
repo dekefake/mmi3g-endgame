@@ -77,3 +77,8 @@ const TmcEventPart *tmcEventParts(unsigned event)
     }
     return 0;
 }
+
+int tmcCompareParts(const void *left, const void *right)
+{
+    return ((const TmcEventPart *)left)->m_event - ((const TmcEventPart *)right)->m_event;
+}

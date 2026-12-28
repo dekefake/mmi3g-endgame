@@ -43,6 +43,7 @@ public:
     void removeReferencedMemory(unsigned size) __asm__("FUN_080b7c98");
     void begin() __asm__("FUN_080b7ce0");
     void end() __asm__("FUN_080b7cfc");
+    char *getSharedMemory() const __asm__("FUN_080b7be0");
     void report(int value) __asm__("FUN_080b7d18");
 
     CHeapMemoryHeap *m_heaps;

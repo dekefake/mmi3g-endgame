@@ -143,3 +143,37 @@ int compareNameReferences(const SGdbNameReference &first, const SGdbNameReferenc
                                               otherAccessor->m_elements,
                                               otherAccessor->m_elements->getElement(second.m_element), second.m_name);
 }
+
+unsigned CGdbTileAccessor::getNumberOfElements() const
+{
+    return m_numberOfElements;
+}
+
+unsigned CGdbTileAccessor::getNumberOfNamingItems() const
+{
+    unsigned count = m_elements->m_numberOfIndexEntries;
+    if (!count)
+        count = m_elements->m_numberOfNamedElements;
+    return count;
+}
+
+unsigned CGdbTileAccessor::getNumberOfNamedElements() const
+{
+    unsigned count = m_elements->m_numberOfNamedElements;
+    if (!count)
+        count = m_elements->m_numberOfIndexEntries;
+    return count;
+}
+
+NameComparator CGdbTileAccessor::getNameComparator() const
+{
+    return compareNameReferences;
+}
+
+void CGdbTileAccessor::getOrigin(STileOrigin &origin, char &shift) const
+{
+    origin.m_x = m_tile->m_left;
+    origin.m_y = m_tile->m_bottom;
+    origin.m_height = 0;
+    shift = m_tile->m_shift;
+}

@@ -209,3 +209,19 @@ int CISLitBuffer::findSide(const char *text, int previous, int isPrefixAllowed)
     }
     return m_position;
 }
+
+int compareLitNumbers(const void *first, const void *second)
+{
+    const CISLitNumberEntry *left = (const CISLitNumberEntry *)first;
+    const CISLitNumberEntry *right = (const CISLitNumberEntry *)second;
+    int isMissing = !left || !right;
+    if (isMissing)
+        return (const char *)left - (const char *)right;
+    int result = left->m_low - right->m_low;
+    if (!result) {
+        result = left->m_type - right->m_type;
+        if (!result)
+            result = right->m_high - left->m_high;
+    }
+    return result;
+}

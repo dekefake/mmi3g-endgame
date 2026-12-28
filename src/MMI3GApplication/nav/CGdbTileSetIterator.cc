@@ -20,6 +20,7 @@ inline CGdbCluster *cluster(const CGdbClusterPointer &reference)
 class CGdbTileSetIterator {
 public:
     CGdbTileSetIterator(CGdbDatabase *database, unsigned flags, CGdbCoordinateRectSet *missing);
+    int firstCluster() __asm__("FUN_08caa088");
     int nextCluster() __asm__("FUN_08caa0ba");
     CGdbClusterPointer currentCluster(int isUnlocked, int isBoundsOnly) __asm__("FUN_08caa0ec");
     int nextClusterTile(int isRestart) __asm__("FUN_08caa41c");
@@ -246,4 +247,14 @@ void CGdbTileSetIterator::init(int level, int xMin, int yMin, int xMax, int yMax
     m_isValid = m_xFirst <= m_xLast && m_yFirst <= m_yLast;
     if (isStarted)
         start();
+}
+
+int CGdbTileSetIterator::firstCluster()
+{
+    int isValid = 0;
+    m_x = m_xFirst;
+    m_y = m_yFirst;
+    if (m_x <= m_xLast && m_y <= m_yLast && (m_hasReplacement || m_hasStrings || m_isStrict))
+        isValid = 1;
+    return isValid;
 }

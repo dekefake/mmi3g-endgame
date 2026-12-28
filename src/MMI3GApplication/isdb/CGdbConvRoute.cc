@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: memset=0x0804b7cc memcpy=0x08049910 qsort=0x08049718 _ZN13CGdbConvRouteC1Ei=0x08cc11d4 _ZN20CGdbConvRoutePointerC1EP11CHeapObject=0x08cc4248 _ZTV13CGdbConvRoute=0x09825024 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c */
+/* asmtree-syms: sprintf=0x0804bf58 memset=0x0804b7cc memcpy=0x08049910 qsort=0x08049718 _ZN13CGdbConvRouteC1Ei=0x08cc11d4 _ZN20CGdbConvRoutePointerC1EP11CHeapObject=0x08cc4248 _ZTV13CGdbConvRoute=0x09825024 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c */
 #include "CGdbConvRoute.h"
 #include "CGdb.h"
 #include "CGnTrace.h"
@@ -223,4 +223,18 @@ CGdbConvRoute::CGdbConvRoute(int size)
     if (position > (char *)this + m_size)
         GN_ASSERT(&traceConstructor, GnError, 51, s_sizeCheck, (s_memoryTooSmall));
     clear();
+}
+
+extern "C" int sprintf(char *text, const char *format, ...);
+extern const char s_convRoute[] __asm__("s_09825d04");
+
+void CGdbConvRoute::getDescription(char *description)
+{
+    if (description)
+        sprintf(description, s_convRoute, m_36, m_numberOfLineRefs);
+}
+
+int compareReferences(const void *first, const void *second)
+{
+    return CGdbLineRef::compare(*static_cast<const CGdbLineRef *const *>(first), *static_cast<const CGdbLineRef *const *>(second));
 }

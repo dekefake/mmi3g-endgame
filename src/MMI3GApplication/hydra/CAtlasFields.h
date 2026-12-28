@@ -145,10 +145,43 @@ public:
     }
 };
 
+class CTileAccessor;
+class CRouteTileAccessor;
+class CGRouteAccessor;
+class CSoarTerrainAccessor;
+class CAtlasSoarTerrainAccessor;
+class CSceneryAccessor;
+class CImageAccessor;
+class CSurfaceAccessor;
+
+enum EAccessorType {
+    AccessorNone = 0,
+    AccessorTile = 1,
+    AccessorRouteTile = 2,
+    AccessorRoute = 3,
+    AccessorTerrain = 4,
+    AccessorSoarTerrain = 5,
+    AccessorScenery = 6,
+    AccessorImage = 7,
+    AccessorSurface = 8
+};
+
 class CAtlasAccessorBase {
 public:
     CAtlasAccessorBase();
     virtual ~CAtlasAccessorBase();
+    virtual void destroy() __asm__("FUN_09246fc0");
+    virtual int isOutdated() const __asm__("FUN_09246fd4");
+    virtual EAccessorType getType() const __asm__("FUN_09246fd8");
+    virtual const CTileAccessor *getTileAccessor() const __asm__("FUN_09246fdc");
+    virtual const CRouteTileAccessor *getRouteTileAccessor() const __asm__("FUN_09246fe0");
+    virtual const CGRouteAccessor *getRouteAccessor() const __asm__("FUN_09246fe4");
+    virtual const CAtlasAccessorBase *getTerrainAccessor() const __asm__("FUN_09246fe8");
+    virtual const CSoarTerrainAccessor *getSoarTerrainAccessor() const __asm__("FUN_09246fec");
+    virtual const CAtlasSoarTerrainAccessor *getAtlasSoarTerrainAccessor() const __asm__("FUN_09246ff0");
+    virtual const CSceneryAccessor *getSceneryAccessor() const __asm__("FUN_09246ff4");
+    virtual const CImageAccessor *getImageAccessor() const __asm__("FUN_09246ff8");
+    virtual const CSurfaceAccessor *getSurfaceAccessor() const __asm__("FUN_09246ffc");
 
     int m_4;
 };

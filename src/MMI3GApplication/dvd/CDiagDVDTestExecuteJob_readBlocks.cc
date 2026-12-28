@@ -92,3 +92,7 @@ int CDiagDVDTestExecuteJob::readBlocks(unsigned long long firstBlock)
     m_position += m_range.m_blocksPerStep + m_range.m_skippedBlocks;
     return 0;
 }
+
+CDVDTestRate::CDVDTestRate(unsigned rate) : m_rate(rate)
+{
+}

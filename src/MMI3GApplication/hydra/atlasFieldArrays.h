@@ -45,6 +45,52 @@ void readValueArray(const char *data, int stride, unsigned position, const void 
     }
 }
 
+template <typename Target>
+void readZeroArray(const char *, int, unsigned, const void *, unsigned count, void *target, int targetStride)
+{
+    char *out = static_cast<char *>(target);
+    for (unsigned left = count; left > 0; left--) {
+        *reinterpret_cast<Target *>(out) = 0;
+        out += targetStride;
+    }
+}
+
+template <typename Target>
+void readConstantArray(const char *, int, unsigned, const void *table, unsigned count, void *target, int targetStride)
+{
+    const Target value = static_cast<const Target *>(table)[-1];
+    char *out = static_cast<char *>(target);
+    for (unsigned left = count; left > 0; left--) {
+        *reinterpret_cast<Target *>(out) = value;
+        out += targetStride;
+    }
+}
+
+template <typename Value, typename Target>
+void readPackedValues(const char *data, unsigned first, const void *, unsigned count, void *target, int targetStride)
+{
+    const Value *source = reinterpret_cast<const Value *>(data) + first;
+    char *out = static_cast<char *>(target);
+    for (unsigned left = count; left > 0; left--) {
+        *reinterpret_cast<Target *>(out) = *source++;
+        out += targetStride;
+    }
+}
+
+template <typename Index, typename Value, typename Target>
+void readPackedLookup(const char *data, unsigned first, const void *table, unsigned count, void *target,
+                      int targetStride)
+{
+    const Index *source = reinterpret_cast<const Index *>(data) + first;
+    char *out = static_cast<char *>(target);
+    for (unsigned left = count; left > 0; left--) {
+        *reinterpret_cast<Target *>(out) = static_cast<const Value *>(table)[*source++];
+        out += targetStride;
+    }
+}
+
+#define ATLAS_PACKED_PARAMETERS const char *, unsigned, const void *, unsigned, void *, int
+
 #define ATLAS_ARRAY_PARAMETERS const char *, int, unsigned, const void *, unsigned, void *, int
 
 #endif

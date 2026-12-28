@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN14CBlockIteratorC1EPKvj=0x080b625e memset=0x0804b7cc _ZN12CGdbRefTableC1EP22CHeapObjectBasePointerccit=0x08cb5a44 _ZTV12CGdbRefTable=0x0982098c */
+/* asmtree-syms: sprintf=0x0804bf58 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN14CBlockIteratorC1EPKvj=0x080b625e memset=0x0804b7cc _ZN12CGdbRefTableC1EP22CHeapObjectBasePointerccit=0x08cb5a44 _ZTV12CGdbRefTable=0x0982098c */
 #include "CGdbRefTable.h"
 #include "CBlockIterator.h"
 #include "CGnTrace.h"
@@ -66,4 +66,25 @@ void CGdbRefTable::onLoaded(CHeapJobBase *job)
         else
             iterator.readUInt32();
     }
+}
+
+extern "C" int sprintf(char *text, const char *format, ...);
+extern const char s_refTable[] __asm__("s_09820af4");
+
+void CGdbRefTable::move(CHeapObject *target)
+{
+    if (target) {
+        int distance = (char *)target - (char *)this;
+        m_offsets = (unsigned short *)((char *)target + sizeof(CGdbRefTable));
+        m_data = (unsigned char *)(m_offsets + m_levelAmount);
+        if (m_68)
+            m_68 += distance;
+    }
+    CHeapObject::move(target);
+}
+
+void CGdbRefTable::getDescription(char *description)
+{
+    if (description)
+        sprintf(description, s_refTable, m_blockNumber);
 }

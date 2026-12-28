@@ -182,6 +182,8 @@ extern const char s_lineName[] __asm__("s_09a21dcc");
 extern const char s_status[] __asm__("s_09a21d38");
 extern const char s_owner[] __asm__("s_09a21ddc");
 extern const char s_noDestination[] __asm__("s_09a21de4");
+extern const char s_newGuidance[] __asm__("s_09a21df8");
+extern const char s_restartGuidance[] __asm__("s_09a21e14");
 extern const char s_startTimer[] __asm__("s_09a21e34");
 extern const char s_localArea[] __asm__("s_09a21e44");
 extern const char s_loadDestination[] __asm__("s_09a21e50");
@@ -663,6 +665,51 @@ int mostSendRouteLines(SMostOwner *owner)
         }
     }
     mostSendResult(owner);
+    return 0;
+}
+
+int mostOnJobsReady(SMostOwner *owner, SMostEvent *event, SMostEvent *answer)
+{
+    SMostContext *context = owner->m_context;
+    SMostOrder *order;
+    event->m_size = sizeof(SMostRoute);
+    SMostRoute *route = getEventData(event->m_24, sizeof(SMostRoute));
+    if (answer) {
+        switch (mostCheckAnswer(owner, answer)) {
+        default:
+            return -4;
+        case 0:
+            break;
+        case 1:
+        case 2:
+        case 3:
+            return 1;
+        }
+    }
+    clearModemLines(2);
+    clearModemLines(128);
+    if (kdvVersion() == -1) {
+        navTrace(&mostError, s_line, 1414, s_noDestination);
+        return -3;
+    }
+    if (context->m_6948 & 1) {
+        navTrace(&mostNotice, s_newGuidance);
+        mostStartGuidance(owner, event, 0);
+    } else {
+        navTrace(&mostNotice, s_restartGuidance);
+        mostStartGuidance(owner, event, 1);
+    }
+    order = mostOpenResult(owner);
+    if (!order) {
+        navTrace(&mostError, s_line, 1430, s_full);
+        return -4;
+    }
+    order->m_type = 201;
+    order->m_id = route->m_id;
+    order->m_values[0] = route->m_handle;
+    mostSendResult(owner);
+    route->m_id = 0;
+    startTimer(owner, event, s_startTimer, 50, 0);
     return 0;
 }
 

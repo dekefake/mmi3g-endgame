@@ -60,6 +60,7 @@ public:
 
     CSoarTerrainContainer(CHeapObjectBasePointer *basePointer, UInt64 offset, UInt64 size);
     virtual ~CSoarTerrainContainer();
+    virtual void getDescription(char *description) __asm__("FUN_08cf0c0c");
     static void *operator new(unsigned size, CHeapManagement *management, unsigned additional) throw()
         __asm__("FUN_080b7314");
     static void operator delete(void *memory) __asm__("FUN_080b6afc");
@@ -116,7 +117,7 @@ public:
     static Bool create(CHeapManagement &heap, IHeapSingleFileLoader &loader, const CSoarTerrainHeader &header,
                        CSoarTerrainPointer &pointer) __asm__("FUN_08cf05d8");
     virtual int load(CHeapObjectBasePointer *pointer, void *context);
-    virtual CHeapManagement *getManagement();
+    virtual CHeapManagement *getManagement() __asm__("FUN_08cf0928");
     Bool loadObject(CHeapObjectBasePointer *pointer, void *context) __asm__("FUN_08cf06b8");
     Bool initialize() __asm__("FUN_08cf092c");
     CSoarTerrainContainerPointer getContainer(UInt64 index) __asm__("FUN_08cf093c");

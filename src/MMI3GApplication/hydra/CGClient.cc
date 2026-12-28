@@ -59,7 +59,7 @@ void CGClient::destroy()
     GN_TRACE(&traceDestroy, GnStatus, (textDestroy));
     for (unsigned i = 0; i < AccessorFactoryAmount; i++) {
         if (m_accessorFactorys[i]) {
-            m_accessorFactorys[i]->destroy();
+            delete m_accessorFactorys[i];
             m_accessorFactorys[i] = 0;
         }
     }

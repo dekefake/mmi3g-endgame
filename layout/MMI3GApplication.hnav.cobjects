@@ -35,6 +35,7 @@ split src/MMI3GApplication/leaf/calls.cc
 split src/MMI3GApplication/leaf/fields.cc
 split src/MMI3GApplication/leaf/calls_nosib.cc
 split src/MMI3GApplication/leaf/goto.cc
+split src/MMI3GApplication/leaf/pairCopy.cc
 split src/MMI3GApplication/leaf/goto_nosib.cc
 split src/MMI3GApplication/leaf/calls_nofp.cc
 split src/MMI3GApplication/leaf/calls_nosib_nofp.cc
@@ -1785,6 +1786,7 @@ split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_foldersInFolder.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_timestamp.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_dropTemp.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_selectResult.cc
+split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_selectionChanged.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_setSource.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_lastSync.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_folderForRepeat.cc
@@ -5185,6 +5187,7 @@ split src/MMI3GApplication/hydra/CGHydraLayerListCopy.cc
 split src/MMI3GApplication/hydra/CGHydraLayerListDestroy.cc
 split src/MMI3GApplication/hydra/CGWorkerThread.cc
 split src/MMI3GApplication/hydra/CGHydraControllers.cc
+split src/MMI3GApplication/hydra/CGClientAccessorFactory.cc
 split src/MMI3GApplication/hydra/CGAtlasController.cc
 split src/MMI3GApplication/hydra/CGAtlasControllerOpen.cc
 split src/MMI3GApplication/hydra/CGAtlasControllerLayers.cc
@@ -5226,6 +5229,8 @@ split src/MMI3GApplication/hydra/CGLitController.cc
 split src/MMI3GApplication/hydra/CGLoaderRequests.cc
 split src/MMI3GApplication/hydra/CGLoader_canAddResource.cc
 split src/MMI3GApplication/hydra/CTileAccessor.cc
+split src/MMI3GApplication/hydra/CAtlasAccessorBase.cc
+split src/MMI3GApplication/hydra/accessorDefaults.cc
 split src/MMI3GApplication/hydra/CGdbTileAccessor_attributes.cc
 split src/MMI3GApplication/hydra/CGdbTileAccessor_displayName.cc
 split src/MMI3GApplication/hydra/CGdbTileElements_clear.cc
@@ -5263,7 +5268,23 @@ split src/MMI3GApplication/hydra/CAtlasImageAccessor.cc
 split src/MMI3GApplication/hydra/CAtlasSoarTerrainAccessor.cc
 split src/MMI3GApplication/hydra/atlasFieldArrays_float.cc
 split src/MMI3GApplication/hydra/atlasFieldArrays_byte.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_uint8.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_floatBits.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_float.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_double.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_uint32.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_int32.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_uint64.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_int64.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_uint16.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_int16.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_int8.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_bool.cc
+split src/MMI3GApplication/hydra/atlasElementReaders.cc
+split src/MMI3GApplication/hydra/atlasPackedReaders.cc
 split src/MMI3GApplication/hydra/CGController.cc
+split src/MMI3GApplication/hydra/CGGdbRoutePositionProvider.cc
+split src/MMI3GApplication/hydra/CGHydraEventTypes.cc
 split src/MMI3GApplication/hydra/CGTrailClient.cc
 split src/MMI3GApplication/hydra/CGTerrainClient.cc
 split src/MMI3GApplication/hydra/CGLitClient.cc
@@ -5284,6 +5305,7 @@ split src/MMI3GApplication/hydra/CGAtlasGetSurfaceContainersInAreaTask.cc
 08c8eefc src/MMI3GApplication/hydra/CGAtlasSurfaceContainerId.cc .rodata=0980c320
 08c8efdc src/MMI3GApplication/hydra/CGAtlasSurfaceContainerPosition.cc .rodata=0980c3e0
 split src/MMI3GApplication/hydra/CGAtlasGetContainersInAreaTask.cc
+split src/MMI3GApplication/hydra/COrionContainerReceiver.cc
 08c8fbe0 src/MMI3GApplication/hydra/CGAtlasGetContainersInAreaExecute.cc .rodata=0980c9b8
 split src/MMI3GApplication/hydra/CAtlasBaseContainer.cc
 split src/MMI3GApplication/hydra/CAtlasSurfaceContainer.cc
@@ -6079,6 +6101,7 @@ split src/MMI3GApplication/isdb/CGdbRefFinder_findByCoord.cc
 split src/MMI3GApplication/isdb/CISLitCodeTable.cc
 split src/MMI3GApplication/isdb/CGdbCursor_dtor.cc
 split src/MMI3GApplication/isdb/CGdbContentPointIterator_reset.cc
+split src/MMI3GApplication/isdb/CGdbContentPointIterator_read.cc
 split src/MMI3GApplication/isdb/CGdbContentPointIterator_open.cc
 split src/MMI3GApplication/isdb/CLitCharacterStatistics.cc
 split src/MMI3GApplication/isdb/CGdbTileGeometry_precise.cc
@@ -6126,6 +6149,7 @@ split src/MMI3GApplication/nav/CDatabaseClient.cc
 split src/MMI3GApplication/nav/dbmFileNames.cc
 split src/MMI3GApplication/nav/dbmMemoryCheck.cc
 split src/MMI3GApplication/nav/dbmTestCommands.cc
+split src/MMI3GApplication/nav/navSensorLines.cc
 split src/MMI3GApplication/nav/dbmAlignment.cc
 split src/MMI3GApplication/nav/dbmFallbackRoute.cc
 split src/MMI3GApplication/nav/dbmNeighbours.cc
@@ -6144,6 +6168,7 @@ split src/MMI3GApplication/nav/dbmFileSearch.cc
 split src/MMI3GApplication/nav/dbmInstall.cc
 split src/MMI3GApplication/nav/dbmJobs.cc
 split src/MMI3GApplication/nav/dbmLayerLibrary.cc
+split src/MMI3GApplication/nav/dbmMemoryCopy.cc
 split src/MMI3GApplication/nav/dbmMemoryMove.cc
 split src/MMI3GApplication/nav/dbmMemoryArea.cc
 split src/MMI3GApplication/nav/dbmMemoryBlock.cc
@@ -7476,6 +7501,7 @@ split src/MMI3GApplication/swdl/CHBSWDLModule.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_installation.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_metaInfo.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_phase.cc
+split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_shareAccess.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_beginDownload.cc
 split src/MMI3GApplication/hb/CSPSwdlConfigProxy.cc
 split src/MMI3GApplication/speech/CDiagnoseSpeechApi_parse.cc
@@ -9319,6 +9345,7 @@ split src/MMI3GApplication/telephony/CGTelNotificationsHandler_setLevel.cc
 split src/MMI3GApplication/telephony/CGTelStartupHandler_changeLockCode.cc
 split src/MMI3GApplication/telephony/CGTelStartupHandler_enablePhone.cc
 split src/MMI3GApplication/telephony/CGTelStartupHandler_lockState.cc
+split src/MMI3GApplication/telephony/CPNADTelStartupHandler.cc
 split src/MMI3GApplication/telephony/CGTelephonyDevCtrl_connect.cc
 split src/MMI3GApplication/telephony/CGTelephonyDevCtrl_dtor.cc
 split src/MMI3GApplication/telephony/CGTelephonyDevCtrl_dump.cc
@@ -10512,6 +10539,7 @@ split src/MMI3GApplication/orion/CFloatPlainDecompression.cc
 split src/MMI3GApplication/orion/CBitDecompression_create.cc
 split src/MMI3GApplication/orion/CDecompression_create.cc
 split src/MMI3GApplication/orion/CHuffmanDecompression.cc
+split src/MMI3GApplication/orion/CDecompression.cc
 split src/MMI3GApplication/orion/CPlainDecompression_create.cc
 split src/MMI3GApplication/orion/COrionDatabase_containers.cc
 split src/MMI3GApplication/orion/COrionIndex.cc
@@ -11999,6 +12027,7 @@ split src/MMI3GApplication/thunks/hydra.cc
 split src/MMI3GApplication/thunks/iconrenderer.cc
 split src/MMI3GApplication/thunks/infotainmentrecorder.cc
 split src/MMI3GApplication/thunks/iocontroller.cc
+split src/MMI3GApplication/thunks/isdb.cc
 split src/MMI3GApplication/thunks/keypanel.cc
 split src/MMI3GApplication/thunks/lwt.cc
 split src/MMI3GApplication/thunks/mapviewer.cc

@@ -29,7 +29,7 @@ public:
     virtual int isFree() __asm__("FUN_08cf57ac");
     virtual void move(CHeapObject *target) __asm__("FUN_08cf60b4");
     virtual void onLoaded(CHeapJobBase *job) __asm__("FUN_08cf5520");
-    virtual void getDescription(char *description);
+    virtual void getDescription(char *description) __asm__("FUN_08cf58bc");
     static void *operator new(unsigned size, CHeapManagement *management, unsigned additional) throw()
         __asm__("FUN_080b7314");
     static void operator delete(void *memory) __asm__("FUN_080b6afc");
