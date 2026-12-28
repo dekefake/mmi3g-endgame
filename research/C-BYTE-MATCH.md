@@ -2085,7 +2085,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   reference, an `-fshort-enums` enum byte field conflicts only with its own enum type and alias set 0. With the
   object's class given a virtual base (its fields alias set 0) and the struct's byte fields typed as an enum,
   the bytes still depend on the object's field store but no longer on the stores to unrelated locals
-  (`nvti_atapi_wakeup.cc`: `cpt` bytes versus `x11c` and the `SETIOV` stores, 41 to 19; either lever alone 33/42).
+  (`nvti_atapi_wakeup.cc`: a draft at 19; the match has the virtual base and plain bytes, with the CDB through a struct pointer).
 - **Equal-priority ties in sched2 go to the insn with more dependents**: `-dR -fsched-verbose=9` prints each insn's
   priority and dependent list. Ready insns of equal priority are ranked by their relation to the last scheduled insn
   (independent first), then by how many insns depend on them, then by source order. Spill stores, `char` stores and
@@ -16599,3 +16599,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   fields: with one of four stores in a `union` or `packed` and the next one not, the scheduler sinks only the plain one.
 - **The order in which call arguments are evaluated shows in the reload rotation**: a constant argument held in a local ahead of the call (`float one = 1.0f;`) is loaded before the
   memory argument, and every later reload register moves with it. Sweep the store order, the union fields and the argument locals together; each alone scored worse than the draft.
+- **Byte stores into a cleared struct that wait for all its zero words, while a byte field next to them waits only for its own word**: the two groups are accessed differently. A
+  member of the variable (`cpt.cam_cdb_len`) is known not to overlap the others, a member through a pointer (`cdb->opcode`) conflicts with everything around it, but not with
+  another member of the same struct type. A command block is a cast struct (`NvtiStartStopCdb *cdb = (NvtiStartStopCdb *)cpt.cam_cdb;`), not `cpt.cam_cdb[0]`; the plain stores behind it in
+  the schedule then follow it in the source (`nvti_atapi_wakeup.cc`, 19 to 0 after 100,000 orders with array elements).
+- `--param max-pending-list-length=N` shows without a patched compiler whether a block's order depends on the scheduler flushing its memory lists: sweep N around 32 and compare the counts.

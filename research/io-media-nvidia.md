@@ -35,7 +35,7 @@ per-field `int`/`long`/`unsigned` swaps, `"=z"` dummies and `else v = init` arms
 matching two, the drafts now hold: `nvma_open.cc` 18, `nv_spu_render_ent.cc` 40, `nv_ts_open.cc` 56,
 `nv_rm_map_region.cc` 63, `dsp_ti_read.cc` 45, `nvma_vip_capture.cc` 74, `nv_sprm_proxy_exec.cc` 75,
 `nv_h264p_luma_nbr.cc` 92, `nv_ts_restart.cc` 99, `nv_spu_pes_header.cc` 112, `nvma_dma_download.cc` 118,
-`nvti_atapi_wakeup.cc` 129, `nvma_tv_mode_fit.cc` 133, and 1-9 fewer in thirty-eight others.
+`nvma_tv_mode_fit.cc` 133, and 1-9 fewer in thirty-eight others.
 
 b34 extended that sweep (`out/wip/unpark-iom-b34/mut2.py`: `int`/`long`/`unsigned` per struct field, a `"=z"`
 dummy before and after each statement, a `"=r"` dummy before each local's store, r8-r14 pins per constant
@@ -1172,37 +1172,7 @@ they wait for a separate agent with a fresh approach.
 - `CNvAtapiQnx` Open/Close only match as member functions, the ctors and dtors only as the real hierarchy
   (`INvAtapi`, `INvRefCountImpl : virtual INvRefCount`); `AddRef`
   declared before the destructor keeps the vtable, VTT and the `INvRefCountImpl` linkonce dtors (and their LSDAs)
-  out. Command is in `nvti_atapi_open.cc` (its unit), with the trace getter's guard test unexpected. Parked in `park/`: **Hard-parked.** Rounds m3, m5, m6, m8, m9, hp23, hp27, hp32. `nvti_atapi_wakeup.cc` (`FUN_0817d260`, same shape;
-  hp32, on hp27's 19 (`out/wip/unpark-hp27/wakeup_19.cc`: a virtual base on the class, `-fshort-enums` enum cdb
-  bytes): `-fsched-verbose=9` gives the `0x11c` constant priority 23 through the `x11c` store, whose anti
-  dependence on the iov-address `r0` (`mov r15,r0` before the call) gives it 20; every early pick the original
-  differs in (the constant, `#52`, `r4` copied before `#18`, the `cdb_len` byte) fits that store at 18 or less, but
-  the tail's dependence graph is the same in both. `"+r"` launders on each constant (27-145), `x11c` through a
-  pointer, an `int o = 0x11c` offset or a `(short)` offset (39-166), `unsigned long`/`int`/`const void *`/`long`
-  iov fields (19-31), a `this` copy, `fd`/`cmd`/`parts` locals (19-72) and an `always_inline` member helper
-  taking `cdblen`/`op`/`arg`/`flags`/`len` as parameters (19-208) don't lower it; nor does a `"+r"` sweep;
-  declaring `cpt = {0}, sense[18], iov[3], r` in that order gives the 100-byte frame (cpt 0, sense 52, iov 72, r 96);
-  the 33rd pending memory access of the entry block makes sched2 flush its lists at the last stack-argument store, which shapes the
-  priorities; `x11c = 0` inside any call argument, inline wrappers of `devctlv` and empty asm with memory operands are 29 or worse;
-  hp23: rewritten in Command's statements (`SETIOV`, `if (res != 0 || cpt.cam_status != 1) { int r; ... }`, the
-  trace getter without expect, no `-fno-strict-aliasing`) it is 41, from 128, and everything after the entry block
-  matches; standalone or appended to `nvti_atapi_open.cc` scores the same. Left: sched2's order of the `cpt` stores
-  (the constants' registers already match). The original issues the zero words in insn order after `@20` and the
-  `cdb[0]`, `cdb[4]` and `sense_len` bytes after `@48`, so those bytes have one priority less than ours: in ours they
-  conflict with the `SETIOV` stores (`<variable>.base`, char alias set 0). All 40320 orders of the eight field
-  stores (41), every placement of the two `SETIOV`s and `x11c = 0` among them (990, 41-46), direct `iov[n].x` or
-  struct-member iov stores (they take an `sp+72` base, 152), `memset`, a `cdb` pointer, a `p->` pointer, cdb bytes
-  from a local array (167-234), `x11c`/`len` types, the bytes as `-fshort-enums` enums (no conflicts: they drop
-  behind the iov stores, 42; its 40320 orders 42) and single `-f` flags stay 41 or worse.)
-  Wakeup, hp27 (41 to 19, the draft): a virtual base on `NvtiAtapiQnx` (strict; `x11c` and the other fields in alias set 0)
-  is 33, and with it the `cdb_len`, `cdb` and `sense_len` bytes as `-fshort-enums` enums (one `nb` enum type) 19:
-  alone the enums are 42 and the virtual base 33, so the bytes must conflict with the `x11c` store but not with the
-  `SETIOV` stores. All 40320 orders of the eight field stores (50 at 19), the `SETIOV`s and `x11c` at every place
-  (990) and the four bytes at every place (7920) stay 19 or worse; distinct enum types per byte field, `may_alias`
-  on any subset of the word fields or iov members (256, 33-41), `int`/`unsigned`/`short` field types and hp18's
-  flag sweep don't help. Left: sched2 issues the `#52` and `0x11c` constants at the top of the block where the
-  original loads them just before their stores, `cdb_len` after the `@44` zero (original right after `@4`) and the
-  `@36`/`@40` zeros before `@8`/`@12`/`@28` (original after).
+  out. Command is in `nvti_atapi_open.cc` (its unit), with the trace getter's guard test unexpected.
 - `nvti_atapi_disable.cc`: `struct timespec ts[2]; volatile int retry = 0;` gives ts at 0/8 and retry at 16; the
   zero in r13 is `register int zero __asm__("r13") = 0;` declared after the first `clock_gettime`, and the
   decrypt-failed trace's `x4 = 0` takes it through a second inline trace getter with a zero parameter. The stop
