@@ -16229,3 +16229,13 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   register fields masked): the raw count rose or stayed while that one fell from 296 to 80 to 10 (`nvma_yuv_surf_upload.cc`).
 - **A `switch` with only register names left, wrong from the first line of one arm on**: permute the arms first. The renamer's count runs through them in source order while the
   output keeps its order, so nothing else shows it (`nvma_subpic_upload.cc`, 53 to 0 by putting the third case first, after twelve rounds on expressions).
+- **Every block that computes the same average or clip takes its operands into temporaries first**: it is an inline helper. `static inline int avg(int a, int b)`
+  in place of the written-out `(a + b + 1) >> 1` took `nv_h264_dblk_bs.cc` from 1288 to 795 in one step.
+- **A pointer or counter sits in one call-saved register in every loop of the original and in another in ours**: the function has one variable for all of them.
+  Move `j`, `q`, `sh`, `f` to the top one by one and let later loops reuse them; which loops share a name decides local or global allocation
+  (same file, 575 to 104, the last 124 by using `f` in the tail loop as well). If the pointer still loses, look in the `-dg` dump for the pseudo that takes its register and count references; two arms with
+  the same body (`if (a) x; else if (b) x;`) are merged by crossjumping after allocation and count double.
+- **Find the first difference in RTL block order, not by address**: `bbro` moves loop bodies behind the function, but `-frename-registers` runs before it and
+  its counts carry over. Score one loop's address window at a time.
+- **Score a big function in windows**: per arm or loop, register-blind and raw. A change that fixes one loop and spoils another is hidden in the total.
+- A `tst` behind a `movt` that ours folds away is a test of a second variable: `field = x == 1; bool y = !field;`.
