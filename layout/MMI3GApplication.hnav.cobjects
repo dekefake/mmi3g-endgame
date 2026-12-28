@@ -10517,6 +10517,7 @@ split src/MMI3GApplication/mapviewer/CGMapViewImpl_requests.cc
 split src/MMI3GApplication/mapviewer/CGMapViewImpl_test.cc
 split src/MMI3GApplication/mapviewer/CGMapViewImpl_testFeature.cc
 split src/MMI3GApplication/mapviewer/CGMapView_camera.cc
+split src/MMI3GApplication/mapviewer/CGMapView_dragCenter.cc
 split src/MMI3GApplication/mapviewer/CGMapView_changes.cc
 split src/MMI3GApplication/mapviewer/CGMapView_drawing.cc
 split src/MMI3GApplication/mapviewer/CGMapDisplayOptions.cc

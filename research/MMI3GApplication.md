@@ -3580,9 +3580,6 @@ Differences are the number of instructions of the best draft that differ.
 
 ## Map viewer value types and proxies (0x08d20000-0x08d3ffff)
 
-- `08d345b4` (`CGMapView::dragCenter`): storing the scaled x and y in the member through a reference before the stack copy gives the head. Left:
-  the address of the camera control is loaded after the step in the firmware, before it in ours, and the target is cleared later. Ruled
-  out: 90 forms of the scaling, the step and the tail.
 - `08d3c54c` (`CGMapAxisParallelRect::intersects`): one pair is swapped, the firmware loads the height before `mov r15,r14`, ours after. What gives the
   rest: a point class with copy constructor and empty destructor, `operator+` taking the size by value, `int isInside = 1;` first and
   `if ((a || b || c || d) != 0) isInside = 0;`. Ruled out: forms of `end()` and `operator+`, accessors, the flag sweep.
