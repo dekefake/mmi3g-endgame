@@ -3217,14 +3217,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   search lands at 376; with it in the function the later objects land at 600. Also left: the end pointer of the two name marks, the
   `extu.w` of the code type before `getNumber() > 0`. Ruled out: one value object with a setter, the scope of the path, `?:`.
 
-- `08f428ec` (`CCISSotGpsMost::sendAttributes`, draft `navleft1/CCISSotGpsMost_attributes.cc`): 13 lines left, all from one place: the
-  firmware computes `position + 70` in `r1` and keeps `position` in `r13`, ours adds to the register of `position` and so swaps it
-  with `this`. In ours regmove joins the address with the dying `position` (`fixup_match_1`, only when both die in the block); with a
-  predicate helper in the first test the address lives on and is kept apart, but then the flags are loaded twice. Ruled out: inline
-  helpers, bit fields, copies and references of the position or the flags, `?:`, one variable for the result, all flag sets.
-  Null-check helpers are no better.
-  Score 30. Cause: regmove merges `position + 70` with the dying `position`; a dummy use of `position` after the test of the flags gives 25 but costs 2
-  instructions. Also ruled out: about 630 forms, among them pointer and flag variables set twice and loop notes. Draft `out/keep/08f428ec.cc`.
 
 - `08ea4174` (`splitBlockNumber`: FE and layer of a block by interpolation search, with a cached place per process): far off (108 of 428 with register
   names ignored). `begin`/`end` stay in memory at `@(16,r14)`/`@(20,r14)` in the original, for us only as a struct or array passed on. The first layer loop
