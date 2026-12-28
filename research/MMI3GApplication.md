@@ -2431,13 +2431,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   sequential `if`s for `from` and the flag test written out as `(m_flags & 7168) == 5120`. Reader and position are one reference
   apart in the allocator. Left: the value of `start` in `r0` against `r1`, slot address forms, the argument order of the counter
   way read, the way id as a direct member and the first `to` kind test, which the original branches on.
-- `082c0418` (`notifyManeuver`, belongs in `navLoggerHooks.cc`): same length, 20 lines, all of them at the entry. Settled: `return 0` for no
-  maneuver, `isChanged` for the first half and `int result = isChanged` for the second, `SDisplay *display = &s_display` after the
-  `setManeuver(&s_display, ...)` call, `default` and `case 3` ahead of `case 2`, `if (left <= 0)` first, an `out` pointer for units 1 and 2,
-  `int total = remaining; if (total < 80) total = 80;`. Left: the addresses of `s_loggerRequest` (`r3`) and of the maneuver index (`r2`) are
-  live before the test of `m_enabled & kinds`, which pushes its reloads to `r7` and `r0`. A helper that takes both and does the test
-  (120 forms) has that order, but gcse then keeps the index address in `r13` for the later `display->m_index == maneuver->m_index`, where
-  the firmware computes it again: that needs a second computation of the address ahead of it.
 - `082d3398` (rest areas along the route): the original keeps id and direction in `r12`/`r13` and spills the entry and exit
   fields; ours the reverse, with one more spill slot.
 - `082ef9e8` (joins the marks of two lane sets): the set is spilled where the original keeps it in `r12`, the index lands in `r12` instead

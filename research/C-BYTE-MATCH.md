@@ -15838,3 +15838,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A store to one stack slot and a load from the next swapped by the scheduler**: two declared variables never overlap for it, so it is free to swap them; the original's slot belonged to a register
   without a declaration (a pointer made by the loop optimizer). Change the variable through an inline helper that takes it by reference, `static inline void previous(const CScene *&scene) { scene--; }`:
   taking the address gives the variable a new, undeclared register, and the order stays as written (`CGMapJVView::createJunctions`, 743 instructions, 2 to 0 after 2,700 other forms).
+- **An address loaded early and again at its later use**: gcse shares `&object->member` or `&global` between both uses. Add
+  a zero only combine sees to the early one (`(const char *)object + ((bits >> 2) + 24)`); the later use computes it afresh.
+- **`a == 0 && b == 0` tested one after the other** (`tst r1,r1; bf; tst r3,r3; bf`): fold joins the two into `a | b`. Write the
+  second test as `b == a`; cse turns it into the test against zero.
