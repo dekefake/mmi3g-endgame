@@ -180,7 +180,6 @@ In C in `src/gracenote/part2` (`db/` is the local database), next to `src/gnenco
   instead of r6. Ruled out: other forms of the tail's test and value.
 - `prvDecodeSubFrameHighRate` (0808c1c0, .982): r12/r13 of a hoisted zero and of a decoder field address are swapped in one case; the zero needs more
   priority. Ruled out: dead zero stores, the order of the resets, declaration and zero-initialisation orders.
-- `prvAdaptTrigToSubframeConfig` (0808ff80, .977): the constant 0xa8c is hoisted out of the loop, then rematerialised in r0.
 - `drcApplyDrcCurve` (08093e00, .734): the 24-byte step sits in a register that both element pointers add, and the count is copied to a second one.
 
 ## Libraries
