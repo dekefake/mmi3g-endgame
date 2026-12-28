@@ -4269,15 +4269,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   An inline wrapper with the parameters x, y, scale, direction gives all FP registers; then the scale is loaded ahead of the direction (10 lines in the listing), the
   firmware loads the direction first. The wrapper with the direction ahead of the scale turns that round and loses the registers. Ruled out besides: all 24 orders,
   900 type mixes, every position of the object and the height among the parameters, a loop note at each statement.
-- `0939f4f0` `mostAddNextDestination` (draft `0939f4f0.cc` with its header patch, which moves the class into `CMostTrail.h`):
-  calls and blocks agree, 4152 against 4052 bytes and about 500 lines. In the firmware cse stops at the test
-  `point.m_speed == UNKNOWN_SPEED` in `addWayPoint`: the addresses of the scale and of `trip->m_target` are computed again after it.
-  In the draft cse goes on (`--param max-cse-path-length=7` brings the count to 436), and the frame is 20 bytes too big.
-  Ruled out: `?:`, `switch` and `else` for the speed, helpers for the position, the result forms of `loadDestination`
-  (`< 0` gives 367 lines, but the firmware tests for zero), one to three more conditions before the call.
-  With the speed in a local over the whole of `addWayPoint` (`unsigned short speed = ...; if (...) speed = ...; point.m_speed = speed;`)
-  cse stops there: score 1257 to 680, 1563 against 1543 insns, frame 16 bytes too big. Next: in `storeRoute` the cse path has to end
-  between `mostReadGeoPosition(&end, ...)` and `initPoint(&end)`; null tests, a loop note and return forms in `initPoint` do not do it.
 - `08291f00` `SRoadChange::readCrossing` (draft `out/drafts/08291f00_readCrossing.cc` in the worktree of
   `t3/match-mmi3g-application-batch-b`): blocks, calls, frame size (1128) and spill slots agree, 7012 against 7020 bytes and
   161 changed lines, all in five places. (1) `m_angle` is loaded as a short, stored to `m_offset` and sign-extended into
