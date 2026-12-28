@@ -6167,6 +6167,7 @@ split src/MMI3GApplication/nav/dbmFileSearch.cc
 split src/MMI3GApplication/nav/dbmInstall.cc
 split src/MMI3GApplication/nav/dbmJobs.cc
 split src/MMI3GApplication/nav/dbmLayerLibrary.cc
+split src/MMI3GApplication/nav/dbmMemoryCopy.cc
 split src/MMI3GApplication/nav/dbmMemoryMove.cc
 split src/MMI3GApplication/nav/dbmMemoryArea.cc
 split src/MMI3GApplication/nav/dbmMemoryBlock.cc

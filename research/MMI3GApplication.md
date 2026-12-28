@@ -2127,8 +2127,8 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   frame-pointer flags, the plain variants and `--nodelay`, then `liftauto.py` on the rest; outputs merged by flag
   header (`leaf/padded/<kind>_<flags>.cc`, callee names suffixed with the caller's address so `liftauto.py`'s
   pointer-typed variants can share a file).
-- Dropped after a match: `088a1638 08b8cfe8 08a7fce8 08a7f718 08d1d2e0 08da94b4 08dd4dd4 08ea2ba4 08f3f010
-  088d127c` call an address inside another unit (`08bc4f08 08beca8c 08bf0388 09027cfc`, second entry points), which the link rejects ("is not in a unit").
+- Dropped after a match: `08b8cfe8 08a7fce8 08a7f718 08d1d2e0 08da94b4 08dd4dd4 08ea2ba4 08f3f010`
+  call an address inside another unit (`08bc4f08 08beca8c 08bf0388`, second entry points), which the link rejects ("is not in a unit").
 
 ## Round mmi-liftauto (`lift/`, `hb/sortedListFind.cc`)
 
@@ -2493,8 +2493,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 
 - Skipped: `088832e4`, `08884d58`, `0888a18c`, `08890630` (static-initialiser glue).
 
-- Not functions of their own, skipped: `088a1638` starts inside the thunk before it;
-  `088a8df8` is the static initialiser already in `hb/staticInitEventAll.cc`.
+- Not a function of its own, skipped: `088a8df8` is the static initialiser already in `hb/staticInitEventAll.cc`.
 
 ## Satellite tuner (`tuner/CSDARSTunerPresCtrl*`, 0x8956000-0x895c000)
 
@@ -2506,8 +2505,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 
 ## Spare part number (`diag/CMUSparePartNumber*`, 0x8954000-0x8956000)
 
-- Skipped: `08955030` and `089545e4` (their first
-  instructions belong to the function before).
+- Skipped: `08955030` (its first instructions belong to the function before).
 
 ## MOST telephony devices, 0x89d0000-0x89effff
 
@@ -2776,7 +2774,7 @@ Parked:
 
 - `_init` (`08048b50`) and `_start` (`0804d300`) are the C runtime's (`crti`/`crtn`, `crt1`), not functions to convert.
 - Library code, already built from upstream source (see the cobjects lines): `093caae0` (`__lshrdi3`) and `093cab40` (`__floatdisf`) of libgcc, `093cac20` (`popen`) and `093caea0` (`pclose`)
-  of the QNX C library. `08eba08c` is a hand-written `movca.l` copy loop (`nav/dbmMemoryMove.cc` calls it).
+  of the QNX C library.
 
 - `080ab7ac` has no `F` entry in `layout/MMI3GApplication.hnav.bodies`.
 
@@ -2939,7 +2937,7 @@ Parked:
 CSISAdaptor (`08ea1f38`-`08ea2ac8`) is untried but read: `d_09a5bd8c` isCreated, `d_09a5bd88` isConnected, `d_09a5bd84` last error,
 `d_09a5bd90` channel, `d_09874976` isDisabled, mutex `d_09d22248`. The writers `08ea25e0` (float), `08ea26c4` (int), `08ea27a4`
 (byte) and `08ea2890` (data) share one body around a `CNdrMessage(id, 1)`. `08ea1f38` has a function-static array of 32 entries
-(`d_09d22258`, guard `d_09d22250`). `08eba08c` is a hand-written `movca.l` copy loop.
+(`d_09d22258`, guard `d_09d22250`).
 
 ## Way points, positions and announcements of the navigation (0x8f30000-0x8f47fff, `nav/Sot*`, `nav/CGraIZ*`, `nav/CCISSotGpsMost*`)
 
