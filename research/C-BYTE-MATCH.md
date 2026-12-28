@@ -16641,3 +16641,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   difference (`return a - b;`), tested with `== 0`.
 - **One cleanup block shared by all exits, and a later `= 0` stored from the register the error test used**: an error variable that every
   step sets, not early returns.
+
+### A post-decrement loop test that keeps the old value
+
+GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a compare with -1
+(`cmp/eq #-1`). `while (n-- > 0)` copies `n`, decrements, and tests the copy (`mov`, `add #-1`, `tst`).

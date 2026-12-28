@@ -116,18 +116,20 @@ differs and what was ruled out. The procedure and the general source shapes are 
   instead of `goto fail` to a shared tail (`plss_m3u_updateDevicePlaylists`). The playlist plugins open files with
   `fopen64`, not `fopen`.
 
-## Unnamed functions
+## Left in asm
 
-Proprietary, left in asm: FUN_08082e00, FUN_08084b60 and FUN_080878c0 (the WMA file and ASF library, 08082c20-08088000),
-FUN_0808dde0 (the WMA decoder), FUN_081220e0-FUN_0816b3a0 (all FUN_ in 08122000-0816c6a0: Gracenote eDB, album data,
-GCSP, lists, `_dbi_*`, crypto, gnfs and gncomm neighbours) and the DVD-IFO library from `__dvdMetaDataOpen` (081182c0)
-through `Get_Chapter_Duration__4CVTSii` (`dvdV*`, CAMG, CATS, CVMG, CVTS, CTableRead), which is contiguous with it.
-What the build still takes from asm, by name: the WMA decoder (0808xxxx-080axxxx: `audec*`, `au*`, `drc*`,
-`ibstrm*` bitstream, `ltrt*`, `huff*`, `qst*`, `msaudio*`, the WAVEFORMAT helpers and `mallocAligned`), Gracenote
-eDB in 08122000-0816c6a0 (`load_record`/`load_key`, `crypt_*`, `zip_*`, `edb_*`, `toc`/`gap`/`offset` storage,
-`*XMLTag*`, `generate_iv`, `gen_random`, `hash_data`), the DVD-IFO library, QNX's `_init`/`_start`/`_fini`, data
-tails after libgcc/libstdc++/regex objects, and the PLT stubs of imported functions (`pthread*`, libc; four-instruction
-`jmp @r1` trampolines). None of those is MME code with source; all in-scope MME functions are now built from C/C++.
+Proprietary, no public source, not to be decompiled (about 444 KB of code):
+
+- Microsoft's WMA decoder and ASF parser, 08082c20-080a7da0 (152 KB): `WMAFile*`, `WMA_*`, `audec*`, `prv*`, `au*`, `drc*`,
+  `ibstrm*`, `ltrt*`, `msaudio*`. FFmpeg's WMA decoders are independent code, not this one.
+- The DVD-IFO metadata library, 08118280-0811dbc0 (23 KB): `dvdMetaData*`, `dvdA*`, `dvdV*` and the C++ classes `CAMG`, `CATS`,
+  `CVMG`, `CVTS`, `CTableRead`. Its names, classes and debug texts ("Analyzing file: AUDIO_TS.IFO") are not libdvdread's
+  and no published source with them was found.
+- Gracenote eCDDB 4.2.7.6, 0811f7c0 and 081210e0-0816c6a0 (269 KB): the lookup, cache, list, GCSP and XML code, `_dbi_*`/`db_*`,
+  `gnfs`, `gncomm`, the crypto wrappers (`gn_crypt*`, `gnmltc_*`, `gen_random`, `hash_data`) and the obfuscated key loaders.
+  `gnencode_base64_*` (tables `a2bmap`/`b2amap`) and `gnencode_write_UTF8` have no identified public original.
+
+`_init`, `_start` and `_fini` come from `qnx/crt`, the PLT stubs from the linker.
 
 ## Libraries
 
@@ -145,3 +147,6 @@ tails after libgcc/libstdc++/regex objects, and the PLT stubs of imported functi
   `mp_mul_d`/`mp_sub_d` wrappers through a temporary, took the digit loops in `mp_copy` out for memcpy/memset and the
   zeroing out of `mp_clear`; `mp_div` is 0.32's `BN_MP_DIV_SMALL` one; `mp_exptmod` is Gracenote's own
   left-to-right binary Montgomery ladder.
+- `src/gnencode`: Gracenote's MD5 is RSA's reference `md5.c` (1/91, RSA's notice kept) with static functions that return 0
+  behind the `gnencode_md5` dispatcher; the CRC-32 is SNIPPETS' `crc_32.c` with Gary S. Brown's free table; the cipher under
+  `gn_ofb_tea` is Wheeler and Needham's TEA (public domain). All `-O -fno-delayed-branch`, leaves with `-leaf=`.
