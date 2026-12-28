@@ -9,7 +9,86 @@
 #define LOOKUP_TOC 0x80
 #define LOOKUP_TRACK 0x100
 
-extern const gn_char str_ALBUM_2[] __asm__("s_081fb034");
+gn_error copy_album_xml(xml_tag *tag, xml_tag **out, gn_uint32 ordinal)
+{
+    xml_tag *child_copy = NULL;
+    xml_tag *copy = NULL;
+    gn_uint32 count;
+    int is_album = 0;
+    const gn_char *name;
+    xml_tag *album;
+    xml_tag *album_copy;
+    xml_tag *sub;
+    gn_uint32 i;
+
+    if (tag == NULL)
+        return LLUERR(GNERR_BADARG);
+    if (out == NULL)
+        return LLUERR(GNERR_BADARG);
+    name = GetXMLTagName(tag);
+    if (name == NULL)
+        return LLUERR(GNERR_BADXML);
+    if (gn_strcmp(name, "ALB") == 0)
+        is_album = 1;
+    copy = CloneXMLTag(tag, 0);
+    if (copy == NULL)
+        return LLUERR(GNERR_NOMEM);
+    if (is_album == 1) {
+        album = tag;
+        album_copy = copy;
+    } else {
+        album = GetXMLSubTagFromStr(tag, "ALBUM");
+        if (album == NULL) {
+            SmartDisposeXMLTag(&copy);
+            return LLUERR(GNERR_BADXML);
+        }
+        album_copy = CloneXMLTag(album, 0);
+        if (album_copy == NULL) {
+            SmartDisposeXMLTag(&copy);
+            return LLUERR(GNERR_NOMEM);
+        }
+        AddXMLSubTag(copy, album_copy);
+    }
+    count = GetXMLSubTagCount(album);
+    for (i = 0; i < count; i++) {
+        xml_tag *child = GetXMLSubTag(album, i);
+
+        name = GetXMLTagName(child);
+        if (is_album == 0) {
+            if (gn_strcmp(name, "TRACK") == 0) {
+                if (ordinal != 0) {
+                    sub = GetXMLSubTagFromStr(child, "ORD");
+                    if (sub != NULL) {
+                        name = GetXMLTagData(sub);
+                        if (name != NULL) {
+                            if (gn_strtoul(name, NULL, 10) == ordinal) {
+                                child_copy = CloneXMLTag(child, 1);
+                                if (child_copy != NULL)
+                                    AddXMLSubTag(album_copy, child_copy);
+                            }
+                        }
+                    }
+                }
+            } else {
+                child_copy = CloneXMLTag(child, 1);
+                if (child_copy != NULL)
+                    AddXMLSubTag(album_copy, child_copy);
+            }
+        } else if (is_album == 1) {
+            if (gn_strcmp(name, "TRKS") != 0) {
+                child_copy = CloneXMLTag(child, 1);
+                if (child_copy != NULL)
+                    AddXMLSubTag(album_copy, child_copy);
+            } else {
+                child_copy = CloneXMLTag(child, 0);
+                if (child_copy != NULL)
+                    AddXMLSubTag(album_copy, child_copy);
+            }
+        }
+    }
+    *out = copy;
+    return 0;
+}
 
 gn_error gnllu_select_album_match(void *handle, gn_uint32 index, gn_char **id, gn_char **tag, gn_char **track)
 {
@@ -29,7 +108,7 @@ gn_error gnllu_select_album_match(void *handle, gn_uint32 index, gn_char **id, g
         return error;
     edb->match_index = index;
     if (result->xml != NULL && id != NULL && tag != NULL) {
-        element = GetXMLSubTagFromStr(result->xml, str_ALBUM_2);
+        element = GetXMLSubTagFromStr(result->xml, "ALBUM");
         if (element != NULL) {
             element = GetXMLSubTagFromStr(element, "TUI");
             if (element != NULL) {
@@ -182,7 +261,7 @@ gn_error gnllu_convert_album_data(gn_edb *handle, gn_uint32 index, gn_album **al
     error = gnResultMgr_get_result_ptr(mgr, index, &result);
     if (error)
         return error;
-    tag = GetXMLSubTagFromStr(result->xml, str_ALBUM_2);
+    tag = GetXMLSubTagFromStr(result->xml, "ALBUM");
     if (tag != NULL) {
         error = gn_album_data_convert_album(1, tag, album);
         if (error)

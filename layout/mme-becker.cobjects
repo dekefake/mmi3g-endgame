@@ -482,22 +482,15 @@
 0812bee0 src/gracenote/list.c .rodata=081faeac -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_list_get_list_selectors,gn_list_element_get_id,gn_list_element_get_name,gn_list_element_get_description,gn_list_element_get_ordinal
 0812d360 src/gracenote/list_element_get_children_internal.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_list_element_get_children_internal
 0812d500 src/gracenote/list_element_get_parents.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_list_element_get_parents,gn_list_element_get_aspect,gn_list_element_get_descriptor_type_id,gn_list_element_get_era_range,gn_list_element_get_pop_range,gn_list_element_get_v2_genre_info
-0812d6c0 src/gracenote/list_db.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_0812dbe0
-0812dee0 src/gracenote/aspect_store.c -gcc=2.95 -qnx -O -fno-delayed-branch
-0812e080 src/gracenote/descriptor_load.c -gcc=2.95 -qnx -O -fno-delayed-branch
-0812e380 src/gracenote/genre_store.c .rodata=081faef0 -gcc=2.95 -qnx -O -fno-delayed-branch
-0812e680 src/gracenote/era_store.c .rodata=081faf14 -gcc=2.95 -qnx -O -fno-delayed-branch
-0812e960 src/gracenote/popularity_store.c -gcc=2.95 -qnx -O -fno-delayed-branch
-0812f180 src/gracenote/list_create.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_get_list_info,gn_get_map_info
-0812f4a0 src/gracenote/get_list_info_by_name.c .rodata=081faf20 -gcc=2.95 -qnx -O -fno-delayed-branch
-0812f8a0 src/gracenote/list_store.c -gcc=2.95 -qnx -O -fno-delayed-branch
+0812d6c0 src/gracenote/list_db.c .rodata=081faeb8 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_0812dbe0
+0812f180 src/gracenote/list_create.c .rodata=081faf20 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_get_list_info,gn_get_map_info
 0812fc80 src/gracenote/list_db_make_name.c .rodata=081faf60 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_0812fde0
 081301c0 src/gracenote/list_xml_token.c -gcc=2.95 -qnx -O -fno-delayed-branch
 081302e0 src/gracenote/gnllu_query_availability.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnllu_query_availability
 08130440 src/gracenote/gnllu_shutdown.c -gcc=2.95 -qnx -O -fno-delayed-branch
 081307a0 src/gracenote/gnllu_create_data_file.c -gcc=2.95 -qnx -O -fno-delayed-branch
 08130aa0 src/gracenote/gncdlu_open_db.c -gcc=2.95 -qnx -O -fno-delayed-branch
-08131060 src/gracenote/gnllu.c .rodata=081fb050 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnllu_has_album_match,gnllu_get_album_match_index,gnllu_get_match_count,FUN_08131680
+08130e40 src/gracenote/gnllu.c .rodata=081fb030 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnllu_has_album_match,gnllu_get_album_match_index,gnllu_get_match_count,FUN_08131680
 08131940 src/gracenote/result_mgr.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnResultMgr_clear,gnResultMgr_get_result_ptr,gnResultMgr_set_sort_spec,gnResultMgr_sort
 08131c40 src/gracenote/uxml.c -gcc=2.95 -qnx -O -fno-delayed-branch
 081329a0 src/gracenote/param_get_string.c .rodata=081fb1cc -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08132b20,gnsys_init_playlist,gnsys_shutdown_playlist,gn_get_playlist_mgr,gn_get_playlist_results,gn_set_playlist_results
@@ -520,6 +513,11 @@
 08139d40 src/gracenote/build.c .rodata=081fb5c4 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_get_eCDDB_version,gnsys_self_check,gnsys_recover,gnsys_reset
 08139dc0 src/gracenote/gntlu.c -gcc=2.95 -qnx -O -fno-delayed-branch
 0813a6a0 src/gracenote/results.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnllu_result_rank,gnllu_result_source,gnllu_result_recog_info,gnllu_result_recog_id
+0813acc0 src/gracenote/store_toc.c -gcc=2.95 -qnx -O -fno-delayed-branch
+0813bfc0 src/gracenote/crypt_map_TEA128_error.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=crypt_map_TEA128_error,gn_crypt_online_init
+0813c500 src/gracenote/crypt.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=crypt_get_private_key_size
+0813c7c0 src/gracenote/crypt_store_envelope_header.c -gcc=2.95 -qnx -O -fno-delayed-branch
+0813cb00 src/gracenote/crypt_get_encrypted_size.c -gcc=2.95 -qnx -O -fno-delayed-branch
 0813d0a0 src/gracenote/db.c .rodata=081fb780 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=db_configure,db_get_cfg,db_initialize,db_shutdown,db_get_params,db_get_userdata_offset,db_get_user_info,db_set_user_info,db_get_free_allocation,db_compact,db_release,db_set_buffer,db_system_endianness,db_endianness
 0813e880 src/gracenote/db_delete_record.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=db_validate_record,db_compare_records,db_record_data_length,db_record_data,db_record_key_length,db_record_key,db_swap32,db_swap16
 0813f280 src/gracenote/dbio.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=_dbio_nuke_cache,_db2fs_mode,_fs2db_error

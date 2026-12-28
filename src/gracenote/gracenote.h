@@ -1856,4 +1856,31 @@ gn_error gn_GCSP_DVD_LINK_LOOKUP(gn_http_request *request, gn_gcsp_headers *head
                                  const gn_char *id, const gn_char *tag, const gn_char *content, const gn_char *source,
                                  xml_tag **result, int *status);
 
+#define CRYPTERR(code) GN_ERROR(7, code)
+
+typedef struct gn_envelope_header {
+    gn_uint16 header_size;
+    gn_uint16 version;
+    gn_uint16 key_algorithm;
+    gn_uint16 data_algorithm;
+    gn_uint32 key_size;
+    gn_uint32 data_offset;
+    gn_uint32 data_size;
+} gn_envelope_header;
+
+extern gn_uint16 key_area_version __asm__("d_082293de");
+
+gn_uint32 tea128_unencrypted_size(const void *data, gn_uint32 size);
+gn_uint32 tea128_encrypted_size(gn_uint32 size);
+gn_uint32 crypt_get_free_form_padding(gn_uint32 size, gn_uint16 public_algorithm, gn_uint16 private_algorithm);
+gn_error crypt_map_TEA128_error(gn_uint16 error);
+gn_error gn_crypt_online_init(void);
+gn_uint32 crypt_get_key_size(gn_uint16 algorithm);
+gn_uint32 crypt_get_private_key_size(gn_uint16 algorithm);
+gn_uint32 crypt_get_decrypted_size(const void *data, gn_uint32 size, gn_uint16 algorithm);
+gn_uint32 crypt_get_decrypted_envelope_size(const gn_uint8 *envelope);
+gn_error crypt_get_envelope_header(const void *envelope, gn_envelope_header *header);
+gn_error crypt_store_envelope_header(gn_envelope_header *header, void *envelope);
+gn_uint32 crypt_get_encrypted_size(gn_uint32 size, gn_uint16 algorithm);
+
 #endif
