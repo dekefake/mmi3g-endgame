@@ -703,3 +703,4 @@ v_08227bd8 src/mme-becker/mpega_tables.c .rodata=081f62b8 .data=08227bd8 -gcc=2.
 080a7280 src/wmadec/part2/format_equal.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a7640 src/wmadec/part2/dct_iv.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a72e0 src/wmadec/part2/fft4_dct.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809e980 src/wmadec/part2/lossless_residue_mono.c -gcc=2.95 -qnx -O2 -fno-delayed-branch

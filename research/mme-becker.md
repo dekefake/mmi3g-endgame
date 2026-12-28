@@ -202,8 +202,6 @@ Parked, closest first (halfwords that differ, what differs, what was ruled out):
   `size`, inline helpers and `do while (0)` ruled out.
 - `drcDecode` 40: two register ties (r11/r12 in the inlined sample read, r2/r6 in the inlined scaling). All local scopes and
   the parameter forms of the inlines tried; `drcLookaheadInit` matches with the same inlines.
-- `prvDecodeSubFrameChannelResidueMono_Unified_MLLM_Or_PLLM` 72: the start index of the last loop (`seekPoint == 1 ? 1 : 0`) gets an
-  extra `exts.w` from a `short` inline; an `int` one becomes `movt`. The store in that loop is duplicated in both arms.
 - `prvGetNextMaskRunDEC` 77: in case 0 the 0xe4 of `&state->stream` sits in its own register and is added to a copy of
   `state`; ours loads it into the result register. Inline getters and local pointers ruled out.
 - `prvEntropyDecodeChannelXform` 75: in case 0 the first store is `state->groups[i].count = 0` through `@(r0,r2)`, then the group pointer is
