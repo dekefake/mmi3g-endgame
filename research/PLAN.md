@@ -23,10 +23,9 @@ source. Links with ld 2.16.1. Harman's code is GCC 3.4.4 `-Os -fdelayed-branch -
 
 ## mme-becker
 
-All code is built from source, Gracenote's library (`src/gracenote`) and the WMA decoder and ASF parser (`src/wmadec`) included. Open:
-`auGetPCM` of the WMA decoder. Code that loads, builds or holds keys, client IDs or licences stays in asm for good
-(`research/mme-becker.md`). Links with ld 2.15 `-E`. MME code is QNX GCC 2.95 `-O1 -fno-function-cse
--fno-delayed-branch`; each cobjects line carries its data section addresses.
+All code is built from source, Gracenote's library (`src/gracenote`) and the WMA decoder and ASF parser (`src/wmadec`) included. Code
+that loads, builds or holds keys, client IDs or licences stays in asm for good (`research/mme-becker.md`). Links with ld 2.15 `-E`. MME
+code is QNX GCC 2.95 `-O1 -fno-function-cse -fno-delayed-branch`; each cobjects line carries its data section addresses.
 
 ## io-media-nvidia
 

@@ -16832,3 +16832,7 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **A field address that is reduced in a loop only in ours**: an instruction count in `loop.c` decides it. `do { left--; bit = 1 << left; } while (0);` around the first statements of the body changes it.
 - **Only registers differ and the block structure matches**: hill-climb over scopes, shared counters, statement order and operand order, keeping the best few (`prvFFT4DCT`). What it finds has odd
   types and forms: reset each one to the plain form afterwards and keep those that still match.
+- **A variable and its shift temporary with swapped registers, the variable short of references**: it is an earlier variable reused. Look at what else lives in the wanted register. The clamped sample
+  count of `auGetPCM` also holds `adjustedSize >> 1` later. A value compared unsigned once and signed afterwards is two variables: the unsigned one is copied into an `int` by the first clamp.
+- **`mov #0,r1` right before a store, in the arm where a register was just tested to be 0**: cse stores the tested register for every zero set in that arm. The zero is a variable initialised at the top of
+  the function (`unsigned short empty = 0;`) and used only there; local-alloc moves its load next to the use.

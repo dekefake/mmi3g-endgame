@@ -105,3 +105,95 @@ void auPreGetPCM(struct Decoder *decoder, unsigned short *count, unsigned short 
         prvCountAlignedPCM(decoder, count, 1, 0, flags);
     }
 }
+
+int auGetPCM(struct Decoder *decoder, unsigned short *count, unsigned char **out, unsigned int bytes, int flags)
+{
+    int result = 0;
+    unsigned int room = bytes / decoder->sampleBytes / decoder->channels;
+    unsigned short ready;
+    short *counts;
+    short i;
+    unsigned short empty = 0;
+
+    if (decoder == NULL) {
+        result = WMA_E_INVALIDARG;
+        goto exit;
+    }
+    counts = decoder->channelOrder;
+    ready = *count;
+    if (decoder->lossless == 1) {
+        prvCountAlignedPCM(decoder, &ready, 0, 0, flags);
+        if (*count < ready)
+            ready = *count = *count & ~15;
+    }
+    for (i = 0; i < decoder->channels; i++) {
+        struct Channel *channel = &decoder->channel[i];
+
+        channel->samplesReady = ready;
+    }
+    if (decoder->lossless == 0) {
+        unsigned short samples = decoder->outputWrite - decoder->outputRead;
+        int size;
+        int amount;
+
+        amount = room > ready ? ready : room;
+        if (amount > 0x7fff)
+            amount = 0x7fff;
+        if (amount > samples)
+            amount = samples;
+        size = decoder->doubleTransform ? decoder->frameSamples << decoder->transformShift : decoder->frameSamples;
+        samples = amount;
+        if (samples == 0) {
+            *count = empty;
+        } else {
+            void *destination = *out;
+
+            for (i = 0; i < decoder->channels; i++) {
+                struct Channel *channel = &decoder->channel[i];
+
+                channel->samples = decoder->overlap + size * 3 / 2 * i + (size >> 1) - (decoder->adjustedSize >> 1)
+                    + decoder->outputRead;
+            }
+            result = decoder->reconSample(decoder, destination, samples);
+            if (result < 0)
+                goto exit;
+            decoder->outputRead += samples;
+            *count = samples;
+            if (decoder->outputRead >= decoder->adjustedSize) {
+                amount = decoder->adjustedSize >> 1;
+                decoder->outputRead -= decoder->adjustedSize;
+                decoder->outputWrite -= decoder->adjustedSize;
+                if (decoder->outputRead < 0 || decoder->outputRead >= decoder->adjustedSize / 2) {
+                    result = WMA_E_FAIL;
+                    goto exit;
+                }
+                for (i = 0; i < decoder->channels; i++) {
+                    float *buffer = decoder->overlap + size * 3 / 2 * i + (size >> 1) - amount;
+
+                    memcpy(buffer + decoder->outputRead, buffer + decoder->adjustedSize + decoder->outputRead,
+                           (amount - decoder->outputRead) * sizeof(float));
+                }
+            }
+        }
+    } else {
+        room &= ~15;
+        for (i = 0; i < decoder->channels; i++) {
+            struct Channel *channel = &decoder->channel[i];
+            unsigned int limit = room;
+
+            if (limit > channel->samplesReady)
+                limit = channel->samplesReady;
+            counts[i] = limit > 0x7fff ? 0x7fff : limit;
+        }
+        result = auReconstructPureLLM(decoder, out, counts, 0);
+        if (result < 0)
+            goto exit;
+        *count = counts[0];
+        for (i = 0; i < decoder->channels; i++)
+            ;
+    }
+    if (decoder->playerMode == 3)
+        decoder->playerMode = 1;
+exit:
+    return result;
+}

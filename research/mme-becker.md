@@ -175,15 +175,7 @@ In C in `src/gracenote/part2` (`db/` is the local database), next to `src/gnenco
 
 Converted from the firmware into `src/wmadec/part2`, all `-gcc=2.95 -qnx -O2 -fno-delayed-branch`, functions aligned to
 32 bytes, `float` arguments in `fr5`, `fr4`. The constant tables stay in the firmware's data. No key or DRM code was
-found in this range.
-
-Parked (halfwords that differ, what differs, what was ruled out):
-
-- `auGetPCM` 144: the RTL is right, a register priority is not. `half` (`adjustedSize >> 1`, used for `- half` in the `memcpy` loop) must
-  get `r11` and its shift temporary (used for `half - outputRead`) the stack; ours swaps them (priority 146 against 556, `half` needs 6
-  references instead of 3). Five nested `do {} while (0)` around `buffer -= half` give every register but leave loop notes that hold
-  the scheduler (28 left). `ready = 0; *count = ready;` gives the separate zero. Ruled out: `-gcc=nto2.95`, `-fno-gcse`, a second copy of `half`,
-  inline helpers for the buffer address or the copy, `const`, `half` shared with the first channel loop, types of `samples`.
+found in this range. Everything is C.
 
 ## Libraries
 
