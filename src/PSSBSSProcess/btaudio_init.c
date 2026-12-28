@@ -1,5 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btaudio.h"
+#include "avdt.h"
+
+int bt_l2PsmRegister(struct avdt_psm *p) __asm__("FUN_08227918");
 
 void *btaudio_ctx __asm__("d_083b708c") = 0;
 
@@ -34,7 +37,8 @@ int btaudio_init(void *ctx)
             ret = 5;
         else
             btaudio_sbcReady = r;
-    }
+    } else
+        bt_l2PsmRegister(&avdt.psm);        /* bt_l2init has cleared the PSM table, sbc_init registers PSM 25 only once */
     if (ret != 0)
         return ret;
     if (StarRec_PAL_Audio_InitImplementation(&btaudio_pal, 0) != 0 || StarRec_StrCodecMgrInit(&btaudio_codecMgr, btaudio_codecs) != 0)
