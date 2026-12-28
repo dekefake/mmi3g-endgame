@@ -3255,7 +3255,7 @@ Differences are the number of instructions of the best draft that differ.
   firmware keeps the position in `r13`/`r11` and both fixed y values in `r12`/`r8`, and spills the entry pointer and both bit
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
-- Swept without a match over `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `09287888`, `092b0fe4`,
+- Swept without a match over `08ca1bf8`, `08d57f54`, `08ec6590`, `09287888`, `092b0fe4`,
   `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
 - `08d57f54` (plots a `CGManeuverTile`): 7 lines, one thing. For the slip roads the firmware loads `m_streets` and `m_nodes` for the end
@@ -3576,10 +3576,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 - `08ed7204` (`CKdvMetaArray::add`): `r11`-`r13` rotate and the original loads the twid before the member offset. Ruled out: declaration
   orders, all flag sets.
-- `08ed3e6c` (`addWay`): level and distance compete for `r13` (5 lines in pure C, 157/157 insns, with `distance = NO_DISTANCE` before `level = levelOf(info)` and `int length = segmentDistance(...); distance = length;`, which puts `level` in `r13` and `distance` in `@(4,r14)`, leaving only `distance = NO_DISTANCE` at `42..44` instead of `74..7a`). Ruled out: declaration orders, inline level helpers, spellings of `kind > 4`, pure callees, `-fschedule-insns`, `-fno-defer-pop`, `-gcc=3.3`, `unsigned`/`unsigned char` types. The early exits
-  are settled: `if (sort && sort->m_isInitialized) { if (!info) return 0; if (access == 1) { ...; return count; } } return 0;`. What is left is the
-  priority in global: distance 10/128 (5 references), level 14/186 (7); distance needs one reference less or 18 more insns while both live. Setting
-  distance ahead of the level gives `r13` to the level but moves its constant. Ruled out besides: a separate `length`, all inline forms of the two tests.
 - `08f477fc` (`xacCheckVia`): a via point is accepted when the detour through the place stays inside the limit, distances shifted left by 10, all
   comparisons unsigned. The original spills the radius, the end point and both distances and keeps the last sum in `r11`/`r12`. Ruled out: orders of
   the sum, inline helpers, min/max forms, all flag sets.
