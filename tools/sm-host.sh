@@ -12,3 +12,4 @@ javac -nowarn -cp "$classes" -d "$out" $(find "$root/tools/sm-host" -name '*.jav
 java -Xverify:none -cp "$out:$classes:$root/out/lsd/lib.jar" de.audi.tghu.smi.SmTest "$@"
 java -Xverify:none -cp "$out:$classes:$root/out/lsd/lib.jar" de.audi.tghu.smi.CombiTest
 java -Xverify:none -cp "$out:$classes:$root/out/lsd/lib.jar" de.audi.tghu.settings.app.GpsTimeTest
+java -Xverify:none -cp "$out:$classes:$root/out/lsd/lib.jar" de.audi.tghu.combi.app.LatinTextTest

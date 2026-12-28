@@ -2041,8 +2041,8 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 - Text (getter 0x9203f0e): length byte, cell id, highlight, string; every request trims to 45 (`ddTrimString`).
   Cells: 1 status line complete, 3 status line center, 4 phone field strength, 5 title (wide LIST layout) or 14
   (small status-line layout), 6-9 list lines 1-4, 10 street, 11 distance to maneuver, 12 distance to destination,
-  13 ETA. `ddEncodeText` maps code points 0..0x233 through the u16 table `d_096989c8` into cluster codes; anything
-  above ends the string (0xfffe). The phone bars are UTF-8 private-use glyphs U+E000-U+E005 (`s_09698fb8`), so the
+  13 ETA. The strings go out as UTF-8. `ddEncodeText` is not part of it: it makes sort keys (u16 table `d_096989c8`, code points
+  0..0x233, anything above ends the key with 0xfffe), which the DAB station sort uses too. The phone bars are UTF-8 private-use glyphs U+E000-U+E005 (`s_09698fb8`), so the
   cluster font carries icons in the PUA.
 - Cursor (0x9203f36): line 1-4 (0 hidden), bit 0 up arrow, bit 1 down arrow. Distance bar (0x9203ee6): percent ×
   255 / 100 as one byte; -1 sends the remove message (0x9203efa). Style 1 telephone, 2 radio, 3 address book, 4 car,

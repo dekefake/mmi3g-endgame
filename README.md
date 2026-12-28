@@ -44,7 +44,8 @@ Android Auto, Bluetooth audio and more for the Audi MMI 3G.
 | **Display off shortcut** | ✅ | ✅ | Hold the top-left soft key for 0.8 s on any screen; hold it again or press any application key to wake the display. Also a "Display off" entry in the radio's band list in the cluster. |
 | **GPS time** | ✅ | ✅ | A third time source in SETUP > Time: the clock follows the GPS receiver, with a time zone and automatic summer time, as on the 3G+. |
 | **Volume pop-up** | ✅ | ✅ | The 3G+'s [volume pop-up](docs/images/volume-popup.png): turning the volume knob shows what is being adjusted and its level. A checkbox in SETUP MMI turns it off. |
-| **MMI 3G endgame page** | ✅ | ✅ | In SETUP MMI: version, project page and the volume pop-up switch. The High also has the switches for Android Auto, navigation maps and Bluetooth AAC. |
+| **Latin letters in the cluster** | ✅ | ✅ | For clusters that leave out Russian or Greek letters: writes them, and typographic quotes and dashes, in plain Latin letters. Off by default, a checkbox in SETUP MMI turns it on. |
+| **MMI 3G endgame page** | ✅ | ✅ | In SETUP MMI: version, project page and the switches for the volume pop-up and Latin letters in the cluster. The High also has the switches for Android Auto, navigation maps and Bluetooth AAC. |
 | **Unattended update** | ✅ | ✅ | No more waiting around to press OK; the update runs through and restarts by itself. |
 
 ✅ included, ❌ not included. The 3G Basic build has only run in the emulator.

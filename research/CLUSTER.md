@@ -30,7 +30,8 @@ the gateway without evidence.
 - Frames: 1 status line, 2 list, 3 route guidance. One is active; show and hide are answered by the cluster.
 - Text cells: 1 status line complete, 3 status line centre, 4 phone bars, 5 or 14 title, 6-9 list lines 1-4 (each
   with a highlight flag), 10 street, 11 distance to maneuver, 12 distance to destination, 13 ETA. Every request is
-  trimmed to 45 characters (`ddTrimString`); code points 0..0x233 go through a table, anything above ends the text.
+  trimmed to 45 characters (`ddTrimString`) and goes out as UTF-8; no character is filtered. `LatinText` (HMI, a switch in
+  SETUP MMI) writes Cyrillic, Greek and typographic punctuation in Latin letters first.
 - Symbols: private-use characters of the cluster font (U+E000...; `CombiSign` names 38, `CombiSignConverter` maps
   them per sign-set version).
 - Cursor: list line 1-4, up and down arrows. Style 1-6 (telephone, radio, address book, car, navi, media) on the
@@ -68,7 +69,8 @@ sign, text colour and font, still predefined elements). 0x390 and 0x394 are regi
 - What 0x94 (values 0-2, no visible effect) and 0x90 (always rejected, reason 0x19) do: see "Unknown opcodes on the
   car".
 - Which node owns the TP2.0 channel.
-- Character set of the cluster font beyond the table at `d_096989c8`.
+- Character set of the cluster font. The table at `d_096989c8` (`ddEncodeText`) is a sort order, also used for the DAB
+  station list, not the font. Early clusters leave out Russian letters (issue #27).
 
 ## Test on the car: own text and arrow
 
