@@ -68,8 +68,8 @@ libsupc++'s `pure.cc` (QNX GCC 3.3.5 `-O2 -fPIC`) and libgcc between `libecpp-ne
 
 The SH7785 PCI server (`usr/bin/pci-sh7785`, `PL_qnx_pci-sh7785`), GCC 3.4.4 `-m4a -O2 -fomit-frame-pointer`, behind
 the asm-first link (ld 2.16.1, `hashorder split`); QNX's static slog object (`slog-1.17-nopic.s`) is linked behind
-`libc.so.2`. Left in asm: `main`, `scan_device` and the message handler `0x08047a80`, whose C waits for the
-`movua.l` pattern (`research/pci-sh7785.md`).
+`libc.so.2`. Left in asm: `scan_device` and the message handler `0x08047a80`, whose C waits for the `movua.l`
+pattern (`research/pci-sh7785.md`).
 
 ## multicored
 

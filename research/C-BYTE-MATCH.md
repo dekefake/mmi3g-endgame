@@ -15899,3 +15899,15 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   down (`__asm__("" : : "r"(kind))` if no source form is found) turns it round. Fields of a local struct written directly, not through an inline helper's pointer,
   let a parameter's stack load pass their stores (`CTmcLocationDecoder::getLocation`, 11 to 0).
 - **Integer vs `void *` cookie parameter controls `REG_POINTER` in `sched2` alias analysis**: a `void *context` parameter gives its copied register `REG_POINTER` (`/f`), letting `init_alias_analysis` prove loads through it cannot alias stack stores (e.g. `CGnTraceScope` fields) and shifting `sched2` tie-breaks; typing the parameter as `unsigned` (as in Hydra's `UInt32` loader cookie) drops `REG_POINTER`, adds the memory dependence, and preserves store order (`MMI3GApplication` `COrionIndexLoader::load` `08cdf848`, `COrionContainerLoader::load` `08cdf968`).
+- **Every jump spelling has its own branch prediction** (`predict.def`): `goto` 70 %, `return -1` 96 %, `return <constant>` 95 %, `return;` 90 %, `continue` 56 %,
+  falling through none. They set the block frequencies, and with them the allocation order, the duplicated blocks and the block order of the whole function. In a function
+  with everything inlined, try each at every exit before touching registers: `goto fail` to `return -1` moved 180 instructions, a `continue` after a `switch` 120,
+  `if (verbose) { for (...) ...; return 0; } return 0;` 60, `continue;` instead of `;` in an empty loop body 19 (pci-sh7785 `main`).
+- **Compare branch targets too**: an opcode compare that masks displacements hides a `break` that should be `return -1`. Map the target of each firmware branch through
+  the alignment and list those that land elsewhere.
+- **Reload registers off by a phase from one point on** (`r2 r6 r2 r6` against `r7 r2 r6 r2`): the round robin runs in insn order before the blocks are reordered. Look
+  for a block that sits at another place in the `.greg` stream than the final code shows, not at the first instruction that differs.
+- **Two spilled values with exchanged stack slots**: gcse numbers its registers in hash table order, and the table has a quarter as many buckets as the function has insns. A
+  few insns more shift the order. Locals initialised at their declaration (`int func = 0`) count there and leave no code. Empty `asm`s at the end of the function show
+  whether the count is the cause.
+- A call through r1 where ours loads the address into r0 returns `void`: the result register draws the address into r0.
