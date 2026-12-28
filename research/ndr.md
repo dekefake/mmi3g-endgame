@@ -28,7 +28,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
   `movt`/`or`/`tst` without the `extu.b` a C++ `bool` adds.
 - `.ctors` (32 entries) and `.dtors` (30) are link sections: every static constructor and destructor is in the
   Harman objects.
-- The original is one object per file, unit-at-a-time, `-ffunction-sections`, linked with `--gc-sections`. Every function is in source.
+- The original is one object per file, unit-at-a-time (`mcdebug.c`: `-fno-unit-at-a-time`), `-ffunction-sections`, linked with `--gc-sections`. Every function is in source.
   A `unit` line in `layout/ndr.cobjects` links a source as one object (`tools/wholeunit.py`: function order, vtables, strings, static
   constructors and variables all come from the source); a `split` line still links each `FUN_` as its own object
   (`splitfuncs.py --lits`, strings bound to the firmware copy by `tools/litresolve.py`). Constructors, destructors, vtables and
@@ -369,7 +369,7 @@ libecpp-ne (no exceptions, no RTTI). `make ndr hnav` links firmware asm with the
 
 ## From the asm-first link to a normal one
 
-10 of the 105 sources are still `split`; the rest link as whole objects. A normal link needs those 10, then the objects in the
+9 of the 104 sources are still `split`; the rest link as whole objects. A normal link needs those 9, then the objects in the
 original's order with `--gc-sections` in place of `ndr.link`'s addresses.
 
 - `CIOSRoot.cc` and `dumpIds.cc` are one file (strings, order), but `sortList` (0x8048ef8) matches only with the second cse pass and
@@ -377,8 +377,11 @@ original's order with `--gc-sections` in place of `ndr.link`'s addresses.
 - `CResMgr.cc` and `CResMgr_sendReadReply.cc` are one file: `sendReadReply` has three registers rotated (count, ocb, result) under the
   file's flags. About 1000 shapes tried.
 - `CIFFDataBlock.cc`: only `~CIFFDataBlock` (0x807a03c) is not where GCC puts it; 2340 function orders tried.
-- `GyroKalman.cc`, `GyroBiasKalman.cc`, `mcdebug.c`: every function matches, the function order (so the strings too) is not found yet.
-  `mcdebug.c` also needs `mcdebug_log.c` back in it.
+- `GyroKalman.cc`: functions and strings are in the right order once `UpdateBias` calls `MeasureBias` itself (now a pinned pointer, so
+  the call graph lacks the edge); the direct call takes another register than r6 (7 halfwords, 320 shapes tried). The gap behind `Save`
+  is zeros where `wholeunit.py` writes a `nop` (it pads a function behind a thunk, which Harman's own units need).
+- `GyroBiasKalman.cc`: every function matches, the order is not found. `CKalman<5>::Measure` has to come out before `Check`, so a
+  call is missing in the source; `cc1plus -dU` crashes on this file.
 - `UbxMessage.cc`, `GpsNormalizer.cc`, `GpsNormalizer_navTimeutc.cc`: the inline message classes (`Ubx*`) are emitted in more than one
   object, so their classes have to go into a header first.
-- `CDrAdapter.cc` holds more than one original file (several vtable groups in `.rodata`); not cut yet.
+- `CDrAdapter.cc`: its strings and vtables do not form one block of `.rodata`, so the file boundaries are likely wrong; not looked into.
