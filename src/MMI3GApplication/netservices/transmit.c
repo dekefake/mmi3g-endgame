@@ -18,6 +18,11 @@ extern List transmitInput __asm__("d_09da5320");
 extern byte transmitStarted __asm__("d_09da532c");
 extern word transmitEvents __asm__("d_09da9e80");
 
+static __inline__ void wordRead(word *value, const byte *input)
+{
+    *value = (input[0] << 8) | input[1];
+}
+
 Buffer *transmitAllocate(word size, byte type)
 {
     word headroom = type == 1 ? 10 : 0;
@@ -76,4 +81,94 @@ void transmitReceived(Buffer *buffer)
         listAppendLocked(&transmitInput, buffer);
         transmitSetEvent(9);
     }
+}
+
+void transmitService(void)
+{
+    word events;
+    Buffer *buffer;
+    int more;
+
+    lockEnter(1);
+    events = transmitEvents;
+    transmitEvents = 0;
+    lockLeave(1);
+    if (transmitStarted == 0) {
+        transmitStarted = 1;
+        transmitCallbacks->start();
+    }
+    if (events & 1) {
+        int count = transmitCallbacks->batch;
+
+        while (count--) {
+            buffer = listTakeFirstLocked(&transmitInput);
+            if (buffer != 0) {
+                Message *message = &buffer->message;
+                byte *input;
+                byte *data;
+                word length;
+
+                buffer->type &= ~15;
+                input = bufferData(buffer) + 5;
+                message->type = *input++;
+                message->m_9 = *input;
+                input = buffer->data + 2;
+                data = input + *input;
+                input = data + 1;
+                wordRead(&length, input);
+                message->length = length;
+                input = data + 3;
+                message->data = input;
+                buffer->data = input;
+                buffer->dataLength = length;
+                transmitCallbacks->received(buffer);
+                transmitSetEvent(128);
+            } else {
+                count = 0;
+            }
+        }
+        if (transmitInput.count != 0)
+            transmitSetEvent(1);
+    }
+    if ((events & 8) && transmitQueue.finished == 0 && transmitQueue.list.count != 0) {
+        int idle;
+
+        lockEnter(2);
+        idle = transmitState.current == 0;
+        lockLeave(2);
+        if (idle) {
+            buffer = listTakeFirstLocked(&transmitQueue.list);
+            if (buffer != 0) {
+                word length = bufferTailLength(buffer);
+                byte *tail = length != 0 ? buffer->tail : 0;
+
+                transmitState.current = buffer;
+                if (!transmitState.send(buffer, tail, length))
+                    transmitState.current = 0;
+            }
+        }
+    }
+    if (events & 64) {
+        buffer = transmitQueue.finished;
+        transmitQueue.finished = 0;
+        if (buffer != 0) {
+            int (*sent)(Buffer *buffer, int event);
+
+            sent = buffer->sent;
+            if (sent == 0) {
+                bufferRelease(buffer);
+            } else {
+                bufferSkipData(buffer);
+                if (sent(buffer, 16) == 1)
+                    transmitSend(buffer, sent);
+            }
+        }
+        if (transmitQueue.list.count != 0 && transmitState.current == 0)
+            transmitSetEvent(8);
+    }
+    lockEnter(1);
+    more = transmitEvents != 0;
+    lockLeave(1);
+    if (more)
+        serviceRequest(1);
 }
