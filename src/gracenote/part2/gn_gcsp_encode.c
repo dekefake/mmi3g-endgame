@@ -1,9 +1,7 @@
 /* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
 #include "gn_gcsp.h"
 #include "gn_compress.h"
-
-gn_error_t gn_encrypt(const gn_char_t *type, const gn_char_t *key, const void *data, gn_uint32_t size, gn_char_t **out,
-                      gn_uint32_t *out_size);
+#include "gn_crypt.h"
 
 gn_error_t gn_gcsp_encode_request(const gn_gcsp_http_headers_t *headers, gn_char_t **rendered, const void *data,
                                   gn_uint32_t size, gn_char_t **out, gn_uint32_t *out_size)

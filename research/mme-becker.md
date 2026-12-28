@@ -155,11 +155,15 @@ In C in `src/gracenote/part2` (`db/` is the local database), next to `src/gnenco
 - Kept in asm on purpose, not to be decompiled: whatever loads, stores, builds or fetches keys, client IDs or licences.
   `load_record_key*`, `load_key_byte`, `load_key_area_*`, `gen_mid2`, `gn_get_client_id`, `gnsys_get_cid_tag`,
   `gn_set_client_id_file_name`, `crypt_init_record_encrypt`, `crypt_encrypt_record`, `crypt_get_record_encrypted_size`,
-  `convert_toc_from_storage`, `gn_crypt2_*`, `gn_crypt3_*` and `gn_crypt4_*` (except the `*_size` functions), `generate_iv`,
-  `gn_encrypt`, `gn_decrypt`, `gn_ofb_tea`, `gnmltc_decrypt_key`, `gnmltc_encrypt_key`, `gnmltc_genkey`, `gen_random`,
+  `convert_toc_from_storage`, `gn_crypt2_encrypt_prim`, `gn_crypt2_decrypt_prim`, `gn_crypt2_genkeyhash`, `gn_crypt4_encrypt` and
+  `gn_crypt4_decrypt` (all five load a fixed key table), `gn_crypt2_genkey`, `gn_crypt2_import`, `gn_crypt2_getiv`,
+  `gn_crypt2_getopaque`, `gn_crypt2_gethash` and `gn_crypt3_genkey` (they make a key or take one apart), `gn_crypt3_test` (holds a
+  constant of unknown purpose), `generate_iv`, `gn_ofb_tea`, `gnmltc_decrypt_key`, `gnmltc_encrypt_key`, `gnmltc_genkey`, `gen_random`,
   `gn_GCSP_generate_client_keys`, `gn_GCSP_load_keys`, `gn_GCSP_store_keys`, `gn_GCSP_convert_XML`,
   `gn_GCSP_load_validation`, `gn_GCSP_store_validation`, and the two statics of the key exchange (0814de60, 0814e320).
   The key tables in `.rodata` and `.data` stay with them.
+- `-extstr=<symbol>` on a cobjects line drops the file's own `""` and uses `<symbol>` instead (`tools/extstr.py`): for a function whose object
+  shares the empty string with functions still in asm between them (`gn_crypt2_test`). The file that owns the string exports `s_<address>`.
 - The TOC storage object (08153fe0-081549e0) is `-gcc=nto2.95`: its leaves need no `-leaf=` there, and `convert_toc_for_storage` matches
   only there (about 60,000 source variants on `-gcc=2.95` stayed one store off or worse). Try `nto2.95` on any object here that has `-leaf=` entries or a function where only registers differ.
 
