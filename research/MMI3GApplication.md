@@ -3588,10 +3588,12 @@ Differences are the number of instructions of the best draft that differ.
 
 - `08d65468` (`CTmcMessageStore::collect`) needs `-fno-loop-optimize`: its loop exits stay inside the loops. The other
   functions of the class need the loop pass, so it has its own file.
-- Parked `08d5d734` (`CGXvpParser::parsePaths`, the path decoder of the vector pictures): the frame is 80 bytes, ours 100. The
-  firmware keeps the position in `r13`/`r11` and both fixed y values in `r12`/`r8`, and spills the entry pointer and both bit
-  widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
-  points, coordinates per case or per function, `-fno-web`.
+- Parked `08d5d734` (`CGXvpParser::parsePaths`, the path decoder of the vector pictures, operations 0 to 6: end, move, line, quad,
+  cubic, smooth quad, smooth cubic): 35 lines, all of them `r11` and `r12` swapped between `y` and the first fixed y value. Settled:
+  points as temporaries of a class with constructor and destructor (without a destructor their slots are not shared), fixed values
+  as `int`s of the whole function with plain `<< 12` (an inline conversion splits them per case), block-local sums in move and line.
+  `y` needs a higher allocation priority than the fixed value (0.542 against 0.561). Building the last point first gives the right
+  registers but the wrong store order. Ruled out: order of the assignments in each case, `y += ...`, named points, `2 * y`.
 - Swept without a match over `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
   `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
