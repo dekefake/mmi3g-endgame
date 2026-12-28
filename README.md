@@ -50,6 +50,13 @@ Android Auto, Bluetooth audio and more for the Audi MMI 3G.
 
 ✅ included, ❌ not included. The 3G Basic build has only run in the emulator.
 
+If the phone shows no PIN confirmation when pairing it as a media player, pair it as a hands-free telephone first.
+Bluetooth audio then connects too, and the hands-free connection can be turned off again.
+
+The deep dives live in `research/`: `ANDROID-AUTO.md` for Android Auto, `A2DP.md` for Bluetooth audio,
+`CLUSTER.md` for what the cluster can show, `NAV-MAPS.md` for the maps switch,
+`GPS-TIME.md` for the clock.
+
 ### Settings
 
 On the MMI 3G endgame page in SETUP MMI:
@@ -64,13 +71,6 @@ On the MMI 3G endgame page in SETUP MMI:
 
 "Restart MMI to apply" shows up on the page while a change waits for a restart. The project page has the link to this
 repository; the version and build are there on the High and on the endgame page itself on the Basic.
-
-If the phone shows no PIN confirmation when pairing it as a media player, pair it as a hands-free telephone first.
-Bluetooth audio then connects too, and the hands-free connection can be turned off again.
-
-The deep dives live in `research/`: `ANDROID-AUTO.md` for Android Auto, `A2DP.md` for Bluetooth audio,
-`CLUSTER.md` for what the cluster can show, `NAV-MAPS.md` for the maps switch,
-`GPS-TIME.md` for the clock.
 
 ## Android Auto
 
