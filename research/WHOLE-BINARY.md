@@ -418,7 +418,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
 - An empty literal in such a merge section: cc1 writes `""` behind a `.subsection -1`, so it and the literals after it
   in the same block come ahead of the object's other strings. The QNX linker (2.13's `bfd/merge.c`) shares `""` between
   objects but never points it into another string's tail; ld 2.15 does. Give `""` a merge section of its own with a
-  smaller alignment (`.rodata.str1.2`), declared first in the file (`src/if-test/build.sh`).
+  smaller alignment (`.rodata.str1.2`), declared first in the file (`src/if-test/build.py`).
 - A library can be linked twice from different builds (MMI3GApplication's zlib): check a library's external calls
   against the firmware words before linking them by name.
 - A helper source whose functions and strings sit inside another unit's run, with no duplicated literal at its
@@ -516,7 +516,7 @@ executable linked by the same SDK; compare the `crt*` locals of the next binary 
 FILE symbols under `/home/oscomp/cvs/` (HDDSpinDown, ircCtrl) are the QNX 6.3.2 SDK objects
 (`crt*.o`): the shared variants with `__pic__` and
 `__PIC__`, no `SHARED` symbol, a local `__dso_handle` and no `__set_fpscr` reference in crtbegin.
-`src/HDDSpinDown/build.sh` derives them from these sources with `sed` and `objcopy --strip-symbol SHARED`.
+`src/HDDSpinDown/build.py` derives them from these sources with `sed` and `objcopy --strip-symbol SHARED`.
 
 QNX libc's shared-library `slog.o` (6.3, `-O2 -fPIC`) is built from C (`$QNX_SLOG/slog.s`, section 3) and
 assembled with `--no-pad-sections`. `slog-nopic.s` is the same object from libc.a for executables
@@ -2311,7 +2311,7 @@ stub from the spec back to front (`tac layout/so/libc.so.2`). soshdr keeps the l
 A soshdr stub keeps the library's `.gnu.version_d`, so imports of its versioned names (libsocket's `getifaddrs`,
 `freeifaddrs`, `inet_ntoa_r`) get their `.gnu.version_r` entry without more. A sostub stub needs `--version-script`,
 and `.hidden _DYNAMIC` and `.hidden _GLOBAL_OFFSET_TABLE_` with a reference to each when the library keeps them local
-(libsocket), or ld exports them from the stub and they move ahead in `.dynstr` (`src/if-test/build.sh`).
+(libsocket), or ld exports them from the stub and they move ahead in `.dynstr` (`src/if-test/build.py`).
 With `--gc-sections` and `-ffunction-sections` objects, an import whose only references were removed stays in
 `.dynsym`, and a name can come before its first remaining reference in `.dynstr`. `gcname <name> <address> [n]`
 gives such a name a position (the address of the reference to sort it behind, `n`/1000 to order several there) and

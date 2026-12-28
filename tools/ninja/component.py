@@ -11,6 +11,7 @@ from openqnx import OpenQNX
 from pinned import Pinned
 from placed import Placed
 from runtime import ABS, CRT, Runtime
+from sss import SpeechLibrary
 
 ENVIRONMENT = ["ANT_1_6_5_SRC", "BINUTILS_2_13_2_1", "BINUTILS_2_15", "BINUTILS_2_16_1", "BINUTILS_2_17",
                "COMMONS_CODEC_1_3_SRC", "GCC_2_95_3", "GCC_2_95_3_QNX_NTO", "GCC_2_95_QNX_SRC", "GCC_3_3_5",
@@ -79,7 +80,7 @@ def python_tool(path):
     return found
 
 
-class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned):
+class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned, SpeechLibrary):
     gcc, ld = "3.4", "2.16.1"
     ABS, CRT = ABS, CRT
     cflags = staticmethod(cflags)
@@ -139,7 +140,9 @@ class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned):
 
     def fetch(self, folder, sources, tarball, sha256, *urls):
         paths = ["%s/%s" % (folder, source) for source in sources]
-        self.ninja.build("fetch", paths, dir=folder, tarball=tarball, sha256=sha256, urls=" ".join(urls))
+        new = [path for path in paths if path not in self.ninja.outputs]
+        if new:
+            self.ninja.build("fetch", new, dir=folder, tarball=tarball, sha256=sha256, urls=" ".join(urls))
         return paths
 
     def assemble(self, source, output, flags="", objcopy="", program="$objcopy", needs=()):

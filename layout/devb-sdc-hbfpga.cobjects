@@ -10,8 +10,8 @@
 08050340 src/devb-sdc-hbfpga/sdc_enumerate.c .rodata=08059464 .bss=0805cc18 -O2 -fno-regmove -fno-crossjumping -fno-unit-at-a-time -redefine-sym=sdc_ext=d_0805cccc
 08050a00 src/devb-sdc-hbfpga/attach.c .rodata=08059548 .bss=0805cc20 -O2 -fno-regmove -fno-crossjumping -fno-unit-at-a-time -redefine-sym=sdc_ext=d_0805cccc
 08051860 src/devb-sdc-hbfpga/sim.c .rodata=08059810 .bss=0805cc34 -O2 -fno-regmove -fno-crossjumping -fno-unit-at-a-time -redefine-sym=sdc_ext=d_0805cccc
-08052e00 src/devb-sdc-hbfpga/pcidma.c .rodata=08059a18 .data=0805bef4 .bss=0805cc38 -O2 -fpic -redefine-sym=_pcidma_setup_fpga=FUN_080540c0
-080537e0 src/devb-sdc-hbfpga/pcidma_fpga.c .rodata=08059be8 .data.rel.ro.local=0805b6c0 .data.rel.local=0805bf24 .bss=0805cc40 -O2 -fpic
+08052e00 src/devb-sdc-hbfpga/pcidma.c .rodata=08059a18 .data=0805bef4 .bss=0805cc38 -O2 -fpic
+080537e0 src/devb-sdc-hbfpga/pcidma_fpga.c .rodata=08059be8 .data.rel.ro.local=0805b6c0 .data=0805bf10 .data.rel.local=0805bf14 .bss=0805cc40 -O2 -fpic
 08054620 src/devb-sdc-hbfpga/pcidma_cpu.c .rodata=08059f00 .data.rel.ro=0805b780 -O2 -fpic
 08054860 src/deva-ctrl-hbfacb/pcidma_7751.c .rodata=0805a03c .data.rel.ro.local=0805b6e4 .data.rel.local=0805c264 -O2 -fpic
 08054d60 src/deva-ctrl-hbfacb/pcidma_7780.c .rodata=0805a0c0 .data.rel.ro.local=0805b718 .data.rel.local=0805c314 .bss=0805ccc4 -O2 -fpic

@@ -1,9 +1,52 @@
 #include <errno.h>
 #include <stdint.h>
+#include <stdio.h>
+#include <string.h>
 #include <time.h>
+#include <sys/mman.h>
+#include <hw/pci.h>
 #include "pcidma_priv.h"
-#include "pcidma_fpga.h"
+#include "fmod.h"
 
+#define CCR_LEN 0x00ffffff
+#define CCR_CTL 0xff000000
+#define CCR_ERROR(ccr) (((ccr) >> 24) & 1)
+#define CCR_OWN(ccr) (((ccr) >> 26) & 1)
+#define CCR_ENABLE(ccr) (((ccr) >> 30) & 1)
+#define SET_LEN(r, val) ((r)->ccr = ((r)->ccr & ~CCR_LEN) | ((val) & CCR_LEN))
+#define SET_CTL(r, val) ((r)->ccr = ((r)->ccr & ~CCR_CTL) | ((val) & CCR_CTL))
+
+typedef struct {
+    uint32_t ccr;
+    uint32_t wba;
+    uint32_t pca;
+    uint32_t nda;
+    uint32_t cda;
+    uint32_t ien;
+    uint32_t ist;
+    uint32_t mask;
+    uint32_t irq;
+    uint32_t pad[7];
+} chan_regs_t;
+
+typedef struct {
+    pcidma_chan_t hdr;
+    volatile chan_regs_t *regs;
+    volatile int done;
+    pcidma_next_t next;
+    void *arg;
+    const struct sigevent *event;
+    uint32_t ccr;
+    uint32_t pcioff;
+    uint32_t wboff;
+} chan_t;
+
+typedef struct __attribute__((packed)) {
+    struct pci_dev_info dev;
+    uint32_t rsvd[8];
+} fpga_info_t;
+
+static pcidma_chan_t *alloc(unsigned chan, unsigned opts);
 static void release(pcidma_chan_t *ch);
 static int check(pcidma_chan_t *ch, int flags, int set);
 static int start(pcidma_chan_t *ch, int flags, uint32_t src, uint32_t dst, uint32_t len, pcidma_next_t next,
@@ -15,7 +58,7 @@ static const struct sigevent *isr(void *area, int id);
 
 static const pcidma_ops_t ops;
 
-volatile uint32_t *_pcidma_fpga_regs = NULL;
+static volatile uint32_t *regs = NULL;
 
 #define CHAN(n)                                                                                                      \
     {                                                                                                                \
@@ -24,10 +67,16 @@ volatile uint32_t *_pcidma_fpga_regs = NULL;
         }                                                                                                            \
     }
 
-chan_t _pcidma_fpga_chans[16] = {
+static chan_t chans[16] = {
     CHAN(0), CHAN(1), CHAN(2),  CHAN(3),  CHAN(4),  CHAN(5),  CHAN(6),  CHAN(7),
     CHAN(8), CHAN(9), CHAN(10), CHAN(11), CHAN(12), CHAN(13), CHAN(14), CHAN(15),
 };
+
+static int pci_handle = -1;
+
+static char hwname[128];
+
+static pcidma_hw_t hw = { hwname, 0, alloc, NULL };
 
 static const pcidma_ops_t ops = { 1, release, check, start, reset, status, dump, isr, sizeof(chan_t) };
 
@@ -43,11 +92,11 @@ static __inline__ void program(chan_t *ch, uint32_t dst, uint32_t src, uint32_t 
     SET_CTL(r, ccr | 0x4000000);
 }
 
-pcidma_chan_t *_pcidma_fpga_alloc(unsigned chan, unsigned opts)
+static pcidma_chan_t *alloc(unsigned chan, unsigned opts)
 {
-    chan_t *ch = &_pcidma_fpga_chans[chan];
+    chan_t *ch = &chans[chan];
 
-    if (opts != 0 || chan >= (_pcidma_fpga_regs[2] & 31)) {
+    if (opts != 0 || chan >= (regs[2] & 31)) {
         errno = EINVAL;
         return NULL;
     }
@@ -239,4 +288,92 @@ static void dump(pcidma_chan_t *c)
     PCIDMA_LOG(_SLOG_ERROR, "         CCR=%s LENGTH=%x WBA=%x PCA=%x NDA=%x CDA=%x",
                _pcidma_format_bitfield(ccr, ccr_bits, ccrbuf, sizeof(ccrbuf)), len, wba, pca, nda, cda);
     PCIDMA_LOG(_SLOG_ERROR, "         INT #%d: %c%c%c", irq, ie ? 'E' : '-', st ? 'S' : '-', mask ? 'M' : '-');
+}
+
+static void *map_bar(unsigned flags, int vendor, int device, unsigned bar, uint32_t offset, uint32_t len,
+                     fpga_info_t *info)
+{
+    void *hdl;
+    void *p;
+
+    if (pci_handle < 0 && (pci_handle = pci_attach(0)) < 0) {
+        PCIDMA_LOG(_SLOG_ERROR, "[pcidma] pci_attach failed: %s", strerror(errno));
+        return NULL;
+    }
+    memset(info, 0, sizeof(*info));
+    info->dev.VendorId = vendor;
+    info->dev.DeviceId = device;
+    hdl = pci_attach_device(NULL, flags | PCI_INIT_ALL | PCI_INIT_ROM, 0, &info->dev);
+    if (hdl == NULL) {
+        PCIDMA_LOG(_SLOG_ERROR, "[pcidma] could not attach PCI device %04X:%04X: %s", info->dev.VendorId,
+                   info->dev.DeviceId, strerror(errno));
+        return NULL;
+    }
+    if (bar > 5 || ((volatile fpga_info_t *)info)->dev.BaseAddressSize[bar] == 0) {
+        PCIDMA_LOG(_SLOG_ERROR, "[pcidma] bar #%d %s", bar, bar > 5 ? "invalid" : "unmapped");
+        errno = EINVAL;
+        return NULL;
+    }
+    p = mmap_device_memory(0, len, PROT_READ | PROT_WRITE | PROT_NOCACHE, 0,
+                           ((volatile fpga_info_t *)info)->dev.CpuBaseAddress[bar] + offset);
+    if (p == MAP_FAILED) {
+        PCIDMA_LOG(_SLOG_ERROR, "[pcidma] mmap failed: %s", strerror(errno));
+        pci_detach_device(hdl);
+        return NULL;
+    }
+    return p;
+}
+
+static int init(int vendor, int device, int bar, uint32_t offset)
+{
+    char modver[80];
+    fpga_info_t info;
+    uint32_t rst;
+    int n;
+    int i;
+
+    if (regs != NULL)
+        return EBUSY;
+    regs = map_bar(PCI_MASTER_ENABLE | PCI_SEARCH_VENDEV | PCI_SHARE, vendor, device, bar, offset, 0x800, &info);
+    if (regs == NULL)
+        return errno;
+    if (bar != 0 || info.dev.BaseAddressSize[1] != 0) {
+        PCIDMA_LOG(_SLOG_ERROR, "[pcidma] unsupported configuration/FPGA");
+        return EINVAL;
+    }
+    if (fmod_check(&regs[3], fmod_KNOWN_VERSIONS, "PCIDMA_TEST_MODVER", modver, sizeof(modver)) == NULL)
+        return ENOTSUP;
+    n = regs[2] & 31;
+    if (n == 0 || n > 16) {
+        PCIDMA_LOG(_SLOG_ERROR, "[pcidma] unexpected #of channels (%d, FPGA %s)", n, modver);
+        return ENOTSUP;
+    }
+    for (i = 0; i < n; i++) {
+        chans[i].regs = (volatile chan_regs_t *)(regs + 0x100) + i;
+        chans[i].hdr.irq = chans[i].regs->irq;
+        chans[i].wboff = -info.dev.CpuBaseAddress[0];
+        chans[i].pcioff = -info.dev.CpuBmstrTranslation;
+    }
+    hw.nchan = n;
+    snprintf(hwname, sizeof(hwname), "H/B FPGA DMA Controller, %s", modver);
+    rst = regs[0];
+    if (rst & 1) {
+        regs[0] = rst & ~1;
+        if (regs[0] & 1) {
+            PCIDMA_LOG(_SLOG_ERROR, "[pcidma] RESET bit stuck");
+            return EIO;
+        }
+    }
+    PCIDMA_LOG(_SLOG_NOTICE, "[pcidma] FPGA (%d channels, %s) initialized; reset was %#x", n, modver, rst);
+    return 0;
+}
+
+const pcidma_hw_t *_pcidma_setup_fpga(int vendor, int device, int bar, uint32_t offset)
+{
+    int err;
+
+    if ((err = init(vendor, device, bar, offset)) == 0)
+        return &hw;
+    errno = err;
+    return NULL;
 }

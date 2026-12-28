@@ -1,6 +1,7 @@
 080419e0 src/dev-i2c-hbfpga/devctl.c .rodata=080470b4 .data=08049b50 .bss=08049d00 -O2 -fomit-frame-pointer -fno-regmove -redefine-sym=devctl_recv=FUN_08045fc0 -redefine-sym=devctl_send=FUN_08046340 -redefine-sym=devctl_sendrecv=FUN_080466e0
 080424a0 src/dev-i2c-hbfpga/bus_speed.c .rodata=08047220 -O2 -fomit-frame-pointer -fno-regmove -fno-unit-at-a-time
-08042760 src/dev-i2c-hbfpga/ctl.c .rodata=0804731c -O2 -fomit-frame-pointer -fno-regmove -fno-unit-at-a-time -redefine-sym=devctl_read_serial_cdrom=FUN_080425a0
+080425a0 src/dev-i2c-hbfpga/devctl_read_serial_cdrom.c .rodata=08047294 -O2 -fomit-frame-pointer -fno-regmove -fno-unit-at-a-time
+08042760 src/dev-i2c-hbfpga/ctl.c .rodata=0804731c -O2 -fomit-frame-pointer -fno-regmove -fno-unit-at-a-time
 080428e0 src/dev-i2c-hbfpga/hb_fpga.c .rodata=08047370 .bss=08049d04 -O2 -fomit-frame-pointer -fno-regmove -fno-unit-at-a-time
 08043a60 src/dev-i2c-hbfpga/dump_fpga.c .rodata=08047afc -O2 -fomit-frame-pointer -fno-regmove -fno-unit-at-a-time
 08043d60 src/dev-i2c-hbfpga/recv.c .rodata=08047ebc -O2 -fomit-frame-pointer -fno-regmove -fno-unit-at-a-time
