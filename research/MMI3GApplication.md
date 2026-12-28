@@ -2848,22 +2848,6 @@ Differences are the number of instructions of the best draft that differ.
 - `08cdc57c` addCode 22: the first four value bytes stay in r8 next to the 64-bit code in r9/r10; ours reuses r8. `08cdc840` findJoined
   119: `text` is spilled in the firmware and stays in r14 in ours.
 
-## Navigation device controller (0x8d70000-0x8d9ffff, `nav/CGNavDev*`)
-
-  Also ruled out: a single result variable with one exit.
-- Parked:
-  - `08d8da38` (`CGNavDevRTGetChildsCommand::processMessage`): 257 of 257, only the block order differs. The firmware puts the
-    `return 1` of the path without a machine between the notify return and the follow-up request, ours puts it last. Ruled
-    out: early return, both `else` positions, nested ifs, `goto`, `switch`, `do`, `while` and `for` with `break` or returns.
-
-## Orion database (0x8ce0000-0x8cf0000, `orion/`)
-
-- Parked:
-  - `08ce1688` (`COrionIndex::create`): matches but for one swap, the trace context in `r13` and the `index` reference in `r14`; ours
-    allocates them the other way round. Needs a reader object with a destructor (it then lives on the stack) whose
-    `read(T &)` forms the whole value from `data[0..7]`, moves the pointer, then stores. Ruled out: wrapping the index
-    pointer, `created` locals, a shared loop counter (needed anyway), counters from `m_amount`.
-
 ## XAC database (0x8cf0e00-0x8cf6100, `xac/`)
 
 ## Map graphics (0x8cf6300-0x8cfff00, `mapviewer/`)
@@ -3104,10 +3088,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   Draft `out/drafts/08ec6590.cc`. Also ruled out: bytes 9 and 10 as a packed unaligned short behind a char (shift code, 12 bytes more). Stepping pointers,
   inline helpers, `memset` and a zeroed pair for bytes 9 and 10 compute 10 from the table too.
   About 200 more forms of the three stores ruled out: pointers to byte 9, 10 or 11, pairs as a struct, `memset`, loops.
-- `08eaaa74` (`loadLocationTables`: loads the `.tlt` files of the database, uses the declarations of `nav/dbmTableLoading.cc`): 15 lines left, registers
-  only. The file loop is a `for` with `getNextFile` twice, the name parser zeroes its results behind null checks (`clrt; movt`). The reload
-  registers for the spilled callee address, that zero and the pass counter are `r0` in the original and `r1`, `r2`, `r2` in ours. Ruled out: loop
-  forms, a per-file inline, types of the results, all flag sets.
 - `08ecee14` (`updateCache`, uses `kdv/kdvWay.h`, flags of `kdvWayMove.cc` with memcpy built in): 24 lines left, all order inside four of the
   `info->x -= scale(other->x, part, length)` lines (kind10, oneWay, timeBlocked, kind16): the original loads the address of `scale` and `part` before `info->x`, ours
   after. Everything else matches with the sub-array skipping in an inline function taking `CKdvMetaArrayPos *position` and the length and duration read into

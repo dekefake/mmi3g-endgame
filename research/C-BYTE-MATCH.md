@@ -16489,3 +16489,11 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`mov.w #188,r0; mov.l @(r0,r1)` on a symbol, where ours loads `symbol + 188`**: the symbol is the start of one struct and neighbouring "variables" are its fields. SH splits an offset into
   a base of `offset & ~60` (124 for 176) and the rest, so `d_098749ac` with `@(44)` is offset 108 of the struct at `d_0987496c`, and `d_09874970` its field at 4. One declaration for all three also put
   `r9`/`r10` right (`initializeNobss`, 62 to 0).
+- **The block of another arm sits between two arms and nothing in the source puts it there** (`notify; return 1`, then the `return 1` of the outer `else`, then the request, then `return 0`): the last block has the
+  shared `return 0` behind the whole `if`/`else` as its only successor, and cfg cleanup moves a block without a fall-through predecessor down to its successor. Write it without its own `return`
+  and let the outer `else` return (`CGNavDevRTGetChildsCommand::processMessage`).
+- **`movt; and; tst` where the firmware branches twice for `a > 0 && b`**: `b` is a `bool`, not an `int`. With an `int` GCC evaluates both sides and combines them.
+- **The reload registers rotate from one call on, and that call's address is in `r0` in the firmware**: calls with a used result take their address in `r0`, void calls in `r1`. `r0` at two call sites of one
+  function means each loads its own address; ours shares one register that gcse made and spills it. A flag or pointer set to a constant ahead of an earlier join and tested before the first
+  call (`const char *file = 0; ...; if (!file) file = getNextFile(&directory);`) keeps gcse from sharing and leaves no code (`loadLocationTables`, 14 to 0). An inline helper for the loop's only call
+  shows first whether the sharing is the cause: the other differences vanish with it.
