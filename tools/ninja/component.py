@@ -21,7 +21,7 @@ COMPILERS = {"2.95": "GCC_2_95_3", "nto2.95": "GCC_2_95_3_QNX_NTO", "3.3": "GCC_
 RULES = {
     "cc": ("$xgcc $flags -Wp,-MMD,$out.d -S -o $out $in", {"depfile": "$out.d", "deps": "gcc"}),
     "as": ("$as $flags -o $out $in", {}),
-    "as_objcopy": ("$as $flags -o $out $in && $objcopy $edit $out", {}),
+    "as_objcopy": ("$as $flags -o $out $in && $edit $out", {}),
     "ar": ("rm -f $out && $ar rc $out $in", {}),
     "ld": ("$ld -EL -m shlelf_nto $flags -o $out $order", {}),
     "run": ("$command", {}),
@@ -35,6 +35,8 @@ HEADERS = {
     "none": "",
     "sdk": "-I$QNX_INCLUDE -D__QNX__ -D__QNXNTO__ -D__SH__ -D__LITTLEENDIAN__ -D__unix__ -D__ELF__",
     "c": "-nostdinc -D__LANGUAGE_C -D_LANGUAGE_C {}-I$QNX_INCLUDE " + DEFINES,
+    "pal": "-nostdinc -I$QNX_INCLUDE -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix "
+           "-D__LITTLEENDIAN__ -D__SH__",
     "c++": "-nostdinc -nostdinc++ {}-I$QNX_INCLUDE/cpp/c -I$QNX_INCLUDE/cpp -I$QNX_INCLUDE " + DEFINES,
 }
 
@@ -89,6 +91,9 @@ class Component(Runtime, Harman, Placed):
     def stem(self, path, folder=None):
         return os.path.splitext(os.path.relpath(path, folder or self.folder))[0]
 
+    def files(self, *folders):
+        return sorted(path for folder in folders for path in glob(folder + "/**", recursive=True) if os.path.isfile(path))
+
     def words(self, path):
         return [line.split() for line in open(path) if line.strip() and not line.startswith("#")]
 
@@ -127,9 +132,9 @@ class Component(Runtime, Harman, Placed):
         self.ninja.build("fetch", paths, dir=folder, tarball=tarball, sha256=sha256, urls=" ".join(urls))
         return paths
 
-    def assemble(self, source, output, flags="", objcopy=""):
+    def assemble(self, source, output, flags="", objcopy="", program="$objcopy", needs=()):
         if objcopy:
-            return self.edge("as_objcopy", output, [source], flags=flags, edit=objcopy)
+            return self.edge("as_objcopy", output, [source], needs, flags=flags, edit="%s %s" % (program, objcopy))
         return self.edge("as", output, [source], flags=flags)
 
     def compile(self, source, output, flags, gcc=None, cpu="-m4", headers="c", includes="", extra=""):
@@ -141,12 +146,13 @@ class Component(Runtime, Harman, Placed):
             flags += " " + extra
         return self.edge("cc", output, [source], order_only=self.headers, xgcc=xgcc(gcc or self.gcc), flags=flags)
 
-    def cc(self, source, flags, isa="", output=None, asflags="", objcopy="", edit="", needs=(), **how):
+    def cc(self, source, flags, isa="", output=None, asflags="", objcopy="", edit="", needs=(), program="$objcopy", names=(), **how):
         name = output or os.path.splitext(os.path.basename(source))[0]
         asm = self.compile(source, name + (".cc.s" if edit else ".s"), flags, **how)
         if edit:
             asm = self.run(name + ".s", edit, asm, needs=needs)
-        return self.assemble(asm, name + ".o", " ".join(filter(None, ["--isa=" + isa if isa else "", asflags])), objcopy)
+        return self.assemble(asm, name + ".o", " ".join(filter(None, ["--isa=" + isa if isa else "", asflags])), objcopy,
+                             program, names)
 
     def regroup(self, order, asms, isa, flags=""):
         count = sum(line.split()[:1] == ["object"] for line in open(order))
