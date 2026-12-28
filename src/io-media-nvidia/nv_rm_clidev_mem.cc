@@ -70,7 +70,7 @@ extern nv_clidev *nv_clidevs __asm__("d_08382248");
 void nv_map_unmap(nv_map *m) __asm__("FUN_0815cc60");
 int nv_rm_free_client(nv_clidev *c, int id) __asm__("FUN_0815ccc0");
 nv_map *nv_map_add(nv_clidev *c, nv_map **l, int region, void *p, unsigned int len, int u, int h, int id) __asm__("FUN_0815ca00");
-nv_map *nv_map_region(nv_clidev *c, nv_map **l, int region, unsigned int len, unsigned long long off, int f, int h, int id) __asm__("FUN_0815c120");
+nv_map *nv_map_region(nv_clidev *c, nv_map **l, int region, unsigned long long off, unsigned int len, int f, int h, int id) __asm__("FUN_0815c120");
 
 void nv_map_remove(nv_map **list, nv_map *m) __asm__("FUN_0815c280");
 void nv_map_remove(nv_map **list, nv_map *m)
@@ -122,7 +122,7 @@ int nv_map_fb(nv_clidev *c, unsigned long long *out, unsigned long long off, uns
         pthread_mutex_unlock(nv_map_mutex);
     } else {
         pthread_mutex_lock(nv_map_mutex);
-        nv_map *m = nv_map_region(c, &c->maps, 13, size, base, 0, handle, 0);
+        nv_map *m = nv_map_region(c, &c->maps, 13, base, size, 0, handle, 0);
         pthread_mutex_unlock(nv_map_mutex);
         if (!m)
             return 1;
@@ -150,7 +150,7 @@ int nv_map_reg(nv_clidev *c, unsigned long long *out, unsigned long long off, un
         pthread_mutex_unlock(nv_map_mutex);
     } else {
         pthread_mutex_lock(nv_map_mutex);
-        nv_map *m = nv_map_region(c, &c->maps, 12, size, base, 0, handle, 0);
+        nv_map *m = nv_map_region(c, &c->maps, 12, base, size, 0, handle, 0);
         pthread_mutex_unlock(nv_map_mutex);
         if (!m)
             return 1;
@@ -188,7 +188,7 @@ int nv_clidev_map_dev(nv_clidev *c)
     nv_map *m;
     pthread_mutex_lock(nv_map_mutex);
     if (!c->dev->fb_base) {
-        m = nv_map_region(c, &c->dev->maps, 13, c->dev->fb_size, 0, 0, 0, 0);
+        m = nv_map_region(c, &c->dev->maps, 13, 0, c->dev->fb_size, 0, 0, 0);
         if (!m) {
             fprintf(_Stderr, s_fb_fail, c->dev->fb_size >> 20, c->dev->path, strerror(*__get_errno_ptr()));
             goto out;
@@ -196,7 +196,7 @@ int nv_clidev_map_dev(nv_clidev *c)
         c->dev->fb_base = m->start;
     }
     if (!c->dev->reg_base) {
-        m = nv_map_region(c, &c->dev->maps, 12, c->dev->reg_size, 0, 0, 0, 0);
+        m = nv_map_region(c, &c->dev->maps, 12, 0, c->dev->reg_size, 0, 0, 0);
         if (!m) {
             fprintf(_Stderr, s_reg_fail, c->dev->reg_size >> 20, c->dev->path, strerror(*__get_errno_ptr()));
             goto out;

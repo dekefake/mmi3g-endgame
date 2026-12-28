@@ -1149,9 +1149,7 @@ they wait for a separate agent with a fresh approach.
   order and registers of the rectangle and plane sizes). In mode 0 the original stores `x1`, `y0`, `y1`, `luma.w`, `x0`,
   `luma.h`, `luma.pitch`, `mb.w`, `mb.pitch`, `mb.h` and halves `luma.h + 1` with a signed shift. About 40,000 valid
   statement orders and `int`/`unsigned`/`short` locals tried; forms at 180 or less with worse lines read a field before it is set.
-- Parked in `park/`: **Hard-parked.** `FUN_0815c120` (`nv_rm_map_region.cc`, 10, normalized 4; `nv_mmap` has a 64-bit length and is not
-  `pure`: only two renamer picks (low word r6, high word r11) and the place of the high word's copy after the add differ. Ruled out: over 1,000 forms of
-  length, words, helpers and parameter types, about 17,000 orders of the offset and address copies). `nv_rm_map_add.cc` took `long`
+- `nv_rm_map_add.cc` took `long`
   `start`/`end` fields for its store interleave.
   `nvma_ring_wait_fence.cc` returns
   early under `__builtin_expect(..., 1)` and loops `while ((r->fence = r->dev->hw.fence + r->fence_base) < target)`:

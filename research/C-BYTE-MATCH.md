@@ -16423,3 +16423,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   pair alive across the first call. The draft with the zeros written out field by field sat at 12 and 37 for 100,000 forms (`nvma_rm_sys_alloc.cc`, `nvma_rm_vid_init.c`).
 - **A constant takes a parameter's register (`mov #12,r4`) and the first load through that parameter uses the copy (`@(36,r11)`)**: the constant's expression stands ahead of the load in the
   source, whatever the schedule shows. Compute it in a local before the fields are filled in.
+- **Only two renamer picks differ around a 64-bit stack parameter**: check the parameter order. On SH-4 a `long long` that does not fit in the free argument registers goes to the stack and leaves them to
+  the next parameter, so `f(a, b, c, u64 off, unsigned len)` passes `len` in r7 like `f(a, b, c, len, off)`; only the order of the parameter loads tells them apart. Callers match both ways
+  (`nv_rm_map_region.cc`, parked for 18,000 forms).

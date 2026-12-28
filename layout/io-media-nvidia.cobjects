@@ -1401,6 +1401,7 @@
 0815bda0 src/io-media-nvidia/nvrm_open.cc
 0815bf80 src/io-media-nvidia/nvrm_client_list.cc
 0815c0a0 src/io-media-nvidia/nv_rm_clidev_map.cc
+0815c120 src/io-media-nvidia/nv_rm_map_region.cc
 0815c280 src/io-media-nvidia/nv_rm_clidev_mem.cc
 0815ca00 src/io-media-nvidia/nv_rm_map_add.cc
 0815cac0 src/io-media-nvidia/nv_rm_mmap.cc
