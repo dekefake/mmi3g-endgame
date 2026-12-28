@@ -569,3 +569,72 @@ v_08227bd8 src/mme-becker/mpega_tables.c .rodata=081f62b8 .data=08227bd8 -gcc=2.
 081442e0 src/gracenote/cdcache.c -gcc=2.95 -qnx -O -fno-delayed-branch
 081446e0 src/gracenote/comm.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_081446e0,FUN_08144740,gncomm_get_connect_timeout,gncomm_get_transfer_timeout,gncomm_set_connect_timeout,gncomm_set_transfer_timeout,gncomm_query_availability
 08144e40 src/gracenote/conf.c .rodata=081fb9c4 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnconf_query_availability,gnconf_initialize,gnconf_get_str_element
+08082c20 src/wmadec/asf/compare_string.c
+08082e00 src/wmadec/asf/next_payload.c
+08083320 src/wmadec/asf/file_create.c
+08083a60 src/wmadec/asf/file_info.c
+080842a0 src/wmadec/asf/file_pcm.c
+08084860 src/wmadec/asf/file_free.c
+08084a00 src/wmadec/asf/byte_swap.c
+08084aa0 src/wmadec/asf/debug_message.c
+08084b20 src/wmadec/asf/buffer.c .rodata=081dd1bc
+08084c80 src/wmadec/asf/load_header.c
+08085160 src/wmadec/asf/load_properties.c
+08086820 src/wmadec/asf/load_license_store.c
+08086ec0 src/wmadec/asf/get_marker.c
+080878c0 src/wmadec/asf/read_field.c
+08090f60 src/wmadec/bitstream_init.c
+080911c0 src/wmadec/bitstream.c
+08091ae0 src/wmadec/format.c
+08092060 src/wmadec/memory.c
+080921a0 src/wmadec/buffer_filter.c
+080924e0 src/wmadec/scale_delay.c
+080927c0 src/wmadec/downmix_free.c
+08092f40 src/wmadec/downmix.c
+08093440 src/wmadec/frame_size.c
+08093600 src/wmadec/drc_levels.c
+08093a80 src/wmadec/drc_options.c
+08093e80 src/wmadec/drc_scale.c
+08094200 src/wmadec/drc_unquant.c
+080883e0 src/wmadec/decoder_new.c
+08088aa0 src/wmadec/lms_select.c
+080893a0 src/wmadec/decoder_reset.c .rodata=081dd294
+08089a40 src/wmadec/decode.c
+0808a8e0 src/wmadec/resample.c
+0808af80 src/wmadec/get_pcm.c
+0808caa0 src/wmadec/reader_reset.c
+0808cae0 src/wmadec/reconfigure.c
+0808da00 src/wmadec/resample_mask.c
+0808dde0 src/wmadec/bark_matrix.c
+0808ea20 src/wmadec/channel_groups.c
+0808fe40 src/wmadec/window_start.c
+08090140 src/wmadec/quant_step.c
+0808bba0 src/wmadec/subframe_config.c
+0808cc00 src/wmadec/channel_mix.c
+0808d540 src/wmadec/channel_downmix.c
+0808daa0 src/wmadec/channel_transform.c
+0808dc80 src/wmadec/decode_drc.c
+0808fa40 src/wmadec/subframe_recon.c
+08090300 src/wmadec/discard.c
+08085f20 src/wmadec/asf/load_description.c
+08086460 src/wmadec/asf/load_extended.c
+08086980 src/wmadec/asf/load_marker.c
+08086f80 src/wmadec/asf/load_metadata.c
+08087980 src/wmadec/asf/packet_header.c
+08087f60 src/wmadec/asf/payload_header.c
+08083400 src/wmadec/asf/file_init.c .rodata=081dcf90
+08087600 src/wmadec/asf/parse_header.c
+0808b540 src/wmadec/decode_subframe.c
+0808c9c0 src/wmadec/adapt_subframe.c
+0808ccc0 src/wmadec/downmix_matrix.c
+0808a080 src/wmadec/decode_data.c
+080905a0 src/wmadec/inverse_channel_transform.c
+08088ae0 src/wmadec/decoder_init.c .rodata=081dd28c
+08092880 src/wmadec/downmix_init.c
+08084080 src/wmadec/asf/file_decode.c
+08087380 src/wmadec/asf/load_clock.c
+08094020 src/wmadec/drc_scale_tables.c
+080843c0 src/wmadec/asf/file_input.c
+08083d60 src/wmadec/asf/file_seek.c
+080888e0 src/wmadec/check_params.c
+08090fc0 src/wmadec/bitstream_attach.c

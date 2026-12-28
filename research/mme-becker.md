@@ -127,8 +127,9 @@ differs and what was ruled out. The procedure and the general source shapes are 
 
 Proprietary, no public source, not to be decompiled (about 421 KB of code):
 
-- Microsoft's WMA decoder and ASF parser, 08082c20-080a7da0 (152 KB): `WMAFile*`, `WMA_*`, `audec*`, `prv*`, `au*`, `drc*`,
-  `ibstrm*`, `ltrt*`, `msaudio*`. FFmpeg's WMA decoders are independent code, not this one.
+- Microsoft's WMA decoder, second half, 08094280-080a7da0: `drc*`, `ibstrm*`, `ltrt*`, `msaudio*`. FFmpeg's WMA decoders are independent code, not
+  this one. The first half is decompiled, see "WMA parser and decoder, first half".
+- `WMA_LoadEncryptionObject` (08085cc0): reads the content-key fields of protected files.
 - Gracenote eCDDB, 0811f7c0 and 081210e0-08146060 (`src/gracenote`): only what loads, unscrambles or holds keys, client IDs or licences.
   - Keys and ciphers: `gn_crypt_read_key_area_data`, `gn_crypt_init`/`_shutdown`, every `load_record_key_*` and `load_key_area_key_*`, 0813ae80,
     0813b0a0, 0813b940, 0813ba00, 0813bbe0, 0813bc80, `crypt_get_record_sym_key`, `crypt_init_record_*`, `crypt_init_update_package_decrypt`,
@@ -161,6 +162,29 @@ In C in `src/gracenote/part2` (`db/` is the local database), next to `src/gnenco
   The key tables in `.rodata` and `.data` stay with them.
 - The TOC storage object (08153fe0-081549e0) is `-gcc=nto2.95`: its leaves need no `-leaf=` there, and `convert_toc_for_storage` matches
   only there (about 60,000 source variants on `-gcc=2.95` stayed one store off or worse). Try `nto2.95` on any object here that has `-leaf=` entries or a function where only registers differ.
+
+## WMA parser and decoder, first half
+
+08082c20-08094280, own-written C in `src/wmadec` (the ASF parser in `asf/`), all `-O2 -fno-delayed-branch -fno-function-cse`; `resample.c` also
+`-fno-builtin`. Constant tables stay in the firmware's data. Parked, with the share of matching code of the best draft:
+
+- `WMAFileDecodeClose` (080830c0, .948): the metadata address goes through r0 instead of r1, as does `file` at the last `options` store. Ruled out: shared or
+  separate counters, all forms of the options block, a result variable.
+- `WMA_LoadAudioObject` (08085400, .991): the first read's size is stored from r0 after the test, ours goes through r11. One `u32 value` that every
+  `READ16`/`READ32` is assigned to gives the rest. Ruled out: other variables for that result, inline readers.
+- `audecInput` (080897e0, .823): the 64-bit time is loaded from the stack ahead of the argument stores. Ruled out: the body in a loop, `s64` time.
+- `prvDecodeInfo` (08089c20, .914): the original spills the version bits and keeps `32 - version_bits` in r13, ours the reverse. The two packet header
+  fields of the bit stream are read as `volatile`. Ruled out: declaration orders, one variable for both widths.
+- `auReconCoefficentsHighRate_Dec` (0808bce0, .817): allocation.
+- `auInvRlcCoefV3_Channel_Dec` (0808c0a0, .797): `coefficients[*position]` in the tail gives the right shape but swaps r10/r11, and the result is in r7
+  instead of r6. Ruled out: other forms of the tail's test and value.
+- `prvDecodeSubFrameHighRate` (0808c1c0, .982): r12/r13 of a hoisted zero and of a decoder field address are swapped in one case; the zero needs more
+  priority. Ruled out: dead zero stores, the order of the resets, declaration and zero-initialisation orders.
+- `prvMultiXIDCTInit` (0808e6c0, .851): the original keeps 0.5f in fr15 and reloads 0.125f in the loop, ours the reverse. Ruled out: `/ 8`, constants in variables.
+- `prvSetBarkIndex` (0808f400, .58): the frame is 52 bytes against 32, with the config pointer spilled.
+- `prvCalcQ3Q4` (0808fee0, .979): one extra `exts.w`. Ruled out: about 40 spellings of the end value, `s16` and `int` offsets.
+- `prvAdaptTrigToSubframeConfig` (0808ff80, .977): the constant 0xa8c is hoisted out of the loop, then rematerialised in r0.
+- `drcApplyDrcCurve` (08093e00, .734): the 24-byte step sits in a register that both element pointers add, and the count is copied to a second one.
 
 ## Libraries
 

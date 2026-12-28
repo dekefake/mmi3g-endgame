@@ -16750,3 +16750,16 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **An argument register preference (`r5` where ours takes `r4`)**: the variable is a different one from the one a later loop passes in `r4`.
 - **Two equal tails that ours merges**: one arm leaves with `break` to a `return 0;` of its own block, the other falls to the `return 0;` at the end of the function.
 - **A loop with its test at the top where the original repeats it at the bottom**: declare the loop's temporary inside the body.
+- **Only the stack slots of hoisted addresses differ (GCC 2.95 `-O2`)**: gcse sizes its hash table from the instruction count, and the table's order gives the slots. Dead
+  initialisers count: `int x = 0; T *p = NULL;`. Empty `__asm__ __volatile__("")`s show how far the count is off (mme-becker `audecInit`, `ltrtDownmixInit`).
+- **Loop counters and element pointers of several loops**: whether each loop has its own or they share one function-level variable moves pseudos between local and global allocation. Sweep all partitions.
+- **`while (x != 1) { ... }` against `do { ... } while (x != 1)`**: the rotated entry test keeps gcse from hoisting an address used in the body, which frees a register.
+- **Matrix products**: operands read in place in every product (`m[0] * *c[0] + ...`), not through temporaries; cse shares the loads and the first row's addresses live longer.
+- **An address calculation without its load ahead of a test** is an unused `int n = p->count;`: the load is dead, the address is not.
+- **Jump-table cases in an unexpected order**: the cases after a loop's first exit test are rotated in front of the others; look for the source order across that cut (`prvDecodeData`).
+- **A constant or short-lived value in a call-saved register for no visible reason (GCC 2.95)**: it is assigned to a variable that an earlier block already uses for something else, so
+  both share one pseudo (`stream->bit_count <= (value = 32)`, mme-becker `ibstrmAttach`).
+- **A constant loaded twice where ours shares it, and the result variable one register too high**: every failure site sets the result itself (`{ result = E; goto done; }`) instead of jumping to
+  one shared label (`audecCheckInitParams`). The copies merge later, but they count as references.
+- **A `return 0` or `return x` block placed at the very end**: the last test is written the other way round, `if (more) { ...; return 3; } return 0;`, not `if (!more) return 0;` (`WMAFileGetInput`).
+- **An argument constant loaded ahead of the compare before the call**: the size test and the call's test are separate `if`s with the call's result in a variable (`WMA_LoadClockObject`).
