@@ -113,7 +113,7 @@ An exhaustive store sweep after it (`stfull.py`: every order within same-base gr
 type, for runs of three to five stores, up to 3000 variants a run) moved seventeen drafts (plain locals took
 `volatile` casts too): `nv_h264_dblk_frame.cc` 667, `nv_ps_stream_parse_buffered.cc` 486,
 `nv_h264_dblk_filter_mbaff.cc` 2283, `nv_ts_parser_input.cc` 555, `nv_ipc_layer_acquire.cc` 414,
-`nv_cdda_configure.cc` 241, `nvma_surface_blit.cc` 328, and 1-9 fewer in nine others.
+`nvma_surface_blit.cc` 328, and 1-9 fewer in nine others.
 h9 matched `nv_ts_put_audio.cc` (an r11 pin held over the assert call, C-BYTE-MATCH.md) and built a regrename
 replay over any draft (`out/wip/unpark-iom-h9/rno.py SRC FN`): it reads the `.26.flow2` RTL and the `.28.rnreg`
 chains, replays the picks (it reproduces the draft's own picks exactly for single-function files), takes the
@@ -516,20 +516,6 @@ they wait for a separate agent with a fresh approach.
   bases come from a libstdc++-style iterator `explicit It(long long *const &i)`; `-fno-strict-aliasing` in ops/track.
 - `nv_cdda_set_conf.cc` and `nv_cdda_close.cc`: the scope stores `what` and `id` before the tracer pointer only when
   the pointer is stored as an `int` in the scope's constructor body (`*(int *)&n = (int)nn;`).
-- Parked **Hard-parked.** Rounds h2, h4, h8, hp12. `park/nv_cdda_configure.cc` (`FUN_0810ab40`, id 3: demux configure/info, track check, audio conf, queue
-  start, `PlayTrack`), 285/1024 after the head matches: the `GetConf(&conf)` call loads the vtable before the `0x8c`
-  spill store in the original, and the reset tail reloads `this` twice (into r4 for `&pos`, into r0 for the float
-  stores) with 0.0f first in the pool. Store-order permutations, an inline reset helper, a C-style vtable, a
-  union-held demux pointer (as in `nv_cdda_ctor.cc`) and the usual cse/ifcvt flags don't get there.
-  hp12: the generic sweep took it from 222 to 173 ld.py lines (an `r` launder dropped, plain `NV_FAILED(r)`); left
-  are store order around the float zero stores and the `this` reload bases.
-  neon5: stripped `volatile` from `reset_pos()`, used `nv_cdda_seek.cc`'s union-packed `start`/`pos`/`speed` and
-  `saved; speed; start; pos` store order: 280/1024 -> 199/1008 (exact size, first diff at +0x440). Ruled out:
-  `pos` first without volatile (305/1024: exact 2-reload `24.greg` shape, but reload spill-reg rotation picks
-  `r3`/`r0` for `demux`, preventing `postreload` from folding the spill reload and shifting BB 79 `rnreg` by one
-  chain; lower scores from free store orders read `pos` before it is set and are wrong), `NvPtr` union `m_pT` (211), `union { int open; }` (199), `GetConf(p)` (317), `conf = tmp` (385),
-  inline `reset_pos` (203). Left: `GetConf` vtable load before `0x8c` spill (`+0x440`) and `reset_pos()` reloading
-  `this` twice (`r4` for `pos`, `r0` for floats/`start`).
 - libstdc++ template instances (`ccdda_refcount.cc`, `nv_dev_factory.cc`) match with the real 3.3 headers (`-nostdinc`
   plus relative `-I`) as labelled members of a struct derived from the std type with the library body copied in; an
   empty `__asm__ __volatile__("")` after a call blocks an unwanted tail call (also the CBuffers D1 dtors).
