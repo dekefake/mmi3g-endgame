@@ -473,7 +473,6 @@
 08127fc0 src/gracenote/credit.c .rodata=081fa90c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08128960,FUN_08128ba0
 08128d20 src/gracenote/gcsp.c .rodata=081fa954 -gcc=2.95 -qnx -O -fno-delayed-branch
 0812a380 src/gracenote/GCSP_convert_genre_array.c .rodata=081faa34 -gcc=2.95 -qnx -O -fno-delayed-branch
-0812b580 src/gracenote/is_primary.c -gcc=2.95 -qnx -O -fno-delayed-branch
 0812b7e0 src/gracenote/list.c .rodata=081faeac -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_lists_query_availability,gn_list_info_select,gn_list_get_list_selectors,gn_list_element_get_id,gn_list_element_get_name,gn_list_element_get_description,gn_list_element_get_ordinal
 0812d360 src/gracenote/list_element_get_children_internal.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_list_element_get_children_internal
 0812d500 src/gracenote/list_element_get_parents.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_list_element_get_parents,gn_list_element_get_aspect,gn_list_element_get_descriptor_type_id,gn_list_element_get_era_range,gn_list_element_get_pop_range,gn_list_element_get_v2_genre_info
@@ -496,15 +495,13 @@
 08136de0 src/gracenote/olu.c .rodata=081fb31c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnolu_get_link_data,gnolu_get_album_data,gnolu_set_pop_params,gnolu_set_list_params,gnolu_get_last_lookup_type,gnolu_get_dvd_video_match_by_index,gnolu_select_dvd_video_match_by_index,FUN_08138480
 08138680 src/gracenote/olu_reset.c -gcc=2.95 -qnx -O -fno-delayed-branch
 08138980 src/gracenote/olu_free_validation.c -gcc=2.95 -qnx -O -fno-delayed-branch
-081389c0 src/gracenote/xmlparse.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08138b20
-08138c80 src/gracenote/is_name_char.c -gcc=2.95 -qnx -O -fno-delayed-branch
-08139340 src/gracenote/decode_entity.c -gcc=2.95 -qnx -O -fno-delayed-branch
+081389c0 src/gracenote/ParseStrToXMLTag.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08138b20
+08138c80 src/gracenote/xmlparse.c -gcc=2.95 -qnx -O -fno-delayed-branch
 08139520 src/gracenote/decode_text.c .rodata=081fb468 -gcc=2.95 -qnx -O -fno-delayed-branch
 081396c0 src/gracenote/xmlrender.c .rodata=081fb490 -gcc=2.95 -qnx -O -fno-delayed-branch
 08139cc0 src/gracenote/get_build_date.c .rodata=081fb5ac -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_get_build_date,gn_get_build_time
 08139d40 src/gracenote/build.c .rodata=081fb5c4 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_get_eCDDB_version,gnsys_self_check,gnsys_recover,gnsys_reset
 08139dc0 src/gracenote/gntlu.c -gcc=2.95 -qnx -O -fno-delayed-branch
-0813a1c0 src/gracenote/match_dvd.c -gcc=2.95 -qnx -O -fno-delayed-branch
 0813a6a0 src/gracenote/results.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnllu_result_rank,gnllu_result_source,gnllu_result_recog_info,gnllu_result_recog_id
 0813acc0 src/gracenote/store_toc.c -gcc=2.95 -qnx -O -fno-delayed-branch
 0813bfc0 src/gracenote/crypt_map_TEA128_error.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=crypt_map_TEA128_error,gn_crypt_online_init

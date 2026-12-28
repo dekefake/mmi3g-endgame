@@ -17,6 +17,8 @@ extern const gn_char str_TITLE[];
 extern const gn_char str_TUI[];
 extern const gn_char str_TAG[];
 extern const gn_char str_TRACK[];
+extern const gn_char str_PRIMARY[];
+extern const gn_char str_Y[];
 
 gn_error gn_GCSP_convert_genre_array(xml_element *element, gn_genre ***genres, gn_uint32 *count, const gn_char *version)
 {
@@ -510,4 +512,132 @@ gn_error gn_GCSP_convert_extend_album(xml_element *element, gn_album *album)
     if (error == GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND))
         error = 0;
     return error;
+}
+
+gn_error convert_ranking(xml_element *element, gn_char **popularity, gn_char **popularity_v2)
+{
+    gn_error error = 0;
+    gn_uint32 i;
+    gn_uint32 total;
+    gn_char *rank = NULL;
+
+    if (element == NULL || popularity == NULL || popularity_v2 == NULL)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_BADARG);
+    total = uXMLGetSubElementCount(element);
+    if (total == 0)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND);
+    for (i = 0; i < total; i++) {
+        xml_element *sub = uXMLGetSubElement(element, i);
+        const gn_char *str;
+
+        if (sub == NULL)
+            return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+        str = uXMLGetName(sub);
+        if (str == NULL)
+            return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+        if (gn_strcmp(str, "RANKING") == 0) {
+            error = gn_GCSP_convert_string(sub, "RANK", &rank);
+            if (error && error != GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND))
+                break;
+            sub = uXMLGetSubElementFromStr(sub, "DURATION");
+            if (sub == NULL) {
+                if (*popularity == NULL)
+                    *popularity = rank;
+            } else {
+                str = uXMLGetAttrFromStr(sub, "UNITS");
+                if (str == NULL) {
+                    if (*popularity == NULL)
+                    *popularity = rank;
+                } else if (gn_stricmp(str, "DAYS") != 0) {
+                    if (*popularity == NULL)
+                    *popularity = rank;
+                } else {
+                    str = uXMLGetData(sub);
+                    if (str == NULL) {
+                        if (*popularity == NULL)
+                    *popularity = rank;
+                    } else if (gn_stricmp(str, "0") == 0) {
+                        if (*popularity == NULL)
+                    *popularity = rank;
+                    } else if (gn_stricmp(str, "30") == 0) {
+                        if (*popularity_v2 == NULL)
+                            *popularity_v2 = rank;
+                    }
+                }
+            }
+        }
+    }
+    return error;
+}
+
+gn_bool is_primary(xml_element *element)
+{
+    const gn_char *str = uXMLGetAttrFromStr(element, str_PRIMARY);
+
+    if (str != NULL && gn_strcmp(str, str_Y) == 0)
+        return 1;
+    return 0;
+}
+
+gn_error gn_GCSP_convert_extend_track_array(xml_element *element, gn_track **tracks, gn_uint32 count)
+{
+    gn_error error = 0;
+    gn_uint32 total;
+    gn_uint32 i;
+    gn_uint32 j;
+    xml_tag *sub;
+    const gn_char *str;
+
+    if (element == NULL || tracks == NULL)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_BADARG);
+    total = uXMLGetSubElementCount(element);
+    if (total == 0)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND);
+    for (i = 0; i < total; i++) {
+        sub = GetXMLSubTag(element, i);
+        if (sub == NULL)
+            return GNERR_BADRESPONSE;
+        str = GetXMLTagName(sub);
+        if (str == NULL)
+            return GNERR_BADRESPONSE;
+        if (gn_strcmp(str, str_TRACK) == 0) {
+            str = GetXMLSubTagData(sub, str_ORD);
+            if (str == NULL)
+                return GNERR_BADRESPONSE;
+            for (j = 0; j < count; j++) {
+                if (gn_strcmp(str, tracks[j]->ordinal) == 0) {
+                    error = gn_GCSP_convert_extend_track(sub, tracks[j]);
+                    if (error)
+                        return error;
+                    break;
+                }
+            }
+        }
+    }
+    return error;
+}
+
+gn_error gn_GCSP_convert_extend_track(xml_element *element, gn_track *track)
+{
+    gn_error error;
+
+    if (element == NULL || track == NULL)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_BADARG);
+    error = convert_ranking(element, &track->popularity_v2, &track->popularity);
+    if (error && error != GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND))
+        return error;
+    if (track->title != NULL) {
+        error = gn_GCSP_convert_phonetic_title_array(element, &track->title->phonetics, &track->title->phonetic_count);
+        if (error && error != GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND))
+            return error;
+    }
+    if (track->artist != NULL) {
+        error = gn_GCSP_convert_phonetic_name_array(element, &track->artist->phonetics, &track->artist->phonetic_count);
+        if (error && error != GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND))
+            return error;
+    }
+    error = gn_GCSP_convert_xid_array(element, &track->xids, &track->xid_count);
+    if (error && error != GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND))
+        return error;
+    return 0;
 }
