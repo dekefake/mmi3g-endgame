@@ -3185,12 +3185,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   `(short)a == (short)b` with the count first leaves 4 lines.
   Score 5. Also ruled out: about 420 forms with one or two reference, pointer or value locals for the element and the tile, one local reused for both, in both orders. Draft
   `out/keep/0929e3ac.cc`.
-- `092ae0c8` (`CGFaceRenderer::drawShadow`): the original keeps the address of the rotation matrix in a register and reloads the address of
-  the matrix product function at each call, ours does it the other way round, which costs four bytes of frame. Ruled out: rotation as member or
-  reference, named or temporary corners, assigned or constructed window positions, all single flags.
-  New draft with the types of `CGFaceRenderer.h`: 200 lines (164 without registers), all calls, constants and values are right (left is `x - width`,
-  right `x + 2 * width`, the fourth corner is written ahead of the third). Left: ours loses `this` to the address of the product function, the firmware keeps `this` in
-  `r12`, `&m_rotation` in `r13` and `&m_pixelScale` in `r9`. Draft `out/keep/092ae0c8.cc`.
 - `0929194c`, `09291c98` (`CGMapNameStreetSign`: `placeSign`, `placeOnElement`): the instructions agree (362 and 450), the reload registers
   rotate from the parameter stores on: the firmware never reloads through `r5`/`r6` in `placeOnElement`. Its sibling `placeFirst` matches in
   `CGMapNameStreetSign_place.cc`. Shapes that are right: inline `isOnScreen` with `-right < 0 && -bottom < 0`, an inline collision check with the
