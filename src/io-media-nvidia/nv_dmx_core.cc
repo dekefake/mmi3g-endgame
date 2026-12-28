@@ -68,6 +68,12 @@ struct NvDemux {
 int nv_dmx_open(NvDemux *d, NvDmxCtl *ctl) __asm__("FUN_08113d40");
 int nv_dmx_close(NvDemux *d) __asm__("FUN_08113e60");
 
+void nv_dmx_init_base(NvDemux *d) __asm__("FUN_08113ca0");
+void nv_dmx_init_base(NvDemux *d)
+{
+    d->opened = 0;
+}
+
 void nv_dmx_init(NvDemux *d) __asm__("FUN_08113cc0");
 void nv_dmx_init(NvDemux *d)
 {

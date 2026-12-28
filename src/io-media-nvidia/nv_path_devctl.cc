@@ -68,3 +68,8 @@ long gu_path::eject()
     }
     return 0x8000000a;
 }
+
+int nv_path_unused()
+{
+    return 0;
+}

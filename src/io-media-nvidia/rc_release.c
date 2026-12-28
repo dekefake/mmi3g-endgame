@@ -22,6 +22,20 @@ int rc_release(struct rc_obj *o) __asm__("FUN_080ac560");
 int f_080aa080(void *o) __asm__("FUN_080aa080");
 int f_080aa260(void *o) __asm__("FUN_080aa260");
 
+int rc_add_ref(struct rc_obj *o)
+{
+    struct rc_count *c = &o->c;
+
+    return ++c->ref;
+}
+
+int rc_vthunk_080ac540(void **o)
+{
+    char *v = *(char **)o;
+
+    return rc_add_ref((struct rc_obj *)((char *)o + *(int *)(v - 12)));
+}
+
 int rc_release(struct rc_obj *o)
 {
     struct rc_count *c = &o->c;

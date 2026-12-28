@@ -63,3 +63,9 @@ int fk_src_d(fk_src *s)
     }
     return 0;
 }
+
+int fk_src_e(fk_src *s)
+{
+    s->started = 0;
+    return 0;
+}

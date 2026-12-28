@@ -85,6 +85,14 @@ static inline struct nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
+int cbuffers_time(void *q) __asm__("FUN_08105b20");
+
+int nvcap_time(char *p) __asm__("FUN_080ce980");
+int nvcap_time(char *p)
+{
+    return cbuffers_time(p + 60);
+}
+
 static inline bool NV_FAILED(int r) { return r < 0; }
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 

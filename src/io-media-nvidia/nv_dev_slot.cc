@@ -28,6 +28,12 @@ struct nv_dev_slot {
 int nv_sdev_create(int type, nv_sdev **out) __asm__("FUN_08113620");
 int nv_dev_slot_set_type(nv_dev_slot *s, int type) __asm__("FUN_08105c60");
 
+void nv_dev_slot_reset(nv_dev_slot *s) __asm__("FUN_08105860");
+void nv_dev_slot_reset(nv_dev_slot *s)
+{
+    s->dev = 0;
+}
+
 void nv_dev_slot_init(nv_dev_slot *s) __asm__("FUN_08105880");
 void nv_dev_slot_init(nv_dev_slot *s)
 {
