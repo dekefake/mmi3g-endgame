@@ -16204,3 +16204,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A load the original does before some stores and uses after them, ours has it next to its use** (and one call-saved or argument register is off):
   a register loaded once from memory and used once is moved to its use before allocation (`update_equiv_regs`), unless the memory is `volatile`. Every access to the
   local in strict source order is the sign; `long long pos = *(volatile long long *)&r.pos;` copies an 8-byte struct that way (`nv_render_mgr_output.cc`, 8 to 0 after 15 rounds).
+- **One call-saved register too many in the original, next to a parameter that is never read**: two stack words of which the second is always 0 at the callers are one
+  64-bit parameter; its upper half takes the register (`nv_rm_mmap.cc`, 47 to 0, `unsigned int len, int x` was `unsigned long long len`).

@@ -1182,10 +1182,8 @@ they wait for a separate agent with a fresh approach.
   pointer its own copy. The original computes the mask, difference and sum first and only then copies the high word to r7 and r9; ours copies
   it before the difference. Ruled out in over 1,000 forms: the length from the low word first, a saved low word, struct or union words,
   separate word parameters, two 64-bit variables, inline align helpers, `end - base`,
-  parameter types of the two callees, 3000 more), `FUN_0815cac0`
-  (`nv_rm_mmap.cc`, 47, normalized 7: one more callee-saved register, so `sprintf` and `shm_open` get separate ones; own result or name
-  variables, the fifth register is a value live from the entry to the last call, which with an asm placeholder gives 21; `prot` and `sfd` placement, `switch` or `if` on the flags and helpers none; 3700 combinations of the `prot`, `sfd`, name and `mmap` result forms never bring the extra register; `nv_rm_map_add.cc` took `long`
-  `start`/`end` fields for its store interleave).
+  parameter types of the two callees, 3000 more; `nv_mmap` takes a 64-bit length). `nv_rm_map_add.cc` took `long`
+  `start`/`end` fields for its store interleave.
   `nvma_ring_wait_fence.cc` returns
   early under `__builtin_expect(..., 1)` and loops `while ((r->fence = r->dev->hw.fence + r->fence_base) < target)`:
   the assignment in the loop test hoists 0x33c and the ops address above the first test.
