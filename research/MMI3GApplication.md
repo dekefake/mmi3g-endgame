@@ -3555,8 +3555,6 @@ Differences are the number of instructions of the best draft that differ.
   knot killer constructor (argument loads earlier) 14. Statement orders were searched.
 - One instruction more or fewer: `08cbe318`, `08cc3250`: an
   `extu.b` that only one side has, with `int`, `bool` and `|` forms of the test tried.
-- `08cb993c` getEndRoutePart 4: only the delay slot of the `bf` before the last visibility test, firmware `mov r13,r4`. 396 forms of the tail and
-  the loop were tried.
 - Same code, registers swapped: `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48. Declaration
   order, extra locals and `*const` were tried.
 - `08cd72e0` enter 80: `index` is spilled in the firmware and stays in a register in ours.
