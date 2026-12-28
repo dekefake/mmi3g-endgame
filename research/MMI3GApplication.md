@@ -3789,9 +3789,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
   - `08ef7970` (`mostSendSpeakers` of mmi_most_lang): the pointer into the 16 spoken languages lives in r8 and the language code in r9 in the firmware, the
     other way round here. Ruled out: `if (amount > 0)` guard, pointer loop, forms of the language code.
-  - `08ef7e5c` (language, database language and speaker selection, three `static` functions called once from a `switch` on the order type, which gives the
-    firmware's shared 132 byte frame): only the last answer differs, where the order id is loaded before the speaker is stored. Ruled out: all orders of
-    the four stores, a local id.
   - `08ef3154` (`mostSelectName` of mmi_most_destinat): the result lives in r12 and the expanded name in r11 in the firmware, swapped here. Ruled
     out: position of `result = -1`, return forms, forms of the `strchr` test.
   - `08ef3520` (loads the ways and vias of an order, internal vias as fallback): placement of the two early `return 0` branches and

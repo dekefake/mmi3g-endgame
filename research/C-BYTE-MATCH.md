@@ -16046,3 +16046,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   `CHBString` temporary is formed before its constructor arguments are evaluated. If an argument does the step
   (`text.replace(it, 3, (it.advance(it, 3), "000"))`), the address lives longer, loses priority, and the constructor still runs
   after the step.
+- A load that must stay before a store through another pointer to the same struct type: two different fields of one struct type
+  never alias, so the scheduler swaps them. Writing the store through a pointer to the nested part
+  (`SMostState *state = &result->m_state; state->m_state = speaker;`) brings the dependence back.
