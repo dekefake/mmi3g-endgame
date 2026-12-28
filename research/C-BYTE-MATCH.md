@@ -16070,3 +16070,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   directly below the branch. An inline flag test written as `if (flags & 1) return 1; return 0;` splits the block (later it becomes a plain
   `and #1`) and stops the hoisting.
 - `a | (b != 0)` is turned into a short-circuit test; with both sides as named `const int` values the `negc`/`or` stays.
+- At `-Os` GCC 3.4 runs the classic global cse (`GCSE: Replacing the source` in the `-dG` dump): a second load of an address is replaced only
+  when exactly one earlier computation reaches it. Two uses that the firmware does not share have a further computation in between.
+- A zero that is loaded long before its first use and lives over calls is a pointer or counter initialised to 0 at its declaration (`const char
+  *position = 0;`); the constant zeros in between use its register, a `short` store only through an inline helper with an `int` parameter.
+- `if (*p == '|') p++;` ends the block before the next statement, `p += *p == '|';` gives the same instructions but lets the scheduler mix them.
