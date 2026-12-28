@@ -11,6 +11,8 @@ extern const CHBTraceInfo responseUserInterfaceLanguageTrace __asm__("d_09d1082c
 extern const char responseUserInterfaceLanguageErrorMessage[] __asm__("s_09862f0c");
 extern const CHBTraceInfo responseDatabaseLanguageTrace __asm__("d_09d10814");
 extern const char responseDatabaseLanguageErrorMessage[] __asm__("s_09862f9c");
+extern const CHBTraceInfo responseDiskInfoTrace __asm__("d_09d107f0");
+extern const char responseDiskInfoErrorMessage[] __asm__("s_0986306c");
 extern const CHBTraceInfo responseDateTimeTrace __asm__("d_09d107e4");
 extern const char responseDateTimeErrorMessage[] __asm__("s_098630a4");
 
@@ -107,6 +109,48 @@ void CNavExDeviceStatusControl::responseNav_AllDiskInfos(const CNavDiskList &dis
     int count = disks.size();
     for (int i = 0; i < count; i++)
         responseNav_DiskInfo(CMostHandle(), disks, disks.at(i).id());
+}
+
+class CNavExDiskInfoFunction : public CNavExFunction {
+public:
+    int setState(unsigned char state) __asm__("FUN_08df85d8");
+    int setText(const CNavDataBuffer &text) __asm__("FUN_08df8630");
+};
+
+static inline int isSet(int target)
+{
+    return target != 0;
+}
+
+static inline int isAddressed(int target)
+{
+    return target != 32767;
+}
+
+void CNavExDeviceStatusControl::responseNav_DiskInfo(const CMostHandle &handle, const CNavDiskList &disks, int id)
+{
+    CHBTrace trace(&responseDiskInfoTrace);
+    CNavExDiskInfoFunction &function = *(CNavExDiskInfoFunction *)((char *)m_device + 9796);
+    register unsigned char none __asm__("r0") = 0;
+    unsigned char state = none;
+    CNavDataBuffer text(0);
+    bool isOk = true;
+    bool found = false;
+    int count = disks.size();
+    for (int i = 0; i < count && !found; i++) {
+        if (disks.at(i).id() == (unsigned char)id) {
+            found = true;
+            disks.at(i).describe(state, text);
+        }
+    }
+    function.setState(state);
+    if (isOk && function.setText(text)) {
+        if (isSet(handle.target()) & isAddressed(handle.target()))
+            function.setTarget(handle.target());
+        function.send();
+    } else {
+        trace.info(responseDiskInfoErrorMessage);
+    }
 }
 
 void CNavExDeviceStatusControl::responseNav_DateTime(const CNavDateTime &dateTime)

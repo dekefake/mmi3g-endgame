@@ -2991,6 +2991,17 @@ Differences are the number of instructions of the best draft that differ.
   `setText` and before the destructor, and stores the state through its own address. The found flag before or after the trace, the state
   and the buffer, `int` and `bool`, a separate state assignment and a struct around both were tried.
 
+- `CGPathStepperBase::setPath` (08d03dac), registers only. With standard flags the address of the second normal coordinate (8(r14)) stays
+  in r4 for the whole function where the original forms it at each use; `-fno-caller-saves` fixes that and leaves r2/r3 and r4/r7 swapped
+  in the point sums and the plain loop, plus the order of two stores after the scaling. The third parameter is the `CGPathBuffer` with
+  `reserve(count)` inline (`-fcheck-new`), the fourth the sideways offset in 16.16, `m_smoothing` 64, 128 or 192 adds points in the
+  middle. The condition with `reserve` needs `(...) + 0`, the result is one `isValid` variable, the squares are named variables before the
+  length, the third middle point adds `points[i + 1]` first, and the sums for `points[0]` go through an int (`pointX += y.truncated()`).
+  Tried: the coordinates as a struct, an array, copies and references, by-value helpers, the sums reversed, `const` parameters, a shared
+  loop counter, `truncated()` with a local, all the scaling orders, twenty single flags.
+
+  Draft `out/w/setPath_f.cc` of the t3/mmi-opus13 worktree: 13 lines, 0 without registers, 657 of 657. Also ruled out: 5 inline helpers,
+  16 loop forms, 180 forms of the group for the middle points, all pairs of flags, the source of `m_points`, every `const`.
 - `CG3DRectangleSet::edgeCollapse` (08d0c410): everything matches except the flag of the inner loop, which is in r13 for the guard of
   the loop (ours r1), and the `mov #1,r1; tst r1,r1` of the outer `do while` (ours folded). Shape: `isDone` tested by
   `do while (!isDone)`, per `i` an `int found = 0`, the inner loop `!found && j < m_count`, `i != j` around `const CG3DRectangle &other =
@@ -3084,7 +3095,7 @@ Job queue is `d_09d22aa4` (`SNavJob`), database `d_09a5be94` (`SNavDatabase`), h
 
 Parked:
 
-- Registers only: `08e93cf4` addPath (`this`/`result`), `08e9a4c4` lockCdm (r8/r9), `08e9c54c` getState 21 (r12/r13; `-fno-gcse`, `-fno-cse-skip-blocks`, `-fno-cse-follow-jumps`, `-fno-builtin` ruled out),
+- Registers only: `08e93cf4` addPath (`this`/`result`), `08e9a4c4` lockCdm (r8/r9),
   `08e93ab8` readIniFile about 40.
 - Order of two instructions: `08e919ac` CCdmMultiDatabaseAccess::init (last two stores; volatile, local, ternary ruled out),
   `08e9041c` getDatabaseNameKind, `08e94b0c` SCdmTraceValue::set.

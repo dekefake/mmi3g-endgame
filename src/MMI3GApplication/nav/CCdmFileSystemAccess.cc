@@ -38,6 +38,12 @@ extern const char noCorrectFileNameGivenText[] __asm__("s_0987ec18");
 extern const char noFilesInAciosDbText[] __asm__("s_0987ec44");
 extern const char anErrorOccuredDuringOpeningText[] __asm__("s_0987ec7c");
 extern const char numberOfDbFilesIsText[] __asm__("s_0987ecb4");
+extern const char driverStateIsNullText[] __asm__("s_0987ecd8");
+extern const char pcGetState1Text[] __asm__("s_0987ecfc");
+extern const char pcGetState2Text[] __asm__("s_0987ed0c");
+extern const char pcGetState3Text[] __asm__("s_0987ed1c");
+extern const char pcGetState4Text[] __asm__("s_0987ed2c");
+extern const char pcGetState5Text[] __asm__("s_0987ed3c");
 
 SCdmFileSystemState *getFileSystemState()
 {
@@ -237,3 +243,89 @@ int CCdmFileSystemAccess::openDatabase(const char *name)
     return count;
 }
 
+enum { MISSING = 1, READY = 4 };
+
+static inline int isEither(int first, int second)
+{
+    return first | second;
+}
+
+static inline void setInserted(SCdmFileSystemState *system)
+{
+    if (system->m_insertState == MISSING)
+        ++system->m_changes;
+    system->m_insertState = READY;
+}
+
+static inline void setMissing(SCdmFileSystemState *system, int missing)
+{
+    if (system->m_insertState != MISSING)
+        ++system->m_changes;
+    system->m_insertState = missing;
+}
+
+static inline void setLost(SCdmFileSystemState *system, int missing)
+{
+    if (system->m_insertState == READY)
+        ++system->m_changes;
+    system->m_insertState = missing;
+}
+
+void CCdmFileSystemAccess::getState(SCdmDriver *driver, SCdmDriverState *state)
+{
+    int missing = MISSING;
+    int isUsable = 1;
+    SCdmFileSystemState *system = getFileSystemState();
+    if (isEither(state == 0, driver == 0))
+        return;
+    memset(state, 0, sizeof *state);
+    if (!system) {
+        CDM_TRACE(cdmError, driverStateIsNullText);
+        state->m_state = 0;
+        state->m_medium = 0;
+        state->m_isChecked = 0;
+        return;
+    }
+    if (lastStateTicks == 0 || getTicks() - lastStateTicks > 50) {
+        SCdmSingleFile *file = (SCdmSingleFile *)driver->m_data.m_extension;
+        if (file) {
+            if (!isOpen()) {
+                int length = openDatabase(getIniFile());
+                lockCdm(&system->m_lock, pcGetState1Text);
+                if (length > 0)
+                    setInserted(system);
+                else
+                    setMissing(system, missing);
+                unlockCdm(&system->m_lock, pcGetState1Text);
+            }
+            int isReadable = areFilesReadable();
+            if (isUsable) {
+                lockCdm(&system->m_lock, pcGetState2Text);
+                if (!isReadable)
+                    setLost(system, missing);
+                else
+                    system->m_insertState = READY;
+                unlockCdm(&system->m_lock, pcGetState2Text);
+            }
+            if (!isReadable)
+                closeFiles();
+            lockCdm(&system->m_lock, pcGetState3Text);
+            file->m_medium = system->m_changes;
+            unlockCdm(&system->m_lock, pcGetState3Text);
+        } else {
+            lockCdm(&system->m_lock, pcGetState4Text);
+            system->m_insertState = missing;
+            unlockCdm(&system->m_lock, pcGetState4Text);
+        }
+        lockCdm(&system->m_lock, pcGetState5Text);
+        state->m_isChecked = checkReadability();
+        state->m_medium = 0;
+        state->m_state = system->m_insertState;
+        unlockCdm(&system->m_lock, pcGetState5Text);
+        lastStateTicks = getTicks();
+    } else {
+        state->m_state = system->m_insertState;
+        state->m_medium = system->m_readState;
+        state->m_isChecked = checkReadability();
+    }
+}
