@@ -7,6 +7,53 @@
 #define EDBERR_BADFORMAT 0x445
 #define IS_UPDATE_DATA(entry) (((entry)->flags & 0xffff0000) == 0x10000)
 
+gn_error gnsys_check_index_crc(gn_uint32 selector)
+{
+    return check_index_crc_db(selector);
+}
+
+gn_error check_index_crc_db(gn_uint32 selector)
+{
+    return 0;
+}
+
+gn_error reset_index_crc(const gn_char *path)
+{
+    return 0;
+}
+
+gn_error crc32_file(const gn_char *path, gn_uint32 *crc, gn_uint32 offset)
+{
+    return 0;
+}
+
+void gnedb_lookup_mid(void *handle, const void *mid, void *data, gnedb_lookup_fn callback)
+{
+    gn_error error;
+    gn_error status = DBERR(GNERR_NOTFOUND);
+    gn_edb *edb = NULL;
+    gn_uint32 index = 1;
+
+    if (_edb_check_status_handle(handle, &edb, 1) != 0) {
+        status = 0;
+        return;
+    }
+    if ((edb->selector & 0x1001) == 0x1001)
+        index = 1;
+    else if ((edb->selector & 0x1002) == 0x1002)
+        index = 1;
+    edb->callback = callback;
+    edb->callback_data = data;
+    if (edb->dvd_db != NULL)
+        status = db_fetch_records(edb->dvd_db, edb_fetch_callback, edb, index, mid, 16);
+    if (status == DBERR(GNERR_NOTFOUND)) {
+        if (edb->toc_db != NULL)
+            status = db_fetch_records(edb->toc_db, edb_fetch_callback, edb, index, mid, 16);
+    }
+    edb->callback = NULL;
+    edb->callback_data = NULL;
+}
+
 gn_error gnedb_lookup_fuzzy(void *handle, const gn_fuzzy_value *value, void *data, gnedb_lookup_fn callback)
 {
     gn_error error;
