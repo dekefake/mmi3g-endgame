@@ -3503,13 +3503,6 @@ Differences are the number of instructions of the best draft that differ.
     firmware has the copy of `to` below the spilled `visitor`. Needs `first -= (m_offsets[first] == from) & (first != 0)` and
     `break` in both loops; `offset` before `child` matches the `add #8`/`add #20` order. Ruled out: `const` on the other parameters, a local copy of `visitor`, non-const `to`, `-fno-cse-skip-blocks`, `-fno-cse-follow-jumps`, `-fno-gcse`, `-fno-if-conversion`, `-fno-loop-optimize`, `-fschedule-insns`, `-gcc=3.3`.
 
-## Terrain and trail tiles (0x8cf0300-0x8cf0e00, `terrain/`, `trail/`)
-
-- Parked:
-  - `08cf093c` (`CSoarTerrain::getContainer`): the firmware keeps `this` on the stack and the oldest timestamp in `r11`, ours the other way
-    round. Ruled out: entry references and pointers, a counter shared by both loops, an inline finder, helpers by
-    reference, assignment order.
-
 ## XAC database (0x8cf0e00-0x8cf6100, `xac/`)
 
 - Parked:

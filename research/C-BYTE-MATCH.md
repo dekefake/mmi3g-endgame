@@ -16099,3 +16099,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - A constant that the firmware loads once before some calls and loads again for a store further down: two causes at once. The scheduler moves a load
   over a call only if its variable already crosses a call, so the constant is a variable set before the calls (`int origin = 0;`). The second load
   means that cse does not reach the store: its condition went through a `bool` (`bool isNew = false; if (a && b) isNew = true; if (isNew) ...`).
+- Two variables that get neighbouring registers (`r10`, `r11`) before others with more uses: a local struct of two words (`struct SOldest { UInt32
+  m_entry; int m_timestamp; } oldest;`). It is one 8-byte pseudo, and the size counts in the allocation priority.
