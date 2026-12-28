@@ -15965,3 +15965,23 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A reference declared only after the first call** (`const Job &job` behind `updateConnectionInfo()`) changes the order in
   which addresses are formed (`CSWDLDevCtrlProgress::onFlashEvent`).
 - **GCC 3.4 crashes on a multiple inheritance thunk of the first function in a file**: put another function ahead of it.
+- **No `extu.b` after a `||`/`&&`/compare result stored in a byte**: the function was compiled as C, not C++ (`nextRestArea`).
+- **`T *const self` marks the stack slot of the parameter unchanging**, so later passes drop repeated reloads of it
+  (`CRGLaneMarks::joinMarks`).
+- **An empty asm without outputs is volatile.** With no clobber list it empties cse's table, so addresses are formed again behind
+  it; any clobber (`: "r2"`) avoids that. It also clears reload's record of what the registers hold.
+- **Two argument loads swapped before a call at equal priority**: sched2 takes the insn with more dependents. An asm after the
+  call that clobbers `r5` adds one to the load of `r5`; an asm without outputs behind it cuts off all later dependents
+  (`CADBView::CADBView`). Put it in a comma expression to land ahead of the destructors of temporaries.
+- **Each empty asm counts 2 bytes in the length estimate that places the constant pool.** A pool that comes a few insns early
+  has too many of them ahead of it (`CPMMEBaseDBLCtrl::selectList`).
+- **Member or slot addresses formed before two tests in the same registers**: gcse hoisted them, so both arms compute them
+  (`CPMMEPlayerFolderCtrl::folderNeighbours`).
+- **The same function twice in the constant pool**: it has two symbol names. A name given with `__asm__("X")` is not
+  shared with the plain mangled name of a method.
+- **A stack slot for a one-byte value**: a struct with one `unsigned char` returned by an inline helper stays in memory, a plain
+  `unsigned char` does not (`CGInformationActionHandler::updateStationInfoHD`).
+- **The stack popped directly after a call with stack arguments, before the result is stored**: the call sits in an inline
+  wrapper (`openSystemTime`).
+- **An object pointer stored to a slot and read back at once**: a class parameter passed by value. Check how the
+  caller declares it (`readRows`).

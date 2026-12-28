@@ -2535,13 +2535,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 ## Address book, profile manager and DTC collectors (0x08880000-0x0889ffff)
 
 - Parked:
-  - `08886d8c` (`CADBView` constructor): only the last seven of the eight middle `m_lastEntryQueries.insert` calls
-    differ, the original has `mov r8,r5` before the `jsr` and the map load in the slot, ours the reverse (33 lines).
-    Ruled out: other initialiser orders and sets, `int` keys, named strings, a map reference, inner blocks, strict
-    aliasing, `-fno-gcse`, `-fno-regmove`, `-frename-registers` and the cse flags.
-    In sched2 the move and the load have the same priority; ours picks the load for its dependents (7 against 5) and
-    its earlier position. Best draft: `out/drafts/CADBView_ctor.cc`.
-    Later retry: 32 lines. Folded null tests change nothing; not rewritten from the listing.
   - `0888edb0` (`CSPHNetworkMasterDtcCollector` constructor): the original keeps `this + 252` in `r13` throughout and
     recomputes `this + 256` and `this + 272` for the attach calls; ours recomputes `this + 252` after the first join
     (23 lines, first null check nested, the other two not). Ruled out: every nesting of the three asserts, ternary

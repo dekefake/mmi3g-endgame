@@ -9374,6 +9374,7 @@ split src/MMI3GApplication/addressbook/CADBSpeller.cc
 split src/MMI3GApplication/addressbook/CADBSpellerBase.cc
 split src/MMI3GApplication/addressbook/normalizeInitial.cc
 split src/MMI3GApplication/addressbook/CADBView.cc
+split src/MMI3GApplication/addressbook/CADBView_constructor.cc
 split src/MMI3GApplication/addressbook/CADBNumberMatching.cc
 split src/MMI3GApplication/addressbook/CAddressbookTEFWriter.cc
 split src/MMI3GApplication/addressbook/CAddressbookCommandHandler_hashcode.cc
