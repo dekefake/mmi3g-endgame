@@ -22,18 +22,22 @@ int ListItemGetTotalHeight(int w, int id) __asm__("FUN_08a26a1c");
 int ListItemIsSelectable(int w, int id) __asm__("FUN_08a26b6c");
 int ListIndexOfItem() __asm__("FUN_08a26b9c");
 int ListItemGetIndent(ListItem *item) __asm__("FUN_08a26c08");
+void ListUpdateWidth(int w) __asm__("FUN_08a26c64");
 int ListTextAt(int w, int index) __asm__("FUN_08a26ce0");
 int ListMeasureItem(Window *w, int *item) __asm__("FUN_08a26d74");
 int ListLayoutItems(int w, int width) __asm__("FUN_08a2716c");
-int ListCountLines() __asm__("FUN_08a27200");
+int ListCountLines(int w) __asm__("FUN_08a27200");
 void ListGetPreferredSize() __asm__("FUN_08a27404");
+int ListNextSelectable() __asm__("FUN_08a2749c");
+int ListPreviousSelectable() __asm__("FUN_08a27564");
 int ListIsMultiple(int w) __asm__("FUN_08a2797c");
 int ListIsPopup(int w) __asm__("FUN_08a27a60");
 int ListIsPicked(int w) __asm__("FUN_08a27ae0");
 int ListValueAt(int w, int index) __asm__("FUN_08a27db8");
 int ListMeasureItemHeight(Window *w, int *item) __asm__("FUN_08a27e28");
 void ListSetTopIndex(int w, int index) __asm__("FUN_08a27f14");
-void ListFindSelected() __asm__("FUN_08a285d0");
+int ListHasMoreBelow() __asm__("FUN_08a28110");
+void ListFindSelected(int w, int *index, int *item) __asm__("FUN_08a285d0");
 int ListGetSelectedIndex(int w) __asm__("FUN_08a286a8");
 int ListIndexAfterRemove(int w, int removed, int index) __asm__("FUN_08a28a7c");
 void ListLayoutScrollBar(Window *w) __asm__("FUN_08a28ab8");
@@ -48,6 +52,7 @@ int ListKeyEnter() __asm__("FUN_08a2a254");
 int ListKeyHome() __asm__("FUN_08a2a5e4");
 int ListKeyEnd() __asm__("FUN_08a2a654");
 int ListPointerRelease(int w, int event) __asm__("FUN_08a2a898");
+int ListGetScrollKeys(int w) __asm__("FUN_08a2a914");
 int ListEnableByName(int w, int *request) __asm__("FUN_08a2ac00");
 int ListEnableByValue(int w, int *request) __asm__("FUN_08a2ac90");
 int ListSetFont() __asm__("FUN_08a2ad20");
@@ -70,14 +75,17 @@ char * HeapLock() __asm__("FUN_08b03e80");
 void HeapUnlock() __asm__("FUN_08b03ea8");
 char * StrHandleLock() __asm__("FUN_08b03f08");
 void StrHandleUnlock() __asm__("FUN_08b03f30");
+char * StoreLock() __asm__("FUN_08b04cc8");
 char * StoreDeref() __asm__("FUN_08b04d18");
 int StrHandleDup() __asm__("FUN_08b8f718");
 int StrHandleLength() __asm__("FUN_08b8f848");
 int FUN_08a265ac();
+int FUN_08a266c8();
 void FUN_08a26ab8();
 void FUN_08a26af4();
 int FUN_08a26d4c();
 int FUN_08a26e3c();
+int FUN_08a272c8();
 int FUN_08a2739c();
 int FUN_08a27638();
 int FUN_08a277dc();
@@ -87,6 +95,7 @@ int FUN_08a27b50();
 void FUN_08a27e7c();
 int FUN_08a27eac();
 int FUN_08a27ee0();
+int FUN_08a27f8c();
 int FUN_08a28370();
 int FUN_08a2870c();
 void FUN_08a28e34();
@@ -124,6 +133,7 @@ int FUN_08a36fe8();
 int FUN_08a37348();
 void FUN_08a37624();
 void FUN_08a3766c();
+int FUN_08a376a0();
 void FUN_08a376ba();
 int FUN_08a376e8();
 void FUN_08a3828c();
@@ -396,6 +406,28 @@ int ListItemGetIndent(ListItem *item)
 	return 0;
 }
 
+void ListUpdateWidth(int w)
+{
+	List *l = (List *)WindowLock(w);
+
+	if (!l->wide)
+		l->width = 30;
+	else {
+		ListStore *items;
+		int id;
+
+		l->width = 0;
+		items = &l->items;
+		for (id = items->first; id; id = FUN_08a6bd54(items, id)) {
+			int n = ListItemGetWidth(w, id);
+
+			if (n > l->width)
+				l->width = n;
+		}
+	}
+	WindowUnlock(w);
+}
+
 int ListTextAt(int w, int index)
 {
 	int text = 0;
@@ -439,6 +471,25 @@ int ListLayoutItems(int w, int width)
 		WindowUnlockData(w);
 	}
 	return r;
+}
+
+int ListCountLines(int w)
+{
+	int n = 0;
+	List *l = (List *)WindowLock(w);
+
+	if (FUN_08a26d4c(w)) {
+		if (FUN_08a265ac(w) > 0) {
+			ListStore *items = &l->items;
+			int id;
+
+			for (id = items->first; id; id = FUN_08a6bd54(items, id))
+				n += LIST_ITEM(l, id)->lines;
+		}
+	} else
+		n = FUN_08a265ac(w);
+	WindowUnlock(w);
+	return n;
 }
 
 int ListIsMultiple(int w)
@@ -495,6 +546,32 @@ void ListSetTopIndex(int w, int index)
 	l->f2c = index;
 	l->f28 = ListItemAt(w, index);
 	WindowUnlock(w);
+}
+
+void ListFindSelected(int w, int *index, int *item)
+{
+	int n = 0;
+	List *l = (List *)WindowLockData(w);
+	ListStore *items = &l->items;
+	int id = items->first;
+	int found = -1;
+	int which = 0;
+
+	for (; id; id = FUN_08a6bd54(items, id)) {
+		if (LIST_LOCK_ITEM(l, id)->flags & 0x10) {
+			LIST_UNLOCK_ITEM(l, id);
+			which = id;
+			found = n;
+			break;
+		}
+		n++;
+		LIST_UNLOCK_ITEM(l, id);
+	}
+	if (index)
+		*index = found;
+	if (item)
+		*item = which;
+	WindowUnlockData(w);
 }
 
 int ListGetSelectedIndex(int w)
@@ -697,6 +774,28 @@ int ListPointerRelease(int w, int event)
 		r = 1;
 	}
 	return r;
+}
+
+int ListGetScrollKeys(int w)
+{
+	int keys;
+	int distance;
+	int next;
+	int index;
+	int id;
+
+	if (FUN_08a376a0(w))
+		return 0;
+	keys = 0x10;
+	if (!FUN_08a272c8(w))
+		return 0x10;
+	index = FUN_08a27a2c(w);
+	id = FUN_08a27f8c(w);
+	if (FUN_08a266c8(w) || (index >= 0 && ListPreviousSelectable(w, id, &distance, &next)))
+		keys = 0x15;
+	if (ListHasMoreBelow(w) || (index >= 0 && ListNextSelectable(w, id, &distance, &next)))
+		keys |= 10;
+	return keys;
 }
 
 int ListEnableByName(int w, int *request)

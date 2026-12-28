@@ -3,9 +3,12 @@
 
 int WindowSystemCreateWindow(int w, int display, int a, int b, int c, int d, int e) __asm__("FUN_08a1fc60");
 void WindowSystemResetFonts(char *w) __asm__("FUN_08a1fc84");
+int WindowSystemGetClassSize(int w, int *type) __asm__("FUN_08a1ff24");
 void DisplayOverrideOps(int **d, int **ops) __asm__("FUN_08a20054");
 int DisplayInit(int *d, int a, int b) __asm__("FUN_08a20144");
 void SurfaceSetOrigin() __asm__("FUN_08a2040c");
+int LabelAddChildren() __asm__("FUN_08a205e4");
+int IconAddImages() __asm__("FUN_08a25384");
 char * HeapAllocLocked() __asm__("FUN_08b04ad4");
 void FUN_08a20128();
 void FUN_08a20338();
@@ -25,6 +28,11 @@ void FUN_08a20458();
 void FUN_08a2047e();
 void FUN_08a20490();
 int FUN_08a204a2();
+int FUN_08a21740();
+int FUN_08a22a50();
+int FUN_08a25838();
+int FUN_08a2bd00();
+int FUN_08a2e184();
 void FUN_08a3d3a0();
 int FUN_08a3de94();
 int FUN_08a3e0d8();
@@ -40,6 +48,27 @@ void WindowSystemResetFonts(char *w)
 
 	FUN_08a3d3a0(*fonts);
 	FUN_08a3de94(*fonts);
+}
+
+int WindowSystemGetClassSize(int w, int *type)
+{
+	switch (*type) {
+	case 5:
+		return FUN_08a2bd00(w);
+	case 6:
+		return IconAddImages(w);
+	case 7:
+		return LabelAddChildren(w);
+	case 8:
+		return FUN_08a21740(w);
+	case 9:
+		return FUN_08a2e184(w);
+	case 10:
+		return FUN_08a25838(w);
+	case 11:
+		return FUN_08a22a50(w);
+	}
+	return 0;
 }
 
 void DisplayOverrideOps(int **d, int **ops)

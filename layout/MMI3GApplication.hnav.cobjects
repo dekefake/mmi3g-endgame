@@ -12073,3 +12073,8 @@ split src/MMI3GApplication/netfront/iconwidget.c
 split src/MMI3GApplication/netfront/listbox.c
 split src/MMI3GApplication/netfront/statictext.c
 split src/MMI3GApplication/netfront/windowsystem.c
+split src/MMI3GApplication/netfront/controlinit.c
+split src/MMI3GApplication/netfront/scrollbar.c
+split src/MMI3GApplication/netfront/textfield.c
+split src/MMI3GApplication/netfront/ui.c
+split src/MMI3GApplication/netfront/widgetdraw.c

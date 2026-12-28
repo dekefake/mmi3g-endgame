@@ -28,6 +28,7 @@ int BrowserUiResize(Browser *b, int page, int frame, int c, int view) __asm__("F
 int BrowserUiBlur(Browser *b, int page) __asm__("FUN_08a47740");
 int BrowserUiPosition(Browser *b, int page, Viewport *v) __asm__("FUN_08a478f8");
 int BrowserUiFocus(Browser *b, int page) __asm__("FUN_08a47968");
+int BrowserUiPluginMissing(int *b, int id) __asm__("FUN_08a479c0");
 int BrowserUiStatus(Browser *b, int page, int text) __asm__("FUN_08a47a60");
 int BrowserUiLinkInfo(Browser *b, int *frame, int kind, int url) __asm__("FUN_08a47ad0");
 int BrowserUiFrameState(Browser *b, int *frame, int state) __asm__("FUN_08a47b50");
@@ -64,6 +65,7 @@ int FUN_08a50114();
 int FUN_08a529c8();
 int FUN_08a5f200();
 int FUN_08a5fcc0();
+int FUN_08af01d8();
 int FUN_08afe048();
 void FUN_08b88b74();
 int FUN_08bd5d68();
@@ -415,6 +417,25 @@ int BrowserUiFocus(Browser *b, int page)
 	UiRequestInit(&r);
 	r.type = 23;
 	r.data[0] = page;
+	if (BrowserPostUiRequest(b, &r))
+		return 1;
+	UiRequestFree(&r);
+	return 0;
+}
+
+int BrowserUiPluginMissing(int *b, int id)
+{
+	UiRequest r;
+	int ****p;
+
+	if (!(b[0x12760 / 4] & 1))
+		return 1;
+	UiRequestInit(&r);
+	r.type = 24;
+	r.data[0] = id;
+	p = (int ****)FUN_08af01d8((char *)b + 0x1275c, id);
+	r.data[1] = *(int *)(**(int **)((char *)***p + 88) + 24);
+	r.data[2] = *(int *)(**(int **)((char *)***p + 88) + 28);
 	if (BrowserPostUiRequest(b, &r))
 		return 1;
 	UiRequestFree(&r);

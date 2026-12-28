@@ -3,6 +3,7 @@
 
 int DropDownGetList() __asm__("FUN_08a22fc4");
 int DropDownIsOpen() __asm__("FUN_08a22ffc");
+void DropDownInvalidateOwner(int w) __asm__("FUN_08a238d0");
 void DropDownOpen() __asm__("FUN_08a239bc");
 void DropDownTranslateEvent() __asm__("FUN_08a23c54");
 void DropDownSetDisabled(Window *w, int disabled) __asm__("FUN_08a23d88");
@@ -19,6 +20,7 @@ int ListPointerRelease() __asm__("FUN_08a2a898");
 int ListGetScrollKeys() __asm__("FUN_08a2a914");
 int WindowGetUi() __asm__("FUN_08a36cf0");
 void WindowInvalidate() __asm__("FUN_08a374c4");
+void WindowSetClip() __asm__("FUN_08a38f10");
 void FUN_08a24e2c();
 void FUN_08a27a9c();
 void FUN_08a297a0();
@@ -31,9 +33,42 @@ int FUN_08a2a5b4();
 int FUN_08a2a5cc();
 int FUN_08a2a748();
 int FUN_08a31298();
+int FUN_08a338ec();
+int FUN_08a33ec4();
+void FUN_08a34cdc();
+int FUN_08a36118();
+void FUN_08a36148();
+void FUN_08a36d7c();
 int FUN_08a36fe8();
+int FUN_08a37230();
 void FUN_08a3766c();
 int FUN_08a376a0();
+void FUN_08a3900c();
+void FUN_08a390d4();
+void FUN_08a43258();
+
+void DropDownInvalidateOwner(int w)
+{
+	int area[4];
+	int clip[4];
+	int popup = DropDownGetList(w);
+	int parent;
+	int top;
+	int g;
+
+	FUN_08a36d7c(popup, area);
+	parent = FUN_08a36fe8(popup);
+	top = FUN_08a33ec4(parent);
+	FUN_08a34cdc(parent, area, area);
+	g = FUN_08a36118(top, area);
+	if (g) {
+		FUN_08a3900c(top, g, clip);
+		WindowSetClip(top, g, area);
+		FUN_08a43258(FUN_08a37230(top), FUN_08a338ec(top), g, area);
+		FUN_08a390d4(top, g, clip);
+		FUN_08a36148(top, g);
+	}
+}
 
 void DropDownSetDisabled(Window *w, int disabled)
 {
