@@ -51,19 +51,15 @@ struct ev_graph {
     unsigned flags;
 };
 
-extern const char str_producer[] __asm__("s_082a215c");
-extern const char str_listener[] __asm__("s_082a2170");
-
 void *realloc(void *p, unsigned n);
 void free(void *p);
 void *memmove(void *d, const void *s, unsigned n);
 void *AoGetInterface(void *aoi, const char *name, int ver, int x);
-
 struct intset *intset_collect(int (*next)(void *ctx, int *val, int *state), void *ctx, struct intset *s) __asm__("FUN_08083b40");
 int ev_id_index(struct ev_graph *g, struct mm_filter *f) __asm__("FUN_080842c0");
 int ev_node_index(struct ev_graph *g, struct mm_filter *f) __asm__("FUN_08084300");
-
 int ev_graph_add(struct ev_graph *g, struct mm_filter *f) __asm__("FUN_08084680");
+int ev_graph_remove(struct ev_graph *g, struct mm_filter *f) __asm__("FUN_08084800");
 
 int ev_graph_add(struct ev_graph *g, struct mm_filter *f)
 {
@@ -82,7 +78,7 @@ int ev_graph_add(struct ev_graph *g, struct mm_filter *f)
         g->nodes = p;
     }
     g->filters[n] = f;
-    ifc = AoGetInterface(f->aoi, str_producer, 100, 0);
+    ifc = AoGetInterface(f->aoi, "MediaEventProducer", 100, 0);
     g->nodes[n].producer = ifc;
     if (ifc) {
         intset_collect(g->nodes[n].producer->next, f, &g->nodes[n].evs);
@@ -90,7 +86,7 @@ int ev_graph_add(struct ev_graph *g, struct mm_filter *f)
             g->flags |= 1;
     } else
         g->nodes[n].evs = (struct intset){ 0, 0 };
-    if ((g->nodes[n].listener = AoGetInterface(f->aoi, str_listener, 100, 0)))
+    if ((g->nodes[n].listener = AoGetInterface(f->aoi, "MediaEventListener", 100, 0)))
         intset_collect(g->nodes[n].listener->next, f, &g->nodes[n].subs);
     else
         g->nodes[n].subs = (struct intset){ 0, 0 };
@@ -98,8 +94,6 @@ int ev_graph_add(struct ev_graph *g, struct mm_filter *f)
     g->count++;
     return 0;
 }
-
-int ev_graph_remove(struct ev_graph *g, struct mm_filter *f) __asm__("FUN_08084800");
 
 int ev_graph_remove(struct ev_graph *g, struct mm_filter *f)
 {

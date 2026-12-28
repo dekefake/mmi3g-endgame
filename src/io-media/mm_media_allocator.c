@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=2.95 -O2 */
 /* asmtree-syms: calloc=0x08045510 pthread_mutex_init=0x08045d14 pthread_cond_init=0x0804581c pthread_mutex_destroy=0x08045c3c free=0x08045e64 pthread_cond_destroy=0x08045cb4 mmap=0x08045438 munmap=0x08045108 pthread_mutex_lock=0x08045c48 pthread_mutex_unlock=0x08045a5c pthread_cond_wait=0x08045c54 pthread_cond_signal=0x08045024 atomic_add=0x08045264 atomic_sub=0x08045a2c */
-struct mm_alloc;
+#include "mm_alloc.h"
 
 struct mm_mbuf {
     struct mm_alloc *alloc;

@@ -16,8 +16,6 @@ struct ao_deconstructor {
     void (*destroy)(struct mm_filter *f);
 };
 
-extern const char str_deconstructor[] __asm__("s_082a2184");
-
 void *AoGetInterface(void *aoi, const char *name, int ver, int x);
 int ev_graph_add(struct mm_graph *g, struct mm_filter *f) __asm__("FUN_08084680");
 int ev_graph_remove(struct mm_graph *g, struct mm_filter *f) __asm__("FUN_08084800");
@@ -34,7 +32,7 @@ struct mm_filter *MmCreateFilter(struct mm_graph *g, void *aoi)
             g->err = 22;
             goto out;
         }
-        ops = AoGetInterface(aoi, str_deconstructor, 100, 0);
+        ops = AoGetInterface(aoi, "AODeConstructor", 100, 0);
         if (ops == 0) {
             e = 0xfa0;
             goto err;
@@ -68,7 +66,7 @@ int MmDestroyFilter(struct mm_filter *f)
         return 22;
     ev_graph_remove(f->graph, f);
     aoi = f->aoi;
-    ops = AoGetInterface(aoi, str_deconstructor, 100, 0);
+    ops = AoGetInterface(aoi, "AODeConstructor", 100, 0);
     if (ops) {
         ops->destroy(f);
         ev_iface_release(aoi);

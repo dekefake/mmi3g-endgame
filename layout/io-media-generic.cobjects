@@ -34,47 +34,12 @@
 0805b1a0 src/io-media/mediafs_dev.c .rodata=080897d8
 0805c9a0 src/io-media/mediafs_buf.c
 0805cbe0 src/io-media/xml_node.c
-0805cf20 src/io-media/xml_error.c
+0805cf20 src/io-media/xml_error.c .bss=08091390
 0805d000 src/io-media/xml_name.c
 0805d080 src/mme-becker/xml_code.c .rodata=08089afc -qnx -O1 -fno-function-cse -fno-delayed-branch
-0805d4e0 src/io-media/xml_tree.c
-0805d680 src/io-media/xml_text.c
-0805d7c0 src/io-media/xml_tag.c
-0805d880 src/io-media/xml_text_node.c
-0805d980 src/io-media/xml_parse.c
-0805dc60 src/io-media/xml_load.c
-0805de40 src/io-media/xml_children.c
-0805df80 src/io-media/xml_parse_error.c
-0805e000 src/io-media/xml_write.c
-0805e120 src/io-media/xml_write_buf.c
-0805e140 src/io-media/xml_write_escaped.c
-0805e2e0 src/io-media/xml_write_element.c
-0805e4e0 src/io-media/xml_write_text.c
-0805e520 src/io-media/xml_write_doc.c
-0805e580 src/io-media/xml_write_node.c
-0805e660 src/io-media/xml_save.c
-0805e740 src/io-media/xml_save_file.c
-0805e860 src/io-media/xml_path.c
-0805e940 src/io-media/xml_path_wrap.c
-0805e9c0 src/io-media/xml_find.c
-0805eba0 src/io-media/xml_value.c
-0805eda0 src/io-media/mmf_init.c
-0805ef20 src/io-media/mmf_resources.c
-0805f240 src/io-media/mmf_stream_info.c
-0805f4e0 src/io-media/cp1252_utf8.c
-0805f660 src/io-media/mm_text_swap.c
-0805f960 src/io-media/mm_text_int.c
-0805fbe0 src/io-media/mm_text_norm.c
-0805fe20 src/io-media/mm_value_convert.c
-08060200 src/io-media/mm_tags.c
-08060460 src/io-media/mm_file_meta.c
-08060780 src/io-media/mm_parser_tags.c
-08060800 src/io-media/mmf_play_state.c
-08060940 src/io-media/mmf_error_event.c
-08060b00 src/io-media/mmf_prefetch.c
-08060e60 src/io-media/mmf_queue_config.c
-08060fc0 src/io-media/charconvert.c
-08061220 src/io-media/mm_text_convert.c
+0805d4e0 src/io-media/xml_tree.c .rodata=08089b4c .bss=08091394
+0805eda0 src/io-media/mmf_module.c .rodata=08089c3c
+08060fc0 src/io-media/charconvert.c .rodata=0808a338 .bss=080913a4
 080612c0 src/mmf/MmInitialize.c .rodata=0808a4a8 -qnx -O2 -fno-delayed-branch
 08061340 src/io-media/mm_set_graph_params.c
 08061380 src/io-media/mm_set_graph_string.c
@@ -86,32 +51,14 @@
 08061aa0 src/io-media/event_routes.c
 08061da0 src/io-media/event_graph.c
 08061ec0 src/io-media/mm_event.c
-08062200 src/io-media/event_graph_filters.c
+08062200 src/io-media/event_graph_filters.c .rodata=0808a4c4
 08062500 src/io-media/event_iface.c
 08062520 src/io-media/mm_graph_create.c
-08062740 src/io-media/mm_filter_create.c
-08062860 src/io-media/mm_channel.c
-08062920 src/io-media/mm_channel_acquire.c
-08062b40 src/io-media/mm_channel_propagate.c -redefine-sym=_default_media_memory_allocator=d_0808fc24
-08062d40 src/io-media/mm_graph_sort.c
-08062ec0 src/io-media/mm_graph_finalize.c
-08063080 src/io-media/mm_format_negotiate.c
-080631c0 src/io-media/mm_format_merge.c
-080632a0 src/io-media/mm_alloc_attach.c
-08063380 src/io-media/mm_channel_attach.c
-08063600 src/io-media/mm_channel_detach.c
-08063820 src/io-media/mm_control.c
-08063fc0 src/io-media/mm_set_input_position.c
-080641a0 src/io-media/mm_trick_mode.c
-08064280 src/io-media/mm_scan.c
-08064580 src/io-media/mm_status.c
-08064760 src/io-media/mm_resource.c
-08064a20 src/io-media/mm_find_filter.c
-08065220 src/io-media/mm_print_graph.c
-080653c0 src/io-media/mm_find_reader.c
-08065820 src/io-media/mm_clock.c
+08062740 src/io-media/mm_filter_create.c .rodata=0808a4ec
+08062860 src/io-media/mm_graph.c .rodata=0808a4fc
+08065760 src/io-media/mm_clock.c .data=0808fc04
 08065ea0 src/io-media/mm_media_allocator.c
-08066320 src/io-media/mm_media_buf_ref.c
+08066320 src/io-media/mm_media_buf_ref.c .data=0808fc24
 080664a0 src/io-media/aoi_vlog.c
 080664e0 src/io-media/aoi_load.c
 080666e0 src/io-media-generic/audio_writer.c .rodata=0808aa98 .data=0808fc40 -qnx -O2 -fno-function-cse -fno-delayed-branch
