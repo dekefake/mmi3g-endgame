@@ -2837,21 +2837,6 @@ Parked:
     inline predicates for the fragment size test (also split the info address), a second folded condition on that
     test, a reference to params or to params.format from the size test or from the memset on, with the format or all
     later fields through it.
-  - `08555a98` (`openSystemTime`, 64 lines): C, `-O3 -fno-gcse` like `timemanager/hbSystemTime.c`. It keeps its 0 and its
-    result in own registers from the start. Ruled out: single and split returns, an inline body with a wrapper,
-    `-fno-regmove`, `-fno-cse-skip-blocks` and the other `-O3` passes one by one. Retry, 7 lines left: with `-fno-rerun-cse-after-loop` added (the
-    file's four other functions still match with it) and
-    `int result = 0; if (!systemTime) { int error = openError; if (error != 0 && error != 2) { result = -1;
-    *errorNumber() = error; } else { ...open and map...; result = isMapped(); } } else { result = isMapped(); }
-    return result;` the code is the original's but for two allocations: the zero gets `r11` and `number` `r10` (swapped
-    in the original, global alloc takes `number` first), and with that the `errorNumber` address is called through `r0`,
-    not `r11`. How it works: cse1 reuses the dead initial 0 for `*number = 0`, the `mmap` offset and `systemTime = 0`,
-    `-fweb` gives that web its own register and the `-1`/`isMapped()` web `r9`; cse2 would replace two of the zeros by
-    the tested `and` value; the two inline checks are merged again by crossjumping, which is what lets the entry branch
-    skip the null test. A plain zero local is single-set and its load moves to the first use. Ruled out for the swap:
-    `number` declared at the top, explicit `result` in the three zero places, store order, swapped arms, `goto done` and
-    early `return` forms (all worse).
-    Later retry: 14 lines. No new shape found.
 - No functions of their own (the first instructions belong to the function before, or static initialisation):
   `08557178 08557690`.
 
