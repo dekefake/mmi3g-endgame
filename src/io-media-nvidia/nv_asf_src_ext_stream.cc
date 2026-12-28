@@ -29,19 +29,18 @@ struct NvByteArray {
 
 struct NvGuid {
     unsigned char b[16];
-} __attribute__((aligned(4)));
+};
 
 struct NvAsfPayloadExt {
-    unsigned char id[16];
+    NvGuid guid;
     unsigned short size;
-    unsigned short pad;
-    unsigned short info_len[2];
-    unsigned short info[2];
+    unsigned info_len;
+    const unsigned char *info;
 };
 
 struct NvAvItem {
     NvGuid id;
-    union { unsigned short size; char u_size_; };
+    unsigned short size;
 };
 
 struct NvAvConf {
@@ -132,12 +131,7 @@ template <int N> int CDemuxAsf::OnExtStream(NvAsfExtStream *o)
     NvAvConf &c = m_map[o->stream];
     c.list.clear();
     for (unsigned i = 0; i < o->ext_count; i++) {
-        NvAvItem it;
-        NvAvItem tmp;
-        NvAvItem *p = (NvAvItem *)memcpy(tmp.id.b, o->exts[i].id, 16);
-        p->size = o->exts[i].size;
-        it.id = tmp.id;
-        it.size = tmp.size;
+        NvAvItem it = { o->exts[i].guid, o->exts[i].size };
         c.list.push_back(it);
     }
     if (o->has_props) {
