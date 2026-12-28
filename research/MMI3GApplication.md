@@ -3511,7 +3511,8 @@ Differences are the number of instructions of the best draft that differ.
 
 - Parked:
   - `08cf093c` (`CSoarTerrain::getContainer`): the firmware keeps `this` on the stack and the oldest timestamp in `r11`, ours the other way
-    round. Ruled out: entry references and pointers, a counter shared by both loops.
+    round. Ruled out: entry references and pointers, a counter shared by both loops, an inline finder, helpers by
+    reference, assignment order.
 
 ## XAC database (0x8cf0e00-0x8cf6100, `xac/`)
 
@@ -3524,7 +3525,8 @@ Differences are the number of instructions of the best draft that differ.
     copies, with a clip rectangle, ellipsis and drawn bounds): all share an inlined anchor computation in front of `CGPRFEngine::layout`
     (margin for outline 1 and 2, then `CGMapJVOverlay` 24 as horizontal and 28 as vertical alignment, 44 as baseline). The firmware keeps
     `x` and a second copy of the rectangle's `x` in two registers, ours merges them; it tests `alignment & 1` with `tst #1,r0`. Ruled out:
-    alignment helpers by value and by reference, `switch`, conditional expressions, direct member reads.
+    alignment helpers by value and by reference, `switch`, conditional expressions, direct member reads, a struct for the anchor, an inline
+    layout function. Best draft of `08cf982c`: 17 lines, with `y += h - 1` in place.
   - `08cfb088` (`CGLetterImageCache::drawLetter` on a draw context): a `tst` of `isRotated` is scheduled earlier and
     `isRotated ? 0 : angle` branches the other way. Needs a named colour, centre and rectangle parts in each branch, the background
     colour and `baseline + CScreenPoint(1, 1)` as temporaries. Ruled out: other parameter types, an angle
@@ -3540,7 +3542,7 @@ Differences are the number of instructions of the best draft that differ.
   - `08cfed3c` (`CGPRFont::createGlyph`): the firmware tests `angle < 0` again after the assertion and keeps `code` and `isExact` on the stack.
   - `08cfef10` (`CGPRFont::areCrossing`): only float registers differ in the two rotations. Plain `float`s, not `CGPRFFloat`; the four
     test vectors keep their own stack slots. Ruled out: coordinates as `int`, reused variables, factor and term orders, products as locals,
-    `-=`/`+=` on the first product.
+    `-=`/`+=` on the first product. Best: 25 lines with an `int` result, `if (((a && b) || (c && d)) != 0)` and `CGPRFStep(int, int)`.
 
 ## Navigation MOST devices 0x8e0-0x8e2 (`nav/CNavExDevice*`, `nav/CNavExLogdev*`)
 
@@ -3605,8 +3607,9 @@ Differences are the number of instructions of the best draft that differ.
   difference behind both conditionals, in an inline helper. In both arms of the `y` conditional gcse hoists it behind the loads as in the firmware, but
   into a register of its own (`mov r1,r4`), which moves the rest. Draft `08d57f54.cc` with a patch for `CGManeuverTile.h`.
   All 139 statement orders of the slip road block, a loop note and a reference local at each statement are ruled out.
-- Parked `08d52a30` (adds a text part to a line of a sign, about 45 lines): the address of the zero position at frame offset 56 is kept in `r9`
-  for the later rectangle, ours computes it again. The empty rectangle comes from an inline function; 144 bytes of the frame are unused.
+- Parked `08d52a30` (adds a text part to a line of a sign, 17 lines): the address of the zero position at frame offset 56 is kept in `r9`
+  for the later rectangle, ours computes it again; `offset = 0` loads a new zero. In the branch that does not fit, an empty rectangle, a copy
+  of the text and an unused `int[36]` give the frame. Ruled out: nested or named tests of flag 7, extent in a helper, `do while (0)`, flags.
 - Parked `08d53724` (draws the texts of a sign line by line, 50 lines): the two loops that shorten the text test the width at the bottom without a
   copy at the top, and read it from the frame. A helper with two returns gives the loops, but then the address of the area stays in a register.
   Ruled out: a size by value (adds a `memcpy`), members and helpers for the comparison.
