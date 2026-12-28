@@ -455,7 +455,7 @@ each has a file of its own for build facts and parked functions (`PSSBSSProcess.
     alignment, but QNX's scheduler puts pc-relative loads above the prologue pushes, which no FSF build does.
     SjLj functions are replaced one at a time: the cobjects line places the object's LSDA with
     `.gcc_except_table=<addr>` (see io-media-nvidia.md).
-  - ndr (C++ and C, no exceptions or RTTI): FSF GCC 3.4.4 `-O2 -fno-gcse -frename-registers -fno-regmove
+  - ndr (C++ and C, no exceptions or RTTI): QNX's GCC 3.4.4 with 4-byte `bool` (`$GCC_3_4_4_SJLJ`) `-O2 -fno-gcse -frename-registers -fno-regmove
     -fno-align-jumps -fno-align-functions -fno-strict-aliasing`. Call addresses in `r2`-`r13` that change from call to call, loaded
     above earlier calls into callee-saved registers, are regrename followed by sched2, not sched1 (SH never runs
     it). Its libgcc is GCC 3.4's own, non-PIC: `lib1funcs-3.4.s` pieces, the QNX branch's `config/sh/divdi.c`
@@ -2595,6 +2595,10 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
 - **Objects**: a string or constant used by functions of several files once, and again by others, shows the original files: GCC keeps one
   copy per file, ld merges none of them. Join sources until each string occurs once per file. Pieces split off a file only for
   matching go back together, with one struct and one set of declarations.
+- **File boundaries** (C++): an object's `.rodata` starts with its vtables and its static initializer comes near the end of its `.text`,
+  so a vtable group between strings or functions behind an initializer start another file. A first function at 2 mod 4 is not
+  the first of its file, and an empty string range at the end of one file is a small file (a version string).
+- **One object at a time**: `tools/wholeunit.py` links a source as one object while others are still split (ndr's `unit` lines).
 - **Order inside an object**: `-fno-unit-at-a-time` writes variables and strings in source order (a function's strings with the
   function), unit-at-a-time writes variables in reverse order. `= 0` goes to `.bss` (`.data` with `-fno-zero-initialized-in-bss`); a
   global without initializer is COMMON and ends up behind all `.bss`.

@@ -15483,3 +15483,15 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   thing they shared (`case 1` ahead of `default`) within a minute; a second change (a `char c` per case instead of one for the
   function) was needed at the same time, so no single change to the draft showed anything. Try the plain source order (cases in
   numeric order, `default` last, locals in their block) before the order of the firmware's blocks: bb-reorder moved them.
+- **Function order of a unit-at-a-time file** (3.4) is no source order: GCC walks the call graph callers first and writes the reverse. A
+  node is created at the definition or at the first call, whichever comes first, externals included; caller lists start with
+  the caller defined first. `-dU` dumps the graph (`.cgraph`, `Initial callgraph`). A model of these rules finds the
+  source order for 90 functions in a second (ndr `CValue.cc`); a search that compiles every try does not. If a model that agrees with the
+  compiler stops short of the target, a function belongs to another file.
+- Variables of such a file come out in reverse source order, function-local statics and strings with their function. A template
+  (`TList<T>`) whose bodies are visible puts its unused virtual members behind the static initializer, and D0 ahead of D1 in classes that
+  contain it.
+- GCC 3.4 finds out by itself that a function of the same file is pure and merges calls to it, but not for a weak one. Calls the
+  original repeats to a small getter in the same file mean the getter was `inline` and written out of line (ndr `CSenPhalanx::GetSpeed`).
+- Vtable order of classes whose destructor is the key function follows the definitions; with an `inline virtual` destructor
+  (declared so in the class) it follows the class order reversed. Try that when functions fit and only the vtables are swapped.
