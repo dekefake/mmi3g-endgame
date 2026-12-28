@@ -3456,13 +3456,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 
 ## Large navigation functions (0x9250000-0x93ab000, second pass)
 
-- `092d8898` (`CGGROpenGL::displayVRAMUsage`): same size, 89 lines, all from one place: the firmware keeps `&info` of
-  `gf_surface_get_info` in a saved register (`r8`, so the zero result moves to `r9`) and copies `info.paddr` before the base is
-  subtracted. Ruled out: a pointer or class around `info`, packed, volatile or 64 bit fields, helpers for offset and size. The 2D
-  vertex needs a destructor (all vertices share one slot). Draft `out/drafts/CGGROpenGL_displayVRAMUsage.cc` with its `.patch`.
-  Down to 71 lines with the size read before the offset and `info.h * info.stride`; left are the `paddr` copy (`mov r1,r7`)
-  and `&info` in `r8`.
-  Down to 57 lines (50 without registers).
 - `08291f00` `SRoadChange::readCrossing` (draft `out/drafts/08291f00_readCrossing.cc` in the worktree of
   `t3/match-mmi3g-application-batch-b`): blocks, calls, frame size (1128) and spill slots agree, 7012 against 7020 bytes and
   161 changed lines, all in five places. (1) `m_angle` is loaded as a short, stored to `m_offset` and sign-extended into
