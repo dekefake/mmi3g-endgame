@@ -3211,10 +3211,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0924e6ec` `CGdbRouteTileAccessor::findPosition`: same 1085 instructions and frame (1884 bytes), only the scratch
   registers of reloads rotate, as `r5` is never picked in ours. `const unsigned vectorIndex` makes the count exact. Ruled out: about 4000
   combinations of const locals, expression forms and declaration order.
-- `09245aa0` `initializeGdbClient` (gdb client factories): the addresses of `operator new` and the trace info swap `r9`/`r10`. Ruled out:
-  10 forms, 41 flags, const locals. Its atlas, lit and terrain siblings match.
-  Also ruled out: about 160 forms. `operator new` has 4 references over 166, the trace context 3 over 64, and the firmware ranks them the other way round. Draft
-  `out/keep/09245aa0.cc`.
 - `CAtlasSceneryIterator::readPackedVertices` (`09247d74`, 62): same instructions. The vertices are read as separate members (one pointer that walks is
   worse, 190). The pointer to the packed fields outranks the one to the coordinate fields for `r8` (`r8`/`r9` swapped, `first` then lands in `r13`). Ruled out:
   every order of the locals, all 64 mixes of inline and macro reads, strict and non-strict aliasing.
