@@ -220,6 +220,9 @@
 08081b60 src/mmf/mmf.c .rodata=0808ea90 -qnx -O2 -fno-delayed-branch
 080820c0 src/mmf/mmf_mra.c -qnx -O2 -fno-delayed-branch
 08082c00 src/mmf/mmf_single.c -qnx -O2 -fno-delayed-branch
+08082d80 $GCC_2_95_QNX_SRC/gcc/config/sh/lib1nto.asm -Isrc/mme-becker/libgcc -I$GCC_2_95_QNX_SRC/gcc -I$GCC_2_95_QNX_SRC/gcc/config -qnx -nopad -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -DL_movstr_i4
+08082dce $GCC_2_95_QNX_SRC/gcc/config/sh/lib1nto.asm -Isrc/mme-becker/libgcc -I$GCC_2_95_QNX_SRC/gcc -I$GCC_2_95_QNX_SRC/gcc/config -qnx -nopad -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -DL_sdivsi3_i4
+08082ddc $GCC_2_95_QNX_SRC/gcc/config/sh/lib1nto.asm .data=08090d4c -Isrc/mme-becker/libgcc -I$GCC_2_95_QNX_SRC/gcc -I$GCC_2_95_QNX_SRC/gcc/config -qnx -nopad -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -DL_set_fpscr
 08082df8 $GCC_2_95_QNX_SRC/gcc/config/sh/lib1nto.asm -Isrc/mme-becker/libgcc -I$GCC_2_95_QNX_SRC/gcc -I$GCC_2_95_QNX_SRC/gcc/config -qnx -nopad -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -DL_udivsi3_i4
 08082e40 $GCC_2_95_QNX_SRC/gcc/config/sh/divdi.c -qnx -nopad -O2 -fno-delayed-branch
 08082ee0 $GCC_2_95_QNX_SRC/gcc/libgcc2.c .rodata=0808eabc -Isrc/mme-becker/libgcc -I$GCC_2_95_QNX_SRC/gcc -I$GCC_2_95_QNX_SRC/gcc/config -I$GCC_2_95_QNX_SRC/include -qnx -nopad -D_PTHREADS -DIN_GCC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -Dinhibit_libc -DL_udivmoddi4 -O2 -fno-delayed-branch
