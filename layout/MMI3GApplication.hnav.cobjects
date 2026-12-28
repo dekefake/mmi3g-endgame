@@ -131,6 +131,7 @@ split src/MMI3GApplication/dms/CHBVariantColumnArray.cc
 split src/MMI3GApplication/dms/hbWriteAll.cc
 split src/MMI3GApplication/dms/CHBDmsSqlTypes.cc
 split src/MMI3GApplication/dms/CHBSqlConvert.cc
+split src/MMI3GApplication/dms/readRows.cc
 split src/MMI3GApplication/dms/CHBVariantConvert.cc
 split src/MMI3GApplication/dms/CHBSqlUserDefinedFunctions.cc
 split src/MMI3GApplication/dms/CHBDmsStreamableRegistry.cc

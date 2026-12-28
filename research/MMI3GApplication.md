@@ -3024,15 +3024,6 @@ Parked functions, with the best attempt and what was ruled out:
     in locals, `highByte`/`lowByte` on the key, the reversed loop test, an `unsigned` counter.
 
 
-## DMS SQL jobs and base library (`dms/`), 0x8310000-0x833ffff
-
-- `08332a0c` (`readRows` in `CHBSqlConvert.cc`): two reloads. The firmware stores the `offsets` parameter and reads it back before
-  `count()`, and loads the zero for `left` before the pointer store. Ruled out: parameter as pointer, `const` or alias,
-  every order of the pointer, `left` and the buffer, forms of the capacity, one-pass loops, asm uses.
-  Later retry: 17 lines (some are jump table noise), two reloads: the firmware stores the `offsets` parameter and
-  reads it back before `count()`, and loads the zero for `left` before the pointer store. Ruled out: const pointers,
-  inline limits, wrappers, mutations, folded null tests.
-
 ## Navigation MOST devices and proxies (0x81b0000-0x81dffff)
 
 
