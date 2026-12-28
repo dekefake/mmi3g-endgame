@@ -12070,3 +12070,10 @@ split src/MMI3GApplication/netfront/cacheentry.c
 split src/MMI3GApplication/netfront/elementtree.c
 split src/MMI3GApplication/netfront/pagedstore.c
 split src/MMI3GApplication/netfront/storecursor.c
+split src/MMI3GApplication/netfront/cachelimits.c
+split src/MMI3GApplication/netfront/clientmethods.c
+split src/MMI3GApplication/netfront/connection.c
+split src/MMI3GApplication/netfront/dersyntax.c
+split src/MMI3GApplication/netfront/transfer.c
+split src/MMI3GApplication/netfront/viewscroll.c
+split src/MMI3GApplication/netfront/windowlist.c
