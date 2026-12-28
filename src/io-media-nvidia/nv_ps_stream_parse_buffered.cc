@@ -34,7 +34,7 @@ extern const char s_bad_state[] __asm__("s_082b2660");
 
 static inline struct nv_trace *nv_trace_get(void)
 {
-    if (__builtin_expect(nv_trace_guard == 0, 0)) {
+    if (nv_trace_guard == 0) {
         struct nv_trace *t = &nv_trace_obj;
         t->x0 = 1;
         t->x4 = 0;
@@ -42,21 +42,6 @@ static inline struct nv_trace *nv_trace_get(void)
         t->size = 0x2000;
         t->buf = (char *)_Znaj(0x2000);
         nv_trace_guard = 1;
-        atexit(nv_ps_trace_tcf);
-    }
-    return &nv_trace_obj;
-}
-
-static inline struct nv_trace *nv_trace_get1(int one, int two)
-{
-    if (__builtin_expect(nv_trace_guard == 0, 0)) {
-        struct nv_trace *t = &nv_trace_obj;
-        t->x0 = two;
-        t->x4 = 0;
-        t->level = 3;
-        t->size = 0x2000;
-        t->buf = (char *)_Znaj(0x2000);
-        nv_trace_guard = one;
         atexit(nv_ps_trace_tcf);
     }
     return &nv_trace_obj;
@@ -70,7 +55,7 @@ static const long long NV_TIME_INVALID = (long long)0x8000000000000000ULL;
 struct NvPsOwner;
 struct NvPsOwner {
     virtual int begin(int id, unsigned n, int *ok);
-    virtual void base(long long *t);
+    virtual int base(long long *t);
     virtual void _p2();
     virtual void _p3();
     virtual void _p4();
@@ -79,7 +64,7 @@ struct NvPsOwner {
     virtual void _p7();
     virtual void _p8();
     virtual void _p9();
-    virtual void eos();
+    virtual int eos();
     virtual void error(int code);
 };
 
@@ -190,21 +175,15 @@ int NvMpegPsStreamParser::ParseBuffered()
     case 4:
         r = Deliver(cur, remain);
         if (r != 3)
-        {
             state = 1;
-        }
         break;
     case 8:
     case 9:
     case 10: {
             if (x128)
-            {
                 SetPosition(NV_TIME_INVALID);
-            }
             if (!x17c)
-            {
                 owner->base(&x17c);
-            }
             unsigned char id = state - 8;
             if (!x56) {
                 x128 = 0;
@@ -213,9 +192,7 @@ int NvMpegPsStreamParser::ParseBuffered()
             }
             nv_trace_nop(nv_trace_get(), 4, x128 ? s_es_time : s_es, id, x52, end - cur, (unsigned)x56, (long)(Time() / 1000));
             if (end == cur)
-            {
                 return 0;
-            }
             r = Payload(id, cur, end - cur, 0, 0);
             if (r != (int)0x80000013)
                 return r;
@@ -318,10 +295,9 @@ int NvMpegPsStreamParser::ParseBuffered()
             }
             break;
         }
-        if (__builtin_expect(NV_FAILED(r), 1)) {
-            int one = 1;
-            __asm__("" : "+r"(one));
-            nv_trace_nop(nv_trace_get1(1, one), 1, s_bad_start, code, x52);
+        bool synced = true;
+        if (NV_FAILED(r)) {
+            nv_trace_nop(nv_trace_get(), 1, s_bad_start, code, x52);
             cur++;
             if (cur >= end) {
                 state = 2;
@@ -330,24 +306,26 @@ int NvMpegPsStreamParser::ParseBuffered()
             int rs = Sync();
             if (NV_FAILED(rs)) {
                 if (rs != (int)0x80000013) {
-                    nv_trace_nop(nv_trace_get1(one, 1), 1, s_bad_resync);
+                    nv_trace_nop(nv_trace_get(), 1, s_bad_resync);
                     cur = end = start;
                 }
                 state = 2;
                 return 0;
             }
         }
+        if (!synced)
+            return 0;
         if (cnt) {
             unsigned d = cur - start;
-            if (d < cnt) {
-                cnt -= d;
-                memmove(local, local + d, cnt);
-            } else {
+            if (d >= cnt) {
                 d -= cnt;
                 start = buf;
-                cnt = 0;
                 end = buf + size;
                 cur = buf + d;
+                cnt = 0;
+            } else {
+                cnt -= d;
+                memmove(local, local + d, cnt);
             }
         }
     }

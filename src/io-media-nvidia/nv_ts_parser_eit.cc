@@ -25,18 +25,42 @@ private:
 
 typedef std::vector<CNvDescriptor> DescList;
 
-struct NvTsEvent {
-    unsigned id;
+struct NvTsDuration {
+    unsigned seconds;
+    NvTsDuration() { seconds = 0; }
+};
+
+enum NvTsRunning {
+    NV_TS_RUNNING_UNDEFINED,
+    NV_TS_NOT_RUNNING,
+    NV_TS_STARTS_SOON,
+    NV_TS_PAUSING,
+    NV_TS_RUNNING
+};
+
+struct NvTsDate {
     unsigned day;
     unsigned month;
     unsigned year;
+    NvTsDate() { year = 0; month = 0; day = 0; }
+};
+
+struct NvTsTime {
     unsigned hour;
     unsigned min;
     unsigned sec;
-    unsigned duration;
-    unsigned running;
+    NvTsTime() { hour = 0; min = 0; sec = 0; }
+};
+
+struct NvTsEvent {
+    unsigned id;
+    NvTsDate date;
+    NvTsTime time;
+    NvTsDuration duration;
+    NvTsRunning running;
     unsigned free_ca;
     DescList descs;
+    NvTsEvent() : date(), time(), duration() {}
 };
 
 typedef std::vector<NvTsEvent> EventList;
@@ -100,11 +124,21 @@ static inline void ReadDescs(const unsigned char *p, unsigned len, DescList &v)
     }
 }
 
-#define BCD(x) ((((x) >> 4) & 15) * 10 + ((x) & 15))
+static inline void BcdTime(unsigned t, unsigned *p)
+{
+    unsigned s0 = t & 15;
+    unsigned s1 = (t >> 4) & 15;
+    unsigned m0 = (t >> 8) & 15;
+    unsigned m1 = (t >> 12) & 15;
+    unsigned h0 = (t >> 16) & 15;
+    unsigned h1 = (t >> 20) & 15;
+    p[2] = s1 * 10 + s0;
+    p[1] = m1 * 10 + m0;
+    p[0] = h1 * 10 + h0;
+}
 
 int CNvTransportParser::ParseEIT(NvTsSection *const s, CNvTransportSectionFilter *f)
 {
-    __asm__ ("" : "+r" (f));
     unsigned len = f->length;
     CNvBitReader br(f->buf, f->fill);
     br.Skip(24);
@@ -115,38 +149,26 @@ int CNvTransportParser::ParseEIT(NvTsSection *const s, CNvTransportSectionFilter
     br.Skip(8);
     s->last_table = br.Read(8);
     unsigned pos = 14;
-    __asm__ ("" : "+r" (pos));
     for (unsigned k = 0; k < s->events.size(); k++)
         s->events[k].descs.clear();
     s->events.clear();
     while (pos < len - 1) {
         NvTsEvent e;
-        e.day = 0;
-        e.month = 0;
-        e.year = 0;
-        e.hour = 0;
-        e.min = 0;
-        e.sec = 0;
-        e.duration = 0;
         e.id = br.Read(16);
-        unsigned mjd = br.Read(16);
-        int y = (int)((mjd - 15078.2) / 365.25);
-        int m = (int)((mjd - 14956.1 - (int)(y * 365.25)) / 30.6001);
-        e.day = mjd - 14956 - (int)(y * 365.25) - (int)(m * 30.6001);
+        unsigned t = br.Read(16);
+        int y = (int)((t - 15078.2) / 365.25);
+        int m = (int)((t - 14956.1 - (int)(y * 365.25)) / 30.6001);
+        e.date.day = t - 14956 - (int)(y * 365.25) - (int)(m * 30.6001);
         int k = m == 14 || m == 15;
-        e.year = y + k + 1900;
-        e.month = m - 1 - k * 12;
-        unsigned t = br.Read(24);
-        e.hour = BCD(t >> 16);
-        e.min = BCD(t >> 8);
-        e.sec = BCD(t);
-        unsigned d[3];
+        e.date.year = y + k + 1900;
+        e.date.month = m - 1 - k * 12;
         t = br.Read(24);
-        d[0] = BCD(t >> 16);
-        d[1] = BCD(t >> 8);
-        d[2] = BCD(t);
-        e.duration = d[0] * 3600 + d[1] * 60 + d[2];
-        e.running = br.Read(3);
+        BcdTime(t, &e.time.hour);
+        unsigned hms[3];
+        t = br.Read(24);
+        BcdTime(t, hms);
+        e.duration.seconds = hms[0] * 3600 + hms[1] * 60 + hms[2];
+        e.running = (NvTsRunning)br.Read(3);
         e.free_ca = br.Read(1);
         unsigned dl = br.Read(12);
         if (dl != 0) {

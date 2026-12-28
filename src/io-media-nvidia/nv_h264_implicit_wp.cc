@@ -63,7 +63,19 @@ static inline int gw_clip(int lo, int hi, int x)
 {
     return x < lo ? lo : x > hi ? hi : x;
 }
-
+static inline int gw_clip_scale(int lo, int hi, int x)
+{
+    int r;
+    __asm__("" : "+r"(x) : : "r2");
+    if (x < lo)
+        r = lo;
+    else if (x > hi) {
+        r = hi;
+        __asm__("" : "+r"(r) : : "r1", "r2", "r7");
+    } else
+        r = x;
+    return r;
+}
 static inline int gw_abs(int x)
 {
     return x < 0 ? -x : x;
@@ -119,7 +131,12 @@ void gw_implicit(gw_slice *s, const int *ref, int *logwd, int *w, int *off)
     int p1 = cur;
     int w0, w1;
     if (p1 != p0 && !s->dec->IsLong(r0.pic, r0.par != 0) && !s->dec->IsLong(r1.pic, r1.par != 0)) {
-        int td = gw_clip(-128, 127, p1 - p0); int tb = gw_clip(-128, 127, pc - p0); int lo = -1024; int tx = (16384 + gw_abs(td / 2)) / td; int dsf = gw_clip(lo, 1023, (tb * tx + 32) >> 6); __asm__("" : "+r"(dsf) : "r"(lo)); int x = dsf >> 2;
+        int td = gw_clip(-128, 127, p1 - p0);
+        int lo = -1024;
+        int tb = gw_clip(-128, 127, pc - p0);
+        int tx = (16384 + gw_abs(td / 2)) / td;
+        int dsf = gw_clip_scale(lo, 1023, (tb * tx + 32) >> 6);
+        int x = dsf >> 2;
         if (x >= -64 && x <= 128) {
             w0 = 64 - x;
             w1 = x;
