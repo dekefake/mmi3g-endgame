@@ -1330,6 +1330,8 @@ the old-SDK one (test-dev-nvram, ipc-test).
    - A large data blob in a C object (a DSP image in dspwatch) is read from the firmware at build time:
      `tools/symbytes.py <elf> <symbol> <out.inc>` writes the symbol's bytes as an initializer list for
      `#include` inside the array definition.
+     The dspwatch image (NVIDIA's audio codecs, 719068 bytes) has no source to build from: the only other copy is in
+     io-media-nvidia (`0x082c5580`), itself data of that firmware file; `NvDspCodecs.elf` holds another version.
 6. GCC 2.95 `-O`/`-O1` (testapp-*, QNX's MME code; section 8 has more). Flag clues: register allocation with a frame
    pointer and every delay slot a `nop` → `-O -fno-delayed-branch`; function address loaded right before each `jsr`
    but still hoisted out of loops → `-fno-function-cse`. Each `-O2` sub-flag broke other functions. Source shapes:
