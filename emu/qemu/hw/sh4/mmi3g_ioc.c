@@ -25,6 +25,8 @@
 #define CH_SENSORS 5
 #define CH_VEHICLE 0xf5
 #define CH_SWDL_CONTROL 0xf6
+#define CH_TESTER 0xf7
+#define TESTER_MAX 255
 #define CH_CLOCK 0xf0
 #define MOST_NODE 0x0100
 #define MOST_TEL_MAX 0xf0
@@ -102,6 +104,7 @@ struct MMI3GIOC {
     Value dataset[DATASETS];
     MMI3GIOCVehicle *vehicle;
     MMI3GIOCSwdl *swdl;
+    MMI3GIOCDtc *dtc;
     uint16_t variant;
 };
 
@@ -341,7 +344,7 @@ static void most_telegram(MMI3GIOC *s, const Telegram *t)
     mmi3g_most_ring_telegram(s->ring, t);
     if (t->fblock == FB_IOC && t->fkt == FKT_RPC) {
         most_rpc(s, t);
-    } else if (t->fblock == FB_IOC) {
+    } else if (t->fblock == FB_IOC && !mmi3g_ioc_dtc_telegram(s->dtc, t)) {
         uint8_t r[VALUE_MAX];
         Telegram reply = *t;
         unsigned n;
@@ -590,6 +593,11 @@ static void ioc_receive(void *opaque, const uint8_t *buf, int size)
             mmi3g_ioc_vehicle_control(s->vehicle, s->in + 2, s->in[1]);
         } else if (s->in[0] == CH_SWDL_CONTROL) {
             mmi3g_ioc_swdl_control(s->swdl, s->in + 2, s->in[1]);
+        } else if (s->in[0] == CH_TESTER) {
+            uint8_t r[2 + TESTER_MAX] = { CH_TESTER };
+
+            r[1] = mmi3g_ioc_dtc_tester(s->dtc, s->in + 2, s->in[1], r + 2);
+            qemu_chr_fe_write_all(s->chr, r, 2 + r[1]);
         } else if (s->in[0] == CH_CLOCK) {
             uint8_t r[10] = { CH_CLOCK, 8 };
 
@@ -624,6 +632,7 @@ void mmi3g_ioc_reset(MMI3GIOC *s)
     timer_del(s->alive_timer);
     mmi3g_ioc_vehicle_reset(s->vehicle);
     mmi3g_ioc_swdl_reset(s->swdl);
+    mmi3g_ioc_dtc_reset(s->dtc);
     ioc_update(s);
 }
 
@@ -663,6 +672,7 @@ MMI3GIOC *mmi3g_ioc_init(Object *owner, MemoryRegion *bar, hwaddr base,
     g_queue_init(&s->rxq);
     s->vehicle = mmi3g_ioc_vehicle_new(s);
     s->swdl = mmi3g_ioc_swdl_new(s);
+    s->dtc = mmi3g_ioc_dtc_new(s);
     s->ring = mmi3g_most_ring_new(s);
     s->sync = mmi3g_most_sync_new(s);
     mmi3g_most_sync_attach(s->sync, s->ring);
