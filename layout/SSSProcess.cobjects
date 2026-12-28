@@ -1255,7 +1255,7 @@
 080d9d3c src/SSSProcess/TtsUtil_1866.c
 080d9d70 src/SSSProcess/spellm/Spellm_TwoListMatch_Step2.c
 080da518 src/SSSProcess/spellm/Spellm_TwoListMatch_Step4.c
-080dab34 src/SSSProcess/stts/Wbd11Stream_Create.c
+080dab34 src/SSSProcess/stts/Wbd11Stream_Create.c .rodata=08162448
 080dacb4 src/SSSProcess/TtsUtil_1870.c
 080dad0c src/SSSProcess/starrec/Tts_ReadBigEndian.c
 080db1d0 src/SSSProcess/TtsUtil_1875.c
@@ -1991,8 +1991,6 @@
 08110f94 src/SSSProcess/starrec/TagTable_Init.c
 08111018 src/SSSProcess/starrec/Tag_Build.c
 08111978 src/SSSProcess/DsrPhase_2639.c
-08112958 src/SSSProcess/DsrPhase_2657.c
-08112aae src/SSSProcess/DsrPhase_2659.c
 08112d04 src/SSSProcess/DsrPhase_2662.c
 08112d44 src/SSSProcess/starrec/LexiconEntry.c
 08112fe4 src/SSSProcess/starrec/LexiconEntry_Convert.c
@@ -2027,3 +2025,36 @@
 081143d0 src/SSSProcess/starrec/Chart_InitSymbols.c
 08114410 src/SSSProcess/DsrPhase_2699.c
 0811443c src/SSSProcess/starrec/Words_Copy.c
+080dad38 src/SSSProcess/codec/Acelp_UnpackFrame.c
+080daef0 src/SSSProcess/codec/Acelp_DecodeFrame.c
+081119aa src/SSSProcess/codec/Acelp_Lag.c
+08111a04 src/SSSProcess/codec/Acelp_Excitation.c .rodata=0817cf98
+08111d1c src/SSSProcess/codec/Acelp_Synthesis.c
+08111db4 src/SSSProcess/codec/Acelp_ResetDecoder.c
+08111e06 src/SSSProcess/codec/Lattice_Decode.c
+08111f12 src/SSSProcess/codec/Lattice_Place.c
+08112074 src/SSSProcess/codec/Lsf_Stabilize.c
+08112108 src/SSSProcess/codec/Acelp_Cos.c .rodata=0817d28c
+08112208 src/SSSProcess/codec/Lsf_Decode.c
+0811250c src/SSSProcess/codec/Lsp_ToLpc.c
+08112348 src/SSSProcess/codec/Lsp_ToPolynomial.c
+08114cbc src/SSSProcess/codec/Lpc_Weight.c
+08114d70 src/SSSProcess/codec/Lpc_ToLsp.c
+08114f90 src/SSSProcess/codec/Lsp_ToPolynomialFine.c
+0811511c src/SSSProcess/codec/Lsp_ToLpc12.c
+081160b0 src/SSSProcess/codec/Lattice_Holds.c
+08116464 src/SSSProcess/codec/Lsf_Spread.c
+081164e8 src/SSSProcess/codec/Lsf_Quantise.c .rodata=0817d4e0
+08116964 src/SSSProcess/codec/Pitch_SearchOpen.c
+08116f58 src/SSSProcess/codec/Gain_Quantise.c .rodata=0817d790
+08112754 src/SSSProcess/codec/Acelp_Encoder.c
+081176c4 src/SSSProcess/codec/Filter_Synthesis.c
+081177b8 src/SSSProcess/codec/Filter.c
+08115bf0 src/SSSProcess/codec/Lattice_Round.c
+08116370 src/SSSProcess/codec/Lattice_Index.c
+08116120 src/SSSProcess/codec/Lattice_Quantise.c
+08116b00 src/SSSProcess/codec/Pitch_SearchClosed.c .rodata=0817d518
+081144a0 src/SSSProcess/codec/Acelp_EncodeFrame.c
+08115390 src/SSSProcess/codec/Lpc_Analyse.c .rodata=0817d2b0
+08117218 src/SSSProcess/codec/Pulse_Search.c
+08112b10 src/SSSProcess/codec/Acelp_Encode.c

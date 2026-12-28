@@ -40,12 +40,21 @@ firmware file plus the C objects in `layout/SSSProcess.cobjects`.
 
 ## Left in asm
 
-Only the third-party speech codec (44 functions, 18.6 KB); every other function is in C. No public source is known, so it
-stays in asm.
+Every function of the process is in C. The link still needs the firmware file for:
 
-- Decoder: `080dad38`, `080daef0`, `081119aa`-`0811250c`. Encoder: `08112754`, `081129a0`, `08112aca`, `08112b10`,
-  `081144a0`, `08114cbc`-`081179ac`. The C functions around them (`080dab34`, `080dacb4`, `080dace8`, `08111978`,
-  `08112958`, `08112aae`) create, free and wrap it.
+- `__set_fpscr` (`081179fc`), libgcc's; PSSBSSProcess builds it with `qnx_libgcc sh3e set_fpscr`.
+- `.rodata` that no C source defines (384 KB in 28 ranges, most of it `08117aac`-`08148998`, `0814957c`-`0815ce34` and
+  `08163c48`-`08176174`), all of `.data` (5.3 KB) and `.bss` (2.4 KB). The sources name these objects `d_<addr>`.
+- About 110 halfwords of padding between C objects.
+
+To build without it, these tables and variables have to be typed definitions in the sources, as in PSSBSSProcess. The
+`layout/SSSProcess.pinned` branch of `build.sh` does not help: `tools/pinned.py` adds changed functions to the stock file.
+
+## Speech codec
+
+`src/SSSProcess/codec/`, third-party; no public source is known. `stts/Wbd11Stream_Create.c` creates the decoder and holds the three anchor
+codebooks.
+
 - Format: ACELP at 11025 Hz, 240 samples in 31 bytes (248 bits, 11.4 kbit/s), LPC order 14, 4 subframes of 60 samples, no
   header or name string. Parameters in the order of the 29 shorts:
 
