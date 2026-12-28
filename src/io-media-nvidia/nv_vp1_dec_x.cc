@@ -5,10 +5,6 @@ void *hx_memset(void *d, int c, unsigned n) __asm__("memset");
 extern const int hx_blk_x[16] __asm__("d_0837a4c4");
 extern const int hx_blk_y[16] __asm__("d_0837a504");
 
-union hd_s {
-    short s;
-};
-
 struct hx_mb {
     unsigned short f0;
     unsigned short cbp4;
@@ -134,7 +130,7 @@ void hx_vp1::dec_x()
     unsigned char *p;
     short *o;
     unsigned char mask;
-    int k;
+    int j, k;
 
     get(m184 ? ((slc->flags ^ 1) & 1) : 0, slc->nent, 0, &p, &o);
     hx_d1 *d0 = (hx_d1 *)p;
@@ -197,14 +193,15 @@ void hx_vp1::dec_x()
             if (mb->cbp4 & (15 << (i * 4))) {
                 d0->n |= 1 << i;
                 hx_memset(o, 0, 128);
-                for (int j = i * 4; j < i * 4 + 4; j++) {
+                for (j = i * 4; j < i * 4 + 4; j++) {
                     int x = hx_blk_x[j];
                     int y = hx_blk_y[j];
                     if ((mb->cbp4 >> j) & 1) {
                         xf->scan4(slc->coef4[j], b, slc->lossless != 0);
                         xf->dequant4(b, pps->qp[0], slc->scale4[0]);
                         xf->idct4(b);
-                        { int o_ = (x & 7) + ((y & 7) << 3); slot.conv->put4(b, o + o_, 8); }
+                        int off = ((y & 7) << 3) + (x & 7);
+                        slot.conv->put4(b, o + off, 8);
                     }
                 }
                 o += 64;
@@ -230,8 +227,8 @@ void hx_vp1::dec_x()
     hx_d2 *q = q0;
     for (k = 0; k < slc->nent; k++) {
         hx_ent *e = (hx_ent *)((char *)slc + k * 104);
-        q->fl = 3;
         e = (hx_ent *)((char *)e + 0x5c0);
+        q->fl = 3;
         if (m184) {
             if (pps->f6)
                 q->fl = 0x13;
@@ -296,27 +293,23 @@ void hx_vp1::dec_x()
             xf->idct_dc(slc->dc + i * 4);
             xf->dequant_dc(slc->dc + i * 4, pps->qp[1 + i], slc->scale4[1 + i][0]);
         } else {
-            hd_s *z = (hd_s *)&slc->dc[i * 4];
-            z[0].s = 0;
-            z[1].s = 0;
-            z[2].s = 0;
-            z[3].s = 0;
+            __builtin_memset(&slc->dc[i * 4], 0, 8);
         }
-        for (int j = 0; j < 4; j++) {
+        for (j = 0; j < 4; j++) {
             int x = (j & 1) * 4;
             int y = (j >> 1) * 4;
-            int n_ = i * 4 + j;
             int ac = (mb->ac[i] >> j) & 1;
             if (ac || mb->dc[i]) {
                 mask |= i + 1;
                 if (ac) {
                     xf->scan4(slc->coefc[i * 4 + j], b, slc->lossless != 0);
-                    xf->dequant4(b, pps->qp[1 + i], slc->scale4[1 + i]); 
+                    xf->dequant4(b, pps->qp[1 + i], slc->scale4[1 + i]);
                 } else
                     hx_memset(b, 0, 32);
                 b[0] = slc->dc[i * 4 + j];
                 xf->idct4(b);
-                { int o_ = y * 8 + x; slot.conv->put4(b, o + o_, 8); }
+                int off = y * 8 + x;
+                slot.conv->put4(b, o + off, 8);
             }
         }
         if (mask & (i + 1)) {

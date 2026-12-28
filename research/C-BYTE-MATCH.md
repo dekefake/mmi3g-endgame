@@ -16604,3 +16604,10 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   another member of the same struct type. A command block is a cast struct (`NvtiStartStopCdb *cdb = (NvtiStartStopCdb *)cpt.cam_cdb;`), not `cpt.cam_cdb[0]`; the plain stores behind it in
   the schedule then follow it in the source (`nvti_atapi_wakeup.cc`, 19 to 0 after 100,000 orders with array elements).
 - `--param max-pending-list-length=N` shows without a patched compiler whether a block's order depends on the scheduler flushing its memory lists: sweep N around 32 and compare the counts.
+- **The first differing register in source order is the cause, not the first in address order**: `nv_vp1_dec_x.cc` sat at 81 over a constant (`0xf3c`) and a loop head that were only
+  rename and sched2 fallout of an earlier 4x4 loop, which block reordering puts at the end of the listing. In that loop `((y & 7) << 3) + (x & 7)` accumulates in `y` (the listing shows
+  which operand is changed in place), although it scores worse alone (136). To test such a theory, print `refs, freq, live, priority, preferences` per allocno in a diagnostic cc1plus and force one
+  register: with `j` in r8 all but 8 halfwords matched, so what was left were three independent source details.
+- **A loop counter in a register its own priority does not give it**: it is one variable with the counter of another loop (`int j, k;` at the top of the function, not `for (int j ...)`), and
+  the hotter loop decides. `i` was not shared (364).
+- **Four zero halfwords through a pointer, base and index registers swapped**: `__builtin_memset(&slc->dc[i * 4], 0, 8)`, not four stores.
