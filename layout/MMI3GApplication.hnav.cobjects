@@ -5938,6 +5938,7 @@ split src/MMI3GApplication/nav/CSPHNavLanguageObject.cc
 split src/MMI3GApplication/nav/CSPHNavPresCtrlObject.cc
 split src/MMI3GApplication/nav/CGNavAppCtrlObject.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerAppObject.cc
+split src/MMI3GApplication/mapviewer/createDefaultMapViews.cc
 split src/MMI3GApplication/nav/navListInstances.cc
 split src/MMI3GApplication/nav/CPNavDBChecker_commands.cc
 split src/MMI3GApplication/nav/CPMapAppTMCConfig.cc
@@ -6054,6 +6055,7 @@ split src/MMI3GApplication/isdb/CISLitTextSearch.cc
 split src/MMI3GApplication/isdb/CISLitTargetEntry.cc
 split src/MMI3GApplication/isdb/CISLitSelection.cc
 split src/MMI3GApplication/isdb/CISLitSearchSlot.cc
+split src/MMI3GApplication/isdb/CISLitSearch_nextText.cc
 split src/MMI3GApplication/isdb/CISLitSearchTargets.cc
 split src/MMI3GApplication/isdb/CISLitSearchRanges.cc
 split src/MMI3GApplication/isdb/CGdbRouteKnotKiller.cc

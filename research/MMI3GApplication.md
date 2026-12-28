@@ -2948,13 +2948,6 @@ Differences are the number of instructions of the best draft that differ.
   `08cbc5c8` 110.
 - `08cdc57c` addCode 22: the first four value bytes stay in r8 next to the 64-bit code in r9/r10; ours reuses r8. `08cdc840` findJoined
   119: `text` is spilled in the firmware and stays in r14 in ours.
-- `08cd6ac8` nextText 59 (register names ignored): result in r2 where ours uses r0/r3, with the return branches that follow; gcse shares the addresses of
-  getLocation and position, which the firmware loads again. Tried: `while`, `break` and `return` loops, a start variable, isLast inlines.
-  Draft `out/s/ls.cc` of the t3/mmi-opus10 worktree (69 with register names). The firmware has `mov r2,r0` at each return. Ruled out: return types, an
-  always-inline wrapper, a result variable, `goto done` and `do while` forms (105), a destructor that clobbers `r0`, asm, `while (0)` and dead `if`s
-  at every place (925), 78 flag variants.
-  The result pseudo has to be kept out of `r0`; no source form found that does it.
-  Also ruled out: the result pinned to `r2` (set at each return, or from an always-inline body), a zero only combine sees added to it. Draft `out/keep/08cd6ac8.cc` of t3/mmi-opus17.
 
 ## Navigation device controller (0x8d70000-0x8d9ffff, `nav/CGNavDev*`)
 
@@ -3063,15 +3056,6 @@ Differences are the number of instructions of the best draft that differ.
   runs which handler of which part and with which timeout.
 - `08dc1294` (23, `CGSNavFile::responseGetListInfo`): `this` and the `sscanf` pointer swapped, order of three address computations. Result
   inversion, local references, an inline parse helper and declaration places ruled out.
-- `08da6fa4` (default views of the map, virtual slot 0 of `0984d974`): 9 lines left. Written with the types of
-  `mapviewer/CGMapViewConfiguration.h`: a new list, `CGMap2DSettings` filled and passed twice (`map2D`, `map2D_Route`), then the RGS, IZ, JV and compass
-  settings, each `views->append(createView(name, index++, 1, 0, settings))`. Needs `-fcheck-new`, a member-wise copy constructor in `CGMapPoint` and
-  `CGMapPosition`. The compass size is set before its two flags. The zero of the first block is the counter `int index = 0`; it has to stay live until the first
-  `createView`: then it overlaps the constant 400 (`r10`) and the address of field 228 (`r11`), gets `r12` and pushes the address of field 220 to the stack.
-  An empty asm that reads the counter there (tied to the name argument, so cse goes on) gives every register, but it counts 2 bytes for the literal pool:
-  the pool of the first 512 bytes comes one instruction early (6 lines), and `r4`/`r5` of that call are swapped. Open: what reads the counter there without
-  an instruction. Ruled out: 400 as a variable, `r12` clobbered after the pool, counter pinned to `r12`, asm on every other value of the block.
-  Draft `out/keep/08da6fa4.cc` of t3/mmi-opus23, header changes `08da6fa4_headers.patch`.
 - The bodies layout is wrong for `08da15dc` (event handler of the navigation device listener): the `case` blocks `08da168c..08da1748` are in
   no range.
 
