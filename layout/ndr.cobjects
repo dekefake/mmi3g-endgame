@@ -2,7 +2,8 @@
 080430dc src/ndr/main.cc .rodata=0808ad0c .data=0809948c
 08043568 src/ndr/CIOSObject_inline.cc
 unit src/ndr/navutil.cc .text=080807a4 .rodata=08095de4 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb
-split src/ndr/UbxMessage.cc
+unit src/ndr/UbxMessage.cc .text=0807d040 .rodata=080959a4
+unit src/ndr/UbxMessageId.cc .text=08080320 .rodata=08095b78
 unit src/ndr/navsensors.c .text=0808056c .rodata=08095d68 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-rerun-cse-after-loop -funswitch-loops -fweb
 unit src/ndr/navsensors_ubx.cc .text=080806c0 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb
 unit src/ndr/logstream.c .text=08081b04
@@ -10,8 +11,8 @@ unit src/ndr/CDrCore.cc .text=08081658 -O2 -fno-gcse -frename-registers -fno-reg
 unit src/ndr/CDrEngine.cc .text=08063518 .rodata=080909d4 .bss=0809b538 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb -funswitch-loops
 unit src/ndr/COutDeadReckoning.cc .text=080637a4 .rodata=080909d8 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb -funswitch-loops
 unit src/ndr/CDrFrame.cc .text=08063efc .rodata=08090d14 .data=080997c4 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb -funswitch-loops
-split src/ndr/CDrAdapter.cc -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb
-unit src/ndr/CDrAdapter_io.cc .text=08065b88 .rodata=08091170 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -funswitch-loops
+unit src/ndr/CDrAdapter.cc .text=08064d38 .rodata=08090f98 .data=080997cc .bss=0809b550 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb
+unit src/ndr/CDrLogCodec.cc .text=08067250 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb
 unit src/ndr/COperator.cc .text=080883c0 .rodata=08097af8 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop
 unit src/ndr/CDiagState.cc .text=08088ce8 .rodata=08097bd0 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -funswitch-loops
 unit src/ndr/CDebug.cc .text=08089314 .rodata=08097c70 .bss=080a4034 .ctors=08099308 .dtors=08099388
@@ -33,9 +34,7 @@ split src/ndr/GyroKalman.cc -O2 -fno-gcse -frename-registers -fno-regmove -fno-a
 unit src/ndr/WheelSensor.cc .text=0807ae18 .rodata=0809541c -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb
 unit src/ndr/SenGps.cc .text=0807bac4 .rodata=08095744 .data=0809a8ac .ctors=080992f4 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fno-rerun-loop-opt -funswitch-loops -fweb
 unit src/ndr/SensorMsg.cc .text=0807c62c .rodata=0809598c -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop
-split src/ndr/GpsNormalizer.cc .ctors=080992f8 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -finline-limit=50 -funswitch-loops
-unit src/ndr/GpsNormalizer_navSvinfo.cc .text=0807fd74 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops
-split src/ndr/GpsNormalizer_navTimeutc.cc -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fno-inline -funswitch-loops
+unit src/ndr/GpsNormalizer.cc .text=0807d518 .rodata=080959c4 .data=0809a8b4 .bss=080a3a00 .ctors=080992f8 -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -finline-limit=50 -funswitch-loops
 080814ac src/ndr/tokenizer.c
 08081600 src/ndr/encodeId.c
 unit src/ndr/tokStrings.c .text=08080f8c .rodata=08095dec -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-rerun-cse-after-loop -fweb
