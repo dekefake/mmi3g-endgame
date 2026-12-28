@@ -3507,11 +3507,6 @@ Lines that differ in the best draft are in brackets.
 
 Parked functions, each complete in logic; the differences are what is left after the tries named.
 
-- `082a5db0` (41 of 267, `announceNextStreet`, twin of the first half of `announceEarly.cc`): complete and typed with `ISpeechOutput`, `SAnnouncement`
-  and `SSegmentPosition`. The addresses of both headings are formed right after their `readPosition` call (named pointers do that), and a
-  `while (0) ;` between the reads and the heading loads puts `maneuver` and `other` into r12/r13 as in the firmware. Left: the firmware keeps the
-  address of `0821e91c` in r8 over the first three calls and forms `&first.m_part` from the frame; ours reloads the one and adds to `&first`.
-  Ruled out: part and heading pointers at every position, references, both positions at function scope, single flags.
 - `0829e6d4` (`trystart_newweg`): the detour test is `length > 1999 && !isTurnPossible(...)` (the draft had it without the
   `!`); with that 127 lines differ, all from one allocation: the original keeps the kind in `r13` for the whole function, ours
   gives `r13` to the address of `08298b58` (4 references over 152 insns, priority 0.053 against the kind's 0.041) and to

@@ -15827,3 +15827,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **All instructions equal but the literal pool one arm earlier**: every empty asm counts as an instruction in the length estimate. Drop some, or move them behind the pool (`xacGetAreaNames`, all four, 50 to 0).
 - **Frame 4 bytes too large around a small struct passed by value**: the copy gets its own slot. Declare the parameter as `int` and pass `*(int *)&attributes`; the original loads the word from the
   struct itself. The `memcpy` source through the loop's own part pointer (`&part->m_attributes`) then settled every register (`findJunction`, 62 to 0).
+- **A function's address kept in a call-saved register over the first calls only**: call it by name once, then `segmentOf = segment; __asm__("" : "+r"(segmentOf));` right after that call and use the pointer.
+  Hidden before the first call the asm keeps the call's delay slot empty or fills the branch before it.
+- **`add #64,r9` on the pointer just passed, with the struct's other members addressed from the frame again**: hide the passed pointer (`at = &first; asm +r`), form the member address from it after the
+  call, and give the later addresses their own constant with a zero only combine sees (`announceNextStreet`, 47 to 0).

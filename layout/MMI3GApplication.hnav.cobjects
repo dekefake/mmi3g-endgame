@@ -11690,6 +11690,7 @@ split src/MMI3GApplication/mapviewer/CGMapJVView_selectSign.cc
 split src/MMI3GApplication/mapviewer/CGMapJVRenderer_setManeuver.cc
 split src/MMI3GApplication/mapviewer/CGMapJVRenderer_updateViewport.cc
 split src/MMI3GApplication/nav/announceNext.cc
+split src/MMI3GApplication/nav/announceNextStreet.cc
 split src/MMI3GApplication/nav/announceNow.cc
 split src/MMI3GApplication/nav/offroadGuidance.cc
 split src/MMI3GApplication/nav/repeatAnnouncement.cc
