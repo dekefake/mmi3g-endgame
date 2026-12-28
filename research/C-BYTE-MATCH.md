@@ -15812,3 +15812,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`mov.l r1,@(0,r12)` with `r12 = this + 64`** is a plain member at offset 64 (`LEGITIMIZE_ADDRESS` writes `(this + 64) + 0`); a pointer to a group of members gives `@r12`. When the original
   forms `this + 64` a second time but keeps `this` for the members below 64, use a copy no pass but combine sees through, for the members from 64 on only:
   `int unused = (int)this & 2; CThing *self = (CThing *)((char *)this + (unused >> 2));` (`CGtmHardDestination::bufferViewpointChunk`, 31 to 0).
+- **A mask the original keeps although it can clear nothing** (`x = y * 2 & 0x7ffe`): combine only knows the bits of a variable set once. Build it in steps on one variable,
+  `offset = a << 8; offset |= b; offset <<= 1;`, and the later `and` stays.
+- **`mov r5,r9; add r1,r9` where ours loads into `r9` and adds `r5`**: the second summand must not be tied to the result; make it `unsigned short` and add in that width,
+  `(unsigned short)(group + first) << 16`.
+- **`tst; bt fail; store; bf.s` on one pointer** is a helper's null test followed by the caller's: read the pointer, test it, build the variable from it plus a zero only combine sees, test that, and send both to one `return -1`.
+- **A short loop index in a high register with `cmp/pl` on the limit ahead of the loop** is `do { } while (limit > i)` with `i = 0` set before the limit's test (`xacNextLayerVector`, all five, 55 to 0).
