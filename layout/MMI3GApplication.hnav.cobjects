@@ -5244,6 +5244,7 @@ split src/MMI3GApplication/hydra/CGGdbRouteConversionTask_execute.cc
 split src/MMI3GApplication/hydra/CGGdbRoutePosition.cc
 split src/MMI3GApplication/hydra/CGLitElementClasses.cc
 split src/MMI3GApplication/hydra/CGLitPoiExtendedElementInformationTask.cc
+split src/MMI3GApplication/hydra/CGLitPoiExtendedElementInformationTask_execute.cc
 split src/MMI3GApplication/hydra/CGLitPoiContainersInAreaTask.cc
 split src/MMI3GApplication/hydra/CGAtlasGetSurfaceContainersInAreaTask.cc
 08c8eefc src/MMI3GApplication/hydra/CGAtlasSurfaceContainerId.cc .rodata=0980c320
