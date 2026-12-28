@@ -16,6 +16,9 @@ def save(path, lines):
     os.replace(path + ".tmp", path)
 
 
+CLEANUP = " || { rm -f %s; exit 1; }"
+
+
 class Writer:
     def __init__(self):
         self.lines = []
@@ -29,7 +32,7 @@ class Writer:
 
     def rule(self, name, command, keep=False, **settings):
         self.line("\nrule " + name)
-        self.variable("command", command if keep else command + " || { rm -f $out; exit 1; }", "  ")
+        self.variable("command", command if keep else command + CLEANUP % "$out", "  ")
         for key, value in {"description": name + " $out", **settings}.items():
             self.variable(key, value, "  ")
 
@@ -43,5 +46,7 @@ class Writer:
             if paths:
                 text += separator + " ".join(map(escape, paths))
         self.line("\n" + text)
+        if "command" in variables:
+            variables["command"] += CLEANUP % " ".join(outputs)
         for key, value in variables.items():
             self.variable(key, value, "  ")

@@ -1,4 +1,5 @@
 import os
+import shlex
 
 
 class Placed:
@@ -17,7 +18,7 @@ class Placed:
                    [asm, original, link, *self.tools("splitfuncs.py", "litresolve.py")], [name + ".list"])
         return listed
 
-    def firmware_asm(self, name, original, objects, isa, libraries):
+    def firmware_asm(self, name, original, objects, isa, libraries, real=None, pic=False):
         link, out = "layout/%s.link" % name, self.out
         lists = [entry for entry in objects if isinstance(entry, str)]
         static = [entry[1] for entry in objects if not isinstance(entry, str)]
@@ -25,8 +26,10 @@ class Placed:
         found = lists + [entry[:-5] for entry in lists] + static
         link_txt, order, placement, extern, listed, _ = self.owned(
             "place", "place --link %s --objects %s/objs --units %s/units --output %s --folder $folder %s %s" % (
-                link, out, out, out, " ".join("--library %s=%s" % pair for pair in libraries.items()), entries),
-            [link, *found, *self.tools("cplace.py", "link_order.py")],
+                link, out, out, out, " ".join(
+                    ["--library " + shlex.quote("%s=%s" % pair) for pair in libraries.items()] +
+                    (["--real " + real] if real else [])), entries),
+            [link, *([real] if real else []), *found, *self.tools("cplace.py", "link_order.py")],
             ["link.txt", "order.txt", "placement.txt", "extern.txt", "objects.txt"])
         need, final = self.owned("objs", "alias --objcopy $objcopy --nm $nm --output %s --folder $folder" % out,
                                  [listed, placement, extern, *found, *self.tools("pss_alias.py")], ["need.txt"])
@@ -36,6 +39,7 @@ class Placed:
                                  needs=[original, link_txt, link, "layout/%s.bodies" % name,
                                         *self.tools("asmtree.py", "asmsrc.py")])
         units, = self.owned("units", "units --assembler '$as --isa=%s --no-pad-sections' --objects %s/objs --output %s "
-                            "--folder $folder" % (isa, out, out),
-                            [need, final, image, gen, link_txt, placement, *self.tools("linkasm.py")])
+                            "--folder $folder%s" % (isa, out, out, " --pic " + original if pic else ""),
+                            [need, final, image, gen, link_txt, placement, *([original] if pic else []),
+                             *self.tools("linkasm.py")])
         return order, [order, final, units]

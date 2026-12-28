@@ -78,10 +78,10 @@ typedef struct {
 } hb_i2c_t;
 
 typedef struct {
-    volatile unsigned int addr;
-    volatile unsigned int fmt;
-    volatile unsigned int len;
-    volatile unsigned int stop;
+    unsigned int addr;
+    unsigned int fmt;
+    unsigned int len;
+    unsigned int stop;
 } __attribute__((packed)) serial_cdrom_hdr_t;
 
 typedef struct {

@@ -4,22 +4,31 @@ import shlex
 import shutil
 from glob import glob
 
+from cobjects import CObjects
+from cxxrt import CxxRuntime
 from harman import Harman, cflags
+from openqnx import OpenQNX
+from pinned import Pinned
 from placed import Placed
 from runtime import ABS, CRT, Runtime
+from sss import SpeechLibrary
 
-ENVIRONMENT = ["BINUTILS_2_13_2_1", "BINUTILS_2_15", "BINUTILS_2_16_1", "BINUTILS_2_17", "GCC_2_95_3",
-               "GCC_2_95_3_QNX_NTO", "GCC_2_95_QNX_SRC", "GCC_3_3_5", "GCC_3_3_QNX", "GCC_3_3_QNX_SRC", "GCC_3_4_4",
-               "GCC_3_4_4_SJLJ", "GCC_3_4_4_SRC", "OPENQNX", "QNX_INCLUDE", "QNX_SLOG"]
-PROGRAMS = {"python": "python3", "objcopy": "sh4-unknown-linux-gnu-objcopy", "nm": "sh4-unknown-linux-gnu-nm"}
+ENVIRONMENT = ["ANT_1_6_5_SRC", "BINUTILS_2_13_2_1", "BINUTILS_2_15", "BINUTILS_2_16_1", "BINUTILS_2_17",
+               "COMMONS_CODEC_1_3_SRC", "GCC_2_95_3", "GCC_2_95_3_QNX_NTO", "GCC_2_95_QNX_SRC", "GCC_3_3_5",
+               "GCC_3_3_QNX", "GCC_3_3_QNX_SRC", "GCC_3_4_4", "GCC_3_4_4_SJLJ", "GCC_3_4_4_SRC", "OPENQNX",
+               "QNX_INCLUDE", "QNX_SLOG", "SUN_JDK_1_4_2", "SUN_JDK_1_5_0"]
+PROGRAMS = {"python": "python3", "objcopy": "sh4-unknown-linux-gnu-objcopy", "nm": "sh4-unknown-linux-gnu-nm",
+            "java": "java"}
 VARIABLES = {
     "as": "$BINUTILS_2_16_1/gas/as-new -little",
     "ar": "$BINUTILS_2_16_1/binutils/ar",
+    "java_env": "ANT_1_6_5_SRC=$ANT_1_6_5_SRC COMMONS_CODEC_1_3_SRC=$COMMONS_CODEC_1_3_SRC "
+                "SUN_JDK_1_4_2=$SUN_JDK_1_4_2 SUN_JDK_1_5_0=$SUN_JDK_1_5_0 PATH=\"$$(dirname $java):$$PATH\"",
 }
 COMPILERS = {"2.95": "GCC_2_95_3", "nto2.95": "GCC_2_95_3_QNX_NTO", "3.3": "GCC_3_3_5", "q3.3": "GCC_3_3_QNX",
              "3.4": "GCC_3_4_4", "sjlj": "GCC_3_4_4_SJLJ"}
 RULES = {
-    "cc": ("$xgcc $flags -Wp,-MMD,$out.d -S -o $out $in", {"depfile": "$out.d", "deps": "gcc"}),
+    "cc": ("$xgcc $flags -Wp,-MD,$out.d -S -o $out $in", {"depfile": "$out.d", "deps": "gcc"}),
     "as": ("$as $flags -o $out $in", {}),
     "as_objcopy": ("$as $flags -o $out $in && $edit $out", {}),
     "ar": ("rm -f $out && $ar rc $out $in", {}),
@@ -28,13 +37,15 @@ RULES = {
     "run_changed": ("$command", {"restat": "1"}),
     "regroup": ("$python -I tools/regroup.py $flags $order $objs @$objs.list",
                 {"rspfile": "$objs.list", "rspfile_content": "$sources", "restat": "1"}),
-    "fetch": ("tools/fetch_dir.sh $dir .cache/src/$tarball $sha256 $urls", {"generator": "1", "keep": True}),
+    "fetch": ("if [ -d $dir ]; then find $dir -type d -empty -delete; fi; "
+              "tools/fetch_dir.sh $dir .cache/src/$tarball $sha256 $urls", {"generator": "1", "keep": True}),
 }
 DEFINES = "-D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__"
 HEADERS = {
     "none": "",
     "sdk": "-I$QNX_INCLUDE -D__QNX__ -D__QNXNTO__ -D__SH__ -D__LITTLEENDIAN__ -D__unix__ -D__ELF__",
     "c": "-nostdinc -D__LANGUAGE_C -D_LANGUAGE_C {}-I$QNX_INCLUDE " + DEFINES,
+    "plain": "-nostdinc {}-I$QNX_INCLUDE " + DEFINES,
     "pal": "-nostdinc -I$QNX_INCLUDE -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix "
            "-D__LITTLEENDIAN__ -D__SH__",
     "c++": "-nostdinc -nostdinc++ {}-I$QNX_INCLUDE/cpp/c -I$QNX_INCLUDE/cpp -I$QNX_INCLUDE " + DEFINES,
@@ -70,7 +81,7 @@ def python_tool(path):
     return found
 
 
-class Component(Runtime, Harman, Placed):
+class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned, SpeechLibrary):
     gcc, ld = "3.4", "2.16.1"
     ABS, CRT = ABS, CRT
     cflags = staticmethod(cflags)
@@ -92,7 +103,8 @@ class Component(Runtime, Harman, Placed):
         return os.path.splitext(os.path.relpath(path, folder or self.folder))[0]
 
     def files(self, *folders):
-        return sorted(path for folder in folders for path in glob(folder + "/**", recursive=True) if os.path.isfile(path))
+        return sorted(path for folder in folders for path in glob(folder + "/**", recursive=True)
+                      if os.path.isfile(path) and path != self.folder + "/build.py")
 
     def words(self, path):
         return [line.split() for line in open(path) if line.strip() and not line.startswith("#")]
@@ -129,7 +141,9 @@ class Component(Runtime, Harman, Placed):
 
     def fetch(self, folder, sources, tarball, sha256, *urls):
         paths = ["%s/%s" % (folder, source) for source in sources]
-        self.ninja.build("fetch", paths, dir=folder, tarball=tarball, sha256=sha256, urls=" ".join(urls))
+        new = [path for path in paths if path not in self.ninja.outputs]
+        if new:
+            self.ninja.build("fetch", new, dir=folder, tarball=tarball, sha256=sha256, urls=" ".join(urls))
         return paths
 
     def assemble(self, source, output, flags="", objcopy="", program="$objcopy", needs=()):
@@ -154,13 +168,17 @@ class Component(Runtime, Harman, Placed):
         return self.assemble(asm, name + ".o", " ".join(filter(None, ["--isa=" + isa if isa else "", asflags])), objcopy,
                              program, names)
 
-    def regroup(self, order, asms, isa, flags=""):
-        count = sum(line.split()[:1] == ["object"] for line in open(order))
-        parts = self.edge("regroup", ["objs/%03d.s" % i for i in range(count)], [],
+    def regroup(self, order, asms, isa, flags="", files=None):
+        lines = [words for words in map(str.split, open(order)) if words[:1] in (["object"], ["file"])]
+        count = sum(words[0] == "object" for words in lines)
+        listed = ["objs/order.txt"] if count < len(lines) else []
+        parts = self.edge("regroup", ["objs/%03d.s" % i for i in range(count)] + listed, [],
                           [order, "tools/regroup.py"] + [path for pair in asms for path in pair if path != "/dev/null"],
                           flags=flags, order=order, objs=self.out + "/objs",
                           sources=" ".join("%s=%s" % pair for pair in asms))
-        return [self.assemble(part, "objs/%03d.o" % i, "--isa=" + isa) for i, part in enumerate(parts)]
+        objects = iter([self.assemble(part, "objs/%03d.o" % i, "--isa=" + isa) for i, part in enumerate(parts[:count])])
+        return [path for words in lines for path in
+                ([next(objects)] if words[0] == "object" else sum((files[name] for name in words[1:]), []))]
 
     def link(self, output, *inputs, options="-z now -z nocombreloc", needs=(), ld=None):
         order = " ".join(inputs)

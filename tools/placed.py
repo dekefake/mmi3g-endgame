@@ -65,7 +65,7 @@ def place(a):
              ([entry] if " " in entry else open(entry).read().splitlines())]
     everything = os.path.join(folder, "objects.txt")
     write(everything, lines)
-    tool("cplace.py", a.link, everything, folder)
+    tool("cplace.py", *(["--real", a.real] if a.real else []), a.link, everything, folder)
     placed, placement, extern, members = [], [], [], []
     for name, obj, *_ in map(str.split, lines):
         for p in words(os.path.join(folder, name + ".place")):
@@ -91,7 +91,10 @@ def alias(a):
     final = []
     for obj in objects:
         final.append(os.path.join(folder, os.path.basename(obj)))
-        run(a.objcopy, *renames.get(obj, ()), obj, final[-1])
+        if obj in renames:
+            run(a.objcopy, *renames[obj], obj, final[-1])
+        else:
+            shutil.copy(obj, final[-1])
     defined = {p[2] for p in map(str.split, run(a.nm, "--defined-only", *final).splitlines()) if len(p) == 3}
     undefined = {p[1] for p in map(str.split, run(a.nm, "-u", *final).splitlines()) if len(p) == 2}
     write(a.output + "/need.txt", [line for line in sorted(set(open(a.output + "/extern.txt").read().splitlines()))
@@ -100,8 +103,8 @@ def alias(a):
 
 def units(a):
     folder = empty(a.folder)
-    tool("linkasm.py", "--objects", a.objects, "--placement", a.output + "/placement.txt", "--need-file",
-         a.output + "/need.txt", a.output + "/image", a.output + "/gen", a.output + "/link.txt", folder)
+    tool("linkasm.py", *(["--pic", a.pic] if a.pic else []), "--objects", a.objects, "--placement",
+         a.output + "/placement.txt", "--need-file", a.output + "/need.txt", a.output + "/image", a.output + "/gen", a.output + "/link.txt", folder)
     for name in sorted(os.listdir(folder)):
         run(a.assembler, "-o", os.path.join(folder, name[:-2] + ".o"), os.path.join(folder, name))
 
@@ -118,7 +121,10 @@ def main():
         sub.set_defaults(run=step)
         if step is place:
             sub.add_argument("--library", action="append", default=[], help="@<name in the link description>=<file>")
+            sub.add_argument("--real", help="names objects outside the list define")
             sub.add_argument("objects_or_lists", nargs="*")
+        if step is units:
+            sub.add_argument("--pic", help="the firmware file, for its GOT and PLT words")
     args = parser.parse_args()
     args.run(args)
 

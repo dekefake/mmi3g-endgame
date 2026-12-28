@@ -19,12 +19,16 @@ recipe.
   `gcc-3.4.4-sh4a-movua.patch` models `movua.l` as `sign_extract:SI` of an SI mem, which cse and combine turn into a
   plain `mov.l`, a reused value or `movua.l @rN+`. The firmware loads the field again with `movua.l @rN` every time.
   A diagnostic build with the pattern as `(unspec:SI [mem:BLK])` compiles all three byte for byte.
-- `devctl_read_serial_cdrom` (`0x080425a0`): the same loads. With the diagnostic build 52/224 differ: the zero stored
-  into `len` after a failed `hb_i2c_recv` comes from the register that holds `dev->mode`, ours from the one that holds
-  the result of `hb_i2c_set_slave_addr`. `bus_speed.c` and `ctl.c` become one file with it.
 - Ruled out with the repo compiler: `movua.l` as inline asm (volatile or not, `r` or `m` operands, `r0` register
   variable, `memory` clobber), volatile packed reads. `Sua` operands are not recognised in asm.
-- With the repo compiler `devctl_recv` gets down to 8 of 446 halfwords: `len` and `stop` of the `iov` branch read through a `const volatile`
-  packed pointer, those of the `mhdr` branch and the two `slave` fields through an inline that holds the value with an empty
-  `asm ("" : "+r" (v))`. Left is the `set_slave_addr` call: the function pointer in `r2` (firmware `r1`), and the `movua.l @r14` of `addr` two
-  places late. Mixes of those read forms for the six fields and the argument order through locals give nothing closer.
+- With the repo compiler `devctl_recv` gets down to 2 of 448 halfwords: `len`/`stop` of `hdr` through `const volatile`
+  packed pointers, `mhdr->len` via `+r(v)`, `mhdr->stop` via `const volatile` + `+r(v)`, `set_slave_addr` cached in a
+  local `fn_`, `q_ = &slave->fmt`, `((volatile i2c_dev_t *)dev)->hdl`, `slave->addr` through `asm ("" : "=r"(w) : "0"(v))`
+  and `q_` through `const volatile` packed pointer. Every instruction, schedule and delay slot matches; only `fn_` gets
+  `r2` instead of `r1` (`mov.l @(4,r8), r2` and `jsr @r2`). Cause: `call_valuei` sets `qty_phys_sugg[fn_] = {r0}` in
+  `local-alloc.c`, so `fn_` takes `r0` in pass 1, forcing the `pref R0_REGS` `movua` pseudos into `r1`, which then forces
+  `reload` to reallocate `fn_` from `r0` to `r2` (in the unspec compiler, `combine` folds `movua` directly into `r5`/`r6`,
+  leaving `r1` free). `devctl_send` and `devctl_sendrecv` hit the same indirect-call `jsr @r1` blocker (and
+  `devctl_sendrecv` has a second `jsr @r1` on `dev->mfuncs.recv`). Ruled out: `fn_` in `if`/`else` before `.L15`
+  (crossjumped before `local_alloc`), `asm` ties/`+r` on `fn_` (`fn_` still gets `r0` in `local_alloc`), volatile/non-volatile
+  `asm` and statement orders on `fn_`, `q_`, `hdl`, `addr`, `fmt`.
