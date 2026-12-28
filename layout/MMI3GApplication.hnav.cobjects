@@ -9737,6 +9737,7 @@ split src/MMI3GApplication/tmc/CTmcRouteList.cc
 split src/MMI3GApplication/tmc/CTmcRouteList_evaluate.cc
 split src/MMI3GApplication/tmc/CTmcRoadExpansion.cc
 split src/MMI3GApplication/tmc/CTmcTrackLocationTables.cc
+split src/MMI3GApplication/tmc/CTmcTrackLocationTables_selectByCountry.cc
 split src/MMI3GApplication/tmc/CTmcTableLoader.cc
 split src/MMI3GApplication/tmc/CTmcCountrySelection.cc
 split src/MMI3GApplication/tmc/tmcCarPosition.cc

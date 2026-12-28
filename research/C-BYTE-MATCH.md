@@ -15802,3 +15802,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **One value in the next higher call-saved register (`r13` for `r12`) with everything else equal**: something else held the lower one there. `register int unused __asm__("r12")` as output of an
   empty asm before the first use and input of one after it blocks it. A pinned register counts as used, and the allocator tries used registers before new ones, so earlier values then move into
   it: name the lower ones the same way (`r8`, `r9`, `r10`) in one asm where they are dead, best just before the final `return` (`findTouchPoint`, 3 to 0).
+- **The original loads a constant (a member offset above 127) again that ours still holds in a register**: cse shares the pseudo. Build the second one from immediates around a zero that
+  only combine sees: `int unused = near & 2; int offset = ((unused >> 2) + 43) << 2;` ends as its own load of 172. `(unused >> 2) + 172` does not do, 172 is a pseudo of its
+  own from expand on (`CTmcTrackLocationTables::selectByCountry`, 41 to 0).
+- `cmp/pz; movt; neg; and` is `if (near < 0) near = 0;`; `tst; movt; xor #1` is `isEmpty() ^ 1` with `isEmpty` returning `int` (`!isEmpty()` gives `negc`).
