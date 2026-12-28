@@ -21,14 +21,7 @@ ld=$bu/ld/ld-new
 inc=$QNX_INCLUDE
 
 fetch() {
-    local name=$1 sha=$2 tarball=$root/.cache/src/$(basename "$3")
-    [ ! -d "$root/.cache/$name" ] || return 0
-    "$root/tools/fetch_src.sh" "$tarball" "$sha" "${@:3}"
-    rm -rf "$root/.cache/$name.tmp"
-    mkdir -p "$root/.cache/$name.tmp"
-    tar -C "$root/.cache/$name.tmp" -xzf "$tarball"
-    mv "$root/.cache/$name.tmp/$name" "$root/.cache/$name"
-    rmdir "$root/.cache/$name.tmp"
+    "$root/tools/fetch_dir.sh" "$root/.cache/$1" "$root/.cache/src/$(basename "$3")" "${@:2}"
 }
 fetch zlib-1.2.3 1795c7d067a43174113fdf03447532f373e1c6c57c08d61d9e4e9be5e244b05e \
     https://zlib.net/fossils/zlib-1.2.3.tar.gz \

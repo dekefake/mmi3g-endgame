@@ -45,7 +45,7 @@ case " $* " in *" -m4a "*) isa=sh4a ;; esac
 "$G/xgcc" -B"$G/" -m4 -ml -fno-leading-underscore "${inc[@]}" -ffunction-sections -fdelayed-branch "$@" \
     -S -o "$tmp/f.s" "$src"
 "$BINUTILS_2_16_1/gas/as-new" --isa=$isa -little -o "$tmp/f.o" "$tmp/f.s"
-orig=$(sed -n "s/^$bin\.orig := //p" "$root"/src/*/build.mk)
+orig=$(python3 "$root/tools/ninja/facts.py" "$bin")
 bodies=$root/layout/$bin.bodies
 python3 -I "$root/tools/objmatch.py" $verbose "${dis[@]}" --bodies "$bodies" \
-    "$root/firmware/$(sed -n 's/^FW_TREE=//p' "$root/layout/hnav.fw")$orig" "$tmp/f.o" "$addr"
+    "$root/firmware/$orig" "$tmp/f.o" "$addr"

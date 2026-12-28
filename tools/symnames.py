@@ -38,6 +38,8 @@ def main():
     named = re.findall(r"^((?:FUN|d)_[0-9a-f]{8}):", text, re.M)
     declared = set(re.findall(r"^\t\.(?:global|weak|local)\t(\S+)", text, re.M))
     text += "".join("\t.global\t%s\n" % n for n in named if n not in declared)
+    if os.path.exists(out) and open(out, encoding="latin-1").read() == text:
+        return
     with open(out, "w", encoding="latin-1") as f:
         f.write(text)
 

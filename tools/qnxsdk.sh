@@ -7,6 +7,6 @@ if [ ! -d "$dir" ]; then
     mkdir -p "$root/.cache/qnx-sdk"
     tmp=$(mktemp -d "$root/.cache/qnx-sdk/tmp.XXXXXX")
     cp "$root"/qnx/libgcc/*.s "$root"/qnx/crt/*.s "$root"/qnx/slog/*.s "$tmp/"
-    mv "$tmp" "$dir" 2>/dev/null || rm -rf "$tmp"
+    mv -T "$tmp" "$dir" 2>/dev/null || rm -rf "$tmp"
 fi
 echo "$dir"

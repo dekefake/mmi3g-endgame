@@ -1,7 +1,7 @@
 # Rebuilding a whole firmware binary from C
 
 The procedure for turning a firmware binary into C sources that rebuild the file byte for byte (`make <name>`, checked by
-`make <name>-verify`). A finished binary's recipe is its `src/<dir>/build.sh` and its sources, and `src/README.md` says what each
+`make <name>-verify`). A finished binary's recipe is its `src/<dir>/build.py` and its sources, and `src/README.md` says what each
 one does; this file holds only what helps with the next binary. The binaries still partly in asm are in `PLAN.md`;
 each has a file of its own for build facts and parked functions (`SSSProcess.md`, `mme-becker.md`).
 
@@ -269,7 +269,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   come from `crtstuff.c` with small shim headers (`src/srv-drvflsh/crtstuff`), `-O2 -fPIC -fno-delayed-branch
   -DCRTSTUFFS_O` plus libgcc's crtstuff flags and `-D_Bool=int`: QNX's compiler has a pointer-sized `bool`
   (`completed` is a `mov.l`).
-- PSP3's C++ runtime builds from the same tree (`src/srv-drvflsh/build.sh`, shim headers in
+- PSP3's C++ runtime builds from the same tree (`src/srv-drvflsh/build.py`, shim headers in
   `src/srv-drvflsh/runtime`). libsupc++ and `cp-demangle.c` (`-DIN_GLIBCPP_V3`) are `-O2 -fPIC -fno-delayed-branch`
   with `_GLIBCXX_SJLJ_EXCEPTIONS` and weak gthreads (`SUPPORTS_WEAK`, `GTHREAD_USE_WEAK`: `__gthread_active_p` is a
   GOT load of `pthread_create`). Their LSDAs have the `.uleb128` format byte, unlike the Harman code
@@ -2135,19 +2135,14 @@ the old-SDK one (test-dev-nvram, ipc-test).
 
 ## 6. Writing the build script
 
-Copy `src/getTime/build.sh` (new layout) or `src/fileset/build.sh` (old layout): paths of the original and its
-libc, SDK objects, libc stub, one compile line per object with its compiler and flags, the link line, `cmp`. Keep
-every flag in the script; nothing should depend on environment variables. The script takes its output directory and
-the firmware (`hnav` when left out) as arguments and writes nothing outside it. A script that reads the firmware or
-its placement sources `tools/fw.sh` with the firmware: `$root/firmware/${FW_TREE}ifs-root_41` is the unpacked
-ifs-root, and `fw_place <path in ifs-root>` sets `$fw_paddr` and `$fw_size` from `layout/<fw>.place`. Next to it,
-`src/<dir>/build.mk` declares the make target: `COMPONENTS += <name>`, `<name>.out` (the file in the output
-directory), `<name>.deps` (other `src/` dirs it reads), `<name>.orig` (the file it rebuilds, relative to the
-firmware's tree, e.g. `ifs-root_41/mnt/ifs-root/usr/bin/ndr`: `make <name>-verify` checks it against the firmware's
-sums file, and `make fw hnav` packs it there when it is in ifs-root or efs-system) and `<name>.fw` (the firmwares it
-applies to, when not all). `make <name>` builds into `out/build-hnav/<name>/` and reruns only when a file in those dirs,
-`layout/<name>.*`, a `tools/` script it names or the toolchain changed. Only a build whose script or tools name
-`firmware/` waits for `make firmware hnav`; the others build from the repo alone.
+`research/SOURCE.md` (Build) describes the form: facts and steps in `src/<dir>/build.py`, with `src/rdhex/build.py` as the
+example. Start from the finished component closest to the new one: `src/rdhex` (one program, new layout), `src/libmmap` (a
+shared library), `src/dev-irc` or `src/srv-hddmgr` (a Harman program), `src/dev-nvram` (old layout), `src/multicored`
+(still partly in asm). Compiler, flags and object order go in `build.py`, or in `layout/<name>.*` or a line of the source
+when it reads them from there; nothing depends on environment variables. `b.qnx_info` and `b.mkifs_strip` take the
+placement of `orig` from `layout/<fw>.place`. Only a build that names a file under `firmware/` waits for
+`make firmware hnav`; the others build from the repo alone. A component without a `build.py` still has its steps
+in `build.sh`.
 
 Shared libraries: `-shared -soname`, a version script for the exports (`local: *` hides everything else, including
 libgcc's symbols), and one stub per `DT_NEEDED` built from the firmware copy (`sostub.py --sizes-from layout/so/sdk<N>.sizes layout/so/<library>`;
@@ -2429,7 +2424,7 @@ as a `const char x[]` before the table, in `.rodata` order (the reverse of the e
 names wherever the first half reused the literal (conf's `"enabled"`).
 
 Start every new binary this way: no firmware-derived asm is checked in; `tools/fwasm.sh <firmware file> <name>
-<link.txt> <outdir>` generates it at build time (copy `src/mme-becker/build.sh` or `src/PSSBSSProcess/build.sh`).
+<link.txt> <outdir>` generates it at build time (`b.firmware_asm`; copy `src/multicored/build.py`).
 It runs `asmtree.py gen --incbin` on the firmware file with `layout/<name>.bodies`, then `tools/asmsrc.py split
 <gendir> <bodies> layout/<name>.link <outdir>/asm`, which writes one `.S` per function, named like the function (instruction
 words with the disassembly as comment, literal pool words naming the `FUN_`/`d_`/`s_` they point at), plus
@@ -2586,9 +2581,9 @@ appends the non-loaded sections.
 
 ### From the asm-first link to a normal one
 
-Once every function of a binary is in source, drop the firmware file from its build: `build.sh` compiles the sources, links them in
-the original's object order and reads only `layout/<fw>.place`. `tools/qnxlink.sh` has the steps (`qnx_crt`, `qnx_libgcc`, `qnx_stub`,
-`qnx_cc`, `qnx_link`, `qnx_slog`); `src/libscp_core/build.sh` is the template for a library, `src/dev-mlb/build.sh` for a program.
+Once every function of a binary is in source, drop the firmware file from its build: `build.py` compiles the sources, links them in
+the original's object order and reads only `layout/<fw>.place`. `src/ndr/build.py` is the template for a program,
+`src/libpal_core/build.py` for a library.
 Object order goes into `src/<name>/objects.txt` when it is long, a library's exports into `<name>.map`. Keep the last asm-first
 `<name>.elf` as the reference: its section headers, symbols and GOT show where the new link differs.
 
@@ -2723,7 +2718,7 @@ first (section 1); MME tools (`mmecli`, `testapp-*`), `qconn`, io-media and libg
    `-O -fno-delayed-branch -fno-function-cse`, `.ident` `$Rev$` strings via `__SRCVERSION`), link against stubs from
    the firmware libraries (`tools/sostub.py`), add the usage/info sections with `tools/qnx_usemsg.py`.
 4. Compare with `tools/elfcmp.py`; where a function differs, diff the 6.4 source against what the 6.3.2 code does
-   and put the backport in the patch. Script: `src/<name>/build.sh` with its `build.mk`, ending with `cmp`.
+   and put the backport in the patch. Steps: `src/<name>/build.py`.
 5. `trunk/lib/c/startup/sh/crt*.S` is the 6.4 source of the crt objects in `qnx/crt`; check it there first.
 
 ## 8. More source shapes
@@ -5972,8 +5967,8 @@ The whole link only holds at the stock addresses. A function that grows moves ev
 units keep `bsr` displacements across it as raw words, while `tools/linkasm.py` turns every aligned data word that
 falls into the image into a symbol, constants included. So a changed binary is not relinked:
 
-- `layout/<name>.pinned` lists the changed sources in `.cobjects` syntax. When it exists, `src/<name>/build.sh`
-  compiles only those and runs `tools/pinned.py` on the firmware file instead of the link.
+- `layout/<name>.pinned` lists the changed sources in `.cobjects` syntax. When it exists, the build compiles only
+  those and runs `tools/pinned.py` (`b.pinned` in a `build.py`) on the firmware file instead of the link.
 - The stock file keeps every byte. The objects are linked into pages added below `0x08040000`: the text segment
   starts lower and the file grows at the front, so no address or page offset of the original changes.
 - `#: patch <function> [address]` writes a 12-byte jump (`mov.l`, `jmp @r0`) at the stock entry. Functions of the
@@ -5987,8 +5982,8 @@ falls into the image into a symbol, constants included. So a changed binary is n
   created by the kernel on contention); it follows the new `.bss`, and the data segment's file part grows over
   the stock `.bss` to hold it.
   `.eh_frame` and LSDAs are dropped: no exception may pass through a moved function.
-- `tools/pack_fw.sh` takes `efs+:<path>=<file>` for a file the stock efs-system does not have, and `FW_EXTRA`
-  in a `build.mk` adds entries to `make fw hnav`.
+- `tools/pack_fw.sh` takes `efs+:<path>=<file>` for a file the stock efs-system does not have, and `files`
+  in a `build.py` adds entries to `make fw hnav`.
 
 - A lifter that compares its compile with the whole firmware section misses every function followed by padding
   words: compare the start only (`got == want[:len(got)]`, `clscheck.py`) and let the full verify catch the rest.

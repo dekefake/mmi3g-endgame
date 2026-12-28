@@ -592,7 +592,7 @@ port), PCM in the `player1` ring, io-media-generic's `a2dp_player` graph (`wms_s
 `pss.cfg` and `mme_data.sql`. SBC only: there is no AAC decoder.
 
 - PSSBSSProcess, mme-becker, MMI3GApplication and the Java outside the screen packages are the High's sources.
-  `src/config/build.sh` derives the BNav's `pss.cfg` (internal decoder, `SRC_Config1` at 44100, no
+  `src/config/build.py` derives the BNav's `pss.cfg` (internal decoder, `SRC_Config1` at 44100, no
   `AdditionalDecoders`), `mme_data.sql` (its own, with the slot row) and `lsd.sh` (8 MB heap).
 - `tools/lsd.py` leaves the other display's screen packages out (`basic`, `evolution`) and keeps a class without a
   source from the firmware's own `lsd.jxe`; of the basic screens `MediaScreenBag1`,

@@ -60,9 +60,9 @@ rar (version 1079; the older base in its disc dirs `1/` and `2/` is not used), c
 
 Each firmware is described by `layout/<fw>.fw` (`hnav` and `bnav`): its tree under `firmware/`, main
 unit, package, sums files and build parameters. `layout/<fw>.place` holds where mkifs placed each ifs-root ELF file
-(`tools/fw_place.py`), which the build scripts read through `tools/fw.sh` for `--paddr`/`--size`. Components a
-firmware does not ship, that still differ on it or that are not set up for it yet (dsitracer) carry `<name>.fw := hnav`
-in their `build.mk`; `io-media-generic`, which only the Basic ships, carries `bnav`. The BNav's `lsd.jxe` is built from
+(`tools/fw_place.py`), which the last step of a build reads for `--paddr`/`--size`. Components a
+firmware does not ship, that still differ on it or that are not set up for it yet (dsitracer) name theirs in
+their `fw` fact (Build below); `io-media-generic`, which only the Basic ships, has `bnav`. The BNav's `lsd.jxe` is built from
 the High's Java outside the screen packages: `tools/lsd.py` leaves the other display's packages out (`basic`,
 `evolution`) and keeps the basic screen classes without a source from the image. On `source` the BNav's other 87
 components and `io-media-generic` verify, every class of its `lsd.jxe` equals the image's
@@ -108,16 +108,89 @@ make fw hnav           # the firmware update, in out/build-hnav/fw/card/
 | `<name>` | one component, e.g. `make libmmap hnav` |
 | `<name>-verify`, `verify` | one or every component, checked against `layout/hnav.firmware.sha256` |
 | `fw` | the firmware update (Firmware update below) |
+| `release`, `restore` | the update as a zip to publish, and the stock update as one that flashes back |
 | `fw-verify` | `verify`, then every file of the update checked against `layout/hnav.fw.sha256` |
 | `qnx-<name>` | a helper program from `qnx/<name>/` |
 | `list`, `clean` | the targets; remove `out/build-hnav/` |
 
 Every target needs a firmware name, `hnav` or `bnav`: `make fw hnav`, `make verify bnav` (or `FW=bnav`; MMI 3G Basic
-(BNav) above).
+(BNav) above). Two firmwares can be named together, `make hnav bnav <targets>`, or built by two makes at the same time;
+two makes for the same firmware in one checkout are not supported. `BUILD_JOBS=3` caps the jobs of the whole run.
 
-Each component has its recipe in `src/<dir>/build.sh` and its target in `src/<dir>/build.mk` (name, output, extra
-source dirs and `.orig`, the firmware file it rebuilds, which also places it in `make fw hnav`). A target reruns only when
-its sources, `layout/<name>.*`, the tools its script uses or the toolchain change.
+`make` runs `tools/ninja/generate.py <fw>`, which reads every component's description and writes `out/build-<fw>/build.ninja`
+(all compile and link steps) and `out/build-<fw>/components.mk` (the names, verify goals and update files the Makefile
+needs). Ninja then reruns the steps whose sources, headers, layout files, tools, flags or toolchain changed. A failed step
+leaves no output behind. An editor gets its compile commands from the same graph:
+
+```sh
+ninja -f out/build-hnav/build.ninja -t compdb cc > compile_commands.json
+```
+
+### Describing a component
+
+A component is `src/<name>/build.py`: facts as plain variables, then `build(b)`, which adds the steps. `src/rdhex/build.py`:
+
+```python
+out = "rdhex"
+orig = "ifs-root_41/mnt/ifs-root/usr/bin/rdhex"
+
+
+def build(b):
+    start, end = b.crt("crti", "crt1", "crtbegin")
+    flags = "-O2 -fomit-frame-pointer -fno-regmove -fno-gcse-lm"
+    units = [b.cc(name, flags, "sh3e", headers="sdk", objcopy=b.ABS) for name in ("hblog.c", "rdhex.c")]
+    libgcc = b.archive("libgcc.a", b.lib1func("set_fpscr", "sh3e", strip=True, abs=True))
+    libc = b.stub("libc.so.2", "sdk2.sizes")
+
+    program = b.link("rdhex.ld", *start, *units, libgcc, libc, b.slog("sh3e"), *end)
+    b.qnx_info(program, "rdhex", "--pack", usage="rdhex.c", NAME="rdhex", ...)
+```
+
+Read it from the top: the runtime objects before and after the program's own, one compile per source with its flags and
+assembler `--isa`, the libgcc members, a libc stub with the original's symbol sizes, the link in the original's object
+order, and the stamp mkifs and `usemsg` left on the file. The last step has to build `out`.
+
+| Fact | Meaning |
+|---|---|
+| `out` | the built file, in `out/build-<fw>/<name>/` |
+| `orig` | the file it rebuilds, relative to the firmware's tree: `<name>-verify` checks it against the sums file, and `make fw` packs it when it is in ifs-root or efs-system |
+| `outs` | more files other components or the update use |
+| `files` | `{"ifs:<path>": "<output>"}`, what `make fw` packs besides `orig`: an output, or a file under `src/`; `efs+:<path>` for one the stock image lacks. A function of the firmware when the firmwares differ. Its outputs need no `outs` |
+| `fw` | the firmwares it applies to, when not all |
+| `differs` | why the built files are not byte-identical, when they can't be |
+| `name` | the component's name, when it isn't the folder's |
+
+Paths are relative to the component's folder, or start with `src/`, `layout/`, `qnx/`, `out/` or `.cache/`. Steps return the
+path of what they build, to pass on to the next one. `b.gcc` and `b.ld` set the default compiler and linker versions.
+
+| Step | Does |
+|---|---|
+| `b.sources(folder)`, `b.words(file)`, `b.cflags(source)` | list sources, read a layout file, read a source's flags line |
+| `b.cc`, `b.compile`, `b.assemble` | source to object, source to asm, asm to object |
+| `b.crt`, `b.lib1func`, `b.libgcc_member`, `b.archive`, `b.slog` | the runtime objects |
+| `b.stub`, `b.stubs`, `b.sizes` | stub libraries to link against |
+| `b.link`, `b.link_shared` | a program or a library |
+| `b.mkifs_strip`, `b.qnx_info`, `b.qnx_usemsg` | the finished file |
+| `b.regroup` | one compiled file split into the original's objects |
+| `b.harman`, `b.pure` | a Harman program from its sources' flags lines |
+| `b.soshdr`, `b.split`, `b.firmware_asm` | a binary still partly in asm (`src/multicored/build.py`) |
+| `b.header`, `b.fetch`, `b.write`, `b.changed` | a generated header, a downloaded source tree, a text file, a file kept when its content is the same |
+| `b.cobjects`, `b.defined` | the objects of a `.cobjects` list; the names some objects define |
+| `b.openqnx`, `b.kercall`, `b.link_static` | an openQNX libc source (patch, leaf functions, dropped sections); a kernel call stub; a static program with its map |
+| `b.crtstuff`, `b.cxx_runtime`, `b.libcpp`, `b.libcpp_asm` | GCC 3.4's crtbegin/crtend, its C++ runtime, QNX's libcpp |
+| `b.pinned_list`, `b.unit_name`, `b.pinned` | the changed functions of `layout/<name>.pinned`, linked below the firmware's own file (`research/WHOLE-BINARY.md` section 9) |
+| `b.run(output, command, *inputs, needs=...)` | anything else |
+
+- `b.run` replaces `$in`, `$out` and `$outdir`. A shell `$` is written `$$`. Every `tools/` script in the command becomes an
+  input together with the modules it imports; name every other file the command reads in `needs`.
+- A step declares every file it writes. When the names are only known after it has run, it writes them into a folder
+  nothing else writes to and declares that folder and a list file; deleting a single file in there by hand goes unnoticed.
+- Only add a helper to `tools/ninja/` when two components need it.
+- A component not converted yet has `build.sh <outdir> <fw>` for all its steps and its facts in `build.mk`
+  (`<name>.out := ...`, plus `<name>.deps`, the other folders it reads). It runs as one step.
+
+Check a new `build.py` with `make <name>-verify <fw>`, a second `make <name> <fw>` (`no work to do`), and a changed source or
+layout file, which should rebuild only what reads it.
 
 `tools/namecheck.py` checks MMI3GApplication's sources and layouts in seconds, without compiling: functions defined twice,
 wrong addresses, forms `tools/fwmap.py` would not translate, unlisted sources. Run it before a full build.

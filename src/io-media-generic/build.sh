@@ -15,14 +15,8 @@ map=$root/layout/io-media-generic.map
 
 gsm_tgz=$root/.cache/src/libgsm_1.0.10.orig.tar.gz
 gsm=$root/.cache/libgsm-1.0.10
-if [ ! -d "$gsm" ]; then
-    "$root/tools/fetch_src.sh" "$gsm_tgz" 677589d49b7fe505d59ea346a3dd5165991ae3e18ebcc5a582d76f3f146e61c7 \
-        https://snapshot.debian.org/file/47dd71b946e0705d74b728c85ef1b5d0a10eabed
-    tmp=$(mktemp -d "$gsm.XXXXXX")
-    tar xzf "$gsm_tgz" -C "$tmp" --strip-components=1
-    chmod 755 "$tmp"
-    mv -T "$tmp" "$gsm" 2>/dev/null || rm -rf "$tmp"
-fi
+"$root/tools/fetch_dir.sh" "$gsm" "$gsm_tgz" 677589d49b7fe505d59ea346a3dd5165991ae3e18ebcc5a582d76f3f146e61c7 \
+    https://snapshot.debian.org/file/47dd71b946e0705d74b728c85ef1b5d0a10eabed
 
 rm -rf "$out"
 mkdir -p "$out/c"

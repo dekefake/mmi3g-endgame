@@ -2,11 +2,28 @@ SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
 .DELETE_ON_ERROR:
 .SUFFIXES:
-MAKEFLAGS += --no-builtin-rules --output-sync=target
+MAKEFLAGS += --no-builtin-rules
 
 FWS := $(patsubst layout/%.fw,%,$(wildcard layout/*.fw))
 FW_GOAL := $(filter $(FWS),$(MAKECMDGOALS))
-$(if $(word 2,$(FW_GOAL)),$(error one firmware at a time: $(FW_GOAL)))
+ifneq ($(word 2,$(FW_GOAL)),)
+ONE_FW := $(filter fw fw-verify release restore firmware trees %.ref qnx-%,$(MAKECMDGOALS)) $(if $(FW_PKG),FW_PKG)
+$(if $(strip $(ONE_FW)),$(error one firmware at a time for $(strip $(ONE_FW)): $(FW_GOAL)))
+OTHER_GOALS := $(filter-out $(FWS),$(MAKECMDGOALS))
+.PHONY: both $(MAKECMDGOALS)
+ifdef SHARED_JOBS
+$(FW_GOAL):
+	+$(MAKE) $@ $(OTHER_GOALS)
+$(OTHER_GOALS): $(FW_GOAL)
+	@:
+else
+JOBS := $(if $(BUILD_JOBS),-j$(BUILD_JOBS),$(if $(filter -j%,$(MAKEFLAGS)),,-j$(shell nproc)))
+$(MAKECMDGOALS): both
+	@:
+both:
+	+$(MAKE) $(JOBS) $(MAKECMDGOALS) SHARED_JOBS=1
+endif
+else
 ifneq ($(FW_GOAL),)
 override FW := $(FW_GOAL)
 endif
@@ -15,40 +32,20 @@ include layout/$(FW).fw
 O := $(FW_OUT)
 FW_PKG ?= $(CURDIR)/$(FW_PKG_LINK)
 
-COMPONENTS :=
+$(shell python3 tools/ninja/generate.py $(FW) >&2)
+$(if $(filter 0,$(.SHELLSTATUS)),,$(error no build graph for $(FW)))
+include $O/components.mk
 TREES :=
-$(foreach f,$(sort $(wildcard src/*/build.mk)) $(sort $(wildcard sdcard/*/build.mk)),\
-    $(eval include $f)\
-    $(foreach c,$(COMPONENTS),$(if $($c.dir),,$(eval $c.dir := $(patsubst %/,%,$(dir $f))))))
-COMPONENTS := $(foreach c,$(COMPONENTS),$(if $(if $($c.fw),$(filter $(FW),$($c.fw)),y),$c))
 
 QNX_PROGS := $(sort $(patsubst qnx/%/,%,$(dir $(wildcard qnx/*/*.c))))
 
 files = $(subst $$,$$$$,$(shell find $1 -type f 2>/dev/null))
 tools_of = $(sort $(wildcard $(shell grep -ho 'tools/[A-Za-z0-9_.-]*' $1 $(wildcard $(shell grep -o 'tools/[A-Za-z0-9_.-]*\.sh' $1)))))
-VERIFIED = $(foreach c,$(COMPONENTS),$(if $($c.orig),$c))
-orig = $(if $(filter sdcard/%,$($1.orig)),,$(FW_TREE))$($1.orig)
-TOOLCHAIN := flake.nix flake.lock $(wildcard nix/* qnx/libgcc/* qnx/crt/* qnx/slog/*)
 
 .DEFAULT_GOAL := all
-.PHONY: all trees firmware fw release restore verify fw-verify clean list $(COMPONENTS) $(VERIFIED:%=%-verify) $(TREES:%=%.ref) $(QNX_PROGS:%=qnx-%)
+.PHONY: all ninja trees firmware fw release restore verify fw-verify clean list $(COMPONENTS) $(VERIFIED:%=%-verify) $(TREES:%=%.ref) $(QNX_PROGS:%=qnx-%)
 
 FIRMWARE := firmware/$(word 2,$(shell head -1 $(FW_SUMS)))
-reads_fw = $(shell grep -lqs 'firmware/' $1 && echo $(FIRMWARE))
-fw_deps = $(if $(filter tools/fw.sh,$1),layout/$(FW).fw layout/$(FW).place)
-
-define component
-$1: $O/$1/$($1.out)
-$O/$1/$($1.out): $(call files,$($1.dir) $($1.deps)) $(wildcard layout/$1.* layout/so/*) $(call tools_of,$($1.dir)/build.sh) $(call fw_deps,$(call tools_of,$($1.dir)/build.sh)) $(TOOLCHAIN) | $(call reads_fw,$($1.dir)/build.sh $(call tools_of,$($1.dir)/build.sh))
-	$($1.dir)/build.sh $(CURDIR)/$O/$1 $(FW)
-endef
-$(foreach c,$(COMPONENTS),$(eval $(call component,$c)))
-
-define verify
-$1-verify: $O/$1/$($1.out)
-	tools/verify.sh $$< $(call orig,$1) $(if $($1.differs),'$($1.differs)')
-endef
-$(foreach c,$(VERIFIED),$(eval $(call verify,$c)))
 
 define tree
 $1.ref: $O/$1.tree/$1.ref
@@ -64,12 +61,26 @@ $O/qnx-$1/$1: $(wildcard qnx/$1/* qnx/*.S) qnx/build.sh
 endef
 $(foreach p,$(QNX_PROGS),$(eval $(call qnx,$p)))
 
-fw_of = $(patsubst ifs-root_41/%,ifs:%,$(filter ifs-root_41/%,$1))$(patsubst efs-system_41/%,efs:%,$(filter efs-system_41/%,$1))
-FW_FILES := $(foreach c,$(VERIFIED),$(if $(call fw_of,$($c.orig)),$(call fw_of,$($c.orig))=$O/$c/$($c.out))) \
-            $(foreach t,$(TREES),$(if $($t.tree.fw),$(word 1,$($t.tree.fw)):$(word 2,$($t.tree.fw))=$O/$t.tree/$t.ref)) \
-            $(FW_EXTRA)
+FW_FILES += $(foreach t,$(TREES),$(if $($t.tree.fw),$(word 1,$($t.tree.fw)):$(word 2,$($t.tree.fw))=$O/$t.tree/$t.ref))
+ifdef ADBLINK_BIN
+FW_FILES := $(patsubst efs+:bin/adblink=%,efs+:bin/adblink=$(ADBLINK_BIN),$(FW_FILES))
+endif
+FW_INFO := efs+:etc/endgame.txt=$O/endgame/endgame.txt
 
-all: $(COMPONENTS)
+GOALS := $(or $(filter-out $(FWS),$(MAKECMDGOALS)),all)
+NINJA_GOALS = $(filter all verify $(COMPONENTS) $(VERIFIED:%=%-verify),$(GOALS)) $(if $(filter fw-verify,$(GOALS)),verify) \
+              $(if $(filter fw fw-verify release,$(GOALS)),$(filter $O/%,$(foreach f,$(FW_FILES),$(lastword $(subst =, ,$f)))))
+
+ninja:
+	ninja -f $O/build.ninja $(if $(SHARED_JOBS),,$(BUILD_JOBS:%=-j %)) $(if $(findstring k,$(firstword -$(MAKEFLAGS))),-k 0) $(NINJA_GOALS)
+
+all verify $(COMPONENTS) $(VERIFIED:%=%-verify): ninja
+
+ifdef SHARED_JOBS
+.PHONY: $(ELSEWHERE) $(ELSEWHERE:%=%-verify)
+$(ELSEWHERE) $(ELSEWHERE:%=%-verify):
+	@echo "$@: not in $(FW)"
+endif
 
 .PHONY: $(FWS)
 $(FW_GOAL): $(if $(filter-out $(FWS),$(MAKECMDGOALS)),,all)
@@ -77,12 +88,11 @@ $(FW_GOAL): $(if $(filter-out $(FWS),$(MAKECMDGOALS)),,all)
 
 trees: $(TREES:%=%.ref)
 
-FW_INFO := efs+:etc/endgame.txt=$O/endgame/endgame.txt
 .PHONY: $O/endgame/endgame.txt
 $O/endgame/endgame.txt:
 	tools/endgame_info.sh "$(FW_PKG)" $(CURDIR)/$O/endgame $(FW)
 
-fw: $(foreach f,$(FW_FILES) $(FW_INFO),$(lastword $(subst =, ,$f))) $(FW_VERSION)
+fw: ninja $O/endgame/endgame.txt $(FW_VERSION)
 	tools/pack_fw.sh "$(FW_PKG)" $(CURDIR)/$O/fw $(FW) $(FW_FILES) $(FW_INFO)
 
 release: fw
@@ -95,14 +105,7 @@ restore:
 firmware $(FIRMWARE):
 	tools/unpack_fw.sh "$(FW_PKG)" $(CURDIR)/firmware $(FW)
 
-verify: $(VERIFIED:%=%-verify)
-
-FW_IMAGES := ifs=$(FW_MU)/ifs-root/41/default/ifs-root.ifs efs=$(FW_MU)/efs-system/41/default/efs-system.efs
-fw_image = $(patsubst $(firstword $(subst :, ,$1))=%,%,$(filter $(firstword $(subst :, ,$1))=%,$(FW_IMAGES)))
-FW_DIFFERS = $(sort $(foreach c,$(VERIFIED),$(if $($c.differs),$(if $(call fw_of,$($c.orig)),$(call fw_image,$(call fw_of,$($c.orig)))=$c)))\
-                    $(foreach e,$(FW_CHANGED),$(call fw_image,$e)=config))
-
-fw-verify: fw verify
+fw-verify: fw
 	tools/fw_verify.sh $O/fw/card $(FW) $(FW_DIFFERS)
 
 list:
@@ -113,4 +116,4 @@ list:
 
 clean:
 	rm -rf $O
-
+endif

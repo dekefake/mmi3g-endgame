@@ -13,8 +13,8 @@ sqlite=$root/.cache/sqlite-version-3.3.7
 
 if [ ! -d "$sqlite" ]; then
     "$root/tools/fetch_src.sh" "$sqlite_tgz" "$sqlite_sha" "$sqlite_url"
-    t=$sqlite.tmp
-    rm -rf "$t"
+    t=$(mktemp -d "$sqlite.XXXXXX")
+    chmod 755 "$t"
     mkdir -p "$t/top"
     tar xzf "$sqlite_tgz" -C "$t/top" --strip-components=1
     cp "$t"/top/src/*.[ch] "$root"/src/PSSBSSProcess/sqlite/opcodes.[ch] "$t/top/tool/lempar.c" "$t/top/src/parse.y" "$t"
@@ -31,7 +31,7 @@ if [ ! -d "$sqlite" ]; then
         sed -e "s/--VERS--/$v/" -e "s/--VERSION-NUMBER--/$n/" top/src/sqlite.h.in > sqlite3.h
         rm -rf top lemon mkkeywordhash lempar.c parse.y parse.h.temp parse.out
     )
-    mv "$t" "$sqlite"
+    mv -T "$t" "$sqlite" 2>/dev/null || rm -rf "$t"
 fi
 
 rm -rf "$out"
