@@ -571,6 +571,7 @@ they wait for a separate agent with a fresh approach.
   (or `-fno-builtin`). Item declared outside the loop, `int` counter and `insert(end(), it)` change nothing.
   h12: 184 instructions differ by an alignment-robust count (`out/wip/unpark-iom-h12/ld.py`); an unused
   `char[4]`/`char[8]` local (the ts parser ctor's frame-word fix) at four places is 517-557, `int[1]` no change.
+  A search over 2500 forms of the item constructor, the copies and the counters stays at 144 (the matched twin `nv_asf_ext_stream.cc` as the model).
   hp12 (ld.py 184/135 to 161/106): three `"+r"` launders of `size` in the `NvAvItem(const NvGuid &, unsigned short)`
   constructor and an expected-true `r < 0`. A sweep that swapped `id` and `size` in `NvAsfPayloadExt` scored 10 lines
   better and is wrong (`nv_asf_ext_stream.cc` fills `guid` first).
@@ -616,7 +617,7 @@ they wait for a separate agent with a fresh approach.
   `saved; speed; start; pos` store order: 280/1024 -> 199/1008 (exact size, first diff at +0x440). Ruled out:
   `pos` first without volatile (305/1024: exact 2-reload `24.greg` shape, but reload spill-reg rotation picks
   `r3`/`r0` for `demux`, preventing `postreload` from folding the spill reload and shifting BB 79 `rnreg` by one
-  chain), `NvPtr` union `m_pT` (211), `union { int open; }` (199), `GetConf(p)` (317), `conf = tmp` (385),
+  chain; lower scores from free store orders read `pos` before it is set and are wrong), `NvPtr` union `m_pT` (211), `union { int open; }` (199), `GetConf(p)` (317), `conf = tmp` (385),
   inline `reset_pos` (203). Left: `GetConf` vtable load before `0x8c` spill (`+0x440`) and `reset_pos()` reloading
   `this` twice (`r4` for `pos`, `r0` for floats/`start`).
 - libstdc++ template instances (`ccdda_refcount.cc`, `nv_dev_factory.cc`) match with the real 3.3 headers (`-nostdinc`
@@ -636,7 +637,7 @@ they wait for a separate agent with a fresh approach.
   `rp->size = r.size` give its exact order but rotate the registers (37). Ruled out: every valid order of the seven
   statements, `operator=`/constructor forms, forms of the failure checks, declaration orders.
   hp27: strict aliasing is 588 (from 559); a virtual base on `NvRenderCb` under `-fno-strict-aliasing` is 556, on `CNvmRenderManagerBase` 559.
-  neon4: down to 8/800 (`first at +0x11e`) with default flags (`-O2 -fomit-frame-pointer -frename-registers`, no asm/volatile). Left: the original stores
+  8000 more forms of the rect copy and the checks stay at 8. neon4: down to 8/800 (`first at +0x11e`) with default flags (`-O2 -fomit-frame-pointer -frename-registers`, no asm/volatile). Left: the original stores
   `r.size` before `rect.pos`, with width and height in r11/r13. Ruled out: every order of the five rect statements, set/point/size helpers and
   constructors, field types of `NvPoint` and `direct`, callee return types. Also 1,000 forms with `rp`/`this->rect` per access, the copy as
   `operator=` or a setter, union rect; assigning `r.size` before `rp->pos` gives r11/r13 (45) but `rp->pos` is then stored after the reload.
@@ -717,7 +718,8 @@ they wait for a separate agent with a fresh approach.
   form and `__builtin_expect` tried). Typed `Mp4Track *`/`Mp4Media *` locals let the `d->file` load schedule above
   the zero stores; `__builtin_expect` on both `ntracks == 0` returns shares the epilogue; `dur + dts` in both
   sums and `(p[2] & 0x80) != 0` for the first SPS flag. Swap and flip sweeps: `nv_es_probe.cc` 394 to 357.
-  hp12: `"+r"` launders of `trk` and `slot`, 276 to 257 ld.py lines.
+  hp12: `"+r"` launders of `trk` and `slot`, 276 to 257 ld.py lines. A template search over the per-track locals and arms reaches 296 with frame 120
+  and 337 with the original's 124, never both.
 - CNvMpegPsParser (vtable 0x82b2378, `nv_mpeg_ps_parser_*.cc`, `nv_ps_parser_*.cc`): sink at 0x190, state 0x198, input
   buffer 0x1a0 (0x800), 64-bit times 0x9bc-0xa04, video streams 0xae8 (8 x 32), audio 0xbe8 (28 each), all in C.
 - NvMpegPsStreamParser (inner parser at +4 of CNvMpegPsParser, `nv_ps_stream_*.cc`): Feed (`nv_ps_stream_feed.cc`)
@@ -1720,7 +1722,8 @@ they wait for a separate agent with a fresh approach.
   move it. The diagnostic compiler shows the address chain as the last renamed of its block with r8 the oldest
   free register (tick 15); the original's r7 (tick 26) needs r2, r3, r6, r8 and r9 all unavailable, and no
   block walk order replays that, so the original's address load overlaps more of the block (computing `h`
-  before the `mbaff` store or from `slice->field` breaks the rest, 225+).
+  before the `mbaff` store or from `slice->field` breaks the rest, 225+). A search over accessor forms of the field and `mbaff` flags, the
+  division, the wait loop and the store orders (4400) stays at 40; so does swapping the arms of either `if`.
 - Parked: `park/nv_h264_implicit_wp.cc` (`FUN_081e5800`, implicit weighted-prediction weights), clean C++ in the shapes of the
   matched `nv_h264_direct_temporal.cc`: hw 107, norm 5, flow and size equal. Only a register rotation is left: the original has
   `cur` r10, `par` r11, `ref` r12; ours allocates `ref` first (priority 60000/58 against 122304/128 and 120108/143). A
@@ -1977,7 +1980,8 @@ they wait for a separate agent with a fresh approach.
   split of `x`, `y` and the header bytes, `x`/`y`/`k` shared by both loops, forms of the chroma index expressions,
   orders of `q` and `bx`, a function-scope or unsigned `i` (23), `j = c * 4`, a `dc` pointer, `!= 4`, pairs of expects.
   `i` has the low priority because `update_equiv_regs` doubles the live length of a variable whose first set is a constant (93 to 186 insns). `i`
-  shared with `x`, `bx` or `z` of the first loop leaves only constant sets after combine (22), with `(k & 1) * 8` kept in it 101.
+  shared with `x`, `bx` or `z` of the first loop leaves only constant sets after combine (22), with `(k & 1) * 8` kept in it 101. Swapped arms and
+  a search over the header statements and the counter's variable (4000) stay at 22.
 - Parked `park/nv_vp1_dec_x.cc` (`dec_x`, 0x82517a0, packs the 28/36-byte luma and chroma descriptors and the residual
   blocks; 81 of 1360 halfwords, no asm). Levers: `int w`, `h` and `f92` (their loads must not conflict with the `short`
   stores), `dec_b`'s flat `dc[8]`, `qp[3]` and its `if (mb->dc[i])` arm order, `put4` offsets as their own local, `q->fl = 3`
@@ -2008,9 +2012,12 @@ they wait for a separate agent with a fresh approach.
   stores (written in the loop body, `&b[1]` is hoisted into r14). The i4 mode call is
   `(g->*g->ops[16 + mode])(...)`; `pred8` gets `(top == 0) & (y == 0)` and `(left == 0) & (x == 0)`. The
   declaration order of the counters sets the spill slots.
-  Now 294 of 704, normalized 116, size right, with `virtual int idct8`, function-scope `x`/`y` and
-  `(ystride * (y + r) + (x + i))`. Left: the original reloads the spilled `&g->q` twice into r3, ours keeps it in r8
-  across `scan8`. Ruled out: strict aliasing (70, but 16 bytes short), block-scope `x`/`y`, a reference to `g->q`,
+  Now 214 of 704, normalized 100, size right, as a member function without `-fno-strict-aliasing` like its matched siblings
+  `nv_gdc_frame_i4.cc` and `nv_gdc_frame_i16.cc`, with `int` returns for `idct8` and `dequant8` and inline getters in the `dequant8` line. The
+  chroma half has the original's shape. Left: the original computes `&q` for the `cbp8` test and `scan8` and takes the spilled one from its slot twice
+  for `dequant8`; ours keeps the first one in r8 across `scan8`. Plain member accesses and `int c` at function scope give the
+  original's inner loops (598, normalized 69) but the function is 16 bytes short. Ruled out there: every mix of `int`/`void` returns, a `&q` pointer at the top or
+  in the loop, forms of the `lossless` flag, helpers for the two calls, forms of the two availability flags. Ruled out: strict aliasing (70, but 16 bytes short), block-scope `x`/`y`, a reference to `g->q`,
   `(k >> 1) * 8`, a chained `z[]` clear, operand swaps, other virtuals returning `int`.
 - The asm at 0x8288860..0x828b320 is the `ddsp_c` decoder's own code: `ops` members the constructor stores and
   helpers called from its decode functions. The `ops[16..29]` members before it are the 4x4 intra prediction,
@@ -2140,7 +2147,8 @@ they wait for a separate agent with a fresh approach.
   where the original has r5/r6/r7), every earlier pick matching, and `void`/`int` callee returns don't help). hp17: the first difference is the `gx_fallback` result's frame
   store, which the original schedules after the string pointer load (`mov.l @r8+,r12`) and ours right after the
   call, so `&s` goes through r0 in ours; the header's real `__gthread_active_p` and a `void *const` local
-  stand-in are the same 167, and dropping the `*const` and expects is worse.
+  stand-in are the same 167, and dropping the `*const` and expects is worse. Declaration order, result locals, arm nesting, all expects and
+  the loop forms (1700) stay at 167: the renamer is one pick off from the block after `gx_fallback` on.
   Virtual-base ctors/dtors and ~1100-line methods are left in asm.
 - **Hard-parked.** Rounds h2, h4, h12, h13, hp12. Parked `park/nv_netdir_enum.cc` (0x8237500, the network `EnumDirectory(path, NvEnumRequest &, vector<NvEnumResult>
   &)` batch loop that recursive 0x8238200 calls; 402 of 1664 halfwords, same size). Found: `NV_SUCCEEDED` as an
