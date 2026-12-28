@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+struct player;
+
 struct drc_point {
     double level;
     double output;
@@ -81,7 +83,13 @@ struct drc_data {
     int type;
     int valid;
     u32 content[4];
-    int fields[7];
+    int reserved24;
+    int sample_rate;
+    int channels;
+    int sample_width;
+    int valid_bits;
+    struct player *player;
+    int integer_samples;
 };
 
 union drc_level {
@@ -101,6 +109,7 @@ extern int g_drcIndexToSFInit;
 
 int drcSuggestedDesiredRmsPeakWMA(const struct drc_level_info *info, double *rms, double *peak, short profile);
 double drcBoostPeakChop(double rms, double desired_rms, double peak, double desired_peak);
+int drcInit(struct drc *drc, int channel, struct drc_data *data, struct drc_options *options);
 void drcSetDefaultOptions(struct drc_options *options);
 void drcDataZero(struct drc_data *data);
 void drcZero(struct drc *drc);

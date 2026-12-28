@@ -45,13 +45,13 @@ void drcDataZero(struct drc_data *data)
 
     data->type = data->valid = 0;
     memset(data->content, 0, sizeof(data->content));
-    data->fields[0] = 0;
-    data->fields[1] = 0;
-    data->fields[2] = 0;
-    data->fields[3] = 0;
-    data->fields[4] = 0;
-    data->fields[5] = 0;
-    data->fields[6] = 0;
+    data->reserved24 = 0;
+    data->sample_rate = 0;
+    data->channels = 0;
+    data->sample_width = 0;
+    data->valid_bits = 0;
+    data->player = NULL;
+    data->integer_samples = 0;
 }
 
 void drcZero(struct drc *drc)

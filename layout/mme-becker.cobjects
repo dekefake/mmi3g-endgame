@@ -501,3 +501,10 @@
 0808ea20 src/wmadec/channel_groups.c
 0808fe40 src/wmadec/window_start.c
 08090140 src/wmadec/quant_step.c
+0808bba0 src/wmadec/subframe_config.c
+0808cc00 src/wmadec/channel_mix.c
+0808d540 src/wmadec/channel_downmix.c
+0808daa0 src/wmadec/channel_transform.c
+0808dc80 src/wmadec/decode_drc.c
+0808fa40 src/wmadec/subframe_recon.c
+08090300 src/wmadec/discard.c
