@@ -469,3 +469,10 @@
 0816acc0 src/gracenote/part2/gnmem.c .data=0822b8fc -gcc=2.95 -qnx -O0 -fno-delayed-branch
 0816afc0 src/gracenote/part2/gncomm_native.c -gcc=2.95 -qnx -O0 -fno-delayed-branch
 0816b740 src/gracenote/part2/gn_stdlib.c -gcc=2.95 -qnx -O0 -fno-delayed-branch
+08157080 src/gracenote/part2/db/dbi_cache.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=_dbi_dump_index
+08158100 src/gracenote/part2/db/dbi_free_list.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_08158140,FUN_08158740,_dbi_get_free_space,FUN_08158c20
+08158da0 src/gracenote/part2/db/dbi_index.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+08159bc0 src/gracenote/part2/db/dbi_btree.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_08159bc0,FUN_08159fa0,FUN_0815a280
+0815a640 src/gracenote/part2/db/dbi_update.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0815ad20 src/gracenote/part2/db/dbi_fetch.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_0815b420
+0815b900 src/gracenote/part2/db/dbi_balance.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_0815b900
