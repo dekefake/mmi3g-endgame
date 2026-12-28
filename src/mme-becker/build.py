@@ -53,11 +53,14 @@ def build(b):
     start, end = b.crt("crti", "crt1", "crtbegin", shared=False)
     original = b.firmware(orig)
     exports = listed.exports(b, LINK)
-    units = list(listed.units(b, "layout/mme-becker.cobjects"))
+    units = list(listed.units(b, b.pinned_list() or "layout/mme-becker.cobjects"))
     for folder, fetched in FETCHED.items():
         sources = dict.fromkeys(unit.source[len(folder) + 1:] for unit in units if unit.source.startswith(folder + "/"))
         b.headers += b.fetch(folder, sources, *fetched)[:1]
     objects = listed.listed(b, "cobjects", [compiled(b, unit, exports) for unit in units])
+    if b.pinned_list():
+        b.pinned(out, original, objects)
+        return
 
     libm = b.soshdr("libm.so.2", original, b.firmware("ifs-root_41/mnt/ifs-root/usr/lib/libm.so.2"))
     libc = b.soshdr("libc.so.2", original, b.firmware("ifs-root_41/proc/boot/libc.so.2"))

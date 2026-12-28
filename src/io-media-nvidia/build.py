@@ -10,13 +10,13 @@ LIBGCC = ("-nostdinc -Isrc/io-media-nvidia/libgcc -I$GCC_3_3_QNX_SRC/gcc -I$GCC_
           "-I$GCC_3_3_QNX_SRC/include -isystem $GCC_3_3_QNX/gcc/include -I$QNX_INCLUDE "
           + listed.QNX.partition("$QNX_INCLUDE ")[2] + " -DIN_GCC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -Dinhibit_libc "
           "-fexceptions -w")
-ALIGN = (r"{ grep -o '\.gnu\.linkonce\.t\.[A-Za-z0-9_.$$]*' $out | sort -u | sed 's/^/\t.section\t/; s/$$/\n\t.p2align 5/'; "
-         r"printf '\t.text\n\t.p2align 5\n'; } >> $out")
+ALIGN = (r"{ grep -o '\.gnu\.linkonce\.t\.[A-Za-z0-9_.$$]*' $out | sort -u | sed 's/^/\t.section\t/; s/$$/\n\t.p2align 5/'; } >> $out")
+ALIGN_TEXT = r"printf '\t.text\n\t.p2align 5\n' >> $out"
 
 
 def compiled(b, unit, exports):
     name, gcc = "c/" + unit.name, listed.option(unit, "gcc", "3.3")
-    flags = ["-O2 -fno-delayed-branch", *(["-fno-merge-constants"] if gcc == "q3.3" else []), *unit.flags]
+    flags = ["-O2 -fno-delayed-branch", *(["-fno-merge-constants"] if gcc == "q3.3" and not b.pinned_list() else []), *unit.flags]
     asm = listed.compiled(b, unit, name + ".cc.s", gcc, " ".join(LIBGCC if flag == "-libgcc" else flag for flag in flags))
     edits, tables = ["cp $in $out"], []
     if "linkonce" in unit.options:
@@ -26,7 +26,7 @@ def compiled(b, unit, exports):
         edits.append("$python -I tools/bind_lsda.py $out '%s' %s/c > /dev/null" % (bind, b.out))
         tables = [to for _, to in (pair.split("=") for pair in bind.split(",")) if listed.address(to)]
     if "nopad" in unit.options and gcc == "q3.3":
-        edits.append(ALIGN)
+        edits += [ALIGN] if b.pinned_list() else [ALIGN, ALIGN_TEXT]
     edits.append("$python -I tools/hide.py %s $out $as %s" % (exports, listed.isa(unit)))
     command = " && ".join(edits).replace("$out", "%s/%s.s" % (b.out, name))
     asm, *asms = b.run([name + ".s"] + ["c/v_%s.s" % to for to in tables], command, asm, needs=[exports])
@@ -50,8 +50,11 @@ def build(b):
     start, (_, crtn) = b.crt("crti", "crt1")
     begin, end = (b.source("$GCC_3_3_QNX/gcc/%s.o" % name) for name in ("crtbegin", "crtend"))
     exports = listed.exports(b, LINK)
-    built = [compiled(b, unit, exports) for unit in listed.units(b, "layout/io-media-nvidia.cobjects")]
+    built = [compiled(b, unit, exports) for unit in listed.units(b, b.pinned_list() or "layout/io-media-nvidia.cobjects")]
     objects, tables = [unit for unit, _ in built], [table for _, placed in built for table in placed]
+    if b.pinned_list():
+        b.pinned(out, b.firmware(orig), listed.listed(b, "cobjects", objects))
+        return
     objects += sorted(tables + stock(b, objects + tables), key=lambda entry: entry[0].name)
     objects = listed.listed(b, "cobjects", objects)
 
