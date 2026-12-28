@@ -16702,3 +16702,11 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
   not positions. With exactly three in the block, the first two are swapped and swapped back, so they are served in order of birth, not by priority. The third quantity can be the
   address of a call that the listing shows in another block: `memcpy(...); ret = 4;` was written at the end of both arms and cross-jumped after allocation (`trackcopier_get_resource`,
   2 to 0). When only a block's local registers are swapped, count its quantities in `.lreg` and try a shared tail written out in each arm.
+### GCC 2.95 branch: a whole tail of a function allocated differently
+
+- **From one point of a function on, block-local constants take the first register that is free (`mov.w =270,r2` next to a sum in r1), where ours gives every short-lived constant r1 and the sum r2**: the
+  original's pseudos went to global-alloc there, ours to local-alloc. With `OPTIMIZE_MODE_SWITCHING` the branch runs life analysis again after combine and never resets `REG_BASIC_BLOCK`: if a basic block
+  vanished in between, every pseudo behind it has a new block number and counts as global. No shape of the statements in the tail changes that; the cause is dead code just ahead of it, an `if` whose body flow
+  deletes (`if (format != LPCM) { rate = 0; bits = 0; }` with both variables overwritten or unused afterwards), which leaves no instruction. The body must survive jump1 and cse: a lone `x = 0`
+  or `x += 1` does not, two assignments, an `else` or a load does. Check with `-da`: the `Register N used ... in block M` lines of `.lreg` lose their `in block` from that point on
+  (mme-becker `CVMG::BuildDiscInfo`, 96 to 6; about 1000 variants of the tail had not moved it).

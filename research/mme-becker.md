@@ -125,19 +125,6 @@ Proprietary, no public source, not to be decompiled (about 421 KB of code):
 - Gracenote eCDDB 4.2.7.6, 0811f7c0 and 081210e0-08146060: the lookup, cache, list and XML code. The rest of the library
   is in the next section.
 
-Parked in the DVD-IFO metadata library (`src/dvdmeta`, 08118280-0811dbc0, all `-O -fno-delayed-branch -fno-exceptions
--fcheck-new`):
-
-- `CVMG::BuildDiscInfo` (0811c680, 2016 bytes): 48 of 1008 halfwords differ, all from the block that reads the audio
-  language (table bytes 270, 271, 273) and the extension switch after it. There the original adds
-  `m_vtsOffsets[i + 1] + base` in r1 and only then loads the constant into r2 (`mov.w =270,r2; mov r12,r5; add r2,r5;
-  add r1,r5`), and `#4` of the switch goes to r2 as well; ours gives the constant r1 every time. The earlier reads at
-  268 and 269 match with `base + m_vtsOffsets[i + 1] + (pos = offset + 268)`. The quantization switch before it only
-  matches with four different values in a variable that is set to 0 right after. Ruled out: about 1000 combinations of
-  temporaries (shared or per read) for the sum, the constant and the language pointer, direct reads and inline helpers
-  with one to three offset parameters, the constants in variables outside the loop, the block inside `while`, `for` or
-  `do while (0)`, and the block written twice.
-
 `_init`, `_start` and `_fini` come from `qnx/crt`, the PLT stubs from the linker.
 
 ## Gracenote eCDDB, 08146060-0816c6a0

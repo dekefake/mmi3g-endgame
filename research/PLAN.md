@@ -24,8 +24,7 @@ source. Links with ld 2.16.1. Harman's code is GCC 3.4.4 `-Os -fdelayed-branch -
 ## mme-becker
 
 All in-scope MME code is built from source; only proprietary third-party code with no source stays in asm: Gracenote
-(`gn*`, `_dbi_*`, `uXML*`, `db_*`), the WMA decoder/parser (`prv*`, `audec*`, `msaudio*`) and the DVD-IFO metadata
-library (`dvdMetaData*`, `dvdA*`). Links with ld 2.15 `-E`. MME code is QNX GCC 2.95 `-O1 -fno-function-cse
+(`gn*`, `_dbi_*`, `uXML*`, `db_*`) and the WMA decoder/parser (`prv*`, `audec*`, `msaudio*`). Links with ld 2.15 `-E`. MME code is QNX GCC 2.95 `-O1 -fno-function-cse
 -fno-delayed-branch`; each cobjects line carries its data section addresses.
 
 ## io-media-nvidia
