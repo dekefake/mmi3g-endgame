@@ -3604,11 +3604,6 @@ Score 60. The swap of `r11` and `r12` is almost a tie: `changes` has 8 reference
 instruction in the life of `changes` outside that of the address flips it. Ruled out for it: about 10,700 mixes of locals for the camera, the points, the
 rotations, scales and every trace argument, of inline helpers for the tests and of the forms of `isActive`. Draft `out/keep/0935c650.cc`.
 
-- `0822fec0` (`CGtmManager::deleteTours`): one register swap left, 20 lines: ours keeps `this` in r13 and the reply in r12, the
-  firmware the other way round. The allocator hands out r13 before r12 and `this` has the higher priority. Settled: the
-  zero (`(request & 2) >> 2`, seen by combine only), `to = result + 4` pinned to r11, the counted `do while`. Ruled out: an
-  empty asm that raises the reply's references (registers right, but its length estimate puts the literal pool inside the
-  function), pinning either pointer (the zero leaves r10), copies of both pointers through a zero, compiler flags.
 - `08275ac8` (`xacFindRegion`, C++ in the xaclib): 261 of 466 instructions differ, almost all by register. The first
   corner is in r3 where the firmware has r4, and the bitmap pointer holds a register where the firmware spills it
   at 52. Tried without effect: declaration order, conditional expressions for the clipping, a separate header pointer,

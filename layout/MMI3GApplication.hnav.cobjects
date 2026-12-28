@@ -4907,6 +4907,7 @@ split src/MMI3GApplication/nav/CNdlHandleTable.cc
 split src/MMI3GApplication/nav/CNdlFileKey.cc
 split src/MMI3GApplication/nav/openGtmDirectory.cc
 split src/MMI3GApplication/nav/CGtmTourFile.cc
+split src/MMI3GApplication/nav/CGtmTourDeletion.cc
 split src/MMI3GApplication/nav/CGtmFileReader.cc
 split src/MMI3GApplication/nav/navTraceSetup.cc
 split src/MMI3GApplication/nav/CNdlJobWaiter.cc
