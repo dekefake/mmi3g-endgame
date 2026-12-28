@@ -143,6 +143,7 @@ public:
     CHBSqlRowIndex(const CHBSqlRowIndex &other) : m_index(other.m_index) {}
     int operator==(const CHBSqlRowIndex &other) const { return m_index == other.m_index; }
     int operator!=(const CHBSqlRowIndex &other) const { return (m_index ^ other.m_index) != 0; }
+    int compare(const CHBSqlRowIndex &other) const { return m_index - other.m_index; }
 
 private:
     int m_index;
@@ -169,6 +170,17 @@ public:
     virtual void v10();
     virtual void v11();
     virtual CHBSqlRowIndex fetchRow(int index, CHBSqlRow *row);
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual int totalCount();
 };
 
 class CHBDmsSqlTransaction {

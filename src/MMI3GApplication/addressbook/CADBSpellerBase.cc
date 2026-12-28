@@ -9,6 +9,7 @@ extern const char s_09684edc[] __asm__("d_09684edc");
 extern const char s_09684ee0[];
 extern const char s_09684ef4[];
 
+CHBString characterFrom(const CHBString &s, const CHBStringIterator &at, unsigned n) __asm__("FUN_080790b8");
 void replaceAll(CHBString &text, const CHBString &from, const CHBString &to) __asm__("FUN_0888917c");
 
 void CADBSpellerBase::convertCase(CHBString &text)
@@ -122,5 +123,131 @@ void CADBSpellerBase::firstCharactersChanged()
         m_result.setValidCharacters(characters);
         m_requestKind = LikeRequest;
         m_view = m_client->createView(this, m_likeQuery, 0, 1, 0, 68, 0, -1);
+    }
+}
+
+void CADBSpellerBase::likeChanged()
+{
+    if (!m_view)
+        return;
+    int error = 4;
+    CHBVariant value;
+    CHBSqlRow row;
+    if (m_view->status()) {
+        int total = 0;
+        CHBString text;
+        if (CHBSqlRowIndex(0) == m_view->fetchRow(0, &row)) {
+            value = row.value(0);
+            m_result.setHits(value.toUInt());
+            value = row.value(1);
+            text = value.toPlainString();
+            m_result.setLastCharacters(text);
+            total = m_view->totalCount();
+            m_result.setTotalHits(total);
+            error = 0;
+        }
+    } else {
+        error = 2;
+    }
+    m_view->release();
+    m_view = 0;
+    m_requestKind = NoRequest;
+    notifyAboutSpellerResult(error);
+}
+
+void CADBSpellerBase::countChanged()
+{
+    if (m_view) {
+    CHBString input(m_input);
+    CHBString characters;
+    int hits = 0;
+    if (m_view->status()) {
+        CHBSqlRow row;
+        CHBVariant value;
+        CHBString first;
+        CHBString last;
+        unsigned length = input.length();
+        int isDifferent = 0;
+        if (CHBSqlRowIndex(0) == m_view->fetchRow(0, &row)) {
+            value = row.value(0);
+            first = value.toPlainString();
+            m_result.setLastCharacters(first);
+            value = row.value(1);
+            m_result.setHits(value.toUInt());
+        }
+        if (CHBSqlRowIndex(0) == m_view->fetchRow(m_view->status() - 1, &row)) {
+            value = row.value(0);
+            last = value.toPlainString();
+        }
+        convertCase(first);
+        convertCase(last);
+        if (first != last) {
+            CHBStringIterator at = first.begin();
+            CHBStringIterator other = last.begin();
+            at.advance(at, length);
+            other.advance(other, length);
+            while ((at != first.end() && !isDifferent) + 0) {
+                if (characterFrom(first, at, 1) != characterFrom(last, other, 1)) {
+                    isDifferent = 1;
+                } else {
+                    at.advance(at, 1);
+                    other.advance(other, 1);
+                    length++;
+                }
+            }
+            if ((at == first.end() && !isDifferent && other != last.end()) + 0)
+                isDifferent = 1;
+        }
+        if (isDifferent) {
+            input = first.left(length);
+            unsigned i = 0;
+            CHBString name;
+            for (; i < (unsigned)m_view->status(); i++) {
+                if (!CHBSqlRowIndex(0).compare(m_view->fetchRow(i, &row))) {
+                    value = row.value(0);
+                    name = value.toPlainString();
+                    CHBString next;
+                    if (length < name.length()) {
+                        next = name.left(length + 1);
+                        next = next.mid(1);
+                        convertCase(next);
+                    }
+                    if (characters.length() == 0) {
+                        if (next.length() != 0) {
+                            characters.append(next);
+                            hits++;
+                        }
+                    } else {
+                        CHBString tail(characters.mid(1));
+                        convertCase(tail);
+                        if (next != tail)
+                            characters.append(next);
+                        if (CHBSqlRowIndex(0) == m_view->fetchRow(i - 1, &row)) {
+                            value = row.value(0);
+                            CHBString previous(value.toPlainString());
+                            convertCase(previous);
+                            convertCase(name);
+                            if (previous != name)
+                                hits++;
+                        }
+                    }
+                }
+            }
+        } else {
+            input = first;
+            hits = 1;
+        }
+    }
+    m_result.setText(input);
+    m_result.setValidCharacters(characters);
+    m_result.setTotalHits(m_view->status());
+    m_result.setFilteredHits(hits);
+    m_result.dump();
+    m_view->release();
+    m_view = 0;
+    m_requestKind = NoRequest;
+    notifyAboutSpellerResult(0);
+    } else {
+        notifyAboutSpellerResult(3);
     }
 }

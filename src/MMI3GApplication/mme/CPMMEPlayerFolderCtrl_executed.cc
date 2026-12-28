@@ -29,7 +29,7 @@ void CPMMEPlayerFolderCtrl::onExecuted(int id, const int &error)
         if (error == 0) {
             m_responses->timestampUpdated();
             if (m_entryCache.m_state == 4) {
-                m_responses->updateSelection((long long)m_entryCache.m_entry.id, m_entryCache.m_range, m_entryCache.m_names,
+                m_responses->updateSelection((long long)m_entryCache.m_entry.id, m_entryCache.m_parentID, m_entryCache.m_name,
                                              CPlaylistEntryList(0), positionToTime(m_entryCache.m_entry.type));
                 m_entryCache.m_state = -1;
             }

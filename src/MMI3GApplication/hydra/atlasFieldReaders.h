@@ -20,6 +20,15 @@ template <typename Value, int Bits, typename Target> Target readBits(const char 
     return static_cast<Value>(bits << shift) >> (32 - Bits);
 }
 
+template <typename Value, int Bits, typename Target>
+Target readBitsAt(const char *data, unsigned position, const void *)
+{
+    const unsigned index = position / 8;
+    const int shift = 32 - Bits - position % 8;
+    const unsigned bits = reinterpret_cast<const unsigned char *>(data)[index];
+    return static_cast<Value>(bits << shift) >> (32 - Bits);
+}
+
 template <typename Value, typename Target> Target readValue(const char *data, unsigned position, const void *)
 {
     return *reinterpret_cast<const Value *>(data + position);

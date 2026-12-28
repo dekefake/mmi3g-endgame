@@ -1785,6 +1785,7 @@ split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_foldersInFolder.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_timestamp.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_dropTemp.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_selectResult.cc
+split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_selectionChanged.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_setSource.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_lastSync.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_folderForRepeat.cc
@@ -5269,6 +5270,7 @@ split src/MMI3GApplication/hydra/atlasFieldArrays_byte.cc
 split src/MMI3GApplication/hydra/atlasFieldReaders_uint8.cc
 split src/MMI3GApplication/hydra/atlasFieldReaders_floatBits.cc
 split src/MMI3GApplication/hydra/atlasFieldReaders_float.cc
+split src/MMI3GApplication/hydra/atlasFieldReaders_double.cc
 split src/MMI3GApplication/hydra/atlasFieldReaders_uint32.cc
 split src/MMI3GApplication/hydra/atlasFieldReaders_int32.cc
 split src/MMI3GApplication/hydra/atlasFieldReaders_uint64.cc
@@ -6146,6 +6148,7 @@ split src/MMI3GApplication/nav/CDatabaseClient.cc
 split src/MMI3GApplication/nav/dbmFileNames.cc
 split src/MMI3GApplication/nav/dbmMemoryCheck.cc
 split src/MMI3GApplication/nav/dbmTestCommands.cc
+split src/MMI3GApplication/nav/navSensorLines.cc
 split src/MMI3GApplication/nav/dbmAlignment.cc
 split src/MMI3GApplication/nav/dbmFallbackRoute.cc
 split src/MMI3GApplication/nav/dbmNeighbours.cc
