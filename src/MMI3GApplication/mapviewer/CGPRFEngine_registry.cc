@@ -13,15 +13,15 @@ struct pthread_mutex_t;
 extern "C" int pthread_mutex_lock(pthread_mutex_t *mutex);
 extern "C" int pthread_mutex_unlock(pthread_mutex_t *mutex);
 
-extern const CHBTraceInfo registerFontTrace __asm__("FUN_09d0b76c");
+extern const CHBTraceInfo registerFontTrace __asm__("d_09d0b76c");
 extern template class CHBList<const UInt8 *>;
 extern template class CHBList<CGPRFont *>;
 
-extern pthread_mutex_t fontMutex __asm__("FUN_09d0b728");
-extern CHBList<const UInt8 *> fontFiles __asm__("FUN_09d0b730");
-extern CHBList<CGPRFont *> fonts __asm__("FUN_09d0b740");
-extern UInt8 fontFileAmount __asm__("FUN_09a5ae98");
-extern UInt16 fontAmount __asm__("FUN_09a5ae9a");
+extern pthread_mutex_t fontMutex __asm__("d_09d0b728");
+extern CHBList<const UInt8 *> fontFiles __asm__("d_09d0b730");
+extern CHBList<CGPRFont *> fonts __asm__("d_09d0b740");
+extern UInt8 fontFileAmount __asm__("d_09a5ae98");
+extern UInt16 fontAmount __asm__("d_09a5ae9a");
 
 const CGPRFont *findFont(const char *name, int size, int style, int weight) __asm__("FUN_08cfd888");
 
