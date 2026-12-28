@@ -1614,15 +1614,16 @@ they wait for a separate agent with a fresh approach.
   computes the mask inside the inline (`busy(idx)` shifting after the two loads), which gives it r1,
   hp27: strict aliasing alone is 15; a virtual base on `gd_dec` 31.
   The 21 large decode functions are left in asm.
-- Parked: `park/nv_h264_decode_c_mb.cc` (`FUN_081e6c40`, per-macroblock setup called from `nv_h264_decode_c_mbs.cc`): every block has the
-  original's instructions (1472 of 1472) and the first 211 are exact; left are 113 structural and 437 register lines from the rename
-  order and the schedule it causes. The first one is the intra 8x8 arm: the original loads 3192 (`rem8`) into r4, ours into r10.
-  With that arm last, `-frename-registers` hands r5, r11, r8 to the two 4x4 arms as in the original and wants r4 (tick 50) one
-  step before r10 (tick 49). Storing `cqp.cb` ahead of `l4`/`l8` gives r4 and the original's size (3488), but moves the
-  store block (24 lines): there the address of `cqp` gets r6, which the original gives to the `d` reload of `scl`. Ruled out: `goto`
-  placement of the arm, `switch`, inline helpers with returns, locals for each argument, 600 spellings of the store block, 540
-  combinations of loop variable scopes and `blk` store orders. `px = ...; blk->x = px;` in the last loop and `h` before `y` in the
-  direct 8x8 arm only move reload's register rotation and may stand for something else.
+- Parked: `park/nv_h264_decode_c_mb.cc` (`FUN_081e6c40`, per-macroblock setup called from `nv_h264_decode_c_mbs.cc`): 433 of 1740
+  halfwords, size matches, the first 0xd8 bytes are exact. Left is one cause, reload's register rotation in the block
+  that stores `qp`/`cqp` and calls `get_lists` (0xd8-0x180): in the original it is one register further on (`d` reloaded into r2,
+  the `ga_is_inter` symbol into r3, the next `d` into r7), which the natural order `qp, cr, cb, get_lists(...)` then turns
+  into the right rename order. The draft's order `cr, scl, l4, cb, l8` only imitates that for the code behind it. The extra
+  reload lies between the read for `xed0` and `&d->scl`; an address `&d->ci->cqp` as for a struct copy would do, but every
+  copy form (local, aggregate, constructor, returned struct) puts `c` on the stack and breaks the first block. Same cause in
+  the direct 8x8 arm, whose stores are `x, y, w, h` in the original. Open besides: the `k * 104` start value comes ahead of
+  the hoisted `d + 0x1c3c` in the 4x4 loop (0x316). Settled: `flags` unsigned, whole `d->info[d->mb]` paths with `sub` last in
+  the direct loop but an `mi` pointer in the 8x8 loop, the `y, u, v` order of the reference loops.
 - Parked **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `park/nv_h264_decode_c_start.cc` (`FUN_081e6360`, picture start: PPS copy with the slice-group ids,
   slice header copy, field geometry, the free-picture wait, plane pointers and structure): 40 of 416 halfwords (one
   union field among the plane pointers),
@@ -2240,15 +2241,17 @@ they wait for a separate agent with a fresh approach.
   alpha/beta from two 4-entry `int` arrays at sp0/sp16, swapped for chroma; top edge: `n` over both fields with
   doubled stride). The edge structs are 48 bytes (luma, `e[5]` plus `a1`/`b1`) and 52 bytes (chroma, `f[3][4]` and
   20-byte planes); the flag word is an `unsigned short` bitfield (mask bits 2-3, top 0x10, field 0x20, on bits 6-7).
-  Stock flags, 5216 of 5216 bytes, 1960 of 1988 instructions, 2143 halfwords differ. Earlier counts came from a draft
-  whose last `else` arm wrote alpha, beta and `e` through `volatile` casts, which kept all three in memory and
-  misled every sweep; what they ruled out (`-fno-gcse`, types, per-section locals) has to be tried again.
+  Stock flags, 5216 of 5216 bytes, 2169 halfwords differ; the loops have the original's instructions. The row flag
+  is a local of each loop body (`int fl = ...` gives the six spilled `and #1`) and the flag-row pointer a local of
+  each `on` arm.
   Left is global allocation only: the original gives r8 k, r9 off, r10/r11 the hoisted tc pointer and `stride * 2`,
-  r11 i, r12 beta, r13 alpha, r14 the callee, and has d, y, u, v, n, j, stride, half in slots sp32-sp60 (frame 232). Ours
-  ranks d (830239) and j (692600) above `stride * 2` (361904), so both get registers and the frame is 272. The
-  hoisted pair must outrank beta (1493839). With `-fno-gcse` d is spilled but the hoisted `tc` pointers go.
-  No change from `stride << 1`, `stride + stride`, `*const` parameters, `int` stride, `unsigned char fl`. A generic search reached
-  1981 only with dead stores of `alpha`, `beta` and `off`.
+  r11 i, r12 beta, r13 alpha, r14 the callee or the flag row, and has d, y, u, v, n, j, stride, half in slots
+  sp32-sp60 (frame 232). Ours ranks the left edge's tc pointer above off, and d and j above `stride * 2`, so d and j
+  get r13 and r14 and the frame is 272. The ranks are block frequencies: with `__builtin_expect` on the `mask`, `top`
+  and `on` tests (diagnosis only, it moves blocks) off, mask, beta and alpha land in r9, r10, r12 and r13. No
+  natural form found that shifts the frequencies and keeps the layout: `!= 0`, `> 0`, inverted arms, `<=`, `w & 0xc0`
+  (2075, but not the original's shift), `!=` loop tests, `stride * 2` in a local at any level, `l + 1` pointers
+  (frame 232, 100 bytes short), per-section locals.
 
 ## Net file and directory packets (0x8276560 on)
 
