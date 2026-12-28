@@ -1458,24 +1458,6 @@ they wait for a separate agent with a fresh approach.
   the direct 8x8 arm, whose stores are `x, y, w, h` in the original. Open besides: the `k * 104` start value comes ahead of
   the hoisted `d + 0x1c3c` in the 4x4 loop (0x316). Settled: `flags` unsigned, whole `d->info[d->mb]` paths with `sub` last in
   the direct loop but an `mi` pointer in the 8x8 loop, the `y, u, v` order of the reference loops.
-- Parked **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `park/nv_h264_decode_c_start.cc` (`FUN_081e6360`, picture start: PPS copy with the slice-group ids,
-  slice header copy, field geometry, the free-picture wait, plane pointers and structure): 40 of 416 halfwords (one
-  union field among the plane pointers),
-  size, flow and pool match. What placed it: `b0` read back from the info struct (`info.c`, the original reloads it
-  from sp+8), `int` returns for `SetSlice`, `SetPic` and `Mode` (`Reset` now `void`: 48 to 45), `h << 4`/`h << 3` in their own locals,
-  `int pw = d->w * h; int ws = d->w << 4; d->pwh = pw;` (the `pwh` store after the shift orders the rename chains
-  so the shift constant gets r1), the wait mask computed inside the inline `busy(idx)` after the two loads (the
-  shift then reads the copied index, `shld r12,r1`), the strides as `d->ls = d->sl->field ? d->lstride * 2 :
-  d->lstride;`. Left: regrename gives the division's address r8 where the original has r7 (the first differing
-  chain, `.rnreg` insn of the `sdivsi3_i4` load), then the wait loop's reload and the stores after the wait
-  (the original keeps `d + 0x1c3c` and `d + 0x19bc` in r8, ours r9/r8). Orders of the `h`/`ph*` statements don't
-  move it. The diagnostic compiler shows the address chain as the last renamed of its block with r8 the oldest
-  free register (tick 15); the original's r7 (tick 26) needs r2, r3, r6, r8 and r9 all unavailable, and no
-  block walk order replays that, so the original's address load overlaps more of the block (computing `h`
-  before the `mbaff` store or from `slice->field` breaks the rest, 225+). A search over accessor forms of the field and `mbaff` flags, the
-  division, the wait loop and the store orders (4400) stays at 40; so does swapping the arms of either `if`.
-  Also at 40 or worse: every return type of the callees, 768 spellings of the division and shifts. The renamer's clock counts only its
-  own picks, so an asm clobber does not age r8, and an empty asm holding r8 across the division moves the block's schedule (119+).
 - `nv_h264_pred_mv.cc` (motion-vector prediction with the 16x8/8x16 rules): separate neighbour locals (a `{n, x,
   y, mv, ref}` struct per neighbour lets cse address `C.ref` and `C.mv` from `&B.ref`), element-wise `out` copies,
   and the `w == h` call first as its own then-arm, the four rules and the shared call in the `else`.

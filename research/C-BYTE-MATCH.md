@@ -3432,7 +3432,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   `-da` `.rnreg` lists every chain and its pick. A register that differs only there comes from an earlier block's
   chains or the reload registers, not from the statement itself.
   Chains close in insn order, so a store moved after another use flips which of two chains renames first:
-  `int pw = d->w * h; int ws = d->w << 4; d->pwh = pw;` (nv_h264_decode_c_start).
+  `int pw = d->w * h; int ws = d->w << 4; d->pwh = pw;` against `d->pwh = d->w * h;` ahead of the shift.
   When moving either statement alone flips the order but also changes global/local allocation, sweep both
   statements over every pair of positions: putting another store between them can keep the allocation
   (`need = 6; len = 0; x138 = 0;` in nv_ps_stream_init.cc, where single moves and a greedy move sweep stayed at 8).
@@ -16611,3 +16611,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A loop counter in a register its own priority does not give it**: it is one variable with the counter of another loop (`int j, k;` at the top of the function, not `for (int j ...)`), and
   the hotter loop decides. `i` was not shared (364).
 - **Four zero halfwords through a pointer, base and index registers swapped**: `__builtin_memset(&slc->dc[i * 4], 0, 8)`, not four stores.
+- **Look at r4-r7 at every indirect call for values that are still live from before**: a value computed or loaded into `r5`, `r6` or `r7`, stored to a member and not used again before the call is
+  an argument the draft's prototype lacks. `nv_h264_decode_c_start.cc` sat at 40 for 5000 forms because `SetPic(slice, w)` lacked `h` (in `r7`) and `Reset()` was `SetStride(ls, cs)`; the
+  symptom was a rename pick of a division address 30 instructions earlier. With the arguments in place the plain statements matched and every temporary of the draft went.
+- **An incoming register argument stored to the frame and read back later** is a spilled parameter, not a field of the neighbouring local struct: as a field it is loaded into a pseudo, as a spilled
+  parameter by reload, and that shifts the reload rotation of every later load (6 to 0 in the same function).
+- **A stack parameter loaded ahead of the store of the parameter before it**: the pointers have different types (alias sets), often already declared in a matched callee.
