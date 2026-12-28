@@ -640,3 +640,4 @@ v_08227bd8 src/mme-becker/mpega_tables.c .rodata=081f62b8 .data=08227bd8 -gcc=2.
 08090fc0 src/wmadec/bitstream_attach.c
 0808fee0 src/wmadec/quarter_points.c
 0808e6c0 src/wmadec/inverse_transform.c
+0808f400 src/wmadec/bark_index.c
