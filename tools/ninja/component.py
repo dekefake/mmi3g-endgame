@@ -155,13 +155,17 @@ class Component(Runtime, Harman, Placed):
         return self.assemble(asm, name + ".o", " ".join(filter(None, ["--isa=" + isa if isa else "", asflags])), objcopy,
                              program, names)
 
-    def regroup(self, order, asms, isa, flags=""):
-        count = sum(line.split()[:1] == ["object"] for line in open(order))
-        parts = self.edge("regroup", ["objs/%03d.s" % i for i in range(count)], [],
+    def regroup(self, order, asms, isa, flags="", files=None):
+        lines = [words for words in map(str.split, open(order)) if words[:1] in (["object"], ["file"])]
+        count = sum(words[0] == "object" for words in lines)
+        listed = ["objs/order.txt"] if count < len(lines) else []
+        parts = self.edge("regroup", ["objs/%03d.s" % i for i in range(count)] + listed, [],
                           [order, "tools/regroup.py"] + [path for pair in asms for path in pair if path != "/dev/null"],
                           flags=flags, order=order, objs=self.out + "/objs",
                           sources=" ".join("%s=%s" % pair for pair in asms))
-        return [self.assemble(part, "objs/%03d.o" % i, "--isa=" + isa) for i, part in enumerate(parts)]
+        objects = iter([self.assemble(part, "objs/%03d.o" % i, "--isa=" + isa) for i, part in enumerate(parts[:count])])
+        return [path for words in lines for path in
+                ([next(objects)] if words[0] == "object" else sum((files[name] for name in words[1:]), []))]
 
     def link(self, output, *inputs, options="-z now -z nocombreloc", needs=(), ld=None):
         order = " ".join(inputs)
