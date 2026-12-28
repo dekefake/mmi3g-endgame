@@ -50,11 +50,10 @@ def script_edge(ninja, fw, component, out, outputs, firmware):
 def packed_files(component, fw, place):
     files, orig = component.get("files", {}), component.get("orig", "")
     files = files(fw) if callable(files) else files
-    packed = {kind + orig[len(folder):]: "%s/%s" % (place, component["out"]) for folder, kind in FOLDERS.items()
-              if orig.startswith(folder)}
-    for path, output in files.items():
-        packed[path] = output if output.startswith("src/") else "%s/%s" % (place, output)
-    return packed
+    rebuilt = {kind + orig[len(folder):]: "%s/%s" % (place, component["out"]) for folder, kind in FOLDERS.items()
+               if orig.startswith(folder)}
+    return rebuilt, {path: output if output.startswith("src/") else "%s/%s" % (place, output)
+                     for path, output in files.items()}
 
 
 def main():
@@ -71,7 +70,7 @@ def main():
     ninja.rule("unpack", 'tools/unpack_fw.sh "$${FW_PKG:-$$PWD/$link}" $$PWD/firmware $fw', keep=True,
                generator="1", description="unpack firmware/" + os.path.dirname(settings["FW_TREE"]))
     ninja.build("unpack", firmware, link=settings["FW_PKG_LINK"], fw=fw)
-    names, elsewhere, verified, packed, differs, built = [], [], [], [], [], []
+    names, elsewhere, verified, differs, built, rebuilt, added = [], [], [], [], [], {}, {}
     for component in facts.components(settings):
         name, folder, orig = component["name"], component["folder"], component.get("orig", "")
         if fw not in component.get("fw", fw).split():
@@ -80,7 +79,11 @@ def main():
         names.append(name)
         place = "%s/%s" % (out, name)
         outputs = ["%s/%s" % (place, o) for o in [component["out"]] + component.get("outs", "").split()]
-        contents = packed_files(component, fw, place)
+        own, files = packed_files(component, fw, place)
+        twice = [path for path in files if path in added]
+        if twice:
+            raise SystemExit("%s: packed by two components: %s" % (name, " ".join(twice)))
+        contents = {**own, **files}
         outputs += [o for o in dict.fromkeys(contents.values()) if o not in outputs and not o.startswith("src/")]
         if "build" in component:
             component["build"](Component(ninja, folder, place, fw, settings, places.get(orig.partition("/")[2])))
@@ -95,7 +98,8 @@ def main():
             ninja.build("verify", [name + "-verify"], outputs[:1], reason=shlex.quote(component.get("differs", "")),
                         orig=orig if orig.startswith("sdcard/") else settings["FW_TREE"] + orig)
             verified.append(name)
-        packed += ["%s=%s" % pair for pair in contents.items()]
+        rebuilt.update(own)
+        added.update(files)
         if "differs" in component:
             kinds = {path.partition(":")[0].rstrip("+") for path in contents}
             differs += ["%s/%s=%s" % (settings["FW_MU"], IMAGES[kind], name) for kind in kinds]
@@ -103,7 +107,7 @@ def main():
     ninja.build("phony", ["verify"], [name + "-verify" for name in verified])
     save(out + "/build.ninja", ninja.lines)
     save(out + "/components.mk", ["%s := %s" % (key, " ".join(words)) for key, words in (
-        ("COMPONENTS", names), ("ELSEWHERE", elsewhere), ("VERIFIED", verified), ("FW_FILES", packed),
+        ("COMPONENTS", names), ("ELSEWHERE", elsewhere), ("VERIFIED", verified), ("FW_FILES", ["%s=%s" % pair for pair in {**rebuilt, **added}.items()]),
         ("FW_DIFFERS", sorted(differs)))])
 
 

@@ -12,10 +12,12 @@ def main():
         obj, sec, addr = line.split()
         placed[(obj, sec)] = int(addr, 16)
     at = {}
-    for o in objs:
-        base = o.rsplit("/", 1)[-1]
-        out = subprocess.run(["sh4-unknown-linux-gnu-objdump", "-t", o], capture_output=True, text=True).stdout
+    for i in range(0, len(objs), 500):
+        out = subprocess.run(["sh4-unknown-linux-gnu-objdump", "-t", *objs[i:i + 500]], capture_output=True, text=True).stdout
         for line in out.splitlines():
+            if ":     file format " in line:
+                base = line.split(":     file format ")[0].rsplit("/", 1)[-1]
+                continue
             p = line.replace(" .hidden ", " ").split()
             if len(p) >= 6 and p[1] in "gw" and (base, p[-3]) in placed:
                 addr = placed[(base, p[-3])] + int(p[0], 16)
@@ -27,9 +29,14 @@ def main():
         a = int(addr, 16)
         if a in at and at[a] != name:
             want[name] = at[a]
+    und = {}
+    for i in range(0, len(objs), 500):
+        out = subprocess.run(["sh4-unknown-linux-gnu-nm", "-A", "-u", *objs[i:i + 500]], capture_output=True, text=True).stdout
+        for line in out.splitlines():
+            o, name = line.split(":", 1)
+            und.setdefault(o, []).append(name.split()[-1])
     for o in objs:
-        und = subprocess.run(["sh4-unknown-linux-gnu-nm", "-u", o], capture_output=True, text=True).stdout.split()
-        args = ["--redefine-sym=%s=%s" % (n, want[n]) for n in und if n in want]
+        args = ["--redefine-sym=%s=%s" % (n, want[n]) for n in und.get(o, []) if n in want]
         if args:
             print(o, " ".join(args))
 

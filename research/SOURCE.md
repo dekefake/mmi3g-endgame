@@ -155,7 +155,7 @@ order, and the stamp mkifs and `usemsg` left on the file. The last step has to b
 | `out` | the built file, in `out/build-<fw>/<name>/` |
 | `orig` | the file it rebuilds, relative to the firmware's tree: `<name>-verify` checks it against the sums file, and `make fw` packs it when it is in ifs-root or efs-system |
 | `outs` | more files other components or the update use |
-| `files` | `{"ifs:<path>": "<output>"}`, what `make fw` packs besides `orig`: an output, or a file under `src/`; `efs+:<path>` for one the stock image lacks. A function of the firmware when the firmwares differ. Its outputs need no `outs` |
+| `files` | `{"ifs:<path>": "<output>"}`, what `make fw` packs besides `orig`: an output, or a file under `src/`; `efs+:<path>` for one the stock image lacks. It wins over a component whose `orig` is the same path. A function of the firmware when the firmwares differ. Its outputs need no `outs` |
 | `fw` | the firmwares it applies to, when not all |
 | `differs` | why the built files are not byte-identical, when they can't be |
 | `name` | the component's name, when it isn't the folder's |
@@ -171,6 +171,7 @@ path of what they build, to pass on to the next one. `b.gcc` and `b.ld` set the 
 | `b.stub`, `b.stubs`, `b.sizes` | stub libraries to link against |
 | `b.link`, `b.link_shared` | a program or a library |
 | `b.mkifs_strip`, `b.qnx_info`, `b.qnx_usemsg` | the finished file |
+| `b.speech_library`, `b.DATA_REL` | a Harman speech library from its objects: runtime, stubs, link and strip; the `.data.rel` edit its sources need |
 | `b.regroup` | one compiled file split into the original's objects |
 | `b.harman`, `b.pure` | a Harman program from its sources' flags lines |
 | `b.soshdr`, `b.split`, `b.firmware_asm` | a binary still partly in asm (`src/multicored/build.py`) |

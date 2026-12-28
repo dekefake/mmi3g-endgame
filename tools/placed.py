@@ -91,7 +91,10 @@ def alias(a):
     final = []
     for obj in objects:
         final.append(os.path.join(folder, os.path.basename(obj)))
-        run(a.objcopy, *renames.get(obj, ()), obj, final[-1])
+        if obj in renames:
+            run(a.objcopy, *renames[obj], obj, final[-1])
+        else:
+            shutil.copy(obj, final[-1])
     defined = {p[2] for p in map(str.split, run(a.nm, "--defined-only", *final).splitlines()) if len(p) == 3}
     undefined = {p[1] for p in map(str.split, run(a.nm, "-u", *final).splitlines()) if len(p) == 2}
     write(a.output + "/need.txt", [line for line in sorted(set(open(a.output + "/extern.txt").read().splitlines()))
