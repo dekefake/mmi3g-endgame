@@ -2999,29 +2999,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 - `swdl/` holds the software download classes: the debug stubs (`CSPHSwdl*StubDebug`), the endurance test (`CASWDLTestMD`),
   the pre/post script runner (`CASWDLScriptManager`), the file copy thread and manager
   (`CASWDLFileCopyThread`, `CASWDLFileCopyManager`), the block copier with direct I/O and checkpoints (`CASWDLFileCopy`) and the shared string, vector, timer and data target headers.
-- Parked `08656d1c` (`CASWDLSummaryContainer::updateSummary`): 56 lines differ, all in the bootloader half: ours keeps the
-  address of its `entry` (which lies in the slot of the `find` temporaries, `r14 + 24`) in `r11`, the firmware forms it
-  again at every use and has the `c_str()` result in `r11`. gcse leaves that address alone because two computations
-  reach the second `find` (the one of the first `find` and the one for `device.name()` after the first trace), so the
-  firmware has only one there. The entry matches with `CASWDLDownloadState *const state` and the name by value
-  (`CSwdlString name`, as the caller's temporary says): the store of a reference parameter is unchanging memory, which
-  the delay slot filler does not move past the load of the trace info. The body (rewritten from the decompile, the
-  earlier draft is gone) wants the early return for a started, cancelled or finished state without `isForced`,
-  `if (result) { changed } else if (version) { new entry }` in both halves, `if`/`else` for both targets, and for the
-  `short` counter `int next = j + 1;` after the second `find` with `j = (short)next;` at the end. Ruled out for the
-  address: the target as `?:` or through a local, the original branch order in either half, a second result variable,
-  a named temporary for the last name.
-  The `fp + 24` computed for that `device.name()` gets a pseudo of its own (cse's path from the first `find` ends at the target's `if`/`else` and at the
-  `sApp : sBolo` label). Without it the one address would span the whole loop and lose its register, as in the original. Also ruled out: wrappers,
-  copies, references, blocks and loops around that `notify`.
-  Draft `out/s/us.cc` of the t3/mmi-opus10 worktree: 43 lines, 40 with a dead conditional before the target test. Leads: `bootloader` for
-  `module.m_bootloader` gives 8 lines but 583 of 584; a dead second use `result->m_available = bootloader` 5 lines. Ruled out: `application` and
-  `bootloader` in all uses, one version variable for both halves, `result` as the zero, dead conditionals and repeated assignments at every statement,
-  78 flag variants,
-  the names and the index of both `find` and `notify` calls bound to references or copies first (1128).
-  With a single computation reaching the second `find` every address is formed again as in the firmware; the second one is the
-  `device.name()` notify of the first half. `bootloader` for one use (the compare) gives 8 lines, 1 without registers, 583 of 584 (draft
-  `out/w/us/bmb.cc` of the t3/mmi-opus13 worktree). Also ruled out: 96 combinations of `module.m_bootloader`, `bootloader` and folded conditions.
 
 ## Software download logs and containers (`swdl/`), 0x8680000-0x86cffff
 

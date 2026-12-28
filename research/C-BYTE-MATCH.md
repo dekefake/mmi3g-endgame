@@ -15853,3 +15853,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Two stores to members swapped, or `add rN,rM` a slot late next to them**: a store through a reference or pointer to a member may overlap the other member for the scheduler (`output dependence` in the sched2 dump);
   a direct `m_ec = ...` may not. A 16-bit zero kept apart from the 32-bit one is `m_ec = ((int)this & 2) >> 2`; the 32-bit zero then goes in one `register int zero __asm__("r8") = 0;` for
   all its stores (`CGMapSymbolicJVStyleDB::updateCache`, 4 to 0 after four rounds).
+- **An address (`fp + n`) formed again at every use, ours holds it in a register, and using one more variable there fixes it at the cost of another line**: that variable only occupied the register.
+  Occupy it without code: `register int reserved __asm__("r11"); __asm__("" : "=r"(reserved));` where the range must start and `__asm__("" : : "r"(reserved));` where it may end
+  (`CASWDLSummaryContainer::updateSummary`, 42 to 0). Each empty asm adds to the length estimate, which matters with a literal pool at its limit.
