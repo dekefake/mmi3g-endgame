@@ -11,11 +11,6 @@ int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const 
 int prompterPlay_StartPrompterThread(struct PromptInst *inst, unsigned int id, const void *data, unsigned int len,
                                      struct GCFStruct *gcf) __asm__("FUN_08056e98");
 
-extern char s_08128744[], s_081287bc[], s_08128964[], s_08129904[], s_08129a10[], s_0812c4a0[], s_0812c4d4[],
-    s_0812c500[], s_0812c534[], s_0812c570[], s_0812c5a0[], s_0812c5e0[], s_0812c614[], s_0812c650[], s_0812c680[],
-    s_0812c6b0[], s_0812c6e0[], s_0812c714[], s_0812c74c[], s_0812c784[], s_0812c7c8[], s_0812c7fc[], s_0812c858[],
-    s_0812c8b0[], s_0812c8c4[], s_0812c924[];
-
 static inline int prompterSendPlayTTSDomainResp(void *cdispatcher, struct GCFStruct *gcf, const char *status)
 {
     int ret = 1;
@@ -23,13 +18,16 @@ static inline int prompterSendPlayTTSDomainResp(void *cdispatcher, struct GCFStr
     if (cdispatcher == 0) {
         ret = 6;
     } else if (gcf == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812c7fc);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_PlayTTSDomain: prompterSendPlayTTSDomainResp(), invalid parameter pRespGCFStruct !");
         ret = 6;
     } else if (status == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812c858);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_PlayTTSDomain: prompterSendPlayTTSDomainResp(), invalid parameter pErrorValue !");
         ret = 6;
-    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, s_0812c8b0, status) != 1) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812c8c4);
+    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, "playttsdomain_error", status) != 1) {
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_PlayTTSDomain: prompterSendPlayTTSDomainResp(), can't create and send response message");
         ret = 9;
     }
     return ret;
@@ -42,7 +40,7 @@ int prompterPlayTTSDomain(void *arg, struct GCFStruct *gcf)
     struct PromptComp *comp = 0;
     struct PromptInst *inst = 0;
     struct GCFStruct *resp = 0;
-    const char *status = s_08128744;
+    const char *status = "PROMPTER_ERROR";
     const char *name = 0;
     const char *domain = 0;
     const char *text = 0;
@@ -56,68 +54,78 @@ int prompterPlayTTSDomain(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812c4a0);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSDomain: Invalid parameter pGCFStrct");
             ret = 1;
         } else if (gcf->type != 1) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812c4d4);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSDomain: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812c500);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSDomain: Can't create response header");
             ret = 1;
         } else {
-            if (GCFStruct_GetString(gcf, s_081287bc, &domain) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c534);
+            if (GCFStruct_GetString(gcf, "domain", &domain) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSDomain: GCFStruct_GetString() domain failed");
             } else if (StarRec_PAL_strlen(domain) == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c570);
-            } else if (GCFStruct_GetString(gcf, s_08129904, &text) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c5a0);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSDomain: Invalid parameter domain");
+            } else if (GCFStruct_GetString(gcf, "tts_string", &text) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSDomain: GCFStruct_GetString() tts_string failed");
             } else if (StarRec_PAL_strlen(text) == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c5e0);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSDomain: Invalid parameter tts_string");
             } else if (prompterGetPrompterInstance(comp, domain, &inst, &name) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c614);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSDomain: prompterGetPrompterInstance() failed");
             } else if (inst == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c650);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSDomain: Invalid prompt instance");
             } else if (dynstring_init(&ds) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c680);
-            } else if (dynstring_append(ds, s_0812c6b0, domain, text) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c6e0);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSDomain: dynstring_init() failed");
+            } else if (dynstring_append(ds, "<preproccontext name=\"%s\">%s</preproccontext>", domain, text) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSDomain: dynstring_append() failed");
             } else {
                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812c714);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterPlayTTSDomain: StarRec_PAL_MutexWait() failed");
                 }
                 if (inst->running == 1) {
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812c74c);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayTTSDomain: StarRec_PAL_MutexSignal() failed");
                     }
-                    status = s_08129a10;
+                    status = "PROMPTER_RUNNING";
                 } else {
                     inst->running = 1;
                     inst->runningDomain = name;
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812c74c);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayTTSDomain: StarRec_PAL_MutexSignal() failed");
                     }
                     if (prompterPlay_StartPrompterThread(inst, 3, ds->str, ds->len + 1, 0) != 1) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812c784);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayTTSDomain: prompterPlay_StartPrompterThread() failed");
                         if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812c714);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPlayTTSDomain: StarRec_PAL_MutexWait() failed");
                         }
                         inst->running = 0;
                         inst->runningDomain = 0;
                         if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812c74c);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPlayTTSDomain: StarRec_PAL_MutexSignal() failed");
                         }
                     } else {
-                        status = s_08128964;
+                        status = "PROMPTER_OK";
                     }
                 }
             }
             if (ds != 0) {
                 if (dynstring_deInit(&ds) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812c7c8);
+                    CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSDomain: dynstring_deInit() failed");
                 }
             }
             if (prompterSendPlayTTSDomainResp(comp->cdispatcher, resp, status) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c924);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSDomain: Unable to send response message");
                 GCFStruct_FreeGCFStruct(resp);
                 ret = 1;
             }

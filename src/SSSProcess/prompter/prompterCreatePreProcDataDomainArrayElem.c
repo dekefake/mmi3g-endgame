@@ -7,10 +7,6 @@ int ConfigMgr_GetValueIntegerElemDef(void *c, const char *section, const char *k
 struct PromptDomain *prompterCreatePreProcDataDomainArrayElem(struct PromptInst *inst, void *config,
                                                               const char *domain, const char *mode) __asm__("FUN_08055c9c");
 
-extern char s_08120460[], s_081204c0[], s_0812052c[], s_08120578[], s_081205c4[], s_0812060c[], s_08120654[],
-    s_08120698[], s_081206e8[], s_08120740[], s_08120790[], s_081207e8[], s_08120834[], s_0812083c[], s_08120854[],
-    s_0812089c[], s_081208f0[], s_08120948[];
-
 struct PromptDomain *prompterCreatePreProcDataDomainArrayElem(struct PromptInst *inst, void *config,
                                                               const char *domain, const char *mode)
 {
@@ -25,44 +21,60 @@ struct PromptDomain *prompterCreatePreProcDataDomainArrayElem(struct PromptInst 
 
     if (inst != 0 && inst->cdispatcher != 0) {
         if (inst->params == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08120460);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCreatePreProcDataDomainArrayElem: Invalid parameter pPromptInstHdl->pPrompterCompParams");
         } else if (inst->params->svcName == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081204c0);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCreatePreProcDataDomainArrayElem: Invalid parameter "
+                "pPromptInstHdl->pPrompterCompParams->svcName");
         } else if (domain == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0812052c);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCreatePreProcDataDomainArrayElem: Invalid parameter pDomainString");
         } else if (mode == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08120578);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCreatePreProcDataDomainArrayElem: Invalid parameter pAMXModeString");
         } else {
             len = StarRec_PAL_strlen(domain);
             modelen = StarRec_PAL_strlen(mode);
             if (len == 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_081205c4);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterCreatePreProcDataDomainArrayElem: Invalid domain name length");
             } else if (modelen == 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0812060c);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterCreatePreProcDataDomainArrayElem: Invalid AMX mode name length");
             } else if (dynstring_init(&key) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08120654);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterCreatePreProcDataDomainArrayElem: dynstring_init() failed");
             } else {
                 elem = internStarRec_PAL_calloc(1, sizeof(struct PromptDomain));
                 if (elem == 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08120698);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCreatePreProcDataDomainArrayElem: Unable to allocate memory for element");
                 } else if ((elem->mode = internStarRec_PAL_calloc(modelen + 1, 1)) == 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_081206e8);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCreatePreProcDataDomainArrayElem: Unable to allocate memory for AMX mode string");
                 } else if (StarRec_PAL_strcpy(elem->mode, mode) == 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08120740);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCreatePreProcDataDomainArrayElem: Unable to copy the AMX mode string");
                 } else if ((elem->name = internStarRec_PAL_calloc(len + 1, 1)) == 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08120790);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCreatePreProcDataDomainArrayElem: Unable to allocate memory for domain string");
                 } else if (StarRec_PAL_strcpy(elem->name, domain) == 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_081207e8);
-                } else if (dynstring_sprintf(key, s_08120834, s_0812083c, elem->name) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08120854);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCreatePreProcDataDomainArrayElem: Unable to copy the domain string");
+                } else if (dynstring_sprintf(key, "%s_%s", "Prompter_HandleCount", elem->name) != 0) {
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCreatePreProcDataDomainArrayElem: dynstring_sprintf() failed");
                 } else if (ConfigMgr_GetValueIntegerElemDef(config, inst->params->svcName, key->str, 0, 0, 20, 1,
                                                             &count) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0812089c);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCreatePreProcDataDomainArrayElem: ConfigMgr_GetValueIntegerElemDef() failed");
                 } else if (count > 0) {
                     elem->count = count;
                     handles = internStarRec_PAL_calloc(count, sizeof(struct PromptHandle));
                     if (handles == 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_081208f0);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterCreatePreProcDataDomainArrayElem: Unable to allocate memory preprocessed array");
                     } else {
                         elem->handles = handles;
                         for (i = 0; i < elem->count; i++) {
@@ -77,7 +89,8 @@ struct PromptDomain *prompterCreatePreProcDataDomainArrayElem(struct PromptInst 
             }
             if (key != 0) {
                 if (dynstring_deInit(&key) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08120948);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCreatePreProcDataDomainArrayElem: dynstring_deInit() failed");
                 }
             }
             if (ok == 1) {

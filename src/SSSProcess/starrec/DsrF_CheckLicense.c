@@ -1,8 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "dsr.h"
 
-extern char s_0815ea0c[], s_08161018[], s_08161028[], s_0816103c[], s_0816104c[];
-
+const char dsr_licenseExpired[] = "\223\226\234\232\221\214\232\337\232\207\217\226\215\232\233";
+const char dsr_tooManyInstances[] = "\213\220\220\337\222\236\221\206\337\226\221\214\213\236\221\234\232\214";
+const char dsr_tooManyWords[] = "\213\220\220\337\222\236\221\206\337\210\220\215\233\214";
+const char dsr_licenseSeparator[] = "\305\337";
 int TtsUtil_Return04(void *data) __asm__("FUN_080cd38c");
 int TtsUtil_Return02(void *data, void *info) __asm__("FUN_080cd358");
 int TtsUtil_Return03(void *data, void *info) __asm__("FUN_080cd368");
@@ -18,22 +20,24 @@ int DsrF_CheckLicense(void *data, char *text, int size, unsigned int kind, void 
 
     switch (kind) {
     case 1:
-        name = s_08161018;
+        name = dsr_licenseExpired;
         ret = TtsUtil_Return04(data);
         break;
     case 2:
-        name = s_08161028;
+        name = dsr_tooManyInstances;
         ret = TtsUtil_Return02(data, model);
         break;
     case 3:
-        name = s_0816103c;
+        name = dsr_tooManyWords;
         ret = TtsUtil_Return03(data, speaker);
         break;
     }
     if (ret != 0) {
-        Text_Invert(text, size, s_0815ea0c);
+        Text_Invert(text, size,
+            "\231\236\213\236\223\337\232\215\215\220\215\305\337"
+            "\223\226\234\232\221\214\232\337\211\226\220\223\236\213\226\220\221");
         if (ret == 1)
-            Text_JoinInverted(text, size, s_0816104c, name, 0);
+            Text_JoinInverted(text, size, dsr_licenseSeparator, name, 0);
     }
     return ret;
 }

@@ -6,8 +6,6 @@ const char *DsrParam_GetF12(void *param) __asm__("FUN_0810466c");
 int DsrF_ApplyParams(int handle) __asm__("FUN_080a98b4");
 int DsrF_LoadConfig(int handle, void *config) __asm__("FUN_080a99f8");
 
-extern char s_0815f174[];
-
 int DsrF_LoadConfig(int handle, void *config)
 {
     int ret = DsrF_CheckState(handle, DSR_ANY_STATE);
@@ -16,7 +14,7 @@ int DsrF_LoadConfig(int handle, void *config)
     if (ret == 0) {
         err = 0;
         if (config == 0) {
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f174);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: invalid pointer");
             ret = 21;
         }
         if (ret == 0)

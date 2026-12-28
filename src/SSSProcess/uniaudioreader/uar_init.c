@@ -33,16 +33,6 @@ char *StarRec_PAL_strcpy(char *d, const char *s);
 char *StarRec_PAL_strcat(char *d, const char *s);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 
-extern const struct uarKeys d_0815c594;
-
-extern char s_0815b248[], s_0815c098[], s_0815c3b8[], s_0815c3f0[], s_0815c424[], s_0815c458[], s_0815c48c[],
-    s_0815c4c4[], s_0815c4f8[], s_0815c500[], s_0815c50c[], s_0815c518[], s_0815c524[], s_0815c538[], s_0815c54c[],
-    s_0815c55c[], s_0815c56c[], s_0815c57c[], s_0815c5c0[], s_0815c5fc[], s_0815c644[], s_0815c690[], s_0815c6a0[],
-    s_0815c6fc[], s_0815c740[], s_0815c748[], s_0815c7a0[], s_0815c7ac[], s_0815c7f4[], s_0815c7fc[], s_0815c848[],
-    s_0815c850[], s_0815c890[], s_0815c89c[], s_0815c8d4[], s_0815c90c[], s_0815c988[], s_0815c98c[], s_0815c9e4[],
-    s_0815ca0c[], s_0815ca58[], s_0815ca94[], s_0815cadc[], s_0815cb28[], s_0815cb74[], s_0815cbcc[], s_0815cc10[],
-    s_0815cc68[], s_0815ccbc[], s_0815ccf8[], s_0815cd38[], s_0815cd58[], s_0815cd70[], s_0815cdb4[], s_0815cdfc[];
-
 static inline int uarSvcCheckDefValues(struct uar *uar)
 {
     int ret = 0;
@@ -62,14 +52,21 @@ static inline int uarSvcCheckDefValues(struct uar *uar)
     int windowingSize = 0;
     int bundleSize = 0;
     struct TcpComParams *params;
-    struct uarKeys keys = d_0815c594;
+    struct uarKeys keys = {
+        {
+             "_Mode", "_Blocksize", "_ServerIP", "_ServerPort", "_MemoryBufferSize", "_SampleAlignment",
+             "_RootDirectory", "_WindowingSize", "_PreBufferSize", "_SampleBlockBundleSize"
+        }
+    };
 
     if (uar->configMgr == 0) {
         ret = 1;
-        uarError(uar->cdispatcher, 1, s_0815c5c0, s_0815b248, 1316);
+        uarError(uar->cdispatcher, 1, "uarSvcCheckDefValues(): invalid parameter \"uar->configMgr\"",
+            "sss/SW/uniaudioreader/uar_svccomp.c", 1316);
     } else if (uar->compParams->prefix == 0) {
         ret = 1;
-        uarError(uar->cdispatcher, 1, s_0815c5fc, s_0815b248, 1322);
+        uarError(uar->cdispatcher, 1, "uarSvcCheckDefValues(): invalid parameter \"uar->compParams->prefix \"",
+            "sss/SW/uniaudioreader/uar_svccomp.c", 1322);
     } else {
         for (i = 0; keys.name[i] != 0; i++)
             if (StarRec_PAL_strlen(keys.name[i]) > max)
@@ -77,104 +74,124 @@ static inline int uarSvcCheckDefValues(struct uar *uar)
         key = internStarRec_PAL_calloc(StarRec_PAL_strlen(uar->compParams->prefix) + max + 1, 1);
         if (key == 0) {
             ret = 1;
-            uarError(uar->cdispatcher, 1, s_0815c644, s_0815b248, 1349);
+            uarError(uar->cdispatcher, 1,
+                "uarSysCallRegisterSystemCalls(), function call StarRec_PAL_malloc() failed",
+                "sss/SW/uniaudioreader/uar_svccomp.c", 1349);
         } else {
             *key = 0;
             StarRec_PAL_strcpy(key, uar->compParams->prefix);
-            StarRec_PAL_strcat(key, s_0815c690);
+            StarRec_PAL_strcat(key, "_MsgQueueSize");
             if (ConfigMgr_GetValueIntegerElemDef(uar->configMgr, uar->compParams->instId, key, 0, 1, 128, 32,
                                                  &msgQueueSize) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c6a0, s_0815b248, 1377);
+                uarError(uar->cdispatcher, 1,
+                    "uarSvcCheckDefValues(), ConfigMgr_GetValueIntegerElemDef() failed \"UAR_KEY_MSG_BUFFER_SIZE\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 1377);
             } else
                 uar->msgQueueSize = msgQueueSize;
             *key = 0;
             StarRec_PAL_strcpy(key, uar->compParams->prefix);
-            StarRec_PAL_strcat(key, s_0815c500);
+            StarRec_PAL_strcat(key, "_Blocksize");
             if (ConfigMgr_GetValueIntegerElemDef(uar->configMgr, uar->compParams->instId, key, 0, 64, 32768, 512,
                                                  &blockSize) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c6fc, s_0815b248, 1405);
+                uarError(uar->cdispatcher, 1, "uarSvcCheckDefValues(), ConfigMgr_GetValueIntegerElemDef() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 1405);
             } else
                 uar->blockSize = *(unsigned short *)&blockSize;
             *key = 0;
             StarRec_PAL_strcpy(key, uar->compParams->prefix);
-            StarRec_PAL_strcat(key, s_0815c524);
+            StarRec_PAL_strcat(key, "_MemoryBufferSize");
             if (ConfigMgr_GetValueIntegerElemDef(uar->configMgr, uar->compParams->instId, key, 0, 1024, 512000, 20480,
                                                  &memoryBufferSize) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c6fc, s_0815b248, 1433);
+                uarError(uar->cdispatcher, 1, "uarSvcCheckDefValues(), ConfigMgr_GetValueIntegerElemDef() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 1433);
             } else
                 uar->memoryBufferSize = memoryBufferSize;
             *key = 0;
             StarRec_PAL_strcpy(key, uar->compParams->prefix);
-            StarRec_PAL_strcat(key, s_0815c56c);
+            StarRec_PAL_strcat(key, "_PreBufferSize");
             if (ConfigMgr_GetValueIntegerElemDef(uar->configMgr, uar->compParams->instId, key, 0, 0, 10000, 10,
                                                  &preBufferSize) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c6fc, s_0815b248, 1461);
+                uarError(uar->cdispatcher, 1, "uarSvcCheckDefValues(), ConfigMgr_GetValueIntegerElemDef() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 1461);
             } else
                 uar->preBufferSize = preBufferSize;
             *key = 0;
             StarRec_PAL_strcpy(key, uar->compParams->prefix);
-            StarRec_PAL_strcat(key, s_0815c55c);
+            StarRec_PAL_strcat(key, "_WindowingSize");
             if (ConfigMgr_GetValueIntegerElemDef(uar->configMgr, uar->compParams->instId, key, 0, 1, 100, 10,
                                                  &windowingSize) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c6fc, s_0815b248, 1489);
+                uarError(uar->cdispatcher, 1, "uarSvcCheckDefValues(), ConfigMgr_GetValueIntegerElemDef() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 1489);
             } else
                 uar->windowingSize = windowingSize;
             *key = 0;
             StarRec_PAL_strcpy(key, uar->compParams->prefix);
-            StarRec_PAL_strcat(key, s_0815c538);
-            if (ConfigMgr_GetValueStringDef(uar->configMgr, uar->compParams->instId, key, s_0815c740, &sampleAlignment,
+            StarRec_PAL_strcat(key, "_SampleAlignment");
+            if (ConfigMgr_GetValueStringDef(uar->configMgr, uar->compParams->instId, key, "Block", &sampleAlignment,
                                             &size) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c748, s_0815b248, 1515);
-            } else if (StarRec_PAL_strcmp(s_0815c740, sampleAlignment) == 0)
+                uarError(uar->cdispatcher, 1,
+                    "uarSvcCheckDefValues(), ConfigMgr_GetValueStringDef() failed \"UAR_KEY_SAMPLE_ALIGNMENT\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 1515);
+            } else if (StarRec_PAL_strcmp("Block", sampleAlignment) == 0)
                 uar->sampleAlignment = 0;
-            else if (StarRec_PAL_strcmp(s_0815c7a0, sampleAlignment) == 0)
+            else if (StarRec_PAL_strcmp("Multiplex", sampleAlignment) == 0)
                 uar->sampleAlignment = 1;
             else {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c7ac, s_0815b248, 1531);
+                uarError(uar->cdispatcher, 1,
+                    "uarSvcCheckDefValues(), invalid key value \"UAR_KEY_SAMPLE_ALIGNMENT\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 1531);
             }
             *key = 0;
             StarRec_PAL_strcpy(key, uar->compParams->prefix);
-            StarRec_PAL_strcat(key, s_0815c4f8);
-            if (ConfigMgr_GetValueStringDef(uar->configMgr, uar->compParams->instId, key, s_0815c7f4, &mode,
+            StarRec_PAL_strcat(key, "_Mode");
+            if (ConfigMgr_GetValueStringDef(uar->configMgr, uar->compParams->instId, key, "Local", &mode,
                                             &size) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c7fc, s_0815b248, 1554);
-            } else if (StarRec_PAL_strcmp(s_0815c7f4, mode) == 0)
+                uarError(uar->cdispatcher, 1,
+                    "uarSvcCheckDefValues(), ConfigMgr_GetValueStringDef() failed \"UAR_KEY_MODE\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 1554);
+            } else if (StarRec_PAL_strcmp("Local", mode) == 0)
                 uar->mode = 0;
-            else if (StarRec_PAL_strcmp(s_0815c848, mode) == 0)
+            else if (StarRec_PAL_strcmp("Remote", mode) == 0)
                 uar->mode = 1;
             else {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c850, s_0815b248, 1570);
+                uarError(uar->cdispatcher, 1, "ERROR: uarSvcCheckDefValues(), invalid key value \"UAR_KEY_MODE\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 1570);
             }
             if (uar->mode == 1) {
                 *key = 0;
                 StarRec_PAL_strcpy(key, uar->compParams->prefix);
-                StarRec_PAL_strcat(key, s_0815c50c);
-                if (ConfigMgr_GetValueStringDef(uar->configMgr, uar->compParams->instId, key, s_0815c890, &serverIP,
+                StarRec_PAL_strcat(key, "_ServerIP");
+                if (ConfigMgr_GetValueStringDef(uar->configMgr, uar->compParams->instId, key, "127.0.0.1", &serverIP,
                                                 &size) != 0) {
                     ret = 1;
-                    uarError(uar->cdispatcher, 1, s_0815c7fc, s_0815b248, 1599);
+                    uarError(uar->cdispatcher, 1,
+                        "uarSvcCheckDefValues(), ConfigMgr_GetValueStringDef() failed \"UAR_KEY_MODE\"",
+                        "sss/SW/uniaudioreader/uar_svccomp.c", 1599);
                 } else {
                     *key = 0;
                     StarRec_PAL_strcpy(key, uar->compParams->prefix);
-                    StarRec_PAL_strcat(key, s_0815c518);
+                    StarRec_PAL_strcat(key, "_ServerPort");
                     if (ConfigMgr_GetValueIntegerElemDef(uar->configMgr, uar->compParams->instId, key, 0, 0, 65535,
                                                          8888, &serverPort) != 0) {
                         ret = 1;
-                        uarError(uar->cdispatcher, 1, s_0815c6fc, s_0815b248, 1624);
+                        uarError(uar->cdispatcher, 1,
+                            "uarSvcCheckDefValues(), ConfigMgr_GetValueIntegerElemDef() failed",
+                            "sss/SW/uniaudioreader/uar_svccomp.c", 1624);
                     } else {
                         uar->comConfig = internStarRec_PAL_malloc(sizeof(struct uarComConfig));
                         if (uar->comConfig == 0) {
                             ret = 1;
-                            uarError(uar->cdispatcher, 1, s_0815c89c, s_0815b248, 1638);
+                            uarError(uar->cdispatcher, 1, "uarSvcCheckDefValues(), StarRec_PAL_malloc(1) failed",
+                                "sss/SW/uniaudioreader/uar_svccomp.c", 1638);
                         } else {
                             uar->comConfig->com = 0;
                             uar->comConfig->init = TcpCom_Init;
@@ -183,7 +200,8 @@ static inline int uarSvcCheckDefValues(struct uar *uar)
                             params = internStarRec_PAL_malloc(sizeof(struct TcpComParams));
                             if (uar->comConfig == 0) {
                                 ret = 1;
-                                uarError(uar->cdispatcher, 1, s_0815c8d4, s_0815b248, 1659);
+                                uarError(uar->cdispatcher, 1, "uarSvcCheckDefValues(), StarRec_PAL_malloc(2) failed",
+                                    "sss/SW/uniaudioreader/uar_svccomp.c", 1659);
                             } else {
                                 params->port = serverPort;
                                 params->ip = serverIP;
@@ -195,32 +213,40 @@ static inline int uarSvcCheckDefValues(struct uar *uar)
                 if (ret == 0) {
                     *key = 0;
                     StarRec_PAL_strcpy(key, uar->compParams->prefix);
-                    StarRec_PAL_strcat(key, s_0815c57c);
+                    StarRec_PAL_strcat(key, "_SampleBlockBundleSize");
                     if (ConfigMgr_GetValueIntegerElemDef(uar->configMgr, uar->compParams->instId, key, 0, 1, 1024, 64,
                                                          &bundleSize) != 0) {
                         ret = 1;
-                        uarError(uar->cdispatcher, 1, s_0815c6fc, s_0815b248, 1693);
+                        uarError(uar->cdispatcher, 1,
+                            "uarSvcCheckDefValues(), ConfigMgr_GetValueIntegerElemDef() failed",
+                            "sss/SW/uniaudioreader/uar_svccomp.c", 1693);
                     } else {
                         uar->bundleSize = *(unsigned short *)&bundleSize;
                         if (uar->bundleSize * (uar->blockSize + 3) > 0xffffU) {
                             ret = 1;
-                            uarError(uar->cdispatcher, 1, s_0815c90c, s_0815b248, 1708);
+                            uarError(uar->cdispatcher, 1,
+                                "uarSvcCheckDefValues(), the size of sample block bundles exceeded (depends on "
+                                "configuration parameter <prefix>_Blocksize)", "sss/SW/uniaudioreader/uar_svccomp.c",
+                                1708);
                         }
                     }
                 }
             } else if (uar->mode == 0) {
                 *key = 0;
                 StarRec_PAL_strcpy(key, uar->compParams->prefix);
-                StarRec_PAL_strcat(key, s_0815c54c);
-                if (ConfigMgr_GetValueStringDef(uar->configMgr, uar->compParams->instId, key, s_0815c988,
+                StarRec_PAL_strcat(key, "_RootDirectory");
+                if (ConfigMgr_GetValueStringDef(uar->configMgr, uar->compParams->instId, key, ".",
                                                 &rootDirectory, &size) != 0) {
                     ret = 1;
-                    uarError(uar->cdispatcher, 1, s_0815c98c, s_0815b248, 1736);
+                    uarError(uar->cdispatcher, 1,
+                        "uarSvcCheckDefValues(), ConfigMgr_GetValueStringDef() failed \"UAR_KEY_ROOT_DIRECTORY\"",
+                        "sss/SW/uniaudioreader/uar_svccomp.c", 1736);
                 } else
                     uar->path = rootDirectory;
             } else {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c9e4, s_0815b248, 1747);
+                uarError(uar->cdispatcher, 1, "uarSvcCheckDefValues(), invalid mode",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 1747);
             }
         }
     }
@@ -236,24 +262,30 @@ int uniAudioReaderInit(struct uar **handle, void *cdispatcher, void *configMgr, 
 
     if (cdispatcher == 0) {
         ret = 1;
-        uarError(0, 1, s_0815c3b8, s_0815b248, 121);
+        uarError(0, 1, "uniAudioReaderInit(), invalid parameter \"cdispatcher\"",
+            "sss/SW/uniaudioreader/uar_svccomp.c", 121);
     } else if (handle == 0) {
         ret = 1;
-        uarError(cdispatcher, 1, s_0815c3f0, s_0815b248, 127);
+        uarError(cdispatcher, 1, "uniAudioReaderInit(), invalid parameter \"handle\"",
+            "sss/SW/uniaudioreader/uar_svccomp.c", 127);
     } else if (*handle != 0) {
         ret = 1;
-        uarError(cdispatcher, 1, s_0815c424, s_0815b248, 133);
+        uarError(cdispatcher, 1, "uniAudioReaderInit(), invalid parameter \"*handle\"",
+            "sss/SW/uniaudioreader/uar_svccomp.c", 133);
     } else if (configMgr == 0) {
         ret = 1;
-        uarError(cdispatcher, 1, s_0815c458, s_0815b248, 139);
+        uarError(cdispatcher, 1, "uniAudioReaderInit(), invalid parameter \"configMgr\"",
+            "sss/SW/uniaudioreader/uar_svccomp.c", 139);
     } else if (compParams == 0) {
         ret = 1;
-        uarError(cdispatcher, 1, s_0815c48c, s_0815b248, 145);
+        uarError(cdispatcher, 1, "uniAudioReaderInit(), invalid parameter \"compParams\"",
+            "sss/SW/uniaudioreader/uar_svccomp.c", 145);
     } else {
         uar = internStarRec_PAL_malloc(sizeof(struct uar));
         if (uar == 0) {
             ret = 1;
-            uarError(cdispatcher, 1, s_0815c4c4, s_0815b248, 157);
+            uarError(cdispatcher, 1, "uniAudioReaderInit(), no memory available for \"uar\"",
+                "sss/SW/uniaudioreader/uar_svccomp.c", 157);
         } else {
             uar->compParams = compParams;
             uar->cdispatcher = cdispatcher;
@@ -296,66 +328,91 @@ int uniAudioReaderInit(struct uar **handle, void *cdispatcher, void *configMgr, 
             else if (CDispatcher_GetSvcCompHandle(uar->cdispatcher, uar->compParams->amxSvcCompId,
                                                   &uar->amxSvcComp) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815ca0c, s_0815b248, 237);
+                uarError(cdispatcher, 1, "uniAudioReaderInit(), function call CDispatcher_GetSvcCompHandle() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 237);
             }
             uar->memoryMgr = MemMgr_Init(uar->memoryBufferSize, 1024);
             if (uar->memoryMgr == 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815ca58, s_0815b248, 252);
+                uarError(cdispatcher, 1, "uniAudioReaderInit(), function call MemMgr_Init() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 252);
             } else if (AmxSvcComp_AddInputChannel(uar->amxSvcComp, *uar->compParams->amxChannelId, &uar->amx) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815ca94, s_0815b248, 264);
+                uarError(cdispatcher, 1, "uniAudioReaderInit(), function call AmxSvcComp_AddInputChannel() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 264);
             } else if (uarSyncInit(&uar->syncWindowing, uar->windowingSize) == 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815cadc, s_0815b248, 273);
+                uarError(cdispatcher, 1, "uniAudioReaderInit(), function call uarSyncInit() failed \"windowingSize\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 273);
             } else if (uarSyncInit(&uar->syncStartPlaying, 0) == 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815cb28, s_0815b248, 282);
+                uarError(cdispatcher, 1,
+                    "uniAudioReaderInit(), function call uarSyncInit() failed \"syncStartPlaying\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 282);
             } else if (uarSyncInit(&uar->syncLastBlockPlayed, 0) == 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815c098, s_0815b248, 291);
+                uarError(cdispatcher, 1,
+                    "uniAudioReaderInit(), function call uarSyncInit() failed \"syncLastBlockPlayed\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 291);
             } else if (StarRec_PAL_SemaInit(&uar->semaAmxRingBuffer, 0) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815cb74, s_0815b248, 300);
+                uarError(cdispatcher, 1,
+                    "uniAudioReaderInit(), function call StarRec_PAL_SemaInit() failed \"semaAmxRingBuffer\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 300);
             } else if (StarRec_PAL_MutexInit(&uar->mutexFlags) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815cbcc, s_0815b248, 309);
+                uarError(cdispatcher, 1, "uniAudioReaderInit(), StarRec_PAL_MutexInit() failed \"mutexFlags\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 309);
             } else if (StarRec_PAL_MutexInit(&uar->mutexCommConnect) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815cc10, s_0815b248, 318);
+                uarError(cdispatcher, 1,
+                    "uniAudioReaderInit(), function call StarRec_PAL_MutexInit() failed \"mutexCommConnect\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 318);
             } else if (StarRec_PAL_MutexInit(&uar->mutexLLAccess) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815cc10, s_0815b248, 327);
+                uarError(cdispatcher, 1,
+                    "uniAudioReaderInit(), function call StarRec_PAL_MutexInit() failed \"mutexCommConnect\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 327);
             } else if (StarRec_PAL_MutexInit(&uar->mutexMemAccess) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815cc68, s_0815b248, 337);
+                uarError(cdispatcher, 1,
+                    "uniAudioReaderInit(), function call StarRec_PAL_MutexInit() failed \"mutexMemAccess\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 337);
             } else if (MsgQueue_Init(&uar->msgQueueSysCall, uar->msgQueueSize) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815ccbc, s_0815b248, 348);
+                uarError(cdispatcher, 1, "uniAudioReaderInit(), function call MsgQueue_Init() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 348);
             } else if (MsgQueue_Init(&uar->msgQueueAmx, uar->preBufferSize) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815ccbc, s_0815b248, 360);
+                uarError(cdispatcher, 1, "uniAudioReaderInit(), function call MsgQueue_Init() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 360);
             } else if (StarRec_LL_init(&uar->lstWaitSysCalls) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815ccf8, s_0815b248, 367);
-            } else if (StarRec_PAL_ThreadInit(&uar->threadSysCall, s_0815cd38, 3) != 0) {
+                uarError(cdispatcher, 1, "uniAudioReaderInit(), function call StarRec_LL_init() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 367);
+            } else if (StarRec_PAL_ThreadInit(&uar->threadSysCall, "uarProcessingSystemCallThread", 3) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815cd70, s_0815b248, 379);
-            } else if (StarRec_PAL_ThreadInit(&uar->threadAmx, s_0815cd58, 3) != 0) {
+                uarError(cdispatcher, 1, "uniAudioReaderInit(), function call StarRec_PAL_ThreadInit() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 379);
+            } else if (StarRec_PAL_ThreadInit(&uar->threadAmx, "uarAmxProcessingThread", 3) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815cd70, s_0815b248, 391);
+                uarError(cdispatcher, 1, "uniAudioReaderInit(), function call StarRec_PAL_ThreadInit() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 391);
             } else if (StarRec_PAL_ThreadCreate(uar->threadSysCall, uarProcessingSystemCallThread, uar) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815cdb4, s_0815b248, 403);
+                uarError(cdispatcher, 1, "uniAudioReaderInit(), function call StarRec_PAL_ThreadCreate() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 403);
             } else if (StarRec_PAL_ThreadCreate(uar->threadAmx, uarAmxProcessingThread, uar) != 0) {
                 ret = 1;
-                uarError(cdispatcher, 1, s_0815cdb4, s_0815b248, 415);
+                uarError(cdispatcher, 1, "uniAudioReaderInit(), function call StarRec_PAL_ThreadCreate() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 415);
             } else if (uarSysCallRegisterSystemCalls(uar) != 0) {
                 ret = 1;
             } else if (uar->mode == 1) {
                 if (uar->comConfig->init(uar->comConfig, uar->comConfig->params) != 0) {
                     ret = 1;
-                    uarError(cdispatcher, 1, s_0815cdfc, s_0815b248, 436);
+                    uarError(cdispatcher, 1, "uniAudioReaderInit(), function call fnComInit() failed",
+                        "sss/SW/uniaudioreader/uar_svccomp.c", 436);
                 }
             }
         }

@@ -25,9 +25,6 @@ int SPMMatch_AppendInfo(struct SPMMatcher *matcher, struct GCFListFV *list, int 
 int SPMMatch_SetMatrixVersionResp(struct SPMMatcher *matcher, int status,
                                   struct GCFMessage *msg) __asm__("FUN_0807f1f4");
 
-extern char s_08149ba4[], s_08149bb8[], s_08149bc4[], s_08149bd4[], s_08149bdc[], s_08149be4[], s_08149bf8[],
-    s_08149c0c[], s_08149c14[];
-
 int SPMMatch_SetMatrixVersionResp(struct SPMMatcher *matcher, int status, struct GCFMessage *msg)
 {
     int err = 0;
@@ -36,7 +33,7 @@ int SPMMatch_SetMatrixVersionResp(struct SPMMatcher *matcher, int status, struct
     struct GCFListFV *error = 0;
     int ret = 1;
 
-    if (msg == 0 || matcher == 0 || GCFStruct_InitListFV(&list, s_08149ba4) != 0)
+    if (msg == 0 || matcher == 0 || GCFStruct_InitListFV(&list, "def_version_list") != 0)
         ret = 0;
     else
         list->type = 5;
@@ -53,9 +50,9 @@ int SPMMatch_SetMatrixVersionResp(struct SPMMatcher *matcher, int status, struct
                     entry = 0;
                 }
             }
-        } else if (SPMMatch_AppendInfo(matcher, list, 15, s_08149bb8) == 0) {
+        } else if (SPMMatch_AppendInfo(matcher, list, 15, "ID_SPMCORE") == 0) {
             ret = 0;
-        } else if (SPMMatch_AppendInfo(matcher, list, 16, s_08149bc4) == 0) {
+        } else if (SPMMatch_AppendInfo(matcher, list, 16, "ID_SPMMATRIX") == 0) {
             ret = 0;
         } else {
             if (GCFStruct_InitListFV(&entry, 0) != 0)
@@ -63,8 +60,8 @@ int SPMMatch_SetMatrixVersionResp(struct SPMMatcher *matcher, int status, struct
             else
                 entry->type = 5;
             if (ret == 1) {
-                if (GCFStruct_AppendStringListFV(entry, s_08149bd4) != 0 || GCFStruct_AppendStringListFV(entry,
-                                                                                                         s_08149bdc) != 0) {
+                if (GCFStruct_AppendStringListFV(entry, "ID_SPM") != 0
+                    || GCFStruct_AppendStringListFV(entry, "1.3.0") != 0) {
                     GCFStruct_FreeFV(entry);
                     ret = 0;
                     entry = 0;
@@ -82,7 +79,7 @@ int SPMMatch_SetMatrixVersionResp(struct SPMMatcher *matcher, int status, struct
     }
     if (ret == 1) {
         list = 0;
-        if (GCFStruct_InitListFV(&list, s_08149be4) != 0)
+        if (GCFStruct_InitListFV(&list, "need_version_list") != 0)
             ret = 0;
         else
             list->type = 5;
@@ -106,16 +103,16 @@ int SPMMatch_SetMatrixVersionResp(struct SPMMatcher *matcher, int status, struct
             ret = 0;
     }
     if (ret == 1) {
-        if (GCFStruct_InitFV(&error, s_08149bf8) != 0) {
+        if (GCFStruct_InitFV(&error, "getversion_error") != 0) {
             ret = 0;
         } else {
             switch (status) {
             case 1:
-                if (GCFStruct_setFVValueIdentifier(error, s_08149c0c) != 0)
+                if (GCFStruct_setFVValueIdentifier(error, "SSS_OK") != 0)
                     ret = 0;
                 break;
             case 6:
-                if (GCFStruct_setFVValueIdentifier(error, s_08149c14) != 0)
+                if (GCFStruct_setFVValueIdentifier(error, "SSS_ERROR") != 0)
                     ret = 0;
                 break;
             default:

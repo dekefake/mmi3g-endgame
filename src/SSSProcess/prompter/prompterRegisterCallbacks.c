@@ -41,23 +41,14 @@ void prompterTTSGetParamDomain() __asm__("FUN_0805d078");
 void prompterTTSSetParamDomain() __asm__("FUN_0805d2c8");
 int prompterRegisterCallbacks(struct PromptComp *comp, void *configMgr) __asm__("FUN_08054ee0");
 
-extern const char *s_0817f5d4[];
-extern char s_0811f08c[], s_0811c434[], s_0811c43c[], s_0811c450[], s_0811c460[], s_0811c474[], s_0811c488[],
-	s_0811c49c[], s_0811c4b0[], s_0811c4c0[], s_0811c4d4[], s_0811c4ec[], s_0811c4fc[], s_0811c514[], s_0811c530[],
-	s_0811c54c[], s_0811c568[], s_0811c584[], s_0811c5a4[], s_0811c5c0[], s_0811c5dc[], s_0811c5fc[], s_0811c614[],
-	s_0811c628[], s_0811e12c[], s_0811e184[], s_0811e1e0[], s_0811e234[], s_0811e270[], s_0811e2a4[], s_0811e304[],
-	s_0811e36c[], s_0811e3d0[], s_0811e3e4[], s_0811e428[], s_0811e478[], s_0811e4b0[], s_0811e4fc[], s_0811e534[],
-	s_0811e538[], s_0811e580[], s_0811e5c0[], s_0811e67c[], s_0811e6c4[], s_0811e710[], s_0811e75c[], s_0811e7fc[],
-	s_0811e808[], s_0811e860[], s_0811e900[], s_0811e910[], s_0811e968[], s_0811e9c0[], s_0811ea14[], s_0811ea68[],
-	s_0811eaac[], s_0811eb4c[], s_0811eb60[], s_0811ebb4[], s_0811ec08[], s_0811ecac[], s_0811ed20[], s_0811ed78[],
-	s_0811edd0[], s_0811ee74[], s_0811ee98[], s_0811eef0[], s_0811efa8[], s_0811efbc[], s_0811f014[], s_0811f090[],
-	s_0811f0e8[], s_0811f160[], s_0811f18c[], s_0811f1e0[], s_0811f238[], s_0811f28c[], s_0811f2dc[], s_0811f384[],
-	s_0811f39c[], s_0811f3f4[], s_0811f44c[], s_0811f49c[], s_0811f4e8[], s_0811f588[], s_0811f5ac[], s_0811f5fc[],
-	s_0811f6a4[], s_0811f6c8[], s_0811f720[], s_0811f7cc[], s_0811f850[], s_0811f8ac[], s_0811f958[], s_0811f98c[],
-	s_0811f9e8[], s_0811faa4[], s_0811fac4[], s_0811fb20[], s_0811fbcc[], s_0811fc10[], s_0811fc70[], s_0811fd20[],
-	s_0811fd30[], s_0811fd94[], s_0811fe40[], s_0811fe9c[], s_0811fef8[], s_0811ffb4[], s_08120014[], s_081200c4[],
-	s_081200e0[], s_08120140[], s_081201e8[], s_08120244[], s_081202e8[], s_0812031c[], s_08120374[], s_081203c8[],
-	s_08120424[];
+const char *prompter_calls[24] = {
+    "prompt", "prompt_SetUserLevel", "prompt_PlayTTS", "prompt_PlayTTSFile", "prompt_TTSSetParam", "prompt_TTSGetParam",
+    "prompt_GetVersion", "prompt_CheckOTD", "prompt_LoadOTDFile", "prompt_PlayVoiceMemo", "prompt_Pause",
+    "prompt_PlayTTSDomain", "prompt_PlayTTSFileDomain", "prompt_TTSSetParamDomain", "prompt_TTSGetParamDomain",
+    "prompt_AbortPlayTTSDomain", "prompt_PlayTTSGetStatusDomain", "prompt_PlayTTSWaitDomain",
+    "prompt_PlayTTSDomainPrepare", "prompt_PlayTTSDomainPrepared", "prompt_TTSDomainFlush", "prompt_PauseDomain",
+    "prompt_Domain", 0
+};
 
 static inline int prompterCheckSystemcallConfiguration(struct PromptComp *comp, void *configMgr)
 {
@@ -72,10 +63,12 @@ static inline int prompterCheckSystemcallConfiguration(struct PromptComp *comp, 
 	if (comp == 0 || comp->cdispatcher == 0) {
 		ret = 6;
 	} else if (comp->params == 0) {
-		CDispatcher_SendError2Router(comp->cdispatcher, s_0811e2a4);
+		CDispatcher_SendError2Router(comp->cdispatcher,
+			"prompterCheckSystemcallConfiguration: Invalid parameter pPromptCompHdl->pPrompterCompParams !");
 		ret = 6;
 	} else if (comp->params->svcName == 0) {
-		CDispatcher_SendError2Router(comp->cdispatcher, s_0811e304);
+		CDispatcher_SendError2Router(comp->cdispatcher,
+			"prompterCheckSystemcallConfiguration: Invalid parameter pPromptCompHdl->pPrompterCompParams->svcName !");
 		ret = 6;
 	} else if (configMgr == 0) {
 		ret = 6;
@@ -86,21 +79,24 @@ static inline int prompterCheckSystemcallConfiguration(struct PromptComp *comp, 
 	} else if (comp->params->svcName == 0) {
 		ret = 6;
 	} else if (comp->systemcalls == 0) {
-		CDispatcher_SendError2Router(comp->cdispatcher, s_0811e36c);
+		CDispatcher_SendError2Router(comp->cdispatcher,
+			"prompterCheckSystemcallConfiguration: Invalid parameter pPromptCompHdl->pSystemcallsLinkedListhdl !");
 		ret = 6;
 	} else {
 		while (err == 0) {
 			len = 0;
-			err = ConfigMgr_GetValueStringElem(configMgr, comp->params->svcName, s_0811e3d0, elem, &value, &len);
+			err = ConfigMgr_GetValueStringElem(configMgr, comp->params->svcName, "Prompter_SysCalls", elem, &value,
+				&len);
 			switch (err) {
 			case 0:
 				search = 1;
-				call = s_0817f5d4;
+				call = prompter_calls;
 				while (*call != 0 && search == 1) {
 					if (StarRec_PAL_strncmp(*call, value, len) == 0) {
 						if (StarRec_LL_addLast(comp->systemcalls, *call) != 0) {
 							ret = 9;
-							CDispatcher_SendError2Router(comp->cdispatcher, s_0811e3e4);
+							CDispatcher_SendError2Router(comp->cdispatcher,
+								"prompterCheckSystemcallConfiguration: StarRec_LL_addLast() failed");
 						}
 						search = 0;
 					} else {
@@ -113,7 +109,8 @@ static inline int prompterCheckSystemcallConfiguration(struct PromptComp *comp, 
 				break;
 			default:
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811e428);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterCheckSystemcallConfiguration: ConfigMgr_GetValueStringElem() failed !");
 				break;
 			}
 		}
@@ -155,278 +152,420 @@ int prompterRegisterCallbacks(struct PromptComp *comp, void *configMgr)
 		ret = 6;
 	} else if (comp->instances == 0) {
 		ret = 6;
-		CDispatcher_SendError2Router(comp->cdispatcher, s_0811e12c);
+		CDispatcher_SendError2Router(comp->cdispatcher,
+			"prompterRegisterCallbacks: Invalid parameter pPromptCompHdl->pPromptInstLinkedListhdl !");
 	} else if (comp->systemcalls != 0) {
 		ret = 6;
-		CDispatcher_SendError2Router(comp->cdispatcher, s_0811e184);
+		CDispatcher_SendError2Router(comp->cdispatcher,
+			"prompterRegisterCallbacks: Invalid parameter pPromptCompHdl->pSystemcallsLinkedListhdl !");
 	} else if (comp->params == 0) {
 		ret = 6;
-		CDispatcher_SendError2Router(comp->cdispatcher, s_0811e1e0);
+		CDispatcher_SendError2Router(comp->cdispatcher,
+			"prompterRegisterCallbacks: Invalid parameter pPromptCompHdl->pPrompterCompParams !");
 	} else if (configMgr == 0) {
-		CDispatcher_SendError2Router(comp->cdispatcher, s_0811e234);
+		CDispatcher_SendError2Router(comp->cdispatcher, "prompterRegisterCallbacks: Invalid parameter pConfigMgr !");
 		ret = 6;
 	} else {
 		if (StarRec_LL_init(&comp->systemcalls) != 0) {
-			CDispatcher_SendError2Router(comp->cdispatcher, s_0811e270);
+			CDispatcher_SendError2Router(comp->cdispatcher, "prompterRegisterCallbacks: StarRec_LL_init() failed");
 			ret = 9;
 		} else {
 			if (prompterCheckSystemcallConfiguration(comp, configMgr) != 1) {
 				if (StarRec_LL_clear(comp->systemcalls) != 0)
-					CDispatcher_SendError2Router(comp->cdispatcher, s_0811e478);
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811e4b0);
+					CDispatcher_SendError2Router(comp->cdispatcher,
+						"prompterRegisterCallbacks: StarRec_LL_clear() failed");
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: prompterCheckSystemcallConfiguration() failed");
 			}
 			if (StarRec_LL_isEmpty(comp->systemcalls, &empty) != 0) {
 				empty = 1;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811e4fc);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: StarRec_LL_isEmpty() failed");
 			}
 		}
 		if (empty != 1) {
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[0]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[0]) == 0)
 				prompt = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[1]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[1]) == 0)
 				setUserLevel = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[2]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[2]) == 0)
 				playTTS = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[3]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[3]) == 0)
 				playTTSFile = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[4]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[4]) == 0)
 				ttsSetParam = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[5]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[5]) == 0)
 				ttsGetParam = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[6]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[6]) == 0)
 				getVersion = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[7]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[7]) == 0)
 				checkOTD = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[8]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[8]) == 0)
 				loadOTD = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[9]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[9]) == 0)
 				playVoiceMemo = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[10]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[10]) == 0)
 				pause = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[11]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[11]) == 0)
 				playTTSDomain = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[12]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[12]) == 0)
 				playTTSFileDomain = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[13]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[13]) == 0)
 				ttsSetParamDomain = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[14]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[14]) == 0)
 				ttsGetParamDomain = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[15]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[15]) == 0)
 				abortPlayTTSDomain = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[16]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[16]) == 0)
 				playTTSGetStatusDomain = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[17]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[17]) == 0)
 				playTTSWaitDomain = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[18]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[18]) == 0)
 				playTTSDomainPrepare = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[19]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[19]) == 0)
 				playTTSDomainPrepared = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[20]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[20]) == 0)
 				ttsDomainFlush = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[21]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[21]) == 0)
 				pauseDomain = 1;
-			if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4[22]) == 0)
+			if (StarRec_LL_seek(comp->systemcalls, prompter_calls[22]) == 0)
 				promptDomain = 1;
 		}
 		if (prompt == 1 || empty == 1) {
-			if (prompterGetPrompterInstance(comp, s_0811e534, &inst, &name) != 1) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811e538);
+			if (prompterGetPrompterInstance(comp, "SDS", &inst, &name) != 1) {
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: prompterGetPrompterInstance() prompt failed");
 				ret = 9;
 			} else if (inst == 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811e580);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: Invalid prompter instance handle !");
 				ret = 9;
 			} else if (inst->otdConfig != 0) {
-				if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c434, s_0811e67c, s_0811e5c0, prompterPlay, comp) != 0) {
-					CDispatcher_SendError2Router(comp->cdispatcher, s_0811e6c4);
+				if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt",
+					"concept:IDENTIFIER, outputtype:[OUT_SPEECH,OUT_TEXT], params:SEQUENCE",
+					"selected:INT, local_string:STRING, "
+					"error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER_ERROR_NO_OTD,"
+					"PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterPlay, comp) != 0) {
+					CDispatcher_SendError2Router(comp->cdispatcher,
+						"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt failed");
 					ret = 9;
-				} else if (CDispatcher_AddAbrtMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c434, prompterAbortPrompt, comp) != 0) {
-					CDispatcher_SendError2Router(comp->cdispatcher, s_0811e710);
+				} else if (CDispatcher_AddAbrtMsgListener(comp->cdispatcher, comp->params->svcName, "prompt",
+					prompterAbortPrompt, comp) != 0) {
+					CDispatcher_SendError2Router(comp->cdispatcher,
+						"prompterRegisterCallbacks: CDispatcher_AddAbrtMsgListener() prompt failed");
 					ret = 9;
 				} else {
 					if (setUserLevel == 1 || empty == 1) {
-						if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c43c, s_0811e7fc, s_0811e75c, prompt_SetUserLevel, comp) != 0) {
+						if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName,
+							"prompt_SetUserLevel", "level:INT",
+							"setlev_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTE"
+							"R_ERROR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]",
+							prompt_SetUserLevel, comp) != 0) {
 							ret = 9;
-							CDispatcher_SendError2Router(comp->cdispatcher, s_0811e808);
+							CDispatcher_SendError2Router(comp->cdispatcher,
+								"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_SetUserLevel "
+								"failed");
 						}
 					}
 					if (loadOTD == 1 || empty == 1) {
-						if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c4c0, s_0811e900, s_0811e860, prompt_LoadOTDFile, comp) != 0) {
+						if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName,
+							"prompt_LoadOTDFile", "otd_file:STRING",
+							"loadotd_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPT"
+							"ER_ERROR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]",
+							prompt_LoadOTDFile, comp) != 0) {
 							ret = 9;
-							CDispatcher_SendError2Router(comp->cdispatcher, s_0811e910);
+							CDispatcher_SendError2Router(comp->cdispatcher,
+								"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_LoadOTDFile "
+								"failed");
 						}
 					}
 					if (promptDomain == 1 || empty == 1) {
-						if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c628, s_0811e968, s_0811e5c0, prompterPlayDomain, comp) != 0) {
-							CDispatcher_SendError2Router(comp->cdispatcher, s_0811e9c0);
+						if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_Domain",
+							"domain: STRING, concept:IDENTIFIER, outputtype:[OUT_SPEECH,OUT_TEXT], params:SEQUENCE",
+							"selected:INT, local_string:STRING, "
+							"error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER_ERROR"
+							"_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterPlayDomain,
+							comp) != 0) {
+							CDispatcher_SendError2Router(comp->cdispatcher,
+								"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_Domain failed");
 							ret = 9;
-						} else if (CDispatcher_AddAbrtMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c628, prompterAbortPromptDomain, comp) != 0) {
-							CDispatcher_SendError2Router(comp->cdispatcher, s_0811ea14);
+						} else if (CDispatcher_AddAbrtMsgListener(comp->cdispatcher, comp->params->svcName,
+							"prompt_Domain", prompterAbortPromptDomain, comp) != 0) {
+							CDispatcher_SendError2Router(comp->cdispatcher,
+								"prompterRegisterCallbacks: CDispatcher_AddAbrtMsgListener() prompt_Domain failed");
 							ret = 9;
 						}
 					}
 				}
 			} else {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811ea68);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: Invalid OTD file name feature value !");
 				ret = 9;
 			}
 		}
 		if (playTTS == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c450, s_0811eb4c, s_0811eaac, prompt_PlayTTS, comp) != 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811eb60);
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_PlayTTS",
+				"tts_string:STRING",
+				"playtts_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER_ERROR_NO_"
+				"OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompt_PlayTTS, comp) != 0) {
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_PlayTTS failed");
 				ret = 9;
-			} else if (CDispatcher_AddAbrtMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c450, prompterAbortPrompt, comp) != 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811ebb4);
+			} else if (CDispatcher_AddAbrtMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_PlayTTS",
+				prompterAbortPrompt, comp) != 0) {
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddAbrtMsgListener() prompt_PlayTTS failed");
 				ret = 9;
 			}
 		}
 		if (playTTSFile == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c460, s_0811ecac, s_0811ec08, prompterPlayTTSFile, comp) != 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811ed20);
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_PlayTTSFile",
+				"tts_file:STRING,tts_type:[TTS_FILETYPE_PLAIN,TTS_FILETYPE_SMS,TTS_FILETYPE_EMAIL,TTS_FILETYPE_TMC,TTS"
+				"_FILETYPE_WWW]",
+				"playttsfile_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER_ERROR"
+				"_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterPlayTTSFile, comp) != 0) {
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_PlayTTSFile failed");
 				ret = 9;
-			} else if (CDispatcher_AddAbrtMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c460, prompterAbortPrompt, comp) != 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811ed78);
+			} else if (CDispatcher_AddAbrtMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_PlayTTSFile",
+				prompterAbortPrompt, comp) != 0) {
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddAbrtMsgListener() prompt_PlayTTSFile failed");
 				ret = 9;
 			}
 		}
 		if (empty == 1 || (ttsSetParam == 1 && (prompt == 1 || playTTS == 1 || playTTSFile == 1))) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c474, s_0811ee74, s_0811edd0, prompt_TTSSetParam, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_TTSSetParam",
+				"tts_param:STRING,tts_value:STRING",
+				"ttssetparam_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER_ERROR"
+				"_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompt_TTSSetParam, comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811ee98);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_TTSSetParam failed");
 			}
 		}
 		if (empty == 1 || (ttsGetParam == 1 && (prompt == 1 || playTTS == 1 || playTTSFile == 1))) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c488, s_0811efa8, s_0811eef0, prompt_TTSGetParam, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_TTSGetParam",
+				"tts_param:STRING",
+				"tts_value:STRING, "
+				"ttsgetparam_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER_ERROR"
+				"_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompt_TTSGetParam, comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811efbc);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_TTSGetParam failed");
 			}
 		}
 		if (empty == 1 || getVersion == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c49c, s_0811f08c, s_0811f014, prompt_GetVersion, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_GetVersion", "",
+				"def_version_list:LIST(2) OF STRING,need_version_list:LIST(2) OF "
+				"STRING,getversion_error:[SSS_TIMEOUT,SSS_OK,SSS_ERROR]", prompt_GetVersion, comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811f090);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_GetVersion failed");
 			}
 		}
 		if (empty == 1 || checkOTD == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c4b0, s_0811f160, s_0811f0e8, prompt_CheckOTD, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_CheckOTD",
+				"otd_file:STRING,check_prompts:[true,false]",
+				"def_version_list:LIST(2) OF STRING,need_version_list:LIST(2) OF "
+				"STRING,checkotd_error:[SSS_TIMEOUT,SSS_OK,SSS_ERROR]", prompt_CheckOTD, comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811f18c);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_CheckOTD failed");
 			}
 		}
 		if (playVoiceMemo == 1 || empty == 1) {
 			if (inst == 0) {
-				if (prompterGetPrompterInstance(comp, s_0811e534, &inst, &name) != 1) {
+				if (prompterGetPrompterInstance(comp, "SDS", &inst, &name) != 1) {
 					ret = 9;
-					CDispatcher_SendError2Router(comp->cdispatcher, s_0811f1e0);
+					CDispatcher_SendError2Router(comp->cdispatcher,
+						"prompterRegisterCallbacks: prompterGetPrompterInstance() prompt_PlayVoiceMemo failed");
 				}
 			}
 			if (inst == 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811f238);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: Invalid prompter instance handle prompt_PlayVoiceMemo !");
 				ret = 9;
 			} else if (CDispatcher_GetSvcCompHandle(comp->cdispatcher, comp->params->recorderName, &inst->recorder) != 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811f28c);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_GetSvcCompHandle() voice recorder failed");
 				ret = 9;
-			} else if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c4d4, s_0811f384, s_0811f2dc, prompterPlayVoiceMemo, comp) != 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811f39c);
+			} else if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName,
+				"prompt_PlayVoiceMemo", "voicememo_name:STRING",
+				"playvoicememo_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER_ERR"
+				"OR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterPlayVoiceMemo, comp) != 0) {
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_PlayVoiceMemo failed");
 				ret = 9;
-			} else if (CDispatcher_AddAbrtMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c4d4, prompterAbortPrompt, comp) != 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811f3f4);
+			} else if (CDispatcher_AddAbrtMsgListener(comp->cdispatcher, comp->params->svcName,
+				"prompt_PlayVoiceMemo", prompterAbortPrompt, comp) != 0) {
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddAbrtMsgListener() prompt_PlayVoiceMemo failed");
 				ret = 9;
 			}
 		}
 		if (pause == 1 || empty == 1) {
 			if (inst == 0) {
-				if (prompterGetPrompterInstance(comp, s_0811e534, &inst, &name) != 1) {
+				if (prompterGetPrompterInstance(comp, "SDS", &inst, &name) != 1) {
 					ret = 9;
-					CDispatcher_SendError2Router(comp->cdispatcher, s_0811f44c);
+					CDispatcher_SendError2Router(comp->cdispatcher,
+						"prompterRegisterCallbacks: prompterGetPrompterInstance() prompt_Pause failed");
 				}
 			}
 			if (inst == 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811f49c);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: Invalid prompter instance handle prompt_Pause !");
 				ret = 9;
-			} else if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c4ec, s_0811f588, s_0811f4e8, prompterPause, comp) != 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811f5ac);
+			} else if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_Pause",
+				"pause_mode:[PAUSE_START,PAUSE_END]",
+				"pause_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER_ERROR_NO_OT"
+				"D,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterPause, comp) != 0) {
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_Pause failed");
 				ret = 9;
 			}
 		}
 		if (playTTSDomain == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c4fc, s_0811f6a4, s_0811f5fc, prompterPlayTTSDomain, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_PlayTTSDomain",
+				"domain:STRING, tts_string:STRING",
+				"playttsdomain_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER_ERR"
+				"OR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterPlayTTSDomain, comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811f6c8);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_PlayTTSDomain failed");
 			}
 		}
 		if (playTTSFileDomain == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c514, s_0811f7cc, s_0811f720, prompterPlayTTSFileDomain, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_PlayTTSFileDomain",
+				"domain:STRING, tts_file:STRING, "
+				"tts_type:[TTS_FILETYPE_PLAIN,TTS_FILETYPE_SMS,TTS_FILETYPE_EMAIL,TTS_FILETYPE_TMC,TTS_FILETYPE_WWW]",
+				"playttsfiledomain_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER"
+				"_ERROR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterPlayTTSFileDomain,
+				comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811f850);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_PlayTTSFileDomain failed");
 			}
 		}
 		if (ttsSetParamDomain == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c530, s_0811f958, s_0811f8ac, prompterTTSSetParamDomain, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_TTSSetParamDomain",
+				"domain:STRING, tts_param:STRING, tts_value:STRING",
+				"ttssetparamdomain_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER"
+				"_ERROR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterTTSSetParamDomain,
+				comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811f98c);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_TTSSetParamDomain failed");
 			}
 		}
 		if (ttsGetParamDomain == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c54c, s_0811faa4, s_0811f9e8, prompterTTSGetParamDomain, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_TTSGetParamDomain",
+				"domain:STRING, tts_param:STRING",
+				"tts_value:STRING, "
+				"ttsgetparamdomain_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER"
+				"_ERROR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterTTSGetParamDomain,
+				comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811fac4);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_TTSGetParamDomain failed");
 			}
 		}
 		if (abortPlayTTSDomain == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c568, s_0811fbcc, s_0811fb20, prompterAbortPlayTTSDomain, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_AbortPlayTTSDomain",
+				"domain:STRING, abort_mode:[TTS_ABORT_IMMEDIATELY, TTS_ABORT_WORD]",
+				"abortplayttsdomain_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTE"
+				"R_ERROR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterAbortPlayTTSDomain,
+				comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811fc10);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_AbortPlayTTSDomain failed");
 			}
 		}
 		if (playTTSGetStatusDomain == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c584, s_0811fd20, s_0811fc70, prompterPlayTTSGetStatusDomain, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName,
+				"prompt_PlayTTSGetStatusDomain", "domain:STRING",
+				"playttsgetstatusdomain_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PRO"
+				"MPTER_ERROR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]",
+				prompterPlayTTSGetStatusDomain, comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811fd30);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_PlayTTSGetStatusDomain "
+					"failed");
 			}
 		}
 		if (playTTSWaitDomain == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c5a4, s_0811fd20, s_0811fd94, prompterPlayTTSWaitDomain, comp) != 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811fe40);
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_PlayTTSWaitDomain",
+				"domain:STRING",
+				"playttswaitdomain_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER"
+				"_ERROR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterPlayTTSWaitDomain,
+				comp) != 0) {
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_PlayTTSWaitDomain failed");
 				ret = 9;
-			} else if (CDispatcher_AddAbrtMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c5a4, prompterABRTWait, comp) != 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811fe9c);
+			} else if (CDispatcher_AddAbrtMsgListener(comp->cdispatcher, comp->params->svcName,
+				"prompt_PlayTTSWaitDomain", prompterABRTWait, comp) != 0) {
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddAbrtMsgListener() prompt_PlayTTSWaitDomain failed");
 				ret = 9;
 			}
 		}
 		if (playTTSDomainPrepare == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c5c0, s_0811f6a4, s_0811fef8, prompterPlayTTSDomainPrepare, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName,
+				"prompt_PlayTTSDomainPrepare", "domain:STRING, tts_string:STRING",
+				"handle:INT, "
+				"playttsdomainprepare_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMP"
+				"TER_ERROR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterPlayTTSDomainPrepare,
+				comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0811ffb4);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_PlayTTSDomainPrepare failed");
 			}
 		}
 		if (playTTSDomainPrepared == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c5dc, s_081200c4, s_08120014, prompterPlayTTSDomainPrepared, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName,
+				"prompt_PlayTTSDomainPrepared", "domain:STRING, handle:INT",
+				"playttsdomainprepared_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROM"
+				"PTER_ERROR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]",
+				prompterPlayTTSDomainPrepared, comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_081200e0);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_PlayTTSDomainPrepared failed");
 			}
 		}
 		if (ttsDomainFlush == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c5fc, s_081200c4, s_08120140, prompterTTSDomainFlush, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_TTSDomainFlush",
+				"domain:STRING, handle:INT",
+				"ttsdomainflush_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER_ER"
+				"ROR_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterTTSDomainFlush,
+				comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_081201e8);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_TTSDomainFlush failed");
 			}
 		}
 		if (pauseDomain == 1 || empty == 1) {
-			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, s_0811c614, s_081202e8, s_08120244, prompterPauseDomain, comp) != 0) {
+			if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->params->svcName, "prompt_PauseDomain",
+				"domain:STRING, pause_mode:[PAUSE_START,PAUSE_END]",
+				"pausedomain_error:[PROMPTER_TIMEOUT,PROMPTER_OK,PROMPTER_ERROR,PROMPTER_ERROR_LOAD_OTD,PROMPTER_ERROR"
+				"_NO_OTD,PROMPTER_ERROR_STTS,PROMPTER_RUNNING,PROMPTER_ABORTED]", prompterPauseDomain, comp) != 0) {
 				ret = 9;
-				CDispatcher_SendError2Router(comp->cdispatcher, s_0812031c);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCallMsgListener() prompt_PauseDomain failed");
 			}
 		}
 		if (empty == 1 || prompt == 1 || setUserLevel == 1 || playTTS == 1 || playTTSFile == 1 || ttsSetParam == 1 || ttsGetParam == 1 || getVersion == 1 || checkOTD == 1 || loadOTD == 1 || playVoiceMemo == 1 || pause == 1 || playTTSDomain == 1 || playTTSFileDomain == 1 || ttsSetParamDomain == 1 || ttsGetParamDomain == 1 || abortPlayTTSDomain == 1 || playTTSGetStatusDomain == 1 || playTTSWaitDomain == 1 || playTTSDomainPrepare == 1 || playTTSDomainPrepared == 1 || ttsDomainFlush == 1 || pauseDomain == 1 || promptDomain == 1) {
 			if (CDispatcher_AddCtrlMsgListener(comp->cdispatcher, comp->params->svcName, 12, prompterReceiveCtrlMsg, comp) != 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_08120374);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCtrlMsgListener() control reset failed");
 				ret = 9;
 			} else if (CDispatcher_AddCtrlMsgListener(comp->cdispatcher, comp->params->svcName, 8, prompterReceiveCtrlMsg, comp) != 0) {
-				CDispatcher_SendError2Router(comp->cdispatcher, s_081203c8);
+				CDispatcher_SendError2Router(comp->cdispatcher,
+					"prompterRegisterCallbacks: CDispatcher_AddCtrlMsgListener() control configuration failed");
 				ret = 9;
 			}
 		} else {
-			CDispatcher_SendError2Router(comp->cdispatcher, s_08120424);
+			CDispatcher_SendError2Router(comp->cdispatcher,
+				"prompterRegisterCallbacks: Invalid systemcall configuration");
 			ret = 9;
 		}
 	}

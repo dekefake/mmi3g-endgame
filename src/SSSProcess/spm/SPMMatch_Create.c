@@ -71,8 +71,6 @@ int SPMMatch_Destroy(struct SPMMatch **match) __asm__("FUN_08080bdc");
 struct SPMMatch *SPMMatch_Create(int queueSize, void *lists, void *cdispatcher, void *traceMutex,
                                  struct Tracer *tracer, int f27) __asm__("FUN_08080de8");
 
-extern char s_0814a4b8[];
-
 static inline int VersionInfo_Create(struct SPMMatch *match, unsigned **info)
 {
     unsigned *p = 0;
@@ -189,9 +187,10 @@ struct SPMMatch *SPMMatch_Create(int queueSize, void *lists, void *cdispatcher, 
         return 0;
     }
     match->info = info;
-    if (dynstring_init(&match->text) != 0 || StarRec_PAL_SemaInit(&match->doneSema,
-                                                                  0) != 0 || StarRec_PAL_SemaInit(&match->abortSema,
-                                                                                                  0) != 0 || StarRec_PAL_MutexInit(&match->abortMutex) != 0 || StarRec_PAL_ThreadInit(&match->thread, s_0814a4b8, 3) != 0 || StarRec_PAL_ThreadCreate(match->thread, SPMMatchThread, match) != 0) {
+    if (dynstring_init(&match->text) != 0 || StarRec_PAL_SemaInit(&match->doneSema, 0) != 0 ||
+        StarRec_PAL_SemaInit(&match->abortSema, 0) != 0 || StarRec_PAL_MutexInit(&match->abortMutex) != 0 ||
+        StarRec_PAL_ThreadInit(&match->thread, "SPMMatchThread", 3) != 0 ||
+        StarRec_PAL_ThreadCreate(match->thread, SPMMatchThread, match) != 0) {
         SPMMatch_Destroy(&match);
         return 0;
     }

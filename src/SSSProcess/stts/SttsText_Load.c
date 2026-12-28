@@ -8,8 +8,6 @@ struct SttsMap {
     char *text;
 };
 
-extern char s_08164b6c[], s_08164b74[];
-
 int SttsText_Load(const char *path, struct SttsMap *map) __asm__("FUN_080dd7f0");
 
 int SttsText_Load(const char *path, struct SttsMap *map)
@@ -56,13 +54,13 @@ int SttsText_Load(const char *path, struct SttsMap *map)
         p += *p == '\n';
         key[0] = 0;
         value[0] = 0;
-        fields = StarRec_PAL_sscanf(line, s_08164b6c, key, value);
+        fields = StarRec_PAL_sscanf(line, "%s%s", key, value);
         if (fields > 0) {
             map->keys[n] = out;
-            out += StarRec_PAL_sprintf(out, s_08164b74, key, 0);
+            out += StarRec_PAL_sprintf(out, "%s%c", key, 0);
             if (fields == 2) {
                 map->values[n] = out;
-                out += StarRec_PAL_sprintf(out, s_08164b74, value, 0);
+                out += StarRec_PAL_sprintf(out, "%s%c", value, 0);
             } else {
                 map->values[n] = out - 1;
             }

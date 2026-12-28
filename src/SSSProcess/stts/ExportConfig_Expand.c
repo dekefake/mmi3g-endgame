@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_081654b0[];
-
 int ExportConfig_Expand(struct Chan *chan, const char *section, const char *key, char **out)
 {
     int ret = 0;
@@ -27,7 +25,7 @@ int ExportConfig_Expand(struct Chan *chan, const char *section, const char *key,
             ret = 3;
         } else {
             StarRec_PAL_strcpy(msg->address, section);
-            if (GCFStruct_InitFV(&fv, s_081654b0) != 0 || GCFStruct_setFVValueIdentifier(fv, key) != 0 ||
+            if (GCFStruct_InitFV(&fv, "ADDR") != 0 || GCFStruct_setFVValueIdentifier(fv, key) != 0 ||
                 GCFStruct_AppendFV(msg, fv) != 0 || GCFCreator_Create(msg, &text) != 0) {
                 ret = 5;
             } else {

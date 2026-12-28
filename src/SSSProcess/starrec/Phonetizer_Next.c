@@ -12,10 +12,10 @@ struct Phonetizer {
     struct PNetWork *work;
 };
 
-extern int trace_steps __asm__("d_08180bd0");
-extern int trace_calls __asm__("d_08180bd4");
-extern int trace_names __asm__("d_08180bd8");
-extern void *Lex_log __asm__("d_0817fe24");
+int trace_steps;
+extern int trace_calls;
+int trace_names;
+extern void *Lex_log;
 
 int StarRec_PAL_printf(const char *format, ...);
 void Lex_Trace(const char *format, ...) __asm__("FUN_081078ac");
@@ -25,32 +25,30 @@ void Phonetizer_SetError(struct Phonetizer *phonetizer, unsigned short err, cons
 
 unsigned short Phonetizer_Next(struct Phonetizer *phonetizer, char **text, int *more) __asm__("FUN_0810a3f4");
 
-extern char s_0817a930[], s_0817a960[], s_0817a96c[], s_0817a99c[], s_0817a9bc[], s_0817a638[];
-
 unsigned short Phonetizer_Next(struct Phonetizer *phonetizer, char **text, int *more)
 {
     struct PNetWork *work = phonetizer->work;
     int err;
 
     if (trace_calls)
-        StarRec_PAL_printf(s_0817a930);
+        StarRec_PAL_printf("START GetNextPhoneticTranscriptionAlternative\n");
     err = PNet_Transcribe(work, text);
     if (err == 0) {
         if ((trace_steps || trace_names) && Lex_log != 0)
-            Lex_Trace(s_0817a960, work->name);
+            Lex_Trace("  -> %s\n", work->name);
         if (trace_steps)
-            Lex_Trace(s_0817a96c);
+            Lex_Trace("all g2p_AddToPhoneticTranscription finished!\n");
         err = PNet_NextPath(work, 0, more);
         if (err == 0) {
             if (trace_steps)
-                Lex_Trace(s_0817a99c);
+                Lex_Trace("all g2p_NextPNetPath finished!\n");
             work->pos++;
             if (work->pos >= work->count)
                 *more = 0;
             if (trace_calls)
-                StarRec_PAL_printf(s_0817a9bc, *text);
+                StarRec_PAL_printf("END GetNextPhoneticTranscriptionAlternative: %s\n", *text);
         }
     }
-    Phonetizer_SetError(phonetizer, err, s_0817a638);
+    Phonetizer_SetError(phonetizer, err, "");
     return err;
 }

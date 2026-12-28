@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int FUN_08049a90();
-void FUN_08049a90_v() __asm__("FUN_08049a90");
+int bitarray_free();
+void FUN_08049a90_v() __asm__("bitarray_free");
 
 void DsrPhase_2699(int a0) __asm__("FUN_08114410");
 

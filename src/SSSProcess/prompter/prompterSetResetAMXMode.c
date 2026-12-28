@@ -5,10 +5,6 @@ int prompterGetAMXMode4DomainName(struct PromptInst *inst, const char *domain, c
 
 int prompterSetResetAMXMode(struct PromptInst *inst, int option) __asm__("FUN_08054a6c");
 
-extern char s_0811ca74[], s_0811d8a0[], s_0811d8f4[], s_0811d948[], s_0811d9a0[], s_0811d9d4[], s_0811da10[],
-    s_0811da50[], s_0811da90[], s_0811dac4[], s_0811dad0[], s_0811db10[], s_0811db1c[], s_0811db2c[], s_0811db68[],
-    s_0811db7c[], s_0811dbbc[], s_0811dbf4[], s_0811dc30[];
-
 int prompterSetResetAMXMode(struct PromptInst *inst, int option)
 {
     int ret = 1;
@@ -17,65 +13,79 @@ int prompterSetResetAMXMode(struct PromptInst *inst, int option)
 
     if (inst != 0 && inst->cdispatcher != 0) {
         if (inst->name == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0811d8a0);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterSetResetAMXMode: Invalid parameter pPromptInstHdl->pPrompterInstanceName");
         } else if (inst->amxModeMutex == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0811d8f4);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterSetResetAMXMode: Invalid parameter pPromptInstHdl->pPromptAMXModeReSetMutex");
         } else if (inst->runningDomain == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0811d948);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterSetResetAMXMode: Invalid parameter pPromptInstHdl->pRunningPromptDomainString");
         } else {
             if (GCFStruct_Init(&gcf) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0811d9a0);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterSetResetAMXMode: GCFStruct_Init() failed !");
                 ret = 9;
             } else if (GCFStruct_AddGCFAddr(&gcf->src, inst->name) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0811d9d4);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterSetResetAMXMode: GCFStruct_AddGCFAddr() failed !");
                 ret = 9;
-            } else if (GCFStruct_AddGCFAddr(&gcf->dst, s_0811ca74) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0811da10);
+            } else if (GCFStruct_AddGCFAddr(&gcf->dst, "AudioMatrix_SetModeLayer") != 0) {
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterSetResetAMXMode: GCFStruct_AddGCFAddr() dest failed !");
                 ret = 9;
             } else {
                 inst->msgCount++;
                 gcf->type = 1;
                 gcf->id = inst->msgCount;
                 if (prompterGetAMXMode4DomainName(inst, inst->runningDomain, &mode) != 1) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0811da50);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterSetResetAMXMode: prompterGetAMXMode4DomainName() failed");
                 } else if (mode == 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0811da90);
-                } else if (GCFStruct_AppendStringFV(gcf, s_0811dac4, mode) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0811dad0);
+                    CDispatcher_SendError2Router(inst->cdispatcher, "prompterSetResetAMXMode: AMX mode name not found");
+                } else if (GCFStruct_AppendStringFV(gcf, "mode_name", mode) != 0) {
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterSetResetAMXMode: GCFStruct_AppendStringFV() failed !");
                     ret = 9;
                 } else {
                     if (option == 1) {
-                        if (GCFStruct_AppendIdentFV(gcf, s_0811db10, s_0811db1c) != 0) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_0811db2c);
+                        if (GCFStruct_AppendIdentFV(gcf, "set_option", "AUDIOMATRIX_SET") != 0) {
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterSetResetAMXMode: GCFStruct_AppendIntFV() failed !");
                             ret = 9;
                         }
-                    } else if (GCFStruct_AppendIdentFV(gcf, s_0811db10, s_0811db68) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0811db7c);
+                    } else if (GCFStruct_AppendIdentFV(gcf, "set_option", "AUDIOMATRIX_RESET") != 0) {
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSetResetAMXMode: GCFStruct_AppendIntFV() reset failed !");
                         ret = 9;
                     }
                     if (ret == 1) {
                         if (StarRec_PAL_MutexWait(inst->amxModeMutex) != 0) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_0811dbbc);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterSetResetAMXMode: StarRec_PAL_MutexWait() failed");
                         }
                         if (option == 1)
                             inst->setPending = 1;
                         else
                             inst->resetPending = 1;
                         if (StarRec_PAL_MutexSignal(inst->amxModeMutex) != 0) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_0811dbf4);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterSetResetAMXMode: StarRec_PAL_MutexSignal() failed");
                         }
                         if (CDispatcher_SendGCFStruct2Router(inst->cdispatcher, gcf) != 0) {
                             ret = 9;
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_0811dc30);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterSetResetAMXMode: CDispatcher_SendGCFStruct2Router() failed !");
                             if (StarRec_PAL_MutexWait(inst->amxModeMutex) != 0) {
-                                CDispatcher_SendError2Router(inst->cdispatcher, s_0811dbbc);
+                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                    "prompterSetResetAMXMode: StarRec_PAL_MutexWait() failed");
                             }
                             if (option == 1)
                                 inst->setPending = 0;
                             else
                                 inst->resetPending = 0;
                             if (StarRec_PAL_MutexSignal(inst->amxModeMutex) != 0) {
-                                CDispatcher_SendError2Router(inst->cdispatcher, s_0811dbf4);
+                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                    "prompterSetResetAMXMode: StarRec_PAL_MutexSignal() failed");
                             }
                         } else
                             gcf = 0;

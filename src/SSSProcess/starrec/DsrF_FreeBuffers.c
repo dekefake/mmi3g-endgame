@@ -7,8 +7,8 @@ struct DsrConfig {
     void *f2200;
 };
 
-extern long long Tts_memory __asm__("d_08180fd0");
-extern int DSR_initialized __asm__("d_0817f764");
+extern long long Tts_memory;
+extern int DSR_initialized;
 
 int StarRecSession_IsClosed(void *session) __asm__("FUN_080a90e6");
 void StarRecSession_Close(void *session) __asm__("FUN_080a90d0");

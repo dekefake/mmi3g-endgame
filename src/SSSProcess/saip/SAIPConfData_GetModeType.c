@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer  */
 #include "saipmodule.h"
 
-extern char s_0815aea8[], s_0815aeb4[], s_0815aec0[], s_0815af48[];
-
 static inline int SAIPConfData_ReadModeType(struct SAIPConfData *conf, unsigned int *type)
 {
     dynstring_t *section;
@@ -34,19 +32,19 @@ static inline int SAIPConfData_ReadModeType(struct SAIPConfData *conf, unsigned 
             else
                 ret = 6;
         } else {
-            err = ConfigMgr_GetValueIntegerElem(conf->configMgr, section->str, s_0815aea8, 0, &inputs);
+            err = ConfigMgr_GetValueIntegerElem(conf->configMgr, section->str, "InpCount", 0, &inputs);
             if (err != 0 && err != 9)
                 ret = 6;
             else {
                 if (err == 0)
                     found = 1;
-                err = ConfigMgr_GetValueIntegerElem(conf->configMgr, section->str, s_0815aeb4, 0, &references);
+                err = ConfigMgr_GetValueIntegerElem(conf->configMgr, section->str, "RefCount", 0, &references);
                 if (err != 0 && err != 9)
                     ret = 6;
                 else {
                     if (err == 0)
                         found = 1;
-                    err = ConfigMgr_GetValueIntegerElem(conf->configMgr, section->str, s_0815aec0, 0, &recordings);
+                    err = ConfigMgr_GetValueIntegerElem(conf->configMgr, section->str, "RecCount", 0, &recordings);
                     if (err != 0) {
                         if (err != 9)
                             ret = 6;
@@ -78,7 +76,7 @@ int SAIPConfData_GetModeType(struct SAIPConfData *conf, const char *mode, unsign
         return 4;
     if (SAIPConfData_Reset(conf) != 1)
         return 3;
-    if (dynstring_append(conf->section, s_0815af48, conf->instName, mode) != 0)
+    if (dynstring_append(conf->section, "%s_%s", conf->instName, mode) != 0)
         return 3;
     ret = SAIPConfData_ReadModeType(conf, type);
     if (ret == 1 && *type > 3)

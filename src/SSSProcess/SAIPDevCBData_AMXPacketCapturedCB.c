@@ -1,14 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saip.h"
 
-extern const char msg_devin[] __asm__("s_0817641c");
-extern const char msg_size[] __asm__("s_08176428");
-extern const char msg_demux[] __asm__("s_0817646c");
-extern const char msg_arr[] __asm__("s_081764b0");
-extern const char msg_chan[] __asm__("s_081764f4");
-extern const char msg_send[] __asm__("s_0817653c");
-extern const char msg_store[] __asm__("s_08176584");
-
 int StarRec_PAL_SemaSignal(void *s);
 int *PaCo_GetStoreArray(void *paco);
 int PaCo_StoreSamplePackage(void *paco, void *msg, int flags);
@@ -46,26 +38,30 @@ int SAIPDevCBData_AMXPacketCapturedCB(void *chan, struct SAIPDevCBData *d, short
     c = d;
     switch (msgType) {
     case 0:
-        SAIPDbgData_Dump(c->f48, 0, size, msg, msg_devin, c->f72);
+        SAIPDbgData_Dump(c->f48, 0, size, msg, "DEVICE_IN", c->f72);
         if (size == 0) {
-            SAIP_TraceError(c->trace, 0, c->instId, msg_size);
+            SAIP_TraceError(c->trace, 0, c->instId,
+                "SAIPDevCBData_AMXPacketCapturedCB(): invalid size of audio package.");
             if (PaCo_StoreInfoPackage(c->paco, msg) != 0)
                 amxRet = 2;
         } else if (c->f64 == 3) {
             if (c->captureMode == 0) {
                 ret = SAIPDevCBData_Demultiplex(msg, size / 2, c);
                 if (ret != 1)
-                    SAIP_TraceError(c->trace, 0, c->instId, msg_demux);
+                    SAIP_TraceError(c->trace, 0, c->instId,
+                        "SAIPDevCBData_AMXPacketCapturedCB(): saip_DemultiplexPckt() failed.");
             }
             if (ret == 1) {
                 arr = PaCo_GetStoreArray(c->paco);
                 if (arr == 0)
-                    SAIP_TraceError(c->trace, 0, c->instId, msg_arr);
+                    SAIP_TraceError(c->trace, 0, c->instId,
+                        "SAIPDevCBData_AMXPacketCapturedCB(): PaCo_GetStoreArray() failed.");
                 else {
                     src = c->srcList;
                     while (src != 0 && ret == 1) {
                         if (SAIPSrcData_GetChannelNo(src, &ch) != 1)
-                            SAIP_TraceError(c->trace, 0, c->instId, msg_chan);
+                            SAIP_TraceError(c->trace, 0, c->instId,
+                                "SAIPDevCBData_AMXPacketCapturedCB(): SAIPSrcData_GetChannelNo() failed.");
                         else {
                             off = (ch - 1) * c->frameSize;
                             if (c->captureMode == 1 || c->channelCnt == 1)
@@ -73,7 +69,8 @@ int SAIPDevCBData_AMXPacketCapturedCB(void *chan, struct SAIPDevCBData *d, short
                             else
                                 p = &c->demuxBuf[off];
                             if (SAIPSrcData_SendToSRC(src, p, c->frameSize, &flag, c->f48) != 1)
-                                SAIP_TraceInfo(c->trace, 0, c->instId, msg_send);
+                                SAIP_TraceInfo(c->trace, 0, c->instId,
+                                    "SAIPDevCBData_AMXPacketCapturedCB(): SAIPSrcData_SendToSRC() failed.");
                             else {
                                 arr[ch - 1] = c->frameSize;
                                 total += c->frameSize;
@@ -86,7 +83,8 @@ int SAIPDevCBData_AMXPacketCapturedCB(void *chan, struct SAIPDevCBData *d, short
                     }
                     if (total != 0) {
                         if (PaCo_StoreSamplePackage(c->paco, msg, 0) != 0) {
-                            SAIP_TraceError(c->trace, 0, c->instId, msg_store);
+                            SAIP_TraceError(c->trace, 0, c->instId,
+                                "SAIPDevCBData_AMXPacketCapturedCB(): PaCo_StorePackage() failed.");
                             amxRet = 2;
                         }
                     } else {
@@ -126,7 +124,8 @@ int SAIPDevCBData_AMXPacketCapturedCB(void *chan, struct SAIPDevCBData *d, short
             src = c->srcList;
             while (src != 0 && ret == 1) {
                 if ((ret = SAIPSrcData_SendToSRC(src, 0, 0, &flag, c->f48)) != 1)
-                    SAIP_TraceInfo(c->trace, 0, c->instId, msg_send);
+                    SAIP_TraceInfo(c->trace, 0, c->instId,
+                        "SAIPDevCBData_AMXPacketCapturedCB(): SAIPSrcData_SendToSRC() failed.");
                 ret = SAIPSrcData_GetNext(src, &next);
                 src = next;
             }
@@ -144,7 +143,8 @@ int SAIPDevCBData_AMXPacketCapturedCB(void *chan, struct SAIPDevCBData *d, short
             src = c->srcList;
             while (src != 0 && ret == 1) {
                 if ((ret = SAIPSrcData_SendToSRC(src, 0, 0, &flag, c->f48)) != 1)
-                    SAIP_TraceInfo(c->trace, 0, c->instId, msg_send);
+                    SAIP_TraceInfo(c->trace, 0, c->instId,
+                        "SAIPDevCBData_AMXPacketCapturedCB(): SAIPSrcData_SendToSRC() failed.");
                 ret = SAIPSrcData_GetNext(src, &next);
                 src = next;
             }

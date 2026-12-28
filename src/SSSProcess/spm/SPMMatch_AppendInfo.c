@@ -16,8 +16,6 @@ int GCFStruct_AppendListFV(void *list, struct GCFListFV *fv);
 int GCFStruct_FreeFV(struct GCFListFV *fv);
 int SPMMatch_AppendInfo(struct SPMMatcher *matcher, void *list, int id, const char *name) __asm__("FUN_080797fc");
 
-extern char s_08149290[], s_08149294[];
-
 int SPMMatch_AppendInfo(struct SPMMatcher *matcher, void *list, int id, const char *name)
 {
     struct GCFListFV *fv = 0;
@@ -38,48 +36,48 @@ int SPMMatch_AppendInfo(struct SPMMatcher *matcher, void *list, int id, const ch
         if (ret == 1 && (ret = GCFStruct_AppendStringListFV(fv, name) == 0) == 1) {
             switch (id) {
             case 10:
-                if (dynstring_append(str, s_08149290, matcher->info[0]) != 0)
+                if (dynstring_append(str, "%d", matcher->info[0]) != 0)
                     ret = 0;
                 else if ((res = GCFStruct_AppendStringListFV(fv, *str)) != 0)
                     ret = 0;
                 break;
             case 11:
-                if (dynstring_append(str, s_08149290, matcher->info[1]) != 0 || GCFStruct_AppendStringListFV(fv,
+                if (dynstring_append(str, "%d", matcher->info[1]) != 0 || GCFStruct_AppendStringListFV(fv,
                                                                                                              *str) != 0)
                     ret = 0;
                 break;
             case 12:
-                if (dynstring_append(str, s_08149290, matcher->info[2]) != 0)
+                if (dynstring_append(str, "%d", matcher->info[2]) != 0)
                     ret = 0;
                 else if (GCFStruct_AppendStringListFV(fv, *str) != 0)
                     ret = 0;
                 break;
             case 13:
-                if (dynstring_append(str, s_08149290, matcher->info[3]) != 0 || GCFStruct_AppendStringListFV(fv,
+                if (dynstring_append(str, "%d", matcher->info[3]) != 0 || GCFStruct_AppendStringListFV(fv,
                                                                                                              *str) != 0)
                     ret = 0;
                 break;
             case 14:
                 value = matcher->info[4];
-                if (dynstring_append(str, s_08149294, value >> 16 & 0xff, value >> 8 & 0xff,
+                if (dynstring_append(str, "%d.%d.%d", value >> 16 & 0xff, value >> 8 & 0xff,
                                      value & 0xff) != 0 || (err = GCFStruct_AppendStringListFV(fv, *str)) != 0)
                     ret = 0;
                 break;
             case 15:
                 value = matcher->info[5];
-                if (dynstring_append(str, s_08149294, value >> 16 & 0xff, value >> 8 & 0xff,
+                if (dynstring_append(str, "%d.%d.%d", value >> 16 & 0xff, value >> 8 & 0xff,
                                      value & 0xff) != 0 || GCFStruct_AppendStringListFV(fv, *str) != 0)
                     ret = 0;
                 break;
             case 16:
                 value = matcher->info[6];
-                if (dynstring_append(str, s_08149294, value >> 16 & 0xff, value >> 8 & 0xff,
+                if (dynstring_append(str, "%d.%d.%d", value >> 16 & 0xff, value >> 8 & 0xff,
                                      value & 0xff) != 0 || GCFStruct_AppendStringListFV(fv, *str) != 0)
                     ret = 0;
                 break;
             case 17:
                 value = matcher->info[7];
-                if (dynstring_append(str, s_08149294, value >> 16 & 0xff, value >> 8 & 0xff,
+                if (dynstring_append(str, "%d.%d.%d", value >> 16 & 0xff, value >> 8 & 0xff,
                                      value & 0xff) != 0 || GCFStruct_AppendStringListFV(fv, *str) != 0)
                     ret = 0;
                 break;

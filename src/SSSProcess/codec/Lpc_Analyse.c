@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
-static const short window[260] = {
+const short lpcWindow[260] = {
     2621, 2625, 2638, 2660, 2691, 2731, 2779, 2836, 2902, 2976, 3059, 3150, 3250, 3359, 3475, 3600, 3734, 3875, 4025,
     4182, 4347, 4521, 4701, 4890, 5086, 5289, 5500, 5717, 5942, 6173, 6412, 6656, 6908, 7165, 7429, 7699, 7974, 8255,
     8542, 8834, 9131, 9434, 9741, 10052, 10369, 10689, 11014, 11342, 11674, 12010, 12349, 12691, 13036, 13384, 13734,
@@ -18,7 +18,7 @@ static const short window[260] = {
     2902, 2836, 2779, 2731, 2691, 2660, 2638, 2625
 };
 
-static const short taper[20] = {
+const short lpcTaper[20] = {
     32767, 32761, 32746, 32720, 32684, 32637, 32580, 32513, 32436, 32349, 32252, 32145, 32029, 31902, 31766, 31621,
     31466, 31302, 31129, 30948
 };
@@ -29,7 +29,7 @@ void Lpc_Analyse(const short *speech, int *reflection, int *lpc, int *unstable, 
 
 static void Lpc_Window(const short *speech, int *windowed)
 {
-    const short *w = window;
+    const short *w = lpcWindow;
     const short *end = speech + 260;
 
     while (speech < end)
@@ -94,7 +94,7 @@ static void Lpc_Taper(int *matrix)
     long long product;
     long long scale;
 
-    w = taper;
+    w = lpcTaper;
     scale = w[0];
     product = (long long)matrix[0] * scale;
     matrix[0] = product >> 15;

@@ -9,9 +9,6 @@ struct DsrConfig {
     unsigned int nwords;
 };
 
-extern char s_08160204[], s_0816023c[], s_08160260[], s_08160290[], s_081602a8[], s_081602c0[];
-extern char s_081602e4[], s_0816030c[], s_08160334[];
-
 const char *Srec_GetError(void *srec) __asm__("FUN_080bffb8");
 void Srec_SetInput(void *srec, void *data, int size) __asm__("FUN_080b69f0");
 void Srec_SetReference(void *srec, void *data, int size) __asm__("FUN_080b6a94");
@@ -33,20 +30,20 @@ static inline int DsrF_RunRecorded(int handle, struct DsrConfig *config)
     int ret;
 
     if ((Srec_GetDataTypes(DSR_handles[handle]->srec) & 64) == 0) {
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160260);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: Datatype to process is not implemented");
         return 21;
     }
     ret = Srec_ProcessRecorded(DSR_handles[handle]->srec, 4);
     if (ret == 1) {
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160290);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: no data recorded");
         return 68;
     }
     if (ret == 2) {
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081602a8);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: wrong data type");
         return 68;
     }
     if (ret == 3) {
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081602c0);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: recorded data size to long");
         return 68;
     }
     if (config->notify == 0)
@@ -72,7 +69,7 @@ static inline int DsrF_ProcessPcm(int handle, void *data, unsigned int size, voi
         if (size <= 512) {
             Srec_SetInput(DSR_handles[handle]->srec, data, size);
         } else if (size != 0) {
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081602e4);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "size of PCM (UserSigPtr) data exceeded");
             ret = 13;
             break;
         }
@@ -80,14 +77,14 @@ static inline int DsrF_ProcessPcm(int handle, void *data, unsigned int size, voi
             if (referenceSize - 1 <= 511) {
                 Srec_SetReference(DSR_handles[handle]->srec, reference, referenceSize);
             } else if (referenceSize != 0) {
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0816030c);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "size of PCM (RefSigPtr) data exceeded");
                 ret = 13;
                 break;
             }
         }
         ret = Srec_ProcessInput(DSR_handles[handle]->srec, DSR_handles[handle]->state);
         if (ret != 0) {
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0816023c);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "fatal error processing PCM data: ");
             StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
         }
         break;
@@ -104,7 +101,7 @@ int DsrF_ProcessDataEx(int handle, void *data, unsigned int size, void *referenc
         goto done;
     if (Srec_IsOffline(DSR_handles[handle]->srec)) {
         if (data != 0 || reference != 0 || size != 0 || referenceSize != 0) {
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160204);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "invalid parameter");
             ret = 5;
         } else {
             int state = Srec_SetBusy(DSR_handles[handle]->srec, 14);
@@ -117,7 +114,7 @@ int DsrF_ProcessDataEx(int handle, void *data, unsigned int size, void *referenc
             ret = DsrF_ProcessPcm(handle, data, size, reference, referenceSize);
         } else {
             ret = 21;
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160334);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "echo compensation currently not supported");
         }
         if (ret == 0)
             ret = DsrF_UpdateState(handle);

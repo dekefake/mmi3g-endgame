@@ -17,8 +17,6 @@ struct SpellmWords {
 #define LENGTH(unit)        ((unit) >> 24)
 #define UNIT(length, index) (((length) << 24) + (index))
 
-extern const char s_081623e8[];
-
 int StarRec_Crc32Calc(const void *data, int size);
 int deflateInit2_(struct SpellmInflate *stream, int level, int method, int windowBits, int memLevel, int strategy,
     const char *version, int size);
@@ -709,7 +707,7 @@ static inline int Build(
             stream.zalloc = Spellm_Alloc;
             stream.zfree = Spellm_FreeBlock;
             stream.opaque = 0;
-            error = deflateInit2_(&stream, 9, 8, 15, 9, 0, s_081623e8, sizeof(stream));
+            error = deflateInit2_(&stream, 9, 8, 15, 9, 0, "1.2.2", sizeof(stream));
             if (error == -4)
                 goto noMemory;
             if (error != 0)

@@ -11,7 +11,7 @@ struct StarRecFile {
     unsigned int size;
 };
 
-extern struct StarRecFile *StarRecFile_slots[] __asm__("d_081809c8");
+extern struct StarRecFile *StarRecFile_slots[];
 
 int read_i4(int slot, void *data);
 int StarRecFile_GetTypeSize(int type) __attribute__((const));

@@ -37,8 +37,8 @@ struct SrecModels {
     unsigned int *tones;
 };
 
-extern const int triple_kinds[] __asm__("d_0817b250");
-extern const int triple_classes[] __asm__("d_0817b274");
+const int triple_kinds[9] = { 0, 1, 13, 2, 3, 16, 19, 22, 4 };
+const int triple_classes[13] = { 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0 };
 
 int Srec_LimitScore(int score) __asm__("FUN_0810dc28");
 int Srec_GetTripleScore(struct SrecModels *models, int phone, int nextPhone, int class, int nextClass, int f4,

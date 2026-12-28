@@ -1,20 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_08157ec4[], s_081591b0[], s_081591c0[], s_08159218[], s_0815927c[], s_081594e8[], s_08159524[],
-    s_08159560[], s_0815959c[], s_081595d8[], s_08159614[], s_08159650[], s_08159690[], s_081596cc[],
-    s_081596f8[], s_08159748[], s_08159794[], s_081597b8[], s_081597bc[], s_081597f4[], s_08159824[],
-    s_08159858[], s_0815989c[], s_081598a8[], s_081598b8[], s_081598fc[], s_0815993c[], s_0815997c[],
-    s_081599bc[], s_081599d0[], s_08159a18[], s_08159a2c[], s_08159a78[], s_08159a8c[], s_08159a98[],
-    s_08159aa4[], s_08159af0[], s_08159b00[], s_08159b48[], s_08159b54[], s_08159b60[], s_08159ba4[],
-    s_08159bb4[], s_08159bfc[], s_08159c0c[], s_08159c54[], s_08159c64[], s_08159cac[], s_08159cbc[],
-    s_08159d00[], s_08159d48[], s_08159d7c[], s_08159d8c[], s_08159da0[], s_08159db0[], s_08159df8[],
-    s_08159e3c[], s_08159e80[], s_08159ec4[], s_08159f14[], s_08159f60[], s_08159fac[], s_08159ff8[],
-    s_0815a040[], s_0815a04c[], s_0815a098[], s_0815a0d0[], s_0815a0f8[], s_0815a120[], s_0815a148[],
-    s_0815a178[], s_0815a1ac[], s_0815a1dc[], s_0815a210[], s_0815a258[], s_0815a290[], s_0815a2d4[],
-    s_0815a31c[], s_0815a350[], s_0815a378[], s_0815a3ac[], s_0815a3dc[], s_0815a408[], s_0815a438[],
-    s_0815a478[], s_0815a4b0[], s_0815a4ec[];
-
 struct SaipSseTable {
     unsigned short count;
     char *data[3];
@@ -76,11 +62,12 @@ static inline int saip_InitSSE_SetBSDFile(struct Saip *saip, struct SaipSseTable
             if (ret == 1 && cnt != 0 && n < cnt) {
                 ret = SAIPConfData_GetSSEBSDFile(saip->confData, 0, &path);
                 while (ret == 1 && path != 0) {
-                    file = StarRec_PAL_fopen(path, s_081597b8);
+                    file = StarRec_PAL_fopen(path, "crb");
                     if (file == 0) {
                         if (dynstring_reset(saip->sseError) != 0 ||
-                            dynstring_append(saip->sseError, s_081597bc, path) != 0)
-                            SAIP_SendInfo(saip, s_081597f4);
+                            dynstring_append(saip->sseError, "saip_InitSSE_SetBSDFile: StarRec_PAL_fopen(%s) failed.",
+                                path) != 0)
+                            SAIP_SendInfo(saip, "saip_InitSSE_SetBSDFile: BSD file not found.");
                         else
                             SAIP_SendInfo(saip, saip->sseError->str);
                         if (n == 0)
@@ -141,69 +128,69 @@ static inline int saip_InitSSE_setRecogMode(struct Saip *saip, unsigned int inp,
     else if (saip->sse == 0)
         ret = 4;
     else {
-        if (sseSetDataString(saip->sse, s_0815989c, s_081598a8) != 0) {
-            SAIP_SendError(saip, s_081598b8);
+        if (sseSetDataString(saip->sse, "sse_OpMode", "sseVoiceRecog") != 0) {
+            SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetDataString(sse_OpMode) failed.");
             ret = 8;
         } else if (sseSetData(saip->sse, 3, -1, 2, &inp) != 0) {
-            SAIP_SendError(saip, s_081598fc);
+            SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetData(sse_MicInCnt) failed.");
             ret = 8;
         } else if (sseSetData(saip->sse, 31, -1, 2, &saip->f140) != 0) {
-            SAIP_SendError(saip, s_0815993c);
+            SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetData(sse_SampleRate) failed.");
             ret = 8;
         } else if (sseSetData(saip->sse, 30, -1, 2, &saip->f144) != 0) {
-            SAIP_SendError(saip, s_0815997c);
+            SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetData(sse_FrameShift) failed.");
             ret = 8;
-        } else if (sseSetDataString(saip->sse, s_081599bc, s_081591c0) != 0) {
-            SAIP_SendError(saip, s_081599d0);
+        } else if (sseSetDataString(saip->sse, "sse_FiltInSwitch", "sseOn") != 0) {
+            SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetDataString(sse_FiltInSwitch) failed.");
             ret = 8;
-        } else if (sseSetDataString(saip->sse, s_08159a18, s_081591c0) != 0) {
-            SAIP_SendError(saip, s_08159a2c);
+        } else if (sseSetDataString(saip->sse, "sse_FiltOutSwitch", "sseOn") != 0) {
+            SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetDataString(sse_FiltOutSwitch) failed.");
             ret = 8;
         } else {
             if (rec == 0) {
-                if (sseSetDataString(saip->sse, s_08159a78, s_08159a8c) != 0) {
-                    SAIP_SendError(saip, s_08159aa4);
+                if (sseSetDataString(saip->sse, "sse_RECVInputMask", "sseNoInput") != 0) {
+                    SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetDataString(sse_RECVInputMask) failed.");
                     ret = 8;
                 }
             } else {
-                if (sseSetDataString(saip->sse, s_08159a78, s_08159a98) != 0) {
-                    SAIP_SendError(saip, s_08159aa4);
+                if (sseSetDataString(saip->sse, "sse_RECVInputMask", "sseInput0") != 0) {
+                    SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetDataString(sse_RECVInputMask) failed.");
                     ret = 8;
                 }
             }
         }
         if (ret == 1 && saip->f140 == 22050) {
-            if (sseSetDataString(saip->sse, s_08159af0, s_081591c0) != 0) {
-                SAIP_SendError(saip, s_08159b00);
+            if (sseSetDataString(saip->sse, "sse_HFESwitch", "sseOn") != 0) {
+                SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetDataString(sse_HFESwitch) failed.");
                 ret = 8;
-            } else if (sseSetDataString(saip->sse, s_08159b48, s_08159b54) != 0) {
-                SAIP_SendError(saip, s_08159b60);
-                ret = 8;
-            }
-        }
-        if (ret == 1) {
-            sw = inp > 1 ? s_081591c0 : s_0815927c;
-            if (sseSetDataString(saip->sse, s_08159ba4, sw) != 0) {
-                SAIP_SendError(saip, s_08159bb4);
+            } else if (sseSetDataString(saip->sse, "sse_HFEMode", "sseHFETime") != 0) {
+                SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetDataString(sse_HFEMode) failed.");
                 ret = 8;
             }
         }
         if (ret == 1) {
-            sw = (rec | ref) ? s_081591c0 : s_0815927c;
-            if (sseSetDataString(saip->sse, s_08159bfc, sw) != 0) {
-                SAIP_SendError(saip, s_08159c0c);
-                ret = 8;
-            } else if (sseSetDataString(saip->sse, s_08159c54, sw) != 0) {
-                SAIP_SendError(saip, s_08159c64);
+            sw = inp > 1 ? "sseOn" : "sseOff";
+            if (sseSetDataString(saip->sse, "sse_BFSwitchDR", sw) != 0) {
+                SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetDataString(sse_BFSwitchDR) failed.");
                 ret = 8;
             }
         }
         if (ret == 1) {
-            if (sseSetDataString(saip->sse, s_08159cac, s_081591c0) != 0) {
-                SAIP_SendError(saip, s_08159cbc);
+            sw = (rec | ref) ? "sseOn" : "sseOff";
+            if (sseSetDataString(saip->sse, "sse_AECSwitch", sw) != 0) {
+                SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetDataString(sse_AECSwitch) failed.");
                 ret = 8;
-            } else if (sseSetDataString(saip->sse, s_081591b0, s_081591c0) != 0) {
-                SAIP_SendError(saip, s_08159d00);
+            } else if (sseSetDataString(saip->sse, "sse_RAESwitch", sw) != 0) {
+                SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetDataString(sse_RAESwitch) failed.");
+                ret = 8;
+            }
+        }
+        if (ret == 1) {
+            if (sseSetDataString(saip->sse, "sse_NRSwitch", "sseOn") != 0) {
+                SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetDataString(sse_NRSwitch) failed.");
+                ret = 8;
+            } else if (sseSetDataString(saip->sse, "sse_PESTSwitch", "sseOn") != 0) {
+                SAIP_SendError(saip, "saip_InitSSE_setRecogMode(): sseSetDataString(sse_PESTSwitch) failed.");
                 ret = 8;
             }
         }
@@ -222,59 +209,61 @@ static inline int saip_InitSSE_setHandsfreeMode(struct Saip *saip, unsigned int 
         ret = 4;
     else {
         if (saip->f88[4] == 1)
-            sw = s_08159d7c;
+            sw = "ssePassThrough";
         else if (saip->f88[4] == 2)
-            sw = s_08159d8c;
+            sw = "ssePassThroughHF";
         else
-            sw = s_08159da0;
-        if (sseSetDataString(saip->sse, s_0815989c, sw) != 0) {
-            SAIP_SendError(saip, s_08159db0);
+            sw = "sseHandsFree";
+        if (sseSetDataString(saip->sse, "sse_OpMode", sw) != 0) {
+            SAIP_SendError(saip, "saip_InitSSE_setHandsfreeMode(): sseSetDataString(sse_OpMode) failed.");
             ret = 8;
         } else if (sseSetData(saip->sse, 3, -1, 2, &inp) != 0) {
-            SAIP_SendError(saip, s_08159df8);
+            SAIP_SendError(saip, "saip_InitSSE_setHandsfreeMode(): sseSetData(sse_MicInCnt) failed.");
             ret = 8;
         } else if (sseSetData(saip->sse, 30, -1, 2, &saip->f148) != 0) {
-            SAIP_SendError(saip, s_08159e3c);
+            SAIP_SendError(saip, "saip_InitSSE_setHandsfreeMode(): sseSetData(sse_FrameShift) failed.");
             ret = 8;
         } else if (sseSetData(saip->sse, 31, -1, 2, &saip->f140) != 0) {
-            SAIP_SendError(saip, s_08159e80);
+            SAIP_SendError(saip, "saip_InitSSE_setHandsfreeMode(): sseSetData(sse_SampleRate) failed.");
             ret = 8;
         } else {
             if (rec == 0) {
-                if (sseSetDataString(saip->sse, s_08159a78, s_08159a8c) != 0) {
-                    SAIP_SendError(saip, s_08159ec4);
+                if (sseSetDataString(saip->sse, "sse_RECVInputMask", "sseNoInput") != 0) {
+                    SAIP_SendError(saip,
+                        "saip_InitSSE_setHandsfreeMode(): sseSetDataString(sse_RECVInputMask) failed.");
                     ret = 8;
                 }
             } else {
-                if (sseSetDataString(saip->sse, s_08159a78, s_08159a98) != 0) {
-                    SAIP_SendError(saip, s_08159ec4);
+                if (sseSetDataString(saip->sse, "sse_RECVInputMask", "sseInput0") != 0) {
+                    SAIP_SendError(saip,
+                        "saip_InitSSE_setHandsfreeMode(): sseSetDataString(sse_RECVInputMask) failed.");
                     ret = 8;
                 }
             }
         }
         if (ret == 1) {
-            sw = inp > 1 ? s_081591c0 : s_0815927c;
-            if (sseSetDataString(saip->sse, s_08159ba4, sw) != 0) {
-                SAIP_SendError(saip, s_08159f14);
+            sw = inp > 1 ? "sseOn" : "sseOff";
+            if (sseSetDataString(saip->sse, "sse_BFSwitchDR", sw) != 0) {
+                SAIP_SendError(saip, "saip_InitSSE_setHandsfreeMode(): sseSetDataString(sse_BFSwitchDR) failed.");
                 ret = 8;
             }
         }
         if (ret == 1) {
-            sw = (rec | ref) ? s_081591c0 : s_0815927c;
-            if (sseSetDataString(saip->sse, s_08159bfc, sw) != 0) {
-                SAIP_SendError(saip, s_08159f60);
+            sw = (rec | ref) ? "sseOn" : "sseOff";
+            if (sseSetDataString(saip->sse, "sse_AECSwitch", sw) != 0) {
+                SAIP_SendError(saip, "saip_InitSSE_setHandsfreeMode(): sseSetDataString(sse_AECSwitch) failed.");
                 ret = 8;
-            } else if (sseSetDataString(saip->sse, s_08159c54, sw) != 0) {
-                SAIP_SendError(saip, s_08159fac);
+            } else if (sseSetDataString(saip->sse, "sse_RAESwitch", sw) != 0) {
+                SAIP_SendError(saip, "saip_InitSSE_setHandsfreeMode(): sseSetDataString(sse_RAESwitch) failed.");
                 ret = 8;
             }
         }
         if (ret == 1) {
-            if (sseSetDataString(saip->sse, s_08159cac, s_081591c0) != 0) {
-                SAIP_SendError(saip, s_08159ff8);
+            if (sseSetDataString(saip->sse, "sse_NRSwitch", "sseOn") != 0) {
+                SAIP_SendError(saip, "saip_InitSSE_setHandsfreeMode(): sseSetDataString(sse_NRSwitch) failed.");
                 ret = 8;
-            } else if (sseSetDataString(saip->sse, s_081591b0, s_0815a040) != 0) {
-                SAIP_SendError(saip, s_0815a04c);
+            } else if (sseSetDataString(saip->sse, "sse_PESTSwitch", "sseDisabled") != 0) {
+                SAIP_SendError(saip, "saip_InitSSE_setHandsfreeMode(): sseSetDataString(sse_PESTSwitch) failed.");
                 ret = 8;
             }
         }
@@ -290,7 +279,7 @@ static inline int SAIP_SendSSEInfo(struct Saip *saip)
     if (saip == 0)
         ret = 5;
     else if (dynstring_reset(saip->sseError) != 0 || sseGetErrorMessage(saip->sse, msg) != 0 ||
-             dynstring_append(saip->sseError, s_08157ec4, msg) != 0)
+             dynstring_append(saip->sseError, "SSE reports: %s.", msg) != 0)
         ret = 3;
     else
         SAIP_SendInfo(saip, saip->sseError->str);
@@ -314,12 +303,13 @@ static inline int saip_InitSSE_SetPostFile(struct Saip *saip)
         if (ret == 1 && cnt != 0) {
             ret = SAIPConfData_GetSSEPostCfgFile(saip->confData, 0, &path);
             while (ret == 1 && path != 0 && i < cnt) {
-                file = StarRec_PAL_fopen(path, s_081597b8);
+                file = StarRec_PAL_fopen(path, "crb");
                 if (file == 0) {
                     if (dynstring_reset(saip->sseError) != 0)
-                        SAIP_SendInfo(saip, s_0815a1ac);
-                    else if (dynstring_append(saip->sseError, s_081597bc, path) != 0)
-                        SAIP_SendInfo(saip, s_0815a1dc);
+                        SAIP_SendInfo(saip, "saip_InitSSE_SetPostFile: BSD file not found.");
+                    else if (dynstring_append(saip->sseError,
+                        "saip_InitSSE_SetBSDFile: StarRec_PAL_fopen(%s) failed.", path) != 0)
+                        SAIP_SendInfo(saip, "saip_InitSSE_SetPostFile: PostCfg file not found.");
                     else
                         SAIP_SendInfo(saip, saip->sseError->str);
                     if (i == 0)
@@ -341,7 +331,8 @@ static inline int saip_InitSSE_SetPostFile(struct Saip *saip)
                             else if (size != StarRec_PAL_fread(data, 1, size, file))
                                 ret = 3;
                             else if (sseSetData(saip->sse, 59, -1, size, data) != 0) {
-                                SAIP_SendInfo(saip, s_0815a210);
+                                SAIP_SendInfo(saip,
+                                    "saip_InitSSE_SetPostFile(): sseSetDataString(sse_PostConfig) failed.");
                                 SAIP_SendSSEInfo(saip);
                             }
                             if (data != 0)
@@ -380,13 +371,13 @@ static inline int SAIP_InitSSE(struct Saip *saip, int opMode, unsigned int inp, 
     if (saip == 0)
         ret = 5;
     else if (ref > 1) {
-        SAIP_SendError(saip, s_081596f8);
+        SAIP_SendError(saip, "SAIP_InitSSE(): currently only one reference signal is supported by the SSE.");
         ret = 6;
     } else if (rec > 1) {
-        SAIP_SendError(saip, s_08159748);
+        SAIP_SendError(saip, "SAIP_InitSSE(): currently only one receivedSignal is supported by the SSE.");
         ret = 6;
     } else if ((err = sseCreate(&saip->sse, msg)) != 0) {
-        SAIP_SendError(saip, s_08159794);
+        SAIP_SendError(saip, "SAIP_InitSSE(): sseCreate() failed.");
         if (saip->sse != 0)
             sseDeInit(&saip->sse, &saip->sseResult);
         ret = 8;
@@ -402,15 +393,15 @@ static inline int SAIP_InitSSE(struct Saip *saip, int opMode, unsigned int inp, 
         if (ret == 1) {
             ret = saip_InitSSE_SetBSDFile(saip, &table);
             if (ret != 1)
-                SAIP_SendError(saip, s_08159824);
+                SAIP_SendError(saip, "SAIP_InitSSE(): saip_InitSSE_SetBSDFile() failed.");
         }
         if (ret == 1) {
             switch (opMode) {
             case 2:
                 if (saip->f88[4] == 2)
-                    SAIP_SendInfo(saip, s_08159858);
+                    SAIP_SendInfo(saip, "SAIP_InitSSE(): ssePassThroughHF mode not supported for recog mode.");
                 if (saip_InitSSE_setRecogMode(saip, inp, ref, rec) != 1) {
-                    SAIP_SendError(saip, s_08159d48);
+                    SAIP_SendError(saip, "SAIP_InitSSE(): saip_InitSSE_setRecogMode() failed.");
                     SAIP_SendSSEError(saip);
                     if (saip->sse != 0)
                         sseDeInit(&saip->sse, &saip->sseResult);
@@ -419,7 +410,7 @@ static inline int SAIP_InitSSE(struct Saip *saip, int opMode, unsigned int inp, 
                 break;
             case 3:
                 if (saip_InitSSE_setHandsfreeMode(saip, inp, ref, rec) != 1) {
-                    SAIP_SendError(saip, s_0815a098);
+                    SAIP_SendError(saip, "SAIP_InitSSE(): saip_InitSSE_setHandsfreeMode() failed.");
                     SAIP_SendSSEError(saip);
                     if (saip->sse != 0)
                         sseDeInit(&saip->sse, &saip->sseResult);
@@ -430,16 +421,16 @@ static inline int SAIP_InitSSE(struct Saip *saip, int opMode, unsigned int inp, 
         }
         if (ret == 1) {
             if (sseInitialize(table, saip->sse, &saip->sseResult, msg) != 0) {
-                SAIP_SendError(saip, s_0815a0d0);
+                SAIP_SendError(saip, "SAIP_InitSSE(): sseInitialize() failed.");
                 SAIP_SendSSEError(saip);
                 if (saip->sse != 0)
                     sseDeInit(&saip->sse, &saip->sseResult);
                 ret = 8;
             } else if (sseGetParam(saip->sse, 3, &f152) != 0) {
-                SAIP_SendError(saip, s_0815a0f8);
+                SAIP_SendError(saip, "SAIP_InitSSE(): sseGetParam() failed.");
                 ret = 8;
             } else if (sseGetParam(saip->sse, 4, &f156) != 0) {
-                SAIP_SendError(saip, s_0815a120);
+                SAIP_SendError(saip, " SAIP_InitSSE(): sseGetParam() failed.");
                 ret = 8;
             } else {
                 saip->f152[0] = f152;
@@ -447,14 +438,14 @@ static inline int SAIP_InitSSE(struct Saip *saip, int opMode, unsigned int inp, 
                 saip->f32[1] = ret;
                 if (opMode == 2) {
                     if (saip->f32[2] == 1) {
-                        if (sseSetDataString(saip->sse, s_08159218, s_0815927c) != 0) {
+                        if (sseSetDataString(saip->sse, "sse_AdaptSwitch", "sseOff") != 0) {
                             SAIP_SendSSEError(saip);
                             ret = 8;
                         } else
                             saip->f32[1] = 0;
                     }
                     if (saip->f88[4] == 1 && ret == 1) {
-                        if (sseSetDataString(saip->sse, s_0815989c, s_08159d7c) != 0) {
+                        if (sseSetDataString(saip->sse, "sse_OpMode", "ssePassThrough") != 0) {
                             SAIP_SendSSEError(saip);
                             ret = 8;
                         }
@@ -462,13 +453,13 @@ static inline int SAIP_InitSSE(struct Saip *saip, int opMode, unsigned int inp, 
                 }
                 if (saip->f144 == 0 && ret == 1) {
                     if (sseGetParam(saip->sse, 19, &saip->f144) != 0) {
-                        SAIP_SendError(saip, s_0815a148);
+                        SAIP_SendError(saip, "SAIP_InitSSE(): sseGetParam(frameSize) failed.");
                         ret = 8;
                     }
                 }
                 if (saip->f140 == 0 && ret == 1) {
                     if (sseGetParam(saip->sse, 20, &saip->f140) != 0) {
-                        SAIP_SendError(saip, s_0815a178);
+                        SAIP_SendError(saip, "SAIP_InitSSE(): sseGetParam(SSESampleRate) failed.");
                         ret = 8;
                     } else if (saip->f140 == 22050)
                         saip->f148 = saip->f144;
@@ -569,40 +560,40 @@ int SAIP_InitMode(struct Saip *saip, const char *mode)
     else if (mode == 0)
         ret = 4;
     else if (SAIPConfData_GetSSEOperationMode(saip->confData, &opMode) != 1) {
-        SAIP_SendError(saip, s_081594e8);
+        SAIP_SendError(saip, "SAIP_InitMode(): SAIPConfData_GetSSEOperationMode() failed.");
         ret = 6;
     } else if (SAIPConfData_GetInpCount(saip->confData, (int *)&inp) != 1) {
-        SAIP_SendError(saip, s_08159524);
+        SAIP_SendError(saip, "SAIP_InitMode(): SAIPConfData_GetMicChannelCnt() failed.");
         ret = 6;
     } else if (SAIPConfData_GetRefCount(saip->confData, (int *)&ref) != 1) {
-        SAIP_SendError(saip, s_08159560);
+        SAIP_SendError(saip, "SAIP_InitMode(): SAIPConfData_GetRefChannelCnt() failed.");
         ret = 6;
     } else if (SAIPConfData_GetRecCount(saip->confData, (int *)&rec) != 1) {
-        SAIP_SendError(saip, s_0815959c);
+        SAIP_SendError(saip, "SAIP_InitMode(): SAIPConfData_GetRecChannelCnt() failed.");
         ret = 6;
     } else if (SAIPConfData_GetWindowing(saip->confData, &windowing) != 1) {
-        SAIP_SendError(saip, s_081595d8);
+        SAIP_SendError(saip, "SAIP_InitMode(): SAIPConfData_GetWindowingSize() failed.");
         ret = 6;
     } else if (SAIPConfData_GetMultiplexSSEData(saip->confData, &saip->f88[3]) != 1) {
-        SAIP_SendError(saip, s_08159614);
+        SAIP_SendError(saip, "SAIP_InitMode(): SAIPConfData_GetMultiplexFlag() failed.");
         ret = 6;
     } else if (SAIPConfData_GetSSEPassThrough(saip->confData, &saip->f88[4]) != 1) {
-        SAIP_SendError(saip, s_08159650);
+        SAIP_SendError(saip, "SAIP_InitMode(): SAIPConfData_GetSSEPassThroughFlag() failed.");
         ret = 6;
     } else if (SAIPConfData_GetSSEAdaptSwitch(saip->confData, &saip->f32[2]) != 1) {
-        SAIP_SendError(saip, s_08159690);
+        SAIP_SendError(saip, "SAIP_InitMode(): SAIPConfData_GetSSEAdaptSwitch() failed.");
         ret = 6;
     } else {
         cnt = inp + ref + rec;
         if (cnt == 0) {
-            SAIP_SendError(saip, s_081596cc);
+            SAIP_SendError(saip, "SAIP_InitMode(): no input channels at all.");
             ret = 6;
         } else {
             ret = SAIP_InitSSE(saip, opMode, inp, ref, rec);
             if (ret == 1 && inp != 0) {
                 ret = SAIP_AllocBuffers(inp, saip->f144, &saip->dataBufs, (int)saip->name);
                 if (ret != 1)
-                    SAIP_SendError(saip, s_0815a258);
+                    SAIP_SendError(saip, "SAIP_InitMode(): saip_InitSSEInputChannels() failed.");
                 else
                     saip->dataCnt = inp;
             }
@@ -610,14 +601,14 @@ int SAIP_InitMode(struct Saip *saip, const char *mode)
         if (ret == 1 && ref != 0) {
             ret = SAIP_AllocBuffers(ref, saip->f144, &saip->refBufs, (int)saip->name);
             if (ret != 1)
-                SAIP_SendError(saip, s_0815a290);
+                SAIP_SendError(saip, "SAIP_InitMode(): saip_InitSSEInputChannels(pSSERefInBuffer) failed.");
             else
                 saip->refCnt = ref;
         }
         if (ret == 1 && rec != 0) {
             ret = SAIP_AllocBuffers(rec, saip->f144, &saip->recvBufs, (int)saip->name);
             if (ret != 1)
-                SAIP_SendError(saip, s_0815a2d4);
+                SAIP_SendError(saip, "SAIP_InitMode(): saip_InitSSEInputChannels(pSSERecvInBuffer) failed.");
             else
                 saip->recvCnt = rec;
         }
@@ -625,22 +616,22 @@ int SAIP_InitMode(struct Saip *saip, const char *mode)
             ret = SAIPDevData_InitDevices(saip->confData, saip->cdispatcher, saip->threadSema, saip->devDataList,
                                           saip->dbgData, saip->amxData, (int *)&f48, &saip->f88[0], (int)saip->name);
             if (ret != 1)
-                SAIP_SendError(saip, s_0815a31c);
+                SAIP_SendError(saip, "SAIP_InitMode(): SAIPDevData_InitDevices() failed.");
         }
         if (ret == 1) {
             ret = saip_InitCC(saip);
             if (ret != 1)
-                SAIP_SendError(saip, s_0815a350);
+                SAIP_SendError(saip, "SAIP_InitMode(): saip_InitCC() failed.");
             else {
                 ret = saip_InitCCResultBuffer(saip);
                 if (ret != 1)
-                    SAIP_SendError(saip, s_0815a378);
+                    SAIP_SendError(saip, "SAIP_InitMode(): saip_InitCCResultBuffer() failed.");
             }
         }
         if (ret == 1) {
             ret = SAIP_InitDevices(saip);
             if (ret != 1)
-                SAIP_SendError(saip, s_0815a3ac);
+                SAIP_SendError(saip, "SAIP_InitMode(): saip_LoadSRCChannels() failed.");
             else {
                 cnt = inp + ref + rec;
                 saip->f164[0] = cnt;
@@ -648,7 +639,7 @@ int SAIP_InitMode(struct Saip *saip, const char *mode)
         }
         if (ret == 1) {
             if (StarRec_CC_Start(saip->cc) != 0) {
-                SAIP_SendError(saip, s_0815a3dc);
+                SAIP_SendError(saip, "SAIP_InitMode(): StarRec_CC_Start() failed.");
                 ret = 9;
             }
         }
@@ -657,7 +648,7 @@ int SAIP_InitMode(struct Saip *saip, const char *mode)
         if (ret == 1 && saip->f88[0] == 1) {
             if (StarRec_PAL_SemaInit(&saip->sema80, windowing) != 0 ||
                 StarRec_PAL_SemaInit(&saip->sema84, windowing) != 0) {
-                SAIP_SendError(saip, s_0815a408);
+                SAIP_SendError(saip, "SAIP_InitMode(): StarRec_PAL_SemaInit() failed.");
                 ret = 3;
             }
         }
@@ -666,7 +657,7 @@ int SAIP_InitMode(struct Saip *saip, const char *mode)
                 ret = 3;
             else if (saip->f88[0] == 1) {
                 if (saip->amxCtrl->setCallbackActivation(saip->amxCtrl, 0) != 0) {
-                    SAIP_SendError(saip, s_0815a438);
+                    SAIP_SendError(saip, "SAIP_InitMode: fpSetCallbackActivation(data channel) failed.");
                     ret = 3;
                 }
             }
@@ -675,7 +666,7 @@ int SAIP_InitMode(struct Saip *saip, const char *mode)
             saip->f88[1] = 0;
             saip->f88[2] = 0;
             if (saip->amxCtrl->setInputSendCb(saip->amxCtrl, 0, SAIP_ActivateSendRecogDataCB, saip) != 0) {
-                SAIP_SendError(saip, s_0815a478);
+                SAIP_SendError(saip, "SAIP_InitMode: fpSetInputSendCb(data channel) failed.");
                 ret = 3;
             }
         }
@@ -684,14 +675,14 @@ int SAIP_InitMode(struct Saip *saip, const char *mode)
                 ret = 3;
             else if (saip->f88[0] == 1) {
                 if (saip->amxRefCtrl->setCallbackActivation(saip->amxRefCtrl, 0) != 0) {
-                    SAIP_SendError(saip, s_0815a4b0);
+                    SAIP_SendError(saip, "SAIP_InitMode: fpSetCallbackActivation(ref channel) failed.");
                     ret = 3;
                 }
             }
         }
         if (ret == 1) {
             if (SAIP_SetOperationMode(saip, opMode) != 1) {
-                SAIP_SendError(saip, s_0815a4ec);
+                SAIP_SendError(saip, "SAIP_InitMode(): SAIP_SetOperationMode() failed.");
                 ret = 3;
             }
         }

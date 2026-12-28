@@ -129,7 +129,7 @@ void Search_FreeNodes(struct Search *search) __asm__("FUN_081131b8");
 void HashItem_FreeData(void *data) __asm__("FUN_08113e90");
 void TtsBuffers_Reset(struct TtsBuffers *buffers) __asm__("FUN_080d32d4");
 int Utf8_Read(u8 **text, int *code) __asm__("FUN_080d2340");
-extern const long long d_081617cc;
+extern const long long tts_memSize;
 float ExpFloat(float x) __asm__("FUN_0810e800");
 struct Row *Row_Free(struct Row **row) __asm__("FUN_0810ee08");
 struct Row *Row_Create(int cap, int grow, int width, struct Row *next) __asm__("FUN_0810ee48");

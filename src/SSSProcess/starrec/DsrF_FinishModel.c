@@ -13,10 +13,6 @@ struct DsrSrec {
     int f608;
 };
 
-extern char s_0815ea78[], s_0815f174[], s_0815f680[], s_0816047c[], s_081604b4[];
-extern char s_08160648[], s_0816065c[], s_0816066c[], s_08160688[], s_081606ac[], s_081606b0[];
-extern char s_081606d8[], s_081606f4[], s_08160718[];
-
 int Srec_FinishWords(void *srec, int index, int value, int *similar) __asm__("FUN_080bac78");
 int Srec_FinishNet(void *srec, int kind, int index) __asm__("FUN_080bcca8");
 void Text_AppendNumber(char *dest, int size, const char *prefix, int number, const char *suffix) __asm__("FUN_080af6c4");
@@ -28,35 +24,35 @@ static inline int DsrF_FinishWords(void *srec, int index, int value, int *simila
     case 0:
         return 0;
     case -1:
-        Text_AppendNumber(message, size, s_0816065c, value, s_08160648);
+        Text_AppendNumber(message, size, "error: pattern ", value, " already enrolled");
         return 51;
     case -2:
-        StarRec_PAL_strcpy(message, s_0816066c);
+        StarRec_PAL_strcpy(message, "error: utterance too short");
         return 57;
     case -3:
-        StarRec_PAL_strcpy(message, s_0815f680);
+        StarRec_PAL_strcpy(message, "error: not enough memory");
         return 9;
     case -4:
-        StarRec_PAL_strcpy(message, s_08160688);
+        StarRec_PAL_strcpy(message, "error: utterances too dissimilar");
         return 54;
     case -5:
         if (*similar != -1) {
-            Text_AppendNumber(message, size, s_081606b0, *similar, s_081606ac);
+            Text_AppendNumber(message, size, "error: pattern too similar to pattern [", *similar, "]");
             return 55;
         }
-        StarRec_PAL_strcpy(message, s_0816047c);
+        StarRec_PAL_strcpy(message, "error: pattern too similar to entry of external rule");
         return 73;
     case -7:
-        StarRec_PAL_strcpy(message, s_081606d8);
+        StarRec_PAL_strcpy(message, "error: utterance too long");
         return 56;
     case -9:
-        Text_AppendNumber(message, size, s_081606f4, value, s_0815ea78);
+        Text_AppendNumber(message, size, "error: pattern number not found: ", value, "");
         return 50;
     case -10:
-        StarRec_PAL_strcpy(message, s_08160718);
+        StarRec_PAL_strcpy(message, "error: not enough valid utterances");
         return 54;
     default:
-        StarRec_PAL_strcpy(message, s_081604b4);
+        StarRec_PAL_strcpy(message, "fatal error");
         return 21;
     }
 }
@@ -75,7 +71,7 @@ int DsrF_FinishModel(int handle, int *similar)
         goto done;
     if (similar == 0) {
         dsr = &DSR_handles[handle];
-        StarRec_PAL_strcpy((*dsr)->message, s_0815f174);
+        StarRec_PAL_strcpy((*dsr)->message, "error: invalid pointer");
         DsrParam_MutexSignal((*dsr)->mutex);
         return 21;
     }
@@ -107,7 +103,7 @@ int DsrF_FinishModel(int handle, int *similar)
                 ret = 21;
                 if (err == -5) {
                     ret = 9;
-                    StarRec_PAL_strcpy((*dsr)->message, s_0815f680);
+                    StarRec_PAL_strcpy((*dsr)->message, "error: not enough memory");
                 }
             }
         }

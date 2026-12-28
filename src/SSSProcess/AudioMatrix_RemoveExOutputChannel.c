@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "audiomatrix.h"
 
-extern const char amx_allmodes[] __asm__("d_081754ec");
 int sAmxExOutputChannel_SetModeNotification(struct AmxMatrix *m, struct AmxExOutChan *c, const char *mode, unsigned int on) __asm__("FUN_080f5d3c");
 int sAmx_SetExOutputLink(struct AmxMatrix *m, struct AmxInChan *c, void *out, unsigned int reset) __asm__("FUN_080f3b9c");
 void internStarRec_PAL_free(void *p);
@@ -45,7 +44,7 @@ int AudioMatrix_RemoveExOutputChannel(struct AmxMatrix *m, struct AmxExOutChan *
         ret = 2;
     else {
         {
-            ret = sAmxExOutputChannel_SetModeNotification(m, c, amx_allmodes, 1);
+            ret = sAmxExOutputChannel_SetModeNotification(m, c, "*", 1);
             if ((ret != 0) & (ret != 3)) {} else {
                 cur = m->exoutputs;
                 prev = cur;

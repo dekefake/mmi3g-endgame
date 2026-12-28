@@ -50,10 +50,8 @@ int StarRec_SRC_Write_close(void **src);
 int SttsOutput_Close(void *out) __asm__("FUN_080db444");
 int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char *value) __asm__("FUN_080dc37c");
 
-extern void *d_0817f9f0;
-extern int d_0817f9ec;
-extern char s_08164a64[], s_08164a6c[], s_08164a80[], s_08164a90[], s_08164a98[], s_08164aac[], s_08164ac0[];
-extern char s_08164ad4[], s_08164ae8[], s_08164afc[], s_08164b10[], s_08164b18[], s_08164848[];
+extern void *stts_engine;
+extern int stts_users;
 
 static inline int DecoderTts_Request(struct DecoderTts *handle, const char *name, const char *value)
 {
@@ -70,7 +68,7 @@ static inline int DecoderTts_Request(struct DecoderTts *handle, const char *name
         if (text == 0) {
             ret = 5;
         } else {
-            StarRec_PAL_sprintf(text, s_08164b18, name, value);
+            StarRec_PAL_sprintf(text, "%s=%s", name, value);
             if (StarRec_PAL_MutexWait(codec->stateMutex) != 0) {
                 ret = 10;
             } else {
@@ -112,11 +110,9 @@ int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char
 {
     int ret = 0;
     int request = 0;
-    char text[512];
+    char text[512] = "SampleRate";
     struct DecoderTts *codec;
 
-    memcpy(text, s_08164848, 11);
-    memset(text + 11, 0, sizeof(text) - 11);
     codec = handle;
 
     if (handle == 0 || name == 0 || value == 0) {
@@ -128,31 +124,31 @@ int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char
     } else if (StarRec_PAL_MutexWait(handle->mutex) != 0) {
         ret = 10;
     } else {
-        if (StarRec_PAL_strcmp(s_08164a64, name) == 0) {
+        if (StarRec_PAL_strcmp("VoiceID", name) == 0) {
             if (codec->callback != 0) {
                 ret = 2;
             } else if (*value == 0) {
                 if (codec->stts != 0) {
-                    if (STTS_Release(d_0817f9f0, codec->stts) != 0) {
+                    if (STTS_Release(stts_engine, codec->stts) != 0) {
                         ret = 10;
                     } else {
                         codec->stts = 0;
-                        d_0817f9ec--;
+                        stts_users--;
                     }
                 }
             } else if (codec->stts == 0) {
-                switch (STTS_Open(value, d_0817f9f0, &codec->stts)) {
+                switch (STTS_Open(value, stts_engine, &codec->stts)) {
                 case 0:
-                    d_0817f9ec++;
-                    if (STTS_SetCallback(d_0817f9f0, codec->stts, STTS_FireText, codec) != 0) {
+                    stts_users++;
+                    if (STTS_SetCallback(stts_engine, codec->stts, STTS_FireText, codec) != 0) {
                         ret = 10;
-                    } else if (STTS_GetOptions(d_0817f9f0, codec->stts, text, sizeof(text)) != 0) {
+                    } else if (STTS_GetOptions(stts_engine, codec->stts, text, sizeof(text)) != 0) {
                         ret = 10;
                     } else {
                         int input = codec->rates->input;
-                        int n = StarRec_PAL_strlen(s_08164848);
+                        int n = StarRec_PAL_strlen("SampleRate");
 
-                        if (StarRec_PAL_strncmp(text, s_08164848, n) == 0 && text[n] == '=') {
+                        if (StarRec_PAL_strncmp(text, "SampleRate", n) == 0 && text[n] == '=') {
                             n++;
                             if (strtoi(text + n, StarRec_PAL_strlen(text + n), &codec->rates->input) != 1) {
                                 ret = 10;
@@ -185,7 +181,7 @@ int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char
             } else {
                 request = 1;
             }
-        } else if (StarRec_PAL_strcmp(s_08164a6c, name) == 0) {
+        } else if (StarRec_PAL_strcmp("OutputSampleRateID", name) == 0) {
             if (codec->callback != 0) {
                 ret = 2;
             } else {
@@ -209,7 +205,7 @@ int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char
                     ret = 10;
                 }
             }
-        } else if (StarRec_PAL_strcmp(s_08164a80, name) == 0) {
+        } else if (StarRec_PAL_strcmp("TTSScrapTimeID", name) == 0) {
             if (codec->callback != 0) {
                 ret = 2;
             } else {
@@ -222,26 +218,26 @@ int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char
             }
         } else if (codec->stts == 0) {
             ret = 10;
-        } else if (StarRec_PAL_strcmp(s_08164a90, name) == 0) {
-            if (StarRec_PAL_strcmp(s_08164a98, value) == 0) {
+        } else if (StarRec_PAL_strcmp("Mode", name) == 0) {
+            if (StarRec_PAL_strcmp("DecodePreProcData", value) == 0) {
                 codec->callbackArg = (void *)2;
             } else {
-                if (StarRec_PAL_strcmp(s_08164aac, value) == 0)
+                if (StarRec_PAL_strcmp("TTS_FILETYPE_PLAIN", value) == 0)
                     codec->f80 = 0;
-                else if (StarRec_PAL_strcmp(s_08164ac0, value) == 0)
+                else if (StarRec_PAL_strcmp("TTS_FILETYPE_SMS", value) == 0)
                     codec->f80 = 1;
-                else if (StarRec_PAL_strcmp(s_08164ad4, value) == 0)
+                else if (StarRec_PAL_strcmp("TTS_FILETYPE_TMC", value) == 0)
                     codec->f80 = 2;
-                else if (StarRec_PAL_strcmp(s_08164ae8, value) == 0)
+                else if (StarRec_PAL_strcmp("TTS_FILETYPE_EMAIL", value) == 0)
                     codec->f80 = 3;
-                else if (StarRec_PAL_strcmp(s_08164afc, value) == 0)
+                else if (StarRec_PAL_strcmp("TTS_FILETYPE_WWW", value) == 0)
                     codec->f80 = 4;
                 else
                     ret = 1;
                 if (ret == 0)
                     codec->callbackArg = (void *)1;
             }
-        } else if (StarRec_PAL_strcmp(s_08164b10, name) == 0) {
+        } else if (StarRec_PAL_strcmp("Reset", name) == 0) {
             if (codec->callback != 0)
                 ret = 2;
             else

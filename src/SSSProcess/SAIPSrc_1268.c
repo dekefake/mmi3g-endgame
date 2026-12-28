@@ -1,9 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-extern char s_0815b0b4[];
-extern char s_0815b0cc[];
-int FUN_08049ca4();
+int StarRec_PAL_strcmp();
 
 int SAIPSrc_1268(int a0, int a1, int a2) __asm__("FUN_0809ad50");
 
@@ -15,7 +13,7 @@ int SAIPSrc_1268(int a0, int a1, int a2)
         goto L7;
     if ((a2 == 0))
         goto L7;
-    t3 = FUN_08049ca4(a2, (int)s_0815b0b4, a2);
+    t3 = StarRec_PAL_strcmp(a2, (int)"SAIP_PRE_MODE_SWITCH", a2);
     if (!(t3 == 0))
         goto L6;
     t4 = F(a0, 8, int);
@@ -26,7 +24,7 @@ L5:
     F(a0, 8, int) = a1;
     goto L8;
 L6:
-    t5 = FUN_08049ca4(a2, (int)s_0815b0cc);
+    t5 = StarRec_PAL_strcmp(a2, (int)"SAIP_CYCLE_TIME");
     if ((t5 == 0)) {
         t7 = 10;
         goto L8;

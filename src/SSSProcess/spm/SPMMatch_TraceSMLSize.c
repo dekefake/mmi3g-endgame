@@ -11,8 +11,6 @@ int SPMMatch_TracerAddElem(struct SPMMatcher *matcher, const char *group, const 
 int SPMMatch_TracerDeleteElem(struct SPMMatcher *matcher, const char *group, const char *name) __asm__("FUN_0807c874");
 int SPMMatch_TraceSMLSize(struct SPMMatcher *matcher, void *file, const char *name) __asm__("FUN_0807c904");
 
-extern char s_081498c8[], s_081498d0[];
-
 int SPMMatch_TraceSMLSize(struct SPMMatcher *matcher, void *file, const char *name)
 {
     char **str = 0;
@@ -25,7 +23,7 @@ int SPMMatch_TraceSMLSize(struct SPMMatcher *matcher, void *file, const char *na
     } else if (matcher->tracing == 1) {
         if (dynstring_init(&str) != 0)
             ret = 6;
-        else if (dynstring_append(str, s_081498c8, name) != 0)
+        else if (dynstring_append(str, "SML_%s", name) != 0)
             ret = 6;
         if (ret == 1 && str != 0) {
             if (StarRec_IoSeek(file, 0, 2) != 0)
@@ -33,8 +31,8 @@ int SPMMatch_TraceSMLSize(struct SPMMatcher *matcher, void *file, const char *na
             else if (StarRec_IoTell(file, &size) != 0)
                 ret = 6;
             if (ret == 1) {
-                SPMMatch_TracerDeleteElem(matcher, s_081498d0, *str);
-                r = SPMMatch_TracerAddElem(matcher, s_081498d0, *str, size);
+                SPMMatch_TracerDeleteElem(matcher, "ResFiles", *str);
+                r = SPMMatch_TracerAddElem(matcher, "ResFiles", *str, size);
                 if (r != 0) {
                     if (r == 4 || r == 5)
                         ret = 5;

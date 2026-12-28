@@ -16,8 +16,6 @@ void LexFind_Free(void *find) __asm__("FUN_08106d40");
 void Srec_083(int *f1180) __asm__("FUN_080bf570");
 void Srec_Free(struct Srec **handle) __asm__("FUN_080b524c");
 
-extern char s_08161124[];
-
 void Srec_Free(struct Srec **handle)
 {
     struct SrecSession *session;
@@ -30,9 +28,9 @@ void Srec_Free(struct Srec **handle)
     session->delayBuffer = 0;
     session->delayed = 0;
     DsrPhase_2550(&session->pcm);
-    Srec_003(srec, s_08161124, &srec->files[0]);
-    Srec_003(srec, s_08161124, &srec->files[1]);
-    Srec_003(srec, s_08161124, &srec->f716);
+    Srec_003(srec, "", &srec->files[0]);
+    Srec_003(srec, "", &srec->files[1]);
+    Srec_003(srec, "", &srec->f716);
     srec->f620 = 0;
     srec->f624 = 0;
     srec->f628 = 0;

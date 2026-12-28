@@ -34,12 +34,9 @@ int GdmDict_IsNumeric(void *dict) __asm__("FUN_08053e20");
 const char *GdmDb_GetEnumName(void *dict, int value) __asm__("FUN_08053c30");
 int GDM_ToUtf8(char **out, const void *in) __asm__("FUN_08051464");
 
-extern const char str_INVALID[] __asm__("s_0811c2c8");
-extern const char str_prefix[] __asm__("s_0811c2d0");
-
 static inline int GDM_IsInvalid(const char *s)
 {
-    return StarRec_PAL_strncmp(str_INVALID, s, StarRec_PAL_strlen(str_INVALID)) == 0;
+    return StarRec_PAL_strncmp("INVALID", s, StarRec_PAL_strlen("INVALID")) == 0;
 }
 
 static inline int GDM_Atoi(const char *s)
@@ -134,7 +131,7 @@ int GDM_AppendFvList(void *list, void *dict, struct GdmFv *n)
                                         } else {
                                             num = GdmDict_IsNumeric(dict);
                                             if (!GDM_IsInvalid(str) && num == 1
-                                                && dynstring_append(ds, str_prefix) != 0) {
+                                                && dynstring_append(ds, "#") != 0) {
                                                 GCFStruct_FreeFV(fv);
                                                 ret = 4;
                                             }

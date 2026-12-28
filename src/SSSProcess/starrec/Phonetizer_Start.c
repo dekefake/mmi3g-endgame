@@ -85,11 +85,10 @@ struct PhonetizerEx {
     int spellUpper;
 };
 
-extern int trace_steps __asm__("d_08180bd0");
-extern int trace_calls __asm__("d_08180bd4");
-extern int pnet_once __asm__("d_0817fe2c");
-extern void *Lex_log __asm__("d_0817fe24");
-extern char s_0817a3d4[];
+extern int trace_steps;
+int trace_calls;
+extern int pnet_once;
+extern void *Lex_log;
 
 int StarRec_PAL_printf(const char *format, ...);
 int StarRec_PAL_strlen(const char *s);
@@ -603,7 +602,7 @@ static inline unsigned short start(struct PhonetizerEx *const self, struct PNetT
         goto done;
     net->name = name;
     if (Lex_log != 0)
-        Lex_Trace(s_0817a3d4, text);
+        Lex_Trace("%s\n", text);
     for (;;) {
         if (*size > 0) {
             rc = UniConv_Normalization_Copy(self->norm, text, *word, *size, 1);

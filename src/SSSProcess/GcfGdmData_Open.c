@@ -6,8 +6,6 @@ void internStarRec_PAL_free(void *p);
 int GDM_Create(int *handle, struct GdmParams *params, void *arg) __asm__("FUN_08050104");
 int dynstring_append(void *ds, const char *fmt, ...);
 
-extern char s_0811c044[], s_0811c06c[], s_0811c080[], s_0811c090[], s_0811c0a4[], s_0811c0b4[];
-
 static inline int loadFiles(struct GdmData *data)
 {
     int err = 0;
@@ -66,33 +64,33 @@ int GcfGdmData_Open(struct GdmData *data, void *arg, int *outErr, void *errStr)
                 }
             }
             if (ret != 0) {
-                if (dynstring_append(errStr, s_0811c044) != 0) {
+                if (dynstring_append(errStr, "Error inititalising with parameters: ") != 0) {
                     *outErr = 23;
                     ret = 1;
                 }
                 if (data->params->f0 != 0 && data->params->f8 != 0) {
-                    if (dynstring_append(errStr, s_0811c06c, data->params->f0, data->params->f8) != 0) {
+                    if (dynstring_append(errStr, "gddname: >%s/%s<, ", data->params->f0, data->params->f8) != 0) {
                         *outErr = 23;
                         ret = 1;
                     }
                 } else {
-                    if (dynstring_append(errStr, s_0811c080) != 0) {
+                    if (dynstring_append(errStr, "gddname: ><, ") != 0) {
                         *outErr = 23;
                         ret = 1;
                     }
                 }
                 if (data->params->f4 != 0 && data->params->f12 != 0) {
-                    if (dynstring_append(errStr, s_0811c090, data->params->f4, data->params->f12) != 0) {
+                    if (dynstring_append(errStr, "gdbname: >%s/%s<, ", data->params->f4, data->params->f12) != 0) {
                         *outErr = 23;
                         ret = 1;
                     }
                 } else {
-                    if (dynstring_append(errStr, s_0811c0a4) != 0) {
+                    if (dynstring_append(errStr, "gdbname: ><, ") != 0) {
                         *outErr = 23;
                         ret = 1;
                     }
                 }
-                if (dynstring_append(errStr, s_0811c0b4, data->params->timeout) != 0) {
+                if (dynstring_append(errStr, "timeout: >%d< ", data->params->timeout) != 0) {
                     *outErr = 23;
                     ret = 1;
                 }

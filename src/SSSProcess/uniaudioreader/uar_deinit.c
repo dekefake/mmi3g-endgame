@@ -9,11 +9,6 @@ void MemMgr_Shutdown(void *mgr);
 int AmxSvcComp_RemoveInputChannel(void *amxSvcComp, struct uarAmxChannel *chan) __asm__("FUN_0806fa08");
 int uniAudioReaderDeInit(struct uar **handle) __asm__("FUN_0809be3c");
 
-extern char s_0815b248[], s_0815bb94[], s_0815bbc8[], s_0815bbfc[], s_0815bc38[], s_0815bc8c[], s_0815bccc[],
-    s_0815bd14[], s_0815bd5c[], s_0815bd94[], s_0815bdd8[], s_0815be28[], s_0815be88[], s_0815beec[], s_0815bf48[],
-    s_0815bfa8[], s_0815bff8[], s_0815c048[], s_0815c098[], s_0815c0e8[], s_0815c130[], s_0815c184[], s_0815c1d4[],
-    s_0815c228[], s_0815c280[], s_0815c2d4[], s_0815c330[], s_0815c388[];
-
 int uniAudioReaderDeInit(struct uar **handle)
 {
     int ret = 0;
@@ -23,160 +18,208 @@ int uniAudioReaderDeInit(struct uar **handle)
 
     if (handle == 0) {
         ret = 1;
-        uarError(0, 1, s_0815bb94, s_0815b248, 497);
+        uarError(0, 1, "uniAudioReaderDeInit(), invalid parameter \"handle\"", "sss/SW/uniaudioreader/uar_svccomp.c",
+            497);
     } else if (*handle == 0) {
         ret = 1;
-        uarError(0, 1, s_0815bbc8, s_0815b248, 503);
+        uarError(0, 1, "uniAudioReaderDeInit(), invalid parameter \"*handle\"", "sss/SW/uniaudioreader/uar_svccomp.c",
+            503);
     } else {
         uar = *handle;
         if (uar->msgQueueSysCall != 0) {
             msg = uarMalloc(uar, sizeof(struct uarSysCallMsg));
             if (msg == 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815bbfc, s_0815b248, 520);
+                uarError(uar->cdispatcher, 1, "uniAudioReaderDeInit(), function call uarMalloc() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 520);
             } else {
                 msg->type = 4;
                 if (MsgQueue_SendMsg(uar->msgQueueSysCall, msg, 0) != 0) {
                     ret = 1;
                     uarFree(uar, msg);
-                    uarError(uar->cdispatcher, 1, s_0815bc38, s_0815b248, 540);
+                    uarError(uar->cdispatcher, 1,
+                        "uniAudioReaderDeInit(), function call MsgQueue_SendMsg() failed \"msgQueueSysCall\"",
+                        "sss/SW/uniaudioreader/uar_svccomp.c", 540);
                 }
             }
             if (MsgQueue_SendMsg(uar->msgQueueSysCall, 0, 256) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815bc38, s_0815b248, 554);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call MsgQueue_SendMsg() failed \"msgQueueSysCall\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 554);
             }
         }
         if (uar->comConfig != 0) {
             if (uar->comConfig->com != 0) {
                 if (uar->comConfig->com->close(uar->comConfig->com) != 0) {
                     ret = 1;
-                    uarError(uar->cdispatcher, 1, s_0815bc8c, s_0815b248, 571);
+                    uarError(uar->cdispatcher, 1, "uniAudioReaderDeInit(), function call fnComDeInit() failed.\n",
+                        "sss/SW/uniaudioreader/uar_svccomp.c", 571);
                 }
             }
             if (uar->mutexCommConnect != 0) {
                 if (StarRec_PAL_MutexWait(uar->mutexCommConnect) != 0) {
                     ret = 1;
-                    uarError(uar->cdispatcher, 1, s_0815bccc, s_0815b248, 587);
+                    uarError(uar->cdispatcher, 1,
+                        "uniAudioReaderDeInit(), function call StarRec_PAL_MutexWait() failed",
+                        "sss/SW/uniaudioreader/uar_svccomp.c", 587);
                 } else if (StarRec_PAL_MutexSignal(uar->mutexCommConnect) != 0) {
                     ret = 1;
-                    uarError(uar->cdispatcher, 1, s_0815bd14, s_0815b248, 593);
+                    uarError(uar->cdispatcher, 1,
+                        "uniAudioReaderDeInit(), function call StarRec_PAL_MutexSignal() failed",
+                        "sss/SW/uniaudioreader/uar_svccomp.c", 593);
                 }
             }
         }
         if (uar->syncLastBlockPlayed != 0) {
             if (uarSyncAction(uar->syncLastBlockPlayed, 1) == 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815bd5c, s_0815b248, 612);
+                uarError(uar->cdispatcher, 1, "uniAudioReaderDeInit(), function call uarSync() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 612);
             }
         }
         if (uniAudioReaderStop(uar) == 1) {
             ret = 1;
-            uarError(uar->cdispatcher, 1, s_0815bd94, s_0815b248, 622);
+            uarError(uar->cdispatcher, 1, "uniAudioReaderDeInit(), function call uniAudioReaderStop() failed",
+                "sss/SW/uniaudioreader/uar_svccomp.c", 622);
         }
         if (uar->msgQueueAmx != 0) {
             if (MsgQueue_SendMsg(uar->msgQueueAmx, 0, 256) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815bdd8, s_0815b248, 634);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call MsgQueue_SendMsg() failed \"msgQueueAmx\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 634);
             }
         }
         if (uar->threadSysCall != 0) {
             if (StarRec_PAL_ThreadWait(uar->threadSysCall, &result) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815be28, s_0815b248, 652);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call StarRec_PAL_ThreadWait() failed "
+                    "\"threadProcessingSysCall\"", "sss/SW/uniaudioreader/uar_svccomp.c", 652);
             }
             if (StarRec_PAL_ThreadDeInit(&uar->threadSysCall) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815be88, s_0815b248, 663);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call StarRec_PAL_ThreadDeInit() failed "
+                    "\"threadProcessingSysCall\"", "sss/SW/uniaudioreader/uar_svccomp.c", 663);
             }
         }
         if (uar->threadAmx != 0) {
             if (StarRec_PAL_ThreadWait(uar->threadAmx, &result) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815beec, s_0815b248, 682);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call StarRec_PAL_ThreadWait() failed \"threadProcessingAmx\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 682);
             }
             if (StarRec_PAL_ThreadDeInit(&uar->threadAmx) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815bf48, s_0815b248, 693);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call StarRec_PAL_ThreadDeInit() failed \"threadProcessingAmx\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 693);
             }
         }
         if (uar->amx != 0) {
             if (AmxSvcComp_RemoveInputChannel(uar->amxSvcComp, uar->amx) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815bfa8, s_0815b248, 708);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call AmxSvcComp_RemoveInputChannel() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 708);
             }
         }
         if (uar->syncStartPlaying != 0) {
             if (uarSyncDeInit(&uar->syncStartPlaying) == 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815bff8, s_0815b248, 721);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call uarSyncDeInit() failed \"syncStartPlaying\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 721);
             }
         }
         if (uar->syncWindowing != 0) {
             if (uarSyncDeInit(&uar->syncWindowing) == 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c048, s_0815b248, 734);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call uarSyncDeInit() failed \"syncWindowing\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 734);
             }
         }
         if (uar->syncLastBlockPlayed != 0) {
             if (uarSyncDeInit(&uar->syncLastBlockPlayed) == 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c098, s_0815b248, 747);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderInit(), function call uarSyncInit() failed \"syncLastBlockPlayed\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 747);
             }
         }
         if (uar->semaAmxRingBuffer != 0) {
             if (StarRec_PAL_SemaDeInit(&uar->semaAmxRingBuffer) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c0e8, s_0815b248, 759);
+                uarError(uar->cdispatcher, 1, "uniAudioReaderDeInit(), function call StarRec_PAL_SemaDeInit() failed",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 759);
             }
         }
         if (uar->msgQueueSysCall != 0) {
             if (MsgQueue_DeInit(&uar->msgQueueSysCall) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c130, s_0815b248, 773);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call MsgQueue_DeInit() failed \"msgQueueSysCall\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 773);
             }
         }
         if (uar->msgQueueAmx != 0) {
             if (MsgQueue_DeInit(&uar->msgQueueAmx) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c184, s_0815b248, 787);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call MsgQueue_DeInit() failed \"msgQueueAmx\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 787);
             }
         }
         if (uar->lstWaitSysCalls != 0) {
             if (StarRec_LL_deInit(&uar->lstWaitSysCalls) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c1d4, s_0815b248, 802);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call StarRec_LL_deInit() failed \"lstWaitSysCalls\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 802);
             }
         }
         if (uar->mutexLLAccess != 0) {
             if (StarRec_PAL_MutexDeInit(&uar->mutexMemAccess) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c228, s_0815b248, 817);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call StarRec_PAL_MutexDeInit() failed \"mutexMemAccess\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 817);
             }
         }
         if (uar->mutexFlags != 0) {
             if (StarRec_PAL_MutexDeInit(&uar->mutexFlags) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c280, s_0815b248, 832);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call StarRec_PAL_MutexDeInit() failed \"mutexFlags\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 832);
             }
         }
         if (uar->mutexCommConnect != 0) {
             if (StarRec_PAL_MutexDeInit(&uar->mutexCommConnect) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c2d4, s_0815b248, 847);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call StarRec_PAL_MutexDeInit() failed \"mutexCommConnect\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 847);
             }
         }
         if (uar->mutexLLAccess != 0) {
             if (StarRec_PAL_MutexDeInit(&uar->mutexLLAccess) != 0) {
                 ret = 1;
-                uarError(uar->cdispatcher, 1, s_0815c330, s_0815b248, 862);
+                uarError(uar->cdispatcher, 1,
+                    "uniAudioReaderDeInit(), function call StarRec_PAL_MutexDeInit() failed \"mutexLLAccess\"",
+                    "sss/SW/uniaudioreader/uar_svccomp.c", 862);
             }
         }
         if (uar->comConfig != 0) {
             if (uar->comConfig->com != 0) {
                 if (uar->comConfig->deInit(uar->comConfig) != 0) {
                     ret = 1;
-                    uarError(uar->cdispatcher, 1, s_0815bc8c, s_0815b248, 879);
+                    uarError(uar->cdispatcher, 1, "uniAudioReaderDeInit(), function call fnComDeInit() failed.\n",
+                        "sss/SW/uniaudioreader/uar_svccomp.c", 879);
                 }
             }
             if (uar->comConfig->params != 0) {
@@ -208,7 +251,7 @@ int uniAudioReaderDeInit(struct uar **handle)
         *handle = 0;
     }
     if (ret != 0) {
-        uarError(0, 1, s_0815c388, s_0815b248, 936);
+        uarError(0, 1, "uniAudioReaderDeInit(), deinitializing failed!\n", "sss/SW/uniaudioreader/uar_svccomp.c", 936);
         ret = 0;
     }
     return ret;

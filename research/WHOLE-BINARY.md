@@ -2669,8 +2669,13 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
   Pieces no source owns are the strings of dropped functions.
 - **Is it `-ffunction-sections`?** Then every function with a literal pool is 4-aligned and the ones without a pool also start at 2 mod 4.
   The gap before the next one is `ld`'s zeros and says nothing about object borders; use `regroup.py --function-sections`.
-- **`char x[N] = ""`** of any N share one constant per file, with the size of the first user; N of 2, 4 and 8 have a machine mode and stay apart.
-  `regroup.py` does the same.
+- **`char x[N] = ""`** of any N share one constant per file, with the size of the first user. `regroup.py` does the same.
+- **Two halfword arrays back to back at 2 mod 4** are members of one struct or array: GCC aligns separate ones to 4 (SSSProcess `prompt_texts`).
+- **Strings that lie behind those of all later functions of the object**, or ahead of the first function's, are named constants
+  (`const char x[] = "..."`), not literals. So is a string that functions of different objects share.
+- **Which functions belong to the object before the libraries**: compare `.dynstr` once everything else is equal. An import that only comes behind
+  the libraries' blocks was first used by an object after them.
+- A library that keeps `_DYNAMIC` local (`0x1 0xfff1` in `layout/so/`) needs it hidden in the stub; `qnx_stub` does this.
 - **A constant at an odd address** is a local array's initializer list (`char esc[3] = { '+', '+', '+' }`): GCC aligns strings and
   global arrays to 4. Two variables back to back at an odd address are one array.
 - **A symbol plus a large offset** (`d_083a0907 + 0x1028d`) is another table's address. Name that table, or `--gc-sections` drops

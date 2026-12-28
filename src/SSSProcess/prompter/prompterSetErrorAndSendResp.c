@@ -4,8 +4,6 @@
 int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const char *name,
                                 const char *value) __asm__("FUN_0805b004");
 
-extern char s_08128478[], s_081284c4[], s_08128510[], s_0812855c[], s_081285a8[];
-
 int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const char *name, const char *value)
 {
     int ret = 1;
@@ -13,19 +11,24 @@ int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const 
     if (cdispatcher == 0) {
         ret = 6;
     } else if (gcf == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_08128478);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompter: prompterSetErrorAndSendResp(), invalid parameter pRespGCFStruct !");
         ret = 6;
     } else if (name == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_081284c4);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompter: prompterSetErrorAndSendResp(), invalid parameter pError_name !");
         ret = 6;
     } else if (value == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_08128510);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompter: prompterSetErrorAndSendResp(), invalid parameter pErrorValue !");
         ret = 6;
     } else if (GCFStruct_AppendIdentFV(gcf, name, value) != 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812855c);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompter: prompterSetErrorAndSendResp(), GCFStruct_AppendIdentFV() failed !");
         ret = 9;
     } else if (CDispatcher_SendGCFStruct2Router(cdispatcher, gcf) != 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_081285a8);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompter: prompterSetErrorAndSendResp(), CDispatcher_SendGCFStruct2Router() failed !");
         ret = 9;
     }
     return ret;

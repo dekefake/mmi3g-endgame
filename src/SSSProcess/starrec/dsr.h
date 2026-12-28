@@ -41,7 +41,7 @@ struct SearchTask {
     int pending;
 };
 
-extern struct Dsr *DSR_handles[] __asm__("d_081806c8");
+extern struct Dsr *DSR_handles[];
 
 int DsrF_CheckState(int handle, int state, ...) __asm__("FUN_080a8f5c");
 void DsrF_ReportState(int handle) __asm__("FUN_080a8e68");

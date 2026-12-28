@@ -39,8 +39,6 @@ struct DsrData {
     void *data;
 };
 
-extern char s_0815f484[], s_08160a10[], s_08160a2c[], s_08160a40[], s_08160a80[], s_08160a94[], s_08160aac[], s_08160ac8[];
-
 void *internStarRec_PAL_malloc(unsigned int size);
 const char *Srec_GetError(void *srec) __asm__("FUN_080bffb8");
 int Srec_FindWord(void *srec, const char *word) __asm__("FUN_080bf4ac");
@@ -58,14 +56,14 @@ static inline int DsrF_SetText(struct Parser *parser, struct DsrText *text, void
     int ret = 0;
 
     if (text->alternative != 0) {
-        StarRec_PAL_strcpy(message, s_08160a40);
+        StarRec_PAL_strcpy(message, "out of range attribute struct DSRT_RECOGNSTRRESULT.alternative");
         ret = 21;
     }
     if (ret == 0) {
         void *words = internStarRec_PAL_malloc(text->count == 0 ? 16 : text->count * 16);
 
         if (words == 0) {
-            StarRec_PAL_strcpy(message, s_08160a80);
+            StarRec_PAL_strcpy(message, "out of heap memory");
             ret = 21;
         } else {
             parser->words = words;
@@ -81,7 +79,7 @@ static inline int DsrF_SetText(struct Parser *parser, struct DsrText *text, void
 
         if (word < 0 || word >= count) {
             ret = 21;
-            StarRec_PAL_strcat(StarRec_PAL_strcat(StarRec_PAL_strcpy(message, s_0815f484), name), s_08160a94);
+            StarRec_PAL_strcat(StarRec_PAL_strcat(StarRec_PAL_strcpy(message, "\""), name), "\" not found for parsing");
         } else {
             switch (Srec_GetWordType(srec, word)) {
             case 3:
@@ -96,7 +94,7 @@ static inline int DsrF_SetText(struct Parser *parser, struct DsrText *text, void
             case 11:
             case 12:
                 ret = 21;
-                StarRec_PAL_strcpy(message, s_08160aac);
+                StarRec_PAL_strcpy(message, "enrollments not supported");
                 break;
             case 2:
                 wildcard = 1;
@@ -106,7 +104,7 @@ static inline int DsrF_SetText(struct Parser *parser, struct DsrText *text, void
                 break;
             default:
                 ret = 21;
-                StarRec_PAL_strcpy(message, s_08160ac8);
+                StarRec_PAL_strcpy(message, "unknown word type");
                 break;
             }
         }
@@ -163,7 +161,7 @@ static inline int DsrF_SetData(int handle, unsigned int type, struct DsrData *da
             break;
         }
         default:
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160a10);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "DataType not implemented");
             ret = 21;
             break;
         }

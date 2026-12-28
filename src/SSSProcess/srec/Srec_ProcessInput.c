@@ -3,9 +3,9 @@
 
 void *internStarRec_PAL_realloc(void *data, unsigned int size);
 void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
-int sseSetParam(void *sse, int id, int value) __asm__("FUN_0804a8c8");
+int sseSetParam(void *sse, int id, int value) __asm__("sseSetParam");
 int sseProcess(void *sse, struct SrecSignal *signal, const short **input, int f12,
-               const short **input2) __asm__("FUN_080486e0");
+               const short **input2) __asm__("sseProcess");
 void Srec_013(int profile, int id, int count) __asm__("FUN_080b5230");
 int DsrPhase_2549(struct SrecPcm *pcm) __asm__("FUN_0810cf84");
 int DataBuf_Skip(struct SrecPcm *pcm, int count) __asm__("FUN_0810cf58");

@@ -13,10 +13,6 @@ int DsrF_GetAdaptiveParams(int handle, void *params) __asm__("FUN_080aba54");
 const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int DSR_GetSpeakerParams(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080ec51c");
 
-extern char s_08168338[], s_081683fc[], s_081688b8[], s_081688c4[], s_0816aeb4[], s_0816af00[], s_0816af30[];
-extern char s_0816af48[], s_0816afe4[], s_0816b06c[], s_0816b0a0[], s_0816b0d4[], s_0816b100[], s_0816b134[];
-extern char s_0816b170[], s_0816b1a4[], s_0816b1c4[], s_0816b1c8[], s_0816b1e4[], s_0816b218[], s_0816b25c[];
-
 static inline int SSDsr_GetSpeakerParams(struct SSDsr *dsr, const char *name)
 {
     char *path = 0;
@@ -24,45 +20,45 @@ static inline int SSDsr_GetSpeakerParams(struct SSDsr *dsr, const char *name)
     int err;
 
     if (name == 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_0816af00, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_0816b170);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Passed parameter speakerparams invalid.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DsrF_GetSpeakerParams: SSDsr_SetErrorMsg() failed");
         return 3;
     }
     if (StarRec_PAL_strlen(name) != 0 && dsr->paramSize != 0) {
-        if (SS_GetFilePath(dsr->router, s_0816af30, name, &path) != 1) {
-            if (SSDsr_SetErrorMsg(dsr, s_08168338, name) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816b0a0);
+        if (SS_GetFilePath(dsr->router, "speakerparams_dirname", name, &path) != 1) {
+            if (SSDsr_SetErrorMsg(dsr, "Error: Unable to get full filepath for ", name) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_GetSpeakerParams: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
             return 3;
         }
         params = internStarRec_PAL_malloc(dsr->paramSize);
         if (params == 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_0816b1a4, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816b0a0);
+            if (SSDsr_SetErrorMsg(dsr, "ERROR: Can't allocate memory", 0) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_GetSpeakerParams: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
             return 3;
         }
         err = DsrF_GetAdaptiveParams(dsr->handle, params);
         if (err != 0) {
             internStarRec_PAL_free(params);
-            if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816b0a0);
+            if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_GetSpeakerParams: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
             return 3;
         }
-        dsr->paramFile = StarRec_PAL_fopen(path, s_0816b1c4);
+        dsr->paramFile = StarRec_PAL_fopen(path, "cwb");
         if (dsr->paramFile == 0) {
             internStarRec_PAL_free(params);
-            if (SSDsr_SetErrorMsg(dsr, s_0816af48, path) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816b0a0);
+            if (SSDsr_SetErrorMsg(dsr, "Error: Can't open file ", path) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_GetSpeakerParams: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
             return 3;
         }
         if ((u16)StarRec_PAL_fwrite(params, 1, dsr->paramSize, dsr->paramFile) < dsr->paramSize) {
             internStarRec_PAL_free(params);
             StarRec_PAL_fclose(dsr->paramFile);
-            if (SSDsr_SetErrorMsg(dsr, s_0816b1c8, path) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816b0a0);
+            if (SSDsr_SetErrorMsg(dsr, "Error: Can't write to file ", path) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_GetSpeakerParams: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
             return 3;
         }
@@ -73,8 +69,8 @@ static inline int SSDsr_GetSpeakerParams(struct SSDsr *dsr, const char *name)
             dsr->paramFile = 0;
         }
     } else {
-        if (SSDsr_SetErrorMsg(dsr, s_0816b1e4, name) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_0816b0a0);
+        if (SSDsr_SetErrorMsg(dsr, "Error: No speaker parameters or invalid file name ", name) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_GetSpeakerParams: SSDsr_SetErrorMsg() failed");
         return 3;
     }
     return 0;
@@ -90,36 +86,37 @@ int DSR_GetSpeakerParams(struct SSDsr *handle, struct DsrMessage *msg)
     if (handle == 0)
         return 1;
     if (msg == 0) {
-        CDispatcher_SendError2Router(dsr->router, s_0816b06c);
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetSpeakerParams: Passed parameter msg invalid");
         return 1;
     }
     if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1)
-        CDispatcher_SendError2Router(dsr->router, s_0816b0a0);
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetSpeakerParams: SSDsr_SetErrorMsg() failed");
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(dsr->router, s_0816b0d4);
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetSpeakerParams: Invalid message type");
         return 1;
     }
     if (GCFStruct_CreateRespHeader(msg, &response) != 0) {
-        CDispatcher_SendError2Router(dsr->router, s_0816b100);
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetSpeakerParams: Can't create response header");
         return 1;
     }
-    if (GCFStruct_GetString(msg, s_0816aeb4, &name) != 0) {
+    if (GCFStruct_GetString(msg, "speakerparams", &name) != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_0816b134);
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetSpeakerParams: Unable to get parameter speakerparams");
         return 1;
     }
     if (SSDsr_GetSpeakerParams(dsr, name) != 0)
-        err = GCFStruct_AppendIdentFV(response, s_0816afe4, s_081688b8);
+        err = GCFStruct_AppendIdentFV(response, "speakpar_error", "DSR_ERROR");
     else
-        err = GCFStruct_AppendIdentFV(response, s_0816afe4, s_081688c4);
+        err = GCFStruct_AppendIdentFV(response, "speakpar_error", "DSR_OK");
     if (err != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_0816b218);
+        CDispatcher_SendError2Router(dsr->router,
+            "DSR_GetSpeakerParams: Can't create response message error parameter");
         return 1;
     }
     if (CDispatcher_SendGCFStruct2Router(dsr->router, response) != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_0816b25c);
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetSpeakerParams: Can't send response message");
         return 1;
     }
     return 0;

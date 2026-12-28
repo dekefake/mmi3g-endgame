@@ -3,9 +3,6 @@
 
 int strtoi(const char *s, unsigned int len, void *value);
 
-extern char s_08156a68[], s_08156a78[], s_08156a84[], s_08156a98[], s_08156aa8[], s_08156ab8[], s_08156ac0[],
-    s_08156acc[];
-
 static inline int SaopConfig_CountFields(const char *str, unsigned int len, unsigned int *count)
 {
     int ret = 0;
@@ -33,7 +30,7 @@ static inline int SaopConfig_LoadDeviceCount(struct SaopConfig *config, const ch
     if (config->data == 0)
         ret = 7;
     else {
-        err = ConfigMgr_GetNumValueElems(config->mgr, section, s_08156a78, &config->data->valueCnt);
+        err = ConfigMgr_GetNumValueElems(config->mgr, section, "DeviceIDs", &config->data->valueCnt);
         if (err != 0) {
             if (err == 9)
                 ret = 5;
@@ -55,7 +52,7 @@ static inline int SaopConfig_LoadInputStream(struct SaopConfig *config, const ch
     else if (config->data == 0)
         ret = 7;
     else {
-        ret = SaopConfig_GetString(config, section, s_08156a98, &config->data->f8);
+        ret = SaopConfig_GetString(config, section, "SaopInputStream", &config->data->f8);
         if (ret != 0) {
             if (ret != 5)
                 ret = 7;
@@ -94,7 +91,7 @@ static inline int SaopConfig_LoadInputChannels(struct SaopConfig *config, const 
                 ret = 2;
             else {
                 for (i = 0; i < config->data->nameCnt; i++) {
-                    if (dynstring_append(key, s_08156a68, s_08156aa8, i + 1) != 0)
+                    if (dynstring_append(key, "%s_%d", "InputChannel", i + 1) != 0)
                         ret = 7;
                     else {
                         ret = SaopConfig_GetString(config, section, key->str, &config->data->names[i]);
@@ -138,7 +135,7 @@ static inline int SaopConfig_LoadDevices(struct SaopConfig *config, const char *
     else if (dynstring_init(&key) != 0)
         ret = 7;
     else {
-        ret = SaopConfig_GetString(config, section, s_08156a78, &config->data->f20);
+        ret = SaopConfig_GetString(config, section, "DeviceIDs", &config->data->f20);
         if (ret != 0) {
             if (ret != 5)
                 ret = 7;
@@ -161,7 +158,7 @@ static inline int SaopConfig_LoadDevices(struct SaopConfig *config, const char *
                             else {
                                 StarRec_PAL_memcpy(id, field, len);
                                 id[len] = 0;
-                                if (dynstring_append(key, s_08156ab8, s_08156ac0, id) != 0)
+                                if (dynstring_append(key, "%s_%s", "DeviceID", id) != 0)
                                     ret = 7;
                                 else {
                                     ret = SaopConfig_GetString(config, section, key->str, &config->data->values[i]);
@@ -201,7 +198,7 @@ static inline int SaopConfig_LoadCtrlParams(struct SaopConfig *config, const cha
     else if (config->data == 0)
         ret = 7;
     else {
-        ret = SaopConfig_GetString(config, section, s_08156acc, &config->data->f28);
+        ret = SaopConfig_GetString(config, section, "ChannelCtrlParams", &config->data->f28);
         if (ret != 0) {
             if (ret != 5)
                 ret = 7;
@@ -223,7 +220,7 @@ static inline int SaopConfig_LoadData(struct SaopConfig *config, const char *sec
         if (ret != 0) {
             if (ret != 5)
                 ret = 7;
-        } else if (ConfigMgr_GetValueIntegerElemDef(config->mgr, config->section->str, s_08156a84, 0, 10,
+        } else if (ConfigMgr_GetValueIntegerElemDef(config->mgr, config->section->str, "SaopAMXQueueLength", 0, 10,
                                                     256, 100, &config->data->f0) != 0)
             ret = 7;
         else {

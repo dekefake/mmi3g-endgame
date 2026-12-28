@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "spellm.h"
 
-extern const unsigned char s_081617e0[];
+extern const unsigned char spellm_packedMagic[8];
 
 int Tts_Compare(const unsigned char *a, const unsigned char *b, int size) __asm__("FUN_080d1a54");
 int Spellm_SetPackedSpellings(struct Spellm *spellm, const unsigned char *data, int *ids) __asm__("FUN_080d90fc");
@@ -33,7 +33,7 @@ int Spellm_SetSpellings(struct Spellm *spellm, const unsigned char *data, int *i
         return 2;
     if (spellm->stream != 0)
         return 2;
-    if (Tts_Compare(s_081617e0, data, 8) != 0)
+    if (Tts_Compare(spellm_packedMagic, data, 8) != 0)
         return Spellm_SetPackedSpellings(spellm, data, ids);
     if (spellm->f876 != 0)
         return 2;

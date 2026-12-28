@@ -17,11 +17,6 @@ int DsrF_SetAdaptiveParams(int handle, void *params, u16 *size) __asm__("FUN_080
 const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int DSR_SetSpeakerParams(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080ec1cc");
 
-extern char s_08166660[], s_08168338[], s_081683fc[], s_08168434[], s_081688b8[], s_081688c4[], s_08169bc4[];
-extern char s_0816adec[], s_0816ae20[], s_0816ae54[], s_0816ae80[], s_0816aeb4[], s_0816aec4[], s_0816af00[];
-extern char s_0816af30[], s_0816af48[], s_0816af60[], s_0816af74[], s_0816af94[], s_0816afb0[], s_0816afe4[];
-extern char s_0816aff4[], s_0816b038[];
-
 static inline int SSDsr_SetSpeakerParams(struct SSDsr *dsr, const char *name)
 {
     int err = 0;
@@ -32,30 +27,30 @@ static inline int SSDsr_SetSpeakerParams(struct SSDsr *dsr, const char *name)
     void *params;
 
     if (name == 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_0816af00, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_0816afb0);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Passed parameter speakerparams invalid.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DsrF_SetSpeakerParams: SSDsr_SetErrorMsg() failed");
         return 3;
     }
-    if (StarRec_PAL_strcmp(name, s_08166660) == 0) {
+    if (StarRec_PAL_strcmp(name, "") == 0) {
         err = DsrF_SetAdaptiveParams(dsr->handle, 0, &size);
         if (err != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816ae20);
+            if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
             return 3;
         }
     } else if (StarRec_PAL_strlen(name) != 0) {
-        if (SS_GetFilePath(dsr->router, s_0816af30, name, &path) != 1) {
-            if (SSDsr_SetErrorMsg(dsr, s_08168338, name) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816ae20);
+        if (SS_GetFilePath(dsr->router, "speakerparams_dirname", name, &path) != 1) {
+            if (SSDsr_SetErrorMsg(dsr, "Error: Unable to get full filepath for ", name) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
             return 3;
         }
-        dsr->paramFile = StarRec_PAL_fopen(path, s_08169bc4);
+        dsr->paramFile = StarRec_PAL_fopen(path, "crb");
         if (dsr->paramFile == 0) {
             StarRec_PAL_remove(path);
-            if (SSDsr_SetErrorMsg(dsr, s_0816af48, path) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816ae20);
+            if (SSDsr_SetErrorMsg(dsr, "Error: Can't open file ", path) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
             return 3;
         }
@@ -64,22 +59,22 @@ static inline int SSDsr_SetSpeakerParams(struct SSDsr *dsr, const char *name)
         StarRec_PAL_fseek(dsr->paramFile, start, 2);
         length = StarRec_PAL_ftell(dsr->paramFile);
         if (length <= 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_0816af60, path) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816ae20);
+            if (SSDsr_SetErrorMsg(dsr, "Error: Empty file ", path) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: SSDsr_SetErrorMsg() failed");
             StarRec_PAL_fclose(dsr->paramFile);
             return 3;
         }
         StarRec_PAL_fseek(dsr->paramFile, start, 0);
         params = internStarRec_PAL_malloc(length);
         if (params == 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_08168434, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816ae20);
+            if (SSDsr_SetErrorMsg(dsr, "Error: Can't allocate memory", 0) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: SSDsr_SetErrorMsg() failed");
             StarRec_PAL_fclose(dsr->paramFile);
             return 3;
         }
         if (StarRec_PAL_fread(params, 1, length, dsr->paramFile) == 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_0816af74, path) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816ae20);
+            if (SSDsr_SetErrorMsg(dsr, "Error: Can't read from file ", path) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: SSDsr_SetErrorMsg() failed");
             StarRec_PAL_fclose(dsr->paramFile);
             internStarRec_PAL_free(params);
             return 3;
@@ -91,14 +86,14 @@ static inline int SSDsr_SetSpeakerParams(struct SSDsr *dsr, const char *name)
         err = DsrF_SetAdaptiveParams(dsr->handle, params, &size);
         internStarRec_PAL_free(params);
         if (err != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816ae20);
+            if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: SSDsr_SetErrorMsg() failed");
             return 3;
         }
         dsr->paramSize = length;
     } else {
-        if (SSDsr_SetErrorMsg(dsr, s_0816af94, name) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_0816afb0);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Invalid file name ", name) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DsrF_SetSpeakerParams: SSDsr_SetErrorMsg() failed");
         return 3;
     }
     if (dsr->f36 == 0)
@@ -116,36 +111,37 @@ int DSR_SetSpeakerParams(struct SSDsr *handle, struct DsrMessage *msg)
     if (handle == 0)
         return 1;
     if (msg == 0) {
-        CDispatcher_SendError2Router(dsr->router, s_0816adec);
+        CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: Passed parameter msg invalid");
         return 1;
     }
     if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1)
-        CDispatcher_SendError2Router(dsr->router, s_0816ae20);
+        CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: SSDsr_SetErrorMsg() failed");
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(dsr->router, s_0816ae54);
+        CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: Invalid message type");
         return 1;
     }
     if (GCFStruct_CreateRespHeader(msg, &response) != 0) {
-        CDispatcher_SendError2Router(dsr->router, s_0816ae80);
+        CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: Can't create response header");
         return 1;
     }
-    if (GCFStruct_GetString(msg, s_0816aeb4, &name) != 0) {
+    if (GCFStruct_GetString(msg, "speakerparams", &name) != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_0816aec4);
+        CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: Unable to get parameter speakerparams");
         return 1;
     }
     if (SSDsr_SetSpeakerParams(dsr, name) != 0)
-        err = GCFStruct_AppendIdentFV(response, s_0816afe4, s_081688b8);
+        err = GCFStruct_AppendIdentFV(response, "speakpar_error", "DSR_ERROR");
     else
-        err = GCFStruct_AppendIdentFV(response, s_0816afe4, s_081688c4);
+        err = GCFStruct_AppendIdentFV(response, "speakpar_error", "DSR_OK");
     if (err != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_0816aff4);
+        CDispatcher_SendError2Router(dsr->router,
+            "DSR_SetSpeakerParams: Can't create response message error parameter");
         return 1;
     }
     if (CDispatcher_SendGCFStruct2Router(dsr->router, response) != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_0816b038);
+        CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: Can't send response message");
         return 1;
     }
     return 0;

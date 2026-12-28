@@ -22,10 +22,6 @@ int SCL_SetF20(struct SCL *scl, int value) __asm__("FUN_080847ac");
 int MatcherPrepare(struct SPMMatcher *matcher, const char *name, struct SCLFile *file, struct SCL **scl,
                    int section) __asm__("FUN_08078f34");
 
-extern char s_08148ed0[], s_08148ef8[], s_08148f20[], s_08148f50[], s_08148f7c[], s_08148fa8[], s_08148fd0[],
-    s_08149000[], s_08149030[], s_08149064[], s_0814909c[], s_081490d0[], s_08149108[], s_08149144[], s_0814917c[],
-    s_081491b4[];
-
 int MatcherPrepare(struct SPMMatcher *matcher, const char *name, struct SCLFile *file, struct SCL **scl, int section)
 {
     int ret = 1;
@@ -46,7 +42,7 @@ int MatcherPrepare(struct SPMMatcher *matcher, const char *name, struct SCLFile 
         matcher->state = 3;
         matcher->error = 3;
     } else if (SCLFile_GetData(file, &data, &size, section) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08148ed0);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SCLGetContent() failed");
         matcher->state = 4;
         matcher->error = 6;
         ret = 0;
@@ -56,35 +52,35 @@ int MatcherPrepare(struct SPMMatcher *matcher, const char *name, struct SCLFile 
         internStarRec_PAL_free(data);
         data = 0;
     } else if (SCLFile_GetTitle(file, &title, section) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08148ef8);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SCLGetSMLName() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
         data = 0;
         ret = 0;
     } else if (SCLFile_GetHeaderInfo(file, &separator, &language, &encoding, &country, section) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08148f20);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SCLGetSMLHeaderInfo() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
         data = 0;
         ret = 0;
     } else if (SCLFile_GetMaxLength(file, &maxLength, section) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08148f50);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SCLGetMaxStrLen() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
         data = 0;
         ret = 0;
     } else if (SCLFile_GetCollation(file, &column, section) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08148f7c);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SCLGetConvertCol() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
         data = 0;
         ret = 0;
     } else if (SCLFile_GetDBIDSize(file, &dbidSize, section) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08148fa8);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SCLGetDBIDSize() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
@@ -98,7 +94,7 @@ int MatcherPrepare(struct SPMMatcher *matcher, const char *name, struct SCLFile 
                     data = 0;
                 }
             } else if (SCL_Create(scl, name) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08148fd0);
+                CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SPMSCLBuffElemCreate() failed");
                 matcher->state = 4;
                 matcher->error = 6;
                 internStarRec_PAL_free(data);
@@ -108,51 +104,59 @@ int MatcherPrepare(struct SPMMatcher *matcher, const char *name, struct SCLFile 
             if (ret == 1 && scl != 0) {
                 if (*scl != 0) {
             if (SCL_SetData(*scl, data, size) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08149000);
+                CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SPMSCLBuffElemAddSCL() failed");
                 matcher->state = 4;
                 matcher->error = 6;
                 internStarRec_PAL_free(data);
                 data = 0;
                 ret = 0;
             } else if (SCL_SetF20(*scl, dbidSize) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08149030);
+                CDispatcher_SendError2Router(matcher->cdispatcher,
+                    "MatcherPrepare: SPMSCLBuffElemAddDBIDSize() failed");
                 matcher->state = 4;
                 matcher->error = 6;
                 internStarRec_PAL_free(data);
                 data = 0;
                 ret = 0;
             } else if (SCL_SetConvertColumn(*scl, column) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08149064);
+                CDispatcher_SendError2Router(matcher->cdispatcher,
+                    "MatcherPrepare: SPMSCLBuffElemAddConvertColumn() failed");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;
             } else if (SCL_SetF32(*scl, maxLength) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_0814909c);
+                CDispatcher_SendError2Router(matcher->cdispatcher,
+                    "MatcherPrepare: SPMSCLBuffElemAddMaxStrLen() failed");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;
             } else if (SCL_SetTitle(*scl, title) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_081490d0);
+                CDispatcher_SendError2Router(matcher->cdispatcher,
+                    "MatcherPrepare: SPMSCLBuffElemAddSMLFileName() failed");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;
             } else if (SCL_SetLanguage(*scl, language) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08149108);
+                CDispatcher_SendError2Router(matcher->cdispatcher,
+                    "MatcherPrepare: SPMSCLBuffElemAddSMLFileEncoding() failed");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;
             } else if (SCL_SetEncoding(*scl, encoding) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08149144);
+                CDispatcher_SendError2Router(matcher->cdispatcher,
+                    "MatcherPrepare: SPMSCLBuffElemAddSMLLanguage() failed");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;
             } else if (SCL_SetSeparator(*scl, separator) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_0814917c);
+                CDispatcher_SendError2Router(matcher->cdispatcher,
+                    "MatcherPrepare: SPMSCLBuffElemAddSMLSeparator() failed");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;
             } else if (SCL_SetCountry(*scl, country) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_081491b4);
+                CDispatcher_SendError2Router(matcher->cdispatcher,
+                    "MatcherPrepare: SPMSCLBuffElemAddSMLCountry() failed");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;

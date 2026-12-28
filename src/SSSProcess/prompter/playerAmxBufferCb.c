@@ -3,8 +3,6 @@
 
 int StarRec_LL_removeFirst(void *l);
 
-extern char s_08135be4[], s_08135c34[], s_08135c84[], s_08135cd4[], s_08135d24[], s_08135d74[], s_08135dc8[];
-
 static inline void playerCompareNumPacketDecodedMarkerLL(unsigned int numPackets, struct PromptInst *inst)
 {
     struct PromptMarker *marker = 0;
@@ -12,28 +10,35 @@ static inline void playerCompareNumPacketDecodedMarkerLL(unsigned int numPackets
 
     if (inst->markers != 0 && inst->markerDelayMutex != 0) {
         if (StarRec_PAL_MutexWait(inst->markerDelayMutex) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08135be4);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerCompareNumPacketDecodedMarkerLL(), StarRec_PAL_MutexWait() failed");
         }
         if (StarRec_LL_isEmpty(inst->markers, &empty) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08135c34);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerCompareNumPacketDecodedMarkerLL(), StarRec_LL_isEmpty() failed");
         } else if (empty != 1) {
             if (StarRec_LL_getFirst(inst->markers, &marker) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08135c84);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerCompareNumPacketDecodedMarkerLL(), StarRec_LL_getFirst() failed");
             } else if (marker == 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08135cd4);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerCompareNumPacketDecodedMarkerLL(), linked list element invalid");
             } else if (marker->numPackets == numPackets) {
                 if (playerSendMarkerEvent(inst, &marker->gcf) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08135d24);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerCompareNumPacketDecodedMarkerLL(), playerSendMarkerEvent() failed");
                 }
                 internStarRec_PAL_free(marker);
                 marker = 0;
                 if (StarRec_LL_removeFirst(inst->markers) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08135d74);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerCompareNumPacketDecodedMarkerLL(), StarRec_LL_removeFirst() failed");
                 }
             }
         }
         if (StarRec_PAL_MutexSignal(inst->markerDelayMutex) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08135dc8);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerCompareNumPacketDecodedMarkerLL(), StarRec_PAL_MutexSignal() failed");
         }
     }
 }

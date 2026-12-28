@@ -28,7 +28,7 @@ struct Lexicon {
     int entryCount;
 };
 
-extern void *Lex_log __asm__("d_0817fe24");
+extern void *Lex_log;
 
 void LexiconEntry_Free(struct LexiconEntry *entry) __asm__("FUN_08112d44");
 int Lexicon_Free(struct Lexicon **handle) __asm__("FUN_08107d98");

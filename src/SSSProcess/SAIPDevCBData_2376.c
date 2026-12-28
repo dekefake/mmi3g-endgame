@@ -1,14 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int FUN_08048168();
+int internStarRec_PAL_calloc();
 
 int SAIPDevCBData_2376(int a0) __asm__("FUN_08100cbc");
 
 int SAIPDevCBData_2376(int a0)
 {
     int t1, t2;
-    t1 = FUN_08048168(1, 68);
+    t1 = internStarRec_PAL_calloc(1, 68);
     if ((t1 == 0)) {
         t2 = 0;
         goto L2;

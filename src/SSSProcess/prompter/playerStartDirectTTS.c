@@ -3,8 +3,6 @@
 
 int playerStartDirectTTS(struct PromptInst *inst, char *text) __asm__("FUN_08063464");
 
-extern char s_0813392c[], s_0813398c[], s_081339d8[], s_08133a20[], s_08133a6c[];
-
 int playerStartDirectTTS(struct PromptInst *inst, char *text)
 {
     int ret = 0;
@@ -12,26 +10,32 @@ int playerStartDirectTTS(struct PromptInst *inst, char *text)
     if (inst == 0 || inst->cdispatcher == 0) {
         ret = 1;
     } else if (inst->shutdownMutex == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0813392c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt_PlayTTS: playerStartDirectTTS(), invalid parameter pPromptInstHdl->pPromptShutdownMutex");
         ret = 1;
     } else if (text == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0813398c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt_PlayTTS: playerStartDirectTTS() invalid parameter play_tts_string.");
     } else {
         if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081339d8);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt_PlayTTS: playerStartDirectTTS(), StarRec_PAL_MutexWait() failed");
         }
         if (inst->shutdownRunning != 1 && inst->f252 != 1 && inst->aborted != 1) {
             if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08133a20);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt_PlayTTS: playerStartDirectTTS(), StarRec_PAL_MutexSignal() failed");
             }
             ret = playerPlayTTS(text, inst);
             if (ret != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08133a6c);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt_PlayTTS: playerStartDirectTTS(), playerPlayTTS() failed");
             }
         } else {
             if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08133a20);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt_PlayTTS: playerStartDirectTTS(), StarRec_PAL_MutexSignal() failed");
             }
         }
     }

@@ -31,17 +31,6 @@ int DsrF_GetPrompt(void *handle, int *numSamples, short **samples) __asm__("FUN_
 void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, int reason) __asm__("FUN_0806d184");
 int DSR_GetPrompt(void *data, struct GCFStruct *msg) __asm__("FUN_0806c51c");
 
-extern char s_08136290[], s_08136344[], s_081364d4[], s_081364dc[], s_08136af8[], s_08136b04[], s_08136b14[],
-    s_08138cc8[], s_08139784[], s_0813b324[], s_0813b380[], s_0813db84[], s_0813dbb0[], s_0813dbdc[], s_0813dc00[],
-    s_0813dc2c[], s_0813dc5c[], s_0813dc94[], s_0813dcec[], s_0813dd34[], s_0813dd78[], s_0813ddc0[], s_0813de04[],
-    s_0813de54[], s_0813de9c[], s_0813dee0[], s_0813df20[], s_0813df4c[], s_0813dfb4[], s_0813dfe4[], s_0813e014[],
-    s_0813e02c[], s_0813e030[], s_0813e070[], s_0813e098[], s_0813e0d8[], s_0813e110[], s_0813e14c[], s_0813e170[],
-    s_0813e1b8[], s_0813e1f0[], s_0813e260[], s_0813e2b8[], s_0813e30c[], s_0813e348[], s_0813e380[], s_0813e3a0[],
-    s_0813e3e0[], s_0813e408[], s_0813e454[], s_0813e48c[], s_0813e4cc[], s_0813e4f8[], s_0813e538[], s_0813e560[],
-    s_0813e5a4[], s_0813e5d0[], s_0813e614[], s_0813e644[], s_0813e67c[], s_0813e6a0[], s_0813e6f4[], s_0813e748[],
-    s_0813e7a4[], s_0813e7f0[], s_0813e83c[], s_0813e88c[], s_0813e8e0[], s_0813e930[], s_0813e980[], s_0813e9d0[],
-    s_0813ea0c[], s_0813ea48[], s_0813ea6c[], s_0813eab4[], s_0813ead0[], s_0813eae0[], s_0813eb20[], s_0813eb4c[];
-
 static inline int GetBaseName(const char *name, char **base)
 {
     int ret = 1;
@@ -114,11 +103,11 @@ static inline int GetVEPromptFilename(struct SSDsrEnroll *enroll, char **filenam
                     ret = 0;
                 else if (StarRec_PAL_strcpy(*filename, base) == 0)
                     ret = 0;
-                else if (StarRec_PAL_strcat(*filename, s_0813e02c) == 0)
+                else if (StarRec_PAL_strcat(*filename, "_") == 0)
                     ret = 0;
                 else if (StarRec_PAL_strcat(*filename, num) == 0)
                     ret = 0;
-                else if (StarRec_PAL_strcat(*filename, s_08136290) == 0)
+                else if (StarRec_PAL_strcat(*filename, ".") == 0)
                     ret = 0;
                 else if (StarRec_PAL_strcat(*filename, enroll->extension) == 0)
                     ret = 0;
@@ -147,33 +136,42 @@ static inline int SSDsrEnroll_StartEncode(struct SSDsrEnroll *enroll, void *src,
     if (enroll->cdispatcher == 0)
         ret = 1;
     else if (enroll->source == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e6a0);
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_GetPrompt: SSDsrEnroll_StartEncode(), invalid parameter ssEnroll->pEncoderMgr !");
         ret = 1;
     } else if (enroll->extension == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e6f4);
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_GetPrompt: SSDsrEnroll_StartEncode(), invalid parameter ssEnroll->VEEncoder !");
         ret = 1;
     } else if (enroll->sema == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e748);
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_GetPrompt: SSDsrEnroll_StartEncode(), invalid parameter ssEnroll->pAbortEncodingSema !");
         ret = 1;
     } else if (src == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e7a4);
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_GetPrompt: SSDsrEnroll_StartEncode(), invalid parameter pSrcIoHandle !");
         ret = 1;
     } else if (dest == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e7f0);
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_GetPrompt: SSDsrEnroll_StartEncode(), invalid parameter pDestIoHandle !");
         ret = 1;
     } else {
         if (StarRec_EncoderMgr_Prepare(enroll->source, enroll->extension, dest, SSDsrEnroll_VEPromptEncodedCb,
                                        enroll) != 0) {
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e83c);
+            CDispatcher_SendError2Router(enroll->cdispatcher,
+                "DSR_GetPrompt: SSDsrEnroll_StartEncode(), StarRec_EncoderMgr_Prepare() failed !");
             ret = 1;
         } else if (StarRec_EncoderMgr_WriteHeader(enroll->source, enroll->extension) != 0) {
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e88c);
+            CDispatcher_SendError2Router(enroll->cdispatcher,
+                "DSR_GetPrompt: SSDsrEnroll_StartEncode(), StarRec_EncoderMgr_WriteHeader() failed !");
             ret = 1;
         } else if (StarRec_EncoderMgr_Encode(enroll->source, enroll->extension, src) != 0) {
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e8e0);
+            CDispatcher_SendError2Router(enroll->cdispatcher,
+                "DSR_GetPrompt: SSDsrEnroll_StartEncode(), StarRec_EncoderMgr_Encode() failed !");
             ret = 1;
         } else if (StarRec_EncoderMgr_Finish(enroll->source, enroll->extension) != 0) {
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e930);
+            CDispatcher_SendError2Router(enroll->cdispatcher,
+                "DSR_GetPrompt: SSDsrEnroll_StartEncode(), StarRec_EncoderMgr_Finish() failed !");
             ret = 1;
         }
         if (ret != 0) {
@@ -193,7 +191,7 @@ static inline const char *GetPrompt(struct SSDsrEnroll *enroll, const char *prom
     char *path = 0;
     const char *dest = 0;
     const char *rule = 0;
-    const char *text = s_081364d4;
+    const char *text = "DSR_OK";
     short *samples = 0;
     short *buf = 0;
     int numSamples = 0;
@@ -205,137 +203,181 @@ static inline const char *GetPrompt(struct SSDsrEnroll *enroll, const char *prom
     int res;
 
     if (enroll->cdispatcher == 0)
-        text = s_081364dc;
+        text = "DSR_ERROR";
     else if (prompt == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813dc5c);
-        text = s_081364dc;
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: GetPrompt(), invalid parameter prompt !");
+        text = "DSR_ERROR";
     } else if (enroll->patternList == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813dc94);
-        text = s_081364dc;
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_GetPrompt: GetPrompt(), invalid parameter ssEnroll->verulepatternlistCompHandle !");
+        text = "DSR_ERROR";
     } else if (enroll->source == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813dcec);
-        text = s_081364dc;
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_GetPrompt: GetPrompt(), invalid parameter ssEnroll->pEncoderMgr !");
+        text = "DSR_ERROR";
     } else if (enroll->extension == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813dd34);
-        text = s_081364dc;
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_GetPrompt: GetPrompt(), invalid parameter ssEnroll->VEEncoder !");
+        text = "DSR_ERROR";
     } else if (enroll->dsr == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813dd78);
-        text = s_081364dc;
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_GetPrompt: GetPrompt(), invalid parameter ssEnroll->recognizer !");
+        text = "DSR_ERROR";
     } else if (enroll->enrollRule == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813ddc0);
-        text = s_081364dc;
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_GetPrompt: GetPrompt(), invalid parameter ssEnroll->rulename !");
+        text = "DSR_ERROR";
     } else if (enroll->sema == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813de04);
-        text = s_081364dc;
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_GetPrompt: GetPrompt(), invalid parameter ssEnroll->pAbortEncodingSema !");
+        text = "DSR_ERROR";
     } else if (enroll->f40 < 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813de54);
-        text = s_081364dc;
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_GetPrompt: GetPrompt(), invalid parameter ssEnroll->pattern_nr !");
+        text = "DSR_ERROR";
     } else {
         if (StarRec_PAL_MutexWait(enroll->mutex) != 0)
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813de9c);
+            CDispatcher_SendError2Router(enroll->cdispatcher,
+                "DSR_GetPrompt: GetPrompt(), WaitMutex() pLockEncodingMutex failed !");
         if (enroll->number >= 0) {
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813dee0);
-            text = s_081364dc;
-            if (SSDsr_SetErrorMsg(enroll->dsr, s_0813df20, 0) != 1)
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
-        } else if (StarRec_PAL_strcmp(prompt, s_08139784) == 0) {
+            CDispatcher_SendError2Router(enroll->cdispatcher,
+                "DSR_GetPrompt: GetPrompt(), Encoding VE prompt is running yet !");
+            text = "DSR_ERROR";
+            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Encoding VE prompt is running yet", 0) != 1)
+                CDispatcher_SendError2Router(enroll->cdispatcher,
+                    "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
+        } else if (StarRec_PAL_strcmp(prompt, "") == 0) {
             if (SSVERulePatternList_SetIncompleteEncodedVEPrompt(enroll->patternList, 0, 0) != 0) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813df4c);
-                text = s_081364dc;
-                if (SSDsr_SetErrorMsg(enroll->dsr, s_0813dfb4, 0) != 1)
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                CDispatcher_SendError2Router(enroll->cdispatcher,
+                    "DSR_GetPrompt: GetPrompt(), SSVERulePatternList_SetIncompleteEncodedVEPrompt() StarRec_NULL "
+                    "failed !");
+                text = "DSR_ERROR";
+                if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Access to VE prompt is memory is locked", 0) != 1)
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
             } else {
                 rule = playerIsTep(enroll->enrollRule);
                 if (rule == 0) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813dfe4);
-                    text = s_081364dc;
-                    if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e014, 0) != 1)
-                        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                    CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: GetPrompt(), No VE rule set !");
+                    text = "DSR_ERROR";
+                    if (SSDsr_SetErrorMsg(enroll->dsr, "Error: No VE rule set", 0) != 1)
+                        CDispatcher_SendError2Router(enroll->cdispatcher,
+                            "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                 } else if (GetVEPromptFilename(enroll, &filename) != 1) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e030);
-                    text = s_081364dc;
-                    if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e070, 0) != 1)
-                        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), unable to get VE prompt filename !");
+                    text = "DSR_ERROR";
+                    if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Unable to get VE prompt filename", 0) != 1)
+                        CDispatcher_SendError2Router(enroll->cdispatcher,
+                            "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                 } else {
-                    if (SS_GetCatFilePath(enroll->cdispatcher, s_08136af8, s_08136b04, rule, filename, &path) != 1) {
-                        if (SS_GetFilePath(enroll->cdispatcher, s_08136af8, filename, &path) != 1) {
+                    if (SS_GetCatFilePath(enroll->cdispatcher, "ve_dirname", "ve_cat_dirnames", rule, filename,
+                        &path) != 1) {
+                        if (SS_GetFilePath(enroll->cdispatcher, "ve_dirname", filename, &path) != 1) {
                             if (path != 0) {
                                 SS_FreePath(path);
                                 path = 0;
                             }
-                            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e098);
-                            text = s_081364dc;
-                            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136b14, 0) != 1)
-                                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                            CDispatcher_SendError2Router(enroll->cdispatcher,
+                                "DSR_GetPrompt: GetPrompt(), Unable to get full VE filepath !");
+                            text = "DSR_ERROR";
+                            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Unable to get full VE filepath", 0) != 1)
+                                CDispatcher_SendError2Router(enroll->cdispatcher,
+                                    "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                         }
                     }
                     dest = filename;
                 }
             }
         } else {
-            if (SS_GetFilePath(enroll->cdispatcher, s_0813b380, prompt, &path) != 1) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e110);
-                text = s_081364dc;
-                if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e14c, 0) != 1)
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+            if (SS_GetFilePath(enroll->cdispatcher, "veprompt_dirname", prompt, &path) != 1) {
+                CDispatcher_SendError2Router(enroll->cdispatcher,
+                    "DSR_GetPrompt: GetPrompt(), Unable to get VE prompt path !");
+                text = "DSR_ERROR";
+                if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Unable to get VE prompt path", 0) != 1)
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
             } else
                 dest = prompt;
         }
         if (enroll->number > 0)
             enroll->f92[2] = 0;
-        if (StarRec_PAL_strcmp(text, s_081364dc) != 0) {
+        if (StarRec_PAL_strcmp(text, "DSR_ERROR") != 0) {
             if (path == 0) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e170);
-                text = s_081364dc;
-                if (SSDsr_SetErrorMsg(enroll->dsr, s_08138cc8, 0) != 1)
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                CDispatcher_SendError2Router(enroll->cdispatcher,
+                    "DSR_GetPrompt: GetPrompt(), Passed file name or internal path invalid !");
+                text = "DSR_ERROR";
+                if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Passed file name or internal path invalid", 0) != 1)
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
             } else if (DsrF_GetPrompt(SSDsr_GetF12(enroll->dsr), &numSamples, &samples) != 0) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e1b8);
-                text = s_081364dc;
-                if (SSDsr_SetErrorMsg(enroll->dsr, s_08136344, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                CDispatcher_SendError2Router(enroll->cdispatcher,
+                    "DSR_GetPrompt: GetPrompt(), DsrF_GetPrompt() failed !");
+                text = "DSR_ERROR";
+                if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
             } else if (numSamples <= 0) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e1f0);
-                text = s_081364dc;
-                if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e260, 0) != 1)
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                CDispatcher_SendError2Router(enroll->cdispatcher,
+                    "DSR_GetPrompt: GetPrompt(), Invalid number of samples of VE prompt PCM trainings data available "
+                    "in the DSR !");
+                text = "DSR_ERROR";
+                if (SSDsr_SetErrorMsg(enroll->dsr,
+                    "Error: Invalid number of samples of VE prompt PCM trainings data available in the DSR", 0) != 1)
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
             } else if (samples == 0) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e2b8);
-                text = s_081364dc;
-                if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e30c, 0) != 1)
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                CDispatcher_SendError2Router(enroll->cdispatcher,
+                    "DSR_GetPrompt: GetPrompt(), No VE prompt PCM trainings data available in the DSR !");
+                text = "DSR_ERROR";
+                if (SSDsr_SetErrorMsg(enroll->dsr, "Error: No VE prompt PCM trainings data available in the DSR",
+                    0) != 1)
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
             } else {
                 buf = internStarRec_PAL_malloc(numSamples * 2);
                 if (buf == 0) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e348);
-                    text = s_081364dc;
-                    if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e380, 0) != 1)
-                        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), Can not allocate memory !");
+                    text = "DSR_ERROR";
+                    if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Can not allocate memory", 0) != 1)
+                        CDispatcher_SendError2Router(enroll->cdispatcher,
+                            "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                 } else if (StarRec_PAL_memcpy(buf, samples, numSamples * 2) == 0) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e3a0);
-                    text = s_081364dc;
-                    if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e3e0, 0) != 1)
-                        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), Copy DSR VE prompt data failed !");
+                    text = "DSR_ERROR";
+                    if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Copy DSR VE prompt data failed", 0) != 1)
+                        CDispatcher_SendError2Router(enroll->cdispatcher,
+                            "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                 } else if (StarRec_IoMemInit(&data, buf, numSamples * 2, numSamples * 2, 0, 2) != 0) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e408);
-                    text = s_081364dc;
-                    if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e454, 0) != 1)
-                        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), Initialization of the memory to encode failed !");
+                    text = "DSR_ERROR";
+                    if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Initialization of the memory to encode failed", 0) != 1)
+                        CDispatcher_SendError2Router(enroll->cdispatcher,
+                            "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                 } else if (StarRec_IoMemInit(&io, buf, numSamples * 2, numSamples * 2, 0, 2) != 0) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e408);
-                    text = s_081364dc;
-                    if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e454, 0) != 1)
-                        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), Initialization of the memory to encode failed !");
+                    text = "DSR_ERROR";
+                    if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Initialization of the memory to encode failed", 0) != 1)
+                        CDispatcher_SendError2Router(enroll->cdispatcher,
+                            "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                 } else if (StarRec_IoFileCRCInit(&file, path, 3, 2) != 0) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e48c);
-                    text = s_081364dc;
-                    if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e4cc, 0) != 1)
-                        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), Open the file to encode to failed !");
+                    text = "DSR_ERROR";
+                    if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Open the file to encode to failed", 0) != 1)
+                        CDispatcher_SendError2Router(enroll->cdispatcher,
+                            "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                 } else if (dest == 0) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e4f8);
-                    text = s_081364dc;
-                    if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e538, 0) != 1)
-                        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "DSR_GetPrompt: GetPrompt(), No filename found for VE prompt !");
+                    text = "DSR_ERROR";
+                    if (SSDsr_SetErrorMsg(enroll->dsr, "Error: No filename found for VE prompt", 0) != 1)
+                        CDispatcher_SendError2Router(enroll->cdispatcher,
+                            "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                 } else {
                     len = StarRec_PAL_strlen(dest);
                     i = len - 1;
@@ -345,44 +387,58 @@ static inline const char *GetPrompt(struct SSDsrEnroll *enroll, const char *prom
                     n = len - ext;
                     base = internStarRec_PAL_calloc(n + 1, 1);
                     if (base == 0) {
-                        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e348);
-                        text = s_081364dc;
-                        if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e380, 0) != 1)
-                            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                        CDispatcher_SendError2Router(enroll->cdispatcher,
+                            "DSR_GetPrompt: GetPrompt(), Can not allocate memory !");
+                        text = "DSR_ERROR";
+                        if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Can not allocate memory", 0) != 1)
+                            CDispatcher_SendError2Router(enroll->cdispatcher,
+                                "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                     } else if (StarRec_PAL_strncpy(base, dest, n) == 0) {
-                        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e560);
-                        text = s_081364dc;
-                        if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e5a4, 0) != 1)
-                            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                        CDispatcher_SendError2Router(enroll->cdispatcher,
+                            "DSR_GetPrompt: GetPrompt(), Copy the VE prompt filename failed !");
+                        text = "DSR_ERROR";
+                        if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Copy the VE prompt filename failed", 0) != 1)
+                            CDispatcher_SendError2Router(enroll->cdispatcher,
+                                "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                     } else {
                         enroll->rulename = internStarRec_PAL_malloc(StarRec_PAL_strlen(enroll->enrollRule) + 1);
                         if (enroll->rulename == 0) {
-                            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e5d0);
-                            text = s_081364dc;
-                            if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e614, 0) != 1)
-                                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                            CDispatcher_SendError2Router(enroll->cdispatcher,
+                                "DSR_GetPrompt: GetPrompt(), Can not allocate memory for rule name!");
+                            text = "DSR_ERROR";
+                            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Can not allocate memory for rule name", 0) != 1)
+                                CDispatcher_SendError2Router(enroll->cdispatcher,
+                                    "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                         } else if (StarRec_PAL_strcpy(enroll->rulename, enroll->enrollRule) == 0) {
-                            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e644);
-                            text = s_081364dc;
-                            if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e67c, 0) != 1)
-                                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                            CDispatcher_SendError2Router(enroll->cdispatcher,
+                                "DSR_GetPrompt: GetPrompt(), Copy the rule name failed !");
+                            text = "DSR_ERROR";
+                            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Copy the rule name failed", 0) != 1)
+                                CDispatcher_SendError2Router(enroll->cdispatcher,
+                                    "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                         } else if (SSDsrEnroll_StartEncode(enroll, io, file) != 0) {
-                            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e980);
-                            text = s_081364dc;
-                            if (SSDsr_SetErrorMsg(enroll->dsr, s_0813e9d0, 0) != 1)
-                                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                            CDispatcher_SendError2Router(enroll->cdispatcher,
+                                "DSR_GetPrompt: GetPrompt(), Start encoding the VE prompt training data failed !");
+                            text = "DSR_ERROR";
+                            if (SSDsr_SetErrorMsg(enroll->dsr,
+                                "Error: Start encoding the VE prompt training data failed", 0) != 1)
+                                CDispatcher_SendError2Router(enroll->cdispatcher,
+                                    "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                         } else if (SSVERulePatternList_SetIncompleteEncodedVEPrompt(enroll->patternList, base,
                                                                                     &data) != 0) {
-                            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813ea0c);
-                            text = s_081364dc;
-                            if (SSDsr_SetErrorMsg(enroll->dsr, s_0813ea48, 0) != 1)
-                                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813e0d8);
+                            CDispatcher_SendError2Router(enroll->cdispatcher,
+                                "DSR_GetPrompt: GetPrompt(), Can not set VE prompt data !");
+                            text = "DSR_ERROR";
+                            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Can not set VE prompt data", 0) != 1)
+                                CDispatcher_SendError2Router(enroll->cdispatcher,
+                                    "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
                             if (StarRec_EncoderMgr_Abort(enroll->source, enroll->extension) == 0)
                                 StarRec_PAL_SemaWait(enroll->sema);
                         } else {
                             enroll->number = enroll->f40;
                             if (StarRec_PAL_MutexSignal(enroll->mutex) != 0)
-                                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813ea6c);
+                                CDispatcher_SendError2Router(enroll->cdispatcher,
+                                    "DSR_GetPrompt: GetPrompt(), SignalMutex() pLockEncodingMutex failed !");
                         }
                     }
                     if (base != 0)
@@ -390,9 +446,10 @@ static inline const char *GetPrompt(struct SSDsrEnroll *enroll, const char *prom
                 }
             }
         }
-        if (StarRec_PAL_strcmp(text, s_081364dc) == 0) {
+        if (StarRec_PAL_strcmp(text, "DSR_ERROR") == 0) {
             if (StarRec_PAL_MutexSignal(enroll->mutex) != 0)
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813ea6c);
+                CDispatcher_SendError2Router(enroll->cdispatcher,
+                    "DSR_GetPrompt: GetPrompt(), SignalMutex() pLockEncodingMutex failed !");
             if (data != 0)
                 StarRec_IoMemClose(&data);
             if (io != 0)
@@ -412,7 +469,7 @@ static inline const char *GetPrompt(struct SSDsrEnroll *enroll, const char *prom
                 SS_FreePath(path);
                 path = 0;
             }
-        } else if (StarRec_PAL_strcmp(prompt, s_08139784) == 0 && enroll->f92[3] != 1) {
+        } else if (StarRec_PAL_strcmp(prompt, "") == 0 && enroll->f92[3] != 1) {
             if (path != 0) {
                 SS_FreePath(path);
                 path = 0;
@@ -441,11 +498,11 @@ int DSR_GetPrompt(void *data, struct GCFStruct *msg)
         return 1;
     enroll = data;
     if (msg == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813db84);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: Passed parameter msg invalid");
         return 1;
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1)
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813dbb0);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: SSDsr_SetErrorMsg() failed");
     if (msg->type == 3) {
         StarRec_PAL_MutexWait(enroll->mutex);
         if (enroll->number >= 0 && enroll->source != 0 && enroll->extension != 0 && enroll->f64 != 0) {
@@ -456,43 +513,44 @@ int DSR_GetPrompt(void *data, struct GCFStruct *msg)
         return 0;
     }
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813dbdc);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: Invalid message type");
         return 1;
     }
     if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813dc00);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: Can't create response header");
         return 1;
     }
-    if (GCFStruct_GetString(msg, s_0813b324, &prompt) != 0) {
+    if (GCFStruct_GetString(msg, "prompt", &prompt) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813dc2c);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: Unable to get parameter prompt");
         return 1;
     }
     text = GetPrompt(enroll, prompt);
     if (text == 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813eab4);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: Fatal Error");
         return 1;
     }
-    if (StarRec_PAL_strcmp(prompt, s_08139784) == 0 && enroll->f92[3] != 1)
+    if (StarRec_PAL_strcmp(prompt, "") == 0 && enroll->f92[3] != 1)
         send = 1;
-    else if (StarRec_PAL_strcmp(text, s_081364dc) == 0)
+    else if (StarRec_PAL_strcmp(text, "DSR_ERROR") == 0)
         send = 1;
     if (send == 1) {
-        if (GCFStruct_AppendIdentFV(resp, s_0813ead0, text) != 0) {
+        if (GCFStruct_AppendIdentFV(resp, "getprompt_error", text) != 0) {
             GCFStruct_FreeGCFStruct(resp);
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813eae0);
+            CDispatcher_SendError2Router(enroll->cdispatcher,
+                "DSR_GetPrompt: Can't create response message error parameter");
             return 1;
         }
         if (CDispatcher_SendGCFStruct2Router(enroll->cdispatcher, resp) != 0) {
             GCFStruct_FreeGCFStruct(resp);
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813eb20);
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: Can't send response message");
             return 1;
         }
     } else {
         if (enroll->f64 != 0) {
             GCFStruct_FreeGCFStruct(resp);
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813eb4c);
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: Internal response message set yet");
             return 1;
         }
         enroll->f64 = resp;

@@ -6,8 +6,6 @@ struct ConfigName {
     int length;
 };
 
-extern char s_081650fc[], s_081651ac[], s_081651ec[], s_081651f4[], s_081651f8[];
-
 int ConfigMgr_GetPrefixElem(void *mgr, int elem, const char **text, unsigned int *size);
 int SttsConfig_FindBinFile(struct SttsConfig *config, int *found) __asm__("FUN_080df7a4");
 
@@ -33,13 +31,13 @@ int SttsConfig_FindVoice(struct SttsConfig *config, void *voice, int size, const
     out = names;
     while (ret == 0 && (err = ConfigMgr_GetPrefixElem(config->mgr, elem, &text, &textSize)) == 0) {
         elem++;
-        if (StarRec_PAL_strncmp(s_081651ec, text, 5) != 0)
+        if (StarRec_PAL_strncmp("STTS_", text, 5) != 0)
             continue;
         if (dynstring_reset(config->voice) != 0 || dynstring_nappend(config->voice, text, textSize) != 0) {
             ret = 1;
             continue;
         }
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, s_081650fc, &value, &length);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "license_dir", &value, &length);
         if (err == 0)
             continue;
         if (err != 9) {
@@ -48,7 +46,7 @@ int SttsConfig_FindVoice(struct SttsConfig *config, void *voice, int size, const
         }
         count++;
         if (*language != 0) {
-            err = ConfigMgr_GetValueString(config->mgr, config->voice->name, s_081651ac, &value, &length);
+            err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "Lang", &value, &length);
             if (err == 0) {
                 if (StarRec_PAL_strncmp(language, value, length) != 0 || length != StarRec_PAL_strlen(language))
                     continue;
@@ -61,7 +59,7 @@ int SttsConfig_FindVoice(struct SttsConfig *config, void *voice, int size, const
         if (ret != 0)
             return ret;
         if (*gender != 0) {
-            err = ConfigMgr_GetValueString(config->mgr, config->voice->name, s_081651f8, &voiceGender, &length);
+            err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "Gender", &voiceGender, &length);
             if (err == 0) {
                 if (StarRec_PAL_strncmp(gender, voiceGender, length) != 0 || length != StarRec_PAL_strlen(gender))
                     continue;
@@ -84,7 +82,7 @@ int SttsConfig_FindVoice(struct SttsConfig *config, void *voice, int size, const
             if (out > names + size - ((struct ConfigName *)config->voice)->length + 5)
                 ret = 1;
             else
-                out += StarRec_PAL_sprintf(out, s_081651f4, config->voice->name + 5);
+                out += StarRec_PAL_sprintf(out, "%s ", config->voice->name + 5);
         }
     }
     if (ret != 0)

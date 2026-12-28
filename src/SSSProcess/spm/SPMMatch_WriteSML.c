@@ -2,8 +2,6 @@
 #include "match.h"
 #include "result.h"
 
-extern char s_081498dc[], s_081498e4[], s_081498f0[], s_08149900[], s_08149904[], s_08149908[];
-
 int StarRec_IoFileCRCInit(void **file, const char *name, int mode, int flags);
 int StarRec_IoFileClose(void **file);
 int StarRec_PAL_strcmp(const char *a, const char *b);
@@ -62,13 +60,13 @@ static inline int writeSML(struct SPMMatcher *matcher, const char *file, const c
     } else {
         switch (encoding) {
         case 3:
-            charset = s_081498dc;
+            charset = "UTF-8";
             break;
         case 1:
-            charset = s_081498e4;
+            charset = "ISO_8859-1";
             break;
         case 2:
-            charset = s_081498f0;
+            charset = "ISO-10646-UCS-2";
             break;
         case 0:
             charset = list;
@@ -80,7 +78,7 @@ static inline int writeSML(struct SPMMatcher *matcher, const char *file, const c
     }
     if (ret == 1 && matcher != 0) {
         if (region == 0) {
-            if (StarRecSML_SetHeaderInformation(sml, charset, language, s_08149900) != 0)
+            if (StarRecSML_SetHeaderInformation(sml, charset, language, "") != 0)
                 ret = 6;
         } else {
             if (StarRecSML_Set11HeaderInformation(sml, charset, language, region) != 0)
@@ -182,13 +180,13 @@ static inline int writeMultiSML(struct SPMMatcher *matcher, const char *file, co
     } else {
         switch (encoding) {
         case 3:
-            charset = s_081498dc;
+            charset = "UTF-8";
             break;
         case 1:
-            charset = s_081498e4;
+            charset = "ISO_8859-1";
             break;
         case 2:
-            charset = s_081498f0;
+            charset = "ISO-10646-UCS-2";
             break;
         case 0:
             charset = list;
@@ -200,7 +198,7 @@ static inline int writeMultiSML(struct SPMMatcher *matcher, const char *file, co
     }
     if (ret == 1 && matcher != 0) {
         if (region == 0) {
-            if (StarRecSML_SetHeaderInformation(sml, charset, language, s_08149900) != 0)
+            if (StarRecSML_SetHeaderInformation(sml, charset, language, "") != 0)
                 ret = 6;
         } else {
             if (StarRecSML_Set11HeaderInformation(sml, charset, language, region) != 0)
@@ -219,9 +217,9 @@ static inline int writeMultiSML(struct SPMMatcher *matcher, const char *file, co
                     } else if (StarRecSML_SetColumnDefinition(sml, i + 1, column, type) != 0) {
                         ret = 6;
                     } else {
-                        if (StarRec_PAL_strcmp(column, s_08149904) == 0)
+                        if (StarRec_PAL_strcmp(column, "Pho") == 0)
                             pho = i;
-                        else if (StarRec_PAL_strcmp(column, s_08149908) == 0)
+                        else if (StarRec_PAL_strcmp(column, "Pseudo") == 0)
                             pseudo = i;
                         i++;
                     }

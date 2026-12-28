@@ -9,13 +9,6 @@ int GCFStruct_FreeFV(void *fv);
 int SSDsr_SetVersionListsInRespGCFStruct(struct SSDsr *dsr, void *response, const char *version, const char *info)
     __asm__("FUN_080edc90");
 
-extern char s_0816d554[], s_0816d584[], s_0816d5dc[], s_0816d638[], s_0816d64c[], s_0816d690[], s_0816d708[];
-extern char s_0816d768[], s_0816d7fc[], s_0816d804[], s_0816d86c[], s_0816d918[], s_0816d984[], s_0816da24[];
-extern char s_0816da84[], s_0816db18[], s_0816db78[], s_0816dc0c[], s_0816dc18[], s_0816dc84[], s_0816dd34[];
-extern char s_0816dda8[], s_0816de50[], s_0816deb4[], s_0816df4c[], s_0816dfb4[], s_0816e050[], s_0816e098[];
-extern char s_0816e114[], s_0816e128[], s_0816e16c[], s_0816e1e4[], s_0816e234[], s_0816e2b8[], s_0816e30c[];
-extern char s_0816e394[], s_0816e3dc[];
-
 int SSDsr_SetVersionListsInRespGCFStruct(struct SSDsr *dsr, void *response, const char *version, const char *info)
 {
     void *def = 0;
@@ -30,99 +23,174 @@ int SSDsr_SetVersionListsInRespGCFStruct(struct SSDsr *dsr, void *response, cons
     } else if (dsr->router == 0) {
         ret = 3;
     } else if (response == 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_0816d554, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_0816d584);
-        CDispatcher_SendError2Router(dsr->router, s_0816d5dc);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Passed parameter respGCFStruct invalid.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+        CDispatcher_SendError2Router(dsr->router,
+            "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), invalid parameter respGCFStruct");
         ret = 3;
     } else {
-        if (GCFStruct_InitListFV(&def, s_0816d638) != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_0816d64c, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816d584);
-            CDispatcher_SendError2Router(dsr->router, s_0816d690);
+        if (GCFStruct_InitListFV(&def, "def_version_list") != 0) {
+            if (SSDsr_SetErrorMsg(dsr, "Error: Can not create response message parameter def_version_list.", 0) != 1)
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not create response message parameter "
+                "def_version_list");
             ret = 3;
         } else if (version != 0) {
             if (GCFStruct_InitListFV(&versionList, 0) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816d708, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                CDispatcher_SendError2Router(dsr->router, s_0816d768);
+                if (SSDsr_SetErrorMsg(dsr,
+                    "Error: Can not create response message parameter def_version_list version number string list.",
+                    0) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not create response message "
+                    "parameter def_version_list version number string list");
                 ret = 3;
-            } else if (GCFStruct_AppendStringListFV(versionList, s_0816d7fc) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816d804, s_0816d7fc) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                CDispatcher_SendError2Router(dsr->router, s_0816d86c);
+            } else if (GCFStruct_AppendStringListFV(versionList, "ID_DSR") != 0) {
+                if (SSDsr_SetErrorMsg(dsr,
+                    "Error: Can not append in response message parameter def_version_list version number string list "
+                    "string ", "ID_DSR") != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not append in response message "
+                    "parameter def_version_list version number string list string version id name");
                 ret = 3;
             } else if (GCFStruct_AppendStringListFV(versionList, version) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816d918, version) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                CDispatcher_SendError2Router(dsr->router, s_0816d984);
+                if (SSDsr_SetErrorMsg(dsr,
+                    "Error: Can not append in response message parameter def_version_list version number string list "
+                    "version id ", version) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not append in response message "
+                    "parameter def_version_list version number string list version id");
                 ret = 3;
             } else if (GCFStruct_AppendListFV(def, versionList) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816da24, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                CDispatcher_SendError2Router(dsr->router, s_0816da84);
+                if (SSDsr_SetErrorMsg(dsr,
+                    "Error: Can not append version number string list to response message parameter def_version_list",
+                    0) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not append version number string "
+                    "list to response message parameter def_version_list");
                 ret = 3;
             } else if (info != 0) {
                 if (GCFStruct_InitListFV(&infoList, 0) != 0) {
-                    if (SSDsr_SetErrorMsg(dsr, s_0816db18, 0) != 1)
-                        CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                    CDispatcher_SendError2Router(dsr->router, s_0816db78);
+                    if (SSDsr_SetErrorMsg(dsr,
+                        "Error: Can not create response message parameter def_version_list dsr version info string "
+                        "list.", 0) != 1)
+                        CDispatcher_SendError2Router(dsr->router,
+                            "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not create response message "
+                        "parameter def_version_list dsr version info string list");
                     ret = 3;
-                } else if (GCFStruct_AppendStringListFV(infoList, s_0816dc0c) != 0) {
-                    if (SSDsr_SetErrorMsg(dsr, s_0816dc18, s_0816dc0c) != 1)
-                        CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                    CDispatcher_SendError2Router(dsr->router, s_0816dc84);
+                } else if (GCFStruct_AppendStringListFV(infoList, "ID_DSRREF") != 0) {
+                    if (SSDsr_SetErrorMsg(dsr,
+                        "Error: Can not append in response message parameter def_version_list dsr version info string "
+                        "list string ", "ID_DSRREF") != 1)
+                        CDispatcher_SendError2Router(dsr->router,
+                            "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not append in response message "
+                        "parameter def_version_list dsr version info string list string version id name");
                     ret = 3;
                 } else if (GCFStruct_AppendStringListFV(infoList, info) != 0) {
-                    if (SSDsr_SetErrorMsg(dsr, s_0816dd34, info) != 1)
-                        CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                    CDispatcher_SendError2Router(dsr->router, s_0816dda8);
+                    if (SSDsr_SetErrorMsg(dsr,
+                        "Error: Can not append in response message parameter def_version_list dsr version info string "
+                        "list version string ", info) != 1)
+                        CDispatcher_SendError2Router(dsr->router,
+                            "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not append in response message "
+                        "parameter def_version_list dsr version info string list version string");
                     ret = 3;
                 } else if (GCFStruct_AppendListFV(def, infoList) != 0) {
-                    if (SSDsr_SetErrorMsg(dsr, s_0816de50, 0) != 1)
-                        CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                    CDispatcher_SendError2Router(dsr->router, s_0816deb4);
+                    if (SSDsr_SetErrorMsg(dsr,
+                        "Error: Can not append dsr version info string list to response message parameter "
+                        "def_version_list", 0) != 1)
+                        CDispatcher_SendError2Router(dsr->router,
+                            "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not append dsr version info "
+                        "string list to response message parameter def_version_list");
                     ret = 3;
                 }
             }
         }
         if (ret != 3 && versionList == 0) {
             if (GCFStruct_InitListFV(&versionList, 0) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816d708, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                CDispatcher_SendError2Router(dsr->router, s_0816d768);
+                if (SSDsr_SetErrorMsg(dsr,
+                    "Error: Can not create response message parameter def_version_list version number string list.",
+                    0) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not create response message "
+                    "parameter def_version_list version number string list");
                 ret = 3;
             } else if (GCFStruct_AppendListFV(def, versionList) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816df4c, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                CDispatcher_SendError2Router(dsr->router, s_0816dfb4);
+                if (SSDsr_SetErrorMsg(dsr,
+                    "Error: Can not append empty version number string list to response message parameter "
+                    "def_version_list", 0) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not append empty version number "
+                    "string list to response message parameter def_version_list");
                 ret = 3;
             }
         }
         if (ret != 3) {
             if (GCFStruct_AppendFV(response, def) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816e050, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                CDispatcher_SendError2Router(dsr->router, s_0816e098);
+                if (SSDsr_SetErrorMsg(dsr, "Error: Can not append parameter def_version_list to response message",
+                    0) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not append parameter "
+                    "def_version_list to response message");
                 ret = 3;
-            } else if (GCFStruct_InitListFV(&need, s_0816e114) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816e128, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                CDispatcher_SendError2Router(dsr->router, s_0816e16c);
+            } else if (GCFStruct_InitListFV(&need, "need_version_list") != 0) {
+                if (SSDsr_SetErrorMsg(dsr, "Error: Can not create response message parameter need_version_list.",
+                    0) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not create response message "
+                    "parameter need_version_list");
                 ret = 3;
             } else if (GCFStruct_InitListFV(&needList, 0) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816e1e4, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                CDispatcher_SendError2Router(dsr->router, s_0816e234);
+                if (SSDsr_SetErrorMsg(dsr,
+                    "Error: Can not create response message parameter need_version_list string list.", 0) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not create response message "
+                    "parameter need_version_list string list");
                 ret = 3;
             } else if (GCFStruct_AppendListFV(need, needList) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816e2b8, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                CDispatcher_SendError2Router(dsr->router, s_0816e30c);
+                if (SSDsr_SetErrorMsg(dsr,
+                    "Error: Can not append string list to response message parameter need_version_list", 0) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not append string list to response "
+                    "message parameter need_version_list");
                 ret = 3;
             } else if (GCFStruct_AppendFV(response, need) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816e394, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816d584);
-                CDispatcher_SendError2Router(dsr->router, s_0816e3dc);
+                if (SSDsr_SetErrorMsg(dsr, "Error: Can not append parameter need_version_list to response message",
+                    0) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_SetVersionStrListsInRespGCFStruct(), can not append parameter "
+                    "need_version_list to response message");
                 ret = 3;
             }
         }

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_0816532c[], s_08165330[], s_08165338[], s_0816533c[], s_08165344[], s_08165348[];
-
 struct SvoxEngine {
     int f0;
     int f4;
@@ -25,12 +23,12 @@ static __inline__ int Svox_GetSuffix(const char *name, const char **suffix)
 
     if (name == 0)
         ret = 1;
-    else if (StarRec_PAL_strcmp(name, s_0816532c) == 0)
-        *suffix = s_08165330;
-    else if (StarRec_PAL_strcmp(name, s_08165338) == 0)
-        *suffix = s_0816533c;
-    else if (StarRec_PAL_strcmp(name, s_08165344) == 0)
-        *suffix = s_08165348;
+    else if (StarRec_PAL_strcmp(name, "ans") == 0)
+        *suffix = ".ans";
+    else if (StarRec_PAL_strcmp(name, "wav") == 0)
+        *suffix = ".wav";
+    else if (StarRec_PAL_strcmp(name, "wbd") == 0)
+        *suffix = ".wbd";
     else
         ret = 2;
     return ret;

@@ -29,8 +29,6 @@ struct DsrState {
     int wildcard;
 };
 
-extern char s_0815f158[], s_0815f15c[];
-
 char *StarRec_PAL_strstr(const char *text, const char *part);
 int sseReset(void *data);
 void PreFilter_Reset(void *filter) __asm__("FUN_0810d060");
@@ -65,7 +63,7 @@ int DsrF_ApplyParams(int handle)
             }
             dsr->config->f4636 = 0;
         }
-        if (StarRec_PAL_strstr(dsr->config->f4376, s_0815f158) != 0
+        if (StarRec_PAL_strstr(dsr->config->f4376, "*") != 0
             || (StarRec_PAL_strlen(dsr->config->f3296) != 0
                 && StarRec_PAL_strstr(dsr->config->f4376, dsr->config->f3296) != 0))
             dsr->wildcard = 1;
@@ -73,6 +71,6 @@ int DsrF_ApplyParams(int handle)
             dsr->wildcard = 0;
         return 0;
     }
-    DsrF_ReportParam(handle, error, s_0815f15c);
+    DsrF_ReportParam(handle, error, ": value out of range");
     return 5;
 }

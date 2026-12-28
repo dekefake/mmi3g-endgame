@@ -3,11 +3,6 @@
 
 #include <stdarg.h>
 
-extern char s_0815ea54[], s_0815ea68[], s_0815ea6c[], s_0815f19c[], s_0815f1b4[], s_0815f1d8[], s_0815f1fc[];
-extern char s_0815f20c[], s_0815f220[], s_0815f230[], s_0815f248[], s_0815f268[], s_0815f280[], s_0815f294[];
-extern const char s_0815f2bc[];
-extern char s_0815f3c8[], s_0815f3dc[];
-
 struct Srec {
     int f0[177];
     void *files[3];
@@ -28,12 +23,6 @@ int DsrParam_SetInt(int value, int min, int max, void *dst, unsigned int size, i
 int DsrParam_ParseValues(int handle, unsigned int no, ...) __asm__("FUN_080aa10c");
 int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args) __asm__("FUN_080a9b4c");
 
-static __inline__ void clearText(char *text, int size)
-{
-    text[0] = s_0815f2bc[0];
-    memset(text + 1, 0, size - 1);
-}
-
 int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
     {
     int ret = 0;
@@ -47,13 +36,13 @@ int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
     for (;;) {
         if (type < 0) {
             ret = 5;
-            DsrF_ReportParam(handle, no, s_0815f19c);
+            DsrF_ReportParam(handle, no, "invalid parameter ID");
         } else if (((unsigned int)type >> 29) & 1) {
             ret = 5;
-            DsrF_ReportParam(handle, no, s_0815f1b4);
+            DsrF_ReportParam(handle, no, "tried to set read-only parameter");
         } else if ((type & 255) != 0 && dst == 0) {
             ret = 5;
-            DsrF_ReportParam(handle, no, s_0815f1d8);
+            DsrF_ReportParam(handle, no, "incorrect parameter initialization");
         } else {
             switch (type & 255) {
             case 0:
@@ -67,10 +56,10 @@ int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
                         if (StarRec_PAL_strlen(text) <= 256u)
                             StarRec_PAL_strcpy(dst, text);
                         else
-                            error = s_0815f1fc;
+                            error = "string too long";
                     }
                 } else {
-                    error = s_0815f20c;
+                    error = "passed null-pointer";
                 }
                 if (error != 0) {
                     ret = 5;
@@ -86,9 +75,9 @@ int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
                     int err = Rps_SetText(param, no, text);
 
                     if (err != 0)
-                        error = err == -5 ? s_0815f220 : s_0815f230;
+                        error = err == -5 ? "out of memory" : "unknown parameter error";
                 } else {
-                    error = s_0815f20c;
+                    error = "passed null-pointer";
                 }
                 if (error != 0) {
                     ret = 5;
@@ -113,7 +102,7 @@ int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
 
                 if (inverted != 0 && value != 0) {
                     ret = 5;
-                    DsrF_ReportParam(handle, no, s_0815f248);
+                    DsrF_ReportParam(handle, no, "parameter value out of range");
                 } else {
                     *(int *)dst = value;
                 }
@@ -121,7 +110,7 @@ int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
             }
             default:
                 ret = 5;
-                DsrF_ReportParam(handle, no, s_0815f268);
+                DsrF_ReportParam(handle, no, "unknown parameter type");
                 break;
             }
             if (ret == 0) {
@@ -137,7 +126,7 @@ int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
                     if (DsrParam_IsIndex(index)) {
                         ret = DsrParam_ParseValues(handle, index + 8193, text);
                     } else {
-                        DsrF_ReportParam(handle, no, s_0815ea54);
+                        DsrF_ReportParam(handle, no, "index out of range");
                         ret = 5;
                     }
                     break;
@@ -145,14 +134,14 @@ int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
                 case 260:
                     switch (*(int *)dst) {
                     case 0:
-                        ret = DsrParam_ParseValues(handle, 259, s_0815ea68);
+                        ret = DsrParam_ParseValues(handle, 259, "off");
                         break;
                     case 2:
-                        ret = DsrParam_ParseValues(handle, 259, s_0815ea6c);
+                        ret = DsrParam_ParseValues(handle, 259, "continuous");
                         break;
                     default:
                         ret = 5;
-                        DsrF_ReportParam(handle, no, s_0815f280);
+                        DsrF_ReportParam(handle, no, "invalid selection");
                         break;
                     }
                     break;
@@ -162,19 +151,18 @@ int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
 
                     ret = 0;
                     if (count <= 0) {
-                        error = s_0815f294;
+                        error = "insufficient number of subsets given";
                     } else {
                         int max = Srec_GetSubsetMax(srec);
-                        char text[267];
+                        char text[267] = "";
                         char *pos;
                         int *list;
                         int value;
 
-                        clearText(text, sizeof(text));
                         pos = text + StarRec_PAL_strlen(text);
                         list = va_arg(args, int *);
                         if (list == 0)
-                            error = s_0815f20c;
+                            error = "passed null-pointer";
                         while (count > 0 && list != 0) {
                             value = -1;
                             ret = DsrParam_SetInt(*list, 0, max, &value, 4, handle, no);
@@ -182,9 +170,9 @@ int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
                                 break;
                             uint2hexstr(value, pos);
                             if (count > 1) {
-                                StarRec_PAL_strcat(pos, s_0815f3dc);
+                                StarRec_PAL_strcat(pos, "|");
                                 if ((unsigned int)(pos - text) > 256) {
-                                    error = s_0815f3c8;
+                                    error = "too many entries";
                                     break;
                                 }
                             }

@@ -12,8 +12,6 @@ struct SpellmNode {
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-extern const char s_081623e8[];
-
 int StarRec_Crc32Calc(const void *data, int size);
 int StarRec_Crc32Update(int crc, const void *data, int size);
 int inflateInit_(struct SpellmInflate *stream, const char *version, int size);
@@ -627,7 +625,7 @@ int Spellm_Load(struct Spellm *spellm, const char *data, int size)
                         stream->zstream.zalloc = Spellm_Alloc;
                         stream->zstream.zfree = Spellm_FreeBlock;
                         stream->zstream.opaque = 0;
-                        ret = inflateInit_(&stream->zstream, s_081623e8, sizeof(stream->zstream));
+                        ret = inflateInit_(&stream->zstream, "1.2.2", sizeof(stream->zstream));
                         if (ret == -4)
                             FAIL(4);
                         if (ret != 0)

@@ -12,7 +12,7 @@ int RecogFile_OpenWrite(struct RecogFile **file, const char *name, int id)
         ok = 0;
     } else if (RecogFile_Create(file) != 1) {
         ok = 0;
-    } else if (SS_GetMemoPath(id, s_08171f04, name, &path) != 1) {
+    } else if (SS_GetMemoPath(id, "recogfile_dirname", name, &path) != 1) {
         ok = 0;
     } else if (StarRec_IoFileInit(&(*file)->io, path, 5, 0) != 0) {
         ok = 0;

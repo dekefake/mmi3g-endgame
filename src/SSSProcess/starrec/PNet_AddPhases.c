@@ -51,18 +51,9 @@ struct PNetWork {
     struct LexFind *find;
 };
 
-extern int Lex_debug __asm__("d_08180bd0");
-extern int PNet_debug __asm__("d_08180bdc");
-extern char PNet_utf8[] __asm__("d_08180be8");
-extern char s_0817a600[];
-extern char s_0817a614[];
-extern char s_0817a61c[];
-extern char s_0817a628[];
-extern char s_0817a62c[];
-extern char s_0817a638[];
-extern char s_0817a63c[];
-extern char s_0817a654[];
-extern char s_0817a660[];
+extern int trace_steps;
+int trace_phases;
+extern char PNet_utf8[];
 
 int PNet_AddNode(struct PNetText *net) __asm__("FUN_081080e4");
 int PNet_AddText(struct PNetText *net, char *text, int separate, int language, unsigned short mask,
@@ -89,7 +80,7 @@ static inline int PNet_AddUdp(struct PNetWork *work, struct PNetText *net, struc
     int err;
     int size = phase->end - phase->begin;
 
-    if (Lex_debug != 0)
+    if (trace_steps != 0)
         PNet_ToUtf8(net->text + phase->begin, 0, size);
     err = Lex_Get(work->find, net->text + phase->begin, phase->end - phase->begin, &left, &right, &extra,
         net->compound);
@@ -193,7 +184,7 @@ static inline int PNet_AddAuto(struct PNetWork *work, struct PNetText *net, stru
                 return err;
         }
     } else {
-        err = PNet_AddText(net, s_0817a638, 0, -1, 0, 65535, node, next, 0, phase);
+        err = PNet_AddText(net, "", 0, -1, 0, 65535, node, next, 0, phase);
     }
     return err;
 }
@@ -211,16 +202,16 @@ int PNet_AddPhases(struct PNetWork *work, struct PNetText *net, int first, int e
         struct PNetPhase *phase;
 
         phase = &phases[index];
-        if (Lex_debug != 0)
-            Lex_Trace(s_0817a600, net->names + phase->name, level);
+        if (trace_steps != 0)
+            Lex_Trace("add: %s level=%d\n", net->names + phase->name, level);
         err = PNet_AddNode(net);
         if (err != 0)
             break;
         next = net->count - 1;
         if (phase->udp == 1) {
-            if (PNet_debug != 0) {
+            if (trace_phases != 0) {
                 PNet_ToUtf8(net->text, phase->begin, phase->end);
-                Lex_Trace(s_0817a614, s_0817a61c, PNet_utf8, s_0817a628);
+                Lex_Trace("%s%s%s\n", "  UDP:  \"", PNet_utf8, "\"");
             }
             err = (unsigned short)PNet_AddUdp(work, net, phase, node, next);
             if (err != 0)
@@ -230,9 +221,9 @@ int PNet_AddPhases(struct PNetWork *work, struct PNetText *net, int first, int e
             unsigned int nested = phase->nested;
 
             if (convert != 0) {
-                if (PNet_debug != 0) {
+                if (trace_phases != 0) {
                     PNet_ToUtf8(net->text, phase->begin, phase->end);
-                    Lex_Trace(s_0817a614, s_0817a62c, PNet_utf8, s_0817a628);
+                    Lex_Trace("%s%s%s\n", "  Auto: \"", PNet_utf8, "\"");
                 }
                 err = (unsigned short)PNet_AddAuto(work, net, phase, node, next);
                 if (err != 0)
@@ -248,10 +239,10 @@ int PNet_AddPhases(struct PNetWork *work, struct PNetText *net, int first, int e
         more = index >= 0 && index != end;
         node = next;
     } while (more);
-    if (Lex_debug != 0)
-        Lex_Trace(s_0817a63c, level);
+    if (trace_steps != 0)
+        Lex_Trace("add finished level=%d\n", level);
     PNet_SetChild(net, next, last);
-    if (err != 0 && Lex_debug != 0)
-        Lex_Trace(s_0817a654, s_0817a660);
+    if (err != 0 && trace_steps != 0)
+        Lex_Trace("Error %s\n", "g2p_AddPhoneticsOfPhasesToPhoneticLattice");
     return err;
 }

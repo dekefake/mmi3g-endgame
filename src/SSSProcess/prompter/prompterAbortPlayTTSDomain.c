@@ -11,10 +11,6 @@ int prompterSendAbortPlayTTSDomainResp(struct GCFStruct *gcf, void *cdispatcher,
 
 int prompterAbortPlayTTSDomain(void *arg, struct GCFStruct *gcf) __asm__("FUN_0805b870");
 
-extern char s_08128744[], s_081287bc[], s_08128964[], s_081293ac[], s_081293e8[], s_0812941c[], s_0812944c[],
-    s_0812948c[], s_081294c4[], s_081294d0[], s_08129518[], s_0812955c[], s_08129590[], s_081295cc[], s_08129600[],
-    s_08129644[], s_08129684[];
-
 int prompterAbortPlayTTSDomain(void *arg, struct GCFStruct *gcf)
 {
     struct PromptComp *comp = 0;
@@ -25,7 +21,7 @@ int prompterAbortPlayTTSDomain(void *arg, struct GCFStruct *gcf)
     const char *mode = 0;
     int ret = 0;
     int send = 1;
-    const char *status = s_08128744;
+    const char *status = "PROMPTER_ERROR";
 
     if (arg == 0) {
         ret = 1;
@@ -34,52 +30,60 @@ int prompterAbortPlayTTSDomain(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_081293ac);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterAbortPlayTTSDomain: Invalid parameter pGCFStruct");
             ret = 1;
         } else if (gcf->type != 1) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_081293e8);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterAbortPlayTTSDomain: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812941c);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSFileDomain: Invalid message type");
             ret = 1;
         } else {
-            if (GCFStruct_GetString(gcf, s_081287bc, &domain) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812944c);
+            if (GCFStruct_GetString(gcf, "domain", &domain) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterAbortPlayTTSDomain: GCFStruct_GetString() domain failed");
             } else if (StarRec_PAL_strlen(domain) == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812948c);
-            } else if (GCFStruct_GetIdentifier(gcf, s_081294c4, &mode) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_081294d0);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterAbortPlayTTSDomain: Invalid parameter domain");
+            } else if (GCFStruct_GetIdentifier(gcf, "abort_mode", &mode) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterAbortPlayTTSDomain: GCFStruct_GetIdentifier() abort_mode failed");
             } else if (prompterGetPrompterInstance(comp, domain, &inst, &name) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_08129518);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterAbortPlayTTSDomain: prompterGetPrompterInstance() failed");
             } else if (inst == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812955c);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterAbortPlayTTSDomain: Invalid prompt instance");
             } else {
                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08129590);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterAbortPlayTTSDomain: StarRec_PAL_MutexWait() failed");
                 }
                 if (inst->running == 1 && inst->aborted == 0 && inst->f252 == 0 && inst->shutdownRunning == 0) {
                     if (inst->runningDomain != 0 && StarRec_PAL_strcmp(inst->runningDomain, domain) == 0) {
                     if (prompterAbort(inst) != 1) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_081295cc);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterAbortPlayTTSDomain: prompterAbort() failed");
                     } else if (inst->abortRespGcf != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08129600);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterAbortPlayTTSDomain: Internal error, abort is pending yet !");
                     } else {
                         inst->abortRespGcf = resp;
                         send = 0;
                     }
                     } else {
-                        status = s_08128964;
+                        status = "PROMPTER_OK";
                     }
                 } else {
-                    status = s_08128964;
+                    status = "PROMPTER_OK";
                 }
                 if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08129644);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterAbortPlayTTSDomain: StarRec_PAL_MutexSignal() failed");
                 }
             }
             if (send == 1) {
                 if (prompterSendAbortPlayTTSDomainResp(resp, comp->cdispatcher, status) != 1) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08129684);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterAbortPlayTTSDomain: Unable to send response message");
                     GCFStruct_FreeGCFStruct(resp);
                     ret = 1;
                 }

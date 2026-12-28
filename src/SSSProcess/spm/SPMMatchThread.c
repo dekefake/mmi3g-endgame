@@ -53,12 +53,10 @@ int Spellm_SetRecResult(void *spellm, const char *word, int value) __asm__("FUN_
 int Spellm_TwoListMatch_Deinit(struct SpellmTLM *tlm) __asm__("FUN_080d97a8");
 int SPMMatchThread(void *data) __asm__("FUN_0807fa18");
 
-extern const int d_0817f658[17], d_0817f69c[1];
-extern char s_08149c48[], s_08149ea8[], s_08149ebc[], s_08149f00[], s_08149f38[], s_08149f64[], s_08149f74[],
-    s_08149f7c[], s_08149f88[], s_08149fc4[], s_08149ff4[], s_0814a030[], s_0814a060[], s_0814a088[], s_0814a0b0[],
-    s_0814a0b8[], s_0814a0e0[], s_0814a110[], s_0814a140[], s_0814a178[], s_0814a1ac[], s_0814a1b8[], s_0814a1c4[],
-    s_0814a1d0[], s_0814a1dc[], s_0814a1ec[], s_0814a1f8[], s_0814a20c[], s_0814a240[], s_0814a28c[], s_0814a2c4[],
-    s_0814a300[], s_0814a314[];
+int spmMatch_results[17] = {
+    1, 2, 3, 4, 5, 6, 8, 9, 18, 20, 21, 22, 23, 25, 27, 28, 31
+};
+int spmMatch_abortResults[1] = { 7 };
 
 static inline void GetListMode(struct SPMMatcher *matcher, const char *name, int *mode)
 {
@@ -86,15 +84,15 @@ static inline int CopySpellm(void *from, void **to)
         ret = 0;
     } else {
         for (i = 0; i < 17 && ret == 1; i++) {
-            if (Spellm_GetParam(from, d_0817f658[i], &value) != 0)
+            if (Spellm_GetParam(from, spmMatch_results[i], &value) != 0)
                 ret = 0;
-            else if (Spellm_SetParam(*to, d_0817f658[i], 0, value) != 0)
+            else if (Spellm_SetParam(*to, spmMatch_results[i], 0, value) != 0)
                 ret = 0;
         }
         for (i = 0; i < 1 && ret == 1; i++) {
-            if (Spellm_GetParam(from, d_0817f69c[i], &data) != 0)
+            if (Spellm_GetParam(from, spmMatch_abortResults[i], &data) != 0)
                 ret = 0;
-            else if (Spellm_SetParam(*to, d_0817f69c[i], data, 0) != 0)
+            else if (Spellm_SetParam(*to, spmMatch_abortResults[i], data, 0) != 0)
                 ret = 0;
         }
     }
@@ -117,7 +115,8 @@ static inline int SetRecogResults(struct SPMMatcher *matcher, void *spellm, stru
             if (SPMMsgString_Get(string, &word) == 1) {
                 err = Spellm_SetRecResult(spellm, word, value);
                 if (err == 8) {
-                    CDispatcher_SendInfo2Router(matcher->cdispatcher, s_08149ff4);
+                    CDispatcher_SendInfo2Router(matcher->cdispatcher,
+                        "SetRecogResults: Spellm_SetRecResult() failed; WHG overflow");
                     if (string == strings) {
                         matcher->state = 4;
                         matcher->error = 6;
@@ -125,7 +124,7 @@ static inline int SetRecogResults(struct SPMMatcher *matcher, void *spellm, stru
                     }
                     string = 0;
                 } else if (err != 0) {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a030);
+                    CDispatcher_SendError2Router(matcher->cdispatcher, "SetRecogResults: Spellm_SetRecResult() failed");
                     matcher->state = 4;
                     matcher->error = 6;
                     ret = 0;
@@ -148,7 +147,7 @@ static inline int SetRecogResults(struct SPMMatcher *matcher, void *spellm, stru
         }
         if (matcher->abort == 1 && ret == 1) {
             if (SPMMatch_HandleAbort(matcher) != 1)
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a060);
+                CDispatcher_SendError2Router(matcher->cdispatcher, "SetRecogResults: MatcherAbort() failed");
         }
     }
     return ret;
@@ -173,19 +172,19 @@ static inline int MatcherMatch(struct SPMMatcher *matcher, struct SPMMsg *msg)
         matcher->error = 6;
         ret = 0;
     } else if (matcher->confMatrix == 0) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149f38);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherMatch: no confusion matrix defined.");
         matcher->state = 4;
         matcher->error = 6;
         ret = 0;
-    } else if (SPMMsgGetStringParam(s_08149f64, msg, &list) != 1) {
+    } else if (SPMMsgGetStringParam("convert_list", msg, &list) != 1) {
         matcher->state = 4;
         matcher->error = 6;
         ret = 0;
-    } else if (SPMMsgGetIntParam(s_08149f74, msg, &nAltern) != 1) {
+    } else if (SPMMsgGetIntParam("nAltern", msg, &nAltern) != 1) {
         matcher->state = 4;
         matcher->error = 6;
         ret = 0;
-    } else if (SPMMsgGetStringListParam(s_08149f7c, msg, &strings) != 1) {
+    } else if (SPMMsgGetStringListParam("rec_results", msg, &strings) != 1) {
         matcher->state = 4;
         matcher->error = 6;
         ret = 0;
@@ -194,7 +193,8 @@ static inline int MatcherMatch(struct SPMMatcher *matcher, struct SPMMsg *msg)
         if (mode == 1) {
             if (matcher->multiList->twoListMatch != 0) {
                 if (Spellm_TwoListMatch_Deinit(matcher->multiList->twoListMatch) != 0) {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_08149f88);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "MatcherMatchOneSCL: Spellm_TwoListMatch_Deinit() failed.");
                     matcher->state = 4;
                     matcher->error = 6;
                     ret = 0;
@@ -203,7 +203,7 @@ static inline int MatcherMatch(struct SPMMatcher *matcher, struct SPMMsg *msg)
                 }
             }
             if (Spellm_MatchReset(matcher->handle) != 0) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08149fc4);
+                CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherMatchOneSCL: Spellm_MatchReset() failed.");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;
@@ -242,21 +242,21 @@ static inline int MatcherMatch(struct SPMMatcher *matcher, struct SPMMsg *msg)
             ret = 0;
         } else if (count == 0) {
             if (SetRecogResults(matcher, spellm, strings) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a088);
+                CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherMatch: SetRecogResults() failed.");
                 ret = 0;
             }
         }
     }
     if (ret == 1 && matcher != 0) {
-        if (FileExtension_Check(list, s_0814a0b0) != 0) {
+        if (FileExtension_Check(list, ".SCT") != 0) {
             if (SPMMatch_IsBuffered(matcher, list) != 1) {
                 if (SPMMatch_ReadHeader(matcher, list, list, 0) != 1) {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a0b8);
+                    CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherMatch: MatcherReadSCT) failed.");
                     ret = 0;
                 }
             }
             if (SPMMatch_ReadNames(matcher, list, &names) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a0e0);
+                CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherMatch: MatcherGetBufferedSCT) failed.");
                 ret = 0;
             } else {
                 for (node = (*names)->first; node != 0 && ret == 1; node = node->next) {
@@ -268,7 +268,7 @@ static inline int MatcherMatch(struct SPMMatcher *matcher, struct SPMMsg *msg)
             }
             if ((*names)->temporary == 0) {
                 if (SPMMatch_FreeNames(names) != 1) {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a110);
+                    CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherMatch: MatcherDeleteSCTStruct) failed.");
                     matcher->state = 4;
                     matcher->error = 6;
                     ret = 0;
@@ -315,25 +315,25 @@ static inline int MatcherConfig(struct SPMMatcher *matcher, struct SPMMsg *msg)
         ret = 0;
     } else if (Spellm_SetParam(matcher->handle, 25, 0, 1) != 0) {
         ret = 0;
-    } else if (SPMMsgGetIntParam(s_08149c48, msg, &matrixNo) != 1) {
+    } else if (SPMMsgGetIntParam("confusion_matrix_no", msg, &matrixNo) != 1) {
         ret = 0;
-    } else if (SPMMsgGetIntParam(s_0814a1ac, msg, &priority) != 1) {
+    } else if (SPMMsgGetIntParam("priority", msg, &priority) != 1) {
         ret = 0;
     } else if (Spellm_SetParam(matcher->handle, 2, 0, priority) != 0) {
         ret = 0;
-    } else if (SPMMsgGetIntParam(s_0814a1b8, msg, &maxLength) != 1) {
+    } else if (SPMMsgGetIntParam("strlen_max", msg, &maxLength) != 1) {
         ret = 0;
     } else if (Spellm_SetParam(matcher->handle, 8, 0, maxLength) != 0) {
         ret = 0;
-    } else if (SPMMsgGetIntParam(s_0814a1c4, msg, &partMatch) != 1) {
+    } else if (SPMMsgGetIntParam("partmatch", msg, &partMatch) != 1) {
         ret = 0;
     } else if (Spellm_SetParam(matcher->handle, 1, 0, partMatch) != 0) {
         ret = 0;
-    } else if (SPMMsgGetIntParam(s_0814a1d0, msg, &sortResult) != 1) {
+    } else if (SPMMsgGetIntParam("sort_result", msg, &sortResult) != 1) {
         ret = 0;
     } else if (SPMMatch_SetSortResult(matcher, sortResult) != 1) {
         ret = 0;
-    } else if (SPMMsgGetIntParam(s_08149f74, msg, &nAltern) != 1) {
+    } else if (SPMMsgGetIntParam("nAltern", msg, &nAltern) != 1) {
         ret = 0;
     } else if (Spellm_SetParam(matcher->handle, 3, 0, nAltern) != 0) {
         ret = 0;
@@ -347,7 +347,7 @@ static inline int MatcherConfig(struct SPMMatcher *matcher, struct SPMMsg *msg)
         }
     }
     if (ret == 1) {
-        if (SPMMsgGetIntParam(s_0814a1dc, msg, (int *)&encoding) != 1) {
+        if (SPMMsgGetIntParam("res_encoding", msg, (int *)&encoding) != 1) {
             ret = 0;
         } else {
             if (encoding <= 3) {
@@ -359,7 +359,7 @@ static inline int MatcherConfig(struct SPMMatcher *matcher, struct SPMMsg *msg)
         }
     }
     if (ret == 1 && matcher != 0) {
-        if (SPMMsgGetIntParam(s_0814a1ec, msg, (int *)&compareAlg) != 1) {
+        if (SPMMsgGetIntParam("compare_alg", msg, (int *)&compareAlg) != 1) {
             ret = 0;
         } else {
             switch (compareAlg) {
@@ -402,7 +402,7 @@ static inline int MatcherConfig(struct SPMMatcher *matcher, struct SPMMsg *msg)
         }
     }
     if (ret == 1 && matcher != 0) {
-        if (SPMMsgGetIntParam(s_0814a1f8, msg, &maxResults) != 1) {
+        if (SPMMsgGetIntParam("max_recog_results", msg, &maxResults) != 1) {
             ret = 0;
         } else if (maxResults != 0) {
             if (Spellm_SetParam(matcher->handle, 9, 0, maxLength * maxResults) != 0)
@@ -430,13 +430,15 @@ static inline int MatcherVersionNumber(struct SPMMatcher *matcher, struct SPMMsg
         ret = 0;
     } else {
         if (SPMMatch_SetMatrixVersionResp(matcher, 1, resp) != 1) {
-            CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a240);
+            CDispatcher_SendError2Router(matcher->cdispatcher,
+                "ERROR: MatcherVersionNumber(): SPMMatchSetVersInfoRespGCFStruct() failed.");
             ret = 0;
         }
         if (ret != 1) {
             ret = 1;
             if (SPMMatch_SetMatrixVersionResp(matcher, 6, resp) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a240);
+                CDispatcher_SendError2Router(matcher->cdispatcher,
+                    "ERROR: MatcherVersionNumber(): SPMMatchSetVersInfoRespGCFStruct() failed.");
                 ret = 0;
             }
         }
@@ -453,18 +455,18 @@ static inline int MatcherPrepareLists(struct SPMMatcher *matcher, struct SPMMsg 
 
     if (matcher == 0 || msg == 0) {
         ret = 0;
-    } else if (SPMMsgGetStringParam(s_08149f64, msg, &list) != 1) {
+    } else if (SPMMsgGetStringParam("convert_list", msg, &list) != 1) {
         matcher->state = 4;
         matcher->error = 6;
         ret = 0;
-    } else if (SPMMsgGetStringParam(s_0814a300, msg, &temp) != 1) {
+    } else if (SPMMsgGetStringParam("convert_list_temp", msg, &temp) != 1) {
         matcher->state = 4;
         matcher->error = 6;
         ret = 0;
-    } else if (FileExtension_Check(list, s_0814a0b0) != 0) {
+    } else if (FileExtension_Check(list, ".SCT") != 0) {
         if (SPMMatch_ReadHeader(matcher, list, temp, 1) != 1) {
             ret = 0;
-            CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a314);
+            CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: MatcherReadSCT) failed.");
         }
         for (node = matcher->config->first; node != 0 && ret == 1; node = node->next) {
             if (node->name != 0) {
@@ -507,24 +509,29 @@ int SPMMatchThread(void *data)
                 matcher->failed = 1;
                 matcher->error = 1;
                 SPMMatch_SetAbortFlag(matcher, 0);
-                if (SPMMsgGetGCFParam(s_08149ea8, msg, &resp) == 1) {
+                if (SPMMsgGetGCFParam("result_GCFStruct", msg, &resp) == 1) {
                     ok = SPMAddError(resp, 1);
                     if (ok != 1)
-                        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149ebc);
+                        CDispatcher_SendError2Router(matcher->cdispatcher,
+                            "ERROR: SPMMatchThread(): SPMMatchSetSimpleRespGCFStruct() failed.");
                     else if (SPMMatchSendResponse(matcher, resp) != 1)
-                        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149f00);
+                        CDispatcher_SendError2Router(matcher->cdispatcher,
+                            "ERROR: SPMMatchThread(): SPMMatchSendResponse() failed.");
                 } else {
                     ok = 0;
                 }
                 if (StarRec_PAL_SemaSignal((void *)matcher->f16[0]) != 0) {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a2c4);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): StarRec_PAL_SemaSignal() failed.");
                 } else if (ok == 1) {
                     if (MatcherMatch(matcher, msg) != 1) {
                         if (Spellm_MatchReset(matcher->handle) != 0)
-                            CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a140);
+                            CDispatcher_SendError2Router(matcher->cdispatcher,
+                                "ERROR: SPMMatchThread(): Spellm_MatchReset() failed.");
                         if (matcher->result != 0) {
                             if (SPMResult_Reset(matcher->result) != 1)
-                                CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a178);
+                                CDispatcher_SendError2Router(matcher->cdispatcher,
+                                    "ERROR: SPMMatchThread(): SPMResBuffEmpty() failed.");
                         }
                         matcher->f112[1] = 0;
                     }
@@ -534,7 +541,7 @@ int SPMMatchThread(void *data)
                 resp = 0;
                 ok = 0;
                 state = SPMMatch_GetState(matcher);
-                if (SPMMsgGetGCFParam(s_08149ea8, msg, &resp) == 1) {
+                if (SPMMsgGetGCFParam("result_GCFStruct", msg, &resp) == 1) {
                     if (state == 3) {
                         ok = SPMAddError(resp, 3);
                     } else if (state != 4) {
@@ -551,16 +558,18 @@ int SPMMatchThread(void *data)
                 SPMMatch_ResetAbort(matcher);
                 if (ok == 1) {
                     if (SPMMatchSendResponse(matcher, resp) != 1)
-                        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149f00);
+                        CDispatcher_SendError2Router(matcher->cdispatcher,
+                            "ERROR: SPMMatchThread(): SPMMatchSendResponse() failed.");
                 } else {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_08149ebc);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): SPMMatchSetSimpleRespGCFStruct() failed.");
                 }
                 break;
             case 7:
                 resp = 0;
                 ok = 0;
                 state = SPMMatch_GetState(matcher);
-                if (SPMMsgGetGCFParam(s_08149ea8, msg, &resp) == 1) {
+                if (SPMMsgGetGCFParam("result_GCFStruct", msg, &resp) == 1) {
                     if (state == 3) {
                         ok = SPMAddError(resp, 3);
                     } else if (state == 4) {
@@ -580,12 +589,15 @@ int SPMMatchThread(void *data)
                 SPMMatch_ResetAbort(matcher);
                 if (ok == 1) {
                     if (SPMMatchSendResponse(matcher, resp) != 1)
-                        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149f00);
+                        CDispatcher_SendError2Router(matcher->cdispatcher,
+                            "ERROR: SPMMatchThread(): SPMMatchSendResponse() failed.");
                 } else {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_08149ebc);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): SPMMatchSetSimpleRespGCFStruct() failed.");
                 }
                 if (StarRec_PAL_SemaSignal((void *)matcher->f16[0]) != 0)
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a2c4);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): StarRec_PAL_SemaSignal() failed.");
                 break;
             case 2:
                 matcher->f112[1] = 0;
@@ -596,7 +608,8 @@ int SPMMatchThread(void *data)
                     matcher->error = 6;
                 }
                 if (StarRec_PAL_SemaSignal((void *)matcher->f16[0]) != 0)
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a2c4);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): StarRec_PAL_SemaSignal() failed.");
                 break;
             case 3:
                 ok = 1;
@@ -606,22 +619,25 @@ int SPMMatchThread(void *data)
                 matcher->state = 1;
                 matcher->error = 1;
                 if (Spellm_MatchReset(matcher->handle) != 0) {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a140);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): Spellm_MatchReset() failed.");
                     matcher->state = 4;
                     matcher->error = 6;
                 }
                 if (matcher->result != 0) {
                     if (SPMResult_Reset(matcher->result) != 1) {
-                        CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a178);
+                        CDispatcher_SendError2Router(matcher->cdispatcher,
+                            "ERROR: SPMMatchThread(): SPMResBuffEmpty() failed.");
                         matcher->state = 4;
                         matcher->error = 6;
                     }
                 }
-                if (SPMMsgGetGCFParam(s_08149ea8, msg, &resp) == 1) {
+                if (SPMMsgGetGCFParam("result_GCFStruct", msg, &resp) == 1) {
                     if (matcher->error == 1) {
                         ok = SPMAddError(resp, 1);
                         if (ok != 1)
-                            CDispatcher_SendError2Router(matcher->cdispatcher, s_08149ebc);
+                            CDispatcher_SendError2Router(matcher->cdispatcher,
+                                "ERROR: SPMMatchThread(): SPMMatchSetSimpleRespGCFStruct() failed.");
                     } else {
                         ok = SPMAddError(resp, 6);
                     }
@@ -630,60 +646,74 @@ int SPMMatchThread(void *data)
                 }
                 if (ok == 1) {
                     if (SPMMatchSendResponse(matcher, resp) != 1)
-                        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149f00);
+                        CDispatcher_SendError2Router(matcher->cdispatcher,
+                            "ERROR: SPMMatchThread(): SPMMatchSendResponse() failed.");
                 } else {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_08149ebc);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): SPMMatchSetSimpleRespGCFStruct() failed.");
                 }
                 if (StarRec_PAL_SemaSignal((void *)matcher->f16[0]) != 0)
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a2c4);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): StarRec_PAL_SemaSignal() failed.");
                 break;
             case 5:
                 resp = 0;
                 matcher->state = 1;
                 matcher->error = 1;
-                SPMMsgGetGCFParam(s_08149ea8, msg, &resp);
+                SPMMsgGetGCFParam("result_GCFStruct", msg, &resp);
                 if (MatcherGetResult(matcher, msg, resp) != 1)
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a20c);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): MatcherGetResult() failed.");
                 if (SPMMatchSendResponse(matcher, resp) != 1)
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_08149f00);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): SPMMatchSendResponse() failed.");
                 if (StarRec_PAL_SemaSignal((void *)matcher->f16[0]) != 0)
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a2c4);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): StarRec_PAL_SemaSignal() failed.");
                 break;
             case 6:
                 matcher->failed = 1;
                 matcher->f112[1] = 0;
                 if (matcher->result != 0) {
                     if (SPMResult_Reset(matcher->result) != 1)
-                        CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a178);
+                        CDispatcher_SendError2Router(matcher->cdispatcher,
+                            "ERROR: SPMMatchThread(): SPMResBuffEmpty() failed.");
                 }
                 if (Spellm_MatchReset(matcher->handle) != 0)
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a140);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): Spellm_MatchReset() failed.");
                 matcher->state = 0;
                 matcher->error = 1;
                 if (StarRec_PAL_SemaSignal((void *)matcher->f16[1]) != 0)
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a2c4);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): StarRec_PAL_SemaSignal() failed.");
                 break;
             case 9:
                 resp = 0;
-                SPMMsgGetGCFParam(s_08149ea8, msg, &resp);
+                SPMMsgGetGCFParam("result_GCFStruct", msg, &resp);
                 if (MatcherVersionNumber(matcher, msg, resp) == 1) {
                     if (SPMMatchSendResponse(matcher, resp) != 1)
-                        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149f00);
+                        CDispatcher_SendError2Router(matcher->cdispatcher,
+                            "ERROR: SPMMatchThread(): SPMMatchSendResponse() failed.");
                 } else {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a28c);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): MatcherVersionNumber() failed.");
                 }
                 if (StarRec_PAL_SemaSignal((void *)matcher->f16[0]) != 0)
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a2c4);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): StarRec_PAL_SemaSignal() failed.");
                 break;
             case 8:
                 resp = 0;
-                SPMMsgGetGCFParam(s_08149ea8, msg, &resp);
+                SPMMsgGetGCFParam("result_GCFStruct", msg, &resp);
                 if (MatcherVersionInfo(matcher, msg, resp) == 1) {
                     if (SPMMatchSendResponse(matcher, resp) != 1)
-                        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149f00);
+                        CDispatcher_SendError2Router(matcher->cdispatcher,
+                            "ERROR: SPMMatchThread(): SPMMatchSendResponse() failed.");
                 }
                 if (StarRec_PAL_SemaSignal((void *)matcher->f16[0]) != 0)
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a2c4);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): StarRec_PAL_SemaSignal() failed.");
                 break;
             case 1:
                 done = 1;
@@ -694,15 +724,18 @@ int SPMMatchThread(void *data)
                 matcher->state = 2;
                 matcher->error = 1;
                 ok = 0;
-                if (SPMMsgGetGCFParam(s_08149ea8, msg, &resp) == 1) {
+                if (SPMMsgGetGCFParam("result_GCFStruct", msg, &resp) == 1) {
                     ok = SPMAddError(resp, 1);
                     if (ok != 1)
-                        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149ebc);
+                        CDispatcher_SendError2Router(matcher->cdispatcher,
+                            "ERROR: SPMMatchThread(): SPMMatchSetSimpleRespGCFStruct() failed.");
                     else if (SPMMatchSendResponse(matcher, resp) != 1)
-                        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149f00);
+                        CDispatcher_SendError2Router(matcher->cdispatcher,
+                            "ERROR: SPMMatchThread(): SPMMatchSendResponse() failed.");
                 }
                 if (StarRec_PAL_SemaSignal((void *)matcher->f16[0]) != 0)
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a2c4);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ERROR: SPMMatchThread(): StarRec_PAL_SemaSignal() failed.");
                 else if (ok == 1)
                     MatcherPrepareLists(matcher, msg);
                 break;

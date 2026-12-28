@@ -6,10 +6,6 @@ int ReadConfMatrix(const char *path, void **matrix) __asm__("FUN_08070e54");
 int CreateConfigMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **out) __asm__("FUN_0807134c");
 int SPM_ConfigCB(void *data, struct GCFStruct *msg) __asm__("FUN_08071a44");
 
-extern char s_081442ec[], s_08144314[], s_0814433c[], s_08144368[], s_0814437c[], s_081443b8[], s_081443bc[],
-    s_081443ec[], s_08144424[], s_08144448[], s_08144478[], s_081444b0[], s_081444dc[], s_08144514[], s_08144540[],
-    s_08144570[], s_081445a0[], s_081445d4[], s_08144604[], s_08144648[], s_0814468c[];
-
 int SPM_ConfigCB(void *data, struct GCFStruct *msg)
 {
     struct SPMMsg *convertMsg = 0;
@@ -24,17 +20,17 @@ int SPM_ConfigCB(void *data, struct GCFStruct *msg)
     if (spm == 0 || msg == 0)
         return 1;
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_081442ec);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: Invalid GCF message type");
         return 1;
     }
     if (SPMCheck_GetState(spm->matcher) == 2) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08144314);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: matching process running");
         status = 6;
     } else if (SPMConvert_GetState(spm->converter) == 2) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_0814433c);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: conversion process running");
         status = 6;
-    } else if (GCFStruct_GetString(msg, s_08144368, &name) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_0814437c);
+    } else if (GCFStruct_GetString(msg, "confusion_matrix", &name) != 0) {
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: GCFStruct_GetString(confusion_matrix) failed");
         status = 6;
     } else {
         if (spm->confMatrix != 0) {
@@ -45,15 +41,16 @@ int SPM_ConfigCB(void *data, struct GCFStruct *msg)
             internStarRec_PAL_free(spm->confMatrixPath);
             spm->confMatrixPath = 0;
         }
-        if (StarRec_PAL_strcmp(s_081443b8, name) != 0) {
+        if (StarRec_PAL_strcmp("", name) != 0) {
             if (SPMCheckConfMatrix(spm->cdispatcher, name, &path) != 1) {
                 if (dynstring_reset(spm->text) != 0)
-                    CDispatcher_SendError2Router(spm->cdispatcher, s_081443bc);
-                else if (dynstring_append(spm->text, s_081443ec, path) == 0)
+                    CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: could not open confusion matrix.");
+                else if (dynstring_append(spm->text, "SPM_ConfigCB():  could not open confusion matrix %s .",
+                    path) == 0)
                     CDispatcher_SendError2Router(spm->cdispatcher, *spm->text);
                 status = 6;
             } else if (ReadConfMatrix(path, &spm->confMatrix) == 0) {
-                CDispatcher_SendError2Router(spm->cdispatcher, s_08144424);
+                CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: ReadConfMatrix failed");
                 status = 6;
             }
         }
@@ -62,35 +59,40 @@ int SPM_ConfigCB(void *data, struct GCFStruct *msg)
         status = CreateConfigMessage(spm, msg, &convertMsg);
         if (status == 1) {
             if (SPMConvert_SetConfMatrix(spm->converter, spm->confMatrix) == 0) {
-                CDispatcher_SendError2Router(spm->cdispatcher, s_08144448);
+                CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: SPMConvertSetConfMatrix failed");
                 status = 6;
             } else if (MsgQueue_SendMsg(SPMConvert_GetQueue(spm->converter), convertMsg, 0) != 0) {
                 SPMMsg_Free(&convertMsg);
-                CDispatcher_SendError2Router(spm->cdispatcher, s_08144478);
+                CDispatcher_SendError2Router(spm->cdispatcher,
+                    "SPM_ConfigCB: could not send msg to the convert thread");
                 status = 6;
                 ret = 0;
             } else {
                 status = CreateConfigMessage(spm, msg, &matchMsg);
                 if (status == 1) {
                     if (SPMMatch_SetConfMatrix(spm->matcher, spm->confMatrix) == 0) {
-                        CDispatcher_SendError2Router(spm->cdispatcher, s_081444b0);
+                        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: SPMMatchSetConfMatrix failed");
                         status = 6;
                     } else if (MsgQueue_SendMsg(SPMMatch_GetQueue(spm->matcher), matchMsg, 0) != 0) {
                         SPMMsg_Free(&matchMsg);
-                        CDispatcher_SendError2Router(spm->cdispatcher, s_081444dc);
+                        CDispatcher_SendError2Router(spm->cdispatcher,
+                            "SPM_ConfigCB: could not send msg to the match thread");
                         if (StarRec_PAL_SemaWait(SPMConvert_GetDoneSema(spm->converter)) != 0) {
-                            CDispatcher_SendError2Router(spm->cdispatcher, s_08144514);
+                            CDispatcher_SendError2Router(spm->cdispatcher,
+                                "SPM_ConfigCB: StarRec_PAL_SemaWait() failed");
                         }
                         status = 6;
                         ret = 0;
                     } else {
                         if (StarRec_PAL_SemaWait(SPMMatch_GetDoneSema(spm->matcher)) != 0) {
-                            CDispatcher_SendError2Router(spm->cdispatcher, s_08144514);
+                            CDispatcher_SendError2Router(spm->cdispatcher,
+                                "SPM_ConfigCB: StarRec_PAL_SemaWait() failed");
                             status = 6;
                             ret = 0;
                         }
                         if (StarRec_PAL_SemaWait(SPMConvert_GetDoneSema(spm->converter)) != 0) {
-                            CDispatcher_SendError2Router(spm->cdispatcher, s_08144514);
+                            CDispatcher_SendError2Router(spm->cdispatcher,
+                                "SPM_ConfigCB: StarRec_PAL_SemaWait() failed");
                             status = 6;
                             ret = 0;
                         }
@@ -104,16 +106,16 @@ int SPM_ConfigCB(void *data, struct GCFStruct *msg)
         }
         if (status == 1) {
             if (SPMCheck_GetState(spm->matcher) == 0) {
-                CDispatcher_SendError2Router(spm->cdispatcher, s_08144540);
+                CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: failed to configure the matcher");
                 status = 6;
             } else if (SPMConvert_GetState(spm->converter) == 0) {
-                CDispatcher_SendError2Router(spm->cdispatcher, s_08144570);
+                CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: failed to configure the converter");
                 status = 6;
             } else if (SPMConvert_SetStatus(spm->converter, 1) != 1) {
-                CDispatcher_SendError2Router(spm->cdispatcher, s_081445a0);
+                CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: SPMConvertSetStatus(converter) failed");
                 status = 6;
             } else if (SPMMatch_SetStatus(spm->matcher, 1) != 1) {
-                CDispatcher_SendError2Router(spm->cdispatcher, s_081445d4);
+                CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: SPMMatchSetStatus(matcher) failed");
                 status = 6;
             }
         }
@@ -134,13 +136,15 @@ int SPM_ConfigCB(void *data, struct GCFStruct *msg)
             spm->confMatrixPath = 0;
         }
         if (SPMConvert_SetStatus(spm->converter, 0) != 1)
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08144604);
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "SPM_ConfigCB: error occurred; could not reset the converter status");
         if (SPMMatch_SetStatus(spm->matcher, 0) != 1)
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08144648);
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "SPM_ConfigCB: error occurred; could not reset the matcher status");
     }
     if (BuildAndSendSimpleResp(spm->cdispatcher, status, msg) != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(spm->cdispatcher, s_0814468c);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: BuildAndSendSimpleResp() failed");
     }
     return ret;
 }

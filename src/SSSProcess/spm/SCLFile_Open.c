@@ -13,8 +13,6 @@ int SCL_HasPattern(struct SCL *scl, int *has) __asm__("FUN_08084a34");
 int SCLFile_Open(const char *name, struct SCLFile **out, int *inList, int *single, int *section, struct SCLList *lists,
                  void *cdispatcher) __asm__("FUN_0808306c");
 
-extern char s_0814a4dc[];
-
 int SCLFile_Open(const char *name, struct SCLFile **out, int *inList, int *single, int *section, struct SCLList *lists,
                  void *cdispatcher)
 {
@@ -106,7 +104,7 @@ int SCLFile_Open(const char *name, struct SCLFile **out, int *inList, int *singl
                             }
                         }
                         if (*section == 0) {
-                            CDispatcher_SendError2Router(cdispatcher, s_0814a4dc);
+                            CDispatcher_SendError2Router(cdispatcher, "SCLListOpen: super section not found");
                             ret = 0;
                         }
                     }

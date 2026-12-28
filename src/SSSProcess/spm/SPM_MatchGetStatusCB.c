@@ -3,8 +3,6 @@
 
 int SPM_MatchGetStatusCB(void *data, struct GCFStruct *msg) __asm__("FUN_08072fb4");
 
-extern char s_081459a0[], s_081459d4[], s_08145a04[];
-
 int SPM_MatchGetStatusCB(void *data, struct GCFStruct *msg)
 {
     struct SPM *spm = data;
@@ -14,16 +12,16 @@ int SPM_MatchGetStatusCB(void *data, struct GCFStruct *msg)
         return 1;
     matcher = spm->matcher;
     if (matcher == 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_081459a0);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchGetStatusCB: no Matcher instance exists.");
         return 1;
     }
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_081459d4);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchGetStatusCB: Invalid GCF message type");
         return 0;
     }
     switch (SPMCheck_GetState(matcher)) {
     case 0:
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08145a04);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchGetStatusCB: matcher not configured");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             return 1;
         break;

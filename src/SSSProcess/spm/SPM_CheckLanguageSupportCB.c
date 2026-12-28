@@ -6,11 +6,6 @@ int SPMMsgAddStringListParam(struct SPMMsg *msg, const char *name, struct SPMMsg
 int SPMMsg_AppendString(struct SPMMsgString *list, const char *str) __asm__("FUN_080817e0");
 int SPM_CheckLanguageSupportCB(void *data, struct GCFStruct *msg) __asm__("FUN_080743ec");
 
-extern char s_081438dc[], s_081438e8[], s_081438f0[], s_081438fc[], s_08143908[], s_08143920[], s_0814393c[],
-    s_08144b5c[], s_08146a5c[], s_08146aa0[], s_08146aac[], s_08146af4[], s_08146b30[], s_08146b5c[], s_08146ba0[],
-    s_08146be0[], s_08146c20[], s_08146c70[], s_08146c80[], s_08146cc4[], s_08146d04[], s_08146d4c[], s_08146d88[],
-    s_08146dc0[];
-
 static inline int CreateGetLanguagesMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **out)
 {
     struct SPMMsg *msg = 0;
@@ -25,21 +20,23 @@ static inline int CreateGetLanguagesMessage(struct SPM *spm, struct GCFStruct *g
         ret = 6;
     } else if (gcf == 0) {
         ret = 6;
-    } else if (GCFStruct_GetNextFV4Name(((struct GCFMessage *)gcf)->values, s_08146aa0, &languages) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146aac);
+    } else if (GCFStruct_GetNextFV4Name(((struct GCFMessage *)gcf)->values, "languages", &languages) != 0) {
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "CreateGetLanguagesMessage: GCFStruct_GetNextFV4Name(languages) failed");
         ret = 6;
     } else {
         if ((strings = SPMMsg_NewString()) == 0) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08146af4);
+            CDispatcher_SendError2Router(spm->cdispatcher, "CreateGetLanguagesMessage: SPMMsgInitStringList() failed.");
             ret = 6;
         } else {
             entry = languages->value.list;
             while (entry != 0 && ret == 1) {
                 if (*entry->value.str == 0) {
-                    CDispatcher_SendError2Router(spm->cdispatcher, s_08146b30);
+                    CDispatcher_SendError2Router(spm->cdispatcher, "CreateGetLanguagesMessage: empty language");
                     ret = 6;
                 } else if (SPMMsg_AppendString(strings, entry->value.str) != 1) {
-                    CDispatcher_SendError2Router(spm->cdispatcher, s_08146b5c);
+                    CDispatcher_SendError2Router(spm->cdispatcher,
+                        "CreateGetLanguagesMessage: SPMMsgAddStringToStringList()  failed");
                     ret = 6;
                 } else {
                     count++;
@@ -52,21 +49,25 @@ static inline int CreateGetLanguagesMessage(struct SPM *spm, struct GCFStruct *g
     }
     if (ret == 1 && spm != 0) {
         if (SPMConvert_InitResponse(&resp, gcf) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08146ba0);
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateGetLanguagesMessage: SPMConvertInitRespGCFStruct() failed");
             ret = 6;
         } else if ((msg = SPMMsg_Create(11)) == 0) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08146be0);
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateGetLanguagesMessage: could not create getLanguage message");
             SPMConvert_FreeResponse(&resp);
             ret = 6;
-        } else if (SPMMsgAddGCFParam(msg, s_08144b5c, resp) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08146c20);
+        } else if (SPMMsgAddGCFParam(msg, "result_GCFStruct", resp) != 1) {
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateGetLanguagesMessage: SPMMsgAddGCFStructParam(result_GCFStruct)  failed");
             SPMConvert_FreeResponse(&resp);
             ret = 6;
-        } else if (SPMMsgAddIntParam(msg, s_08146c70, count) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08146c80);
+        } else if (SPMMsgAddIntParam(msg, "language_count", count) != 1) {
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateGetLanguagesMessage: SPMMsgAddIntParam(language_count) failed");
             SPMConvert_FreeResponse(&resp);
             ret = 6;
-        } else if (SPMMsgAddStringListParam(msg, s_08146aa0, strings) != 1) {
+        } else if (SPMMsgAddStringListParam(msg, "languages", strings) != 1) {
             ret = 6;
         }
     }
@@ -90,7 +91,7 @@ static inline int BuildAndSendCheckLanguageResp(void *cdispatcher, int status, s
     if (cdispatcher == 0) {
         ret = 0;
     } else if (msg == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_08146d88);
+        CDispatcher_SendError2Router(cdispatcher, "BuildAndSendCheckLanguageResp: invalid parameter msg");
         ret = 0;
     } else if (GCFStruct_Init(&gcf) != 0) {
         ret = 0;
@@ -108,8 +109,8 @@ static inline int BuildAndSendCheckLanguageResp(void *cdispatcher, int status, s
     }
     if (ret == 1) {
         if (gcf != 0) {
-            if (GCFStruct_InitFV(&((struct GCFMessage *)gcf)->values, s_08146dc0) != 0 ||
-                GCFStruct_GetNextFV4Name(((struct GCFMessage *)gcf)->values, s_08146dc0, &languages) != 0) {
+            if (GCFStruct_InitFV(&((struct GCFMessage *)gcf)->values, "supported_languages") != 0 ||
+                GCFStruct_GetNextFV4Name(((struct GCFMessage *)gcf)->values, "supported_languages", &languages) != 0) {
                 ret = 0;
             } else {
                 languages->value.list = 0;
@@ -119,43 +120,43 @@ static inline int BuildAndSendCheckLanguageResp(void *cdispatcher, int status, s
     }
     if (ret == 1) {
         fv = 0;
-        if (GCFStruct_InitFV(&fv, s_081438dc) != 0) {
+        if (GCFStruct_InitFV(&fv, "spm_error") != 0) {
             ret = 0;
             GCFStruct_FreeFV(fv);
         } else {
             switch (status) {
             case 1:
-                if (GCFStruct_SetFV_Value(fv, 1, s_081438e8) != 0) {
+                if (GCFStruct_SetFV_Value(fv, 1, "SPM_OK") != 0) {
                     ret = 0;
                     GCFStruct_FreeFV(fv);
                 }
                 break;
             case 2:
-                if (GCFStruct_SetFV_Value(fv, 1, s_081438f0) != 0) {
+                if (GCFStruct_SetFV_Value(fv, 1, "SPM_BUSY") != 0) {
                     ret = 0;
                     GCFStruct_FreeFV(fv);
                 }
                 break;
             case 3:
-                if (GCFStruct_SetFV_Value(fv, 1, s_081438fc) != 0) {
+                if (GCFStruct_SetFV_Value(fv, 1, "SPM_ABORTED") != 0) {
                     ret = 0;
                     GCFStruct_FreeFV(fv);
                 }
                 break;
             case 4:
-                if (GCFStruct_SetFV_Value(fv, 1, s_08143908) != 0) {
+                if (GCFStruct_SetFV_Value(fv, 1, "SPM_ERROR_INVALID_LIST") != 0) {
                     ret = 0;
                     GCFStruct_FreeFV(fv);
                 }
                 break;
             case 5:
-                if (GCFStruct_SetFV_Value(fv, 1, s_08143920) != 0) {
+                if (GCFStruct_SetFV_Value(fv, 1, "SPM_ERROR_NOT_ENOUGH_MEMORY") != 0) {
                     ret = 0;
                     GCFStruct_FreeFV(fv);
                 }
                 break;
             case 6:
-                if (GCFStruct_SetFV_Value(fv, 1, s_0814393c) != 0) {
+                if (GCFStruct_SetFV_Value(fv, 1, "SPM_ERROR") != 0) {
                     ret = 0;
                     GCFStruct_FreeFV(fv);
                 }
@@ -199,15 +200,18 @@ int SPM_CheckLanguageSupportCB(void *data, struct GCFStruct *msg)
         status = 2;
     } else if (SPMConvert_GetState(spm->converter) == 0) {
         status = 6;
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146a5c);
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "SPM_CheckLanguageSupportCB: SpellMatcher Service not configured.");
     } else if ((status = CreateGetLanguagesMessage(spm, msg, &threadMsg)) != 1) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146cc4);
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "SPM_CheckLanguageSupportCB: CreateGetLanguagesMessage() failed.");
         status = 6;
     } else if (MsgQueue_SendMsg(SPMConvert_GetQueue(spm->converter), threadMsg, 0) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146d04);
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "SPM_CheckLanguageSupportCB: could not send msg to the converter thread");
         status = 6;
     } else if (StarRec_PAL_SemaWait(SPMConvert_GetDoneSema(spm->converter)) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146d4c);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_CheckLanguageSupportCB: StarRec_PAL_SemaWait() failed");
         status = 6;
         ret = 1;
     }

@@ -22,8 +22,6 @@ int GdmDb_Read5888(struct GdmDb *db, void *bs) __asm__("FUN_080e5888");
 int GdmDb_OpenBuffers(struct GdmDb **out, void *dictbuf, void *databuf, unsigned int dictlen,
                       unsigned int datalen) __asm__("FUN_08053134");
 
-extern char s_0811c40c[];
-
 static inline int GdmDb_OpenStreams(void **dict, void **data, void **dictio, void **dataio, int *separate,
                                     void *dictbuf,
                                     void *databuf, unsigned int dictlen, unsigned int datalen)
@@ -68,7 +66,7 @@ int GdmDb_OpenBuffers(struct GdmDb **out, void *dictbuf, void *databuf, unsigned
     db = p;
     if (p == 0)
         return 1;
-    p->mem = mempool_newpool(32, 1000, 1, s_0811c40c);
+    p->mem = mempool_newpool(32, 1000, 1, "pMpStructurePool");
     if (db->mem == 0 || (db->strings = stringpool_new(), db->strings == 0)) {
         GdmDb_Free(&db);
         return 1;

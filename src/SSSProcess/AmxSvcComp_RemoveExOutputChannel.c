@@ -1,10 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-extern char s_08141c74[];
-extern char s_08141cbc[];
-extern char s_08141d0c[];
-int FUN_080490b8();
+int CDispatcher_SendError2Router();
 int FUN_080f6b34();
 int FUN_080f7744();
 
@@ -20,7 +17,7 @@ int AmxSvcComp_RemoveExOutputChannel(int a0, int a1)
         goto L3;
     t1 = F(a0, 4, int);
     t5 = t1;
-    t6 = (int)s_08141c74;
+    t6 = (int)"AmxSvcComp_RemoveExOutputChannel(): invalid parameter 'pChannelHandle'.";
     goto L5;
 L3:
     t3 = FUN_080f6b34(F(a0, 0, int), a1);
@@ -29,9 +26,9 @@ L3:
         goto L6;
     t4 = F(a0, 4, int);
     t5 = t4;
-    t6 = (int)s_08141cbc;
+    t6 = (int)"AmxSvcComp_RemoveExOutputChannel(): AudioMatrix_RemoveExOutputChannel() failed.";
 L5:
-    FUN_080490b8(t5, t6);
+    CDispatcher_SendError2Router(t5, t6);
     t9 = 1;
 L6:
     return t9;
@@ -49,7 +46,8 @@ int AmxSvcComp_SetMatrixNode(int a0)
     t5 = t2;
     if ((t2 == 0))
         goto L3;
-    FUN_080490b8(F(a0, 4, int), (int)s_08141d0c);
+    CDispatcher_SendError2Router(F(a0, 4, int), (int)
+        "AmxSvcComp_SetMatrixNode(): AudioMatrix_SetMatrixNodeByName() failed.");
     t5 = t2;
 L3:
     return t5;

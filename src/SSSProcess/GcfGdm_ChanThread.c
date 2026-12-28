@@ -102,20 +102,25 @@ int GDM_IsComplete(void *g, char *name, int *out) __asm__("FUN_08051380");
 int GDM_FreeMsg(char **msg) __asm__("FUN_080513e8");
 int GDM_GetBuffers(void *g, int *src, enum GdmError *code) __asm__("FUN_0805141c");
 
-extern struct GdmHandler gdm_handlers[] __asm__("d_0817f568");
-extern const char str_REGF[] __asm__("s_0811be3c");
-extern const char str_OK[] __asm__("s_0811be4c");
-extern const char str_INTERNAL_[] __asm__("s_0811be6c");
-extern const char str_stateInit[] __asm__("s_0811be78");
-extern const char str_stateInitDone[] __asm__("s_0811be90");
-extern const char str_sendRack[] __asm__("s_0811beac");
-extern const char fmt_ctrlRack[] __asm__("s_0811bec0");
-extern const char fmt_callTimeout[] __asm__("s_0811bed0");
-extern const char fmt_abrt[] __asm__("s_0811bf20");
-extern const char str_parseFailed[] __asm__("s_0811bf30");
-extern const char fmt_invalidResponse[] __asm__("s_0811bf4c");
-extern const char fmt_noCall[] __asm__("s_0811bf9c");
-extern const char str_timer[] __asm__("s_0811be5c");
+int GcfGdm_CallStart(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804c72c");
+int GcfGdm_CallStart2(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804c84c");
+int GcfGdm_CallPositions(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804c96c");
+int GcfGdm_CallPositions2(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804ca4c");
+int GcfGdm_CallScope(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804cb2c");
+int GcfGdm_CallVersion(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804cc18");
+int GcfGdm_CallIds(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804ccf0");
+
+struct GdmHandler gdm_handlers[9] = {
+    { 0, "REGS", 0 },
+    { 0, "GDM_RUN", GcfGdm_CallStart },
+    { 0, "GDM_DEBUG_RUN", GcfGdm_CallStart2 },
+    { 0, "GDM_SetBreakpoint", GcfGdm_CallPositions },
+    { 0, "GDM_DelBreakpoint", GcfGdm_CallPositions2 },
+    { 0, "GDM_GetVariable", GcfGdm_CallScope },
+    { 0, "GDM_GetVersion", GcfGdm_CallVersion },
+    { 0, "GDM_GetDlgVerInfo", GcfGdm_CallIds },
+    { 0, "REGF", 0 },
+};
 
 static int GcfGdm_Timeouts(struct GdmChan *c)
 {
@@ -147,9 +152,11 @@ static int GcfGdm_Timeouts(struct GdmChan *c)
             if (p->timeout != 0)
                 continue;
             if (dynstring_init(&ds) == 0) {
-                if (dynstring_append(ds, fmt_callTimeout, *name, p->id, p->name) == 0)
+                if (dynstring_append(ds,
+                    " \"CALL  %s:%d  %s\" Timeout detected, using default values to answer the call.", *name, p->id,
+                    p->name) == 0)
                     GcfGdm_Error(c, ds->str);
-                if (dynstring_reset(ds) == 0 && dynstring_append(ds, fmt_abrt, *name, p->id, p->name) == 0)
+                if (dynstring_reset(ds) == 0 && dynstring_append(ds, "ABRT %s:%d %s;", *name, p->id, p->name) == 0)
                     GcfGdm_Send(c, ds->str);
                 dynstring_deInit(&ds);
             }
@@ -182,25 +189,25 @@ static int GcfGdm_Internal(struct GdmChan *c, char *msg)
         d = c->ctx;
         GcfGdmData_GetReplyQueue(d, &reply);
         GcfGdmData_GetName(d, &name);
-        if (StarRec_PAL_strcmp(str_stateInit, msg) == 0) {
+        if (StarRec_PAL_strcmp("INTERNAL_STATE_INIT;", msg) == 0) {
             GcfGdmData_GetMode(d, &mode);
             if (mode > 1) {
                 GcfGdmData_SetF72(d, 0);
                 GcfGdm_Reset(c);
-                GcfGdm_SetStateName(c, str_OK);
+                GcfGdm_SetStateName(c, "OK");
             }
-            n = StarRec_PAL_strlen(str_stateInitDone) + 1;
+            n = StarRec_PAL_strlen("INTERNAL_STATE_INIT_DONE;") + 1;
             m = internStarRec_PAL_malloc(n);
-            if (m != 0 && StarRec_PAL_strncpy(m, str_stateInitDone, n) != 0)
+            if (m != 0 && StarRec_PAL_strncpy(m, "INTERNAL_STATE_INIT_DONE;", n) != 0)
                 MsgQueue_SendMsg(reply, m, 256);
             ret = 1;
-        } else if (StarRec_PAL_strcmp(str_sendRack, msg) == 0) {
+        } else if (StarRec_PAL_strcmp("INTERNAL_SEND_RACK;", msg) == 0) {
             if (dynstring_init(&ds) == 0) {
-                if (dynstring_append(ds, fmt_ctrlRack, *name) == 0)
+                if (dynstring_append(ds, "CTRL RACK %s;", *name) == 0)
                     GcfGdm_Send(c, ds->str);
                 dynstring_deInit(&ds);
             }
-        } else if (StarRec_PAL_strcmp(str_timer, msg) == 0) {
+        } else if (StarRec_PAL_strcmp("INTERNAL_TIMER;", msg) == 0) {
             ret = GcfGdm_Timeouts(c) == 1 ? 2 : 1;
         }
     }
@@ -219,7 +226,7 @@ static int GcfGdm_MatchResponse(struct GdmChan *c, char *msg, int *id)
 
     GcfGdmData_GetF52(d, &parser);
     if (GCFParse_ParseHeader(parser, msg, &hdr) != 0) {
-        GcfGdm_Error(c, str_parseFailed);
+        GcfGdm_Error(c, "Failed to parse response");
     } else {
         GcfGdmData_GetF68(d, &p);
         for (; p != 0 && !matched; p = p->next) {
@@ -234,7 +241,9 @@ static int GcfGdm_MatchResponse(struct GdmChan *c, char *msg, int *id)
                 } else {
                     matched = 0;
                     if (dynstring_init(&ds) == 0) {
-                        if (dynstring_append(ds, fmt_invalidResponse, p->id, p->name, *hdr->from) == 0)
+                        if (dynstring_append(ds,
+                            "Invalid response for call with ID %d, expected response to %s, got response %s", p->id,
+                            p->name, *hdr->from) == 0)
                             GcfGdm_Error(c, ds->str);
                         dynstring_deInit(&ds);
                     }
@@ -243,7 +252,9 @@ static int GcfGdm_MatchResponse(struct GdmChan *c, char *msg, int *id)
             }
         }
         if (found == 0 && dynstring_init(&ds) == 0) {
-            if (dynstring_append(ds, fmt_noCall, *hdr->to, hdr->id, *hdr->from, hdr->id) == 0)
+            if (dynstring_append(ds,
+                " \"RESP  %s:%d  %s\" No unanswered call with ID %d found: Message will be ignored.", *hdr->to, hdr->id,
+                *hdr->from, hdr->id) == 0)
                 GcfGdm_Error(c, ds->str);
             dynstring_deInit(&ds);
         }
@@ -324,7 +335,7 @@ static int GcfGdm_Message(struct GdmChan *c, char *msg)
             case 3:
                 GcfGdmData_GetCalls(d, &h);
                 GcfGdmData_GetCallId(d, *hdr->to, &id);
-                for (; StarRec_PAL_strncmp(str_REGF, h->name, 4) != 0 && found != 1; h++) {
+                for (; StarRec_PAL_strncmp("REGF", h->name, 4) != 0 && found != 1; h++) {
                     if (id == h->id && StarRec_PAL_strcmp(*hdr->to, h->name) == 0) {
                         ret = h->fn(c, msg, hdr);
                         found = 1;
@@ -399,7 +410,7 @@ static int GcfGdm_Run(struct GdmChan *c)
                 break;
             case GDM_CMD_RESET:
                 GcfGdm_Reset(c);
-                if (GcfGdm_SetStateName(c, str_OK) != 0)
+                if (GcfGdm_SetStateName(c, "OK") != 0)
                     GcfGdm_SendError(c, 0, 24, 0);
                 ret = 0;
                 break;
@@ -441,7 +452,7 @@ static int GcfGdm_CompareInternal(const char *msg)
 {
     if (msg == 0)
         return 1;
-    return StarRec_PAL_strncmp(str_INTERNAL_, msg, 9);
+    return StarRec_PAL_strncmp("INTERNAL_", msg, 9);
 }
 
 int GcfGdm_ChanThread(void *arg) __asm__("FUN_0804ce84");

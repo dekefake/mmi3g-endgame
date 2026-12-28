@@ -17,8 +17,6 @@ enum {
     DSR_FEATURE_LIST
 };
 
-extern char s_0817169c[], s_081716f8[];
-
 int GCFStruct_AppendIdentListFV(void *list, const char *value);
 int GCFStruct_SetFV_Attrib(void *fv, int type, int attrib);
 int SSDsr_AppendFeaturesToListFV(struct DsrFeature *feature, void *list, struct SSDsr *dsr) __asm__("FUN_080f1698");
@@ -73,7 +71,8 @@ static __inline__ int replaceInFeatureName(struct SSDsr *dsr, unsigned char *nam
         while (*p != 0) {
             if ((*p < 'A' || *p > 'Z') && (*p < 'a' || *p > 'z') && *p != '_' && (i == 0 || *p < '0' || *p > '9')) {
                 *p = '_';
-                CDispatcher_SendError2Router(dsr->router, s_0817169c);
+                CDispatcher_SendError2Router(dsr->router,
+                    "SSDsr_ReplaceInFeatureNameInvalidChars: Invalid character in identifier replaced with '_'");
             }
             p++;
             i++;
@@ -95,7 +94,8 @@ static __inline__ int replaceInIdent(struct SSDsr *dsr, unsigned char *ident)
         while (*p != 0) {
             if ((*p < '0' || *p > '9') && (*p < 'A' || *p > 'Z') && (*p < 'a' || *p > 'z') && *p != '_') {
                 *p = '_';
-                CDispatcher_SendError2Router(dsr->router, s_081716f8);
+                CDispatcher_SendError2Router(dsr->router,
+                    "SSDsr_ReplaceInIdentInvalidChars: Invalid character in identifier replaced with '_'");
             }
             p++;
         }

@@ -42,12 +42,6 @@ with `io-media-nvidia` and mme-becker builds from their sources (`src/io-media/`
 `src/io-media-generic/`. All code is built from source; the strings and tables no source defines (27 KB) are still read from
 the firmware file. Links with ld 2.15, GCC 2.95 (`research/io-media-generic.md`).
 
-## SSSProcess
-
-The speech services process (`usr/bin/SSSProcess`): all code is C (GCC 3.4.4 `-Os -fno-gcse`, as PSSBSSProcess). `.rodata`, `.data`
-and the `.bss` layout still come from the firmware file; they need typed definitions in the sources, as PSSBSSProcess has them
-(`research/SSSProcess.md`).
-
 ## pci-sh7785
 
 The SH7785 PCI server (`usr/bin/pci-sh7785`, `PL_qnx_pci-sh7785`), GCC 3.4.4 `-m4a -O2 -fomit-frame-pointer`, behind

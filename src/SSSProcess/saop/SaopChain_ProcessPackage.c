@@ -6,8 +6,6 @@ int *PaCo_GetStoreArray(void *paco);
 int PaCo_StoreSamplePackage(void *paco, const void *data, int flags);
 int PaCo_StoreInfoPackage(void *paco, const void *data);
 
-extern char s_08156978[], s_081569d0[], s_08156a24[], s_08156a34[];
-
 static inline int SaopChain_ConvertInput(struct SaopChain *chain, const char *info, const char *samples,
                                          unsigned int size, int *store, int *total)
 {
@@ -18,10 +16,10 @@ static inline int SaopChain_ConvertInput(struct SaopChain *chain, const char *in
 
     for (i = 0; i < chain->channels; i++) {
         if (chain->inputs[i] != 0) {
-            SaopDbgInfo_Trace(chain->dbg, 3, s_08156a24, i + 1, bytes, samples);
+            SaopDbgInfo_Trace(chain->dbg, 3, "PRE_CC_SRC_IN", i + 1, bytes, samples);
             if (StarRec_CC_OutputProcessing(chain->inputs[i], samples, info, &count, 0) != 0)
                 ret = 7;
-            SaopDbgInfo_Trace(chain->dbg, 3, s_08156a34, i + 1, 0, 0);
+            SaopDbgInfo_Trace(chain->dbg, 3, "POST_CC_SRC_IN", i + 1, 0, 0);
             if (count < 0)
                 ret = 7;
             else {
@@ -61,7 +59,8 @@ int SaopChain_ProcessPackage(struct SaopChain *chain, unsigned int type, char *d
             }
             if (data == 0 || size == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(chain->cdispatcher, s_08156978);
+                CDispatcher_SendError2Router(chain->cdispatcher,
+                    "saopCoreProcessAMXStreamPackage(): The databuffer of a AMX_CTRL_MSG_HANDSFREE is empty.");
             } else {
                 info = data;
                 samples = data + 16;
@@ -72,7 +71,8 @@ int SaopChain_ProcessPackage(struct SaopChain *chain, unsigned int type, char *d
                 samples = data;
             if (samples == 0 || size == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(chain->cdispatcher, s_081569d0);
+                CDispatcher_SendError2Router(chain->cdispatcher,
+                    "saopCoreProcessAMXStreamPackage(): The audiobuffer of a AMX_CTRL_MSG_STD is empty.");
             } else {
                 store = PaCo_GetStoreArray(chain->paco);
                 if (store == 0)
@@ -116,10 +116,10 @@ int SaopChain_ProcessPackage(struct SaopChain *chain, unsigned int type, char *d
         case 5:
             for (i = 0; i < chain->channels; i++) {
                 if (chain->inputs[i] != 0) {
-                    SaopDbgInfo_Trace(chain->dbg, 3, s_08156a24, i + 1, 0, 0);
+                    SaopDbgInfo_Trace(chain->dbg, 3, "PRE_CC_SRC_IN", i + 1, 0, 0);
                     if (StarRec_CC_OutputProcessing(chain->inputs[i], 0, 0, &count, 1) != 0)
                         ret = 7;
-                    SaopDbgInfo_Trace(chain->dbg, 3, s_08156a34, i + 1, 0, 0);
+                    SaopDbgInfo_Trace(chain->dbg, 3, "POST_CC_SRC_IN", i + 1, 0, 0);
                 }
             }
             if (chain->f20 != 0) {

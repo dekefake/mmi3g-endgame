@@ -1,29 +1,29 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -fno-unit-at-a-time */
-static const int acelpExp2Series[7] = {0x2d88c6, 0x481860, 2560022, 1031500, 327811, 85635, 18947};
+const int acelpExp2Series[7] = {0x2d88c6, 0x481860, 2560022, 1031500, 327811, 85635, 18947};
 
-static const int acelpPitchGain[16] = {
+const int acelpPitchGain[16] = {
     0, 87, 133, 169, 201, 231, 262, 296, 330, 365, 399, 433, 468, 506, 553, 610
 };
 
-static const int acelpPulseScale[5] = {
+const int acelpPulseScale[5] = {
     0, 5743287, 4061117, 3315888, 2871643
 };
 
-static const int acelpGainMemory[16] = {
+const int acelpGainMemory[16] = {
     -7239426, -5855432, -4832379, -3949232, -3115807, -2316981, -1536129, -790767, -95342, 589812,
     1250030, 1912695, 2583746, 3324111, 4203832, 5512433
 };
 
-static const int acelpGainLevel[16] = {
+const int acelpGainLevel[16] = {
     95815, 151390, 212299, 284261, 374411, 487545, 631103, 807404, 1016047, 1274274, 1585010,
     1973115, 2463070, 3145940, 4207534, 6484362
 };
 
-static const int acelpGainPredict[6] = {
+const int acelpGainPredict[6] = {
     5443402, 1755577, 1002259, 520024, -245470, -153793
 };
 
-static const int acelpPitchFilter[123] = {
+const int acelpPitchFilter[123] = {
     7003, 0, -7461, 0, 8406, 0, -9883, 0, 11939, 0, -14625, 0, 17992, 0, -22097, 0, 27002, 0, -32775, 0,
     39491, 0, -47241, 0, 56127, 0, -66272, 0, 77829, 0, -90985, 0, 105978, 0, -123118, 0, 142814,
     0, -165619, 0, 192300, 0, -223955, 0, 262202, 0, -309537, 0, 370002, 0, -450597, 0, 564572, 0,

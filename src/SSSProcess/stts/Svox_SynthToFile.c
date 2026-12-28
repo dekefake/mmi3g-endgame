@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_081652d4[], s_081652dc[], s_08165318[];
-
 int SVOX_SynthItemFile(void *engine, void *channel, const char *name);
 
 int Svox_SynthToFile(struct Svox *svox, const char *text, int size)
@@ -20,9 +18,9 @@ int Svox_SynthToFile(struct Svox *svox, const char *text, int size)
         err = 0;
         if (text == 0 || size == 0) {
             err = 1;
-        } else if (StarRec_PAL_strncmp(text, s_081652d4, 4) == 0) {
+        } else if (StarRec_PAL_strncmp(text, "ITEM", 4) == 0) {
             type = 1;
-        } else if (StarRec_PAL_strncmp(text, s_081652dc, 4) == 0) {
+        } else if (StarRec_PAL_strncmp(text, "STR_", 4) == 0) {
             type = 2;
         } else {
             err = 1;
@@ -32,7 +30,8 @@ int Svox_SynthToFile(struct Svox *svox, const char *text, int size)
             ret = 1;
         } else if (type == 1) {
             len = size - 4;
-            if (dynstring_reset(svox->name) != 0 || dynstring_append(svox->name, s_08165318, text + 4, len, &len) != 0) {
+            if (dynstring_reset(svox->name) != 0 || dynstring_append(svox->name, "$mem(%d;%d;%d).isu", text + 4, len,
+                &len) != 0) {
                 ret = 1;
             } else if (Svox_SetState(svox, 2) == 0) {
                 SVOX_SynthItemFile(svox->engine, svox->channel, svox->name->text);

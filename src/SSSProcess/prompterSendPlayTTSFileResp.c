@@ -2,7 +2,6 @@
 
 int CDispatcher_SendError2Router(void *disp, const char *msg);
 int FUN_0805b004();
-extern char s_08129a90[], s_08129ae8[], s_08129b3c[], s_08129b50[];
 
 int prompterSendPlayTTSFileResp(void *resp, void *disp, void *err) __asm__("FUN_0805bd94");
 
@@ -13,13 +12,16 @@ int prompterSendPlayTTSFileResp(void *resp, void *disp, void *err)
     if (disp == 0)
         r = 6;
     else if (resp == 0) {
-        CDispatcher_SendError2Router(disp, s_08129a90);
+        CDispatcher_SendError2Router(disp,
+            "prompt_PlayTTSFile: prompterSendPlayTTSFileResp(), invalid parameter pRespGCFStruct !");
         r = 6;
     } else if (err == 0) {
-        CDispatcher_SendError2Router(disp, s_08129ae8);
+        CDispatcher_SendError2Router(disp,
+            "prompt_PlayTTSFile: prompterSendPlayTTSFileResp(), invalid parameter pErrorValue !");
         r = 6;
-    } else if (FUN_0805b004(disp, resp, s_08129b3c, err) != 1) {
-        CDispatcher_SendError2Router(disp, s_08129b50);
+    } else if (FUN_0805b004(disp, resp, "playttsfile_error", err) != 1) {
+        CDispatcher_SendError2Router(disp,
+            "prompt_PlayTTSFile: SendPlayTTSFileResp(), can't create and send response message");
         r = 9;
     }
     return r;

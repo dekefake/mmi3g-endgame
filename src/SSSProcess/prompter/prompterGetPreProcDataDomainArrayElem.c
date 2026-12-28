@@ -4,8 +4,6 @@
 struct PromptDomain *prompterGetPreProcDataDomainArrayElem(struct PromptInst *inst,
                                                            const char *domain) __asm__("FUN_080547d4");
 
-extern char s_0811d4bc[], s_0811d520[], s_0811d564[], s_0811d5b0[], s_0811d608[], s_0811d650[];
-
 struct PromptDomain *prompterGetPreProcDataDomainArrayElem(struct PromptInst *inst, const char *domain)
 {
     struct PromptDomain *elem = 0;
@@ -15,18 +13,23 @@ struct PromptDomain *prompterGetPreProcDataDomainArrayElem(struct PromptInst *in
 
     if (inst != 0 && inst->cdispatcher != 0) {
         if (inst->domains == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0811d4bc);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterGetPreProcDataDomainArrayElem: Invalid parameter pPromptInstHdl->pDynArrayPrompterDomain");
         } else if (domain == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0811d520);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterGetPreProcDataDomainArrayElem: Invalid parameter pDomain");
         } else if (StarRec_DynArray_GetSize(inst->domains, &size) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0811d564);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterGetPreProcDataDomainArrayElem: StarRec_DynArray_GetSize() failed !");
         } else if (size == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0811d5b0);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterGetPreProcDataDomainArrayElem: Invalid number of domain name array elements !");
         } else {
             i = 0;
             while (size > i) {
                 if (StarRec_DynArray_Get(inst->domains, i, &elem) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0811d608);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterGetPreProcDataDomainArrayElem: StarRec_DynArray_Get() failed !");
                     i = size;
                 } else {
                     i++;
@@ -37,7 +40,8 @@ struct PromptDomain *prompterGetPreProcDataDomainArrayElem(struct PromptInst *in
                 }
             }
             if (found == 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0811d650);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterGetPreProcDataDomainArrayElem: No element found for requested domain");
                 elem = 0;
             }
         }

@@ -59,13 +59,6 @@ int SAIPSrc_ReadF4(struct SAIPSrcData *src, int *no) __asm__("FUN_0809aaec");
 void SAIP_1179(struct Saip *saip) __asm__("FUN_080950c0");
 void SAIP_1180(struct Saip *saip) __asm__("FUN_0809510c");
 
-extern char s_08158814[], s_08158848[], s_0815887c[], s_08158888[], s_081588c0[], s_081588ec[], s_08158924[],
-    s_08158960[], s_0815899c[], s_08157ed8[], s_081589d8[], s_08157f10[], s_08158a0c[], s_08158a14[], s_08158a50[],
-    s_08158a78[], s_08158ab8[], s_08158ac4[], s_08158afc[], s_08158b38[], s_08158b3c[], s_08158b70[], s_08158bb0[],
-    s_08158c08[], s_08158c68[], s_08158ca0[], s_08158cdc[], s_08158d10[], s_08157eb8[], s_08158d48[], s_08158d7c[],
-    s_08158dc4[], s_08158dfc[], s_08158e44[], s_08158e88[], s_08158ec8[], s_08158f04[], s_08158f48[], s_08158f84[],
-    s_08158fbc[], s_08158ff8[], s_08159038[], s_08159080[], s_081590b8[], s_081590f8[], s_0815912c[];
-
 static inline int SAIP_SendStartMsgToAMX(struct Saip *saip)
 {
     int ret = 1;
@@ -82,30 +75,30 @@ static inline int SAIP_SendStartMsgToAMX(struct Saip *saip)
         if (channels != 0) {
             if (((struct SaipAmxChannel *)saip->amxCtrl)->setMuxType(saip->amxCtrl, 2) != 0) {
                 msg = 0;
-                SAIP_SendError(saip, s_081588ec);
+                SAIP_SendError(saip, "saip_SendStartMsgToAMX(): fpStatHdrSetMuxType() failed.");
                 ret = 3;
             } else if (((struct SaipAmxChannel *)saip->amxCtrl)->setSampleRate(saip->amxCtrl, saip->f140) != 0) {
                 msg = 0;
-                SAIP_SendError(saip, s_08158924);
+                SAIP_SendError(saip, "saip_SendStartMsgToAMX(): fpStatHdrSetSampleRate() failed.");
                 ret = 3;
             } else if (((struct SaipAmxChannel *)saip->amxCtrl)->setNumChannels(saip->amxCtrl, channels) != 0) {
                 msg = 0;
-                SAIP_SendError(saip, s_08158960);
+                SAIP_SendError(saip, "saip_SendStartMsgToAMX(): fpStatHdrSetNumChannels() failed.");
                 ret = 3;
             } else if (((struct SaipAmxChannel *)saip->amxCtrl)->setFrameSize(saip->amxCtrl, saip->f148 * 2) != 0) {
                 msg = 0;
-                SAIP_SendError(saip, s_0815899c);
+                SAIP_SendError(saip, "saip_SendStartMsgToAMX(): fpStatHdrSetFrameSize() failed.");
                 ret = 3;
             }
         }
         if (ret == 1) {
             if (((struct SaipAmxChannel *)saip->amxCtrl)->requestMsg(saip->amxCtrl, 3, 0, 0, &msg, 0) != 0) {
-                SAIP_SendError(saip, s_08157ed8);
+                SAIP_SendError(saip, "saip_SendCtrlDataToAMX(): fpRequestMsgBuffer() failed.");
                 ret = 3;
             } else if (saip->amxCtrl->sendMsg(saip->amxCtrl, msg, 100) != 0) {
                 saip->amxCtrl->releaseMsg(saip->amxCtrl, msg);
                 msg = 0;
-                SAIP_SendError(saip, s_081589d8);
+                SAIP_SendError(saip, " saip_SendStartMsgToAMX(): fpSendMsgIMQ() failed.");
                 ret = 3;
             }
         }
@@ -113,33 +106,33 @@ static inline int SAIP_SendStartMsgToAMX(struct Saip *saip)
             if (saip->f88[3] != 1 && saip->f152[1] != 0) {
                 if (((struct SaipAmxChannel *)saip->amxRefCtrl)->setMuxType(saip->amxRefCtrl, 2) != 0) {
                     msg = 0;
-                    SAIP_SendError(saip, s_081588ec);
+                    SAIP_SendError(saip, "saip_SendStartMsgToAMX(): fpStatHdrSetMuxType() failed.");
                     ret = 3;
                 } else if (((struct SaipAmxChannel *)saip->amxRefCtrl)->setSampleRate(saip->amxRefCtrl, saip->f140) !=
                            0) {
                     msg = 0;
-                    SAIP_SendError(saip, s_08158924);
+                    SAIP_SendError(saip, "saip_SendStartMsgToAMX(): fpStatHdrSetSampleRate() failed.");
                     ret = 3;
                 } else if (((struct SaipAmxChannel *)saip->amxRefCtrl)
                                ->setNumChannels(saip->amxRefCtrl, saip->f152[1]) != 0) {
                     msg = 0;
-                    SAIP_SendError(saip, s_08158960);
+                    SAIP_SendError(saip, "saip_SendStartMsgToAMX(): fpStatHdrSetNumChannels() failed.");
                     ret = 3;
                 } else if (((struct SaipAmxChannel *)saip->amxRefCtrl)
                                ->setFrameSize(saip->amxRefCtrl, saip->f148 * 2) != 0) {
                     msg = 0;
-                    SAIP_SendError(saip, s_0815899c);
+                    SAIP_SendError(saip, "saip_SendStartMsgToAMX(): fpStatHdrSetFrameSize() failed.");
                     ret = 3;
                 }
                 if (ret == 1) {
                     if (((struct SaipAmxChannel *)saip->amxRefCtrl)->requestMsg(saip->amxRefCtrl, 3, 0, 0, &msg, 0) !=
                         0) {
-                        SAIP_SendError(saip, s_08157ed8);
+                        SAIP_SendError(saip, "saip_SendCtrlDataToAMX(): fpRequestMsgBuffer() failed.");
                         ret = 3;
                     } else if (saip->amxRefCtrl->sendMsg(saip->amxRefCtrl, msg, 100) != 0) {
                         saip->amxRefCtrl->releaseMsg(saip->amxRefCtrl, msg);
                         msg = 0;
-                        SAIP_SendError(saip, s_08157f10);
+                        SAIP_SendError(saip, "saip_SendCtrlDataToAMX(): fpSendMsgIMQ() failed.");
                         ret = 3;
                     }
                 }
@@ -164,19 +157,19 @@ static inline int SAIP_SendRecogDataToAMX(struct Saip *saip)
             StarRec_PAL_SemaWait(saip->sema80);
         if (((struct SaipAmxChannel *)saip->amxCtrl)
                 ->requestMsg(saip->amxCtrl, 1, SAIP_1180, saip, &msg, saip->f48 * 2) != 0) {
-            SAIP_SendError(saip, s_08158ac4);
+            SAIP_SendError(saip, "saip_SendRecogDataToAMX(): fpRequestMsgBuffer() failed.");
             ret = 3;
         } else if (Pdb_Write(saip->pdb, msg) != 0) {
             saip->amxCtrl->releaseMsg(saip->amxCtrl, msg);
-            SAIP_SendError(saip, s_08158afc);
+            SAIP_SendError(saip, "saip_SendRecogDataToAMX(): StarRec_Pdb_GetPDBlock() failed.");
             ret = 3;
         } else {
             res = saip->sseResult;
-            SAIPDbgData_Dump(saip->dbgData, 3, saip->f148 * 2, res->data[0], s_08158b38, 0);
+            SAIPDbgData_Dump(saip->dbgData, 3, saip->f148 * 2, res->data[0], "AMX", 0);
             if (saip->amxCtrl->sendMsg(saip->amxCtrl, msg, 100) != 0) {
                 saip->amxCtrl->releaseMsg(saip->amxCtrl, msg);
                 msg = 0;
-                SAIP_SendError(saip, s_08158b3c);
+                SAIP_SendError(saip, "saip_SendRecogDataToAMX(): fpSendMsgIMQ() failed.");
                 ret = 3;
             }
         }
@@ -187,14 +180,14 @@ static inline int SAIP_SendRecogDataToAMX(struct Saip *saip)
         msg = 0;
         if (((struct SaipAmxChannel *)saip->amxRefCtrl)
                 ->requestMsg(saip->amxRefCtrl, 0, SAIP_1179, saip, &msg, saip->f148 * saip->f152[1] * 2) != 0) {
-            SAIP_SendError(saip, s_08158ac4);
+            SAIP_SendError(saip, "saip_SendRecogDataToAMX(): fpRequestMsgBuffer() failed.");
             ret = 3;
         } else {
             for (; i < (unsigned int)saip->f152[1] && ret == 1; i++) {
                 res = saip->sseResult;
                 if (res->ref[i] != 0) {
                     StarRec_PAL_memcpy((char *)msg + offset, res->ref[i], saip->f148 * 2);
-                    SAIPDbgData_Dump(saip->dbgData, 3, saip->f148 * 2, (char *)msg + offset, s_08158b38,
+                    SAIPDbgData_Dump(saip->dbgData, 3, saip->f148 * 2, (char *)msg + offset, "AMX",
                                      saip->f152[0] + i);
                     offset = (saip->f148 * (i + 1)) << 1;
                 } else
@@ -203,7 +196,7 @@ static inline int SAIP_SendRecogDataToAMX(struct Saip *saip)
             if (saip->amxRefCtrl->sendMsg(saip->amxRefCtrl, msg, 100) != 0) {
                 saip->amxCtrl->releaseMsg(saip->amxRefCtrl, msg);
                 msg = 0;
-                SAIP_SendError(saip, s_08158b3c);
+                SAIP_SendError(saip, "saip_SendRecogDataToAMX(): fpSendMsgIMQ() failed.");
                 ret = 3;
             }
         }
@@ -234,19 +227,21 @@ static inline int SAIP_SendHandsfreeDataToAMX(struct Saip *saip, struct SaipFram
         if (lock == 1)
             StarRec_PAL_SemaWait(saip->sema80);
         if (((struct SaipAmxChannel *)saip->amxCtrl)->requestMsg(saip->amxCtrl, 8, SAIP_1180, saip, &msg, len) != 0) {
-            SAIP_SendError(saip, s_08158b70);
+            SAIP_SendError(saip, " saip_SendHandsfreeDataToAMX(): fpRequestMsgBuffer() failed.");
             ret = 3;
         } else {
             if (saip->f32[0] == 1) {
                 if (((struct SaipAmxChannel *)saip->amxCtrl)
                         ->setValue(saip->amxCtrl, &msg, 1, 2,
                                    ((struct SaipSseResult *)saip->sseResult)->pitch->absolute) != 0) {
-                    SAIP_SendError(saip, s_08158bb0);
+                    SAIP_SendError(saip,
+                        " saip_SendHandsfreeDataToAMX(): fpDynHdrSetValue(AMX_VALUE_ID_PITCH_ABOVE_BG)() failed.");
                     ret = 3;
                 } else if (((struct SaipAmxChannel *)saip->amxCtrl)
                                ->setValue(saip->amxCtrl, &msg, 2, 2,
                                           ((struct SaipSseResult *)saip->sseResult)->pitch->voicing) != 0) {
-                    SAIP_SendError(saip, s_08158c08);
+                    SAIP_SendError(saip,
+                        " saip_SendHandsfreeDataToAMX(): fpDynHdrSetValue(AMX_VALUE_ID_PITCH_VOICE_PRESENT)() failed.");
                     ret = 3;
                 }
             }
@@ -257,7 +252,7 @@ static inline int SAIP_SendHandsfreeDataToAMX(struct Saip *saip, struct SaipFram
                     res = saip->sseResult;
                     if (res->data[i] != 0) {
                         StarRec_PAL_memcpy((char *)msg + offset, res->data[i], size);
-                        SAIPDbgData_Dump(saip->dbgData, 3, size, (char *)msg + offset, s_08158b38, i + 1);
+                        SAIPDbgData_Dump(saip->dbgData, 3, size, (char *)msg + offset, "AMX", i + 1);
                         offset += size;
                     } else
                         ret = 3;
@@ -267,7 +262,7 @@ static inline int SAIP_SendHandsfreeDataToAMX(struct Saip *saip, struct SaipFram
                         res = saip->sseResult;
                         if (res->ref[i] != 0) {
                             StarRec_PAL_memcpy((char *)msg + offset, res->ref[i], size);
-                            SAIPDbgData_Dump(saip->dbgData, 3, size, (char *)msg + offset, s_08158b38,
+                            SAIPDbgData_Dump(saip->dbgData, 3, size, (char *)msg + offset, "AMX",
                                              saip->f152[0] + i + 1);
                             offset += size;
                         } else
@@ -276,7 +271,7 @@ static inline int SAIP_SendHandsfreeDataToAMX(struct Saip *saip, struct SaipFram
                 }
                 if (ret == 1) {
                     if (saip->amxCtrl->sendMsg(saip->amxCtrl, msg, 100) != 0) {
-                        SAIP_SendError(saip, s_08158c68);
+                        SAIP_SendError(saip, "saip_SendHandsfreeDataToAMX(): fpSendMsgIMQ() failed.");
                         ret = 3;
                     }
                 } else if (msg != 0) {
@@ -296,18 +291,21 @@ static inline int SAIP_SendHandsfreeDataToAMX(struct Saip *saip, struct SaipFram
                 if (((struct SaipAmxChannel *)saip->amxRefCtrl)
                         ->requestMsg(saip->amxRefCtrl, 8, SAIP_1179, saip, &msg,
                                      size * saip->f152[1] + sizeof(*info)) != 0) {
-                    SAIP_SendError(saip, s_08158ca0);
+                    SAIP_SendError(saip, "saip_SendHandsfreeDataToAMX(): fpRequestMsgBuffer() failed.");
                     ret = 3;
                 } else if (saip->f32[0] == 1) {
                     if (((struct SaipAmxChannel *)saip->amxRefCtrl)
                             ->setValue(saip->amxRefCtrl, &msg, 1, 2,
                                        ((struct SaipSseResult *)saip->sseResult)->pitch->absolute) != 0) {
-                        SAIP_SendError(saip, s_08158bb0);
+                        SAIP_SendError(saip,
+                            " saip_SendHandsfreeDataToAMX(): fpDynHdrSetValue(AMX_VALUE_ID_PITCH_ABOVE_BG)() failed.");
                         ret = 3;
                     } else if (((struct SaipAmxChannel *)saip->amxRefCtrl)
                                    ->setValue(saip->amxRefCtrl, &msg, 2, 2,
                                               ((struct SaipSseResult *)saip->sseResult)->pitch->voicing) != 0) {
-                        SAIP_SendError(saip, s_08158c08);
+                        SAIP_SendError(saip,
+                            " saip_SendHandsfreeDataToAMX(): fpDynHdrSetValue(AMX_VALUE_ID_PITCH_VOICE_PRESENT)() "
+                            "failed.");
                         ret = 3;
                     }
                 }
@@ -318,7 +316,7 @@ static inline int SAIP_SendHandsfreeDataToAMX(struct Saip *saip, struct SaipFram
                         res = saip->sseResult;
                         if (res->ref[i] != 0) {
                             StarRec_PAL_memcpy((char *)msg + offset, res->ref[i], size);
-                            SAIPDbgData_Dump(saip->dbgData, 3, size, (char *)msg + offset, s_08158b38,
+                            SAIPDbgData_Dump(saip->dbgData, 3, size, (char *)msg + offset, "AMX",
                                              saip->f152[0] + i + 1);
                             offset += size;
                         } else
@@ -328,7 +326,7 @@ static inline int SAIP_SendHandsfreeDataToAMX(struct Saip *saip, struct SaipFram
                         if (saip->amxRefCtrl->sendMsg(saip->amxRefCtrl, msg, 100) != 0) {
                             saip->amxCtrl->releaseMsg(saip->amxRefCtrl, msg);
                             msg = 0;
-                            SAIP_SendError(saip, s_08158c68);
+                            SAIP_SendError(saip, "saip_SendHandsfreeDataToAMX(): fpSendMsgIMQ() failed.");
                             ret = 3;
                         }
                     } else {
@@ -376,30 +374,30 @@ static inline int SAIP_ResetAMXPackets(struct Saip *saip)
     int type = 1;
 
     if (SAIPDevData_DevDataGetCBData(saip->devDataList, &dev) != 1) {
-        SAIP_SendError(saip, s_08158d7c);
+        SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPDevData_DevDataListGetBuffer() failed.");
         ret = 3;
     } else if (dev == 0) {
-        SAIP_SendError(saip, s_08158dc4);
+        SAIP_SendError(saip, "saip_ReleaseAMXPackets(): no DevData buffer available.");
         ret = 3;
     } else if (SAIPDevData_DevDataListGetElemCnt(saip->devDataList, &cnt) != 1) {
-        SAIP_SendError(saip, s_08158dfc);
+        SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPDevData_DevDataListGetElemCnt() failed.");
         ret = 3;
     } else {
         while (i < cnt && ret == 1 && dev != 0) {
             if (SAIPDevData_DevDataListGetBuffer(dev, &cb) != 1) {
-                SAIP_SendError(saip, s_08158e44);
+                SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPDevData_DevDataGetCBData() failed.");
                 ret = 3;
             } else if ((ret = SAIPDevCBData_GetDevType(cb, &type)) != 1)
-                SAIP_SendError(saip, s_08158e88);
+                SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPDevCBData_GetDevType() failed.");
             else if (type == 0) {
                 if (SAIPDevCBData_GetPaCo(cb, &paco) != 1) {
-                    SAIP_SendError(saip, s_08158ec8);
+                    SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPDevCBData_GetPACO() failed.");
                     ret = 3;
                 } else if (paco == 0) {
-                    SAIP_SendError(saip, s_08158f04);
+                    SAIP_SendError(saip, "saip_ReleaseAMXPackets(): no paco handle available for the device.");
                     ret = 3;
                 } else if (SAIPDevData_ResetAMXPckts(dev) != 1)
-                    SAIP_SendError(saip, s_08158f48);
+                    SAIP_SendError(saip, "saip_ResetAMXPackets(): SAIPDevData_ResetAMXPckts() failed.");
             }
             if (ret == 1) {
                 ret = SAIPDevData_DevDataGetNext(dev, &next);
@@ -429,54 +427,55 @@ static inline int SAIP_ReleaseAMXPackets(struct Saip *saip)
     int *release;
 
     if (SAIPDevData_DevDataGetCBData(saip->devDataList, &dev) != 1) {
-        SAIP_SendError(saip, s_08158d7c);
+        SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPDevData_DevDataListGetBuffer() failed.");
         ret = 3;
     } else if (dev == 0) {
-        SAIP_SendError(saip, s_08158dc4);
+        SAIP_SendError(saip, "saip_ReleaseAMXPackets(): no DevData buffer available.");
         ret = 3;
     } else if (SAIPDevData_DevDataListGetElemCnt(saip->devDataList, &cnt) != 1) {
-        SAIP_SendError(saip, s_08158dfc);
+        SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPDevData_DevDataListGetElemCnt() failed.");
         ret = 3;
     } else {
         while (i < cnt && ret == 1 && dev != 0) {
             if (SAIPDevData_DevDataListGetBuffer(dev, &cb) != 1) {
-                SAIP_SendError(saip, s_08158e44);
+                SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPDevData_DevDataGetCBData() failed.");
                 ret = 3;
             } else if ((ret = SAIPDevCBData_GetDevType(cb, &type)) != 1)
-                SAIP_SendError(saip, s_08158e88);
+                SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPDevCBData_GetDevType() failed.");
             else if (type == 0) {
                 if (SAIPDevCBData_GetPaCo(cb, &paco) != 1) {
-                    SAIP_SendError(saip, s_08158ec8);
+                    SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPDevCBData_GetPACO() failed.");
                     ret = 3;
                 } else if (paco == 0) {
-                    SAIP_SendError(saip, s_08158f04);
+                    SAIP_SendError(saip, "saip_ReleaseAMXPackets(): no paco handle available for the device.");
                     ret = 3;
                 } else if ((release = PaCo_GetReleaseArray(paco)) == 0) {
-                    SAIP_SendError(saip, s_08158fbc);
+                    SAIP_SendError(saip, "saip_ReleaseAMXPackets(): no paco release array available.");
                     ret = 3;
                 } else if (SAIPDevCBData_GetF36(cb, &saip->f56[0]) != 1) {
-                    SAIP_SendError(saip, s_08158ff8);
+                    SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPSrcData_GetChannelNo() failed.");
                     ret = 3;
                 } else {
                     ret = SAIPDevCBData_GetSrcList(cb, &src);
                     while (cb != 0 && ret == 1 && src != 0) {
                         if (SAIPSrc_ReadF0(src, &input) == 1) {
                             if (SAIPSrc_ReadF4(src, &no) != 1) {
-                                SAIP_SendError(saip, s_08158ff8);
+                                SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPSrcData_GetChannelNo() failed.");
                                 ret = 3;
                             } else if (StarRec_CC_InputGetProcessedSamples(input, &samples) != 0)
-                                SAIP_SendError(saip, s_08159038);
+                                SAIP_SendError(saip,
+                                    "saip_ReleaseAMXPackets(): StarRec_CC_InputGetProcessedSamples() failed.");
                             else {
                                 release[no - 1] = samples;
                                 if ((ret = SAIPSrcData_GetNext(src, &nextSrc)) != 1)
-                                    SAIP_SendError(saip, s_08159080);
+                                    SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPSrcData_GetNext() failed.");
                                 else
                                     src = nextSrc;
                             }
                         }
                     }
                     if (SAIPDevData_ReleaseAMXPckts(dev) != 1)
-                        SAIP_SendError(saip, s_081590b8);
+                        SAIP_SendError(saip, "saip_ReleaseAMXPackets(): SAIPDevData_ReleaseAMXPckts() failed.");
                 }
             }
             if (ret == 1) {
@@ -498,21 +497,21 @@ static inline int SAIP_HandleAMXPackets(struct Saip *saip)
         ret = 5;
     else if (saip->f56[0] == 1) {
         if (SAIP_SendEndMsgToAMX(saip) != 1)
-            SAIP_SendError(saip, s_08158d10);
+            SAIP_SendError(saip, "saip_HandleAMXPackets(): SAIP_SendEndMsgToAMX() failed.");
         StarRec_CC_FinalErrorString(saip->cc, &msg);
-        SAIPDbgData_Dump(saip->dbgData, 4, StarRec_PAL_strlen(msg), msg, s_08157eb8, 0);
+        SAIPDbgData_Dump(saip->dbgData, 4, StarRec_PAL_strlen(msg), msg, "CC", 0);
         if (StarRec_CC_Reset(saip->cc) != 0) {
-            SAIP_SendError(saip, s_08158d48);
+            SAIP_SendError(saip, "saip_HandleAMXPackets(): StarRec_CC_Reset() failed.");
             ret = 9;
         }
         if (SAIP_ResetAMXPackets(saip) != 1) {
-            SAIP_SendError(saip, s_08158f84);
+            SAIP_SendError(saip, "saip_HandleAMXPackets(): saip_ResetAMXPackets() failed.");
             ret = 3;
         }
         saip->f56[0] = 0;
         saip->f56[1] = 1;
     } else if (SAIP_ReleaseAMXPackets(saip) != 1) {
-        SAIP_SendError(saip, s_08158f84);
+        SAIP_SendError(saip, "saip_HandleAMXPackets(): saip_ResetAMXPackets() failed.");
         ret = 3;
     }
     return ret;
@@ -536,9 +535,9 @@ void *SAIP_SyncThread(void *arg)
     saip = arg;
     do {
         if (StarRec_PAL_SemaWait(saip->threadSema) != 0)
-            SAIP_SendError(saip, s_08158814);
+            SAIP_SendError(saip, "saip_SyncThread(): StarRec_PAL_SemaWait() failed.");
         else if ((err = StarRec_PAL_MutexWait(saip->mutex)) != 0)
-            SAIP_SendError(saip, s_08158848);
+            SAIP_SendError(saip, "saip_SyncThread(): StarRec_PAL_MutexWait() failed.");
         else {
             if (saip->stop == 1) {
                 stop = 1;
@@ -549,14 +548,15 @@ void *SAIP_SyncThread(void *arg)
                 last = 0;
                 more = 1;
                 while (ret == 1 && more != 0 && last == 0) {
-                    SAIPDbgData_Dump(saip->dbgData, 2, 0, 0, s_0815887c, 0);
+                    SAIPDbgData_Dump(saip->dbgData, 2, 0, 0, "PRE_CC_SRC", 0);
                     if ((rc = StarRec_CC_InputProcessing(saip->cc, (void *)saip->f164[1], &info, &more, &last)) != 0) {
-                        SAIP_SendError(saip, s_08158888);
+                        SAIP_SendError(saip, "saip_SyncThread(): StarRec_CC_InputProcessing() failed.");
                         ret = 9;
                     } else {
                         StarRec_CC_GetControlValue(saip->cc, 3, &overruns);
                         if (lastOverruns != overruns) {
-                            CDispatcher_SendInfo2Router(saip->cdispatcher, s_081588c0);
+                            CDispatcher_SendInfo2Router(saip->cdispatcher,
+                                "saip_SyncThread(): input overrun occurred.");
                             lastOverruns = overruns;
                         }
                         if (more != 0 || last != 0) {
@@ -564,37 +564,38 @@ void *SAIP_SyncThread(void *arg)
                                 SAIP_SendStartMsgToAMX(saip);
                             ret = SAIPDbgData_DumpSrcChannels(saip->dbgData, (short **)saip->f164[1], saip->f164[0],
                                                               saip->f144);
-                            SAIPDbgData_Dump(saip->dbgData, 5, 0, 0, s_08158a0c, 0);
+                            SAIPDbgData_Dump(saip->dbgData, 5, 0, 0, "PRE_SSE", 0);
                             if (StarRec_PAL_MutexWait(saip->sseMutex) != 0) {
-                                SAIP_SendError(saip, s_08158a14);
+                                SAIP_SendError(saip, "saip_SyncThread(): StarRec_PAL_MutexWait(pSSEMutex) failed.");
                                 ret = 3;
                             } else {
                                 if (sseProcess(saip->sse, saip->sseResult, saip->dataBufs, saip->recvBufs,
                                                saip->refBufs) != 0) {
-                                    SAIP_SendError(saip, s_08158a50);
+                                    SAIP_SendError(saip, "saip_SyncThread(): sseProcess() failed.");
                                     ret = 8;
                                     SAIP_SendSSEError(saip);
                                 }
                                 if (StarRec_PAL_MutexSignal(saip->sseMutex) != 0) {
-                                    SAIP_SendError(saip, s_08158a78);
+                                    SAIP_SendError(saip,
+                                        "saip_SyncThread(): StarRec_PAL_MutexSignal(pSSEMutex) failed.");
                                     ret = 3;
                                 }
                             }
-                            SAIPDbgData_Dump(saip->dbgData, 5, 0, 0, s_08158ab8, 0);
+                            SAIPDbgData_Dump(saip->dbgData, 5, 0, 0, "POST_SSE", 0);
                             if (ret == 1) {
                                 if ((ret = SAIP_SendSSEDataToAMX(saip, &info)) != 1)
-                                    SAIP_SendError(saip, s_08158cdc);
+                                    SAIP_SendError(saip, "saip_SyncThread(): saip_SendSSEDataToAMX() failed.");
                             }
                         }
                     }
                 }
                 if (saip->f88[0] == 1) {
                     if (SAIP_HandleAMXPackets(saip) != 1)
-                        SAIP_SendError(saip, s_081590f8);
+                        SAIP_SendError(saip, "saip_SyncThread(): saip_HandleAMXPackets() failed.");
                 }
             }
             if (StarRec_PAL_MutexSignal(saip->mutex) != 0)
-                SAIP_SendError(saip, s_0815912c);
+                SAIP_SendError(saip, "saip_SyncThread(): StarRec_PAL_MutexSignal() failed.");
         }
     } while (stop == 0);
     return 0;

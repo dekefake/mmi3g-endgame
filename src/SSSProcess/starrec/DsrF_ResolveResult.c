@@ -59,8 +59,6 @@ struct ResultNode {
     int value;
 };
 
-extern char s_08160adc[];
-
 const char *Srec_GetText(void *srec, int offset) __asm__("FUN_080bedf0");
 int DsrF_ResolveResult(int handle, struct ResultNode *node, unsigned short last) __asm__("FUN_080b0728");
 
@@ -143,7 +141,7 @@ int DsrF_ResolveResult(int handle, struct ResultNode *node, unsigned short last)
         case 0:
             break;
         default:
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160adc);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "invalid parser result type");
             return 21;
         }
         node = node->next;

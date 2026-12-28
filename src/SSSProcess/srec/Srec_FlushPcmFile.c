@@ -12,8 +12,6 @@ int DataBuf_Read(void *buffer, short *data, int count) __asm__("FUN_0810ced0");
 int DataBuf_Skip(void *buffer, int count) __asm__("FUN_0810cf58");
 int Srec_FlushPcmFile(char *srec, struct SrecPcmFile *pcm) __asm__("FUN_080b35a4");
 
-extern char s_081610c8[], s_081610ec[];
-
 int Srec_FlushPcmFile(char *srec, struct SrecPcmFile *pcm)
 {
     if (pcm) {
@@ -22,7 +20,7 @@ int Srec_FlushPcmFile(char *srec, struct SrecPcmFile *pcm)
         short data[1024];
 
         if (overflow) {
-            StarRec_PAL_strcpy(srec + 824, s_081610c8);
+            StarRec_PAL_strcpy(srec + 824, "PCM Buffer overflow for PCM file ");
             StarRec_PAL_strcat(srec + 824, pcm->name);
             StarRec_PAL_fclose(pcm->file);
             DsrPhase_2550(&pcm->buffer);
@@ -37,7 +35,7 @@ int Srec_FlushPcmFile(char *srec, struct SrecPcmFile *pcm)
             if (DataBuf_Skip(pcm->buffer, count))
                 return 21;
             if (count != StarRec_PAL_fwrite(data, 2, count, pcm->file)) {
-                StarRec_PAL_strcpy(srec + 824, s_081610ec);
+                StarRec_PAL_strcpy(srec + 824, "error writing data to PCM file ");
                 StarRec_PAL_strcat(srec + 824, pcm->name);
                 return 21;
             }

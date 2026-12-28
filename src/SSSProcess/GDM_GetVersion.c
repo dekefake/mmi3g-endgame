@@ -27,12 +27,6 @@ int GdmRes_GetVersion(void *res, struct GdmVersionInfo *info) __asm__("FUN_080a7
 int GDM_BuildVersionReply(char **reply, void *req, struct GdmVersionEntry **list, unsigned int n, int a, int b,
                           const char *status) __asm__("FUN_08052b04");
 
-extern const char str_ID_GCFGDM[] __asm__("s_0811c254");
-extern const char str_gcfgdmVersion[] __asm__("s_0811c260");
-extern const char str_ID_GDM[] __asm__("s_0811c268");
-extern const char str_SSS_ERROR[] __asm__("s_0811c270");
-extern const char str_SSS_OK[] __asm__("s_0811c27c");
-
 int GDM_GetVersion(const char *msg, char **out) __asm__("FUN_08050848");
 
 int GDM_GetVersion(const char *msg, char **out)
@@ -69,9 +63,9 @@ int GDM_GetVersion(const char *msg, char **out)
                 } else if ((ent = internStarRec_PAL_calloc(cnt, 12)) == 0) {
                     ret = 1;
                 } else {
-                    ent[0].name = stringpool_add(pool, str_ID_GCFGDM);
-                    ent[0].version = stringpool_add(pool, str_gcfgdmVersion);
-                    ent[1].name = stringpool_add(pool, str_ID_GDM);
+                    ent[0].name = stringpool_add(pool, "ID_GCFGDM");
+                    ent[0].version = stringpool_add(pool, "1.1.2");
+                    ent[1].name = stringpool_add(pool, "ID_GDM");
                     ent[1].version = 0;
                     ent[1].v[0] = info.v[0];
                     ent[1].v[1] = info.v[1];
@@ -81,9 +75,9 @@ int GDM_GetVersion(const char *msg, char **out)
                     n = cnt;
                 }
                 if (ret != 0)
-                    status = stringpool_add(pool, str_SSS_ERROR);
+                    status = stringpool_add(pool, "SSS_ERROR");
                 else
-                    status = stringpool_add(pool, str_SSS_OK);
+                    status = stringpool_add(pool, "SSS_OK");
                 if (GDM_BuildVersionReply(&reply, gcf, list, n, 0, 0, status) != 0) {
                     ret = 25;
                 } else {

@@ -16,8 +16,6 @@ int MsgQueue_DeInit(void *queue);
 void *DecoderWav_Thread(void *arg) __asm__("FUN_0809f110");
 int DecoderWav_Create(struct DecoderWav **out, struct WavCodecConfig *config) __asm__("FUN_0809f8ac");
 
-extern char s_0815e7e8[];
-
 int DecoderWav_Create(struct DecoderWav **out, struct WavCodecConfig *config)
 {
     int ret = 0;
@@ -74,7 +72,7 @@ int DecoderWav_Create(struct DecoderWav **out, struct WavCodecConfig *config)
                         ret = 10;
                     else if (MsgQueue_Init(codec, codec->config->queueSize) != 0)
                         ret = 10;
-                    else if (StarRec_PAL_ThreadInit(&codec->thread, s_0815e7e8, 3) != 0)
+                    else if (StarRec_PAL_ThreadInit(&codec->thread, "DecoderWav_DecoderThread", 3) != 0)
                         ret = 10;
                     else if (StarRec_PAL_ThreadCreate(codec->thread, DecoderWav_Thread, codec) != 0)
                         ret = 10;

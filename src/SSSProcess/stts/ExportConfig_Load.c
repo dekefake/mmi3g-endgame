@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_0816548c[], s_08165498[], s_081654a0[], s_081654a8[];
-
 int GCFStruct_setFVValueString(void *fv, const char *value);
 int GCFStruct_InitListFV(void **fv, const char *name);
 int ExportChannel_CreateMsg(void *channel, const char *name, int type, char **out) __asm__("FUN_080e3c38");
@@ -32,7 +30,7 @@ static inline int ExportChannel_CreateInfoMsg(struct Chan *chan, const char *nam
             ret = 3;
         else {
             StarRec_PAL_strcpy(gcf->address, name);
-            if (GCFStruct_InitFV(&fv, s_0816548c) != 0)
+            if (GCFStruct_InitFV(&fv, "GCF_Version") != 0)
                 ret = 5;
             else if (GCFStruct_setFVValueString(fv, (char *)chan->port->f0[1]) != 0)
                 ret = 5;
@@ -40,7 +38,7 @@ static inline int ExportChannel_CreateInfoMsg(struct Chan *chan, const char *nam
                 ret = 5;
             else
                 fv = 0;
-            if (GCFStruct_InitFV(&fv, s_08165498) != 0)
+            if (GCFStruct_InitFV(&fv, "INFO") != 0)
                 ret = 5;
             else if (GCFStruct_setFVValueString(fv, (char *)chan->port->f0[3]) != 0)
                 ret = 5;
@@ -48,7 +46,7 @@ static inline int ExportChannel_CreateInfoMsg(struct Chan *chan, const char *nam
                 ret = 5;
             else
                 fv = 0;
-            if (GCFStruct_InitFV(&fv, s_081654a0) != 0)
+            if (GCFStruct_InitFV(&fv, "VERSION") != 0)
                 ret = 5;
             else if (GCFStruct_setFVValueString(fv, (char *)chan->port->f0[2]) != 0)
                 ret = 5;
@@ -56,7 +54,7 @@ static inline int ExportChannel_CreateInfoMsg(struct Chan *chan, const char *nam
                 ret = 5;
             else
                 fv = 0;
-            if (GCFStruct_InitListFV(&fv, s_081654a8) != 0)
+            if (GCFStruct_InitListFV(&fv, "CONFIG") != 0)
                 ret = 5;
             else if (GCFStruct_AppendFV(gcf, fv) != 0)
                 ret = 5;

@@ -9,10 +9,9 @@ struct o528_l { char p[528]; int f; };
 struct o80_l { char p[80]; int f; };
 struct o84_l { char p[84]; int f; };
 struct o96_l { char p[96]; int f; };
-extern char s_08161574[];
-int FUN_08047cb4();
-int FUN_08048248();
-int FUN_0804acf0();
+int StarRec_PAL_strlen();
+int StarRec_PAL_strncmp();
+int atoi();
 int FUN_080b2742();
 int FUN_080b7958();
 int FUN_080bedf0();
@@ -69,12 +68,12 @@ L80ba4e6:
         } else {
             v32 = 0;
             v40 = FUN_080bedf0(v0, *(int *)(int)((int *)(*(int *)(int)((int *)((struct o96_l *)((struct o248_l *)v0)->f)->f + v20)) + v24));
-            if ((FUN_08048248(v40, (int)s_08161574, 6) == 0) && (v12 == -1)) {
+            if ((StarRec_PAL_strncmp(v40, (int)"@voice", 6) == 0) && (v12 == -1)) {
                 v48 = FUN_0810430a(((struct o40_l *)((struct o248_l *)v0)->f)->f, v4);
-                v36 = FUN_08047cb4(v48);
-                if (FUN_08048248(v40, v48, v36) == 0) {
+                v36 = StarRec_PAL_strlen(v48);
+                if (StarRec_PAL_strncmp(v40, v48, v36) == 0) {
                     v44 = ((v40 + v36) + 1);
-                    v12 = FUN_0804acf0(v44);
+                    v12 = atoi(v44);
                 }
             }
             if ((((struct o32_l *)(*(int *)v8))->f == 2500000) && (*(int *)(int)((int *)((struct o120_l *)((struct o248_l *)v0)->f)->f + v20) < ((struct o32_l *)(*(int *)v8))->f)) {

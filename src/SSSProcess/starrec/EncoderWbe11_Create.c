@@ -15,8 +15,6 @@ int MsgQueue_DeInit(void *queue);
 void *EncoderWbe11_Thread(void *arg) __asm__("FUN_080a3d68");
 int EncoderWbe11_Create(struct EncoderWbe11 **out, struct CodecConfig *config) __asm__("FUN_080a4244");
 
-extern char s_0815e918[];
-
 int EncoderWbe11_Create(struct EncoderWbe11 **out, struct CodecConfig *config)
 {
     int ret = 0;
@@ -62,7 +60,7 @@ int EncoderWbe11_Create(struct EncoderWbe11 **out, struct CodecConfig *config)
                     ret = 8;
                 else if (MsgQueue_Init(codec, codec->config->queueSize) != 0)
                     ret = 8;
-                else if (StarRec_PAL_ThreadInit(&codec->thread, s_0815e918, 3) != 0)
+                else if (StarRec_PAL_ThreadInit(&codec->thread, "EncoderWbe11_EncoderThread", 3) != 0)
                     ret = 8;
                 else if (StarRec_PAL_ThreadCreate(codec->thread, EncoderWbe11_Thread, codec) != 0)
                     ret = 8;

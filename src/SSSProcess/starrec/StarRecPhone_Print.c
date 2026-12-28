@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "starrec.h"
 
-extern short phoneCodes[] __asm__("d_08179b24");
+extern const short phoneCodes[256];
 
 int StarRecPhone_Print(short code, char *text)
 {

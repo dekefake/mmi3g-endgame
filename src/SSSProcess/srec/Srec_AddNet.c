@@ -8,8 +8,6 @@ void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
 int Srec_120(int flags) __asm__("FUN_080c118c");
 int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data) __asm__("FUN_080bda0c");
 
-extern char s_0816167c[];
-
 int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
 {
     unsigned int length;
@@ -99,7 +97,7 @@ int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
         return -5;
     *data = out;
     *size = length;
-    StarRec_PAL_memcpy(out, s_0816167c, 12);
+    StarRec_PAL_memcpy(out, "TEP_V100\r\n\r\n", 12);
     out += 12;
     StarRec_PAL_memcpy(out, &order, 4);
     out += 4;

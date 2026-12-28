@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_0815b128[], s_0815b138[], s_0815b18c[], s_0815b19c[];
-
 int SaipEventLists_Add(struct SaipEventLists *lists, struct GCFStruct *gcf)
 {
     const char *destAddr = 0;
@@ -19,10 +17,14 @@ int SaipEventLists_Add(struct SaipEventLists *lists, struct GCFStruct *gcf)
         event = internStarRec_PAL_calloc(1, sizeof(*event));
         if (event == 0)
             ret = 2;
-        else if (GCFStruct_GetString(gcf, s_0815b18c, &destAddr) != 0) {
+        else if (GCFStruct_GetString(gcf, "evnt_dest_addr", &destAddr) != 0) {
             ret = 3;
             SaipEvent_DeInit(&event);
-        } else if (SaipEventLists_DupString(lists, &event->destAddr, destAddr) != 1 || GCFStruct_GetInteger(gcf, s_0815b19c, &cycleTime) != 0 || SaipEventLists_SetCycleTime(lists, event, *cycleTime) != 1 || GCFStruct_GetNextFV4Name(gcf->values, s_0815b138, &params) != 0 || SaipEventLists_AddParams(lists, event, params) != 1 || GCFStruct_GetIdentifier(gcf, s_0815b128, &trigger) != 0) {
+        } else if (SaipEventLists_DupString(lists, &event->destAddr, destAddr) != 1 || GCFStruct_GetInteger(gcf,
+            "event_cycle_time", &cycleTime) != 0 || SaipEventLists_SetCycleTime(lists, event,
+            *cycleTime) != 1 || GCFStruct_GetNextFV4Name(gcf->values, "event_params",
+            &params) != 0 || SaipEventLists_AddParams(lists, event, params) != 1 || GCFStruct_GetIdentifier(gcf,
+            "event_trigger", &trigger) != 0) {
             ret = 3;
             SaipEvent_DeInit(&event);
         } else {

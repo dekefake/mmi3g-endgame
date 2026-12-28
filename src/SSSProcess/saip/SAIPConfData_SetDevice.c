@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_0815af18[], s_0815af20[], s_0815af28[], s_0815af30[];
-
 int SAIPConfData_SetDevice(struct SAIPConfData *conf, int devNo, unsigned int devType)
 {
     int ret = 1;
@@ -13,13 +11,13 @@ int SAIPConfData_SetDevice(struct SAIPConfData *conf, int devNo, unsigned int de
     } else {
         switch (devType) {
         case 0:
-            prefix = s_0815af18;
+            prefix = "Inp_";
             break;
         case 1:
-            prefix = s_0815af20;
+            prefix = "Ref_";
             break;
         case 2:
-            prefix = s_0815af28;
+            prefix = "Rec_";
             break;
         default:
             ret = 3;
@@ -28,7 +26,7 @@ int SAIPConfData_SetDevice(struct SAIPConfData *conf, int devNo, unsigned int de
         if (ret == 1) {
             if (dynstring_reset(conf->key) != 0 || dynstring_append(conf->key, prefix) != 0) {
                 ret = 3;
-            } else if (dynstring_append(conf->key, s_0815af30, devNo + 1) != 0) {
+            } else if (dynstring_append(conf->key, "%d", devNo + 1) != 0) {
                 ret = 3;
             } else {
                 conf->devNo = devNo;

@@ -21,17 +21,11 @@ int SSDsr_GetStringList(void *dsr, struct GCFStruct *msg, const char *name, cons
 void SSDsr_FreeList(const char ***list) __asm__("FUN_080e6804");
 int DSR_GetTEPPhonetic(void *data, struct GCFStruct *msg) __asm__("FUN_0806ac7c");
 
-extern char s_08136344[], s_0813644c[], s_081364d4[], s_081364dc[], s_08137ea0[], s_081394a0[], s_081394e4[],
-    s_0813ada0[], s_0813b73c[], s_0813b770[], s_0813b7a0[], s_0813b7cc[], s_0813b800[], s_0813b838[], s_0813b848[],
-    s_0813b894[], s_0813b8a0[], s_0813c570[], s_0813c5a4[], s_0813c60c[], s_0813c64c[], s_0813c67c[], s_0813c6d4[],
-    s_0813c71c[], s_0813c790[], s_0813c7c0[], s_0813c81c[], s_0813c854[], s_0813c8b8[], s_0813c908[], s_0813c940[],
-    s_0813c998[], s_0813c9a8[], s_0813c9f8[], s_0813ca08[];
-
 #define SEND_ERROR(e, m) CDispatcher_SendError2Router((e)->cdispatcher, m)
 #define SET_ERROR(e, p, m)                                                                                             \
     do {                                                                                                               \
         if (SSDsr_SetErrorMsg((e)->dsr, p, m) != 1)                                                                    \
-            SEND_ERROR(e, s_0813b770);                                                                                 \
+            SEND_ERROR(e, "DSR_GetTEPPhonetic: SSDsr_SetErrorMsg() failed"); \
     } while (0)
 
 static inline const char *SSDsrEnroll_GetTEPPhonetic(struct SSDsrEnroll *enroll, const char *rulename,
@@ -40,7 +34,7 @@ static inline const char *SSDsrEnroll_GetTEPPhonetic(struct SSDsrEnroll *enroll,
 {
     char phon[1039] = "\0";
     unsigned int len;
-    const char *result = s_081364d4;
+    const char *result = "DSR_OK";
     struct DynString *elem = 0;
     struct DynString *text = 0;
     unsigned int i = 0;
@@ -50,32 +44,32 @@ static inline const char *SSDsrEnroll_GetTEPPhonetic(struct SSDsrEnroll *enroll,
     int ok = 0;
 
     if (enroll->cdispatcher == 0) {
-        result = s_081364dc;
+        result = "DSR_ERROR";
     } else if (enroll->dsr == 0) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), invalid parameter ssEnroll->recognizer !");
-        result = s_081364dc;
+        result = "DSR_ERROR";
     } else if (rulename == 0) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), invalid parameter pRulename !");
-        result = s_081364dc;
+        result = "DSR_ERROR";
     } else if (list == 0) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), invalid parameter ppOrthographyArray !");
-        result = s_081364dc;
+        result = "DSR_ERROR";
     } else if (*list == 0 || list[i] == 0) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), invalid parameter *ppOrthographyArray !");
-        result = s_081364dc;
+        result = "DSR_ERROR";
     } else if (ttsInfo == 0) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), invalid parameter ttsInfo!");
-        result = s_081364dc;
+        result = "DSR_ERROR";
     } else if (consistent == 0) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), invalid parameter pPhoConsistency !");
-        result = s_081364dc;
+        result = "DSR_ERROR";
     } else if (tags == 0 || list[i] == 0) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), invalid parameter pPhoTagListFV !");
-        result = s_081364dc;
+        result = "DSR_ERROR";
     } else if (dynstring_init(&elem) != 0) {
         SET_ERROR(enroll, "Error: dynstring_init() failed !", 0);
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), dynstring_init() failed !");
-        result = s_081364dc;
+        result = "DSR_ERROR";
     } else {
         *consistent = 1;
         while (list[i] != 0 && !stop) {
@@ -94,27 +88,27 @@ static inline const char *SSDsrEnroll_GetTEPPhonetic(struct SSDsrEnroll *enroll,
                                        DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 0) {
                             SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), dynstring_append() failed");
                         } else {
-                            if (list[i] != 0 && dynstring_append(text, s_081394a0, list[i]) != 0)
+                            if (list[i] != 0 && dynstring_append(text, "%s ", list[i]) != 0)
                                 SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), dynstring_append() failed");
-                            if (rulename != 0 && dynstring_append(text, s_081394a0, rulename) != 0)
+                            if (rulename != 0 && dynstring_append(text, "%s ", rulename) != 0)
                                 SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), dynstring_append() failed");
-                            if (dynstring_append(text, s_081394e4, phon) != 0)
+                            if (dynstring_append(text, "%s )", phon) != 0)
                                 SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), dynstring_append() failed");
                         }
                         ok = 1;
                         if (SSDsrEnroll_EvaluateTEError(enroll, status, text->text, &ok) != 1) {
                             SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), SSDsrEnroll_EvaluateTEError() failed");
-                            SET_ERROR(enroll, s_08136344, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)));
+                            SET_ERROR(enroll, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)));
                             if (text != 0) {
                                 if (dynstring_deInit(&text) != 0)
                                     SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), dynstring_deinit() failed");
                             }
-                            result = s_081364dc;
+                            result = "DSR_ERROR";
                             *consistent = 0;
                             stop = 1;
                         } else {
                             if (ok == 0) {
-                                result = s_081364dc;
+                                result = "DSR_ERROR";
                                 *consistent = 0;
                             }
                             if (text != 0) {
@@ -152,9 +146,11 @@ static inline const char *SSDsrEnroll_GetTEPPhonetic(struct SSDsrEnroll *enroll,
                     if (!stop) {
                         StarRec_PAL_strcpy(phon, escaped);
                     } else {
-                        SET_ERROR(enroll, s_0813c570, 0);
-                        SEND_ERROR(enroll, s_0813c5a4);
-                        result = s_081364dc;
+                        SET_ERROR(enroll, "Error: unable to escape symbols in phonetic string", 0);
+                        SEND_ERROR(enroll,
+                            "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), Error: unable to escape symbols in "
+                            "phonetic string");
+                        result = "DSR_ERROR";
                         stop = 1;
                         *consistent = 0;
                     }
@@ -162,38 +158,46 @@ static inline const char *SSDsrEnroll_GetTEPPhonetic(struct SSDsrEnroll *enroll,
                 if (stop != 1) {
                     if (inconsistent == 0 && *consistent == 1)
                         *consistent = 0;
-                    if (dynstring_append(elem, s_0813c60c, phon, ttsInfo, list[i]) != 0) {
-                        SET_ERROR(enroll, s_0813c64c, 0);
-                        SEND_ERROR(enroll, s_0813c67c);
-                        result = s_081364dc;
+                    if (dynstring_append(elem, "<phoneme alphabet=\"x-StarRec-sampa\" ph=\"%s\"%s> %s </phoneme>", phon,
+                        ttsInfo, list[i]) != 0) {
+                        SET_ERROR(enroll, "Error: Can not create phonetic tag element !", 0);
+                        SEND_ERROR(enroll,
+                            "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), can not create phonetic tag element !");
+                        result = "DSR_ERROR";
                         *consistent = 0;
                         stop = 1;
                     } else if (GCFStruct_AppendStringListFV(tags, elem->text) != 0) {
-                        SET_ERROR(enroll, s_0813c6d4, 0);
-                        SEND_ERROR(enroll, s_0813c71c);
+                        SET_ERROR(enroll, "Error: Can not add phonetic tag element to feature value string list !", 0);
+                        SEND_ERROR(enroll,
+                            "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), can not add phonetic tag element to "
+                            "feature value string list !");
                         stop = 1;
                         *consistent = 0;
-                        result = s_081364dc;
+                        result = "DSR_ERROR";
                     } else if (dynstring_reset(elem) != 0) {
-                        SET_ERROR(enroll, s_0813c790, 0);
-                        SEND_ERROR(enroll, s_0813c7c0);
+                        SET_ERROR(enroll, "Error: Can not reset the phonetic tag element !", 0);
+                        SEND_ERROR(enroll,
+                            "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), can not reset the phonetic tag element "
+                            "!");
                         *consistent = 0;
-                        result = s_081364dc;
+                        result = "DSR_ERROR";
                         stop = 1;
                     } else {
                         i++;
                     }
                 }
             } else {
-                SET_ERROR(enroll, s_0813c81c, 0);
-                SEND_ERROR(enroll, s_0813c854);
-                result = s_081364dc;
+                SET_ERROR(enroll, "Error: Number of orthography elements in the list > 10.", 0);
+                SEND_ERROR(enroll,
+                    "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), number of orthography elements in the list > 10 "
+                    "!");
+                result = "DSR_ERROR";
                 *consistent = 0;
                 stop = 1;
             }
         }
         if (dynstring_deInit(&elem) != 0)
-            SEND_ERROR(enroll, s_0813c8b8);
+            SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), dynstring_deInit() failed !");
     }
     return result;
 }
@@ -217,44 +221,45 @@ int DSR_GetTEPPhonetic(void *data, struct GCFStruct *msg)
     if (enroll->cdispatcher == 0) {
         ret = 1;
     } else if (msg == 0) {
-        SEND_ERROR(enroll, s_0813b73c);
+        SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Passed parameter msg invalid");
         ret = 1;
     } else if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1) {
-        SEND_ERROR(enroll, s_0813b770);
+        SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsr_SetErrorMsg() failed");
         ret = 1;
     } else if (msg->type != 1) {
-        SEND_ERROR(enroll, s_0813b7a0);
+        SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Invalid message type");
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-        SEND_ERROR(enroll, s_0813b7cc);
+        SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Can not create response header");
         ret = 1;
-    } else if (GCFStruct_GetString(msg, s_0813644c, &rulename) != 0) {
-        SEND_ERROR(enroll, s_0813b800);
+    } else if (GCFStruct_GetString(msg, "rulename", &rulename) != 0) {
+        SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Unable to get parameter rulename");
         ret = 1;
-    } else if (GCFStruct_InitListFV(&tags, s_0813b838) != 0) {
-        SEND_ERROR(enroll, s_0813b848);
+    } else if (GCFStruct_InitListFV(&tags, "pho_tag_list") != 0) {
+        SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Can not create response message parameter pho_tag_list");
         ret = 1;
-    } else if (SSDsr_GetStringList(enroll->dsr, msg, s_0813b894, &list) != 0) {
-        SEND_ERROR(enroll, s_0813b8a0);
+    } else if (SSDsr_GetStringList(enroll->dsr, msg, "ortho_list", &list) != 0) {
+        SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Can not get parameter ortho_list");
         ret = 1;
     } else {
         if ((result = SSDsrEnroll_GetTEPPhonetic(enroll, rulename, list, enroll->f124, &consistent, tags)) == 0) {
-            SEND_ERROR(enroll, s_0813c908);
+            SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic() failed");
             ret = 1;
         } else {
             if (GCFStruct_AppendFV(resp, tags) != 0)
-                SEND_ERROR(enroll, s_0813c940);
+                SEND_ERROR(enroll,
+                    "DSR_GetTEPPhonetic: Can not append phonetic tag list string list to response message");
             if (consistent != 1) {
-                if (GCFStruct_AppendIdentFV(resp, s_0813c998, s_0813ada0) != 0)
-                    SEND_ERROR(enroll, s_0813c9a8);
+                if (GCFStruct_AppendIdentFV(resp, "pho_consistency", "false") != 0)
+                    SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Can not create response message parameter getteppho_error");
             } else {
-                if (GCFStruct_AppendIdentFV(resp, s_0813c998, s_08137ea0) != 0)
-                    SEND_ERROR(enroll, s_0813c9a8);
+                if (GCFStruct_AppendIdentFV(resp, "pho_consistency", "true") != 0)
+                    SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Can not create response message parameter getteppho_error");
             }
-            if (GCFStruct_AppendIdentFV(resp, s_0813c9f8, result) != 0)
-                SEND_ERROR(enroll, s_0813c9a8);
+            if (GCFStruct_AppendIdentFV(resp, "getteppho_error", result) != 0)
+                SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Can not create response message parameter getteppho_error");
             if (CDispatcher_SendGCFStruct2Router(enroll->cdispatcher, resp) != 0) {
-                SEND_ERROR(enroll, s_0813ca08);
+                SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Can not send response message");
                 ret = 1;
             } else {
                 resp = 0;

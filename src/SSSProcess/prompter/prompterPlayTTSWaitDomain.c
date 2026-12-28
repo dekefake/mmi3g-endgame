@@ -10,9 +10,6 @@ int prompterSendPlayTTSWaitDomainResp(struct GCFStruct *gcf, void *cdispatcher,
 
 int prompterPlayTTSWaitDomain(void *arg, struct GCFStruct *gcf) __asm__("FUN_0805b104");
 
-extern char s_08128744[], s_08128754[], s_0812878c[], s_081287bc[], s_081287c4[], s_08128804[], s_08128838[],
-    s_08128878[], s_081288ac[], s_081288ec[], s_08128920[], s_08128964[], s_08128970[], s_081289ac[];
-
 int prompterPlayTTSWaitDomain(void *arg, struct GCFStruct *gcf)
 {
     struct PromptComp *comp = 0;
@@ -23,7 +20,7 @@ int prompterPlayTTSWaitDomain(void *arg, struct GCFStruct *gcf)
     int ret = 0;
     int match = 1;
     int send = 1;
-    const char *status = s_08128744;
+    const char *status = "PROMPTER_ERROR";
 
     if (arg == 0) {
         ret = 1;
@@ -32,26 +29,29 @@ int prompterPlayTTSWaitDomain(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08128754);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSWaitDomain: Invalid parameter pGCFStruct");
             ret = 1;
         } else if (gcf->type != 1) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812878c);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSWaitDomain: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812878c);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSWaitDomain: Invalid message type");
             ret = 1;
         } else {
-            if (GCFStruct_GetString(gcf, s_081287bc, &domain) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_081287c4);
+            if (GCFStruct_GetString(gcf, "domain", &domain) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSWaitDomain: GCFStruct_GetString() domain failed");
             } else if (StarRec_PAL_strlen(domain) == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_08128804);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSWaitDomain: Invalid parameter domain");
             } else if (prompterGetPrompterInstance(comp, domain, &inst, &elem) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_08128838);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSWaitDomain: prompterGetPrompterInstance() failed");
             } else if (inst == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_08128878);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSWaitDomain: Invalid prompt instance");
             } else {
                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_081288ac);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterPlayTTSGetStatusDomain: StarRec_PAL_MutexWait() failed");
                 }
                 if (inst->runningDomain != 0) {
                     if (StarRec_PAL_strcmp(inst->runningDomain, domain) != 0)
@@ -61,9 +61,11 @@ int prompterPlayTTSWaitDomain(void *arg, struct GCFStruct *gcf)
                 }
                 if (inst->running == 1 && match == 1) {
                     if (inst->waitPending == 1) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_081288ec);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayTTSWaitDomain: TTS wait is pending yet.");
                     } else if (inst->waitRespGcf != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08128920);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayTTSWaitDomain: Internal error, wait is pending yet !");
                     } else {
                         inst->waitRespGcf = resp;
                         resp = 0;
@@ -71,15 +73,17 @@ int prompterPlayTTSWaitDomain(void *arg, struct GCFStruct *gcf)
                         send = 0;
                     }
                 } else {
-                    status = s_08128964;
+                    status = "PROMPTER_OK";
                 }
                 if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08128970);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterPlayTTSWaitDomain: StarRec_PAL_MutexSignal() failed");
                 }
             }
             if (send == 1) {
                 if (prompterSendPlayTTSWaitDomainResp(resp, comp->cdispatcher, status) != 1) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_081289ac);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterPlayTTSWaitDomain: Unable to send response message");
                     GCFStruct_FreeGCFStruct(resp);
                     ret = 1;
                 }

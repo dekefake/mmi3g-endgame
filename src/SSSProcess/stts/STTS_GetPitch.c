@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_08164c40[];
-
 int STTS_GetPitch(struct Stts *stts, int *value)
 {
     if (stts == 0)
@@ -13,6 +11,6 @@ int STTS_GetPitch(struct Stts *stts, int *value)
             return 0;
         return 1;
     }
-    return STTS_Trace(s_08164c40);
+    return STTS_Trace("STTS_GetPitch: unsupported tts_type");
 }
 

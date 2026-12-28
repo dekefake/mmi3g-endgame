@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "signal.h"
 
-extern char PNet_utf8[] __asm__("d_08180be8");
+char PNet_utf8[1000];
 
 int PNet_ToUtf8(const unsigned short *text, int begin, int end)
 {

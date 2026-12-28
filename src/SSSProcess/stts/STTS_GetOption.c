@@ -18,8 +18,6 @@ struct SttsTextOut {
     int preprocBusy;
 };
 
-extern char s_08164b20[], s_08164b2c[];
-
 int StarRec_PAL_MutexTryWait(void *mutex);
 int StarRec_PAL_SemaWait(void *sema);
 int STTS_GetOption(struct SttsTextOut *out, const char *name, char *value, unsigned int *size) __asm__("FUN_080dc898");
@@ -40,7 +38,7 @@ int STTS_GetOption(struct SttsTextOut *handle, const char *name, char *value, un
             ret = 10;
             out->preprocBusy = 0;
         } else {
-            if (StarRec_PAL_strcmp(s_08164b20, name) == 0) {
+            if (StarRec_PAL_strcmp("PreProcData", name) == 0) {
                 done = 1;
                 out->preprocBusy = 1;
                 if (*(struct Stts *volatile *)&out->stts == 0) {
@@ -56,7 +54,7 @@ int STTS_GetOption(struct SttsTextOut *handle, const char *name, char *value, un
                     if (out->preproc != 0) {
                         ret = 10;
                         out->preprocBusy = 0;
-                    } else if (STTS_SynthToBuffer(value, d_0817f9f0, out->stts, &out->preproc, (int)size) != 0) {
+                    } else if (STTS_SynthToBuffer(value, stts_engine, out->stts, &out->preproc, (int)size) != 0) {
                         ret = 10;
                         out->preprocBusy = 0;
                     }
@@ -78,7 +76,7 @@ int STTS_GetOption(struct SttsTextOut *handle, const char *name, char *value, un
                 ret = 10;
             } else {
                 StarRec_PAL_memset(out->text, 0, 512);
-                StarRec_PAL_sprintf(out->text, s_08164b2c, name);
+                StarRec_PAL_sprintf(out->text, "%s", name);
                 out->pending = 1;
                 if (StarRec_PAL_MutexSignal(out->requestMutex) != 0) {
                     ret = 10;

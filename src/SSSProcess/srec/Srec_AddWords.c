@@ -10,7 +10,7 @@ void CRYPTO_DeCodeString(const char *text, char *to);
 int Srec_AddWords(struct Srec *srec, int rule, int word, unsigned int *length,
                   unsigned char **data) __asm__("FUN_080bce0c");
 
-extern int crypto_ready __asm__("d_0817f9b4");
+int crypto_ready = 0;
 
 int Srec_AddWords(struct Srec *srec, int rule, int word, unsigned int *length, unsigned char **data)
 {

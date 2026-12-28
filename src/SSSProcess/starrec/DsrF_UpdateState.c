@@ -16,8 +16,6 @@ struct DsrConfig {
     unsigned int last;
 };
 
-extern char s_08160218[];
-
 int Srec_Lock(void *srec, int id) __asm__("FUN_080c11ac");
 void Srec_Unlock(void *srec, int token) __asm__("FUN_080c1248");
 int Srec_Process(void *srec, int input) __asm__("FUN_080b7a50");
@@ -42,7 +40,7 @@ int DsrF_UpdateState(int handle)
         token = Srec_Lock((*dsr)->srec, 14);
         ret = Srec_Process((*dsr)->srec, config->input);
         if (ret != 0) {
-            StarRec_PAL_strcpy((*dsr)->message, s_08160218);
+            StarRec_PAL_strcpy((*dsr)->message, "fatal error processing PCM data:");
             StarRec_PAL_strcat((*dsr)->message, Srec_GetErrorText((*dsr)->srec));
         } else if (config->call != 0) {
             ret = DsrF_GetEvent(handle, &event);

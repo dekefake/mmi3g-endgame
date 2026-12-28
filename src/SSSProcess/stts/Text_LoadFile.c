@@ -1,15 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_08164b5c[];
-
 char *Text_LoadFile(const char *path)
 {
     void *file;
     int size;
     char *text;
 
-    file = StarRec_PAL_fopen(path, s_08164b5c);
+    file = StarRec_PAL_fopen(path, "rb");
     if (file == 0)
         return 0;
     StarRec_PAL_fseek(file, 0, 2);

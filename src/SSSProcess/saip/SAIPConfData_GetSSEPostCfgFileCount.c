@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_0815ae88[];
-
 int SAIPConfData_GetSSEPostCfgFileCount(struct SAIPConfData *conf, int *count)
 {
     int err = 0;
@@ -18,7 +16,7 @@ int SAIPConfData_GetSSEPostCfgFileCount(struct SAIPConfData *conf, int *count)
         ret = 4;
     else {
         *count = 0;
-        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->str, s_0815ae88, &str, &len);
+        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->str, "SSE_PostCfgFile", &str, &len);
         if (err != 0) {
             if (err != 9)
                 ret = 3;

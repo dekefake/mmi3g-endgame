@@ -29,7 +29,7 @@ struct PathChart {
     struct PathNode *path;
 };
 
-extern int chart_once __asm__("d_0817fe74");
+extern int chart_once;
 
 struct Tag *Chart_BuildTag(struct PathChart *chart, struct ChartEntry *entry) __asm__("FUN_08111018");
 struct PathEntry *Chart_NewPathEntry(struct PathChart *chart, int from, int to) __asm__("FUN_08113de8");

@@ -8,8 +8,6 @@ int StarRec_SRC_Write_close(void **src);
 int StarRec_SRC_Write_open(void **src, struct CodecRates *rates);
 int DecoderWav_SetParam(struct DecoderWav *codec, const char *name, const char *value) __asm__("FUN_0809fde4");
 
-extern char s_0815e804[], s_0815e818[], s_0815e820[];
-
 int DecoderWav_SetParam(struct DecoderWav *codec, const char *name, const char *value)
 {
     struct DecoderWav *self = codec;
@@ -30,7 +28,7 @@ int DecoderWav_SetParam(struct DecoderWav *codec, const char *name, const char *
     else {
         if (self->state != CODEC_IDLE) {
             ret = 2;
-        } else if (StarRec_PAL_strcmp(s_0815e804, name) == 0) {
+        } else if (StarRec_PAL_strcmp("OutputSampleRateID", name) == 0) {
             int rate = 0;
             int len = StarRec_PAL_strlen(value);
 
@@ -52,9 +50,9 @@ int DecoderWav_SetParam(struct DecoderWav *codec, const char *name, const char *
             } else {
                 ret = 10;
             }
-        } else if (StarRec_PAL_strcmp(s_0815e818, name) != 0) {
+        } else if (StarRec_PAL_strcmp("Mode", name) != 0) {
             ret = 10;
-        } else if (StarRec_PAL_strcmp(s_0815e820, value) != 0) {
+        } else if (StarRec_PAL_strcmp("DisableMemswap", value) != 0) {
             ret = 10;
         } else {
             self->header = 0;

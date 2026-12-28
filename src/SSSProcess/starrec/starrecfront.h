@@ -32,6 +32,6 @@ struct StarRecFront {
     char language[256];
 };
 
-extern struct StarRecRef *StarRecFront_refs[64] __asm__("d_081807c8");
+extern struct StarRecRef *StarRecFront_refs[64];
 
 void StarRecFront_Free(struct StarRecFront **handle) __asm__("FUN_080fe730");

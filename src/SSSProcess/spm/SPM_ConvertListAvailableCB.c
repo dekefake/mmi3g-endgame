@@ -1,13 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "spm.h"
 
-extern char s_081443b8[];
 int SCLList_Contains(void *lists, const char *name) __asm__("FUN_08084210");
 int SPMCheckSCL(void *cdispatcher, const char *name, char **path) __asm__("FUN_08078bb4");
 void SPMCheck_FreePath(void *cdispatcher, char **path) __asm__("FUN_08078e28");
 int SPM_ConvertListAvailableCB(void *data, struct GCFStruct *msg) __asm__("FUN_08073964");
-
-extern char s_081448a0[], s_0814633c[], s_08146374[], s_081463bc[], s_081463e4[];
 
 int SPM_ConvertListAvailableCB(void *data, struct GCFStruct *msg)
 {
@@ -20,16 +17,17 @@ int SPM_ConvertListAvailableCB(void *data, struct GCFStruct *msg)
     if (spm == 0 || msg == 0)
         return 1;
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_0814633c);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListAvailableCB: Invalid GCF message type");
         status = 6;
         ret = 1;
-    } else if (GCFStruct_GetString(msg, s_081448a0, &name) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146374);
+    } else if (GCFStruct_GetString(msg, "convert_list", &name) != 0) {
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "SPM_ConvertListAvailableCB: GCFStruct_GetString(convert_list) failed");
         status = 6;
         ret = 1;
-    } else if (StarRec_PAL_strcmp(s_081443b8, name) == 0) {
+    } else if (StarRec_PAL_strcmp("", name) == 0) {
         status = 6;
-        CDispatcher_SendError2Router(spm->cdispatcher, s_081463bc);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListCB: invalid list name");
     } else if (SCLList_Contains(spm->lists, name) != 1 && SPMCheckSCL(spm->cdispatcher, name, &path) != 1) {
         if (path == 0)
             status = 6;
@@ -40,7 +38,7 @@ int SPM_ConvertListAvailableCB(void *data, struct GCFStruct *msg)
         SPMCheck_FreePath(spm->cdispatcher, &path);
     if (BuildAndSendSimpleResp(spm->cdispatcher, status, msg) != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(spm->cdispatcher, s_081463e4);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListAvailableCB: BuildAndSendSimpleResp() failed.");
     }
     return ret;
 }

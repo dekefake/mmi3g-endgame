@@ -4,8 +4,7 @@ struct o248_l { char p[248]; int f; };
 struct o40_l { char p[40]; int f; };
 struct o64_l { char p[64]; int f; };
 struct o68_l { char p[68]; int f; };
-extern char s_08161708[];
-int FUN_08049ca4();
+int StarRec_PAL_strcmp();
 int FUN_080bf600();
 int FUN_080bf988();
 struct o52_l { char p[52]; int f; };
@@ -25,7 +24,7 @@ int Srec_092(int v0)
     if (((struct o64_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f != 0) {
         v12 = *(int *)((struct o64_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f;
         v16 = (((struct o68_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f + v12);
-        if (FUN_08049ca4(v16, (int)s_08161708) == 0) {
+        if (StarRec_PAL_strcmp(v16, (int)"@voice:+vt+") == 0) {
             v12 = *(int *)(((struct o64_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f + 16);
             v16 = (v16 + v12);
         }

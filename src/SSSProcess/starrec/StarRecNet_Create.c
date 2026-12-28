@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "starrec.h"
 
-extern char s_08179f20[], s_08179f28[], s_08179f30[], s_08179f38[];
-
 int StarRec_PAL_strncmp(const char *a, const char *b, int size);
 void StarRecDict_ParseWord(struct StarRecDict *dict, int word, int *first, int *last, int *rule) __asm__("FUN_081032d4");
 void StarRecNet_Free(struct StarRecNet **handle) __asm__("FUN_08103778");
@@ -70,9 +68,9 @@ struct StarRecNet *StarRecNet_Create(struct StarRecDict *dict)
             return 0;
         }
         for (i = 0; i < dict->f32 && !found; i++) {
-            if (StarRec_PAL_strncmp(dict->words + dict->wordOffsets[i], s_08179f20, 7) == 0
-                || StarRec_PAL_strncmp(dict->words + dict->wordOffsets[i], s_08179f28, 6) == 0
-                || StarRec_PAL_strncmp(dict->words + dict->wordOffsets[i], s_08179f30, 6) == 0) {
+            if (StarRec_PAL_strncmp(dict->words + dict->wordOffsets[i], "@voice:", 7) == 0
+                || StarRec_PAL_strncmp(dict->words + dict->wordOffsets[i], "@text:", 6) == 0
+                || StarRec_PAL_strncmp(dict->words + dict->wordOffsets[i], "@list:", 6) == 0) {
                 net->nplain = i;
                 found = 1;
             }
@@ -87,7 +85,7 @@ struct StarRecNet *StarRecNet_Create(struct StarRecDict *dict)
             StarRecDict_ParseWord(dict, i, &first, &last, &rule);
             if (first == 1 && last == 1) {
                 first = 0;
-                if (StarRec_PAL_strcmp(dict->words + dict->wordOffsets[i], s_08179f38) == 0) {
+                if (StarRec_PAL_strcmp(dict->words + dict->wordOffsets[i], "@voice:+vt+[1..0]") == 0) {
                     ranges[rule].f4 = 1;
                     last = -1;
                 } else {

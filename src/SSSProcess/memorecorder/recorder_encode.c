@@ -1,10 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "recorder.h"
 
-extern char s_0814acec[], s_0814d14c[], s_0814d188[], s_0814d1c4[], s_0814d200[], s_0814d23c[], s_0814d278[],
-    s_0814d2b8[], s_0814d2f0[], s_0814d324[], s_0814d35c[], s_0814d390[], s_0814d3cc[], s_0814d40c[], s_0814d44c[],
-    s_0814d460[], s_0814d49c[], s_0814d4bc[], s_0814d4dc[], s_0814d4fc[], s_0814d540[], s_0814d5a4[], s_0814d5c4[];
-
 static inline int sRecorder_EncoderSetSrc(struct sRecorder *rec, void **msg, unsigned int size, unsigned int type,
                                           void **src, unsigned int *srcSize)
 {
@@ -22,33 +18,36 @@ static inline int sRecorder_EncoderSetSrc(struct sRecorder *rec, void **msg, uns
     void **pos;
 
     if (rec == 0) {
-        CDC_ThrowMsg(0, "sRecorder_EncoderSetSrc(): invalid parameter \"pRecorder\".", s_0814acec, 4894, 1, 1);
+        CDC_ThrowMsg(0, "sRecorder_EncoderSetSrc(): invalid parameter \"pRecorder\".",
+            "sss/SW/memorecorder/recorder.c", 4894, 1, 1);
         ret = 1;
     } else if (msg == 0) {
-        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): invalid parameter \"ppAmxMsg\".", s_0814acec, 4900,
-                     1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): invalid parameter \"ppAmxMsg\".",
+            "sss/SW/memorecorder/recorder.c", 4900, 1, 1);
         ret = 1;
     } else if (*msg == 0) {
-        CDC_ThrowMsg(rec->cdispatcher, s_0814d1c4, s_0814acec, 4906, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): invalid parameter \"(*ppAmxMsg)\".",
+            "sss/SW/memorecorder/recorder.c", 4906, 1, 1);
         ret = 1;
     } else if (size == 0) {
-        CDC_ThrowMsg(rec->cdispatcher, s_0814d200, s_0814acec, 4912, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): invalid parameter \"uMsgBSize\".",
+            "sss/SW/memorecorder/recorder.c", 4912, 1, 1);
         ret = 1;
     } else if (src == 0) {
-        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): invalid parameter \"ppSrcIoHandle\".", s_0814acec,
-                     4918, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): invalid parameter \"ppSrcIoHandle\".",
+            "sss/SW/memorecorder/recorder.c", 4918, 1, 1);
         ret = 1;
     } else if (*src != 0) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): invalid parameter \"(*ppSrcIoHandle)\".",
-                     s_0814acec, 4924, 1, 1);
+                     "sss/SW/memorecorder/recorder.c", 4924, 1, 1);
         ret = 1;
     } else if (srcSize == 0) {
-        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): invalid parameter \"puSrcBSize\".", s_0814acec,
-                     4930, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): invalid parameter \"puSrcBSize\".",
+            "sss/SW/memorecorder/recorder.c", 4930, 1, 1);
         ret = 1;
     } else if (*srcSize != 0) {
-        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): invalid parameter \"(*puSrcBSize)\".", s_0814acec,
-                     4936, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): invalid parameter \"(*puSrcBSize)\".",
+            "sss/SW/memorecorder/recorder.c", 4936, 1, 1);
         ret = 1;
     } else {
         offset = rec->audio.samplesDone * 2;
@@ -64,7 +63,8 @@ static inline int sRecorder_EncoderSetSrc(struct sRecorder *rec, void **msg, uns
                 }
                 if (num != 0) {
                     if (rec->amx->requestCtrlMsgBuffer(rec->amx, 0, &buffer, num) != 0) {
-                        CDC_ThrowMsg(rec->cdispatcher, s_0814d23c, s_0814acec, 4997, 1, 1);
+                        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): fpRequestCtrlMsgBuffer() failed.",
+                            "sss/SW/memorecorder/recorder.c", 4997, 1, 1);
                         ret = 7;
                     } else
                         dest = buffer;
@@ -86,23 +86,28 @@ static inline int sRecorder_EncoderSetSrc(struct sRecorder *rec, void **msg, uns
         } else if (rec->directWrite == 1) {
             ret = sRecorder_AmxMsgGetAudio(rec, type, *msg, size, &audio, &audioSize);
             if (ret != 0) {
-                CDC_ThrowMsg(rec->cdispatcher, s_0814d278, s_0814acec, 5095, 1, 1);
+                CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): sRecorder_AmxMsgGetAudio() failed.",
+                    "sss/SW/memorecorder/recorder.c", 5095, 1, 1);
             } else {
                 if (left < audioSize)
                     audioSize = left;
                 if (audioSize != 0) {
                     header = (char *)audio - (char *)*msg;
                     if (StarRec_IoMemInit(src, *msg, header + audioSize, header + audioSize, 0, 2) != 0) {
-                        CDC_ThrowMsg(rec->cdispatcher, s_0814d2b8, s_0814acec, 5125, 1, 1);
+                        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): StarRec_IoMemInit() failed.",
+                            "sss/SW/memorecorder/recorder.c", 5125, 1, 1);
                         ret = 7;
                     } else if (StarRec_IoSeek(*src, header, 0) != 0) {
-                        CDC_ThrowMsg(rec->cdispatcher, s_0814d2f0, s_0814acec, 5132, 1, 1);
+                        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): StarRec_IoSeek() failed.",
+                            "sss/SW/memorecorder/recorder.c", 5132, 1, 1);
                         ret = 7;
                     } else if (StarRec_IoPtrGet(*src, &ptr) != 0) {
-                        CDC_ThrowMsg(rec->cdispatcher, s_0814d324, s_0814acec, 5139, 1, 1);
+                        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): StarRec_IoPtrGet() failed.",
+                            "sss/SW/memorecorder/recorder.c", 5139, 1, 1);
                         ret = 7;
                     } else if (ptr != audio) {
-                        CDC_ThrowMsg(rec->cdispatcher, s_0814d35c, s_0814acec, 5146, 1, 1);
+                        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): invalid read pointer.",
+                            "sss/SW/memorecorder/recorder.c", 5146, 1, 1);
                         ret = 7;
                     } else {
                         rec->audio.samplesDone += audioSize / 2;
@@ -115,7 +120,8 @@ static inline int sRecorder_EncoderSetSrc(struct sRecorder *rec, void **msg, uns
         } else {
             ret = sRecorder_AmxMsgGetAudio(rec, type, *msg, size, &audio, &num);
             if (ret != 0) {
-                CDC_ThrowMsg(rec->cdispatcher, s_0814d390, s_0814acec, 5181, 1, 1);
+                CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): sRecorder_AudioExtract() failed.",
+                    "sss/SW/memorecorder/recorder.c", 5181, 1, 1);
             } else {
                 if (left < num)
                     num = left;
@@ -128,7 +134,8 @@ static inline int sRecorder_EncoderSetSrc(struct sRecorder *rec, void **msg, uns
         }
         if (ret == 0 && total != 0) {
             if (StarRec_IoMemInit(src, dest, total, total, 0, 2) != 0) {
-                CDC_ThrowMsg(rec->cdispatcher, s_0814d2b8, s_0814acec, 5219, 1, 1);
+                CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderSetSrc(): StarRec_IoMemInit() failed.",
+                    "sss/SW/memorecorder/recorder.c", 5219, 1, 1);
                 ret = 7;
             } else {
                 rec->audio.samplesLeft = left / 2;
@@ -157,20 +164,24 @@ int sRecorder_EncoderEncode(struct sRecorder *rec, void **msg, unsigned int size
     unsigned int i;
 
     if (rec == 0) {
-        CDC_ThrowMsg(0, s_0814d14c, s_0814acec, 5433, 1, 1);
+        CDC_ThrowMsg(0, "sRecorder_EncoderEncode(): invalid parameter \"pRecorder\".",
+            "sss/SW/memorecorder/recorder.c", 5433, 1, 1);
         ret = 1;
     } else if (msg == 0) {
-        CDC_ThrowMsg(0, s_0814d188, s_0814acec, 5439, 1, 1);
+        CDC_ThrowMsg(0, "sRecorder_EncoderEncode(): invalid parameter \"ppAmxMsg\".",
+            "sss/SW/memorecorder/recorder.c", 5439, 1, 1);
         ret = 1;
     } else {
         if (*msg != 0 && size != 0) {
             ret = sRecorder_EncoderSetSrc(rec, msg, size, type, &src, &srcSize);
             if (ret != 0) {
-                CDC_ThrowMsg(rec->cdispatcher, s_0814d3cc, s_0814acec, 5455, 1, 1);
+                CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderEncode(): sRecorder_EncoderSetSrc() failed.",
+                    "sss/SW/memorecorder/recorder.c", 5455, 1, 1);
             }
             if (ret == 0 && src != 0 && srcSize != 0) {
                 if (StarRec_EncoderMgr_Encode(rec->encoderMgr, rec->encoderName, src) != 0) {
-                    CDC_ThrowMsg(rec->cdispatcher, s_0814d40c, s_0814acec, 5467, 1, 1);
+                    CDC_ThrowMsg(rec->cdispatcher, "sRecorder_EncoderEncode(): StarRec_EncoderMgr_Encode() failed.",
+                        "sss/SW/memorecorder/recorder.c", 5467, 1, 1);
                     ret = 7;
                 } else {
                     time = rec->audio.samplesDone * 1000 / rec->audio.sampleRate;
@@ -180,9 +191,11 @@ int sRecorder_EncoderEncode(struct sRecorder *rec, void **msg, unsigned int size
                         if (rec->fillLevel >= rec->fillLevelStep) {
                             num = rec->fillLevel / rec->fillLevelStep;
                             for (i = 0; i < num && ret == 0; i++) {
-                                ret = sRecorder_GCFSendEvent(rec, s_0814d44c);
+                                ret = sRecorder_GCFSendEvent(rec, "RECORDER_FILL_LEVEL");
                                 if (ret != 0) {
-                                    CDC_ThrowMsg(rec->cdispatcher, s_0814d460, s_0814acec, 5502, 1, 1);
+                                    CDC_ThrowMsg(rec->cdispatcher,
+                                        "sRecorder_EncoderEncode(): sRecorder_GCFSendEvent() failed.",
+                                        "sss/SW/memorecorder/recorder.c", 5502, 1, 1);
                                 }
                             }
                             if (ret == 0)
@@ -190,41 +203,57 @@ int sRecorder_EncoderEncode(struct sRecorder *rec, void **msg, unsigned int size
                         }
                     }
                     if (ret == 0 && rec->warnTimeMemo != 0 && rec->warnTimeMemoSent == 0 && time >= rec->warnTimeMemo) {
-                        ret = sRecorder_GCFSendEvent(rec, s_0814d49c);
+                        ret = sRecorder_GCFSendEvent(rec, "RECORDER_MAX_TIME_MEMO_WARNING");
                         if (ret != 0) {
-                            CDC_ThrowMsg(rec->cdispatcher, s_0814d460, s_0814acec, 5528, 1, 1);
+                            CDC_ThrowMsg(rec->cdispatcher,
+                                "sRecorder_EncoderEncode(): sRecorder_GCFSendEvent() failed.",
+                                "sss/SW/memorecorder/recorder.c", 5528, 1, 1);
                         } else
                             rec->warnTimeMemoSent = 1;
                     }
                     if (ret == 0 && rec->warnTimeMemos != 0 && rec->warnTimeMemosSent == 0 && timeAll >= rec->warnTimeMemos) {
-                        ret = sRecorder_GCFSendEvent(rec, s_0814d4bc);
+                        ret = sRecorder_GCFSendEvent(rec, "RECORDER_MAX_TIME_MEMOS_WARNING");
                         if (ret != 0) {
-                            CDC_ThrowMsg(rec->cdispatcher, s_0814d460, s_0814acec, 5548, 1, 1);
+                            CDC_ThrowMsg(rec->cdispatcher,
+                                "sRecorder_EncoderEncode(): sRecorder_GCFSendEvent() failed.",
+                                "sss/SW/memorecorder/recorder.c", 5548, 1, 1);
                         } else
                             rec->warnTimeMemoSent = 1;
                     }
                     if (ret == 0 && rec->audio.samplesLeft == 0) {
-                        ret = sRecorder_GCFSendEvent(rec, s_0814d4dc);
+                        ret = sRecorder_GCFSendEvent(rec, "RECORDER_MAX_TIME_MEMO_REACHED");
                         if (ret != 0) {
-                            CDC_ThrowMsg(rec->cdispatcher, s_0814d460, s_0814acec, 5568, 1, 1);
+                            CDC_ThrowMsg(rec->cdispatcher,
+                                "sRecorder_EncoderEncode(): sRecorder_GCFSendEvent() failed.",
+                                "sss/SW/memorecorder/recorder.c", 5568, 1, 1);
                         } else {
                             ret = sRecorder_StateSetAndTrigger(rec, 4);
                             if (ret != 0) {
-                                CDC_ThrowMsg(rec->cdispatcher, s_0814d4fc, s_0814acec, 5578, 1, 1);
+                                CDC_ThrowMsg(rec->cdispatcher,
+                                    "sRecorder_EncoderEncode(): sRecorder_StateSetAndTrigger() failed.",
+                                    "sss/SW/memorecorder/recorder.c", 5578, 1, 1);
                             }
-                            CDC_ThrowMsg(rec->cdispatcher, s_0814d540, s_0814acec, 5581, 0, 0);
+                            CDC_ThrowMsg(rec->cdispatcher,
+                                "sRecorder_EncoderEncode(): recording session will be stopped cause maximum time of "
+                                "memo is reached.", "sss/SW/memorecorder/recorder.c", 5581, 0, 0);
                         }
                     }
                     if (ret == 0 && timeAll >= rec->maxTimeMemos) {
-                        ret = sRecorder_GCFSendEvent(rec, s_0814d5a4);
+                        ret = sRecorder_GCFSendEvent(rec, "RECORDER_MAX_TIME_MEMOS_REACHED");
                         if (ret != 0) {
-                            CDC_ThrowMsg(rec->cdispatcher, s_0814d460, s_0814acec, 5593, 1, 1);
+                            CDC_ThrowMsg(rec->cdispatcher,
+                                "sRecorder_EncoderEncode(): sRecorder_GCFSendEvent() failed.",
+                                "sss/SW/memorecorder/recorder.c", 5593, 1, 1);
                         } else {
                             ret = sRecorder_StateSetAndTrigger(rec, 4);
                             if (ret != 0) {
-                                CDC_ThrowMsg(rec->cdispatcher, s_0814d4fc, s_0814acec, 5603, 1, 1);
+                                CDC_ThrowMsg(rec->cdispatcher,
+                                    "sRecorder_EncoderEncode(): sRecorder_StateSetAndTrigger() failed.",
+                                    "sss/SW/memorecorder/recorder.c", 5603, 1, 1);
                             }
-                            CDC_ThrowMsg(rec->cdispatcher, s_0814d5c4, s_0814acec, 5606, 0, 0);
+                            CDC_ThrowMsg(rec->cdispatcher,
+                                "sRecorder_EncoderEncode(): recording session will be stopped cause maximum time of "
+                                "all memos is reached.", "sss/SW/memorecorder/recorder.c", 5606, 0, 0);
                         }
                     }
                 }

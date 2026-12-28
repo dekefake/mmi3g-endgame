@@ -18,9 +18,6 @@ const char *GdmDict_GetEnumName(void *dict, int entry, int value) __asm__("FUN_0
 int GDM_ToUtf8(char **out, const void *in) __asm__("FUN_08051464");
 int GDM_AppendRanges(void *resp, void *ctx, void *rg) __asm__("FUN_080519c4");
 
-extern const char str_false[] __asm__("s_0811c2ec");
-extern const char str_true[] __asm__("s_0811c2f4");
-
 int GDM_AppendValues(void *list, void *dict, int idx, struct GdmValues *vals) __asm__("FUN_08051b9c");
 
 int GDM_AppendValues(void *list, void *dict, int idx, struct GdmValues *vals)
@@ -53,9 +50,9 @@ int GDM_AppendValues(void *list, void *dict, int idx, struct GdmValues *vals)
                 break;
             case 2:
                 if (vals->v[i] == 0) {
-                    if (GCFStruct_AppendIdentListFV(list, str_false) != 0)
+                    if (GCFStruct_AppendIdentListFV(list, "false") != 0)
                         ret = 4;
-                } else if (GCFStruct_AppendIdentListFV(list, str_true) != 0) {
+                } else if (GCFStruct_AppendIdentListFV(list, "true") != 0) {
                     ret = 4;
                 }
                 break;

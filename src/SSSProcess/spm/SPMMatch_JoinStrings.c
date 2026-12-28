@@ -8,8 +8,6 @@ void *internStarRec_PAL_calloc(unsigned count, unsigned size);
 void *internStarRec_PAL_realloc(void *p, unsigned size);
 int SPMMatch_JoinStrings(const char **strings, unsigned count, char **str, unsigned *size, unsigned *length) __asm__("FUN_080796b4");
 
-extern char s_0814928c[];
-
 int SPMMatch_JoinStrings(const char **strings, unsigned count, char **str, unsigned *size, unsigned *length)
 {
     int ret = 1;
@@ -51,7 +49,7 @@ int SPMMatch_JoinStrings(const char **strings, unsigned count, char **str, unsig
                 }
                 if (ret == 1 && str != 0) {
                     if (i != 0)
-                        StarRec_PAL_memcpy(*str + pos - 1, s_0814928c, 1);
+                        StarRec_PAL_memcpy(*str + pos - 1, " ", 1);
                     StarRec_PAL_memcpy(*str + pos, strings[i], len);
                     pos = pos + len + 1;
                     (*str)[pos - 1] = 0;

@@ -5,14 +5,12 @@
 
 void Text_Join(char *text, unsigned int size, const char *part, ...) __asm__("FUN_080aa430");
 
-extern char s_0815ea78[];
-
 void Text_Join(char *text, unsigned int size, const char *part, ...)
 {
     va_list args;
     unsigned int len;
 
-    StarRec_PAL_strcpy(text, s_0815ea78);
+    StarRec_PAL_strcpy(text, "");
     va_start(args, part);
     while (part != 0) {
         len = StarRec_PAL_strlen(part);

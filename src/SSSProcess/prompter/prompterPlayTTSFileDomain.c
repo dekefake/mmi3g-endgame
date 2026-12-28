@@ -12,11 +12,6 @@ int prompterPlay_StartPrompterThread(struct PromptInst *inst, unsigned int id, c
                                      struct GCFStruct *gcf) __asm__("FUN_08056e98");
 int StarRec_DecoderMgr_SetParam(void *mgr, void *decoder, const char *name, const char *value) __asm__("FUN_0809e9a0");
 
-extern char s_08128744[], s_081287bc[], s_08128964[], s_0812941c[], s_08129a10[], s_08129d0c[], s_08129d7c[],
-    s_08129dbc[], s_0812c03c[], s_0812c074[], s_0812c0b4[], s_0812c0e8[], s_0812c12c[], s_0812c164[], s_0812c1a8[],
-    s_0812c1e8[], s_0812c21c[], s_0812c258[], s_0812c294[], s_0812c2d8[], s_0812c320[], s_0812c384[], s_0812c3e4[],
-    s_0812c3fc[], s_0812c464[];
-
 static inline int prompterSendPlayTTSFileDomainResp(void *cdispatcher, struct GCFStruct *gcf, const char *status)
 {
     int ret = 1;
@@ -24,13 +19,16 @@ static inline int prompterSendPlayTTSFileDomainResp(void *cdispatcher, struct GC
     if (cdispatcher == 0) {
         ret = 6;
     } else if (gcf == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812c320);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_PlayTTSFileDomain: prompterSendPlayTTSFileDomainResp(), invalid parameter pRespGCFStruct !");
         ret = 6;
     } else if (status == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812c384);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_PlayTTSFileDomain: prompterSendPlayTTSFileDomainResp(), invalid parameter pErrorValue !");
         ret = 6;
-    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, s_0812c3e4, status) != 1) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812c3fc);
+    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, "playttsfiledomain_error", status) != 1) {
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_PlayTTSFileDomain: prompterSendPlayTTSFileDomainResp(), can't create and send response message");
         ret = 9;
     }
     return ret;
@@ -43,7 +41,7 @@ int prompterPlayTTSFileDomain(void *arg, struct GCFStruct *gcf)
     struct PromptComp *comp = 0;
     struct PromptInst *inst = 0;
     struct GCFStruct *resp = 0;
-    const char *status = s_08128744;
+    const char *status = "PROMPTER_ERROR";
     const char *name = 0;
     const char *domain = 0;
     const char *file = 0;
@@ -57,70 +55,85 @@ int prompterPlayTTSFileDomain(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812c03c);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSFileDomain: Invalid parameter pGCFStruct");
             ret = 1;
         } else if (gcf->type != 1) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812941c);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSFileDomain: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812941c);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSFileDomain: Invalid message type");
             ret = 1;
         } else {
-            if (GCFStruct_GetString(gcf, s_081287bc, &domain) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c074);
+            if (GCFStruct_GetString(gcf, "domain", &domain) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSFileDomain: GCFStruct_GetString() domain failed");
             } else if (StarRec_PAL_strlen(domain) == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c0b4);
-            } else if (GCFStruct_GetString(gcf, s_08129d0c, &file) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c0e8);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSFileDomain: Invalid parameter domain");
+            } else if (GCFStruct_GetString(gcf, "tts_file", &file) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSFileDomain: GCFStruct_GetString() tts_file failed");
             } else if (StarRec_PAL_strlen(file) == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c12c);
-            } else if (GCFStruct_GetIdentifier(gcf, s_08129d7c, &type) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c164);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSFileDomain: Invalid parameter tts_file");
+            } else if (GCFStruct_GetIdentifier(gcf, "tts_type", &type) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSFileDomain: GCFStruct_GetString() tts_type failed");
             } else if (prompterGetPrompterInstance(comp, domain, &inst, &name) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c1a8);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSFileDomain: prompterGetPrompterInstance() failed");
             } else if (inst == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c1e8);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSFileDomain: Invalid prompt instance");
             } else {
                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812c21c);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterPlayTTSFileDomain: StarRec_PAL_MutexWait() failed");
                 }
                 if (inst->running == 1) {
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812c258);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayTTSFileDomain: StarRec_PAL_MutexSignal() failed");
                     }
-                    status = s_08129a10;
+                    status = "PROMPTER_RUNNING";
                 } else {
                     inst->running = 1;
                     inst->runningDomain = name;
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812c258);
-                    } else if (StarRec_DecoderMgr_SetParam(inst->f100, inst->ttsDecoder, s_08129dbc, type) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812c294);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayTTSFileDomain: StarRec_PAL_MutexSignal() failed");
+                    } else if (StarRec_DecoderMgr_SetParam(inst->f100, inst->ttsDecoder, "Mode", type) != 0) {
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayTTSFileDomain: StarRec_DecoderMgr_SetParam() failed.");
                         if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812c21c);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPlayTTSFileDomain: StarRec_PAL_MutexWait() failed");
                         }
                         inst->running = 0;
                         inst->runningDomain = 0;
                         if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812c258);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPlayTTSFileDomain: StarRec_PAL_MutexSignal() failed");
                         }
                     } else if (prompterPlay_StartPrompterThread(inst, 3, file, StarRec_PAL_strlen(file) + 1, 0) != 1) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812c2d8);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayTTSFileDomain: prompterPlay_StartPrompterThread() failed.");
                         if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812c21c);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPlayTTSFileDomain: StarRec_PAL_MutexWait() failed");
                         }
                         inst->running = 0;
                         inst->runningDomain = 0;
                         if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812c258);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPlayTTSFileDomain: StarRec_PAL_MutexSignal() failed");
                         }
                     } else {
-                        status = s_08128964;
+                        status = "PROMPTER_OK";
                     }
                 }
             }
             if (prompterSendPlayTTSFileDomainResp(comp->cdispatcher, resp, status) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c464);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSFileDomain: Unable to send response message");
                 GCFStruct_FreeGCFStruct(resp);
                 ret = 1;
             }

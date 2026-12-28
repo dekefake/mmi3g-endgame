@@ -3,8 +3,6 @@
 
 int strtoi(const char *s, unsigned int len, void *value);
 
-extern char s_0815693c[], s_08156940[], s_08156944[], s_0815694c[];
-
 int SaopChain_ParseFormat(struct SaopChain *chain, const char *str, int *type, unsigned int *count, int *layout,
                           unsigned int *frames, unsigned int *rate, unsigned int *size, int *mode,
                           unsigned int *buffers, unsigned int *latency)
@@ -36,9 +34,9 @@ int SaopChain_ParseFormat(struct SaopChain *chain, const char *str, int *type, u
                     switch (i) {
                     case 0:
                         if (type != 0) {
-                            if (StarRec_PAL_strncmp(field, s_0815693c, len) == 0)
+                            if (StarRec_PAL_strncmp(field, "AMX", len) == 0)
                                 *type = 0;
-                            else if (StarRec_PAL_strncmp(field, s_08156940, len) == 0)
+                            else if (StarRec_PAL_strncmp(field, "PAL", len) == 0)
                                 *type = 1;
                             else
                                 *type = 2;
@@ -57,9 +55,9 @@ int SaopChain_ParseFormat(struct SaopChain *chain, const char *str, int *type, u
                         break;
                     case 2:
                         if (layout != 0) {
-                            if (StarRec_PAL_strncmp(field, s_08156944, len) == 0)
+                            if (StarRec_PAL_strncmp(field, "FRAME", len) == 0)
                                 *layout = 1;
-                            else if (StarRec_PAL_strncmp(field, s_0815694c, len) == 0)
+                            else if (StarRec_PAL_strncmp(field, "SAMPLE", len) == 0)
                                 *layout = 0;
                             else
                                 *layout = 2;

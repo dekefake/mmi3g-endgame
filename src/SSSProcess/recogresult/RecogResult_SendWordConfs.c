@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "recogresult.h"
 
-extern char s_0816fcc0[], s_0816fcc4[];
-
 int RecogResult_SendWordConfs(struct Recog *recog, int count)
 {
     struct DynString *text = 0;
@@ -27,7 +25,7 @@ int RecogResult_SendWordConfs(struct Recog *recog, int count)
             ret = RECOG_ERROR;
         } else if (dynstring_init(&items) != 0) {
             ret = RECOG_ERROR;
-        } else if (dynstring_append(text, s_0816fcc4) != 0) {
+        } else if (dynstring_append(text, "DSR_GetRecogResultParam WORD_CONFS=") != 0) {
             ret = RECOG_ERROR;
         } else {
             if (count > recog->wordCount)
@@ -40,7 +38,7 @@ int RecogResult_SendWordConfs(struct Recog *recog, int count)
             }
             if (count == 0 || ret != 0) {
                 ret = RECOG_ERROR;
-                if (dynstring_append(text, s_0816fcc0) == 0)
+                if (dynstring_append(text, "(0)") == 0)
                     ret = 0;
                 else
                     ret = RECOG_ERROR;

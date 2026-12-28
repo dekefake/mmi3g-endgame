@@ -22,12 +22,6 @@ unsigned short G2p_Free(int *handle) __asm__("FUN_08107d98");
 int TtsData_Load(void *data, struct SrecVoices *voices) __asm__("FUN_080cbf34");
 int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped) __asm__("FUN_080b458c");
 
-extern char s_08161124[];
-
-extern char s_0816108c[], s_08161118[], s_08161128[], s_08161204[], s_081612a8[], s_081612bc[], s_081612d0[],
-    s_081612ec[], s_08161320[], s_0816134c[], s_08161370[], s_081613a0[], s_081613b0[], s_081613c4[], s_081613e4[],
-    s_08161438[], s_08161450[];
-
 int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
 {
     int error = 1;
@@ -35,7 +29,7 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
     struct SrecModelParams *params;
 
     if (!name || !StarRec_PAL_strlen(name)) {
-        name = s_08161124;
+        name = "";
     } else if (!mapped) {
         error = ModelParams_Load(0, name, srec->ident, &srec->modelParams);
     } else {
@@ -53,59 +47,59 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
 
         switch (error) {
         case 1:
-            StarRec_PAL_strcpy(srec->message, s_08161128);
+            StarRec_PAL_strcpy(srec->message, "loading file ");
             StarRec_PAL_strcat(srec->message, name);
-            StarRec_PAL_strcat(srec->message, s_081612a8);
+            StarRec_PAL_strcat(srec->message, " - cannot open file");
             result = 8;
             break;
         case 2:
-            StarRec_PAL_strcpy(srec->message, s_08161128);
+            StarRec_PAL_strcpy(srec->message, "loading file ");
             StarRec_PAL_strcat(srec->message, name);
-            StarRec_PAL_strcat(srec->message, s_081612bc);
+            StarRec_PAL_strcat(srec->message, " - cannot read file");
             result = 8;
             break;
         case 4:
-            StarRec_PAL_strcpy(srec->message, s_08161128);
+            StarRec_PAL_strcpy(srec->message, "loading file ");
             StarRec_PAL_strcat(srec->message, name);
-            StarRec_PAL_strcat(srec->message, s_081612d0);
+            StarRec_PAL_strcat(srec->message, " - cannot allocate memory");
             result = 9;
             break;
         case 7:
-            StarRec_PAL_strcpy(srec->message, s_08161128);
+            StarRec_PAL_strcpy(srec->message, "loading file ");
             StarRec_PAL_strcat(srec->message, name);
-            StarRec_PAL_strcat(srec->message, s_081612ec);
+            StarRec_PAL_strcat(srec->message, " - error in file format or ascii/bin-ftp-problem");
             result = 8;
             break;
         case 5:
-            StarRec_PAL_strcpy(srec->message, s_08161128);
+            StarRec_PAL_strcpy(srec->message, "loading file ");
             StarRec_PAL_strcat(srec->message, name);
-            StarRec_PAL_strcat(srec->message, s_08161320);
+            StarRec_PAL_strcat(srec->message, " - file does not fit to loaded *.brd file");
             result = 10;
             break;
         case 6:
-            StarRec_PAL_strcpy(srec->message, s_08161128);
+            StarRec_PAL_strcpy(srec->message, "loading file ");
             StarRec_PAL_strcat(srec->message, name);
-            StarRec_PAL_strcat(srec->message, s_0816134c);
+            StarRec_PAL_strcat(srec->message, " - file of incorrect gds version");
             result = 8;
             break;
         case 9:
-            StarRec_PAL_strcpy(srec->message, s_08161128);
+            StarRec_PAL_strcpy(srec->message, "loading file ");
             StarRec_PAL_strcat(srec->message, name);
-            StarRec_PAL_strcat(srec->message, s_08161370);
+            StarRec_PAL_strcat(srec->message, " - invalid hardware type (float/int mismatch)");
             result = 8;
             break;
         default:
-            StarRec_PAL_strcpy(srec->message, s_08161128);
+            StarRec_PAL_strcpy(srec->message, "loading file ");
             StarRec_PAL_strcat(srec->message, name);
-            StarRec_PAL_strcat(srec->message, s_081613a0);
+            StarRec_PAL_strcat(srec->message, " fatal error");
             result = 21;
         }
         Srec_007(srec->ident);
         return result;
     }
     srec->flags = 1;
-    if (ident_get(srec->ident, s_08161118, &srec->f548, &size)) {
-        StarRec_PAL_strcpy(srec->message, s_081613b0);
+    if (ident_get(srec->ident, "MOD", &srec->f548, &size)) {
+        StarRec_PAL_strcpy(srec->message, "cannot find MOD-Id");
         StarRec_Free(&srec->modelParams);
         Srec_007(srec->ident);
         return 21;
@@ -116,12 +110,12 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
         unsigned short code;
 
         if (!srec->f556[1]) {
-            missing = ident_get(srec->ident, s_08161204, &srec->f556[0], &length);
+            missing = ident_get(srec->ident, "SPM", &srec->f556[0], &length);
             srec->f556[1] = !missing;
         }
         params = srec->modelParams;
         if (params->dtmf->f8 >= 0) {
-            StarRec_PAL_strcpy(srec->message, s_081613c4);
+            StarRec_PAL_strcpy(srec->message, "cannot initialize DTMF module");
             StarRec_Free(&srec->modelParams);
             Srec_007(srec->ident);
             return 21;
@@ -132,12 +126,13 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
                                     &missing);
         if (!srec->lex) {
             if (missing == 1) {
-                StarRec_PAL_strcpy(srec->message, s_081613e4);
+                StarRec_PAL_strcpy(srec->message,
+                    "voice enrollment incompatible with gds version. Check for most recent gds version");
                 StarRec_Free(&srec->modelParams);
                 Srec_007(srec->ident);
                 return 46;
             }
-            StarRec_PAL_strcpy(srec->message, s_0816108c);
+            StarRec_PAL_strcpy(srec->message, "cannot allocate memory");
             StarRec_Free(&srec->modelParams);
             Srec_007(srec->ident);
             return 9;
@@ -147,7 +142,7 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
         if (params->parser) {
             srec->parser = LexCols_Load(params->parser);
             if (!srec->parser) {
-                StarRec_PAL_strcpy(srec->message, s_0816108c);
+                StarRec_PAL_strcpy(srec->message, "cannot allocate memory");
                 Srec_FreePhon(&srec->lex);
                 StarRec_Free(&srec->modelParams);
                 Srec_007(srec->ident);
@@ -158,7 +153,7 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
             srec->f260 = params->f28;
             code = G2p_Create(srec, &srec->f264, 1024);
             if (code) {
-                StarRec_PAL_strcpy(srec->message, s_08161438);
+                StarRec_PAL_strcpy(srec->message, "cannot initialize G2P");
                 LexCols_Free(&srec->parser);
                 Srec_FreePhon(&srec->lex);
                 StarRec_Free(&srec->modelParams);
@@ -168,7 +163,7 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
         }
         if (params->prototypes) {
             if (TtsData_Load(params->prototypes, srec->voices)) {
-                StarRec_PAL_strcpy(srec->message, s_08161450);
+                StarRec_PAL_strcpy(srec->message, "error initializing prototypes");
                 G2p_Free(&srec->f264);
                 LexCols_Free(&srec->parser);
                 Srec_FreePhon(&srec->lex);

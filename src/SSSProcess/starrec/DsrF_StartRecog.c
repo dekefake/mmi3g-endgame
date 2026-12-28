@@ -1,6 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "dsr.h"
 
+const char dsr_noSubset[] = ": no subset named ";
 struct DsrConfig {
     char f0[771];
     char recMode[265];
@@ -100,11 +101,7 @@ struct DsrRecog {
     int f1328;
 };
 
-extern struct DsrRecog *recogHandles[] __asm__("d_081806c8");
-extern char s_0815f680[], s_0815fd08[], s_0815fd0c[], s_0815fd18[], s_0815fd54[], s_0815fd80[], s_0815fdac[];
-extern char s_0815fddc[], s_0815fe08[], s_0815fe38[], s_0815fe64[], s_0815fe94[], s_0815fec0[], s_0815fee8[];
-extern char s_0815ff14[], s_0815ff78[], s_0815ffcc[], s_0815fff8[], s_08160028[], s_08160058[], s_08160088[];
-extern char s_081600a4[], s_081600c4[], s_081600dc[], s_08161078[];
+extern struct DsrRecog *recogHandles[] __asm__("DSR_handles");
 
 int DsrF_CheckLicense(int memory, char *text, int size, unsigned int kind, void *speaker, void *model) __asm__("FUN_080aae50");
 int SearchTask_Clear(void *task) __asm__("FUN_080b21b0");
@@ -175,66 +172,66 @@ int DsrF_StartRecog(int handle)
         store = 1;
     if (recogHandles[handle]->config->grammarMode != 0) {
         mode = 0;
-    } else if (StarRec_PAL_strcmp(recogHandles[handle]->config->recMode, s_0815fd08) == 0) {
+    } else if (StarRec_PAL_strcmp(recogHandles[handle]->config->recMode, "off") == 0) {
         mode = 0;
     } else if (enroll) {
         mode = 3;
         if (recogHandles[handle]->config->continuousPause == -1)
             recogHandles[handle]->config->continuousPause = 5;
-    } else if (StarRec_PAL_strcmp(recogHandles[handle]->config->recMode, s_0815fd0c) == 0) {
+    } else if (StarRec_PAL_strcmp(recogHandles[handle]->config->recMode, "continuous") == 0) {
         mode = 2;
     } else {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815fd18);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter value in grammar mode 'DsrP_RecMode' = ");
         StarRec_PAL_strcat(recogHandles[handle]->message, recogHandles[handle]->config->recMode);
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 16;
     }
     if (recogHandles[handle]->config->wordPause < 330 || recogHandles[handle]->config->wordPause > 5000) {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815fd54);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_WordPause'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 18;
     }
     if (recogHandles[handle]->config->phrasePause > 5000) {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815fd80);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_PhrasePause'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 21;
     }
     if (recogHandles[handle]->config->phraseProlong > 5000) {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815fdac);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_PhraseProlong'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 21;
     }
     frames = recogHandles[handle]->config->maxFrames;
     if (frames < 1000 || frames > 20000) {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815fddc);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_MaxFrames'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 21;
     }
     frames /= 10;
     Srec_116(srec, frames);
     if (recogHandles[handle]->config->maxUtteranceLen < 0 || recogHandles[handle]->config->maxUtteranceLen > frames * 10) {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815fe08);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_MaxUtteranceLen'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 21;
     }
     if (recogHandles[handle]->config->maxWordLen <= 0 || recogHandles[handle]->config->maxWordLen > frames * 10) {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815fe38);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_MaxWordLen'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 21;
     }
     if (recogHandles[handle]->config->initialTimeout < 0) {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815fe64);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_InitialTimeout'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 21;
     }
     if (recogHandles[handle]->config->sensitivity > 9) {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815fe94);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_Sensitivity'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 21;
     }
     Srec_SetF1060(srec, recogHandles[handle]->config->sensitivity);
     if (recogHandles[handle]->config->nbest < 3 || recogHandles[handle]->config->nbest > 200) {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815fec0);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_NBest'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 21;
     }
@@ -244,7 +241,7 @@ int DsrF_StartRecog(int handle)
     if (enroll)
         recordVqv = 2;
     if (recordVqv > 2) {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815fee8);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_RecordVQV'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 5;
     }
@@ -262,16 +259,19 @@ int DsrF_StartRecog(int handle)
         if (recordVqv != 0) {
         vqvError:
             if (enroll)
-                StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815ff14);
+                StarRec_PAL_strcpy(recogHandles[handle]->message,
+                    "invalid parameter 'DsrP_ProcessVQV' because VoiceEnrollments cannot be trained from recorded "
+                    "data");
             else
-                StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815ff78);
+                StarRec_PAL_strcpy(recogHandles[handle]->message,
+                    "invalid parameter 'DsrP_ProcessVQV' because 'DsrP_RecordVQV' is already set to ON");
             DsrParam_MutexSignal(recogHandles[handle]->mutex);
             return 5;
         }
         flags |= 0x100;
         break;
     default:
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815ffcc);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_ProcessVQV'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 5;
     }
@@ -279,13 +279,13 @@ int DsrF_StartRecog(int handle)
     Srec_106(srec, recogHandles[handle]->config->f4908);
     Srec_SetSearchRange(srec, recogHandles[handle]->config->phrasePause, recogHandles[handle]->config->phraseProlong);
     if (Srec_127(srec, recogHandles[handle]->config->listEnrollment) == 0) {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815fff8);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_ListEnrollment'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 21;
     }
     recogHandles[handle]->f1328 = 0;
     if (recogHandles[handle]->config->startDelay > 200) {
-        StarRec_PAL_strcpy(recogHandles[handle]->message, s_08160028);
+        StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_StartRecogDelay'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 21;
     }
@@ -302,10 +302,10 @@ int DsrF_StartRecog(int handle)
         switch (err) {
         case 0xcd81:
         case 0xcd82:
-            StarRec_PAL_strcpy(recogHandles[handle]->message, s_08160058);
-            if ((unsigned)(StarRec_PAL_strlen(recogHandles[handle]->message) + StarRec_PAL_strlen(s_08161078)
+            StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter in grammar mode 'DsrP_Subset'");
+            if ((unsigned)(StarRec_PAL_strlen(recogHandles[handle]->message) + StarRec_PAL_strlen(dsr_noSubset)
                 + StarRec_PAL_strlen(recogHandles[handle]->config->subset)) <= 512)
-                StarRec_PAL_strcat(StarRec_PAL_strcat(recogHandles[handle]->message, s_08161078),
+                StarRec_PAL_strcat(StarRec_PAL_strcat(recogHandles[handle]->message, dsr_noSubset),
                                    recogHandles[handle]->config->subset);
             code = 17;
             break;
@@ -314,15 +314,15 @@ int DsrF_StartRecog(int handle)
         case 0xc510:
         case 0xcc10:
         case 0x10:
-            StarRec_PAL_strcpy(recogHandles[handle]->message, s_0815f680);
+            StarRec_PAL_strcpy(recogHandles[handle]->message, "error: not enough memory");
             code = 9;
             break;
         case 0xce86:
-            StarRec_PAL_strcpy(recogHandles[handle]->message, s_08160088);
+            StarRec_PAL_strcpy(recogHandles[handle]->message, "error: too many utterances");
             code = 58;
             break;
         default:
-            StarRec_PAL_strcpy(recogHandles[handle]->message, s_081600a4);
+            StarRec_PAL_strcpy(recogHandles[handle]->message, "fatal error starting recognizer");
             code = 21;
             break;
         }
@@ -331,7 +331,7 @@ int DsrF_StartRecog(int handle)
     }
     if (srec->modelParams->hasRules != 0) {
         if (SearchTask_Clear(recogHandles[handle]->search) != 0) {
-            StarRec_PAL_strcpy(recogHandles[handle]->message, s_081600c4);
+            StarRec_PAL_strcpy(recogHandles[handle]->message, "error reseting parser");
             DsrParam_MutexSignal(recogHandles[handle]->mutex);
             return 21;
         }
@@ -341,7 +341,7 @@ int DsrF_StartRecog(int handle)
         }
         err = SearchTask_MarkRecords(recogHandles[handle]->search, srec->phon->models->nrecords, srec->phon->models->records);
         if (err != 0) {
-            StarRec_PAL_strcpy(recogHandles[handle]->message, s_081600dc);
+            StarRec_PAL_strcpy(recogHandles[handle]->message, "error activating public rules");
             DsrParam_MutexSignal(recogHandles[handle]->mutex);
             if (err == 0xc610)
                 return 9;

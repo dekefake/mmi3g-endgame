@@ -18,8 +18,6 @@ int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char 
 int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, const char *text, char *phones, int mode,
                    int type, int *exists, int coding) __asm__("FUN_080bc3bc");
 
-extern char s_08161124[];
-
 int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, const char *text, char *phones, int mode,
                    int type, int *exists, int coding)
 {
@@ -102,7 +100,7 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
     } else {
         result = -14;
         StarRec_PAL_strcpy(srec->message, "no suitable transcription for \"");
-        Srec_066(srec->message, 257, name ? name : s_08161124, "\"");
+        Srec_066(srec->message, 257, name ? name : "", "\"");
     }
 done:
     return result;

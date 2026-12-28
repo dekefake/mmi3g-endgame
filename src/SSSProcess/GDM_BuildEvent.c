@@ -83,26 +83,6 @@ const char *GdmDb_GetTextParam(void *db, int concept, int i) __asm__("FUN_080539
 int GDM_ToUtf8(char **out, const void *in) __asm__("FUN_08051464");
 int GDM_AppendField(void *resp, void *dict, int entry, int *val, const char *name) __asm__("FUN_08051d98");
 
-extern const char str_prompt[] __asm__("s_0811c2fc");
-extern const char str_outputtype[] __asm__("s_0811c304");
-extern const char str_OUT_SPEECH[] __asm__("s_0811c310");
-extern const char str_OUT_TEXT[] __asm__("s_0811c31c");
-extern const char str_concept[] __asm__("s_0811c328");
-extern const char str_params[] __asm__("s_0811c330");
-extern const char str_EMPTY[] __asm__("s_0811c338");
-extern const char str_recog[] __asm__("s_0811c340");
-extern const char str_grammar[] __asm__("s_0811c348");
-extern const char str_bar[] __asm__("s_0811c350");
-extern const char str_rules[] __asm__("s_0811c354");
-extern const char str_init_timeout[] __asm__("s_0811c35c");
-extern const char str_fin_timeout[] __asm__("s_0811c36c");
-extern const char str_max_timeout[] __asm__("s_0811c378");
-extern const char str_from_file_id[] __asm__("s_0811c384");
-extern const char str_to_file_id[] __asm__("s_0811c394");
-extern const char str_max_results[] __asm__("s_0811c3a0");
-extern const char str_words[] __asm__("s_0811c3ac");
-extern const char str_recog_ex[] __asm__("s_0811c3b4");
-
 static int GDM_SetHeader(struct GcfStruct *gs, const char *to, void *from, int id)
 {
     int ret = 0;
@@ -139,12 +119,12 @@ static int GDM_AppendPromptParams(void *list, void *db, struct GdmPromptArgs *a,
                 ret = 5;
             } else {
                 if (a->params[i] == 0) {
-                    if (GCFStruct_InitFV(&fv, name) != 0 || GCFStruct_setFVValueIdentifier(fv, str_EMPTY) != 0)
+                    if (GCFStruct_InitFV(&fv, name) != 0 || GCFStruct_setFVValueIdentifier(fv, "EMPTY") != 0)
                         ret = 4;
                 } else {
                     switch (a->params[i]->type) {
                     case 0:
-                        if (GCFStruct_InitFV(&fv, name) != 0 || GCFStruct_setFVValueIdentifier(fv, str_EMPTY) != 0)
+                        if (GCFStruct_InitFV(&fv, name) != 0 || GCFStruct_setFVValueIdentifier(fv, "EMPTY") != 0)
                             ret = 4;
                         break;
                     case 1:
@@ -220,15 +200,15 @@ static int GDM_BuildPrompt(void *gs, void *db, struct GdmPromptArgs *a)
 
     if (gs == 0 || db == 0 || a == 0) {
         ret = 2;
-    } else if ((idx = GdmDict_Find(db, str_outputtype)) < 0) {
+    } else if ((idx = GdmDict_Find(db, "outputtype")) < 0) {
         ret = 5;
     } else if ((type = GdmDict_GetEnumName(db, idx, a->outputtype)) == 0) {
         ret = 5;
     } else {
-        if (StarRec_PAL_strncmp(str_OUT_SPEECH, type, 10) == 0) {
+        if (StarRec_PAL_strncmp("OUT_SPEECH", type, 10) == 0) {
             text = 0;
             concept = GdmDb_GetSpeechConcept(db, a->concept);
-        } else if (StarRec_PAL_strncmp(str_OUT_TEXT, type, 8) == 0) {
+        } else if (StarRec_PAL_strncmp("OUT_TEXT", type, 8) == 0) {
             concept = GdmDb_GetTextConcept(db, a->concept);
         } else {
             concept = 0;
@@ -236,11 +216,11 @@ static int GDM_BuildPrompt(void *gs, void *db, struct GdmPromptArgs *a)
         if (concept == 0) {
             ret = 5;
         } else {
-            if (GCFStruct_AppendIdentFV(gs, str_concept, concept) != 0)
+            if (GCFStruct_AppendIdentFV(gs, "concept", concept) != 0)
                 ret = 4;
-            if (GCFStruct_AppendIdentFV(gs, str_outputtype, type) != 0)
+            if (GCFStruct_AppendIdentFV(gs, "outputtype", type) != 0)
                 ret = 4;
-            if (GCFStruct_InitListFV(&list, str_params) != 0) {
+            if (GCFStruct_InitListFV(&list, "params") != 0) {
                 ret = 4;
             } else {
                 if (GDM_AppendPromptParams(list, db, a, text) != 0)
@@ -268,7 +248,7 @@ static int GDM_BuildRecog(void *gs, void *db, struct GdmRecogArgs *a)
     } else if ((s = GdmDb_GetGrammarName(db, a->grammar)) == 0) {
         ret = 5;
     } else {
-        if (GCFStruct_AppendStringFV(gs, str_grammar, s) != 0)
+        if (GCFStruct_AppendStringFV(gs, "grammar", s) != 0)
             ret = 4;
         if (a->rules == 0 || a->nrules < 1) {
             ret = 5;
@@ -276,7 +256,7 @@ static int GDM_BuildRecog(void *gs, void *db, struct GdmRecogArgs *a)
             ret = 4;
         } else {
             while (i < a->nrules && ret == 0) {
-                if (i > 0 && dynstring_append(ds, str_bar) != 0)
+                if (i > 0 && dynstring_append(ds, "|") != 0)
                     ret = 1;
                 if (ret == 0) {
                     s = GdmDb_GetRuleName(db, a->grammar, a->rules[i]);
@@ -287,24 +267,24 @@ static int GDM_BuildRecog(void *gs, void *db, struct GdmRecogArgs *a)
                     i++;
                 }
             }
-            if (ret == 0 && GCFStruct_AppendStringFV(gs, str_rules, ds->str) != 0)
+            if (ret == 0 && GCFStruct_AppendStringFV(gs, "rules", ds->str) != 0)
                 ret = 4;
             if (dynstring_deInit(&ds) != 0)
                 ret = 4;
         }
-        if (GCFStruct_AppendIntFV(gs, str_init_timeout, a->init_timeout) != 0)
+        if (GCFStruct_AppendIntFV(gs, "init_timeout", a->init_timeout) != 0)
             ret = 4;
-        if (GCFStruct_AppendIntFV(gs, str_fin_timeout, a->fin_timeout) != 0)
+        if (GCFStruct_AppendIntFV(gs, "fin_timeout", a->fin_timeout) != 0)
             ret = 4;
-        if (GCFStruct_AppendIntFV(gs, str_max_timeout, a->max_timeout) != 0)
+        if (GCFStruct_AppendIntFV(gs, "max_timeout", a->max_timeout) != 0)
             ret = 4;
-        if (GCFStruct_AppendIntFV(gs, str_from_file_id, a->from) != 0)
+        if (GCFStruct_AppendIntFV(gs, "from_file_id", a->from) != 0)
             ret = 4;
-        if (GCFStruct_AppendIntFV(gs, str_to_file_id, a->to) != 0)
+        if (GCFStruct_AppendIntFV(gs, "to_file_id", a->to) != 0)
             ret = 4;
-        if (GCFStruct_AppendIntFV(gs, str_max_results, a->max_results) != 0)
+        if (GCFStruct_AppendIntFV(gs, "max_results", a->max_results) != 0)
             ret = 4;
-        if (GCFStruct_InitListFV(&words, str_words) != 0) {
+        if (GCFStruct_InitListFV(&words, "words") != 0) {
             ret = 4;
         } else {
             if (GCFStruct_AppendFV(gs, words) != 0) {
@@ -356,7 +336,7 @@ static int GDM_BuildRecogEx(void *gs, struct GdmRecogExArgs *a)
     } else {
         if (GDM_ToUtf8(&str, *a->grammar) != 0)
             ret = 3;
-        else if (GCFStruct_AppendStringFV(gs, str_grammar, str) != 0)
+        else if (GCFStruct_AppendStringFV(gs, "grammar", str) != 0)
             ret = 4;
         if (str != 0) {
             internStarRec_PAL_free(str);
@@ -364,21 +344,21 @@ static int GDM_BuildRecogEx(void *gs, struct GdmRecogExArgs *a)
         }
         if (GDM_ToUtf8(&str, *a->rules) != 0)
             ret = 3;
-        else if (GCFStruct_AppendStringFV(gs, str_rules, str) != 0)
+        else if (GCFStruct_AppendStringFV(gs, "rules", str) != 0)
             ret = 4;
         if (str != 0) {
             internStarRec_PAL_free(str);
             str = 0;
         }
-        if (GCFStruct_AppendIntFV(gs, str_init_timeout, a->init_timeout) != 0)
+        if (GCFStruct_AppendIntFV(gs, "init_timeout", a->init_timeout) != 0)
             ret = 4;
-        if (GCFStruct_AppendIntFV(gs, str_fin_timeout, a->fin_timeout) != 0)
+        if (GCFStruct_AppendIntFV(gs, "fin_timeout", a->fin_timeout) != 0)
             ret = 4;
-        if (GCFStruct_AppendIntFV(gs, str_max_timeout, a->max_timeout) != 0)
+        if (GCFStruct_AppendIntFV(gs, "max_timeout", a->max_timeout) != 0)
             ret = 4;
         if (GDM_ToUtf8(&str, *a->from) != 0)
             ret = 3;
-        else if (GCFStruct_AppendStringFV(gs, str_from_file_id, str) != 0)
+        else if (GCFStruct_AppendStringFV(gs, "from_file_id", str) != 0)
             ret = 4;
         if (str != 0) {
             internStarRec_PAL_free(str);
@@ -386,15 +366,15 @@ static int GDM_BuildRecogEx(void *gs, struct GdmRecogExArgs *a)
         }
         if (GDM_ToUtf8(&str, *a->to) != 0)
             ret = 3;
-        else if (GCFStruct_AppendStringFV(gs, str_to_file_id, str) != 0)
+        else if (GCFStruct_AppendStringFV(gs, "to_file_id", str) != 0)
             ret = 4;
         if (str != 0) {
             internStarRec_PAL_free(str);
             str = 0;
         }
-        if (GCFStruct_AppendIntFV(gs, str_max_results, a->max_results) != 0)
+        if (GCFStruct_AppendIntFV(gs, "max_results", a->max_results) != 0)
             ret = 4;
-        if (GCFStruct_InitListFV(&words, str_words) != 0) {
+        if (GCFStruct_InitListFV(&words, "words") != 0) {
             ret = 4;
         } else {
             if (GCFStruct_AppendFV(gs, words) != 0) {
@@ -427,11 +407,11 @@ int GDM_BuildEvent(char **out, void *db, const int id, int slot, void *from, voi
         r = GDM_SetHeader(gs, name, from, slot);
         if (r != 0)
             ret = r;
-        else if (StarRec_PAL_strcmp(str_prompt, name) == 0)
+        else if (StarRec_PAL_strcmp("prompt", name) == 0)
             ret = GDM_BuildPrompt(gs, db, target);
-        else if (StarRec_PAL_strcmp(str_recog, name) == 0)
+        else if (StarRec_PAL_strcmp("recog", name) == 0)
             ret = GDM_BuildRecog(gs, db, target);
-        else if (StarRec_PAL_strcmp(str_recog_ex, name) == 0)
+        else if (StarRec_PAL_strcmp("recog_ex", name) == 0)
             ret = GDM_BuildRecogEx(gs, target);
         else
             ret = GDM_BuildFields(gs, db, id, target);

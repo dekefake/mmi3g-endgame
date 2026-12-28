@@ -3,8 +3,6 @@
 
 #define STTS_ERROR (-9999)
 
-extern char s_0816532c[], s_08165330[], s_08165338[], s_0816533c[], s_08165344[], s_08165348[], s_08165350[];
-
 unsigned int StarRec_PAL_SemaTryWait(void *sema);
 int StarRec_PAL_SemaWait(void *sema);
 int StarRec_PAL_strcmp(const char *a, const char *b);
@@ -47,12 +45,12 @@ static inline int Stts_GetDecoderName(const char *ext, const char **name)
 
     if (ext == 0)
         ret = 1;
-    else if (StarRec_PAL_strcmp(ext, s_08165330) == 0)
-        *name = s_0816532c;
-    else if (StarRec_PAL_strcmp(ext, s_0816533c) == 0)
-        *name = s_08165338;
-    else if (StarRec_PAL_strcmp(ext, s_08165348) == 0)
-        *name = s_08165344;
+    else if (StarRec_PAL_strcmp(ext, ".ans") == 0)
+        *name = "ans";
+    else if (StarRec_PAL_strcmp(ext, ".wav") == 0)
+        *name = "wav";
+    else if (StarRec_PAL_strcmp(ext, ".wbd") == 0)
+        *name = "wbd";
     else
         ret = 2;
     return ret;
@@ -98,7 +96,8 @@ int STTS_PlayFile(void *engine, void *channel, const char *file, const char *ext
                 if (stts->svox->sendInfo == 1) {
                     struct DynString *msg = 0;
 
-                    if (dynstring_init(&msg) == 0 && dynstring_append(msg, s_08165350, file) == 0 && stts->buffer != 0
+                    if (dynstring_init(&msg) == 0 && dynstring_append(msg, "TTS is playing file=\"%s\"",
+                        file) == 0 && stts->buffer != 0
                         && stts->bufferSize != 0)
                         ((void (*)(char *, int))stts->buffer)(msg->text, stts->bufferSize);
                     if (msg != 0)

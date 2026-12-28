@@ -32,17 +32,6 @@ int SS_GetMemoPath(void *cdispatcher, const char *key, const char *number, char 
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 int DSR_TextEnroll(void *data, struct GCFStruct *msg) __asm__("FUN_08067f50");
 
-extern char s_08138bcc[], s_08138bfc[], s_08138c28[], s_08138c50[], s_08138c80[], s_08138c90[], s_081364d4[];
-extern char s_08138cc8[], s_08136bb4[], s_08136bc0[], s_08136c40[], s_08138cfc[], s_08138d14[], s_08136344[];
-extern char s_08138d1c[], s_08138d4c[], s_08138d90[], s_08138dc0[], s_08138dec[], s_08138e2c[], s_08138e50[];
-extern char s_08138e9c[], s_08138ea4[], s_08138ec8[], s_08138f20[], s_08138f24[], s_08138f7c[], s_08138fc8[];
-extern char s_0813901c[], s_08139074[], s_081390c4[], s_08139114[], s_08139164[], s_0813917c[], s_081391a8[];
-extern char s_081391b4[], s_081391d4[], s_0813921c[], s_08139268[], s_08139278[], s_081392c0[], s_08139308[];
-extern char s_08139354[], s_0813939c[], s_081393e4[], s_08139430[], s_0813946c[], s_081394a0[], s_081394a4[];
-extern char s_081394e4[], s_081394ec[], s_08139534[], s_081364dc[], s_08139574[], s_081395bc[], s_081395fc[];
-extern char s_08139644[], s_08139698[], s_081396d0[], s_08139704[], s_0813973c[], s_08139784[], s_08139788[];
-extern char s_081397a4[], s_081397b0[], s_081397f0[];
-
 #define SEND_ERROR(e, m) CDispatcher_SendError2Router((e)->cdispatcher, m)
 
 #define SET_ERROR(e, p, m, s) \
@@ -50,8 +39,9 @@ extern char s_081397a4[], s_081397b0[], s_081397f0[];
         if (SSDsr_SetErrorMsg((e)->dsr, p, m) != 1) \
             SEND_ERROR(e, s); \
     } while (0)
-#define SET_DSR_ERROR(e, s) SET_ERROR(e, s_08136344, DSR_GetErrorText(SSDsr_GetF12((e)->dsr)), s)
-#define SET_TEF_ERROR(e, p) SET_ERROR(e, p, StarRecTEF_GetErrorMessage(tef), s_08138bfc)
+#define SET_DSR_ERROR(e, s) SET_ERROR(e, "DSR ", DSR_GetErrorText(SSDsr_GetF12((e)->dsr)), s)
+#define SET_TEF_ERROR(e, p) SET_ERROR(e, p, StarRecTEF_GetErrorMessage(tef), \
+    "DSR_TextEnroll: SSDsr_SetErrorMsg() failed")
 #define CLOSE_TEF(t, f) \
     do { \
         state = StarRecTEF_Close(tef); \
@@ -69,15 +59,15 @@ extern char s_081397a4[], s_081397b0[], s_081397f0[];
     } while (0)
 #define RESET_CODE(s) \
     do { \
-        if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 527, s_08138d14) != 0) \
+        if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 527, "SAMPA") != 0) \
             SET_DSR_ERROR(enroll, s); \
     } while (0)
 #define FREE_IGNORE() \
     do { \
         if (ignore != 0) \
             internStarRec_PAL_free(ignore); \
-        if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 530, s_08139784) != 0) \
-            SET_DSR_ERROR(enroll, s_08138bfc); \
+        if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 530, "") != 0) \
+            SET_DSR_ERROR(enroll, "DSR_TextEnroll: SSDsr_SetErrorMsg() failed"); \
     } while (0)
 
 static inline const char *te_Enroll(struct SSDsrEnroll *enroll, const char *file)
@@ -126,7 +116,7 @@ static inline const char *te_Enroll(struct SSDsrEnroll *enroll, const char *file
     path = 0;
     value = 0;
     ignore = 0;
-    result = s_081364d4;
+    result = "DSR_OK";
     ortho = 0;
     sep = 0;
     key = 0;
@@ -143,60 +133,65 @@ static inline const char *te_Enroll(struct SSDsrEnroll *enroll, const char *file
     g2p = 0;
     failed = 0;
     if (file == 0) {
-        SET_ERROR(enroll, s_08138cc8, 0, s_08138bfc);
-        return s_081364dc;
+        SET_ERROR(enroll, "Error: Passed file name or internal path invalid", 0,
+            "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
+        return "DSR_ERROR";
     }
     dir = SSDsrEnroll_GetRuleDir(enroll->enrollRule);
     if (dir != 0) {
-        if (SS_GetCatFilePath(enroll->cdispatcher, s_08136bb4, s_08136bc0, dir, file, &path) == 0) {
-            if (SS_GetMemoPath(enroll->cdispatcher, s_08136bb4, file, &path) == 0) {
-                SET_ERROR(enroll, s_08136c40, file, s_08138bfc);
+        if (SS_GetCatFilePath(enroll->cdispatcher, "te_dirname", "te_cat_dirnames", dir, file, &path) == 0) {
+            if (SS_GetMemoPath(enroll->cdispatcher, "te_dirname", file, &path) == 0) {
+                SET_ERROR(enroll, "Error: Can't open file ", file, "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
                 SS_FreePath(path);
-                return s_081364dc;
+                return "DSR_ERROR";
             }
         }
     } else {
-        SET_ERROR(enroll, s_08138cfc, 0, s_08138bfc);
+        SET_ERROR(enroll, "Error: No TE rulename", 0, "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
         SS_FreePath(path);
-        return s_081364dc;
+        return "DSR_ERROR";
     }
-    if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 527, s_08138d14) != 0) {
-        SET_DSR_ERROR(enroll, s_08138bfc);
+    if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 527, "SAMPA") != 0) {
+        SET_DSR_ERROR(enroll, "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
         SS_FreePath(path);
-        return s_081364dc;
+        return "DSR_ERROR";
     }
     if (StarRec_IoFileCRCInit(&io, path, 1, 2) != 0) {
-        SET_ERROR(enroll, s_08138d1c, path, s_08138d4c);
+        SET_ERROR(enroll, "Error: StarRec_IoFileCRCInit() Can't open file ", path,
+            "DSR_TextEnroll: StarRec_IoFileCRCInit() SSDsr_SetErrorMsg() failed");
         SS_FreePath(path);
-        return s_081364dc;
+        return "DSR_ERROR";
     }
     state = StarRecTEF_OpenUniversal(&tef, io, 0, 0, 0, 0);
     if (state != 0) {
         if (StarRec_IoFileClose(&io) != 0)
-            SEND_ERROR(enroll, s_08138d90);
+            SEND_ERROR(enroll, "DSR_TextEnroll: StarRec_IoFileClose() failed");
         if (state == 1) {
             SS_FreePath(path);
-            return s_081364d4;
+            return "DSR_OK";
         }
-        SET_ERROR(enroll, s_08138dc0, path, s_08138dec);
+        SET_ERROR(enroll, "Error: StarRecTEF_Open() Can't open file ", path,
+            "DSR_TextEnroll: StarRecTEF_Open() SSDsr_SetErrorMsg() failed");
         SS_FreePath(path);
-        return s_081364dc;
+        return "DSR_ERROR";
     }
     SS_FreePath(path);
     if (language == 0 && territory == 0) {
         if (StarRecTEF_GetHeaderInformation(tef, &version, &language, &territory, &sep) != 0) {
-            SET_TEF_ERROR(enroll, s_08138e2c);
+            SET_TEF_ERROR(enroll, "StarRecTEF_GetHeaderInformation: ");
             failed = 1;
         } else if (language != 0) {
             if (dynstring_init(&key) != 0) {
-                SEND_ERROR(enroll, s_08138e50);
+                SEND_ERROR(enroll, "DSR_TextEnroll: StarRecTEF_GetHeaderInformation(), dynstring_init() failed");
                 failed = 1;
-            } else if (dynstring_append(key, s_08138e9c, s_08138ea4, language) != 0) {
-                SEND_ERROR(enroll, s_08138ec8);
+            } else if (dynstring_append(key, "%s_%s", "Recognizer_LocaleTEFCharsToIgnore", language) != 0) {
+                SEND_ERROR(enroll,
+                    "DSR_TextEnroll: StarRecTEF_GetHeaderInformation(), dynstring_append() language failed");
                 failed = 1;
             } else {
-                if (territory != 0 && dynstring_append(key, s_08138f20, territory) != 0) {
-                    SEND_ERROR(enroll, s_08138f24);
+                if (territory != 0 && dynstring_append(key, "_%s", territory) != 0) {
+                    SEND_ERROR(enroll,
+                        "DSR_TextEnroll: StarRecTEF_GetHeaderInformation(), dynstring_append() territory failed");
                     failed = 1;
                 }
                 if (failed == 0) {
@@ -206,10 +201,12 @@ static inline const char *te_Enroll(struct SSDsrEnroll *enroll, const char *file
                         if (value != 0) {
                             ignore = internStarRec_PAL_malloc(len + 1);
                             if (ignore == 0) {
-                                SEND_ERROR(enroll, s_08138f7c);
+                                SEND_ERROR(enroll,
+                                    "DSR_TextEnroll: StarRecTEF_GetHeaderInformation(), can not allocate memory");
                                 failed = 1;
                             } else if (StarRec_PAL_strncpy(ignore, value, len) == 0) {
-                                SEND_ERROR(enroll, s_08138fc8);
+                                SEND_ERROR(enroll,
+                                    "DSR_TextEnroll: StarRecTEF_GetHeaderInformation(), StarRec_PAL_strncpy() failed.");
                                 failed = 1;
                             } else {
                                 ignore[len] = 0;
@@ -219,7 +216,8 @@ static inline const char *te_Enroll(struct SSDsrEnroll *enroll, const char *file
                     case 9:
                         break;
                     default:
-                        SEND_ERROR(enroll, s_0813901c);
+                        SEND_ERROR(enroll,
+                            "DSR_TextEnroll: StarRecTEF_GetHeaderInformation(), ConfigMgr_GetValueString() failed");
                         failed = 1;
                         break;
                     }
@@ -227,14 +225,15 @@ static inline const char *te_Enroll(struct SSDsrEnroll *enroll, const char *file
             }
             if (key != 0) {
                 if (dynstring_deInit(&key) != 0)
-                    SEND_ERROR(enroll, s_08139074);
+                    SEND_ERROR(enroll, "DSR_TextEnroll: StarRecTEF_GetHeaderInformation(), dynstring_deInit() failed");
             }
         }
         if (failed == 1) {
-            CLOSE_TEF(s_081390c4, s_08139114);
+            CLOSE_TEF("DSR_TextEnroll: StarRecTEF_GetHeaderInformation(), StarRecTEF_Close() failed",
+                "DSR_TextEnroll: StarRecTEF_GetHeaderInformation(), StarRec_IoFileClose() failed");
             if (ignore != 0)
                 internStarRec_PAL_free(ignore);
-            return s_081364dc;
+            return "DSR_ERROR";
         }
     }
     while (state != 1) {
@@ -242,66 +241,71 @@ static inline const char *te_Enroll(struct SSDsrEnroll *enroll, const char *file
         if (state != 0) {
             if (state == 1)
                 break;
-            SET_TEF_ERROR(enroll, s_08139164);
-            CLOSE_TEF(s_0813917c, s_08138d90);
-            RESET_CODE(s_08138bfc);
+            SET_TEF_ERROR(enroll, "StarRecTEF_GetTEFData: ");
+            CLOSE_TEF("DSR_TextEnroll: StarRecTEF_Close() failed", "DSR_TextEnroll: StarRec_IoFileClose() failed");
+            RESET_CODE("DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
             FREE_IGNORE();
-            return s_081364dc;
+            return "DSR_ERROR";
         }
         if (dataCnt == 0 && phonCnt == 0) {
             ortho = 0;
             orthoLen = -1;
-            state = StarRecTEF_GetTEFExtraData(tef, s_081391a8, &ortho, &orthoLen);
+            state = StarRecTEF_GetTEFExtraData(tef, "Ortho4G2P", &ortho, &orthoLen);
             if (state != 0 && state != 12) {
-                SET_TEF_ERROR(enroll, s_081391b4);
-                CLOSE_TEF(s_081391d4, s_0813921c);
-                RESET_CODE(s_08138bfc);
+                SET_TEF_ERROR(enroll, "StarRecTEF_GetTEFExtraData: ");
+                CLOSE_TEF("DSR_TextEnroll: StarRecTEF_Close() StarRecTEF_GetTEFExtraData() failed",
+                    "DSR_TextEnroll: StarRec_IoFileClose() StarRecTEF_GetTEFExtraData() failed");
+                RESET_CODE("DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
                 FREE_IGNORE();
-                return s_081364dc;
+                return "DSR_ERROR";
             }
         }
         i = 0;
         running = 1;
         if (phonCnt != 0) {
             if (pseudo != 1) {
-                if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 527, s_08139268) != 0) {
-                    SET_DSR_ERROR(enroll, s_08138bfc);
-                    CLOSE_TEF(s_0813917c, s_08138d90);
-                    RESET_CODE(s_08138bfc);
+                if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 527, "UTF8PseudoSAMPA") != 0) {
+                    SET_DSR_ERROR(enroll, "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
+                    CLOSE_TEF("DSR_TextEnroll: StarRecTEF_Close() failed",
+                        "DSR_TextEnroll: StarRec_IoFileClose() failed");
+                    RESET_CODE("DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
                     FREE_IGNORE();
-                    return s_081364dc;
+                    return "DSR_ERROR";
                 }
                 g2p = 0;
                 pseudo = 1;
             }
         } else if (dataCnt != 0) {
             if (pseudo != 0 || g2p != 0) {
-                if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 527, s_08138d14) != 0) {
-                    SET_DSR_ERROR(enroll, s_08138bfc);
-                    CLOSE_TEF(s_0813917c, s_08138d90);
-                    RESET_CODE(s_08138bfc);
+                if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 527, "SAMPA") != 0) {
+                    SET_DSR_ERROR(enroll, "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
+                    CLOSE_TEF("DSR_TextEnroll: StarRecTEF_Close() failed",
+                        "DSR_TextEnroll: StarRec_IoFileClose() failed");
+                    RESET_CODE("DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
                     FREE_IGNORE();
-                    return s_081364dc;
+                    return "DSR_ERROR";
                 }
                 pseudo = 0;
                 g2p = 0;
             }
         } else if (orthoLen > 0) {
             if (g2p != 1) {
-                if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 527, s_081391a8) != 0) {
-                    SET_DSR_ERROR(enroll, s_08139278);
-                    CLOSE_TEF(s_081392c0, s_08139308);
-                    RESET_CODE(s_08138bfc);
+                if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 527, "Ortho4G2P") != 0) {
+                    SET_DSR_ERROR(enroll, "DSR_TextEnroll: SSDsr_SetErrorMsg() DSR_PHO_TRANS_CODE_ORTHO4G2P failed");
+                    CLOSE_TEF("DSR_TextEnroll: StarRecTEF_Close() DSR_PHO_TRANS_CODE_ORTHO4G2P failed",
+                        "DSR_TextEnroll: StarRec_IoFileClose() DSR_PHO_TRANS_CODE_ORTHO4G2P failed");
+                    RESET_CODE("DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
                     FREE_IGNORE();
-                    return s_081364dc;
+                    return "DSR_ERROR";
                 }
                 if (ignore != 0) {
                     if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 530, ignore) != 0) {
-                        SET_DSR_ERROR(enroll, s_08139354);
-                        CLOSE_TEF(s_0813939c, s_081393e4);
-                        RESET_CODE(s_08138bfc);
+                        SET_DSR_ERROR(enroll, "DSR_TextEnroll: SSDsr_SetErrorMsg() DSRP_ORTHO4G2PIGNORESTRINGS failed");
+                        CLOSE_TEF("DSR_TextEnroll: StarRecTEF_Close() DSRP_ORTHO4G2PIGNORESTRINGS failed",
+                            "DSR_TextEnroll: StarRec_IoFileClose() DSRP_ORTHO4G2PIGNORESTRINGS failed");
+                        RESET_CODE("DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
                         FREE_IGNORE();
-                        return s_081364dc;
+                        return "DSR_ERROR";
                     }
                 }
                 g2p = 1;
@@ -315,30 +319,31 @@ static inline const char *te_Enroll(struct SSDsrEnroll *enroll, const char *file
                     line = 0;
                     column = 0;
                     if (dynstring_init(&msg) != 0) {
-                        SEND_ERROR(enroll, s_08139430);
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_init() failed");
                     } else if (StarRecTEF_GetState(tef, &line, &column) != 0) {
-                        SEND_ERROR(enroll, s_081394a4);
-                    } else if (dynstring_append(msg, s_0813946c,
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() failed");
+                    } else if (dynstring_append(msg, "DSR_TextEnroll: DsrF_AddPattern(), %s. Line %d: %d ",
                                                 DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)), column, number) != 0) {
-                        SEND_ERROR(enroll, s_081394a4);
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() failed");
                     } else {
-                        if (text != 0 && dynstring_append(msg, s_081394a0, text) != 0)
-                            SEND_ERROR(enroll, s_081394a4);
-                        if (phon[i] != 0 && dynstring_append(msg, s_081394e4, phon[i]) != 0)
-                            SEND_ERROR(enroll, s_081394a4);
+                        if (text != 0 && dynstring_append(msg, "%s ", text) != 0)
+                            SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() failed");
+                        if (phon[i] != 0 && dynstring_append(msg, "%s )", phon[i]) != 0)
+                            SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() failed");
                     }
                     ok = 1;
                     if (SSDsrEnroll_EvaluateTEError(enroll, status, msg->text, (int *)&ok) != 1) {
-                        SEND_ERROR(enroll, s_081394ec);
-                        CLOSE_TEF(s_0813917c, s_08138d90);
-                        FREE_MSG(s_08139534);
-                        RESET_CODE(s_08138bfc);
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), SSDsrEnroll_EvaluateTEError() failed");
+                        CLOSE_TEF("DSR_TextEnroll: StarRecTEF_Close() failed",
+                            "DSR_TextEnroll: StarRec_IoFileClose() failed");
+                        FREE_MSG("DSR_TextEnroll: DsrF_AddPattern(), dynstring_deinit() failed");
+                        RESET_CODE("DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
                         FREE_IGNORE();
-                        return s_081364dc;
+                        return "DSR_ERROR";
                     }
-                    FREE_MSG(s_08139534);
+                    FREE_MSG("DSR_TextEnroll: DsrF_AddPattern(), dynstring_deinit() failed");
                     if (ok == 0)
-                        result = s_081364dc;
+                        result = "DSR_ERROR";
                 }
                 i++;
                 if (i == phonCnt)
@@ -349,31 +354,32 @@ static inline const char *te_Enroll(struct SSDsrEnroll *enroll, const char *file
                     line = 0;
                     column = 0;
                     if (dynstring_init(&msg) != 0) {
-                        SEND_ERROR(enroll, s_08139430);
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_init() failed");
                     } else if (StarRecTEF_GetState(tef, &line, &column) != 0) {
-                        SEND_ERROR(enroll, s_081394a4);
-                    } else if (dynstring_append(msg, s_0813946c,
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() failed");
+                    } else if (dynstring_append(msg, "DSR_TextEnroll: DsrF_AddPattern(), %s. Line %d: %d ",
                                                 DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)), column, number) != 0) {
-                        SEND_ERROR(enroll, s_081394a4);
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() failed");
                     } else {
-                        if (text != 0 && dynstring_append(msg, s_081394a0, text) != 0)
-                            SEND_ERROR(enroll, s_081394a4);
-                        if (data[i] != 0 && dynstring_append(msg, s_081394e4, data[i]) != 0)
-                            SEND_ERROR(enroll, s_081394a4);
+                        if (text != 0 && dynstring_append(msg, "%s ", text) != 0)
+                            SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() failed");
+                        if (data[i] != 0 && dynstring_append(msg, "%s )", data[i]) != 0)
+                            SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() failed");
                     }
                     ok = 1;
                     if (SSDsrEnroll_EvaluateTEError(enroll, status, msg->text, (int *)&ok) != 1) {
-                        SEND_ERROR(enroll, s_081394ec);
-                        SET_DSR_ERROR(enroll, s_08138bfc);
-                        CLOSE_TEF(s_0813917c, s_08138d90);
-                        FREE_MSG(s_08139534);
-                        RESET_CODE(s_08138bfc);
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), SSDsrEnroll_EvaluateTEError() failed");
+                        SET_DSR_ERROR(enroll, "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
+                        CLOSE_TEF("DSR_TextEnroll: StarRecTEF_Close() failed",
+                            "DSR_TextEnroll: StarRec_IoFileClose() failed");
+                        FREE_MSG("DSR_TextEnroll: DsrF_AddPattern(), dynstring_deinit() failed");
+                        RESET_CODE("DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
                         FREE_IGNORE();
-                        return s_081364dc;
+                        return "DSR_ERROR";
                     }
                     if (ok == 0)
-                        result = s_081364dc;
-                    FREE_MSG(s_08139534);
+                        result = "DSR_ERROR";
+                    FREE_MSG("DSR_TextEnroll: DsrF_AddPattern(), dynstring_deinit() failed");
                 }
                 i++;
                 if (i == dataCnt)
@@ -384,29 +390,31 @@ static inline const char *te_Enroll(struct SSDsrEnroll *enroll, const char *file
                     line = 0;
                     column = 0;
                     if (dynstring_init(&msg) != 0) {
-                        SEND_ERROR(enroll, s_08139574);
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_init() ortho4G2P failed");
                     } else if (StarRecTEF_GetState(tef, &line, &column) != 0) {
-                        SEND_ERROR(enroll, s_081395fc);
-                    } else if (dynstring_append(msg, s_081395bc,
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() ortho4G2P failed");
+                    } else if (dynstring_append(msg, "DSR_TextEnroll: DsrF_AddPattern() ortho4G2P, %s. Line %d: %d ",
                                                 DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)), column, number) != 0) {
-                        SEND_ERROR(enroll, s_081395fc);
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() ortho4G2P failed");
                     } else {
-                        if (text != 0 && dynstring_append(msg, s_081394a0, text) != 0)
-                            SEND_ERROR(enroll, s_081394a4);
+                        if (text != 0 && dynstring_append(msg, "%s ", text) != 0)
+                            SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() failed");
                     }
                     ok = 1;
                     if (SSDsrEnroll_EvaluateTEError(enroll, status, msg->text, (int *)&ok) != 1) {
-                        SEND_ERROR(enroll, s_08139644);
-                        SET_DSR_ERROR(enroll, s_08139698);
-                        CLOSE_TEF(s_081396d0, s_08139704);
-                        FREE_MSG(s_0813973c);
-                        RESET_CODE(s_08139698);
+                        SEND_ERROR(enroll,
+                            "DSR_TextEnroll: DsrF_AddPattern(), SSDsrEnroll_EvaluateTEError() ortho4G2P failed");
+                        SET_DSR_ERROR(enroll, "DSR_TextEnroll: SSDsr_SetErrorMsg() ortho4G2P failed");
+                        CLOSE_TEF("DSR_TextEnroll: StarRecTEF_Close() ortho4G2P failed",
+                            "DSR_TextEnroll: StarRec_IoFileClose() ortho4G2P failed");
+                        FREE_MSG("DSR_TextEnroll: DsrF_AddPattern(), dynstring_deinit() ortho4G2P failed");
+                        RESET_CODE("DSR_TextEnroll: SSDsr_SetErrorMsg() ortho4G2P failed");
                         FREE_IGNORE();
-                        return s_081364dc;
+                        return "DSR_ERROR";
                     }
                     if (ok == 0)
-                        result = s_081364dc;
-                    FREE_MSG(s_0813973c);
+                        result = "DSR_ERROR";
+                    FREE_MSG("DSR_TextEnroll: DsrF_AddPattern(), dynstring_deinit() ortho4G2P failed");
                 }
                 running = 0;
             } else {
@@ -415,37 +423,38 @@ static inline const char *te_Enroll(struct SSDsrEnroll *enroll, const char *file
                     line = 0;
                     column = 0;
                     if (dynstring_init(&msg) != 0) {
-                        SEND_ERROR(enroll, s_08139430);
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_init() failed");
                     } else if (StarRecTEF_GetState(tef, &line, &column) != 0) {
-                        SEND_ERROR(enroll, s_081394a4);
-                    } else if (dynstring_append(msg, s_0813946c,
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() failed");
+                    } else if (dynstring_append(msg, "DSR_TextEnroll: DsrF_AddPattern(), %s. Line %d: %d ",
                                                 DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)), column, number) != 0) {
-                        SEND_ERROR(enroll, s_081394a4);
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() failed");
                     } else {
-                        if (text != 0 && dynstring_append(msg, s_081394a0, text) != 0)
-                            SEND_ERROR(enroll, s_081394a4);
+                        if (text != 0 && dynstring_append(msg, "%s ", text) != 0)
+                            SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), dynstring_append() failed");
                     }
                     ok = 1;
                     if (SSDsrEnroll_EvaluateTEError(enroll, status, msg->text, (int *)&ok) != 1) {
-                        SEND_ERROR(enroll, s_081394ec);
-                        SET_DSR_ERROR(enroll, s_08138bfc);
-                        CLOSE_TEF(s_0813917c, s_08138d90);
-                        FREE_MSG(s_08139534);
-                        RESET_CODE(s_08138bfc);
+                        SEND_ERROR(enroll, "DSR_TextEnroll: DsrF_AddPattern(), SSDsrEnroll_EvaluateTEError() failed");
+                        SET_DSR_ERROR(enroll, "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
+                        CLOSE_TEF("DSR_TextEnroll: StarRecTEF_Close() failed",
+                            "DSR_TextEnroll: StarRec_IoFileClose() failed");
+                        FREE_MSG("DSR_TextEnroll: DsrF_AddPattern(), dynstring_deinit() failed");
+                        RESET_CODE("DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
                         FREE_IGNORE();
-                        return s_081364dc;
+                        return "DSR_ERROR";
                     }
                     if (ok == 0)
-                        result = s_081364dc;
-                    FREE_MSG(s_08139534);
+                        result = "DSR_ERROR";
+                    FREE_MSG("DSR_TextEnroll: DsrF_AddPattern(), dynstring_deinit() failed");
                 }
                 running = 0;
             }
         }
     }
-    RESET_CODE(s_08138bfc);
+    RESET_CODE("DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
     FREE_IGNORE();
-    CLOSE_TEF(s_0813917c, s_08138d90);
+    CLOSE_TEF("DSR_TextEnroll: StarRecTEF_Close() failed", "DSR_TextEnroll: StarRec_IoFileClose() failed");
     return result;
 }
 
@@ -460,38 +469,38 @@ int DSR_TextEnroll(void *data, struct GCFStruct *msg)
         return 1;
     enroll = data;
     if (msg == 0) {
-        SEND_ERROR(enroll, s_08138bcc);
+        SEND_ERROR(enroll, "DSR_TextEnroll: Passed parameter msg invalid");
         return 1;
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1)
-        SEND_ERROR(enroll, s_08138bfc);
+        SEND_ERROR(enroll, "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
     if (msg->type != 1) {
-        SEND_ERROR(enroll, s_08138c28);
+        SEND_ERROR(enroll, "DSR_TextEnroll: Invalid message type");
         return 1;
     }
     if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-        SEND_ERROR(enroll, s_08138c50);
+        SEND_ERROR(enroll, "DSR_TextEnroll: Can't create response header");
         return 1;
     }
-    if (GCFStruct_GetString(msg, s_08138c80, &file) != 0) {
+    if (GCFStruct_GetString(msg, "te_descript_ref", &file) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        SEND_ERROR(enroll, s_08138c90);
+        SEND_ERROR(enroll, "DSR_TextEnroll: Unable to get parameter te_descript_ref");
         return 1;
     }
     result = te_Enroll(enroll, file);
     if (result == 0) {
         GCFStruct_FreeGCFStruct(resp);
-        SEND_ERROR(enroll, s_08139788);
+        SEND_ERROR(enroll, "DSR_TextEnroll: Fatal Error");
         return 1;
     }
-    if (GCFStruct_AppendIdentFV(resp, s_081397a4, result) != 0) {
+    if (GCFStruct_AppendIdentFV(resp, "te_error", result) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        SEND_ERROR(enroll, s_081397b0);
+        SEND_ERROR(enroll, "DSR_TextEnroll: Can't create response message error parameter");
         return 1;
     }
     if (CDispatcher_SendGCFStruct2Router(enroll->cdispatcher, resp) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        SEND_ERROR(enroll, s_081397f0);
+        SEND_ERROR(enroll, "DSR_TextEnroll: Can't send response message");
         return 1;
     }
     return 0;

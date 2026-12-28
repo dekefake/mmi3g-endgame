@@ -1,10 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "player.h"
 
-extern char s_081334ec[], s_08133540[], s_08133590[], s_081335c8[], s_0813360c[], s_08133644[], s_08133680[],
-    s_081336c0[], s_081336fc[], s_08133734[], s_0813376c[], s_081337a8[], s_081337e4[], s_08133820[], s_08133860[],
-    s_08133898[], s_081338d8[];
-
 int playerPlayTTS(char *text, struct PromptInst *inst)
 {
     struct PlayDec *dec = 0;
@@ -18,16 +14,19 @@ int playerPlayTTS(char *text, struct PromptInst *inst)
     if (inst == 0 || inst->cdispatcher == 0) {
         ret = 1;
     } else if (inst->shutdownMutex == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081334ec);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerPlayTTS(), invalid parameter pPromptInstHdl->pPromptShutdownMutex !");
         ret = 1;
     } else if (inst->f116 == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08133540);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerPlayTTS(), invalid parameter pPromptInstHdl->pTTSDecoderName !");
         ret = 1;
     } else if (text == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08133590);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompt: playerPlayTTS(), invalid parameter tts_string !");
         ret = 1;
     } else if (StarRec_PAL_strlen(text) == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081335c8);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerPlayTTS(), invalid length of parameter tts_string !");
         ret = 1;
     } else {
         for (; inst->params->decoders[i].name != 0 && found != 1; i++) {
@@ -35,42 +34,51 @@ int playerPlayTTS(char *text, struct PromptInst *inst)
                 found = 1;
                 len = StarRec_PAL_strlen(text) + 1;
                 if (StarRec_IoMemInit(&io, text, len, len, 0, 2) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0813360c);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerPlayTTS(), StarRec_IoMemInit() failed !");
                     ret = 4;
                 } else {
                     if (playerPlayerDecoderInit(&dec, inst) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_08133644);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompt: playerPlayTTS(), playerPlayerDecoderInit() failed !");
                         ret = 4;
                     } else {
                         dec->f4 = inst->ttsDecoder;
                         if (playerGetAmxBuffer2Play(&amx, dec, 0) != 0) {
                             if (dec->f40 == 1) {
                                 if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_08133680);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompt: playerPlayTTS(), playerRemoveLastSetMarkerLL() failed !");
                                 }
                                 dec->f40 = 0;
                             }
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_081336c0);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompt: playerPlayTTS(), playerGetAmxBuffer2Play() failed !");
                             ret = 4;
                         } else {
                             if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
-                                CDispatcher_SendError2Router(inst->cdispatcher, s_081336fc);
+                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                    "prompt: playerPlayTTS(), StarRec_PAL_MutexWait() failed");
                             }
                             if (inst->shutdownRunning == 0 && inst->aborted == 0 && inst->f252 == 0) {
                                 if (playerStartDecode(io, amx, dec) != 0) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_08133734);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompt: playerPlayTTS(), playerStartDecode() failed !");
                                     ret = 4;
                                     inst->job = 0;
                                     if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                                        CDispatcher_SendError2Router(inst->cdispatcher, s_0813376c);
+                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                            "prompt: playerPlayTTS(), StarRec_PAL_MutexSignal() failed");
                                     }
                                 } else {
                                     inst->job = dec->f4;
                                     if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                                        CDispatcher_SendError2Router(inst->cdispatcher, s_0813376c);
+                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                            "prompt: playerPlayTTS(), StarRec_PAL_MutexSignal() failed");
                                     }
                                     if (StarRec_PAL_SemaWait(dec->fragmentSema) != 0) {
-                                        CDispatcher_SendError2Router(inst->cdispatcher, s_081337a8);
+                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                            "prompt: playerPlayTTS(), StarRec_PAL_SemaWait() failed !");
                                         ret = 4;
                                     }
                                     if (dec->f44 == 1) {
@@ -79,48 +87,57 @@ int playerPlayTTS(char *text, struct PromptInst *inst)
                                     }
                                     if (inst->job != 0) {
                                         if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
-                                            CDispatcher_SendError2Router(inst->cdispatcher, s_081336fc);
+                                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                                "prompt: playerPlayTTS(), StarRec_PAL_MutexWait() failed");
                                         }
                                         inst->job = 0;
                                         if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                                            CDispatcher_SendError2Router(inst->cdispatcher, s_0813376c);
+                                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                                "prompt: playerPlayTTS(), StarRec_PAL_MutexSignal() failed");
                                         }
                                     }
                                 }
                             } else {
                                 StarRec_PAL_SemaWait(dec->aoWindowSema);
                                 if (playerReleaseAmxBuffer(&amx, dec) != 0) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_081337e4);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompt: playerPlayTTS(), playerReleaseAmxBuffer() failed");
                                 }
                                 if (dec->f40 == 1) {
                                     if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                                        CDispatcher_SendError2Router(inst->cdispatcher, s_08133680);
+                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                            "prompt: playerPlayTTS(), playerRemoveLastSetMarkerLL() failed !");
                                     }
                                     dec->f40 = 0;
                                 }
                                 if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_0813376c);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompt: playerPlayTTS(), StarRec_PAL_MutexSignal() failed");
                                 }
                             }
                         }
                         if (playerPlayerDecoderDeInit(&dec) != 0) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_08133820);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompt: playerPlayTTS(), playerPlayerDecoderDeInit() failed !");
                             ret = 4;
                         }
                     }
                     if (StarRec_IoMemClose(&io) != 0) {
                         ret = 4;
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_08133860);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompt: playerPlayTTS(), StarRec_IoMemClose() failed !");
                     }
                 }
             }
         }
         if (i == 0) {
             ret = 4;
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08133898);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerPlayTTS(), Internal decoder name list is empty !");
         } else if (found != 1) {
             ret = 4;
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081338d8);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerPlayTTS(), Internal decoder name list do not contain a TTS decoder !");
         }
     }
     return ret;

@@ -13,9 +13,6 @@ int GDM_ToUtf8(char **out, const void *in) __asm__("FUN_08051464");
 int GDM_AppendRanges(void *resp, void *ctx, void *rg) __asm__("FUN_080519c4");
 int GDM_AppendValues(void *list, void *dict, int idx, void *vals) __asm__("FUN_08051b9c");
 
-extern const char str_false[] __asm__("s_0811c2ec");
-extern const char str_true[] __asm__("s_0811c2f4");
-
 int GDM_AppendField(void *resp, void *dict, int entry, int *val, const char *name) __asm__("FUN_08051d98");
 
 int GDM_AppendField(void *resp, void *dict, int entry, int *val, const char *name)
@@ -38,9 +35,9 @@ int GDM_AppendField(void *resp, void *dict, int entry, int *val, const char *nam
         break;
     case 2:
         if (*val == 0) {
-            if (GCFStruct_AppendIdentFV(resp, name, str_false) != 0)
+            if (GCFStruct_AppendIdentFV(resp, name, "false") != 0)
                 ret = 4;
-        } else if (GCFStruct_AppendIdentFV(resp, name, str_true) != 0) {
+        } else if (GCFStruct_AppendIdentFV(resp, name, "true") != 0) {
             ret = 4;
         }
         break;

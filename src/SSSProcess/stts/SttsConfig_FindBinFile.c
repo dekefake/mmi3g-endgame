@@ -4,8 +4,6 @@
 char *Files_MakeFileName(const char *dir, const char *name);
 int SttsConfig_FindBinFile(struct SttsConfig *config, int *found) __asm__("FUN_080df7a4");
 
-extern char s_081650f8[];
-
 int SttsConfig_FindBinFile(struct SttsConfig *config, int *found)
 {
     int ret = 0;
@@ -30,7 +28,7 @@ int SttsConfig_FindBinFile(struct SttsConfig *config, int *found)
                 if (path == 0) {
                     ret = 1;
                 } else {
-                    file = StarRec_PAL_fopen(path, s_081650f8);
+                    file = StarRec_PAL_fopen(path, "r");
                     if (file != 0) {
                         *found = 1;
                         done = 1;

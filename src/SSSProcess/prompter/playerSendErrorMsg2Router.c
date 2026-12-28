@@ -3,8 +3,6 @@
 
 int playerSendErrorMsg2Router(struct PromptInst *inst, const char *first, const char *second) __asm__("FUN_08061880");
 
-extern char s_081318e0[], s_08131928[], s_08131970[], s_081319b0[];
-
 int playerSendErrorMsg2Router(struct PromptInst *inst, const char *first, const char *second)
 {
     dynstring_t *ds = 0;
@@ -13,20 +11,24 @@ int playerSendErrorMsg2Router(struct PromptInst *inst, const char *first, const 
     if (inst == 0 || inst->cdispatcher == 0) {
         ret = 1;
     } else if (first == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081318e0);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerSendErrorMsg2Router(), invalid parameter pFirstErrorText");
         ret = 1;
     } else if (second == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08131928);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerSendErrorMsg2Router(), invalid parameter pSecondErrorText");
         ret = 1;
     } else if (dynstring_init(&ds) != 0) {
         ret = 4;
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08131970);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompt: playerSendErrorMsg2Router(), dynstring_init() failed");
     } else {
         if (dynstring_append(ds, first) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081319b0);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerSendErrorMsg2Router(), dynstring_append() failed");
             ret = 4;
         } else if (dynstring_append(ds, second) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081319b0);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerSendErrorMsg2Router(), dynstring_append() failed");
             ret = 4;
         } else {
             CDispatcher_SendError2Router(inst->cdispatcher, ds->str);

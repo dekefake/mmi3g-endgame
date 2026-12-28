@@ -14,7 +14,7 @@ struct RuleInfo {
     struct SymbolList *rules;
 };
 
-extern int d_0817fe64;
+extern int chartRule_once;
 
 int Chart_HasSymbols(struct Chart *chart, struct SymbolList *list) __asm__("FUN_081142f4");
 void Chart_AddRule(struct Chart *chart, int a, int b, struct SymbolList *rule, unsigned int *symbol, int from,
@@ -32,7 +32,7 @@ void Chart_PredictRules(struct Chart *chart, int a, int b, struct ChartEntry *le
         do {
             if (chart->error == 0)
                 chart->error = 2;
-        } while (d_0817fe64);
+        } while (chartRule_once);
         return;
     }
     for (i = 0; i < ((struct RuleInfo *)chart->info)->nrules; i++) {
@@ -44,13 +44,13 @@ void Chart_PredictRules(struct Chart *chart, int a, int b, struct ChartEntry *le
                             Chart_AddRule(chart, a, b, rule, &rule->symbols[0], 0, left, -3);
                             if (chart->error != 0)
                                 return;
-                        } while (d_0817fe64);
+                        } while (chartRule_once);
                     }
                     do {
                         Chart_AddRule(chart, a, b, rule, &rule->symbols[1], 0, left, -3);
                         if (chart->error != 0)
                             return;
-                    } while (d_0817fe64);
+                    } while (chartRule_once);
                 }
                 found = 1;
             } else if (found) {

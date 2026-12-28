@@ -290,7 +290,7 @@ int Svox_Free(struct SttsItem *item, void **svox) __asm__("FUN_080e27e8");
 int MsgQueue_GetStatus(void *queue, int *status);
 int MsgQueue_ReceiveMsg(void *queue, void **msg);
 int MsgQueue_DeInit(void **queue);
-extern struct SttsEngine *d_0817f9f0;
+extern struct SttsEngine *stts_engine;
 int STTS_SetOptions(struct SttsEngine *engine, struct Stts *stts, const char *text) __asm__("FUN_080de6c4");
 int STTS_GetOptions(struct SttsEngine *engine, struct Stts *stts, char *text, int size) __asm__("FUN_080ddf2c");
 int ShiftStream_Run(struct ShiftStream *stream) __asm__("FUN_08112b10");

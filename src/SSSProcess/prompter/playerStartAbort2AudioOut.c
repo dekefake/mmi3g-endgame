@@ -3,9 +3,6 @@
 
 int playerStartAbort2AudioOut(struct PromptInst *inst) __asm__("FUN_0806202c");
 
-extern char s_08131ef4[], s_08131f3c[], s_08131f84[], s_08131fc8[], s_08132010[], s_08132058[], s_0813209c[],
-    s_081320dc[];
-
 int playerStartAbort2AudioOut(struct PromptInst *inst)
 {
     int ret = 1;
@@ -14,35 +11,44 @@ int playerStartAbort2AudioOut(struct PromptInst *inst)
 
     if (inst != 0 && inst->cdispatcher != 0) {
         if (playerPlayerDecoderInit(&dec, inst) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08131ef4);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerStartAbort2AudioOut(), playerPlayerDecoderInit() failed");
             ret = 4;
         } else {
             if (playerGetAmxBuffer2Play(&io, dec, 4) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08131f3c);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerStartAbort2AudioOut(), playerGetAmxBuffer2Play() failed");
             } else if (StarRec_PAL_SemaWait(dec->aoWindowSema) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08131f84);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerStartAbort2AudioOut(), StarRec_PAL_SemaWait() failed");
                 if (playerReleaseAmxBuffer(&io, dec) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08132010);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerStartAbort2AudioOut(), playerReleaseAmxBuffer() failed");
                 }
             } else if (playerSendAmxBuffer2Play(&io, dec) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08131fc8);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerStartAbort2AudioOut(), playerSendAmxBuffer2Play() failed");
                 if (playerReleaseAmxBuffer(&io, dec) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08132010);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerStartAbort2AudioOut(), playerReleaseAmxBuffer() failed");
                 }
             } else {
                 if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08132058);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerStartAbort2AudioOut(), StarRec_PAL_MutexWait() failed");
                 }
                 if (inst->f256 == 0) {
                     ret = playerEndAudioOut(inst);
                     if (ret != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0813209c);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompt: playerStartAbort2AudioOut(), playerEndAudioOut() failed");
                     } else {
                         inst->f256 = 1;
                     }
                 }
                 if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_081320dc);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerStartAbort2AudioOut(), StarRec_PAL_MutexSignal() failed");
                 }
             }
             ret = playerPlayerDecoderDeInit(&dec);

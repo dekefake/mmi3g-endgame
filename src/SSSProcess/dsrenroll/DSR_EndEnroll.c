@@ -5,53 +5,50 @@ int playerIsTep(const char *name) __asm__("FUN_080654d0");
 int DsrF_EndEnroll(void *handle, int *patternId) __asm__("FUN_080af710");
 int DSR_EndEnroll(void *data, struct GCFStruct *msg) __asm__("FUN_0806a83c");
 
-extern char s_08136344[], s_081364d4[], s_081364dc[], s_0813aa54[], s_0813b464[], s_0813b490[], s_0813b4bc[],
-    s_0813b4e0[], s_0813b50c[], s_0813b528[], s_0813b538[], s_0813b578[], s_0813b5c0[];
-
 static inline const char *EndEnroll(struct SSDsrEnroll *enroll, int *patternId)
 {
-    const char *text = s_081364d4;
+    const char *text = "DSR_OK";
 
     switch (DsrF_EndEnroll(SSDsr_GetF12(enroll->dsr), patternId)) {
     case 0:
         break;
     case 50:
-        text = s_081364dc;
-        if (SSDsr_SetErrorMsg(enroll->dsr, s_08136344, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b490);
+        text = "DSR_ERROR";
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: SSDsr_SetErrorMsg() failed");
         break;
     case 51:
-        text = s_081364dc;
-        if (SSDsr_SetErrorMsg(enroll->dsr, s_08136344, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b490);
+        text = "DSR_ERROR";
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: SSDsr_SetErrorMsg() failed");
         break;
     case 54:
-        text = s_081364dc;
-        if (SSDsr_SetErrorMsg(enroll->dsr, s_08136344, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b490);
+        text = "DSR_ERROR";
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: SSDsr_SetErrorMsg() failed");
         break;
     case 55:
-        text = s_081364dc;
-        if (SSDsr_SetErrorMsg(enroll->dsr, s_08136344, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b490);
+        text = "DSR_ERROR";
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: SSDsr_SetErrorMsg() failed");
         break;
     case 56:
-        text = s_081364dc;
-        if (SSDsr_SetErrorMsg(enroll->dsr, s_08136344, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b490);
+        text = "DSR_ERROR";
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: SSDsr_SetErrorMsg() failed");
         break;
     case 57:
-        text = s_081364dc;
-        if (SSDsr_SetErrorMsg(enroll->dsr, s_08136344, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b490);
+        text = "DSR_ERROR";
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: SSDsr_SetErrorMsg() failed");
         break;
     default:
-        text = s_081364dc;
-        if (SSDsr_SetErrorMsg(enroll->dsr, s_08136344, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b490);
+        text = "DSR_ERROR";
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: SSDsr_SetErrorMsg() failed");
         break;
     }
-    if (StarRec_PAL_strcmp(text, s_081364dc) == 0 && playerIsTep(enroll->enrollRule) != 0)
+    if (StarRec_PAL_strcmp(text, "DSR_ERROR") == 0 && playerIsTep(enroll->enrollRule) != 0)
         SSDsrEnroll_StorePattern(enroll, enroll->f40, enroll->enrollRule);
     if (enroll->enrollRule != 0) {
         internStarRec_PAL_free(enroll->enrollRule);
@@ -72,38 +69,40 @@ int DSR_EndEnroll(void *data, struct GCFStruct *msg)
         return 1;
     enroll = data;
     if (msg == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b464);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: Passed parameter msg invalid");
         return 1;
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1)
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b490);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: SSDsr_SetErrorMsg() failed");
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b4bc);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: Invalid message type");
         return 1;
     }
     if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b4e0);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: Can't create response header");
         return 1;
     }
     text = EndEnroll(enroll, &patternId);
     if (text == 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b50c);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: Fatal Error");
         return 1;
     }
-    if (GCFStruct_AppendIdentFV(resp, s_0813b528, text) != 0) {
+    if (GCFStruct_AppendIdentFV(resp, "endenroll_error", text) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b538);
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_EndEnroll: Can't create response message error parameter");
         return 1;
     }
-    if (GCFStruct_AppendIntFV(resp, s_0813aa54, patternId) != 0) {
+    if (GCFStruct_AppendIntFV(resp, "err_pattern_id", patternId) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b578);
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_EndEnroll: Can't create response message err_pattern_id parameter");
         return 1;
     }
     if (CDispatcher_SendGCFStruct2Router(enroll->cdispatcher, resp) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813b5c0);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_EndEnroll: Can't send response message");
         return 1;
     }
     return 0;

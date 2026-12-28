@@ -24,10 +24,6 @@ int GCFStruct_GetNextFV4Name(void *fields, const char *name, struct GcfNode **no
 int GcfGdm_SplitPath(char *path, char **dir, char **file) __asm__("FUN_0804d8c0");
 int GcfGdm_SetString(char **dst, const char *src) __asm__("FUN_0804d948");
 
-extern const char str_gddname[] __asm__("s_0811c0c4");
-extern const char str_gdbname[] __asm__("s_0811c0cc");
-extern const char str_timeout[] __asm__("s_0811c0d4");
-
 int GcfGdmData_SetGddName(struct GdmData *d, struct GcfMsg *gcf) __asm__("FUN_0804eca0");
 
 int GcfGdmData_SetGddName(struct GdmData *d, struct GcfMsg *gcf)
@@ -44,7 +40,7 @@ int GcfGdmData_SetGddName(struct GdmData *d, struct GcfMsg *gcf)
         if (d->params == 0) {
             ret = 1;
         } else {
-            if (GCFStruct_GetNextFV4Name(gcf->fields, str_gddname, &node) == 0) {
+            if (GCFStruct_GetNextFV4Name(gcf->fields, "gddname", &node) == 0) {
                 if (GcfGdm_SplitPath(node->value, &dir, &file) != 0)
                     ret = 1;
                 else if (GcfGdm_SetString(&d->params->f0, dir) != 0)
@@ -55,7 +51,7 @@ int GcfGdmData_SetGddName(struct GdmData *d, struct GcfMsg *gcf)
             node = 0;
             dir = 0;
             file = 0;
-            if (GCFStruct_GetNextFV4Name(gcf->fields, str_gdbname, &node) == 0) {
+            if (GCFStruct_GetNextFV4Name(gcf->fields, "gdbname", &node) == 0) {
                 if (GcfGdm_SplitPath(node->value, &dir, &file) != 0)
                     ret = 1;
                 else if (GcfGdm_SetString(&d->params->f4, dir) != 0)
@@ -64,7 +60,7 @@ int GcfGdmData_SetGddName(struct GdmData *d, struct GcfMsg *gcf)
                     ret = 1;
             }
             node = 0;
-            if (GCFStruct_GetNextFV4Name(gcf->fields, str_timeout, &node) == 0 && node->value != 0)
+            if (GCFStruct_GetNextFV4Name(gcf->fields, "timeout", &node) == 0 && node->value != 0)
                 d->params->timeout = (int)node->value;
         }
         StarRec_PAL_MutexSignal(d->mutex);

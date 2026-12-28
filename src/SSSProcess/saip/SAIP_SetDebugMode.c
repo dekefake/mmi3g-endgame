@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern const char s_0815a52c[];
-
 int SAIP_SetDebugMode(struct Saip *saip, struct GCFStruct *gcf, int *mode)
 {
     int ret = 1;
@@ -20,7 +18,7 @@ int SAIP_SetDebugMode(struct Saip *saip, struct GCFStruct *gcf, int *mode)
         ret = 4;
     } else {
         if (SAIPDbgData_GetRequest(gcf, mode, &options, &data) != 1) {
-            SAIP_SendError(saip, s_0815a52c);
+            SAIP_SendError(saip, "SAIP_SetDebugMode(): SAIPDbgData_DebugModeGetOptions() failed.");
             ret = 3;
         }
         if (ret == 1) {

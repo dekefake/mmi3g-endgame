@@ -6,9 +6,6 @@ int StarRec_DecoderMgr_DeInit(void **mgr) __asm__("FUN_0809ea68");
 
 int prompterDeInit(struct PromptComp **pcomp) __asm__("FUN_08056c64");
 
-extern char s_08121bdc[], s_08121c08[], s_08121c50[], s_08121c98[], s_08121ccc[], s_08121d14[], s_08121d40[],
-    s_08121d70[], s_08121d9c[], s_08121de0[], s_08121e14[];
-
 int prompterDeInit(struct PromptComp **pcomp)
 {
     struct PromptComp *comp = 0;
@@ -28,30 +25,34 @@ int prompterDeInit(struct PromptComp **pcomp)
             if (comp->systemcalls != 0) {
                 if (StarRec_LL_deInit(&comp->systemcalls) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08121bdc);
+                    CDispatcher_SendError2Router(comp->cdispatcher, "prompterDeInit: StarRec_LL_deInit() failed");
                 }
             }
             if (comp->instances != 0) {
                 if (StarRec_LL_isEmpty(comp->instances, &empty) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08121c08);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterDeInit: StarRec_LL_isEmpty() pPromptInstLinkedListhdl failed");
                 }
                 if (empty == 0) {
                     if (StarRec_LL_getFirst(comp->instances, &inst) != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08121c50);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterDeInit: StarRec_LL_getFirst() pPromptInstLinkedListhdl failed");
                     } else {
                         while (inst != 0) {
                             if (prompterDeInitPromptInst(&inst) != 1) {
                                 ret = 1;
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_08121c98);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterDeInit: prompterDeInitPromptInst() failed");
                                 inst = 0;
                             } else {
                                 inst = 0;
                                 rc = StarRec_LL_getNext(comp->instances, &inst);
                                 if (rc != 0 && rc != 3) {
                                     ret = 1;
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_08121ccc);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "prompterDeInit: StarRec_LL_getNext() pPromptInstLinkedListhdl failed");
                                     inst = 0;
                                 }
                             }
@@ -62,12 +63,12 @@ int prompterDeInit(struct PromptComp **pcomp)
             if (comp->decoders != 0) {
                 if (StarRec_LL_isEmpty(comp->decoders, &empty) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08121d14);
+                    CDispatcher_SendError2Router(comp->cdispatcher, "prompterDeInit: StarRec_LL_isEmpty() failed");
                 }
                 if (empty == 0) {
                     if (StarRec_LL_getFirst(comp->decoders, &decoder) != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08121d40);
+                        CDispatcher_SendError2Router(comp->cdispatcher, "prompterDeInit: StarRec_LL_getFirst() failed");
                     } else {
                         while (decoder != 0) {
                             internStarRec_PAL_free(decoder);
@@ -75,7 +76,8 @@ int prompterDeInit(struct PromptComp **pcomp)
                             rc = StarRec_LL_getNext(comp->decoders, &decoder);
                             if (rc != 0 && rc != 3) {
                                 ret = 1;
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_08121d70);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterDeInit: StarRec_LL_getNext() failed");
                                 decoder = 0;
                             }
                         }
@@ -84,14 +86,16 @@ int prompterDeInit(struct PromptComp **pcomp)
                 if (comp->decoders != 0) {
                     if (StarRec_LL_deInit(&comp->decoders) != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08121d9c);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterDeInit: StarRec_LL_deInit() pDecoderLinkedListhdl failed");
                     }
                 }
             }
             if (comp->f4 != 0) {
                 if (StarRec_DecoderMgr_DeInit(&comp->f4) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08121de0);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterDeInit: StarRec_DecoderMgr_DeInit() failed.");
                 }
                 comp->f4 = 0;
             }
@@ -101,7 +105,8 @@ int prompterDeInit(struct PromptComp **pcomp)
             }
             if (comp->instances != 0) {
                 if (StarRec_LL_deInit(&comp->instances) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08121e14);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterDeInit: StarRec_LL_deInit() pPromptInstLinkedListhdl failed");
                     ret = 1;
                 }
             }
