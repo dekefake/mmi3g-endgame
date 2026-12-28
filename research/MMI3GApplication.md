@@ -2999,13 +2999,6 @@ Differences are the number of instructions of the best draft that differ.
   `08cbc5c8` 110.
 - `08cdc57c` addCode 22: the first four value bytes stay in r8 next to the 64-bit code in r9/r10; ours reuses r8. `08cdc840` findJoined
   119: `text` is spilled in the firmware and stays in r14 in ours.
-- `08cd6ac8` nextText 59 (register names ignored): result in r2 where ours uses r0/r3, with the return branches that follow; gcse shares the addresses of
-  getLocation and position, which the firmware loads again. Tried: `while`, `break` and `return` loops, a start variable, isLast inlines.
-  Draft `out/s/ls.cc` of the t3/mmi-opus10 worktree (69 with register names). The firmware has `mov r2,r0` at each return. Ruled out: return types, an
-  always-inline wrapper, a result variable, `goto done` and `do while` forms (105), a destructor that clobbers `r0`, asm, `while (0)` and dead `if`s
-  at every place (925), 78 flag variants.
-  The result pseudo has to be kept out of `r0`; no source form found that does it.
-  Also ruled out: the result pinned to `r2` (set at each return, or from an always-inline body), a zero only combine sees added to it. Draft `out/keep/08cd6ac8.cc` of t3/mmi-opus17.
 
 ## Navigation device controller (0x8d70000-0x8d9ffff, `nav/CGNavDev*`)
 
