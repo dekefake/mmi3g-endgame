@@ -3118,10 +3118,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   `x()` of the first trace loop is spilled in ours and in `r12` in the firmware. Ruled out: one counter for both trace loops, direct members in the traces, the usual flags.
   Score 91 with `m_newTargets.count() > i` in the last loop. Also ruled out: about 2,300 mixes of one counter for all loops, a reference or locals for the
   traced values, the type of `isChanged` and the forms of the last assignment. Draft `out/keep/09285854.cc`.
-- 09277bbc (`CGMapStyleCity::drawLabels`): 486 of 1024 lines. The label loops, the panel's bounds loop and the frame size match
-  with label accessors (`left()`, `bottom()`), bit-fields for the panel byte and the height flag, and an `int` copy of the
-  label count. Left: `100` hoisted out of the layout loop (r12), the order of the outer rectangle's point and size, and the
-  reload registers that follow. A named point and size, a rectangle helper and the operand orders of the sums were tried.
 - `0928135c` (`CGMapNameCollection::writeStreet`): 41 of 264 lines, 27 with an `int` store to the item's last field and a pointer local for the
   points. The firmware computes the address `r14 + 24` of the item's name count into a register at each use, ours stores through `@(r0,r14)`;
   the order around the address of the points before `readPoints` differs too. Ruled out: `volatile`, helpers, references,
