@@ -2528,8 +2528,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   `089d6afc`, `089d6ec8`, `089d8360`, `089d8ecc`, `089da0b8`, `089da484`, `089db29c`, `089dd1c8`, `089dd594`, `089de3d4`,
   `089df220`, `089ea25c`, `089ea628`, `089ec7e0`, `089ecf38`, `089ed434`, `089ed9e8`, `089edb60`, `089ee3bc`, `089eea74`,
   `089eedc0`).
-- Parked:
-
 ## Device proxies and stubs (0x08440000-0x0847ffff)
 
 - Skipped: `0847722a` (tail of the function before it). The 74-byte entries here are static-initialiser glue listed 4
@@ -3204,7 +3202,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   search lands at 376; with it in the function the later objects land at 600. Also left: the end pointer of the two name marks, the
   `extu.w` of the code type before `getNumber() > 0`. Ruled out: one value object with a setter, the scope of the path, `?:`.
 
-
 - `08ecdf48` (`buildWayInfo`): 15 lines left in the two restriction switches at the end (blocked, warning). The first result lives in `r2` and the
   second switch reuses it without a new zero; the jump past the warning test is not threaded only when that condition is first made an `int`
   (`int warn = !limit && (...)`), which then moves the second result to `r1`. Ruled out: shared and separate results, inline forms, all flag sets.
@@ -3214,16 +3211,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   Draft `out/drafts/08ec6590.cc`. Also ruled out: bytes 9 and 10 as a packed unaligned short behind a char (shift code, 12 bytes more). Stepping pointers,
   inline helpers, `memset` and a zeroed pair for bytes 9 and 10 compute 10 from the table too.
   About 200 more forms of the three stores ruled out: pointers to byte 9, 10 or 11, pairs as a struct, `memset`, loops.
-- `08ec4e0c` (`acdbm_update_virtual_scout_view`: loads the layers around a path): 50 lines left. The lists are walked with a fetch in the loop condition
-  (`i < count && (fe = fes[i], 1)`), `iterator`, `fe`, `neighbour` and `group` are one variable each for all loops. Two causes are left: the choice of the
-  spill registers from the first `addVirtualLayer` loop on (one more hidden reload in the original), and the walk over the copied list, where the original keeps
-  the offset 696 in `r3` from the loop test into the body. Ruled out: inline helpers with the list by value or by pointer, conditional and comma forms, all flag sets.
-  The draft with its includes fixed has 42 lines left (563 of 567). Also ruled out: 170 combinations of count and element accessors for the copied list, a
-  list pointer set in the test.
-  Fourth round (draft `out/s/vs.cc` of the t3/mmi-opus10 worktree, 30 lines, same size): a `while (0) ;` between the copy `SLargeFeList others = fes;`
-  and the search loop settles the walk; the spill registers are left. Ruled out: 745 forms of the first loop, 544 places of a `list = &fes`, dead
-  conditionals and repeated assignments at every statement, by-value helpers, 78 flag variants.
-  Three hidden reloads are missing, two ahead of the first `addVirtualLayer` loop and one in the second; 30 more variants and every `const` ruled out.
 - `08eaaa74` (`loadLocationTables`: loads the `.tlt` files of the database, uses the declarations of `nav/dbmTableLoading.cc`): 15 lines left, registers
   only. The file loop is a `for` with `getNextFile` twice, the name parser zeroes its results behind null checks (`clrt; movt`). The reload
   registers for the spilled callee address, that zero and the pass counter are `r0` in the original and `r1`, `r2`, `r2` in ours. Ruled out: loop
@@ -3320,7 +3307,6 @@ rotations, scales and every trace argument, of inline helpers for the tests and 
 
 MOST IPC decoder (`src/MMI3GApplication/most/CHBIpcDecoder.cc`), two members left:
 
-
 IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 
 - `093ca680` `transmitThread`: 6 halfwords (2 instructions) with a function-level `unsigned char *out = frame;` for the byte writes (the calls take
@@ -3329,7 +3315,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   of the three resets, flags, `continue`, `goto`, `while (available > 1)` with the reset behind the loop, helpers for the reset.
   Cause: the firmware stores `count` before the `extu.b`; ours gives the `extu` priority 2 through its dependence on the barrier of the unconditional jump that
   ends the block, the store 1. The block would have to end without that jump. Draft `out/keep/093ca680.cc`.
-
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 
@@ -3343,21 +3328,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   Draft: `out/keep/0824f2d4.c` (315) of the t3/mmi-opus23 worktree, `0824f2d4_climb.c` (291) beside it.
 
 ## Large navigation functions (0x9250000-0x93ab000, second pass)
-
-- `08291f00` `SRoadChange::readCrossing` (draft `out/drafts/08291f00_readCrossing.cc` in the worktree of
-  `t3/match-mmi3g-application-batch-b`): blocks, calls, frame size (1128) and spill slots agree, 7012 against 7020 bytes and
-  161 changed lines, all in five places. (1) `m_angle` is loaded as a short, stored to `m_offset` and sign-extended into
-  `offset`; the draft extends in the load. (2) The resets before the loop over the roads take their zeros from other registers.
-  (3) In the block after `nearest != 180` the firmware does not know that `isNearestLeft` and `isNearestExit` are 0 or 1
-  (`tst`/`negc`, `cmp/pl`/`negc`); the draft gets `xor`. (4) The second `m_joinedSide = joined` in each branch stores the
-  register of the compare. (5) The registers of the block for one opposite road.
-  Ruled out: `short`/`int` for `distance`, `offset` and `turn` with five orders of the assignments; `bool`, `signed char` and
-  `short` for the two flags; `<= 0`, `< 1`, `!` and an inline `>` helper for the tests; five orders for the reset of
-  `isNearestLeft`. What helped: `flags & bit` in an inline helper, all scalars declared at the top in slot order, a
-  `const SRoadPart *` in the loop only for the direction and the copy of the attributes.
-  Draft `out/w/rc/a.cc` of the t3/mmi-opus13 worktree: 174 lines, 61 without registers (`!isNearestLeft`: 170, 66). Combine knows a variable as
-  0 or 1 unless it is set from a register or live at the start. Also ruled out: 180 chained assignments for the resets, 180 forms of
-  the conditions with `bool` and by-reference helpers, 15 forms of the `m_angle` load.
 
 - `092fe028` `CG3DRenderer::finishRender` (draft `092fe028.cc` with its header patch): same size (4512), 6 lines differ, all
   FP register numbers in the call of `findHeight` (`FUN_092a6cf4`): firmware keeps x, the view scale and y in fr1, fr2
