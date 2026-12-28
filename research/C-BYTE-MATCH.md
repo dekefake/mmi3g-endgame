@@ -16227,3 +16227,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Calls and arms agree but the arguments of a long call are computed in another order, and gcse shares addresses the original computes again**: the offsets were locals ahead of
   the call, `off = y * pitch + x; p = src + ...; copy(d, base + off, ..., p, ...);`. Compare variants by a register-blind distance (`difflib` on the halfwords with
   register fields masked): the raw count rose or stayed while that one fell from 296 to 80 to 10 (`nvma_yuv_surf_upload.cc`).
+- **A `switch` with only register names left, wrong from the first line of one arm on**: permute the arms first. The renamer's count runs through them in source order while the
+  output keeps its order, so nothing else shows it (`nvma_subpic_upload.cc`, 53 to 0 by putting the third case first, after twelve rounds on expressions).

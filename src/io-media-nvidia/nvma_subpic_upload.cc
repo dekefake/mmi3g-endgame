@@ -65,34 +65,54 @@ int nvma_subpic_fill(nvma_subpic *s, const nvma_rect *rect, int color) __asm__("
 int nvma_subpic_upload(nvma_subpic *s, const nvma_rect *rect, unsigned int fourcc, const char *src, int pitch) __asm__("FUN_08149f40");
 int nvma_subpic_upload(nvma_subpic *s, const nvma_rect *rect, unsigned int fourcc, const char *src, int pitch)
 {
-    nvma_dev *dev = s->dev; int ret = 1; nvma_rect r;
+    nvma_dev *dev = s->dev;
+    int ret = 1;
+    nvma_rect r;
     if (rect) {
         r = *rect;
-        if (r.x0 < 0) r.x0 = 0;
-        if (r.x1 > s->width) r.x1 = s->width;
-        if (r.y0 < 0) r.y0 = 0;
-        if (r.y1 > s->height) r.y1 = s->height;
-        if (r.x0 >= r.x1 || r.y0 >= r.y1) return 1;
-    } else { rect = &r; r.x0 = 0; r.y0 = 0; r.x1 = s->width; r.y1 = s->height; }
+        if (r.x0 < 0)
+            r.x0 = 0;
+        if (r.x1 > s->width)
+            r.x1 = s->width;
+        if (r.y0 < 0)
+            r.y0 = 0;
+        if (r.y1 > s->height)
+            r.y1 = s->height;
+        if (r.x0 >= r.x1 || r.y0 >= r.y1)
+            return 1;
+    } else {
+        rect = &r;
+        r.x0 = 0;
+        r.y0 = 0;
+        r.x1 = s->width;
+        r.y1 = s->height;
+    }
+    const char *p;
+    int off;
     switch (fourcc) {
+    case 0x56555941:
+        off = r.y0 * s->pitch + r.x0 * 4;
+        p = src + (r.y0 - rect->y0) * pitch + ((r.x0 - rect->x0) << 2);
+        nvma_dev_copy(dev, s->mem.id, s->mem.addr + off, s->pitch, (r.x1 - r.x0) << 2, r.y1 - r.y0, p, pitch, 1);
+        break;
     case 0x34344941:
-        { src += (r.y0 - rect->y0) * pitch; src += (r.x0 - rect->x0);
-        dev->upload8(s, fourcc, r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0, src, pitch); }
+        p = src + (r.y0 - rect->y0) * pitch + (r.x0 - rect->x0);
+        dev->upload8(s, fourcc, r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0, p, pitch);
         break;
     case 0x41424752:
     case 0x41524742:
-        if (!dev->upload32) { nvma_error = 0x12d; ret = 0; break; }
-        { src += (r.y0 - rect->y0) * pitch; src += (r.x0 - rect->x0) * 4;
-        dev->upload32(s, fourcc, r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0, src, pitch); }
-        break;
-    case 0x56555941: {
-        int off = r.y0 * s->pitch + r.x0 * 4; src += (r.y0 - rect->y0) * pitch; src += (r.x0 - rect->x0) * 4;
-        nvma_dev_copy(dev, s->mem.id, s->mem.addr + off, s->pitch, (unsigned short)(r.x1 - r.x0) * 4, r.y1 - r.y0, src, pitch, 1); }
+        if (!dev->upload32) {
+            nvma_error = 301;
+            ret = 0;
+            break;
+        }
+        p = src + (r.y0 - rect->y0) * pitch + ((r.x0 - rect->x0) << 2);
+        dev->upload32(s, fourcc, r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0, p, pitch);
         break;
     default:
-    
-        nvma_error = 0x12d;
+        nvma_error = 301;
         ret = 0;
+        break;
     }
     return ret;
 }
