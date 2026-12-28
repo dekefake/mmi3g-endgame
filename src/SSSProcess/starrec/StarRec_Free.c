@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "starrec.h"
 
-extern struct StarRecRef *StarRec_refs[64] __asm__("d_081808c8");
+extern struct StarRecRef *StarRec_refs[64];
 
 void StarRec_Free(struct StarRec **handle)
 {

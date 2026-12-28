@@ -27,8 +27,6 @@ struct SttsStream {
 
 #define IS_STOPPED(stream) ((stream)->state == 4 || (stream)->state == 5)
 
-extern void *stts_handle __asm__("d_0817f9f0");
-
 int StarRec_SRC_Write_process(void *converter, const short *samples, unsigned int count, unsigned int *produced);
 int StarRec_SRC_Write_getData(void *converter, short *samples, unsigned int count, int *frames);
 int StarRec_IoWrite(void *io, const void *data, int size, int *written);
@@ -126,7 +124,7 @@ void SttsOutput_Write(short *data, unsigned int size, void *output)
     if (ret == 0)
         SttsOutput_Close((struct SttsOutput *)stream);
     if (IS_STOPPED(stream) || ret != 0)
-        STTS_Abort(stts_handle, stream->stts);
+        STTS_Abort(stts_engine, stream->stts);
     if (ret != 0)
         STTS_FireCallback(stream, 0, 5);
 }

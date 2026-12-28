@@ -214,3 +214,12 @@ int dynstring_deInit(dynstring_t **ds);
 int dynstring_reset(dynstring_t *ds);
 int dynstring_append(dynstring_t *ds, const char *fmt, ...);
 int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...);
+
+struct PromptTexts {
+    unsigned short none[1];
+    unsigned short pound[6];
+    unsigned short star[6];
+    unsigned short plus[5];
+};
+
+extern struct PromptTexts prompt_texts;

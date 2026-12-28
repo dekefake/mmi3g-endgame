@@ -19,11 +19,6 @@ int GCFStruct_AppendListFV(void *list, void *fv);
 int GCFStruct_FreeFV(void *fv);
 int GDM_AppendFvList(void *list, void *ctx, void *fv) __asm__("FUN_08051640");
 
-extern const char str_start[] __asm__("s_0811c2d4");
-extern const char str_end[] __asm__("s_0811c2dc");
-extern const char str_conf[] __asm__("s_0811c2e0");
-extern const char str_fv[] __asm__("s_0811c2e8");
-
 int GDM_AppendRanges(void *resp, void *ctx, struct GdmRanges *rg) __asm__("FUN_080519c4");
 
 int GDM_AppendRanges(void *resp, void *ctx, struct GdmRanges *rg)
@@ -40,7 +35,7 @@ int GDM_AppendRanges(void *resp, void *ctx, struct GdmRanges *rg)
         if (GCFStruct_InitListFV(&lst, 0) != 0) {
             ret = 4;
         } else {
-            if (GCFStruct_InitFV(&fv, str_start) != 0) {
+            if (GCFStruct_InitFV(&fv, "start") != 0) {
                 ret = 4;
             } else {
                 if (GCFStruct_setFVValueInteger(fv, rg->items[i].start) != 0)
@@ -51,7 +46,7 @@ int GDM_AppendRanges(void *resp, void *ctx, struct GdmRanges *rg)
                 }
                 fv = 0;
             }
-            if (GCFStruct_InitFV(&fv, str_end) != 0) {
+            if (GCFStruct_InitFV(&fv, "end") != 0) {
                 ret = 4;
             } else {
                 if (GCFStruct_setFVValueInteger(fv, rg->items[i].end) != 0)
@@ -62,7 +57,7 @@ int GDM_AppendRanges(void *resp, void *ctx, struct GdmRanges *rg)
                 }
                 fv = 0;
             }
-            if (GCFStruct_InitFV(&fv, str_conf) != 0) {
+            if (GCFStruct_InitFV(&fv, "conf") != 0) {
                 ret = 4;
             } else {
                 if (GCFStruct_setFVValueInteger(fv, rg->items[i].conf) != 0)
@@ -73,7 +68,7 @@ int GDM_AppendRanges(void *resp, void *ctx, struct GdmRanges *rg)
                 }
                 fv = 0;
             }
-            if (GCFStruct_InitListFV(&fv, str_fv) != 0) {
+            if (GCFStruct_InitListFV(&fv, "fv") != 0) {
                 ret = 4;
             } else {
                 if (GDM_AppendFvList(fv, ctx, rg->items[i].fv) != 0)

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_0815b0b4[], s_0815b11c[], s_0815b128[], s_0815b138[], s_0815b148[];
-
 int SaipEventLists_SendSSEParamEvents(struct SaipEventLists *lists, struct Saip *saip, unsigned int no)
 {
     int err = 0;
@@ -17,16 +15,17 @@ int SaipEventLists_SendSSEParamEvents(struct SaipEventLists *lists, struct Saip 
     } else {
         event = lists->lists[no];
         for (; event != 0 && ret == 1;) {
-            err = GCFStruct_CreateEvnt(event->destAddr, s_0815b11c, &gcf);
+            err = GCFStruct_CreateEvnt(event->destAddr, "SAIP_EVENT", &gcf);
             if (err != 0) {
                 ret = 3;
-            } else if (GCFStruct_AppendIdentFV(gcf, s_0815b128, s_0815b0b4) != 0) {
+            } else if (GCFStruct_AppendIdentFV(gcf, "event_trigger", "SAIP_PRE_MODE_SWITCH") != 0) {
                 ret = 3;
-            } else if (GCFStruct_InitListFV(&params, s_0815b138) != 0 || SaipEventLists_SetSSEEventParams(lists, saip,
+            } else if (GCFStruct_InitListFV(&params, "event_params") != 0 || SaipEventLists_SetSSEEventParams(lists,
+                saip,
                                                                                                           event, params) != 1 || GCFStruct_AppendFV(gcf, params) != 0) {
                 ret = 3;
             } else if (SAIP_SendGCFStruct2Router(saip, gcf) != 1) {
-                SAIP_SendError(saip, s_0815b148);
+                SAIP_SendError(saip, "saipEvent_SendSSEParamEvents(): SAIP_SendGCFStruct2Router() failed.");
                 ret = 3;
             } else {
                 gcf = 0;

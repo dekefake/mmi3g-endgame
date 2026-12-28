@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int FUN_08049994();
+int SVOX_GetSynthModifInt();
 
 int STTS_2010(int a0, int a1) __asm__("FUN_080e2c64");
 
@@ -11,7 +11,7 @@ int STTS_2010(int a0, int a1)
     t6 = 0;
     if (!(((a0 == 0) | (a1 == 0)) == 0))
         goto L2;
-    t5 = FUN_08049994(F(a0, 0, int), F(a0, 4, int), 0, a1);
+    t5 = SVOX_GetSynthModifInt(F(a0, 0, int), F(a0, 4, int), 0, a1);
     if ((t5 == 0))
         goto L3;
 L2:
@@ -28,7 +28,7 @@ int STTS_2011(int a0, int a1)
     t6 = 0;
     if (!(((a0 == 0) | (a1 == 0)) == 0))
         goto L2;
-    t5 = FUN_08049994(F(a0, 0, int), F(a0, 4, int), 2, a1);
+    t5 = SVOX_GetSynthModifInt(F(a0, 0, int), F(a0, 4, int), 2, a1);
     if ((t5 == 0))
         goto L3;
 L2:
@@ -45,7 +45,7 @@ int STTS_2012(int a0, int a1)
     t6 = 0;
     if (!(((a0 == 0) | (a1 == 0)) == 0))
         goto L2;
-    t5 = FUN_08049994(F(a0, 0, int), F(a0, 4, int), 1, a1);
+    t5 = SVOX_GetSynthModifInt(F(a0, 0, int), F(a0, 4, int), 1, a1);
     if ((t5 == 0))
         goto L3;
 L2:

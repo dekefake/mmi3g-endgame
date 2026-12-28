@@ -1,11 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saip.h"
 
-
 int SAIPConfData_SetDevPrefixKey(void *conf, int n, const char **dev) __asm__("FUN_08099418");
 int SAIPConfData_GetDevParam(void *conf, int i, const char **val, unsigned int *len) __asm__("FUN_08099530");
-int SAIP_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08048248");
-int SAIP_atoi(const char *s, unsigned int n, int *v) __asm__("FUN_0804b01c");
+int SAIP_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
+int SAIP_atoi(const char *s, unsigned int n, int *v) __asm__("strtoi");
 int SAIPDevCBData_Init(struct SAIPDevCBData **out, const char *id, void *f36, void *trace, int f48, int f72,
                        int instId) __asm__("FUN_080f8ed8");
 int SAIPDevCBData_DeInit(struct SAIPDevCBData **pd) __asm__("FUN_080f8df4");

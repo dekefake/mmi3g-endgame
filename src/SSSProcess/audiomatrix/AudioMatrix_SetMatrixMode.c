@@ -13,25 +13,22 @@ int sAmx_SetMatrixMode(struct AmxMatrix *m, struct AmxMode *mode, unsigned int o
 
 int AudioMatrix_SetMatrixMode(struct AmxMatrix *m, const char *name, unsigned int option) __asm__("FUN_080f6fbc");
 
-extern char s_08171f54[], s_08175604[], s_081758b4[], s_081758f4[], s_08175930[], s_08175970[], s_081759b0[],
-    s_081759e8[], s_08175a24[], s_08175a80[], s_08175ac4[], s_08175b04[], s_08175b40[], s_08175b78[], s_08175bb8[],
-    s_08175bf8[], s_08175c00[], s_08175c3c[], s_08175c7c[], s_08175cb4[], s_08175cf0[], s_08175d2c[], s_08175d64[],
-    s_08175da0[], s_08175ddc[], s_08175e18[], s_08175e54[], s_08175e8c[], s_08175ec4[], s_08175ef8[], s_08175f30[],
-    s_08175f6c[];
-
 static inline int sAmx_SetMatrixModes(struct AmxMatrix *m, struct AmxMode *mode, unsigned int option)
 {
     unsigned int ret = 0;
     struct AmxMode *p;
 
     if (m == 0) {
-        CDC_ThrowMsg(0, "sAmx_SetMatrixModes(): invalid parameter \"pAudioMatrix\".", s_08171f54, 1274, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_SetMatrixModes(): invalid parameter \"pAudioMatrix\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 1274, 1, 1);
         ret = 1;
     } else if (option > 1) {
-        CDC_ThrowMsg(0, s_08175e18, s_08171f54, 1280, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_SetMatrixModes(): invalid parameter \"eAmxSetOption\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 1280, 1, 1);
         ret = 1;
     } else if (option == 0 && mode == 0) {
-        CDC_ThrowMsg(0, s_08175e54, s_08171f54, 1286, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_SetMatrixModes(): invalid parameter \"pMatrixMode\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 1286, 1, 1);
         ret = 1;
     } else {
         p = m->modes;
@@ -39,7 +36,8 @@ static inline int sAmx_SetMatrixModes(struct AmxMatrix *m, struct AmxMode *mode,
             if (p->f12 == 1) {
                 ret = sAmx_SetMatrixMode(m, p, 1);
                 if (ret != 0) {
-                    CDC_ThrowMsg(0, s_08175e8c, s_08171f54, 1310, 1, 1);
+                    CDC_ThrowMsg(0, "sAmx_SetMatrixModes(): sAmx_ResetMatrixMode() failed.",
+                        "sss/SW/audiomatrix/audiomatrix.c", 1310, 1, 1);
                 }
             }
             p = p->next;
@@ -47,7 +45,8 @@ static inline int sAmx_SetMatrixModes(struct AmxMatrix *m, struct AmxMode *mode,
         if (ret == 0 && option == 0) {
             ret = sAmx_SetMatrixMode(m, mode, 0);
             if (ret != 0) {
-                CDC_ThrowMsg(0, s_08175ec4, s_08171f54, 1330, 1, 1);
+                CDC_ThrowMsg(0, "sAmx_SetMatrixModes(): sAmx_SetMatrixMode() failed.",
+                    "sss/SW/audiomatrix/audiomatrix.c", 1330, 1, 1);
             }
         }
     }
@@ -60,16 +59,19 @@ static inline int sAmx_MarkModesChannels(struct AmxMatrix *m, struct AmxMode *mo
     struct AmxMode *p;
 
     if (m == 0) {
-        CDC_ThrowMsg(0, "sAmx_MarkModesChannels(): invalid parameter \"pAudioMatrix\".", s_08171f54, 1605, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_MarkModesChannels(): invalid parameter \"pAudioMatrix\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 1605, 1, 1);
         ret = 1;
     } else if (option > 1) {
-        CDC_ThrowMsg(0, s_08175ac4, s_08171f54, 1611, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_MarkModesChannels(): invalid parameter \"eAmxSetOption\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 1611, 1, 1);
         ret = 1;
     } else if (option == 1) {
         if (mode != 0) {
             ret = sAmx_MarkModeChannels(m, mode, 0);
             if (ret != 0) {
-                CDC_ThrowMsg(0, s_08175b04, s_08171f54, 1630, 1, 1);
+                CDC_ThrowMsg(0, "sAmx_MarkModesChannels(): sAmx_MarkModeChannels() failed.",
+                    "sss/SW/audiomatrix/audiomatrix.c", 1630, 1, 1);
             } else
                 mode->f12 = 1;
         } else {
@@ -78,7 +80,8 @@ static inline int sAmx_MarkModesChannels(struct AmxMatrix *m, struct AmxMode *mo
                 if (p->count != 0) {
                     ret = sAmx_MarkModeChannels(m, p, 0);
                     if (ret != 0) {
-                        CDC_ThrowMsg(0, s_08175b04, s_08171f54, 1655, 1, 1);
+                        CDC_ThrowMsg(0, "sAmx_MarkModesChannels(): sAmx_MarkModeChannels() failed.",
+                            "sss/SW/audiomatrix/audiomatrix.c", 1655, 1, 1);
                     } else
                         p->f12 = 1;
                 }
@@ -87,12 +90,14 @@ static inline int sAmx_MarkModesChannels(struct AmxMatrix *m, struct AmxMode *mo
         }
     } else {
         if (mode == 0) {
-            CDC_ThrowMsg(0, s_08175b40, s_08171f54, 1679, 1, 1);
+            CDC_ThrowMsg(0, "sAmx_MarkModesChannels(): invalid parameter \"pMode\".",
+                "sss/SW/audiomatrix/audiomatrix.c", 1679, 1, 1);
             ret = 1;
         } else {
             ret = sAmx_MarkModeChannels(m, mode, 0);
             if (ret != 0) {
-                CDC_ThrowMsg(0, s_08175b04, s_08171f54, 1692, 1, 1);
+                CDC_ThrowMsg(0, "sAmx_MarkModesChannels(): sAmx_MarkModeChannels() failed.",
+                    "sss/SW/audiomatrix/audiomatrix.c", 1692, 1, 1);
             }
         }
     }
@@ -105,12 +110,14 @@ static inline int sAmx_SendCtrlModeSwitchIMQ(struct AmxMatrix *m)
     struct AmxMsg *h = 0;
 
     if (m == 0) {
-        CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchIMQ(): invalid parameter \"pAudioMatrix\".", s_08171f54, 2991, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchIMQ(): invalid parameter \"pAudioMatrix\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 2991, 1, 1);
         ret = 1;
     } else {
         h = MemMgr_Calloc(m->memmgr, sizeof(struct AmxMsg), 0);
         if (h == 0) {
-            CDC_ThrowMsg(0, s_08175d2c, s_08171f54, 3000, 1, 1);
+            CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchIMQ(): MemMgr_Calloc() failed.",
+                "sss/SW/audiomatrix/audiomatrix.c", 3000, 1, 1);
             ret = 6;
         } else {
             h->owner = 0;
@@ -120,7 +127,8 @@ static inline int sAmx_SendCtrlModeSwitchIMQ(struct AmxMatrix *m)
             h->state = 1;
             h->len = 0;
             if (MsgQueue_SendMsg(m->queue, h + 1, 100) != 0) {
-                CDC_ThrowMsg(0, s_08175d64, s_08171f54, 3021, 1, 1);
+                CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchIMQ(): MsgQueue_SendMsg() failed.",
+                    "sss/SW/audiomatrix/audiomatrix.c", 3021, 1, 1);
                 ret = 2;
             }
             if (ret != 0)
@@ -133,18 +141,21 @@ static inline int sAmx_SendCtrlModeSwitchIMQ(struct AmxMatrix *m)
 static inline int sAmx_PerformModeSwitch(struct AmxMatrix *m, struct AmxMode *mode, unsigned int option)
 {
     int ret = 0;
-    const char *name = s_08175bf8;
+    const char *name = "AmxIdle";
 
     if (m == 0) {
-        CDC_ThrowMsg(0, s_08175c00, s_08171f54, 1975, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): invalid parameter \"pAudioMatrix\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 1975, 1, 1);
         ret = 1;
     } else if (option > 1) {
-        CDC_ThrowMsg(0, s_08175c3c, s_08171f54, 1981, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): invalid parameter \"eAmxSetOption\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 1981, 1, 1);
         ret = 1;
     } else {
         if (option == 0) {
             if (mode == 0) {
-                CDC_ThrowMsg(0, s_08175c7c, s_08171f54, 2001, 1, 1);
+                CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): invalid parameter \"pMode\".",
+                    "sss/SW/audiomatrix/audiomatrix.c", 2001, 1, 1);
                 ret = 1;
             } else
                 name = mode->name;
@@ -152,61 +163,75 @@ static inline int sAmx_PerformModeSwitch(struct AmxMatrix *m, struct AmxMode *mo
         if (ret == 0) {
             ret = sAmx_CallModeSwitchCbs(m, name, 0);
             if (ret != 0) {
-                CDC_ThrowMsg(0, s_08175cb4, s_08171f54, 2020, 1, 1);
+                CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): sAmx_CallModeSwitchCbs() failed.",
+                    "sss/SW/audiomatrix/audiomatrix.c", 2020, 1, 1);
             } else if (StarRec_PAL_MutexWait(m->mutex) != 0) {
-                CDC_ThrowMsg(0, s_08175cf0, s_08171f54, 2028, 1, 1);
+                CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): StarRec_PAL_MutexWait() failed.",
+                    "sss/SW/audiomatrix/audiomatrix.c", 2028, 1, 1);
                 ret = 2;
             } else {
                 if (option == 0 && m->f12 == 1) {
                     ret = sAmx_MarkModeChannels(m, mode, 0);
                     if (ret != 0) {
-                        CDC_ThrowMsg(0, s_08175cb4, s_08171f54, 2048, 1, 1);
+                        CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): sAmx_CallModeSwitchCbs() failed.",
+                            "sss/SW/audiomatrix/audiomatrix.c", 2048, 1, 1);
                     } else
                         m->f12 = 0;
                 }
                 if (ret == 0) {
                     ret = sAmx_SendCtrlModeSwitchIMQ(m);
                     if (ret != 0) {
-                        CDC_ThrowMsg(0, s_08175cb4, s_08171f54, 2067, 1, 1);
+                        CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): sAmx_CallModeSwitchCbs() failed.",
+                            "sss/SW/audiomatrix/audiomatrix.c", 2067, 1, 1);
                     }
                 }
                 if (StarRec_PAL_MutexSignal(m->mutex) != 0) {
-                    CDC_ThrowMsg(0, s_08175da0, s_08171f54, 2076, 1, 1);
+                    CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): StarRec_PAL_MutexSignal() failed.",
+                        "sss/SW/audiomatrix/audiomatrix.c", 2076, 1, 1);
                     ret = 2;
                 }
                 if (ret == 0) {
                     if (StarRec_PAL_SemaWait(m->sema44) != 0) {
-                        CDC_ThrowMsg(0, s_08175ddc, s_08171f54, 2093, 1, 1);
+                        CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): StarRec_PAL_SemaWait() failed.",
+                            "sss/SW/audiomatrix/audiomatrix.c", 2093, 1, 1);
                         ret = 2;
                     } else if (StarRec_PAL_MutexWait(m->mutex) != 0) {
-                        CDC_ThrowMsg(0, s_08175cf0, s_08171f54, 2102, 1, 1);
+                        CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): StarRec_PAL_MutexWait() failed.",
+                            "sss/SW/audiomatrix/audiomatrix.c", 2102, 1, 1);
                         ret = 2;
                     } else {
                         ret = sAmx_SetMatrixModes(m, mode, option);
                         if (ret != 0) {
-                            CDC_ThrowMsg(0, s_08175ef8, s_08171f54, 2115, 1, 1);
+                            CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): sAmx_SetMatrixModes() failed.",
+                                "sss/SW/audiomatrix/audiomatrix.c", 2115, 1, 1);
                         }
                         if (StarRec_PAL_MutexSignal(m->mutex) != 0) {
-                            CDC_ThrowMsg(0, s_08175da0, s_08171f54, 2123, 1, 1);
+                            CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): StarRec_PAL_MutexSignal() failed.",
+                                "sss/SW/audiomatrix/audiomatrix.c", 2123, 1, 1);
                             ret = 2;
                         }
                         if (ret == 0) {
                             if (StarRec_PAL_SemaSignal(m->sema48) != 0) {
-                                CDC_ThrowMsg(0, s_08175f30, s_08171f54, 2140, 1, 1);
+                                CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): StarRec_PAL_SemaSignal() failed.",
+                                    "sss/SW/audiomatrix/audiomatrix.c", 2140, 1, 1);
                                 ret = 2;
                             } else if (StarRec_PAL_SemaWait(m->sema) != 0) {
-                                CDC_ThrowMsg(0, s_08175ddc, s_08171f54, 2154, 1, 1);
+                                CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): StarRec_PAL_SemaWait() failed.",
+                                    "sss/SW/audiomatrix/audiomatrix.c", 2154, 1, 1);
                                 ret = 2;
                             } else if (StarRec_PAL_MutexWait(m->mutex) != 0) {
-                                CDC_ThrowMsg(0, s_08175cf0, s_08171f54, 2163, 1, 1);
+                                CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): StarRec_PAL_MutexWait() failed.",
+                                    "sss/SW/audiomatrix/audiomatrix.c", 2163, 1, 1);
                                 ret = 2;
                             } else {
                                 ret = sAmx_CallModeSwitchCbs(m, name, 1);
                                 if (ret != 0) {
-                                    CDC_ThrowMsg(0, s_08175cb4, s_08171f54, 2176, 1, 1);
+                                    CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): sAmx_CallModeSwitchCbs() failed.",
+                                        "sss/SW/audiomatrix/audiomatrix.c", 2176, 1, 1);
                                 }
                                 if (StarRec_PAL_MutexSignal(m->mutex) != 0) {
-                                    CDC_ThrowMsg(0, s_08175da0, s_08171f54, 2215, 1, 1);
+                                    CDC_ThrowMsg(0, "sAmx_PerformModeSwitch(): StarRec_PAL_MutexSignal() failed.",
+                                        "sss/SW/audiomatrix/audiomatrix.c", 2215, 1, 1);
                                     ret = 2;
                                 }
                             }
@@ -226,36 +251,46 @@ int AudioMatrix_SetMatrixMode(struct AmxMatrix *m, const char *name, unsigned in
     struct AmxMode *mode = 0;
 
     if (m == 0) {
-        CDC_ThrowMsg(0, s_081758b4, s_08171f54, 11679, 1, 1);
+        CDC_ThrowMsg(0, "AudioMatrix_SetMatrixMode(): invalid parameter \"pAudioMatrix\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 11679, 1, 1);
         ret = 1;
     } else if (name == 0) {
-        CDC_ThrowMsg(0, s_081758f4, s_08171f54, 11685, 1, 1);
+        CDC_ThrowMsg(0, "AudioMatrix_SetMatrixMode(): invalid parameter \"pModeName\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 11685, 1, 1);
         ret = 1;
     } else if (*name == 0) {
-        CDC_ThrowMsg(0, s_08175930, s_08171f54, 11691, 1, 1);
+        CDC_ThrowMsg(0, "AudioMatrix_SetMatrixMode(): invalid parameter \"(*pModeName)\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 11691, 1, 1);
         ret = 1;
     } else if (option > 1) {
-        CDC_ThrowMsg(0, s_08175970, s_08171f54, 11697, 1, 1);
+        CDC_ThrowMsg(0, "AudioMatrix_SetMatrixMode(): invalid parameter \"eAmxSetOption\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 11697, 1, 1);
         ret = 1;
     } else if (StarRec_PAL_MutexWait(m->mutex) != 0) {
-        CDC_ThrowMsg(0, s_08175604, s_08171f54, 11706, 1, 1);
+        CDC_ThrowMsg(0, "AudioMatrix_SetMatrixMode(): StarRec_PAL_MutexWait() failed.",
+            "sss/SW/audiomatrix/audiomatrix.c", 11706, 1, 1);
         ret = 2;
     } else {
         if (option == 0 || (option == 1 && *name != '*')) {
             ret = sAmx_GetMatrixMode(m, name, &mode);
             if (ret != 0) {
                 if (ret == 3) {
-                    CDC_ThrowMsg(0, s_081759b0, s_08171f54, 11726, 1, 1);
+                    CDC_ThrowMsg(0, "AudioMatrix_SetMatrixMode(): unknown audio matrix mode.",
+                        "sss/SW/audiomatrix/audiomatrix.c", 11726, 1, 1);
                 } else {
-                    CDC_ThrowMsg(0, s_081759e8, s_08171f54, 11730, 1, 1);
+                    CDC_ThrowMsg(0, "AudioMatrix_SetMatrixMode(): sAmx_GetMatrixMode() failed.",
+                        "sss/SW/audiomatrix/audiomatrix.c", 11730, 1, 1);
                 }
             } else if (option == 0) {
                 ret = sAmx_CheckMatrixModeOverlap(m, name);
                 if (ret != 0) {
                     if (ret == 8) {
-                        CDC_ThrowMsg(0, s_08175a24, s_08171f54, 11745, 1, 1);
+                        CDC_ThrowMsg(0,
+                            "AudioMatrix_SetMatrixMode(): specified audio matrix mode overlaps with already set "
+                            "mode(s).", "sss/SW/audiomatrix/audiomatrix.c", 11745, 1, 1);
                     } else {
-                        CDC_ThrowMsg(0, s_08175a80, s_08171f54, 11749, 1, 1);
+                        CDC_ThrowMsg(0, "AudioMatrix_SetMatrixMode(): sAmx_CheckMatrixModeOverlap() failed.",
+                            "sss/SW/audiomatrix/audiomatrix.c", 11749, 1, 1);
                     }
                 } else if (mode->count != 0) {
                     mode->count++;
@@ -273,17 +308,20 @@ int AudioMatrix_SetMatrixMode(struct AmxMatrix *m, const char *name, unsigned in
         if (ret == 0 && perform == 1) {
             ret = sAmx_MarkModesChannels(m, mode, option);
             if (ret != 0) {
-                CDC_ThrowMsg(0, s_08175b78, s_08171f54, 11834, 1, 1);
+                CDC_ThrowMsg(0, "AudioMatrix_SetMatrixMode(): sAmx_MarkModesChannels() failed.",
+                    "sss/SW/audiomatrix/audiomatrix.c", 11834, 1, 1);
             }
         }
         if (StarRec_PAL_MutexSignal(m->mutex) != 0) {
-            CDC_ThrowMsg(0, s_08175bb8, s_08171f54, 11843, 1, 1);
+            CDC_ThrowMsg(0, "AudioMatrix_SetMatrixMode(): StarRec_PAL_MutexSignal() failed.",
+                "sss/SW/audiomatrix/audiomatrix.c", 11843, 1, 1);
             ret = 2;
         }
         if (ret == 0 && perform == 1) {
             ret = sAmx_PerformModeSwitch(m, mode, option);
             if (ret != 0) {
-                CDC_ThrowMsg(0, s_08175f6c, s_08171f54, 11856, 1, 1);
+                CDC_ThrowMsg(0, "AudioMatrix_SetMatrixMode(): sAmx_PerformModeSwitch() failed.",
+                    "sss/SW/audiomatrix/audiomatrix.c", 11856, 1, 1);
             }
         }
     }

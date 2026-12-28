@@ -27,9 +27,42 @@ int dynstring_init(dynstring_t **ds);
 int dynstring_append(dynstring_t *ds, const char *fmt, ...);
 int dynstring_deInit(dynstring_t **ds);
 
-extern struct GdmError gdm_errors[] __asm__("d_0817f9f4");
-extern const char fmt_internalError[] __asm__("s_0811c008");
-extern const char fmt_ctrlErro[] __asm__("s_0811c02c");
+struct GdmError gdm_errors[34] = {
+    { 2, 1, 1, 0, "Dialog manager: Out of memory" },
+    { 2, 2, 1, 0, "Dialog manager: Internal error" },
+    { 2, 4, 1, 0, "Dialog manager: Invalid dialog description" },
+    { 2, 7, 1, 0, "Dialog manager: No matching step found" },
+    { 2, 8, 1, 0, "Dialog manager: Division by zero" },
+    { 2, 9, 1, 0, "Dialog manager: Unknown instruction" },
+    { 2, 10, 1, 0, "Dialog manager: Index out of range" },
+    { 2, 11, 0, 0, "Dialog manager: Unhandled event" },
+    { 2, 12, 1, 0, "Dialog manager: Stack overflow" },
+    { 2, 13, 1, 0, "Dialog manager: Stack underflow" },
+    { 2, 14, 0, 0, "Dialog manager: Invalid call ID" },
+    { 2, 15, 1, 0, "Dialog manager: Unknown event" },
+    { 0, 7, 0, 0, "Message processor: error while checking the functions parameters" },
+    { 0, 1, 1, 0, "Message processor: no memory available" },
+    { 0, 4, 1, 0, "Message processor: error initialising dialog manager" },
+    { 0, 2, 1, 0, "Message processor: error initializing component metainfo" },
+    { 0, 3, 1, 0, "Message processor: error initializing component parser" },
+    { 0, 5, 1, 0, "Message processor: error initializing component messagebuffer" },
+    { 0, 8, 1, 0, "Message processor: invalide/incompatible version found while reading meta information" },
+    { 0, 9, 1, 0, "Message processor: corrupted file detected while reading meta information" },
+    { 0, 6, 1, 0, "Message processor: error initializing component metainfo (while setting the syscalltimeouts)" },
+    { 0, 10, 0, 0, "Message processor: debugging is not allowed (gdc is to old)" },
+    { 0, 21, 0, 1, "Message processor: error while checking type for feature: %s" },
+    { 0, 22, 0, 1, "Message processor: error while checking value for feature: %s" },
+    { 0, 18, 1, 0, "Message processor: error parsing message" },
+    { 0, 19, 0, 0, "Message processor: error parsing message, feature not found" },
+    { 0, 15, 0, 0, "Message processor: error getting the version of the gdm" },
+    { 0, 24, 0, 0, "Message processor: error sending message to router" },
+    { 1, 11, 0, 1, "Message processor: error meta information: %s" },
+    { 1, 29, 0, 1, "Message processor: error meta information, unable to find id for: %s" },
+    { 4, 18, 1, 0, "Message processor: error parsing message" },
+    { 4, 19, 0, 1, "Message processor: error parsing message, feature not found: %s" },
+    { 4, 4, 0, 1, "Message processor: missing result in response: %s" },
+    { -1, -1, 1, 0, 0 },
+};
 
 int GcfGdm_SendError(struct GdmChan *c, int src, int code, int *result) __asm__("FUN_0804e3a0");
 
@@ -67,13 +100,13 @@ int GcfGdm_SendError(struct GdmChan *c, int src, int code, int *result)
                             dynstring_append(text, e->msg);
                         res = e->result;
                     } else {
-                        dynstring_append(text, fmt_internalError, src, code);
+                        dynstring_append(text, "Internal error source=%d code =%d", src, code);
                         res = 1;
                     }
                     if (result != 0)
                         *result = res;
                     ret = 1;
-                    if (dynstring_append(cmd, fmt_ctrlErro, *d->name, text->str) == 0)
+                    if (dynstring_append(cmd, "CTRL ERRO %s MSG='%s';", *d->name, text->str) == 0)
                         ret = GcfGdm_Dispatch(d->f44, cmd->str, c, 1);
                     if (dynstring_deInit(&cmd) != 0)
                         ret = 1;

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saop.h"
 
-extern char s_081550b4[], s_08155130[];
-
 void Saop_PreModeSwitchCallBack(struct SaopSvcComp *comp, const char *mode)
 {
     int err;
@@ -14,8 +12,12 @@ void Saop_PreModeSwitchCallBack(struct SaopSvcComp *comp, const char *mode)
         if (err == 6)
             return;
         if (err == 5)
-            CDispatcher_SendInfo2Router(comp->cdispatcher, s_081550b4);
+            CDispatcher_SendInfo2Router(comp->cdispatcher,
+                "Saop_PreModeSwitchCallBack(): SAOP is unable to find any configuration data. Closing audio devices; "
+                "stop audio processing.");
         else
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08155130);
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "Saop_PreModeSwitchCallBack(): saopCoreManagerPrepareModeSwitch() failed. Please check the "
+                "configuration data. Modeswitch will be ignored.");
     }
 }

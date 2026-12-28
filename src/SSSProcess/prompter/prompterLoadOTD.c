@@ -17,10 +17,6 @@ int OTD_LoadConceptStringArray(void *bstr, const char ***table, unsigned int tag
 int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName,
                     const char *filePath) __asm__("FUN_08057904");
 
-extern char s_0811e534[], s_0812272c[], s_0812277c[], s_081227b4[], s_081227ec[], s_0812281c[], s_08122850[],
-    s_08122878[], s_081228a4[], s_081228d8[], s_0812290c[], s_08122934[], s_0812296c[], s_08122998[], s_081229e4[],
-    s_08122a34[], s_08122a84[], s_08122ad8[], s_08122b2c[], s_08122b84[], s_08122bb0[];
-
 int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName, const char *filePath)
 {
     void *file = 0;
@@ -33,57 +29,60 @@ int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName, cons
     if (inst == 0 || inst->cdispatcher == 0) {
         ret = 6;
     } else if (inst->runningMutex == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0812272c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadOTD: Passed parameter pPromptInstHdl->pPromptRunningMutex invalid");
         ret = 6;
     } else if (fileName == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0812277c);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTD: Passed parameter pOTDFileName invalid");
         ret = 6;
     } else if (filePath == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081227b4);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTD: Passed parameter pOTDFilePath invalid");
         ret = 6;
     } else {
         if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081227ec);
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTD: StarRec_PAL_MutexWait() failed");
         }
         if (inst->running == 1) {
             if (inst->runningDomain != 0) {
-                if (StarRec_PAL_strcmp(inst->runningDomain, s_0811e534) == 0)
+                if (StarRec_PAL_strcmp(inst->runningDomain, "SDS") == 0)
                     abort = 1;
             }
             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0812281c);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTD: StarRec_PAL_MutexSignal() failed");
             }
             if (abort == 1) {
                 if (prompterAbort(inst) != 1) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08122850);
+                    CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTD: prompterAbort() failed");
                     ret = 9;
                 }
             }
         } else {
             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0812281c);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTD: StarRec_PAL_MutexSignal() failed");
             }
         }
         if (ret == 1) {
             if (dynstring_init(&path) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08122878);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTD: dynstring_init() failed");
                 ret = 9;
             } else if (dynstring_append(path, filePath) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_081228a4);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTD: dynstring_append() filepath failed");
                 ret = 9;
             } else {
                 if (fileName[0] == '/' || fileName[0] == 92)
                     skip = 1;
                 if (dynstring_append(path, (const char *)fileName + skip) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_081228d8);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterLoadOTD: dynstring_append() filename failed");
                     ret = 9;
                 } else if (StarRec_IoFileCRCInit(&file, path->str, 0, 2) != 0) {
-                    if (prompterSendInfo(inst, s_0812290c, path->str) != 1) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_08122934);
+                    if (prompterSendInfo(inst, "prompterLoadOTD: Can not open OTD-file ", path->str) != 1) {
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterLoadOTD: prompterSendInfoMsg2Router() failed");
                     }
                     ret = 12;
                 } else if (StarRec_BStrOpen(&bstr, file, 0, 0x4f544430, 1) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0812296c);
+                    CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTD: StarRec_BStrOpen() failed");
                     ret = 9;
                 } else {
                     if (inst->otdLoaded == 1) {
@@ -110,25 +109,32 @@ int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName, cons
                         inst->otdLoaded = 0;
                     }
                     if (OTD_LoadConceptArray(bstr, &inst->f168, 0x434e5054) != 1) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_08122998);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterLoadOTD: OTD_LoadConceptArray() load prompt concept section failed");
                     } else {
                         if (OTD_LoadConceptStringArray(bstr, &inst->prompts, 0x46494c45) != 1) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_081229e4);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterLoadOTD: OTD_LoadConceptStringArray() load file section strings failed");
                         }
                         if (OTD_LoadConceptStringArray(bstr, &inst->prompts148, 0x54545353) != 1) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_08122a34);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterLoadOTD: OTD_LoadConceptStringArray() load TTS section strings failed");
                         }
                         if (OTD_LoadConceptStringArray(bstr, &inst->prompts152, 0x4d41524b) != 1) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_08122a84);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterLoadOTD: OTD_LoadConceptStringArray() load marker section strings failed");
                         }
                         OTD_LoadConceptNames(bstr, &inst->texts128, 0x434e414d);
                         OTD_LoadConceptNames(bstr, &inst->texts, 0x56454354);
                     }
                     if (OTD_LoadConceptArray(bstr, &inst->f172, 0x44545854) != 1) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_08122ad8);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterLoadOTD: OTD_LoadConceptArray() load display text concept section failed");
                     } else {
                         if (OTD_LoadConceptStringArray(bstr, &inst->prompts144, 0x44535452) != 1) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_08122b2c);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterLoadOTD: OTD_LoadConceptStringArray() load display text section strings "
+                                "failed");
                         }
                         OTD_LoadConceptNames(bstr, &inst->texts132, 0x444e414d);
                     }
@@ -138,12 +144,13 @@ int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName, cons
                 }
                 if (bstr != 0) {
                     if (StarRec_BStrClose(&bstr) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_08122b84);
+                        CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTD: StarRec_BStrClose() failed");
                     }
                 }
                 if (file != 0) {
                     if (StarRec_IoFileClose(&file) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_08122bb0);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterLoadOTD: StarRec_IoFileClose() failed");
                     }
                 }
             }

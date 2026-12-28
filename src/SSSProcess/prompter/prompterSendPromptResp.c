@@ -8,9 +8,6 @@ int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const 
 int prompterSendPromptResp(struct GCFStruct *gcf, void *cdispatcher, const char *status, int selected,
                            const char *text) __asm__("FUN_0805e858");
 
-extern char s_0811cacc[], s_0812ddf4[], s_0812de3c[], s_0812de80[], s_0812decc[], s_0812ded8[], s_0812df2c[],
-    s_0812df3c[], s_0812df94[];
-
 int prompterSendPromptResp(struct GCFStruct *gcf, void *cdispatcher, const char *status, int selected, const char *text)
 {
     int ret = 1;
@@ -18,22 +15,26 @@ int prompterSendPromptResp(struct GCFStruct *gcf, void *cdispatcher, const char 
     if (cdispatcher == 0) {
         ret = 6;
     } else if (gcf == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812ddf4);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt: prompterSendPromptResp(), invalid parameter pRespGCFStruct !");
         ret = 6;
     } else if (status == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812de3c);
+        CDispatcher_SendError2Router(cdispatcher, "prompt: prompterSendPromptResp(), invalid parameter pErrorValue !");
         ret = 6;
     } else if (text == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812de80);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt: prompterSendPromptResp(), invalid parameter local_string_value !");
         ret = 6;
-    } else if (GCFStruct_AppendIntFV(gcf, s_0812decc, selected) != 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812ded8);
+    } else if (GCFStruct_AppendIntFV(gcf, "selected", selected) != 0) {
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt: prompterSendPromptResp(), can't create response message selected parameter");
         ret = 9;
-    } else if (GCFStruct_AppendStringFV(gcf, s_0812df2c, text) != 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812df3c);
+    } else if (GCFStruct_AppendStringFV(gcf, "local_string", text) != 0) {
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt: prompterSendPromptResp(), can't create response message local_string parameter");
         ret = 9;
-    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, s_0811cacc, status) != 1) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812df94);
+    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, "error", status) != 1) {
+        CDispatcher_SendError2Router(cdispatcher, "prompt: can't create and send response message");
         ret = 9;
     }
     return ret;

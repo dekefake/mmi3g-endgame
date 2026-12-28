@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saop.h"
 
-extern char s_081557c8[], s_081557f0[], s_0815583c[], s_08155890[];
-
 int Saop_Reset_Handler(void *data, void *msg)
 {
     int ret = 0;
@@ -14,15 +12,18 @@ int Saop_Reset_Handler(void *data, void *msg)
     else {
     comp = data;
     if (msg == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081557c8);
+        CDispatcher_SendError2Router(comp->cdispatcher, "Saop_Reset_Handler(): invalid message.\n");
         ret = 1;
     } else if (comp->channel != 0) {
         if (comp->channel->getMsg(comp->channel, 6, &amxMsg, 0) != 0)
-            CDispatcher_SendError2Router(comp->cdispatcher, s_081557f0);
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "Saop_Reset_Handler(): getting a messagebuffer from the audiomatrix failed.\n");
         else if (comp->channel->sendMsg(comp->channel, amxMsg, 100) != 0)
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0815583c);
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "Saop_Reset_Handler(): sending the AMX_CTRL_MSG_RESET to the audiomatrix failed.\n");
         else if (StarRec_PAL_SemaWait(comp->resetSema) != 0)
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08155890);
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "Saop_Reset_Handler(): waiting for the reset sema failed.\n");
     }
     }
     return ret;

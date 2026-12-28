@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "audiomatrix.h"
 
-extern const char str_ML[] __asm__("d_0817272c");
-
 void AudioMatrix_TraceCount(struct AmxMatrix *m, const char *name, AmxTraceFn cb, unsigned int *cnt) __asm__("FUN_080f34ac");
 
 void AudioMatrix_TraceCount(struct AmxMatrix *m, const char *name, AmxTraceFn cb, unsigned int *cnt)
@@ -24,5 +22,5 @@ void AudioMatrix_TraceCount(struct AmxMatrix *m, const char *name, AmxTraceFn cb
     if (n == 0)
         return;
     if (n % m->traceperiod == 0)
-        cb(str_AMX, 0, str_ML, n, str_CH, name, 0);
+        cb("AMX ", 0, "ML", n, "CH", name, 0);
 }

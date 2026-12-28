@@ -15,9 +15,6 @@ int Srec_GetSaveSize(struct Srec *srec) __asm__("FUN_080b56a4");
 struct SrecHeader Srec_MakeHeader(const unsigned char *data, int size) __asm__("FUN_080b5564");
 int Srec_SetAdaptiveParams(struct Srec *srec, const unsigned char *data) __asm__("FUN_080b56fc");
 
-extern char s_08161120[], s_081611ec[], s_081614d0[], s_081614e4[], s_081614f8[], s_081614fc[], s_08161510[],
-    s_08161520[];
-
 int Srec_SetAdaptiveParams(struct Srec *srec, const unsigned char *data)
 {
     const struct SrecAdaptive *in = (const struct SrecAdaptive *)data;
@@ -43,19 +40,19 @@ int Srec_SetAdaptiveParams(struct Srec *srec, const unsigned char *data)
         result = 0;
         if (in->count > 0) {
             if (Srec_IsTrainingReady(srec) == 1 && in->count == DsrPhase_2524(srec->phase2)) {
-                error = ident_get(srec->ident, s_08161120, &add, &length);
+                error = ident_get(srec->ident, "ADD", &add, &length);
                 if (error) {
-                    StarRec_PAL_strcpy(srec->message, s_081614d0);
+                    StarRec_PAL_strcpy(srec->message, "cannot find ADD-Id");
                     return 21;
                 }
-                error = ident_get(srec->ident, s_081611ec, &inv, &length);
+                error = ident_get(srec->ident, "INV", &inv, &length);
                 if (error) {
-                    StarRec_PAL_strcpy(srec->message, s_081614e4);
+                    StarRec_PAL_strcpy(srec->message, "cannot find INV-Id");
                     return 21;
                 }
-                error = ident_get(srec->ident, s_081614f8, &ptv, &length);
+                error = ident_get(srec->ident, "PTV", &ptv, &length);
                 if (error) {
-                    StarRec_PAL_strcpy(srec->message, s_081614fc);
+                    StarRec_PAL_strcpy(srec->message, "cannot find PTV-Id");
                     return 21;
                 }
                 if (in->add == add && in->inv == inv && in->ptv == ptv) {
@@ -63,11 +60,11 @@ int Srec_SetAdaptiveParams(struct Srec *srec, const unsigned char *data)
                     ScoreBlock_SetValues(srec->phase2, values);
                     DsrPhase_SetF20(srec->phase2, in->f80);
                 } else {
-                    StarRec_PAL_strcpy(srec->message, s_08161510);
+                    StarRec_PAL_strcpy(srec->message, "File mismatch");
                     result = 11;
                 }
             } else {
-                StarRec_PAL_strcpy(srec->message, s_08161520);
+                StarRec_PAL_strcpy(srec->message, "Adaptive parameters mismatch");
                 result = 11;
             }
         }

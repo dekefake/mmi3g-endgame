@@ -16,8 +16,6 @@ struct DsrConfig {
     int f4912;
 };
 
-extern char s_0815f5e0[], s_0815f634[], s_0815f660[], s_0815f680[], s_0815f69c[], s_0815f6ac[], s_0815f6d4[];
-
 int DsrF_IsBusy(int handle) __asm__("FUN_080a908c");
 const char *Srec_GetError(void *srec) __asm__("FUN_080bffb8");
 int Srec_IsLoading(void *srec) __asm__("FUN_080b8daa");
@@ -46,7 +44,8 @@ int DsrF_StartAdaptation(int handle, void *data, unsigned short *size)
         return 2;
     }
     if (DsrF_IsBusy(handle) && DSR_handles[handle]->config->f1876 == 0) {
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f5e0);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message,
+            "DsrP_KeepVoiceEnrollment mismatch for adaptive parameters update and VE-training");
         DsrParam_MutexSignal(DSR_handles[handle]->mutex);
         return 2;
     }
@@ -56,7 +55,7 @@ int DsrF_StartAdaptation(int handle, void *data, unsigned short *size)
                            DSR_handles[handle]->config->f1337, DSR_handles[handle]->config->f1594, DSR_handles[handle]->config->f1876,
                            DSR_handles[handle]->config->f1880, DSR_handles[handle]->config->f3284, DSR_handles[handle]->config->f4912);
     if (ret != 0) {
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f634);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "fatal error opening recognizer channel: ");
         StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
         DsrParam_MutexSignal(DSR_handles[handle]->mutex);
         return ret;
@@ -65,24 +64,24 @@ int DsrF_StartAdaptation(int handle, void *data, unsigned short *size)
         if (Srec_IsAdapting(DSR_handles[handle]->srec) == 0) {
             err = Srec_StartTraining(DSR_handles[handle]->srec, -1);
             if (err == 1) {
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f660);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: training already started");
                 DsrParam_MutexSignal(DSR_handles[handle]->mutex);
                 return 62;
             }
             if (err == 2) {
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f680);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not enough memory");
                 DsrParam_MutexSignal(DSR_handles[handle]->mutex);
                 return 9;
             }
         } else {
             err = Srec_RestartTraining(DSR_handles[handle]->srec);
             if (err == 1) {
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f680);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not enough memory");
                 DsrParam_MutexSignal(DSR_handles[handle]->mutex);
                 return 9;
             }
             if (err == 2) {
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f69c);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: unknown");
                 DsrParam_MutexSignal(DSR_handles[handle]->mutex);
                 return 69;
             }
@@ -94,14 +93,14 @@ int DsrF_StartAdaptation(int handle, void *data, unsigned short *size)
         int code = Srec_SetAdaptiveParams(DSR_handles[handle]->srec, data);
 
         if (code != 0) {
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f6ac);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "fatal error setting adaptive parameters");
             StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
             DsrParam_MutexSignal(DSR_handles[handle]->mutex);
             return code;
         }
         if (Srec_IsTrainingReady(DSR_handles[handle]->srec) == 1) {
             if (Srec_Adapt(DSR_handles[handle]->srec) != 0) {
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f6d4);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not in adaptation mode");
                 StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
                 DsrParam_MutexSignal(DSR_handles[handle]->mutex);
                 return 69;

@@ -70,19 +70,6 @@ int DSR_GetTEPPhonetic(void *data, struct GCFStruct *msg) __asm__("FUN_0806ac7c"
 int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *configMgr,
                      struct SSDsrEnrollConfig *config) __asm__("FUN_0806b838");
 
-extern const struct Text2 s_0813d4c0;
-extern const struct EncoderNames s_0813d034;
-
-extern char s_08139784[], s_0813d044[], s_0813d0b4[], s_0813d110[], s_0813d174[], s_0813d188[], s_0813d1f8[],
-    s_0813d26c[], s_0813d2ec[], s_0813d368[], s_0813d3e8[], s_0813d45c[], s_0813d474[], s_0813d494[], s_0813d4a8[],
-    s_0813d4c4[], s_0813d4cc[], s_0813d4e0[], s_0813d4f4[], s_0813d51c[], s_0813d540[], s_0813d560[],
-    s_0813d580[], s_0813d648[], s_0813d65c[], s_0813d668[], s_0813d68c[], s_0813d6a4[], s_0813d6b4[], s_0813d6dc[],
-    s_0813d6f0[], s_0813d724[], s_0813d73c[], s_0813d750[], s_0813d770[], s_0813d780[], s_0813d794[], s_0813d7a4[],
-    s_0813d7b8[], s_0813d7d8[], s_0813d7ec[], s_0813d824[], s_0813d83c[], s_0813d88c[], s_0813d8a4[], s_0813d8b4[],
-    s_0813d8c4[], s_0813d8d4[], s_0813d8ec[], s_0813d8fc[], s_0813d90c[], s_0813d950[], s_0813d9a0[], s_0813d9b4[],
-    s_0813d9cc[], s_0813d9dc[], s_0813d9ec[], s_0813da1c[], s_0813da34[], s_0813da4c[], s_0813da60[], s_0813da78[],
-    s_0813da8c[], s_0813dab8[], s_0813dac8[], s_0813dadc[], s_0813daec[], s_0813db40[], s_0813db54[];
-
 static inline int SSDsrEnroll_CheckEncoderConfiguration(struct SSDsrEnroll *enroll, void *configMgr)
 {
     const char *encoder = 0;
@@ -90,23 +77,28 @@ static inline int SSDsrEnroll_CheckEncoderConfiguration(struct SSDsrEnroll *enro
     unsigned int len = 0;
     int i = 0;
     int ret = 0;
-    struct EncoderNames defaults = s_0813d034;
+    struct EncoderNames defaults = { { "wbd", "wav", "ans" } };
 
     if (enroll == 0)
         ret = 1;
     else if (enroll->cdispatcher == 0)
         ret = 1;
     else if (enroll->config->svcName == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813d044);
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "SSDsrEnroll_Init: SSDsrEnroll_CheckEncoderConfiguration(), invalid parameter "
+            "ssEnroll->compParams->svcName !");
         ret = 1;
     } else if (configMgr == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813d0b4);
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "SSDsrEnroll_Init: SSDsrEnroll_CheckEncoderConfiguration(), invalid parameter configMgr !");
         ret = 1;
     } else if (enroll->extension != 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813d110);
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "SSDsrEnroll_Init: SSDsrEnroll_CheckEncoderConfiguration(), invalid parameter ssEnroll->VEEncoder !");
         ret = 1;
     } else {
-        switch (ConfigMgr_GetValueStringElem(configMgr, enroll->config->svcName, s_0813d174, 0, &encoder, &len)) {
+        switch (ConfigMgr_GetValueStringElem(configMgr, enroll->config->svcName, "Recognizer_Encoder", 0, &encoder,
+            &len)) {
         case 0:
             if (encoder != 0) {
                 if (enroll->extension != 0) {
@@ -115,10 +107,14 @@ static inline int SSDsrEnroll_CheckEncoderConfiguration(struct SSDsrEnroll *enro
                 }
                 enroll->extension = internStarRec_PAL_malloc(len + 1);
                 if (enroll->extension == 0) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813d188);
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "SSDsrEnroll_Init(): SSDsrEnroll_CheckEncoderConfiguration(), encoder CONFIG_MGR_OK, can not "
+                        "allocate memory !");
                     ret = 1;
                 } else if (StarRec_PAL_strncpy(enroll->extension, encoder, len) == 0) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813d1f8);
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "SSDsrEnroll_Init(): SSDsrEnroll_CheckEncoderConfiguration(), StarRec_PAL_strcpy()  encoder "
+                        "CONFIG_MGR_OK failed !");
                     ret = 1;
                     internStarRec_PAL_free(enroll->extension);
                     enroll->extension = 0;
@@ -130,7 +126,9 @@ static inline int SSDsrEnroll_CheckEncoderConfiguration(struct SSDsrEnroll *enro
             i = 0;
             len = StarRec_PAL_strlen(defaults.name[i]);
             if (len == 0) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813d26c);
+                CDispatcher_SendError2Router(enroll->cdispatcher,
+                    "SSDsrEnroll_Init(): SSDsrEnroll_CheckEncoderConfiguration(), StarRec_PAL_strlen() encoder "
+                    "CONFIG_MGR_ERROR_NOT_FOUND failed !");
                 ret = 1;
             } else {
                 if (enroll->extension != 0) {
@@ -139,10 +137,14 @@ static inline int SSDsrEnroll_CheckEncoderConfiguration(struct SSDsrEnroll *enro
                 }
                 enroll->extension = internStarRec_PAL_malloc(len + 1);
                 if (enroll->extension == 0) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813d2ec);
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "SSDsrEnroll_Init(): SSDsrEnroll_CheckEncoderConfiguration(), encoder "
+                        "CONFIG_MGR_ERROR_NOT_FOUND, can not allocate memory !");
                     ret = 1;
                 } else if (StarRec_PAL_strncpy(enroll->extension, defaults.name[j], len) == 0) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813d368);
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "SSDsrEnroll_Init(): SSDsrEnroll_CheckEncoderConfiguration(), StarRec_PAL_strcpy() encoder "
+                        "CONFIG_MGR_ERROR_NOT_FOUND failed !");
                     ret = 1;
                     internStarRec_PAL_free(enroll->extension);
                     enroll->extension = 0;
@@ -151,7 +153,9 @@ static inline int SSDsrEnroll_CheckEncoderConfiguration(struct SSDsrEnroll *enro
             }
             break;
         default:
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813d3e8);
+            CDispatcher_SendError2Router(enroll->cdispatcher,
+                "SSDsrEnroll_Init(): SSDsrEnroll_CheckEncoderConfiguration(), ConfigMgr_GetValueStringElem() Encoder "
+                "key failed !");
             ret = 1;
             break;
         }
@@ -246,7 +250,8 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                 } else if (StarRec_PAL_SemaInit(&enroll->sema, 0) != 0) {
                     SSDsrEnroll_Destroy(&enroll);
                     ret = 1;
-                } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, enroll->config->svcName, s_0813d45c, 0, 5000,
+                } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, enroll->config->svcName,
+                    "Recognizer_SampleRate", 0, 5000,
                                                             49152, 11025, &sampleRate) != 0) {
                     SSDsrEnroll_Destroy(&enroll);
                     ret = 1;
@@ -254,7 +259,8 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                     SSDsrEnroll_Destroy(&enroll);
                     ret = 1;
                 } else {
-                    res = ConfigMgr_GetValueIntegerElem(configMgr, enroll->config->svcName, s_0813d474, 0, &promptRate);
+                    res = ConfigMgr_GetValueIntegerElem(configMgr, enroll->config->svcName,
+                        "Recognizer_VEPrompt_SampleRate", 0, &promptRate);
                     if (res != 0) {
                         if (__builtin_expect(res != 9, 1)) {
                             SSDsrEnroll_Destroy(&enroll);
@@ -278,13 +284,14 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                     }
                     tep = 0;
                     len = 0;
-                    if (ConfigMgr_GetValueStringDef(configMgr, enroll->config->svcName, s_0813d494, s_0813d4a8, &tep,
+                    if (ConfigMgr_GetValueStringDef(configMgr, enroll->config->svcName, "Recognizer_TEP_info",
+                        "orthmode=\"ignorepunct\"", &tep,
                                                     &len) == 0) {
-                        struct Text2 space = s_0813d4c0;
+                        struct Text2 space = { " " };
 
                         enroll->f124 = internStarRec_PAL_calloc(len + 2, 1);
                         if (enroll->f124 != 0) {
-                            if (StarRec_PAL_strcmp(tep, s_0813d4c4) == 0)
+                            if (StarRec_PAL_strcmp(tep, "none") == 0)
                                 len = 0;
                             if (len != 0) {
                                 StarRec_PAL_strcpy(enroll->f124, space.text);
@@ -316,7 +323,7 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                                 goto end;
                             }
                             if (StarRec_EncoderMgr_SetParam(enroll->source, enroll->config->encoders[i].name,
-                                                            s_0813d4cc, rate) != 0) {
+                                                            "InputSampleRateID", rate) != 0) {
                                 SSDsrEnroll_Destroy(&enroll);
                                 if (prate != 0) {
                                     internStarRec_PAL_free(prate);
@@ -330,7 +337,7 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                                 goto end;
                             }
                             if (StarRec_EncoderMgr_SetParam(enroll->source, enroll->config->encoders[i].name,
-                                                            s_0813d4e0, prate) != 0) {
+                                                            "OutputSampleRateID", prate) != 0) {
                                 SSDsrEnroll_Destroy(&enroll);
                                 if (prate != 0) {
                                     internStarRec_PAL_free(prate);
@@ -355,19 +362,22 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                         rate = 0;
                     }
                     if (added != 1) {
-                        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813d4f4);
+                        CDispatcher_SendError2Router(enroll->cdispatcher, "SSDsrEnroll_Init(): No encoder added !");
                         SSDsrEnroll_Destroy(&enroll);
                         ret = 1;
-                    } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, enroll->config->svcName, s_0813d51c, 0, 0,
+                    } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, enroll->config->svcName,
+                        "Recognizer_DSRGetPrompt_IsBlocking", 0, 0,
                                                                 1, 0, &enroll->f92[3]) != 0) {
                         SSDsrEnroll_Destroy(&enroll);
                         ret = 1;
-                    } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, enroll->config->svcName, s_0813d540, 0, 0,
+                    } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, enroll->config->svcName,
+                        "Recognizer_SetTEErrorStrictness", 0, 0,
                                                                 1, 0, &enroll->f108) != 0) {
                         SSDsrEnroll_Destroy(&enroll);
                         ret = 1;
                     } else {
-                        res = ConfigMgr_GetNumValueElems(configMgr, enroll->config->svcName, s_0813d560,
+                        res = ConfigMgr_GetNumValueElems(configMgr, enroll->config->svcName,
+                            "Recognizer_TEErrorListToIgnore",
                                                          &enroll->numIgnoredErrors);
                         if (res != 0 && res != 9) {
                             SSDsrEnroll_Destroy(&enroll);
@@ -382,7 +392,8 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                                 goto end;
                             }
                             for (k = 0; k < enroll->numIgnoredErrors; k++) {
-                                if (ConfigMgr_GetValueIntegerElem(configMgr, enroll->config->svcName, s_0813d560, k,
+                                if (ConfigMgr_GetValueIntegerElem(configMgr, enroll->config->svcName,
+                                    "Recognizer_TEErrorListToIgnore", k,
                                                                   &enroll->ignoredErrors[k]) != 0) {
                                     SSDsrEnroll_Destroy(&enroll);
                                     ret = 1;
@@ -401,12 +412,15 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                         } else if (dynstring_init(&usage) != 0) {
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813d648, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "recfin_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d65c,
-                                                                  s_08139784, usage->text, DSR_Finish, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, "DSR_Finish",
+                                                                  "", usage->text, DSR_Finish, enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
@@ -414,12 +428,17 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813d668, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "pattern_nr:INT, getpatnr_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d68c,
-                                                                  s_0813d6a4, usage->text, DSR_GetFreePatternNr, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_GetFreePatternNr",
+                                                                  "rulename:STRING", usage->text, DSR_GetFreePatternNr,
+                                                                      enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
@@ -427,25 +446,17 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813d6b4, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "nr_of_patterns:INT, getpatnr_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d6dc,
-                                                                  s_0813d6a4, usage->text, DSR_GetNrOfPatterns, enroll) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (dynstring_reset(usage) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (dynstring_append(usage, s_0813d6f0, s_0813d580) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d724,
-                                                                  s_0813d6a4, usage->text, DSR_GetPatternNrList, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_GetNrOfPatterns",
+                                                                  "rulename:STRING", usage->text, DSR_GetNrOfPatterns,
+                                                                      enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
@@ -453,25 +464,17 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813d73c, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "list_of_patterns:LIST OF INT, getpatnr_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d770,
-                                                                  s_0813d750, usage->text, DSR_SetPatterns, enroll) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (dynstring_reset(usage) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (dynstring_append(usage, s_0813d780, s_0813d580) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d794,
-                                                                  s_0813d750, usage->text, DSR_GetPatterns, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_GetPatternNrList",
+                                                                  "rulename:STRING", usage->text, DSR_GetPatternNrList,
+                                                                      enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
@@ -479,25 +482,17 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813d7a4, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "setpat_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d7d8,
-                                                                  s_0813d7b8, usage->text, DSR_DeletePatterns, enroll) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (dynstring_reset(usage) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (dynstring_append(usage, s_0813d7ec, s_0813d580) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d824,
-                                                                  s_0813d83c, usage->text, DSR_CheckConsistency, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_SetPatterns",
+                                                                  "rulename:STRING, pattern:STRING", usage->text,
+                                                                      DSR_SetPatterns, enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
@@ -505,25 +500,17 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813d88c, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "getpat_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d8a4,
-                                                                  s_0813d7b8, usage->text, DSR_StartEnroll, enroll) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (dynstring_reset(usage) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (dynstring_append(usage, s_0813d8b4, s_0813d580) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d8c4,
-                                                                  s_0813d8d4, usage->text, DSR_TextEnroll, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_GetPatterns",
+                                                                  "rulename:STRING, pattern:STRING", usage->text,
+                                                                      DSR_GetPatterns, enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
@@ -531,16 +518,96 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813d8ec, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "delpat_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d8fc,
-                                                                  s_0813d90c, usage->text, DSR_VoiceEnroll, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_DeletePatterns",
+                                                                  "rulename:STRING, pattern_nr:INT", usage->text,
+                                                                      DSR_DeletePatterns, enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddAbrtMsgListener(cdispatcher, enroll->config->svcName, s_0813d8fc,
+                        } else if (dynstring_reset(usage) != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (dynstring_append(usage, "have_list_of_patterns:LIST(1) OF INT, check_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_CheckConsistency",
+                                                                  "rulename:STRING, list_of_patterns:LIST(1) OF INT, "
+                                                                      "check_prompts:[true, false]", usage->text,
+                                                                      DSR_CheckConsistency, enroll) != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (dynstring_reset(usage) != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (dynstring_append(usage, "startenroll_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_StartEnroll",
+                                                                  "rulename:STRING, pattern_nr:INT", usage->text,
+                                                                      DSR_StartEnroll, enroll) != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (dynstring_reset(usage) != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (dynstring_append(usage, "te_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_TextEnroll",
+                                                                  "te_descript_ref:STRING", usage->text, DSR_TextEnroll,
+                                                                      enroll) != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (dynstring_reset(usage) != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (dynstring_append(usage, "ve_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_VoiceEnroll",
+                                                                  "rules:STRING, init_timeout:INT, max_timeout:INT, "
+                                                                      "fin_timeout:INT", usage->text, DSR_VoiceEnroll,
+                                                                      enroll) != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (CDispatcher_AddAbrtMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_VoiceEnroll",
                                                                   DSR_VoiceEnroll, enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
@@ -549,12 +616,18 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813d950, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage,
+                            "checkutt_error:[%s], err_pattern_id:INT, uttcount:INT, uttnumbers:LIST OF INT",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d9a0,
-                                                                  s_0813d6a4, usage->text, DSR_CheckUtterances, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_CheckUtterances",
+                                                                  "rulename:STRING", usage->text, DSR_CheckUtterances,
+                                                                      enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
@@ -562,16 +635,20 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813d9b4, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "getprompt_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813d9cc,
-                                                                  s_0813d9dc, usage->text, DSR_GetPrompt, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, "DSR_GetPrompt",
+                                                                  "prompt:STRING", usage->text, DSR_GetPrompt,
+                                                                      enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddAbrtMsgListener(cdispatcher, enroll->config->svcName, s_0813d9cc,
+                        } else if (CDispatcher_AddAbrtMsgListener(cdispatcher, enroll->config->svcName, "DSR_GetPrompt",
                                                                   DSR_GetPrompt, enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
@@ -580,12 +657,17 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813d9ec, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "getprgetstatus_error:[%s], busy:[true,false]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813da1c,
-                                                                  s_08139784, usage->text, DSR_GetPromptGetStatus, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_GetPromptGetStatus",
+                                                                  "", usage->text, DSR_GetPromptGetStatus,
+                                                                      enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
@@ -593,16 +675,21 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813da34, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "getprwait_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813da4c,
-                                                                  s_08139784, usage->text, DSR_GetPromptWait, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_GetPromptWait",
+                                                                  "", usage->text, DSR_GetPromptWait, enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddAbrtMsgListener(cdispatcher, enroll->config->svcName, s_0813da4c,
+                        } else if (CDispatcher_AddAbrtMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_GetPromptWait",
                                                                   DSR_GetPromptWait, enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
@@ -611,25 +698,17 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813da60, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "delprompt_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813da78,
-                                                                  s_0813d9dc, usage->text, DSR_DeletePrompt, enroll) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (dynstring_reset(usage) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (dynstring_append(usage, s_0813da8c, s_0813d580) != 0) {
-                            dynstring_deInit(&usage);
-                            SSDsrEnroll_Destroy(&enroll);
-                            ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813dab8,
-                                                                  s_08139784, usage->text, DSR_EndEnroll, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_DeletePrompt",
+                                                                  "prompt:STRING", usage->text, DSR_DeletePrompt,
+                                                                      enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
@@ -637,12 +716,15 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813dac8, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "endenroll_error:[%s], err_pattern_id:INT",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813dadc,
-                                                                  s_08139784, usage->text, DSR_AbortEnroll, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, "DSR_EndEnroll",
+                                                                  "", usage->text, DSR_EndEnroll, enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
@@ -650,12 +732,35 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (dynstring_append(usage, s_0813daec, s_0813d580) != 0) {
+                        } else if (dynstring_append(usage, "abort_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;
-                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName, s_0813db40,
-                                                                  s_0813db54, usage->text, DSR_GetTEPPhonetic, enroll) != 0) {
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_AbortEnroll",
+                                                                  "", usage->text, DSR_AbortEnroll, enroll) != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (dynstring_reset(usage) != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (dynstring_append(usage,
+                            "pho_tag_list:LIST(1) OF STRING, pho_consistency:[true, false], getteppho_error:[%s]",
+                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG_REJECT,DSR_RECO"
+                            "G_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NOT_ENOUGH,DSR_VE_PATTERN_SIMILAR,"
+                            "DSR_ABORTED,DSR_ERROR") != 0) {
+                            dynstring_deInit(&usage);
+                            SSDsrEnroll_Destroy(&enroll);
+                            ret = 1;
+                        } else if (CDispatcher_AddCallMsgListener(cdispatcher, enroll->config->svcName,
+                            "DSR_GetTEPPhonetic",
+                                                                  "ortho_list:LIST(1) OF STRING, rulename:STRING",
+                                                                      usage->text, DSR_GetTEPPhonetic, enroll) != 0) {
                             dynstring_deInit(&usage);
                             SSDsrEnroll_Destroy(&enroll);
                             ret = 1;

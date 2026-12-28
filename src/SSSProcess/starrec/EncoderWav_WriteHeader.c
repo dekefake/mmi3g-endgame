@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "codecs.h"
 
-extern const unsigned char wav_header[] __asm__("d_0818069c");
+extern const unsigned char wav_header[];
 
 static inline int WriteWavHeader(struct EncoderWav *codec)
 {

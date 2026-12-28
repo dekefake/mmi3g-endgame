@@ -10,9 +10,6 @@ int prompterWcsCmp(const unsigned short *a, const unsigned short *b) __asm__("FU
 int prompter_GetDisplayText(struct PromptInst *inst, int id, struct ConceptParam **params,
                             void **text) __asm__("FUN_080615f0");
 
-extern char s_0812209c[], s_0812249c[], s_081224d0[], s_08122508[], s_08122544[], s_08122584[], s_081225b8[],
-    s_081225f0[], s_08122628[], s_08122650[], s_08122688[], s_081226c0[], s_081226f8[];
-
 static inline int prompterGetPromptID(struct PromptInst *inst, const unsigned short *name)
 {
     struct PromptText *entry;
@@ -46,26 +43,27 @@ int prompterDisplayText(struct PromptInst *inst, const char *conceptName, struct
     if (inst == 0 || inst->cdispatcher == 0) {
         ret = 6;
     } else if (conceptName == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0812249c);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterDisplayText: Invalid parameter pConceptName");
         ret = 6;
     } else if (displayText == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081224d0);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterDisplayText: Invalid parameter ppGCFDisplayText");
         ret = 6;
     } else if (*displayText != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08122508);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterDisplayText: Invalid parameter *ppGCFDisplayText");
         ret = 6;
     } else if ((params == 0 && numParams > 0) || (params != 0 && numParams <= 0)) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08122544);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterDisplayText: Invalid parameter ppParams or iNumParams");
         ret = 6;
     } else {
-        if (StarRecUniConv_Init(&conv, s_0812209c, 0, 0, 0) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08122584);
+        if (StarRecUniConv_Init(&conv, "ISO-10646-UCS-2", 0, 0, 0) != 0) {
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterDisplayText: StarRecUniConv_Init() failed");
             ret = 9;
         } else if (StarRecUniConv_UTF8ToX(conv, conceptName, &name, &len) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081225b8);
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterDisplayText: StarRecUniConv_UTF8ToX() failed");
             ret = 9;
         } else if (len == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081225f0);
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterDisplayText: Invalid concept name string length");
             ret = 9;
         } else {
             id = prompterGetPromptID(inst, name);
@@ -75,16 +73,18 @@ int prompterDisplayText(struct PromptInst *inst, const char *conceptName, struct
             }
             len = 0;
             if (id < 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08122628);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterDisplayText: Invalid concept ID");
                 ret = 9;
             } else if (prompter_GetDisplayText(inst, id, params, &text) != 1) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08122650);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterDisplayText: prompter_GetDisplayText() failed");
                 ret = 9;
             } else if (StarRecUniConv_XToUTF8(conv, text, displayText, &len) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08122688);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterDisplayText: StarRecUniConv_XToUTF8() failed");
                 ret = 9;
             } else if (len == 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_081226c0);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterDisplayText: Invalid display text string length");
                 ret = 9;
             }
             if (text != 0) {
@@ -95,7 +95,7 @@ int prompterDisplayText(struct PromptInst *inst, const char *conceptName, struct
         if (conv != 0) {
             if (StarRecUniConv_Deinit(&conv) != 0) {
                 ret = 9;
-                CDispatcher_SendError2Router(inst->cdispatcher, s_081226f8);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterDisplayText: StarRecUniConv_Deinit() failed");
             }
         }
         if (name != 0) {

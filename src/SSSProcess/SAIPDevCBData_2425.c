@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int FUN_0804a6ec();
-int FUN_0804aba0();
+int internStarRec_PAL_realloc();
+int StarRec_PAL_strncpy();
 int FUN_081043d8();
 
 int SAIPDevCBData_2425(int a0, int a1, int a2) __asm__("FUN_08104598");
@@ -10,12 +10,12 @@ int SAIPDevCBData_2425(int a0, int a1, int a2) __asm__("FUN_08104598");
 int SAIPDevCBData_2425(int a0, int a1, int a2)
 {
     int t2, t3, t5;
-    t2 = FUN_0804a6ec(F(a0, 0, int), (a2 + 1));
+    t2 = internStarRec_PAL_realloc(F(a0, 0, int), (a2 + 1));
     if ((t2 == 0)) {
         t5 = -5;
         goto L2;
     }
-    t3 = FUN_0804aba0(t2, a1, a2);
+    t3 = StarRec_PAL_strncpy(t2, a1, a2);
     F(a0, 0, int) = t3;
     F((a2 + t3), 0, char) = 0;
     t5 = 0;

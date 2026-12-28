@@ -1,6 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
+extern struct StarRecFile *StarRecFile_slots[64];
 int SAIPDevCBData_2357(int a0, int a1) __asm__("FUN_080ffd68");
 
 int SAIPDevCBData_2357(int a0, int a1)
@@ -16,7 +17,7 @@ int SAIPDevCBData_2357(int a0, int a1)
     }
     if ((a1 == 0))
         goto L4;
-    if ((F((135793096 + (a0 << 2)), 0, int) == 0)) {
+    if ((F(((int)StarRecFile_slots + (a0 << 2)), 0, int) == 0)) {
         t3 = 5;
         goto L5;
     }

@@ -11,16 +11,9 @@ int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName,
 int CDispatcher_GetSvcConfig(void *d, const char *svc, const char *key, struct GCFFv **fv);
 int StarRec_LL_seek(void *l, void *item);
 int StarRec_PAL_SemaWait(void *s);
-extern void *s_0817f5d4;
+extern void *prompter_calls;
 int prompterGetPrompterInstance(struct PromptComp *comp, const char *domain, struct PromptInst **inst,
                                 struct PromptDomain **elem) __asm__("FUN_080545d0");
-
-extern char s_0811e534[], s_08122be0[], s_08122c34[], s_08122c90[], s_08122cc4[], s_08122cf8[], s_08122d3c[],
-    s_08122d94[], s_08122dc8[], s_08122e00[], s_08122e38[], s_08122e70[], s_08122eb8[], s_08122ef8[], s_08122f28[],
-    s_08122f70[], s_08122fa0[], s_08122fd8[], s_08123024[], s_08123054[], s_08123088[], s_081230bc[], s_081230ec[],
-    s_0812311c[], s_08123154[], s_0812318c[], s_081231c0[], s_081231f8[], s_08123238[], s_08123264[], s_08123298[],
-    s_081232a0[], s_081232dc[], s_08123330[], s_08123370[], s_081233ac[], s_081233e8[], s_08123424[], s_08123460[],
-    s_0812349c[], s_081234d8[], s_08123514[], s_08123548[], s_0811f08c[];
 
 static inline int prompterReset(struct PromptInst *inst)
 {
@@ -30,60 +23,64 @@ static inline int prompterReset(struct PromptInst *inst)
     if (inst == 0 || inst->cdispatcher == 0) {
         ret = 6;
     } else if (inst->shutdownMutex == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08122e70);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterReset: Invalid parameter pPromptInstHdl->pPromptShutdownMutex");
         ret = 6;
     } else if (inst->f100 == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08122eb8);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: Invalid parameter pPromptInstHdl->pDecoderMgr");
         ret = 6;
     } else {
         if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08122ef8);
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: StarRec_PAL_MutexWait() failed");
         }
         if (inst->shutdownRunning == 1) {
             inst->f252 = 0;
         } else {
             inst->f252 = 1;
             if (StarRec_PAL_MutexWait(inst->amxModeMutex) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08122f28);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterReset: StarRec_PAL_MutexWait() pPromptAMXModeReSetMutex failed");
             }
             if (inst->setWaiting == 1) {
                 if (StarRec_PAL_SemaSignal(inst->wait4ModeSwitch) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08122f70);
+                    CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: StarRec_PAL_SemaSignal() failed");
                 } else
                     inst->setWaiting = 0;
             } else if (inst->resetWaiting == 1) {
                 if (StarRec_PAL_SemaSignal(inst->wait4ModeSwitch) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08122fa0);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterReset: StarRec_PAL_SemaSignal() at reset failed");
                 } else
                     inst->resetWaiting = 0;
             }
             inst->setPending = 0;
             inst->resetPending = 0;
             if (StarRec_PAL_MutexSignal(inst->amxModeMutex) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08122fd8);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterReset: StarRec_PAL_MutexSignal() pPromptAMXModeReSetMutex failed");
             }
             if (inst->paused == 1) {
                 if (playerPauseAudioOut(inst, 0) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08123024);
+                    CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: playerPauseAudioOut() end failed");
                 }
                 inst->paused = 0;
             }
             ret = prompterSendPrompterMessage(inst, 8);
             if (ret != 1) {
                 ret = 9;
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08123054);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: prompterSendPrompterMessage() failed");
             }
             if (inst->aborted == 0 && inst->job != 0) {
                 rc = StarRec_DecoderMgr_Abort(inst->f100, inst->job);
                 if (rc != 0 && rc != 2) {
                     ret = 9;
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08123088);
+                    CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: StarRec_DecoderMgr_Abort() failed");
                 }
             }
         }
         inst->aborted = 0;
         if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081230bc);
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: StarRec_PAL_MutexSignal() failed");
         }
     }
     return ret;
@@ -97,61 +94,72 @@ static inline int prompterResetPrompting(struct PromptComp *comp)
     int rc;
 
     if (comp->instances == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_08122d3c);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "prompterResetPrompting: Invalid parameter pPromptCompHdl->pPromptInstLinkedListhdl !");
         ret = 6;
     } else if (StarRec_LL_isEmpty(comp->instances, &empty) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_08122d94);
+        CDispatcher_SendError2Router(comp->cdispatcher, "prompterResetPrompting: StarRec_LL_isEmpty() failed");
         ret = 9;
     } else if (empty == 0) {
         if (StarRec_LL_getFirst(comp->instances, &inst) != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08122dc8);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterResetPrompting: StarRec_LL_getFirst() failed");
             ret = 9;
         } else {
             while (inst != 0) {
                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08122e00);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterResetPrompting: StarRec_PAL_MutexWait() failed");
                 }
                 if (inst->running == 1 && inst->f252 == 0 && inst->shutdownRunning == 0) {
                     if (inst->rsetSema == 0) {
                         if (StarRec_PAL_SemaInit(&inst->rsetSema, 0) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_08122e38);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterResetPrompting: StarRec_PAL_SemaInit() failed");
                             ret = 9;
                         }
                     }
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08122e00);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterResetPrompting: StarRec_PAL_MutexWait() failed");
                     }
                     if (prompterReset(inst) != 1) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_081230ec);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterResetPrompting: prompterReset() failed");
                         ret = 9;
                     } else if (inst->rsetSema != 0) {
                         if (StarRec_PAL_SemaWait(inst->rsetSema) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812311c);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterResetPrompting: StarRec_PAL_SemaWait() failed");
                             ret = 9;
                         }
                     }
                     if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08122e00);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterResetPrompting: StarRec_PAL_MutexWait() failed");
                     }
                     if (inst->rsetSema != 0) {
                         if (StarRec_PAL_SemaDeInit(&inst->rsetSema) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_08123154);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterResetPrompting: StarRec_PAL_SemaDeInit() failed");
                             ret = 9;
                         }
                     }
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08122e00);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterResetPrompting: StarRec_PAL_MutexWait() failed");
                         ret = 9;
                     }
                 } else {
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08122e00);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterResetPrompting: StarRec_PAL_MutexWait() failed");
                     }
                 }
                 inst = 0;
                 rc = StarRec_LL_getNext(comp->instances, &inst);
                 if (rc != 0 && rc != 3) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812318c);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterResetPrompting: StarRec_LL_getNext() failed");
                     ret = 9;
                     inst = 0;
                 }
@@ -183,74 +191,86 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (comp->params == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08122be0);
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "prompterReceiveCtrlMsg: Invalid parameter pLocalPromptCompHdl->pPrompterCompParams");
             ret = 1;
         } else if (comp->params->svcName == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08122c34);
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "prompterReceiveCtrlMsg: Invalid parameter pLocalPromptCompHdl->pPrompterCompParams->svcName");
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08122c90);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterReceiveCtrlMsg: Invalid parameter pGCFStrct");
             ret = 1;
         } else if (gcf->type != 5) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08122cc4);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterReceiveCtrlMsg: Invalid GCF message type");
             ret = 1;
         } else {
             switch (gcf->f4) {
             case 12:
                 if (prompterResetPrompting(comp) != 1) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_081231c0);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterReceiveCtrlMsg: prompterResetPrompting() failed");
                     ret = 1;
                 }
                 break;
             case 8:
-                if (prompterGetPrompterInstance(comp, s_0811e534, &inst, &elem) != 1) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_081231f8);
+                if (prompterGetPrompterInstance(comp, "SDS", &inst, &elem) != 1) {
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterReceiveCtrlMsg: prompterGetPrompterInstance() failed");
                     ret = 1;
                 } else if (inst == 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08123238);
+                    CDispatcher_SendError2Router(comp->cdispatcher, "prompterReceiveCtrlMsg: Invalid domain name");
                     ret = 1;
                 } else {
                     if (StarRec_LL_isEmpty(comp->systemcalls, &empty) != 0) {
                         empty = 1;
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08123264);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterReceiveCtrlMsg: StarRec_LL_isEmpty() failed");
                     }
                     if (empty != 1) {
-                        if (StarRec_LL_seek(comp->systemcalls, s_0817f5d4) == 0)
+                        if (StarRec_LL_seek(comp->systemcalls, prompter_calls) == 0)
                             found = 1;
                     }
                     found |= empty == 1;
                     if (found) {
-                        if (CDispatcher_GetSvcConfig(comp->cdispatcher, comp->params->svcName, s_08123298, &fv) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_081232a0);
+                        if (CDispatcher_GetSvcConfig(comp->cdispatcher, comp->params->svcName, "otdfile", &fv) != 0) {
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterReceiveCtrlMsg: CDispatcher_GetSvcConfig() failed");
                             ret = 1;
                         } else if (fv == 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_081232dc);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterReceiveCtrlMsg: No OTD file name entry in GCF CNTRL CNFG message defined");
                             ret = 1;
-                        } else if (StarRec_PAL_strcmp(fv->value, s_0811f08c) != 0) {
+                        } else if (StarRec_PAL_strcmp(fv->value, "") != 0) {
                             if (prompterExtractOTDFileNamePath(inst, fv->value, &name, &path) != 1) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_08123330);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterReceiveCtrlMsg: prompterExtractOTDFileNamePath() failed");
                                 ret = 1;
                             } else {
                                 if (name != 0 || path != 0) {
                                     if (path != 0) {
                                         if (inst->f160 == 0) {
                                             if (dynstring_init(&inst->f160) != 0) {
-                                                CDispatcher_SendError2Router(comp->cdispatcher, s_08123370);
+                                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                                    "prompterReceiveCtrlMsg: dynstring_init() filepath failed");
                                                 ret = 1;
                                             } else {
                                                 if (dynstring_append(inst->f160, path->str) != 0) {
-                                                    CDispatcher_SendError2Router(comp->cdispatcher, s_081233ac);
+                                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                                        "prompterReceiveCtrlMsg: dynstring_append() filenpath failed");
                                                     ret = 1;
                                                 }
                                                 load = 1;
                                             }
                                         } else if (StarRec_PAL_strcmp(path->str, inst->f160->str) != 0) {
                                             if (dynstring_reset(inst->f160) != 0) {
-                                                CDispatcher_SendError2Router(comp->cdispatcher, s_081233e8);
+                                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                                    "prompterReceiveCtrlMsg: dynstring_reset() filepath failed");
                                                 ret = 1;
                                             } else {
                                                 if (dynstring_append(inst->f160, path->str) != 0) {
-                                                    CDispatcher_SendError2Router(comp->cdispatcher, s_08123424);
+                                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                                        "prompterReceiveCtrlMsg: dynstring_append() filepath failed");
                                                     ret = 1;
                                                 }
                                                 load = 1;
@@ -262,29 +282,37 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
                                             if (inst->f160 != 0) {
                                                 if (inst->f156 == 0) {
                                                     if (dynstring_init(&inst->f156) != 0) {
-                                                        CDispatcher_SendError2Router(comp->cdispatcher, s_08123460);
+                                                        CDispatcher_SendError2Router(comp->cdispatcher,
+                                                            "prompterReceiveCtrlMsg: dynstring_init() filename failed");
                                                         ret = 1;
                                                     } else {
                                                         if (dynstring_append(inst->f156, name->str) != 0) {
-                                                            CDispatcher_SendError2Router(comp->cdispatcher, s_081234d8);
+                                                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                                                "prompterReceiveCtrlMsg: dynstring_append() filename "
+                                                                "failed");
                                                             ret = 1;
                                                         }
                                                         load = 1;
                                                     }
                                                 } else if (StarRec_PAL_strcmp(name->str, inst->f156->str) != 0) {
                                                     if (dynstring_reset(inst->f156) != 0) {
-                                                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812349c);
+                                                        CDispatcher_SendError2Router(comp->cdispatcher,
+                                                            "prompterReceiveCtrlMsg: dynstring_reset() filename "
+                                                            "failed");
                                                         ret = 1;
                                                     } else {
                                                         if (dynstring_append(inst->f156, name->str) != 0) {
-                                                            CDispatcher_SendError2Router(comp->cdispatcher, s_081234d8);
+                                                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                                                "prompterReceiveCtrlMsg: dynstring_append() filename "
+                                                                "failed");
                                                             ret = 1;
                                                         }
                                                         load = 1;
                                                     }
                                                 }
                                             } else {
-                                                CDispatcher_SendError2Router(comp->cdispatcher, s_08123514);
+                                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                                    "prompterReceiveCtrlMsg: No OTD filepath configured");
                                                 ret = 1;
                                             }
                                         } else if (inst->f156 != 0) {
@@ -296,7 +324,8 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
                                     if (inst->f156 != 0 && inst->f160 != 0) {
                                         if (prompterLoadOTD(inst, (const unsigned char *)inst->f156->str,
                                                             inst->f160->str) != 1) {
-                                            CDispatcher_SendError2Router(comp->cdispatcher, s_08123548);
+                                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                                "prompterReceiveCtrlMsg: Could not load OTD file");
                                         }
                                     }
                                 }
@@ -316,7 +345,8 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
                 }
                 break;
             default:
-                CDispatcher_SendError2Router(comp->cdispatcher, s_08122cf8);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterReceiveCtrlMsg: Neither RSET nor CNFG GCF control message");
                 ret = 1;
                 break;
             }

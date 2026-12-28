@@ -3,8 +3,6 @@
 
 int prompterSendPrompterMessage(struct PromptInst *inst, unsigned int id) __asm__("FUN_08053e3c");
 
-extern char s_0811c638[], s_0811c680[], s_0811c6b8[], s_0811c6f0[];
-
 int prompterSendPrompterMessage(struct PromptInst *inst, unsigned int id)
 {
     int ret = 1;
@@ -13,7 +11,8 @@ int prompterSendPrompterMessage(struct PromptInst *inst, unsigned int id)
     if (inst == 0 || inst->cdispatcher == 0) {
         ret = 6;
     } else if (inst->queue == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0811c638);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterSendPrompterMessage: Invalid parameter pPromptInstHdl->pQueue");
         ret = 6;
     } else {
         switch (id) {
@@ -23,18 +22,19 @@ int prompterSendPrompterMessage(struct PromptInst *inst, unsigned int id)
         case 9:
             msg = internStarRec_PAL_calloc(1, sizeof(struct PrompterMsg));
             if (msg == 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0811c680);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterSendPrompterMessage: Can not allocate memory");
                 ret = 7;
             } else {
                 msg->id = id;
                 if (MsgQueue_SendMsg(inst->queue, msg, 256) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0811c6b8);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterSendPrompterMessage: MsgQueue_SendMsg() failed");
                     ret = 9;
                 }
             }
             break;
         default:
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0811c6f0);
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterSendPrompterMessage: Invalid parameter eMsgID");
             ret = 6;
             break;
         }

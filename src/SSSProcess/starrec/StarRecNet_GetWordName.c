@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "starrec.h"
 
-extern char s_08179ef4[], s_08179f00[], s_08179f4c[];
-
 int StarRec_PAL_sprintf(char *dest, const char *format, ...);
 char *StarRec_PAL_strncpy(char *dest, const char *src, unsigned int size);
 struct SrecRule {
@@ -23,7 +21,7 @@ char *StarRecNet_GetWordName(struct StarRecNet *net, int word)
     int n;
 
     if (word > total || word < 0)
-        return s_08179ef4;
+        return "<unknown>";
     if (word >= net->nplain) {
         n = net->nlocal + net->nglobal + net->nshared;
         if (word >= net->f24) {
@@ -46,7 +44,7 @@ char *StarRecNet_GetWordName(struct StarRecNet *net, int word)
                             i++;
                     }
                     if (!found && i == n)
-                        return s_08179ef4;
+                        return "<unknown>";
                     if (net->flags[word] & 2) {
                         word -= ranges[i].first;
                         return rules[i].names + rules[i].offsets[word];
@@ -57,7 +55,7 @@ char *StarRecNet_GetWordName(struct StarRecNet *net, int word)
                         int size;
                         char *p;
     
-                        StarRec_PAL_sprintf(number, s_08179f4c, word - ranges[i].first);
+                        StarRec_PAL_sprintf(number, "%i", word - ranges[i].first);
                         size = StarRec_PAL_strlen(number);
                         if (len + size + 2 > net->nameSize) {
                             net->nameSize += 300;
@@ -73,10 +71,10 @@ char *StarRecNet_GetWordName(struct StarRecNet *net, int word)
                         return net->name;
                     }
                 }
-                return s_08179ef4;
+                return "<unknown>";
             }
         } else if (word <= net->nwords) {
-            return s_08179f00;
+            return "internal";
         }
     }
     return net->words + net->wordOffsets[word];

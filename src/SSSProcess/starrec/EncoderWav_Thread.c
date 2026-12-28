@@ -19,7 +19,7 @@ struct WavHeader {
 
 #define IS_STOPPED(codec) ((codec)->state == 4 || (codec)->state == 5)
 
-extern struct WavHeader wav_header __asm__("d_0818069c");
+struct WavHeader wav_header;
 
 int StarRec_PAL_SemaWait(void *sema);
 void *memset(void *p, int c, unsigned int size);

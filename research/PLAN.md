@@ -35,11 +35,6 @@ still read from the firmware file.
 Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-pointer`, `wms_control` 3.3.5 `-O2`
 (`research/WHOLE-BINARY.md` section 3).
 
-## SSSProcess
-
-The speech services process (`usr/bin/SSSProcess`): all code is C (GCC 3.4.4 `-Os -fno-gcse`, as PSSBSSProcess). `.rodata`, `.data`
-and the `.bss` layout still come from the firmware file; they need typed definitions in the sources, as PSSBSSProcess has them
-(`research/SSSProcess.md`).
 
 ## pci-sh7785
 

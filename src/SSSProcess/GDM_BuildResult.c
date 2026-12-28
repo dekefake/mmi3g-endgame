@@ -35,10 +35,6 @@ void GDM_SetError(struct Gdm *g, const char *s) __asm__("FUN_0804f5e4");
 int GDM_CreateString(struct Gdm *g, void **out, const void *s) __asm__("FUN_0804f464");
 int GDM_IntToString(struct Gdm *g, void **out, int value) __asm__("FUN_0804f354");
 
-extern const char str_bar[] __asm__("s_0811c15c");
-extern const char str_invalid[] __asm__("s_0811c160");
-extern const char str_back[] __asm__("s_0811c168");
-
 int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out) __asm__("FUN_0804f648");
 
 int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
@@ -56,7 +52,7 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
     if (g == 0 || n == 0 || out == 0 || *out != 0) {
         ret = 7;
     } else if (n->type != 5) {
-        GDM_AppendError(g, str_bar);
+        GDM_AppendError(g, " | ");
         GDM_AppendError(g, n->name);
         ret = 18;
         GDM_SetLastError(g, 21, 0);
@@ -74,7 +70,7 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                     g->f16 = 29;
                     GDM_SetError(g, n->name);
                     GDM_SetLastError(g, 29, 1);
-                    ret = GDM_CreateString(g, &o->name, str_invalid);
+                    ret = GDM_CreateString(g, &o->name, "INVALID");
                     o->kind = 3;
                 } else {
                     ret = GDM_IntToString(g, &o->name, v);
@@ -103,7 +99,7 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                             }
                         }
                         if (rest > 0) {
-                            GDM_AppendError(g, str_bar);
+                            GDM_AppendError(g, " | ");
                             GDM_AppendError(g, name);
                             ret = 18;
                             GDM_SetLastError(g, 21, 0);
@@ -122,7 +118,7 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                             }
                         }
                         if (rest > 0) {
-                            GDM_AppendError(g, str_bar);
+                            GDM_AppendError(g, " | ");
                             GDM_AppendError(g, name);
                             ret = 18;
                             GDM_SetLastError(g, 21, 0);
@@ -141,7 +137,7 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                             }
                         }
                         if (rest > 0) {
-                            GDM_AppendError(g, str_bar);
+                            GDM_AppendError(g, " | ");
                             GDM_AppendError(g, name);
                             ret = 18;
                             GDM_SetLastError(g, 21, 0);
@@ -161,7 +157,7 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                                         g->f16 = 29;
                                         GDM_SetError(g, (void *)p->value);
                                         GDM_SetLastError(g, 29, 1);
-                                        ret = GDM_CreateString(g, &o->items->items[i], str_invalid);
+                                        ret = GDM_CreateString(g, &o->items->items[i], "INVALID");
                                     } else {
                                         ret = GDM_IntToString(g, &o->items->items[i], id);
                                     }
@@ -172,7 +168,7 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                             }
                         }
                         if (rest > 0) {
-                            GDM_AppendError(g, str_bar);
+                            GDM_AppendError(g, " | ");
                             GDM_AppendError(g, name);
                             ret = 18;
                             GDM_SetLastError(g, 21, 0);
@@ -187,7 +183,7 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                             if (p != 0) {
                                 ret = GDM_BuildResult(g, p, link);
                                 if (ret != 0) {
-                                    GDM_AppendError(g, str_back);
+                                    GDM_AppendError(g, "<-");
                                     GDM_AppendError(g, name);
                                 } else {
                                     p = p->next;
@@ -196,7 +192,7 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                             }
                         }
                         if (rest > 0) {
-                            GDM_AppendError(g, str_bar);
+                            GDM_AppendError(g, " | ");
                             GDM_AppendError(g, name);
                             ret = 18;
                             GDM_SetLastError(g, 21, 0);

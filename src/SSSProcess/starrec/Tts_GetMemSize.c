@@ -3,6 +3,6 @@
 
 long long Tts_GetMemSize(void)
 {
-    return d_081617cc;
+    return tts_memSize;
 }
 

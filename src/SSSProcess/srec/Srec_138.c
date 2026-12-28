@@ -10,8 +10,8 @@ struct o4_l { char p[4]; int f; };
 struct o76_l { char p[76]; int f; };
 struct o8_l { char p[8]; int f; };
 struct s12 { char b[12]; };
-int FUN_080487dc();
-int FUN_080496d8();
+int StarRec_PAL_memset();
+int bitarray_tst();
 int FUN_080c1610();
 int FUN_080c3b7c();
 int FUN_080c3cb8();
@@ -58,7 +58,7 @@ int Srec_138(int v0, int v4, int v8)
     v96 = -1;
     v36 = ((struct o252_l *)((struct o44_l *)v0)->f)->f;
     v44 = (*(int *)(v32 + 20) + 1);
-    FUN_080487dc(v48, 0, v44);
+    StarRec_PAL_memset(v48, 0, v44);
     v56 = (((struct o4572_l *)v0)->f * v8);
     v40 = 0;
 L80c4040:
@@ -102,7 +102,7 @@ L80c4228:
 L80c4276:
     if ((unsigned)((struct o4_l *)v104)->f > (unsigned)v112) {
         if (v108 == -1) goto L80c440a;
-        if (FUN_080496d8(v104, v112) != 0) {
+        if (bitarray_tst(v104, v112) != 0) {
             v88 = ((struct o4_l *)((*(int *)(int)((struct s12 *)v84 + v108) * 8) + v36))->f;
             v96 = ((struct o4_l *)(int)((struct s12 *)v84 + v108))->f;
             if (v92 != v88) {

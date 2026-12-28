@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_081653a8[];
-
 int ExportChannel_SendInfo2Router(struct Chan *chan, const char *msg)
 {
     int ret = 0;
@@ -15,7 +13,7 @@ int ExportChannel_SendInfo2Router(struct Chan *chan, const char *msg)
         ret = 4;
     } else if (chan->closed == 0) {
         if (chan->ops->sendInfo(chan->ops, chan->owner, chan->port->handle, msg) != 0) {
-            ExportChannel_Send(chan, s_081653a8);
+            ExportChannel_Send(chan, "ExportChannel_SendInfo2Router(): fpSendInfo() failed.");
             ret = 4;
         }
     }

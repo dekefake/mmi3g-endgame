@@ -3,9 +3,9 @@ struct o1220_l { char p[1220]; int f; };
 struct o48_l { char p[48]; int f; };
 struct o600_l { char p[600]; int f; };
 struct o64_l { char p[64]; int f; };
-int FUN_08049454();
-int FUN_0804956c();
-int FUN_0804ab4c();
+int internStarRec_PAL_free();
+int ident_free();
+int sseDeInit();
 int FUN_080b24dc();
 int FUN_080cbca8();
 int FUN_080fe730();
@@ -18,8 +18,7 @@ int FUN_0810d688();
 int FUN_0810e440();
 int FUN_0810e6a4();
 int FUN_0810f050();
-extern char d_0816110c[];
-int FUN_0804adec();
+int ident_delete();
 struct o1084_l { char p[1084]; int f; };
 struct o244_l { char p[244]; int f; };
 int FUN_080b38d4();
@@ -35,11 +34,11 @@ void Srec_006(int v0) __asm__("FUN_080b3718");
 
 void Srec_006(int v0)
 {
-    FUN_08049454(((struct o48_l *)v0)->f);
+    internStarRec_PAL_free(((struct o48_l *)v0)->f);
     ((struct o48_l *)v0)->f = 0;
-    FUN_08049454(((struct o64_l *)v0)->f);
+    internStarRec_PAL_free(((struct o64_l *)v0)->f);
     ((struct o64_l *)v0)->f = 0;
-    FUN_0804ab4c((v0 + 184), (v0 + 188));
+    sseDeInit((v0 + 184), (v0 + 188));
     FUN_0810d094((v0 + 196), (v0 + 200));
     FUN_080b24dc((v0 + 216));
     FUN_0810e440((v0 + 204), (v0 + 208));
@@ -53,7 +52,7 @@ void Srec_006(int v0)
     FUN_0810b4dc((v0 + 592));
     FUN_0810c528((v0 + 588));
     FUN_080fe730(v0);
-    FUN_0804956c(((struct o600_l *)v0)->f);
+    ident_free(((struct o600_l *)v0)->f);
     ((struct o1220_l *)v0)->f = 0;
 }
 
@@ -61,12 +60,12 @@ void Srec_007(int v0) __asm__("FUN_080b38d4");
 
 void Srec_007(int v0)
 {
-    FUN_0804adec(v0, (int)d_0816110c);
-    FUN_0804adec(v0, 135663888);
-    FUN_0804adec(v0, 135663892);
-    FUN_0804adec(v0, 135663896);
-    FUN_0804adec(v0, 135663900);
-    FUN_0804adec(v0, 135663904);
+    ident_delete(v0, (int)"LEX");
+    ident_delete(v0, (int)"LMD");
+    ident_delete(v0, (int)"SDF");
+    ident_delete(v0, (int)"MOD");
+    ident_delete(v0, (int)"RUL");
+    ident_delete(v0, (int)"ADD");
 }
 
 int Srec_008(int v0) __asm__("FUN_080b3950");

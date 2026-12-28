@@ -115,8 +115,7 @@ struct DsrState {
     int (*emptyCall)(int a, int b, void *nodes, int count, int kind);
 };
 
-extern struct DsrState *DSR_states[] __asm__("d_081806c8");
-extern char s_08160118[], s_08160144[], s_08160178[], s_0816019c[];
+extern struct DsrState *DSR_states[] __asm__("DSR_handles");
 
 void *StarRec_PAL_memset(void *p, int c, int size);
 struct SrecResult *Srec_GetResult(struct SrecInput *srec) __asm__("FUN_080beca8");
@@ -188,7 +187,7 @@ int DsrF_GetEvent(int handle, struct DsrEvent **event)
         return 1;
     }
     if (event == 0) {
-        StarRec_PAL_strcpy(DSR_states[handle]->message, s_08160118);
+        StarRec_PAL_strcpy(DSR_states[handle]->message, "error: no valid DSRT_EVENT_STRUCT pointer");
         return 21;
     }
     *event = 0;
@@ -197,7 +196,7 @@ int DsrF_GetEvent(int handle, struct DsrEvent **event)
         return 2;
     }
     if (DSR_states[handle]->config->loopLimit >= 0 && DSR_states[handle]->config->loopSpeed > 12285) {
-        StarRec_PAL_strcpy(DSR_states[handle]->message, s_08160144);
+        StarRec_PAL_strcpy(DSR_states[handle]->message, "invalid parameter range 'DsrP_SpellLoopThreshold'");
         return 21;
     }
     result = Srec_GetResult(DSR_states[handle]->srec);
@@ -236,7 +235,7 @@ int DsrF_GetEvent(int handle, struct DsrEvent **event)
         if (max != 0) {
             ret = DsrLists_Resize(DSR_states[handle], max);
             if (ret != 0) {
-                StarRec_PAL_strcpy(DSR_states[handle]->message, s_08160178);
+                StarRec_PAL_strcpy(DSR_states[handle]->message, "error: not enough memory available");
                 return ret;
             }
         }
@@ -427,7 +426,7 @@ int DsrF_GetEvent(int handle, struct DsrEvent **event)
             ev->type = 9;
         break;
     default:
-        StarRec_PAL_strcpy(DSR_states[handle]->message, s_0816019c);
+        StarRec_PAL_strcpy(DSR_states[handle]->message, "invalid speech activity state");
         return 21;
     }
     *event = &DSR_states[handle]->event;

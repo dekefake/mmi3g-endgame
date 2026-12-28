@@ -60,13 +60,13 @@ struct LexiconOwner {
     const char *traceFile;
 };
 
-extern void *Lex_log __asm__("d_0817fe24");
-extern int trace_tables __asm__("d_08180bd0");
-extern int trace_calls __asm__("d_08180bd4");
-extern int trace_names __asm__("d_08180bd8");
-extern int trace_steps __asm__("d_08180bdc");
-extern int trace_count __asm__("d_08180be0");
-extern const char *trace_file __asm__("d_08180be4");
+void *Lex_log = 0;
+extern int trace_steps;
+extern int trace_calls;
+extern int trace_names;
+extern int trace_phases;
+extern int trace_languages;
+const char *trace_file;
 
 int StarRec_PAL_printf(const char *format, ...);
 void *StarRec_PAL_fopen(const char *name, const char *mode);
@@ -121,12 +121,12 @@ int Lexicon_Create(struct LexiconOwner *owner, struct Lexicon **handle, int size
         if (trace_calls != 0)
             StarRec_PAL_printf("G2P Session Initialized!\n");
         trace_names = owner->trace > 0;
-        trace_steps = owner->trace > 49;
-        trace_tables = owner->trace > 99;
+        trace_phases = owner->trace > 49;
+        trace_steps = owner->trace > 99;
         trace_calls = 0;
         trace_file = owner->traceFile;
-        trace_count = 0;
-        if (trace_tables || trace_names)
+        trace_languages = 0;
+        if (trace_steps || trace_names)
             Lex_log = StarRec_PAL_fopen(trace_file, "w");
         else
             Lex_log = 0;

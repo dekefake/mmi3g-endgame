@@ -25,8 +25,6 @@ struct DsrState {
 
 #define STATE(handle) ((struct DsrState *)DSR_handles[handle])
 
-extern char s_0815f680[], s_0815f69c[], s_0815f6d4[];
-
 int Srec_IsAdapting(void *srec) __asm__("FUN_080b8d6c");
 int Srec_SetTrainingWord(void *srec, void *word) __asm__("FUN_080b8aa4");
 int Srec_Adapt(void *srec) __asm__("FUN_080b8ea4");
@@ -63,15 +61,15 @@ static inline int DsrF_Adapt(int handle)
             case -31:
                 break;
             case -30:
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f6d4);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not in adaptation mode");
                 ret = 63;
                 break;
             default:
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f69c);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: unknown");
                 ret = 21;
                 break;
             case -5:
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f680);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not enough memory");
                 ret = 9;
                 break;
             }

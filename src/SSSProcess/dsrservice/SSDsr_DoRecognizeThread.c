@@ -50,11 +50,6 @@ int RecogFile_Close(void **file) __asm__("FUN_080f2484");
 int RecogFile_Read(void *file, int *type, void **data) __asm__("FUN_080f2790");
 int SSDsr_DoRecognizeThread(struct SSDsr *dsr) __asm__("FUN_080f08f4");
 
-extern char d_08166660[], s_08170f88[], s_08170fac[], s_08170ffc[], s_08171048[], s_08171088[], s_081710c4[];
-extern char s_081710e4[], s_08171104[], s_08171124[], s_08171140[], s_0817116c[], s_081711a8[], s_08171204[];
-extern char s_0817122c[], s_08171234[], s_08171254[], s_081712a4[], s_081712f4[], s_08171340[], s_08171398[];
-extern char s_081713f0[], s_08171430[], s_0817146c[], s_081714ac[], s_081714f0[], s_0817153c[];
-
 #define SWAP16(value) ((u16)((((value) & 0xff) << 8) | (((value) & 0xff00) >> 8)))
 #define SWAP32(value) (((value) << 24) | (((value) & 0xff00) << 8) | (((value) & 0xff0000) >> 8) | ((value) >> 24))
 
@@ -125,7 +120,7 @@ static inline int writeWaveFile(struct SSDsr *dsr, const char *name)
         return 0;
     if (createWaveHeader(dsr) != 1)
         return 0;
-    file = StarRec_PAL_fopen(name, s_0817122c);
+    file = StarRec_PAL_fopen(name, "cr+b");
     if (file == 0) {
         StarRec_PAL_remove(name);
         return 0;
@@ -198,7 +193,7 @@ static inline int sendDebugInfo(struct SSDsr *dsr)
     } else {
         for (i = 0; dsr->grammars[i].name != 0 && ret == 0; i++) {
             if (dsr->grammars[i].id >= 0) {
-                if (((int (*)(struct SSDsr *, int))dsr->grammars[i].f12)(dsr, dsr->grammars[i].loaded) != 0)
+                if (((int (*)(struct SSDsr *, int))dsr->grammars[i].send)(dsr, dsr->grammars[i].loaded) != 0)
                     ret = 3;
             }
         }
@@ -230,7 +225,8 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
     while (dsr->started != 3) {
         aborted = 0;
         if (StarRec_PAL_MutexWait(dsr->fileLock) != 0)
-            CDispatcher_SendError2Router(dsr->router, s_08170fac);
+            CDispatcher_SendError2Router(dsr->router,
+                "ERROR: SSDsr_DoRecognizeThread() StarRec_PAL_MutexWait() FromFile_Mutex failed");
         if (dsr->file == 0 && dsr->recording == 0) {
             StarRec_PAL_MutexSignal(dsr->fileLock);
             if (dsr->audio->poll(dsr->audio, &type, &msg, &more) != 0)
@@ -248,17 +244,21 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
             } while (msg != 0);
         }
         if (StarRec_PAL_MutexWait(dsr->audioLock) != 0)
-            CDispatcher_SendError2Router(dsr->router, s_08170ffc);
+            CDispatcher_SendError2Router(dsr->router,
+                "ERROR: SSDsr_DoRecognizeThread() StarRec_PAL_MutexWait() DSR locking failed");
         if (dsr->busy == 0)
             dsr->busy = 1;
         if (StarRec_PAL_MutexWait(dsr->fileLock) != 0)
-            CDispatcher_SendError2Router(dsr->router, s_08170fac);
+            CDispatcher_SendError2Router(dsr->router,
+                "ERROR: SSDsr_DoRecognizeThread() StarRec_PAL_MutexWait() FromFile_Mutex failed");
         if (dsr->f36 != 0 && dsr->file == 0 && dsr->recording == 0) {
             if (dsr->f200[1] == 1) {
                 if (DsrF_ProcessDataEx(dsr->handle, 0, 0, 0, 0) != 0) {
                     if (DsrF_AbortRecog(dsr->handle) != 0)
-                        CDispatcher_SendError2Router(dsr->router, s_08171048);
-                    CDispatcher_SendError2Router(dsr->router, s_08171088);
+                        CDispatcher_SendError2Router(dsr->router,
+                            "ERROR: SSDsr_DoRecognizeThread(), DsrF_AbortRecognition() VQV");
+                    CDispatcher_SendError2Router(dsr->router,
+                        "ERROR: DsrF_TransferPcmData() processing VQV values failed");
                 }
                 if (dsr->event != 2 && dsr->event != 7 && dsr->event != 8 && dsr->event != 9) {
                     aborted = 1;
@@ -267,7 +267,7 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
             } else if (more != 0 && dsr->pdb != 0) {
                 if (StarRec_Pdb_Process(dsr->pdb, msg, more) == 0) {
                     if (DsrF_ProcessData(dsr->handle) != 0)
-                        CDispatcher_SendError2Router(dsr->router, s_081710c4);
+                        CDispatcher_SendError2Router(dsr->router, "ERROR: DsrF_Process() failed.");
                 }
             }
         } else if (dsr->file != 0) {
@@ -281,16 +281,16 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
                 StarRec_PAL_msleep(1);
                 ret = DsrF_ProcessDataEx(dsr->handle, buffer, n, 0, 0);
                 if (ret != 0)
-                    CDispatcher_SendError2Router(dsr->router, s_081710e4);
+                    CDispatcher_SendError2Router(dsr->router, "ERROR: DsrF_TransferPcmData()");
             } else if (dsr->event != 2 && dsr->event != 7 && dsr->event != 8 && dsr->event != 9) {
                 if (dsr->event == 1 || dsr->event == 11) {
                     ret = DsrF_ProcessDataEx(dsr->handle, 0, 0, 0, 0);
                     if (ret != 0)
-                        CDispatcher_SendError2Router(dsr->router, s_081710e4);
+                        CDispatcher_SendError2Router(dsr->router, "ERROR: DsrF_TransferPcmData()");
                 } else {
                     ret = DsrF_AbortRecog(dsr->handle);
                     if (ret != 0)
-                        CDispatcher_SendError2Router(dsr->router, s_08171104);
+                        CDispatcher_SendError2Router(dsr->router, "ERROR: DsrF_AbortRecognition()");
                 }
                 aborted = 1;
                 dsr->f192 = 1;
@@ -300,7 +300,7 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
                 if (dsr->event != 2 && dsr->event != 7 && dsr->event != 8 && dsr->event != 9) {
                     ret = DsrF_AbortRecog(dsr->handle);
                     if (ret != 0)
-                        CDispatcher_SendError2Router(dsr->router, s_08171104);
+                        CDispatcher_SendError2Router(dsr->router, "ERROR: DsrF_AbortRecognition()");
                     aborted = 1;
                     dsr->f192 = 1;
                 }
@@ -308,7 +308,7 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
                 frame.type = dataType;
                 frame.data = (int)data;
                 if (DsrF_PutData(dsr->handle, 7, &frame) != 0)
-                    CDispatcher_SendError2Router(dsr->router, s_08171124);
+                    CDispatcher_SendError2Router(dsr->router, "ERROR: DsrF_TransferData()");
             }
         }
         StarRec_PAL_MutexSignal(dsr->fileLock);
@@ -317,7 +317,7 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
             dsr->started = 3;
             dsr->resultState = 4;
             if (StarRec_PAL_SemaSignal(dsr->sema) != 0)
-                CDispatcher_SendError2Router(dsr->router, s_08171140);
+                CDispatcher_SendError2Router(dsr->router, "ERROR: GetParsingResultSema() semaphore)");
             StarRec_PAL_MutexSignal(dsr->lock);
         }
         if (msg != 0) {
@@ -331,16 +331,19 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
                 if (dsr->event == 7 || dsr->event == 2 || dsr->event == 8 || (dsr->event == 9 || aborted)) {
                     ret = DsrF_GetStarRecStatus(dsr->handle, &state.state);
                     if (ret != 0) {
-                        CDispatcher_SendError2Router(dsr->router, s_0817116c);
+                        CDispatcher_SendError2Router(dsr->router,
+                            "ERROR: SSDsr_DoRecognizeThread(), DsrF_GetStarRecStatus()");
                     } else if (state.state == 3 || state.state == 4 || state.state == 14 || state.state == 11 || state.state == 13) {
-                        ret = DsrF_SetParam(dsr->handle, 275, d_08166660);
+                        ret = DsrF_SetParam(dsr->handle, 275, "");
                         if (ret != 0)
-                            CDispatcher_SendError2Router(dsr->router, s_081711a8);
+                            CDispatcher_SendError2Router(dsr->router,
+                                "ERROR: SSDsr_DoRecognizeThread(), DsrF_SetStarRecParam() DSRP_RECORD_CLEARED_SIGNAL "
+                                "failed");
                         StarRec_PAL_MutexWait(dsr->sdtLock);
                         if (state.state == 4 && dsr->event == 2 && dsr->training == 1) {
                             ret = DsrF_SetTrainingWord(dsr->handle, 0);
                             if (ret != 0)
-                                CDispatcher_SendError2Router(dsr->router, s_08171204);
+                                CDispatcher_SendError2Router(dsr->router, "ERROR: DsrF_PerformTraining() failed");
                         }
                         StarRec_PAL_MutexSignal(dsr->sdtLock);
                     }
@@ -350,7 +353,7 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
                                 internStarRec_PAL_free((void *)dsr->f128[0]);
                                 dsr->f128[0] = 0;
                             }
-                            CDispatcher_SendError2Router(dsr->router, s_08171234);
+                            CDispatcher_SendError2Router(dsr->router, "ERROR: SSDSR_WriteWaveFile()");
                         }
                         if (dsr->f128[0] != 0) {
                             internStarRec_PAL_free((void *)dsr->f128[0]);
@@ -365,10 +368,12 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
                     StarRec_PAL_MutexSignal(dsr->fileLock);
                     if (dsr->event != 8 && !aborted) {
                         if (SSDsr_SendDetected(dsr) != 1)
-                            CDispatcher_SendError2Router(dsr->router, s_08171254);
+                            CDispatcher_SendError2Router(dsr->router,
+                                "ERROR: SSDsr_DoRecognizeThread(), SSDsr_SendSpeechDetectedEvent2Router() failed");
                     }
                     if (SSDsr_SendClosed(dsr) != 1)
-                        CDispatcher_SendError2Router(dsr->router, s_081712a4);
+                        CDispatcher_SendError2Router(dsr->router,
+                            "ERROR: SSDsr_DoRecognizeThread(), SSDsr_SendRecogClosedEvent2Router() failed");
                     aborted = 0;
                     if (dsr->event == 8)
                         dsr->eventValue = 0;
@@ -379,63 +384,73 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
                             dsr->started = 2;
                     }
                     if (DsrF_RegisterCallbackEx(dsr->handle, 7, 0, 0) != 0)
-                        CDispatcher_SendError2Router(dsr->router, s_081712f4);
+                        CDispatcher_SendError2Router(dsr->router,
+                            "SSDsr_DoRecognizeThread: DsrF_RegisterCallbackEx() reset callback failed");
                     if (dsr->vqv != 0)
                         RecogFile_Close(&dsr->vqv);
                     if (dsr->recording != 0)
                         RecogFile_Close(&dsr->recording);
                     if (dsr->f200[0] == 1) {
                         if (DsrF_SetParam(dsr->handle, 30000, 0) != 0)
-                            CDispatcher_SendError2Router(dsr->router, s_08171340);
+                            CDispatcher_SendError2Router(dsr->router,
+                                "ERROR: SSDsr_DoRecognizeThread(), DsrF_SetStarRecParam() reset VQV recording failed.");
                         else
                             dsr->f200[0] = 0;
                     }
                     if (dsr->f200[1] == 1) {
                         if (DsrF_SetParam(dsr->handle, 30001, 0) != 0)
-                            CDispatcher_SendError2Router(dsr->router, s_08171398);
+                            CDispatcher_SendError2Router(dsr->router,
+                                "ERROR: SSDsr_DoRecognizeThread(), DsrF_SetStarRecParam() reset VQV processing "
+                                "failed.");
                         else
                             dsr->f200[1] = 0;
                     }
                 }
             } else {
                 if (DsrF_GetStarRecStatus(dsr->handle, &state.state) != 0) {
-                    CDispatcher_SendError2Router(dsr->router, s_081713f0);
+                    CDispatcher_SendError2Router(dsr->router,
+                        "ERROR: SSDsr_DoRecognizeThread(), DsrF_GetStarRecStatus() VE");
                 } else if (state.state == 10 || state.state == 12) {
                     if (DsrF_AbortRecog(dsr->handle) != 0)
-                        CDispatcher_SendError2Router(dsr->router, s_08171430);
+                        CDispatcher_SendError2Router(dsr->router,
+                            "ERROR: SSDsr_DoRecognizeThread(), DsrF_AbortRecognition() ");
                 }
             }
             if (dsr->audioState == 1) {
                 StarRec_PAL_MutexWait(dsr->fileLock);
                 if (dsr->file == 0) {
                     if (dsr->audio->control(dsr->audio, 2, 0) != 0)
-                        CDispatcher_SendError2Router(dsr->router, s_0817146c);
+                        CDispatcher_SendError2Router(dsr->router,
+                            "ERROR: SSDsr_DoRecognizeThread(), fpSendInputCtrlMsg() failed");
                     else
                         dsr->audioState = 0;
                 }
                 StarRec_PAL_MutexSignal(dsr->fileLock);
             }
             if (DsrF_RegisterCallbackEx(dsr->handle, 0, 0, 0) != 0)
-                CDispatcher_SendError2Router(dsr->router, s_081714ac);
+                CDispatcher_SendError2Router(dsr->router,
+                    "ERROR: SSDsr_DoRecognizeThread(), DsrF_RegisterCallbackEx() failed");
             if (dsr->event == 8 || dsr->event == 2 || dsr->event == 7 || dsr->event == 9) {
                 StarRec_PAL_MutexWait((void *)dsr->f96);
                 if (dsr->event != 7 && dsr->event != 8)
                     dsr->f16[2] = 1;
                 if (dsr->grammars != 0) {
                     if (sendDebugInfo(dsr) != 0)
-                        CDispatcher_SendError2Router(dsr->router, s_081714f0);
+                        CDispatcher_SendError2Router(dsr->router,
+                            "ERROR: SSDsr_DoRecognizeThread(), SSDSR_SendDSRDebugInfoMessages() failed");
                 }
                 dsr->f16[2] = 0;
                 StarRec_PAL_MutexSignal((void *)dsr->f96);
             }
             if (FrameBuffer_SetParams((struct FrameBuffer *)dsr, 0, 0) != 0)
-                CDispatcher_SendError2Router(dsr->router, s_0817153c);
+                CDispatcher_SendError2Router(dsr->router,
+                    "ERROR: SSDsr_DoRecognizeThread(), SSDSR_SetRecogFinished() failed");
             dsr->f40 = dsr->event;
             dsr->event = 0;
         }
         if (dsr->started == 2 && dsr->resultState == 1) {
             if (StarRec_PAL_SemaSignal(dsr->sema) != 0) {
-                CDispatcher_SendError2Router(dsr->router, s_08170f88);
+                CDispatcher_SendError2Router(dsr->router, "ERROR: Signal GetParsingResultSema");
                 StarRec_PAL_MutexSignal(dsr->audioLock);
                 StarRec_PAL_MutexSignal(dsr->lock);
                 return 0;

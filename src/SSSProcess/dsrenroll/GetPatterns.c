@@ -17,10 +17,6 @@ int StarRec_PAL_fclose(void *file);
 int StarRec_PAL_remove(const char *path);
 const char *GetPatterns(struct SSDsrEnroll *enroll, const char *rulename, const char *pattern) __asm__("FUN_08066228");
 
-extern char s_08136344[], s_08136490[], s_081364d4[], s_081364dc[], s_08136a94[], s_08136ab8[], s_08136af8[],
-    s_08136b04[], s_08136b14[], s_08136b3c[], s_08136b74[], s_08136bb4[], s_08136bc0[], s_08136bd0[], s_08136bf8[],
-    s_08136c10[], s_08136c3c[], s_08136c40[], s_08136c58[], s_08136c74[], s_08136ca4[];
-
 const char *GetPatterns(struct SSDsrEnroll *enroll, const char *rulename, const char *pattern)
 {
     int category;
@@ -31,105 +27,107 @@ const char *GetPatterns(struct SSDsrEnroll *enroll, const char *rulename, const 
     int size = -1;
 
     if (enroll == 0)
-        return s_081364dc;
+        return "DSR_ERROR";
     if (rulename == 0) {
-        if (SSDsr_SetErrorMsg(enroll->dsr, s_08136490, 0) != 1) {
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c10);
+        if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Passed rule name invalid", 0) != 1) {
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
         }
-        return s_081364dc;
+        return "DSR_ERROR";
     }
     if (pattern == 0) {
-        if (SSDsr_SetErrorMsg(enroll->dsr, s_08136a94, 0) != 1) {
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c10);
+        if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Passed pattern name invalid", 0) != 1) {
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
         }
-        return s_081364dc;
+        return "DSR_ERROR";
     }
     category = playerIsTep(rulename);
     if (category != 0) {
         if (playerHasVepExtension(pattern) != 1) {
-            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136ab8, 0) != 1) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c10);
+            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: VE pattern file name don't contain a '.vep' extension ",
+                0) != 1) {
+                CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
             }
-            return s_081364dc;
+            return "DSR_ERROR";
         }
-        if (SS_GetCategoryPath(enroll->cdispatcher, s_08136af8, s_08136b04, category, pattern, &path) == 0 &&
-            SS_GetMemoPath(enroll->cdispatcher, s_08136af8, pattern, &path) == 0) {
-            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136b14, 0) != 1) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c10);
+        if (SS_GetCategoryPath(enroll->cdispatcher, "ve_dirname", "ve_cat_dirnames", category, pattern, &path) == 0 &&
+            SS_GetMemoPath(enroll->cdispatcher, "ve_dirname", pattern, &path) == 0) {
+            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Unable to get full VE filepath", 0) != 1) {
+                CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
             }
             SS_FreePath(path);
-            return s_081364dc;
+            return "DSR_ERROR";
         }
         if (SSVERulePatternList_FindVERuleInList(enroll->patternList, rulename, pattern) != 0) {
-            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136b3c, 0) != 1) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c10);
+            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Pattern file not set or invalid internal path", 0) != 1) {
+                CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
             }
             SS_FreePath(path);
-            return s_081364dc;
+            return "DSR_ERROR";
         }
     } else {
         category = playerIsVepFile(rulename);
         if (category != 0) {
         if (playerHasTepExtension(pattern) != 1) {
-            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136b74, 0) != 1) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c10);
+            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: TE pattern file name don't contain a '.tep' extension ",
+                0) != 1) {
+                CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
             }
-            return s_081364dc;
+            return "DSR_ERROR";
         }
-        if (SS_GetCategoryPath(enroll->cdispatcher, s_08136bb4, s_08136bc0, category, pattern, &path) == 0 &&
-            SS_GetMemoPath(enroll->cdispatcher, s_08136bb4, pattern, &path) == 0) {
-            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136bd0, 0) != 1) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c10);
+        if (SS_GetCategoryPath(enroll->cdispatcher, "te_dirname", "te_cat_dirnames", category, pattern, &path) == 0 &&
+            SS_GetMemoPath(enroll->cdispatcher, "te_dirname", pattern, &path) == 0) {
+            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Unable to get full TE filepath", 0) != 1) {
+                CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
             }
             SS_FreePath(path);
-            return s_081364dc;
+            return "DSR_ERROR";
         }
         } else {
-            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136bf8, 0) != 1) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c10);
+            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: No VE or TE rule", 0) != 1) {
+                CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
             }
-            return s_081364dc;
+            return "DSR_ERROR";
         }
     }
     if (DSR_ReadPattern(SSDsr_GetF12(enroll->dsr), rulename, &size, &data) != 0) {
-        if (SSDsr_SetErrorMsg(enroll->dsr, s_08136344, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c10);
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
         }
         SS_FreePath(path);
-        return s_081364dc;
+        return "DSR_ERROR";
     }
     if (data != 0) {
-        file = StarRec_PAL_fopen(path, s_08136c3c);
+        file = StarRec_PAL_fopen(path, "cwb");
         if (file == 0) {
-            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136c40, path) != 1) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c10);
+            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Can't open file ", path) != 1) {
+                CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
             }
             SS_FreePath(path);
-            return s_081364dc;
+            return "DSR_ERROR";
         }
         if (StarRec_PAL_fwrite(data, size, 1, file) != 1 && size > 0) {
-            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136c58, path) != 1) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c10);
+            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Can't write to file ", path) != 1) {
+                CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
             }
             SS_FreePath(path);
             if (StarRec_PAL_fclose(file) != 0) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c74);
+                CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: Can't close the pattern file");
             }
-            return s_081364dc;
+            return "DSR_ERROR";
         }
         if (StarRec_PAL_fclose(file) != 0) {
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c74);
+            CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: Can't close the pattern file");
         }
     } else {
         rc = StarRec_PAL_remove(path);
         if (rc != 0 && rc != 4) {
-            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136ca4, path) != 1) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_08136c10);
+            if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Can't remove file ", path) != 1) {
+                CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
             }
             SS_FreePath(path);
-            return s_081364dc;
+            return "DSR_ERROR";
         }
     }
     SS_FreePath(path);
-    return s_081364d4;
+    return "DSR_OK";
 }

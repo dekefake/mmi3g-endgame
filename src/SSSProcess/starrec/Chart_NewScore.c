@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "chart.h"
 
-extern int chart_once __asm__("d_0817fe78");
+extern int chartValue_once;
 
 struct ScoreEntry *Chart_NewScore(struct Chart *chart, int from, int to) __asm__("FUN_08113de8");
 
@@ -13,7 +13,7 @@ struct ScoreEntry *Chart_NewScore(struct Chart *chart, int from, int to)
     int i;
 
     if (entry == 0) {
-        CHART_FAIL(chart, chart_once);
+        CHART_FAIL(chart, chartValue_once);
         return 0;
     }
     entry->from = from;

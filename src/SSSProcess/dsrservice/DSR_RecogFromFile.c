@@ -11,12 +11,6 @@ int SSDsr_RecogFromFile(const char *rules, int max_results, int init_timeout, in
     const char *file, struct SSDsr *dsr) __asm__("FUN_080ea6c0");
 int DSR_RecogFromFile(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080eaea0");
 
-extern char s_08168730[], s_08168768[], s_081687a8[], s_081687f0[], s_08168830[], s_081688b8[], s_081699cc[];
-extern char s_08169a6c[], s_08169b4c[], s_08169ca0[], s_08169cd0[], s_08169d20[], s_08169d5c[], s_08169d8c[];
-extern char s_08169dcc[], s_08169df4[], s_08169e30[], s_08169e60[], s_08169e94[], s_08169ecc[], s_08169f04[];
-extern char s_08169f3c[], s_08169f74[], s_08169f80[], s_08169fb8[], s_0816a004[], s_0816a048[], s_0816a094[];
-extern char s_0816a0d8[], s_0816a0e8[], s_0816a12c[], s_0816a160[], s_0816a190[];
-
 int DSR_RecogFromFile(struct SSDsr *handle, struct DsrMessage *msg)
 {
     const char *rules = 0;
@@ -33,102 +27,107 @@ int DSR_RecogFromFile(struct SSDsr *handle, struct DsrMessage *msg)
     if (handle == 0)
         return 1;
     if (msg == 0) {
-        CDispatcher_SendError2Router(dsr->router, s_08169ca0);
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Passed parameter msg invalid");
         return 1;
     }
     if (dsr->audioLock == 0) {
-        CDispatcher_SendError2Router(dsr->router, s_08169cd0);
+        CDispatcher_SendError2Router(dsr->router,
+            "DSR_RecogFromFile: Passed parameter recog_service->DSR_Locking_Mutex invalid");
         return 1;
     }
     if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1)
-        CDispatcher_SendError2Router(dsr->router, s_08169b4c);
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
     if (msg->type == 3) {
         if (StarRec_PAL_MutexWait(dsr->audioLock) != 0)
-            CDispatcher_SendError2Router(dsr->router, s_08169d20);
+            CDispatcher_SendError2Router(dsr->router, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexWait() failed.");
         if (SSDsr_AbortRecog(dsr) != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_08169d5c);
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Abort service call failed");
             if (StarRec_PAL_MutexSignal(dsr->audioLock) != 0)
-                CDispatcher_SendError2Router(dsr->router, s_08169d8c);
+                CDispatcher_SendError2Router(dsr->router,
+                    "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexSignal() failed.");
             return 1;
         }
         if (StarRec_PAL_MutexSignal(dsr->audioLock) != 0)
-            CDispatcher_SendError2Router(dsr->router, s_08169d8c);
+            CDispatcher_SendError2Router(dsr->router, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexSignal() failed.");
         return 0;
     }
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(dsr->router, s_08169dcc);
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Invalid message type");
         return 1;
     }
     if (SSDsr_SetId(dsr, msg) != 1) {
-        CDispatcher_SendError2Router(dsr->router, s_08169df4);
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetServiceDestAddr4Event() failed");
         return 1;
     }
     if (GCFStruct_CreateRespHeader(msg, &response) != 0) {
-        CDispatcher_SendError2Router(dsr->router, s_08169e30);
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Can't create response header");
         return 1;
     }
-    if (GCFStruct_GetString(msg, s_08168730, &rules) != 0) {
+    if (GCFStruct_GetString(msg, "rules", &rules) != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_08169e60);
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Unable to get parameter rules");
         return 1;
     }
-    if (GCFStruct_GetInteger(msg, s_08168768, &max_results) != 0) {
+    if (GCFStruct_GetInteger(msg, "max_results", &max_results) != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_08169e94);
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Unable to get parameter max_results");
         return 1;
     }
-    if (GCFStruct_GetInteger(msg, s_081687a8, &init_timeout) != 0) {
+    if (GCFStruct_GetInteger(msg, "init_timeout", &init_timeout) != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_08169ecc);
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Unable to get parameter init_timeout");
         return 1;
     }
-    if (GCFStruct_GetInteger(msg, s_081687f0, &max_timeout) != 0) {
+    if (GCFStruct_GetInteger(msg, "max_timeout", &max_timeout) != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_08169f04);
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Unable to get parameter max_timeout");
         return 1;
     }
-    if (GCFStruct_GetInteger(msg, s_08168830, &fin_timeout) != 0) {
+    if (GCFStruct_GetInteger(msg, "fin_timeout", &fin_timeout) != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_08169f3c);
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Unable to get parameter fin_timeout");
         return 1;
     }
-    if (GCFStruct_GetString(msg, s_08169f74, &file) != 0) {
+    if (GCFStruct_GetString(msg, "from_file", &file) != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_08169f80);
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Unable to get parameter from_file");
         return 1;
     }
     if (StarRec_PAL_MutexWait(dsr->respLock) != 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_08169fb8, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_08169b4c);
-        CDispatcher_SendError2Router(dsr->router, s_0816a004);
+        if (SSDsr_SetErrorMsg(dsr, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexWait() GCF_Resp_Mutex failed", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: StarRec_PAL_MutexWait() GCF_Resp_Mutex failed");
         return 1;
     }
     err = SSDsr_RecogFromFile(rules, *max_results, *init_timeout, *max_timeout, *fin_timeout, file, dsr);
     if (err != 0) {
         if (StarRec_PAL_MutexSignal(dsr->respLock) != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_0816a048, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_08169b4c);
-            CDispatcher_SendError2Router(dsr->router, s_0816a094);
+            if (SSDsr_SetErrorMsg(dsr, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed",
+                0) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_RecogFromFile: StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed");
         }
-        if (GCFStruct_AppendIdentFV(response, s_0816a0d8, s_081688b8) != 0) {
+        if (GCFStruct_AppendIdentFV(response, "recfile_error", "DSR_ERROR") != 0) {
             GCFStruct_FreeGCFStruct(response);
-            CDispatcher_SendError2Router(dsr->router, s_0816a0e8);
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_RecogFromFile: Can't create response message error parameter");
             return 1;
         }
-        if (GCFStruct_InitListFV(&fv, s_081699cc) != 0) {
+        if (GCFStruct_InitListFV(&fv, "parseres") != 0) {
             GCFStruct_FreeGCFStruct(response);
-            CDispatcher_SendError2Router(dsr->router, s_0816a12c);
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: GCFStruct_InitListFV() failed");
             return 1;
         }
         if (GCFStruct_AppendFV(response, fv) != 0) {
             GCFStruct_FreeGCFStruct(response);
             GCFStruct_FreeFV(fv);
-            CDispatcher_SendError2Router(dsr->router, s_0816a160);
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: GCFStruct_AppendFV() failed");
             return 1;
         }
         if (CDispatcher_SendGCFStruct2Router(dsr->router, response) != 0) {
             GCFStruct_FreeGCFStruct(response);
-            CDispatcher_SendError2Router(dsr->router, s_0816a190);
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Can't send response message");
             return 1;
         }
         goto done;
@@ -136,30 +135,36 @@ int DSR_RecogFromFile(struct SSDsr *handle, struct DsrMessage *msg)
     if (dsr->response != 0) {
         GCFStruct_FreeGCFStruct(dsr->response);
         dsr->response = 0;
-        CDispatcher_SendError2Router(dsr->router, s_08169a6c);
+        CDispatcher_SendError2Router(dsr->router,
+            "DSR_GetRecogResult: Internal error, recog_service->respGCFStruct not NULL");
         if (StarRec_PAL_MutexSignal(dsr->respLock) != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_0816a048, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_08169b4c);
-            CDispatcher_SendError2Router(dsr->router, s_0816a094);
+            if (SSDsr_SetErrorMsg(dsr, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed",
+                0) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_RecogFromFile: StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed");
         }
         return 1;
     }
-    if (GCFStruct_AppendIdentFV(response, s_0816a0d8, s_081688b8) != 0) {
+    if (GCFStruct_AppendIdentFV(response, "recfile_error", "DSR_ERROR") != 0) {
         GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, s_0816a0e8);
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Can't create response message error parameter");
         if (StarRec_PAL_MutexSignal(dsr->respLock) != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_0816a048, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_08169b4c);
-            CDispatcher_SendError2Router(dsr->router, s_0816a094);
+            if (SSDsr_SetErrorMsg(dsr, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed",
+                0) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_RecogFromFile: StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed");
         }
         return 1;
     }
     dsr->response = response;
     response = 0;
     if (StarRec_PAL_MutexSignal(dsr->respLock) != 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_0816a048, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_08169b4c);
-        CDispatcher_SendError2Router(dsr->router, s_0816a094);
+        if (SSDsr_SetErrorMsg(dsr, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed",
+            0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
+        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed");
     }
 done:
     return 0;

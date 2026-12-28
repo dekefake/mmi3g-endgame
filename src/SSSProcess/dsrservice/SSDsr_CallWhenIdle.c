@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "dsrservice.h"
 
-extern char s_081668dc[];
-
 int SSDsr_CallWhenIdle(struct SSDsr *dsr, int (*call)(struct SSDsr *dsr), struct SSDsr *arg)
 {
     int ret = 0;
@@ -15,7 +13,7 @@ int SSDsr_CallWhenIdle(struct SSDsr *dsr, int (*call)(struct SSDsr *dsr), struct
         } else if (arg != 0) {
             if (dsr->busy == 0) {
                 CDispatcher_SendInfo2Router(dsr->router,
-                    s_081668dc);
+                    "No audio input data or recognizer is busy, running systemcall will be aborted");
                 call(arg);
             } else {
                 ret = 1;

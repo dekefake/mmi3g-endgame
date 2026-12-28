@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "lexfind.h"
 
-extern void *Lex_log __asm__("d_0817fe24");
+extern void *Lex_log;
 
 void Lex_Trace(const char *format, ...)
 {

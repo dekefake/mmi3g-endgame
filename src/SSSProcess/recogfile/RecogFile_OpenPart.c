@@ -10,7 +10,7 @@ int RecogFile_OpenPart(struct RecogFile *file, const char *name)
 
     if (file == 0 || name == 0) {
         ok = 0;
-    } else if (SS_GetMemoPath(file->id, s_08171f04, name, &path) != 1) {
+    } else if (SS_GetMemoPath(file->id, "recogfile_dirname", name, &path) != 1) {
         ok = 0;
     } else if (StarRec_IoFileCRCInit(&file->io, path, 0, 0) != 0) {
         ok = 0;

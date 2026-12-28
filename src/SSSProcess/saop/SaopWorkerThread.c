@@ -1,12 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saop.h"
 
-extern char s_08155edc[], s_08155ee4[], s_08155ef0[], s_08155f1c[], s_08155f50[], s_08155fac[], s_08156014[],
-    s_08156050[], s_081560c4[], s_08156110[], s_08156158[], s_081561b8[], s_08156238[], s_081562b0[], s_081562f8[],
-    s_08156360[], s_081563c4[], s_0815640c[], s_08156454[], s_081564bc[], s_08156520[], s_08156568[], s_081565b0[],
-    s_081565f8[], s_08156660[], s_081566c4[], s_081566f8[], s_0815672c[], s_08156774[], s_081567a8[], s_08156800[],
-    s_08156850[], s_081568a4[], s_081568f0[];
-
 void *SaopWorkerThread(void *arg)
 {
     struct SaopSvcComp *comp = 0;
@@ -22,65 +16,83 @@ void *SaopWorkerThread(void *arg)
     comp = arg;
     if (comp != 0) {
         do {
-            SaopDbgInfo_Trace(comp->dbg, 1, s_08155edc, 0, 0, 0);
+            SaopDbgInfo_Trace(comp->dbg, 1, "PRE_AMX", 0, 0, 0);
             k = comp->channel->receiveMsg(comp->channel, &type, &msg, &size);
-            SaopDbgInfo_Trace(comp->dbg, 1, s_08155ee4, 0, size, msg);
+            SaopDbgInfo_Trace(comp->dbg, 1, "POST_AMX", 0, size, msg);
             if (k != 0)
-                CDispatcher_SendError2Router(comp->cdispatcher, s_08155ef0);
+                CDispatcher_SendError2Router(comp->cdispatcher, "SaopWorkerThread(): AMX_ReceiveMsg failed.");
             else {
                 switch (type) {
                 case 2:
                 if (started == 1) {
                     if (chain == 0)
                         CDispatcher_SendError2Router(comp->cdispatcher,
-                                                     s_08155f1c);
+                                                     "SaopWorkerThread(): invalid saop_core_handle found.");
                     else if (SaopChain_ProcessPackage(chain, 4, 0, 0) != 0)
                         CDispatcher_SendError2Router(comp->cdispatcher,
-                                                     s_08155f50);
+                                                     "SaopWorkerThread(): "
+                                                         "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_ABORT) "
+                                                         "simulation failed.");
                     started = 0;
                 }
                 chain = 0;
                 if (SaopCore_ModeSwitch(comp->core) != 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_08155fac);
+                                                 "SaopWorkerThread(): saopCoreManagerPerformModeSwitch() failed. "
+                                                     "Please check the configuration data.\n");
                 else if (SaopCore_GetActiveCore(comp->core, &chain) != 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_08156014);
+                                                 "SaopWorkerThread(): saopCoreManagerGetActiveCore failed.");
                 else if (chain == 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_08156050);
+                                                 "SaopWorkerThread(): saopCoreManagerGetActiveCore returned an empty "
+                                                     "corehandle. Please check the configuration data.");
                 if (comp->channel->releaseMsg(comp->channel, msg) != 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_081560c4);
+                                                 "SaopWorkerThread(): AMX_ReleaseMsgBuffer for AMX_CTRL_MSG_MODE_SET "
+                                                     "failed.");
                 break;
                 case 0:
                 case 8:
                 if (started == 1) {
                     if (chain == 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08156110);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "SaopWorkerThread(): invalid saop_core_handle found -> message dropped.");
                         if (comp->channel->releaseMsg(comp->channel, msg) != 0)
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_08156158);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "SaopWorkerThread(): AMX_ReleaseMsgBuffer for AMX_CTRL_MSG_STD/AMX_CTRL_MSG_HANDSFREE "
+                                "failed.");
                     } else {
                         r = SaopChain_ProcessPackage(chain, type, msg, size);
                         if (r == 0)
                             warned = 0;
                         else if (r == 4) {
                             if (warned == 0) {
-                                CDispatcher_SendInfo2Router(comp->cdispatcher, s_081561b8);
+                                CDispatcher_SendInfo2Router(comp->cdispatcher,
+                                    "WARNING SaopWorkerThread(): "
+                                    "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_STD/AMX_CTRL_MSG_HANDSFREE) did not "
+                                    "work accurate.\n");
                                 warned = 1;
                             }
                         } else {
                             if (warned == 0) {
                                 warned = 1;
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_08156238);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "SaopWorkerThread(): "
+                                    "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_STD/AMX_CTRL_MSG_HANDSFREE) failed "
+                                    "-> message dropped.");
                             }
                             if (comp->channel->releaseMsg(comp->channel, msg) != 0)
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_08156158);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "SaopWorkerThread(): AMX_ReleaseMsgBuffer for "
+                                    "AMX_CTRL_MSG_STD/AMX_CTRL_MSG_HANDSFREE failed.");
                         }
                     }
                 } else {
                     if (comp->channel->releaseMsg(comp->channel, msg) != 0)
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08156158);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "SaopWorkerThread(): AMX_ReleaseMsgBuffer for AMX_CTRL_MSG_STD/AMX_CTRL_MSG_HANDSFREE "
+                            "failed.");
                 }
                 break;
                 case 3:
@@ -88,25 +100,33 @@ void *SaopWorkerThread(void *arg)
                 if (started != 0) {
                     if (comp->channel->releaseMsg(comp->channel, msg) != 0)
                         CDispatcher_SendError2Router(comp->cdispatcher,
-                                                     s_081562b0);
+                                                     "SaopWorkerThread(): AMX_ReleaseMsgBuffer for AMX_CTRL_MSG_START "
+                                                         "failed");
                 } else {
                     if (chain == 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08156110);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "SaopWorkerThread(): invalid saop_core_handle found -> message dropped.");
                         if (comp->channel->releaseMsg(comp->channel, msg) != 0)
                             CDispatcher_SendError2Router(comp->cdispatcher,
-                                                         s_081562b0);
+                                                         "SaopWorkerThread(): AMX_ReleaseMsgBuffer for "
+                                                             "AMX_CTRL_MSG_START failed");
                     } else {
                         r = SaopChain_ProcessPackage(chain, type, msg, size);
                         if (r != 0) {
                             if (r == 4)
                                 CDispatcher_SendInfo2Router(comp->cdispatcher,
-                                                            s_081562f8);
+                                                            "WARNING SaopWorkerThread(): "
+                                                                "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_START) "
+                                                                "did not work accurate.\n");
                             else {
                                 CDispatcher_SendError2Router(comp->cdispatcher,
-                                                             s_08156360);
+                                                             "SaopWorkerThread(): "
+                                                                 "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_START) "
+                                                                 "failed -> message dropped.");
                                 if (comp->channel->releaseMsg(comp->channel, msg) != 0)
                                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                                 s_081563c4);
+                                                                 "SaopWorkerThread(): AMX_ReleaseMsgBuffer for "
+                                                                     "AMX_CTRL_MSG_START failed.");
                             }
                         }
                         started = 1;
@@ -115,22 +135,29 @@ void *SaopWorkerThread(void *arg)
                 break;
                 case 4:
                 if (chain == 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08156110);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "SaopWorkerThread(): invalid saop_core_handle found -> message dropped.");
                     if (comp->channel->releaseMsg(comp->channel, msg) != 0)
                         CDispatcher_SendError2Router(comp->cdispatcher,
-                                                     s_0815640c);
+                                                     "SaopWorkerThread(): AMX_ReleaseMsgBuffer for AMX_CTRL_MSG_ABORT "
+                                                         "failed");
                 } else {
                     r = SaopChain_ProcessPackage(chain, type, msg, size);
                     if (r != 0) {
                         if (r == 4)
                             CDispatcher_SendInfo2Router(comp->cdispatcher,
-                                                        s_08156454);
+                                                        "WARNING SaopWorkerThread(): "
+                                                            "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_ABORT) did "
+                                                            "not work accurate.\n");
                         else {
                             CDispatcher_SendError2Router(comp->cdispatcher,
-                                                         s_081564bc);
+                                                         "SaopWorkerThread(): "
+                                                             "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_ABORT) "
+                                                             "failed -> message dropped.");
                             if (comp->channel->releaseMsg(comp->channel, msg) != 0)
                                 CDispatcher_SendError2Router(comp->cdispatcher,
-                                                             s_08156520);
+                                                             "SaopWorkerThread(): AMX_ReleaseMsgBuffer for "
+                                                                 "AMX_CTRL_MSG_ABORT failed.");
                         }
                     }
                     started = 0;
@@ -140,25 +167,33 @@ void *SaopWorkerThread(void *arg)
                 if (started != 1) {
                     if (comp->channel->releaseMsg(comp->channel, msg) != 0)
                         CDispatcher_SendError2Router(comp->cdispatcher,
-                                                     s_08156568);
+                                                     "SaopWorkerThread(): AMX_ReleaseMsgBuffer for AMX_CTRL_MSG_END "
+                                                         "failed.");
                 } else {
                     if (chain == 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08156110);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "SaopWorkerThread(): invalid saop_core_handle found -> message dropped.");
                         if (comp->channel->releaseMsg(comp->channel, msg) != 0)
                             CDispatcher_SendError2Router(comp->cdispatcher,
-                                                         s_081565b0);
+                                                         "SaopWorkerThread(): AMX_ReleaseMsgBuffer for "
+                                                             "AMX_CTRL_MSG_END failed");
                     } else {
                         r = SaopChain_ProcessPackage(chain, type, msg, size);
                         if (r != 0) {
                             if (r == 4)
                                 CDispatcher_SendInfo2Router(comp->cdispatcher,
-                                                            s_081565f8);
+                                                            "WARNING SaopWorkerThread(): "
+                                                                "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_END) did "
+                                                                "not work accurate.\n");
                             else {
                                 CDispatcher_SendError2Router(comp->cdispatcher,
-                                                             s_08156660);
+                                                             "SaopWorkerThread(): "
+                                                                 "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_END) "
+                                                                 "failed -> message dropped.");
                                 if (comp->channel->releaseMsg(comp->channel, msg) != 0)
                                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                                 s_08156568);
+                                                                 "SaopWorkerThread(): AMX_ReleaseMsgBuffer for "
+                                                                     "AMX_CTRL_MSG_END failed.");
                             }
                         }
                         started = 0;
@@ -170,43 +205,50 @@ void *SaopWorkerThread(void *arg)
                 started = 0;
                 if (SaopCore_Shutdown(comp->core) != 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_081566c4);
+                                                 "SaopWorkerThread(): saopCoreManagerReset failed.\n");
                 if (StarRec_PAL_SemaSignal(comp->resetSema) != 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_081566f8);
+                                                 "SaopWorkerThread(): StarRec_PAL_SemaSignal failed.\n");
                 if (comp->channel->releaseMsg(comp->channel, msg) != 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_0815672c);
+                                                 "SaopWorkerThread(): AMX_ReleaseMsgBuffer for AMX_CTRL_MSG_RESET "
+                                                     "failed.");
                 break;
                 case 9:
                 if (started != 1)
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08156774);
+                    CDispatcher_SendError2Router(comp->cdispatcher, "SaopWorkerThread(): no audio processing started.");
                 else if (chain == 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_08155f1c);
+                                                 "SaopWorkerThread(): invalid saop_core_handle found.");
                 else if (SaopChain_ProcessPackage(chain, type, msg, size) != 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_081567a8);
+                                                 "SaopWorkerThread(): "
+                                                     "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_PAUSE_START) "
+                                                     "failed.");
                 if (comp->channel->releaseMsg(comp->channel, msg) != 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_08156800);
+                                                 "SaopWorkerThread(): AMX_ReleaseMsgBuffer for "
+                                                     "AMX_CTRL_MSG_PAUSE_START failed");
                 break;
                 case 10:
                 if (started != 1)
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08156774);
+                    CDispatcher_SendError2Router(comp->cdispatcher, "SaopWorkerThread(): no audio processing started.");
                 else if (chain == 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_08155f1c);
+                                                 "SaopWorkerThread(): invalid saop_core_handle found.");
                 else if (SaopChain_ProcessPackage(chain, type, msg, size) != 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_08156850);
+                                                 "SaopWorkerThread(): "
+                                                     "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_PAUSE_END) failed.");
                 if (comp->channel->releaseMsg(comp->channel, msg) != 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
-                                                 s_081568a4);
+                                                 "SaopWorkerThread(): AMX_ReleaseMsgBuffer for AMX_CTRL_MSG_PAUSE_END "
+                                                     "failed");
                 break;
                 default:
                 if (comp->channel->releaseMsg(comp->channel, msg) != 0)
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_081568f0);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "SaopWorkerThread(): AMX_ReleaseMsgBuffer for AMX_CTRL_MSG_SHUTDOWN failed.");
                 break;
                 }
             }

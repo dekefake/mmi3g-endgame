@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saop.h"
 
-extern char s_08156a44[], s_08156a58[];
-
 int SaopCore_PrepareModeSwitch(struct SaopCore *core, const char *mode, struct SaopAmxChannel *channel)
 {
     int ret = 0;
@@ -24,7 +22,7 @@ int SaopCore_PrepareModeSwitch(struct SaopCore *core, const char *mode, struct S
         if (dynstring_init(&section) != 0)
             ret = 7;
         else {
-            if (dynstring_append(section, s_08156a58, s_08156a44, core->instId, mode) != 0)
+            if (dynstring_append(section, "%s_%d_%s", "SAOP", core->instId, mode) != 0)
                 ret = 7;
             else {
                 if (core->current == 0)

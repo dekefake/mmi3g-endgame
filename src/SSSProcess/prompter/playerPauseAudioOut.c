@@ -3,8 +3,6 @@
 
 int playerPauseAudioOut(struct PromptInst *inst, int pause) __asm__("FUN_08061e94");
 
-extern char s_08131cb4[], s_08131cf4[], s_08131d34[], s_08131d78[];
-
 int playerPauseAudioOut(struct PromptInst *inst, int pause)
 {
     int kind = 10;
@@ -14,17 +12,21 @@ int playerPauseAudioOut(struct PromptInst *inst, int pause)
 
     if (inst != 0 && inst->cdispatcher != 0) {
         if (playerPlayerDecoderInit(&dec, inst) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08131cb4);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerPauseAudioOut(), playerPlayerDecoderInit() failed");
             ret = 4;
         } else {
             if (pause == 1)
                 kind = 9;
             if (playerGetAmxBuffer2Play(&io, dec, kind) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08131cf4);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerPauseAudioOut(), playerGetAmxBuffer2Play() failed");
             } else if (playerSendAmxBuffer2Play(&io, dec) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08131d34);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerPauseAudioOut(), playerSendAmxBuffer2Play() failed");
                 if (playerReleaseAmxBuffer(&io, dec) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08131d78);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerPauseAudioOut(), playerReleaseAmxBuffer() failed");
                 }
             }
             ret = playerPlayerDecoderDeInit(&dec);

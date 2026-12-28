@@ -17,8 +17,6 @@ int GCFStruct_AppendListFV(void *list, void *ent);
 int GCFStruct_AppendFV(void *resp, void *list);
 int GCFStruct_FreeFV(void *fv);
 
-extern const char str_version_fmt[] __asm__("s_0811c2bc");
-
 int GDM_AppendVersionList(void *resp, const char *name, struct GdmVersionEntry **list, unsigned int n)
     __asm__("FUN_080514ec");
 
@@ -44,7 +42,7 @@ int GDM_AppendVersionList(void *resp, const char *name, struct GdmVersionEntry *
                     if (list[i]->name == 0 || GCFStruct_AppendStringListFV(ent, list[i]->name) != 0
                         || (list[i]->version != 0 ? GCFStruct_AppendStringListFV(ent, list[i]->version) != 0
                             : (dynstring_reset(ds) != 0
-                               || dynstring_append(ds, str_version_fmt, list[i]->v[0], list[i]->v[1], list[i]->v[2]) != 0
+                               || dynstring_append(ds, "%d.%d.%d", list[i]->v[0], list[i]->v[1], list[i]->v[2]) != 0
                                || GCFStruct_AppendStringListFV(ent, ds->str) != 0))) {
                         ret = 4;
                         GCFStruct_FreeFV(ent);

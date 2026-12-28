@@ -5,8 +5,6 @@ int Spellm_TwoListMatch_Deinit(void *handle) __asm__("FUN_080d97a8");
 int Spellm_Deinit(void *handle) __asm__("FUN_080d4924");
 int MatcherCloseMultiList(struct SPMMatcher *matcher) __asm__("FUN_08080acc");
 
-extern char s_0814a44c[], s_0814a488[];
-
 int MatcherCloseMultiList(struct SPMMatcher *matcher)
 {
     int i;
@@ -28,7 +26,7 @@ int MatcherCloseMultiList(struct SPMMatcher *matcher)
         if (matcher->multiList->twoListMatch != 0) {
             if (Spellm_TwoListMatch_Deinit(matcher->multiList->twoListMatch) != 0) {
                 CDispatcher_SendError2Router(matcher->cdispatcher,
-                                             s_0814a44c);
+                                             "MatcherCloseMultiList: Spellm_TwoListMatch_Deinit() failed.");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 6;
@@ -36,7 +34,7 @@ int MatcherCloseMultiList(struct SPMMatcher *matcher)
         }
         if (matcher->multiList->spellm != 0) {
             if (Spellm_Deinit(matcher->multiList->spellm) != 0) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a488);
+                CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherCloseMultiList: Spellm_Deinit() failed.");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 6;

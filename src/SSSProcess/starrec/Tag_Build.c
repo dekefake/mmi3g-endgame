@@ -10,9 +10,9 @@
         call; \
         if ((chart)->error != 0) \
             return 0; \
-    } while (chart_once)
+    } while (tag_once)
 
-extern int chart_once __asm__("d_0817fe68");
+extern int tag_once;
 
 struct Rule {
     int f0;

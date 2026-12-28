@@ -3,9 +3,6 @@
 
 int SPM_GetVersionCB(void *data, struct GCFStruct *msg) __asm__("FUN_08074088");
 
-extern char s_08144b5c[], s_08146888[], s_0814689c[], s_081468b0[], s_081468c4[], s_0814690c[], s_0814694c[],
-    s_08146984[], s_081469b8[], s_081469f4[], s_08146a24[], s_08146a54[];
-
 static inline int BuildAndSendGetVersResp(void *cdispatcher, unsigned status, struct GCFStruct *msg)
 {
     int ret = 1;
@@ -19,7 +16,7 @@ static inline int BuildAndSendGetVersResp(void *cdispatcher, unsigned status, st
     if (cdispatcher == 0) {
         ret = 0;
     } else if (msg == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_08146a24);
+        CDispatcher_SendError2Router(cdispatcher, "BuildAndSendGetVersResp: invalid parameter msg");
         ret = 0;
     } else if (GCFStruct_Init(&gcf) != 0) {
         ret = 0;
@@ -36,7 +33,7 @@ static inline int BuildAndSendGetVersResp(void *cdispatcher, unsigned status, st
         ret = 0;
     }
     if (ret == 1) {
-        if (GCFStruct_InitListFV(&list, s_0814689c) != 0) {
+        if (GCFStruct_InitListFV(&list, "need_version_list") != 0) {
             ret = 0;
             GCFStruct_FreeFV(list);
             list = 0;
@@ -61,7 +58,7 @@ static inline int BuildAndSendGetVersResp(void *cdispatcher, unsigned status, st
     if (ret == 1) {
         entry = 0;
         list = 0;
-        if (GCFStruct_InitListFV(&list, s_08146888) != 0) {
+        if (GCFStruct_InitListFV(&list, "def_version_list") != 0) {
             ret = 0;
             GCFStruct_FreeFV(list);
             list = 0;
@@ -85,20 +82,20 @@ static inline int BuildAndSendGetVersResp(void *cdispatcher, unsigned status, st
     }
     if (ret == 1) {
         list = 0;
-        if (GCFStruct_InitFV(&list, s_081468b0) != 0) {
+        if (GCFStruct_InitFV(&list, "getversion_error") != 0) {
             ret = 0;
             GCFStruct_FreeFV(list);
         } else {
             switch (status) {
             case 1:
-                if (GCFStruct_SetFV_Value(list, 1, s_08146a54) != 0) {
+                if (GCFStruct_SetFV_Value(list, 1, "SSS_OK") != 0) {
                     ret = 0;
                     GCFStruct_FreeFV(list);
                 }
                 break;
             case 2:
             case 6:
-                if (GCFStruct_SetFV_Value(list, 1, s_081468c4) != 0) {
+                if (GCFStruct_SetFV_Value(list, 1, "SSS_ERROR") != 0) {
                     ret = 0;
                     GCFStruct_FreeFV(list);
                 }
@@ -142,20 +139,20 @@ int SPM_GetVersionCB(void *data, struct GCFStruct *msg)
     } else if (SPMCheck_GetState(spm->matcher) == 2) {
         status = 2;
     } else if ((threadMsg = SPMMsg_Create(9)) == 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_0814690c);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionCB(): ***ERROR*** create msg for thread failed");
         status = 6;
     } else if (SPMInitResponse(&resp, msg) != 1) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_0814694c);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionCB: SPMMatchInitRespGCFStruct() failed");
         status = 6;
-    } else if (SPMMsgAddGCFParam(threadMsg, s_08144b5c, resp) != 1) {
+    } else if (SPMMsgAddGCFParam(threadMsg, "result_GCFStruct", resp) != 1) {
         SPMFreeResponse(&resp);
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146984);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionCB: SPMMsgAddGCFStructParam() failed");
         status = 6;
     } else if (MsgQueue_SendMsg(SPMMatch_GetQueue(spm->matcher), threadMsg, 0) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_081469b8);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionCB: could not send msg to the match thread");
         status = 6;
     } else if (StarRec_PAL_SemaWait(SPMMatch_GetDoneSema(spm->matcher)) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_081469f4);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionCB: StarRec_PAL_SemaWait() failed");
         status = 6;
         ret = 1;
     }

@@ -28,7 +28,6 @@ int StarRec_BStrEndOfBlock(void *bs, int *end);
 int StarRec_BStrClose(void **bs);
 int StarRec_BStrGetIntArrayInfo(void *bs, int *count, int *width, int *type);
 int StarRec_BStrReadInt8Array(void *bs, char *buf);
-extern char s_08171f04[];
 int RecogFile_Create(struct RecogFile **file) __asm__("FUN_080f2370");
 int RecogFile_Close(struct RecogFile **file) __asm__("FUN_080f2484");
 int RecogFile_OpenPart(struct RecogFile *file, const char *name) __asm__("FUN_080f23b4");

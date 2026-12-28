@@ -120,8 +120,6 @@ struct ResultNode {
 
 #define STATE(handle) ((struct DsrState *)DSR_handles[handle])
 
-extern char s_08160af8[], s_08160b30[], s_08160178[], s_081604c0[], s_08160b68[], s_08160b80[], s_08160b5c[], s_08160b64[];
-
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 int StarRec_PAL_sprintf(char *dest, const char *format, ...);
 int atoi(const char *s);
@@ -177,7 +175,7 @@ int DsrF_GetResult(unsigned int handle, unsigned short index, struct ResultNode 
     timing = STATE(handle)->timing;
     srec = DSR_handles[handle]->srec;
     if (result == 0) {
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160af8);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: no valid DSRT_PARSER_RESULT_STRUCT_EX pointer");
         DsrParam_MutexSignal(DSR_handles[handle]->mutex);
         return 21;
     }
@@ -211,7 +209,7 @@ int DsrF_GetResult(unsigned int handle, unsigned short index, struct ResultNode 
     } else if (STATE(handle)->testMode != 0) {
         n = count = STATE(handle)->ntestWords;
         if (DSR_handles[handle]->config->parserMode != 0) {
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160b30);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "invalid combination of parser test modes");
             DsrParam_MutexSignal(DSR_handles[handle]->mutex);
             return 21;
         }
@@ -241,7 +239,7 @@ int DsrF_GetResult(unsigned int handle, unsigned short index, struct ResultNode 
     wordConfidences = internStarRec_PAL_calloc(n, 4);
     wordScores = internStarRec_PAL_calloc(n, 4);
     if (wordNames == 0 || wordIds == 0 || wordSpans == 0 || wordConfidences == 0 || wordScores == 0) {
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160178);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not enough memory available");
         internStarRec_PAL_free(wordNames);
         internStarRec_PAL_free(wordIds);
         internStarRec_PAL_free(wordSpans);
@@ -377,9 +375,9 @@ int DsrF_GetResult(unsigned int handle, unsigned short index, struct ResultNode 
             *q = 0;
             word = Srec_FindWord(srec, p);
             if (word == -1 || word >= nwords) {
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081604c0);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: ");
                 StarRec_PAL_strcat(DSR_handles[handle]->message, p);
-                StarRec_PAL_strcat(DSR_handles[handle]->message, s_08160b68);
+                StarRec_PAL_strcat(DSR_handles[handle]->message, " not found for parsing");
                 internStarRec_PAL_free(wordNames);
                 internStarRec_PAL_free(wordIds);
                 internStarRec_PAL_free(wordSpans);
@@ -402,8 +400,8 @@ int DsrF_GetResult(unsigned int handle, unsigned short index, struct ResultNode 
                     p++;
                 end = *p;
                 if (end != '}') {
-                    StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081604c0);
-                    StarRec_PAL_strcat(DSR_handles[handle]->message, s_08160b80);
+                    StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: ");
+                    StarRec_PAL_strcat(DSR_handles[handle]->message, "confidence contains illegal character(s)");
                     internStarRec_PAL_free(wordNames);
                     internStarRec_PAL_free(wordConfidences);
                     internStarRec_PAL_free(wordScores);
@@ -430,17 +428,17 @@ int DsrF_GetResult(unsigned int handle, unsigned short index, struct ResultNode 
             int n = search->net->count;
             int total = rules->count;
 
-            if (n > 1 && StarRec_PAL_strcmp(rules->text + rules->offsets[total - n + 2], s_08160b5c) == 0)
+            if (n > 1 && StarRec_PAL_strcmp(rules->text + rules->offsets[total - n + 2], "%invoc") == 0)
                 ((struct DsrSearch *)DSR_handles[handle]->search)->info->invoked = 1;
             ((struct DsrSearch *)DSR_handles[handle]->search)->info->mode = DSR_handles[handle]->config->f2188;
             ret = DsrResult_Build(DSR_handles[handle]->search, count, wordNames, wordIds, wordSpans, wordConfidences,
                                   &nodes, index);
         }
-        StarRec_PAL_sprintf(timing->text, s_08160b64, score);
+        StarRec_PAL_sprintf(timing->text, "%d", score);
     }
     if (index == 0) {
         for (i = 0; i < count; i++)
-            StarRec_PAL_sprintf(timing->text + timing->step * (i + 2) + 8, s_08160b64, wordScores[i]);
+            StarRec_PAL_sprintf(timing->text + timing->step * (i + 2) + 8, "%d", wordScores[i]);
     }
     internStarRec_PAL_free(wordNames);
     internStarRec_PAL_free(wordSpans);

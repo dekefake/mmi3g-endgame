@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_0816512c[];
-
 int SttsConfig_GetSpeed(struct SttsConfig *config, int *value, int min, int max, int def)
 {
     int ret = 0;
@@ -10,7 +8,7 @@ int SttsConfig_GetSpeed(struct SttsConfig *config, int *value, int min, int max,
     if (config == 0 || value == 0)
         ret = 1;
     else
-        ConfigMgr_GetValueIntegerElemDef(config->mgr, config->voice->name, s_0816512c, 0, min, max, def, value);
+        ConfigMgr_GetValueIntegerElemDef(config->mgr, config->voice->name, "Speed", 0, min, max, def, value);
     return ret;
 }
 

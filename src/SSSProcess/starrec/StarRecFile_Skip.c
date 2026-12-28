@@ -11,7 +11,7 @@ struct StarRecFile {
     int size;
 };
 
-extern struct StarRecFile *StarRecFile_slots[] __asm__("d_081809c8");
+extern struct StarRecFile *StarRecFile_slots[];
 
 int read_ni1(int slot, void *data, int count);
 int skip_ni1(int slot, int count);

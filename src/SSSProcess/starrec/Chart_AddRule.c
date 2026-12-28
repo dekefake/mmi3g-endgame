@@ -18,7 +18,7 @@ struct RuleEntry {
     int score;
 };
 
-extern int chartRetry __asm__("d_0817fe64");
+int chartRule_once = 0;
 
 void Chart_Insert(struct Chart *chart, int rest, struct RuleEntry *entry, int from, int to) __asm__("FUN_081131f8");
 void Chart_AddRule(struct Chart *chart, int from, int to, struct RuleSymbols *rule, unsigned int *symbol,
@@ -46,7 +46,7 @@ void Chart_AddRule(struct Chart *chart, int from, int to, struct RuleSymbols *ru
         entry = (struct RuleEntry *)Chart_AddEntry(chart, from, to);
         if (chart->error != 0)
             return;
-    } while (chartRetry);
+    } while (chartRule_once);
     entry->symbol = symbol;
     entry->score = score;
     entry->rule = rule;

@@ -40,10 +40,6 @@ void SSDsr_EventCallback(int handle, int type, struct DsrFrame *frame, struct SS
 int SSDsr_RecogFromFile(const char *rules, int max_results, int init_timeout, int max_timeout, int fin_timeout,
     const char *name, struct SSDsr *dsr) __asm__("FUN_080ea6c0");
 
-extern char s_081682f8[], s_08168324[], s_08168338[], s_081683a8[], s_081683fc[], s_08169af8[], s_08169b28[];
-extern char s_08169b4c[], s_08169b7c[], s_08169ba4[], s_08169bc4[], s_08169bc8[], s_08169bd0[], s_08169bd8[];
-extern char s_08169be0[], s_08169be8[], s_08169c0c[], s_08169c28[], s_08169c54[], s_08169c78[];
-
 static inline int SSDsr_OpenWaveFile(struct SSDsr *dsr, const char *path, void **file)
 {
     struct WaveHeader *header;
@@ -52,7 +48,7 @@ static inline int SSDsr_OpenWaveFile(struct SSDsr *dsr, const char *path, void *
         return 0;
     if (path == 0)
         return 0;
-    *file = StarRec_PAL_fopen(path, s_08169bc4);
+    *file = StarRec_PAL_fopen(path, "crb");
     if (*file == 0) {
         StarRec_PAL_remove(path);
         return 0;
@@ -85,7 +81,7 @@ static inline int SSDsr_OpenWaveFile(struct SSDsr *dsr, const char *path, void *
             header->dataSize = ((unsigned int)header->dataSize << 24) | (b1 << 8) | (c1 >> 8) | ((unsigned int)header->dataSize >> 24);
         }
     }
-    if (StarRec_PAL_strncmp(header->riff, s_08169bc8, 4) != 0) {
+    if (StarRec_PAL_strncmp(header->riff, "RIFF", 4) != 0) {
         if (header != 0)
             internStarRec_PAL_free(header);
         StarRec_PAL_fclose(*file);
@@ -99,14 +95,14 @@ static inline int SSDsr_OpenWaveFile(struct SSDsr *dsr, const char *path, void *
         *file = 0;
         return 0;
     }
-    if (StarRec_PAL_strncmp(header->wave, s_08169bd0, 4) != 0) {
+    if (StarRec_PAL_strncmp(header->wave, "WAVE", 4) != 0) {
         if (header != 0)
             internStarRec_PAL_free(header);
         StarRec_PAL_fclose(*file);
         *file = 0;
         return 0;
     }
-    if (StarRec_PAL_strncmp(header->fmt, s_08169bd8, 4) != 0) {
+    if (StarRec_PAL_strncmp(header->fmt, "fmt ", 4) != 0) {
         if (header != 0)
             internStarRec_PAL_free(header);
         StarRec_PAL_fclose(*file);
@@ -162,7 +158,7 @@ static inline int SSDsr_OpenWaveFile(struct SSDsr *dsr, const char *path, void *
         *file = 0;
         return 0;
     }
-    if (StarRec_PAL_strncmp(header->data, s_08169be0, 4) != 0) {
+    if (StarRec_PAL_strncmp(header->data, "data", 4) != 0) {
         if (header != 0)
             internStarRec_PAL_free(header);
         StarRec_PAL_fclose(*file);
@@ -213,56 +209,56 @@ int SSDsr_RecogFromFile(const char *rules, int max_results, int init_timeout, in
     if (rules != 0) {
         if (DsrF_SetParam(dsr->handle, 0x105, rules) != 0) {
             StarRec_PAL_MutexSignal(dsr->audioLock);
-            if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_08169b4c);
+            if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
             return 3;
         }
     }
     if (DsrF_SetParam(dsr->handle, 0x107, init_timeout) != 0) {
         StarRec_PAL_MutexSignal(dsr->audioLock);
-        if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_08169b4c);
+        if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
         return 3;
     }
     if (DsrF_SetParam(dsr->handle, 0x10b, fin_timeout) != 0) {
         StarRec_PAL_MutexSignal(dsr->audioLock);
-        if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_08169b4c);
+        if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
         return 3;
     }
     if (DsrF_SetParam(dsr->handle, 0x108, max_timeout) != 0) {
         StarRec_PAL_MutexSignal(dsr->audioLock);
-        if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_08169b4c);
+        if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
         return 3;
     }
     if (name == 0) {
         StarRec_PAL_MutexSignal(dsr->audioLock);
-        if (SSDsr_SetErrorMsg(dsr, s_08169af8, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_08169b4c);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Passed parameter from_file isn't valid.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
         return 3;
     }
     if (StarRec_PAL_strlen(name) == 0) {
         StarRec_PAL_MutexSignal(dsr->audioLock);
-        if (SSDsr_SetErrorMsg(dsr, s_08169b28, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_08169b4c);
+        if (SSDsr_SetErrorMsg(dsr, "Error: No filename for from_file.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
         return 3;
     }
     if (StarRec_PAL_strcmp(name, (const char *)dsr->f128[2]) != 0) {
-        if (FileExtension_Check(name, s_081682f8) == 1) {
+        if (FileExtension_Check(name, ".VQV") == 1) {
             isVqvFile = 1;
         } else {
-            if ((err = SS_GetFilePath(dsr->router, s_08168324, name, &path)) != 1) {
+            if ((err = SS_GetFilePath(dsr->router, "recogfile_dirname", name, &path)) != 1) {
                 StarRec_PAL_MutexSignal(dsr->audioLock);
-                if (SSDsr_SetErrorMsg(dsr, s_08168338, name) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_08169b4c);
+                if (SSDsr_SetErrorMsg(dsr, "Error: Unable to get full filepath for ", name) != 1)
+                    CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
                 SS_FreePath(path);
                 return 3;
             }
             if (path == 0) {
                 StarRec_PAL_MutexSignal(dsr->audioLock);
-                if (SSDsr_SetErrorMsg(dsr, s_08169b7c, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_08169b4c);
+                if (SSDsr_SetErrorMsg(dsr, "Error: Can't get from_file filepath.", 0) != 1)
+                    CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
                 SS_FreePath(path);
                 return 3;
             }
@@ -275,8 +271,8 @@ int SSDsr_RecogFromFile(const char *rules, int max_results, int init_timeout, in
         if (RecogFile_OpenRead(&vqvFile, name, dsr->router) != 1) {
             StarRec_PAL_MutexSignal(dsr->audioLock);
             StarRec_PAL_MutexSignal(dsr->fileLock);
-            if (SSDsr_SetErrorMsg(dsr, s_08169ba4, name) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_081683a8);
+            if (SSDsr_SetErrorMsg(dsr, "Error: Unable to open VQV file ", name) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
             return 3;
         }
     } else if (vqv == 0) {
@@ -284,16 +280,16 @@ int SSDsr_RecogFromFile(const char *rules, int max_results, int init_timeout, in
             if (SSDsr_OpenWaveFile(dsr, path, &file) != 1) {
                 StarRec_PAL_MutexSignal(dsr->audioLock);
                 StarRec_PAL_MutexSignal(dsr->fileLock);
-                if (SSDsr_SetErrorMsg(dsr, s_08169be8, path) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_08169c28);
+                if (SSDsr_SetErrorMsg(dsr, "Error: Can't open the wave file ", path) != 1)
+                    CDispatcher_SendError2Router(dsr->router, "RecogFromFile: SSDsr_SetErrorMsg() failed");
                 SS_FreePath(path);
                 return 3;
             }
         } else {
             StarRec_PAL_MutexSignal(dsr->audioLock);
             StarRec_PAL_MutexSignal(dsr->fileLock);
-            if (SSDsr_SetErrorMsg(dsr, s_08169c0c, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_08169c28);
+            if (SSDsr_SetErrorMsg(dsr, "Error: No valid filepath.", 0) != 1)
+                CDispatcher_SendError2Router(dsr->router, "RecogFromFile: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
             return 3;
         }
@@ -304,16 +300,16 @@ int SSDsr_RecogFromFile(const char *rules, int max_results, int init_timeout, in
             if ((err = DsrF_SetParam(dsr->handle, 0x7531, 1)) != 0) {
                 StarRec_PAL_MutexSignal(dsr->audioLock);
                 StarRec_PAL_MutexSignal(dsr->fileLock);
-                if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_081683a8);
+                if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                    CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                 return 3;
             }
             dsr->f200[1] = 1;
         } else {
             StarRec_PAL_MutexSignal(dsr->audioLock);
             StarRec_PAL_MutexSignal(dsr->fileLock);
-            if (SSDsr_SetErrorMsg(dsr, s_08169c54, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_081683a8);
+            if (SSDsr_SetErrorMsg(dsr, "Error: Processing VQV already set", 0) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
             return 3;
         }
     }
@@ -325,8 +321,8 @@ int SSDsr_RecogFromFile(const char *rules, int max_results, int init_timeout, in
             StarRec_PAL_fclose(file);
             file = 0;
         }
-        if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_08169b4c);
+        if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
         if ((vqv == 1) & (dsr->f200[1] == 1)) {
             DsrF_SetParam(dsr->handle, 0x7531, 0);
             dsr->f200[1] = 0;
@@ -344,8 +340,8 @@ int SSDsr_RecogFromFile(const char *rules, int max_results, int init_timeout, in
             StarRec_PAL_fclose(file);
             file = 0;
         }
-        if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_08169c28);
+        if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+            CDispatcher_SendError2Router(dsr->router, "RecogFromFile: SSDsr_SetErrorMsg() failed");
         if ((vqv == 1) & (dsr->f200[1] == 1)) {
             DsrF_SetParam(dsr->handle, 0x7531, 0);
             dsr->f200[1] = 0;
@@ -362,8 +358,8 @@ int SSDsr_RecogFromFile(const char *rules, int max_results, int init_timeout, in
             StarRec_PAL_fclose(file);
             file = 0;
         }
-        if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_08169c28);
+        if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+            CDispatcher_SendError2Router(dsr->router, "RecogFromFile: SSDsr_SetErrorMsg() failed");
         if ((vqv == 1) & (dsr->f200[1] == 1)) {
             DsrF_SetParam(dsr->handle, 0x7531, 0);
             dsr->f200[1] = 0;
@@ -383,8 +379,8 @@ int SSDsr_RecogFromFile(const char *rules, int max_results, int init_timeout, in
         }
         StarRec_PAL_MutexSignal(dsr->fileLock);
         if (SSDsr_AbortRecog(dsr) != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_08169c78, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_08169c28);
+            if (SSDsr_SetErrorMsg(dsr, "Error: SSDsr_GetRecogResult() failed", 0) != 1)
+                CDispatcher_SendError2Router(dsr->router, "RecogFromFile: SSDsr_SetErrorMsg() failed");
         }
         StarRec_PAL_MutexSignal(dsr->audioLock);
         if ((vqv == 1) & (dsr->f200[1] == 1)) {

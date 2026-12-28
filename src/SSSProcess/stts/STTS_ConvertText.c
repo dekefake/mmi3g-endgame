@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_0816522c[], s_08165244[], s_0816524c[], s_08165254[], s_08165260[], s_081652a0[], s_081652a8[];
-extern char s_081652b0[], s_081652b8[], s_081652c0[];
-
 enum TagKind { TAG_NONE, TAG_STARREC_PHO, TAG_PHONEME, TAG_BREAK };
 
 int dynstring_append(struct DynString *s, const char *fmt, ...);
@@ -20,11 +17,11 @@ static inline int Tag_GetKind(const char *text, int size, enum TagKind *kind)
         ret = 1;
     else if (size == 0)
         ret = 1;
-    else if (StarRec_PAL_strncmp(text, s_08165260, size) == 0)
+    else if (StarRec_PAL_strncmp(text, "StarRec_Pho", size) == 0)
         *kind = TAG_STARREC_PHO;
-    else if (StarRec_PAL_strncmp(text, s_0816524c, size) == 0)
+    else if (StarRec_PAL_strncmp(text, "phoneme", size) == 0)
         *kind = TAG_PHONEME;
-    else if (StarRec_PAL_strncmp(text, s_08165254, size) == 0)
+    else if (StarRec_PAL_strncmp(text, "break", size) == 0)
         *kind = TAG_BREAK;
     else
         *kind = TAG_NONE;
@@ -42,8 +39,8 @@ static inline void Text_HideTags(const char *text, char *out)
             if (c == '<') {
                 pos = text;
                 Tag_SkipSpace(&pos);
-                if (Tag_Match(s_081652a0, &pos) == 0 || Tag_Match(s_081652a8, &pos) == 0
-                    || Tag_Match(s_081652b0, &pos) == 0 || Tag_Match(s_081652b8, &pos) == 0)
+                if (Tag_Match("genfile", &pos) == 0 || Tag_Match("play", &pos) == 0
+                    || Tag_Match("usesig", &pos) == 0 || Tag_Match("svox:", &pos) == 0)
                     c = '(';
             }
             *out++ = c;
@@ -80,7 +77,7 @@ int STTS_ConvertText(struct Stts *stts, const char *text, struct DynString *out)
             value = internStarRec_PAL_malloc(len);
             alphabet = internStarRec_PAL_malloc(len);
             while (*pos != 0 && ret == 0) {
-                found = StarRec_PAL_strstr(pos, s_08165244);
+                found = StarRec_PAL_strstr(pos, "<");
                 if (found != 0) {
                     if (pos != found && dynstring_nappend(out, pos, found - pos) != 0)
                         ret = 1;
@@ -94,7 +91,7 @@ int STTS_ConvertText(struct Stts *stts, const char *text, struct DynString *out)
                                 body = internStarRec_PAL_calloc(1, len);
                                 if (body == 0) {
                                     ret = 1;
-                                } else if (Tag_ReadElement(s_08165260, s_0816522c, value, body, &pos) == 0) {
+                                } else if (Tag_ReadElement("StarRec_Pho", "sampa", value, body, &pos) == 0) {
                                     if (stts->f556[0] > 0 && *value != 0) {
                                         escaped = internStarRec_PAL_malloc(len);
                                         Text_Escape(value, escaped, (struct EscapeMap *)stts->f556);
@@ -111,7 +108,7 @@ int STTS_ConvertText(struct Stts *stts, const char *text, struct DynString *out)
                                         ret = 2;
                                         break;
                                     }
-                                } else if (dynstring_nappend(out, s_08165244, 1) != 0) {
+                                } else if (dynstring_nappend(out, "<", 1) != 0) {
                                     ret = 1;
                                 }
                                 if (escaped != 0) {
@@ -142,7 +139,7 @@ int STTS_ConvertText(struct Stts *stts, const char *text, struct DynString *out)
                                         ret = 2;
                                         break;
                                     }
-                                } else if (dynstring_nappend(out, s_08165244, 1) != 0) {
+                                } else if (dynstring_nappend(out, "<", 1) != 0) {
                                     ret = 1;
                                 }
                                 if (escaped != 0) {
@@ -153,14 +150,14 @@ int STTS_ConvertText(struct Stts *stts, const char *text, struct DynString *out)
                                 continue;
                             case TAG_BREAK:
                                 if (Tag_ReadBreak(alphabet, value, &pos) == 0) {
-                                    if (dynstring_append(out, s_081652c0, value) != 0)
+                                    if (dynstring_append(out, "<break time=\"%s\"/>", value) != 0)
                                         ret = 1;
                                     continue;
                                 }
                                 break;
                             }
                         }
-                        if (dynstring_nappend(out, s_08165244, 1) != 0)
+                        if (dynstring_nappend(out, "<", 1) != 0)
                             ret = 1;
                     }
                 } else {

@@ -12,40 +12,38 @@ struct GCFMessage {
 
 int SPMAddError(struct GCFMessage *msg, unsigned status) __asm__("FUN_0807d2a4");
 
-extern char s_08149910[], s_0814991c[], s_08149924[], s_08149930[], s_0814993c[], s_08149954[], s_08149970[];
-
 int SPMAddError(struct GCFMessage *msg, unsigned status)
 {
     int ret = 1;
 
     if (msg == 0) {
         ret = 0;
-    } else if (GCFStruct_InitFV(&msg->body, s_08149910) != 0) {
+    } else if (GCFStruct_InitFV(&msg->body, "spm_error") != 0) {
         ret = 0;
     } else {
         switch (status) {
         case 1:
-            if (GCFStruct_SetFV_Value(msg->body, 1, s_0814991c) != 0)
+            if (GCFStruct_SetFV_Value(msg->body, 1, "SPM_OK") != 0)
                 ret = 0;
             break;
         case 2:
-            if (GCFStruct_SetFV_Value(msg->body, 1, s_08149924) != 0)
+            if (GCFStruct_SetFV_Value(msg->body, 1, "SPM_BUSY") != 0)
                 ret = 0;
             break;
         case 3:
-            if (GCFStruct_SetFV_Value(msg->body, 1, s_08149930) != 0)
+            if (GCFStruct_SetFV_Value(msg->body, 1, "SPM_ABORTED") != 0)
                 ret = 0;
             break;
         case 4:
-            if (GCFStruct_SetFV_Value(msg->body, 1, s_0814993c) != 0)
+            if (GCFStruct_SetFV_Value(msg->body, 1, "SPM_ERROR_INVALID_LIST") != 0)
                 ret = 0;
             break;
         case 5:
-            if (GCFStruct_SetFV_Value(msg->body, 1, s_08149954) != 0)
+            if (GCFStruct_SetFV_Value(msg->body, 1, "SPM_ERROR_NOT_ENOUGH_MEMORY") != 0)
                 ret = 0;
             break;
         case 6:
-            if (GCFStruct_SetFV_Value(msg->body, 1, s_08149970) != 0)
+            if (GCFStruct_SetFV_Value(msg->body, 1, "SPM_ERROR") != 0)
                 ret = 0;
             break;
         case 0:

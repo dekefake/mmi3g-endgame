@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_0815b058[];
-
 static inline int SAIPDbgData_AppendRequest(struct SAIPDbgData *dbg, struct GCFStruct *gcf)
 {
     int ret = 1;
@@ -44,7 +42,7 @@ int SAIPDbgData_AddRequest(struct SAIPDbgData *dbg, struct GCFStruct *gcf)
         return 5;
     if (gcf == 0)
         return 4;
-    if (GCFStruct_GetIdentifier(gcf, s_0815b058, &str) != 0)
+    if (GCFStruct_GetIdentifier(gcf, "debug_mode", &str) != 0)
         return 3;
     if (str == 0)
         return 3;

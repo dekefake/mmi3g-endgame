@@ -1,10 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "signal.h"
 
-extern char s_0817a2f4[];
-extern char s_0817a328[];
-extern char s_0817a32c[];
-extern int Lex_debug __asm__("d_08180bd0");
+extern int trace_steps;
 
 int StarRec_PAL_strlen(const void *s);
 int DynBuf_AddString(char **data, int *size, int *used, const char *text, int step) __asm__("FUN_08107b98");
@@ -29,7 +26,8 @@ int PNet_AddText(struct PNet *net, char *text, int separate, int language, unsig
     else
         PNet_GetLastChild(net, node)->next = index;
     item->child = next;
-    ret = DynBuf_AddItem(&net->alts, &net->altSize, &net->altCount, 4, 10, s_0817a2f4);
+    ret = DynBuf_AddItem(&net->alts, &net->altSize, &net->altCount, 4, 10,
+        "AddPhoneticAlternative: ArrayPhoneticAlternative");
     if (ret != 0)
         return ret;
     item->f8 = net->altCount - 1;
@@ -48,13 +46,13 @@ int PNet_AddText(struct PNet *net, char *text, int separate, int language, unsig
                 return ret;
         }
         if (separate != 0) {
-            ret = DynBuf_AddString(&net->text, &net->textSize, &net->textUsed, s_0817a328, 100);
+            ret = DynBuf_AddString(&net->text, &net->textSize, &net->textUsed, "|", 100);
             if (ret != 0)
                 return ret;
             ret = DynBuf_AddString(&net->text, &net->textSize, &net->textUsed, text, 100);
             if (ret != 0)
                 return ret;
-            ret = DynBuf_AddStringInclNull(&net->text, &net->textSize, &net->textUsed, s_0817a328, 100);
+            ret = DynBuf_AddStringInclNull(&net->text, &net->textSize, &net->textUsed, "|", 100);
             if (ret != 0)
                 return ret;
         } else {
@@ -67,7 +65,8 @@ int PNet_AddText(struct PNet *net, char *text, int separate, int language, unsig
         if (ret != 0)
             return ret;
     }
-    if (Lex_debug != 0)
-        Lex_Trace(s_0817a32c, text, mask, index, node, PNet_GetLastChild(net, node)->next);
+    if (trace_steps != 0)
+        Lex_Trace("Added phonetic %s for langs %d as %d after %d sibling %d\n", text, mask, index, node,
+            PNet_GetLastChild(net, node)->next);
     return ret;
 }

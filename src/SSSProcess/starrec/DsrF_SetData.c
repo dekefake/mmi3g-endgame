@@ -20,8 +20,6 @@ struct Srec {
 int Srec_SetFrame(void *srec, void *data, int count) __asm__("FUN_080b7414");
 int DsrF_SetData(int handle, int kind, void *data, short count) __asm__("FUN_080ad950");
 
-extern char s_081600fc[];
-
 int DsrF_SetData(int handle, int kind, void *data, short count)
 {
     int ret = DsrF_CheckState(handle, DSR_ANY_STATE);
@@ -35,7 +33,7 @@ int DsrF_SetData(int handle, int kind, void *data, short count)
         } else if (dsr->state == 5 || dsr->state == 10 || dsr->state == 12) {
             if (kind == 1) {
                 if (Srec_SetFrame(dsr->srec, data, count) != 0) {
-                    StarRec_PAL_strcpy(dsr->message, s_081600fc);
+                    StarRec_PAL_strcpy(dsr->message, "unable to set PCM data.");
                     ret = 21;
                 }
             } else if (kind == 4) {

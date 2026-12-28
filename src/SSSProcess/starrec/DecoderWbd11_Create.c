@@ -15,8 +15,6 @@ int MsgQueue_DeInit(void *queue);
 void *DecoderWbd11_Thread(void *arg) __asm__("FUN_080a3030");
 int DecoderWbd11_Create(struct DecoderWbd11 **out, struct CodecConfig *config) __asm__("FUN_080a356c");
 
-extern char s_0815e8e8[];
-
 int DecoderWbd11_Create(struct DecoderWbd11 **out, struct CodecConfig *config)
 {
     int ret = 0;
@@ -59,7 +57,7 @@ int DecoderWbd11_Create(struct DecoderWbd11 **out, struct CodecConfig *config)
                     ret = 10;
                 else if (MsgQueue_Init(codec, codec->config->queueSize) != 0)
                     ret = 10;
-                else if (StarRec_PAL_ThreadInit(&codec->thread, s_0815e8e8, 3) != 0)
+                else if (StarRec_PAL_ThreadInit(&codec->thread, "DecoderWbd11_DecoderThread", 3) != 0)
                     ret = 10;
                 else if (StarRec_PAL_ThreadCreate(codec->thread, DecoderWbd11_Thread, codec) != 0)
                     ret = 10;

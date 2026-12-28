@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_08158b38[], s_081592d8[], s_08159318[], s_0815931c[];
-
 struct SAIPDevCBData;
 struct SAIPDevData;
 
@@ -152,13 +150,13 @@ int SAIP_InitDevice(struct Saip *saip, unsigned int no, short **bufs, unsigned i
         do {
             ret = SAIPConfData_GetOptDevParam(saip->confData, i, &str, &len);
             if (ret != 1)
-                SAIP_SendError(saip, s_081592d8);
+                SAIP_SendError(saip, "saip_CreateSrcChannel(): SAIPConfData_GetChannelParam() failed.");
             else {
                 switch (i) {
                 case 0:
-                    if (StarRec_PAL_strncmp(str, s_08159318, len) == 0)
+                    if (StarRec_PAL_strncmp(str, "PAL", len) == 0)
                         devType = 1;
-                    else if (StarRec_PAL_strncmp(str, s_08158b38, len) == 0)
+                    else if (StarRec_PAL_strncmp(str, "AMX", len) == 0)
                         devType = 0;
                     else
                         ret = 6;
@@ -195,7 +193,7 @@ int SAIP_InitDevice(struct Saip *saip, unsigned int no, short **bufs, unsigned i
                     else {
                         ret = SAIPConfData_GetModeName(saip->confData, mode, &modeName);
                         if (ret != 1)
-                            SAIP_SendError(saip, s_0815931c);
+                            SAIP_SendError(saip, "saip_CreateSrcChannel():Invalid SRC filter specified.");
                     }
                     break;
                 }

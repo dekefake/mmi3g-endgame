@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int FUN_0804ae78();
+int readcstringp();
 int FUN_08108488();
 
 int DsrParam_2498(void) __asm__("FUN_08108b34");
@@ -9,7 +9,7 @@ int DsrParam_2498(void) __asm__("FUN_08108b34");
 int DsrParam_2498(void)
 {
     int t1, t2;
-    t1 = FUN_0804ae78();
+    t1 = readcstringp();
     if (!(t1 >= 0)) {
         t2 = 54021;
         goto L2;

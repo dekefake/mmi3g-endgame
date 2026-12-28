@@ -10,11 +10,6 @@ int SSDsr_SetVersionListsInRespGCFStruct(struct SSDsr *dsr, void *response, cons
     __asm__("FUN_080edc90");
 int DSR_GetVersion(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080ee0cc");
 
-extern char s_081683fc[], s_0816a7f8[], s_0816e458[], s_0816e488[], s_0816e4b4[], s_0816e4dc[], s_0816e50c[];
-extern char s_0816e540[], s_0816e580[], s_0816e5cc[], s_0816e600[], s_0816e648[], s_0816e670[], s_0816e6b4[];
-extern char s_0816e6f4[], s_0816e734[], s_0816e778[], s_0816e780[], s_0816e7bc[], s_0816e7d0[], s_0816e7dc[];
-extern char s_0816e828[], s_0816e830[], s_0816e87c[];
-
 static inline int SSDsr_GetVersion(struct SSDsr *dsr, const char **version, char **info)
 {
     char *value = 0;
@@ -23,49 +18,55 @@ static inline int SSDsr_GetVersion(struct SSDsr *dsr, const char **version, char
     if (dsr->router == 0) {
         ret = 3;
     } else if (*version != 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_0816e50c, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_0816e540);
-        CDispatcher_SendError2Router(dsr->router, s_0816e580);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Passed parameter *pSvcVersionNumber invalid.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: SSDsr_GetVersion(), SSDsr_SetErrorMsg() failed");
+        CDispatcher_SendError2Router(dsr->router,
+            "DSR_GetVersion: SSDsr_GetVersion(), invalid parameter *pSvcVersionNumber");
         ret = 3;
     } else if (info == 0) {
         ret = 3;
     } else if (*info != 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_0816e5cc, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_0816e540);
-        CDispatcher_SendError2Router(dsr->router, s_0816e600);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Passed parameter *pDSRVersionInfo invalid.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: SSDsr_GetVersion(), SSDsr_SetErrorMsg() failed");
+        CDispatcher_SendError2Router(dsr->router,
+            "DSR_GetVersion: SSDsr_GetVersion(), invalid parameter *pDSRVersionInfo");
         ret = 3;
     } else if (dsr->handle >= 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_0816e648, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_0816e540);
-        CDispatcher_SendError2Router(dsr->router, s_0816e670);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Recognizer is initialized yet.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: SSDsr_GetVersion(), SSDsr_SetErrorMsg() failed");
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: SSDsr_GetVersion(), Recognizer is initialized yet.");
         ret = 3;
     } else {
         dsr->handle = DsrF_Initialize();
         if (dsr->handle < 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_0816e6b4, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816e540);
-            CDispatcher_SendError2Router(dsr->router, s_0816e6f4);
+            if (SSDsr_SetErrorMsg(dsr, "DSR_GetVersion(): SSDsr_GetVersion(), DsrF_Initialize() failed.", 0) != 1)
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_GetVersion(), SSDsr_SetErrorMsg() failed");
+            CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: SSDsr_GetVersion(), DsrF_Initialize() failed");
             ret = 3;
         } else {
-            if (SSDsr_GetStarRecParam(dsr, s_0816a7f8, &value) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816e540);
+            if (SSDsr_GetStarRecParam(dsr, "DsrI_Info", &value) != 0) {
+                if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_GetVersion(), SSDsr_SetErrorMsg() failed");
                 ret = 3;
-                CDispatcher_SendError2Router(dsr->router, s_0816e734);
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: SSDsr_GetVersion(), DsrF_GetStarRecParam() failed");
             } else {
                 *info = value;
                 value = 0;
-                *version = s_0816e778;
+                *version = "1.5.6";
             }
             if (value != 0) {
                 internStarRec_PAL_free(value);
                 value = 0;
             }
             if (DsrF_Abort(dsr->handle) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816e540);
+                if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetVersion: SSDsr_GetVersion(), SSDsr_SetErrorMsg() failed");
                 ret = 3;
-                CDispatcher_SendError2Router(dsr->router, s_0816e780);
+                CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: SSDsr_GetVersion(), DsrF_Finish() failed");
             }
             dsr->handle = -1;
             if (ret != 0) {
@@ -95,38 +96,42 @@ int DSR_GetVersion(struct SSDsr *handle, struct DsrMessage *msg)
         if (dsr->router == 0) {
             ret = 1;
         } else if (msg == 0) {
-            CDispatcher_SendError2Router(dsr->router, s_0816e458);
+            CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: Passed parameter msg invalid");
             ret = 1;
         } else if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
-            CDispatcher_SendError2Router(dsr->router, s_0816e488);
+            CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: SSDsr_SetErrorMsg() failed");
             ret = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(dsr->router, s_0816e4b4);
+            CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(msg, &response) != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_0816e4dc);
+            CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: Can not create response header");
             ret = 1;
         } else if (SSDsr_GetVersion(dsr, &version, &info) != 0) {
             if (SSDsr_SetVersionListsInRespGCFStruct(dsr, response, version, info) != 0) {
-                CDispatcher_SendError2Router(dsr->router, s_0816e7dc);
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: Can not create response message parameter def_version_list");
                 ret = 1;
-            } else if (GCFStruct_AppendIdentFV(response, s_0816e7bc, s_0816e7d0) != 0) {
-                CDispatcher_SendError2Router(dsr->router, s_0816e830);
+            } else if (GCFStruct_AppendIdentFV(response, "getversion_error", "SSS_ERROR") != 0) {
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: Can not create response message parameter getversion_error");
                 ret = 1;
             }
         } else {
             if (SSDsr_SetVersionListsInRespGCFStruct(dsr, response, version, info) != 0) {
-                CDispatcher_SendError2Router(dsr->router, s_0816e7dc);
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: Can not create response message parameter def_version_list");
                 ret = 1;
-            } else if (GCFStruct_AppendIdentFV(response, s_0816e7bc, s_0816e828) != 0) {
-                CDispatcher_SendError2Router(dsr->router, s_0816e830);
+            } else if (GCFStruct_AppendIdentFV(response, "getversion_error", "SSS_OK") != 0) {
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetVersion: Can not create response message parameter getversion_error");
                 ret = 1;
             }
         }
         if (ret == 0) {
             if (CDispatcher_SendGCFStruct2Router(dsr->router, response) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(dsr->router, s_0816e87c);
+                CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: Can not send response message");
             } else {
                 response = 0;
             }

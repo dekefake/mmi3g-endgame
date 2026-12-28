@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "recogresult.h"
 
-extern char s_081683fc[], s_0816fbb8[], s_0816fc20[], s_0816fc30[], s_0816fc90[], s_0816fc94[];
-
 int RecogResult_AddWordScores(struct Recog *recog, int index, struct DynString *text, int brackets)
 {
     unsigned int count = 0;
@@ -16,24 +14,24 @@ int RecogResult_AddWordScores(struct Recog *recog, int index, struct DynString *
         ret = RECOG_ERROR;
     } else {
         if (brackets == 1) {
-            if (index != 0 && dynstring_append(text, s_0816fbb8) != 0)
+            if (index != 0 && dynstring_append(text, ", ") != 0)
                 ret = RECOG_ERROR;
         }
         if (ret == 0) {
             if (DsrResult_Get(recog->handle, index, 1, &count) != 0) {
-                SSDsr_SetErrorMsg(recog, s_081683fc, Dsr_GetErrorText(recog->handle));
+                SSDsr_SetErrorMsg(recog, "DSR ", Dsr_GetErrorText(recog->handle));
                 ret = RECOG_ERROR;
             } else if (DsrResult_Get(recog->handle, index, 5, &scores) != 0) {
-                SSDsr_SetErrorMsg(recog, s_081683fc, Dsr_GetErrorText(recog->handle));
+                SSDsr_SetErrorMsg(recog, "DSR ", Dsr_GetErrorText(recog->handle));
                 ret = RECOG_ERROR;
             } else {
-                if (brackets == 1 && dynstring_append(text, s_0816fc20) != 0)
+                if (brackets == 1 && dynstring_append(text, "(") != 0)
                     ret = RECOG_ERROR;
-                if (count == 0 && dynstring_append(text, s_0816fc90) != 0)
+                if (count == 0 && dynstring_append(text, "0") != 0)
                     ret = RECOG_ERROR;
                 if (ret == 0) {
                     for (i = 0; i < count; i++) {
-                        if (i != 0 && dynstring_append(text, s_0816fbb8) != 0) {
+                        if (i != 0 && dynstring_append(text, ", ") != 0) {
                             ret = RECOG_ERROR;
                             i = count;
                         }
@@ -41,7 +39,7 @@ int RecogResult_AddWordScores(struct Recog *recog, int index, struct DynString *
                             if (scores == 0) {
                                 ret = RECOG_ERROR;
                                 i = count;
-                            } else if (dynstring_append(text, s_0816fc94, scores[i]) != 0) {
+                            } else if (dynstring_append(text, "%d", scores[i]) != 0) {
                                 ret = RECOG_ERROR;
                                 i = count;
                             }
@@ -49,7 +47,7 @@ int RecogResult_AddWordScores(struct Recog *recog, int index, struct DynString *
                     }
                 }
                 if (brackets == 1) {
-                    if (ret == 0 && dynstring_append(text, s_0816fc30) != 0)
+                    if (ret == 0 && dynstring_append(text, ")") != 0)
                         ret = RECOG_ERROR;
                 }
             }

@@ -33,9 +33,6 @@ struct DsrSrec {
     int f1160;
 };
 
-extern char s_081603f0[], s_08160528[], s_081607cc[], s_08160e8c[], s_08160eb8[], s_08160eec[];
-extern char s_08160f04[], s_08160f34[], s_08160f54[], s_08160f7c[];
-
 int Srec_FindModel(void *srec, const char *name, int *index) __asm__("FUN_080b5cc4");
 int Srec_StartNet(void *srec, int kind, int index, int value) __asm__("FUN_080bb2fc");
 void Srec_StopNet(void *srec) __asm__("FUN_080bb1f4");
@@ -73,11 +70,11 @@ int DsrF_CheckWord(unsigned int handle, const char *word, const char *rulename, 
         if (rulename != 0) {
             type = Srec_FindModel(srec, rulename, &index);
             if (type < 0) {
-                StarRec_PAL_strcpy(dsr->message, s_081603f0);
+                StarRec_PAL_strcpy(dsr->message, "error: could not find: ");
                 StarRec_PAL_strcat(dsr->message, rulename);
                 ret = 50;
             } else if (type != 7 && type != 11) {
-                StarRec_PAL_strcpy(dsr->message, s_08160e8c);
+                StarRec_PAL_strcpy(dsr->message, "error: not a text or list enrollment rule: ");
                 StarRec_PAL_strcat(dsr->message, rulename);
                 ret = 50;
             }
@@ -93,28 +90,28 @@ int DsrF_CheckWord(unsigned int handle, const char *word, const char *rulename, 
             if (err == 0) {
                 StarRec_PAL_strcpy(transcription, srec->transcription);
             } else if (err == -2) {
-                StarRec_PAL_strcpy(dsr->message, s_08160eb8);
+                StarRec_PAL_strcpy(dsr->message, "error: no phonetics available for pGra parameter");
                 ret = 60;
             } else if (err == -5 || err == -6) {
-                StarRec_PAL_strcpy(dsr->message, s_081607cc);
+                StarRec_PAL_strcpy(dsr->message, "error: phonetic transcription invalid or too long");
                 ret = 61;
             } else if (err == -7) {
-                StarRec_PAL_strcpy(dsr->message, s_08160eec);
+                StarRec_PAL_strcpy(dsr->message, "error: string too long");
                 ret = 56;
             } else if (err == -10) {
-                StarRec_PAL_strcpy(dsr->message, s_08160f04);
+                StarRec_PAL_strcpy(dsr->message, "error: corrupt UTF8 string in pGra parameter");
                 ret = 61;
             } else if (err == -12) {
-                StarRec_PAL_strcpy(dsr->message, s_08160f34);
+                StarRec_PAL_strcpy(dsr->message, "error: invalid grapheme pointer");
                 ret = 5;
             } else if (err == -14) {
-                StarRec_PAL_strcpy(dsr->message, s_08160f54);
+                StarRec_PAL_strcpy(dsr->message, "error: automatic transcription failed");
                 ret = 66;
             } else if (err == -99) {
-                StarRec_PAL_strcpy(dsr->message, s_08160528);
+                StarRec_PAL_strcpy(dsr->message, "not enough memory");
                 ret = 9;
             } else {
-                StarRec_PAL_strcpy(dsr->message, s_08160f7c);
+                StarRec_PAL_strcpy(dsr->message, "error: '");
                 StarRec_PAL_strcat(dsr->message, Srec_GetError(srec));
                 ret = 21;
             }

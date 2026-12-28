@@ -18,8 +18,6 @@ int DsrF_Abort(int handle) __asm__("FUN_080afa84");
 int StarRec_Pdb_DeInit(void **pdb) __asm__("FUN_080a4a08");
 int SSDsr_Destroy(struct SSDsr **handle) __asm__("FUN_080e6d44");
 
-extern char s_08166660[];
-
 int SSDsr_Destroy(struct SSDsr **handle)
 {
     int ret = 0;
@@ -94,7 +92,7 @@ int SSDsr_Destroy(struct SSDsr **handle)
         DsrF_GetStarRecStatus(dsr->handle, &s.state);
         if (s.state == 5 || s.state == 10 || s.state == 12) {
             DsrF_AbortRecog(dsr->handle);
-            DsrF_SetParam(dsr->handle, 0x113, s_08166660);
+            DsrF_SetParam(dsr->handle, 0x113, "");
             if (dsr->f128[0] != 0)
                 StarRec_PAL_remove((const char *)dsr->f128[0]);
         }

@@ -45,7 +45,7 @@ qnx_stub() {
             versions=(--version-script "$so.map")
         fi
         "$root/tools/sostub.py" --sizes-from "$sizes" "${versions[@]}" "$so.spec" "$so.s" > /dev/null
-        if [ ${#versions[@]} -gt 0 ]; then
+        if grep -q '^_DYNAMIC .* 0x1 0xfff1' "$so.spec"; then
             printf '\t.hidden %s\n\t.long %s\n' _DYNAMIC{,} _GLOBAL_OFFSET_TABLE_{,} >> "$so.s"
         fi
         "${as[@]}" -o "$so.o" "$so.s" 2> /dev/null

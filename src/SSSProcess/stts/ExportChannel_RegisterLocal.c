@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_081654f8[], s_08165500[];
-
 int ExportChannel_RegisterLocal(struct Chan *chan)
 {
     int ret = 0;
@@ -19,8 +17,8 @@ int ExportChannel_RegisterLocal(struct Chan *chan)
     } else if (chan->closed == 0) {
         if (ExportChannel_SendMsg2Router(chan, chan->config->name) != 0) {
             ret = 5;
-        } else if (ConfigMgr_GetValueArray(chan->mgr, chan->port->handle, s_081654f8, &list) != 0 || list == 0) {
-            ExportChannel_Send(chan, s_08165500);
+        } else if (ConfigMgr_GetValueArray(chan->mgr, chan->port->handle, "Import", &list) != 0 || list == 0) {
+            ExportChannel_Send(chan, "sExport_Register_Local(): unable to load import list.");
             ret = 5;
         } else {
             for (; list[i] != 0; i++) {

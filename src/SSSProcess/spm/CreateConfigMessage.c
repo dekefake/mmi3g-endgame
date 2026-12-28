@@ -3,13 +3,6 @@
 
 int CreateConfigMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **out) __asm__("FUN_0807134c");
 
-extern char s_08143978[], s_0814398c[], s_081439d4[], s_081439e0[], s_08143a1c[], s_08143a28[], s_08143a30[],
-    s_08143a6c[], s_08143a78[], s_08143ab8[], s_08143ac0[], s_08143ac8[], s_08143ad4[], s_08143b14[], s_08143b20[],
-    s_08143b30[], s_08143b40[], s_08143b50[], s_08143b5c[], s_08143b6c[], s_08143b7c[], s_08143b8c[], s_08143b9c[],
-    s_08143bac[], s_08143be4[], s_08143c14[], s_08143c44[], s_08143c50[], s_08143c94[], s_08143ca4[], s_08143ce8[],
-    s_08143cf0[], s_08143cfc[], s_08143d08[], s_08143d14[], s_08143d48[], s_08143d8c[], s_08143dc4[], s_08143e00[],
-    s_08143e38[], s_08143e74[], s_08143eb0[], s_08143eec[], s_08143f30[], s_08143f6c[], s_08143f80[];
-
 int CreateConfigMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **out)
 {
     const char *flag = 0;
@@ -34,164 +27,180 @@ int CreateConfigMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **
         ret = 6;
     } else if (out == 0) {
         ret = 6;
-    } else if (GCFStruct_GetInteger(gcf, s_08143978, &matrixNo) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_0814398c);
+    } else if (GCFStruct_GetInteger(gcf, "confusion_matrix_no", &matrixNo) != 0) {
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "CreateConfigMessage: GCFStruct_GetInteger(confusion_matrix_no) failed.");
         ret = 6;
-    } else if (GCFStruct_GetInteger(gcf, s_081439d4, &priority) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_081439e0);
+    } else if (GCFStruct_GetInteger(gcf, "priority", &priority) != 0) {
+        CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: GCFStruct_GetInteger(priority) failed");
         ret = 6;
-    } else if (GCFStruct_GetInteger(gcf, s_08143a1c, &strlenMax) != 0 || GCFStruct_GetInteger(gcf, s_08143a28,
+    } else if (GCFStruct_GetInteger(gcf, "strlen_max", &strlenMax) != 0 || GCFStruct_GetInteger(gcf, "nAltern",
                                                                                               &nAltern) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08143a30);
+        CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: GCFStruct_GetInteger(nAltern) failed");
         ret = 6;
-    } else if (GCFStruct_GetIdentifier(gcf, s_08143a6c, &flag) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08143a78);
+    } else if (GCFStruct_GetIdentifier(gcf, "partmatch", &flag) != 0) {
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "CreateConfigMessage: GCFStruct_GetIdentifier(partmatch) failed");
         ret = 6;
-    } else if (StarRec_PAL_strcmp(flag, s_08143ab8) == 0) {
+    } else if (StarRec_PAL_strcmp(flag, "true") == 0) {
         partMatch = 1;
-    } else if (StarRec_PAL_strcmp(flag, s_08143ac0) == 0) {
+    } else if (StarRec_PAL_strcmp(flag, "false") == 0) {
         partMatch = 0;
     } else {
         partMatch = 0;
     }
     if (ret == 1 && spm != 0) {
-        if (GCFStruct_GetIdentifier(gcf, s_08143ac8, &alg) != 0) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143ad4);
+        if (GCFStruct_GetIdentifier(gcf, "compare_alg", &alg) != 0) {
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateConfigMessage: GCFStruct_GetIdentifier(compAlg) failed");
             ret = 6;
-        } else if (StarRec_PAL_strcmp(alg, s_08143b14) == 0) {
+        } else if (StarRec_PAL_strcmp(alg, "SPM_CMP_STD") == 0) {
             compare = 0;
-        } else if (StarRec_PAL_strcmp(alg, s_08143b20) == 0) {
+        } else if (StarRec_PAL_strcmp(alg, "SPM_CMP_DIN5007") == 0) {
             compare = 1;
-        } else if (StarRec_PAL_strcmp(alg, s_08143b30) == 0) {
+        } else if (StarRec_PAL_strcmp(alg, "SPM_CMP_DANISH") == 0) {
             compare = 2;
-        } else if (StarRec_PAL_strcmp(alg, s_08143b40) == 0) {
+        } else if (StarRec_PAL_strcmp(alg, "SPM_CMP_SWEDISH") == 0) {
             compare = 3;
-        } else if (StarRec_PAL_strcmp(alg, s_08143b50) == 0) {
+        } else if (StarRec_PAL_strcmp(alg, "SPM_CMP_LEX") == 0) {
             compare = 4;
-        } else if (StarRec_PAL_strcmp(alg, s_08143b5c) == 0) {
+        } else if (StarRec_PAL_strcmp(alg, "SPM_CMP_USER0") == 0) {
             compare = 5;
             function = spm->callbacks->compare[0];
             if (function == 0) {
-                CDispatcher_SendError2Router(spm->cdispatcher, s_08143be4);
+                CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: invalid compare function");
                 ret = 6;
             } else {
                 if (SPMMatch_SetCompareFunct(spm->matcher, function) != 1) {
-                    CDispatcher_SendError2Router(spm->cdispatcher, s_08143bac);
+                    CDispatcher_SendError2Router(spm->cdispatcher,
+                        "CreateConfigMessage: SPMMatchSetCompareFunct() failed");
                     ret = 6;
                 }
             }
-        } else if (StarRec_PAL_strcmp(alg, s_08143b6c) == 0) {
+        } else if (StarRec_PAL_strcmp(alg, "SPM_CMP_USER1") == 0) {
             compare = 6;
             function = spm->callbacks->compare[1];
             if (function != 0) {
                 if (SPMMatch_SetCompareFunct(spm->matcher, function) != 1) {
-                    CDispatcher_SendError2Router(spm->cdispatcher, s_08143bac);
+                    CDispatcher_SendError2Router(spm->cdispatcher,
+                        "CreateConfigMessage: SPMMatchSetCompareFunct() failed");
                     ret = 6;
                 }
             } else {
-                CDispatcher_SendError2Router(spm->cdispatcher, s_08143be4);
+                CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: invalid compare function");
                 ret = 6;
             }
-        } else if (StarRec_PAL_strcmp(alg, s_08143b7c) == 0) {
+        } else if (StarRec_PAL_strcmp(alg, "SPM_CMP_USER2") == 0) {
             function = spm->callbacks->compare[2];
             compare = 7;
             if (function != 0) {
                 if (SPMMatch_SetCompareFunct(spm->matcher, function) != 1) {
-                    CDispatcher_SendError2Router(spm->cdispatcher, s_08143bac);
+                    CDispatcher_SendError2Router(spm->cdispatcher,
+                        "CreateConfigMessage: SPMMatchSetCompareFunct() failed");
                     ret = 6;
                 }
             } else {
-                CDispatcher_SendError2Router(spm->cdispatcher, s_08143be4);
+                CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: invalid compare function");
                 ret = 6;
             }
-        } else if (StarRec_PAL_strcmp(alg, s_08143b8c) == 0) {
+        } else if (StarRec_PAL_strcmp(alg, "SPM_CMP_USER3") == 0) {
             compare = 8;
             if ((function = spm->callbacks->compare[3]) != 0) {
                 if (SPMMatch_SetCompareFunct(spm->matcher, function) != 1) {
-                    CDispatcher_SendError2Router(spm->cdispatcher, s_08143bac);
+                    CDispatcher_SendError2Router(spm->cdispatcher,
+                        "CreateConfigMessage: SPMMatchSetCompareFunct() failed");
                     ret = 6;
                 }
             } else {
-                CDispatcher_SendError2Router(spm->cdispatcher, s_08143be4);
+                CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: invalid compare function");
                 ret = 6;
             }
-        } else if (StarRec_PAL_strcmp(alg, s_08143b9c) == 0) {
+        } else if (StarRec_PAL_strcmp(alg, "SPM_CMP_USER4") == 0) {
             function = spm->callbacks->compare[4];
             compare = 9;
             if (function != 0) {
                 if (SPMMatch_SetCompareFunct(spm->matcher, function) != 1) {
-                    CDispatcher_SendError2Router(spm->cdispatcher, s_08143bac);
+                    CDispatcher_SendError2Router(spm->cdispatcher,
+                        "CreateConfigMessage: SPMMatchSetCompareFunct() failed");
                     ret = 6;
                 }
             } else {
-                CDispatcher_SendError2Router(spm->cdispatcher, s_08143be4);
+                CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: invalid compare function");
                 ret = 6;
             }
         } else {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143c14);
+            CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: invalid compare algorithm");
             ret = 6;
         }
     }
     if (ret == 1 && spm != 0) {
         flag = 0;
-        if (GCFStruct_GetIdentifier(gcf, s_08143c44, &flag) != 0) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143c50);
+        if (GCFStruct_GetIdentifier(gcf, "sort_result", &flag) != 0) {
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateConfigMessage: GCFStruct_GetIdentifier(sort_result) failed");
             ret = 6;
-        } else if (StarRec_PAL_strcmp(flag, s_08143ab8) == 0) {
+        } else if (StarRec_PAL_strcmp(flag, "true") == 0) {
             sort = 1;
-        } else if (StarRec_PAL_strcmp(flag, s_08143ac0) == 0) {
+        } else if (StarRec_PAL_strcmp(flag, "false") == 0) {
             sort = 0;
         }
     }
     if (ret == 1 && spm != 0) {
-        if (GCFStruct_GetIdentifier(gcf, s_08143c94, &enc) != 0) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143ca4);
+        if (GCFStruct_GetIdentifier(gcf, "res_encoding", &enc) != 0) {
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateConfigMessage: GCFStruct_GetIdentifier(res_encoding) failed");
             ret = 6;
-        } else if (StarRec_PAL_strcmp(enc, s_08143ce8) == 0) {
+        } else if (StarRec_PAL_strcmp(enc, "SPM_SML") == 0) {
             encoding = 0;
-        } else if (StarRec_PAL_strcmp(enc, s_08143cf0) == 0) {
+        } else if (StarRec_PAL_strcmp(enc, "SPM_LATIN1") == 0) {
             encoding = 1;
-        } else if (StarRec_PAL_strcmp(enc, s_08143cfc) == 0) {
+        } else if (StarRec_PAL_strcmp(enc, "SPM_UTF8") == 0) {
             encoding = 3;
-        } else if (StarRec_PAL_strcmp(enc, s_08143d08) == 0) {
+        } else if (StarRec_PAL_strcmp(enc, "SPM_UCS2") == 0) {
             encoding = 2;
         } else {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143d14);
+            CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: can't handle the res_encoding");
             ret = 6;
         }
     }
     if (ret == 1 && spm != 0) {
         if ((msg = SPMMsg_Create(2)) == 0) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143d48);
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateConfigMessage: could not create configMsg for convert thread");
             ret = 6;
         } else if (nAltern == 0 || strlenMax == 0 || priority == 0 || matrixNo == 0) {
             ret = 6;
-        } else if (SPMMsgAddIntParam(msg, s_08143a28, *nAltern) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143d8c);
+        } else if (SPMMsgAddIntParam(msg, "nAltern", *nAltern) != 1) {
+            CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: SPMMsgAddIntParam(nAltern) failed");
             ret = 6;
-        } else if (SPMMsgAddIntParam(msg, s_08143a1c, *strlenMax) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143dc4);
+        } else if (SPMMsgAddIntParam(msg, "strlen_max", *strlenMax) != 1) {
+            CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: SPMMsgAddIntParam(strlen_max) failed");
             ret = 6;
-        } else if (SPMMsgAddIntParam(msg, s_081439d4, *priority) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143e00);
+        } else if (SPMMsgAddIntParam(msg, "priority", *priority) != 1) {
+            CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: SPMMsgAddIntParam(priority) failed");
             ret = 6;
-        } else if (SPMMsgAddIntParam(msg, s_08143a6c, partMatch) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143e38);
+        } else if (SPMMsgAddIntParam(msg, "partmatch", partMatch) != 1) {
+            CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: SPMMsgAddIntParam(partmatch) failed");
             ret = 6;
-        } else if (SPMMsgAddIntParam(msg, s_08143c94, encoding) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143e74);
+        } else if (SPMMsgAddIntParam(msg, "res_encoding", encoding) != 1) {
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateConfigMessage: SPMMsgAddIntParam(res_encoding) failed");
             ret = 6;
-        } else if (SPMMsgAddIntParam(msg, s_08143c44, sort) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143eb0);
+        } else if (SPMMsgAddIntParam(msg, "sort_result", sort) != 1) {
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateConfigMessage: SPMMsgAddIntParam(sort_result) failed");
             ret = 6;
-        } else if (SPMMsgAddIntParam(msg, s_08143978, *matrixNo) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143eec);
+        } else if (SPMMsgAddIntParam(msg, "confusion_matrix_no", *matrixNo) != 1) {
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateConfigMessage: SPMMsgAddIntParam(confusion_matrix_no) failed");
             ret = 6;
-        } else if (SPMMsgAddIntParam(msg, s_08143ac8, compare) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143f30);
+        } else if (SPMMsgAddIntParam(msg, "compare_alg", compare) != 1) {
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateConfigMessage: SPMMsgAddIntParam(compare_alg) failed");
             ret = 6;
-        } else if (SPMMsgAddIntParam(msg, s_08143f6c, spm->maxRecogResults) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08143f80);
+        } else if (SPMMsgAddIntParam(msg, "max_recog_results", spm->maxRecogResults) != 1) {
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateConfigMessage: SPMMsgAddIntParam(max_recog_results) failed");
             ret = 6;
         }
     }

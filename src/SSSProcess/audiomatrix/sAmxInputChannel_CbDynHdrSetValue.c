@@ -12,9 +12,6 @@ int sAmxInputChannel_MsgAlloc(struct AmxInChan *c, int type, AmxReleaseFn releas
 int sAmxInputChannel_CbDynHdrSetValue(void *channel, char **msg, int id, unsigned int type,
                                       union AmxValue value) __asm__("FUN_080f4650");
 
-extern char s_08171f54[], s_081732e8[], s_0817332c[], s_08173374[], s_081733c0[], s_0817340c[], s_08173458[],
-    s_081734a0[], s_081734dc[], s_0817351c[], s_0817356c[];
-
 int sAmxInputChannel_CbDynHdrSetValue(void *channel, char **msg, int id, unsigned int type, union AmxValue value)
 {
     int ret = 0;
@@ -32,18 +29,22 @@ int sAmxInputChannel_CbDynHdrSetValue(void *channel, char **msg, int id, unsigne
 
     c = channel;
     if (c == 0) {
-        CDC_ThrowMsg(0, s_081732e8, s_08171f54, 5629, 1, 1);
+        CDC_ThrowMsg(0, "sAmxInputChannel_CbDynHdrSetValue(): invalid parameter \"pChannel\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 5629, 1, 1);
         ret = 1;
     } else if (msg == 0) {
-        CDC_ThrowMsg(0, s_0817332c, s_08171f54, 5635, 1, 1);
+        CDC_ThrowMsg(0, "sAmxInputChannel_CbDynHdrSetValue(): invalid parameter \"ppMsgBuffer\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 5635, 1, 1);
         ret = 1;
     } else if (*msg == 0) {
-        CDC_ThrowMsg(0, s_08173374, s_08171f54, 5641, 1, 1);
+        CDC_ThrowMsg(0, "sAmxInputChannel_CbDynHdrSetValue(): invalid parameter \"(*ppMsgBuffer)\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 5641, 1, 1);
         ret = 1;
     } else {
         ret = sAmx_DynHeaderCheckValueDef(id, type);
         if (ret != 0) {
-            CDC_ThrowMsg(0, s_081733c0, s_08171f54, 5654, 1, 1);
+            CDC_ThrowMsg(0, "sAmxInputChannel_CbDynHdrSetValue(): sAmx_DynHeaderCheckValueDef() failed.",
+                "sss/SW/audiomatrix/audiomatrix.c", 5654, 1, 1);
         } else {
             switch (type) {
             case 1:
@@ -54,22 +55,26 @@ int sAmxInputChannel_CbDynHdrSetValue(void *channel, char **msg, int id, unsigne
                 break;
             case 3:
                 if (value.s == 0) {
-                    CDC_ThrowMsg(0, s_0817340c, s_08171f54, 5675, 1, 1);
+                    CDC_ThrowMsg(0, "sAmxInputChannel_CbDynHdrSetValue(): invalid parameter \"sAmxValue.pString\".",
+                        "sss/SW/audiomatrix/audiomatrix.c", 5675, 1, 1);
                     ret = 1;
                 } else
                     size = StarRec_PAL_strlen(value.s) + 1;
                 break;
             default:
-                CDC_ThrowMsg(0, s_08173458, s_08171f54, 5685, 1, 1);
+                CDC_ThrowMsg(0, "sAmxInputChannel_CbDynHdrSetValue(): invalid parameter \"eAmxValueType\".",
+                    "sss/SW/audiomatrix/audiomatrix.c", 5685, 1, 1);
                 ret = 1;
                 break;
             }
             if (ret == 0) {
                 if (size == 0) {
-                    CDC_ThrowMsg(0, s_081734a0, s_08171f54, 5697, 1, 1);
+                    CDC_ThrowMsg(0, "sAmxInputChannel_CbDynHdrSetValue(): invalid value size.",
+                        "sss/SW/audiomatrix/audiomatrix.c", 5697, 1, 1);
                     ret = 2;
                 } else if (size > 255) {
-                    CDC_ThrowMsg(0, s_081734a0, s_08171f54, 5703, 1, 1);
+                    CDC_ThrowMsg(0, "sAmxInputChannel_CbDynHdrSetValue(): invalid value size.",
+                        "sss/SW/audiomatrix/audiomatrix.c", 5703, 1, 1);
                     ret = 2;
                 } else {
                     if (StarRec_PAL_MutexWait(c->matrix->mutex) != 0)
@@ -78,7 +83,8 @@ int sAmxInputChannel_CbDynHdrSetValue(void *channel, char **msg, int id, unsigne
                         m = (struct AmxMsg *)*msg - 1;
                         hdr = (char *)m - m->prefix;
                         if (m->state != 1) {
-                            CDC_ThrowMsg(0, s_081734dc, s_08171f54, 5733, 1, 1);
+                            CDC_ThrowMsg(0, "sAmxInputChannel_CbDynHdrSetValue(): invalid message buffer.",
+                                "sss/SW/audiomatrix/audiomatrix.c", 5733, 1, 1);
                             ret = 2;
                         } else {
                             need = size + 3;
@@ -87,7 +93,9 @@ int sAmxInputChannel_CbDynHdrSetValue(void *channel, char **msg, int id, unsigne
                                 c->prefix += need - avail;
                                 ret = sAmxInputChannel_MsgAlloc(c, m->type, m->release, m->arg, &body, m->len);
                                 if (ret != 0) {
-                                    CDC_ThrowMsg(0, s_0817351c, s_08171f54, 5764, 1, 1);
+                                    CDC_ThrowMsg(0,
+                                        "sAmxInputChannel_CbDynHdrSetValue(): sAmxInputChannel_GetMsgBuffer() "
+                                        "failed.", "sss/SW/audiomatrix/audiomatrix.c", 5764, 1, 1);
                                 } else {
                                     next = body;
                                     n = (struct AmxMsg *)next - 1;
@@ -98,7 +106,9 @@ int sAmxInputChannel_CbDynHdrSetValue(void *channel, char **msg, int id, unsigne
                                     m->release = 0;
                                     ret = sAmx_MsgFree(c->matrix, *msg);
                                     if (ret != 0) {
-                                        CDC_ThrowMsg(0, s_0817356c, s_08171f54, 5797, 1, 1);
+                                        CDC_ThrowMsg(0,
+                                            "sAmxInputChannel_CbDynHdrSetValue(): sAmx_FreeMsgBuffer() failed.",
+                                            "sss/SW/audiomatrix/audiomatrix.c", 5797, 1, 1);
                                     } else {
                                         m = n;
                                         avail = m->prefix - m->used;
@@ -128,7 +138,9 @@ int sAmxInputChannel_CbDynHdrSetValue(void *channel, char **msg, int id, unsigne
                                 StarRec_PAL_strcpy(p, value.s);
                                 break;
                             default:
-                                CDC_ThrowMsg(0, s_08173458, s_08171f54, 5863, 1, 1);
+                                CDC_ThrowMsg(0,
+                                    "sAmxInputChannel_CbDynHdrSetValue(): invalid parameter \"eAmxValueType\".",
+                                    "sss/SW/audiomatrix/audiomatrix.c", 5863, 1, 1);
                                 ret = 1;
                                 break;
                             }

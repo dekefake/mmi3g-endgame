@@ -27,8 +27,6 @@ int StarRecTree_Find(struct SrecRuleTree *tree, int count, int *phones) __asm__(
 int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char *text, int converted, int compact,
                  int mode, int *exists, int coding) __asm__("FUN_080bb6ac");
 
-extern char s_08161138[], s_08161124[];
-
 void Srec_062(struct Srec *srec, const char *text, int *phones, int count)
 {
     struct SrecOutput *output = &srec->session.phones;
@@ -46,7 +44,7 @@ void Srec_062(struct Srec *srec, const char *text, int *phones, int count)
             message = StarRec_PAL_strcat(StarRec_PAL_strcat(StarRec_PAL_strcpy(buffer, first), text), second);
             for (i = 0; i < count; i++) {
                 if (i)
-                    StarRec_PAL_strcat(buffer, s_08161138);
+                    StarRec_PAL_strcat(buffer, " ");
                 uint2dezstr(phones[i], buffer + StarRec_PAL_strlen(buffer));
             }
             StarRec_PAL_strcat(buffer, last);
@@ -304,7 +302,7 @@ void Srec_PrintGraPho(struct Srec *srec, const char *graphemes, const char *phon
     struct SrecOutput *output = &srec->session.words;
 
     if (!graphemes)
-        graphemes = s_08161124;
+        graphemes = "";
     if (output->print) {
         char first[] = "Gra: <";
         char second[] = "> Pho: <";

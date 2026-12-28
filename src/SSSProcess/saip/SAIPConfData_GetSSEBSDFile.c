@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_0815ae60[], s_0815ae6c[];
-
 int SAIPConfData_GetSSEBSDFile(struct SAIPConfData *conf, int no, char **path)
 {
     char *buf = 0;
@@ -21,12 +19,12 @@ int SAIPConfData_GetSSEBSDFile(struct SAIPConfData *conf, int no, char **path)
         ret = 4;
     else {
         *path = 0;
-        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->str, s_0815ae60, &dir, &dirLen);
+        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->str, "SSE_BSDDir", &dir, &dirLen);
         if (err != 0) {
             if (err != 9)
                 ret = 3;
         }
-        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->str, s_0815ae6c, &file, &fileLen);
+        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->str, "SSE_BSDFile", &file, &fileLen);
         if (err != 0) {
             if (err != 9)
                 ret = 3;

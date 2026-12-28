@@ -19,11 +19,6 @@ void SSDsr_EventCallback(int handle, int type, struct DsrFrame *frame, struct SS
 int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int init_timeout, int fin_timeout,
     int max_timeout, const char *file, int training) __asm__("FUN_080e8be8");
 
-extern char s_081682a0[], s_081682c8[], s_081682f8[], s_08168300[], s_08168324[], s_08168338[], s_08168360[];
-extern char s_08168380[], s_081683a8[], s_081683d4[], s_081683fc[], s_08168404[], s_08168434[], s_08168454[];
-extern char s_0816849c[], s_081684e8[], s_0816850c[], s_08168548[], s_08168588[], s_081685c4[], s_08168600[];
-extern char s_08168638[];
-
 static inline int SSDsr_SignalizeStartAMXAudioInput(void *handle)
 {
     struct SSDsr *dsr = handle;
@@ -64,30 +59,30 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
     if (dsr == 0)
         return 3;
     if (max_results <= 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_081682a0, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_081683a8);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Number alternatives isn't valid.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
         return 3;
     }
     if (file == 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_081682c8, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_081683a8);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Passed parameter to_file isn't valid.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
         return 3;
     }
     if (StarRec_PAL_strlen(file) != 0) {
         if (StarRec_PAL_strcmp(file, (const char *)dsr->f128[1]) != 0) {
-            if (FileExtension_Check(file, s_081682f8) == 1) {
+            if (FileExtension_Check(file, ".VQV") == 1) {
                 if (dsr->vqv != 0)
                     RecogFile_Close(&dsr->vqv);
                 if (RecogFile_OpenWrite(&dsr->vqv, file, dsr->router) != 1) {
-                    if (SSDsr_SetErrorMsg(dsr, s_08168300, file) != 1)
-                        CDispatcher_SendError2Router(dsr->router, s_081683a8);
+                    if (SSDsr_SetErrorMsg(dsr, "Error: Unable to create VQV file ", file) != 1)
+                        CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                     return 3;
                 }
             }
             if (dsr->vqv == 0) {
-                if (SS_GetFilePath(dsr->router, s_08168324, file, &path) != 1) {
-                    if (SSDsr_SetErrorMsg(dsr, s_08168338, file) != 1)
-                        CDispatcher_SendError2Router(dsr->router, s_081683a8);
+                if (SS_GetFilePath(dsr->router, "recogfile_dirname", file, &path) != 1) {
+                    if (SSDsr_SetErrorMsg(dsr, "Error: Unable to get full filepath for ", file) != 1)
+                        CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                     SS_FreePath(path);
                     return 3;
                 }
@@ -99,24 +94,24 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
     dsr->f16[3] = max_results;
     if (rules != 0) {
         if (DsrF_SetParam(dsr->handle, 0x105, rules) != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_081683a8);
+            if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
             return 3;
         }
     }
     if (init_timeout >= 0) {
         if (DsrF_SetParam(dsr->handle, 0x107, init_timeout) != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_081683a8);
+            if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
             return 3;
         }
     }
     if (max_timeout >= 0) {
         if (DsrF_SetParam(dsr->handle, 0x10b, max_timeout) != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_081683a8);
+            if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
             return 3;
         }
@@ -124,8 +119,8 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
     if (training == 0) {
         if (fin_timeout >= 0) {
             if (DsrF_SetParam(dsr->handle, 0x108, fin_timeout) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_081683a8);
+                if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                    CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                 SS_FreePath(path);
                 return 3;
             }
@@ -133,15 +128,15 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
     } else {
         if (fin_timeout >= 0) {
             if (DsrF_SetParam(dsr->handle, 0x10d, fin_timeout) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_081683a8);
+                if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                    CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                 SS_FreePath(path);
                 return 3;
             }
         }
     }
     if (DsrF_GetStarRecStatus(dsr->handle, &s.state) != 0) {
-        CDispatcher_SendError2Router(dsr->router, s_08168360);
+        CDispatcher_SendError2Router(dsr->router, "ERROR: DsrF_GetStarRecStatus()");
         SS_FreePath(path);
         return 3;
     }
@@ -153,30 +148,30 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
                     dsr->f128[0] = 0;
                 }
                 if (StarRec_PAL_MutexWait(dsr->lock) != 0) {
-                    if (SSDsr_SetErrorMsg(dsr, s_08168380, 0) != 1)
-                        CDispatcher_SendError2Router(dsr->router, s_081683a8);
+                    if (SSDsr_SetErrorMsg(dsr, "Error: StarRec_PAL_MutexWait() failed", 0) != 1)
+                        CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                 }
                 StarRec_PAL_remove(path);
                 if (StarRec_PAL_MutexSignal(dsr->lock) != 0) {
-                    if (SSDsr_SetErrorMsg(dsr, s_081683d4, 0) != 1)
-                        CDispatcher_SendError2Router(dsr->router, s_081683a8);
+                    if (SSDsr_SetErrorMsg(dsr, "Error: StarRec_PAL_MutexSignal() failed", 0) != 1)
+                        CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                 }
                 if (DsrF_SetParam(dsr->handle, 0x113, path) != 0) {
-                    if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                        CDispatcher_SendError2Router(dsr->router, s_081683a8);
+                    if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                        CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                     SS_FreePath(path);
                     return 3;
                 }
             } else {
-                if (SSDsr_SetErrorMsg(dsr, s_08168404, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_081683a8);
+                if (SSDsr_SetErrorMsg(dsr, "Error: Invalid state to record cleared signal", 0) != 1)
+                    CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                 SS_FreePath(path);
                 return 3;
             }
             dsr->f128[0] = (int)internStarRec_PAL_malloc(StarRec_PAL_strlen(path) + 1);
             if (dsr->f128[0] == 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_08168434, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_081683a8);
+                if (SSDsr_SetErrorMsg(dsr, "Error: Can't allocate memory", 0) != 1)
+                    CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                 SS_FreePath(path);
                 return 3;
             }
@@ -185,28 +180,31 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
         SS_FreePath(path);
     } else if (vqv == 1) {
         if (StarRec_PAL_MutexWait(dsr->audioLock) != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_08168454, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_081683a8);
+            if (SSDsr_SetErrorMsg(dsr, "Error: StarRec_PAL_MutexWait() recog_service->DSR_Locking_Mutex failed",
+                0) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
         }
         if (dsr->f200[0] == 0) {
             if (DsrF_SetParam(dsr->handle, 30000, 1) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_081683a8);
+                if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                    CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                 return 3;
             }
         } else {
             if (StarRec_PAL_MutexSignal(dsr->audioLock) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816849c, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_081683a8);
+                if (SSDsr_SetErrorMsg(dsr, "Error: StarRec_PAL_MutexSignal() recog_service->DSR_Locking_Mutex failed",
+                    0) != 1)
+                    CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
             }
-            if (SSDsr_SetErrorMsg(dsr, s_081684e8, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_081683a8);
+            if (SSDsr_SetErrorMsg(dsr, "Error: Recording VQV already set", 0) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
             return 3;
         }
         dsr->f200[0] = 1;
         if (StarRec_PAL_MutexSignal(dsr->audioLock) != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_0816849c, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_081683a8);
+            if (SSDsr_SetErrorMsg(dsr, "Error: StarRec_PAL_MutexSignal() recog_service->DSR_Locking_Mutex failed",
+                0) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
         }
     }
     err = DsrF_StartRecog(dsr->handle);
@@ -215,8 +213,8 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
             internStarRec_PAL_free((void *)dsr->f128[0]);
             dsr->f128[0] = 0;
         }
-        if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_081683a8);
+        if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
         if ((vqv == 1) & (dsr->f200[0] == 1)) {
             DsrF_SetParam(dsr->handle, 30000, 0);
             dsr->f200[0] = 0;
@@ -229,8 +227,8 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
     if (training == 0) {
         dsr->eventValue = 0;
         if (SSDsr_RegisterDSRCallbackEventChange(dsr, SSDsr_EventCallback, dsr) != 0) {
-            if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_081683a8);
+            if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
             if ((vqv == 1) & (dsr->f200[0] == 1)) {
                 DsrF_SetParam(dsr->handle, 30000, 0);
                 dsr->f200[0] = 0;
@@ -239,32 +237,33 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
         }
         if (dsr->vqv != 0) {
             if (DsrF_RegisterCallbackEx(dsr->handle, 7, SSDsr_RecogCallback, dsr) != 0)
-                CDispatcher_SendError2Router(dsr->router, s_0816850c);
+                CDispatcher_SendError2Router(dsr->router, "ERROR: DSR_StartRecog(), DsrF_RegisterCallbackEx() failed.");
         } else {
             if (DsrF_RegisterCallbackEx(dsr->handle, 7, 0, 0) != 0)
-                CDispatcher_SendError2Router(dsr->router, s_08168548);
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_StartRecog: DsrF_RegisterCallbackEx() reset callback failed");
         }
     }
     if (SSDsr_SignalizeStartAMXAudioInput(dsr) != 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_08168588, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_081683a8);
-        CDispatcher_SendError2Router(dsr->router, s_081685c4);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Can not signalize to send the AMX audio input data", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
+        CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SignalizeStartAMXAudioInput() failed");
     }
     if (StarRec_PAL_MutexWait(dsr->fileLock) != 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_08168600, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_081683a8);
+        if (SSDsr_SetErrorMsg(dsr, "Error: StarRec_PAL_MutexWait() FromFile_Mutex failed", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
     }
     if (dsr->file != 0) {
         StarRec_PAL_fclose(dsr->file);
         dsr->file = 0;
     }
     if (StarRec_PAL_MutexSignal(dsr->fileLock) != 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_08168638, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_081683a8);
+        if (SSDsr_SetErrorMsg(dsr, "Error: StarRec_PAL_MutexSignal() FromFile_Mutex failed", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
     }
     if (StarRec_PAL_MutexWait(dsr->lock) != 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_08168380, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_081683a8);
+        if (SSDsr_SetErrorMsg(dsr, "Error: StarRec_PAL_MutexWait() failed", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
     }
     if (dsr->started != 3) {
         if (training == 0)
@@ -273,8 +272,8 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
             dsr->started = 0;
     }
     if (StarRec_PAL_MutexSignal(dsr->lock) != 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_081683d4, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_081683a8);
+        if (SSDsr_SetErrorMsg(dsr, "Error: StarRec_PAL_MutexSignal() failed", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
     }
     return 0;
 }

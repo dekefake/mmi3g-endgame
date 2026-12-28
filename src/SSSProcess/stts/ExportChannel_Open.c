@@ -21,11 +21,6 @@ int ExportRemoteWriteThread(struct Chan *chan) __asm__("FUN_080e4bf4");
 int ExportChannel_Shut(struct ExportOps *ops) __asm__("FUN_080e39b8");
 int ExportChannel_Open(struct ExportOps *ops) __asm__("FUN_080e442c");
 
-extern char s_0816558c[], s_081655d4[], s_081655e4[], s_08165640[], s_08165654[], s_08165850[], s_081656b4[],
-    s_081656cc[], s_08165734[], s_0816579c[], s_081657b4[], s_081657c8[], s_08165824[], s_08165890[], s_081658a4[],
-    s_081658f4[], s_08165948[], s_08165974[], s_081659b8[], s_08165a04[], s_08165a1c[], s_08165a84[], s_08165aec[],
-    s_08165b38[];
-
 int ExportChannel_Open(struct ExportOps *ops)
 {
     int ret = 0;
@@ -41,78 +36,98 @@ int ExportChannel_Open(struct ExportOps *ops)
         chan->state = 3;
         chan->f76[0] = 64;
         if (SSSConfigMgr_Request(*(const char **)chan->port, &chan->mgr) != 0) {
-            ExportChannel_Send(chan, s_0816558c);
+            ExportChannel_Send(chan, "ExportChannel_Run(): SSSConfigMgr_Request() failed, shutdown service.");
             ret = 4;
-        } else if (ConfigMgr_GetValueIntegerElem(chan->mgr, chan->port->handle, s_081655d4, 0, &chan->f20) != 0) {
-            ExportChannel_Send(chan, s_081655e4);
+        } else if (ConfigMgr_GetValueIntegerElem(chan->mgr, chan->port->handle, "EnableService", 0, &chan->f20) != 0) {
+            ExportChannel_Send(chan,
+                "ExportChannel_Run(): ConfigMgr_GetValueIntegerElem(EnableService) failed, shutdown service.");
             ret = 4;
-        } else if (ConfigMgr_GetValueIntegerElem(chan->mgr, chan->port->handle, s_08165640, 0, &chan->closed) != 0) {
-            ExportChannel_Send(chan, s_08165654);
+        } else if (ConfigMgr_GetValueIntegerElem(chan->mgr, chan->port->handle, "DefaultChannelUsed", 0,
+            &chan->closed) != 0) {
+            ExportChannel_Send(chan,
+                "ExportChannel_Run(): ConfigMgr_GetValueIntegerElem(DefaultChannel) failed, shutdown service.");
             ret = 4;
         } else if (GCFParse_Init(&chan->parser) != 0) {
-            ExportChannel_Send(chan, s_08165850);
+            ExportChannel_Send(chan, "ExportChannel_Run(): GCFParse_Init() failed, shutdown service.");
             ret = 4;
-        } else if (StarRec_PAL_ThreadInit((void **)&chan->f100, s_081656b4, 3) != 0) {
-            ExportChannel_Send(chan, s_081656cc);
+        } else if (StarRec_PAL_ThreadInit((void **)&chan->f100, "ExportRemoteWriteThread", 3) != 0) {
+            ExportChannel_Send(chan,
+                "ExportChannel_Run(): StarRec_PAL_ThreadInit() init of ExportRemoteWriteThread failed, shutdown "
+                "service.");
             ret = 4;
         } else if (StarRec_PAL_ThreadCreate((void *)chan->f100, ExportRemoteWriteThread, chan) != 0) {
-            ExportChannel_Send(chan, s_08165734);
+            ExportChannel_Send(chan,
+                "ExportChannel_Run(): StarRec_PAL_ThreadCreate() for ExportRemoteWriteThread failed, shutdown "
+                "service.");
             ret = 4;
         } else if (chan->f20 <= 0) {
-            ExportChannel_SendInfo2Router(chan, s_0816579c);
+            ExportChannel_SendInfo2Router(chan, "Service deactivated.");
             chan->state = 2;
-        } else if (ExportConfig_GetString(chan->mgr, chan->port->handle, s_081657b4, (char **)&chan->f32) != 0) {
-            ExportChannel_Send(chan, s_081657c8);
+        } else if (ExportConfig_GetString(chan->mgr, chan->port->handle, "RemoteServiceName",
+            (char **)&chan->f32) != 0) {
+            ExportChannel_Send(chan,
+                "ExportChannel_Run(): sExport_LoadConfigString(remoteChannelName) failed, shutdown service.");
             ret = 4;
         } else if (ExportConfig_Load(chan, (void *)chan->f32, (struct ConfigSet *)&chan->f56) != 0) {
             ret = 4;
         } else if ((chan->reply = internStarRec_PAL_calloc(1, 64)) == 0) {
-            ExportChannel_Send(chan, s_08165824);
+            ExportChannel_Send(chan, "ExportChannel_Run(): no memory available.");
             ret = 3;
         } else if (GCFParse_Init((void **)&chan->f76[1]) != 0) {
-            ExportChannel_Send(chan, s_08165850);
+            ExportChannel_Send(chan, "ExportChannel_Run(): GCFParse_Init() failed, shutdown service.");
             ret = 4;
-        } else if (ConfigMgr_GetValueIntegerElem(chan->mgr, chan->port->handle, s_08165890, 0, &blocking) != 0) {
-            ExportChannel_Send(chan, s_081658a4);
+        } else if (ConfigMgr_GetValueIntegerElem(chan->mgr, chan->port->handle, "BlockingConnMode", 0,
+            &blocking) != 0) {
+            ExportChannel_Send(chan, "ExportChannel_Run(): ConfigMgr_GetValueIntegerElem() failed, shutdown service.");
             ret = 4;
         } else {
             if (blocking != 0 || chan->closed != 0) {
-                ExportChannel_SendInfo2Router(chan, s_081658f4);
+                ExportChannel_SendInfo2Router(chan,
+                    "configured for blocking connect, please start the sss with the speech_api_server");
                 err = ExportChannel_Connect(chan, 0, 10);
                 if (err == 0)
-                    ExportChannel_SendInfo2Router(chan, s_08165948);
+                    ExportChannel_SendInfo2Router(chan, "established connection to speech_api_server");
             } else {
                 err = ExportChannel_Connect(chan, 1, 10);
                 if (err == 0)
-                    ExportChannel_SendInfo2Router(chan, s_08165948);
+                    ExportChannel_SendInfo2Router(chan, "established connection to speech_api_server");
             }
             if (err != 0) {
                 if (err != 4) {
-                    ExportChannel_Send(chan, s_08165974);
+                    ExportChannel_Send(chan, "ExportChannel_Run(): sExport_Connect() failed, shutdown service.");
                     ret = 4;
                 } else {
-                    ExportChannel_SendInfo2Router(chan, s_081659b8);
-                    if (StarRec_PAL_ThreadInit((void **)&chan->f88, s_08165a04, 3) != 0) {
-                        ExportChannel_Send(chan, s_08165a1c);
+                    ExportChannel_SendInfo2Router(chan,
+                        "unable to connect to speech_api_server, finishing startup and retry later");
+                    if (StarRec_PAL_ThreadInit((void **)&chan->f88, "ExportRemoteReadThread", 3) != 0) {
+                        ExportChannel_Send(chan,
+                            "ExportChannel_Run(): StarRec_PAL_ThreadInit() init of ExportRemoteReadThread failed, "
+                            "shutdown service.");
                         ret = 4;
                     } else if (StarRec_PAL_ThreadCreate((void *)chan->f88, ExportRemoteReadThread, chan) != 0) {
-                        ExportChannel_Send(chan, s_08165a84);
+                        ExportChannel_Send(chan,
+                            "ExportChannel_Run(): StarRec_PAL_ThreadCreate() for ExportRemoteReadThread failed, "
+                            "shutdown service.");
                         ret = 4;
                     } else {
                         chan->state = 2;
                     }
                 }
-            } else if (StarRec_PAL_ThreadInit((void **)&chan->f88, s_08165a04, 3) != 0) {
-                ExportChannel_Send(chan, s_08165a1c);
+            } else if (StarRec_PAL_ThreadInit((void **)&chan->f88, "ExportRemoteReadThread", 3) != 0) {
+                ExportChannel_Send(chan,
+                    "ExportChannel_Run(): StarRec_PAL_ThreadInit() init of ExportRemoteReadThread failed, shutdown "
+                    "service.");
                 ret = 4;
             } else if (StarRec_PAL_ThreadCreate((void *)chan->f88, ExportRemoteReadThread, chan) != 0) {
-                ExportChannel_Send(chan, s_08165a84);
+                ExportChannel_Send(chan,
+                    "ExportChannel_Run(): StarRec_PAL_ThreadCreate() for ExportRemoteReadThread failed, shutdown "
+                    "service.");
                 ret = 4;
             } else if (ExportChannel_RegisterRemote(chan) != 0) {
-                ExportChannel_Send(chan, s_08165aec);
+                ExportChannel_Send(chan, "ExportChannel_Run(): sExport_Register_Remote() failed, shutdown service.");
                 ret = 4;
             } else if (ExportChannel_RegisterLocal(chan) != 0) {
-                ExportChannel_Send(chan, s_08165b38);
+                ExportChannel_Send(chan, "ExportChannel_Run(): sExport_Register_Local() failed, shutdown service.");
                 ret = 4;
             } else {
                 chan->state = 2;

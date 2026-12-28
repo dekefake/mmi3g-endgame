@@ -131,10 +131,6 @@ union AmxValue {
     char *s;
 };
 
-extern const char str_amx_file[] __asm__("s_08171f54");
-extern const char str_CH[] __asm__("d_08172720");
-extern const char str_AMX[] __asm__("s_08172724");
-
 void CDC_ThrowMsg(void *d, const char *text, const char *file, int line, int type, int ret);
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 int StarRec_PAL_MutexWait(void *m);

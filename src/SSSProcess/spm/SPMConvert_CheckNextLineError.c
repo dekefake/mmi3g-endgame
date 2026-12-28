@@ -3,8 +3,6 @@
 
 int SPMConvert_CheckNextLineError(struct SPMConverter *conv, int error, int *more) __asm__("FUN_080759f4");
 
-extern char s_08148070[], s_081480b4[];
-
 int SPMConvert_CheckNextLineError(struct SPMConverter *conv, int error, int *more)
 {
     int ret = 1;
@@ -17,7 +15,7 @@ int SPMConvert_CheckNextLineError(struct SPMConverter *conv, int error, int *mor
             failed = 1;
         else if (StarRecSML_GetState(conv->sml, &state, &line) != 0)
             failed = 1;
-        else if (dynstring_append(conv->text, s_08148070, line,
+        else if (dynstring_append(conv->text, "StarRecSML_CheckNextLine() in SML line %d failed with error %d.\n", line,
                                   error) != 0)
             failed = 1;
         if (failed == 0) {
@@ -30,11 +28,11 @@ int SPMConvert_CheckNextLineError(struct SPMConverter *conv, int error, int *mor
             }
         } else {
             if (conv->stopOnError == 0) {
-                CDispatcher_SendError2Router(conv->cdispatcher, s_081480b4);
+                CDispatcher_SendError2Router(conv->cdispatcher, "StarRecSML_CheckNextLine() failed.");
                 ret = 0;
                 *more = 0;
             } else {
-                CDispatcher_SendInfo2Router(conv->cdispatcher, s_081480b4);
+                CDispatcher_SendInfo2Router(conv->cdispatcher, "StarRecSML_CheckNextLine() failed.");
             }
         }
     }

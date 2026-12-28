@@ -13,8 +13,6 @@ int GdmDb_FindCall(struct GdmDb *db, const char *name) __asm__("FUN_080533a4");
 
 int GdmDb_LoadTimeouts(struct GdmDb *db, const char *path, int timeout) __asm__("FUN_08053400");
 
-extern char s_0811c420[];
-
 int GdmDb_LoadTimeouts(struct GdmDb *db, const char *path, int timeout)
 {
     void *cfg = 0;
@@ -52,7 +50,7 @@ int GdmDb_LoadTimeouts(struct GdmDb *db, const char *path, int timeout)
                 if (buf != 0) {
                     i = 0;
                     while (done != 1) {
-                        r = ConfigMgr_GetKeyElem(cfg, s_0811c420, i, &key, &len);
+                        r = ConfigMgr_GetKeyElem(cfg, "GCFGDM_CallTimeout", i, &key, &len);
                         if (r == 0) {
                             if (len + 1 > size) {
                                 size = (len + 1) / 5 * 5 + 5;
@@ -67,7 +65,7 @@ int GdmDb_LoadTimeouts(struct GdmDb *db, const char *path, int timeout)
                             if (buf != 0) {
                                 StarRec_PAL_strncpy(buf, key, len);
                                 buf[len] = 0;
-                                if (ConfigMgr_GetValueIntegerElem(cfg, s_0811c420, buf, 0, &value) == 0) {
+                                if (ConfigMgr_GetValueIntegerElem(cfg, "GCFGDM_CallTimeout", buf, 0, &value) == 0) {
                                     id = GdmDb_FindCall(db, buf);
                                     if (id >= 0) {
                                         if (value > 0)

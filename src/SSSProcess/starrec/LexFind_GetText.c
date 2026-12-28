@@ -13,9 +13,9 @@ static inline int Lex_Hash(const char *s)
 
 static inline void Lex_InitCrypto(void)
 {
-    if (crypto_ready == 0) {
+    if (lexFind_cryptoReady == 0) {
         CRYPTO_InitData();
-        crypto_ready = 1;
+        lexFind_cryptoReady = 1;
     }
 }
 

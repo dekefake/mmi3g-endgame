@@ -9,9 +9,6 @@ const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int StarRec_Pdb_DeInit(void **pdb) __asm__("FUN_080a4a08");
 int SSDsr_Finish(struct SSDsr *dsr) __asm__("FUN_080e9970");
 
-extern char s_08168360[], s_081683fc[], s_08168de0[], s_08168e24[], s_08168e68[], s_08168eb0[], s_08168ee0[];
-extern char s_08168f1c[], s_08168f38[], s_08168f5c[], s_08168f84[], s_08168fc0[], s_08169000[];
-
 int SSDsr_Finish(struct SSDsr *dsr)
 {
     unsigned short state[2];
@@ -22,42 +19,45 @@ int SSDsr_Finish(struct SSDsr *dsr)
     if (dsr == 0)
         return 3;
     if (StarRec_PAL_MutexWait(dsr->audioLock) != 0)
-        CDispatcher_SendError2Router(dsr->router, s_08168de0);
+        CDispatcher_SendError2Router(dsr->router, "ERROR: SSDsr_Finish() StarRec_PAL_MutexWait() DSR locking failed");
     dsr->f36 = clear;
     if (StarRec_PAL_MutexWait(dsr->fileLock) != 0)
-        CDispatcher_SendError2Router(dsr->router, s_08168e24);
+        CDispatcher_SendError2Router(dsr->router,
+            "ERROR: SSDsr_Finish() StarRec_PAL_MutexWait() FromFile_Mutex failed");
     if (dsr->file != 0) {
         StarRec_PAL_fclose(dsr->file);
         dsr->file = (void *)clear;
     }
     if (StarRec_PAL_MutexSignal(dsr->fileLock) != 0)
-        CDispatcher_SendError2Router(dsr->router, s_08168e68);
+        CDispatcher_SendError2Router(dsr->router,
+            "ERROR: SSDsr_Finish() StarRec_PAL_MutexSignal() FromFile_Mutex failed");
     if (dsr->handle >= 0) {
         if (DsrF_GetStarRecStatus(dsr->handle, state) != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_08168eb0);
+            CDispatcher_SendError2Router(dsr->router, "ERROR: SSDsr_Finish() DsrF_GetStarRecStatus()");
         } else if (state[0] == 5 || state[0] == 12 || state[0] == 10) {
             if (SSDsr_AbortRecog(dsr) != 0) {
                 if (StarRec_PAL_MutexSignal(dsr->audioLock) != 0)
-                    CDispatcher_SendError2Router(dsr->router, s_08168ee0);
+                    CDispatcher_SendError2Router(dsr->router,
+                        "ERROR: SSDsr_Finish(), StarRec_PAL_MutexSignal() failed.");
                 dsr->f36 = 1;
                 return 3;
             }
         }
         if (DsrF_GetStarRecStatus(dsr->handle, state) != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_08168360);
+            CDispatcher_SendError2Router(dsr->router, "ERROR: DsrF_GetStarRecStatus()");
         } else if (state[0] == 14 || state[0] == 11 || state[0] == 13 || state[0] == 15) {
             if (DsrF_AbortEnroll(dsr->handle) != 0)
-                CDispatcher_SendError2Router(dsr->router, s_08168f1c);
+                CDispatcher_SendError2Router(dsr->router, "ERROR: DsrF_AbortEnroll()");
         }
         if (dsr->pdb != 0) {
             if (StarRec_Pdb_DeInit(&dsr->pdb) != 0)
-                CDispatcher_SendError2Router(dsr->router, s_08168f38);
+                CDispatcher_SendError2Router(dsr->router, "ERROR: StarRec_Pdb_DeInit() failed.");
         }
         if (DsrF_Abort(dsr->handle) != 0) {
             if (StarRec_PAL_MutexSignal(dsr->audioLock) != 0)
-                CDispatcher_SendError2Router(dsr->router, s_08168ee0);
-            if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_08168f5c);
+                CDispatcher_SendError2Router(dsr->router, "ERROR: SSDsr_Finish(), StarRec_PAL_MutexSignal() failed.");
+            if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                CDispatcher_SendError2Router(dsr->router, "DSR_Finish: SSDsr_SetErrorMsg() failed");
             dsr->f36 = 1;
             return 3;
         }
@@ -71,12 +71,12 @@ int SSDsr_Finish(struct SSDsr *dsr)
         }
     }
     if (StarRec_PAL_MutexWait(dsr->lock) != 0)
-        CDispatcher_SendError2Router(dsr->router, s_08168f84);
+        CDispatcher_SendError2Router(dsr->router, "ERROR: SSDsr_Finish() StarRec_PAL_MutexWait() mutex failed");
     if (dsr->started != 0 && dsr->started != 3)
         dsr->started = 0;
     if (StarRec_PAL_MutexSignal(dsr->lock) != 0)
-        CDispatcher_SendError2Router(dsr->router, s_08168fc0);
+        CDispatcher_SendError2Router(dsr->router, "ERROR: SSDsr_Finish() StarRec_PAL_MutexSignal() mutex failed");
     if (StarRec_PAL_MutexSignal(dsr->audioLock) != 0)
-        CDispatcher_SendError2Router(dsr->router, s_08169000);
+        CDispatcher_SendError2Router(dsr->router, "ERROR: SSDsr_Finish() StarRec_PAL_MutexSignal() DSR locking failed");
     return 0;
 }

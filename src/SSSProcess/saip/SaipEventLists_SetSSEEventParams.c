@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_0815b0dc[], s_0815b118[];
-
 int SaipEventLists_SetSSEEventParams(struct SaipEventLists *lists, struct Saip *saip, struct SaipEvent *event, struct GCFListFV *params)
 {
     int ret = 1;
@@ -18,8 +16,8 @@ int SaipEventLists_SetSSEEventParams(struct SaipEventLists *lists, struct Saip *
         while (i < event->paramCnt && ret == 1) {
             id = event->params[i];
             if (SAIP_GetSSEData(saip, id, &value) != 1) {
-                SAIP_SendError(saip, s_0815b0dc);
-                str = s_0815b118;
+                SAIP_SendError(saip, "saipEvent_SetSSEEventParams(): SAIP_GetSSEData() failed.");
+                str = "";
             } else {
                 str = value;
             }

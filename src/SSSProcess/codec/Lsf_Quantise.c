@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -fno-unit-at-a-time */
 #include "acelp.h"
 
-static const short acosSeries[14] = {16383, -13271, -1467, -522, -262, -154, -100, -68, -48, -34, -23, -15, -9, -2};
-static const int cosSeries[5] = {-2552168, -8144229, 2540482, -244040, 11678};
+const short lsfAcosSeries[14] = {16383, -13271, -1467, -522, -262, -154, -100, -68, -48, -34, -23, -15, -9, -2};
+const int lsfCosSeries[5] = {-2552168, -8144229, 2540482, -244040, 11678};
 
 void Lattice_Quantise(const int *lsf, int low, int high, int *out, AcelpSearchLattice lattice, short *steps) __asm__("FUN_08116120");
 short Lattice_Index(const short *steps, AcelpSearchLattice lattice) __asm__("FUN_08116370");
@@ -16,12 +16,12 @@ static inline short Lsp_Acos(int x)
     square = ((x * x) >> 14) - 32768;
     prev = x;
     cur = ((square - 16384) * x) >> 14;
-    sum = acosSeries[0] + ((x * acosSeries[1] + cur * acosSeries[2] + 16384) >> 15);
+    sum = lsfAcosSeries[0] + ((x * lsfAcosSeries[1] + cur * lsfAcosSeries[2] + 16384) >> 15);
     for (i = 3; i < 14; i++) {
         next = ((square * cur) >> 14) - prev;
         prev = cur;
         cur = next;
-        sum += (cur * acosSeries[i] + 16384) >> 15;
+        sum += (cur * lsfAcosSeries[i] + 16384) >> 15;
     }
     return sum;
 }
@@ -35,13 +35,13 @@ static inline int Lsf_Cos(int x)
     long long next, sum;
 
     sum = 0;
-    sum += (((long long)cosSeries[0] * prev) >> 22);
-    sum += (((long long)cosSeries[1] * cur) >> 22);
+    sum += (((long long)lsfCosSeries[0] * prev) >> 22);
+    sum += (((long long)lsfCosSeries[1] * cur) >> 22);
     for (i = 2; i < 5; i++) {
         next = (((long long)y * cur) >> 20) - ((long long)prev << 1);
         prev = cur;
         cur = next >> 1;
-        sum += (next * cosSeries[i]) >> 23;
+        sum += (next * lsfCosSeries[i]) >> 23;
     }
     return sum;
 }

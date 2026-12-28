@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "chart.h"
 
-extern int chart_once __asm__("d_0817fe68");
+extern int tag_once;
 
 struct Tag *Tag_Combine(struct Chart *chart, struct Tag *tag, struct Tag *other) __asm__("FUN_08110980");
 struct Tag *Tag_MergeLists(struct Chart *chart, struct Tag *list, struct Tag *other) __asm__("FUN_08110b74");
@@ -22,7 +22,7 @@ static inline struct Tag *Tag_Merge(struct Chart *chart, struct Tag *tag, struct
                 tag = Tag_Combine(chart, tag, other);
                 if (chart->error != 0)
                     return 0;
-            } while (chart_once);
+            } while (tag_once);
             return tag;
         case 1:
             tag->type = 6;
@@ -57,7 +57,7 @@ static inline struct Tag *Tag_Merge(struct Chart *chart, struct Tag *tag, struct
                 tag->u.child = Tag_MergeLists(chart, tag->u.child, other->u.child);
                 if (chart->error != 0)
                     return 0;
-            } while (chart_once);
+            } while (tag_once);
             return tag;
         }
         break;
@@ -71,7 +71,7 @@ static inline struct Tag *Tag_Merge(struct Chart *chart, struct Tag *tag, struct
                 tag = Tag_Combine(chart, tag, other);
                 if (chart->error != 0)
                     return 0;
-            } while (chart_once);
+            } while (tag_once);
             return tag;
         case 1:
             tag->type = 6;
@@ -110,13 +110,13 @@ struct Tag *Tag_MergeLists(struct Chart *chart, struct Tag *list, struct Tag *ot
                 *link = Tag_Merge(chart, *link, other);
                 if (chart->error != 0)
                     return 0;
-            } while (chart_once);
+            } while (tag_once);
         } else {
             do {
                 item = Tag_Copy(chart, other);
                 if (chart->error != 0)
                     return 0;
-            } while (chart_once);
+            } while (tag_once);
             item->next = list;
             list = item;
         }

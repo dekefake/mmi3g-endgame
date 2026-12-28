@@ -14,10 +14,6 @@ int prompterLoadOTD(struct PromptInst *inst, const char *fileName, const char *f
 int prompterInitConceptPrompting(struct PromptComp *comp, struct PromptInst *inst, void *configMgr)
     __asm__("FUN_080584cc");
 
-extern char s_08123298[], s_08123578[], s_081235d0[], s_08123630[], s_08123674[], s_081236b4[], s_081236d4[],
-    s_08123720[], s_0812373c[], s_081237ac[], s_081237e8[], s_08123828[], s_08123878[], s_081238d0[], s_08123914[],
-    s_0812395c[], s_081239a4[], s_081239dc[];
-
 int prompterInitConceptPrompting(struct PromptComp *comp, struct PromptInst *inst, void *configMgr)
 {
     int delayTime = 0;
@@ -30,21 +26,26 @@ int prompterInitConceptPrompting(struct PromptComp *comp, struct PromptInst *ins
     } else if (comp->cdispatcher == 0) {
         ret = 6;
     } else if (comp->params == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_08123578);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "prompterInitConceptPrompting: Invalid parameter pPromptCompHdl->pPrompterCompParams !");
         ret = 6;
     } else if (comp->params->svcName == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081235d0);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "prompterInitConceptPrompting: Invalid parameter pPromptCompHdl->pPrompterCompParams->svcName !");
         ret = 6;
     } else if (inst == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_08123630);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "prompterInitConceptPrompting: Invalid parameter pPromptInstHdl !");
         ret = 6;
     } else if (configMgr == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_08123674);
+        CDispatcher_SendError2Router(comp->cdispatcher, "prompterInitConceptPrompting: Invalid parameter pConfigMgr !");
         ret = 6;
-    } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->params->svcName, s_081236b4, 0, 0, 10000, 0,
+    } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->params->svcName, "Prompter_MarkerEventDelayTime", 0, 0,
+        10000, 0,
                                                 &delayTime)
                != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081236d4);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "prompterInitConceptPrompting: ConfigMgr_GetValueIntegerElemDef() failed !");
         ret = 9;
     } else {
         if (delayTime > 0) {
@@ -55,9 +56,12 @@ int prompterInitConceptPrompting(struct PromptComp *comp, struct PromptInst *ins
         } else {
             inst->f196 = 0;
         }
-        if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->params->svcName, s_08123720, 0, 0, 1000, 0, &scrapTime)
+        if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->params->svcName, "Prompter_TTSOutputScrapTime", 0, 0,
+            1000, 0, &scrapTime)
             != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812373c);
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "prompterInitConceptPrompting: ConfigMgr_GetValueIntegerElemDef() PROMPTER_KEY_TTS_OUTPUT_SCRAP_TIME "
+                "failed !");
             ret = 9;
         } else {
             if (scrapTime > 0)
@@ -66,13 +70,16 @@ int prompterInitConceptPrompting(struct PromptComp *comp, struct PromptInst *ins
                 inst->f204 = 0;
             err = StarRec_LL_init(&inst->markers);
             if (err != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_081237ac);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitConceptPrompting: StarRec_LL_init() failed !");
                 ret = 9;
             } else if (StarRec_PAL_MutexInit(&inst->markerDelayMutex) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_081237e8);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitConceptPrompting: StarRec_PAL_MutexInit() failed !");
                 ret = 9;
             } else if (StarRec_PAL_MutexInit(&inst->userlevelMutex) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_08123828);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitConceptPrompting: StarRec_PAL_MutexInit() pUserlevelMutex failed !");
                 ret = 9;
             } else {
                 inst->userlevel = 0;
@@ -81,29 +88,35 @@ int prompterInitConceptPrompting(struct PromptComp *comp, struct PromptInst *ins
                 inst->f260 = 1;
                 StarRec_PAL_srand(0);
                 if (CDispatcher_GetSvcCompHandle(comp->cdispatcher, comp->params->f8, &inst->veRules) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08123878);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterInitConceptPrompting: CDispatcher_GetSvcCompHandle() pUserlevelMutex failed !");
                     ret = 9;
-                } else if (CDispatcher_GetSvcConfig(comp->cdispatcher, comp->params->svcName, s_08123298,
+                } else if (CDispatcher_GetSvcConfig(comp->cdispatcher, comp->params->svcName, "otdfile",
                                                     &inst->otdConfig)
                            != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_081238d0);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterInitConceptPrompting: CDispatcher_GetSvcConfig() failed !");
                     ret = 9;
                 } else if (inst->otdConfig == 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08123914);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterInitConceptPrompting: No OTD file default name entry defined !");
                     ret = 9;
                 } else if (StarRec_PAL_strlen(inst->otdConfig->value) != 0) {
                     if (prompterExtractOTDFileNamePath(inst, inst->otdConfig->value, &inst->f156, &inst->f160) != 1) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812395c);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterInitConceptPrompting: prompterExtractOTDFileNamePath() failed !");
                         ret = 9;
                     } else if (inst->f156 != 0 && inst->f160 != 0) {
                         ret = prompterLoadOTD(inst, inst->f156->str, inst->f160->str);
                         if (ret == 12)
                             ret = 1;
                         else if (ret != 1)
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_081239a4);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterInitConceptPrompting: Error loading OTD file !");
                     }
                 } else {
-                    CDispatcher_SendInfo2Router(comp->cdispatcher, s_081239dc);
+                    CDispatcher_SendInfo2Router(comp->cdispatcher,
+                        "prompterInitConceptPrompting: Empty default configuration otdfile parameter");
                 }
             }
         }

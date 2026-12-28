@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "chart.h"
 
-extern int chart_once __asm__("d_0817fe74");
+extern int chart_once;
 
 static inline struct ChartBlock *Chart_NewBlock(struct Chart *chart)
 {

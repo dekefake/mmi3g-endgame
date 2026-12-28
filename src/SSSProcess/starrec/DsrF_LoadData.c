@@ -52,8 +52,6 @@ struct SrecSearch {
     int f4584;
 };
 
-extern char s_0815ea0c[], s_0815ea2c[], s_0815ea34[], s_0815ea3c[], s_0815f518[], s_0815f5a4[], s_0815f5c8[];
-
 char *Files_MakeFileName(const char *dir, const char *name);
 void DsrParam_Lock(void) __asm__("FUN_08105284");
 void DsrParam_Unlock(void) __asm__("FUN_081052a0");
@@ -95,7 +93,7 @@ int DsrF_LoadData(int handle, int *nwords)
         }
         if (state == 3 || state == 4 || state == 11 || state == 13) {
             if (Srec_FreeData(dsr->srec) != 0) {
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f518);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "fatal error releasing application data memory");
                 DsrParam_Unlock();
                 return 21;
             }
@@ -123,7 +121,7 @@ int DsrF_LoadData(int handle, int *nwords)
         ret = Srec_LoadModelFile(srec, name, config->f4916 != 0);
     }
     if (ret != 0) {
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f5a4);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: reading application data: ");
         StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
         Files_FreeName(&name);
         DsrParam_Unlock();
@@ -139,14 +137,16 @@ int DsrF_LoadData(int handle, int *nwords)
         char number[16];
         char text[64];
 
-        Text_Invert(DSR_handles[handle]->message, 513, s_0815ea0c);
-        Text_Invert(text, 64, s_0815ea3c);
+        Text_Invert(DSR_handles[handle]->message, 513,
+            "\231\236\213\236\223\337\232\215\215\220\215\305\337"
+            "\223\226\234\232\221\214\232\337\211\226\220\223\236\213\226\220\221");
+        Text_Invert(text, 64, "\305\337\222\236\207\337\236\223\223\220\210\232\233\337");
         StarRec_PAL_strcat(DSR_handles[handle]->message, text);
         StarRec_PAL_strcat(DSR_handles[handle]->message, int2dezstr(License_GetMaxWords((void *)DSR_handles[handle]->memory), number));
-        Text_Invert(text, 64, s_0815ea34);
+        Text_Invert(text, 64, "\323\337\212\214\232\233\337");
         StarRec_PAL_strcat(DSR_handles[handle]->message, text);
         StarRec_PAL_strcat(DSR_handles[handle]->message, int2dezstr(count, number));
-        Text_Invert(text, 64, s_0815ea2c);
+        Text_Invert(text, 64, "\337\210\220\215\233\214");
         StarRec_PAL_strcat(DSR_handles[handle]->message, text);
     }
     if (code != 0) {
@@ -163,7 +163,7 @@ int DsrF_LoadData(int handle, int *nwords)
                                   Srec_GetPhoneCount(srec), Srec_GetWordText, srec) != 0) {
                 int err = Srec_FreeData(DSR_handles[handle]->srec);
 
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f5c8);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error generating data");
                 DsrParam_Unlock();
                 return err;
             }

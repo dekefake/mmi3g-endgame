@@ -29,8 +29,6 @@ int GcfGdm_Error(struct GdmChan *c, const char *msg) __asm__("FUN_0804e50c");
 void GcfGdm_Reset(struct GdmChan *c) __asm__("FUN_0804c298");
 int GcfGdm_SetStateName(struct GdmChan *c, const char *state) __asm__("FUN_0804c488");
 
-extern const char str_ERROR[] __asm__("s_0811be44");
-
 int GcfGdm_Connect(struct GdmChan *c, const char *text, void *params) __asm__("FUN_0804c5c4");
 
 int GcfGdm_Connect(struct GdmChan *c, const char *text, void *params)
@@ -68,7 +66,7 @@ int GcfGdm_Connect(struct GdmChan *c, const char *text, void *params)
     __asm__("" : "+r" (ret));
     if (ret == 2) {
         GcfGdm_Reset(c);
-        if (GcfGdm_SetStateName(c, str_ERROR) != 0)
+        if (GcfGdm_SetStateName(c, "ERROR") != 0)
             GcfGdm_SendError(c, 0, 24, 0);
     }
     return ret;

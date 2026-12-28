@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "gdmres.h"
 
-extern const unichar d_08179422[];
+extern const unichar gdmRes_separators[3];
 
 void GdmRes_OpFieldText(struct GdmRes *res)
 {
@@ -17,7 +17,7 @@ void GdmRes_OpFieldText(struct GdmRes *res)
     if (res->error == 0) {
         node = GdmRes_FindNode(list, no, path);
         if (node != 0 && node->type <= 1) {
-            value = GdmRes_Join(res, node->value, d_08179422);
+            value = GdmRes_Join(res, node->value, gdmRes_separators + 1);
             if (res->error != 0)
                 return;
             GdmRes_PushRef(res, value);

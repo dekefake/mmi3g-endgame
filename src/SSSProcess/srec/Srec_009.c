@@ -1,12 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
-int FUN_0804a190();
+int StarRec_PAL_MapFile();
 
 int Srec_009(int v0, int v4, int v8, int v12) __asm__("FUN_080b3a30");
 
 int Srec_009(int v0, int v4, int v8, int v12)
 {
     int v16;
-    switch (FUN_0804a190(v0, v4, 0, 0, v8, v12)) {
+    switch (StarRec_PAL_MapFile(v0, v4, 0, 0, v8, v12)) {
     case 0:
         v16 = 0;
         break;

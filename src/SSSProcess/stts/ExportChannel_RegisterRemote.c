@@ -4,8 +4,6 @@
 int sss_write(void *connection, const char *data, int size);
 int ExportChannel_RegisterRemote(struct Chan *chan) __asm__("FUN_080e4114");
 
-extern char s_081654b8[], s_081654c0[];
-
 static inline int ExportChannel_Write(void *connection, const char *text)
 {
     return sss_write(connection, text, StarRec_PAL_strlen(text));
@@ -30,8 +28,8 @@ int ExportChannel_RegisterRemote(struct Chan *chan)
         if (ExportChannel_Write(chan->connection, (char *)chan->f56) == 0)
             ret = 5;
         if (chan->closed == 0) {
-            if (ConfigMgr_GetValueArray(chan->mgr, chan->port->handle, s_081654b8, &list) != 0 || list == 0) {
-                ExportChannel_Send(chan, s_081654c0);
+            if (ConfigMgr_GetValueArray(chan->mgr, chan->port->handle, "Export", &list) != 0 || list == 0) {
+                ExportChannel_Send(chan, "sExport_Register_Remote(): unable to load export list.");
                 ret = 5;
             } else {
                 for (; list[i] != 0; i++) {

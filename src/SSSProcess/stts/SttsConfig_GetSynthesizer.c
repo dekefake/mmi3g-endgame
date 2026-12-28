@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_081651b4[], s_081651b8[], s_081651c0[];
-
 int SttsConfig_GetSynthesizer(struct SttsConfig *config, struct DynString *name, int *type)
 {
     int ret = 0;
@@ -14,15 +12,15 @@ int SttsConfig_GetSynthesizer(struct SttsConfig *config, struct DynString *name,
         ret = 1;
     } else {
         *type = -1;
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, s_081651b4, &value, &size);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "tts", &value, &size);
         if (err != 0) {
             if (err != 9)
                 ret = 1;
         } else {
-            if (StarRec_PAL_strncmp(value, s_081651b8, size) == 0) {
-                if (StarRec_PAL_strlen(s_081651b8) == size)
+            if (StarRec_PAL_strncmp(value, "svox2", size) == 0) {
+                if (StarRec_PAL_strlen("svox2") == size)
                     *type = 1;
-            } else if (StarRec_PAL_strncmp(value, s_081651c0, size) == 0 && StarRec_PAL_strlen(s_081651c0) == size)
+            } else if (StarRec_PAL_strncmp(value, "svox4", size) == 0 && StarRec_PAL_strlen("svox4") == size)
                 *type = 2;
             if (name != 0) {
                 if (dynstring_reset(name) != 0)

@@ -1,11 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-extern char s_08136278[];
-extern char s_08136280[];
-extern char s_08136288[];
-int FUN_08047cb4();
-int FUN_08048248();
+int StarRec_PAL_strlen();
+int StarRec_PAL_strncmp();
 
 int Prompt_723(int a0) __asm__("FUN_080654d0");
 
@@ -16,7 +13,7 @@ int Prompt_723(int a0)
         t2 = 0;
         goto L3;
     }
-    t1 = FUN_08048248(a0, (int)s_08136278, 7);
+    t1 = StarRec_PAL_strncmp(a0, (int)"@voice:", 7);
     if (!(t1 == 0)) {
         t2 = 0;
         goto L3;
@@ -35,10 +32,10 @@ int Prompt_724(int a0)
         t4 = 0;
         goto L4;
     }
-    t1 = FUN_08048248(a0, (int)s_08136280, 6);
+    t1 = StarRec_PAL_strncmp(a0, (int)"@text:", 6);
     if ((t1 == 0))
         goto L3;
-    t2 = FUN_08048248(a0, (int)s_08136288, 6);
+    t2 = StarRec_PAL_strncmp(a0, (int)"@list:", 6);
     if (!(t2 == 0)) {
         t4 = 0;
         goto L4;
@@ -58,7 +55,7 @@ int Prompt_725(int a0)
         t4 = 0;
         goto L6;
     }
-    t1 = FUN_08047cb4();
+    t1 = StarRec_PAL_strlen();
     if (!(F((t1 + a0), -4, char) == 46)) {
         t4 = 0;
         goto L6;
@@ -88,7 +85,7 @@ int Prompt_726(int a0)
         t4 = 0;
         goto L6;
     }
-    t1 = FUN_08047cb4();
+    t1 = StarRec_PAL_strlen();
     if (!(F((t1 + a0), -4, char) == 46)) {
         t4 = 0;
         goto L6;

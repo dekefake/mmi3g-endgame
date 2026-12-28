@@ -1,9 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -fno-unit-at-a-time */
-static const int peakFilter[35] = {
+const int pitchPeakFilter[35] = {
     98, 0, -154, 0, 321, 0, -635, 0, 1153, 0, -1984, 0, 3409, 0, -6474, 0, 20697, 32768, 20697, 0,
     -6474, 0, 3409, 0, -1984, 0, 1153, 0, -635, 0, 321, 0, -154, 0, 98
 };
-static const int halfFilter[123] = {
+const int pitchHalfFilter[123] = {
     7003, 0, -7461, 0, 8406, 0, -9883, 0, 11939, 0, -14625, 0, 17992, 0, -22097, 0, 27002, 0,
     -32775, 0, 39491, 0, -47241, 0, 56127, 0, -66272, 0, 77829, 0, -90985, 0, 105978, 0, -123118, 0,
     142814, 0, -165619, 0, 192300, 0, -223955, 0, 262202, 0, -309537, 0, 370002, 0, -450597, 0,
@@ -85,7 +85,7 @@ static inline int Pitch_Pick(const int *score, int low, int high, int *half)
         for (i = 1; i < 2; i++) {
             sum = 0;
             for (j = -8; j <= 7; j++)
-                sum += score[best + j] * peakFilter[17 + 2 * j + i];
+                sum += score[best + j] * pitchPeakFilter[17 + 2 * j + i];
             sum >>= 15;
             if (sum > top) {
                 top = sum;
@@ -114,7 +114,7 @@ static inline void Pitch_Interpolate(int *excitation, int lag, int half, int *co
         for (i = 0; i < 60; i++) {
             sum = 0;
             for (j = -30; j <= 29; j++)
-                sum += (long long)excitation[i - lag + j] * halfFilter[62 + 2 * j];
+                sum += (long long)excitation[i - lag + j] * pitchHalfFilter[62 + 2 * j];
             value = (sum + 0x400000) >> 23;
             code[i] = value;
             excitation[i] = value;

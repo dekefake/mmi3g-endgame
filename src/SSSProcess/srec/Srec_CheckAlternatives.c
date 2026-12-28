@@ -33,8 +33,6 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
                    int *f16, int f20) __asm__("FUN_080bc3bc");
 int Srec_CheckAlternatives(struct Srec *srec, int rule, int from, int to) __asm__("FUN_080baf20");
 
-extern char s_0816157c[];
-
 int Srec_CheckAlternatives(struct Srec *srec, int rule, int from, int to)
 {
     int error = 0;
@@ -57,7 +55,7 @@ int Srec_CheckAlternatives(struct Srec *srec, int rule, int from, int to)
     for (i = from; i <= to; i++) {
         alt = alts[i];
         for (item = alt.items; item; item = item->next) {
-            StarRec_PAL_sprintf(text, s_0816157c, name, i);
+            StarRec_PAL_sprintf(text, "%s[%d]", name, i);
             id = item->id;
             error = Srec_CheckWord(srec, rule, i, text, text, id, 2, 0, &f52, f56);
             if (error)

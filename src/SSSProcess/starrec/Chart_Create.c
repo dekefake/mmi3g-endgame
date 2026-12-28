@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "chart.h"
 
-extern char s_0817cf74[], s_0817cf7c[];
-
 struct Chart *Chart_Create(int count) __asm__("FUN_0810f8b8");
 
 struct Chart *Chart_Create(int count)
@@ -16,8 +14,8 @@ struct Chart *Chart_Create(int count)
         Search_Free(chart);
         return 0;
     }
-    chart->scorePool = mempool_newpool(20, 5, 1, s_0817cf74);
-    chart->valuePool = mempool_newpool(40, 20, 1, s_0817cf7c);
+    chart->scorePool = mempool_newpool(20, 5, 1, "results");
+    chart->valuePool = mempool_newpool(40, 20, 1, "feature_value");
     chart->results = internStarRec_PAL_calloc(count, 4);
     if (chart->scorePool != 0 && chart->valuePool != 0 && chart->results != 0)
         chart->nresults = count;

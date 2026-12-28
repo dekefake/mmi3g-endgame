@@ -34,9 +34,8 @@ struct StarRecSlms {
     void *f164;
 };
 
-extern struct StarRecRef *StarRec_refs[64] __asm__("d_081808c8");
-extern int StarRec_refsReady __asm__("d_0817fd8c");
-extern char s_0817956c[], s_081796dc[];
+struct StarRecRef *StarRec_refs[64];
+int StarRec_refsReady = 0;
 
 void closefile(int fd, const char *path, const char *mode, int flags);
 void IntTable_InitOnce(void *table, int *initialized) __asm__("FUN_080fe2e0");
@@ -116,7 +115,7 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
         STARREC_FREE(rules);
         STARREC_FREE(dict);
         STARREC_FREE(slms);
-        closefile(fd, path, s_0817956c, 0);
+        closefile(fd, path, "", 0);
         *handle = 0;
         return 4;
     }
@@ -374,7 +373,7 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
         err = STARREC_OK;
     else if (err != STARREC_OK)
         StarRecFile_Skip(fd);
-    closefile(fd, path, s_0817956c, 0);
+    closefile(fd, path, "", 0);
     setModel(&rec->model, &model, &err);
     ret = 0;
     if (err == STARREC_OK) {
@@ -430,7 +429,7 @@ int HwDsr_ReadArdFile(const char *name, const char *path, const char *mode, stru
                 StarRec_Free((struct StarRec **)&StarRec_refs[index]->owner);
             return ret;
         }
-        StarRec_GetParam(StarRec_refs[index]->data, "OutFont: ", s_081796dc,
+        StarRec_GetParam(StarRec_refs[index]->data, "OutFont: ", ";\n ",
             ((struct StarRec *)StarRec_refs[index]->owner)->outFont);
     }
     *out = StarRec_refs[index]->owner;

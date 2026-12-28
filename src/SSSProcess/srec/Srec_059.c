@@ -3,7 +3,7 @@ struct o1128_l { char p[1128]; int f; };
 struct o1132_l { char p[1132]; int f; };
 struct o1136_l { char p[1136]; int f; };
 struct o1140_l { char p[1140]; int f; };
-int FUN_08049454();
+int internStarRec_PAL_free();
 struct o228_l { char p[228]; int f; };
 struct o248_l { char p[248]; int f; };
 struct o24_l { char p[24]; int f; };
@@ -20,11 +20,11 @@ void Srec_059(int v0) __asm__("FUN_080bb1f4");
 
 void Srec_059(int v0)
 {
-    FUN_08049454(((struct o1132_l *)v0)->f);
+    internStarRec_PAL_free(((struct o1132_l *)v0)->f);
     ((struct o1132_l *)v0)->f = 0;
-    FUN_08049454(((struct o1136_l *)v0)->f);
+    internStarRec_PAL_free(((struct o1136_l *)v0)->f);
     ((struct o1136_l *)v0)->f = 0;
-    FUN_08049454(((struct o1140_l *)v0)->f);
+    internStarRec_PAL_free(((struct o1140_l *)v0)->f);
     ((struct o1140_l *)v0)->f = 0;
     ((struct o1128_l *)v0)->f = 0;
 }

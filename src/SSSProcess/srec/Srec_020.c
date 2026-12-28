@@ -22,7 +22,7 @@ struct o616_l { char p[616]; int f; };
 struct o64_l { char p[64]; int f; };
 struct o692_l { char p[692]; int f; };
 struct o824_b { char p[824]; char f; };
-int FUN_0804868c();
+int sseReset();
 int FUN_080b27d4();
 int FUN_080b33a8();
 int FUN_08103440();
@@ -69,7 +69,7 @@ int Srec_020(int v0, int v4, int v8, int v12, int v44, int v48, int v52, int v56
     ((struct o616_l *)v0)->f = 0;
     ((struct o692_l *)v0)->f = 0;
     ((struct o568_l *)v0)->f = 0;
-    FUN_0804868c(((struct o184_l *)v0)->f);
+    sseReset(((struct o184_l *)v0)->f);
     FUN_0810d060(((struct o196_l *)v0)->f);
     ((struct o612_l *)v0)->f = 0;
     ((struct o1220_l *)v0)->f = v60;

@@ -12,9 +12,6 @@ struct GCFFv {
 int GCFStruct_GetFVIdentifier(void *fv, const char *name, const char **value);
 int GCFStruct_GetNextFV4Name(void *fv, const char *name, struct GCFFv **out);
 
-extern char s_08156ae0[], s_08156aec[], s_08156afc[], s_08156b0c[], s_08156b1c[], s_08156b34[], s_08156b4c[],
-    s_08156b60[], s_08156b6c[], s_08156b74[], s_08156b7c[];
-
 static inline int SaopDbgInfo_ParseMode(void *values, int *module)
 {
     int ret = 0;
@@ -22,19 +19,19 @@ static inline int SaopDbgInfo_ParseMode(void *values, int *module)
 
     if (values == 0)
         ret = 1;
-    else if (GCFStruct_GetFVIdentifier(values, s_08156ae0, &value) != 0)
+    else if (GCFStruct_GetFVIdentifier(values, "debug_mode", &value) != 0)
         ret = 7;
-    else if (StarRec_PAL_strcmp(value, s_08156aec) == 0)
+    else if (StarRec_PAL_strcmp(value, "SAOP_NO_DEBUG") == 0)
         *module = 0;
-    else if (StarRec_PAL_strcmp(value, s_08156afc) == 0)
+    else if (StarRec_PAL_strcmp(value, "SAOP_AMX_DEBUG") == 0)
         *module = 1;
-    else if (StarRec_PAL_strcmp(value, s_08156b0c) == 0)
+    else if (StarRec_PAL_strcmp(value, "SAOP_CC_DEBUG") == 0)
         *module = 2;
-    else if (StarRec_PAL_strcmp(value, s_08156b1c) == 0)
+    else if (StarRec_PAL_strcmp(value, "SAOP_CC_SRC_IN_DEBUG") == 0)
         *module = 3;
-    else if (StarRec_PAL_strcmp(value, s_08156b34) == 0)
+    else if (StarRec_PAL_strcmp(value, "SAOP_CC_SRC_OUT_DEBUG") == 0)
         *module = 4;
-    else if (StarRec_PAL_strcmp(value, s_08156b4c) == 0)
+    else if (StarRec_PAL_strcmp(value, "SAOP_DEVICE_DEBUG") == 0)
         *module = 5;
     else {
         *module = 0;
@@ -50,14 +47,14 @@ static inline int SaopDbgInfo_ParseData(void *values, int *on)
 
     if (values == 0)
         ret = 1;
-    else if (GCFStruct_GetFVIdentifier(values, s_08156b60, &value) != 0)
+    else if (GCFStruct_GetFVIdentifier(values, "debug_data", &value) != 0)
         ret = 7;
     else {
-        int r = StarRec_PAL_strcmp(s_08156b6c, value);
+        int r = StarRec_PAL_strcmp("true", value);
 
         *on = 1;
         if (r != 0) {
-            r = StarRec_PAL_strcmp(s_08156b74, value);
+            r = StarRec_PAL_strcmp("false", value);
             *on = 0;
             if (r != 0)
                 ret = 7;
@@ -107,7 +104,7 @@ int SaopDbgInfo_SetValues(struct SaopDbgInfo *dbg, void *values)
                 dbg->f16[i] = 0;
         } else if (SaopDbgInfo_ParseData(values, &data) != 0)
             ret = 7;
-        else if (GCFStruct_GetNextFV4Name(values, s_08156b7c, &list) != 0)
+        else if (GCFStruct_GetNextFV4Name(values, "debug_options", &list) != 0)
             ret = 7;
         else if (list->type != 5)
             ret = 7;

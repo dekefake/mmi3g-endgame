@@ -1,10 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int FUN_08049454();
-int FUN_08049e9c();
-void FUN_08049454_v() __asm__("FUN_08049454");
-void FUN_08049e9c_v() __asm__("FUN_08049e9c");
+int internStarRec_PAL_free();
+int mempool_freepool();
+void FUN_08049454_v() __asm__("internStarRec_PAL_free");
+void FUN_08049e9c_v() __asm__("mempool_freepool");
 
 void DsrPhase_2636(int a0) __asm__("FUN_08110f44");
 

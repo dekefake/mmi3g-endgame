@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "dsrservice.h"
 
-extern char s_08166b9c[], s_08166be8[], s_08166c24[], s_08166c60[], s_08166ca0[], s_08166ce0[], s_08166d18[],
-    s_08166d58[];
-
 int SSDSR_GetConfigMMAPDirectory(struct SSDsr *dsr, void *mgr, const char *key, char **out)
 {
     int ret = DSR_ERROR;
@@ -14,15 +11,16 @@ int SSDSR_GetConfigMMAPDirectory(struct SSDsr *dsr, void *mgr, const char *key, 
 
     if (dsr != 0 && dsr->router != 0) {
         if (dsr->params == 0) {
-            CDispatcher_SendError2Router(dsr->router, s_08166b9c);
+            CDispatcher_SendError2Router(dsr->router,
+                "SSDSR_GetConfigMMAPDirectory: invalid parameter pRecogService->SSCompParams");
         } else if (mgr == 0) {
-            CDispatcher_SendError2Router(dsr->router, s_08166be8);
+            CDispatcher_SendError2Router(dsr->router, "SSDSR_GetConfigMMAPDirectory: invalid parameter pConfigMgr");
         } else if (key == 0) {
-            CDispatcher_SendError2Router(dsr->router, s_08166c24);
+            CDispatcher_SendError2Router(dsr->router, "SSDSR_GetConfigMMAPDirectory: invalid parameter pKeyName");
         } else if (out == 0) {
-            CDispatcher_SendError2Router(dsr->router, s_08166c60);
+            CDispatcher_SendError2Router(dsr->router, "SSDSR_GetConfigMMAPDirectory: invalid parameter ppMMAPDirName");
         } else if (*out != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_08166ca0);
+            CDispatcher_SendError2Router(dsr->router, "SSDSR_GetConfigMMAPDirectory: invalid parameter *ppMMAPDirName");
         } else {
             err = ConfigMgr_GetValueString(mgr, dsr->params->name, key, &value, &size);
             switch (err) {
@@ -30,9 +28,11 @@ int SSDSR_GetConfigMMAPDirectory(struct SSDsr *dsr, void *mgr, const char *key, 
                 if (value != 0) {
                     copy = internStarRec_PAL_malloc(size + 1);
                     if (copy == 0) {
-                        CDispatcher_SendError2Router(dsr->router, s_08166ce0);
+                        CDispatcher_SendError2Router(dsr->router,
+                            "SSDSR_GetConfigMMAPDirectory(), can not allocate memory");
                     } else if (StarRec_PAL_strncpy(copy, value, size) == 0) {
-                        CDispatcher_SendError2Router(dsr->router, s_08166d18);
+                        CDispatcher_SendError2Router(dsr->router,
+                            "SSDSR_GetConfigMMAPDirectory(), StarRec_PAL_strncpy() failed");
                     } else {
                         copy[size] = 0;
                         *out = copy;
@@ -44,7 +44,8 @@ int SSDSR_GetConfigMMAPDirectory(struct SSDsr *dsr, void *mgr, const char *key, 
                 ret = 0;
                 break;
             default:
-                CDispatcher_SendError2Router(dsr->router, s_08166d58);
+                CDispatcher_SendError2Router(dsr->router,
+                    "SSDSR_GetConfigMMAPDirectory(), ConfigMgr_GetValueString() failed");
                 break;
             }
         }

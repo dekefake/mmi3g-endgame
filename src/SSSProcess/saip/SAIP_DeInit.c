@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_08157668[], s_08157694[], s_081576c8[], s_081576f8[], s_08157724[];
-
 int SAIP_DeInit(struct Saip **saip)
 {
     int ret = 0;
@@ -13,17 +11,17 @@ int SAIP_DeInit(struct Saip **saip)
     else {
         SAIP_GetName(*saip, &name);
         if (SAIP_WaitSAIPMutex(*saip) != 1)
-            SAIP_SendError(*saip, s_08157668);
+            SAIP_SendError(*saip, "SAIP_DeInit: SAIP_WaitSAIPMutex() failed.");
         else {
             if (SAIP_SendEndMsgToAMX(*saip) != 1)
-                SAIP_SendError(*saip, s_08157694);
+                SAIP_SendError(*saip, "ERROR SAIP_DeInit():SAIP_SendEndMsgToAMX() failed.");
             if (SAIP_DeInitMode(*saip) != 1)
-                SAIP_SendError(*saip, s_081576c8);
+                SAIP_SendError(*saip, "ERROR SAIP_DeInit():SAIP_DeInitMode() failed.");
             if (SAIP_SignalSAIPMutex(*saip) != 1)
-                SAIP_SendError(*saip, s_081576f8);
+                SAIP_SendError(*saip, "SAIP_DeInit: SAIP_SignalSAIPMutex() failed.");
         }
         if (SAIP_DeInitHandle(saip) != 1)
-            SAIP_SendError(*saip, s_08157724);
+            SAIP_SendError(*saip, "SAIP_DeInit: SAIP_DeInitHandle() failed.");
     }
     return ret;
 }

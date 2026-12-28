@@ -8,7 +8,7 @@
         p += 4;                                                                                  \
     } while (0)
 
-extern const char s_081617e0[];
+const char spellm_packedMagic[8] = "SPMCV120";
 
 int StarRec_Crc32Calc(const void *data, int size);
 int Tts_Compare(const char *a, const char *b, int size) __asm__("FUN_080d1a54");
@@ -23,7 +23,7 @@ int Spellm_GetDataInfo(const char *data, int *count, unsigned int *length)
 
     if (base == 0 || (count == 0 && length == 0))
         return 3;
-    if (Tts_Compare(s_081617e0, data, 8) != 0) {
+    if (Tts_Compare(spellm_packedMagic, data, 8) != 0) {
         const char *start;
         unsigned char low;
         char high;
@@ -97,7 +97,7 @@ int Spellm_GetDataInfo(const char *data, int *count, unsigned int *length)
         for (i = 0; i < 8; i++) {
             char c = *data++;
 
-            if (s_081617e0[i] != c)
+            if (spellm_packedMagic[i] != c)
                 return 3;
         }
         for (i = 0; i < 4; i++)

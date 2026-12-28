@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "chart.h"
 
-extern int chart_once __asm__("d_0817fe78");
+int chartValue_once = 0;
 
 void ChartValue_Free(struct ChartValue *value) __asm__("FUN_08113e90");
 struct ChartValue *ChartValue_New(struct Chart *chart, int f32, int key, int count, int kind) __asm__("FUN_08113eec");
@@ -11,7 +11,7 @@ struct ChartValue *ChartValue_New(struct Chart *chart, int f32, int key, int cou
     struct ChartValue *value = mempool_calloc(chart->valuePool);
 
     if (value == 0) {
-        CHART_FAIL(chart, chart_once);
+        CHART_FAIL(chart, chartValue_once);
         return 0;
     }
     value->key = key;
@@ -24,13 +24,13 @@ struct ChartValue *ChartValue_New(struct Chart *chart, int f32, int key, int cou
         value->u.many = internStarRec_PAL_calloc(4, count);
         if (value->u.many == 0) {
             ChartValue_Free(value);
-            CHART_FAIL(chart, chart_once);
+            CHART_FAIL(chart, chartValue_once);
             return 0;
         }
         value->scores = internStarRec_PAL_calloc(4, count);
         if (value->scores == 0) {
             ChartValue_Free(value);
-            CHART_FAIL(chart, chart_once);
+            CHART_FAIL(chart, chartValue_once);
             return 0;
         }
     }

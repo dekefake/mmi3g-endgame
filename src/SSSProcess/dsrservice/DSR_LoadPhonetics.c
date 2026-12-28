@@ -11,11 +11,6 @@ int SSDsr_GetStringListFromGCFStruct(struct SSDsr *dsr, struct DsrMessage *msg, 
     __asm__("FUN_080e6844");
 int DSR_LoadPhonetics(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ec9e0");
 
-extern char s_0816b55c[], s_0816b58c[], s_0816b5bc[], s_0816b5e4[], s_0816b618[], s_0816b624[], s_0816b658[];
-extern char s_0816b664[], s_0816b698[], s_0816b6e0[], s_0816b734[], s_0816b76c[], s_0816b7c4[], s_0816b824[];
-extern char s_0816b86c[], s_0816b8d0[], s_0816b920[], s_0816b930[], s_0816b97c[], s_081683fc[], s_081688b8[];
-extern char s_081688c4[], s_08166660[];
-
 static inline int SSDsr_LoadPhonetics(struct SSDsr *dsr, char **list)
 {
     unsigned int index = 0;
@@ -24,9 +19,7 @@ static inline int SSDsr_LoadPhonetics(struct SSDsr *dsr, char **list)
     int ret = 0;
     char *path = 0;
     char **p = list;
-    char empty[1];
-
-    empty[0] = s_08166660[0];
+    char empty[1] = "";
 
     if (dsr->router == 0) {
         ret = 3;
@@ -36,11 +29,14 @@ static inline int SSDsr_LoadPhonetics(struct SSDsr *dsr, char **list)
                 if (list != 0) {
                     if (*p != 0) {
                         if (StarRec_PAL_strlen(*p) != 0) {
-                            if (SS_GetFilePath(dsr->router, s_0816b658, *p, &path) != 1) {
-                                if (SSDsr_SetErrorMsg(dsr, s_0816b664, 0) != 1)
-                                    CDispatcher_SendError2Router(dsr->router, s_0816b698);
+                            if (SS_GetFilePath(dsr->router, "udp_dirname", *p, &path) != 1) {
+                                if (SSDsr_SetErrorMsg(dsr, "Error: Can not get the user dictionary file path.", 0) != 1)
+                                    CDispatcher_SendError2Router(dsr->router,
+                                        "DSR_LoadPhonetics: SSDsr_LoadPhonetics(), SSDsr_SetErrorMsg() failed");
                                 ret = 3;
-                                CDispatcher_SendError2Router(dsr->router, s_0816b6e0);
+                                CDispatcher_SendError2Router(dsr->router,
+                                    "DSR_LoadPhonetics: SSDsr_LoadPhonetics(), can not get the user dictionary file "
+                                    "path");
                             } else {
                                 name = path;
                             }
@@ -48,10 +44,13 @@ static inline int SSDsr_LoadPhonetics(struct SSDsr *dsr, char **list)
                             name = empty;
                         }
                         if (index == 31 && list[32] != 0) {
-                            if (SSDsr_SetErrorMsg(dsr, s_0816b734, 0) != 1)
-                                CDispatcher_SendError2Router(dsr->router, s_0816b698);
+                            if (SSDsr_SetErrorMsg(dsr, "Error: Too much user dictionaries in the string list.", 0) != 1)
+                                CDispatcher_SendError2Router(dsr->router,
+                                    "DSR_LoadPhonetics: SSDsr_LoadPhonetics(), SSDsr_SetErrorMsg() failed");
                             ret = 3;
-                            CDispatcher_SendError2Router(dsr->router, s_0816b76c);
+                            CDispatcher_SendError2Router(dsr->router,
+                                "DSR_LoadPhonetics: SSDsr_LoadPhonetics(), too much user dictionaries in the string "
+                                "list");
                         }
                     } else {
                         done = 1;
@@ -66,10 +65,13 @@ static inline int SSDsr_LoadPhonetics(struct SSDsr *dsr, char **list)
             }
             if (ret != 3) {
                 if (DsrF_SetParam(dsr->handle, 0x115, index, name) != 0) {
-                    if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                        CDispatcher_SendError2Router(dsr->router, s_0816b7c4);
+                    if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                        CDispatcher_SendError2Router(dsr->router,
+                            "DSR_LoadPhonetics: SSDsr_LoadPhonetics(), DsrF_SetStarRecParam(), SSDsr_SetErrorMsg() "
+                            "failed");
                     ret = 3;
-                    CDispatcher_SendError2Router(dsr->router, s_0816b824);
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_LoadPhonetics: SSDsr_LoadPhonetics(), DsrF_SetStarRecParam() failed");
                 }
                 p++;
                 index++;
@@ -82,9 +84,12 @@ static inline int SSDsr_LoadPhonetics(struct SSDsr *dsr, char **list)
         } while (index < 32 && ret != 3);
         if (ret != 3) {
             if (DsrF_LoadUserDictionaries(dsr->handle) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816b86c);
-                CDispatcher_SendError2Router(dsr->router, s_0816b8d0);
+                if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_LoadPhonetics: SSDsr_LoadPhonetics(), DsrF_LoadUserDictionaries(), SSDsr_SetErrorMsg() "
+                        "failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_LoadPhonetics: SSDsr_LoadPhonetics(), DsrF_LoadUserDictionaries() failed");
                 ret = 3;
             }
         }
@@ -107,30 +112,31 @@ int DSR_LoadPhonetics(struct SSDsr *handle, struct DsrMessage *msg)
         if (dsr->router == 0) {
             ret = 1;
         } else if (msg == 0) {
-            CDispatcher_SendError2Router(dsr->router, s_0816b55c);
+            CDispatcher_SendError2Router(dsr->router, "DSR_LoadPhonetics: Passed parameter msg invalid");
             ret = 1;
         } else if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
-            CDispatcher_SendError2Router(dsr->router, s_0816b58c);
+            CDispatcher_SendError2Router(dsr->router, "DSR_LoadPhonetics: SSDsr_SetErrorMsg() failed");
             ret = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(dsr->router, s_0816b5bc);
+            CDispatcher_SendError2Router(dsr->router, "DSR_LoadPhonetics: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(msg, &response) != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_0816b5e4);
+            CDispatcher_SendError2Router(dsr->router, "DSR_LoadPhonetics: Can not create response header");
             ret = 1;
-        } else if (SSDsr_GetStringListFromGCFStruct(dsr, msg, s_0816b618, &list) != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_0816b624);
+        } else if (SSDsr_GetStringListFromGCFStruct(dsr, msg, "udp_files", &list) != 0) {
+            CDispatcher_SendError2Router(dsr->router, "DSR_LoadPhonetics: Can not get parameter udp_files");
             ret = 1;
         } else {
             if (SSDsr_LoadPhonetics(dsr, list) != 0)
-                err = GCFStruct_AppendIdentFV(response, s_0816b920, s_081688b8);
+                err = GCFStruct_AppendIdentFV(response, "loadphon_error", "DSR_ERROR");
             else
-                err = GCFStruct_AppendIdentFV(response, s_0816b920, s_081688c4);
+                err = GCFStruct_AppendIdentFV(response, "loadphon_error", "DSR_OK");
             if (err != 0) {
-                CDispatcher_SendError2Router(dsr->router, s_0816b930);
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_LoadPhonetics: Can not create response message parameter loadphon_error");
                 ret = 1;
             } else if (CDispatcher_SendGCFStruct2Router(dsr->router, response) != 0) {
-                CDispatcher_SendError2Router(dsr->router, s_0816b97c);
+                CDispatcher_SendError2Router(dsr->router, "DSR_LoadPhonetics: Can not send response message");
                 ret = 1;
             } else {
                 response = 0;

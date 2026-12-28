@@ -11,7 +11,7 @@ struct StarRecFile {
     int size;
 };
 
-extern struct StarRecFile *StarRecFile_slots[] __asm__("d_081809c8");
+extern struct StarRecFile *StarRecFile_slots[];
 
 int StarRecFile_Check(int slot, int open) __asm__("FUN_080ffd68");
 int StarRecFile_Verify(int slot, void *data, int type, int type2, int size) __asm__("FUN_080fff84");

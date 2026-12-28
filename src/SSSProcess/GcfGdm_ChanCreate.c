@@ -30,9 +30,52 @@ int GcfGdm_ChanRecv() __asm__("FUN_0804b840");
 int GcfGdm_ChanSend() __asm__("FUN_0804bac8");
 int GcfGdm_ChanTimer() __asm__("FUN_0804ba84");
 
-extern char gdm_entries[] __asm__("d_0817f4dc");
-extern char gdm_states[] __asm__("d_0817f52c");
-extern const char str_channelThread[] __asm__("s_0811bda8");
+int GcfGdm_ChanDeInit() __asm__("FUN_0804b700");
+int GcfGdm_ChanNotSupported() __asm__("FUN_0804b7a0");
+int GcfGdm_ChanStart() __asm__("FUN_0804b7ec");
+int GcfGdm_ChanStop() __asm__("FUN_0804b820");
+int GcfGdm_ChanOk() __asm__("FUN_0804b874");
+int GcfGdm_ChanNotSupported2() __asm__("FUN_0804b884");
+int GcfGdm_ChanRegister() __asm__("FUN_0804b894");
+int GcfGdm_ChanNotSupported3() __asm__("FUN_0804bab8");
+int GcfGdm_ChanNotSupported4() __asm__("FUN_0804bb04");
+int GcfGdm_ChanReinit() __asm__("FUN_0804bc98");
+int GcfGdm_ChanDispatch() __asm__("FUN_0804bd50");
+int GcfGdm_ChanCtrl() __asm__("FUN_0804bfb0");
+
+struct GdmRegistration {
+    const char *name;
+    const char *text;
+};
+
+struct GdmRegistration gdm_registrations[10] = {
+    { "REGS",
+        "GCF_Version='1.0' INFO='GDMService: Harman/Becker Automotive Systems GmbH ID_GCFGDM=1.1.2' "
+        "VERSION='SCP__Rel_P001_Trunk__08451A' CONFIG={gddname:STRING='%GDD', "
+        "gdbname:STRING='%GDB', timeout:INT=-1};" },
+    { "svc_name", "PARAMS={} RESULTS={};" },
+    { "GDM_RUN", "PARAMS={gddname:STRING, gdbname:STRING, timeout:INT} RESULTS={error:[OK,ERROR]};" },
+    { "GDM_DEBUG_RUN", "PARAMS={gddname:STRING, gdbname:STRING, timeout:INT} RESULTS={error:[OK,ERROR]};" },
+    { "GDM_SetBreakpoint", "PARAMS={positions:LIST(1) OF INT} RESULTS={error:[OK,ERROR]};" },
+    { "GDM_DelBreakpoint", "PARAMS={positions:LIST(1) OF INT} RESULTS={error:[OK,ERROR]};" },
+    { "GDM_GetVariable",
+        "PARAMS={scope:[GLOBAL,DIALOG,STEP,EVENT,FUNCTION], position:INT, type:INT} RESULTS={value:SEQUENCE,"
+        "error:[OK,ERROR]};" },
+    { "GDM_GetVersion",
+        "PARAMS={} RESULTS={def_version_list: LIST(2) OF STRING, need_version_list:LIST(2) OF STRING, "
+        "getversion_error:[SSS_OK,SSS_ERROR,SSS_TIMEOUT]};" },
+    { "GDM_GetDlgVerInfo",
+        "PARAMS={gddname:STRING} RESULTS={def_version_list: LIST(2) OF STRING, need_version_list:LIST(2) OF STRING, "
+        "getversion_error:[SSS_OK,SSS_ERROR,SSS_TIMEOUT]};" },
+    { "REGF", ";" },
+};
+
+struct GdmState gdm_states[3] = {
+    { GcfGdm_ChanStart, GcfGdm_ChanNotSupported2, GcfGdm_ChanNotSupported4, GcfGdm_ChanNotSupported3,
+        GcfGdm_ChanDeInit },
+    { GcfGdm_ChanStop, GcfGdm_ChanRegister, GcfGdm_ChanCtrl, GcfGdm_ChanReinit, GcfGdm_ChanDeInit },
+    { GcfGdm_ChanStop, GcfGdm_ChanOk, GcfGdm_ChanDispatch, GcfGdm_ChanReinit, GcfGdm_ChanNotSupported },
+};
 
 int GcfGdm_ChanCreate(struct GdmChanOps **out, void *name) __asm__("FUN_0804c0f4");
 
@@ -52,9 +95,9 @@ int GcfGdm_ChanCreate(struct GdmChanOps **out, void *name)
     if (*out == 0)
         return 3;
     GcfGdmData_Create(&d);
-    GcfGdmData_StartThread(d, str_channelThread);
+    GcfGdmData_StartThread(d, "gcfgdm_channel_thread");
     GcfGdmData_SetName(d, name);
-    GcfGdmData_SetEntries(d, gdm_entries);
+    GcfGdmData_SetEntries(d, gdm_registrations);
     GcfGdmData_SetStates(d, gdm_states);
     (*out)->ctx = d;
     if (MsgQueue_Init(&queue, 50) != 0)

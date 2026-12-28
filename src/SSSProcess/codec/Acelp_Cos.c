@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
-static const int cosSeries[5] = {-2552168, -8144229, 2540482, -244040, 11678};
+const int acelpCosSeries[5] = {-2552168, -8144229, 2540482, -244040, 11678};
 
 int Acelp_Cos(int x) __asm__("FUN_08112108");
 
@@ -12,13 +12,13 @@ int Acelp_Cos(int x)
     long long next, sum;
 
     sum = 0;
-    sum += (((long long)cosSeries[0] * prev) >> 22);
-    sum += (((long long)cosSeries[1] * cur) >> 22);
+    sum += (((long long)acelpCosSeries[0] * prev) >> 22);
+    sum += (((long long)acelpCosSeries[1] * cur) >> 22);
     for (i = 2; i < 5; i++) {
         next = (((long long)y * cur) >> 20) - ((long long)prev << 1);
         prev = cur;
         cur = next >> 1;
-        sum += (next * cosSeries[i]) >> 23;
+        sum += (next * acelpCosSeries[i]) >> 23;
     }
     return sum;
 }

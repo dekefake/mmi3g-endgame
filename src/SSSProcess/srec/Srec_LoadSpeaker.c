@@ -16,8 +16,6 @@ int TtsUtil_GetF8(struct SrecVoices *voices) __asm__("FUN_080cc1b4");
 int Srec_044(struct Srec *srec) __asm__("FUN_080b8daa");
 int Srec_LoadSpeaker(struct Srec *srec, const char *name, int *length, unsigned char **data) __asm__("FUN_080b8fe8");
 
-extern char s_08161540[];
-
 int Srec_LoadSpeaker(struct Srec *srec, const char *name, int *length, unsigned char **data)
 {
     struct SrecVoices *voices;
@@ -55,7 +53,7 @@ int Srec_LoadSpeaker(struct Srec *srec, const char *name, int *length, unsigned 
         return -2;
     *data = to;
     *length = size;
-    StarRec_PAL_memcpy(to, s_08161540, 12);
+    StarRec_PAL_memcpy(to, "SDT_V100\r\n\r\n", 12);
     to += 12;
     StarRec_PAL_memcpy(to, &order, 4);
     to += 4;

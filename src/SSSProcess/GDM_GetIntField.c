@@ -23,8 +23,6 @@ int GCFStruct_GetNextFV4Name(void *fields, const char *name, struct GcfNode **no
 void GDM_SetLastError(struct Gdm *g, int code, int src) __asm__("FUN_0804f2bc");
 void GDM_AppendError(struct Gdm *g, const char *s) __asm__("FUN_0804f424");
 
-extern const char str_arrow[] __asm__("s_0811c158");
-
 int GDM_GetIntField(struct Gdm *g, const char *name, int *out, struct GcfMsg *gcf) __asm__("FUN_0804f538");
 
 int GDM_GetIntField(struct Gdm *g, const char *name, int *out, struct GcfMsg *gcf)
@@ -53,7 +51,7 @@ int GDM_GetIntField(struct Gdm *g, const char *name, int *out, struct GcfMsg *gc
             ret = 18;
         }
         if (ret != 0) {
-            GDM_AppendError(g, str_arrow);
+            GDM_AppendError(g, "->");
             GDM_AppendError(g, name);
         }
     }

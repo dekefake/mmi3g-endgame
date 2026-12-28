@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "spellm.h"
 
-extern const char s_08162400[], s_08162408[], s_08162410[], s_08162418[], s_08162420[], s_08162428[], s_08162430[], s_08162438[], s_08162440[];
-
 #define COPY4(s) \
     do { \
         const char *p = (s); \
@@ -23,23 +21,23 @@ int Spellm_UnpackLanguage(unsigned int id, int *text, int *version, int *variant
     text[5] = text[6] = 0;
     *version = *variant = 0;
     if (id == 1)
-        COPY4(s_08162400);
+        COPY4("deDE");
     else if (id == 2)
-        COPY4(s_08162408);
+        COPY4("enGB");
     else if (id == 4)
-        COPY4(s_08162410);
+        COPY4("enUS");
     else if (id == 8)
-        COPY4(s_08162418);
+        COPY4("frFR");
     else if (id == 16)
-        COPY4(s_08162420);
+        COPY4("esES");
     else if (id == 32)
-        COPY4(s_08162428);
+        COPY4("itIT");
     else if (id == 64)
-        COPY4(s_08162430);
+        COPY4("csCZ");
     else if (id == 128)
-        COPY4(s_08162438);
+        COPY4("nlNL");
     else if (id == 512)
-        COPY4(s_08162440);
+        COPY4("ptPT");
     else {
         unsigned int tag = id & 0xc0000000;
 

@@ -6,10 +6,6 @@ int StarRec_CC_OutputData(void *out, short *samples, int *mark, int *done, int *
 int SaopDevice_Stop(struct SaopDevice *dev) __asm__("FUN_08092938");
 int SaopDevice_ReleaseBuffers(struct SaopDevice *dev) __asm__("FUN_080929e8");
 
-extern const char s_08156954[];
-extern const char s_08156964[];
-extern const char d_08156974[];
-
 static inline int SaopChain_ConvertOutput(struct SaopChain *chain, unsigned int channels, unsigned int frames,
                                           unsigned int *ids, short *samples, unsigned int *sizes, unsigned int *marks,
                                           int *allDone, int *hasData)
@@ -28,12 +24,12 @@ static inline int SaopChain_ConvertOutput(struct SaopChain *chain, unsigned int 
         *hasData = 1;
         for (i = 0; i < channels; i++) {
             if (ids[i] != 0) {
-                SaopDbgInfo_Trace(chain->dbg, 4, s_08156954, ids[i], 0, 0);
+                SaopDbgInfo_Trace(chain->dbg, 4, "PRE_CC_SRC_OUT", ids[i], 0, 0);
                 if (chain->f32 == 1)
                     count = frames;
                 else
                     ccRet = StarRec_CC_OutputData(chain->inputs[ids[i] - 1], samples, &mark, &done, &count);
-                SaopDbgInfo_Trace(chain->dbg, 4, s_08156964, ids[i], count * 2, samples);
+                SaopDbgInfo_Trace(chain->dbg, 4, "POST_CC_SRC_OUT", ids[i], count * 2, samples);
                 if (ccRet != 0) {
                     *allDone = 0;
                     *hasData = 0;
@@ -89,7 +85,7 @@ static inline void SaopChain_HandleOutput(struct SaopChain *chain, struct SaopDe
             if (allDone == 1 && chain->endPending == 0) {
                 SaopDevice_Stop(dev);
                 if (StarRec_CC_FinalErrorString(chain->cc, &errStr) == 0) {
-                    SaopDbgInfo_Trace(chain->dbg, 2, d_08156974, 0, StarRec_PAL_strlen(errStr), errStr);
+                    SaopDbgInfo_Trace(chain->dbg, 2, "CC", 0, StarRec_PAL_strlen(errStr), errStr);
                 }
             }
         }

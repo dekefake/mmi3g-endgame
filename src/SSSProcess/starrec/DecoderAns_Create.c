@@ -15,8 +15,6 @@ int MsgQueue_DeInit(void *queue);
 void *DecoderAns_Thread(void *arg) __asm__("FUN_080a11c0");
 int DecoderAns_Create(struct DecoderAns **out, struct CodecConfig *config) __asm__("FUN_080a1704");
 
-extern char s_0815e874[];
-
 int DecoderAns_Create(struct DecoderAns **out, struct CodecConfig *config)
 {
     struct DecoderAns *codec = 0;
@@ -64,7 +62,7 @@ int DecoderAns_Create(struct DecoderAns **out, struct CodecConfig *config)
                     ret = 10;
                 else if (MsgQueue_Init(codec, codec->config->queueSize) != 0)
                     ret = 10;
-                else if (StarRec_PAL_ThreadInit(&codec->thread, s_0815e874, 3) != 0)
+                else if (StarRec_PAL_ThreadInit(&codec->thread, "DecoderANS_DecoderThread", 3) != 0)
                     ret = 10;
                 else if (StarRec_PAL_ThreadCreate(codec->thread, DecoderAns_Thread, codec) != 0)
                     ret = 10;

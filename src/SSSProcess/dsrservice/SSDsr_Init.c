@@ -50,21 +50,6 @@ int SSDSR_DeleteFileAvailableCb() __asm__("FUN_080f0570");
 int SSDsr_Init(struct SSDsr **handle, void *router, void *configMgr, struct DsrComponent *params)
         __asm__("FUN_080e70a0");
 
-extern char d_08166660[], s_08167050[], s_08167084[], s_0816709c[], s_081670d8[], s_08167110[], s_0816712c[],
-    s_08167150[], s_0816718c[], s_081671ac[], s_081671d0[], s_081671dc[], s_08167210[], s_08167258[],
-    s_0816727c[], s_081672c8[], s_08167314[], s_08167334[], s_081673a0[], s_081673bc[], s_08167424[],
-    s_08167458[], s_08167470[], s_081674b4[], s_081674d4[], s_08167520[], s_08167554[], s_0816758c[],
-    s_081675b4[], s_081675c8[], s_08167690[], s_081676bc[], s_081676cc[], s_081676f0[], s_08167728[],
-    s_08167750[], s_08167764[], s_08167774[], s_081677d8[], s_08167828[], s_0816783c[], s_08167890[],
-    s_081678a4[], s_08167908[], s_0816791c[], s_08167934[], s_08167948[], s_08167970[], s_08167984[],
-    s_08167994[], s_081679a8[], s_081679bc[], s_081679cc[], s_081679e0[], s_081679f8[], s_08167a08[],
-    s_08167a1c[], s_08167a34[], s_08167a4c[], s_08167a64[], s_08167a78[], s_08167a88[], s_08167a98[],
-    s_08167aac[], s_08167ac0[], s_08167ad4[], s_08167af0[], s_08167b08[], s_08167b1c[], s_08167b28[],
-    s_08167b40[], s_08167b50[], s_08167b68[], s_08167b7c[], s_08167b90[], s_08167bb0[], s_08167bc8[],
-    s_08167be0[], s_08167c58[], s_08167c68[], s_08167ce0[], s_08167cf0[], s_08167da0[], s_08167dbc[],
-    s_08167dd0[], s_08167df8[], s_08167e18[], s_08167e30[], s_08167e4c[], s_08167e80[], s_08167e94[],
-    s_08167ea4[], s_08167ed8[], s_08167ee8[], s_08167fb4[], s_08167fc8[];
-
 static inline int SSDsr_RunRecogServiceCalls(struct SSDsr *dsr)
 {
     int ret;
@@ -141,7 +126,7 @@ int SSDsr_Init(struct SSDsr **handle, void *router, void *configMgr, struct DsrC
     else {
         dsr = internStarRec_PAL_calloc(1, sizeof(*dsr));
         if (dsr == 0) {
-            CDispatcher_SendError2Router(router, s_08167050);
+            CDispatcher_SendError2Router(router, "SSDsr_Init(): no memory for SSAudioData structure.");
             ret = 1;
         } else {
             dsr->handle = -1;
@@ -187,81 +172,97 @@ int SSDsr_Init(struct SSDsr **handle, void *router, void *configMgr, struct DsrC
             dsr->recording = 0;
             dsr->monitorWrite = 0;
             dsr->grammars = 0;
-            if (ConfigMgr_GetValueIntegerElemDef(configMgr, params->name, s_08167084, 0, 5000, 49152, 11025, &dsr->f8)
+            if (ConfigMgr_GetValueIntegerElemDef(configMgr, params->name, "Recognizer_SampleRate", 0, 5000, 49152,
+                11025, &dsr->f8)
                     != 0) {
-                CDispatcher_SendError2Router(router, s_0816709c);
+                CDispatcher_SendError2Router(router, "SSDsr_Init(): ConfigMgr_GetValueIntegerElemDef() failed.");
                 internStarRec_PAL_free(dsr);
                 ret = 1;
             } else if (CDispatcher_GetSvcCompHandle(router, dsr->params->amxName, (void **)&dsr->f4) != 0) {
-                CDispatcher_SendError2Router(router, s_081670d8);
+                CDispatcher_SendError2Router(router, "SSDsr_Init(): CDispatcher_GetSvcCompHandle() failed.");
                 internStarRec_PAL_free(dsr);
                 ret = 1;
-            } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, dsr->params->name, s_08167110, 0, 10, 10000, 100,
+            } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, dsr->params->name, "Recognizer_MsgQueueDepth", 0, 10,
+                10000, 100,
                     &depth) != 0) {
-                CDispatcher_SendError2Router(router, s_0816709c);
+                CDispatcher_SendError2Router(router, "SSDsr_Init(): ConfigMgr_GetValueIntegerElemDef() failed.");
                 internStarRec_PAL_free(dsr);
                 ret = 1;
-            } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, dsr->params->name, s_0816712c, 0, -3, 3, 0,
+            } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, dsr->params->name,
+                "Recognizer_RecognitionThreadPrio", 0, -3, 3, 0,
                     &recogLevel) != 0) {
-                CDispatcher_SendError2Router(router, s_0816709c);
+                CDispatcher_SendError2Router(router, "SSDsr_Init(): ConfigMgr_GetValueIntegerElemDef() failed.");
                 internStarRec_PAL_free(dsr);
                 ret = 1;
             } else if (SSDsr_MapLevel(recogLevel, &recogPrio) != 0) {
-                CDispatcher_SendError2Router(router, s_08167150);
+                CDispatcher_SendError2Router(router, "SSDsr_Init(): SSDSR_ConvertIntegerPrio2ThreadPrio() failed.");
                 internStarRec_PAL_free(dsr);
                 ret = 1;
-            } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, dsr->params->name, s_0816718c, 0, -3, 3, 0,
+            } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, dsr->params->name, "Recognizer_ParsingThreadPrio", 0,
+                -3, 3, 0,
                     &parseLevel) != 0) {
-                CDispatcher_SendError2Router(router, s_0816709c);
+                CDispatcher_SendError2Router(router, "SSDsr_Init(): ConfigMgr_GetValueIntegerElemDef() failed.");
                 internStarRec_PAL_free(dsr);
                 ret = 1;
             } else if (SSDsr_MapLevel(parseLevel, &parsePrio) != 0) {
-                CDispatcher_SendError2Router(router, s_08167150);
+                CDispatcher_SendError2Router(router, "SSDsr_Init(): SSDSR_ConvertIntegerPrio2ThreadPrio() failed.");
                 internStarRec_PAL_free(dsr);
                 ret = 1;
-            } else if (ConfigMgr_GetValueStringDef(configMgr, dsr->params->name, s_081671ac, s_081671d0, &toFile,
+            } else if (ConfigMgr_GetValueStringDef(configMgr, dsr->params->name, "Recognizer_2step_tofile_filename",
+                "intern.vqv", &toFile,
                     &toFileLen) != 0) {
-                CDispatcher_SendError2Router(router, s_081671dc);
+                CDispatcher_SendError2Router(router, "SSDsr_Init(): ConfigMgr_GetValueStringDef() failed.");
                 internStarRec_PAL_free(dsr);
                 ret = 1;
             } else {
                 dsr->f128[1] = internStarRec_PAL_calloc(toFileLen + 1, 1);
                 if (dsr->f128[1] == 0) {
-                    CDispatcher_SendError2Router(router, s_08167210);
+                    CDispatcher_SendError2Router(router,
+                        "SSDsr_Init(): Can not allocate memory for p2stepToFileFileName string.");
                     SSDsr_Destroy(&dsr);
                     ret = 1;
                 } else if (StarRec_PAL_strncpy((char *)dsr->f128[1], toFile, toFileLen) == 0) {
-                    CDispatcher_SendError2Router(router, s_08167210);
+                    CDispatcher_SendError2Router(router,
+                        "SSDsr_Init(): Can not allocate memory for p2stepToFileFileName string.");
                     SSDsr_Destroy(&dsr);
                     ret = 1;
                 } else {
                     ((char *)dsr->f128[1])[toFileLen] = 0;
-                    if (ConfigMgr_GetValueStringDef(configMgr, dsr->params->name, s_08167258, s_081671d0, &fromFile,
+                    if (ConfigMgr_GetValueStringDef(configMgr, dsr->params->name,
+                        "Recognizer_2step_fromfile_filename", "intern.vqv", &fromFile,
                             &fromFileLen) != 0) {
-                        CDispatcher_SendError2Router(router, s_081671dc);
+                        CDispatcher_SendError2Router(router, "SSDsr_Init(): ConfigMgr_GetValueStringDef() failed.");
                         internStarRec_PAL_free(dsr);
                         ret = 1;
                     } else {
                         dsr->f128[2] = internStarRec_PAL_calloc(fromFileLen + 1, 1);
                         if (dsr->f128[2] == 0) {
-                            CDispatcher_SendError2Router(router, s_0816727c);
+                            CDispatcher_SendError2Router(router,
+                                "SSDsr_Init(): Can not allocate memory for p2stepFromFileFileName string.");
                             SSDsr_Destroy(&dsr);
                             ret = 1;
                         } else if (StarRec_PAL_strncpy((char *)dsr->f128[2], fromFile, fromFileLen) == 0) {
-                            CDispatcher_SendError2Router(router, s_081672c8);
+                            CDispatcher_SendError2Router(router,
+                                "SSDsr_Init(): StarRec_PAL_strncpy() p2stepFromFileFileName string failed.");
                             SSDsr_Destroy(&dsr);
                             ret = 1;
                         } else {
                             ((char *)dsr->f128[2])[fromFileLen] = 0;
-                            if (SSDSR_GetConfigMMAPDirectory(dsr, configMgr, s_08167314, &dir) != 0) {
-                                CDispatcher_SendError2Router(router, s_08167334);
+                            if (SSDSR_GetConfigMMAPDirectory(dsr, configMgr, "Recognizer_LoadGrammarMMAPDir",
+                                &dir) != 0) {
+                                CDispatcher_SendError2Router(router,
+                                    "SSDsr_Init(): SSDSR_GetConfigMMAPDirectory() "
+                                    "RECOGNIZER_KEY_LOAD_GRAMMAR_WITH_MMAP_BASE_DIR string failed.");
                                 SSDsr_Destroy(&dsr);
                                 ret = 1;
                             } else {
                                 dsr->f128[3] = dir;
                                 dir = 0;
-                                if (SSDSR_GetConfigMMAPDirectory(dsr, configMgr, s_081673a0, &dir) != 0) {
-                                    CDispatcher_SendError2Router(router, s_081673bc);
+                                if (SSDSR_GetConfigMMAPDirectory(dsr, configMgr, "Recognizer_LoadBRDMMAPDir",
+                                    &dir) != 0) {
+                                    CDispatcher_SendError2Router(router,
+                                        "SSDsr_Init(): SSDSR_GetConfigMMAPDirectory() "
+                                        "RECOGNIZER_KEY_LOAD_BRD_WITH_MMAP_BASE_DIR string failed.");
                                     SSDsr_Destroy(&dsr);
                                     ret = 1;
                                 } else {
@@ -269,435 +270,628 @@ int SSDsr_Init(struct SSDsr **handle, void *router, void *configMgr, struct DsrC
                                     dir = 0;
                                     if (AmxSvcComp_AddOutputChannel(dsr->f4, *dsr->params->channels, depth,
                                             &dsr->audio) != 0) {
-                                        CDispatcher_SendError2Router(router, s_08167424);
+                                        CDispatcher_SendError2Router(router,
+                                            "SSDsr_Init(): AmxSvcComp_AddOutputChannel() failed.");
                                         SSDsr_Destroy(&dsr);
                                         ret = 1;
                                     } else {
                                         dsr->monitorWrite = dsr->params->monitorWrite;
-                                        if (StarRec_PAL_ThreadInit((void **)&dsr->f56[0], s_08167458, recogPrio) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167470);
+                                        if (StarRec_PAL_ThreadInit((void **)&dsr->f56[0], "SSDsr_DoRecognizeThread",
+                                            recogPrio) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): StarRec_PAL_ThreadInit() failed -> DoRecognizeThread.");
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (StarRec_PAL_ThreadInit((void **)&dsr->f56[1], s_081674b4, parsePrio)
+                                        } else if (StarRec_PAL_ThreadInit((void **)&dsr->f56[1],
+                                            "SSDsr_GetParsingResultThread", parsePrio)
                                                 != 0) {
-                                            CDispatcher_SendError2Router(router, s_081674d4);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): StarRec_PAL_ThreadInit() failed -> "
+                                                "GetParsingResultThread.");
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (SSDsr_RunRecogServiceCalls(dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167520);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): SSDsr_RunRecogServiceCalls() failed.");
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCtrlMsgListener(router, dsr->params->name, 12,
                                                 SSDsr_Reset, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167554);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCtrlMsgListener() failed.");
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_init(&resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_0816758c);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_init() failed.");
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_081675b4, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "recinit_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_081676bc, s_081676cc, resp->text, DSR_Initialize, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_Initialize", "brd_file:STRING, ard_file:STRING", resp->text,
+                                                    DSR_Initialize, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167750, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "startrec_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167764, s_08167774, resp->text, DSR_StartRecog, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_StartRecog",
+                                                    "rules:STRING, max_results:INT, init_timeout:INT, max_timeout:INT, "
+                                                    "fin_timeout:INT, to_file:STRING", resp->text, DSR_StartRecog,
+                                                    dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_081677d8, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp,
+                                            "getrec_error:[%s], parseres:LIST(2) OF "
+                                            "{start:INT,end:INT,conf:INT,fv:SEQUENCE}",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167828, d_08166660, resp->text, DSR_GetRecogResultCb, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_GetRecogResult", "", resp->text, DSR_GetRecogResultCb, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddAbrtMsgListener(router, dsr->params->name,
-                                                s_08167828, DSR_GetRecogResultCb, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_GetRecogResult", DSR_GetRecogResultCb, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_0816783c, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp,
+                                            "recfile_error:[%s], parseres:LIST(2) OF "
+                                            "{start:INT,end:INT,conf:INT,fv:SEQUENCE}",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167890, s_081678a4, resp->text, DSR_RecogFromFile, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_RecogFromFile",
+                                                    "rules:STRING, max_results:INT, init_timeout:INT, max_timeout:INT, "
+                                                    "fin_timeout:INT, from_file:STRING", resp->text, DSR_RecogFromFile,
+                                                    dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddAbrtMsgListener(router, dsr->params->name,
-                                                s_08167890, DSR_RecogFromFile, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_RecogFromFile", DSR_RecogFromFile, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167908, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "setpar_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_0816791c, s_08167934, resp->text, DSR_SetStarRecParams, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_SetStarRecParams", "paramfield:STRING", resp->text,
+                                                    DSR_SetStarRecParams, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167948, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "paramvalue:STRING, getpar_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167970, s_08167984, resp->text, DSR_GetStarRecParam, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_GetStarRecParam", "param:STRING", resp->text, DSR_GetStarRecParam,
+                                                    dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167994, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "loadbrd_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_081679a8, s_081679bc, resp->text, DSR_LoadBasicData, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_LoadBasicData", "brd_file:STRING", resp->text, DSR_LoadBasicData,
+                                                    dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_081679cc, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "loadard_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_081679e0, s_081679f8, resp->text, DSR_LoadApplicationData, dsr) != 0)
+                                                "DSR_LoadApplicationData", "ard_file:STRING", resp->text,
+                                                    DSR_LoadApplicationData, dsr) != 0)
                                                 {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167a08, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "speakpar_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167a1c, s_08167a34, resp->text, DSR_SetSpeakerParams, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_SetSpeakerParams", "speakerparams:STRING", resp->text,
+                                                    DSR_SetSpeakerParams, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167a08, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "speakpar_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167a4c, s_08167a34, resp->text, DSR_GetSpeakerParams, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_GetSpeakerParams", "speakerparams:STRING", resp->text,
+                                                    DSR_GetSpeakerParams, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167a64, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "abort_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167a78, d_08166660, resp->text, DSR_AbortRecog, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_AbortRecog", "", resp->text, DSR_AbortRecog, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167a88, d_08166660, s_08167a98, DSR_GetErrorMsg, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_GetErrorMsg", "", "error_msg:STRING", DSR_GetErrorMsg, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167aac, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "loadphon_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167ac0, s_08167ad4, resp->text, DSR_LoadPhonetics, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_LoadPhonetics", "udp_files:LIST(1) OF STRING", resp->text,
+                                                    DSR_LoadPhonetics, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167af0, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "start_train_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167b08, s_08167b1c, resp->text, DSR_StartTraining, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_StartTraining", "user_id:INT", resp->text, DSR_StartTraining,
+                                                    dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167b28, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "end_train_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167b40, d_08166660, resp->text, DSR_EndTraining, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_EndTraining", "", resp->text, DSR_EndTraining, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167b50, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "abort_train_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167b68, d_08166660, resp->text, DSR_AbortTraining, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_AbortTraining", "", resp->text, DSR_AbortTraining, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167b7c, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "getpar_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167bb0, s_08167b90, resp->text, DSR_GetTrainingParams, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_GetTrainingParams", "user_id:INT, patternfile:STRING", resp->text,
+                                                    DSR_GetTrainingParams, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167908, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "setpar_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167bc8, s_08167b90, resp->text, DSR_SetTrainingParams, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_SetTrainingParams", "user_id:INT, patternfile:STRING", resp->text,
+                                                    DSR_SetTrainingParams, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167be0) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp,
+                                            "def_version_list:LIST(2) OF STRING,need_version_list:LIST(2) OF "
+                                            "STRING,getversion_error:[SSS_TIMEOUT,SSS_OK,SSS_ERROR]") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167c58, d_08166660, resp->text, DSR_GetVersion, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_GetVersion", "", resp->text, DSR_GetVersion, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167c68) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp,
+                                            "def_version_list:LIST(2) OF STRING,need_version_list:LIST(2) OF "
+                                            "STRING,checkdsr_error:[SSS_TIMEOUT,SSS_OK,SSS_ERROR]") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167ce0, s_08167cf0, resp->text, DSR_CheckDSR, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_CheckDSR",
+                                                    "ard_file:STRING,brd_file:STRING,ve_pattern_list:LIST(1) OF "
+                                                    "STRING,te_pattern_list:LIST(1) OF "
+                                                    "STRING,check_coverage:[DSR_CHECK_PLAIN,DSR_CHECK_COMPATIBLE,DSR_C"
+                                                    "HECK_UNDAMAGED]", resp->text, DSR_CheckDSR, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167da0, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "setinfomessage_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167dbc, s_08167dd0, resp->text, DSR_SetInfoMessage, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_SetInfoMessage", "level:INT, detail:INT, param_id:STRING",
+                                                    resp->text, DSR_SetInfoMessage, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167df8, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp, "setdebugrecording_error:[%s]",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167e18, s_08167e30, resp->text, DSR_SetDebugRecording, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_SetDebugRecording", "level:INT, signal_id:INT", resp->text,
+                                                    DSR_SetDebugRecording, dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167e4c, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp,
+                                            "getrecinfo_error:[%s], resinfo:LIST(1) OF STRING",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167e80, s_08167e94, resp->text, DSR_GetRecogInfo, dsr) != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                                "DSR_GetRecogInfo", "param_id:STRING", resp->text, DSR_GetRecogInfo,
+                                                    dsr) != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167ea4, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp,
+                                            "deletefile_error:[%s], resinfo:LIST(1) OF STRING",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167ed8, s_08167ee8, resp->text, SSDSR_DeleteFileAvailableCb, dsr)
+                                                "DSR_DeleteFile",
+                                                    "directory:[DSR_BRD_DIR,DSR_GRAMMAR_DIR,DSR_SPEAKERPARAMS_DIR,DSR_"
+                                                    "TRAININGPARAMS_DIR,DSR_RECOGFILE_DIR,DSR_PROMPT_DIR,DSR_VEPROMPT_"
+                                                    "DIR,DSR_VE_DIR,DSR_TE_DIR,DSR_UDP_DIR],category:STRING,filename:S"
+                                                    "TRING", resp->text, SSDSR_DeleteFileAvailableCb, dsr)
                                                 != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_reset(resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167728);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_reset() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
-                                        } else if (dynstring_append(resp, s_08167ea4, s_081675c8) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167690);
+                                        } else if (dynstring_append(resp,
+                                            "deletefile_error:[%s], resinfo:LIST(1) OF STRING",
+                                            "DSR_TIMEOUT,DSR_OK,DSR_RECOG_INIT_TIMEOUT,DSR_RECOG_MAX_TIMEOUT,DSR_RECOG"
+                                            "_REJECT,DSR_RECOG_TOO_SHORT,DSR_ALREADY_ENROLLED,DSR_RULE_MATCH,DSR_VE_NO"
+                                            "T_ENOUGH,DSR_VE_PATTERN_SIMILAR,DSR_ABORTED,DSR_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_append() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (CDispatcher_AddCallMsgListener(router, dsr->params->name,
-                                                s_08167fb4, s_08167ee8, resp->text, SSDSR_DeleteFileAvailableCb, dsr)
+                                                "DSR_FileAvailable",
+                                                    "directory:[DSR_BRD_DIR,DSR_GRAMMAR_DIR,DSR_SPEAKERPARAMS_DIR,DSR_"
+                                                    "TRAININGPARAMS_DIR,DSR_RECOGFILE_DIR,DSR_PROMPT_DIR,DSR_VEPROMPT_"
+                                                    "DIR,DSR_VE_DIR,DSR_TE_DIR,DSR_UDP_DIR],category:STRING,filename:S"
+                                                    "TRING", resp->text, SSDSR_DeleteFileAvailableCb, dsr)
                                                 != 0) {
-                                            CDispatcher_SendError2Router(router, s_081676f0);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): CDispatcher_AddCallMsgListener() failed.");
                                             dynstring_deInit(&resp);
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else if (dynstring_deInit(&resp) != 0) {
-                                            CDispatcher_SendError2Router(router, s_08167fc8);
+                                            CDispatcher_SendError2Router(router,
+                                                "SSDsr_Init(): dynstring_deInit() failed.");
                                             SSDsr_Destroy(&dsr);
                                             ret = 1;
                                         } else {

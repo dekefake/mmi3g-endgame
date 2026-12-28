@@ -18,9 +18,6 @@ int StarRec_PAL_strcmp(const char *a, const char *b);
 int MsgQueue_SendMsg(void *queue, void *msg, int prio);
 int MsgQueue_ReceiveMsg(void *queue, char **msg);
 
-extern const char str_stateInit[] __asm__("s_0811bcf0");
-extern const char str_stateInitDone[] __asm__("s_0811bd08");
-
 int GcfGdm_ChanInit(struct GdmChan *c, int state) __asm__("FUN_0804bba0");
 
 int GcfGdm_ChanInit(struct GdmChan *c, int state)
@@ -42,11 +39,11 @@ int GcfGdm_ChanInit(struct GdmChan *c, int state)
         if (GcfGdm_GetReplyQueue(ctx, &reply) != 0) {
             ret = 4;
         } else {
-            n = StarRec_PAL_strlen(str_stateInit) + 1;
+            n = StarRec_PAL_strlen("INTERNAL_STATE_INIT;") + 1;
             msg = internStarRec_PAL_malloc(n);
-            if (msg == 0 || StarRec_PAL_strncpy(msg, str_stateInit, n) == 0
+            if (msg == 0 || StarRec_PAL_strncpy(msg, "INTERNAL_STATE_INIT;", n) == 0
                 || MsgQueue_SendMsg(queue, msg, 0xff) != 0 || MsgQueue_ReceiveMsg(reply, &answer) != 0
-                || StarRec_PAL_strcmp(str_stateInitDone, answer) != 0)
+                || StarRec_PAL_strcmp("INTERNAL_STATE_INIT_DONE;", answer) != 0)
                 ret = 4;
             else
                 GcfGdm_SetState(ctx, state);

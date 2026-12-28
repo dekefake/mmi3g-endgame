@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saop.h"
 
-extern char s_08156a68[], s_08156a70[];
-
 int SaopConfig_Create(struct SaopConfig **out, void *mgr, int instId)
 {
     int ret = 0;
@@ -15,7 +13,7 @@ int SaopConfig_Create(struct SaopConfig **out, void *mgr, int instId)
         if (config == 0 || (config->data = internStarRec_PAL_calloc(1,
                                                                     sizeof(*config->data))) == 0 || (config->next = internStarRec_PAL_calloc(1, sizeof(*config->next))) == 0)
             ret = 2;
-        else if (dynstring_init(&config->section) != 0 || dynstring_append(config->section, s_08156a68, s_08156a70,
+        else if (dynstring_init(&config->section) != 0 || dynstring_append(config->section, "%s_%d", "SAOP",
                                                                            instId) != 0)
             ret = 7;
         else {

@@ -3,8 +3,6 @@
 
 int SPM_ConvertListGetStatusCB(void *data, struct GCFStruct *msg) __asm__("FUN_080722e4");
 
-extern char s_08144c30[], s_08144c6c[], s_08144ca4[];
-
 int SPM_ConvertListGetStatusCB(void *data, struct GCFStruct *msg)
 {
     struct SPM *spm = data;
@@ -12,16 +10,16 @@ int SPM_ConvertListGetStatusCB(void *data, struct GCFStruct *msg)
     if (spm == 0 || msg == 0)
         return 1;
     if (spm->converter == 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08144c30);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListGetStatusCB: no Converter instance exists.");
         return 1;
     }
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08144c6c);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListGetStatusCB: Invalid GCF message type");
         return 0;
     }
     switch (SPMConvert_GetState(spm->converter)) {
     case 0:
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08144ca4);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListGetStatusCB: converter not configured");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             return 1;
         break;

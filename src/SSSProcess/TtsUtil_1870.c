@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int FUN_08049454();
+int internStarRec_PAL_free();
 int FUN_08111db4();
 
 int TtsUtil_1870(int a0) __asm__("FUN_080dacb4");
@@ -18,8 +18,8 @@ int TtsUtil_1870(int a0)
         t4 = -2;
         goto L3;
     }
-    FUN_08049454(t1);
-    FUN_08049454(a0);
+    internStarRec_PAL_free(t1);
+    internStarRec_PAL_free(a0);
     t4 = 0;
 L3:
     return t4;

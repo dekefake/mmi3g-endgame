@@ -26,10 +26,6 @@ void GDM_SetError(struct Gdm *g, const char *s) __asm__("FUN_0804f5e4");
 int GDM_CreateString(struct Gdm *g, int *out, const char *s) __asm__("FUN_0804f464");
 int GDM_ParseRanges(struct Gdm *g, struct GcfNode *msg, int *out) __asm__("FUN_0804fa24");
 
-extern const char str_invalidEnum[] __asm__("s_0811c1a4");
-extern const char str_invalidBool[] __asm__("s_0811c1b4");
-extern const char str_invalidType[] __asm__("s_0811c1c4");
-
 int GDM_ParseValue(struct Gdm *g, struct GcfNode *n, struct GdmArray **out, int idx) __asm__("FUN_0804fbfc");
 
 int GDM_ParseValue(struct Gdm *g, struct GcfNode *n, struct GdmArray **out, int idx)
@@ -84,7 +80,7 @@ int GDM_ParseValue(struct Gdm *g, struct GcfNode *n, struct GdmArray **out, int 
                         if (p != 0) {
                             v = GdmDict_GetEnum(g->f8, entry, (const char *)p->value);
                             if (v < 0) {
-                                GDM_AppendError(g, str_invalidEnum);
+                                GDM_AppendError(g, " invalid enum->");
                                 GDM_AppendError(g, (const char *)p->value);
                                 GDM_SetLastError(g, 22, 0);
                                 ret = 18;
@@ -117,7 +113,7 @@ int GDM_ParseValue(struct Gdm *g, struct GcfNode *n, struct GdmArray **out, int 
                             } else if (v == 0) {
                                 arr->items[i] = 0;
                             } else {
-                                GDM_AppendError(g, str_invalidBool);
+                                GDM_AppendError(g, " invalid bool->");
                                 GDM_AppendError(g, (const char *)p->value);
                                 GDM_SetLastError(g, 22, 0);
                                 ret = 18;
@@ -192,7 +188,7 @@ int GDM_ParseValue(struct Gdm *g, struct GcfNode *n, struct GdmArray **out, int 
             break;
         default:
             *out = GdmRes_AllocArray(g->f0, 0, 0);
-            GDM_SetError(g, str_invalidType);
+            GDM_SetError(g, "invalid result type");
             GDM_SetLastError(g, 11, 1);
             ret = 11;
             break;

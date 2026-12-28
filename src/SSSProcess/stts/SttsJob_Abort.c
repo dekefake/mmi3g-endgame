@@ -14,7 +14,7 @@ int SttsJob_Abort(struct SttsJob *handle)
         if (job->active == 1) {
             if (job->state != 0)
                 ret = 2;
-            else if (STTS_Abort(d_0817f9f0, job->owner) != 0)
+            else if (STTS_Abort(stts_engine, job->owner) != 0)
                 ret = 10;
             job->active = 0;
         } else if (job->state == 0 || job->state == 4) {

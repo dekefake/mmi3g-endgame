@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "starrec.h"
 
-extern char s_0817956c[];
-
 void StarRec_GetParam(const char *text, const char *name, const char *end, char *out)
 {
     int n = 0;
@@ -19,5 +17,5 @@ void StarRec_GetParam(const char *text, const char *name, const char *end, char 
         for (; p < stop; n++)
             out[n] = *p++;
     }
-    StarRec_PAL_strcpy(out + n, s_0817956c);
+    StarRec_PAL_strcpy(out + n, "");
 }

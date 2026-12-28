@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_08164ed0[], s_08164ed8[], s_08164ee0[], s_08164f54[];
-
 int STTS_ReadInt(const char *name, int *value, const char **pos) __asm__("FUN_080dd988");
 int SttsOption_GetValue(const char *name, char *value, const char **pos) __asm__("FUN_080dda18");
 int STTS_CheckVoice(void *queue, const char *name) __asm__("FUN_080df58c");
@@ -146,22 +144,22 @@ int STTS_SetOptions(struct SttsEngine *engine, struct Stts *stts, const char *te
 
     pos = text;
     while (*pos != 0 && ret == 0) {
-        if (STTS_ReadInt(s_08164ed0, &speed, &pos)) {
+        if (STTS_ReadInt("Speed", &speed, &pos)) {
             if (!valid)
                 return 4;
             ret = STTS_SetSpeed(stts, speed);
-        } else if (STTS_ReadInt(s_08164ed8, &volume, &pos)) {
+        } else if (STTS_ReadInt("Volume", &volume, &pos)) {
             if (valid)
                 ret = STTS_SetVolume(stts, volume);
             else
                 return 4;
-        } else if (STTS_ReadInt(s_08164ee0, &pitch, &pos)) {
+        } else if (STTS_ReadInt("Pitch", &pitch, &pos)) {
             if (valid)
                 ret = STTS_SetPitch(stts, pitch);
             else
                 return 4;
         } else {
-            if (SttsOption_GetValue(s_08164f54, voice, &pos))
+            if (SttsOption_GetValue("VoiceID", voice, &pos))
                 ret = STTS_SetVoice(engine, &stts, voice, valid);
             else
                 return 1;

@@ -1,11 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "audiomatrix.h"
 
-extern const char msg_matrix[] __asm__("s_08172074");
-extern const char msg_name[] __asm__("s_081720b0");
-extern const char msg_name0[] __asm__("s_081720ec");
-extern const char msg_type[] __asm__("s_08172128");
-
 int sAmx_CallModeSwitchCbs(struct AmxMatrix *m, const char *name, unsigned int type) __asm__("FUN_080f29d4");
 
 int sAmx_CallModeSwitchCbs(struct AmxMatrix *m, const char *name, unsigned int type)
@@ -16,16 +11,20 @@ int sAmx_CallModeSwitchCbs(struct AmxMatrix *m, const char *name, unsigned int t
     struct AmxExOutChan *ex;
 
     if (m == 0) {
-        CDC_ThrowMsg(0, msg_matrix, str_amx_file, 1749, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_CallModeSwitchCbs(): invalid parameter \"pAudioMatrix\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 1749, 1, 1);
         ret = 1;
     } else if (name == 0) {
-        CDC_ThrowMsg(0, msg_name, str_amx_file, 1755, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_CallModeSwitchCbs(): invalid parameter \"pModeName\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 1755, 1, 1);
         ret = 1;
     } else if (*name == 0) {
-        CDC_ThrowMsg(0, msg_name0, str_amx_file, 1761, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_CallModeSwitchCbs(): invalid parameter \"(*pModeName)\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 1761, 1, 1);
         ret = 1;
     } else if (type > 1) {
-        CDC_ThrowMsg(0, msg_type, str_amx_file, 1767, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_CallModeSwitchCbs(): invalid parameter \"eAmxCbType\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 1767, 1, 1);
         ret = 1;
     } else {
         for (in = m->inputs; in != 0; in = in->next) {

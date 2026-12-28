@@ -3,8 +3,6 @@
 
 int AmxSvcComp_AddInputChannel(struct AmxSvcComp *comp, const char *name, void **channel) __asm__("FUN_0806f9a0");
 
-extern char s_0814180c[], s_0814184c[], s_08141890[];
-
 int AmxSvcComp_AddInputChannel(struct AmxSvcComp *comp, const char *name, void **channel)
 {
     int ret = 0;
@@ -12,15 +10,18 @@ int AmxSvcComp_AddInputChannel(struct AmxSvcComp *comp, const char *name, void *
     if (comp == 0) {
         ret = 1;
     } else if (name == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_0814180c);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "AmxSvcComp_AddInputChannel(): invalid parameter 'pChannelName'.");
         ret = 1;
     } else if (channel == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_0814184c);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "AmxSvcComp_AddInputChannel(): invalid parameter 'ppChannelHandle'.");
         ret = 1;
     } else {
         ret = AudioMatrix_AddInputChannel(comp->matrix, name, channel);
         if (ret != 0)
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08141890);
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "AmxSvcComp_AddInputChannel(): AudioMatrix_AddInputChannel() failed.");
     }
     return ret;
 }

@@ -3,8 +3,6 @@
 
 int prompterSendInfo(struct PromptInst *inst, const char *func, const char *text) __asm__("FUN_080548b8");
 
-extern char s_0811d6a0[];
-
 int prompterSendInfo(struct PromptInst *inst, const char *func, const char *text)
 {
     int ret = 1;
@@ -20,7 +18,7 @@ int prompterSendInfo(struct PromptInst *inst, const char *func, const char *text
         ret = 9;
     } else {
         if (inst->name != 0) {
-            if (dynstring_append(str, s_0811d6a0, inst->name) != 0)
+            if (dynstring_append(str, "%s: ", inst->name) != 0)
                 ret = 9;
         }
         if (ret == 1) {

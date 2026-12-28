@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "dsr.h"
 
-extern char s_0815f174[];
-
 int Srec_FindModel(void *srec, const char *name, int *index) __asm__("FUN_080b5cc4");
 int DsrF_ReportModel(int code, char *message, const char *name) __asm__("FUN_080af078");
 int Srec_LoadWords(void *srec, int index, int value, int a, int b) __asm__("FUN_080bd30c");
@@ -20,7 +18,7 @@ int DsrF_LoadModel(int handle, const char *name, int value)
     if (err != 0)
         return err;
     if (name == 0) {
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f174);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: invalid pointer");
         DsrParam_MutexSignal(DSR_handles[handle]->mutex);
         return 21;
     }

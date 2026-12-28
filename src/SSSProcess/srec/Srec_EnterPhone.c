@@ -12,7 +12,7 @@ int Srec_GetTripleScore(struct SrecModels *models, int phone, int next, int clas
 void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode *nodes,
                      int node) __asm__("FUN_080c1a8c");
 
-extern int srec_wordClass __asm__("d_08161788");
+const int srec_wordClass = 2;
 
 void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode *nodes, int node)
 {

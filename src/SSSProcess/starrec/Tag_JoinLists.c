@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "chart.h"
 
-extern int chart_once __asm__("d_0817fe68");
+extern int tag_once;
 
 struct Tag *Tag_MergeLists(struct Chart *chart, struct Tag *list, struct Tag *other) __asm__("FUN_08110b74");
 struct Tag *Tag_JoinLists(struct Chart *chart, struct Tag *list, struct Tag *other) __asm__("FUN_08110dcc");
@@ -12,7 +12,7 @@ static inline struct Tag *Tag_MergeAndFree(struct Chart *chart, struct Tag *list
         list = Tag_MergeLists(chart, list, other);
         if (chart->error != 0)
             return 0;
-    } while (chart_once);
+    } while (tag_once);
     Tag_FreeList(chart, other);
     return list;
 }
@@ -52,7 +52,7 @@ struct Tag *Tag_JoinLists(struct Chart *chart, struct Tag *list, struct Tag *oth
             tag = Tag_New(chart, 0, 0, score);
             if (chart->error != 0)
                 return 0;
-        } while (chart_once);
+        } while (tag_once);
         tag->u.range = (from << 8) | to;
     }
     Tag_RemoveEmpty(chart, &list);
@@ -61,7 +61,7 @@ struct Tag *Tag_JoinLists(struct Chart *chart, struct Tag *list, struct Tag *oth
         list = Tag_MergeAndFree(chart, list, other);
         if (chart->error != 0)
             return 0;
-    } while (chart_once);
+    } while (tag_once);
     if (tag != 0) {
         tag->next = list;
         list = tag;

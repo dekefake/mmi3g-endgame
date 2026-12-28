@@ -16,9 +16,6 @@ int StarRec_PAL_memcpy(void *d, const void *s, unsigned int n);
 int prompterPlay_StartPrompterThread(struct PromptInst *inst, unsigned int id, const char *data, unsigned int len,
                                      struct GCFStruct *gcf) __asm__("FUN_08056e98");
 
-extern char s_08121e58[], s_08121e9c[], s_08121ed4[], s_08121f18[], s_08121f60[], s_08121fb0[], s_08121ff0[],
-    s_08122040[];
-
 int prompterPlay_StartPrompterThread(struct PromptInst *inst, unsigned int id, const char *data, unsigned int len,
                                      struct GCFStruct *gcf)
 {
@@ -29,27 +26,34 @@ int prompterPlay_StartPrompterThread(struct PromptInst *inst, unsigned int id, c
 
     if (inst != 0 && inst->cdispatcher != 0) {
         if (id <= 2 || id == 7 || id == 8 || id == 9) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08121ed4);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterPlay_StartPrompterThread: Invalid parameter PromptMsgID.");
         } else if (data == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08121e58);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterPlay_StartPrompterThread: Invalid parameter pDataString.");
         } else if (len == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08121e9c);
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterPlay_StartPrompterThread: Invalid uDataLength.");
         } else if (id == 5 && gcf == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08121ed4);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterPlay_StartPrompterThread: Invalid parameter PromptMsgID.");
         } else {
             msg = internStarRec_PAL_calloc(1, sizeof(*msg));
             if (msg == 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08121f18);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterPlay_StartPrompterThread: Can not allocate memory pThreadData.");
             } else {
                 msg->data = internStarRec_PAL_calloc(len, 1);
                 if (msg->data == 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08121f60);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterPlay_StartPrompterThread: Can not allocate memory pThreadData->pData.");
                 } else if (StarRec_PAL_memcpy(msg->data, data, len) == 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08121fb0);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterPlay_StartPrompterThread: StarRec_PAL_memcpy() failed.");
                 } else {
                     if (id != 5) {
                         if (prompterSetResetAMXMode(inst, 1) != 1) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_08121ff0);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompt: prompterPlay_StartPrompterThread(), prompterSetResetAMXMode() failed");
                             failed = 1;
                         }
                     }
@@ -68,7 +72,9 @@ int prompterPlay_StartPrompterThread(struct PromptInst *inst, unsigned int id, c
                                 ret = 10;
                             if (id != 5) {
                                 if (prompterSetResetAMXMode(inst, 0) != 1) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_08122040);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompt: prompterPlay_StartPrompterThread(), prompterSetResetAMXMode() reset "
+                                        "failed");
                                 }
                             }
                         } else

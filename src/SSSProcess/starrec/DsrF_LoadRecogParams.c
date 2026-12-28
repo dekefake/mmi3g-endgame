@@ -19,9 +19,11 @@ struct DsrParams {
     int f4916;
 };
 
-extern char s_0815ea78[], s_0815f500[], s_0815f518[], s_0815f548[], s_0815f588[], s_08161050[], s_0816106c[];
-extern unsigned int d_08161070[];
-extern int d_08180fd0;
+const char dsr_readingLicense[] =
+    "\232\215\215\220\215\305\337\215\232\236\233\226\221\230\337\223\226\234\232\221\214\232\337\303";
+const char dsr_readingLicenseEnd[] = "\301";
+const unsigned int dsr_licenseKinds[2] = { 2, 1 };
+extern long long Tts_memory;
 
 char *Files_MakeFileName(const char *dir, const char *name);
 void DsrParam_Lock(void) __asm__("FUN_08105284");
@@ -69,18 +71,19 @@ static inline int DsrF_LoadLicense(void **license, char *name, char *current, ch
     if (err == 0) {
         StarRec_PAL_strcpy(current, name);
     } else if (err == 2) {
-        StarRec_PAL_strcpy(message, s_0815f500);
+        StarRec_PAL_strcpy(message, "error: out of memory");
         ret = 9;
     } else {
-        Text_JoinInverted(message, size, s_08161050, 0);
+        Text_JoinInverted(message, size, dsr_readingLicense, 0);
         StarRec_PAL_strcat(message, name);
-        Text_JoinInverted(message + StarRec_PAL_strlen(message), size - StarRec_PAL_strlen(message), s_0816106c, 0);
+        Text_JoinInverted(message + StarRec_PAL_strlen(message), size - StarRec_PAL_strlen(message),
+            dsr_readingLicenseEnd, 0);
         ret = 21;
     }
     if (err == 0) {
         ret = 0;
         for (i = 0; i < 2; i++)
-            if (DsrF_CheckLicense(*license, message, size, d_08161070[i], 0, data) != 0)
+            if (DsrF_CheckLicense(*license, message, size, dsr_licenseKinds[i], 0, data) != 0)
                 ret = 21;
     }
     return ret;
@@ -109,14 +112,14 @@ int DsrF_LoadRecogParams(int handle)
         }
     }
     ret = DsrF_LoadLicense((void **)&DSR_handles[handle]->memory, (char *)DSR_handles[handle]->config + 2746,
-                           (char *)DSR_handles[handle]->config + 3003, DSR_handles[handle]->message, 513, &d_08180fd0);
+                           (char *)DSR_handles[handle]->config + 3003, DSR_handles[handle]->message, 513, &Tts_memory);
     if (ret == 0) {
         if (DSR_handles[handle]->state == 4 || DSR_handles[handle]->state == 11 || DSR_handles[handle]->state == 13)
             DSR_handles[handle]->state = 3;
-        StarRec_PAL_strcpy(((struct DsrParams *)DSR_handles[handle]->config)->f4640, s_0815ea78);
+        StarRec_PAL_strcpy(((struct DsrParams *)DSR_handles[handle]->config)->f4640, "");
         if (DSR_handles[handle]->state == 3) {
             if (Srec_FreeData(DSR_handles[handle]->srec) != 0) {
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f518);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "fatal error releasing application data memory");
                 DsrParam_Unlock();
                 return 21;
             }
@@ -129,12 +132,14 @@ int DsrF_LoadRecogParams(int handle)
         }
         name = Files_MakeFileName(DSR_handles[handle]->config->dir, DSR_handles[handle]->config->f257);
         if (name == 0) {
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f548);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message,
+                "error: invalid setting of noise reduction mode user parameter");
             ret = 9;
         }
         if (ret == 0) {
             if (DsrParam_ParseSwitch(((struct DsrParams *)DSR_handles[handle]->config)->noise).valid == 0) {
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f548);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message,
+                    "error: invalid setting of noise reduction mode user parameter");
                 ret = 21;
             }
         }
@@ -142,7 +147,7 @@ int DsrF_LoadRecogParams(int handle)
             ret = Srec_LoadParams(DSR_handles[handle]->srec, name, ((struct DsrParams *)DSR_handles[handle]->config)->f4916 != 0,
                                   DsrParam_ParseSwitch(((struct DsrParams *)DSR_handles[handle]->config)->noise).value);
             if (ret != 0) {
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f588);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: reading basic data: ");
                 StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
             }
         }
@@ -153,7 +158,7 @@ int DsrF_LoadRecogParams(int handle)
             ((struct DsrParams *)DSR_handles[handle]->config)->f1072 = Srec_GetF1072(DSR_handles[handle]->srec);
             language = Srec_GetLanguage(DSR_handles[handle]->srec);
             StarRec_PAL_strcpy(((struct DsrParams *)DSR_handles[handle]->config)->language,
-                               language != 0 && *language != 0 ? *language : s_0815ea78);
+                               language != 0 && *language != 0 ? *language : "");
             ret = DsrF_ApplyParams(handle);
             if (ret != 0)
                 ret = 21;

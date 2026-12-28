@@ -20,8 +20,6 @@ int GcfGdmData_GetHandle(struct GdmData *d, int *out) __asm__("FUN_0804ebf8");
 int GdmCmd_Scope(int handle, void *req, char **out) __asm__("FUN_080505e8");
 int GdmResp_ErrorValue(char **out, void *a, struct GcfHdr *res, void *b, void *c, const char *state) __asm__("FUN_08052a08");
 
-extern const char str_ERROR[] __asm__("s_0811be44");
-
 int GcfGdm_CallScope(struct GdmChan *c, void *req, struct GcfHdr *res) __asm__("FUN_0804cb2c");
 
 int GcfGdm_CallScope(struct GdmChan *c, void *req, struct GcfHdr *res)
@@ -38,7 +36,7 @@ int GcfGdm_CallScope(struct GdmChan *c, void *req, struct GcfHdr *res)
             err = GdmCmd_Scope(handle, req, &cmd);
             if (err != 0) {
                 GcfGdm_SendError(c, 0, err, 0);
-                if (cmd == 0 && GdmResp_ErrorValue(&cmd, 0, res, 0, 0, str_ERROR) != 0)
+                if (cmd == 0 && GdmResp_ErrorValue(&cmd, 0, res, 0, 0, "ERROR") != 0)
                     GcfGdm_SendError(c, 0, 25, 0);
             }
             if (cmd != 0) {

@@ -14,8 +14,6 @@ int StarRec_IoFileClose(void **file);
 void *internStarRec_PAL_malloc(unsigned int n);
 void internStarRec_PAL_free(void *p);
 
-extern const char fmt_path[] __asm__("s_0811c000");
-
 int GcfGdm_ReadFile(const char *dir, const char *name, char **buf, unsigned int *len) __asm__("FUN_0804db28");
 
 int GcfGdm_ReadFile(const char *dir, const char *name, char **buf, unsigned int *len)
@@ -38,7 +36,7 @@ int GcfGdm_ReadFile(const char *dir, const char *name, char **buf, unsigned int 
     } else if (dynstring_init(&ds) != 0) {
         ret = 4;
     } else {
-        if (dynstring_append(ds, fmt_path, dir, name) != 0 || StarRec_IoFileInit(&file, ds->str, 0, 0) != 0) {
+        if (dynstring_append(ds, "%s/%s", dir, name) != 0 || StarRec_IoFileInit(&file, ds->str, 0, 0) != 0) {
             ret = 4;
         } else {
             if (StarRec_IoSeek(file, 0, 2) != 0 || (StarRec_IoTell(file, &size) != 0 && size >= 0)) {

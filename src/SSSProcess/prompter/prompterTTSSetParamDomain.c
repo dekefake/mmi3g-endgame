@@ -10,10 +10,6 @@ int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const 
                                 const char *value) __asm__("FUN_0805b004");
 int StarRec_DecoderMgr_SetParam(void *mgr, void *decoder, const char *name, const char *value) __asm__("FUN_0809e9a0");
 
-extern char s_08128744[], s_081287bc[], s_08128964[], s_0812b8c0[], s_0812bb68[], s_0812bca0[], s_0812bcd8[],
-    s_0812bd08[], s_0812bd48[], s_0812bd7c[], s_0812bdc0[], s_0812be04[], s_0812be44[], s_0812be78[], s_0812bebc[],
-    s_0812bf20[], s_0812bf80[], s_0812bf98[], s_0812c000[];
-
 static inline int prompterSendTTSSetParamDomainResp(void *cdispatcher, struct GCFStruct *gcf, const char *status)
 {
     int ret = 1;
@@ -21,13 +17,16 @@ static inline int prompterSendTTSSetParamDomainResp(void *cdispatcher, struct GC
     if (cdispatcher == 0) {
         ret = 6;
     } else if (gcf == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812bebc);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_TTSSetParamDomain: prompterSendTTSSetParamDomainResp(), invalid parameter pRespGCFStruct !");
         ret = 6;
     } else if (status == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812bf20);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_TTSSetParamDomain: prompterSendTTSSetParamDomainResp(), invalid parameter pErrorValue !");
         ret = 6;
-    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, s_0812bf80, status) != 1) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812bf98);
+    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, "ttssetparamdomain_error", status) != 1) {
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_TTSSetParamDomain: prompterSendTTSSetParamDomainResp(), can't create and send response message");
         ret = 9;
     }
     return ret;
@@ -45,7 +44,7 @@ int prompterTTSSetParamDomain(void *arg, struct GCFStruct *gcf)
     const char *param = 0;
     const char *value = 0;
     int ret = 0;
-    const char *status = s_08128744;
+    const char *status = "PROMPTER_ERROR";
 
     if (arg == 0) {
         ret = 1;
@@ -54,34 +53,40 @@ int prompterTTSSetParamDomain(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812bca0);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterTTSSetParamDomain: Invalid parameter pGCFStruct");
             ret = 1;
         } else if (gcf->type != 1) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812bcd8);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterTTSSetParamDomain: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812bcd8);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterTTSSetParamDomain: Invalid message type");
             ret = 1;
         } else {
-            if (GCFStruct_GetString(gcf, s_081287bc, &domain) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812bd08);
+            if (GCFStruct_GetString(gcf, "domain", &domain) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterTTSSetParamDomain: GCFStruct_GetString() domain failed");
             } else if (StarRec_PAL_strlen(domain) == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812bd48);
-            } else if (GCFStruct_GetString(gcf, s_0812b8c0, &param) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812bd7c);
-            } else if (GCFStruct_GetString(gcf, s_0812bb68, &value) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812bdc0);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterTTSSetParamDomain: Invalid parameter domain");
+            } else if (GCFStruct_GetString(gcf, "tts_param", &param) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterTTSSetParamDomain: GCFStruct_GetString() tts_param failed.");
+            } else if (GCFStruct_GetString(gcf, "tts_value", &value) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterTTSSetParamDomain: GCFStruct_GetString() tts_value failed.");
             } else if (prompterGetPrompterInstance(comp, domain, &inst, &name) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812be04);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterTTSSetParamDomain: prompterGetPrompterInstance() failed");
             } else if (inst == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812be44);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterTTSSetParamDomain: Invalid prompt instance");
             } else if (StarRec_DecoderMgr_SetParam(inst->f100, inst->ttsDecoder, param, value) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812be78);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterTTSSetParamDomain: StarRec_DecoderMgr_SetParam() failed.");
             } else {
-                status = s_08128964;
+                status = "PROMPTER_OK";
             }
             if (prompterSendTTSSetParamDomainResp(comp->cdispatcher, resp, status) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812c000);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterTTSSetParamDomain: Unable to send response message");
                 GCFStruct_FreeGCFStruct(resp);
                 ret = 1;
             }

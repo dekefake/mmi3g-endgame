@@ -18,7 +18,7 @@ void Srec_SetModel(struct Srec *srec, int rule, int word) __asm__("FUN_080bb054"
 int Srec_LoadWords(struct Srec *srec, int rule, const unsigned char *data, int replace,
                    int word) __asm__("FUN_080bd30c");
 
-extern int crypto_ready __asm__("d_0817f9b4");
+extern int crypto_ready;
 
 int Srec_LoadWords(struct Srec *srec, int rule, const unsigned char *data, int replace, int word)
 {

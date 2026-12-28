@@ -16,8 +16,6 @@ void MemMgr_Shutdown(void *mm);
 int AudioMatrix_Create(struct AmxMatrix **pm, struct AmxMode *modes, void *pools, int count,
                        int size) __asm__("FUN_080f627c");
 
-extern char s_081754d8[];
-
 int AudioMatrix_Create(struct AmxMatrix **pm, struct AmxMode *modes, void *pools, int count, int size)
 {
     int ret = 0;
@@ -48,7 +46,7 @@ int AudioMatrix_Create(struct AmxMatrix **pm, struct AmxMode *modes, void *pools
             ret = 2;
         else if (MsgQueue_Init(&(*pm)->queue, size) != 0)
             ret = 2;
-        else if (StarRec_PAL_ThreadInit(&(*pm)->thread, s_081754d8, 3) != 0)
+        else if (StarRec_PAL_ThreadInit(&(*pm)->thread, "sAmx_DispatchThread", 3) != 0)
             ret = 2;
         else {
             (*pm)->state = 0;

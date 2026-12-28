@@ -7,9 +7,6 @@ int prompterGetPrompterInstance(struct PromptComp *comp, const char *domain, str
 
 int prompterAbortPrompt(void *arg, struct GCFStruct *gcf) __asm__("FUN_080563ac");
 
-extern char s_0811e534[], s_0812119c[], s_081211d0[], s_081211fc[], s_08121238[], s_08121264[], s_08121298[],
-    s_081212d4[], s_0812130c[];
-
 int prompterAbortPrompt(void *arg, struct GCFStruct *gcf)
 {
     struct PromptComp *comp = 0;
@@ -25,40 +22,44 @@ int prompterAbortPrompt(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812119c);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterAbortPrompt: Invalid parameter pGCFStrct");
             ret = 1;
         } else if (gcf->type != 3) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_081211d0);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterAbortPrompt: Invalid message type");
             ret = 1;
-        } else if (prompterGetPrompterInstance(comp, s_0811e534, &inst, &domain) != 1) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_081211fc);
+        } else if (prompterGetPrompterInstance(comp, "SDS", &inst, &domain) != 1) {
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "prompterAbortPrompt: prompterGetPrompterInstance() failed");
             ret = 1;
         } else if (inst == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08121238);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterAbortPrompt: Invalid domain name");
             ret = 1;
         } else {
             if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_08121264);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterAbortPrompt: StarRec_PAL_MutexWait() failed");
             }
             if (inst->running == 1 && inst->aborted == 0 && inst->f252 == 0 && inst->shutdownRunning == 0) {
                 if (inst->runningDomain != 0) {
-                    if (StarRec_PAL_strcmp(inst->runningDomain, s_0811e534) == 0)
+                    if (StarRec_PAL_strcmp(inst->runningDomain, "SDS") == 0)
                         abort = 1;
                 } else {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08121298);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterAbortPrompt: No domain name for running prompt set");
                 }
                 if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_081212d4);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterAbortPrompt: StarRec_PAL_MutexSignal() failed");
                 }
                 if (abort == 1) {
                     if (prompterAbort(inst) != 1) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812130c);
+                        CDispatcher_SendError2Router(comp->cdispatcher, "prompterAbortPrompt: prompterAbort() failed");
                         ret = 1;
                     }
                 }
             } else {
                 if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_081212d4);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterAbortPrompt: StarRec_PAL_MutexSignal() failed");
                 }
             }
         }

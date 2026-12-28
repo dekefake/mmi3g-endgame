@@ -21,12 +21,6 @@ struct PromptThreadData {
 int prompterSendRespMessage4PrompterThread(struct PromptInst *inst, struct PromptThreadData *data,
                                            const char *status) __asm__("FUN_0805e91c");
 
-extern char s_08128964[], s_0812dfc4[], s_0812e024[], s_0812e06c[], s_0812e0b4[], s_0812e100[], s_0812e148[],
-    s_0812e194[], s_0812e1dc[], s_0812e230[], s_0812e270[], s_0812e2c4[], s_0812e300[], s_0812e34c[], s_0812e39c[],
-    s_0812e3ec[], s_0812e3f0[], s_0812e438[], s_0812e490[], s_0812e4d8[], s_0812e52c[];
-
-extern char s_0811c434[], s_0811c450[], s_0811c460[], s_0811c4d4[], s_0811c628[];
-
 int prompterSendRespMessage4PrompterThread(struct PromptInst *inst, struct PromptThreadData *data, const char *status)
 {
     int ret = 0;
@@ -34,81 +28,99 @@ int prompterSendRespMessage4PrompterThread(struct PromptInst *inst, struct Promp
 
     if (inst != 0 && inst->cdispatcher != 0) {
         if (inst->runningMutex == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0812dfc4);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterSendRespMessage4PrompterThread: Invalid parameter pPromptInstHdl->pPromptRunningMutex");
         } else if (data == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0812e024);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterSendRespMessage4PrompterThread: Invalid parameter pThreadData");
         } else if (status == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0812e06c);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterSendRespMessage4PrompterThread: Invalid parameter pErrorValue");
         } else {
             if (inst->setFailed == 0) {
                 if (prompterSetResetAMXMode(inst, 0) != 1) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0812e0b4);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterSendRespMessage4PrompterThread: prompterSetResetAMXMode() failed");
                 } else {
                     if (StarRec_PAL_MutexWait(inst->amxModeMutex) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e100);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: StarRec_PAL_MutexWait() failed");
                     }
                     inst->resetWaiting = 1;
                     if (StarRec_PAL_MutexSignal(inst->amxModeMutex) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e148);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: StarRec_PAL_MutexSignal() failed");
                     }
                     if (StarRec_PAL_SemaWait(inst->wait4ModeSwitch) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e194);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: StarRec_PAL_SemaWait() failed");
                     }
                     if (StarRec_PAL_MutexWait(inst->amxModeMutex) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e1dc);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: StarRec_PAL_MutexWait() after wait failed");
                     }
                     inst->resetWaiting = 0;
                     if (inst->resetFailed == 1) {
                         inst->resetFailed = 0;
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e230);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: Reset AMX mode failed");
                     }
                     if (StarRec_PAL_MutexSignal(inst->amxModeMutex) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e270);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: StarRec_PAL_MutexSignal() after wait failed");
                     }
                 }
             } else {
                 inst->setFailed = 0;
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0812e2c4);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterSendRespMessage4PrompterThread: Set AMX mode failed");
             }
             if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0812e100);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterSendRespMessage4PrompterThread: StarRec_PAL_MutexWait() failed");
             }
             if (data->inst->gcf == 0) {
                 res = 1;
             } else {
-                if (StarRec_PAL_strcmp(s_0811c450, data->inst->gcf->src[0]) == 0) {
+                if (StarRec_PAL_strcmp("prompt_PlayTTS", data->inst->gcf->src[0]) == 0) {
                     res = prompterSendPlayTTSResp(data->inst->gcf, data->inst->cdispatcher, status);
                     if (res != 1) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e300);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: prompterSendPlayTTSResp() failed");
                     }
-                } else if (StarRec_PAL_strcmp(s_0811c460, data->inst->gcf->src[0]) == 0) {
+                } else if (StarRec_PAL_strcmp("prompt_PlayTTSFile", data->inst->gcf->src[0]) == 0) {
                     res = prompterSendPlayTTSFileResp(data->inst->gcf, data->inst->cdispatcher, status);
                     if (res != 1) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e34c);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: prompterSendPlayTTSFileResp() failed");
                     }
-                } else if (StarRec_PAL_strcmp(s_0811c4d4, data->inst->gcf->src[0]) == 0) {
+                } else if (StarRec_PAL_strcmp("prompt_PlayVoiceMemo", data->inst->gcf->src[0]) == 0) {
                     res = prompterSendPlayVoiceMemoResp(data->inst->gcf, data->inst->cdispatcher, status);
                     if (res != 1) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e39c);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: prompterSendPlayVoiceMemoResp() failed");
                     }
-                } else if (StarRec_PAL_strcmp(s_0811c434, data->inst->gcf->src[0]) == 0) {
-                    res = prompterSendPromptResp(data->inst->gcf, data->inst->cdispatcher, status, 0, s_0812e3ec);
+                } else if (StarRec_PAL_strcmp("prompt", data->inst->gcf->src[0]) == 0) {
+                    res = prompterSendPromptResp(data->inst->gcf, data->inst->cdispatcher, status, 0, "''");
                     if (res != 1) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e3f0);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: prompterSendPromptResp() failed");
                     }
                 } else {
                     res = 9;
-                    if (StarRec_PAL_strcmp(s_0811c628, data->inst->gcf->src[0]) == 0) {
-                    res = prompterSendPromptResp(data->inst->gcf, data->inst->cdispatcher, status, 0, s_0812e3ec);
+                    if (StarRec_PAL_strcmp("prompt_Domain", data->inst->gcf->src[0]) == 0) {
+                    res = prompterSendPromptResp(data->inst->gcf, data->inst->cdispatcher, status, 0, "''");
                     if (res != 1) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e438);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: prompterSendPromptResp() prompt_Domain failed");
                     }
                     }
                 }
             }
             if (res != 1) {
                 GCFStruct_FreeGCFStruct(data->inst->gcf);
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0812e490);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterSendRespMessage4PrompterThread: Unable to send response message");
             } else {
                 ret = 1;
             }
@@ -116,7 +128,8 @@ int prompterSendRespMessage4PrompterThread(struct PromptInst *inst, struct Promp
                 if (data->inst->waitRespGcf != 0) {
                     if (prompterSendPlayTTSWaitDomainResp(data->inst->waitRespGcf, data->inst->cdispatcher,
                                                           status) != 1) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e4d8);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: prompterSendPlayTTSWaitDomainResp() failed");
                         GCFStruct_FreeGCFStruct(data->inst->waitRespGcf);
                     }
                     data->inst->waitRespGcf = 0;
@@ -126,8 +139,9 @@ int prompterSendRespMessage4PrompterThread(struct PromptInst *inst, struct Promp
             if (inst->aborted == 1) {
                 if (data->inst->abortRespGcf != 0) {
                     if (prompterSendAbortPlayTTSDomainResp(data->inst->abortRespGcf, data->inst->cdispatcher,
-                                                           s_08128964) != 1) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812e52c);
+                                                           "PROMPTER_OK") != 1) {
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterSendRespMessage4PrompterThread: prompterSendAbortPlayTTSDomainResp() failed");
                         GCFStruct_FreeGCFStruct(data->inst->abortRespGcf);
                     }
                     data->inst->abortRespGcf = 0;
@@ -139,7 +153,8 @@ int prompterSendRespMessage4PrompterThread(struct PromptInst *inst, struct Promp
             inst->f256 = 0;
             data->inst->gcf = (void *)(inst->runningDomain = 0);
             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0812e148);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterSendRespMessage4PrompterThread: StarRec_PAL_MutexSignal() failed");
             }
         }
     }

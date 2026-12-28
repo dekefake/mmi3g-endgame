@@ -14,13 +14,6 @@ int SS_GetCatFilePath(void *cdispatcher, const char *dirname, const char *cat_di
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 int SSDSR_DeleteFileAvailableCb(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080f0570");
 
-extern char s_08167ed8[], s_08168324[], s_081688b8[], s_081688c4[], s_081693d8[], s_0816943c[], s_0816af30[];
-extern char s_0816b658[], s_0816c728[], s_08170bc4[], s_08170c00[], s_08170c38[], s_08170c6c[], s_08170ca8[];
-extern char s_08170cb4[], s_08170cf4[], s_08170d00[], s_08170d40[], s_08170d4c[], s_08170d8c[], s_08170dbc[];
-extern char s_08170dc8[], s_08170dd8[], s_08170df0[], s_08170e08[], s_08170e1c[], s_08170e2c[], s_08170e3c[];
-extern char s_08170e50[], s_08170e64[], s_08170e70[], s_08170e7c[], s_08170e8c[], s_08170e98[], s_08170ea4[];
-extern char s_08170eb4[], s_08170ec0[], s_08170ef0[], s_08170ef4[], s_08170f00[], s_08170f4c[];
-
 static inline int SSDSR_DeleteFileAvailable(struct SSDsr *dsr, int check, const char *directory, const char *category,
                                             const char *filename)
 {
@@ -32,37 +25,37 @@ static inline int SSDSR_DeleteFileAvailable(struct SSDsr *dsr, int check, const 
     if (dsr->router == 0) {
         ok = 0;
     } else if (directory == 0 || category == 0 || filename == 0) {
-        CDispatcher_SendError2Router(dsr->router, s_08170d8c);
+        CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailable: Invalid parameter ");
         ok = 0;
     } else {
-        if (StarRec_PAL_strcmp(s_08170dbc, directory) == 0)
-            err = SS_GetFilePath(dsr->router, s_081693d8, filename, &path);
-        else if (StarRec_PAL_strcmp(s_08170dc8, directory) == 0)
-            err = SS_GetFilePath(dsr->router, s_0816943c, filename, &path);
-        else if (StarRec_PAL_strcmp(s_08170dd8, directory) == 0)
-            err = SS_GetFilePath(dsr->router, s_0816af30, filename, &path);
-        else if (StarRec_PAL_strcmp(s_08170df0, directory) == 0)
-            err = SS_GetFilePath(dsr->router, s_0816c728, filename, &path);
-        else if (StarRec_PAL_strcmp(s_08170e08, directory) == 0)
-            err = SS_GetFilePath(dsr->router, s_08168324, filename, &path);
-        else if (StarRec_PAL_strcmp(s_08170e1c, directory) == 0)
-            err = SS_GetFilePath(dsr->router, s_08170e2c, filename, &path);
-        else if (StarRec_PAL_strcmp(s_08170e3c, directory) == 0)
-            err = SS_GetFilePath(dsr->router, s_08170e50, filename, &path);
-        else if (StarRec_PAL_strcmp(s_08170e64, directory) == 0)
-            err = SS_GetCatFilePath(dsr->router, s_08170e70, s_08170e7c, category, filename, &path);
-        else if (StarRec_PAL_strcmp(s_08170e8c, directory) == 0)
-            err = SS_GetCatFilePath(dsr->router, s_08170e98, s_08170ea4, category, filename, &path);
-        else if (StarRec_PAL_strcmp(s_08170eb4, directory) == 0)
-            err = SS_GetFilePath(dsr->router, s_0816b658, filename, &path);
+        if (StarRec_PAL_strcmp("DSR_BRD_DIR", directory) == 0)
+            err = SS_GetFilePath(dsr->router, "brd_dirname", filename, &path);
+        else if (StarRec_PAL_strcmp("DSR_GRAMMAR_DIR", directory) == 0)
+            err = SS_GetFilePath(dsr->router, "grammar_dirname", filename, &path);
+        else if (StarRec_PAL_strcmp("DSR_SPEAKERPARAMS_DIR", directory) == 0)
+            err = SS_GetFilePath(dsr->router, "speakerparams_dirname", filename, &path);
+        else if (StarRec_PAL_strcmp("DSR_TRAININGPARAMS_DIR", directory) == 0)
+            err = SS_GetFilePath(dsr->router, "trainingparams_dirname", filename, &path);
+        else if (StarRec_PAL_strcmp("DSR_RECOGFILE_DIR", directory) == 0)
+            err = SS_GetFilePath(dsr->router, "recogfile_dirname", filename, &path);
+        else if (StarRec_PAL_strcmp("DSR_PROMPT_DIR", directory) == 0)
+            err = SS_GetFilePath(dsr->router, "prompt_dirname", filename, &path);
+        else if (StarRec_PAL_strcmp("DSR_VEPROMPT_DIR", directory) == 0)
+            err = SS_GetFilePath(dsr->router, "veprompt_dirname", filename, &path);
+        else if (StarRec_PAL_strcmp("DSR_VE_DIR", directory) == 0)
+            err = SS_GetCatFilePath(dsr->router, "ve_dirname", "ve_cat_dirnames", category, filename, &path);
+        else if (StarRec_PAL_strcmp("DSR_TE_DIR", directory) == 0)
+            err = SS_GetCatFilePath(dsr->router, "te_dirname", "te_cat_dirnames", category, filename, &path);
+        else if (StarRec_PAL_strcmp("DSR_UDP_DIR", directory) == 0)
+            err = SS_GetFilePath(dsr->router, "udp_dirname", filename, &path);
         if (err == 0) {
-            CDispatcher_SendError2Router(dsr->router, s_08170ec0);
+            CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailable: directory not found ");
             ok = 0;
         } else if (check == 0) {
             if (StarRec_PAL_remove(path) != 0)
                 ok = 0;
         } else {
-            file = StarRec_PAL_fopen(path, s_08170ef0);
+            file = StarRec_PAL_fopen(path, "rc");
             if (file == 0)
                 ok = 0;
             else if (StarRec_PAL_fclose(file) == -1)
@@ -86,40 +79,41 @@ int SSDSR_DeleteFileAvailableCb(struct SSDsr *dsr, struct DsrMessage *msg)
     if (dsr == 0) {
         ret = 1;
     } else if (msg == 0) {
-        CDispatcher_SendError2Router(dsr->router, s_08170bc4);
+        CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailableCb: Passed parameter msg invalid");
         ret = 1;
     } else if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
-        CDispatcher_SendError2Router(dsr->router, s_08170c00);
+        CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailableCb: SSDsr_SetErrorMsg() failed");
     } else if (msg->type != 1) {
-        CDispatcher_SendError2Router(dsr->router, s_08170c38);
+        CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailableCb: Invalid message type");
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(msg, &response) != 0) {
-        CDispatcher_SendError2Router(dsr->router, s_08170c6c);
+        CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailableCb: Can't create response header");
         ret = 1;
-    } else if (GCFStruct_GetIdentifier(msg, s_08170ca8, &directory) != 0) {
-        CDispatcher_SendError2Router(dsr->router, s_08170cb4);
+    } else if (GCFStruct_GetIdentifier(msg, "directory", &directory) != 0) {
+        CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailableCb: Unable to get parameter directory");
         ret = 1;
-    } else if (GCFStruct_GetString(msg, s_08170cf4, &category) != 0) {
-        CDispatcher_SendError2Router(dsr->router, s_08170d00);
+    } else if (GCFStruct_GetString(msg, "category", &category) != 0) {
+        CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailableCb: Unable to get parameter category");
         ret = 1;
-    } else if (GCFStruct_GetString(msg, s_08170d40, &filename) != 0) {
-        CDispatcher_SendError2Router(dsr->router, s_08170d4c);
+    } else if (GCFStruct_GetString(msg, "filename", &filename) != 0) {
+        CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailableCb: Unable to get parameter filename");
         ret = 1;
     } else {
-        if (StarRec_PAL_strcmp(s_08167ed8, msg->name->text) != 0)
+        if (StarRec_PAL_strcmp("DSR_DeleteFile", msg->name->text) != 0)
             check = 1;
         else
             ret = 0;
         if (SSDSR_DeleteFileAvailable(dsr, check, directory, category, filename) != 1)
-            err = GCFStruct_AppendIdentFV(response, s_08170ef4, s_081688b8);
+            err = GCFStruct_AppendIdentFV(response, "file_error", "DSR_ERROR");
         else
-            err = GCFStruct_AppendIdentFV(response, s_08170ef4, s_081688c4);
+            err = GCFStruct_AppendIdentFV(response, "file_error", "DSR_OK");
         if (err != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_08170f00);
+            CDispatcher_SendError2Router(dsr->router,
+                "SSDSR_DeleteFileAvailableCb: Can't create response message error parameter");
             ret = 1;
         }
         if (CDispatcher_SendGCFStruct2Router(dsr->router, response) != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_08170f4c);
+            CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailableCb: Can't send response message");
             ret = 1;
         } else {
             response = 0;

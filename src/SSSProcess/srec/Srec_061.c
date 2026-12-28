@@ -10,7 +10,7 @@ struct o40_l { char p[40]; int f; };
 struct o576_l { char p[576]; int f; };
 struct o72_l { char p[72]; int f; };
 struct s28 { char b[28]; };
-int FUN_0804948c();
+int internStarRec_PAL_malloc();
 int FUN_080bb1f4();
 int FUN_081034c0();
 
@@ -44,9 +44,9 @@ int Srec_061(int v0, int v4, int v8, int v12)
         }
     case 1:
         ((struct o1128_l *)v0)->f = 1024;
-        ((struct o1132_l *)v0)->f = FUN_0804948c((((struct o1128_l *)v0)->f << 2));
-        ((struct o1136_l *)v0)->f = FUN_0804948c((((struct o1128_l *)v0)->f * 2));
-        ((struct o1140_l *)v0)->f = FUN_0804948c(((struct o1128_l *)v0)->f);
+        ((struct o1132_l *)v0)->f = internStarRec_PAL_malloc((((struct o1128_l *)v0)->f << 2));
+        ((struct o1136_l *)v0)->f = internStarRec_PAL_malloc((((struct o1128_l *)v0)->f * 2));
+        ((struct o1140_l *)v0)->f = internStarRec_PAL_malloc(((struct o1128_l *)v0)->f);
         if ((((((struct o1132_l *)v0)->f == 0) || (((struct o1136_l *)v0)->f == 0)) || (((struct o1140_l *)v0)->f == 0)) || (!(v24 >= 0))) {
             FUN_080bb1f4(v0);
             v20 = -5;

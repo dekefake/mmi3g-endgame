@@ -25,9 +25,6 @@ int SPMMatch_AppendInfo(struct SPMMatcher *matcher, struct GCFListFV *list, int 
 int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status,
                                      struct GCFMessage *msg) __asm__("FUN_0807f49c");
 
-extern char s_08149ba4[], s_08149bc4[], s_08149be4[], s_08149bf8[], s_08149c0c[], s_08149c14[], s_08149c20[],
-    s_08149c2c[], s_08149c3c[];
-
 int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status, struct GCFMessage *msg)
 {
     int err = 0;
@@ -40,7 +37,7 @@ int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status, str
         ret = 0;
     } else if (msg == 0) {
         ret = 0;
-    } else if (GCFStruct_InitListFV(&list, s_08149ba4) != 0) {
+    } else if (GCFStruct_InitListFV(&list, "def_version_list") != 0) {
         ret = 0;
     } else {
         list->type = 5;
@@ -59,9 +56,9 @@ int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status, str
                 }
             }
         } else {
-            if (SPMMatch_AppendInfo(matcher, list, 11, s_08149c20) == 0)
+            if (SPMMatch_AppendInfo(matcher, list, 11, "ID_SPMLANG") == 0)
                 ret = 0;
-            else if (SPMMatch_AppendInfo(matcher, list, 13, s_08149c2c) == 0)
+            else if (SPMMatch_AppendInfo(matcher, list, 13, "ID_SPMMATRIXID") == 0)
                 ret = 0;
         }
     }
@@ -71,7 +68,7 @@ int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status, str
     }
     if (ret == 1) {
         list = 0;
-        if (GCFStruct_InitListFV(&list, s_08149be4) != 0)
+        if (GCFStruct_InitListFV(&list, "need_version_list") != 0)
             ret = 0;
         if (ret == 1) {
             entry = 0;
@@ -87,9 +84,9 @@ int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status, str
                     }
                 }
             } else {
-                if (SPMMatch_AppendInfo(matcher, list, 12, s_08149c3c) == 0)
+                if (SPMMatch_AppendInfo(matcher, list, 12, "ID_SPMCLASS") == 0)
                     ret = 0;
-                else if (SPMMatch_AppendInfo(matcher, list, 17, s_08149bc4) == 0)
+                else if (SPMMatch_AppendInfo(matcher, list, 17, "ID_SPMMATRIX") == 0)
                     ret = 0;
             }
         }
@@ -99,16 +96,16 @@ int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status, str
             ret = 0;
     }
     if (ret == 1) {
-        if (GCFStruct_InitFV(&error, s_08149bf8) != 0) {
+        if (GCFStruct_InitFV(&error, "getversion_error") != 0) {
             ret = 0;
         } else {
             switch (status) {
             case 1:
-                if (GCFStruct_setFVValueIdentifier(error, s_08149c0c) != 0)
+                if (GCFStruct_setFVValueIdentifier(error, "SSS_OK") != 0)
                     ret = 0;
                 break;
             case 6:
-                if (GCFStruct_setFVValueIdentifier(error, s_08149c14) != 0)
+                if (GCFStruct_setFVValueIdentifier(error, "SSS_ERROR") != 0)
                     ret = 0;
                 break;
             default:

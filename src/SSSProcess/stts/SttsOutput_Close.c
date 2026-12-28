@@ -12,7 +12,7 @@ int SttsOutput_Close(struct SttsOutput *out)
     } else {
         if (out->text != 0) {
             if (out->stts != 0) {
-                if (STTS_SetOptions(d_0817f9f0, out->stts, out->text) != 0)
+                if (STTS_SetOptions(stts_engine, out->stts, out->text) != 0)
                     ret = 10;
             } else {
                 ret = 1;
@@ -22,7 +22,7 @@ int SttsOutput_Close(struct SttsOutput *out)
             if (StarRec_PAL_SemaSignal(out->sema) != 0)
                 ret = 10;
         } else if (out->pending == 1) {
-            if (STTS_GetOptions(d_0817f9f0, out->stts, out->data, 512) != 0)
+            if (STTS_GetOptions(stts_engine, out->stts, out->data, 512) != 0)
                 ret = 10;
             out->pending = 0;
             if (StarRec_PAL_SemaSignal(out->sema) != 0)
