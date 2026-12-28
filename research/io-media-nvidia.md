@@ -1195,14 +1195,7 @@ they wait for a separate agent with a fresh approach.
   and its singleton getter. Imports marked `weak` in layout/io-media-nvidia.link (`pthread_mutex_trylock`) must be
   declared `__attribute__((weak))`, or the dynsym binding changes. `FUN_081638e4` really starts at 0x81638e0. Event
   create needs its error block as `if (0) { fail: ...; }` before the success path; event wait writes each timeout exit
-  inline so they cross-jump. Left in asm:
-  `FUN_081600c0`.
-- Parked `park/nvma_render_surface.cc` (0x081600c0, the motion-compensation surface render): instruction shape close, 295 of
-  1024 halfwords after normalising registers. The original keeps `dst` in r14 across the loops and spills the
-  addresses of `s.motion` and `pb`; here `dst` is spilled. One more `dst` reference inside the skip loop (tried with an
-  empty `asm`) gives the original frame, prologue and registers, but no visible instruction needs it. Settled: one
-  `unsigned short` shared by the coefficient bit and the skip count, `for (;;)` with a `break` on `num`, the position
-  helper taking x and y. Ruled out: loop forms, inline helpers taking the surface, flags, type of `mask`.
+  inline so they cross-jump.
 - 0x81641c0-0x8165fe0: thread/timer members of CNvThreadingQnx (labelled member declarations), the
   `std::map<int, NvThreadInfo*>` instance built the `nv_dev_factory.cc` way, and the NvThreadingClasses.cpp wrappers
   (CNvMutex, CNvAutoLock, CNvEvent, CNvSemaphore) as plain labelled functions. `!(it == end())` instead of `!=`;
