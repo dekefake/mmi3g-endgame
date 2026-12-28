@@ -75,3 +75,67 @@ int prvDecideXformType(struct DecodeState *state, int *bits)
 exit:
     return result;
 }
+
+int prvDecodeTransformOnOffInfo(struct DecodeState *state, int *bits)
+{
+    int result = 0;
+    struct Decoder *decoder = state->decoder;
+    unsigned int value = 0;
+    int i;
+    int count = decoder->barkCount + 1;
+
+    if (count > 24)
+        count = 24;
+    if (state->groups[state->groupIndex].count >= 2
+        && ((state->groups[state->groupIndex].transform == 1 && state->groups[state->groupIndex].kind != 2)
+            || state->groups[state->groupIndex].transform == 0)) {
+        switch (state->transformState) {
+        case 5:
+            result = state->stream.need(&state->stream, count);
+            if (0 > result)
+                goto exit;
+            result = ibstrmGetBits(&state->stream, 1, &value);
+            if (result < 0)
+                goto exit;
+            do {
+                do {
+                    state->groups[state->groupIndex].allBands = value;
+                } while (0);
+            } while (0);
+            if (value == 1) {
+                for (i = 0; i < decoder->barkCount; i++)
+                    (&state->groups[state->groupIndex])->bands[i] = 1;
+            } else {
+                for (i = 0; i < count - 1; i++) {
+                    result = ibstrmGetBits(&state->stream, 1, &value);
+                    if (result < 0)
+                        goto exit;
+                    state->groups[state->groupIndex].bands[i] = value;
+                }
+                if (count != decoder->barkCount + 1) {
+                    state->transformState = 6;
+                    goto exit;
+                }
+            }
+            break;
+        case 6:
+            i = count - 1;
+            result = state->stream.need(&state->stream, decoder->barkCount - i);
+            if (result < 0)
+                goto exit;
+            for (; i < decoder->barkCount; i++) {
+                result = ibstrmGetBits(&state->stream, 1, &value);
+                if (result < 0)
+                    goto exit;
+                state->groups[state->groupIndex].bands[i] = value;
+            }
+            break;
+        }
+    } else {
+        for (i = 0; i < decoder->barkCount; i++)
+            state->groups[state->groupIndex].bands[i] = 1;
+    }
+    state->transformState = 7;
+exit:
+    return result;
+}

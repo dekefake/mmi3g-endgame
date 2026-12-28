@@ -1,8 +1,8 @@
 #include "decoder.h"
 #include <stdlib.h>
 
+extern const float g_drcIndexToSF[];
 double floor(double value);
-
 double _Log(double value, int base);
 
 #define ABS(value) ((value) < 0 ? -(value) : (value))
@@ -126,14 +126,45 @@ static inline float smoothLevel(struct Drc *drc, float level)
 
 static inline void readSamples(struct Drc *drc, int *samples, unsigned char *input)
 {
-    unsigned char *data = input;
+    unsigned char *data;
     int i;
 
-    for (i = 0; i < drc->channels; i++) {
+    for (i = 0, data = input; i < drc->channels; i++) {
         samples[i] = drc->getSample(data, drc->containerBytes, drc->validBits, 0);
         samples[i] <<= drc->shift;
         data += drc->containerBytes;
     }
+}
+
+static inline void writeSamples(struct Drc *drc, unsigned char *data, int *samples)
+{
+    int i;
+
+    for (i = 0; i < drc->channels; i++) {
+        samples[i] >>= drc->shift;
+        drc->setSample(samples[i], data, drc->decoder, 0);
+        data += drc->containerBytes;
+    }
+}
+
+static inline void scaleSamples(struct Drc *drc, float gain)
+{
+    int i;
+
+    do {
+        do {
+            i = 0;
+            if (i >= drc->channels)
+                return;
+        } while (0);
+    } while (0);
+    do {
+        float scaled = (float)drc->samples[i] * gain;
+        int value = ROUND(scaled);
+
+        drc->samples[i] = clampSample(value);
+        i++;
+    } while (i < drc->channels);
 }
 
 int drcLookaheadInit(struct Drc *drc, unsigned char *data, int frames)
@@ -186,4 +217,72 @@ unsigned char drcEncode(struct Drc *drc, float peak)
         mantissa = (int)(scale * (1 << (5 - exponent))) - 32;
     }
     return mantissa | exponent << 5;
+}
+
+int drcDecode(struct Drc *drc, unsigned char index, unsigned char *data, int frames, int mode)
+{
+    int result = 0;
+    int state;
+    int i;
+    int peak;
+    float scale;
+    float applied;
+    float gain;
+
+    if (data == NULL)
+        goto exit;
+    switch (mode) {
+    case 0:
+        goto exit;
+    case 1:
+        state = 0;
+        break;
+    case 2:
+        state = 1;
+        break;
+    default:
+        result = WMA_E_INVALIDARG;
+        goto exit;
+    }
+    if (drc->enabled == 0 && drc->quantised == 0)
+        goto exit;
+    if (!drc->quantised)
+        scale = 1.0f;
+    else
+        scale = g_drcIndexToSF[index];
+    if (drc->enabled && drc->variable[state]) {
+        for (i = 0; i < frames; i++) {
+            int value;
+
+            readSamples(drc, drc->samples, data);
+            peak = samplePeak(drc->samples, drc->channels);
+            value = ROUND((float)peak * scale);
+            gain = lookupScale(drc, state, value) * scale;
+            applied = smoothGain(drc, gain, peak, drc->limits[state]);
+            scaleSamples(drc, applied);
+            writeSamples(drc, data, drc->samples);
+            advance(drc, &data);
+        }
+    } else if (drc->enabled || drc->quantised) {
+        float limit;
+
+        if (drc->enabled) {
+            gain = drc->gains[state] * scale;
+            limit = drc->limits[state];
+        } else {
+            gain = scale;
+            limit = 8388606.0f;
+        }
+        for (i = 0; i < frames; i++) {
+
+            readSamples(drc, drc->samples, data);
+            peak = samplePeak(drc->samples, drc->channels);
+            applied = smoothGain(drc, gain, peak, limit);
+            scaleSamples(drc, applied);
+            writeSamples(drc, data, drc->samples);
+            advance(drc, &data);
+        }
+    }
+exit:
+    return result;
 }

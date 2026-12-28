@@ -195,22 +195,12 @@ Not tried: `drcInit`, `drcProcess`, `prvInverseQuantizeMidRate`, `prvLpcToSpectr
 
 Parked, closest first (halfwords that differ, what differs, what was ruled out):
 
-- `prvDecodeTransformOnOffInfo` 21: `state` and `&state->...` swap r12/r13. Pointer-to-element spellings of each of the nine
-  group accesses, separate pointers and declaration orders change nothing.
-- `prvGetFramePCM` 27: `size * 3 / 2` keeps `shld -31` for its sign, ours folds it to `subc; sub`. Operand orders, types of
-  `size`, inline helpers and `do while (0)` ruled out.
-- `drcDecode` 40: two register ties (r11/r12 in the inlined sample read, r2/r6 in the inlined scaling). All local scopes and
-  the parameter forms of the inlines tried; `drcLookaheadInit` matches with the same inlines.
 - `prvLMSPredictorPred_I32_C` 47: registers.
 - `prvDecodeSubFrameChannelResidueMono_Unified_MLLM_Or_PLLM` 72: the start index of the last loop (`seekPoint == 1 ? 1 : 0`) gets an
   extra `exts.w` from a `short` inline; an `int` one becomes `movt`. The store in that loop is duplicated in both arms.
-- `prvGetNextMaskRunDEC` 77: in case 0 the 0xe4 of `&state->stream` sits in its own register and is added to a copy of
-  `state`; ours loads it into the result register. Inline getters and local pointers ruled out.
 - `prvEntropyDecodeChannelXform` 75: in case 0 the first store is `state->groups[i].count = 0` through `@(r0,r2)`, then the group pointer is
   formed from the same offset; every spelling tried gives the store its own induction variable. The rest is then an r12/r13 swap.
 - `prvDoLpc4` 106, `prvLpcJLoopBottom` 129: float register order.
-- `prvInitInverseQuadRootTable` 112: loop 1 keeps 1.0, 0x800 and its limit inside the loop, ours hoists them. Inlines with
-  a union, an `int` or a `float`, and explicit counters ruled out.
 - `prvLMSPredictorPred_I16_C` 92 (ours 32 bytes longer), `auGetPCM` 188 (the 0 stored to `*count` reuses the tested register),
   `prvDecodeTileHdr` 313 (38 without register names), `prvDecLMSPredictor_I32_C` 189 (ours 64 bytes longer),
   `prvDecLMSPredictor_I16_C` 273, `prvFFT4DCT` 389, `auDctIV` 394, `prvInverseQuantizeLowRate` 445,
