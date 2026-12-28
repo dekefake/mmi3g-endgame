@@ -3326,7 +3326,7 @@ Job queue is `d_09d22aa4` (`SNavJob`), database `d_09a5be94` (`SNavDatabase`), h
 
 Parked:
 
-- Registers only: `08e93cf4` addPath (`this`/`result`), `08e9a4c4` lockCdm (r8/r9), `08e9c54c` getState 21 (r12/r13; `-fno-gcse`, `-fno-cse-skip-blocks`, `-fno-cse-follow-jumps`, `-fno-builtin` ruled out),
+- Registers only: `08e93cf4` addPath (`this`/`result`), `08e9a4c4` lockCdm (r8/r9),
   `08e93ab8` readIniFile about 40.
 - Order of two instructions: `08e919ac` CCdmMultiDatabaseAccess::init (last two stores; volatile, local, ternary ruled out),
   `08e9041c` getDatabaseNameKind, `08e94b0c` SCdmTraceValue::set.
