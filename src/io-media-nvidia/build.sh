@@ -7,15 +7,13 @@ fw_place mnt/ifs-root/sbin/io-media-nvidia
 stock=$root/firmware/${FW_TREE}ifs-root_41/mnt/ifs-root/sbin/io-media-nvidia
 sdk=$("$root/tools/qnxsdk.sh")
 out=${1:?usage: build.sh <outdir> <firmware>}
-gen=$out/gen
-image=$out/image
 link=$root/layout/io-media-nvidia.link
 bu=$BINUTILS_2_16_1
 ld=$BINUTILS_2_15/ld/ld-new
 as=("$bu/gas/as-new" -little)
 
 rm -rf "$out"
-mkdir -p "$out/units"
+mkdir -p "$out"
 cd "$out"
 pinned=$root/layout/io-media-nvidia.pinned
 cobjects=$root/layout/io-media-nvidia.cobjects
@@ -45,7 +43,7 @@ cp "$GCC_3_3_QNX/gcc/crtbegin.o" "$GCC_3_3_QNX/gcc/crtend.o" .
 
 qnxdefs=(-D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__
          -D__LITTLEENDIAN__)
-mkdir -p c objs
+mkdir -p c
 awk '$1=="export" {print $2}' "$link" | sort -u > exports.txt
 compile() {
     local addr=$1 src=$2 rest=$3
@@ -103,6 +101,7 @@ compile() {
     if [ ${#asflags[@]} -gt 0 ] && [ "$cc" = "$GCC_3_3_QNX/gcc" ]; then
         { grep -o '\.gnu\.linkonce\.t\.[A-Za-z0-9_.$]*' "c/$name.s" | sort -u || true; } |
             sed 's/^/\t.section\t/; s/$/\n\t.p2align 5/' >> "c/$name.s"
+        printf '\t.text\n\t.p2align 5\n' >> "c/$name.s"
     fi
     "${as[@]}" --isa=sh4 "${asflags[@]}" -o "c/$name.tmp.o" "c/$name.s"
     sh4-unknown-linux-gnu-nm -g --defined-only "c/$name.tmp.o" | awk '{print $3}' | sort -u |
@@ -127,14 +126,19 @@ while [ "$jobs" -gt 0 ]; do
     wait -n
     jobs=$((jobs - 1))
 done
-dsp_image() {
-    local addr=$1 offset=$2 size=$3
-    printf '\t.data\n\t.global\td_%s\n\t.hidden\td_%s\nd_%s:\n\t.incbin\t"%s", %d, %d\n' \
-        "$addr" "$addr" "$addr" "$stock" "$offset" "$size" > "c/v_$addr.s"
-    "${as[@]}" --isa=sh4 -o "c/v_$addr.o" "c/v_$addr.s"
-    echo "v_$addr c/v_$addr.o $addr .data=$addr" > "c/v_$addr.placed"
-}
-dsp_image 082c5580 2639230 719068
+sh4-unknown-linux-gnu-nm -u c/*.o | awk '$2 ~ /^d_0/ { print substr($2, 3) }' | sort -u > labels.txt
+while read -r addr offset size section; do
+    {
+        printf '\t.section\t%s\nspan:\t.incbin\t"%s", %d, %d\n' "$section" "$stock" "$offset" "$size"
+        while read -r label; do
+            at=$((16#$label - 16#$addr))
+            [ $at -lt 0 ] || [ $at -ge "$size" ] ||
+                printf '\t.global\td_%s\n\t.hidden\td_%s\n\t.set\td_%s, span + %d\n' "$label" "$label" "$label" $at
+        done < labels.txt
+    } > "c/v_$addr.s"
+    "${as[@]}" --isa=sh4 --no-pad-sections -o "c/v_$addr.o" "c/v_$addr.s"
+    echo "v_$addr c/v_$addr.o $addr $section=$addr" > "c/v_$addr.placed"
+done < "$root/layout/io-media-nvidia.stock"
 printf '%s\0' "${names[@]}" | xargs -0 cat > cplace.txt
 find c -name '*.placed' | sort | xargs -r cat >> cplace.txt
 if [ -f "$pinned" ]; then
@@ -149,21 +153,10 @@ printf '%s\0' "${names[@]}" | xargs -0 cat > places.txt
 grep '^object ' places.txt > cobjects.txt
 awk '$1=="place" {print $2, $3, $4}' places.txt > placement.txt
 awk '$1=="extern" {print $2, $3}' places.txt > extern.txt
-awk -v out="$out" '{printf "%s/%s%c", out, $2, 0}' cplace.txt | xargs -0 ln -sf -t objs/
 order=$(python3 -I "$root/tools/link_order.py" "$link" cobjects.txt members.txt link.txt)
-"$root/tools/fwasm.sh" "$stock" io-media-nvidia link.txt "$out"
-shopt -s nullglob
 python3 -I "$root/tools/pss_alias.py" placement.txt extern.txt c/*.o | while read -r o args; do
     sh4-unknown-linux-gnu-objcopy $args "$o"
 done
-printf '%s\0' c/*.o | xargs -0 sh4-unknown-linux-gnu-nm --defined-only | awk '{print $3}' | sort -u > defined.txt
-printf '%s\0' c/*.o | xargs -0 sh4-unknown-linux-gnu-nm -u | awk '{print $2}' | sort -u > undefined.txt
-sort -u extern.txt | awk 'NR==FNR {def[$1]=1; next} FILENAME=="undefined.txt" {und[$1]=1; next} ($1 in und) && !($1 in def)' \
-    defined.txt undefined.txt - > need.txt
-python3 "$root/tools/linkasm.py" --objects objs --placement placement.txt --need-file need.txt \
-    "$image" "$gen" link.txt units
-printf '%s\n' units/unit*.s | sed 's/\.s$//' |
-    xargs -P "${BUILD_JOBS:-4}" -I{} "${as[@]}" --isa=sh4 --no-pad-sections -o {}.o {}.s
 
 {
     echo soname libasound.so.2
@@ -182,6 +175,7 @@ qnx_stub sdk18.sizes libsocket.so.2 libaoi.so.1 libmmedia.so.1 libstdc++.so.5 li
 inputs=()
 for x in $order; do
     case $x in
+        units/*) ;;
         @ASOUND) inputs+=(libasound.so.2) ;;
         @SOCKET) inputs+=(libsocket.so.2) ;;
         @LIBS1) inputs+=(libaoi.so.1 libmmedia.so.1) ;;

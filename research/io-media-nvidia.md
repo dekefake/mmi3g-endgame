@@ -232,20 +232,31 @@ known `nv_dev_fwd33.cc` 0.89) and `nv_gdc_mem.cc`'s known `nv_vp1_get.cc` (0.83)
   are guesses inside them: A/B in (0x804a314, 0x804b654), now 0x804a978; B/B2 in (0x808cc78, 0x80924e0], now
   0x808cda0; B2/C in (0x80924e0, 0x80f615c], now 0x80f5d20. Move them to real object starts when the C there is
   known. All data stays in B.
-- Link-time libraries: all from the firmware. Its libasound is newer than the one the binary was linked against:
-  it defines libgcc helpers that libc also has and references `strcat` and `__movstr_i4_odd`, which would move
-  them into the libasound block of `.dynstr`. `soshdr.py --undefine-from libc.so.2 --drop strcat,__movstr_i4_odd`
-  gives its stub the old library's symbols.
+- Link-time libraries: stubs from the lists in `layout/so`. The firmware's libasound is newer than the one the binary
+  was linked against: it defines libgcc helpers that libc also has and references `strcat` and `__movstr_i4_odd`,
+  which would move them into the libasound block of `.dynstr`. `build.sh` drops both from the list for its stub.
+
+## Read from the firmware file
+
+`layout/io-media-nvidia.stock` lists every span the build copies from the firmware file (address, file offset, size,
+section); nothing else of the file is read and there are no asm units. A gap that is not listed there is filled with zeros.
+
+- `.data` 0x82c5580, 719,068 bytes: the DSP image, machine code for another processor, with its own header. Only its
+  start is referenced.
+- `.rodata` 0x82a8cd8, 2,496 bytes, and `.data` 0x82c5274, 100 bytes: the CSS key and cipher tables of
+  `dvd_css_disc_key.cc`, `dvd_css_descramble.cc` and `dvd_css_crypt.cc`. They stay out of the repo.
+- `.gcc_except_table`, 226 spans, 2,389 bytes: tables of functions no source emits, mostly second copies of linkonce functions and
+  base destructors whose code the original linker dropped, and the padding between them. Open: a source that emits
+  the dropped copy gives its table, placed with `-lsda=<function>=<address>`.
 
 ## C objects
 
 - `layout/io-media-nvidia.cobjects`, one object per source at its `.text` address; flags from the `asmtree-cflags:`
   comment on top of `-m4 -ml -O2 -fno-delayed-branch`, compiler `$GCC_3_3_5` unless `-gcc=2.95`/`-gcc=3.4`. Flags
-  in the cobjects line replace the comment's (`.section=` words don't), so a lone `-linkonce=` goes in the comment. Strings
-  and data still in asm are reached through `__asm__("s_<address>")`/`__asm__("d_<address>")` names or absolute
-  addresses; calls into asm through `__asm__("FUN_<address>")`.
+  in the cobjects line replace the comment's (`.section=` words don't), so a lone `-linkonce=` goes in the comment. Data in a
+  span of `layout/io-media-nvidia.stock` is reached through `__asm__("d_<address>")`.
 - Data at an export's address (`layout/io-media-nvidia.link`) goes by the export name, also in `asmtree-syms:`
-  for `first.sh`; `linkasm.py` drops `d_<address>` names there, and the link fails with an undefined reference.
+  for `first.sh`; a `d_<address>` name there fails the link with an undefined reference.
 - The C++ from the NEDL unit (~0x8096720) on is QNX's shipped GCC 3.3.5 (`-gcc=q3.3 -O2 -fomit-frame-pointer
   -frename-registers`). `-gcc=q3.3` is `$GCC_3_3_QNX`, which gives the shipped `cc1`'s code for every unit (WHOLE-BINARY.md);
   `.cc` goes in as C++ (QNX's
@@ -259,8 +270,7 @@ known `nv_dev_fwd33.cc` 0.89) and `nv_gdc_mem.cc`'s known `nv_vp1_get.cc` (0.83)
   file offset = addr - 0x082c41e4 + 0x2831e2). asmtree-syms needs `__gxx_personality_sj0=0x08045c24` and the
   `_Unwind_SjLj_*` exports.
   LSDA order follows text order only loosely, so the `@SOCKET`/`@LIBS*` markers in `layout/io-media-nvidia.link` sit at
-  the section start for `.gcc_except_table`; a marker past an object's LSDA leaves the asm data uncut and the
-  image grows by the LSDA size. An object whose last LSDA ends unaligned needs `-nopad`, or gas pads
+  the section start for `.gcc_except_table`. An object whose last LSDA ends unaligned needs `-nopad`, or gas pads
   `.gcc_except_table` over the next LSDA's first byte. `-nopad` pads kept linkonce sections to 32 bytes only in
   `-gcc=q3.3` objects; stock `-O0` linkonce functions are packed (`cplayer_list.cc`).
 - SjLj at `-O0` (`FUN_08059164`, `FUN_0805d66c`, stock 3.3.5 `-O0 -fomit-frame-pointer`) matches without register
@@ -287,7 +297,7 @@ known `nv_dev_fwd33.cc` 0.89) and `nv_gdc_mem.cc`'s known `nv_vp1_get.cc` (0.83)
   `fold` does not. `mov r0,r1; mov.l @r1,rN` after `__get_errno_ptr` is its `__const__` attribute.
 - `-linkonce=<a,b>` keeps only the listed `.gnu.linkonce` sections (`tools/drop_linkonce.py`, as in mme-becker);
   `-linkonce=` drops them all, for thunks and inline copies the firmware has in another place. The LSDAs of dropped
-  functions stay in `.gcc_except_table`. A top-level `asm` or `alias` attribute that GCC emits after a dropped section goes with
+  functions stay in `.gcc_except_table`, as in the original link. A top-level `asm` or `alias` attribute that GCC emits after a dropped section goes with
   it, so `.set` and `.global` lines belong before the first function (`nv_dsp_thread_dtor.cc`).
 - A member `std::vector<T>` whose implicit construction leaves an out-of-line `~allocator<T>` call and whose landing pads
   call `~vector<T>` where the original inlines them: name `~vector<T>` earlier in the unit with an explicit destructor
@@ -1071,9 +1081,8 @@ known `nv_dev_fwd33.cc` 0.89) and `nv_gdc_mem.cc`'s known `nv_vp1_get.cc` (0.83)
   inline ctor (a root calling D1 inlines it and puts D0 first), `-linkonce=` keeping only the nine sections. The
   LSDAs (0x837be18/0x837be28) sit before the C2/C1 ones (0x837be38) and `create`'s while the code sits after
   `create`: the real unit compiled D1/D0 before C2 (the CDDA, AUD and MPA demux units show the same LSDA order) and
-  its linkonce text went to the end. ld cannot put a later object's table first, so the two tables stay in the asm
-  and `-lsda=<function>=d_<address>,...` (`tools/bind_lsda.py`) drops the object's `.gcc_except_table` and binds
-  the functions' LSDA words to them.
+  its linkonce text went to the end. ld cannot put a later object's table first, so `-lsda=<function>=<address>,...` (`tools/bind_lsda.py`)
+  moves the compiled tables into objects of their own at those addresses.
 - The other demux classes follow the same pair of sources (`demux_<fmt>_ctor.cc`, `demux_<fmt>_dtor.cc`, done for
   SBC, WAV, MP3, DTS, CDDA, AC3): only the members after the ICallback (+0x80) differ. `CBuffersHeap::ICallback`
   (DTS, AC3, MP3) or `CBuffersFixed::ICallback`; `CNvStreamDevice(int)` at +0x88 (C1 0x81986a0, takes a mode it

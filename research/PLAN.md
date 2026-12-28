@@ -30,8 +30,9 @@ code is QNX GCC 2.95 `-O1 -fno-function-cse -fno-delayed-branch`; each cobjects 
 ## io-media-nvidia
 
 QNX's io-media with Harman's nVidia graph and filter code, C++.
-All code is built from source. Strings, tables and vtables no source defines and the DSP images (`.data`, about 700 KB) are
-still read from the firmware file.
+All code and data are built from source except the spans in `layout/io-media-nvidia.stock`, which the build copies from the
+firmware file: the DSP image and the CSS keys stay there for good, 2,389 bytes of exception tables are open
+(`research/io-media-nvidia.md`, "Read from the firmware file").
 Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-pointer`, `wms_control` 3.3.5 `-O2`
 (`research/WHOLE-BINARY.md` section 3).
 

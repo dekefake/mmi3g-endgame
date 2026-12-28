@@ -15,7 +15,7 @@ void fy_sub_mb_pred(fy_parser *p, int t) __asm__("FUN_081d2480");
 int fy_part_pred(unsigned int t, int i) __asm__("FUN_0824d940");
 void fy_residual(fy_parser *p) __asm__("FUN_081d2b00");
 
-extern const short fy_mb_type_off[5][2] = {{5, 0}, {23, 0}, {0, 0}, {5, 0}, {1, 0}};
+extern const short fy_mb_type_off[5][2] __attribute__((aligned(4))) = {{5, 0}, {23, 0}, {0, 0}, {5, 0}, {1, 0}};
 extern const short fy_mb_type_wrap[5][2] = {
     {32, 0},
     {64, 0},
