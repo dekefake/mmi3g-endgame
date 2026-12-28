@@ -2646,13 +2646,6 @@ Parked:
   - `08fa60cc` (`CGSwdlIpcWorker::init`): ours hoists the `CHBTrace` destructor address of the last two exits into `r12`, the
     firmware loads it at each exit. Ruled out: `else if`, no early returns, inverted tests, a scoped block, event and result
     locals, `-fno-gcse`, `-fno-gcse-lm`, `-fno-cse-follow-jumps`, with and without the aliasing and rerun-cse flags.
-  - `08f90cb4` (`CSGExternalMediaPlayerDevCtrl` constructor): `r8`/`r9` swapped between the configuration and the notification
-    pointer of the `createConsumer` call. Ruled out: locals for either argument, inline casts, a consumer local or reference,
-    about 60 pairs of a test helper and a call helper. Global-alloc takes the configuration first (4 references over 22 insns, the
-    notification 3 over 14); one reference less on the configuration or one more on the notification would turn them around.
-    The configuration (4 references over 22) outranks the notification (3 over 14).
-    Also ruled out: about 2,900 mixes of locals and references for the configuration, the notification, the handler and the consumer with the forms of the
-    tests. Draft `out/keep/08f90cb4.cc`.
 
 ## HDD manager, wave player, time and map view (0x08530000-0x0855ffff, `hdd/CHddMgr*`, `waveplayer/`, `ndr/`, `tmc/`, `mapviewer/`, `iconrenderer/`)
 
