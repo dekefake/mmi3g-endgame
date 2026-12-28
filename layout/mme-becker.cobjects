@@ -461,3 +461,22 @@
 08147160 src/gnencode/crc_32.c .data=082298f0 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=updateCRC32
 08147360 src/gnencode/md5.c .data=08229cf0 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=MD5Init,Transform
 08160fa0 src/gnencode/tea.c -gcc=2.95 -qnx -O -fno-delayed-branch -redefine-sym=tea_code=FUN_08160fa0 -leaf=tea_swap
+080a1640 src/wmadec/part2/mclms_reset.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a18e0 src/wmadec/part2/mclms_predict.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a1ec0 src/wmadec/part2/lms_state.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a2180 src/wmadec/part2/lms_update_16.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a23e0 src/wmadec/part2/lms_update_32.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a2740 src/wmadec/part2/lpc.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a3be0 src/wmadec/part2/release.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a3e40 src/wmadec/part2/parameters.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a45a0 src/wmadec/part2/channel_alloc.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a49c0 src/wmadec/part2/channel_reset.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a4c40 src/wmadec/part2/sample_access.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a5ce0 src/wmadec/part2/actual_power.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a5da0 src/wmadec/part2/sample.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a5fe0 src/wmadec/part2/sample_formats.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a6280 src/wmadec/part2/lossless_mono.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a66e0 src/wmadec/part2/channel_transform.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a6c20 src/wmadec/part2/channel_mask.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a6de0 src/wmadec/part2/wave_format.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a7280 src/wmadec/part2/format_equal.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
