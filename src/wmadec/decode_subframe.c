@@ -11,7 +11,7 @@ void SetActualPower(int position, int band_count, struct channel_info *info, int
 void SetActualPowerHighRate(float *reconstruction, int size, struct channel_info *info, int state);
 void prvResetRunLevelState(struct audio_decoder *decoder);
 int prvDecodeChannelXform(struct audio_decoder *decoder);
-void auInvChannelXForm(struct player *player, int high_band);
+int auInvChannelXForm(struct player *player, int high_band);
 int auInvWeightSpectrumV3(struct player *player, struct channel_info *info, u8 original);
 void auLowPass2(struct audio_decoder *decoder, float *coefficients, int count);
 
