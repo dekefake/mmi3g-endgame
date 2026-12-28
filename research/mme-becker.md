@@ -203,7 +203,7 @@ Parked, closest first (halfwords that differ, what differs, what was ruled out):
 - `prvDoLpc4` 106, `prvLpcJLoopBottom` 129: float register order.
 - `prvLMSPredictorPred_I16_C` 92 (ours 32 bytes longer), `auGetPCM` 188 (the 0 stored to `*count` reuses the tested register),
   `prvDecodeTileHdr` 313 (38 without register names), `prvDecLMSPredictor_I32_C` 189 (ours 64 bytes longer),
-  `prvDecLMSPredictor_I16_C` 273, `prvFFT4DCT` 389, `auDctIV` 394, `prvInverseQuantizeLowRate` 445,
+  `prvDecLMSPredictor_I16_C` 273, `prvFFT4DCT` 389, `auDctIV` 394,
   `prvGetBandWeightMidRate` 609 (ours 96 bytes shorter: the power lookup is inlined four times, ours shares one).
 
 ## Libraries
