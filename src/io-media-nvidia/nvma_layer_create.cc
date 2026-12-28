@@ -8,6 +8,10 @@ extern int nvma_error __asm__("d_0838215c");
 struct nvma_layer_cfg {
     unsigned short w;
     unsigned short h;
+    void set(unsigned short a, unsigned short b) { w = a; h = b; }
+    void set2(unsigned short a, unsigned short b) { h = b; w = a; }
+    void set3(unsigned short a, unsigned short b, float c) { w = a; h = b; alpha = c; }
+    void set4(unsigned short a, unsigned short b, float c) { h = b; w = a; alpha = c; }
     int x4;
     float alpha;
     char padc[24];
@@ -45,12 +49,12 @@ struct nvma_layer {
     unsigned short w;
     unsigned short h;
     float alpha;
-    union { nvma_disp *disp; char ud; };
+    nvma_disp *disp;
     unsigned char head2;
     unsigned char port;
     char pad26[2];
     unsigned short cw;
-    union { unsigned short ch; char u_ch; };
+    unsigned short ch;
     float calpha;
     nvma_layer_cfg *cfg;
     char pad34[116 - 52];
@@ -62,9 +66,20 @@ struct nvma_ops {
 };
 extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
 
-int nvma_object_init(void *o) __asm__("FUN_08151fc0");
+void nvma_object_init(void *o) __asm__("FUN_08151fc0");
 void nvma_head_cfg(nvma_disp *d, unsigned char head, nvma_layer_cfg *cfg) __asm__("FUN_081514a0");
 int nvma_single_bit(unsigned int mask, unsigned char *bit) __asm__("FUN_0814db60");
+
+static inline void nvma_layer_set(nvma_layer *l, int w, int h, float alpha, nvma_disp *d, unsigned int head,
+                                  nvma_layer_cfg *cfg)
+{
+    l->disp = d;
+    l->head2 = head;
+    l->cw = w;
+    l->ch = h;
+    l->calpha = alpha;
+    l->cfg = cfg;
+}
 
 nvma_layer *nvma_layer_create(nvma_disp *d, unsigned int head, unsigned int fmt, unsigned int mode, float alpha,
                               unsigned short w, unsigned short h) __asm__("FUN_0814c980");
@@ -86,7 +101,7 @@ nvma_layer *nvma_layer_create(nvma_disp *d, unsigned int head, unsigned int fmt,
         return 0;
     }
     nvma_head *hd = &d->heads[head];
-    if (hd->type == 2) {
+    if (__builtin_expect(hd->type == 2, 0)) {
         if ((mode & ~hd->modes) || !nvma_single_bit(mode, &cfg.mode)) {
             nvma_error = 0x19a;
             free(l);
@@ -98,16 +113,10 @@ nvma_layer *nvma_layer_create(nvma_disp *d, unsigned int head, unsigned int fmt,
             return 0;
         }
     }
-    cfg.w = w;
-    cfg.h = h;
+    cfg.h = (cfg.w = w, h);
     cfg.alpha = alpha;
     nvma_head_cfg(d, head, &cfg);
-    l->head2 = head;
-    l->ch = cfg.h;
-    l->cw = cfg.w;
-    l->calpha = cfg.alpha;
-    l->disp = d;
-    l->cfg = &cfg;
+    nvma_layer_set(l, cfg.w, cfg.h, cfg.alpha, d, head, &cfg);
     if (!nvma_ops_obj.layer_open(l)) {
         free(l);
         return 0;
@@ -117,10 +126,10 @@ nvma_layer *nvma_layer_create(nvma_disp *d, unsigned int head, unsigned int fmt,
     l->type = 1;
     l->owner = d;
     nvma_object_init(l);
+    l->head = head;
     l->fmt = fmt;
     l->w = l->cw;
     l->h = l->ch;
-    l->head = head;
     l->alpha = l->calpha;
     return l;
 }

@@ -16550,3 +16550,35 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Function-long variables get registers the original keeps in slots (GCC 3.3)**: global allocation ranks by block frequency, and the branches are predicted after the loop passes: a factor
   of 9 per loop level, or the real iteration count where the bound is still a constant (`dt` loops, `!=` tests, a bound constant hoisted out of the loop). The loop spelling and an address
   that is strength-reduced or not (`e[1 - n].tc[j]` against `e[edge].tc[j]`) therefore move registers far away. Mask registers and stack offsets in the diff to see the source differences first.
+
+- **A second register holding `1`, set between the compare and the branch of an `if`**: two inlined getters behind the
+  branch store it, one of their stores using an older `1` instead, and nothing else reads it. It is a flag set to
+  `true` before the `if` and tested after it (`bool ok = true; if (failed) { ... return 0; } if (!ok) return 0;`): cse
+  puts the flag in place of every later `1`, gcse folds the test away and leaves `REG_EQUAL` notes, and with those cse2
+  moves only some stores to the older register. The flag also takes a call-saved register, so a print address shared
+  by both getters is loaded twice (io-media-nvidia `nv_ps_stream_parse_buffered.cc`, 72 to 56).
+- **Registers rotated from one call on, everything else equal**: regrename's clock runs through the whole function, so
+  the first swapped pair in RTL order (source order, not address order) is the only real difference. If the pair is a
+  virtual call's vtable and target, the callee returns a value the caller drops: `r0` set by the call keeps the
+  target's chain out of the usual pick (`virtual int base(...)`, `virtual int eos()` for `void`, 52 to 13 in the same
+  function). A swap that starts at an `if`/`else` pair can be the arms in the other order: read the arm visited first
+  off the clock.
+- **A call target renamed into `r8`-`r11` where ours takes `r3` or `r7`**: the chain ends in the call's own write of
+  `r0`, so the callee returns a value (a dropped one included), and a chain spanning the clobbers can only take a
+  call-saved register the prologue already saves. Set the return type first, then compare which arm got which
+  register: arms that match crosswise are in the other order in the source (io-media-nvidia `nvma_open.cc`: `int
+  close(...)` alone went 17 to 58, and the plain `if (!init(d)) { close; free; return 0; }` before the rest to 0). A
+  type that makes the count worse can still be right.
+- **The wrong parameter is spilled**: work out from the firmware's registers which pseudo was allocated last and compare
+  with `regs to allocate` in the `.greg` dump. A narrow parameter kept in a second register because a call and a store
+  both want it narrow (`extu.b r13,r10`) means the store gets the wide one: pass it to the storing inline helper as
+  `unsigned int`. Then the priorities `log2(refs) * freq / life` decide: `__builtin_expect` on a cold block and the place
+  of the last use move single pseudos (io-media-nvidia `nvma_layer_create.cc`, 57 to 27).
+- **A field's address taken ahead of the store of the field before it (`mov r15,r8; add #2,r8; mov.w r13,@r15;
+  mov.w r14,@r8`)**: the first store is evaluated inside the second assignment, `cfg.h = (cfg.w = w, h);`. A helper with
+  two pointers gives the same registers but loses that the fields are disjoint, and the `add` lands behind the store.
+- **One value sits in another register than ours and nothing else differs**: `.greg` lists its conflicts and preferences.
+  Which registers have to be busy during its life, and during the life of its neighbours, says what to imitate: an empty
+  asm that ties the value to itself and clobbers those registers (`__asm__("" : "+r"(r) : : "r2")`) in the arm of an `if` that
+  holds a single instruction moves the choice without touching the schedule (`nv_h264_implicit_wp.cc`, 4 to 0). Only
+  after the natural forms: a pinned variable is copied and leaves the pseudo where it was.
