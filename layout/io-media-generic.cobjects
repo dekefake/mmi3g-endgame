@@ -1,4 +1,10 @@
 080433c0 src/io-media/main.c -qnx -O1 -fno-function-cse -fno-delayed-branch
+080433e0 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=2 -redefine-sym=graph_error=cam_trackplayer_error
+08045540 src/io-media-generic/graph_class_cleanup.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_class_cleanup=cam_trackplayer_cleanup -redefine-sym=module_name=s_08084868 -redefine-sym=graphs_left=s_08084bc0
+080455a0 src/io-media-generic/graph_module_init.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_module_init=cam_trackplayer_module_init -redefine-sym=module_class=d_08084c68
+080455e0 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=2 -redefine-sym=graph_error=cdda_trackplayer_error
+08048e60 src/io-media-generic/graph_class_cleanup.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_class_cleanup=cdda_trackplayer_cleanup -redefine-sym=module_name=s_08084ca0 -redefine-sym=graphs_left=s_08085a90
+08048ec0 src/io-media-generic/graph_module_init.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_module_init=cdda_trackplayer_module_init -redefine-sym=module_class=d_08085b38
 08048f00 src/io-media/mediafs/mediafs_tick.c
 08049200 src/io-media/mediafs/mediafs_2wire.c
 08049820 src/io-media/mediafs/mediafs_status_thread.c
@@ -6,6 +12,12 @@
 0804c140 src/io-media/mediafs/mediafs_2wire_input.c
 0804d280 src/io-media/mediafs/mediafs_2wire_param.c
 0804d740 src/io-media-generic/a2dp_player.c .rodata=080864a4
+0804ed80 src/io-media-generic/graph_class_cleanup.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_class_cleanup=trackcopier_cleanup -redefine-sym=module_name=s_08086a20 -redefine-sym=graphs_left=s_08086a74
+08050220 src/io-media-generic/trackcopier_seek.c
+08050e80 src/io-media-generic/graph_module_init.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_module_init=trackcopier_module_init -redefine-sym=module_class=d_0808742c
+08050ec0 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=1 -redefine-sym=graph_error=trackcopier_error
+080511e0 src/io-media-generic/trackplayer_free.c
+08052b80 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=1 -redefine-sym=graph_error=trackplayer_builder_error
 08052c20 src/io-media/attr_node.c
 080532e0 src/io-media/mm_object.c
 08053ee0 src/io-media/graph_devctl.c
@@ -31,6 +43,7 @@
 08058120 src/io-media/mm_close_ocb.c
 08058280 src/io-media/io_mknod.c
 080582c0 src/io-media/mm_fdinfo.c
+0805b100 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=2 -redefine-sym=graph_error=trackplayer_error
 0805b1a0 src/io-media/mediafs_dev.c
 0805b3c0 src/io-media/mediafs_dev_cmd.c
 0805b460 src/io-media/mediafs_dev_read_info.c
@@ -131,6 +144,12 @@
 08066320 src/io-media/mm_media_buf_ref.c
 080664a0 src/io-media/aoi_vlog.c
 080664e0 src/io-media/aoi_load.c
+08067800 src/io-media-generic/audio_writer_open.c -qnx -O2 -fno-function-cse -fno-delayed-branch
+08067a00 src/io-media-generic/audio_writer_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch
+080690c0 src/io-media-generic/file_writer_open.c -qnx -O2 -fno-function-cse -fno-delayed-branch -redefine-sym=file_writer_open=wavfile_writer_open
+08069220 src/io-media-generic/file_writer_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch -redefine-sym=file_writer_set_output=wavfile_writer_set_output -redefine-sym=file_writer_set_reader=wavfile_writer_set_reader
+0806a420 src/io-media-generic/file_writer_open.c -qnx -O2 -fno-function-cse -fno-delayed-branch -redefine-sym=file_writer_open=rawfile_writer_open
+0806a520 src/io-media-generic/file_writer_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch -redefine-sym=file_writer_set_output=rawfile_writer_set_output -redefine-sym=file_writer_set_reader=rawfile_writer_set_reader
 0806b400 src/mme-becker/fildes_open.c .rodata=0808bba8 -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin
 0806b680 src/mme-becker/fildes_streamer.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806b940 src/io-media/cdda_toc.c
@@ -160,6 +179,9 @@
 0806fec0 src/mme-becker/stream_reader_connect.c .rodata=0808c8f8 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806ffa0 src/mme-becker/stream_reader_ops.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08070120 src/mme-becker/stream_reader_state.c .rodata=0808c910 -qnx -O2 -fno-function-cse -fno-delayed-branch
+08070800 src/io-media-generic/cdda_parser_convert.c -qnx -O2 -fno-function-cse -fno-delayed-branch
+08070dc0 src/io-media-generic/cdda_parser_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch
+08071440 src/io-media-generic/cdda_parser_time.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08071dc0 src/mme-becker/wav_parser_create.c .rodata=0808ccf8 -qnx -O2 -fno-function-cse -fno-delayed-branch
 08071fa0 src/mme-becker/wav_parser.c .rodata=0808cd1c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08072760 src/mme-becker/wav_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch
