@@ -3285,18 +3285,6 @@ rotations, scales and every trace argument, of inline helpers for the tests and 
   at 52. Tried without effect: declaration order, conditional expressions for the clipping, a separate header pointer,
   the order of the rounded ends.
 
-MOST IPC decoder (`src/MMI3GApplication/most/CHBIpcDecoder.cc`), two members left:
-
-
-IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
-
-- `093ca680` `transmitThread`: 6 halfwords (2 instructions) with a function-level `unsigned char *out = frame;` for the byte writes (the calls take
-  `frame`), `telegram` declared ahead of `count`, and `position = 2` last in each reset. Left: in the reset of the `available <= 1` branch the
-  firmware stores `count` ahead of `extu.b r1,r8`, ours behind it, as if that block had no jump at its end when sched2 ran. Ruled out: every order
-  of the three resets, flags, `continue`, `goto`, `while (available > 1)` with the reset behind the loop, helpers for the reset.
-  Cause: the firmware stores `count` before the `extu.b`; ours gives the `extu` priority 2 through its dependence on the barrier of the unconditional jump that
-  ends the block, the store 1. The block would have to end without that jump. Draft `out/keep/093ca680.cc`.
-
 - `0929b394` (`CGMapNameIconWithText::placeText`): length and block layout match; the zeros of the default places and the spill
   registers after them are allocated differently (107 instructions out of place, most of them only by register). The set of
   places is `count` entries of the style or the twelve defaults; GCSE merges `&m_position` of the first block into the label loop

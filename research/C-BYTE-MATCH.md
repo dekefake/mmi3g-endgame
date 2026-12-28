@@ -16314,3 +16314,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`m_pair()` that clears a float with an integer zero and the short behind it with `mov.w` through a built address** (`mov.l r10,@(36,r1); mov r1,r2; add #40,r2; ...; mov.w r10,@r2`): the member is
   a class of its own, `{ float; unsigned short; }` with **private** fields. Such a class is no POD, its size without the tail padding is 6, and zero-initialising it clears 4 + 2 bytes. A struct or
   public fields clear 8. The int stored next to it is not part of the class, whatever the accessors suggest (`CSensorPhalanx::CSensorPhalanx`, 0 after 2,000 forms with one class for all three).
+- **A spilled variable is stored ahead of the last register computation of a block, the computation sits in the jump's delay slot** (`mov.l r3,@(r0,r14); bra L; extu.b r1,r8`): the jump gives the register
+  set the higher priority, so ours comes out the other way round. `int left = size - 2; __asm__("" : "+r"(left) : : "memory"); available = left;` between the store and the extension makes the
+  extension wait for the store. `"g"(count)` does not do it (cse puts the constant in), nor does an operand that needs its own extension.

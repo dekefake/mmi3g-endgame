@@ -28,6 +28,7 @@ int pthread_create(int *thread, const ThreadAttributes *attributes, void *(*star
 int ipcOpen(const char *device, int flags);
 int ipcRead(int handle, void *data, int size);
 int ipcWrite(int handle, const void *data, int size);
+int ipcWaitException(unsigned handle, unsigned milliseconds);
 }
 
 void hbSleep(int milliseconds) __asm__("FUN_08080784");
@@ -49,6 +50,7 @@ enum {
     ROUND_ROBIN = 2
 };
 
+extern const CHBTraceInfo traceTransmitThread __asm__("d_09da9e38");
 extern const CHBTraceInfo traceReceiveThread __asm__("d_09da9e44");
 extern const CHBTraceInfo traceStartThread __asm__("d_09da9e50");
 extern const CHBTraceInfo traceTransmitFrame __asm__("d_09da9e5c");
@@ -67,6 +69,7 @@ extern const char textRetriesFailed[] __asm__("s_09a299bc");
 extern const char textNoEndMark[] __asm__("s_09a299f8");
 extern const char textAbortFailed[] __asm__("s_09a29a44");
 extern const char textFragmentFailed[] __asm__("s_09a29a78");
+extern const char textNoClient[] __asm__("s_09a29b00");
 
 static inline int isPresent(int value)
 {
@@ -231,6 +234,85 @@ void CHBIpcProtocol::removeFirstTelegram()
         m_telegrams.remove(0, 0);
     }
     m_mutex.unlock();
+}
+
+void *CHBIpcProtocol::transmitThread(CHBIpcProtocol *protocol)
+{
+    CHBTrace trace(&traceTransmitThread);
+    unsigned char frame[256];
+    unsigned char *out = frame;
+    if (protocol) {
+        CHBIpcTelegram *telegram;
+        unsigned char count = 0;
+        unsigned char position = 2;
+        unsigned char available = protocol->m_frameSize - 2;
+        if (ipcWaitException(protocol->m_channel, 0) <= 0) {
+            trace.error(textNoClient);
+            return 0;
+        }
+        for (;;) {
+            telegram = protocol->firstTelegram(2);
+            if (!telegram) {
+                if (position > 2) {
+                    protocol->transmitFrame(frame, position, count);
+                    count = 0;
+                    available = protocol->m_frameSize - 2;
+                    position = 2;
+                }
+                do {
+                    telegram = protocol->firstTelegram(0);
+                } while (!telegram);
+            }
+            unsigned char *data = telegram->m_data;
+            unsigned short size = telegram->m_size;
+            for (;;) {
+                if (available <= 1) {
+                    protocol->transmitFrame(frame, position, count);
+                    count = 0;
+                    int left = protocol->m_frameSize - 2;
+                    __asm__("" : "+r"(left) : : "memory");
+                    available = left;
+                    position = 2;
+                    break;
+                }
+                if (available >= size + 3) {
+                    count++;
+                    out[position++] = size;
+                    memcpy(&out[position], data, size);
+                    position += size;
+                    out[position++] = 0xfa;
+                    out[position++] = 0xde;
+                    available = available - size - 3;
+                    protocol->m_client->onSent(0, telegram->m_data, telegram->m_size);
+                    protocol->removeFirstTelegram();
+                    break;
+                }
+                available--;
+                if (size <= available)
+                    available = size;
+                out[position++] = available;
+                memcpy(&out[position], data, available);
+                position += available;
+                size -= available;
+                protocol->transmitFrame(frame, position, count + 0x80);
+                count = 0;
+                data += available;
+                available = protocol->m_frameSize - 2;
+                position = 2;
+                if (!size) {
+                    protocol->m_client->onSent(0, telegram->m_data, telegram->m_size);
+                    protocol->removeFirstTelegram();
+                    count = 1;
+                    out[position++] = size;
+                    out[position++] = 0xfa;
+                    out[position++] = 0xde;
+                    available -= 3;
+                    break;
+                }
+            }
+        }
+    }
+    return 0;
 }
 
 int CHBIpcProtocol::enqueue(unsigned short size, unsigned char *data, int isUrgent)
