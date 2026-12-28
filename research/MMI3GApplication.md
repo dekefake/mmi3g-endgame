@@ -3599,9 +3599,6 @@ Differences are the number of instructions of the best draft that differ.
   difference behind both conditionals, in an inline helper. In both arms of the `y` conditional gcse hoists it behind the loads as in the firmware, but
   into a register of its own (`mov r1,r4`), which moves the rest. Draft `08d57f54.cc` with a patch for `CGManeuverTile.h`.
   All 139 statement orders of the slip road block, a loop note and a reference local at each statement are ruled out.
-- Parked `08d52a30` (adds a text part to a line of a sign, 17 lines): the address of the zero position at frame offset 56 is kept in `r9`
-  for the later rectangle, ours computes it again; `offset = 0` loads a new zero. In the branch that does not fit, an empty rectangle, a copy
-  of the text and an unused `int[36]` give the frame. Ruled out: nested or named tests of flag 7, extent in a helper, `do while (0)`, flags.
 
 - Raw route (`CGdbRawRouteContent*.cc`):
   - `08ca85c4` `convertPosition` (-160 +176, mostly shifted pool offsets): `switch` on the source unit, inside it on the target unit, cases in the order

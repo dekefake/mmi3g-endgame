@@ -9988,6 +9988,7 @@ split src/MMI3GApplication/mapviewer/CGGRImageListStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGGRImageQnxStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapBasicInfoDrawerStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapBasicInfoDrawer_turnTo.cc
+split src/MMI3GApplication/mapviewer/addTurnToText.cc
 split src/MMI3GApplication/mapviewer/CGMapSignLabel_drawLargeSign.cc
 split src/MMI3GApplication/mapviewer/CGMapJVImplStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapJVRendererStaticInit.cc

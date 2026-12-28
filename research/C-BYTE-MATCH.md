@@ -16096,3 +16096,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - The same test also explains a zero that is loaded again in the `else` branch although the tested variable is zero there.
 - Two variables initialised with the same constant that load it twice have another assignment between them (`lower = -1; upper = count; lowerBlock = -1;`).
 - In `x = (a - b) * (c - d)` the order of the loads follows the order of named differences, not that of the factors.
+- A constant that the firmware loads once before some calls and loads again for a store further down: two causes at once. The scheduler moves a load
+  over a call only if its variable already crosses a call, so the constant is a variable set before the calls (`int origin = 0;`). The second load
+  means that cse does not reach the store: its condition went through a `bool` (`bool isNew = false; if (a && b) isNew = true; if (isNew) ...`).
