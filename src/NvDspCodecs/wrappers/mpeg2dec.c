@@ -155,7 +155,7 @@ int mpeg2dec_setup(Codec *codec)
     handle->functions->algInit(handle, records, 0, params);
     nv_mem_free(heap_video, records, record_count * sizeof(IALG_MemRec));
     {
-        VideoDynamicParams dynamic_params = { sizeof(VideoDynamicParams), 0, 0, 720, 0, 0 };
+        VideoDynamicParams dynamic_params = { sizeof(VideoDynamicParams), 0, 0, VIDEO_PITCH, 0, 0 };
 
         handle->functions->control(handle, XDM_SETPARAMS, &dynamic_params, 0);
         {

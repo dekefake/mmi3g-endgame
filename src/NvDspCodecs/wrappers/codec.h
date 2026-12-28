@@ -1,6 +1,12 @@
 #ifndef CODEC_H
 #define CODEC_H
 
+#ifdef IMPROVED
+#define VIDEO_PITCH 800
+#else
+#define VIDEO_PITCH 720
+#endif
+
 typedef struct QUE_Elem {
     struct QUE_Elem *next;
     struct QUE_Elem *prev;

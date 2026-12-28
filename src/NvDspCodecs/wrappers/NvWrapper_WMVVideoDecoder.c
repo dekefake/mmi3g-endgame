@@ -283,7 +283,7 @@ int wmvdec_process(Codec *pCodec, unsigned *consumed)
             if (!result) {
                 dynamic_params.decodeHeader = 0;
                 dynamic_params.unknown_8 = 0;
-                dynamic_params.displayWidth = 720;
+                dynamic_params.displayWidth = VIDEO_PITCH;
                 dynamic_params.unknown_16 = 0;
                 handle->functions->control(handle, XDM_SETPARAMS, &dynamic_params, &status);
             }

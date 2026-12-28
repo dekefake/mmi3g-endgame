@@ -304,6 +304,8 @@ int CFileAv::ConfigureVideo()
     av_log("av video %.4s %dx%d rate %d\n", (int)&vreq.fourcc, vreq.width, vreq.height, (int)(vreq.rate * 100));
     if (vreq.width > 720 || vreq.height > 576)
         return NV_UNSUPPORTED;
+    if (!(vreq.aspect > 0.0f))
+        vreq.aspect = (float)vreq.width / vreq.height;
     r = nv_holder_configure(&video, &vreq);
     if (r < 0)
         return r;
@@ -714,7 +716,7 @@ int nv_video_prepare(void *g, const char *url, int fmt, void *conf, unsigned lon
     graph->duration = f->duration == NV_MAX_TIME ? 0x7fffffffULL * 90 : f->duration;
     graph->width = f->vreq.width;
     graph->height = f->vreq.height;
-    graph->aspect = f->vreq.aspect > 0.0f ? f->vreq.aspect : (float)f->vreq.width / f->vreq.height;
+    graph->aspect = f->vreq.aspect;
     graph->video = f;
     *dur = graph->duration;
     return 0;

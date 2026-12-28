@@ -97,7 +97,7 @@ int nv_es_read_video(NvEsDmx *d, NvEsPkt *p)
         p->pts = (long long)((double)dts / (double)d->scale[p->type] * 1000000.0);
         d->pos[p->type] = p->pts;
         if (p->type == 0) {
-            if (d->hdr && (!(flags & 1) || p->seq == 0)) {
+            if (d->hdr && (p->seq == 0 || (d->type[0] == 2 && !(flags & 1)))) {
                 if (p->len + d->hdr_len > p->cap) {
                     p->data = (unsigned char *)nv_realloc(p->data, p->len + d->hdr_len);
                     if (!p->data)

@@ -102,7 +102,7 @@ int mp4vdec_create(Codec *codec)
     handle->fxns->algInit(handle, memtab, 0, params);
     nv_mem_free(heap_video, memtab, records * sizeof(IALG_MemRec));
     {
-        IVIDDEC_DynamicParams dynamic_params = { sizeof(IVIDDEC_DynamicParams), 0, 0, 720 };
+        IVIDDEC_DynamicParams dynamic_params = { sizeof(IVIDDEC_DynamicParams), 0, 0, VIDEO_PITCH };
 
         handle->fxns->control(handle, XDM_SETPARAMS, &dynamic_params, 0);
         {
