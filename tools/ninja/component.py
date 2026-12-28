@@ -5,7 +5,9 @@ import shutil
 from glob import glob
 
 from cobjects import CObjects
+from cxxrt import CxxRuntime
 from harman import Harman, cflags
+from openqnx import OpenQNX
 from placed import Placed
 from runtime import ABS, CRT, Runtime
 
@@ -36,6 +38,7 @@ HEADERS = {
     "none": "",
     "sdk": "-I$QNX_INCLUDE -D__QNX__ -D__QNXNTO__ -D__SH__ -D__LITTLEENDIAN__ -D__unix__ -D__ELF__",
     "c": "-nostdinc -D__LANGUAGE_C -D_LANGUAGE_C {}-I$QNX_INCLUDE " + DEFINES,
+    "plain": "-nostdinc {}-I$QNX_INCLUDE " + DEFINES,
     "pal": "-nostdinc -I$QNX_INCLUDE -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix "
            "-D__LITTLEENDIAN__ -D__SH__",
     "c++": "-nostdinc -nostdinc++ {}-I$QNX_INCLUDE/cpp/c -I$QNX_INCLUDE/cpp -I$QNX_INCLUDE " + DEFINES,
@@ -71,7 +74,7 @@ def python_tool(path):
     return found
 
 
-class Component(Runtime, Harman, Placed, CObjects):
+class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX):
     gcc, ld = "3.4", "2.16.1"
     ABS, CRT = ABS, CRT
     cflags = staticmethod(cflags)

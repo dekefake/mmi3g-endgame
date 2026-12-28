@@ -269,7 +269,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   come from `crtstuff.c` with small shim headers (`src/srv-drvflsh/crtstuff`), `-O2 -fPIC -fno-delayed-branch
   -DCRTSTUFFS_O` plus libgcc's crtstuff flags and `-D_Bool=int`: QNX's compiler has a pointer-sized `bool`
   (`completed` is a `mov.l`).
-- PSP3's C++ runtime builds from the same tree (`src/srv-drvflsh/build.sh`, shim headers in
+- PSP3's C++ runtime builds from the same tree (`src/srv-drvflsh/build.py`, shim headers in
   `src/srv-drvflsh/runtime`). libsupc++ and `cp-demangle.c` (`-DIN_GLIBCPP_V3`) are `-O2 -fPIC -fno-delayed-branch`
   with `_GLIBCXX_SJLJ_EXCEPTIONS` and weak gthreads (`SUPPORTS_WEAK`, `GTHREAD_USE_WEAK`: `__gthread_active_p` is a
   GOT load of `pthread_create`). Their LSDAs have the `.uleb128` format byte, unlike the Harman code
