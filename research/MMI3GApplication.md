@@ -3052,7 +3052,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   `sts.l pr`. Without a body in the layout: `0924aa70`, `0924aa86` (first two entries of the packed reader table `09a5d8c8`) and
   `09246e7c`, `09246eca` (the first two `CPointArrayReceiver::addPoint` overloads, vtable `099f1644`).
 
-
 ## POI texts and intersection zoom (0x8f28000-0x8f2ffff, `lwt/`, `nav/CGraIZ*`)
 
 ## Tile geometry (0x9250000-0x9253fff, `isdb/`, `hydra/`)
