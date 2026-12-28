@@ -234,10 +234,10 @@ void CtemicphonebookmostdeviceCtrl::onGetMemoryUsage(CtemicphonebookPlatform *ap
     }
 }
 
-int CtemicphonebookmostdeviceCtrl::getTelNumberType(int category)
+unsigned char CtemicphonebookmostdeviceCtrl::getTelNumberType(int category)
 {
     CHBTrace trace(&phonebookTrace);
-    int type;
+    unsigned char type;
     switch (category) {
     case 0:
         type = 0x80;

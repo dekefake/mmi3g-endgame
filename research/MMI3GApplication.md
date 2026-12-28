@@ -2351,14 +2351,15 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - Skipped: functions starting at `A-4` (`0805f8d4` family of 40, `0820dd66`), static initializers (`080b3b40`,
     `081820b8`, `083276fc`).
 
-- `082caf38` (reads a crossing from the route): all blocks and calls are known, frame and stack slots agree. The original keeps the
-  reader object in `r13` and the route position on the stack; ours does the reverse as soon as the address of the tree's own way gets
-  its slot, without that slot 228 lines differ. Separate counters for the tree and the way loops and `short` helpers are needed.
-  A later draft gets the reader into `r13` with the frame intact, about 360 lines left: one `position` for all three loops, a
-  pointer walk in the first fork loop, a `lanesOf(&m_tree.m_way)` helper in both switches, a `bool isRoad` in the two arm loops,
-  sequential `if`s for `from` and the flag test written out as `(m_flags & 7168) == 5120`. Reader and position are one reference
-  apart in the allocator. Left: the value of `start` in `r0` against `r1`, slot address forms, the argument order of the counter
-  way read, the way id as a direct member and the first `to` kind test, which the original branches on.
+- `082caf38` (reads a crossing from the route): 36 lines differ, blocks, frame and nearly all registers agree. Draft `out/keep/082caf38.cc` of the
+  t3/mmi-opus23 worktree. Shapes that hold: kind tests as `isMain(way) || !classOf(way)` through inline helpers, the way id from separate
+  `m_id` and `m_isForward` values, the share data from `m_isDouble` (188) on through its own struct pointer in the tail, `setReadModes` returning
+  `int`, the other way looked up in `int other = 0;` before the loop with `if (other)` after it.
+  Left: the second fork loop keeps the way flags in `r2` over the mode test. `int flags = m_tree.m_way.m_flags` in the `else` block
+  (`082caf38_flags.cc`) gives that code, but takes a reference from the reader, which then loses `r13` to the route position (0.1821 against
+  0.1832). `headingAt(route, cross->m_index)` gives `r13` back but changes the heading start (65 lines).
+  Also left: `start` in `r0` against `r1` at its first test, the operand registers of the last way id, `r1`/`r2` of the place compare, and
+  two instruction orders (`wayAt` after the first loop, first counter way read).
 
 - `082ca098` (entrance way of a cross): blocks and calls agree; reloads take `r0`/`r7` where the original takes `r1`-`r3`, and the
   members at 52 and 54 of the best way are addressed in other steps. The walk object needs 48 unused bytes for the frame size.
@@ -2528,19 +2529,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   `089df220`, `089ea25c`, `089ea628`, `089ec7e0`, `089ecf38`, `089ed434`, `089ed9e8`, `089edb60`, `089ee3bc`, `089eea74`,
   `089eedc0`).
 - Parked:
-  - `089dbb80` (`RespGetTelephonebookEntries`): structure known (error arm first, cases 1, 2, 3, 4, 0, 5/6, default;
-    `CMostRange` returned in r0/r1 and kept in r12/r13), 899 lines differ, all from register allocation. The firmware
-    spills every function-level variable in declaration order (`this` 8, count 12, entries 16, api 20, handled 24, usage
-    28, first 32, i 36, remaining 40, frame 92) and gives r8-r13 to case-local values only: properties in r11 (case 1),
-    r8 (case 2), r10 (case 0) and slots (cases 3, 4), the entry pointer in r9. Ours matches the head and the case loops
-    except that `this` gets r10 (frame 68). In the firmware's case 1 loop r8 and r10 are not used at all, yet neither
-    `this` nor the loop's own offset counter gets them, so something lives in both across that loop; what was not found.
-    The firmware loop keeps a byte offset (start 0, step 24) beside `i` and adds `entries` to it each round; `entries[i]`
-    gives one walking pointer instead. A separate `offset` counter per loop gives the firmware's loop shape but frame
-    112: local-alloc then puts the string temporary's address and the constructor address in r8/r10, `this` in r13 and
-    the range in slots. Ruled out: named strings, temporaries, entry reference/pointer (also one function-level
-    pointer), range per case, loop counter per case, download reference, properties declared at the top, `||` for
-    `|`, `usage` declared before `first` (needed for the slot order).
 
 ## Device proxies and stubs (0x08440000-0x0847ffff)
 
@@ -2570,26 +2558,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 ## Persistence controllers (0x088f0000-0x0892ffff, `persistence/`)
 
 - Not functions: `088f16f0` (static initialiser), `08926694` (tail of `08926644`).
-  - `0898b7ec` (`CTelephonyCallListsImpl::updateMELists`, the call list response, 1457 instructions): drafted, same
-    size and frame, about 200 lines differ once r0-r3 are ignored, nearly all of it which scratch register reload
-    takes. The firmware's reload registers go round r1, r2, r3; the draft never needs a third one, so its ring is
-    r0, r1, r2 and every later choice and schedule shifts. Shape: `int i; int updateSimu; int simMc; int simRc = 0;
-    int simLd; int meMc; int meRc; int meLd; int updateMe;` in that order (slots 112-140, all spilled but
-    `updateMe`), the mode switch written `case 3`, `2`, `1`, `0`, `4`, `default` with `updateMe = 0` first in each
-    arm, the mode read through an inline accessor returning the state struct by reference (`add #108; @(4)`),
-    `case 3` as `index = find(2); if (index == -1) index = find(15); if (index != -1)`, `case 2` three times
-    `if (index != -1) switch (protocol) { case 3..8; case 1: case 2; default } else flag = 0`, list switches in
-    the order `2/15`, `4`, `3`, `6`, `8`, `9`, `7`, an early `return` after the empty-response loop, the row loop
-    with `listId = 5; target = 0; sim = 0; bool update = false;` and an `else if` chain of `storage ==` against
-    the eight storage names, `insert = state == 1 ? current != 1 : current != 0`, and `0898b7a8` taking the queue
-    at `this + 0x1fc` as its argument. Left: the empty-response loop starts with `i = count` kept as a register
-    copy (the firmware stores r0 after the `tst r0,r0` branch and compares r0 with the list count), ours folds
-    it to 0 in cse whether written `i = 0` or `i = count`, as `if`, `switch`, `__builtin_expect` or a second
-    zero variable; a signed `< 1` test keeps the copy but changes the compare. The insert flag is computed into
-    the register of `current` in the firmware (`negc r1,r8` on both arms, one `tst` after the join), ours gets
-    its own scratch register and a `tst` per arm. Ruled out: initialising all flags at their declaration, the
-    lookup flags set before the `if`, `||` for the two `find` calls (makes a flag register), `update` declared
-    before `sim` (four bytes short).
 - The DAB engineering controller has one static `CHBString` (guard `09d04584`, object `09d045a8`, cleanup `0892c020`) that several of its members use; `requestReadBuffer` declares it as a function-local static, so another member that is matched needs it at class or file level and the cleanup moves with it.
 
 ## MOST framework, 0x8c55830-0x8c6ffff
@@ -2819,7 +2787,7 @@ Parked functions, with the best attempt and what was ruled out:
   Open there: the firmware multiplies the vector count by 56 at every store, ours strength-reduces it unless the index is cast to
   `short`, which then loads it with `mov.w`; the current entry, the cursor and the vector number take r8, r9, r10, ours r9, r10, r8.
   Ruled out: a `goto` loop, do-while, inline copy helpers, `memcpy` against assignment, an index copy, a `short` count, every order of the
-  four initial assignments.
+  four initial assignments. The draft is lost and has to be written again from these shapes.
 
 - `083c79d6` starts 2 bytes earlier (`083c79d4`: the load of the vtable address belongs to it).
 - `083ad57a` and `083ad596` start 2 bytes earlier (`083ad578`, `083ad594`: the `mov.w #352,r1` belongs to them).
@@ -3411,14 +3379,14 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 
-- `0824f2d4` (`formatMessage`, the text of a traffic message), 950 of 957 instructions, about 120 lines differ without the
-  registers: the bodies, frame and rodata agree, but the firmware spills the inner separator and `isMissing` of the area
-  helper and reloads through frame offsets, ours keeps other values in registers. Settled: inline helpers per location
-  class, two `switch` on the state in one loop, tables defined after the function with `-fno-unit-at-a-time`, an inline
-  `!((done >> state) & 1)`. Draft: `out/drafts/tmcFormatMessage.c`.
-  Draft in C++ form `out/w/fm/a.c` of the t3/mmi-opus13 worktree: 961 of 966, 333 lines, 73 without registers. In the area helper the firmware
-  has `result` in `r9`, `first` in `r10` and `separator` in `r11`, ours rotates the three. Ruled out: the `switch` directly in the function,
-  `const` parameters, 165 forms of the location helper (a `?:` for case 3 gives 314 lines, 82 without registers).
+- `0824f2d4` (`formatMessage`, the text of a traffic message), 291 lines differ by random search and 315 in the clean form: bodies, frame
+  and rodata agree. Structure that holds: the line case written directly in the `switch` of `appendLocation` with its own `sum` and `head`
+  copies that share the caller's `inner`, case 3 with its own `head` copy, `s_inner[state]` passed directly, two `switch` on the state in one
+  loop, tables defined after the function with `-fno-unit-at-a-time`, an inline `!((done >> state) & 1)`.
+  Left is the allocation in the area helper: the firmware has `result` in `r9`, `first`/`inner` in `r10` and `separator` in `r11`; ours gives
+  `separator` `r9` (priority 0.2463 against 0.2404 for `result`), and `inner` needs one more reference (7 to 8) to pass the step.
+  Ruled out: the `switch` directly in the function, `const` parameters, 165 forms of the location helper.
+  Draft: `out/keep/0824f2d4.c` (315) of the t3/mmi-opus23 worktree, `0824f2d4_climb.c` (291) beside it.
 
 ## Large navigation functions (0x9250000-0x93ab000, second pass)
 
@@ -3452,3 +3420,22 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   Draft `out/w/rc/a.cc` of the t3/mmi-opus13 worktree: 174 lines, 61 without registers (`!isNearestLeft`: 170, 66). Combine knows a variable as
   0 or 1 unless it is set from a register or live at the start. Also ruled out: 180 chained assignments for the resets, 180 forms of
   the conditions with `bool` and by-reference helpers, 15 forms of the `m_angle` load.
+
+- `092fe028` `CG3DRenderer::finishRender` (draft `092fe028.cc` with its header patch): same size (4512), 6 lines differ, all
+  FP register numbers in the call of `findHeight` (`FUN_092a6cf4`): firmware keeps x, the view scale and y in fr1, fr2
+  and fr3, the draft in fr4, fr1 and fr2. Local allocation takes the view scale first (shorter life); firmware takes x
+  first. Ruled out: parameter order, casts, locals, inline wrappers with float/int/double/reference parameters, nested
+  `if`s instead of `int isInside`. The patch holds facts for the headers: `m_layers` + `m_4200` are one
+  `CGGlobeFrustum`, `m_tunnels` is a `CG3DBrunnelMgr`, `draw3DCarsor` takes the flag before the two floats.
+  An inline wrapper with the parameters x, y, scale, direction gives all FP registers; then the scale is loaded ahead of the direction (10 lines in the listing), the
+  firmware loads the direction first. The wrapper with the direction ahead of the scale turns that round and loses the registers. Ruled out besides: all 24 orders,
+  900 type mixes, every position of the object and the height among the parameters, a loop note at each statement.
+- `0939f4f0` `mostAddNextDestination` (draft `0939f4f0.cc` with its header patch, which moves the class into `CMostTrail.h`):
+  calls and blocks agree, 4152 against 4052 bytes and about 500 lines. In the firmware cse stops at the test
+  `point.m_speed == UNKNOWN_SPEED` in `addWayPoint`: the addresses of the scale and of `trip->m_target` are computed again after it.
+  In the draft cse goes on (`--param max-cse-path-length=7` brings the count to 436), and the frame is 20 bytes too big.
+  Ruled out: `?:`, `switch` and `else` for the speed, helpers for the position, the result forms of `loadDestination`
+  (`< 0` gives 367 lines, but the firmware tests for zero), one to three more conditions before the call.
+  With the speed in a local over the whole of `addWayPoint` (`unsigned short speed = ...; if (...) speed = ...; point.m_speed = speed;`)
+  cse stops there: score 1257 to 680, 1563 against 1543 insns, frame 16 bytes too big. Next: in `storeRoute` the cse path has to end
+  between `mostReadGeoPosition(&end, ...)` and `initPoint(&end)`; null tests, a loop note and return forms in `initPoint` do not do it.

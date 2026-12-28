@@ -4245,6 +4245,7 @@ split src/MMI3GApplication/most/Ctemicphoneserviceimpl.cc
 split src/MMI3GApplication/most/Ctemicphonebookserviceimpl.cc
 split src/MMI3GApplication/most/CtemicphonebookmostdeviceCtrl.cc
 split src/MMI3GApplication/most/CtemicphonebookmostdeviceCtrl_download.cc
+split src/MMI3GApplication/most/CtemicphonebookmostdeviceCtrl_entries.cc
 split src/MMI3GApplication/most/CGSpeechIOImpl.cc
 split src/MMI3GApplication/most/CSpeechSubSystemConfig.cc
 split src/MMI3GApplication/most/Ctemicscpsacimpl.cc
@@ -10740,6 +10741,7 @@ split src/MMI3GApplication/usb/CPUSBSDCParser.cc
 split src/MMI3GApplication/moip/CMoipManagerList.cc
 split src/MMI3GApplication/moip/CHBMOSTOverIPManager_shutdown.cc
 split src/MMI3GApplication/telephony/CTelephonyCallListsImpl_callStack.cc
+split src/MMI3GApplication/telephony/CTelephonyCallListsImpl_updateMELists.cc
 split src/MMI3GApplication/tmc/CGTmcRect.cc
 split src/MMI3GApplication/tmc/CGTmcCoordSort.cc
 split src/MMI3GApplication/tmc/CGTmcCoordSortVector.cc
@@ -11924,6 +11926,7 @@ split src/MMI3GApplication/nav/appendPortugueseNumber.cc
 split src/MMI3GApplication/swdl/CASWDLMountWorker_run.cc
 split src/MMI3GApplication/swdl/saveIgnoredImages.cc
 split src/MMI3GApplication/nav/CISPosResult_collect.cc
+split src/MMI3GApplication/nav/readCrossing.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_stopMessage.cc
 split src/MMI3GApplication/mapviewer/CGMapSymbolicJVStyleDB_updateCache.cc
 split src/MMI3GApplication/mapviewer/CGManeuverTile_plot.cc
