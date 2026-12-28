@@ -22,7 +22,7 @@ def units(b, path, header="", default=""):
         if not words:
             line = cflags(b.source(source))
             words = (header + line if line else default).split()
-        unit = SimpleNamespace(name=address if address.startswith("v_") else "c_" + address, source=b.source(source),
+        unit = SimpleNamespace(name=b.unit_name(address, source), source=b.source(source),
                                address=address.removeprefix("v_"), sections=sections, flags=[], options={})
         for word in words:
             option, given, value = word[1:].partition("=")

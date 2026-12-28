@@ -152,9 +152,9 @@ order, and the stamp mkifs and `usemsg` left on the file. The last step has to b
 | `out` | the built file, in `out/build-<fw>/<name>/` |
 | `orig` | the file it rebuilds, relative to the firmware's tree: `<name>-verify` checks it against the sums file, and `make fw` packs it when it is in ifs-root or efs-system |
 | `outs` | more files other components or the update use |
-| `files` | `{"ifs:<path>": "<output>"}`, outputs `make fw` packs besides `orig` |
+| `files` | `{"ifs:<path>": "<output>"}`, what `make fw` packs besides `orig`: an output, or a file under `src/`; `efs+:<path>` for one the stock image lacks. It wins over a component whose `orig` is the same path. A function of the firmware when the firmwares differ. Its outputs need no `outs` |
 | `fw` | the firmwares it applies to, when not all |
-| `differs` | why the built file is not byte-identical, when it can't be |
+| `differs` | why the built files are not byte-identical, when they can't be |
 | `name` | the component's name, when it isn't the folder's |
 
 Paths are relative to the component's folder, or start with `src/`, `layout/`, `qnx/`, `out/` or `.cache/`. Steps return the
@@ -176,6 +176,7 @@ path of what they build, to pass on to the next one. `b.gcc` and `b.ld` set the 
 | `b.cobjects`, `b.defined` | the objects of a `.cobjects` list; the names some objects define |
 | `b.openqnx`, `b.kercall`, `b.link_static` | an openQNX libc source (patch, leaf functions, dropped sections); a kernel call stub; a static program with its map |
 | `b.crtstuff`, `b.cxx_runtime`, `b.libcpp`, `b.libcpp_asm` | GCC 3.4's crtbegin/crtend, its C++ runtime, QNX's libcpp |
+| `b.pinned_list`, `b.unit_name`, `b.pinned` | the changed functions of `layout/<name>.pinned`, linked below the firmware's own file (`research/WHOLE-BINARY.md` section 9) |
 | `b.run(output, command, *inputs, needs=...)` | anything else |
 
 - `b.run` replaces `$in`, `$out` and `$outdir`. A shell `$` is written `$$`. Every `tools/` script in the command becomes an

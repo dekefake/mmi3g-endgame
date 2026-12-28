@@ -25,11 +25,14 @@ def compiled(b, unit):
 def build(b):
     b.ld = "2.15"
     start, end = b.crt("crti", "crt1", "crtbegin", shared=False)
-    units = list(listed.units(b, "layout/io-media-generic.cobjects", "-fno-delayed-branch ",
+    units = list(listed.units(b, b.pinned_list() or "layout/io-media-generic.cobjects", "-fno-delayed-branch ",
                               "-qnx -O1 -fno-function-cse -fno-delayed-branch"))
     gsm = [unit.source[len(GSM_FOLDER) + 1:] for unit in units if unit.source.startswith(GSM_FOLDER)]
     b.headers += b.fetch(GSM_FOLDER, gsm, *GSM)[:1]
     objects = listed.listed(b, "cobjects", [compiled(b, unit) for unit in units])
+    if b.pinned_list():
+        b.pinned(out, b.firmware(orig), objects)
+        return
 
     asound = listed.asound(b, "sdk17.sizes", "__movstr_i4_odd", "__movstrSI12_i4", "__udivmoddi4", "strcat")
     libsocket, *libc = b.stubs("libsocket.so.2", "libaoi.so.1", "libc.so.2", sizes="sdk17.sizes")

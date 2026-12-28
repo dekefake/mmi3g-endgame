@@ -8,6 +8,7 @@ from cobjects import CObjects
 from cxxrt import CxxRuntime
 from harman import Harman, cflags
 from openqnx import OpenQNX
+from pinned import Pinned
 from placed import Placed
 from runtime import ABS, CRT, Runtime
 from sss import SpeechLibrary
@@ -80,7 +81,7 @@ def python_tool(path):
     return found
 
 
-class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, SpeechLibrary):
+class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned, SpeechLibrary):
     gcc, ld = "3.4", "2.16.1"
     ABS, CRT = ABS, CRT
     cflags = staticmethod(cflags)
