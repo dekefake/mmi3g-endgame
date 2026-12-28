@@ -131,6 +131,37 @@ Proprietary, no public source, not to be decompiled (about 444 KB of code):
 
 `_init`, `_start` and `_fini` come from `qnx/crt`, the PLT stubs from the linker.
 
+## WMA decoder, second half (08094280-080a7da0)
+
+Converted from the firmware into `src/wmadec/part2`, all `-gcc=2.95 -qnx -O2 -fno-delayed-branch`, functions aligned to
+32 bytes, `float` arguments in `fr5`, `fr4`. The constant tables stay in the firmware's data. No key or DRM code was
+found in this range.
+
+Not tried: `drcInit`, `drcProcess`, `prvInverseQuantizeMidRate`, `prvLpcToSpectrum` (inlines the quarter-wave code of
+`prvDoLpc4`, so that one comes first).
+
+Parked, closest first (halfwords that differ, what differs, what was ruled out):
+
+- `prvDecodeTransformOnOffInfo` 21: `state` and `&state->...` swap r12/r13. Pointer-to-element spellings of each of the nine
+  group accesses, separate pointers and declaration orders change nothing.
+- `prvGetFramePCM` 27: `size * 3 / 2` keeps `shld -31` for its sign, ours folds it to `subc; sub`. Operand orders, types of
+  `size`, inline helpers and `do while (0)` ruled out.
+- `drcDecode` 40: two register ties (r11/r12 in the inlined sample read, r2/r6 in the inlined scaling). All local scopes and
+  the parameter forms of the inlines tried; `drcLookaheadInit` matches with the same inlines.
+- `prvLMSPredictorPred_I32_C` 47: registers.
+- `prvDecodeSubFrameChannelResidueMono_Unified_MLLM_Or_PLLM` 72: the start index of the last loop (`seekPoint == 1 ? 1 : 0`) gets an
+  extra `exts.w` from a `short` inline; an `int` one becomes `movt`. The store in that loop is duplicated in both arms.
+- `prvGetNextMaskRunDEC` 77: in case 0 the 0xe4 of `&state->stream` sits in its own register and is added to a copy of
+  `state`; ours loads it into the result register. Inline getters and local pointers ruled out.
+- `prvEntropyDecodeChannelXform` 96: r12/r13 swap and `state->groups[i].count` stored as `@(r0,r2)`.
+- `prvDoLpc4` 106, `prvLpcJLoopBottom` 129: float register order.
+- `prvInitInverseQuadRootTable` 112: loop 1 keeps 1.0, 0x800 and its limit inside the loop, ours hoists them. Inlines with
+  a union, an `int` or a `float`, and explicit counters ruled out.
+- `prvLMSPredictorPred_I16_C` 92 (ours 32 bytes longer), `auNew` 130 (statement order), `auReconSample` 159, `auGetPCM` 204,
+  `prvDecodeTileHdr` 313 (38 without register names), `prvDecLMSPredictor_I32_C` 189 (ours 64 bytes longer),
+  `prvDecLMSPredictor_I16_C` 273, `prvFFT4DCT` 389, `auDctIV` 394, `prvInverseQuantizeLowRate` 445,
+  `prvGetBandWeightMidRate` 609 (ours 96 bytes shorter: the power lookup is inlined four times, ours shares one).
+
 ## Libraries
 
 - The QNX libc objects and Gracenote's libraries come from a 2.95 that neither `$GCC_2_95_3` nor

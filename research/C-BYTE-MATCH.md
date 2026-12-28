@@ -16657,3 +16657,9 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **A list or loop pointer that loses its register to a colder variable** (GCC 2.95): a second variable for the start, `for (v = first; v < last; v++)`, shortens the live range of `v` and
   raises its priority (devg-fpga `alloc_linear`, 46 to 11).
 - **`align * (width / align) + align` against `width / align * align + align`**: the operand order decides whether the quotient shares the register of the result.
+- **Addresses of several array elements computed before the first store of one constant** (GCC 2.95): a chained assignment, `m[0] = m[7] = m[21] = 1.0f;`. The stores run right to left.
+- **A counter and a value derived from it (`j`, `j - 1`) with swapped registers**: initialise the counter ahead of an unrelated computation, `size = n / (1 << i); j = 1; limit = f(size); for (; j < n; j++)`.
+- **The load before a mode switch or call takes another scratch register**: a function-level scratch variable, assigned more than once, holds it (`value = a; if (x > value) x = value; value = b; y = value;`).
+- **Two `mulu.w` or a second `sts macl` of one product**: the product is assigned twice, `size = a * b; if (size != x) ...; size = b * a; if (size * r != y) ...`; the operand order picks the order in `mulu.w`.
+- **An `extu.w` of an argument shared by two calls**: both calls sit in a `static inline` whose parameter is `unsigned short`.
+- **`out[2 * i]`, `out[2 * i + 1]` with a loop test `cmp/pz` on the counter**: `2 * i` is a local of its own; written twice, the counter is eliminated and compared against an address.
