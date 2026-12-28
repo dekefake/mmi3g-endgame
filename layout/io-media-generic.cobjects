@@ -38,7 +38,8 @@
 0805d000 src/io-media/xml_name.c
 0805d080 src/mme-becker/xml_code.c .rodata=08089afc -qnx -O1 -fno-function-cse -fno-delayed-branch
 0805d4e0 src/io-media/xml_tree.c .rodata=08089b4c .bss=08091394
-0805eda0 src/io-media/mmf_module.c .rodata=08089c3c
+0805eda0 src/io-media/mediafs_module.c .rodata=08089c34
+0805edc0 src/io-media/mmf_module.c .rodata=08089c3c
 08060fc0 src/io-media/charconvert.c .rodata=0808a338 .bss=080913a4
 080612c0 src/mmf/MmInitialize.c .rodata=0808a4a8 -qnx -O2 -fno-delayed-branch
 08061340 src/io-media/mm_set_graph_params.c
@@ -59,8 +60,7 @@
 08065760 src/io-media/mm_clock.c .data=0808fc04
 08065ea0 src/io-media/mm_media_allocator.c
 08066320 src/io-media/mm_media_buf_ref.c .data=0808fc24
-080664a0 src/io-media/aoi_vlog.c
-080664e0 src/io-media/aoi_load.c
+080664a0 src/io-media/aoi_load.c .rodata=0808a9a4
 080666e0 src/io-media-generic/audio_writer.c .rodata=0808aa98 .data=0808fc40 -qnx -O2 -fno-function-cse -fno-delayed-branch
 08068da0 src/io-media-generic/wavfile_writer.c .rodata=0808b518 .data=0808fd54 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806a120 src/io-media-generic/rawfile_writer.c .rodata=0808b848 .data=0808fe24 -qnx -O2 -fno-function-cse -fno-delayed-branch

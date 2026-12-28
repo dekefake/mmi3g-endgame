@@ -127,7 +127,6 @@ int MmInitialize(const char *path);
 char *node_get_attr(struct node *n, const char *name) __asm__("FUN_080781c0");
 void io_log(const char *module, int level, const char *fmt, ...) __asm__("FUN_0807c420");
 int mmf_start(void *a, struct mod_cfg *c) __asm__("FUN_080835a0");
-int mmf_nop(void) __asm__("FUN_08081220");
 int mmf_init(void *a, struct mod_cfg *c) __asm__("FUN_08081240");
 long strtol(const char *s, char **end, int base);
 long long strtoll(const char *s, char **end, int base);
@@ -195,11 +194,6 @@ static const unsigned char cp1252_utf8_tab[32][3] = {
 static const char opt_dlldir[] = "dlldir";
 static const char opt_keepdlls[] = "keepdlls";
 static const char keep_modes[3][5] = {"none", "used", "all"};
-
-int mmf_nop(void)
-{
-    return 0;
-}
 
 int mmf_init(void *a, struct mod_cfg *c)
 {

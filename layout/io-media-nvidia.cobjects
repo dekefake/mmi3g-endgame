@@ -160,7 +160,8 @@
 0807f500 src/io-media-nvidia/xml_unescape.c
 0807f700 src/io-media-nvidia/xml_escape.c
 0807f960 src/io-media/xml_tree.c .rodata=082a17e0 .bss=0838097c
-08081220 src/io-media/mmf_module.c .rodata=082a18d0
+08081220 src/io-media/mediafs_module.c .rodata=082a18c8
+08081240 src/io-media/mmf_module.c .rodata=082a18d0
 08083440 src/io-media/charconvert.c .rodata=082a1fd0 .bss=0838098c
 08083740 src/io-media-nvidia/mm_initialize.c
 080837c0 src/io-media/mm_set_graph_params.c
@@ -181,8 +182,7 @@
 08087be0 src/io-media/mm_clock.c .data=082c4794
 08088320 src/io-media/mm_media_allocator.c
 080887a0 src/io-media/mm_media_buf_ref.c .data=082c47b4
-08088920 src/io-media/aoi_vlog.c
-08088960 src/io-media/aoi_load.c
+08088920 src/io-media/aoi_load.c .rodata=082a263c
 08088b60 src/io-media/wms_control.c .rodata=082a2730 .data=082c47d0
 0808a3e0 src/io-media-nvidia/fd_streamer.c
 0808a7c0 src/io-media-nvidia/fd_write.c
