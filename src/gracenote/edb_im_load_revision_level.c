@@ -1,0 +1,130 @@
+#include "gracenote.h"
+
+#define IMERR(code) GN_ERROR(GNPKG_EDBIM, code)
+
+#define MAX_PATH_LEN 260
+#define MAX_DIR_LEN 238
+#define HEADER_SIZE 0x1f0
+#define COMPARE_BLOCK 1024
+
+gn_error gn_edb_im_load_revision_level(gn_revision_level *level, gn_edbim_state *state)
+{
+    gn_univ_header header = {0};
+    gn_char *path;
+    gn_error error;
+
+    if (level == NULL || state == NULL)
+        return IMERR(GNERR_BADARG);
+    path = gn_edb_im_get_file_path(0x814, state);
+    if (path != NULL && _gnfs_exists(path) == 1) {
+        error = gn_edb_im_load_univ_header(path, &header);
+        if (error == 0)
+            level->revision = header.revision;
+    }
+    path = gn_edb_im_get_file_path(0x914, state);
+    if (path != NULL) {
+        if (_gnfs_exists(path) == 1) {
+            error = gn_edb_im_load_univ_header(path, &header);
+            if (error)
+                return error;
+        }
+        level->package_count = header.package_count;
+        if (header.package_count)
+            gnmem_memcpy(level->packages, header.packages, header.package_count * sizeof(gn_uint16));
+    }
+    return 0;
+}
+
+void gn_edbim_set_filedb_handle(gn_edbim_state *state, int type, int handle)
+{
+    gn_edbim_group *group;
+    gn_edbim_file *file;
+
+    if (state == NULL)
+        return;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                if (file->flags & GN_EDBIM_INDEX)
+                    file->db = (db_t)handle;
+                else
+                    file->fd = handle;
+                break;
+            }
+        }
+    }
+}
+
+db_t gn_edbim_get_db_handle(gn_edbim_state *state, int type)
+{
+    gn_edbim_group *group;
+    gn_edbim_file *file;
+
+    if (state == NULL)
+        return NULL;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                if (file->flags & GN_EDBIM_INDEX)
+                    return file->db;
+                return NULL;
+            }
+        }
+    }
+    return NULL;
+}
+
+gn_handle gn_edbim_get_file_handle(gn_edbim_state *state, int type)
+{
+    gn_edbim_group *group;
+    gn_edbim_file *file;
+
+    if (state == NULL)
+        return GN_INVALID_FD;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                if ((file->flags & GN_EDBIM_DATA) || (group->mode & 8))
+                    return file->fd;
+                return GN_INVALID_FD;
+            }
+        }
+    }
+    return GN_INVALID_FD;
+}
+
+int gn_edbim_set_create_call(gn_edbim_state *state, int type, gn_edbim_create_fn create)
+{
+    gn_edbim_group *group;
+    gn_edbim_file *file;
+
+    if (state == NULL)
+        return -1;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                file->create = create;
+                break;
+            }
+        }
+    }
+    return 0;
+}
+
+int gn_edbim_set_open_call(gn_edbim_state *state, int type, gn_edbim_open_fn open)
+{
+    gn_edbim_group *group;
+    gn_edbim_file *file;
+
+    if (state == NULL)
+        return -1;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                file->open = open;
+                break;
+            }
+        }
+    }
+    return 0;
+}
