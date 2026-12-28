@@ -50,18 +50,14 @@ struct pv_proxy : pv_ix, pv_owner {
     pv_rng rng;
 
     unsigned short gprm(int i) __asm__("FUN_082667a0");
-    int run(int op, int b, int c, unsigned short w, int imm, int r) __asm__("FUN_08266240");
+    int run(int op, int b, int c, unsigned w, int imm, int r) __asm__("FUN_08266240");
 };
 
-int pv_proxy::run(int op, int b, int c, unsigned short w, int imm, int r)
+int pv_proxy::run(int op, int b, int c, unsigned w, int imm, int r)
 {
     unsigned short v = w;
-    if (__builtin_expect(c == 0, 0)) {
-        if (imm == 0)
-            v = pv_gprm_of(title()->disc())->get(r);
-        else
-            v = pv_sprm_of(title()->disc())->get(r);
-    }
+    if (!c)
+        v = imm ? pv_sprm_of(title()->disc())->get(r) : pv_gprm_of(title()->disc())->get(r);
     unsigned short g = gprm(b);
     int res;
     switch (op) {
@@ -70,87 +66,109 @@ int pv_proxy::run(int op, int b, int c, unsigned short w, int imm, int r)
         break;
     case 2:
         if (c != 0)
-            return 0x80000044;
+            return (int)0x80000044;
         if (imm != 0)
-            return 0x80000044;
-        if (pv_gprm_of(title()->disc())->counter(r) == 1)
-            return 0x80000044;
-        if (pv_gprm_of(title()->disc())->counter(b) == 1)
-            return 0x80000044;
-        pv_gprm_of(title()->disc())->set(r, g);
+            return (int)0x80000044;
+        if (pv_gprm_of(title()->disc())->counter(r) == 1 || pv_gprm_of(title()->disc())->counter(b) == 1)
+            return (int)0x80000044;
         res = v;
+        pv_gprm_of(title()->disc())->set(r, g);
         break;
     case 3:
-        if (pv_gprm_of(title()->disc())->counter(b) == 1)
-            return 0x80000044;
-        if (c == 0)
+        if (__builtin_expect(pv_gprm_of(title()->disc())->counter(b) == 1, 0))
+            return (int)0x80000044;
+        if (c != 0) {
+            res = g + v;
+        } else {
             if (imm != 0)
-                return 0x80000044;
-        res = g + v;
+                return (int)0x80000044;
+            res = g + v;
+        }
         break;
     case 4:
-        if (pv_gprm_of(title()->disc())->counter(b) == 1)
-            return 0x80000044;
-        if (c == 0)
+        if (__builtin_expect(pv_gprm_of(title()->disc())->counter(b) == 1, 0))
+            return (int)0x80000044;
+        if (c != 0) {
+            res = g - v;
+        } else {
             if (imm != 0)
-                return 0x80000044;
-        res = g - v;
+                return (int)0x80000044;
+            res = g - v;
+        }
         break;
     case 5:
-        if (pv_gprm_of(title()->disc())->counter(b) == 1)
-            return 0x80000044;
-        if (c == 0)
+        if (__builtin_expect(pv_gprm_of(title()->disc())->counter(b) == 1, 0))
+            return (int)0x80000044;
+        if (c == 0) {
             if (imm != 0)
-                return 0x80000044;
-        res = g * v;
+                return (int)0x80000044;
+            res = g * v;
+        } else {
+            res = g * v;
+        }
         break;
     case 6:
-        if (pv_gprm_of(title()->disc())->counter(b) == 1)
-            return 0x80000044;
-        if (c == 0)
+        if (__builtin_expect(pv_gprm_of(title()->disc())->counter(b) == 1, 0))
+            return (int)0x80000044;
+        if (c != 0) {
+            if (v == 0)
+                return (int)0x80000044;
+            res = g / v;
+        } else {
             if (imm != 0)
-                return 0x80000044;
-        if (v == 0)
-            return 0x80000044;
-        res = g / v;
+                return (int)0x80000044;
+            if (v == 0)
+                return (int)0x80000044;
+            res = g / v;
+        }
         break;
     case 7:
-        if (pv_gprm_of(title()->disc())->counter(b) == 1)
-            return 0x80000044;
-        if (c == 0)
+        if (__builtin_expect(pv_gprm_of(title()->disc())->counter(b) == 1, 0))
+            return (int)0x80000044;
+        if (c != 0) {
+            if (v == 0)
+                return (int)0x80000044;
+            res = g % v;
+        } else {
             if (imm != 0)
-                return 0x80000044;
-        if (v == 0)
-            return 0x80000044;
-        res = g % v;
+                return (int)0x80000044;
+            if (v == 0)
+                return (int)0x80000044;
+            res = g % v;
+        }
         break;
     case 8:
-        if (pv_gprm_of(title()->disc())->counter(b) == 1)
-            return 0x80000044;
-        if (c == 0)
+        if (__builtin_expect(pv_gprm_of(title()->disc())->counter(b) == 1, 0))
+            return (int)0x80000044;
+        if (c != 0) {
+            if (v == 0)
+                return (int)0x80000044;
+            res = rng.next(v) + 1;
+        } else {
             if (imm != 0)
-                return 0x80000044;
-        if (v == 0)
-            return 0x80000044;
-        res = rng.next(v) + 1;
+                return (int)0x80000044;
+            if (v == 0)
+                return (int)0x80000044;
+            res = rng.next(v) + 1;
+        }
         break;
     case 9:
-        if (pv_gprm_of(title()->disc())->counter(b) == 1)
-            return 0x80000044;
+        if (__builtin_expect(pv_gprm_of(title()->disc())->counter(b) == 1, 0))
+            return (int)0x80000044;
         res = g & v;
         break;
     case 10:
-        if (pv_gprm_of(title()->disc())->counter(b) == 1)
-            return 0x80000044;
+        if (__builtin_expect(pv_gprm_of(title()->disc())->counter(b) == 1, 0))
+            return (int)0x80000044;
         res = g | v;
         break;
     case 11:
-        if (pv_gprm_of(title()->disc())->counter(b) == 1)
-            return 0x80000044;
+        if (__builtin_expect(pv_gprm_of(title()->disc())->counter(b) == 1, 0))
+            return (int)0x80000044;
         res = g ^ v;
         break;
     default:
-        return 0x80000044;
+        return (int)0x80000044;
     }
     if (res > 0xffff)
         res = 0xffff;

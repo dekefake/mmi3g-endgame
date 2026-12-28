@@ -1886,14 +1886,13 @@ they wait for a separate agent with a fresh approach.
   out-of-line `sp_proxy(sr_title *)`, so the C1 binds to `nv_sprm_proxy.cc`'s symbol (a `FUN_082622c0` `.set`
   fails the link: it is not in a unit). Its destructor is `throw()`: out of line (`.set` to 0x8266d00) in the
   proxy unit, inline (the two base vptr stores) in `CHli`. The command line counter is declared before the proxy.
-- Parked **Hard-parked.** Rounds h1, h2, h4, hp12. `park/nv_sprm_proxy_gprm_set.cc` (`FUN_08266240`, the GPRM set/arithmetic op switch): the original keeps
-  `r` (the last stack argument) in its stack slot and `g` in r13; ours gives `r` r14 and spills `g` to a frame
-  slot. The original branches on `c` and `imm` one at a time, where `c == 0 && imm != 0` if-converts (`movt`,
-  `negc`, `and`); the draft has nested `if`s. The `c == 0` load tests `imm == 0` first with the GPRM read in the
-  then-arm (549 to 540). Left: the original moves `c` to r8, `op` to r11 and `b` to r14 (ours `op` r8, `c` r10, `b`
-  r13) and has no frame. Ruled out: `const` and other parameter types, `int`/`unsigned` `g` and `v`, `w` itself
-  for the loaded value (no `v`), `c == 0 && imm != 0` as one condition (551).
-  hp12: `c == 0` expected false and the `g` launder dropped, 385 to 338 ld.py lines.
+- Parked `park/nv_sprm_proxy_gprm_set.cc` (`FUN_08266240`, the GPRM set/arithmetic op switch): 119 of 686 halfwords, 43 lines,
+  exact size. Cases in numeric order, `return` on every failure, the operation written in both arms of `if (c != 0)`,
+  the counter check expected false. Left: `b` and `g` swap r14/r13 (`g` 17 refs over 323 insns allocates just before `b`,
+  13 over 489; `int g` gives the right registers but loses the `mulu.w` and the plain `mov` for `set`), and the
+  `imm` test of case 2 lacks its own load of 0x80000044, which postreload deletes because r0 still holds it from the
+  `c` test. Ruled out for case 2: nested, `||`, `else if`, expects, dead arms, shared labels at the end, in the middle
+  or in `default` (a shared label for `c` brings this load back and loses the one before it).
 - `nv_sprm_proxy_gprm.cc` (0x82667a0..0x8266840): the proxy's GPRM read and title register read, through the
   owner base at +4.
 - The typeinfo names give the IFO table classes: `CVtsi_Mat`, `CVts_Ptt_Srpt`, `CVts_Pgcit`, `CVtsm_Pgci_Ut` and
