@@ -60,3 +60,32 @@ void edb_im_set_update_state_2(gn_edbim_state *state, gn_uint16 update_state)
     if (state != NULL)
         state->update_state = update_state;
 }
+
+gn_error gn_edb_im_configure(gn_edb_cfg *cfg, gn_edbim_state *state)
+{
+    gn_char *path;
+
+    if (state == NULL || cfg == NULL)
+        return IMERR(GNERR_BADARG);
+    if (cfg->path_set == 1) {
+        path = cfg->path;
+        if (path != NULL && path[0] != '\0' && gn_strlen(path) > MAX_DIR_LEN)
+            return IMERR(GNERR_BADARG);
+        state->path[0] = '\0';
+        if (path != NULL)
+            gn_strcpy(state->path, path);
+    }
+    if (cfg->no_backup_set == 1)
+        state->no_backup = cfg->no_backup;
+    if (cfg->backup_path_set == 1) {
+        gn_char *backup = cfg->backup_path;
+
+        if (backup != NULL && backup[0] != '\0' && gn_strlen(backup) > MAX_DIR_LEN)
+            return IMERR(GNERR_BADARG);
+        state->backup_path[0] = '\0';
+        if (backup != NULL)
+            gn_strcpy(state->backup_path, backup);
+
+    }
+    return 0;
+}

@@ -5,6 +5,8 @@
 #define LIST_KEY(info) (((info)->id & 0xffff) << 24)
 #define LIST_KEY_MASK 0xff000000
 
+extern const gn_char str_GENRES_DEFAULT_DEVICE[] __asm__("s_081fad0c");
+
 gn_error list_element_alloc(gn_list_element **element, gn_uint32 size)
 {
     gn_list_element *p = _gnmem_malloc(size);
@@ -587,4 +589,488 @@ gn_error popularity_store(gn_list *list, gn_list_element *element, gn_char **dat
     *(gn_uint16 *)(p + 8) = gnencode_endian16(element->extra.range[0], 1);
     *(gn_uint16 *)(p + 10) = gnencode_endian16(element->extra.range[1], 1);
     return error;
+}
+
+gn_error map_from_xml(gn_map *map, xml_element *element)
+{
+    gn_error error;
+    gn_map_info *info;
+    gn_lsdb_hdr hdr = {0};
+    gn_uint32 genre;
+    gn_uint32 i;
+    gn_uint32 j;
+    gn_uint32 n;
+    gn_uint32 total;
+    gn_uint32 id;
+    int token;
+    xml_element *sub;
+    xml_element *child;
+    const gn_char *str;
+
+    if (map == NULL || element == NULL)
+        return LISTERR(GNERR_BADARG);
+    info = map->info;
+    error = list_db_open(info->db, 0);
+    if (error)
+        return error;
+    gn_lsdb_delete_records(info->db->lsdb, 1, LIST_KEY(info), LIST_KEY_MASK);
+    total = uXMLGetSubElementCount(element);
+    for (i = 0; i < total && error == 0; i++) {
+        sub = uXMLGetSubElement(element, i);
+        if (sub == NULL)
+            continue;
+        str = uXMLGetName(sub);
+        if (str == NULL)
+            continue;
+        token = list_xml_token(str, 0);
+        if (token == 0)
+            continue;
+        switch (token) {
+        case LIST_XML_REVISION:
+        case LIST_XML_REV:
+            hdr.level = gn_atou32(GetXMLSubTagData(sub, gn_list_xml_enum_mapping[LIST_XML_LEVEL]));
+            str = GetXMLSubTagData(sub, gn_list_xml_enum_mapping[LIST_XML_TAG]);
+            if (str != NULL)
+                gn_strncpy(hdr.tag, str, sizeof(hdr.tag) - 1);
+            break;
+        case LIST_XML_ITEM:
+            id = gn_atou32(GetXMLTagAttrValue(sub, 0));
+            if (id == 0)
+                break;
+            n = uXMLGetSubElementCount(sub);
+            for (j = 0; j < n && error == 0; j++) {
+                child = uXMLGetSubElement(sub, j);
+                if (child == NULL)
+                    continue;
+                str = uXMLGetName(child);
+                if (str == NULL)
+                    continue;
+                if (gn_stricmp(str, gn_list_xml_enum_mapping[LIST_XML_GENRE_ID]) == 0) {
+                    genre = 0;
+                    genre = gn_atou32(uXMLGetData(child));
+                    genre = gnencode_endian32(genre, 1);
+                    if (genre != 0) {
+                        gn_uint32 key = LIST_KEY(info) | id;
+
+                        error = gn_lsdb_add_update_record(info->db->lsdb, 1, key, &genre, sizeof(genre));
+                        if (error)
+                            break;
+                        hdr.count++;
+                    }
+                }
+            }
+            break;
+        case LIST_XML_FORMAT_VERSION:
+        case LIST_XML_LANGUAGE_ID:
+            break;
+        }
+    }
+    if (error == 0)
+        error = gn_lsdb_set_hdr(info->db->lsdb, 1, LIST_KEY(info), &hdr);
+    list_db_close(info->db, 0);
+    return error;
+}
+
+gn_error map_from_unique_children(gn_map *map, gn_list *list)
+{
+    gn_error error = 0;
+    gn_map_info *info;
+    gn_uint16 count;
+    gn_lsdb_iterator *iterator = NULL;
+    gn_list_element *element = NULL;
+    gn_uint32 id;
+    gn_uint32 *children;
+    gn_list_element *child;
+    gn_uint32 total = 0;
+
+    if (map == NULL || list == NULL)
+        return GNERR_BADARG;
+    info = map->info;
+    error = list_db_open(info->db, 0);
+    if (error)
+        return error;
+    error = gn_list_create_element_iterator(list, &iterator);
+    if (error) {
+        list_db_close(info->db, 0);
+        return error;
+    }
+    error = gn_list_iterate_next_element(list, iterator, &element);
+    if (error) {
+        gn_list_destroy_element_iterator(list, iterator);
+        list_db_close(info->db, 0);
+        return error;
+    }
+    gn_lsdb_delete_records(info->db->lsdb, 1, LIST_KEY(info), LIST_KEY_MASK);
+    while (error == 0) {
+        gn_list_element_get_id(element, &id);
+        gn_list_element_get_children_internal(element, &count, &children);
+        id = gnencode_endian32(id, 1);
+        if (count != 0) {
+            gn_uint32 left = count;
+
+            while (left > 0) {
+                gn_uint32 child_id;
+
+                child = NULL;
+                child_id = children[left - 1];
+                gn_list_get_element_by_id(list, child_id, &child);
+                if (child == NULL) {
+                    gn_uint32 key = LIST_KEY(info) | child_id;
+
+                    error = gn_lsdb_add_update_record(info->db->lsdb, 1, key, &id, sizeof(id));
+                    if (error)
+                        break;
+                    total++;
+                } else {
+                    gn_list_free_element(list, child);
+                    child = NULL;
+                }
+                left--;
+            }
+        }
+        gn_list_free_element(list, element);
+        element = NULL;
+        error = gn_list_iterate_next_element(list, iterator, &element);
+        if (error) {
+            error = 0;
+            break;
+        }
+    }
+    if (error == 0) {
+        gn_lsdb_hdr hdr = {0};
+
+        hdr.count = total;
+        hdr.language = list->language;
+        hdr.level = list->level;
+        if (list->tag != NULL)
+            gn_strncpy(hdr.tag, list->tag, sizeof(hdr.tag));
+        error = gn_lsdb_set_hdr(info->db->lsdb, 1, LIST_KEY(info), &hdr);
+    }
+    gn_list_destroy_element_iterator(list, iterator);
+    list_db_close(info->db, 0);
+    return error;
+}
+
+gn_error map_from_children(gn_map *map, gn_list *list)
+{
+    gn_error error = 0;
+    gn_map_info *info;
+    gn_uint16 count;
+    gn_lsdb_iterator *iterator = NULL;
+    gn_list_element *element = NULL;
+    gn_uint32 id;
+    gn_uint32 *children;
+    gn_uint16 i;
+    gn_uint32 total = 0;
+
+    if (map == NULL || list == NULL)
+        return LISTERR(GNERR_BADARG);
+    info = map->info;
+    error = list_db_open(info->db, 0);
+    if (error)
+        return error;
+    error = gn_list_create_element_iterator(list, &iterator);
+    if (error) {
+        list_db_close(info->db, 0);
+        return error;
+    }
+    error = gn_list_iterate_next_element(list, iterator, &element);
+    if (error) {
+        gn_list_destroy_element_iterator(list, iterator);
+        list_db_close(info->db, 0);
+        return error;
+    }
+    gn_lsdb_delete_records(info->db->lsdb, 1, LIST_KEY(info), LIST_KEY_MASK);
+    while (error == 0) {
+        gn_list_element_get_id(element, &id);
+        gn_list_element_get_children_internal(element, &count, &children);
+        id = gnencode_endian32(id, 1);
+        for (i = 0; i < count; i++) {
+            gn_uint32 key = LIST_KEY(info) | *children;
+
+            error = gn_lsdb_add_update_record(info->db->lsdb, 1, key, &id, sizeof(id));
+            if (error)
+                break;
+            children++;
+            total++;
+        }
+        gn_list_free_element(list, element);
+        element = NULL;
+        error = gn_list_iterate_next_element(list, iterator, &element);
+        if (error) {
+            error = 0;
+            break;
+        }
+    }
+    if (error == 0) {
+        gn_lsdb_hdr hdr = {0};
+
+        hdr.count = total;
+        hdr.language = list->language;
+        hdr.level = list->level;
+        if (list->tag != NULL)
+            gn_strncpy(hdr.tag, list->tag, sizeof(hdr.tag));
+        error = gn_lsdb_set_hdr(info->db->lsdb, 1, LIST_KEY(info), &hdr);
+    }
+    gn_list_destroy_element_iterator(list, iterator);
+    list_db_close(info->db, 0);
+    return error;
+}
+
+gn_error list_create(gn_list **list)
+{
+    *list = _gnmem_malloc(sizeof(**list));
+    if (*list == NULL)
+        return LISTERR(GNERR_NOMEM);
+    gnmem_memset(*list, 0, sizeof(**list));
+    return 0;
+}
+
+void list_destroy(gn_list *list)
+{
+    gn_list_element *element = list != NULL ? list->elements : NULL;
+    gn_list_element *next;
+
+    if (list->name != NULL)
+        _gnmem_free(list->name);
+    if (list->tag != NULL)
+        _gnmem_free(list->tag);
+    if (element == NULL) {
+        if (list != NULL)
+            _gnmem_free(list);
+        return;
+    }
+    next = element->next;
+    for (;;) {
+        list->info->ops->free(list, element);
+        if (next == NULL)
+            break;
+        element = next;
+        next = element->next;
+    }
+    _gnmem_free(list);
+}
+
+gn_error map_create(gn_map **map)
+{
+    *map = _gnmem_malloc(sizeof(**map));
+    if (*map == NULL)
+        return LISTERR(GNERR_NOMEM);
+    gnmem_memset(*map, 0, sizeof(**map));
+    return 0;
+}
+
+void map_destroy(gn_map *map)
+{
+    _gnmem_free(map);
+}
+
+gn_list_info *gn_get_list_info(gn_uint32 id)
+{
+    gn_list_info *info = list_infos;
+
+    while (info->id != 0) {
+        if ((info->id & 0xffff) == (id & 0xffff))
+            return info;
+        info++;
+    }
+    return NULL;
+}
+
+gn_map_info *gn_get_map_info(gn_uint32 id)
+{
+    gn_map_info *info = map_infos;
+
+    while (info->id != 0) {
+        if ((info->id & 0xffff) == (id & 0xffff))
+            return info;
+        info++;
+    }
+    return NULL;
+}
+
+gn_error gn_process_list_xml(gn_list_info *info, xml_tag *tag)
+{
+    gn_error error;
+    gn_list *list = NULL;
+    gn_map_info *map_info;
+
+    error = list_create(&list);
+    if (error)
+        return error;
+    list->info = info;
+    list->id = info->id;
+    if (info->ops != NULL) {
+        error = list_from_xml(tag, list);
+        if (error)
+            goto done;
+        error = list_db_open(info->db, 0);
+        if (error)
+            goto done;
+        list_delete(info);
+        error = list_store(info, list);
+    }
+    if (error == 0 && info->map_id != 0) {
+        map_info = gn_get_map_info(info->map_id);
+        if (map_info != NULL) {
+            gn_map map = {0};
+
+            map.info = map_info;
+            map.id = info->map_id;
+            if (map_info->ops->from_xml != NULL)
+                error = map_info->ops->from_xml(&map, tag);
+            else if (map_info->ops->from_list != NULL)
+                error = map_info->ops->from_list(&map, list);
+        }
+    }
+    list_db_close(info->db, 0);
+done:
+    list_destroy(list);
+    return error;
+}
+
+gn_list_info *gn_get_list_info_by_name(const gn_char *name)
+{
+    gn_list_info *info = list_infos;
+
+    if (gn_strcmp(name, "GENRES-DEFAULT-JP-DEVICE") == 0)
+        name = str_GENRES_DEFAULT_DEVICE;
+    else if (gn_strcmp(name, "GENRES-JP-DEMO") == 0)
+        name = "GENRES-DEFAULT-DEMO";
+    while (info->id != 0) {
+        if (gn_stricmp(name, info->name) == 0)
+            return info;
+        info++;
+    }
+    return NULL;
+}
+
+void gn_set_list_db_name(const gn_char *name)
+{
+    if (list_infos[0].db->name != NULL) {
+        _gnmem_free(list_infos[0].db->name);
+        list_infos[0].db->name = NULL;
+    }
+    list_infos[0].db->name = gn_strdup(name);
+}
+
+gn_error list_from_xml(xml_tag *tag, gn_list *list)
+{
+    gn_error error = 0;
+    gn_list_element *element = NULL;
+    gn_uint32 total;
+    gn_list_element *last = NULL;
+    int related = 0;
+    int token;
+    gn_uint32 i;
+    gn_uint32 n;
+    gn_uint32 count;
+    const gn_char *name;
+    xml_tag *sub;
+
+    count = GetXMLTagAttrCount(tag);
+    for (i = 0; i < count; i++) {
+        name = GetXMLTagAttrName(tag, i);
+        if (name != NULL && *name != '\0') {
+            token = list_xml_token(name, 0);
+            if (token != 0) {
+                switch (token) {
+                case LIST_XML_NAME:
+                    list->name = gn_strdup(GetXMLTagAttrValue(tag, i));
+                    break;
+                case LIST_XML_LANG:
+                    list->language = gn_atou32(GetXMLTagAttrValue(tag, i));
+                    break;
+                }
+            }
+        }
+    }
+    total = GetXMLSubTagCount(tag);
+    for (n = 0; n < total && error == 0; n++) {
+        sub = GetXMLSubTag(tag, n);
+        if (sub != NULL) {
+            name = GetXMLTagName(sub);
+            if (name != NULL) {
+                token = list_xml_token(name, 0);
+                if (token != 0) {
+                    switch (token) {
+                    case LIST_XML_REVISION:
+                    case LIST_XML_REV:
+                        list->level = gn_atou32(GetXMLSubTagData(sub, gn_list_xml_enum_mapping[LIST_XML_LEVEL]));
+                        list->tag = gn_strdup(GetXMLSubTagData(sub, gn_list_xml_enum_mapping[LIST_XML_TAG]));
+                        break;
+                    case LIST_XML_FORMAT_VERSION:
+                        list->format_version = gn_atou32(GetXMLTagData(sub));
+                        break;
+                    case LIST_XML_LANGUAGE_ID:
+                        list->language = gn_atou32(GetXMLTagData(sub));
+                        break;
+                    case LIST_XML_ITEM:
+                        error = list_element_from_xml(list, sub, &element);
+                        if (error == 0) {
+                            if (last == NULL)
+                                list->elements = element;
+                            else
+                                last->next = element;
+                            last = element;
+                            list->count++;
+                            if (last->child_count != 0 || last->parent_count != 0)
+                                related = 1;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if (error == 0 && related == 1) {
+        for (element = list->elements; element != NULL; element = element->next) {
+            if (element->child_count != 0) {
+                gn_uint32 left;
+
+                for (left = element->child_count; left > 0; left--)
+                    list_add_parent(list, element->children[left - 1], element->id);
+            }
+
+        }
+    }
+    return error;
+}
+
+gn_error list_store(gn_list_info *info, gn_list *list)
+{
+    gn_error error = 0;
+    gn_list_element *element;
+    gn_char *data = NULL;
+    gn_uint32 size = 0;
+
+    if (list->elements == NULL)
+        return 0;
+    for (element = list->elements; element != NULL && error == 0; element = element->next) {
+        error = list->info->ops->pack(list, element, &data, &size);
+        if (error == 0) {
+            gn_uint32 key = LIST_KEY(list) | element->id;
+
+            error = gn_lsdb_add_update_record(info->db->lsdb, 0, key, data, size);
+            _gnmem_free(data);
+            data = NULL;
+            size = 0;
+        }
+    }
+    if (error == 0) {
+        gn_lsdb_hdr hdr = {0};
+
+        hdr.count = list->count;
+        hdr.language = list->language;
+        hdr.level = list->level;
+        if (list->tag != NULL)
+            gn_strncpy(hdr.tag, list->tag, sizeof(hdr.tag));
+        error = gn_lsdb_set_hdr(info->db->lsdb, 0, LIST_KEY(info), &hdr);
+    }
+    return error;
+}
+
+void list_delete(gn_list_info *info)
+{
+    gn_lsdb_delete_records(info->db->lsdb, 0, LIST_KEY(info), LIST_KEY_MASK);
 }

@@ -179,9 +179,6 @@ gn_error cachex_create(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle)
             return error;
     }
     return 0;
-    if (error)
-        return error;
-    return 0;
 }
 
 gn_error cachex_destroy(gn_edb *cache)

@@ -7,24 +7,55 @@
 #define HEADER_SIZE 0x1f0
 #define COMPARE_BLOCK 1024
 
-gn_error edbim_delete_file(const gn_char *path)
+gn_error gn_edb_im_load_revision_level(gn_revision_level *level, gn_edbim_state *state)
 {
-    gn_error error = 0;
+    gn_univ_header header = {0};
+    gn_char *path;
+    gn_error error;
 
-    if (path == NULL)
+    if (level == NULL || state == NULL)
         return IMERR(GNERR_BADARG);
-    if (_gnfs_exists(path) == 1) {
-        if (_gnfs_get_attr(path) != 3) {
-            error = _gnfs_set_attr(path, 3);
+    path = gn_edb_im_get_file_path(0x814, state);
+    if (path != NULL && _gnfs_exists(path) == 1) {
+        error = gn_edb_im_load_univ_header(path, &header);
+        if (error == 0)
+            level->revision = header.revision;
+    }
+    path = gn_edb_im_get_file_path(0x914, state);
+    if (path != NULL) {
+        if (_gnfs_exists(path) == 1) {
+            error = gn_edb_im_load_univ_header(path, &header);
             if (error)
                 return error;
         }
-        error = _gnfs_delete(path);
+        level->package_count = header.package_count;
+        if (header.package_count)
+            gnmem_memcpy(level->packages, header.packages, header.package_count * sizeof(gn_uint16));
     }
-    return error;
+    return 0;
 }
 
-gn_char *gn_edb_im_get_file_path(int type, gn_edbim_state *state)
+void gn_edbim_set_filedb_handle(gn_edbim_state *state, int type, int handle)
+{
+    gn_edbim_group *group;
+    gn_edbim_file *file;
+
+    if (state == NULL)
+        return;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                if (file->flags & GN_EDBIM_INDEX)
+                    file->db = (db_t)handle;
+                else
+                    file->fd = handle;
+                break;
+            }
+        }
+    }
+}
+
+db_t gn_edbim_get_db_handle(gn_edbim_state *state, int type)
 {
     gn_edbim_group *group;
     gn_edbim_file *file;
@@ -34,144 +65,128 @@ gn_char *gn_edb_im_get_file_path(int type, gn_edbim_state *state)
     for (group = state->groups; group != NULL && group->id != 0; group++) {
         for (file = group->files; file != NULL && file->type != 0; file++) {
             if (file->type == type) {
-                edbim_path_buf[0] = '\0';
-                gn_strcpy(edbim_path_buf, state->path);
-                gn_strcat(edbim_path_buf, file->name);
-                return edbim_path_buf;
+                if (file->flags & GN_EDBIM_INDEX)
+                    return file->db;
+                return NULL;
             }
         }
     }
     return NULL;
 }
 
-gn_error gn_edb_im_load_univ_header(const gn_char *path, gn_univ_header *header)
+gn_handle gn_edbim_get_file_handle(gn_edbim_state *state, int type)
 {
-    gn_handle fd;
-    gn_error error;
+    gn_edbim_group *group;
+    gn_edbim_file *file;
 
-    if (path == NULL || header == NULL)
-        return IMERR(GNERR_BADARG);
-    fd = _gnfs_open(path, 1);
-    if (fd == GN_INVALID_FD)
-        return gnfs_get_error();
-    error = gn_edb_im_load_univ_header_fd(fd, header);
-    _gnfs_close(fd);
-    return error;
-}
-
-gn_error gn_edb_im_load_univ_header_fd(gn_handle fd, gn_univ_header *header)
-{
-    int n;
-
-    if (fd == GN_INVALID_FD || header == NULL)
-        return IMERR(GNERR_BADARG);
-    if (_gnfs_seek(fd, 0, 0) == -1)
-        return gnfs_get_error();
-    n = _gnfs_read(fd, header, HEADER_SIZE);
-    if (n == -1)
-        return gnfs_get_error();
-    if (n != HEADER_SIZE)
-        return IMERR(0x20b);
-    return 0;
-}
-
-gn_error gn_edb_im_load_index_univ_header(const gn_char *path, gn_univ_header *header)
-{
-    gn_error error = 0;
-    db_t db = NULL;
-
-    if (path == NULL || header == NULL)
-        return IMERR(GNERR_BADARG);
-    error = db_open(&db, path, 1);
-    if (error)
-        return error;
-    error = gn_edb_im_load_index_univ_header_db(db, header);
-    if (db != NULL)
-        db_close(db);
-    return error;
-}
-
-gn_error gn_edb_im_load_index_univ_header_db(db_t db, gn_univ_header *header)
-{
-    gn_error error = 0;
-    gn_uint32 size = 0;
-    void *data = NULL;
-
-    if (db == NULL || header == NULL)
-        return IMERR(GNERR_BADARG);
-    error = db_get_userdata(db, &data, &size);
-    if (error == 0) {
-        if (size != HEADER_SIZE)
-            error = IMERR(0x20b);
-        else
-            gnmem_memcpy(header, data, HEADER_SIZE);
+    if (state == NULL)
+        return GN_INVALID_FD;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                if ((file->flags & GN_EDBIM_DATA) || (group->mode & 8))
+                    return file->fd;
+                return GN_INVALID_FD;
+            }
+        }
     }
-    if (data != NULL)
-        _gnmem_free(data);
-    return error;
+    return GN_INVALID_FD;
 }
 
-gn_error gn_edb_im_store_univ_header(const gn_char *path, gn_univ_header *header)
+int gn_edbim_set_create_call(gn_edbim_state *state, int type, gn_edbim_create_fn create)
 {
-    gn_handle fd;
-    int attr;
-    gn_error error;
+    gn_edbim_group *group;
+    gn_edbim_file *file;
 
-    if (path == NULL || header == NULL)
-        return IMERR(GNERR_BADARG);
-    attr = _gnfs_get_attr(path);
-    error = _gnfs_set_attr(path, 3);
-    if (error)
-        return IMERR(GNERR_FAILED);
-    fd = _gnfs_open(path, 4);
-    if (fd == GN_INVALID_FD)
-        return gnfs_get_error();
-    error = gn_edb_im_store_univ_header_fd(fd, header);
-    _gnfs_close(fd);
-    _gnfs_set_attr(path, attr);
-    return error;
-}
-
-gn_error gn_edb_im_store_univ_header_fd(gn_handle fd, gn_univ_header *header)
-{
-    if (fd == GN_INVALID_FD || header == NULL)
-        return IMERR(GNERR_BADARG);
-    _gnfs_seek(fd, 0, 0);
-    if (_gnfs_write(fd, header, HEADER_SIZE) != HEADER_SIZE)
-        return IMERR(GNERR_FAILED);
-    _gnfs_commit(fd);
+    if (state == NULL)
+        return -1;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                file->create = create;
+                break;
+            }
+        }
+    }
     return 0;
 }
 
-gn_error gn_edb_im_store_index_univ_header(const gn_char *path, gn_univ_header *header)
+int gn_edbim_set_open_call(gn_edbim_state *state, int type, gn_edbim_open_fn open)
 {
-    gn_error error = 0;
-    db_t db = NULL;
-    int attr;
+    gn_edbim_group *group;
+    gn_edbim_file *file;
 
-    if (path == NULL || header == NULL)
-        return IMERR(GNERR_BADARG);
-    attr = _gnfs_get_attr(path);
-    error = _gnfs_set_attr(path, 3);
-    if (error)
-        return IMERR(GNERR_FAILED);
-    error = db_open(&db, path, 3);
-    if (error == 0)
-        error = gn_edb_im_store_index_univ_header_db(db, header);
-    if (db != NULL)
-        db_close(db);
-    _gnfs_set_attr(path, attr);
-    return error;
+    if (state == NULL)
+        return -1;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                file->open = open;
+                break;
+            }
+        }
+    }
+    return 0;
 }
 
-gn_error gn_edb_im_store_index_univ_header_db(db_t db, gn_univ_header *header)
+gn_error edb_im_get_db_handles(gn_edb *edb, db_t *dvd_db, gn_handle *dvd_fd)
 {
-    gn_error error;
-
-    if (db == NULL || header == NULL)
+    if (edb == NULL || dvd_db == NULL || dvd_fd == NULL)
         return IMERR(GNERR_BADARG);
-    error = db_set_userdata(db, header, HEADER_SIZE);
-    if (error == 0)
-        error = db_commit(db);
+    if (edb->dvd_db == NULL)
+        return IMERR(0x208);
+    if (edb->dvd_fd == 0)
+        return IMERR(0x208);
+    *dvd_db = edb->dvd_db;
+    *dvd_fd = edb->dvd_fd;
+    return 0;
+
+}
+
+gn_error edb_im_get_cantadb_upd_handle(void)
+{
+    return IMERR(GNERR_NOTFOUND);
+}
+
+gn_error gn_edb_im_update_wrapup(gn_edbim_state *state)
+{
+    if (state == NULL)
+        return IMERR(GNERR_BADARG);
+    if (state->update_state != 10) {
+        if (state->update_state != 9)
+            edbim_update_attributes(state, 1);
+        return IMERR(9);
+    }
+    edbim_update_attributes(state, 3);
+    state->update_state = 0;
+    return edbim_process_files(state, 1);
+}
+
+gn_error edbim_update_attributes(gn_edbim_state *state, gn_uint16 what)
+{
+    gn_error error = 0;
+    gn_edbim_group *group;
+    gn_edbim_file *file;
+
+    if (state == NULL)
+        return -1;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            gn_char *path;
+
+            if (file->flags & GN_EDBIM_UPDATE) {
+                edbim_path_buf[0] = '\0';
+                gn_strcpy(edbim_path_buf, state->path);
+                gn_strcat(edbim_path_buf, file->name);
+                path = edbim_path_buf;
+                if (_gnfs_exists(path)) {
+                    if ((file->flags & GN_EDBIM_INDEX) && (file->flags & GN_EDBIM_HEADER) && (what & 2))
+                        error = reset_index_crc(path);
+                    if (what & 1)
+                        _gnfs_set_attr(path, 1);
+                }
+            }
+        }
+    }
     return error;
 }

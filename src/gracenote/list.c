@@ -10,6 +10,240 @@
 extern const gn_char str_d[];
 extern const gn_char str_LIST[] __asm__("s_081fac18");
 
+gn_error gn_lists_query_availability(int unused)
+{
+    if (!lists_initialized)
+        return LISTERR(GNERR_NOTREADY);
+    return LISTERR(GNERR_BUSY);
+}
+
+gn_error gn_lists_initialize(int unused, gn_list_cfg *cfg, int flags)
+{
+    gn_error error;
+    gn_list_cfg *copy;
+    gn_list_db *db;
+    gn_list_info *info = list_infos;
+    gn_map_info *map = map_infos;
+    gn_char name[260];
+
+    if (lists_initialized)
+        return LISTERR(GNERR_BUSY);
+    copy = _gnmem_malloc(sizeof(*copy));
+    if (copy == NULL) {
+        gn_lists_shutdown(0);
+        return LISTERR(GNERR_NOMEM);
+    }
+    gnmem_memset(copy, 0, sizeof(*copy));
+    if (cfg != NULL) {
+        if (cfg->path_set) {
+            copy->path_set = cfg->path_set;
+            gnmem_memcpy(copy->path, cfg->path, sizeof(copy->path));
+        }
+        if (cfg->backup_path_set) {
+            copy->backup_path_set = cfg->backup_path_set;
+            gnmem_memcpy(copy->backup_path, cfg->backup_path, sizeof(copy->backup_path));
+        }
+        if (cfg->no_backup_set) {
+            copy->no_backup_set = cfg->no_backup_set;
+            copy->no_backup = cfg->no_backup;
+        }
+        if (cfg->prefix_set) {
+            copy->prefix_set = cfg->prefix_set;
+            copy->prefix = cfg->prefix;
+        }
+        if (cfg->region_set) {
+            copy->region_set = cfg->region_set;
+            copy->region = cfg->region;
+        }
+    }
+    db = _gnmem_malloc(sizeof(*db));
+    if (db == NULL) {
+        gn_lists_shutdown(0);
+        return LISTERR(GNERR_NOMEM);
+    }
+    gnmem_memset(db, 0, sizeof(*db));
+    name[0] = '\0';
+    error = list_db_make_name(name, sizeof(name), copy);
+    if (error) {
+        _gnmem_free(db);
+        _gnmem_free(copy);
+        return error;
+    }
+    db->name = gn_strdup(name);
+    db->cfg = copy;
+    while (info->id != 0) {
+        info->db = db;
+        info++;
+    }
+    info = list_infos;
+    while (map->id != 0) {
+        map->db = db;
+        map++;
+    }
+    error = list_db_open(info->db, 1);
+    if (ERROR_CODE(error) == GNERR_NOFILE)
+        error = 0;
+    if (error)
+        error = LISTERR(ERROR_CODE(error));
+    lists_initialized = 1;
+    return error;
+}
+
+gn_error gn_lists_shutdown(int unused)
+{
+    gn_error error = 0;
+    gn_list_info *info = list_infos;
+    gn_map_info *map = map_infos;
+
+    if (info == NULL)
+        return 0;
+    if (info->db == NULL)
+        return error;
+    {
+        if (info->db->users != 0) {
+            info->db->users = 1;
+            list_db_close(info->db, 1);
+        }
+        if (info->db->cfg != NULL) {
+            _gnmem_free(info->db->cfg);
+            info->db->cfg = NULL;
+        }
+        if (info->db->name != NULL) {
+            _gnmem_free(info->db->name);
+            info->db->name = NULL;
+        }
+        _gnmem_free(info->db);
+        info->db = NULL;
+        while (info->id != 0) {
+            info->db = NULL;
+            info++;
+        }
+        while (map->id != 0) {
+            map->db = NULL;
+            map++;
+        }
+        lists_initialized = 0;
+    }
+    return error;
+}
+
+gn_error gn_list_available(gn_uint32 id, gn_bool *available)
+{
+    gn_error error;
+    gn_list_info *info;
+    gn_lsdb_hdr hdr = {0};
+
+    if (available == NULL)
+        return LISTERR(GNERR_BADARG);
+    *available = 0;
+    info = gn_get_list_info(id);
+    if (info == NULL)
+        return LISTERR(GNERR_NOTFOUND);
+    error = list_db_open(info->db, 1);
+    if (ERROR_CODE(error) == GNERR_NOFILE) {
+        list_db_close(info->db, 1);
+        return 0;
+    }
+    if (error == 0) {
+        error = gn_lsdb_get_hdr(info->db->lsdb, 0, LIST_KEY(info), &hdr);
+        if (error == 0 && hdr.count != 0)
+            *available = 1;
+        list_db_close(info->db, 1);
+    }
+    return error;
+}
+
+gn_error gn_list_info_select(gn_uint32 id, gn_list_info *info)
+{
+    if (info == NULL)
+        return LISTERR(GNERR_BADARG);
+    if (info->id == id)
+        return 0;
+    if (((info->id & 0xffff) == (id & 0xffff) || (id & 0xffff) == 0xffff)
+        && ((info->id & id & 0xff0000) != 0 || (id & 0xff0000) == 0))
+        return 0;
+    return LISTERR(GNERR_NOTFOUND);
+}
+
+gn_error gn_list_info_available(gn_list_info *info, gn_bool *available)
+{
+    gn_error error;
+    gn_lsdb_hdr hdr = {0};
+
+    if (info == NULL || available == NULL)
+        return LISTERR(GNERR_BADARG);
+    *available = 0;
+    error = list_db_open(info->db, 1);
+    if (ERROR_CODE(error) == GNERR_NOFILE) {
+        list_db_close(info->db, 1);
+        return 0;
+    }
+    if (error == 0) {
+        error = gn_lsdb_get_hdr(info->db->lsdb, 0, LIST_KEY(info), &hdr);
+        if (error == 0 && hdr.count != 0)
+            *available = 1;
+        if (ERROR_CODE(error) == GNERR_NOTFOUND) {
+            if (info->map_only && info->map_id != 0)
+                gn_map_available(info->map_id, available);
+            error = 0;
+        }
+        list_db_close(info->db, 1);
+    }
+    return error;
+}
+
+gn_error gn_lists_available(gn_uint32 id, gn_bool *available)
+{
+    gn_list_info *info;
+
+    if (available == NULL)
+        return LISTERR(GNERR_BADARG);
+    if (!lists_initialized)
+        return LISTERR(GNERR_NOTREADY);
+    info = list_infos;
+    while (info->id != 0) {
+        if (gn_list_info_select(id, info) == 0) {
+            gn_error error = gn_list_info_available(info, available);
+
+            if (error)
+                return error;
+            if (!*available)
+                break;
+        }
+        info++;
+    }
+    return 0;
+}
+
+gn_error gn_list_info_get_rev_info(gn_list_info *info, gn_list_rev_info *rev)
+{
+    gn_error error;
+    gn_lsdb_hdr hdr = {0};
+
+    if (info == NULL || rev == NULL)
+        return LISTERR(GNERR_BADARG);
+    gnmem_memset(rev, 0, sizeof(rev));
+    error = list_db_open(info->db, 1);
+    if (ERROR_CODE(error) == GNERR_NOFILE) {
+        list_db_close(info->db, 1);
+        return 0;
+    }
+    if (error)
+        return error;
+    {
+        error = gn_lsdb_get_hdr(info->db->lsdb, 0, LIST_KEY(info), &hdr);
+        if (error == 0) {
+            rev->language = hdr.language;
+            rev->level = hdr.level;
+            gn_strcpy(rev->tag, hdr.tag);
+        } else if (info->map_only && info->map_id != 0) {
+            error = gn_map_get_rev_info(info->map_id, rev);
+        }
+        list_db_close(info->db, 1);
+    }
+    return error;
+}
+
 gn_error gn_list_info_add_online_request(gn_list_info *info, xml_tag *request, gn_uint32 *key, gn_bool update)
 {
     gn_char key_str[64] = "";
