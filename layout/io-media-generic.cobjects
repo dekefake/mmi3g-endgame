@@ -66,24 +66,9 @@
 0806a120 src/io-media-generic/rawfile_writer.c .rodata=0808b848 .data=0808fe24 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806b400 src/mme-becker/fildes_open.c .rodata=0808bba8 -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin
 0806b680 src/mme-becker/fildes_streamer.c -qnx -O2 -fno-function-cse -fno-delayed-branch
-0806b940 src/io-media/cdda_toc.c
-0806bd00 src/io-media/cdda_open.c
-0806c160 src/io-media/cdda_size.c
-0806c220 src/io-media/cdda_read.c
-0806c7a0 src/io-media/cdda_read_cd.c
-0806c940 src/io-media/cdda_streamer_read.c
-0806cc60 src/io-media/cdda_seek.c
-0806cfe0 src/io-media/cdda_track_dur.c
-0806d040 src/io-media/cdda_streamer_option.c
-0806d240 src/io-media/http_recv.c
-0806d2e0 src/io-media/http_parse_url.c
-0806d480 src/io-media/http_ring.c
-0806d680 src/io-media/http_streamer_open.c
-0806ddc0 src/io-media/http_streamer_peek.c
-0806dfe0 src/io-media/http_streamer_io.c
-0806e200 src/io-media/tmpfile_streamer.c
-0806e780 src/io-media/tmpfile_io.c
-0806ea40 src/io-media/tmpfile_write.c
+0806b940 src/io-media/cdda_streamer.c .rodata=0808bc28 .data=0808ff3c
+0806d240 src/io-media/http_streamer.c .rodata=0808c260 .data=0808ffa8
+0806e200 src/io-media/tmpfile_streamer.c .rodata=0808c4a8 .data=08090000
 0806ece0 src/mme-becker/reader_ops.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806ed60 src/mme-becker/reader_ops2.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806eec0 src/mme-becker/reader_seek.c -qnx -O2 -fno-function-cse -fno-delayed-branch

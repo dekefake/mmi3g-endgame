@@ -196,24 +196,9 @@
 0808a020 src/io-media/wms_poller.c
 0808a3e0 src/io-media-nvidia/fd_streamer.c
 0808a7c0 src/io-media-nvidia/fd_write.c
-0808a920 src/io-media/cdda_toc.c
-0808ace0 src/io-media/cdda_open.c
-0808b140 src/io-media/cdda_size.c
-0808b200 src/io-media/cdda_read.c
-0808b780 src/io-media/cdda_read_cd.c
-0808b920 src/io-media/cdda_streamer_read.c
-0808bc40 src/io-media/cdda_seek.c
-0808bfc0 src/io-media/cdda_track_dur.c
-0808c020 src/io-media/cdda_streamer_option.c
-0808c220 src/io-media/http_recv.c
-0808c2c0 src/io-media/http_parse_url.c
-0808c460 src/io-media/http_ring.c
-0808c660 src/io-media/http_streamer_open.c
-0808cda0 src/io-media/http_streamer_peek.c
-0808cfc0 src/io-media/http_streamer_io.c
-0808d1e0 src/io-media/tmpfile_streamer.c
-0808d760 src/io-media/tmpfile_io.c
-0808da20 src/io-media/tmpfile_write.c
+0808a920 src/io-media/cdda_streamer.c .rodata=082a2f08 .data=082c48e8
+0808c220 src/io-media/http_streamer.c .rodata=082a3540 .data=082c4954
+0808d1e0 src/io-media/tmpfile_streamer.c .rodata=082a3788 .data=082c49ac
 0808dcc0 src/io-media-nvidia/chan_notify.c
 0808dea0 src/io-media-nvidia/streamreader_filter.c
 0808e460 src/io-media-nvidia/stream_reader_next_buffer.c
