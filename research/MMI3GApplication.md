@@ -3317,12 +3317,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `CG2DRenderer::render` (`0931aa40`, draft `CG2DRenderer_render.cc`): 16 of 140 lines, only the order of the last call:
   the firmware loads its last stack argument ahead of the stack adjustment. Ruled out: other types for it, locals,
   single flags.
-- `0931e3c8` (`CGGRRectangleInstance::drawShadow`): the firmware keeps the address of the image rectangle and the image in registers (frame 56), ours recomputes the address, keeps a zero in a register and spills the image (frame 60). Ruled out: const reference corners, named origins, one image rectangle for all blocks, no gcse, the cse follow/skip flags.
-  Writing out `radius * 2`, `strip.setHeight/setWidth`, one `int zero` for both corners and the loop start, and `const
-  CScreenRect &edge = strip;` inside each loop body gives the firmware's addresses; only the allocation is left (corner
-  rectangle `r10` ahead of the radius `r11`).
-  Down to 20 lines (12 without registers) with `int zero = 0;` and helpers for the corners. Left: the priority of the second strip's address. Draft
-  `out/best/0931e3c8.cc`.
 
 ## MOST modules (0x9392000-0x93a4800, `nav/mmi_most_*`)
 
