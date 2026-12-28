@@ -2,6 +2,8 @@
 #include "CGTelStartupHandler.h"
 #include "CHBTrace.h"
 
+#pragma interface
+
 extern const char sourceFile[] __asm__("s_0950efc8");
 extern const char msgPhoneNotOn[] __asm__("s_0950f028");
 extern const CHBTraceInfo traceConstructor __asm__("d_09cdb688");
