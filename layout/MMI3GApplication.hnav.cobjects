@@ -6120,6 +6120,7 @@ split src/MMI3GApplication/nav/CSISAdaptor.cc
 split src/MMI3GApplication/nav/CSISAdaptor_static.cc
 split src/MMI3GApplication/nav/dbmPositionChunks.cc
 split src/MMI3GApplication/nav/dbmStartChunks.cc
+split src/MMI3GApplication/nav/dbmLocationTableLoading.cc
 split src/MMI3GApplication/nav/dbmTableLoading.cc
 split src/MMI3GApplication/nav/CDatabaseClient.cc
 split src/MMI3GApplication/nav/dbmFileNames.cc

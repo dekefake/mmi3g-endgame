@@ -16481,3 +16481,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   shared `return 0` behind the whole `if`/`else` as its only successor, and cfg cleanup moves a block without a fall-through predecessor down to its successor. Write it without its own `return`
   and let the outer `else` return (`CGNavDevRTGetChildsCommand::processMessage`).
 - **`movt; and; tst` where the firmware branches twice for `a > 0 && b`**: `b` is a `bool`, not an `int`. With an `int` GCC evaluates both sides and combines them.
+- **The reload registers rotate from one call on, and that call's address is in `r0` in the firmware**: calls with a used result take their address in `r0`, void calls in `r1`. `r0` at two call sites of one
+  function means each loads its own address; ours shares one register that gcse made and spills it. A flag or pointer set to a constant ahead of an earlier join and tested before the first
+  call (`const char *file = 0; ...; if (!file) file = getNextFile(&directory);`) keeps gcse from sharing and leaves no code (`loadLocationTables`, 14 to 0). An inline helper for the loop's only call
+  shows first whether the sharing is the cause: the other differences vanish with it.
