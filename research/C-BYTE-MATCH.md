@@ -15774,3 +15774,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   and the store it holds, and the load still reaches the delay slot (`combineManeuvers`).
 - **A load or move one place too early inside a block, after a store it does not depend on**: `__asm__("");` between the two statements ends the scheduler's
   group there and adds no code (`CNavDeviceRouteGuidanceCtrl::updateTurnList`, after 150 source forms had not moved it).
+- **The original tests a flag again after a loop although it is known there**: jump bypassing proves the value over the loop's back edge. `__asm__("" : "+r"(flag));` as the last
+  statement of the loop body hides it on that edge only, so the entry guard is still bypassed. The asm raises the flag's use count; name the register it
+  displaced as an input of the same asm (`"r"(&count)`, twice if needed) to restore the order (`CWayFlagReader::append`, 3 to 0).

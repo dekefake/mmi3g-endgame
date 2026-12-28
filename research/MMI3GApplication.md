@@ -4334,8 +4334,6 @@ The centre locals go ahead of `isActive` and are `double`. Also ruled out: a sec
   ours keeps the first (gcse hoists it because the trace branch uses it too). Settled: `size = 0` after the read error, `isBuffered = 1` before
   the test of reader and count, a size helper that loads next, end and start first and then does `last = end; if (next) if (end > next) last =
   next;`. Ruled out: 5 getters for the count with 13 uses, 14 forms of the buffer test, the filling in inline members.
-- `08226c30` (`CWayFlagReader::append`): 3; the original tests `isNew` again after the name loop, ours knows that it is 1 (loops that clear `isNew`, conditions, helpers and seven flag sets, 7,500 forms, do not change that). A second flag `bool isFound = 0` set in front of `if (isNew)` gives the shared zero and the kept test (`isFound = 1; break;` in both loops, `if (isFound) return;` behind them), and `isNew = 0` belongs outside the `!isHidden` test. Ruled out: loop forms, `isNew` cleared in the loops, returns in place of the flag, all types, single flags.
-  Ruled out: types and copies of the flag, `-fno-gcse`, `-fno-thread-jumps`, an inline append.
 - `0822fec0` (delete tours): 97 lines; the firmware keeps the target name (`@(3188) + 4`) in r11 and loads the trace function per call.
 - `08239474` (`applyTrouble`): 6 lines (+2) with `-fno-rerun-cse-after-loop` as the only cse flag: the entry test of the second branch loop
   compares `isFailed` (0) instead of its index. Shape: first loop `if ((branches.m_branches + i)->m_type == 7) { short value =
