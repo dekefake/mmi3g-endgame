@@ -2429,7 +2429,7 @@ as a `const char x[]` before the table, in `.rodata` order (the reverse of the e
 names wherever the first half reused the literal (conf's `"enabled"`).
 
 Start every new binary this way: no firmware-derived asm is checked in; `tools/fwasm.sh <firmware file> <name>
-<link.txt> <outdir>` generates it at build time (copy `src/mme-becker/build.sh` or `src/PSSBSSProcess/build.sh`).
+<link.txt> <outdir>` generates it at build time (copy `src/mme-becker/build.py` or `src/PSSBSSProcess/build.sh`).
 It runs `asmtree.py gen --incbin` on the firmware file with `layout/<name>.bodies`, then `tools/asmsrc.py split
 <gendir> <bodies> layout/<name>.link <outdir>/asm`, which writes one `.S` per function, named like the function (instruction
 words with the disassembly as comment, literal pool words naming the `FUN_`/`d_`/`s_` they point at), plus

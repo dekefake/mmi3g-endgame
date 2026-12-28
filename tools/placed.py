@@ -65,7 +65,7 @@ def place(a):
              ([entry] if " " in entry else open(entry).read().splitlines())]
     everything = os.path.join(folder, "objects.txt")
     write(everything, lines)
-    tool("cplace.py", a.link, everything, folder)
+    tool("cplace.py", *(["--real", a.real] if a.real else []), a.link, everything, folder)
     placed, placement, extern, members = [], [], [], []
     for name, obj, *_ in map(str.split, lines):
         for p in words(os.path.join(folder, name + ".place")):
@@ -121,6 +121,7 @@ def main():
         sub.set_defaults(run=step)
         if step is place:
             sub.add_argument("--library", action="append", default=[], help="@<name in the link description>=<file>")
+            sub.add_argument("--real", help="names the libraries define, left to the final link")
             sub.add_argument("objects_or_lists", nargs="*")
     args = parser.parse_args()
     args.run(args)
