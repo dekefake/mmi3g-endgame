@@ -18,6 +18,7 @@ private:
 class CHBTimer {
 public:
     CHBTimer(CHBEventHandler *owner);
+    void stop() __asm__("FUN_08094a38");
 
 private:
     int m_0[4];
@@ -51,6 +52,7 @@ private:
 class CTelephonyFSM : public CHBEventHandler, public CTelephonyFSMTriggers {
 public:
     CTelephonyFSM(CTelephonyFSMContext *context);
+    void resetInitial(int state) __asm__("FUN_09221b08");
     void processEvent(const CHBTimerEvent &event) __asm__("FUN_092284fc");
     void onTimerNoLockStateTimeout() __asm__("FUN_09225980");
     void onTimerNoDeviceHardwareStatusTimeout() __asm__("FUN_09225854");

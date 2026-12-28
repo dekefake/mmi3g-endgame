@@ -5,6 +5,15 @@
 #include "CGMapName.h"
 #include "CGMapNameTiles.h"
 
+struct SGMapTileRequest {
+    int m_level;
+    unsigned long long m_tile;
+    int m_kind;
+    int m_16[11];
+    int m_isPending;
+    int m_priority;
+};
+
 struct SGMapNamingTile {
     enum { KindMap, KindPoi };
     int isTile(unsigned long long tile) const { return tile == m_id; }
@@ -40,6 +49,7 @@ public:
     enum { MaxTiles = 150, NotFound = 0xffff };
 
     void remove(unsigned index) __asm__("FUN_092a2b84");
+    bool append(const SGMapTileRequest &request) __asm__("FUN_092a2984");
     void allocateMarks(unsigned index, int type, unsigned first, unsigned last) __asm__("FUN_092a2d88");
     void clearMarks(unsigned index, int type) __asm__("FUN_092a2e94");
     void mark(unsigned index, unsigned element, int type, int isMarked) __asm__("FUN_092a2f38");
@@ -74,6 +84,12 @@ public:
             index = NotFound;
         return index;
     }
+    void removeTile(unsigned long long id) { remove(indexOf(id)); }
+    int kind(unsigned short index) const { return index < m_count ? m_tiles[index].m_kind : 4; }
+    int &pending(unsigned short index) { return m_count > index ? m_tiles[index].m_8 : m_tiles[MaxTiles - 1].m_8; }
+    int &removed(unsigned short index) { return m_count > index ? m_tiles[index].m_0 : m_tiles[MaxTiles - 1].m_0; }
+    int firstName(unsigned short index) const { return index < m_count ? m_tiles[index].m_firstName : 0; }
+    int nameCount(unsigned short index) const { return index < m_count ? m_tiles[index].m_nameCount : 0; }
     void limits(unsigned short index, unsigned short element, SGMapNameShapeLimits &limits) const { m_data[index].geometry()->limits(element, limits); }
     void describe(unsigned short index, unsigned short element, SGMapNameShapeInfo &info) const { m_data[index].geometry()->describe(element, info); }
     const unsigned &endName(unsigned short index) const { return m_tiles[index].m_endName; }
