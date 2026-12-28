@@ -16473,3 +16473,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   the two differences, but its store now ends its life behind the result (`nv_bits_get.cc`, 13 to 0 after 250,000 forms with the update first).
 - **A bound the firmware copies from another register (`mov r12,r6`) and ours loads twice or shares**: cse2 merges a constant gcse put back if its first load is in the same extended block. Set the
   bound in a local ahead of an earlier join (`int lo = -1024;` before the clip above); only constants that need a load are concerned.
+- **Two `tst`/`movt` pairs and an `and` where ours ORs the values and tests once** (`(p->left == 0) & (x == 0)`): GCC merges the two tests only if both sides have the
+  same type, so one of them is `unsigned` (`nv_gdc_frame_i8.cc`: `unsigned left, top;`, 220 to 0). Swapping the operands also stops the merge, but gives the loads the wrong order.
+- **Compare every jump target of the original with the draft before trying forms**: here the `memset` arm rejoined ahead of `dequant8`, not behind it, so the draft had a call in the
+  wrong arm and four rounds went into the registers of a function that did something else.
