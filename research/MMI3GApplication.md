@@ -3282,11 +3282,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   only. The file loop is a `for` with `getNextFile` twice, the name parser zeroes its results behind null checks (`clrt; movt`). The reload
   registers for the spilled callee address, that zero and the pass counter are `r0` in the original and `r1`, `r2`, `r2` in ours. Ruled out: loop
   forms, a per-file inline, types of the results, all flag sets.
-- `0929f1fc` (`CGMapNameArea::addPoints`, uses `mapviewer/CGMapNameArea.h`, flags of `CGMapNameArea.cc`): 111 lines left with registers ignored, one cause. The
-  original keeps `&triangleBuffer` in `r8` from the first use to the corners, across the bounds test; that moves `index` to `r9`, `lower` to `r11` and `upper`
-  to `r13` and leaves `points` in the frame. A reference local gives the shared pointer, but it has 3 references over 148 insns and ranks below `index` (6 over
-  91), so it gets no register; a diagnostic with more references puts `count`, `points` and `index` right. Ruled out: places and types of the reference, type of `index`,
-  the corner forms, copies of the display size.
 
   Down to 155 lines (51 without registers): loop condition `(triangle < limit) & (point < count)`, `unsigned index`. Left: `&triangleBuffer` in `r8` and
   `index` in `r9`. Draft `out/best/0929f1fc.cc`.

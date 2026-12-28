@@ -10158,6 +10158,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameIcon_collectNames.cc
 split src/MMI3GApplication/mapviewer/CGMapRedrawer.cc
 split src/MMI3GApplication/mapviewer/CGPriorityTable.cc
 split src/MMI3GApplication/mapviewer/CGMapNameArea_addElement.cc
+split src/MMI3GApplication/mapviewer/CGMapNameArea_addPoints.cc
 split src/MMI3GApplication/mapviewer/CGMapNameArea_update.cc
 split src/MMI3GApplication/mapviewer/CGMapNameLimits.cc
 split src/MMI3GApplication/mapviewer/CGMapNamingTileCollection_ctor.cc
