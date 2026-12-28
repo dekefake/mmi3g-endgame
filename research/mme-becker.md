@@ -146,10 +146,8 @@ In C in `src/gracenote/part2` (`db/` is the local database), next to `src/gnenco
   `gn_GCSP_generate_client_keys`, `gn_GCSP_load_keys`, `gn_GCSP_store_keys`, `gn_GCSP_convert_XML`,
   `gn_GCSP_load_validation`, `gn_GCSP_store_validation`, and the two statics of the key exchange (0814de60, 0814e320).
   The key tables in `.rodata` and `.data` stay with them.
-- Parked: `convert_toc_for_storage` (08154040, 416 bytes), only registers differ. The original keeps the byte count in r12
-  although count (r8) and offset (r9) are dead by then, so it is live from the start of the function there, and `size` is
-  spilled (frame 12 against 8). Ruled out: one or two encrypt sequences, `switch`, `goto`, the byte count initialised,
-  scaled in place or written out at each use, its type and declaration order, `error == 0` first, an early return, a loop around it.
+- The TOC storage object (08153fe0-081549e0) is `-gcc=nto2.95`: its leaves need no `-leaf=` there, and `convert_toc_for_storage` matches
+  only there (about 60,000 source variants on `-gcc=2.95` stayed one store off or worse). Try `nto2.95` on any object here that has `-leaf=` entries or a function where only registers differ.
 
 ## Libraries
 

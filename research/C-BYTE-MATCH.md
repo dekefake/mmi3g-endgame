@@ -16710,3 +16710,8 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
   deletes (`if (format != LPCM) { rate = 0; bits = 0; }` with both variables overwritten or unused afterwards), which leaves no instruction. The body must survive jump1 and cse: a lone `x = 0`
   or `x += 1` does not, two assignments, an `else` or a load does. Check with `-da`: the `Register N used ... in block M` lines of `.lreg` lose their `in block` from that point on
   (mme-becker `CVMG::BuildDiscInfo`, 96 to 6; about 1000 variants of the tail had not moved it).
+- **Only registers and spill slots differ, and a variable is live from the start of the function although the listing sets it late**: an uninitialised read in an `if` whose body is dead
+  (`if (data_size == 0) error = 0; return x;`). It leaves no instruction, but only with `-gcc=nto2.95`, which runs life analysis once: the test survives global-alloc as a reference and a
+  conflict and goes in the pass after reload. The branch (`-gcc=2.95`) repeats the analysis after combine and drops both, and no source form was found that gives it there: check the compiler on the
+  neighbours before trying shapes (`convert_toc_for_storage`, 64 to 0). An empty asm that reads the variable shows where the read has to be.
+- **Allocation order**: compare floor_log2(refs) * refs / length from `.lreg`. One shared `goto done` for a repeated `return kind;` takes references from `kind` although the listing stays the same.

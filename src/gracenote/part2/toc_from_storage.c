@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=nto2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
 #include "toc_storage.h"
 
 gn_uint32_t convert_toc_from_gap_storage(gn_uint16_t *storage, gn_uint32_t *toc)

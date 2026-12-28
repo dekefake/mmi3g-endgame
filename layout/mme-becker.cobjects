@@ -490,14 +490,13 @@
 08146d80 src/gracenote/part2/gnencode_base64.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gnencode_base64_decode_size,FUN_08146f80,gnencode_base64_encode_size
 08147220 src/gracenote/part2/gnencode_endian.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gnencode_endian16_at,gnencode_endian32_at
 08152980 src/gracenote/part2/gn_random.c .rodata=081fc660 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_random_unlock_random_seed,_uint32_to_be_array,_be_array_to_uint32
-08154520 src/gracenote/part2/toc_from_storage.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=convert_toc_from_gap_storage,gap_storage_size,offset_storage_size
-081546c0 src/gracenote/part2/toc_text.c .rodata=081fc6c0 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=read_toc_stdin
+08154520 src/gracenote/part2/toc_from_storage.c -gcc=nto2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+081546c0 src/gracenote/part2/toc_text.c .rodata=081fc6c0 -gcc=nto2.95 -qnx -O -fno-delayed-branch -fno-function-cse
 081549e0 src/gracenote/part2/zip.c .rodata=081fc6d8 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
 0815eda0 src/gracenote/part2/gn_compress.c .rodata=081fc88c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
 08161400 src/gracenote/part2/gnmltc_error.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gnmltc_map_miniltc_error
 08163520 src/gracenote/part2/hash_data.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
-08153fe0 src/gracenote/part2/toc_gap_check.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=is_gap_storage_okay
-081541e0 src/gracenote/part2/toc_to_storage.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+08153fe0 src/gracenote/part2/toc_to_storage.c -gcc=nto2.95 -qnx -O -fno-delayed-branch -fno-function-cse
 0815dc20 src/gracenote/part2/gncomm_http.c .rodata=081fc7f0 .data=08229ea4 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gncomm_HTTP_cancel,gncomm_HTTP_is_cancelled,gncomm_HTTP_get_status
 0814f3e0 src/gracenote/part2/gn_lsdb.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gnls_db_xformkey
 0814fda0 src/gracenote/part2/gn_odu.c .data=08229d84 .rodata=081fc518 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_odu_query_availability,gn_odu_shutdown
