@@ -3062,10 +3062,6 @@ Parked functions, each complete in logic; the differences are what is left after
 
   references, pointers, loop forms, an expanded reset and `const` on parameters and locals ruled out).
 
-- `08c8f704` (`CGAtlasGetSurfaceContainersInAreaTask::deliver`): 4 lines left.
-- Parked: `08c9a640` (`CGGdbMostRouteProvider`: r11 and r12 swapped with separate key words; retry with the `m_words` array of `SGRouteKey`).
-- Parked: `08c949d4` (`CGGdbController::close`: same instructions, the index and the database's address swap r9 and r10; index types,
-  references, pointers, loop forms and an expanded reset ruled out).
 - Parked in the Lit classes: `08c9fef4` (terrain header: the 64-bit size 4 is loaded at each use, ours once at the start; `if` nesting, `&&` chains, inline readers ruled out).
 
 - Parked in the junction view: `080bf12c` (`CGMapSymbolicJVStyleDB::getTransformation`: everything but the lookup in the old value
@@ -3276,26 +3272,6 @@ Parked functions, each complete in logic; the number is the differing lines.
 
   gives it).
 - Device scanner: `08ddbe98` (`checkForConflict`, 56: the firmware loads the list access function anew after the loop), `08ddc308` (`sendConfiguration`, 17: counter and text pointer swap `r10`/`r11`).
-
-- Parked: `080bf854` (`CGMapSymbolicJVStyleDB::updateCache`: the store of 0 to `m_178` goes before the one to `m_ec`, ours after it, which
-  also moves the next address load). Found: single exit with nested `if`s, `08d1db38` takes `&m_ec` as a third argument, and the zero in a
-  register of its own needs `unsigned short &type = m_ec; type = 0;` before `m_178 = 0`. Ruled out: all orders of the zero stores,
-  volatile, bit-field, `memset`, struct and chained assignments, `do while (0)`.
-  Second round (draft `out/drafts/080bf854_updateCache.cc` of the t3/mmi-opus5 worktree, written fresh, 4 lines left). The store order of the firmware
-  appears when `m_178 = 0` comes first in the source and a label lies between it and the clear of `m_ec` (a one-pass `for` around either store); then
-  cse does not reuse the int zero, but `add r10,r6` comes a slot late and the later `m_viewport = 0` loses `r8` (7 lines). Ruled out: an inline
-  wrapper of the lookup that clears its output, a short local for the zero, 126 combinations of loops, references and orders.
-  Third round: the scheduler sees the two stores as dependent, so `m_178 = 0` does come first in the source, and cse must not turn the 16-bit
-  zero into the low half of the known 32-bit one. A dead `if`/`else` on a variable that is set to 0 again after it gives the exact order
-  with `m_ec = 0`, but the zero is then set twice, its range doubles and r8 and r9 swap. Ruled out: 16-bit locals before `m_178 = 0`,
-  stores through inline helpers by value, by reference (a stack slot) and with a null check.
-  Closest shape since: a dead `if`/`else` on a variable used further down (`size`) between the two stores, and one `int zero` for all 32-bit stores. The
-  16-bit zero then has its own register, but `add r10,r6` is a slot late and the second `m_viewport = 0` loads a zero of its own (7 lines). With `zero`
-  there too, its range is 120 insns, 112 or less would keep r8. Not enough: 12 cheaper conditions, ternaries.
-
-  Fourth round (draft `out/s/uc.cc` of the t3/mmi-opus10 worktree, 4 lines): in sched2 `add r10,r6` and the `m_178` store tie at priority 22; ours
-  orders them through an output dependence on the `m_ec` store that the firmware does not have. Ruled out: an empty asm or `while (0)` at every place,
-  the place of the reference with subsets of the literals and orders (513), repeating any assignment within 12 lines (586), 78 flag variants.
 
 - Parked in the route classes: `08c933c8` (`onRouteChanged`: one stack slot, the tile cache reference in the removal case is at 72, ours
   at 116; numbers of empty trace objects ruled out).

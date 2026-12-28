@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
-/* asmtree-syms: memset=0x0804b7cc __sdivsi3_i4=0x08048e3c __udivsi3_i4=0x08048e3c */
+/* asmtree-syms: memset=0x0804b7cc __sdivsi3_i4=0x08048e3c */
 #include "navSignPosts.h"
 
 struct SLoggerHooks {
