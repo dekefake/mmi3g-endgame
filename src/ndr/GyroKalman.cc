@@ -90,37 +90,6 @@ static inline bool isModeOne()
     return false;
 }
 
-void GyroKalman::ToLocal(long lat, long lon, float *x, float *y)
-{
-    Project(lat * 0.017453292f * 1e-05f, lon * 0.017453292f * 1e-05f, x, y);
-}
-
-void GyroKalman::ResetBias()
-{
-    mBiasKalman.Reset();
-    mBiasReset = 1;
-}
-
-void GyroKalman::ResetAll(int mode)
-{
-    mWCalib.Init();
-    Reinit(mode);
-    ResetBias();
-}
-
-int GyroKalman::HeadingDeg()
-{
-    int d;
-
-    if (UseGps())
-        d = 90 - (int)(mHeading * 57.295776f);
-    else
-        d = 90 - mHeadingDeg;
-    if (d < 0)
-        d += 360;
-    return d;
-}
-
 CAccum CAccum::Add(const float *d)
 {
     mLo += *d;
@@ -130,6 +99,14 @@ CAccum CAccum::Add(const float *d)
         mLo = 0.0f;
     }
     return *this;
+}
+
+inline int CISGyroBiasKalman::IsValid()
+{
+    int r = 0;
+    if (mValid != 0 && mTemp >= mTmin && mTemp <= mTmax)
+        r = 1;
+    return r;
 }
 
 void GyroKalman::Project(float lat, float lon, float *x, float *y)
@@ -155,6 +132,11 @@ int CGpsCheck::HeightOk()
             r = 1;
     }
     return r;
+}
+
+inline float CSenPhalanx::GetSpeed()
+{
+    return mSpeed;
 }
 
 void GyroKalman::CheckPolarity()

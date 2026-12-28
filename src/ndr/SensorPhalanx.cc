@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
-/* asmtree-syms: _ZTV14CSensorPhalanx=0x080940a8 _ZN14CSensorPhalanxD2Ev=0x0806f518 _ZN14CSensorPhalanxD1Ev=0x0806f53c _ZN14CSensorPhalanxD0Ev=0x0806f560 _ZN9CGpsCheckD1Ev=0x08079284 _ZTV7CSenLog=0x08094128 _ZN7CSenLogC1Ev=0x0806f500 _ZN7CSenGpsC1Ev=0x0807bae8 _ZN13CCalibDecoderC1EPvm=0x0806f33c _ZN13CCalibDecoderD1Ev=0x08070490 _ZN13CCalibEncoderC1EPvm=0x0806f2ac _ZN13CCalibEncoderD1Ev=0x08070764 _ZN8CSenNameC1Ev=0x08071d48 _ZN14CSensorPhalanxC2Ev=0x08071dbc _ZN9CGpsCheckC1EP12CWheelSensor=0x080791c0 _ZN12CWheelSensorC1Ev=0x0807ae3c _ZN9CWheelPolC1Ev=0x0807a9b8 _ZN9WheelDataC1Ev=0x0807a4ec _ZN6CStillC1Ev=0x0807a44c _ZN10GyroKalmanC1Ev=0x080744e0 */
+/* asmtree-syms: _ZTV14CSensorPhalanx=0x080940a8 _ZN14CSensorPhalanxD2Ev=0x0806f518 _ZN14CSensorPhalanxD1Ev=0x0806f53c _ZN14CSensorPhalanxD0Ev=0x0806f560 _ZN9CGpsCheckD1Ev=0x08079284 _ZTV7CSenLog=0x08094128 _ZN7CSenLogC1Ev=0x0806f500 _ZN7CSenGpsC1Ev=0x0807bae8 _ZN13CCalibDecoderC1EPvm=0x0806f33c _ZN13CCalibDecoderD1Ev=0x08070490 _ZN13CCalibEncoderC1EPvm=0x0806f2ac _ZN13CCalibEncoderD1Ev=0x08070764 _ZN8CSenNameC1Ev=0x08071d48 _ZN14CSensorPhalanxC2Ev=0x08071dbc _ZN9CGpsCheckC1EP12CWheelSensor=0x080791c0 _ZN12CWheelSensorC1Ev=0x0807ae3c _ZN9CWheelPolC1Ev=0x0807a9b8 _ZN9WheelDataC1Ev=0x0807a4ec _ZN6CStillC1Ev=0x0807a44c _ZN10GyroKalmanC1Ev=0x080744e0 _ZN13CIFFDataBlockC2Ev=0x08079ecc _ZN13CIFFDataBlockD2Ev=0x0807a03c _ZTV11CIFFEncoder=0x08094144 _ZN11CIFFEncoderC2EPvm=0x0806f1ac _ZN11CIFFEncoderD2Ev=0x0806f240 _ZN11CIFFEncoderD1Ev=0x0806f260 _ZN11CIFFEncoderD0Ev=0x0806f280 _ZTV11CIFFDecoder=0x08094164 _ZN11CIFFDecoderC2EPvm=0x0806f200 _ZN11CIFFDecoderD2Ev=0x0806f2d0 _ZN11CIFFDecoderD1Ev=0x0806f2f0 _ZN11CIFFDecoderD0Ev=0x0806f310 _ZTV13CCalibEncoder=0x08094134 _ZN13CCalibEncoderD0Ev=0x08070784 _ZTV13CCalibDecoder=0x08094154 _ZN13CCalibDecoderD0Ev=0x08070738 */
 #include "GpsCheck.h"
 #include <math.h>
 #include <stdarg.h>
@@ -108,6 +108,37 @@ struct GpsAge {
     long mc;
     long mSpeed;
 };
+
+CIFFEncoder::CIFFEncoder(void *buf, unsigned long size)
+{
+    CreateForCoding(buf, size);
+}
+
+int CIFFEncoder::Finish(void **buf, unsigned long *size, unsigned long *sum)
+{
+    return FinishCoding(buf, size, sum);
+}
+
+CIFFDecoder::CIFFDecoder(void *buf, unsigned long size)
+{
+    CreateForDecoding(buf, size);
+}
+
+inline CIFFEncoder::~CIFFEncoder()
+{
+}
+
+CCalibEncoder::CCalibEncoder(void *buf, unsigned long size) : CIFFEncoder(buf, size)
+{
+}
+
+inline CIFFDecoder::~CIFFDecoder()
+{
+}
+
+CCalibDecoder::CCalibDecoder(void *buf, unsigned long size) : CIFFDecoder(buf, size)
+{
+}
 
 static inline GpsAge *gpsAge(CGpsCheck *c)
 {
@@ -497,6 +528,37 @@ static inline int kWheelOk(GyroKalman *k)
 static inline CISGyroBiasKalman *biasK(GyroKalman *k)
 {
     return &k->mBiasKalman;
+}
+
+void GyroKalman::ToLocal(long lat, long lon, float *x, float *y)
+{
+    Project(lat * 0.017453292f * 1e-05f, lon * 0.017453292f * 1e-05f, x, y);
+}
+
+void GyroKalman::ResetBias()
+{
+    mBiasKalman.Reset();
+    mBiasReset = 1;
+}
+
+void GyroKalman::ResetAll(int mode)
+{
+    mWCalib.Init();
+    Reinit(mode);
+    ResetBias();
+}
+
+int GyroKalman::HeadingDeg()
+{
+    int d;
+
+    if (UseGps())
+        d = 90 - (int)(mHeading * 57.295776f);
+    else
+        d = 90 - mHeadingDeg;
+    if (d < 0)
+        d += 360;
+    return d;
 }
 
 void CSensorPhalanx::e14(int calib)
@@ -907,6 +969,14 @@ void CSensorPhalanx::LoadState()
     }
 }
 
+inline CCalibDecoder::~CCalibDecoder()
+{
+}
+
+inline CCalibEncoder::~CCalibEncoder()
+{
+}
+
 void CSensorPhalanx::Clear()
 {
     mCalib = 0;
@@ -1307,6 +1377,32 @@ const char *CSensorPhalanx::Milage(const char *arg, int n)
             mMilage2 = mMilage = n * 1000;
     }
     snprintf(mText, 80, "Milage=%.3fkm", mMilage / 1000.0f);
+    return mText;
+}
+
+const char *CSensorPhalanx::UcpMode(const char *arg, int n)
+{
+    if (arg != 0) {
+        mUcpMode = atoi(arg + 3);
+        if (mUcpMode < 0)
+            mUcpMode = 0;
+        else if (mUcpMode > 2)
+            mUcpMode = 2;
+    }
+    switch (mUcpMode) {
+    case 0:
+        snprintf(mText, 80, "Normal GPS usage");
+        break;
+    case 1:
+        snprintf(mText, 80, "Ignore GPS");
+        break;
+    case 2:
+        snprintf(mText, 80, "Ignore GPS but use if needed");
+        break;
+    default:
+        snprintf(mText, 80, "Illegal Value");
+        break;
+    }
     return mText;
 }
 
@@ -1891,9 +1987,4 @@ const char *CSensorPhalanx::Acline(const char *cmd, int n)
     if (strnIcmp("GPS", mSub, 3) == 0)
         return Mode(arg + 3, mNum);
     return Info(arg, n);
-}
-
-float CSensorPhalanx::GetSpeed()
-{
-    return mState.mSpeed;
 }

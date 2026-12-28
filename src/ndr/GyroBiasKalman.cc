@@ -5,11 +5,6 @@
 #include "GyroBiasKalman.h"
 #include "SenTrace.h"
 
-const char *CISGyroBiasKalman::Version()
-{
-    return "SEN 12.168.0";
-}
-
 CISGyroBiasKalman::CISGyroBiasKalman()
     : mBias(0.0f), mValid(0), mTemp(0), mTmin(0), mTmax(0), mT1(0.0f), mT2(0.0f), mT3(0.0f), mC0(0.0f), mC1(0.0f),
       mC2(0.0f), mC3(0.0f), mCount(0), mCt(0), mR0(0.0f), mR1(0.0f), mLast(0.0f), mLastTemp(0)
@@ -273,12 +268,4 @@ int CISGyroBiasKalman::Update(float bias)
     mLast = bias;
     mLastTemp = mTemp;
     return Check();
-}
-
-int CISGyroBiasKalman::IsValid()
-{
-    int r = 0;
-    if (mValid != 0 && mTemp >= mTmin && mTemp <= mTmax)
-        r = 1;
-    return r;
 }
