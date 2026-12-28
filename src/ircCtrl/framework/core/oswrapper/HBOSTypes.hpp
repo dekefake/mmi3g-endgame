@@ -21,6 +21,7 @@ typedef pid_t PID;
 typedef pthread_t TID;
 typedef Int32 ThreadPriority;
 typedef UInt16 ThreadContextID;
+typedef Int32 ErrorCode;
 typedef Int32 ProcessContextID;
 typedef UInt16 ComponentIndex;
 

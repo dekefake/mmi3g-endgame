@@ -1,3 +1,6 @@
+#include <stdio.h>
+#include <string.h>
+#include <sys/stat.h>
 #include "framework/core/oswrapper/HBSyslog.hpp"
 #include "framework/core/stream/CHBByteStream.hpp"
 #include "framework/core/stream/HBStreamable.hpp"
@@ -19,6 +22,58 @@ inline bool isDummy(CHBTraceScopeDef const& scopeDef)
 {
     return &scopeDef == &sgDummyScopeInstance;
 }
+}
+
+static FILE* openTextPersistenceFile(char const* const pFileName, CHBVersion const& requiredVersion)
+{
+    TRACE_SCOPE(framework_core_trace_CHBTraceScopeManager_persistence);
+    FILE* pRet = 0;
+    struct stat fileData;
+    if (stat(pFileName, &fileData) == 0)
+    {
+        bool success = false;
+        pRet = fopen(pFileName, "r");
+        if (pRet == 0)
+        {
+            localTraceServerScope.sendFormattedError(
+                "Unable to load text trace persistence: %s could not be opened", pFileName);
+        }
+        else
+        {
+            UInt32 flMajor = 0;
+            UInt32 flMinor = 0;
+            UInt32 flPatch = 0;
+            Int32 const scanned = fscanf(pRet, "HBTracePersistence %d.%d.%d\n", &flMajor, &flMinor, &flPatch);
+            if (scanned == 3)
+            {
+                CHBVersion const fileVersion(flMajor, flMinor, flPatch);
+                success = requiredVersion.isCompatible(fileVersion);
+                if (!success)
+                {
+                    localTraceServerScope.sendFormattedError(
+                        "Unable to load text trace persistence: '%s' requires version %d.%d.%d, but current version is %d.%d.%d.",
+                        pFileName, flMajor, flMinor, flPatch, requiredVersion.getMajor(), requiredVersion.getMinor(),
+                        requiredVersion.getPatch());
+                }
+            }
+            else
+            {
+                localTraceServerScope.sendFormattedError(
+                    "Unable to load text trace persistence: '%s' does not include version info.", pFileName);
+            }
+            if (!success)
+            {
+                fclose(pRet);
+                pRet = 0;
+            }
+        }
+    }
+    else
+    {
+        localTraceServerScope.sendFormattedError(
+            "Unable to load text trace persistence: '%s' does not exist", pFileName);
+    }
+    return pRet;
 }
 
 CHBTraceScopeManager& CHBTraceScopeManager::getInstance()
@@ -71,6 +126,67 @@ bool CHBTraceScopeManager::configureScope(UInt32 scopeID, UInt8 filter, UInt8 me
         scopeDef.setEventCode(eventCode);
     }
     return ret;
+}
+
+bool CHBTraceScopeManager::configureScopesByName(char const* const pName, UInt8 filter, UInt8 media, UInt8 eventCode)
+{
+    bool atLeastOneHit = false;
+    Int32 const numberOfScopeDefs = mScopeDefs.size();
+    for (Int32 i = 0; i < numberOfScopeDefs; ++i)
+    {
+        CHBTraceScopeDef& def = *mScopeDefs[i];
+        if (strcmp(def.getNamePtr(), pName) == 0)
+        {
+            def.setFilter(filter);
+            def.setMedia(media);
+            def.setEventCode(eventCode);
+            atLeastOneHit = true;
+        }
+    }
+    return atLeastOneHit;
+}
+
+bool CHBTraceScopeManager::loadTextPersistence(char const* const pFileName)
+{
+    TRACE_SCOPE(framework_core_trace_CHBTraceScopeManager_persistence);
+    bool success = false;
+    FILE* pFileHandle = openTextPersistenceFile(pFileName, sTextFormatVersion);
+    if (pFileHandle != 0)
+    {
+        char scopeName[400];
+        char scopeLineFormat[18];
+        char readBuffer[4096];
+        Int32 lineNumber = 1;
+        success = true;
+        setProcessSilent(false);
+        sprintf(scopeLineFormat, "%%%3ds %%2x %%2x %%2x", sizeof(scopeName) - 1);
+        while (fread(readBuffer, 1, sizeof(readBuffer), pFileHandle) > 0)
+        {
+            char* pCurrentLine = strtok(readBuffer, "\n");
+            while (pCurrentLine != 0)
+            {
+                UInt32 filterSetting = 0;
+                UInt32 mediaSetting = 0;
+                UInt32 eventCode = 0;
+                ++lineNumber;
+                Int32 const itemsFound =
+                    sscanf(pCurrentLine, scopeLineFormat, scopeName, &filterSetting, &mediaSetting, &eventCode);
+                if (itemsFound != 4)
+                {
+                    localTraceServerScope.sendFormattedWarning(
+                        "%s:%d: Skipping invalid text persistence line '%s'", pFileName, lineNumber, pCurrentLine);
+                }
+                else if (!configureScopesByName(scopeName, filterSetting, mediaSetting, eventCode))
+                {
+                    localTraceServerScope.sendFormattedWarning(
+                        "%s:%d: No scope matches '%s'", pFileName, lineNumber, scopeName);
+                }
+                pCurrentLine = strtok(0, "\n");
+            }
+        }
+        fclose(pFileHandle);
+    }
+    return success;
 }
 
 bool CHBTraceScopeManager::loadBinaryPersistence(IHBTracePersistence& persistence, char const* const pKey)

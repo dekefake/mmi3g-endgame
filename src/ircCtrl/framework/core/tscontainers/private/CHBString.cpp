@@ -102,6 +102,16 @@ void CHBString::const_iterator::incrementSteps(char** str, Int32 steps) const
     }
 }
 
+CHBString::CHBString(UInt32 capacity)
+    : mStrObj(&nullData)
+{
+    if (capacity != 0)
+    {
+        HB_CAPACITY_CHECK("ctor", capacity)
+        addReference(true, capacity);
+    }
+}
+
 CHBString::CHBString(CHBString const& str)
     : mStrObj(str.mStrObj)
 {
@@ -122,6 +132,59 @@ CHBString::CHBString(char const* str)
 CHBString::~CHBString()
 {
     removeReference();
+}
+
+CHBString& CHBString::replaceArg(CHBString const& arg)
+{
+    const_iterator const iteratorEnd = getEnd();
+    const_iterator iterator = getStart();
+    const_iterator iteratorLowestArg = iteratorEnd;
+    WChar lowestArg = '9' + 1;
+    for (; iterator != iteratorEnd; ++iterator)
+    {
+        if (strncmp(iterator.mChar, "%", 1) == 0)
+        {
+            const_iterator next = iterator;
+            ++next;
+            WChar const nextChar = *next;
+            if (nextChar >= '0' && nextChar < lowestArg)
+            {
+                lowestArg = nextChar;
+                iteratorLowestArg = iterator;
+            }
+        }
+    }
+    if (iteratorLowestArg != iteratorEnd)
+    {
+        replace(iteratorLowestArg, 2, arg);
+    }
+    return *this;
+}
+
+CHBString& CHBString::replace(const_iterator& pos, UInt32 len, CHBString const& str)
+{
+    UInt32 loop = 0;
+    char const* strData = pos.mChar;
+    UInt32 const steps = pos.mChar - mStrObj->charArray;
+    while (loop < len && *strData != 0)
+    {
+        strData += UTF8LookUpTable[static_cast<UInt8>(*strData)];
+        ++loop;
+    }
+    UInt32 const bytes = strData - pos.mChar;
+    UInt32 const capacity = mStrObj->capacity;
+    HB_CAPACITY_CHECK("replace", capacity)
+    StringData* const oldStrObj = static_cast<StringData*>(operator new(capacity + sizeof(StringData)));
+    memcpy(oldStrObj, mStrObj, capacity + sizeof(StringData));
+    addReference(true, mStrObj->size - bytes + str.mStrObj->size);
+    memcpy(mStrObj->charArray + steps, str.mStrObj->charArray, str.mStrObj->size);
+    memcpy(mStrObj->charArray + steps + str.mStrObj->size, oldStrObj->charArray + steps + bytes,
+        oldStrObj->size - steps - bytes + 1);
+    mStrObj->size = oldStrObj->size - bytes + str.mStrObj->size;
+    mStrObj->length = oldStrObj->length - loop + str.mStrObj->length;
+    pos = const_iterator(mStrObj->charArray + steps);
+    operator delete(oldStrObj);
+    return *this;
 }
 
 static inline bool isWhiteSpace(char const& c)

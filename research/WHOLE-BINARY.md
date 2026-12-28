@@ -2570,10 +2570,12 @@ units call or `.dynsym` exports (with their size), and the unit's `.ident` bytes
 object's ISA: gas 2.16.1 without `--isa` guesses per object and the merge misses SH3E; showScreen assembles every
 object `--isa=sh3e`.
 
-An executable with `.symtab` and debug info whose objects were built with `-ffunction-sections` can go to source file by
-file (`ircCtrl`): `layout/<name>.units` lists the objects in link order with their section starts, `tools/symunit.py` writes
-each object's assembly from GCC's output plus the functions and literals the source lacks, and ld links with
-`--gc-sections` as the original did. `tools/elftail.py` appends the non-loaded sections.
+An executable with `.symtab` and debug info whose objects were built with `-ffunction-sections` links from GCC's output with
+`--gc-sections` as the original did (`ircCtrl`). The string constants of removed functions stay in `.rodata`: write those
+functions from the debug info (names, parameters, locals, emission order) around their strings. `tools/dedup_linkonce.py`
+drops repeated `.gnu.linkonce` sections, `tools/funcorder.py` moves functions whose place depended on removed callers, and
+the `.dynsym` names from last to first as `.global` lines in the first object give that table's order. `tools/elftail.py`
+appends the non-loaded sections.
 
 ### From the asm-first link to a normal one
 

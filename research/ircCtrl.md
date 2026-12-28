@@ -13,15 +13,18 @@ of `CHBTraceScopeManager.cpp`'s unnamed namespace in `.debug_info` (`_258E388B_F
 
 - One object per original `.cpp`, `-ffunction-sections`, linked with `--gc-sections` (ld 2.16.1, `-z now -z nocombreloc`):
   `crt1 crti crtbegin <objects> libsocket.so.2 pure.o libecpp-ne.so.4 <libgcc> libc.so.2 slog.o crtend crtn`.
-  `layout/ircCtrl.units` lists the objects in link order (that of `.debug_info`) with their section starts.
+  `src/ircCtrl/objects.txt` lists the sources in link order (that of `.debug_info`).
 - Not in the list: 13 objects of which the link kept nothing (`CGIrcControlJob.cpp`, `dev-ircQNX.cpp`, `HBTimerQNX.cpp`, ...).
   They only show in `.symtab`, `.dynsym` (names without a relocation) and the debug info.
 - `.rodata` is one section per object, so the literals of functions the link removed are still there.
 - crt objects as HDDSpinDown (QNX 6.3.2), libgcc and `pure.cc` as ndr, slog 1.17.
 - libsocket's link-time copy had no `_DYNAMIC` in its table and does not import `fwrite` or `MsgSendv`.
-- `tools/symunit.py` merges GCC's output for a source with the functions and literals it lacks, placed by firmware
-  address; its output line says what is still from the firmware. It fails nothing by itself: read its `... is not in the
-  executable` messages.
+- `src/ircCtrl/dynamic_names.txt` has the `.dynsym` names from last to first; the first object declares them, which gives
+  the order and the names only removed code used.
+- `src/ircCtrl/function_order.txt` moves functions GCC emits in another place because removed callers are not in the
+  sources (`tools/funcorder.py`; 10 of the 53 units).
+- ld 2.16.1 with `--gc-sections` fails ("unresolvable relocation") when a second copy of a `.gnu.linkonce` section calls an
+  import; `tools/dedup_linkonce.py` drops the later copies before assembling.
 - Harman's objects come from the GCC 3.4.4 with the 4-byte `bool` (`$GCC_3_4_4_SJLJ`, `-fno-exceptions`) at `-Os
   -finline-limit=47`; unit-at-a-time then gives the original function order.
 - `-fno-zero-initialized-in-bss`: `gi32VerboseLevel` and other zero pointers with an initializer are in `.data`.
@@ -47,14 +50,18 @@ names, parameters and sizes of these, no code. Written by guess:
 - `IHBTraceChannel::mIsConnected` and the constants `noThreadContextID` and `noComponentIndex` (names).
 - `CHBTraceScopeManager::loadBinaryPersistence` tests `data.size() == 0` together with a second condition that is always
   true there; `!mSettingsArePersistent` is one of several that give the same code.
-
-57 literals of other removed functions (in 12 objects) are not in the sources; `tools/symunit.py` takes them from the
-firmware file.
+- `HBTimer::destroyTimer`, and the functions that own the literals nothing else uses, for example `cyclicBoundsCheckThread`, `CHBString::replace`,
+  `CHBTraceScopeManager::loadTextPersistence`, `CHBThread`'s constructor and `CHBTraceHelper::initialize`: names and locals
+  are the debug info's, bodies are written around the literals. `CHBThread::wakeup`, `CHBTraceHelper::executeCmd` and
+  `sendCallbackList` have other parameters or another name than the original.
+- `gi32ExitCode` and `gbKeepRunning` (names) are not in `IrcUtil.cpp`'s `.data`; the object that had them is gone, so
+  they are only declared.
 
 ## Non-loaded sections
 
 `.comment`, `.debug_*`, `.ident`, `.symtab`, `.strtab`, `QNX_usage` and `.shstrtab` are copied from the firmware file behind the
-linked part (`tools/elftail.py`), which also zeroes the physical address of the headers that are not `PT_LOAD`.
+linked part (`tools/elftail.py`, the only step that reads that file), which also zeroes the physical address of the
+headers that are not `PT_LOAD`.
 
 The debug sections are not regenerated: they describe the removed functions and 13 whole objects without any code, so
 every one of those would have to be written with its original lines and types, and `.debug_info` has the random hash above.

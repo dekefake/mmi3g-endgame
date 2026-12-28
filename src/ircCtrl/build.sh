@@ -3,7 +3,6 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 . "$root/tools/fw.sh" "${2:?usage: build.sh <outdir> <firmware>}"
 original=$root/firmware/${FW_TREE}efs-system_41/usr/bin/ircCtrl
-units=$root/layout/ircCtrl.units
 src=$root/src/ircCtrl
 sdk=$("$root/tools/qnxsdk.sh")
 out=${1:?usage: build.sh <outdir> <firmware>}
@@ -75,31 +74,39 @@ done
 flags=(-Os -finline-limit=47 -ffunction-sections -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin -fcheck-new
        -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-zero-initialized-in-bss)
 unit() {
-    local name=$1 base=${1%.cpp} path compiled=()
-    path=$(find "$src" -name "$name")
-    if [ -n "$path" ]; then
-        "$gcc344cxx/xgcc" -B"$gcc344cxx/" -m4 -ml -fno-leading-underscore "${qnxdefs[@]}" -DHB_SOURCE_FILE="\"$name\"" \
-            -nostdinc -nostdinc++ -I"$src" \
-            -I"$inc/cpp/c" -I"$inc/cpp" -I"$inc" "${flags[@]}" -S -o "$base.s" "$path"
-        compiled=("$base.s")
-    fi
-    python3 -I "$root/tools/symunit.py" "$original" "$units" "$name" "${compiled[@]}" -o "units/$base.s"
-    "${as[@]}" --isa=sh4 --no-pad-sections -o "units/$base.o" "units/$base.s"
+    local name=${1##*/} base
+    base=${name%.cpp}
+    "$gcc344cxx/xgcc" -B"$gcc344cxx/" -m4 -ml -fno-leading-underscore "${qnxdefs[@]}" -DHB_SOURCE_FILE="\"$name\"" \
+        -nostdinc -nostdinc++ -I"$src" -I"$inc/cpp/c" -I"$inc/cpp" -I"$inc" "${flags[@]}" -S -o "units/$base.s" "$src/$1"
+    "$root/tools/funcorder.py" "$src/function_order.txt" "$name" "units/$base.s"
 }
-names=($(sed '/^#/d; /^end /d; s/ .*//' "$units"))
-jobs=${BUILD_JOBS:-$(nproc)}
-for ((j = 0; j < jobs; j++)); do
-    for ((i = j; i < ${#names[@]}; i += jobs)); do
-        unit "${names[i]}"
-    done &
-    pids[j]=$!
-done
-for p in "${pids[@]}"; do
-    wait "$p"
-done
+assemble() {
+    "${as[@]}" --isa=sh4 --no-pad-sections -o "$1.o" "$1.s"
+}
+parallel() {
+    local run=$1 jobs=${BUILD_JOBS:-$(nproc)} pids=() i j p
+    shift
+    for ((j = 0; j < jobs; j++)); do
+        for ((i = j + 1; i <= $#; i += jobs)); do
+            "$run" "${!i}"
+        done &
+        pids[j]=$!
+    done
+    for p in "${pids[@]}"; do
+        wait "$p"
+    done
+}
+mapfile -t sources < "$src/objects.txt"
+parallel unit "${sources[@]}"
+units=("${sources[@]##*/}")
+units=("${units[@]/#/units/}")
+units=("${units[@]%.cpp}")
+"$root/tools/dedup_linkonce.py" "${units[@]/%/.s}"
+sed 's/^/\t.global\t/' "$src/dynamic_names.txt" > names.s
+sed -i '1r names.s' "${units[0]}.s"
+parallel assemble "${units[@]}"
 
-objects=("${names[@]/#/units/}")
 "$ld" -EL -m shlelf_nto -dynamic-linker /usr/lib/ldqnx.so.2 -z now -z nocombreloc --gc-sections -o ircCtrl.elf \
-    crt1.o crti.o crtbegin.o "${objects[@]/%.cpp/.o}" libsocket.so.2 pure.o libecpp-ne.so.4 "${runtime[@]}" libc.so.2 slog.o \
+    crt1.o crti.o crtbegin.o "${units[@]/%/.o}" libsocket.so.2 pure.o libecpp-ne.so.4 "${runtime[@]}" libc.so.2 slog.o \
     crtend.o crtn.o
 python3 -I "$root/tools/elftail.py" ircCtrl.elf "$original" ircCtrl

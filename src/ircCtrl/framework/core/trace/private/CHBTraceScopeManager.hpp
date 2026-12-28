@@ -33,6 +33,8 @@ public:
     bool storeBinaryPeristence(IHBTracePersistence& persistence, char const* const pKey);
     bool const isProcessSilent() const;
     void setProcessSilent(bool isSilent);
+    bool configureScopesByName(char const* const pName, UInt8 filter, UInt8 media, UInt8 eventCode);
+    bool loadTextPersistence(char const* const pFileName);
     void setFilter(UInt32 scopeID, UInt8 filter);
     void setFilterRange(UInt32 firstID, UInt32 lastID, UInt8 filter);
     void setMediaRange(UInt32 firstID, UInt32 lastID, UInt8 media);
