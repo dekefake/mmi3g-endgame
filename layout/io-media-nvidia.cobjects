@@ -12,6 +12,7 @@
 0804c424 src/io-media-nvidia/mixer_io.cc
 0804d034 src/io-media-nvidia/mixer_graph.cc
 0804dfa0 src/io-media-nvidia/mixer_play.cc
+0810e620 src/io-media-nvidia/nv_render_mgr_output.cc
 081abf80 src/io-media-nvidia/nv_ts_parser_input.cc .gcc_except_table=0837d586
 081d3760 src/io-media-nvidia/nv_h264p_luma_nbr.cc
 081da200 src/io-media-nvidia/nv_h264_cabac_cbf_luma.cc

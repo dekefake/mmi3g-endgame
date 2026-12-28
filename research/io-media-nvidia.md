@@ -626,28 +626,7 @@ they wait for a separate agent with a fresh approach.
 - CNvmRenderManager (vtable 0x82b143c, `nv_render_mgr*.cc`): IPC ctors/dtors store literal vptrs (d_082b13f8,
   d_082b1cd4). `nv_render_mgr_zoom.cc` (0x810f300, IPC custom zoom): the by-value rect is copied word by word
   through `int` pointers, so each load waits for the store before it; a struct assignment (or `memcpy`) batches the
-  loads, field-wise copies through `NvRect` pointers keep the registers but still hoist two loads. **Hard-parked.** Rounds h2, h4, h8, hp27. `FUN_0810e620`
-  (SetOutput: checks, trace prints of the output config, `create` with the `NvRenderCb` base and the rect size by
-  value, then `set_mode` with a 56-byte mode struct; `park/nv_render_mgr_output.cc`, first draft, 1536 of 1600
-  bytes): the original returns through one epilogue after the `set_mode` call (`0x8000000f` loaded before the
-  `bt`), spills `&c->aspect`/`&c->refresh` (frame 104 against 100) and keeps `this`/`c` in r14/r10 (ours r10/r9);
-  ours duplicates the epilogue for the first return. One combined `if` for the four checks is no closer. The
-  mode struct is zeroed from +12 and then assigned (`= {1, w, h}`), the monitor maps 0-3 to 1, 2, 3, 0.
-  Now 8 of 800, only the rect copy. `long` point fields, `r.size.w = c->width`, a `__builtin_memcpy` of the point and
-  `rp->size = r.size` give its exact order but rotate the registers (37). Ruled out: every valid order of the seven
-  statements, `operator=`/constructor forms, forms of the failure checks, declaration orders.
-  hp27: strict aliasing is 588 (from 559); a virtual base on `NvRenderCb` under `-fno-strict-aliasing` is 556, on `CNvmRenderManagerBase` 559.
-  8000 more forms of the rect copy and the checks stay at 8. neon4: down to 8/800 (`first at +0x11e`) with default flags (`-O2 -fomit-frame-pointer -frename-registers`, no asm/volatile). Left: the original stores
-  `r.size` before `rect.pos`, with width and height in r11/r13. Ruled out: every order of the five rect statements, set/point/size helpers and
-  constructors, field types of `NvPoint` and `direct`, callee return types. Also 1,000 forms with `rp`/`this->rect` per access, the copy as
-  `operator=` or a setter, union rect; assigning `r.size` before `rp->pos` gives r11/r13 (45) but `rp->pos` is then stored after the reload.
-  Also ruled out: the point and size as separate `NvPoint`/`NvSize` locals or constructor temporaries, with by-value, reference or copy-constructor
-  setters (188 at best), and 2,880 mixes of statement order, copy form, `w`/`h` source, point type and rect access (8 at best).
-  Matched 792/800 halfwords (lines 1..144 and 159..800 byte-identical): four separate `if (__builtin_expect(..., 0)) return 0x8000000f;`,
-  plain `if (nv_trace_guard == 0)`, `if / else if` chains for both `c->monitor` blocks, `CNvmRenderManager::SetOutput` with virtual
-  `NvRenderIf::create(..., c->direct ? this : 0, c->direct == 0, rp->size.w, rp->size.h, &info)` (cast after ternary gives the null-safe
-  `tst r14, r14` base adjust; separate `w, h` args match the arg push order), `NvOutInfo info` before `NvRect r`, `NvPoint` (`int`) +
-  `NvSize` (`unsigned long`), distinct enums for `monitor`/`x0`/`x16`/`x24`, `long id`, and `m.x24` before `m.x16`.
+  loads, field-wise copies through `NvRect` pointers keep the registers but still hoist two loads.
   Remaining 8 halfwords (lines 145, 147, 153-158): `(r11, r13)` vs `(r6, r4)` and `r.size` stores (`@(32,r15)/@(36,r15)`) vs `rect.pos`
   stores (`@(16,r14)/@(20,r14)`) are swapped because `rp->pos = r.pos` precedes `r.size = w, h` in `24.greg` (putting `449` live across `w, h`
   so `442` takes `r7` and forces `rp` into `r5`, but making `449` close before `w, h` in `rnreg`). Ruled out: `r.size` before `rp->pos`
