@@ -44,10 +44,9 @@ the firmware file. Links with ld 2.15, GCC 2.95 (`research/io-media-generic.md`)
 
 ## SSSProcess
 
-The speech services process (`usr/bin/SSSProcess`), C, about 2270 functions: GCF services, audio matrix, memo
-recorder, uni audio reader. It links from firmware asm with `tools/linkasm.py` (`hashorder split`); C objects go into
-`layout/SSSProcess.cobjects` one function at a time. Looks like PSSBSSProcess's GCC 3.4.4 `-Os -fno-gcse` and shares
-its `main.c` skeleton (`research/SSSProcess.md`).
+The speech services process (`usr/bin/SSSProcess`): all code is C (GCC 3.4.4 `-Os -fno-gcse`, as PSSBSSProcess). `.rodata`, `.data`
+and the `.bss` layout still come from the firmware file; they need typed definitions in the sources, as PSSBSSProcess has them
+(`research/SSSProcess.md`).
 
 ## pci-sh7785
 
