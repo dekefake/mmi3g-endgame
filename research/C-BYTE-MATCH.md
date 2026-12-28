@@ -16319,3 +16319,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   extension wait for the store. `"g"(count)` does not do it (cse puts the constant in), nor does an operand that needs its own extension.
 - **The spill of a parameter read from the stack is scheduled behind a store that comes after it in our order**: declare the parameter `const` (`const char separator`). Its spill slot is then
   unchanging, which removes the order between it and the first stores of the body. Worth trying on every parked function whose last difference is a parameter's spill.
+- **A stack argument's address is built from a copy of `r15` (`mov r15,r2; add #12,r2`) that overlaps the registers of earlier arguments**: GCC copies the argument block's address into a pseudo and cse folds
+  it into `r15` unless its block ends in between. The end is the label of a condition evaluated as a register argument. An inline call or statement expression in an argument is evaluated before the
+  block is allocated, a plain `?:` after it. `x ? 1 : 0` is folded to `x != 0` and has no label; `x && 1 ? 1 : 0` keeps it, and gives `tst; subc; add #1`.
