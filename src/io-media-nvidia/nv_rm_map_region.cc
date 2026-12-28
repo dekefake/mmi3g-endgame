@@ -36,25 +36,21 @@ nv_map *nv_clidev_find_map(nv_clidev *c, unsigned int a, unsigned int n) __asm__
 void *nv_mmap(int fd, int region, unsigned long long off, unsigned long long len, int flags, int id) __asm__("FUN_0815cac0");
 nv_map *nv_map_add(nv_clidev *c, nv_map **l, int region, void *p, unsigned int len, int u, int h, int id) __asm__("FUN_0815ca00");
 
-nv_map *nv_map_region(nv_clidev *c, nv_map **list, int region, unsigned int len, unsigned long long off, int flags,
+nv_map *nv_map_region(nv_clidev *c, nv_map **list, int region, unsigned long long off, unsigned int len, int flags,
                       int handle, int id) __asm__("FUN_0815c120");
-nv_map *nv_map_region(nv_clidev *c, nv_map **list, int region, unsigned int len, unsigned long long off, int flags,
+nv_map *nv_map_region(nv_clidev *c, nv_map **list, int region, unsigned long long off, unsigned int len, int flags,
                       int handle, int id)
 {
-    unsigned long long a, b;
-    a = off & ~0xfffULL;
-    a = off;
-    a &= ~0xfffULL;
-    len += off - a;
-    b = off & ~0xfffULL;
-    len = (len + 0xfff) & ~0xfff;
-    void *p = nv_mmap(c->fd, region, b, len, flags, id);
+    unsigned long long base = off & ~0xfffULL;
+    unsigned int pg = off - base;
+    len = (len + pg + 0xfff) & ~0xfff;
+    void *p = nv_mmap(c->fd, region, base, len, flags, id);
     if (p != (void *)-1) {
         if (handle && (c->flags & 2))
             msync(p, len, 4);
         return nv_map_add(c, list, region, p, len, 0, handle, id);
     }
-    fprintf(_Stderr, s_mmap_failed, a, len >> 10, region);
+    fprintf(_Stderr, s_mmap_failed, base, len >> 10, region);
     int e = *__get_errno_ptr();
     if (e == 11)
         fwrite(s_mmap_hint, 1, 413, _Stderr);

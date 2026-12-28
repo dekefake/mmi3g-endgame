@@ -16477,3 +16477,45 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   same type, so one of them is `unsigned` (`nv_gdc_frame_i8.cc`: `unsigned left, top;`, 220 to 0). Swapping the operands also stops the merge, but gives the loads the wrong order.
 - **Compare every jump target of the original with the draft before trying forms**: here the `memset` arm rejoined ahead of `dequant8`, not behind it, so the draft had a call in the
   wrong arm and four rounds went into the registers of a function that did something else.
+- **`mov.l r6,@r0; nop` ahead of a join, `& 0xffff` as `and` and the same mask loaded twice**: two register arguments are one `unsigned long long`. `(int)(key >> 32)` leaves the `nop`, and
+  `unsigned long long session = key & 0xffff; m_session = session;` keeps the 64-bit mask apart from the 32-bit constant of the test behind it. `mov r4,r0` at the top is
+  `return *this;`: callers that build an object with it do not make it a constructor (`CMostHandle::assign`, 40 bytes parked since the start).
+- **`this` and a call address swapped, the priorities a few percent apart** (`floor_log2(refs) * refs / length` from the `-dl` dump): the length of a register that holds a constant or symbol is
+  counted twice, so one instruction less in its range is worth two. `int noPhonetics = 0;` ahead of the `if` with `int phonetics = noPhonetics;` in one arm moves the zero out of the range and leaves
+  the same code. Compare `used N times across M insns` over the variants instead of the differing lines (`CGSNavFile::responseGetListInfo`, 23 to 0).
+- **`this` in `r9` and another value in `r8`, the rest equal**: a result variable reused for every step (`parent = findParent(index, 3); ... parent = findParent(index, 4);`) is one register with the
+  references of all steps and is allocated first. One local per step (`int street = ...; int category = ...;`) leaves `this` the first register (`CISLitSearch::restoreAddress`, 48 to 0). The other way
+  round to merging locals: check `used N times ... set N times` in the `-dl` dump.
+- **`mov.w #188,r0; mov.l @(r0,r1)` on a symbol, where ours loads `symbol + 188`**: the symbol is the start of one struct and neighbouring "variables" are its fields. SH splits an offset into
+  a base of `offset & ~60` (124 for 176) and the rest, so `d_098749ac` with `@(44)` is offset 108 of the struct at `d_0987496c`, and `d_09874970` its field at 4. One declaration for all three also put
+  `r9`/`r10` right (`initializeNobss`, 62 to 0).
+- **The block of another arm sits between two arms and nothing in the source puts it there** (`notify; return 1`, then the `return 1` of the outer `else`, then the request, then `return 0`): the last block has the
+  shared `return 0` behind the whole `if`/`else` as its only successor, and cfg cleanup moves a block without a fall-through predecessor down to its successor. Write it without its own `return`
+  and let the outer `else` return (`CGNavDevRTGetChildsCommand::processMessage`).
+- **`movt; and; tst` where the firmware branches twice for `a > 0 && b`**: `b` is a `bool`, not an `int`. With an `int` GCC evaluates both sides and combines them.
+- **The reload registers rotate from one call on, and that call's address is in `r0` in the firmware**: calls with a used result take their address in `r0`, void calls in `r1`. `r0` at two call sites of one
+  function means each loads its own address; ours shares one register that gcse made and spills it. A flag or pointer set to a constant ahead of an earlier join and tested before the first
+  call (`const char *file = 0; ...; if (!file) file = getNextFile(&directory);`) keeps gcse from sharing and leaves no code (`loadLocationTables`, 14 to 0). An inline helper for the loop's only call
+  shows first whether the sharing is the cause: the other differences vanish with it.
+- **Zeros stored from two registers in turn (`r3`,`r1`,`r3`,`r1`) into gaps of a stack message, or `r8`/`r9` saved without a visible use**: the message is cleared by
+  `memset(&m, 0, sizeof(m))`. It is expanded into 8-byte stores of one 64-bit zero, split after reload; the halves that a field overwrites are then deleted. A second cleared message keeps the
+  pair alive across the first call. The draft with the zeros written out field by field sat at 12 and 37 for 100,000 forms (`nvma_rm_sys_alloc.cc`, `nvma_rm_vid_init.c`).
+- **A constant takes a parameter's register (`mov #12,r4`) and the first load through that parameter uses the copy (`@(36,r11)`)**: the constant's expression stands ahead of the load in the
+  source, whatever the schedule shows. Compute it in a local before the fields are filled in.
+- **Only two renamer picks differ around a 64-bit stack parameter**: check the parameter order. On SH-4 a `long long` that does not fit in the free argument registers goes to the stack and leaves them to
+  the next parameter, so `f(a, b, c, u64 off, unsigned len)` passes `len` in r7 like `f(a, b, c, len, off)`; only the order of the parameter loads tells them apart. Callers match both ways
+  (`nv_rm_map_region.cc`, parked for 18,000 forms).
+- **Two globals whose registers are swapped and whose live lengths are nearly equal**: global allocation cuts the priority to a small integer, so 80 and 83 insns can tie, and a tie goes
+  to the variable declared first. Move the declaration ahead of the other one (`int ya, yu, yv, xa, xu, xv;`) before reordering code (`nv_h264_dblk_bs_mbaff.cc`, 205 to 0).
+- `if (c) x; else if (mix) y; else if (moved(...)) y;` with the same body written twice is not `mix || moved(...)`: the arms are merged after reload, which up to then inherits nothing between them.
+- **Slots of spilled variables are numbered in the order of the variables, compiler-made ones last**: a loop bound with the last slot of the frame is not a variable but an expression
+  written out each time (`row + n`), which partial redundancy elimination merged. The slot order of two arms shows which stands first in the source, wherever the blocks ended up
+  (`nv_h264_dblk_frame.cc`).
+- **A loop with its test at the top and a `bra` back, others rotated**: the condition holds a product (`i < n * w`, not a variable `k`).
+- **A register that rename leaves alone at a branch test, twice the same one**: it is live into the call behind the test, so the tested value is one more argument
+  (`if (d->sig) x->Signal(0, d->sig);`). A `void` callee changes the reloads of the arguments.
+- `@(0,rN)` comes from an object member behind offset 60 (`d->sub.q`): write the whole path, a local pointer to the sub-object gives `@rN` and lets gcse share its members.
+- **A sample loop with all its loads ahead of the first store reads the samples into locals**, and which locals two loops or arms share decides the registers of all of them
+  (`nv_mc_chroma.cc`, 824 to 0). Write a generator with a switch per variable (function scope, arm, loop body), score per arm, and once most arms match, sweep only the
+  sharing between the arms that are left. There the last 33 were one variable used by both clamped arms and by nothing else.
+- **`i * 8` for a start index is strength-reduced across the outer loop, `i << 3` is computed again in every pass**: the shift in the source is visible in the listing.

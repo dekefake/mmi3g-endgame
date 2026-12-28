@@ -6120,6 +6120,7 @@ split src/MMI3GApplication/nav/CSISAdaptor.cc
 split src/MMI3GApplication/nav/CSISAdaptor_static.cc
 split src/MMI3GApplication/nav/dbmPositionChunks.cc
 split src/MMI3GApplication/nav/dbmStartChunks.cc
+split src/MMI3GApplication/nav/dbmLocationTableLoading.cc
 split src/MMI3GApplication/nav/dbmTableLoading.cc
 split src/MMI3GApplication/nav/CDatabaseClient.cc
 split src/MMI3GApplication/nav/dbmFileNames.cc
@@ -10514,6 +10515,7 @@ split src/MMI3GApplication/orion/CHuffmanDecompression.cc
 split src/MMI3GApplication/orion/CPlainDecompression_create.cc
 split src/MMI3GApplication/orion/COrionDatabase_containers.cc
 split src/MMI3GApplication/orion/COrionIndex.cc
+split src/MMI3GApplication/orion/COrionIndex_create.cc
 split src/MMI3GApplication/orion/COrionTypeConversion.cc
 split src/MMI3GApplication/orion/COrionIndexJob.cc
 split src/MMI3GApplication/orion/COrionContainerJob.cc
@@ -11966,3 +11968,7 @@ split src/MMI3GApplication/mapviewer/CGMapSignLabel_drawOverlay.cc
 split src/MMI3GApplication/lwt/CLwtPoiSearchManager_startSearch.cc
 split src/MMI3GApplication/mapviewer/drawOverlayText.cc
 split src/MMI3GApplication/mapviewer/CGMapDistanceFormat_staticInit.cc
+split src/MMI3GApplication/nav/CMostHandle_assign.cc
+split src/MMI3GApplication/nav/CGSNavFile_responseGetListInfo.cc
+split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
+split src/MMI3GApplication/navcore/acbs/initializeNobss.c

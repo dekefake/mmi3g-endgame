@@ -2851,8 +2851,6 @@ Differences are the number of instructions of the best draft that differ.
   knot killer constructor (argument loads earlier) 14. Statement orders were searched.
 - One instruction more or fewer: `08cbe318`, `08cc3250`: an
   `extu.b` that only one side has, with `int`, `bool` and `|` forms of the test tried.
-- Same code, registers swapped: `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48. Declaration
-  order, extra locals and `*const` were tried.
 
 - `08ccb53c` 6: `not; and #1` where ours gives `xor`. `08ccded8` 37: column address before the increment.
 - `08cd2ce8` findCrossing 14:
@@ -2863,22 +2861,6 @@ Differences are the number of instructions of the best draft that differ.
   `08cbc5c8` 110.
 - `08cdc57c` addCode 22: the first four value bytes stay in r8 next to the 64-bit code in r9/r10; ours reuses r8. `08cdc840` findJoined
   119: `text` is spilled in the firmware and stays in r14 in ours.
-
-## Navigation device controller (0x8d70000-0x8d9ffff, `nav/CGNavDev*`)
-
-  Also ruled out: a single result variable with one exit.
-- Parked:
-  - `08d8da38` (`CGNavDevRTGetChildsCommand::processMessage`): 257 of 257, only the block order differs. The firmware puts the
-    `return 1` of the path without a machine between the notify return and the follow-up request, ours puts it last. Ruled
-    out: early return, both `else` positions, nested ifs, `goto`, `switch`, `do`, `while` and `for` with `break` or returns.
-
-## Orion database (0x8ce0000-0x8cf0000, `orion/`)
-
-- Parked:
-  - `08ce1688` (`COrionIndex::create`): matches but for one swap, the trace context in `r13` and the `index` reference in `r14`; ours
-    allocates them the other way round. Needs a reader object with a destructor (it then lives on the stack) whose
-    `read(T &)` forms the whole value from `data[0..7]`, moves the pointer, then stores. Ruled out: wrapping the index
-    pointer, `created` locals, a shared loop counter (needed anyway), counters from `m_amount`.
 
 ## XAC database (0x8cf0e00-0x8cf6100, `xac/`)
 
@@ -2943,8 +2925,6 @@ Differences are the number of instructions of the best draft that differ.
 
 - `CGSNavDialogue` (6864 bytes) holds all parts and commands of the speech dialogue; `nav/CGSNavService_connect.cc` shows which command
   runs which handler of which part and with which timeout.
-- `08dc1294` (23, `CGSNavFile::responseGetListInfo`): `this` and the `sscanf` pointer swapped, order of three address computations. Result
-  inversion, local references, an inline parse helper and declaration places ruled out.
 - The bodies layout is wrong for `08da15dc` (event handler of the navigation device listener): the `case` blocks `08da168c..08da1748` are in
   no range.
 
@@ -2954,8 +2934,7 @@ Differences are the number of instructions of the best draft that differ.
 
 Parked functions, each complete in logic; the number is the differing lines.
 
-- Constructors: `08defd28` (`CMostHandle`: masks with `0xffff` and copies `this` to `r0`; no GCC 2.95, 3.3 or 3.4 level and no parameter type
-  gives it), `08dd7688` (`CHBMOSTDiagnostics`, 9: the first timer's listener is computed in `r0`).
+- Constructor: `08dd7688` (`CHBMOSTDiagnostics`, 9: the first timer's listener is computed in `r0`).
 
 - Parked in the route classes: `08c933c8` (`onRouteChanged`: one stack slot, the tile cache reference in the removal case is at 72, ours
   at 116; numbers of empty trace objects ruled out).
@@ -3073,8 +3052,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 Differences are the number of instructions of the best draft that differ. The flags of the C files are in their `cflags` lines.
 
-- Registers swapped: `08e823ac` initializeNobss (r9/r10; the settings value is read from
-  0x987496c with `mov #188,r0; mov.l @(r0,r1)` in both branches) 62.
 - `08e8a2e0` watchDebugLevel 35 with `-fno-gcse` and the wait in an inline function that returns the "still open" flag in a `for` over all
   opened files: all that is left is that the firmware keeps the addresses of three functions and of `g_isEnabled` in registers, which gcse does.
   With gcse 49: the flag has to be a `char` to be tested again, and the address of the file set is shared with the text buffer's.
@@ -3088,7 +3065,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - Function starts: `0924ab36`, `0924ab84`, `0924ac86`, `0924acd4` (78 bytes each) begin 10 bytes before the
   `sts.l pr`. Without a body in the layout: `0924aa70`, `0924aa86` (first two entries of the packed reader table `09a5d8c8`) and
   `09246e7c`, `09246eca` (the first two `CPointArrayReceiver::addPoint` overloads, vtable `099f1644`).
-
 
 ## POI texts and intersection zoom (0x8f28000-0x8f2ffff, `lwt/`, `nav/CGraIZ*`)
 
@@ -3125,10 +3101,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   Draft `out/drafts/08ec6590.cc`. Also ruled out: bytes 9 and 10 as a packed unaligned short behind a char (shift code, 12 bytes more). Stepping pointers,
   inline helpers, `memset` and a zeroed pair for bytes 9 and 10 compute 10 from the table too.
   About 200 more forms of the three stores ruled out: pointers to byte 9, 10 or 11, pairs as a struct, `memset`, loops.
-- `08eaaa74` (`loadLocationTables`: loads the `.tlt` files of the database, uses the declarations of `nav/dbmTableLoading.cc`): 15 lines left, registers
-  only. The file loop is a `for` with `getNextFile` twice, the name parser zeroes its results behind null checks (`clrt; movt`). The reload
-  registers for the spilled callee address, that zero and the pass counter are `r0` in the original and `r1`, `r2`, `r2` in ours. Ruled out: loop
-  forms, a per-file inline, types of the results, all flag sets.
 - `08ecee14` (`updateCache`, uses `kdv/kdvWay.h`, flags of `kdvWayMove.cc` with memcpy built in): 24 lines left, all order inside four of the
   `info->x -= scale(other->x, part, length)` lines (kind10, oneWay, timeBlocked, kind16): the original loads the address of `scale` and `part` before `info->x`, ours
   after. Everything else matches with the sub-array skipping in an inline function taking `CKdvMetaArrayPos *position` and the length and duration read into

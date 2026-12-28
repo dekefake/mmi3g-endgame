@@ -61,7 +61,7 @@ a time where a draft has more than six; `out/wip/unpark-iom-b38/expsweep.py`) mo
 h6 rescored the high-range drafts over the original's whole span (function start to the last `.bodies` range
 before the next function): eleven objects are shorter than the original's code, so objmatch never scored its tail
 (`nv_h264_dblk_filter_mbaff.cc` by 208 bytes, `nvma_surface_blit.cc` 76, `nv_h264_dblk_frame.cc` 60,
-`nvma_dma_upload.cc` 46 and 257 to 280, `nv_spu_colcon.cc` 44, `nv_mc_chroma.cc` 30, `nv_h264p_residual_block.cc`
+`nvma_dma_upload.cc` 46 and 257 to 280, `nv_spu_colcon.cc` 44, `nv_h264p_residual_block.cc`
 28, `nv_cmdq_open.cc` 16, `nv_h264_implicit_wp.cc` 12, `nv_sprm_proxy_gprm_set.cc` 10, `nv_render_mgr_output.cc`
 10). It then ran b33's sweep plus struct-field and local type swaps (int/long/unsigned/`char *`, char and short
 signedness), a `"=z"` dummy after each statement and before each return, `else v = K` for an initialiser, a
@@ -111,7 +111,7 @@ drafts): `nv_mpa_src_process.cc` 126, `nvma_rgb_surf_io.cc` 117,
 142, `nv_fs_file_seek.cc` 138, `nvti_atapi_command.cc` 119; the other twenty did not move.
 An exhaustive store sweep after it (`stfull.py`: every order within same-base groups times every per-store cast
 type, for runs of three to five stores, up to 3000 variants a run) moved seventeen drafts (plain locals took
-`volatile` casts too): `nv_h264_dblk_frame.cc` 667, `nv_mc_chroma.cc` 824, `nv_ps_stream_parse_buffered.cc` 486,
+`volatile` casts too): `nv_h264_dblk_frame.cc` 667, `nv_ps_stream_parse_buffered.cc` 486,
 `nv_h264_dblk_filter_mbaff.cc` 2283, `nv_ts_parser_input.cc` 555, `nv_ipc_layer_acquire.cc` 414,
 `nv_cdda_configure.cc` 241, `nvma_surface_blit.cc` 328, and 1-9 fewer in nine others.
 h9 matched `nv_ts_put_audio.cc` (an r11 pin held over the assert call, C-BYTE-MATCH.md) and built a regrename
@@ -151,8 +151,7 @@ rewrites from the regrename dump moved `nv_seg_range.cc` 40 to 19, `nv_ats_speed
 after the copy keeps allocation only as `goto alloc` and reschedules the copy, 65; moved arms 118-120),
 `nvma_ring_term.cc` 23 (goto, expect and next forms 99), `mp4_stream_info.cc` 27 (case orders 50-84),
 `nv_gdc_mem.cc` 29 (a `size` local for the zero stores 32-38; the original keeps size 0 in r10 through cse),
-`nvma_rm_sync.cc` 37 (the original holds `d` in r10 and 2 in r8 and rematerialises 1; cse follow-jumps keeps 1 in
-ours) and `nv_crc_init.cc` 38 (the original copies the mask r9 to r8 and loads 0xff into r9; local mask forms
+and `nv_crc_init.cc` 38 (the original copies the mask r9 to r8 and loads 0xff into r9; local mask forms
 47-50) did not move.
 
 b39 replayed regrename exactly (`out/wip/unpark-iom-b39/rnsim.py` over the `-da` `.flow2` RTL, C-BYTE-MATCH.md)
@@ -1059,21 +1058,7 @@ they wait for a separate agent with a fresh approach.
   from the regrename dump: the heads failure arm is renamed before the copy block, its `free` chain takes r0
   (tick 0 from the first block) and `close` r3 where the original has r3/r11, which needs r0-r7 picked once before
   it, as if the arm came after the copy block in insn order; that arm behind a `goto` after the function body
-  changes global allocation (117), the label-arm sweep gives 17-119; hp6: the heads failure arm after the copy block (a `goto nomem` inside the init arm, both failure arms after the success return, or the count test and the allocation in one `||`) keeps one more callee-saved register (117-119), and without `-fno-strict-aliasing` the int/long field sweep stays at 97; hp20: one- and two-statement moves of the copy block stay 17-23; hp29: `close` returning `int` as in `nvma_destroy.cc` 58, the heads allocation and copy block as a `static inline` helper (not inlined at -O2; `always_inline` 104-107), and strict aliasing with a virtual base on `nvma_dev` or `nvma_rec` 17 (strict alone 97); hp33: `rno.py` reproduces every pick; seven chains differ by tick only, starting with the heads failure arm (the original's `close` address in r11 and `free` in r3, ours r3/r0), and no block order of `rno.py --orders 2` fixes any of them), **Hard-parked.** Rounds m3, m5, m8, m9, m10, m11, m12, hp6, hp15, hp20, hp23, hp29. `FUN_081504e0` (`nvma_rm_sync.c`, 39: `send` through a local function pointer, `-fno-cprop-registers`, plain
-  strict aliasing and the `n[]` stores reordered by a sweep; the 54 notes below are from before) and `FUN_081505c0`
-  (`nvma_rm_sys_alloc.cc`, 12 of 112 halfwords, plain C, everything after the first send identical but one register): the r8/r9 pair the original
-  saves without a visible use is the 64-bit limit; `n.hi = limit64 >> 32` is folded to 0 only after register allocation. Left: the original has two
-  zeros in the first block, `offset` low in r3 and both high words in r1, and `n.hi` stored from the send's result (r0). With `m.offlo`, `m.offhi` as a
-  literal 0 or from a 64-bit offset 18 at best, store orders by climbing (about 90000 forms) none below 12; `u64` fields for the offset and limit are 63 and up; chained stores with `volatile` fields and 64-bit zero locals 11 (22000 forms). In `FUN_081504e0`
-  `m.size` stored through `p = &m` gives the `@(24,r11)` stores and `if (!(d->flags & 2)) { second send }` the
-  tail; left, ours keeps the `1` of `d->flags = 1` in r13 for `n[2] = 1` where the original rematerialises it and
-  holds `0x85` and the send address instead (r14, r13). `-fno-gcse`, `-fno-thread-jumps`, `-fno-cse-skip-blocks`,
-  `-fno-rerun-cse-after-loop` don't help; `-fno-regmove`/`-fno-cse-follow-jumps` give 67-70 with other registers.
-  m9 (the sync draft is 37 over the whole span): hard-register locals for each `1`, `2` and `0x85` and the plateau
-  sweep with every m9 mutation stay 37. hp15: the `m` zeros' high half takes r0 because the `client` load's r1 sits
-  inside its range before regrename (the original's is r1); every one- and two-statement move of the `m` stores stays 37. A 64-bit variable for the zeros, `0x85`,
-  the flag or the limit, as in `FUN_081505c0` (19000 forms), stays 37. hp20: the original rematerialises the `1` for `n[2]` where ours keeps `d->flags = 1`'s register live across the first send; `p->size = m.offset`, a `long long` zero local for both, `m.handle = 0` next to the flags store, `n[2] = n[3] - 1` and a `volatile` `flags` stay 37, `n[2] = d->flags` 78, a byte `flags` 100. hp23: appended to `nvma_recs_init.c` (its neighbour) 50, 43 with `-fno-cprop-registers`. hp29: `unsigned int` flags as `nvma_mem_alloc.cc`'s `caps` 39, the draft as C++ 37-39, without `-fno-cprop-registers` 50. Typed messages with a 64-bit `limit` at +28 as in `nvma_rm_sys_alloc.cc` 61, a `0x85` local, loop wraps of the
-  sends and two-branch dead conditionals behind the first send 37-40: none keeps the second `1` from the first one's register.
+  changes global allocation (117), the label-arm sweep gives 17-119; hp6: the heads failure arm after the copy block (a `goto nomem` inside the init arm, both failure arms after the success return, or the count test and the allocation in one `||`) keeps one more callee-saved register (117-119), and without `-fno-strict-aliasing` the int/long field sweep stays at 97; hp20: one- and two-statement moves of the copy block stay 17-23; hp29: `close` returning `int` as in `nvma_destroy.cc` 58, the heads allocation and copy block as a `static inline` helper (not inlined at -O2; `always_inline` 104-107), and strict aliasing with a virtual base on `nvma_dev` or `nvma_rec` 17 (strict alone 97); hp33: `rno.py` reproduces every pick; seven chains differ by tick only, starting with the heads failure arm (the original's `close` address in r11 and `free` in r3, ours r3/r0), and no block order of `rno.py --orders 2` fixes any of them).
 
 ## NVMA fifo, RGB surfaces and display layers (0x814b960 on)
 
@@ -1141,9 +1126,7 @@ they wait for a separate agent with a fresh approach.
   order and registers of the rectangle and plane sizes). In mode 0 the original stores `x1`, `y0`, `y1`, `luma.w`, `x0`,
   `luma.h`, `luma.pitch`, `mb.w`, `mb.pitch`, `mb.h` and halves `luma.h + 1` with a signed shift. About 40,000 valid
   statement orders and `int`/`unsigned`/`short` locals tried; forms at 180 or less with worse lines read a field before it is set.
-- Parked in `park/`: **Hard-parked.** `FUN_0815c120` (`nv_rm_map_region.cc`, 10, normalized 4; `nv_mmap` has a 64-bit length and is not
-  `pure`: only two renamer picks (low word r6, high word r11) and the place of the high word's copy after the add differ. Ruled out: over 1,000 forms of
-  length, words, helpers and parameter types, about 17,000 orders of the offset and address copies). `nv_rm_map_add.cc` took `long`
+- `nv_rm_map_add.cc` took `long`
   `start`/`end` fields for its store interleave.
   `nvma_ring_wait_fence.cc` returns
   early under `__builtin_expect(..., 1)` and loops `while ((r->fence = r->dev->hw.fence + r->fence_base) < target)`:
@@ -1945,14 +1928,6 @@ they wait for a separate agent with a fresh approach.
   `nv_qpel_hv_right.cc`, `_down`, `_diag`) clamp each sum into its own variable and share the common pel.
 - `nv_mc_luma.cc` (`FUN_08289180`, luma MC: full-pel 4/8 blocks tail-call `nv_mc_copy.cc`, the rest call the
   `ops[16]` pointer-to-member table at +0xb4 per pel) reads `iy` before `fx` and declares `int i, j;` first.
-- Parked **Hard-parked.** Rounds h2, h4, h8. `park/nv_mc_chroma.cc` (`FUN_08288860`, chroma MC of both planes into 8-byte rows, the `luma` arguments
-  with `su`, `sv`, `du`, `dv`): four in-bounds paths (bilinear, horizontal, vertical, copy) and two clamped ones,
-  the zero-coefficient paths folded (`(s * 64 + 32) >> 6`). Shape found: `i, j, ix, iy, fx, fy` declared first
-  (frame slots 4..20), `row = stride * iy` before the fx/fy tests and `row += stride` per row, `o = row + ix` per
-  row with `o++` in the `j` loop's step (gives the `dt` loops). Left: 84-byte frame against 104 (the original keeps
-  the four coefficients and `o` in slots, and computes `i << 3` per row where ours strength-reduces it), so
-  registers and spills differ throughout. Untried: the coefficient terms' orders per path.
-  neon5: draft at 824/912; ruled out separate coeff arrays, unrolled `i << 3`, and `unsigned char *` row pointers.
 - `nv_pred_chroma_plane.cc` (chroma plane, 0x8286fc0) also runs its gradient loop on `x`.
 - `nv_weighted_pred16.cc` (0x828b060) is `nv_weighted_pred.cc` with 16-byte rows; `nv_hmsf_bcd.cc` (0x828b260, a BCD time word to
   `NvHmsf::Set`) keeps `v` live past the frame-rate shift with an asm use, so the shift result gets its own
@@ -2260,20 +2235,6 @@ they wait for a separate agent with a fresh approach.
   as its own inline helper that computes the shifted index inside the array index, `map[y][(xl = x - 1) & 3]`, and
   reuses `xl` for `xl * 4 != bx[p]` (a parameter computes it before the `mbs[b]` multiply), and the zeros as chains
   after `rb0 = rb1 = ra0 = ra1 = -1;`.
-- Parked **Hard-parked.** Rounds h2, h4, h8, hp27. `park/nv_h264_dblk_frame.cc` (0x81e9140, the per-picture deblock driver called from
-  `nv_h264_dblk_cmd.cc`): a first draft, 693 halfwords differ and ours ends at 0x81e9720 against 0x81e9780. With
-  `sub.sw` set it filters in software (plane pointers in a stack array, each written twice: `p[1] = stride * h16`
-  then `p[1] += p[0]`, chroma height `(mbh << 4) >> 1`; bottom fields start one line down; MBAFF filters pairs and
-  tests the 0x20 field flag of the luma strengths); otherwise it hands the strengths to the queue at `sub.q`
-  (vtable 10 begin, 11 get buffer, 13 put a 60-byte job at sp0, 14 end), 136 bytes per macroblock (72 luma + 64
-  chroma) or 200 per MBAFF pair (96 + 104, the row count rounded down to even above 2). The original frame is 132
-  bytes with every loop bound and pointer in a fixed slot (job sp0-56, get outputs sp60-68, `pic` sp72, row step
-  sp76, bytes per row sp80/84, planes sp88-96, pair row sp100, MBAFF strength pointers sp104/108, row sp112,
-  strength pointers sp116/120, row ends sp124/128); ours is 128 and keeps more in registers.
-  hp27: strict aliasing is 664 (from 667); a virtual base on `df_dblk`, strict or not, changes nothing.
-- Parked `park/nv_h264_dblk_bs_mbaff.cc` (0x81eb1a0, its MBAFF twin, 7488 bytes): first draft, 7512 bytes, 3483 halfwords differ, about 670 of
-  3744 register-blind. The luma edges are 48 bytes (`e[5]`), the chroma ones 52 (`f[3]`, `tc[3][4]`). The original clears `l[0]` before
-  `l[1]`, reads `aoff` before `boff` and has a frame 4 bytes larger. Next: the forms of the matched `nv_h264_dblk_bs.cc`.
 - Parked `park/nv_h264_dblk_filter_mbaff.cc` (0x81ed680, the MBAFF twin of `nv_h264_dblk_filter_mb.cc`): six
   sections like 0x81ecee0, each with a mixed-edge part first (left edge: `e[(k & mask) == 0]` per row with
   alpha/beta from two 4-entry `int` arrays at sp0/sp16, swapped for chroma; top edge: `n` over both fields with
@@ -2288,8 +2249,6 @@ they wait for a separate agent with a fresh approach.
   hoisted pair must outrank beta (1493839). With `-fno-gcse` d is spilled but the hoisted `tc` pointers go.
   No change from `stride << 1`, `stride + stride`, `*const` parameters, `int` stride, `unsigned char fl`. A generic search reached
   1981 only with dead stores of `alpha`, `beta` and `off`.
-- 0x81eb1a0 (7488 bytes) is the MBAFF twin of the parked 0x81e9ca0: it clears the 96-byte luma and 104-byte chroma
-  edge structs at d+316 and d+412 and calls the motion-vector edge tests (0x81eae40 and others). Left in asm.
 
 ## Net file and directory packets (0x8276560 on)
 
