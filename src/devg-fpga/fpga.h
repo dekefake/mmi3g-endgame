@@ -6,6 +6,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "libcache/cache.h"
+#include "disputil/disputil.h"
+
 #define LAYER_COUNT 3
 #define LAYER_MAIN 0
 #define LAYER_VIDEO 1
@@ -24,28 +27,12 @@
     if (tablesize >= offsetof(functype, member) + sizeof(void *)) \
         (functable)->member = (void *)func
 
-typedef struct disp_adapter disp_adapter_t;
 typedef struct fpga_ctx fpga_ctx_t;
 typedef struct fpga fpga_t;
 typedef struct draw_ctx draw_ctx_t;
 typedef struct draw3d_ctx draw3d_ctx_t;
 typedef struct rend_ctx rend_ctx_t;
 typedef struct vertex_queue vertex_queue_t;
-
-typedef struct disp_surface {
-    int size;
-    unsigned format;
-    unsigned offset;
-    char *vidptr;
-    unsigned long long paddr;
-    int stride;
-    unsigned flags;
-    int width;
-    int height;
-    int reserved28[2];
-    disp_adapter_t *adapter;
-    int reserved34[9];
-} disp_surface_t;
 
 typedef struct module_info {
     unsigned char major;
@@ -169,47 +156,12 @@ typedef struct vcap_props {
     int reserved[10];
 } vcap_props_t;
 
-struct cache_ctrl {
-    int cache_line_size;
-    int reserved4[2];
-    int cache_flags;
-    int fd;
-    int reserved14;
-    void (*cache_flush_rtn)(struct cache_ctrl *cinfo, void *vaddr, unsigned long long paddr, size_t len);
-    void (*cache_invalidate_rtn)(struct cache_ctrl *cinfo, void *vaddr, unsigned long long paddr, size_t len);
-    int reserved20[10];
-};
-
 typedef struct dmac_regs {
     unsigned source;
     unsigned dest;
     unsigned count;
     unsigned control;
 } dmac_regs_t;
-
-struct disp_adapter {
-    int reserved0;
-    void *ctx;
-    void *fpga;
-    void *pool;
-    char pad010[0x4];
-    struct fpga *vcapExt;
-    int (*callback)(void *arg, int event, void *data);
-    void *callbackArg;
-    volatile unsigned *vsyncCount;
-    char pad024[0x30];
-    short pciIndex;
-    char pad056[0xa];
-    unsigned long long baseAddr0;
-    char pad068[0x58];
-    int cachelineAlign;
-    char pad0c4[0xc];
-    struct fpga *external;
-    char pad0d4[0xc];
-    unsigned vramSize;
-    char pad0e4[0x8];
-    int irqPriority;
-};
 
 struct fpga_ctx {
     struct disp_adapter *adapter;
@@ -558,19 +510,6 @@ int fpga_parse_mode_file(fpga_t *fpga, const char *path);
 void fpga_vcap_check_version(fpga_t *fpga);
 void fpga_2dengine_init(fpga_t *fpga);
 
-void disp_perror(disp_adapter_t *adapter, const char *what);
-int disp_register_adapter(disp_adapter_t *adapter);
-void disp_unregister_adapter(disp_adapter_t *adapter);
-int disp_pci_init(disp_adapter_t *adapter, unsigned flags);
-void disp_pci_shutdown(disp_adapter_t *adapter);
-void *disp_mmap_device_memory(unsigned long long paddr, int size, int prot, int flags);
-void disp_munmap_device_memory(void *addr, int size);
-void *disp_getmem(int size, int prot, int flags);
-void disp_freemem(void *addr, int size);
-unsigned long long disp_phys_addr(void *addr);
-int cache_init(int flags, struct cache_ctrl *cinfo, const char *dllname);
-int cache_fini(struct cache_ctrl *cinfo);
-
 void fpga_queue_send_commands(fpga_ctx_t *ctx, unsigned *cmds, unsigned count);
 void fpga_wait_idle_internal(fpga_ctx_t *ctx);
 
@@ -618,7 +557,6 @@ void ffb_core_blit2(draw_ctx_t *draw, disp_surface_t *src, disp_surface_t *dst, 
 void ffb_ctx_blit(draw_ctx_t *draw, disp_surface_t *src, disp_surface_t *dst, int sx, int sy, int dx, int dy, int width,
                   int height);
 void ffb_ctx_draw_rect(draw_ctx_t *draw, int x1, int y1, int x2, int y2);
-void disp_printf(disp_adapter_t *adapter, const char *format, ...);
 unsigned color_real_to_packed(unsigned format, float red, float green, float blue, float alpha);
 
 int fpga_regmap_init(regmap_t *map);

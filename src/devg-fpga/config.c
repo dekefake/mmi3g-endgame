@@ -19,7 +19,7 @@
 
 static char *tokens[] = {
     "irq", "vsize", "dctrl", "capbuf", "dmachan", "blitter", "vcap", "engine",
-    "debug", "regmap", "pci_idx", "modelist", "invertplanemask", "verbose",
+    "debug", "regmap", "pci_idx", "modelist", "invertplanemask", "verbose", NULL,
 };
 
 int fpga_get_config_data(fpga_t *fpga, const char *options)

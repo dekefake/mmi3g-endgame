@@ -16641,3 +16641,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   difference (`return a - b;`), tested with `== 0`.
 - **One cleanup block shared by all exits, and a later `= 0` stored from the register the error test used**: an error variable that every
   step sets, not early returns.
+- **A constant argument loaded late, in register order, with stack arguments in the call** (GCC 2.95 `-O1`): ours copies the constant to its register ahead of the stack arguments. The call sat in a
+  `static inline` wrapper that got the constant as a parameter (devg-fpga's `set_physical` around `shm_ctl`).
+- **A list or loop pointer that loses its register to a colder variable** (GCC 2.95): a second variable for the start, `for (v = first; v < last; v++)`, shortens the live range of `v` and
+  raises its priority (devg-fpga `alloc_linear`, 46 to 11).
+- **`align * (width / align) + align` against `width / align * align + align`**: the operand order decides whether the quotient shares the register of the result.
