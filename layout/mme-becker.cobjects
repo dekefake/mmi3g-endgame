@@ -474,6 +474,7 @@
 0809b100 src/wmadec/part2/mask_run_level.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809b8e0 src/wmadec/part2/quant_step.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809bde0 src/wmadec/part2/run_level.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809c1c0 src/wmadec/part2/noise_header.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809c660 src/wmadec/part2/huffman_get.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809c760 src/wmadec/part2/lossless_subframe.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809ce20 src/wmadec/part2/lossless_header.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
