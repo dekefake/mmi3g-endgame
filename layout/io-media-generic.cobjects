@@ -233,6 +233,7 @@ v_08090600 .cache/libgsm-1.0.10/src/table.c .data=08090600 -qnx -O2 -fno-delayed
 0807dc60 src/mme-becker/mpega_time.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 0807dfc0 src/mme-becker/mpega_stream.c .rodata=0808dcac -qnx -O2 -fno-function-cse -fno-delayed-branch
 0807e980 src/mme-becker/mpega_parser_ifaces.c .rodata=0808dcf0 -qnx -O2 -fno-function-cse -fno-delayed-branch
+0807eb40 src/io-media-generic/queue_filter.c .rodata=0808de60 .data=08090b34 -qnx -O2 -fno-function-cse -fno-delayed-branch
 080802e0 src/io-media/wms_dcmd.c
 08080360 src/io-media/meta_tag_add.c
 080804a0 src/io-media/wms_wait_event.c
