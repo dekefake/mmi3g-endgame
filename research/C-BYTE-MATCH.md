@@ -16049,3 +16049,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - A load that must stay before a store through another pointer to the same struct type: two different fields of one struct type
   never alias, so the scheduler swaps them. Writing the store through a pointer to the nested part
   (`SMostState *state = &result->m_state; state->m_state = speaker;`) brings the dependence back.
+- Reload registers that rotate through a whole function: find the insns that need one spill register more than the firmware ever uses
+  (`Using reg N for reload` in the `-dg` dump, then the insn number). There a value sits in another register than in the firmware. Two
+  block-local `int length` in different blocks are allocated apart by local-alloc (`r1`); one `length` declared at the top is allocated
+  once by global (`r0`), which frees the spill register and puts every later reload back.
