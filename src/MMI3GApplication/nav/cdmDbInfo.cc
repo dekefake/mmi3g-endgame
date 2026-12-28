@@ -12,6 +12,10 @@ int acquireCdmReadLock(int timeout, const char *user) __asm__("FUN_08e94f8c");
 void releaseCdmReadLock(const char *user) __asm__("FUN_08e94fbc");
 
 extern const char standardCompareFunctionInputPatternText[] __asm__("s_0987c030");
+extern const char noTextText[] __asm__("s_0987c074");
+extern const char endReachedText[] __asm__("s_0987c078");
+extern const char iteratorFilteredText[] __asm__("s_0987c10c");
+extern const char illegalLineText[] __asm__("s_0987c27c");
 extern const char modelText[] __asm__("s_0987c194");
 extern const char languageText[] __asm__("s_0987c19c");
 extern const char sectionText[] __asm__("s_0987c1a8");
@@ -201,6 +205,68 @@ static inline void applyDbInfoFilter(const char *line, SCdmDbInfoIterator *itera
         CDM_TRACE(cdmFileFatal, illegalFilterCharText, CDM_INTERNAL_ERROR, 0x22a, *line);
         break;
     }
+}
+
+static inline int isMissing(const void *data)
+{
+    return data == 0;
+}
+
+static inline int isEither(int value, int first, int second)
+{
+    return (value == first) | (value == second);
+}
+
+static inline int isLetterOffset(unsigned char offset)
+{
+    return offset <= 25;
+}
+
+typedef int (*CdmMatch)(const char *, const SCdmDbInfoIterator *, char *, unsigned int);
+
+int searchDbInfo(const char *begin, const char *end, SCdmDbInfoIterator *iterator, char *text, int size)
+{
+    int result;
+    copyCdmName(text, size, noTextText, -1);
+    if ((isMissing(iterator) | isMissing(end)) || !begin)
+        return CDM_NO_ENTRY;
+    if (iterator->m_filtered)
+        CDM_TRACE(cdmFileFatal, iteratorFilteredText, CDM_INTERNAL_ERROR, 0x267, iterator->m_filtered);
+    const char *line = begin + iterator->m_position;
+    CdmMatch match = matchDbInfoLine;
+    for (;;) {
+        if (line >= end) {
+            CDM_TRACE(cdmFileFatal, endReachedText, -1, 0x276);
+            result = CDM_NO_ENTRY;
+            break;
+        }
+        const unsigned char &kind = *(const unsigned char *)line;
+        int character = *line;
+        if (!character) {
+            result = CDM_NO_ENTRY;
+            break;
+        }
+        if (character == ';')
+            goto next;
+        if (character == '!')
+            goto next;
+        if (isEither(character, '+', '-') || character == '=') {
+            applyDbInfoFilter(line, iterator);
+        } else if (isLetterOffset(kind - 'a') | isLetterOffset(kind - 'A')) {
+            if (!iterator->m_filtered && match(line, iterator, text, size)) {
+                line = skipDbInfoLine(line);
+                iterator->m_position = line - begin;
+                return 0;
+            }
+        } else {
+            CDM_TRACE(cdmFileError, illegalLineText, -1, 0x2a6, character);
+        }
+    next:
+        line = skipDbInfoLine(line);
+    }
+    iterator->m_position = end - begin;
+    __asm__("" : "+r"(result));
+    return result;
 }
 
 int initDbInfoIterator(SCdmDbInfoIterator *iterator, int disc, const char *pattern)

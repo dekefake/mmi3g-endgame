@@ -10631,6 +10631,7 @@ split src/MMI3GApplication/mapviewer/CGCollector_tiles.cc
 split src/MMI3GApplication/mapviewer/NG3D.cc
 split src/MMI3GApplication/mapviewer/CGLetterImageCache.cc
 split src/MMI3GApplication/mapviewer/CGLetterImageCreator_pixels.cc
+split src/MMI3GApplication/mapviewer/CGPRFont.cc
 split src/MMI3GApplication/mapviewer/CGPRFont_glyphs.cc
 split src/MMI3GApplication/mapviewer/CGPRFont_overlap.cc
 split src/MMI3GApplication/mapviewer/CGPRFont_rotate.cc

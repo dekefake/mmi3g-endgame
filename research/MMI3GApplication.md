@@ -2988,10 +2988,6 @@ Differences are the number of instructions of the best draft that differ.
     (priority 0.075 against 0.068 in `.greg`). An ungrouped `+ width - x` gives the index `r13` but another sum. Needs `int ellipsis` cast to
     `UInt16`, `unsigned` switches, `m_defaultGlyph != findGlyph(code)`, `(size - extent) / 2 + (position - start)` and the end of the previous
     glyph from a reference to its `m_origin`. Ruled out: inline tests, loop forms, orders of the two last assignments.
-  - `08cff164` (`CGPRFont` constructor, declared in `CGPRFont.h`): matches except that the firmware zero extends the first and last code
-    again for the size of the index table (combine drops both in ours) and reads the rotation step of old versions with `*position++` where
-    cse turns ours into `data + 8`. Both look like a cse block that ends earlier. Ruled out: reader return types, code locals, null loops.
-  - `08cfed3c` (`CGPRFont::createGlyph`): the firmware tests `angle < 0` again after the assertion and keeps `code` and `isExact` on the stack.
   - `08cfef10` (`CGPRFont::areCrossing`): only float registers differ in the two rotations. Plain `float`s, not `CGPRFFloat`; the four
     test vectors keep their own stack slots. Ruled out: coordinates as `int`, reused variables, factor and term orders, products as locals,
     `-=`/`+=` on the first product. Best: 25 lines with an `int` result, `if (((a && b) || (c && d)) != 0)` and `CGPRFStep(int, int)`.
@@ -3001,9 +2997,6 @@ Differences are the number of instructions of the best draft that differ.
 - `08e21afc` (`responseNav_DiskInfo`): 122 instructions against 123, 23 lines. The original computes the text buffer's address again before
   `setText` and before the destructor, and stores the state through its own address. The found flag before or after the trace, the state
   and the buffer, `int` and `bool`, a separate state assignment and a struct around both were tried.
-- `08e22f70` (`requestRouteNewTrip`): 90 lines. The original gives the two readers separate stack slots (28 and 40, frame 56), ours share one
-  (frame 44). Copy-initialised payloads, inline helpers by value and by reference, a split helper, a ternary and reference-bound temporaries
-  were tried.
 
 - `CG3DRectangleSet::edgeCollapse` (08d0c410): everything matches except the flag of the inner loop, which is in r13 for the guard of
   the loop (ours r1), and the `mov #1,r1; tst r1,r1` of the outer `do while` (ours folded). Shape: `isDone` tested by
@@ -3090,10 +3083,7 @@ Parked functions, each complete in logic; the number is the differing lines.
 
 - Constructors: `08defd28` (`CMostHandle`: masks with `0xffff` and copies `this` to `r0`; no GCC 2.95, 3.3 or 3.4 level and no parameter type
   gives it), `08dd7688` (`CHBMOSTDiagnostics`, 9: the first timer's listener is computed in `r0`).
-- Device scanner: `08ddbe98` (`checkForConflict`, 56: the firmware loads the list access function anew after the loop).
 
-  gives it).
-- Device scanner: `08ddbe98` (`checkForConflict`, 56: the firmware loads the list access function anew after the loop), `08ddc308` (`sendConfiguration`, 17: counter and text pointer swap `r10`/`r11`).
 
 - Parked in the route classes: `08c933c8` (`onRouteChanged`: one stack slot, the tile cache reference in the removal case is at 72, ours
   at 116; numbers of empty trace objects ruled out).
@@ -3115,8 +3105,7 @@ Parked:
 - Order of two instructions: `08e919ac` CCdmMultiDatabaseAccess::init (last two stores; volatile, local, ternary ruled out),
   `08e9041c` getDatabaseNameKind, `08e94b0c` SCdmTraceValue::set.
 - Block layout: `08e936c4` matchIniLine 17, `08e94368` openFiles 63, `08e948e0` CCdmDatabaseFiles::read (stack slots of file and retries swapped)
-  (length check as two flags), `08e96bf0` searchDbInfo 12, `08e92208` getIsoStatus (second
-  `cmp/pz r0` after the stores).
+  (length check as two flags), `08e92208` getIsoStatus (second `cmp/pz r0` after the stores).
 - `08ea4b34` getExternalPoiData 8: data pointer in r7, then copied to r0; result variable and early returns ruled out.
 - `08eaa03c` getPreviousTable 2: `mov #-1,r0` in a delay slot where ours has `nop`.
 - `08eb454c` unloadDestinations 12: loops are right, the address of the unload function goes through r2, ours r1; return types and

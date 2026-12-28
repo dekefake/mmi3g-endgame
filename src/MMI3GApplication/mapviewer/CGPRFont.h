@@ -139,7 +139,7 @@ public:
     void getBaseline(unsigned code, CScreenPoint &baseline) const __asm__("FUN_08cfe670");
     int rotateGlyph(unsigned code, CGPRFGlyph &glyph, int angle, int rotation, int isDirectionWanted, int *advance) const __asm__("FUN_08cfe6f0");
     bool loadGlyph(CGPRFGlyph &glyph) const __asm__("FUN_08cfec84");
-    bool createGlyph(unsigned code, CGPRFGlyph &glyph, int angle, int isDirectionWanted, int *advance, int isExact) const __asm__("FUN_08cfed3c");
+    int createGlyph(unsigned code, CGPRFGlyph &glyph, int angle, int isDirectionWanted, int *advance, int isExact) const __asm__("FUN_08cfed3c");
     static bool areCrossing(const CGPRFGlyph &first, const CGPRFGlyph &second) __asm__("FUN_08cfef10");
     void getBounds(unsigned code, CScreenRect &bounds) const __asm__("FUN_08cff0bc");
 

@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CMostPayloadC1ERKS_=0x0807d454 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN14CNavByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN14CNavByteReaderD1Ev=0x08df0cec _ZN11CMostHandleC1Ev=0x08defd08 _ZN11CMostHandleD1Ev=0x08defd54 _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN14CNavDataBufferD1Ev=0x08defea8 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN18CNavSegmentIdValueC1Ev=0x081b030c _ZN18CNavSegmentIdValueD1Ev=0x081b0388 _ZN20CNavDeviationRequestC1Ev=0x08e3ddb4 _ZN20CNavDeviationRequestD1Ev=0x08e3ddd0 _ZN17CNavDeviationListC1Ev=0x08e3ecec _ZN17CNavDeviationListD1Ev=0x08e3ed6c hbEmptyString=0x09a31390 _ZN23CNavExDeviceRouteClientC1Ev=0x08e23a24 _ZTV17CNavExDeviceRoute=0x098639ac _ZN17CNavExDeviceRouteC1Ei=0x08e23a74 */
 #include "CNavExDeviceRoute.h"
 
+extern const CHBTraceInfo requestNewTripTrace __asm__("d_09d10940");
+extern const char requestNewTripErrorMessage[] __asm__("s_09863a1c");
 extern const CHBTraceInfo requestGetRouteSectionsTrace __asm__("d_09d1094c");
 extern const char requestGetRouteSectionsMessage0[] __asm__("s_09863c9c");
 extern const char requestGetRouteSectionsMessage1[] __asm__("s_09863ce4");
@@ -31,6 +33,49 @@ CNavExDeviceRoute::CNavExDeviceRoute(int instance)
     m_device->routeCapabilities().setBuffered(1);
     m_device->routeSectionChanged().setBuffered(1);
     registerClients();
+}
+
+class CNavExNewTripFunction : public CNavExFunction {
+public:
+    const CMostPayload &trip() __asm__("FUN_08dffab8");
+    const CMostPayload &trip(long long key) __asm__("FUN_08dffb2c");
+};
+
+struct SNewTripKey {
+    int m_target;
+    int m_device;
+    int m_session;
+};
+
+static inline int readNewTrip(const CMostPayload &payload, CNavTrip &trip, int &mode, CNavLocationCriteria &destination)
+{
+    int ok = trip.parse(payload);
+    CNavByteReader reader(payload);
+    reader.readMode(mode);
+    if (ok)
+        ok = destination.parse(payload);
+    return ok;
+}
+
+int CNavExDeviceRoute::requestRouteNewTrip(const CMostHandle &handle, CNavTrip &trip, int &mode, CNavLocationCriteria &destination)
+{
+    CHBTrace trace(&requestNewTripTrace);
+    int ok;
+    CNavExNewTripFunction &function = *(CNavExNewTripFunction *)((char *)m_device + 0x56f8);
+    if (handle.isAcknowledged()) {
+        ok = readNewTrip(CMostPayload(function.trip(handle.key())), trip, mode, destination);
+    } else {
+        CMostPayload payload(function.trip());
+        SNewTripKey key;
+        ok = readNewTrip(payload, trip, mode, destination);
+    }
+    if (!ok) {
+        trace.info(requestNewTripErrorMessage);
+        trip.clear();
+        mode = ok;
+        destination.clear();
+    }
+    return ok;
 }
 
 int CNavExDeviceRoute::requestRI_GetRouteSections(const CMostHandle &handle, int &routeHandle, int &count, int &mode, CNavByteList &types, CNavSegmentId &from, int &includeScope, CNavSegmentId &scope)

@@ -17,6 +17,9 @@ extern const CHBTraceInfo traceScanner __asm__("d_09d0fe00");
 extern const CHBTraceInfo traceStartScan __asm__("d_09d0fe0c");
 extern const CHBTraceInfo traceStatus __asm__("d_09d0fddc");
 extern const char s_file[] __asm__("s_09854d74");
+extern const char s_wrongInitialized[] __asm__("s_09854e08");
+extern const char s_multipleConflict[] __asm__("s_09854e40");
+extern const char s_differentConflict[] __asm__("s_09854e78");
 extern const char s_rescanTimeout[] __asm__("s_09854eb4");
 extern const char s_registryChanged[] __asm__("s_09854f18");
 extern const char s_allocLength[] __asm__("s_09854f34");
@@ -123,6 +126,58 @@ void CGDeviceScanner::setConfigurationOk()
     m_broker->changeCommunicationState(anyContext, 1);
     if (m_nodeCount != 1)
         m_netService->setRegistryValid(1);
+}
+
+static inline int isExcluded(unsigned short type, unsigned short id)
+{
+    return type == 15 || id == 0 || (id >= 0xffd && id <= 0xfff) || (id >= 0x300 && id <= 0x4ff);
+}
+
+int CGDeviceScanner::checkForConflict(const CHBMostChipMessage &message)
+{
+    CHBTrace trace(&traceConflict);
+    int conflict = CONFLICT_NONE;
+    int position;
+    unsigned short deviceId = message.deviceId();
+    unsigned short type = (deviceId & 0xf000) >> 12;
+    unsigned short id = deviceId & 0xfff;
+    const unsigned char &instance = message.position();
+    position = instance;
+    if (isExcluded(type, id)) {
+        trace.info(s_wrongInitialized, message.deviceId());
+        m_devices[position].conflicts++;
+        conflict = CONFLICT_UNINITIALIZED;
+    } else if (deviceId == OWN_DEVICE_ID) {
+        trace.info(s_multipleConflict, deviceId);
+        m_devices[position].conflicts++;
+        conflict = CONFLICT_MULTIPLE;
+    } else {
+        for (unsigned i = 0; i < MAX_POSITIONS; i++) {
+            if (conflict != CONFLICT_NONE)
+                break;
+            int current = m_devices[i].deviceId;
+            if (current == message.deviceId() && i != position) {
+                trace.info(s_multipleConflict, message.deviceId());
+                m_devices[i].conflicts++;
+                m_devices[position].conflicts++;
+                conflict = CONFLICT_MULTIPLE;
+                break;
+            }
+        }
+        if (conflict == CONFLICT_NONE) {
+            int index = instance;
+            int stored = m_devices[index].deviceId;
+            if (stored != 0) {
+                stored = m_devices[index].deviceId;
+                if (stored != message.deviceId()) {
+                    trace.info(s_differentConflict, message.deviceId());
+                    m_devices[position].conflicts++;
+                    conflict = CONFLICT_DIFFERENT;
+                }
+            }
+        }
+    }
+    return conflict;
 }
 
 CGDeviceScanner::~CGDeviceScanner()
@@ -297,11 +352,6 @@ void CGDeviceScanner::startScan()
     } else {
         startValidation();
     }
-}
-
-static inline int isExcluded(unsigned short type, unsigned short id)
-{
-    return type == 15 || id == 0 || (id >= 0xffd && id <= 0xfff) || (id >= 0x300 && id <= 0x4ff);
 }
 
 void CGDeviceScanner::onAnswerFromIgnoredDevice(const CHBMostChipMessage &message)
