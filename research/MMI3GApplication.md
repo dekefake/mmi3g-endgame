@@ -2693,11 +2693,6 @@ Parked:
   reuses `used` for the year and so returns the wrong value; the firmware returns 7. Draft `out/keep/08f77930.cc`.
 - `08f6be34` (`CSGBrowserPayload(CValueStream &)`) runs to `08f6bebc`; its `R` range in `layout/MMI3GApplication.hnav.bodies` stops at
   `08f6be7c`. The source covers the whole function.
-- `0935fc08` (`CGMapSoftScrollingCurveProfile::setSpeed`): 3 instructions: before `m_offset = m_fullOffset` the firmware reads the `y` it has just
-  stored back from memory, ours still has it in `fr0`/`fr1`. Ruled out: copies by member, setter, reference and pointer, reference locals for
-  either offset, every form of the speed test, `do … while (0)`.
-  Swapped arms are worse.
-  Also ruled out: about 1,250 forms of `isFaster` and the test. Draft `out/keep/0935fc08.cc`.
 
   087be91c 087cfe34` start inside another function or are static initialiser glue. `087913cc 087a3270 087baca8`
   read their caller's registers.
