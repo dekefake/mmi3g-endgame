@@ -1,0 +1,32 @@
+--- a/munmap.c
++++ b/munmap.c
+@@ -20,23 +20,22 @@
+ 
+ #include <inttypes.h>
+ #include <sys/mman.h>
++struct __posix_typed_mem_info64 {
++	_Uint64t			posix_tmi_length;
++	_Uint32t			__reserved[4];
++};
+ #include <sys/memmsg.h>
+ 
+ int 
+-munmap_flags(void *addr, size_t len, unsigned flags) {
++munmap(void *addr, size_t len) {
+ 	mem_ctrl_t						msg;
+ 
+ 	msg.i.type = _MEM_CTRL;
+ 	msg.i.subtype = _MEM_CTRL_UNMAP;
+ 	msg.i.addr = (uintptr_t)addr;
+ 	msg.i.len = len;
+-	msg.i.flags = flags;
++	msg.i.flags = 0;
+ 	return MsgSendnc(MEMMGR_COID, &msg.i, sizeof msg.i, 0, 0);
+ }
+ 
+-int 
+-munmap(void *addr, size_t len) {
+-	return munmap_flags(addr, len, 0);
+-}
+-
+ __SRCVERSION("munmap.c $Rev: 153052 $");

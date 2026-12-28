@@ -1,0 +1,10 @@
+const char _QNX_info_devg_fpga[256] =
+    "NAME=devg-fpga.so\0"
+    "DATE=2007/12/14_09-31-44_UTC\0"
+    "HOST=OEVSP510\0"
+    "USER=GHuber\0"
+    "PLABEL=PL_qnx_devg-fpga_07505A\0"
+    "QNX_VERSION=632\0"
+    "QNX_LABEL=RL_qnx_os_632_PSP3_07414A\0"
+    "GCC_VERSION=3.4.4\0"
+    "CPU=sh";

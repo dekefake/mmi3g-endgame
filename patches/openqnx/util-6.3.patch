@@ -1,0 +1,11 @@
+--- a/util.c
++++ b/util.c
+@@ -73,7 +73,7 @@
+ 	#define get_return_addr()			0
+ #elif defined(__MIPS__) || defined(__SH__) || defined(__ARM__)
+ 	// These processors don't support "1" as an argument to the built-in.
+-	#define get_return_addr() 			((int)__builtin_return_address(0))
++	#define get_return_addr() 			({ int *p = (int *)__builtin_frame_address(0) + 1; __asm__("" : "+r"(p)); *p; })
+ #else
+ 	#define get_return_addr() 			((int)__builtin_return_address(1))
+ #endif

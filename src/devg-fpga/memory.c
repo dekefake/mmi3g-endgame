@@ -41,13 +41,6 @@ typedef struct mem_funcs {
     void *get_alloc_layer_info;
 } mem_funcs_t;
 
-void *disp_vm_create_pool(disp_adapter_t *adapter, disp_surface_t *surface, int align);
-int disp_vm_destroy_pool(disp_adapter_t *adapter, void *pool);
-disp_surface_t *disp_vm_alloc_surface(void *pool, int width, int height, int stride, unsigned format,
-                                      unsigned flags);
-int disp_vm_free_surface(disp_adapter_t *adapter, disp_surface_t *surface);
-unsigned long disp_vm_mem_avail(void *pool);
-
 int fpga_mem_init(disp_adapter_t *adapter);
 void fpga_mem_fini(disp_adapter_t *adapter);
 int fpga_mem_reset(disp_adapter_t *adapter);
@@ -57,7 +50,7 @@ disp_surface_t *fpga_alloc_layer_surface(disp_adapter_t *adapter, int *displays,
                                          unsigned layerFormat, int surfaceIndex, int width, int height,
                                          unsigned flags, unsigned sflags);
 int fpga_free_surface(disp_adapter_t *adapter, disp_surface_t *surface);
-unsigned long fpga_mem_avail(disp_adapter_t *adapter);
+unsigned long fpga_mem_avail(disp_adapter_t *adapter, unsigned flags);
 int fpga_query_apertures(disp_adapter_t *adapter, aperture_t *apertures);
 int fpga_query_surface(disp_adapter_t *adapter, disp_surface_t *surface, surface_info_t *info);
 int fpga_get_alloc_info(disp_adapter_t *adapter, int width, int height, unsigned format, unsigned flags,
@@ -203,11 +196,11 @@ int fpga_free_surface(disp_adapter_t *adapter, disp_surface_t *surface)
     return disp_vm_free_surface(adapter, surface);
 }
 
-unsigned long fpga_mem_avail(disp_adapter_t *adapter)
+unsigned long fpga_mem_avail(disp_adapter_t *adapter, unsigned flags)
 {
     if (!adapter->pool)
         return 0;
-    return disp_vm_mem_avail(adapter->pool);
+    return disp_vm_mem_avail(adapter->pool, flags);
 }
 
 int fpga_query_apertures(disp_adapter_t *adapter, aperture_t *apertures)

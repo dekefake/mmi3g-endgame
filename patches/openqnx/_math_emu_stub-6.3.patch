@@ -1,0 +1,16 @@
+--- a/_math_emu_stub.c
++++ b/_math_emu_stub.c
+@@ -27,13 +27,9 @@
+ 
+ void
+ _math_emu_stub(unsigned sigcode, void **pdata, void *regs) {
+-	int saved_errno;
+ 	unsigned ret;
+ 
+-	saved_errno = errno;
+ 	ret = _emulator_callout(sigcode, pdata, regs);
+-	errno = saved_errno;
+-
+ 	SignalFault(ret, regs, 0);
+ }
+ 

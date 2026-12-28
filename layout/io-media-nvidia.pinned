@@ -8,9 +8,9 @@
 #: patch FUN_08050cf4
 08058400 src/io-media-nvidia/nvaudio_track_free.cc
 #: patch FUN_080585cc
-08089480 src/io-media-nvidia/wms_stop.c
+08089480 src/io-media/wms_stop.c
 #: patch FUN_08089480
-08088ee0 src/io-media-nvidia/wms_device.c
+08088ee0 src/io-media/wms_device.c
 #: patch FUN_08088ee0
 #: patch FUN_08089040
 #: patch FUN_080890e0
@@ -47,9 +47,9 @@
 00000000 src/io-media-nvidia/nv_bt_src_latm.c
 080604bc src/io-media-nvidia/nvaudio_send_command.c
 #: patch FUN_080604bc
-0808a020 src/io-media-nvidia/wms_poller.c
+0808a020 src/io-media/wms_poller.c
 #: patch FUN_0808a020
-080895a0 src/io-media-nvidia/wms_metadata.c
+080895a0 src/io-media/wms_metadata.c
 #: patch FUN_080895a0
 #: patch FUN_08089660
 #: patch FUN_08089720

@@ -17,6 +17,38 @@ Working notes for the io-media-generic whole link (`PLAN.md`): QNX's io-media wi
   left over, with the `braf` tables (word and byte entries, relative to `braf` + 4) read as data. It covers every
   instruction. Ghidra's auto-analysis had not finished after ten minutes.
 
+## Shared sources
+
+- The two io-media binaries hold the same QNX code at other addresses. Sources both build are in `src/io-media/`, what only
+  one of them has in `src/io-media-nvidia/` and `src/io-media-generic/`. The parser, reader and gsm code comes from
+  `src/mme-becker/`, `src/mmf/`, `src/libgsm/` and `src/libmmfilter/`.
+- Shared sources name the High's addresses. `layout/io-media-generic.map` holds the shift of each address range and
+  `tools/relabel.py` rewrites the labels and pool constants of the compiler output with it. Sources in
+  `src/io-media-generic/` name the Basic's addresses and are not translated.
+- `-redefine-sym=<a>=<b>` on a cobjects line renames a symbol of the object, so that one source can be placed several times.
+  A `v_<address>` line is an object with data only.
+- A cobjects line without compiler flags takes the source's `cflags:` line, and without one
+  `-qnx -O1 -fno-function-cse -fno-delayed-branch`. The filter and reader code is `-O2` with the same options.
+  `main.c` and `mm_get_graph_error.c` are GCC 3.3.5 in the High and 2.95 here.
+- Published sources: libgsm 1.0.10 (`-O2 -DWAV49 -DNDEBUG`, fetched by the build), libgcc from QNX's GCC 2.95 branch
+  (`08082d80`-`08083400`) and slog from openQNX.
+
+## Left in asm
+
+QNX's stock graph modules, 312 of 1088 functions and 58.7 of 196.3 KB of code. Neither the High nor mme-becker has a close
+counterpart, and no published source is known.
+
+| Code | Module | Functions | Bytes |
+|---|---|---|---|
+| `080433e0`-`08048f00` | `cam_trackplayer`, `cdda_trackplayer` | 91 | 16518 |
+| `0804ec60`-`08050ec0` | `trackcopier` | 28 | 6228 |
+| `08050f60`-`08052c20` | trackplayer graph builder | 31 | 4974 |
+| `080584c0`-`0805b1a0` | `trackplayer` | 38 | 8618 |
+| `080666e0`-`0806b400` | `audio_writer`, `wavfile_writer`, `rawfile_writer` | 79 | 13974 |
+| `08070580`-`08071dc0` | `cdda_parser` | 13 | 3828 |
+| `0807eb40`-`0807fae0` | `queue_filter` | 21 | 3232 |
+| `0807fae0`-`080802e0` | `wms_streamer` | 11 | 1334 |
+
 ## Bluetooth module
 
 `src/io-media-generic/a2dp_player.c` is one object of the original: `.text` `0804d740`-`0804ec44`, `.rodata`

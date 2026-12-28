@@ -1,0 +1,149 @@
+src/PrintTime/main.c
+libgcc:set_fpscr
+libgcc:divdi
+libgcc:udivmoddi4
+libgcc:clz
+libgcc:udivsi3_i4
+$OPENQNX/trunk/lib/c/1a/system.c
+$OPENQNX/trunk/lib/c/ansi/atexit.c
+$OPENQNX/trunk/lib/c/ansi/exit.c
+kercall:ClockTime
+$OPENQNX/trunk/lib/c/kercalls/__ker_err.c
+$OPENQNX/trunk/lib/c/qnx/spawn.c -patch=spawn-6.3
+$OPENQNX/trunk/lib/c/services/slog.c -patch=slog-static-6.3
+$OPENQNX/trunk/lib/c/stdio/vsnprint.c
+$OPENQNX/trunk/lib/c/stdio/xprintf.c -patch=xprintf
+$OPENQNX/trunk/lib/c/stdio/xputfld.c -patch=xputfld-6.3
+$OPENQNX/trunk/lib/c/stdio/xputstr.c -patch=xputstr
+$OPENQNX/trunk/lib/c/stdio/xputtxt.c
+$OPENQNX/trunk/lib/c/string/memchr.c -leaf
+$OPENQNX/trunk/lib/c/string/memcmp.c -leaf
+$OPENQNX/trunk/lib/c/string/sh/memcpy.s
+$OPENQNX/trunk/lib/c/string/strchr.c -leaf
+$OPENQNX/trunk/lib/c/string/strlen.c -leaf
+$OPENQNX/trunk/lib/c/support/__get_errno_ptr.c -patch=__get_errno_ptr -leaf
+$OPENQNX/trunk/lib/c/support/sh/__stackavail.c -patch=__stackavail -leaf
+$OPENQNX/trunk/lib/c/support/_init_libc.c -patch=_init_libc
+$OPENQNX/trunk/lib/c/support/_math_emu_stub.c -patch=_math_emu_stub-6.3
+$OPENQNX/trunk/lib/c/support/_math_emu_callout.c
+$OPENQNX/trunk/lib/c/unix/pathfind.c
+$OPENQNX/trunk/lib/c/xopen/stat64.c -patch=stat64-6.3
+$OPENQNX/trunk/lib/c/1/access.c -patch=access-6.3
+$OPENQNX/trunk/lib/c/1/close.c
+$OPENQNX/trunk/lib/c/1/open.c
+$OPENQNX/trunk/lib/c/1/sigaction.c
+$OPENQNX/trunk/lib/c/1/sigaddset.c -patch=sigaddset
+$OPENQNX/trunk/lib/c/1/sigempset.c -patch=sigempset -leaf
+$OPENQNX/trunk/lib/c/1/sigfillset.c -patch=sigfillset -leaf
+$OPENQNX/trunk/lib/c/1/sigprocmask.c
+$OPENQNX/trunk/lib/c/1/sh/sigstub.S -patch=sigstub
+$OPENQNX/trunk/lib/c/1/waitpid.c
+$OPENQNX/trunk/lib/c/1/write.c
+$OPENQNX/trunk/lib/c/1a/confstr.c -patch=confstr
+$OPENQNX/trunk/lib/c/1c/sh/__my_thread_exit.s
+$OPENQNX/trunk/lib/c/1c/pthread_exit.c -D_HAS_POSIX_C_LIB=1 -patch=pthread_exit
+$OPENQNX/trunk/lib/c/1c/pthread_key_data.c
+$OPENQNX/trunk/lib/c/1c/pthread_mutex_lock.c -patch=pthread_mutex_lock
+$OPENQNX/trunk/lib/c/1c/pthread_mutex_unlock.c -patch=pthread_mutex_unlock
+$OPENQNX/trunk/lib/c/alloc/_free.c
+$OPENQNX/trunk/lib/c/alloc/_malloc.c
+$OPENQNX/trunk/lib/c/alloc/malloc.c -DNDEBUG -patch=malloc -leaf=_msize
+$OPENQNX/trunk/lib/c/alloc/util.c -leaf=mcheck_error -patch=util-6.3
+$OPENQNX/trunk/lib/c/ansi/_atexit.c
+$OPENQNX/trunk/lib/c/ansi/_cleanup.c -patch=_cleanup
+$OPENQNX/trunk/lib/c/ansi/_exit.c
+$OPENQNX/trunk/lib/c/ansi/getenv.c
+$OPENQNX/trunk/lib/c/ansi/xctype.c -D_HAS_POSIX_C_LIB=1
+$OPENQNX/trunk/lib/c/ansi/xmbtowc.c -D_HAS_POSIX_C_LIB=1 -patch=xmbtowc
+$OPENQNX/trunk/lib/c/ansi/xstate.c -D_HAS_POSIX_C_LIB=1
+$OPENQNX/trunk/lib/c/ansi/xwctomb.c -D_HAS_POSIX_C_LIB=1
+kercall:ConnectClientInfo
+kercall:ConnectDetach_r
+kercall:ConnectAttach
+kercall:ConnectDetach
+kercall:MsgSendvnc
+kercall:MsgSendv
+kercall:MsgSendvnc_r
+kercall:MsgSend
+kercall:SignalReturn
+kercall:SignalProcmask
+kercall:SignalAction
+kercall:SignalFault
+kercall:SyncMutexLock_r
+kercall:SyncMutexUnlock_r
+kercall:ThreadDestroy_r
+kercall:__SysCpupageGet
+kercall:__SysCpupageSet
+$OPENQNX/trunk/lib/c/services/sysmgr_confstr_set.c
+$OPENQNX/trunk/lib/c/stdio/fileno.c -leaf
+$OPENQNX/trunk/lib/c/stdio/vsprintf.c
+$OPENQNX/trunk/lib/c/stdio/xfiles.c -D_HAS_POSIX_C_LIB=1 -patch=xfiles-6.3
+$OPENQNX/trunk/lib/c/stdio/xldtob.c -patch=xldtob-6.3
+$OPENQNX/trunk/lib/c/stdio/xlitob.c
+$OPENQNX/trunk/lib/c/stdio/xsprout.c
+$OPENQNX/trunk/lib/c/stdio/xsyslock.c -D_HAS_POSIX_C_LIB=1 -patch=xsyslock-6.3
+$OPENQNX/trunk/lib/c/string/sh/memset.s
+$OPENQNX/trunk/lib/c/string/sh/strcpy.s
+$OPENQNX/trunk/lib/c/string/strrchr.c -leaf
+$OPENQNX/trunk/lib/c/support/__tls.c -leaf
+$OPENQNX/trunk/lib/c/support/_conf_get.c -patch=_conf_get-6.3
+$OPENQNX/trunk/lib/c/support/_connect.c
+$OPENQNX/trunk/lib/c/support/_connect_entry.c -patch=_connect_entry
+$OPENQNX/trunk/lib/c/support/_connect_combine.c
+$OPENQNX/trunk/lib/c/support/_connect_ctrl.c -patch=_connect_ctrl-6.3
+$OPENQNX/trunk/lib/c/support/_devctl.c
+$OPENQNX/trunk/lib/c/support/_math_emu_load.c -leaf
+$OPENQNX/trunk/lib/c/support/_vopen.c
+$OPENQNX/trunk/lib/c/unix/wait4.c
+$OPENQNX/trunk/lib/c/xopen/waitid.c
+$OPENQNX/trunk/lib/c/1/fork.c
+$OPENQNX/trunk/lib/c/1/getpgrp.c
+$OPENQNX/trunk/lib/c/1/getpid.c -patch=getpid -leaf
+$OPENQNX/trunk/lib/c/1/isatty.c
+$OPENQNX/trunk/lib/c/1/sysconf.c -patch=sysconf-6.3
+$OPENQNX/trunk/lib/c/1c/pthread_equal.c -leaf
+$OPENQNX/trunk/lib/c/1c/pthread_mutex_trylock.c -patch=pthread_mutex_trylock
+$OPENQNX/trunk/lib/c/1c/pthread_once.c -patch=pthread_once
+$OPENQNX/trunk/lib/c/1c/pthread_self.c -patch=pthread_self -leaf
+$OPENQNX/trunk/lib/c/alloc/_realloc.c
+$OPENQNX/trunk/lib/c/alloc/amblksiz.c
+$OPENQNX/trunk/lib/c/alloc/band.c -DNDEBUG -patch=band -leaf=checkListNode,_block_mem_malloc_align
+$OPENQNX/trunk/lib/c/alloc/barena.c -patch=barena
+$OPENQNX/trunk/lib/c/alloc/compat.c -leaf=mprobe
+$OPENQNX/trunk/lib/c/alloc/dlist.c -DNDEBUG -leaf=__ac_enqueue,__ac_dequeue,__ac_dequeue_tail,__flist_queue_lifo,__flist_queue_fifo,_check_arena,delmem_precache,_list_gc -patch=dlist-6.3
+$OPENQNX/trunk/lib/c/alloc/flist.c -patch=flist -leaf=__malloc_getflistptr,__closest_power_of_2,__flist_dequeue_bin
+$OPENQNX/trunk/lib/c/alloc/malloc-config.c -D__static_Bands=__Bands -D__static_nband=__nband
+$OPENQNX/trunk/lib/c/ansi/__exit.c
+$OPENQNX/trunk/lib/c/ansi/_findenv.c
+$OPENQNX/trunk/lib/c/ansi/ldiv.c
+$OPENQNX/trunk/lib/c/ansi/xldscale.c
+$OPENQNX/trunk/lib/c/ansi/xldunsca.c
+$OPENQNX/trunk/lib/c/ansi/xmtx.c -D_HAS_POSIX_C_LIB=1 -D__INLINE_FUNCTIONS__
+$OPENQNX/trunk/lib/c/ansi/xwcstate.c -D_HAS_POSIX_C_LIB=1
+kercall:ConnectFlags_r
+kercall:MsgSendnc_r
+kercall:MsgSendnc
+kercall:ThreadDestroy
+kercall:TimerTimeout_r
+$OPENQNX/trunk/lib/c/services/procmgr_session.c
+$OPENQNX/trunk/lib/c/stdio/xgenld.c
+$OPENQNX/trunk/lib/c/string/atoi.c
+$OPENQNX/trunk/lib/c/string/memmove.c
+$OPENQNX/trunk/lib/c/string/strncmp.c -leaf
+$OPENQNX/trunk/lib/c/string/strncpy.c -leaf
+$OPENQNX/trunk/lib/c/1b/mmap.c -patch=mmap-6.3
+$OPENQNX/trunk/lib/c/1b/munmap.c -patch=munmap-6.3
+$OPENQNX/trunk/lib/c/1c/pthread_mutex_init.c
+$OPENQNX/trunk/lib/c/1c/pthread_mutex_destroy.c
+$OPENQNX/trunk/lib/c/alloc/core.c -patch=core -leaf=core_get,core_put,core_enable
+$OPENQNX/trunk/lib/c/ansi/div.c
+$OPENQNX/trunk/lib/c/ansi/localeco.c -D_HAS_POSIX_C_LIB=1
+$OPENQNX/trunk/lib/c/ansi/xdscale.c -patch=xdscale
+$OPENQNX/trunk/lib/c/ansi/xdunscal.c
+$OPENQNX/trunk/lib/c/ansi/xstoint.c
+$OPENQNX/trunk/lib/c/ansi/xvalues.c -D_HAS_POSIX_C_LIB=1
+kercall:SyncDestroy_r
+kercall:SyncTypeCreate_r
+$OPENQNX/trunk/lib/c/ansi/xdnorm.c -leaf
+libgcc:movstr_i4
+libgcc:sdivsi3_i4

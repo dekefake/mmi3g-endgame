@@ -551,6 +551,14 @@ Its libsupc++.a is PIC and lost the functions and variables nothing references i
 object that uses it (crtbegin too: `__dso_handle`, `__cxa_finalize`, `_Jv_RegisterClasses`) is built from source,
 is ld's to lay out: its slot order (ld's hash-table traversal) came out as the original's.
 
+QNX 6.3's static libc.a (`src/PrintTime/objects.txt`) is openQNX's libc at 2.95.3 `-O2 -fdelayed-branch -msmallpools`,
+assembled with `--no-pad-sections` (the libgcc members without it). Its leaf functions do not save `pr`
+(`-fcall-used-pr`, for the whole object or spliced per function), and kernel calls come from `mkkercalls`. Older than
+openQNX, it needs the `patches/openqnx/*-6.3.patch` differences; most patches made for vdev-flexgps's libc fit too,
+but not all (`xctype`, `localeco`, `div` and `ldiv` match unpatched). Objects lie in the order the linker pulled them from the archive: alphabetical by directory, one pass per
+round of references. When `.rodata` is a word short although every function matches, look for a `static const` a
+patch dropped: 2.95 folds its value but still emits it (`fixneg` in `div`, `vpsize` in `xputfld`).
+
 Binaries whose `main` is GCC 3.4 get their libgcc from QNX's GCC 3.4 `lib1funcs.asm`: FILE symbols
 `lib1funcs.asm, <command line>, <built-in>, gcc//, lib1funcs.asm` (gas puts each `.file` at the front, so
 `lib1funcs-3.4.s` lists them in cpp order), one object per `L_<name>` (`--defsym`, the symbol removed with
@@ -2151,6 +2159,8 @@ plain ones leave a `TEXTREL`. `__clz_tab` has to be `.hidden` there for the GOT 
 match (deva-ctrl-hbfab). An exported `__clz_tab` and `__ashldi3`, `__divdi3_i4`, `__udivdi3_i4` and
 `__udivmoddi4` in one 32-byte aligned run padded with `nop`s are GCC 3.4's own `libgcc2` object
 (`qnx/libgcc/libgcc-3.4-fpic.s`, assembled without `--no-pad-sections`).
+Zero fill after some functions of a library block and `nop`s after the others mark where its objects end: the zeros
+are ld's, between objects assembled with `--no-pad-sections` (devg-fpga's `libcache`: three objects, not one).
 
 An undefined global `_start` in a shared library's `.symtab` (not in `.dynsym`) comes from `-u _start` on the link;
 `-e _start` does not add it. Local `__pic__`/`__PIC__` symbols right after the C object's FILE symbol mean it was
@@ -5988,3 +5998,6 @@ addresses to the other's, so one set of sources and layouts builds both (`resear
   firmware. Write such a constant another way (`~0xf7f80000`).
 - Map PLT entries by import name: their order follows the first reference, which moves.
 - `.ctors` and `.dtors` gain or lose single words where a file is only in one of the builds.
+- Two different programs with common code (the two io-media) can share sources too: keep one program's addresses in the
+  source and translate the labels and pool constants of the compiler output (`tools/relabel.py` with a `fwmap.py` map).
+  Names, flags and layouts stay per binary. Compare the flags first: the same source can be another compiler's there.

@@ -1,0 +1,20 @@
+--- a/_conf_get.c
++++ b/_conf_get.c
+@@ -72,7 +72,7 @@
+ 					}
+ 
+ 					i = *value;
+-					switch(item & _CONF_MOD_MASK) {
++					switch((int)(item & _CONF_MOD_MASK)) {
+ 					case _CONF_NUM_MIN:
+ 						*value = (i == -1) ? num : min(i, num);
+ 						break;
+@@ -130,7 +130,7 @@
+ 				} else if(num) {
+ 					int		status;
+ 
+-					if((status = _conf_get((long *)num, name, value, str)) != -1) {
++					if(status = _conf_get((long *)num, name, value, str) != -1) {
+ 						return status;
+ 					}
+ 				}

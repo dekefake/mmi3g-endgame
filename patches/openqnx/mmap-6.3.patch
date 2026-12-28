@@ -1,0 +1,57 @@
+--- a/mmap.c
++++ b/mmap.c
+@@ -22,12 +22,16 @@
+ #include <errno.h>
+ #include <inttypes.h>
+ #include <sys/mman.h>
++struct __posix_typed_mem_info64 {
++	_Uint64t			posix_tmi_length;
++	_Uint32t			__reserved[4];
++};
+ #include <sys/memmsg.h>
+ 
+ 
+ void *
+-_mmap2(void *addr, size_t len, int prot, int flags, int fd, off64_t off, 
+-		unsigned align, unsigned preload, void **base, size_t *size) {
++_mmap(void *addr, size_t len, int prot, int flags, int fd, off64_t off, 
++		unsigned align, void **base, size_t *size) {
+ 	mem_map_t						msg;
+ 
+ 	msg.i.type = _MEM_MAP;
+@@ -39,7 +43,7 @@
+ 	msg.i.fd = fd;
+ 	msg.i.offset = off;
+ 	msg.i.align = align;
+-	msg.i.preload = preload;
++	msg.i.preload = 0;
+ 	msg.i.reserved1 = 0;
+ 	if(MsgSendnc(MEMMGR_COID, &msg.i, sizeof msg.i, &msg.o, sizeof msg.o) == -1) {
+ 		return MAP_FAILED;
+@@ -56,7 +60,7 @@
+ 
+ void *
+ mmap64(void *addr, size_t len, int prot, int flags, int fd, off64_t off) {
+-	return _mmap2(addr, len, prot, flags, fd, off, 0, 0, 0, 0);
++	return _mmap(addr, len, prot, flags, fd, off, 0, 0, 0);
+ }
+ 
+ 
+@@ -72,16 +76,8 @@
+ 
+ void *
+ mmap(void *addr, size_t len, int prot, int flags, int fd, off_t off) {
+-	return _mmap2(addr, len, prot, flags, fd, (uoff_t)off, 0, 0, 0, 0);
++	return mmap64(addr, len, prot, flags, fd, (uoff_t)off);
+ }
+ 
+ 
+-// Nobody should be using this function, so we can think about removing
+-// in a while.
+-void *
+-_mmap(void *addr, size_t len, int prot, int flags, int fd, off64_t off, 
+-		unsigned align, void **base, size_t *size) {
+-	return _mmap2(addr, len, prot, flags, fd, off, align, 0, base, size);
+-}
+-
+ __SRCVERSION("mmap.c $Rev: 153052 $");
