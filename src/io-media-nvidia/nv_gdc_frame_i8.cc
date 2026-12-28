@@ -40,8 +40,8 @@ struct hd_slc {
     int m16;
     int mc;
     char padf2c[0xf38 - 0xf2c];
-    int left;
-    int top;
+    unsigned left;
+    unsigned top;
 };
 
 struct hd_xform {
@@ -49,8 +49,8 @@ struct hd_xform {
     virtual void dequant4(short *b, int qp, unsigned char *s);
     virtual void idct4(short *b);
     virtual void scan8(char *c, short *b, int ll);
-    virtual int dequant8(short *b, int qp, unsigned char *s);
-    virtual int idct8(short *b);
+    virtual void dequant8(short *b, int qp, unsigned char *s);
+    virtual void idct8(short *b);
     virtual void dequant_dc16(short *d, int qp, int s);
     virtual void idct_dc16(short *d);
     virtual void dequant_dc(short *b, int qp, int s);
@@ -74,9 +74,6 @@ struct hd_gdc {
     char pad1b8[0x33c - 0x1b8];
     hd_ctx q;
 
-    hd_xform *Xf() { return q.xf; }
-    hd_slc *Slc() { return q.slc; }
-    hd_pps *Pps() { return q.pps; }
     void predc(int mode, const unsigned char *s, int stride, nv_blk8 *d) __asm__("FUN_08286820");
     void frame_i8() __asm__("FUN_08253c40");
     void pred8(int mode, const unsigned char *s, int stride, nv_blk8 *d, int a, int b) __asm__("FUN_082870c0");
@@ -94,6 +91,7 @@ static inline int hd_clip(int v)
     return r;
 }
 
+
 void hd_gdc::frame_i8()
 {
     nv_blk8 p[8];
@@ -107,19 +105,17 @@ void hd_gdc::frame_i8()
         y = (k & 2) * 4;
         if (!nopred)
             pred8(q.slc->imode8[k], q.slc->pl[0] + (q.slc->ystride * y + x), q.slc->ystride, p,
-                  (y == 0) & (q.slc->top == 0), (x == 0) & (q.slc->left == 0));
+                  (q.slc->top == 0) & (y == 0), (q.slc->left == 0) & (x == 0));
         if ((q.mb->cbp8 >> k) & 1) {
             q.xf->scan8(q.slc->coef8[k], b8, q.slc->lossless != 0);
-            Xf()->dequant8(b8, Pps()->qp, Slc()->scale8);
         } else {
             hd_memset(b8, 0, sizeof b8);
         }
+        q.xf->dequant8(b8, q.pps->qp, q.slc->scale8);
         q.xf->idct8(b8);
         for (r = 0; r < 8; r++)
-            for (int c = 0; c < 8; c++) {
-                int v = p[r][c] + b8[r * 8 + c];
-                q.slc->pl[0][q.slc->ystride * (y + r) + (x + c)] = hd_clip(v);
-            }
+            for (c = 0; c < 8; c++)
+                q.slc->pl[0][q.slc->ystride * (y + r) + (x + c)] = hd_clip(p[r][c] + b8[r * 8 + c]);
     }
     for (u = 0; u < 2; u++) {
         if (!nopred)

@@ -16421,3 +16421,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   address of a named variable always goes into a register first. The element was built by an aggregate initialiser, `NvAvItem it = { exts[i].guid, exts[i].size };`
   (memberwise into a temporary, then copied with its 18 bytes). A `memcpy` call for 16 bytes there is the copy of a byte-aligned struct, not a call in the source
   (`nv_asf_src_ext_stream.cc`, 144 to 0 after 3,000 forms with constructors).
+- **Two `tst`/`movt` pairs and an `and` where ours ORs the values and tests once** (`(p->left == 0) & (x == 0)`): GCC merges the two tests only if both sides have the
+  same type, so one of them is `unsigned` (`nv_gdc_frame_i8.cc`: `unsigned left, top;`, 220 to 0). Swapping the operands also stops the merge, but gives the loads the wrong order.
+- **Compare every jump target of the original with the draft before trying forms**: here the `memset` arm rejoined ahead of `dequant8`, not behind it, so the draft had a call in the
+  wrong arm and four rounds went into the registers of a function that did something else.
