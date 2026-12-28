@@ -4272,17 +4272,11 @@ The centre locals go ahead of `isActive` and are `double`. Also ruled out: a sec
 - `CGCityModelRendererBase::getBuildings` (`09365ce8`, virtual slot 14 of the city model renderer): 77 lines, size equal (1356). Overlap tests, hit and the three float traces match; the firmware reloads the area parameter from the stack for its width in the first trace, ours copies it from r3, and every later reload register is one step off. Ruled out: all argument orders and by-value or by-reference helpers for the first trace, the area's members instead of its getters, a separate buffers reference. Coordinates reach the trace as (west value, east reference, north value, south reference).
   The class needs `getBuildings` in place of `v14` and a `SGMapNameHits` with the hit list first. Also ruled out: operand
   order of the sums, a pointer or second reference to the area, a copy of the area, `hits.m_hits` through a reference.
-- `082320a8` (hard destinations, fill the viewpoint buffer): `size = 0` after the read error gives the loop; the firmware
-  computes `this + 64` again after the count, ours keeps it.
 - `0823bee0` (scout way search, recursive; uses `scoutWaySearch.cc`'s types): 7 instructions; the `return 0` for a way that is
   already on the path stays inside the loop (`bf.s; add #1; add #-1`), ours moves it behind the loop, and the entry test of the
   next loop has no slot stolen. Nearest: `return none()` with a helper of `for (;;) return 0;`. Ruled out: inline helper with a
   flag, `goto`, nesting the rest, `do {} while (0)`. The draft `scoutWaySearch_searchWay.cc` (hmileft) needs `CSearchWay::isForward` and other members that `scoutWaySearch.cc` in the tree does not have yet.
 
-- `082320a8` (hard destinations, fill the viewpoint buffer): 33 lines (-2), only `this + 64` left: the firmware computes it again after the count,
-  ours keeps the first (gcse hoists it because the trace branch uses it too). Settled: `size = 0` after the read error, `isBuffered = 1` before
-  the test of reader and count, a size helper that loads next, end and start first and then does `last = end; if (next) if (end > next) last =
-  next;`. Ruled out: 5 getters for the count with 13 uses, 14 forms of the buffer test, the filling in inline members.
 - `0822fec0` (delete tours): 97 lines; the firmware keeps the target name (`@(3188) + 4`) in r11 and loads the trace function per call.
 - `082802e0` (`xacGetAreaNames`), 56 of 396 differ: the walked `data` pointer gets `r12` and the pointer to the area bits `r11`, the firmware has them the other way round, and the first `goto found` does not share the inner loop's `bra`. Needed so far: laundered pointers to the two bit counts, `length` reused as the result. Ruled out: separate chunk pointer, extra references to `data`, declaration order.
 - `08275ac8` (`xacFindRegion`, C++ in the xaclib): 261 of 466 instructions differ, almost all by register. The first

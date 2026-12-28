@@ -15809,3 +15809,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A call's vtable load stands ahead of an `if`/`else` that only stores a flag**: read the table first (`const Handler *const handlers = *(const Handler *const *)device;`), store the flag, call `handlers[15](device, message)`.
 - **A message byte loaded at the entry and used again in the other arm without a call between**: `register unsigned char instance __asm__("r2") = header.instance();`; for the `or` that ends in the same
   register put the new operand first, `register unsigned short value __asm__("r2") = header.fblock() << 8 | instance;` (`CHBDeviceAdmin::processMessage`, rewritten from the listing, 79 to 0).
+- **`mov.l r1,@(0,r12)` with `r12 = this + 64`** is a plain member at offset 64 (`LEGITIMIZE_ADDRESS` writes `(this + 64) + 0`); a pointer to a group of members gives `@r12`. When the original
+  forms `this + 64` a second time but keeps `this` for the members below 64, use a copy no pass but combine sees through, for the members from 64 on only:
+  `int unused = (int)this & 2; CThing *self = (CThing *)((char *)this + (unused >> 2));` (`CGtmHardDestination::bufferViewpointChunk`, 31 to 0).
