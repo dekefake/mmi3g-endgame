@@ -60,7 +60,6 @@ struct Mp4CprtAtom : Mp4Atom {
     char *notice;
 };
 
-extern const char s_cprt_name[] __asm__("s_082b3320");
 extern const char s_notice[] __asm__("s_082b332c");
 
 extern "C" u32 strlen(const char *s);
@@ -90,7 +89,7 @@ int mp4_create_cprt_atom(Mp4CprtAtom **outAtom)
     if (err)
         goto bail;
     self->type = 0x63707274;
-    self->name = s_cprt_name;
+    self->name = "copyright";
     self->create_from = cprt_read;
     self->destroy = cprt_destroy;
     self->calc_size = cprt_calc_size;

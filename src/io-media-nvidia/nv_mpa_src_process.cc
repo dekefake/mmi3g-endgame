@@ -5,7 +5,7 @@ int fprintf(void *f, const char *fmt, ...);
 void *memcpy(void *d, const void *s, unsigned n);
 }
 
-extern const char s_assert[] __asm__("s_082af1a4");
+extern const char s_assert[] __asm__("nv_mpa_src_process_assert");
 extern const char s_m_pt[] __asm__("s_082af1f4");
 extern const char s_nvptr_h[] __asm__("s_082af1fc");
 extern const char s_not_m_pt[] __asm__("s_082af214");

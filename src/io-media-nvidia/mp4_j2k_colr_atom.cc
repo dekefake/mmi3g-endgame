@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: memcpy=0x0804524c s_082b30d8=0x082b30d8 s_082b30fc=0x082b30fc */
+/* asmtree-syms: memcpy=0x0804524c "JPEG 2000 color specification atom"=0x082b30d8 s_082b30fc=0x082b30fc */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -39,7 +39,6 @@ struct Mp4J2kColr : Mp4Atom {
 };
 
 extern "C" void *memcpy(void *d, const void *s, unsigned n);
-extern const char s_082b30d8[] __asm__("s_082b30d8");
 extern const char s_082b30fc[] __asm__("s_082b30fc");
 
 void *mp4_malloc(u32 n) __asm__("FUN_0816fec0");
@@ -70,7 +69,7 @@ int mp4_create_j2k_colr_atom(Mp4J2kColr **outAtom)
         goto bail;
     }
     self->type = 0x636f6c72;
-    self->name = s_082b30d8;
+    self->name = "JPEG 2000 color specification atom";
     self->destroy = colr_destroy;
     self->create_from = colr_read;
     self->calc_size = colr_calc_size;

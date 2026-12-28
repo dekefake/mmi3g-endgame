@@ -5,7 +5,7 @@ extern "C" int devctl(int fd, int cmd, void *data, int n, int *info);
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 extern const char s_no_subcmd[] __asm__("s_082b4e5c");
-extern const char s_getExtraParamSize[] __asm__("s_082b4e30");
+extern const char s_getExtraParamSize[] __asm__("nvrm_client_getextraparamsize");
 
 struct nvrm_client {
     int id;

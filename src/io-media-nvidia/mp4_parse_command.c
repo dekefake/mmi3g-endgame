@@ -15,8 +15,6 @@ typedef struct gs_Desc {
     int (*create_from)(struct gs_Desc *s, gs_Stream *is);
 } gs_Desc;
 
-extern const char s_082bc318[] __asm__("s_082bc318");
-extern const char s_082bc324[] __asm__("s_082bc324");
 
 int mp4_create_od_update(u32 tag, u32 size, u32 bytes_read, gs_Desc **out) __asm__("FUN_08270820");
 int mp4_create_esd_update(u32 tag, u32 size, u32 bytes_read, gs_Desc **out) __asm__("FUN_08225640");
@@ -43,11 +41,11 @@ int mp4_parse_command(gs_Stream *is, gs_Desc **out)
         goto bail;
     }
     bytes_read = 0;
-    GET_DESCRIPTOR_BYTE(tag, s_082bc318);
+    GET_DESCRIPTOR_BYTE(tag, "class tag");
     size = 0;
     size_bytes = 1;
     do {
-        GET_DESCRIPTOR_BYTE(val, s_082bc324);
+        GET_DESCRIPTOR_BYTE(val, "size byte");
         size_bytes++;
         size <<= 7;
         size |= val & 0x7f;

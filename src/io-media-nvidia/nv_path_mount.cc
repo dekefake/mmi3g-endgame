@@ -20,7 +20,6 @@ struct gu_obj {
     int mounted;
 };
 
-extern const char s_cd[] __asm__("s_082a62a0");
 
 int gu_get_path(gu_uni *u, std::string &s) __asm__("FUN_080b8820");
 int gu_path_umount(gu_obj *o) __asm__("FUN_080a8620");
@@ -37,7 +36,7 @@ int gu_path_mount(gu_obj *o)
     gu_path_umount(o);
     mkdir(dir.c_str(), 0777);
     errno = 0;
-    if (mount(dev.c_str(), dir.c_str(), _MOUNT_READONLY | _MOUNT_NOEXEC | _MOUNT_NOSUID, s_cd, 0, 0) < 0 || errno != 0) {
+    if (mount(dev.c_str(), dir.c_str(), _MOUNT_READONLY | _MOUNT_NOEXEC | _MOUNT_NOSUID, "cd", 0, 0) < 0 || errno != 0) {
         switch (errno) {
         case EPERM:
         case EACCES:

@@ -5,10 +5,6 @@
 
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
-extern const char s_assert[] __asm__("s_082b98a0");
-extern const char s_nvptr_h[] __asm__("s_082b98c0");
-extern const char s_m_pt[] __asm__("s_082b98d8");
-extern const char s_not_m_pt[] __asm__("s_082b9898");
 #define NV_STDERR ((void *)0x08380678)
 
 struct fsq_item {
@@ -62,12 +58,12 @@ template <class T> struct NvPtr {
     T *m_pT;
     T *operator->()
     {
-        (m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(NV_STDERR, "%s:%d: NV_ASSERT failed: %s\n", "common/include/NvPtr.h", 0x85, "m_pT") && --*(volatile int *)0);
         return m_pT;
     }
     T **operator&()
     {
-        (!m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x6a, s_not_m_pt) && --*(volatile int *)0);
+        (!m_pT) || (fprintf(NV_STDERR, "%s:%d: NV_ASSERT failed: %s\n", "common/include/NvPtr.h", 0x6a, "!m_pT") && --*(volatile int *)0);
         return &m_pT;
     }
     void release()

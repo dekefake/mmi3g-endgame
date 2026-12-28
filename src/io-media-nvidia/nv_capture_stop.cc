@@ -144,7 +144,7 @@ extern const char s_ntsc[] __asm__("s_082a583c");
 extern const char s_reconfigure[] __asm__("s_082a5844");
 extern const char s_start_capture[] __asm__("s_082a586c");
 extern const char s_start_failed[] __asm__("s_082a5894");
-extern const char s_stop_failed[] __asm__("s_082a57ec");
+extern const char s_stop_failed[] __asm__("nedl_capture_stop_stop_capture_failed");
 
 int nv_port_stop(nv_cap *self) __asm__("FUN_0809b820");
 int nv_port_free(void *p) __asm__("FUN_08151fa0");

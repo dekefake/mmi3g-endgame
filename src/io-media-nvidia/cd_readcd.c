@@ -24,8 +24,8 @@ void cd_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
 extern const char s_cdromread_failed[] __asm__("s_082a6398");
-extern const char s_passthru_failed[] __asm__("s_082a63d8");
-extern const char s_no_drive_err_cb[] __asm__("s_082a640c");
+extern const char s_passthru_failed[] __asm__("cd_read10_passthru_failed");
+extern const char s_no_drive_err_cb[] __asm__("cd_read10_no_drive_err_cb");
 
 static __inline__ struct nv_trace *nv_trace_get(void)
 {

@@ -34,8 +34,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_bad_request[] __asm__("s_082b5db0");
-extern const char s_bad_command[] __asm__("s_082b5de0");
 
 struct INvUnknown {
     virtual int v0();
@@ -135,11 +133,11 @@ int nv_spy_run(NvSpyThread *s)
                 m->SetSize(0x1088);
                 nv_spy_send(s);
             } else {
-                nv_trace_print(nv_trace_get(), 1, s_bad_command);
+                nv_trace_print(nv_trace_get(), 1, "Invalid command to SpyServer\n");
                 break;
             }
         } else {
-            nv_trace_nop(nv_trace_get(), 3, s_bad_request);
+            nv_trace_nop(nv_trace_get(), 3, "Invalid server request or client disconnected!\n");
             s->sock->Close();
             s->sock->Release();
             cont = false;

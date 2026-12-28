@@ -38,36 +38,11 @@ struct nv_metadata {
     char meta[24];
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_dsp_mutex[] __asm__("s_082981bc");
-extern const char msg_dsp_cond[] __asm__("s_0829823c");
-extern const char msg_wait_idle[] __asm__("s_082981b0");
-extern const char msg_wait_idle_end[] __asm__("s_08298250");
-extern const char msg_set_busy[] __asm__("s_08298260");
-extern const char msg_set_busy_end[] __asm__("s_0829826c");
-extern const char msg_clear_busy[] __asm__("s_0829827c");
-extern const char msg_clear_busy_end[] __asm__("s_0829828c");
-extern const char cmd_a[] __asm__("s_0829829c");
-extern const char cmd_b[] __asm__("s_082982a8");
-extern const char msg_syncsafe[] __asm__("s_082982b8");
-extern const char msg_frame[] __asm__("s_082982cc");
-extern const char msg_frame_id[] __asm__("s_082982e0");
-extern const char msg_frame_enc[] __asm__("s_08298304");
-extern const char msg_frame_data[] __asm__("s_08298320");
-extern const char msg_frame_end[] __asm__("s_08298338");
-extern const char msg_header[] __asm__("s_0829834c");
-extern const char str_id3[] __asm__("s_08298360");
-extern const char msg_header_end[] __asm__("s_08298364");
-extern const char msg_write[] __asm__("s_08298378");
-extern const char msg_write_tag[] __asm__("s_0829838c");
-extern const char msg_write_end[] __asm__("s_082983a8");
-extern const char msg_set_meta[] __asm__("s_082983bc");
-extern const char msg_set_meta_copy[] __asm__("s_082983cc");
-extern const char msg_set_meta_tag[] __asm__("s_082983e8");
-extern const char msg_set_meta_dup[] __asm__("s_08298404");
-extern const char msg_set_meta_free[] __asm__("s_08298420");
-extern const char msg_set_meta_end[] __asm__("s_08298464");
+extern const char nvaudio_id3_fmt_s[] = "%.8s  (( %d )) %s\n";
+extern const char nvaudio_id3_wait_idle[] = "nv_dsp_gate";
+extern const char nvaudio_id3_dsp_mutex[] = "&nv_global.dsp_mutex";
+extern const char nvaudio_id3_src_file[] = "/home/builder/cruisecontrol-bin/projects/mediaware_12.7/svn/services/io-media/graph/nvaudio/nv-audio.cc";
+extern const char nvaudio_id3_dsp_cond[] = "&nv_global.dsp_cond";
 extern char dsp_mutex[] __asm__("d_08380778");
 extern char dsp_cond[] __asm__("d_08380780");
 extern struct nv_player nv_player_obj __asm__("d_08380740");
@@ -104,43 +79,43 @@ int nv_track_set_metadata(struct nv_track *t, struct nv_metadata *m, void *x) __
 
 void nv_dsp_wait_idle(void)
 {
-    TRACE(0, fmt_s, msg_wait_idle);
-    if (nv_lock(dsp_mutex, msg_dsp_mutex, src_file, 173) == 0) {
+    TRACE(0, nvaudio_id3_fmt_s, nvaudio_id3_wait_idle);
+    if (nv_lock(dsp_mutex, nvaudio_id3_dsp_mutex, nvaudio_id3_src_file, 173) == 0) {
         while (DBG->dsp_busy)
-            nv_wait(dsp_cond, msg_dsp_cond, dsp_mutex, msg_dsp_mutex);
-        nv_unlock(dsp_mutex, msg_dsp_mutex);
+            nv_wait(dsp_cond, nvaudio_id3_dsp_cond, dsp_mutex, nvaudio_id3_dsp_mutex);
+        nv_unlock(dsp_mutex, nvaudio_id3_dsp_mutex);
     }
-    TRACE(0, fmt_s, msg_wait_idle_end);
+    TRACE(0, nvaudio_id3_fmt_s, "/nv_dsp_gate");
 }
 
 void nv_dsp_set_busy(void)
 {
-    TRACE(0, fmt_s, msg_set_busy);
-    if (nv_lock(dsp_mutex, msg_dsp_mutex, src_file, 183) == 0) {
+    TRACE(0, nvaudio_id3_fmt_s, "nv_dsp_lock");
+    if (nv_lock(dsp_mutex, nvaudio_id3_dsp_mutex, nvaudio_id3_src_file, 183) == 0) {
         DBG->dsp_busy = 1;
-        nv_unlock(dsp_mutex, msg_dsp_mutex);
+        nv_unlock(dsp_mutex, nvaudio_id3_dsp_mutex);
     }
-    TRACE(0, fmt_s, msg_set_busy_end);
+    TRACE(0, nvaudio_id3_fmt_s, "/nv_dsp_lock");
 }
 
 void nv_dsp_clear_busy(void)
 {
-    TRACE(0, fmt_s, msg_clear_busy);
-    if (nv_lock(dsp_mutex, msg_dsp_mutex, src_file, 192) == 0) {
+    TRACE(0, nvaudio_id3_fmt_s, "nv_dsp_unlock");
+    if (nv_lock(dsp_mutex, nvaudio_id3_dsp_mutex, nvaudio_id3_src_file, 192) == 0) {
         DBG->dsp_busy = 0;
         pthread_cond_broadcast(dsp_cond);
-        nv_unlock(dsp_mutex, msg_dsp_mutex);
+        nv_unlock(dsp_mutex, nvaudio_id3_dsp_mutex);
     }
-    TRACE(0, fmt_s, msg_clear_busy_end);
+    TRACE(0, nvaudio_id3_fmt_s, "/nv_dsp_unlock");
 }
 
 int nv_devctl(void *ctx, const char *cmd, void *buf, int len)
 {
     int r = 0;
 
-    if (__builtin_strcmp(cmd, cmd_a) == 0)
+    if (__builtin_strcmp(cmd, "nv_video_in") == 0)
         nv_player_command(&nv_player_obj, buf);
-    else if (__builtin_strcmp(cmd, cmd_b) == 0)
+    else if (__builtin_strcmp(cmd, "nv_video_out") == 0)
         nv_player_command(&nv_player_obj, buf);
     else
         return 22;
@@ -158,7 +133,7 @@ unsigned id3_syncsafe(unsigned x)
     unsigned r;
     unsigned m;
 
-    TRACE(0, fmt_s, msg_syncsafe);
+    TRACE(0, nvaudio_id3_fmt_s, "</sync_safe_size>");
     m = 127;
     r = (m & x) | (x & m << 7) << 1 | (x & m << 14) << 2 | (x & m << 21) << 3;
     return (r & 0xff) << 24 | (r & 0xff00) << 8 | (r & 0xff0000) >> 8 | (r & 0xff000000) >> 24;
@@ -170,21 +145,21 @@ int id3_write_frame(int fd, int id, int len, const char *data)
     unsigned size;
     char hdr[4];
 
-    TRACE(0, fmt_s, msg_frame);
-    TRACE(1, fmt_s, msg_frame_id);
+    TRACE(0, nvaudio_id3_fmt_s, "<write_ID3_frame>");
+    TRACE(1, nvaudio_id3_fmt_s, "/* Write 10 byte frame header */");
     write(fd, &id, 4);
     size = id3_syncsafe(len + 4);
     write(fd, &size, 4);
     write(fd, &flags, 2);
-    TRACE(1, fmt_s, msg_frame_enc);
+    TRACE(1, nvaudio_id3_fmt_s, "/* Write encoding byte */");
     hdr[0] = 3;
     hdr[1] = 0xef;
     hdr[2] = 0xbb;
     hdr[3] = 0xbf;
     write(fd, hdr, 4);
-    TRACE(1, fmt_s, msg_frame_data);
+    TRACE(1, nvaudio_id3_fmt_s, "/* Write frame data */");
     write(fd, data, len);
-    TRACE(0, fmt_s, msg_frame_end);
+    TRACE(0, nvaudio_id3_fmt_s, "</write_ID3_frame>");
     return len + 14;
 }
 
@@ -194,13 +169,13 @@ void id3_write_header(int fd, unsigned size)
     char flags = 0;
     unsigned ss;
 
-    TRACE(0, fmt_s, msg_header);
+    TRACE(0, nvaudio_id3_fmt_s, "write_ID3_header");
     ss = id3_syncsafe(size);
-    write(fd, str_id3, 3);
+    write(fd, "ID3", 3);
     write(fd, &ver, 2);
     write(fd, &flags, 1);
     write(fd, &ss, 4);
-    TRACE(0, fmt_s, msg_header_end);
+    TRACE(0, nvaudio_id3_fmt_s, "</write_ID3_header>");
 }
 
 void id3_write(int fd, struct nv_metadata *m)
@@ -208,10 +183,10 @@ void id3_write(int fd, struct nv_metadata *m)
     int total = 0;
     int i = 16;
 
-    TRACE(0, fmt_s, msg_write);
+    TRACE(0, nvaudio_id3_fmt_s, "<write_metadata>");
     lseek(fd, 10, 0);
     while (i) {
-        TRACE(5, msg_write_tag, i - 1, m->tags[i - 1]);
+        TRACE(5, "%.8s  (( %d )) %d is %p\n", i - 1, m->tags[i - 1]);
         if (m->tags[--i])
             total += id3_write_frame(fd, id3_frame_ids[i], __builtin_strlen(m->tags[i]) + 1, m->tags[i]);
     }
@@ -220,7 +195,7 @@ void id3_write(int fd, struct nv_metadata *m)
         id3_write_header(fd, total);
         lseek(fd, 0, 2);
     }
-    TRACE(0, fmt_s, msg_write_end);
+    TRACE(0, nvaudio_id3_fmt_s, "</write_metadata>");
 }
 
 int nv_track_set_metadata(struct nv_track *t, struct nv_metadata *m, void *x)
@@ -229,20 +204,20 @@ int nv_track_set_metadata(struct nv_track *t, struct nv_metadata *m, void *x)
 
     t->a.flags |= 0x4000;
     t->b.flags |= 0x4000;
-    TRACE(0, fmt_s, msg_set_meta);
+    TRACE(0, nvaudio_id3_fmt_s, "<Set Metadata>");
     memcpy(t->meta, m->meta, 24);
-    TRACE(5, fmt_s, msg_set_meta_copy);
+    TRACE(5, nvaudio_id3_fmt_s, "\tcopied provided Metadata");
     while (i) {
-        TRACE(5, msg_set_meta_tag, i - 1);
+        TRACE(5, "%.8s  (( %d )) string #%d\n", i - 1);
         if (m->tags[--i]) {
             t->tags[i] = strdup(m->tags[i]);
-            TRACE(5, msg_set_meta_dup, t->tags[i]);
+            TRACE(5, "%.8s  (( %d )) \tSet to %s\n", t->tags[i]);
         } else {
-            TRACE(5, msg_set_meta_free, i, t->tags[i]);
+            TRACE(5, "%.8s  (( %d )) About to free gr->metadata.strings[%d] which is %p\n", i, t->tags[i]);
             free(t->tags[i]);
             t->tags[i] = 0;
         }
     }
-    TRACE(0, fmt_s, msg_set_meta_end);
+    TRACE(0, nvaudio_id3_fmt_s, "</Set Metadata>");
     return 0;
 }

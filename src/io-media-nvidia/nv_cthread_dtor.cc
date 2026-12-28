@@ -3,12 +3,12 @@
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 
-extern const char s_fmt[] __asm__("s_082b5568");
-extern const char s_file[] __asm__("s_082b5588");
-extern const char s_mutex_create[] __asm__("s_082b5534");
-extern const char s_mutex_destroy[] __asm__("s_082b55b4");
-extern const char s_event_create[] __asm__("s_082b5678");
-extern const char s_event_destroy[] __asm__("s_082b56bc");
+extern const char s_fmt[] __asm__("nv_threading_classes_fmt");
+extern const char s_file[] __asm__("nv_threading_classes_file");
+extern const char s_mutex_create[] __asm__("nv_threading_classes_mutex_create");
+extern const char s_mutex_destroy[] __asm__("nv_threading_classes_mutex_destroy");
+extern const char s_event_create[] __asm__("nv_threading_classes_event_create");
+extern const char s_event_destroy[] __asm__("nv_threading_classes_event_destroy");
 extern unsigned nv_invalid_handle __asm__("d_082b5314");
 
 #define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, s_fmt, s_file, l, s) && --*(volatile int *)0))

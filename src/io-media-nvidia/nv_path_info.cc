@@ -15,7 +15,6 @@ struct gu_str {
 __asm__(".set _ZN6gu_straSERKS_, FUN_080ba480");
 int gu_get_path(const gu_str *name, std::string &s) __asm__("FUN_080b8820");
 void gu_str_assign(gu_str *dst, const char *s) __asm__("FUN_080b72e0");
-extern const char gu_date_fmt[] __asm__("s_082bc998");
 
 struct gu_info {
     gu_str name;
@@ -38,7 +37,7 @@ int gu_path_info(const gu_str *const name, gu_info *const info)
         info->mtime[0] = st.st_mtime;
         info->mtime[1] = 0;
         char buf[16];
-        strftime(buf, 16, gu_date_fmt, gmtime(&st.st_mtime));
+        strftime(buf, 16, "%Y%m%d%H%M%S", gmtime(&st.st_mtime));
         gu_str_assign(&info->date, buf);
         return 0;
     }

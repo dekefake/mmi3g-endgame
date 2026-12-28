@@ -52,7 +52,6 @@ void mutex_unlock(void *m) __asm__("FUN_08165540");
 void lock_ctor(Lock *l, void *m) __asm__("FUN_08165640");
 void lock_dtor(Lock *l) __asm__("FUN_08165740");
 int thread_prio(int p) __asm__("FUN_080a2900");
-extern const char s_082adb9c[] __asm__("s_082adb9c");
 
 int fq_get(FrameQueue *q, Frame16 *v, int timeout) __asm__("FUN_080e2300");
 int fq_get(FrameQueue *q, Frame16 *v, int timeout)
@@ -220,7 +219,7 @@ struct EncAudioSource : CThread {
     INvRefCount *x44;
 };
 
-EncAudioSource::EncAudioSource() : CThread(s_082adb9c, thread_prio(10), 0)
+EncAudioSource::EncAudioSource() : CThread("CEncodeAudioSource", thread_prio(10), 0)
 {
     x44 = 0;
 }

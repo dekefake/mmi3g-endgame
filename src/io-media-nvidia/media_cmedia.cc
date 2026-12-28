@@ -1,10 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
 /* asmtree-syms: _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char s_cmedia[] __asm__("s_082adaa0");
-extern const char s_cmdproc[] __asm__("s_082adaa8");
-extern const char s_feeddata[] __asm__("s_082adab0");
-extern const char s_ending[] __asm__("s_082adabc");
-extern const char s_wait[] __asm__("s_082adac4");
 
 struct CNvThread {
     CNvThread(const char *name, int prio, int x);
@@ -88,12 +83,12 @@ CMedia::CMedia(int n, const char *name, int prio)
     : CNvThread(name, prio, 0), m_cmds(8), m_bufs(this, n), m_a(0), m_b(0), m_c(0), m_prof(nv_profiler()), m_id(-1)
 {
     if (m_prof) {
-        if (NV_SUCCEEDED(m_prof->Create(s_cmedia, &m_id))) {
+        if (NV_SUCCEEDED(m_prof->Create("CMedia", &m_id))) {
             m_prof->SetCount(m_id, 4);
-            m_prof->SetName(m_id, 0, s_cmdproc);
-            m_prof->SetName(m_id, 1, s_feeddata);
-            m_prof->SetName(m_id, 2, s_ending);
-            m_prof->SetName(m_id, 3, s_wait);
+            m_prof->SetName(m_id, 0, "CmdProc");
+            m_prof->SetName(m_id, 1, "FeedData");
+            m_prof->SetName(m_id, 2, "Ending");
+            m_prof->SetName(m_id, 3, "WaitForCommand");
             m_prof->Enable(m_id, 3);
         }
     }

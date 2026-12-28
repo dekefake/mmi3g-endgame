@@ -58,13 +58,12 @@ static inline fq_trace *fq_trace_get(void)
 
 static inline bool FQ_FAILED(int r) { return r < 0; }
 
-extern const char fq_s_m_pt[] __asm__("s_082b939c");
-extern const char fq_s_assert[] __asm__("s_082b93a4");
-extern const char fq_s_nvptr_h[] __asm__("s_082b93c4");
-extern const char s_retry_timeout[] __asm__("s_082b934c");
-extern const char s_retrying[] __asm__("s_082b9364");
-extern const char s_clk_stop[] __asm__("s_082b9384");
-extern const char s_clk_start[] __asm__("s_082b93dc");
+extern const char nv_file_dvd_auth_open_retry_timeout[] = "NVMEDIA_RETRY_TIMEOUT";
+extern const char nv_file_dvd_auth_open_retrying[] = "Open retrying Authentication\n";
+extern const char nv_file_dvd_auth_open_clk_stop[] = "Err clk gettime stop";
+extern const char nv_file_dvd_auth_open_fq_s_m_pt[] = "m_pT";
+extern const char nv_file_dvd_auth_open_fq_s_assert[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_file_dvd_auth_open_fq_s_nvptr_h[] = "common/include/NvPtr.h";
 
 #define FQ_STDERR ((FILE *)0x08380678)
 
@@ -113,7 +112,7 @@ template <class T> struct NvPtr {
     T *m_pT;
     T *operator->()
     {
-        (m_pT) || (fprintf(FQ_STDERR, fq_s_assert, fq_s_nvptr_h, 0x85, fq_s_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(FQ_STDERR, nv_file_dvd_auth_open_fq_s_assert, nv_file_dvd_auth_open_fq_s_nvptr_h, 0x85, nv_file_dvd_auth_open_fq_s_m_pt) && --*(volatile int *)0);
         return m_pT;
     }
     void Release()
@@ -178,7 +177,7 @@ __asm__(".global FUN_081961c0\n.set FUN_081961c0, _ZN8CFileDvd4OpenEPKchi");
 int CFileDvd::Open(const char *path, unsigned char layer, int x)
 {
     int r;
-    const char *e = getenv(s_retry_timeout);
+    const char *e = getenv(nv_file_dvd_auth_open_retry_timeout);
     unsigned timeout = 30;
     if (e)
         timeout = atoi(e);
@@ -207,7 +206,7 @@ int CFileDvd::Open(const char *path, unsigned char layer, int x)
     m_x1c = 0;
     struct timespec t0, t1;
     if (clock_gettime(CLOCK_REALTIME, &t0) == -1)
-        puts(s_clk_start);
+        puts("Err clk gettime start");
     for (;;) {
         r = m_css->Open(0, m_path.c_str());
         if (FQ_FAILED(r))
@@ -233,10 +232,10 @@ int CFileDvd::Open(const char *path, unsigned char layer, int x)
         }
         m_css->Close();
         if (clock_gettime(CLOCK_REALTIME, &t1) == -1)
-            puts(s_clk_stop);
+            puts(nv_file_dvd_auth_open_clk_stop);
         if ((unsigned)(t1.tv_sec - t0.tv_sec) > timeout)
             return 0x8000000a;
-        fq_trace_print(fq_trace_get(), 1, s_retrying);
+        fq_trace_print(fq_trace_get(), 1, nv_file_dvd_auth_open_retrying);
     }
     m_x1c = 1;
 out:

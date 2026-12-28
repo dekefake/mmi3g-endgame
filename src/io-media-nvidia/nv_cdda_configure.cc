@@ -20,15 +20,15 @@ extern char nv_trace_guard __asm__("d_0838079c");
 void nv_cdda_trace_tcf(void) __asm__("FUN_0810d980");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_m_pt[] __asm__("s_082b0fc4");
+extern const char s_m_pt[] __asm__("nv_cdda_open_m_pt");
 extern const char s_assert[] __asm__("s_082b0ec4");
 extern const char s_nvptr_h[] __asm__("s_082b0f14");
-extern const char s_not_open[] __asm__("s_082b1068");
-extern const char s_demux_cfg[] __asm__("s_082b1080");
-extern const char s_demux_info[] __asm__("s_082b10a8");
-extern const char s_bad_track[] __asm__("s_082b10d0");
-extern const char s_no_conf[] __asm__("s_082b10ec");
-extern const char s_no_cfg[] __asm__("s_082b1114");
+extern const char nv_cdda_configure_not_open[] = "*** Cdda: Not open!\n";
+extern const char nv_cdda_configure_demux_cfg[] = "*** Cdda: Failed to configure demux!\n";
+extern const char nv_cdda_configure_demux_info[] = "*** Cdda: Failed to get demux info!\n";
+extern const char nv_cdda_configure_bad_track[] = "*** Cdda: Invalid track!\n";
+extern const char nv_cdda_configure_no_conf[] = "*** Cdda: Failed to get audio conf!\n";
+extern const char nv_cdda_configure_no_cfg[] = "*** Cdda: Failed to configure audio!\n";
 
 #define NV_STDERR ((void *)0x08380678)
 
@@ -186,21 +186,21 @@ int NvCdda::configure(void *a, unsigned track, int c)
     toc.reset();
     NvPtr<cd_demux> &d = demux;
     if (!d.m_pT) {
-        nv_trace_print(nv_trace_get(), 1, s_not_open);
+        nv_trace_print(nv_trace_get(), 1, nv_cdda_configure_not_open);
         return 0x8000000a;
     }
     int r = d->Configure(a, c);
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_demux_cfg);
+        nv_trace_print(nv_trace_get(), 1, nv_cdda_configure_demux_cfg);
         return r;
     }
     r = d->GetInfo(&toc);
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_demux_info);
+        nv_trace_print(nv_trace_get(), 1, nv_cdda_configure_demux_info);
         return r;
     }
     if (track >= toc.starts.size()) {
-        nv_trace_print(nv_trace_get(), 1, s_bad_track);
+        nv_trace_print(nv_trace_get(), 1, nv_cdda_configure_bad_track);
         return 0x8000000f;
     }
     cd_conf *p = &conf;
@@ -211,13 +211,13 @@ int NvCdda::configure(void *a, unsigned track, int c)
     if (!conf.channels || !conf.rate)
         { return 0x80000018; }
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_no_conf);
+        nv_trace_print(nv_trace_get(), 1, nv_cdda_configure_no_conf);
         return r;
     }
     if (r == 0) {
         r = q.Start(&conf);
         if (NV_FAILED(r)) {
-            nv_trace_print(nv_trace_get(), 1, s_no_cfg);
+            nv_trace_print(nv_trace_get(), 1, nv_cdda_configure_no_cfg);
             return r;
         }
         open = 1;

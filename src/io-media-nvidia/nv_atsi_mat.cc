@@ -20,7 +20,6 @@ struct sr_stream {
     virtual void skip(int n);
 };
 
-extern const char atsi_mat_id[] __asm__("d_082c309c");
 
 struct ifo_bytes16 {
     unsigned char d[16];
@@ -57,7 +56,7 @@ CAtsi_Mat::CAtsi_Mat(sr_title *o) : CBase(o)
 
 void CAtsi_Mat::load(sr_stream *const p) throw(int)
 {
-    p->check(atsi_mat_id, 12);
+    p->check("DVDAUDIO-ATS", 12);
     p->skip(0xb4);
     last = p->u32();
     unsigned v = p->u32();

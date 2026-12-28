@@ -18,7 +18,6 @@ extern "C" void *memset(void *p, int c, unsigned int n);
 extern "C" int close(int fd);
 extern "C" int msync(void *p, unsigned int len, int flags);
 extern const char s_dev_fmt[] __asm__("s_082b4b40");
-extern const char s_shm_fmt[] __asm__("s_082b4b50");
 
 struct nvdsp_map {
     unsigned int start;
@@ -99,7 +98,7 @@ void *nvdsp_mmap(int fd, unsigned int region, unsigned int off, unsigned int len
     }
     case 14: {
         char *name = (char *)malloc(32);
-        sprintf(name, s_shm_fmt, id);
+        sprintf(name, "/dev/tsshmem/NVshm-%04X", id);
         int sfd = shm_open(name, 2, 0777);
         if (sfd >= 0) {
             int prot = 0x300;

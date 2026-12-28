@@ -33,7 +33,6 @@ static inline gv_trace *gv_trace_get(void)
     return &gv_trace_obj;
 }
 
-extern const char gv_s_bad_part[] __asm__("s_082bcb30");
 extern const unsigned short gv_iso_tab[] __asm__("d_082bcbac");
 extern const unsigned gv_mask[] __asm__("d_082bec08");
 
@@ -86,7 +85,7 @@ int gv_iso8859_to_ucs2(int part, const unsigned char *s, unsigned n, gv_wstr *ou
 {
     unsigned idx = part - 1;
     if (__builtin_expect(idx > 15 || part == 12, 0)) {
-        gv_trace_nop(gv_trace_get(), 3, gv_s_bad_part);
+        gv_trace_nop(gv_trace_get(), 3, "Invalid ISO part supplied for conversion\n");
         return 0x8000000a;
     }
     out->resize(n, 0);

@@ -44,15 +44,8 @@ struct iom_graph {
     unsigned state;
 };
 
-extern const char str_cd0[] __asm__("s_0829c528");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char fmt_set_device[] __asm__("s_0829f588");
-extern const char fmt_region[] __asm__("s_0829f5ac");
-extern const char path_audio_ts[] __asm__("s_0829f600");
-extern const char msg_trackplayer[] __asm__("s_0829f620");
-extern const char msg_set_device_out[] __asm__("s_0829f664");
-extern const char msg_device_playing[] __asm__("s_0829f670");
-extern const char msg_set_device_failed[] __asm__("s_0829f69c");
+extern const char str_cd0[] __asm__("discplayer_map_error_path_cd0");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
 
 extern "C" {
 long time(long *t);
@@ -75,10 +68,10 @@ int discplayer_set_device(struct iom_graph *g, const char *dev)
 
     err.a = 0;
     err.b = 0;
-    TRACEL(0, fmt_set_device, dev);
-    TRACEL(0, fmt_region, DBG->region, 0);
-    if (access(path_audio_ts, 0) == 0) {
-        TRACEL(0, fmt_line, msg_trackplayer);
+    TRACEL(0, "%.8s  (( %d )) set_device to %s\n", dev);
+    TRACEL(0, "%.8s  (( %d )) DVDGraph enforcing region code %d, NAVIGATOR: using region code %d\n", DBG->region, 0);
+    if (access("/fs/cd0/audio_ts/audio_ts.ifo", 0) == 0) {
+        TRACEL(0, fmt_line, "SETTING TRACKPLAYER ACTIVE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\n");
         g->flags |= 4;
     } else
         g->flags &= ~4;
@@ -88,12 +81,12 @@ int discplayer_set_device(struct iom_graph *g, const char *dev)
         nv_uni name;
         free(g->device);
         g->device = strdup(str_cd0);
-        TRACEL(0, fmt_line, msg_set_device_out);
+        TRACEL(0, fmt_line, "/set_device");
         return 0;
     }
     err.code = 0x20002;
-    graph_error(g->err_handle, &err, msg_device_playing);
-    TRACEL(0, fmt_line, msg_set_device_failed);
+    graph_error(g->err_handle, &err, "Device can not be set while playing a dvd");
+    TRACEL(0, fmt_line, "/set_device :: FAILED");
     return -1;
 }
 

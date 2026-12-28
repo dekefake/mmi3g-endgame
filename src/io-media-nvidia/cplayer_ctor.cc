@@ -49,14 +49,7 @@ using std::time;
 using std::ctime;
 using std::printf;
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char msg_demuxer[] __asm__("s_08298bf0");
-extern const char msg_audio_dec[] __asm__("s_08298c10");
-extern const char msg_video_dec[] __asm__("s_08298c2c");
-extern const char msg_no_err_notify[] __asm__("s_08298c48");
-extern const char msg_ctor_done[] __asm__("s_08298c84");
-extern const char str_succeeded[] __asm__("s_08298cac");
-extern const char str_failed[] __asm__("s_08298cb8");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
 
 struct NvFactoryEntry;
 #define NV_DEMUX_FACTORIES ((NvFactoryEntry *)0x082c4380)
@@ -143,15 +136,15 @@ CPlayer::CPlayer(int ok_)
     int r;
 
     ok = ok_;
-    TRACE(0, fmt_s, msg_demuxer);
+    TRACE(0, fmt_s, "Cplayer::, installing demuxer");
     r = nv_demux_register(NV_DEMUX_FACTORIES, 25);
     if (nv_failed(r))
         ok = 0;
-    TRACE(0, fmt_s, msg_audio_dec);
+    TRACE(0, fmt_s, "installing audio decoders");
     r = nv_adec_register(NV_ADEC_FACTORIES, 10);
     if (nv_failed(r))
         ok = 0;
-    TRACE(0, fmt_s, msg_video_dec);
+    TRACE(0, fmt_s, "installing video decoders");
     r = nv_vdec_register(NV_VDEC_FACTORIES, 35);
     if (nv_failed(r))
         ok = 0;
@@ -163,8 +156,8 @@ CPlayer::CPlayer(int ok_)
     if (err)
         err->Register(this);
     else
-        TRACE0(0, msg_no_err_notify);
-    TRACE(0, msg_ctor_done, ok ? str_succeeded : str_failed);
+        TRACE0(0, "%.8s  (( %d )) CNvDriveReadErrNotify::GetInstance failed\n");
+    TRACE(0, "%.8s  (( %d )) /CPlayer::CPlayer : %s", ok ? "Succeeded" : "Failed");
 }
 
 CPlayer::~CPlayer()

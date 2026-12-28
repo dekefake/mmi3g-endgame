@@ -30,7 +30,7 @@ extern const char str_rx[] __asm__("s_082a4750");
 extern const char str_cr[] __asm__("s_082a4758");
 extern const char str_remix[] __asm__("s_082a4760");
 extern const char str_cover[] __asm__("s_082a4768");
-extern const char str_genre[] __asm__("s_082a4710");
+const char mpa_genre_genre[] = "Genre";
 
 int FUN_08090960(struct mpa_meta *m, unsigned char *s, int len)
 {
@@ -135,7 +135,7 @@ int FUN_08090960(struct mpa_meta *m, unsigned char *s, int len)
         } else
             return 0;
     }
-    if ((m->name[m->count] = strdup(str_genre)) == 0) {
+    if ((m->name[m->count] = strdup(mpa_genre_genre)) == 0) {
         free(m->value[m->count]);
         return 0;
     }

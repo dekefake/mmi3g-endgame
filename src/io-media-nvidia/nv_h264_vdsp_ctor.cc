@@ -6,13 +6,13 @@ struct CMediaVideoH264Dsp : CDspMediaVideoBase {
     virtual ~CMediaVideoH264Dsp();
 };
 
-extern const char h264_name[] __asm__("s_082ab414");
-extern const char h264_tag[] __asm__("s_082ab420");
+extern const char nv_h264_vdsp_ctor_h264_name[] = "H264Decoder";
+extern const char nv_h264_vdsp_ctor_h264_tag[] = "H264BPDEC";
 
 __asm__(".set _ZN18CDspMediaVideoBaseC2EPKcS1_, FUN_080d1d40");
 __asm__(".global FUN_080d5300\n.set FUN_080d5300, _ZN18CMediaVideoH264DspC2Ev");
 __asm__(".global FUN_080d5400\n.set FUN_080d5400, _ZN18CMediaVideoH264DspC1Ev");
 
-CMediaVideoH264Dsp::CMediaVideoH264Dsp() : CDspMediaVideoBase(h264_name, h264_tag)
+CMediaVideoH264Dsp::CMediaVideoH264Dsp() : CDspMediaVideoBase(nv_h264_vdsp_ctor_h264_name, nv_h264_vdsp_ctor_h264_tag)
 {
 }

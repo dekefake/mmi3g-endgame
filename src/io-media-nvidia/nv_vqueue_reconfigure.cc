@@ -33,9 +33,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_size_differs[] __asm__("s_082ae40c");
-extern const char s_size_playing[] __asm__("s_082ae434");
-extern const char s_size_rejected[] __asm__("s_082ae458");
 
 struct NvStr {
     struct Rep {
@@ -194,9 +191,9 @@ int nv_vq_reconfigure(NvVq *q, const char *name, int type)
         nv_vq_stream_rename(&q->stream, name);
         return 0;
     }
-    nv_trace_print(nv_trace_get(), 1, s_size_differs);
-    nv_trace_print(nv_trace_get(), 1, s_size_playing, q->info.name.c_str(), w, h);
-    nv_trace_print(nv_trace_get(), 1, s_size_rejected, name, i->height, i->height);
+    nv_trace_print(nv_trace_get(), 1, "Cannot queue video of different size!\n");
+    nv_trace_print(nv_trace_get(), 1, "%s: width %d height %d is playing\n", q->info.name.c_str(), w, h);
+    nv_trace_print(nv_trace_get(), 1, "%s: width %d height %d cannot be queued.\n", name, i->height, i->height);
     __asm__ volatile ("");
     __asm__ volatile ("");
     __asm__ volatile ("");

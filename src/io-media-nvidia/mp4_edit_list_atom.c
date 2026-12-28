@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: __udivdi3=0x08045bac s_082b326c=0x082b326c */
+/* asmtree-syms: __udivdi3=0x08045bac "edit list"=0x082b326c */
 typedef unsigned u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -49,7 +49,6 @@ typedef struct Mp4Elst {
     void *entry_list;
 } Mp4Elst;
 
-extern const char s_082b326c[] __asm__("s_082b326c");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -120,7 +119,7 @@ int mp4_create_edit_list_atom(Mp4Elst **outAtom)
     if (err)
         goto bail;
     self->type = 0x656c7374;
-    self->name = s_082b326c;
+    self->name = "edit list";
     self->create_from = elst_read;
     self->destroy = elst_destroy;
     self->insert_segment = elst_insert_segment;

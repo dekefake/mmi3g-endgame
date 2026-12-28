@@ -24,8 +24,8 @@ void cd_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
 extern const char s_cdromread_failed[] __asm__("s_082a6398");
-extern const char s_passthru_failed[] __asm__("s_082a63d8");
-extern const char s_no_drive_err_cb[] __asm__("s_082a640c");
+const char cd_read10_passthru_failed[] = "QNX SendPassThru() failed %d (Sector Number = %d) \n";
+const char cd_read10_no_drive_err_cb[] = "OnDriveErr callback not registered\n";
 
 static __inline__ struct nv_trace *nv_trace_get(void)
 {
@@ -172,7 +172,7 @@ int cd_read10(struct cd_drive *const d, unsigned int lba, unsigned int *count, c
     }
     d->retries = 32;
     d->single = 0;
-    nv_trace_print(nv_trace_get(), 1, s_passthru_failed, r, lba);
+    nv_trace_print(nv_trace_get(), 1, cd_read10_passthru_failed, r, lba);
     if (r == 0)
         goto fail;
     d->vt->reset_cache(d);
@@ -190,7 +190,7 @@ int cd_read10(struct cd_drive *const d, unsigned int lba, unsigned int *count, c
         }
         return 0x8000000a;
     }
-    nv_trace_print(nv_trace_get(), 1, s_no_drive_err_cb);
+    nv_trace_print(nv_trace_get(), 1, cd_read10_no_drive_err_cb);
 fail:
     return 0x8000000a;
 }

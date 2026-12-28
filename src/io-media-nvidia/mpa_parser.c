@@ -79,11 +79,6 @@ void mpa_thread_stop(void *t) __asm__("FUN_080908c0");
 extern const int mpa_rates[4] __asm__("d_082a4554");
 extern const struct mpa_params mpa_param_template __asm__("d_082a42f8");
 extern int mpa_count __asm__("d_082c4d58");
-extern const char str_parser[] __asm__("s_082a4564");
-extern const char str_in[] __asm__("s_082a4574");
-extern const char str_out[] __asm__("s_082a4580");
-extern const char str_scansize[] __asm__("s_082a4594");
-extern const char str_scansize_small[] __asm__("s_082a45a4");
 
 int FUN_0808f8c0(struct xing *x, const unsigned char *h, int size)
 {
@@ -183,7 +178,7 @@ struct mpa_filter *FUN_0808fb40(void)
     f = calloc(1, sizeof *f);
     if (!f)
         return 0;
-    sprintf(buf, str_parser, mpa_count++);
+    sprintf(buf, "MPEGAParser%d", mpa_count++);
     f->name = strdup(buf);
     if (!f->name)
         goto fail;
@@ -199,7 +194,7 @@ struct mpa_filter *FUN_0808fb40(void)
     f->in = calloc(1, sizeof *f->in);
     if (!f->in)
         goto fail;
-    if (!(f->in->name = strdup(str_in)))
+    if (!(f->in->name = strdup("MPEGAudioIn")))
         goto fail;
     f->in->kind = 4;
     f->in->filter = f;
@@ -209,7 +204,7 @@ struct mpa_filter *FUN_0808fb40(void)
     f->out = calloc(1, sizeof *f->out);
     if (!f->out)
         goto fail;
-    if (!(f->out->name = strdup(str_out)))
+    if (!(f->out->name = strdup("MPEGAudioPacketsOut")))
         goto fail;
     if (pthread_mutex_init(&f->priv->m2, 0))
         goto fail;
@@ -229,13 +224,13 @@ fail:
 int FUN_0808fd00(void)
 {
     int n = 0x2000;
-    char *s = getenv(str_scansize);
+    char *s = getenv("MM_MP3_SCANSIZE");
 
     if (s) {
         n = (atoi(s) + 7) & ~3;
         if (n <= 0x7ff) {
             n = 0x800;
-            AoLog(3, str_scansize_small, n);
+            AoLog(3, "getting a MM_MP3_SCANSIZE too small going with MINIMAL value of %dbytes", n);
         }
     }
     return n;

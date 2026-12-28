@@ -25,7 +25,7 @@ struct id3_alias {
 extern struct id3_alias id3v2_aliases[] __asm__("d_082c4d68");
 extern const char s_apic[] __asm__("s_082a4770");
 extern const char s_albumart[] __asm__("s_082a4778");
-extern const char s_tcon[] __asm__("s_082a46e8");
+extern const char s_tcon[] __asm__("mpa_parse_id3v2_tcon");
 extern const char s_trck[] __asm__("s_082a4784");
 extern const char s_track[] __asm__("s_082a478c");
 extern const char s_tpos[] __asm__("s_082a4794");

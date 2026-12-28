@@ -78,14 +78,11 @@ struct nv_track {
     struct track_tail tail;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_in[] __asm__("s_08299810");
-extern const char msg_list_mutex[] __asm__("s_08299824");
-extern const char msg_ready[] __asm__("s_08299830");
-extern const char msg_destroy[] __asm__("s_08299860");
-extern const char msg_failed[] __asm__("s_08299888");
-extern const char msg_nvidia_mutex[] __asm__("s_082994ac");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern const char nvaudio_create_in[] = "nVAudio_create: IN";
+extern const char nvaudio_create_list_mutex[] = "&cl->mutex";
+extern const char msg_nvidia_mutex[] __asm__("nvaudio_add_drive_nvidia_mutex");
 extern char nvidia_mutex[] __asm__("d_082c41ec");
 
 extern "C" {
@@ -114,7 +111,7 @@ struct nv_track *nvaudio_create(struct nv_list *list, void *owner, void *x)
     struct mutexattr attr;
     struct nv_track *t;
 
-    TRACE(0, fmt_s, msg_in);
+    TRACE(0, fmt_s, nvaudio_create_in);
     pthread_mutexattr_init(&attr);
     pthread_mutexattr_setrecursive(&attr, 2);
     t = (struct nv_track *)calloc(1, sizeof(struct nv_track));
@@ -144,11 +141,11 @@ struct nv_track *nvaudio_create(struct nv_list *list, void *owner, void *x)
                         if (!pthread_cond_init(t->bt_cond, 0)) {
                             if (!pthread_cond_init(t->cond52, 0)) {
                                 if (nv_io_register(t->io, 1) != -1) {
-                                    nv_lock(list->mutex, msg_list_mutex, src_file, 1680);
+                                    nv_lock(list->mutex, nvaudio_create_list_mutex, src_file, 1680);
                                     t->id = ++list->count;
                                     list->serial++;
-                                    nv_unlock(list->mutex, msg_list_mutex);
-                                    TRACE(0, fmt_s, msg_ready);
+                                    nv_unlock(list->mutex, nvaudio_create_list_mutex);
+                                    TRACE(0, fmt_s, "nvaudio graph instance created... ready to play");
                                     return t;
                                 }
                                 pthread_cond_destroy(t->cond52);
@@ -161,13 +158,13 @@ struct nv_track *nvaudio_create(struct nv_list *list, void *owner, void *x)
                 }
                 pthread_mutex_destroy(t->bt_mutex);
             }
-            TRACE(0, fmt_s, msg_destroy);
+            TRACE(0, fmt_s, "pthread_mutex_destroy( &gr->mutex );");
             pthread_mutex_destroy(t->gr_mutex);
         }
         delete t->graph;
         free(t);
     }
-    TRACE(0, fmt_s, msg_failed);
+    TRACE(0, fmt_s, "nvaudio graph instance create FAILED!");
     return 0;
 }
 

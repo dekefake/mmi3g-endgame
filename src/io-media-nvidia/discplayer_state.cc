@@ -103,22 +103,10 @@ struct dp_restore {
     int len;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_stop_mutex[] __asm__("s_0829cae4");
-extern const char msg_sprms_not_playing[] __asm__("s_0829f77c");
-extern const char msg_no_memory[] __asm__("s_0829f928");
-extern const char msg_bad_restore_size[] __asm__("s_0829f934");
-extern const char msg_dvd_status[] __asm__("s_0829f954");
-extern const char msg_video_status[] __asm__("s_0829f978");
-extern const char msg_set_video[] __asm__("s_0829f99c");
-extern const char msg_set_video_not_playing[] __asm__("s_0829f9bc");
-extern const char fmt_set_video_rects[] __asm__("s_0829f9e4");
-extern const char msg_set_zoom_failed[] __asm__("s_0829fa38");
-extern const char msg_video_info[] __asm__("s_0829fa68");
-extern const char msg_not_playing[] __asm__("s_0829fa78");
-extern const char msg_video_info_failed[] __asm__("s_0829fa84");
-extern const char fmt_nav_created[] __asm__("s_0829faa8");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
+extern const char msg_sprms_not_playing[] __asm__("discplayer_sprms_sprms_not_playing");
 extern struct render_mgr *render_mgr __asm__("d_083806f4");
 
 extern "C" {
@@ -173,12 +161,12 @@ int discplayer_restore(struct iom_graph *g, void *data, int len)
             free(req);
         }
         err.code = 0x80002;
-        graph_error(g->err_handle, &err, msg_no_memory);
+        graph_error(g->err_handle, &err, "No memory");
     } else {
         free(req->data);
         free(req);
         err.code = 0x20001;
-        graph_error(g->err_handle, &err, msg_bad_restore_size);
+        graph_error(g->err_handle, &err, "Incorrect restore data size.");
     }
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
     return -1;
@@ -188,7 +176,7 @@ int discplayer_get_sprms(struct iom_graph *g, struct dp_sprms *s)
 {
     struct graph_err err;
 
-    TRACEL(4, fmt_line, msg_dvd_status);
+    TRACEL(4, fmt_line, "diskplayer: RETURNING DVD STATUS");
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 3113);
     if (nv_io_busy(g->clock)) {
         *s = g->sprms;
@@ -206,7 +194,7 @@ int discplayer_get_video_status(struct iom_graph *g, struct dp_video *v)
 {
     struct graph_err err;
 
-    TRACEL(0, fmt_line, msg_video_status);
+    TRACEL(0, fmt_line, "discplayer: Get video status called");
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 3129);
     if (nv_io_busy(g->clock))
         *v = g->video;
@@ -224,21 +212,21 @@ int discplayer_set_video_properties(struct iom_graph *g, struct video_window *w)
     int hr;
     struct graph_err err;
 
-    TRACEL(0, fmt_line, msg_set_video);
+    TRACEL(0, fmt_line, "set_video_properties() called.");
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 3145);
     if (!nv_io_busy(g->clock)) {
         memset(&err, 0, 16);
         err.code = 0x20002;
-        graph_error(g->err_handle, &err, msg_set_video_not_playing);
+        graph_error(g->err_handle, &err, "DVD must be playing to set crop/zoom");
         dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
         return -1;
     }
-    TRACEL(0, fmt_set_video_rects, w->flags & 1, w->src_x, w->src_y, w->src_w, w->src_h, w->dst_x, w->dst_y, w->dst_w,
+    TRACEL(0, "%.8s  (( %d )) Auto scale = %d -- setting rects (%d,%d),(%d,%d) -> (%d,%d),(%d,%d)\n", w->flags & 1, w->src_x, w->src_y, w->src_w, w->src_h, w->dst_x, w->dst_y, w->dst_w,
            w->dst_h);
     hr = render_mgr->set_zoom_rect(w->flags & 1, w->src_x, w->src_y, w->src_w, w->src_h, w->dst_x, w->dst_y, w->dst_w,
                                    w->dst_h);
     if (nv_failed(hr)) {
-        TRACEL(0, fmt_line, msg_set_zoom_failed);
+        TRACEL(0, fmt_line, "pRenderManager->SetCustomVideoZoomRect FAILED");
     }
     g->video_flags = w->flags;
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
@@ -249,13 +237,13 @@ int discplayer_get_video_info(struct iom_graph *g, struct dp_video_info *vi)
 {
     struct graph_err err;
 
-    TRACEL(0, fmt_line, msg_video_info);
+    TRACEL(0, fmt_line, "get video info");
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 3180);
     if (!nv_io_busy(g->clock)) {
-        TRACEL(0, fmt_line, msg_not_playing);
+        TRACEL(0, fmt_line, "not playing");
         memset(&err, 0, 16);
         err.code = 0x20002;
-        graph_error(g->err_handle, &err, msg_video_info_failed);
+        graph_error(g->err_handle, &err, "Get video failed: Dvd not playing");
         dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
         return -1;
     }
@@ -282,7 +270,7 @@ void *discplayer_nav_create(void *x)
     int *p;
 
     p = (int *)calloc(1, 4);
-    TRACEL(0, fmt_nav_created, p);
+    TRACEL(0, "%.8s  (( %d )) created navigator control point with %p\n", p);
     return p;
 }
 

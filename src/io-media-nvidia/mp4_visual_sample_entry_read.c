@@ -59,9 +59,6 @@ typedef struct Mp4VisualSampleEntry {
     u32 reserved9;
 } Mp4VisualSampleEntry;
 
-extern const char s_082bc07c[] __asm__("s_082bc07c");
-extern const char s_082bc088[] __asm__("s_082bc088");
-extern const char s_082bc094[] __asm__("s_082bc094");
 
 int mp4_parse_atom(Mp4Stream *is, Mp4Atom **outAtom) __asm__("FUN_081374e0");
 
@@ -100,12 +97,12 @@ int mp4_mp4v_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
     err = self->super->create_from(s, proto, is);
     if (err)
         goto bail;
-    err = is->read_data(is, 6, self->reserved, s_082bc07c);
+    err = is->read_data(is, 6, self->reserved, "reserved1");
     if (err)
         goto bail;
     self->bytes_read += 6;
     GET16(data_ref_index);
-    err = is->read_data(is, 16, self->reserved2, s_082bc088);
+    err = is->read_data(is, 16, self->reserved2, "reserved2");
     if (err)
         goto bail;
     self->bytes_read += 16;
@@ -115,7 +112,7 @@ int mp4_mp4v_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
     GET32(reserved5);
     GET32(reserved6);
     GET16(reserved7);
-    err = is->read_data(is, 32, self->name32, s_082bc094);
+    err = is->read_data(is, 32, self->name32, "compressorname");
     if (err)
         goto bail;
     self->bytes_read += 32;

@@ -57,7 +57,6 @@ int mp4_calc_base_size(Mp4Atom *self) __asm__("FUN_08137500");
     *buffer++ = self->m & 0xff; \
     self->bytes_written += 4;
 
-extern const char s_082bc0dc[] __asm__("s_082bc0dc");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -85,7 +84,7 @@ int mp4_create_tref_type_atom(u32 atom_type, Mp4TrefType **out)
         goto bail;
     }
     self->type = atom_type;
-    self->name = s_082bc0dc;
+    self->name = "track reference type";
     self->destroy = mp4_tref_type_destroy;
     self->create_from = mp4_tref_type_read;
     self->calc_size = mp4_tref_type_calc_size;

@@ -119,11 +119,6 @@ unsigned int gm_pgc_count(gm_pgc *p) __asm__("FUN_0826f2a0");
 void *gm_disc_regs(void *disc) __asm__("FUN_08205ae0");
 void gm_regs_asv(void *regs, unsigned short n) __asm__("FUN_08261160");
 
-extern const char gm_s_deliver[] __asm__("s_082bba8c");
-extern const char gm_s_ptm[] __asm__("s_082bbabc");
-extern const char gm_s_asvu[] __asm__("s_082bbaf0");
-extern const char gm_s_pgn[] __asm__("s_082bbb2c");
-extern const char gm_s_dlist[] __asm__("s_082bbb64");
 
 struct gm_u2 { unsigned int a, b; };
 struct gm_entry {
@@ -162,11 +157,11 @@ int gm_nav::Deliver()
     gm_pgc *pgc = gm_get_pgc(bp()->dvd()->info());
     unsigned int count = gm_dl_count(pgc, dl.id);
     int asvn = gm_dl_get(pgc, dl.id, dl.n);
-    nv_trace_nop(nv_trace_get(), 3, gm_s_deliver, dl.id, asvn, dl.n, count);
+    nv_trace_nop(nv_trace_get(), 3, "Delivering PGN %d, ASVN %d, DLISTN = %d of %d\n", dl.id, asvn, dl.n, count);
     unsigned int off = gm_dl_time(pgc, dl.id, dl.n);
     unsigned int ptm = gm_pgc_start(pgc, dl.id);
     ptm += off;
-    nv_trace_nop(nv_trace_get(), 3, gm_s_ptm, ptm, off / 90000, off % 90000 / 9000);
+    nv_trace_nop(nv_trace_get(), 3, "  Delivery PTM = 0x%8.8X (offset = %d.%d seconds)\n", ptm, off / 90000, off % 90000 / 9000);
     int r = Play(ptm, asvn);
     if (r != 0)
         return r;
@@ -180,7 +175,7 @@ int gm_nav::Deliver()
         ptm += off;
         if (ptm > 36000)
             ptm -= 36000;
-        nv_trace_nop(nv_trace_get(), 3, gm_s_dlist, ptm, off / 90000, off % 90000 / 9000);
+        nv_trace_nop(nv_trace_get(), 3, "Scheduling next ASV DLIST at Ptm = 0x%8.8X (offset %d.%d seconds)\n", ptm, off / 90000, off % 90000 / 9000);
         bp()->dvd()->stream()->At(0, ptm, 3, flag);
     } else {
         if (dl.id < gm_pgc_count(pgc)) {
@@ -188,11 +183,11 @@ int gm_nav::Deliver()
                 ptm = gm_pgc_start(pgc, dl.id + 1);
                 if (ptm > 36000)
                     ptm -= 36000;
-                nv_trace_nop(nv_trace_get(), 3, gm_s_pgn, ptm, ptm / 5400000, ptm % 5400000 / 90000);
+                nv_trace_nop(nv_trace_get(), 3, "Scheduling next ASV PGN at Ptm = 0x%8.8X (%d:%2.2d)\n", ptm, ptm / 5400000, ptm % 5400000 / 90000);
                 bp()->dvd()->stream()->At(0, ptm, 4, flag);
             } else {
                 ptm = gm_pgc_start(pgc, dl.id) + gm_pgc_play(pgc, dl.id) - gm_pgc_pause(pgc, dl.id);
-                nv_trace_nop(nv_trace_get(), 3, gm_s_asvu, ptm, ptm / 5400000, ptm % 5400000 / 90000);
+                nv_trace_nop(nv_trace_get(), 3, "Scheduling loading of new ASVU at Ptm = 0x%8.8X (%d:%2.2d)\n", ptm, ptm / 5400000, ptm % 5400000 / 90000);
                 bp()->dvd()->stream()->At(0, ptm, 5, flag);
             }
         }

@@ -94,7 +94,6 @@ struct hc_Crc;
 hc_Crc *vt_crc_of(void *nav) __asm__("FUN_081fede0");
 void hc_crc_update(hc_Crc *c, const void *p, int n) __asm__("FUN_0824b920");
 
-extern const char vmgi_mat_id[] __asm__("d_082c301c");
 
 struct CBase {
     sr_title *const owner;
@@ -129,7 +128,7 @@ void CVmgi_Mat::load(sr_stream *const p) throw(int)
 {
     int err;
     hc_Crc *crc = vt_crc_of(title()->nav());
-    p->check(vmgi_mat_id, 12);
+    p->check("DVDVIDEO-VMG", 12);
     unsigned last = p->u32();
     hc_crc_update(crc, &last, 4);
     p->skip(18);

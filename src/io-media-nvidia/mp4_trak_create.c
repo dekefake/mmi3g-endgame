@@ -80,7 +80,6 @@ typedef struct Mp4Mdia {
     Mp4Atom *media_track;
 } Mp4Mdia;
 
-extern const char s_082bc124[] __asm__("s_082bc124");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -168,7 +167,7 @@ int mp4_create_trak_atom(Mp4Trak **outAtom)
         goto bail;
     }
     self->type = 0x7472616b;
-    self->name = s_082bc124;
+    self->name = "track";
     self->create_from = trak_read;
     self->destroy = trak_destroy;
     self->add_atom = trak_add_atom;

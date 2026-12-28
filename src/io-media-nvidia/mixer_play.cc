@@ -50,26 +50,10 @@ struct nv_engine {
     virtual int set_volume(float v);
 };
 
-extern const char fmt_s[] __asm__("s_08296e94");
-extern const char src_file[] __asm__("s_08296ed4");
-extern const char s_nvidia_mutex[] __asm__("s_0829728c");
-extern const char str_mixer_prefix[] __asm__("s_082976c8");
-extern const char msg_play[] __asm__("s_08297b5c");
-extern const char msg_play_no_input[] __asm__("s_08297b6c");
-extern const char msg_play_end[] __asm__("s_08297b94");
-extern const char msg_stop[] __asm__("s_08297ba4");
-extern const char msg_stop_end[] __asm__("s_08297bb4");
-extern const char msg_remove_output[] __asm__("s_08297bc4");
-extern const char msg_remove_output_end[] __asm__("s_08297bdc");
-extern const char msg_remove_output_none[] __asm__("s_08297bf8");
-extern const char msg_set_input[] __asm__("s_08297c1c");
-extern const char msg_set_input_name[] __asm__("s_08297c30");
-extern const char msg_set_input_bad[] __asm__("s_08297c68");
-extern const char msg_set_input_end[] __asm__("s_08297c9c");
-extern const char msg_set_volume[] __asm__("s_08297cb4");
-extern const char msg_set_volume_end[] __asm__("s_08297cc8");
-extern const char msg_get_volume[] __asm__("s_08297cdc");
-extern const char msg_get_volume_end[] __asm__("s_08297cf0");
+extern const char fmt_s[] __asm__("mixer_dsp_gate_fmt_s");
+extern const char src_file[] __asm__("mixer_dsp_gate_src_file");
+extern const char s_nvidia_mutex[] __asm__("maudio_encoder_nvidia_mutex");
+extern const char str_mixer_prefix[] __asm__("mixer_io_mixer_prefix");
 extern struct mixer_channel input_channels[] __asm__("d_082c42d0");
 extern char nvidia_mutex[] __asm__("d_082c41ec");
 
@@ -101,12 +85,12 @@ int mixer_get_volume(struct mixer_graph *g, int x, unsigned char *vol) __asm__("
 int mixer_play(struct mixer_graph *g)
 {
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_play);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer_play: IN");
     else
         DBG->verbose = DBG->verbose;
     if (g->io.in == 0) {
         if (DBG->verbose > 0)
-            printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_play_no_input);
+            printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer: ERROR: No input device specified");
         else
             DBG->verbose = DBG->verbose;
         return -1;
@@ -119,7 +103,7 @@ int mixer_play(struct mixer_graph *g)
     mutex_unlock_dbg(nvidia_mutex, s_nvidia_mutex);
     mixer_dsp_gate_close();
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_play_end);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer_play: OUT");
     else
         DBG->verbose = DBG->verbose;
     return 0;
@@ -130,7 +114,7 @@ int mixer_stop(struct mixer_graph *g)
     int r;
 
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_stop);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer_stop: IN");
     else
         DBG->verbose = DBG->verbose;
     mixer_dsp_gate_open();
@@ -146,7 +130,7 @@ int mixer_stop(struct mixer_graph *g)
     mutex_unlock_dbg(nvidia_mutex, s_nvidia_mutex);
     mixer_dsp_gate_close();
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_stop_end);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer_stop: OUT");
     else
         DBG->verbose = DBG->verbose;
     return r;
@@ -158,7 +142,7 @@ int mixer_remove_output(struct mixer_graph *g, int id)
     struct mixer_output **pp = &g->io.outputs;
 
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_remove_output);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer_detach_output: IN");
     else
         DBG->verbose = DBG->verbose;
     mutex_lock_dbg(nvidia_mutex, s_nvidia_mutex, src_file, 815);
@@ -172,7 +156,7 @@ int mixer_remove_output(struct mixer_graph *g, int id)
             if (g->io.outputs == 0)
                 g->io.enabled = 0;
             if (DBG->verbose > 0)
-                printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_remove_output_end);
+                printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer_detach_output: OUT");
             else
                 DBG->verbose = DBG->verbose;
             return 0;
@@ -181,7 +165,7 @@ int mixer_remove_output(struct mixer_graph *g, int id)
     }
     mutex_unlock_dbg(nvidia_mutex, s_nvidia_mutex);
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_remove_output_none);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer_detach_output: OUT w/ ENOENT");
     else
         DBG->verbose = DBG->verbose;
     return 2;
@@ -193,11 +177,11 @@ int mixer_set_input(struct mixer_graph *g, const char *name)
     int x;
 
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_set_input);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer_set_input: IN");
     else
         DBG->verbose = DBG->verbose;
     if (DBG->verbose > 0)
-        printf(msg_set_input_name, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), name);
+        printf("%.8s  (( %d )) IO-MEDIA-HW nv_mixer attaching to %s\n", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), name);
     else
         DBG->verbose = DBG->verbose;
     if (__builtin_strncmp(name, str_mixer_prefix, 6) == 0)
@@ -209,17 +193,17 @@ int mixer_set_input(struct mixer_graph *g, const char *name)
         g->io.x0c = x;
     } else {
         if (DBG->verbose > 0)
-            printf(msg_set_input_bad, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), name);
+            printf("%.8s  (( %d )) could not locate input entry for %s\n", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), name);
         else
             DBG->verbose = DBG->verbose;
         if (DBG->verbose > 0)
-            printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_set_input_end);
+            printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer_set_input: OUT");
         else
             DBG->verbose = DBG->verbose;
         return 2;
     }
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_set_input_end);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer_set_input: OUT");
     else
         DBG->verbose = DBG->verbose;
     return 0;
@@ -232,7 +216,7 @@ int mixer_set_volume(struct mixer_graph *g, int x, const unsigned char *vol)
     nv_engine *e;
 
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_set_volume);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer_set_volume");
     else
         DBG->verbose = DBG->verbose;
     mixer_dsp_gate_open();
@@ -242,7 +226,7 @@ int mixer_set_volume(struct mixer_graph *g, int x, const unsigned char *vol)
     mutex_unlock_dbg(nvidia_mutex, s_nvidia_mutex);
     mixer_dsp_gate_close();
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_set_volume_end);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "/mixer_set_volume");
     else
         DBG->verbose = DBG->verbose;
     return nv_result(r);
@@ -255,7 +239,7 @@ int mixer_get_volume(struct mixer_graph *g, int x, unsigned char *vol)
     nv_engine *e;
 
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_get_volume);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "mixer_get_volume");
     else
         DBG->verbose = DBG->verbose;
     mutex_lock_dbg(nvidia_mutex, s_nvidia_mutex, src_file, 874);
@@ -264,7 +248,7 @@ int mixer_get_volume(struct mixer_graph *g, int x, unsigned char *vol)
     *vol = v * 100.0f;
     mutex_unlock_dbg(nvidia_mutex, s_nvidia_mutex);
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_get_volume_end);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), "/mixer_get_volume");
     else
         DBG->verbose = DBG->verbose;
     return nv_result(r);

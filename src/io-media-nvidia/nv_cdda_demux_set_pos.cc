@@ -20,9 +20,9 @@ void cdx_trace_tcf(void) __asm__("FUN_081a46e0");
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_cdx_invalid_pos[] __asm__("s_082b9bfc");
-extern const char s_cdx_new_pos[] __asm__("s_082b9bd4");
-extern const char s_cdx_set_position[] __asm__("s_082b9bc8");
+extern const char nv_cdda_demux_set_pos_cdx_set_position[] = "SetPosition";
+extern const char nv_cdda_demux_set_pos_cdx_new_pos[] = "%s(%u, %ums): New disc position = %u\n";
+extern const char nv_cdda_demux_set_pos_cdx_invalid_pos[] = "*** CddaDemux: Invalid position!\n";
 
 static inline nv_trace *nv_trace_get()
 {
@@ -86,15 +86,15 @@ int cdx_sdemux::SetPosition(long long t, int seek)
     if (__builtin_expect(seek, 1) && end) {
         flush_it = 1;
         if (__builtin_expect(p >= size, 0)) {
-            nv_trace_print(nv_trace_get(), 1, s_cdx_invalid_pos);
+            nv_trace_print(nv_trace_get(), 1, nv_cdda_demux_set_pos_cdx_invalid_pos);
             return 0x8000000f;
         }
     } else if (p < start || p >= (end ? end : size)) {
-        nv_trace_print(nv_trace_get(), 1, s_cdx_invalid_pos);
+        nv_trace_print(nv_trace_get(), 1, nv_cdda_demux_set_pos_cdx_invalid_pos);
         return 0x8000000f;
     }
     pos = p / 2352 * 2352;
-    nv_trace_nop(nv_trace_get(), 3, s_cdx_new_pos, s_cdx_set_position, (unsigned int)t,
+    nv_trace_nop(nv_trace_get(), 3, nv_cdda_demux_set_pos_cdx_new_pos, nv_cdda_demux_set_pos_cdx_set_position, (unsigned int)t,
                  (unsigned int)(t / 90), pos);
     if (flush_it)
         flush(0);

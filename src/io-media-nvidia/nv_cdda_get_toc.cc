@@ -19,7 +19,7 @@ void *_Znaj(unsigned int n);
 void nv_cdda_trace_tcf(void) __asm__("FUN_0810d980");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_not_cfg[] __asm__("s_082b113c");
+extern const char nv_cdda_get_toc_not_cfg[] = "*** Cdda: Not configured!\n";
 static inline nv_trace *nv_trace_get(void)
 {
     if (nv_trace_guard == 0) {
@@ -91,7 +91,7 @@ int NvCdda:: get_toc(cd_toc *out)
     cd_scope s(tracer, ctx, 4);
     long long *tot = &toc.total;
     if (*tot == 0) {
-        nv_trace_print(nv_trace_get(), 1, s_not_cfg);
+        nv_trace_print(nv_trace_get(), 1, nv_cdda_get_toc_not_cfg);
         return 0x8000000a;
     }
     if (!out)

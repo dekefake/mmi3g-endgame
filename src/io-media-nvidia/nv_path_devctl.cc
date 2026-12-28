@@ -23,7 +23,6 @@ extern char nv_trace_guard __asm__("d_0838079c");
 void nv_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) throw() __asm__("FUN_080acae0");
 
-extern const char s_devctl_failed[] __asm__("s_082a625c");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -61,7 +60,7 @@ long gu_path::eject()
         int r = devctl(fd, 0xc01, 0, 0, 0);
         close(fd);
         if (r != 0) {
-            nv_trace_nop(nv_trace_get(), 1, s_devctl_failed, r);
+            nv_trace_nop(nv_trace_get(), 1, "QNX devctl failed %d\n", r);
             return 0x8000000b;
         }
         return 0;

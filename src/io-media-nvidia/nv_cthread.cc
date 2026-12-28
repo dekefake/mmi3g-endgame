@@ -2,14 +2,12 @@
 /* asmtree-syms: fprintf=0x0804557c */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
-extern const char s_fmt[] __asm__("s_082b5568");
-extern const char s_file[] __asm__("s_082b5588");
-extern const char s_mutex_acquire[] __asm__("s_082b55e8");
-extern const char s_mutex_release[] __asm__("s_082b5644");
-extern const char s_false[] __asm__("s_082b56f0");
-extern const char s_event_set[] __asm__("s_082b56f8");
-extern const char s_thread_create[] __asm__("s_082b5924");
-extern const char s_thread_destroy[] __asm__("s_082b597c");
+extern const char s_fmt[] __asm__("nv_threading_classes_fmt");
+extern const char s_file[] __asm__("nv_threading_classes_file");
+extern const char s_mutex_acquire[] __asm__("nv_threading_classes_mutex_acquire");
+extern const char s_mutex_release[] __asm__("nv_threading_classes_mutex_release");
+extern const char s_false[] __asm__("nv_threading_classes_false");
+extern const char s_event_set[] __asm__("nv_threading_classes_event_set");
 extern unsigned nv_invalid_handle __asm__("d_082b5314");
 
 #define NV_STDERR ((void *)0x08380678)
@@ -198,7 +196,7 @@ void nv_thread_start(CNvThread *t, bool bSignal)
         return;
     t->m_bStop = 0;
     t->m_bSignal = bSignal;
-    NV_ASSERT(t->m_pThreading->ThreadCreate(&t->m_hThread, (int (*)(void *))0x08168400, t, t->m_sPriority) == RESULT_OK, s_thread_create, 389);
+    NV_ASSERT(t->m_pThreading->ThreadCreate(&t->m_hThread, (int (*)(void *))0x08168400, t, t->m_sPriority) == RESULT_OK, "m_pThreading->ThreadCreate(&m_hThread, m_FuncStatic, this, m_sPriority) == RESULT_OK", 389);
     nv_thread_registry()->Register(t->m_name, t->m_pThreading->ThreadGetId(t->m_hThread), t->m_sPriority);
     if (bSignal)
         event_wait(&t->m_started, (unsigned)-1);
@@ -213,5 +211,5 @@ void nv_thread_stop(CNvThread *t)
     t->m_bStop = 1;
     t->Wake();
     unsigned *h = &t->m_hThread;
-    NV_ASSERT(t->m_pThreading->ThreadDestroy(h) == RESULT_OK, s_thread_destroy, 405);
+    NV_ASSERT(t->m_pThreading->ThreadDestroy(h) == RESULT_OK, "m_pThreading->ThreadDestroy(&m_hThread) == RESULT_OK", 405);
 }

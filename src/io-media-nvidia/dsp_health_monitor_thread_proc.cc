@@ -44,21 +44,6 @@ inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_crash[] __asm__("s_082b3560");
-extern const char s_stop_player[] __asm__("s_082b3594");
-extern const char s_fini[] __asm__("s_082b35ac");
-extern const char s_loader_done[] __asm__("s_082b35c0");
-extern const char s_rm_done[] __asm__("s_082b35dc");
-extern const char s_slay_nl[] __asm__("s_082b35f4");
-extern const char s_slay[] __asm__("s_082b3608");
-extern const char s_loader_env[] __asm__("s_082b361c");
-extern const char s_driver_env[] __asm__("s_082b3634");
-extern const char s_fw_env[] __asm__("s_082b364c");
-extern const char s_codecs[] __asm__("s_082b3660");
-extern const char s_loader_cmd[] __asm__("s_082b3674");
-extern const char s_nl[] __asm__("s_082b3688");
-extern const char s_driver[] __asm__("s_082b368c");
-extern const char s_start_player[] __asm__("s_082b3698");
 
 struct DspCmd {
     int cmd;
@@ -117,48 +102,48 @@ int health_monitor_thread_proc(HealthMonitor *m)
                 nedl_signal(c.sync);
         } else if (!dsp_watch_alive(m->dsp)) {
             m->enabled = 0;
-            nv_trace_print(nv_trace_get(), 3, s_crash);
+            nv_trace_print(nv_trace_get(), 3, " #### DSP Crash detected, Starting Recovery ####\n");
             dsp_watch_release(m->dsp);
-            nv_trace_print(nv_trace_get(), 3, s_stop_player);
+            nv_trace_print(nv_trace_get(), 3, "Stop Registered player\n");
             m->player->Stop();
-            nv_trace_print(nv_trace_get(), 3, s_fini);
+            nv_trace_print(nv_trace_get(), 3, "Fini DspInstance\n");
             dsp_boot_request_shutdown(dsp_boot_instance());
-            unlink(s_loader_done);
-            unlink(s_rm_done);
-            nv_trace_print(nv_trace_get(), 3, s_slay_nl);
-            system(s_slay);
-            char *loader = getenv(s_loader_env);
-            char *driver = getenv(s_driver_env);
-            char *fwdir = getenv(s_fw_env);
+            unlink("/tmp/nvdsploader.finished");
+            unlink("/tmp/nvdsprm.finished");
+            nv_trace_print(nv_trace_get(), 3, "slay -9 devg-NVTS\n");
+            system("slay -9 devg-NVTS");
+            char *loader = getenv("NMSDK_DSP_LOADER_PATH");
+            char *driver = getenv("NMSDK_DSP_DRIVER_PATH");
+            char *fwdir = getenv("NMSDK_DSP_FW_PATH");
             if (fwdir) {
                 strcpy(fw, fwdir);
-                strcat(fw, s_codecs);
+                strcat(fw, "/NvDspCodecs.elf");
             } else {
                 strcpy(fw, "/etc/NvDspCodecs.elf");
             }
             if (loader) {
                 strcpy(cmd, loader);
-                strcat(cmd, s_loader_cmd);
+                strcat(cmd, "/NvElfLoader -f ");
                 strcat(cmd, fw);
             } else {
                 strcpy(cmd, "/sbin/NvElfLoader -f /etc/NvDspCodecs.elf");
             }
             nv_trace_print(nv_trace_get(), 3, cmd);
-            nv_trace_print(nv_trace_get(), 3, s_nl);
+            nv_trace_print(nv_trace_get(), 3, "\n");
             system(cmd);
             if (driver) {
                 strcpy(cmd, driver);
-                strcat(cmd, s_driver);
+                strcat(cmd, "/devg-NVTS");
             } else {
                 strcpy(cmd, "/usr/bin/devg-NVTS");
             }
             nv_trace_print(nv_trace_get(), 3, cmd);
-            nv_trace_print(nv_trace_get(), 3, s_nl);
+            nv_trace_print(nv_trace_get(), 3, "\n");
             system(cmd);
-            nv_trace_print(nv_trace_get(), 3, s_fini);
+            nv_trace_print(nv_trace_get(), 3, "Fini DspInstance\n");
             fp_dsp_boot(dsp_boot_instance());
             m->dsp = dsp_boot_state(dsp_boot_instance());
-            nv_trace_print(nv_trace_get(), 3, s_start_player);
+            nv_trace_print(nv_trace_get(), 3, "Start Registered player\n");
             m->player->Start();
             m->enabled = 1;
         }

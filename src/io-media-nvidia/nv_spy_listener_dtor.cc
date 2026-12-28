@@ -3,7 +3,6 @@
 #include <vector>
 
 extern const char s_thread_name[] __asm__("s_082b5b5c");
-extern const char s_localhost[] __asm__("s_082b5b78");
 
 struct INvRefCount {
     virtual int AddRef() = 0;
@@ -161,7 +160,7 @@ CNvSpyRequestListenerThread::~CNvSpyRequestListenerThread()
         s->Create(1, 2, 0);
         s->SetNoDelay(1);
         unsigned addr = 0;
-        nv_socket_inet_addr(&addr, s_localhost);
+        nv_socket_inet_addr(&addr, "127.0.0.1");
         s->Connect(0x8110, addr, 2);
         s->Close();
         s->Release();

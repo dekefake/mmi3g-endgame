@@ -19,8 +19,7 @@ struct nv_uni {
     nv_uni &operator=(const nv_uni &o) __asm__("FUN_080ba480");
 };
 
-extern const char s_unc[] __asm__("s_082c1248");
-extern const char s_slash[] __asm__("s_082c122c");
+extern const char s_slash[] __asm__("unc_path_resolve_slash");
 
 int nv_socket_inet_ntoa(char *out, unsigned addr) __asm__("FUN_0816e900");
 
@@ -35,7 +34,7 @@ int unc_path_prefix_host(nv_uni *path, unsigned *addr)
         char buf[16];
         nv_socket_inet_ntoa(buf, *addr);
         nv_uni u;
-        u = s_unc;
+        u = "//";
         u += buf;
         u += s_slash;
         u.s.append(path->s);

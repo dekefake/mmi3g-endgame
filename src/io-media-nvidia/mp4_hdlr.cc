@@ -47,7 +47,6 @@ struct Mp4HandlerAtom : Mp4Atom {
     char *name_utf8;
 };
 
-extern const char s_handler_name[] __asm__("s_082b3150");
 
 extern "C" u32 strlen(const char *s);
 extern "C" void *memcpy(void *d, const void *s, u32 n);
@@ -134,7 +133,7 @@ int mp4_hdlr_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
         err = -3;
         goto bail;
     }
-    err = is->read_data(is, bytes_to_read, self->name_utf8, s_handler_name);
+    err = is->read_data(is, bytes_to_read, self->name_utf8, "handler name");
     if (err)
         goto bail;
     {

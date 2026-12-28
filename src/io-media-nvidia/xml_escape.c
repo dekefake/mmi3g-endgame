@@ -1,11 +1,5 @@
 /* asmtree-cflags: -gcc=2.95 -O1 */
 /* asmtree-syms: strlen=0x08045d20 mbtowc=0x08045e28 __get_errno_ptr=0x08045684 sprintf=0x08045aec strcpy=0x08044fb8 */
-extern const char str_amp[] __asm__("s_082a17b0");
-extern const char str_lt[] __asm__("s_082a17b8");
-extern const char str_gt[] __asm__("s_082a17c0");
-extern const char str_apos[] __asm__("s_082a17c8");
-extern const char str_quot[] __asm__("s_082a17d0");
-extern const char fmt_hex[] __asm__("s_082a17d8");
 
 typedef unsigned wchar_t;
 
@@ -42,23 +36,23 @@ int xml_escape(const char *s, int n, char *out, unsigned max)
         n -= k;
         switch (wc) {
         case '&':
-            str = str_amp;
+            str = "&amp;";
             k = 5;
             break;
         case '<':
-            str = str_lt;
+            str = "&lt;";
             k = 4;
             break;
         case '>':
-            str = str_gt;
+            str = "&gt;";
             k = 4;
             break;
         case '\'':
-            str = str_apos;
+            str = "&apos;";
             k = 6;
             break;
         case '"':
-            str = str_quot;
+            str = "&quot;";
             k = 6;
             break;
         default:
@@ -72,7 +66,7 @@ int xml_escape(const char *s, int n, char *out, unsigned max)
                 buf[1] = 0;
                 k = 1;
             } else
-                k = sprintf(buf, fmt_hex, wc);
+                k = sprintf(buf, "&#x%X;", wc);
             break;
         }
         need = len + 1;

@@ -4,8 +4,6 @@ void *calloc(unsigned n, unsigned sz);
 void free(void *p);
 void *AoGetInterface(void *aoi, const char *name, int version, int x);
 
-extern const char s_reader[] __asm__("s_082a4af8");
-extern const char s_maker[] __asm__("s_082a4b08");
 
 struct mlp_filter {
     int pad0[5];
@@ -99,14 +97,14 @@ int FUN_08095b40(struct mlp_pool **out, struct mlp_chan *ch, int count, int size
     }
     p->filter = ch->buf->filter;
     p->ch = ch;
-    p->reader = AoGetInterface(p->filter->aoi, s_reader, 100, 0);
+    p->reader = AoGetInterface(p->filter->aoi, "MediaListReader", 100, 0);
     if (!p->reader) {
         free(p->ents);
         free(p->data);
         free(p);
         return 0xfba;
     }
-    p->maker = AoGetInterface(p->ch->filter->aoi, s_maker, 100, 0);
+    p->maker = AoGetInterface(p->ch->filter->aoi, "MediaListMaker", 100, 0);
     if (!p->maker) {
         free(p->ents);
         free(p->data);

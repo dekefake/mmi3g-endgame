@@ -37,7 +37,6 @@ static inline fp2_trace *fp2_trace_get(void)
 }
 
 extern const char fp2_s_close[] __asm__("s_082b9124");
-extern const char fp2_s_assign[] __asm__("s_082b9150");
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 
@@ -125,7 +124,7 @@ int fp2_sink_write(Fp2Sink *s, int a, int *b, int *c) __asm__("FUN_08225dc0");
 int fp2_dec_assign(Fp2Media *m, Fp2Req *r) __asm__("FUN_08192280");
 int fp2_dec_assign(Fp2Media *m, Fp2Req *r)
 {
-    fp2_trace_nop(fp2_trace_get(), 3, fp2_s_assign, m->priv.name.c_str(), r->x12);
+    fp2_trace_nop(fp2_trace_get(), 3, "Assigning Module: %s Mixer ID %u\n", m->priv.name.c_str(), r->x12);
     m->priv.Note(5);
     int err = fp2_base_assign(m, r);
     if (NV_FAILED(err))

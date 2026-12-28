@@ -33,7 +33,6 @@ struct gq_Sdhd : gq_Atom {
     u32 flags;
 };
 
-extern const char s_082bc168[] __asm__("s_082bc168");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(gq_Atom *a) __asm__("FUN_081365c0");
@@ -57,7 +56,7 @@ int mp4_create_sdhd_atom(gq_Sdhd **outAtom)
     if (err)
         goto bail;
     self->type = 0x73646864;
-    self->name = s_082bc168;
+    self->name = "scene description media header";
     self->create_from = gq_sdhd_read;
     self->destroy = gq_sdhd_destroy;
     self->calc_size = gq_sdhd_calc_size;

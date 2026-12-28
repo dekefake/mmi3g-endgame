@@ -16,7 +16,7 @@ gx_ustr *gx_from_utf8(gx_ustr *s, const char *c) __asm__("FUN_080b7640");
 __asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618");
 
-extern const char s_assert[] __asm__("s_082b9ac4");
+extern const char nv_fsr_open_assert[] = "%s:%d: NV_ASSERT failed: %s\n";
 extern const char s_cdx_range[] __asm__("s_082b9b08");
 extern const char s_m_pt[] __asm__("s_082b9b28");
 extern const char s_nvptr_h[] __asm__("s_082b9b30");
@@ -68,7 +68,7 @@ template <class T> struct NvPtr {
     T *m_pT;
     T *operator->()
     {
-        (m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(NV_STDERR, nv_fsr_open_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
         return m_pT;
     }
     void Release()

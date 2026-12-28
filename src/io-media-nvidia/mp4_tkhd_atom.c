@@ -103,7 +103,6 @@ int mp4_calc_full_size(Mp4Atom *self) __asm__("FUN_08137520");
     buffer += n; \
     self->bytes_written += n;
 
-extern const char s_082bc104[] __asm__("s_082bc104");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(Mp4Atom *self) __asm__("FUN_081365c0");
@@ -127,7 +126,7 @@ int mp4_create_tkhd_atom(Mp4Tkhd **out)
     if (err)
         goto bail;
     self->type = 0x746b6864;
-    self->name = s_082bc104;
+    self->name = "track header";
     self->flags = 1;
     self->create_from = mp4_tkhd_read;
     self->destroy = mp4_tkhd_destroy;

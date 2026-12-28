@@ -32,9 +32,6 @@ extern char nv_trace_guard __asm__("d_0838079c");
 extern "C" void *_Znaj(unsigned int n);
 void nv_mix_tcf(void) __asm__("FUN_080a53a0");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
-extern const char s_dup[] __asm__("s_082a6014");
-extern const char s_out_range[] __asm__("s_082a604c");
-extern const char s_in_range[] __asm__("s_082a6074");
 
 struct nv_place {
 };
@@ -128,11 +125,11 @@ int nv_obj::set_routes(nv_route *list, unsigned n)
     for (i = 0; i < n; i++) {
         nv_route *e = (nv_route *)(i * sizeof(nv_route) + (unsigned)list);
         if (e->out - 1 > 4) {
-            nv_trace_print(nv_trace_get(), 1, s_out_range, i + 1, e->out);
+            nv_trace_print(nv_trace_get(), 1, "Route %u output is out of range (%u)\n", i + 1, e->out);
             return 0x8000000f;
         }
         if (s.find(e->out) != s.end()) {
-            nv_trace_print(nv_trace_get(), 1, s_dup, ++i, e->out);
+            nv_trace_print(nv_trace_get(), 1, "Route %u output (%u) is in the table more than once\n", ++i, e->out);
             return 0x8000000f;
         }
         s.insert(e->out);
@@ -141,7 +138,7 @@ int nv_obj::set_routes(nv_route *list, unsigned n)
         nv_route *e = (nv_route *)(j * sizeof(nv_route) + (unsigned)list);
         if (e->on) {
             if (e->in > 7) {
-            nv_trace_print(nv_trace_get(), 1, s_in_range, ++j, e->in);
+            nv_trace_print(nv_trace_get(), 1, "Route %u input (%u) is out of range\n", ++j, e->in);
                 return 0x8000000f;
             }
         } else

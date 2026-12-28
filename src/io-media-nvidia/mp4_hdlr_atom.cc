@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: memcpy=0x0804524c s_082b313c=0x082b313c */
+/* asmtree-syms: memcpy=0x0804524c "handler reference"=0x082b313c */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -34,7 +34,6 @@ struct Mp4HandlerAtom : Mp4Atom {
     char *name_utf8;
 };
 
-extern const char s_082b313c[] __asm__("s_082b313c");
 
 extern "C" void *memcpy(void *d, const void *s, u32 n);
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
@@ -62,7 +61,7 @@ int mp4_create_hdlr_atom(Mp4HandlerAtom **outAtom)
     if (err)
         goto bail;
     self->type = 0x68646c72;
-    self->name = s_082b313c;
+    self->name = "handler reference";
     self->create_from = hdlr_read;
     self->destroy = hdlr_destroy;
     self->calc_size = hdlr_calc_size;

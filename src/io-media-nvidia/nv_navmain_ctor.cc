@@ -31,13 +31,6 @@ __asm__(".set _ZN8gh_QueueI6gh_E90EC1Ej, FUN_081fc340");
 __asm__(".global FUN_081f81a0\n.set FUN_081f81a0, _ZN5CMainC2EPvii\n"
         ".global FUN_081f8940\n.set FUN_081f8940, _ZN5CMainC1EPvii");
 
-extern const char s_main[] __asm__("s_082bb5a8");
-extern const char s_thread[] __asm__("s_082bb5b4");
-extern const char s_hal[] __asm__("s_082bb5c8");
-extern const char s_nav[] __asm__("s_082bb5d8");
-extern const char s_control[] __asm__("s_082bb5e8");
-extern const char s_uop[] __asm__("s_082bb5fc");
-extern const char s_wait[] __asm__("s_082bb60c");
 
 int NvThreadPriority(int p) throw();
 
@@ -245,19 +238,19 @@ struct CMain : IMain, CNvThread, CNvParseFile::ICallback {
 };
 
 CMain::CMain(void *const o, int b, int c)
-    : CNvThread(s_main, NvThreadPriority(5), 0), q16(8), q8(8), q40(0x208), q90(8), x108(b), x10c(c), control(o),
+    : CNvThread("DvdNavCMain", NvThreadPriority(5), 0), q16(8), q8(8), q40(0x208), q90(8), x108(b), x10c(c), control(o),
       data(o), pres(o), state(o), uop(o), stream(0, this, 0x800)
 {
     m_prof = nv_profiler();
     m_ctx = -1;
     if (m_prof) {
-        if (NV_SUCCEEDED(m_prof->Create(s_thread, &m_ctx))) {
+        if (NV_SUCCEEDED(m_prof->Create("DvdNavMainThread", &m_ctx))) {
             m_prof->SetCount(m_ctx, 5);
-            m_prof->SetName(m_ctx, 0, s_hal);
-            m_prof->SetName(m_ctx, 1, s_nav);
-            m_prof->SetName(m_ctx, 2, s_control);
-            m_prof->SetName(m_ctx, 3, s_uop);
-            m_prof->SetName(m_ctx, 4, s_wait);
+            m_prof->SetName(m_ctx, 0, "ProcessHalCmd");
+            m_prof->SetName(m_ctx, 1, "ProcessNavCmd");
+            m_prof->SetName(m_ctx, 2, "ProcessControlCmd");
+            m_prof->SetName(m_ctx, 3, "ProcessUopCmd");
+            m_prof->SetName(m_ctx, 4, "WaitForCommand");
             m_prof->Enable(m_ctx, 4);
         }
     }

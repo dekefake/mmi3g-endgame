@@ -24,8 +24,6 @@ struct CNvDirectory {
     static int FileCopy(const CNvUnicode &src, const CNvUnicode &dst, IFileCopyProgressCallback *cb);
 };
 
-extern const char gc_rb[] __asm__("s_082bc9a8");
-extern const char gc_wb[] __asm__("s_082bc9ac");
 
 __asm__(".set _ZNK10CNvUnicode11ExtractUTF8ERSs, FUN_080b8820\n"
         ".set _ZN12CNvDirectory10FileDeleteERK10CNvUnicode, FUN_0822cee0\n"
@@ -40,12 +38,12 @@ int CNvDirectory::FileCopy(const CNvUnicode &src, const CNvUnicode &dst, IFileCo
         cb->Progress(0);
     std::string s;
     src.ExtractUTF8(s);
-    in = fopen(s.c_str(), gc_rb);
+    in = fopen(s.c_str(), "rb");
     if (!in)
         return 0x8000000a;
     std::string d;
     dst.ExtractUTF8(d);
-    out = fopen(d.c_str(), gc_wb);
+    out = fopen(d.c_str(), "wb");
     if (!out) {
         fclose(in);
         return 0x8000000a;

@@ -71,7 +71,7 @@ compile() {
         case $f in
             -gcc=2.95) cc=$GCC_2_95_3/gcc ;;
             -gcc=3.4) cc=$GCC_3_4_4/gcc ;;
-            -gcc=q3.3) cc=$GCC_3_3_QNX/gcc ;;
+            -gcc=q3.3) cc=$GCC_3_3_QNX/gcc cflags+=(-fno-merge-constants) ;;
             -nopad) asflags=(--no-pad-sections) ;;
             -linkonce=*) linkonce=${f#-linkonce=} ;;
             -lsda=*) lsda=${f#-lsda=} ;;

@@ -21,9 +21,6 @@ __asm__(".set __divdi3, FUN_08045630");
 void nv_ps_trace_tcf(void) __asm__("FUN_08128520");
 void nv_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 
-extern const char s_mp3[] __asm__("s_082b2688");
-extern const char s_mpeg[] __asm__("s_082b268c");
-extern const char s_audio[] __asm__("s_082b2694");
 
 static inline struct nv_trace *nv_trace_get(void)
 {
@@ -212,7 +209,7 @@ int NvMpegPsStreamParser:: Audio()
         }
     } else
         return Skip();
-    nv_trace_nop(nv_trace_get(), 4, s_audio, fmt == 5 ? s_mp3 : s_mpeg, code, x52, len - hdrlen, x56,
+    nv_trace_nop(nv_trace_get(), 4, "PES %s audio packet (%lx) sample %lu (%ld bytes): pos %lu time %ld ms\n", fmt == 5 ? "mp3" : "mpeg", code, x52, len - hdrlen, x56,
                  x128 ? (int)(Time() / 1000) : 0);
     int r = PayloadPkt(1, hdrlen, 0);
     rc = r;

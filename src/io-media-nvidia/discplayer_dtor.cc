@@ -89,16 +89,7 @@ struct CDiscPlayer : DpNavI, DpEvent, CNvDriveReadErrNotify::INvDriveReadErrNoti
     int xb0ac;
 };
 
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_ctor_in[] __asm__("s_0829d570");
-extern const char msg_audio_install[] __asm__("s_0829d588");
-extern const char msg_video_install[] __asm__("s_0829d5d8");
-extern const char msg_menu_failed[] __asm__("s_0829d628");
-extern const char msg_drive_failed[] __asm__("s_0829d660");
-extern const char msg_ctor_out[] __asm__("s_0829d69c");
-extern const char msg_video_failed[] __asm__("s_0829d6b8");
-extern const char msg_audio_failed[] __asm__("s_0829d6d8");
-extern const char msg_ctor_failed[] __asm__("s_0829d6f8");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
 extern char audio_decoders[] __asm__("d_082c46ec");
 extern char video_decoders[] __asm__("d_082c4714");
 
@@ -129,31 +120,31 @@ CDiscPlayer::CDiscPlayer(iom_graph *gr)
 {
     int er;
 
-    TRACE(fmt_line, msg_ctor_in);
+    TRACE(fmt_line, "DPlayer constructor: IN");
     m_gr = gr;
-    TRACE(fmt_line, msg_audio_install);
+    TRACE(fmt_line, "\ter = NvmAudioDecodersInstall(m_pAudioDecoders, _ARRAY_SIZE(m_pAudioDecoders));");
     er = nvm_audio_decoders_install(audio_decoders, 5);
     if (nv_succeeded(er)) {
-        TRACE(fmt_line, msg_video_install);
+        TRACE(fmt_line, "\ter = NvmVideoDecodersInstall(m_pVideoDecoders, _ARRAY_SIZE(m_pVideoDecoders));");
         er = nvm_video_decoders_install(video_decoders, 1);
         if (nv_succeeded(er)) {
             m_obj = dvd_menu_notifier_instance();
             if (m_obj)
                 m_obj->Register(this);
             else
-                TRACE0(msg_menu_failed);
+                TRACE0("%.8s  (( %d )) INvDvdMenuNotifier::GetInstance failed\n");
             m_notify = CNvDriveReadErrNotify::GetInstance();
             if (m_notify)
                 m_notify->Register(this);
             else
-                TRACE0(msg_drive_failed);
+                TRACE0("%.8s  (( %d )) CNvDriveReadErrNotify::GetInstance failed\n");
             memset(m_buf, 0, sizeof m_buf);
-            TRACE(fmt_line, msg_ctor_out);
+            TRACE(fmt_line, "DPlayer constructor: OUT");
             return;
         }
-        TRACE(fmt_line, msg_video_failed);
+        TRACE(fmt_line, "couldn't install video decoders");
     } else {
-        TRACE(fmt_line, msg_audio_failed);
+        TRACE(fmt_line, "couldn't install audio decoders");
     }
-    TRACE(fmt_line, msg_ctor_failed);
+    TRACE(fmt_line, "DPlayer constructor FAILED: OUT");
 }

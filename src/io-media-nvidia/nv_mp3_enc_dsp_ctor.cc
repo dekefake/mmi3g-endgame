@@ -6,13 +6,11 @@ struct CEncodeAudioMp3Dsp : CDspEncodeAudioBase {
     virtual ~CEncodeAudioMp3Dsp();
 };
 
-extern const char mp3_enc_name[] __asm__("s_082acfac");
-extern const char mp3_enc_tag[] __asm__("s_082acfb8");
 
 __asm__(".set _ZN19CDspEncodeAudioBaseC2EPKcS1_, FUN_0818f940");
 __asm__(".global FUN_080dbca0\n.set FUN_080dbca0, _ZN18CEncodeAudioMp3DspC2Ev");
 __asm__(".global FUN_080dbd80\n.set FUN_080dbd80, _ZN18CEncodeAudioMp3DspC1Ev");
 
-CEncodeAudioMp3Dsp::CEncodeAudioMp3Dsp() : CDspEncodeAudioBase(mp3_enc_name, mp3_enc_tag)
+CEncodeAudioMp3Dsp::CEncodeAudioMp3Dsp() : CDspEncodeAudioBase("Mp3Encoder", "MP3ENC")
 {
 }

@@ -53,8 +53,6 @@ struct Mp4DataEntry : Mp4Atom {
     char *location;
 };
 
-extern const char s_url_name[] __asm__("s_082b3304");
-extern const char s_location[] __asm__("s_082b3314");
 
 extern "C" u32 strlen(const char *s);
 extern "C" void *memcpy(void *d, const void *s, u32 n);
@@ -87,7 +85,7 @@ int mp4_create_url_entry(Mp4DataEntry **outAtom)
     if (err)
         goto bail;
     self->type = 0x75726c20;
-    self->name = s_url_name;
+    self->name = "data entry URL";
     self->create_from = url_read;
     self->destroy = url_destroy;
     self->calc_size = url_calc_size;
@@ -224,7 +222,7 @@ int url_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
             err = -3;
             goto bail;
         }
-        err = is->read_data(is, bytes_to_read, self->location, s_location);
+        err = is->read_data(is, bytes_to_read, self->location, "location");
         if (err)
             goto bail;
         {

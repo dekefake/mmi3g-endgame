@@ -17,7 +17,6 @@ extern "C" int *__get_errno_ptr(void);
 extern "C" void *memset(void *p, int c, unsigned int n);
 extern "C" int close(int fd);
 extern "C" int msync(void *p, unsigned int len, int flags);
-extern const char s_dev_fmt[] __asm__("s_082b4b40");
 extern const char s_shm_fmt[] __asm__("s_082b4b50");
 
 struct nvdsp_map {
@@ -90,7 +89,7 @@ int nvdsp_client_open(nvdsp_client *c)
     if (c->opens > 21)
         return -1;
     if (!c->dev->path[0]) {
-        if (snprintf(c->dev->path, 128, s_dev_fmt, 0) < 0)
+        if (snprintf(c->dev->path, 128, "/dev/nvdsprm%d", 0) < 0)
             return -1;
     }
     int fd = open(c->dev->path, 2);

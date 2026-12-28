@@ -106,26 +106,24 @@ struct iom_graph {
     int autoscale;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_stop_mutex[] __asm__("s_0829cae4");
-extern const char msg_event_mutex[] __asm__("s_0829cb8c");
-extern const char msg_pml_mutex[] __asm__("s_0829c8dc");
-extern const char msg_stop_in[] __asm__("s_0829e364");
-extern const char msg_api_stop[] __asm__("s_0829e378");
-extern const char msg_callback_stop[] __asm__("s_0829e3b0");
-extern const char msg_api_thread[] __asm__("s_0829e3e8");
-extern const char msg_cond[] __asm__("s_0829e404");
-extern const char msg_encoder_stopped[] __asm__("s_0829e410");
-extern const char msg_shutting_ripper[] __asm__("s_0829e428");
-extern const char msg_ripper_stopped[] __asm__("s_0829e440");
-extern const char msg_auto_ptt[] __asm__("s_0829e450");
-extern const char msg_auto_stop_out[] __asm__("s_0829e488");
-extern const char msg_release_api[] __asm__("s_0829e4a4");
-extern const char msg_uop_close[] __asm__("s_0829e4c0");
-extern const char msg_iom_event[] __asm__("s_0829e4dc");
-extern const char msg_autoscale[] __asm__("s_0829e50c");
-extern const char msg_stop_out[] __asm__("s_0829e530");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
+extern const char msg_event_mutex[] __asm__("discplayer_async_play_event_mutex");
+extern const char msg_pml_mutex[] __asm__("discplayer_parental_pml_mutex");
+extern const char discplayer_shutdown_stop_in[] = "discplayer_stop: IN";
+extern const char discplayer_shutdown_api_stop[] = "DVD: API explict call to stop NAV graph --------------";
+extern const char discplayer_shutdown_callback_stop[] = "DVD: OnCallback call to stop NAV graph --------------";
+extern const char discplayer_shutdown_api_thread[] = "API thread handling Stop";
+extern const char discplayer_shutdown_cond[] = "&gr->cond";
+extern const char discplayer_shutdown_encoder_stopped[] = "Encoder graph STOPPED";
+extern const char discplayer_shutdown_shutting_ripper[] = "shutting down ripper";
+extern const char discplayer_shutdown_ripper_stopped[] = "ripper stopped";
+extern const char discplayer_shutdown_auto_ptt[] = "%.8s  (( %d )) Auto PttPlay of Title %d, Chapter %d\n";
+extern const char discplayer_shutdown_auto_stop_out[] = "Auto discplayer_stop: OUT";
+extern const char discplayer_shutdown_release_api[] = "release API thread if any";
+extern const char discplayer_shutdown_uop_close[] = "pUop->Close(&uop_async);";
+extern const char discplayer_shutdown_iom_event[] = "iom_event( gr->instance_attr, IOM_EV_STATUS,...";
 extern char pml_mutex[] __asm__("d_08380788");
 extern char pml_cond[] __asm__("d_08380790");
 extern struct render_mgr *render_mgr __asm__("d_083806f4");
@@ -162,7 +160,7 @@ int dp_shutdown(struct iom_graph *gr, int x)
     int hr;
     dp_nav *n;
 
-    TRACE(fmt_line, msg_stop_in);
+    TRACE(fmt_line, discplayer_shutdown_stop_in);
     if (nvptr_null(&gr->player)) {
         if (!(gr->state & 0x200)) {
             gr->play_state = 1;
@@ -172,10 +170,10 @@ int dp_shutdown(struct iom_graph *gr, int x)
         return 0;
     }
     if (x) {
-        TRACE(fmt_line, msg_api_stop);
+        TRACE(fmt_line, discplayer_shutdown_api_stop);
         dp_request_pause(gr);
     } else {
-        TRACE(fmt_line, msg_callback_stop);
+        TRACE(fmt_line, discplayer_shutdown_callback_stop);
     }
     dp_mutex_lock(pml_mutex, msg_pml_mutex, src_file, 1830);
     pthread_cond_signal(pml_cond);
@@ -186,32 +184,32 @@ int dp_shutdown(struct iom_graph *gr, int x)
     if (dp_player(&gr->player)->m_ripper && (gr->state & 0xc0000000)) {
         nv_io_disable(gr->io, 1);
         if (x) {
-            TRACE(fmt_line, msg_api_thread);
+            TRACE(fmt_line, discplayer_shutdown_api_thread);
             dp_mutex_unlock(gr->stop_mutex, msg_stop_mutex);
             dp_mutex_lock(gr->event_mutex, msg_event_mutex, src_file, 1842);
             gr->state |= 16;
             while (!(gr->state & 8))
-                dp_cond_wait(gr->cond, msg_cond, gr->event_mutex, msg_event_mutex);
+                dp_cond_wait(gr->cond, discplayer_shutdown_cond, gr->event_mutex, msg_event_mutex);
             gr->state &= ~8;
             dp_mutex_unlock(gr->event_mutex, msg_event_mutex);
             dp_mutex_lock(gr->stop_mutex, msg_stop_mutex, src_file, 1848);
-            TRACE(fmt_line, msg_encoder_stopped);
+            TRACE(fmt_line, discplayer_shutdown_encoder_stopped);
             return 0;
         } else {
-            TRACE(fmt_line, msg_shutting_ripper);
+            TRACE(fmt_line, discplayer_shutdown_shutting_ripper);
             dp_encode_stop(dp_player(&gr->player)->m_ripper);
-            TRACE(fmt_line, msg_ripper_stopped);
+            TRACE(fmt_line, discplayer_shutdown_ripper_stopped);
             delete dp_player(&gr->player)->m_ripper;
             dp_player(&gr->player)->m_ripper = 0;
         }
     } else if ((gr->state & 4) && !x && gr->title && gr->chapter) {
         if (gr->ptt_title != gr->title || gr->ptt_chapter != gr->chapter) {
-            TRACE(msg_auto_ptt, gr->title, gr->chapter);
+            TRACE(discplayer_shutdown_auto_ptt, gr->title, gr->chapter);
             sync.wait(n->ptt_play(gr->title, gr->chapter, &sync));
             dp_mutex_lock(gr->event_mutex, msg_event_mutex, src_file, 1862);
             nv_emit(gr->owner, 3, &gr->track, 8);
             dp_mutex_unlock(gr->event_mutex, msg_event_mutex);
-            TRACE(fmt_line, msg_auto_stop_out);
+            TRACE(fmt_line, discplayer_shutdown_auto_stop_out);
             return 0;
         } else {
             dp_mutex_lock(gr->event_mutex, msg_event_mutex, src_file, 1869);
@@ -220,12 +218,12 @@ int dp_shutdown(struct iom_graph *gr, int x)
         }
     }
     if ((gr->state & 0xc0000000) && !x) {
-        TRACE(fmt_line, msg_release_api);
+        TRACE(fmt_line, discplayer_shutdown_release_api);
         gr->state |= 8;
         pthread_cond_signal(gr->cond);
     }
     gr->state &= ~6;
-    TRACE(fmt_line, msg_uop_close);
+    TRACE(fmt_line, discplayer_shutdown_uop_close);
     while (1) {
         hr = sync.wait(n->stop(&sync));
         if (hr != (int)0x80000012)
@@ -237,14 +235,14 @@ int dp_shutdown(struct iom_graph *gr, int x)
     nvptr_assign(&gr->player, 0);
     gr->play_state = 1;
     gr->state &= ~0x100;
-    TRACE(fmt_line, msg_iom_event);
+    TRACE(fmt_line, discplayer_shutdown_iom_event);
     gr->state |= 0x200;
     nv_emit(gr->owner, 4, 0, 0);
     if (!(gr->autoscale & 1)) {
-        TRACE0(msg_autoscale);
+        TRACE0("%.8s  (( %d )) AUTO SCALE RESET!\n");
         render_mgr->set_zoom_rect(1, 0, 0, 0, 0, 0, 0, 0, 0);
         gr->autoscale |= 1;
     }
-    TRACE(fmt_line, msg_stop_out);
+    TRACE(fmt_line, "discplayer_stop: OUT");
     return 0;
 }

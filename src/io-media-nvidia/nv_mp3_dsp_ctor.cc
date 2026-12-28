@@ -13,8 +13,6 @@ struct CMediaAudioMp3Dsp : CDspMediaAudioBase {
     CNvPesParser m_pes;
 };
 
-extern const char mp3_name[] __asm__("s_082abd2c");
-extern const char mp3_tag[] __asm__("s_082abd38");
 
 __asm__(".set _ZN18CDspMediaAudioBaseC2EPKcS1_, FUN_0818c6a0");
 __asm__(".set _ZN18CDspMediaAudioBaseD2Ev, FUN_0818d420");
@@ -22,6 +20,6 @@ __asm__(".set _ZN12CNvPesParserC1Ev, FUN_080dc920");
 __asm__(".global FUN_080d75e0\n.set FUN_080d75e0, _ZN17CMediaAudioMp3DspC2Ev");
 __asm__(".global FUN_080d7720\n.set FUN_080d7720, _ZN17CMediaAudioMp3DspC1Ev");
 
-CMediaAudioMp3Dsp::CMediaAudioMp3Dsp() : CDspMediaAudioBase(mp3_name, mp3_tag)
+CMediaAudioMp3Dsp::CMediaAudioMp3Dsp() : CDspMediaAudioBase("Mp3Decoder", "MP3DEC")
 {
 }

@@ -19,7 +19,6 @@ struct sr_stream {
     virtual void advance(int n);
 };
 
-extern const char amgi_mat_id[] __asm__("d_082c30dc");
 
 struct vt_vattr {
     unsigned short w;
@@ -86,7 +85,7 @@ CAmgi_Mat::CAmgi_Mat(sr_title *o) : CBase(o)
 
 void CAmgi_Mat::load(sr_stream *const p) throw(int)
 {
-    p->check(amgi_mat_id, 12);
+    p->check("DVDAUDIO-AMG", 12);
     p->skip(26);
     unsigned short a = p->u16();
     unsigned short b = p->u16();

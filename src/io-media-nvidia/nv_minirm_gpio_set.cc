@@ -33,9 +33,6 @@ static inline gt_trace *gt_trace_get(void)
     return &gt_trace_obj;
 }
 
-extern const char gt_s_gpio_write[] __asm__("s_082bc834");
-extern const char gt_s_gpio_failed[] __asm__("s_082bc854");
-extern const char gt_s_gpio_invalid[] __asm__("s_082bc87c");
 
 struct gt_rm_handle {
     int x0;
@@ -61,15 +58,15 @@ int gt_rm_set_gpio(gt_rm_dev *d, unsigned int gpio, int state) __asm__("FUN_0822
 int gt_rm_set_gpio(gt_rm_dev *const d, unsigned int gpio, int state)
 {
     if (__builtin_expect(gpio > 9, 0)) {
-        gt_trace_print(gt_trace_get(), 1, gt_s_gpio_invalid, 9);
+        gt_trace_print(gt_trace_get(), 1, "*** Invalid GPIO Number (Max = %d)\n", 9);
         return 0x8000000a;
     }
     register int off __asm__ ("r1") = state == 0;
     const gt_rm_gpio &g = gt_rm_gpio(gpio, 0, off);
-    gt_trace_nop(gt_trace_get(), 3, gt_s_gpio_write, g.gpio, g.state);
+    gt_trace_nop(gt_trace_get(), 3, "Writing GPIO %d with state %d\n", g.gpio, g.state);
     int err = gt_rm_control(d->rm.client, 0x10000000, 15, (void *)&g);
     if (__builtin_expect(err != 0, 0)) {
-        gt_trace_print(gt_trace_get(), 1, gt_s_gpio_failed, err);
+        gt_trace_print(gt_trace_get(), 1, "*** Minirm GPIO set returned error: %d\n", err);
         return 0x8000000a;
     }
     return 0;

@@ -98,7 +98,6 @@ struct DspWait {
     int d[2];
 };
 
-extern const char s_block[] __asm__("s_082b4078");
 
 void dsp_ring_read(DspCodec *c, char *dst, unsigned int n) __asm__("FUN_081464a0");
 int dsp_wait_init(DspWait *t, int a, unsigned int n) __asm__("FUN_08159880");
@@ -159,7 +158,7 @@ int dsp_codec_read(DspWatch *w, DspCodec *c, char *dst, unsigned int *plen)
             dsp_wait_init(&t, 0, c->ci->x24 * 5);
             int r = dsp_msg_wait(w, c->id, c->ring.x32, &t);
             if (r < 0) {
-                puts(s_block);
+                puts("*** ERROR: nvDspBlockContext() will not block now for Encode().");
                 return r;
             }
         }

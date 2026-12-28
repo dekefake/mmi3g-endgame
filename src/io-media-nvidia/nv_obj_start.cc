@@ -47,9 +47,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_cdda_io[] __asm__("s_082a5fb0");
-extern const char s_create_failed[] __asm__("s_082a5fd8");
-extern const char s_load_failed[] __asm__("s_082a5ff8");
 
 void *dsp_boot_instance() __asm__("FUN_081433c0");
 void *cd_dev_get(void) __asm__("FUN_080abf20");
@@ -122,17 +119,17 @@ int nv_obj::start()
     void *d = cd_dev_get();
     if (d) {
         const int &a = cd_dev_x8(d);
-        nv_trace_print(nv_trace_get(), 3, s_cdda_io, a);
+        nv_trace_print(nv_trace_get(), 3, "Virtual Address for CDDA DirectIO = %X\n", a);
     }
     x8 = new (std::nothrow) DspMixer(x4);
     if (!x8) {
-        nv_trace_print(nv_trace_get(), 1, s_create_failed);
+        nv_trace_print(nv_trace_get(), 1, "Failed to create audio mixer\n");
         stop();
         return 0x80000010;
     }
     int r = x8->load();
     if (__builtin_expect(r < 0, 1)) {
-        nv_trace_print(nv_trace_get(), 1, s_load_failed);
+        nv_trace_print(nv_trace_get(), 1, "Failed to load audio mixer\n");
         stop();
         return r;
     }

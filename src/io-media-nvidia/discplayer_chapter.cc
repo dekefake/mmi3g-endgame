@@ -68,20 +68,10 @@ struct iom_graph {
     int pml_wait;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_pml_wait[] __asm__("s_0829e894");
-extern const char msg_stop_mutex[] __asm__("s_0829eef4");
-extern const char msg_seek_chapter_failed[] __asm__("s_0829efdc");
-extern const char msg_chapter_time_in[] __asm__("s_0829f008");
-extern const char msg_gr_mutex[] __asm__("s_0829f01c");
-extern const char msg_chapter_time_out[] __asm__("s_0829f030");
-extern const char msg_chapter_info_in[] __asm__("s_0829f044");
-extern const char msg_chapter_info_out[] __asm__("s_0829f058");
-extern const char msg_title_info_in[] __asm__("s_0829f06c");
-extern const char msg_title_mismatch[] __asm__("s_0829f088");
-extern const char msg_title_info_out[] __asm__("s_0829f0c0");
-extern const char msg_angle_info[] __asm__("s_0829f0dc");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_pml_wait[] __asm__("discplayer_command_pml_wait");
+extern const char msg_stop_mutex[] __asm__("discplayer_seek_title_stop_mutex");
 
 extern "C" {
 long time(long *t);
@@ -120,7 +110,7 @@ int discplayer_seek_chapter(struct iom_graph *g, int title, int chapter, unsigne
     } else {
         memset(&busy, 0, 16);
         r = -1;
-        graph_error(g->err_handle, &busy, msg_seek_chapter_failed);
+        graph_error(g->err_handle, &busy, "SeekChapter (PttPlay) failed: Not playing");
     }
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
     return r;
@@ -128,24 +118,24 @@ int discplayer_seek_chapter(struct iom_graph *g, int title, int chapter, unsigne
 
 int discplayer_get_chapter_time(struct iom_graph *g, struct dp_chapter_time *t, struct dp_chapter *c)
 {
-    TRACEL(5, fmt_line, msg_chapter_time_in);
-    dp_mutex_lock(g->gr_mutex, msg_gr_mutex, src_file, 2521);
+    TRACEL(5, fmt_line, "Get chapter time");
+    dp_mutex_lock(g->gr_mutex, "&graph->gr_mutex", src_file, 2521);
     t->x0 = 0;
     t->pos = g->pos;
     t->offset = t->pos - g->ev_pos;
     *c = g->chapter;
-    dp_mutex_unlock(g->gr_mutex, msg_gr_mutex);
-    TRACEL(5, fmt_line, msg_chapter_time_out);
+    dp_mutex_unlock(g->gr_mutex, "&graph->gr_mutex");
+    TRACEL(5, fmt_line, "/Get chapter time");
     return 0;
 }
 
 int discplayer_get_chapter_info(struct iom_graph *g, int title, int chapter, struct dp_chapter *c)
 {
-    TRACEL(5, fmt_line, msg_chapter_info_in);
-    dp_mutex_lock(g->gr_mutex, msg_gr_mutex, src_file, 2533);
+    TRACEL(5, fmt_line, "get chapter info");
+    dp_mutex_lock(g->gr_mutex, "&graph->gr_mutex", src_file, 2533);
     *c = g->chapter;
-    dp_mutex_unlock(g->gr_mutex, msg_gr_mutex);
-    TRACEL(5, fmt_line, msg_chapter_info_out);
+    dp_mutex_unlock(g->gr_mutex, "&graph->gr_mutex");
+    TRACEL(5, fmt_line, "/get chapter info");
     return 0;
 }
 
@@ -155,26 +145,26 @@ int discplayer_get_title_info(struct iom_graph *g, int title, struct dp_title_in
     struct graph_err err;
 
     r = 0;
-    TRACEL(5, fmt_line, msg_title_info_in);
-    dp_mutex_lock(g->gr_mutex, msg_gr_mutex, src_file, 2555);
+    TRACEL(5, fmt_line, "discplayer_get_title_info");
+    dp_mutex_lock(g->gr_mutex, "&graph->gr_mutex", src_file, 2555);
     if (g->chapter.title == title)
         *t = g->title_info;
     else {
         memset(&err, 0, 16);
         err.code = 0x30005;
-        graph_error(g->err_handle, &err, msg_title_mismatch, title, g->chapter.title);
+        graph_error(g->err_handle, &err, "GetTitleInfo: title %d does not match current title %d", title, g->chapter.title);
         r = -1;
     }
-    dp_mutex_unlock(g->gr_mutex, msg_gr_mutex);
-    TRACEL(5, fmt_line, msg_title_info_out);
+    dp_mutex_unlock(g->gr_mutex, "&graph->gr_mutex");
+    TRACEL(5, fmt_line, "/discplayer_get_title_info");
     return r;
 }
 
 int discplayer_get_angle_info(struct iom_graph *g, struct dp_angle *a)
 {
-    dp_mutex_lock(g->gr_mutex, msg_gr_mutex, src_file, 2572);
-    TRACEL(0, fmt_line, msg_angle_info);
+    dp_mutex_lock(g->gr_mutex, "&graph->gr_mutex", src_file, 2572);
+    TRACEL(0, fmt_line, "Angle info query");
     *a = g->angle;
-    dp_mutex_unlock(g->gr_mutex, msg_gr_mutex);
+    dp_mutex_unlock(g->gr_mutex, "&graph->gr_mutex");
     return 0;
 }

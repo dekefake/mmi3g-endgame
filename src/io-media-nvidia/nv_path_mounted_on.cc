@@ -24,7 +24,6 @@ extern char nv_trace_guard __asm__("d_0838079c");
 void nv_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_mounted_failed[] __asm__("s_082a62b0");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -64,7 +63,7 @@ long gu_fs::mounted_on(gu_obj *path, nv_uni &out)
         char buf[256];
         int r = devctl(fd, DCMD_FSYS_MOUNTED_ON, buf, sizeof(buf), 0);
         if (r != 0) {
-            nv_trace_print(nv_trace_get(), 1, s_mounted_failed, r);
+            nv_trace_print(nv_trace_get(), 1, "QNX DCMD_FSYS_MOUNTED_ON devctl failed %d\n", r);
             return 0x8000000b;
         }
         out = buf;

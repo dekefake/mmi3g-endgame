@@ -32,10 +32,9 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_go_continue[] __asm__("s_082bbe98");
-extern const char s_go_start[] __asm__("s_082bbe18");
-extern const char s_go_play[] __asm__("s_082bbe3c");
-extern const char s_go_pause[] __asm__("s_082bbe64");
+extern const char s_go_start[] __asm__("nv_nav_play_program_go_start");
+extern const char s_go_play[] __asm__("nv_nav_play_program_go_play");
+extern const char s_go_pause[] __asm__("nv_nav_play_program_go_pause");
 
 struct go_pgc;
 
@@ -119,15 +118,13 @@ int go_cell_has_data(go_pgc *p, int cell) __asm__("FUN_0826f460");
 unsigned int go_cell_first(go_pgc *p, int cell) __asm__("FUN_0826f4a0");
 unsigned int go_cell_last(go_pgc *p, int cell) __asm__("FUN_0826f4c0");
 
-extern const char s_go_silent[] __asm__("s_082bbeb4");
-extern const char s_go_rlbn[] __asm__("s_082bbed0");
 
 void go_ats::Continue(int prog)
 {
     go_pgc *pgc = go_get_pgc(dvd()->info());
     count++;
     this->prog = prog;
-    nv_trace_nop(nv_trace_get(), 3, s_go_continue, prog);
+    nv_trace_nop(nv_trace_get(), 3, "Continue ATS program %d\n", prog);
     nv_trace_nop(nv_trace_get(), 3, s_go_start, go_pgc_start(pgc, prog), go_pgc_start(pgc, prog) / 90000);
     nv_trace_nop(nv_trace_get(), 3, s_go_play, go_pgc_play(pgc, prog), go_pgc_play(pgc, prog) / 90000);
     nv_trace_nop(nv_trace_get(), 3, s_go_pause, go_pgc_pause(pgc, prog), go_pgc_pause(pgc, prog) / 90000);
@@ -146,13 +143,13 @@ void go_ats::PlayA(int cell)
     x108 = cell;
     go_pgc *pgc = go_cur_pgc(this);
     if (go_cell_has_data(pgc, cell) == 0) {
-        nv_trace_nop(nv_trace_get(), 3, s_go_silent, cell);
+        nv_trace_nop(nv_trace_get(), 3, "Play ATS cell %d (SILENT)\n", cell);
         Silent();
         return;
     }
     unsigned int first = go_cell_first(pgc, cell);
     unsigned int last = go_cell_last(pgc, cell);
-    nv_trace_nop(nv_trace_get(), 3, s_go_rlbn, cell, first, last);
+    nv_trace_nop(nv_trace_get(), 3, "Play ATS cell %d (RLBN = 0x%8.8X - 0x%8.8X)\n", cell, first, last);
     RangeA(first, last);
 }
 
@@ -161,13 +158,13 @@ void go_ats::Play(int cell)
     x108 = cell;
     go_pgc *pgc = go_cur_pgc(this);
     if (go_cell_has_data(pgc, cell) == 0) {
-        nv_trace_nop(nv_trace_get(), 3, s_go_silent, cell);
+        nv_trace_nop(nv_trace_get(), 3, "Play ATS cell %d (SILENT)\n", cell);
         Silent();
         return;
     }
     unsigned int first = go_cell_first(pgc, cell);
     unsigned int last = go_cell_last(pgc, cell);
-    nv_trace_nop(nv_trace_get(), 3, s_go_rlbn, cell, first, last);
+    nv_trace_nop(nv_trace_get(), 3, "Play ATS cell %d (RLBN = 0x%8.8X - 0x%8.8X)\n", cell, first, last);
     RangeB(first, last);
 }
 

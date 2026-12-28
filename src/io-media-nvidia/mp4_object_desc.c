@@ -46,7 +46,6 @@ typedef struct gs_Od {
     void *ext;
 } gs_Od;
 
-extern const char s_082bc2c4[] __asm__("s_082bc2c4");
 extern const char s_082bc2d8[] __asm__("s_082bc2d8");
 
 void *memcpy(void *d, const void *s, unsigned n);
@@ -79,7 +78,7 @@ int mp4_create_object_desc(u32 tag, u32 size, u32 bytes_read, gs_Desc **out)
     }
     self->tag = tag;
     self->size = size;
-    self->name = s_082bc2c4;
+    self->name = "MP4ObjectDescriptor";
     self->bytes_read = bytes_read;
     self->create_from = gs_od_read;
     self->calc_size = gs_od_calc_size;

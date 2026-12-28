@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-/* asmtree-syms: s_082b3064=0x082b3064 s_082b3068=0x082b3068 _Ctype=0x083805a0 */
+/* asmtree-syms: "{"=0x082b3064 "}"=0x082b3068 _Ctype=0x083805a0 */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -39,8 +39,6 @@ struct Mp4FullAtom : Mp4Atom {
     u32 flags;
 };
 
-extern const char s_082b3064[] __asm__("s_082b3064");
-extern const char s_082b3068[] __asm__("s_082b3068");
 extern Mp4Atom *base_class __asm__("d_08381fcc");
 extern Mp4FullAtom *full_class __asm__("d_08381fd0");
 extern "C" const short *_Ctype;
@@ -82,7 +80,7 @@ int mp4_parse_atom_proto(Mp4Stream *is, u32 *protoList, u32 defaultAtom, Mp4Atom
     }
     *outAtom = 0;
     beginAvail = is->available;
-    is->msg(is, s_082b3064);
+    is->msg(is, "{");
     is->indent++;
     err = mp4_create_base_atom(atomProto);
     if (err)
@@ -145,7 +143,7 @@ int mp4_parse_atom_proto(Mp4Stream *is, u32 *protoList, u32 defaultAtom, Mp4Atom
     }
     *outAtom = newAtom;
     is->indent--;
-    is->msg(is, s_082b3068);
+    is->msg(is, "}");
 bail:
     return err;
 }

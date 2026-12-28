@@ -32,7 +32,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_bad_zoom[] __asm__("s_082b15cc");
 
 struct NvRect {
     int x0;
@@ -75,7 +74,7 @@ struct CNvmRenderManagerIpc {
 int CNvmRenderManagerIpc:: f14(bool full, int ax, int ay, int bx, int by, NvRect r)
 {
     if (!full && __builtin_expect(ax == bx || ay == by, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_bad_zoom);
+        nv_trace_print(nv_trace_get(), 1, "*** Invalid Zoom rectangle specified in the Custom zoom call!\n");
         return 0x8000000a;
     }
     NvIpcIf *o = nv_iface_get3();

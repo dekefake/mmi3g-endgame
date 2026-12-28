@@ -48,7 +48,6 @@ struct vt_mcext {
     void load(sr_stream *p) __asm__("FUN_0825fea0");
 };
 
-extern const char vt_vts_id[] __asm__("d_082c0d90");
 
 struct CVtsi_Mat : CBase {
     unsigned cat;
@@ -80,7 +79,7 @@ CVtsi_Mat::CVtsi_Mat(sr_title *o) : CBase(o)
 
 void CVtsi_Mat::load(sr_stream *p) throw(int)
 {
-    p->check(vt_vts_id, 12);
+    p->check("DVDVIDEO-VTS", 12);
     p->skip(22);
     cat = p->u32();
     p->skip(0x9a);

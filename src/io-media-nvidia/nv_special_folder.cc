@@ -66,16 +66,9 @@ __asm__(".set _ZN10CNvUnicodeaSEPKc, FUN_080b72e0\n"
         ".set _ZN12CNvDirectory10CreateTreeERK10CNvUnicode, FUN_081747c0\n"
         ".global FUN_08291420\n.set FUN_08291420, _ZN17CNvSpecialFolders9GetFolderEiR10CNvUnicodeS1_");
 
-extern const char sf_music[] __asm__("s_082c3120");
-extern const char sf_users[] __asm__("s_082c312c");
-extern const char sf_media[] __asm__("d_082c314c");
-extern const char sf_content[] __asm__("s_082c3154");
-extern const char sf_videos[] __asm__("s_082c3160");
-extern const char sf_pictures[] __asm__("s_082c316c");
-extern const char sf_tv[] __asm__("s_082c3178");
-extern const char sf_radio[] __asm__("s_082c3180");
-extern const char sf_shared_tv[] __asm__("s_082c318c");
-extern const char sf_shared_radio[] __asm__("s_082c3198");
+extern const char nv_special_folder_sf_music[] = "My Music";
+extern const char nv_special_folder_sf_users[] = "/windows/Documents and Settings";
+extern const char nv_special_folder_sf_media[] = "./media";
 
 #define NV_FAILED(r) ((unsigned)(r) >> 31)
 
@@ -83,35 +76,35 @@ int CNvSpecialFolders::GetFolder(int id, CNvUnicode &name, CNvUnicode &path)
 {
     switch (id) {
     case 1:
-        name = sf_music;
+        name = nv_special_folder_sf_music;
         break;
     case 2:
-        name = sf_videos;
+        name = "My Videos";
         break;
     case 3:
-        name = sf_pictures;
+        name = "My Pictures";
         break;
     case 4:
-        name = sf_tv;
+        name = "My TV";
         break;
     case 5:
-        name = sf_radio;
+        name = "My Radio";
         break;
     case 6:
-        name = sf_shared_tv;
+        name = "Shared TV";
         break;
     case 7:
-        name = sf_shared_radio;
+        name = "Shared Radio";
         break;
     case 0:
     default:
         return 0x8000000a;
     }
-    path = sf_users;
+    path = nv_special_folder_sf_users;
     NvFileInfo info;
     if (NV_FAILED(CNvDirectory::GetFileInfo(path, info))) {
-        path = sf_media;
-        path += sf_content;
+        path = nv_special_folder_sf_media;
+        path += "/content/";
         path += name;
         int exists;
         CNvDirectory::Exists(path, exists);

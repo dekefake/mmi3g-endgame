@@ -33,8 +33,6 @@ int ua_nav_f280(ub_media *n, int a) __asm__("FUN_0820f280");
 int ua_nav_f2a0(ub_media *n, int a, int b) __asm__("FUN_0820f2a0");
 int ua_nav_f2c0(ub_media *n, int a, int b) __asm__("FUN_0820f2c0");
 
-extern const char ua_audio_ts[] __asm__("s_082c2fa8");
-extern const char ua_video_ts[] __asm__("s_082c2fb4");
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 
@@ -152,11 +150,11 @@ CUopAudio::CUopAudio(ub_title *o) : CUopBase(o)
 int CUopAudio::u0(ub_conf *a, int b)
 {
     int n;
-    int r = title()->media()->v40(ua_name(ua_audio_ts, 0).str(), &n);
+    int r = title()->media()->v40(ua_name("AUDIO_TS/", 0).str(), &n);
     if (__builtin_expect(NV_FAILED(r), 1))
         return r;
-    ua_set_vts(title()->regs(), ua_video_ts);
-    ua_set_ats(title()->regs(), ua_audio_ts);
+    ua_set_vts(title()->regs(), "VIDEO_TS/");
+    ua_set_ats(title()->regs(), "AUDIO_TS/");
     ua_set_da0(title()->regs(), a->f104);
     if (a->f104) {
         ua_disc_9c0(title()->disc());

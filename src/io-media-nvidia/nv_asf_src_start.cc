@@ -6,10 +6,10 @@
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 extern const char nv_ptr_expr[] __asm__("s_082b0578");
-extern const char nv_ptr_fmt[] __asm__("s_082b0534");
+extern const char nv_asf_src_start_nv_ptr_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
 extern const char nv_ptr_file[] __asm__("s_082b0580");
 
-#define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, nv_ptr_fmt, nv_ptr_file, l, s) && --*(volatile int *)0))
+#define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, nv_asf_src_start_nv_ptr_fmt, nv_ptr_file, l, s) && --*(volatile int *)0))
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }

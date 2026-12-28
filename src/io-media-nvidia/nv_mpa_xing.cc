@@ -19,8 +19,6 @@ struct nv_parse {
 __asm__(".set _ZN8nv_parseC1EiPhjj, FUN_08181fe0");
 __asm__(".set _ZTV8nv_parse, 0x082b836c - 8");
 
-extern const char xing_tag[] __asm__("s_082af228");
-extern const char info_tag[] __asm__("s_082af230");
 
 struct nv_xing {
     char tag[4];
@@ -49,7 +47,7 @@ int nv_mpa_xing(nv_xing *x, nv_mpa_frame *f, unsigned char *buf)
     try {
         nv_parse p(0, buf, f->off + 4, f->size);
         p.read(x->tag, 4);
-        if (memcmp(x->tag, xing_tag, 4) != 0 && memcmp(x->tag, info_tag, 4) != 0)
+        if (memcmp(x->tag, "Xing", 4) != 0 && memcmp(x->tag, "Info", 4) != 0)
             return 0;
         x->flags = p.read32();
         if (x->flags & 1)

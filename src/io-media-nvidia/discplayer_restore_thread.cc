@@ -85,17 +85,9 @@ struct dp_restore {
     int len;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_stop_mutex[] __asm__("s_0829cae4");
-extern const char msg_resume_in[] __asm__("s_0829f830");
-extern const char msg_uop_restore[] __asm__("s_0829f844");
-extern const char msg_resume_ok[] __asm__("s_0829f864");
-extern const char msg_resume_retry[] __asm__("s_0829f87c");
-extern const char msg_resume_restart[] __asm__("s_0829f89c");
-extern const char msg_resume_release[] __asm__("s_0829f8c8");
-extern const char msg_restart_nav[] __asm__("s_0829f8fc");
-extern const char msg_resume_failed[] __asm__("s_0829f910");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
 
 extern "C" {
 namespace std {
@@ -141,7 +133,7 @@ void *dp_restore_thread(void *arg)
     struct graph_err err;
 
     memset(&err, 0, 16);
-    TRACEL(0, fmt_line, msg_resume_in);
+    TRACEL(0, fmt_line, "async resume() IN");
     if (len == 96) {
         free(g->resume_data);
         if ((g->resume_data = malloc(len)) != 0) {
@@ -155,7 +147,7 @@ void *dp_restore_thread(void *arg)
                     int hr;
                     int r[1];
 
-                    TRACEL(0, fmt_line, msg_uop_restore);
+                    TRACEL(0, fmt_line, "pUop->Restore(buf, sync_obj);");
                     g->busy++;
                     hr = dp_block_wait(&sync, uop->restore(buf, &sync));
                     pthread_mutex_lock(g->gr_mutex);
@@ -163,27 +155,27 @@ void *dp_restore_thread(void *arg)
                     pthread_mutex_unlock(g->gr_mutex);
                     if (hr != (int)0x8000002d) {
                         if (nv_succeeded(hr)) {
-                            TRACEL(0, fmt_line, msg_resume_ok);
+                            TRACEL(0, fmt_line, "/async resume() OUT OK");
                             g->play_thread = -1;
                             pthread_detach(pthread_self());
                             dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
                             return 0;
                         } else {
-                            TRACEL(0, fmt_line, msg_resume_retry);
-                            TRACEL(0, fmt_line, msg_resume_restart);
+                            TRACEL(0, fmt_line, "Resume failed... retry once...");
+                            TRACEL(0, fmt_line, "Stop navigator and restart with resume data");
                             g->state &= ~0x80;
                             while ((hr = dp_block_wait(&sync, uop->stop(&sync))) == (int)0x80000012)
                                 delay(250);
-                            TRACEL(1, fmt_line, msg_resume_release);
+                            TRACEL(1, fmt_line, "iom: resume: ...  release so we can resume cleanly");
                             nvptr_release(g->clock);
                             if (nvptr_assign(g->clock, new DPlayer(g))) {
-                                TRACEL(1, fmt_line, msg_restart_nav);
+                                TRACEL(1, fmt_line, "restart navigator");
                                 if ((r[0] = dp_nav_check(g)) == 0) {
-                                    TRACEL(0, fmt_line, msg_uop_restore);
+                                    TRACEL(0, fmt_line, "pUop->Restore(buf, sync_obj);");
                                     uop = nvptr_deref(&dp_nav(g->clock)->player)->uop();
                                     hr = dp_block_wait(&sync, uop->restore(buf, &sync));
                                     if (nv_succeeded(hr)) {
-                                        TRACEL(0, fmt_line, msg_resume_ok);
+                                        TRACEL(0, fmt_line, "/async resume() OUT OK");
                                         g->play_thread = -1;
                                         pthread_detach(pthread_self());
                                         dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
@@ -198,7 +190,7 @@ void *dp_restore_thread(void *arg)
                     } else
                         err.code = dp_map_error(hr);
                 } else {
-                    TRACEL(0, fmt_line, msg_resume_ok);
+                    TRACEL(0, fmt_line, "/async resume() OUT OK");
                     g->play_thread = -1;
                     pthread_detach(pthread_self());
                     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
@@ -211,7 +203,7 @@ void *dp_restore_thread(void *arg)
     } else
         err.code = 0x20001;
     dp_send_error(g, &err, 1);
-    TRACEL(0, fmt_line, msg_resume_failed);
+    TRACEL(0, fmt_line, "/async resume() FAILED");
     g->play_thread = -1;
     pthread_detach(pthread_self());
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);

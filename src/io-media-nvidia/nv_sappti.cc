@@ -20,7 +20,6 @@ struct sr_stream {
     virtual void skip(int n);
 };
 
-extern const char sappti_id[] __asm__("d_082c305c");
 
 struct CBase {
     sr_title *const owner;
@@ -44,7 +43,7 @@ CSappti::CSappti(sr_title *o) : CBase(o)
 
 void CSappti::load(sr_stream *const p) throw(int)
 {
-    p->check(sappti_id, 12);
+    p->check("DVDAUDIOSAPP", 12);
     n = p->u16();
     b = p->byte();
     p->skip(1);

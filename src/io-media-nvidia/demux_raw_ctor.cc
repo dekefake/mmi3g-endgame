@@ -7,7 +7,7 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #include <string>
 #include <stdio.h>
 extern const char nv_rc_expr[] __asm__("s_082afae0");
-extern const char nv_rc_fmt[] __asm__("s_082afb04");
+extern const char nv_rc_fmt[] __asm__("nv_bt_src_read_assert");
 extern const char nv_rc_file[] __asm__("s_082afb24");
 #include "nv_demux_base.h"
 

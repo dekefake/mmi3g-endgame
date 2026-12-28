@@ -64,8 +64,6 @@ extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);
 void nv_trace_tcf(void) __asm__("FUN_0818c180");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
-extern const char s_open_fmt[] __asm__("s_082b88b0");
-extern const char s_open_arg[] __asm__("s_082b88b4");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -108,7 +106,7 @@ int fo_dev_78e0(fo_dev *const d, int a, unsigned char b, int c, long *e)
             return hr;
         d->iface = (fo_iface *)d->pad218;
         d->trace.alt = 1;
-        nv_trace_print(nv_trace_get(), 3, s_open_fmt, s_open_arg);
+        nv_trace_print(nv_trace_get(), 3, "%s", "DvdNav:  FallBack Mechanism to FileDirectory Mode\n");
     } else
         d->iface = (fo_iface *)(d->pad218 + 0x24);
     hr = fo_sub_bind(d->sub, d->iface);

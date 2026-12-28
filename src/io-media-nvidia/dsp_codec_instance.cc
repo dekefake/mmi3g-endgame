@@ -36,18 +36,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_size_mismatch[] __asm__("s_082b3ae4");
-extern const char s_mp2v[] __asm__("s_082b3b30");
-extern const char s_mpg4[] __asm__("s_082b3b38");
-extern const char s_pcm[] __asm__("s_082b3b40");
-extern const char s_mp3dec[] __asm__("s_082b3b44");
-extern const char s_mp3enc[] __asm__("s_082b3b4c");
-extern const char s_ac3dec[] __asm__("s_082b3b54");
-extern const char s_wmadec[] __asm__("s_082b3b5c");
-extern const char s_wmvdec[] __asm__("s_082b3b64");
-extern const char s_div3[] __asm__("s_082b3b6c");
-extern const char s_dtsdec[] __asm__("s_082b3b74");
-extern const char s_aacdec[] __asm__("s_082b3b7c");
 
 struct DspAvsync;
 struct DspAvsyncVt {
@@ -85,7 +73,7 @@ int dsp_codec_configure(DspCodec *c, void *buf, int size)
     if (__builtin_expect(c->open == 0, 0))
         return 0x8000000a;
     if (__builtin_expect(c->h->cfg_size != size, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_size_mismatch, c->h->cfg_size, size);
+        nv_trace_print(nv_trace_get(), 1, "*** Struct size mismatch in configure call, DSP side = %d, Host side = %d\n", c->h->cfg_size, size);
         return 0x8000000a;
     }
     if (dsp_codec_config(c->dev, c->h, buf, size))
@@ -138,27 +126,27 @@ void dsp_codec_mutex_tcf(void)
 int dsp_codec_id(const char *name) __asm__("FUN_081448e0");
 int dsp_codec_id(const char *name)
 {
-    if (__builtin_expect(!strcmp(name, s_mp2v), 0))
+    if (__builtin_expect(!strcmp(name, "MP2V"), 0))
         return 0;
-    if (__builtin_expect(!strcmp(name, s_mpg4), 0))
+    if (__builtin_expect(!strcmp(name, "MPG4"), 0))
         return 3;
-    if (__builtin_expect(!strcmp(name, s_pcm), 0))
+    if (__builtin_expect(!strcmp(name, "PCM"), 0))
         return 12;
-    if (__builtin_expect(!strcmp(name, s_mp3dec), 0))
+    if (__builtin_expect(!strcmp(name, "MP3DEC"), 0))
         return 7;
-    if (__builtin_expect(!strcmp(name, s_mp3enc), 0))
+    if (__builtin_expect(!strcmp(name, "MP3ENC"), 0))
         return 14;
-    if (__builtin_expect(!strcmp(name, s_ac3dec), 0))
+    if (__builtin_expect(!strcmp(name, "AC3DEC"), 0))
         return 6;
-    if (__builtin_expect(!strcmp(name, s_wmadec), 0))
+    if (__builtin_expect(!strcmp(name, "WMADEC"), 0))
         return 9;
-    if (__builtin_expect(!strcmp(name, s_wmvdec), 0))
+    if (__builtin_expect(!strcmp(name, "WMVDEC"), 0))
         return 4;
-    if (__builtin_expect(!strcmp(name, s_div3), 0))
+    if (__builtin_expect(!strcmp(name, "DIV3"), 0))
         return 5;
-    if (__builtin_expect(!strcmp(name, s_dtsdec), 0))
+    if (__builtin_expect(!strcmp(name, "DTSDEC"), 0))
         return 10;
-    if (__builtin_expect(!strcmp(name, s_aacdec), 0))
+    if (__builtin_expect(!strcmp(name, "AACDEC"), 0))
         return 13;
     return 24;
 }

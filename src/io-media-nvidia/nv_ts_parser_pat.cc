@@ -52,8 +52,6 @@ static inline nv_trace *nv_trace_get2(void)
     return &nv_trace_obj;
 }
 
-extern const char s_pat_version[] __asm__("s_082b9ec0");
-extern const char s_pat_pmt[] __asm__("s_082b9f04");
 
 struct CNvBitReader {
     CNvBitReader(const unsigned char *p, unsigned len);
@@ -150,7 +148,7 @@ int CNvTransportParser::OnPATSection(CNvTransportSectionFilter *f)
     if (!f->current || f->version == m_patVersion)
         return 0;
     if (m_patVersion != 0xff && f->version != ((m_patVersion + 1) & 31))
-        nv_trace_nop(nv_trace_get(), 3, s_pat_version, m_patVersion, f->version);
+        nv_trace_nop(nv_trace_get(), 3, "Found non-sequencial PAT version numbers (Current = %d, Next = %d)\n", m_patVersion, f->version);
     m_patVersion = f->version;
     CNvBitReader br(f->buf + 8, f->fill);
     unsigned n = (len - 9) >> 2;
@@ -178,7 +176,7 @@ int CNvTransportParser::OnPATSection(CNvTransportSectionFilter *f)
         unsigned pid = m_progs[j].pid;
         if (m_pids[pid] == 0)
             m_pids[pid] = new CNvTransportSectionFilter(this);
-        nv_trace_nop(nv_trace_get2(), 3, s_pat_pmt, m_progs[j].pid, j, m_progs[j].number);
+        nv_trace_nop(nv_trace_get2(), 3, "PAT:: PMT PID = %X, Program Number = %d, ID = %X\n", m_progs[j].pid, j, m_progs[j].number);
     }
     return 0;
 }

@@ -6,13 +6,11 @@ struct CMediaAudioWmaDsp : CDspMediaAudioBase {
     virtual ~CMediaAudioWmaDsp();
 };
 
-extern const char wma_name[] __asm__("s_082ab994");
-extern const char wma_tag[] __asm__("s_082ab9a0");
 
 __asm__(".set _ZN18CDspMediaAudioBaseC2EPKcS1_, FUN_0818c6a0");
 __asm__(".global FUN_080d6600\n.set FUN_080d6600, _ZN17CMediaAudioWmaDspC2Ev");
 __asm__(".global FUN_080d6700\n.set FUN_080d6700, _ZN17CMediaAudioWmaDspC1Ev");
 
-CMediaAudioWmaDsp::CMediaAudioWmaDsp() : CDspMediaAudioBase(wma_name, wma_tag)
+CMediaAudioWmaDsp::CMediaAudioWmaDsp() : CDspMediaAudioBase("WmaDecoder", "WMADEC")
 {
 }

@@ -18,10 +18,6 @@ extern "C" int fclose(void *fp);
 void nv_bt_trace_tcf(void) __asm__("FUN_080f63a0");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_bt_no_buffers[] __asm__("s_082afd14");
-extern const char s_bt_mode[] __asm__("s_082afd38");
-extern const char s_bt_no_device[] __asm__("s_082afd3c");
-extern const char s_bt_bad_format[] __asm__("s_082afd64");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -110,7 +106,7 @@ int nv_bt_src_open(NvBtSrc *s, void *arg, int fmt) __asm__("FUN_080f5a80");
 int nv_bt_src_open(NvBtSrc *s, void *arg, int fmt)
 {
     if (__builtin_expect(fmt != 40, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_bt_bad_format);
+        nv_trace_print(nv_trace_get(), 1, "*** Invalid format passed for BT demux\n");
         return 0x80000018;
     }
     if (nv_bt_src_setup(s, arg) < 0)
@@ -118,12 +114,12 @@ int nv_bt_src_open(NvBtSrc *s, void *arg, int fmt)
     s->fmt = fmt;
     int r = nv_queue_init(s->queue, 0x10000);
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_bt_no_buffers);
+        nv_trace_print(nv_trace_get(), 1, "**** Unable to Initialize Buffers\n");
         return r;
     }
-    r = s->file.open(s->name.c_str(), s_bt_mode);
+    r = s->file.open(s->name.c_str(), "rb");
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_bt_no_device);
+        nv_trace_print(nv_trace_get(), 1, "**** Unable to open bluetooth device\n");
         return r;
     }
     return 0;

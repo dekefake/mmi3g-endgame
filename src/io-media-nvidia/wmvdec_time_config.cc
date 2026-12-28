@@ -18,7 +18,6 @@ extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 void wmvdec_trace_tcf(void) __asm__("FUN_080d4920");
 int nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_packet_too_large[] __asm__("s_082aad5c");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -155,7 +154,7 @@ int wmvdec_set_time(NvMedia *m, NvTimeReq *r)
                 memcpy(p->buf + p->len, r->data, r->size);
                 sink_time(p->sink, p->buf, p->len + r->size, valid, t);
             } else {
-                nv_trace_print(nv_trace_get(), 1, s_packet_too_large);
+                nv_trace_print(nv_trace_get(), 1, "*** WMV packet too large (needs fixing)!\n");
             }
             wmvdec_free_buf(m);
         } else {

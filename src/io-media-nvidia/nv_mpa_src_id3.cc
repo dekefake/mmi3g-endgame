@@ -12,7 +12,6 @@ void fs_rd_bytes2(NvRd *s, char *buf, int n) throw(int) __asm__("FUN_08181200");
 unsigned char fs_rd_u8(NvRd *s) throw(int) __asm__("FUN_08181600");
 void fs_bits_skip(NvRd *b, unsigned n) throw(int) __asm__("FUN_08181c40");
 
-extern const char nv_id3_tag[] __asm__("s_082af21c");
 
 struct NvMpaSrc {
     char pad[136];
@@ -28,7 +27,7 @@ int nv_mpa_id3_size(NvMpaSrc *s, unsigned long long *size)
     try {
         char tag[4];
         fs_rd_bytes2(&s->rd, tag, 3);
-        if (strcmp(tag, nv_id3_tag))
+        if (strcmp(tag, "ID3"))
             return 1;
         unsigned char v = fs_rd_u8(&s->rd);
         if (v < 2 || v > 4)

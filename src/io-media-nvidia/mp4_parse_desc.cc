@@ -21,10 +21,6 @@ struct Mp4Desc {
     int (*create)(Mp4Desc *d, Mp4Stream *s);
 };
 
-extern const char s_open[] __asm__("s_082b2fb4");
-extern const char s_tag[] __asm__("s_082b2fb8");
-extern const char s_size[] __asm__("s_082b2fc4");
-extern const char s_close[] __asm__("s_082b2fd0");
 
 int mp4_create_iod(u32 tag, u32 size, u32 bytes_read, Mp4Desc **out) __asm__("FUN_081339a0");
 int mp4_create_bc4(u32 tag, u32 size, u32 bytes_read, Mp4Desc **out) __asm__("FUN_08134bc0");
@@ -51,16 +47,16 @@ int mp4_parse_desc(Mp4Stream *in, Mp4Desc **out)
         err = -2;
         goto bail;
     }
-    in->msg(in, s_open);
+    in->msg(in, "{");
     in->indent++;
-    err = in->read8(in, &tag, s_tag);
+    err = in->read8(in, &tag, "class tag");
     if (err)
         goto bail;
     bytes_read = 1;
     size = 0;
     size_bytes = 1;
     do {
-        err = in->read8(in, &val, s_size);
+        err = in->read8(in, &val, "size byte");
         if (err)
             goto bail;
         bytes_read++;
@@ -109,7 +105,7 @@ int mp4_parse_desc(Mp4Stream *in, Mp4Desc **out)
         goto bail;
     *out = desc;
     in->indent--;
-    in->msg(in, s_close);
+    in->msg(in, "}");
 bail:
     return err;
 }

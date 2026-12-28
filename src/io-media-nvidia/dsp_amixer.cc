@@ -55,12 +55,6 @@ extern const char s_init_failed[] __asm__("s_082b4254");
 extern const char s_no_memmap[] __asm__("s_082b426c");
 extern const char s_load_failed[] __asm__("s_082b4288");
 extern const char s_route_failed[] __asm__("s_082b42a0");
-extern const char s_gain_failed[] __asm__("s_082b42b8");
-extern const char s_maxdelay_failed[] __asm__("s_082b42d0");
-extern const char s_delay_failed[] __asm__("s_082b42ec");
-extern const char s_dtcp_failed[] __asm__("s_082b4308");
-extern const char s_chconf_failed[] __asm__("s_082b4320");
-extern const char s_sad_failed[] __asm__("s_082b4348");
 extern const char s_unload_failed[] __asm__("s_082b4368");
 
 int dsp_mem_alloc(int h, int ch) __asm__("FUN_08159000");
@@ -88,7 +82,7 @@ int amixer_gain_set(Dsp *d, AMixer *m, int x, int y) __asm__("FUN_081470c0");
 int amixer_gain_set(Dsp *d, AMixer *m, int x, int y)
 {
     if (__builtin_expect(amixer_msg(d, m, 0, 16, x, y) < 0, 0)) {
-        puts(s_gain_failed);
+        puts(" AMixerGainSet Failed. ");
         return -1;
     }
     return 0;
@@ -98,7 +92,7 @@ int amixer_max_delay_set(Dsp *d, AMixer *m, int x) __asm__("FUN_08147100");
 int amixer_max_delay_set(Dsp *d, AMixer *m, int x)
 {
     if (__builtin_expect(amixer_msg(d, m, 0x4000, 18, x, 0) < 0, 0)) {
-        puts(s_maxdelay_failed);
+        puts(" AMixerMaxDelaySet Failed. ");
         return -1;
     }
     return 0;
@@ -108,7 +102,7 @@ int amixer_delay_set(Dsp *d, AMixer *m, int x, int y) __asm__("FUN_08147160");
 int amixer_delay_set(Dsp *d, AMixer *m, int x, int y)
 {
     if (__builtin_expect(amixer_msg(d, m, 0, 17, x, y) < 0, 0)) {
-        puts(s_delay_failed);
+        puts(" AMixerDelaySet Failed. ");
         return -1;
     }
     return 0;
@@ -118,7 +112,7 @@ int amixer_dtcp_set(Dsp *d, AMixer *m, int x, int y) __asm__("FUN_081471a0");
 int amixer_dtcp_set(Dsp *d, AMixer *m, int x, int y)
 {
     if (__builtin_expect(amixer_msg(d, m, 0, 19, x, y) < 0, 0)) {
-        puts(s_dtcp_failed);
+        puts(" AMixerDtcpSet Failed. ");
         return -1;
     }
     return 0;
@@ -128,7 +122,7 @@ int amixer_out_ch_conf_set(Dsp *d, AMixer *m, int x, int y) __asm__("FUN_081471e
 int amixer_out_ch_conf_set(Dsp *d, AMixer *m, int x, int y)
 {
     if (__builtin_expect(amixer_msg(d, m, 0, 21, x, y) < 0, 0)) {
-        puts(s_chconf_failed);
+        puts(" AMixerOutputChannelConfSet Failed. ");
         return -1;
     }
     return 0;
@@ -138,7 +132,7 @@ int amixer_sad_header_set(Dsp *d, AMixer *m, int x, int y) __asm__("FUN_08147220
 int amixer_sad_header_set(Dsp *d, AMixer *m, int x, int y)
 {
     if (__builtin_expect(amixer_msg(d, m, 0, 23, x, y) < 0, 0)) {
-        puts(s_sad_failed);
+        puts(" AMixerSadHeaderSet Failed. ");
         return -1;
     }
     return 0;

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: memcpy=0x0804524c s_082bc240=0x082bc240 */
+/* asmtree-syms: memcpy=0x0804524c "movie"=0x082bc240 */
 typedef unsigned u32;
 typedef short s16;
 typedef unsigned char u8;
@@ -108,7 +108,6 @@ struct Mp4MoovAtom : Mp4Atom {
 
 extern "C" void *memcpy(void *d, const void *s, unsigned n);
 
-extern const char s_082bc240[] __asm__("s_082bc240");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -165,7 +164,7 @@ int gr_create_moov_atom(Mp4MoovAtom **outAtom)
         goto bail;
     }
     self->type = 0x6d6f6f76;
-    self->name = s_082bc240;
+    self->name = "movie";
     self->create_from = gr_moov_read;
     self->destroy = gr_moov_destroy;
     self->setup_tracks = gr_moov_setup_tracks;

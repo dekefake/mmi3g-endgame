@@ -79,7 +79,7 @@ struct gq_SlConfig : gq_Desc {
     void *extensionDescriptors;
 };
 
-extern const char s_082bc1c8[] __asm__("s_082bc1c8");
+extern const char s_082bc1c8[] __asm__("mp4_sl_config_new_082bc1c8");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_encode_base_desc(gq_Desc *d, char *buf) __asm__("FUN_0813e660");

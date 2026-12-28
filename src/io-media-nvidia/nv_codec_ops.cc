@@ -19,7 +19,6 @@ void nv_codec_trace_tcf(void) __asm__("FUN_080d3d00");
 void nv_mutex_destroy(void *m) __asm__("FUN_08165400");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_unsupported_res[] __asm__("s_082aa9e4");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -113,7 +112,7 @@ int nv_codec_open(nv_codec *self, nv_fmt *f)
     int r = nv_codec_open_base(self, f);
     if (r >= 0) {
         if (f->w > 0x2d0 || f->h > 0x240) {
-            nv_trace_print(nv_trace_get(), 1, s_unsupported_res);
+            nv_trace_print(nv_trace_get(), 1, "*** Unsupported video resolution\n");
             r = 0x8000000a;
         }
     }

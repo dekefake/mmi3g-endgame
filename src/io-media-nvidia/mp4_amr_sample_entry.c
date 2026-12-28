@@ -100,7 +100,6 @@ int mp4_serialize_base_fields(Mp4Atom *self, char *buffer) __asm__("FUN_08137300
     buffer += n; \
     self->bytes_written += n;
 
-extern const char s_082b33b8[] __asm__("s_082b33b8");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -127,7 +126,7 @@ int mp4_create_amr_sample_entry(Mp4AmrSampleEntry **out)
         goto bail;
     }
     self->type = 0x73616d72;
-    self->name = s_082b33b8;
+    self->name = "AMR sample entry";
     self->create_from = mp4_samr_read;
     self->destroy = mp4_samr_destroy;
     self->calc_size = mp4_samr_calc_size;

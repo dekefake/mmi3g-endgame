@@ -109,13 +109,8 @@ struct iom_graph {
     int title;
 };
 
-extern const char fmt_line[] __asm__("s_0829c534");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
 extern const char empty[] __asm__("s_0829c428");
-extern const char fmt_seek[] __asm__("s_0829ef3c");
-extern const char msg_if[] __asm__("s_0829ef74");
-extern const char fmt_playing[] __asm__("s_0829ef78");
-extern const char fmt_ptt_failed[] __asm__("s_0829efa8");
-extern const char msg_seek_end[] __asm__("s_0829efcc");
 
 extern "C" {
 namespace std {
@@ -147,16 +142,16 @@ int dp_play_chapter(struct iom_graph *g, int title, int chapter, int wait, unsig
     int hr;
     struct graph_err err;
 
-    TRACE(fmt_seek, wait ? msg_if : empty, title, chapter);
-    TRACE(fmt_playing, g->title);
+    TRACE("%.8s  (( %d )) %sSeek chapter (Title: %d, Chapter: %d\n", wait ? "if_" : empty, title, chapter);
+    TRACE("%.8s  (( %d )) \tCurrently playing title is %d\n", g->title);
     if (title && chapter)
         hr = dp_block_wait(&sync, uop->ptt_play(title, chapter, &sync));
     if (wait && nv_failed(hr)) {
         memset(&err, 0, 16);
         err.code = dp_map_error(hr);
         r = -1;
-        graph_error(g->err_handle, &err, fmt_ptt_failed, nv_error_string(hr));
+        graph_error(g->err_handle, &err, "SeekChapter (PttPlay) failed: %s", nv_error_string(hr));
     }
-    TRACE(fmt_line, msg_seek_end);
+    TRACE(fmt_line, "/Seek chapter");
     return r;
 }

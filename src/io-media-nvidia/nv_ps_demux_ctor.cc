@@ -18,7 +18,6 @@ __asm__(".set _ZN9psdc_poolD1Ev, FUN_081d4960");
 __asm__(".set _ZN10psdc_demux5CloseEv, FUN_081cea20");
 __asm__(".set _Z12psdc_new_objv, FUN_08258440");
 
-extern const char psdc_name[] __asm__("s_082ba384");
 
 struct CNvThread {
     CNvThread(const char *name, int prio, int x);
@@ -120,7 +119,7 @@ struct psdc_demux : psdc_base, CNvThread, psdc_state {
     virtual ~psdc_demux();
 };
 
-psdc_demux::psdc_demux() : CNvThread(psdc_name, 0, 0)
+psdc_demux::psdc_demux() : CNvThread("parser_c", 0, 0)
 {
     int i;
 

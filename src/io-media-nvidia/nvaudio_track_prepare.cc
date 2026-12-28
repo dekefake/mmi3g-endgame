@@ -111,21 +111,8 @@ struct nv_track {
     struct track_cfg b;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char msg_prep[] __asm__("s_0829abb4");
-extern const char fmt_bt_url[] __asm__("s_0829abc0");
-extern const char fmt_source[] __asm__("s_0829abd4");
-extern const char str_cdda[] __asm__("s_0829ac00");
-extern const char str_file[] __asm__("s_0829ac08");
-extern const char msg_cdda_open[] __asm__("s_0829ac10");
-extern const char fmt_conf[] __asm__("s_0829ac28");
-extern const char fmt_configuring[] __asm__("s_0829ac68");
-extern const char str_cd0[] __asm__("s_082994bc");
-extern const char msg_configured[] __asm__("s_0829aca0");
-extern const char fmt_conf_failed[] __asm__("s_0829acac");
-extern const char msg_file_open[] __asm__("s_0829acd8");
-extern const char msg_duration[] __asm__("s_0829acf8");
-extern const char msg_attached[] __asm__("s_0829ad0c");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
+extern const char str_cd0[] __asm__("nvaudio_add_drive_cd0");
 
 extern "C" {
 long time(long *t);
@@ -165,7 +152,7 @@ int nv_track_prepare(struct nv_track *t, int x)
     int retries;
     long long unused;
 
-    TRACE(0, fmt_s, msg_prep);
+    TRACE(0, fmt_s, "play_prep");
     conf.a = 0;
     conf.b = 0;
     conf.uid = t->pos.uid;
@@ -178,28 +165,28 @@ int nv_track_prepare(struct nv_track *t, int x)
         free(t->a.bt_path);
         t->a.bt_path = strdup(t->a.next_path);
         url = (char *)alloca(__builtin_strlen(t->a.next_path) + 16);
-        sprintf(url, fmt_bt_url, rate, bt_codecs[mode], t->a.next_path);
+        sprintf(url, "BT@%d.16.2.%s:%s", rate, bt_codecs[mode], t->a.next_path);
         t->b.format = 40;
         TRACE(0, fmt_s, url);
     }
     hr = nv_set_format(fmt, 4, 0);
-    TRACE(0, fmt_source, (t->b.flags & 4) ? str_cdda : str_file);
+    TRACE(0, "%.8s  (( %d )) This is a %s audio source\n", (t->b.flags & 4) ? "CDDA" : "FILE");
     if (t->b.flags & 4) {
         nv_cdda_lock();
         hr = nv_cdda_create(&t->graph->cdda);
         if (nv_failed(hr))
             return 0x80002;
-        TRACE(0, fmt_s, msg_cdda_open);
+        TRACE(0, fmt_s, "m_spCdda->Open(this);");
         hr = t->graph->cdda->open(t->graph);
         if (nv_failed(hr))
             return 0x10004;
-        TRACE(0, fmt_conf, conf.uid, t);
+        TRACE(0, "%.8s  (( %d )) set audio conf with uId of %d from graph (%p)\n", conf.uid, t);
         hr = t->graph->cdda->set_conf(&conf);
-        TRACE(0, fmt_configuring, t->a.next_path, fmt);
+        TRACE(0, "%.8s  (( %d )) configuring, file %s eFileFormat is %d\n", t->a.next_path, fmt);
         hr = t->graph->cdda->configure(str_cd0, atoi(nv_strrchr(t->a.next_path, 'k') + 1), 1);
-        TRACE(0, fmt_s, msg_configured);
+        TRACE(0, fmt_s, "configured");
         if (nv_failed(hr)) {
-            TRACE(0, fmt_conf_failed, nv_error_string(hr));
+            TRACE(0, "%.8s  (( %d )) configure failed with: %s\n", nv_error_string(hr));
             return 0x10004;
         }
         hr = t->graph->cdda->get_toc(t->graph->toc);
@@ -211,17 +198,17 @@ int nv_track_prepare(struct nv_track *t, int x)
         hr = nv_file_create(&t->graph->audio);
         if (nv_failed(hr))
             return 0x80002;
-        TRACE(0, fmt_s, msg_file_open);
+        TRACE(0, fmt_s, "m_spNvmFileAudio->Open(this);");
         hr = t->graph->audio->open(t->graph);
         if (nv_failed(hr))
             return 0x10004;
-        TRACE(0, fmt_conf, conf.uid, t);
+        TRACE(0, "%.8s  (( %d )) set audio conf with uId of %d from graph (%p)\n", conf.uid, t);
         hr = t->graph->audio->set_conf(&conf);
-        TRACE(0, fmt_configuring, url ? url : t->a.next_path, fmt);
+        TRACE(0, "%.8s  (( %d )) configuring, file %s eFileFormat is %d\n", url ? url : t->a.next_path, fmt);
         hr = t->graph->audio->configure(url ? url : t->a.next_path, fmt);
-        TRACE(0, fmt_s, msg_configured);
+        TRACE(0, fmt_s, "configured");
         if (nv_failed(hr)) {
-            TRACE(0, fmt_conf_failed, nv_error_string(hr));
+            TRACE(0, "%.8s  (( %d )) configure failed with: %s\n", nv_error_string(hr));
             return 0x10004;
         }
         hr = t->graph->audio->get_duration(&t->graph->duration);
@@ -229,9 +216,9 @@ int nv_track_prepare(struct nv_track *t, int x)
             return 0x40002;
         dur = t->graph->duration;
     }
-    TRACE(0, fmt_s, msg_duration);
+    TRACE(0, fmt_s, "getting duration");
     t->pos.len = dur / 90;
-    TRACE(0, fmt_s, msg_attached);
+    TRACE(0, fmt_s, "attached input file");
     return 0;
 }
 

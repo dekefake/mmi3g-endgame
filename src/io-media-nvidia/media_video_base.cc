@@ -602,8 +602,8 @@ int nvholder_set_rect(NvHolder *h, NvRect *r)
     return 0;
 }
 
-extern const char s_size_zero[] __asm__("s_082ad758");
-extern const char s_configure[] __asm__("s_082ad74c");
+extern const char media_video_base_configure[] = "Configure";
+extern const char media_video_base_size_zero[] = "*** %s: Video width and/or height is 0!\n";
 
 int nvholder_check(NvHolder *h, int fmt) __asm__("FUN_080dec20");
 
@@ -611,7 +611,7 @@ int nvholder_configure(NvHolder *h, NvVReq *r) __asm__("FUN_080dea00");
 int nvholder_configure(NvHolder *h, NvVReq *r)
 {
     if (r->width == 0 || r->height == 0) {
-        nv_trace_print(nv_trace_get(), 1, s_size_zero, s_configure);
+        nv_trace_print(nv_trace_get(), 1, media_video_base_size_zero, media_video_base_configure);
         return 0x80000018;
     }
     int err = nvholder_check(h, r->x440);

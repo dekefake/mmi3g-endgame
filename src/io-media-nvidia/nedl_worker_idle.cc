@@ -44,8 +44,6 @@ static inline nv_trace *nv_trace_get()
     return &nv_trace_obj;
 }
 
-extern const char s_capture_failed[] __asm__("s_082a59e8");
-extern const char s_no_buffer[] __asm__("s_082a5a14");
 
 struct nedl_msg {
     int cmd;
@@ -205,7 +203,7 @@ int nedl_worker_idle(nedl_worker *self)
             if (err == 1002)
                 ;
             else {
-                nv_trace_print(nv_trace_get(), 1, s_capture_failed, err, (int)ts);
+                nv_trace_print(nv_trace_get(), 1, "*** NVMACaptureImage Failed: %d, TIME = %d\n", err, (int)ts);
                 r = 0x8000000a;
             }
             nv_sem_unget(self->sem, &v, -1);
@@ -226,7 +224,7 @@ int nedl_worker_idle(nedl_worker *self)
             self->sched.sink->vt->frame(self->sched.sink, self->frames, self->sched.sent);
         }
     } else {
-        nv_trace_print(nv_trace_get(), 1, s_no_buffer, nv_sem_count(self->queue));
+        nv_trace_print(nv_trace_get(), 1, "*** No capture buffer available, Display Q = %d\n", nv_sem_count(self->queue));
     }
     return r;
 }

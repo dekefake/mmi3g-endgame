@@ -6,9 +6,6 @@ extern "C" unsigned int delay(unsigned int ms);
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern "C" int *__get_errno_ptr(void) __attribute__((__const__));
 extern char _Stderr[];
-extern const char s_finished[] __asm__("s_082b4ad0");
-extern const char s_rm_dev[] __asm__("s_082b4aec");
-extern const char s_wait[] __asm__("s_082b4afc");
 
 extern int nvdsp_finished_fd __asm__("nvdsp_finished_fd");
 extern int nvdsp_rm_fd __asm__("nvdsp_rm_fd");
@@ -18,15 +15,15 @@ __asm__(".set nvdsp_finished_fd, d_082c53a3 + 0x1d5\n\t.set nvdsp_rm_fd, d_082c5
 int nvdsp_rm_open(void) __asm__("FUN_08158320");
 int nvdsp_rm_open(void)
 {
-    nvdsp_finished_fd = open(s_finished, 2);
+    nvdsp_finished_fd = open("/dev/shmem/nvdsprm.finished", 2);
     if (nvdsp_finished_fd < 0) {
         if (*__get_errno_ptr() == 2) {
-            fprintf(_Stderr, s_wait, s_finished);
+            fprintf(_Stderr, "NVTS: tsrm initialization not complete yet, waiting for file '%s'\n", "/dev/shmem/nvdsprm.finished");
             int i = 0;
             while (nvdsp_finished_fd < 0) {
                 delay(10);
                 i++;
-                nvdsp_finished_fd = open(s_finished, 2);
+                nvdsp_finished_fd = open("/dev/shmem/nvdsprm.finished", 2);
                 if (i > 99)
                     break;
             }
@@ -34,7 +31,7 @@ int nvdsp_rm_open(void)
         if (nvdsp_finished_fd < 0)
             goto fail;
     }
-    nvdsp_rm_fd = open(s_rm_dev, 2);
+    nvdsp_rm_fd = open("/dev/nvdsprm0", 2);
     if (nvdsp_rm_fd < 0)
         goto fail;
     if (devctl(nvdsp_rm_fd, 0xc038050a, nvdsp_rm_info, 56, 0) < 0)

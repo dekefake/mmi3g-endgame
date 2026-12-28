@@ -33,12 +33,10 @@ static inline fr_rd_trace *fr_rd_trace_get(void)
     return &fr_rd_trace_obj;
 }
 
-extern const char fr_rd_s_get_data[] __asm__("s_082b96c0");
-extern const char fr_rd_s_where[] __asm__("s_082b9660");
-extern const char fr_rd_s_file[] __asm__("s_082b966c");
-extern const char fr_rd_s_pct_s[] __asm__("s_082b969c");
-extern const char fr_rd_s_read_failed[] __asm__("s_082b96c8");
-extern const char fr_rd_s_err[] __asm__("s_082b96b8");
+extern const char fr_rd_s_where[] __asm__("nv_file_dir_ops_fr_s_where");
+extern const char fr_rd_s_file[] __asm__("nv_file_dir_ops_fr_s_file");
+extern const char fr_rd_s_pct_s[] __asm__("nv_file_dir_ops_fr_s_pct_s");
+extern const char fr_rd_s_err[] __asm__("nv_file_dir_ops_fr_s_err");
 
 struct FrRdFile {
     virtual int AddRef();
@@ -83,8 +81,8 @@ int fr_rd_get_data(FrRdDir *d, void *buf, int len, int flags, long long *nread)
         if (r == (int)0x8000001c && n != 0)
             return 0;
         if (r != (int)0x8000001c) {
-            fr_rd_trace_print(fr_rd_trace_get(), 1, fr_rd_s_where, fr_rd_s_file, 168, fr_rd_s_get_data);
-            fr_rd_trace_print(fr_rd_trace_get(), 1, fr_rd_s_pct_s, fr_rd_s_read_failed);
+            fr_rd_trace_print(fr_rd_trace_get(), 1, fr_rd_s_where, fr_rd_s_file, 168, "GetData");
+            fr_rd_trace_print(fr_rd_trace_get(), 1, fr_rd_s_pct_s, "INvFile::ReadData() failed");
             fr_rd_trace_print(fr_rd_trace_get(), 1, fr_rd_s_err, fr_rd_error_string(r));
         }
         return r;

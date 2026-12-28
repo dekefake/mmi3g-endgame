@@ -2,7 +2,6 @@
 /* asmtree-syms: devctl=0x08045690 memcpy=0x0804524c */
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" int devctl(int fd, int cmd, void *data, int n, int *info);
-extern const char s_query[] __asm__("s_082b4e4c");
 
 struct nvrm_client {
     int id;
@@ -68,7 +67,7 @@ int nvrm_query(int id, int dev, unsigned int cmd, void *p)
     q.id = id;
     q.dev = dev;
     q.cmd = cmd;
-    unsigned int size = getExtraParamSize(s_query, cmd, nvrm_query_params, &extra);
+    unsigned int size = getExtraParamSize("QUERY", cmd, nvrm_query_params, &extra);
     if (size > sizeof q.data)
         return 5;
     nvrm_client *c = nvrm_find(id, dev);

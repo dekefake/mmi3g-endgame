@@ -2,10 +2,10 @@
 /* asmtree-syms: fprintf=0x0804557c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
-extern const char s_fmt[] __asm__("s_082b5568");
-extern const char s_file[] __asm__("s_082b5588");
-extern const char s_mutex_acquire[] __asm__("s_082b55e8");
-extern const char s_mutex_release[] __asm__("s_082b5644");
+extern const char s_fmt[] __asm__("nv_threading_classes_fmt");
+extern const char s_file[] __asm__("nv_threading_classes_file");
+extern const char s_mutex_acquire[] __asm__("nv_threading_classes_mutex_acquire");
+extern const char s_mutex_release[] __asm__("nv_threading_classes_mutex_release");
 
 #define NV_STDERR ((void *)0x08380678)
 #define NV_ASSERT(c, s, l) ((c) || (fprintf(NV_STDERR, s_fmt, s_file, l, s) && --*(volatile int *)0))

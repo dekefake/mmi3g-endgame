@@ -46,7 +46,6 @@ static inline nv_trace *nv_trace_get(void)
 }
 
 extern const unsigned long dsp_usage_sizes[] __asm__("d_082a6974");
-extern const char s_usage_over[] __asm__("s_082a6914");
 
 struct dsp_usage {
     int x0;
@@ -62,7 +61,7 @@ int dsp_usage::Add(int kind)
     fpm_lock l(lock);
     used += dsp_usage_sizes[kind];
     if (used > cap)
-        nv_trace_print(nv_trace_get(), 3, s_usage_over);
+        nv_trace_print(nv_trace_get(), 3, "NvCaps shows more resources used than available\n");
     return 0;
 }
 __asm__(".global FUN_080b0660\n.set FUN_080b0660, _ZN9dsp_usage3AddEi");

@@ -38,7 +38,6 @@ static inline nv_trace *nv_trace_get(void)
     }
     return &nv_trace_obj;
 }
-extern const char s_ipc_exists[] __asm__("s_082b1598");
 
 struct CNvVideoIpcThread {
     CNvVideoIpcThread(int a);
@@ -61,7 +60,7 @@ struct CNvVideoIpc {
 int CNvVideoIpc::Create(int a)
 {
     if (__builtin_expect(thread != 0, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_ipc_exists);
+        nv_trace_print(nv_trace_get(), 1, "*** NvmRenderManager is being initialized twice!\n");
         return 0x8000000a;
     }
     thread = new CNvVideoIpcThread(a);

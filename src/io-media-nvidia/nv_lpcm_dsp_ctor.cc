@@ -13,8 +13,6 @@ struct CMediaAudioLpcmDsp : CDspMediaAudioBase {
     CNvPesParser m_pes;
 };
 
-extern const char lpcm_name[] __asm__("s_082ac08c");
-extern const char lpcm_tag[] __asm__("s_082ac098");
 
 __asm__(".set _ZN18CDspMediaAudioBaseC2EPKcS1_, FUN_0818c6a0");
 __asm__(".set _ZN18CDspMediaAudioBaseD2Ev, FUN_0818d420");
@@ -22,6 +20,6 @@ __asm__(".set _ZN12CNvPesParserC1Ev, FUN_080dc920");
 __asm__(".global FUN_080d8060\n.set FUN_080d8060, _ZN18CMediaAudioLpcmDspC2Ev");
 __asm__(".global FUN_080d81a0\n.set FUN_080d81a0, _ZN18CMediaAudioLpcmDspC1Ev");
 
-CMediaAudioLpcmDsp::CMediaAudioLpcmDsp() : CDspMediaAudioBase(lpcm_name, lpcm_tag)
+CMediaAudioLpcmDsp::CMediaAudioLpcmDsp() : CDspMediaAudioBase("LpcmDecoder", "PCM")
 {
 }

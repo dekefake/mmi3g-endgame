@@ -32,8 +32,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_zoom[] __asm__("s_082b1b1c");
-extern const char s_zoom_fmt[] __asm__("s_082b1b2c");
 
 struct NvObj;
 struct NvObjVt {
@@ -107,11 +105,11 @@ int NvIpcCap:: Zoom(void *in, int *res)
     if (n->obj && n->id != -1)
         n->obj->vt->notify(n->obj, n->id, 8);
     *res = 0;
-    nv_trace_nop(nv_trace_get(), 3, s_zoom);
+    nv_trace_nop(nv_trace_get(), 3, "OnIpcVideoZoom\n");
     NvIpcZoom *z = (NvIpcZoom *)in;
     int option = z->option;
     float ratio = z->ratio;
-    nv_trace_nop(nv_trace_get(), 3, s_zoom_fmt, option, (double)ratio);
+    nv_trace_nop(nv_trace_get(), 3, "Video Zoom Parameters:: option %d ratio %f\n", option, (double)ratio);
     blk.a->vt->zoom(blk.a, 0, 0, 0, 0.0f, 0.0f, ratio);
     return 0;
 }

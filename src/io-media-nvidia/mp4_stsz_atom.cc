@@ -41,7 +41,6 @@ struct gq_Stsz : gq_Atom {
     u32 *sizes;
 };
 
-extern const char s_082bc1a8[] __asm__("s_082bc1a8");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -72,7 +71,7 @@ int mp4_create_stsz_atom(gq_Stsz **outAtom)
     if (err)
         goto bail;
     self->type = 0x7374737a;
-    self->name = s_082bc1a8;
+    self->name = "sample size";
     self->create_from = gq_stsz_read;
     self->destroy = gq_stsz_destroy;
     self->getSampleSize = gq_stsz_get_sample_size;

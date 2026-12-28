@@ -35,8 +35,6 @@ struct ShmMsg {
 extern int shm_pid __asm__("d_08382148");
 extern ShmEntry **shm_tab[] __asm__("d_0838214c");
 
-extern const char s_ipc_name[] __asm__("s_082b4380");
-extern const char s_mem_name[] __asm__("s_082b439c");
 
 int ipc_open(int **out, const char *name) __asm__("FUN_08147a80");
 int ipc_send(int *c, int cmd, void *msg, int len, void *reply, int rlen) __asm__("FUN_08147b00");
@@ -78,7 +76,7 @@ int shm_attach(int a, int b, int *x, int *y, int *z)
         *pe = e;
     }
     if (e->ref == 0) {
-        sprintf(name, s_ipc_name, a, b);
+        sprintf(name, "nvidia-ned-dispipc-%1x-%1x", a, b);
         err = ipc_open(&e->conn, name);
         if (err == (int)0x80000000)
             goto out;
@@ -93,7 +91,7 @@ int shm_attach(int a, int b, int *x, int *y, int *z)
         e->x12 = reply[1];
         e->x16 = reply[2];
         e->x20 = reply[3];
-        sprintf(name, s_mem_name, a, b, reply[0]);
+        sprintf(name, "/nvidia-ned-dispmem-%1x-%1x-%08x", a, b, reply[0]);
         e->fd = shm_open(name, 2, 0666);
         if (!e->fd) {
             err = 0x80000000;

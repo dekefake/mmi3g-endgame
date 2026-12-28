@@ -27,10 +27,6 @@ struct tll_events {
     int parse(const nv_uni &path, VS *out) __asm__("FUN_08272340");
 };
 
-extern const char s_mediashare[] __asm__("s_082c1264");
-extern const char s_video[] __asm__("s_082c1270");
-extern const char s_picture[] __asm__("s_082c1284");
-extern const char s_music[] __asm__("s_082c1298");
 
 int tll_media_dir(nv_uni *out, int vendor, int product) __asm__("FUN_08292200");
 
@@ -39,13 +35,13 @@ int tll_load_shares(int kind, VS *const out)
 {
     nv_uni path;
     tll_media_dir(&path, 0, 0);
-    path += s_mediashare;
+    path += "/MediaShare";
     if (kind == 0)
-        path += s_music;
+        path += "/MusicShares.ini";
     else if (kind == 1)
-        path += s_picture;
+        path += "/PictureShares.ini";
     else
-        path += s_video;
+        path += "/VideoShares.ini";
     tll_events ev;
     return ev.parse(path, out);
 }

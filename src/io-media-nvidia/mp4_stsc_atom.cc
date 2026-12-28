@@ -84,7 +84,6 @@ struct gq_Stsc : gq_Atom {
     u32 foundEntryFirstSampleNumber;
 };
 
-extern const char s_082bc188[] __asm__("s_082bc188");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -122,7 +121,7 @@ int mp4_create_stsc_atom(gq_Stsc **outAtom)
     if (err)
         goto bail;
     self->type = 0x73747363;
-    self->name = s_082bc188;
+    self->name = "sample to chunk";
     self->create_from = gq_stsc_read;
     self->destroy = gq_stsc_destroy;
     self->lookupSample = gq_stsc_lookup_sample;

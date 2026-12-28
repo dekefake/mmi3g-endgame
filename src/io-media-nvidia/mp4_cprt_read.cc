@@ -40,7 +40,6 @@ struct Mp4CprtAtom : Mp4Atom {
     char *notice;
 };
 
-extern const char s_notice[] __asm__("s_082b332c");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(Mp4Atom *a) __asm__("FUN_081365c0");
@@ -77,7 +76,7 @@ int cprt_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
             err = -3;
             goto bail;
         }
-        err = is->read_data(is, bytes_to_read, self->notice, s_notice);
+        err = is->read_data(is, bytes_to_read, self->notice, "notice");
         if (err)
             goto bail;
         self->bytes_read += bytes_to_read;
@@ -91,7 +90,6 @@ struct Mp4CrhdAtom : Mp4Atom {
     u32 flags;
 };
 
-extern const char s_crhd_name[] __asm__("s_082b3334");
 
 void crhd_destroy(Mp4Atom *s) __asm__("FUN_0813dd40");
 int crhd_serialize(Mp4Atom *s, char *buffer) __asm__("FUN_0813dd80");
@@ -112,7 +110,7 @@ int mp4_create_crhd_atom(Mp4CrhdAtom **outAtom)
     if (err)
         goto bail;
     self->type = 0x63726864;
-    self->name = s_crhd_name;
+    self->name = "clock reference media header";
     self->create_from = crhd_read;
     self->destroy = crhd_destroy;
     self->calc_size = crhd_calc_size;

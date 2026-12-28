@@ -13,7 +13,7 @@ template<> inline unsigned short *char_traits<unsigned short>::copy(unsigned sho
 }
 }
 typedef std::basic_string<unsigned short> ustr;
-extern const char s_null[] __asm__("s_082a6e04");
+extern const char s_null[] __asm__("ustr_construct_null");
 
 template<> ustr::size_type ustr::_S_empty_rep_storage[4];
 template<> ustr::_Rep *ustr::_Rep::_S_create(size_type n, const std::allocator<unsigned short> &a);

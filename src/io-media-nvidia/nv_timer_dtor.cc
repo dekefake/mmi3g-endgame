@@ -3,10 +3,10 @@
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 
-extern const char s_fmt[] __asm__("s_082b5568");
-extern const char s_file[] __asm__("s_082b5588");
-extern const char s_mutex_destroy[] __asm__("s_082b55b4");
-extern const char s_timer_destroy[] __asm__("s_082b5820");
+extern const char s_fmt[] __asm__("nv_threading_classes_fmt");
+extern const char s_file[] __asm__("nv_threading_classes_file");
+extern const char s_mutex_destroy[] __asm__("nv_threading_classes_mutex_destroy");
+extern const char nv_timer_dtor_timer_destroy[] = "m_pThreading->TimerDestroy(&m_uHandle) == RESULT_OK";
 extern unsigned nv_invalid_handle __asm__("d_082b5314");
 
 #define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, s_fmt, s_file, l, s) && --*(volatile int *)0))
@@ -58,5 +58,5 @@ __asm__(".global FUN_081663a0\n.set FUN_081663a0, _ZN8CNvTimerD0Ev");
 CNvTimer::~CNvTimer()
 {
     if (m_uHandle != nv_invalid_handle)
-        NV_ASSERT(m_pThreading->TimerDestroy(&m_uHandle) == 0, s_timer_destroy, 210);
+        NV_ASSERT(m_pThreading->TimerDestroy(&m_uHandle) == 0, nv_timer_dtor_timer_destroy, 210);
 }

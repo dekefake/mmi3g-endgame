@@ -7,13 +7,6 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #include <string>
 #include "dsp_media_video_base.h"
 
-extern const char s_wait[] __asm__("s_082aa8e8");
-extern const char s_open[] __asm__("s_082aa8f8");
-extern const char s_close[] __asm__("s_082aa900");
-extern const char s_abort[] __asm__("s_082aa908");
-#define s_end ((const char *)0x082aa910)
-extern const char s_configure[] __asm__("s_082aa914");
-extern const char s_decode[] __asm__("s_082aa920");
 #define s_empty ((const char *)0x082aa928)
 
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
@@ -29,13 +22,13 @@ CDspMediaVideoBase::CDspMediaVideoBase(const char *name, const char *tag)
     if (m_prof) {
         if (NV_SUCCEEDED(m_prof->Create(m_name.c_str(), &m_id))) {
             m_prof->SetCount(m_id, 7);
-            m_prof->SetName(m_id, 0, s_wait);
-            m_prof->SetName(m_id, 1, s_open);
-            m_prof->SetName(m_id, 2, s_close);
-            m_prof->SetName(m_id, 3, s_abort);
-            m_prof->SetName(m_id, 4, s_end);
-            m_prof->SetName(m_id, 5, s_configure);
-            m_prof->SetName(m_id, 6, s_decode);
+            m_prof->SetName(m_id, 0, "WaitForCommand");
+            m_prof->SetName(m_id, 1, "Open");
+            m_prof->SetName(m_id, 2, "Close");
+            m_prof->SetName(m_id, 3, "Abort");
+            m_prof->SetName(m_id, 4, "End");
+            m_prof->SetName(m_id, 5, "Configure");
+            m_prof->SetName(m_id, 6, "Decode");
             m_prof->Enable(m_id, 0);
         }
     }

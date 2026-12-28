@@ -5,7 +5,6 @@ extern "C" int devctl(int fd, int cmd, void *data, int n, int *info);
 extern "C" int getpid(void);
 extern "C" int pthread_mutex_lock(void *m);
 extern "C" int pthread_mutex_unlock(void *m);
-extern const char s_free[] __asm__("s_082b4e44");
 extern const unsigned short nvrm_free_params[] __asm__("d_08374e9c");
 
 struct nv_map {
@@ -94,7 +93,7 @@ int nvrm_free(unsigned int op, int *msg)
     int err = 0;
     nv_clidev *c;
     int fd = nvrm_ctl_fd;
-    unsigned int size = getExtraParamSize(s_free, op, nvrm_free_params, &extra);
+    unsigned int size = getExtraParamSize("FREE", op, nvrm_free_params, &extra);
     if (size > sizeof(m.data))
         return 5;
     switch (op) {

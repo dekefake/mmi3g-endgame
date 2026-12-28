@@ -26,7 +26,6 @@ extern const char s_perm[] __asm__("s_082b5208");
 extern const char s_reg_fail[] __asm__("s_082b5250");
 extern const char s_fb_fail[] __asm__("s_082b528c");
 extern const char s_dup_handle[] __asm__("s_082b52c8");
-extern const char s_shm_fmt[] __asm__("s_082b52fc");
 
 struct nv_map {
     long start;
@@ -113,7 +112,7 @@ void *nv_mmap(int fd, unsigned int region, unsigned long long off, unsigned long
     }
     case 14: {
         char *name = (char *)malloc(32);
-        sprintf(name, s_shm_fmt, id);
+        sprintf(name, "/dev/shmem/NVshm-%04X", id);
         int sfd = shm_open(name, 2, 0777);
         if (sfd >= 0) {
             int prot = 0x300;

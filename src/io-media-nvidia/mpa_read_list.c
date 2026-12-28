@@ -54,7 +54,6 @@ struct rfilter {
 int pthread_mutex_lock(void *);
 int pthread_mutex_unlock(void *);
 int AoLog(int, const char *, ...);
-extern const char s_082a4944[] __asm__("s_082a4944");
 int FUN_08094c80(struct rfilter *, long long, long long *) __asm__("FUN_08094c80");
 int FUN_08094d80(struct rfilter *, long long *, long long *) __asm__("FUN_08094d80");
 int FUN_08095d80(void *, struct rlist **) __asm__("FUN_08095d80");
@@ -104,7 +103,7 @@ int FUN_08095400(struct rchan *ch, struct rlist **out, struct rlist *l)
     if (l != f->priv->list) {
         *out = f->priv->list;
         pthread_mutex_unlock(&f->priv->mutex);
-        AoLog(3, s_082a4944);
+        AoLog(3, "MPEGA_PARSER->GetNextReadList() returning  on spurious reader call");
         return 0;
     }
     err = FUN_08095d80(f->priv->rq, &f->priv->list);

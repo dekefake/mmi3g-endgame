@@ -38,20 +38,7 @@ struct stat_buf {
     char b[72];
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char fmt_dir[] __asm__("s_08298cc0");
-extern const char msg_dir_ok[] __asm__("s_08298ccc");
-extern const char msg_dir_bad[] __asm__("s_08298cfc");
-extern const char str_access[] __asm__("s_08298d1c");
-extern const char str_stat[] __asm__("s_08298d24");
-extern const char msg_file_ok[] __asm__("s_08298d2c");
-extern const char msg_file_bad[] __asm__("s_08298d54");
-extern const char msg_path_bad[] __asm__("s_08298d78");
-extern const char msg_no_path[] __asm__("s_08298da0");
-extern const char msg_close[] __asm__("s_08298dc4");
-extern const char msg_close_end[] __asm__("s_08298dd0");
-extern const char msg_bt_rate[] __asm__("s_08298de0");
-extern const char msg_bt_rate0[] __asm__("s_08298e2c");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
 
 extern "C" {
 long time(long *t);
@@ -81,25 +68,25 @@ int nv_check_path(struct nv_track *t, int err)
         if (t->b.flags & 4) {
             if ((p = nv_strrchr(t->a.path, '/')) != 0) {
                 *p = 0;
-                snprintf(buf, 256, fmt_dir, t->a.path);
+                snprintf(buf, 256, "%s/.info.", t->a.path);
                 *p = '/';
                 if ((a = access(buf, 4)) == 0 && stat(buf, &st) != -1) {
-                    TRACE(0, msg_dir_ok, buf);
+                    TRACE(0, "%.8s  (( %d )) access and stat of %s succeeded\n", buf);
                     return err;
                 }
-                TRACE(0, msg_dir_bad, a ? str_access : str_stat, buf);
+                TRACE(0, "%.8s  (( %d )) %s of %s failed\n", a ? "access" : "stat", buf);
             }
         } else {
             if (stat(t->a.path, &st) == 0) {
-                TRACE(0, msg_file_ok, t->a.path);
+                TRACE(0, "%.8s  (( %d )) stat of %s succeeded\n", t->a.path);
                 return err;
             }
-            TRACE(0, msg_file_bad, t->a.path);
+            TRACE(0, "%.8s  (( %d )) stat of %s failed\n", t->a.path);
         }
-        TRACE0(0, msg_path_bad);
+        TRACE0(0, "%.8s  (( %d )) media unavailable...\n");
         return 0x40001;
     } else {
-        TRACE0(0, msg_no_path);
+        TRACE0(0, "%.8s  (( %d )) No current track...\n");
         return err;
     }
 }
@@ -135,19 +122,19 @@ int nv_map_error(struct nv_track *t, int err)
 
 void nv_track_file_close(struct nv_track *t)
 {
-    TRACE(0, fmt_s, msg_close);
+    TRACE(0, fmt_s, "OnTerminate");
     nv_track_close(t->file);
-    TRACE(0, fmt_s, msg_close_end);
+    TRACE(0, fmt_s, "/OnTerminate");
 }
 
 int nv_print_rate(void *x, int which, unsigned char a, unsigned char b, unsigned char c, int *out)
 {
     switch (which) {
     case 1:
-        printf(msg_bt_rate, a, b, c);
+        printf("CNvMediaPlayer:: Received DVD OnDriveReadErr SK 0x%x ASC 0x%x ASCQ 0x%x\n", a, b, c);
         break;
     case 0:
-        printf(msg_bt_rate0, a, b, c);
+        printf("CNvMediaPlayer:: Received CDDA OnDriveReadErr SK 0x%x ASC 0x%x ASCQ 0x%x\n", a, b, c);
         break;
     }
     *out = 2;

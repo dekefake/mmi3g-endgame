@@ -2,10 +2,9 @@
 /* asmtree-syms: fprintf=0x0804557c */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
-extern const char s_fmt[] __asm__("s_082b5568");
-extern const char s_file[] __asm__("s_082b5588");
-extern const char s_timer_destroy[] __asm__("s_082b5820");
-extern const char s_timer_resume[] __asm__("s_082b58b8");
+extern const char s_fmt[] __asm__("nv_threading_classes_fmt");
+extern const char s_file[] __asm__("nv_threading_classes_file");
+extern const char s_timer_destroy[] __asm__("nv_timer_dtor_timer_destroy");
 extern unsigned nv_invalid_handle __asm__("d_082b5314");
 
 #define NV_STDERR ((void *)0x08380678)
@@ -73,6 +72,6 @@ void nv_timer_pause(CNvTimer *t, bool bPause)
         }
         t->m_uStartTime = t->m_pThreading->GetTimeMs() - uElapsed;
         t->m_bPaused = 0;
-        NV_ASSERT(t->m_pThreading->TimerCreate(&t->m_uHandle, (int (*)(void *))0x08166c20, t, uRemainingTime, t->m_uPeriodMs) == RESULT_OK, s_timer_resume, 264);
+        NV_ASSERT(t->m_pThreading->TimerCreate(&t->m_uHandle, (int (*)(void *))0x08166c20, t, uRemainingTime, t->m_uPeriodMs) == RESULT_OK, "m_pThreading->TimerCreate(&m_uHandle, m_FuncWrapperStatic, this, uRemainingTime, m_uPeriodMs) == RESULT_OK", 264);
     }
 }

@@ -61,7 +61,6 @@ int FUN_0808fd00(void) __asm__("FUN_0808fd00");
 int FUN_0808fd80(struct strm *, int) __asm__("FUN_0808fd80");
 void FUN_08092d00(struct strm *, struct scan *, int, int) __asm__("FUN_08092d00");
 const char *FUN_08095a20(void *, const char *) __asm__("FUN_08095a20");
-extern const char s_quick_scan[] __asm__("s_082a48ac");
 
 struct meta *FUN_08093240(struct strm *st)
 {
@@ -176,7 +175,7 @@ int FUN_080935e0(void)
 
 int FUN_08093600(struct mpa_filter *f)
 {
-    const char *s = FUN_08095a20(f->graph, s_quick_scan);
+    const char *s = FUN_08095a20(f->graph, "QuickMetadataScan");
 
     if (s && strtol(s, 0, 10) > 0)
         return 1;

@@ -48,8 +48,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_too_many_modules[] __asm__("s_082b5c4c");
-extern const char s_name_too_long[] __asm__("s_082b5c6c");
 
 struct INvDiagnostics {
     struct ModuleInfo {
@@ -89,13 +87,13 @@ bool nv_spy_diag_info(NvSpyHandler *const s)
     for (i = 0; i < 32; i++)
         s->m[i].valid = 0;
     if (v.size() > 31) {
-        nv_trace_print(nv_trace_get(), 1, s_too_many_modules);
+        nv_trace_print(nv_trace_get(), 1, "*** Error: Too many modules\n");
         s->err = 0x8000000a;
         return true;
     }
     for (i = 0; i < v.size(); i++) {
         if (v[i].name.length() > 63)
-            nv_trace_print(nv_trace_get(), 1, s_name_too_long);
+            nv_trace_print(nv_trace_get(), 1, "*** Error: Name of module is too long\n");
         s->m[i].valid = 1;
         strcpy(s->m[i].name, v[i].name.c_str());
         strcpy(s->m[i].state, v[i].states[v[i].state].c_str());

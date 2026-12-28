@@ -2,15 +2,12 @@
 /* asmtree-syms: fprintf=0x0804557c gettimeofday=0x0804590c */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
-extern const char s_fmt[] __asm__("s_082b5568");
-extern const char s_file[] __asm__("s_082b5588");
-extern const char s_mutex_acquire[] __asm__("s_082b55e8");
-extern const char s_mutex_release[] __asm__("s_082b5644");
-extern const char s_false[] __asm__("s_082b56f0");
-extern const char s_event_set[] __asm__("s_082b56f8");
-extern const char s_prio_set[] __asm__("s_082b59b4");
-extern const char s_thread_fini[] __asm__("s_082b59f8");
-extern const char s_thread_init[] __asm__("s_082b5a08");
+extern const char s_fmt[] __asm__("nv_threading_classes_fmt");
+extern const char s_file[] __asm__("nv_threading_classes_file");
+extern const char s_mutex_acquire[] __asm__("nv_threading_classes_mutex_acquire");
+extern const char s_mutex_release[] __asm__("nv_threading_classes_mutex_release");
+extern const char s_false[] __asm__("nv_threading_classes_false");
+extern const char s_event_set[] __asm__("nv_threading_classes_event_set");
 extern unsigned nv_invalid_handle __asm__("d_082b5314");
 
 #define NV_STDERR ((void *)0x08380678)
@@ -58,7 +55,6 @@ struct INvThreadRegistry {
 INvThreadRegistry *nv_thread_registry(void) __asm__("FUN_080bde80");
 CNvThreading *nv_threading_get(void) __asm__("FUN_08162ee0");
 
-extern const char s_succeeded[] __asm__("s_082b5a18");
 
 static inline bool IsSucceeded(int er)
 {
@@ -181,7 +177,7 @@ void nv_thread_set_priority(CNvThread *t, int sPriority)
 {
     t->m_sPriority = sPriority;
     if (t->m_hThread != nv_invalid_handle)
-        NV_ASSERT(t->m_pThreading->ThreadPrioritySet(t->m_hThread, sPriority) == RESULT_OK, s_prio_set, 437);
+        NV_ASSERT(t->m_pThreading->ThreadPrioritySet(t->m_hThread, sPriority) == RESULT_OK, "m_pThreading->ThreadPrioritySet(m_hThread, sPriority) == RESULT_OK", 437);
 }
 
 int nv_thread_get_name(CNvThread *t)
@@ -198,7 +194,7 @@ int nv_thread_func_static(void *p)
 
 int nv_thread_func_wrapper(CNvThread *t)
 {
-    NV_ASSERT(t->ThreadInit(), s_thread_init, 454);
+    NV_ASSERT(t->ThreadInit(), "ThreadInit()", 454);
     if (t->m_bSignal)
         event_set(&t->m_started);
     if (t->m_bOnce) {
@@ -214,7 +210,7 @@ int nv_thread_func_wrapper(CNvThread *t)
                 t->Wait((unsigned)-1);
         }
     }
-    NV_ASSERT(t->ThreadFini(), s_thread_fini, 478);
+    NV_ASSERT(t->ThreadFini(), "ThreadFini()", 478);
     return 0;
 }
 
@@ -248,9 +244,9 @@ static inline void prio_boost_ctor(CNvThreadPriorityBoost *b, int sDelta)
     if (b->m_hThread != nv_invalid_handle) {
         int er = p->ThreadPriorityGet(b->m_hThread, &b->m_sOld);
 
-        NV_ASSERT(IsSucceeded(er), s_succeeded, 506);
+        NV_ASSERT(IsSucceeded(er), "IsSucceeded(er)", 506);
         er = p->ThreadPrioritySet(b->m_hThread, b->m_sOld + sDelta);
-        NV_ASSERT(IsSucceeded(er), s_succeeded, 509);
+        NV_ASSERT(IsSucceeded(er), "IsSucceeded(er)", 509);
     }
 }
 
@@ -259,7 +255,7 @@ static inline void prio_boost_dtor(CNvThreadPriorityBoost *b)
     if (b->m_hThread != nv_invalid_handle) {
         int er = nv_threading_get()->ThreadPrioritySet(b->m_hThread, b->m_sOld);
 
-        NV_ASSERT(IsSucceeded(er), s_succeeded, 517);
+        NV_ASSERT(IsSucceeded(er), "IsSucceeded(er)", 517);
     }
 }
 

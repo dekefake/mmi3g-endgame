@@ -89,43 +89,11 @@ struct iom_graph {
     int pml_wait;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_stop_mutex[] __asm__("s_0829cae4");
-extern const char msg_not_playing[] __asm__("s_0829e8b8");
-extern const char msg_pml_wait[] __asm__("s_0829e894");
-extern const char msg_play_eq[] __asm__("s_0829eae4");
-extern const char msg_pause_on[] __asm__("s_0829eb5c");
-extern const char msg_pause_off[] __asm__("s_0829eb70");
-extern const char msg_iom_event[] __asm__("s_0829e4dc");
-extern const char msg_button_failed[] __asm__("s_0829eb88");
-extern const char str_next[] __asm__("s_0829e8f0");
-extern const char str_prev[] __asm__("s_0829e900");
-extern const char str_top[] __asm__("s_0829e910");
-extern const char str_cursor_left[] __asm__("s_0829e920");
-extern const char str_cursor_right[] __asm__("s_0829e938");
-extern const char str_cursor_up[] __asm__("s_0829e950");
-extern const char str_cursor_down[] __asm__("s_0829e964");
-extern const char str_enter[] __asm__("s_0829e97c");
-extern const char str_return[] __asm__("s_0829e98c");
-extern const char str_group[] __asm__("s_0829e9a0");
-extern const char str_menu_title[] __asm__("s_0829e9b0");
-extern const char str_menu_root[] __asm__("s_0829e9c8");
-extern const char str_menu_subtitle[] __asm__("s_0829e9dc");
-extern const char str_menu_audio[] __asm__("s_0829e9f4");
-extern const char str_menu_angle[] __asm__("s_0829ea0c");
-extern const char str_menu_pit[] __asm__("s_0829ea24");
-extern const char str_repeat_off[] __asm__("s_0829ea38");
-extern const char str_chapter[] __asm__("s_0829ea50");
-extern const char str_repeate_title[] __asm__("s_0829ea64");
-extern const char str_repeat_disk[] __asm__("s_0829ea7c");
-extern const char str_repeat_ab_off[] __asm__("s_0829ea94");
-extern const char str_repeat_ab_point_a[] __asm__("s_0829eaac");
-extern const char str_repeat_ab_point_b[] __asm__("s_0829eac8");
-extern const char str_resume[] __asm__("s_0829eb08");
-extern const char str_frame_advance[] __asm__("s_0829eb1c");
-extern const char str_frame_reverse[] __asm__("s_0829eb34");
-extern const char str_pause[] __asm__("s_0829eb4c");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
+extern const char msg_pml_wait[] __asm__("discplayer_command_pml_wait");
+extern const char msg_iom_event[] __asm__("discplayer_shutdown_iom_event");
 
 extern "C" {
 namespace std {
@@ -161,7 +129,7 @@ int dp_button(struct iom_graph *gr, unsigned button)
     dp_mutex_lock(gr->stop_mutex, msg_stop_mutex, src_file, 2103);
     if (nvptr_null(&gr->player) || gr->play_state <= 1) {
         ev.code = 0x20002;
-        graph_error(gr->err_handle, &ev, msg_not_playing);
+        graph_error(gr->err_handle, &ev, "DVD must be in play state to receive control commands.");
         dp_mutex_unlock(gr->stop_mutex, msg_stop_mutex);
         return -1;
     }
@@ -176,118 +144,118 @@ int dp_button(struct iom_graph *gr, unsigned button)
     nv_sync sync;
     switch (button) {
     case 0:
-        TRACE(fmt_line, str_next);
+        TRACE(fmt_line, "MM_BUTTON_NEXT");
         hr = sync.wait(n->next(&sync));
         break;
     case 1:
-        TRACE(fmt_line, str_prev);
+        TRACE(fmt_line, "MM_BUTTON_PREV");
         hr = sync.wait(n->prev(&sync));
         break;
     case 2:
-        TRACE(fmt_line, str_top);
+        TRACE(fmt_line, "MM_BUTTON_TOP");
         hr = sync.wait(n->top(&sync));
         break;
     case 3:
-        TRACE(fmt_line, str_cursor_left);
+        TRACE(fmt_line, "MM_BUTTON_CURSOR_LEFT");
         hr = sync.wait(n->cursor_left(&sync));
         break;
     case 4:
-        TRACE(fmt_line, str_cursor_right);
+        TRACE(fmt_line, "MM_BUTTON_CURSOR_RIGHT");
         hr = sync.wait(n->cursor_right(&sync));
         break;
     case 5:
-        TRACE(fmt_line, str_cursor_up);
+        TRACE(fmt_line, "MM_BUTTON_CURSOR_UP");
         hr = sync.wait(n->cursor_up(&sync));
         break;
     case 6:
-        TRACE(fmt_line, str_cursor_down);
+        TRACE(fmt_line, "MM_BUTTON_CURSOR_DOWN");
         hr = sync.wait(n->cursor_down(&sync));
         break;
     case 7:
-        TRACE(fmt_line, str_enter);
+        TRACE(fmt_line, "MM_BUTTON_ENTER");
         hr = sync.wait(n->enter(&sync));
         break;
     case 8:
-        TRACE(fmt_line, str_return);
+        TRACE(fmt_line, "MM_BUTTON_RETURN");
         hr = sync.wait(n->resume(&sync));
         break;
     case 9:
-        TRACE(fmt_line, str_group);
+        TRACE(fmt_line, "MM_BUTTON_GROUP");
         break;
     case 10:
-        TRACE(fmt_line, str_menu_title);
+        TRACE(fmt_line, "MM_BUTTON_MENU_TITLE");
         sync.wait(n->set_speed(0x10000, &sync));
         hr = sync.wait(n->menu(2, &sync));
         break;
     case 11:
-        TRACE(fmt_line, str_menu_root);
+        TRACE(fmt_line, "MM_BUTTON_MENU_ROOT");
         sync.wait(n->set_speed(0x10000, &sync));
         hr = sync.wait(n->menu(3, &sync));
         break;
     case 14:
-        TRACE(fmt_line, str_menu_subtitle);
+        TRACE(fmt_line, "MM_BUTTON_MENU_SUBTITLE");
         sync.wait(n->set_speed(0x10000, &sync));
         hr = sync.wait(n->menu(4, &sync));
         break;
     case 12:
-        TRACE(fmt_line, str_menu_audio);
+        TRACE(fmt_line, "MM_BUTTON_MENU_AUDIO");
         sync.wait(n->set_speed(0x10000, &sync));
         hr = sync.wait(n->menu(5, &sync));
         break;
     case 13:
-        TRACE(fmt_line, str_menu_angle);
+        TRACE(fmt_line, "MM_BUTTON_MENU_ANGLE");
         sync.wait(n->set_speed(0x10000, &sync));
         hr = sync.wait(n->menu(6, &sync));
         break;
     case 15:
-        TRACE(fmt_line, str_menu_pit);
+        TRACE(fmt_line, "MM_BUTTON_MENU_PIT");
         sync.wait(n->set_speed(0x10000, &sync));
         hr = sync.wait(n->menu(7, &sync));
         break;
     case 19:
-        TRACE(fmt_line, str_repeat_off);
+        TRACE(fmt_line, "MM_BUTTON_REPEAT_OFF");
         break;
     case 20:
-        TRACE(fmt_line, str_chapter);
+        TRACE(fmt_line, "MM_BUTTON_CHAPTER");
         break;
     case 21:
-        TRACE(fmt_line, str_repeate_title);
+        TRACE(fmt_line, "MM_BUTTON_REPEATE_TITLE");
         break;
     case 22:
-        TRACE(fmt_line, str_repeat_disk);
+        TRACE(fmt_line, "MM_BUTTON_REPEAT_DISK");
         break;
     case 16:
-        TRACE(fmt_line, str_repeat_ab_off);
+        TRACE(fmt_line, "MM_BUTTON_REPEAT_AB_OFF");
         break;
     case 17:
-        TRACE(fmt_line, str_repeat_ab_point_a);
+        TRACE(fmt_line, "MM_BUTTON_REPEAT_AB_POINT_A");
         break;
     case 18:
-        TRACE(fmt_line, str_repeat_ab_point_b);
+        TRACE(fmt_line, "MM_BUTTON_REPEAT_AB_POINT_B");
         break;
     case 27:
-        TRACE0(msg_play_eq);
+        TRACE0("%.8s  (( %d )) MM_BUTTON_PLAY == ");
     case 23:
-        TRACE(fmt_line, str_resume);
+        TRACE(fmt_line, "MM_BUTTON_RESUME");
         hr = sync.wait(n->resume(&sync));
         break;
     case 24:
-        TRACE(fmt_line, str_frame_advance);
+        TRACE(fmt_line, "MM_BUTTON_FRAME_ADVANCE");
         hr = sync.wait(n->frame_advance(&sync));
         break;
     case 25:
-        TRACE(fmt_line, str_frame_reverse);
+        TRACE(fmt_line, "MM_BUTTON_FRAME_REVERSE");
         hr = sync.wait(n->frame_reverse(&sync));
         break;
     case 26:
-        TRACE(fmt_line, str_pause);
+        TRACE(fmt_line, "MM_BUTTON_PAUSE");
         if (gr->play_state == 4) {
-            TRACE(fmt_line, msg_pause_on);
+            TRACE(fmt_line, "Pause: ON -- Paused");
             hr = sync.wait(n->pause_on(&sync));
             TRACE(fmt_line, msg_iom_event);
             nv_emit(gr->owner, 4, 0, 0);
         } else if (gr->play_state == 2) {
-            TRACE(fmt_line, msg_pause_off);
+            TRACE(fmt_line, "Pause: OFF -- Playing");
             hr = sync.wait(n->pause_off(&sync));
             gr->play_state = 4;
             TRACE(fmt_line, msg_iom_event);
@@ -297,7 +265,7 @@ int dp_button(struct iom_graph *gr, unsigned button)
     }
     if (nv_failed(hr)) {
         ev.code = dp_map_error(hr);
-        graph_error(gr->err_handle, &ev, msg_button_failed, nv_strerror(hr));
+        graph_error(gr->err_handle, &ev, "Button command failed: %s", nv_strerror(hr));
         r = -1;
     }
     dp_mutex_unlock(gr->stop_mutex, msg_stop_mutex);

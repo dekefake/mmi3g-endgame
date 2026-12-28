@@ -35,20 +35,14 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_change[] __asm__("s_082b5c98");
-extern const char s_version[] __asm__("s_082b5cac");
-extern const char s_date[] __asm__("s_082b5cb4");
-extern const char s_time[] __asm__("s_082b5cc0");
-extern const char s_build[] __asm__("s_082b5ccc");
-extern const char s_build_fmt[] __asm__("s_082b5cd4");
-extern const char s_ntsc[] __asm__("s_082b5d0c");
-extern const char s_external[] __asm__("s_082b5d18");
-extern const char s_internal[] __asm__("s_082b5d24");
-extern const char s_standard_fmt[] __asm__("s_082b5d30");
-extern const char s_no_health[] __asm__("s_082b5d64");
+extern const char s_change[] __asm__("nv_spy_version_change");
+extern const char s_version[] __asm__("nv_spy_version_version");
+extern const char s_date[] __asm__("nv_spy_version_date");
+extern const char s_time[] __asm__("nv_spy_version_time");
+extern const char s_build[] __asm__("nv_spy_version_build");
+extern const char s_build_fmt[] __asm__("nv_spy_version_build_fmt");
 
 #define S_SPACE ((const char *)0x082b5c94)
-#define S_PAL ((const char *)0x082b5d14)
 
 struct NvVideoStd {
     int std;
@@ -158,7 +152,7 @@ bool nv_spy_get_standard(NvSpyHandler *s)
     s->std.valid = 0;
     if (v.std != -1) {
         s->std.valid = 1;
-        sprintf(s->std.text, s_standard_fmt, !v.std ? s_ntsc : S_PAL, !v.src ? s_external : s_internal, v.w, v.h);
+        sprintf(s->std.text, "Standard : %s, Source = %s, Width = %d, Height = %d", !v.std ? "NTSC" : "PAL", !v.src ? "External" : "Internal", v.w, v.h);
     }
     s->std.err = 0;
     return true;
@@ -178,7 +172,7 @@ bool nv_spy_check_health(NvSpyHandler *s)
     INvHealth *h = nv_health_get();
     s->ver.err = 0x8000000a;
     if (!h)
-        nv_trace_print(nv_trace_get(), 1, s_no_health);
+        nv_trace_print(nv_trace_get(), 1, "*** Unable to get Health Monitoring, system may be running out of memory\n");
     else
         s->ver.err = h->vt->Check(h);
     return true;

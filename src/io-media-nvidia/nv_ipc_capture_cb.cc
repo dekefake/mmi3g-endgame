@@ -35,8 +35,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_bad_index[] __asm__("s_082b1b58");
-extern const char s_bad_msg[] __asm__("s_082b1b90");
 
 struct NvObj;
 struct NvObjVt {
@@ -134,7 +132,7 @@ int NvIpcCap:: WaitBuffer(unsigned idx)
         nv_buf_wait(&bufs.buf[idx]);
         return 0;
     }
-    nv_trace_print(nv_trace_get(), 1, s_bad_index);
+    nv_trace_print(nv_trace_get(), 1, "*** Invalid index, it exceeds max number of buffers\n");
     return 0x8000000a;
 }
 
@@ -187,6 +185,6 @@ int ipc_cb(int id, void *in, int len, int *res, int rlen, NvIpcCap *self)
             n->obj->vt->notify(n->obj, n->id, 0);
         return r;
     }
-    nv_trace_print(nv_trace_get(), 1, s_bad_msg);
+    nv_trace_print(nv_trace_get(), 1, "OnServerCallback: Invalid Message\n");
     return 0;
 }

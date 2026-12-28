@@ -4,7 +4,6 @@ extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" int devctl(int fd, int cmd, void *p, unsigned int n, int *info);
 extern "C" int pthread_mutex_lock(void *m);
 extern "C" int pthread_mutex_unlock(void *m);
-extern const char s_free[] __asm__("s_082b4a8c");
 
 struct nvdsp_map {
     char *start;
@@ -90,7 +89,7 @@ int nvdsp_call_free(unsigned int cmd, void *p)
 
     int fd = nvdsp_rm_fd;
     int err = 0;
-    unsigned int n = nvdsp_extra_param_size(s_free, cmd, nvdsp_free_params, &extra);
+    unsigned int n = nvdsp_extra_param_size("FREE", cmd, nvdsp_free_params, &extra);
     nvdsp_free_arg *a = (nvdsp_free_arg *)p;
     if (n > sizeof q.data)
         return 5;

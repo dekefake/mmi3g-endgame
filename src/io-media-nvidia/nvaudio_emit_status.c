@@ -25,13 +25,8 @@ struct status {
     char pad[8];
 };
 
-extern const char msg_gr_event_mutex[] __asm__("s_08298474");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_emitting_iom_ev_status_with_playstat[] __asm__("s_08298488");
-extern const char PAUSED[] __asm__("s_082984d0");
-extern const char IDLE[] __asm__("s_082984d8");
-extern const char PLAYING[] __asm__("s_082984e0");
-extern const char STOPPED[] __asm__("s_082984e8");
+const char nvaudio_emit_status_gr_event_mutex[] = "&gr->event_mutex";
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
 
 long time(long *t);
 char *ctime(const long *t);
@@ -50,13 +45,13 @@ void nvaudio_emit_status(struct graph *g)
     ev.track = g->track;
     ev.speed = g->speed;
     ev.state = g->state;
-    mutex_lock_dbg(g->event_mutex, msg_gr_event_mutex, src_file, 474);
+    mutex_lock_dbg(g->event_mutex, nvaudio_emit_status_gr_event_mutex, src_file, 474);
     if (DBG->verbose > 0)
-        printf(msg_emitting_iom_ev_status_with_playstat, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(),
-               g->state == 1 ? STOPPED : g->state == 4 ? PLAYING : g->state == 2 ? PAUSED : IDLE,
+        printf("%.8s  (( %d )) Emitting IOM_EV_STATUS with playstate = %s, speed = %d\n", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(),
+               g->state == 1 ? "STOPPED" : g->state == 4 ? "PLAYING" : g->state == 2 ? "PAUSED" : "IDLE",
                g->speed);
     else
         DBG->verbose = DBG->verbose;
     iom_emit_event(g->owner, 4, &ev, sizeof ev);
-    mutex_unlock_dbg(g->event_mutex, msg_gr_event_mutex);
+    mutex_unlock_dbg(g->event_mutex, nvaudio_emit_status_gr_event_mutex);
 }

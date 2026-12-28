@@ -5,7 +5,7 @@ extern "C" int devctl(int fd, int cmd, void *data, int n, int *info);
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 extern const char s_no_subcmd[] __asm__("s_082b4aa4");
-extern const char s_getExtraParamSize[] __asm__("s_082b4a78");
+extern const char s_getExtraParamSize[] __asm__("nvdsp_msg_getextraparamsize");
 
 struct nvdsp_msg {
     char data[0x2000];

@@ -13,7 +13,7 @@ template<> inline unsigned short *char_traits<unsigned short>::copy(unsigned sho
 }
 }
 typedef std::basic_string<unsigned short> ustr;
-extern const char s_null[] __asm__("s_082a6e04");
+extern const char ustr_construct_null[] = "attempt to create string with null pointer";
 
 template<> ustr::size_type ustr::_S_empty_rep_storage[4];
 template<> ustr::_Rep *ustr::_Rep::_S_create(size_type n, const std::allocator<unsigned short> &a);
@@ -25,7 +25,7 @@ unsigned short *ustr::_S_construct(ustr::iterator b, ustr::iterator e, const std
     if (b == e && a == std::allocator<unsigned short>())
         return _S_empty_rep()._M_refcopy();
     if (__builtin_expect(b == ustr::iterator(), 0))
-        std::__throw_logic_error(s_null);
+        std::__throw_logic_error(ustr_construct_null);
     size_type dnew = static_cast<size_type>(std::distance(b, e));
     _Rep *r = _Rep::_S_create(dnew, a);
     try {

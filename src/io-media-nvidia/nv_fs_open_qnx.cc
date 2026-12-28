@@ -66,12 +66,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_qt[] __asm__("s_082b69e8");
-extern const char s_qusing[] __asm__("s_082b69ec");
-extern const char s_qopen_err[] __asm__("s_082b6a04");
-extern const char s_lusing[] __asm__("s_082b6a44");
-extern const char s_lopen_err[] __asm__("s_082b6a60");
-extern const char s_qb[] __asm__("s_082b6a9c");
 
 extern "C" {
 int open(const char *path, int oflag, ...);
@@ -110,10 +104,10 @@ int nv_fs_open_qnx(NvFs *fs, const char *path, int access, int mode, INvFile::IH
     }
     switch (__builtin_expect(access, 1)) {
     case 0:
-        strcat(m, s_qb);
+        strcat(m, "b");
         break;
     case 1:
-        strcat(m, s_qt);
+        strcat(m, "t");
         break;
     default:
         return 0x8000000a;
@@ -125,10 +119,10 @@ int nv_fs_open_qnx(NvFs *fs, const char *path, int access, int mode, INvFile::IH
         int fd = open(path, 0);
         if (fd == -1) {
             const int &err = int(*__get_errno_ptr());
-            nv_trace_print(nv_trace_get(), 1, s_qopen_err, path, err, strerror(err));
+            nv_trace_print(nv_trace_get(), 1, "*** Error opening file (%s, O_RDONLY), errno = %d, error = %s\n", path, err, strerror(err));
             return 0x8000000a;
         }
-        nv_trace_nop(nv_trace_get(), 3, s_qusing);
+        nv_trace_nop(nv_trace_get(), 3, "Using CNvFileHandleQnx\n");
         ih = new (std::nothrow) CNvFileHandleQnx(path, fd);
         *out = ih;
         if (!ih) {
@@ -139,10 +133,10 @@ int nv_fs_open_qnx(NvFs *fs, const char *path, int access, int mode, INvFile::IH
         FILE *fp = fopen(path, m);
         if (!fp) {
             const int &err = int(*__get_errno_ptr());
-            nv_trace_print(nv_trace_get(), 1, s_lopen_err, path, m, err, strerror(err));
+            nv_trace_print(nv_trace_get(), 1, "*** Error opening file (%s, %s), errno = %d, error = %s\n", path, m, err, strerror(err));
             return 0x8000000a;
         }
-        nv_trace_nop(nv_trace_get(), 3, s_lusing);
+        nv_trace_nop(nv_trace_get(), 3, "Using CNvFileHandleLinux\n");
         ih = new (std::nothrow) CNvFileHandleLinux(path, fp, mode != 0);
         *out = ih;
         if (!ih) {

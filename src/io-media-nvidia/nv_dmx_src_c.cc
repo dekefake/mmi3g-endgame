@@ -3,7 +3,6 @@
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 }
-extern const char s_assert[] __asm__("s_082b01f4");
 extern const char s_m_pt[] __asm__("s_082b0238");
 extern const char s_nvptr_h[] __asm__("s_082b0240");
 #define NV_STDERR ((void *)0x08380678)
@@ -27,7 +26,7 @@ template <class T> struct NvPtr {
     T *m_pT;
     T *operator->()
     {
-        (m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(NV_STDERR, "%s:%d: NV_ASSERT failed: %s\n", s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
         return m_pT;
     }
     void release()

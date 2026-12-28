@@ -58,7 +58,6 @@ int mp4_calc_full_size(Mp4Atom *self) __asm__("FUN_08137520");
     *buffer++ = self->m & 0xff; \
     self->bytes_written += 2;
 
-extern const char s_082bc0a4[] __asm__("s_082bc0a4");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(Mp4Atom *self) __asm__("FUN_081365c0");
@@ -82,7 +81,7 @@ int mp4_create_vmhd_atom(Mp4Vmhd **out)
     if (err)
         goto bail;
     self->type = 0x766d6864;
-    self->name = s_082bc0a4;
+    self->name = "video media header";
     self->create_from = mp4_vmhd_read;
     self->destroy = mp4_vmhd_destroy;
     self->calc_size = mp4_vmhd_calc_size;

@@ -5,12 +5,8 @@
 #include <stdio.h>
 #include <pthread.h>
 
-extern const char nv_assert_init[] __asm__("s_082b5318");
-extern const char nv_assert_destroy[] __asm__("s_082b5398");
-extern const char nv_assert_fmt[] __asm__("s_082b534c");
-extern const char nv_assert_file[] __asm__("s_082b536c");
 
-#define NV_ASSERT(c, s, l) ((c) || (fprintf(stderr, nv_assert_fmt, nv_assert_file, l, s) && --*(volatile int *)0))
+#define NV_ASSERT(c, s, l) ((c) || (fprintf(stderr, "%s:%d: NV_ASSERT failed: %s\n", "platform/NvThreading/Qnx/NvThreadingQnx.cpp", l, s) && --*(volatile int *)0))
 
 struct NvThreadInfo;
 
@@ -85,10 +81,10 @@ CNvThreadingQnx::CNvThreadingQnx()
 {
     seed = nv_get_ms();
     srand(seed);
-    NV_ASSERT(pthread_mutex_init(&mutex, 0) == 0, nv_assert_init, 49);
+    NV_ASSERT(pthread_mutex_init(&mutex, 0) == 0, "pthread_mutex_init(&m_mutexThreadMap, NULL) == 0", 49);
 }
 
 CNvThreadingQnx::~CNvThreadingQnx()
 {
-    NV_ASSERT(pthread_mutex_destroy(&mutex) == 0, nv_assert_destroy, 54);
+    NV_ASSERT(pthread_mutex_destroy(&mutex) == 0, "pthread_mutex_destroy(&m_mutexThreadMap) == 0", 54);
 }

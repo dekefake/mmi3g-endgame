@@ -1,6 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
 /* asmtree-syms: _Znwj=0x08045c60 _ZdlPv=0x08045420 _ZdaPv=0x08045984 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char s_cnvh264dec[] __asm__("s_082b2a7c");
 
 struct CNvThread {
     CNvThread(const char *name, int prio, int stack);
@@ -138,7 +137,7 @@ INvH264dec *nv_h264dec_new()
     return new CNvH264dec;
 }
 
-CNvH264dec::CNvH264dec() : CNvThread(s_cnvh264dec, 0, 0), owner(0), dec(0), event(0, 0), msgq(5)
+CNvH264dec::CNvH264dec() : CNvThread("CNvH264dec", 0, 0), owner(0), dec(0), event(0, 0), msgq(5)
 {
     flushing = 0;
     freeq = new hc_Queue<char *>(this, 4);

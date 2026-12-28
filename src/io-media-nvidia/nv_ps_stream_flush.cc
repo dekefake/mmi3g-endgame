@@ -19,7 +19,6 @@ void *_Znaj(unsigned int n);
 void nv_ps_trace_tcf(void) __asm__("FUN_08128520");
 void nv_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 
-extern const char s_flush[] __asm__("s_082b2520");
 
 static inline struct nv_trace *nv_trace_get(void)
 {
@@ -112,7 +111,7 @@ struct NvMpegPsStreamParser {
 
 int NvMpegPsStreamParser::Flush()
 {
-    nv_trace_nop(nv_trace_get(), 4, s_flush);
+    nv_trace_nop(nv_trace_get(), 4, "NvMpegPsStreamParser: -- flush -- \n");
     x0ec = 0;
     remain = 0;
     x76 = 0;

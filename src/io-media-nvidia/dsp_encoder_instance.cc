@@ -35,7 +35,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_recv_failed[] __asm__("s_082bc36c");
 
 int dsp_codec_recv(int w, int c, void *buf, unsigned int *len, unsigned int *ts) __asm__("FUN_08146700");
 
@@ -69,7 +68,7 @@ int CNvDspEncoderInstance::Recv(void *buf, unsigned int *len, unsigned long long
         return 0x8000000a;
     unsigned int t;
     if (__builtin_expect(dsp_codec_recv(x16, x20, buf, len, &t), 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_recv_failed);
+        nv_trace_print(nv_trace_get(), 1, "*** Unable to get data from DSP!\n");
         return 0x8000000a;
     }
     *ts = t;
@@ -92,14 +91,14 @@ struct DspEncoderRaw {
     const void *vptr;
 };
 
-extern const char dsp_encoder_vtbl[] __asm__("d_082bc38e");
+extern const char dsp_encoder_vtbl[] __asm__("_ZTV21CNvDspEncoderInstance");
 extern "C" void _ZdlPv(void *p);
 void dsp_codec_dtor(DspEncoderRaw *p) __asm__("FUN_08143e00");
 
 void dsp_encoder_dtor(DspEncoderRaw *p) __asm__("FUN_08225f00");
 void dsp_encoder_dtor(DspEncoderRaw *p)
 {
-    p->vptr = dsp_encoder_vtbl + 10;
+    p->vptr = dsp_encoder_vtbl + 8;
     dsp_codec_dtor(p);
     __asm__ volatile("");
 }
@@ -107,7 +106,7 @@ void dsp_encoder_dtor(DspEncoderRaw *p)
 void dsp_encoder_delete(DspEncoderRaw *p) __asm__("FUN_08225f20");
 void dsp_encoder_delete(DspEncoderRaw *p)
 {
-    p->vptr = dsp_encoder_vtbl + 10;
+    p->vptr = dsp_encoder_vtbl + 8;
     dsp_codec_dtor(p);
     _ZdlPv(p);
 }

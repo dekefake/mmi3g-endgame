@@ -112,20 +112,10 @@ struct nv_track {
     struct track_info a;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_ptm_mutex[] __asm__("s_082985e8");
-extern const char msg_file_mutex[] __asm__("s_08298f58");
-extern const char msg_speed[] __asm__("s_0829ae94");
-extern const char msg_speed_apply[] __asm__("s_0829aec4");
-extern const char msg_speed_video[] __asm__("s_0829aed8");
-extern const char msg_speed_audio[] __asm__("s_0829aef8");
-extern const char msg_speed_seek[] __asm__("s_0829af18");
-extern const char msg_speed_seek_failed[] __asm__("s_0829af34");
-extern const char msg_speed_cdda[] __asm__("s_0829af68");
-extern const char msg_speed_same[] __asm__("s_0829af80");
-extern const char msg_speed_set[] __asm__("s_0829afb4");
-extern const char msg_speed_end[] __asm__("s_0829afe4");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern const char msg_ptm_mutex[] __asm__("a2dp_status_thread_gr_stop_mutex");
+extern const char msg_file_mutex[] __asm__("nvaudio_on_ptm_gr_gr_mutex");
 
 extern "C" {
 long time(long *t);
@@ -155,7 +145,7 @@ int nv_track_set_speed(struct nv_track *t, int speed, int apply)
     long long st;
 
     memset(&ev, 0, 16);
-    TRACE(0, msg_speed, speed);
+    TRACE(0, "%.8s  (( %d )) nVAudio_set_play_speed to %d\n", speed);
     nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, 2930);
     nv_lock(t->file_mutex, msg_file_mutex, src_file, 2931);
     if (t->count > 1 && t->pos.speed != speed) {
@@ -163,26 +153,26 @@ int nv_track_set_speed(struct nv_track *t, int speed, int apply)
         nv_unlock(t->file_mutex, msg_file_mutex);
         if (t->mm) {
             nv_set_speed(t->mm, speed);
-            TRACE(0, fmt_s, msg_speed_apply);
+            TRACE(0, fmt_s, "mmgraph_apply_speed");
             if (apply && t->graph->audio == 0)
                 ret = nv_track_open(t, 0);
         } else if (t->graph->video) {
-            TRACE(0, fmt_s, msg_speed_video);
+            TRACE(0, fmt_s, "m_spNvmFileVideo->SetSpeed();");
             hr = t->graph->video->set_speed(speed / 1000.0);
             if (st)
                 hr = t->graph->video->set_position(st);
         } else if (t->graph->audio) {
-            TRACE(0, fmt_s, msg_speed_audio);
+            TRACE(0, fmt_s, "m_spNvmFileAudio->SetSpeed()");
             hr = t->graph->audio->set_speed(speed / 1000.0);
             if (st) {
-                TRACE(0, fmt_s, msg_speed_seek);
+                TRACE(0, fmt_s, "seeking after speed change");
                 hr = t->graph->audio->set_position(st);
                 if (nv_failed(hr)) {
-                    TRACE(0, msg_speed_seek_failed, hr, nv_error_string(hr));
+                    TRACE(0, "%.8s  (( %d )) seek in setspeed failed   %X, %s\n", hr, nv_error_string(hr));
                 }
             }
         } else if (t->graph->cdda) {
-            TRACE(0, fmt_s, msg_speed_cdda);
+            TRACE(0, fmt_s, "m_spCdda->SetSpeed()");
             t->graph->cdda->set_speed(0.0f);
             if (speed)
                 hr = t->graph->cdda->set_speed(speed / 1000.0);
@@ -216,11 +206,11 @@ int nv_track_set_speed(struct nv_track *t, int speed, int apply)
         t->a.flags &= ~2;
     } else {
         t->pos.speed = speed;
-        TRACE(0, fmt_s, msg_speed_same);
+        TRACE(0, fmt_s, "gr->play_state less than PAUSED or speed matches");
     }
     nv_unlock(t->file_mutex, msg_file_mutex);
     nv_unlock(t->ptm_mutex, msg_ptm_mutex);
-    TRACE(0, msg_speed_set, speed, t->pos.len);
-    TRACE(0, fmt_s, msg_speed_end);
+    TRACE(0, "%.8s  (( %d )) Playspeed set to %d at PTM %lld\n", speed, t->pos.len);
+    TRACE(0, fmt_s, "/nVAudio_set_play_speed");
     return ret;
 }

@@ -20,11 +20,7 @@ struct a2dp {
     void *filter;
 };
 
-extern const char fmt_trace[] __asm__("s_0829819c");
-extern const char msg_nvaudio_send_command[] __asm__("s_0829affc");
-extern const char MM_WMS_NEXT[] __asm__("s_0829b014");
-extern const char MM_WMS_PREV[] __asm__("s_0829b020");
-extern const char msg_end_nvaudio_send_command[] __asm__("s_0829b02c");
+extern const char fmt_trace[] __asm__("nvaudio_id3_fmt_s");
 
 long time(long *t);
 char *ctime(const long *t);
@@ -36,7 +32,7 @@ int nVAudio_send_command(struct a2dp *c, int cmd) __asm__("FUN_080604bc");
 
 int nVAudio_send_command(struct a2dp *c, int cmd)
 {
-    TRACE(fmt_trace, msg_nvaudio_send_command);
+    TRACE(fmt_trace, "nVAudio_send_command");
     if (c->filter) {
         const char *res = 0;
 
@@ -44,16 +40,16 @@ int nVAudio_send_command(struct a2dp *c, int cmd)
         default:
             return 0x30;
         case 0:
-            res = MM_WMS_NEXT;
+            res = "MM_WMS_NEXT";
             break;
         case 1:
-            res = MM_WMS_PREV;
+            res = "MM_WMS_PREV";
             break;
         }
         if (res)
             MmSetResourceValue(c->filter, res, 0);
     }
-    TRACE(fmt_trace, msg_end_nvaudio_send_command);
+    TRACE(fmt_trace, "/nVAudio_send_command");
     return 0;
 }
 

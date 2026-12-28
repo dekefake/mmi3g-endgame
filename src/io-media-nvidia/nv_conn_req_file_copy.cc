@@ -91,9 +91,7 @@ struct CNvNetDirectoryFileCopyResponse : CNvNetDirectoryGenericResponse {
 };
 
 #define NV_STDERR ((FILE *)0x08380678)
-extern const char nd_assert[] __asm__("s_082bee38");
-extern const char nd_nvptr_h[] __asm__("s_082bef00");
-extern const char nd_not_m_pt[] __asm__("s_082beef8");
+extern const char nd_assert[] __asm__("nv_netdir_ctor_nv_rc_fmt");
 
 template <class T> struct NvPtr {
     T *m_pT;
@@ -108,7 +106,7 @@ template <class T> struct NvPtr {
     operator T *() { return m_pT; }
     T **operator&()
     {
-        (!m_pT) || (fprintf(NV_STDERR, nd_assert, nd_nvptr_h, 0x6a, nd_not_m_pt) && --*(volatile int *)0);
+        (!m_pT) || (fprintf(NV_STDERR, nd_assert, "common/include/NvPtr.h", 0x6a, "!m_pT") && --*(volatile int *)0);
         return &m_pT;
     }
 };

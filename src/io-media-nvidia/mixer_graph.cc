@@ -63,14 +63,14 @@ struct nv_engine {
 
 struct nv_trace;
 
-extern const char fmt_s[] __asm__("s_08296e94");
-extern const char src_file[] __asm__("s_08296ed4");
+extern const char fmt_s[] __asm__("mixer_dsp_gate_fmt_s");
+extern const char src_file[] __asm__("mixer_dsp_gate_src_file");
 extern const char msg_init_in[] __asm__("s_08297774");
 extern const char msg_built[] __asm__("s_08297784");
 extern const char build_date[] __asm__("s_082977b4");
 extern const char build_time[] __asm__("s_082977c0");
 extern const char build_tree[] __asm__("s_082977cc");
-extern const char key_verbose[] __asm__("s_08297370");
+extern const char key_verbose[] __asm__("mixer_set_resource_verbose");
 extern const char msg_verbose[] __asm__("s_082977dc");
 extern const char msg_routes_init[] __asm__("s_082977f8");
 extern const char msg_engine_init[] __asm__("s_08297804");
@@ -89,14 +89,14 @@ extern const char msg_destroy_end[] __asm__("s_0829793c");
 extern const char msg_set_device[] __asm__("s_08297954");
 extern const char msg_set_device_busy[] __asm__("s_08297964");
 extern const char msg_dev_copied[] __asm__("s_08297994");
-extern const char str_output[] __asm__("s_08297028");
+extern const char str_output[] __asm__("mixer_graph_output");
 extern const char msg_output_added[] __asm__("s_082979d4");
 extern const char str_sbc[] __asm__("d_082979f4");
 extern const char msg_route[] __asm__("s_082979f8");
 extern const char msg_set_device_end[] __asm__("s_08297a20");
 extern const char msg_set_device_failed[] __asm__("s_08297a30");
 extern const char msg_set_device_cleanup[] __asm__("s_08297a48");
-extern const char s_nvidia_mutex[] __asm__("s_0829728c");
+extern const char s_nvidia_mutex[] __asm__("maudio_encoder_nvidia_mutex");
 extern char nvidia_mutex[] __asm__("d_082c41ec");
 
 extern const char msg_mixer_set_device[] __asm__("s_08297a60");

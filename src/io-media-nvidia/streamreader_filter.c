@@ -88,11 +88,6 @@ void *FUN_08095b00(void *aoi, const char *name, int ver, int x) __asm__("FUN_080
 void FUN_08096040(void *p) __asm__("FUN_08096040");
 
 extern int sr_count __asm__("d_082c4a18");
-extern const char s_reader[] __asm__("s_082a39cc");
-extern const char s_rawout[] __asm__("s_082a39dc");
-extern const char s_seektime[] __asm__("s_082a39e8");
-extern const char s_resacc[] __asm__("s_082a3a00");
-extern const char s_streamer[] __asm__("s_082a3a14");
 
 int FUN_0808e0e0(struct sr_filter *h);
 
@@ -130,7 +125,7 @@ struct sr_filter *FUN_0808dfa0(void)
     h = calloc(1, 28);
     if (h == 0)
         return 0;
-    sprintf(buf, s_reader, sr_count++);
+    sprintf(buf, "StreamReader%d", sr_count++);
     h->name = strdup(buf);
     if (h->name == 0)
         goto fail;
@@ -138,7 +133,7 @@ struct sr_filter *FUN_0808dfa0(void)
     h->ch = calloc(1, sizeof(struct sr_chan));
     if (h->ch == 0)
         goto fail;
-    if ((h->ch->name = strdup(s_rawout)) == 0)
+    if ((h->ch->name = strdup("RawDataOut")) == 0)
         goto fail;
     if ((h->ch->ext = calloc(1, sizeof(struct sr_ext))) == 0)
         goto fail;
@@ -183,8 +178,8 @@ int FUN_0808e180(struct sr_filter *h, struct sr_stream *st)
     if (ch->flags & 1)
         return 0xfad;
     ch->ext->stream = st;
-    ch->ext->seektime = AoGetInterface(st->aoi, s_seektime, 100, 0);
-    ch->ext->resacc = FUN_08095b00(st->aoi, s_resacc, 100, 0);
+    ch->ext->seektime = AoGetInterface(st->aoi, "MediaStreamerSeekTime", 100, 0);
+    ch->ext->resacc = FUN_08095b00(st->aoi, "AOResourceAccess", 100, 0);
     if (st->ops->size(st->handle) > 0)
         ch->ext->size = st->ops->size(st->handle);
     return 0;
@@ -206,7 +201,7 @@ struct sr_chan *FUN_0808e260(struct sr_filter *h, int *flag)
     *flag = 1;
     ch = h->ch;
     if (ch->ext->streamer == 0) {
-        if ((ch->ext->streamer = FUN_08095b00(ch->ext->stream->aoi, s_streamer, 100, 0))) {
+        if ((ch->ext->streamer = FUN_08095b00(ch->ext->stream->aoi, "MediaStreamer", 100, 0))) {
             ch->ext->streamer->fn(ch->ext->stream->handle, &ch->info);
             if (ch->info.f0 == 0)
                 ch->flags = 4;

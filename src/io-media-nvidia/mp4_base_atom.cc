@@ -22,7 +22,6 @@ struct Mp4Atom {
     void (*destroy)(Mp4Atom *a);
 };
 
-extern const char s_base[] __asm__("s_082b3054");
 
 extern Mp4Atom *base_class __asm__("d_08381fcc");
 extern Mp4Atom base_atom __asm__("d_08381fd4");
@@ -41,7 +40,7 @@ int mp4_create_base_atom(Mp4Atom *self)
     if (base_class == 0) {
         base_class = &base_atom;
 
-        base_class->name = (char *)s_base;
+        base_class->name = (char *)"base";
         base_class->create = mp4_base_read;
         base_class->get_name = mp4_base_get_name;
         base_class->destroy = mp4_base_destroy;

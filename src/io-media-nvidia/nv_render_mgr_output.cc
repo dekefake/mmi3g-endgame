@@ -32,17 +32,14 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_width[] __asm__("s_082b1498");
-extern const char s_height[] __asm__("s_082b14ac");
-extern const char s_aspect[] __asm__("s_082b14c0");
-extern const char s_refresh[] __asm__("s_082b14dc");
-extern const char s_crt[] __asm__("s_082b14f8");
-extern const char s_direct[] __asm__("s_082b1514");
-extern const char s_edid[] __asm__("s_082b1530");
-extern const char s_path[] __asm__("s_082b1540");
-extern const char s_any[] __asm__("s_082b1544");
-extern const char s_tmds[] __asm__("s_082b1560");
-extern const char s_lvds[] __asm__("s_082b157c");
+extern const char nv_render_mgr_output_width[] = "Output width = %d\n";
+extern const char nv_render_mgr_output_height[] = "Output height = %d\n";
+extern const char nv_render_mgr_output_aspect[] = "Output aspect ratio = %f\n";
+extern const char nv_render_mgr_output_refresh[] = "Output refresh rate = %f\n";
+extern const char nv_render_mgr_output_crt[] = "Output monitor type = crt\n";
+extern const char nv_render_mgr_output_direct[] = "Output direct mode = %d\n";
+extern const char nv_render_mgr_output_edid[] = "EDID size = %d\n";
+extern const char nv_render_mgr_output_path[] = "./";
 
 struct NvSize {
     unsigned long w;
@@ -134,20 +131,20 @@ int CNvmRenderManager::SetOutput(NvOutCfg *c)
         return 0x8000000f;
     if (__builtin_expect(c->refresh == 0.0f, 0))
         return 0x8000000f;
-    nv_trace_printf(nv_trace_get(), 3, s_width, c->width);
-    nv_trace_printf(nv_trace_get(), 3, s_height, c->height);
-    nv_trace_printf(nv_trace_get(), 3, s_aspect, (double)c->aspect);
-    nv_trace_printf(nv_trace_get(), 3, s_refresh, (double)c->refresh);
+    nv_trace_printf(nv_trace_get(), 3, nv_render_mgr_output_width, c->width);
+    nv_trace_printf(nv_trace_get(), 3, nv_render_mgr_output_height, c->height);
+    nv_trace_printf(nv_trace_get(), 3, nv_render_mgr_output_aspect, (double)c->aspect);
+    nv_trace_printf(nv_trace_get(), 3, nv_render_mgr_output_refresh, (double)c->refresh);
     if (c->monitor == 0)
-        nv_trace_printf(nv_trace_get(), 3, s_crt);
+        nv_trace_printf(nv_trace_get(), 3, nv_render_mgr_output_crt);
     else if (c->monitor == 1)
-        nv_trace_printf(nv_trace_get(), 3, s_lvds);
+        nv_trace_printf(nv_trace_get(), 3, "Output monitor type = lvds\n");
     else if (c->monitor == 2)
-        nv_trace_printf(nv_trace_get(), 3, s_tmds);
+        nv_trace_printf(nv_trace_get(), 3, "Output monitor type = tmds\n");
     else if (c->monitor == 3)
-        nv_trace_printf(nv_trace_get(), 3, s_any);
-    nv_trace_printf(nv_trace_get(), 3, s_direct, c->direct);
-    nv_trace_printf(nv_trace_get(), 3, s_edid, c->edid_size);
+        nv_trace_printf(nv_trace_get(), 3, "Output monitor type = any\n");
+    nv_trace_printf(nv_trace_get(), 3, nv_render_mgr_output_direct, c->direct);
+    nv_trace_printf(nv_trace_get(), 3, nv_render_mgr_output_edid, c->edid_size);
     NvRenderIf *o = nv_iface_get1();
     NvOutInfo info;
     volatile NvRect r;
@@ -161,7 +158,7 @@ int CNvmRenderManager::SetOutput(NvOutCfg *c)
     *(volatile long long *)&rp->pos = pos;
     rp->size.w = r.size.w;
     rp->size.h = r.size.h;
-    int cr = o->create(s_path, c->direct ? this : 0, c->direct == 0, rp->size.w, rp->size.h, &info);
+    int cr = o->create(nv_render_mgr_output_path, c->direct ? this : 0, c->direct == 0, rp->size.w, rp->size.h, &info);
     if ((unsigned)cr >> 31)
         return 0x8000000a;
     this->id = info.id;

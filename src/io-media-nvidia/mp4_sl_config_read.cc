@@ -55,7 +55,6 @@ struct gq_SlConfig : gq_Desc {
     void *extensionDescriptors;
 };
 
-extern const char s_082bc1e0[] __asm__("s_082bc1e0");
 
 int gq_sl_read(gq_Desc *s, gq_Stream *is) __asm__("FUN_0821dfa0");
 
@@ -160,7 +159,7 @@ int gq_sl_read(gq_Desc *s, gq_Stream *is)
         if (timestampLength > 1024) {
             BAILWITHERROR(-1000);
         } else {
-            err = is->read_data(is, timestampLength, timestamps, s_082bc1e0);
+            err = is->read_data(is, timestampLength, timestamps, "timestamps+pad");
             if (err)
                 { goto bail; }
             self->bytes_read += timestampLength;

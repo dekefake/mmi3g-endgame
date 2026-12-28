@@ -2,8 +2,8 @@
 /* asmtree-syms: fprintf=0x0804557c */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
-extern const char s_fmt[] __asm__("s_082b5568");
-extern const char s_file[] __asm__("s_082b5588");
+extern const char s_fmt[] __asm__("nv_threading_classes_fmt");
+extern const char s_file[] __asm__("nv_threading_classes_file");
 extern unsigned nv_invalid_handle __asm__("d_082b5314");
 
 #define NV_STDERR ((void *)0x08380678)

@@ -89,7 +89,6 @@ typedef struct gs_D263 {
     err = 0; \
     self->bytes_read += 4
 
-extern const char s_082bc2ec[] __asm__("s_082bc2ec");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -119,7 +118,7 @@ int mp4_create_d263_atom(gs_D263 **out)
         goto bail;
     }
     self->type = 0x64323633;
-    self->name = s_082bc2ec;
+    self->name = "H263 specific atom";
     self->destroy = gs_d263_destroy;
     self->create_from = gs_d263_read;
     self->calc_size = gs_d263_calc_size;

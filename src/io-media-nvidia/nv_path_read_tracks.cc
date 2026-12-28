@@ -26,7 +26,7 @@ extern char nv_trace_guard __asm__("d_0838079c");
 void nv_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_readtoc_failed[] __asm__("s_082a6274");
+extern const char s_readtoc_failed[] __asm__("nv_path_audio_disc_readtoc_failed");
 
 static inline nv_trace *nv_trace_get()
 {

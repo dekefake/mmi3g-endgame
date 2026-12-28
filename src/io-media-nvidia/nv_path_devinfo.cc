@@ -25,7 +25,6 @@ extern char nv_trace_guard __asm__("d_0838079c");
 void nv_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_devinfo_failed[] __asm__("s_082a6234");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -64,7 +63,7 @@ int gu_path::media_present()
         int r = devctl(fd, DCMD_CAM_DEVINFO, &info, sizeof(info), 0);
         close(fd);
         if (r != 0)
-            nv_trace_print(nv_trace_get(), 1, s_devinfo_failed, r);
+            nv_trace_print(nv_trace_get(), 1, "QNX DCMD_CAM_DEVINFO devctl failed %d\n", r);
         if (info.flags & DEV_NO_MEDIA)
             return 0;
         return 1;

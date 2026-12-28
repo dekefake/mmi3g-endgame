@@ -1,13 +1,13 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -nopad */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char nv_rc_expr[] __asm__("s_082ad920");
-extern const char nv_rc_fmt[] __asm__("s_082ad944");
-extern const char nv_rc_file[] __asm__("s_082ad964");
-extern const char media_audio_name[] __asm__("s_082ad984");
+extern const char media_audio_base_ctor_nv_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
+extern const char media_audio_base_ctor_nv_rc_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char media_audio_base_ctor_nv_rc_file[] = "common/include/NvRefCountImpl.h";
+extern const char media_audio_base_ctor_media_audio_name[] = "CMediaAudio";
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 
-#define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, nv_rc_fmt, nv_rc_file, l, s) && --*(volatile int *)0))
+#define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, media_audio_base_ctor_nv_rc_fmt, media_audio_base_ctor_nv_rc_file, l, s) && --*(volatile int *)0))
 
 struct INvRefCount {
     virtual int AddRef() = 0;
@@ -18,7 +18,7 @@ struct INvRefCount {
 struct INvRefCountImpl : virtual INvRefCount {
     unsigned m_ulRefCount;
     INvRefCountImpl() : m_ulRefCount(1) {}
-    ~INvRefCountImpl() { NV_ASSERT(m_ulRefCount == 0, nv_rc_expr, 134); }
+    ~INvRefCountImpl() { NV_ASSERT(m_ulRefCount == 0, media_audio_base_ctor_nv_rc_expr, 134); }
     int AddRef();
     int Release();
 };
@@ -134,7 +134,7 @@ __asm__(".global FUN_080ded40\n.set FUN_080ded40, _ZN15CMediaAudioBaseC2Ev");
 __asm__(".global FUN_080df160\n.set FUN_080df160, _ZN15CMediaAudioBaseC1Ev");
 
 CMediaAudioBase::CMediaAudioBase()
-    : CMedia(64, media_audio_name, NvThreadPriority(2)), m_static(fk_static_get()),
+    : CMedia(64, media_audio_base_ctor_media_audio_name, NvThreadPriority(2)), m_static(fk_static_get()),
       m_buffers(this, 4), m_event(0, 0)
 {
     m_get_info = nv_adec_get_info_th;

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: s_082bc1f0=0x082bc1f0 */
+/* asmtree-syms: "object descriptor media header"=0x082bc1f0 */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -26,7 +26,6 @@ struct Mp4OdhdAtom : Mp4Atom {
     u32 flags;
 };
 
-extern const char s_082bc1f0[] __asm__("s_082bc1f0");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(Mp4Atom *a) __asm__("FUN_081365c0");
@@ -52,7 +51,7 @@ int gr_create_odhd_atom(Mp4OdhdAtom **outAtom)
     if (err)
         goto bail;
     self->type = 0x6f646864;
-    self->name = s_082bc1f0;
+    self->name = "object descriptor media header";
     self->create_from = gr_odhd_read;
     self->destroy = gr_odhd_destroy;
     self->calc_size = gr_odhd_calc_size;

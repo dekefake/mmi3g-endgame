@@ -21,8 +21,7 @@ struct iom_graph {
     struct dp_volume vol;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char msg_cl_mutex[] __asm__("s_0829eecc");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
 
 int dp_mutex_lock(void *m, const char *name, const char *file, int line) __asm__("FUN_08077228");
 int dp_mutex_unlock(void *m, const char *name) __asm__("FUN_08077348");
@@ -34,10 +33,10 @@ int discplayer_set_volume(struct iom_graph *g, int x, volatile struct dp_volume 
 {
     int ret = 0;
 
-    dp_mutex_lock(g->cl->mutex, msg_cl_mutex, src_file, 2418);
+    dp_mutex_lock(g->cl->mutex, "&graph->graph_class->mutex", src_file, 2418);
     if (g->vol.level != v->level)
         g->volume = v->level;
-    dp_mutex_unlock(g->cl->mutex, msg_cl_mutex);
+    dp_mutex_unlock(g->cl->mutex, "&graph->graph_class->mutex");
     return ret;
 }
 

@@ -17,7 +17,6 @@ struct sr_stream {
     virtual void skip(int n);
 };
 
-extern const char asvs_id[] __asm__("d_082bb8b4");
 
 struct ifo_field2 {
     unsigned short a;
@@ -45,7 +44,7 @@ struct CAsvs {
 
 void CAsvs::load(sr_stream *p) throw(int)
 {
-    p->check(asvs_id, 12);
+    p->check("DVDAUDIOASVS", 12);
     n = p->u16() & 127;
     p->skip(2);
     x4 = p->u32();

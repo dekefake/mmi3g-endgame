@@ -32,17 +32,7 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_fmt_s[] __asm__("s_082b1714");
-extern const char s_acq_layer[] __asm__("s_082b1740");
-extern const char s_err_no_unit[] __asm__("s_082b1758");
-extern const char s_err_reacq[] __asm__("s_082b17a0");
-extern const char s_connected[] __asm__("s_082b17dc");
-extern const char s_buffer[] __asm__("s_082b1818");
-extern const char s_acq_wh[] __asm__("s_082b1854");
-extern const char s_err_max[] __asm__("s_082b1884");
-extern const char s_fail_set[] __asm__("s_082b18c4");
-extern const char s_fail_acq[] __asm__("s_082b18f4");
-extern const char s_fail_conn[] __asm__("s_082b191c");
+extern const char s_fmt_s[] __asm__("nv_ipc_capture_fmt_s");
 
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 int shm_attach(long a, long b, int *x, int *y, int *z) __asm__("FUN_08147320");
@@ -186,13 +176,13 @@ int NvIpcCap::LayerAcquire(void *in, int *res)
     NvLayerReq *req = (NvLayerReq *)in;
     Notify(9);
     *res = 0;
-    nv_trace_print(nv_trace_get(), 3, s_fmt_s, s_acq_layer);
+    nv_trace_print(nv_trace_get(), 3, s_fmt_s, "NEDL: Acquiring Layer\n");
     if (!blk.has_a) {
-        nv_trace_print(nv_trace_get(), 1, s_err_no_unit);
+        nv_trace_print(nv_trace_get(), 1, "***ERROR: LayerAcquire is being called without acquiring capture unit!\n");
         return 0;
     }
     if (st.layer_on) {
-        nv_trace_print(nv_trace_get(), 1, s_err_reacq);
+        nv_trace_print(nv_trace_get(), 1, "***ERROR: LayerRelease must be called before reacquiring!\n");
         return 0;
     }
     st.h1 = req->h1;
@@ -210,31 +200,31 @@ int NvIpcCap::LayerAcquire(void *in, int *res)
         *res = shm_attach(st.h1, st.h2, &st.client, &st.memory, &st.off);
         if (!*res) {
             st.layer_on = 1;
-            nv_trace_nop(nv_trace_get(), 3, s_connected, st.client, st.memory, st.off);
+            nv_trace_nop(nv_trace_get(), 3, "Layer connected, hClient = %X, hMemory = %X, Offset = %X\n", st.client, st.memory, st.off);
             blk.layer->vt->count(blk.layer, &ps.count);
             for (unsigned i = 0; i < ps.count; i++) {
                 blk.layer->vt->buf(blk.layer, i, &buf[i]);
-                nv_trace_nop(nv_trace_get(), 3, s_buffer, i, buf[i].off, buf[i].pitch, buf[i].w, buf[i].h);
+                nv_trace_nop(nv_trace_get(), 3, "Buffer %d Offset = %X, Pitch = %d, Width = %d, Height = %d\n", i, buf[i].off, buf[i].pitch, buf[i].w, buf[i].h);
             }
-            nv_trace_nop(nv_trace_get(), 3, s_acq_wh, buf[0].w, buf[0].h);
+            nv_trace_nop(nv_trace_get(), 3, "Acquiring Layer with Width = %d, Height = %d\n", buf[0].w, buf[0].h);
             if (ps.count > 4)
-                nv_trace_print(nv_trace_get(), 1, s_err_max);
+                nv_trace_print(nv_trace_get(), 1, "***ERROR, maximum display surface specified exceeds supported \n");
             *res = shm_get(st.h1, st.h2, ps.id, ps.count, (void **)&ps.surf);
             if (!*res) {
                 for (unsigned j = 0; j < ps.count; j++) {
                     *res = shm_cmd(st.h1, st.h2, ps.id, j, buf[j].off, buf[0].w, buf[0].h, buf[j].pitch, 0, &ps.handle[j]);
                     if (*res) {
-                        nv_trace_print(nv_trace_get(), 1, s_fail_set);
+                        nv_trace_print(nv_trace_get(), 1, "*** Failed to set surface parameter via IPC\n");
                         break;
                     }
                     ps.surf[j].handle = ps.handle[j];
                     blk.layer->vt->set(blk.layer, j, st.client, st.memory, ps.surf[j].x8);
                 }
             } else {
-                nv_trace_print(nv_trace_get(), 1, s_fail_acq);
+                nv_trace_print(nv_trace_get(), 1, "*** Failed to acquire layer via IPC\n");
             }
         } else {
-            nv_trace_print(nv_trace_get(), 1, s_fail_conn);
+            nv_trace_print(nv_trace_get(), 1, "*** Failed to connect to layer emulator via IPC\n");
         }
     }
     blk.acquired = 1;

@@ -19,9 +19,8 @@ void *_Znaj(unsigned int n);
 void nv_cdda_trace_tcf(void) __asm__("FUN_0810d980");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_bad_track[] __asm__("s_082b10d0");
-extern const char s_not_cfg[] __asm__("s_082b113c");
-extern const char s_no_start[] __asm__("s_082b11e8");
+extern const char s_bad_track[] __asm__("nv_cdda_configure_bad_track");
+extern const char s_not_cfg[] __asm__("nv_cdda_get_toc_not_cfg");
 
 static inline nv_trace *nv_trace_get(void)
 {
@@ -83,7 +82,7 @@ int NvCdda:: play_track(unsigned n)
     cur = n;
     int hr = seek(toc.starts[n], 1);
     if (__builtin_expect(hr < 0, 1)) {
-        nv_trace_print(nv_trace_get(), 1, s_no_start);
+        nv_trace_print(nv_trace_get(), 1, "*** Cdda: Failed to set disc position to track start time!\n");
         return hr;
     }
     return 0;

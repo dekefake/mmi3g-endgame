@@ -21,17 +21,12 @@ void dvd_trace_tcf(void) __asm__("FUN_080ca460");
 void dvd_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) throw() __asm__("FUN_080acae0");
 void dvd_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_fpga_env[] __asm__("s_082a89b4");
-extern const char s_one[] __asm__("s_082a89c4");
-extern const char s_fpga_css[] __asm__("s_082a89c8");
-extern const char s_no_sector[] __asm__("s_082a89e0");
-extern const char s_no_key[] __asm__("s_082a8a2c");
-extern const char s_no_enc[] __asm__("s_082a8a4c");
-extern const char s_no_copyright[] __asm__("s_082a8b30");
-extern const char s_no_agid[] __asm__("s_082a8b58");
-extern const char s_no_auth[] __asm__("s_082a8b7c");
-extern const char s_no_disc_key[] __asm__("s_082a8b9c");
-extern const char s_no_decrypt[] __asm__("s_082a8bbc");
+extern const char s_fpga_env[] __asm__("dvd_open_title_fpga_env");
+extern const char s_one[] __asm__("dvd_open_title_one");
+extern const char s_fpga_css[] __asm__("dvd_open_title_fpga_css");
+extern const char s_no_sector[] __asm__("dvd_open_title_no_sector");
+extern const char s_no_key[] __asm__("dvd_open_title_no_key");
+extern const char s_no_enc[] __asm__("dvd_open_title_no_enc");
 
 struct nv_place {
 };
@@ -100,22 +95,22 @@ int DvdDrive::Unlock(int start, int x, int title)
     int type, mask;
     r = dvd_rpc_key(this, 0, &type, &mask);
     if ((unsigned)r >> 31) {
-        dvd_trace_print(nv_trace_get(), 1, s_no_copyright);
+        dvd_trace_print(nv_trace_get(), 1, "*** Unable to copyright information!\n");
         return r;
     }
     r = dvd_auth_start(this);
     if ((unsigned)r >> 31) {
-        dvd_trace_print(nv_trace_get(), 1, s_no_agid);
+        dvd_trace_print(nv_trace_get(), 1, "*** Unable to invalidate the AGID!\n");
         return r;
     }
     r = dvd_auth_title(this);
     if ((unsigned)r >> 31) {
-        dvd_trace_print(nv_trace_get(), 1, s_no_auth);
+        dvd_trace_print(nv_trace_get(), 1, "*** Unable to Authenticate!\n");
         return r;
     }
     r = dvd_auth_disc(this);
     if ((unsigned)r >> 31) {
-        dvd_trace_print(nv_trace_get(), 1, s_no_disc_key);
+        dvd_trace_print(nv_trace_get(), 1, "*** Unable to get disc key!\n");
         return r;
     }
     r = dvd_find_sector(this, start, x, &lba);
@@ -129,7 +124,7 @@ int DvdDrive::Unlock(int start, int x, int title)
     }
     r = dvd_auth_title(this);
     if ((unsigned)r >> 31) {
-        dvd_trace_print(nv_trace_get(), 1, s_no_auth);
+        dvd_trace_print(nv_trace_get(), 1, "*** Unable to Authenticate!\n");
         return r;
     }
     r = dvd_read_title_key(this, title, lba);
@@ -142,7 +137,7 @@ int DvdDrive::Unlock(int start, int x, int title)
         if (ok)
             auth = 1;
         else {
-            dvd_trace_print(nv_trace_get(), 1, s_no_decrypt);
+            dvd_trace_print(nv_trace_get(), 1, "*** Unable to enable DVD decrypt!\n");
             return 0x8000000a;
         }
     }

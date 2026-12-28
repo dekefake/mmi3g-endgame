@@ -40,9 +40,6 @@ inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_thread_name[] __asm__("s_082b34bc");
-extern const char s_no_context[] __asm__("s_082b34d8");
-extern const char s_not_stopped[] __asm__("s_082b3520");
 
 int NvThreadPriority(int id) throw();
 struct CDspBoot;
@@ -163,7 +160,7 @@ __asm__(".global FUN_08141940\n.set FUN_08141940, _ZN25CNvDspHealthMonitorThread
 __asm__(".global FUN_08141a40\n.set FUN_08141a40, _ZN25CNvDspHealthMonitorThread4StopEv");
 
 CNvDspHealthMonitorThread::CNvDspHealthMonitorThread()
-    : CNvWorkerThread<NvDspHealthMonitorTask, 32>(s_thread_name, NvThreadPriority(46))
+    : CNvWorkerThread<NvDspHealthMonitorTask, 32>("CNvDspHealthMonitorThread", NvThreadPriority(46))
 {
     running = 0;
     enabled = 1;
@@ -176,7 +173,7 @@ CNvDspHealthMonitorThread::CNvDspHealthMonitorThread()
     handlers[4] = &CNvDspHealthMonitorThread::OnQuery;
     CDspBoot *b = dsp_boot_instance();
     if (!b)
-        nv_trace_print(nv_trace_get(), 1, s_no_context);
+        nv_trace_print(nv_trace_get(), 1, "### Unable to get DSP context, system may have run out of memory ####\n");
     else
         dsp = dsp_boot_state(b);
 
@@ -185,7 +182,7 @@ CNvDspHealthMonitorThread::CNvDspHealthMonitorThread()
 CNvDspHealthMonitorThread::~CNvDspHealthMonitorThread()
 {
     if (running)
-        nv_trace_print(nv_trace_get(), 1, s_not_stopped);
+        nv_trace_print(nv_trace_get(), 1, "*** Heart Beat Monitoring module is not stopped properly!!!\n");
 }
 
 int CNvDspHealthMonitorThread::Start()

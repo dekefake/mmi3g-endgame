@@ -37,12 +37,10 @@ static inline fr_trace *fr_trace_get(void)
     return &fr_trace_obj;
 }
 
-extern const char fr_s_open_file[] __asm__("s_082b96e4");
-extern const char fr_s_where[] __asm__("s_082b9660");
-extern const char fr_s_file[] __asm__("s_082b966c");
-extern const char fr_s_pct_s[] __asm__("s_082b969c");
-extern const char fr_s_open_failed[] __asm__("s_082b96f0");
-extern const char fr_s_err[] __asm__("s_082b96b8");
+extern const char fr_s_where[] __asm__("nv_file_dir_ops_fr_s_where");
+extern const char fr_s_file[] __asm__("nv_file_dir_ops_fr_s_file");
+extern const char fr_s_pct_s[] __asm__("nv_file_dir_ops_fr_s_pct_s");
+extern const char fr_s_err[] __asm__("nv_file_dir_ops_fr_s_err");
 
 struct FrFile {
     virtual int AddRef();
@@ -79,8 +77,8 @@ int fr_dir_open_file(FrDir *d, const char *path)
         }
         int r = fr_fs_get()->Open(s.c_str(), 0, 0, &d->file, 1);
         if (__builtin_expect(r < 0, 1)) {
-            fr_trace_print(fr_trace_get(), 1, fr_s_where, fr_s_file, 229, fr_s_open_file);
-            fr_trace_print(fr_trace_get(), 1, fr_s_pct_s, fr_s_open_failed);
+            fr_trace_print(fr_trace_get(), 1, fr_s_where, fr_s_file, 229, "OpenFile");
+            fr_trace_print(fr_trace_get(), 1, fr_s_pct_s, "ERROR: File open failed");
             fr_trace_print(fr_trace_get(), 1, fr_s_err, fr_error_string(r));
             return r;
         }

@@ -25,18 +25,18 @@ void dvd_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__(
 void dvd_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
 extern const char s_rpc_failed[] __asm__("s_082a8984");
-extern const char s_fpga_env[] __asm__("s_082a89b4");
-extern const char s_one[] __asm__("s_082a89c4");
-extern const char s_fpga_css[] __asm__("s_082a89c8");
-extern const char s_no_sector[] __asm__("s_082a89e0");
-extern const char s_no_auth[] __asm__("s_082a8a08");
-extern const char s_no_key[] __asm__("s_082a8a2c");
-extern const char s_no_enc[] __asm__("s_082a8a4c");
+extern const char s_fpga_env[] __asm__("dvd_open_title_fpga_env");
+extern const char s_one[] __asm__("dvd_open_title_one");
+extern const char s_fpga_css[] __asm__("dvd_open_title_fpga_css");
+extern const char s_no_sector[] __asm__("dvd_open_title_no_sector");
+extern const char s_no_auth[] __asm__("dvd_open_title_no_auth");
+extern const char s_no_key[] __asm__("dvd_open_title_no_key");
+extern const char s_no_enc[] __asm__("dvd_open_title_no_enc");
 extern const char s_descramble[] __asm__("s_082a8a68");
-extern const char s_open_failed[] __asm__("s_082a8a94");
-extern const char s_m_pt[] __asm__("s_082a8abc");
-extern const char s_assert[] __asm__("s_082a8ac4");
-extern const char s_nvptr_h[] __asm__("s_082a8ae4");
+extern const char dvd_open_open_failed[] = "CNvCss::DvdOpen NvAtapi::Open failed\n";
+extern const char dvd_open_m_pt[] = "m_pT";
+extern const char dvd_open_assert[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char dvd_open_nvptr_h[] = "common/include/NvPtr.h";
 
 #define NV_STDERR ((void *)0x08380678)
 
@@ -80,7 +80,7 @@ template <class T> struct NvPtr {
     {
         T *t = m_pT;
         if (!t) {
-            fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0;
+            fprintf(NV_STDERR, dvd_open_assert, dvd_open_nvptr_h, 0x85, dvd_open_m_pt) && --*(volatile int *)0;
             t = m_pT;
         }
         return t;
@@ -149,7 +149,7 @@ int dvd_open(DvdDrive *d, int dev)
     __asm__ volatile ("" : "=r" (z));
     if (__builtin_expect(NV_FAILED((*p)->Open(dev)), 0)) {
         __asm__ volatile ("" : : "r" (z));
-        dvd_trace_print(nv_trace_get(), 1, s_open_failed);
+        dvd_trace_print(nv_trace_get(), 1, dvd_open_open_failed);
         return 0x8000000b;
     }
     return 0;

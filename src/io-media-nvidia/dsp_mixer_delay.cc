@@ -34,10 +34,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_delay[] __asm__("s_082b3c84");
-extern const char s_delay_failed[] __asm__("s_082b3ca0");
-extern const char s_outconf[] __asm__("s_082b3cb8");
-extern const char s_outconf_failed[] __asm__("s_082b3ce0");
 extern const char s_dtcp[] __asm__("s_082b3d04");
 extern const char s_dtcp_failed[] __asm__("s_082b3d20");
 extern const char s_sad[] __asm__("s_082b3d34");
@@ -62,11 +58,11 @@ struct DspMixer {
 int dsp_mixer_delay_set(DspMixer *m, int a, int b) __asm__("FUN_081450c0");
 int dsp_mixer_delay_set(DspMixer *m, int a, int b)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_delay);
+    nv_trace_nop(nv_trace_get(), 3, "DSP Audio Mixer DelaySet()\n");
     if (__builtin_expect(m->ready == 0, 0))
         return 0x8000000a;
     if (__builtin_expect(nv_mixer_delay(m->dev, m->client, a, b), 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_delay_failed);
+        nv_trace_print(nv_trace_get(), 1, "FAILED to set delay\n");
         return 0x8000000a;
     }
     return 0;
@@ -75,11 +71,11 @@ int dsp_mixer_delay_set(DspMixer *m, int a, int b)
 int dsp_mixer_outconf_set(DspMixer *m, int a, int b) __asm__("FUN_081451e0");
 int dsp_mixer_outconf_set(DspMixer *m, int a, int b)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_outconf);
+    nv_trace_nop(nv_trace_get(), 3, "DSP Audio Mixer OutputChannelConfSet()\n");
     if (__builtin_expect(m->ready == 0, 0))
         return 0x8000000a;
     if (__builtin_expect(nv_mixer_outconf(m->dev, m->client, a, b), 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_outconf_failed);
+        nv_trace_print(nv_trace_get(), 1, "FAILED to set output channel conf\n");
         return 0x8000000a;
     }
     return 0;

@@ -3,7 +3,6 @@
 #include <string.h>
 #include <vector>
 
-extern const char s_thread_name[] __asm__("s_082b5b5c");
 
 struct INvRefCount {
     virtual int AddRef() = 0;
@@ -140,7 +139,7 @@ __asm__(".global FUN_08168ba0\n.set FUN_08168ba0, _ZN27CNvSpyRequestListenerThre
 __asm__(".global FUN_08168de0\n.set FUN_08168de0, _ZN27CNvSpyRequestListenerThreadC1Ev");
 
 CNvSpyRequestListenerThread::CNvSpyRequestListenerThread()
-    : CNvWorkerThread<NvSpyRequestListenerPacket, 32>(s_thread_name, NvThreadPriority(45)), x112(0), m_bQuit(0)
+    : CNvWorkerThread<NvSpyRequestListenerPacket, 32>("CNvSpyRequestListenerThread", NvThreadPriority(45)), x112(0), m_bQuit(0)
 {
     m_targetA = 0;
     m_targetB = 0;

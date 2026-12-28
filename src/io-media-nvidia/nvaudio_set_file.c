@@ -6,7 +6,7 @@ struct dbg {
 
 #define DBG ((volatile struct dbg *)0x08380734)
 #define DBG_TIME ((long *)0x083807c4)
-#define S_SBC ((const char *)0x08298198)
+extern const char S_SBC[] __asm__("nvaudio_set_file_sbc");
 #define S_MP3 ((const char *)0x08298820)
 
 #define TRACE(fmt, ...)                                                                            \
@@ -53,7 +53,7 @@ struct graph {
 
 extern const char msg_nvaudio_set_file_to_s_mime_s[] __asm__("s_082987d0");
 extern const char str_copy[] __asm__("s_08298804");
-extern const char fmt_trace[] __asm__("s_0829819c");
+extern const char fmt_trace[] __asm__("nvaudio_id3_fmt_s");
 extern const char msg_sbc_mime_specified[] __asm__("s_0829880c");
 extern const char msg_mp3_mime_specified[] __asm__("s_08298824");
 extern const char msg_encode_to_s_not_supported[] __asm__("s_08298838");

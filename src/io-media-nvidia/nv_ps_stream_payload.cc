@@ -22,7 +22,6 @@ void nv_ps_trace_tcf(void) __asm__("FUN_08128520");
 void nv_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 const char *nv_error_string(int hr) __asm__("FUN_080bbbc0");
 
-extern const char s_payload[] __asm__("s_082b2470");
 
 static inline struct nv_trace *nv_trace_get(void)
 {
@@ -163,7 +162,7 @@ int NvMpegPsStreamParser:: Payload(unsigned char id, char *p, unsigned n, unsign
                 x76 -= a;
             else
                 x76 = 0;
-            nv_trace_nop(nv_trace_get(), 4, s_payload, r, nv_error_string(r), x52, a, remain);
+            nv_trace_nop(nv_trace_get(), 4, "NvMpegPsStreamParser: packet send failed in OnDemuxPacket w/error %#x %s: sample %lu, skipped %d, %ld left to send\n", r, nv_error_string(r), x52, a, remain);
             return r;
         }
         if (has_ts)

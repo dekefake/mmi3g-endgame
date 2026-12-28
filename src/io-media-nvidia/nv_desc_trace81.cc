@@ -32,7 +32,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_fu_tag81[] __asm__("s_082ba080");
 
 class CNvDescriptor;
 
@@ -42,6 +41,6 @@ struct CNvDescriptorParser {
 
 int CNvDescriptorParser::OnTag81(CNvDescriptor *d)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_fu_tag81);
+    nv_trace_nop(nv_trace_get(), 3, "Attention! unimplemented mosaic descriptor found\n");
     return 0;
 }

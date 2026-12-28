@@ -45,8 +45,6 @@ extern nv_trace nv_trace_obj __asm__("d_083807ac");
 extern char nv_trace_guard __asm__("d_0838079c");
 extern const float nv_rate_pal __asm__("d_082a5aa0");
 extern const float nv_rate_ntsc __asm__("d_082a5a9c");
-extern const char s_create_failed[] __asm__("s_082a57c0");
-extern const char s_surface_failed[] __asm__("s_082a5788");
 
 extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);
@@ -89,13 +87,13 @@ int nv_port_alloc(nv_cap *self)
     unsigned int i;
     self->vip = nvma_vip_create(self->nvma, nv_pal(self->std) ? 2 : 1, 0x3231564e, 0);
     if (__builtin_expect(!self->vip, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_create_failed, nv_error_str(nv_get_error()));
+        nv_trace_print(nv_trace_get(), 1, "*** Unable to create Capture, Error = %s\n", nv_error_str(nv_get_error()));
         return 0x8000000a;
     }
     for (i = 0; i < 5; i++) {
         self->bufs[i] = nvma_yuv_surf_create(self->nvma, 0x3231564e, self->std->x48, self->std->x52);
         if (__builtin_expect(!self->bufs[i], 0)) {
-            nv_trace_print(nv_trace_get(), 1, s_surface_failed, i, nv_error_str(nv_get_error()));
+            nv_trace_print(nv_trace_get(), 1, "*** Unable to create Capture Surface %d, Error = %s\n", i, nv_error_str(nv_get_error()));
             return 0x8000000a;
         }
         nvma_surf_fill(self->bufs[i], 0, nv_ayuv(0xff, 0x10, 0x80, 0x80));

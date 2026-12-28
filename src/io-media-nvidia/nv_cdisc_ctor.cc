@@ -82,14 +82,6 @@ int NvThreadPriority(int p) throw() __asm__("FUN_080a2900");
 
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 
-extern const char s_cdisc[] __asm__("s_082b9830");
-extern const char s_open[] __asm__("s_082b9838");
-extern const char s_close[] __asm__("s_082b9844");
-extern const char s_abort[] __asm__("s_082b9854");
-extern const char s_play[] __asm__("s_082b9864");
-extern const char s_xfer[] __asm__("s_082b9870");
-extern const char s_sector[] __asm__("s_082b987c");
-extern const char s_wait[] __asm__("s_082b9888");
 
 struct FrDtTh : FrTh, FrSb {
     virtual void key2();
@@ -120,21 +112,21 @@ __asm__(".set _ZTV6FrDtTh, _ZTV5CDisc\n\t.set _ZTV4FrSb, _ZTVN13CBuffersFixed9IC
 ".set FUN_0819fc40, _ZN6FrDtThC2Eiii\n\t.set FUN_0819ffa0, _ZN6FrDtThC1Eiii");
 
 FrDtTh::FrDtTh(int a, int b, int c)
-: FrTh(s_cdisc, NvThreadPriority(6), 0), x4(a), x8(0), x12(0), x154(0), x158(0), m15c(8), bufs(this, b), x1e4(c)
+: FrTh("CDisc", NvThreadPriority(6), 0), x4(a), x8(0), x12(0), x154(0), x158(0), m15c(8), bufs(this, b), x1e4(c)
 {
     m_ctx = -1;
     m_prof = nv_profiler();
     strcpy(name, "");
     if (m_prof) {
-        if (NV_SUCCEEDED(m_prof->Create(s_cdisc, &m_ctx))) {
+        if (NV_SUCCEEDED(m_prof->Create("CDisc", &m_ctx))) {
             m_prof->SetCount(m_ctx, 7);
-            m_prof->SetName(m_ctx, 0, s_open);
-            m_prof->SetName(m_ctx, 1, s_close);
-            m_prof->SetName(m_ctx, 2, s_abort);
-            m_prof->SetName(m_ctx, 3, s_play);
-            m_prof->SetName(m_ctx, 4, s_xfer);
-            m_prof->SetName(m_ctx, 5, s_sector);
-            m_prof->SetName(m_ctx, 6, s_wait);
+            m_prof->SetName(m_ctx, 0, "ExecuteOpen");
+            m_prof->SetName(m_ctx, 1, "ExecuteClose");
+            m_prof->SetName(m_ctx, 2, "ExecuteAbort");
+            m_prof->SetName(m_ctx, 3, "ExecutePlay");
+            m_prof->SetName(m_ctx, 4, "StartXfer");
+            m_prof->SetName(m_ctx, 5, "SendSector");
+            m_prof->SetName(m_ctx, 6, "WaitForCommand");
             m_prof->Enable(m_ctx, 6);
         }
     }

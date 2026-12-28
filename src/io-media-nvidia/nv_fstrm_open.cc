@@ -5,7 +5,6 @@ extern "C" char *strrchr(const char *s, int c);
 extern "C" char *strncpy(char *d, const char *s, unsigned n);
 extern "C" char *strcat(char *d, const char *s);
 
-extern const char s_gp_slash[] __asm__("s_082bc064");
 
 static inline bool nv_failed(int r)
 {
@@ -177,7 +176,7 @@ int gp_fstrm_open(gp_fstrm *s, const char *path)
             goto done;
         }
         strncpy(s->x12, path, k);
-        strcat(s->x12, s_gp_slash);
+        strcat(s->x12, "/");
     }
     s->x4 -= total;
 done:

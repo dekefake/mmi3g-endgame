@@ -85,15 +85,6 @@ struct DspMemMap {
 
 extern int dsp_watch_last_hb __asm__("d_08382144");
 
-extern const char s_start_hb[] __asm__("s_082b3da0");
-extern const char s_stop_hb[] __asm__("s_082b3dcc");
-extern const char s_crash[] __asm__("s_082b3df8");
-extern const char s_thread[] __asm__("s_082b3e18");
-extern const char s_thread_stop[] __asm__("s_082b3e4c");
-extern const char s_alloc[] __asm__("s_082b3e88");
-extern const char s_boot[] __asm__("s_082b3eb8");
-extern const char s_memmap[] __asm__("s_082b3ed4");
-extern const char s_version[] __asm__("s_082b3f00");
 
 void dsp_mem_sync(void *p, int n) __asm__("FUN_08159860");
 void dsp_mem_release(int dev, int client, int h) __asm__("FUN_08158240");
@@ -160,7 +151,7 @@ int dsp_watch_start_hb(DspWatch *w, int period)
     m.mem = w->mem;
     m.a = period;
     if (dsp_msg_send(w, 0, &m, 0) < 0) {
-        puts(s_start_hb);
+        puts(" ERROR: nvDspWatchStartHeartBeat() failed");
         return -1;
     }
     dsp_watch_thread_start(w);
@@ -188,7 +179,7 @@ int dsp_watch_stop_hb(DspWatch *w)
     m.cmd = 0xd701;
     m.mem = w->ctx;
     if (dsp_msg_send(w, 0, &m, 0) < 0) {
-        puts(s_stop_hb);
+        puts(" ERROR: nvDspWatchStopHeartBeat() failed");
         return -1;
     }
     dsp_watch_thread_stop(w);
@@ -202,7 +193,7 @@ int dsp_watch_crash(DspWatch *w)
     m.cmd = 0x80fd;
     m.mem = w->ctx;
     if (dsp_msg_send(w, 0, &m, 0) < 0) {
-        puts(s_crash);
+        puts(" ERROR: NvDspCrash call failed");
         return -1;
     }
     return 0;
@@ -220,7 +211,7 @@ int dsp_watch_thread_start(DspWatch *w)
     if (pthread_attr_setschedparam(&attr, &sp) != 0)
         return -1;
     if (pthread_create(t, &attr, dsp_watch_thread, w) != 0) {
-        puts(s_thread);
+        puts(" *** ERROR: nvDspErrorMesgRecvThread NOT created  ");
         return -1;
     }
     return 0;
@@ -258,7 +249,7 @@ void *dsp_watch_thread(void *arg)
 int dsp_watch_thread_stop(DspWatch *w)
 {
     if (pthread_join(w->thread, 0) != 0) {
-        puts(s_thread_stop);
+        puts(" *** ERROR: nvDspErrorMesgRecvThreadDestroy() failed!!! ");
         return -1;
     }
     return 0;
@@ -279,13 +270,13 @@ int dsp_watch_create(DspWatch **pw)
     (*pw)->busy = 0;
     int client = dsp_client_open(id);
     if (client == 0) {
-        puts(s_alloc);
+        puts(" ERROR: NvDsp Allocate Device/Client Failed ");
         return -1;
     }
     int ctx = dsp_mem_alloc(id, client);
     int mem = dsp_mem_alloc(id, client);
     if (dsp_boot(client, id) != 0) {
-        puts(s_boot);
+        puts("ERROR: NvDsp Boot failed");
         return -1;
     }
     (*pw)->ctx = ctx;
@@ -297,7 +288,7 @@ int dsp_watch_create(DspWatch **pw)
     dsp_mem_unmap(id, client, 0);
     (*pw)->map = (DspMemMap *)malloc(sizeof(DspMemMap));
     if ((*pw)->map == 0) {
-        puts(s_memmap);
+        puts("*** ERROR: could not create dspWatchMemMap ");
         return -1;
     }
     dsp_mem_map(id, client, 0, addr, 0x48c, (*pw)->map);
@@ -333,7 +324,7 @@ int dsp_watch_version(DspWatch *w, int *ver)
     m.cmd = 0xc026;
     m.mem = w->ctx;
     if (dsp_msg_send(w, 0, &m, 0) < 0) {
-        puts(s_version);
+        puts(" ERROR: NvDsp Get API version call failed");
         return -1;
     }
     *ver = m.a;

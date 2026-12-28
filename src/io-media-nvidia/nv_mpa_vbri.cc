@@ -21,7 +21,6 @@ struct nv_parse {
 __asm__(".set _ZN8nv_parseC1EiPhjj, FUN_08181fe0");
 __asm__(".set _ZTV8nv_parse, 0x082b836c - 8");
 
-extern const char vbri_tag[] __asm__("s_082af220");
 
 struct nv_toc {
     unsigned *p;
@@ -66,7 +65,7 @@ int nv_mpa_vbri(nv_vbri *v, nv_mpa_frame *f, unsigned char *buf)
     try {
         nv_parse p(0, buf, 36, f->size);
         p.read(v->tag, 4);
-        if (memcmp(v->tag, vbri_tag, 4) != 0)
+        if (memcmp(v->tag, "VBRI", 4) != 0)
             return 0;
         v->version = p.read16();
         v->delay = p.read16();

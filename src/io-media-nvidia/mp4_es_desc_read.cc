@@ -45,7 +45,6 @@ struct Mp4EsDesc {
     void *extensions;
 };
 
-extern const char s_url[] __asm__("s_082b2fa8");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_add_list_entry(void *item, void *list) __asm__("FUN_08133780");
@@ -100,7 +99,7 @@ int mp4_es_desc_read(Mp4EsDesc *self, Mp4Stream *in)
             err = -3;
             goto bail;
         }
-        err = in->read_data(in, self->url_length, self->url_string, s_url);
+        err = in->read_data(in, self->url_length, self->url_string, "URLString");
         if (err)
             goto bail;
         self->bytes_read += self->url_length;

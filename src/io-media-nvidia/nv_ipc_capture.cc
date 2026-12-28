@@ -33,7 +33,7 @@ static inline nv_trace *nv_trace_get(void)
 }
 
 extern const char s_ipc_name[] __asm__("s_082b1708");
-extern const char s_fmt_s[] __asm__("s_082b1714");
+extern const char nv_ipc_capture_fmt_s[] = "%s";
 extern const char s_source_count[] __asm__("s_082b19e8");
 
 struct NvObj;
@@ -193,5 +193,5 @@ int NvIpcCap:: SetConfig(NvIpcCfg *c)
 
 void NvIpcCap:: Log(const char *s)
 {
-    nv_trace_print(nv_trace_get(), 3, s_fmt_s, s);
+    nv_trace_print(nv_trace_get(), 3, nv_ipc_capture_fmt_s, s);
 }

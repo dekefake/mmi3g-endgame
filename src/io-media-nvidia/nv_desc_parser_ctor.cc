@@ -34,7 +34,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_on_td[] __asm__("s_082ba058");
 
 struct CNvTransportSectionFilter;
 
@@ -45,7 +44,7 @@ struct CNvTransportParser {
 
 int CNvTransportParser::OnTDSection(CNvTransportSectionFilter *f)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_on_td);
+    nv_trace_nop(nv_trace_get(), 3, "CNvTransportParser::OnTDSection\n");
     return 0;
 }
 

@@ -123,7 +123,6 @@ extern const char s_context[] __asm__("s_082b3f58");
 extern const char s_wrong_id[] __asm__("s_082b3f84");
 extern const char s_load_failed[] __asm__("s_082b3fb8");
 extern const char s_get_info[] __asm__("s_082b3fdc");
-extern const char s_init_failed[] __asm__("s_082b400c");
 extern const char s_memmap[] __asm__("s_082b402c");
 extern const char s_config_failed[] __asm__("s_082b4054");
 extern const char s_block[] __asm__("s_082b4078");
@@ -151,7 +150,7 @@ int dsp_codec_init(DspWatch *w, DspCodec *c, int cfg)
     DspRing *r = &c->ring;
     DspMsg *m = &c->msg;
     if (__builtin_expect(dsp_codec_cmd(w, c, 0x4000, 2, cfg, 0) < 0, 0)) {
-        puts(s_init_failed);
+        puts("*** ERROR: CodecInit Failed. ");
         return -1;
     }
     if ((unsigned int)m->a <= (unsigned int)m->b)
@@ -188,7 +187,7 @@ int dsp_codec_init(DspWatch *w, DspCodec *c, int cfg)
     *c->rdp = 0;
     memset(c->buf, 0, c->size);
     if (__builtin_expect(dsp_codec_cmd(w, c, 0x4000, 29, ch, 0) < 0, 0)) {
-        puts(s_init_failed);
+        puts("*** ERROR: CodecInit Failed. ");
         return -1;
     }
     dsp_codec_reset(c);

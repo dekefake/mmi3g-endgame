@@ -34,11 +34,7 @@ struct nv_parent {
     void **config;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char msg_drv_new[] __asm__("s_08299998");
-extern const char msg_drv_init[] __asm__("s_082999ac");
-extern const char key_tracks[] __asm__("s_082999cc");
-extern const char key_inputs[] __asm__("s_082999d8");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
 
 extern "C" {
 long time(long *t);
@@ -63,22 +59,22 @@ struct nv_drv *nv_drv_new(struct nv_parent *p)
     const char *s;
     unsigned n;
 
-    TRACE(0, fmt_s, msg_drv_new);
+    TRACE(0, fmt_s, "nVAudio_init: IN");
     d = (struct nv_drv *)calloc(1, 32);
     if (d) {
         r = pthread_mutex_init(d->mutex, 0);
         if (r == 0) {
             d->x0 = d->busy = 0;
-            TRACE(0, fmt_s, msg_drv_init);
+            TRACE(0, fmt_s, "nvidia_render_manager_init();");
             nv_global_init();
             d->dev = new nv_device;
             d->tracks = 8;
             d->inputs = 10;
             config = *p->config;
-            s = config_get(config, key_tracks);
+            s = config_get(config, "import-prio");
             if (s && (n = atol(s)) && n <= 0x7ffe)
                 d->tracks = n;
-            s = config_get(config, key_inputs);
+            s = config_get(config, "import-boost-prio");
             if (s && (n = atol(s)) && n <= 0x7ffe)
                 d->inputs = n;
             return d;

@@ -19,17 +19,6 @@ struct nv_uni {
 int fk_pair_ok(nv_uni &s, int &ok) __asm__("FUN_08175f80");
 static inline bool nv_ok(int r) { return r >= 0; }
 
-extern const char s_svcd_info[] __asm__("s_082a86d0");
-extern const char s_info_svd[] __asm__("s_082a86e0");
-extern const char s_vcd_info[] __asm__("s_082a86ec");
-extern const char s_info_vcd[] __asm__("s_082a86fc");
-extern const char s_audio_ts_ifo[] __asm__("s_082a8708");
-extern const char s_audio_ts[] __asm__("s_082a8720");
-extern const char s_video_ts_ifo[] __asm__("s_082a8730");
-extern const char s_video_ts[] __asm__("s_082a8748");
-extern const char s_pictures[] __asm__("s_082a8758");
-extern const char s_info_cd[] __asm__("s_082a8764");
-extern const char s_fujifilm[] __asm__("s_082a8770");
 
 int nv_disc_detect(const nv_uni &path, int *type);
 __asm__(".global FUN_080bc6c0\n.set FUN_080bc6c0, _Z14nv_disc_detectRK6nv_uniPi");
@@ -40,64 +29,64 @@ int nv_disc_detect(const nv_uni &path, int *type)
     int ok = 0;
 
     s = path;
-    s += s_svcd_info;
+    s += "/SVCD/INFO.SVD";
     if (nv_ok(fk_pair_ok(s, ok)) && ok) {
         *type = 4;
         return 0;
     }
     s = path;
-    s += s_info_svd;
+    s += "/INFO.SVD";
     if (nv_ok(fk_pair_ok(s, ok)) && ok) {
         *type = 4;
         return 0;
     }
     s = path;
-    s += s_vcd_info;
+    s += "/VCD/INFO.VCD";
     if (nv_ok(fk_pair_ok(s, ok)) && ok) {
         *type = 3;
         return 0;
     }
     s = path;
-    s += s_info_vcd;
+    s += "/INFO.VCD";
     if (nv_ok(fk_pair_ok(s, ok)) && ok) {
         *type = 3;
         return 0;
     }
     s = path;
-    s += s_audio_ts_ifo;
+    s += "/AUDIO_TS/AUDIO_TS.IFO";
     if (nv_ok(fk_pair_ok(s, ok)) && ok) {
         *type = 5;
         return 0;
     }
     s = path;
-    s += s_audio_ts;
+    s += "/AUDIO_TS.IFO";
     if (nv_ok(fk_pair_ok(s, ok)) && ok) {
         *type = 5;
         return 0;
     }
     s = path;
-    s += s_video_ts_ifo;
+    s += "/VIDEO_TS/VIDEO_TS.IFO";
     if (nv_ok(fk_pair_ok(s, ok)) && ok) {
         *type = 6;
         return 0;
     }
     s = path;
-    s += s_video_ts;
+    s += "/VIDEO_TS.IFO";
     if (nv_ok(fk_pair_ok(s, ok)) && ok) {
         *type = 6;
         return 0;
     }
     s = path;
-    s += s_pictures;
+    s += "/PICTURES";
     if (nv_ok(fk_pair_ok(s, ok)) && ok) {
         s = path;
-        s += s_info_cd;
+        s += "/INFO.CD";
         if (nv_ok(fk_pair_ok(s, ok)) && ok) {
             *type = 2;
             return 0;
         }
         s = path;
-        s += s_fujifilm;
+        s += "/FUJIFILM";
         if (nv_ok(fk_pair_ok(s, ok)) && ok) {
             *type = 2;
             return 0;

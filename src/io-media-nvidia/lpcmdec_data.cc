@@ -32,8 +32,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_css_failed[] __asm__("s_082ac09c");
-extern const char s_invalid[] __asm__("s_082ac0bc");
 
 struct NvNotify;
 struct NvNotifyVt {
@@ -108,11 +106,11 @@ int lpcmdec_data(NvMedia *m, NvDataReq *r)
         return 0;
     if (media_c_stream_info(m)->type == 1) {
         if (NV_FAILED(nv_css_get()->Decrypt(r->buf)))
-            nv_trace_print(nv_trace_get(), 1, s_css_failed);
+            nv_trace_print(nv_trace_get(), 1, "***Failed to do CSS for LPCM\n");
         if (NV_SUCCEEDED(nv_lpcm_parse(m->priv.sub, r->buf, &r->len, &off, &valid, &t, 1))) {
             sink_time(m->priv.sink, r->buf + off, r->len - off, valid, t);
         } else {
-            nv_trace_print(nv_trace_get(), 1, s_invalid);
+            nv_trace_print(nv_trace_get(), 1, "** Invalid LPCM data\n");
             return 0;
         }
     } else {

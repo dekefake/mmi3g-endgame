@@ -25,18 +25,18 @@ void dvd_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__(
 void dvd_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
 extern const char s_rpc_failed[] __asm__("s_082a8984");
-extern const char s_fpga_env[] __asm__("s_082a89b4");
-extern const char s_one[] __asm__("s_082a89c4");
-extern const char s_fpga_css[] __asm__("s_082a89c8");
-extern const char s_no_sector[] __asm__("s_082a89e0");
-extern const char s_no_auth[] __asm__("s_082a8a08");
-extern const char s_no_key[] __asm__("s_082a8a2c");
-extern const char s_no_enc[] __asm__("s_082a8a4c");
+extern const char dvd_open_title_fpga_env[] = "FPGA_CSS_ENABLE";
+extern const char dvd_open_title_one[] = "1";
+extern const char dvd_open_title_fpga_css[] = "Using FPGA to do CSS!\n";
+extern const char dvd_open_title_no_sector[] = "*** Unable to get encrypted sector!\n";
+extern const char dvd_open_title_no_auth[] = "*** Unable to authenticate title!\n";
+extern const char dvd_open_title_no_key[] = "*** Unable to read title key!\n";
+extern const char dvd_open_title_no_enc[] = "No encrypted sector found!\n";
 extern const char s_descramble[] __asm__("s_082a8a68");
-extern const char s_open_failed[] __asm__("s_082a8a94");
-extern const char s_m_pt[] __asm__("s_082a8abc");
-extern const char s_assert[] __asm__("s_082a8ac4");
-extern const char s_nvptr_h[] __asm__("s_082a8ae4");
+extern const char s_open_failed[] __asm__("dvd_open_open_failed");
+extern const char s_m_pt[] __asm__("dvd_open_m_pt");
+extern const char s_assert[] __asm__("dvd_open_assert");
+extern const char s_nvptr_h[] __asm__("dvd_open_nvptr_h");
 
 #define NV_STDERR ((void *)0x08380678)
 
@@ -143,29 +143,29 @@ int dvd_open_title(DvdDrive *d, int a, int b, int c)
     int r;
     k[1] = c;
     k[0] = a;
-    char *e = getenv(s_fpga_env);
-    if (e && strcmp(e, s_one) == 0) {
-        dvd_trace_nop(nv_trace_get(), 3, s_fpga_css);
+    char *e = getenv(dvd_open_title_fpga_env);
+    if (e && strcmp(e, dvd_open_title_one) == 0) {
+        dvd_trace_nop(nv_trace_get(), 3, dvd_open_title_fpga_css);
         fpga = 1;
     }
     dvd_select(d);
     r = dvd_find_sector(d, a, b, &k[0]);
     if (NV_FAILED(r)) {
-        dvd_trace_print(nv_trace_get(), 1, s_no_sector);
+        dvd_trace_print(nv_trace_get(), 1, dvd_open_title_no_sector);
         return r;
     }
     if (r == 1) {
-        dvd_trace_print(nv_trace_get(), 3, s_no_enc);
+        dvd_trace_print(nv_trace_get(), 3, dvd_open_title_no_enc);
         return 0;
     }
     r = dvd_auth_title(d);
     if (NV_FAILED(r)) {
-        dvd_trace_print(nv_trace_get(), 1, s_no_auth);
+        dvd_trace_print(nv_trace_get(), 1, dvd_open_title_no_auth);
         return r;
     }
     r = dvd_read_title_key(d, k[1], k[0]);
     if (NV_FAILED(r)) {
-        dvd_trace_print(nv_trace_get(), 1, s_no_key);
+        dvd_trace_print(nv_trace_get(), 1, dvd_open_title_no_key);
         return r;
     }
     if (fpga) {

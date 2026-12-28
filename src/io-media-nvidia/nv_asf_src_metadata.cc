@@ -81,12 +81,6 @@ struct NvAsfMetadata {
     NvAsfMetaRec *recs;
 };
 
-extern const char s_aspect_x[] __asm__("s_082b0598");
-extern const char s_aspect_y[] __asm__("s_082b05a8");
-extern const char s_peak_ref[] __asm__("s_082b05b8");
-extern const char s_avg_ref[] __asm__("s_082b05d0");
-extern const char s_peak_target[] __asm__("s_082b05ec");
-extern const char s_avg_target[] __asm__("s_082b0600");
 
 struct INvVBase {
     virtual void v0();
@@ -105,17 +99,17 @@ template <int N> int CDemuxAsf::OnMetadata(NvAsfMetadata *m)
     for (unsigned i = 0; i < m->count; i++) {
         unsigned id = m->recs[i].stream;
         NvAvConf &c = m_map[id];
-        if (m->recs[i].name == s_aspect_x)
+        if (m->recs[i].name == "AspectRatioX")
             c.aspect_x = m->recs[i].value;
-        else if (m->recs[i].name == s_aspect_y)
+        else if (m->recs[i].name == "AspectRatioY")
             c.aspect_y = m->recs[i].value;
-        else if (m->recs[i].name == s_peak_ref)
+        else if (m->recs[i].name == "WM/WMADRCPeakReference")
             c.audio.peak_ref = m->recs[i].value;
-        else if (m->recs[i].name == s_avg_ref)
+        else if (m->recs[i].name == "WM/WMADRCAverageReference")
             c.audio.avg_ref = m->recs[i].value;
-        else if (m->recs[i].name == s_peak_target)
+        else if (m->recs[i].name == "WM/WMADRCPeakTarget")
             c.audio.peak_target = m->recs[i].value;
-        else if (m->recs[i].name == s_avg_target)
+        else if (m->recs[i].name == "WM/WMADRCAverageTarget")
             c.audio.avg_target = m->recs[i].value;
     }
     return 0;

@@ -46,7 +46,6 @@ struct gq_Stts : gq_Atom {
     u64 foundEntryTime;
 };
 
-extern const char s_082bc12c[] __asm__("s_082bc12c");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -84,7 +83,7 @@ int mp4_create_stts_atom(gq_Stts **outAtom)
     if (err)
         goto bail;
     self->type = 0x73747473;
-    self->name = s_082bc12c;
+    self->name = "time to sample";
     self->create_from = gq_stts_read;
     self->destroy = gq_stts_destroy;
     self->findSamples = gq_stts_find_samples;

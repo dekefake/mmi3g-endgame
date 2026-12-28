@@ -30,26 +30,10 @@ struct dbg {
     else \
         DBG->verbose = DBG->verbose
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_pml_mutex[] __asm__("s_0829c8dc");
-extern const char msg_nvidia_mutex[] __asm__("s_0829dbac");
-extern const char fmt_set_res[] __asm__("s_0829fae0");
-extern const char str_dvd_prefix[] __asm__("s_0829fb1c");
-extern const char str_region_code[] __asm__("s_0829fb24");
-extern const char fmt_multi_region[] __asm__("s_0829fb30");
-extern const char fmt_region_set[] __asm__("s_0829fb9c");
-extern const char str_parental_control[] __asm__("s_0829fbc8");
-extern const char fmt_parental_set[] __asm__("s_0829fbdc");
-extern const char msg_release_pml[] __asm__("s_0829fc1c");
-extern const char str_language_defaults[] __asm__("s_0829fc50");
-extern const char fmt_name_data[] __asm__("s_0829fc64");
-extern const char fmt_setting[] __asm__("s_0829fc90");
-extern const char fmt_menu_lang[] __asm__("s_0829fcd0");
-extern const char fmt_audio_lang[] __asm__("s_0829fcf4");
-extern const char fmt_subtitle_lang[] __asm__("s_0829fd18");
-extern const char fmt_lang_set[] __asm__("s_0829fd40");
-extern const char fmt_get_res[] __asm__("s_0829fd68");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_pml_mutex[] __asm__("discplayer_parental_pml_mutex");
+extern const char msg_nvidia_mutex[] __asm__("discplayer_create_nvidia_mutex");
 extern char nvidia_mutex[] __asm__("d_082c41ec");
 extern char pml_mutex[] __asm__("d_08380788");
 extern char pml_cond[] __asm__("d_08380790");
@@ -77,15 +61,15 @@ int discplayer_set_resource(void *x, const char *name, void *data, int len)
     struct dp_parental pc;
     char *lang;
 
-    TRACE(fmt_set_res, name, len);
-    if (strnicmp(name, str_dvd_prefix, 4) == 0)
+    TRACE("%.8s  (( %d )) dvdnav set res with %s and data of len %d\n", name, len);
+    if (strnicmp(name, "dvd:", 4) == 0)
         name += 4;
     dp_mutex_lock(nvidia_mutex, msg_nvidia_mutex, src_file, 3358);
-    if (__builtin_strcmp(name, str_region_code) == 0 && len != 0) {
+    if (__builtin_strcmp(name, "region_code") == 0 && len != 0) {
         region = 0;
         bits = *(unsigned char *)data;
         if (bits & (bits - 1)) {
-            TRACE0(fmt_multi_region);
+            TRACE0("%.8s  (( %d )) nVidia DVD navigator does not support multi-region settings, please specify one region only\n");
             dp_mutex_unlock(nvidia_mutex, msg_nvidia_mutex);
             return -22;
         }
@@ -97,27 +81,27 @@ int discplayer_set_resource(void *x, const char *name, void *data, int len)
             }
         }
         DBG->region = region;
-        TRACE(fmt_region_set, DBG->region);
-    } else if (__builtin_strcmp(name, str_parental_control) == 0 && len != 0) {
+        TRACE("%.8s  (( %d )) DVD REGION CODE SET TO %x\n", DBG->region);
+    } else if (__builtin_strcmp(name, "parental_control") == 0 && len != 0) {
         __builtin_memcpy(&pc, data, 4);
         if (pc.level <= 8) {
             __builtin_memcpy((void *)DBG, &pc, 4);
-            TRACE(fmt_parental_set, (unsigned short)(DBG->parental.country >> 8), DBG->parental.country & 0xff,
+            TRACE("%.8s  (( %d )) Parental control set Country %c%c,  Level %d\n", (unsigned short)(DBG->parental.country >> 8), DBG->parental.country & 0xff,
                   DBG->parental.level);
         }
-        TRACE(fmt_line, msg_release_pml);
+        TRACE(fmt_line, "parental control: releasing tmppml requests, if any");
         dp_mutex_lock(pml_mutex, msg_pml_mutex, src_file, 3382);
         pthread_cond_signal(pml_cond);
         dp_mutex_unlock(pml_mutex, msg_pml_mutex);
-    } else if (__builtin_strcmp(name, str_language_defaults) == 0 && len != 0) {
+    } else if (__builtin_strcmp(name, "language_defaults") == 0 && len != 0) {
         lang = (char *)data;
         memcpy((void *)DBG->lang, data, 8);
-        TRACE(fmt_name_data, name, data);
-        TRACE(fmt_setting, name, len, data);
-        TRACE(fmt_menu_lang, lang[0], lang[1]);
-        TRACE(fmt_audio_lang, NV->lang[4], NV->lang[5]);
-        TRACE(fmt_subtitle_lang, NV->lang[2], NV->lang[3]);
-        TRACE0(fmt_lang_set);
+        TRACE("%.8s  (( %d )) name is at %p data is at %p\n", name, data);
+        TRACE("%.8s  (( %d )) setting %s with data of len %d containing %s\n", name, len, data);
+        TRACE("%.8s  (( %d )) menu lang is %c%c\n", lang[0], lang[1]);
+        TRACE("%.8s  (( %d )) audio lang is %c%c\n", NV->lang[4], NV->lang[5]);
+        TRACE("%.8s  (( %d )) subtitle lang is %c%c\n", NV->lang[2], NV->lang[3]);
+        TRACE0("%.8s  (( %d )) language defaults set\n");
     } else {
         dp_mutex_unlock(nvidia_mutex, msg_nvidia_mutex);
         return -48;
@@ -131,18 +115,18 @@ int discplayer_get_resource(void *x, const char *name, void *data, int len)
     int r;
 
     r = 0;
-    TRACE(fmt_get_res, name);
-    if (strnicmp(name, str_dvd_prefix, 4) == 0)
+    TRACE("%.8s  (( %d )) dvd ctrl pnt: get res of %s\n", name);
+    if (strnicmp(name, "dvd:", 4) == 0)
         name += 4;
-    if (__builtin_strcmp(name, str_region_code) == 0 && len != 0) {
+    if (__builtin_strcmp(name, "region_code") == 0 && len != 0) {
         *(unsigned char *)data = DBG->region;
         return 1;
     }
-    if (__builtin_strcmp(name, str_parental_control) == 0 && len != 0) {
+    if (__builtin_strcmp(name, "parental_control") == 0 && len != 0) {
         __builtin_memcpy(data, (void *)DBG, 4);
         return 4;
     }
-    if (__builtin_strcmp(name, str_language_defaults) == 0 && len != 0) {
+    if (__builtin_strcmp(name, "language_defaults") == 0 && len != 0) {
         __builtin_memcpy(data, (void *)DBG->lang, 8);
         return 8;
     }

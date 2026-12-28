@@ -19,13 +19,12 @@ extern char nv_trace_guard __asm__("d_0838079c");
 void nv_cdda_trace_tcf(void) __asm__("FUN_0810d980");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_m_pt[] __asm__("s_082b0fc4");
+extern const char s_m_pt[] __asm__("nv_cdda_open_m_pt");
 extern const char s_assert[] __asm__("s_082b0ec4");
 extern const char s_nvptr_h[] __asm__("s_082b0f14");
-extern const char s_not_opened[] __asm__("s_082b1158");
-extern const char s_start_failed[] __asm__("s_082b1170");
-extern const char s_pos_failed[] __asm__("s_082b1194");
-extern const char s_speed_failed[] __asm__("s_082b11c0");
+extern const char s_not_opened[] __asm__("nv_cdda_play_not_opened");
+extern const char s_start_failed[] __asm__("nv_cdda_play_start_failed");
+extern const char nv_cdda_set_speed_pos_failed[] = "*** Cdda: Failed to set demux position!\n";
 
 #define NV_STDERR ((void *)0x08380678)
 
@@ -178,7 +177,7 @@ int NvCdda::set_speed(float sp)
     speed = sp;
     int r = demux->Seek(t, 0);
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_pos_failed);
+        nv_trace_print(nv_trace_get(), 1, nv_cdda_set_speed_pos_failed);
         return r;
     }
     pos = t;
@@ -190,7 +189,7 @@ int NvCdda::set_speed(float sp)
     clock->SetRate(sp);
     r = demux->SetSpeed(pos, sp);
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_speed_failed);
+        nv_trace_print(nv_trace_get(), 1, "*** Cdda: Failed to set demux speed!\n");
         return r;
     }
     r = demux->Start();

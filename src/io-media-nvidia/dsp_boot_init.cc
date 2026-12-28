@@ -19,24 +19,21 @@ int dsp_watch_create(DspWatch **pw) __asm__("FUN_08145b20");
 int dsp_watch_api_rev(DspWatch *w, int *rev) __asm__("FUN_08145d40");
 dsp_usage *dsp_usage_get0(void) __asm__("FUN_080b0900");
 int dsp_usage_acquire(void *u, int id) __asm__("FUN_080b0660");
-extern const char s_init[] __asm__("s_082b3844");
-extern const char s_watch_create_failed[] __asm__("s_082b3854");
-extern const char s_api_mismatch[] __asm__("s_082b3868");
 
 int CDspBoot::Init()
 {
     CNvLock lock(&m_mutex);
     int r = 0;
     if (m_running == 0) {
-        nv_trace_nop(nv_trace_get_new(), 3, s_init);
+        nv_trace_nop(nv_trace_get_new(), 3, "Booting DSP...\n");
         if (dsp_watch_create((DspWatch **)&m_state) != 0) {
-            nv_trace_print(nv_trace_get(), 1, s_watch_create_failed);
+            nv_trace_print(nv_trace_get(), 1, "** nvTiInit Failed\n");
             r = 0x8000000a;
         }
         int rev;
         dsp_watch_api_rev((DspWatch *)m_state, &rev);
         if (rev != 0x3ed) {
-            nv_trace_print(nv_trace_get(), 1, s_api_mismatch, 0x3ed, rev);
+            nv_trace_print(nv_trace_get(), 1, "ERROR: Version mismatch between host and DSP binaries (Host API rev %d, DSP API rev %d)\n", 0x3ed, rev);
             r = 0x8000000a;
         }
         dsp_usage *u = dsp_usage_get0();

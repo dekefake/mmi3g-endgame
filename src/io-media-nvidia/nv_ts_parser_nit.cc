@@ -41,7 +41,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_nit_version[] __asm__("s_082ba014");
 
 struct CNvBitReader {
     CNvBitReader(const unsigned char *p, unsigned len);
@@ -154,7 +153,7 @@ int CNvTransportParser::OnNITSection(CNvTransportSectionFilter *f)
     if (!f->current || (f->version == m_nitVersion && f->number == f->last))
         return 0;
     if (m_nitVersion != 0xff && f->version != ((m_nitVersion + 1) & 31))
-        nv_trace_nop(nv_trace_get(), 3, s_nit_version, m_nitVersion, f->version);
+        nv_trace_nop(nv_trace_get(), 3, "Found non-sequencial NIT version numbers (Current = %d, Next = %d)\n", m_nitVersion, f->version);
     m_nitVersion = f->version;
     CNvBitReader br(f->buf, f->fill);
     br.Skip(24);

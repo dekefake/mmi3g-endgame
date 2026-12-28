@@ -52,10 +52,6 @@ extern const char s_delay[] __asm__("s_082b3c84");
 extern const char s_delay_failed[] __asm__("s_082b3ca0");
 extern const char s_outconf[] __asm__("s_082b3cb8");
 extern const char s_outconf_failed[] __asm__("s_082b3ce0");
-extern const char s_dtcp[] __asm__("s_082b3d04");
-extern const char s_dtcp_failed[] __asm__("s_082b3d20");
-extern const char s_sad[] __asm__("s_082b3d34");
-extern const char s_sad_failed[] __asm__("s_082b3d54");
 extern const char s_route[] __asm__("s_082b3d70");
 extern const char s_route_failed[] __asm__("s_082b3d8c");
 
@@ -81,11 +77,11 @@ int dsp_mixer_dtcp_set(DspMixer *m, int a, bool b)
     __asm__("" : "+r"(a), "+r"(b), "+r"(m) : "r"(g));
     nv_trace_get(t, g);
     __asm__("" : "+r"(t));
-    nv_trace_nop(&nv_trace_obj, 3, s_dtcp);
+    nv_trace_nop(&nv_trace_obj, 3, "DSP Audio Mixer DtcpSet()\n");
     if (__builtin_expect(m->ready == 0, 0))
         return 0x8000000a;
     if (__builtin_expect(nv_mixer_dtcp(m->dev, m->client, a, !__builtin_expect(b == 0, 0)), 0)) {
-        nv_trace_print(nv_trace_get2(t, g), 1, s_dtcp_failed);
+        nv_trace_print(nv_trace_get2(t, g), 1, "FAILED to set DTCP\n");
         return 0x8000000a;
     }
     return 0;
@@ -99,11 +95,11 @@ int dsp_mixer_sad_set(DspMixer *m, int a, bool b)
     __asm__("" : "+r"(a), "+r"(b), "+r"(m) : "r"(g));
     nv_trace_get(t, g);
     __asm__("" : "+r"(t));
-    nv_trace_nop(&nv_trace_obj, 3, s_sad);
+    nv_trace_nop(&nv_trace_obj, 3, "DSP Audio Mixer SadHeaderSet()\n");
     if (__builtin_expect(m->ready == 0, 0))
         return 0x8000000a;
     if (__builtin_expect(nv_mixer_sad(m->dev, m->client, a, !__builtin_expect(b == 0, 0)), 0)) {
-        nv_trace_print(nv_trace_get2(t, g), 1, s_sad_failed);
+        nv_trace_print(nv_trace_get2(t, g), 1, "FAILED to set SadHeader\n");
         return 0x8000000a;
     }
     return 0;

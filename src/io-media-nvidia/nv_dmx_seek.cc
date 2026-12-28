@@ -19,7 +19,6 @@ void *_Znaj(unsigned int n);
 void avi_trace_tcf(void) __asm__("FUN_08117180");
 void nv_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 
-extern const char s_no_index[] __asm__("s_082b1e64");
 
 static inline struct nv_trace *nv_trace_get(void)
 {
@@ -122,7 +121,7 @@ int nv_dmx_seek(NvDemux *d, long long t, long long e, long long *out)
     if (out)
         *out = -1;
     if (!d->idx) {
-        nv_trace_nop(nv_trace_get(), 3, s_no_index);
+        nv_trace_nop(nv_trace_get(), 3, "No seek table, no seeking\n");
         return 1;
     }
     for (i = 0; i < 2; i++)

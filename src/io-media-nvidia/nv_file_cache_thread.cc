@@ -32,7 +32,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_exiting[] __asm__("s_082bf480");
 
 struct NvNetFileCacheCmdBlock {
     int cmd;
@@ -73,6 +72,6 @@ int CNvFileReadCacheAsync::ThreadFunc()
         if (r)
             break;
     }
-    nv_trace_nop(nv_trace_get(), 3, s_exiting);
+    nv_trace_nop(nv_trace_get(), 3, "CNvFileReadCacheAsync::ThreadFunc Exiting\n");
     return 0;
 }

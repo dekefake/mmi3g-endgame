@@ -42,10 +42,6 @@ static inline fp_trace *fp_trace_get(void)
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 
-extern const char fp_s_boot[] __asm__("s_082aa92c");
-extern const char fp_s_reopen[] __asm__("s_082aa944");
-extern const char fp_s_load[] __asm__("s_082aa970");
-extern const char fp_s_inst[] __asm__("s_082aa98c");
 
 struct FpNotify;
 struct FpNotifyVt {
@@ -106,11 +102,11 @@ int fp_dec_open(FpMedia *const m, int cfg)
     m->priv.dsp = fp_dsp_get();
     err = fp_dsp_boot(m->priv.dsp);
     if (NV_FAILED(err)) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_boot);
+        fp_trace_print(fp_trace_get(), 1, "*** Unable to boot DSP\n");
         return err;
     }
     if (m->priv.sink) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_reopen);
+        fp_trace_print(fp_trace_get(), 1, "*** Trying to open codec without closing!\n");
         m->priv.sink->Stop();
         m->priv.sink->Close();
         delete m->priv.sink;
@@ -118,12 +114,12 @@ int fp_dec_open(FpMedia *const m, int cfg)
     }
     m->priv.sink = new (std::nothrow) FpSink(m->priv.dsp);
     if (__builtin_expect(!m->priv.sink, 0)) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_inst);
+        fp_trace_print(fp_trace_get(), 1, "*** Unable to instantiate decoder instance\n");
         return 0x80000010;
     }
     err = m->priv.sink->Load(m->priv.open_name.c_str(), 0, cfg);
     if (NV_FAILED(err)) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_load);
+        fp_trace_print(fp_trace_get(), 1, "*** Unable to load codec\n");
         return err;
     }
     return 0;

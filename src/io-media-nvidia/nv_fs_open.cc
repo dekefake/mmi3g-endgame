@@ -66,10 +66,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_t[] __asm__("s_082b6f78");
-extern const char s_using[] __asm__("s_082b6f7c");
-extern const char s_open_err[] __asm__("s_082b6f98");
-extern const char s_b[] __asm__("s_082b6fd4");
 
 int nv_fs_url_find(const char *path, void **h) __asm__("FUN_08183820");
 int nv_fs_url_open(const char *path, int access, int mode, INvFile::IHandle **out, void *h, int x) __asm__("FUN_08183b00");
@@ -103,10 +99,10 @@ int nv_fs_open(NvFs *fs, const char *path, int access, int mode, INvFile::IHandl
     }
     switch (__builtin_expect(access, 1)) {
     case 0:
-        strcat(m, s_b);
+        strcat(m, "b");
         break;
     case 1:
-        strcat(m, s_t);
+        strcat(m, "t");
         break;
     default:
         return 0x8000000a;
@@ -114,10 +110,10 @@ int nv_fs_open(NvFs *fs, const char *path, int access, int mode, INvFile::IHandl
     FILE *fp = fopen(path, m);
     if (!fp) {
         const int &err = int(*__get_errno_ptr());
-        nv_trace_print(nv_trace_get(), 1, s_open_err, path, m, err, strerror(err));
+        nv_trace_print(nv_trace_get(), 1, "*** Error opening file (%s, %s), errno = %d, error = %s\n", path, m, err, strerror(err));
         return 0x8000000a;
     }
-    nv_trace_nop(nv_trace_get(), 3, s_using);
+    nv_trace_nop(nv_trace_get(), 3, "Using CNvFileHandleLinux\n");
     INvFile::IHandle *ih = new (std::nothrow) CNvFileHandleLinux(path, fp, mode != 0);
     *out = ih;
     if (!ih) {

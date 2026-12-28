@@ -91,10 +91,6 @@ struct nv_device *nvma_create(void) __asm__("FUN_081519c0");
 int nvma_version(int *major, int *minor) __asm__("FUN_08150ac0");
 int nvma_rm_version(int *v) __asm__("FUN_08150ae0");
 
-extern const char s_rm_version_failed[] __asm__("s_082a55ec");
-extern const char s_version_failed[] __asm__("s_082a5618");
-extern const char s_create_nvma_failed[] __asm__("s_082a5634");
-extern const char s_nvma_exists[] __asm__("s_082a565c");
 
 static __inline__ struct nv_trace *nv_trace_get(void)
 {
@@ -118,22 +114,22 @@ int nedl_nvma_init(struct nedl *self)
     struct nvma_state *s = &self->nvma;
     int major, minor, rm, ok;
     if (__builtin_expect(s->dev != 0, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_nvma_exists);
+        nv_trace_print(nv_trace_get(), 1, "*** NVMA device exists in Init\n");
         return 0x8000000a;
     }
     s->dev = nvma_create();
     if (__builtin_expect(s->dev == 0, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_create_nvma_failed, nv_error_str(nv_get_error()));
+        nv_trace_print(nv_trace_get(), 1, "*** Unable to create NVMA, Error = %s\n", nv_error_str(nv_get_error()));
         return 0x8000000a;
     }
     ok = nvma_version(&major, &minor);
     if (__builtin_expect(ok == 0, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_version_failed);
+        nv_trace_print(nv_trace_get(), 1, "ERROR: NVMAVersion failed");
         return 0x8000000a;
     }
     ok = nvma_rm_version(&rm);
     if (__builtin_expect(ok == 0, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_rm_version_failed);
+        nv_trace_print(nv_trace_get(), 1, "ERROR: NVMAResourceManagerVersion failed");
         return 0x8000000a;
     }
     return 0;

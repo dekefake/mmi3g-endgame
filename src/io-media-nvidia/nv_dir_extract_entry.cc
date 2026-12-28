@@ -36,18 +36,16 @@ __asm__(".set _ZNK10CNvUnicode11ExtractUTF8ERSs, FUN_080b8820\n"
         ".set _ZN10CNvUnicode12AppendLatin1EPKc, FUN_080b7360\n"
         ".global FUN_0822f220\n.set FUN_0822f220, _Z12ExtractEntryP6direntRSsRN12INvDirectory16NvDirectoryEntryE");
 
-extern const char ge_dot[] __asm__("s_082bca14");
-extern const char ge_dotdot[] __asm__("s_082bca18");
-extern const char ge_lost[] __asm__("s_082bc97c");
-extern const char ge_recycler[] __asm__("s_082bc988");
-extern const char ge_slash[] __asm__("s_082bc994");
+extern const char ge_lost[] __asm__("nv_dir_enum_de_lost");
+extern const char ge_recycler[] __asm__("nv_dir_enum_de_recycler");
+extern const char ge_slash[] __asm__("nv_dir_enum_de_slash");
 
 int ExtractEntry(dirent *d, std::string &path, INvDirectory::NvDirectoryEntry &e)
 {
     int r = 0x8000000a;
     std::string name;
     name = d->d_name;
-    if (name != ge_dot && name != ge_dotdot && name != ge_lost && name != ge_recycler && !name.empty()) {
+    if (name != "." && name != ".." && name != ge_lost && name != ge_recycler && !name.empty()) {
         e.name.AssignUTF8(name.c_str());
         struct stat st;
         std::string utf8;

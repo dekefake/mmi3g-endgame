@@ -2,8 +2,6 @@
 /* asmtree-syms: devctl=0x08045690 memcpy=0x0804524c */
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" int devctl(int fd, int cmd, void *data, int n, int *info);
-extern const char s_query[] __asm__("s_082b4a94");
-extern const char s_program[] __asm__("s_082b4a9c");
 
 struct nvdsp_client {
     int id;
@@ -69,7 +67,7 @@ int nvdsp_query_sub(int id, int dev, unsigned int sub, void *p)
     q.id = id;
     q.dev = dev;
     q.sub = sub;
-    unsigned int off = nvdsp_extra_param_size(s_query, sub, nvdsp_query_params, &extra);
+    unsigned int off = nvdsp_extra_param_size("QUERY", sub, nvdsp_query_params, &extra);
     if (off > sizeof q.data)
         return 5;
     nvdsp_client *f = nvdsp_find(id, dev);
@@ -94,7 +92,7 @@ int nvdsp_program_sub(int id, int dev, unsigned int sub, void *p)
     q.id = id;
     q.dev = dev;
     q.sub = sub;
-    unsigned int off = nvdsp_extra_param_size(s_program, sub, nvdsp_program_params, &extra);
+    unsigned int off = nvdsp_extra_param_size("PROGRAM", sub, nvdsp_program_params, &extra);
     if (off > sizeof q.data)
         return 5;
     nvdsp_client *f = nvdsp_find(id, dev);

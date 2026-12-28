@@ -32,7 +32,7 @@ static inline gs_trace *gs_trace_get(void)
     return &gs_trace_obj;
 }
 
-extern const char gs_s_destroy[] __asm__("s_082bc3dc");
+extern const char avsync_ctor_gs_s_destroy[] = "nvTiAVSyncDestroyClock failed\n";
 
 int dsp_boot_state(void *d) __asm__("FUN_08143900");
 int nvTiAVSyncDestroyClock(void *ctx, void *clock) __asm__("FUN_08226d00");
@@ -53,7 +53,7 @@ void gs_avsync::Close()
 {
     if (clock) {
         if (nvTiAVSyncDestroyClock(ctx, clock))
-            gs_trace_print(gs_trace_get(), 1, gs_s_destroy);
+            gs_trace_print(gs_trace_get(), 1, avsync_ctor_gs_s_destroy);
         clock = 0;
     }
 }

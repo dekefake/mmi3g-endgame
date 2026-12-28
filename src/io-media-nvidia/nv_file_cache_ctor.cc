@@ -14,7 +14,6 @@ __asm__(".set _ZN7fc_ListD1Ev, FUN_0824b280");
 __asm__(".set _ZN8fc_Cache4readEv, FUN_0824adc0");
 __asm__(".set _ZN8fc_Cache5writeEv, FUN_0824ade0");
 
-extern const char fc_name[] __asm__("s_082bf468");
 
 int NvThreadPriority(int p) throw();
 
@@ -67,7 +66,7 @@ struct fc_Entry {
 
 struct fc_Base : CNvThread {
     fc_List list;
-    fc_Base() : CNvThread(fc_name, NvThreadPriority(11), 1), list(32) {}
+    fc_Base() : CNvThread("NvFileReadCacheAsync", NvThreadPriority(11), 1), list(32) {}
     virtual void b0();
     virtual ~fc_Base() {}
 };

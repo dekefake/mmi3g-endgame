@@ -39,17 +39,15 @@ static inline fq_trace *fq_trace_get(void)
 static inline bool FQ_FAILED(int r) { return r < 0; }
 static inline bool FQ_SUCCEEDED(int r) { return r >= 0; }
 
-extern const char fq_s_m_pt[] __asm__("s_082b939c");
-extern const char fq_s_assert[] __asm__("s_082b93a4");
-extern const char fq_s_nvptr_h[] __asm__("s_082b93c4");
-extern const char fq_s_get_data[] __asm__("s_082b93f4");
-extern const char fq_s_where[] __asm__("s_082b93fc");
-extern const char fq_s_file[] __asm__("s_082b9408");
-extern const char fq_s_pct_s[] __asm__("s_082b9438");
-extern const char fq_s_cd_failed[] __asm__("s_082b943c");
-extern const char fq_s_err[] __asm__("s_082b945c");
-extern const char fq_s_read_sector[] __asm__("s_082b9464");
-extern const char fq_s_file_failed[] __asm__("s_082b9470");
+extern const char fq_s_m_pt[] __asm__("nv_file_dvd_auth_open_fq_s_m_pt");
+extern const char fq_s_assert[] __asm__("nv_file_dvd_auth_open_fq_s_assert");
+extern const char fq_s_nvptr_h[] __asm__("nv_file_dvd_auth_open_fq_s_nvptr_h");
+extern const char fq_s_get_data[] __asm__("nv_dvd_file_get_data_fq_s_get_data");
+extern const char fq_s_where[] __asm__("nv_dvd_file_get_data_fq_s_where");
+extern const char fq_s_file[] __asm__("nv_dvd_file_get_data_fq_s_file");
+extern const char fq_s_pct_s[] __asm__("nv_dvd_file_get_data_fq_s_pct_s");
+extern const char fq_s_cd_failed[] __asm__("nv_dvd_file_get_data_fq_s_cd_failed");
+extern const char fq_s_err[] __asm__("nv_dvd_file_get_data_fq_s_err");
 
 #define FQ_STDERR ((void *)0x08380678)
 
@@ -132,8 +130,8 @@ int fq_read_sector(FqFile *f, unsigned lba, int buf)
 {
     int r = f->sink->ReadSector(lba, buf);
     if (__builtin_expect(FQ_FAILED(r), 1)) {
-        fq_trace_print(fq_trace_get(), 1, fq_s_where, fq_s_file, 0x17c, fq_s_read_sector);
-        fq_trace_print(fq_trace_get(), 1, fq_s_pct_s, fq_s_file_failed);
+        fq_trace_print(fq_trace_get(), 1, fq_s_where, fq_s_file, 0x17c, "ReadSector");
+        fq_trace_print(fq_trace_get(), 1, fq_s_pct_s, "DVDFile::ReadSector() failed");
         fq_trace_print(fq_trace_get(), 1, fq_s_err, fq_error_string(r));
         return r;
     }

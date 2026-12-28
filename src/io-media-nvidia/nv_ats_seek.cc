@@ -33,9 +33,9 @@ static inline nv_trace *nv_trace_get(void)
 }
 
 extern const char s_go_continue[] __asm__("s_082bbe98");
-extern const char s_go_start[] __asm__("s_082bbe18");
-extern const char s_go_play[] __asm__("s_082bbe3c");
-extern const char s_go_pause[] __asm__("s_082bbe64");
+extern const char s_go_start[] __asm__("nv_nav_play_program_go_start");
+extern const char s_go_play[] __asm__("nv_nav_play_program_go_play");
+extern const char s_go_pause[] __asm__("nv_nav_play_program_go_pause");
 
 struct go_pgc;
 

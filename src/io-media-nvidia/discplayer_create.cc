@@ -76,50 +76,18 @@ struct iom_graph {
     char pad5[600 - 0x254];
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
 extern char nvidia_mutex[] __asm__("d_082c41ec");
-extern const char msg_nvidia_mutex[] __asm__("s_0829dbac");
-extern const char msg_init_in[] __asm__("s_0829dbbc");
-extern const char msg_init_out[] __asm__("s_0829dbd0");
-extern const char msg_init_failed[] __asm__("s_0829dbe8");
-extern const char msg_dvdnavigator_init[] __asm__("s_0829dc04");
-extern const char msg_dvdtrackplayer_init[] __asm__("s_0829dc18");
-extern const char msg_cl_mutex[] __asm__("s_0829dc2c");
-extern const char msg_cleanup_early[] __asm__("s_0829dc38");
-extern const char msg_cleanup_in[] __asm__("s_0829dc88");
-extern const char msg_cleanup_out[] __asm__("s_0829dca0");
-extern const char msg_create_in[] __asm__("s_0829dcb8");
-extern const char msg_graph_type[] __asm__("s_0829dcd0");
-extern const char str_dvdtrackplayer[] __asm__("s_0829dcf4");
-extern const char str_discplayer[] __asm__("s_0829dd04");
-extern const char str_dvdnavigator[] __asm__("s_0829dd10");
+extern const char discplayer_create_nvidia_mutex[] = "&nvidia_mutex";
+extern const char discplayer_create_init_in[] = "discplayer_init: IN";
+extern const char discplayer_create_init_out[] = "discplayer_init: OUT";
+extern const char discplayer_create_init_failed[] = "discplayer_init FAILED: OUT";
+extern const char discplayer_create_dvdnavigator_init[] = "dvdnavigator_init";
+extern const char discplayer_create_dvdtrackplayer_init[] = "dvdtrackplayer_init";
+extern const char discplayer_create_cl_mutex[] = "&cl->mutex";
 extern const char str_empty[] __asm__("s_0829c428");
-extern const char msg_player_created[] __asm__("s_0829dd20");
-extern const char msg_fail_cond[] __asm__("s_0829dd40");
-extern const char msg_fail_event[] __asm__("s_0829dd48");
-extern const char msg_fail_gr[] __asm__("s_0829dd50");
-extern const char msg_fail_stop[] __asm__("s_0829dd54");
-extern const char msg_fail_io[] __asm__("s_0829dd5c");
-extern const char msg_create_out[] __asm__("s_0829dd64");
-extern const char msg_stop_mutex[] __asm__("s_0829cae4");
-extern const char msg_destroy_in[] __asm__("s_0829dd7c");
-extern const char msg_join_stopper[] __asm__("s_0829ddd0");
-extern const char msg_join_trackplayer[] __asm__("s_0829ddf4");
-extern const char msg_destroy_out[] __asm__("s_0829de2c");
-extern const char msg_attach_in[] __asm__("s_0829de44");
-extern const char str_dvd_prefix[] __asm__("s_0829de60");
-extern const char msg_mme_chapter[] __asm__("s_0829de68");
-extern const char msg_trackplayer_pos[] __asm__("s_0829de9c");
-extern const char msg_changing_device[] __asm__("s_0829ded4");
-extern const char msg_attach_open[] __asm__("s_0829defc");
-extern const char msg_attach_close[] __asm__("s_0829df34");
-extern const char msg_region_failed[] __asm__("s_0829df6c");
-extern const char msg_playing_from[] __asm__("s_0829dfb8");
-extern const char msg_bad_url[] __asm__("s_0829dfd8");
-extern const char msg_attach_out[] __asm__("s_0829e010");
-extern const char msg_detach_in[] __asm__("s_0829e030");
-extern const char msg_detach_out[] __asm__("s_0829e04c");
+extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
 
 extern "C" {
 long time(long *t);
@@ -173,23 +141,23 @@ struct discplayer *discplayer_init(void *arg)
     struct discplayer *p;
     int r;
 
-    dp_mutex_lock(nvidia_mutex, msg_nvidia_mutex, src_file, 1345);
-    TRACE(fmt_line, msg_init_in);
+    dp_mutex_lock(nvidia_mutex, discplayer_create_nvidia_mutex, src_file, 1345);
+    TRACE(fmt_line, discplayer_create_init_in);
     nv_global_init();
     p = (struct discplayer *)calloc(1, 24);
     if (p) {
         r = pthread_mutex_init(p->mutex, 0);
         if (r == 0) {
             p->x0 = p->x4 = 0;
-            TRACE(fmt_line, msg_init_out);
-            dp_mutex_unlock(nvidia_mutex, msg_nvidia_mutex);
+            TRACE(fmt_line, discplayer_create_init_out);
+            dp_mutex_unlock(nvidia_mutex, discplayer_create_nvidia_mutex);
             return p;
         }
         free(p);
         errno = r;
     }
-    dp_mutex_unlock(nvidia_mutex, msg_nvidia_mutex);
-    TRACE(fmt_line, msg_init_failed);
+    dp_mutex_unlock(nvidia_mutex, discplayer_create_nvidia_mutex);
+    TRACE(fmt_line, discplayer_create_init_failed);
     return 0;
 }
 
@@ -198,7 +166,7 @@ struct discplayer *dvdnavigator_init(void *arg)
     struct discplayer *p;
 
     p = discplayer_init(arg);
-    TRACE(fmt_line, msg_dvdnavigator_init);
+    TRACE(fmt_line, discplayer_create_dvdnavigator_init);
     if (p)
         p->flags |= 4;
     return p;
@@ -209,7 +177,7 @@ struct discplayer *dvdtrackplayer_init(void *arg)
     struct discplayer *p;
 
     p = discplayer_init(arg);
-    TRACE(fmt_line, msg_dvdtrackplayer_init);
+    TRACE(fmt_line, discplayer_create_dvdtrackplayer_init);
     if (p)
         p->flags |= 2;
     return p;
@@ -217,16 +185,16 @@ struct discplayer *dvdtrackplayer_init(void *arg)
 
 void discplayer_cleanup(struct discplayer *cl)
 {
-    dp_mutex_lock(cl->mutex, msg_cl_mutex, src_file, 1380);
+    dp_mutex_lock(cl->mutex, discplayer_create_cl_mutex, src_file, 1380);
     if (cl->x4)
-        puts(msg_cleanup_early);
-    TRACE(fmt_line, msg_cleanup_in);
-    dp_mutex_lock(nvidia_mutex, msg_nvidia_mutex, src_file, 1384);
+        puts("Test graph's cleanup() was called before all the graphs have been destroyed!");
+    TRACE(fmt_line, "discplayer_cleanup: IN");
+    dp_mutex_lock(nvidia_mutex, discplayer_create_nvidia_mutex, src_file, 1384);
     nv_global_fini();
-    dp_mutex_unlock(nvidia_mutex, msg_nvidia_mutex);
-    dp_mutex_unlock(cl->mutex, msg_cl_mutex);
+    dp_mutex_unlock(nvidia_mutex, discplayer_create_nvidia_mutex);
+    dp_mutex_unlock(cl->mutex, discplayer_create_cl_mutex);
     pthread_mutex_destroy(cl->mutex);
-    TRACE(fmt_line, msg_cleanup_out);
+    TRACE(fmt_line, "discplayer_cleanup: OUT");
     free(cl);
 }
 
@@ -234,8 +202,8 @@ struct iom_graph *discplayer_create(struct discplayer *cl, void *owner, int x)
 {
     struct iom_graph *g;
 
-    TRACE(fmt_line, msg_create_in);
-    TRACE(msg_graph_type, (cl->flags & 4) ? str_dvdnavigator : (cl->flags & 2) ? str_dvdtrackplayer : str_discplayer);
+    TRACE(fmt_line, "discplayer_create: IN");
+    TRACE("%.8s  (( %d )) Graph is type %s\n", (cl->flags & 4) ? "DVDNAVIGATOR" : (cl->flags & 2) ? "DVDTRACKPLAYER" : "DISCPLAYER");
     g = (struct iom_graph *)calloc(1, 600);
     if (g) {
         g->owner = owner;
@@ -262,28 +230,28 @@ struct iom_graph *discplayer_create(struct discplayer *cl, void *owner, int x)
                             g->name = strdup(str_empty);
                             memset(g->ev, 255, 12);
                             g->sp = 255;
-                            dp_mutex_lock(cl->mutex, msg_cl_mutex, src_file, 1435);
+                            dp_mutex_lock(cl->mutex, discplayer_create_cl_mutex, src_file, 1435);
                             g->id = ++cl->x0;
                             cl->x4++;
-                            dp_mutex_unlock(cl->mutex, msg_cl_mutex);
-                            TRACE(fmt_line, msg_player_created);
+                            dp_mutex_unlock(cl->mutex, discplayer_create_cl_mutex);
+                            TRACE(fmt_line, "nVidia DVD player created.....");
                             return g;
                         }
-                        TRACE(fmt_line, msg_fail_cond);
+                        TRACE(fmt_line, "cond");
                         pthread_mutex_destroy(g->event_mutex);
                     }
-                    TRACE(fmt_line, msg_fail_event);
+                    TRACE(fmt_line, "event");
                     pthread_mutex_destroy(g->gr_mutex);
                 }
-                TRACE(fmt_line, msg_fail_gr);
+                TRACE(fmt_line, "gr");
                 pthread_mutex_destroy(g->stop_mutex);
             }
-            TRACE(fmt_line, msg_fail_stop);
+            TRACE(fmt_line, "stop");
         }
-        TRACE(fmt_line, msg_fail_io);
+        TRACE(fmt_line, "reg io");
         free(g);
     }
-    puts(msg_create_out);
+    puts("discplayer_create: OUT");
     return 0;
 }
 
@@ -292,7 +260,7 @@ void discplayer_destroy(struct iom_graph *g)
     struct discplayer *cl;
 
     cl = g->cl;
-    TRACE(msg_destroy_in, g->id);
+    TRACE("%.8s  (( %d )) discplayer_destroy: IN Destroying discplayer graph #%u entering \n", g->id);
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 1464);
     if (g->xf0) {
         free(g->xf0);
@@ -301,22 +269,22 @@ void discplayer_destroy(struct iom_graph *g)
     dp_shutdown(g, 1);
     nv_io_release_input(g->io);
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
-    TRACE(msg_join_stopper, g->x34);
+    TRACE("%.8s  (( %d )) Joining stopper %d\n", g->x34);
     pthread_join(g->x34, 0);
-    TRACE(msg_join_trackplayer, g->play_thread);
+    TRACE("%.8s  (( %d )) Joining trackplayer behavior thread %d\n", g->play_thread);
     pthread_join(g->play_thread, 0);
     pthread_join(g->x30, 0);
     nv_io_deregister(g->io);
-    dp_mutex_lock(cl->mutex, msg_cl_mutex, src_file, 1495);
+    dp_mutex_lock(cl->mutex, discplayer_create_cl_mutex, src_file, 1495);
     cl->x4--;
-    dp_mutex_unlock(cl->mutex, msg_cl_mutex);
+    dp_mutex_unlock(cl->mutex, discplayer_create_cl_mutex);
     pthread_mutex_destroy(g->gr_mutex);
     pthread_mutex_destroy(g->stop_mutex);
     pthread_mutex_destroy(g->event_mutex);
     pthread_cond_destroy(g->cond);
     free(g->name);
     free(g);
-    TRACE(fmt_line, msg_destroy_out);
+    TRACE(fmt_line, "discplayer_destroy: OUT");
 }
 
 int discplayer_attach_input(struct iom_graph *g, const char *url, unsigned long long track)
@@ -329,10 +297,10 @@ int discplayer_attach_input(struct iom_graph *g, const char *url, unsigned long 
 
     dev = 0;
     memset(&err, 0, 16);
-    TRACE(fmt_line, msg_attach_in);
+    TRACE(fmt_line, "discplayer_attach_input: IN");
     g->state &= ~4;
-    if (strnicmp(url, str_dvd_prefix, 4) == 0) {
-        TRACE(msg_mme_chapter, url);
+    if (strnicmp(url, "DVD:", 4) == 0) {
+        TRACE("%.8s  (( %d )) URL is from MME chapter fid (%s)\n", url);
         dev = strdup(url + 4);
         if (dev && (p = nv_strrchr(dev, '/'))) {
             *p = 0;
@@ -340,24 +308,24 @@ int discplayer_attach_input(struct iom_graph *g, const char *url, unsigned long 
             if ((p = nv_strrchr(dev, '/'))) {
                 *p = 0;
                 g->title = strtoul(p + 1, 0, 10);
-                TRACE(msg_trackplayer_pos, g->title, g->chapter);
+                TRACE("%.8s  (( %d )) DVD Trackplayer: Title %d, Chapter %d\n", g->title, g->chapter);
                 if (g->name == 0 || __builtin_strcmp(g->name, dev) != 0) {
-                    TRACE(msg_changing_device, dev);
+                    TRACE("%.8s  (( %d )) changing device to %s\n", dev);
                     free(g->name);
                     fd = open(dev, 0);
                     if (fd > -1) {
-                        TRACE(msg_attach_open, fd);
+                        TRACE("%.8s  (( %d )) OPEN:: discplayer_attach_input: fd %d\n", fd);
                         devctl(fd, 0x41000210, buf, 256, 0);
                         close(fd);
-                        TRACE(msg_attach_close, fd);
+                        TRACE("%.8s  (( %d )) CLOSE:: discplayer_attach_input: fd %d\n", fd);
                         free(dev);
                         dev = strdup(buf);
                     }
                     g->name = dev;
                     if (dp_region_check(g, g->name))
-                        TRACE(fmt_line, msg_region_failed);
+                        TRACE(fmt_line, "Region check failed... region not acquireable or region assignment mismatch");
                     g->track = track;
-                    TRACE(msg_playing_from, g->name);
+                    TRACE("%.8s  (( %d )) playing from %s\n", g->name);
                     return 0;
                 }
                 free(dev);
@@ -367,8 +335,8 @@ int discplayer_attach_input(struct iom_graph *g, const char *url, unsigned long 
         free(dev);
     }
     err.code = 0x20001;
-    graph_error(g->err_handle, &err, msg_bad_url);
-    TRACE(fmt_line, msg_attach_out);
+    graph_error(g->err_handle, &err, "Navigator url not in form DVD:/device/title#/chapter#");
+    TRACE(fmt_line, "discplayer_attach_input: OUT");
     return -1;
 }
 
@@ -376,16 +344,16 @@ int discplayer_detach_input(struct iom_graph *g)
 {
     struct graph_err err;
 
-    TRACE(fmt_line, msg_detach_in);
+    TRACE(fmt_line, "discplayer_detach_input: IN");
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 1562);
     if (nv_io_busy(g->clock) != 0 || !(g->state & 0x20)) {
         memset(&err, 0, 16);
         err.code = 0x20002;
-        graph_error(g->err_handle, &err, msg_bad_url);
+        graph_error(g->err_handle, &err, "Navigator url not in form DVD:/device/title#/chapter#");
         dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
         return -1;
     }
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
-    TRACE(fmt_line, msg_detach_out);
+    TRACE(fmt_line, "discplayer_detach_input: OUT");
     return 0;
 }

@@ -40,7 +40,6 @@ typedef struct Mp4Tref {
     void *atom_list;
 } Mp4Tref;
 
-extern const char s_082bc0f4[] __asm__("s_082bc0f4");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -76,7 +75,7 @@ int mp4_create_tref_atom(Mp4Tref **outAtom)
         goto bail;
     }
     self->type = 0x74726566;
-    self->name = s_082bc0f4;
+    self->name = "track reference";
     self->create_from = tref_read;
     self->destroy = tref_destroy;
     err = mp4_list_create(&self->atom_list);

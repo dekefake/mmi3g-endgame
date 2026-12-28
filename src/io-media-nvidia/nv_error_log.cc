@@ -13,13 +13,6 @@ typedef std::basic_string<unsigned short> ustr;
 template<> void ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
 template<> ustr::size_type ustr::_S_empty_rep_storage[4];
 
-extern const char s_errors_log[] __asm__("s_082c1500");
-extern const char s_not_m_pt[] __asm__("s_082c150c");
-extern const char s_nvptr_h[] __asm__("s_082c1514");
-extern const char s_assert[] __asm__("s_082c152c");
-extern const char s_dash[] __asm__("s_082c154c");
-extern const char s_fmt[] __asm__("s_082c1550");
-extern const char s_m_pt[] __asm__("s_082c1568");
 
 #define NV_STDERR ((FILE *)0x08380678)
 
@@ -35,12 +28,12 @@ template <class T> struct NvPtr {
     }
     T *operator->()
     {
-        (m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(NV_STDERR, "%s:%d: NV_ASSERT failed: %s\n", "common/include/NvPtr.h", 0x85, "m_pT") && --*(volatile int *)0);
         return m_pT;
     }
     T **operator&()
     {
-        (!m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x6a, s_not_m_pt) && --*(volatile int *)0);
+        (!m_pT) || (fprintf(NV_STDERR, "%s:%d: NV_ASSERT failed: %s\n", "common/include/NvPtr.h", 0x6a, "!m_pT") && --*(volatile int *)0);
         return &m_pT;
     }
 };
@@ -100,7 +93,7 @@ void nel_log(const char *msg, const char *file, int line)
     nel_media_dir(&dir, 1, 1);
     std::string path;
     nel_get_path(dir, path);
-    path += s_errors_log;
+    path += "/errors.log";
     NvPtr<nel_file> f;
     if (__builtin_expect(NV_SUCCEEDED(nel_fs_get()->Open(path.c_str(), 1, 3, &f, 0)), 0)) {
         char ts[256];
@@ -112,11 +105,11 @@ void nel_log(const char *msg, const char *file, int line)
             if (ts[0])
                 ts[strlen(ts) - 1] = 0;
             if (ts[0])
-                strcat(ts, s_dash);
+                strcat(ts, " - ");
         } else {
             ts[0] = 0;
         }
-        sprintf(out, s_fmt, ts, msg, file, line);
+        sprintf(out, "%s%s File: %s Line: %d", ts, msg, file, line);
         f->Write(out);
         f->Close();
     }

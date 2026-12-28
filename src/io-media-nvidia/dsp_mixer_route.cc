@@ -44,8 +44,6 @@ extern const char s_dtcp[] __asm__("s_082b3d04");
 extern const char s_dtcp_failed[] __asm__("s_082b3d20");
 extern const char s_sad[] __asm__("s_082b3d34");
 extern const char s_sad_failed[] __asm__("s_082b3d54");
-extern const char s_route[] __asm__("s_082b3d70");
-extern const char s_route_failed[] __asm__("s_082b3d8c");
 
 int nv_mixer_delay(int a, int b, int c, int d) __asm__("FUN_08147160");
 int nv_mixer_outconf(int a, int b, int c, int d) __asm__("FUN_081471e0");
@@ -64,11 +62,11 @@ struct DspMixer {
 int dsp_mixer_route(DspMixer *m, int a, int b) __asm__("FUN_08145540");
 int dsp_mixer_route(DspMixer *m, int a, int b)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_route);
+    nv_trace_nop(nv_trace_get(), 3, "DSP Audio Mixer Route()\n");
     if (__builtin_expect(m->ready == 0, 0))
         return 0x8000000a;
     if (__builtin_expect(nv_mixer_route(m->dev, m->client, a, b), 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_route_failed);
+        nv_trace_print(nv_trace_get(), 1, "FAILED to route\n");
         return 0x8000000a;
     }
     return 0;

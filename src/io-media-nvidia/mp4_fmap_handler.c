@@ -34,8 +34,6 @@ typedef struct gs_Fdh {
     gs_Fmo *mapping_object;
 } gs_Fdh;
 
-extern const char s_082bc344[] __asm__("s_082bc344");
-extern const char s_082bc34c[] __asm__("s_082bc34c");
 
 unsigned strlen(const char *s);
 int strncmp(const char *a, const char *b, unsigned n);
@@ -124,7 +122,7 @@ int gs_fdh_canonical_path(gs_Stream *is, gs_DataEntry *entry, char **out)
     }
     err = 0;
     fname = entry->location;
-    if (strncmp(fname, s_082bc344, 7) == 0 || strncmp(fname, s_082bc34c, 7) == 0) {
+    if (strncmp(fname, "file://", 7) == 0 || strncmp(fname, "file|//", 7) == 0) {
         err = mp4_set_handle_size(out, strlen(fname + 6));
         if (err)
             goto bail;

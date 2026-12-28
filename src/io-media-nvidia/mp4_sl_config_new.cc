@@ -79,7 +79,7 @@ struct gq_SlConfig : gq_Desc {
     void *extensionDescriptors;
 };
 
-extern const char s_082bc1c8[] __asm__("s_082bc1c8");
+extern const char mp4_sl_config_new_082bc1c8[] = "MP4SLConfigDescriptor";
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_encode_base_desc(gq_Desc *d, char *buf) __asm__("FUN_0813e660");
@@ -101,7 +101,7 @@ static inline int gq_create(u32 tag, u32 size, u32 bytesRead, gq_Desc **outDesc)
         BAILWITHERROR(-3)
     self->tag = tag;
     self->size = size;
-    self->name = s_082bc1c8;
+    self->name = mp4_sl_config_new_082bc1c8;
     self->bytes_read = bytesRead;
     self->create_from = gq_sl_read;
     self->calc_size = gq_sl_calc_size;

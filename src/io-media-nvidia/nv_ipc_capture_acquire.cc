@@ -5,9 +5,8 @@ extern "C" void *_Znaj(unsigned int n);
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 
-extern const char nv_ptr_fmt[] __asm__("s_082b163c");
-extern const char nv_ptr_file[] __asm__("s_082b165c");
-extern const char s_m_pt[] __asm__("s_082b1738");
+extern const char nv_ptr_fmt[] __asm__("nv_video_ipc_thread_ctor_ptr_fmt");
+extern const char nv_ptr_file[] __asm__("nv_video_ipc_thread_ctor_ptr_file");
 #define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, nv_ptr_fmt, nv_ptr_file, l, s) && --*(volatile int *)0))
 
 struct Lock {
@@ -52,9 +51,10 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_fmt_s[] __asm__("s_082b1714");
-extern const char s_acquiring[] __asm__("s_082b1718");
-extern const char s_dot[] __asm__("d_082b1540");
+extern const char s_fmt_s[] __asm__("nv_ipc_capture_fmt_s");
+extern const char nv_ipc_capture_acquire_acquiring[] = "NEDL: Acquiring Capture Unit\n";
+extern const char nv_ipc_capture_acquire_m_pt[] = "m_pT";
+extern const char s_dot[] __asm__("nv_render_mgr_output_path");
 
 struct NvObj;
 struct NvObjVt {
@@ -87,7 +87,7 @@ template <class T> struct NvPtr {
     T *m_pT;
     T *operator->()
     {
-        NV_ASSERT(m_pT, s_m_pt, 133);
+        NV_ASSERT(m_pT, nv_ipc_capture_acquire_m_pt, 133);
         return m_pT;
     }
 };
@@ -180,7 +180,7 @@ int NvIpcCap:: AcquireCaptureUnit(void *in, int *res)
 {
     Notify(3);
     *res = 0;
-    nv_trace_print(nv_trace_get(), 3, s_fmt_s, s_acquiring);
+    nv_trace_print(nv_trace_get(), 3, s_fmt_s, nv_ipc_capture_acquire_acquiring);
     NvDisp *d = nv_display_get();
     d->vt->v5(d, st.busy);
     NvIpcBlk *b = &blk;

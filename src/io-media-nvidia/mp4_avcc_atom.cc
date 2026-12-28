@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: s_082b33e4=0x082b33e4 memcpy=0x0804524c */
+/* asmtree-syms: "avcC atom"=0x082b33e4 memcpy=0x0804524c */
 typedef unsigned u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -40,7 +40,6 @@ struct Mp4AvcCAtom : Mp4Atom {
     u8 **pps;
 };
 
-extern const char s_082b33e4[] __asm__("s_082b33e4");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -69,7 +68,7 @@ int mp4_create_avcc_atom(Mp4AvcCAtom **outAtom)
         goto bail;
     }
     self->type = 0x61766343;
-    self->name = s_082b33e4;
+    self->name = "avcC atom";
     self->destroy = avcc_destroy;
     self->create_from = avcc_read;
     self->calc_size = avcc_calc_size;

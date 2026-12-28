@@ -108,13 +108,9 @@ struct iom_graph {
     long long pos;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_stop_mutex[] __asm__("s_0829cae4");
-extern const char msg_ipod_rewind[] __asm__("s_0829cc44");
-extern const char fmt_seek[] __asm__("s_0829cca4");
-extern const char fmt_title_time_play[] __asm__("s_0829ccdc");
-extern const char msg_ipod_rewind_end[] __asm__("s_0829cd48");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
 
 extern "C" {
 namespace std {
@@ -145,22 +141,22 @@ void *dp_ipod_rewind(void *arg)
     dp_uop *uop = nvptr_deref(&dp_nav(gr->clock)->player)->uop();
     nv_sync sync;
 
-    TRACE(fmt_line, msg_ipod_rewind);
+    TRACE(fmt_line, "ipod_rewind - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -");
     dp_mutex_lock(gr->stop_mutex, msg_stop_mutex, src_file, 797);
     if (nvptr_get(gr->clock)) {
         dp_command(gr, (void *)1000, 0);
         if (gr->title && gr->chapter) {
             dp_play_chapter(gr, gr->title, gr->chapter, 0, 0);
-            TRACE(fmt_seek, gr->title, gr->chapter);
+            TRACE("%.8s  (( %d )) IPOD_REWIND: Seek title %d, chapter %d\n", gr->title, gr->chapter);
         } else {
             r = dp_block_wait(&sync, uop->title_time_play(gr->title, NvHmsf(gr->pos), &sync));
-            TRACE(fmt_title_time_play, gr->title, gr->pos);
+            TRACE("%.8s  (( %d )) IPOD_REWIND: TitleTimePlay ( title == %d, time (chapter_start_time = %lld, sync_object )\n", gr->title, gr->pos);
         }
         delay(50);
     }
     gr->rewind_thread = -1;
     dp_mutex_unlock(gr->stop_mutex, msg_stop_mutex);
     pthread_detach(pthread_self());
-    TRACE(fmt_line, msg_ipod_rewind_end);
+    TRACE(fmt_line, "/ipod_rewind");
     return 0;
 }

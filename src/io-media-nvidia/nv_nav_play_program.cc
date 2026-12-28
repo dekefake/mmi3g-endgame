@@ -32,11 +32,10 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_go_program[] __asm__("s_082bbe00");
-extern const char s_go_start[] __asm__("s_082bbe18");
-extern const char s_go_play[] __asm__("s_082bbe3c");
-extern const char s_go_pause[] __asm__("s_082bbe64");
-extern const char s_go_asvun[] __asm__("s_082bbe88");
+extern const char nv_nav_play_program_go_program[] = "Play ATS program %d\n";
+extern const char nv_nav_play_program_go_start[] = "  Start Time = %8.8X (%d seconds)\n";
+extern const char nv_nav_play_program_go_play[] = "  Playback Time = %8.8X (%d seconds)\n";
+extern const char nv_nav_play_program_go_pause[] = "  Pause Time = %8.8X (%d seconds)\n";
 
 struct go_pgc;
 
@@ -93,12 +92,12 @@ int go_ats::PlayProgram(int prog)
 {
     go_pgc *pgc = go_get_pgc(dvd()->info());
     this->prog = prog;
-    nv_trace_nop(nv_trace_get(), 3, s_go_program, prog);
-    nv_trace_nop(nv_trace_get(), 3, s_go_start, go_pgc_start(pgc, prog), go_pgc_start(pgc, prog) / 90000);
-    nv_trace_nop(nv_trace_get(), 3, s_go_play, go_pgc_play(pgc, prog), go_pgc_play(pgc, prog) / 90000);
-    nv_trace_nop(nv_trace_get(), 3, s_go_pause, go_pgc_pause(pgc, prog), go_pgc_pause(pgc, prog) / 90000);
+    nv_trace_nop(nv_trace_get(), 3, nv_nav_play_program_go_program, prog);
+    nv_trace_nop(nv_trace_get(), 3, nv_nav_play_program_go_start, go_pgc_start(pgc, prog), go_pgc_start(pgc, prog) / 90000);
+    nv_trace_nop(nv_trace_get(), 3, nv_nav_play_program_go_play, go_pgc_play(pgc, prog), go_pgc_play(pgc, prog) / 90000);
+    nv_trace_nop(nv_trace_get(), 3, nv_nav_play_program_go_pause, go_pgc_pause(pgc, prog), go_pgc_pause(pgc, prog) / 90000);
     int asvun = go_still_asvun(pgc, prog);
-    nv_trace_nop(nv_trace_get(), 3, s_go_asvun, asvun);
+    nv_trace_nop(nv_trace_get(), 3, "  ASVUN = %d \n", asvun);
     int r = go_asvs_load(go_info_vts(dvd()->info()), asvun);
     if (r != 0)
         return r;

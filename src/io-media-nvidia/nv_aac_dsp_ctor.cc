@@ -6,13 +6,11 @@ struct CMediaAudioAacDsp : CDspMediaAudioBase {
     virtual ~CMediaAudioAacDsp();
 };
 
-extern const char aac_name[] __asm__("s_082acdb4");
-extern const char aac_tag[] __asm__("s_082acdc0");
 
 __asm__(".set _ZN18CDspMediaAudioBaseC2EPKcS1_, FUN_0818c6a0");
 __asm__(".global FUN_080daaa0\n.set FUN_080daaa0, _ZN17CMediaAudioAacDspC2Ev");
 __asm__(".global FUN_080daba0\n.set FUN_080daba0, _ZN17CMediaAudioAacDspC1Ev");
 
-CMediaAudioAacDsp::CMediaAudioAacDsp() : CDspMediaAudioBase(aac_name, aac_tag)
+CMediaAudioAacDsp::CMediaAudioAacDsp() : CDspMediaAudioBase("AacDecoder", "AACDEC")
 {
 }

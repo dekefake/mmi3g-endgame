@@ -1,13 +1,12 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -linkonce= */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 getenv=0x08045198 atoi=0x08045ca8 _ZdaPv=0x08045984 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern const char nv_rc_expr[] __asm__("s_082afae0");
-extern const char nv_rc_fmt[] __asm__("s_082afb04");
+extern const char nv_rc_fmt[] __asm__("nv_bt_src_read_assert");
 extern const char nv_rc_file[] __asm__("s_082afb24");
 #include "nv_demux_base.h"
 extern "C" char *getenv(const char *name);
 extern "C" int atoi(const char *s);
 void operator delete[](void *p) throw();
-extern const char s_retry_env[] __asm__("s_082af1e4");
 
 struct NvBuf : INvRefCount {
 };
@@ -97,7 +96,7 @@ __asm__(".global FUN_080ef0e0\n.set FUN_080ef0e0, _ZN9CDemuxMp3C1Ev");
 
 CDemuxMp3::CDemuxMp3() : m_dev(0), m_xf4(0), m_xf8(0), m_xfc(0), m_x100(1), m_x104(0), m_retry(0), m_queue(this, 0x140, 1)
 {
-    const char *e = getenv(s_retry_env);
+    const char *e = getenv("MP3_RETRY_COUNT");
 
     if (e)
         m_retry = atoi(e);

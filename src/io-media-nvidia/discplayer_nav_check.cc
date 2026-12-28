@@ -121,20 +121,8 @@ struct iom_graph {
     int busy;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_nav_check_in[] __asm__("s_0829d9a8");
-extern const char msg_no_player[] __asm__("s_0829d9b8");
-extern const char msg_nav_check_mutex[] __asm__("s_0829d9dc");
-extern const char msg_create_nav[] __asm__("s_0829d9f0");
-extern const char msg_set_audio_conf[] __asm__("s_0829da2c");
-extern const char msg_audio_conf_failed[] __asm__("s_0829da50");
-extern const char msg_subpict_lang[] __asm__("s_0829da94");
-extern const char msg_parental[] __asm__("s_0829dac4");
-extern const char msg_open[] __asm__("s_0829db0c");
-extern const char msg_nav_check_failed[] __asm__("s_0829db50");
-extern const char msg_play_state[] __asm__("s_0829db64");
-extern const char msg_nav_check_ok[] __asm__("s_0829db98");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
 extern char nav_check_mutex[] __asm__("d_082c4730");
 
 extern "C" {
@@ -173,18 +161,18 @@ int dp_navcheck(struct iom_graph *gr)
     dp_nav *n;
     int mode;
 
-    TRACE(fmt_line, msg_nav_check_in);
+    TRACE(fmt_line, "nav_check in");
     if (nvptr_null(&gr->player)) {
-        TRACE(fmt_line, msg_no_player);
+        TRACE(fmt_line, "nav_check out: failed... no player");
         return 0x80002;
     }
-    dp_mutex_lock(nav_check_mutex, msg_nav_check_mutex, src_file, 1245);
-    TRACE(fmt_line, msg_create_nav);
+    dp_mutex_lock(nav_check_mutex, "&nav_check_mutex", src_file, 1245);
+    TRACE(fmt_line, "NvmDvd::CreateDvdNav(gr->player, &gr->player->spDvdNav);");
     nv_io_enable(gr->io, 0);
     nv_dsp_wait_idle();
     er = create_dvd_nav(nvptr_get(&gr->player), nvptr_addr(&dp_player(&gr->player)->m_nav));
     if (nv_failed(er)) {
-        dp_mutex_unlock(nav_check_mutex, msg_nav_check_mutex);
+        dp_mutex_unlock(nav_check_mutex, "&nav_check_mutex");
         return 0x10004;
     }
     gr->state |= 1;
@@ -193,15 +181,15 @@ int dp_navcheck(struct iom_graph *gr)
     OpenConf conf;
     NvQuad4 quad;
     quad.xc = gr->audio;
-    TRACE(fmt_line, msg_set_audio_conf);
+    TRACE(fmt_line, "spDvdNav->SetAudioConf(oAudioConf);");
     er = nvptr_deref(&dp_player(&gr->player)->m_nav)->set_audio_conf(quad);
     if (nv_failed(er)) {
         nvptr_reset(&gr->player);
         nvptr_assign(&gr->player, 0);
-        TRACE(fmt_line, msg_audio_conf_failed);
+        TRACE(fmt_line, "spDvdNav->SetAudioConf(oAudioConf); failed !!! play returning -1");
         nv_io_disable(gr->io, 0);
         dp_dsp_reset_check(gr->io);
-        dp_mutex_unlock(nav_check_mutex, msg_nav_check_mutex);
+        dp_mutex_unlock(nav_check_mutex, "&nav_check_mutex");
         return dp_map_error(er);
     }
     if (mode == 2) {
@@ -233,10 +221,10 @@ int dp_navcheck(struct iom_graph *gr)
     conf.x7c = 1;
     conf.x80 = 1;
     nv_sync sync;
-    TRACE(msg_subpict_lang, CFG->sp_lang[0], CFG->sp_lang[1]);
-    TRACE(msg_parental, CFG->country >> 8, CFG->country & 0xff, CFG->level);
+    TRACE("%.8s  (( %d )) pUop->Open: Subpict lang = %c%c\n", CFG->sp_lang[0], CFG->sp_lang[1]);
+    TRACE("%.8s  (( %d )) pUop->Open: Parental country %c%c, parental level %d)\n", CFG->country >> 8, CFG->country & 0xff, CFG->level);
     gr->busy++;
-    TRACE(msg_open, gr->name);
+    TRACE("%.8s  (( %d )) pUop->Open(oConf, gr->device_path); (/fs/cd0 -- %s)\n", gr->name);
     er = sync.wait(n->open(&conf, gr->name, &sync));
     pthread_mutex_lock(gr->gr_mutex);
     gr->busy--;
@@ -244,17 +232,17 @@ int dp_navcheck(struct iom_graph *gr)
     if (nv_failed(er))
         er = sync.wait(n->open(&conf, gr->name, &sync));
     if (nv_failed(er)) {
-        TRACE(fmt_line, msg_nav_check_failed);
-        TRACE(msg_play_state, gr->play_state);
+        TRACE(fmt_line, "nav_check failed");
+        TRACE("%.8s  (( %d )) gr->graph_status.play_state = %d\n", gr->play_state);
         nvptr_reset(&gr->player);
         nvptr_assign(&gr->player, 0);
         nv_io_disable(gr->io, 0);
         dp_dsp_reset_check(gr->io);
-        dp_mutex_unlock(nav_check_mutex, msg_nav_check_mutex);
+        dp_mutex_unlock(nav_check_mutex, "&nav_check_mutex");
         return dp_map_error(er);
     }
-    TRACE(fmt_line, msg_nav_check_ok);
+    TRACE(fmt_line, "nav_check succeeded");
     gr->state |= 2;
-    dp_mutex_unlock(nav_check_mutex, msg_nav_check_mutex);
+    dp_mutex_unlock(nav_check_mutex, "&nav_check_mutex");
     return 0;
 }

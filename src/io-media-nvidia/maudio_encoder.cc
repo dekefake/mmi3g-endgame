@@ -45,18 +45,19 @@ struct buffer {
     int len;
 };
 
-extern const char fmt_s[] __asm__("s_08296e94");
-extern const char msg_start[] __asm__("s_08297124");
-extern const char NV_FILE_FORMAT_SBC[] __asm__("s_0829714c");
-extern const char NV_FILE_FORMAT_MP3[] __asm__("s_08297160");
-extern const char msg_configure_failed[] __asm__("s_08297174");
-extern const char msg_open_failed[] __asm__("s_082971a4");
-extern const char msg_starting[] __asm__("s_082971c0");
-extern const char msg_start_failed[] __asm__("s_082971d0");
-extern const char msg_writing[] __asm__("s_082971fc");
-extern const char msg_encode_stop[] __asm__("s_08297228");
-extern const char msg_on_file_begin[] __asm__("s_08297238");
-extern const char msg_on_file_end[] __asm__("s_08297264");
+extern const char fmt_s[] __asm__("mixer_dsp_gate_fmt_s");
+extern const char maudio_encoder_start[] = "%.8s  (( %d )) eFileFormat set to %s\n";
+extern const char maudio_encoder_nv_file_format_sbc[] = "NV_FILE_FORMAT_SBC";
+extern const char maudio_encoder_nv_file_format_mp3[] = "NV_FILE_FORMAT_MP3";
+extern const char maudio_encoder_configure_failed[] = "%.8s  (( %d )) *** Failed to configure encoder\n";
+extern const char maudio_encoder_open_failed[] = "couldn't open output file";
+extern const char maudio_encoder_starting[] = "Endcode Start";
+extern const char maudio_encoder_start_failed[] = "%.8s  (( %d )) error returned is %X, %s\n";
+extern const char maudio_encoder_writing[] = "%.8s  (( %d )) Writing %d bytes to file\n";
+extern const char maudio_encoder_encode_stop[] = "EncodeStop()";
+extern const char maudio_encoder_on_file_begin[] = "%.8s  (( %d )) MAudioEncoder::OnFileEnd\n";
+extern const char maudio_encoder_on_file_end[] = "%.8s  (( %d )) MAudioEncoder::OnEnd\n";
+extern const char maudio_encoder_nvidia_mutex[] = "&nvidia_mutex";
 
 extern "C" {
 long time(long *t);
@@ -91,8 +92,8 @@ int encoder_start(struct encoder *e, const char *path)
     enc_cfg_init(&c);
     c.format = e->gr->flags & 0x40 ? 36 : 1;
     if (DBG->verbose > 0)
-        printf(msg_start, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(),
-               e->gr->flags & 0x40 ? NV_FILE_FORMAT_SBC : NV_FILE_FORMAT_MP3);
+        printf(maudio_encoder_start, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(),
+               e->gr->flags & 0x40 ? maudio_encoder_nv_file_format_sbc : maudio_encoder_nv_file_format_mp3);
     else
         DBG->verbose = DBG->verbose;
     c.bitrate = 128000;
@@ -101,26 +102,26 @@ int encoder_start(struct encoder *e, const char *path)
     r = codec_get(e->ref)->configure(&c);
     if (nv_failed(r)) {
         if (DBG->verbose > 0)
-            printf(msg_configure_failed, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self());
+            printf(maudio_encoder_configure_failed, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self());
         else
             DBG->verbose = DBG->verbose;
         return r;
     }
     if ((e->fd = open(path, 0x301, 0666)) < 0) {
         if (DBG->verbose > 0)
-            printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_open_failed);
+            printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), maudio_encoder_open_failed);
         else
             DBG->verbose = DBG->verbose;
         return *__get_errno_ptr();
     }
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_starting);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), maudio_encoder_starting);
     else
         DBG->verbose = DBG->verbose;
     r = codec_get(e->ref)->start();
     if (nv_failed(r)) {
         if (DBG->verbose > 0)
-            printf(msg_start_failed, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), r, nv_strerror(r));
+            printf(maudio_encoder_start_failed, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), r, nv_strerror(r));
         else
             DBG->verbose = DBG->verbose;
     }
@@ -133,7 +134,7 @@ void encoder_on_buffer(struct encoder *e, struct buffer *b)
     int off = 0;
 
     if (DBG->verbose > 0)
-        printf(msg_writing, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), b->len);
+        printf(maudio_encoder_writing, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), b->len);
     else
         DBG->verbose = DBG->verbose;
     do {
@@ -157,7 +158,7 @@ void *encoder_self(void *p) __asm__("FUN_0804b92c");
 void encoder_stop(struct encoder *e)
 {
     if (DBG->verbose > 0)
-        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), msg_encode_stop);
+        printf(fmt_s, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), maudio_encoder_encode_stop);
     else
         DBG->verbose = DBG->verbose;
     codec_get(e->ref)->stop();
@@ -167,7 +168,7 @@ void encoder_stop(struct encoder *e)
 void encoder_on_file_begin(struct encoder *e)
 {
     if (DBG->verbose > 0)
-        printf(msg_on_file_begin, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self());
+        printf(maudio_encoder_on_file_begin, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self());
     else
         DBG->verbose = DBG->verbose;
 }
@@ -175,7 +176,7 @@ void encoder_on_file_begin(struct encoder *e)
 void encoder_on_file_end(struct encoder *e)
 {
     if (DBG->verbose > 0)
-        printf(msg_on_file_end, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self());
+        printf(maudio_encoder_on_file_end, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self());
     else
         DBG->verbose = DBG->verbose;
 }
@@ -190,9 +191,7 @@ struct dsp_usage {
 };
 
 extern char nvidia_mutex[] __asm__("d_082c41ec");
-extern const char msg_nvidia_mutex[] __asm__("s_0829728c");
-extern const char src_file[] __asm__("s_08296ed4");
-extern const char cmd_get_current_usage[] __asm__("s_0829729c");
+extern const char src_file[] __asm__("mixer_dsp_gate_src_file");
 
 extern "C" {
 int strcmp(const char *a, const char *b);
@@ -213,10 +212,10 @@ int encoder_devctl(void *ctx, const char *cmd, void *buf, unsigned len)
     dsp_usage *p;
     char guard[8];
 
-    mutex_lock_dbg(nvidia_mutex, msg_nvidia_mutex, src_file, 272);
-    if (__builtin_strcmp(cmd, cmd_get_current_usage) == 0) {
+    mutex_lock_dbg(nvidia_mutex, maudio_encoder_nvidia_mutex, src_file, 272);
+    if (__builtin_strcmp(cmd, "dsp:GetCurrentUsage") == 0) {
         if (len < 8) {
-            mutex_unlock_dbg(nvidia_mutex, msg_nvidia_mutex);
+            mutex_unlock_dbg(nvidia_mutex, maudio_encoder_nvidia_mutex);
             return -28;
         } else {
             dsp_gate_open();
@@ -224,12 +223,12 @@ int encoder_devctl(void *ctx, const char *cmd, void *buf, unsigned len)
             usage_guard_init(guard);
             memset(buf, 0, 8);
             x = p->get(buf);
-            mutex_unlock_dbg(nvidia_mutex, msg_nvidia_mutex);
+            mutex_unlock_dbg(nvidia_mutex, maudio_encoder_nvidia_mutex);
             dsp_gate_close();
             return 8;
         }
     } else {
-        mutex_unlock_dbg(nvidia_mutex, msg_nvidia_mutex);
+        mutex_unlock_dbg(nvidia_mutex, maudio_encoder_nvidia_mutex);
         return -22;
     }
 }

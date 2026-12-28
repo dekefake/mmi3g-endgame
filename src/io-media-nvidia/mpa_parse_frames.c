@@ -30,7 +30,7 @@ struct mpega_xing {
     unsigned char toc[100];
 };
 
-extern const char s_duration[] __asm__("s_082a4364");
+extern const char s_duration[] __asm__("mpa_parse_frames_duration");
 extern const char s_track_count[] __asm__("s_082a47b4");
 extern const char s_media_type[] __asm__("s_082a47c0");
 extern const char s_fourcc[] __asm__("s_082a47cc");

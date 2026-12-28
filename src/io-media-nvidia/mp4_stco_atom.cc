@@ -42,7 +42,6 @@ struct Mp4StcoAtom : Mp4Atom {
     u32 *offsets;
 };
 
-extern const char s_stco_name[] __asm__("s_082b3354");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void *mp4_realloc(void *p, u32 n) __asm__("FUN_0816ff00");
@@ -72,7 +71,7 @@ int mp4_create_stco_atom(Mp4StcoAtom **outAtom)
     if (err)
         goto bail;
     self->type = 0x7374636f;
-    self->name = s_stco_name;
+    self->name = "chunk offset";
     self->create_from = stco_read;
     self->destroy = stco_destroy;
     self->get_chunk_offset = stco_get_chunk_offset;

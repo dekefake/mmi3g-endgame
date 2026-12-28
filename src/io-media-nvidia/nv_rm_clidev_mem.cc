@@ -14,10 +14,6 @@ extern "C" char *strerror(int e);
 extern "C" void *memset(void *p, int c, unsigned int n);
 extern "C" int close(int fd);
 extern "C" char _Stderr[];
-extern const char s_dev_fmt[] __asm__("s_082b51f8");
-extern const char s_perm[] __asm__("s_082b5208");
-extern const char s_reg_fail[] __asm__("s_082b5250");
-extern const char s_fb_fail[] __asm__("s_082b528c");
 
 struct nv_map {
     unsigned int start;
@@ -168,14 +164,14 @@ int nv_clidev_open(nv_clidev *c, int inst)
     if (c->opens > 21)
         return -1;
     if (!c->dev->path[0]) {
-        if (snprintf(c->dev->path, 128, s_dev_fmt, inst) < 0)
+        if (snprintf(c->dev->path, 128, "/dev/nvminirm%d", inst) < 0)
             return -1;
     }
     int fd = open(c->dev->path, 2);
     if (fd < 0) {
         if (*__get_errno_ptr() != 13)
             return -1;
-        fprintf(_Stderr, s_perm, c->dev->path);
+        fprintf(_Stderr, "Error: Could not open %s because the permissions\nare too restrictive.\n", c->dev->path);
         exit(-1);
     }
     c->opens++;
@@ -190,7 +186,7 @@ int nv_clidev_map_dev(nv_clidev *c)
     if (!c->dev->fb_base) {
         m = nv_map_region(c, &c->dev->maps, 13, 0, c->dev->fb_size, 0, 0, 0);
         if (!m) {
-            fprintf(_Stderr, s_fb_fail, c->dev->fb_size >> 20, c->dev->path, strerror(*__get_errno_ptr()));
+            fprintf(_Stderr, "NV: couldn't map entire FB (length = %ldMeg) on %s (%s)\n", c->dev->fb_size >> 20, c->dev->path, strerror(*__get_errno_ptr()));
             goto out;
         }
         c->dev->fb_base = m->start;
@@ -198,7 +194,7 @@ int nv_clidev_map_dev(nv_clidev *c)
     if (!c->dev->reg_base) {
         m = nv_map_region(c, &c->dev->maps, 12, 0, c->dev->reg_size, 0, 0, 0);
         if (!m) {
-            fprintf(_Stderr, s_reg_fail, c->dev->reg_size >> 20, c->dev->path, strerror(*__get_errno_ptr()));
+            fprintf(_Stderr, "NV: couldn't map entire REG (length = %ldMeg) on %s (%s)\n", c->dev->reg_size >> 20, c->dev->path, strerror(*__get_errno_ptr()));
             goto out;
         }
         c->dev->reg_base = m->start;

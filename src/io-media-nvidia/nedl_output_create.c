@@ -89,7 +89,6 @@ int nv_get_error(void) __asm__("FUN_08150aa0");
 const char *nv_error_str(int err) __asm__("FUN_081506a0");
 void *nvma_output_create(struct nv_device *dev, int format, int a, int b, float aspect, unsigned int w, unsigned int h) __asm__("FUN_0814c980");
 
-extern const char s_create_output_failed[] __asm__("s_082a567c");
 
 static __inline__ struct nv_trace *nv_trace_get(void)
 {
@@ -117,7 +116,7 @@ int nedl_output_create(struct nedl *self)
         o = &self->out;
         self->nvma.output = nvma_output_create(dev, self->format, 0, 0, self->aspect, o->width, o->height);
         if (__builtin_expect(self->nvma.output == 0, 0)) {
-            nv_trace_print(nv_trace_get(), 1, s_create_output_failed, nv_error_str(nv_get_error()));
+            nv_trace_print(nv_trace_get(), 1, "*** Unable to create output = %s\n", nv_error_str(nv_get_error()));
             return 0x8000000a;
         }
     }

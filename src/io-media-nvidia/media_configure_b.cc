@@ -32,7 +32,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_configuring[] __asm__("s_082aa608");
 
 struct NvMediaInfo {
     int width;
@@ -113,7 +112,7 @@ int media_configure_b(NvMedia *m, NvFmtReq *r)
         pi->width = s->u.video.width;
         pi->height = s->u.video.height;
         pi->format = media_format(m, r->fmt);
-        media_trace_nop(nv_trace_get(), 3, s_configuring, p->name.c_str(), pi->width, pi->height);
+        media_trace_nop(nv_trace_get(), 3, "Configuring %s, Width = %d, Height = %d\n", p->name.c_str(), pi->width, pi->height);
         err = p->sink->Info(pi, sizeof(info));
     }
     return err;

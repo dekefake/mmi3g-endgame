@@ -45,8 +45,8 @@ struct dp_nav {
     struct iom_graph *graph;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char msg_gr_mutex[] __asm__("s_0829c9c0");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char discplayer_dvd_attr_gr_mutex[] = "&iom_graph->gr_mutex";
 
 int dp_mutex_lock(void *m, const char *name, const char *file, int line) __asm__("FUN_08077228");
 int dp_mutex_unlock(void *m, const char *name) __asm__("FUN_08077348");
@@ -95,11 +95,11 @@ char *dvd_sub_attr(struct dvd_info *d, unsigned i)
 
 void dp_set_lang(struct dp_nav *n, short *a, unsigned char b, struct lang6 *c, unsigned char e, struct lang6 *f)
 {
-    dp_mutex_lock(n->graph->gr_mutex, msg_gr_mutex, src_file, 626);
+    dp_mutex_lock(n->graph->gr_mutex, discplayer_dvd_attr_gr_mutex, src_file, 626);
     n->x3c = *a;
     n->x3e = b;
     n->audio_lang = *c;
     n->x46 = e;
     n->sub_lang = *f;
-    dp_mutex_unlock(n->graph->gr_mutex, msg_gr_mutex);
+    dp_mutex_unlock(n->graph->gr_mutex, discplayer_dvd_attr_gr_mutex);
 }

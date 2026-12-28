@@ -139,7 +139,6 @@ struct nv_cap {
 
 extern nv_trace nv_trace_obj __asm__("d_083807ac");
 extern char nv_trace_guard __asm__("d_0838079c");
-extern const char s_render_failed[] __asm__("s_082a58b4");
 
 extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);
@@ -260,7 +259,7 @@ int nv_frame_done(nv_cap *self, nvma_surf *v, bool f)
     self->slots[self->idx].surf = v;
     self->slots[self->idx].pending = !f;
     if (!nvma_mixer_render(self->mixer, s, &self->src, v, &self->dst, fill, &sub))
-        nv_trace_print(nv_trace_get(), 1, s_render_failed, nv_error_str(nv_get_error()));
+        nv_trace_print(nv_trace_get(), 1, "*** Unable to Render, Error = %s\n", nv_error_str(nv_get_error()));
     if (!self->shown)
         nvma_layer_show(s, self->layer);
     if (++self->idx > 3)

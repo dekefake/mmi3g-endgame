@@ -9,7 +9,7 @@ static inline int nv_gthr_() { return &pthread_create != 0; }
 typedef std::basic_string<unsigned short> ustr;
 template<> void ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
 template<> unsigned short *ustr::_Rep::_M_clone(const std::allocator<unsigned short> &a, size_type res);
-extern const char s_reserve[] __asm__("s_082a6d88");
+extern const char s_reserve[] __asm__("ustr_reserve_reserve");
 
 template<> void ustr::reserve(size_type res)
 {

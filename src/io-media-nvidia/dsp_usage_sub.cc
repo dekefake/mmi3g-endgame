@@ -46,7 +46,6 @@ static inline nv_trace *nv_trace_get(void)
 }
 
 extern const unsigned dsp_usage_sizes[] __asm__("d_082a6974");
-extern const char s_usage_under[] __asm__("s_082a6948");
 
 struct dsp_usage {
     int x0;
@@ -61,7 +60,7 @@ int dsp_usage::Sub(int kind)
 {
     fpm_lock l(lock);
     if (used < dsp_usage_sizes[kind]) {
-        nv_trace_print(nv_trace_get(), 3, s_usage_under);
+        nv_trace_print(nv_trace_get(), 3, "NvCaps shows resource usage as negative!\n");
         used = 0;
     } else {
         used -= dsp_usage_sizes[kind];

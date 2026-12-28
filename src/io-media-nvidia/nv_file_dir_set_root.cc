@@ -5,11 +5,9 @@
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
 #define fr_stderr ((void *)0x08380678)
-extern const char fr_s_assert[] __asm__("s_082b9604");
-extern const char fr_s_nvptr[] __asm__("s_082b9624");
-extern const char fr_s_pt[] __asm__("s_082b95fc");
-extern const char fr_s_at[] __asm__("s_082b963c");
-extern const char fr_s_empty[] __asm__("s_082b9650");
+extern const char nv_file_dir_set_root_fr_s_pt[] = "m_pT";
+extern const char nv_file_dir_set_root_fr_s_assert[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_file_dir_set_root_fr_s_nvptr[] = "common/include/NvPtr.h";
 
 static inline bool nv_failed(int r) { return r < 0; }
 
@@ -27,13 +25,13 @@ template<class T> struct NvPtr {
     }
     T **operator&()
         {
-        (m_pT == 0) || (fprintf(fr_stderr, fr_s_assert, fr_s_nvptr, 0, fr_s_pt) && --*(volatile int *)0);
+        (m_pT == 0) || (fprintf(fr_stderr, nv_file_dir_set_root_fr_s_assert, nv_file_dir_set_root_fr_s_nvptr, 0, nv_file_dir_set_root_fr_s_pt) && --*(volatile int *)0);
         return &m_pT;
     }
     T *operator->() const
         {
         T *p = m_pT;
-        __builtin_expect(p != 0, 0) || (fprintf(fr_stderr, fr_s_assert, fr_s_nvptr, 133, fr_s_pt) && --*(volatile int *)0);
+        __builtin_expect(p != 0, 0) || (fprintf(fr_stderr, nv_file_dir_set_root_fr_s_assert, nv_file_dir_set_root_fr_s_nvptr, 133, nv_file_dir_set_root_fr_s_pt) && --*(volatile int *)0);
         return m_pT;
     }
 };
@@ -59,7 +57,7 @@ int gv_dir_create(FrFs **out) __asm__("FUN_08231120");
 static inline char &fr_at(std::string &s, unsigned int n)
 {
     if (n >= s.size())
-        std::__throw_out_of_range(fr_s_at);
+        std::__throw_out_of_range("basic_string::at");
     return s[n];
 }
 
@@ -75,7 +73,7 @@ int fr_dir_set_root(FrDir *d, const char *path) __asm__("FUN_0819b8e0");
 int fr_dir_set_root(FrDir *d, const char *path)
 {
     if (path == 0)
-        path = fr_s_empty;
+        path = "./";
     NvPtr<FrFs> fs;
     int r = gv_dir_create(&fs);
     if (nv_failed(r))

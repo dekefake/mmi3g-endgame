@@ -1,26 +1,16 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN17CNvVideoIpcThreadC2ERK13NvVideoIpcCfg=d_0837c2b6,_ZN17CNvVideoIpcThreadC1ERK13NvVideoIpcCfg=d_0837c2c8 */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 memcpy=0x0804524c _Znaj=0x08044fdc _ZdaPv=0x08045984 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char ptr_expr[] __asm__("s_082b1634");
-extern const char ptr_fmt[] __asm__("s_082b163c");
-extern const char ptr_file[] __asm__("s_082b165c");
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern char _Stderr[];
 
-#define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, ptr_fmt, ptr_file, l, s) && --*(volatile int *)0))
+#define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, nv_video_ipc_thread_ctor_ptr_fmt, nv_video_ipc_thread_ctor_ptr_file, l, s) && --*(volatile int *)0))
 
-extern const char s_thread_name[] __asm__("s_082b160c");
-extern const char s_prof_name[] __asm__("s_082b1620");
-extern const char s_wait[] __asm__("s_082b1674");
-extern const char s_created[] __asm__("s_082b1684");
-extern const char s_destroyed[] __asm__("s_082b168c");
-extern const char s_cap_acquire[] __asm__("s_082b1698");
-extern const char s_cap_release[] __asm__("s_082b16ac");
-extern const char s_video_enable[] __asm__("s_082b16c0");
-extern const char s_video_disable[] __asm__("s_082b16cc");
-extern const char s_video_select[] __asm__("s_082b16dc");
-extern const char s_layer_acquire[] __asm__("s_082b16e8");
-extern const char s_layer_release[] __asm__("s_082b16f8");
+extern const char nv_video_ipc_thread_ctor_thread_name[] = "NvVideoIpcThread";
+extern const char nv_video_ipc_thread_ctor_prof_name[] = "RenderManagerIPC";
+extern const char nv_video_ipc_thread_ctor_ptr_expr[] = "!m_pT";
+extern const char nv_video_ipc_thread_ctor_ptr_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_video_ipc_thread_ctor_ptr_file[] = "common/include/NvPtr.h";
 
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 
@@ -80,7 +70,7 @@ template <class T> struct NvRefPtr {
     }
     T **operator&()
     {
-        NV_ASSERT(!m_pT, ptr_expr, 106);
+        NV_ASSERT(!m_pT, nv_video_ipc_thread_ctor_ptr_expr, 106);
         return &m_pT;
     }
 };
@@ -228,25 +218,25 @@ __asm__(".global FUN_0810f420\n.set FUN_0810f420, _ZN17CNvVideoIpcThreadC2ERK13N
         ".global FUN_0810fa40\n.set FUN_0810fa40, _ZN17CNvVideoIpcThreadC1ERK13NvVideoIpcCfg");
 
 CNvVideoIpcThread::CNvVideoIpcThread(const NvVideoIpcCfg &cfg)
-    : CNvWorkerThread<NvVideoIpcPacket, 32>(s_thread_name, NvThreadPriority(47)), m_cfg(cfg), m_event(0, 0),
+    : CNvWorkerThread<NvVideoIpcPacket, 32>(nv_video_ipc_thread_ctor_thread_name, NvThreadPriority(47)), m_cfg(cfg), m_event(0, 0),
       m_a4(0), m_a8(0), m_e0(1), m_e4(0), m_e8(0), m_ec(0), m_f0(0), m_f4(0),
       m_f8(0), m_fc(0), m_104(4), m_118(0), m_11c(1), m_130(1)
 {
     __builtin_memset(&m_rect, 0, sizeof(m_rect));
     __builtin_memset(&m_pos, 0, sizeof(m_pos));
-    if (m_trace.tracer && NV_SUCCEEDED(m_trace.tracer->Create(s_prof_name, &m_trace.ctx))) {
+    if (m_trace.tracer && NV_SUCCEEDED(m_trace.tracer->Create(nv_video_ipc_thread_ctor_prof_name, &m_trace.ctx))) {
         m_trace.tracer->SetCount(m_trace.ctx, 11);
-        m_trace.tracer->SetName(m_trace.ctx, 0, s_wait);
-        m_trace.tracer->SetName(m_trace.ctx, 1, s_created);
-        m_trace.tracer->SetName(m_trace.ctx, 2, s_destroyed);
-        m_trace.tracer->SetName(m_trace.ctx, 3, s_cap_acquire);
-        m_trace.tracer->SetName(m_trace.ctx, 4, s_cap_release);
-        m_trace.tracer->SetName(m_trace.ctx, 5, s_video_enable);
-        m_trace.tracer->SetName(m_trace.ctx, 6, s_video_disable);
-        m_trace.tracer->SetName(m_trace.ctx, 7, s_video_select);
-        m_trace.tracer->SetName(m_trace.ctx, 8, s_video_select);
-        m_trace.tracer->SetName(m_trace.ctx, 9, s_layer_acquire);
-        m_trace.tracer->SetName(m_trace.ctx, 10, s_layer_release);
+        m_trace.tracer->SetName(m_trace.ctx, 0, "WaitForCommand");
+        m_trace.tracer->SetName(m_trace.ctx, 1, "Created");
+        m_trace.tracer->SetName(m_trace.ctx, 2, "Destroyed");
+        m_trace.tracer->SetName(m_trace.ctx, 3, "CaptureUnitAcquire");
+        m_trace.tracer->SetName(m_trace.ctx, 4, "CaptureUnitRelease");
+        m_trace.tracer->SetName(m_trace.ctx, 5, "VideoEanble");
+        m_trace.tracer->SetName(m_trace.ctx, 6, "VideoDisable");
+        m_trace.tracer->SetName(m_trace.ctx, 7, "VideoSelect");
+        m_trace.tracer->SetName(m_trace.ctx, 8, "VideoSelect");
+        m_trace.tracer->SetName(m_trace.ctx, 9, "LayerAcquire");
+        m_trace.tracer->SetName(m_trace.ctx, 10, "LayerRelease");
         m_trace.tracer->Enable(m_trace.ctx, 1);
     }
     m_if1 = nv_iface_get1();

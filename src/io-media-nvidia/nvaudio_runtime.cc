@@ -7,16 +7,8 @@ struct dbg {
 #define DBG ((volatile struct dbg *)0x08380734)
 #define DBG_TIME ((long *)0x083807c4)
 
-extern const char msg_trylocking[] __asm__("s_0829b83c");
-extern const char msg_trylocked[] __asm__("s_0829b874");
-extern const char msg_trylock_busy[] __asm__("s_0829b8b0");
-extern const char msg_locking[] __asm__("s_0829b8d4");
-extern const char msg_locked[] __asm__("s_0829b904");
-extern const char msg_unlocking[] __asm__("s_0829b940");
-extern const char msg_unlocked[] __asm__("s_0829b964");
-extern const char msg_waiting[] __asm__("s_0829b994");
 
-extern const char msg_file_mutex[] __asm__("s_08298f58");
+extern const char msg_file_mutex[] __asm__("nvaudio_on_ptm_gr_gr_mutex");
 extern int id3_frame_ids[16] __asm__("d_083807d0");
 #define ATOMIC_MUTEX ((void *)0x083806c8)
 
@@ -68,19 +60,19 @@ int mutex_trylock_dbg(void *m, const char *name, const char *file, int line)
     int r;
 
     if (DBG->verbose > 8)
-        printf(msg_trylocking, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), m, name, pthread_self());
+        printf("%.8s  (( %d ))   trying to lock %p...%s TID (( %d ))", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), m, name, pthread_self());
     else
         DBG->verbose = DBG->verbose;
     r = pthread_mutex_trylock(m);
     if (r == 0) {
         if (DBG->verbose > 8)
-            printf(msg_trylocked, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), name, m, pthread_self(),
+            printf("%.8s  (( %d )) \t%s (%p) locked by TID (( %d    (%s @ %d)\n", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), name, m, pthread_self(),
                    file, line);
         else
             DBG->verbose = DBG->verbose;
     } else {
         if (DBG->verbose > 8)
-            printf(msg_trylock_busy, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self());
+            printf("%.8s  (( %d ))    No lock obtained\n", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self());
         else
             DBG->verbose = DBG->verbose;
     }
@@ -92,12 +84,12 @@ int mutex_lock_dbg(void *m, const char *name, const char *file, int line)
     int r;
 
     if (DBG->verbose > 8)
-        printf(msg_locking, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), m, name, pthread_self());
+        printf("%.8s  (( %d )) \tlocking %p...%s TID (( %d ))", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), m, name, pthread_self());
     else
         DBG->verbose = DBG->verbose;
     r = pthread_mutex_lock(m);
     if (DBG->verbose > 8)
-        printf(msg_locked, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), name, m, pthread_self(), file,
+        printf("%.8s  (( %d )) \t%s (%p) locked by TID (( %d   (%s @ %d)\n", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), name, m, pthread_self(), file,
                line);
     else
         DBG->verbose = DBG->verbose;
@@ -109,12 +101,12 @@ int mutex_unlock_dbg(void *m, const char *name)
     int r;
 
     if (DBG->verbose > 8)
-        printf(msg_unlocking, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), m, name);
+        printf("%.8s  (( %d )) unlocking %p...%s", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), m, name);
     else
         DBG->verbose = DBG->verbose;
     r = pthread_mutex_unlock(m);
     if (DBG->verbose > 8)
-        printf(msg_unlocked, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), pthread_self());
+        printf("%.8s  (( %d )) ... UNLOCKED! by TID:  %d ))\n", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), pthread_self());
     else
         DBG->verbose = DBG->verbose;
     return r;
@@ -125,7 +117,7 @@ int cond_wait_dbg(void *c, const char *cname, void *m, const char *mname)
     int r;
 
     if (DBG->verbose > 8)
-        printf(msg_waiting, ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), cname, c, mname, m,
+        printf("%.8s  (( %d )) Waiting on %s\t %p, unlocking %s\t %p. TID:  %d ))\n", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(), cname, c, mname, m,
                pthread_self());
     else
         DBG->verbose = DBG->verbose;

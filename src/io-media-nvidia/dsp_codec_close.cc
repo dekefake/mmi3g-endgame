@@ -36,9 +36,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_uninit_failed[] __asm__("s_082b3a80");
-extern const char s_unload_failed[] __asm__("s_082b3a9c");
-extern const char s_detach_failed[] __asm__("s_082b3ab8");
 extern const char s_size_mismatch[] __asm__("s_082b3ae4");
 extern const char s_mp2v[] __asm__("s_082b3b30");
 extern const char s_mpg4[] __asm__("s_082b3b38");
@@ -96,14 +93,14 @@ int dsp_codec_close(DspCodec *c)
     if (c->avsync) {
         r = c->avsync->vt->detach(c->avsync, c->h);
         if (r < 0)
-            nv_trace_print(nv_trace_get(), 1, s_detach_failed);
+            nv_trace_print(nv_trace_get(), 1, "Failed to detach dsp codec from dsp avsync\n");
     }
     if (dsp_codec_uninit(c->dev, c->h)) {
-        nv_trace_print(nv_trace_get(), 1, s_uninit_failed);
+        nv_trace_print(nv_trace_get(), 1, "Failed to uninit dsp codec\n");
         r = 0x8000000a;
     }
     if (dsp_codec_unload(c->dev, &c->h)) {
-        nv_trace_print(nv_trace_get(), 1, s_unload_failed);
+        nv_trace_print(nv_trace_get(), 1, "Failed to unload dsp codec\n");
         r = 0x8000000a;
     }
     void *u = dsp_usage_get0();

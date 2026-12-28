@@ -37,7 +37,6 @@ struct Mp4H263SampleEntry : Mp4Atom {
     Mp4Atom *d263;
 };
 
-extern const char s_h263_name[] __asm__("s_082b3198");
 
 extern "C" void *memcpy(void *d, const void *s, u32 n);
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
@@ -67,7 +66,7 @@ int mp4_create_h263_sample_entry(Mp4H263SampleEntry **out)
         goto bail;
     }
     self->type = 0x73323633;
-    self->name = s_h263_name;
+    self->name = "H263 visual se";
     self->create_from = mp4_h263_read;
     self->destroy = mp4_h263_destroy;
     self->calc_size = mp4_h263_calc_size;

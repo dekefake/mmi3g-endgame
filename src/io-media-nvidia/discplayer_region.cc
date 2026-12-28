@@ -31,14 +31,7 @@ struct cam_pass {
     unsigned char cdb[12];
 };
 
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_region_open[] __asm__("s_0829d778");
-extern const char msg_region_ioctl_ok[] __asm__("s_0829d7a8");
-extern const char msg_region_detected[] __asm__("s_0829d7c4");
-extern const char msg_region_cdb_zero[] __asm__("s_0829d7fc");
-extern const char msg_region_failed[] __asm__("s_0829d82c");
-extern const char msg_region_errno[] __asm__("s_0829d868");
-extern const char msg_region_close[] __asm__("s_0829d884");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
 extern const char fmt_path[] __asm__("s_0829d8b8");
 extern const char msg_ifo_open[] __asm__("s_0829d8c0");
 extern const char msg_ifo_region[] __asm__("s_0829d8ec");
@@ -82,7 +75,7 @@ int get_hard_region(const char *path, int *region)
     fd = open(path, 0);
     if (fd > -1) {
         memset(&ccb, 0, 36);
-        TRACE(msg_region_open, fd);
+        TRACE("%.8s  (( %d )) OPEN :: get_hard_region: fd %d\n", fd);
         ccb.flags = 96;
         ccb.x10 = 0;
         ccb.x16 = 0;
@@ -94,20 +87,20 @@ int get_hard_region(const char *path, int *region)
         cdb[7] = 1;
         cdb[9] = ccb.x20 = 8;
         if (ioctl(fd, 0xc0340c07, &ccb) != -1 && (ccb.status & 63) == 1) {
-            TRACEL(1, fmt_line, msg_region_ioctl_ok);
+            TRACEL(1, fmt_line, "get_hard region ioctl ok");
             if (ccb.cdb[4]) {
                 *region = (unsigned char)~ccb.cdb[5];
-                TRACEL(1, msg_region_detected, *region, *region);
+                TRACEL(1, "%.8s  (( %d )) region detected (disk info)== %d (%0X)\n", *region, *region);
                 ret = 0;
             } else {
-                TRACE(fmt_line, msg_region_cdb_zero);
+                TRACE(fmt_line, "cam_cdb[4] non-zero, failing hard region check.");
             }
         } else {
-            TRACE(msg_region_failed, errno, strerror(errno));
-            TRACE(msg_region_errno, errno, strerror(errno));
+            TRACE("%.8s  (( %d )) get_hard_region failed with errno %d (%s)\n", errno, strerror(errno));
+            TRACE("%.8s  (( %d )) \t %d (%s)\n", errno, strerror(errno));
         }
         close(fd);
-        TRACE(msg_region_close, fd);
+        TRACE("%.8s  (( %d )) CLOSE :: get_hard_region: fd %d\n", fd);
     }
     if (ret)
         errno = 89;

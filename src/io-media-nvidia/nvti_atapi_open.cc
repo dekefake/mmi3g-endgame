@@ -44,12 +44,12 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_atapi_open_failed[] __asm__("s_082b795c");
-extern const char s_atapi_mem_offset_failed[] __asm__("s_082b7914");
-extern const char s_atapi_mmap_failed[] __asm__("s_082b793c");
-extern const char s_atapi_retry_timeout[] __asm__("s_082b78fc");
-extern const char s_atapi_devctl_failed[] __asm__("s_082b798c");
-extern const char s_atapi_sense[] __asm__("s_082b79cc");
+extern const char nvti_atapi_open_atapi_retry_timeout[] = "NVMEDIA_RETRY_TIMEOUT";
+extern const char nvti_atapi_open_atapi_mem_offset_failed[] = "CNvAtapiQnx::Open mem_offset failed\n";
+extern const char nvti_atapi_open_atapi_mmap_failed[] = "CNvAtapiQnx::Open mmap failed\n";
+extern const char nvti_atapi_open_atapi_open_failed[] = "NVDA :: 222 :: CNvAtapiQnx::Open (%s) failed\n";
+extern const char nvti_atapi_open_atapi_devctl_failed[] = "QNX DCMD_CAM_PASS_THRU devctl failed error = %d, status = %d\n";
+extern const char nvti_atapi_open_atapi_sense[] = "ATAPI 0x%x::0x%x::0x%x";
 
 struct NvtiCamPassThru {
     unsigned long cam_flags;
@@ -100,22 +100,22 @@ int NvtiAtapiQnx::Open(const char *path)
     NvtiAtapiQnx *a = this;
     a->fd = open(path, 0);
     if (__builtin_expect(a->fd == -1, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_atapi_open_failed, path);
+        nv_trace_print(nv_trace_get(), 1, nvti_atapi_open_atapi_open_failed, path);
         return 0x8000000b;
     }
     strcpy(a->path, path);
     if (a->mem == 0) {
         a->mem = mmap(0, 0x1000, 0xb00, 0xf0000, -1, 0);
         if (__builtin_expect(a->mem == (void *)-1, 0)) {
-            nv_trace_print(nv_trace_get(), 1, s_atapi_mmap_failed);
+            nv_trace_print(nv_trace_get(), 1, nvti_atapi_open_atapi_mmap_failed);
             return 0x8000000b;
         }
         if (__builtin_expect(mem_offset(a->mem, -1, 0x1000, &a->mem_phys, 0) != 0, 0)) {
-            nv_trace_print(nv_trace_get(), 1, s_atapi_mem_offset_failed);
+            nv_trace_print(nv_trace_get(), 1, nvti_atapi_open_atapi_mem_offset_failed);
             return 0x8000000b;
         }
     }
-    const char *s = getenv(s_atapi_retry_timeout);
+    const char *s = getenv(nvti_atapi_open_atapi_retry_timeout);
     if (s)
         a->retry_timeout = atoi(s);
     else
@@ -176,8 +176,8 @@ int NvtiAtapiQnx::Command(const unsigned char *cdb, int cdblen, void *buf, unsig
     if (res != 0 || cpt.cam_status != 1) {
         int r;
         Check(&cpt, sense, &r, &x11c, 0);
-        nv_trace_print(nv_trace_get(), 1, s_atapi_devctl_failed, res, cpt.cam_status);
-        nv_trace_print(nv_trace_get(), 1, s_atapi_sense, sense[2] & 15, sense[12], sense[13]);
+        nv_trace_print(nv_trace_get(), 1, nvti_atapi_open_atapi_devctl_failed, res, cpt.cam_status);
+        nv_trace_print(nv_trace_get(), 1, nvti_atapi_open_atapi_sense, sense[2] & 15, sense[12], sense[13]);
         if (__builtin_expect(res != 0, 1)) {
             if (Reset() < 0)
                 return 0x8000000b;

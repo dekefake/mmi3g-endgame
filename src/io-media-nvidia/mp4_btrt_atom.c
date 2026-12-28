@@ -86,7 +86,6 @@ typedef struct gs_Btrt {
     err = 0; \
     self->bytes_read += 4
 
-extern const char s_082bc330[] __asm__("s_082bc330");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -116,7 +115,7 @@ int mp4_create_btrt_atom(gs_Btrt **out)
         goto bail;
     }
     self->type = 0x62697472;
-    self->name = s_082bc330;
+    self->name = "H263 bitrate atom";
     self->destroy = gs_btrt_destroy;
     self->create_from = gs_btrt_read;
     self->calc_size = gs_btrt_calc_size;

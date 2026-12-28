@@ -16,7 +16,6 @@ extern "C" void *_Znaj(unsigned int n);
 void nv_src_cmd_trace_tcf(void) __asm__("FUN_080f7a60");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_no_file_queue[] __asm__("s_082aff98");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -85,7 +84,7 @@ int nv_src_start(NvCmdSrc *s)
 int nv_src_queue_file(NvCmdSrc *s) __asm__("FUN_080f75c0");
 int nv_src_queue_file(NvCmdSrc *s)
 {
-    nv_trace_print(nv_trace_get(), 1, s_no_file_queue);
+    nv_trace_print(nv_trace_get(), 1, "File queuing not implemented for file format.\n");
     return 0x8000000c;
 }
 

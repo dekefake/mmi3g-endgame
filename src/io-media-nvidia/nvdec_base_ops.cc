@@ -35,7 +35,6 @@ static inline fp_trace *fp_trace_get(void)
     return &fp_trace_obj;
 }
 
-extern const char fp_s_assign[] __asm__("s_082b8ec8");
 
 struct FpNotify;
 struct FpNotifyVt {
@@ -132,7 +131,7 @@ int fp_dec_assign(FpMedia *m, FpReq *r) __asm__("FUN_0818f5a0");
 int fp_dec_assign(FpMedia *m, FpReq *r)
 {
     m->priv.Note(7);
-    fp_trace_nop(fp_trace_get(), 3, fp_s_assign, m->priv.name.c_str(), r->x12);
+    fp_trace_nop(fp_trace_get(), 3, "Assigning Module: %s Mixer ID %u\n", m->priv.name.c_str(), r->x12);
     return fp_base_assign(m, r);
 }
 

@@ -18,31 +18,6 @@ void *_Znaj(unsigned int n);
 void cd_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_no_sense[] __asm__("s_082a6494");
-extern const char s_recovered[] __asm__("s_082a64b0");
-extern const char s_not_present[] __asm__("s_082a64dc");
-extern const char s_becoming_ready[] __asm__("s_082a6500");
-extern const char s_manual[] __asm__("s_082a6524");
-extern const char s_format[] __asm__("s_082a6554");
-extern const char s_init_required[] __asm__("s_082a6584");
-extern const char s_medium[] __asm__("s_082a65ac");
-extern const char s_hardware[] __asm__("s_082a65d4");
-extern const char s_command[] __asm__("s_082a65fc");
-extern const char s_data[] __asm__("s_082a6604");
-extern const char s_illegal[] __asm__("s_082a660c");
-extern const char s_field[] __asm__("s_082a663c");
-extern const char s_medium_changed[] __asm__("s_082a6660");
-extern const char s_insufficient_time[] __asm__("s_082a6680");
-extern const char s_bus_reset[] __asm__("s_082a66b4");
-extern const char s_data_prot[] __asm__("s_082a66d0");
-extern const char s_blank_check[] __asm__("s_082a66ec");
-extern const char s_vendor[] __asm__("s_082a6708");
-extern const char s_copy_abort[] __asm__("s_082a6720");
-extern const char s_cmd_abort[] __asm__("s_082a673c");
-extern const char s_equal[] __asm__("s_082a6758");
-extern const char s_vol_ofl[] __asm__("s_082a6770");
-extern const char s_miscompare[] __asm__("s_082a6788");
-extern const char s_reserved[] __asm__("s_082a67a0");
 
 static __inline__ struct nv_trace *nv_trace_get(void)
 {
@@ -139,10 +114,10 @@ int cd_sense(struct cd_drive *const d, int unused, unsigned char *s, int *err, i
     }
     switch (s[2] & 15) {
     case 0:
-        TRACE(s_no_sense);
+        TRACE("cpt_sense:  SK_NO_SENSE\n");
         break;
     case 1:
-        TRACE(s_recovered, SKS(s));
+        TRACE("cpt_sense:  SK_RECOVERED Retry Count %d\n", SKS(s));
         *retry = 0;
         *err = 0;
         break;
@@ -156,44 +131,44 @@ int cd_sense(struct cd_drive *const d, int unused, unsigned char *s, int *err, i
                 *retry = 0;
                 break;
             case 1:
-                TRACE(s_becoming_ready);
+                TRACE("cpt_sense:  ASCQ_BECOMING_READY\n");
                 *retry = 1;
                 break;
             case 3:
-                TRACE(s_manual);
+                TRACE("cpt_sense:  ASCQ_MANUAL_INTERVENTION_REQUIRED\n");
                 *retry = 0;
                 break;
             case 4:
-                TRACE(s_format, SKS(s));
+                TRACE("cpt_sense:  ASCQ_FORMAT_IN_PROGRESS %d/65536\n", SKS(s));
                 *retry = 0;
                 break;
             default:
-                TRACE(s_init_required);
+                TRACE("cpt_sense:  ASCQ_INIT_COMMAND_REQUIRED\n");
                 break;
             }
             break;
         case 0x3a:
-            TRACE(s_not_present);
+            TRACE("cpt_sense:  ASC_MEDIA_NOT_PRESENT\n");
             *err = 6;
             *retry = 0;
             break;
         }
         break;
     case 3:
-        TRACE(s_medium, SKS(s));
+        TRACE("cpt_sense:  SK_MEDIUM Retry Count %d\n", SKS(s));
         *retry = 0;
         *err = 5;
         break;
     case 4:
-        TRACE(s_hardware, SKS(s));
+        TRACE("cpt_sense:  SK_HARDWARE Retry Count %d\n", SKS(s));
         if (SENSE_U16(s, 12) == 0)
             *retry = 1;
         *err = 5;
         break;
     case 5:
-        TRACE(s_illegal, d->pt.cdb[0], s[15] & 0x40 ? s_command : s_data);
+        TRACE("cpt_sense:  SK_ILLEGAL command %x in %sbyte\n", d->pt.cdb[0], s[15] & 0x40 ? "command" : "data");
         if (s[15] & 7)
-            TRACE(s_field, SENSE_U16(s, 16), s[15] & 7);
+            TRACE(" field pointer %x bit pointer %x\n", SENSE_U16(s, 16), s[15] & 7);
         *retry = 0;
         if (SENSE_U16U(s, 12) == 0x36f) {
             *retry = 1;
@@ -204,7 +179,7 @@ int cd_sense(struct cd_drive *const d, int unused, unsigned char *s, int *err, i
     case 6:
         switch (s[12]) {
         case 0x28:
-            TRACE(s_medium_changed);
+            TRACE("cpt_sense:  ASC_MEDIUM_CHANGED\n");
             if (s[13] == 0xff)
                 *err = 89;
             else
@@ -213,49 +188,49 @@ int cd_sense(struct cd_drive *const d, int unused, unsigned char *s, int *err, i
                 *retry = 1;
             break;
         case 0x29:
-            TRACE(s_bus_reset);
+            TRACE("cpt_sense:  ASC_BUS_RESET\n");
             if (s[13] == 0 || s[13] == 2 || s[13] == 4)
                 *retry = 1;
             break;
         case 0x2e:
-            TRACE(s_insufficient_time);
+            TRACE("cpt_sense:  ASC_INSUFFICIENT_TIME_FOR_OPERATION\n");
             *retry = 1;
             *err = 5;
             break;
         }
         break;
     case 7:
-        TRACE(s_data_prot);
+        TRACE("cpt_sense:  SK_DATA_PROT\n");
         *retry = 0;
         *err = 30;
         break;
     case 8:
-        TRACE(s_blank_check);
+        TRACE("cpt_sense:  SK_BLNK_CHK\n");
         *retry = 0;
         if (SENSE_U16U(s, 12) == 98)
             *retry = 1;
         *err = 5;
         break;
     case 9:
-        TRACE(s_vendor);
+        TRACE("cpt_sense:  SK_VENDOR\n");
         break;
     case 10:
-        TRACE(s_copy_abort);
+        TRACE("cpt_sense:  SK_CPY_ABORT\n");
         break;
     case 11:
-        TRACE(s_cmd_abort);
+        TRACE("cpt_sense:  SK_CMD_ABORT\n");
         break;
     case 12:
-        TRACE(s_equal);
+        TRACE("cpt_sense:  SK_EQUAL\n");
         break;
     case 13:
-        TRACE(s_vol_ofl);
+        TRACE("cpt_sense:  SK_VOL_OFL\n");
         break;
     case 14:
-        TRACE(s_miscompare);
+        TRACE("cpt_sense:  SK_MISCMP\n");
         break;
     case 15:
-        TRACE(s_reserved);
+        TRACE("cpt_sense:  SK_RESERVED\n");
         break;
     }
     return 0;

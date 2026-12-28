@@ -20,11 +20,9 @@ int fprintf(void *f, const char *fmt, ...);
 void dvd_trace_tcf(void) __asm__("FUN_080ca460");
 void dvd_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 
-extern const char s_css[] __asm__("s_082a8afc");
-extern const char s_no_css[] __asm__("s_082a8b14");
-extern const char s_m_pt[] __asm__("s_082a8abc");
-extern const char s_assert[] __asm__("s_082a8ac4");
-extern const char s_nvptr_h[] __asm__("s_082a8ae4");
+extern const char s_m_pt[] __asm__("dvd_open_m_pt");
+extern const char s_assert[] __asm__("dvd_open_assert");
+extern const char s_nvptr_h[] __asm__("dvd_open_nvptr_h");
 
 #define NV_STDERR ((void *)0x08380678)
 
@@ -85,9 +83,9 @@ int dvd_copyright(DvdDrive *d, unsigned char layer, int *cpm, int *region)
     *cpm = c;
     *region = buf[5];
     if (c)
-        dvd_trace_nop(nv_trace_get(), 3, s_css);
+        dvd_trace_nop(nv_trace_get(), 3, "DVD is CSS Encrypted\n");
     else
-        dvd_trace_nop(nv_trace_get(), 3, s_no_css);
+        dvd_trace_nop(nv_trace_get(), 3, "DVD is not CSS Encrypted\n");
     return 0;
 }
 

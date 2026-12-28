@@ -6,13 +6,11 @@ struct CMediaAudioSbcDsp : CDspMediaAudioBase {
     virtual ~CMediaAudioSbcDsp();
 };
 
-extern const char sbc_name[] __asm__("s_082ad460");
-extern const char sbc_tag[] __asm__("s_082ad46c");
 
 __asm__(".set _ZN18CDspMediaAudioBaseC2EPKcS1_, FUN_0818c6a0");
 __asm__(".global FUN_080dc1a0\n.set FUN_080dc1a0, _ZN17CMediaAudioSbcDspC2Ev");
 __asm__(".global FUN_080dc2a0\n.set FUN_080dc2a0, _ZN17CMediaAudioSbcDspC1Ev");
 
-CMediaAudioSbcDsp::CMediaAudioSbcDsp() : CDspMediaAudioBase(sbc_name, sbc_tag)
+CMediaAudioSbcDsp::CMediaAudioSbcDsp() : CDspMediaAudioBase("SbcDecoder", "SBCDEC")
 {
 }

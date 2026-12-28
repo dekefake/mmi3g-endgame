@@ -25,7 +25,7 @@ extern char nv_trace_guard __asm__("d_0838079c");
 void nv_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_readtoc_failed[] __asm__("s_082a6274");
+extern const char nv_path_audio_disc_readtoc_failed[] = "QNX DCMD_CAM_CDROMREADTOC devctl failed %d\n";
 
 static inline nv_trace *nv_trace_get()
 {
@@ -64,7 +64,7 @@ int gu_path::audio_disc()
         int r = devctl(fd, DCMD_CAM_CDROMREADTOC, &toc, sizeof(toc), 0);
         close(fd);
         if (r != 0) {
-            nv_trace_print(nv_trace_get(), 1, s_readtoc_failed, r);
+            nv_trace_print(nv_trace_get(), 1, nv_path_audio_disc_readtoc_failed, r);
             return 0;
         }
         if (toc.toc_entry[0].control_adr & CDROM_CTRL_DATA_TRACK)

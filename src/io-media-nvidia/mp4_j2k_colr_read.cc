@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: memcpy=0x0804524c s_082b30d8=0x082b30d8 s_082b30fc=0x082b30fc */
+/* asmtree-syms: memcpy=0x0804524c s_082b30d8=0x082b30d8 "profile"=0x082b30fc */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -53,7 +53,6 @@ struct Mp4J2kColr {
 
 extern "C" void *memcpy(void *d, const void *s, unsigned n);
 extern const char s_082b30d8[] __asm__("s_082b30d8");
-extern const char s_082b30fc[] __asm__("s_082b30fc");
 
 void *mp4_malloc(u32 n) __asm__("FUN_0816fec0");
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
@@ -101,7 +100,7 @@ int colr_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
             err = -3;
             goto bail;
         }
-        err = is->read_data(is, self->profile_size, self->profile, s_082b30fc);
+        err = is->read_data(is, self->profile_size, self->profile, "profile");
         if (err)
             goto bail;
         self->bytes_read += self->profile_size;

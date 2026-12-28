@@ -21,7 +21,6 @@ int nvma_surface_clear(nv_surface *s, int a, unsigned b, unsigned c, unsigned d,
 
 void nedl_render_black_bar(void *self, nv_surface *s, int a) __asm__("FUN_0809e8e0");
 
-extern const char s_black_bar_failed[] __asm__("s_082a5948");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -41,5 +40,5 @@ static inline nv_trace *nv_trace_get()
 void nedl_render_black_bar(void *self, nv_surface *s, int a)
 {
     if (nvma_surface_clear(s, a, 0xff000000, 0xff000000, 0xff000000, 0xff000000) == 0)
-        nv_trace_print(nv_trace_get(), 1, s_black_bar_failed);
+        nv_trace_print(nv_trace_get(), 1, "ERROR: RenderBlackBar failed");
 }

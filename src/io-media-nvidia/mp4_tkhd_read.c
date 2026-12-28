@@ -69,7 +69,6 @@ typedef struct Mp4Tkhd {
     u32 qt_track_height;
 } Mp4Tkhd;
 
-extern const char s_082bc114[] __asm__("s_082bc114");
 
 #define GET32_V(v) \
     { \
@@ -150,7 +149,7 @@ int mp4_tkhd_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
         GET32_V(val);
         self->duration = val;
     }
-    err = is->read_data(is, 8, self->qt_reserved2, s_082bc114);
+    err = is->read_data(is, 8, self->qt_reserved2, "qt_reserved2");
     if (err)
         goto bail;
     self->bytes_read += 8;

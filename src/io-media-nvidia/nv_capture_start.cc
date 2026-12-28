@@ -138,8 +138,7 @@ extern const char s_pal[] __asm__("d_082a5838");
 extern const char s_ntsc[] __asm__("s_082a583c");
 extern const char s_reconfigure[] __asm__("s_082a5844");
 extern const char s_start_capture[] __asm__("s_082a586c");
-extern const char s_start_failed[] __asm__("s_082a5894");
-extern const char s_stop_failed[] __asm__("s_082a57ec");
+extern const char s_stop_failed[] __asm__("nedl_capture_stop_stop_capture_failed");
 
 int nv_port_stop(nv_cap *self) __asm__("FUN_0809b820");
 int nv_port_free(void *p) __asm__("FUN_08151fa0");
@@ -211,7 +210,7 @@ int nv_capture_start(nv_cap *self, nedl_msg *m)
     if (n->obj && n->id != -1)
         n->obj->vt->notify(n->obj, n->id, 6);
     if (self->vip && nv_vip_start(self->vip, self->vip_arg, self->bufs) < 0)
-        nv_trace_print(nv_trace_get(), 1, s_start_failed);
+        nv_trace_print(nv_trace_get(), 1, "*** Failed to start capture\n");
     if (self->clear) {
         nv_surf_fill(self->fill_surf, 0, nv_surf_pitch(self, self->surf), self->color, self->lines * nv_surf_lines(self, self->surf));
         self->clear = 0;

@@ -21,7 +21,7 @@ unsigned fread(void *buf, unsigned size, unsigned n, void *fp);
 void nv_bt_trace_tcf(void) __asm__("FUN_080f63a0");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_assert[] __asm__("s_082afb04");
+extern const char s_assert[] __asm__("nv_bt_src_read_assert");
 extern const char s_bt_read_failed[] __asm__("s_082afd8c");
 extern const char s_bt_stopped[] __asm__("s_082afdb8");
 extern const char s_m_pt[] __asm__("s_082afde0");

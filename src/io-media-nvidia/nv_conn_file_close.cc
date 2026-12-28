@@ -73,10 +73,9 @@ int hf_conn_close(hf_conn *c)
     return s;
 }
 
-extern const char hf_cache_thread_name[] __asm__("s_082bf464");
 
 const char *hf_cache_name() __asm__("FUN_08249ea0");
 const char *hf_cache_name()
 {
-    return hf_cache_thread_name;
+    return "\n";
 }

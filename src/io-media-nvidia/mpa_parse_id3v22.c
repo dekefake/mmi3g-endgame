@@ -25,7 +25,6 @@ struct id3_alias {
 extern struct id3_alias id3v22_aliases[] __asm__("d_082c4d68");
 extern const char s_pic[] __asm__("s_082a47a4");
 extern const char s_albumart[] __asm__("s_082a4778");
-extern const char s_tco[] __asm__("s_082a4718");
 extern const char s_trk[] __asm__("s_082a47a8");
 extern const char s_track[] __asm__("s_082a478c");
 extern const char s_tpa[] __asm__("s_082a47ac");
@@ -120,7 +119,7 @@ int FUN_080918a0(struct id3_tags *t)
             t->owned[t->count] = 0;
             t->len[t->count] = n;
             t->count++;
-        } else if (strcmp(t->name[t->count - 1], s_tco) == 0) {
+        } else if (strcmp(t->name[t->count - 1], "TCO") == 0) {
             unsigned char *q = t->value[t->count - 1];
             int n = t->len[t->count - 1];
             char *b;

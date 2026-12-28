@@ -48,10 +48,10 @@ struct dp_nav;
 #define NV_ASSERT(x, line, s) \
     (x) || (fprintf(NV_STDERR, msg_assert, nvptr_file, line, s) && --*(volatile int *)0)
 
-extern const char msg_assert[] __asm__("s_0829fd9c");
-extern const char nvptr_file[] __asm__("s_0829fdbc");
-extern const char str_not_m_pt[] __asm__("s_0829fe24");
-extern const char str_m_pt[] __asm__("s_0829fe2c");
+extern const char msg_assert[] __asm__("dp_runtime_assert");
+extern const char nvptr_file[] __asm__("dp_runtime_nvptr_file");
+extern const char str_not_m_pt[] __asm__("dp_runtime_not_m_pt");
+extern const char str_m_pt[] __asm__("dp_runtime_m_pt");
 extern char vt_dp_a[] __asm__("vt_NvmDvdIEvent");
 
 extern "C" {

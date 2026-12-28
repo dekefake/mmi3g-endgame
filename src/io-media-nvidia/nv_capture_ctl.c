@@ -76,8 +76,6 @@ int nv_get_error(void) __asm__("FUN_08150aa0");
 const char *nv_error_str(int err) __asm__("FUN_081506a0");
 int nv_capture_enable(void *h, int on) __asm__("FUN_08156340");
 
-extern const char s_start_failed[] __asm__("s_082a5a48");
-extern const char s_stop_failed[] __asm__("s_082a5a74");
 
 static __inline__ struct nv_trace *nv_trace_get(void)
 {
@@ -117,7 +115,7 @@ int nv_capture_start(struct nv_dev *self, struct nv_cap_args *a)
         for (i = 0; i < 5; i++)
             self->cfg[i] = a->cfg[i];
         if (nv_capture_enable(c->handle, 1) == 0)
-            nv_trace_print(nv_trace_get(), 1, s_start_failed, nv_error_str(nv_get_error()));
+            nv_trace_print(nv_trace_get(), 1, "*** Unable to start capture, Error = %s\n", nv_error_str(nv_get_error()));
     }
     return 0;
 }
@@ -132,7 +130,7 @@ int nv_capture_stop(struct nv_dev *self)
     if (c->running) {
         c->running = 0;
         if (nv_capture_enable(c->handle, 0) == 0)
-            nv_trace_print(nv_trace_get(), 1, s_stop_failed, nv_error_str(nv_get_error()));
+            nv_trace_print(nv_trace_get(), 1, "*** Unable to stop capture, Error = %s\n", nv_error_str(nv_get_error()));
     }
     return 0;
 }

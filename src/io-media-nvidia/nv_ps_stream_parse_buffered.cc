@@ -23,8 +23,6 @@ __asm__(".set __divdi3, FUN_08045630");
 void nv_ps_trace_tcf(void) __asm__("FUN_08128520");
 void nv_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 
-extern const char s_bad_start[] __asm__("s_082b2544");
-extern const char s_bad_resync[] __asm__("s_082b258c");
 extern const char s_empty[] __asm__("s_082b25b4");
 extern const char s_none[] __asm__("s_082b25b8");
 extern const char s_pes_end[] __asm__("s_082b25c0");
@@ -297,7 +295,7 @@ int NvMpegPsStreamParser::ParseBuffered()
         }
         bool synced = true;
         if (NV_FAILED(r)) {
-            nv_trace_nop(nv_trace_get(), 1, s_bad_start, code, x52);
+            nv_trace_nop(nv_trace_get(), 1, "NvMpegPsStreamParser: Failed start code %lx on sample %lu, resyncing\n", code, x52);
             cur++;
             if (cur >= end) {
                 state = 2;
@@ -306,7 +304,7 @@ int NvMpegPsStreamParser::ParseBuffered()
             int rs = Sync();
             if (NV_FAILED(rs)) {
                 if (rs != (int)0x80000013) {
-                    nv_trace_nop(nv_trace_get(), 1, s_bad_resync);
+                    nv_trace_nop(nv_trace_get(), 1, "NvMpegPsStreamParser: Failed resync!\n");
                     cur = end = start;
                 }
                 state = 2;

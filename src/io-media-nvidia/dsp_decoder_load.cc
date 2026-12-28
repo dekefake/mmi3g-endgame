@@ -33,12 +33,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_loading[] __asm__("s_082b39c4");
-extern const char s_attach_failed[] __asm__("s_082b39e0");
-extern const char s_buffer_size[] __asm__("s_082b3a0c");
-extern const char s_start_failed[] __asm__("s_082b3a2c");
-extern const char s_init_failed[] __asm__("s_082b3a48");
-extern const char s_load_failed[] __asm__("s_082b3a64");
 
 struct DspHandle {
     char pad[24];
@@ -83,18 +77,18 @@ int dsp_decoder_load(DspCodec *c, const char *name, int cfg, DspAvsync *avsync)
 {
     if (__builtin_expect(c->open != 0, 0))
         return 0x8000000a;
-    nv_trace_nop(nv_trace_get(), 3, s_loading, name, cfg);
+    nv_trace_nop(nv_trace_get(), 3, "Loading Codec %s, ID = %d\n", name, cfg);
     if (__builtin_expect(dsp_codec_load(c->dev, name, &c->h, dsp_codec_on_error, 0), 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_load_failed);
+        nv_trace_print(nv_trace_get(), 1, "Failed to load dsp codec\n");
         return 0x8000000a;
     }
     if (__builtin_expect(dsp_codec_init(c->dev, c->h, cfg), 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_init_failed);
+        nv_trace_print(nv_trace_get(), 1, "Failed to init dsp codec\n");
         c->vt->unload(c);
         return 0x8000000a;
     }
     if (__builtin_expect(dsp_codec_start(c->dev, c->h), 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_start_failed);
+        nv_trace_print(nv_trace_get(), 1, "Failed to start dsp codec\n");
         c->vt->unload(c);
         return 0x8000000a;
     }
@@ -107,12 +101,12 @@ int dsp_decoder_load(DspCodec *c, const char *name, int cfg, DspAvsync *avsync)
     if (avsync) {
         int r = avsync->vt->attach(avsync, c->h);
         if (__builtin_expect(r < 0, 1)) {
-            nv_trace_print(nv_trace_get(), 1, s_attach_failed);
+            nv_trace_print(nv_trace_get(), 1, "Failed to attach dsp codec to dsp avsync\n");
             c->vt->unload(c);
             return r;
         }
     }
     c->open = 1;
-    nv_trace_nop(nv_trace_get(), 3, s_buffer_size, c->h->size);
+    nv_trace_nop(nv_trace_get(), 3, "Size of Bitstream Buffer = %d\n", c->h->size);
     return 0;
 }

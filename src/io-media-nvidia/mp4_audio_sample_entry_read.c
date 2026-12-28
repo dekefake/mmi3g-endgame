@@ -66,8 +66,6 @@ typedef struct Mp4AudioSampleEntry {
     u64 qt_sample_rate;
 } Mp4AudioSampleEntry;
 
-extern const char s_082b338c[] __asm__("s_082b338c");
-extern const char s_082b3398[] __asm__("s_082b3398");
 
 void *memmove(void *d, const void *s, unsigned n);
 int mp4_create_esds_atom(Mp4Atom **out) __asm__("FUN_0813b960");
@@ -124,13 +122,13 @@ int mp4_mp4a_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
     err = self->super->create_from(s, proto, is);
     if (err)
         goto bail;
-    err = is->read_data(is, 6, self->reserved1, s_082b338c);
+    err = is->read_data(is, 6, self->reserved1, "reserved1");
     if (err)
         goto bail;
     self->bytes_read += 6;
     GET16(data_ref_index);
     GET16(version);
-    err = is->read_data(is, 6, self->reserved2, s_082b3398);
+    err = is->read_data(is, 6, self->reserved2, "reserved2");
     if (err)
         goto bail;
     self->bytes_read += 6;

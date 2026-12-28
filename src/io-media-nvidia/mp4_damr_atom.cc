@@ -28,7 +28,6 @@ struct Mp4DamrAtom : Mp4Atom {
     u32 frames_per_sample;
 };
 
-extern const char s_damr_name[] __asm__("s_082b33a4");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -57,7 +56,7 @@ int mp4_create_damr_atom(Mp4DamrAtom **outAtom)
         goto bail;
     }
     self->type = 0x64616d72;
-    self->name = s_damr_name;
+    self->name = "AMR Specific Box";
     self->create_from = damr_read;
     self->destroy = damr_destroy;
     self->calc_size = damr_calc_size;

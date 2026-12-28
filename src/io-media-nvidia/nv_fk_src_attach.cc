@@ -47,8 +47,6 @@ static inline fk_trace *fk_trace_get(void)
     return &fk_trace_obj;
 }
 
-extern const char fk_s_inst[] __asm__("s_082b763c");
-extern const char fk_s_boot[] __asm__("s_082b766c");
 
 struct fk_listener {
     virtual void l0();
@@ -93,14 +91,14 @@ int fk_src_attach(fk_src *s, void *codec)
         s->dsp = fk_dsp_get();
         int r = fk_dsp_boot(s->dsp);
         if (r < 0) {
-            fk_trace_print(fk_trace_get(), 1, fk_s_boot);
+            fk_trace_print(fk_trace_get(), 1, "*** Unable to boot DSP\n");
             return r;
         }
     }
     if (!s->player) {
         s->player = new (std::nothrow) gs_avsync(s->dsp);
         if (__builtin_expect(!s->player, 0)) {
-            fk_trace_print(fk_trace_get(), 1, fk_s_inst);
+            fk_trace_print(fk_trace_get(), 1, "*** Unable to instantiate DSP AvSync instance\n");
             return 0x80000010;
         }
     }

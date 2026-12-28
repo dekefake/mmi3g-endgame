@@ -30,7 +30,6 @@ extern nv_trace nv_trace_obj __asm__("d_083807ac");
 extern char nv_trace_guard __asm__("d_0838079c");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nv_fmt_trace_tcf(void) __asm__("FUN_080c2320");
-extern const char s_no_format[] __asm__("s_082a8868");
 
 struct nv_place {
 };
@@ -79,7 +78,7 @@ int nv_fmt_obj::Remove(int id)
             return 0;
         }
     }
-    nv_trace_print(nv_trace_get(), 1, s_no_format, id);
+    nv_trace_print(nv_trace_get(), 1, "*** CNvDiagnostics::RemoveThread - Unable to find %u in the list\n", id);
     return 0x8000000a;
 }
 __asm__(".global FUN_080c2060\n.set FUN_080c2060, _ZN10nv_fmt_obj6RemoveEi");

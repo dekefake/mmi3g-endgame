@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: strcpy=0x08044fb8 s_082bc26c=0x082bc26c s_082bc278=0x082bc278 */
+/* asmtree-syms: strcpy=0x08044fb8 "media data"=0x082bc26c "wb"=0x082bc278 */
 typedef unsigned u32;
 typedef unsigned char u8;
 typedef unsigned long long u64;
@@ -50,8 +50,6 @@ struct Mp4MdatAtom {
 
 char *strcpy(char *d, const char *s);
 
-extern const char s_082bc26c[] __asm__("s_082bc26c");
-extern const char s_082bc278[] __asm__("s_082bc278");
 extern const char gr_mdat_hdr[] __asm__("gr_mdat_hdr");
 __asm__(".set gr_mdat_hdr, d_0837a4a9 + 3");
 
@@ -92,7 +90,7 @@ int gr_create_mdat_atom(Mp4MdatAtom **outAtom)
         goto bail;
     }
     self->type = 0x6d646174;
-    self->name = s_082bc26c;
+    self->name = "media data";
     self->destroy = gr_mdat_destroy;
     self->create_from = gr_mdat_read;
     self->data = 0;
@@ -114,7 +112,7 @@ int gr_mdat_open(Mp4MdatAtom *self, const char *filename)
     int err;
     err = 0;
     strcpy(self->filename, filename);
-    self->fp = mp4_fopen(filename, s_082bc278);
+    self->fp = mp4_fopen(filename, "wb");
     if (self->fp == 0) {
         err = -2;
     } else {

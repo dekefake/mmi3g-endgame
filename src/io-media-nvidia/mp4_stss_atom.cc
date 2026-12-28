@@ -38,7 +38,6 @@ struct gq_Stss : gq_Atom {
     u32 nonSyncFlag;
 };
 
-extern const char s_082bc13c[] __asm__("s_082bc13c");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void *mp4_realloc(void *p, u32 n) __asm__("FUN_0816ff00");
@@ -67,7 +66,7 @@ int mp4_create_stss_atom(gq_Stss **outAtom)
     if (err)
         goto bail;
     self->type = 0x73747373;
-    self->name = s_082bc13c;
+    self->name = "sync sample";
     self->create_from = gq_stss_read;
     self->destroy = gq_stss_destroy;
     self->isSyncSample = gq_stss_is_sync;
