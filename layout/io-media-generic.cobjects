@@ -40,7 +40,6 @@
 08058120 src/io-media/mm_close_ocb.c
 08058280 src/io-media/io_mknod.c
 080582c0 src/io-media/mm_fdinfo.c
-0805b100 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=2 -redefine-sym=graph_error=trackplayer_error
 0805b1a0 src/io-media/mediafs_dev.c
 0805b3c0 src/io-media/mediafs_dev_cmd.c
 0805b460 src/io-media/mediafs_dev_read_info.c
@@ -253,3 +252,4 @@ v_08090600 .cache/libgsm-1.0.10/src/table.c .data=08090600 -qnx -O2 -fno-delayed
 08082ee0 $GCC_2_95_QNX_SRC/gcc/libgcc2.c .rodata=0808eabc -Isrc/mme-becker/libgcc -I$GCC_2_95_QNX_SRC/gcc -I$GCC_2_95_QNX_SRC/gcc/config -I$GCC_2_95_QNX_SRC/include -qnx -nopad -D_PTHREADS -DIN_GCC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -Dinhibit_libc -DL_udivmoddi4 -O2 -fno-delayed-branch
 08083400 $QNX_SLOG/slog.c .bss=080913ac .data=08090d54 .rodata=0808ebbc -nopad -qnx -O2 -fdelayed-branch -msmallpools
 080455e0 src/io-media-generic/cdda_trackplayer.c .rodata=08084ca0
+080584c0 src/io-media-generic/trackplayer.c .rodata=08088f30 .data=0808fbf4

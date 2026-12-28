@@ -5,6 +5,8 @@
 #include "mmedia.h"
 
 #define MMF_EVENT_ERROR 1
+#define MMF_EVENT_METADATA 4
+#define MMF_EVENT_WARNING 6
 #define MMF_EVENT_READ_OK 7
 #define MMF_EVENT_NEW_POS 8
 
