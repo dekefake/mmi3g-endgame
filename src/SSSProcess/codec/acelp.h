@@ -98,7 +98,7 @@ typedef struct {
 } AcelpFrame;
 
 typedef struct {
-    int input;
-    int output;
+    const short *input;
+    unsigned char *output;
     AcelpEncoder *state;
 } AcelpEncoderStream;
