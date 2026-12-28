@@ -3983,7 +3983,7 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 - `08f22e18` (`CLwtSDSFileHeader` constructor): score 15, right instructions and registers, five stores in another order. The clears are chained assignments:
   `m_columnAmount = m_version[0] = m_language[0] = m_reserved[0] = 0;` and `m_amount = ... = 0;`, which keeps `r0` busy so that `m_version` and `m_language` go
   through address registers. Left: the firmware stores `m_isUtf8` ahead of `m_amount` and `m_encoding` last of the ints, ours the other way round, and the
-  vtable pointer goes ahead of `m_reserved[0]`. Swapping the two in the source moves the zero to `r3`. Ruled out: about 90,000 orders and chainings by search.
+  vtable pointer goes ahead of `m_reserved[0]`. Swapping the two in the source moves the zero to `r3`. Ruled out: about 100,000 orders and chainings by search.
   Draft `out/keep/08f22e18.cc`.
 - `08f18210` (`CLwtSDSPrepareList::handleResult`): the firmware frame is 200 bytes larger, because the search and collector objects of the
   four result blocks have their own stack slots; ours share them. Ruled out: a request reference, an inline helper for the blocks.
@@ -4239,7 +4239,7 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0939d7d0` (`mostSendPosition`): score 29. `int rc = 0;` declared first, `rc` stored into the kind and the street text, `rc = readFullName(city, cityName); if
   (rc)` and `location` assigned behind `m_id` and `m_type` settle the registers. Left: `segment = 0` is stored from a zero of its own (`mov #0,r2`, ours takes
   `rc`), and the last `mostSetEntry` gets a freshly computed address of `speed` instead of `r8`; the empty string needs `.LC0=0x09a22d44`. Ruled out: about
-  7,800 mixes of types, declaration orders and places of the two zeros and of the forms of the speed test, extra zero variables, pointer, array and struct
+  8,100 mixes of types, declaration orders and places of the two zeros and of the forms of the speed test, extra zero variables, pointer, array and struct
   segments, a C++ build, `-frerun-cse-after-loop`, `-fno-gcse`, `-fstrict-aliasing`, `-O2`. Draft `out/keep/0939d7d0.c`.
 - `093914b4` (`CLwtSpellSearch::open`): the zeros are settled, one register pair is left. `int isDone = 0;` declared first and `m_isFinished = isDone;` ahead of
   `m_amount = 0; m_text[0] = 0; m_characters[1] = 0; position = 0;` give the zero of the shorts and of `m_isFinished` in `r3` and that of the text in `r2`
