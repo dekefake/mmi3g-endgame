@@ -12061,3 +12061,8 @@ split src/MMI3GApplication/thunks/vcardexchange.cc
 split src/MMI3GApplication/thunks/video.cc
 split src/MMI3GApplication/thunks/view.cc
 split src/MMI3GApplication/thunks/xac.cc
+split src/MMI3GApplication/netfront/slimcompare.c
+split src/MMI3GApplication/netfront/slimencode.c
+split src/MMI3GApplication/netfront/slimmemory.c
+split src/MMI3GApplication/netfront/slimnumber.c
+split src/MMI3GApplication/netfront/slimtokenizer.c
