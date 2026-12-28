@@ -16698,3 +16698,8 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
   In a run of such checks the last can be a `goto` to the shared block and the earlier ones `return err;`: the copies are merged, but only the `return`s end the cse block, so
   the pointer is loaded again after them.
 - **`""` (or any literal) twice in one stretch of `.rodata`**: GCC shares equal literals within a file, so the second one starts another object.
+- **Only registers and spill slots differ, and a variable is live from the start of the function although the listing sets it late**: an uninitialised read in an `if` whose body is dead
+  (`if (data_size == 0) error = 0; return x;`). It leaves no instruction, but only with `-gcc=nto2.95`, which runs life analysis once: the test survives global-alloc as a reference and a
+  conflict and goes in the pass after reload. The branch (`-gcc=2.95`) repeats the analysis after combine and drops both, and no source form was found that gives it there: check the compiler on the
+  neighbours before trying shapes (`convert_toc_for_storage`, 64 to 0). An empty asm that reads the variable shows where the read has to be.
+- **Allocation order**: compare floor_log2(refs) * refs / length from `.lreg`. One shared `goto done` for a repeated `return kind;` takes references from `kind` although the listing stays the same.
