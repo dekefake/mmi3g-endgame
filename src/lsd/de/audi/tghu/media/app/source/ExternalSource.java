@@ -436,6 +436,10 @@ implements MediaChanger {
                     if (ExternalSource.this.isActive()) {
                         ExternalSource.this.contentMgr.setMixState(false);
                     }
+                    if (ExternalSource.this.source == 12) {
+                        bl = true;
+                        ExternalSource.this.startupLoadingTimer.cancel();
+                    }
                 } else if (ExternalSource.this.unreadableMedia > 0) {
                     bl = true;
                     ExternalSource.this.startupLoadingTimer.cancel();
