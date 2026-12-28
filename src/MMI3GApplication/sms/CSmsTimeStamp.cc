@@ -1,4 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/sms */
+/* asmtree-syms: _ZN5CDateC1Ev=0x0832ab32 _ZN5CTimeC1Ev=0x0832a7fc */
 
 struct CDate {
     CDate();
@@ -9,6 +10,7 @@ struct CDate {
 
 struct CTime {
     CTime();
+    CTime(const CTime &time);
     unsigned char hour;
     unsigned char minute;
     unsigned char second;
@@ -92,6 +94,32 @@ unsigned CSmsTimeStamp::decode(unsigned size, const unsigned char *data)
         m_time.set(year + 2000, month, day, hour, minute, second, 0);
         m_valid = 1;
     }
+    return used;
+}
+
+unsigned CSmsTimeStamp::encode(unsigned size, unsigned char *data) const
+{
+    unsigned used = 0;
+    CDate date;
+    CTime time;
+    if (data) {
+        if (m_valid) {
+            if (size > 6) {
+                used = 7;
+                m_time.split(date, time);
+                unsigned full = date.year;
+                unsigned char year = full % 100;
+                smsEncodeSemiOctet(&year, data);
+                smsEncodeSemiOctet(&date.month, data + 1);
+                smsEncodeSemiOctet(&date.day, data + 2);
+                smsEncodeSemiOctet(&time.hour, data + 3);
+                smsEncodeSemiOctet(&time.minute, data + 4);
+                smsEncodeSemiOctet(&time.second, data + 5);
+                smsEncodeSemiOctet(&m_zone, data + 6);
+            }
+        }
+    }
+    __asm__("" : "+r"(used));
     return used;
 }
 

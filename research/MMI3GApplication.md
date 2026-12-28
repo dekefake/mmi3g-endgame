@@ -2679,18 +2679,6 @@ Parked:
 
 ## Browser and audio management clients (0x8f60000-0x8f8ffff)
 
-- Parked: `08f77930` (`CSmsTimeStamp::encode`, the reverse of `decode` in `sms/CSmsTimeStamp.cc`: `CDateTime::split` into one local
-  struct of `CDate` and `CTime`, then `smsEncodeSemiOctet` per field, `unsigned full = fields.date.year; year = full % 100;`):
-  the firmware keeps the returned count in `r13` and recomputes the address of the `CTime` member, ours keeps that address
-  in `r13` and the count on the stack. Ruled out: separate locals, getters, pointer parameters, condition nesting, inheritance. Also ruled out: `used++` per octet,
-  early returns, the count set before the split. The count has 3 references over 120 instructions, the address 4 over 88, so
-  the count only wins with 6 or more references.
-  Dead branches change nothing.
-  Draft `out/drafts/08f77930.cc`: an early `return used` for `size < 7` gives every register, but adds two lines on that path (the rest is
-  identical), so the count needs one more reference that vanishes. Ruled out besides: `used` counted per octet (61 points with a struct),
-  `goto`, `do while (0)`, repeated `used = 0`, `used` as the index, `used += 7`, all places for `used = 7`.
-  Also ruled out: about 2,100 mixes. The address of `time` (4 references over 86) outranks the count (3 over 120), which needs 4 to 6 references. The draft
-  reuses `used` for the year and so returns the wrong value; the firmware returns 7. Draft `out/keep/08f77930.cc`.
 - `08f6be34` (`CSGBrowserPayload(CValueStream &)`) runs to `08f6bebc`; its `R` range in `layout/MMI3GApplication.hnav.bodies` stops at
   `08f6be7c`. The source covers the whole function.
 
