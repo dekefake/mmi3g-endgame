@@ -1,3 +1,7 @@
+out = "rdhex"
+orig = "ifs-root_41/mnt/ifs-root/usr/bin/rdhex"
+
+
 def build(b):
     start, end = b.crt("crti", "crt1", "crtbegin")
     flags = "-O2 -fomit-frame-pointer -fno-regmove -fno-gcse-lm"

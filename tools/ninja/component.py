@@ -20,6 +20,7 @@ RULES = {
     "sostub": ("$python tools/sostub.py --sizes-from $sizes $in $out > /dev/null", {}),
     "ld_stub": ("$ld -shared -soname $soname -o $out $in", {}),
     "ld_program": ("$ld -dynamic-linker /usr/lib/ldqnx.so.2 -z now -z nocombreloc -o $out $in", {}),
+    "run": ("$command", {}),
     "qnx_info": ("$python tools/qnx_info.py $flags $in $out $info", {}),
 }
 SDK_HEADERS = "-I$QNX_INCLUDE -D__QNX__ -D__QNXNTO__ -D__SH__ -D__LITTLEENDIAN__ -D__unix__ -D__ELF__"
@@ -53,13 +54,23 @@ def python_tool(path):
 
 
 class Component:
-    def __init__(self, ninja, folder, out, place):
-        self.ninja, self.folder, self.out, self.place = ninja, folder, out, place
+    def __init__(self, ninja, folder, out, settings, place):
+        self.ninja, self.folder, self.out, self.settings, self.place = ninja, folder, out, settings, place
+
+    def source(self, name):
+        return "%s/%s" % (self.folder, name)
+
+    def firmware(self, path):
+        return "firmware/" + self.settings["FW_TREE"] + path
 
     def edge(self, rule, output, inputs, implicit=(), **variables):
         path = "%s/%s" % (self.out, output)
         self.ninja.build(rule, [path], inputs, implicit, **variables)
         return path
+
+    def run(self, output, command, *inputs, tools=()):
+        command = command.replace("$in", " ".join(inputs)).replace("$out", "%s/%s" % (self.out, output))
+        return self.edge("run", output, inputs, tools, command=command.replace("$", "$$"))
 
     def assemble(self, source, output, flags, edit=""):
         if edit:
@@ -68,7 +79,7 @@ class Component:
 
     def cc(self, source, flags, isa, abs=False):
         name = os.path.splitext(os.path.basename(source))[0]
-        asm = self.edge("cc", name + ".s", ["%s/%s" % (self.folder, source)],
+        asm = self.edge("cc", name + ".s", [self.source(source)],
                         flags="-m4 -ml -fno-leading-underscore %s %s" % (flags, SDK_HEADERS))
         return self.assemble(asm, name + ".o", "--isa=" + isa, ABS if abs else "")
 
@@ -98,7 +109,7 @@ class Component:
         return self.edge("ld_program", output, inputs)
 
     def qnx_info(self, program, output, *flags, usage, **info):
-        usage = "%s/%s" % (self.folder, usage)
+        usage = self.source(usage)
         paddr, size = self.place
         return self.edge("qnx_info", output, [program], [usage, *python_tool("tools/qnx_info.py")],
                          flags=" ".join(["--paddr", paddr, "--size", size, *flags, "--usage", usage]),

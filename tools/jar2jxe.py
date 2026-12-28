@@ -64,7 +64,9 @@ class Exit(Exception):
 def coredll_names():
     if not os.path.exists(COREDLL_DEF):
         os.makedirs(os.path.dirname(COREDLL_DEF), exist_ok=True)
-        subprocess.run(["curl", "-sfL", "-o", COREDLL_DEF, COREDLL_DEF_URL], check=True)
+        tmp = "%s.%d" % (COREDLL_DEF, os.getpid())
+        subprocess.run(["curl", "-sfL", "-o", tmp, COREDLL_DEF_URL], check=True)
+        os.replace(tmp, COREDLL_DEF)
     names = {}
     for line in open(COREDLL_DEF):
         m = re.match(r"\s*(\w+)\s+@(\d+)", line)

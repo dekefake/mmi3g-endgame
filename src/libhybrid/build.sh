@@ -10,16 +10,10 @@ case $fw_id in
     bnav) variant_dir=hb_basic gl=() ;;
 esac
 zlib=$root/.cache/zlib-1.2.2
-if [ "$fw_id" = bnav ] && [ ! -d "$zlib" ]; then
-    tarball=$root/.cache/src/zlib-1.2.2.tar.gz
-    "$root/tools/fetch_src.sh" "$tarball" ebb6f4ded5d95b9c4915c60b53926e4268c4ff06079a4ee15b1714df16d61881 \
-        https://zlib.net/fossils/zlib-1.2.2.tar.gz \
+if [ "$fw_id" = bnav ]; then
+    "$root/tools/fetch_dir.sh" "$zlib" "$root/.cache/src/zlib-1.2.2.tar.gz" \
+        ebb6f4ded5d95b9c4915c60b53926e4268c4ff06079a4ee15b1714df16d61881 https://zlib.net/fossils/zlib-1.2.2.tar.gz \
         https://downloads.sourceforge.net/project/libpng/zlib/1.2.2/zlib-1.2.2.tar.gz
-    rm -rf "$zlib.tmp"
-    mkdir -p "$zlib.tmp"
-    tar -C "$zlib.tmp" -xzf "$tarball"
-    mv "$zlib.tmp/zlib-1.2.2" "$zlib"
-    rmdir "$zlib.tmp"
 fi
 
 rm -rf "$out"

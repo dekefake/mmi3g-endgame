@@ -163,14 +163,25 @@ def run(cmd, **kw):
     return subprocess.run(cmd, check=True, **kw)
 
 
-def fetch_jxe2jar():
+def has_jxe2jar():
     head = subprocess.run(["git", "-C", JXE2JAR, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    if head == JXE2JAR_REV:
+    return head == JXE2JAR_REV
+
+
+def fetch_jxe2jar():
+    if has_jxe2jar():
         return
-    shutil.rmtree(JXE2JAR, ignore_errors=True)
-    run(["git", "init", "-q", JXE2JAR])
-    run(["git", "-C", JXE2JAR, "fetch", "-q", "--depth", "1", JXE2JAR_REPO, JXE2JAR_REV])
-    run(["git", "-C", JXE2JAR, "checkout", "-q", "FETCH_HEAD"])
+    os.makedirs(os.path.dirname(JXE2JAR), exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="jxe2jar.", dir=os.path.dirname(JXE2JAR)) as tmp:
+        new = os.path.join(tmp, "new")
+        run(["git", "init", "-q", new])
+        run(["git", "-C", new, "fetch", "-q", "--depth", "1", JXE2JAR_REPO, JXE2JAR_REV])
+        run(["git", "-C", new, "checkout", "-q", "FETCH_HEAD"])
+        if has_jxe2jar():
+            return
+        if os.path.exists(JXE2JAR):
+            os.rename(JXE2JAR, os.path.join(tmp, "old"))
+        os.rename(new, JXE2JAR)
 
 
 def gen(args):

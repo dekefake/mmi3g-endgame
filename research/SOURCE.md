@@ -111,9 +111,11 @@ make fw hnav           # the firmware update, in out/build-hnav/fw/card/
 | `list`, `clean` | the targets; remove `out/build-hnav/` |
 
 Every target needs a firmware name, `hnav` or `bnav`: `make fw hnav`, `make verify bnav` (or `FW=bnav`; MMI 3G Basic
-(BNav) above).
+(BNav) above). Two firmwares can be named together, `make hnav bnav <targets>`, or built by two makes at the same time;
+two makes for the same firmware in one checkout are not supported.
 
-Each component has its recipe in `src/<dir>/build.sh` and its target in `src/<dir>/build.mk` (name, output, extra
+`tools/ninja/generate.py` writes `out/build-<fw>/build.ninja` before each run. A component is described by
+`src/<dir>/build.py`; one that is not converted yet has its recipe in `src/<dir>/build.sh` and its target in `src/<dir>/build.mk` (name, output, extra
 source dirs and `.orig`, the firmware file it rebuilds, which also places it in `make fw hnav`). A target reruns only when
 its sources, `layout/<name>.*`, the tools its script uses or the toolchain change.
 

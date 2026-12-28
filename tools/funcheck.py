@@ -13,7 +13,9 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.path.join(sys.path[0], "ninja"))
 import objmatch as om
+from facts import orig
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QD = ["-D__LANGUAGE_C", "-D_LANGUAGE_C", "-D__QNX__", "-D__QNXNTO__", "-D__unix__", "-D__unix", "-D__ELF__", "-D__SH__",
@@ -23,15 +25,7 @@ DEFAULT = ["-gcc=3.4", "-Os", "-fno-gcse", "-fno-omit-frame-pointer"]
 
 class Binary:
     def __init__(self, name):
-        orig = None
-        for mk in os.listdir(ROOT + "/src"):
-            p = "%s/src/%s/build.mk" % (ROOT, mk)
-            if os.path.exists(p):
-                m = re.search(r"^%s\.orig := (\S+)" % re.escape(name), open(p).read(), re.M)
-                if m:
-                    orig = m.group(1)
-        tree = re.search(r"^FW_TREE=(\S+)", open(ROOT + "/layout/hnav.fw").read(), re.M).group(1)
-        self.data = open(ROOT + "/firmware/" + tree + orig, "rb").read()
+        self.data = open(ROOT + "/firmware/" + orig(name), "rb").read()
         bodies = "%s/layout/%s.bodies" % (ROOT, name)
         self.starts = sorted(int(l.split()[1], 16) for l in open(bodies)
                              if l.startswith("F "))

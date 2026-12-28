@@ -6,7 +6,24 @@ MAKEFLAGS += --no-builtin-rules
 
 FWS := $(patsubst layout/%.fw,%,$(wildcard layout/*.fw))
 FW_GOAL := $(filter $(FWS),$(MAKECMDGOALS))
-$(if $(word 2,$(FW_GOAL)),$(error one firmware at a time: $(FW_GOAL)))
+ifneq ($(word 2,$(FW_GOAL)),)
+ONE_FW := $(filter fw fw-verify firmware trees %.ref qnx-%,$(MAKECMDGOALS)) $(if $(FW_PKG),FW_PKG)
+$(if $(strip $(ONE_FW)),$(error one firmware at a time for $(strip $(ONE_FW)): $(FW_GOAL)))
+OTHER_GOALS := $(filter-out $(FWS),$(MAKECMDGOALS))
+.PHONY: both $(MAKECMDGOALS)
+ifdef SHARED_JOBS
+$(FW_GOAL):
+	+$(MAKE) $@ $(OTHER_GOALS)
+$(OTHER_GOALS): $(FW_GOAL)
+	@:
+else
+JOBS := $(if $(BUILD_JOBS),-j$(BUILD_JOBS),$(if $(filter -j%,$(MAKEFLAGS)),,-j$(shell nproc)))
+$(MAKECMDGOALS): both
+	@:
+both:
+	+$(MAKE) $(JOBS) $(MAKECMDGOALS) SHARED_JOBS=1
+endif
+else
 ifneq ($(FW_GOAL),)
 override FW := $(FW_GOAL)
 endif
@@ -15,18 +32,15 @@ include layout/$(FW).fw
 O := $(FW_OUT)
 FW_PKG ?= $(CURDIR)/$(FW_PKG_LINK)
 
-COMPONENTS :=
+$(shell python3 tools/ninja/generate.py $(FW) >&2)
+$(if $(filter 0,$(.SHELLSTATUS)),,$(error no build graph for $(FW)))
+include $O/components.mk
 TREES :=
-$(foreach f,$(sort $(wildcard src/*/build.mk)) $(sort $(wildcard sdcard/*/build.mk)),\
-    $(eval include $f)\
-    $(foreach c,$(COMPONENTS),$(if $($c.dir),,$(eval $c.dir := $(patsubst %/,%,$(dir $f))))))
-COMPONENTS := $(foreach c,$(COMPONENTS),$(if $(if $($c.fw),$(filter $(FW),$($c.fw)),y),$c))
 
 QNX_PROGS := $(sort $(patsubst qnx/%/,%,$(dir $(wildcard qnx/*/*.c))))
 
 files = $(subst $$,$$$$,$(shell find $1 -type f 2>/dev/null))
 tools_of = $(sort $(wildcard $(shell grep -ho 'tools/[A-Za-z0-9_.-]*' $1 $(wildcard $(shell grep -o 'tools/[A-Za-z0-9_.-]*\.sh' $1)))))
-VERIFIED = $(foreach c,$(COMPONENTS),$(if $($c.orig),$c))
 
 .DEFAULT_GOAL := all
 .PHONY: all ninja trees firmware fw verify fw-verify clean list $(COMPONENTS) $(VERIFIED:%=%-verify) $(TREES:%=%.ref) $(QNX_PROGS:%=qnx-%)
@@ -47,21 +61,22 @@ $O/qnx-$1/$1: $(wildcard qnx/$1/* qnx/*.S) qnx/build.sh
 endef
 $(foreach p,$(QNX_PROGS),$(eval $(call qnx,$p)))
 
-fw_of = $(patsubst ifs-root_41/%,ifs:%,$(filter ifs-root_41/%,$1))$(patsubst efs-system_41/%,efs:%,$(filter efs-system_41/%,$1))
-FW_FILES := $(foreach c,$(VERIFIED),$(if $(call fw_of,$($c.orig)),$(call fw_of,$($c.orig))=$O/$c/$($c.out))) \
-            $(foreach t,$(TREES),$(if $($t.tree.fw),$(word 1,$($t.tree.fw)):$(word 2,$($t.tree.fw))=$O/$t.tree/$t.ref)) \
-            $(FW_EXTRA)
+FW_FILES += $(foreach t,$(TREES),$(if $($t.tree.fw),$(word 1,$($t.tree.fw)):$(word 2,$($t.tree.fw))=$O/$t.tree/$t.ref))
 
 GOALS := $(or $(filter-out $(FWS),$(MAKECMDGOALS)),all)
-NINJA_GOALS = $(addprefix $(FW)/,$(filter all verify $(COMPONENTS) $(VERIFIED:%=%-verify),$(GOALS)) $(if $(filter fw-verify,$(GOALS)),verify)) \
+NINJA_GOALS = $(filter all verify $(COMPONENTS) $(VERIFIED:%=%-verify),$(GOALS)) $(if $(filter fw-verify,$(GOALS)),verify) \
               $(if $(filter fw fw-verify,$(GOALS)),$(filter $O/%,$(foreach f,$(FW_FILES),$(lastword $(subst =, ,$f)))))
 
-ninja: export FW_PKG := $(FW_PKG)
 ninja:
-	python3 tools/ninja/generate.py
-	ninja -f out/build.ninja $(BUILD_JOBS:%=-j %) $(if $(findstring k,$(firstword -$(MAKEFLAGS))),-k 0) $(NINJA_GOALS)
+	ninja -f $O/build.ninja $(if $(SHARED_JOBS),,$(BUILD_JOBS:%=-j %)) $(if $(findstring k,$(firstword -$(MAKEFLAGS))),-k 0) $(NINJA_GOALS)
 
 all verify $(COMPONENTS) $(VERIFIED:%=%-verify): ninja
+
+ifdef SHARED_JOBS
+.PHONY: $(ELSEWHERE) $(ELSEWHERE:%=%-verify)
+$(ELSEWHERE) $(ELSEWHERE:%=%-verify):
+	@echo "$@: not in $(FW)"
+endif
 
 .PHONY: $(FWS)
 $(FW_GOAL): $(if $(filter-out $(FWS),$(MAKECMDGOALS)),,all)
@@ -75,10 +90,6 @@ fw: ninja $(FW_VERSION)
 firmware $(FIRMWARE):
 	tools/unpack_fw.sh "$(FW_PKG)" $(CURDIR)/firmware $(FW)
 
-FW_IMAGES := ifs=$(FW_MU)/ifs-root/41/default/ifs-root.ifs efs=$(FW_MU)/efs-system/41/default/efs-system.efs
-fw_image = $(patsubst $(firstword $(subst :, ,$1))=%,%,$(filter $(firstword $(subst :, ,$1))=%,$(FW_IMAGES)))
-FW_DIFFERS = $(sort $(foreach c,$(VERIFIED),$(if $($c.differs),$(if $(call fw_of,$($c.orig)),$(call fw_image,$(call fw_of,$($c.orig)))=$c))))
-
 fw-verify: fw
 	tools/fw_verify.sh $O/fw/card $(FW) $(FW_DIFFERS)
 
@@ -90,4 +101,4 @@ list:
 
 clean:
 	rm -rf $O
-
+endif
