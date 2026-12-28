@@ -183,17 +183,7 @@
 080887a0 src/io-media/mm_media_buf_ref.c .data=082c47b4
 08088920 src/io-media/aoi_vlog.c
 08088960 src/io-media/aoi_load.c
-08088b60 src/io-media/wms_dcmd.c
-08088be0 src/io-media/meta_tag_add.c
-08088d20 src/io-media/wms_wait_event.c
-08088dc0 src/io-media/wms_control.c
-08088ee0 src/io-media/wms_device.c
-08089480 src/io-media/wms_stop.c
-08089560 src/io-media/wms_flags.c
-080895a0 src/io-media/wms_metadata.c
-08089ba0 src/io-media/wms_resources.c
-08089d40 src/io-media/wms_set_resource.c
-0808a020 src/io-media/wms_poller.c
+08088b60 src/io-media/wms_control.c .rodata=082a2730 .data=082c47d0
 0808a3e0 src/io-media-nvidia/fd_streamer.c
 0808a7c0 src/io-media-nvidia/fd_write.c
 0808a920 src/io-media/cdda_streamer.c .rodata=082a2f08 .data=082c48e8

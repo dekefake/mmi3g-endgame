@@ -61,4 +61,37 @@ struct ao_range_longlong {
     long long step;
 };
 
+struct ao_deconstructor {
+    void *(*create)();
+    int (*destroy)();
+};
+
+struct ao_control {
+    int (*start)();
+    int (*stop)();
+    int (*pause)();
+    int (*resume)();
+    int (*status)();
+};
+
+struct ao_trickplay {
+    int (*caps)();
+    int (*forward)();
+    int (*backward)();
+    int (*apply)();
+};
+
+struct ao_metadata_reader {
+    int (*open)();
+    void (*close)();
+    int (*find)();
+    int (*next)();
+};
+
+struct ao_event_producer {
+    int (*next)();
+    void (*subscribe)();
+    int (*unsubscribe)();
+};
+
 #endif

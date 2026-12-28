@@ -131,17 +131,7 @@ v_08090600 .cache/libgsm-1.0.10/src/table.c .data=08090600 -qnx -O2 -fno-delayed
 0807e980 src/mme-becker/mpega_parser_ifaces.c .rodata=0808dcf0 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0807eb40 src/io-media-generic/queue_filter.c .rodata=0808de60 .data=08090b34 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0807fae0 src/io-media-generic/wms_streamer.c .rodata=0808e1c4 .data=08090c34 -qnx -O2 -fno-function-cse -fno-delayed-branch
-080802e0 src/io-media/wms_dcmd.c
-08080360 src/io-media/meta_tag_add.c
-080804a0 src/io-media/wms_wait_event.c
-08080540 src/io-media/wms_control.c
-08080660 src/io-media/wms_device.c
-08080c00 src/io-media/wms_stop.c
-08080ce0 src/io-media/wms_flags.c
-08080d20 src/io-media/wms_metadata.c
-08081320 src/io-media/wms_resources.c
-080814c0 src/io-media/wms_set_resource.c
-080817a0 src/io-media/wms_poller.c
+080802e0 src/io-media/wms_control.c .rodata=0808e338 .data=08090c8c
 08081b60 src/mmf/mmf.c .rodata=0808ea90 -qnx -O2 -fno-delayed-branch
 080820c0 src/mmf/mmf_mra.c -qnx -O2 -fno-delayed-branch
 08082760 src/libmmfilter/mmc_passive.c .rodata=0808eab0 -qnx -O2 -fno-delayed-branch
