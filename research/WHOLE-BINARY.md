@@ -543,6 +543,13 @@ headers gives it byte for byte; `__udivmoddi4` and `__clz_tab` are GCC 3.4.4's o
 `tools/libgcc34.sh` compiles any member of that libgcc: `<address> libgcc34:<member>` in the cobjects list (`movstr_i4`,
 `sdivsi3_i4`, `udivsi3_i4`, `set_fpscr .data=<__fpscr_values>`, `divdi`, `udivmoddi4`, `clz .rodata=<__clz_tab>`). The block at
 the end of the small GCC 3.4.4 binaries is these members; `movstr_i4` starts 8 bytes ahead of `__movstr_i4_even`.
+Its libsupc++.a is PIC and lost the functions and variables nothing references in that link (`set_terminate`,
+`uncaught_exception`, the unused `__gthread_active_ptr` words in `.data`): the `.cc` files are built with
+`-ffunction-sections -fdata-sections` (libstdc++'s `SECTION_FLAGS`) and linked with `--gc-sections`, while
+`cp-demangle.c` is plain C, so its tables stay in a `.data.rel.ro` output section ahead of `.data`.
+`tools/drop_sections.py` removes what the gc removed, leaving the symbols undefined. A static link's GOT, once every
+object that uses it (crtbegin too: `__dso_handle`, `__cxa_finalize`, `_Jv_RegisterClasses`) is built from source,
+is ld's to lay out: its slot order (ld's hash-table traversal) came out as the original's.
 
 QNX 6.3's static libc.a (`src/PrintTime/objects.txt`) is openQNX's libc at 2.95.3 `-O2 -fdelayed-branch -msmallpools`,
 assembled with `--no-pad-sections` (the libgcc members without it). Its leaf functions do not save `pr`
@@ -551,13 +558,6 @@ openQNX, it needs the `patches/openqnx/*-6.3.patch` differences; most patches ma
 but not all (`xctype`, `localeco`, `div` and `ldiv` match unpatched). Objects lie in the order the linker pulled them from the archive: alphabetical by directory, one pass per
 round of references. When `.rodata` is a word short although every function matches, look for a `static const` a
 patch dropped: 2.95 folds its value but still emits it (`fixneg` in `div`, `vpsize` in `xputfld`).
-Its libsupc++.a is PIC and lost the functions and variables nothing references in that link (`set_terminate`,
-`uncaught_exception`, the unused `__gthread_active_ptr` words in `.data`): the `.cc` files are built with
-`-ffunction-sections -fdata-sections` (libstdc++'s `SECTION_FLAGS`) and linked with `--gc-sections`, while
-`cp-demangle.c` is plain C, so its tables stay in a `.data.rel.ro` output section ahead of `.data`.
-`tools/drop_sections.py` removes what the gc removed, leaving the symbols undefined. A static link's GOT, once every
-object that uses it (crtbegin too: `__dso_handle`, `__cxa_finalize`, `_Jv_RegisterClasses`) is built from source,
-is ld's to lay out: its slot order (ld's hash-table traversal) came out as the original's.
 
 Binaries whose `main` is GCC 3.4 get their libgcc from QNX's GCC 3.4 `lib1funcs.asm`: FILE symbols
 `lib1funcs.asm, <command line>, <built-in>, gcc//, lib1funcs.asm` (gas puts each `.file` at the front, so
