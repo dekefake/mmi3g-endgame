@@ -526,3 +526,5 @@
 08084080 src/wmadec/asf/file_decode.c
 08087380 src/wmadec/asf/load_clock.c
 08094020 src/wmadec/drc_scale_tables.c
+080843c0 src/wmadec/asf/file_input.c
+08083d60 src/wmadec/asf/file_seek.c

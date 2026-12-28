@@ -138,9 +138,6 @@ Proprietary, no public source, not to be decompiled (about 444 KB of code):
 `-fno-builtin`. Constant tables stay in the firmware's data. Parked, with the share of matching code of the best draft:
 
 - `WMAFileDecodeClose` (080830c0, .942): metadata address in r0 instead of r1, and the registers of the end block.
-- `WMAFileSeekBase` (08083d60, .705): 64-bit packet arithmetic, only drafted.
-- `WMAFileGetInput` (080843c0, .933): the `*size = 0; return 0;` tail is at the very end, the first
-  `memcpy` takes its size from `*size` and the second from the spilled `wanted`. Ruled out: `break`/`goto` tails, other size expressions, an inverted size test.
 - `WMA_LoadAudioObject` (08085400, .867): allocation.
 - `audecCheckInitParams` (080888e0, .916): the original loads 44100 twice, ours shares it through cse. Ruled out: nested tests, `switch`, test order.
 - `audecInput` (080897e0, .905): the 64-bit time is loaded before the arguments are stored.
