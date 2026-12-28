@@ -2514,6 +2514,24 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     With the doubled test on the second assert 14 differ without registers (574 of 578): the structure is right, only `this + 0x47c` stays in `r12`
     instead of being spilled and `0x4fc` is formed at the fifth assert instead of after the fourth `new`. Also ruled out: 540 pairs, 90 forms
     of the fourth assert, a folded `m_engineering ? 0 : 310`. Drafts `out/w/tuner/pc.cc` and `d.cc` of the t3/mmi-opus13 worktree.
+
+  - `087de7f8` (field strength status): register allocation only. The original spills half the station count to
+    `@(8,r14)` and keeps the `0x43c` base in `r13`, ours the other way round (all local declaration orders).
+    Retry: Written again from the matched frequency twin (out of tree); best 87 lines with `&&` and
+    `m_diagPollingStatus = numberStatus`; nested ifs, early returns, const/reference locals all keep `stub` in a frame
+    slot instead of r13.
+  - `087deb98` (device station to station, 6 of 92 halfwords): matches with an HD state object (`isOn()`,
+    `isScrolling()`), the name as `isTrafficName(..) == 1 ? hbNoString : device.name`, all arguments as locals and
+    `int value = isOn() ? subChannel : 0; const unsigned char subChannel = value;`, except that the value takes `r5` (the
+    register of the narrowed copy) instead of `r1`. A `short` value gives `r1` but adds one `exts.w`. Ruled out: getters,
+    `if`/`else`, a reused variable, enum, struct and 64-bit values.
+    Retry: the original also loads the HD state byte again after the value's join (`mov.b @r10,r0`) and keeps
+    `mov #0,r1` although `r1` is zero on that path, so its cse block ends at the join; ours reads the byte once in
+    every form. `int value = state.isOn(); if (value) value = device.subChannel; else value = 0;` (or the same through
+    an `int &` out parameter of an inline) gives `r1` and `extu.b r1,r5` but drops the `mov #0` (24 lines). Ruled out
+    too: an inline returning the value as `int` or `unsigned char`, a `const int` narrowing helper, a value local read
+    through `const int &` (keeps the `mov #0`, copies the byte from a register), a wrapper struct, a `volatile` byte,
+    an inline `set` wrapper, and the arguments written in the call (8 bytes shorter).
   - `087e31e4` (waveband info, 10 of 218): only `isEnabled` and the list append address swap `r12`/`r13`. Both have five
     uses; ours gives the append address the shorter life by one instruction (the `1000` load between the two sets).
     Ruled out: field orders, `stub` or the list bound earlier, per-band references.
@@ -3007,6 +3025,8 @@ Parked functions, with the best attempt and what was ruled out:
 Parked:
 
 - `_init` (`08048b50`) and `_start` (`0804d300`) are the C runtime's (`crti`/`crtn`, `crt1`), not functions to convert.
+- Library code, already built from upstream source (see the cobjects lines): `093caae0` (`__lshrdi3`) and `093cab40` (`__floatdisf`) of libgcc, `093cac20` (`popen`) and `093caea0` (`pclose`)
+  of the QNX C library. `08eba08c` is a hand-written `movca.l` copy loop (`nav/dbmMemoryMove.cc` calls it).
 
 - `080ab7ac` has no `F` entry in `layout/MMI3GApplication.hnav.bodies`.
 
@@ -3097,6 +3117,7 @@ Differences are the number of instructions of the best draft that differ.
   always-inline wrapper, a result variable, `goto done` and `do while` forms (105), a destructor that clobbers `r0`, asm, `while (0)` and dead `if`s
   at every place (925), 78 flag variants.
   The result pseudo has to be kept out of `r0`; no source form found that does it.
+  Also ruled out: the result pinned to `r2` (set at each return, or from an always-inline body), a zero only combine sees added to it. Draft `out/keep/08cd6ac8.cc` of t3/mmi-opus17.
 
 ## Navigation device controller (0x8d70000-0x8d9ffff, `nav/CGNavDev*`)
 
@@ -3258,7 +3279,10 @@ Differences are the number of instructions of the best draft that differ.
   Left: that register has to stay taken until the second `createView` (it pushes the address of field 220 out of `r12`), but nothing in the original
   reads the 1 it then holds; with `int width = 1` as the third argument ours does so and stores that 1 into `m_isEnabled` of the second block. Ruled out:
   294 combinations of counter, width and height variables, their places, `++` before, after or separate, types of counter and parameter (600), `while (0)`,
-  inline helpers for the shared block (125), counter structs, `-fno-gcse`. Draft: `out/w/views_f.cc`, header changes `out/w/views_headers.patch`.
+  inline helpers for the shared block (125), counter structs, `-fno-gcse`.
+  With the constant 1 as third argument and no `width` 48 lines are left (503 of 505): the address of field 220 takes `r12`, the zero goes to `r10`; the
+  firmware has the zero in `r12` and spills that address. Also ruled out: `r12` reserved by empty asm at 90 pairs of places, pinned or not, the zero
+  pinned to `r12`, the scroll settings through a second pointer. Draft `out/keep/08da6fa4.cc` of t3/mmi-opus17, header changes `08da6fa4_headers.patch`.
 - The bodies layout is wrong for `08da15dc` (event handler of the navigation device listener): the `case` blocks `08da168c..08da1748` are in
   no range.
 
@@ -3569,6 +3593,7 @@ Differences are the number of instructions of the best draft that differ. The fl
   and the search loop settles the walk; the spill registers are left. Ruled out: 745 forms of the first loop, 544 places of a `list = &fes`, dead
   conditionals and repeated assignments at every statement, by-value helpers, 78 flag variants.
   Three hidden reloads are missing, two ahead of the first `addVirtualLayer` loop and one in the second; 30 more variants and every `const` ruled out.
+  Addresses of the calls to `addVirtualLayer`, `groupIndex` and `removeViews` that gcse does not share: no gain. Draft also in `out/keep/08ec4e0c.cc` of t3/mmi-opus17.
 - `08eaaa74` (`loadLocationTables`: loads the `.tlt` files of the database, uses the declarations of `nav/dbmTableLoading.cc`): 15 lines left, registers
   only. The file loop is a `for` with `getNextFile` twice, the name parser zeroes its results behind null checks (`clrt; movt`). The reload
   registers for the spilled callee address, that zero and the pass counter are `r0` in the original and `r1`, `r2`, `r2` in ours. Ruled out: loop

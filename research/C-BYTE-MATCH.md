@@ -16174,3 +16174,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   written as integers with the index first (`(T *)(idx * 2 + (int)t->tab)`) puts the index first; `&t->tab[idx]` always puts the base first.
 - A shared tail after an `if`/`else` that only differs in its registers: read the fields in each arm and let cross-jumping merge them, instead of
   setting one pointer in both arms and reading after the join.
+- **`this + N` formed again in the middle of a long function (and spilled), ours shares the first one**: from there on go through a second pointer that cse takes for another value,
+  `T *self = (T *)((char *)this + (((int)this & 2) >> 2));`, one per group of members with a different mask (`& 4) >> 3`) for the next group, declared right before its first use
+  (`CAMFMTunerPresCtrl` constructor, 410 to 0).
