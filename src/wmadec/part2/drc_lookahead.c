@@ -4,7 +4,6 @@
 extern const float g_drcIndexToSF[];
 double floor(double value);
 double _Log(double value, int base);
-double drcGetScaleFactor(struct Drc *drc, double level);
 
 #define ABS(value) ((value) < 0 ? -(value) : (value))
 #define ROUND(value) ((value) < 0.0f ? (int)((value) - 0.5f) : (int)((value) + 0.5f))
@@ -34,7 +33,7 @@ static inline float lookupScale(struct Drc *drc, int state, int level)
 
 static inline float smoothGain(struct Drc *drc, float gain, int peak, float limit)
 {
-    if (!drc->smooth)
+    if (!drc->options.smooth)
         return gain;
     if (gain <= drc->gain)
         drc->gain = drc->gainFall * gain + drc->gainFallKeep * drc->gain;
@@ -106,7 +105,7 @@ static inline float sampleMix(const int *samples, int channels)
 
 static inline float sampleLevel(struct Drc *drc, const int *samples)
 {
-    if (drc->mixLevel) {
+    if (drc->options.mixLevel) {
         float level = sampleMix(samples, drc->channels);
 
         return ABS(level);
@@ -116,14 +115,14 @@ static inline float sampleLevel(struct Drc *drc, const int *samples)
 
 static inline float smoothLevel(struct Drc *drc, float level)
 {
-    if (drc->smoothPower) {
+    if (drc->options.smoothPower) {
         if (level > drc->level)
             drc->level = (float)sqrt(drc->levelRise * level * level + drc->levelRiseKeep * drc->level * drc->level);
         else
             drc->level = (float)sqrt(drc->levelFall * level * level + drc->levelFallKeep * drc->level * drc->level);
         return drc->level;
     }
-    if (drc->smoothLevel) {
+    if (drc->options.smoothLevel) {
         if (level > drc->level)
             drc->level = drc->levelRise * level + drc->levelRiseKeep * drc->level;
         else
@@ -208,7 +207,7 @@ int drcLookaheadInit(struct Drc *drc, unsigned char *data, int frames)
 {
     int i;
 
-    if (drc->lookahead == 0 || drc->lookaheadLength == drc->lookaheadPosition)
+    if (drc->options.lookahead == 0 || drc->lookaheadLength == drc->lookaheadPosition)
         goto done;
     for (i = 0; i < frames; i++) {
         float gain;
@@ -281,13 +280,13 @@ int drcDecode(struct Drc *drc, unsigned char index, unsigned char *data, int fra
         result = WMA_E_INVALIDARG;
         goto exit;
     }
-    if (drc->enabled == 0 && drc->quantised == 0)
+    if (drc->options.enabled == 0 && drc->options.quantised == 0)
         goto exit;
-    if (!drc->quantised)
+    if (!drc->options.quantised)
         scale = 1.0f;
     else
         scale = g_drcIndexToSF[index];
-    if (drc->enabled && drc->variable[state]) {
+    if (drc->options.enabled && drc->variable[state]) {
         for (i = 0; i < frames; i++) {
             int value;
 
@@ -300,10 +299,10 @@ int drcDecode(struct Drc *drc, unsigned char index, unsigned char *data, int fra
             writeSamples(drc, data, drc->samples);
             advance(drc, &data);
         }
-    } else if (drc->enabled || drc->quantised) {
+    } else if (drc->options.enabled || drc->options.quantised) {
         float limit;
 
-        if (drc->enabled) {
+        if (drc->options.enabled) {
             gain = drc->gains[state] * scale;
             limit = drc->limits[state];
         } else {
@@ -333,7 +332,7 @@ int drcProcess(struct Drc *drc, unsigned char *data, int frames, int *processed)
     int peak;
     float gain;
 
-    if (drc->lookahead && drc->lookaheadPosition != drc->lookaheadLength)
+    if (drc->options.lookahead && drc->lookaheadPosition != drc->lookaheadLength)
         return WMA_E_FAIL;
     if (frames < drc->lookaheadLength + 1)
         count = frames;
@@ -351,7 +350,7 @@ int drcProcess(struct Drc *drc, unsigned char *data, int frames, int *processed)
             writeFrame(drc, data, drc->samples);
             advance(drc, &data);
         }
-    } else if (drc->useTables) {
+    } else if (drc->options.useTables) {
         for (i = 0; i < count; i++) {
             int value;
 
