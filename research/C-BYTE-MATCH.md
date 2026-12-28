@@ -15793,3 +15793,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   an annulled slot: the branch is predicted not taken, so `__builtin_expect(count <= 0, 1)` (`tmcMatchesSelection`, 4 to 0 after 300 forms).
 - **`this` and a local's address swapped between two call-saved registers, `this` a hair ahead**: work through a copy (`T *self = this; __asm__("" : "+r"(self));`), which loses the entry
   copy's use and is not `REG_EQUIV` to the argument (`updateRouteZoomability`, 16 to 0 after 680 orders).
+- **`or r0,r12; exts.w r12,r0` in a tail `return result | call()`**: the result was built up in its own register. `register int result __asm__("r12") = 0; ... result |= call(); return (short)result;` keeps its extra
+  references from outranking a parameter; an `__asm__("");` at the head of the next block keeps the branch slot before it empty (`announceNext`, 20 to 0).
