@@ -102,28 +102,28 @@ int mp4_rd_audio_info(void *r, Mp4AudioInfo *out) __asm__("FUN_08130b80");
 int nv_es_probe(NvEsDmx *d) __asm__("FUN_081212c0");
 int nv_es_probe(NvEsDmx *d)
 {
-    Mp4AudioInfo ainfo;
-    Mp4VideoInfo vinfo;
-    Mp4HandleRec *h;
-    Mp4Track *trk;
-    Mp4Media *media;
+    u32 nsamp;
     void *rd;
-    u32 fourcc;
+    Mp4AudioInfo ainfo;
     u32 scale;
-    u32 count;
+    Mp4VideoInfo vinfo;
     s32 dur;
     u64 dts;
+    Mp4Track *trk;
     u64 cts;
-    u32 nsamp;
-    u32 bufsize;
-    u32 otype;
-    u32 stype;
-    Mp4HandleRec *hdr;
     u32 hdr_len;
-    int r;
+    u32 otype;
+    Mp4HandleRec *hdr;
     int n;
+    u32 count;
     int i;
-    int slot;
+    u32 stype;
+    Mp4HandleRec *h;
+    u32 bufsize;
+    Mp4Media *media;
+    unsigned int slot;
+    int r;
+    u32 fourcc;
 
     d->x6c = 1;
     d->need_hdr = 1;
@@ -149,7 +149,7 @@ int nv_es_probe(NvEsDmx *d)
     n = d->ntracks;
     for (i = 0; i < d->ntracks; i++) {
         r = mp4_get_track(d->file, d->ids[i], &trk);
-        if (r)
+        if (__builtin_expect(r != 0, 0))
             goto fail;
         r = mp4_track_media(trk, &media);
         if (r)
@@ -166,25 +166,25 @@ int nv_es_probe(NvEsDmx *d)
             d->type[0] = 0;
             slot = 0;
             break;
-        case 0x61766331:
-            slot = 0;
-            d->type[0] = 2;
-            break;
         case 0x73323633:
             d->type[0] = 1;
             slot = 0;
             break;
+        case 0x61766331:
+            slot = 0;
+            d->type[0] = 2;
+            break;
+        default:
+            n--;
+            continue;
         case 0x6d703461:
             d->type[1] = 4;
             slot = 1;
             break;
         case 0x73616d72:
-            slot = 1;
             d->type[1] = 3;
+            slot = 1;
             break;
-        default:
-            n--;
-            continue;
         }
         d->obj[slot] = rd;
         r = mp4_media_time_scale(media, &scale);
@@ -193,11 +193,13 @@ int nv_es_probe(NvEsDmx *d)
         d->scale[slot] = scale;
         mp4_media_sample_count(media, &count);
         mp4_media_dts(media, count, &dts, &cts, &dur);
-        d->dur[slot] = (dur + dts) * 1000000 / scale;
+        d->dur[slot] = (dts + dur) * 1000000 / scale;
         nsamp = 0;
         mp4_media_sample_count(media, &nsamp);
-        d->rate[slot] = (float)(nsamp * scale) / (float)(dts + dur);
-        mp4_media_decoder_info(media, 1, &otype, &stype, &bufsize, 0, &d->max_bitrate, &d->avg_bitrate, 0);
+        u32 *bufp = &bufsize;
+        u32 *otp = &otype;
+        d->rate[slot] = (float)(scale * nsamp) / (float)(dur + dts);
+        mp4_media_decoder_info(media, 1, otp, &stype, bufp, 0, &d->max_bitrate, &d->avg_bitrate, 0);
     }
     d->ntracks = n;
     if (__builtin_expect(d->ntracks == 0, 0))

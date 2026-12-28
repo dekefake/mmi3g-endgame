@@ -192,7 +192,6 @@ public:
 private:
     float m_rate;
     unsigned short m_time;
-    int m_8;
 };
 
 class CSensorLine {
@@ -330,6 +329,7 @@ public:
     float m_turnRatio;
     float m_rotation;
     CSensorHeadings m_headings;
+    int m_3368;
     short m_3372[ValueCount];
     short m_3380[ValueCount];
     unsigned short m_3388;

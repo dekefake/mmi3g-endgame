@@ -16374,3 +16374,42 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   address it cannot tell apart, so the loads come first in the source and the constant is a local declared before them: `index = vertex.index(); float height = 0; accessors = ...; Point point(height, 0);`
   (`CGInterleavedSoarTerrain::setHeight`). Get all registers right first, whatever the line score says (24 was nearer than 20), then order the statements.
 - **An empty destructor or a user-written copy constructor moves stack slots** even if it never runs: keep both when a cleaned-up draft suddenly uses other offsets.
+- **`m_pair()` that clears a float with an integer zero and the short behind it with `mov.w` through a built address** (`mov.l r10,@(36,r1); mov r1,r2; add #40,r2; ...; mov.w r10,@r2`): the member is
+  a class of its own, `{ float; unsigned short; }` with **private** fields. Such a class is no POD, its size without the tail padding is 6, and zero-initialising it clears 4 + 2 bytes. A struct or
+  public fields clear 8. The int stored next to it is not part of the class, whatever the accessors suggest (`CSensorPhalanx::CSensorPhalanx`, 0 after 2,000 forms with one class for all three).
+- **A spilled variable is stored ahead of the last register computation of a block, the computation sits in the jump's delay slot** (`mov.l r3,@(r0,r14); bra L; extu.b r1,r8`): the jump gives the register
+  set the higher priority, so ours comes out the other way round. `int left = size - 2; __asm__("" : "+r"(left) : : "memory"); available = left;` between the store and the extension makes the
+  extension wait for the store. `"g"(count)` does not do it (cse puts the constant in), nor does an operand that needs its own extension.
+- **The spill of a parameter read from the stack is scheduled behind a store that comes after it in our order**: declare the parameter `const` (`const char separator`). Its spill slot is then
+  unchanging, which removes the order between it and the first stores of the body. Worth trying on every parked function whose last difference is a parameter's spill.
+- **A stack argument's address is built from a copy of `r15` (`mov r15,r2; add #12,r2`) that overlaps the registers of earlier arguments**: GCC copies the argument block's address into a pseudo and cse folds
+  it into `r15` unless its block ends in between. The end is the label of a condition evaluated as a register argument. An inline call or statement expression in an argument is evaluated before the
+  block is allocated, a plain `?:` after it. `x ? 1 : 0` is folded to `x != 0` and has no label; `x && 1 ? 1 : 0` keeps it, and gives `tst; subc; add #1`.
+- **The reload registers of the whole function are shifted and the firmware's set contains `r0`** (a spilled address or shift count in `r0`, ours in `r2`/`r1`): some instruction needs `r0` for a value held elsewhere and
+  the copy vanished later. Give the results of several calls one shared variable, set to 0 at its declaration (`int status = 0; … status = InterruptUnmask(…); if (status == -1)`): its register is not
+  `r0`, the compare with an immediate reloads it into `r0`, where the call result still is, and nothing of it shows in the code.
+- **Every block that computes the same average or clip takes its operands into temporaries first**: it is an inline helper. `static inline int avg(int a, int b)`
+  in place of the written-out `(a + b + 1) >> 1` took `nv_h264_dblk_bs.cc` from 1288 to 795 in one step.
+- **A pointer or counter sits in one call-saved register in every loop of the original and in another in ours**: the function has one variable for all of them.
+  Move `j`, `q`, `sh`, `f` to the top one by one and let later loops reuse them; which loops share a name decides local or global allocation
+  (same file, 575 to 104, the last 124 by using `f` in the tail loop as well). If the pointer still loses, look in the `-dg` dump for the pseudo that takes its register and count references; two arms with
+  the same body (`if (a) x; else if (b) x;`) are merged by crossjumping after allocation and count double.
+- **Find the first difference in RTL block order, not by address**: `bbro` moves loop bodies behind the function, but `-frename-registers` runs before it and
+  its counts carry over. Score one loop's address window at a time.
+- **Score a big function in windows**: per arm or loop, register-blind and raw. A change that fixes one loop and spoils another is hidden in the total.
+- A `tst` behind a `movt` that ours folds away is a test of a second variable: `field = x == 1; bool y = !field;`.
+- **A store that the firmware leaves behind a load of another member, ours keeps it ahead**: the two are independent only as members of one struct. A block of members addressed through
+  its own pointer (`info->m_wayId = ...`) is a nested struct, and this one store goes through the outer object (`cross->m_info.m_wayId = ...`) (`zfCrossRead.cc`, 7 to 0).
+- **A frame slot of a spilled parameter that is loaded before a store ours waits for**: the parameter is `const` in the definition (`void *const route`), its slot counts as unchanging.
+  Try all subsets of `const` parameters: 256 forms take 40 seconds (`zfCrossRead.cc`, 13 to 7).
+- **An object pointer one reference short of its register**: look for a member address that the firmware forms again behind a loop and ours takes from a slot. A second
+  computation in the loop, an inline accessor taking `&self->m_way` that later folds into the load, stops gcse from sharing it (`zfCrossRead.cc`, 568 to 32).
+- **The address of one table loaded again at every use, in rotating scratch registers (`r1`, `r2`, `r6`, `r7`), ours keeps it in a saved register**: a local pointer to the table, set at
+  the top of the function (`const char *const *outerTexts = s_outer;`). It lives too long to get a register and reload forms the constant anew each time (`tmcFormatMessage.c`, 315 to 97; the
+  notes had blamed a helper elsewhere).
+- **The two statements of an `if (added)` block decide the slot reload**: `mov.w #764,r1; mov r0,r9; add r14,r1; mov.l @(52,r1),r11` holds the call's result in `r0` during the load, so
+  `separator = inner;` stands ahead of `result += added;`.
+- **Two cases of a `switch` that read alike are two inline helpers with the same parameters**: a parameter that is changed in the helper is a copy, and its test moves to the copy only if
+  copy and test share a block. One caller variable for the argument (`inner`) of two far apart cases adds up its references.
+- **A zero in `r0` for a store at the top of the function, where ours takes `r2`**: a result code set to 0 ahead of it lends its register (`int error = 0; unsigned pending = 0;`), and its other
+  assignments and the final `return error` give it `r0`. The early exits are folded and show nothing.
